@@ -1,0 +1,170 @@
+{
+  "schema": "N7.joint-bias-complete-prepared-delivery.v1",
+  "status": "PREPARED_ONLY_NO_NATIVE_N7",
+  "ROOT_only_launch": true,
+  "source_delivery": {
+    "git_blob": "aab82c7bd90c9967351a21324707a267d9ba91fa",
+    "bytes": 13297,
+    "sha256": "f675f53036e9571e3ba1ccb69f2c29887538d7a6064d64fd5f6cabf8a538ffba"
+  },
+  "payloads": [
+    {
+      "name": "source/joint_bias_core.py",
+      "key": "N7/core",
+      "bytes": 21730,
+      "sha256": "db6de504583f3a49935083e0d7233df21ab8d0806e825cff5d1806e5c0463685",
+      "git_blob": "70f073cf80b9fd8cbb360907274ba2d7f080ba8a",
+      "normal_fullfetch": true
+    },
+    {
+      "name": "source/run_joint_bias.py",
+      "key": "N7/runner",
+      "bytes": 34411,
+      "sha256": "37131773acb9ef1db058cbde9ac763873a5824b24d5184646ee3ba94234b0385",
+      "git_blob": "7d01fdbf6f9874e304b9cf5b9bf0daee9f0f546f",
+      "normal_fullfetch": true
+    },
+    {
+      "name": "INPUT.json",
+      "key": "N7/input",
+      "bytes": 21099,
+      "sha256": "d543c5429d49bfaa0e1cf5469c7eaa2679079f555604c3ca1c05f0689cce44c6",
+      "git_blob": "c38adcbdd403bbc9150f18234bd74191e71f7043",
+      "normal_fullfetch": true
+    },
+    {
+      "name": "SOURCE_DELTA.patch",
+      "key": "N7/source_diff",
+      "bytes": 56418,
+      "sha256": "6dd6d992ff993e38e4294766d6cf3c5129aab728afb45bc9da154006216dd4e6",
+      "git_blob": "7ae7bef2e7390d3d7894a6651ff57859168147b0",
+      "normal_fullfetch": true
+    },
+    {
+      "name": "STATIC_AND_FINITE_CHECKS.json",
+      "key": "N7/author_checks",
+      "bytes": 7220,
+      "sha256": "6b6178aecdb82a140c63682cb4480708c0acb35f070f73b26392e6f95c026880",
+      "git_blob": "f1d62b374c7899099c8780523bc8013be4996dce",
+      "normal_fullfetch": true
+    },
+    {
+      "name": "ROOT_BOOTSTRAP.py",
+      "key": "N7/bootstrap",
+      "bytes": 7706,
+      "sha256": "6ea003b543d0ffd9e77c0c85f606be368976c438d8d344f8d5b9710f237e99e5",
+      "git_blob": "533ebfd41dfbc6fe55c8c11d3cba2f1420200c2a",
+      "normal_fullfetch": true
+    },
+    {
+      "name": "STAGE_BUNDLE.json",
+      "key": "N7/bundle",
+      "bytes": 81794,
+      "sha256": "760388672ffec09e898de707209cccd011dbcce6ef8685496a46eae3c83197ef",
+      "git_blob": "0e9da4a22ea745d2713a2f2c65f4ca060f3a0b25",
+      "normal_fullfetch": true
+    },
+    {
+      "name": "PROCESS.json",
+      "key": "N7/process",
+      "bytes": 103458,
+      "sha256": "ea12301c79aea32112753f25dcd22efac0ea66f7c5c0e1907085752836d1bc01",
+      "git_blob": "4a14fb759a603bb95ae31ed9124ad47eae8613d9",
+      "normal_fullfetch": true
+    },
+    {
+      "name": "CARRIER_CHECKS.json",
+      "key": "N7/carrier_checks",
+      "bytes": 4303,
+      "sha256": "90cd471c1cb928e1823493c550737ccb27e0fecd499f70e653ba0159cc663e6b",
+      "git_blob": "6947bf9e2aa2c7a851e04f194ad465d871fc38f1",
+      "normal_fullfetch": true
+    }
+  ],
+  "payload_count": 9,
+  "payload_bytes": 338139,
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1",
+  "request_locator": {
+    "process_blob": "4a14fb759a603bb95ae31ed9124ad47eae8613d9",
+    "process_field": "request",
+    "stdin_is_complete_bundle": true,
+    "args3_is_complete_bootstrap": true,
+    "idempotency_key": "ndu-head-bias-joint-warm-v1-d543c5429d49",
+    "nonce": "521b84d314f7451c84775ea79aac91d1",
+    "stdin_bytes": 81794,
+    "serialized_request_bytes": 97214
+  },
+  "native_resource_contract": {
+    "host": "desktop",
+    "CPU_quota_percent": 100,
+    "memory_bytes": 2147483648,
+    "swap_bytes": 0,
+    "cpu_affinity": [
+      5
+    ],
+    "nice": 15,
+    "H_seconds": 1270,
+    "work_cpu": 900,
+    "work_wall": 1200,
+    "publish_cpu": 930,
+    "publish_wall": 1260,
+    "private_TMPDIR": true
+  },
+  "source_and_science_unchanged_from_source_delivery": true,
+  "expected_stage_only": {
+    "new_files": 3,
+    "syntax_only_compiles": 2,
+    "old21_sources_read_only": true,
+    "metadata_stage_model_calls": 0
+  },
+  "actual_scientific_acceptance_is_not_stage_success": {
+    "same_thetaF_only": true,
+    "minimum_rows": 16,
+    "maximum_rows": 1024,
+    "finite_pixels": 12288,
+    "one_frozen_terminal_per_row_score": true,
+    "exact_score": "count*guaranteed_integer_SSE_drop / actual_F32_delta^2",
+    "one_midpoint_rounding_per_strict_event": true,
+    "one_best_event_per_row": true,
+    "greedy_once_no_revisit": true,
+    "greedy_reasons_retained": true,
+    "original_theta0_radius": "1/8",
+    "additional_joint_step_L2": "84/1024",
+    "no_LP_or_VJP": true,
+    "one_actual_endpoint": true,
+    "whole_head_F32_separation_not_assumed": true,
+    "actual_early24_whole_raw": true,
+    "actual_terminal128_SSE_and_per_selected_coordinate_nonincrease": true,
+    "unselected_decoded_coordinates_exact": true,
+    "full_original96_and584_Q32": true,
+    "larger_gain_target": "16 * actual N6 NDU difference upper; separately reported from scientific eligibility",
+    "heldout_or_adoption": false
+  },
+  "exact_cost_accounting": {
+    "heads_maximum": 912,
+    "decode_maximum": 976,
+    "extra_private_tanh": 144,
+    "proposal_f64_GEMM": 1,
+    "LP": 0,
+    "VJP": 0,
+    "encoder": 0,
+    "heldout": 0,
+    "baseline_and_integer_scan_and_sort_and_parameter_writes_in_same_cgroup": true
+  },
+  "terminal_cost_semantics": "Original successful native exit/complete/durable/full logs required. Runtime metrics are explicitly prepublication; if final H resource fields are not exposed, keep null with explanation. Never fabricate final cost.",
+  "verification": {
+    "author_source_checks": 88,
+    "author_carrier_checks": 42,
+    "source_diff_bidirectional": true,
+    "bootstrap_replacements_reversible": 10,
+    "finite_exact_math_cases": 5138,
+    "actual_prior_N6_scalar_reconciliation": 1,
+    "Python_compile_performed": false,
+    "H_calls": 0,
+    "model_calls": 0,
+    "LP_calls": 0,
+    "refs_changed": false,
+    "independent_peer_pending": true
+  },
+  "cold": "A separate original cold request will bind actual accepted warm originals only. This prepared warm request contains no cold launch, no retry, no adoption, and no new endpoint selection after any actual joint guard."
+}

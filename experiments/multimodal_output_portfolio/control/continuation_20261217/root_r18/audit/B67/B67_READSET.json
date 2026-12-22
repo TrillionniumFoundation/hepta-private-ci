@@ -1,0 +1,1460 @@
+{
+  "schema": "hepta.audit.b67.full-semantic-readset.v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "scope_blob": "328f427a39fcc4eb3d5b24dcf32d552d17fed142",
+  "scope_approved_by_ROOT": true,
+  "file_count": 50,
+  "unique_blob_count": 50,
+  "source_bytes": 816948,
+  "source_lines": 21259,
+  "line_count_convention": "LF-separated physical lines, without counting a final empty segment after a terminal LF",
+  "review_mode": "complete source semantics, fixed original source, no native execution",
+  "reviewer": "independent_review",
+  "formal_coverage_before": 3293,
+  "formal_new_coverage_awarded": 0,
+  "eligible_new_paths_pending_ROOT_admission": 50,
+  "H_calls": 0,
+  "native_runs": 0,
+  "ref_changes": 0,
+  "cryptanalysis": false,
+  "files": [
+    {
+      "path": "tools/hepta-engineering-control/assimilation/contracts/proposal.py",
+      "git_blob": "b01249ea7f62dbbd8236eb113224b30f497887e4",
+      "bytes": 11914,
+      "tree_path": "tools/hepta-engineering-control/assimilation/contracts",
+      "tree_sha": "64f7e58732b31ea6215745623d58d4269cb056b7",
+      "group": "learning_source_assimilation",
+      "sha256": "db8c740910b62f52469d6fe903d3a04ac30bd97932f045a7288b9247cbb33975",
+      "line_count": 303,
+      "read_ranges": [
+        [
+          1,
+          303
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 303 lines read. A pure conversion validates canonical bounded discovery bytes, ten retained owner-evidence artifacts, identity/time fields, selected service names and bounded graph edges; it creates a review bundle restricted to requestedLifecycleState=proposed.",
+        "The output preserves explicit omissions for capability admission, effective units, runtime graph and state ownership, with admitted/activation/authorityGranted=false. Host authentication, revocation and artifact retention remain external; content digests and record linkage are functional provenance, not admission or cryptanalytic work."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/assimilation/counter_task.py",
+      "git_blob": "13ff38417605403aa44aec23724a28ebc3c8a645",
+      "bytes": 5278,
+      "tree_path": "tools/hepta-engineering-control/assimilation",
+      "tree_sha": "4e0c43e2914ece990cb2692f837251b5902e6a74",
+      "group": "learning_source_assimilation",
+      "sha256": "bd28936db59091cffe74dd4bada97ab13711f92e8568138b4cab13b1baac6aa6",
+      "line_count": 119,
+      "read_ranges": [
+        [
+          1,
+          119
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 119 lines read. A fixed baseline controller accepts at most 32 counter effects, deterministic operation identities and a bounded 256-request service budget; it reconciles retained effects instead of repeating committed requests and distinguishes historical completion from current target equality.",
+        "Unknown outcomes propagate and require a new host-managed client with independently retained generation/frontier. It is explicitly neither a learned policy nor a complete Agentd C1, and owns no database or process."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/assimilation/discovery/cli.py",
+      "git_blob": "ca3e934ef15b000da67f0da0ee7a90c35cfec5d2",
+      "bytes": 11183,
+      "tree_path": "tools/hepta-engineering-control/assimilation/discovery",
+      "tree_sha": "49c586bac5a14c4119990e0fa21ef0a5174f51b6",
+      "group": "learning_source_assimilation",
+      "sha256": "e05add89eb840df2b1bb33457faceafb45cb0aff778070c59ef751397aa163b4",
+      "line_count": 340,
+      "read_ranges": [
+        [
+          1,
+          340
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 340 lines read. Machine-readable CLI bounds and stabilizes scope-file reads, rejects duplicate JSON keys/oversized integer fields, requires selected unit paths to exactly match the host-supplied scope, opens a scoped descriptor and emits one result or safe error.",
+        "Its trustBoundary fields explicitly mark consent authentication, revocation, snapshot freezing and signature verification false; omissions include non-atomic snapshot and selected units only. Optional proposed bundles retain these authority boundaries; no activation or service mutation is invoked."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/assimilation/discovery/parsers.py",
+      "git_blob": "24c35b7edde1aa02cbce3d0258a55ca85998f747",
+      "bytes": 7723,
+      "tree_path": "tools/hepta-engineering-control/assimilation/discovery",
+      "tree_sha": "49c586bac5a14c4119990e0fa21ef0a5174f51b6",
+      "group": "learning_source_assimilation",
+      "sha256": "8e02a073f08b30088cf3bbeb734683f2fe40530b34689dc51f6de9cd5eab73d2",
+      "line_count": 185,
+      "read_ranges": [
+        [
+          1,
+          185
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 185 lines read. Parsers bound bytes, line lengths, package counts/fields and unit dependencies; they reject unsupported encoding/continuations and duplicate identities. Unit ordering uses only After/Before, keeps Requires/Wants as membership dependencies and explicitly returns unresolved references and blocked nodes.",
+        "This selected-metadata parser never invokes dpkg/systemd and does not resolve drop-ins, aliases, actual runtime graph or SCC identities. Unsupported formats are fail-closed limitations rather than complete Debian/systemd semantics."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/assimilation/discovery/reader.py",
+      "git_blob": "a9217ab422f2a8b034d02d8a6fb3db199600e62f",
+      "bytes": 7709,
+      "tree_path": "tools/hepta-engineering-control/assimilation/discovery",
+      "tree_sha": "49c586bac5a14c4119990e0fa21ef0a5174f51b6",
+      "group": "learning_source_assimilation",
+      "sha256": "45d36f6ba532990f44e31b5df492d41fdc913e199580e92b7bfd2640a21d11d5",
+      "line_count": 163,
+      "read_ranges": [
+        [
+          1,
+          163
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 163 lines read. A host-owned root descriptor plus device/inode scope allows at most 64 named unit files, bounded os-release/dpkg metadata, a 4 MiB aggregate and a second complete descriptor-relative content/identity pass.",
+        "Observable file replacement is rejected; no network, subprocess, recursive scan or mutation is implemented. The payload explicitly records selected-metadata-only coverage, unresolved drop-ins, host snapshot required, activation=false and runtime_authority=false. A frozen rootfs and host enrollment/revocation remain prerequisites."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/assimilation/owned_service.py",
+      "git_blob": "4498587c29609c1da2ead6e74940cb517de9f4bd",
+      "bytes": 23009,
+      "tree_path": "tools/hepta-engineering-control/assimilation",
+      "tree_sha": "4e0c43e2914ece990cb2692f837251b5902e6a74",
+      "group": "learning_source_assimilation",
+      "sha256": "5def9717e808cec1fc19145dc1615cb02474367a54f0dad3f82e886abaca68c0",
+      "line_count": 555,
+      "read_ranges": [
+        [
+          1,
+          280
+        ],
+        [
+          281,
+          555
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 555 lines read. The actual disposable child implements SQLite WAL/FULL single-writer counter state, generation/profile fencing, bounded history, additive schema migration, commit-before-ack fault points and bounded request/response identities. The parent poisons an unknown/cancelled channel and retains bounded diagnostic digests.",
+        "Only the reviewed child may execute; it is unprivileged in a private owner-created directory with resource limits, not a general sandbox or hostile-writer-safe SQLite VFS. Host-retained minimum-counter/generation evidence and single-threaded use remain prerequisites. No live process or native test was run in this audit."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/__init__.py",
+      "git_blob": "65ccf4bf6d7502385633a47b90e1e3b37745a249",
+      "bytes": 8322,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "066f392b787d11a6c2261703672efc680b76b15fc036a5527c40cbf34a1a2ea0",
+      "line_count": 295,
+      "read_ranges": [
+        [
+          1,
+          295
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All exports and aliases read. Public sandbox_candidate aliases the bounded coordinator facade; legacy hardened review/record/assimilation names route to current sealed/authenticated boundaries. Lower-level helpers remain importable Python internals, not a separately proven OS isolation boundary.",
+        "Exports provide engineering proposal, evidence, assignment, worker, integration and production-control composition; no encoder/model training or HIA execution implementation is established by export names."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/assimilation.py",
+      "git_blob": "7c652b8e2f5a4716a6e7e5421d9a0b15dae3e7f5",
+      "bytes": 17612,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "dd6e1743e1b15280cf80d1997b4b1ef580d52062d541423ff0aa9a51f22aa8c9",
+      "line_count": 467,
+      "read_ranges": [
+        [
+          1,
+          250
+        ],
+        [
+          251,
+          467
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 467 lines read in two complete ranges. The Debian adapter reads only scoped metadata through descriptor-relative no-follow regular-file checks, bounded byte reads and before/after identity checks; consent expiry is rechecked and no shell/service/network activation exists.",
+        "Manifest/operation/parity builders produce dormant candidates. Root labels and digest fields do not authenticate host enrollment; physical isolation and consent verification remain composition requirements. The public sealed review path must be distinguished from this lower-level proposal constructor."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "git_blob": "2e227293eb8359ca7df7c7397df3621c9641927c",
+      "bytes": 51122,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "5644da0d71fd740a4be31ae92abddfe4eed1f9901638f94e6b6ab9aa7f664017",
+      "line_count": 1446,
+      "read_ranges": [
+        [
+          1,
+          350
+        ],
+        [
+          351,
+          700
+        ],
+        [
+          701,
+          1050
+        ],
+        [
+          1051,
+          1446
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 1,446 lines read. Mandatory protected/oracle paths, bounded mutation sets, full effective-envelope identity, no-change baseline, exact metadata-free Git blob materialization, path/type/mode/content manifests and per-check source/candidate postimages compose candidate qualification.",
+        "Strong path uses Bubblewrap unshare-all, readonly workspace, cleared credentials and per-process resource limits; fixture path is explicitly fixture_tested and cannot become sandbox_tested. This is bounded source-change proposal/testing, not neural training or independently accepted integration.",
+        "Actual Git subprocess environment repeats the ambient Git selector retention; MAX_GIT_OUTPUT_BYTES checks after capture do not cap live buffering. Materialization stream reads have no deadline; post-check scans/cleanup are outside the remaining-time admission and no final elapsed success gate is present. See candidate findings, no native reproduction.",
+        "Direct candidate checks have outer MAX_CHECKS+1 bounded consumption and validated Sequence length/bytes; public coordinator pre-materialization defeats that direct bound."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/cli.py",
+      "git_blob": "9c58f1a277d5d9c2a3f92ea275d7509e5c3f6447",
+      "bytes": 7342,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "380783b5b25ba4056a171700da0d564ae9db992ce854e5f86097f465dfc1ae8c",
+      "line_count": 199,
+      "read_ranges": [
+        [
+          1,
+          199
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 199 lines read. CLI inputs are bounded to 2 MiB, duplicate JSON keys are rejected, and canonical production-readiness is refused without authenticated composition.",
+        "Readiness projection and compatibility scheduler are explicitly non-authoritative; candidate sandbox uses the coordinator. The CLI byte cap does not resolve eager unbounded iterable consumption through the Python API."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/closure.py",
+      "git_blob": "ea8cb04f2ab36cf162fdd4008e9b02698a0cc3f0",
+      "bytes": 6904,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "32922a2a6052bdce05870d00fa0e0efa249e3f1e0df0330455fd14c9a47a8972",
+      "line_count": 191,
+      "read_ranges": [
+        [
+          1,
+          191
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 191 lines read. Adds source-tree equality and binding-window containment, authenticated owner-consent window containment, and immutable legacy binding record helpers.",
+        "Legacy eligible binding identity includes recorded time; current public product path instead uses seal.record_integration_decision, whose replay identity excludes current record time. Do not report the legacy helper alone as a public idempotency failure."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+      "git_blob": "cc02bfc1201096d60b66014d97d53b79e1499d60",
+      "bytes": 45148,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "0f4ed59324f5e3d7cf9d6fb478d1e8ca89cd1ef0f3073e8ce6c739e0a01e4351",
+      "line_count": 1211,
+      "read_ranges": [
+        [
+          1,
+          250
+        ],
+        [
+          251,
+          500
+        ],
+        [
+          501,
+          750
+        ],
+        [
+          751,
+          1000
+        ],
+        [
+          1001,
+          1211
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 1,211 lines read. Work envelopes freeze source/objective/contracts, owner/path scope and denied authorities. Transactions use outermost BEGIN IMMEDIATE; version migration/create/backfill/validation publish atomically or roll back. SQLite WAL/FULL durability is configured, but physical host/storage evidence is separate.",
+        "Path leases enforce canonical overlap, monotone fencing tokens, state/revision/epoch CAS, expiry; scheduling uses bounded packages, iterative DAG check and deterministic priority ordering with path/assignment limits. This is a finite engineering scheduler, not global NDU/model-policy optimization.",
+        "Worker-capacity recovery reconstructs plan identity and rejects inconsistent/missing/oversubscribed reservations. Decisions require stored sealed evidence for eligible records; audit projections are bounded, startup history verification materializes all retained rows.",
+        "Schema normalization lowercases complete SQL (including literals) before exact-manifest comparison. The corresponding existing constraint-drift test changes an operator and does not cover literal case; finding remains static pending target native reproduction. Git environment concern is in a separate helper.",
+        "Low-level store composition and direct connection access are not independently isolated authorization. Lease/envelope expiry and repeated-generation semantics require higher-level orchestration/worker context before alleging a product defect."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+      "git_blob": "b3022b17f6a4310a27f6a1355af9305164a86fd0",
+      "bytes": 11329,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "ebf0e7b66bb3f942907503eb14989bfea1cc86e3e79cb81a5e42884506238290",
+      "line_count": 327,
+      "read_ranges": [
+        [
+          1,
+          327
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 327 lines read. Source/base/merge commit and ordered-parent identities, receipt classes, document/check digests, role/independence/time windows, and existing injected-signature verification are composed; output authorizes only a review request.",
+        "Existing HMAC interface was reviewed solely for functional serialization/verification integration, not cryptographic weakness or hardness. Production custody remains an injected-port prerequisite.",
+        "Exact Git identity reads call git_security without additional environment sanitization, confirming the ambient-selector concern reaches a real evidence boundary. Replacement-object protection is separate from GIT_DIR/worktree selection."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+      "git_blob": "b1788c4917818c7afe12e0be4e4e54fe3c3f1a45",
+      "bytes": 32836,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "98592959064a59ceaafd1733fb2bd753e7ee4a499aaf7637bc67f92148befd46",
+      "line_count": 866,
+      "read_ranges": [
+        [
+          1,
+          300
+        ],
+        [
+          301,
+          600
+        ],
+        [
+          601,
+          866
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 866 lines read. External revocation/fencing, audit-anchor and key-custody ports validate supplied and persisted identities, freshness, role separation and zero authority; the file does not itself provide HA, a transparency service or HSM proof.",
+        "Distributed-fence admission and persisted-frontier verification use owner transactions. The snapshot-digest function enumerates full schema/table rows and verifies the audit chain; a consistent snapshot cut under concurrent writes remains a caller/runtime condition, not demonstrated by these sequential source checks. Existing signature use reviewed only as functional receipt integration; no cryptanalysis."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/facade.py",
+      "git_blob": "5c56e9aaeb1edc62dc5e006121faa72357365b14",
+      "bytes": 4981,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "f716f9727a57886abde493a67031fd654a298ff823876a51d6389191d4f839f5",
+      "line_count": 187,
+      "read_ranges": [
+        [
+          1,
+          187
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 187 lines read. Historical raw envelope/scheduler methods require explicit compatibility_only=True; product planning is routed elsewhere. Public execute_candidate_sandbox constructs SandboxCoordinator and returns its candidate/receipt.",
+        "Review and integration decisions route through seal methods; assimilation through authenticated closure; audit read is bounded. Helpers do not claim acceptance/selection/merge/activation authority; fresh coordinator per call has scope implications to check in sandbox_control implementation."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "git_blob": "dfa1b823b1dda596e598af4eb365a4549b8a4300",
+      "bytes": 2168,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "ac8d701e60e03758b0bbd71d4b2dc72b255005507f5f85401f03c1e57832ceb3",
+      "line_count": 78,
+      "read_ranges": [
+        [
+          1,
+          78
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 78 lines read. Git subprocess uses argv, 30-second timeout, no-system/global config, replacement-object disable and prompt disable; return/decode failures map to EngineeringError.",
+        "Potential source-identity concern remains for inherited GIT_DIR/GIT_WORK_TREE/GIT_CONFIG_COUNT and other ambient Git selectors because environment starts as a full copy. Output byte ceiling is checked after both complete streams are buffered, so it is not a streaming memory bound. Pending callsite/test review."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/hardening.py",
+      "git_blob": "6de5c368211d7376d0528bc515b8d7bbdd846f92",
+      "bytes": 20395,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "589e0914989a993b46d0d1d6e6b30ea76f706edf908610374610ad5f25b18ca8",
+      "line_count": 553,
+      "read_ranges": [
+        [
+          1,
+          553
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 553 lines read. Assignment frontier captures full active lease state/source/envelope identity and deliberately rejects replay after frontier change; candidate evidence binds successful strong sandbox and exact-source/merge signed execution; dormant assimilation binds authenticated consent and parity attestations.",
+        "Current public review/eligible record aliases pass through seal.py, so constructing this module's BoundEvidenceDecision dataclass is not by itself a public acceptance capability. Underlying compatibility methods grant no runtime/merge authority.",
+        "Read existing security boundaries only for functional integration. No cryptographic analysis or native execution."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "git_blob": "4161735b10d881bda82dce3bd05b331e72bddb02",
+      "bytes": 35369,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "6a83c2f064c5d85c6bafe2347ba535b96a99565181ece367e2d59a5e4f196319",
+      "line_count": 900,
+      "read_ranges": [
+        [
+          1,
+          300
+        ],
+        [
+          301,
+          600
+        ],
+        [
+          601,
+          900
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 900 lines read. Durable queue/context binds owner envelope, source/base, plan digest and queue identity; typed stage observations enforce role/current signed context, base/evidence drift requires replan, terminal observation separately authenticated, retries preserve audit/revisions.",
+        "Raw digest reconciler is deliberately an internal owner primitive, not exported package product surface; do not call its existence a public signature bypass. No actual merge is performed.",
+        "Queue publication checks caller plan.base_schedule_digest against stored digest and self-consistency of caller assignment/order/queue, but never compares those contents with persisted plan_json. Context recomputes both digests independently without proving queued items/order derive from stored plan. Potential immutable plan-binding correctness gap, supported by full test review."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+      "git_blob": "60fef0290956f7f064c8e61264cc10e5cfdd2702",
+      "bytes": 7615,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "e9f7a73a5ae0bfd1b871863d4e4b7b907af4e30d9605de28ff8f7bc6a260afc4",
+      "line_count": 208,
+      "read_ranges": [
+        [
+          1,
+          208
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 208 lines read. Finite nonempty distinct mutant set shares baseline envelope, strong sandbox adapter, exact check-set/policy/durable receipt digests; baseline must pass and all admitted mutants must be rejected for passed=True.",
+        "Checks are eagerly consumed without bound (same wrapper issue as coordinator). More materially, any nonzero rejected execution counts killed, including candidate's preexec/Popen failure 127 where no candidate instruction ran; this does not establish that the oracle killed the mutant. See candidate finding; no native reproduction."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+      "git_blob": "c745e071a2e669d5e1d984c03b92dd1f13ae1e54",
+      "bytes": 28244,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "92a73066ee836f51ca395cde00d51d9690f5d687dbff43de36fadadc1f3f606e",
+      "line_count": 747,
+      "read_ranges": [
+        [
+          1,
+          375
+        ],
+        [
+          376,
+          747
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 747 lines read. Canonical local Git or signed source admission bounds work-envelope lifetime; independently signed CI completion is tied to real generation/source/assignment/frontier and owner time window.",
+        "Planning validates bounded graph/workers/skills/paths/capacity and persisted envelope equality, then greedily orders finite packages by supplied expected-value minus debt/rollback scores, reserves request-local CI/review capacity and accounts durable worker reservations, atomically persists exact plan/frontier. This is not an NDU-trained or globally optimal policy.",
+        "Worker profile skill order is preserved in plan rows, whereas registration canonicalizes it; see B67-CANDIDATE-03. Local Git admission relies directly on git_security, confirming ambient-selector concern reaches real repository admission."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/path_policy.py",
+      "git_blob": "b4e11928a0e0ace6b5d55dd40ae337d50d0b496d",
+      "bytes": 3719,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "c74903871b1859afc3838ead8c6a2bfa0f98385725488a195e22b68bd78cd25c",
+      "line_count": 112,
+      "read_ranges": [
+        [
+          1,
+          112
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 112 lines read. Repository paths enforce NFC, relative POSIX form, bounded UTF-8 length, reject dot segments and aliases via final equality, Windows device/Git administrative names, edge whitespace/colon/globs/control characters. Set normalization bounds consumed iterable and rejects casefold aliases; overlap/containment are component-boundary comparisons.",
+        "Logical path policy does not validate actual filesystem symlinks/hardlinks; caller filesystem guards must supply that separate property. No native test run."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+      "git_blob": "116c174b144b23548c238f9f264cb9f7e01b12f6",
+      "bytes": 47906,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "c90095dd97f668fba1ebfafa5334b3bf62b5ff5727a4ee6c99e5b52d9b551eff",
+      "line_count": 1198,
+      "read_ranges": [
+        [
+          1,
+          400
+        ],
+        [
+          401,
+          800
+        ],
+        [
+          801,
+          1198
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 1,198 lines read. Binds actual repository HEAD/source/tree/merge parents and exact canonical ECP-1 registry, then exercises named product owner planning/registration/claim/heartbeat/result/completion, queue observation/terminal and reopen/noop recovery in temporary SQLite.",
+        "In-process worker/CI/reviewer receipts are expressly reference fixtures. Emitted fields preserve independentlyObservedCompletion=false and externalIntegrationObservationProved=false; no real external merge, worker action or deployment is established.",
+        "Pair verifier checks both JSON lanes, source/base/merge/canonical-registry/current-run identities and zero authority fields. Product/qualification prerequisites are upstream requirements, not internally rerun or authenticated by this file. Git reads share ambient-selector helper; it adds no candidate total-deadline gate."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+      "git_blob": "e79b6a00d04d72e21f23f45046e22300c24724e7",
+      "bytes": 8497,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "4398abc1b15c4efe9aff046ad70ef642a00765cb948df7ca1de2af283e76daf7",
+      "line_count": 298,
+      "read_ranges": [
+        [
+          1,
+          298
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 298 lines read. Named composition owns EngineeringStore, repository identity and injected trust port; delegates canonical envelope admission, resource planning, worker receipts and integration queue transitions. New claim requires explicit startup reconciliation, with no merge/deploy/runtime authority granted.",
+        "This is an engineering-coordination API, not an executor loop, raw encoder, training optimizer or HIA backend. Lower-level method preconditions remain in their owners; repository admission is separate from constructor creation."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/production.py",
+      "git_blob": "764766519cb3460a0ef2c44a52136e36a46fb149",
+      "bytes": 10117,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "188ae0f8266387c7b83204a05a7eb19b0a26390e430791c11a5a3efc74c560e9",
+      "line_count": 234,
+      "read_ranges": [
+        [
+          1,
+          234
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 234 lines read. Projection requires exact bool flags, nonzero formatted identities, exact source/merge product receipt set, mutation/sandbox receipts; deployment additionally requires role-separated review, authorized handoff, custody/sandbox/fencing/audit/deployment/rollback facts.",
+        "The function explicitly consumes already-authenticated facts and does not authenticate them itself. Projection success is not production observation or authority; real composition must be checked in product_gate."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+      "git_blob": "697270c8421503a6313e4bfb4b878843de65fc2a",
+      "bytes": 15269,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "a1cc0bbe106a6e7e4747655d86bb560357657f63e3f8cac191869e70a4c56d5f",
+      "line_count": 421,
+      "read_ranges": [
+        [
+          1,
+          421
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 421 lines read. Provides bounded host measurement iterations for store open/plan/claim/heartbeat/recovery/audit/backup/restore, SQLite lock handoff and finite disk-full attempt loop, plus one no-change candidate sandbox.",
+        "Fixture versus strong mode is explicit, strong success requires actual sandbox_tested and no fallback. Observed timings and diskFullRollback observed flag are measurements; no latency threshold, deployment authority or global model benchmark is established.",
+        "It reports total sandbox timing but does not enforce a final controller-time ceiling beyond the candidate implementation. Strong invocation uses sys.executable inside the limited /usr-backed filesystem, so host interpreter availability remains a runtime prerequisite."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+      "git_blob": "66c3540f33f2fc1456176cf4970781dfddb6c5e8",
+      "bytes": 7814,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "7945f1376f52596236fc736f7967ef93686749d349f97e88436db1f180d45e24",
+      "line_count": 208,
+      "read_ranges": [
+        [
+          1,
+          208
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 208 lines read. Per-instance semaphore is supplemented on POSIX by eight fixed per-UID flock slots, so a new facade coordinator does not defeat the documented host ceiling. Private owned directory and regular owned slot files are checked; non-POSIX fallback is explicitly process scope.",
+        "Retries are bounded to at most three attempts for two classified infrastructure errors, never arbitrary semantic rejection. finally releases the slot on execution exits; multi-host fencing remains external.",
+        "Input checks are eagerly materialized into nested tuples before admission/underlying candidate validation; inspect caller and candidate bounds before treating this as bounded-input defect. Host admission root is explicitly /tmp and ignores TMPDIR; availability under inode exhaustion is not established by this source."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql",
+      "git_blob": "2fc6e24d9830513fc348004a8c2896434f2c6fce",
+      "bytes": 10593,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "persistent_state_schema",
+      "sha256": "92446b145b9d4efcdbf18576d6854d90183828250207a43f2cee850ad2bb0f60",
+      "line_count": 277,
+      "read_ranges": [
+        [
+          1,
+          150
+        ],
+        [
+          151,
+          277
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 277 lines read: version-10 schema defines envelope/path leases, assignment/orchestration, worker registration/claims/capacity/observations, integration queues, distributed frontiers, decisions/audit, metadata and evidence bindings/seals.",
+        "CHECKs constrain major state vocabularies, attempts, capacity and released-reservation nullability; foreign keys include deferred cross-owner transaction edges. This is coordination persistence, not a model-state/optimizer store.",
+        "Finite input limits and SQL constraints do not by themselves bound accumulated historical audit/reservation rows. Schema string-literal semantics must be preserved by definition verification."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/seal.py",
+      "git_blob": "dac5309812dc6a885d64524b48842f04414f40c8",
+      "bytes": 16415,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "5bce49651107404feff216bd4072e9924bef59a60df041d21960a5706f22382e",
+      "line_count": 446,
+      "read_ranges": [
+        [
+          1,
+          446
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 446 lines read. Public review/eligible-decision entrypoints revalidate typed sealed evidence, exact payload digest, trusted issuer/signature, freshness, zero authority delta and candidate binding. Seal persistence is one owner transaction with partial-state/conflict/replay rejection.",
+        "Current replay identity excludes new recordedUnixNs; same seal for another decision is rejected, same existing decision returns idempotently while current seal is valid. Authentication is through the pre-existing injected verifier, not established external key custody.",
+        "No native execution or stronger cryptographic claim is inferred from module naming."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "git_blob": "10fba38fc3f69270f898b953894ebd5c965f0abc",
+      "bytes": 41714,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "5ccf4bc13d0ac08db9c6c9f5372195098e49a0c8c76a40312869790b043d1841",
+      "line_count": 1151,
+      "read_ranges": [
+        [
+          1,
+          400
+        ],
+        [
+          401,
+          800
+        ],
+        [
+          801,
+          1151
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 1,151 lines read. Registration is authenticated and immutable; claims bind plan/profile/active fenced lease, expiry minimum and durable worker capacity in BEGIN IMMEDIATE. Heartbeats/results use receipt/revision/fence binding; success is distinct from independently observed CI completion.",
+        "Infrastructure retries are bounded to three claims; semantic failure is terminal. Capacity release is idempotent; startup reconciles stale claims without redispatching effects and preserves awaiting-completion records. Same-receipt durable replay can return previously recorded history without granting a new effect.",
+        "Registration hashes sorted skills, but claim hashes unsorted persisted WorkerProfile skills. This can reject the same accepted unsorted multi-skill worker with worker_profile_drift; paired tests use single skills and do not cover it.",
+        "Claim and heartbeat deadlines include envelope expiry, discharging the earlier hypothesis that a longer underlying path lease alone permits work after envelope expiry. No physical remote worker execution, external capacity allocator or model training loop is implemented here."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/deployment_inventory.py",
+      "git_blob": "0216b4fcf68b61049595495b4419f0b0a98cd05c",
+      "bytes": 9464,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "3395470456a2a0efe7fcc4ace57aa33cd8ef327939722a4feb54ab46bda579f0",
+      "line_count": 195,
+      "read_ranges": [
+        [
+          1,
+          195
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 195 lines read. Inventory joins three committed registries and Cargo manifests, validates ownership/read-write contracts, and explicitly emits hostBinding=null, productionCallerVerified=false, runtimeVerified=false and allGapsClosed=false.",
+        "Its Git subprocess inherits the environment and checks its stdout limit only after capture; this is an additional source instance of the ambient repository-selector and bounded-output limitations. Inventory mapping is not deployment or neural-training evidence."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/hepta_engineering_control.py",
+      "git_blob": "ee5b825749b6cef091b42584cbc393cb3b1fc9b5",
+      "bytes": 7976,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "e4d3072edfb122c740c3600922281f1804a0899e54fe4adfb0d1f3ba2e1e4df0",
+      "line_count": 213,
+      "read_ranges": [
+        [
+          1,
+          213
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 213 lines read. Explicit legacy compatibility-only scheduler requires opt-in, uses finite intended package/lease caps after eager consumption; legacy IntegrationEvidence is always ineligible regardless of booleans.",
+        "This is retained historical diagnostic/scheduling code, not the canonical named product owner, neural controller or HIA execution backend. Legacy eager iterable consumption is limited to this explicit compatibility path; current wrapper issue is reported separately."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_candidate_changeset.py",
+      "git_blob": "756c4c403bad1c506e565b2138250f4a95bbfcbf",
+      "bytes": 10207,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions",
+      "sha256": "69273bc431c1b9b7ae88b5af9e90a7fd77042dbed9b9797b52c805332fc66b08",
+      "line_count": 287,
+      "read_ranges": [
+        [
+          1,
+          287
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 287 lines read. Real Git fixture covers atomic multi-file changes, only required new parent dirs, rename two-path identity and streaming binary precondition, configured file ceiling and inline oracle immutability.",
+        "Fixtures explicitly disable network isolation and expect fixture_tested. Their successful source assertions must not be promoted to strong sandbox or production observations without actual execution."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_candidate_policy.py",
+      "git_blob": "b2511f8a443aa077564861966e223b487feb1125",
+      "bytes": 5478,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions",
+      "sha256": "0eddecacfb20363119aadfda9d0936aa75eab867dcf46a04dc6b779aca6aa2f4",
+      "line_count": 118,
+      "read_ranges": [
+        [
+          1,
+          118
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 118 lines read. Mandatory protected/oracle filenames and case aliases, full-envelope identity binding, additional restrictions, equivalent policy normalization and bounded scope collection rejection are covered.",
+        "This verifies intended immutable oracle policy structurally when run; does not establish all evaluator behavior or a training method. No native execution."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_candidate_resource_limits.py",
+      "git_blob": "6745f03dd2a5de6e3b797e1deba52094c63ef6b9",
+      "bytes": 3491,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions",
+      "sha256": "9fcc10431cf307001e0d98633a7a7989c12ea6171d5be359e499a966911e79d7",
+      "line_count": 88,
+      "read_ranges": [
+        [
+          1,
+          88
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 88 lines read. Mocked resource backend checks five limits preserve stricter inherited limits and fail closed on absent/read/write errors; POSIX child fixtures distinguish preexec failure from actual execution.",
+        "Coverage is per-process resource admission, not a total controller deadline, aggregated descendant memory, bounded Git streaming or coordinator iterable consumption. Native tests not run."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_candidate_sandbox_hardening.py",
+      "git_blob": "f04f01792d4aa3fd012abd8260e1bd592d259b45",
+      "bytes": 12087,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions",
+      "sha256": "93b3e7bce2484bf77f6ed592f0101f3d0d693d1aaa0e75e384a8e8deb72c7296",
+      "line_count": 305,
+      "read_ranges": [
+        [
+          1,
+          305
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 305 lines read. Fixture tests cover metadata-free exact materialization including export-ignore, path-exact changes, unusual canonical filenames, mutation/ref boundaries and candidate identity.",
+        "Strong test class requires Linux/bwrap/system Python and then a real admission probe; fixture success is distinct from sandbox_tested. HEPTA_REQUIRE_STRONG_SANDBOX makes probe failure fatal after class admission, but class prerequisite skips still require separate qualification-profile handling. No native execution."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_consolidated_engineering.py",
+      "git_blob": "bbae5d6f4c8405c1a09d5635fad61900be96222b",
+      "bytes": 28402,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions",
+      "sha256": "7b938ddf52b4b4cc7a0230211dd49ad46df116f75603dd784d09432b887b544f",
+      "line_count": 668,
+      "read_ranges": [
+        [
+          1,
+          218
+        ],
+        [
+          219,
+          450
+        ],
+        [
+          451,
+          668
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 668 lines semantically read. Covers schema version/missing objects/constraint drift/migration rollback and durable owner facts, transactional scheduler rollback, cross-connection lease exclusion, sealed evidence boundaries, check-by-check source/ref mutation detection, and CLI projection-only/fixture-only qualifications.",
+        "Existing schema-definition drift coverage changes a capacity CHECK range rather than the case or whitespace of a string literal; no literal-preserving SQL normalization regression exists in this file. Replay test uses identical unaltered state, not a changed lease frontier.",
+        "Candidate checks and CLI tests contain real subprocess fixtures but were only read; no native test evidence is inferred."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_control_engineering_v2.py",
+      "git_blob": "63e87e769bf4a20230ff93ba96852d9ac5280c1f",
+      "bytes": 23228,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions",
+      "sha256": "c9503b9898c1653b2a57740479cd88617a37fec769d56e39d4b5541f8e52dfdb",
+      "line_count": 667,
+      "read_ranges": [
+        [
+          1,
+          340
+        ],
+        [
+          341,
+          667
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 667 lines read. Covers durable lease/CAS/DAG/audit, source-free candidate fixture, real exact source/base/synthetic-merge objects and role-separated evidence, existing replacement-ref disabling, and dormant read-only assimilation.",
+        "The existing Git regression covers replacement refs only; inherited GIT_DIR/GIT_WORK_TREE/GIT_CONFIG_COUNT selection remains untested here. Signature tests concern existing interface functional correctness, not cryptanalytic research.",
+        "All fixtures and assertions were read; no test or subprocess was run by this review."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_external_controls.py",
+      "git_blob": "ab8e492b7d994aa8c9a4e7c004e92d9715c7a148",
+      "bytes": 29396,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions",
+      "sha256": "581160b704e4cac0d1fc65a332c6a647e541f6f36e0896f0ad770ab889919823",
+      "line_count": 796,
+      "read_ranges": [
+        [
+          1,
+          280
+        ],
+        [
+          281,
+          560
+        ],
+        [
+          561,
+          796
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 796 lines read. Sequential temporary-store tests cover current lease/fence windows, revocation, stale restart frontiers, competing leaders, anchor tamper and supplied custody-role configuration.",
+        "Reference signing fixtures exercise integration and rejection paths, not live external HA/HSM/custody. No concurrent snapshot-cut test or native test execution is claimed."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_integration_controller.py",
+      "git_blob": "71f69fdc5a4d62a8ea4b9779bf313ce38dcebf12",
+      "bytes": 24931,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions",
+      "sha256": "dbf06009f524c065598ba63d009cde9a66bf16eef8de65f0c88329847cd68ef3",
+      "line_count": 602,
+      "read_ranges": [
+        [
+          1,
+          305
+        ],
+        [
+          306,
+          602
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 602 lines read. Tests full-context stage binding across source/base/owner/score changes, hidden raw reconciler export, candidate→review→CI progression, terminal receipt, reopen, drift invalidation and noop replay.",
+        "Fixtures consistently publish the actual returned plan. No caller-side modified assignment/integration_order/merge_queue retaining the stored digest is tested. Existing raw reconcile tests are owner-internal fixtures, not production API use. No native execution."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_integration_identity.py",
+      "git_blob": "1ad5e6a2807b7240f16483317a8187b737052669",
+      "bytes": 3729,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions",
+      "sha256": "b94bbbc4039853ad1ac10797d8c8f10fdae43312428db73563f48ebb647480be",
+      "line_count": 72,
+      "read_ranges": [
+        [
+          1,
+          72
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 72 lines read. Legacy boolean diagnostic never becomes review eligible, while rejecting identity/tree/parent/lane/boolean drift. This protects compatibility claim boundaries; no authenticated/native product execution evidence is created."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_orchestration.py",
+      "git_blob": "29d7e1a3b59889186491792a9230d4c449859e91",
+      "bytes": 30290,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions",
+      "sha256": "cacfe1269faad68b2fda843e4751db097dcde37c4747aa0eaa665c44dcfc4cb2",
+      "line_count": 718,
+      "read_ranges": [
+        [
+          1,
+          360
+        ],
+        [
+          361,
+          718
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 718 lines read. Covers signed-success-only predecessor completion, anti-self-attestation, source/envelope window bounds, durable generation/source identity, full envelope binding, graph/path/resource validation, greedy value ordering, compatibility alias restrictions and real Git dirty/untracked/source/remote rejection.",
+        "No inherited GIT_DIR/worktree/config-selector case is covered, and no multi-skill order-to-claim composition is tested. Expected-value ordering remains supplied finite scheduling scores, not learned global output-portfolio optimality. No native execution."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_owned_service.py",
+      "git_blob": "f6f61daa70818b90603afa0c98beab8fd1fe2c42",
+      "bytes": 16666,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions",
+      "sha256": "ba07b8a57d4e5c0100f08c17d71b097cfbc1f0ac81812ea15d39898df1a921ef",
+      "line_count": 365,
+      "read_ranges": [
+        [
+          1,
+          220
+        ],
+        [
+          221,
+          365
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 365 lines read. Tests are written to exercise real child processes and SQLite commit/restart, lost acknowledgement, stale independent anchors, writer exclusion, migration before/after commit, code rollback preserving history, cancellation/late-ack poisoning, exact protocol shape and two same-host services.",
+        "These are concrete executable integration regressions, not results from this review. They require an unprivileged POSIX environment; the two-service case explicitly does not establish multi-host qualification."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_product_gate.py",
+      "git_blob": "786e277011ab098dd896a6f9fbfcfe23a446b89d",
+      "bytes": 22034,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions",
+      "sha256": "b64ba5e82b460661c8b350342392d1746cdf81518879e2b565afe3ee06d285d2",
+      "line_count": 553,
+      "read_ranges": [
+        [
+          1,
+          285
+        ],
+        [
+          286,
+          553
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 553 lines read. Mocked Git identities with real temporary owner composition test both source/merge caller lanes; JSON fixture receipts test canonical registry presence/authority, exact pair binding, content drift, CI IDs and GitHub review projection.",
+        "GitHub approval observation explicitly remains non-acceptance. Mock Git/source and in-process reference signatures are not independent production/source executions; existing receipt-pair tests require serialized-list schema. No native execution."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_product_runtime.py",
+      "git_blob": "f6b217be6f1f64e3d8f5c1298f6519eb27ae63f6",
+      "bytes": 8300,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions",
+      "sha256": "3c7fd4d1f252b101c86ae96f18902942cbb36b5256d78af44c6f81fe63a2424d",
+      "line_count": 219,
+      "read_ranges": [
+        [
+          1,
+          219
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 219 lines read. Tests named product composition, mandatory startup reconciliation, timeout cleanup and bounded retry on reopen, plus real local Git source identity admission and persistent schema version.",
+        "These fixtures demonstrate intended API paths only until run; no worker process dispatch, encoder training or live remote deployment is present. Skill fixtures are single-item."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_production_readiness.py",
+      "git_blob": "81f9e4914067d2aad71d5a868b7c7b21b6f0a36a",
+      "bytes": 9376,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions",
+      "sha256": "440cef7e91b0e8a75e2efa8ef5aa91c94c27df6ff53da1c75c84d08ae4bbe7bc",
+      "line_count": 207,
+      "read_ranges": [
+        [
+          1,
+          207
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 207 lines read. Tests already-verified fact projection into distinct source implementation/deployment readiness, exact receipt pair set, independent roles, live external prerequisites, strict booleans and identity formats.",
+        "Fabricated facts are appropriate projection fixtures and do not certify external observations, production deployment or model capability. No native execution."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_qualification_profile.py",
+      "git_blob": "c344a13b3feabd7f9913a4d197f05203c639832d",
+      "bytes": 2198,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions",
+      "sha256": "5fe36ee10c67230cf0a9d065c9e1f8819dfaf6f6651ea324602d3b35030228a6",
+      "line_count": 57,
+      "read_ranges": [
+        [
+          1,
+          57
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 57 lines read. Real small Git/SQLite fixture asks two iterations and checks recovery/backup/disk-full measurements, fixture-only sandbox state and zero authority.",
+        "It exercises fixture mode only, with nonnegative timing checks rather than a total controller budget regression. No native execution."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_sandbox_control.py",
+      "git_blob": "c5a04747949006754034a522fdc03479dd5d02d2",
+      "bytes": 5416,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions",
+      "sha256": "7e3a637f117f56df44adecd904da77342e4826cc650c60e89f60c5aae3301958",
+      "line_count": 145,
+      "read_ranges": [
+        [
+          1,
+          145
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 145 lines read. Mocked runner tests bounded infra retries, no retry of semantic/time-budget errors, saturated admission rejection, shared host slots across nine coordinator instances and policy ceilings.",
+        "No check iterable-consumption limit or final elapsed controller-time regression is included. Host flock test can skip on unavailable POSIX flock; no skip is counted as native coverage."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_w0_snapshot.py",
+      "git_blob": "5aec7fdaf8e4bcf2c97e730bd1fb43a522bb575b",
+      "bytes": 11243,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions",
+      "sha256": "9d2ba284a8106db1c2d29d01224aad73afcad8f1342b0b3016cd813ac529095d",
+      "line_count": 242,
+      "read_ranges": [
+        [
+          1,
+          242
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 242 lines read. Focused synthetic 40-module/seven-lane fixtures cover missing/duplicate sets, digest drift, path collisions, provenance, duplicate/malformed/deep JSON, pre-read size checks, short reads and regular-to-FIFO races; a CLI subprocess case asserts bounded rejection.",
+        "The tests check proposal construction and rejection, not formal lane admission or model learning. No native execution or whole-repository scientific inference is credited."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_worker_lifecycle.py",
+      "git_blob": "caa8a8f49cd8b671010632e616dcdcfac2000e87",
+      "bytes": 21312,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions",
+      "sha256": "bd8a2293131d842288ec6b26cc9e1cc84635de17d50ea423800dff27231392e0",
+      "line_count": 559,
+      "read_ranges": [
+        [
+          1,
+          300
+        ],
+        [
+          301,
+          559
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 559 lines read. Real temporary SQLite fixtures cover claim→heartbeat→worker result→independent CI completion, acknowledgement loss/reopen replay, heartbeat expiry, bounded retry versus semantic failure, atomic cross-generation capacity and registration prerequisite.",
+        "All worker fixtures here use a single skill python. They do not exercise ordering differences between registered sorted skills and planned unsorted skills. Tests were inspected, not run."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    },
+    {
+      "path": "tools/hepta-engineering-control/w0_snapshot.py",
+      "git_blob": "b58f96ec2ac2eb8da345154fd4dc9a1293654caa",
+      "bytes": 23477,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "engineering_control_and_worker_runtime",
+      "sha256": "cb21a6efd4e0b6075afe20b57376c81653ed106434910da63a18fe6901387c03",
+      "line_count": 498,
+      "read_ranges": [
+        [
+          1,
+          250
+        ],
+        [
+          251,
+          498
+        ]
+      ],
+      "semantic_read_complete": true,
+      "reviewer": "independent_review",
+      "conclusions": [
+        "All 498 lines read. Committed-source preparation reads bounded canonical registries and maps exactly 40 modules into seven lanes, validates guide/dossier/source-root ownership cross references, rejects exclusive overlaps and compares provenance/contract/working-tree drift.",
+        "The output expressly leaves formalW0Passed, formalReceiptIssued, lane admission, authority and external gates false; shared-root lease review and semantic acceptance remain open. The inherited Git helper carries the ambient-selector limitation described in B67-01; source metadata collection is not semantic or native completion."
+      ],
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "native_execution": 0,
+      "new_coverage_awarded": 0
+    }
+  ]
+}

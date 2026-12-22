@@ -1,0 +1,208 @@
+{
+  "schema": "b65-06-minimal-product-fix-and-native-plan-v1",
+  "status": "source_confirmed_peer_accepted_native_pending",
+  "chosen_finding": "B65-06",
+  "reason_for_priority": "Exact source identity is reused by qualification, migration and sourceObjects; one central omission can leave declared caller/writer witnesses outside all three. Fixing the canonical evidence inventory closes that omission without changing scientific models or runtime authority.",
+  "current_ref": "f234f2c052d955197e73a917995e55d5ae3887d5",
+  "current_root_tree": "8d64ba9bc6ced4f85a84fcfa157526b7c6972424",
+  "audit_ref": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "current_product_preimage_matches_audit": true,
+  "changes": [
+    {
+      "path": "scripts/hepta-implementation-maps.py",
+      "before": {
+        "bytes": 70135,
+        "sha256": "97fa00e45589a71f7901a6b27772108f25d5d070157e6b0b54d0ef74ee4fb7fa",
+        "git_blob": "014dba8dba70170d677bcb563f2dcae554b1e7a3"
+      },
+      "after": {
+        "bytes": 70878,
+        "sha256": "de5a712e27ce034b5ff6fcd6f8f6eaf24632eb580d00150defe9f284004622d3",
+        "git_blob": "bf0f897a5a6e3569ed3c51652a6ac0f7bc055557"
+      },
+      "mode": "preserve existing mode",
+      "normal_full_current_preimage_fetch": true,
+      "added_lines": 15,
+      "all_other_bytes_unchanged": true
+    },
+    {
+      "path": "scripts/test_hepta_closed_world_evidence.py",
+      "before": null,
+      "after": {
+        "bytes": 3325,
+        "sha256": "9c31305972b7a42695010a23b5fa4e405b2d450f4a1bd98b579250e2c95058f1",
+        "git_blob": "14ee5193b74a03b3e79d99988a313458f2bb6f51"
+      },
+      "mode": "100644",
+      "normal_current_ref_404_observed": true,
+      "new_lines": 80,
+      "new_test_methods": 3
+    }
+  ],
+  "patch": {
+    "bytes": 4937,
+    "sha256": "f9c5d4086bce2c58dee2e06147263e0886f9c95de35485f3f1ed010c03ed8308",
+    "git_blob": "4fd5d5efb73c57accba87cc63c642e3ca40d0b3b"
+  },
+  "independent_peer": {
+    "bytes": 4152,
+    "sha256": "ba5b586bcf5a5fca273520600f3fe83100786e17fb792256bdfcfce86c078d70",
+    "git_blob": "ce6064cf3755c9583e8d84312327d076b3a6e7b2"
+  },
+  "current_support_pins": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "normal_full_current_ref_fetch": true
+    },
+    {
+      "path": "justfile",
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "normal_full_current_ref_fetch": true
+    },
+    {
+      "path": "scripts/format.py",
+      "bytes": 18117,
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+      "normal_full_current_ref_fetch": true
+    },
+    {
+      "path": "scripts/test_hepta_implementation_maps.py",
+      "bytes": 46570,
+      "sha256": "396a2f49466ea3ca1149df523feecd3466090940b03679f0664edd28ab771f29",
+      "git_blob": "bc249f006ca06c5e0a0e7428aa9bed957506be6e",
+      "normal_full_current_ref_fetch": true
+    },
+    {
+      "path": "scripts/test_hepta_implementation_identity.py",
+      "bytes": 7449,
+      "sha256": "228a7d6a281e85058978bdf2c8b7f76b07cc63177ac1de43154b0ca37610947b",
+      "git_blob": "01b7a34a0da284fe895c758aff79502e4f3f939e",
+      "normal_full_current_ref_fetch": true
+    },
+    {
+      "path": "scripts/test_hepta_implementation_git_environment.py",
+      "bytes": 6453,
+      "sha256": "9f2e8e89351c6b1ea832c1c6d5bacd29c1925a2de261b80b9e43fb58fe64d776",
+      "git_blob": "332829bb183e5e755c05e56ab73c0da4ae6bd55c",
+      "normal_full_current_ref_fetch": true
+    }
+  ],
+  "behavior": [
+    "Add explicit productCallerBindings.callerPath and productionWriterBindings.sourcePath to evidence_paths before its existing checked-path/existence validation.",
+    "Qualification now requires those marker files tracked and unchanged since the exact observation; sourceObjects and migration use the same inventory. Existing marker-content checks remain intact.",
+    "Only declared binding paths are added. Unmapped/untracked CI reports remain allowed; no source glob, broad untracked-file rejection, relaxed assertion, automatic metadata rebind or runtime permission was added."
+  ],
+  "regressions": [
+    {
+      "name": "ClosedWorldEvidenceIdentityTests.test_untracked_writer_marker_is_rejected",
+      "purpose": "Map is committed first; an ordinary marker outside owner roots is created untracked afterwards. Marker validation succeeds and tracked worktree is clean, but exact identity must reject the untracked witness."
+    },
+    {
+      "name": "ClosedWorldEvidenceIdentityTests.test_committed_writer_marker_drift_is_rejected",
+      "purpose": "A committed marker and valid source anchor first pass full verification. A later committed edit preserves mustContain but must fail exact historical evidence."
+    },
+    {
+      "name": "ClosedWorldEvidenceIdentityTests.test_committed_caller_marker_drift_is_rejected",
+      "purpose": "Valid composed caller fields and sourceObjects first pass full verification. Only an additional outside-root caller marker is edited with its marker preserved; identity must then reject."
+    }
+  ],
+  "native_plan": {
+    "executor": "ROOT only; this artifact launches nothing",
+    "environment": "ROOT-managed fresh control and after checkouts at current_ref; task-private0700 TMPDIR established before Python/tempfile; PYTHONDONTWRITEBYTECODE=1; keep all prior task roots and original evidence unchanged.",
+    "finite_envelope_proposal": {
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 1073741824,
+      "nice": 15,
+      "hard_wall_seconds": 360,
+      "automatic_retry": false,
+      "automatic_extension": false
+    },
+    "preflight": [
+      "Verify exact current checkout identity and complete product/test/support pins. New test target must be absent before staging; stage exact postimage bytes from normal Git objects.",
+      "Control receives only the same new test; its product remains before blob014dba8… . After receives the candidate product and same new test. Neither process mutates the old source tree.",
+      "Require Python3, Git, just and the frozen scripts formatter environment; retain failures rather than weakening gates."
+    ],
+    "steps": [
+      {
+        "name": "old-code negative control",
+        "cwd": "<ROOT control checkout>/scripts",
+        "argv": [
+          "python3",
+          "-m",
+          "unittest",
+          "-v",
+          "test_hepta_closed_world_evidence"
+        ],
+        "expected": {
+          "exit_code": 1,
+          "tests_run": 3,
+          "failures": 3,
+          "errors": 0,
+          "skips": 0,
+          "reason": "Each named expected-rejection assertion must fail with SystemExit not raised; import/setup/other errors are not evidence of reproducing the defect."
+        }
+      },
+      {
+        "name": "candidate focused regression and affected existing suites",
+        "cwd": "<ROOT after checkout>/scripts",
+        "argv": [
+          "python3",
+          "-m",
+          "unittest",
+          "-v",
+          "test_hepta_closed_world_evidence",
+          "test_hepta_implementation_maps",
+          "test_hepta_implementation_identity",
+          "test_hepta_implementation_git_environment"
+        ],
+        "expected": {
+          "exit_code": 0,
+          "tests_run": 116,
+          "new_tests": 3,
+          "existing_tests": 113,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0
+        }
+      },
+      {
+        "name": "repository-required formatter",
+        "cwd": "<ROOT after checkout>/codex-rs",
+        "argv": [
+          "just",
+          "fmt"
+        ],
+        "expected": {
+          "exit_code": 0
+        },
+        "basis": "Current root AGENTS.md requires just fmt after changes; current justfile routes Python scripts to frozen uv Ruff formatting. Do not rerun tests after fmt."
+      }
+    ],
+    "retain": [
+      "Full unfiltered stdout/stderr, exit/status/deadline and actual command argv for every step, including the expected old-control failure.",
+      "Complete pre/post product/test/support identities, original current_ref and unique process identity; full post-format source bytes if any formatter delta occurs.",
+      "If formatting changes tested bytes, report and preserve that delta for ROOT review; do not silently equate tested and formatted identities or claim exact native closure.",
+      "Any skip, unexpected old-control pass, different failure, missing/truncated log or timeout leaves native gate open. No whole-repository qualification success is inferred."
+    ]
+  },
+  "compatibility_boundary": "Previously unbound explicit marker files may correctly require normal metadata rebinding or renewed evidence. No mapping records are migrated by this patch; B66 stale sourceObjects and the other five B65 findings remain separate.",
+  "validation_so_far": {
+    "full_current_preimage_reads": true,
+    "product_exact_inverse_to_before": true,
+    "new_tests_full_static_read": true,
+    "independent_peer_static_accepted": true,
+    "Python_compile": false,
+    "native_tests_run": 0,
+    "H_calls": 0,
+    "ref_changes": 0,
+    "worktrees_created": 0,
+    "cryptographic_primitives_or_tests_modified": false
+  },
+  "cold_review_normal_blob": "a7f734c7efab50f6fa54772d527a21cbf11c310e"
+}

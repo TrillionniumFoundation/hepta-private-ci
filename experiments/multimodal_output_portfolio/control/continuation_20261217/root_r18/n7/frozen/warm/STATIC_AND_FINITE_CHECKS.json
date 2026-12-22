@@ -1,0 +1,234 @@
+{
+  "schema": "N7.two-source-static-and-finite-math-checks.v1",
+  "scope": "Pure JavaScript exact arithmetic, actual prior scalar reconciliation, source-text guards and bidirectional diff only. No Python parser/compiler, model, LP, H/native or N7 scientific execution.",
+  "sources": [
+    {
+      "key": "N7/core",
+      "bytes": 21730,
+      "sha256": "db6de504583f3a49935083e0d7233df21ab8d0806e825cff5d1806e5c0463685",
+      "git_blob": "70f073cf80b9fd8cbb360907274ba2d7f080ba8a",
+      "normal_fullfetch": true
+    },
+    {
+      "key": "N7/runner",
+      "bytes": 34411,
+      "sha256": "37131773acb9ef1db058cbde9ac763873a5824b24d5184646ee3ba94234b0385",
+      "git_blob": "7d01fdbf6f9874e304b9cf5b9bf0daee9f0f546f",
+      "normal_fullfetch": true
+    },
+    {
+      "key": "N7/input",
+      "bytes": 21099,
+      "sha256": "d543c5429d49bfaa0e1cf5469c7eaa2679079f555604c3ca1c05f0689cce44c6",
+      "git_blob": "c38adcbdd403bbc9150f18234bd74191e71f7043",
+      "normal_fullfetch": true
+    },
+    {
+      "key": "N7/source_diff",
+      "bytes": 56418,
+      "sha256": "6dd6d992ff993e38e4294766d6cf3c5129aab728afb45bc9da154006216dd4e6",
+      "git_blob": "7ae7bef2e7390d3d7894a6651ff57859168147b0",
+      "normal_fullfetch": true
+    }
+  ],
+  "checks_passed": 88,
+  "checks": [
+    "unchanged input phase",
+    "unchanged input cpu_affinity",
+    "unchanged input budget",
+    "unchanged input sources",
+    "unchanged input python",
+    "unchanged input qualified_seed",
+    "unchanged input seed_evidence",
+    "unchanged input seed_checkpoint",
+    "unchanged input seed_layout",
+    "unchanged input seed_assessment",
+    "unchanged input seed_manifest",
+    "unchanged input seed_archives",
+    "unchanged input original_theta0",
+    "unchanged input bank_root",
+    "unchanged input bank_manifest",
+    "unchanged input current_zero_reference",
+    "same21 original sources",
+    "exact2 new sources",
+    "new source pin joint_bias_core.py",
+    "new source pin run_joint_bias.py",
+    "byte-exact existing core.need",
+    "byte-exact existing core.sha",
+    "byte-exact existing core.pair",
+    "byte-exact existing core.canonical",
+    "byte-exact existing core.pixel_range",
+    "byte-exact existing core.preactivation_bounds",
+    "byte-exact existing core.observation_identity",
+    "byte-exact existing core.row_slots",
+    "byte-exact existing core.verify_full_tree_records",
+    "byte-exact existing runner.need",
+    "byte-exact existing runner.sha",
+    "byte-exact existing runner.canonical",
+    "byte-exact existing runner.parse",
+    "byte-exact existing runner.pair",
+    "byte-exact existing runner.fraction",
+    "byte-exact existing runner.regular",
+    "byte-exact existing runner.pin_read",
+    "byte-exact existing runner.library",
+    "byte-exact existing runner.observed",
+    "byte-exact existing runner.same_wrapper",
+    "byte-exact existing runner.load_originals",
+    "byte-exact existing runner.unpack_archive",
+    "byte-exact existing runner.reference_archives",
+    "byte-exact existing runner.baseline_video",
+    "byte-exact existing runner.probe_candidate",
+    "byte-exact existing runner.compare_objectives",
+    "whole source forward/reverse diff N7/core",
+    "whole source forward/reverse diff N7/runner",
+    "finite16..1024",
+    "exact one-event density",
+    "one frozen terminal per score",
+    "represented actual F32",
+    "actual delta remains guarded",
+    "origin cross terms retained",
+    "exact origin check in greedy",
+    "no skipped candidate revisit",
+    "aggregate step L2",
+    "full checkpoint radius independent match",
+    "whole early bytes",
+    "all unselected integer coordinates",
+    "every selected coordinate nonincrease",
+    "complete terminal SSE",
+    "frozen strict event realized",
+    "no unproved row separation",
+    "all actual leaf Q32",
+    "original full law guard",
+    "no LP work cap",
+    "complete current152 baseline byte equality",
+    "same actual opportunity counts",
+    "bounded frozen menu files",
+    "single failure retained",
+    "16times actual N6 upper goal",
+    "feasibility and gain condition separate",
+    "original96 retained",
+    "accounted zero new work types",
+    "no solver/candidate subprocess path",
+    "single complete candidate evaluation site",
+    "single joint probe site",
+    "frozen0LP1candidate",
+    "original budget unchanged",
+    "1225 exact signed disjoint aggregate norm identities",
+    "individually feasible orthogonal steps can violate joint radius",
+    "cross term may reduce original distance",
+    "unchanged triangle guarantee strictly inside1/8",
+    "3913 exact ties-even Q32 lower-bound cases",
+    "g>=3 crosses sufficient exact Q32 units",
+    "actual N6 solver selected only bias",
+    "independent scalar F32 reconstruct matches actual N6 exact delta"
+  ],
+  "finite_cases": {
+    "signed_disjoint_radius_identities": 1225,
+    "ties_even_Q32_bound": 3913,
+    "prior_actual_N6_F32_bias_reconstruction": 1
+  },
+  "function_delta": [
+    {
+      "name": "core",
+      "same": [
+        "need",
+        "sha",
+        "pair",
+        "canonical",
+        "pixel_range",
+        "preactivation_bounds",
+        "observation_identity",
+        "row_slots",
+        "verify_full_tree_records"
+      ],
+      "changed": [
+        "verify_video_probe"
+      ],
+      "added": [
+        "at149",
+        "exact_origin_units",
+        "choose_joint_events",
+        "write_bias_set"
+      ],
+      "removed": [
+        "choose_event",
+        "build_lp",
+        "write_one_row",
+        "_solve_child"
+      ]
+    },
+    {
+      "name": "runner",
+      "same": [
+        "need",
+        "sha",
+        "canonical",
+        "parse",
+        "pair",
+        "fraction",
+        "regular",
+        "pin_read",
+        "library",
+        "observed",
+        "same_wrapper",
+        "load_originals",
+        "unpack_archive",
+        "reference_archives",
+        "baseline_video",
+        "probe_candidate",
+        "compare_objectives"
+      ],
+      "changed": [
+        "single_actual_candidate",
+        "warm",
+        "publish",
+        "main"
+      ],
+      "added": [
+        "admit_pilot_reference"
+      ],
+      "removed": [
+        "adopt_child_file",
+        "lp_once"
+      ]
+    }
+  ],
+  "diffs": [
+    {
+      "old_key": "N6/core",
+      "new_key": "N7/core",
+      "hunk_count": 4,
+      "old_lines": 340,
+      "new_lines": 350,
+      "reconstruct_forward": true,
+      "reconstruct_reverse": true
+    },
+    {
+      "old_key": "N6/runner",
+      "new_key": "N7/runner",
+      "hunk_count": 7,
+      "old_lines": 483,
+      "new_lines": 516,
+      "reconstruct_forward": true,
+      "reconstruct_reverse": true
+    }
+  ],
+  "constraints": {
+    "same_thetaF": true,
+    "origin_theta0_radius": "1/8",
+    "joint_step_L2_cap": "84/1024",
+    "distinct_bias_rows": "16..1024",
+    "single_current_endpoint": true,
+    "failed_greedy_rows_revisited": false,
+    "no_retry_after_actual_failure": true,
+    "original96_unchanged": true,
+    "larger_gain_goal_separate": true
+  },
+  "not_claimed": {
+    "python_compile": false,
+    "N7_candidate": false,
+    "native": false,
+    "global_optimality": false,
+    "whole_head_F32_separability_proof": false
+  }
+}

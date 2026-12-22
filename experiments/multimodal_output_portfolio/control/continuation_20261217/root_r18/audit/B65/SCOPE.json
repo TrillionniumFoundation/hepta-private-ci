@@ -1,0 +1,426 @@
+{
+  "schema": "hepta-b65-proposed-static-audit-scope.v1",
+  "status": "proposed_only_pending_ROOT_scope_confirmation",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "formal_index": {
+    "bytes": 5003898,
+    "sha256": "bb63aaf56dd64e53c6633a2a9dbcf30b4ec4a03869307e366f37fb7f3a370541",
+    "git_blob": "d2286648e7f4832f7ef77fa74e59ec04641e8301"
+  },
+  "formal_coverage_before": 3193,
+  "fixed_total": 12636,
+  "remaining_before": 9443,
+  "metadata_tree_proof": "27a0564cfd223eed2be29200701f3e2cea308cba",
+  "file_count": 50,
+  "unique_blob_count": 50,
+  "source_bytes": 656874,
+  "formal_overlap": 0,
+  "semantic_coverage_awarded": 0,
+  "new_native_runs": 0,
+  "new_model_calls": 0,
+  "root_confirmation_required_before_new_source_audit": true,
+  "excluded_scope": "No cryptographic protection/algorithm weakness research; halt relevant source scope if such an objective appears. Standard repository identity/integration checks only.",
+  "files": [
+    {
+      "path": "scripts/format.py",
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+      "bytes": 18117,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "test_execution_and_lock_integrity"
+    },
+    {
+      "path": "scripts/just-shell.py",
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+      "bytes": 2030,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "test_execution_and_lock_integrity"
+    },
+    {
+      "path": "scripts/run-nextest.py",
+      "git_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595",
+      "bytes": 10206,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "test_execution_and_lock_integrity"
+    },
+    {
+      "path": "scripts/test_format_rustfmt.py",
+      "git_blob": "db0c392c4ebba71f4c323d11d36a2a9e8b15cff5",
+      "bytes": 6085,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "test_execution_and_lock_integrity"
+    },
+    {
+      "path": "scripts/test_hepta_format_scope.py",
+      "git_blob": "0abcbddba494508a02e5f7dba2a8b4d20244bde7",
+      "bytes": 24531,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "test_execution_and_lock_integrity"
+    },
+    {
+      "path": "scripts/test_run_nextest.py",
+      "git_blob": "cb540339db69ebc7a893129ff19406eb966af029",
+      "bytes": 12110,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "test_execution_and_lock_integrity"
+    },
+    {
+      "path": "scripts/verify_cargo_lock.py",
+      "git_blob": "e9d615718d6e070e7bfb34bb50a99b0463512e89",
+      "bytes": 4065,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "test_execution_and_lock_integrity"
+    },
+    {
+      "path": "scripts/test_verify_cargo_lock.py",
+      "git_blob": "b4ef5ac1d05e314e6652a7bb4763da291bf83eff",
+      "bytes": 2418,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "test_execution_and_lock_integrity"
+    },
+    {
+      "path": "scripts/hepta_workspace.py",
+      "git_blob": "a8294ebb54654363faaa7c862ca89f195bdd6734",
+      "bytes": 13245,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "workspace_ownership_and_provenance"
+    },
+    {
+      "path": "scripts/hepta_repository_controls.py",
+      "git_blob": "aff1ea6fef0485119c853cd5f4ea8f799f4a7327",
+      "bytes": 15509,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "workspace_ownership_and_provenance"
+    },
+    {
+      "path": "scripts/hepta_workflow_commands.py",
+      "git_blob": "68290ab2ce0df6fb0991d378e01c392546b7afb2",
+      "bytes": 5225,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "workspace_ownership_and_provenance"
+    },
+    {
+      "path": "scripts/test_hepta_workspace.py",
+      "git_blob": "3529252f163481e4072b16d71443c892cacdf8a5",
+      "bytes": 28436,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "workspace_ownership_and_provenance"
+    },
+    {
+      "path": "scripts/test_hepta_workspace_inheritance.py",
+      "git_blob": "583ba526cdb30bc735997be28cd3853330bfac1a",
+      "bytes": 8404,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "workspace_ownership_and_provenance"
+    },
+    {
+      "path": "scripts/test_hepta_workspace_ownership.py",
+      "git_blob": "f9fda92576c7f918c156d0dfa0cbab9996bed814",
+      "bytes": 3979,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "workspace_ownership_and_provenance"
+    },
+    {
+      "path": "scripts/test_hepta_repository_controls.py",
+      "git_blob": "d3fedb0efcf6e254ead3fd0012aac3a33671e66e",
+      "bytes": 11994,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "workspace_ownership_and_provenance"
+    },
+    {
+      "path": "scripts/test_hepta_workflow_commands.py",
+      "git_blob": "01ba3c6a4d0b132cca67c9e857df835b42442465",
+      "bytes": 7028,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "workspace_ownership_and_provenance"
+    },
+    {
+      "path": "scripts/test_hepta_preflight_logging.py",
+      "git_blob": "0a8e35db8169aa8338c10bef82931ff714315bd0",
+      "bytes": 3704,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "workspace_ownership_and_provenance"
+    },
+    {
+      "path": "scripts/test_hepta_verification_profiles.py",
+      "git_blob": "fc6a0fdb4f85697f4c1c33a00c56add11655d99b",
+      "bytes": 5034,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "workspace_ownership_and_provenance"
+    },
+    {
+      "path": "scripts/test_hepta_cognitive_migration_checkout.py",
+      "git_blob": "407cf67eca34a3811c354d39cbb7ea910bde2337",
+      "bytes": 3811,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "workspace_ownership_and_provenance"
+    },
+    {
+      "path": "scripts/test_hepta_candidate_transport_workflow.py",
+      "git_blob": "3845ba26e76c791f38a2a40a1662951d92063407",
+      "bytes": 8931,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "workspace_ownership_and_provenance"
+    },
+    {
+      "path": "scripts/test_hepta_cleanup_consumers.py",
+      "git_blob": "940b2b96267f6bb274aeb7f7dc44c17008ae5ae5",
+      "bytes": 7236,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "workspace_ownership_and_provenance"
+    },
+    {
+      "path": "scripts/test_hepta_cleanup_history.py",
+      "git_blob": "2c4f6d6779a58daf3078450ed316d71a01d1518f",
+      "bytes": 3807,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "workspace_ownership_and_provenance"
+    },
+    {
+      "path": "scripts/hepta-cns.py",
+      "git_blob": "f11790c8c8abd650106c297d3365181b19477cfe",
+      "bytes": 21168,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "research_closure_and_objective_evidence"
+    },
+    {
+      "path": "scripts/hepta-gap-closure.py",
+      "git_blob": "89a177904210c55ca965a234043f32184c15a3b0",
+      "bytes": 45680,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "research_closure_and_objective_evidence"
+    },
+    {
+      "path": "scripts/hepta_integration_diagnostics.py",
+      "git_blob": "562be8375c40e29a614bf4631edd159dc36d5915",
+      "bytes": 8050,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "research_closure_and_objective_evidence"
+    },
+    {
+      "path": "scripts/hepta-lane-b-truth.py",
+      "git_blob": "59f6076d7a5b1235267359c6b74da4abc3226908",
+      "bytes": 32076,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "research_closure_and_objective_evidence"
+    },
+    {
+      "path": "scripts/hepta-lane-d-semantic-conformance.py",
+      "git_blob": "75d3d73120bbbcb968d8dbf737940e1f46e1378e",
+      "bytes": 18852,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "research_closure_and_objective_evidence"
+    },
+    {
+      "path": "scripts/hepta-lane-e-closure.py",
+      "git_blob": "2fc7177409691a643b48a3d39be9e4f7eae05953",
+      "bytes": 32130,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "research_closure_and_objective_evidence"
+    },
+    {
+      "path": "scripts/hepta-technical-closure.py",
+      "git_blob": "7bc0531996ed1bfca59a9e3f97785e20f6329a00",
+      "bytes": 38710,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "research_closure_and_objective_evidence"
+    },
+    {
+      "path": "scripts/hepta-technical-receipts.py",
+      "git_blob": "4c0514d1ee33b298145c5961fe8fc4602c551723",
+      "bytes": 2742,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "research_closure_and_objective_evidence"
+    },
+    {
+      "path": "scripts/hepta_ledger_scale.py",
+      "git_blob": "64e9425afa872f0ea755d2f70b2c45e96527c22d",
+      "bytes": 4464,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "research_closure_and_objective_evidence"
+    },
+    {
+      "path": "scripts/hepta_module_views.py",
+      "git_blob": "94af0ac26b5649fc8a7bf8351ceb4e1bbadd561f",
+      "bytes": 3984,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "research_closure_and_objective_evidence"
+    },
+    {
+      "path": "scripts/test_hepta_gap_closure.py",
+      "git_blob": "d280d1ff3ee5c8c27f48d9a5c04e55370b8b8b60",
+      "bytes": 25291,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "research_closure_and_objective_evidence"
+    },
+    {
+      "path": "scripts/test_hepta_integration_feedback.py",
+      "git_blob": "330ed782fd9382d158bcf696ce944365012deb1d",
+      "bytes": 10524,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "research_closure_and_objective_evidence"
+    },
+    {
+      "path": "scripts/test_hepta_lane_b_truth.py",
+      "git_blob": "37d82a205972f0db8e8c2910e49bae72f79beb01",
+      "bytes": 8559,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "research_closure_and_objective_evidence"
+    },
+    {
+      "path": "scripts/test_hepta_lane_d_scope.py",
+      "git_blob": "ebfe0a79f51138ee3c97c488381b74e249750253",
+      "bytes": 19713,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "research_closure_and_objective_evidence"
+    },
+    {
+      "path": "scripts/test_hepta_lane_e_registry.py",
+      "git_blob": "86185ebf77bcf6b7bffd3da657be166778a94d83",
+      "bytes": 7378,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "research_closure_and_objective_evidence"
+    },
+    {
+      "path": "scripts/test_hepta_ledger_scale.py",
+      "git_blob": "e7db0d33ddc850beca9ff63cd23cc862136fd66b",
+      "bytes": 1493,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "research_closure_and_objective_evidence"
+    },
+    {
+      "path": "scripts/test_hepta_objective_contracts.py",
+      "git_blob": "e4f07e6483a2946a5b6f74764621fcf24f989afb",
+      "bytes": 2935,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "research_closure_and_objective_evidence"
+    },
+    {
+      "path": "scripts/test_hepta_module_status_facts.py",
+      "git_blob": "9e0aae381d10890eb753f49d8077a1998060e174",
+      "bytes": 2475,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "research_closure_and_objective_evidence"
+    },
+    {
+      "path": "scripts/hepta-implementation-dossiers.py",
+      "git_blob": "ae8ba16a6e7263978297981e7925693a59649176",
+      "bytes": 20264,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "implementation_identity_and_membership"
+    },
+    {
+      "path": "scripts/hepta-implementation-maps.py",
+      "git_blob": "014dba8dba70170d677bcb563f2dcae554b1e7a3",
+      "bytes": 70135,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "implementation_identity_and_membership"
+    },
+    {
+      "path": "scripts/hepta_metadata.py",
+      "git_blob": "8ab62f157be3d4e2d4ebc928ce479994b8af45c5",
+      "bytes": 1235,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "implementation_identity_and_membership"
+    },
+    {
+      "path": "scripts/hepta_module_catalog.py",
+      "git_blob": "071adca18815bcda0b5486bde3c3d14b8b451612",
+      "bytes": 1548,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "implementation_identity_and_membership"
+    },
+    {
+      "path": "scripts/hepta_module_doc_metadata.py",
+      "git_blob": "3fc137454706e3bc1c2b51e523af020dfb7cd563",
+      "bytes": 3747,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "implementation_identity_and_membership"
+    },
+    {
+      "path": "scripts/test_hepta_implementation_git_environment.py",
+      "git_blob": "332829bb183e5e755c05e56ab73c0da4ae6bd55c",
+      "bytes": 6453,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "implementation_identity_and_membership"
+    },
+    {
+      "path": "scripts/test_hepta_implementation_identity.py",
+      "git_blob": "01b7a34a0da284fe895c758aff79502e4f3f939e",
+      "bytes": 7449,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "implementation_identity_and_membership"
+    },
+    {
+      "path": "scripts/test_hepta_implementation_maps.py",
+      "git_blob": "bc249f006ca06c5e0a0e7428aa9bed957506be6e",
+      "bytes": 46570,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "implementation_identity_and_membership"
+    },
+    {
+      "path": "scripts/test_hepta_module_projection_membership.py",
+      "git_blob": "58f6e2970af31608187b43eb898775b200444ed7",
+      "bytes": 6636,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "implementation_identity_and_membership"
+    },
+    {
+      "path": "scripts/test_hepta_metadata.py",
+      "git_blob": "8eabf889169a4233e97b95f356a21e810d35e446",
+      "bytes": 708,
+      "tree_path": "scripts",
+      "tree_sha": "2661df995939139e770bd27adac33042f36d7af5",
+      "group": "implementation_identity_and_membership"
+    }
+  ]
+}

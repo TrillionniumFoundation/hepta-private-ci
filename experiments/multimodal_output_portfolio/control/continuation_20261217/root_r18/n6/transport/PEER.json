@@ -1,0 +1,103 @@
+{
+  "schema": "n6.fixed-deflate.finite-static-peer.v1",
+  "reviewer": "independent_review",
+  "source": {
+    "git_blob": "f7a90750f72044c3c2dbb5b9a1725821ade330ce",
+    "bytes": 8554,
+    "sha256": "864c8baf5d7676fad150cb49957ca782bc49642238e4f2f33b95f3e2412bea13"
+  },
+  "H_PROCESS": {
+    "git_blob": "907f383a8929ee6690671737241e4984f5b57f13",
+    "bytes": 9404,
+    "sha256": "84db9bfa61dda24a008cb6ff11517025905c2fefa9e8745c600df6930866c0ac"
+  },
+  "scope": "Full script and actual H request read; no source ZIP contents received in this peer and decoder not independently reviewed",
+  "conclusion": "No new static blocker to ROOT's bounded native transport attempt",
+  "semantics": [
+    "Python stdlib API usage and raw-DEFLATE compression/decompression calls are compatible with the stated modern Python interpreter; no execution is claimed.",
+    "Only exact eight pinned warm ZIP paths plus pinned source manifest are read; each input is full-hashed with stable stat, then independently full-read/post-hashed after compression. Source paths have no writes.",
+    "Writes are limited to eight nonexpanding 00..07.deflate files and <=64KiB TRANSPORT.json under the unique fresh root, all with exclusive creation and fsync; no archive extraction, model call, branch or shell operation exists.",
+    "8,828,495 source bytes are processed sequentially in roughly 1.1MiB buffers; standard zlib memory requirements appear compatible with 128MiB, but actual peak memory and runtime remain native observations.",
+    "The inner 24s deadline/CPU24:25 and H30s are retained. Completion publication is after the last inner timing check; ROOT must use final H status/telemetry, not only before_publication counters. A hard termination or pre-try fresh-root failure can lack TRANSPORT.json and must remain incomplete.",
+    "Each output file is fsynced, but directory entries are not independently fsynced; no crash-durable directory-publication claim is granted."
+  ],
+  "actual_pure_JS_binding_checks": [
+    {
+      "id": "inline_source_exact",
+      "passed": true
+    },
+    {
+      "id": "python_isolated_no_bytecode",
+      "passed": true
+    },
+    {
+      "id": "desktop",
+      "passed": true
+    },
+    {
+      "id": "30s",
+      "passed": true
+    },
+    {
+      "id": "1cpu",
+      "passed": true
+    },
+    {
+      "id": "128MiB",
+      "passed": true
+    },
+    {
+      "id": "fixed_python",
+      "passed": true
+    },
+    {
+      "id": "cwd_root",
+      "passed": true
+    },
+    {
+      "id": "nice15",
+      "passed": true
+    },
+    {
+      "id": "fresh_root",
+      "passed": true
+    },
+    {
+      "id": "xb_outputs",
+      "passed": true
+    },
+    {
+      "id": "no_subprocess",
+      "passed": true
+    },
+    {
+      "id": "no_zip_extraction",
+      "passed": true
+    },
+    {
+      "id": "post_source",
+      "passed": true
+    },
+    {
+      "id": "lossless_roundtrip",
+      "passed": true
+    },
+    {
+      "id": "no_expansion",
+      "passed": true
+    },
+    {
+      "id": "output_aggregate",
+      "passed": true
+    },
+    {
+      "id": "fixed_strategy",
+      "passed": true
+    }
+  ],
+  "H_calls": 0,
+  "native_runs": 0,
+  "ref_changes": 0,
+  "source_zip_received": false,
+  "decoder_peer": false
+}

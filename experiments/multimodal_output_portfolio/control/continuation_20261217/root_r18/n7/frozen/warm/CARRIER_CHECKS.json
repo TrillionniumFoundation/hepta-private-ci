@@ -1,0 +1,124 @@
+{
+  "schema": "N7.finite-carrier-static-checks.v1",
+  "inputs": [
+    {
+      "key": "N7/bootstrap",
+      "git_blob": "533ebfd41dfbc6fe55c8c11d3cba2f1420200c2a",
+      "bytes": 7706,
+      "sha256": "6ea003b543d0ffd9e77c0c85f606be368976c438d8d344f8d5b9710f237e99e5",
+      "normal_fullfetch": true
+    },
+    {
+      "key": "N7/bundle",
+      "git_blob": "0e9da4a22ea745d2713a2f2c65f4ca060f3a0b25",
+      "bytes": 81794,
+      "sha256": "760388672ffec09e898de707209cccd011dbcce6ef8685496a46eae3c83197ef",
+      "normal_fullfetch": true
+    },
+    {
+      "key": "N7/process",
+      "git_blob": "4a14fb759a603bb95ae31ed9124ad47eae8613d9",
+      "bytes": 103458,
+      "sha256": "ea12301c79aea32112753f25dcd22efac0ea66f7c5c0e1907085752836d1bc01",
+      "normal_fullfetch": true
+    },
+    {
+      "key": "N7/input",
+      "git_blob": "c38adcbdd403bbc9150f18234bd74191e71f7043",
+      "bytes": 21099,
+      "sha256": "d543c5429d49bfaa0e1cf5469c7eaa2679079f555604c3ca1c05f0689cce44c6",
+      "normal_fullfetch": true
+    }
+  ],
+  "checks_passed": 42,
+  "checks": [
+    "only ROOT can launch; author execution0",
+    "whole inline metadata bundle identical",
+    "exact bootstrap and argv pins",
+    "isolated metadata interpreter",
+    "same original ROOT native host and entry",
+    "same native resource envelope",
+    "complete bounded stdin/request",
+    "exact3 inline new files",
+    "complete member INPUT.json",
+    "complete member source/joint_bias_core.py",
+    "complete member source/run_joint_bias.py",
+    "exact frozen INPUT member",
+    "INPUT binds member joint_bias_core.py",
+    "INPUT binds member run_joint_bias.py",
+    "10 metadata-string locations reverse to original successful N6 bootstrap",
+    "fresh create-only root",
+    "create-only new files",
+    "two syntax-only compiles before stage",
+    "3GiB256inodes private capacity",
+    "new private TMP0700",
+    "actual tempfile routing",
+    "own native cgroup only",
+    "own swap0 only",
+    "no resource expansion",
+    "same fixedCPU5",
+    "environment loader overrides removed",
+    "no LP child permitted",
+    "new exact scientific endpoint",
+    "privateTMP before first child",
+    "no fabricated final resource requirement",
+    "unchanged budget work_cpu",
+    "unchanged budget work_wall",
+    "unchanged budget publish_cpu",
+    "unchanged budget publish_wall",
+    "unchanged budget memory_bytes",
+    "unchanged budget swap_bytes",
+    "unchanged budget cpu_quota_percent",
+    "unchanged budget total_output_bytes",
+    "unchanged budget single_file_bytes",
+    "unchanged budget total_input_bytes",
+    "unchanged budget service_seconds",
+    "conservative max2048-row menu ASCII bound under original8MiB"
+  ],
+  "bootstrap_exact_replacements": [
+    {
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-event-one-row-v1",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1",
+      "count": 1
+    },
+    {
+      "before": "one-head-event-bundle.v1",
+      "after": "joint-bias-event-bundle.v1",
+      "count": 1
+    },
+    {
+      "before": "video-head-one-row-event-execution.v1",
+      "after": "video-bias-joint-event-execution.v1",
+      "count": 1
+    },
+    {
+      "before": "head_event_core.py",
+      "after": "joint_bias_core.py",
+      "count": 2
+    },
+    {
+      "before": "run_head_event.py",
+      "after": "run_joint_bias.py",
+      "count": 3
+    },
+    {
+      "before": "one-head-event-bootstrap.v1",
+      "after": "joint-bias-event-bootstrap.v1",
+      "count": 1
+    },
+    {
+      "before": "scientific_parent_and_one_LP_child_same_H_unit=True",
+      "after": "scientific_parent_same_H_unit=True,LP_child_limit=0",
+      "count": 1
+    }
+  ],
+  "menu_bound": {
+    "per_row_conservative_fraction_string_digits": 400,
+    "maximum_rows_per_menu": 2048,
+    "bounded_bytes": 4276224,
+    "original_cap": 8388608,
+    "reason": "F32 delta denominators divide2^149; squared score rational sizes are far below400 decimal digits. This is a formatting control, not an actual event or success receipt."
+  },
+  "scope": "Normal Git/full-string identity and finite metadata/control checks only. Author performed no Python compiler, H/native/model/solver work, no candidate, no new actual run and no refs.",
+  "original_terminal_required_before_any_success": true
+}

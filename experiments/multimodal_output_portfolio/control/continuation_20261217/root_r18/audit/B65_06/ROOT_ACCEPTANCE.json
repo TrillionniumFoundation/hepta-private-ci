@@ -1,0 +1,116 @@
+{
+  "schema": "b65-marker-product-root-acceptance.v1",
+  "accepted": true,
+  "checks": [
+    {
+      "id": "actual116zero_errors_failures_skips",
+      "passed": true
+    },
+    {
+      "id": "old_three_expected_assertion_failures",
+      "passed": true
+    },
+    {
+      "id": "full_old_log_three_tests",
+      "passed": true
+    },
+    {
+      "id": "full_new_log_116_tests",
+      "passed": true
+    },
+    {
+      "id": "source_original_unchanged",
+      "passed": true
+    },
+    {
+      "id": "format_exit0_and_gate",
+      "passed": true
+    },
+    {
+      "id": "same_exact_tested_formatted_bytes",
+      "passed": true
+    },
+    {
+      "id": "zero_post_format_test_body_runs",
+      "passed": true
+    },
+    {
+      "id": "product_exact_scripts/hepta-implementation-maps.py",
+      "passed": true
+    },
+    {
+      "id": "product_exact_scripts/test_hepta_closed_world_evidence.py",
+      "passed": true
+    },
+    {
+      "id": "native_formatter_complete",
+      "passed": true
+    },
+    {
+      "id": "formatter_logs_whole",
+      "passed": true
+    }
+  ],
+  "old_control": {
+    "job": "1a29b674382-d253-70cb",
+    "expected_failures": 3
+  },
+  "candidate_tests": {
+    "errors": 0,
+    "failures": 0,
+    "run": 116,
+    "skips": 0
+  },
+  "format": {
+    "job": "1a29b74d348-d253-71c7",
+    "exit_code": 0,
+    "files_equal_tested": true,
+    "test_body_reexecutions": 0,
+    "official_private_uv": {
+      "binary_member": "uv-0.14.0.data/scripts/uv",
+      "catalog": {
+        "bytes": 28236,
+        "sha256": "5a9e3e9d3118ca6c0d54abf40477654e71a572ce89cbb2fa5e5c79f1c534e0b4"
+      },
+      "catalog_url": "https://pypi.org/pypi/uv/0.14.0/json",
+      "private_root_only": true,
+      "system_environment_modified": false,
+      "version": "0.14.0",
+      "wheel_bytes": 17846710,
+      "wheel_filename": "uv-0.14.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "wheel_sha256": "db600d1278ae358b79cad74f956e1e147a9d234303dbf67c2749bb9f0446bb66",
+      "wheel_url": "https://files.pythonhosted.org/packages/82/2e/71128f4d8235d7d82560f0c9ab305f26880a2122e4402f464dff7aae14f1/uv-0.14.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    }
+  },
+  "product_paths": [
+    "scripts/hepta-implementation-maps.py",
+    "scripts/test_hepta_closed_world_evidence.py"
+  ],
+  "product_pins": {
+    "scripts/hepta-implementation-maps.py": {
+      "bytes": 70878,
+      "sha256": "de5a712e27ce034b5ff6fcd6f8f6eaf24632eb580d00150defe9f284004622d3"
+    },
+    "scripts/test_hepta_closed_world_evidence.py": {
+      "bytes": 3325,
+      "sha256": "9c31305972b7a42695010a23b5fa4e405b2d450f4a1bd98b579250e2c95058f1"
+    }
+  },
+  "evidence": {
+    "tests": "53f0039c0fb958de848238f1ed57614da18bfad5",
+    "full_old_log": "9254eea1e07c54a5d4c8bed67144769a061c76db",
+    "full_test_log": "7044f3f35de009830765a9db17f582db37aef961",
+    "format": "04b8e1bf76cb6ae546ee7b0c3219681cb2994aed",
+    "format_status": "03713c0071edafb4ca7fed632eb6ac2b2fabade1"
+  },
+  "historical_unknown_job": {
+    "job": "1a29b5f8f3f-d253-704f",
+    "retired_unobserved": true,
+    "historical_execution_unknown": true,
+    "new_attempt_used_fresh_root": true
+  },
+  "limits": [
+    "116 named Python regressions on exact affected R17 source/support blobs inside isolated fixed-base clones; no whole-repository or Docker qualification claim.",
+    "Original missing-uv and wrong wheel-selector failures remain preserved; no test was rerun after formatting."
+  ]
+}

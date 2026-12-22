@@ -1,0 +1,564 @@
+{
+  "schema": "N7.unbound-cold.independent-static-peer.v1",
+  "reviewer": "/root/independent_review",
+  "verdict": "ACCEPT_STATIC_UNBOUND_CANDIDATE_NO_NEW_BLOCKER; actual warm binding and original cold native acceptance remain pending",
+  "candidate_delivery": {
+    "git_blob": "a9238b93df1c48ca9dcb2975bd5001989cb26e25",
+    "bytes": 4300,
+    "sha256": "6154542f3aebe0fd864dfc8a67dfa74a7b240d3868908fafb281a8658f90a1b0",
+    "payload_count": 5,
+    "payload_bytes": 74905
+  },
+  "concise_conclusion_zh": "完整复核未发现新增静态阻碍。该包仍是 warm_run=null 的不可执行候选，不能据此宣称 N7 warm 或 cold 成功。保留同一个实际 warm 端点的 cold 独立重建、完整16件科学产物字节比较、原96项/584坐标门、独立16倍目标；不新增扫描、LP、VJP、chart、重选或自动采用。",
+  "authorization": {
+    "normal_Git_blob_reads_and_one_peer_write": true,
+    "H_calls": 0,
+    "native_calls": 0,
+    "Python_compile_or_execution": 0,
+    "model_calls": 0,
+    "LP_calls": 0,
+    "VJP_calls": 0,
+    "branch_or_ref_changes": 0,
+    "source_edits": 0,
+    "positive_synthetic_warm_receipts": 0,
+    "generated_bound_cold_requests": 0,
+    "actual_N7_warm_result_received_by_reviewer": false
+  },
+  "readset": {
+    "object_count": 16,
+    "complete_object_bytes": 403504,
+    "objects": [
+      {
+        "name": "cold_DEL",
+        "git_blob": "a9238b93df1c48ca9dcb2975bd5001989cb26e25",
+        "bytes": 4300,
+        "sha256": "6154542f3aebe0fd864dfc8a67dfa74a7b240d3868908fafb281a8658f90a1b0",
+        "whole_normal_object_available": true,
+        "semantic_method": "complete normal blob; entire manifest semantics"
+      },
+      {
+        "name": "cold_runner",
+        "git_blob": "2b1034a7f194b3458d86710ea54a0fe196a5a9a5",
+        "bytes": 27620,
+        "sha256": "18f480661f125990aaba2d3e09e9ca206c362ef18e5a8036eadf74fe4246b340",
+        "whole_normal_object_available": true,
+        "semantic_method": "complete source lines1–368; all functions and exact before/after diff"
+      },
+      {
+        "name": "cold_INPUT_template",
+        "git_blob": "6dc29e1e93ffdb0f98b250c60e50b9d54bf16127",
+        "bytes": 22239,
+        "sha256": "d61bf664ec7684f59474a2c6f540596117f10fec2ebe502d5acb1819a264f3dd",
+        "whole_normal_object_available": true,
+        "semantic_method": "complete JSON fields; exact16 shared fields against previously reviewed warm INPUT plus every changed/added field"
+      },
+      {
+        "name": "cold_bootstrap",
+        "git_blob": "d83535e4a8e87d1e29ba97c3cdd2e8ac76a3dfc8",
+        "bytes": 7725,
+        "sha256": "6a54b13e2de56963c1c2bcac43a8bd7def6ff09bb2308b5e049087e8168d6401",
+        "whole_normal_object_available": true,
+        "semantic_method": "complete source lines1–123; exact7 changed lines against final N6"
+      },
+      {
+        "name": "cold_binder",
+        "git_blob": "fb1e1609211fd6e3b11f6892271f2007faa4ea2e",
+        "bytes": 13668,
+        "sha256": "544151b431cee88613828e20157755a528ee2a1c688ce69454b55bd0ed61e25a",
+        "whole_normal_object_available": true,
+        "semantic_method": "complete source lines1–141; exact before/after diff and5 rejecting-only actual JS calls"
+      },
+      {
+        "name": "author_static_checks",
+        "git_blob": "9cde2f0dc3c812c354062b30dff994f0c88eb083",
+        "bytes": 3653,
+        "sha256": "8aed7f71fe8e8bd7ab1c896a82b0f7aa6d8c588b56a124e3a5bac10d0e5af56d",
+        "whole_normal_object_available": true,
+        "semantic_method": "entire author report; author44 checks not counted as peer checks"
+      },
+      {
+        "name": "N6_final_cold_runner",
+        "git_blob": "74a41949d2cd4139c84aa338f257904b0efb1b00",
+        "bytes": 24561,
+        "sha256": "05b1eca270f5880c1de702ad56963e771ffa951347409e850bb32710faf109ae",
+        "whole_normal_object_available": true,
+        "semantic_method": "complete normal before source; exact complete diff plus unchanged-function equivalence to fully reviewed after source"
+      },
+      {
+        "name": "N6_final_cold_bootstrap",
+        "git_blob": "2d4156c77fb29c11e573b675d43ca866ba32bf74",
+        "bytes": 7726,
+        "sha256": "5e45876d5a4d21abd06ebfd4e579254199d22be2474e95b10bd7c8ae26c7e09e",
+        "whole_normal_object_available": true,
+        "semantic_method": "complete normal before source; exact7-line reversible comparison"
+      },
+      {
+        "name": "N6_final_cold_binder",
+        "git_blob": "3197e9feef50350cea0c85de6b7413c38af530e3",
+        "bytes": 12983,
+        "sha256": "6bedfe5f0aed1651e526b7c13485fc3102009e99b1f0778007cdea51d8b5246e",
+        "whole_normal_object_available": true,
+        "semantic_method": "complete normal before source; full changed-line review and unchanged integrity/control comparison"
+      },
+      {
+        "name": "N7_warm_core",
+        "git_blob": "70f073cf80b9fd8cbb360907274ba2d7f080ba8a",
+        "bytes": 21730,
+        "sha256": "db6de504583f3a49935083e0d7233df21ab8d0806e825cff5d1806e5c0463685",
+        "whole_normal_object_available": true,
+        "semantic_method": "reused full semantic review in warm peer60cf98; exact immutable cold import pin"
+      },
+      {
+        "name": "N7_warm_runner",
+        "git_blob": "7d01fdbf6f9874e304b9cf5b9bf0daee9f0f546f",
+        "bytes": 34411,
+        "sha256": "37131773acb9ef1db058cbde9ac763873a5824b24d5184646ee3ba94234b0385",
+        "whole_normal_object_available": true,
+        "semantic_method": "reused full semantic review in warm peer60cf98; exact immutable cold import pin"
+      },
+      {
+        "name": "N7_warm_INPUT",
+        "git_blob": "c38adcbdd403bbc9150f18234bd74191e71f7043",
+        "bytes": 21099,
+        "sha256": "d543c5429d49bfaa0e1cf5469c7eaa2679079f555604c3ca1c05f0689cce44c6",
+        "whole_normal_object_available": true,
+        "semantic_method": "previous complete warm review; entire field-wise template comparison here"
+      },
+      {
+        "name": "N7_warm_PROCESS",
+        "git_blob": "4a14fb759a603bb95ae31ed9124ad47eae8613d9",
+        "bytes": 103458,
+        "sha256": "ea12301c79aea32112753f25dcd22efac0ea66f7c5c0e1907085752836d1bc01",
+        "whole_normal_object_available": true,
+        "semantic_method": "previous complete carrier review; original source/INPUT/request/nonce/idempotency reference here"
+      },
+      {
+        "name": "prior_independent_warm_peer",
+        "git_blob": "60cf98e2a749098120734b7e63647b0dc81a3ffa",
+        "bytes": 27787,
+        "sha256": "1b011dd991bb06d59af5cd45c49bc1872c499fa4684df28ab8d81002cc83fd7b",
+        "whole_normal_object_available": true,
+        "semantic_method": "existing own normal peer reused, not native evidence"
+      },
+      {
+        "name": "N6_actual_warm_reference",
+        "git_blob": "02f9c23a3ef26d709088b52ee4293359e4853d3b",
+        "bytes": 33630,
+        "sha256": "4461b099d05b072eb64eb9f526104cbd5bf7c4160db9d65b9cd6596d0400e663",
+        "whole_normal_object_available": true,
+        "semantic_method": "existing complete normal actual result; exact result.comparison interval reread for independent16x target; no native reexecution"
+      },
+      {
+        "name": "original_runtime",
+        "git_blob": "9f8b919a392d5c6988f5ba4410a07c72064e3b77",
+        "bytes": 36914,
+        "sha256": "1ba7eb6d194f7dda8b81bb7234ab5c4f4e6d960c3e68cd89ee0f4dc5836b0a22",
+        "whole_normal_object_available": true,
+        "semantic_method": "previous relevant source review; lines1–45 reread here, exact original BUDGETS.cold confirmed"
+      }
+    ],
+    "coverage_note": "Whole reception and identity checks are not treated as semantic review. New cold runner/bootstrap/binder were read completely. Template fields were fully accounted for through exact equality with the previously reviewed warm INPUT and complete changed-field review. Reused warm semantics are explicitly attributed to the earlier peer, not re-counted as native verification."
+  },
+  "comparisons": {
+    "exact_before_after": {
+      "runner": {
+        "old_physical_lines": 329,
+        "new_physical_lines": 368,
+        "removed_lines": 50,
+        "added_lines": 89,
+        "before_and_after_exactly_reconstructed": true,
+        "full_context_diff_reviewed": true
+      },
+      "bootstrap": {
+        "old_physical_lines": 123,
+        "new_physical_lines": 123,
+        "removed_lines": 7,
+        "added_lines": 7,
+        "before_and_after_exactly_reconstructed": true,
+        "full_context_diff_reviewed": true
+      },
+      "binder": {
+        "old_physical_lines": 135,
+        "new_physical_lines": 141,
+        "removed_lines": 18,
+        "added_lines": 24,
+        "before_and_after_exactly_reconstructed": true,
+        "full_context_diff_reviewed": true
+      }
+    },
+    "runner_function_equivalence": [
+      {
+        "name": "need",
+        "new_start": 8,
+        "new_end": 9,
+        "old_start": 8,
+        "identical": true
+      },
+      {
+        "name": "sha",
+        "new_start": 10,
+        "new_end": 10,
+        "old_start": 10,
+        "identical": true
+      },
+      {
+        "name": "parse",
+        "new_start": 11,
+        "new_end": 17,
+        "old_start": 11,
+        "identical": true
+      },
+      {
+        "name": "regular",
+        "new_start": 18,
+        "new_end": 27,
+        "old_start": 18,
+        "identical": true
+      },
+      {
+        "name": "pin_read",
+        "new_start": 28,
+        "new_end": 31,
+        "old_start": 28,
+        "identical": true
+      },
+      {
+        "name": "library",
+        "new_start": 32,
+        "new_end": 35,
+        "old_start": 32,
+        "identical": true
+      },
+      {
+        "name": "identity",
+        "new_start": 36,
+        "new_end": 36,
+        "old_start": 36,
+        "identical": true
+      },
+      {
+        "name": "verify_warm",
+        "new_start": 37,
+        "new_end": 161,
+        "old_start": 37,
+        "identical": false
+      },
+      {
+        "name": "baseline_observations",
+        "new_start": 162,
+        "new_end": 194,
+        "old_start": 129,
+        "identical": true
+      },
+      {
+        "name": "replay",
+        "new_start": 195,
+        "new_end": 277,
+        "old_start": 162,
+        "identical": false
+      },
+      {
+        "name": "publish",
+        "new_start": 278,
+        "new_end": 310,
+        "old_start": 239,
+        "identical": true
+      },
+      {
+        "name": "main",
+        "new_start": 311,
+        "new_end": 369,
+        "old_start": 272,
+        "identical": false
+      }
+    ],
+    "unchanged_template_fields": [
+      "cpu_affinity",
+      "sources",
+      "python",
+      "qualified_seed",
+      "seed_evidence",
+      "seed_checkpoint",
+      "seed_layout",
+      "seed_assessment",
+      "seed_manifest",
+      "seed_archives",
+      "original_theta0",
+      "bank_root",
+      "bank_manifest",
+      "current_zero_reference",
+      "selection",
+      "pilot_reference"
+    ],
+    "changed_template_fields": [
+      "schema",
+      "phase",
+      "budget",
+      "task_root",
+      "output_root",
+      "event_sources",
+      "dispatch_authority",
+      "warm_libraries",
+      "original_warm_event_plan",
+      "warm_original_input",
+      "warm_run",
+      "cold_plan"
+    ],
+    "removed_warm_only_field": "event_plan is retained exactly as original_warm_event_plan; the cold menu is separate",
+    "N6_reuse_limit": "N6 final cold source compatibility is established by exact source comparison. N6 historical success is not a substitute for any N7 original execution."
+  },
+  "semantic_findings": [
+    {
+      "id": "COLD-01",
+      "status": "static_accepted",
+      "source": "runner1–36,311–348; bootstrap1–72; binder34–49",
+      "finding": "The template contains no bound warm artifacts. Both bootstrap and runner reject non-dict warm_run; bootstrap rejects it before mkdir or any child/model import. Fixed canonical owned new root, no symlink/existing-root adoption, exclusive file writes and exact bytes/SHA checks are retained. Source-entry and INPUT identities are frozen. Binding requires exact final source/template texts, so unreviewed after-source cannot silently pass this binder."
+    },
+    {
+      "id": "COLD-02",
+      "status": "static_accepted_with_ROOT_original_terminal_required",
+      "source": "runner37–160; binder43–109",
+      "finding": "Actual whole original warm INPUT, RESULT, MANIFEST, RUNTIME, checkpoint/layout/edit, event selection, six complete menu chunks, two guards, operation ledger and eight ZIPs are pinned/read. Every consumed artifact must agree with the actual manifest. Shared sources, bank, original theta0, qualified thetaF, original evidence, pilot reference and selection contract are identical. Scientific accepted status, all96 quality positions, complete/domain/law/count predicates, positive-probability Q32 improvement, mean/NDU/fee guards and operation bounds are required. No actual warm outcome was supplied to this peer."
+    },
+    {
+      "id": "COLD-03",
+      "status": "static_accepted",
+      "source": "runner112–141,195–224",
+      "finding": "Cold validates the original six saved menu pages and original unique ranks/selection/skips; it does not regenerate or rerank the menu. Only previously frozen16–1024 selected rows are reconstructed. core.write_bias_set independently computes represented F32 biases and the full original-theta0 radius, then checkpoint/layout/edit bytes must equal original warm. Every selected event is checked against independently rebuilt baseline observation, integer target, old integer, original context/payload/count and guaranteed SSE drop. There is one replay call and one endpoint reconstruction, with no fallback or next candidate."
+    },
+    {
+      "id": "COLD-04",
+      "status": "static_accepted",
+      "source": "runner162–193,225–241; reused exact N7 warm core/runner",
+      "finding": "Fresh cold baseline152, candidate probe152 and original8-tree608 head calls use the exact accepted warm wrapper and fixed h construction. Actual joint probe and complete tree guards, original96/584, all policies/public partitions/fees, selected-coordinate nonincrease, unchanged early payloads and unselected coordinates are enforced by the same fully reviewed functions. Complete cold comparison/objective/guard dictionaries must equal actual warm. No F64 chart estimate is used as cold acceptance."
+    },
+    {
+      "id": "COLD-05",
+      "status": "static_accepted",
+      "source": "runner242–264",
+      "finding": "There are exactly16 whole byte comparisons: checkpoint, layout, edit, assessment, structure, endpoint (6); all8 complete generated ZIP archives (8); probe and tree guard JSON (2). Comparisons use actual reconstructed/read_created bytes against full received warm bytes, not only hashes or summary flags. Full cold output is independently generated. There is no byte-equality assertion for timing metadata, as those costs belong to a different execution."
+    },
+    {
+      "id": "COLD-06",
+      "status": "static_accepted_separate_goal",
+      "source": "runner233–241,265–276; binder93–97",
+      "finding": "The16× condition is recomputed from the pinned original N6 warm gain upper and actual cold N7 gain lower. The complete goal record must equal actual warm's record. Scientific feasibility and the16× objective remain separate; a feasible endpoint with met=false must stay a16× goal failure. This carrier correctly does not reinterpret proposal scores or a cold pass as proof of the16× target."
+    },
+    {
+      "id": "COLD-07",
+      "status": "static_accepted_pending_actual_resource_receipt",
+      "source": "runner278–368; bootstrap73–123; binder111–140",
+      "finding": "Original work300 CPU seconds/420 wall, publication320/460, outer H470 seconds, one CPU,2GiB,swap0,CPU5,nice15 and privateTMP are preserved. R.BUDGETS.cold is matched exactly. All proposal private-tanh/GEMM/LP counters must remain zero; complete cold requires912 model heads and976 decodes. These are prospective source gates, not measured resource success. Final H telemetry must be checked separately from prepublication RUNTIME; absent exposed final values remain null with an explicit reason."
+    },
+    {
+      "id": "COLD-08",
+      "status": "static_accepted",
+      "source": "runner348–368; bootstrap/new-root checks",
+      "finding": "Postimages are verified before complete status. Exceptions retain a failed prefix and never trigger re-selection or a second endpoint. Hard termination may prevent final publication and is not counted as successful completion. File fsync/exclusive writes do not establish directory-fsync crash durability; actual complete/durable H publication remains a separate requirement."
+    }
+  ],
+  "frozen_scientific_menu": {
+    "new_LP": 0,
+    "new_VJP": 0,
+    "new_event_selection": 0,
+    "new_candidates": 0,
+    "fixed_endpoint_reconstructions": 1,
+    "baseline_video_heads": 152,
+    "candidate_probe_heads": 152,
+    "actual_tree_heads": 608,
+    "original_quality_positions": 96,
+    "actual_leaf_Q32_positions": 584,
+    "all16_scientific_artifacts_byte_equal_required": true,
+    "heldout_contexts": 0,
+    "automatic_adoption": false
+  },
+  "original_cold_budget": {
+    "work_cpu": 300,
+    "work_wall": 420,
+    "publish_cpu": 320,
+    "publish_wall": 460,
+    "memory_bytes": 2147483648,
+    "swap_bytes": 0,
+    "cpu_quota_percent": 100,
+    "total_output_bytes": 268435456,
+    "single_file_bytes": 8388608,
+    "total_input_bytes": 2147483648,
+    "service_seconds": 470
+  },
+  "exact_larger_gain_target": {
+    "reference_N6_result_blob": "02f9c23a3ef26d709088b52ee4293359e4853d3b",
+    "reference_upper": [
+      "26359074024482387",
+      "9671406556917033397649408"
+    ],
+    "multiplier": 16,
+    "required_N7_actual_gain_lower": [
+      "26359074024482387",
+      "604462909807314587353088"
+    ],
+    "actual_N7_gain_not_supplied": true,
+    "guaranteed": false,
+    "scientific_feasibility_is_separate": true
+  },
+  "mandatory_late_binding": [
+    {
+      "id": "L1",
+      "action": "ROOT must receive the actual original warm terminal and full original streams. Match host desktop, actual job1a29b745aec-d253-71b6, the existing warm request, server request digest, original nonce/idempotency and exact source INPUT. Never infer this from a schema-valid user-supplied object.",
+      "known_process_blob": "4a14fb759a603bb95ae31ed9124ad47eae8613d9",
+      "known_input_blob": "c38adcbdd403bbc9150f18234bd74191e71f7043",
+      "known_input_sha256": "d543c5429d49bfaa0e1cf5469c7eaa2679079f555604c3ca1c05f0689cce44c6",
+      "known_idempotency_key": "ndu-head-bias-joint-warm-v1-d543c5429d49",
+      "known_nonce": "521b84d314f7451c84775ea79aac91d1",
+      "request_digest": "Not supplied by ROOT to this review; must come from actual original H receipt, not a guessed JSON hash."
+    },
+    {
+      "id": "L2",
+      "action": "Require original terminal success exit0, complete/durable nontruncated stdout/stderr, no cancellation/timeout, actual result publication and source-input identity. Check real final CPU/wall if exposed; otherwise preserve explicit null and reason. Prepublication RUNTIME must remain separately labeled and cannot prove final cost."
+    },
+    {
+      "id": "L3",
+      "action": "Use complete actual accepted warm INPUT/RESULT/MANIFEST/RUNTIME to call the exact binder. Fully receive and verify the referenced scientific artifacts and six original menu chunks; no predicted pins, positive synthetic receipt, edited warm guards or substituted checkpoint. Failed/nonqualified warm cannot launch cold."
+    },
+    {
+      "id": "L4",
+      "action": "Normal-create and whole-fetch the generated bound INPUT, bundle and PROCESS; verify exact request bytes, embedded bootstrap/cold source identities, fixed work/publication/H budgets, exact fresh root and privateTMP, source closure, original warm job/request binding and the independently derived new cold identity. This unbound peer cannot pre-sign outputs the binder has not yet produced."
+    },
+    {
+      "id": "L5",
+      "action": "The binder validates format/status flags and fixed warm idempotency/INPUT, but a regex-valid job/request digest/nonce is not proof of actual remote execution. ROOT must supply and cross-check the actual original identity; this is an explicit trusted-caller boundary retained from N6."
+    },
+    {
+      "id": "L6",
+      "action": "After a unique ROOT cold launch, require actual original terminal success and full RESULT/MANIFEST/counts plus16 whole scientific-byte equalities, all original96 constraints, all584 Q32 checks, whole radius and early/law invariance. No failed candidate may be reselected. Record16×met independently. No automatic adoption/global optimum/heldout improvement follows."
+    }
+  ],
+  "independent_checks": {
+    "schema": "N7-cold-independent-static-checks.v1",
+    "checks_passed": 70,
+    "checks": [
+      "actual complete cached Git pin DEL",
+      "actual complete cached Git pin source/run_joint_bias_cold.py",
+      "actual complete cached Git pin INPUT.template.json",
+      "actual complete cached Git pin ROOT_BOOTSTRAP.py",
+      "actual complete cached Git pin bind_joint_bias_cold.js",
+      "actual complete cached Git pin STATIC_CHECKS.json",
+      "actual complete cached Git pin N6_RUNNER",
+      "actual complete cached Git pin N6_BOOTSTRAP",
+      "actual complete cached Git pin N6_BINDER",
+      "same warm field cpu_affinity",
+      "same warm field sources",
+      "same warm field python",
+      "same warm field qualified_seed",
+      "same warm field seed_evidence",
+      "same warm field seed_checkpoint",
+      "same warm field seed_layout",
+      "same warm field seed_assessment",
+      "same warm field seed_manifest",
+      "same warm field seed_archives",
+      "same warm field original_theta0",
+      "same warm field bank_root",
+      "same warm field bank_manifest",
+      "same warm field current_zero_reference",
+      "same warm field selection",
+      "same warm field pilot_reference",
+      "unbound template has actual null",
+      "fixed cold schema/phase",
+      "one unique fresh cold root",
+      "cold only pinned new source",
+      "same exact warm source closure",
+      "warm INPUT all exact identities",
+      "same original warm event plan",
+      "work CPU300 wall420",
+      "publication CPU320 wall460 and H470",
+      "resource cap1 CPU2GiB0swap",
+      "file input/output caps unchanged",
+      "cold plan no new searchLPVJPcandidate",
+      "single reconstruction and152152608heads",
+      "original9658416 controls",
+      "no heldout or adoption",
+      "runner exact diff recovers before",
+      "runner exact diff recovers after",
+      "bootstrap exact diff recovers before",
+      "bootstrap exact diff recovers after",
+      "binder exact diff recovers before",
+      "binder exact diff recovers after",
+      "exact seven bootstrap changed lines",
+      "unchanged N6 baseline function",
+      "unchanged N6 publish function",
+      "seven reader/JSON/library helpers byte unchanged",
+      "binder stable integrity prefix",
+      "bootstrap unbound guard before any mkdir",
+      "bootstrap existing or dangling-link root rejected",
+      "no final artifact entries in unbound template",
+      "main exact warm verify before model imports",
+      "one actual call to replay",
+      "one joint full checkpoint reconstruction call",
+      "removed old LP numerical replay",
+      "fixed full menu exactly6",
+      "full16 bytes equality structure",
+      "no new chart/GEMM/LP counter acceptance",
+      "independent16x recomputed from pinned N6 upper",
+      "postimages retained before success",
+      "prepublication cost boundary retained",
+      "binder does not require16x met for scientific feasible",
+      "negative binder control missing actual N7 result",
+      "negative binder control wrong warm INPUT",
+      "negative binder control changed cold runner",
+      "negative binder control changed frozen template",
+      "negative binder control changed frozen bootstrap"
+    ],
+    "rejecting_controls": [
+      {
+        "label": "missing actual N7 result",
+        "rejected": true,
+        "message": "Error: actual completed original publication",
+        "created_request": false
+      },
+      {
+        "label": "wrong warm INPUT",
+        "rejected": true,
+        "message": "Error: actual original warm INPUT exact text identity",
+        "created_request": false
+      },
+      {
+        "label": "changed cold runner",
+        "rejected": true,
+        "message": "Error: frozen cold runner exact text identity",
+        "created_request": false
+      },
+      {
+        "label": "changed frozen template",
+        "rejected": true,
+        "message": "Error: frozen null template exact text identity",
+        "created_request": false
+      },
+      {
+        "label": "changed frozen bootstrap",
+        "rejected": true,
+        "message": "Error: frozen cold bootstrap exact text identity",
+        "created_request": false
+      }
+    ],
+    "binder_success_calls": 0,
+    "warm_results_supplied": 0,
+    "Python_compile": 0,
+    "H": 0,
+    "native": 0,
+    "model": 0,
+    "LP": 0,
+    "VJP": 0,
+    "ref": 0,
+    "source_warm_process_blob": "4a14fb759a603bb95ae31ed9124ad47eae8613d9",
+    "initial_checker_correction": "First attempt used a literal substring for os.path.lexists; actual source uses not ROOT.exists() and not ROOT.is_symlink(), followed by exist_ok=False. Corrected source assertion; source unchanged."
+  },
+  "result_boundary": {
+    "new_static_blockers": [],
+    "static_candidate_accepted": true,
+    "actual_warm_accepted_by_this_review": false,
+    "cold_bound": false,
+    "cold_native_pass": false,
+    "sixteen_x_target_met": null,
+    "all_project_blockers_closed": false,
+    "whole_repository_coverage_increment": 0
+  }
+}

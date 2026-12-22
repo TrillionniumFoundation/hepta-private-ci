@@ -1,0 +1,142 @@
+{
+  "schema": "n6-cold-v2-independent-static-peer-v1",
+  "status": "accepted_static_no_new_blocker",
+  "reviewer": "audit_recovery",
+  "DEL": "50a622debf57819e69479539fd9be3e1c9e85455",
+  "pins": [
+    {
+      "name": "runner_v2",
+      "bytes": 24561,
+      "sha256": "05b1eca270f5880c1de702ad56963e771ffa951347409e850bb32710faf109ae",
+      "git_blob": "74a41949d2cd4139c84aa338f257904b0efb1b00",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "name": "input_template_v2",
+      "bytes": 19762,
+      "sha256": "5c16f2319380d4dc62db4f4bd6f7f655890faf490f7ec86a1286ba72e583c357",
+      "git_blob": "c8154255978d723ead41f8f322ec2462f008c16d",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "name": "binder_v2",
+      "bytes": 12983,
+      "sha256": "6bedfe5f0aed1651e526b7c13485fc3102009e99b1f0778007cdea51d8b5246e",
+      "git_blob": "3197e9feef50350cea0c85de6b7413c38af530e3",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "name": "bootstrap",
+      "bytes": 7726,
+      "sha256": "5e45876d5a4d21abd06ebfd4e579254199d22be2474e95b10bd7c8ae26c7e09e",
+      "git_blob": "2d4156c77fb29c11e573b675d43ca866ba32bf74",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "name": "bound_input",
+      "bytes": 28377,
+      "sha256": "4954c43ef6d01e746245f74d8e082ec7fc75551a9c2a8559c504f0bd652dc4fe",
+      "git_blob": "5d1c4a0f46d08a91af1212e2aed0f2a4d4ef877f",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "name": "bound_process",
+      "bytes": 73581,
+      "sha256": "747180ee87d6e563abe5712947f64dbb5285e781e11b1e99c8934a3d9c59c7b3",
+      "git_blob": "a99f600b6e0e07f664ea73a4f99b10aa69dcef32",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "name": "warm_result",
+      "bytes": 33630,
+      "sha256": "4461b099d05b072eb64eb9f526104cbd5bf7c4160db9d65b9cd6596d0400e663",
+      "git_blob": "02f9c23a3ef26d709088b52ee4293359e4853d3b",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "name": "warm_manifest",
+      "bytes": 5483,
+      "sha256": "5de27f2f47c4e6c8e5554e321b9e630d914ad5ccaee67939aeb8f05fe5682ada",
+      "git_blob": "666ce8f504dfaf8a17f36b047ce448677294ee79",
+      "normal_full_fetch_verified": true
+    },
+    {
+      "name": "warm_runtime",
+      "bytes": 9861,
+      "sha256": "a8a6c4934b768fe5471171c2ac07c8f0e9c320eac7eb6363a23c73c02b31a23f",
+      "git_blob": "87323dd3547ea237377a9673edeafeb3e54c981d",
+      "normal_full_fetch_verified": true
+    }
+  ],
+  "sourceconfirmed": true,
+  "nativeconfirmed": false,
+  "checks": {
+    "full_first_runner_bootstrap_binder_read": true,
+    "final_runner_only_verify_warm_changed": true,
+    "runner_prefix_and_baseline_replay_main_publish_suffix_byte_identical": true,
+    "template_only_event_source_identity_changed": true,
+    "original21_source_pins_unchanged": true,
+    "original15_data_fields_unchanged": true,
+    "original8_archive_pins_unchanged": true,
+    "warm_two_libraries_and_event_plan_unchanged": true,
+    "concrete_bound_input_and_process_independently_reproduced": true,
+    "complete_embedded_two_members_and_bootstrap_checked": true,
+    "bundle_git_blob": "c040ac1f0b39ead00d5cb77a3bb37abd8ebb4124",
+    "bundle_bytes": 56593,
+    "bundle_sha256": "88033ca71c07cdd32dfdfd7aac41eef2be02b4335878943cf077f1d2ee01f01c",
+    "cold_nonce": "2393a822833c2455ee659ab32cd6e2f0"
+  },
+  "negative_controls": [
+    {
+      "name": "null_terminal",
+      "error": "ROOT must supply actual original durable H terminal; unexposed final costs stay null"
+    },
+    {
+      "name": "null_cost_without_reason",
+      "error": "explicit reason for unexposed final resource fields"
+    },
+    {
+      "name": "runtime_byte_change",
+      "error": "exact separately marked prepublication RUNTIME, never final cost substitution"
+    }
+  ],
+  "scientific_scope": [
+    "Read the previously frozen event and original17-coordinate LP result; independently reconstruct the same F32 checkpoint and exact radius/protected bytes. No choose_event/build_lp/LP/VJP/reselection call occurs.",
+    "Same actual I/E/F100 wrapper and pinned evaluator:152 baseline heads+152 probes+608 full tree heads;976 codec decodes; original96 actual quality/count/membership gates and full584 Q32/law/state/early-payload guards remain unchanged.",
+    "Sixteen complete byte comparisons are checkpoint/layout/edit, assessment/structure/endpoint, eight complete tree archives and two actual guards. No cold success, heldout result, automatic adoption or global optimality is inferred from static review."
+  ],
+  "resource_boundary": {
+    "budget": {
+      "work_cpu": 300,
+      "work_wall": 420,
+      "publish_cpu": 320,
+      "publish_wall": 460,
+      "memory_bytes": 2147483648,
+      "swap_bytes": 0,
+      "cpu_quota_percent": 100,
+      "total_output_bytes": 268435456,
+      "single_file_bytes": 8388608,
+      "total_input_bytes": 2147483648,
+      "service_seconds": 470
+    },
+    "private_TMP_and_fresh_task_owned_unit_reviewed": true,
+    "final_warm_CPU_seconds": null,
+    "final_warm_wall_seconds": null,
+    "reason_required_for_null": true,
+    "prepublication_CPU_seconds": 45.509207,
+    "prepublication_wall_seconds_since_entry": 49.03873890917748,
+    "prepublication_runtime_git_blob": "87323dd3547ea237377a9673edeafeb3e54c981d",
+    "prepublication_not_final": true,
+    "exact_final_resource_cost_not_proved": true,
+    "ROOT_followup_observation": "ROOT reports original warm unit not-found and CPUUsageNSec unset, consistent with null final fields."
+  },
+  "provenance": "Pure JS reproduction used actual normal-Git warm INPUT/RESULT/MANIFEST/RUNTIME plus the already published ROOT-normalized original H terminal object. This reviewer did not independently query H and did not synthesize a successful terminal. ROOT reconciles the normalized original job/digest/nonce/status/full streams against its provider originals before unique dispatch.",
+  "new_H_calls": 0,
+  "new_native_runs": 0,
+  "new_Python_compile": 0,
+  "new_model_calls": 0,
+  "new_LP_calls": 0,
+  "new_VJP_calls": 0,
+  "ref_changes": 0,
+  "additional_repository_coverage": 0
+}

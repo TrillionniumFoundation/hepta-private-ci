@@ -112,6 +112,21 @@ def evidence_paths(row: dict, resolved_roots: list[str]) -> list[str]:
                 if not isinstance(source, str) or not source:
                     raise ValueError("invalid product caller evidence path")
                 paths.add(source)
+    # Closed-world markers are source witnesses, including files outside owner roots.
+    for bindings_key, path_key in (
+        ("productCallerBindings", "callerPath"),
+        ("productionWriterBindings", "sourcePath"),
+    ):
+        bindings = row.get(bindings_key, [])
+        if not isinstance(bindings, list):
+            raise ValueError(f"{bindings_key} must be a list")
+        for binding in bindings:
+            if not isinstance(binding, dict):
+                raise ValueError(f"{bindings_key} evidence requires a typed binding")
+            path = binding.get(path_key)
+            if not isinstance(path, str) or not path:
+                raise ValueError(f"invalid {bindings_key} evidence path")
+            paths.add(path)
     for root in row.get("declaredRoots", []):
         # Alias declarations are source selection inputs, not ownership transfers.
         alias = checked_source_path(ROOT, root) / "BINDING.json"

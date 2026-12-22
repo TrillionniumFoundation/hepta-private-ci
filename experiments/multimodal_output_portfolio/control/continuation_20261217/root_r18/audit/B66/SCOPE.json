@@ -1,0 +1,462 @@
+{
+  "schema": "hepta-b66-proposed-static-audit-scope.v1",
+  "status": "proposed_only_pending_ROOT_scope_confirmation",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "formal_index": {
+    "git_blob": "d2286648e7f4832f7ef77fa74e59ec04641e8301",
+    "bytes": 5003898,
+    "sha256": "bb63aaf56dd64e53c6633a2a9dbcf30b4ec4a03869307e366f37fb7f3a370541"
+  },
+  "excluded_B65_scope": {
+    "git_blob": "e9e271f9d8f99fdc23ad3e66e3f3b876d2da3706",
+    "bytes": 15838,
+    "sha256": "74c6c6bd7a48f18e8db95c79141820ac35cb08388c87140e1c7597e23b6b460f"
+  },
+  "formal_coverage_before": 3193,
+  "fixed_total": 12636,
+  "remaining_before": 9443,
+  "file_count": 50,
+  "unique_blob_count": 50,
+  "source_bytes": 984005,
+  "formal_overlap": 0,
+  "B65_overlap": 0,
+  "semantic_coverage_awarded": 0,
+  "source_contents_fetched_in_this_scope_preparation": 0,
+  "new_native_runs": 0,
+  "new_model_calls": 0,
+  "H_calls": 0,
+  "ref_updates": 0,
+  "root_confirmation_required_before_new_source_audit": true,
+  "purpose": "Full semantic review of currently uncovered Hepta state/memory, model/learning, runtime/inference and project/documentation contracts. Metadata selection is not coverage.",
+  "scope_exclusions": "No cryptanalytic objective or analysis of cryptographic protections or their mathematical weaknesses; no source execution; no branch/ref writes.",
+  "metadata_verification": {
+    "fixed_commit_tree_confirmed_by_git_API": true,
+    "tree_responses_untruncated": true,
+    "direct_tree_chain": [
+      {
+        "path": "",
+        "tree_sha": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2"
+      },
+      {
+        "path": "docs",
+        "tree_sha": "260290ce61a3d595196c9136aabac0f5369f674d"
+      },
+      {
+        "path": "docs/modules",
+        "tree_sha": "42c1adeb94f92c3b24d0f713d8e0a3e9c550c64f"
+      },
+      {
+        "path": "docs/contracts",
+        "tree_sha": "fd9e742a622fd173b70dfd1630902c7c78ba33bd"
+      },
+      {
+        "path": "docs/architecture",
+        "tree_sha": "9403ba9f4d795c350e0eee622ac29141285c5d59"
+      }
+    ],
+    "selection_basis": "Normal fixed Git tree metadata; exact paths absent from formal 3193 index and reserved B65 set. Every selected immediate parent tree is present in the exact recursive docs/modules or direct docs tree."
+  },
+  "files": [
+    {
+      "path": "docs/CURRENT.json",
+      "git_blob": "74fa5147434bed6c983f2098b37e6da8d920dc09",
+      "bytes": 2423,
+      "tree_path": "docs",
+      "tree_sha": "260290ce61a3d595196c9136aabac0f5369f674d",
+      "group": "project_status_and_document_contracts"
+    },
+    {
+      "path": "docs/DEVELOPMENT.md",
+      "git_blob": "52697aa3ff59984986b95711d79cc139cc57147f",
+      "bytes": 52624,
+      "tree_path": "docs",
+      "tree_sha": "260290ce61a3d595196c9136aabac0f5369f674d",
+      "group": "project_status_and_document_contracts"
+    },
+    {
+      "path": "docs/STATUS.md",
+      "git_blob": "85a89d141ea690905a88146c5edefd4a2a1430f1",
+      "bytes": 2580,
+      "tree_path": "docs",
+      "tree_sha": "260290ce61a3d595196c9136aabac0f5369f674d",
+      "group": "project_status_and_document_contracts"
+    },
+    {
+      "path": "docs/architecture/ARCHITECTURE.json",
+      "git_blob": "b1e58e387ba3d9b2f72cf3df5623a1f553575029",
+      "bytes": 19996,
+      "tree_path": "docs/architecture",
+      "tree_sha": "9403ba9f4d795c350e0eee622ac29141285c5d59",
+      "group": "project_status_and_document_contracts"
+    },
+    {
+      "path": "docs/contracts/CONTRACTS.json",
+      "git_blob": "a779872578ebce3dc61205b43519854133812ac2",
+      "bytes": 93756,
+      "tree_path": "docs/contracts",
+      "tree_sha": "fd9e742a622fd173b70dfd1630902c7c78ba33bd",
+      "group": "project_status_and_document_contracts"
+    },
+    {
+      "path": "docs/contracts/OBJECTIVE_ERRORS.json",
+      "git_blob": "cbaf5bfea789f7d61be8ba33e6de21e667e021ee",
+      "bytes": 5300,
+      "tree_path": "docs/contracts",
+      "tree_sha": "fd9e742a622fd173b70dfd1630902c7c78ba33bd",
+      "group": "project_status_and_document_contracts"
+    },
+    {
+      "path": "docs/contracts/OBJECTIVE_RETRY_POLICY.json",
+      "git_blob": "9095393378325f7c9253c65564eeaa5b466dfd84",
+      "bytes": 2069,
+      "tree_path": "docs/contracts",
+      "tree_sha": "fd9e742a622fd173b70dfd1630902c7c78ba33bd",
+      "group": "project_status_and_document_contracts"
+    },
+    {
+      "path": "docs/contracts/PROTOCOL_SCHEMAS.json",
+      "git_blob": "25bc4824c90d4aa4145949928e0da1944a61ab90",
+      "bytes": 105837,
+      "tree_path": "docs/contracts",
+      "tree_sha": "fd9e742a622fd173b70dfd1630902c7c78ba33bd",
+      "group": "project_status_and_document_contracts"
+    },
+    {
+      "path": "docs/modules/cognitive.read/IMPLEMENTATION_MAP.json",
+      "git_blob": "8f0ce31b245276899de05fe77f80514f14807680",
+      "bytes": 13842,
+      "tree_path": "docs/modules/cognitive.read",
+      "tree_sha": "2bd9aa0d9f837220cfe2e86d3ddd8db50e2bd06e",
+      "group": "cognitive_state_and_memory_contracts"
+    },
+    {
+      "path": "docs/modules/cognitive.read/TECHNICAL.md",
+      "git_blob": "20db7fccd7f41e3513f67dbfc8fe6a695689be81",
+      "bytes": 20556,
+      "tree_path": "docs/modules/cognitive.read",
+      "tree_sha": "2bd9aa0d9f837220cfe2e86d3ddd8db50e2bd06e",
+      "group": "cognitive_state_and_memory_contracts"
+    },
+    {
+      "path": "docs/modules/cognitive.store/IMPLEMENTATION_MAP.json",
+      "git_blob": "ae0406f05113d2bbad5738d49dd6d6bd166abd5b",
+      "bytes": 14770,
+      "tree_path": "docs/modules/cognitive.store",
+      "tree_sha": "c831225dbb703f0c51ed4ee73a0c5dc26f432db3",
+      "group": "cognitive_state_and_memory_contracts"
+    },
+    {
+      "path": "docs/modules/cognitive.store/PRODUCTION_CLOSURE.md",
+      "git_blob": "eb7f395ec724d50ad428e7e761a1957e6accaa9a",
+      "bytes": 7096,
+      "tree_path": "docs/modules/cognitive.store",
+      "tree_sha": "c831225dbb703f0c51ed4ee73a0c5dc26f432db3",
+      "group": "cognitive_state_and_memory_contracts"
+    },
+    {
+      "path": "docs/modules/cognitive.store/TECHNICAL.md",
+      "git_blob": "df2b85789980b950511d8d7ac3ff56403095fe79",
+      "bytes": 26289,
+      "tree_path": "docs/modules/cognitive.store",
+      "tree_sha": "c831225dbb703f0c51ed4ee73a0c5dc26f432db3",
+      "group": "cognitive_state_and_memory_contracts"
+    },
+    {
+      "path": "docs/modules/cognitive.types/IMPLEMENTATION_MAP.json",
+      "git_blob": "2c285cfe73b0b2673d20053ac3a984d7c593a9b4",
+      "bytes": 11120,
+      "tree_path": "docs/modules/cognitive.types",
+      "tree_sha": "a769af546ac1e5040652784982169475c6c269b3",
+      "group": "cognitive_state_and_memory_contracts"
+    },
+    {
+      "path": "docs/modules/cognitive.types/TECHNICAL.md",
+      "git_blob": "a2525d81aa97e887228429b2e52e877ab377e99c",
+      "bytes": 19016,
+      "tree_path": "docs/modules/cognitive.types",
+      "tree_sha": "a769af546ac1e5040652784982169475c6c269b3",
+      "group": "cognitive_state_and_memory_contracts"
+    },
+    {
+      "path": "docs/modules/memory.federation/IMPLEMENTATION_MAP.json",
+      "git_blob": "f096ac24065a224338c88a2280666c4565e3e9f2",
+      "bytes": 9796,
+      "tree_path": "docs/modules/memory.federation",
+      "tree_sha": "c4a631e14858ab0011a8b5885b62415e4dcb27a8",
+      "group": "cognitive_state_and_memory_contracts"
+    },
+    {
+      "path": "docs/modules/memory.federation/TECHNICAL.md",
+      "git_blob": "cfe666c5e0d3fbc76b86382b6c3c738bd065a335",
+      "bytes": 25993,
+      "tree_path": "docs/modules/memory.federation",
+      "tree_sha": "c4a631e14858ab0011a8b5885b62415e4dcb27a8",
+      "group": "cognitive_state_and_memory_contracts"
+    },
+    {
+      "path": "docs/modules/memory.federation/V2_HARDENING.md",
+      "git_blob": "822c82aa7f38d2f4fd8ae813dd57e3d4c8df613a",
+      "bytes": 12885,
+      "tree_path": "docs/modules/memory.federation",
+      "tree_sha": "c4a631e14858ab0011a8b5885b62415e4dcb27a8",
+      "group": "cognitive_state_and_memory_contracts"
+    },
+    {
+      "path": "docs/modules/memory.retrieval/IMPLEMENTATION_MAP.json",
+      "git_blob": "15e5f16f6802308f4b94017a892cdd4b52b2aaba",
+      "bytes": 12397,
+      "tree_path": "docs/modules/memory.retrieval",
+      "tree_sha": "c1d30f4a21e815cc588c16ee5b2521841e57f7e9",
+      "group": "cognitive_state_and_memory_contracts"
+    },
+    {
+      "path": "docs/modules/memory.retrieval/TECHNICAL.md",
+      "git_blob": "5b04a2e04f9a20d3337cc460b17cc0814a7e9bc4",
+      "bytes": 23801,
+      "tree_path": "docs/modules/memory.retrieval",
+      "tree_sha": "c1d30f4a21e815cc588c16ee5b2521841e57f7e9",
+      "group": "cognitive_state_and_memory_contracts"
+    },
+    {
+      "path": "docs/modules/knowledge.graph/IMPLEMENTATION_MAP.json",
+      "git_blob": "bb4c5eecc09da4343ffbe013bd85b763d13092fa",
+      "bytes": 12925,
+      "tree_path": "docs/modules/knowledge.graph",
+      "tree_sha": "a70069bb19c44369e52d40dda21c78747c778dcf",
+      "group": "cognitive_state_and_memory_contracts"
+    },
+    {
+      "path": "docs/modules/knowledge.graph/TECHNICAL.md",
+      "git_blob": "2e65ace60cd8f19c28b3b77605d7d5cbf7c75fbd",
+      "bytes": 28921,
+      "tree_path": "docs/modules/knowledge.graph",
+      "tree_sha": "a70069bb19c44369e52d40dda21c78747c778dcf",
+      "group": "cognitive_state_and_memory_contracts"
+    },
+    {
+      "path": "docs/modules/control.runtime/IMPLEMENTATION_MAP.json",
+      "git_blob": "f3b2d15c80457ff585a1d056567e1449060682a2",
+      "bytes": 8719,
+      "tree_path": "docs/modules/control.runtime",
+      "tree_sha": "513690e6feb284068845432a1600527078641e24",
+      "group": "runtime_and_inference_contracts"
+    },
+    {
+      "path": "docs/modules/control.runtime/TECHNICAL.md",
+      "git_blob": "97a38e4e3a9ece8b296ba98cebdca690bf5e2516",
+      "bytes": 20257,
+      "tree_path": "docs/modules/control.runtime",
+      "tree_sha": "513690e6feb284068845432a1600527078641e24",
+      "group": "runtime_and_inference_contracts"
+    },
+    {
+      "path": "docs/modules/runtime.agentd/IMPLEMENTATION_MAP.json",
+      "git_blob": "601dcbe24504a29587e7f9ced2be289d3b1d2e14",
+      "bytes": 17344,
+      "tree_path": "docs/modules/runtime.agentd",
+      "tree_sha": "b201128bd2c87c6d6ed64dc5dfd1c7abbdfdd304",
+      "group": "runtime_and_inference_contracts"
+    },
+    {
+      "path": "docs/modules/runtime.agentd/TECHNICAL.md",
+      "git_blob": "cb5c75c1eb3abe1e402c26b011e51703f501ca67",
+      "bytes": 31061,
+      "tree_path": "docs/modules/runtime.agentd",
+      "tree_sha": "b201128bd2c87c6d6ed64dc5dfd1c7abbdfdd304",
+      "group": "runtime_and_inference_contracts"
+    },
+    {
+      "path": "docs/modules/runtime.codex/FAULT_MATRIX.md",
+      "git_blob": "724f81b5a4609bf5682f7a29e6471f4308245a5a",
+      "bytes": 8898,
+      "tree_path": "docs/modules/runtime.codex",
+      "tree_sha": "84960f06384e49e2728975698c781f5d2ac43265",
+      "group": "runtime_and_inference_contracts"
+    },
+    {
+      "path": "docs/modules/runtime.codex/IMPLEMENTATION_MAP.json",
+      "git_blob": "bccda048703fc1b25638cd98e0515bc413be16a7",
+      "bytes": 15566,
+      "tree_path": "docs/modules/runtime.codex",
+      "tree_sha": "84960f06384e49e2728975698c781f5d2ac43265",
+      "group": "runtime_and_inference_contracts"
+    },
+    {
+      "path": "docs/modules/runtime.codex/TECHNICAL.md",
+      "git_blob": "28590a009a9a3b47042547bb5c6fe23f60bdffad",
+      "bytes": 20395,
+      "tree_path": "docs/modules/runtime.codex",
+      "tree_sha": "84960f06384e49e2728975698c781f5d2ac43265",
+      "group": "runtime_and_inference_contracts"
+    },
+    {
+      "path": "docs/modules/runtime.fleet/IMPLEMENTATION_MAP.json",
+      "git_blob": "93daf8d9bf1c0d640c2a3db13856245ba0499aa4",
+      "bytes": 4570,
+      "tree_path": "docs/modules/runtime.fleet",
+      "tree_sha": "b6e4cb6ac389cf4961850f37051d9fa637068fd7",
+      "group": "runtime_and_inference_contracts"
+    },
+    {
+      "path": "docs/modules/runtime.fleet/TECHNICAL.md",
+      "git_blob": "c61b6f463620d53f4b8c30e270eea599f16e894f",
+      "bytes": 19281,
+      "tree_path": "docs/modules/runtime.fleet",
+      "tree_sha": "b6e4cb6ac389cf4961850f37051d9fa637068fd7",
+      "group": "runtime_and_inference_contracts"
+    },
+    {
+      "path": "docs/modules/runtime.supervisor/HOL_REFACTOR_DECISION.md",
+      "git_blob": "7d09311cf79cc320a0f7c29997c4e93aa154d42a",
+      "bytes": 2400,
+      "tree_path": "docs/modules/runtime.supervisor",
+      "tree_sha": "35b4ff22eae36dc72775801949e58a9dd8ca236c",
+      "group": "runtime_and_inference_contracts"
+    },
+    {
+      "path": "docs/modules/runtime.supervisor/IMPLEMENTATION_MAP.json",
+      "git_blob": "9418030ad0f87042aba3269f80ea4a60f15e0cb6",
+      "bytes": 17941,
+      "tree_path": "docs/modules/runtime.supervisor",
+      "tree_sha": "35b4ff22eae36dc72775801949e58a9dd8ca236c",
+      "group": "runtime_and_inference_contracts"
+    },
+    {
+      "path": "docs/modules/runtime.supervisor/RECOVERY_AND_QUALIFICATION.md",
+      "git_blob": "a880558016f4b937b9db3dadf98124339dc05e59",
+      "bytes": 12043,
+      "tree_path": "docs/modules/runtime.supervisor",
+      "tree_sha": "35b4ff22eae36dc72775801949e58a9dd8ca236c",
+      "group": "runtime_and_inference_contracts"
+    },
+    {
+      "path": "docs/modules/runtime.supervisor/TECHNICAL.md",
+      "git_blob": "d94806d04f81f8ebc52b5ce7226b3f95a198bf7e",
+      "bytes": 27742,
+      "tree_path": "docs/modules/runtime.supervisor",
+      "tree_sha": "35b4ff22eae36dc72775801949e58a9dd8ca236c",
+      "group": "runtime_and_inference_contracts"
+    },
+    {
+      "path": "docs/modules/inference.control/IMPLEMENTATION_MAP.json",
+      "git_blob": "51b6be8c0001faeffdbe29bd4de4357cdabd640d",
+      "bytes": 6615,
+      "tree_path": "docs/modules/inference.control",
+      "tree_sha": "d6386366cf0a8acee990f317f0cf723feb53e71c",
+      "group": "runtime_and_inference_contracts"
+    },
+    {
+      "path": "docs/modules/inference.control/TECHNICAL.md",
+      "git_blob": "fbaed3bc0efa82d3f7a8038c4abeb1a10426a412",
+      "bytes": 22490,
+      "tree_path": "docs/modules/inference.control",
+      "tree_sha": "d6386366cf0a8acee990f317f0cf723feb53e71c",
+      "group": "runtime_and_inference_contracts"
+    },
+    {
+      "path": "docs/modules/inference.worker/IMPLEMENTATION_MAP.json",
+      "git_blob": "12bdae32e33b79a3a3ba84f5261aedba7865334e",
+      "bytes": 6336,
+      "tree_path": "docs/modules/inference.worker",
+      "tree_sha": "7049a861eb47d0d52f7639c9273fa5bccfe713ce",
+      "group": "runtime_and_inference_contracts"
+    },
+    {
+      "path": "docs/modules/inference.worker/TECHNICAL.md",
+      "git_blob": "5363a2a62f99f631f24375dc9bfe1d9432d252b4",
+      "bytes": 17996,
+      "tree_path": "docs/modules/inference.worker",
+      "tree_sha": "7049a861eb47d0d52f7639c9273fa5bccfe713ce",
+      "group": "runtime_and_inference_contracts"
+    },
+    {
+      "path": "docs/modules/neuron.runtime/IMPLEMENTATION_MAP.json",
+      "git_blob": "b16127b40caa2fc687c85c5822f7b5d5703c94f0",
+      "bytes": 11292,
+      "tree_path": "docs/modules/neuron.runtime",
+      "tree_sha": "7cae3225830c70e17fb0c9289e429903db205069",
+      "group": "neuron_learning_and_objective_contracts"
+    },
+    {
+      "path": "docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+      "git_blob": "2d71332833870dc00537f9f67f3ae525fb9acf65",
+      "bytes": 29991,
+      "tree_path": "docs/modules/utility.ndu",
+      "tree_sha": "00232f5f13cf85ef2635e92bae80eaf66789b75d",
+      "group": "neuron_learning_and_objective_contracts"
+    },
+    {
+      "path": "docs/modules/learning.plasticity/CURRENT_STATE.json",
+      "git_blob": "2f1bb52b641dd9d608b6fc81693416f2b79d14a3",
+      "bytes": 19473,
+      "tree_path": "docs/modules/learning.plasticity",
+      "tree_sha": "28ab942280c1072ecdd7fcfb9e7c2bfcd436297d",
+      "group": "neuron_learning_and_objective_contracts"
+    },
+    {
+      "path": "docs/modules/learning.plasticity/CELL_SPLIT_V1_SCHEMA.json",
+      "git_blob": "abdd1cda6a7eafbabccfe7153146542c523e5b10",
+      "bytes": 5454,
+      "tree_path": "docs/modules/learning.plasticity",
+      "tree_sha": "28ab942280c1072ecdd7fcfb9e7c2bfcd436297d",
+      "group": "neuron_learning_and_objective_contracts"
+    },
+    {
+      "path": "docs/modules/learning.plasticity/IMPLEMENTATION_MAP.json",
+      "git_blob": "c23b47d07acfc698e64d50621074d837746fc1a3",
+      "bytes": 39007,
+      "tree_path": "docs/modules/learning.plasticity",
+      "tree_sha": "28ab942280c1072ecdd7fcfb9e7c2bfcd436297d",
+      "group": "neuron_learning_and_objective_contracts"
+    },
+    {
+      "path": "docs/modules/learning.operator/IMPLEMENTATION_MAP.json",
+      "git_blob": "186e9c7429cf0ab5512121f0de78352a400c290b",
+      "bytes": 13869,
+      "tree_path": "docs/modules/learning.operator",
+      "tree_sha": "d377aa54dab2a2f954a422aebf1c5783e2c3f438",
+      "group": "neuron_learning_and_objective_contracts"
+    },
+    {
+      "path": "docs/modules/learning.eval/IMPLEMENTATION_MAP.json",
+      "git_blob": "cfe44111bcb5a3621e65ab799c6c557810baa045",
+      "bytes": 15234,
+      "tree_path": "docs/modules/learning.eval",
+      "tree_sha": "1dc2bb019de6d26ad5b15593f6b40b47af7e406e",
+      "group": "neuron_learning_and_objective_contracts"
+    },
+    {
+      "path": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+      "git_blob": "b45d8adb35673ac878024e82a7ea73246ba2688a",
+      "bytes": 20322,
+      "tree_path": "docs/modules/learning.artifacts",
+      "tree_sha": "4ef79f21777f0f29671ef61c1c175bce38fc2d39",
+      "group": "neuron_learning_and_objective_contracts"
+    },
+    {
+      "path": "docs/modules/learning.ledger/IMPLEMENTATION_MAP.json",
+      "git_blob": "851739f1101d2cdea49bd9d13fa4dd32e895bf24",
+      "bytes": 20360,
+      "tree_path": "docs/modules/learning.ledger",
+      "tree_sha": "047a91438c7cbd09de3dd52e60c26f7c1e514268",
+      "group": "neuron_learning_and_objective_contracts"
+    },
+    {
+      "path": "docs/modules/objective.compiler/SEMANTIC_SUPPORT.md",
+      "git_blob": "ae33d87a424c37433890a6e49809eb02cd9d9b20",
+      "bytes": 5119,
+      "tree_path": "docs/modules/objective.compiler",
+      "tree_sha": "0b7c501d7a7a646d33769b457740ea4013b0a87d",
+      "group": "neuron_learning_and_objective_contracts"
+    },
+    {
+      "path": "docs/modules/objective.compiler/TECHNICAL.md",
+      "git_blob": "6c627878c86207f41091eb56fedf701b1e49ddd4",
+      "bytes": 20238,
+      "tree_path": "docs/modules/objective.compiler",
+      "tree_sha": "0b7c501d7a7a646d33769b457740ea4013b0a87d",
+      "group": "neuron_learning_and_objective_contracts"
+    }
+  ]
+}

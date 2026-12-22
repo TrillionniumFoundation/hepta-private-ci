@@ -1,0 +1,62 @@
+{
+  "schema": "root-original-H-observation.v1",
+  "status": {
+    "at_unix_ms": 1797902173234,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a29b5176f4-d253-6f0a",
+    "launch_nonce": "c2dbbf762ae4a59ac0dc3cd95d8108ad",
+    "log_bytes": {
+      "stderr": {
+        "seen": 434,
+        "stored": 434
+      },
+      "stdout": {
+        "seen": 1493,
+        "stored": 1493
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "original_launch": {
+    "host": "desktop",
+    "id": "1a29b5176f4-d253-6f0a",
+    "idempotency_key": "ndu-head-event-one-row-cold-v1-4954c43ef6d0",
+    "request_digest": "e43c026d348d153cc9a2d444d36f01baae9e4a6766969dd131bc054f5c14edce",
+    "created_unix_ms": 1797902137076
+  },
+  "stdout": {
+    "text": "{\"bundle_bytes\": 56593, \"bundle_sha256\": \"88033ca71c07cdd32dfdfd7aac41eef2be02b4335878943cf077f1d2ee01f01c\", \"capacity_before\": {\"bytes_available\": 191257038848, \"inodes_available\": 47385548}, \"cpu_affinity\": [5], \"global_tmp_modified\": false, \"input_sha256\": \"4954c43ef6d01e746245f74d8e082ec7fc75551a9c2a8559c504f0bd652dc4fe\", \"limits\": {\"cpu.max\": \"100000 100000\", \"memory.max\": \"2147483648\", \"memory.swap.max\": \"0\"}, \"metadata_stage_model_calls\": 0, \"new_contract_nonce\": \"2393a822833c2455ee659ab32cd6e2f0\", \"new_files\": 2, \"nice\": 15, \"old_H_units_modified\": false, \"old_sources_copied_or_modified\": false, \"own_unit\": \"hepta-runtime-job-1a29b5176f4-d253-6f0a.service\", \"private_tmp\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-head-event-one-row-cold-v1/tmp\", \"schema\": \"one-head-event-cold-bootstrap.v1\", \"scientific_new_LP_children\": 0, \"source_pins\": {\"run_head_event_cold.py\": {\"bytes\": 24561, \"git_blob\": \"74a41949d2cd4139c84aa338f257904b0efb1b00\", \"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-head-event-one-row-cold-v1/source/run_head_event_cold.py\", \"sha256\": \"05b1eca270f5880c1de702ad56963e771ffa951347409e850bb32710faf109ae\"}}, \"syntax_only_compiles\": 1, \"systemctl_calls\": 1, \"tmp_mode\": \"0700\", \"tmp_owner\": 1000}\n{\"manifest\":{\"bytes\":5220,\"name\":\"MANIFEST.json\",\"sha256\":\"2b044822971ffd210e9ad41ad131d98174e6a2e5ba636d1d7bb46f681ae00b91\"},\"result\":{\"bytes\":2445,\"name\":\"RESULT.json\",\"sha256\":\"f7d50478daf7aa304669d628f1821b2fedc6f36047906befa554ba934a560dfe\"},\"status\":\"complete\"}\n",
+    "offset": 0,
+    "size": 1493,
+    "eof": true
+  },
+  "stderr": {
+    "text": "/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1/source/neural_media_model.py:110: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\nConsider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)\n  codec.need(bool(torch.isfinite(value).all()) and float(value.abs().max()) <= 4,\n",
+    "offset": 0,
+    "size": 434,
+    "eof": true
+  },
+  "final_CPU_seconds": null,
+  "final_wall_seconds": null,
+  "reason": "Final resource counters were not exposed in provider terminal; separate RUNTIME is a prepublication observation."
+}

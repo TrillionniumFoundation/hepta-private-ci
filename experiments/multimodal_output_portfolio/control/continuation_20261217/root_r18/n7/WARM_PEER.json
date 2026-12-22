@@ -1,0 +1,827 @@
+{
+  "schema": "N7.joint-bias-independent-static-peer.v1",
+  "reviewer": "independent_review",
+  "decision": "ACCEPT_FOR_ROOT_BOUNDED_NATIVE_ATTEMPT_NO_NEW_STATIC_BLOCKER",
+  "complete_delivery": "13cf217d6d4e290c2d13d5797cdca34b243dee43",
+  "source_delivery": "aab82c7bd90c9967351a21324707a267d9ba91fa",
+  "exact_core": "70f073cf80b9fd8cbb360907274ba2d7f080ba8a",
+  "exact_runner": "7d01fdbf6f9874e304b9cf5b9bf0daee9f0f546f",
+  "exact_INPUT": "c38adcbdd403bbc9150f18234bd74191e71f7043",
+  "exact_bootstrap": "533ebfd41dfbc6fe55c8c11d3cba2f1420200c2a",
+  "exact_H_PROCESS": "4a14fb759a603bb95ae31ed9124ad47eae8613d9",
+  "scope": "Two new scientific source files fully read (350/516 lines), complete INPUT443 lines and bootstrap fully read, complete carrier closure checked, necessary original runtime/family/evaluator/codec excerpts re-read. New Python source was not compiled or executed.",
+  "semantic_findings": [
+    {
+      "topic": "same thetaF and one endpoint",
+      "source": "joint_bias_core.py67-80,82-178,180-238; run_joint_bias.py330-415",
+      "conclusion": "The complete thetaF and theta0 byte lengths and SHA-256 values are fixed. Selection references only thetaF; N6's endpoint is comparison evidence, not a seed. Each pixel contributes at most one once-rounded F32 bias event. The greedy menu is frozen once, skipped rows are not revisited, and failures return without deletion/rescan/retry. 16..1024 selected biases are required before the single probe/full endpoint; no LP or solver child remains."
+    },
+    {
+      "topic": "joint radius and actual F32 bytes",
+      "source": "joint_bias_core.py61-80,144-161,188-238",
+      "conclusion": "Every represented F32 value is converted exactly to integer units of2^-149. Aggregate step norm includes the sum of disjoint squared deltas. Relative-to-original theta0 distance includes each2*d_j*delta_j+delta_j^2 term. A separate pass over all827123 candidate words recomputes the full norm and checks both equality with the formula and radius1/8. All byte intervals outside selected bias words are exactly preserved; actual step norm<=84/1024, box4 and original thetaF identity are enforced."
+    },
+    {
+      "topic": "actual integer media guards, not F64 separability",
+      "source": "joint_bias_core.py240-307; run_joint_bias.py193-228,390-399",
+      "conclusion": "The same152 actual head calls are repeated at the joint candidate. All24 early video raw payloads must be byte-exact. For all128 terminal calls, every selected pixel's squared error must not increase, every unselected decoded coordinate must be equal, and whole SSE must not increase. Each row's frozen strict event must actually realize its guaranteed drop. Invalid/short decodes or changed early bytes fail the probe and suppress the full evaluation. Whole-head F32 row separability is explicitly not assumed."
+    },
+    {
+      "topic": "full tree, laws, fees and96/Q32 gates",
+      "source": "joint_bias_core.py309-349; run_joint_bias.py244-271; common_actual_family.py278-385; actual_ndu_assessment.py129-174,201-283",
+      "conclusion": "The unchanged original evaluator runs exactly one complete eight-context family in its first compatibility slot. The source checks all actual policy nodes, state/head arguments, first branches, public identities, legal/completion/path/fee fields, non-video and early media, every584 Q32 coordinate and at least one positive-count strict improvement. The original96 quality coordinates over all three laws, domain/completion, text/actions, count/membership, original radius, primary mean nondecrease, primary NDU positive interval difference and all-law fee equality remain mandatory. mean_lambda_1 is explicitly an internal slot alias, not a claim of a fresh mean-arm experiment."
+    },
+    {
+      "topic": "target16 is separate",
+      "source": "run_joint_bias.py273-328,401-414",
+      "conclusion": "N6 warm/cold/manifest/receipt inputs are pinned and checked; actual prior interval upper is multiplied exactly by16. The target is compared to actual N7 NDU difference lower. Scientific acceptance may be true while larger_gain_goal.met is false. The latter must remain an unmet original goal; positive improvement does not imply the16x goal or a global result. This peer independently read the actual N6 warm acceptance and16 whole cold comparison flags; it did not receive the large original ZIP bytes."
+    },
+    {
+      "topic": "budgets, source closure and fresh metadata",
+      "source": "INPUT.json; ROOT_BOOTSTRAP.py; PROCESS.json; run_common_theta.py24-28,92-217",
+      "conclusion": "All21 original source pins remain exact and point to their old read-only paths. The new bootstrap embeds only INPUT and two new sources, compiles them before any model import, rejects an existing/symlink root, uses exclusive file creation and a private0700 TMPDIR, and only restricts swap for its own new H cgroup. Original1CPU/2GiB/swap0/CPU5/nice15/work900CPU1200wall/publish930CPU1260wall/H1270s limits are retained. One full H request contains exact81794B stdin and bootstrap; compact request97214B is bound. No branch, production action or old task rewrite is present."
+    }
+  ],
+  "mathematical_review": {
+    "decision": "No algebraic blocker under the explicitly enforced finite-family conditions",
+    "same_original_radius": "For disjoint represented bias deltas, ||thetaF+delta-theta0||^2=||thetaF-theta0||^2+sum_j(2*d_j*delta_j+delta_j^2). The program independently recomputes the whole actual checkpoint. The triangle bound43/1024+84/1024=127/1024<1/8 is a conservative supporting bound, not a substitute for the exact check.",
+    "law_induction": "Frozen non-video parameters plus24 early full raw outputs and unchanged recurrence/action/policy parameters preserve the original two-step states and public-key partitions. The full generated tree comparison independently checks these identities, so the proof does not rely only on an assumed F32 row decomposition.",
+    "payoff_domain_and_fee": "Actual quality/joint/Q32 use Fraction after decoded integer media. Terminal q_video=1-SSE/(12288*255^2); joint=sum(q)/8+min(q)/2. All other qualities and each leaf's fixed depth/fee are retained. The original assessment validates net reward and phi=Q32/2^32 in[0,1] without clipping, and requires completion.",
+    "monotonic_bound": "For fixed normalized nonnegative law p, G_i=p_i*(1-(x_i-mu)/2)>=p_i/2 on[0,1]. For h(u)=9u/8+u^3/64, h'>0 and h'<=75/64 on this domain, so each local derivative>=32*p_i/75. Across at most two CE layers, STOP included, delta global NDU>=(32/75)^2*delta legacy mean for coordinatewise nonnegative actual phi changes with fixed law/partitions. Strict positive path mass and an actual strict Q32 coordinate give strict improvement. The source still requires actual NDU lower>seed upper independently.",
+    "quantization": "An actual integer SSE dropG on a leaf implies reward increase>=G/(8D), D=799027200. Exact nearest-even rounding gives deltaQ32>=max(0,ceil(2^32*G/(8D)-1)). Proposal-chart G is not evidence for this bound; only the guarded actual decoded integer SSE can supply it.",
+    "limits": [
+      "The finite density-ranked once-greedy menu is not a global optimizer or an existence proof for an accepted candidate.",
+      "Shared theta, the original96 constraints and actual codec/Hamilton cells do not grant rectangular Bellman/Merton control freedom.",
+      "No raw encoder completion, heldout generalization, test-time target oracle, global optimum, adoption or cold success is inferred from this prepared warm carrier.",
+      "A16-row candidate does not mathematically guarantee16 times the previous gain; the actual target remains separately checked."
+    ]
+  },
+  "publication_and_execution_boundaries": [
+    "No Python parse/compile, Torch/model, LP/VJP, H/native or ref operation was performed by this reviewer.",
+    "Metadata compilation/readback success is insufficient for scientific acceptance; the original native H identity, terminal exit0, full durable logs, manifest and actual guards are required.",
+    "Runtime counters are explicitly prepublication. CPU uses whole-own-cgroup cumulative usage, but final ROOT H telemetry must settle full cost; absent final fields remain unknown/null.",
+    "Files are fsynced but directory entries are not independently fsynced in the shared inherited carrier. Do not infer crash-durable directory publication from source alone.",
+    "An insufficient menu or any failed joint guard must remain complete_no_accepted_update without an alternate endpoint. Separate original cold replay is still required before any adoption."
+  ],
+  "independent_verification": {
+    "schema": "n7.independent.static-checks.v1",
+    "checks": [
+      {
+        "id": "two_exact_diff_sections",
+        "passed": true
+      },
+      {
+        "id": "hunk_monotone_false_0",
+        "passed": true
+      },
+      {
+        "id": "hunk_counts_false_0",
+        "passed": true
+      },
+      {
+        "id": "hunk_monotone_false_1",
+        "passed": true
+      },
+      {
+        "id": "hunk_counts_false_1",
+        "passed": true
+      },
+      {
+        "id": "hunk_monotone_false_2",
+        "passed": true
+      },
+      {
+        "id": "hunk_counts_false_2",
+        "passed": true
+      },
+      {
+        "id": "hunk_monotone_false_3",
+        "passed": true
+      },
+      {
+        "id": "hunk_counts_false_3",
+        "passed": true
+      },
+      {
+        "id": "hunk_monotone_true_0",
+        "passed": true
+      },
+      {
+        "id": "hunk_counts_true_0",
+        "passed": true
+      },
+      {
+        "id": "hunk_monotone_true_1",
+        "passed": true
+      },
+      {
+        "id": "hunk_counts_true_1",
+        "passed": true
+      },
+      {
+        "id": "hunk_monotone_true_2",
+        "passed": true
+      },
+      {
+        "id": "hunk_counts_true_2",
+        "passed": true
+      },
+      {
+        "id": "hunk_monotone_true_3",
+        "passed": true
+      },
+      {
+        "id": "hunk_counts_true_3",
+        "passed": true
+      },
+      {
+        "id": "diff_forward_core",
+        "passed": true
+      },
+      {
+        "id": "diff_reverse_core",
+        "passed": true
+      },
+      {
+        "id": "hunk_monotone_false_0",
+        "passed": true
+      },
+      {
+        "id": "hunk_counts_false_0",
+        "passed": true
+      },
+      {
+        "id": "hunk_monotone_false_1",
+        "passed": true
+      },
+      {
+        "id": "hunk_counts_false_1",
+        "passed": true
+      },
+      {
+        "id": "hunk_monotone_false_2",
+        "passed": true
+      },
+      {
+        "id": "hunk_counts_false_2",
+        "passed": true
+      },
+      {
+        "id": "hunk_monotone_false_3",
+        "passed": true
+      },
+      {
+        "id": "hunk_counts_false_3",
+        "passed": true
+      },
+      {
+        "id": "hunk_monotone_false_4",
+        "passed": true
+      },
+      {
+        "id": "hunk_counts_false_4",
+        "passed": true
+      },
+      {
+        "id": "hunk_monotone_false_5",
+        "passed": true
+      },
+      {
+        "id": "hunk_counts_false_5",
+        "passed": true
+      },
+      {
+        "id": "hunk_monotone_false_6",
+        "passed": true
+      },
+      {
+        "id": "hunk_counts_false_6",
+        "passed": true
+      },
+      {
+        "id": "hunk_monotone_true_0",
+        "passed": true
+      },
+      {
+        "id": "hunk_counts_true_0",
+        "passed": true
+      },
+      {
+        "id": "hunk_monotone_true_1",
+        "passed": true
+      },
+      {
+        "id": "hunk_counts_true_1",
+        "passed": true
+      },
+      {
+        "id": "hunk_monotone_true_2",
+        "passed": true
+      },
+      {
+        "id": "hunk_counts_true_2",
+        "passed": true
+      },
+      {
+        "id": "hunk_monotone_true_3",
+        "passed": true
+      },
+      {
+        "id": "hunk_counts_true_3",
+        "passed": true
+      },
+      {
+        "id": "hunk_monotone_true_4",
+        "passed": true
+      },
+      {
+        "id": "hunk_counts_true_4",
+        "passed": true
+      },
+      {
+        "id": "hunk_monotone_true_5",
+        "passed": true
+      },
+      {
+        "id": "hunk_counts_true_5",
+        "passed": true
+      },
+      {
+        "id": "hunk_monotone_true_6",
+        "passed": true
+      },
+      {
+        "id": "hunk_counts_true_6",
+        "passed": true
+      },
+      {
+        "id": "diff_forward_runner",
+        "passed": true
+      },
+      {
+        "id": "diff_reverse_runner",
+        "passed": true
+      },
+      {
+        "id": "core_unchanged_function_need",
+        "passed": true
+      },
+      {
+        "id": "core_unchanged_function_sha",
+        "passed": true
+      },
+      {
+        "id": "core_unchanged_function_pair",
+        "passed": true
+      },
+      {
+        "id": "core_unchanged_function_canonical",
+        "passed": true
+      },
+      {
+        "id": "core_unchanged_function_pixel_range",
+        "passed": true
+      },
+      {
+        "id": "core_unchanged_function_preactivation_bounds",
+        "passed": true
+      },
+      {
+        "id": "core_unchanged_function_observation_identity",
+        "passed": true
+      },
+      {
+        "id": "core_unchanged_function_row_slots",
+        "passed": true
+      },
+      {
+        "id": "core_unchanged_function_verify_full_tree_records",
+        "passed": true
+      },
+      {
+        "id": "runner_unchanged_function_need",
+        "passed": true
+      },
+      {
+        "id": "runner_unchanged_function_sha",
+        "passed": true
+      },
+      {
+        "id": "runner_unchanged_function_canonical",
+        "passed": true
+      },
+      {
+        "id": "runner_unchanged_function_parse",
+        "passed": true
+      },
+      {
+        "id": "runner_unchanged_function_pair",
+        "passed": true
+      },
+      {
+        "id": "runner_unchanged_function_fraction",
+        "passed": true
+      },
+      {
+        "id": "runner_unchanged_function_regular",
+        "passed": true
+      },
+      {
+        "id": "runner_unchanged_function_pin_read",
+        "passed": true
+      },
+      {
+        "id": "runner_unchanged_function_library",
+        "passed": true
+      },
+      {
+        "id": "runner_unchanged_function_observed",
+        "passed": true
+      },
+      {
+        "id": "runner_unchanged_function_same_wrapper",
+        "passed": true
+      },
+      {
+        "id": "runner_unchanged_function_load_originals",
+        "passed": true
+      },
+      {
+        "id": "runner_unchanged_function_unpack_archive",
+        "passed": true
+      },
+      {
+        "id": "runner_unchanged_function_reference_archives",
+        "passed": true
+      },
+      {
+        "id": "runner_unchanged_function_baseline_video",
+        "passed": true
+      },
+      {
+        "id": "runner_unchanged_function_probe_candidate",
+        "passed": true
+      },
+      {
+        "id": "runner_unchanged_function_compare_objectives",
+        "passed": true
+      },
+      {
+        "id": "complete_pin_source/joint_bias_core.py",
+        "passed": true
+      },
+      {
+        "id": "complete_pin_source/run_joint_bias.py",
+        "passed": true
+      },
+      {
+        "id": "complete_pin_INPUT.json",
+        "passed": true
+      },
+      {
+        "id": "complete_pin_SOURCE_DELTA.patch",
+        "passed": true
+      },
+      {
+        "id": "complete_pin_STATIC_AND_FINITE_CHECKS.json",
+        "passed": true
+      },
+      {
+        "id": "complete_pin_ROOT_BOOTSTRAP.py",
+        "passed": true
+      },
+      {
+        "id": "complete_pin_STAGE_BUNDLE.json",
+        "passed": true
+      },
+      {
+        "id": "complete_pin_PROCESS.json",
+        "passed": true
+      },
+      {
+        "id": "complete_pin_CARRIER_CHECKS.json",
+        "passed": true
+      },
+      {
+        "id": "all21_original_source_pins_exact",
+        "passed": true
+      },
+      {
+        "id": "inline_bootstrap_exact",
+        "passed": true
+      },
+      {
+        "id": "stdin_bundle_exact",
+        "passed": true
+      },
+      {
+        "id": "stdin_argv_identity",
+        "passed": true
+      },
+      {
+        "id": "compact_request_bytes",
+        "passed": true
+      },
+      {
+        "id": "frozen_H_resource_request",
+        "passed": true
+      },
+      {
+        "id": "same_carrier_event_plan",
+        "passed": true
+      },
+      {
+        "id": "same_carrier_budget",
+        "passed": true
+      },
+      {
+        "id": "three_metadata_members",
+        "passed": true
+      },
+      {
+        "id": "full_bundle_member_INPUT.json",
+        "passed": true
+      },
+      {
+        "id": "full_bundle_member_source/joint_bias_core.py",
+        "passed": true
+      },
+      {
+        "id": "full_bundle_member_source/run_joint_bias.py",
+        "passed": true
+      },
+      {
+        "id": "input_source_binding_joint_bias_core.py",
+        "passed": true
+      },
+      {
+        "id": "input_source_binding_run_joint_bias.py",
+        "passed": true
+      },
+      {
+        "id": "same_original_thetaF_and_theta0",
+        "passed": true
+      },
+      {
+        "id": "removed_solver_and_candidate_child_paths",
+        "passed": true
+      },
+      {
+        "id": "single_actual_evaluation_and_probe_callsite",
+        "passed": true
+      },
+      {
+        "id": "exact_complete_original_and_step_norm_gates",
+        "passed": true
+      },
+      {
+        "id": "early_whole_bytes_and_selected_coordinate_nonincrease",
+        "passed": true
+      },
+      {
+        "id": "actual_unselected_SSE_and_frozen_strict_guards",
+        "passed": true
+      },
+      {
+        "id": "actual_Q32_positive_mass_gate",
+        "passed": true
+      },
+      {
+        "id": "original96_exact_objective_and_fee_gate",
+        "passed": true
+      },
+      {
+        "id": "actual_N6_upper_times16_separate_gate",
+        "passed": true
+      },
+      {
+        "id": "fresh_exclusive_metadata_root",
+        "passed": true
+      },
+      {
+        "id": "only_own_cgroup_swap_restriction",
+        "passed": true
+      },
+      {
+        "id": "final_cost_boundary_explicit",
+        "passed": true
+      },
+      {
+        "id": "729_independent_exact_signed_joint_norm_cases",
+        "passed": true
+      },
+      {
+        "id": "triangle_bound_127over1024_below_1over8",
+        "passed": true
+      },
+      {
+        "id": "actual_N6_warm_reference_is_accepted",
+        "passed": true
+      },
+      {
+        "id": "actual_N6_cold_reference_16_whole_comparisons",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "actual_check_count": 114,
+    "exact_diff_context_or_removed_lines_checked": 971,
+    "source_functions_byte_exact": 26,
+    "finite_signed_norm_cases": 729,
+    "actual_N6_gain_interval": [
+      [
+        "13179537012241179",
+        "4835703278458516698824704"
+      ],
+      [
+        "26359074024482387",
+        "9671406556917033397649408"
+      ]
+    ],
+    "exact_16x_N6_upper_target": [
+      "26359074024482387",
+      "604462909807314587353088"
+    ],
+    "not_executed": [
+      "Python compile",
+      "H process",
+      "Torch model",
+      "LP",
+      "VJP",
+      "new candidate"
+    ]
+  },
+  "readset": [
+    {
+      "name": "DEL",
+      "git_blob": "13cf217d6d4e290c2d13d5797cdca34b243dee43",
+      "bytes": 6082,
+      "sha256": "4647d86bb1e4bc69f6f9514c3f344ecc16223fc6be69acd0ff7f38b254e0c6d3",
+      "normal_fullfetch": true,
+      "semantic_read_mode": "whole_metadata_read",
+      "physical_lines": 170
+    },
+    {
+      "name": "SOURCE_DEL",
+      "git_blob": "aab82c7bd90c9967351a21324707a267d9ba91fa",
+      "bytes": 13297,
+      "sha256": "f675f53036e9571e3ba1ccb69f2c29887538d7a6064d64fd5f6cabf8a538ffba",
+      "normal_fullfetch": true,
+      "semantic_read_mode": "whole_metadata_read",
+      "physical_lines": 266
+    },
+    {
+      "name": "ROOT_CHECKS",
+      "git_blob": "3c128c62dd38e36868464b02ac520354fb0bf459",
+      "bytes": 2079,
+      "sha256": "72a85119cbe5f542958872e15be2cfde0067e687981c159e31dcabdeed45bbe5",
+      "normal_fullfetch": true,
+      "semantic_read_mode": "whole_metadata_read",
+      "physical_lines": 62
+    },
+    {
+      "name": "source/joint_bias_core.py",
+      "git_blob": "70f073cf80b9fd8cbb360907274ba2d7f080ba8a",
+      "bytes": 21730,
+      "sha256": "db6de504583f3a49935083e0d7233df21ab8d0806e825cff5d1806e5c0463685",
+      "normal_fullfetch": true,
+      "semantic_read_mode": "explicit_ranges",
+      "read_ranges": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          350
+        ]
+      ],
+      "physical_lines": 350
+    },
+    {
+      "name": "source/run_joint_bias.py",
+      "git_blob": "7d01fdbf6f9874e304b9cf5b9bf0daee9f0f546f",
+      "bytes": 34411,
+      "sha256": "37131773acb9ef1db058cbde9ac763873a5824b24d5184646ee3ba94234b0385",
+      "normal_fullfetch": true,
+      "semantic_read_mode": "explicit_ranges",
+      "read_ranges": [
+        [
+          1,
+          180
+        ],
+        [
+          181,
+          360
+        ],
+        [
+          361,
+          516
+        ]
+      ],
+      "physical_lines": 516
+    },
+    {
+      "name": "INPUT.json",
+      "git_blob": "c38adcbdd403bbc9150f18234bd74191e71f7043",
+      "bytes": 21099,
+      "sha256": "d543c5429d49bfaa0e1cf5469c7eaa2679079f555604c3ca1c05f0689cce44c6",
+      "normal_fullfetch": true,
+      "semantic_read_mode": "explicit_ranges",
+      "read_ranges": [
+        [
+          1,
+          230
+        ],
+        [
+          231,
+          443
+        ]
+      ],
+      "physical_lines": 443
+    },
+    {
+      "name": "SOURCE_DELTA.patch",
+      "git_blob": "7ae7bef2e7390d3d7894a6651ff57859168147b0",
+      "bytes": 56418,
+      "sha256": "6dd6d992ff993e38e4294766d6cf3c5129aab728afb45bc9da154006216dd4e6",
+      "normal_fullfetch": true,
+      "semantic_read_mode": "entire_bidirectional_diff_applied_with_971_old_line_assertions",
+      "physical_lines": 858
+    },
+    {
+      "name": "STATIC_AND_FINITE_CHECKS.json",
+      "git_blob": "f1d62b374c7899099c8780523bc8013be4996dce",
+      "bytes": 7220,
+      "sha256": "6b6178aecdb82a140c63682cb4480708c0acb35f070f73b26392e6f95c026880",
+      "normal_fullfetch": true,
+      "semantic_read_mode": "whole_metadata_read",
+      "physical_lines": 234
+    },
+    {
+      "name": "ROOT_BOOTSTRAP.py",
+      "git_blob": "533ebfd41dfbc6fe55c8c11d3cba2f1420200c2a",
+      "bytes": 7706,
+      "sha256": "6ea003b543d0ffd9e77c0c85f606be368976c438d8d344f8d5b9710f237e99e5",
+      "normal_fullfetch": true,
+      "semantic_read_mode": "explicit_ranges",
+      "read_ranges": [
+        [
+          1,
+          122
+        ]
+      ],
+      "physical_lines": 122
+    },
+    {
+      "name": "STAGE_BUNDLE.json",
+      "git_blob": "0e9da4a22ea745d2713a2f2c65f4ca060f3a0b25",
+      "bytes": 81794,
+      "sha256": "760388672ffec09e898de707209cccd011dbcce6ef8685496a46eae3c83197ef",
+      "normal_fullfetch": true,
+      "semantic_read_mode": "all_nonembedded_fields_read_and_embedded_complete_strings_compared_to_fully_read_sources",
+      "physical_lines": 1
+    },
+    {
+      "name": "PROCESS.json",
+      "git_blob": "4a14fb759a603bb95ae31ed9124ad47eae8613d9",
+      "bytes": 103458,
+      "sha256": "ea12301c79aea32112753f25dcd22efac0ea66f7c5c0e1907085752836d1bc01",
+      "normal_fullfetch": true,
+      "semantic_read_mode": "all_nonembedded_fields_read_and_embedded_complete_strings_compared_to_fully_read_sources",
+      "physical_lines": 185
+    },
+    {
+      "name": "CARRIER_CHECKS.json",
+      "git_blob": "6947bf9e2aa2c7a851e04f194ad465d871fc38f1",
+      "bytes": 4303,
+      "sha256": "90cd471c1cb928e1823493c550737ccb27e0fecd499f70e653ba0159cc663e6b",
+      "normal_fullfetch": true,
+      "semantic_read_mode": "whole_metadata_read",
+      "physical_lines": 124
+    },
+    {
+      "name": "BASE_CORE",
+      "git_blob": "3dc0b90e6f0f2d26f53c1e9000a4e56834dd3abc",
+      "bytes": 21646,
+      "sha256": "0d80b09896cd4de0d4f5cfa082534ae2d510efabef7011e7fffa96479d872c80",
+      "normal_fullfetch": true,
+      "semantic_read_mode": "prior_source_received_and_exact_delta_compared; choose_event46-130_reread",
+      "physical_lines": 340
+    },
+    {
+      "name": "BASE_RUNNER",
+      "git_blob": "4b767246b959a56ac1752e685e418789c4bd6e04",
+      "bytes": 31216,
+      "sha256": "936b92ffae3707710f623767aa743872a5ff7d3764b43d5a3bffb558e04aa745",
+      "normal_fullfetch": true,
+      "semantic_read_mode": "prior_source_received_and_26_shared_functions_compared_across_pair",
+      "physical_lines": 483
+    },
+    {
+      "name": "N6_WARM_RESULT",
+      "git_blob": "02f9c23a3ef26d709088b52ee4293359e4853d3b",
+      "bytes": 33630,
+      "sha256": "4461b099d05b072eb64eb9f526104cbd5bf7c4160db9d65b9cd6596d0400e663",
+      "normal_fullfetch": true,
+      "semantic_read_mode": "whole_received; relevant_actual_acceptance_and_comparison_fields_independently_checked",
+      "physical_lines": 1
+    },
+    {
+      "name": "N6_COLD_RECEIPT",
+      "git_blob": "9b2088490d0f223b50e8478d67b9e5472638273d",
+      "bytes": 10567,
+      "sha256": "a174152ffb980d67a37b62149702b460a25279b3f1d6b472976b924d0dd56b28",
+      "normal_fullfetch": true,
+      "semantic_read_mode": "whole_received; relevant_actual_acceptance_and_comparison_fields_independently_checked",
+      "physical_lines": 1
+    },
+    {
+      "name": "DEPENDENCY/common_actual_family.py",
+      "git_blob": "35384a095f39808457a898214500b093fe51d431",
+      "bytes": 23859,
+      "sha256": "ab142aa7665a8c055edee18ab4fef54b4b7df992d3e4e7e16f9f54bff68cca3c",
+      "normal_fullfetch": true,
+      "semantic_read_mode": "explicit_ranges",
+      "read_ranges": [
+        [
+          1,
+          41
+        ],
+        [
+          236,
+          400
+        ]
+      ],
+      "physical_lines": 400
+    },
+    {
+      "name": "DEPENDENCY/run_common_theta.py",
+      "git_blob": "9f8b919a392d5c6988f5ba4410a07c72064e3b77",
+      "bytes": 36914,
+      "sha256": "1ba7eb6d194f7dda8b81bb7234ab5c4f4e6d960c3e68cd89ee0f4dc5836b0a22",
+      "normal_fullfetch": true,
+      "semantic_read_mode": "explicit_ranges",
+      "read_ranges": [
+        [
+          1,
+          257
+        ]
+      ],
+      "physical_lines": 637
+    },
+    {
+      "name": "DEPENDENCY/actual_ndu_assessment.py",
+      "git_blob": "496220f29ebef58f818ae9a0331ce38c8f664295",
+      "bytes": 21617,
+      "sha256": "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d",
+      "normal_fullfetch": true,
+      "semantic_read_mode": "explicit_ranges",
+      "read_ranges": [
+        [
+          129,
+          177
+        ],
+        [
+          201,
+          286
+        ]
+      ],
+      "physical_lines": 386
+    },
+    {
+      "name": "DEPENDENCY/neural_media_codecs.py",
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97",
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+      "normal_fullfetch": true,
+      "semantic_read_mode": "explicit_ranges",
+      "read_ranges": [
+        [
+          263,
+          291
+        ]
+      ],
+      "physical_lines": 292
+    },
+    {
+      "name": "previously_reviewed_readable_proof_plan",
+      "git_blob": "e1fa8b0e5c8c5b710d4f8d1e8ad3134b66c99610",
+      "bytes": 15591,
+      "sha256": "f614f09c2bd43b0fd73b1aa854e7318539b89aaacc22e40ae78c8c625d3f7053",
+      "normal_fullfetch": true,
+      "semantic_read_mode": "prior_complete_finite_mathematical_peer_reused; current core/evaluator applicability rechecked"
+    }
+  ],
+  "received_normal_object_count": 21,
+  "received_normal_object_bytes": 566126,
+  "H_calls": 0,
+  "native_runs": 0,
+  "Python_compile": 0,
+  "model_calls": 0,
+  "LP_calls": 0,
+  "VJP_calls": 0,
+  "ref_changes": 0,
+  "new_scientific_result_claimed": false,
+  "ROOT_or_author_check_counts_not_relabelled_as_peer_runs": true
+}

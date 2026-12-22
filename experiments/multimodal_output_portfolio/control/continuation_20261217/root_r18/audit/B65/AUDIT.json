@@ -1,0 +1,4193 @@
+{
+  "schema": "hepta-b65-whole-source-semantic-audit-v1",
+  "status": "complete_static_read_candidate_pending_ROOT_admission",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "authorized_scope": {
+    "git_blob": "e9e271f9d8f99fdc23ad3e66e3f3b876d2da3706",
+    "bytes": 15838,
+    "sha256": "74c6c6bd7a48f18e8db95c79141820ac35cb08388c87140e1c7597e23b6b460f",
+    "file_count": 50,
+    "unique_blob_count": 50,
+    "source_bytes": 656874,
+    "ROOT_explicit_scope_approval_received": true
+  },
+  "prior_formal_index": {
+    "git_blob": "d2286648e7f4832f7ef77fa74e59ec04641e8301",
+    "bytes": 5003898,
+    "sha256": "bb63aaf56dd64e53c6633a2a9dbcf30b4ec4a03869307e366f37fb7f3a370541",
+    "reviewed": 3193,
+    "total": 12636,
+    "remaining": 9443
+  },
+  "coverage": {
+    "formal_count_unchanged_until_ROOT_admission": 3193,
+    "proposed_new_paths": 50,
+    "prior_overlap": 0,
+    "source_bytes": 656874,
+    "lf_split_line_records": 16886,
+    "candidate_total_if_all_admitted": 3243,
+    "candidate_remaining_if_all_admitted": 9393,
+    "whole_repository_audit_complete": false
+  },
+  "method": [
+    "Normal Git blob fetch obtained every selected source in full; each original UTF-8 blob was independently checked for byte count, SHA256 and standard Git blob identity.",
+    "Every selected file was semantically read in contiguous displayed ranges. Complete range records mean all source lines, not metadata-only selection. Earlier eight completed reads were recovered across the tool refresh and their exact full blobs reverified; no stopped/undispatched read was counted.",
+    "The two complete immediate trees below were reconstructed in ordinary Git binary format and matched their fixed tree identities. Every selected scripts basename, mode, blob and size is bound to this root.",
+    "Compared the exact selected path set with all 3193 paths of the accepted prior index: no overlap. Imported/support files outside the selected list receive no new coverage.",
+    "All finding conclusions are source-confirmed and native-unconfirmed. Regression instructions are proposed gates, not execution results. No Python/compiler/test/model/LP/H command, ref update, commit or push was executed by this audit."
+  ],
+  "fixed_commit_observation": {
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/9b849ab60cb26677831b3fcac409317093e9585e",
+    "returned_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+    "returned_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+    "response_bytes": 1504,
+    "response_sha256": "e59b343c899aa6bf9f004b6afc77ddd7a3969c80780ba5f3530c1b4968975fca",
+    "normal_full_response_received": true
+  },
+  "fixed_tree_binding": {
+    "inherited_proof_blob": "27a0564cfd223eed2be29200701f3e2cea308cba",
+    "inherited_proof_sha256": "3e91e89b006c608677cd341ade02da8fcfaf3ab3a4baaced4096e09c7b24f75f",
+    "standard_tree_object_checks": [
+      {
+        "path": "",
+        "sha": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+        "raw_bytes": 2153,
+        "entries": 56,
+        "truncated": false
+      },
+      {
+        "path": "scripts",
+        "sha": "2661df995939139e770bd27adac33042f36d7af5",
+        "raw_bytes": 7989,
+        "entries": 149,
+        "truncated": false
+      }
+    ],
+    "trees": [
+      {
+        "path": "",
+        "sha": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+        "truncated": false,
+        "tree": [
+          {
+            "path": ".bazelignore",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "42da641f9d7e45ea9ecaa0f2eba0f783ffca596d",
+            "size": 309
+          },
+          {
+            "path": ".bazelrc",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "76b74a6c1ca269b69337182629d0820c46180407",
+            "size": 14846
+          },
+          {
+            "path": ".bazelversion",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f7ee06693c17a06e2a0f51ef7eb2a61866e77b8e",
+            "size": 6
+          },
+          {
+            "path": ".cargo",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2bda429a2fe745dd75b8c2d00789c8b9174ac39b"
+          },
+          {
+            "path": ".codespellignore",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0da447f000de188776a33e770c2d2d77b37f97ee",
+            "size": 69
+          },
+          {
+            "path": ".codespellrc",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a5ead6554ef995d6561ec33f8c064f4473b72462",
+            "size": 461
+          },
+          {
+            "path": ".codex",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "4197dacb9c16ffc115bdd8fd6e1d0d5aaf3930ee"
+          },
+          {
+            "path": ".devcontainer",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1a56aab0d0be75484ff210f326d0512817a3a119"
+          },
+          {
+            "path": ".g1",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "67598d14cb17933af7bc6eac148f54b4fc54ce59"
+          },
+          {
+            "path": ".gitattributes",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9b498b705ee9ce6eff401a2f3ce9325a7436d73f",
+            "size": 766
+          },
+          {
+            "path": ".github",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "4d4a4726254d20a06394141a778913aa7e927bd3"
+          },
+          {
+            "path": ".gitignore",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "dbcd8633154a13966c231033a6c07ad8be169c73",
+            "size": 931
+          },
+          {
+            "path": ".markdownlint-cli2.yaml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "15b472c61cb73bf14f6c327266e479229f555eca",
+            "size": 78
+          },
+          {
+            "path": ".npmrc",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4153fe87bb5f08b63514128adf30f1643ef3f1fc",
+            "size": 104
+          },
+          {
+            "path": ".prettierignore",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "538bdc7f1658482073bb2cee8f2cd82f8c1bb13c",
+            "size": 192
+          },
+          {
+            "path": ".prettierrc.toml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4c58c583e5fa327928190f625a1095a9c4d9e72f",
+            "size": 170
+          },
+          {
+            "path": ".vscode",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b26f3b4bbfa530719068fbf14ad6ea3a4b502b33"
+          },
+          {
+            "path": ".worktreeinclude",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "74824b01f957d689559c85d750538ac39b36b0ed",
+            "size": 13
+          },
+          {
+            "path": "AGENTS.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+            "size": 22519
+          },
+          {
+            "path": "BUILD.bazel",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1f9970fdbd25413e7a4e9a98519ba44a735158d4",
+            "size": 3007
+          },
+          {
+            "path": "CALLERS.toml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cc2340027f23c131b29406af6456dceb8d0af191",
+            "size": 29066
+          },
+          {
+            "path": "CHANGELOG.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2eb564c560a4c85507169a26637f6bce59f7e1fb",
+            "size": 93
+          },
+          {
+            "path": "LICENSE",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4606e72e042564097e8780d66c1d4dcb611869bd",
+            "size": 10926
+          },
+          {
+            "path": "MODULE.bazel",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3a58f4bb2bf370113a6e44b1c77b79b9df07e617",
+            "size": 25355
+          },
+          {
+            "path": "MODULE.bazel.lock",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f936f3864e540dd8e6b80fe80274bfd77b31a08a",
+            "size": 1750757
+          },
+          {
+            "path": "NOTICE",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2805899d56d0332d175cfc613c67d45d6f006db7",
+            "size": 242
+          },
+          {
+            "path": "README.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "55aa156e954222c27203ada1261e994c6258aca8",
+            "size": 521
+          },
+          {
+            "path": "SECURITY.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "29a9b903df5da8e789d685efe8012fa4edd775e5",
+            "size": 923
+          },
+          {
+            "path": "announcement_tip.toml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "79c0daea761e0f634960dd39e2dff6bdbfd02f63",
+            "size": 999
+          },
+          {
+            "path": "apps",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "11c36a7504c37ce3880b642029c602b106e679ed"
+          },
+          {
+            "path": "bazel",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c4262709a459882ae72992dbb2c1f2a27135f340"
+          },
+          {
+            "path": "codex-cli",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8a51d813d1387f192cc66bb9feade5e12675a3f7"
+          },
+          {
+            "path": "codex-rs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "529c2d428ea79d260604c558b471da15220b3355"
+          },
+          {
+            "path": "defs.bzl",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2192bc6d945bf42bf02393d4d196ab0817760226",
+            "size": 35262
+          },
+          {
+            "path": "docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "260290ce61a3d595196c9136aabac0f5369f674d"
+          },
+          {
+            "path": "evidence",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "7a9c8c0fa166b51e31f61265497e0f78ca221e0e"
+          },
+          {
+            "path": "experiments",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "671d06db2c1197a01ea6dbda57da05e8f3b8db23"
+          },
+          {
+            "path": "external",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6717a894bfc52f7908d89aedeb0003e8eb660eec"
+          },
+          {
+            "path": "flake.lock",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3b96f5c60d1c9c0ce6475400ee3c82d0a45f14d1",
+            "size": 1108
+          },
+          {
+            "path": "flake.nix",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "15be783c92c968861745f31130512d30fe8a5bfa",
+            "size": 2679
+          },
+          {
+            "path": "justfile",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+            "size": 7838
+          },
+          {
+            "path": "package.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "094648fa0f7dbd6727bc98b5e5da77b705f2a3bb",
+            "size": 2282
+          },
+          {
+            "path": "patches",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "08ff7efbbd7a5c35fe4c106440c5a9f96a8ffb25"
+          },
+          {
+            "path": "pnpm-lock.yaml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9b1d5560beae7ce36e710c685f82c7a20d4fb0f7",
+            "size": 183892
+          },
+          {
+            "path": "pnpm-workspace.yaml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "57d886ab83cd9e2599d9dd61043e2268747c0381",
+            "size": 648
+          },
+          {
+            "path": "qa",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "28aec51d3e5a63138d14f69bb71934551a3598f6"
+          },
+          {
+            "path": "qualification",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "204bfdf275d5f7bf417311d8727bd068e6547eb1"
+          },
+          {
+            "path": "rbe.bzl",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "57e301ac776d9c7196e9c854bc6e27ce2718d886",
+            "size": 1488
+          },
+          {
+            "path": "research",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "941f00d5e58ab70c03efd035d01fecb62c368498"
+          },
+          {
+            "path": "scratch",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "65b649147864de2851b5a9e4ddfaa3bc93e0fb77"
+          },
+          {
+            "path": "scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2661df995939139e770bd27adac33042f36d7af5"
+          },
+          {
+            "path": "sdk",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1223faac72358649775b3fc7c8ec69ec1852c2fc"
+          },
+          {
+            "path": "third_party",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "97b01860fa11309451cc85cdbf523988d2295f73"
+          },
+          {
+            "path": "tools",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "925ba16b97a7e6456e87223d2f8360967d516a85"
+          },
+          {
+            "path": "workspace_root_test_launcher.bat.tpl",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fa18c301dd22ca9023ba2f59801a8119dfbf8a69",
+            "size": 7627
+          },
+          {
+            "path": "workspace_root_test_launcher.sh.tpl",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3426243e669ff37134646b629aec3ecf05dee5bf",
+            "size": 5299
+          }
+        ]
+      },
+      {
+        "path": "scripts",
+        "sha": "2661df995939139e770bd27adac33042f36d7af5",
+        "truncated": false,
+        "tree": [
+          {
+            "path": "ENTRYPOINTS.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "909b05d8745c0e0fbf8311c38029d6af7794602c",
+            "size": 31411
+          },
+          {
+            "path": "ENTRYPOINTS.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "81bd346f9e546d5e535ce651751eb4779d3e61aa",
+            "size": 15527
+          },
+          {
+            "path": "asciicheck.py",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "812d1c6b69b4cb8c811d71dd8cd5338b0c0af626",
+            "size": 3973
+          },
+          {
+            "path": "build_codex_package.py",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "8e1097c488ac18bacf3994abd4db7694042b261c",
+            "size": 518
+          },
+          {
+            "path": "check-module-bazel-lock.sh",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "49ddaaef2bfc9a3c568bcd2ab3818cd968ccf6dd",
+            "size": 328
+          },
+          {
+            "path": "check_blob_size.py",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "b63e1d19f0cba28e7954bc41d3800d3f967b6c9b",
+            "size": 5340
+          },
+          {
+            "path": "check_hepta_rustsec_advisories.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2a3769b97d348fcf11b3f474ac2746de183b14d4",
+            "size": 2732
+          },
+          {
+            "path": "codex_package",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "669413fe614f67205c65a54efba869e4a840f3ea"
+          },
+          {
+            "path": "debug-codex.sh",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "9583b8d1f4fa46337809a55ecef6396ced22ccd5",
+            "size": 330
+          },
+          {
+            "path": "format.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+            "size": 18117
+          },
+          {
+            "path": "hepta-algorithm-docs.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e607f2229ce7e29f3d749621b14cd2fd795c534b",
+            "size": 50549
+          },
+          {
+            "path": "hepta-cns.py",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "f11790c8c8abd650106c297d3365181b19477cfe",
+            "size": 21168
+          },
+          {
+            "path": "hepta-cutover-guard",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "d06a924df7ef7ba244422a49663e5a6b500573b7",
+            "size": 15862
+          },
+          {
+            "path": "hepta-docs.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0d65aa4dee439e58ef124d99f4d422affdfae82f",
+            "size": 78882
+          },
+          {
+            "path": "hepta-gap-closure.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "89a177904210c55ca965a234043f32184c15a3b0",
+            "size": 45680
+          },
+          {
+            "path": "hepta-generation-pointer",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "2df269e37254da2a59d2b09d94cba353ee23c074",
+            "size": 59170
+          },
+          {
+            "path": "hepta-hnmf.py",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "705dd54756cb18bb45a7cee39ee6a8d28106cb24",
+            "size": 22448
+          },
+          {
+            "path": "hepta-immutable-release-tree",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "6ca0c680560cb99dcf1831cd4f6995d99e918de9",
+            "size": 55479
+          },
+          {
+            "path": "hepta-implementation-dossiers.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ae8ba16a6e7263978297981e7925693a59649176",
+            "size": 20264
+          },
+          {
+            "path": "hepta-implementation-maps.py",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "014dba8dba70170d677bcb563f2dcae554b1e7a3",
+            "size": 70135
+          },
+          {
+            "path": "hepta-install-live-gateway",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "5a2b6d52c82f83416ca819f38b6d040b762ac381",
+            "size": 5309
+          },
+          {
+            "path": "hepta-install-live-watchdog",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "12643b1b416e5c909e0ed0a9560170ca8d140880",
+            "size": 5129
+          },
+          {
+            "path": "hepta-lane-b-path-guard.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "08307df9f4edf7e221662c6677b1c87066f17920",
+            "size": 12112
+          },
+          {
+            "path": "hepta-lane-b-truth.py",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "59f6076d7a5b1235267359c6b74da4abc3226908",
+            "size": 32076
+          },
+          {
+            "path": "hepta-lane-d-semantic-conformance.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "75d3d73120bbbcb968d8dbf737940e1f46e1378e",
+            "size": 18852
+          },
+          {
+            "path": "hepta-lane-e-closure.py",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "2fc7177409691a643b48a3d39be9e4f7eae05953",
+            "size": 32130
+          },
+          {
+            "path": "hepta-launchd-cutover-bridge",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "d5968cfb652d971808616b2969afe8de445ab735",
+            "size": 222200
+          },
+          {
+            "path": "hepta-learning-eval-evidence.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e02a55fa66be66e153e72cf18f0f51d59cc438a7",
+            "size": 14626
+          },
+          {
+            "path": "hepta-live-soak.sh",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "b3c517609e748efaa157fb8abfc5ca9a9ccbb9bd",
+            "size": 4235
+          },
+          {
+            "path": "hepta-module-docs.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4502b1a78c1c41e95f045ec33c652653c8265534",
+            "size": 19460
+          },
+          {
+            "path": "hepta-ndu-source-policy.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6806f4c07f3009bc3f44b6110e7ffb022b7bed2c",
+            "size": 1050
+          },
+          {
+            "path": "hepta-objective-target-measure.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5a6f54d4d618f1156b0d1421bf10ed3f1eaf0299",
+            "size": 6328
+          },
+          {
+            "path": "hepta-paper-evidence.py",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "66e072c17693d7d72f142041cfa5a5aa3c627656",
+            "size": 10156
+          },
+          {
+            "path": "hepta-readiness.py",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "02ff951578689474ce07d97931e5cff9847a9b42",
+            "size": 44337
+          },
+          {
+            "path": "hepta-repository-integrity.py",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "558d65535bde41d84b5cce94804df0aa559d768f",
+            "size": 8943
+          },
+          {
+            "path": "hepta-runtime-tests",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "20efd500a937d78ae0a761cc0174bf51ffeb1bd2"
+          },
+          {
+            "path": "hepta-state-snapshot",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "e58c8ba06e4c418bbb7fc66ee5aceac9791fff5c",
+            "size": 122953
+          },
+          {
+            "path": "hepta-technical-closure.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7bc0531996ed1bfca59a9e3f97785e20f6329a00",
+            "size": 38710
+          },
+          {
+            "path": "hepta-technical-receipts.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4c0514d1ee33b298145c5961fe8fc4602c551723",
+            "size": 2742
+          },
+          {
+            "path": "hepta-watchdog.sh",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "ede44840a440e0e1217e1eaaa1c0f83899df63ba",
+            "size": 3184
+          },
+          {
+            "path": "hepta_ci_candidate.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5149fc59370a12d18a367a9c7cefd15fb738fc00",
+            "size": 2867
+          },
+          {
+            "path": "hepta_ci_dependencies.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8ebc74760c48015fe00978a2d642c40c7b5d2284",
+            "size": 33945
+          },
+          {
+            "path": "hepta_ci_exec.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c9434b3a4afb31f80e323d543936386a2fa738de",
+            "size": 12863
+          },
+          {
+            "path": "hepta_ci_history.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "aac7ae88296c7d32e2ea0a837714b3f5dc2d3fe8",
+            "size": 4758
+          },
+          {
+            "path": "hepta_ci_runtime_binaries.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "96ddaaa079d549c89335b9af5868105df4c23be6",
+            "size": 7547
+          },
+          {
+            "path": "hepta_ci_scope.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a9d5b56f960b142e31a0a3b7c5eb58721b9f8c9e",
+            "size": 12802
+          },
+          {
+            "path": "hepta_ci_v8.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ec37399ea946a839e6161f3076eff3c291b52091",
+            "size": 2335
+          },
+          {
+            "path": "hepta_integration_diagnostics.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "562be8375c40e29a614bf4631edd159dc36d5915",
+            "size": 8050
+          },
+          {
+            "path": "hepta_ledger_scale.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "64e9425afa872f0ea755d2f70b2c45e96527c22d",
+            "size": 4464
+          },
+          {
+            "path": "hepta_main_protection.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5ca963280441d6b84a37929c2b1a6d5ed6abec7b",
+            "size": 16789
+          },
+          {
+            "path": "hepta_metadata.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8ab62f157be3d4e2d4ebc928ce479994b8af45c5",
+            "size": 1235
+          },
+          {
+            "path": "hepta_module_catalog.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "071adca18815bcda0b5486bde3c3d14b8b451612",
+            "size": 1548
+          },
+          {
+            "path": "hepta_module_doc_metadata.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3fc137454706e3bc1c2b51e523af020dfb7cd563",
+            "size": 3747
+          },
+          {
+            "path": "hepta_module_registry.py",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "6c23d6b611ca9a958536f40e95685e301771c44a",
+            "size": 8996
+          },
+          {
+            "path": "hepta_module_source_roots.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "25c028baa4341885bfacf42d3a5f94ece5a6e784",
+            "size": 4751
+          },
+          {
+            "path": "hepta_module_views.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "94af0ac26b5649fc8a7bf8351ceb4e1bbadd561f",
+            "size": 3984
+          },
+          {
+            "path": "hepta_repository_controls.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "aff1ea6fef0485119c853cd5f4ea8f799f4a7327",
+            "size": 15509
+          },
+          {
+            "path": "hepta_source_registry_closure.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "abedc01f9fc04c5eb793075836281b015b23e268",
+            "size": 23642
+          },
+          {
+            "path": "hepta_typed_callers.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ae0393189b722b9323739ed9b1f6cfd8d6cfd395",
+            "size": 6893
+          },
+          {
+            "path": "hepta_workflow_commands.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "68290ab2ce0df6fb0991d378e01c392546b7afb2",
+            "size": 5225
+          },
+          {
+            "path": "hepta_workspace.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a8294ebb54654363faaa7c862ca89f195bdd6734",
+            "size": 13245
+          },
+          {
+            "path": "install",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a9506d499e47b5d5e31b42876b8a0455aa02c1c3"
+          },
+          {
+            "path": "just-shell.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+            "size": 2030
+          },
+          {
+            "path": "lane_a_foundation_core.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bb8726903c18c49f75d28b36b5ce8295dcaa3fce",
+            "size": 15075
+          },
+          {
+            "path": "lane_a_foundation_lib.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "dca49b46d462c5dfbfa6f02e6aae3f6ded821e3f",
+            "size": 10446
+          },
+          {
+            "path": "list-bazel-clippy-targets.sh",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "07c048813a73b4eb4835a7a81bac7e79dddb51e4",
+            "size": 2018
+          },
+          {
+            "path": "list-bazel-release-targets.sh",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "154f0b3580f3ba3216b6e4b840a3a7364e24e007",
+            "size": 700
+          },
+          {
+            "path": "mcp_conformance",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "aa6e0bf467723a276dc81d5f9aee79909243233e"
+          },
+          {
+            "path": "memory_cell_mem1",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "211a889d9a106de33cb8d0e27e36bcd7226110b8"
+          },
+          {
+            "path": "pyproject.toml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4340b6b78e83971e0032a7c90852f02791d3acbf",
+            "size": 177
+          },
+          {
+            "path": "readme_toc.py",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "f37a69d7c714cd1bd8e4abb8695ca6ddb402ad8c",
+            "size": 3878
+          },
+          {
+            "path": "run-nextest.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1ed63abe84267b320cbfb0123a70aac5507f4595",
+            "size": 10206
+          },
+          {
+            "path": "run_lane_a_native_qualification.sh",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "6a2d0c86d4648c0d560e0d8eca36e784bb28668a",
+            "size": 1437
+          },
+          {
+            "path": "run_tui_with_exec_server.sh",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "db926fc74b65d86875eaffb00ad7c607b0e533e2",
+            "size": 1768
+          },
+          {
+            "path": "stage_npm_packages.py",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "1ce9b22d01dfd044f8f20a7ebff2c9207ce8eb1d",
+            "size": 19285
+          },
+          {
+            "path": "start-codex-exec.sh",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "8835d4c09514d69cb389b1c9749a7bc7056d4e15",
+            "size": 4919
+          },
+          {
+            "path": "test-remote-env.sh",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "7fcdd1ca37b53cb3bf275ed967f569f8ddffb124",
+            "size": 4916
+          },
+          {
+            "path": "test_format_rustfmt.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "db0c392c4ebba71f4c323d11d36a2a9e8b15cff5",
+            "size": 6085
+          },
+          {
+            "path": "test_hepta_agentd_ci.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7252bfbb5a5d0df8813d24e1d14253545c61e683",
+            "size": 8599
+          },
+          {
+            "path": "test_hepta_algorithm_semantics.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "99d0fe097021772d5dc9d7532e4bf1141ba60be9",
+            "size": 7517
+          },
+          {
+            "path": "test_hepta_algorithm_workflow.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5ce3d29f8bcf9760a23c2ffbf72e311ee55ba5c6",
+            "size": 2522
+          },
+          {
+            "path": "test_hepta_branch_policy.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "83f1908aa35c39a4a20c032ac2361cd7660c8b94",
+            "size": 3710
+          },
+          {
+            "path": "test_hepta_candidate_transport_workflow.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3845ba26e76c791f38a2a40a1662951d92063407",
+            "size": 8931
+          },
+          {
+            "path": "test_hepta_cell_population.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1e5648cf1dcdd24caf5ab119bdb4526cb2635585",
+            "size": 7697
+          },
+          {
+            "path": "test_hepta_ci_cargo_entrypoints.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1544ff6a38118164cd17e648a93d3c7eb89159b2",
+            "size": 7600
+          },
+          {
+            "path": "test_hepta_ci_dependency_scaling.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cb39b88ad869a3f13a466af75b4feb264d22786f",
+            "size": 3777
+          },
+          {
+            "path": "test_hepta_ci_exec.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f3f987a326d29c36c203a458b3796f04073c767f",
+            "size": 16639
+          },
+          {
+            "path": "test_hepta_ci_exec_deadline.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "46a921675313f43a3720f69334d49599695fb27d",
+            "size": 7108
+          },
+          {
+            "path": "test_hepta_ci_exec_output.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f92628ad9b15cdad591dbc30b6c90e2074a501aa",
+            "size": 10657
+          },
+          {
+            "path": "test_hepta_ci_history.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c7d97960bb1e69778cfcf4dafbf0b06bb57ee8ef",
+            "size": 9861
+          },
+          {
+            "path": "test_hepta_ci_module_inputs.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "38576e467f4f6a7e5822e05bd59779e8377a1989",
+            "size": 6443
+          },
+          {
+            "path": "test_hepta_ci_nested_inputs.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c392ae69906b135e7e62750e87ff26e21faf4bda",
+            "size": 6675
+          },
+          {
+            "path": "test_hepta_ci_opaque_inputs.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "da70be0adb7ec5c0d650eba42b3c0958492a2013",
+            "size": 10540
+          },
+          {
+            "path": "test_hepta_ci_owner_transitions.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a8d50bd26134dad020da23a7f0fe850cc69c949d",
+            "size": 8473
+          },
+          {
+            "path": "test_hepta_ci_scope_roots.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "77602181c04605ccb59d2c85bbeb6c3bc9ba0b70",
+            "size": 6175
+          },
+          {
+            "path": "test_hepta_ci_source_identity.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3263241ba9309b751bee25d8777c595f96b07ebc",
+            "size": 21740
+          },
+          {
+            "path": "test_hepta_ci_v8.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b0f85b444f7e45c3eafe6fc8e185d677844ea35a",
+            "size": 4428
+          },
+          {
+            "path": "test_hepta_cleanup_consumers.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "940b2b96267f6bb274aeb7f7dc44c17008ae5ae5",
+            "size": 7236
+          },
+          {
+            "path": "test_hepta_cleanup_history.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2c4f6d6779a58daf3078450ed316d71a01d1518f",
+            "size": 3807
+          },
+          {
+            "path": "test_hepta_cognitive_migration_checkout.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "407cf67eca34a3811c354d39cbb7ea910bde2337",
+            "size": 3811
+          },
+          {
+            "path": "test_hepta_consolidated_scope.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "397ca99ffd1c6746bca6ed8442cacaacccd7b92e",
+            "size": 6807
+          },
+          {
+            "path": "test_hepta_control_hardening.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3637a5add4505d71ab505333c2aa0b35c96501b7",
+            "size": 15846
+          },
+          {
+            "path": "test_hepta_document_inventory.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7f3982c44889c12fcf010629f5f6daf53495b7e2",
+            "size": 3476
+          },
+          {
+            "path": "test_hepta_format_scope.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0abcbddba494508a02e5f7dba2a8b4d20244bde7",
+            "size": 24531
+          },
+          {
+            "path": "test_hepta_gap_closure.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d280d1ff3ee5c8c27f48d9a5c04e55370b8b8b60",
+            "size": 25291
+          },
+          {
+            "path": "test_hepta_implementation_git_environment.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "332829bb183e5e755c05e56ab73c0da4ae6bd55c",
+            "size": 6453
+          },
+          {
+            "path": "test_hepta_implementation_identity.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "01b7a34a0da284fe895c758aff79502e4f3f939e",
+            "size": 7449
+          },
+          {
+            "path": "test_hepta_implementation_maps.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bc249f006ca06c5e0a0e7428aa9bed957506be6e",
+            "size": 46570
+          },
+          {
+            "path": "test_hepta_implementation_source_identity.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f4b864bf7ee575bb8027d30543a768deb59376f6",
+            "size": 15167
+          },
+          {
+            "path": "test_hepta_integration_feedback.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "330ed782fd9382d158bcf696ce944365012deb1d",
+            "size": 10524
+          },
+          {
+            "path": "test_hepta_lane_b_owner_registry.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "376e226a27375c7623b5ef702729d59d1d60fc68",
+            "size": 3839
+          },
+          {
+            "path": "test_hepta_lane_b_truth.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "37d82a205972f0db8e8c2910e49bae72f79beb01",
+            "size": 8559
+          },
+          {
+            "path": "test_hepta_lane_d_scope.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ebfe0a79f51138ee3c97c488381b74e249750253",
+            "size": 19713
+          },
+          {
+            "path": "test_hepta_lane_e_registry.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "86185ebf77bcf6b7bffd3da657be166778a94d83",
+            "size": 7378
+          },
+          {
+            "path": "test_hepta_ledger_scale.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e7db0d33ddc850beca9ff63cd23cc862136fd66b",
+            "size": 1493
+          },
+          {
+            "path": "test_hepta_main_protection.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7541efe728a163a9ef5864db74db5f9f9a50820d",
+            "size": 12131
+          },
+          {
+            "path": "test_hepta_main_protection_freshness.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8ddc386289f9d46f8c0c849c7a5dd4db72148bdf",
+            "size": 10301
+          },
+          {
+            "path": "test_hepta_metadata.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8eabf889169a4233e97b95f356a21e810d35e446",
+            "size": 708
+          },
+          {
+            "path": "test_hepta_module_catalog.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "026c8159e5fe849326892cfee8a1e862c8e03bad",
+            "size": 4660
+          },
+          {
+            "path": "test_hepta_module_doc_metadata.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8c49f18ca0d65bda1c77525a40ce076882260dee",
+            "size": 5527
+          },
+          {
+            "path": "test_hepta_module_navigation.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "82f041c039e2e79554981277e8eab3f7252b5618",
+            "size": 4621
+          },
+          {
+            "path": "test_hepta_module_projection_membership.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "58f6e2970af31608187b43eb898775b200444ed7",
+            "size": 6636
+          },
+          {
+            "path": "test_hepta_module_registry.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6082a83b1bd2535357e160227a0592f2aed8748f",
+            "size": 6853
+          },
+          {
+            "path": "test_hepta_module_source_roots.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "63761f57b05f2bef69a34ebc13597058cf7eb742",
+            "size": 9581
+          },
+          {
+            "path": "test_hepta_module_status_facts.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9e0aae381d10890eb753f49d8077a1998060e174",
+            "size": 2475
+          },
+          {
+            "path": "test_hepta_native_feedback.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "837f0965fb4d106a8260bf0f39ebf900c6709333",
+            "size": 26767
+          },
+          {
+            "path": "test_hepta_objective_contracts.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e4f07e6483a2946a5b6f74764621fcf24f989afb",
+            "size": 2935
+          },
+          {
+            "path": "test_hepta_paper_evidence.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "879938feb9697d2b66ab7f7a96979d5efcb2bc38",
+            "size": 5313
+          },
+          {
+            "path": "test_hepta_preflight_logging.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0a8e35db8169aa8338c10bef82931ff714315bd0",
+            "size": 3704
+          },
+          {
+            "path": "test_hepta_readiness_semantics.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5eb3027a05c127a2195f72c4f0b8249f477ca494",
+            "size": 6906
+          },
+          {
+            "path": "test_hepta_repository_controls.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d3fedb0efcf6e254ead3fd0012aac3a33671e66e",
+            "size": 11994
+          },
+          {
+            "path": "test_hepta_rust_ci_feedback.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cc73d678ae0e785886a7fbb5fcfff677e5ca75fd",
+            "size": 11678
+          },
+          {
+            "path": "test_hepta_source_observation.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f240a86bf7394b5b81f3190a6608c550031a8523",
+            "size": 8790
+          },
+          {
+            "path": "test_hepta_typed_callers.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f74e1da056513f261cc9a421ca79e56158637ba8",
+            "size": 3101
+          },
+          {
+            "path": "test_hepta_verification_profiles.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fc6a0fdb4f85697f4c1c33a00c56add11655d99b",
+            "size": 5034
+          },
+          {
+            "path": "test_hepta_workflow_commands.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "01ba3c6a4d0b132cca67c9e857df835b42442465",
+            "size": 7028
+          },
+          {
+            "path": "test_hepta_workspace.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3529252f163481e4072b16d71443c892cacdf8a5",
+            "size": 28436
+          },
+          {
+            "path": "test_hepta_workspace_inheritance.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "583ba526cdb30bc735997be28cd3853330bfac1a",
+            "size": 8404
+          },
+          {
+            "path": "test_hepta_workspace_ownership.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f9fda92576c7f918c156d0dfa0cbab9996bed814",
+            "size": 3979
+          },
+          {
+            "path": "test_run_nextest.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cb540339db69ebc7a893129ff19406eb966af029",
+            "size": 12110
+          },
+          {
+            "path": "test_verify_cargo_lock.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b4ef5ac1d05e314e6652a7bb4763da291bf83eff",
+            "size": 2418
+          },
+          {
+            "path": "tests",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ea5023f72720e6653f4d13d875fba097fc77d50b"
+          },
+          {
+            "path": "uv.lock",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6c0c3bd0810badf5f901317b61d642d1dc84e026",
+            "size": 6220
+          },
+          {
+            "path": "verify_cargo_lock.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e9d615718d6e070e7bfb34bb50a99b0463512e89",
+            "size": 4065
+          },
+          {
+            "path": "verify_hepta_callers.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b0c197d84659086f75b14329cf2e4f8e796eb516",
+            "size": 26292
+          },
+          {
+            "path": "verify_kernel_authority_map_freshness.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3ed59d73fe7d4c71d2d591a3dd3c1e31ef4cf576",
+            "size": 4383
+          },
+          {
+            "path": "verify_lane_a_foundation.py",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "b7c4e51ed8dd315f1686f311d8b5b0248e1117da",
+            "size": 1387
+          },
+          {
+            "path": "verify_lane_a_pr_tuple.py",
+            "mode": "100755",
+            "type": "blob",
+            "sha": "e8a68313e81fb5545c7c831f5bb472e928cf370e",
+            "size": 2655
+          },
+          {
+            "path": "verify_openbao_compatibility.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7d91507e380542ff0b2853ab76bfc68c4881937d",
+            "size": 9583
+          }
+        ]
+      }
+    ],
+    "selected_bindings": [
+      {
+        "path": "scripts/format.py",
+        "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+        "bytes": 18117,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/just-shell.py",
+        "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+        "bytes": 2030,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/run-nextest.py",
+        "git_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595",
+        "bytes": 10206,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_format_rustfmt.py",
+        "git_blob": "db0c392c4ebba71f4c323d11d36a2a9e8b15cff5",
+        "bytes": 6085,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_format_scope.py",
+        "git_blob": "0abcbddba494508a02e5f7dba2a8b4d20244bde7",
+        "bytes": 24531,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_run_nextest.py",
+        "git_blob": "cb540339db69ebc7a893129ff19406eb966af029",
+        "bytes": 12110,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/verify_cargo_lock.py",
+        "git_blob": "e9d615718d6e070e7bfb34bb50a99b0463512e89",
+        "bytes": 4065,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_verify_cargo_lock.py",
+        "git_blob": "b4ef5ac1d05e314e6652a7bb4763da291bf83eff",
+        "bytes": 2418,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/hepta_workspace.py",
+        "git_blob": "a8294ebb54654363faaa7c862ca89f195bdd6734",
+        "bytes": 13245,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/hepta_repository_controls.py",
+        "git_blob": "aff1ea6fef0485119c853cd5f4ea8f799f4a7327",
+        "bytes": 15509,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/hepta_workflow_commands.py",
+        "git_blob": "68290ab2ce0df6fb0991d378e01c392546b7afb2",
+        "bytes": 5225,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_workspace.py",
+        "git_blob": "3529252f163481e4072b16d71443c892cacdf8a5",
+        "bytes": 28436,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_workspace_inheritance.py",
+        "git_blob": "583ba526cdb30bc735997be28cd3853330bfac1a",
+        "bytes": 8404,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_workspace_ownership.py",
+        "git_blob": "f9fda92576c7f918c156d0dfa0cbab9996bed814",
+        "bytes": 3979,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_repository_controls.py",
+        "git_blob": "d3fedb0efcf6e254ead3fd0012aac3a33671e66e",
+        "bytes": 11994,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_workflow_commands.py",
+        "git_blob": "01ba3c6a4d0b132cca67c9e857df835b42442465",
+        "bytes": 7028,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_preflight_logging.py",
+        "git_blob": "0a8e35db8169aa8338c10bef82931ff714315bd0",
+        "bytes": 3704,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_verification_profiles.py",
+        "git_blob": "fc6a0fdb4f85697f4c1c33a00c56add11655d99b",
+        "bytes": 5034,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_cognitive_migration_checkout.py",
+        "git_blob": "407cf67eca34a3811c354d39cbb7ea910bde2337",
+        "bytes": 3811,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_candidate_transport_workflow.py",
+        "git_blob": "3845ba26e76c791f38a2a40a1662951d92063407",
+        "bytes": 8931,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_cleanup_consumers.py",
+        "git_blob": "940b2b96267f6bb274aeb7f7dc44c17008ae5ae5",
+        "bytes": 7236,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_cleanup_history.py",
+        "git_blob": "2c4f6d6779a58daf3078450ed316d71a01d1518f",
+        "bytes": 3807,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/hepta-cns.py",
+        "git_blob": "f11790c8c8abd650106c297d3365181b19477cfe",
+        "bytes": 21168,
+        "mode": "100755"
+      },
+      {
+        "path": "scripts/hepta-gap-closure.py",
+        "git_blob": "89a177904210c55ca965a234043f32184c15a3b0",
+        "bytes": 45680,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/hepta_integration_diagnostics.py",
+        "git_blob": "562be8375c40e29a614bf4631edd159dc36d5915",
+        "bytes": 8050,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/hepta-lane-b-truth.py",
+        "git_blob": "59f6076d7a5b1235267359c6b74da4abc3226908",
+        "bytes": 32076,
+        "mode": "100755"
+      },
+      {
+        "path": "scripts/hepta-lane-d-semantic-conformance.py",
+        "git_blob": "75d3d73120bbbcb968d8dbf737940e1f46e1378e",
+        "bytes": 18852,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/hepta-lane-e-closure.py",
+        "git_blob": "2fc7177409691a643b48a3d39be9e4f7eae05953",
+        "bytes": 32130,
+        "mode": "100755"
+      },
+      {
+        "path": "scripts/hepta-technical-closure.py",
+        "git_blob": "7bc0531996ed1bfca59a9e3f97785e20f6329a00",
+        "bytes": 38710,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/hepta-technical-receipts.py",
+        "git_blob": "4c0514d1ee33b298145c5961fe8fc4602c551723",
+        "bytes": 2742,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/hepta_ledger_scale.py",
+        "git_blob": "64e9425afa872f0ea755d2f70b2c45e96527c22d",
+        "bytes": 4464,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/hepta_module_views.py",
+        "git_blob": "94af0ac26b5649fc8a7bf8351ceb4e1bbadd561f",
+        "bytes": 3984,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_gap_closure.py",
+        "git_blob": "d280d1ff3ee5c8c27f48d9a5c04e55370b8b8b60",
+        "bytes": 25291,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_integration_feedback.py",
+        "git_blob": "330ed782fd9382d158bcf696ce944365012deb1d",
+        "bytes": 10524,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_lane_b_truth.py",
+        "git_blob": "37d82a205972f0db8e8c2910e49bae72f79beb01",
+        "bytes": 8559,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_lane_d_scope.py",
+        "git_blob": "ebfe0a79f51138ee3c97c488381b74e249750253",
+        "bytes": 19713,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_lane_e_registry.py",
+        "git_blob": "86185ebf77bcf6b7bffd3da657be166778a94d83",
+        "bytes": 7378,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_ledger_scale.py",
+        "git_blob": "e7db0d33ddc850beca9ff63cd23cc862136fd66b",
+        "bytes": 1493,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_objective_contracts.py",
+        "git_blob": "e4f07e6483a2946a5b6f74764621fcf24f989afb",
+        "bytes": 2935,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_module_status_facts.py",
+        "git_blob": "9e0aae381d10890eb753f49d8077a1998060e174",
+        "bytes": 2475,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/hepta-implementation-dossiers.py",
+        "git_blob": "ae8ba16a6e7263978297981e7925693a59649176",
+        "bytes": 20264,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/hepta-implementation-maps.py",
+        "git_blob": "014dba8dba70170d677bcb563f2dcae554b1e7a3",
+        "bytes": 70135,
+        "mode": "100755"
+      },
+      {
+        "path": "scripts/hepta_metadata.py",
+        "git_blob": "8ab62f157be3d4e2d4ebc928ce479994b8af45c5",
+        "bytes": 1235,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/hepta_module_catalog.py",
+        "git_blob": "071adca18815bcda0b5486bde3c3d14b8b451612",
+        "bytes": 1548,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/hepta_module_doc_metadata.py",
+        "git_blob": "3fc137454706e3bc1c2b51e523af020dfb7cd563",
+        "bytes": 3747,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_implementation_git_environment.py",
+        "git_blob": "332829bb183e5e755c05e56ab73c0da4ae6bd55c",
+        "bytes": 6453,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_implementation_identity.py",
+        "git_blob": "01b7a34a0da284fe895c758aff79502e4f3f939e",
+        "bytes": 7449,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_implementation_maps.py",
+        "git_blob": "bc249f006ca06c5e0a0e7428aa9bed957506be6e",
+        "bytes": 46570,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_module_projection_membership.py",
+        "git_blob": "58f6e2970af31608187b43eb898775b200444ed7",
+        "bytes": 6636,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/test_hepta_metadata.py",
+        "git_blob": "8eabf889169a4233e97b95f356a21e810d35e446",
+        "bytes": 708,
+        "mode": "100644"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "B65-01",
+      "status": "sourceconfirmed_native_unconfirmed",
+      "severity": "medium_conditional",
+      "path": "scripts/run-nextest.py",
+      "lines": [
+        207,
+        218,
+        243,
+        247
+      ],
+      "title": "Raw TOML regex can miss escaped dependency-sensitive nextest filters",
+      "evidence": "Both raw TOML scans use a literal deps/rdeps regex. Valid TOML basic-string default-filter = \"\\u0064eps(codex-core)\" has no matching predicate in source bytes but decodes to deps(codex-core). The finite JS regex demonstration checks only this lexical mismatch; no TOML/nextest process ran.",
+      "consequence": "Possible filter rejection or selection mismatch for such configuration; no checked-in config failure claimed.",
+      "regression": "Literal and Unicode-escaped deps/rdeps in repository/user/resolved-workspace config must force graph metadata and preserve original argv.",
+      "proposed_fix": "Parse TOML strings or conservatively fall back when configuration semantics are unresolved.",
+      "evidence_excerpts": [
+        {
+          "path": "scripts/run-nextest.py",
+          "git_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595",
+          "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+          "line_start": 207,
+          "line_end": 218,
+          "text": "    # Graph-based overrides need resolved dependencies, even without -E.\n    repo_config = Path(__file__).resolve().parents[1] / \"codex-rs/.config/nextest.toml\"\n    user_config = Path(\n        os.environ.get(\n            \"NEXTEST_USER_CONFIG_FILE\",\n            Path(os.environ.get(\"XDG_CONFIG_HOME\", Path.home() / \".config\"))\n            / \"nextest/config.toml\",\n        )\n    )\n    for config in (cwd / \".config/nextest.toml\", repo_config, user_config):\n        if config.is_file() and re.search(r\"\\b(?:rdeps|deps)\\s*\\(\", config.read_text()):\n            return False"
+        },
+        {
+          "path": "scripts/run-nextest.py",
+          "git_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595",
+          "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+          "line_start": 243,
+          "line_end": 247,
+          "text": "        workspace_config = Path(metadata[\"workspace_root\"]) / \".config/nextest.toml\"\n        if workspace_config.is_file() and re.search(\n            r\"\\b(?:rdeps|deps)\\s*\\(\", workspace_config.read_text()\n        ):\n            return subprocess.call(command)"
+        }
+      ],
+      "conditional_fixture": {
+        "raw_toml": "[profile.default]\ndefault-filter = \"\\u0064eps(codex-core)\"\n",
+        "decoded_filter": "deps(codex-core)",
+        "raw_regex_match": false,
+        "decoded_regex_match": true,
+        "validation_kind": "Pure JavaScript lexical pattern check plus static TOML-basic-string interpretation; no TOML/nextest execution."
+      }
+    },
+    {
+      "id": "B65-02",
+      "severity": "medium",
+      "status": "sourceconfirmed_native_unconfirmed",
+      "path": "scripts/hepta_workflow_commands.py",
+      "lines": [
+        18,
+        42,
+        111,
+        128
+      ],
+      "title": "A run line inside a non-run YAML block scalar is accepted as a declared executable command",
+      "evidence": "workflow_commands scans each raw line for run: without YAML ownership. Valid workflow name: | followed by an indented run: python3 scripts/owner.py self-test produces exactly the token vector verify_owner_self_tests accepts, though the actual step can only echo.",
+      "consequence": "Static owner-self-test declaration gate may report presence of a command that exists only in workflow prose. This is not claimed as a native test-pass or current workflow exploit.",
+      "regression": "A valid multiline workflow name/env string containing run: must not count; actual plain/literal/folded run and composite-action fixtures must remain accepted.",
+      "proposed_fix": "Use a YAML-aware supported-grammar parser or explicitly skip/reject non-run block scalars before extracting run/uses declarations.",
+      "related_sources": [
+        {
+          "path": "scripts/hepta-implementation-dossiers.py",
+          "lines": [
+            417,
+            424
+          ],
+          "evidence": "workflow.count(command) >= 1 accepts identical text in prose or comments; source declaration presence is not executable-step proof."
+        }
+      ],
+      "evidence_excerpts": [
+        {
+          "path": "scripts/hepta_workflow_commands.py",
+          "git_blob": "68290ab2ce0df6fb0991d378e01c392546b7afb2",
+          "sha256": "3a16a917903dd84a6fafae8d3b8a9a67ef0a7578821c1b6015d4bb2aab54295d",
+          "line_start": 18,
+          "line_end": 42,
+          "text": "    lines = text.splitlines()\n    commands = []\n    index = 0\n    while index < len(lines):\n        match = re.fullmatch(r\"(\\s*)(?:-\\s+)?run:\\s*(.*)\", lines[index])\n        index += 1\n        if not match:\n            continue\n        indent, scalar = match.groups()\n        if scalar in (\"|\", \"|-\", \"|+\", \">\", \">-\", \">+\"):\n            block = []\n            while index < len(lines):\n                line = lines[index]\n                if line.strip() and len(line) - len(line.lstrip()) <= len(indent):\n                    break\n                block.append(line.strip())\n                index += 1\n            scalar = (\" \" if scalar.startswith(\">\") else \"\\n\").join(block)\n        for line in scalar.replace(\"\\\\\\n\", \" \").splitlines():\n            try:\n                tokens = shlex.split(line, comments=True)\n            except ValueError:\n                continue\n            if tokens:\n                commands.append(tokens)"
+        },
+        {
+          "path": "scripts/hepta_workflow_commands.py",
+          "git_blob": "68290ab2ce0df6fb0991d378e01c392546b7afb2",
+          "sha256": "3a16a917903dd84a6fafae8d3b8a9a67ef0a7578821c1b6015d4bb2aab54295d",
+          "line_start": 111,
+          "line_end": 128,
+          "text": "def verify_owner_self_tests(registries: list[dict], root: Path) -> None:\n    \"\"\"Each subordinate self-test must run in its owner workflow, not twice globally.\"\"\"\n    for registry in registries:\n        validator = shlex.split(registry[\"validator\"])\n        if (\n            len(validator) != 3\n            or validator[0] != \"python3\"\n            or validator[-1] != \"verify\"\n        ):\n            raise ValueError(\"unsupported subordinate validator command\")\n        path = (root / registry[\"workflow\"]).resolve()\n        if not path.is_relative_to(root.resolve()) or not path.is_file():\n            raise ValueError(\"subordinate workflow missing or outside repository\")\n        expected = [*validator[:-1], \"self-test\"]\n        commands = declared_commands(path.read_text(encoding=\"utf-8\"), root)\n        if expected not in commands:\n            raise ValueError(\n                f\"owner workflow {registry['workflow']} must invoke {' '.join(expected)}\""
+        },
+        {
+          "path": "scripts/hepta-implementation-dossiers.py",
+          "git_blob": "ae8ba16a6e7263978297981e7925693a59649176",
+          "sha256": "bd33ce137365f8fcd2dc274c2790699060a74485fb6f5bfc7d4c65426c6c7d79",
+          "line_start": 417,
+          "line_end": 424,
+          "text": "    for command in [\n        \"python3 scripts/hepta-implementation-dossiers.py self-test\",\n        \"python3 scripts/hepta-implementation-dossiers.py generate-status --check\",\n        \"python3 scripts/hepta-implementation-dossiers.py verify\",\n    ]:\n        # The source-head job owns the full suite. Merge candidates only\n        # revalidate the merged tree, so the expensive command need appear once.\n        need(workflow.count(command) >= 1, \"workflow coverage \" + command)"
+        }
+      ],
+      "conditional_fixture": {
+        "workflow": "name: |\n  run: python3 scripts/owner.py self-test\non: workflow_dispatch\njobs:\n  harmless:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo ready\n",
+        "meaning": "Expected self-test text occurs in a multiline workflow name, not the executable run step. This fixture has not been submitted to GitHub or executed."
+      }
+    },
+    {
+      "id": "B65-03",
+      "severity": "medium_for_document_gate",
+      "status": "sourceconfirmed_native_unconfirmed",
+      "path": "scripts/hepta-technical-receipts.py",
+      "lines": [
+        45,
+        68
+      ],
+      "title": "Receipt verifier accepts an empty/incomplete document inventory and does not validate receipt content",
+      "evidence": "verify only collects missing headings among globbed TECHNICAL.md files; an empty glob leaves missing=[] and prints PASS with documents:40. generate skips existing headings, so source map changes leave old operation tables untouched.",
+      "consequence": "Navigation receipt completeness/currency can be reported incorrectly. This does not establish false product execution because generated text explicitly disclaims production/activation.",
+      "regression": "Empty tree, missing expected module document and modified operation map must fail or regenerate; full expected registry and unchanged rendered section must pass.",
+      "proposed_fix": "Derive expected module set from authoritative catalog, validate exact inventory, compare the owned receipt section against current map, and report observed count.",
+      "evidence_excerpts": [
+        {
+          "path": "scripts/hepta-technical-receipts.py",
+          "git_blob": "4c0514d1ee33b298145c5961fe8fc4602c551723",
+          "sha256": "462e6033269f7b14e5b6999b0d411a200d1179ab4c81df491f364cd872e91050",
+          "line_start": 1,
+          "line_end": 76,
+          "text": "#!/usr/bin/env python3\n\"\"\"Generate and verify the uniform section-17 source receipts.\"\"\"\n\nfrom __future__ import annotations\nimport argparse, json\nfrom pathlib import Path\n\nROOT = Path(__file__).resolve().parents[1]\nHEADING = \"## 17. Source implementation receipt\"\n\n\ndef receipt(module: str) -> str:\n    row = json.loads(\n        (ROOT / f\"docs/modules/{module}/IMPLEMENTATION_MAP.json\").read_text()\n    )\n    lines = [\n        \"\",\n        HEADING,\n        \"\",\n        \"This receipt records repository source bindings for the current documentation candidate. It is navigation evidence only; it does not claim product composition, deployment, or external effect authority.\",\n        \"\",\n        \"| Operation | Native symbol | Source path | Tests |\",\n        \"|---|---|---|---|\",\n    ]\n    for op in row.get(\"operations\", []):\n        name = (\n            op.get(\"operation\") or op.get(\"designOperation\") or \"native_mapping_pending\"\n        )\n        symbol, source = (\n            op.get(\"nativeSymbol\") or \"pending\",\n            op.get(\"sourcePath\") or \"pending\",\n        )\n        tests = \", \".join(t.get(\"path\", \"\") for t in op.get(\"tests\", [])) or \"pending\"\n        lines.append(f\"| `{name}` | `{symbol}` | `{source}` | `{tests}` |\")\n    lines += [\n        \"\",\n        \"- Source identity: `sourceBase` is recorded in `IMPLEMENTATION_MAP.json`.\",\n        \"- Consumer callsites and durable owner stores remain explicit follow-up evidence when not listed above.\",\n        \"- Production implementation, runtime composition, independent acceptance, activation, and release remain false until their separate evidence gates pass.\",\n        \"\",\n    ]\n    return \"\\n\".join(lines)\n\n\ndef generate() -> int:\n    changed = []\n    for path in sorted((ROOT / \"docs/modules\").glob(\"*/TECHNICAL.md\")):\n        text = path.read_text()\n        if HEADING in text:\n            continue\n        path.write_text(\n            text.rstrip() + \"\\n\" + receipt(path.parent.name), encoding=\"utf-8\"\n        )\n        changed.append(str(path.relative_to(ROOT)))\n    print(json.dumps({\"generated\": len(changed), \"documents\": changed}))\n    return 0\n\n\ndef verify() -> int:\n    missing = [\n        str(p.relative_to(ROOT))\n        for p in sorted((ROOT / \"docs/modules\").glob(\"*/TECHNICAL.md\"))\n        if HEADING not in p.read_text()\n    ]\n    if missing:\n        raise SystemExit(\"missing source receipts: \" + \", \".join(missing))\n    print(json.dumps({\"status\": \"PASS_HEPTA_TECHNICAL_RECEIPTS\", \"documents\": 40}))\n    return 0\n\n\nif __name__ == \"__main__\":\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"command\", choices=[\"generate\", \"verify\"])\n    args = parser.parse_args()\n    raise SystemExit(generate() if args.command == \"generate\" else verify())\n"
+        }
+      ]
+    },
+    {
+      "id": "B65-04",
+      "severity": "medium",
+      "status": "sourceconfirmed_native_unconfirmed",
+      "path": "scripts/hepta-lane-e-closure.py",
+      "lines": [
+        411,
+        437
+      ],
+      "title": "Malformed cross-crate traceability entries can be skipped without a finding",
+      "evidence": "verify_traceability checks the entry only inside source_path is not None AND source_path.is_file() AND isinstance(function,str); a valid relative missing file or a non-string function bypasses the conditional and has no else finding. Nonempty crossCrateCases alone satisfies its count gate.",
+      "consequence": "Registered cross-crate case can remain unresolved while this traceability helper reports no failure; other matrix cross-crate checks do not validate that specific trace item.",
+      "regression": "On an otherwise valid fixture, replace each crossCrateCases source with a nonexistent valid relative path or function with null/number; every variant must add a failure. Keep valid source/function successful.",
+      "proposed_fix": "Explicitly reject missing source file and invalid function type before regex resolution, mirroring productBoundaryCases handling.",
+      "evidence_excerpts": [
+        {
+          "path": "scripts/hepta-lane-e-closure.py",
+          "git_blob": "2fc7177409691a643b48a3d39be9e4f7eae05953",
+          "sha256": "037b007f6a018253aeffa1ba59b8ce3d967e9f685da06ddf0b141e975344f63b",
+          "line_start": 395,
+          "line_end": 440,
+          "text": "                findings.add(\"test_function_missing\", f\"{context} function is missing\")\n                continue\n            source_text = source_cache.setdefault(\n                source_path, source_path.read_text(encoding=\"utf-8\")\n            )\n            findings.require(\n                bool(re.search(rf\"\\bfn\\s+{re.escape(function)}\\s*\\(\", source_text)),\n                \"test_function_unresolved\",\n                f\"{function} is absent from {source_path.relative_to(ROOT)}\",\n            )\n        findings.require(\n            case.get(\"status\") == \"native_test_mapped\",\n            \"case_status\",\n            f\"{case_id} is not marked native_test_mapped\",\n        )\n\n    cross_raw = trace.get(\"crossCrateCases\")\n    findings.require(\n        isinstance(cross_raw, list) and bool(cross_raw),\n        \"cross_case_count\",\n        \"at least one Lane E cross-crate case is required\",\n    )\n    if isinstance(cross_raw, list):\n        for item in cross_raw:\n            if not isinstance(item, dict):\n                findings.add(\"invalid_cross_case\", \"invalid cross-crate case\")\n                continue\n            source_path = relative_path(\n                item.get(\"source\"), findings, \"crossCase.source\"\n            )\n            function = item.get(\"function\")\n            if (\n                source_path is not None\n                and source_path.is_file()\n                and isinstance(function, str)\n            ):\n                text = source_path.read_text(encoding=\"utf-8\")\n                findings.require(\n                    bool(re.search(rf\"\\bfn\\s+{re.escape(function)}\\s*\\(\", text)),\n                    \"cross_case_unresolved\",\n                    f\"cross-crate function is missing: {function}\",\n                )\n\n    # Product-boundary tests are tracked separately from the Lane E causal\n    # chain: they exercise a real non-Rust consumer and an injected fault.\n    # Keeping this as an explicit trace prevents a passing unit test from being"
+        }
+      ]
+    },
+    {
+      "id": "B65-05",
+      "severity": "medium_conditional_compatibility",
+      "status": "sourceconfirmed_native_unconfirmed",
+      "path": "scripts/hepta-lane-b-truth.py",
+      "lines": [
+        100,
+        127,
+        137,
+        181,
+        216,
+        242
+      ],
+      "title": "Documented/tested path-blob source policy is rejected before its observation verifier runs",
+      "evidence": "module_maps calls verify_module_source_base then verify_observed_source; the first only accepts three other policy strings and rejects path_blob_manifest_v1, while the second explicitly handles it. Tests104-158 of test_hepta_lane_b_truth call only the latter helper.",
+      "consequence": "A map using the path-blob policy cannot complete the full Lane B verifier despite passing its dedicated helper tests. No current checked-in map is asserted to use this policy.",
+      "regression": "Exercise full module_maps/verify path for an exact valid path-blob map, wrong blob, missing mapped path and dirty mapped source; do not substitute isolated helper tests.",
+      "proposed_fix": "Make supported source identity policy handling coherent through the shared canonical verifier or explicitly deprecate/migrate this policy. Preserve complete current working-tree/source provenance guards.",
+      "evidence_excerpts": [
+        {
+          "path": "scripts/hepta-lane-b-truth.py",
+          "git_blob": "59f6076d7a5b1235267359c6b74da4abc3226908",
+          "sha256": "893bb71307e4cb588435ba424144bf865e924a0d6be6f915888ec71b26a2c44a",
+          "line_start": 100,
+          "line_end": 181,
+          "text": "def verify_module_source_base(row: dict[str, Any], label: str) -> tuple[str, str]:\n    policy = row.get(\"sourceIdentityPolicy\", \"legacy_shared_literal\")\n    if policy == \"candidate_or_exact_observation_v1\":\n        # Do not duplicate or weaken the shared verifier's mapped-source,\n        # workspace-input, clean-checkout and historical-anchor requirements.\n        spec = importlib.util.spec_from_file_location(\n            \"hepta_lane_b_canonical_source_identity\",\n            Path(__file__).with_name(\"hepta-implementation-maps.py\"),\n        )\n        need(spec is not None and spec.loader is not None, \"canonical verifier loader\")\n        verifier = importlib.util.module_from_spec(spec)\n        spec.loader.exec_module(verifier)\n        verifier.ROOT = ROOT\n        roots = row.get(\"resolvedRoots\")\n        need(isinstance(roots, list) and bool(roots), f\"{label}: resolved roots\")\n        try:\n            verifier.verify_source_identity(row, roots, verifier.current_source_base())\n        except (ValueError, OSError, subprocess.CalledProcessError) as error:\n            raise Invalid(f\"{label}: canonical source identity: {error}\") from error\n        return verify_source_base(row.get(\"sourceBase\"), label)\n    if policy == \"runtime_current_candidate\":\n        need(\n            row.get(\"sourceBase\") == RUNTIME_CURRENT_SOURCE_BASE,\n            f\"{label}: runtime-current source base\",\n        )\n        return git(\"rev-parse\", \"HEAD\"), git(\"rev-parse\", \"HEAD^{tree}\")\n    need(policy == \"legacy_shared_literal\", f\"{label}: source identity policy\")\n    return verify_source_base(row.get(\"sourceBase\"), label)\n\n\ndef verify_observed_source(row: dict[str, Any], module: str) -> None:\n    \"\"\"Bind source observations without relying on a self-referential HEAD hash.\n\n    New maps may use a path/blob manifest.  Each mapped native source path is\n    then checked against the exact Git blob in the candidate checkout.  Legacy\n    observedAtHead records retain their historical commit-diff behavior.\n    \"\"\"\n    if row.get(\"sourceIdentityPolicy\") == \"path_blob_manifest_v1\":\n        evidence = row.get(\"exactSourceEvidence\")\n        need(\n            isinstance(evidence, dict)\n            and evidence.get(\"kind\") == \"path_blob_manifest_v1\",\n            f\"{module}: exact source manifest\",\n        )\n        entries = evidence.get(\"entries\")\n        need(\n            isinstance(entries, list) and entries,\n            f\"{module}: exact source manifest entries\",\n        )\n        by_path: dict[str, str] = {}\n        root = ROOT.resolve()\n        for entry in entries:\n            need(isinstance(entry, dict), f\"{module}: exact source manifest entry\")\n            path = entry.get(\"path\")\n            blob = entry.get(\"blobSha\")\n            need(\n                isinstance(path, str)\n                and path\n                and isinstance(blob, str)\n                and bool(HEX40.fullmatch(blob)),\n                f\"{module}: exact source manifest entry\",\n            )\n            need(path not in by_path, f\"{module}: duplicate exact source path {path}\")\n            candidate = (ROOT / path).resolve()\n            need(candidate.is_relative_to(root), f\"{module}: exact source path escape\")\n            need(candidate.is_file(), f\"{module}: missing exact source path {path}\")\n            need(\n                git(\"rev-parse\", f\"HEAD:{path}\") == blob,\n                f\"{module}: exact source blob drift {path}\",\n            )\n            by_path[path] = blob\n\n        mapped_paths = {\n            item.get(\"sourcePath\")\n            for item in row.get(\"operations\", [])\n            if isinstance(item, dict) and item.get(\"sourcePath\")\n        }\n        need(\n            mapped_paths.issubset(set(by_path)),\n            f\"{module}: exact source manifest omits mapped operation paths\",\n        )\n        return"
+        },
+        {
+          "path": "scripts/hepta-lane-b-truth.py",
+          "git_blob": "59f6076d7a5b1235267359c6b74da4abc3226908",
+          "sha256": "893bb71307e4cb588435ba424144bf865e924a0d6be6f915888ec71b26a2c44a",
+          "line_start": 216,
+          "line_end": 242,
+          "text": "def module_maps(truth: dict[str, Any]) -> list[dict[str, Any]]:\n    index = truth.get(\"modules\")\n    need(isinstance(index, list) and len(index) == len(MODULES), \"module index\")\n    verified = {verify_source_base(truth.get(\"sourceBase\"), \"lane\")}\n    out = []\n    for position, entry in enumerate(index):\n        module = MODULES[position]\n        path = f\"docs/modules/{module}/IMPLEMENTATION_MAP.json\"\n        need(\n            entry.get(\"module\") == module and entry.get(\"mapPath\") == path,\n            f\"{module}: index\",\n        )\n        row = load(ROOT / path)\n        need(row.get(\"module\") == module, f\"{module}: map identity\")\n        resolved_base = verify_module_source_base(row, module)\n        verified.add(resolved_base)\n        verify_observed_source(row, module)\n        ids = [\n            item.get(\"designOperation\") or item.get(\"operation\")\n            for item in row.get(\"operations\", [])\n        ]\n        need(\n            ids == entry.get(\"operationIds\") == OPS[module],\n            f\"{module}: operation index\",\n        )\n        out.append(row)\n    return out"
+        },
+        {
+          "path": "scripts/test_hepta_lane_b_truth.py",
+          "git_blob": "37d82a205972f0db8e8c2910e49bae72f79beb01",
+          "sha256": "00f7dde6364e9d9a02aa78d153b6aa9beb23182a1db532bade69b942cd776a62",
+          "line_start": 104,
+          "line_end": 158,
+          "text": "    def test_path_blob_manifest_binds_mapped_operation_source(self) -> None:\n        with tempfile.TemporaryDirectory() as directory:\n            root = Path(directory)\n            source = root / \"codex-rs/hepta-automation/src/authorized_effect.rs\"\n            source.parent.mkdir(parents=True, exist_ok=True)\n            source.write_text(\"pub async fn execute() {}\\n\", encoding=\"utf-8\")\n            blob = \"c\" * 40\n            row = {\n                \"sourceIdentityPolicy\": \"path_blob_manifest_v1\",\n                \"exactSourceEvidence\": {\n                    \"kind\": \"path_blob_manifest_v1\",\n                    \"entries\": [\n                        {\n                            \"path\": \"codex-rs/hepta-automation/src/authorized_effect.rs\",\n                            \"blobSha\": blob,\n                        }\n                    ],\n                },\n                \"operations\": [\n                    {\"sourcePath\": \"codex-rs/hepta-automation/src/authorized_effect.rs\"}\n                ],\n            }\n            with (\n                mock.patch.object(MODULE, \"ROOT\", root),\n                mock.patch.object(MODULE, \"git\", return_value=blob),\n            ):\n                MODULE.verify_observed_source(row, \"automation.taskflow\")\n\n    def test_path_blob_manifest_rejects_blob_drift(self) -> None:\n        with tempfile.TemporaryDirectory() as directory:\n            root = Path(directory)\n            source = root / \"codex-rs/hepta-automation/src/authorized_effect.rs\"\n            source.parent.mkdir(parents=True, exist_ok=True)\n            source.write_text(\"pub async fn execute() {}\\n\", encoding=\"utf-8\")\n            row = {\n                \"sourceIdentityPolicy\": \"path_blob_manifest_v1\",\n                \"exactSourceEvidence\": {\n                    \"kind\": \"path_blob_manifest_v1\",\n                    \"entries\": [\n                        {\n                            \"path\": \"codex-rs/hepta-automation/src/authorized_effect.rs\",\n                            \"blobSha\": \"c\" * 40,\n                        }\n                    ],\n                },\n                \"operations\": [\n                    {\"sourcePath\": \"codex-rs/hepta-automation/src/authorized_effect.rs\"}\n                ],\n            }\n            with (\n                mock.patch.object(MODULE, \"ROOT\", root),\n                mock.patch.object(MODULE, \"git\", return_value=\"d\" * 40),\n            ):\n                with self.assertRaisesRegex(MODULE.Invalid, \"exact source blob drift\"):\n                    MODULE.verify_observed_source(row, \"automation.taskflow\")"
+        }
+      ]
+    },
+    {
+      "id": "B65-06",
+      "severity": "medium_conditional_source_qualification",
+      "status": "sourceconfirmed_native_unconfirmed",
+      "path": "scripts/hepta-implementation-maps.py",
+      "lines": [
+        99,
+        175,
+        903,
+        941,
+        1437,
+        1445,
+        1570,
+        1573
+      ],
+      "title": "Closed-world marker paths can remain outside exact source identity coverage",
+      "evidence": "validate_closed_world_bindings accepts productionWriterBindings.sourcePath and productCallerBindings.callerPath after file/content checks; evidence_paths omits both collections. An additional marker outside resolved roots, operations, callers and explicit observations need not enter tracked-path, source-diff or mapped-untracked checks.",
+      "consequence": "Qualification can accept a declared closed-world marker backed by an untracked or newly changed file outside the bound evidence set while reporting historical evidence revalidated. Production/execution authority is still explicitly not proved; no current checked-in map is asserted to trigger this case.",
+      "regression": "Extend SourceIdentityTests with a writer marker outside resolved roots: untracked marker must fail; committed marker altered after the source observation must fail even if mustContain remains present. Include parallel caller-marker case with otherwise valid typed productCallers and preserve unmapped CI reports as allowed.",
+      "proposed_fix": "Include both closed-world marker path collections in canonical evidence_paths (with the existing checked path/type validation), so exact object coverage, observation drift, migration and scoped untracked checks all share them; alternatively require every marker path to be covered by an already bound canonical path.",
+      "evidence_excerpts": [
+        {
+          "path": "scripts/hepta-implementation-maps.py",
+          "git_blob": "014dba8dba70170d677bcb563f2dcae554b1e7a3",
+          "sha256": "97fa00e45589a71f7901a6b27772108f25d5d070157e6b0b54d0ef74ee4fb7fa",
+          "line_start": 99,
+          "line_end": 175,
+          "text": "def evidence_paths(row: dict, resolved_roots: list[str]) -> list[str]:\n    paths = set(resolved_roots)\n    guide = row.get(\"technicalGuide\")\n    if guide is not None:\n        if not isinstance(guide, str) or not guide:\n            raise ValueError(\"invalid technical guide evidence path\")\n        paths.add(guide)\n    for caller in row.get(\"productCallers\", []):\n        if not isinstance(caller, dict):\n            raise ValueError(\"product caller evidence requires a typed binding\")\n        for field in (\"sourcePath\", \"path\"):\n            source = caller.get(field)\n            if source is not None:\n                if not isinstance(source, str) or not source:\n                    raise ValueError(\"invalid product caller evidence path\")\n                paths.add(source)\n    for root in row.get(\"declaredRoots\", []):\n        # Alias declarations are source selection inputs, not ownership transfers.\n        alias = checked_source_path(ROOT, root) / \"BINDING.json\"\n        if alias.is_file():\n            paths.add(str(alias.relative_to(ROOT)))\n    for op in row[\"operations\"]:\n        source = op.get(\"sourcePath\")\n        if source is not None:\n            paths.add(source)\n        owner = op.get(\"ownerEntrypoint\")\n        if owner is not None:\n            if not isinstance(owner, dict) or not owner.get(\"path\"):\n                raise ValueError(\"invalid owner entrypoint path\")\n            paths.add(owner[\"path\"])\n        for key in (\"tests\", \"delegatedCallees\"):\n            entries = op.get(key, [])\n            if not isinstance(entries, list):\n                raise ValueError(f\"{key} must be a list\")\n            for entry in entries:\n                if isinstance(entry, dict):\n                    path = entry.get(\"path\", entry.get(\"sourcePath\"))\n                    if (\n                        \"path\" in entry\n                        and \"sourcePath\" in entry\n                        and entry[\"path\"] != entry[\"sourcePath\"]\n                    ):\n                        raise ValueError(f\"{key} has conflicting evidence paths\")\n                else:\n                    path = entry\n                if not isinstance(path, str) or not path:\n                    raise ValueError(f\"{key} evidence requires an explicit source path\")\n                if key == \"tests\" and \".rs::\" in path:\n                    source, identity = path.split(\".rs::\", 1)\n                    path = source + \".rs\"\n                    if (\n                        re.fullmatch(\n                            r\"[A-Za-z_][A-Za-z0-9_]*(?:::[A-Za-z_][A-Za-z0-9_]*)*\",\n                            identity,\n                        )\n                        is None\n                    ):\n                        raise ValueError(\"invalid Rust test identity\")\n                    local = checked_source_path(ROOT, path)\n                    leaf = identity.rsplit(\"::\", 1)[-1]\n                    if (\n                        not local.is_file()\n                        or re.search(\n                            rf\"\\bfn\\s+{re.escape(leaf)}\\s*\\(\",\n                            local.read_text(encoding=\"utf-8\"),\n                        )\n                        is None\n                    ):\n                        raise ValueError(\n                            \"Rust test identity does not name a source function\"\n                        )\n                paths.add(path)\n    for path in paths:\n        local = checked_source_path(ROOT, path)\n        if not local.exists():\n            raise ValueError(f\"missing mapped source/evidence: {path}\")\n    return sorted(paths)"
+        },
+        {
+          "path": "scripts/hepta-implementation-maps.py",
+          "git_blob": "014dba8dba70170d677bcb563f2dcae554b1e7a3",
+          "sha256": "97fa00e45589a71f7901a6b27772108f25d5d070157e6b0b54d0ef74ee4fb7fa",
+          "line_start": 450,
+          "line_end": 485,
+          "text": "def require_clean_candidate(\n    candidate: dict[str, str], paths: list[str] | None = None\n) -> None:\n    # This is a quiescent-checkout verifier, not a concurrent build attestor.\n    # Untracked CI reports outside mapped roots are not source mutations.\n    # status/diff trust index flags: assume-unchanged and skip-worktree can\n    # conceal changed source AND the registries/maps that select that source.\n    # Reject them before reading those inputs, without clearing user flags or\n    # refreshing the index. NUL records keep unusual filenames unambiguous.\n    hidden = [\n        record[2:]\n        for record in git(\"ls-files\", \"-v\", \"-z\").split(\"\\0\")\n        if record and (record[0] == \"S\" or record[0].islower())\n    ]\n    if hidden:\n        raise ValueError(\n            \"candidate index hides tracked paths (assume-unchanged/skip-worktree): \"\n            + \", \".join(repr(path) for path in hidden[:5])\n            + \"; verify a full checkout without hidden index entries\"\n        )\n    if current_source_base() != candidate or git(\n        \"status\", \"--porcelain=v1\", \"--untracked-files=no\"\n    ):\n        raise ValueError(\n            \"candidate checkout changed or is dirty; commit source before verification\"\n        )\n    if paths:\n        dirty = git(\"status\", \"--porcelain=v1\", \"--untracked-files=all\", \"--\", *paths)\n        untracked = [\n            path\n            for path in git(\"ls-files\", \"--others\", \"-z\", \"--\", *paths).split(\"\\0\")\n            if path and not _ephemeral_untracked_artifact(path)\n        ]\n        if dirty or untracked:\n            raise ValueError(\"mapped source checkout contains uncommitted evidence\")\n"
+        },
+        {
+          "path": "scripts/hepta-implementation-maps.py",
+          "git_blob": "014dba8dba70170d677bcb563f2dcae554b1e7a3",
+          "sha256": "97fa00e45589a71f7901a6b27772108f25d5d070157e6b0b54d0ef74ee4fb7fa",
+          "line_start": 903,
+          "line_end": 941,
+          "text": "def validate_closed_world_bindings(row: dict) -> None:\n    \"\"\"Check additional source markers without replacing exact blob identity.\"\"\"\n    for state_key, policy_key, bindings_key, path_key in (\n        (\n            \"productCallerState\",\n            \"productCallerBindingPolicy\",\n            \"productCallerBindings\",\n            \"callerPath\",\n        ),\n        (\n            \"productionWriterState\",\n            \"productionWriterBindingPolicy\",\n            \"productionWriterBindings\",\n            \"sourcePath\",\n        ),\n    ):\n        policy = row.get(policy_key)\n        bindings = row.get(bindings_key, [])\n        if policy not in (None, \"closed_world\"):\n            raise ValueError(f\"invalid {policy_key}\")\n        if not isinstance(bindings, list):\n            raise ValueError(f\"invalid {bindings_key}\")\n        if (\n            policy == \"closed_world\"\n            and state_claims_binding(row.get(state_key))\n            and not bindings\n        ):\n            raise ValueError(f\"{state_key} requires verified source bindings\")\n        for index, binding in enumerate(bindings):\n            if not isinstance(binding, dict):\n                raise ValueError(f\"invalid {bindings_key}[{index}]\")\n            source, marker = binding.get(path_key), binding.get(\"mustContain\")\n            if not isinstance(source, str) or not isinstance(marker, str) or not marker:\n                raise ValueError(f\"invalid {bindings_key}[{index}] source/marker\")\n            path = checked_source_path(ROOT, source)\n            if not path.is_file() or marker not in path.read_text(encoding=\"utf-8\"):\n                raise ValueError(\n                    f\"unresolved {bindings_key}[{index}] source binding: {source}\"\n                )"
+        },
+        {
+          "path": "scripts/hepta-implementation-maps.py",
+          "git_blob": "014dba8dba70170d677bcb563f2dcae554b1e7a3",
+          "sha256": "97fa00e45589a71f7901a6b27772108f25d5d070157e6b0b54d0ef74ee4fb7fa",
+          "line_start": 1437,
+          "line_end": 1445,
+          "text": "            checked_paths.update(\n                verify_source_identity(\n                    row,\n                    resolved,\n                    candidate,\n                    check_checkout=False,\n                    profile=profile,\n                )\n            )"
+        },
+        {
+          "path": "scripts/hepta-implementation-maps.py",
+          "git_blob": "014dba8dba70170d677bcb563f2dcae554b1e7a3",
+          "sha256": "97fa00e45589a71f7901a6b27772108f25d5d070157e6b0b54d0ef74ee4fb7fa",
+          "line_start": 1570,
+          "line_end": 1573,
+          "text": "        # Qualification requires a quiescent checkout. Development navigation\n        # also works on edits that have not yet been committed.\n        if profile == \"qualification\":\n            require_clean_candidate(candidate, sorted(checked_paths))"
+        },
+        {
+          "path": "scripts/test_hepta_implementation_maps.py",
+          "git_blob": "bc249f006ca06c5e0a0e7428aa9bed957506be6e",
+          "sha256": "396a2f49466ea3ca1149df523feecd3466090940b03679f0664edd28ab771f29",
+          "line_start": 414,
+          "line_end": 425,
+          "text": "    def test_closed_world_writer_binding_preserves_exact_source_identity(self):\n        row = self.rows[\"alpha\"]\n        row[\"productionWriterState\"] = \"owner_service_composed\"\n        row[\"productionWriterBindingPolicy\"] = \"closed_world\"\n        row[\"productionWriterBindings\"] = [\n            {\"sourcePath\": \"src/alpha/lib.rs\", \"mustContain\": \"calculate\"}\n        ]\n        self.change_maps()\n        self.verify()\n        self.write(\"src/alpha/lib.rs\", \"pub fn calculate() { let changed = true; }\\n\")\n        self.commit(\"marker unchanged but source changed\")\n        self.reject()"
+        }
+      ],
+      "conditional_fixture_steps": [
+        "Use the existing SourceIdentityTests clean two-module repository and valid alpha map.",
+        "Add productionWriterState=owner_service_composed, productionWriterBindingPolicy=closed_world, and productionWriterBindings=[{sourcePath:external/writer.rs,mustContain:write}]; save/commit only the map while the external file is absent.",
+        "Create external/writer.rs afterwards as an untracked ordinary in-repository file containing a write function. It is outside src/alpha, operation/test/caller/observed paths and sourceObjects.",
+        "The marker file satisfies validate_closed_world_bindings; qualification's global status ignores untracked files and its scoped tracked/diff checks omit this path. The declared marker can therefore pass without exact source identity.",
+        "This is a source-derived regression proposal, not a claim that a native fixture was executed or that a current checked-in map has this layout."
+      ]
+    }
+  ],
+  "reviewed_files": [
+    {
+      "path": "scripts/format.py",
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+      "bytes": 18117,
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "mode": "100644",
+      "line_records": 529,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 529,
+          "byte_start": 0,
+          "byte_end_exclusive": 18117,
+          "whole_blob": true,
+          "recovery": "Full semantic read before refresh preserved in conversation; identical full normal blob restored and verified after refresh."
+        }
+      ],
+      "review": {
+        "purpose": "Scoped Rust/Python formatting",
+        "details": [
+          "NUL Git path scope; exact base and deleted-config expansion; symlink ownership; package edition/toolchain and batch-local cache; check-only rustfmt batches; SDK Ruff lint+format vs script roots; errors propagated. Explicit all scope is codex-rs Cargo workspace, not every standalone crate. Conditional virtual-only nearest manifest unsupported; no existing failing path established."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/just-shell.py",
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+      "bytes": 2030,
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "mode": "100644",
+      "line_records": 73,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 73,
+          "byte_start": 0,
+          "byte_end_exclusive": 2030,
+          "whole_blob": true,
+          "recovery": "Full semantic read before refresh preserved in conversation; identical full normal blob restored and verified after refresh."
+        }
+      ],
+      "review": {
+        "purpose": "Portable just shell transport",
+        "details": [
+          "Unix sh -cu argument identity and $0; Windows pwsh NoProfile CommandWithArgs; exact child exit propagation. No concrete new defect."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/run-nextest.py",
+      "git_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595",
+      "bytes": 10206,
+      "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+      "mode": "100644",
+      "line_records": 277,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 277,
+          "byte_start": 0,
+          "byte_end_exclusive": 10206,
+          "whole_blob": true,
+          "recovery": "Full semantic read before refresh preserved in conversation; identical full normal blob restored and verified after refresh."
+        }
+      ],
+      "review": {
+        "purpose": "Graph-free nextest metadata optimization",
+        "details": [
+          "Bounded expression parser, known pure predicates and escaped regex support; graph/default/unknown paths fall back; scope and manifest options preserved. Raw TOML literal deps/rdeps scan before TOML decoding leaves escaped-config case unhandled (B65-01-draft)."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": [
+          "B65-01"
+        ]
+      }
+    },
+    {
+      "path": "scripts/test_format_rustfmt.py",
+      "git_blob": "db0c392c4ebba71f4c323d11d36a2a9e8b15cff5",
+      "bytes": 6085,
+      "sha256": "64e0f4e00597c15ccc2dc90a9fbd7e96252bdd74f32e3431dff60729ee2b3cc4",
+      "mode": "100644",
+      "line_records": 158,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 158,
+          "byte_start": 0,
+          "byte_end_exclusive": 6085,
+          "whole_blob": true,
+          "recovery": "Full semantic read before refresh preserved in conversation; identical full normal blob restored and verified after refresh."
+        }
+      ],
+      "review": {
+        "purpose": "Rustfmt isolation regression source",
+        "details": [
+          "Real-tool fixtures for quoted Unicode paths, unselected broken modules, read-only check, failures, ordered fix, batching and Cargo fmt full scope. No agent-native execution."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/test_hepta_format_scope.py",
+      "git_blob": "0abcbddba494508a02e5f7dba2a8b4d20244bde7",
+      "bytes": 24531,
+      "sha256": "d5924a022a11168918a1961334140803e50ec77678c397b9fb775ce8cfd1a04c",
+      "mode": "100644",
+      "line_records": 557,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 557,
+          "byte_start": 0,
+          "byte_end_exclusive": 24531,
+          "whole_blob": true,
+          "recovery": "Full semantic read before refresh preserved in conversation; identical full normal blob restored and verified after refresh."
+        }
+      ],
+      "review": {
+        "purpose": "Formatting ownership/configuration regression source",
+        "details": [
+          "All 557 line records read: real Git/base/staging/scope, ownership/edition cache, qualification scope, deleted config and Ruff target comparisons. Mock formatter checks do not establish native pass."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/test_run_nextest.py",
+      "git_blob": "cb540339db69ebc7a893129ff19406eb966af029",
+      "bytes": 12110,
+      "sha256": "ed5c06bb530b195a38aa2838cc25a6a4f45cd1096a4e86075f23315c9ca6c1b0",
+      "mode": "100644",
+      "line_records": 319,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 319,
+          "byte_start": 0,
+          "byte_end_exclusive": 12110,
+          "whole_blob": true,
+          "recovery": "Full semantic read before refresh preserved in conversation; identical full normal blob restored and verified after refresh."
+        }
+      ],
+      "review": {
+        "purpose": "Nextest parser/integration regression source",
+        "details": [
+          "Real tool-gated dependency-free fixture: positive, negative feature, zero-tests, alternate workspace, eight filters, literal dependency config and reused metadata. Escaped-TOML dependency config absent; skips not passes."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": [
+          "B65-01"
+        ]
+      }
+    },
+    {
+      "path": "scripts/verify_cargo_lock.py",
+      "git_blob": "e9d615718d6e070e7bfb34bb50a99b0463512e89",
+      "bytes": 4065,
+      "sha256": "2069b3c529705c62c94c5586855c3ae33e603531380f1a8742d989fa69509ab8",
+      "mode": "100644",
+      "line_records": 115,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 115,
+          "byte_start": 0,
+          "byte_end_exclusive": 4065,
+          "whole_blob": true,
+          "recovery": "Full semantic read before refresh preserved in conversation; identical full normal blob restored and verified after refresh."
+        }
+      ],
+      "review": {
+        "purpose": "Cargo.lock structural preflight",
+        "details": [
+          "TOML errors, package array, string name/version/source, unique identity and eleven required names. Does not prove dependency closure, manifest agreement, lock version or checksum correctness."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/test_verify_cargo_lock.py",
+      "git_blob": "b4ef5ac1d05e314e6652a7bb4763da291bf83eff",
+      "bytes": 2418,
+      "sha256": "24aaa0702321840d58e4f66c66d8448cb66761eb8d4774e56ff33e6077402317",
+      "mode": "100644",
+      "line_records": 67,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 67,
+          "byte_start": 0,
+          "byte_end_exclusive": 2418,
+          "whole_blob": true,
+          "recovery": "Full semantic read before refresh preserved in conversation; identical full normal blob restored and verified after refresh."
+        }
+      ],
+      "review": {
+        "purpose": "Cargo.lock verifier regression source",
+        "details": [
+          "Four cases: current lock, invalid truncation marker, extra/duplicate package, missing required package. No syntactically-valid incomplete closure fixture; no agent-native execution."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/hepta_workspace.py",
+      "git_blob": "a8294ebb54654363faaa7c862ca89f195bdd6734",
+      "bytes": 13245,
+      "sha256": "4e6f2d1d96f4fd3f585a28f2574a13b01501f2d61e13987cd2711dfab205f3b6",
+      "mode": "100644",
+      "line_records": 302,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 302,
+          "byte_start": 0,
+          "byte_end_exclusive": 13245,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Read-only Cargo structural graph preflight",
+        "details": [
+          "Follows workspace members plus reachable local dependencies, owning-workspace inheritance, patch paths, renamed packages, duplicate names, edition/lints, SQLx migration versions and normal/build boundary reachability. Dev-only edges excluded from boundary traversal. Explicitly not resolution/compilation; optional/target/patch applicability may conservatively overapproximate Cargo."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/hepta_repository_controls.py",
+      "git_blob": "aff1ea6fef0485119c853cd5f4ea8f799f4a7327",
+      "bytes": 15509,
+      "sha256": "9031f6a82f5c8a510ac4d69cd12be9eb64d64a977af4eaf19c69badd7226f4aa",
+      "mode": "100644",
+      "line_records": 407,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 407,
+          "byte_start": 0,
+          "byte_end_exclusive": 15509,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Read-only branch and required-check observer",
+        "details": [
+          "Validates expected protected main head, strict exact publisher checks, trusted evaluator distinct from CI, latest-success-only, duplicate paginated check observations and branch/policy bracketing. Admin enforcement is intentionally owner-selected (confirmed by test), and result never authorizes activation. Transport denial GET is advisory, bounded and cannot establish credential separation."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/hepta_workflow_commands.py",
+      "git_blob": "68290ab2ce0df6fb0991d378e01c392546b7afb2",
+      "bytes": 5225,
+      "sha256": "3a16a917903dd84a6fafae8d3b8a9a67ef0a7578821c1b6015d4bb2aab54295d",
+      "mode": "100644",
+      "line_records": 130,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 130,
+          "byte_start": 0,
+          "byte_end_exclusive": 5225,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Declared workflow command/composite-action scanner",
+        "details": [
+          "Checks only supported textual run scalar forms, expands bounded repository-local composite actions with cycle/path containment. Runtime conditions and remote actions are opaque. Regex scanner does not track non-run YAML block scalars; valid multiline name text containing run: can falsely satisfy owner self-test declaration (B65-02)."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": [
+          "B65-02"
+        ]
+      }
+    },
+    {
+      "path": "scripts/test_hepta_workspace.py",
+      "git_blob": "3529252f163481e4072b16d71443c892cacdf8a5",
+      "bytes": 28436,
+      "sha256": "a9db4648226573d373b896df1f0987052500e17a0d641046a87d6a8c88f72ee0",
+      "mode": "100644",
+      "line_records": 646,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 646,
+          "byte_start": 0,
+          "byte_end_exclusive": 28436,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Workspace graph regression suite",
+        "details": [
+          "Full 646 line records; root/member/path alias, inherited deps, runtime/build/target boundary traversal, dev-only exceptions, local patches, cycles, SQLx version/direction collisions, owner inheritance/exclusion, read-only behavior, same-named independent workspaces and deterministic enumeration. Structural fixtures intentionally avoid Cargo resolution; no native gate run."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/test_hepta_workspace_inheritance.py",
+      "git_blob": "583ba526cdb30bc735997be28cd3853330bfac1a",
+      "bytes": 8404,
+      "sha256": "50583f1d29652fae4dc48e0eb3ee921a7bc7c1faf55bffec49e8bcca517b41e0",
+      "mode": "100644",
+      "line_records": 218,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 218,
+          "byte_start": 0,
+          "byte_end_exclusive": 8404,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Cargo inheritance regression suite",
+        "details": [
+          "Edition 2024 default-feature restrictions across dependency kinds, pre-2024 behavior, workspace optional prohibition, lints ownership/override, unreachable fixture exclusion, subprocess stderr and byte-preserving failure fixture. Source only; no compilation/resolution exercised here."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/test_hepta_workspace_ownership.py",
+      "git_blob": "f9fda92576c7f918c156d0dfa0cbab9996bed814",
+      "bytes": 3979,
+      "sha256": "552866592b5026fca1ebe3c9b9a8e23304127d1fe6f9223bf94c2652e0d6b099",
+      "mode": "100644",
+      "line_records": 105,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 105,
+          "byte_start": 0,
+          "byte_end_exclusive": 3979,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Local dependency workspace ownership regressions",
+        "details": [
+          "Nested/explicit/missing/excluded owners and manifest nonmutation; six cases substantially overlap the main workspace suite. No additional product defect established."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/test_hepta_repository_controls.py",
+      "git_blob": "d3fedb0efcf6e254ead3fd0012aac3a33671e66e",
+      "bytes": 11994,
+      "sha256": "032dc78137105586adfcabe126ac8856ff6a5b58cc49826cef115c3f3861874e",
+      "mode": "100644",
+      "line_records": 295,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 295,
+          "byte_start": 0,
+          "byte_end_exclusive": 11994,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Repository-control behavior regression source",
+        "details": [
+          "Covers publisher/head, newer pending/failing reruns, policy drift, unavailable API, pagination bound, readonly method, advisory scope, GH_HOST fixed hostname. Explicit test accepts enforce_admins false by owner choice. Mock API fixtures cannot establish live server controls."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/test_hepta_workflow_commands.py",
+      "git_blob": "01ba3c6a4d0b132cca67c9e857df835b42442465",
+      "bytes": 7028,
+      "sha256": "ccda2020b60fb2b464ceb5a1e4bb24b72d921b7d67681a12bbb36f4f91945d6f",
+      "mode": "100644",
+      "line_records": 186,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 186,
+          "byte_start": 0,
+          "byte_end_exclusive": 7028,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Workflow declarations and synthetic merge fixtures",
+        "details": [
+          "Covers plain/literal/folded run commands, comments/echo excluded, local action cycles/escape/missing and shell heredoc uses text; real Git fixture verifies deterministic ordered merge parents/source checkout rejection. Does not test run: nested inside non-run YAML block scalar. No tests executed by agent."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": [
+          "B65-02"
+        ]
+      }
+    },
+    {
+      "path": "scripts/test_hepta_preflight_logging.py",
+      "git_blob": "0a8e35db8169aa8338c10bef82931ff714315bd0",
+      "bytes": 3704,
+      "sha256": "cbe127893f0dbc1cc56646a55a090abbe7d35c93e7622cdc1b184079ea22c2ef",
+      "mode": "100644",
+      "line_records": 108,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 108,
+          "byte_start": 0,
+          "byte_end_exclusive": 3704,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Preflight shell log/exit regression fixtures",
+        "details": [
+          "Extracts exact named Bash steps; fake Python/Cargo commands preserve stdout/stderr and status7/9 vs success0 with ten-second bound. Explicitly not native compilation; no execution here."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/test_hepta_verification_profiles.py",
+      "git_blob": "fc6a0fdb4f85697f4c1c33a00c56add11655d99b",
+      "bytes": 5034,
+      "sha256": "cbc366d678924703e4b6102f2aa2f43f4124b9e64eacbcc7a9ca301124bee720",
+      "mode": "100644",
+      "line_records": 133,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 133,
+          "byte_start": 0,
+          "byte_end_exclusive": 5034,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Development/qualification profile delegation fixtures",
+        "details": [
+          "Actual registry reads plus subprocess mocks verify profile forwarding, reject unknown profile before source access, retain mandatory authority flags, and separate development path-touch from lease activation/historical renewal. Source profile success is not historical evidence renewal."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/test_hepta_cognitive_migration_checkout.py",
+      "git_blob": "407cf67eca34a3811c354d39cbb7ea910bde2337",
+      "bytes": 3811,
+      "sha256": "b3c5ed341e2cdefa47c790e8ca7448b7aa449150403febc488378b90975d3349",
+      "mode": "100644",
+      "line_records": 109,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 109,
+          "byte_start": 0,
+          "byte_end_exclusive": 3811,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Migration line-ending/schema identity fixtures",
+        "details": [
+          "Actual SQL applied in in-memory SQLite and canonical required-schema oracle; disposable Git autocrlf checkout compares pinned LF vs unpinned historical byte-induced failure. Simulates Windows checkout bytes, not a full Windows native product gate; no execution here."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/test_hepta_candidate_transport_workflow.py",
+      "git_blob": "3845ba26e76c791f38a2a40a1662951d92063407",
+      "bytes": 8931,
+      "sha256": "938bade0fd9047b923da9b2f3e167498ef654df6bba2d420a76892860343d057",
+      "mode": "100644",
+      "line_records": 214,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 214,
+          "byte_start": 0,
+          "byte_end_exclusive": 8931,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Advisory transport workflow regression fixtures",
+        "details": [
+          "Checks ordering after native owner regressions and required final job; executes extracted shell with patched GET-only observer, sentinel gh, no live token, 10s timeout; explicit denial vs unknown/timeout and no token leakage. Not live authorization/key custody evidence."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/test_hepta_cleanup_consumers.py",
+      "git_blob": "940b2b96267f6bb274aeb7f7dc44c17008ae5ae5",
+      "bytes": 7236,
+      "sha256": "e6a3ea228ff2dcfa370b8c679209c8db0bfee3aae74f4a4d84722a4f477cb51e",
+      "mode": "100644",
+      "line_records": 163,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 163,
+          "byte_start": 0,
+          "byte_end_exclusive": 7236,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Deleted-file consumers and exact workflow-reference fixture suite",
+        "details": [
+          "Disposable real Git histories bind base/tree/objects/deletion inventory; filename boundary and regex-metacharacter cases, copied-snapshot paths, exact workflow existence and retained consumers. No actual repository deletion or mutation performed by this agent."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/test_hepta_cleanup_history.py",
+      "git_blob": "2c4f6d6779a58daf3078450ed316d71a01d1518f",
+      "bytes": 3807,
+      "sha256": "48cae0c18be2e0389a6566a17f085965f8f920c8800a9c19663800fa100478e0",
+      "mode": "100644",
+      "line_records": 100,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 100,
+          "byte_start": 0,
+          "byte_end_exclusive": 3807,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Historical retirement regression suite",
+        "details": [
+          "Disposable evolving Git history retains original inventory while allowing later reviewed deletions; reintroduced files, dangling consumers and forged base tree rejected; commit signing explicitly disabled in fixture. No native execution here."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/hepta-cns.py",
+      "git_blob": "f11790c8c8abd650106c297d3365181b19477cfe",
+      "bytes": 21168,
+      "sha256": "a9ce61efea606500ff0dc8f06bea210feed87efafca7796139a4761a51eace21",
+      "mode": "100755",
+      "line_records": 649,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 649,
+          "byte_start": 0,
+          "byte_end_exclusive": 21168,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Closed-world CNS/organ reference registry and status verifier",
+        "details": [
+          "Full 649 line records: duplicate-key JSON, ordered24 organs/15 protocols/22 gaps, dependency/fallback DAGs, exact production-vs-qualification module projection, false external capability self-certification, reference unit discovery, generated status and separate source/merge receipt interfaces. Reference-only status explicitly excludes deployed embodiment/longitudinal efficacy. Authority helper accepts any falsey value rather than strict boolean false; receipt commands bind HEAD and three current file hashes but contain no test outcome and do not themselves run verify, so must not stand in for native execution."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/hepta-gap-closure.py",
+      "git_blob": "89a177904210c55ca965a234043f32184c15a3b0",
+      "bytes": 45680,
+      "sha256": "36387525a62ac32a64e505453b7b7e054daae429223720258521d3aa92a078e0",
+      "mode": "100644",
+      "line_records": 1282,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 1282,
+          "byte_start": 0,
+          "byte_end_exclusive": 45680,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Bounded source normalization, inventory profiles and exact identity receipts",
+        "details": [
+          "Full1282 line records: explicit12 Rust module inventory; source/metadata normalization distinct from verify; development vs qualification propagation; exact source-head/merge commit closure, sanitized Git env, bounded contiguous single-parent lineage, scratch merge-tree recomputation, canonical document tree blobs, event/repository identity, duplicate/nonfinite JSON rejection, TTL/skew and external atomic receipt output. Source identity receipt runs source verification, not native training/compilation. Clean-worktree status and receipt boundaries are not runtime or deployed-authority attestation."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/hepta_integration_diagnostics.py",
+      "git_blob": "562be8375c40e29a614bf4631edd159dc36d5915",
+      "bytes": 8050,
+      "sha256": "6f32a7241c1d80b38257e282ec165792daeef26b7e4d1a2bbbdd225fe4291c28",
+      "mode": "100644",
+      "line_records": 225,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 225,
+          "byte_start": 0,
+          "byte_end_exclusive": 8050,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Exact-commit merge diagnostics and conflict retention",
+        "details": [
+          "Checks explicit 40-hex commits, source HEAD, tracked/index cleanliness, merge-base and merge-tree, NUL-framed raw entries and typed conflict stages; retains blob identities and optional source archives. Qualification always false. Output/archive caps are checked after subprocess capture/write, so they are acceptance bounds rather than in-flight memory/disk limits."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/hepta-lane-b-truth.py",
+      "git_blob": "59f6076d7a5b1235267359c6b74da4abc3226908",
+      "bytes": 32076,
+      "sha256": "893bb71307e4cb588435ba424144bf865e924a0d6be6f915888ec71b26a2c44a",
+      "mode": "100755",
+      "line_records": 796,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 796,
+          "byte_start": 0,
+          "byte_end_exclusive": 32076,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Lane B source-truth and projection conformance",
+        "details": [
+          "Full796 line records: reviewed registry owns module/operation inventory; historical base separated from current candidate, canonical identity delegated for current policies; source delta scopes only this lane; owner roots/aliases/direct Cargo delegated owner validated, tests/path bindings and generated tables checked. Product/deployment/independent/real-effect completion remains false. Text-symbol presence and registry declarations remain source evidence, not behavioral proof; legacy identity paths have weaker checkout checks than canonical verifier.",
+          "The separately tested path_blob_manifest_v1 observation branch is unreachable through module_maps because verify_module_source_base accepts only candidate_or_exact_observation_v1, runtime_current_candidate or legacy_shared_literal."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": [
+          "B65-05"
+        ]
+      }
+    },
+    {
+      "path": "scripts/hepta-lane-d-semantic-conformance.py",
+      "git_blob": "75d3d73120bbbcb968d8dbf737940e1f46e1378e",
+      "bytes": 18852,
+      "sha256": "97a9af01970a0b0d8e019f479c490ac99b187c20889bb6f353b8adc66f25126e",
+      "mode": "100644",
+      "line_records": 501,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 501,
+          "byte_start": 0,
+          "byte_end_exclusive": 18852,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Lane D owner-local semantic/source and change-policy checks",
+        "details": [
+          "Full501 line records: canonical root aliases and symlink containment, source/test symbol scans, objective operation order and compatibility wrapper separation, hardening token/sealed struct checks, gap/protocol/maturity posture, current event source/merge-base delta, true unittest self-test with testsRun>0. Semantic tests are limited by lexical Rust-token checks; source presence and read-only caller symbols do not themselves prove executed product behavior. Cross-lane changes are reported, not globally authorized."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/hepta-lane-e-closure.py",
+      "git_blob": "2fc7177409691a643b48a3d39be9e4f7eae05953",
+      "bytes": 32130,
+      "sha256": "037b007f6a018253aeffa1ba59b8ce3d967e9f685da06ddf0b141e975344f63b",
+      "mode": "100755",
+      "line_records": 864,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 864,
+          "byte_start": 0,
+          "byte_end_exclusive": 32130,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Lane E source/matrix/test/workflow conformance",
+        "details": [
+          "Full864 line records: exact four modules and nine external IDs; source operation/status mapping, native traceability, lexical API boundary inventory, writer exclusivity scans, DENY_ALL source tokens and workflow declarations. All are source checks with actual Rust/signed/holdout qualification kept separate; no cryptographic weakness research performed.",
+          "Cross-crate trace entries silently skip missing valid-path files or non-string function values (B65-04). External gate dictionary also collapses repeated IDs; lexical source/path checks remain weaker than runtime proof.",
+          "Workflow checks consume shared raw-text run scanner, so B65-02 affects its declaration-presence gate as well. Required action/tool version strings are presence checks, not executed evidence."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": [
+          "B65-02",
+          "B65-04"
+        ]
+      }
+    },
+    {
+      "path": "scripts/hepta-technical-closure.py",
+      "git_blob": "7bc0531996ed1bfca59a9e3f97785e20f6329a00",
+      "bytes": 38710,
+      "sha256": "893d3a640c3677227c0e6cd1f4492682ba7d75241b4a1c1e00c4c576594f2545",
+      "mode": "100644",
+      "line_records": 1049,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 1049,
+          "byte_start": 0,
+          "byte_end_exclusive": 38710,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Detailed-design conformance and bounded analytic qualification oracles",
+        "details": [
+          "Full1049 line records: exact signed rescaling, SPD LDL covariance fixture, sequential DR support checks, interval-only minimal infeasible core, positive implication closure, ESS floor, strict used-schema subset, handoff fencing/generation/evidence/phase predecessor checks and genuine unittest fixture suite. Companion vs canonical repository binding checks remain explicit; result states analytic oracles, productTestsExecuted=false, allGapsClosed=false. These fixture equations do not solve full FBSDE or establish conditional estimator quality."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/hepta-technical-receipts.py",
+      "git_blob": "4c0514d1ee33b298145c5961fe8fc4602c551723",
+      "bytes": 2742,
+      "sha256": "462e6033269f7b14e5b6999b0d411a200d1179ab4c81df491f364cd872e91050",
+      "mode": "100644",
+      "line_records": 76,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 76,
+          "byte_start": 0,
+          "byte_end_exclusive": 2742,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Section-17 navigation receipt generator/verifier",
+        "details": [
+          "Generates a static operations table only when the heading is absent; does not refresh existing receipts. Verify checks heading existence only and prints hard-coded documents=40; empty/incomplete module tree can pass and stale table content is not detected (B65-03). All product/activation/authority claims explicitly remain false."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": [
+          "B65-03"
+        ]
+      }
+    },
+    {
+      "path": "scripts/hepta_ledger_scale.py",
+      "git_blob": "64e9425afa872f0ea755d2f70b2c45e96527c22d",
+      "bytes": 4464,
+      "sha256": "a18248e96c9dc09af5b1800e72fc8210d662e500ec19c6825cca6303669dc9f8",
+      "mode": "100644",
+      "line_records": 126,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 126,
+          "byte_start": 0,
+          "byte_end_exclusive": 4464,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Fresh-process in-memory ledger benchmark driver",
+        "details": [
+          "Validates native schema, exact requested records, nonnegative integer timing metrics, persistence=false, finite individual size/repeats, executable digest before/after and exclusive result create. Median samples with caller-declared unattested source identity; no disk recovery/concurrency proof. Captured streams and whole-binary reads are not streamed/bounded in-flight; only each child has 1800s timeout."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/hepta_module_views.py",
+      "git_blob": "94af0ac26b5649fc8a7bf8351ceb4e1bbadd561f",
+      "bytes": 3984,
+      "sha256": "73556150cfa7196bc390745affd00519c541dd9d226fadd84d53523473cf8af6",
+      "mode": "100644",
+      "line_records": 122,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 122,
+          "byte_start": 0,
+          "byte_end_exclusive": 3984,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Generated module presentation-fact projections",
+        "details": [
+          "Uses MODULES as fact source, rejects duplicate authoritative IDs and unknown view modules, overwrites only six compatibility fields/path, check flags byte drift and write updates. Full membership/duplicate view-row validation is not provided by this helper; companion registry verification must supply it."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/test_hepta_gap_closure.py",
+      "git_blob": "d280d1ff3ee5c8c27f48d9a5c04e55370b8b8b60",
+      "bytes": 25291,
+      "sha256": "565f3b78abbdbd6d00ddf25502cef8b66fc9f9187295b6637b8d32b094ff743d",
+      "mode": "100644",
+      "line_records": 604,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 604,
+          "byte_start": 0,
+          "byte_end_exclusive": 25291,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Exact candidate identity and gap-closure receipt regression suite.",
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": [],
+        "details": [
+          "Read complete 604-line source across the previous 1–315 range and resumed 316–604 range.",
+          "Disposable real Git fixtures cover linear source lineage, empty/diverged/merge source rejection, exact root checkout, clean index/untracked rejection, ordered synthetic merge parents and exact tree, and repository read-only snapshots.",
+          "Exercises pull-request/push event identity, canonical repository restrictions, source/document digests, closed receipt fields, TTL/future skew, external canonical receipt IO, duplicate/nonfinite JSON rejection and regular canonical document inventory.",
+          "Static-candidate fixtures reject dynamic tuples embedded in checked-in manifests. These are test definitions only; this audit ran no Git fixture or native command."
+        ]
+      }
+    },
+    {
+      "path": "scripts/test_hepta_integration_feedback.py",
+      "git_blob": "330ed782fd9382d158bcf696ce944365012deb1d",
+      "bytes": 10524,
+      "sha256": "b99cca37e91a79ab0100a602ea9d32b03eb4af15b741ad2c8da0e3e6099069bf",
+      "mode": "100644",
+      "line_records": 272,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 272,
+          "byte_start": 0,
+          "byte_end_exclusive": 10524,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Real Git integration-diagnostic regression source",
+        "details": [
+          "Full272 line records: clean merge vs conflicts vs missing/unrelated identities, NUL literal unusual paths, file modes/gitlink/deletion, constant Git process count, unchanged checkout, dirty/staged rejection, output exclusive creation and source-only archives. Explicit qualification=false and retained conflict blobs. No agent test execution."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/test_hepta_lane_b_truth.py",
+      "git_blob": "37d82a205972f0db8e8c2910e49bae72f79beb01",
+      "bytes": 8559,
+      "sha256": "00f7dde6364e9d9a02aa78d153b6aa9beb23182a1db532bade69b942cd776a62",
+      "mode": "100644",
+      "line_records": 205,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 205,
+          "byte_start": 0,
+          "byte_end_exclusive": 8559,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Lane B source identity and traceability fixtures",
+        "details": [
+          "Full205 line records: duplicate JSON, current module uniqueness, owner root escape, legacy observed source drift and path-blob helper matches, projection no-runtime claims. Path-blob tests exercise only verify_observed_source; production module_maps first rejects that policy in verify_module_source_base (B65-05). Current-base override test repeats selection expression rather than calling full candidate verifier."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": [
+          "B65-05"
+        ]
+      }
+    },
+    {
+      "path": "scripts/test_hepta_lane_d_scope.py",
+      "git_blob": "ebfe0a79f51138ee3c97c488381b74e249750253",
+      "bytes": 19713,
+      "sha256": "09d4e9797ad91537eea23d740963b7a4ae4d6d5f02408854f4da59e5f5b2df16",
+      "mode": "100644",
+      "line_records": 468,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 468,
+          "byte_start": 0,
+          "byte_end_exclusive": 19713,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Lane D ownership, candidate-change scope and truth-boundary regression definitions.",
+        "details": [
+          "Full 468 lines read: disposable Git branch/merge history proves intended candidate delta excludes historical and target-only changes while all Lane D owner maps remain checked.",
+          "Owner tests reject stale event/base/head, dirty source, missing symbols, invalid/duplicate roots, alias drift, path/symlink escapes, duplicate JSON keys and nonobject maps; accepts explicit canonical multi-root ownership.",
+          "Truth tests keep editorial caller descriptions separate from booleans for production/authentication/activation and explicit read-only execution. These source-defined fixtures were not executed during this audit."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/test_hepta_lane_e_registry.py",
+      "git_blob": "86185ebf77bcf6b7bffd3da657be166778a94d83",
+      "bytes": 7378,
+      "sha256": "64f3ecaa0595ec7e6c4b3ee496fb898a9b72044d0391c3a9caa25584ea3b412f",
+      "mode": "100644",
+      "line_records": 195,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 195,
+          "byte_start": 0,
+          "byte_end_exclusive": 7378,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Lane E source registry and default API-boundary regressions",
+        "details": [
+          "Full195 line records: dynamic registered source/test additions and renamed negatives, duplicate operation and module behavior coverage, external no-self-certification, lexical writer exclusion and public API alias/wildcard/trusted-module handling. No missing/non-string crossCrateCases negative fixture; B65-04 remains exposed. Fixture Rust functions are navigation samples, not compiled behavior evidence."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": [
+          "B65-04"
+        ]
+      }
+    },
+    {
+      "path": "scripts/test_hepta_ledger_scale.py",
+      "git_blob": "e7db0d33ddc850beca9ff63cd23cc862136fd66b",
+      "bytes": 1493,
+      "sha256": "a1b8cfd1ba9fb7200ce340f192a87b69b78994f23b0bad5e08e0374e820d53ea",
+      "mode": "100644",
+      "line_records": 46,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 46,
+          "byte_start": 0,
+          "byte_end_exclusive": 1493,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Schema and primitive metric validation tests for the ledger scale collector.",
+        "details": [
+          "All 46 lines read. Covers count/schema mismatch, invalid integer timing values including bool/negative/float, and persistence_measured=true rejection.",
+          "No benchmark process, durability, concurrency or performance threshold is exercised by these fixtures."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/test_hepta_objective_contracts.py",
+      "git_blob": "e4f07e6483a2946a5b6f74764621fcf24f989afb",
+      "bytes": 2935,
+      "sha256": "4272b848d4bd526dc52f307d989b788b5fc6b098d96bc7c4400205ae41b08629",
+      "mode": "100644",
+      "line_records": 68,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 68,
+          "byte_start": 0,
+          "byte_end_exclusive": 2935,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Static Objective V1 protocol and semantic document alignment tests.",
+        "details": [
+          "All 68 lines read. Checks bounded declared action/constraint capacities, aggregate terminal-evidence invariant, canonical wire field order and future-only field exclusion.",
+          "Reads JSON source contracts and hardcoded expected native capacities; it does not execute native lowering or establish model/control performance."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/test_hepta_module_status_facts.py",
+      "git_blob": "9e0aae381d10890eb753f49d8077a1998060e174",
+      "bytes": 2475,
+      "sha256": "b7337d67d9eb96b9a75562df89f20cf60f0f8b9db20d1b3cc527284bcdef2857",
+      "mode": "100644",
+      "line_records": 62,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 62,
+          "byte_start": 0,
+          "byte_end_exclusive": 2475,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Cross-document module identity and typed status projection checks.",
+        "details": [
+          "All 62 lines read. Enforces nonempty unique module/binding/document identities with identical memberships, strict bool status fields and consistent source/production facts.",
+          "Status model declarations are checked. Actual source-root existence and product execution are not established by these tests alone."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/hepta-implementation-dossiers.py",
+      "git_blob": "ae8ba16a6e7263978297981e7925693a59649176",
+      "bytes": 20264,
+      "sha256": "bd33ce137365f8fcd2dc274c2790699060a74485fb6f5bfc7d4c65426c6c7d79",
+      "mode": "100644",
+      "line_records": 525,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 525,
+          "byte_start": 0,
+          "byte_end_exclusive": 20264,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "All-module execution-dossier documentation companion verifier and status generator.",
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": [
+          "B65-02"
+        ],
+        "details": [
+          "Full 525 lines read. Enforces parent-plan/overlay identities, documentation-only claim boundary, strict source/production status projection, canonical module order, lane coverage, organ projection, external gates, profile/receipt vocabulary, required guide sections and generated status bytes.",
+          "Workflow command presence uses raw substring count at417–424, so prose/comment occurrences can satisfy this declaration check; related to B65-02. No command execution result is verified.",
+          "Deny-all authority mapping uses falsey-value checks rather than exact False; schema_version uses equality, and companion row maps collapse duplicate identities. Separate canonical tests/validators are still required; this verifier alone is not full strict schema validation.",
+          "self-test covers four source fixtures only. Status correctly retains implementation_closed and external_evidence_closed open; generated positive-authority count is not runtime admission."
+        ]
+      }
+    },
+    {
+      "path": "scripts/hepta-implementation-maps.py",
+      "git_blob": "014dba8dba70170d677bcb563f2dcae554b1e7a3",
+      "bytes": 70135,
+      "sha256": "97fa00e45589a71f7901a6b27772108f25d5d070157e6b0b54d0ef74ee4fb7fa",
+      "mode": "100755",
+      "line_records": 1659,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 1659,
+          "byte_start": 0,
+          "byte_end_exclusive": 70135,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Canonical module source-navigation generation, migration and exact qualification identity checks.",
+        "details": [
+          "All 1659 lines read in seven contiguous chunks. Qualification binds literal ancestral commit/tree, complete operation/test/delegate/caller/root evidence paths, current tracked objects, explicit observations, and a quiescent checkout before/after; development mode intentionally limits itself to current navigation.",
+          "Git reads strip ambient GIT_* controls and disable replacement objects, lazy fetch, prompts, optional locks and fsmonitor. Hidden index entries are rejected globally; unmapped untracked reports are deliberately allowed. This is not concurrent build attestation.",
+          "Migration prevalidates selected maps before any writes, preserves unchanged anchors/bytes, requires old execution claims to survive exact source identity, and only explicitly rebinds navigation after SourceDrift. It neither runs tests nor grants authority.",
+          "Bounded Rust source inventory masks comments/literals/nested items and follows explicit local single-name reexports, including literal path attributes; it does not replace compiler/API qualification.",
+          "Closed-world marker bindings are validated for path/file/content but their paths are absent from evidence_paths unless separately included. This is B65-06, especially for additional writer markers outside resolved roots.",
+          "Plasticity generated status is checked against map metadata; positive source facts are distinct from runtime evidence. Final PASS explicitly states source navigation and declared evidence, not build or execution."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": [
+          "B65-06"
+        ]
+      }
+    },
+    {
+      "path": "scripts/hepta_metadata.py",
+      "git_blob": "8ab62f157be3d4e2d4ebc928ce479994b8af45c5",
+      "bytes": 1235,
+      "sha256": "d90e0bc097df0454d923dfb9755faa2e475de6f68496dbd2e319414a5144a74a",
+      "mode": "100644",
+      "line_records": 41,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 41,
+          "byte_start": 0,
+          "byte_end_exclusive": 1235,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Shared authority-field vocabulary and basic schema-version predicate.",
+        "details": [
+          "All 41 lines read. authority_fixture returns a fresh mapping with all 17 canonical authority fields exactly False.",
+          "has_schema_version is only dict shape plus Python equality; it does not itself enforce an exact integer type or full registry field schema. Callers remain responsible for strict family admission."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/hepta_module_catalog.py",
+      "git_blob": "071adca18815bcda0b5486bde3c3d14b8b451612",
+      "bytes": 1548,
+      "sha256": "1393f9c4da571a36e15d5716091bef5bd530b08a1878f29ece3f9106b7b42e54",
+      "mode": "100644",
+      "line_records": 47,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 47,
+          "byte_start": 0,
+          "byte_end_exclusive": 1548,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Bounded canonical module ID/count/coverage predicates.",
+        "details": [
+          "All 47 lines read. Accepts only finite list/tuple/set/frozenset, 1–4096 identities, ASCII lower-case two-component IDs, unique exact sets, and strict-int matching manifest counts.",
+          "A set input cannot retain upstream duplicates; callers needing raw row uniqueness must pass the original sequence. This helper grants no runtime authority."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/hepta_module_doc_metadata.py",
+      "git_blob": "3fc137454706e3bc1c2b51e523af020dfb7cd563",
+      "bytes": 3747,
+      "sha256": "e40fccc57c0168d989563f4e290ed8f4dc34a269f4d119c33287f74d897b1f18",
+      "mode": "100644",
+      "line_records": 102,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 102,
+          "byte_start": 0,
+          "byte_end_exclusive": 3747,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Explicit regeneration/check of module document index and README status metadata.",
+        "details": [
+          "All 102 lines read. Validates nonempty unique canonical membership and exact per-module technical-document paths, propagates authoritative source/production fields, and requires exactly one README entry per module.",
+          "Optional prose_metrics recomputes presentation SHA/bytes/word counts; default checks deliberately do not treat prose sizes as a CI gate. Writes occur only with --write after expected_metadata builds both desired contents.",
+          "This generator expects canonical upstream module IDs/types; it does not prove source completion or grant runtime authority."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/test_hepta_implementation_git_environment.py",
+      "git_blob": "332829bb183e5e755c05e56ab73c0da4ae6bd55c",
+      "bytes": 6453,
+      "sha256": "9f2e8e89351c6b1ea832c1c6d5bacd29c1925a2de261b80b9e43fb58fe64d776",
+      "mode": "100644",
+      "line_records": 164,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 164,
+          "byte_start": 0,
+          "byte_end_exclusive": 6453,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Real-Git source observation isolation regression definitions.",
+        "details": [
+          "All 164 lines read. Reuses a disposable SourceIdentityTests fixture without running its entire suite; covers ambient repository/index/object/pathspec redirects, config-installed monitors, replacement commits and hidden index flags.",
+          "Fixtures explicitly assert fsmonitor hooks remain unexecuted and rejected index flags are preserved. No native/test execution was performed by this audit."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/test_hepta_implementation_identity.py",
+      "git_blob": "01b7a34a0da284fe895c758aff79502e4f3f939e",
+      "bytes": 7449,
+      "sha256": "228a7d6a281e85058978bdf2c8b7f76b07cc63177ac1de43154b0ca37610947b",
+      "mode": "100644",
+      "line_records": 179,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 179,
+          "byte_start": 0,
+          "byte_end_exclusive": 7449,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Canonical migration integrity regression definitions.",
+        "details": [
+          "All 179 lines read. Covers strict boolean claim types across three containers, preservation without recertification of typed historical claims, and rejection of source drift before preserving execution claims.",
+          "Independent caller/test/delegate bindings, conflicting aliases, symlink maps, empty/unknown/malformed selections, duplicate JSON keys and repeatable module options receive assertions; the compatibility strict alias never permits historical-only acceptance.",
+          "These fixtures do not cover a closed-world writer/caller marker outside canonical evidence paths; B65-06 adds that concrete missing regression."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/test_hepta_implementation_maps.py",
+      "git_blob": "bc249f006ca06c5e0a0e7428aa9bed957506be6e",
+      "bytes": 46570,
+      "sha256": "396a2f49466ea3ca1149df523feecd3466090940b03679f0664edd28ab771f29",
+      "mode": "100644",
+      "line_records": 1151,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 1151,
+          "byte_start": 0,
+          "byte_end_exclusive": 46570,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Comprehensive disposable-Git source identity, migration and public source inventory regression definitions.",
+        "details": [
+          "All 1151 lines read in five contiguous chunks. Fixture has two independent module roots and exact ancestral source anchors; tests real candidate, tree, observation, mapped source/test/delegate, checkout/index, and source-object behavior.",
+          "Migration tests cover explicit exact-blob observation rebinding, independent module changes, no-op byte/format preservation, invalid evidence rollback before writes, no execution claim laundering and bounded batched object query count.",
+          "Source inventory fixtures cover direct exports, const functions, transitive local aliases/path attributes and exclusions for methods/types/comments/literals. Test function identities remain bounded lexical source navigation rather than native test execution.",
+          "The closed-world writer regression at414–425 uses a marker already inside src/alpha, so it does not test the separate outside-root/untracked marker omission identified as B65-06."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/test_hepta_module_projection_membership.py",
+      "git_blob": "58f6e2970af31608187b43eb898775b200444ed7",
+      "bytes": 6636,
+      "sha256": "0c1b06e857fb796219704212108d18da1c19dd132c3ff321c5ba7c59ab0eb646",
+      "mode": "100644",
+      "line_records": 176,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 176,
+          "byte_start": 0,
+          "byte_end_exclusive": 6636,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Module projection membership and nonmutating-check regression definitions.",
+        "details": [
+          "All 176 lines read. Temporary source registries exercise add/remove, false production preservation, idempotence/local metadata, duplicate canonical/projection identities, source contract edges and complete prevalidation before writing either projection.",
+          "The check path is expected to leave bytes unchanged; missing later guide should prevent partial generated output. These are test definitions for imported hepta-module-docs.py, whose source is not newly counted by this batch."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    },
+    {
+      "path": "scripts/test_hepta_metadata.py",
+      "git_blob": "8eabf889169a4233e97b95f356a21e810d35e446",
+      "bytes": 708,
+      "sha256": "c229f70c3a75af6e60686ebcd9fb06224c6439962ea6d426301dc7ee766cc189",
+      "mode": "100644",
+      "line_records": 21,
+      "normal_full_blob_received": true,
+      "full_semantic_read": true,
+      "read_ranges": [
+        {
+          "line_start": 1,
+          "line_end": 21,
+          "byte_start": 0,
+          "byte_end_exclusive": 708,
+          "whole_blob": true
+        }
+      ],
+      "review": {
+        "purpose": "Small authority fixture and schema-version helper regression definitions.",
+        "details": [
+          "All 21 lines read. Asserts canonical field order and exact false values, accepts numeric version3 and rejects string3/nonobject input.",
+          "Does not exercise float/bool equality cases of the intentionally basic version helper or execute any native component."
+        ],
+        "sourceconfirmed": true,
+        "nativeconfirmed": false,
+        "findings": []
+      }
+    }
+  ],
+  "coverage_delta_candidate": [
+    {
+      "path": "scripts/format.py",
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+      "bytes": 18117,
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/just-shell.py",
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+      "bytes": 2030,
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/run-nextest.py",
+      "git_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595",
+      "bytes": 10206,
+      "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_format_rustfmt.py",
+      "git_blob": "db0c392c4ebba71f4c323d11d36a2a9e8b15cff5",
+      "bytes": 6085,
+      "sha256": "64e0f4e00597c15ccc2dc90a9fbd7e96252bdd74f32e3431dff60729ee2b3cc4",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_format_scope.py",
+      "git_blob": "0abcbddba494508a02e5f7dba2a8b4d20244bde7",
+      "bytes": 24531,
+      "sha256": "d5924a022a11168918a1961334140803e50ec77678c397b9fb775ce8cfd1a04c",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_run_nextest.py",
+      "git_blob": "cb540339db69ebc7a893129ff19406eb966af029",
+      "bytes": 12110,
+      "sha256": "ed5c06bb530b195a38aa2838cc25a6a4f45cd1096a4e86075f23315c9ca6c1b0",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/verify_cargo_lock.py",
+      "git_blob": "e9d615718d6e070e7bfb34bb50a99b0463512e89",
+      "bytes": 4065,
+      "sha256": "2069b3c529705c62c94c5586855c3ae33e603531380f1a8742d989fa69509ab8",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_verify_cargo_lock.py",
+      "git_blob": "b4ef5ac1d05e314e6652a7bb4763da291bf83eff",
+      "bytes": 2418,
+      "sha256": "24aaa0702321840d58e4f66c66d8448cb66761eb8d4774e56ff33e6077402317",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/hepta_workspace.py",
+      "git_blob": "a8294ebb54654363faaa7c862ca89f195bdd6734",
+      "bytes": 13245,
+      "sha256": "4e6f2d1d96f4fd3f585a28f2574a13b01501f2d61e13987cd2711dfab205f3b6",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/hepta_repository_controls.py",
+      "git_blob": "aff1ea6fef0485119c853cd5f4ea8f799f4a7327",
+      "bytes": 15509,
+      "sha256": "9031f6a82f5c8a510ac4d69cd12be9eb64d64a977af4eaf19c69badd7226f4aa",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/hepta_workflow_commands.py",
+      "git_blob": "68290ab2ce0df6fb0991d378e01c392546b7afb2",
+      "bytes": 5225,
+      "sha256": "3a16a917903dd84a6fafae8d3b8a9a67ef0a7578821c1b6015d4bb2aab54295d",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_workspace.py",
+      "git_blob": "3529252f163481e4072b16d71443c892cacdf8a5",
+      "bytes": 28436,
+      "sha256": "a9db4648226573d373b896df1f0987052500e17a0d641046a87d6a8c88f72ee0",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_workspace_inheritance.py",
+      "git_blob": "583ba526cdb30bc735997be28cd3853330bfac1a",
+      "bytes": 8404,
+      "sha256": "50583f1d29652fae4dc48e0eb3ee921a7bc7c1faf55bffec49e8bcca517b41e0",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_workspace_ownership.py",
+      "git_blob": "f9fda92576c7f918c156d0dfa0cbab9996bed814",
+      "bytes": 3979,
+      "sha256": "552866592b5026fca1ebe3c9b9a8e23304127d1fe6f9223bf94c2652e0d6b099",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_repository_controls.py",
+      "git_blob": "d3fedb0efcf6e254ead3fd0012aac3a33671e66e",
+      "bytes": 11994,
+      "sha256": "032dc78137105586adfcabe126ac8856ff6a5b58cc49826cef115c3f3861874e",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_workflow_commands.py",
+      "git_blob": "01ba3c6a4d0b132cca67c9e857df835b42442465",
+      "bytes": 7028,
+      "sha256": "ccda2020b60fb2b464ceb5a1e4bb24b72d921b7d67681a12bbb36f4f91945d6f",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_preflight_logging.py",
+      "git_blob": "0a8e35db8169aa8338c10bef82931ff714315bd0",
+      "bytes": 3704,
+      "sha256": "cbe127893f0dbc1cc56646a55a090abbe7d35c93e7622cdc1b184079ea22c2ef",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_verification_profiles.py",
+      "git_blob": "fc6a0fdb4f85697f4c1c33a00c56add11655d99b",
+      "bytes": 5034,
+      "sha256": "cbc366d678924703e4b6102f2aa2f43f4124b9e64eacbcc7a9ca301124bee720",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_cognitive_migration_checkout.py",
+      "git_blob": "407cf67eca34a3811c354d39cbb7ea910bde2337",
+      "bytes": 3811,
+      "sha256": "b3c5ed341e2cdefa47c790e8ca7448b7aa449150403febc488378b90975d3349",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_candidate_transport_workflow.py",
+      "git_blob": "3845ba26e76c791f38a2a40a1662951d92063407",
+      "bytes": 8931,
+      "sha256": "938bade0fd9047b923da9b2f3e167498ef654df6bba2d420a76892860343d057",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_cleanup_consumers.py",
+      "git_blob": "940b2b96267f6bb274aeb7f7dc44c17008ae5ae5",
+      "bytes": 7236,
+      "sha256": "e6a3ea228ff2dcfa370b8c679209c8db0bfee3aae74f4a4d84722a4f477cb51e",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_cleanup_history.py",
+      "git_blob": "2c4f6d6779a58daf3078450ed316d71a01d1518f",
+      "bytes": 3807,
+      "sha256": "48cae0c18be2e0389a6566a17f085965f8f920c8800a9c19663800fa100478e0",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/hepta-cns.py",
+      "git_blob": "f11790c8c8abd650106c297d3365181b19477cfe",
+      "bytes": 21168,
+      "sha256": "a9ce61efea606500ff0dc8f06bea210feed87efafca7796139a4761a51eace21",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/hepta-gap-closure.py",
+      "git_blob": "89a177904210c55ca965a234043f32184c15a3b0",
+      "bytes": 45680,
+      "sha256": "36387525a62ac32a64e505453b7b7e054daae429223720258521d3aa92a078e0",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/hepta_integration_diagnostics.py",
+      "git_blob": "562be8375c40e29a614bf4631edd159dc36d5915",
+      "bytes": 8050,
+      "sha256": "6f32a7241c1d80b38257e282ec165792daeef26b7e4d1a2bbbdd225fe4291c28",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/hepta-lane-b-truth.py",
+      "git_blob": "59f6076d7a5b1235267359c6b74da4abc3226908",
+      "bytes": 32076,
+      "sha256": "893bb71307e4cb588435ba424144bf865e924a0d6be6f915888ec71b26a2c44a",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/hepta-lane-d-semantic-conformance.py",
+      "git_blob": "75d3d73120bbbcb968d8dbf737940e1f46e1378e",
+      "bytes": 18852,
+      "sha256": "97a9af01970a0b0d8e019f479c490ac99b187c20889bb6f353b8adc66f25126e",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/hepta-lane-e-closure.py",
+      "git_blob": "2fc7177409691a643b48a3d39be9e4f7eae05953",
+      "bytes": 32130,
+      "sha256": "037b007f6a018253aeffa1ba59b8ce3d967e9f685da06ddf0b141e975344f63b",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/hepta-technical-closure.py",
+      "git_blob": "7bc0531996ed1bfca59a9e3f97785e20f6329a00",
+      "bytes": 38710,
+      "sha256": "893d3a640c3677227c0e6cd1f4492682ba7d75241b4a1c1e00c4c576594f2545",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/hepta-technical-receipts.py",
+      "git_blob": "4c0514d1ee33b298145c5961fe8fc4602c551723",
+      "bytes": 2742,
+      "sha256": "462e6033269f7b14e5b6999b0d411a200d1179ab4c81df491f364cd872e91050",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/hepta_ledger_scale.py",
+      "git_blob": "64e9425afa872f0ea755d2f70b2c45e96527c22d",
+      "bytes": 4464,
+      "sha256": "a18248e96c9dc09af5b1800e72fc8210d662e500ec19c6825cca6303669dc9f8",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/hepta_module_views.py",
+      "git_blob": "94af0ac26b5649fc8a7bf8351ceb4e1bbadd561f",
+      "bytes": 3984,
+      "sha256": "73556150cfa7196bc390745affd00519c541dd9d226fadd84d53523473cf8af6",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_gap_closure.py",
+      "git_blob": "d280d1ff3ee5c8c27f48d9a5c04e55370b8b8b60",
+      "bytes": 25291,
+      "sha256": "565f3b78abbdbd6d00ddf25502cef8b66fc9f9187295b6637b8d32b094ff743d",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_integration_feedback.py",
+      "git_blob": "330ed782fd9382d158bcf696ce944365012deb1d",
+      "bytes": 10524,
+      "sha256": "b99cca37e91a79ab0100a602ea9d32b03eb4af15b741ad2c8da0e3e6099069bf",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_lane_b_truth.py",
+      "git_blob": "37d82a205972f0db8e8c2910e49bae72f79beb01",
+      "bytes": 8559,
+      "sha256": "00f7dde6364e9d9a02aa78d153b6aa9beb23182a1db532bade69b942cd776a62",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_lane_d_scope.py",
+      "git_blob": "ebfe0a79f51138ee3c97c488381b74e249750253",
+      "bytes": 19713,
+      "sha256": "09d4e9797ad91537eea23d740963b7a4ae4d6d5f02408854f4da59e5f5b2df16",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_lane_e_registry.py",
+      "git_blob": "86185ebf77bcf6b7bffd3da657be166778a94d83",
+      "bytes": 7378,
+      "sha256": "64f3ecaa0595ec7e6c4b3ee496fb898a9b72044d0391c3a9caa25584ea3b412f",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_ledger_scale.py",
+      "git_blob": "e7db0d33ddc850beca9ff63cd23cc862136fd66b",
+      "bytes": 1493,
+      "sha256": "a1b8cfd1ba9fb7200ce340f192a87b69b78994f23b0bad5e08e0374e820d53ea",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_objective_contracts.py",
+      "git_blob": "e4f07e6483a2946a5b6f74764621fcf24f989afb",
+      "bytes": 2935,
+      "sha256": "4272b848d4bd526dc52f307d989b788b5fc6b098d96bc7c4400205ae41b08629",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_module_status_facts.py",
+      "git_blob": "9e0aae381d10890eb753f49d8077a1998060e174",
+      "bytes": 2475,
+      "sha256": "b7337d67d9eb96b9a75562df89f20cf60f0f8b9db20d1b3cc527284bcdef2857",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/hepta-implementation-dossiers.py",
+      "git_blob": "ae8ba16a6e7263978297981e7925693a59649176",
+      "bytes": 20264,
+      "sha256": "bd33ce137365f8fcd2dc274c2790699060a74485fb6f5bfc7d4c65426c6c7d79",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/hepta-implementation-maps.py",
+      "git_blob": "014dba8dba70170d677bcb563f2dcae554b1e7a3",
+      "bytes": 70135,
+      "sha256": "97fa00e45589a71f7901a6b27772108f25d5d070157e6b0b54d0ef74ee4fb7fa",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/hepta_metadata.py",
+      "git_blob": "8ab62f157be3d4e2d4ebc928ce479994b8af45c5",
+      "bytes": 1235,
+      "sha256": "d90e0bc097df0454d923dfb9755faa2e475de6f68496dbd2e319414a5144a74a",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/hepta_module_catalog.py",
+      "git_blob": "071adca18815bcda0b5486bde3c3d14b8b451612",
+      "bytes": 1548,
+      "sha256": "1393f9c4da571a36e15d5716091bef5bd530b08a1878f29ece3f9106b7b42e54",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/hepta_module_doc_metadata.py",
+      "git_blob": "3fc137454706e3bc1c2b51e523af020dfb7cd563",
+      "bytes": 3747,
+      "sha256": "e40fccc57c0168d989563f4e290ed8f4dc34a269f4d119c33287f74d897b1f18",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_implementation_git_environment.py",
+      "git_blob": "332829bb183e5e755c05e56ab73c0da4ae6bd55c",
+      "bytes": 6453,
+      "sha256": "9f2e8e89351c6b1ea832c1c6d5bacd29c1925a2de261b80b9e43fb58fe64d776",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_implementation_identity.py",
+      "git_blob": "01b7a34a0da284fe895c758aff79502e4f3f939e",
+      "bytes": 7449,
+      "sha256": "228a7d6a281e85058978bdf2c8b7f76b07cc63177ac1de43154b0ca37610947b",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_implementation_maps.py",
+      "git_blob": "bc249f006ca06c5e0a0e7428aa9bed957506be6e",
+      "bytes": 46570,
+      "sha256": "396a2f49466ea3ca1149df523feecd3466090940b03679f0664edd28ab771f29",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_module_projection_membership.py",
+      "git_blob": "58f6e2970af31608187b43eb898775b200444ed7",
+      "bytes": 6636,
+      "sha256": "0c1b06e857fb796219704212108d18da1c19dd132c3ff321c5ba7c59ab0eb646",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    },
+    {
+      "path": "scripts/test_hepta_metadata.py",
+      "git_blob": "8eabf889169a4233e97b95f356a21e810d35e446",
+      "bytes": 708,
+      "sha256": "c229f70c3a75af6e60686ebcd9fb06224c6439962ea6d426301dc7ee766cc189",
+      "scope": "whole-blob static semantic source audit",
+      "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "batch": "B65",
+      "sourceconfirmed": true,
+      "nativeconfirmed": false,
+      "coverage_candidate_only": true
+    }
+  ],
+  "scope_boundaries": {
+    "cryptanalytic_work": false,
+    "cryptographic_weakness_research": false,
+    "standard_content_identity_checks_only": true,
+    "new_native_runs": 0,
+    "new_model_calls": 0,
+    "new_solver_calls": 0,
+    "files_outside_approved_scope_newly_credited": 0,
+    "product_completion_not_inferred_from_documentation_pass": true,
+    "research_note": "These repository evidence/navigation scripts do not themselves establish multimodal training, encoder semantics, test-time control, global NDU optimality, or deployment completion. Preserve the separate actual experiment and native receipts already admitted by ROOT."
+  }
+}

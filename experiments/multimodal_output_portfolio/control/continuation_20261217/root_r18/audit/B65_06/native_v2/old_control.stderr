@@ -1,0 +1,35 @@
+test_committed_caller_marker_drift_is_rejected (test_hepta_closed_world_evidence.ClosedWorldEvidenceIdentityTests.test_committed_caller_marker_drift_is_rejected) ... FAIL
+test_committed_writer_marker_drift_is_rejected (test_hepta_closed_world_evidence.ClosedWorldEvidenceIdentityTests.test_committed_writer_marker_drift_is_rejected) ... FAIL
+test_untracked_writer_marker_is_rejected (test_hepta_closed_world_evidence.ClosedWorldEvidenceIdentityTests.test_untracked_writer_marker_is_rejected) ... FAIL
+
+======================================================================
+FAIL: test_committed_caller_marker_drift_is_rejected (test_hepta_closed_world_evidence.ClosedWorldEvidenceIdentityTests.test_committed_caller_marker_drift_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-b65-marker-native-v2/control/scripts/test_hepta_closed_world_evidence.py", line 75, in test_committed_caller_marker_drift_is_rejected
+    with self.assertRaisesRegex(SystemExit, "mapped source/evidence changed"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_committed_writer_marker_drift_is_rejected (test_hepta_closed_world_evidence.ClosedWorldEvidenceIdentityTests.test_committed_writer_marker_drift_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-b65-marker-native-v2/control/scripts/test_hepta_closed_world_evidence.py", line 52, in test_committed_writer_marker_drift_is_rejected
+    with self.assertRaisesRegex(SystemExit, "mapped source/evidence changed"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+======================================================================
+FAIL: test_untracked_writer_marker_is_rejected (test_hepta_closed_world_evidence.ClosedWorldEvidenceIdentityTests.test_untracked_writer_marker_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-b65-marker-native-v2/control/scripts/test_hepta_closed_world_evidence.py", line 31, in test_untracked_writer_marker_is_rejected
+    with self.assertRaisesRegex(SystemExit, "untracked or invalid source/evidence"):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SystemExit not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.172s
+
+FAILED (failures=3)

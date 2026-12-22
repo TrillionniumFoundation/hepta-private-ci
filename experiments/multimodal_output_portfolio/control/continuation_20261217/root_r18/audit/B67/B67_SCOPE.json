@@ -1,0 +1,498 @@
+{
+  "schema": "hepta.audit.B67.scope.v1",
+  "status": "metadata_only_proposed_pending_ROOT_scope_confirmation",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "formal_index": "4a0f86c5400484548bd8889dc727085ab0e4972c",
+  "formal_coverage_before": 3243,
+  "fixed_total": 12636,
+  "excluded_B66_scope": "85dfccd1b7a7324156c05b354db630644b11cf6b",
+  "excluded_B66_DEL": "fa49fb91d2280cd71e15135f6a338de893178c3f",
+  "excluded_B66_paths": 50,
+  "B65_already_in_formal_index": true,
+  "file_count": 50,
+  "unique_blob_count": 50,
+  "source_bytes": 816948,
+  "source_classes": {
+    "implementation_python": 31,
+    "regression_python": 18,
+    "persistent_SQL_schema": 1
+  },
+  "formal_overlap": 0,
+  "B66_overlap": 0,
+  "semantic_coverage_awarded": 0,
+  "source_contents_fetched_in_this_scope_preparation": 0,
+  "new_native_runs": 0,
+  "H_calls": 0,
+  "ref_updates": 0,
+  "root_confirmation_required_before_new_source_audit": true,
+  "selection_rationale": "Requested primary neural/NDU/encoder/state/operator/control/inference Rust package sources and research/experiment code inspected in fixed-tree metadata have no uncovered code paths against the accepted 3243 index. To avoid recounting, B67 selects actual uncovered Hepta engineering-control implementation and its persistence/regression surfaces, relevant to the unresolved autonomous iteration producer/coordinator/worker lifecycle and evidence flow. It does not label these as an implemented encoder or HIA interpreter.",
+  "priority_scan": {
+    "reviewed_metadata_only": [
+      "hepta-neuron",
+      "hepta-ndu",
+      "hepta-plasticity",
+      "hepta-bellman-operator",
+      "hepta-control-plane",
+      "hepta-infer-core",
+      "hepta-infer-worker-host",
+      "hepta-intelligence",
+      "hepta-intelligence-eval",
+      "hepta-learning-artifacts",
+      "hepta-learning-ledger",
+      "hepta-runtime",
+      "hepta-agentd",
+      "hepta-intuition",
+      "hepta-context-compiler",
+      "hepta-compact-engine",
+      "hepta-objective",
+      "research",
+      "experiments"
+    ],
+    "uncovered_code_paths_in_listed_roots": 0
+  },
+  "scope_exclusions": [
+    "cryptanalysis and cryptographic mathematical weakness/hardness research",
+    "already formally covered or B66 paths",
+    "historical copied source snapshots used merely to inflate coverage",
+    "native execution/ref writes"
+  ],
+  "metadata_verification": {
+    "current_index_full_normal_fetch_verified": true,
+    "current_index_bytes": 5039392,
+    "current_index_sha256": "b81d527c9ad3b9bc3c1c09980adb61ad2311568d1cc6c929f46412beadd166c6",
+    "tools_root_tree": "925ba16b97a7e6456e87223d2f8360967d516a85",
+    "engineering_control_tree": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+    "recursive_tools_tree_truncated": false,
+    "direct_parent_trees": [
+      {
+        "path": "tools/hepta-engineering-control/assimilation/contracts",
+        "sha": "64f7e58732b31ea6215745623d58d4269cb056b7",
+        "entries": 2
+      },
+      {
+        "path": "tools/hepta-engineering-control/assimilation",
+        "sha": "4e0c43e2914ece990cb2692f837251b5902e6a74",
+        "entries": 5
+      },
+      {
+        "path": "tools/hepta-engineering-control/assimilation/discovery",
+        "sha": "49c586bac5a14c4119990e0fa21ef0a5174f51b6",
+        "entries": 7
+      },
+      {
+        "path": "tools/hepta-engineering-control/control_engineering_v2",
+        "sha": "655d6f18dc9822a603af998165386380a80e7b95",
+        "entries": 26
+      },
+      {
+        "path": "tools/hepta-engineering-control",
+        "sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+        "entries": 40
+      }
+    ],
+    "all_50_direct_entries_verified": true
+  },
+  "files": [
+    {
+      "path": "tools/hepta-engineering-control/assimilation/contracts/proposal.py",
+      "git_blob": "b01249ea7f62dbbd8236eb113224b30f497887e4",
+      "bytes": 11914,
+      "tree_path": "tools/hepta-engineering-control/assimilation/contracts",
+      "tree_sha": "64f7e58732b31ea6215745623d58d4269cb056b7",
+      "group": "learning_source_assimilation"
+    },
+    {
+      "path": "tools/hepta-engineering-control/assimilation/counter_task.py",
+      "git_blob": "13ff38417605403aa44aec23724a28ebc3c8a645",
+      "bytes": 5278,
+      "tree_path": "tools/hepta-engineering-control/assimilation",
+      "tree_sha": "4e0c43e2914ece990cb2692f837251b5902e6a74",
+      "group": "learning_source_assimilation"
+    },
+    {
+      "path": "tools/hepta-engineering-control/assimilation/discovery/cli.py",
+      "git_blob": "ca3e934ef15b000da67f0da0ee7a90c35cfec5d2",
+      "bytes": 11183,
+      "tree_path": "tools/hepta-engineering-control/assimilation/discovery",
+      "tree_sha": "49c586bac5a14c4119990e0fa21ef0a5174f51b6",
+      "group": "learning_source_assimilation"
+    },
+    {
+      "path": "tools/hepta-engineering-control/assimilation/discovery/parsers.py",
+      "git_blob": "24c35b7edde1aa02cbce3d0258a55ca85998f747",
+      "bytes": 7723,
+      "tree_path": "tools/hepta-engineering-control/assimilation/discovery",
+      "tree_sha": "49c586bac5a14c4119990e0fa21ef0a5174f51b6",
+      "group": "learning_source_assimilation"
+    },
+    {
+      "path": "tools/hepta-engineering-control/assimilation/discovery/reader.py",
+      "git_blob": "a9217ab422f2a8b034d02d8a6fb3db199600e62f",
+      "bytes": 7709,
+      "tree_path": "tools/hepta-engineering-control/assimilation/discovery",
+      "tree_sha": "49c586bac5a14c4119990e0fa21ef0a5174f51b6",
+      "group": "learning_source_assimilation"
+    },
+    {
+      "path": "tools/hepta-engineering-control/assimilation/owned_service.py",
+      "git_blob": "4498587c29609c1da2ead6e74940cb517de9f4bd",
+      "bytes": 23009,
+      "tree_path": "tools/hepta-engineering-control/assimilation",
+      "tree_sha": "4e0c43e2914ece990cb2692f837251b5902e6a74",
+      "group": "learning_source_assimilation"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/__init__.py",
+      "git_blob": "65ccf4bf6d7502385633a47b90e1e3b37745a249",
+      "bytes": 8322,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/assimilation.py",
+      "git_blob": "7c652b8e2f5a4716a6e7e5421d9a0b15dae3e7f5",
+      "bytes": 17612,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "git_blob": "2e227293eb8359ca7df7c7397df3621c9641927c",
+      "bytes": 51122,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/cli.py",
+      "git_blob": "9c58f1a277d5d9c2a3f92ea275d7509e5c3f6447",
+      "bytes": 7342,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/closure.py",
+      "git_blob": "ea8cb04f2ab36cf162fdd4008e9b02698a0cc3f0",
+      "bytes": 6904,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+      "git_blob": "cc02bfc1201096d60b66014d97d53b79e1499d60",
+      "bytes": 45148,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+      "git_blob": "b3022b17f6a4310a27f6a1355af9305164a86fd0",
+      "bytes": 11329,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+      "git_blob": "b1788c4917818c7afe12e0be4e4e54fe3c3f1a45",
+      "bytes": 32836,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/facade.py",
+      "git_blob": "5c56e9aaeb1edc62dc5e006121faa72357365b14",
+      "bytes": 4981,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "git_blob": "dfa1b823b1dda596e598af4eb365a4549b8a4300",
+      "bytes": 2168,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/hardening.py",
+      "git_blob": "6de5c368211d7376d0528bc515b8d7bbdd846f92",
+      "bytes": 20395,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "git_blob": "4161735b10d881bda82dce3bd05b331e72bddb02",
+      "bytes": 35369,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+      "git_blob": "60fef0290956f7f064c8e61264cc10e5cfdd2702",
+      "bytes": 7615,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+      "git_blob": "c745e071a2e669d5e1d984c03b92dd1f13ae1e54",
+      "bytes": 28244,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/path_policy.py",
+      "git_blob": "b4e11928a0e0ace6b5d55dd40ae337d50d0b496d",
+      "bytes": 3719,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+      "git_blob": "116c174b144b23548c238f9f264cb9f7e01b12f6",
+      "bytes": 47906,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+      "git_blob": "e79b6a00d04d72e21f23f45046e22300c24724e7",
+      "bytes": 8497,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/production.py",
+      "git_blob": "764766519cb3460a0ef2c44a52136e36a46fb149",
+      "bytes": 10117,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+      "git_blob": "697270c8421503a6313e4bfb4b878843de65fc2a",
+      "bytes": 15269,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+      "git_blob": "66c3540f33f2fc1456176cf4970781dfddb6c5e8",
+      "bytes": 7814,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/seal.py",
+      "git_blob": "dac5309812dc6a885d64524b48842f04414f40c8",
+      "bytes": 16415,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "git_blob": "10fba38fc3f69270f898b953894ebd5c965f0abc",
+      "bytes": 41714,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/deployment_inventory.py",
+      "git_blob": "0216b4fcf68b61049595495b4419f0b0a98cd05c",
+      "bytes": 9464,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/hepta_engineering_control.py",
+      "git_blob": "ee5b825749b6cef091b42584cbc393cb3b1fc9b5",
+      "bytes": 7976,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/w0_snapshot.py",
+      "git_blob": "b58f96ec2ac2eb8da345154fd4dc9a1293654caa",
+      "bytes": 23477,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "engineering_control_and_worker_runtime"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_control_engineering_v2.py",
+      "git_blob": "63e87e769bf4a20230ff93ba96852d9ac5280c1f",
+      "bytes": 23228,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_candidate_changeset.py",
+      "git_blob": "756c4c403bad1c506e565b2138250f4a95bbfcbf",
+      "bytes": 10207,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_candidate_policy.py",
+      "git_blob": "b2511f8a443aa077564861966e223b487feb1125",
+      "bytes": 5478,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_candidate_resource_limits.py",
+      "git_blob": "6745f03dd2a5de6e3b797e1deba52094c63ef6b9",
+      "bytes": 3491,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_candidate_sandbox_hardening.py",
+      "git_blob": "f04f01792d4aa3fd012abd8260e1bd592d259b45",
+      "bytes": 12087,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_external_controls.py",
+      "git_blob": "ab8e492b7d994aa8c9a4e7c004e92d9715c7a148",
+      "bytes": 29396,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_integration_controller.py",
+      "git_blob": "71f69fdc5a4d62a8ea4b9779bf313ce38dcebf12",
+      "bytes": 24931,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_integration_identity.py",
+      "git_blob": "1ad5e6a2807b7240f16483317a8187b737052669",
+      "bytes": 3729,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_orchestration.py",
+      "git_blob": "29d7e1a3b59889186491792a9230d4c449859e91",
+      "bytes": 30290,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_owned_service.py",
+      "git_blob": "f6f61daa70818b90603afa0c98beab8fd1fe2c42",
+      "bytes": 16666,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_product_gate.py",
+      "git_blob": "786e277011ab098dd896a6f9fbfcfe23a446b89d",
+      "bytes": 22034,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_product_runtime.py",
+      "git_blob": "f6b217be6f1f64e3d8f5c1298f6519eb27ae63f6",
+      "bytes": 8300,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_production_readiness.py",
+      "git_blob": "81f9e4914067d2aad71d5a868b7c7b21b6f0a36a",
+      "bytes": 9376,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_qualification_profile.py",
+      "git_blob": "c344a13b3feabd7f9913a4d197f05203c639832d",
+      "bytes": 2198,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_sandbox_control.py",
+      "git_blob": "c5a04747949006754034a522fdc03479dd5d02d2",
+      "bytes": 5416,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_worker_lifecycle.py",
+      "git_blob": "caa8a8f49cd8b671010632e616dcdcfac2000e87",
+      "bytes": 21312,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_w0_snapshot.py",
+      "git_blob": "5aec7fdaf8e4bcf2c97e730bd1fb43a522bb575b",
+      "bytes": 11243,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_consolidated_engineering.py",
+      "git_blob": "bbae5d6f4c8405c1a09d5635fad61900be96222b",
+      "bytes": 28402,
+      "tree_path": "tools/hepta-engineering-control",
+      "tree_sha": "d980638b1300ab34256dc6ed051641fdc45f5cc1",
+      "group": "control_runtime_regressions"
+    },
+    {
+      "path": "tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql",
+      "git_blob": "2fc6e24d9830513fc348004a8c2896434f2c6fce",
+      "bytes": 10593,
+      "tree_path": "tools/hepta-engineering-control/control_engineering_v2",
+      "tree_sha": "655d6f18dc9822a603af998165386380a80e7b95",
+      "group": "persistent_state_schema"
+    }
+  ]
+}

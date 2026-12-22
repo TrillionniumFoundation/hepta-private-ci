@@ -1,0 +1,3572 @@
+{
+  "schema": "hepta.audit.b67.static-verification.v1",
+  "execution_class": "pure_JS_integrity_ranges_source_assertions_and_finite_predicate_witnesses",
+  "actual_check_count": 887,
+  "passed": true,
+  "source_files": 50,
+  "source_bytes": 816948,
+  "source_lines": 21259,
+  "direct_trees": 7,
+  "recomputed_complete_tree_objects": 7,
+  "tree_entries": 142,
+  "Python_SQL_Rust_native_tests_run": 0,
+  "H_calls": 0,
+  "ref_changes": 0,
+  "formal_coverage_awarded": 0,
+  "limits": [
+    "Hash/range checks corroborate identity and read bookkeeping; they do not replace the separate full semantic reads.",
+    "Finite text/profile/queue predicates are not Python, SQLite, subprocess or signature test passes.",
+    "No cryptographic weakness or hardness analysis was conducted."
+  ],
+  "checks": [
+    {
+      "id": "fixed_commit",
+      "passed": true
+    },
+    {
+      "id": "fixed_tree",
+      "passed": true
+    },
+    {
+      "id": "fifty_records",
+      "passed": true
+    },
+    {
+      "id": "no_self_awarded_formal_coverage",
+      "passed": true
+    },
+    {
+      "id": "no_native_or_ref_actions",
+      "passed": true
+    },
+    {
+      "id": "unique_scope_paths",
+      "passed": true
+    },
+    {
+      "id": "unique_scope_blobs",
+      "passed": true
+    },
+    {
+      "id": "exclusion_set_size",
+      "passed": true
+    },
+    {
+      "id": "unique_source_and_read_records",
+      "passed": true
+    },
+    {
+      "id": "seven_direct_trees",
+      "passed": true
+    },
+    {
+      "id": "tree_untruncated:",
+      "passed": true
+    },
+    {
+      "id": "tree_object_bytes:",
+      "passed": true
+    },
+    {
+      "id": "tree_unique_names:",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/.bazelignore",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/.bazelrc",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/.bazelversion",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/.cargo",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/.codespellignore",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/.codespellrc",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/.codex",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/.devcontainer",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/.g1",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/.gitattributes",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/.github",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/.gitignore",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/.markdownlint-cli2.yaml",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/.npmrc",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/.prettierignore",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/.prettierrc.toml",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/.vscode",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/.worktreeinclude",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/AGENTS.md",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/BUILD.bazel",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/CALLERS.toml",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/CHANGELOG.md",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/LICENSE",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/MODULE.bazel",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/MODULE.bazel.lock",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/NOTICE",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/README.md",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/SECURITY.md",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/announcement_tip.toml",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/apps",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/bazel",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/codex-cli",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/codex-rs",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/defs.bzl",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/docs",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/evidence",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/experiments",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/external",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/flake.lock",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/flake.nix",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/justfile",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/package.json",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/patches",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/pnpm-lock.yaml",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/pnpm-workspace.yaml",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/qa",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/qualification",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/rbe.bzl",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/research",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/scratch",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/scripts",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/sdk",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/third_party",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/tools",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/workspace_root_test_launcher.bat.tpl",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:/workspace_root_test_launcher.sh.tpl",
+      "passed": true
+    },
+    {
+      "id": "tree_untruncated:tools",
+      "passed": true
+    },
+    {
+      "id": "tree_object_bytes:tools",
+      "passed": true
+    },
+    {
+      "id": "tree_unique_names:tools",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/argument-comment-lint",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/branch-consolidation",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/buildifier",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hcsn",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-os-evidence",
+      "passed": true
+    },
+    {
+      "id": "tree_ancestry:tools",
+      "passed": true
+    },
+    {
+      "id": "tree_untruncated:tools/hepta-engineering-control",
+      "passed": true
+    },
+    {
+      "id": "tree_object_bytes:tools/hepta-engineering-control",
+      "passed": true
+    },
+    {
+      "id": "tree_unique_names:tools/hepta-engineering-control",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/INTEGRATION_HANDOFF.md",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/README.md",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/assimilation",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/deployment_inventory.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/hepta_engineering_control.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/pyproject.toml",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_assimilation_contracts.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_assimilation_discovery.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_assimilation_sandbox.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_candidate_changeset.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_candidate_policy.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_candidate_resource_limits.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_candidate_sandbox_hardening.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_consolidated_engineering.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_control_engineering_v2.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_counter_retention.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_counter_task.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_deployment_inventory.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_hepta_engineering_control.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_integration_identity.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_lane_g_closure.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_lane_g_hardening.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_lane_g_seal.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_mutation_testing.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_path_policy_hardening.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_production_readiness.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/test_worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/w0_seven_lane_plan.md",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/w0_source_preparation.md",
+      "passed": true
+    },
+    {
+      "id": "tree_ancestry:tools/hepta-engineering-control",
+      "passed": true
+    },
+    {
+      "id": "tree_untruncated:tools/hepta-engineering-control/control_engineering_v2",
+      "passed": true
+    },
+    {
+      "id": "tree_object_bytes:tools/hepta-engineering-control/control_engineering_v2",
+      "passed": true
+    },
+    {
+      "id": "tree_unique_names:tools/hepta-engineering-control/control_engineering_v2",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/README.md",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/__init__.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/__main__.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/assimilation.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/cli.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/closure.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/facade.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/hardening.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/path_policy.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/production.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/py.typed",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/seal.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "tree_ancestry:tools/hepta-engineering-control/control_engineering_v2",
+      "passed": true
+    },
+    {
+      "id": "tree_untruncated:tools/hepta-engineering-control/assimilation",
+      "passed": true
+    },
+    {
+      "id": "tree_object_bytes:tools/hepta-engineering-control/assimilation",
+      "passed": true
+    },
+    {
+      "id": "tree_unique_names:tools/hepta-engineering-control/assimilation",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/assimilation/__init__.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/assimilation/contracts",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/assimilation/counter_task.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/assimilation/discovery",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/assimilation/owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "tree_ancestry:tools/hepta-engineering-control/assimilation",
+      "passed": true
+    },
+    {
+      "id": "tree_untruncated:tools/hepta-engineering-control/assimilation/contracts",
+      "passed": true
+    },
+    {
+      "id": "tree_object_bytes:tools/hepta-engineering-control/assimilation/contracts",
+      "passed": true
+    },
+    {
+      "id": "tree_unique_names:tools/hepta-engineering-control/assimilation/contracts",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/assimilation/contracts/__init__.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/assimilation/contracts/proposal.py",
+      "passed": true
+    },
+    {
+      "id": "tree_ancestry:tools/hepta-engineering-control/assimilation/contracts",
+      "passed": true
+    },
+    {
+      "id": "tree_untruncated:tools/hepta-engineering-control/assimilation/discovery",
+      "passed": true
+    },
+    {
+      "id": "tree_object_bytes:tools/hepta-engineering-control/assimilation/discovery",
+      "passed": true
+    },
+    {
+      "id": "tree_unique_names:tools/hepta-engineering-control/assimilation/discovery",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/assimilation/discovery/README.md",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/assimilation/discovery/__init__.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/assimilation/discovery/__main__.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/assimilation/discovery/cli.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/assimilation/discovery/parsers.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/assimilation/discovery/reader.py",
+      "passed": true
+    },
+    {
+      "id": "tree_entry:tools/hepta-engineering-control/assimilation/discovery/tests",
+      "passed": true
+    },
+    {
+      "id": "tree_ancestry:tools/hepta-engineering-control/assimilation/discovery",
+      "passed": true
+    },
+    {
+      "id": "tree_entry_total",
+      "passed": true
+    },
+    {
+      "id": "root_tree_binding",
+      "passed": true
+    },
+    {
+      "id": "normal_git_commit_metadata_binding",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/assimilation/contracts/proposal.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/assimilation/contracts/proposal.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/assimilation/contracts/proposal.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/assimilation/contracts/proposal.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/assimilation/contracts/proposal.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/assimilation/contracts/proposal.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/assimilation/contracts/proposal.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/assimilation/contracts/proposal.py:1-303",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/assimilation/contracts/proposal.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/assimilation/contracts/proposal.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/assimilation/contracts/proposal.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/assimilation/contracts/proposal.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/assimilation/contracts/proposal.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/assimilation/counter_task.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/assimilation/counter_task.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/assimilation/counter_task.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/assimilation/counter_task.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/assimilation/counter_task.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/assimilation/counter_task.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/assimilation/counter_task.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/assimilation/counter_task.py:1-119",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/assimilation/counter_task.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/assimilation/counter_task.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/assimilation/counter_task.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/assimilation/counter_task.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/assimilation/counter_task.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/assimilation/discovery/cli.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/assimilation/discovery/cli.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/assimilation/discovery/cli.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/assimilation/discovery/cli.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/assimilation/discovery/cli.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/assimilation/discovery/cli.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/assimilation/discovery/cli.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/assimilation/discovery/cli.py:1-340",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/assimilation/discovery/cli.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/assimilation/discovery/cli.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/assimilation/discovery/cli.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/assimilation/discovery/cli.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/assimilation/discovery/cli.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/assimilation/discovery/parsers.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/assimilation/discovery/parsers.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/assimilation/discovery/parsers.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/assimilation/discovery/parsers.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/assimilation/discovery/parsers.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/assimilation/discovery/parsers.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/assimilation/discovery/parsers.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/assimilation/discovery/parsers.py:1-185",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/assimilation/discovery/parsers.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/assimilation/discovery/parsers.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/assimilation/discovery/parsers.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/assimilation/discovery/parsers.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/assimilation/discovery/parsers.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/assimilation/discovery/reader.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/assimilation/discovery/reader.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/assimilation/discovery/reader.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/assimilation/discovery/reader.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/assimilation/discovery/reader.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/assimilation/discovery/reader.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/assimilation/discovery/reader.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/assimilation/discovery/reader.py:1-163",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/assimilation/discovery/reader.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/assimilation/discovery/reader.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/assimilation/discovery/reader.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/assimilation/discovery/reader.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/assimilation/discovery/reader.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/assimilation/owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/assimilation/owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/assimilation/owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/assimilation/owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/assimilation/owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/assimilation/owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/assimilation/owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/assimilation/owned_service.py:1-280",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/assimilation/owned_service.py:281-555",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/assimilation/owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/assimilation/owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/assimilation/owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/assimilation/owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/assimilation/owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/control_engineering_v2/__init__.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/control_engineering_v2/__init__.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/control_engineering_v2/__init__.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/control_engineering_v2/__init__.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/control_engineering_v2/__init__.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/control_engineering_v2/__init__.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/control_engineering_v2/__init__.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/__init__.py:1-295",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/control_engineering_v2/__init__.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/control_engineering_v2/__init__.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/control_engineering_v2/__init__.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/control_engineering_v2/__init__.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/control_engineering_v2/__init__.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/control_engineering_v2/assimilation.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/control_engineering_v2/assimilation.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/control_engineering_v2/assimilation.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/control_engineering_v2/assimilation.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/control_engineering_v2/assimilation.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/control_engineering_v2/assimilation.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/control_engineering_v2/assimilation.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/assimilation.py:1-250",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/assimilation.py:251-467",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/control_engineering_v2/assimilation.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/control_engineering_v2/assimilation.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/control_engineering_v2/assimilation.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/control_engineering_v2/assimilation.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/control_engineering_v2/assimilation.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/candidate.py:1-350",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/candidate.py:351-700",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/candidate.py:701-1050",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/candidate.py:1051-1446",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/control_engineering_v2/cli.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/control_engineering_v2/cli.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/control_engineering_v2/cli.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/control_engineering_v2/cli.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/control_engineering_v2/cli.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/control_engineering_v2/cli.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/control_engineering_v2/cli.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/cli.py:1-199",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/control_engineering_v2/cli.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/control_engineering_v2/cli.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/control_engineering_v2/cli.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/control_engineering_v2/cli.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/control_engineering_v2/cli.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/control_engineering_v2/closure.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/control_engineering_v2/closure.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/control_engineering_v2/closure.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/control_engineering_v2/closure.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/control_engineering_v2/closure.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/control_engineering_v2/closure.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/control_engineering_v2/closure.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/closure.py:1-191",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/control_engineering_v2/closure.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/control_engineering_v2/closure.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/control_engineering_v2/closure.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/control_engineering_v2/closure.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/control_engineering_v2/closure.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/control_plane.py:1-250",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/control_plane.py:251-500",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/control_plane.py:501-750",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/control_plane.py:751-1000",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/control_plane.py:1001-1211",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/evidence.py:1-327",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/external_controls.py:1-300",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/external_controls.py:301-600",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/external_controls.py:601-866",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/control_engineering_v2/external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/control_engineering_v2/facade.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/control_engineering_v2/facade.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/control_engineering_v2/facade.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/control_engineering_v2/facade.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/control_engineering_v2/facade.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/control_engineering_v2/facade.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/control_engineering_v2/facade.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/facade.py:1-187",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/control_engineering_v2/facade.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/control_engineering_v2/facade.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/control_engineering_v2/facade.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/control_engineering_v2/facade.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/control_engineering_v2/facade.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/git_security.py:1-78",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/control_engineering_v2/hardening.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/control_engineering_v2/hardening.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/control_engineering_v2/hardening.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/control_engineering_v2/hardening.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/control_engineering_v2/hardening.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/control_engineering_v2/hardening.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/control_engineering_v2/hardening.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/hardening.py:1-553",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/control_engineering_v2/hardening.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/control_engineering_v2/hardening.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/control_engineering_v2/hardening.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/control_engineering_v2/hardening.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/control_engineering_v2/hardening.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/integration_controller.py:1-300",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/integration_controller.py:301-600",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/integration_controller.py:601-900",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py:1-208",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/orchestration.py:1-375",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/orchestration.py:376-747",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/control_engineering_v2/path_policy.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/control_engineering_v2/path_policy.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/control_engineering_v2/path_policy.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/control_engineering_v2/path_policy.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/control_engineering_v2/path_policy.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/control_engineering_v2/path_policy.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/control_engineering_v2/path_policy.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/path_policy.py:1-112",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/control_engineering_v2/path_policy.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/control_engineering_v2/path_policy.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/control_engineering_v2/path_policy.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/control_engineering_v2/path_policy.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/control_engineering_v2/path_policy.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/product_gate.py:1-400",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/product_gate.py:401-800",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/product_gate.py:801-1198",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/control_engineering_v2/product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/product_runtime.py:1-298",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/control_engineering_v2/product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/control_engineering_v2/production.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/control_engineering_v2/production.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/control_engineering_v2/production.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/control_engineering_v2/production.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/control_engineering_v2/production.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/control_engineering_v2/production.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/control_engineering_v2/production.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/production.py:1-234",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/control_engineering_v2/production.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/control_engineering_v2/production.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/control_engineering_v2/production.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/control_engineering_v2/production.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/control_engineering_v2/production.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py:1-421",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/control_engineering_v2/qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py:1-208",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/control_engineering_v2/seal.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/control_engineering_v2/seal.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/control_engineering_v2/seal.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/control_engineering_v2/seal.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/control_engineering_v2/seal.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/control_engineering_v2/seal.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/control_engineering_v2/seal.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/seal.py:1-446",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/control_engineering_v2/seal.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/control_engineering_v2/seal.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/control_engineering_v2/seal.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/control_engineering_v2/seal.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/control_engineering_v2/seal.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py:1-400",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py:401-800",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py:801-1151",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/deployment_inventory.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/deployment_inventory.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/deployment_inventory.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/deployment_inventory.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/deployment_inventory.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/deployment_inventory.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/deployment_inventory.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/deployment_inventory.py:1-195",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/deployment_inventory.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/deployment_inventory.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/deployment_inventory.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/deployment_inventory.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/deployment_inventory.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/hepta_engineering_control.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/hepta_engineering_control.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/hepta_engineering_control.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/hepta_engineering_control.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/hepta_engineering_control.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/hepta_engineering_control.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/hepta_engineering_control.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/hepta_engineering_control.py:1-213",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/hepta_engineering_control.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/hepta_engineering_control.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/hepta_engineering_control.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/hepta_engineering_control.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/hepta_engineering_control.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/w0_snapshot.py:1-250",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/w0_snapshot.py:251-498",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/test_control_engineering_v2.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/test_control_engineering_v2.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/test_control_engineering_v2.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/test_control_engineering_v2.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/test_control_engineering_v2.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/test_control_engineering_v2.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/test_control_engineering_v2.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_control_engineering_v2.py:1-340",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_control_engineering_v2.py:341-667",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/test_control_engineering_v2.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/test_control_engineering_v2.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/test_control_engineering_v2.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/test_control_engineering_v2.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/test_control_engineering_v2.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/test_candidate_changeset.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/test_candidate_changeset.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/test_candidate_changeset.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/test_candidate_changeset.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/test_candidate_changeset.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/test_candidate_changeset.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/test_candidate_changeset.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_candidate_changeset.py:1-287",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/test_candidate_changeset.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/test_candidate_changeset.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/test_candidate_changeset.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/test_candidate_changeset.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/test_candidate_changeset.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/test_candidate_policy.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/test_candidate_policy.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/test_candidate_policy.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/test_candidate_policy.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/test_candidate_policy.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/test_candidate_policy.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/test_candidate_policy.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_candidate_policy.py:1-118",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/test_candidate_policy.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/test_candidate_policy.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/test_candidate_policy.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/test_candidate_policy.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/test_candidate_policy.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/test_candidate_resource_limits.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/test_candidate_resource_limits.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/test_candidate_resource_limits.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/test_candidate_resource_limits.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/test_candidate_resource_limits.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/test_candidate_resource_limits.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/test_candidate_resource_limits.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_candidate_resource_limits.py:1-88",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/test_candidate_resource_limits.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/test_candidate_resource_limits.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/test_candidate_resource_limits.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/test_candidate_resource_limits.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/test_candidate_resource_limits.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/test_candidate_sandbox_hardening.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/test_candidate_sandbox_hardening.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/test_candidate_sandbox_hardening.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/test_candidate_sandbox_hardening.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/test_candidate_sandbox_hardening.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/test_candidate_sandbox_hardening.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/test_candidate_sandbox_hardening.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_candidate_sandbox_hardening.py:1-305",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/test_candidate_sandbox_hardening.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/test_candidate_sandbox_hardening.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/test_candidate_sandbox_hardening.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/test_candidate_sandbox_hardening.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/test_candidate_sandbox_hardening.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/test_external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/test_external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/test_external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/test_external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/test_external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/test_external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/test_external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_external_controls.py:1-280",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_external_controls.py:281-560",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_external_controls.py:561-796",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/test_external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/test_external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/test_external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/test_external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/test_external_controls.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/test_integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/test_integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/test_integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/test_integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/test_integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/test_integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/test_integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_integration_controller.py:1-305",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_integration_controller.py:306-602",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/test_integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/test_integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/test_integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/test_integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/test_integration_controller.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/test_integration_identity.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/test_integration_identity.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/test_integration_identity.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/test_integration_identity.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/test_integration_identity.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/test_integration_identity.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/test_integration_identity.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_integration_identity.py:1-72",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/test_integration_identity.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/test_integration_identity.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/test_integration_identity.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/test_integration_identity.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/test_integration_identity.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/test_orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/test_orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/test_orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/test_orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/test_orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/test_orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/test_orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_orchestration.py:1-360",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_orchestration.py:361-718",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/test_orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/test_orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/test_orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/test_orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/test_orchestration.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/test_owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/test_owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/test_owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/test_owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/test_owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/test_owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/test_owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_owned_service.py:1-220",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_owned_service.py:221-365",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/test_owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/test_owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/test_owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/test_owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/test_owned_service.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/test_product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/test_product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/test_product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/test_product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/test_product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/test_product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/test_product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_product_gate.py:1-285",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_product_gate.py:286-553",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/test_product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/test_product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/test_product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/test_product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/test_product_gate.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/test_product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/test_product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/test_product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/test_product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/test_product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/test_product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/test_product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_product_runtime.py:1-219",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/test_product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/test_product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/test_product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/test_product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/test_product_runtime.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/test_production_readiness.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/test_production_readiness.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/test_production_readiness.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/test_production_readiness.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/test_production_readiness.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/test_production_readiness.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/test_production_readiness.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_production_readiness.py:1-207",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/test_production_readiness.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/test_production_readiness.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/test_production_readiness.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/test_production_readiness.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/test_production_readiness.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/test_qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/test_qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/test_qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/test_qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/test_qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/test_qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/test_qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_qualification_profile.py:1-57",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/test_qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/test_qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/test_qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/test_qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/test_qualification_profile.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/test_sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/test_sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/test_sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/test_sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/test_sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/test_sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/test_sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_sandbox_control.py:1-145",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/test_sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/test_sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/test_sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/test_sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/test_sandbox_control.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/test_worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/test_worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/test_worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/test_worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/test_worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/test_worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/test_worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_worker_lifecycle.py:1-300",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_worker_lifecycle.py:301-559",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/test_worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/test_worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/test_worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/test_worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/test_worker_lifecycle.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/test_w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/test_w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/test_w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/test_w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/test_w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/test_w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/test_w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_w0_snapshot.py:1-242",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/test_w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/test_w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/test_w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/test_w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/test_w0_snapshot.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/test_consolidated_engineering.py",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/test_consolidated_engineering.py",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/test_consolidated_engineering.py",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/test_consolidated_engineering.py",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/test_consolidated_engineering.py",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/test_consolidated_engineering.py",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/test_consolidated_engineering.py",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_consolidated_engineering.py:1-218",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_consolidated_engineering.py:219-450",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/test_consolidated_engineering.py:451-668",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/test_consolidated_engineering.py",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/test_consolidated_engineering.py",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/test_consolidated_engineering.py",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/test_consolidated_engineering.py",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/test_consolidated_engineering.py",
+      "passed": true
+    },
+    {
+      "id": "source_and_read_present:tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql",
+      "passed": true
+    },
+    {
+      "id": "source_blob:tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql",
+      "passed": true
+    },
+    {
+      "id": "source_bytes:tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql",
+      "passed": true
+    },
+    {
+      "id": "source_sha256:tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql",
+      "passed": true
+    },
+    {
+      "id": "normal_fullfetch_attestation:tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql",
+      "passed": true
+    },
+    {
+      "id": "physical_lines:tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql",
+      "passed": true
+    },
+    {
+      "id": "ranges_present:tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql:1-150",
+      "passed": true
+    },
+    {
+      "id": "range_valid:tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql:151-277",
+      "passed": true
+    },
+    {
+      "id": "full_range_union:tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql",
+      "passed": true
+    },
+    {
+      "id": "honest_review_class:tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql",
+      "passed": true
+    },
+    {
+      "id": "per_file_semantics:tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql",
+      "passed": true
+    },
+    {
+      "id": "not_previously_covered:tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql",
+      "passed": true
+    },
+    {
+      "id": "direct_source_tree_entry:tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql",
+      "passed": true
+    },
+    {
+      "id": "source_total_bytes",
+      "passed": true
+    },
+    {
+      "id": "source_total_lines",
+      "passed": true
+    },
+    {
+      "id": "source_classes",
+      "passed": true
+    },
+    {
+      "id": "git_inherits_environment",
+      "passed": true
+    },
+    {
+      "id": "git_environment_used",
+      "passed": true
+    },
+    {
+      "id": "git_selector_removal_absent_in_helper",
+      "passed": true
+    },
+    {
+      "id": "schema_whole_text_lower",
+      "passed": true
+    },
+    {
+      "id": "finite_text_normalization_collision_not_SQL_execution",
+      "passed": true
+    },
+    {
+      "id": "registration_sorts_skills",
+      "passed": true
+    },
+    {
+      "id": "claim_retains_plan_skill_order",
+      "passed": true
+    },
+    {
+      "id": "finite_skill_profile_mismatch_not_native_claim",
+      "passed": true
+    },
+    {
+      "id": "coordinator_eager_outer_inner",
+      "passed": true
+    },
+    {
+      "id": "mutation_eager_outer_inner",
+      "passed": true
+    },
+    {
+      "id": "bounded_candidate_after_wrapper",
+      "passed": true
+    },
+    {
+      "id": "blocking_materialization_header",
+      "passed": true
+    },
+    {
+      "id": "wait_deadline_only_after_stream",
+      "passed": true
+    },
+    {
+      "id": "wall_checked_before_check",
+      "passed": true
+    },
+    {
+      "id": "no_final_budget_acceptance_guard",
+      "passed": true
+    },
+    {
+      "id": "preexec_failure_reports127",
+      "passed": true
+    },
+    {
+      "id": "rejected_mutant_counted_killed",
+      "passed": true
+    },
+    {
+      "id": "finite_mutation_rejection_predicate_not_program_execution",
+      "passed": true
+    },
+    {
+      "id": "publication_loads_digest_only",
+      "passed": true
+    },
+    {
+      "id": "publication_compares_caller_digest_field",
+      "passed": true
+    },
+    {
+      "id": "finite_queue_self_consistency_witness_not_native_publication",
+      "passed": true
+    },
+    {
+      "id": "seven_static_findings_no_native_claim",
+      "passed": true
+    }
+  ],
+  "verifier_development_note": "An initial bookkeeping assertion required two note paragraphs per file and rejected the already-complete one-paragraph test_integration_identity.py record. The requirement was corrected to at least one substantive per-file conclusion; source bytes, ranges and semantic review were unchanged."
+}

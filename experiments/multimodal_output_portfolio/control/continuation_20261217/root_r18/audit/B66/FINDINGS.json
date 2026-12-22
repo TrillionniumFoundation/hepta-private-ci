@@ -1,0 +1,1221 @@
+{
+  "schema": "b66_findings_v1",
+  "fixed_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "findings": [
+    {
+      "id": "B66-DOC-01-candidate",
+      "status": "clarification_only_not_runtime_blocker",
+      "kind": "documentation_permission_terminology",
+      "sources": [
+        {
+          "path": "docs/DEVELOPMENT.md",
+          "lines": [
+            571,
+            571
+          ]
+        },
+        {
+          "path": "docs/architecture/ARCHITECTURE.json",
+          "lines": [
+            40,
+            40
+          ]
+        }
+      ],
+      "claim": "System self-evaluate allowed versus adaptive-module self-evaluate prohibited; may distinguish diagnostic self-testing from formal independent evaluation, but terms need explicit alignment.",
+      "runtime_bypass_claimed": false,
+      "resolution": "The independently separated roles and deny-all qualification surfaces in learning.eval/learning.plasticity distinguish internal diagnostic evaluation from formal independent acceptance. Clarify DEVELOPMENT self-evaluate to diagnostic self-evaluation; no runtime authorization bypass is established.",
+      "supporting_source": {
+        "path": "docs/modules/learning.eval/IMPLEMENTATION_MAP.json",
+        "git_blob": "cfe44111bcb5a3621e65ab799c6c557810baa045"
+      }
+    },
+    {
+      "id": "B66-DOC-02",
+      "status": "confirmed_cross_document_inconsistency",
+      "severity": "documentation_correctness",
+      "kind": "stale_recovery_capability_statement",
+      "sources": [
+        {
+          "path": "docs/modules/cognitive.store/PRODUCTION_CLOSURE.md",
+          "git_blob": "eb7f395ec724d50ad428e7e761a1957e6accaa9a",
+          "lines": [
+            80,
+            91
+          ]
+        },
+        {
+          "path": "docs/modules/cognitive.store/TECHNICAL.md",
+          "git_blob": "df2b85789980b950511d8d7ac3ff56403095fe79",
+          "lines": [
+            61,
+            66
+          ]
+        },
+        {
+          "path": "docs/modules/cognitive.store/TECHNICAL.md",
+          "lines": [
+            204,
+            206
+          ]
+        },
+        {
+          "path": "docs/modules/cognitive.store/IMPLEMENTATION_MAP.json",
+          "git_blob": "ae0406f05113d2bbad5738d49dd6d6bd166abd5b",
+          "lines": [
+            73,
+            85
+          ]
+        }
+      ],
+      "claim": "Same fixed tree contains incompatible current capability claims: PRODUCTION_CLOSURE says writer recovery always Unavailable pending descriptor-backed implementation; TECHNICAL and operation map say writable descriptor-bound recovery is source-implemented. All still require qualification; this is doc staleness, not proof native recovery passed or unsafe.",
+      "recommended_resolution": "Update or explicitly archive PRODUCTION_CLOSURE's older recovery design against current descriptor-copy/fence/private-generation implementation, retaining independent-current-cut/authority prerequisites and execution-pending status.",
+      "runtime_failure_claimed": false
+    },
+    {
+      "id": "B66-DOC-03",
+      "status": "confirmed_stale_unenforced_per_operation_pins_four_maps",
+      "severity": "documentation_identity_correctness",
+      "sources": [
+        {
+          "path": "docs/modules/cognitive.read/IMPLEMENTATION_MAP.json",
+          "git_blob": "8f0ce31b245276899de05fe77f80514f14807680",
+          "lines": [
+            57,
+            132
+          ]
+        },
+        {
+          "path": "docs/modules/cognitive.read/TECHNICAL.md",
+          "git_blob": "20db7fccd7f41e3513f67dbfc8fe6a695689be81",
+          "lines": [
+            39,
+            39
+          ]
+        }
+      ],
+      "dependency": {
+        "path": "scripts/hepta-implementation-maps.py",
+        "git_blob": "014dba8dba70170d677bcb563f2dcae554b1e7a3",
+        "read_ranges": [
+          [
+            1,
+            110
+          ],
+          [
+            240,
+            315
+          ],
+          [
+            1370,
+            1445
+          ],
+          [
+            1480,
+            1535
+          ],
+          [
+            364,
+            406
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "path": "codex-rs/hepta-cognitive-read/src/authoritative.rs",
+          "current_blob": "b188a755c78a6f73d06eb1848495d1babc479aad",
+          "operations": [
+            {
+              "operation": "read_authoritative_compatibility",
+              "sourceBlob": "7b84d401b71d24f547a8c2de0e4d5c4117253ecb"
+            },
+            {
+              "operation": "adapt_authoritative_read_to_canonical_shadow_v1",
+              "sourceBlob": "7b84d401b71d24f547a8c2de0e4d5c4117253ecb"
+            }
+          ],
+          "sourceObject": "b188a755c78a6f73d06eb1848495d1babc479aad"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+          "current_blob": "3fc00b99c1f4a63e35712b4307f782179c815471",
+          "operations": [
+            {
+              "operation": "final_use_revalidate",
+              "sourceBlob": "494043d2e03a7f738ad1de3a065766a4423cef0b"
+            }
+          ],
+          "sourceObject": "3fc00b99c1f4a63e35712b4307f782179c815471"
+        }
+      ],
+      "mapping_mode": "path_only",
+      "claim": "40 of 60 per-operation sourceBlob fields in four selected maps are stale at the fixed tree. All four default to path_only, so those individual fields are not enforced. Cognitive.read additionally promises current per-operation binding. The separately current sourceObjects check is still required and has its own 34 stale entries (DOC-05); this is documentation/navigation drift, not a bypass of qualification.",
+      "recommended_resolution": "Refresh or remove stale operation pins and state which fields the chosen mode validates; preserve whole-source observation and sourceObjects checks. Do not switch modes without supplying every mode prerequisite.",
+      "runtime_bypass_claimed": false,
+      "operation_pin_entries_checked": 60,
+      "stale_entries": 40,
+      "affected_maps": 4,
+      "all_operation_comparison": [
+        {
+          "map": "docs/modules/cognitive.read/IMPLEMENTATION_MAP.json",
+          "operation": "read_authoritative_compatibility",
+          "path": "codex-rs/hepta-cognitive-read/src/authoritative.rs",
+          "declared": "7b84d401b71d24f547a8c2de0e4d5c4117253ecb",
+          "actual": "b188a755c78a6f73d06eb1848495d1babc479aad",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            70,
+            132
+          ]
+        },
+        {
+          "map": "docs/modules/cognitive.read/IMPLEMENTATION_MAP.json",
+          "operation": "final_use_revalidate",
+          "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+          "declared": "494043d2e03a7f738ad1de3a065766a4423cef0b",
+          "actual": "3fc00b99c1f4a63e35712b4307f782179c815471",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            112
+          ]
+        },
+        {
+          "map": "docs/modules/cognitive.read/IMPLEMENTATION_MAP.json",
+          "operation": "adapt_authoritative_read_to_canonical_shadow_v1",
+          "path": "codex-rs/hepta-cognitive-read/src/authoritative.rs",
+          "declared": "7b84d401b71d24f547a8c2de0e4d5c4117253ecb",
+          "actual": "b188a755c78a6f73d06eb1848495d1babc479aad",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            70,
+            132
+          ]
+        },
+        {
+          "map": "docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+          "operation": "bind_solver_iteration_receipt_v1",
+          "path": "codex-rs/hepta-ndu/src/protocol.rs",
+          "declared": "6740841eebb1c4a540971989cf1e6dcf0db3deb6",
+          "actual": "d00981d06b3cc5242cd8220109b240dd8d32a090",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            198
+          ]
+        },
+        {
+          "map": "docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+          "operation": "convert_z_to_original_q24",
+          "path": "codex-rs/hepta-ndu/src/z_conversion.rs",
+          "declared": "91e51909b9231686e8218e1f5564c3025859418b",
+          "actual": "23e9ef7089e59b5e7fdeafd1a8a8d26751deebc6",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            266
+          ]
+        },
+        {
+          "map": "docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+          "operation": "NduProjectionJournalV1",
+          "path": "codex-rs/hepta-ndu/src/projection_journal.rs",
+          "declared": "3cc7db74bac5014b1ed5a8c50c4e8da7f98bc75f",
+          "actual": "4e71c9bb2a127d356994ac1bb82740bd8489e59f",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            316
+          ]
+        },
+        {
+          "map": "docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+          "operation": "NduProjectionStoreV1",
+          "path": "codex-rs/hepta-ndu/src/projection_store.rs",
+          "declared": "7ffa8e5f0e4dff4ae6031e3c3d3bf9b1d391ad7e",
+          "actual": "4fb64e91b45e3653b77a59f6f5ed3e2650929b0e",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            365
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "operation": "write_candidate_payload",
+          "path": "codex-rs/hepta-learning-artifacts/src/storage.rs",
+          "declared": "d25f9e2a3070b3cf13aebfd5259611c4d66e1956",
+          "actual": "83c8c7ac939d059e024728343a9bb728ac7fa23f",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            61
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "operation": "load_pinned_candidate",
+          "path": "codex-rs/hepta-learning-artifacts/src/pinned.rs",
+          "declared": "3ff1450b5111706d737643351fb5692ee657726c",
+          "actual": "9966dcdf6e8281921a519f18c6db47b1f7919be0",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            74,
+            87
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "operation": "revalidate_pinned_candidate",
+          "path": "codex-rs/hepta-learning-artifacts/src/pinned.rs",
+          "declared": "3ff1450b5111706d737643351fb5692ee657726c",
+          "actual": "9966dcdf6e8281921a519f18c6db47b1f7919be0",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            74,
+            87
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "operation": "validate_manifest_v2",
+          "path": "codex-rs/hepta-learning-artifacts/src/closure_v2.rs",
+          "declared": "49af2232566bf4c38380d88b7cf63e9b7975537a",
+          "actual": "a847dcd71b355b05f36107de491bdbee8559d3d5",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            100,
+            113
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "operation": "withdrawal_append",
+          "path": "codex-rs/hepta-learning-artifacts/src/closure_v2.rs",
+          "declared": "49af2232566bf4c38380d88b7cf63e9b7975537a",
+          "actual": "a847dcd71b355b05f36107de491bdbee8559d3d5",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            100,
+            113
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "operation": "admit_manifest_at_withdrawal_head_v3",
+          "path": "codex-rs/hepta-learning-artifacts/src/admission_v3.rs",
+          "declared": "8e4f8830dbda3f387b54992f297c8d1f8baa329f",
+          "actual": "b15e17032b4c3db58e7dc0ebd66ec4ae8a502b30",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            126
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "operation": "publication_begin",
+          "path": "codex-rs/hepta-learning-artifacts/src/publication.rs",
+          "declared": "eef46b0ab4d27214cad511ac2b0152a5b05a24b3",
+          "actual": "aa4c5ddf61967715220d08d29389043e2f9de7e8",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            139
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "operation": "publication_checkpoint",
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+          "declared": "cdde5193d614f464f4b6b917a2eeffa3e1ee126b",
+          "actual": "05e5be64901b32aacc80c11d5bcd02c77e496ebb",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            152,
+            165,
+            191,
+            282,
+            295,
+            308
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "operation": "authenticated_current_head",
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+          "declared": "cdde5193d614f464f4b6b917a2eeffa3e1ee126b",
+          "actual": "05e5be64901b32aacc80c11d5bcd02c77e496ebb",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            152,
+            165,
+            191,
+            282,
+            295,
+            308
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "operation": "authenticated_current_registry_view",
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+          "declared": "1427589355efa2ea3ac12cc076d0e9a028b29f0b",
+          "actual": "09a2c265cc427e41f7957ed1fe193b65c3de6842",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            178,
+            256,
+            269
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "operation": "owner_writer_fence",
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+          "declared": "cdde5193d614f464f4b6b917a2eeffa3e1ee126b",
+          "actual": "05e5be64901b32aacc80c11d5bcd02c77e496ebb",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            152,
+            165,
+            191,
+            282,
+            295,
+            308
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "operation": "lifecycle_journal_append",
+          "path": "codex-rs/hepta-learning-artifacts/src/lifecycle_journal.rs",
+          "declared": "afa6ee9f052def7d17e291bf0fcd4e483bf4e08f",
+          "actual": "ceeddc93e1476c3aec2930c741aebc6dfc3ff247",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            204
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "operation": "iteration_transition",
+          "path": "codex-rs/hepta-learning-artifacts/src/iteration_ledger.rs",
+          "declared": "a0b1fd3db118cba0498209e38ad650850270c807",
+          "actual": "774dd0060de75835ed5331bbc8d193d1675f9102",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            243
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "operation": "owner_service_open",
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+          "declared": "1427589355efa2ea3ac12cc076d0e9a028b29f0b",
+          "actual": "09a2c265cc427e41f7957ed1fe193b65c3de6842",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            178,
+            256,
+            269
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "operation": "owner_service_publish",
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+          "declared": "1427589355efa2ea3ac12cc076d0e9a028b29f0b",
+          "actual": "09a2c265cc427e41f7957ed1fe193b65c3de6842",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            178,
+            256,
+            269
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "operation": "recover_current_registry",
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+          "declared": "cdde5193d614f464f4b6b917a2eeffa3e1ee126b",
+          "actual": "05e5be64901b32aacc80c11d5bcd02c77e496ebb",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            152,
+            165,
+            191,
+            282,
+            295,
+            308
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "operation": "recover_registry_by_head",
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+          "declared": "cdde5193d614f464f4b6b917a2eeffa3e1ee126b",
+          "actual": "05e5be64901b32aacc80c11d5bcd02c77e496ebb",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            152,
+            165,
+            191,
+            282,
+            295,
+            308
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "operation": "current_head_restart_anchor",
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+          "declared": "cdde5193d614f464f4b6b917a2eeffa3e1ee126b",
+          "actual": "05e5be64901b32aacc80c11d5bcd02c77e496ebb",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            152,
+            165,
+            191,
+            282,
+            295,
+            308
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "operation": "independent_selection_verify",
+          "path": "codex-rs/hepta-learning-artifacts/src/selection.rs",
+          "declared": "83bfc190f930409df01d099668370ad2d7578f7f",
+          "actual": "509777a4727fccd7716d7490d0b0cdd6e2d529e2",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            324,
+            339,
+            354
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "operation": "record_verified_selection",
+          "path": "codex-rs/hepta-learning-artifacts/src/selection.rs",
+          "declared": "83bfc190f930409df01d099668370ad2d7578f7f",
+          "actual": "509777a4727fccd7716d7490d0b0cdd6e2d529e2",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            324,
+            339,
+            354
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "operation": "load_selected_candidate",
+          "path": "codex-rs/hepta-learning-artifacts/src/selection.rs",
+          "declared": "83bfc190f930409df01d099668370ad2d7578f7f",
+          "actual": "509777a4727fccd7716d7490d0b0cdd6e2d529e2",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            324,
+            339,
+            354
+          ]
+        },
+        {
+          "map": "docs/modules/learning.ledger/IMPLEMENTATION_MAP.json",
+          "operation": "durable_run_start_journal",
+          "path": "codex-rs/hepta-learning-ledger/src/run_start.rs",
+          "declared": "adf96585c3efb947e35ae73cc096ca1d18d40a78",
+          "actual": "850b31715a08f8221c5aab91686a5e44e5e17cd8",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            37
+          ]
+        },
+        {
+          "map": "docs/modules/learning.ledger/IMPLEMENTATION_MAP.json",
+          "operation": "append_decision",
+          "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+          "declared": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa",
+          "actual": "9b45e099134fb06df367fd13eac87f06f26f4980",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            70,
+            86,
+            103,
+            119,
+            134,
+            149,
+            165,
+            269,
+            283,
+            312
+          ]
+        },
+        {
+          "map": "docs/modules/learning.ledger/IMPLEMENTATION_MAP.json",
+          "operation": "append_outcome",
+          "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+          "declared": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa",
+          "actual": "9b45e099134fb06df367fd13eac87f06f26f4980",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            70,
+            86,
+            103,
+            119,
+            134,
+            149,
+            165,
+            269,
+            283,
+            312
+          ]
+        },
+        {
+          "map": "docs/modules/learning.ledger/IMPLEMENTATION_MAP.json",
+          "operation": "append_credit_batch",
+          "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+          "declared": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa",
+          "actual": "9b45e099134fb06df367fd13eac87f06f26f4980",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            70,
+            86,
+            103,
+            119,
+            134,
+            149,
+            165,
+            269,
+            283,
+            312
+          ]
+        },
+        {
+          "map": "docs/modules/learning.ledger/IMPLEMENTATION_MAP.json",
+          "operation": "append_unlearning",
+          "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+          "declared": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa",
+          "actual": "9b45e099134fb06df367fd13eac87f06f26f4980",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            70,
+            86,
+            103,
+            119,
+            134,
+            149,
+            165,
+            269,
+            283,
+            312
+          ]
+        },
+        {
+          "map": "docs/modules/learning.ledger/IMPLEMENTATION_MAP.json",
+          "operation": "freeze_dataset",
+          "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+          "declared": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa",
+          "actual": "9b45e099134fb06df367fd13eac87f06f26f4980",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            70,
+            86,
+            103,
+            119,
+            134,
+            149,
+            165,
+            269,
+            283,
+            312
+          ]
+        },
+        {
+          "map": "docs/modules/learning.ledger/IMPLEMENTATION_MAP.json",
+          "operation": "revalidate_dataset_snapshot",
+          "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+          "declared": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa",
+          "actual": "9b45e099134fb06df367fd13eac87f06f26f4980",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            70,
+            86,
+            103,
+            119,
+            134,
+            149,
+            165,
+            269,
+            283,
+            312
+          ]
+        },
+        {
+          "map": "docs/modules/learning.ledger/IMPLEMENTATION_MAP.json",
+          "operation": "rotate_segment",
+          "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+          "declared": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa",
+          "actual": "9b45e099134fb06df367fd13eac87f06f26f4980",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            70,
+            86,
+            103,
+            119,
+            134,
+            149,
+            165,
+            269,
+            283,
+            312
+          ]
+        },
+        {
+          "map": "docs/modules/learning.ledger/IMPLEMENTATION_MAP.json",
+          "operation": "ledger_witness_store",
+          "path": "codex-rs/hepta-learning-ledger/src/witness.rs",
+          "declared": "ba44274288e20aa82a9fbb49967d6b520ae07d3c",
+          "actual": "af0c935c3a3a0a7641e2e2d1a8c079811679a662",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            181
+          ]
+        },
+        {
+          "map": "docs/modules/learning.ledger/IMPLEMENTATION_MAP.json",
+          "operation": "sync_directory_handle",
+          "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+          "declared": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa",
+          "actual": "9b45e099134fb06df367fd13eac87f06f26f4980",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            70,
+            86,
+            103,
+            119,
+            134,
+            149,
+            165,
+            269,
+            283,
+            312
+          ]
+        },
+        {
+          "map": "docs/modules/learning.ledger/IMPLEMENTATION_MAP.json",
+          "operation": "LedgerWriter::rotate_trust",
+          "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+          "declared": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa",
+          "actual": "9b45e099134fb06df367fd13eac87f06f26f4980",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            70,
+            86,
+            103,
+            119,
+            134,
+            149,
+            165,
+            269,
+            283,
+            312
+          ]
+        },
+        {
+          "map": "docs/modules/learning.ledger/IMPLEMENTATION_MAP.json",
+          "operation": "read_dataset_records",
+          "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+          "declared": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa",
+          "actual": "9b45e099134fb06df367fd13eac87f06f26f4980",
+          "match": false,
+          "mode": "path_only",
+          "declared_pin_lines": [
+            70,
+            86,
+            103,
+            119,
+            134,
+            149,
+            165,
+            269,
+            283,
+            312
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B66-DOC-04",
+      "status": "confirmed_cross_document_recovery_contract_drift",
+      "severity": "operational_documentation_correctness",
+      "sources": [
+        {
+          "path": "docs/modules/runtime.supervisor/RECOVERY_AND_QUALIFICATION.md",
+          "git_blob": "a880558016f4b937b9db3dadf98124339dc05e59",
+          "lines": [
+            49,
+            98
+          ]
+        },
+        {
+          "path": "docs/modules/runtime.supervisor/TECHNICAL.md",
+          "git_blob": "d94806d04f81f8ebc52b5ce7226b3f95a198bf7e",
+          "lines": [
+            173,
+            177
+          ]
+        },
+        {
+          "path": "docs/modules/runtime.supervisor/IMPLEMENTATION_MAP.json",
+          "git_blob": "9418030ad0f87042aba3269f80ea4a60f15e0cb6",
+          "lines": [
+            295,
+            326
+          ]
+        }
+      ],
+      "claim": "Unversioned current runbook says abort is the only conservative terminal recovery, while same-tree guide and map describe independently signed committed/rolled_back recovery with exact transaction and frontier binding. A reader cannot infer which ceremony applies from the runbook status header.",
+      "recommended_resolution": "Mark legacy inspect/abort workflow with explicit compatibility scope or replace its current-production description with the actual signed-recovery contract; retain unknown-effect and independently authorized decision requirements. Verify exact binary/CLI profile before publishing run commands.",
+      "native_pass_or_security_bypass_claimed": false
+    },
+    {
+      "id": "B66-DOC-05",
+      "status": "confirmed_current_source_object_mismatches_static",
+      "severity": "qualification_evidence_identity",
+      "fixed_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+      "fixed_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+      "source_object_entries_checked": 279,
+      "mismatched_entries": 34,
+      "affected_maps": 12,
+      "claim": "Current sourceObjects in 12 selected maps disagree with the fixed tree in 34 entries. Qualification's exact current_source_objects comparison rejects stale tuples; ancestor sourceBase provenance and path_only operation mode do not waive that comparison. This establishes stale qualification metadata, not a runtime malfunction or executed gate failure.",
+      "dependency": {
+        "path": "scripts/hepta-implementation-maps.py",
+        "git_blob": "014dba8dba70170d677bcb563f2dcae554b1e7a3",
+        "read_ranges": [
+          [
+            364,
+            369
+          ],
+          [
+            1504,
+            1531
+          ]
+        ]
+      },
+      "evidence": [
+        {
+          "map": "docs/modules/cognitive.read/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-infer-core/src/native_control_tests.rs",
+          "declared": "6cff924c6bac7359eec7d7386295275e1932ee07",
+          "actual": "dd6b0558909c9e773f4c708897cccb9eb20040b2",
+          "match": false,
+          "type": "blob",
+          "declared_pin_lines": [
+            252
+          ]
+        },
+        {
+          "map": "docs/modules/cognitive.store/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs",
+          "declared": "4cc73c0a8eecb2d2e2e20f1c62868a0919b92226",
+          "actual": "8b1877fb268b9dde1ecabd3ba6e5bd99d4650cd3",
+          "match": false,
+          "type": "blob",
+          "declared_pin_lines": [
+            304
+          ]
+        },
+        {
+          "map": "docs/modules/cognitive.store/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs",
+          "declared": "de6299899119f748aa78a005052e0e51e2ce1e90",
+          "actual": "ca8f63bd038f04e358addc48214b0776b2947841",
+          "match": false,
+          "type": "blob",
+          "declared_pin_lines": [
+            332
+          ]
+        },
+        {
+          "map": "docs/modules/cognitive.store/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-memory/src/production_writer.rs",
+          "declared": "79739c53d2a9975a563dd8320bc6207653b5a0ed",
+          "actual": "589d2106f2706c6e9f1f23e624838c9396f63e95",
+          "match": false,
+          "type": "blob",
+          "declared_pin_lines": [
+            348
+          ]
+        },
+        {
+          "map": "docs/modules/memory.retrieval/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-memory-retrieval",
+          "declared": "0e958658b6d64f228274a7bba8a0e14e4a46e5b2",
+          "actual": "0067f670364841840a5f85c0a3db413daf01ed87",
+          "match": false,
+          "type": "tree",
+          "declared_pin_lines": [
+            255
+          ]
+        },
+        {
+          "map": "docs/modules/memory.retrieval/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+          "declared": "cf8a0604a704c4d55f3ae14347aa9ee051e26ee6",
+          "actual": "5c142d729393429b278596135c16a770f60793ee",
+          "match": false,
+          "type": "blob",
+          "declared_pin_lines": [
+            267
+          ]
+        },
+        {
+          "map": "docs/modules/memory.retrieval/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+          "declared": "4b8fa692ba2605f89e900d670bc18afca67ce561",
+          "actual": "881b2b1e5464c3a8b42cfa8dc3af49b775ed9e26",
+          "match": false,
+          "type": "blob",
+          "declared_pin_lines": [
+            271
+          ]
+        },
+        {
+          "map": "docs/modules/knowledge.graph/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-kg",
+          "declared": "5809ac7ca1dd993e1b2601bf5ce8c34cd1b22ffd",
+          "actual": "9a31854a4811b510bf9e81b04ef9ebe0f597b5e6",
+          "match": false,
+          "type": "tree",
+          "declared_pin_lines": [
+            263
+          ]
+        },
+        {
+          "map": "docs/modules/knowledge.graph/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-kg/src/generation.rs",
+          "declared": "bf4d5b20681df6c25da83d09a819a9ec1a37f978",
+          "actual": "1664a8ac7460346170e895d32276df36d8219289",
+          "match": false,
+          "type": "blob",
+          "declared_pin_lines": [
+            267
+          ]
+        },
+        {
+          "map": "docs/modules/knowledge.graph/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-kg/src/generation_tests.rs",
+          "declared": "a5d1916619229701e1e004ed54b4c3724870fb15",
+          "actual": "a93a214b7c8fb8ef1aaaa47b516cdd4c7607d89e",
+          "match": false,
+          "type": "blob",
+          "declared_pin_lines": [
+            271
+          ]
+        },
+        {
+          "map": "docs/modules/knowledge.graph/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs",
+          "declared": "ead1df5ef6ec164fdeb4815694a7fdf690b3ddc5",
+          "actual": "384b82903fd4eff9b052f91baca2a85023374924",
+          "match": false,
+          "type": "blob",
+          "declared_pin_lines": [
+            303
+          ]
+        },
+        {
+          "map": "docs/modules/runtime.agentd/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-agentd",
+          "declared": "ac5a76cb1da0a17f1a5e09be19ce6b8a20a92e21",
+          "actual": "0d429e394d064892ee1276a0f71a4db34348041f",
+          "match": false,
+          "type": "tree",
+          "declared_pin_lines": [
+            347
+          ]
+        },
+        {
+          "map": "docs/modules/runtime.codex/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-codex-adapter",
+          "declared": "1d1910c1b98dc1141aa71ea65d03d7408cd6b98d",
+          "actual": "674d7905c6e43f5e0ede88b223af7d67e514d573",
+          "match": false,
+          "type": "tree",
+          "declared_pin_lines": [
+            352
+          ]
+        },
+        {
+          "map": "docs/modules/neuron.runtime/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-infer-core/src/neuron_feature.rs",
+          "declared": "03fab127ea8daedd4f5b1d332a47c2e78aa5f8b6",
+          "actual": "f3725c47ea2e9fc0847a119698699f6f654f4857",
+          "match": false,
+          "type": "blob",
+          "declared_pin_lines": [
+            217
+          ]
+        },
+        {
+          "map": "docs/modules/neuron.runtime/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-neuron",
+          "declared": "5a9df7d0307c12a7f615d7bb9ffebc3caec4802e",
+          "actual": "14bf2d8cf0cecaf7ca438b974980abb5efcb3534",
+          "match": false,
+          "type": "tree",
+          "declared_pin_lines": [
+            225
+          ]
+        },
+        {
+          "map": "docs/modules/neuron.runtime/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-neuron/src/population_v2.rs",
+          "declared": "641633af99c0ea5e9a9df390c3330d788487ee95",
+          "actual": "d175fdffadc49a3084962e6ebe67f742cca88c35",
+          "match": false,
+          "type": "blob",
+          "declared_pin_lines": [
+            265
+          ]
+        },
+        {
+          "map": "docs/modules/neuron.runtime/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-neuron/src/population_v2_tests.rs",
+          "declared": "c4643e9c01c36b05863e3ec16bad12ead26a4e23",
+          "actual": "5960103375642bda383ab7ee2033a92722cc861d",
+          "match": false,
+          "type": "blob",
+          "declared_pin_lines": [
+            269
+          ]
+        },
+        {
+          "map": "docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-ndu",
+          "declared": "f56c38e97c31f0805b108b6077b387d11994b23f",
+          "actual": "ac84a4ddbb1a9ee73ec76bf587846dd18079ab32",
+          "match": false,
+          "type": "tree",
+          "declared_pin_lines": [
+            616
+          ]
+        },
+        {
+          "map": "docs/modules/learning.plasticity/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-control-plane",
+          "declared": "ab105b9af6762097833cfaaa9560757e3a5927c8",
+          "actual": "c5527f55dd0417c810a1c01dcb58f6302f6e8abf",
+          "match": false,
+          "type": "tree",
+          "declared_pin_lines": [
+            735
+          ]
+        },
+        {
+          "map": "docs/modules/learning.plasticity/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-evidence",
+          "declared": "81d712c0fa6b89ccc84d99c3ee34bc31fb25a977",
+          "actual": "5c38335f6d41207c3d83fef7fa2f95d0af883e50",
+          "match": false,
+          "type": "tree",
+          "declared_pin_lines": [
+            739
+          ]
+        },
+        {
+          "map": "docs/modules/learning.plasticity/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-intelligence-eval",
+          "declared": "bb774876e0cb7a3c2acda57eaacca9c042d75787",
+          "actual": "cf0cd533d9925b7e3b5eaedcf2c316cae721447d",
+          "match": false,
+          "type": "tree",
+          "declared_pin_lines": [
+            743
+          ]
+        },
+        {
+          "map": "docs/modules/learning.plasticity/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-learning-artifacts",
+          "declared": "5468514d79680b9b53d023be0e183a7fdb4c4592",
+          "actual": "9b19919547929cba416d37eb9f943aec9ebdbd55",
+          "match": false,
+          "type": "tree",
+          "declared_pin_lines": [
+            763
+          ]
+        },
+        {
+          "map": "docs/modules/learning.plasticity/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-ndu",
+          "declared": "f56c38e97c31f0805b108b6077b387d11994b23f",
+          "actual": "ac84a4ddbb1a9ee73ec76bf587846dd18079ab32",
+          "match": false,
+          "type": "tree",
+          "declared_pin_lines": [
+            775
+          ]
+        },
+        {
+          "map": "docs/modules/learning.plasticity/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-neuron",
+          "declared": "5a9df7d0307c12a7f615d7bb9ffebc3caec4802e",
+          "actual": "14bf2d8cf0cecaf7ca438b974980abb5efcb3534",
+          "match": false,
+          "type": "tree",
+          "declared_pin_lines": [
+            779
+          ]
+        },
+        {
+          "map": "docs/modules/learning.plasticity/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-plasticity",
+          "declared": "642fca81aee5b7c6087a32e173bdef19fe14f111",
+          "actual": "ef802b37b812618faa59f2e690659f916fbef7d2",
+          "match": false,
+          "type": "tree",
+          "declared_pin_lines": [
+            783
+          ]
+        },
+        {
+          "map": "docs/modules/learning.eval/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-intelligence-eval",
+          "declared": "bb774876e0cb7a3c2acda57eaacca9c042d75787",
+          "actual": "cf0cd533d9925b7e3b5eaedcf2c316cae721447d",
+          "match": false,
+          "type": "tree",
+          "declared_pin_lines": [
+            301
+          ]
+        },
+        {
+          "map": "docs/modules/learning.eval/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-intelligence-eval/src/fenced_holdout.rs",
+          "declared": "65d71a566c92610b2c8dfd655d66a66d3400d4b7",
+          "actual": "9ae3af9b5a1af1e903388631a210923fc086456f",
+          "match": false,
+          "type": "blob",
+          "declared_pin_lines": [
+            309
+          ]
+        },
+        {
+          "map": "docs/modules/learning.eval/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-intelligence-eval/src/fenced_holdout_file.rs",
+          "declared": "6ac0616799eca4fd6948f1cf859093fb2495c616",
+          "actual": "4b47683c4da2ccb8274fd8758e8bc9396010cc47",
+          "match": false,
+          "type": "blob",
+          "declared_pin_lines": [
+            313
+          ]
+        },
+        {
+          "map": "docs/modules/learning.eval/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-intelligence-eval/src/product_runner_tests.rs",
+          "declared": "71de57078be9fa94539e8ba65094db048b770f4e",
+          "actual": "4aeba6a010d6b2612d9ca68990597fa3086d9145",
+          "match": false,
+          "type": "blob",
+          "declared_pin_lines": [
+            357
+          ]
+        },
+        {
+          "map": "docs/modules/learning.eval/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
+          "declared": "cb4c49b0a593ed0ed9703f10eaea88efb3a5f456",
+          "actual": "75d1029a2af9e87dd55aa0eb2297e0a1aea02f26",
+          "match": false,
+          "type": "blob",
+          "declared_pin_lines": [
+            393
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-learning-artifacts",
+          "declared": "5468514d79680b9b53d023be0e183a7fdb4c4592",
+          "actual": "9b19919547929cba416d37eb9f943aec9ebdbd55",
+          "match": false,
+          "type": "tree",
+          "declared_pin_lines": [
+            447
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+          "declared": "644747d123d262c94d62be685b7352d60124cee2",
+          "actual": "05e5be64901b32aacc80c11d5bcd02c77e496ebb",
+          "match": false,
+          "type": "blob",
+          "declared_pin_lines": [
+            471
+          ]
+        },
+        {
+          "map": "docs/modules/learning.artifacts/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+          "declared": "b20bd96b5756f1b0dfd37636b68299d0c2d764d6",
+          "actual": "09a2c265cc427e41f7957ed1fe193b65c3de6842",
+          "match": false,
+          "type": "blob",
+          "declared_pin_lines": [
+            475
+          ]
+        },
+        {
+          "map": "docs/modules/learning.ledger/IMPLEMENTATION_MAP.json",
+          "path": "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
+          "declared": "cb4c49b0a593ed0ed9703f10eaea88efb3a5f456",
+          "actual": "75d1029a2af9e87dd55aa0eb2297e0a1aea02f26",
+          "match": false,
+          "type": "blob",
+          "declared_pin_lines": [
+            415
+          ]
+        }
+      ],
+      "recommended_resolution": "Regenerate the maps from the actual candidate only after semantic source review, retain ancestor provenance separately, and run the existing exact-source qualification. Do not simply accept historical pins as current or report a static comparison as a native test.",
+      "native_execution": 0
+    }
+  ],
+  "confirmed_items": 4,
+  "clarifications_only": 1,
+  "native_failure_claimed": false,
+  "formal_coverage_awarded": 0
+}

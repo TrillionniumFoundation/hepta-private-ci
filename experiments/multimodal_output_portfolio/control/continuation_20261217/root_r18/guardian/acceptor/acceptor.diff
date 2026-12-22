@@ -1,0 +1,11 @@
+--- a/run_guardian_direct.py
++++ b/run_guardian_direct.py
+@@ -162,7 +162,7 @@
+         need(outcome["stdout"]["bytes"] + outcome["stderr"]["bytes"] <= 64 << 20,
+              "bounded acceptance parse; complete unfiltered outputs already retained")
+         text = out_path.read_text("utf-8") + "\n" + err_path.read_text("utf-8")
+-        skips = [line for line in text.splitlines() if re.search(r"skipping test|skipped test|test .*ignored", line, re.I)]
++        skips = [line for line in text.splitlines() if re.search(r"skipping test|skipped test|^\s*test\s+\S+\s+\.\.\.\s+ignored\b", line, re.I)]
+         body_rows = re.findall(r"(?m)^\s*test (\S+) \.\.\. (ok|FAILED|ignored)\s*$", text)
+         runs = re.findall(r"(?m)^\s*running (\d+) tests?\s*$", text)
+         results = re.findall(r"(?m)^\s*test result: (\S+)\. (\d+) passed; (\d+) failed; (\d+) ignored; (\d+) measured; (\d+) filtered out; finished in [^\n]+$", text)

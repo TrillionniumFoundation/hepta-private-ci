@@ -1,0 +1,34 @@
+{
+  "before": {
+    "scripts/hepta-implementation-maps.py": {
+      "bytes": 70878,
+      "sha256": "de5a712e27ce034b5ff6fcd6f8f6eaf24632eb580d00150defe9f284004622d3"
+    },
+    "scripts/test_hepta_closed_world_evidence.py": {
+      "bytes": 3325,
+      "sha256": "9c31305972b7a42695010a23b5fa4e405b2d450f4a1bd98b579250e2c95058f1"
+    }
+  },
+  "error": {
+    "message": "uv still not found in actual expanded tool PATH",
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 22, in <module>\n    uv=shutil.which(\"uv\");result[\"uv_path\"]=uv;need(uv,\"uv still not found in actual expanded tool PATH\")\n                                               ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 4, in need\n    if not v: raise ValueError(s)\n              ^^^^^^^^^^^^^^^^^^^\nValueError: uv still not found in actual expanded tool PATH\n",
+    "type": "ValueError"
+  },
+  "exit_code": 1,
+  "input_sha256": "53ca7a4de852e4556dcc6a9c574ba3634b788f4499a66b0a6da532e44fdbc22b",
+  "product_gate_complete": false,
+  "schema": "b65-format-finalization-result.v1",
+  "test_body_reexecutions": 0,
+  "tested_files": {
+    "scripts/hepta-implementation-maps.py": {
+      "bytes": 70878,
+      "sha256": "de5a712e27ce034b5ff6fcd6f8f6eaf24632eb580d00150defe9f284004622d3"
+    },
+    "scripts/test_hepta_closed_world_evidence.py": {
+      "bytes": 3325,
+      "sha256": "9c31305972b7a42695010a23b5fa4e405b2d450f4a1bd98b579250e2c95058f1"
+    }
+  },
+  "uv_path": null,
+  "wall_seconds": 0.0006497199647128582
+}

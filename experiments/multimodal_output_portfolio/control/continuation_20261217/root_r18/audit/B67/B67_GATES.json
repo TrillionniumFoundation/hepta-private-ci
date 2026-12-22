@@ -1,0 +1,195 @@
+{
+  "schema": "hepta.audit.b67.native-gates-proposal.v1",
+  "status": "not_executed_not_an_H_PROCESS",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "H_calls": 0,
+  "native_runs": 0,
+  "source_changes": 0,
+  "ref_changes": 0,
+  "required_context": [
+    "ROOT freezes a fresh isolated checkout and exact source pins before executing a separately approved native carrier.",
+    "Linux/POSIX, non-root uid, private owner directory and task-specific TMPDIR; no shared temporary-directory cleanup.",
+    "Record Python/Git/SQLite/platform versions and the exact executable/environment; strong sandbox cases require real bubblewrap prerequisites and may not be credited on skip.",
+    "Retain complete stdout/stderr, actual exit status, collection/executed/skipped counts, before/after source pins and bounded final resource telemetry.",
+    "No production deployment, external merge, host permission escalation or cryptanalysis is part of these regression gates."
+  ],
+  "existing_reviewed_regressions": [
+    {
+      "path": "tools/hepta-engineering-control/test_candidate_changeset.py",
+      "module": "test_candidate_changeset",
+      "git_blob": "756c4c403bad1c506e565b2138250f4a95bbfcbf"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_candidate_policy.py",
+      "module": "test_candidate_policy",
+      "git_blob": "b2511f8a443aa077564861966e223b487feb1125"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_candidate_resource_limits.py",
+      "module": "test_candidate_resource_limits",
+      "git_blob": "6745f03dd2a5de6e3b797e1deba52094c63ef6b9"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_candidate_sandbox_hardening.py",
+      "module": "test_candidate_sandbox_hardening",
+      "git_blob": "f04f01792d4aa3fd012abd8260e1bd592d259b45"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_consolidated_engineering.py",
+      "module": "test_consolidated_engineering",
+      "git_blob": "bbae5d6f4c8405c1a09d5635fad61900be96222b"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_control_engineering_v2.py",
+      "module": "test_control_engineering_v2",
+      "git_blob": "63e87e769bf4a20230ff93ba96852d9ac5280c1f"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_external_controls.py",
+      "module": "test_external_controls",
+      "git_blob": "ab8e492b7d994aa8c9a4e7c004e92d9715c7a148"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_integration_controller.py",
+      "module": "test_integration_controller",
+      "git_blob": "71f69fdc5a4d62a8ea4b9779bf313ce38dcebf12"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_integration_identity.py",
+      "module": "test_integration_identity",
+      "git_blob": "1ad5e6a2807b7240f16483317a8187b737052669"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_orchestration.py",
+      "module": "test_orchestration",
+      "git_blob": "29d7e1a3b59889186491792a9230d4c449859e91"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_owned_service.py",
+      "module": "test_owned_service",
+      "git_blob": "f6f61daa70818b90603afa0c98beab8fd1fe2c42"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_product_gate.py",
+      "module": "test_product_gate",
+      "git_blob": "786e277011ab098dd896a6f9fbfcfe23a446b89d"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_product_runtime.py",
+      "module": "test_product_runtime",
+      "git_blob": "f6b217be6f1f64e3d8f5c1298f6519eb27ae63f6"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_production_readiness.py",
+      "module": "test_production_readiness",
+      "git_blob": "81f9e4914067d2aad71d5a868b7c7b21b6f0a36a"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_qualification_profile.py",
+      "module": "test_qualification_profile",
+      "git_blob": "c344a13b3feabd7f9913a4d197f05203c639832d"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_sandbox_control.py",
+      "module": "test_sandbox_control",
+      "git_blob": "c5a04747949006754034a522fdc03479dd5d02d2"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_w0_snapshot.py",
+      "module": "test_w0_snapshot",
+      "git_blob": "5aec7fdaf8e4bcf2c97e730bd1fb43a522bb575b"
+    },
+    {
+      "path": "tools/hepta-engineering-control/test_worker_lifecycle.py",
+      "module": "test_worker_lifecycle",
+      "git_blob": "caa8a8f49cd8b671010632e616dcdcfac2000e87"
+    }
+  ],
+  "possible_existing_suite_command": {
+    "working_directory": "<isolated-checkout>/tools/hepta-engineering-control",
+    "argv": [
+      "<frozen-python>",
+      "-m",
+      "unittest",
+      "-v",
+      "test_candidate_changeset",
+      "test_candidate_policy",
+      "test_candidate_resource_limits",
+      "test_candidate_sandbox_hardening",
+      "test_consolidated_engineering",
+      "test_control_engineering_v2",
+      "test_external_controls",
+      "test_integration_controller",
+      "test_integration_identity",
+      "test_orchestration",
+      "test_owned_service",
+      "test_product_gate",
+      "test_product_runtime",
+      "test_production_readiness",
+      "test_qualification_profile",
+      "test_sandbox_control",
+      "test_w0_snapshot",
+      "test_worker_lifecycle"
+    ],
+    "executed": false,
+    "meaning": "This is a candidate command for the 18 source-reviewed regression modules, not a claim that dependencies, all platform prerequisites or new regression cases have already been prepared."
+  },
+  "targeted_new_regressions_not_yet_implemented": [
+    {
+      "id": "B67-01",
+      "design": "Two disposable local repositories and distinct indices: invoke public source admission/evidence with the intended root and ambient selectors pointing at the other repository. Require intended-root observations or a deterministic refusal; preserve a clean positive control. Exercise each selector/config family independently without modifying user global configuration. Separately test oversized stdout/stderr with bounded retained memory if a hard output cap is claimed.",
+      "expected_behavior": "Use a deliberately specified Git environment/configuration policy at every admission/evidence/inventory call, preserving only required unrelated environment entries. Bound captured output while reading when promising a hard memory cap.",
+      "existing_bug_status": "static_source_confirmed_native_unverified",
+      "nativeconfirmed": false
+    },
+    {
+      "id": "B67-02",
+      "design": "Create a fresh isolated version-10 schema from the exact source with only one state literal's case changed, leaving metadata and other objects unchanged. Reopening must reject store_schema_definition_mismatch before mutations. Keep an untouched positive control and the existing operator/range drift regressions.",
+      "expected_behavior": "Normalize SQL tokens without altering quoted literal/identifier content, or compare a verified exact canonical definition with narrowly justified SQLite spelling transformations.",
+      "existing_bug_status": "static_source_confirmed_native_unverified",
+      "nativeconfirmed": false
+    },
+    {
+      "id": "B67-03",
+      "design": "Use one signed two-skill worker in both orderings with otherwise identical paths/capacity; issue/plan/claim a real temporary-store assignment. Both semantic profiles must claim, while a genuinely added/removed skill still rejects. Retain signature verification over original receipt bytes.",
+      "expected_behavior": "Apply one canonical skill-set representation to registration, persisted plan profile and claim comparison, without rewriting signed receipt bytes.",
+      "existing_bug_status": "static_source_confirmed_native_unverified",
+      "nativeconfirmed": false
+    },
+    {
+      "id": "B67-04",
+      "design": "Use finite instrumented iterators that count consumption and deliberately throw if read past MAX_CHECKS+1; require a stable bound error, no sandbox entry and no lease acquisition. Reject a non-Sequence inner generator without exhausting it; add one legal maximum-size positive control.",
+      "expected_behavior": "Share the bounded check-normalization function across public wrapper paths and validate inner Sequence shape before copying; do not fully materialize untrusted iterables first.",
+      "existing_bug_status": "static_source_confirmed_native_unverified",
+      "nativeconfirmed": false
+    },
+    {
+      "id": "B67-05",
+      "design": "In an isolated harness, make the finite stream fixture stall before a cat-file record and verify an outer monotonic deadline terminates the owned child. Independently advance a deterministic test clock across the budget only during final verification and require refusal, while a within-budget positive control passes. Record cleanup time separately if the receipt excludes it.",
+      "expected_behavior": "Carry a single monotonic deadline through Git streaming, preparation, checks, post-verification and necessary cleanup; distinguish candidate budget from supervisor overhead explicitly.",
+      "existing_bug_status": "static_source_confirmed_native_unverified",
+      "nativeconfirmed": false
+    },
+    {
+      "id": "B67-06",
+      "design": "First prove the baseline succeeds through the same coordinator. For a mutant, inject a preexec admission failure and require an indeterminate/infrastructure classification with mutation gate false; separately run a real semantic test failure and require killed. A legitimate program exit 127 must remain distinguishable from failure to enter the program.",
+      "expected_behavior": "Propagate a structured execution outcome distinguishing startup/admission/timeout/infrastructure failure from an observed candidate test failure; do not use a numeric-exit-code blacklist as the sole repair.",
+      "existing_bug_status": "static_source_confirmed_native_unverified",
+      "nativeconfirmed": false
+    },
+    {
+      "id": "B67-07",
+      "design": "Persist a valid plan with two independent selected packages. Pass a self-consistent reordered caller EngineeringPlan retaining the original generation/digest; publication must reject before a queue or audit mutation. Exact persisted-plan publication and replay must still pass. Include an altered membership case.",
+      "expected_behavior": "Derive queue contents directly from the validated persisted plan_json, or reconstruct and compare the complete canonical relevant caller plan to stored contents before publication.",
+      "existing_bug_status": "static_source_confirmed_native_unverified",
+      "nativeconfirmed": false
+    }
+  ],
+  "acceptance_limits": [
+    "Passing these engineering regressions does not prove model training, general autonomous research, raw multimodal encoding, global NDU optimality or HIA production execution.",
+    "Each seven-finding closure requires an exact reviewed patch, a discriminating negative/positive regression, native results and independent review.",
+    "The unchanged baseline should first reproduce a concrete regression before any repair is credited. Infrastructure failures are not semantic test successes.",
+    "No requested test or source was run during this audit."
+  ]
+}

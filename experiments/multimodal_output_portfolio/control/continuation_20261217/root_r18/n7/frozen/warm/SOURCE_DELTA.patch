@@ -1,0 +1,858 @@
+--- a/source/head_event_core.py
++++ b/source/joint_bias_core.py
+@@ -1,6 +1,5 @@
++"""One joint bias-only video event from thetaF; exact aggregate radius and actual guards.
++Only proposal windows use F64; the original complete evaluator decides actual eligibility.
+-"""One shared video-head row: finite integer event proposals and exact acceptance guards.
+-The LP is only a proposal. Scientific acceptance requires actual F32, canonical codec,
+-all unchanged early payloads, all original96 gates, and a strictly larger actual Q32 leaf.
+ """
+ from fractions import Fraction as F
+ import hashlib, json, math, struct
+@@ -14,6 +13,8 @@
+ RHO = F(84,1024)
+ PIXEL_GUARD = 1/64
+ MIN_BIAS_WINDOW = 2**-18
++MIN_ROWS = 16
++MAX_ROWS = 1024
+ def need(ok, message):
+     if not ok: raise ValueError(message)
+ def sha(raw): return hashlib.sha256(raw).hexdigest()
+@@ -47,168 +48,264 @@
+             need(type(row["leaf_count"]) is int and row["leaf_count"]>0,"positive original terminal leaf")
+     return True
+ 
++def row_slots(layout,pixel):
++    blocks={x["name"]:x for x in layout["layout"]}
++    w,b=blocks["head3_w"],blocks["head3_b"]
++    need(w["shape"]==[VIDEO_LENGTH,16] and b["shape"]==[VIDEO_LENGTH]
++         and w["offset"]==2472908 and b["offset"]==3259340
++         and w["bytes"]==786432 and b["bytes"]==49152
++         and type(pixel) is int and 0<=pixel<VIDEO_LENGTH,"original shared video head byte layout")
++    # The original model stores byte offsets; convert once to F32 word indices.
++    return [w["offset"]//4+16*pixel+i for i in range(16)]+[b["offset"]//4+pixel]
++
++def at149(value):
++    need(type(value) is float and math.isfinite(value), "finite represented F32")
++    numerator,denominator=value.as_integer_ratio()
++    need((1<<149)%denominator==0, "F32 denominator divides2^149")
++    return numerator*((1<<149)//denominator)
++
++def exact_origin_units(seed_raw,origin_raw,check=lambda:None):
++    need(type(seed_raw) is bytes and len(seed_raw)==3308492 and sha(seed_raw)==SEED,
++         "same complete original thetaF")
++    need(type(origin_raw) is bytes and len(origin_raw)==len(seed_raw) and sha(origin_raw)==ORIGIN,
++         "same complete original theta0")
++    total=0
++    for i,((old,),(new,)) in enumerate(zip(struct.iter_unpack("<f",origin_raw),
++                                         struct.iter_unpack("<f",seed_raw))):
++        if i%4096==0: check()
++        need(math.isfinite(old) and math.isfinite(new) and abs(old)<=4 and abs(new)<=4,
++             "full represented source box4")
++        difference=at149(new)-at149(old);total+=difference*difference
++    need(total<=(43*(1<<139))**2, "accepted thetaF exact ceil43/1024")
++    return total
++
++def choose_joint_events(observations,pre_chart,bias,seed_raw,origin_raw,layout,check=lambda:None):
++    """One finite analytic scan; one best strict-event midpoint per bias coordinate.
++    Every score counts only its frozen single terminal event. No LP/model/lambda trials.
++    All rows refer to the same thetaF. Actual joint guards, never this chart, decide success.
+-def choose_event(observations, pre_chart, bias, check=lambda:None):
+-    """Finite analytic bias-window scan over12288 rows; no LP, head, or lambda scan.
+-    Priority is original leaf count times guaranteed integer SSE reduction, then
+-    wider verified proposal window, smaller bias displacement, pixel and call order.
+     """
+     observation_identity(observations)
+     need(len(pre_chart)==152 and all(len(r)==VIDEO_LENGTH for r in pre_chart)
++         and len(bias)==VIDEO_LENGTH, "complete F64 proposal chart")
++    row_slots(layout,0)
++    baseline_norm=exact_origin_units(seed_raw,origin_raw,check)
++    candidates=[];windows=events=rounded_rejections=0
+-         and len(bias)==VIDEO_LENGTH,"complete fixed F64 proposal chart")
+-    best=None
+-    windows=events=0
+     for pixel in range(VIDEO_LENGTH):
+         check()
++        slot=row_slots(layout,pixel)[-1]
++        before=seed_raw[4*slot:4*slot+4]
++        old=struct.unpack("<f",before)[0]
++        need(float(bias[pixel])==old, "proposal bias equals actual original F32")
++        lower=max(-float(RHO),-4-old);upper=min(float(RHO),4-old)
++        for n,obs in enumerate(observations):
++            k,t=obs["decoded"][pixel],obs["target"][pixel]
+-        lower=max(-float(RHO),-4-float(bias[pixel]))
+-        upper=min(float(RHO),4-float(bias[pixel]))
+-        for n,row in enumerate(observations):
+-            k,t=row["decoded"][pixel],row["target"][pixel]
+             a=float(pre_chart[n][pixel]);need(math.isfinite(a),"finite proposal chart")
++            lo,hi=preactivation_bounds(*((k,k) if obs["early"] else pixel_range(k,t)))
+-            allowed=(k,k) if row["early"] else pixel_range(k,t)
+-            lo,hi=preactivation_bounds(*allowed)
+             if lo is not None: lower=max(lower,lo-a)
+             if hi is not None: upper=min(upper,hi-a)
+             if lower>=upper: break
+         if lower>=upper: continue
++        windows+=1;best=None
++        for n,obs in enumerate(observations):
++            if obs["early"]: continue
++            k,t=obs["decoded"][pixel],obs["target"][pixel]
+-        windows+=1
+-        for n,row in enumerate(observations):
+-            if row["early"]: continue
+-            k,t=row["decoded"][pixel],row["target"][pixel]
+             distance=abs(k-t)
+             if distance<2: continue
++            lo,hi=preactivation_bounds(*pixel_range(k,t,True));a=float(pre_chart[n][pixel])
+-            # This strict shrink gives >=3 integer squared-error units, so a
+-            # changed terminal joint reward exceeds one Q32 unit before rounding.
+-            lo,hi=preactivation_bounds(*pixel_range(k,t,True))
+-            a=float(pre_chart[n][pixel])
+             left=max(lower,lo-a) if lo is not None else lower
+             right=min(upper,hi-a) if hi is not None else upper
+             if right-left<MIN_BIAS_WINDOW: continue
+             events+=1
+             middle=(left+right)/2
++            proposal=old+middle
++            if not math.isfinite(proposal) or abs(proposal)>4:
++                rounded_rejections+=1;continue
++            after=struct.pack("<f",proposal);new=struct.unpack("<f",after)[0]
++            delta=F.from_float(new)-F.from_float(old)
++            if not math.isfinite(new) or abs(new)>4 or not delta or not (
++                    F.from_float(left)<=delta<=F.from_float(right)):
++                rounded_rejections+=1;continue
++            gain=2*distance-1;weighted=obs["leaf_count"]*gain
++            score=F(weighted)/(delta*delta)
++            rank=(-score,-weighted,abs(delta),pixel,n)
++            event=dict(pixel=pixel,observation_index=n,context=obs["context"],
++                payload_id=obs["payload_id"],old_integer=k,target_integer=t,
++                original_leaf_count=obs["leaf_count"],guaranteed_integer_SSE_drop=gain,
++                proposal_weighted_single_event_SSE_drop=weighted,
++                proposal_density=pair(score),bias_window=[left,right],bias_witness=middle,
++                actual_bias_delta=pair(delta),before_f32_hex=before.hex(),after_f32_hex=after.hex())
++            if best is None or rank<best[0]: best=(rank,event)
++        if best is not None: candidates.append(best)
++    candidates.sort(key=lambda row:row[0])
++    selected=[];menu=[];step_norm=0;origin_norm=baseline_norm
++    skipped={"maximum_rows":0,"aggregate_step_L2":0,"original_theta0_radius":0}
++    for rank,(_,event) in enumerate(candidates):
++        check()
++        pixel=event["pixel"];slot=row_slots(layout,pixel)[-1]
++        old=struct.unpack_from("<f",seed_raw,4*slot)[0]
++        origin=struct.unpack_from("<f",origin_raw,4*slot)[0]
++        new=struct.unpack("<f",bytes.fromhex(event["after_f32_hex"]))[0]
++        delta_units=at149(new)-at149(old)
++        increment=2*(at149(old)-at149(origin))*delta_units+delta_units*delta_units
++        reason=None
++        if len(selected)>=MAX_ROWS: reason="maximum_rows"
++        elif step_norm+delta_units*delta_units>(84*(1<<139))**2: reason="aggregate_step_L2"
++        elif origin_norm+increment>(1<<298)//64: reason="original_theta0_radius"
++        event=dict(event,rank=rank,greedy_decision="selected" if reason is None else "skipped",
++                   skip_reason=reason)
++        menu.append(event)
++        if reason is not None:
++            skipped[reason]+=1
++            continue
++        step_norm+=delta_units*delta_units;origin_norm+=increment;selected.append(event)
++        need(origin_norm>=0, "exact aggregate original squared norm")
++    selected.sort(key=lambda x:x["pixel"])
++    need(len({x["pixel"] for x in selected})==len(selected), "distinct selected bias coordinates")
++    return dict(schema="video-bias-joint-frozen-selection.v1",selected=selected,menu=menu,
++        selected_count=len(selected),candidate_available=MIN_ROWS<=len(selected)<=MAX_ROWS,
++        minimum_rows=MIN_ROWS,maximum_rows=MAX_ROWS,
++        scan=dict(rows_scanned=VIDEO_LENGTH,scalar_observations=152,
++            nonempty_bias_windows=windows,strict_event_windows=events,
++            distinct_rows_with_one_rounded_event=len(candidates),
++            rounded_event_rejections=rounded_rejections,greedy_skip_counts=skipped,
++            ranking="single_frozen_count_times_SSE_drop_over_actual_delta_squared_then_weighted_drop_then_abs_delta_then_pixel_then_observation",
++            all_scores_count_only_one_frozen_event_per_row=True,no_revisit_after_skip=True,
++            no_model_trial_or_post_guard_reselection=True,additional_model_calls=0,LP_calls=0,
++            adaptive_lambda_trials=0),
++        original_theta0_L2_squared_before=pair(F(baseline_norm,1<<298)),
++        original_theta0_L2_squared_after=pair(F(origin_norm,1<<298)),
++        actual_joint_step_L2_squared=pair(F(step_norm,1<<298)),
++        all_deltas_relative_to_same_thetaF=True,proposal_only_actual_joint_guard_required=True)
+-            score=row["leaf_count"]*(2*distance-1)
+-            rank=(-score,-(right-left),abs(middle),pixel,n)
+-            if best is None or rank<best[0]:
+-                best=(rank,dict(pixel=pixel,observation_index=n,context=row["context"],
+-                    payload_id=row["payload_id"],old_integer=k,target_integer=t,
+-                    original_leaf_count=row["leaf_count"],
+-                    guaranteed_integer_SSE_drop=2*distance-1,
+-                    bias_window=[left,right],bias_witness=middle,
+-                    proposal_priority=score))
+-    return (None if best is None else best[1]),dict(
+-        rows_scanned=VIDEO_LENGTH,scalar_observations=152,
+-        nonempty_bias_windows=windows,strict_event_windows=events,
+-        additional_model_calls=0,LP_calls=0,adaptive_lambda_trials=0,
+-        ranking="count_times_guaranteed_SSE_drop_then_window_then_bias_then_indices")
+ 
++def write_bias_set(seed_raw,origin_raw,layout,selection,check=lambda:None):
++    baseline_norm=exact_origin_units(seed_raw,origin_raw,check)
++    events=selection["selected"]
++    need(selection["schema"]=="video-bias-joint-frozen-selection.v1" and
++         selection["candidate_available"] and MIN_ROWS<=len(events)<=MAX_ROWS and
++         selection["selected_count"]==len(events), "one complete frozen joint selection")
++    need([e["pixel"] for e in events]==sorted({e["pixel"] for e in events}),
++         "strictly ordered distinct bias coordinates")
++    out=bytearray(seed_raw);step_norm=0;formula_norm=baseline_norm;slots=[]
++    for event in events:
++        check()
++        pixel=event["pixel"];slot=row_slots(layout,pixel)[-1]
++        need(event["greedy_decision"]=="selected" and event["skip_reason"] is None,
++             "only once-selected rows; no omitted failure reselection")
++        before=seed_raw[4*slot:4*slot+4];after=bytes.fromhex(event["after_f32_hex"])
++        need(before.hex()==event["before_f32_hex"] and len(after)==4 and after!=before,
++             "same source word and one new represented bias")
++        old=struct.unpack("<f",before)[0];new=struct.unpack("<f",after)[0]
++        need(math.isfinite(new) and abs(new)<=4, "actual joint parameter box4")
++        delta=F.from_float(new)-F.from_float(old)
++        need(delta and pair(delta)==event["actual_bias_delta"],"exact frozen represented delta")
++        left,right=event["bias_window"]
++        need(math.isfinite(left) and math.isfinite(right) and
++             right-left>=MIN_BIAS_WINDOW and F.from_float(left)<=delta<=F.from_float(right),
++             "rounded delta inside original guarded window")
++        middle=event["bias_witness"]
++        need(math.isfinite(middle) and middle==(left+right)/2 and
++             struct.pack("<f",old+middle)==after,
++             "only original once-rounded midpoint, not a new proposal")
++        origin=struct.unpack_from("<f",origin_raw,4*slot)[0]
++        du=at149(new)-at149(old);d=at149(old)-at149(origin)
++        step_norm+=du*du;formula_norm+=2*d*du+du*du
++        out[4*slot:4*slot+4]=after;slots.append(slot)
++    need(step_norm<=(84*(1<<139))**2,"exact aggregate step L2 cap84/1024")
++    need(pair(F(step_norm,1<<298))==selection["actual_joint_step_L2_squared"] and
++         pair(F(formula_norm,1<<298))==selection["original_theta0_L2_squared_after"] and
++         pair(F(baseline_norm,1<<298))==selection["original_theta0_L2_squared_before"],
++         "frozen greedy aggregate and exact cross terms agree")
++    result=bytes(out);at=0
++    for slot in slots:
++        need(result[at:4*slot]==seed_raw[at:4*slot],
++             "all bytes between selected biases unchanged")
++        at=4*slot+4
++    need(result[at:]==seed_raw[at:],"all remaining bytes unchanged")
++    full_norm=0
++    for i,((origin,),(new,)) in enumerate(zip(struct.iter_unpack("<f",origin_raw),
++                                            struct.iter_unpack("<f",result))):
++        if i%4096==0: check()
++        need(math.isfinite(new) and abs(new)<=4,"complete actual checkpoint box4")
++        du=at149(new)-at149(origin);full_norm+=du*du
++    need(full_norm==formula_norm and full_norm<=(1<<298)//64,
++         "complete actual original theta0 radius1/8 independent of greedy formula")
++    return result,dict(schema="video-bias-joint-actual-F32-edit.v1",changed_slots=slots,
++        changed_words=len(slots),selected_pixel_indices=[e["pixel"] for e in events],
++        actual_joint_step_L2_squared=pair(F(step_norm,1<<298)),
++        actual_original_L2_squared=pair(F(full_norm,1<<298)),original_radius_pass=True,
++        exact_disjoint_cross_terms_and_full_checkpoint_agree=True,
++        outside_selected_bias_words_byte_exact=True,all_head_weights_byte_exact=True,
++        adapter_flow_policy_text_unchanged=True,all_deltas_from_same_thetaF=True,box4=True)
+-def build_lp(observations, seed_row, event):
+-    need(len(seed_row)==17 and all(math.isfinite(x) and abs(x)<=4 for x in seed_row),"17 original row words")
+-    need(event is not None and 0<=event["pixel"]<VIDEO_LENGTH,"one chosen integer event")
+-    A,b=[],[]
+-    def row(coeff, bound):
+-        need(len(coeff)==34 and all(math.isfinite(v) for v in coeff)
+-             and math.isfinite(bound),"finite proposal LP row")
+-        A.append(coeff);b.append(bound)
+-    for n,obs in enumerate(observations):
+-        pixel=event["pixel"];k,t=obs["decoded"][pixel],obs["target"][pixel]
+-        allowed=(k,k) if obs["early"] else pixel_range(k,t,n==event["observation_index"])
+-        lo,hi=preactivation_bounds(*allowed)
+-        features=obs["features"]
+-        base=math.fsum(a*v for a,v in zip(seed_row,features))
+-        if hi is not None: row(list(features)+[0.0]*17,hi-base)
+-        if lo is not None: row([-v for v in features]+[0.0]*17,base-lo)
+-    for i in range(17):
+-        plus=[0.0]*34;plus[i]=1;plus[17+i]=-1;row(plus,0.0)
+-        minus=[0.0]*34;minus[i]=-1;minus[17+i]=-1;row(minus,0.0)
+-    row([0.0]*17+[1.0]*17,float(RHO))
+-    return dict(schema="video-head-one-row-event-LP.v1",decision_variables=17,absolute_value_auxiliaries=17,
+-        A_ub=A,b_ub=b,objective=[0.0]*17+[1.0]*17,
+-        bounds=[[-4-x,4-x] for x in seed_row]+[[0.0,float(RHO)] for _ in range(17)],
+-        event=event,seed_row=list(seed_row),pixel_guard=PIXEL_GUARD,l1_cap=pair(RHO),
+-        method="highs-ds",LP_calls=1,continuous_LP_is_only_proposal=True,
+-        all_actual_F32_codec_original96_gates_required=True)
+ 
++def verify_video_probe(observations,candidate,selection):
++    """Validate the actual joint F32/codec endpoint, without assuming row independence."""
++    need(len(observations)==len(candidate)==152,"complete baseline and joint video probe")
++    events=selection["selected"];pixels={e["pixel"] for e in events}
++    need(MIN_ROWS<=len(pixels)==len(events)<=MAX_ROWS,"whole frozen joint coordinate set")
++    failures=[];terminal=[];strict=[];valid=[]
+-def row_slots(layout,pixel):
+-    blocks={x["name"]:x for x in layout["layout"]}
+-    w,b=blocks["head3_w"],blocks["head3_b"]
+-    need(w["shape"]==[VIDEO_LENGTH,16] and b["shape"]==[VIDEO_LENGTH]
+-         and w["offset"]==2472908 and b["offset"]==3259340
+-         and w["bytes"]==786432 and b["bytes"]==49152
+-         and type(pixel) is int and 0<=pixel<VIDEO_LENGTH,"original shared video head byte layout")
+-    # The original model stores byte offsets; convert once to F32 word indices.
+-    return [w["offset"]//4+16*pixel+i for i in range(16)]+[b["offset"]//4+pixel]
+-
+-def write_one_row(seed_raw,origin_raw,layout,pixel,delta):
+-    need(type(seed_raw) is bytes and len(seed_raw)==3308492 and sha(seed_raw)==SEED,"whole original thetaF")
+-    need(type(origin_raw) is bytes and len(origin_raw)==len(seed_raw) and sha(origin_raw)==ORIGIN,"whole original theta0")
+-    need(len(delta)==17 and all(math.isfinite(x) for x in delta),"finite original LP17 direction")
+-    slots=row_slots(layout,pixel);out=bytearray(seed_raw);actual_l1=F(0);changed=[]
+-    for slot,step in zip(slots,delta):
+-        before=seed_raw[4*slot:4*slot+4];x=struct.unpack("<f",before)[0]
+-        if step==0: after=before
+-        else:
+-            proposal=float(x)+float(step)
+-            need(math.isfinite(proposal) and abs(proposal)<=4,"finite unprojected parameter proposal")
+-            after=struct.pack("<f",proposal)
+-        y=struct.unpack("<f",after)[0]
+-        need(math.isfinite(y) and abs(y)<=4,"actual rounded parameter box")
+-        actual_l1+=abs(F.from_float(y)-F.from_float(x))
+-        out[4*slot:4*slot+4]=after
+-        if after!=before: changed.append(slot)
+-    need(changed and len(changed)<=17 and actual_l1<=RHO,"nonzero actual F32 row inside original conservative L1 budget")
+-    result=bytes(out)
+-    intervals=sorted((4*i,4*i+4) for i in slots);at=0
+-    for a,b in intervals:
+-        need(result[at:a]==seed_raw[at:a],"every non-row parameter byte unchanged");at=b
+-    need(result[at:]==seed_raw[at:],"remaining parameter bytes unchanged")
+-    # Full exact original radius, independent of triangle proposal reasoning.
+-    total=0
+-    for (a,),(b,) in zip(struct.iter_unpack("<f",origin_raw),struct.iter_unpack("<f",result)):
+-        x,y=a.as_integer_ratio(),b.as_integer_ratio()
+-        # All F32 values are integers at2^-149.
+-        xa=x[0]*((1<<149)//x[1]);yb=y[0]*((1<<149)//y[1])
+-        total+=(yb-xa)**2
+-    squared=F(total,1<<298)
+-    need(squared<=F(1,64),"full exact original theta0 radius1/8")
+-    return result,dict(pixel=pixel,slots=slots,changed_slots=changed,
+-        changed_words=len(changed),actual_row_L1=pair(actual_l1),
+-        actual_original_L2_squared=pair(squared),original_radius_pass=True,
+-        outside17_words_byte_exact=True,adapter_flow_policy_text_unchanged=True,
+-        all_non_selected_modal_head_words_unchanged=True,box4=True)
+-
+-def verify_video_probe(observations, candidate, event):
+-    pixel=event["pixel"]
+-    need(len(candidate)==len(observations)==152,"complete baseline/candidate video probe")
+-    failures=[];strict=[]
+     for i,(old,new) in enumerate(zip(observations,candidate)):
++        need(new["context"]==old["context"] and new["payload_id"]==old["payload_id"],
++             "same current baseline head call")
++        good=bool(new["decoded_valid"]) and len(new["decoded"])==VIDEO_LENGTH
++        valid.append(good)
++        issues=[]
++        if len(new["raw"])!=len(old["raw"]): issues.append("canonical_payload_length_changed")
++        if not good:
++            failures.append(dict(index=i,reasons=issues+["invalid_decoder"]))
++            continue
++        need(all(type(x) is int and 0<=x<=255 for x in new["decoded"]),
++             "actual joint decoded integer range")
+-        need(new["context"]==old["context"] and new["payload_id"]==old["payload_id"],"same actual video call")
+-        valid=bool(new["decoded_valid"]) and len(new["decoded"])==VIDEO_LENGTH
+-        if len(new["raw"])!=len(old["raw"]):
+-            failures.append(dict(index=i,reason="canonical_payload_length_changed"))
+-        if not valid:
+-            failures.append(dict(index=i,reason="invalid_decoder"));continue
+-        need(all(type(x) is int and 0<=x<=255 for x in new["decoded"]),"actual decoded byte range")
+         if old["early"]:
++            if new["raw"]!=old["raw"]: issues.append("whole_early_payload_changed")
+-            if new["raw"]!=old["raw"]: failures.append(dict(index=i,reason="early_payload_changed"))
+         else:
++            outside=[];worse=[];outside_count=worse_count=0
++            old_sse=new_sse=0
++            for pixel,(a,b,t) in enumerate(zip(old["decoded"],new["decoded"],old["target"])):
++                oe=(a-t)**2;ne=(b-t)**2;old_sse+=oe;new_sse+=ne
++                if pixel not in pixels and a!=b:
++                    outside_count+=1
++                    if len(outside)<16: outside.append(pixel)
++                if pixel in pixels and ne>oe:
++                    worse_count+=1
++                    if len(worse)<16: worse.append(pixel)
++            if outside_count: issues.append("unselected_integer_coordinate_changed")
++            if worse_count: issues.append("selected_coordinate_squared_error_increased")
++            if new_sse>old_sse: issues.append("whole_terminal_SSE_increased")
++            terminal.append(dict(index=i,context=old["context"],payload_id=old["payload_id"],
++                leaf_count=old["leaf_count"],SSE_before=old_sse,SSE_after=new_sse,
++                unselected_changed_count=outside_count,selected_worse_count=worse_count,
++                first16_unselected_changes=outside,first16_selected_worse=worse))
++            if new_sse<old_sse:
++                strict.append(dict(index=i,context=old["context"],payload_id=old["payload_id"],
++                    leaf_count=old["leaf_count"],SSE_drop=old_sse-new_sse))
++        if issues: failures.append(dict(index=i,reasons=issues))
++    realization=[]
++    for event in events:
++        n,pixel=event["observation_index"],event["pixel"]
++        need(type(n) is int and 0<=n<152 and pixel in pixels,"frozen selected call")
++        old,new=observations[n],candidate[n]
++        need(not old["early"] and old["context"]==event["context"] and
++             old["payload_id"]==event["payload_id"] and
++             old["decoded"][pixel]==event["old_integer"] and
++             old["target"][pixel]==event["target_integer"] and
++             old["leaf_count"]==event["original_leaf_count"],"strict event uses exact original data")
++        drop=((old["decoded"][pixel]-old["target"][pixel])**2-
++              (new["decoded"][pixel]-old["target"][pixel])**2) if valid[n] else None
++        passed=drop is not None and drop>=event["guaranteed_integer_SSE_drop"]
++        realization.append(dict(pixel=pixel,index=n,actual_SSE_drop=drop,
++            frozen_minimum=event["guaranteed_integer_SSE_drop"],passed=passed))
++        if not passed: failures.append(dict(index=n,pixel=pixel,
++                                           reasons=["frozen_selected_strict_event_not_realized"]))
++    return dict(schema="video-bias-joint-actual-probe-guard.v1",passed=not failures,
++        early_payload_calls=24,terminal_calls=128,selected_rows=len(events),
++        failures=failures,all_terminal_integer_SSE=terminal,
++        strict_terminal_events=strict,frozen_event_realizations=realization,
++        all_unselected_coordinates_exact=all(x["unselected_changed_count"]==0 for x in terminal),
++        all_selected_coordinate_errors_nonincrease=all(x["selected_worse_count"]==0 for x in terminal),
++        all128_terminal_rows_present=len(terminal)==128,
++        whole_head_F32_row_separability_assumed=False,
+-            outside=all(a==b for j,(a,b) in enumerate(zip(old["decoded"],new["decoded"])) if j!=pixel)
+-            if not outside: failures.append(dict(index=i,reason="another_pixel_changed"))
+-            old_error=(old["decoded"][pixel]-old["target"][pixel])**2
+-            new_error=(new["decoded"][pixel]-old["target"][pixel])**2
+-            if new_error>old_error: failures.append(dict(index=i,reason="terminal_SSE_increased",before=old_error,after=new_error))
+-            if new_error<old_error: strict.append(dict(index=i,context=old["context"],payload_id=old["payload_id"],
+-                leaf_count=old["leaf_count"],SSE_drop=old_error-new_error))
+-    selected=[r for r in strict if r["index"]==event["observation_index"]]
+-    if not selected or selected[0]["SSE_drop"]<event["guaranteed_integer_SSE_drop"]:
+-        failures.append(dict(index=event["observation_index"],reason="frozen_selected_event_not_realized"))
+-    return dict(schema="video-head-one-row-actual-probe-guard.v1",passed=not failures,
+-        early_payload_calls=24,terminal_calls=128,failures=failures,strict_terminal_events=strict,
+-        old_policy_states_assumed_fixed_without_early_guard=False,
+         actual_Q32_and_full96_evaluation_still_required=True)
+ 
+-EVENT_SCIPY_WRAPPERS = {
+-    "optimize/_linprog_highs.py": (17142,"e3dd49b7bf9809018a3346109d681d32961854a67cb4100f0c509d5fdfb5bc63"),
+-    "optimize/_highspy/_highs_wrapper.py": (11294,"c15a943a0985bf716d84b93719d0b2f572e698373655ab0258614b4b2ab67303")}
+-
+ def verify_full_tree_records(before,after,observations,candidate_probe,pixel):
+     """Verify exact state/law/early-public invariants on actual original full-tree outputs."""
+     need(len(before)==len(after)==8,"all8 original full actual trees")
+@@ -251,90 +348,3 @@
+         strict_positive_probability_Q32_leaves=strict,
+         continuous_chart_success_substituted_for_actual_integer_guards=False)
+ 
+-def _solve_child():
+-    import os, resource, signal, sys, time, traceback
+-    from pathlib import Path
+-    root=Path("/home/qian-qi/HeptaRuntimeTasks/ndu-head-event-one-row-v1")
+-    output=root/"actual_one"/"lp_child"
+-    started=time.monotonic();outcome={"schema":"video-head-one-row-event-LP-result.v1","status":"failed","LP_calls":0}
+-    def fail(_s,_f): raise RuntimeError("fixed one-LP boundary")
+-    def read(path,size,digest):
+-        path=Path(path);need(path.resolve()==path and path.is_absolute(),"canonical child input")
+-        import stat
+-        fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+-        with os.fdopen(fd,"rb") as f:
+-            st=os.fstat(f.fileno());need(stat.S_ISREG(st.st_mode) and st.st_nlink==1 and st.st_size==size<=1048576,"bounded child pin")
+-            data=f.read(size+1)
+-            end=os.fstat(f.fileno())
+-        need((st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,st.st_ctime_ns)==
+-             (end.st_dev,end.st_ino,end.st_size,end.st_mtime_ns,end.st_ctime_ns) and
+-             len(data)==size and sha(data)==digest,"stable child input")
+-        return data
+-    need(len(sys.argv)==4 and sys.argv[1]=="--solve","one fixed child interface")
+-    input_path=Path(sys.argv[2])
+-    need(input_path==root/"actual_one"/"lp_request"/"INPUT.json" and len(sys.argv[3])==64,"fixed child request")
+-    output.mkdir(exist_ok=False)
+-    signal.signal(signal.SIGALRM,fail);signal.signal(signal.SIGXCPU,fail)
+-    signal.setitimer(signal.ITIMER_REAL,50)
+-    resource.setrlimit(resource.RLIMIT_CPU,(40,41));resource.setrlimit(resource.RLIMIT_AS,(1073741824,1073741824))
+-    resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+-    try:
+-        need(input_path.stat().st_size<=262144,"finite LP request")
+-        raw=read(input_path,input_path.stat().st_size,sys.argv[3]);cfg=json.loads(raw)
+-        need(cfg["schema"]=="video-head-one-row-event-child-input.v1","child schema")
+-        need(str(Path(__file__).resolve())==cfg["core"]["path"],"actual frozen core")
+-        read(cfg["core"]["path"],cfg["core"]["bytes"],cfg["core"]["sha256"])
+-        tmp=root/"tmp";need(os.environ.get("TMPDIR")==str(tmp) and tmp.resolve()==tmp,"private child TMP")
+-        import stat,tempfile
+-        st=tmp.stat();need(stat.S_ISDIR(st.st_mode) and stat.S_IMODE(st.st_mode)==0o700 and st.st_uid==os.geteuid(),"owned child TMP")
+-        tempfile.tempdir=None;need(Path(tempfile.gettempdir())==tmp,"tempfile actual task TMP")
+-        entries=[r[3:] for r in Path("/proc/self/cgroup").read_text().splitlines() if r.startswith("0::")]
+-        need(len(entries)==1,"one native child cgroup")
+-        group=Path("/sys/fs/cgroup")/entries[0].lstrip("/")
+-        need(str(group)==cfg["parent_cgroup"] and
+-             {k:(group/k).read_text().strip() for k in ("cpu.max","memory.max","memory.swap.max")}==
+-             {"cpu.max":"100000 100000","memory.max":"2147483648","memory.swap.max":"0"},"same bounded whole parent unit")
+-        need(os.sched_getaffinity(0)=={5} and os.getpriority(os.PRIO_PROCESS,0)==15,"same CPU5/nice15")
+-        need(all(os.environ.get(k)=="1" for k in ("OMP_NUM_THREADS","MKL_NUM_THREADS","OPENBLAS_NUM_THREADS","NUMEXPR_NUM_THREADS","VECLIB_MAXIMUM_THREADS")),"single thread child")
+-        import numpy as np
+-        import scipy
+-        from scipy.optimize import linprog
+-        need(sys.version_info[:3]==(3,12,3) and sys.byteorder=="little"
+-             and np.__version__=="1.26.4" and scipy.__version__=="1.17.0" and "torch" not in sys.modules,"fixed isolated numerical build")
+-        wrappers=[]
+-        for relative,(size,digest) in EVENT_SCIPY_WRAPPERS.items():
+-            path=Path(scipy.__file__).resolve().parent/relative
+-            read(path,size,digest);wrappers.append(dict(path=str(path),bytes=size,sha256=digest))
+-        data=cfg["problem"];A,b,c,limits=data["A_ub"],data["b_ub"],data["objective"],data["bounds"]
+-        need(data["schema"]=="video-head-one-row-event-LP.v1" and len(A)==len(b)<=339 and len(c)==len(limits)==34,"closed finite LP shape")
+-        need(all(len(row)==34 and all(type(v) in (int,float) and math.isfinite(v) for v in row) for row in A)
+-             and all(math.isfinite(v) for v in b+c) and all(len(v)==2 and all(math.isfinite(x) for x in v) for v in limits),"finite numeric LP")
+-        outcome["LP_calls"]=1
+-        solved=linprog(c,A_ub=A,b_ub=b,bounds=limits,method="highs-ds",
+-            options={"presolve":True,"time_limit":30.0,"maxiter":10000,
+-                     "primal_feasibility_tolerance":1e-9,"dual_feasibility_tolerance":1e-9})
+-        available=bool(solved.success and solved.x is not None and len(solved.x)==34
+-                       and np.isfinite(solved.x).all())
+-        outcome.update(status="complete",numerical_status=int(solved.status),
+-            numerical_message=str(solved.message),candidate_available=available,
+-            delta=[float(v) for v in solved.x[:17]] if available else None,
+-            full_solver_vector=[float(v) for v in solved.x] if available else None,
+-            numerical_fun=float(solved.fun) if available else None,
+-            iterations=int(solved.nit),wrappers=wrappers,
+-            numerical_optimality_is_not_actual_codec_feasibility=True,
+-            candidate_actual_full96_and_Q32_still_required=True,automatic_retry=False)
+-    except BaseException as error:
+-        outcome.update(error=repr(error),traceback=traceback.format_exc(limit=8))
+-    finally:
+-        signal.setitimer(signal.ITIMER_REAL,0)
+-        outcome["wall_seconds"]=time.monotonic()-started
+-        outcome["process_CPU_seconds"]=time.process_time()
+-        data=canonical(outcome)
+-        need(len(data)<=262144,"bounded original child result")
+-        with (output/"RESULT.json").open("xb") as f:
+-            f.write(data);f.flush();os.fsync(f.fileno())
+-        print(json.dumps({"status":outcome["status"],"result_bytes":len(data),"result_sha256":sha(data)},sort_keys=True),flush=True)
+-    return 0 if outcome["status"]=="complete" else 1
+-
+-if __name__=="__main__":
+-    raise SystemExit(_solve_child())
+
+--- a/source/run_head_event.py
++++ b/source/run_joint_bias.py
+@@ -1,15 +1,16 @@
++"""One bounded joint video-bias event; original runtime/model/codec/96 gates unchanged."""
+-"""One bounded video-head event; original runtime/model/codec/96 gates reused unchanged."""
+ import argparse, gc, hashlib, io, json, math, os, resource, signal, stat, struct
+ import subprocess, sys, time, traceback, types, zipfile
+ from pathlib import Path
+ from fractions import Fraction as F
+ START=time.monotonic()
++ROOT=Path("/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1")
+-ROOT=Path("/home/qian-qi/HeptaRuntimeTasks/ndu-head-event-one-row-v1")
+ OLD_ROOT=Path("/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-common-theta-family-v1")
++SCHEMA="video-bias-joint-event-execution.v1"
++SEED_REFERENCE="e151a213a5b01e1fff61efab01c8d55d5950d46142be8c8335728d5ee48ad8a1"
+-SCHEMA="video-head-one-row-event-execution.v1"
+ CAPS={"baseline_head":152,"baseline_emit":152,"archive_video_decode":152,
+       "candidate_probe_head":152,"candidate_probe_emit":152,"candidate_probe_decode":152,
++      "proposal_private_tanh":144,"proposal_GEMM":1,"LP_child":0}
+-      "proposal_private_tanh":144,"proposal_GEMM":1,"LP_child":1}
+ COUNTS={k:{"entered":0,"returned":0} for k in CAPS}
+ def need(ok,why):
+     if not ok: raise ValueError(why)
+@@ -189,59 +190,6 @@
+     del X,W,model;gc.collect()
+     return observations,chart,bias
+ 
+-def adopt_child_file(runtime,name,cap):
+-    path=runtime.output/name
+-    raw=regular(path,cap);record=dict(name=name,bytes=len(raw),sha256=sha(raw))
+-    need(not any(r["name"]==name for r in runtime.files),"one original child artifact")
+-    need(runtime.output_bytes+len(raw)<=runtime.budget["total_output_bytes"]-(8<<20),"bounded original child bytes")
+-    runtime.files.append(record);runtime.output_bytes+=len(raw)
+-    runtime.remember(path,raw)
+-    return raw,record
+-
+-def lp_once(spec,runtime,core,problem):
+-    COUNTS["LP_child"]["entered"]+=1
+-    need(COUNTS["LP_child"]["entered"]==1,"at most one isolated LP child")
+-    request=dict(schema="video-head-one-row-event-child-input.v1",
+-        parent_cgroup=str(runtime.cgroup),core=spec["event_sources"]["head_event_core.py"],problem=problem)
+-    request_pin=runtime.json("lp_request/INPUT.json",request)
+-    interpreter=Path(spec["lp_python"]["path"]).resolve(strict=True)
+-    runtime.read_pin(dict(spec["lp_python"],path=str(interpreter)))
+-    command=[spec["lp_python"]["path"],"-I","-B",spec["event_sources"]["head_event_core.py"]["path"],
+-             "--solve",str(runtime.output/request_pin["name"]),request_pin["sha256"]]
+-    env=dict(os.environ)
+-    for k in ("OMP_NUM_THREADS","MKL_NUM_THREADS","OPENBLAS_NUM_THREADS","NUMEXPR_NUM_THREADS","VECLIB_MAXIMUM_THREADS"):
+-        need(env.get(k)=="1","inherited original single-thread numerical environment")
+-    need(env.get("TMPDIR")==str(ROOT/"tmp"),"private solver TMP")
+-    process=None;code=None;failure=None
+-    stdout=runtime.output/"LP.stdout";stderr=runtime.output/"LP.stderr"
+-    with stdout.open("xb") as out,stderr.open("xb") as err:
+-        try:
+-            process=subprocess.Popen(command,stdin=subprocess.DEVNULL,stdout=out,stderr=err,
+-                cwd=str(ROOT),env=env,close_fds=True,start_new_session=False)
+-            code=process.wait(timeout=65)
+-        except Exception as error:
+-            failure=error
+-            if process is not None and process.poll() is None:
+-                process.kill();process.wait(timeout=5)
+-            if process is not None: code=process.returncode
+-        finally:
+-            out.flush();err.flush();os.fsync(out.fileno());os.fsync(err.fileno())
+-    logpins=[]
+-    for name in ("LP.stdout","LP.stderr"):
+-        _,p=adopt_child_file(runtime,name,65536);logpins.append(p)
+-    result=None;result_pin=None
+-    if (runtime.output/"lp_child"/"RESULT.json").exists():
+-        raw,result_pin=adopt_child_file(runtime,"lp_child/RESULT.json",262144)
+-        result=parse(raw)
+-    runtime.json("LP_PROCESS.json",dict(argv=command,returncode=code,stdout=logpins[0],stderr=logpins[1],
+-        result=result_pin,error=None if failure is None else repr(failure),
+-        automatic_retry=False,shared_parent_cgroup=str(runtime.cgroup)))
+-    if failure is not None: raise failure
+-    need(code==0 and result is not None and result["status"]=="complete" and result["LP_calls"]==1,
+-         "original one-LP complete functional result")
+-    COUNTS["LP_child"]["returned"]+=1
+-    return result,result_pin
+-
+ def probe_candidate(runtime,modules,core,raw,layout,observations,event):
+     torch,media,codec=(modules[k] for k in ("torch","neural_media_model","neural_media_codecs"))
+     model=media.from_checkpoint(raw,layout);candidate=[];context_members=[]
+@@ -307,7 +255,7 @@
+     need(family.COUNTS=={k+s:n for k,n in expected.items() for s in ("_entered","_returned")} and
+          len(family.SCOPES)==1,"exact one full eight-context original evaluation")
+     try:
++        guard=core.verify_full_tree_records(records,after,observations,probe,None)
+-        guard=core.verify_full_tree_records(records,after,observations,probe,event["pixel"])
+     except ValueError as failure:
+         guard=dict(schema="video-head-one-row-full-generation-guard.v1",passed=False,
+                    rejection=str(failure),all_original_artifacts_retained=True)
+@@ -322,66 +270,148 @@
+                 warm_scientific_accepted=accepted,actual_cold_replay_required=True,
+                 compatibility_label="mean_lambda_1",compatibility_label_is_objective_arm_claim=False)
+ 
++def admit_pilot_reference(spec,runtime):
++    """Read the completed N6 evidence for comparison only; never adopt its endpoint."""
++    pins=spec["pilot_reference"]
++    need(set(pins)=={"warm_result","warm_manifest","cold_result","cold_manifest","cold_receipt",
++                     "baseline_probe","event_selection"},"exact seven prior pilot objects")
++    warm_root=Path("/home/qian-qi/HeptaRuntimeTasks/ndu-head-event-one-row-v1/actual_one")
++    cold_root=Path("/home/qian-qi/HeptaRuntimeTasks/ndu-head-event-one-row-cold-v1/actual_one")
++    paths={"warm_result":warm_root/"RESULT.json","warm_manifest":warm_root/"MANIFEST.json",
++        "cold_result":cold_root/"RESULT.json","cold_manifest":cold_root/"MANIFEST.json",
++        "cold_receipt":cold_root/"COMPLETE_COLD_RECEIPT.json",
++        "baseline_probe":warm_root/"BASELINE_VIDEO_PROBE.json",
++        "event_selection":warm_root/"EVENT_SELECTION.json"}
++    raw={}
++    for name,pin in pins.items():
++        need(Path(pin["path"])==paths[name],"fixed actual pilot reference path")
++        raw[name]=runtime.read_pin(pin)
++    parsed={name:parse(body) for name,body in raw.items()}
++    warm,cold=parsed["warm_result"],parsed["cold_result"]
++    wm,cm=parsed["warm_manifest"],parsed["cold_manifest"]
++    for result,manifest,key in ((warm,wm,"warm_result"),(cold,cm,"cold_result")):
++        need(result["status"]=="complete" and result["exit_code"]==0 and result["error"] is None and
++             manifest["functional_complete"] and manifest["original_exit_code"]==0,
++             "completed real pilot warm and independent cold")
++        need(manifest["result"]["bytes"]==pins[key]["bytes"] and
++             manifest["result"]["sha256"]==pins[key]["sha256"],"pilot result manifest identity")
++    w,c=warm["result"],cold["result"]
++    need(w["warm_scientific_accepted"] and w["common_seed_sha256"]==SEED_REFERENCE and
++         w["actual"]["summary"]["all_original_96_pass"] and
++         c["original96_pass"] and c["complete_cold_byte_equal"] and
++         c["actual_new_LP"]==c["new_VJP"]==c["new_event_selection"]==0 and
++         c["actual_NDU_comparison"]==w["comparison"],
++         "actual completed single-row method reference; no inferred success")
++    receipt=parsed["cold_receipt"]
++    need(receipt["all16_whole_scientific_payloads_equal"] and
++         receipt["original_96_pass"] and receipt["all584_Q32_checked"] and
++         len(receipt["comparisons"])==16 and all(r["whole_bytes_equal"] for r in receipt["comparisons"]),
++         "real original cold receipt, not an anticipated comparison")
++    mf={r["name"]:r for r in cm["files"]}
++    need(mf["COMPLETE_COLD_RECEIPT.json"]["sha256"]==pins["cold_receipt"]["sha256"] and
++         mf["COMPLETE_COLD_RECEIPT.json"]["bytes"]==pins["cold_receipt"]["bytes"],
++         "cold receipt whole-manifest binding")
++    wf={r["name"]:r for r in wm["files"]}
++    for key,name in (("baseline_probe","BASELINE_VIDEO_PROBE.json"),("event_selection","EVENT_SELECTION.json")):
++        need(wf[name]["sha256"]==pins[key]["sha256"] and wf[name]["bytes"]==pins[key]["bytes"],
++             "complete prior analytical evidence binding")
++    old_interval=w["comparison"]["implicit_cubic_q8over9"]["difference_interval"]
++    need(w["comparison"]["implicit_cubic_q8over9"]["strictly_positive"] and
++         0<fraction(old_interval[0])<=fraction(old_interval[1]) and
++         w["comparison"]["resource"]["exactly_unchanged"],"actual positive reference interval")
++    runtime.json("PILOT_REFERENCE.json",dict(schema="joint-bias-completed-N6-reference.v1",
++        sources=pins,prior_checkpoint=c["checkpoint"],used_as_new_seed=False,
++        prior_NDU_difference_interval=old_interval,large_gain_multiplier=16,
++        scientific_feasibility_and_larger_gain_target_reported_separately=True,
++        source_and_native_execution_of_N7_not_inferred_from_N6=True))
++    return dict(baseline_probe_raw=raw["baseline_probe"],
++        scan=parsed["event_selection"]["scan"],old_NDU_interval=old_interval)
++
+ def warm(spec,runtime,modules,core,seed,bank_pin):
+     baseline,records,media_bytes=reference_archives(spec,runtime,seed,core)
++    with runtime.phase("pilot_reference","completed N6 evidence without adopting its checkpoint"):
++        pilot=admit_pilot_reference(spec,runtime)
++    out=dict(schema="video-bias-joint-event-pilot.v1",status="complete_no_accepted_update",
+-    out=dict(schema="one-head-integer-event-pilot.v1",status="complete_no_accepted_update",
+         common_seed_sha256=core.SEED,original_theta0_sha256=core.ORIGIN,
+         bank_admission=bank_pin,actual_current_reference=spec["current_zero_reference"],
++        train_contexts=8,heldout_contexts=0,raw_encoder_forwards=0,new_VJP=0,new_LP=0,
+-        train_contexts=8,heldout_contexts=0,raw_encoder_forwards=0,new_VJP=0,
+         targets_used_only_for_supervised_training_proposal_and_evaluation=True,
+         test_time_policy_claimed=False,three_arm_comparison_claimed=False,
+         global_optimum_claimed=False,automatic_adoption=False,cold_pass_claimed=False,
++        candidate_limit=1,actual_changed_word_limit=1024,minimum_selected_rows=16,
++        original96_constraints_unchanged=True,warm_scientific_accepted=False,
++        larger_gain_goal=dict(available=False,multiplier=16,
++            reference_N6_difference_interval=pilot["old_NDU_interval"],
++            separate_from_original96_scientific_feasibility=True))
++    with runtime.phase("baseline152","same actual wrapper, all canonical bytes and full F64 chart"):
+-        candidate_limit=1,LP_call_limit=1,actual_changed_word_limit=17,
+-        original96_constraints_unchanged=True,warm_scientific_accepted=False)
+-    with runtime.phase("baseline152","same actual wrapper heads and whole canonical bytes"):
+         observations,chart,bias=baseline_video(spec,runtime,seed,modules,core,records,media_bytes)
++    notes=[p for p in runtime.files if p["name"]=="BASELINE_VIDEO_PROBE.json"]
++    need(len(notes)==1 and runtime.read_created(notes[0])==pilot["baseline_probe_raw"],
++         "actual current baseline152/chart/features exactly match completed N6 thetaF reference")
++    with runtime.phase("joint_selection","one finite scan and exact-disjoint greedy from thetaF"):
++        selection=core.choose_joint_events(observations,chart,bias,
++            seed["seed_raw"],seed["origin_raw"],seed["layout"],runtime.check)
++    for name in ("rows_scanned","scalar_observations","nonempty_bias_windows","strict_event_windows"):
++        need(selection["scan"][name]==pilot["scan"][name],
++             "same original chart and guarded-window opportunities")
++    menu=selection.pop("menu");menu_pins=[]
++    for block in range(6):
++        rows=[event for event in menu if block*2048<=event["pixel"]<(block+1)*2048]
++        menu_pins.append(runtime.json("event_menu/"+format(block,"02d")+".json",
++            dict(schema="video-bias-joint-frozen-row-menu.v1",pixel_range=[block*2048,(block+1)*2048],
++                 rows=rows,global_ranking_frozen_before_any_candidate_forward=True,
++                 no_skipped_item_revisited=True)))
++    need(sum(1 for event in menu if event["greedy_decision"]=="selected")==selection["selected_count"],
++         "whole once-greedy decision menu")
++    selection["menu_chunks"]=menu_pins
++    out["event_selection"]=runtime.json("EVENT_SELECTION.json",selection)
++    del chart,bias,media_bytes,menu;gc.collect()
++    if not selection["candidate_available"]:
++        out["reason"]="fewer than16 distinct bias rows survived the single frozen scan; no model endpoint tried"
+-    with runtime.phase("integer_event","one finite bias-window selection"):
+-        event,scan=core.choose_event(observations,chart,bias,runtime.check)
+-    out["event_selection"]=runtime.json("EVENT_SELECTION.json",dict(event=event,scan=scan,
+-        no_actual_candidate_generated_by_scan=True,frozen_before_LP=True))
+-    if event is None:
+-        out["reason"]="no guarded bias-window integer event exists in the frozen finite scan"
+         return out
+-    slots=core.row_slots(seed["layout"],event["pixel"])
+-    seed_row=[struct.unpack_from("<f",seed["seed_raw"],4*i)[0] for i in slots]
+-    problem=core.build_lp(observations,seed_row,event)
+-    out["LP_problem"]=runtime.json("EVENT_LP.json",problem)
+-    del chart,bias,media_bytes;gc.collect()
+-    with runtime.phase("LP","one fixed shared17 coefficient event"):
+-        numerical,numerical_pin=lp_once(spec,runtime,core,problem)
+-    out["numerical"]=numerical_pin
+-    if not numerical["candidate_available"]:
+-        out["reason"]="one frozen numerical LP produced no candidate; no retry"
+-        return out
+     try:
++        with runtime.phase("joint_checkpoint","one F32 endpoint and complete exact original theta0 radius"):
++            candidate_raw,edit=core.write_bias_set(seed["seed_raw"],seed["origin_raw"],
++                seed["layout"],selection,runtime.check)
+-        candidate_raw,edit=core.write_one_row(seed["seed_raw"],seed["origin_raw"],seed["layout"],
+-                                             event["pixel"],numerical["delta"])
+     except ValueError as failure:
++        out["reason"]="one actual joint F32 endpoint rejected before candidate model evaluation"
+-        out["reason"]="one actual F32 endpoint rejected before model evaluation"
+         out["endpoint_rejection"]=str(failure)
+         return out
+     candidate_layout=dict(seed["layout"],sha256=sha(candidate_raw))
+     edit.update(policy_frozen_to_common_seed=True,protected_original_bytes=True,
+                 common_seed_sha256=core.SEED,original_theta0_sha256=core.ORIGIN)
++    checkpoint=runtime.write("checkpoints/head_bias_joint.f32le",candidate_raw)
++    layout_pin=runtime.json("checkpoints/head_bias_joint.layout.json",candidate_layout)
++    edit_pin=runtime.json("checkpoints/head_bias_joint.edit.json",edit)
+-    checkpoint=runtime.write("checkpoints/head_event.f32le",candidate_raw)
+-    layout_pin=runtime.json("checkpoints/head_event.layout.json",candidate_layout)
+-    edit_pin=runtime.json("checkpoints/head_event.edit.json",edit)
+     row=dict(label="mean_lambda_1",arm="mean",step="lambda_1",checkpoint=checkpoint,
+         layout=layout_pin,edit_file=edit_pin,edit=edit)
+     out.update(frozen_single_endpoint=dict(checkpoint=checkpoint,layout=layout_pin,edit=edit_pin),
++        selected_rows=selection["selected_count"],compatibility_label_is_objective_arm_claim=False)
++    with runtime.phase("probe152","actual joint whole-head bytes, selected-coordinate errors and128 SSE"):
++        probe,guard=probe_candidate(runtime,modules,core,candidate_raw,candidate_layout,
++                                     observations,selection)
+-               compatibility_label_is_objective_arm_claim=False)
+-    with runtime.phase("probe152","actual changed head and unchanged early bytes"):
+-        probe,guard=probe_candidate(runtime,modules,core,candidate_raw,candidate_layout,observations,event)
+     out["probe_guard"]=guard
+     if not guard["passed"]:
++        out["reason"]="one actual joint F32/codec probe failed; no row deletion, rescan or retry"
+-        out["reason"]="actual F32/codec probe rejected the single frozen proposal"
+         return out
++    with runtime.phase("original96","one complete original eight-context evaluation"):
++        actual=single_actual_candidate(runtime,modules,core,seed,row,records,observations,
++                                        probe,selection,baseline)
+-    with runtime.phase("original96","one complete original whole-tree evaluation"):
+-        actual=single_actual_candidate(runtime,modules,core,seed,row,records,observations,probe,event,baseline)
+     out.update(actual)
++    target=16*fraction(pilot["old_NDU_interval"][1])
++    actual_lower=fraction(actual["comparison"]["implicit_cubic_q8over9"]["difference_interval"][0])
++    feasible=actual["warm_scientific_accepted"]
++    out["larger_gain_goal"]=dict(available=True,multiplier=16,
++        reference_N6_difference_interval=pilot["old_NDU_interval"],
++        required_actual_NDU_difference_lower=pair(target),
++        observed_actual_NDU_difference_lower=pair(actual_lower),
++        interval_condition=actual_lower>=target,original_scientific_feasible=feasible,
++        met=bool(feasible and actual_lower>=target),
++        separate_from_original96_scientific_feasibility=True,
++        proposal_score_used_as_actual_gain=False)
++    out["status"]="warm_accepted_pending_cold" if feasible else "complete_no_accepted_update"
++    out["reason"]=("original96 and actual joint guards passed; larger-gain target reported separately; cold required"
++                   if feasible else "actual original96/structure/Q32/objective gate did not accept")
+-    out["warm_scientific_accepted"]=actual["warm_scientific_accepted"]
+-    out["status"]="warm_accepted_pending_cold" if out["warm_scientific_accepted"] else "complete_no_accepted_update"
+-    out["reason"]="all actual guards passed; independent cold replay still required" if out["warm_scientific_accepted"] else "actual original96/structure/Q32/objective gate did not accept"
+     return out
+ 
+ def publish(runtime,modules,result,status,error,input_sha,code):
+@@ -399,10 +429,10 @@
+     need(decode_entered<=976 and model_head_entered<=912,"whole pilot original operation caps")
+     calls.update(total_actual_codec_decode_entered=decode_entered,
+         total_actual_codec_decode_returned=decode_returned,total_actual_model_head_entered=model_head_entered,
++        new_VJP=0,new_LP=0,raw_encoder_forwards=0,heldout_contexts=0,
+-        new_VJP=0,raw_encoder_forwards=0,heldout_contexts=0,
+         all_parameter_reconstruction_and_integer_scan_CPU_in_shared_cgroup=True)
+     runtime.json("ACTUAL_OPERATION_COUNTS.json",calls)
++    timing=dict(schema="joint-video-bias-runtime.v1",whole_cgroup_CPU_seconds=runtime.cpu(),
+-    timing=dict(schema="one-head-event-runtime.v1",whole_cgroup_CPU_seconds=runtime.cpu(),
+         wall_seconds_since_entry=time.monotonic()-START,process_CPU_seconds=time.process_time(),
+         child_rusage_CPU_seconds=resource.getrusage(resource.RUSAGE_CHILDREN).ru_utime+
+                                 resource.getrusage(resource.RUSAGE_CHILDREN).ru_stime,
+@@ -427,7 +457,7 @@
+     def alarm(_signal,_frame): raise RuntimeError("fixed original warm CPU/wall boundary")
+     signal.signal(signal.SIGALRM,alarm);signal.signal(signal.SIGXCPU,alarm)
+     try:
++        need(Path(args.input)==ROOT/"INPUT.json" and Path(__file__).resolve()==ROOT/"source"/"run_joint_bias.py",
+-        need(Path(args.input)==ROOT/"INPUT.json" and Path(__file__).resolve()==ROOT/"source"/"run_head_event.py",
+              "one new frozen task and entrypoint")
+         raw=regular(args.input,262144)
+         need(sha(raw)==args.input_sha256,"complete frozen INPUT hash")
+@@ -435,30 +465,33 @@
+         need(spec["schema"]==SCHEMA and spec["phase"]=="warm" and Path(spec["task_root"])==ROOT
+              and Path(spec["output_root"])==ROOT/"actual_one" and spec["cpu_affinity"]==[5],
+              "fixed single warm pilot")
++        need(spec["event_plan"]==dict(bias_only=True,minimum_rows=16,maximum_rows=1024,
++             finite_pixels=12288,early_video_calls=24,terminal_video_calls=128,
++             baseline_video_heads=152,candidate_probe_heads=152,full_candidate_heads=608,
++             full_candidate_trees=8,original_quality_gates=96,LP_calls_maximum=0,
++             actual_candidates_maximum=1,gradients=0,heldout_contexts=0,raw_encoder_forwards=0,
+-        need(spec["event_plan"]==dict(shared_video_row_words=17,finite_pixels=12288,
+-             early_video_calls=24,terminal_video_calls=128,baseline_video_heads=152,
+-             candidate_probe_heads=152,full_candidate_heads=608,full_candidate_trees=8,
+-             original_quality_gates=96,LP_calls_maximum=1,actual_candidates_maximum=1,
+-             gradients=0,heldout_contexts=0,raw_encoder_forwards=0,
+              early_payload_bytes_must_be_exact=True,all_terminal_SSE_nonincrease=True,
++             all_selected_coordinate_errors_nonincrease=True,all_unselected_coordinates_exact=True,
+              all_actual_Q32_nondecrease=True,one_positive_probability_Q32_strict=True,
++             original_radius=["1","8"],joint_step_L2_cap=["21","256"],
++             original_thetaF_is_only_seed=True,no_post_probe_reselection=True,
++             larger_NDU_gain_multiplier=16,automatic_adoption=False),"frozen finite joint plan")
+-             original_radius=["1","8"],automatic_adoption=False),"frozen finite event plan")
+         old_runner=spec["sources"]["run_common_theta.py"]
+         need(Path(old_runner["path"])==OLD_ROOT/"source"/"run_common_theta.py","fixed original runtime library")
+         original=pin_read(old_runner)
++        R=library("joint_bias_original_runtime_library",original,old_runner["path"])
+-        R=library("head_event_original_runtime_library",original,old_runner["path"])
+         R.START=START  # Count entry and wrapper work as well as original Runtime phases.
+         need(spec["budget"]==R.BUDGETS["warm"],"unchanged original warm budgets")
+         signal.setitimer(signal.ITIMER_REAL,R.BUDGETS["warm"]["work_wall"])
+         resource.setrlimit(resource.RLIMIT_CPU,(930,931));resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+         runtime=R.Runtime(spec,raw);runtime.remember(old_runner["path"],original)
+         R.admit_private_tmp(runtime)
++        need(set(spec["event_sources"])=={"joint_bias_core.py","run_joint_bias.py"},"only two new numerical sources")
+-        need(set(spec["event_sources"])=={"head_event_core.py","run_head_event.py"},"only two new numerical sources")
+         event_bodies={}
+         for name,pin in spec["event_sources"].items():
+             need(Path(pin["path"])==ROOT/"source"/name,"new frozen source location")
+             event_bodies[name]=runtime.read_pin(pin)
++        core=library("joint_bias_core",event_bodies["joint_bias_core.py"],ROOT/"source"/"joint_bias_core.py")
+-        core=library("head_event_core",event_bodies["head_event_core.py"],ROOT/"source"/"head_event_core.py")
+         modules=load_originals(spec,runtime,R)
+         seed,bank_pin=R.admit_with_decode_cost(spec,runtime,modules)
+         need(seed["rho_numerator"]==84,"same accepted exact original radius allowance")

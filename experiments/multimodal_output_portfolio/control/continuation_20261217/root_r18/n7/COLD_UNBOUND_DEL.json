@@ -1,0 +1,104 @@
+{
+  "schema": "N7.joint-bias-unbound-cold-delivery.v1",
+  "status": "UNBOUND_NOT_EXECUTABLE_NO_PROCESS",
+  "payloads": [
+    {
+      "name": "source/run_joint_bias_cold.py",
+      "bytes": 27620,
+      "sha256": "18f480661f125990aaba2d3e09e9ca206c362ef18e5a8036eadf74fe4246b340",
+      "git_blob": "2b1034a7f194b3458d86710ea54a0fe196a5a9a5",
+      "key": "N7/cold_runner",
+      "normal_fullfetch": true
+    },
+    {
+      "name": "INPUT.template.json",
+      "bytes": 22239,
+      "sha256": "d61bf664ec7684f59474a2c6f540596117f10fec2ebe502d5acb1819a264f3dd",
+      "git_blob": "6dc29e1e93ffdb0f98b250c60e50b9d54bf16127",
+      "key": "N7/cold_input_template",
+      "normal_fullfetch": true
+    },
+    {
+      "name": "ROOT_BOOTSTRAP.py",
+      "bytes": 7725,
+      "sha256": "6a54b13e2de56963c1c2bcac43a8bd7def6ff09bb2308b5e049087e8168d6401",
+      "git_blob": "d83535e4a8e87d1e29ba97c3cdd2e8ac76a3dfc8",
+      "key": "N7/cold_bootstrap",
+      "normal_fullfetch": true
+    },
+    {
+      "name": "bind_joint_bias_cold.js",
+      "bytes": 13668,
+      "sha256": "544151b431cee88613828e20157755a528ee2a1c688ce69454b55bd0ed61e25a",
+      "git_blob": "fb1e1609211fd6e3b11f6892271f2007faa4ea2e",
+      "key": "N7/cold_binder",
+      "normal_fullfetch": true
+    },
+    {
+      "name": "STATIC_CHECKS.json",
+      "bytes": 3653,
+      "sha256": "8aed7f71fe8e8bd7ab1c896a82b0f7aa6d8c588b56a124e3a5bac10d0e5af56d",
+      "git_blob": "9cde2f0dc3c812c354062b30dff994f0c88eb083",
+      "key": "N7/cold_static_checks",
+      "normal_fullfetch": true
+    }
+  ],
+  "payload_count": 5,
+  "payload_bytes": 74905,
+  "warm_source_delivery": "13cf217d6d4e290c2d13d5797cdca34b243dee43",
+  "warm_original_input": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/INPUT.json",
+    "bytes": 21099,
+    "sha256": "d543c5429d49bfaa0e1cf5469c7eaa2679079f555604c3ca1c05f0689cce44c6",
+    "git_blob": "c38adcbdd403bbc9150f18234bd74191e71f7043"
+  },
+  "warm_libraries": {
+    "joint_bias_core.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/source/joint_bias_core.py",
+      "bytes": 21730,
+      "sha256": "db6de504583f3a49935083e0d7233df21ab8d0806e825cff5d1806e5c0463685",
+      "git_blob": "70f073cf80b9fd8cbb360907274ba2d7f080ba8a"
+    },
+    "run_joint_bias.py": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-v1/source/run_joint_bias.py",
+      "bytes": 34411,
+      "sha256": "37131773acb9ef1db058cbde9ac763873a5824b24d5184646ee3ba94234b0385",
+      "git_blob": "7d01fdbf6f9874e304b9cf5b9bf0daee9f0f546f"
+    }
+  },
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-head-bias-joint-cold-v1",
+  "warm_run": null,
+  "binder_interface": "bindJointBiasCold(templateText,coldRunnerText,bootstrapText,actualWarmInputText,actualWarmResultText,actualWarmManifestText,actualOriginalTerminalVerifiedByROOT,actualWarmRuntimeText)",
+  "late_binding_rule": "Only actual accepted original N7 warm RESULT/MANIFEST/RUNTIME and original H terminal can bind. Returned INPUT/bundle/PROCESS are computed metadata, not native receipts; ROOT normal-creates/full-fetches and reviews before unique original cold dispatch. A failed warm must not produce a cold launch.",
+  "cold_rules": {
+    "new_candidates": 0,
+    "new_event_selection": 0,
+    "new_chart": 0,
+    "new_LP": 0,
+    "new_VJP": 0,
+    "represented_frozen_endpoint_reconstructions": 1,
+    "actual_heads": 912,
+    "actual_decode": 976,
+    "whole_scientific_byte_comparisons": 16,
+    "complete_original_row_menus_read": 6,
+    "original_quality_gates": 96,
+    "actual_leaf_Q32_positions": 584,
+    "same_thetaF_and_original_theta0_radius": true,
+    "larger_gain_goal_independently_reconciled": true,
+    "heldout": 0,
+    "adoption": false
+  },
+  "resource_semantics": "Original300CPU/420wall work,320/460 publication,470s H,2GiB/swap0/CPU5/nice15; privateTMP. Unexposed final H resource values remain null with explicit reason, and separately bound RUNTIME remains prepublication.",
+  "author": {
+    "normal_Git_only": true,
+    "Python_compile": 0,
+    "H": 0,
+    "native": 0,
+    "models": 0,
+    "LP": 0,
+    "VJP": 0,
+    "refs": 0,
+    "positive_synthetic_receipts": 0
+  },
+  "remaining": "Actual N7 warm result and independent source peer; no actual cold request or success claim exists."
+}

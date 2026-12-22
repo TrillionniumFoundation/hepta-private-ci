@@ -1,0 +1,483 @@
+{
+  "schema": "hepta.audit.b67.findings.v1",
+  "source_commit": "9b849ab60cb26677831b3fcac409317093e9585e",
+  "source_tree": "87bc796d1993c52fb13ebd1a45edd7b0cc446af2",
+  "scope_blob": "328f427a39fcc4eb3d5b24dcf32d552d17fed142",
+  "finding_count": 7,
+  "status": "static_source_confirmed_native_unverified",
+  "native_execution": 0,
+  "H": 0,
+  "ref_changes": 0,
+  "findings": [
+    {
+      "id": "B67-01",
+      "status": "static_source_confirmed_native_unverified",
+      "path": "tools/hepta-engineering-control/control_engineering_v2/git_security.py",
+      "git_blob": "dfa1b823b1dda596e598af4eb365a4549b8a4300",
+      "ranges": [
+        [
+          14,
+          25
+        ],
+        [
+          28,
+          51
+        ]
+      ],
+      "native_execution": 0,
+      "previous_candidate_id": "B67-CANDIDATE-01",
+      "title": "Git reads inherit repository selectors despite a hermetic-read contract",
+      "priority": "P1_before_source_admission_is_treated_as_isolated",
+      "impact": "Source, working-tree and remote observations may address ambient Git repository/index/config state rather than only the explicit root. Output checks after capture also do not enforce a live stream memory cap; this secondary availability limitation is not a distinct cryptographic issue.",
+      "reasoning": "git_environment copies all os.environ and overrides only five variables; no removal of GIT_DIR, GIT_WORK_TREE, GIT_INDEX_FILE or the environment config-count/key/value family exists. Relevant evidence and envelope admission callers use run_git directly. Deployment inventory and W0 use an even less isolated helper.",
+      "support": [
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+          "git_blob": "c745e071a2e669d5e1d984c03b92dd1f13ae1e54",
+          "lines": [
+            144,
+            169
+          ]
+        },
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/evidence.py",
+          "git_blob": "b3022b17f6a4310a27f6a1355af9305164a86fd0",
+          "lines": [
+            141,
+            155
+          ]
+        },
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+          "git_blob": "2e227293eb8359ca7df7c7397df3621c9641927c",
+          "lines": [
+            419,
+            430
+          ]
+        },
+        {
+          "path": "tools/hepta-engineering-control/deployment_inventory.py",
+          "git_blob": "0216b4fcf68b61049595495b4419f0b0a98cd05c",
+          "lines": [
+            58,
+            65
+          ]
+        },
+        {
+          "path": "tools/hepta-engineering-control/w0_snapshot.py",
+          "git_blob": "b58f96ec2ac2eb8da345154fd4dc9a1293654caa",
+          "lines": [
+            111,
+            115
+          ]
+        }
+      ],
+      "gate": "Two disposable local repositories and distinct indices: invoke public source admission/evidence with the intended root and ambient selectors pointing at the other repository. Require intended-root observations or a deterministic refusal; preserve a clean positive control. Exercise each selector/config family independently without modifying user global configuration. Separately test oversized stdout/stderr with bounded retained memory if a hard output cap is claimed.",
+      "fix": "Use a deliberately specified Git environment/configuration policy at every admission/evidence/inventory call, preserving only required unrelated environment entries. Bound captured output while reading when promising a hard memory cap.",
+      "limits": "No ambient-redirection native experiment was run. This is a source-identity/integration defect candidate supported by exact source flow; it is not an attack on Git object hashes or signature algorithms."
+    },
+    {
+      "id": "B67-02",
+      "status": "static_source_confirmed_native_unverified",
+      "path": "tools/hepta-engineering-control/control_engineering_v2/control_plane.py",
+      "git_blob": "cc02bfc1201096d60b66014d97d53b79e1499d60",
+      "ranges": [
+        [
+          83,
+          99
+        ],
+        [
+          327,
+          365
+        ],
+        [
+          393,
+          404
+        ]
+      ],
+      "evidence_schema": {
+        "path": "tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql",
+        "git_blob": "2fc6e24d9830513fc348004a8c2896434f2c6fce",
+        "ranges": [
+          [
+            23,
+            23
+          ],
+          [
+            63,
+            63
+          ],
+          [
+            76,
+            78
+          ],
+          [
+            100,
+            108
+          ]
+        ]
+      },
+      "native_execution": 0,
+      "previous_candidate_id": "B67-CANDIDATE-02",
+      "title": "Schema comparison normalizes case-sensitive SQL literals",
+      "priority": "P1_before_store_schema_integrity_is_claimed",
+      "impact": "An empty current-version store with a changed state CHECK literal can compare equal to the expected definition and later reject the legitimate state or permit a different state. Literal whitespace and quoted contents are also changed by whole-statement normalization.",
+      "reasoning": "_normalize_schema_sql strips IF NOT EXISTS and applies split/join and lower to the entire SQL string; _schema_manifest compares that normalized result, including CHECK literals such as 'active'. The included pure-JS witness demonstrates exact normalization equality for differently cased literal text; no SQLite result is invented.",
+      "support": [
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/SCHEMA.sql",
+          "git_blob": "2fc6e24d9830513fc348004a8c2896434f2c6fce",
+          "lines": [
+            18,
+            29
+          ]
+        },
+        {
+          "path": "tools/hepta-engineering-control/test_consolidated_engineering.py",
+          "git_blob": "bbae5d6f4c8405c1a09d5635fad61900be96222b",
+          "lines": [
+            148,
+            167
+          ]
+        }
+      ],
+      "gate": "Create a fresh isolated version-10 schema from the exact source with only one state literal's case changed, leaving metadata and other objects unchanged. Reopening must reject store_schema_definition_mismatch before mutations. Keep an untouched positive control and the existing operator/range drift regressions.",
+      "fix": "Normalize SQL tokens without altering quoted literal/identifier content, or compare a verified exact canonical definition with narrowly justified SQLite spelling transformations.",
+      "limits": "No SQLite interpreter or regression was executed here; source comparison and finite text witness only."
+    },
+    {
+      "id": "B67-03",
+      "status": "static_source_confirmed_native_unverified",
+      "path": "tools/hepta-engineering-control/control_engineering_v2/worker_lifecycle.py",
+      "git_blob": "10fba38fc3f69270f898b953894ebd5c965f0abc",
+      "ranges": [
+        [
+          241,
+          248
+        ],
+        [
+          426,
+          434
+        ]
+      ],
+      "counterpart": {
+        "path": "tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+        "git_blob": "c745e071a2e669d5e1d984c03b92dd1f13ae1e54",
+        "ranges": [
+          [
+            360,
+            367
+          ],
+          [
+            447,
+            451
+          ]
+        ]
+      },
+      "native_execution": 0,
+      "previous_candidate_id": "B67-CANDIDATE-03",
+      "title": "Unsorted multi-skill workers register and plan but fail claim identity",
+      "priority": "P2_functional_worker_liveness",
+      "impact": "A valid worker with skills ('zeta','alpha') can register with the sorted profile, appear in a plan whose same skills retain caller order, then fail worker_profile_drift on claim even though eligibility treats skills as a set.",
+      "reasoning": "Registration hashes tuple(sorted(receipt.skills)); normalized plan worker rows preserve asdict(worker).skills; claim reconstructs tuple(plan_worker.skills) without sorting. Existing worker/product tests use one skill and do not exercise the mismatch.",
+      "support": [
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+          "git_blob": "c745e071a2e669d5e1d984c03b92dd1f13ae1e54",
+          "lines": [
+            360,
+            367
+          ]
+        },
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/orchestration.py",
+          "git_blob": "c745e071a2e669d5e1d984c03b92dd1f13ae1e54",
+          "lines": [
+            447,
+            451
+          ]
+        },
+        {
+          "path": "tools/hepta-engineering-control/test_worker_lifecycle.py",
+          "git_blob": "caa8a8f49cd8b671010632e616dcdcfac2000e87",
+          "lines": [
+            1,
+            559
+          ]
+        },
+        {
+          "path": "tools/hepta-engineering-control/test_product_runtime.py",
+          "git_blob": "f6b217be6f1f64e3d8f5c1298f6519eb27ae63f6",
+          "lines": [
+            1,
+            219
+          ]
+        }
+      ],
+      "gate": "Use one signed two-skill worker in both orderings with otherwise identical paths/capacity; issue/plan/claim a real temporary-store assignment. Both semantic profiles must claim, while a genuinely added/removed skill still rejects. Retain signature verification over original receipt bytes.",
+      "fix": "Apply one canonical skill-set representation to registration, persisted plan profile and claim comparison, without rewriting signed receipt bytes.",
+      "limits": "The finite JSON-profile witness is static; no signature fixture, SQLite path or native lifecycle was run."
+    },
+    {
+      "id": "B67-04",
+      "status": "static_source_confirmed_native_unverified",
+      "path": "tools/hepta-engineering-control/control_engineering_v2/sandbox_control.py",
+      "git_blob": "66c3540f33f2fc1456176cf4970781dfddb6c5e8",
+      "ranges": [
+        [
+          166,
+          175
+        ]
+      ],
+      "counterpart": {
+        "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+        "git_blob": "2e227293eb8359ca7df7c7397df3621c9641927c",
+        "ranges": [
+          [
+            1270,
+            1292
+          ]
+        ]
+      },
+      "native_execution": 0,
+      "additional_source": {
+        "path": "tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+        "git_blob": "60fef0290956f7f064c8e61264cc10e5cfdd2702",
+        "range": [
+          126,
+          129
+        ]
+      },
+      "previous_candidate_id": "B67-CANDIDATE-04",
+      "title": "Public sandbox and mutation wrappers exhaust iterables before bounds",
+      "priority": "P2_bounded_controller_liveness",
+      "impact": "Large or nonterminating outer/inner iterables can consume unbounded resources before host admission or the candidate's MAX_CHECKS and argument limits. This bypasses the intended bounded-consumer behavior through valid Python API entry points.",
+      "reasoning": "SandboxCoordinator.execute and run_mutation_testing both use tuple(tuple(item) for item in checks). Only later sandbox_candidate calls bounded_tuple(checks, MAX_CHECKS) and verifies Sequence/argument bounds.",
+      "support": [
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+          "git_blob": "60fef0290956f7f064c8e61264cc10e5cfdd2702",
+          "lines": [
+            119,
+            129
+          ]
+        },
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+          "git_blob": "2e227293eb8359ca7df7c7397df3621c9641927c",
+          "lines": [
+            1270,
+            1292
+          ]
+        },
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/cli.py",
+          "git_blob": "9c58f1a277d5d9c2a3f92ea275d7509e5c3f6447",
+          "lines": [
+            1,
+            199
+          ]
+        }
+      ],
+      "gate": "Use finite instrumented iterators that count consumption and deliberately throw if read past MAX_CHECKS+1; require a stable bound error, no sandbox entry and no lease acquisition. Reject a non-Sequence inner generator without exhausting it; add one legal maximum-size positive control.",
+      "fix": "Share the bounded check-normalization function across public wrapper paths and validate inner Sequence shape before copying; do not fully materialize untrusted iterables first.",
+      "limits": "CLI input has a separate 2 MiB cap, but the Python API remains affected. No intentionally infinite iterator was executed."
+    },
+    {
+      "id": "B67-05",
+      "status": "static_source_confirmed_native_unverified",
+      "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+      "git_blob": "2e227293eb8359ca7df7c7397df3621c9641927c",
+      "ranges": [
+        [
+          828,
+          932
+        ],
+        [
+          1303,
+          1307
+        ],
+        [
+          1355,
+          1426
+        ]
+      ],
+      "native_execution": 0,
+      "previous_candidate_id": "B67-CANDIDATE-05",
+      "title": "Controller wall budget omits streaming and final verification deadlines",
+      "priority": "P2_end_to_end_runtime_bound",
+      "impact": "Blocking cat-file reads may exceed the declared wall budget, and a successful last check followed by slow post-verification can produce passed=true after elapsed time exceeds wall_time_seconds. Per-child process limits do not establish total controller liveness.",
+      "reasoning": "Materialization blocks on stdout readline/read before the only wait(timeout=60); wall remaining is checked before each check. The post-check source/tree scans and final Git read precede receipt creation without a final budget decision. Temporary-directory cleanup occurs during context exit after the receipt is constructed.",
+      "support": [
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+          "git_blob": "2e227293eb8359ca7df7c7397df3621c9641927c",
+          "lines": [
+            828,
+            932
+          ]
+        },
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+          "git_blob": "2e227293eb8359ca7df7c7397df3621c9641927c",
+          "lines": [
+            1355,
+            1446
+          ]
+        },
+        {
+          "path": "tools/hepta-engineering-control/test_candidate_resource_limits.py",
+          "git_blob": "6745f03dd2a5de6e3b797e1deba52094c63ef6b9",
+          "lines": [
+            1,
+            88
+          ]
+        },
+        {
+          "path": "tools/hepta-engineering-control/test_sandbox_control.py",
+          "git_blob": "c5a04747949006754034a522fdc03479dd5d02d2",
+          "lines": [
+            1,
+            145
+          ]
+        }
+      ],
+      "gate": "In an isolated harness, make the finite stream fixture stall before a cat-file record and verify an outer monotonic deadline terminates the owned child. Independently advance a deterministic test clock across the budget only during final verification and require refusal, while a within-budget positive control passes. Record cleanup time separately if the receipt excludes it.",
+      "fix": "Carry a single monotonic deadline through Git streaming, preparation, checks, post-verification and necessary cleanup; distinguish candidate budget from supervisor overhead explicitly.",
+      "limits": "No hanging process or wall-clock experiment was run. The report does not assert a particular real host has exceeded this budget."
+    },
+    {
+      "id": "B67-06",
+      "status": "static_source_confirmed_native_unverified",
+      "path": "tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+      "git_blob": "60fef0290956f7f064c8e61264cc10e5cfdd2702",
+      "ranges": [
+        [
+          97,
+          108
+        ],
+        [
+          176,
+          207
+        ]
+      ],
+      "counterpart": {
+        "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+        "git_blob": "2e227293eb8359ca7df7c7397df3621c9641927c",
+        "ranges": [
+          [
+            381,
+            399
+          ],
+          [
+            1405,
+            1433
+          ]
+        ]
+      },
+      "native_execution": 0,
+      "previous_candidate_id": "B67-CANDIDATE-06",
+      "title": "Mutation gate treats pre-execution infrastructure failure as an oracle kill",
+      "priority": "P1_before_mutation_strength_is_admitted",
+      "impact": "A passing baseline plus a mutant whose check never starts can still yield killed_mutant_ids and MutationTestingReceipt.passed=true. This overstates whether the tests actually discriminate the mutation.",
+      "reasoning": "_run_bounded returns 127 on Popen/preexec failure and explicitly states no candidate instruction ran. A bound rejected receipt containing any nonzero result satisfies _verify_execution, and all rejected mutants are counted as killed.",
+      "support": [
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+          "git_blob": "2e227293eb8359ca7df7c7397df3621c9641927c",
+          "lines": [
+            381,
+            399
+          ]
+        },
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/candidate.py",
+          "git_blob": "2e227293eb8359ca7df7c7397df3621c9641927c",
+          "lines": [
+            1405,
+            1433
+          ]
+        },
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+          "git_blob": "60fef0290956f7f064c8e61264cc10e5cfdd2702",
+          "lines": [
+            97,
+            108
+          ]
+        },
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/mutation_testing.py",
+          "git_blob": "60fef0290956f7f064c8e61264cc10e5cfdd2702",
+          "lines": [
+            176,
+            207
+          ]
+        }
+      ],
+      "gate": "First prove the baseline succeeds through the same coordinator. For a mutant, inject a preexec admission failure and require an indeterminate/infrastructure classification with mutation gate false; separately run a real semantic test failure and require killed. A legitimate program exit 127 must remain distinguishable from failure to enter the program.",
+      "fix": "Propagate a structured execution outcome distinguishing startup/admission/timeout/infrastructure failure from an observed candidate test failure; do not use a numeric-exit-code blacklist as the sole repair.",
+      "limits": "No native mutation run or program-entry observation is claimed."
+    },
+    {
+      "id": "B67-07",
+      "status": "static_source_confirmed_native_unverified",
+      "path": "tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+      "git_blob": "4161735b10d881bda82dce3bd05b331e72bddb02",
+      "ranges": [
+        [
+          422,
+          457
+        ],
+        [
+          215,
+          257
+        ]
+      ],
+      "native_execution": 0,
+      "previous_candidate_id": "B67-CANDIDATE-07",
+      "title": "Published queue contents are not bound to the persisted orchestration plan",
+      "priority": "P1_immutable_plan_binding",
+      "impact": "A self-consistent caller plan with altered assignments/order/merge queue but the old base_schedule_digest can publish different items under an unchanged persisted orchestration generation. Later context hashing binds both records separately but does not check derivation.",
+      "reasoning": "publish_integration_queue queries only the persisted semantic_digest and compares it to the caller's digest field, then validates caller-supplied components against each other. integration_context_binding validates stored queue and plan digests independently, without comparing queue item/order to the plan.",
+      "support": [
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+          "git_blob": "4161735b10d881bda82dce3bd05b331e72bddb02",
+          "lines": [
+            422,
+            457
+          ]
+        },
+        {
+          "path": "tools/hepta-engineering-control/control_engineering_v2/integration_controller.py",
+          "git_blob": "4161735b10d881bda82dce3bd05b331e72bddb02",
+          "lines": [
+            215,
+            257
+          ]
+        },
+        {
+          "path": "tools/hepta-engineering-control/test_integration_controller.py",
+          "git_blob": "71f69fdc5a4d62a8ea4b9779bf313ce38dcebf12",
+          "lines": [
+            1,
+            602
+          ]
+        }
+      ],
+      "gate": "Persist a valid plan with two independent selected packages. Pass a self-consistent reordered caller EngineeringPlan retaining the original generation/digest; publication must reject before a queue or audit mutation. Exact persisted-plan publication and replay must still pass. Include an altered membership case.",
+      "fix": "Derive queue contents directly from the validated persisted plan_json, or reconstruct and compare the complete canonical relevant caller plan to stored contents before publication.",
+      "limits": "This does not by itself grant merge/release authority or defeat an external signature; the defect concerns the claimed immutable plan-to-queue relationship. Native reproduction remains pending."
+    }
+  ],
+  "not_promoted_to_findings": [
+    "Fresh coordinator instances still share the same per-UID host flock slots.",
+    "Claim and heartbeat deadlines cap the envelope expiry, so a longer lower-level lease does not prove work beyond authorization.",
+    "Changed lease frontier on replay is an intentional conflict, not a replay bug.",
+    "The public sealed closure path corrects the legacy record-time identity issue.",
+    "Raw reconciliation is an internal owner primitive and is not package-exported; no signature-bypass claim is made.",
+    "Audit snapshot consistency under concurrent writes remains an explicit runtime precondition to verify, not a reproduced defect.",
+    "Reference signing fixtures and source inventory do not establish live HA, external integration observation, HSM or production deployment."
+  ]
+}

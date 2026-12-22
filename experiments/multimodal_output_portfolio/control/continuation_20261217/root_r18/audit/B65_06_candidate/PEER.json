@@ -1,0 +1,102 @@
+{
+  "schema": "b65_06_independent_static_peer_v1",
+  "reviewer": "independent_review",
+  "disposition": "accepted_for_native_validation_no_static_blocker",
+  "baseline": {
+    "git_blob": "014dba8dba70170d677bcb563f2dcae554b1e7a3",
+    "bytes": 70135
+  },
+  "candidate": {
+    "bytes": 70878,
+    "sha256": "de5a712e27ce034b5ff6fcd6f8f6eaf24632eb580d00150defe9f284004622d3",
+    "git_blob": "bf0f897a5a6e3569ed3c51652a6ac0f7bc055557"
+  },
+  "new_tests": {
+    "bytes": 3325,
+    "sha256": "9c31305972b7a42695010a23b5fa4e405b2d450f4a1bd98b579250e2c95058f1",
+    "git_blob": "14ee5193b74a03b3e79d99988a313458f2bb6f51"
+  },
+  "fixture": {
+    "bytes": 46570,
+    "sha256": "396a2f49466ea3ca1149df523feecd3466090940b03679f0664edd28ab771f29",
+    "git_blob": "bc249f006ca06c5e0a0e7428aa9bed957506be6e"
+  },
+  "all_objects_normal_fullfetch": true,
+  "read_ranges": {
+    "candidate": [
+      [
+        99,
+        205
+      ],
+      [
+        197,
+        395
+      ],
+      [
+        661,
+        701
+      ],
+      [
+        765,
+        919
+      ],
+      [
+        918,
+        1002
+      ],
+      [
+        1317,
+        1395
+      ],
+      [
+        1445,
+        1558
+      ]
+    ],
+    "fixture": [
+      [
+        1,
+        215
+      ]
+    ],
+    "new_tests": [
+      [
+        1,
+        80
+      ]
+    ]
+  },
+  "review_scope": "Exact 15-line addition plus affected evidence/currentness/migration flow, fixture setup/helpers and all three new tests; not a new full semantic audit of the entire script or fixture.",
+  "exact_delta": {
+    "insertion_lines": [
+      115,
+      129
+    ],
+    "inserted_lines": 15,
+    "all_other_bytes_unchanged": true,
+    "independent_JS_inverse_to_baseline": true
+  },
+  "findings": [
+    "Both explicit binding keys now enter canonical evidence_paths before checked_source_path/existence validation; no wildcard, CI-report glob, weakened test or identity fallback was added.",
+    "verify_source_identity qualification requires these paths tracked and compares observations. exact_blob also includes them in observedAtHead union; development retains intentionally weaker navigation semantics.",
+    "tracked_source_paths/current_source_objects inherit both marker paths. migrate_map refreshes enabled sourceObjects; migrate retains preflight/prepare-before-write. Newly included evidence can legitimately require metadata rebind, never automatic acceptance of stale evidence.",
+    "Untracked-writer test commits map first, creates untracked marker later, proves tracked worktree clean and marker-only validation succeeds; new require_tracked_paths catches the intended old omission.",
+    "Committed-writer test first commits marker and sourceBase, commits bindings and verifies a positive baseline; later marker changes preserve mustContain. Identity drift is the intended rejection.",
+    "Committed-caller test supplies valid productCallers host/caller.rs and candidate-generated sourceObjects before its positive baseline. The distinct extra marker changes later while mustContain remains, avoiding a false regression from missing normal caller fields.",
+    "Fixture uses disposable real Git with isolated GIT environment and hook/signing controls. Cleanup restores patched ROOT. Importing fixture as a module does not collect inherited duplicate tests."
+  ],
+  "native_gates_suggested": [
+    "Run all three new tests against after with real Git fixture, including positive baselines and expected rejections, no skips.",
+    "Run those new tests against before in an isolated control; expected-rejection assertions should fail because the old marker omissions remain accepted.",
+    "Run existing source-identity/mapping tests after. Whole-repository current qualification remains separate and must resolve independently identified stale mapping metadata."
+  ],
+  "limits": {
+    "Python_executed": false,
+    "native_tests_run": 0,
+    "H_calls": 0,
+    "ref_updates": 0,
+    "new_formal_coverage": 0,
+    "current_R17_head_path_binding_independently_fetched": false
+  },
+  "remaining_issue": "No static blocker identified in this delta; other B65 findings and B66 identity drift remain independent."
+}
