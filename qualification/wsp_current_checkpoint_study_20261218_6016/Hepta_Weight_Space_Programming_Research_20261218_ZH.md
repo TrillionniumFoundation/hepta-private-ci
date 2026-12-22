@@ -92,7 +92,7 @@ WeightCode 已审作者代码固定到 Gen-Verse/Weight-Intelligence 的 297c24d
 
 完整原件50成员、展开460283B；私有归档Hepta_ICL_Capital_Replay_V1_Failure_Complete_20261220.private.zip为132830B，SHA256 d3595ad9db8359220ddbadbf36e1771a10f19de8d6fdaf50c605900b04a988c1，位于根节点已保全的ROG同任务complete_failure_v71目录。此状态来自根节点完整工具/产物收取通知；准备包只绑定源码协议，不能代替失败原件。
 
-公开入口继承了什么文件上限、正常API是否允许这项模型/依赖大小，仍需只读核查。当前不能把private CPU的4MiB门直接当作public任务根因，更不能绕过或改写guard继续。即使后继在新明确合同下完成回放，也只测量作者公开补丁；新的GPT生成、搜索总预算与新holdout仍是独立剩余工作。
+后续只读审计已绑定本次实际 profile：公开 runner 把 max_artifact_bytes=32MiB 同时用作子进程 RLIMIT_FSIZE 的软硬上限，worker 和 pip 继承该限制。这一源码机制与原 wheel 失败吻合；本次没有保存子进程 getrlimit 的直接测量。现有另一正规 profile 为128MiB，仍小于冻结模型988097824B；统一 router 尚未暴露大工作文件与回传产物分别限额的合同。现已开始准备独立版本的正常资源接口修复，尚未更改已安装 release、旧请求或硬限制。Kaggle同次正常观察三个已配置账号均HTTP_ERROR/ready=false，不能推断永久不可用。[RUNTIMEFILE]即使后继在新明确合同下完成回放，也只测量作者公开补丁；新的GPT生成、搜索总预算与新holdout仍是独立剩余工作。
 
 ## 四、实际方法比较：求解正确、存储正确、质量改善是三件事
 
@@ -453,3 +453,5 @@ HCSN48行八维读出则显示另一种限制：原条件数下界超过1.426×1
 [GROUPED]: ../wsp_research_continuation_20261220_v71_6016/Grouped_State_Weight_Edit_Feasibility_ZH.md
 
 [ICLFAIL]: ../wsp_research_continuation_20261220_v71_6016/icl_capital_replay_v1_failed/ACTUAL_FAILURE_SUMMARY.public.json
+
+[RUNTIMEFILE]: ../wsp_research_continuation_20261220_v71_6016/Hepta_Public_Colab_File_Cap_Readonly_Review_V71_ZH.md
