@@ -2240,3 +2240,6 @@ fn target_host_hnmf_receipt_alternating_outside_support() {
         "{{\"schema\":\"hepta.memory-retrieval.target-host.v1\",\"phase\":\"hnmf-receipt-alternating\",\"pairs\":20,\"active_nodes\":448,\"support_events\":229376,\"receipt_digest\":\"{digest}\",\"flat_us\":{flat_us:?},\"streamed_us\":{streamed_us:?}}}"
     );
 }
+
+#[path = "engram_resource_budget_tests.rs"]
+mod resource_budget_tests;
