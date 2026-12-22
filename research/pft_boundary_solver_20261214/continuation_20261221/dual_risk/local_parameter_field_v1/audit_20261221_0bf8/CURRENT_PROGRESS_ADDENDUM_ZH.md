@@ -56,16 +56,24 @@
 
 原 [PROOF_ZH.md](../theory/matched_noise_fbsde_v1/PROOF_ZH.md)、[PROTOCOL.json](../theory/matched_noise_fbsde_v1/PROTOCOL.json)、[check_synthetic.py](../theory/matched_noise_fbsde_v1/check_synthetic.py) 在现场已经存在，证明 SHA256 为 `0cce785eb2a0c18a6e981aa985dbf2b9b76ca4844c40038cade715d7323f662e`。原静态审阅已经讨论匹配扩散指数变换、Gaussian 终端倾斜、FBSDE、乘子方差导数、移位 proposal、有限样本界和计算成本。它也明确修正了任意强控制的路径熵等式假设：一般情形只能使用相应不等式，最优 Markov/规范漂移达到性需满足条件。[原独立静态审阅](../audit/matched_noise_fbsde_review_v1/INDEPENDENT_REVIEW_ZH.md)
 
-本轮 `matched_diffusion_v1` 使用另一实现复核这些关系，并补充精确条件 bridge 律下的动态控制能量积分、伴随鞅均值、终端 score 恒等式及候选策略平方性能差的具体推论。当前本地小算例保存 13 项通过，维数为一、二个二分类 gauge 坐标；普通 F64 求积一致性没有严格误差包围。该目录已将自身定位修正为独立复算与动态验证，不把经典指数变换、现场原推导或匹配噪声子问题再次记为首次理论闭合。[本轮定位和差异](../theory/matched_diffusion_v1/MATCHED_DIFFUSION_FBSDE_ZH.md)、[本地数值记录](../theory/matched_diffusion_v1/RESULTS.json)
+本轮 `matched_diffusion_v1` 使用另一实现复核这些关系，并补充精确条件 bridge 律下的动态控制能量积分、伴随鞅均值、终端 score 恒等式及候选策略平方性能差的具体推论。本地与Colab使用同一科学源码均保存13项通过，维数为一、二个二分类gauge坐标；普通 F64 求积一致性没有严格误差包围。该目录已将自身定位修正为独立复算与动态验证，不把经典指数变换、现场原推导或匹配噪声子问题再次记为首次理论闭合。[本轮定位和差异](../theory/matched_diffusion_v1/MATCHED_DIFFUSION_FBSDE_ZH.md)、[本地数值记录](../theory/matched_diffusion_v1/RESULTS.json)、[Colab结果与释放回执](../theory/matched_diffusion_v1/cloud_v2/EXECUTION_RECEIPT.json)
 
 匹配条件是噪声协方差与控制度量满足指定关系；固定完整损失、共享核和表示仍是输入。显式积分/FBSDE 表示保留高维求值成本，终端 adjoint 也不是已知输出 token 本身。本轮没有由这些算例得到一般 LLM 端点反解或物理去中心化训练的结论。
 
-## 5. 当前仍未闭合的事项
+## 5. 新的G18总体试验与当前完成边界
+
+预注册提交1add7c9固定候选、来源、5391次有放回IID位置和单次条件错误预算1/20，逐文件Git读回之后才执行。原模型任务完整完成5391次观察、690048输入tokens，0个原生支撑命中，13项运行检查通过，父状态与全部绑定身份保持。[原结果](../theory/dense_population_0bf8_v1/run_v1/RESULTS.json)、[原执行回执](../theory/dense_population_0bf8_v1/execution_0bf8/EXECUTION_RECEIPT.json)
+
+本轮另一个只读校验器独立复算5391×33=177903个支撑对：DISTANCES2、ACTIVE、GAIN、GATES四组完整数组逐位一致，43387项检查全部通过，50个有放回重复位置保留。最小距离平方比为2.7372525722451297，精确有理舍入下界约2.7372525722450503>1；所有保存样本均有严格外侧余量。其模型/拟合/抽样调用均为0，内部墙时约.2354秒。[独立结果审阅](../theory/dense_population_0bf8_v1/independent_0bf8/RESULT_REVIEW_ZH.md)
+
+结合冻结G18逐点包络及精确整数设计，这关闭本次固定语料分布、声明算术/IID条件下的E|ΔNLL|≤.01单次统计验收缺口。它不增加新的置信预算，不代表全参数bank或跨分布同时保证。原执行保存了inactive完整logits的哈希及alias/位比较记录，独立读回复算hidden与路由，未重建没有归档的inactive完整logits。
+
+### 当前状态及下一步证据
 
 | 事项 | 目前直接证据与仍缺部分 |
 | --- | --- |
 | 已知输入输出能否唯一恢复全模型权重 | 当前证据是指定表示、度量、支撑和目标下的局部场/控制求解；没有历史全权重唯一识别结果，也没有一般非线性大模型边界逆解。 |
-| Dense G=18 的总体风险保证 | 原 64 行零激活只能支持有限面板结果；旧 G=17、5092 样本的结论不能直接移植。新的冻结统计设计、一次性执行及完整风险假设需另有实证，本补充不将正在准备的 population 工作登记为通过。 |
+| Dense G=18 的本次条件总体风险门 | 已完成5391次新抽样、零命中及43387项独立检查；固定分布和声明算术/IID条件下的单次.01界成立。跨分布、变化backbone和连续bank的同时风险仍需新的分析与预算。 |
 | 学习与跨分布迁移 | 33 步单目标及有限面板保持已有实证；新任务、多用户、非 IID、backbone 改变和支撑重叠尚缺直接结果。 |
 | 高效去中心化训练 | 已有两个物理 owner 的固定 33-cell 求解，但控制器集中，启动/通信成本明显；本次 CPU 批处理没有测跨 owner backbone、反向传播或共同训练。 |
 | 批处理进入真实场路线 | 需要与现有 B=16 比较，并在原 P16、路径、风险门、请求等待和完整成本下验收；B=1 比值不直接给出部署收益。 |
@@ -74,8 +82,16 @@
 
 系统集成、两 owner 与 HIA 的固定版本证据及具体接口见 [旧审计第 2–7 节](AUDIT_ZH.md)。本补充更新现场进度，不扩大旧审计为全组织逐行或全仓测试。
 
-## 6. 归档清单与保留范围
+## 6. 原始论文、当前正文及本地构造的对齐
 
-[COMMIT_FILES_RECOVERY.json](COMMIT_FILES_RECOVERY.json) 是仓库相对路径数组，包含原回收的小文件、回收回执、本补充、固定基线审计及 dense 本轮独立复算文件。原字节文件保持不变；尚未冻结的 population 文件和私有文件不在本清单中。
+本轮另直接审阅 `hepta-papers` 的原稿、journal 正文、相关定理条件和模型实验记录。`main` 的家族卡仍引用9月旧稿并标记 `concept_only`；`journal/jmlr` 的11月正文已有完整优化器状态、训练观察场、条件定理与全 backbone 更新实验，不能据旧卡否定这些成果。[完整来源一致性审计](PFT_PAPER_SOURCE_ALIGNMENT_ZH.md)
+
+论文中的训练观察场为给定观察映射下的优化器状态波动；本地共享核场为固定 backbone 后的权重函数。匹配扩散构造选用参数坐标积分器、二次能量和指定协方差，可以嵌入一般控制模板，但尚未证明它与论文真实优化器或强耦合系数族等同。论文终端代价或终端伴随梯度也不是输出 token 本身。现有唯一性定理针对指定动力学，不能用于断言端点唯一识别全部历史权重。
+
+论文归档的14M和70M各四条独立评估路径均有全部可训练参数组更新；myopic-minus-rolling目标均值分别约为+7.947818和−1.046675，后者不支持普遍收益。本轮只读核对这些历史记录，没有把它们重新计算为本轮实验，也没有用33步局部编辑替代它们。接通两条研究仍需证明同一参数空间、观察映射与目标的对应，测量投影残差和实际噪声协方差差异，再比较等质量总成本。
+
+## 7. 归档清单与保留范围
+
+[COMMIT_FILES_RECOVERY.json](COMMIT_FILES_RECOVERY.json) 是仓库相对路径数组，包含原回收的小文件、回收回执、本补充、固定基线审计及 dense 本轮独立复算文件。原字节文件保持不变；当时尚未冻结的population文件和私有文件不在这份历史回收清单中；本次population有其独立MANIFEST、REGISTRATION和执行/复算回执。
 
 共享 backbone 的完整独立 replay 仅核对元信息：664519 字节，SHA256 `2c8f0ce64dab9f2937e860c1998349e2ff44c4187acc1a6126e20c824db051f1`，没有传输正文。共享 backbone 的 18 个 NPY 和 dense 的完整 NPZ 仍在执行主机；本次小文件归档不能解释为这些大数组已进入 Git。[共享 backbone 数组清单](../native/shared_backbone_batch_v1/analysis_v1/RAW_ARRAYS_MANIFEST.json)、[dense 产物清单](../theory/dense_actual_v1/run_v1/PUBLIC_ARTIFACTS.json)

@@ -10,11 +10,13 @@
 |共享 backbone 批处理|[原有实际结果与成本](local_parameter_field_v1/native/shared_backbone_batch_v1/analysis_v1/RESULT_REVIEW_ZH.md) 已补回：固定CPU、64个已曝光前缀上，B=8/32相对B=1的三轮中位模型吞吐为2.5156/2.7664倍；原1434项独立复核通过。这是CPU前缀批处理结果，尚未证明相对现有B=16路线、HIA或跨节点训练的收益。|
 |Matched-diffusion|本轮同一科学源码在Colab完成[13/13数值检查](local_parameter_field_v1/theory/matched_diffusion_v1/cloud_v2/RESULTS.json)，见[执行回执](local_parameter_field_v1/theory/matched_diffusion_v1/cloud_v2/EXECUTION_RECEIPT.json)与[独立数学审阅](local_parameter_field_v1/theory/matched_diffusion_v1/INDEPENDENT_MATH_REVIEW_ZH.md)。这是已有matched-noise推导的独立实现及动态核对；普通浮点求积不是严格误差包围，跨环境墙时不作加速结论。|
 
-**Dense G=18的总体风险验证目前待本轮实测与独立复核**，入口为[当前设计](local_parameter_field_v1/theory/dense_population_0bf8_v1/DESIGN_ZH.md)。64行零激活及旧G=17的5092样本结果不能直接充当G=18总体保证。全模型权重逆解、广域学习、真实高效去中心化训练和生产采用仍须各自证据。
+**Dense G=18 已完成新注册的5391次前瞻验收及保存数组独立复算。** [原运行](local_parameter_field_v1/theory/dense_population_0bf8_v1/run_v1/RESULTS.json)取得5391次零命中与13项检查通过；[独立读回](local_parameter_field_v1/theory/dense_population_0bf8_v1/independent_0bf8/RESULT_REVIEW_ZH.md)的43387项检查全部通过，覆盖177903个支撑对。其结论为同一冻结有限语料分布和声明算术/IID条件下，单次条件错误率≤1/20的期望绝对NLL变化≤.01；没有合并旧5092或已观察64行。见[设计](local_parameter_field_v1/theory/dense_population_0bf8_v1/DESIGN_ZH.md)与[执行回执](local_parameter_field_v1/theory/dense_population_0bf8_v1/execution_0bf8/EXECUTION_RECEIPT.json)。[端点可辨识性与训练说明](local_parameter_field_v1/audit_20261221_0bf8/INVERSE_IDENTIFIABILITY_AND_TRAINING_ZH.md)给出一般历史权重非唯一的线性反例及规范化场的可解条件。广域学习、联合backbone更新、真实高效去中心化训练和生产采用仍须直接证据。
 
 本目录研究：给定父 checkpoint、固定模型特征、目标输出与保护条件，求原能量最小的参数更新，并把能量度量与质量风险度量分别保留。输入 token、初始参数、目标输出和终端伴随条件是不同对象；目前成果覆盖固定读出层的有限优化与验收，没有完成从单一输入输出恢复历史全模型权重。
 
-## 当前结果：第二轮两臂实际科学验收均失败
+**论文源对齐已完成。** [来源一致性审计](local_parameter_field_v1/audit_20261221_0bf8/PFT_PAPER_SOURCE_ALIGNMENT_ZH.md)直接核对了 `hepta-papers/journal/jmlr` 的正文、定理条件及历史实验。main 家族卡仍引用旧稿，不能据其 `concept_only` 标记判断新稿进度。新稿已有完整优化器状态和全 backbone 更新实验；其训练观察场与本地 hidden-dependent 权重场仍需建立变量、动力学和噪声对应。当前局部构造不直接继承论文的强耦合主定理，已知两段文本也不自动确定历史权重。
+
+## 历史第二轮：固定矩阵更新的两臂实际科学验收均失败
 
 直接约束已暴露fresh64平均NLL后，有限缓存中的可行更新已经构造并密封。新主候选 `direct_nll` 在真实 Pythia14M CPU/F32 前向中通过路径概率、greedy EOS、旧96风险和已暴露fresh64平均NLL门，但失败 **保护最大logit漂移门与next64平均NLL门**。固定比较臂 `design951` 失败 **已暴露fresh64与next64平均NLL门**。两臂均执行完整并恢复全部父状态，科学验收均为失败。
 
@@ -30,7 +32,7 @@
 
 先读 [第二轮独立实际复核](direct_nll_actual_v1/analysis/run_v1/INDEPENDENT_ACTUAL_REVIEW_ZH.md) 和 [实际结果图](direct_nll_actual_v1/figures/ACTUAL_NLL_AND_PROTECTION.svg)。本次 [独立复核记录](direct_nll_actual_v1/analysis/run_v1/REVIEW.json) 的 **1597项检查全部通过**，确认两臂六类面板、安装读回、父状态恢复、计数及上述失败结论；它不把执行完整改记为科学成功。实际成本为8.6411秒墙时、11.4011秒CPU，backbone/head各211次，不能据此比较完整训练速度。
 
-## 第一轮：三臂实际科学验收均失败
+## 历史第一轮：固定矩阵更新的三臂实际科学验收均失败
 
 固定主候选 `design951` 在真实 Pythia14M CPU/F32 前向中通过路径概率、greedy EOS、保护16行、暴露96行和风险门，**只失败 fresh64 质量门**。三个固定候选均完成并恢复父模型，`complete=true`；三个候选的 `scientific_success` 均为 `false`。
 
