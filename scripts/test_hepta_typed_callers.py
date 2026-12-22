@@ -332,5 +332,114 @@ class NominalAuthorityCallTests(unittest.TestCase):
             self.match(sources)
 
 
+    def test_shared_platform_file_retains_nested_conditional_registrations(self):
+        sources = self.sources(
+            "use crate::ProfiledGate; fn f(value: &ProfiledGate) { value.enter(); }"
+        )
+        sources["src/lib.rs"] += (
+            '#[cfg(unix)] #[path = "io.rs"] mod unix;'
+            '#[cfg(windows)] #[path = "io.rs"] mod windows;'
+        )
+        sources["src/io.rs"] = (
+            '#[cfg(unix)] #[path = "unix_pipes.rs"] mod pipes;'
+            '#[cfg(windows)] #[path = "windows_pipes.rs"] mod pipes;'
+        )
+        sources["src/unix_pipes.rs"] = "pub struct Pipes;"
+        sources["src/windows_pipes.rs"] = "pub struct Pipes;"
+        self.assertTrue(self.match(sources))
+        sources["src/caller.rs"] = (
+            "use crate::Gate; fn f(value: &Gate) { value.enter(); }"
+        )
+        self.assertFalse(self.match(sources))
+
+    def test_conditional_reexports_keep_origin_and_parent_scope(self):
+        for exported, expected in (("profile", True), ("native", False)):
+            with self.subTest(exported=exported):
+                sources = self.sources(
+                    "use crate::choice::nested::Gate; "
+                    "fn f(value: &Gate) { value.enter(); }"
+                )
+                body = (
+                    "mod nested { pub use super::super::"
+                    + exported
+                    + "::Gate; }"
+                )
+                sources["src/lib.rs"] += (
+                    "#[cfg(unix)] mod choice { " + body + " }"
+                    "#[cfg(windows)] mod choice { " + body + " }"
+                )
+                self.assertIs(self.match(sources), expected)
+
+    def test_conditional_module_distinct_origins_refuse_in_both_orders(self):
+        for first, second in (("native", "profile"), ("profile", "native")):
+            with self.subTest(first=first):
+                sources = self.sources(
+                    "use crate::choice::Gate; fn f(value: &Gate) { value.enter(); }"
+                )
+                sources["src/lib.rs"] += (
+                    "#[cfg(unix)] mod choice { pub use super::"
+                    + first
+                    + "::Gate; }"
+                    "#[cfg(windows)] mod choice { pub use super::"
+                    + second
+                    + "::Gate; }"
+                )
+                with self.assertRaisesRegex(
+                    UnresolvedTypedReceiver, "ambiguous authority type import"
+                ):
+                    self.match(sources)
+
+    def test_unresolved_conditional_branch_remains_possible_authority(self):
+        for attribute in (
+            '#[path = "absent.rs"]',
+            '#[cfg_attr(windows, path = "absent.rs")]',
+        ):
+            for caller in (
+                "fn f() { crate::choice::Gate::enter(); }",
+                "use crate::choice::*; fn f(value: &Gate) { value.enter(); }",
+            ):
+                with self.subTest(attribute=attribute, caller=caller):
+                    sources = self.sources(caller)
+                    sources["src/lib.rs"] += (
+                        '#[cfg(unix)] #[path = "known.rs"] mod choice;'
+                        "#[cfg(windows)] " + attribute + " mod choice;"
+                    )
+                    sources["src/known.rs"] = "pub use crate::native::Gate;"
+                    self.assertTrue(self.match(sources))
+
+    def test_duplicate_module_without_two_explicit_conditions_still_refuses(self):
+        for first, second in (
+            ("", ""),
+            ("#[cfg(unix)]", ""),
+            ("", "#[cfg(windows)]"),
+            (
+                "#[cfg_attr(unix, allow(dead_code))]",
+                "#[cfg_attr(windows, allow(dead_code))]",
+            ),
+        ):
+            with self.subTest(first=first, second=second):
+                sources = self.sources("")
+                body = " mod choice { pub use super::native::Gate; }"
+                sources["src/lib.rs"] += first + body + second + body
+                with self.assertRaisesRegex(
+                    UnresolvedTypedReceiver, "ambiguous nominal module registration"
+                ):
+                    self.match(sources)
+
+    def test_shared_file_does_not_choose_one_registered_authority_context(self):
+        sources = self.sources("")
+        sources["src/lib.rs"] += (
+            '#[cfg(unix)] #[path = "shared.rs"] mod left;'
+            '#[cfg(windows)] #[path = "shared.rs"] mod right;'
+        )
+        sources["src/shared.rs"] = (
+            "use crate::ProfiledGate; fn f(value: &ProfiledGate) { value.enter(); }"
+        )
+        with self.assertRaisesRegex(
+            UnresolvedTypedReceiver, "source has multiple nominal module contexts"
+        ):
+            self.match(sources, "src/shared.rs")
+
+
 if __name__ == "__main__":
     unittest.main()

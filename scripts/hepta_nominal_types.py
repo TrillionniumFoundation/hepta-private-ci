@@ -219,6 +219,7 @@ class NominalTypes:
             self.depths[path] = values
         depths = self.depths[path]
         level = depths[begin]
+        module_conditions: dict[str, bool] = {}
         scope.opaque_exports = any(
             depths[begin + macro.start()] == level
             for macro in re.finditer(
@@ -230,9 +231,10 @@ class NominalTypes:
                 continue
             self.item_positions.setdefault(path, set()).add(match.start())
             kind = match.group(1)
+            attributes = _attributes(code, self.raw_sources[path], match.start())
             conditional = any(
                 re.search(r"\b(?:cfg|cfg_attr)\b", masked)
-                for masked, _ in _attributes(code, self.raw_sources[path], match.start())
+                for masked, _ in attributes
             )
             if kind == "use":
                 terminal = code.find(";", match.end(), end)
@@ -258,7 +260,24 @@ class NominalTypes:
                 if tail is None:
                     continue
                 opening = after_name + tail.end() - 1
-                child = key + (name,)
+                conditional_module = any(
+                    re.fullmatch(r"#\[\s*cfg\s*\(.*\)\s*\]", masked, re.DOTALL)
+                    for masked, _ in attributes
+                )
+                if (
+                    registered
+                    and name in module_conditions
+                    and not (conditional_module and module_conditions[name])
+                ):
+                    raise NominalTypeError("ambiguous nominal module registration")
+                module_conditions[name] = conditional_module
+                # Keep every conditional registration without selecting a host
+                # configuration or merging distinct nominal definitions. Each
+                # private key still occupies one module level for super paths.
+                child_name = (
+                    f"@cfg:{name}:{match.start()}" if conditional_module else name
+                )
+                child = key + (child_name,)
                 scope.modules.setdefault(name, set()).add(child)
                 relative, unsupported = _path_attribute(code, self.raw_sources[path], match.start())
                 if unsupported or not registered:
@@ -355,7 +374,9 @@ class NominalTypes:
             for kind, key in values:
                 if kind == "module" and key in self.scopes:
                     next_values.update(self._member(self.scopes[key], name, seen))
-                elif kind == "unknown":
+                elif kind in {"module", "unknown"}:
+                    # An unresolved conditional branch must not disappear
+                    # beside a branch with a known unrelated definition.
                     next_values.add(_UNKNOWN)
             values = next_values
         return values
