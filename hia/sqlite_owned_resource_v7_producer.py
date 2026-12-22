@@ -307,6 +307,69 @@ class Build:
             "archive": regular(destination), "members": expected, "all_bytes_modes_read_back": True})
 
 
+def static_package(run, tools, objects, native, manifest, contract, source):
+    """Resolve the private SQLite implementation before hiding its symbols."""
+    settings = contract["cargo_static"]
+    require(settings == {
+        "archive": "libhepta_sqlite_owned_v7.a", "member": "sqlite-owned-resource-v7.o",
+        "object_link": "gnu-ld-r", "localization": "defined-private-symbols-only",
+        "archive_backend": "gnu-ar-crsD", "system_libraries": ["pthread", "dl", "m"],
+    }, "unsupported Cargo static package contract")
+    for path in objects:
+        run.remember(path)
+    combined = native / "sqlite-owned-resource-combined.o"
+    run.command("combine-cargo-objects", [tools["ld"], "-r", "-z", "noexecstack",
+                "-o", combined, *objects])
+    defined = run.command("cargo-defined-symbols", [tools["nm"], "--defined-only", "--extern-only",
+                          "--format=posix", combined])
+    names = [line.split()[0] for line in Path(defined["stdout"]["path"]).read_text().splitlines()]
+    require(len(names) == len(set(names)) and all(re.fullmatch(r"[A-Za-z_.$][A-Za-z0-9_.$]*", name)
+                for name in names), "duplicate or unsupported static symbol")
+    public = set(manifest["public_exports"])
+    require(public <= set(names), "static object omitted a public resource symbol")
+    private = sorted(set(names) - public)
+    require(private and any(name.startswith("sqlite3_") for name in private),
+            "private SQLite symbols were not resolved in the combined object")
+    listing = native / "cargo-private-symbols.txt"
+    put(listing, ("\n".join(private) + "\n").encode())
+    localized = native / settings["member"]
+    run.command("localize-cargo-private-symbols", [tools["objcopy"],
+                "--localize-symbols=" + str(listing), combined, localized])
+    exports = run.command("cargo-public-symbols", [tools["nm"], "--defined-only", "--extern-only",
+                          "--format=posix", localized])
+    actual = sorted(line.split()[0] for line in Path(exports["stdout"]["path"]).read_text().splitlines())
+    require(actual == manifest["public_exports"], "static package exports differ")
+    unresolved = run.command("cargo-unresolved-symbols", [tools["nm"], "--undefined-only",
+                             "--format=posix", localized])
+    require(not any(line.split()[0].startswith(("sqlite3_", "hso7_"))
+                    for line in Path(unresolved["stdout"]["path"]).read_text().splitlines()),
+            "static resource still depends on another SQLite or HIA implementation")
+    archive = native / settings["archive"]
+    run.command("archive-cargo-resource", [tools["ar"], "crsD", archive, localized])
+    members = run.command("cargo-archive-members", [tools["ar"], "t", archive])
+    require(Path(members["stdout"]["path"]).read_text().splitlines() == [settings["member"]],
+            "static resource archive member inventory differs")
+    extracted = run.command("cargo-archive-member-readback", [tools["ar"], "p", archive, settings["member"]])
+    require(Path(extracted["stdout"]["path"]).read_bytes() == bound_read(localized, regular(localized)),
+            "static archive member bytes differ")
+    probe = native / "cargo-abi-probe.c"
+    put(probe, ("#include <stdio.h>\n#include <stdint.h>\n#include <inttypes.h>\n"
+                '#include "' + Path(manifest["header"]).name + '"\n'
+                "int main(void) {\n"
+                "  for (unsigned i = 0; i < " + str(len(contract["hia"]["abi_probe"])) + "; ++i)\n"
+                '    printf("%" PRIu64 "%s", hso7_abi_probe(i), i + 1 == '
+                + str(len(contract["hia"]["abi_probe"])) + ' ? "\\n" : " ");\n'
+                "  puts(hso7_sqlite_version());\n  return 0;\n}\n").encode())
+    executable = native / "cargo-abi-probe"
+    run.command("compile-cargo-abi-probe", [tools["gcc"], "-std=c11", "-O2", "-g0",
+                "-I" + str((source / manifest["header"]).parent), probe, archive,
+                "-pthread", "-ldl", "-lm", "-o", executable])
+    return {"archive": run.remember(archive), "member": run.remember(localized),
+            "private_symbol_count": len(private), "public_exports": actual,
+            "system_libraries": settings["system_libraries"],
+            "runtime_probe": run.remember(executable), "transaction_behavior_qualified": False}
+
+
 def build(args):
     require(sys.platform == "linux" and platform.machine() == "x86_64" and
             ctypes.sizeof(ctypes.c_void_p) == 8 and ctypes.sizeof(ctypes.c_long) == 8 and
@@ -335,10 +398,11 @@ def build(args):
                 prefix = output / "build-drivers" if root == HIA else output / "compiler-sources" / root.name
                 copy = prefix / path.relative_to(root)
                 retain(path, copy, row); run.remember(copy)
-        for path in (HIA / "toolchain.json", HIA / "native_producer_budget.S", args.cargo_lock,
+        for path in (HIA / "toolchain.json", HIA / "native_producer_budget.S",
+                     HIA / "cargo_sqlite_owned_resource_v7.rs", args.cargo_lock,
                      args.source_manifest, args.sqlite_crate, args.preparation_report):
             run.remember(path)
-        for name in ("toolchain.json", "native_producer_budget.S"):
+        for name in ("toolchain.json", "native_producer_budget.S", "cargo_sqlite_owned_resource_v7.rs"):
             retain(HIA / name, output / "build-drivers" / name, run.inputs[str(HIA / name)])
         retained_lock = output / "Cargo.lock"
         retain(args.cargo_lock, retained_lock, run.inputs[str(args.cargo_lock)])
@@ -384,7 +448,7 @@ def build(args):
             run.remember(Path(row["path"]))
         flags = sqlite_flags(sqlite / "build.rs", contract["sqlite"]["compile_flags"])
         tools = {}
-        for name in ("gcc", "as", "objcopy", "ld", "readelf", "nm"):
+        for name in ("gcc", "as", "objcopy", "ld", "readelf", "nm", "ar"):
             located = shutil.which(name, path=os.environ["PATH"])
             require(located is not None, "missing GNU host tool: " + name)
             path = Path(located).resolve(strict=True)
@@ -448,9 +512,18 @@ def build(args):
         run.report.update(library=regular(library), public_exports=actual_exports,
                           sqlite={"archive": regular(args.sqlite_crate), "flags": flags},
                           source_manifest=regular(args.source_manifest))
+        run.report["cargo_static"] = static_package(run, tools, objects, native, manifest, contract, source)
         run.report["inputs_before_probe"] = save(output / "inputs-before-probe.json", run.inputs)
         evidence = [path for path in output.rglob("*") if path.is_file()]
+        run.check_inputs()
         run.report["pretest_seal"] = run.seal("v7-pretest.zip", evidence)
+        static = run.report["cargo_static"]
+        run.check_inputs()
+        observed = run.command("execute-cargo-abi-probe", [Path(static["runtime_probe"]["path"])], timeout=10)
+        lines = Path(observed["stdout"]["path"]).read_text().splitlines()
+        require(len(lines) == 2 and [int(value) for value in lines[0].split()] == contract["hia"]["abi_probe"]
+                and lines[1] == contract["sqlite"]["runtime_version"], "actual static resource ABI differs")
+        static["actual_abi"] = {"values": [int(value) for value in lines[0].split()], "sqlite_version": lines[1]}
         actual = ctypes.CDLL(str(library))
         actual.hso7_abi_probe.argtypes = [ctypes.c_uint]
         actual.hso7_abi_probe.restype = ctypes.c_uint64

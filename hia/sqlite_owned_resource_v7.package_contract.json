@@ -93,5 +93,17 @@
     "policy": "HIA transaction, delivery ACK and close transitions",
     "resources": "C SQLite handles and copied rows",
     "build": "Python orchestration and GNU compiler/linker"
+  },
+  "cargo_static": {
+    "archive": "libhepta_sqlite_owned_v7.a",
+    "member": "sqlite-owned-resource-v7.o",
+    "object_link": "gnu-ld-r",
+    "localization": "defined-private-symbols-only",
+    "archive_backend": "gnu-ar-crsD",
+    "system_libraries": [
+      "pthread",
+      "dl",
+      "m"
+    ]
   }
 }
