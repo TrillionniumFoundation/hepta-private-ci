@@ -1,0 +1,46 @@
+--- retained_original/evidence_packets.py
++++ v85/evidence_packets.py
+@@ -1,6 +1,6 @@
+ """SOURCE_ONLY bounded evidence packets; no target/numerical imports.
+ 
+-Eight fixed parts retain a self-describing byte stream, including any partial
++Twenty-eight fixed parts retain a self-describing byte stream, including any partial
+ last frame. A frame can cross a part boundary. No compression or data selection.
+ """
+ import hashlib
+@@ -12,13 +12,13 @@
+ MAGIC = b"HTAPF002"
+ HEADER = struct.Struct("<8sIIQ32s8s")
+ PART_BYTES = 3932160
+-PART_COUNT = 8
+-MAX_OBJECTS = 320
++PART_COUNT = 28
++MAX_OBJECTS = 4608
+ MAX_NAME = 120
+-MAX_LOGICAL_FILE = 1 << 20
+-MAX_LOGICAL_TOTAL = 28 << 20
++MAX_LOGICAL_FILE = 2 << 20
++MAX_LOGICAL_TOTAL = 24 << 20
+ MAX_STREAM = MAX_LOGICAL_TOTAL + MAX_OBJECTS*(HEADER.size+MAX_NAME)
+-MAX_CONTROL_FILE = 1 << 20
++MAX_CONTROL_FILE = 2 << 20
+ PART_NAMES = tuple("EVIDENCE_PART_%02d.bin" % i for i in range(PART_COUNT))
+ ARTIFACT_NAMES = PART_NAMES + ("EVIDENCE_INDEX.json", "RESULT.json")
+ 
+@@ -229,7 +229,7 @@
+         if not full_readback:
+             self.poisoned = True
+         return {
+-            "schema":"fixed-eight-part-self-describing-frames-v2",
++            "schema":"fixed-28-part-self-describing-frames-v85",
+             "frame_magic_ascii":MAGIC.decode("ascii"),
+             "header_struct":"<8sIIQ32s8s",
+             "header_bytes":HEADER.size,
+@@ -262,6 +262,7 @@
+     require(name in ("EVIDENCE_INDEX.json","RESULT.json"), "fixed control name")
+     body = encode(obj)
+     require(len(body) <= MAX_CONTROL_FILE, "terminal control file cap")
++    require(name != "RESULT.json" or len(body) <= 131072, "small result control reserve")
+     path = os.path.join(os.path.abspath(directory), name)
+     fd = os.open(path, os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW, 0o600)
+     written = 0

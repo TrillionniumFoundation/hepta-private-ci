@@ -1,0 +1,63 @@
+{
+  "canonical_program_sha256": "bd76c7d0f056d893248f475717458dd7056c8ecc431a1cb2fd9ac0ab2ce7977b",
+  "capsule_manifest_sha256": "9a055b9e8e876fcceed27aab3633286d0de1890f56bd386821245e1d1623d27f",
+  "dependencies": {
+    "down_output": [
+      "H0_all",
+      "H0_target",
+      "H1_target",
+      "R0L14",
+      "R1L14",
+      "W_down",
+      "W_gate",
+      "W_up"
+    ],
+    "gate_output": [
+      "H0_all",
+      "H0_target",
+      "H1_target",
+      "W_gate",
+      "W_up"
+    ],
+    "up_output": [
+      "H0_all",
+      "H0_target",
+      "H1_target",
+      "W_gate",
+      "W_up"
+    ]
+  },
+  "dependency_scope": "syntactic ancestry, not non-cancellation or causal-use proof",
+  "elementwise_output_elements_proxy": 228608,
+  "logical_array_bytes_bound": 12250112,
+  "matmul_scalar_product_terms": 426528,
+  "nodes": 81,
+  "outputs": {
+    "down": {
+      "node": "down_output",
+      "shape": [
+        896
+      ]
+    },
+    "gate": {
+      "node": "gate_output",
+      "shape": [
+        896
+      ]
+    },
+    "up": {
+      "node": "up_output",
+      "shape": [
+        896
+      ]
+    }
+  },
+  "peak_numpy_array_workspace_bytes": 1480704,
+  "program_sha256": "f3958eaf0aa5bfa3d5ae54afc6871fa24fdff07b9cb09438ca001d9321addd2c",
+  "raw_input_bytes": 3365888,
+  "retained_f64_bytes": 7337984,
+  "scalar_literals": 27,
+  "schema": "wsp-dag-admission-v1",
+  "solve_work_units_proxy": 6480,
+  "storage_scope": "raw numeric bytes, all declared F64 input copies, retained non-input outputs and conservative explicit NumPy array workspace; not a proof of BLAS allocator or Python RSS usage"
+}
