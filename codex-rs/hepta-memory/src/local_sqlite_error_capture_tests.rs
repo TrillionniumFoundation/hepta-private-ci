@@ -26,10 +26,15 @@ fn detached_error_rebuilds_original_database_type_and_transparent_store_chain() 
         },
     )
     .expect("complete capture");
-    let database = error.as_database_error().expect("original Database variant");
+    let database = error
+        .as_database_error()
+        .expect("original Database variant");
     assert!(database.try_downcast_ref::<SqliteError>().is_some());
     assert_eq!(
-        (database.code().map(|code| code.into_owned()), database.kind()),
+        (
+            database.code().map(|code| code.into_owned()),
+            database.kind()
+        ),
         (Some("2067".to_owned()), ErrorKind::UniqueViolation)
     );
     let wrapped = store_error(
@@ -126,7 +131,11 @@ fn incomplete_and_original_retry_or_panic_paths_cannot_be_reported_as_store_erro
 
 #[test]
 fn enabled_unlock_notify_does_not_invent_a_wait_for_open_prepare_or_bind() {
-    for point in [FailurePoint::Open, FailurePoint::Prepare, FailurePoint::Bind] {
+    for point in [
+        FailurePoint::Open,
+        FailurePoint::Prepare,
+        FailurePoint::Bind,
+    ] {
         let error = sqlx_error(
             point,
             UnlockNotify::Enabled,
@@ -142,7 +151,13 @@ fn enabled_unlock_notify_does_not_invent_a_wait_for_open_prepare_or_bind() {
             error.to_string(),
             "error returned from database: (code: 262) database table is locked"
         );
-        assert!(error.as_database_error().unwrap().try_downcast_ref::<SqliteError>().is_some());
+        assert!(
+            error
+                .as_database_error()
+                .unwrap()
+                .try_downcast_ref::<SqliteError>()
+                .is_some()
+        );
     }
 }
 
@@ -156,8 +171,14 @@ fn string_decode_retains_actual_utf8_source_and_debug_column_index() {
         panic!("expected original ColumnDecode variant");
     };
     assert_eq!(index, "\"payload_json\"");
-    assert_eq!(source.downcast_ref::<std::str::Utf8Error>(), Some(&expected_source));
-    assert_eq!(decode_string("payload_json", &text, b"a\0b").unwrap(), "a\0b");
+    assert_eq!(
+        source.downcast_ref::<std::str::Utf8Error>(),
+        Some(&expected_source)
+    );
+    assert_eq!(
+        decode_string("payload_json", &text, b"a\0b").unwrap(),
+        "a\0b"
+    );
 }
 
 #[test]
@@ -189,8 +210,17 @@ fn null_defaults_and_signed_boundaries_remain_for_original_business_validation()
     let null = SqliteTypeInfo::from_external_storage_class(5).expect("NULL");
     assert_eq!(decode_string("payload_json", &null, &[0xff]).unwrap(), "");
     assert_eq!(decode_i64("generation", &null, -1).unwrap(), 0);
-    assert_eq!(decode_optional_i64("authority_epoch", &null, -1).unwrap(), None);
+    assert_eq!(
+        decode_optional_i64("authority_epoch", &null, -1).unwrap(),
+        None
+    );
     let integer = SqliteTypeInfo::from_external_storage_class(1).expect("INTEGER");
-    assert_eq!(decode_i64("generation", &integer, i64::MIN).unwrap(), i64::MIN);
-    assert_eq!(decode_i64("generation", &integer, i64::MAX).unwrap(), i64::MAX);
+    assert_eq!(
+        decode_i64("generation", &integer, i64::MIN).unwrap(),
+        i64::MIN
+    );
+    assert_eq!(
+        decode_i64("generation", &integer, i64::MAX).unwrap(),
+        i64::MAX
+    );
 }

@@ -171,11 +171,15 @@ impl Api {
         for (index, expected) in actual_rust.into_iter().enumerate() {
             // The probe has a fixed u32 -> u64 ABI, before other C structs cross.
             if unsafe { (self.abi_probe)(index as u32) } != expected {
-                return Err(BoundaryError::Rejected(format!("C/Rust layout differs at {index}")));
+                return Err(BoundaryError::Rejected(format!(
+                    "C/Rust layout differs at {index}"
+                )));
             }
         }
         if unsafe { (self.abi_probe)(22) } != u64::MAX {
-            return Err(BoundaryError::Rejected("unrecognized durable ABI probe extent".into()));
+            return Err(BoundaryError::Rejected(
+                "unrecognized durable ABI probe extent".into(),
+            ));
         }
         Ok(())
     }

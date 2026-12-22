@@ -84,7 +84,10 @@ pub(super) fn sqlx_error(
         && snapshot.extended == SQLITE_LOCKED_SHAREDCACHE
         && matches!(
             point,
-            FailurePoint::Begin | FailurePoint::Step | FailurePoint::Commit | FailurePoint::Rollback
+            FailurePoint::Begin
+                | FailurePoint::Step
+                | FailurePoint::Commit
+                | FailurePoint::Rollback
         )
     {
         return Err(ReconstructionIssue::OriginalUnlockNotifyWaitRequired(point));
@@ -99,7 +102,8 @@ pub(super) fn sqlx_error(
             extended: snapshot.extended,
         });
     }
-    let Some(error) = SqliteError::from_external_error_snapshot(snapshot.extended, snapshot.message)
+    let Some(error) =
+        SqliteError::from_external_error_snapshot(snapshot.extended, snapshot.message)
     else {
         return Err(ReconstructionIssue::OriginalZeroCodePanic(point));
     };
@@ -115,7 +119,10 @@ pub(super) fn store_error(
     Ok(crate::cognitive_store::unavailable(error).into())
 }
 
-fn compatible<T: Type<Sqlite>>(column: impl std::fmt::Debug + Copy, actual: &SqliteTypeInfo) -> Result<(), sqlx::Error> {
+fn compatible<T: Type<Sqlite>>(
+    column: impl std::fmt::Debug + Copy,
+    actual: &SqliteTypeInfo,
+) -> Result<(), sqlx::Error> {
     if !actual.is_null() && !T::compatible(actual) {
         return Err(sqlx::Error::ColumnDecode {
             index: format!("{column:?}"),
@@ -160,7 +167,11 @@ pub(super) fn decode_optional_i64(
     integer: i64,
 ) -> Result<Option<i64>, sqlx::Error> {
     compatible::<Option<i64>>(column, actual)?;
-    Ok(if actual.is_null() { None } else { Some(integer) })
+    Ok(if actual.is_null() {
+        None
+    } else {
+        Some(integer)
+    })
 }
 
 #[cfg(test)]

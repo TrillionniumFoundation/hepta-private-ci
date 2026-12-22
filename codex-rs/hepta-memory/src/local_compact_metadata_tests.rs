@@ -55,10 +55,7 @@ fn fixture(fence: &CompactFence) -> Vec<CompactPersistenceEvent> {
     entries
 }
 
-async fn compare_current_rows(
-    executor: &LocalCompactExecutor,
-    expectation: ExpectedLoad,
-) {
+async fn compare_current_rows(executor: &LocalCompactExecutor, expectation: ExpectedLoad) {
     let mut transaction = executor.store.pool.begin().await.expect("read transaction");
     let original = executor
         .original_load_journal(&mut transaction)
@@ -74,16 +71,17 @@ async fn compare_current_rows(
     match expectation {
         ExpectedLoad::Accept => assert!(current.is_ok()),
         ExpectedLoad::Reject(fragment) => {
-            assert!(current.expect_err("the current row is corrupt").contains(fragment));
+            assert!(
+                current
+                    .expect_err("the current row is corrupt")
+                    .contains(fragment)
+            );
         }
     }
     transaction.rollback().await.expect("read rollback");
 }
 
-async fn restore_second_row(
-    executor: &LocalCompactExecutor,
-    original: &CompactPersistenceEvent,
-) {
+async fn restore_second_row(executor: &LocalCompactExecutor, original: &CompactPersistenceEvent) {
     sqlx::query(
         "UPDATE cognitive_compact_events
          SET owner_agent_id = ?, authority_epoch = ?, owner_epoch = ?,
@@ -126,7 +124,10 @@ async fn warm_position_hints_recheck_mutated_current_rows_and_recover_exactly() 
     let entries = fixture(&fence);
     let mut transaction = store.pool.begin().await.expect("insert transaction");
     for entry in &entries {
-        executor.insert_event(&mut transaction, entry).await.expect("original insert");
+        executor
+            .insert_event(&mut transaction, entry)
+            .await
+            .expect("original insert");
     }
     transaction.commit().await.expect("fixture commit");
     compare_current_rows(&executor, ExpectedLoad::Accept).await;
@@ -136,21 +137,46 @@ async fn warm_position_hints_recheck_mutated_current_rows_and_recover_exactly() 
         "SELECT sql FROM sqlite_schema
          WHERE type = 'trigger' AND name = 'cognitive_compact_events_no_update'",
     )
-    .fetch_one(&store.pool).await.expect("original trigger");
+    .fetch_one(&store.pool)
+    .await
+    .expect("original trigger");
     sqlx::query("DROP TRIGGER cognitive_compact_events_no_update")
-        .execute(&store.pool).await.expect("controlled corruption fixture");
+        .execute(&store.pool)
+        .await
+        .expect("controlled corruption fixture");
 
     // The invalid payload coexists with earlier metadata faults. The complete
     // original loader must still choose the same earlier error after a hit.
     let changes = [
-        ("authority_epoch = NULL, event_json = '{'", "missing a valid authority epoch"),
-        ("owner_epoch = NULL, event_json = '{'", "missing a valid owner epoch"),
-        ("owner_agent_id = '00000000-0000-4000-8000-0000000000ee', event_json = '{'", "owner or fence does not match"),
-        ("generation = 14, event_json = '{'", "owner or fence does not match"),
-        ("fencing_token = 'foreign-fence', event_json = '{'", "owner or fence does not match"),
+        (
+            "authority_epoch = NULL, event_json = '{'",
+            "missing a valid authority epoch",
+        ),
+        (
+            "owner_epoch = NULL, event_json = '{'",
+            "missing a valid owner epoch",
+        ),
+        (
+            "owner_agent_id = '00000000-0000-4000-8000-0000000000ee', event_json = '{'",
+            "owner or fence does not match",
+        ),
+        (
+            "generation = 14, event_json = '{'",
+            "owner or fence does not match",
+        ),
+        (
+            "fencing_token = 'foreign-fence', event_json = '{'",
+            "owner or fence does not match",
+        ),
         ("event_json = '{'", "serialization failed"),
-        ("previous_sha256 = '0000000000000000000000000000000000000000000000000000000000000000'", "metadata does not match"),
-        ("event_sha256 = '0000000000000000000000000000000000000000000000000000000000000000'", "metadata does not match"),
+        (
+            "previous_sha256 = '0000000000000000000000000000000000000000000000000000000000000000'",
+            "metadata does not match",
+        ),
+        (
+            "event_sha256 = '0000000000000000000000000000000000000000000000000000000000000000'",
+            "metadata does not match",
+        ),
         ("lease_id = 'orphan-binding'", "partially populated"),
     ];
     for (assignment, error) in changes {
@@ -158,8 +184,11 @@ async fn warm_position_hints_recheck_mutated_current_rows_and_recover_exactly() 
             "UPDATE cognitive_compact_events SET {assignment}
              WHERE journal_id = ? AND sequence = 2"
         );
-        sqlx::query(&sql).bind(&executor.journal_id)
-            .execute(&store.pool).await.expect("persist changed current row");
+        sqlx::query(sqlx::AssertSqlSafe(sql))
+            .bind(&executor.journal_id)
+            .execute(&store.pool)
+            .await
+            .expect("persist changed current row");
         compare_current_rows(&executor, ExpectedLoad::Reject(error)).await;
         restore_second_row(&executor, &entries[1]).await;
         compare_current_rows(&executor, ExpectedLoad::Accept).await;
@@ -172,22 +201,43 @@ async fn warm_position_hints_recheck_mutated_current_rows_and_recover_exactly() 
          WHERE journal_id = ? AND sequence = 2",
     )
     .bind(serde_json::to_string(&changed).expect("changed but parseable JSON"))
-    .bind(&executor.journal_id).execute(&store.pool).await.expect("persist JSON change");
-    compare_current_rows(&executor, ExpectedLoad::Reject("event binding or digest mismatch")).await;
+    .bind(&executor.journal_id)
+    .execute(&store.pool)
+    .await
+    .expect("persist JSON change");
+    compare_current_rows(
+        &executor,
+        ExpectedLoad::Reject("event binding or digest mismatch"),
+    )
+    .await;
     restore_second_row(&executor, &entries[1]).await;
     compare_current_rows(&executor, ExpectedLoad::Accept).await;
-    sqlx::query(&trigger).execute(&store.pool).await.expect("restore original trigger");
+    sqlx::query(sqlx::AssertSqlSafe(trigger))
+        .execute(&store.pool)
+        .await
+        .expect("restore original trigger");
 
-    let expected = executor.read_verified_journal().await.expect("complete final journal").snapshot();
+    let expected = executor
+        .read_verified_journal()
+        .await
+        .expect("complete final journal")
+        .snapshot();
     store.pool.close().await;
     drop(executor);
     drop(store);
-    let reopened_store = CognitiveStore::open(&agent_layout).await.expect("original full reopen checks");
+    let reopened_store = CognitiveStore::open(&agent_layout)
+        .await
+        .expect("original full reopen checks");
     let reopened_executor = reopened_store
         .open_local_compact_executor("metadata-journal", fence)
-        .await.expect("reopened executor");
+        .await
+        .expect("reopened executor");
     assert_eq!(
-        reopened_executor.read_verified_journal().await.expect("reopened complete journal").snapshot(),
+        reopened_executor
+            .read_verified_journal()
+            .await
+            .expect("reopened complete journal")
+            .snapshot(),
         expected,
     );
 }
@@ -285,9 +335,8 @@ impl LocalCompactExecutor {
                     "event owner or fence does not match executor".to_string(),
                 ));
             }
-            let entry: CompactPersistenceEvent =
-                serde_json::from_str(event_json)
-                    .map_err(|error| LocalCompactExecutorError::Serialization(error.to_string()))?;
+            let entry: CompactPersistenceEvent = serde_json::from_str(event_json)
+                .map_err(|error| LocalCompactExecutorError::Serialization(error.to_string()))?;
             if sequence != i64::try_from(entry.sequence).unwrap_or(i64::MAX)
                 || authority_epoch != entry.authority_epoch
                 || owner_epoch != entry.owner_epoch

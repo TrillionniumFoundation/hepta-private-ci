@@ -17,10 +17,5 @@ pub fn memory_compact_replay(
     output: &mut [u8],
     workspace: &mut [u8],
 ) -> Result<u32, NativeAbiError> {
-    crate::borrowed::invoke(
-        codex_hia_memory_compact_replay,
-        source,
-        output,
-        workspace,
-    )
+    crate::borrowed::invoke(codex_hia_memory_compact_replay, source, output, workspace)
 }

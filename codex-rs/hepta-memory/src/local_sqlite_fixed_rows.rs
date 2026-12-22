@@ -28,19 +28,43 @@ impl fmt::Debug for Column<'_> {
 }
 
 const LEASE_COLUMNS: &[&str] = &[
-    "lease_sequence", "owner_agent_id", "generation", "fencing_token", "state",
-    "authority_epoch", "owner_epoch", "lease_expires_at_unix_seconds",
-    "previous_sha256", "lease_sha256",
+    "lease_sequence",
+    "owner_agent_id",
+    "generation",
+    "fencing_token",
+    "state",
+    "authority_epoch",
+    "owner_epoch",
+    "lease_expires_at_unix_seconds",
+    "previous_sha256",
+    "lease_sha256",
 ];
 const EVENT_COLUMNS: &[&str] = &[
-    "event_sequence", "event_id", "occurrence_key", "owner_agent_id", "generation",
-    "fencing_token", "event_kind", "payload_json", "payload_sha256",
-    "previous_sha256", "event_sha256",
+    "event_sequence",
+    "event_id",
+    "occurrence_key",
+    "owner_agent_id",
+    "generation",
+    "fencing_token",
+    "event_kind",
+    "payload_json",
+    "payload_sha256",
+    "previous_sha256",
+    "event_sha256",
 ];
 const OUTBOX_COLUMNS: &[&str] = &[
-    "outbox_sequence", "outbox_id", "event_id", "occurrence_key", "owner_agent_id",
-    "generation", "fencing_token", "topic", "payload_json", "payload_sha256",
-    "previous_sha256", "outbox_sha256",
+    "outbox_sequence",
+    "outbox_id",
+    "event_id",
+    "occurrence_key",
+    "owner_agent_id",
+    "generation",
+    "fencing_token",
+    "topic",
+    "payload_json",
+    "payload_sha256",
+    "previous_sha256",
+    "outbox_sha256",
 ];
 
 fn index(row: &Row, column: Column<'_>) -> Result<usize, ColumnFailure> {
@@ -66,15 +90,19 @@ fn index(row: &Row, column: Column<'_>) -> Result<usize, ColumnFailure> {
                 other => {
                     return Err(BoundaryError::Rejected(format!(
                         "no fixed SELECT metadata for statement {other}"
-                    )).into());
+                    ))
+                    .into());
                 }
             };
             if names.len() != len {
                 return Err(BoundaryError::Rejected(
                     "fixed SELECT metadata differs from the actual row extent".into(),
-                ).into());
+                )
+                .into());
             }
-            names.iter().position(|candidate| *candidate == name)
+            names
+                .iter()
+                .position(|candidate| *candidate == name)
                 .ok_or_else(|| sqlx::Error::ColumnNotFound(name.to_owned()).into())
         }
     }
@@ -93,14 +121,26 @@ fn column_type(
 
 pub(crate) fn string(row: &Row, column: Column<'_>) -> Result<String, ColumnFailure> {
     let (index, storage, actual) = column_type(row, column)?;
-    let bytes = if matches!(storage, 3 | 5) { row.text_bytes(index)? } else { &[] };
-    Ok(crate::local_sqlite_error_capture::decode_string(column, &actual, bytes)?)
+    let bytes = if matches!(storage, 3 | 5) {
+        row.text_bytes(index)?
+    } else {
+        &[]
+    };
+    Ok(crate::local_sqlite_error_capture::decode_string(
+        column, &actual, bytes,
+    )?)
 }
 
 pub(crate) fn integer(row: &Row, column: Column<'_>) -> Result<i64, ColumnFailure> {
     let (index, storage, actual) = column_type(row, column)?;
-    let value = if matches!(storage, 1 | 5) { row.integer(index)? } else { 0 };
-    Ok(crate::local_sqlite_error_capture::decode_i64(column, &actual, value)?)
+    let value = if matches!(storage, 1 | 5) {
+        row.integer(index)?
+    } else {
+        0
+    };
+    Ok(crate::local_sqlite_error_capture::decode_i64(
+        column, &actual, value,
+    )?)
 }
 
 pub(crate) fn optional_integer(
@@ -108,8 +148,14 @@ pub(crate) fn optional_integer(
     column: Column<'_>,
 ) -> Result<Option<i64>, ColumnFailure> {
     let (index, storage, actual) = column_type(row, column)?;
-    let value = if matches!(storage, 1 | 5) { row.integer(index)? } else { 0 };
-    Ok(crate::local_sqlite_error_capture::decode_optional_i64(column, &actual, value)?)
+    let value = if matches!(storage, 1 | 5) {
+        row.integer(index)?
+    } else {
+        0
+    };
+    Ok(crate::local_sqlite_error_capture::decode_optional_i64(
+        column, &actual, value,
+    )?)
 }
 
 /// The scalar tuple's original FromRow reads ordinal zero. No row and a
@@ -117,19 +163,21 @@ pub(crate) fn optional_integer(
 pub(crate) fn sequence_scalar(rows: &[Row]) -> Result<Option<i64>, ColumnFailure> {
     let row = rows.first().ok_or(sqlx::Error::RowNotFound)?;
     if row.statement_id() != 8 {
-        return Err(BoundaryError::Rejected(
-            "SQL8 scalar received another statement's row".into(),
-        ).into());
+        return Err(
+            BoundaryError::Rejected("SQL8 scalar received another statement's row".into()).into(),
+        );
     }
     optional_integer(row, Column::Ordinal(0))
 }
 
 pub(crate) fn head_scalar(rows: &[Row]) -> Result<Option<String>, ColumnFailure> {
-    let Some(row) = rows.first() else { return Ok(None); };
+    let Some(row) = rows.first() else {
+        return Ok(None);
+    };
     if row.statement_id() != 9 {
-        return Err(BoundaryError::Rejected(
-            "SQL9 scalar received another statement's row".into(),
-        ).into());
+        return Err(
+            BoundaryError::Rejected("SQL9 scalar received another statement's row".into()).into(),
+        );
     }
     string(row, Column::Ordinal(0)).map(Some)
 }

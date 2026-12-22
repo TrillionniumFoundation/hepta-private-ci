@@ -46,15 +46,23 @@ mod outcome_native;
 #[cfg(feature = "hia-native")]
 #[path = "local_reconcile_continuation.rs"]
 mod reconcile_continuation;
+#[cfg(all(
+    feature = "hia-native",
+    feature = "sqlite-error-capture",
+    target_os = "linux",
+    target_env = "gnu",
+    target_arch = "x86_64",
+    target_pointer_width = "64",
+    target_endian = "little"
+))]
+#[path = "local_reconcile_durable_effects.rs"]
+mod reconcile_durable_effects;
 #[cfg(all(feature = "hia-native", test))]
 #[path = "local_reconcile_reference.rs"]
 mod reconcile_reference;
 #[cfg(feature = "hia-native")]
 #[path = "local_reconcile_transaction.rs"]
 mod reconcile_transaction;
-#[cfg(all(feature = "hia-native", feature = "sqlite-error-capture", target_os = "linux", target_env = "gnu", target_arch = "x86_64", target_pointer_width = "64", target_endian = "little"))]
-#[path = "local_reconcile_durable_effects.rs"]
-mod reconcile_durable_effects;
 #[cfg(all(feature = "hia-native", test))]
 #[path = "local_reconcile_transaction_tests.rs"]
 mod reconcile_transaction_tests;
@@ -3600,10 +3608,7 @@ fn checked_lease_rows<R: checked_rows::CheckedRow>(
         validate_generation(generation)?;
         let fencing_token: String = row.get_text("fencing_token")?;
         validate_text(&fencing_token, "fencing token", /*max_bytes*/ 256)?;
-        let state = LocalLeaseState::parse(
-            row.get_text("state")?
-                .as_str(),
-        )?;
+        let state = LocalLeaseState::parse(row.get_text("state")?.as_str())?;
         let authority_epoch = optional_u64(row, "authority_epoch")?;
         let owner_epoch = optional_u64(row, "owner_epoch")?;
         let lease_expires_at_unix_seconds = optional_u64(row, "lease_expires_at_unix_seconds")?;
@@ -5398,7 +5403,10 @@ fn to_i64(value: u64, label: &str) -> Result<i64, LocalLeaseOutboxError> {
         .map_err(|_| LocalLeaseOutboxError::Invalid(format!("{label} overflows SQLite INTEGER")))
 }
 
-fn read_u64(row: &impl checked_rows::CheckedRow, column: &str) -> Result<u64, LocalLeaseOutboxError> {
+fn read_u64(
+    row: &impl checked_rows::CheckedRow,
+    column: &str,
+) -> Result<u64, LocalLeaseOutboxError> {
     let value: i64 = row.get_i64(column)?;
     u64::try_from(value).map_err(|_| corrupt(format!("{column} is negative")))
 }

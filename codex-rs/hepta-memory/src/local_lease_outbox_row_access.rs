@@ -28,27 +28,42 @@ impl<R: CheckedRow + ?Sized> CheckedRow for &R {
 
 impl CheckedRow for sqlx::sqlite::SqliteRow {
     fn get_text(&self, column: &str) -> Result<String, CognitiveStoreError> {
-        self.try_get(column).map_err(crate::cognitive_store::unavailable)
+        self.try_get(column)
+            .map_err(crate::cognitive_store::unavailable)
     }
     fn get_i64(&self, column: &str) -> Result<i64, CognitiveStoreError> {
-        self.try_get(column).map_err(crate::cognitive_store::unavailable)
+        self.try_get(column)
+            .map_err(crate::cognitive_store::unavailable)
     }
     fn get_optional_i64(&self, column: &str) -> Result<Option<i64>, CognitiveStoreError> {
-        self.try_get(column).map_err(crate::cognitive_store::unavailable)
+        self.try_get(column)
+            .map_err(crate::cognitive_store::unavailable)
     }
 }
 
-#[cfg(all(feature = "hia-native", feature = "sqlite-error-capture", target_os = "linux", target_env = "gnu", target_arch = "x86_64", target_pointer_width = "64", target_endian = "little"))]
+#[cfg(all(
+    feature = "hia-native",
+    feature = "sqlite-error-capture",
+    target_os = "linux",
+    target_env = "gnu",
+    target_arch = "x86_64",
+    target_pointer_width = "64",
+    target_endian = "little"
+))]
 mod native {
-    use super::{CheckedRow, CognitiveStoreError};
-    use codex_utils_hia_native::sqlite_error_capture::Row;
+    use super::CheckedRow;
+    use super::CognitiveStoreError;
     use crate::local_sqlite_error_bridge::ColumnFailure;
-    use crate::local_sqlite_fixed_rows::{self, Column};
+    use crate::local_sqlite_fixed_rows::Column;
+    use crate::local_sqlite_fixed_rows::{self};
+    use codex_utils_hia_native::sqlite_error_capture::Row;
 
     pub(in crate::local_lease_outbox) fn error(value: ColumnFailure) -> CognitiveStoreError {
         match value {
             ColumnFailure::Sqlx(value) => crate::cognitive_store::unavailable(value),
-            ColumnFailure::Boundary(value) => CognitiveStoreError::NativeBoundary(value.to_string()),
+            ColumnFailure::Boundary(value) => {
+                CognitiveStoreError::NativeBoundary(value.to_string())
+            }
         }
     }
 
@@ -65,7 +80,15 @@ mod native {
     }
 }
 
-#[cfg(all(feature = "hia-native", feature = "sqlite-error-capture", target_os = "linux", target_env = "gnu", target_arch = "x86_64", target_pointer_width = "64", target_endian = "little"))]
+#[cfg(all(
+    feature = "hia-native",
+    feature = "sqlite-error-capture",
+    target_os = "linux",
+    target_env = "gnu",
+    target_arch = "x86_64",
+    target_pointer_width = "64",
+    target_endian = "little"
+))]
 pub(super) use native::error as native_column_error;
 
 #[cfg(test)]

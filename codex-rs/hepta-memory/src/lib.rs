@@ -35,18 +35,53 @@ mod local_atomic_witness;
 mod local_compact_executor;
 mod local_compact_hooks;
 mod local_lease_outbox;
-#[cfg(all(feature = "sqlite-error-capture", target_os = "linux", target_env = "gnu", target_arch = "x86_64", target_pointer_width = "64", target_endian = "little"))]
-mod local_sqlite_error_capture;
-#[cfg(all(feature = "sqlite-error-capture", target_os = "linux", target_env = "gnu", target_arch = "x86_64", target_pointer_width = "64", target_endian = "little"))]
-mod local_sqlite_error_bridge;
-#[cfg(all(feature = "sqlite-error-capture", target_os = "linux", target_env = "gnu", target_arch = "x86_64", target_pointer_width = "64", target_endian = "little"))]
-mod local_sqlite_durable_profile;
-#[cfg(all(feature = "sqlite-error-capture", target_os = "linux", target_env = "gnu", target_arch = "x86_64", target_pointer_width = "64", target_endian = "little"))]
-mod local_sqlite_fixed_rows;
-#[cfg(all(feature = "sqlite-error-capture", target_os = "linux", target_env = "gnu", target_arch = "x86_64", target_pointer_width = "64", target_endian = "little"))]
-mod local_sqlite_fixed_fetch;
 mod local_memory_saga;
 mod local_policy;
+#[cfg(all(
+    feature = "sqlite-error-capture",
+    target_os = "linux",
+    target_env = "gnu",
+    target_arch = "x86_64",
+    target_pointer_width = "64",
+    target_endian = "little"
+))]
+mod local_sqlite_durable_profile;
+#[cfg(all(
+    feature = "sqlite-error-capture",
+    target_os = "linux",
+    target_env = "gnu",
+    target_arch = "x86_64",
+    target_pointer_width = "64",
+    target_endian = "little"
+))]
+mod local_sqlite_error_bridge;
+#[cfg(all(
+    feature = "sqlite-error-capture",
+    target_os = "linux",
+    target_env = "gnu",
+    target_arch = "x86_64",
+    target_pointer_width = "64",
+    target_endian = "little"
+))]
+mod local_sqlite_error_capture;
+#[cfg(all(
+    feature = "sqlite-error-capture",
+    target_os = "linux",
+    target_env = "gnu",
+    target_arch = "x86_64",
+    target_pointer_width = "64",
+    target_endian = "little"
+))]
+mod local_sqlite_fixed_fetch;
+#[cfg(all(
+    feature = "sqlite-error-capture",
+    target_os = "linux",
+    target_env = "gnu",
+    target_arch = "x86_64",
+    target_pointer_width = "64",
+    target_endian = "little"
+))]
+mod local_sqlite_fixed_rows;
 mod local_turn_binding;
 mod logical_turn_registry;
 mod memory_admission;

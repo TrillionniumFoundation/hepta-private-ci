@@ -7,8 +7,9 @@ use sqlx_core::error::ErrorKind;
 #[test]
 fn detached_extended_error_retains_original_type_behavior() {
     let mut original_message = b"UNIQUE constraint failed: event.event_id".to_vec();
-    let error = SqliteError::from_external_error_snapshot(SQLITE_CONSTRAINT_UNIQUE, &original_message)
-        .expect("nonzero error snapshot");
+    let error =
+        SqliteError::from_external_error_snapshot(SQLITE_CONSTRAINT_UNIQUE, &original_message)
+            .expect("nonzero error snapshot");
     original_message.fill(b'x');
     assert_eq!(
         (
@@ -32,7 +33,11 @@ fn detached_message_uses_original_lossy_utf8_semantics() {
         .expect("nonzero error snapshot");
     assert_eq!(
         (error.message(), error.to_string(), error.kind()),
-        ("a\u{fffd}b", "(code: 1) a\u{fffd}b".to_owned(), ErrorKind::Other)
+        (
+            "a\u{fffd}b",
+            "(code: 1) a\u{fffd}b".to_owned(),
+            ErrorKind::Other
+        )
     );
 }
 

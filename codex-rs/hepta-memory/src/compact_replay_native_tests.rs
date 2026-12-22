@@ -50,10 +50,18 @@ fn kinds() -> Vec<CompactPersistenceEventKind> {
         CompactPersistenceEventKind::CheckpointCommitted {
             checkpoint_sha256: raw_digest("complete-checkpoint-digest"),
         },
-        CompactPersistenceEventKind::Indeterminate { reason_code: "known-unknown".to_string() },
-        CompactPersistenceEventKind::Reconciled { outcome: CompactReconcileOutcome::Committed },
-        CompactPersistenceEventKind::Reconciled { outcome: CompactReconcileOutcome::Rejected },
-        CompactPersistenceEventKind::Reconciled { outcome: CompactReconcileOutcome::StillIndeterminate },
+        CompactPersistenceEventKind::Indeterminate {
+            reason_code: "known-unknown".to_string(),
+        },
+        CompactPersistenceEventKind::Reconciled {
+            outcome: CompactReconcileOutcome::Committed,
+        },
+        CompactPersistenceEventKind::Reconciled {
+            outcome: CompactReconcileOutcome::Rejected,
+        },
+        CompactPersistenceEventKind::Reconciled {
+            outcome: CompactReconcileOutcome::StillIndeterminate,
+        },
         CompactPersistenceEventKind::Rehydrated {
             checkpoint_sha256: raw_digest("complete-checkpoint-digest"),
             expected_revision: u64::MAX,
@@ -93,23 +101,38 @@ fn native_reopen_matches_frozen_original_complete_histories() {
         let mut events = vec![
             ("alpha".to_string(), intent()),
             ("beta".to_string(), intent()),
-            ("alpha".to_string(), CompactPersistenceEventKind::Indeterminate {
-                reason_code: "interrupted".to_string(),
-            }),
-            ("alpha".to_string(), CompactPersistenceEventKind::Reconciled { outcome }),
-            ("beta".to_string(), CompactPersistenceEventKind::CheckpointCommitted {
-                checkpoint_sha256: raw_digest("complete-checkpoint-digest"),
-            }),
-            ("beta".to_string(), CompactPersistenceEventKind::Rehydrated {
-                checkpoint_sha256: raw_digest("complete-checkpoint-digest"),
-                expected_revision: u64::MAX,
-            }),
+            (
+                "alpha".to_string(),
+                CompactPersistenceEventKind::Indeterminate {
+                    reason_code: "interrupted".to_string(),
+                },
+            ),
+            (
+                "alpha".to_string(),
+                CompactPersistenceEventKind::Reconciled { outcome },
+            ),
+            (
+                "beta".to_string(),
+                CompactPersistenceEventKind::CheckpointCommitted {
+                    checkpoint_sha256: raw_digest("complete-checkpoint-digest"),
+                },
+            ),
+            (
+                "beta".to_string(),
+                CompactPersistenceEventKind::Rehydrated {
+                    checkpoint_sha256: raw_digest("complete-checkpoint-digest"),
+                    expected_revision: u64::MAX,
+                },
+            ),
         ];
         if outcome == CompactReconcileOutcome::Committed {
-            events.push(("alpha".to_string(), CompactPersistenceEventKind::Rehydrated {
-                checkpoint_sha256: raw_digest("complete-checkpoint-digest"),
-                expected_revision: u64::MAX,
-            }));
+            events.push((
+                "alpha".to_string(),
+                CompactPersistenceEventKind::Rehydrated {
+                    checkpoint_sha256: raw_digest("complete-checkpoint-digest"),
+                    expected_revision: u64::MAX,
+                },
+            ));
         }
         histories.push(events);
     }
@@ -143,15 +166,21 @@ fn native_replay_matches_private_domain_and_original_error_priority() {
             *checkpoint_id = text.to_string();
         }
         events.push(invalid_intent);
-        events.push(CompactPersistenceEventKind::Indeterminate { reason_code: text.to_string() });
+        events.push(CompactPersistenceEventKind::Indeterminate {
+            reason_code: text.to_string(),
+        });
     }
     events.extend([
-        CompactPersistenceEventKind::CheckpointCommitted { checkpoint_sha256: raw_digest("wrong") },
-        CompactPersistenceEventKind::Rehydrated {
-            checkpoint_sha256: raw_digest("wrong"), expected_revision: 0,
+        CompactPersistenceEventKind::CheckpointCommitted {
+            checkpoint_sha256: raw_digest("wrong"),
         },
         CompactPersistenceEventKind::Rehydrated {
-            checkpoint_sha256: raw_digest("complete-checkpoint-digest"), expected_revision: 0,
+            checkpoint_sha256: raw_digest("wrong"),
+            expected_revision: 0,
+        },
+        CompactPersistenceEventKind::Rehydrated {
+            checkpoint_sha256: raw_digest("complete-checkpoint-digest"),
+            expected_revision: 0,
         },
     ]);
     for binding_present in [false, true] {
@@ -159,21 +188,29 @@ fn native_replay_matches_private_domain_and_original_error_priority() {
             for witness_present in [false, true] {
                 let mut journal = empty_journal();
                 if binding_present {
-                    journal.bindings.insert("op".to_string(), Binding {
-                        sequence: u64::MAX,
-                        checkpoint_id: "complete-binding".to_string(),
-                        checkpoint_revision: u64::MAX,
-                        checkpoint_sha256: raw_digest("complete-checkpoint-digest"),
-                        parent_sha256: raw_digest("complete-parent-digest"),
-                    });
+                    journal.bindings.insert(
+                        "op".to_string(),
+                        Binding {
+                            sequence: u64::MAX,
+                            checkpoint_id: "complete-binding".to_string(),
+                            checkpoint_revision: u64::MAX,
+                            checkpoint_sha256: raw_digest("complete-checkpoint-digest"),
+                            parent_sha256: raw_digest("complete-parent-digest"),
+                        },
+                    );
                 }
                 if let Some(state) = state {
                     journal.states.insert("op".to_string(), state);
                 }
                 if witness_present {
-                    journal.rehydrations.insert("op".to_string(), CompactRehydrationRecord {
-                        sequence: u64::MAX, checkpoint_sha256: raw_digest("existing"), expected_revision: 0,
-                    });
+                    journal.rehydrations.insert(
+                        "op".to_string(),
+                        CompactRehydrationRecord {
+                            sequence: u64::MAX,
+                            checkpoint_sha256: raw_digest("existing"),
+                            expected_revision: 0,
+                        },
+                    );
                 }
                 for kind in &events {
                     compare_event(journal.clone(), journal.make_entry("op", kind.clone()));
@@ -188,7 +225,9 @@ fn native_replay_matches_private_domain_and_original_error_priority() {
     bad.event_sha256 = raw_digest("wrong");
     let before = complete(&journal);
     let mut native = journal.clone();
-    let observed = native.replay_with(bad.clone(), |_, _, _| panic!("outer checks must precede ABI"));
+    let observed = native.replay_with(bad.clone(), |_, _, _| {
+        panic!("outer checks must precede ABI")
+    });
     let mut reference = journal;
     assert_eq!(observed, reference.replay_reference(bad));
     assert_eq!(complete(&native), before);
@@ -202,42 +241,77 @@ fn native_replay_preserves_complete_large_keys_digests_and_revision() {
     let digest_a = raw_digest(&format!("{prefix}A"));
     let digest_b = raw_digest(&format!("{prefix}B"));
     let mut first = intent();
-    if let CompactPersistenceEventKind::Intent { checkpoint_id, checkpoint_sha256, .. } = &mut first {
+    if let CompactPersistenceEventKind::Intent {
+        checkpoint_id,
+        checkpoint_sha256,
+        ..
+    } = &mut first
+    {
         *checkpoint_id = "é".repeat(/*n*/ 256);
         *checkpoint_sha256 = digest_a.clone();
     }
     let mut second = first.clone();
-    if let CompactPersistenceEventKind::Intent { checkpoint_sha256, .. } = &mut second {
+    if let CompactPersistenceEventKind::Intent {
+        checkpoint_sha256, ..
+    } = &mut second
+    {
         *checkpoint_sha256 = digest_b.clone();
     }
     let snapshot = history(vec![
         (operation_a.clone(), first),
         (operation_b.clone(), second),
-        (operation_a.clone(), CompactPersistenceEventKind::CheckpointCommitted { checkpoint_sha256: digest_a.clone() }),
-        (operation_a.clone(), CompactPersistenceEventKind::Rehydrated { checkpoint_sha256: digest_a, expected_revision: u64::MAX }),
+        (
+            operation_a.clone(),
+            CompactPersistenceEventKind::CheckpointCommitted {
+                checkpoint_sha256: digest_a.clone(),
+            },
+        ),
+        (
+            operation_a.clone(),
+            CompactPersistenceEventKind::Rehydrated {
+                checkpoint_sha256: digest_a,
+                expected_revision: u64::MAX,
+            },
+        ),
     ]);
     let native = CompactPersistenceJournal::reopen(snapshot.clone()).unwrap();
     let reference = CompactPersistenceJournal::reopen_reference(snapshot).unwrap();
     assert_eq!(complete(&native), complete(&reference));
-    let entry = native.make_entry(&operation_b, CompactPersistenceEventKind::CheckpointCommitted {
-        checkpoint_sha256: raw_digest(&format!("{prefix}A")),
-    });
+    let entry = native.make_entry(
+        &operation_b,
+        CompactPersistenceEventKind::CheckpointCommitted {
+            checkpoint_sha256: raw_digest(&format!("{prefix}A")),
+        },
+    );
     compare_event(native, entry);
 }
 
 #[test]
 fn native_replay_rejects_bad_early_and_late_replies_before_mutation() {
     #[derive(Clone, Copy)]
-    enum Fault { Length, Echo, Phase, State, Rejected }
+    enum Fault {
+        Length,
+        Echo,
+        Phase,
+        State,
+        Rejected,
+    }
     for fail_at in [1, 2] {
-        for fault in [Fault::Length, Fault::Echo, Fault::Phase, Fault::State, Fault::Rejected] {
+        for fault in [
+            Fault::Length,
+            Fault::Echo,
+            Fault::Phase,
+            Fault::State,
+            Fault::Rejected,
+        ] {
             let mut journal = empty_journal();
             let entry = journal.make_entry("unchanged-on-rejection", intent());
             let before = complete(&journal);
             let calls = Cell::new(/*value*/ 0);
             let result = journal.replay_with(entry, |source, output, workspace| {
                 calls.set(calls.get() + 1);
-                let status = codex_utils_hia_native::memory_compact_replay(source, output, workspace)?;
+                let status =
+                    codex_utils_hia_native::memory_compact_replay(source, output, workspace)?;
                 if calls.get() == fail_at {
                     match fault {
                         Fault::Length => return Ok(87),

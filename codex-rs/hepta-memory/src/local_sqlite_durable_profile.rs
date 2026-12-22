@@ -3,7 +3,8 @@
 //! This does not treat open_v2 == OK as configuration success. The owned
 //! profile, resource ACK and cleanup remain beside the reconstructed error.
 //! No connection, writer, retry, COMMIT decision or recovery authority is made.
-use codex_utils_hia_native::sqlite_error_capture::{BoundaryError, ResultSnapshot};
+use codex_utils_hia_native::sqlite_error_capture::BoundaryError;
+use codex_utils_hia_native::sqlite_error_capture::ResultSnapshot;
 use codex_utils_hia_native::sqlite_error_capture::durable::DurableOpenEffect;
 use codex_utils_hia_native::sqlite_error_capture::durable::InitializerFailure;
 use codex_utils_hia_native::sqlite_error_capture::durable::InitializerStage;
@@ -37,8 +38,14 @@ pub(crate) fn initializer_error(
     opened: &DurableOpenEffect,
     unlock_notify: UnlockNotify,
 ) -> Result<Option<CapturedInitializerError<'_>>, ConsumerIssue> {
-    let Some(failure) = opened.original_primary_failure()? else { return Ok(None); };
-    let effect = opened.effect.result.as_ref().ok_or(ConsumerIssue::CaptureUnavailable)?;
+    let Some(failure) = opened.original_primary_failure()? else {
+        return Ok(None);
+    };
+    let effect = opened
+        .effect
+        .result
+        .as_ref()
+        .ok_or(ConsumerIssue::CaptureUnavailable)?;
     let (stage, error) = match failure {
         InitializerFailure::OpenReturnedNoHandle => {
             // ConnectionHandle::open performs the NULL test before examining
@@ -52,7 +59,8 @@ pub(crate) fn initializer_error(
                     extended: 0,
                     message: &[],
                 },
-            ).map_err(ConsumerIssue::Reconstruction)?;
+            )
+            .map_err(ConsumerIssue::Reconstruction)?;
             (None, error)
         }
         InitializerFailure::Sqlite { stage, facts } => {
@@ -61,23 +69,22 @@ pub(crate) fn initializer_error(
                     // establish.rs directly constructs SqliteError at this
                     // failed call; it is not the worker's statement-step path.
                     // The typed extractor already requires CAPTURED/nonzero.
-                    let error = SqliteError::from_external_error_snapshot(
-                        facts.extended, &facts.message,
-                    ).ok_or(ConsumerIssue::MismatchedEffect)?;
+                    let error =
+                        SqliteError::from_external_error_snapshot(facts.extended, &facts.message)
+                            .ok_or(ConsumerIssue::MismatchedEffect)?;
                     sqlx::Error::Database(Box::new(error))
                 }
-                InitializerStage::Open => {
-                    crate::local_sqlite_error_capture::sqlx_error(
-                        FailurePoint::Open,
-                        unlock_notify,
-                        ErrorSnapshot {
-                            status: CaptureStatus::Captured,
-                            returned: facts.returned,
-                            extended: facts.extended,
-                            message: &facts.message,
-                        },
-                    ).map_err(ConsumerIssue::Reconstruction)?
-                }
+                InitializerStage::Open => crate::local_sqlite_error_capture::sqlx_error(
+                    FailurePoint::Open,
+                    unlock_notify,
+                    ErrorSnapshot {
+                        status: CaptureStatus::Captured,
+                        returned: facts.returned,
+                        extended: facts.extended,
+                        message: &facts.message,
+                    },
+                )
+                .map_err(ConsumerIssue::Reconstruction)?,
                 InitializerStage::Pragmas => {
                     // sqlite3_exec hides whether prepare or step produced the
                     // aggregate failure. Do not invent the original special
@@ -89,16 +96,20 @@ pub(crate) fn initializer_error(
                             "PRAGMA exec did not capture original prepare/step provenance for MISUSE or unlock-notify behavior".into(),
                         ).into());
                     }
-                    let error = SqliteError::from_external_error_snapshot(
-                        facts.extended, &facts.message,
-                    ).ok_or(ConsumerIssue::MismatchedEffect)?;
+                    let error =
+                        SqliteError::from_external_error_snapshot(facts.extended, &facts.message)
+                            .ok_or(ConsumerIssue::MismatchedEffect)?;
                     sqlx::Error::Database(Box::new(error))
                 }
             };
             (Some(stage), error)
         }
     };
-    Ok(Some(CapturedInitializerError { effect, stage, error }))
+    Ok(Some(CapturedInitializerError {
+        effect,
+        stage,
+        error,
+    }))
 }
 
 /// Use precisely the original unavailable -> LocalLeaseOutbox conversion.
@@ -107,13 +118,13 @@ pub(crate) fn initializer_store_error(
     opened: &DurableOpenEffect,
     unlock_notify: UnlockNotify,
 ) -> Result<Option<CapturedInitializerStoreError<'_>>, ConsumerIssue> {
-    Ok(initializer_error(opened, unlock_notify)?.map(|captured| {
-        CapturedInitializerStoreError {
+    Ok(
+        initializer_error(opened, unlock_notify)?.map(|captured| CapturedInitializerStoreError {
             effect: captured.effect,
             stage: captured.stage,
             error: crate::cognitive_store::unavailable(captured.error).into(),
-        }
-    }))
+        }),
+    )
 }
 
 #[cfg(test)]

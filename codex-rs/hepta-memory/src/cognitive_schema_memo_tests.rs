@@ -15,8 +15,16 @@ use crate::cognitive_test_support::layout;
 #[test]
 fn exact_schema_inputs_keep_original_digest_and_bound_only_reuse() {
     let original = vec![
-        ("second".to_string(), "trigger".to_string(), "CREATE TRIGGER second ...".to_string()),
-        ("first".to_string(), "table".to_string(), "CREATE TABLE first ...".to_string()),
+        (
+            "second".to_string(),
+            "trigger".to_string(),
+            "CREATE TRIGGER second ...".to_string(),
+        ),
+        (
+            "first".to_string(),
+            "table".to_string(),
+            "CREATE TABLE first ...".to_string(),
+        ),
     ];
     let mut cases = Vec::new();
     for field in 0..3 {
@@ -55,10 +63,17 @@ fn exact_schema_inputs_keep_original_digest_and_bound_only_reuse() {
             original_digest(changed),
         );
         assert_eq!(calls.get(), 2);
-        assert_eq!(memo.digest_with(original.clone(), original_digest), expected);
+        assert_eq!(
+            memo.digest_with(original.clone(), original_digest),
+            expected
+        );
     }
 
-    let large = vec![("x".to_string(), "table".to_string(), "x".repeat(MAX_RETAINED_INPUT_BYTES + 1))];
+    let large = vec![(
+        "x".to_string(),
+        "table".to_string(),
+        "x".repeat(MAX_RETAINED_INPUT_BYTES + 1),
+    )];
     let many = vec![(String::new(), String::new(), String::new()); MAX_RETAINED_PARTS + 1];
     for input in [large, many] {
         let mut memo = Memo::default();
@@ -71,15 +86,28 @@ fn exact_schema_inputs_keep_original_digest_and_bound_only_reuse() {
 }
 
 async fn current_schema_parts(pool: &SqlitePool) -> Vec<(String, String, String)> {
-    let rows = read_required_schema_objects(pool).await.expect("current complete rows");
-    REQUIRED_SCHEMA_OBJECTS.iter().zip(rows).map(|((name, _), row)| {
-        assert!(row.try_get::<Option<i64>, _>("schema_rowid").expect("row id").is_some());
-        (
-            (*name).to_string(),
-            row.try_get::<String, _>("type").expect("original typed class"),
-            row.try_get::<Option<String>, _>("sql").expect("original typed SQL").expect("definition"),
-        )
-    }).collect()
+    let rows = read_required_schema_objects(pool)
+        .await
+        .expect("current complete rows");
+    REQUIRED_SCHEMA_OBJECTS
+        .iter()
+        .zip(rows)
+        .map(|((name, _), row)| {
+            assert!(
+                row.try_get::<Option<i64>, _>("schema_rowid")
+                    .expect("row id")
+                    .is_some()
+            );
+            (
+                (*name).to_string(),
+                row.try_get::<String, _>("type")
+                    .expect("original typed class"),
+                row.try_get::<Option<String>, _>("sql")
+                    .expect("original typed SQL")
+                    .expect("definition"),
+            )
+        })
+        .collect()
 }
 
 #[tokio::test]
@@ -90,24 +118,40 @@ async fn schema_digest_reuse_rechecks_current_definition_and_error_priority() {
     let agent_layout = layout(&temp, &owner);
     let store = CognitiveStore::open(&agent_layout).await.expect("store");
     let original_parts = current_schema_parts(&store.pool).await;
-    assert_eq!(original_digest(original_parts.clone()).as_str(), REQUIRED_SCHEMA_ORACLE_SHA256);
+    assert_eq!(
+        original_digest(original_parts.clone()).as_str(),
+        REQUIRED_SCHEMA_ORACLE_SHA256
+    );
     verify_store(&store.pool, &owner).await.expect("warm");
-    verify_store(&store.pool, &owner).await.expect("exact-input reuse");
+    verify_store(&store.pool, &owner)
+        .await
+        .expect("exact-input reuse");
 
     let original_trigger: String = sqlx::query_scalar(
         "SELECT sql FROM sqlite_schema
          WHERE type = 'trigger' AND name = 'cognitive_meta_no_update'",
-    ).fetch_one(&store.pool).await.expect("original trigger");
+    )
+    .fetch_one(&store.pool)
+    .await
+    .expect("original trigger");
     sqlx::query("DROP TRIGGER cognitive_meta_no_update")
-        .execute(&store.pool).await.expect("controlled mutation");
+        .execute(&store.pool)
+        .await
+        .expect("controlled mutation");
     sqlx::query("UPDATE cognitive_meta SET owner_agent_id = ? WHERE singleton = 1")
-        .bind(foreign_owner.as_str()).execute(&store.pool).await.expect("second, later fault");
+        .bind(foreign_owner.as_str())
+        .execute(&store.pool)
+        .await
+        .expect("second, later fault");
     sqlx::query(
         "CREATE TRIGGER cognitive_meta_no_update
          BEFORE UPDATE ON cognitive_meta BEGIN
              SELECT RAISE(ABORT, 'a different complete trigger definition');
          END",
-    ).execute(&store.pool).await.expect("same name and class, changed exact SQL");
+    )
+    .execute(&store.pool)
+    .await
+    .expect("same name and class, changed exact SQL");
 
     let changed_parts = current_schema_parts(&store.pool).await;
     assert_ne!(changed_parts, original_parts);
@@ -115,34 +159,58 @@ async fn schema_digest_reuse_rechecks_current_definition_and_error_priority() {
     let expected = CognitiveStoreError::Corrupt(format!(
         "required cognitive schema definition oracle mismatch: {}",
         original_changed_digest.as_str(),
-    )).to_string();
+    ))
+    .to_string();
     assert_eq!(
-        verify_store(&store.pool, &owner).await.expect_err("schema precedes owner").to_string(),
+        verify_store(&store.pool, &owner)
+            .await
+            .expect_err("schema precedes owner")
+            .to_string(),
         expected,
     );
 
     sqlx::query("DROP TRIGGER cognitive_meta_no_update")
-        .execute(&store.pool).await.expect("remove changed definition");
-    sqlx::query(&original_trigger)
-        .execute(&store.pool).await.expect("restore exact original definition");
+        .execute(&store.pool)
+        .await
+        .expect("remove changed definition");
+    sqlx::query(sqlx::AssertSqlSafe(original_trigger.clone()))
+        .execute(&store.pool)
+        .await
+        .expect("restore exact original definition");
     assert_eq!(current_schema_parts(&store.pool).await, original_parts);
     let expected_owner = CognitiveStoreError::AccessDenied(format!(
         "cognitive database belongs to agent {foreign_owner}, not {owner}",
-    )).to_string();
+    ))
+    .to_string();
     assert_eq!(
-        verify_store(&store.pool, &owner).await.expect_err("current owner still checked").to_string(),
+        verify_store(&store.pool, &owner)
+            .await
+            .expect_err("current owner still checked")
+            .to_string(),
         expected_owner,
     );
 
     sqlx::query("DROP TRIGGER cognitive_meta_no_update")
-        .execute(&store.pool).await.expect("controlled owner repair");
+        .execute(&store.pool)
+        .await
+        .expect("controlled owner repair");
     sqlx::query("UPDATE cognitive_meta SET owner_agent_id = ? WHERE singleton = 1")
-        .bind(owner.as_str()).execute(&store.pool).await.expect("original owner restored");
-    sqlx::query(&original_trigger).execute(&store.pool).await.expect("exact trigger restored");
-    verify_store(&store.pool, &owner).await.expect("both current faults repaired");
+        .bind(owner.as_str())
+        .execute(&store.pool)
+        .await
+        .expect("original owner restored");
+    sqlx::query(sqlx::AssertSqlSafe(original_trigger.clone()))
+        .execute(&store.pool)
+        .await
+        .expect("exact trigger restored");
+    verify_store(&store.pool, &owner)
+        .await
+        .expect("both current faults repaired");
     store.pool.close().await;
     drop(store);
-    let reopened = CognitiveStore::open(&agent_layout).await.expect("full normal reopen");
+    let reopened = CognitiveStore::open(&agent_layout)
+        .await
+        .expect("full normal reopen");
     assert_eq!(current_schema_parts(&reopened.pool).await, original_parts);
     reopened.close().await;
 }

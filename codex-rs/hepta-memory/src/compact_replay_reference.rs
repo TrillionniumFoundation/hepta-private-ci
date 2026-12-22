@@ -4,7 +4,9 @@
 use super::super::*;
 
 impl CompactPersistenceJournal {
-    pub(super) fn reopen_reference(snapshot: CompactPersistenceSnapshot) -> Result<Self, CompactPersistenceError> {
+    pub(super) fn reopen_reference(
+        snapshot: CompactPersistenceSnapshot,
+    ) -> Result<Self, CompactPersistenceError> {
         if snapshot.schema_version != COMPACT_PERSISTENCE_SCHEMA_VERSION
             || snapshot.namespace != COMPACT_PERSISTENCE_NAMESPACE
         {
@@ -20,7 +22,10 @@ impl CompactPersistenceJournal {
         Ok(journal)
     }
 
-    pub(super) fn replay_reference(&mut self, entry: CompactPersistenceEvent) -> Result<(), CompactPersistenceError> {
+    pub(super) fn replay_reference(
+        &mut self,
+        entry: CompactPersistenceEvent,
+    ) -> Result<(), CompactPersistenceError> {
         let expected = self.entries.len() as u64 + 1;
         if entry.sequence != expected {
             return Err(corrupt("journal sequence is not contiguous"));
@@ -135,5 +140,4 @@ impl CompactPersistenceJournal {
         self.entries.push(entry);
         Ok(())
     }
-
 }

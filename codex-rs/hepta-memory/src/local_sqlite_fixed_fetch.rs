@@ -4,12 +4,21 @@
 //! effect transport/row collector, not a writer or a transaction policy.
 //! All rows are retained before SQL1/4 callers may decode or inspect capacity.
 
-use codex_utils_hia_native::sqlite_error_capture::{
-    Bind, BoundaryError, Call, Effect, Expected, ResultSnapshot, Row, Session, Statement,
-};
+use codex_utils_hia_native::sqlite_error_capture::Bind;
+use codex_utils_hia_native::sqlite_error_capture::BoundaryError;
+use codex_utils_hia_native::sqlite_error_capture::Call;
+use codex_utils_hia_native::sqlite_error_capture::Effect;
+use codex_utils_hia_native::sqlite_error_capture::Expected;
+use codex_utils_hia_native::sqlite_error_capture::ResultSnapshot;
+use codex_utils_hia_native::sqlite_error_capture::Row;
+use codex_utils_hia_native::sqlite_error_capture::Session;
+use codex_utils_hia_native::sqlite_error_capture::Statement;
 
-use crate::local_sqlite_error_bridge::{ColumnFailure, ConsumerIssue, captured_failure};
-use crate::local_sqlite_error_capture::{FailurePoint, UnlockNotify};
+use crate::local_sqlite_error_bridge::ColumnFailure;
+use crate::local_sqlite_error_bridge::ConsumerIssue;
+use crate::local_sqlite_error_bridge::captured_failure;
+use crate::local_sqlite_error_capture::FailurePoint;
+use crate::local_sqlite_error_capture::UnlockNotify;
 use crate::local_sqlite_fixed_rows;
 
 /// Adapters retain the same session/namespace and use the original
@@ -19,17 +28,29 @@ use crate::local_sqlite_fixed_rows;
 pub(crate) trait QueryTransport {
     fn snapshot(&self) -> Result<ResultSnapshot, BoundaryError>;
     fn expected(&self, snapshot: &ResultSnapshot) -> Expected;
-    fn prepare(&mut self, statement: Statement, binds: &[Bind<'_>], expected: &Expected)
-        -> Result<Effect, BoundaryError>;
+    fn prepare(
+        &mut self,
+        statement: Statement,
+        binds: &[Bind<'_>],
+        expected: &Expected,
+    ) -> Result<Effect, BoundaryError>;
     fn step(&mut self, expected: &Expected) -> Result<Effect, BoundaryError>;
     fn finalize(&mut self, expected: &Expected) -> Result<Effect, BoundaryError>;
 }
 
 impl QueryTransport for Session {
-    fn snapshot(&self) -> Result<ResultSnapshot, BoundaryError> { Session::snapshot(self) }
-    fn expected(&self, snapshot: &ResultSnapshot) -> Expected { Session::expected(self, snapshot) }
-    fn prepare(&mut self, statement: Statement, binds: &[Bind<'_>], expected: &Expected)
-        -> Result<Effect, BoundaryError> {
+    fn snapshot(&self) -> Result<ResultSnapshot, BoundaryError> {
+        Session::snapshot(self)
+    }
+    fn expected(&self, snapshot: &ResultSnapshot) -> Expected {
+        Session::expected(self, snapshot)
+    }
+    fn prepare(
+        &mut self,
+        statement: Statement,
+        binds: &[Bind<'_>],
+        expected: &Expected,
+    ) -> Result<Effect, BoundaryError> {
         Session::prepare(self, statement, binds, expected)
     }
     fn step(&mut self, expected: &Expected) -> Result<Effect, BoundaryError> {
@@ -48,7 +69,9 @@ pub(crate) enum FetchFailure {
     InvalidReply(&'static str),
 }
 impl From<BoundaryError> for FetchFailure {
-    fn from(error: BoundaryError) -> Self { Self::Boundary(error) }
+    fn from(error: BoundaryError) -> Self {
+        Self::Boundary(error)
+    }
 }
 impl From<ColumnFailure> for FetchFailure {
     fn from(error: ColumnFailure) -> Self {
@@ -78,21 +101,40 @@ pub(crate) struct CapturedFetch<T> {
 }
 
 impl CapturedFetch<()> {
-    fn decode<T>(self, decode: impl FnOnce(&[Row]) -> Result<T, ColumnFailure>) -> CapturedFetch<T> {
-        let value = self.value.and_then(|()| decode(&self.trace.rows).map_err(FetchFailure::from));
-        CapturedFetch { value, trace: self.trace }
+    fn decode<T>(
+        self,
+        decode: impl FnOnce(&[Row]) -> Result<T, ColumnFailure>,
+    ) -> CapturedFetch<T> {
+        let value = self
+            .value
+            .and_then(|()| decode(&self.trace.rows).map_err(FetchFailure::from));
+        CapturedFetch {
+            value,
+            trace: self.trace,
+        }
     }
 }
 
 #[derive(Clone, Copy)]
-enum Extent { All, First }
+enum Extent {
+    All,
+    First,
+}
 
 fn result(effect: &Effect, request: u64) -> Result<&ResultSnapshot, FetchFailure> {
-    let result = effect.result.as_ref().ok_or(FetchFailure::InvalidReply("missing result frame"))?;
-    if effect.returned != 0 || result.bridge_status != 0 || result.semantic_code != 0
-        || result.request_event != request || effect.errors.is_err()
+    let result = effect
+        .result
+        .as_ref()
+        .ok_or(FetchFailure::InvalidReply("missing result frame"))?;
+    if effect.returned != 0
+        || result.bridge_status != 0
+        || result.semantic_code != 0
+        || result.request_event != request
+        || effect.errors.is_err()
     {
-        return Err(FetchFailure::InvalidReply("transport, resource, or error-capture reply rejected"));
+        return Err(FetchFailure::InvalidReply(
+            "transport, resource, or error-capture reply rejected",
+        ));
     }
     Ok(result)
 }
@@ -114,7 +156,10 @@ fn collect(
 ) -> Result<(), FetchFailure> {
     let expected = transport.expected(&transport.snapshot()?);
     trace.prepare = Some(transport.prepare(statement, binds, &expected)?);
-    let prepare = trace.prepare.as_ref().ok_or(FetchFailure::InvalidReply("missing prepare"))?;
+    let prepare = trace
+        .prepare
+        .as_ref()
+        .ok_or(FetchFailure::InvalidReply("missing prepare"))?;
     let prepared = result(prepare, /*request*/ 7)?;
     if prepared.sqlite_rc != 0 {
         return Err(query_error(prepare, FailurePoint::Prepare, unlock));
@@ -122,11 +167,15 @@ fn collect(
     if prepared.bind_sqlite_rc != 0 || prepared.data_status == 3 {
         return Err(query_error(prepare, FailurePoint::Bind, unlock));
     }
-    if prepared.acknowledgement_event != 8 || prepared.data_status != 0
-        || prepared.physical_slots_known != 1 || prepared.statement_slot_live != 1
+    if prepared.acknowledgement_event != 8
+        || prepared.data_status != 0
+        || prepared.physical_slots_known != 1
+        || prepared.statement_slot_live != 1
         || prepare.row.is_some()
     {
-        return Err(FetchFailure::InvalidReply("prepare did not establish the expected statement"));
+        return Err(FetchFailure::InvalidReply(
+            "prepare did not establish the expected statement",
+        ));
     }
     loop {
         let expected = transport.expected(&transport.snapshot()?);
@@ -135,9 +184,13 @@ fn collect(
         let mut finished = false;
         let step_result = match observation {
             Err(error) => Err(error),
-            Ok(value) if value.sqlite_rc == 100 && value.acknowledgement_event == 11
-                && value.data_status == 0 && value.physical_slots_known == 1
-                && value.statement_slot_live == 1 => {
+            Ok(value)
+                if value.sqlite_rc == 100
+                    && value.acknowledgement_event == 11
+                    && value.data_status == 0
+                    && value.physical_slots_known == 1
+                    && value.statement_slot_live == 1 =>
+            {
                 match effect.row.take() {
                     Some(row) if row.statement_id() == statement as u32 => {
                         trace.rows.push(row);
@@ -146,14 +199,23 @@ fn collect(
                     }
                     Some(row) => {
                         trace.rows.push(row);
-                        Err(FetchFailure::InvalidReply("row belongs to another fixed statement"))
+                        Err(FetchFailure::InvalidReply(
+                            "row belongs to another fixed statement",
+                        ))
                     }
-                    None => Err(FetchFailure::InvalidReply("ROW acknowledged without a detached row")),
+                    None => Err(FetchFailure::InvalidReply(
+                        "ROW acknowledged without a detached row",
+                    )),
                 }
             }
-            Ok(value) if value.sqlite_rc == 101 && value.acknowledgement_event == 12
-                && value.data_status == 0 && value.physical_slots_known == 1
-                && value.statement_slot_live == 1 && effect.row.is_none() => {
+            Ok(value)
+                if value.sqlite_rc == 101
+                    && value.acknowledgement_event == 12
+                    && value.data_status == 0
+                    && value.physical_slots_known == 1
+                    && value.statement_slot_live == 1
+                    && effect.row.is_none() =>
+            {
                 finished = true;
                 Ok(())
             }
@@ -164,7 +226,9 @@ fn collect(
         };
         trace.steps.push(effect);
         step_result?;
-        if finished { return Ok(()); }
+        if finished {
+            return Ok(());
+        }
     }
 }
 
@@ -181,13 +245,17 @@ fn fetch(
     // result. Transport/capture/invalid-reply failures and ACK25 are excluded:
     // none establishes that a later effect is safe, and no recovery is run.
     let last = trace.steps.last().or(trace.prepare.as_ref());
-    let known_statement = matches!(&value, Ok(()) | Err(FetchFailure::Sqlx(_))) && last.is_some_and(|effect| {
-        effect.returned == 0 && effect.result.as_ref().is_some_and(|result| {
-            result.bridge_status == 0 && result.semantic_code == 0
-                && result.physical_slots_known == 1 && result.statement_slot_live == 1
-                && matches!(result.acknowledgement_event, 8 | 11 | 12 | 13)
-        })
-    });
+    let known_statement = matches!(&value, Ok(()) | Err(FetchFailure::Sqlx(_)))
+        && last.is_some_and(|effect| {
+            effect.returned == 0
+                && effect.result.as_ref().is_some_and(|result| {
+                    result.bridge_status == 0
+                        && result.semantic_code == 0
+                        && result.physical_slots_known == 1
+                        && result.statement_slot_live == 1
+                        && matches!(result.acknowledgement_event, 8 | 11 | 12 | 13)
+                })
+        });
     if known_statement {
         trace.cleanup = Some(transport.snapshot().and_then(|snapshot| {
             let expected = transport.expected(&snapshot);
@@ -198,29 +266,62 @@ fn fetch(
 }
 
 pub(crate) fn lease_chain(
-    transport: &mut impl QueryTransport, lease: &str, unlock: UnlockNotify,
+    transport: &mut impl QueryTransport,
+    lease: &str,
+    unlock: UnlockNotify,
 ) -> CapturedFetch<()> {
-    fetch(transport, Statement::LoadLeaseChain, &[Bind::Text(lease), Bind::Integer(4097)], Extent::All, unlock)
+    fetch(
+        transport,
+        Statement::LoadLeaseChain,
+        &[Bind::Text(lease), Bind::Integer(4097)],
+        Extent::All,
+        unlock,
+    )
 }
 
 pub(crate) fn current_outcome(
-    transport: &mut impl QueryTransport, lease: &str, occurrence: &str, unlock: UnlockNotify,
+    transport: &mut impl QueryTransport,
+    lease: &str,
+    occurrence: &str,
+    unlock: UnlockNotify,
 ) -> CapturedFetch<()> {
-    fetch(transport, Statement::CurrentOutcome, &[Bind::Text(lease), Bind::Text(occurrence)], Extent::All, unlock)
+    fetch(
+        transport,
+        Statement::CurrentOutcome,
+        &[Bind::Text(lease), Bind::Text(occurrence)],
+        Extent::All,
+        unlock,
+    )
 }
 
 pub(crate) fn next_event_sequence_value(
-    transport: &mut impl QueryTransport, lease: &str, unlock: UnlockNotify,
+    transport: &mut impl QueryTransport,
+    lease: &str,
+    unlock: UnlockNotify,
 ) -> CapturedFetch<Option<i64>> {
-    fetch(transport, Statement::NextEventSequence, &[Bind::Text(lease)], Extent::First, unlock)
-        .decode(local_sqlite_fixed_rows::sequence_scalar)
+    fetch(
+        transport,
+        Statement::NextEventSequence,
+        &[Bind::Text(lease)],
+        Extent::First,
+        unlock,
+    )
+    .decode(local_sqlite_fixed_rows::sequence_scalar)
 }
 
 pub(crate) fn event_head_value(
-    transport: &mut impl QueryTransport, lease: &str, unlock: UnlockNotify,
+    transport: &mut impl QueryTransport,
+    lease: &str,
+    unlock: UnlockNotify,
 ) -> CapturedFetch<Option<String>> {
-    fetch(transport, Statement::EventHead, &[Bind::Text(lease)], Extent::First, unlock)
-        .decode(local_sqlite_fixed_rows::head_scalar)
+    fetch(
+        transport,
+        Statement::EventHead,
+        &[Bind::Text(lease)],
+        Extent::First,
+        unlock,
+    )
+    .decode(local_sqlite_fixed_rows::head_scalar)
 }
 
 #[cfg(test)]

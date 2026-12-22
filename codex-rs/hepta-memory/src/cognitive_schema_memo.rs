@@ -51,12 +51,15 @@ impl Memo {
         }
         // Keep a bounded exact input before the original calculation sorts its
         // owned argument. The budget is an optimization cap, not admission.
-        let retained_bytes = parts.iter().try_fold(/*init*/ 0usize, |total, (name, kind, sql)| {
-            total
-                .checked_add(name.len())?
-                .checked_add(kind.len())?
-                .checked_add(sql.len())
-        });
+        let retained_bytes =
+            parts
+                .iter()
+                .try_fold(/*init*/ 0usize, |total, (name, kind, sql)| {
+                    total
+                        .checked_add(name.len())?
+                        .checked_add(kind.len())?
+                        .checked_add(sql.len())
+                });
         let input = retained_bytes
             .filter(|bytes| *bytes <= MAX_RETAINED_INPUT_BYTES && parts.len() <= MAX_RETAINED_PARTS)
             .map(|_| parts.clone());

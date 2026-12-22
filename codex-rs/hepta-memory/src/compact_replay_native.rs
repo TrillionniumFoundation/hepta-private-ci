@@ -157,7 +157,12 @@ impl CompactPersistenceJournal {
             decision = invoke(&words, &mut call)?;
         }
         match decision.code {
-            16 => return Err(illegal(&entry.operation_id, "intent does not exist".to_string())),
+            16 => {
+                return Err(illegal(
+                    &entry.operation_id,
+                    "intent does not exist".to_string(),
+                ));
+            }
             17 => return Err(corrupt("duplicate intent")),
             18 => return Err(corrupt("commit transition is invalid")),
             19 => return Err(corrupt("indeterminate transition is invalid")),
@@ -188,7 +193,8 @@ impl CompactPersistenceJournal {
                         parent_sha256: parent_sha256.clone(),
                     },
                 );
-                self.states.insert(entry.operation_id.clone(), CompactPersistenceState::Pending);
+                self.states
+                    .insert(entry.operation_id.clone(), CompactPersistenceState::Pending);
             }
             (CompactPersistenceEventKind::CheckpointCommitted { .. }, 4)
             | (CompactPersistenceEventKind::Indeterminate { .. }, 5)
