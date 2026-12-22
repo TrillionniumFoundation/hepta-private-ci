@@ -72,3 +72,70 @@ def resolve_revision(model_id_or_path: str, revision: Optional[str] = None) -> O
     if not value:
         return None
     if value == REVIEWED:
+        pinned = _reviewed_pin(model_id_or_path)
+        if pinned is None:
+            raise ValueError(
+                "laya: LAYA_REVISION=reviewed, but %r has no reviewed SHA in "
+                "PINNED_REVISIONS; set LAYA_REVISION to a commit or unset it"
+                % model_id_or_path)
+        return pinned
+    return value
+
+
+def snapshot_revision(path: str) -> Optional[str]:
+    """Commit SHA a Hub snapshot directory points at, or None for a plain directory.
+
+    `snapshot_download` returns ``<cache>/snapshots/<sha>``; resolving symlinks keeps this
+    correct when the snapshot entry is a link into the blob store.
+    """
+    real = os.path.realpath(path).rstrip(os.sep)
+    parent, base = os.path.split(real)
+    if os.path.basename(parent) == "snapshots" and base:
+        return base
+    return None
+
+
+def verify_digests(
+    model_dir: str,
+    expected: Optional[Dict[str, str]] = None,
+    onnx_path: Optional[str] = None,
+) -> None:
+    """Verify SHA-256 digests of files under `model_dir` against {relpath: hexdigest}.
+
+    Raises FileNotFoundError when a listed file is absent and ValueError on a digest
+    mismatch or an unsafe (absolute or escaping) relative path. Verification runs before
+    any weight is parsed or executed, so a tampered artifact never reaches the runtime.
+    """
+    if expected is None:
+        raw = os.environ.get("LAYA_SHA256_DIGESTS", "").strip()
+        if not raw:
+            return
+        try:
+            expected = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            raise ValueError("LAYA_SHA256_DIGESTS must be a JSON object of artifact->sha256") from exc
+    if not isinstance(expected, dict):
+        raise ValueError("expected_sha256 must be a mapping of artifact paths to digests")
+    for rel, want in expected.items():
+        raw_rel = str(rel).replace("\\", "/")
+        if rel in ("onnx", "onnx_path") and onnx_path:
+            path = onnx_path
+        else:
+            if raw_rel.startswith("/") or os.path.isabs(raw_rel) or ntpath.isabs(raw_rel):
+                raise ValueError("laya: unsafe absolute path in expected digests: %r" % (rel,))
+            rel_norm = raw_rel.lstrip("/")
+            if not rel_norm or rel_norm == ".." or rel_norm.startswith("../") or "/../" in rel_norm:
+                raise ValueError("laya: unsafe path in expected digests: %r" % (rel,))
+            path = os.path.join(model_dir, rel_norm)
+        if not os.path.isfile(path):
+            raise FileNotFoundError(
+                "laya: cannot verify %r: no such file under %s" % (rel, model_dir))
+        digest = hashlib.sha256()
+        with open(path, "rb") as f:
+            for chunk in iter(lambda: f.read(1 << 20), b""):
+                digest.update(chunk)
+        got = digest.hexdigest()
+        if got.lower() != str(want).strip().lower():
+            raise ValueError(
+                "laya: SHA-256 mismatch for %s: expected %s, got %s. The artifact does "
+                "not match the reviewed digest; refusing to load it." % (rel, want, got))
