@@ -1,0 +1,211 @@
+{
+  "CPU_seconds": 0.104552587,
+  "checks": 1432,
+  "complete": true,
+  "display_numbers_are_approximate_only": true,
+  "inputs": {
+    "downloaded_output/CASE_INDEX.json": {
+      "bytes": 43712,
+      "sha256": "3df3fd44627b1d2998ade299149828b35753c58bddedcb7ee14ad835ab8169b6"
+    },
+    "downloaded_output/OUTPUT_MANIFEST.json": {
+      "bytes": 206145,
+      "sha256": "e29f96eda3f5a14b2d36f7160f79d0d4f5e6737e43af5473057d0955e1f9e9a1"
+    },
+    "downloaded_output/POOLED_BOUNDS.json": {
+      "bytes": 36308,
+      "sha256": "bba2c7be15f3742c533286cbe4fa4ee40fb5b3b6c9527778bd8c09690c756361"
+    },
+    "downloaded_output/POOLED_EXPECTED_COST_BOUNDS.json": {
+      "bytes": 39054,
+      "sha256": "23d8f3560a040d1c05874eb6b775b03861266c9c34235e8c697fc662be5d92d2"
+    },
+    "downloaded_output/RESULT.json": {
+      "bytes": 104230,
+      "sha256": "69c4bb56feec7644cd1b08e772b142db794d70401b8830ec1547e1151769f460"
+    },
+    "downloaded_output/SYNTHETIC_QUALIFICATION.json": {
+      "bytes": 953,
+      "sha256": "f32c3ef33ab1a8db69e41795c6606437035dde0c4ca1f3d905d72d3ac83746b0"
+    },
+    "execution/ORIGINAL_SCIENCE_LOG_READ_01.json": {
+      "bytes": 1239,
+      "sha256": "3764f5c29db8f557b7893dad8636f34bb066611ff2486d85596977cc7a25a0b5"
+    },
+    "execution/ORIGINAL_SCIENCE_STATUS_01.json": {
+      "bytes": 952,
+      "sha256": "d1912a87b8923cc89600534798b272480115ce2599abb2754d65ce78c9a27a0e"
+    }
+  },
+  "new_policy_or_model_computation": 0,
+  "original_H_job_id": "1a29d46afea-d253-976e",
+  "original_producer_counts": {
+    "actual_original_input_bytes": 17678198,
+    "actual_original_input_files": 2149,
+    "all_state_filtered_actions_verified": 538888,
+    "expanded_bytes": 133351147,
+    "legal_actions": 289166,
+    "loss_atoms": 9800,
+    "normalized_edges": 83478,
+    "normalized_rows": 58214,
+    "parent_PMF_exact_matches": 177,
+    "parent_anchors": 76984,
+    "positive_edges": 24407,
+    "prefix_nodes": 27062,
+    "root_policy_expansions": 2655,
+    "sealed_output_read_calls": 1241,
+    "terminal_paths": 11085
+  },
+  "original_terminal_stdout": {
+    "CPU_after_fsync": 12.40346221,
+    "event": "wsp0b80-old196-joint-gate-filter-development177-once-v1",
+    "output_and_ROOT_directory_fsync_completed": true,
+    "output_bytes_including_lock": 9907427,
+    "wall_after_fsync": 14.071652398910373
+  },
+  "prices_known": false,
+  "rows": [
+    {
+      "arm": "direct_q147",
+      "equal_query_price_extra_calls_display_approx": 0.8969177502418598,
+      "expected_fallback_display_approx": 0.9258231074073348,
+      "filtered_vs_old_root_mean_regressions": 27,
+      "mean_delta_display_approx": 0.017068357897933387,
+      "old_pooled_mean_status": "proved_regression",
+      "old_pooled_risk_status": "proved_regression",
+      "pooled_CVaR_delta_display_approx": -0.006919329526075507,
+      "root_CVaR_better_equal_worse": [
+        16,
+        144,
+        17
+      ],
+      "root_mean_positive_zero_negative": [
+        39,
+        138,
+        0
+      ]
+    },
+    {
+      "arm": "direct_belief49",
+      "equal_query_price_extra_calls_display_approx": -0.025845975833322297,
+      "expected_fallback_display_approx": 0.08928491272386388,
+      "filtered_vs_old_root_mean_regressions": 1,
+      "mean_delta_display_approx": 0.010916199789574537,
+      "old_pooled_mean_status": "proved_nonregression",
+      "old_pooled_risk_status": "proved_regression",
+      "pooled_CVaR_delta_display_approx": -0.0019379687673348172,
+      "root_CVaR_better_equal_worse": [
+        11,
+        166,
+        0
+      ],
+      "root_mean_positive_zero_negative": [
+        23,
+        154,
+        0
+      ]
+    },
+    {
+      "arm": "direct_joint196",
+      "equal_query_price_extra_calls_display_approx": 0.9333863039841692,
+      "expected_fallback_display_approx": 0.9556527256131712,
+      "filtered_vs_old_root_mean_regressions": 30,
+      "mean_delta_display_approx": 0.018558108984538583,
+      "old_pooled_mean_status": "proved_regression",
+      "old_pooled_risk_status": "proved_regression",
+      "pooled_CVaR_delta_display_approx": -0.007602316802951071,
+      "root_CVaR_better_equal_worse": [
+        17,
+        143,
+        17
+      ],
+      "root_mean_positive_zero_negative": [
+        45,
+        132,
+        0
+      ]
+    },
+    {
+      "arm": "pgd20",
+      "equal_query_price_extra_calls_display_approx": 0.9398848932424345,
+      "expected_fallback_display_approx": 0.96929566261621,
+      "filtered_vs_old_root_mean_regressions": 20,
+      "mean_delta_display_approx": 0.02303349063024862,
+      "old_pooled_mean_status": "proved_regression",
+      "old_pooled_risk_status": "proved_regression",
+      "pooled_CVaR_delta_display_approx": -0.013289696692853578,
+      "root_CVaR_better_equal_worse": [
+        23,
+        138,
+        16
+      ],
+      "root_mean_positive_zero_negative": [
+        52,
+        125,
+        0
+      ]
+    },
+    {
+      "arm": "pgd100",
+      "equal_query_price_extra_calls_display_approx": 0.9538174845996398,
+      "expected_fallback_display_approx": 0.9895118605601815,
+      "filtered_vs_old_root_mean_regressions": 29,
+      "mean_delta_display_approx": 0.018347347475295653,
+      "old_pooled_mean_status": "proved_regression",
+      "old_pooled_risk_status": "proved_regression",
+      "pooled_CVaR_delta_display_approx": -0.007551981348803425,
+      "root_CVaR_better_equal_worse": [
+        18,
+        142,
+        17
+      ],
+      "root_mean_positive_zero_negative": [
+        44,
+        133,
+        0
+      ]
+    },
+    {
+      "arm": "pgd500",
+      "equal_query_price_extra_calls_display_approx": 0.9333863039841692,
+      "expected_fallback_display_approx": 0.9556527256131712,
+      "filtered_vs_old_root_mean_regressions": 30,
+      "mean_delta_display_approx": 0.018558108984538583,
+      "old_pooled_mean_status": "proved_regression",
+      "old_pooled_risk_status": "proved_regression",
+      "pooled_CVaR_delta_display_approx": -0.007602316802951071,
+      "root_CVaR_better_equal_worse": [
+        17,
+        143,
+        17
+      ],
+      "root_mean_positive_zero_negative": [
+        45,
+        132,
+        0
+      ]
+    },
+    {
+      "arm": "pgd2000",
+      "equal_query_price_extra_calls_display_approx": 0.9333863039841692,
+      "expected_fallback_display_approx": 0.9556527256131712,
+      "filtered_vs_old_root_mean_regressions": 30,
+      "mean_delta_display_approx": 0.018558108984538583,
+      "old_pooled_mean_status": "proved_regression",
+      "old_pooled_risk_status": "proved_regression",
+      "pooled_CVaR_delta_display_approx": -0.007602316802951071,
+      "root_CVaR_better_equal_worse": [
+        17,
+        143,
+        17
+      ],
+      "root_mean_positive_zero_negative": [
+        45,
+        132,
+        0
+      ]
+    }
+  ],
+  "scope": "saved scalar aggregate/identity only; no PMF/DP/BFS/model/target import",
+  "wall_seconds": 0.017985190002946183
+}

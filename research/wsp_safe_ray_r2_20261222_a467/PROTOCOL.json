@@ -1,0 +1,799 @@
+{
+  "CPU_seconds": 360,
+  "artifact_bytes": 8388608,
+  "constraint_modes": [
+    "learned",
+    "both"
+  ],
+  "directions": [
+    "direct_anchor_occupancy_r0.0001_a0.25",
+    "direct_absolute_occupancy_r0.0001_a0.5",
+    "adam_anchor_occupancy_r0.0001_lr0.001_s1000_a0.25"
+  ],
+  "frozen_utc": "2026-12-22T07:09:57Z",
+  "gradient_updates": 0,
+  "inputs": {
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/AUDIT_INPUT_MANIFEST.json": {
+      "bytes": 525402,
+      "sha256": "dcf2dc1928bd151d95caf7a5f0892bb09e19be8674e4f3aa3ec825e10369f8b6"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/AUDIT_PROTOCOL.json": {
+      "bytes": 30614,
+      "sha256": "801690cce87d7a619b3571aae1af7b14ae225e2dbb8acd05c4965db121e4f272"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/INPUT_MANIFEST.json": {
+      "bytes": 512932,
+      "sha256": "c348bfd2e89027d430472f737245e28d4110f9a7bdfc0d4cc7c00e70b907108e"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/PROTOCOL.json": {
+      "bytes": 4382,
+      "sha256": "c77cdebc870e236450829d9f71b30d5174991466dab23869a3d2efa783f45961"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/SELECTED.json": {
+      "bytes": 1080,
+      "sha256": "46bdef10be48d639cc146798ceb699c865293211c7fd92e0e2e5e7fd6249288f"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_000.json.gz": {
+      "bytes": 1065,
+      "sha256": "db10116a3035e9a3a399b21799096b20ed814a73c5235bcc9c19ab271c6ac08c"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_001.json.gz": {
+      "bytes": 837,
+      "sha256": "6f06daeb65190a0a0f4477fcc88617dad732880dd06be28cd57baffee7e18d7f"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_002.json.gz": {
+      "bytes": 3631,
+      "sha256": "65c2a4a3db1b9cdddea7b31414dcc11960c94726c35b8babb149856977fbc2ac"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_003.json.gz": {
+      "bytes": 1418,
+      "sha256": "74bb3af0da583316a598cad365689fa03014fe0e3e6cdfaa5f6f4c6964aa77a4"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_004.json.gz": {
+      "bytes": 825,
+      "sha256": "b05fb8a227971c265f65c32b6ccfa0124dfc7f88d7837d76914eda1ccbd52c68"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_005.json.gz": {
+      "bytes": 1650,
+      "sha256": "d4c89eed3b873c4e7fce19739232f0b76c89e3c4f72721fc5299bbc0dd0861e7"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_006.json.gz": {
+      "bytes": 1616,
+      "sha256": "674e0407d0ed1006db7367fb1a4c5de818f9eabb9bf3bffd754afe1d411feae8"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_007.json.gz": {
+      "bytes": 1687,
+      "sha256": "3975e4e0880f3fc59bed1e8450c8d1cbe51fe33535dc7310d9d5880d3b5d21a7"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_008.json.gz": {
+      "bytes": 1839,
+      "sha256": "c11a942ad745b9eb8b3afda9b705408689d8b69f4e77f0e162ef44241aa3e92e"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_009.json.gz": {
+      "bytes": 615,
+      "sha256": "fce2494249afb219249b58e859a6666495eae733c56db990b55d78992f21098e"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_010.json.gz": {
+      "bytes": 6598,
+      "sha256": "cf7d24340b69f9065082c6bc7f650a130707695582a59900e6e84a94cf99cf67"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_011.json.gz": {
+      "bytes": 633,
+      "sha256": "c1b938d2bf66f67d217f38ec78e1f462f07cfff86d86ee2e0b7ffc417119e191"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_012.json.gz": {
+      "bytes": 636,
+      "sha256": "e7bb6aed1f33ebe469ac90950305482a2fb920306984fd2d81f5d9eeca477b64"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_013.json.gz": {
+      "bytes": 619,
+      "sha256": "3eb87cf4415151e9e7db5a1c38e7922c7ba368a50f03ad5e89b568e538e6f4e1"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_014.json.gz": {
+      "bytes": 618,
+      "sha256": "c085797cad88ab30b8be627193eaa7d87b342043b25d08689b5797e7df40463d"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_015.json.gz": {
+      "bytes": 3002,
+      "sha256": "0ad49fbcf888d132060796708b62420b9d69c26571fed99d4894fb933cd8d4c7"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_016.json.gz": {
+      "bytes": 811,
+      "sha256": "775ba8bf95be3f186d565fdc7707b5227aa5599bc26fd334ca7dbd3575a9b100"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_017.json.gz": {
+      "bytes": 1555,
+      "sha256": "54411e28dafccd17675a5a1e5c8de314f2caa14a3664ef9183abae9050aa7aae"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_018.json.gz": {
+      "bytes": 1570,
+      "sha256": "2c6adf0e401612a03959eae3cd1c26d24acbf1dd0007d8f91670273941382e9a"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_019.json.gz": {
+      "bytes": 688,
+      "sha256": "6a58d49b6e96e0fbc43353185752e168e92c07978d30cd2bc3a516805735c6b5"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_020.json.gz": {
+      "bytes": 1044,
+      "sha256": "f682e75d0390ffb71b52754d3536dac9f324b409a5e2951ccf89df5e2177b007"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_021.json.gz": {
+      "bytes": 822,
+      "sha256": "00abc536926a5de453178cb45b23c0b10cffc58017f73a148296b3f99909146c"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_022.json.gz": {
+      "bytes": 1490,
+      "sha256": "e36bf8d4c741b81bc0b2d321a17c12842e02f3cb30a0df53f839adde40249428"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_023.json.gz": {
+      "bytes": 620,
+      "sha256": "ed9417d7d568467f73f3f0405b44e5784de4d05d6349c2fd811a2839db800582"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_024.json.gz": {
+      "bytes": 1274,
+      "sha256": "67cfb46977633d037979270e4cbbebdc6f26e6cda81bd99cd335dabb059dc8ac"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_025.json.gz": {
+      "bytes": 1316,
+      "sha256": "5696408864afb9069e4ddc493b74bf3ed51f4f5b02f5c6a46eab94a01b855066"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_026.json.gz": {
+      "bytes": 638,
+      "sha256": "60b71f394b2a10b6d10cb6c34d4fd80e8342e82408ff03d2199b61ede3fc8e44"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_027.json.gz": {
+      "bytes": 636,
+      "sha256": "a0727949b4eb6fa55cfa770b64a218e0598777ea62e233eb458eb6e60829f180"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_028.json.gz": {
+      "bytes": 638,
+      "sha256": "d543efd03c9eaee23929ad425e22ba31bd8e592087ddeb3372667654daf30e08"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_029.json.gz": {
+      "bytes": 809,
+      "sha256": "5bc242a3a0ccfde5e504678520eb31fb2b2fe2d82d4e166c0a69bf44fd1e28ff"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_030.json.gz": {
+      "bytes": 681,
+      "sha256": "2e9818bcc3cff9ffa2c52d01ea382e7049c37fb09a4042886660c4add0a592f0"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_031.json.gz": {
+      "bytes": 638,
+      "sha256": "819f77d61e21952cc2a8956aabb955eb6b3057c7fddda71410c79e126b3c31f7"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_032.json.gz": {
+      "bytes": 646,
+      "sha256": "b50e290cc3d5e58e70e544a987b80ee63999ae3ea331346b5a01293e4498be5d"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_033.json.gz": {
+      "bytes": 2244,
+      "sha256": "44b4c1ab085509ba3f05c6576f7a0a7863aa1912fb42a90e6d450ca877457652"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_034.json.gz": {
+      "bytes": 1464,
+      "sha256": "4f45042b5cfd4c3ca80173391b3fad996b447f42ff14850ba05cb5c26ed848c6"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_035.json.gz": {
+      "bytes": 5703,
+      "sha256": "c15f6b86c6b73b0ce238ff1ae5d0bf0f3fe041ea3a53a6edeb3a015406b03130"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_036.json.gz": {
+      "bytes": 2179,
+      "sha256": "a1635a4b1875913743b3e802eee4ac2859b3e2af3692afc3384526dbf93a4242"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_037.json.gz": {
+      "bytes": 1237,
+      "sha256": "a29f0a13ee05e3d78e7c37410b521f12b400888b86bea6d541024c01512115ad"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_038.json.gz": {
+      "bytes": 1301,
+      "sha256": "c8fb3dfbe9aa4c9dc676a64eab9525e9048616dd28782982b6537e3b1de1e335"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_039.json.gz": {
+      "bytes": 1616,
+      "sha256": "7af0fa8af27c3465f93d8415bce5c1aeb62a3762e50a2e510a1f1c92bff919ac"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_040.json.gz": {
+      "bytes": 2899,
+      "sha256": "6752af70d4f82cc83427c216666077b655a21a9bf793bd49cb1865668374c463"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_041.json.gz": {
+      "bytes": 630,
+      "sha256": "b8e93e661cf5caed4628c5c700860f5671e726b54cfb69f2f0411d2df5364592"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_042.json.gz": {
+      "bytes": 633,
+      "sha256": "799b91e2eeaa40b6f68872e7956bfba532e16ac1ddbd8b2cd1682ff4f2ac57f6"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_043.json.gz": {
+      "bytes": 630,
+      "sha256": "50fd1d6ef6696c7e628a6ff43afa9faea107a5660977d0afa0197140f73722a6"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_044.json.gz": {
+      "bytes": 630,
+      "sha256": "69e23c72265205f9f415de9a99b85b3566fbaa4748ea33657f3567f9caa9e314"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_045.json.gz": {
+      "bytes": 819,
+      "sha256": "1ab9f9db11f02db7bfd6c7c6f69e392db09bb5b38c7fb9ba871d8332d7d80fbd"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_046.json.gz": {
+      "bytes": 636,
+      "sha256": "655077f47a5b2a485717dd3fd47cf5b0404ac7f37e04cd30fe9f9efe5647a9df"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_047.json.gz": {
+      "bytes": 639,
+      "sha256": "e049081928607141262161e89238b5fd2d0c0312da0c13f0d04537356e9436ba"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_048.json.gz": {
+      "bytes": 635,
+      "sha256": "dba657fb93e9a99ac7284b3f269ac0f181fa1476ece2e6d698ee117a4be3392a"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_049.json.gz": {
+      "bytes": 1842,
+      "sha256": "a1b88418b7152f58c9a4608f400ac26ff24298d699cd048f8824db7403ad595f"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_050.json.gz": {
+      "bytes": 668,
+      "sha256": "456d1c65fa1c0a0827902522cfa502b0a9c9ad1e9a986b02abd44f90cb17959b"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_051.json.gz": {
+      "bytes": 1395,
+      "sha256": "c128739dc9eca77ddc086b6d869769192994266b291fb23c86c3e36704042b70"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_052.json.gz": {
+      "bytes": 1136,
+      "sha256": "473eafbb141dd48609dde1fe734aca6bbcf6af5fa8d8cb419b36185e3ca29122"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_053.json.gz": {
+      "bytes": 1121,
+      "sha256": "74c8edb60c1068b1a2310dfdc496829fc44323b24a570842c41768e702660eb9"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_054.json.gz": {
+      "bytes": 666,
+      "sha256": "d5aff79192f87779053ae9429e43533f6abb0b1a0b0baabce3a560387e1ce109"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_055.json.gz": {
+      "bytes": 6910,
+      "sha256": "ed9561af38dfd45850aea8c960f12f6dbc4cb297b1f5ab48bde36c795917654a"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_056.json.gz": {
+      "bytes": 2007,
+      "sha256": "17c5e6c3285f367eb2465288f046139a4ac0c805c715acc821bfda77ca9aa1c4"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_057.json.gz": {
+      "bytes": 1023,
+      "sha256": "ada490fcc83cb7ab2e98981fb3236b49459166eea0684adb4eb62351d77ba372"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_058.json.gz": {
+      "bytes": 683,
+      "sha256": "e426ce49a8edfdf11288c6fa89fa64e01c09ee341240d11b6ac16f580a594d96"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_059.json.gz": {
+      "bytes": 3175,
+      "sha256": "5f8d8df0a85c12cf5c543f01af5c33b331ed2b94d46172ca35b166f075ff3d87"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_060.json.gz": {
+      "bytes": 2276,
+      "sha256": "f505eaa87c29c78dae9a900c58b84ae8c085dea7dab07ec2794a3bb5a8a962a9"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_061.json.gz": {
+      "bytes": 1200,
+      "sha256": "e53eb22758d75cca52ff6c4a4fcada5adc17327e4c422afa8c41fdc035539a73"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_062.json.gz": {
+      "bytes": 4018,
+      "sha256": "eeffa2ff7ea637bd2267bfc7f2c5864bdb211007b1fb36dcca2e83a52e65a498"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_063.json.gz": {
+      "bytes": 805,
+      "sha256": "cbf8a4e2413bfd1c974793c18d93d69dece8fbf994e2f417b5400d7a3bda30ea"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_064.json.gz": {
+      "bytes": 1840,
+      "sha256": "c15bcf51fe4aaf1a07b2ef7b2d393db43ad2f7f1d49bfb9ef7d87e28c97c64b1"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_065.json.gz": {
+      "bytes": 1050,
+      "sha256": "0848aef9b4c1e584737629583b5210ba586a8e2becec5e1d2c37b843829c9806"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_066.json.gz": {
+      "bytes": 1778,
+      "sha256": "5202e123850a094e55454754242d1225b604576d49bb9293869247f9ab1b7177"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_067.json.gz": {
+      "bytes": 1106,
+      "sha256": "5099ff2376bd3016eb8b241d3994c8ea05d9d218b581f5d1e477c91d1089f55e"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_068.json.gz": {
+      "bytes": 1248,
+      "sha256": "529c6013f1fd8580a45c0f4c3a10318b6d40f55841baf463cf4871d0e91beb98"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_069.json.gz": {
+      "bytes": 685,
+      "sha256": "9fc923c36cd9b4ae7e9c4df6e2e2efd02c0611667036e84eac33ead16694198f"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_070.json.gz": {
+      "bytes": 2221,
+      "sha256": "322d1a67d85c58ce15ee939bca0748a9314c3dd966df2feb075a4bad654cf4a4"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_071.json.gz": {
+      "bytes": 2377,
+      "sha256": "daa295b6f85e942926e08068162ac50ac73904e45993221eed74b4dc1dd65813"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_072.json.gz": {
+      "bytes": 1975,
+      "sha256": "e8ca011895dfa0b6a9cd5f5456564b857c4abcec5721f8484d3a6ecb3dbe58d7"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_073.json.gz": {
+      "bytes": 2592,
+      "sha256": "e405199b63c51fc9c56a2894d8cf0c0f8eae0188e399d476c5c7025a3ea54553"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_074.json.gz": {
+      "bytes": 1834,
+      "sha256": "d6f81ec3cc6712cb69bb599841ae1ac7b23b92a2c2b65e4fa9ce56b35e4431e8"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_075.json.gz": {
+      "bytes": 3313,
+      "sha256": "f7205999e55c772db01c3d710103686bfbf5c877e3ebfec829d3aefa6e7d38cd"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_076.json.gz": {
+      "bytes": 1654,
+      "sha256": "1920768ab8a4fc58a1f1c92fd991a49be4354b3991aef0dc45aaad92d2823243"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_077.json.gz": {
+      "bytes": 1787,
+      "sha256": "86d9dbdb57a52799ef198a84dfc286a3dc2d4b99882c80c6605074c4f1e256ac"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_078.json.gz": {
+      "bytes": 1104,
+      "sha256": "b69a2e9d29bbfef7fc89356650344e9d27567f3fcd0eec5a307cd75028b367ae"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_079.json.gz": {
+      "bytes": 1181,
+      "sha256": "1cb41835a8d1e28e954a64bcd07b52f123c47eacec0d63e036d64a02cb96741c"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_080.json.gz": {
+      "bytes": 1922,
+      "sha256": "c87645ce2bbd0fd1a089ff7463dec7a0e4e9f39a8f97343cc03f14e16680a055"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_081.json.gz": {
+      "bytes": 1102,
+      "sha256": "458a2ed009b4878620d329d164a2ed66949dd8f2d46c4e0357e34ed30f7bea2f"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_082.json.gz": {
+      "bytes": 801,
+      "sha256": "42aa12fa58854867470d585a5c8503eb7a30fcc4e711d82a618200f2fa953bd1"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_083.json.gz": {
+      "bytes": 1251,
+      "sha256": "9418a274d3966de47986714e63ff035977b6516c1deec20982ab768060fac30c"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_084.json.gz": {
+      "bytes": 1682,
+      "sha256": "cd8ce08af615ac39b51ee2d6ea7fc4c03eabf4a6c22de43ba024b65417975fe6"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_085.json.gz": {
+      "bytes": 824,
+      "sha256": "0c6816f45bd2f1c19da535000cc8a54c00139d5a7e23fe48926a57b8603a2a57"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_086.json.gz": {
+      "bytes": 3975,
+      "sha256": "9b576cc93678007562d001993581285007f8e842be098b50fe9356c3992d808d"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_087.json.gz": {
+      "bytes": 825,
+      "sha256": "10f03ed052f33daca11c49abada130afd4263871b660961bc4d3622ac6fdf416"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_088.json.gz": {
+      "bytes": 836,
+      "sha256": "cd031caf15e2f6e3176d982a53662b48e4559f38ef9bc6a9dbe21ebcf1b01b99"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_089.json.gz": {
+      "bytes": 902,
+      "sha256": "c41e8bec0760f8c46da318171d72d675d2fe413c4fc9a73f5a14bb9ab878c2c0"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_090.json.gz": {
+      "bytes": 3735,
+      "sha256": "5047206dd684bf52c9ed57dba00c928a4c2d61d00c9374ba4b1622cf343ba4d1"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_091.json.gz": {
+      "bytes": 821,
+      "sha256": "1db44bac104b577fd22fd2955e787c22e6d982d6f40c62c671bf35f45a9c709f"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_092.json.gz": {
+      "bytes": 1602,
+      "sha256": "07e2cb157bbbe9c5ac86de57b2b6d0d374c2ee8aa3044d4b2d67622194d664d4"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_093.json.gz": {
+      "bytes": 4564,
+      "sha256": "e5013d3a0854875b9da74245730fa6602123fbdacdd0fa51280b92680683029c"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_094.json.gz": {
+      "bytes": 2614,
+      "sha256": "29dbafa95a474935a3bab536d1a476763bd976ded6c72e654d387fb31d719ffb"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_095.json.gz": {
+      "bytes": 4708,
+      "sha256": "220d3112129384571fda7dee9c0f47961a2f103106af19f41d70b1d7ea1af75d"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_096.json.gz": {
+      "bytes": 1549,
+      "sha256": "0564898435d05c8331e0e782cab6f101edc84cda4e0b0aebe3b093a76bd3c7da"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_097.json.gz": {
+      "bytes": 685,
+      "sha256": "9105ef495ff9d4c9201ed2ad086c7502ff66ec3a02107ffcdddfaa1c2a8ddda7"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_098.json.gz": {
+      "bytes": 1130,
+      "sha256": "5a546560a170248bf7708b5d6a84125539ad85b52f6b3825a0fdde1dc9edb7a2"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_099.json.gz": {
+      "bytes": 824,
+      "sha256": "95bc4ef6b4e519981fce431bff617cec72a2e96a8c232d47b0001e5f61635be2"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_100.json.gz": {
+      "bytes": 1070,
+      "sha256": "654bc8df383547ccd9aa4ebae2ca9c2db1232df1c3819249d46e77f8a85d58da"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_101.json.gz": {
+      "bytes": 1124,
+      "sha256": "8a26f2e87f5b27ef46d1dc98419d6558eac6c3adf7ffe7ccf87d5bcdddf5aecc"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_102.json.gz": {
+      "bytes": 836,
+      "sha256": "28fba6b3958344295b4e7313d39622e45db40f80899884e511e86535c52a655a"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_103.json.gz": {
+      "bytes": 2604,
+      "sha256": "9f00ba0b863567a642409778a3d671586f48e7c5694506856fb54fc47db8273b"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_104.json.gz": {
+      "bytes": 1873,
+      "sha256": "d4b84a1d1f0a4d88f9fd6528439e0eb90e435679112d1e0d89682cdbd2c2e955"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_105.json.gz": {
+      "bytes": 1243,
+      "sha256": "f651b8f8f50cef9df3cf6dcb434c4affda3023bb4ffcad23770b5b0799100e47"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_106.json.gz": {
+      "bytes": 1658,
+      "sha256": "7423c51e7041395c35efe7f111f51d226e5156841d687d038a89e4f848b22cbc"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_107.json.gz": {
+      "bytes": 2452,
+      "sha256": "61e5b9c747ba232ebca0237dc273a8f3911929efcb4f7aa8b43a0a7484ffff17"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_108.json.gz": {
+      "bytes": 1671,
+      "sha256": "bea51bedcbec28406c00c4dbfe3e32ff79174f8b80a60467632e3083e47020f9"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_109.json.gz": {
+      "bytes": 815,
+      "sha256": "e3e81365097c2e471792cc67ebdd0b718d7a7b8c9cfb5eecb9a52e59290a9b78"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_110.json.gz": {
+      "bytes": 825,
+      "sha256": "c39b1ca68aef5b762fb057a921d942ecc9b16f4f56a1acef533ae1c0ebdf7381"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_111.json.gz": {
+      "bytes": 823,
+      "sha256": "44e821870bf66c7b75893d312f7a9983cdf8be91f8e8cbeedff1354b65b9aa93"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_112.json.gz": {
+      "bytes": 1720,
+      "sha256": "6a256cd8bcd4f3f2cb8f82b546a6c1ee75a089db1da35acf9b9eb86eeb771984"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_113.json.gz": {
+      "bytes": 803,
+      "sha256": "4466d33292ca8768505d38506142f825fa45bb53453d77a009b78ae43c9cc442"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_114.json.gz": {
+      "bytes": 643,
+      "sha256": "d35f77d07481d73cd8f658a69ccc9acf32c2a4d0f0fab087d7acee5707cb5c08"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_115.json.gz": {
+      "bytes": 635,
+      "sha256": "622ca82c61c2888fc3552c835322f6c54b9f00a989dadd186660fc2b01a48bf1"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_116.json.gz": {
+      "bytes": 618,
+      "sha256": "33ba87d68c21ea8127cbdb4aace97edd48701af1f1f6f6f8823dd6a18f312a8b"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_117.json.gz": {
+      "bytes": 813,
+      "sha256": "591b3c33b210d7926e6f10379f15e51cd5ef17852161f282998f7234cd3cf768"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_118.json.gz": {
+      "bytes": 613,
+      "sha256": "e948480175803c78fbb27efdd222ba81fe929b1bebbe0a59add40d7ccd20058f"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_119.json.gz": {
+      "bytes": 646,
+      "sha256": "a329b0eff40da3b66827106d885a8ce6f6b7accffe9657a3df482926f767c7c1"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_120.json.gz": {
+      "bytes": 641,
+      "sha256": "dd2fd07f71ce6307b9e39b142c0500437102a61d62ece1c7bc7fef1d9c91dd61"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_121.json.gz": {
+      "bytes": 614,
+      "sha256": "0f98712b0861f7bdfa05fe4a906a198e41e4a4ce52c6d55f1f68a05b9a3c245a"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_122.json.gz": {
+      "bytes": 636,
+      "sha256": "b81c771fcf63042b2e5113cb14a550e6dfde85d342211ee2fb7416f236794ca5"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_123.json.gz": {
+      "bytes": 640,
+      "sha256": "c3dc7744e781b0df5f63d79bb0c4992f8012c84bfc07537e23f3eac9543baed5"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_124.json.gz": {
+      "bytes": 620,
+      "sha256": "0c8080be12ef644eca05402758dcbbc563d39a3b3a4f74002af250b1c51f1af7"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_125.json.gz": {
+      "bytes": 639,
+      "sha256": "8ababc1d0e00b9f43dae45548b0a8d8de3f3439ae1133eb525a4c39825424acd"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_126.json.gz": {
+      "bytes": 1075,
+      "sha256": "ffc99704784a139ada3d5219060bd874199078e84a7f8ac99454d589e1c94a0a"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_127.json.gz": {
+      "bytes": 618,
+      "sha256": "b9dbc0a2f884a8296a05f27e0c89b1dcb0c3dbde91dbdd8d3508717640cd81da"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_128.json.gz": {
+      "bytes": 1142,
+      "sha256": "8d97b534012a0f3d1b15258a83c1e200586e702aaa26d25a7bda46a4fb66f516"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_129.json.gz": {
+      "bytes": 645,
+      "sha256": "725594441338325d0412e229a1de4fe461501007f2d9cb485d33e155e2101b0f"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_130.json.gz": {
+      "bytes": 2238,
+      "sha256": "25293bdd1b309ffe8adcd05425521bd347e2944af4fa5436a1287db4695c95d6"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_131.json.gz": {
+      "bytes": 632,
+      "sha256": "4c34fa8858b912e12a49bd761bbe7c3d920ec9305bfa22a49c90176c10499710"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_132.json.gz": {
+      "bytes": 636,
+      "sha256": "68e2191af6d67fddf60383b8f9d803924bb0d6c340f9e43488749a0eeebaf622"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_133.json.gz": {
+      "bytes": 627,
+      "sha256": "86bb05b82760591eb69aab7fd2ee7f8288adf07fd563045a85dc7a35e976ccef"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_134.json.gz": {
+      "bytes": 775,
+      "sha256": "879cfdcd74940ebb1e59e1e8456739d5a808033352d393f56c38ad700d8d2526"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_135.json.gz": {
+      "bytes": 635,
+      "sha256": "3f26c429a6387fe46b9d145b63069b7aba7bd6aaa49af48d9cdd13ce33bafbde"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_136.json.gz": {
+      "bytes": 655,
+      "sha256": "1b25ed9d20626719f4ead7740b1ad1dafc250316e9d3d658c04510030b57ecef"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_137.json.gz": {
+      "bytes": 638,
+      "sha256": "421daadd5ef09fe0b3847d704961428b8821486294ec29212e47af21a3375c43"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_138.json.gz": {
+      "bytes": 639,
+      "sha256": "96ebe3d8b243fd83d7c5c6d9912ff71ad134176bc8f451fab7717c2c5fd547cf"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_139.json.gz": {
+      "bytes": 620,
+      "sha256": "40157f5ed1e0564d0b5f7920485a5cf087aa6d9c9c81e87c23d88583c792be08"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_140.json.gz": {
+      "bytes": 614,
+      "sha256": "54ceb35656d3f5dd0b8952d0a6c0a722abf5e1074d7265b337a7973798d73f9b"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_141.json.gz": {
+      "bytes": 952,
+      "sha256": "813c83ccc81bcab27adc1169047f76ecca8c5266d9c1e489d21ce5b265c3263e"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_142.json.gz": {
+      "bytes": 630,
+      "sha256": "d8eb5a4132d59a1bf8a6d6fb1d39a9e4420b4a8024fb049f8dd3b5e202a40e85"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_143.json.gz": {
+      "bytes": 636,
+      "sha256": "9e5d77e5247b4c61361c7c4b6b66b590d0d0e2961eba740870ab16ba4a5370a4"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_144.json.gz": {
+      "bytes": 644,
+      "sha256": "06822d9ef9d6147abb42dc14eba5637464f4db7eac2aa75750b9f3afa41324e5"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_145.json.gz": {
+      "bytes": 634,
+      "sha256": "a45c0669d7c5aba7312bd8727f6b67eedbebed48575d51caa52ca8a81a4b8218"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_146.json.gz": {
+      "bytes": 1069,
+      "sha256": "67e932379d094ea261603a4b9151569b6dee89be9b674d50176c82693b5b8bf2"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_147.json.gz": {
+      "bytes": 628,
+      "sha256": "242aef46babf700084e0e701d3cec70590db4b345b79cc9d5377af51816ded54"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_148.json.gz": {
+      "bytes": 641,
+      "sha256": "a3a98b5f33543d1712b4e9d4dabb030b668e0d6c44ef36f4749ff4d2d6cdf673"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_149.json.gz": {
+      "bytes": 642,
+      "sha256": "59c928afe56ee34be5f1257985e9a13bcb6deb1d7317af54f21dd19583e6e2d1"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_150.json.gz": {
+      "bytes": 1572,
+      "sha256": "b26b50fd746a805d8c66ccd6a44d9bd96b8b35e385aa9dd77a9fe6c2fa2441f2"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_151.json.gz": {
+      "bytes": 612,
+      "sha256": "7f6f6e417b613f66a9dfed9d0f5d781753b2542cb5ef8ac7f2e3a00d7531a64b"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_152.json.gz": {
+      "bytes": 1017,
+      "sha256": "9750cafe9bf2387daaf48085a6bcdd30fd67e6470440f0eba501258011ec3d74"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_153.json.gz": {
+      "bytes": 1304,
+      "sha256": "bd7ab9196d9db3eb3e540fb4c72b8688e7a877538489d6a33b53b20d65ad07ea"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_154.json.gz": {
+      "bytes": 620,
+      "sha256": "9520292714554b19878d3b97cc5c5ea936d2f36de9da632a5ea0ec86c6cf8113"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_155.json.gz": {
+      "bytes": 637,
+      "sha256": "8a25cf44b40ad909f0345c629ea92ea2207dce3ebf3fb1c466aa951bebaa8e87"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_156.json.gz": {
+      "bytes": 644,
+      "sha256": "2256f6c020c144c2c7971a7275ce452c97e7dcd62bc4c57b6235c25d39172e69"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_157.json.gz": {
+      "bytes": 968,
+      "sha256": "fac79d7a55e0d604a0ef509e65098a45f6a25e3314b0056d2e534b0fda553816"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_158.json.gz": {
+      "bytes": 616,
+      "sha256": "190a209655a1f6339d691cbe7487c266487d4993f1dba7d176a568a75a14d04c"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_159.json.gz": {
+      "bytes": 643,
+      "sha256": "7866b8f813f4f1d1618fa160d7994b09221e023b608ff1921a2665b016cf0b09"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_160.json.gz": {
+      "bytes": 637,
+      "sha256": "39250237d8ebffdaed3ba23f1cd9ba7363d36e234bdf5b1b695d4667c29d2c4b"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_161.json.gz": {
+      "bytes": 640,
+      "sha256": "62a0afda2e5925f1e4bdb2d62cc68d63de585f6782e529a939e52e3321f68e64"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_162.json.gz": {
+      "bytes": 684,
+      "sha256": "f59f1ea7d221db18b46c7594bfcfe99ee0d1b32c86950df75d5b7fa300b3fe1f"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_163.json.gz": {
+      "bytes": 633,
+      "sha256": "a01c7253ec6d773e2db463a7a4606b1a7a0fd573f88d859ad171dd6afcba15f3"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_164.json.gz": {
+      "bytes": 1426,
+      "sha256": "7ea63c94a00aa636290424d3f58955f028ae08f0b1dc579a0e29fb44d9b2f28e"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_165.json.gz": {
+      "bytes": 1307,
+      "sha256": "8916046cdf4b400ed7cb4b3380a6a2647a0bdb6a2176c0ddc6407e31b6022853"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_166.json.gz": {
+      "bytes": 618,
+      "sha256": "00d120643940ed33d9248dca13354c3220202e3ca4a79c929c3f877f33be3e20"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_167.json.gz": {
+      "bytes": 642,
+      "sha256": "27feb3e9b865913d264b08ed069fe566bc3b2a07a32f83b060dbcb0dad92747a"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_168.json.gz": {
+      "bytes": 635,
+      "sha256": "11400cf37c930792a5a9a0c6ffdbb57377942983f76590fd15eee04d901e6316"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_169.json.gz": {
+      "bytes": 833,
+      "sha256": "94d0dc7b5e06c0b56a53f8380f94e0579d15cde6ab078701021b0f770c5bcc00"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_170.json.gz": {
+      "bytes": 638,
+      "sha256": "53c9c8cb77b1354c92817ae3a6275113f45b862df0723b3e52ae73b5c6c56e5d"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_171.json.gz": {
+      "bytes": 632,
+      "sha256": "3b72ab1704cf3225858b53ade8c28f6f0b80737f97fc4892d09c6e9ef7573835"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_172.json.gz": {
+      "bytes": 633,
+      "sha256": "1d3ddcce36e2b55a608e289533705b974d7b83c906be71a263a45993b637625e"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_173.json.gz": {
+      "bytes": 631,
+      "sha256": "4c3111d6546102743baf557d0358c33c4c03d687a648148bfa6d0d4fed7910f2"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_174.json.gz": {
+      "bytes": 827,
+      "sha256": "33a0aae9f031dc30f0fd8f3833a5b757af9e1fa1d2f04f2a0b269c374de77627"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_175.json.gz": {
+      "bytes": 637,
+      "sha256": "a6bfeb21bf49df6f86ec4ca19ad1c13792222a5c9c7278ec4a555910a8be4b18"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/audit_v1/worlds/development_176.json.gz": {
+      "bytes": 1054,
+      "sha256": "5a62f9059a25921b7fafc20a501ec4d5810e187a5dcd37cb3f7504ff8f6bb820"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/common.py": {
+      "bytes": 5334,
+      "sha256": "f24dd6d50a17d648f376b4b277dbb04122105ada78e35721a1397bd13e4d3554"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/fit_v1/PARENT_THETA147.f64le": {
+      "bytes": 1176,
+      "sha256": "1683cd02a039d9d16d714418496a2aa9c5694cef270740bef3df2b49da54d38d"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/fit_v1/adam_anchor_occupancy_r0.0001_lr0.001_s1000_a0.25/ACTIONS.u8.gz": {
+      "bytes": 11515,
+      "sha256": "e085fa9c641f1ebca514af1c9ba8fa797d23370bfc5136361d8f85486fa74bd8"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/fit_v1/adam_anchor_occupancy_r0.0001_lr0.001_s1000_a0.25/THETA147.f64le": {
+      "bytes": 1176,
+      "sha256": "7b3c271395dc302f839068196019c8f1fa760c22afb98eb80a8f348603e11790"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/fit_v1/direct_absolute_occupancy_r0.0001_a0.5/ACTIONS.u8.gz": {
+      "bytes": 11439,
+      "sha256": "03b72aa0a8bf93e87e9407bc6aa8924843626e6ff42724fdf057f4d00dec63f7"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/fit_v1/direct_absolute_occupancy_r0.0001_a0.5/THETA147.f64le": {
+      "bytes": 1176,
+      "sha256": "485bdb15e089be6bb83ba2369b25d4ff9fc5662a18bd320bee3dd2451e5d5bf1"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/fit_v1/direct_anchor_occupancy_r0.0001_a0.25/ACTIONS.u8.gz": {
+      "bytes": 11415,
+      "sha256": "8740cde2c22dc0ffd5f0fbb279f85567952996bc4f29e4cd2d9adcdb6b861ce3"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/fit_v1/direct_anchor_occupancy_r0.0001_a0.25/THETA147.f64le": {
+      "bytes": 1176,
+      "sha256": "04a136e7bc63dd13cd041bd0394211757362f0f90e8a13ac46ad9c12af8726bb"
+    },
+    "/workspace/scratch/a46751672209/neuron_root_policy_r2_20261222_a467/root_eval.py": {
+      "bytes": 4845,
+      "sha256": "832baf6172b3f3d4c79da71dd989dee218f2b4d592d597a2494f2bbd6629420d"
+    },
+    "/workspace/scratch/a46751672209/wsp_safe_ray_r2_20261222_a467/METHOD.zh.md": {
+      "bytes": 2478,
+      "sha256": "4fc25969d305f1f21d2de613dd61ea9645e728b28efcd346c17d000adabb2a4a"
+    },
+    "/workspace/scratch/a46751672209/wsp_safe_ray_r2_20261222_a467/freeze.py": {
+      "bytes": 1805,
+      "sha256": "8c5f769d361543e988a601b227786a5e81557419aacf0e9c273639203d4433b0"
+    },
+    "/workspace/scratch/a46751672209/wsp_safe_ray_r2_20261222_a467/safe_ray.py": {
+      "bytes": 13597,
+      "sha256": "78df441083496bcea594ab04093b6dc2733632bd7560ee69f3cd9e85fc55c5f0"
+    }
+  },
+  "maximum_backoffs": 16,
+  "memory_bytes": 2147483648,
+  "new_worlds": 0,
+  "schema": "hepta.development.safe-ray.protocol.v1",
+  "tie_margin": 1e-08,
+  "wall_seconds": 600
+}

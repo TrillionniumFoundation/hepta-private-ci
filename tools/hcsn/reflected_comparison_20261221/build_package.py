@@ -46,8 +46,31 @@ def save(path, value):
     path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
 
 
+def require_compiler_ownership():
+    """Linux lifecycle: this caller must exclusively wait/reap the compiler PID."""
+    if (not all(hasattr(os, name) for name in ("waitid", "P_PID", "WEXITED", "WNOHANG", "WNOWAIT"))
+            or signal.getsignal(signal.SIGCHLD) != signal.SIG_DFL):
+        raise RuntimeError("compiler cleanup requires default SIGCHLD and exclusive child ownership")
+
+
+def wait_compiler_leader(process, timeout):
+    """Observe the leader's exit without releasing its PID/process-group identity."""
+    deadline = time.monotonic() + timeout
+    while os.waitid(os.P_PID, process.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT) is None:
+        left = deadline - time.monotonic()
+        if left <= 0:
+            raise subprocess.TimeoutExpired(process.args, timeout)
+        time.sleep(min(0.05, left))
+
+
 def stop_compiler(process):
-    """Stop only the session/process group created for this compiler attempt."""
+    """Send every mutating group signal while the exclusively owned leader is unreaped."""
+    require_compiler_ownership()
+    if process.returncode is not None:
+        raise RuntimeError("compiler leader ownership already released")
+    # Fail closed if another waiter has already reaped this PID. No external
+    # waiter/reaper may act on this child during the entire lifecycle.
+    os.waitid(os.P_PID, process.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT)
     result = {"process_group_id": process.pid, "signals": [],
               "termination_confirmed": False, "leader_exit_code": None}
 
@@ -64,17 +87,18 @@ def stop_compiler(process):
             result["signals"].append(signal.Signals(signum).name)
         except ProcessLookupError:
             pass
-        try:
-            process.wait(timeout=3)
-        except subprocess.TimeoutExpired:
-            pass
-        deadline = time.monotonic() + 3
-        while group_exists() and time.monotonic() < deadline:
-            time.sleep(0.05)
-        if not group_exists():
-            break
-    result.update(leader_exit_code=process.poll(),
-                  process_group_absent=not group_exists())
+        if signum == signal.SIGTERM:
+            try:
+                wait_compiler_leader(process, 3)
+            except subprocess.TimeoutExpired:
+                pass
+    # SIGKILL precedes the only reap, including when SIGTERM exited the leader.
+    # Subsequent signal 0 probes are read-only and never trigger another kill.
+    result["leader_exit_code"] = process.wait(timeout=3)
+    deadline = time.monotonic() + 3
+    while group_exists() and time.monotonic() < deadline:
+        time.sleep(0.05)
+    result["process_group_absent"] = not group_exists()
     result["termination_confirmed"] = (result["leader_exit_code"] is not None
                                         and result["process_group_absent"])
     return result
@@ -91,32 +115,35 @@ def compile_once(command, source, out, record):
     before, usage = time.monotonic(), resource.getrusage(resource.RUSAGE_CHILDREN)
     process = None
     try:
+        require_compiler_ownership()
         with (out / "BUILD_STDOUT.log").open("wb") as stdout, (out / "BUILD_STDERR.log").open("wb") as stderr:
             process = subprocess.Popen(command, cwd=source, stdout=stdout, stderr=stderr,
                                        start_new_session=True)
             attempt.update(status="running", started=True, pid=process.pid,
                            process_group_id=process.pid)
             save(out / "BUILD_RECEIPT.json", record)
-            process.wait(timeout=180)
+            wait_compiler_leader(process, 180)
             attempt["status"] = "returned"
     except BaseException as error:
         attempt.update(status=("timed_out" if isinstance(error, subprocess.TimeoutExpired)
                                else "interrupted" if process is not None else "not_started"),
                        error_type=type(error).__name__, error=str(error))
+        raise
+    finally:
         if process is not None:
             try:
                 attempt["termination"] = stop_compiler(process)
             except BaseException as stop_error:
                 attempt["termination"] = {"termination_confirmed": False,
                     "error_type": type(stop_error).__name__, "error": str(stop_error)}
-        raise
-    finally:
-        exit_code = process.poll() if process is not None else None
+        exit_code = process.returncode if process is not None else None
         after = resource.getrusage(resource.RUSAGE_CHILDREN)
         attempt.update(exit_code=exit_code, exit_code_known=exit_code is not None,
             wall_seconds=time.monotonic()-before,
-            cpu_seconds=after.ru_utime+after.ru_stime-usage.ru_utime-usage.ru_stime)
+            cpu_seconds=(after.ru_utime-usage.ru_utime)+(after.ru_stime-usage.ru_stime))
         save(out / "BUILD_RECEIPT.json", record)
+    if not attempt["termination"]["termination_confirmed"]:
+        raise RuntimeError("native compiler cleanup unconfirmed; logs and source retained")
     if process.returncode != 0:
         raise RuntimeError("native compilation failed; logs and source retained")
 

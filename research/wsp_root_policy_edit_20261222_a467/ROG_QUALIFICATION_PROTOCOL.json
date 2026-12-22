@@ -1,0 +1,76 @@
+{
+  "schema": "hepta-neuron-rog-resource-qualification-epoch-v1",
+  "scientific_source": {
+    "bytes": 10274,
+    "sha256": "3d74948c90873e83e508e56dca66e38fa24c3d1d9f04f73593025b6898f3f6d3"
+  },
+  "inputs": {
+    "cases.zip": {
+      "bytes": 778517,
+      "sha256": "973581a985aa8e6384b061d703457b64f01deb5b7db1bef1e6e1287d7be40e53"
+    },
+    "materials.zip": {
+      "bytes": 1454571,
+      "sha256": "1b0dd20920aaa0e96c49718e485ddd835baa72a1341e696780272e70effaca0c"
+    }
+  },
+  "jobs": {
+    "generation": {
+      "batch_size": 16,
+      "inputs": {
+        "cases.zip": {
+          "bytes": 778517,
+          "sha256": "973581a985aa8e6384b061d703457b64f01deb5b7db1bef1e6e1287d7be40e53"
+        },
+        "materials.zip": {
+          "bytes": 1454571,
+          "sha256": "1b0dd20920aaa0e96c49718e485ddd835baa72a1341e696780272e70effaca0c"
+        }
+      },
+      "phase": "generation",
+      "request_id": "wsp-neuron-a467-rog-qual16-generation-20261222-v1",
+      "schema": "hepta-neuron-development-qualification-v1"
+    },
+    "evaluation": {
+      "batch_size": 16,
+      "inputs": {
+        "cases.zip": {
+          "bytes": 778517,
+          "sha256": "973581a985aa8e6384b061d703457b64f01deb5b7db1bef1e6e1287d7be40e53"
+        },
+        "materials.zip": {
+          "bytes": 1454571,
+          "sha256": "1b0dd20920aaa0e96c49718e485ddd835baa72a1341e696780272e70effaca0c"
+        }
+      },
+      "phase": "evaluation",
+      "request_id": "wsp-neuron-a467-rog-qual16-evaluation-20261222-v1",
+      "schema": "hepta-neuron-development-qualification-v1"
+    }
+  },
+  "qualification_gate": {
+    "CPU_seconds_max": 36,
+    "all_identity_checks_pass": true,
+    "both_phases_complete": true,
+    "peak_rss_bytes_max": 805306368,
+    "result_bytes_max": 3145728,
+    "wall_seconds_max": 48
+  },
+  "host": "rog",
+  "backend": "HeptaRuntime h_process",
+  "provider": "owned CPU",
+  "single_cpu_affinity": "max(os.sched_getaffinity(0)), fixed before worker import",
+  "CPU_quota_percent": 100,
+  "AS_bytes": 1073741824,
+  "CPU_soft_seconds": 45,
+  "CPU_hard_seconds": 46,
+  "wall_seconds": 60,
+  "batch_size": 16,
+  "cloud_original_request_retained": "wsp-neuron-a467-cloud-gen16-20261222-v1",
+  "cloud_unknown_not_replayed": true,
+  "purpose": "Independent resource qualification of existing development16; no confirmation roots have been generated or submitted",
+  "new_worlds": 0,
+  "entropy_calls": 0,
+  "parameter_updates": 0,
+  "candidate_reselection": false
+}

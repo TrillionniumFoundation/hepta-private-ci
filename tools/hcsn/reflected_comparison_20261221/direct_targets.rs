@@ -286,7 +286,8 @@ pub(super) struct Head {
 
 fn ce(logits: &[f64; 10], label: usize) -> f64 {
     let maximum = logits.iter().copied().fold(f64::NEG_INFINITY, f64::max);
-    maximum + logits.iter().map(|x| (x - maximum).exp()).sum::<f64>().ln() - logits[label]
+    // Cancel the common logit offset before adding the small log-sum term.
+    logits.iter().map(|x| (x - maximum).exp()).sum::<f64>().ln() - (logits[label] - maximum)
 }
 
 impl Head {
@@ -404,3 +405,7 @@ impl Head {
         )
     }
 }
+
+#[cfg(test)]
+#[path = "direct_targets_ce_tests.rs"]
+mod ce_tests;

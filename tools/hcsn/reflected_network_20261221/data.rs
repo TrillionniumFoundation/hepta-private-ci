@@ -77,7 +77,8 @@ pub fn cross_entropy(logits: &[f64; 10], label: usize) -> (f64, [f64; 10]) {
         *value /= sum;
     }
     probability[label] -= 1.0;
-    (maximum + sum.ln() - logits[label], probability)
+    // Keep the loss in shifted coordinates so common offsets cancel first.
+    (sum.ln() - (logits[label] - maximum), probability)
 }
 
 pub fn argmax(logits: &[f64; 10]) -> usize {
