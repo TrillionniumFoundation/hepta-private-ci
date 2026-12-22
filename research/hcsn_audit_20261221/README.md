@@ -4,7 +4,12 @@
 
 ## 阅读入口
 
-- [RESEARCH_REPORT_ZH.md](RESEARCH_REPORT_ZH.md)：完整研究判断、金融模型映射、当前原生导数与实际训练、v2/v3/v4内部编辑与前向反馈、历史多模态比较、权重编辑文献和HIA作用。
+- [RESEARCH_REPORT_ZH.md](RESEARCH_REPORT_ZH.md)：完整研究判断、金融模型映射、原生导数与实际训练、v2/v3/v4内部编辑、反射profile与166参数pilot、历史多模态比较、权重编辑文献和HIA作用。
+- [REFLECTING_UPPER_PROFILE.md](REFLECTING_UPPER_PROFILE.md)：反射上壁、首达与延迟重置的双解析场、长期事件率及连续概率模型；对应[独立数值资格](../../tools/hcsn/reflected_boundary_20261221/RESULT_REPORT.md)。
+- [STATIONARY_VERIFICATION.md](../../tools/hcsn/reflected_network_20261221/STATIONARY_VERIFICATION.md)：固定环境下带不应期干预的完整QVI验证，包含全策略可积性、local time与达到最优值的证明。
+- [BOUNDARY_COST_SENSITIVITY.md](../../tools/hcsn/reflected_network_20261221/BOUNDARY_COST_SENSITIVITY.md)：固定物理上壁时成本到最优边界的唯一可微反函数、非退化导数及折现干预次数解释。
+- [反射网络结果](../../tools/hcsn/reflected_network_20261221/RESULT_REPORT.md)：750整网与134局部导数检查、24步166参数真实微调、完整原始记录和独立保存数据审计。
+- [HCSN_REFLECTED_EVIDENCE_20261221.pdf](HCSN_REFLECTED_EVIDENCE_20261221.pdf)：反射解析场、网格细化、整网梯度与固定pilot的四面板科学图；对应[PNG](HCSN_REFLECTED_EVIDENCE_20261221.png)、[绘图源](plot_reflected_evidence.py)及[身份清单](REFLECTED_PLOT_MANIFEST.json)。
 - [BOUNDARY_PHASE_TRANSITIONS.md](BOUNDARY_PHASE_TRANSITIONS.md)：固定其他驱动后的平滑边界分岔、折叠和临界敏感度推导。
 - [HCSN_EVIDENCE_20261221.pdf](HCSN_EVIDENCE_20261221.pdf)：由本轮保留数据生成的收敛、时间与编辑结果图；对应 [PNG](HCSN_EVIDENCE_20261221.png)、[绘图源](plot_evidence.py) 和 [输入/输出身份](PLOT_MANIFEST.json)。
 - [HCSN_Branch_Audit_20261221_ZH.md](HCSN_Branch_Audit_20261221_ZH.md)：已有分支成果、精确来源与本轮贡献边界。已确认同模型 NumPy 手工 reverse、全有限时域敏感度论证，以及旧原生近边界稳定实现；当前新增工具属于原生移植、独立实现和当前格式资格。

@@ -14,6 +14,15 @@ qualification cases before the first native execution. `reference.py` and
 owner; they produce the evidence required before claiming numerical agreement.
 Their results must not be inferred from the source alone.
 
+The completed qualification passed 1,422 checks, followed by 27,834 independent
+saved-data consistency checks. [RESULT_REPORT.md](RESULT_REPORT.md) records the
+field, transition, recurrence and refinement results, the earlier compile
+failure, and the limits of the retained evidence. [RAW_RESULTS.zip](RAW_RESULTS.zip)
+preserves the complete successful artifact. The separately implemented
+[coupled network](../reflected_network_20261221/README.md) subsequently completed
+whole-network derivative qualification and a full-parameter pilot; those
+operations are not counted as executions of these scalar/law interfaces.
+
 ## What changes mathematically
 
 Use relative coordinate `y=X-b`, with `0<=y<=L=2`. Because `L` is fixed, the

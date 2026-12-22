@@ -2,11 +2,19 @@
 
 This note specifies a continuous probability-law model with reflection at the
 upper boundary, delayed reset at the lower boundary, and analytic local
-valuation fields. It is a proposed profile, with no new model execution.
+valuation fields. This analytic derivation preceded model execution. The
+subsequent [numerical qualification](../../tools/hcsn/reflected_boundary_20261221/RESULT_REPORT.md)
+and [coupled-network pilot](../../tools/hcsn/reflected_network_20261221/RESULT_REPORT.md)
+have separate evidence and scope; none of their timings is attributed to this note.
 Its upper-boundary behavior differs from the absorbing escape ledger in
 [HCSNQ001](../../codex-rs/hepta-neuron/src/hcsn_qvi.rs).
 The previous profile, its measurements and its failed editing experiments
 retain their original interpretation.
+
+A subsequent [stationary verification proof](../../tools/hcsn/reflected_network_20261221/STATIONARY_VERIFICATION.md)
+establishes the Call control value against the full specified admissible class
+for each fixed compatible environment. The learned moving-boundary controller
+requires its own dynamic control problem.
 
 ## 1. Domain and assumptions
 
