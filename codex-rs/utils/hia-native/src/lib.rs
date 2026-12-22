@@ -462,3 +462,8 @@ pub use ndu_aggregation::ndu_aggregation;
 mod sqlite_reconcile_transaction;
 #[cfg(feature = "sqlite-reconcile-transaction")]
 pub use sqlite_reconcile_transaction::sqlite_reconcile_transaction;
+
+#[cfg(all(feature = "sqlite-error-capture", not(all(target_os = "linux", target_env = "gnu", target_arch = "x86_64", target_pointer_width = "64", target_endian = "little"))))]
+compile_error!("sqlite-error-capture requires the explicitly admitted GNU x86_64 LP64 little-endian lane");
+#[cfg(all(feature = "sqlite-error-capture", target_os = "linux", target_env = "gnu", target_arch = "x86_64", target_pointer_width = "64", target_endian = "little"))]
+pub mod sqlite_error_capture;

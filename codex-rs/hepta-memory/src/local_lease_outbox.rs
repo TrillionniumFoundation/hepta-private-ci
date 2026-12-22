@@ -36,6 +36,9 @@ use crate::framing::frame_part;
 #[path = "local_lease_outbox_readback.rs"]
 mod readback;
 
+#[path = "local_lease_outbox_row_access.rs"]
+mod checked_rows;
+
 #[cfg(feature = "hia-native")]
 #[path = "local_outcome_transition_native.rs"]
 mod outcome_native;
@@ -49,6 +52,9 @@ mod reconcile_reference;
 #[cfg(feature = "hia-native")]
 #[path = "local_reconcile_transaction.rs"]
 mod reconcile_transaction;
+#[cfg(all(feature = "hia-native", feature = "sqlite-error-capture", target_os = "linux", target_env = "gnu", target_arch = "x86_64", target_pointer_width = "64", target_endian = "little"))]
+#[path = "local_reconcile_durable_effects.rs"]
+mod reconcile_durable_effects;
 #[cfg(all(feature = "hia-native", test))]
 #[path = "local_reconcile_transaction_tests.rs"]
 mod reconcile_transaction_tests;
@@ -3565,6 +3571,14 @@ pub(crate) async fn load_lease_chain(
     .fetch_all(&mut **transaction)
     .await
     .map_err(crate::cognitive_store::unavailable)?;
+    checked_lease_rows(&rows, lease_id, expected_owner)
+}
+
+fn checked_lease_rows<R: checked_rows::CheckedRow>(
+    rows: &[R],
+    lease_id: &str,
+    expected_owner: &AgentId,
+) -> Result<(Option<LocalLease>, usize), LocalLeaseOutboxError> {
     if rows.len() > MAX_LEASE_ROWS {
         return Err(corrupt(format!(
             "lease journal exceeds {MAX_LEASE_ROWS} rows"
@@ -3584,13 +3598,10 @@ pub(crate) async fn load_lease_chain(
         }
         let generation = read_u64(row, "generation")?;
         validate_generation(generation)?;
-        let fencing_token: String = row
-            .try_get("fencing_token")
-            .map_err(crate::cognitive_store::unavailable)?;
+        let fencing_token: String = row.get_text("fencing_token")?;
         validate_text(&fencing_token, "fencing token", /*max_bytes*/ 256)?;
         let state = LocalLeaseState::parse(
-            row.try_get::<String, _>("state")
-                .map_err(crate::cognitive_store::unavailable)?
+            row.get_text("state")?
                 .as_str(),
         )?;
         let authority_epoch = optional_u64(row, "authority_epoch")?;
@@ -4590,27 +4601,17 @@ pub(crate) async fn verify_outbox_chain_integrity(
 
 fn checked_event_row(
     lease_id: &str,
-    row: &sqlx::sqlite::SqliteRow,
+    row: &impl checked_rows::CheckedRow,
 ) -> Result<EventRow, LocalLeaseOutboxError> {
     let event = EventRow {
         sequence: read_u64(row, "event_sequence")?,
-        event_id: row
-            .try_get("event_id")
-            .map_err(crate::cognitive_store::unavailable)?,
-        occurrence_key: row
-            .try_get("occurrence_key")
-            .map_err(crate::cognitive_store::unavailable)?,
+        event_id: row.get_text("event_id")?,
+        occurrence_key: row.get_text("occurrence_key")?,
         owner_agent_id: parse_agent(row, "owner_agent_id")?,
         generation: read_u64(row, "generation")?,
-        fencing_token: row
-            .try_get("fencing_token")
-            .map_err(crate::cognitive_store::unavailable)?,
-        kind: row
-            .try_get("event_kind")
-            .map_err(crate::cognitive_store::unavailable)?,
-        payload_json: row
-            .try_get("payload_json")
-            .map_err(crate::cognitive_store::unavailable)?,
+        fencing_token: row.get_text("fencing_token")?,
+        kind: row.get_text("event_kind")?,
+        payload_json: row.get_text("payload_json")?,
         payload_sha256: digest_from_row(row, "payload_sha256")?,
         previous_sha256: digest_from_row(row, "previous_sha256")?,
         event_sha256: digest_from_row(row, "event_sha256")?,
@@ -4638,30 +4639,18 @@ fn checked_event_row(
 
 fn checked_outbox_row(
     lease_id: &str,
-    row: &sqlx::sqlite::SqliteRow,
+    row: &impl checked_rows::CheckedRow,
 ) -> Result<OutboxRow, LocalLeaseOutboxError> {
     let outbox = OutboxRow {
         sequence: read_u64(row, "outbox_sequence")?,
-        outbox_id: row
-            .try_get("outbox_id")
-            .map_err(crate::cognitive_store::unavailable)?,
-        event_id: row
-            .try_get("event_id")
-            .map_err(crate::cognitive_store::unavailable)?,
-        occurrence_key: row
-            .try_get("occurrence_key")
-            .map_err(crate::cognitive_store::unavailable)?,
+        outbox_id: row.get_text("outbox_id")?,
+        event_id: row.get_text("event_id")?,
+        occurrence_key: row.get_text("occurrence_key")?,
         owner_agent_id: parse_agent(row, "owner_agent_id")?,
         generation: read_u64(row, "generation")?,
-        fencing_token: row
-            .try_get("fencing_token")
-            .map_err(crate::cognitive_store::unavailable)?,
-        topic: row
-            .try_get("topic")
-            .map_err(crate::cognitive_store::unavailable)?,
-        payload_json: row
-            .try_get("payload_json")
-            .map_err(crate::cognitive_store::unavailable)?,
+        fencing_token: row.get_text("fencing_token")?,
+        topic: row.get_text("topic")?,
+        payload_json: row.get_text("payload_json")?,
         payload_sha256: digest_from_row(row, "payload_sha256")?,
         previous_sha256: digest_from_row(row, "previous_sha256")?,
         outbox_sha256: digest_from_row(row, "outbox_sha256")?,
@@ -4848,10 +4837,19 @@ async fn current_outcome(
     .fetch_all(&mut **transaction)
     .await
     .map_err(crate::cognitive_store::unavailable)?;
+    checked_occurrence_outcome(&rows, lease_id, occurrence_key, owner)
+}
+
+fn checked_occurrence_outcome<R: checked_rows::CheckedRow>(
+    rows: &[R],
+    lease_id: &str,
+    occurrence_key: &str,
+    owner: &AgentId,
+) -> Result<LocalOutcomeState, LocalLeaseOutboxError> {
     let mut states = BTreeMap::new();
     let mut seen_kinds = BTreeSet::new();
     for row in rows {
-        let event = checked_event_row(lease_id, &row)?;
+        let event = checked_event_row(lease_id, row)?;
         if event.owner_agent_id != *owner {
             return Err(corrupt("occurrence event belongs to a foreign owner"));
         }
@@ -5400,20 +5398,16 @@ fn to_i64(value: u64, label: &str) -> Result<i64, LocalLeaseOutboxError> {
         .map_err(|_| LocalLeaseOutboxError::Invalid(format!("{label} overflows SQLite INTEGER")))
 }
 
-fn read_u64(row: &sqlx::sqlite::SqliteRow, column: &str) -> Result<u64, LocalLeaseOutboxError> {
-    let value: i64 = row
-        .try_get(column)
-        .map_err(crate::cognitive_store::unavailable)?;
+fn read_u64(row: &impl checked_rows::CheckedRow, column: &str) -> Result<u64, LocalLeaseOutboxError> {
+    let value: i64 = row.get_i64(column)?;
     u64::try_from(value).map_err(|_| corrupt(format!("{column} is negative")))
 }
 
 fn optional_u64(
-    row: &sqlx::sqlite::SqliteRow,
+    row: &impl checked_rows::CheckedRow,
     column: &str,
 ) -> Result<Option<u64>, LocalLeaseOutboxError> {
-    let value: Option<i64> = row
-        .try_get(column)
-        .map_err(crate::cognitive_store::unavailable)?;
+    let value: Option<i64> = row.get_optional_i64(column)?;
     value
         .map(|value| u64::try_from(value).map_err(|_| corrupt(format!("{column} is negative"))))
         .transpose()
@@ -5437,22 +5431,18 @@ fn prior_binding(lease: &LocalLease) -> Option<LocalLeaseBinding> {
 }
 
 fn digest_from_row(
-    row: &sqlx::sqlite::SqliteRow,
+    row: &impl checked_rows::CheckedRow,
     column: &str,
 ) -> Result<Sha256Digest, LocalLeaseOutboxError> {
-    let value: String = row
-        .try_get(column)
-        .map_err(crate::cognitive_store::unavailable)?;
+    let value: String = row.get_text(column)?;
     Sha256Digest::parse(value).map_err(corrupt)
 }
 
 fn parse_agent(
-    row: &sqlx::sqlite::SqliteRow,
+    row: &impl checked_rows::CheckedRow,
     column: &str,
 ) -> Result<AgentId, LocalLeaseOutboxError> {
-    let value: String = row
-        .try_get(column)
-        .map_err(crate::cognitive_store::unavailable)?;
+    let value: String = row.get_text(column)?;
     AgentId::parse(value).map_err(|error| corrupt(error.to_string()))
 }
 

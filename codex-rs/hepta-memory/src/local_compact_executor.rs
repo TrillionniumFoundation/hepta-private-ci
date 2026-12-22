@@ -570,8 +570,9 @@ impl LocalCompactExecutor {
                     "event owner or fence does not match executor".to_string(),
                 ));
             }
-            let entry: CompactPersistenceEvent = serde_json::from_str(event_json)
-                .map_err(|error| LocalCompactExecutorError::Serialization(error.to_string()))?;
+            let entry: CompactPersistenceEvent =
+                crate::compact_persistence::decode_compact_event(event_json)
+                    .map_err(|error| LocalCompactExecutorError::Serialization(error.to_string()))?;
             if sequence != i64::try_from(entry.sequence).unwrap_or(i64::MAX)
                 || authority_epoch != entry.authority_epoch
                 || owner_epoch != entry.owner_epoch

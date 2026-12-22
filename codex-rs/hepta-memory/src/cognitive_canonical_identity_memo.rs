@@ -1,4 +1,4 @@
-//! Memoize pure expected identities within one historical verification only.
+//! Memoize pure expected identities within one verification or projection.
 //! Stored identities are compared on every row. No stored value, successful
 //! verification, fact-set digest, or trust decision is memoized.
 use std::collections::BTreeMap;
@@ -30,7 +30,7 @@ struct ScopeIdentities {
 /// shared owner/scope prefixes again for each entry. Entry count also bounds
 /// map-node/allocator overhead; this is not a process or total-heap byte cap.
 #[derive(Default)]
-pub(super) struct ExpectedIdentities {
+pub(crate) struct ExpectedIdentities {
     owners: BTreeMap<String, OwnerScopes>,
     entries: usize,
     retained_payload_bytes: usize,
@@ -49,7 +49,7 @@ struct Timings {
 }
 
 impl ExpectedIdentities {
-    pub(super) fn entity_matches(
+    pub(crate) fn entity_matches(
         &mut self,
         owner: &AgentId,
         scope: &CognitiveScope,
@@ -101,7 +101,7 @@ impl ExpectedIdentities {
         matches
     }
 
-    pub(super) fn relation_matches(
+    pub(crate) fn relation_matches(
         &mut self,
         owner: &AgentId,
         scope: &CognitiveScope,

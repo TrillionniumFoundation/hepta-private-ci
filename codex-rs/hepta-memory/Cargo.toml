@@ -10,6 +10,7 @@ path = "src/lib.rs"
 doctest = false
 
 [features]
+sqlite-error-capture = ["dep:codex-utils-hia-native", "codex-utils-hia-native/sqlite-error-capture"]
 hia-native = [
     "dep:codex-utils-hia-native",
     "codex-utils-hia-native/cognitive-revision",

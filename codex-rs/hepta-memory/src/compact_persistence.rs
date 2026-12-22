@@ -20,6 +20,15 @@ use crate::CompactFence;
 use crate::CompactParentSnapshot;
 use crate::framing::frame_part;
 
+#[path = "compact_replay_memo.rs"]
+mod replay_memo;
+
+pub(crate) fn decode_compact_event(
+    text: &str,
+) -> Result<CompactPersistenceEvent, serde_json::Error> {
+    replay_memo::decode(text)
+}
+
 // Version 2 binds every persisted event to the complete compact fence.  The
 // previous v1 event shape only carried generation/token, which allowed a
 // journal to be reopened under a different authority or owner epoch.  v1
@@ -706,6 +715,10 @@ fn parent_digest(snapshot: &CompactParentSnapshot) -> Sha256Digest {
 }
 
 fn event_digest(entry: &CompactPersistenceEvent) -> Sha256Digest {
+    replay_memo::expected_digest(entry, || calculate_event_digest(entry))
+}
+
+fn calculate_event_digest(entry: &CompactPersistenceEvent) -> Sha256Digest {
     let mut hasher = Sha256::new();
     frame_part(&mut hasher, b"hepta-memory:compact-persistence:event:v1");
     frame_part(&mut hasher, &entry.sequence.to_be_bytes());
