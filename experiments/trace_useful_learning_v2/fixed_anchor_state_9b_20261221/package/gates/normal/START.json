@@ -1,0 +1,97 @@
+{
+  "build_environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_BUILD_TARGET": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "CARGO_INCREMENTAL": null,
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_PROFILE_DEV_DEBUG": null,
+    "CARGO_TARGET_DIR": "/private/tmp/hepta-fixed-anchor-state-d01ae8c518bc/target-rust196-macos",
+    "PATH": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin:/opt/homebrew/bin:/Users/qianqi/.cargo/bin:/opt/homebrew/opt/rustup/bin:/Users/qianqi/.rustup/toolchains/1.95.0-aarch64-apple-darwin/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "RUSTC_WORKSPACE_WRAPPER": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTFLAGS": null,
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "TEMP": "/private/tmp/hfa-d01ae8c518bc-v1",
+    "TMP": "/private/tmp/hfa-d01ae8c518bc-v1",
+    "TMPDIR": "/private/tmp/hfa-d01ae8c518bc-v1"
+  },
+  "candidate_manifest_sha256": "a25bf96ee112dd39c8aab891213ddadb76820fc6c9c5d56632e4e51cdd795a67",
+  "candidate_tree": "1d72727be2dc801a329d42dbf40cbec04561192f",
+  "commands": [
+    [
+      "decision-replay",
+      [
+        "/opt/homebrew/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "decision_replay_binding",
+        "--locked",
+        "--offline"
+      ]
+    ],
+    [
+      "codec-unit",
+      [
+        "/opt/homebrew/bin/just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib",
+        "-E",
+        "test(fixed_anchor::codec::tests::)",
+        "--locked",
+        "--offline"
+      ]
+    ]
+  ],
+  "cwd": "/private/tmp/hepta-fixed-anchor-state-d01ae8c518bc/source/codex-rs",
+  "files": [
+    {
+      "mode": "0o644",
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "sha256": "ffb40a7f5e81a460c027e640eaf2edc2576917eeb8b030466617c1f7fe8cf8b5",
+      "size": 18892
+    },
+    {
+      "mode": "0o644",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs",
+      "sha256": "5d302e2a26b728c11bfc946e75f0d2fed574e379f21eccd9e207652838b8717c",
+      "size": 13735
+    },
+    {
+      "mode": "0o600",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs",
+      "sha256": "3e6b7c3425c3c130ac69a952e3b8804bea5b33cd370e0b3d8ba90b480979bcca",
+      "size": 12622
+    },
+    {
+      "mode": "0o600",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_codec.rs",
+      "sha256": "f08d9c3d5a804c1dd39567065c351c09a22ceca226d7e83e5c3946c3eaa5eec8",
+      "size": 4622
+    },
+    {
+      "mode": "0o600",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_codec_tests.rs",
+      "sha256": "e4a833c77181f3880feb13ffd95da68fe3b5e6345001c45d0b61f3fb8bb194ce",
+      "size": 3449
+    },
+    {
+      "mode": "0o644",
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_parent.rs",
+      "sha256": "51fb5bf56aeffe51fd102c60a52504363465eb0e63b7004f3d54ec8e37510109",
+      "size": 17603
+    },
+    {
+      "mode": "0o600",
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_fixed_anchor.rs",
+      "sha256": "9eeed0276df13d0d7cae3fb0bca29a877643de5662da2b307c98c55a3972df45",
+      "size": 14951
+    }
+  ],
+  "schema": "hepta.fixed-anchor.normal-gates-start.v1",
+  "shared_target_mutated": false
+}

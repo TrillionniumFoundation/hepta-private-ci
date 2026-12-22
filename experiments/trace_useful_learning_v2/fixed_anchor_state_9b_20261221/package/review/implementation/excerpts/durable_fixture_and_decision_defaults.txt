@@ -1,0 +1,114 @@
+211:29|                .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT)
+212:53|                .open(&self.root)
+213:c8|                .unwrap()
+214:5e|        }
+215:56|        #[cfg(not(windows))]
+216:26|        File::open(&self.root).unwrap()
+217:6b|    }
+218:c5|
+219:e2|    pub(super) fn writer(&self) -> LedgerWriter {
+220:67|        self.writer_with_limit(64)
+221:6b|    }
+222:c5|
+223:cc|    pub(super) fn writer_with_limit(&self, limit: usize) -> LedgerWriter {
+224:1c|        let ledger = DurableLedger::create(self.file("ledger"), binding(), limit).unwrap();
+225:a1|        let witness = LedgerWitnessStore::create(self.file("witness"), binding()).unwrap();
+226:cc|        let trust = activated_trust();
+227:9b|        let ledger_directory = self.directory();
+228:e7|        let witness_directory = self.directory();
+229:d9|        LedgerWriter::from_durable(
+230:c5|            ledger,
+231:6a|            witness,
+232:ae|            trust,
+233:d0|            &ledger_directory,
+234:f2|            &witness_directory,
+235:49|        )
+236:a9|        .unwrap()
+237:6b|    }
+238:14|}
+239:c5|
+240:99|impl Fixture {
+241:9a|    pub(super) fn recover_writer(
+242:33|        &self,
+243:c0|        limit: usize,
+244:cb|        frontier: LedgerWitnessFrontier,
+245:fd|    ) -> LedgerWriter {
+246:44|        let ledger = DurableLedger::recover(
+247:bb|            self.file("ledger"),
+248:9c|            binding(),
+249:4b|            limit,
+250:f0|            LedgerRecovery::Acknowledged(frontier.anchor),
+251:49|        )
+252:1f|        .unwrap();
+253:f3|        let witness = LedgerWitnessStore::recover(self.file("witness"), binding()).unwrap();
+254:d9|        LedgerWriter::from_durable(
+255:c5|            ledger,
+256:6a|            witness,
+257:f5|            activated_trust(),
+258:29|            &self.directory(),
+259:29|            &self.directory(),
+260:49|        )
+261:a9|        .unwrap()
+262:6b|    }
+263:14|}
+264:c5|
+265:e7|impl Drop for Fixture {
+266:0d|    fn drop(&mut self) {
+267:ef|        let _ = fs::remove_dir_all(&self.root);
+268:6b|    }
+269:14|}
+270:c5|
+271:62|pub(super) fn decision() -> ProductionDecisionV2 {
+272:1c|    let candidates = vec![id("read"), id("abstain")];
+273:4c|    ProductionDecisionV2 {
+274:18|        record_id: id("decision-record"),
+275:cf|        episode_id: id("episode"),
+276:a5|        run_snapshot_digest: digest("run-snapshot"),
+277:13|        objective_digest: digest("objective"),
+278:37|        policy_digest: digest("policy"),
+279:c4|        candidate_ids: candidates.clone(),
+280:b7|        selected_candidate_id: id("read"),
+281:1b|        selected_propensity: ProbabilityQ32::ONE,
+282:da|        completeness: CandidateSetCompletenessReceiptV1 {
+283:ce|            set_id: id("candidate-set"),
+284:55|            state_digest: digest("state"),
+285:b1|            generator_id: id("generator"),
+286:00|            generator_code_digest: digest("generator-code"),
+287:47|            grammar_digest: digest("grammar"),
+288:3c|            hard_filter_digest: digest("hard-filter"),
+289:2a|            truncation_digest: digest("truncation"),
+290:7a|            candidates_digest: candidate_ids_digest_v2(&candidates),
+291:02|            candidate_count: 2,
+292:fa|            omitted_count_bound: 0,
+293:20|            canonical_order_digest: candidate_order_digest_v2(&candidates),
+294:2a|            complete_for_generator: true,
+295:37|        },
+296:08|        support_digest: digest("decision-support"),
+297:6b|    }
+298:14|}
+299:c5|
+300:5f|pub(super) fn outcome(
+301:35|    record: &str,
+302:03|    outcome: &str,
+303:0c|    predecessor: Option<&str>,
+304:53|    value: i64,
+305:26|) -> AuthenticatedOutcomeV1 {
+306:6d|    AuthenticatedOutcomeV1 {
+307:ed|        record_id: id(record),
+308:72|        outcome_id: id(outcome),
+309:cf|        episode_id: id("episode"),
+310:9c|        observer: principal("observer"),
+311:58|        observed_at: Some(40),
+312:d9|        value: Some(FixedQ32::from_raw(value)),
+313:19|        unit_profile_digest: digest("reward-units"),
+314:93|        support_digest: digest("outcome-support"),
+315:2d|        watermark: OutcomeWatermarkV1 {
+316:09|            latest_observable_at: 45,
+317:fd|            expected_delay_profile_digest: digest("delay-profile"),
+318:2b|            terminality: OutcomeTerminalityV1::Terminal,
+319:0b|            censoring_reason: None,
+320:12|            correction_predecessor: predecessor.map(id),
+321:61|            finalized_at: Some(46),
+322:37|        },
+323:6b|    }
+324:14|}

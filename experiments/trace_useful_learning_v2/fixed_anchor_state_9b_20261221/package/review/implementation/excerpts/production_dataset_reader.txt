@@ -1,0 +1,86 @@
+566:22|            expected_predecessor,
+567:9f|            LedgerEvent::RetrievalAssignment(assignment),
+568:49|        )
+569:6b|    }
+570:c5|
+571:52|    /// Append a host-observed assignment under this writer's current lock.
+572:fd|    /// The durable idempotency index supplies an old predecessor only for the
+573:a5|    /// same record identity. `commit` still verifies complete event semantics,
+574:b8|    /// predecessor CAS, poison state and the independent witness. No historical
+575:75|    /// snapshot or active-record scan is allocated on this hot path.
+576:87|    pub fn append_retrieval_assignment_current(
+577:aa|        &mut self,
+578:02|        assignment: RetrievalAssignmentFact,
+579:43|    ) -> Result<AppendReceipt, ProductionLedgerError> {
+580:7e|        let core = self.backend.core()?;
+581:a8|        let predecessor = core.record_by_id(&assignment.record_id)?.map_or_else(
+582:33|            || {
+583:8d|                core.records()
+584:9a|                    .last()
+585:53|                    .map_or(Digest32::ZERO, |record| record.chain_digest)
+586:fb|            },
+587:b0|            |record| record.predecessor_chain_digest,
+588:3f|        );
+589:1e|        self.append_retrieval_assignment(predecessor, assignment)
+590:6b|    }
+591:c5|
+592:01|    /// Revalidate a frozen dataset immediately before final artifact use.
+593:7b|    ///
+594:dd|    /// The receipt first verifies its own immutable identity, then every frozen
+595:4f|    /// source event must still be present in the current canonical active
+596:a9|    /// projection. A later correction, revocation or unlearning event therefore
+597:71|    /// invalidates stale datasets without rewriting their historical receipts.
+598:62|    pub fn revalidate_dataset_snapshot(
+599:33|        &self,
+600:86|        receipt: &DatasetSnapshotReceiptV3,
+601:fb|        now: u64,
+602:85|    ) -> Result<(), ProductionLedgerError> {
+603:b3|        verify_dataset_snapshot_receipt_v3(receipt, now)?;
+604:98|        let ledger = self.backend.core()?;
+605:54|        for digest in &receipt.snapshot.source_record_digests {
+606:48|            if ledger.active_record_by_digest(digest)?.is_none() {
+607:ee|                return Err(ProductionLedgerError::Binding(
+608:26|                    "dataset source revoked, corrected or unavailable",
+609:b1|                ));
+610:60|            }
+611:5e|        }
+612:58|        Ok(())
+613:6b|    }
+614:c5|
+615:10|    /// Resolve only the bounded frozen dataset through the replay-built digest
+616:84|    /// index. Current corrections/revocations are checked before returning any
+617:69|    /// borrowed records in source sequence order; callers revalidate again before publishing
+618:c8|    /// a trained artifact. Record order never depends on content-hash ordering.
+619:31|    pub fn read_dataset_records(
+620:33|        &self,
+621:86|        receipt: &DatasetSnapshotReceiptV3,
+622:fb|        now: u64,
+623:db|    ) -> Result<Vec<&LedgerRecord>, ProductionLedgerError> {
+624:95|        if receipt.snapshot.source_record_digests.len() > 4096 {
+625:f8|            return Err(ProductionLedgerError::Binding(
+626:d8|                "dataset materialization bound",
+627:cd|            ));
+628:5e|        }
+629:bc|        self.revalidate_dataset_snapshot(receipt, now)?;
+630:98|        let ledger = self.backend.core()?;
+631:aa|        let mut records = receipt
+632:77|            .snapshot
+633:16|            .source_record_digests
+634:f4|            .iter()
+635:c4|            .map(|digest| {
+636:a6|                ledger
+637:94|                    .active_record_by_digest(digest)?
+638:07|                    .ok_or(ProductionLedgerError::Binding("dataset source unavailable"))
+639:0d|            })
+640:aa|            .collect::<Result<Vec<_>, ProductionLedgerError>>()?;
+641:47|        records.sort_unstable_by_key(|record| record.sequence);
+642:f8|        Ok(records)
+643:6b|    }
+644:c5|
+645:04|    /// Build a dataset receipt from the current anchored ledger. Source records,
+646:39|    /// correction cut, revocation cut, eligible frontier and outcome watermark
+647:86|    /// are derived from the snapshot and cannot be supplied by the caller.
+648:65|    pub fn freeze_dataset(
+649:33|        &self,
+650:02|        plan: DatasetFreezePlanV2,
+651:6c|        evidence: &SignedLearningEvidenceV1,

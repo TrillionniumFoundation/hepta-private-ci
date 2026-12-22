@@ -22,6 +22,13 @@ use crate::shared_ridge_rows::AuthenticatedRidgeRowV1;
 use crate::shared_ridge_rows::RidgeRowInstanceKeyV2;
 use crate::shared_ridge_source::SharedRidgeSourceV1;
 
+#[path = "shared_ridge_fixed_anchor_state.rs"]
+mod fixed_anchor;
+pub use fixed_anchor::FixedAnchorRidgeCheckpointV1;
+pub use fixed_anchor::FixedAnchorRidgeMemberV1;
+pub use fixed_anchor::FixedAnchorRidgeSnapshotV1;
+pub use fixed_anchor::FixedAnchorRidgeStateV1;
+
 const MAX_SOURCES: usize = 64;
 const MAX_ROWS: usize = 65_536;
 const MAX_SOURCE_BYTES: usize = 64 << 20;

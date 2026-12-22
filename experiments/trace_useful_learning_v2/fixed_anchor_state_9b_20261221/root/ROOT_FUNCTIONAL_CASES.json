@@ -1,0 +1,100 @@
+[
+  {
+    "gate": "decision-replay",
+    "command": [
+      "/opt/homebrew/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--test",
+      "decision_replay_binding",
+      "--locked",
+      "--offline"
+    ],
+    "passed": 44,
+    "skipped_or_filtered": 2,
+    "all_pass_cases": [
+      "codex-hepta-agentd::decision_replay_binding incomplete_duplicate_extra_and_other_dataset_relations_are_rejected",
+      "codex-hepta-agentd::decision_replay_binding dataset_records_and_original_decision_support_cannot_be_substituted",
+      "codex-hepta-agentd::decision_replay_binding real_owner_relation_preserves_distinct_commitments_and_canonical_order",
+      "codex-hepta-agentd::decision_replay_binding actual_replay_revision_scope_consumer_and_owner_are_exact",
+      "codex-hepta-agentd::decision_replay_binding ridge_circuit::failures::dropping_polled_selected_future_closes_consumer_and_preserves_decide",
+      "codex-hepta-agentd::decision_replay_binding ridge_circuit::dropping_committed_frame_never_dispatches_a_child_or_recreates_frame_from_ack",
+      "codex-hepta-agentd::decision_replay_binding ridge_circuit::failures::concurrent_native_decide_completions_create_exactly_one_child_frame",
+      "codex-hepta-agentd::decision_replay_binding ridge_circuit::failures::deferred_exit_commit_failure_discards_output_and_preserves_decide_receipt",
+      "codex-hepta-agentd::decision_replay_binding ridge_circuit::failures::deferred_decide_commit_failure_retains_attempt_without_child_and_reconciles_original",
+      "codex-hepta-agentd::decision_replay_binding ridge_circuit::failures::renewed_run_fence_rejects_the_original_committed_frame",
+      "codex-hepta-agentd::decision_replay_binding ridge_circuit::learned_abstain::authenticated_learned_abstain_commits_the_real_stop_exit_without_a_child",
+      "codex-hepta-agentd::decision_replay_binding ridge_circuit::learned_abstain::complete_router_schema_rejects_missing_branch_or_dummy_abstain_child",
+      "codex-hepta-agentd::decision_replay_binding ridge_circuit::fitted_route_commits_before_only_selected_child_and_cold_owner_readback",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::first_hop_rejects_declared_history_and_mismatched_parent_bytes",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::actual_memory_rows_native_fit_publication_and_cold_use_close_on_revoke",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::expired_relation_closes_consumer_before_inner_use_and_retains_historical_ack",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::ancestor_expiry_is_checked_even_when_child_manifest_remains_current",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::cold_published_payload_and_original_ancestry_are_required",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::conflicting_same_member_rejects_and_cannot_reuse_parent_consumer",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::equal_values_from_distinct_decisions_remain_unique_and_union_is_canonical",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::fixed_anchor::changed_checkpoint_identity_or_rehashed_numeric_claim_is_rejected",
+      "codex-hepta-agentd::decision_replay_binding ridge_circuit::revoked_source_after_decide_closes_consumer_but_keeps_actual_ack",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::fixed_anchor::checkpoint_reopens_real_owners_and_restores_exact_members_and_moments",
+      "codex-hepta-agentd::decision_replay_binding ridge_circuit::native_margin_abstention_commits_read_only_abstain_exit",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::fixed_anchor::conflicting_existing_member_cannot_replace_cumulative_state",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::fixed_anchor::correction_of_only_new_source_closes_state_while_g2_parent_remains_current",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::exact_decision_row_membership_and_fixed_semantics_are_required",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::exact_64_dependency_boundary_retains_every_old_source",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::fixed_anchor::fresh_equal_parent_in_other_real_ledger_cannot_migrate_pending_state",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::fixed_anchor::original_parent_withdrawal_blocks_checkpoint_append_and_restore",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::fixed_anchor::cumulative_unique_rows_match_whole_batch_under_original_anchor",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::replay_renewal_changes_row_provenance_without_renaming_original_samples",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::other_real_ledger_storage_binding_cannot_reuse_a_parent",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::retained_rows_and_fitted_candidate_cannot_cross_revoke_and_restart",
+      "codex-hepta-agentd::decision_replay_binding ridge_circuit::fixture::restore_circuit::separate_process_restore_composes_actual_source_circuit",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::valid_grant_cannot_target_another_cell_or_an_unrelated_owner_frontier",
+      "codex-hepta-agentd::decision_replay_binding signatures_roles_and_validity_windows_are_checked_by_existing_verifier",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::overlapping_snapshot_and_renewed_wrapper_do_not_create_rows",
+      "codex-hepta-agentd::decision_replay_binding training::bound_training_binds_full_relation_and_retains_ack_after_relation_expiry",
+      "codex-hepta-agentd::decision_replay_binding ridge_circuit::replay_host_model_pair_schema_owner_and_native_input_are_bound",
+      "codex-hepta-agentd::decision_replay_binding valid_signatures_cannot_borrow_a_changed_generator_identity",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::shared_features_keep_action_contracts_and_replay_targets_distinct",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::old_memory_ledger_and_artifact_revocation_propagate_to_the_parent",
+      "codex-hepta-agentd::decision_replay_binding shared_ridge_restore::separate_process_restore_revalidates_original_durable_owners"
+    ],
+    "new_cases": [
+      "codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::fixed_anchor::changed_checkpoint_identity_or_rehashed_numeric_claim_is_rejected",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::fixed_anchor::checkpoint_reopens_real_owners_and_restores_exact_members_and_moments",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::fixed_anchor::conflicting_existing_member_cannot_replace_cumulative_state",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::fixed_anchor::correction_of_only_new_source_closes_state_while_g2_parent_remains_current",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::fixed_anchor::fresh_equal_parent_in_other_real_ledger_cannot_migrate_pending_state",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::fixed_anchor::original_parent_withdrawal_blocks_checkpoint_append_and_restore",
+      "codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::fixed_anchor::cumulative_unique_rows_match_whole_batch_under_original_anchor"
+    ],
+    "raw_log_sha256": "0ff25b65da3ceab97dc234b2d9bbc21fd0cc7147a3402d18448448d190a058f8",
+    "wall_seconds": 373.0788415420102
+  },
+  {
+    "gate": "codec-unit",
+    "command": [
+      "/opt/homebrew/bin/just",
+      "test",
+      "-p",
+      "codex-hepta-agentd",
+      "--lib",
+      "-E",
+      "test(fixed_anchor::codec::tests::)",
+      "--locked",
+      "--offline"
+    ],
+    "passed": 2,
+    "skipped_or_filtered": 267,
+    "all_pass_cases": [
+      "codex-hepta-agentd shared_ridge_continuation_sources::fixed_anchor::codec::tests::short_huge_count_and_nonempty_staging_fail_without_overwrite",
+      "codex-hepta-agentd shared_ridge_continuation_sources::fixed_anchor::codec::tests::exact_i128_moments_exceeding_u64_survive_staged_file_roundtrip"
+    ],
+    "new_cases": [
+      "codex-hepta-agentd shared_ridge_continuation_sources::fixed_anchor::codec::tests::short_huge_count_and_nonempty_staging_fail_without_overwrite",
+      "codex-hepta-agentd shared_ridge_continuation_sources::fixed_anchor::codec::tests::exact_i128_moments_exceeding_u64_survive_staged_file_roundtrip"
+    ],
+    "raw_log_sha256": "9c23808dc1adf89d56ef89e7cfcf088e9e4c3c5c378f0754a90cc777cc4fc453",
+    "wall_seconds": 15.348843957995996
+  }
+]

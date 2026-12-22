@@ -96,3 +96,5 @@
 [HCSN共享参数实现误差的新增证明与诊断](hcsn_shared_realization_20261221/README.md)：推导目标下降余量与真实feature误差的关系，全部4×256保存记录核验通过；保留四候选平均CE仍上升的结果，给出可计算的后续编辑约束。
 
 [联合Circuit的顺序采用与增长条件](circuit_admission_20261221/README.md)：新增条件性数学推导及独立审阅，明确自适应评价的累计预算、真实采用链、旧任务容忍和成本边界；不把有界势函数写成自动产生通用能力。
+
+[固定原始 anchor 的累积状态与 checkpoint](fixed_anchor_state_9b_20261221/README.md)：实际 7 文件源码、44 + 2 正常测试通过、真实 Ledger 域绑定修复、完整 198 文件证据及 root 独立核验。

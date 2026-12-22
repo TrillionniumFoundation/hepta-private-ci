@@ -1,0 +1,201 @@
+51:a9|        .unwrap()
+52:c6|        .layout();
+53:1e|    let owner_id = AgentId::parse(owner_id).unwrap();
+54:46|    let store = CognitiveStore::open(&fleet.agent(&owner_id)).await.unwrap();
+55:e6|    let owner = CognitiveAccess::agent_private(owner_id);
+56:ce|    let citation = store
+57:e0|        .append_source(
+58:51|            &owner,
+59:73|            &SourceDraft {
+60:d1|                scope: CognitiveScope::AgentPrivate,
+61:f6|                kind: LedgerSourceKind::PersistedToolResult,
+62:48|                event_key: "binding.qualification.source".into(),
+63:7e|                content: content.as_bytes().to_vec(),
+64:3f|                observed_at_unix_seconds: 100,
+65:fb|            },
+66:49|        )
+67:aa|        .await
+68:1f|        .unwrap();
+69:d7|    let memory = store
+70:11|        .remember_memory(
+71:51|            &owner,
+72:9c|            &MemoryDraft {
+73:d4|                stable_key: "binding.qualification.memory".into(),
+74:fc|                revision: MemoryRevisionDraft {
+75:91|                    scope: CognitiveScope::AgentPrivate,
+76:0f|                    content: content.into(),
+77:4f|                    verification: MemoryVerification::Verified,
+78:78|                    lifecycle: MemoryLifecycleState::Active,
+79:32|                    valid_from_unix_seconds: 100,
+80:ac|                    valid_to_unix_seconds: None,
+81:04|                    citations: vec![citation],
+82:1d|                },
+83:fb|            },
+84:49|        )
+85:aa|        .await
+86:1f|        .unwrap();
+87:f4|    let consumer = AgentId::parse("00000000-0000-4000-8000-000000000022").unwrap();
+88:fb|    let now = std::time::SystemTime::now()
+89:98|        .duration_since(std::time::UNIX_EPOCH)
+90:a9|        .unwrap()
+91:0b|        .as_secs() as i64;
+92:cb|    let grant = SharedExperienceGrantV1 {
+93:98|        memory_id: memory.id.memory_id,
+94:be|        memory_revision: memory.id.revision,
+95:a4|        consumer: FederationConsumerAccess::new(
+96:86|            consumer.clone(),
+97:44|            Sha256Digest::for_bytes(b"workspace"),
+98:49|        ),
+99:95|        purpose: SharedExperiencePurposeV1::Replay {
+100:83|            parameter_scope: parameter_scope.into(),
+101:c8|            artifact_consumer: consumer,
+102:37|        },
+103:d3|        expires_at_unix_seconds: now + 3600,
+104:f0|    };
+105:ab|    let current = store
+106:74|        .grant_shared_experience(&owner, &grant, 0)
+107:aa|        .await
+108:1f|        .unwrap();
+109:ee|    Source {
+110:d6|        _root: root,
+111:ec|        store,
+112:47|        owner,
+113:4b|        grant,
+114:a7|        current,
+115:6b|    }
+116:14|}
+117:c5|
+118:51|fn freeze(owner: &LedgerWriter, name: &str) -> DatasetSnapshotReceiptV3 {
+119:96|    let plan = DatasetFreezePlanV2 {
+120:e8|        snapshot_id: id(name),
+121:13|        objective_digest: digest("objective"),
+122:d7|        inclusion_policy_digest: digest("all-qualified-episodes"),
+123:f0|    };
+124:2f|    let payload = dataset_freeze_signing_payload_v2(&owner.snapshot().unwrap(), &plan).unwrap();
+125:fc|    let evidence = sign(
+126:58|        owner.verifier(),
+127:e7|        "evaluator",
+128:04|        LearningEvidenceRoleV1::Evaluator,
+129:d0|        &payload,
+130:69|    );
+131:fb|    owner.freeze_dataset(plan, &evidence, 50).unwrap()
+132:14|}
+133:c5|
+134:e1|struct Experiment {
+135:b1|    _files: Fixture,
+136:72|    owner: LedgerWriter,
+137:e6|    dataset: DatasetSnapshotReceiptV3,
+138:f6|    records: Vec<LedgerRecord>,
+139:c7|    signed: Vec<SignedDecisionReplayBindingV1>,
+140:14|}
+141:c5|
+142:09|impl Experiment {
+143:2f|    fn new(source: &SharedExperienceUseV1) -> Self {
+144:b2|        Self::new_with_actions(source, ["read", "read"])
+145:6b|    }
+146:c5|
+147:c1|    fn new_with_actions(source: &SharedExperienceUseV1, actions: [&str; 2]) -> Self {
+148:3b|        Self::new_with_candidates(source, actions, &[id("read"), id("abstain")])
+149:6b|    }
+150:c5|
+151:15|    fn new_with_candidates<const N: usize>(
+152:39|        source: &SharedExperienceUseV1,
+153:8d|        actions: [&str; N],
+154:94|        candidates: &[StableId],
+155:ce|    ) -> Self {
+156:41|        let files = Fixture::new();
+157:d6|        let mut owner = files.writer();
+158:49|        for (index, action) in actions.into_iter().enumerate() {
+159:dd|            let label = match index {
+160:a0|                0 => "first".to_owned(),
+161:34|                1 => "second".to_owned(),
+162:48|                2 => "third".to_owned(),
+163:ef|                _ => format!("additional-{index}"),
+164:cc|            };
+165:e2|            let mut request = decision();
+166:52|            request.record_id = id(&format!("{label}.decision"));
+167:2b|            request.episode_id = id(&format!("{label}.episode"));
+168:69|            request.selected_candidate_id = id(action);
+169:08|            request.candidate_ids = candidates.to_vec();
+170:1e|            request.completeness.candidates_digest = candidate_ids_digest_v2(candidates);
+171:04|            request.completeness.candidate_count = candidates.len().try_into().unwrap();
+172:3b|            request.completeness.canonical_order_digest = candidate_order_digest_v2(candidates);
+173:90|            let evidence = sign(
+174:1a|                owner.verifier(),
+175:9f|                "generator",
+176:48|                LearningEvidenceRoleV1::Generator,
+177:56|                &decision_signing_payload_v2(&request).unwrap(),
+178:19|            );
+179:a2|            let head = owner.witness_frontier().unwrap().anchor.chain_digest;
+180:49|            let receipt = owner.append_decision(head, request, &evidence, 50).unwrap();
+181:59|            let mut result = outcome(
+182:2c|                &format!("{label}.result"),
+183:51|                &format!("{label}.outcome"),
+184:df|                None,
+185:0e|                0,
+186:19|            );
+187:7f|            result.episode_id = id(&format!("{label}.episode"));
+188:90|            let evidence = sign(
+189:1a|                owner.verifier(),
+190:1d|                "observer",
+191:ef|                LearningEvidenceRoleV1::Observer,
+192:95|                &outcome_signing_payload_v2(&result),
+193:19|            );
+194:b6|            owner
+195:e9|                .append_outcome(receipt.chain_digest, result, &evidence, 50)
+196:56|                .unwrap();
+197:5e|        }
+198:b9|        let dataset = freeze(&owner, "frozen.training");
+199:7b|        let records = owner
+200:6a|            .read_dataset_records(&dataset, 50)
+201:6e|            .unwrap()
+202:f6|            .into_iter()
+203:a5|            .cloned()
+204:ef|            .collect::<Vec<_>>();
+205:97|        let signed = records
+206:f4|            .iter()
+207:a9|            .filter(|record| matches!(record.event, LedgerEvent::AuthenticatedDecisionV2(_)))
+208:02|            .map(|record| {
+209:a7|                let binding = DecisionReplayBindingV1::for_decision(
+210:73|                    source,
+211:72|                    dataset.snapshot.dataset_digest,
+212:e2|                    record,
+213:eb|                )
+214:56|                .unwrap();
+215:32|                let evidence = sign(
+216:0d|                    owner.verifier(),
+217:75|                    "generator",
+218:2a|                    LearningEvidenceRoleV1::Generator,
+219:91|                    &decision_replay_binding_payload_v1(&binding).unwrap(),
+220:14|                );
+221:ab|                SignedDecisionReplayBindingV1 { binding, evidence }
+222:0d|            })
+223:da|            .collect();
+224:3c|        Self {
+225:3f|            _files: files,
+226:42|            owner,
+227:19|            dataset,
+228:4c|            records,
+229:80|            signed,
+230:5e|        }
+231:6b|    }
+232:c5|
+233:e2|    fn verify(
+234:33|        &self,
+235:39|        source: &SharedExperienceUseV1,
+236:cc|        signed: &[SignedDecisionReplayBindingV1],
+237:70|    ) -> Result<Digest32, DecisionReplayBindingErrorV1> {
+238:f3|        verify_decision_replay_bindings_v1(
+239:58|            source,
+240:76|            source.consumer(),
+241:ba|            &self.dataset,
+242:f4|            &self.records,
+243:46|            self.owner.verifier(),
+244:80|            signed,
+245:ec|            50,
+246:49|        )
+247:6b|    }
+248:14|}
+249:c5|
+250:6f|#[tokio::test]
+251:45|async fn real_owner_relation_preserves_distinct_commitments_and_canonical_order() {

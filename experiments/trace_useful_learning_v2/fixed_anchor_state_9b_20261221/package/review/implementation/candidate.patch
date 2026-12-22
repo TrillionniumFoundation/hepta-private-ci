@@ -1,0 +1,815 @@
+diff --git a/codex-rs/hepta-agentd/src/lib.rs b/codex-rs/hepta-agentd/src/lib.rs
+index 8ea02c4205b4165ad88a49c3eff67489694c8f6e..7a81809d95ee0171b978a5c5d579ed258eec8e5e 100644
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -99,6 +99,10 @@ pub use shared_ridge_circuit_error::SharedRidgeCircuitErrorV1;
+ pub use shared_ridge_circuit_execution::CommittedSharedRidgeCircuitV1;
+ pub use shared_ridge_circuit_execution::SharedRidgeCircuitAdvisoryV1;
+ pub use shared_ridge_circuit_receipt::SharedRidgeCircuitDecisionAttemptV1;
++pub use shared_ridge_continuation_sources::FixedAnchorRidgeCheckpointV1;
++pub use shared_ridge_continuation_sources::FixedAnchorRidgeMemberV1;
++pub use shared_ridge_continuation_sources::FixedAnchorRidgeSnapshotV1;
++pub use shared_ridge_continuation_sources::FixedAnchorRidgeStateV1;
+ pub use shared_ridge_continuation_sources::PreparedSharedRidgeContinuationV2;
+ pub use shared_ridge_continuation_sources::SharedRidgeContinuationOutcomeV2;
+ pub use shared_ridge_continuation_sources::SharedRidgeContinuationSummaryV2;
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs b/codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs
+index 4b321906e7f6b1349890adfc9fbffe2485280910..1df591293e15e556ae93af1508f44937a498c8a6 100644
+--- a/codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs
++++ b/codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs
+@@ -22,6 +22,13 @@ use crate::shared_ridge_rows::AuthenticatedRidgeRowV1;
+ use crate::shared_ridge_rows::RidgeRowInstanceKeyV2;
+ use crate::shared_ridge_source::SharedRidgeSourceV1;
+ 
++#[path = "shared_ridge_fixed_anchor_state.rs"]
++mod fixed_anchor;
++pub use fixed_anchor::FixedAnchorRidgeCheckpointV1;
++pub use fixed_anchor::FixedAnchorRidgeMemberV1;
++pub use fixed_anchor::FixedAnchorRidgeSnapshotV1;
++pub use fixed_anchor::FixedAnchorRidgeStateV1;
++
+ const MAX_SOURCES: usize = 64;
+ const MAX_ROWS: usize = 65_536;
+ const MAX_SOURCE_BYTES: usize = 64 << 20;
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_codec.rs b/codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_codec.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..c7fa3ace588479f02356479eae9307b919480e0b
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_codec.rs
+@@ -0,0 +1,116 @@
++//! Bounded checkpoint claims. Only source requests are decoded for owner reads.
++//! Numerical claims are exact canonical bytes, compared with full reconstruction.
++//! Every Gram/RHS i128 uses 16 big-endian two's-complement bytes; no float/JSON.
++
++use std::fs::File;
++use std::io::Read;
++use std::io::Seek;
++use std::io::Write;
++
++use codex_hepta_types::Digest32;
++
++use super::FixedAnchorRidgeCheckpointV1;
++use super::FixedAnchorStateInnerV1;
++use super::SharedRidgeSourceBatchV2;
++use crate::SharedRidgeCellErrorV1;
++use crate::SharedRidgeRestoreErrorV1 as Error;
++use crate::shared_ridge_restore::MAX_SHARED_RIDGE_RESTORE_BYTES_V1;
++use crate::shared_ridge_restore_codec::Reader;
++use crate::shared_ridge_restore_codec::Wire;
++use crate::shared_ridge_restore_codec::append;
++
++const HEADER: &[u8] = b"hepta.fixed-anchor-ridge-state\0\x01";
++
++pub(super) fn encode(state: &FixedAnchorStateInnerV1) -> Result<Vec<u8>, SharedRidgeCellErrorV1> {
++    let mut output = Vec::new();
++    append(&mut output, HEADER)?;
++    (state.batches.len() as u32).put(&mut output)?;
++    for batch in &state.batches {
++        batch.policy_id.put(&mut output)?;
++        batch.dataset.put(&mut output)?;
++        batch.relations.put(&mut output)?;
++    }
++    let snapshot = &state.snapshot;
++    snapshot.parent_artifact_id.put(&mut output)?;
++    for digest in [
++        snapshot.parent_manifest_digest,
++        snapshot.parent_head_digest,
++        snapshot.anchor.head_digest(),
++        snapshot.statistics.contract().digest()?,
++        snapshot.member_index_digest,
++        snapshot.statistics.snapshot_binding()?.0,
++    ] { digest.put(&mut output)?; }
++    (snapshot.members.len() as u32).put(&mut output)?;
++    for member in &snapshot.members {
++        member.record_id.put(&mut output)?;
++        member.event_digest.put(&mut output)?;
++        member.sample_id.put(&mut output)?;
++        member.values_digest.put(&mut output)?;
++    }
++    snapshot.source_entry_digests.put(&mut output)?;
++    snapshot.source_dataset_digests.put(&mut output)?;
++    snapshot.statistics.sample_count().put(&mut output)?;
++    for values in [snapshot.statistics.gram_q48(), snapshot.statistics.rhs_q48()] {
++        values.len().put(&mut output)?;
++        for value in values { append(&mut output, &value.to_be_bytes())?; }
++    }
++    Ok(output)
++}
++
++pub(super) fn decode_batches(bytes: &[u8]) -> Result<Vec<SharedRidgeSourceBatchV2>, Error> {
++    if bytes.len() > MAX_SHARED_RIDGE_RESTORE_BYTES_V1 { return Err(Error::Bounds); }
++    let mut input = Reader::new(bytes);
++    if input.take(HEADER.len())? != HEADER { return Err(Error::Invalid("fixed-anchor version")); }
++    let count = u32::get(&mut input)? as usize;
++    if count >= 64 || count > input.remaining() { return Err(Error::Bounds); }
++    let mut batches = Vec::with_capacity(count);
++    let mut rows = 0_usize;
++    for _ in 0..count {
++        let batch = SharedRidgeSourceBatchV2 {
++            policy_id: Wire::get(&mut input)?,
++            dataset: Wire::get(&mut input)?,
++            relations: Wire::get(&mut input)?,
++        };
++        rows = rows.checked_add(batch.relations.len()).ok_or(Error::Bounds)?;
++        if rows > 65_536 { return Err(Error::Bounds); }
++        batches.push(batch);
++    }
++    if input.remaining() == 0 { return Err(Error::Invalid("missing numerical claims")); }
++    // No numeric or membership claim is promoted to HeadStatistics. The host
++    // re-encodes all fresh owner-derived values and requires exact whole bytes.
++    Ok(batches)
++}
++
++pub(super) fn read_pinned(
++    mut file: File,
++    expected: &FixedAnchorRidgeCheckpointV1,
++) -> Result<Vec<u8>, Error> {
++    let metadata = file.metadata()?;
++    if !metadata.is_file()
++        || metadata.len() != expected.byte_count
++        || expected.byte_count == 0
++        || expected.byte_count > MAX_SHARED_RIDGE_RESTORE_BYTES_V1 as u64
++    { return Err(Error::Bounds); }
++    file.rewind()?;
++    let mut bytes = Vec::with_capacity(expected.byte_count as usize);
++    file.take(MAX_SHARED_RIDGE_RESTORE_BYTES_V1 as u64 + 1).read_to_end(&mut bytes)?;
++    if bytes.len() as u64 != expected.byte_count
++        || Digest32::of_bytes(&bytes) != expected.bytes_digest
++    { return Err(Error::Invalid("fixed-anchor checkpoint identity")); }
++    Ok(bytes)
++}
++
++pub(super) fn write_staged(mut file: File, bytes: &[u8]) -> Result<(), Error> {
++    let metadata = file.metadata()?;
++    if !metadata.is_file() || metadata.len() != 0 {
++        return Err(Error::Invalid("empty staged file required"));
++    }
++    file.rewind()?;
++    file.write_all(bytes)?;
++    file.sync_all()?;
++    Ok(())
++}
++
++#[cfg(test)]
++#[path = "shared_ridge_fixed_anchor_codec_tests.rs"]
++mod tests;
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_codec_tests.rs b/codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_codec_tests.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..5b352a977a11311d18c4798ef70ca21701ef3e64
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_codec_tests.rs
+@@ -0,0 +1,75 @@
++//! Numeric codec coverage only; these values are not owner admission fixtures.
++use std::collections::BTreeMap;
++
++use super::*;
++use super::super::FixedAnchorRidgeMemberV1;
++use super::super::FixedAnchorRidgeSnapshotV1;
++use crate::NumericObservationRidgeProfileV1;
++use codex_hepta_neuron::HeadStatisticsV1;
++use codex_hepta_neuron::HeadTrainingRowV1;
++use codex_hepta_types::StableId;
++
++#[test]
++fn exact_i128_moments_exceeding_u64_survive_staged_file_roundtrip() {
++    let id = |text: &str| StableId::new(text).unwrap();
++    let profile = NumericObservationRidgeProfileV1::new(
++        id("numeric-codec"), vec![id("x")], vec![id("a")], /*regularization_q24*/ 1 << 24,
++    ).unwrap();
++    let rows: Vec<_> = (0_u64..2048).map(|index| HeadTrainingRowV1 {
++        sample_id: Digest32::of_bytes(&index.to_be_bytes()),
++        features_q24: vec![-(8 << 24)], targets_q24: vec![1 << 24],
++    }).collect();
++    let statistics = HeadStatisticsV1::from_rows(profile.contract().unwrap(), &rows).unwrap();
++    assert!(statistics.gram_q48()[0] > i128::from(u64::MAX));
++    assert!(statistics.rhs_q48()[0] < 0);
++    let members = rows.iter().enumerate().map(|(index, row)| FixedAnchorRidgeMemberV1 {
++        record_id: id(&format!("row-{index}")), event_digest: row.sample_id,
++        sample_id: row.sample_id, values_digest: Digest32::of_bytes(b"numeric-only"),
++    }).collect();
++    let state = FixedAnchorStateInnerV1 {
++        snapshot: FixedAnchorRidgeSnapshotV1 {
++            parent_artifact_id: id("numeric-only-parent"),
++            parent_manifest_digest: Digest32::of_bytes(b"manifest"),
++            parent_head_digest: Digest32::of_bytes(b"head"),
++            anchor: profile.prior_head().unwrap(), statistics,
++            member_index_digest: Digest32::of_bytes(b"index"), members,
++            source_entry_digests: Vec::new(), source_dataset_digests: Vec::new(),
++        },
++        rows: BTreeMap::new(), batches: Vec::new(),
++    };
++    let bytes = encode(&state).unwrap();
++    let file = tempfile::tempfile().unwrap();
++    write_staged(file.try_clone().unwrap(), &bytes).unwrap();
++    let expected = FixedAnchorRidgeCheckpointV1 {
++        bytes_digest: Digest32::of_bytes(&bytes), byte_count: bytes.len() as u64,
++    };
++    let restored = read_pinned(file, &expected).unwrap();
++    assert_eq!(restored, bytes);
++    let gram = state.snapshot.statistics.gram_q48();
++    let rhs = state.snapshot.statistics.rhs_q48();
++    let tail_bytes = 16 + (gram.len() + rhs.len()) * 16;
++    let mut input = Reader::new(&restored[restored.len() - tail_bytes..]);
++    for expected in [gram, rhs] {
++        let count = usize::get(&mut input).unwrap();
++        let actual: Vec<_> = (0..count).map(|_| i128::from_be_bytes(
++            input.take(16).unwrap().try_into().unwrap(),
++        )).collect();
++        assert_eq!(actual, expected);
++    }
++    assert_eq!(input.remaining(), 0);
++}
++
++#[test]
++fn short_huge_count_and_nonempty_staging_fail_without_overwrite() {
++    let mut claims = HEADER.to_vec();
++    claims.extend_from_slice(&u32::MAX.to_be_bytes());
++    claims.push(0);
++    assert!(matches!(decode_batches(&claims), Err(Error::Bounds)));
++    let mut file = tempfile::tempfile().unwrap();
++    file.write_all(b"retain-original").unwrap();
++    assert!(write_staged(file.try_clone().unwrap(), b"replacement").is_err());
++    file.rewind().unwrap();
++    let mut actual = Vec::new();
++    file.read_to_end(&mut actual).unwrap();
++    assert_eq!(actual, b"retain-original");
++}
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs b/codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..f9d344c5f38a4b6868a6821ca8f60a8a9065ff88
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs
+@@ -0,0 +1,270 @@
++//! Fixed original-anchor moments for a bounded collection of admitted rows.
++//! This is input state, not a trained successor, install observation or grant.
++//! Model generations never advance here; the original g1 objective stays fixed.
++
++use std::collections::BTreeMap;
++use std::collections::BTreeSet;
++use std::fs::File;
++
++use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
++use codex_hepta_learning_ledger::LedgerWriter;
++use codex_hepta_neuron::CellHeadV1;
++use codex_hepta_neuron::HeadStatisticsV1;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
++
++use super::SharedRidgeContinuationOutcomeV2;
++use super::SharedRidgeSourceBatchV2;
++use super::row_index_digest;
++use crate::AgentdSharedReplayHostV1;
++use crate::CurrentPublishedRidgeParent;
++use crate::SharedRidgeCellErrorV1;
++use crate::shared_ridge_rows::AuthenticatedRidgeRowV1;
++use crate::shared_ridge_rows::RidgeRowInstanceKeyV2;
++
++#[path = "shared_ridge_fixed_anchor_codec.rs"]
++mod codec;
++
++/// Expected identity retained independently by the host, outside checkpoint
++/// bytes. It is not a permission, monotonic checkpoint owner or trusted clock.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct FixedAnchorRidgeCheckpointV1 {
++    pub bytes_digest: Digest32,
++    pub byte_count: u64,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct FixedAnchorRidgeMemberV1 {
++    pub record_id: StableId,
++    pub event_digest: Digest32,
++    pub sample_id: Digest32,
++    pub values_digest: Digest32,
++}
++
++/// Historical numerical values only. Neither possession nor serialization
++/// authorizes fitting, publication, adoption or continued source use.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct FixedAnchorRidgeSnapshotV1 {
++    pub parent_artifact_id: StableId,
++    pub parent_manifest_digest: Digest32,
++    pub parent_head_digest: Digest32,
++    pub anchor: CellHeadV1,
++    pub statistics: HeadStatisticsV1,
++    pub member_index_digest: Digest32,
++    pub members: Vec<FixedAnchorRidgeMemberV1>,
++    pub source_entry_digests: Vec<Digest32>,
++    pub source_dataset_digests: Vec<Digest32>,
++}
++
++struct FixedAnchorStateInnerV1 {
++    snapshot: FixedAnchorRidgeSnapshotV1,
++    rows: BTreeMap<RidgeRowInstanceKeyV2, AuthenticatedRidgeRowV1>,
++    batches: Vec<SharedRidgeSourceBatchV2>,
++}
++
++/// Opaque, bounded pending input collection rooted at one published g2 artifact.
++/// Failure closes this collection. It is not the history of adopted models.
++pub struct FixedAnchorRidgeStateV1 {
++    inner: Option<FixedAnchorStateInnerV1>,
++}
++
++impl FixedAnchorRidgeStateV1 {
++    pub fn snapshot(&self) -> Result<&FixedAnchorRidgeSnapshotV1, SharedRidgeCellErrorV1> {
++        self.inner.as_ref().map(|inner| &inner.snapshot)
++            .ok_or(SharedRidgeCellErrorV1::Binding("fixed-anchor state closed"))
++    }
++}
++
++impl AgentdSharedReplayHostV1 {
++    /// Admit a collection under the unchanged original Replay target. All
++    /// historical and new rows use the profile's actual original g1 anchor.
++    pub async fn prepare_fixed_anchor_ridge_state_v1(
++        &self,
++        parent: &mut CurrentPublishedRidgeParent,
++        ledger: &LedgerWriter,
++        owner: &LearningArtifactOwnerService,
++        batches: &[SharedRidgeSourceBatchV2],
++        now: u64,
++    ) -> Result<FixedAnchorRidgeStateV1, SharedRidgeCellErrorV1> {
++        let inner = self.collect_fixed_anchor_state(parent, ledger, owner, batches, now).await?;
++        Ok(FixedAnchorRidgeStateV1 { inner: Some(inner) })
++    }
++
++    /// Merge only new unique observations, retaining their identity even if a
++    /// future numerical fit would leave weights unchanged. No fit occurs here.
++    /// Fresh whole-collection reconstruction is an exact check, not a speed claim.
++    pub async fn extend_fixed_anchor_ridge_state_v1(
++        &self,
++        state: &mut FixedAnchorRidgeStateV1,
++        parent: &mut CurrentPublishedRidgeParent,
++        ledger: &LedgerWriter,
++        owner: &LearningArtifactOwnerService,
++        batches: &[SharedRidgeSourceBatchV2],
++        now: u64,
++    ) -> Result<(), SharedRidgeCellErrorV1> {
++        let previous = state.inner.take()
++            .ok_or(SharedRidgeCellErrorV1::Binding("fixed-anchor state closed"))?;
++        // Preserve the old Ledger/consumer/principal space even when another
++        // fresh parent has identical artifact and row bytes.
++        if previous.snapshot.member_index_digest != row_index_digest(parent, &previous.rows) {
++            parent.loaded.take();
++            return Err(SharedRidgeCellErrorV1::Binding("fixed-anchor original row scope"));
++        }
++        if previous.batches.len().checked_add(batches.len()).is_none_or(|count| count >= 64) {
++            return Err(SharedRidgeCellErrorV1::Binding("fixed-anchor source bounds"));
++        }
++        let mut all = previous.batches.clone();
++        all.extend_from_slice(batches);
++        let mut next = self.collect_fixed_anchor_state(parent, ledger, owner, &all, now).await?;
++        if previous.snapshot.parent_artifact_id != next.snapshot.parent_artifact_id
++            || previous.snapshot.parent_manifest_digest != next.snapshot.parent_manifest_digest
++            || previous.snapshot.parent_head_digest != next.snapshot.parent_head_digest
++            || previous.snapshot.anchor != next.snapshot.anchor
++            || previous.rows.iter().any(|(key, row)| next.rows.get(key) != Some(row))
++        {
++            return Err(SharedRidgeCellErrorV1::Binding("fixed-anchor base or members"));
++        }
++        let delta: Vec<_> = next.rows.iter()
++            .filter(|(key, _)| !previous.rows.contains_key(*key))
++            .map(|(_, row)| row.training_row()).collect();
++        let merged = if delta.is_empty() {
++            previous.snapshot.statistics
++        } else {
++            previous.snapshot.statistics.merge_exact(&HeadStatisticsV1::from_rows(
++                previous.snapshot.statistics.contract().clone(), &delta,
++            )?)?
++        };
++        if merged != next.snapshot.statistics {
++            return Err(SharedRidgeCellErrorV1::Binding("fixed-anchor cumulative moments"));
++        }
++        next.snapshot.statistics = merged;
++        state.inner = Some(next);
++        Ok(())
++    }
++
++    /// Refresh owners, write an empty caller-owned staged file and sync bytes,
++    /// then refresh owners again. The caller owns rename/directory durability
++    /// and independent retention of the returned identity. Any failure may leave
++    /// untrusted staged bytes but closes this state; no model was published.
++    #[allow(clippy::too_many_arguments, reason = "retain independent owners and staged file")]
++    pub async fn write_fixed_anchor_ridge_state_v1(
++        &self,
++        state: &mut FixedAnchorRidgeStateV1,
++        parent: &mut CurrentPublishedRidgeParent,
++        ledger: &LedgerWriter,
++        owner: &LearningArtifactOwnerService,
++        file: File,
++        now: u64,
++    ) -> Result<FixedAnchorRidgeCheckpointV1, SharedRidgeCellErrorV1> {
++        let previous = state.inner.take()
++            .ok_or(SharedRidgeCellErrorV1::Binding("fixed-anchor state closed"))?;
++        let refreshed = self.collect_fixed_anchor_state(
++            parent, ledger, owner, &previous.batches, now,
++        ).await?;
++        if refreshed.snapshot != previous.snapshot {
++            return Err(SharedRidgeCellErrorV1::Binding("fixed-anchor changed before checkpoint"));
++        }
++        let bytes = codec::encode(&refreshed)?;
++        let identity = FixedAnchorRidgeCheckpointV1 {
++            bytes_digest: Digest32::of_bytes(&bytes), byte_count: bytes.len() as u64,
++        };
++        codec::write_staged(file, &bytes)?;
++        let after = self.collect_fixed_anchor_state(
++            parent, ledger, owner, &refreshed.batches, now,
++        ).await?;
++        if after.snapshot != refreshed.snapshot {
++            return Err(SharedRidgeCellErrorV1::Binding("fixed-anchor changed after checkpoint"));
++        }
++        state.inner = Some(after);
++        Ok(identity)
++    }
++
++    /// Restore the independently pinned checkpoint, never a decoded capability.
++    /// The caller first obtains a fresh real published parent. All batch claims
++    /// are reread through actual owners; exact canonical moments, members and
++    /// provenance must match. This does not establish monotonic history.
++    #[allow(clippy::too_many_arguments, reason = "retain expected identity and independent owners")]
++    pub async fn load_fixed_anchor_ridge_state_v1(
++        &self,
++        file: File,
++        expected: &FixedAnchorRidgeCheckpointV1,
++        parent: &mut CurrentPublishedRidgeParent,
++        ledger: &LedgerWriter,
++        owner: &LearningArtifactOwnerService,
++        now: u64,
++    ) -> Result<FixedAnchorRidgeStateV1, SharedRidgeCellErrorV1> {
++        let bytes = codec::read_pinned(file, expected)?;
++        let batches = codec::decode_batches(&bytes)?;
++        let inner = self.collect_fixed_anchor_state(parent, ledger, owner, &batches, now).await?;
++        if codec::encode(&inner)? != bytes {
++            return Err(SharedRidgeCellErrorV1::Binding("fixed-anchor checkpoint reconstruction"));
++        }
++        Ok(FixedAnchorRidgeStateV1 { inner: Some(inner) })
++    }
++
++    async fn collect_fixed_anchor_state(
++        &self,
++        parent: &mut CurrentPublishedRidgeParent,
++        ledger: &LedgerWriter,
++        owner: &LearningArtifactOwnerService,
++        batches: &[SharedRidgeSourceBatchV2],
++        now: u64,
++    ) -> Result<FixedAnchorStateInnerV1, SharedRidgeCellErrorV1> {
++        let compiled = self.prepare_ridge_continuation_sources_v2(
++            parent, ledger, owner, batches, now,
++        ).await?;
++        let parent_source = parent.source.row_sources.digest();
++        let (rows, sources) = match compiled {
++            SharedRidgeContinuationOutcomeV2::NoUpdate => (
++                parent.source.rows.iter().map(|row| (row.member.clone(), row.clone())).collect(),
++                BTreeMap::from([(parent_source, parent.source.clone())]),
++            ),
++            SharedRidgeContinuationOutcomeV2::Prepared(prepared) => {
++                let closure = prepared.closure
++                    .ok_or(SharedRidgeCellErrorV1::Binding("continuation sources closed"))?;
++                // Discard the moving-prior delta statistics. They cannot be
++                // merged into original-anchor cumulative moments.
++                (closure.rows, closure.sources)
++            }
++        };
++        let numerical: Vec<_> = rows.values()
++            .map(AuthenticatedRidgeRowV1::training_row).collect();
++        let statistics = HeadStatisticsV1::from_rows(parent.source.profile.contract()?, &numerical)?;
++        let anchor = parent.source.profile.prior_head()?;
++        statistics.contract().require_head(&anchor)?;
++        let mut dependencies: BTreeSet<_> = parent.source_dataset_digests().iter().copied().collect();
++        for source in sources.values() {
++            dependencies.extend(source.row_sources.source_dataset_digests());
++        }
++        dependencies.insert(statistics.snapshot_binding()?.0);
++        if dependencies.len() > 64 {
++            return Err(SharedRidgeCellErrorV1::Binding("fixed-anchor 64-source union"));
++        }
++        let members = rows.values().map(|row| {
++            let mut values = Vec::new();
++            for coordinates in [&row.features_q24, &row.targets_q24] {
++                values.extend_from_slice(&(coordinates.len() as u64).to_be_bytes());
++                for value in coordinates { values.extend_from_slice(&value.to_be_bytes()); }
++            }
++            FixedAnchorRidgeMemberV1 {
++                record_id: row.member.record_id.clone(), event_digest: row.member.event_digest,
++                sample_id: row.sample_id,
++                values_digest: Digest32::of_parts(&[b"hepta.fixed-anchor.row-values.v1", &values]),
++            }
++        }).collect();
++        let snapshot = FixedAnchorRidgeSnapshotV1 {
++            parent_artifact_id: parent.artifact_id().clone(),
++            parent_manifest_digest: parent.manifest.manifest_digest,
++            parent_head_digest: parent.head_digest(),
++            anchor, statistics, member_index_digest: row_index_digest(parent, &rows),
++            members, source_entry_digests: sources.keys().copied().collect(),
++            source_dataset_digests: dependencies.into_iter().collect(),
++        };
++        let batches = sources.into_iter().filter(|(key, _)| *key != parent_source)
++            .map(|(_, source)| SharedRidgeSourceBatchV2 {
++                policy_id: source.original.policy_id().clone(),
++                dataset: source.dataset, relations: source.relations,
++            }).collect();
++        Ok(FixedAnchorStateInnerV1 { snapshot, rows, batches })
++    }
++}
+diff --git a/codex-rs/hepta-agentd/tests/support/shared_ridge_fixed_anchor.rs b/codex-rs/hepta-agentd/tests/support/shared_ridge_fixed_anchor.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..f2a67be21ef7e0a4725ae0b9a6d678307e1ad270
+--- /dev/null
++++ b/codex-rs/hepta-agentd/tests/support/shared_ridge_fixed_anchor.rs
+@@ -0,0 +1,286 @@
++//! Real-owner fixed-anchor pending-state accumulation and cold reconstruction.
++use super::*;
++use codex_hepta_agentd::CurrentPublishedRidgeParent;
++use codex_hepta_agentd::FixedAnchorRidgeCheckpointV1;
++use codex_hepta_agentd::FixedAnchorRidgeStateV1;
++use codex_hepta_agentd::SharedRidgeSourceBatchV2;
++use codex_hepta_neuron::fit_cell_head_ridge_v1;
++use std::fs::File;
++use std::io::Read;
++use std::io::Seek;
++use std::io::Write;
++
++async fn pending(ready: &mut Ready) -> (
++    CurrentPublishedRidgeParent, FixedAnchorRidgeStateV1, SharedRidgeSourceBatchV2,
++) {
++    let mut body = fixture::content();
++    ready.append_equal_decision("third", &mut body);
++    let (source, _) = ready.wrapper("pending-new-source", &body).await;
++    let batch = ready.batch(&source, freeze(&ready.experiment.owner, "pending-new-rows"));
++    let mut parent = ready.parent().await;
++    let state = ready.host.prepare_fixed_anchor_ridge_state_v1(
++        &mut parent, &ready.experiment.owner, &ready.owner,
++        std::slice::from_ref(&batch), /*now*/ 50,
++    ).await.unwrap();
++    (parent, state, batch)
++}
++
++fn staged(bytes: &[u8]) -> File {
++    let mut file = tempfile::tempfile().unwrap();
++    file.write_all(bytes).unwrap();
++    file.rewind().unwrap();
++    file
++}
++
++#[tokio::test]
++async fn cumulative_unique_rows_match_whole_batch_under_original_anchor() {
++    let mut ready = Ready::new(/*parent_expires_at*/ 500).await;
++    let (mut parent, mut incremental, first) = pending(&mut ready).await;
++    let before = ready.owner.registry().snapshot();
++    let mut body = fixture::content();
++    body["observations"].as_array_mut().unwrap().push(serde_json::json!({
++        "decision_record_id": "third.decision", "features_q24": [-fixture::Q, 0, 0],
++    }));
++    ready.append_equal_decision("fourth", &mut body);
++    let (source, _) = ready.wrapper("second-pending-source", &body).await;
++    let second = ready.batch(&source, freeze(&ready.experiment.owner, "four-rows"));
++    ready.host.extend_fixed_anchor_ridge_state_v1(
++        &mut incremental, &mut parent, &ready.experiment.owner, &ready.owner,
++        std::slice::from_ref(&second), /*now*/ 50,
++    ).await.unwrap();
++    let batch = ready.host.prepare_fixed_anchor_ridge_state_v1(
++        &mut parent, &ready.experiment.owner, &ready.owner,
++        &[second.clone(), first], /*now*/ 50,
++    ).await.unwrap();
++    assert_eq!(incremental.snapshot().unwrap(), batch.snapshot().unwrap());
++    let snapshot = incremental.snapshot().unwrap().clone();
++    assert_eq!(snapshot.anchor, fixture::profile().prior_head().unwrap());
++    assert_eq!((snapshot.statistics.contract().generation.get(), parent.generation().get()), (1, 2));
++    assert_eq!((snapshot.members.len(), snapshot.statistics.sample_count()), (4, 4));
++    assert!(parent.source_dataset_digests().iter()
++        .all(|source| snapshot.source_dataset_digests.contains(source)));
++    let regularization = fixture::profile().regularization_q24();
++    let incremental_fit = fit_cell_head_ridge_v1(&snapshot.statistics, &snapshot.anchor, regularization).unwrap();
++    let bulk = batch.snapshot().unwrap();
++    let bulk_fit = fit_cell_head_ridge_v1(&bulk.statistics, &bulk.anchor, regularization).unwrap();
++    assert_eq!(incremental_fit.head, bulk_fit.head);
++    assert_eq!(incremental_fit.exact_normal_residual_q72, bulk_fit.exact_normal_residual_q72);
++    ready.host.extend_fixed_anchor_ridge_state_v1(
++        &mut incremental, &mut parent, &ready.experiment.owner, &ready.owner,
++        &[second], /*now*/ 50,
++    ).await.unwrap();
++    assert_eq!(incremental.snapshot().unwrap(), &snapshot);
++    assert_eq!(ready.owner.registry().snapshot(), before);
++}
++
++#[tokio::test]
++async fn checkpoint_reopens_real_owners_and_restores_exact_members_and_moments() {
++    let mut ready = Ready::new(/*parent_expires_at*/ 500).await;
++    let (mut parent, mut state, _) = pending(&mut ready).await;
++    let expected = state.snapshot().unwrap().clone();
++    let file = tempfile::tempfile().unwrap();
++    let identity = ready.host.write_fixed_anchor_ridge_state_v1(
++        &mut state, &mut parent, &ready.experiment.owner, &ready.owner,
++        file.try_clone().unwrap(), /*now*/ 50,
++    ).await.unwrap();
++    drop(state);
++    drop(parent);
++    let Ready { _root, store, memory_owner, current, experiment, host: old_host,
++        publication, owner, request, pin } = ready;
++    drop(owner);
++    drop(old_host);
++    drop(store);
++    let store = reopen(&_root, &current).await;
++    let new_host = host(store.clone(), &current);
++    let owner = LearningArtifactOwnerService::open(publication.config.clone()).unwrap();
++    let Experiment { _files, owner: ledger, dataset, records, signed } = experiment;
++    let frontier = ledger.witness_frontier().unwrap();
++    drop(ledger);
++    let experiment = Experiment {
++        owner: _files.recover_writer(/*limit*/ 64, frontier),
++        _files, dataset, records, signed,
++    };
++    let ready = Ready { _root, store, memory_owner, current, experiment, host: new_host,
++        publication, owner, request, pin };
++    let mut parent = ready.parent().await;
++    let restored = ready.host.load_fixed_anchor_ridge_state_v1(
++        file, &identity, &mut parent, &ready.experiment.owner, &ready.owner, /*now*/ 50,
++    ).await.unwrap();
++    assert_eq!(restored.snapshot().unwrap(), &expected);
++}
++
++#[tokio::test]
++async fn changed_checkpoint_identity_or_rehashed_numeric_claim_is_rejected() {
++    let mut ready = Ready::new(/*parent_expires_at*/ 500).await;
++    let (mut parent, mut state, _) = pending(&mut ready).await;
++    let mut file = tempfile::tempfile().unwrap();
++    let identity = ready.host.write_fixed_anchor_ridge_state_v1(
++        &mut state, &mut parent, &ready.experiment.owner, &ready.owner,
++        file.try_clone().unwrap(), /*now*/ 50,
++    ).await.unwrap();
++    file.rewind().unwrap();
++    let mut bytes = Vec::new();
++    file.read_to_end(&mut bytes).unwrap();
++    *bytes.last_mut().unwrap() ^= 1;
++    assert!(ready.host.load_fixed_anchor_ridge_state_v1(
++        staged(&bytes), &identity, &mut parent, &ready.experiment.owner, &ready.owner, /*now*/ 50,
++    ).await.is_err());
++    let changed_identity = FixedAnchorRidgeCheckpointV1 {
++        bytes_digest: Digest32::of_bytes(&bytes), byte_count: bytes.len() as u64,
++    };
++    assert!(matches!(ready.host.load_fixed_anchor_ridge_state_v1(
++        staged(&bytes), &changed_identity, &mut parent,
++        &ready.experiment.owner, &ready.owner, /*now*/ 50,
++    ).await, Err(SharedRidgeCellErrorV1::Binding("fixed-anchor checkpoint reconstruction"))));
++}
++
++#[tokio::test]
++async fn correction_of_only_new_source_closes_state_while_g2_parent_remains_current() {
++    let mut ready = Ready::new(/*parent_expires_at*/ 500).await;
++    let (mut parent, mut state, _) = pending(&mut ready).await;
++    let file = tempfile::tempfile().unwrap();
++    let identity = ready.host.write_fixed_anchor_ridge_state_v1(
++        &mut state, &mut parent, &ready.experiment.owner, &ready.owner,
++        file.try_clone().unwrap(), /*now*/ 50,
++    ).await.unwrap();
++    let mut correction = outcome(
++        "third.corrected", "third.corrected.outcome", Some("third.outcome"), /*value*/ 1,
++    );
++    correction.episode_id = id("third.episode");
++    let ledger = &mut ready.experiment.owner;
++    let evidence = sign(ledger.verifier(), "observer", LearningEvidenceRoleV1::Observer,
++        &outcome_signing_payload_v2(&correction));
++    let head = ledger.witness_frontier().unwrap().anchor.chain_digest;
++    ledger.append_outcome(head, correction, &evidence, /*now*/ 50).unwrap();
++    let mut fresh_parent = ready.parent().await;
++    assert_eq!(fresh_parent.head_digest(), parent.head_digest());
++    assert!(ready.host.extend_fixed_anchor_ridge_state_v1(
++        &mut state, &mut parent, &ready.experiment.owner, &ready.owner, &[], /*now*/ 50,
++    ).await.is_err());
++    assert!(state.snapshot().is_err());
++    assert!(ready.host.load_fixed_anchor_ridge_state_v1(
++        file, &identity, &mut fresh_parent, &ready.experiment.owner, &ready.owner, /*now*/ 50,
++    ).await.is_err());
++}
++
++#[tokio::test]
++async fn original_parent_withdrawal_blocks_checkpoint_append_and_restore() {
++    let mut ready = Ready::new(/*parent_expires_at*/ 500).await;
++    let (mut parent, mut state, batch) = pending(&mut ready).await;
++    let mut for_write = ready.host.prepare_fixed_anchor_ridge_state_v1(
++        &mut parent, &ready.experiment.owner, &ready.owner, &[batch], /*now*/ 50,
++    ).await.unwrap();
++    let file = tempfile::tempfile().unwrap();
++    let identity = ready.host.write_fixed_anchor_ridge_state_v1(
++        &mut state, &mut parent, &ready.experiment.owner, &ready.owner,
++        file.try_clone().unwrap(), /*now*/ 50,
++    ).await.unwrap();
++    let mut restore_parent = ready.parent().await;
++    let ack = ready.owner.acknowledged_publication_receipt(&ready.request).unwrap();
++    ready.store.revoke_shared_experience(&ready.memory_owner, &ready.current).await.unwrap();
++    let empty = tempfile::tempfile().unwrap();
++    assert!(ready.host.write_fixed_anchor_ridge_state_v1(
++        &mut for_write, &mut parent, &ready.experiment.owner, &ready.owner,
++        empty.try_clone().unwrap(), /*now*/ 50,
++    ).await.is_err());
++    assert_eq!(empty.metadata().unwrap().len(), 0);
++    assert!(for_write.snapshot().is_err());
++    assert!(ready.host.extend_fixed_anchor_ridge_state_v1(
++        &mut state, &mut parent, &ready.experiment.owner, &ready.owner, &[], /*now*/ 50,
++    ).await.is_err());
++    assert!(state.snapshot().is_err());
++    assert!(ready.host.load_fixed_anchor_ridge_state_v1(
++        file, &identity, &mut restore_parent, &ready.experiment.owner, &ready.owner, /*now*/ 50,
++    ).await.is_err());
++    assert_eq!(ready.owner.acknowledged_publication_receipt(&ready.request).unwrap(), ack);
++}
++
++#[tokio::test]
++async fn conflicting_existing_member_cannot_replace_cumulative_state() {
++    let mut ready = Ready::new(/*parent_expires_at*/ 500).await;
++    let (mut parent, mut state, _) = pending(&mut ready).await;
++    let mut body = fixture::content();
++    body["observations"].as_array_mut().unwrap().push(serde_json::json!({
++        "decision_record_id": "third.decision", "features_q24": [fixture::Q, 0, 0],
++    }));
++    let (source, _) = ready.wrapper("conflicting-pending-source", &body).await;
++    let batch = ready.batch(&source, freeze(&ready.experiment.owner, "conflicting-pending-rows"));
++    assert!(matches!(ready.host.extend_fixed_anchor_ridge_state_v1(
++        &mut state, &mut parent, &ready.experiment.owner, &ready.owner, &[batch], /*now*/ 50,
++    ).await, Err(SharedRidgeCellErrorV1::Binding("conflicting Decision row"))));
++    assert!(matches!(state.snapshot(),
++        Err(SharedRidgeCellErrorV1::Binding("fixed-anchor state closed"))));
++}
++
++#[tokio::test]
++async fn fresh_equal_parent_in_other_real_ledger_cannot_migrate_pending_state() {
++    let ready = Ready::new(/*parent_expires_at*/ 500).await;
++    let mut original_parent = ready.parent().await;
++    let mut state = ready.host.prepare_fixed_anchor_ridge_state_v1(
++        &mut original_parent, &ready.experiment.owner, &ready.owner, &[], /*now*/ 50,
++    ).await.unwrap();
++    let original = state.snapshot().unwrap().clone();
++    let registry_before = ready.owner.registry().snapshot();
++    let files = Fixture::new();
++    let binding = digest("fixed-anchor-other-durable-ledger");
++    let backend = DurableLedger::create(files.file("ledger"), binding, /*limit*/ 64).unwrap();
++    let witness = LedgerWitnessStore::create(files.file("witness"), binding).unwrap();
++    let (root, distribution) = support::signed_trust_fixture();
++    let trust = activate_learning_trust(&root, distribution, None, /*now*/ 50).unwrap();
++    let mut other = LedgerWriter::from_durable(
++        backend, witness, trust, &files.directory(), &files.directory(),
++    ).unwrap();
++    // Reconstruct the same signed fixture facts through normal owner append
++    // calls. Neither the durable binding nor a parent capability is fabricated.
++    for (label, action) in [("first", "read"), ("second", "abstain")] {
++        let mut request = decision();
++        request.record_id = id(&format!("{label}.decision"));
++        request.episode_id = id(&format!("{label}.episode"));
++        request.selected_candidate_id = id(action);
++        let evidence = sign(
++            other.verifier(), "generator", LearningEvidenceRoleV1::Generator,
++            &decision_signing_payload_v2(&request).unwrap(),
++        );
++        let head = other.witness_frontier().unwrap().anchor.chain_digest;
++        let receipt = other.append_decision(head, request, &evidence, /*now*/ 50).unwrap();
++        let mut result = outcome(
++            &format!("{label}.result"), &format!("{label}.outcome"), None, /*value*/ 0,
++        );
++        result.episode_id = id(&format!("{label}.episode"));
++        let evidence = sign(
++            other.verifier(), "observer", LearningEvidenceRoleV1::Observer,
++            &outcome_signing_payload_v2(&result),
++        );
++        other.append_outcome(receipt.chain_digest, result, &evidence, /*now*/ 50).unwrap();
++    }
++    assert_ne!(ready.experiment.owner.binding_digest(), other.binding_digest());
++    assert_eq!(other.records().unwrap(), ready.experiment.owner.records().unwrap());
++    assert_eq!(
++        other.witness_frontier().unwrap().anchor.chain_digest,
++        ready.experiment.owner.witness_frontier().unwrap().anchor.chain_digest,
++    );
++    let records: Vec<_> = other.read_dataset_records(&ready.experiment.dataset, /*now*/ 50)
++        .unwrap().into_iter().cloned().collect();
++    assert_eq!(records, ready.experiment.records);
++    let (snapshot, payload) = ready.publication.parameter_files(&ready.owner, &ready.request);
++    let mut other_parent = ready.host.read_current_published_ridge_parent(
++        &ready.pin, &other, &ready.owner, &ready.request, snapshot, payload, /*now*/ 50,
++    ).await.unwrap();
++    let independent = ready.host.prepare_fixed_anchor_ridge_state_v1(
++        &mut other_parent, &other, &ready.owner, &[], /*now*/ 50,
++    ).await.unwrap();
++    let other_snapshot = independent.snapshot().unwrap();
++    assert_eq!(other_snapshot.parent_head_digest, original.parent_head_digest);
++    assert_eq!(other_snapshot.statistics, original.statistics);
++    assert_eq!(other_snapshot.members, original.members);
++    assert_ne!(other_snapshot.member_index_digest, original.member_index_digest);
++    assert!(matches!(ready.host.extend_fixed_anchor_ridge_state_v1(
++        &mut state, &mut other_parent, &other, &ready.owner, &[], /*now*/ 50,
++    ).await, Err(SharedRidgeCellErrorV1::Binding("fixed-anchor original row scope"))));
++    assert!(matches!(state.snapshot(),
++        Err(SharedRidgeCellErrorV1::Binding("fixed-anchor state closed"))));
++    assert!(matches!(ready.host.prepare_fixed_anchor_ridge_state_v1(
++        &mut other_parent, &other, &ready.owner, &[], /*now*/ 50,
++    ).await, Err(SharedRidgeCellErrorV1::Binding("published parent closed"))));
++    assert_eq!(ready.owner.registry().snapshot(), registry_before);
++}
+diff --git a/codex-rs/hepta-agentd/tests/support/shared_ridge_parent.rs b/codex-rs/hepta-agentd/tests/support/shared_ridge_parent.rs
+index 61097c8a10b7bafb7bdd52426f2391ccb2c4b9f1..1a8c12ff6b1d2063397c5b09b1abb497e5ae7885 100644
+--- a/codex-rs/hepta-agentd/tests/support/shared_ridge_parent.rs
++++ b/codex-rs/hepta-agentd/tests/support/shared_ridge_parent.rs
+@@ -529,3 +529,6 @@ async fn exact_64_dependency_boundary_retains_every_old_source() {
+         ))
+     ));
+ }
++
++#[path = "shared_ridge_fixed_anchor.rs"]
++mod fixed_anchor;

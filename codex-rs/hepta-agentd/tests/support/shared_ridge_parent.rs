@@ -529,3 +529,6 @@ async fn exact_64_dependency_boundary_retains_every_old_source() {
         ))
     ));
 }
+
+#[path = "shared_ridge_fixed_anchor.rs"]
+mod fixed_anchor;
