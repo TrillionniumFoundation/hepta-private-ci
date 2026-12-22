@@ -325,3 +325,14 @@ hia_native_artifacts(
     toolchain_lock = ":toolchain.json",
     visibility = ["//visibility:public"],
 )
+
+filegroup(
+    name = "memory_recall_decision_original_fixture",
+    srcs = [
+        "tests/fixtures/memory_recall_decision/memory_contracts.rs.txt",
+        "tests/fixtures/memory_recall_decision/original.json",
+        "tests/fixtures/memory_recall_decision/recall.rs.txt",
+        "tests/fixtures/memory_recall_decision/recall_original.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-memory:__pkg__"],
+)

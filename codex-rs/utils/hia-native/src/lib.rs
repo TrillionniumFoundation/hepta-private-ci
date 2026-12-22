@@ -484,3 +484,8 @@ pub use revalidation::cognitive_revalidation;
 mod memory_candidate_admission;
 #[cfg(feature = "memory-candidate-admission")]
 pub use memory_candidate_admission::memory_candidate_admission;
+
+#[cfg(feature = "memory-recall-decision")]
+mod memory_recall_decision;
+#[cfg(feature = "memory-recall-decision")]
+pub use memory_recall_decision::memory_recall_decision;

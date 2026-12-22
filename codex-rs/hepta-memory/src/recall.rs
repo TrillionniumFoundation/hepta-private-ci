@@ -7,7 +7,9 @@ use codex_hepta_contracts::RankedMemoryRef;
 use codex_hepta_contracts::RecallEligibility;
 use codex_hepta_contracts::RecallRequest;
 use codex_hepta_contracts::RecallRequestId;
+#[cfg(not(feature = "hia-native"))]
 use codex_hepta_contracts::RecallScorePpm;
+#[cfg(any(not(feature = "hia-native"), test))]
 use codex_hepta_contracts::SCORE_SCALE_PPM;
 use codex_hepta_contracts::Sha256Digest;
 use serde::Serialize;
@@ -16,6 +18,18 @@ use sha2::Sha256;
 use unicode_segmentation::UnicodeSegmentation;
 
 use crate::framing::frame_part;
+
+#[cfg(feature = "hia-native")]
+#[path = "recall_native.rs"]
+mod native;
+
+#[cfg(test)]
+#[path = "recall_native_consumer_tests.rs"]
+mod native_consumer_tests;
+
+#[cfg(test)]
+#[path = "recall_native_test_support.rs"]
+mod native_test_support;
 
 pub const RECALL_OBSERVATION_SCHEMA_VERSION: u32 = 1;
 
@@ -73,6 +87,7 @@ pub enum RecallObservationReason {
     CandidateIdentityConflict,
     NoEligibleCandidates,
     NoLexicalMatch,
+    NativeBoundary,
 }
 
 impl RecallObservationReason {
@@ -88,6 +103,7 @@ impl RecallObservationReason {
             Self::CandidateIdentityConflict => "candidate_identity_conflict",
             Self::NoEligibleCandidates => "no_eligible_candidates",
             Self::NoLexicalMatch => "no_lexical_match",
+            Self::NativeBoundary => "native_boundary",
         }
     }
 }
@@ -123,6 +139,7 @@ pub struct RecallObservation {
     pub ranked: Vec<RankedMemoryRef>,
 }
 
+#[cfg(not(feature = "hia-native"))]
 struct ScoredCandidate {
     ranked: RankedMemoryRef,
     source_kind: MemorySourceKind,
@@ -261,7 +278,10 @@ pub fn shadow_recall(
         );
     }
 
+    #[cfg(not(feature = "hia-native"))]
     let mut scored = Vec::new();
+    #[cfg(feature = "hia-native")]
+    let mut native_candidates = Vec::new();
     for (_, candidate) in ordered {
         counts.scanned += 1;
         match candidate
@@ -315,52 +335,88 @@ pub fn shadow_recall(
         counts.eligible += 1;
         let candidate_tokens = normalized_tokens(candidate.summary);
         let overlap = query_tokens.intersection(&candidate_tokens).count() as u64;
-        if overlap == 0 {
-            continue;
-        }
-        counts.matched += 1;
-        let score = (overlap * u64::from(SCORE_SCALE_PPM)) / query_tokens.len() as u64;
-        let score = u32::try_from(score).unwrap_or(SCORE_SCALE_PPM);
-        let Ok(score_ppm) = RecallScorePpm::new(score) else {
-            continue;
-        };
-        scored.push(ScoredCandidate {
-            ranked: RankedMemoryRef {
-                memory_id: candidate.revision.memory_id.clone(),
-                revision: candidate.revision.revision.clone(),
-                score_ppm,
-                source_updated_at_unix_seconds: candidate.source_updated_at_unix_seconds,
-            },
-            source_kind: candidate.revision.provenance.source_kind,
+        #[cfg(feature = "hia-native")]
+        native_candidates.push(native::Candidate {
+            revision: candidate.revision,
+            source_updated_at_unix_seconds: candidate.source_updated_at_unix_seconds,
             token_count: candidate.token_count,
+            overlap,
         });
+        #[cfg(not(feature = "hia-native"))]
+        {
+            if overlap == 0 {
+                continue;
+            }
+            counts.matched += 1;
+            let score = (overlap * u64::from(SCORE_SCALE_PPM)) / query_tokens.len() as u64;
+            let score = u32::try_from(score).unwrap_or(SCORE_SCALE_PPM);
+            let Ok(score_ppm) = RecallScorePpm::new(score) else {
+                continue;
+            };
+            scored.push(ScoredCandidate {
+                ranked: RankedMemoryRef {
+                    memory_id: candidate.revision.memory_id.clone(),
+                    revision: candidate.revision.revision.clone(),
+                    score_ppm,
+                    source_updated_at_unix_seconds: candidate.source_updated_at_unix_seconds,
+                },
+                source_kind: candidate.revision.provenance.source_kind,
+                token_count: candidate.token_count,
+            });
+        }
     }
 
-    scored.sort_by(|left, right| RankedMemoryRef::stable_cmp(&left.ranked, &right.ranked));
-    let mut selected = Vec::new();
-    let mut source_counts = [0_u32; 3];
-    let mut selected_tokens = 0_u32;
-    for candidate in scored {
-        if selected.len() >= request.limits.max_items() as usize {
-            break;
+    #[cfg(not(feature = "hia-native"))]
+    let selected = {
+        scored.sort_by(|left, right| RankedMemoryRef::stable_cmp(&left.ranked, &right.ranked));
+        let mut selected = Vec::new();
+        let mut source_counts = [0_u32; 3];
+        let mut selected_tokens = 0_u32;
+        for candidate in scored {
+            if selected.len() >= request.limits.max_items() as usize {
+                break;
+            }
+            let source_index = source_index(candidate.source_kind);
+            if source_counts[source_index] >= request.limits.max_items_per_source() {
+                counts.source_budget_excluded += 1;
+                continue;
+            }
+            let Some(next_token_count) = selected_tokens.checked_add(candidate.token_count) else {
+                counts.total_token_budget_excluded += 1;
+                continue;
+            };
+            if next_token_count > request.limits.max_total_tokens() {
+                counts.total_token_budget_excluded += 1;
+                continue;
+            }
+            source_counts[source_index] += 1;
+            selected_tokens = next_token_count;
+            selected.push(candidate.ranked);
         }
-        let source_index = source_index(candidate.source_kind);
-        if source_counts[source_index] >= request.limits.max_items_per_source() {
-            counts.source_budget_excluded += 1;
-            continue;
+        selected
+    };
+    #[cfg(feature = "hia-native")]
+    let selected = if native_candidates.is_empty() {
+        Vec::new()
+    } else {
+        match native::select(&native_candidates, query_tokens.len(), &request.limits) {
+            Ok(selection) => {
+                counts.matched = selection.matched;
+                counts.source_budget_excluded = selection.source_budget_excluded;
+                counts.total_token_budget_excluded = selection.total_token_budget_excluded;
+                selection.ranked
+            }
+            Err(_) => {
+                return observation(
+                    request,
+                    candidate_set_sha256,
+                    counts,
+                    RecallObservationReason::NativeBoundary,
+                    Vec::new(),
+                );
+            }
         }
-        let Some(next_token_count) = selected_tokens.checked_add(candidate.token_count) else {
-            counts.total_token_budget_excluded += 1;
-            continue;
-        };
-        if next_token_count > request.limits.max_total_tokens() {
-            counts.total_token_budget_excluded += 1;
-            continue;
-        }
-        source_counts[source_index] += 1;
-        selected_tokens = next_token_count;
-        selected.push(candidate.ranked);
-    }
+    };
     counts.selected = selected.len() as u32;
 
     let reason = if !selected.is_empty() {

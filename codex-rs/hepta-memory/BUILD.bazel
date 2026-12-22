@@ -5,6 +5,7 @@ codex_rust_crate(
     compile_data = glob(["migrations/**"]) + [
         "//hia:memory_outcome_transition_original_fixture",
         "//hia:memory_claim_transition_original_fixture",
+        "//hia:memory_recall_decision_original_fixture",
     ],
     crate_name = "codex_hepta_memory",
     # SQLite fanout tests open many independent stores within the retrieval budget.

@@ -3441,6 +3441,38 @@
       "source_revision": "abd41c24efa2268c095023c6808a3e59a67f9a5e",
       "source_git_blob": "e04482fcd066ff632deae41050cd954a48c0c6b8",
       "source_sha256": "a1d32fee739e585e6b0741872fc4a07a9933adf69b5e36409861dadfed5f67b7"
+    },
+    {
+      "module": "memory_recall_decision",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_recall_decision.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing read-only legacy Stage-1 shadow_recall after unchanged request validation, Unicode tokenization, authorization/lifecycle/binding filtering and unique MemoryId ordering. HIA decides bounded lexical score, signed recency, source quotas and token selection. Native failure produces explicit NativeBoundary and never a Rust selection fallback. Cognitive Plane ownership, legacy_attachment_enabled and every production activation default retain their existing gates; modern cognitive retrieval/RRF and authoritative writers are unchanged.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-memory-extension",
+          "path": "codex-rs/ext/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_recall_decision_abi.py",
+      "source_revision": "04e8a1878ea148fa7cfaed5ab46f8e9ec9a047b3",
+      "source_git_blob": "c4ec4873402ff29e2c8cf4154bbf0942832c818f",
+      "source_sha256": "34a9ca9aeca317e2f3abe33d2b5f0c5de504a0ee1256d8350ac988a80768c2fc"
     }
   ],
   "platform_components": [
