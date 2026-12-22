@@ -40,11 +40,61 @@ impl RoleMetricDirectionV1 {
         }
     }
 
-    fn accepts(self, actual: i64, threshold: i64, tolerance: i64) -> bool {
-        match self {
+    #[cfg(not(feature = "hia-native"))]
+    fn accepts(
+        self,
+        actual: i64,
+        threshold: i64,
+        tolerance: i64,
+    ) -> Result<bool, RoleMetricPolicyErrorV1> {
+        Ok(match self {
             Self::AtLeast => actual >= threshold.saturating_sub(tolerance),
             Self::AtMost => actual <= threshold.saturating_add(tolerance),
-        }
+        })
+    }
+
+    #[cfg(feature = "hia-native")]
+    fn accepts(
+        self,
+        actual: i64,
+        threshold: i64,
+        tolerance: i64,
+    ) -> Result<bool, RoleMetricPolicyErrorV1> {
+        self.accepts_native_with(actual, threshold, tolerance, crate::hia_native_fixed::evaluate)
+    }
+
+    #[cfg(feature = "hia-native")]
+    fn accepts_native_with(
+        self,
+        actual: i64,
+        threshold: i64,
+        tolerance: i64,
+        evaluate: impl FnOnce(u64, u64, u64, u64) -> Result<u64, crate::FixedQ32Error>,
+    ) -> Result<bool, RoleMetricPolicyErrorV1> {
+        use crate::FixedQ32Error;
+
+        let operation = match self {
+            Self::AtLeast => 1,
+            Self::AtMost => 0,
+        };
+        // Addition and subtraction preserve the metric's validated raw unit.
+        let bound = match evaluate(operation, threshold as u64, tolerance as u64, /*c*/ 0) {
+            Ok(value) => value as i64,
+            Err(FixedQ32Error::Overflow) => match (self, tolerance.is_negative()) {
+                (Self::AtLeast, false) | (Self::AtMost, true) => i64::MIN,
+                (Self::AtLeast, true) | (Self::AtMost, false) => i64::MAX,
+            },
+            Err(error @ (FixedQ32Error::NativeBoundary
+                | FixedQ32Error::DivisionByZero
+                | FixedQ32Error::InvalidRange
+                | FixedQ32Error::ProbabilityOutOfRange(_))) => {
+                return Err(RoleMetricPolicyErrorV1::NativeArithmetic(error));
+            }
+        };
+        Ok(match self {
+            Self::AtLeast => actual >= bound,
+            Self::AtMost => actual <= bound,
+        })
     }
 }
 
@@ -307,7 +357,7 @@ fn evaluate_metric_outcome(
             metric.value,
             threshold.threshold_value,
             threshold.tolerance,
-        ) {
+        )? {
             failed_metrics.push(threshold.kind);
         }
     }
@@ -337,6 +387,7 @@ pub enum RoleMetricPolicyErrorV1 {
     PolicyDigestMismatch,
     ReceiptBinding,
     DecisionBinding,
+    NativeArithmetic(crate::FixedQ32Error),
 }
 
 impl fmt::Display for RoleMetricPolicyErrorV1 {

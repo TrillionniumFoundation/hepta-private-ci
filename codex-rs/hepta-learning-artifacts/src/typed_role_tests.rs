@@ -406,3 +406,6 @@ fn evaluation_binds_role_baseline_future_window_and_independent_evaluator() {
             .is_err()
     );
 }
+
+#[path = "typed_role_metric_tests.rs"]
+mod metric_evaluation;
