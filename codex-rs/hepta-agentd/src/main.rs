@@ -3,6 +3,7 @@ use std::path::PathBuf;
 use codex_hepta_agentd::AgentdConfig;
 use codex_hepta_agentd::AgentdIntelligenceProductRunnerV1;
 use codex_hepta_agentd::IntelligenceAuthorityVerifierV1;
+use codex_hepta_agentd::load_intuition_policy_process_bootstrap_v1;
 use codex_hepta_agentd::load_plasticity_process_bootstrap_v1;
 use codex_hepta_types::Digest32;
 use codex_utils_absolute_path::AbsolutePathBuf;
@@ -22,6 +23,8 @@ fn main() -> anyhow::Result<()> {
         let mut intelligence_authority_verifying_key = None;
         let mut plasticity_bootstrap_descriptor: Option<PathBuf> = None;
         let mut plasticity_bootstrap_descriptor_digest: Option<Digest32> = None;
+        let mut intuition_bootstrap_descriptor: Option<PathBuf> = None;
+        let mut intuition_bootstrap_descriptor_digest: Option<Digest32> = None;
         let mut objective_profile = None;
         let mut authbus_checkpoint = None;
         let mut evidence_trust = None;
@@ -53,6 +56,21 @@ fn main() -> anyhow::Result<()> {
                     Some(value.parse::<Digest32>().map_err(|error| {
                         anyhow::anyhow!("invalid plasticity descriptor digest: {error}")
                     })?);
+            } else if flag == "--intuition-policy-bootstrap-descriptor" {
+                anyhow::ensure!(
+                    intuition_bootstrap_descriptor.is_none(),
+                    "duplicate --intuition-policy-bootstrap-descriptor"
+                );
+                intuition_bootstrap_descriptor = Some(path.into());
+            } else if flag == "--intuition-policy-bootstrap-descriptor-digest" {
+                anyhow::ensure!(
+                    intuition_bootstrap_descriptor_digest.is_none(),
+                    "duplicate --intuition-policy-bootstrap-descriptor-digest"
+                );
+                let value = path.into_string().map_err(|_| {
+                    anyhow::anyhow!("intuition policy descriptor digest must be UTF-8")
+                })?;
+                intuition_bootstrap_descriptor_digest = Some(value.parse::<Digest32>()?);
             } else if flag == "--intelligence-authority-file" {
                 anyhow::ensure!(
                     intelligence_authority_file.is_none(),
@@ -159,6 +177,24 @@ fn main() -> anyhow::Result<()> {
             (None, None) => {}
             _ => anyhow::bail!(
                 "--evidence-recovery-frontier-file and --evidence-recovery-frontier-trust-file must be supplied together"
+            ),
+        }
+
+        match (
+            intuition_bootstrap_descriptor,
+            intuition_bootstrap_descriptor_digest,
+        ) {
+            (Some(path), Some(expected_digest)) => {
+                let bootstrap = load_intuition_policy_process_bootstrap_v1(
+                    &path,
+                    expected_digest,
+                    config.identity(),
+                )?;
+                config = config.with_intuition_policy_host(bootstrap.into_host())?;
+            }
+            (None, None) => {}
+            _ => anyhow::bail!(
+                "--intuition-policy-bootstrap-descriptor and its digest must be supplied together"
             ),
         }
 
