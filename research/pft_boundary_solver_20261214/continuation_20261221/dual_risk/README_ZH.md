@@ -1,5 +1,17 @@
 # PFT 双风险、完整路径概率与实际模型验收
 
+## 2026-12-21 当前补回与独立验证
+
+最新状态见 [当前审计补充](local_parameter_field_v1/audit_20261221_0bf8/CURRENT_PROGRESS_ADDENDUM_ZH.md)。本轮补回了原执行主机已经完成、此前未纳入入口的结果，并新增独立复算；下面两轮固定矩阵编辑的失败记录按历史保留。
+
+|研究线|当前证据与入口|
+|---|---|
+|Dense 局部参数场|原 `dense_stored` 主表示的驻点残差失败[继续保留](local_parameter_field_v1/theory/real_dense_v1/run_v1/RESULT_REVIEW_ZH.md)。预先保存的 `dense_mixed` 在另一冻结协议下完成[真实模型验收](local_parameter_field_v1/theory/dense_actual_v1/run_v1/RESULTS.json)，原27项门通过，33步含EOS的自由greedy正确。本轮新增[全保存数组独立复算](local_parameter_field_v1/theory/dense_actual_v1/independent_0bf8/RESULT_REVIEW_ZH.md)，1352项检查通过，其中重新计算18项冻结科学门；没有重跑模型或改写原失败。|
+|共享 backbone 批处理|[原有实际结果与成本](local_parameter_field_v1/native/shared_backbone_batch_v1/analysis_v1/RESULT_REVIEW_ZH.md) 已补回：固定CPU、64个已曝光前缀上，B=8/32相对B=1的三轮中位模型吞吐为2.5156/2.7664倍；原1434项独立复核通过。这是CPU前缀批处理结果，尚未证明相对现有B=16路线、HIA或跨节点训练的收益。|
+|Matched-diffusion|本轮同一科学源码在Colab完成[13/13数值检查](local_parameter_field_v1/theory/matched_diffusion_v1/cloud_v2/RESULTS.json)，见[执行回执](local_parameter_field_v1/theory/matched_diffusion_v1/cloud_v2/EXECUTION_RECEIPT.json)与[独立数学审阅](local_parameter_field_v1/theory/matched_diffusion_v1/INDEPENDENT_MATH_REVIEW_ZH.md)。这是已有matched-noise推导的独立实现及动态核对；普通浮点求积不是严格误差包围，跨环境墙时不作加速结论。|
+
+**Dense G=18的总体风险验证目前待本轮实测与独立复核**，入口为[当前设计](local_parameter_field_v1/theory/dense_population_0bf8_v1/DESIGN_ZH.md)。64行零激活及旧G=17的5092样本结果不能直接充当G=18总体保证。全模型权重逆解、广域学习、真实高效去中心化训练和生产采用仍须各自证据。
+
 本目录研究：给定父 checkpoint、固定模型特征、目标输出与保护条件，求原能量最小的参数更新，并把能量度量与质量风险度量分别保留。输入 token、初始参数、目标输出和终端伴随条件是不同对象；目前成果覆盖固定读出层的有限优化与验收，没有完成从单一输入输出恢复历史全模型权重。
 
 ## 当前结果：第二轮两臂实际科学验收均失败

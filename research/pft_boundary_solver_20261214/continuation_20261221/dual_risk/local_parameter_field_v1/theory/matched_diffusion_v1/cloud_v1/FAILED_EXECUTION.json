@@ -1,0 +1,35 @@
+{
+  "schema": "pft.matched-diffusion.cloud-first-attempt.v1",
+  "request_id": "pft-matched-diffusion-0bf8-v1",
+  "provider": "colab",
+  "router_version": "0.1.7-colab-private-inputs-v1-process-limits+adoption-v1",
+  "source_sha256": "1a18389744d75d20c390ad710e127f68a84f3f383d8a8bb6ee323ff244a2fec3",
+  "adapter_job_id": "fcf54c8e-13c2-4e9d-94fa-8d7f4845c479",
+  "router_state": "COLLECTED",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": false,
+    "provider_terminal_state": "failed"
+  },
+  "source_submit_attempts": 1,
+  "owned_runtime_released": true,
+  "release_submit_attempts": 1,
+  "stderr_sha256": "4bfb9c5d369ee2d61cb55a199b18e922fbe0351be712f407cea05ee68a0328ed",
+  "stderr_bytes": 143,
+  "diagnosis": "Launcher supplied the identical code.py path as an extra positional argument. argparse rejected it before scientific checks.",
+  "scientific_checks_executed": false,
+  "expected_result_missing": true,
+  "fix": "v2 wrapper accepts only an empty argv tail or its identical duplicate source path; embedded scientific script stays byte-identical.",
+  "replacement_entry_sha256": "718d432e9c6938ac7a858d9912befba3937a9601b7d346c90ef231493d0a8028",
+  "scientific_source_sha256": "1a18389744d75d20c390ad710e127f68a84f3f383d8a8bb6ee323ff244a2fec3",
+  "collection_recovery": {
+    "first_management_job": "1a29b3d6ff7-d253-6d2b",
+    "historical_execution": "unknown",
+    "future_launch": "officially retired and fenced",
+    "recovered_management_job": "1a29b41717c-d253-6d73",
+    "business_request_changed": false,
+    "workload_relaunched_for_collection": false
+  },
+  "public_scope": "Sanitized execution summary; account identifiers, endpoints and local private paths omitted."
+}
