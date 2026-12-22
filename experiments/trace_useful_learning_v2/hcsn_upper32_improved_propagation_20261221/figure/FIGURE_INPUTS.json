@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.upper32.descriptive-figure-inputs.v1",
+  "comparison_package_manifest_sha256": "62aee97c21e86e1fb5b6d3375a1b6086924978e854c2ccf3a49faab21a20f848",
+  "inputs": [
+    {
+      "path": "saved-original-local-v2/selected/initial/SUMMARY.json",
+      "bytes": 979,
+      "sha256": "0c38f3ecf7927afea1b83dca6d5752f95f29de37c9ccfb0b4893910a138c2b88"
+    },
+    {
+      "path": "saved-original-local-v2/selected/bp_search/SUMMARY.json",
+      "bytes": 1164,
+      "sha256": "15813206a1ad8df9b040ebf9c34741314d14c06ea876ad783722e3e59965308d"
+    },
+    {
+      "path": "saved-original-local-v2/selected/direct_search/SUMMARY.json",
+      "bytes": 1166,
+      "sha256": "03f5f67a08e22ccbcff8a0b8d68081fe267f63106c646ae2d415f3e3c96b6b24"
+    },
+    {
+      "path": "saved-original-local-v2/selected/plain_bp/SUMMARY.json",
+      "bytes": 1159,
+      "sha256": "27b9fc8ec72a799fc1fd38c37f57bfc3c742401910bc2d44ffe6338556640fd0"
+    },
+    {
+      "path": "upper32-residual-propagation-v1/execution-v1/REPORT.json",
+      "bytes": 9052,
+      "sha256": "0b1e70589e586d69be7eb3cf5ae448152c2667f94a7473871d7184d1d64f99ba"
+    },
+    {
+      "path": "upper32-improved-propagation-v1/execution-v1/REPORT.json",
+      "bytes": 14402,
+      "sha256": "1d0a2f46ee4ed08b515c55b8ba7afe4b83a793b92bf8adce113e69df7f36def5"
+    }
+  ],
+  "shared_initial_fit_ce": 0.8309671709835369,
+  "shared_initial_exposed_development_ce": 0.8831609065662771,
+  "arms": [
+    {
+      "arm": "bp_search",
+      "training_wall_seconds_including_recording": 17.048734187,
+      "fit_ce_change": -0.0005659254325223184,
+      "exposed_development_ce_change": -0.0006595227767908218,
+      "extra_candidate_forwards": 6144,
+      "body_vjp_attempts": 768
+    },
+    {
+      "arm": "direct_search",
+      "training_wall_seconds_including_recording": 18.219592977,
+      "fit_ce_change": 8.589528205871222e-05,
+      "exposed_development_ce_change": 2.517862275785987e-06,
+      "extra_candidate_forwards": 6144,
+      "body_vjp_attempts": 0
+    },
+    {
+      "arm": "plain_bp",
+      "training_wall_seconds_including_recording": 2.783270812,
+      "fit_ce_change": -0.0005659254325223184,
+      "exposed_development_ce_change": -0.0006595227767908218,
+      "extra_candidate_forwards": 0,
+      "body_vjp_attempts": 768
+    }
+  ],
+  "bound_or_error_medians": {
+    "original_linear": 21782179015.394928,
+    "refined_linear": 703305.804370358,
+    "refined_state_capped": 2.0,
+    "observed_error": 0.007427869551080749
+  },
+  "scope": "Rendering of already recorded results only; no model, training, solver, recurrence, or inferential test executed.",
+  "numpy_version": "2.3.5",
+  "matplotlib_version": "3.10.8",
+  "renderer_sha256": "50557bf8a986c0bfb36c8ffb9fb051f29c642cd5a0097188d726b43afdf4ddd7"
+}

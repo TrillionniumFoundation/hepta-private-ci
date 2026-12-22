@@ -1,0 +1,14 @@
+{
+  "schema": "hepta.root.improved-archive-check-first-failure.v1",
+  "checker": "check_improved_upper32_v1.py",
+  "checker_sha256": "e656dba99c4f989e089956db5104ed20182dd8b8cd8171c122ebe18ad8248619",
+  "launch_chunk": "7c7c26",
+  "session_id": 3375,
+  "completion_chunk": "7258ef",
+  "exit_code": 1,
+  "exception": "RuntimeError: 47 unique archive members",
+  "actual_tar_entries": 50,
+  "actual_regular_files": 47,
+  "actual_structural_directories": 3,
+  "cause": "Root checker incorrectly equated regular-file count with all tar entries. No input, scientific code, or result changed. V2 validates every directory and regular member separately."
+}

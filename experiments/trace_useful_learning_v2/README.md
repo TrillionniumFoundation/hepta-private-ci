@@ -125,3 +125,7 @@
 ### Upper32：192候选的完整保存残差传播
 
 [完整诊断与原始轨迹](hcsn_upper32_residual_propagation_20261221/README.md)：固定1,966,080条残差、5,898,240次递推，三种界均为0/192批次充分CE改善条件；完整保留6144逐例记录与24份轨迹，无模型重跑。Git保留全部50个包成员，未再加入相同94MB运输归档。
+
+## Upper32 sharper propagation and actual training comparison
+
+[完整改良误差界、47文件及图表](hcsn_upper32_improved_propagation_20261221/README.md)：6,332 个一致性检查通过；固定 gap/零质量界显著收紧，但仍 0/192 批次满足充分 CE 下降条件。三臂实际训练成本和未改善结果一并保留。
