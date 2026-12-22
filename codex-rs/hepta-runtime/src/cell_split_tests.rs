@@ -963,3 +963,114 @@ fn audit_directory_sync_error_checks_ancestry_on_create_and_reopen() {
         .expect("ancestor sync faults were reached");
     assert_eq!(observed.lines().count(), 2);
 }
+
+#[test]
+fn rejected_migration_preserves_durable_state_in_every_phase() {
+    for phase in [
+        CellSplitPhaseV1::Committed,
+        CellSplitPhaseV1::RolledBack,
+        CellSplitPhaseV1::Empty,
+        CellSplitPhaseV1::Prepared,
+        CellSplitPhaseV1::Migrating,
+        CellSplitPhaseV1::Quarantined,
+    ] {
+        let directory = tempdir().expect("tempdir");
+        let path = directory.path().join("cell-split.journal");
+        let parent = parent();
+        let plan = plan(&parent);
+        let mut owner = CellSplitMigrationOwnerV1::create_persistent(
+            &path,
+            plan.clone(),
+            digest("handoff"),
+            parent,
+            children(),
+        )
+        .expect("owner");
+        let snapshot = if phase == CellSplitPhaseV1::Empty {
+            Vec::new()
+        } else {
+            owner.snapshot(generation(7)).expect("snapshot")
+        };
+        match phase {
+            CellSplitPhaseV1::Committed | CellSplitPhaseV1::RolledBack => {
+                owner
+                    .migrate(&snapshot, generation(7), generation(8))
+                    .expect("migration");
+                if phase == CellSplitPhaseV1::RolledBack {
+                    owner
+                        .rollback(&snapshot, generation(7), generation(8))
+                        .expect("rollback");
+                }
+            }
+            CellSplitPhaseV1::Migrating => {
+                owner.set_failpoint(CellSplitFailPointV1::Child("child-b".to_owned()));
+                assert!(
+                    owner
+                        .migrate(&snapshot, generation(7), generation(8))
+                        .is_err()
+                );
+            }
+            CellSplitPhaseV1::Quarantined => {
+                owner.set_failpoint(CellSplitFailPointV1::Rollback);
+                assert!(
+                    owner
+                        .rollback(&snapshot, generation(7), generation(8))
+                        .is_err()
+                );
+            }
+            CellSplitPhaseV1::Empty | CellSplitPhaseV1::Prepared => {}
+        }
+        assert_eq!(owner.phase(), phase);
+        let before = (
+            owner.state().clone(),
+            owner.phase(),
+            owner.writer_fence(),
+            owner.journal_head(),
+            fs::read(&path).expect("journal before rejection"),
+        );
+        let invalid_snapshot = [snapshot.as_slice(), b"unexpected"].concat();
+        let mut rejected = vec![
+            (invalid_snapshot.as_slice(), generation(7), generation(8)),
+            (snapshot.as_slice(), generation(6), generation(8)),
+            (snapshot.as_slice(), generation(7), generation(9)),
+        ];
+        if phase != CellSplitPhaseV1::Prepared {
+            rejected.push((snapshot.as_slice(), generation(7), generation(8)));
+        }
+        for (snapshot, predecessor, candidate) in rejected {
+            assert!(owner.migrate(snapshot, predecessor, candidate).is_err());
+            assert_eq!(
+                (
+                    owner.state().clone(),
+                    owner.phase(),
+                    owner.writer_fence(),
+                    owner.journal_head(),
+                    fs::read(&path).expect("journal after rejection"),
+                ),
+                before,
+                "rejected migration changed the {phase:?} owner or its durable journal"
+            );
+        }
+        drop(owner);
+        let reopened = CellSplitMigrationOwnerV1::reopen_persistent(
+            &path,
+            plan,
+            digest("handoff"),
+            children(),
+        )
+        .expect("reopen after rejected migration");
+        let expected_phase = match phase {
+            CellSplitPhaseV1::Prepared
+            | CellSplitPhaseV1::Migrating
+            | CellSplitPhaseV1::Quarantined => CellSplitPhaseV1::Quarantined,
+            CellSplitPhaseV1::Empty
+            | CellSplitPhaseV1::Committed
+            | CellSplitPhaseV1::RolledBack => phase,
+        };
+        assert_eq!(
+            (reopened.state(), reopened.phase(), reopened.journal_head()),
+            (&before.0, expected_phase, before.3)
+        );
+        assert_eq!(fs::read(&path).expect("journal after reopen"), before.4);
+    }
+}

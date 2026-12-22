@@ -38,13 +38,23 @@ impl Drop for OriginalObjectiveDiagnostic {
     }
 }
 
+/// Original owner-retained facts passed to statically selected execution.
+/// Only the Full canonical branch constructs the public borrowed view.
+struct ObjectiveExecutionInput<'a> {
+    record: &'a RunStartRecordV1,
+    publication: &'a codex_hepta_learning_ledger::RunStartAppendReceipt,
+    authenticated_subject: &'a StableId,
+    requested_run_id: &'a StableId,
+    generation: u64,
+}
+
 /// An internal composition decision, never supplied in an IPC request.
 trait ObjectiveExecutionProfile {
     fn require_ready(agentd: &AgentdState) -> Result<(), AgentdError>;
 
     fn execute<'a>(
         agentd: &'a AgentdState,
-        record: &'a RunStartRecordV1,
+        input: &'a ObjectiveExecutionInput<'a>,
     ) -> impl std::future::Future<Output = Result<&'static str, AgentdError>> + Send + 'a;
 }
 
@@ -60,8 +70,9 @@ impl ObjectiveExecutionProfile for FullObjectiveExecution {
 
     async fn execute<'a>(
         agentd: &'a AgentdState,
-        record: &'a RunStartRecordV1,
+        input: &'a ObjectiveExecutionInput<'a>,
     ) -> Result<&'static str, AgentdError> {
+        let record = input.record;
         let disposition = match record.disposition {
             RunStartObjectiveDispositionV1::Compiled => {
                 if let Some(receipt) = agentd.execute_circuit_task_record(record).await? {
@@ -76,7 +87,19 @@ impl ObjectiveExecutionProfile for FullObjectiveExecution {
                         None => Err(invalid("Circuit task has no terminal outcome")),
                     };
                 }
-                match agentd.start_canonical_intelligence(record).await? {
+                let published_run_start =
+                    AgentdPublishedRunStartV1::from_authenticated_publication(
+                        agentd.identity(),
+                        input.authenticated_subject,
+                        input.requested_run_id,
+                        input.generation,
+                        record,
+                        input.publication,
+                    )?;
+                match agentd
+                    .start_canonical_intelligence(&published_run_start)
+                    .await?
+                {
                     Some(admission) => {
                         // This terminal event is observational, not a durable
                         // audit or transport acknowledgement. The in-process
@@ -112,8 +135,9 @@ impl ObjectiveExecutionProfile for FiniteDesktopExecution {
 
     async fn execute<'a>(
         agentd: &'a AgentdState,
-        record: &'a RunStartRecordV1,
+        input: &'a ObjectiveExecutionInput<'a>,
     ) -> Result<&'static str, AgentdError> {
+        let record = input.record;
         match record.disposition {
             RunStartObjectiveDispositionV1::Compiled => {
                 agentd.start_current_run_start_record(record)?;
@@ -133,8 +157,9 @@ impl ObjectiveExecutionProfile for FiniteNotesExecution {
 
     async fn execute<'a>(
         agentd: &'a AgentdState,
-        record: &'a RunStartRecordV1,
+        input: &'a ObjectiveExecutionInput<'a>,
     ) -> Result<&'static str, AgentdError> {
+        let record = input.record;
         match record.disposition {
             RunStartObjectiveDispositionV1::Compiled => {
                 agentd.start_current_run_start_record(record)?;
@@ -467,7 +492,14 @@ impl ObjectiveRuntimeHost {
         }
 
         diagnostic.mark("execute_await_before");
-        let result = P::execute(agentd, &record).await;
+        let execution = ObjectiveExecutionInput {
+            record: &record,
+            publication: &published.publication,
+            authenticated_subject: &authenticated.claims().subject_id,
+            requested_run_id: &run_id,
+            generation: current_generation,
+        };
+        let result = P::execute(agentd, &execution).await;
         diagnostic.returned("execute_await_return", &result);
         let disposition = result?;
 

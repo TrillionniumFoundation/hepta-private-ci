@@ -43,9 +43,10 @@ pub(super) struct InvocationProvider {
 impl crate::AgentdIntelligenceInvocationProviderV1 for InvocationProvider {
     fn build(
         &self,
-        identity: &crate::AgentdIdentity,
-        record: &RunStartRecordV1,
+        published: &crate::AgentdPublishedRunStartV1<'_>,
     ) -> Result<crate::AgentdIntelligenceInvocationV1, crate::AgentdError> {
+        let identity = published.identity();
+        let record = published.record();
         self.calls.fetch_add(1, Ordering::SeqCst);
         if record != &self.original {
             return Err(crate::AgentdError::Invalid(
@@ -72,10 +73,28 @@ impl crate::AgentdIntelligenceInvocationProviderV1 for InvocationProvider {
 pub(super) struct RuntimeFixture {
     pub(super) state: crate::AgentdState,
     pub(super) record: RunStartRecordV1,
+    publication: codex_hepta_learning_ledger::RunStartAppendReceipt,
     pub(super) journal: DurableRunStartJournal,
     pub(super) provider: Arc<InvocationProvider>,
     pub(super) trust_path: PathBuf,
     _directory: tempfile::TempDir,
+}
+
+impl RuntimeFixture {
+    pub(super) async fn start_canonical_intelligence(
+        &self,
+        record: &RunStartRecordV1,
+    ) -> Result<
+        Option<crate::intuition_policy_service::CanonicalIntuitionAdmissionV2>,
+        crate::AgentdError,
+    > {
+        let published = crate::AgentdPublishedRunStartV1::from_fixture_publication(
+            self.state.identity(),
+            record,
+            &self.publication,
+        )?;
+        self.state.start_canonical_intelligence(&published).await
+    }
 }
 
 fn utc_timestamp(milliseconds: u64) -> String {
@@ -371,6 +390,7 @@ pub(super) async fn runtime_fixture(body_generation: u64, drain_on_build: bool) 
         _directory: directory,
         state,
         record,
+        publication: published.publication,
         journal,
         provider,
         trust_path,

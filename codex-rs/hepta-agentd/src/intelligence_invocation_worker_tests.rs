@@ -27,9 +27,10 @@ where
 {
     fn build(
         &self,
-        identity: &AgentdIdentity,
-        record: &RunStartRecordV1,
+        published: &crate::AgentdPublishedRunStartV1<'_>,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+        let identity = published.identity();
+        let record = published.record();
         let call = self
             .0
             .lock()
@@ -91,6 +92,9 @@ fn invocation_fixture(
     record.snapshot.fence_digest =
         Digest32::from_str(&crate::state::objective_run_fence(&identity, generation))
             .expect("original fence");
+    let mut scope_bytes = b"hepta:agentd:signed-objective:v1\0".to_vec();
+    scope_bytes.extend_from_slice(identity.agent_id.as_str().as_bytes());
+    record.authentication.scope_digest = Digest32::of_bytes(&scope_bytes);
     let now = crate::intelligence_run_start::wall_clock_micros().expect("clock");
     record.admission.observed_at_unix_micros = now;
     record.admission.deadline_unix_micros = now.checked_add(budget_micros).expect("deadline");
@@ -106,6 +110,30 @@ fn invocation_fixture(
             intuition_product: None,
         },
     )
+}
+
+fn published_fixture(
+    identity: AgentdIdentity,
+    record: RunStartRecordV1,
+) -> crate::objective_runtime::OwnedPublishedRunStart {
+    // A real isolated append supplies the exact receipt. It grants no serving
+    // authority; State authentication remains covered by the owner tests.
+    let mut journal = codex_hepta_learning_ledger::DurableRunStartJournal::create(
+        tempfile::tempfile().expect("worker fixture journal file"),
+        Digest32::of_bytes(b"agentd.invocation.worker.publication-fixture"),
+        1,
+    )
+    .expect("worker fixture journal");
+    let publication = journal
+        .append(Digest32::ZERO, record.clone())
+        .expect("actual worker fixture publication");
+    crate::AgentdPublishedRunStartV1::from_fixture_publication(
+        &identity,
+        &record,
+        &publication,
+    )
+    .expect("bound worker fixture publication")
+    .owned_for_worker()
 }
 
 #[tokio::test(flavor = "current_thread")]
@@ -133,7 +161,7 @@ async fn blocked_invocation_keeps_event_loop_live_and_permit_until_real_completi
     let started_at = Instant::now();
     let task = tokio::spawn(async move {
         worker_runner
-            .build_host_invocation(blocking, worker_identity, worker_record)
+            .build_host_invocation(blocking, published_fixture(worker_identity, worker_record))
             .await
     });
     timeout(Duration::from_secs(3), ready)
@@ -183,8 +211,7 @@ async fn expired_original_invocation_never_calls_provider() {
                 worker_called.store(true, Ordering::Release);
                 Err(AgentdError::Protocol("expired provider entered".to_owned()))
             }),
-            identity,
-            record,
+            published_fixture(identity, record),
         )
         .await;
     assert!(matches!(outcome, Err(AgentdError::Protocol(message))
@@ -202,8 +229,7 @@ async fn invocation_preserves_live_provider_error_and_releases_capacity() {
     let outcome = runner
         .build_host_invocation(
             provider(|_, _| Err(AgentdError::Protocol("original provider error".to_owned()))),
-            identity,
-            record,
+            published_fixture(identity, record),
         )
         .await;
     assert!(matches!(outcome, Err(AgentdError::Protocol(message))
@@ -230,8 +256,7 @@ async fn invocation_success_preserves_original_identity_and_validation() {
                 assert_eq!(actual_record, &expected_record);
                 Ok(invocation)
             }),
-            identity.clone(),
-            record.clone(),
+            published_fixture(identity.clone(), record.clone()),
         )
         .await
         .expect("host invocation succeeds");

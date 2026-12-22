@@ -52,6 +52,12 @@ async fn main() -> Result<()> {
             print_help();
             return Ok(());
         }
+        if matches!(
+            flag.as_str(),
+            "--capture-native-turn-record" | "--remember-native-turn-with-dev-owner"
+        ) {
+            return Err("native turn capture is only supported by hepta-infer-worker".into());
+        }
         let value = arguments.next().ok_or("missing argument value")?;
         match flag.as_str() {
             "--execution-trust-store" => trust_path = Some(PathBuf::from(value)),
@@ -97,10 +103,14 @@ async fn main() -> Result<()> {
         request_id,
         maximum_in_flight,
         context_query,
+        capture_record_path: None,
+        remember_dev_owner: false,
         final_use_authority_config,
         intelligence,
         timeout_ms,
-    } = options;
+    } = options else {
+        return Err("native turn capture is only supported by hepta-infer-worker".into());
+    };
     let agent_id = AgentId::parse(agent_id)?;
     let trust: TrustStoreDocument =
         read_owner_only_json(&trust_path, "execution trust store", MAX_DOCUMENT_BYTES)?;

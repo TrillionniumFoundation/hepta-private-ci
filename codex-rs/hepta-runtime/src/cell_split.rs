@@ -629,16 +629,18 @@ impl OrganStateMigrationV1 for CellSplitMigrationOwnerV1 {
     ) -> Result<(), OrganMigrationError> {
         let predecessor = predecessor.get();
         let candidate = candidate.get();
+        // Admission failures are read-only: they must not replace a prior
+        // committed or rolled-back journal with a migrating envelope.
+        self.reject_if_quarantined().map_err(to_organ_error)?;
+        if self.phase != CellSplitPhaseV1::Prepared
+            || predecessor != self.plan.parent_generation
+            || candidate != self.plan.candidate_generation
+            || self.snapshot.as_deref() != Some(snapshot)
+        {
+            return Err(to_organ_error(CellSplitMigrationError::SnapshotMismatch));
+        }
         let result =
             (|| {
-                self.reject_if_quarantined()?;
-                if self.phase != CellSplitPhaseV1::Prepared
-                    || predecessor != self.plan.parent_generation
-                    || candidate != self.plan.candidate_generation
-                    || self.snapshot.as_deref() != Some(snapshot)
-                {
-                    return Err(CellSplitMigrationError::SnapshotMismatch);
-                }
                 if self.failpoint.as_ref().is_some_and(|failpoint| {
                     matches!(failpoint, CellSplitFailPointV1::CrashAfterPrepare)
                 }) {

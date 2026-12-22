@@ -20,6 +20,7 @@ use codex_hepta_types::Digest32;
 use crate::AgentdError;
 use crate::AgentdIdentity;
 use crate::AgentdIntelligenceOwnerInputsV1;
+use crate::AgentdPublishedRunStartV1;
 
 #[path = "intelligence_ingress_authoritative.rs"]
 mod authoritative;
@@ -143,11 +144,12 @@ fn validate_request_identity(
 /// their authoritative owners. Request/wire callers cannot provide this object
 /// and therefore cannot substitute policy, model, artifact, trust, currentness,
 /// signer evidence, or learning-ledger predecessor inputs.
+/// Providers receive the host's exact record and original publication receipt.
+/// External adapters must accept this borrowed view; it supplies no authority.
 pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
     fn build(
         &self,
-        identity: &AgentdIdentity,
-        record: &RunStartRecordV1,
+        published: &AgentdPublishedRunStartV1<'_>,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
 }
 

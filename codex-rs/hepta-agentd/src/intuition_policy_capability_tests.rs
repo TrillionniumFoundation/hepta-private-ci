@@ -11,7 +11,6 @@ use codex_hepta_fleet::AgentManifest;
 use codex_hepta_fleet::FleetRegistry;
 use codex_hepta_fleet::ResourceBudget;
 use codex_hepta_fleet::WorkspaceBinding;
-use codex_hepta_learning_ledger::RunStartRecordV1;
 use codex_hepta_paths::HeptaFleetRoot;
 use ed25519_dalek::SigningKey;
 use pretty_assertions::assert_eq;
@@ -39,8 +38,7 @@ struct AdvertisementOnlyProvider {
 impl AgentdIntelligenceInvocationProviderV1 for AdvertisementOnlyProvider {
     fn build(
         &self,
-        _identity: &AgentdIdentity,
-        _record: &RunStartRecordV1,
+        _published: &crate::AgentdPublishedRunStartV1<'_>,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
         self.builds.fetch_add(1, Ordering::SeqCst);
         Err(AgentdError::Protocol(

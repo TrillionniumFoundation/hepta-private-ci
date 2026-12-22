@@ -8,13 +8,13 @@ use std::time::Instant;
 use codex_hepta_learning_ledger::RunStartRecordV1;
 
 use crate::AgentdError;
-use crate::AgentdIdentity;
 use crate::AgentdIntelligenceInvocationProviderV1;
 use crate::AgentdIntelligenceInvocationV1;
 use crate::AgentdIntelligenceProductError;
 use crate::AgentdIntelligenceProductRunnerV1;
 use crate::intelligence_run_start::RunStartProvenance;
 use crate::intelligence_run_start::wall_clock_micros;
+use crate::objective_runtime::OwnedPublishedRunStart;
 
 const MAX_INVOCATION_MICROS: u64 = 30_000_000;
 
@@ -58,16 +58,15 @@ impl AgentdIntelligenceProductRunnerV1 {
     pub(crate) async fn build_host_invocation(
         &self,
         provider: Arc<dyn AgentdIntelligenceInvocationProviderV1>,
-        identity: AgentdIdentity,
-        record: RunStartRecordV1,
+        published: OwnedPublishedRunStart,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
-        let window = InvocationWindow::new(&record).map_err(invocation_error)?;
+        let window = InvocationWindow::new(published.record()).map_err(invocation_error)?;
         window.require_live().map_err(invocation_error)?;
         let worker_window = window.clone();
         let result = self
             .run_owner_work_until(window.deadline, move || {
                 worker_window.require_live()?;
-                let result = provider.build(&identity, &record);
+                let result = provider.build(&published.as_view());
                 worker_window.require_live()?;
                 // Preserve the provider's typed error while the original window is live.
                 Ok(result)

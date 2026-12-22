@@ -151,7 +151,7 @@ for arg in "\$@"; do
       # Zig parses -march as a CPU model plus features, not a GNU architecture.
       # Preserve ARMv8-A and its crypto extension using Zig's feature names.
       if [[ "${arch}" == "aarch64" ]]; then
-        args+=("-mcpu=generic+v8a+crypto")
+        args+=("-mcpu=generic+v8a+crypto" "-Wa,-march=armv8-a+crypto")
         continue
       fi
       ;;
@@ -218,7 +218,7 @@ for arg in "\$@"; do
       # Zig parses -march as a CPU model plus features, not a GNU architecture.
       # Preserve ARMv8-A and its crypto extension using Zig's feature names.
       if [[ "${arch}" == "aarch64" ]]; then
-        args+=("-mcpu=generic+v8a+crypto")
+        args+=("-mcpu=generic+v8a+crypto" "-Wa,-march=armv8-a+crypto")
         continue
       fi
       ;;

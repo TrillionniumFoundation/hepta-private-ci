@@ -25,11 +25,34 @@ fn unavailable_request_owner_does_not_contact_other_owners() {
         resources: ResourceBudget::local_default(),
         layout,
     };
-    let record = crate::objective_runtime::test_run_start_record(
+    let mut record = crate::objective_runtime::test_run_start_record(
         "run.owner.unavailable",
         /*sequence*/ 1,
         RunStartObjectiveDispositionV1::Compiled,
     );
+    record.snapshot.generation = identity.spawn_generation + 1;
+    record.snapshot.fence_digest =
+        crate::state::objective_run_fence(&identity, record.snapshot.generation)
+            .parse()
+            .expect("fixture owner fence");
+    let mut scope_bytes = b"hepta:agentd:signed-objective:v1\0".to_vec();
+    scope_bytes.extend_from_slice(identity.agent_id.as_str().as_bytes());
+    record.authentication.scope_digest = Digest32::of_bytes(&scope_bytes);
+    let mut journal = codex_hepta_learning_ledger::DurableRunStartJournal::create(
+        tempfile::tempfile().expect("request-owner fixture journal file"),
+        Digest32::of_bytes(b"agentd.request-owner.publication-fixture"),
+        1,
+    )
+    .expect("request-owner fixture journal");
+    let publication = journal
+        .append(Digest32::ZERO, record.clone())
+        .expect("actual request-owner fixture publication");
+    let published = crate::AgentdPublishedRunStartV1::from_fixture_publication(
+        &identity,
+        &record,
+        &publication,
+    )
+    .expect("bound request-owner fixture publication");
     let provider = AgentdIntelligenceInvocationV1::authoritative_provider(
         |_, _| {
             Err(AgentdError::Invalid(
@@ -45,7 +68,7 @@ fn unavailable_request_owner_does_not_contact_other_owners() {
         unexpected_owner,
     );
     assert!(matches!(
-        provider.build(&identity, &record),
+        provider.build(&published),
         Err(AgentdError::Invalid(reason)) if reason == "request owner unavailable"
     ));
 }
