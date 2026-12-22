@@ -1,0 +1,69 @@
+{
+  "schema": "wsp-pocket4-current-readonly-v75",
+  "raw_remote_status_at_ms": 1797910042203,
+  "state": "WAITING_FOR_NEW_MATURE_LABELS",
+  "job_counts": {
+    "ADMITTED": 0,
+    "COMPLETED": 114,
+    "FAILED": 2,
+    "RUNNING": 0
+  },
+  "candidate_id": "8fe51f354c8a75001b0948c3588cab7d62dcb54c90f932f32e7bf9eb1505bf5a",
+  "current_adapter_bytes": 9988,
+  "current_adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "original_candidate_identity_matches": true,
+  "original_adapter_bytes_digest_matches": true,
+  "mature_rows": 0,
+  "new_mature_rows": 0,
+  "resource_blockers": [],
+  "last_candidate_trial_state": "NO_FORWARD_TRIAL",
+  "last_candidate_future_observations": 0,
+  "training_lineage": {
+    "auxiliary_action_phase": {
+      "encoder_parameters_updated": false,
+      "epochs": 4,
+      "gradient_norm_cap": 1.0,
+      "loss_weight": 0.1,
+      "max_optimizer_steps": 80,
+      "max_pairs": 20,
+      "max_unique_rows": 40,
+      "optimizer": "SEPARATE_ACT_ONLY_AdamW",
+      "price_parameters_updated": false,
+      "repeated_presentations_are_new_independent_rows": false
+    },
+    "closed_action_source_id": "42b35ca1ba056dd6d72d8c2fcdeb4dac8ff20304c9a2c181fe3fd6691fc9bf18",
+    "completed_jobs_are_cumulative_updates": false,
+    "configured_parent_directory": "/home/alex/.local/state/heptatrader/neuron-learning/laya-candidates/resume-real-v3",
+    "episode_profile": {
+      "batch_order": "FROZEN_CAUSAL_PARENT_BALANCED_ORDER_REPEATED",
+      "batch_rows": 2,
+      "checkpoint_epochs": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "checkpoint_selection": "FIXED_BUDGET_FINAL",
+      "epochs": 4,
+      "max_optimizer_steps": 64,
+      "max_unique_rows": 32,
+      "measurement_scope": "TRAINING_ONLY_NOT_FORWARD_EFFICACY",
+      "optimizer_state": "CONTINUOUS_WITHIN_EPISODE",
+      "schema": "heptatrader.laya-training-episode-profile.v1"
+    },
+    "mode": "BOUNDED_CONTINUOUS_EPISODE_FROM_CONFIGURED_PARENT",
+    "optimizer_reset_between_epochs": false,
+    "optimizer_reset_each_job": true,
+    "price_steps_exclude_auxiliary_action_steps": true
+  },
+  "automatic_trading": false,
+  "canonical_agentd_owner_connected": false,
+  "new_model_calls": 0,
+  "project_imports": 0,
+  "parameter_writes": 0,
+  "production_service_mutations": 0,
+  "full_status_source": {
+    "bytes": 7036,
+    "sha256": "d8b3962389b6d5176ac8ef86658bc47e1bd1c9cd88e3e2fc3e680fbe5e56487a"
+  }
+}
