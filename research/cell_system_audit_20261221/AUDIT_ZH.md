@@ -43,7 +43,7 @@
 | 细胞族 | 已有可定位能力 | HIA／接入成熟度 | 当前主要缺口 |
 |---|---|---|---|
 | **PERC** | 共享语义 head；带 missing mask 的有界 Q24 模态仿射投影 | 主线 stem 接收已经数值化的特征 | 原始文本、图像、音频编码 ABI；共享表征的迁移收益、负迁移和完整成本 |
-| **MEM** | 学习型语义 head、HMCELL3/Q12 模型；first-cue、first/latest pair 与 ring-delay 持久状态 | 后三类已有真实原生寄存器／环核及研究 SQLite owner 证据 | 学习门控到持久记忆的连续因果连接；普通产品接入；广泛干扰下的保持收益 |
+| **MEM** | 学习型语义 head、HMCELL3/Q12 模型；first-cue、first/latest pair 与 ring-delay 持久状态 | 后三类已有真实原生寄存器／环核；本轮完成门控到 pair 的研究 SQLite owner 连续执行及冷恢复 | 普通 Rust 产品 composite 准入与消费；广泛干扰下的保持收益 |
 | **PRED** | GRU/BPTT、对角 SSM；有界时间核与参数更新 profile | HIA rot2 backward-Euler 路径；受控 temporal consumer/cold 执行记录 | 强历史基线、时间尺度外推、参数学习稳定性、完整预算及产品采用 |
 | **CTRL** | 典型七族实验中为固定 dot／margin 组合；另有学习型 H/W/R 门控 | 独立门控已有参考科学结果与 HIA 数值资格 | 不能把独立 gate 自动升级为已训练 CTRL；需上下文路由、控制收益和资源分配因果证据 |
 | **VERIFY** | RuleVerifier；持久累计评估尝试账本 | 账本跨进程、未知结果及预算保留已执行 | 独立采样及评估来源；生产选择消费者；完整数据库回滚的外部单调见证 |
@@ -58,7 +58,7 @@ cell 之间通信、记忆和信用也需逐层核对：owner 状态与 replay �
 
 建议把基本干细胞定义为**共享表征入口、受限私有状态、明确时间语义、可审计输出和受控更新规则组成的计算单位**。它应能观察输入、提出动作或状态候选，并由原 owner 结算。参数共享、状态隔离与权威写入分开表达；一个逻辑 cell 不必对应独立大模型、进程、数据库或权限系统。
 
-选择 stem 时，应先检验现有 421M 路径能否暴露稳定 hidden-state ABI，并保留“已经共享的 421M”作为实际基线。仓库已有共享 stem 方案，明确要求比较任务质量、域外行为、校准、负迁移、常驻内存及尾延迟，而非仅挑 embedding 分数最高或参数最小的模型。轻量候选是待比较的替换方案，没有现成证据可以宣布其中一个获胜。[共享 stem 方案][S12] [实验对照要求][S13]
+选择 stem 时，应先实测当前 encoder 的部署、共享关系与资源占用，再检验 421M 路径能否暴露稳定 hidden-state ABI。比较中必须纳入“共享冻结 encoder／已共享 421M 配置”这一对照，但它是须实测的配置，不能从设计文档推定当前部署已经如此。仓库已有共享 stem 方案，明确要求比较任务质量、域外行为、校准、负迁移、常驻内存及尾延迟，而非仅挑 embedding 分数最高或参数最小的模型。轻量候选是待比较的替换方案，没有现成证据可以宣布其中一个获胜。[共享 stem 方案][S12] [实验对照要求][S13]
 
 工程上可以先保留一个共同 cell 契约，下接四类实现家族：共享语义 head、有时间状态的预测／控制核、显式持久记忆核、确定性检查／工具核。分化改变连接偏好、时间尺度、状态布局、更新规则和输出效应，而不是复制大量基础模型。MEM 的读写状态不必硬塞进 GRU checkpoint；VERIFY 也无需为了“仿生”而强行变成随机神经网络。
 
@@ -106,24 +106,28 @@ runtime 已有状态迁移、旧 writer fence、在途消息检查及回滚；le
 
 本轮因此推进原已冻结的连续方案：seed0、episode0、六个 family 全部 512 步；两策略共享 3,072 次真实 head，分别驱动独立 pair，共 6,144 个原 owner 宏。每宏实际 READ 两槽，核对 `MEM calls = 2R + F + 2W + 2N`、`work = N + 2×MEM calls`；32 步后由独立冷进程重放原尾请求并继续。独立 verifier 从 RESET 分段选择最早／最新 WRITE，核原 payload、保存 provenance、逐步原生字节、SQLite 记录和冷重放零新增调用，不复用 runner 的期望生成代码。[冻结连续方案][S27]
 
-**本轮实际运行数值与通过状态统一以 [native_gate_pair/RESULTS_ZH.md](native_gate_pair/RESULTS_ZH.md) 及其绑定的 `SOURCE_FREEZE / RUN / VERIFICATION` 原件为最终依据。本文不把预定调用数当作已完成结果。** 即使该资格通过，它仍是单 seed 功能资格；十二条 family/policy 轨迹不是十二个独立科学样本。外部无状态 head 不在 pair 的 SQLite 原子事务内；原 owner 也不自动认证外部 gate receipt。生产环境的完整因果准入、全链请求去重仍需要明确 composite 合同。
+**本轮实际完成 3,072 次 head 与 15,233 次 MEM 原生调用，合计 18,305 次；6,144 个 owner 宏事件、36,610 work units、两个真实进程与 12 次冷重放，冷重放新增原生调用为零。** 首轮独立 verifier 因把原合同字符串 `frozen` 误判为布尔值而 FAIL；保留原检查器和失败报告，仅修正这一处 schema 判断后，同一批保存证据独立检查 PASS。另一次只读审查确认 1,368 个原始文件未增删、未改变字节。详细结果、逐条件表与复核命令见 [native_gate_pair/RESULTS_ZH.md](native_gate_pair/RESULTS_ZH.md)。
+
+这是单 seed 功能资格；十二条 family/policy 轨迹不是十二个独立科学样本。实测运行墙钟为 481.409812812 秒，不能改称二十小时持续研发或长期学习收益。外部无状态 head 不在 pair 的 SQLite 原子事务内；原 owner 也不自动认证外部 gate receipt。生产环境的完整因果准入、全链请求去重仍需要明确 composite 合同。
 
 ## 七、本轮已推进的确定性修复
 
-[PR #8779](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8779) 的固定 head 为 `020701128df50632221f2c81f5c5ea9ece806256`。原 topology canary 存在两个可定位问题：累计 regression count 可以下降；预算允许的回归观察仍被计为 successful step，可能使候选在健康观察不足时过早合格。
+[PR #8779](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8779) 的逻辑修复提交为 `020701128df50632221f2c81f5c5ea9ece806256`，后续仅格式修正提交为 `f20712c54d9dc81a284d08dc4714d8e6e7784704`。原 topology canary 存在两个可定位问题：累计 regression count 可以下降；预算允许的回归观察仍被计为 successful step，可能使候选在健康观察不足时过早合格。
 
 修复保留累计回归数，先拒绝下降再改变历史，并用“观察数减累计回归数”核对成功步数；允许迟到的累计报告，在终态 receipt 中继续对账，终态 safety／lineage／rollback 故障不获得新的成功信用。六个专用行为测试覆盖下降、迟报、过早接受、回归后有效接受、预算耗尽和终态记账；没有新增 observation／receipt wire 字段。[固定修复源码][S28] [固定专用测试][S29]
 
-目前必须保留的验证状态是：`git diff --check` 通过；已有 readiness/audit Python 套件 71 项通过；**Rust 工具链与 scoped lint/native crate 验证仍待完成，PR 保持 draft**。这 71 项验证的是来源、PR/workflow、证据与审计工具机制，不是上述六项 native canary 测试已经通过，更不是模型学习或 RSI 的实验结果。不得把不同验证对象合并成一个绿色状态。
+原逻辑提交的 source-head 和 base-merge 两个 CI job 中，第 19 步均已 `completed/success`；该固定 workflow 步骤包含真实的 `just test --locked -p codex-hepta-plasticity --lib`。尚未从完整日志逐项核对六个测试名称与数量，不能把步骤状态扩展成整个 workflow 通过。原 repo-check 的 formatter 检查失败也保留记录。
+
+后续在 Pocket4 独立完整 checkout 上使用仓库要求的 Rust 1.96.0 修正格式，实际 `just fmt --base …`、`just fmt --check --base …` 和 `git diff --check` 均 exit 0；新提交的两个源文件与该检查产物逐字节一致。新 head 最初查询为 queued；后续架构 CI 的 base-merge lane 在 prospective merge 身份校验处 failure、未运行后面的 native 步骤，source-head lane 仍在执行。旧 head 的两个 lane 后来在第 21 步被取消，但第 19 步已完成的成功记录保留。原生测试、scoped lint 和完整 CI 继续按提交身份分别核验，PR 保持 draft。详见 [CANARY_NATIVE_VALIDATION_ZH.md](CANARY_NATIVE_VALIDATION_ZH.md) 及 [CANARY_FORMATTED_HEAD_CI.json](CANARY_FORMATTED_HEAD_CI.json)。已有 71 项 Python readiness/audit 工具测试单独记账，它们不代替 native canary 测试或模型收益实验。
 
 ## 八、下一轮闭合顺序与成功标准
 
 | 待闭合问题 | 最小可复现交付与验收 |
 |---|---|
-| canary 修复资格 | 在真实 crate 与既有认证 canary 组合中编译、运行六项行为测试和相关回归；保留原提交身份及失败记录 |
+| canary 修复最终资格 | 原逻辑提交目标原生 CI 步骤已成功、精确格式产物已通过；继续以新格式提交身份核验 native、scoped lint 和完整 CI，保留原失败记录 |
 | 共同 cell/state 契约 | 第二种不同状态内核走过现有 owner、实际 consumer、冷恢复、预算和错误路径；Sparse 原路径保持兼容 |
 | 七族循环真实消费 | 明确消息来源、路由、时序、状态提交和反馈接收；逐族证明输出影响任务，不以 descriptor 或占位实例充数 |
-| 分化收益与 stem 选择 | 同预算比较已经共享的基础路径、未分化共享 cell、固定七族与可变分化；记录负迁移、通信、训练和尾延迟 |
+| 分化收益与 stem 选择 | 先实测当前 encoder 拓扑，再同预算比较共享基础配置、未分化共享 cell、固定七族与可变分化；记录负迁移、通信、训练和尾延迟 |
 | 跨 cell 信用与更新 | 真实结果关联到原动作及状态版本；候选由独立评估决定保留／回滚，账本保留失败和未知尝试 |
 | 多代改进与 RSI | 冻结未来任务及总预算，对照固定初始改进器；检验后代是否更有效地产生下一代改进，计算全部搜索、失败、评估与采用成本 |
 | HIA 产品组合 | 分别固定 main、产品 HIA 和研究源，再验证特征、参数、状态、时间与错误 ABI，以及真实产品 dispatch；不能只比较源文件数量 |
@@ -165,5 +169,5 @@ RSI 的关键观测是“改进器的改进能力”发生可重复提高，而�
 [S25]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/cbae9bf26407225452148539dc1cacf6b4ceea1c/research/cell_biomimetic_20261221/continuation_v2/learned_gate/analysis_v1/RESULTS_ZH.md
 [S26]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/cbae9bf26407225452148539dc1cacf6b4ceea1c/research/cell_biomimetic_20261221/continuation_v2/learned_gate/hia_qualification_v1/RESULT_ZH.md
 [S27]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/cbae9bf26407225452148539dc1cacf6b4ceea1c/research/cell_biomimetic_20261221/continuation_v2/learned_gate/hia_qualification_v1/next_pair_plan_v1/PROTOCOL_ZH.md
-[S28]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/020701128df50632221f2c81f5c5ea9ece806256/codex-rs/hepta-plasticity/src/topology_canary.rs
-[S29]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/020701128df50632221f2c81f5c5ea9ece806256/codex-rs/hepta-plasticity/src/topology_canary_regression_tests.rs
+[S28]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f20712c54d9dc81a284d08dc4714d8e6e7784704/codex-rs/hepta-plasticity/src/topology_canary.rs
+[S29]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f20712c54d9dc81a284d08dc4714d8e6e7784704/codex-rs/hepta-plasticity/src/topology_canary_regression_tests.rs
