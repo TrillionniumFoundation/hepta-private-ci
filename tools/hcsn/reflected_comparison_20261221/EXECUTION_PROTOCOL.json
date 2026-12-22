@@ -99,7 +99,7 @@
   },
   "workflow": {
     "phase_order": ["preflight", "initial", "bp_search", "direct_search", "plain_bp"],
-    "processes": "Five sequential subprocesses of the same verified native binary",
+    "processes": "Five sequential subprocesses of the same verified native binary, inheriting the owner/runner user process group; no detached native session",
     "initial": "Shared initial fit256/development1495 evaluation once",
     "arms": "Each is a new process from exact pinned INIT; no state/checkpoint transfer between arms",
     "endpoint": "Each saves24 checkpoints and evaluates only its fixed24-round endpoint on fit256/development1495",
@@ -129,7 +129,9 @@
     "host_authority": "Separate sealed RUN_PLAN.json binds public commit URLs,source/binary/data hashes,sizes and limits without source/archive self-reference",
     "preferred_route": "Task-owned hepta-runtime Colab CPU; root owns plan/execute/inspect/collect and original request identities",
     "binary": "Root generic x86_64 Linux -O build without target-cpu=native; cloud verifies/downloads/executes, installs no compiler",
-    "envelope": "One CPU affinity,2GiB RLIMIT_AS per process inherited by children(not a cgroup total),600-second outer job,final artifact<=32MiB; host failure does not change science or trigger automatic science retries",
+    "envelope": "One CPU affinity,at most2GiB RLIMIT_AS per process inherited by children(not a cgroup total),600-second outer job,final artifact<=32MiB; requested limits are maxima, not guarantees; lower inherited hard limits are preserved",
+    "inherited_limits": "AS,CPU,FSIZE,NOFILE each use min(requested maximum,finite inherited hard limit), recording before,requested,applied,after. Never increase an inherited hard limit. A resource failure preserves incomplete evidence without automatic science retry.",
+    "runner_contract": "Pinned hepta-runtime runner launches user source as its child; bootstrap execv preserves that child PID/process group and parent finalization. Native workers inherit the same group for outer cleanup; see HOST_CONTRACT_REVIEW.md for reviewed source and installed-observation scope.",
     "privacy": "Pinned public files only; no credentials or account configuration"
   },
   "changes_and_limits": {

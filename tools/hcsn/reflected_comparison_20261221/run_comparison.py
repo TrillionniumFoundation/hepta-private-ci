@@ -45,6 +45,27 @@ def relative(name):
     return Path(*path.parts)
 
 
+def cap_resources(requested, records):
+    """Apply upper bounds without raising an inherited hard limit."""
+    for name, maximum in requested.items():
+        key = getattr(resource, name)
+        before = resource.getrlimit(key)
+        cap = maximum if before[1] == resource.RLIM_INFINITY else min(maximum, before[1])
+        item = {"requested_maximum": maximum, "before": list(before),
+                "applied_cap": cap, "status": "attempted", "after": None}
+        records[name] = item
+        try:
+            if cap <= 0:
+                raise ValueError("inherited hard limit prevents execution: " + name)
+            resource.setrlimit(key, (cap, cap))
+            item.update(status="applied", after=list(resource.getrlimit(key)),
+                        full_requested_cap_available=cap == maximum)
+        except BaseException as error:
+            item.update(status="failed", after=list(resource.getrlimit(key)),
+                        error_type=type(error).__name__, error=str(error))
+            raise
+
+
 def load_optional(path):
     if not path.is_file():
         return {"available": False, "reason": "not_written"}
@@ -89,7 +110,9 @@ def collect_work(stage, record):
 def run_stage(name, argv, out, execution, receipt, deadline, reserve):
     record = {"phase": name, "argv": argv, "status": "started", "exit_code": None,
               "process_started": False, "native_work_complete": False,
-              "native_work": None, "unknown_work_after_last_receipt": False}
+              "native_work": None, "unknown_work_after_last_receipt": False,
+              "child_process_group_rule": "inherit owner/runner user group; no detached native session",
+              "expected_process_group_id": os.getpgrp()}
     execution["phases"].append(record)
     save(receipt, execution)
     start, usage = time.monotonic(), resource.getrusage(resource.RUSAGE_CHILDREN)
@@ -101,7 +124,7 @@ def run_stage(name, argv, out, execution, receipt, deadline, reserve):
         env = {key: os.environ[key] for key in ("PATH", "LANG", "LC_ALL", "TZ") if key in os.environ}
         env.update(OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", RAYON_NUM_THREADS="1")
         with (out / (name+".stdout")).open("wb") as stdout, (out / (name+".stderr")).open("wb") as stderr:
-            process = subprocess.Popen(argv, cwd=out, env=env, stdout=stdout, stderr=stderr, start_new_session=True)
+            process = subprocess.Popen(argv, cwd=out, env=env, stdout=stdout, stderr=stderr)
             record.update(process_started=True, pid=process.pid, unknown_work_after_last_receipt=True)
             save(receipt, execution)
             record["exit_code"] = process.wait(timeout=max(.001, deadline-time.monotonic()-reserve))
@@ -212,16 +235,19 @@ def main():
         if not affinity:
             raise ValueError("no available CPU")
         os.sched_setaffinity(0, {affinity[0]})
-        resource.setrlimit(resource.RLIMIT_AS, (host["address_space_bytes"], host["address_space_bytes"]))
-        resource.setrlimit(resource.RLIMIT_CPU, (600, 600))
-        resource.setrlimit(resource.RLIMIT_FSIZE, (64*1024*1024, 64*1024*1024))
-        resource.setrlimit(resource.RLIMIT_NOFILE, (256, 256))
+        execution["environment"].update(affinity_before=affinity,
+            affinity_after=sorted(os.sched_getaffinity(0)), resources=host,
+            pid=os.getpid(), parent_pid=os.getppid(), process_group_id=os.getpgrp(),
+            resource_limit_adjustments={})
+        cap_resources({"RLIMIT_AS": host["address_space_bytes"], "RLIMIT_CPU": 600,
+                       "RLIMIT_FSIZE": 64*1024*1024, "RLIMIT_NOFILE": 256},
+                      execution["environment"]["resource_limit_adjustments"])
         cpuinfo = Path("/proc/cpuinfo").read_text() if Path("/proc/cpuinfo").is_file() else ""
         cpu_model = next((line.split(":", 1)[1].strip() for line in cpuinfo.splitlines() if line.startswith("model name")), None)
         limits = {name: list(resource.getrlimit(getattr(resource, name))) for name in ("RLIMIT_AS", "RLIMIT_CPU", "RLIMIT_FSIZE", "RLIMIT_NOFILE")}
         execution["environment"].update(cpu_model=cpu_model, affinity_before=affinity,
             affinity_after=sorted(os.sched_getaffinity(0)), resources=host, actual_rlimits=limits,
-            limit_scope="Per process, inherited by each native child;2GiB RLIMIT_AS is not a cgroup total-memory limit")
+            limit_scope="Requested per-process maxima reduced to lower inherited hard limits; at most2GiB RLIMIT_AS, not a cgroup total-memory limit")
         (out / "inputs").mkdir()
         input_specs = protocol["parent"]["allowed_input_members"]
         for name, item in input_specs.items():
