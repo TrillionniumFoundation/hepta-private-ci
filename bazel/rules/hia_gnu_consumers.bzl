@@ -31,6 +31,7 @@ _BRIDGE_FEATURES = [
     "memory-engram-active-confidence",
     "memory-engram-path-compare",
     "memory-engram-resource-budget",
+    "ndu-aggregation",
 ]
 _ROLES = {
     "bridge": ("codex-rs/utils/hia-native", "hia-native-gnu", "codex_utils_hia_native", _BRIDGE_FEATURES, []),

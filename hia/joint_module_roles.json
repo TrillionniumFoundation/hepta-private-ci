@@ -3012,7 +3012,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "Complete bounded numerical Sum/Maximum/Minimum/RequireEqual request aggregation in evaluate_candidates_with_policy; original typed validation and global first-error ordering retained.",
+      "production_entry": "Complete bounded numerical Sum/Maximum/Minimum/RequireEqual request aggregation in evaluate_candidates_with_policy; original typed validation and global first-error ordering retained. The already validated Memory Retrieval cut also uses signed Maximum (operator 2) to collect positive support strengths over complete (StableId, Revision) keys before the existing Engram candidate selector.",
       "consumer_packages": [
         {
           "package": "codex-hepta-ndu",
@@ -3045,6 +3045,20 @@
             {
               "package": "codex-hepta-ndu",
               "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-memory-retrieval",
+          "path": "codex-rs/hepta-memory-retrieval"
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
             }
           ]
         }

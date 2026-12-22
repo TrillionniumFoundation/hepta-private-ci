@@ -1193,6 +1193,9 @@ fn select_engram_candidates_with_order<'a>(
     engram: &EngramRecallReceiptV1,
     order: impl FnOnce(&mut [(&'a CandidateUnionEntryV1, FixedQ32)]) -> Result<(), RecallErrorV1>,
 ) -> Result<(Vec<EngramSupportV1>, Vec<RecallSelectionV1>), RecallErrorV1> {
+    #[cfg(feature = "hia-native")]
+    let active_strength = support_strength::collect(union, engram)?;
+    #[cfg(not(feature = "hia-native"))]
     let active_strength = active_support_strength(union, engram);
     let mut eligible_support = union
         .entries
@@ -1416,6 +1419,7 @@ fn sparse_select_with_orders(
     Ok(())
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn active_support_strength(
     union: &CandidateUnionV1,
     engram: &EngramRecallReceiptV1,
@@ -1666,3 +1670,7 @@ mod order_tests;
 
 #[path = "engram_path_compare.rs"]
 mod path_compare;
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "engram_support_strength.rs"]
+mod support_strength;

@@ -2274,3 +2274,6 @@ mod path_compare_tests;
 
 #[path = "engram_resource_budget_tests.rs"]
 mod resource_budget_tests;
+
+#[path = "engram_support_strength_tests.rs"]
+mod support_strength_tests;

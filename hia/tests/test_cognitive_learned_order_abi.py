@@ -148,6 +148,8 @@ QUALIFICATION_PATHS = (
     "codex-rs/hepta-memory-retrieval/src/generator_order.rs",
     "codex-rs/hepta-memory-retrieval/src/generator_order_tests.rs",
     "codex-rs/hepta-memory-retrieval/src/generator_tests.rs",
+    "codex-rs/hepta-memory-retrieval/src/engram_support_strength.rs",
+    "codex-rs/hepta-memory-retrieval/src/engram_support_strength_tests.rs",
 )
 
 
