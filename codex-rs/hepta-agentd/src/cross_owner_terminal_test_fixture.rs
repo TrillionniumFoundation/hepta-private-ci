@@ -1,3 +1,5 @@
+#![cfg(test)]
+
 //! Actual Memory, two durable ledgers, and the original artifact owner.
 //! Test grants and credentials are explicit; this is not external-user evidence.
 use super::super::CrossOwnerTerminalRecipientPolicyV1;

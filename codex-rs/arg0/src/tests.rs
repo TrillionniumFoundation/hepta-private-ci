@@ -96,6 +96,7 @@ fn fs_helper_dispatch_runs_without_product_environment() -> anyhow::Result<()> {
         .args([
             "--exact",
             "tests::fs_helper_dispatch_runs_without_product_environment",
+            "--quiet",
             "--nocapture",
         ])
         .env_clear()
