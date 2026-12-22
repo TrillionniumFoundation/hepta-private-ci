@@ -1116,3 +1116,7 @@ mod memory_owner;
 
 #[path = "intelligence_invocation_budget_tests.rs"]
 mod invocation_budget_tests;
+
+#[cfg(unix)]
+#[path = "intelligence_authority_read_tests.rs"]
+mod authority_read_tests;
