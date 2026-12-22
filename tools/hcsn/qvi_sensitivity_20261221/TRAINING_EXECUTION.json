@@ -1,0 +1,107 @@
+{
+  "schema": "hcsn.qvi.body-pilot.execution.v2",
+  "host": "desktop",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "input_archive_sha256": "fbfa8a6709cc713174c96eb3ea336727dcba48a03d2f31fa77d743146a58d76a",
+  "input_manifest": [
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+      "size": 18313,
+      "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn_qvi/trained_raw.hcsnq",
+      "size": 1526,
+      "sha256": "143327a76405958b17ccf3ea6f7c3db50b5f4f9efca4c7f339104562a7b39299"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn_qvi/development_inputs.bin",
+      "size": 240715,
+      "sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6"
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/tangent.rs",
+      "size": 12199,
+      "sha256": "daa342cf10e57e2763bef366355a8ea4dacefc046cdef2967c624c5e4a798896"
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/reverse.rs",
+      "size": 9345,
+      "sha256": "edf41821178b2425b1274ed06962a0c07a273e04dc5b996da56ab8246d7bbcfb"
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/train_compare.rs",
+      "size": 18982,
+      "sha256": "cb388c914a051e4eec95fe239ab23548ccf31006e3e881ad44a82de5cc87b6af"
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/training_common.rs",
+      "size": 4953,
+      "sha256": "b23015a2ba27fd0059d65ed01a9ca943a4d3e277eb6eb9b41d0eaa0241225c97"
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/training_preflight.rs",
+      "size": 3856,
+      "sha256": "36b31a9b4f3a9e1b97beda7dc60b2afc9f307e48a128c64194115e047c977f90"
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/PROTOCOL_TRAINING.json",
+      "size": 7495,
+      "sha256": "7e1951ed914ef0fb3e8be17fcef87a4d7c2e864d9f3974deb9a6de26a462bde0"
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/PROTOCOL_TRAINING_HISTORY.md",
+      "size": 1883,
+      "sha256": "79f56482002f6882dd07b22dcda0b173680ec14bbd9ff9f0ccb40843172123c5"
+    },
+    {
+      "path": "data/fit_inputs.bin",
+      "size": 965859,
+      "sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b"
+    },
+    {
+      "path": "data/ENCODING_RECEIPT.json",
+      "size": 2178,
+      "sha256": "648bd163de34fd89d28622c311d667d7ce2c5d81f6859f601b723e5040cb031f"
+    },
+    {
+      "path": "data/RESTORE_RECEIPT.json",
+      "size": 1091,
+      "sha256": "9b49778b7bbd6abe39e5b3ac62c116d3836655cc3f6a95a6cbb34394cb6d1ea1"
+    }
+  ],
+  "phases": [
+    {
+      "phase": "build",
+      "command": [
+        "/home/qian-qi/.cargo/bin/rustc",
+        "--edition=2024",
+        "-O",
+        "tools/hcsn/qvi_sensitivity_20261221/train_compare.rs",
+        "-o",
+        "train_compare"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.1456614742055535,
+      "cpu_seconds": 3.9758539999999996,
+      "children_max_rss_kib": 183188
+    },
+    {
+      "phase": "pilot",
+      "command": [
+        "./train_compare",
+        "codex-rs/hepta-neuron/fixtures/hcsn_qvi",
+        "data/fit_inputs.bin",
+        "output",
+        "tools/hcsn/qvi_sensitivity_20261221/PROTOCOL_TRAINING.json"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 16.353789931163192,
+      "cpu_seconds": 16.350601,
+      "children_max_rss_kib": 183188
+    }
+  ],
+  "job_id": "1a29b4a8f2d-d253-6e33",
+  "evidence_archive_sha256": "504a0d139bd93e9ec818eea8c1370e5929a50ed94d9f74d5a430c99dfdbe9ba9"
+}
