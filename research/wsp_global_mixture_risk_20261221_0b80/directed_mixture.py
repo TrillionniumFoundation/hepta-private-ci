@@ -1,6 +1,7 @@
 """Directed integer envelopes for a finite uniform mixture of saved payoff PMFs."""
 from fractions import Fraction as F
 import hashlib
+import json
 import re
 
 Q128 = 1 << 128
@@ -86,8 +87,12 @@ def measure_integer(pmf, scale):
                 tail_support_atoms=used,tail_cutoff_loss_integer=last_loss,
                 total_mass_integer=scale)
 
-def envelopes(pmfs, scale=Q128):
+def envelopes(pmfs, world_ids, scale=Q128):
     need(type(pmfs) is list and 1 <= len(pmfs) <= 305, 'uniform finite world axis')
+    need(type(world_ids) is list and len(world_ids) == len(pmfs) and
+         all(type(x) is str and 1 <= len(x) <= 128 for x in world_ids) and
+         len(set(world_ids)) == len(world_ids), 'complete unique ordered world identities')
+    axis = hashlib.sha256(json.dumps(world_ids,ensure_ascii=False,separators=(',', ':')).encode()).hexdigest()
     need(type(scale) is int and 1 <= scale <= Q128 and scale & (scale-1) == 0,
          'power-of-two scale')
     worlds = len(pmfs)
@@ -122,7 +127,7 @@ def envelopes(pmfs, scale=Q128):
          'coupled envelope-width theorem')
     def serial(record):
         return {k:str(v) if type(v) is F else v for k,v in record.items()}
-    return dict(worlds=worlds,original_atoms=count,scale=str(scale),
+    return dict(worlds=worlds,world_axis_sha256=axis,original_atoms=count,scale=str(scale),
                 retained_mass_integer=str(retained),residual_mass_integer=str(deficit),
                 reward_mean_interval=[str(-high['mean']),str(-low['mean'])],
                 cvar95_interval=[str(low['cvar95']),str(high['cvar95'])],
@@ -139,7 +144,8 @@ def compare(candidate, baseline):
     cr, br = [F(x) for x in candidate['cvar95_interval']], [F(x) for x in baseline['cvar95_interval']]
     mean = [cm[0]-bm[1],cm[1]-bm[0]]
     risk = [cr[0]-br[1],cr[1]-br[0]]
-    need(candidate['worlds'] == baseline['worlds'], 'same selected world count')
+    need(candidate['worlds'] == baseline['worlds'] and
+         candidate['world_axis_sha256'] == baseline['world_axis_sha256'], 'same exact ordered world axis')
     mean_status = 'proved_nonregression' if mean[0] >= 0 else 'proved_regression' if mean[1] < 0 else 'unresolved'
     risk_status = 'proved_nonregression' if risk[1] <= 0 else 'proved_regression' if risk[0] > 0 else 'unresolved'
     # This grid is fixed before actual inputs; no candidate is selected from it.
