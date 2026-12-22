@@ -33,6 +33,9 @@ use codex_hepta_types::StableId;
 
 use crate::engram::EngramRecallReceiptV1;
 
+#[path = "generation_bound_support_lookup.rs"]
+mod support_lookup;
+
 #[cfg(any(feature = "hia-native", test))]
 #[path = "generation_bound_channel_order.rs"]
 mod channel_order;
@@ -436,6 +439,17 @@ pub struct RecallPacketV1 {
 
 impl RecallPacketV1 {
     pub fn validate(&self) -> Result<(), RecallErrorV1> {
+        self.validate_with_support_lookup(support_lookup::maximum)
+    }
+
+    fn validate_with_support_lookup(
+        &self,
+        mut lookup: impl FnMut(
+            &EngramRecallReceiptV1,
+            &StableId,
+            Revision,
+        ) -> Result<Option<FixedQ32>, RecallErrorV1>,
+    ) -> Result<(), RecallErrorV1> {
         for (name, digest) in [
             ("cue", self.cue_digest),
             ("policy", self.policy_digest),
@@ -550,20 +564,19 @@ impl RecallPacketV1 {
             }
             if let Some(left) = previous {
                 let ordered = if let Some(engram) = &self.engram {
-                    let left_activation = engram
-                        .support_strength(&left.record_id, left.record_revision)
+                    let left_activation = lookup(engram, &left.record_id, left.record_revision)?
                         .ok_or_else(|| {
                             RecallErrorV1::InvalidEngram(
                                 "selected record has no active engram support".to_string(),
                             )
                         })?;
-                    let right_activation = engram
-                        .support_strength(&selection.record_id, selection.record_revision)
-                        .ok_or_else(|| {
-                            RecallErrorV1::InvalidEngram(
-                                "selected record has no active engram support".to_string(),
-                            )
-                        })?;
+                    let right_activation =
+                        lookup(engram, &selection.record_id, selection.record_revision)?
+                            .ok_or_else(|| {
+                                RecallErrorV1::InvalidEngram(
+                                    "selected record has no active engram support".to_string(),
+                                )
+                            })?;
                     left_activation > right_activation
                         || (left_activation == right_activation
                             && (left.weighted_score > selection.weighted_score
@@ -582,9 +595,7 @@ impl RecallPacketV1 {
                     return Err(RecallErrorV1::NonCanonicalCollection("recall_selections"));
                 }
             } else if let Some(engram) = &self.engram
-                && engram
-                    .support_strength(&selection.record_id, selection.record_revision)
-                    .is_none()
+                && lookup(engram, &selection.record_id, selection.record_revision)?.is_none()
             {
                 return Err(RecallErrorV1::InvalidEngram(
                     "selected record has no active engram support".to_string(),

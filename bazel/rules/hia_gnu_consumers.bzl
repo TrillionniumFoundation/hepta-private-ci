@@ -28,15 +28,17 @@ _BRIDGE_FEATURES = [
     "types-identity",
     "numeric-rescale",
     "cognitive-learned-order",
+    "memory-candidate-admission",
     "memory-engram-active-confidence",
     "memory-engram-path-compare",
     "memory-engram-resource-budget",
+    "ndu-aggregation",
 ]
 _ROLES = {
     "bridge": ("codex-rs/utils/hia-native", "hia-native-gnu", "codex_utils_hia_native", _BRIDGE_FEATURES, []),
     "types": ("codex-rs/hepta-types", "hepta-types-hia-gnu", "codex_hepta_types", ["hia-native"], [_BRIDGE]),
     "cognitive-types": ("codex-rs/hepta-cognitive-types", "hepta-cognitive-types-hia-gnu", "codex_hepta_cognitive_types", [], []),
-    "retrieval": ("codex-rs/hepta-memory-retrieval", "hepta-memory-retrieval-hia-gnu", "codex_hepta_memory_retrieval", ["hia-native"], [_BRIDGE]),
+    "retrieval": ("codex-rs/hepta-memory-retrieval", "hepta-memory-retrieval-hia-gnu", "codex_hepta_memory_retrieval", ["hia-native", "hia-native-admission"], [_BRIDGE]),
 }
 
 def _workspace_edge(dependency):
