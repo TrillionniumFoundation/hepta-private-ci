@@ -28,6 +28,8 @@ class ClippyTargetSelectionTests(unittest.TestCase):
         for name in (
             "scripts/list-bazel-clippy-targets.sh",
             ".github/scripts/run-bazel-query-ci.sh",
+            ".github/scripts/run-bazel-ci.sh",
+            ".github/scripts/bazel_clippy_target_records.py",
         ):
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -39,22 +41,41 @@ class ClippyTargetSelectionTests(unittest.TestCase):
         wrapper.write_text(
             "#!/usr/bin/env python3\n"
             "import json, os, pathlib, sys\n"
-            "record = {'args': sys.argv[1:], 'msys': os.environ.get('MSYS2_ARG_CONV_EXCL')}\n"
-            "for arg in sys.argv[1:]:\n"
+            "args = sys.argv[1:]\n"
+            "argument_file = None\n"
+            "if args[:1] == ['--wrapper-args-file']:\n"
+            "    if len(args) != 2: raise ValueError('expected one argument file')\n"
+            "    argument_file = args[1]\n"
+            "    encoded = pathlib.Path(argument_file).read_bytes()\n"
+            "    if not encoded.endswith(b'\\0'): raise ValueError('missing delimiter')\n"
+            "    args = [arg.decode('utf-8') for arg in encoded[:-1].split(b'\\0')]\n"
+            "stage = next(arg for arg in args if not arg.startswith('-'))\n"
+            "record = {'args': args, 'command': stage, 'argument_file': argument_file,\n"
+            "          'msys': os.environ.get('MSYS2_ARG_CONV_EXCL')}\n"
+            "for arg in args:\n"
             "    if arg.startswith('--query_file='):\n"
             "        record['query_file'] = arg.split('=', 1)[1]\n"
             "        record['query_text'] = pathlib.Path(record['query_file']).read_text()\n"
             "history = pathlib.Path(os.environ['CLIPPY_QUERY_ARGUMENTS'])\n"
             "calls = json.loads(history.read_text()) if history.exists() else []\n"
             "history.write_text(json.dumps(calls + [record]))\n"
-            "stage = sys.argv[1]\n"
             "if os.environ.get('CLIPPY_QUERY_FAIL') == '1' or os.environ.get('CLIPPY_QUERY_STAGE_FAIL') == stage:\n"
             f"    print({UNIT!r}); sys.exit(29 if stage == 'query' else 37)\n"
             f"raw = {[UNIT, NATIVE, CROSS, UNIX, OTHER_NATIVE]!r}\n"
-            f"configured = {[UNIT, NATIVE, '', '', OTHER_NATIVE]!r}\n"
+            f"configured = {[UNIT, NATIVE, UNIX, OTHER_NATIVE]!r}\n"
+            "if '--config=ci-windows-cross' in args:\n"
+            f"    configured = {[UNIT, CROSS]!r}\n"
+            "elif '--platforms=//:windows_x86_64_msvc' in args or "
+            "os.environ.get('CLIPPY_DETECTED_HOST', '').startswith(('MINGW', 'MSYS', 'CYGWIN')):\n"
+            f"    configured = {[UNIT, NATIVE, OTHER_NATIVE]!r}\n"
             "inputs = json.loads(pathlib.Path(os.environ['CLIPPY_QUERY_INPUTS']).read_text())\n"
             "raw = inputs.get('raw', raw); configured = inputs.get('configured', configured)\n"
             "selected = configured if stage == 'cquery' else raw\n"
+            "if stage == 'cquery' and '--output=starlark' in args:\n"
+            "    selected = [\n"
+            "        ('compatible' if label in configured else 'incompatible') + '\\t' + label\n"
+            "        for label in raw\n"
+            "    ]\n"
             "if os.environ.get('CLIPPY_QUERY_EMPTY') == '1' or os.environ.get('CLIPPY_QUERY_STAGE_EMPTY') == stage: selected = ['', '']\n"
             "newline = '\\r\\n' if os.environ.get('CLIPPY_QUERY_CRLF') == '1' else '\\n'\n"
             "sys.stdout.buffer.write((newline.join(selected) + newline).encode())\n",
@@ -91,10 +112,21 @@ class ClippyTargetSelectionTests(unittest.TestCase):
             CLIPPY_QUERY_STAGE_EMPTY=empty_stage,
             BAZEL_REPOSITORY_CACHE="fixture-repository-cache",
             BAZEL_REPO_CONTENTS_CACHE="fixture-contents-cache",
+            BAZEL_OUTPUT_USER_ROOT="fixture-output-root",
+            BUILDBUDDY_API_KEY="",
+            CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR="",
+            CODEX_BAZEL_WINDOWS_PATH="fixture-windows-path",
+            INCLUDE="fixture-include",
+            LIB="fixture-lib",
+            LIBPATH="fixture-libpath",
+            UniversalCRTSdkDir="fixture-ucrt",
+            VCToolsInstallDir="fixture-vctools",
+            WindowsSdkDir="fixture-sdk",
         )
         if runner is None:
             env.pop("RUNNER_OS", None)
         command = [self.bash, str(script), *args]
+        env.pop("CLIPPY_DETECTED_HOST", None)
         if detected_host is not None:
             env["CLIPPY_DETECTED_HOST"] = detected_host
             # Define the host probe in the child Bash, independent of launcher PATH.
@@ -127,10 +159,16 @@ class ClippyTargetSelectionTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(
                     result.stdout.splitlines(),
-                    PREFIX + [UNIT, NATIVE, UNIX, OTHER_NATIVE],
+                    PREFIX + sorted([UNIT, NATIVE, UNIX, OTHER_NATIVE]),
                 )
-                self.assertEqual(self.invocation()["args"][0], "query")
-                self.assertEqual(self.invocation()["args"][-1], QUERY)
+                calls = json.loads((self.root / "arguments.json").read_text())
+                self.assertEqual(
+                    [call["command"] for call in calls], ["query", "cquery"]
+                )
+                self.assertEqual(calls[0]["args"][-1], QUERY)
+                self.assertIn(
+                    "--query_file=" + calls[1]["query_file"], calls[1]["args"]
+                )
 
     def test_native_windows_keeps_all_configured_manual_helpers(self):
         for crlf in (False, True):
@@ -138,14 +176,17 @@ class ClippyTargetSelectionTests(unittest.TestCase):
                 result = self.run_script(self.selector, "Windows", crlf=crlf)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(
-                    result.stdout.splitlines(), PREFIX + [UNIT, NATIVE, OTHER_NATIVE]
+                    result.stdout.splitlines(), PREFIX + sorted([UNIT, NATIVE, OTHER_NATIVE])
                 )
                 invocation = self.invocation()
                 self.assertEqual(invocation["msys"], "*")
                 args = invocation["args"]
-                self.assertEqual(args[0], "cquery")
+                self.assertEqual(invocation["command"], "cquery")
                 calls = json.loads((self.root / "arguments.json").read_text())
                 self.assertEqual(len(calls), 2)
+                self.assertTrue(all(call["msys"] == "*" for call in calls))
+                self.assertIsNotNone(invocation["argument_file"])
+                self.assertFalse(Path(invocation["argument_file"]).exists())
                 self.assertEqual(calls[0]["args"][0], "query")
                 self.assertEqual(calls[0]["args"][-1], QUERY)
                 self.assertEqual(
@@ -157,7 +198,10 @@ class ClippyTargetSelectionTests(unittest.TestCase):
                     )
                     + "), target)\n",
                 )
-                self.assertEqual(args[-1], "--query_file=" + invocation["query_file"])
+                self.assertIn("--query_file=" + invocation["query_file"], args)
+                self.assertEqual(
+                    args.count("--query_file=" + invocation["query_file"]), 1
+                )
                 self.assertFalse(Path(invocation["query_file"]).is_absolute())
                 self.assertEqual(list(self.root.glob(".bazel-clippy-query.*")), [])
                 for argument in (
@@ -175,9 +219,11 @@ class ClippyTargetSelectionTests(unittest.TestCase):
     def test_explicit_windows_cross_leg_preserves_cross_helpers(self):
         result = self.run_script(self.selector, "Windows", "--windows-cross-compile")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stdout.splitlines(), PREFIX + [UNIT, CROSS])
-        self.assertEqual(self.invocation()["args"][0], "query")
-        self.assertEqual(self.invocation()["args"][-1], QUERY)
+        self.assertEqual(result.stdout.splitlines(), PREFIX + sorted([UNIT, CROSS]))
+        calls = json.loads((self.root / "arguments.json").read_text())
+        self.assertEqual([call["command"] for call in calls], ["query", "cquery"])
+        self.assertEqual(calls[0]["args"][-1], QUERY)
+        self.assertIn("--config=ci-windows-cross", calls[1]["args"])
 
     def test_failed_query_emits_no_partial_target_list(self):
         for runner in ("Linux", "Windows"):
@@ -190,11 +236,14 @@ class ClippyTargetSelectionTests(unittest.TestCase):
         for crlf in (False, True):
             with self.subTest(crlf=crlf):
                 result = self.run_script(
-                    self.selector, "Windows", empty=True, crlf=crlf
+                    self.selector,
+                    "Windows",
+                    inputs={"configured": []},
+                    crlf=crlf,
                 )
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(result.stdout, "")
-                self.assertIn("no manual Rust test helpers", result.stderr)
+                self.assertIn("configured Clippy target roster is empty", result.stderr)
 
     def test_unknown_selector_and_malformed_configured_query_are_rejected(self):
         for script, args in (
@@ -211,7 +260,7 @@ class ClippyTargetSelectionTests(unittest.TestCase):
         result = self.run_script(self.selector, "Windows", fail_stage="cquery")
         self.assertEqual(result.returncode, 37, result.stderr)
         self.assertEqual(result.stdout, "")
-        self.assertEqual(self.invocation()["args"][0], "cquery")
+        self.assertEqual(self.invocation()["command"], "cquery")
         self.assertEqual(list(self.root.glob(".bazel-clippy-query.*")), [])
 
     def test_empty_set_at_either_stage_is_fatal_before_build_output(self):
@@ -220,7 +269,12 @@ class ClippyTargetSelectionTests(unittest.TestCase):
                 result = self.run_script(self.selector, "Windows", empty_stage=stage)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(result.stdout, "")
-                self.assertIn("no manual Rust test helpers", result.stderr)
+                expected_error = (
+                    "no manual Rust test helpers"
+                    if stage == "query"
+                    else "invalid configured Clippy target record"
+                )
+                self.assertIn(expected_error, result.stderr)
                 self.assertEqual(list(self.root.glob(".bazel-clippy-query.*")), [])
 
     def test_large_complete_set_uses_a_query_file_and_keeps_literal_label_words(self):
@@ -236,7 +290,7 @@ class ClippyTargetSelectionTests(unittest.TestCase):
             self.selector, "Windows", inputs={"raw": labels, "configured": labels}
         )
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stdout.splitlines(), PREFIX + labels)
+        self.assertEqual(result.stdout.splitlines(), PREFIX + sorted(labels))
         invocation = self.invocation()
         self.assertGreater(len(invocation["query_text"]), 32767)
         self.assertLess(sum(len(arg) for arg in invocation["args"]), 4096)
@@ -320,17 +374,23 @@ class ClippyTargetSelectionTests(unittest.TestCase):
                         if windows
                         else [UNIT, NATIVE, UNIX, OTHER_NATIVE]
                     )
-                    self.assertEqual(result.stdout.splitlines(), PREFIX + expected)
+                    self.assertEqual(result.stdout.splitlines(), PREFIX + sorted(expected))
                     calls = json.loads((self.root / "arguments.json").read_text())
                     self.assertEqual(
-                        [call["args"][0] for call in calls],
-                        ["query", "cquery"] if windows else ["query"],
+                        [call["command"] for call in calls],
+                        ["query", "cquery"],
                     )
                     if windows:
-                        self.assertTrue(all(call["msys"] == "*" for call in calls))
-                        self.assertEqual(
-                            list(self.root.glob(".bazel-clippy-query.*")), []
+                        self.assertEqual(calls[0]["msys"], "*")
+                    self.assertFalse(
+                        any(
+                            arg.startswith(
+                                ("--config=ci-", "--platforms=", "--host_platform=")
+                            )
+                            for arg in calls[1]["args"]
                         )
+                    )
+                    self.assertEqual(list(self.root.glob(".bazel-clippy-query.*")), [])
 
     def test_unsupported_detected_host_is_rejected_before_any_query(self):
         result = self.run_script(self.selector, None, detected_host="FreeBSD")
@@ -348,8 +408,11 @@ class ClippyTargetSelectionTests(unittest.TestCase):
             with self.subTest(runner=runner, args=args):
                 result = self.run_script(self.selector, runner, *args, crlf=True)
                 self.assertEqual(result.returncode, 0, result.stderr)
-                self.assertEqual(result.stdout.splitlines(), PREFIX + expected)
-                self.assertEqual(self.invocation()["args"][0], "query")
+                self.assertEqual(result.stdout.splitlines(), PREFIX + sorted(expected))
+                calls = json.loads((self.root / "arguments.json").read_text())
+                self.assertEqual(
+                    [call["command"] for call in calls], ["query", "cquery"]
+                )
 
 
 if __name__ == "__main__":

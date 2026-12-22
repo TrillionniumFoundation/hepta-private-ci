@@ -4,6 +4,7 @@
 import json
 from pathlib import Path
 import subprocess
+import sys
 import unittest
 
 import test_run_bazel_ci as original
@@ -215,7 +216,9 @@ class ClippyTargetDiscoveryTests(unittest.TestCase):
             "compatible\t//codex-rs/v8-poc:x\n",
             "incompatible\t//codex-rs/x:a\n",
             "compatible\t//other/x:a\n",
-            "compatible\t//codex-rs/x:space here\n",
+            "compatible\t//codex-rs/x:tab\there\n",
+            "compatible\t//codex-rs/x:carriage\rreturn\n",
+            "compatible\t//codex-rs/x:line\nbreak\n",
         ]
         for record in records:
             with self.subTest(record=record):
@@ -251,6 +254,48 @@ class ClippyTargetDiscoveryTests(unittest.TestCase):
             result.stdout.splitlines()[2:],
             ["//codex-rs/discovery-probe:unit-tests-bin"],
         )
+
+    def test_spaces_in_package_and_target_preserve_exact_label_words(self) -> None:
+        labels = [
+            "//codex-rs/a package:manual helper",
+            "//codex-rs/another package:single' quote",
+        ]
+        self.records.write_text(
+            "".join("compatible\t" + label + "\n" for label in labels),
+            encoding="utf-8",
+        )
+        result, calls = self.run_selector()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(
+            result.stdout.splitlines(),
+            ["//codex-rs/...", "-//codex-rs/v8-poc:all", *sorted(labels)],
+        )
+        self.assertEqual(len(calls), 2)
+        query = json.loads(self.query_log.read_text(encoding="utf-8"))
+        self.assertEqual(
+            [line[1:-1] for line in query["content"].splitlines()[1:-1]], labels
+        )
+        self.assertFalse((ROOT / query["path"]).exists())
+
+    def test_parser_emits_lf_bytes_with_windows_text_stdout(self) -> None:
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                "import runpy, sys; "
+                "sys.stdout.reconfigure(encoding='utf-8', newline='\\r\\n'); "
+                "runpy.run_path(sys.argv[1], run_name='__main__')",
+                str(SCRIPTS / "bazel_clippy_target_records.py"),
+            ],
+            input=b"compatible\t//codex-rs/a package:manual helper\r\n",
+            capture_output=True,
+            text=False,
+            timeout=15,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, b"//codex-rs/a package:manual helper\n")
+        self.assertNotIn(b"\r", result.stdout)
 
     def test_unknown_runner_and_non_windows_cross_intent_fail_before_query(
         self,

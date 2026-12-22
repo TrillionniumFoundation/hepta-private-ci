@@ -5,7 +5,8 @@ import re
 import sys
 
 
-LABEL = re.compile(r"//codex-rs/[^\s:]+:[^\s:]+")
+# Bazel package and target names may contain ordinary ASCII spaces.
+LABEL = re.compile(r"//codex-rs/(?:[^\s:]| )+:(?:[^\s:]| )+")
 
 
 def main() -> None:
@@ -36,7 +37,9 @@ def main() -> None:
         raise ValueError("configured Clippy target roster is empty")
     for label in sorted(incompatible):
         print(f"Bazel Clippy target is platform-incompatible: {label}", file=sys.stderr)
-    sys.stdout.write("".join(f"{label}\n" for label in sorted(compatible)))
+    sys.stdout.buffer.write(
+        "".join(f"{label}\n" for label in sorted(compatible)).encode("utf-8")
+    )
 
 
 if __name__ == "__main__":
