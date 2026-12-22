@@ -29,18 +29,17 @@ fn keys() -> Keys {
 }
 
 fn trust(keys: &Keys) -> ControlTrustStore {
-    let entry =
-        |key_id: &str, signer_id: &str, role: TrustRole, key: &SigningKey| -> TrustKey {
-            TrustKey {
-                key_id: key_id.to_string(),
-                signer_id: signer_id.to_string(),
-                role,
-                verifying_key: key.verifying_key().to_bytes(),
-                not_before_authority_epoch: 1,
-                not_after_authority_epoch: 9,
-                revoked_at_authority_epoch: None,
-            }
-        };
+    let entry = |key_id: &str, signer_id: &str, role: TrustRole, key: &SigningKey| -> TrustKey {
+        TrustKey {
+            key_id: key_id.to_string(),
+            signer_id: signer_id.to_string(),
+            role,
+            verifying_key: key.verifying_key().to_bytes(),
+            not_before_authority_epoch: 1,
+            not_after_authority_epoch: 9,
+            revoked_at_authority_epoch: None,
+        }
+    };
     ControlTrustStore::new(vec![
         entry(
             "manifest-key",

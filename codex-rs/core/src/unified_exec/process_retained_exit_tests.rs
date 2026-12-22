@@ -38,10 +38,7 @@ async fn read_rpc(socket: &mut WebSocketStream<TcpStream>) -> anyhow::Result<Val
     }
 }
 
-async fn send_rpc(
-    socket: &mut WebSocketStream<TcpStream>,
-    message: Value,
-) -> anyhow::Result<()> {
+async fn send_rpc(socket: &mut WebSocketStream<TcpStream>, message: Value) -> anyhow::Result<()> {
     socket
         .send(Message::Text(message.to_string().into()))
         .await?;
@@ -210,7 +207,11 @@ async fn replay_failure_reconciles_retained_exit_without_clearing_failure() -> a
             .send(())
             .map_err(|_| anyhow::anyhow!("disconnect fixture ended early"))?;
         timeout(Duration::from_secs(/*secs*/ 5), async {
-            while !process.output_handles().output_closed.load(Ordering::Acquire) {
+            while !process
+                .output_handles()
+                .output_closed
+                .load(Ordering::Acquire)
+            {
                 tokio::task::yield_now().await;
             }
         })
@@ -229,7 +230,10 @@ async fn replay_failure_reconciles_retained_exit_without_clearing_failure() -> a
         manager.release_process_id(process_id).await;
         {
             let store = manager.process_store.lock().await;
-            assert_eq!(store.processes.contains_key(&process_id), exit_code.is_none());
+            assert_eq!(
+                store.processes.contains_key(&process_id),
+                exit_code.is_none()
+            );
             assert_eq!(
                 store.reserved_process_ids.contains(&process_id),
                 exit_code.is_none()

@@ -46,8 +46,7 @@ fn launch(directory: &std::path::Path) -> io::Result<AgentdNotesPreviousRecovery
 }
 
 #[test]
-fn notes_recovery_process_rejects_unsafe_or_mismatched_executable_before_start()
--> io::Result<()> {
+fn notes_recovery_process_rejects_unsafe_or_mismatched_executable_before_start() -> io::Result<()> {
     let directory = tempfile::tempdir()?;
     let mut selected = launch(directory.path())?;
     selected.helper_sha256 = Sha256Digest::for_bytes(b"different executable");

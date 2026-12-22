@@ -116,8 +116,8 @@ fn unrelated_branches_can_advance_in_the_same_generation() -> Result<(), Box<dyn
 }
 
 #[test]
-fn update_must_match_the_authenticated_snapshot_revision_and_edge()
--> Result<(), Box<dyn StdError>> {
+fn update_must_match_the_authenticated_snapshot_revision_and_edge() -> Result<(), Box<dyn StdError>>
+{
     let snapshot = snapshot()?;
     let mismatch = update("agent-a", Some("domain-b"), SubjectClass::Agent, "a")?;
     assert!(matches!(

@@ -231,8 +231,6 @@ impl ProcessRecoveryChannel {
             .map_err(|_| io::Error::other("Notes helper busy or poisoned"))?;
         self.ensure_started(&mut state)
     }
-
-
 }
 
 impl NotesRecoveryChannel for ProcessRecoveryChannel {

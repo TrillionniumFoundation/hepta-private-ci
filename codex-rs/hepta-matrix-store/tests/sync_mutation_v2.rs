@@ -2219,14 +2219,27 @@ async fn queued_and_completed_redaction_stops_scope_sends_while_other_rooms_prog
             ),
             _ => {}
         }
-        assert_eq!(
-            store
-                .outbox_for_txn(&drafts[1].txn_id)
-                .await?
-                .ok_or("pending")?
-                .state,
-            codex_hepta_matrix_store::OutboxState::Pending
-        );
+        assert!(store.outbox_for_txn(&drafts[1].txn_id).await?.is_none());
+        // Quarantine hides the public projection while retaining the durable state.
+        let sqlite_home =
+            AbsolutePathBuf::try_from(layout(&temp, &agent_id)?.matrix_root().to_path_buf())?;
+        let evidence = SqliteConfig::from_sqlite_home(sqlite_home)
+            .open_read_only_pool(store.path())
+            .await?;
+        let pending_state = sqlx::query_scalar::<_, String>(
+            "SELECT message.state
+             FROM outbox_txns AS txn
+             JOIN outbox_messages AS message ON message.outbox_id = txn.outbox_id
+             WHERE txn.txn_id = CAST(? AS TEXT)",
+        )
+        .bind(drafts[1].txn_id.as_str())
+        .fetch_optional(&evidence)
+        .await;
+        evidence.close().await;
+        let pending_state: OutboxState = serde_json::from_value(serde_json::Value::String(
+            pending_state?.ok_or("pending")?,
+        ))?;
+        assert_eq!(pending_state, codex_hepta_matrix_store::OutboxState::Pending);
         let healthy_claim = store
             .claim_outbox(/*now_ms*/ 22, /*lease_ms*/ 100, /*limit*/ 10)
             .await?;
