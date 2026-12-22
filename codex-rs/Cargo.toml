@@ -452,7 +452,7 @@ libsqlite3-sys = { version = "=0.39.1", default-features = false }
 log = "0.4"
 lru = "0.18.2"
 maplit = "1.0.2"
-matrix-sdk = { version = "=0.19.1", default-features = false, features = ["e2e-encryption", "sqlite", "rustls-aws-lc-rs"] }
+matrix-sdk = { version = "=0.20.1", default-features = false, features = ["e2e-encryption", "sqlite", "rustls-aws-lc-rs"] }
 memchr = "2.7.6"
 mime_guess = "2.0.5"
 multimap = "0.10.0"
@@ -651,12 +651,12 @@ debug = "limited"
 # Matrix store reopening performs the full passphrase KDF for four stores.
 # Optimize its generic consumer and SHA-256 implementation while retaining
 # debug checks. The test and ci-test profiles inherit these dev overrides.
-[profile.dev.package."matrix-sdk-store-encryption@0.19.1"]
+[profile.dev.package."matrix-sdk-store-encryption@0.20.1"]
 opt-level = 3
 debug-assertions = true
 overflow-checks = true
 
-[profile.dev.package."sha2@0.11.0"]
+[profile.dev.package."sha2@0.11.3"]
 opt-level = 3
 debug-assertions = true
 overflow-checks = true
@@ -730,7 +730,7 @@ anymap2 = { path = "third_party/anymap2-compat" }
 # from the async executor. The SQLx vendor carries formatting and import-order
 # changes; its Rust syntax and
 # comments were compared separately with the published 0.9.0 crate.
-matrix-sdk-sqlite = { path = "third_party/matrix-sdk-sqlite-0.19.1" }
+matrix-sdk-sqlite = { path = "third_party/matrix-sdk-sqlite-0.20.1" }
 sqlx-sqlite = { path = "third_party/sqlx-sqlite-0.9.0" }
 # Uncomment to debug local changes.
 # ratatui = { path = "../../ratatui" }

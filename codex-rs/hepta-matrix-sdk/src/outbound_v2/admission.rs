@@ -5,7 +5,14 @@ use super::*;
 /// An entered result owns its proof and borrows its exact fenced claim.
 pub(super) enum Admission<'claim> {
     AlreadyTerminal,
+    ParkedForReconciliation,
     Entered(EnteredSend<'claim>),
+}
+
+/// Per-pass send budget and clock used by terminal-first admission.
+pub(super) struct AdmissionContext<'clock> {
+    pub(super) max_attempts: u64,
+    pub(super) clock: &'clock DispatchClock,
 }
 
 pub(super) async fn admit_claim<
@@ -17,13 +24,15 @@ pub(super) async fn admit_claim<
     transport: &T,
     authorizer: &A,
     claim: &'claim MatrixFencedOutboxClaim,
-    clock: &DispatchClock,
+    context: &AdmissionContext<'_>,
     cancel: &CancellationToken,
     stats: &mut OutboxDispatchStats,
 ) -> Result<Admission<'claim>, OutboxDispatchError> {
     if cancel.is_cancelled() {
         return Err(OutboxDispatchError::Canceled);
     }
+    let max_attempts = context.max_attempts;
+    let clock = context.clock;
     let record = claim.record();
     let deadline = clock.deadline(claim.lease_until_ms())?;
     let prepared_at_ms = clock.now_ms()?;
@@ -33,6 +42,17 @@ pub(super) async fn admit_claim<
     if prepared.state.is_terminal() {
         close_observed_terminal(store, claim, &prepared, clock, stats).await?;
         return Ok(Admission::AlreadyTerminal);
+    }
+    if record.attempts > max_attempts {
+        // Reconcile an existing terminal before enforcing the send budget.
+        // An exhausted nonterminal attempt must not obtain another grant.
+        timed_sqlite(
+            stats,
+            store.park_exhausted_outbox_claim(claim, max_attempts, clock.now_ms()?),
+        )
+        .await
+        .map_err(store_error)?;
+        return Ok(Admission::ParkedForReconciliation);
     }
     timed_sqlite(stats, store.record_outbox_prepared(claim, clock.now_ms()?))
         .await

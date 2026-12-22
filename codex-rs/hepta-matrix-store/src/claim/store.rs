@@ -463,8 +463,8 @@ impl MatrixDurableStore {
         self.retry_fenced_claim(
             claim,
             recorded_at_ms,
-            i64::MAX as u64,
-            MatrixDispatchAttemptEventKind::Canceled,
+            /*next_attempt_at_ms*/ i64::MAX as u64,
+            MatrixDispatchAttemptEventKind::Indeterminate,
             /*failure_class*/ None,
             /*retry_after_ms*/ None,
             /*event_id*/ None,
@@ -761,6 +761,22 @@ impl MatrixDurableStore {
             || required_phase.is_some_and(|phase| active.phase != phase)
         {
             return Err(MatrixDurableError::Conflict);
+        }
+        if required_phase == Some("claimed") {
+            // A terminal observation racing preparation must not be parked.
+            // Keep this check in the same writer transaction as the retry row.
+            let terminal: i64 = sqlx::query_scalar(
+                "SELECT COUNT(*) FROM matrix_dispatch_ledger
+                 WHERE stable_txn_id = ?
+                   AND state IN ('succeeded', 'observed_unqualified', 'failed', 'redacted')",
+            )
+            .bind(identity.stable_txn_id.as_str())
+            .fetch_one(&mut *transaction)
+            .await
+            .map_err(unavailable)?;
+            if terminal != 0 {
+                return Err(MatrixDurableError::Conflict);
+            }
         }
         let updated = sqlx::query(
             "UPDATE outbox_messages

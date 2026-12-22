@@ -1,6 +1,3 @@
-#[path = "store_version_migration_crypto.rs"]
-mod crypto_migration;
-
 use std::collections::BTreeMap;
 use std::error::Error;
 use std::fs;
@@ -14,6 +11,7 @@ use super::MatrixSdkClient;
 use crate::MatrixSdkPaths;
 use crate::MatrixSession;
 use crate::MatrixSidecarConfig;
+use crate::store_version_migration_crypto as crypto_migration;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_matrix_protocol::MATRIX_BINDING_SCHEMA_VERSION;
 use codex_hepta_matrix_protocol::MatrixBindingV1;
@@ -194,6 +192,7 @@ async fn prepare_fixture(root: &Path) -> TestResult {
             .homeserver_url(config.binding.homeserver.as_str())
             .sqlite_store_with_cache_path(paths.state(), paths.cache(), Some(PASSPHRASE))
             .handle_refresh_tokens()
+            .with_event_cache(true)
             .build(),
     )
     .await??;
@@ -207,7 +206,11 @@ async fn prepare_fixture(root: &Path) -> TestResult {
         serde_json::to_value(client.matrix_auth().session())?,
         serde_json::to_value(&session)?,
     );
-    client.event_cache().subscribe()?;
+    // SDK 0.20 initializes the enabled cache during construction and starts
+    // its redecryptor when the persisted session is restored.
+    client
+        .event_cache()
+        .ok_or("migration fixture event cache was not initialized")?;
     // A fresh owner-only authentication file accompanies the real SDK stores.
     // The candidate must reopen it through production login_or_restore;
     // the deliberately invalid password cannot create a replacement login.
@@ -286,7 +289,10 @@ async fn reopen_fixture(root: &Path) -> TestResult {
         stored_values(client.inner.client(), &store).await?,
         expected
     );
-    assert!(client.inner.client().event_cache().has_subscribed());
+    assert!(
+        client.inner.client().event_cache().is_some(),
+        "restored client must retain its initialized event cache",
+    );
     // The SDK may rebuild its event cache. The authoritative Hepta cursor and
     // inbox must still accept a continuation and deduplicate the old event.
     let continuation = store
