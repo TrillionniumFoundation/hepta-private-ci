@@ -1,0 +1,173 @@
+{
+  "schema": "hepta.finite-ndu-gradient-independent-complete-replay.v1",
+  "status": "PASS_SOURCE_THEORY_AND_PURE_JS_REFERENCE",
+  "fixed_map": {
+    "bytes": 12196,
+    "sha256": "84dd2ac4e6b262b37205aadfa0a3584e91bbfa03741c1950d89ee4b80be81820",
+    "git_blob": "a6540e938e3b2a3c46e04be880ccd334b730a820"
+  },
+  "fixed_final_core": {
+    "bytes": 10393,
+    "sha256": "c3185aec51f55b5eb5292f040bc88f7565b056b203005ab7c36d06da6386fca2",
+    "git_blob": "b65c2081714fc07dc75fe94e8bc55b16b0ed3320"
+  },
+  "whole_unique_inputs": 27,
+  "whole_input_bytes": 521699,
+  "author_reference_checks": 1629,
+  "all_four_whole_results_equal": true,
+  "replays": [
+    {
+      "name": "complete_common_parameter_dy_dp",
+      "checks": 1501,
+      "whole_expected_byte_equal": true,
+      "result": {
+        "bytes": 59332,
+        "sha256": "e87dbb2d18f314d899b7d909e4f9b07fa44b3ae6e19934d7e47d490e29f12c2a",
+        "git_blob": "9fa961c7bfdec9a4e746fce2b32db15c880bc359"
+      }
+    },
+    {
+      "name": "real_module_binding_and_gradient_error_bounds",
+      "checks": 46,
+      "whole_expected_byte_equal": true,
+      "result": {
+        "bytes": 2576,
+        "sha256": "12850ad7ff02314065a2e6b14c92254270f4a4cf197f1fb528ab59b4e3017068",
+        "git_blob": "3fb3bb083f7b89ebe8a5a564de5a6612cd05d682"
+      }
+    },
+    {
+      "name": "historical_depth_and_dictionary_and_score_budget_regression",
+      "checks": 52,
+      "whole_expected_byte_equal": true,
+      "result": {
+        "bytes": 7423,
+        "sha256": "84f645c868d4a4e630950242308f163c3d99efca1695924198bcafffb81440ab",
+        "git_blob": "84621d4e0f942cd21dad1e79f1f07f1665f9bf37"
+      }
+    },
+    {
+      "name": "fixed_control_envelope_and_nonlinear_sample_bias",
+      "checks": 30,
+      "whole_expected_byte_equal": true,
+      "result": {
+        "bytes": 8743,
+        "sha256": "98267226ccccc0c534c4f64efc724a163984e7afd85fc4addb019876efaf85b3",
+        "git_blob": "0184666356fba7edbc2722e757f77151181263e1"
+      }
+    }
+  ],
+  "independent_algebra_source": {
+    "bytes": 4207,
+    "sha256": "9295b91cd6ac49626edb8b59215c40d5f2c48caece781f9ab08a12b6cb357ad8",
+    "git_blob": "55ede7e4b1f2be9ba4293ac38292fb178d5e941d"
+  },
+  "independent_algebra": {
+    "schema": "hepta.finite-ndu-independent-local-identities.v1",
+    "passed": true,
+    "checks": 12,
+    "constants": {
+      "value_lipschitz": [
+        "8",
+        "9"
+      ],
+      "reciprocal_hprime_lipschitz": [
+        "16",
+        "243"
+      ],
+      "R_lipschitz": [
+        "80",
+        "81"
+      ],
+      "D_lipschitz": [
+        "668",
+        "243"
+      ],
+      "critic_bias_B2": [
+        "5476",
+        "729"
+      ],
+      "score_magnitude_B2": [
+        "70",
+        "27"
+      ]
+    },
+    "centered_probability_identity": "zero exact polynomial remainder in y,mu,m2",
+    "shared_parameter": {
+      "mean": [
+        "291",
+        "512"
+      ],
+      "variance": [
+        "1",
+        "64"
+      ],
+      "CE_direction": [
+        "-5",
+        "32"
+      ],
+      "dy": [
+        "-104",
+        "291"
+      ],
+      "dp": [
+        "64",
+        "291"
+      ],
+      "total": [
+        "-40",
+        "291"
+      ]
+    },
+    "qualification_scope": "algebra only; fixed-support fixed-partition smooth primitives; no native, model, provider or H execution"
+  },
+  "numeric_scope": "Independent finite reference calculations, not native model or encoder execution.",
+  "numeric_summary": {
+    "cases": 14,
+    "total_complete_paths": 420,
+    "max_dual_error": 1.3877787807814457e-16,
+    "max_score_error": 8.847089727481716e-17,
+    "max_finite_difference_error": 8.742032320263604e-8
+  },
+  "exact_derivatives": {
+    "local": {
+      "value_path": [
+        "-104",
+        "291"
+      ],
+      "probability_path": [
+        "64",
+        "291"
+      ],
+      "complete": [
+        "-40",
+        "291"
+      ]
+    },
+    "nested": [
+      "-1295820712",
+      "5873027475"
+    ]
+  },
+  "historical_regressions": {
+    "old_depth_129_acceptance": true,
+    "complete_every_root_suffix_depth": true,
+    "old1501_preserved": true,
+    "mathematical_fields_identical": true,
+    "own_probability_dictionary_key": true
+  },
+  "proof_scope": [
+    "Common theta is reused; all terminal-value and normalized-probability paths are accumulated.",
+    "External root weights are fixed; no extra recursive NDU root stage is inserted.",
+    "Likelihood unbiasedness requires fixed positive support, fixed public partition and exact conditional values; total scores include state dependence.",
+    "Critic bias bound additionally requires a uniform cube-valued critic error and a justified total-score norm bound.",
+    "Finite max-control envelope requires fixed feasible controls and C1 branch values; ties generally lack a classical gradient.",
+    "Reference floating calculations and source binding do not qualify a native encoder, a target-free catalogue, numerical kernels or global neural optimality."
+  ],
+  "native_Python_compilation": false,
+  "native_model_calls": 0,
+  "foundation_encoder_VJPs": 0,
+  "H_calls": 0,
+  "ref_changes": 0,
+  "fixed_repository_semantic_coverage_increment": 0
+}

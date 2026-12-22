@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.physical-clock.exact-replay-map.v1",
+  "checker": {
+    "bytes": 12039,
+    "sha256": "c4ea0058a9bf0086aa7983dfa8dd6e4d91910be88bc39452fef3b234c4fcce12",
+    "git_blob": "56f9bec23759edf424a5fae2050793ea3451e448"
+  },
+  "integrity": {
+    "git_blob": "ecfc9c63df9f85c23432d86c4249f37f9a4b88d6"
+  },
+  "input": {
+    "proof": {
+      "bytes": 18550,
+      "sha256": "fcca5a11b50af06799b61c9004389010663cd51216846a513e1156151cf1b86a",
+      "git_blob": "7a35f23e86f43e6d65611864b34b8fcaa62ddbb5"
+    },
+    "protocol": {
+      "bytes": 1840,
+      "sha256": "aeb5610164eb6ff5c5f7588c2093c32a10a78af6629541170f0bd107baaa9268",
+      "git_blob": "c0f7f83b75352d40751b8c128b25117f60d0c632"
+    }
+  },
+  "expected": {
+    "bytes": 689922,
+    "sha256": "35e90d6fdf7ef4d8ad9e6d03aa8a72274d61248e1d98e5f1e454daac6de21906",
+    "git_blob": "873ec5308f0de957bb76e7fbb5db7b3fe809fd17"
+  },
+  "call": "new Function(checker+';return verifyPhysicalClockExact;')()(fullInputTexts,new Function(integrity)())",
+  "serialization": "JSON.stringify(result,null,2)+'\\n'",
+  "execution": "pure exact rational JavaScript; zero H/model/Python",
+  "history": {
+    "previous_proof": {
+      "bytes": 17242,
+      "sha256": "abeee07d1c48171070389de4723aa0737a69a4382422d6de80aa00a99e382fb8",
+      "git_blob": "5ec9c02207096c2eddbb12ffb08025f222ad10f1"
+    },
+    "previous_expected": {
+      "bytes": 689922,
+      "sha256": "725d30a9cafb88d677a3b9193551b03d02b9d3948b110be5726afaa7f8bd5a9c",
+      "git_blob": "c7109f8fc8f9e35617d40b19e2ee647955830fe3"
+    },
+    "previous_replay_map": {
+      "bytes": 1144,
+      "sha256": "8afc08409b7274571ca83c03741453830788ff46aed5918a6e2ab343e33ae231",
+      "git_blob": "73ab17f7ccf8db298c7a2eab89363cfc9883f2ab"
+    },
+    "change": "bounded-RV/general-kernel extension only; finite protocol and all exact check rows unchanged; checker replaces only pinned proof"
+  }
+}

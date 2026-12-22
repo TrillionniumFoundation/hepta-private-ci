@@ -1,0 +1,262 @@
+{
+  "schema": "hepta.finite-joint-gradient-functional-fixture-exact.v1",
+  "input_pins": {
+    "tests": {
+      "bytes": 16492,
+      "sha256": "d1f0115e1217df4fab33679596c77e25d492de9fcd71a5f5c1e9312531d19bd8",
+      "git_blob": "d7477f5fb913950a388e2b7f2fd690c38e71af37"
+    },
+    "codec": {
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+    },
+    "original": {
+      "bytes": 42699,
+      "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+      "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b"
+    },
+    "adapter": {
+      "bytes": 13721,
+      "sha256": "66972da277e5e5213530759deb258cb55beb9e2b3a1a857d37a1a417ae2ef179",
+      "git_blob": "c4573d38cb7f7e73c940270e25d14dcb0a5770ee"
+    }
+  },
+  "quality": [
+    [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    [
+      [
+        "23",
+        "24"
+      ],
+      [
+        "138239",
+        "138240"
+      ],
+      [
+        "4294835201",
+        "4294836225"
+      ],
+      [
+        "799021379",
+        "799027200"
+      ]
+    ]
+  ],
+  "joint_quality": [
+    [
+      "1",
+      "1"
+    ],
+    [
+      "137068006903013",
+      "140733193420800"
+    ]
+  ],
+  "payoff_Q32": [
+    [
+      "3623878656",
+      "2617245696",
+      "1677721600"
+    ],
+    [
+      "3512022627",
+      "2505389667",
+      "1565865571"
+    ]
+  ],
+  "quantizers": [
+    {
+      "mode": 1,
+      "count": 3072,
+      "squared_difference_sum": "1445",
+      "min_integer_delta": "0",
+      "max_integer_delta": "1"
+    },
+    {
+      "mode": 2,
+      "count": 16000,
+      "squared_difference_sum": "16384000",
+      "min_integer_delta": "32",
+      "max_integer_delta": "32"
+    },
+    {
+      "mode": 3,
+      "count": 12288,
+      "squared_difference_sum": "5821",
+      "min_integer_delta": "0",
+      "max_integer_delta": "1"
+    }
+  ],
+  "selected_parameters": [
+    {
+      "name": "adapter_w",
+      "shape": [
+        4,
+        4,
+        768
+      ],
+      "bytes": 49152
+    },
+    {
+      "name": "adapter_b",
+      "shape": [
+        4,
+        4
+      ],
+      "bytes": 64
+    },
+    {
+      "name": "flow1_w",
+      "shape": [
+        32,
+        44
+      ],
+      "bytes": 5632
+    },
+    {
+      "name": "flow1_b",
+      "shape": [
+        32
+      ],
+      "bytes": 128
+    },
+    {
+      "name": "flow2_w",
+      "shape": [
+        16,
+        32
+      ],
+      "bytes": 2048
+    },
+    {
+      "name": "flow2_b",
+      "shape": [
+        16
+      ],
+      "bytes": 64
+    },
+    {
+      "name": "policy_w",
+      "shape": [
+        5,
+        22
+      ],
+      "bytes": 440
+    },
+    {
+      "name": "policy_b",
+      "shape": [
+        5
+      ],
+      "bytes": 20
+    },
+    {
+      "name": "head0_w",
+      "shape": [
+        16448,
+        16
+      ],
+      "bytes": 1052672
+    },
+    {
+      "name": "head0_b",
+      "shape": [
+        16448
+      ],
+      "bytes": 65792
+    },
+    {
+      "name": "head1_w",
+      "shape": [
+        3072,
+        16
+      ],
+      "bytes": 196608
+    },
+    {
+      "name": "head1_b",
+      "shape": [
+        3072
+      ],
+      "bytes": 12288
+    },
+    {
+      "name": "head2_w",
+      "shape": [
+        16000,
+        16
+      ],
+      "bytes": 1024000
+    },
+    {
+      "name": "head2_b",
+      "shape": [
+        16000
+      ],
+      "bytes": 64000
+    },
+    {
+      "name": "head3_w",
+      "shape": [
+        12288,
+        16
+      ],
+      "bytes": 786432
+    },
+    {
+      "name": "head3_b",
+      "shape": [
+        12288
+      ],
+      "bytes": 49152
+    },
+    {
+      "name": "embedding_input",
+      "shape": [
+        4,
+        768
+      ],
+      "bytes": 12288
+    }
+  ],
+  "call_tallies": {
+    "old_positive": {},
+    "old_negative": {
+      "initial": 3,
+      "policy": 19,
+      "feedback": 140,
+      "pre_flow": 76,
+      "head": 304,
+      "post_flow": 16
+    },
+    "after": {
+      "initial": 14,
+      "policy": 110,
+      "feedback": 824,
+      "pre_flow": 440,
+      "head": 1760,
+      "post_flow": 96
+    }
+  },
+  "source_conditions": "All numeric fixture arguments are exact dyadics; F64 quantizer products are exact here. Rational ties-to-even reproduces the original integer operation. Counted graph calls exclude the separate direct-head method, which has no joint.bump wrapper.",
+  "actual_native_execution": false,
+  "source_fixture_not_a_science_cohort": true
+}

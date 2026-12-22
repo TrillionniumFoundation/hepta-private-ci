@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.finite-native-adapter-and-gradient-bound-source-check.v1",
+  "passed": true,
+  "checks": 46,
+  "input_pins": {
+    "adapter": {
+      "bytes": 13721,
+      "sha256": "66972da277e5e5213530759deb258cb55beb9e2b3a1a857d37a1a417ae2ef179",
+      "git_blob": "c4573d38cb7f7e73c940270e25d14dcb0a5770ee"
+    },
+    "original": {
+      "bytes": 42699,
+      "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+      "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b"
+    },
+    "codec": {
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+    },
+    "joint": {
+      "bytes": 34123,
+      "sha256": "99fc1ebffbebde727a616d3a2a9f48b2209af6cbe0714bf73662d988295f6a4b",
+      "git_blob": "7df2baa1e8daac7fb930845b40462c78b96fcb2e"
+    },
+    "interface": {
+      "bytes": 10682,
+      "sha256": "2d3eb109dae886f058b3675111004952069de4aa7855ea55a4c450863531aa96",
+      "git_blob": "b3bc4f487cf3256f1013ea254d7a89b55850b57c"
+    }
+  },
+  "actual_bound_existing_modules": true,
+  "new_private_native_request_created": false,
+  "full_python_source_review_required_not_compilation": true,
+  "Python_compilation_or_execution": false,
+  "complete_native_tree_counts": {
+    "budget1": {
+      "decisions": 1,
+      "joint_edges": 9,
+      "terminal_paths": 9
+    },
+    "budget2": {
+      "decisions": 9,
+      "joint_edges": 81,
+      "terminal_paths": 73
+    }
+  },
+  "allocation_menu": [
+    [
+      32768,
+      16384,
+      8192,
+      8192
+    ],
+    [
+      8192,
+      32768,
+      16384,
+      8192
+    ],
+    [
+      8192,
+      8192,
+      32768,
+      16384
+    ],
+    [
+      16384,
+      8192,
+      8192,
+      32768
+    ]
+  ],
+  "exact_bound_coefficients": {
+    "inverse_derivative_error": [
+      "16",
+      "243"
+    ],
+    "risk_multiplier_error": [
+      "80",
+      "81"
+    ],
+    "centered_score_error": [
+      "668",
+      "243"
+    ],
+    "risk_max": [
+      "4",
+      "3"
+    ],
+    "score_max": [
+      "10",
+      "9"
+    ],
+    "two_step_magnitude_times_score_bound": [
+      "70",
+      "27"
+    ],
+    "two_step_bias_times_score_bound_times_critic_error": [
+      "5476",
+      "729"
+    ]
+  },
+  "theorem_conditions_not_measured": {
+    "value_cube": true,
+    "fixed_positive_support": true,
+    "total_score_bound_required": true,
+    "uniform_critic_error_required": true
+  },
+  "actual_support_catalogue_admitted": false,
+  "actual_encoder_or_model_VJPs": 0,
+  "old_R3_changed": false
+}

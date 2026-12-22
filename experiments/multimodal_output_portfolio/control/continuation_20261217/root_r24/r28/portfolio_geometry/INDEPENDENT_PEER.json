@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.mixture-portfolio-independent-source-review.v1",
+  "conclusion": "PASS under the explicitly fixed conditional-law, bounded-payoff hypotheses; no mathematical blocker found.",
+  "inputs": {
+    "proof": {
+      "bytes": 5433,
+      "sha256": "a32bb0e8c474ea36b68001ca239762ebf705b00180ccd110979cf992443d0a26",
+      "git_blob": "74f542c01c62c7edec6667b2f601423cd79c9433"
+    },
+    "author_checker": {
+      "bytes": 4181,
+      "sha256": "ccb9e8a0aeea2184627355cf155d18934a4c0119c509ab40c778aadfab30d87b",
+      "git_blob": "a40b9e9e8d4b634ce1fdb5a78c66a692b81b74bd"
+    },
+    "author_result": {
+      "bytes": 1335,
+      "sha256": "f4a8933dc209188c476e8aad8cdb057cebca235ed6166df0d614b595b4821337",
+      "git_blob": "74465c5619514a36b64a2c02efe2f713e3a1d108"
+    }
+  },
+  "whole_replay": {
+    "author_checks": 2598,
+    "author_result_whole_bytes_equal": true,
+    "serialization": "JSON.stringify(verifyMixturePortfolio(),null,2)+LF"
+  },
+  "independent_algebra": {
+    "source": {
+      "bytes": 3524,
+      "sha256": "1dd740b6aa1854f3c69f129883c219ec68902203255c51ff2c7b1a498d4cc728",
+      "git_blob": "025c236ab05772a0cafe39b0947ad7bcdedfd9af"
+    },
+    "result": {
+      "bytes": 619,
+      "sha256": "c0fce6e3bd44237ffafc3e64ef781a06e4cd9e943609bfa33fc8fea51088e1ec",
+      "git_blob": "bebcff577a37b861a0374eeef71c49dfdca0db3f"
+    },
+    "checks": 160,
+    "covered_grid_points": 28,
+    "nonuniform_floor_case": true,
+    "source_and_result_full_normal_Git_readback": true
+  },
+  "review": [
+    "All proof/source bytes read. C>=0 follows Var<=mu(1-mu); C<=mu<=1. The strictly increasing cubic inverse preserves maximizers and value inequalities without implying convexity of U(q).",
+    "The total-variance identity has the correct negative between-action variance term: sum q C_a minus Var_q(mu_a)/4. Equality with the best component requires every positive-support component to maximize CE and equal means; both conditions are necessary and sufficient.",
+    "For nonuniform fixed floors q=rho+s p, P_q really is the p-mixture of covered vertex laws. Their means share a constant plus s mu_a, so the penalty is exactly s^2 Var_p(mu_a)/4. The proof allows s=0 and correctly compares covered laws, not bare components.",
+    "B(y) is increasing on the payoff cube: derivative1+(mu-y)/2>=1/2. Its oscillation is at most5/4; zero total mass gives CE L1 Lipschitz5/8 and h'>=9/8 gives U L1 Lipschitz5/9. These are probability perturbations holding the outcome values fixed.",
+    "The finite-gap softmax bound is correct: tail<= (K-1)e^-M/(1+(K-1)e^-M), and covered L1 distance to the corresponding vertex is2s times that tail. For K5 and M=log16 it is11/72 in utility. Finite logits yield strictly positive residual probabilities; shared-parameter constraints need not permit arbitrarily large gaps.",
+    "The covariance quadratic for truly simultaneous linear same-scenario payoff is concave. The positive-definite interior KKT formula, multiplier normalization, active-set limitation and singular-covariance limitation are correct. The anti-correlated two-scenario gain1/16 and exact parabola are correct.",
+    "The independent source enumerates actual marginal outcome distributions under28 mixtures with nonuniform floors and confirms identities separately. It also gives a bounded-payoff example whose candidate output changes with p: endpoints pay0, midpoint pays1. That example violates fixed-law hypotheses and demonstrates why the theorem cannot be used against jointly trainable forward dynamics.",
+    "No global shared-neural-parameter optimum follows. The current full-gradient adapter changes both action probabilities and conditional output probabilities/continuation values with shared theta; freezing the latter is essential to the local benchmark.",
+    "A dynamic-programming vertex argument additionally needs independently selectable history-adapted controls and the correct public-state information/rectangularity. This proof makes no such new shared-NN reachability claim."
+  ],
+  "reporting_qualifications": [
+    "The HIA sentence is a possible implementation statement, not evidence that a covariance/KKT optimizer kernel has been natively qualified. Existing native head evidence should not be expanded into those new kernels.",
+    "The statement about prior mean/NDU results is empirical context. In a user-facing report it should be tied to the specific closed studies and their actual result pins, rather than treated as a mathematical conclusion or a statement about every possible architecture.",
+    "At a smooth softmax interior, local probability-gradient ascent can move toward a vertex but does not by itself overcome a bounded shared-theta image, ties, or changes in conditional generation. Keep those limitations in the implementation discussion."
+  ],
+  "new_native_or_foundation_encoder_claim": false,
+  "frozen_protocol_or_source_changes": false,
+  "H_calls": 0,
+  "ref_changes": 0,
+  "fixed_repository_semantic_coverage_increment": 0
+}

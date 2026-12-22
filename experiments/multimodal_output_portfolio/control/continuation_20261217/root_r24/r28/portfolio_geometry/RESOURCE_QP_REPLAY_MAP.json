@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.resource-hamiltonian.exact-reference-replay-map.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "checker": {
+    "bytes": 9737,
+    "sha256": "ffbff02b6323a1ff6883bd44db910e11f6d5e8b2bf97b1887ae9867b543164ac",
+    "git_blob": "43e4f44259323a71e8946fb8b152fc7e07ac89ec"
+  },
+  "integrity": {
+    "bytes": 3138,
+    "sha256": "3ccaaa49e1593d93b538b6edd7e2965d815389776cc4c418fdbc17fc3e3717fd",
+    "git_blob": "ecfc9c63df9f85c23432d86c4249f37f9a4b88d6"
+  },
+  "input": {
+    "proof": {
+      "bytes": 9129,
+      "sha256": "ddd2368de0e9580f99e588226d7d6b5e7a85e531b72ed9705edc5dd35a913997",
+      "git_blob": "d8e1afe8d15131fecd1f572324a2ea011206f1fc"
+    },
+    "solver": {
+      "bytes": 7834,
+      "sha256": "922b9d378bfc9ea434913249cc61b6e841c097514f0a707b6a41aaddf52a5357",
+      "git_blob": "45b70395a82059106f392121391dae87b81a4bd2"
+    },
+    "protocol": {
+      "bytes": 20579,
+      "sha256": "c288e3850c466d422afe45495e2e728392461d2f7558aa6401303fb1290ccb99",
+      "git_blob": "590fde772f9870fb59b51923a19d860117ed83d5"
+    }
+  },
+  "expected": {
+    "bytes": 1701993,
+    "sha256": "26c4a2272c9a27c13d50bffe60987336076f391aa55ff92b785e7719089ce69e",
+    "git_blob": "7244ab15342695f8f14597afebded9ae50f43280"
+  },
+  "contract": {
+    "bytes": 7971,
+    "sha256": "53defb9ecb51adfa9c727796af9caa1f4e8465fbb4e22ca87f452df8cf2a2681",
+    "git_blob": "8c4dadfe37a9c1424ef77e347fe4f224a5c2e02f"
+  },
+  "call": "new Function(checker+';return verifyResourceHamiltonianExact;')()(fullInputTexts,new Function(integrity)())",
+  "serialization": "JSON.stringify(result,null,2)+'\\n'",
+  "history": {
+    "original_proof": "fc0652b9cd72d48d8591dc0d41701dfb477d7162",
+    "independent_original_peer": "aadafde986b77bf092948171b47289804f726882"
+  },
+  "execution": "synchronous pure exact BigInt JavaScript; no H, Python, native, model, provider, HIA or refs"
+}

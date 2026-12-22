@@ -1,0 +1,253 @@
+{
+  "schema": "hepta.finite-joint-gradient-receiver-selfcheck.v1",
+  "passed": true,
+  "checks": 150,
+  "input_pins": {
+    "receiver": {
+      "bytes": 30704,
+      "sha256": "c78de66ca67525b84b3a01d76bcca201a2e2a827f52e3abc7d073b17e36d5508",
+      "git_blob": "5a29c2fb50da9444582abfdd0610e0b1bfe6806f"
+    },
+    "input": {
+      "bytes": 261271,
+      "sha256": "84df9eafbbda1130710ab03e6660d1e0ed131f057f5552dea886a4c680733172",
+      "git_blob": "21d978330609508417bc52b1c2c5fbbb76034b0f"
+    },
+    "request": {
+      "bytes": 315783,
+      "sha256": "44491f78f2da0f56d17a93f95a857cecc83ed1babc9e683a81d6a71b564e9f8c",
+      "git_blob": "bb841e87c09ec84cdd972dc8cee426d42456d76a"
+    },
+    "carrier": {
+      "bytes": 35106,
+      "sha256": "7769664896e516c128a8f4f2dcdd5f9988e14a64bf1789b861187f89135601ff",
+      "git_blob": "228e760a8039e23338bdaba0c800ba5e9c399570"
+    },
+    "oldCarrier": {
+      "bytes": 35106,
+      "sha256": "52d872ef04ddc946d7af2922178cfceb4dadce7dab1232a27649b7b2df8a3d08",
+      "git_blob": "debd058b6820647818202893b8fb13949ec4f3a5"
+    },
+    "tests": {
+      "bytes": 16492,
+      "sha256": "d1f0115e1217df4fab33679596c77e25d492de9fcd71a5f5c1e9312531d19bd8",
+      "git_blob": "d7477f5fb913950a388e2b7f2fd690c38e71af37"
+    },
+    "oldLaunch": {
+      "bytes": 32872,
+      "sha256": "13448641ada654fc184ea02ab8e9aab00384b8634378573515976fee0b723fba",
+      "git_blob": "19db1ea082f9e4225f8287748f2f9cd73ea47409"
+    },
+    "oldStatus": {
+      "bytes": 730,
+      "sha256": "2dac96eab8f052ab98c4f8be203ab1e324c65fdd3e49630958d362e4ff135025",
+      "git_blob": "31f695ae92058bb6a3edddaec2948f21f10d348b"
+    },
+    "oldOutput": {
+      "bytes": 1866,
+      "sha256": "730edba5a4b5421494537c233ec7a6d594c1d0fcbac47fe9de43ca85a0815232",
+      "git_blob": "fe4e163188eff8f4e4df58a4593fe05195c6e0e0"
+    },
+    "oldResult": {
+      "bytes": 79354,
+      "sha256": "b933d3b546e59244cd4e6e50faea2fb9534e408908fd689121a39ae449f26d40",
+      "git_blob": "e42f40d3d93e0b4336dd098ae62ba225110c2eb9"
+    },
+    "oldManifest": {
+      "bytes": 21703,
+      "sha256": "cb271e0f08c609225078f73aa755f3ef29a625b06dfe3f5ff9312319c6dd018b",
+      "git_blob": "81cf51bc9c52aa5da69f096c807f2add4f3751d7"
+    }
+  },
+  "positive_cases": [
+    "base64 ",
+    "base64 AA==",
+    "base64 /w==",
+    "base64 AAA=",
+    "base64 AQID",
+    "base64 AP8BAg==",
+    "UTF8 \"\"",
+    "UTF8 \"ASCII\\n\"",
+    "UTF8 \"反向概率\"",
+    "UTF8 \"😀\"",
+    "UTF8 \"é\"",
+    "UTF8 \"a\\u0000b\"",
+    "synthetic plan is only a retrieval plan",
+    "partial retention never accepts"
+  ],
+  "negative_cases": [
+    {
+      "name": "bad base64 \"A\"",
+      "error": "finite joint native receipt: complete canonical base64 syntax"
+    },
+    {
+      "name": "bad base64 \"AA\"",
+      "error": "finite joint native receipt: complete canonical base64 syntax"
+    },
+    {
+      "name": "bad base64 \"AAA\"",
+      "error": "finite joint native receipt: complete canonical base64 syntax"
+    },
+    {
+      "name": "bad base64 \"A===\"",
+      "error": "finite joint native receipt: complete canonical base64 syntax"
+    },
+    {
+      "name": "bad base64 \"AA=A\"",
+      "error": "finite joint native receipt: complete canonical base64 syntax"
+    },
+    {
+      "name": "bad base64 \"AA==\\n\"",
+      "error": "finite joint native receipt: complete canonical base64 syntax"
+    },
+    {
+      "name": "bad base64 \"AA== \"",
+      "error": "finite joint native receipt: complete canonical base64 syntax"
+    },
+    {
+      "name": "bad base64 \"AB==\"",
+      "error": "finite joint native receipt: base64 zero tail bits"
+    },
+    {
+      "name": "bad base64 \"AAB=\"",
+      "error": "finite joint native receipt: base64 zero tail bits"
+    },
+    {
+      "name": "bad base64 \"====\"",
+      "error": "finite joint native receipt: complete canonical base64 syntax"
+    },
+    {
+      "name": "bad base64 \"!!==\"",
+      "error": "finite joint native receipt: complete canonical base64 syntax"
+    },
+    {
+      "name": "bad UTF8 128",
+      "error": "finite joint native receipt: invalid UTF8 lead"
+    },
+    {
+      "name": "bad UTF8 192,128",
+      "error": "finite joint native receipt: invalid UTF8 lead"
+    },
+    {
+      "name": "bad UTF8 224,128,128",
+      "error": "finite joint native receipt: canonical scalar UTF8"
+    },
+    {
+      "name": "bad UTF8 237,160,128",
+      "error": "finite joint native receipt: canonical scalar UTF8"
+    },
+    {
+      "name": "bad UTF8 244,144,128,128",
+      "error": "finite joint native receipt: canonical scalar UTF8"
+    },
+    {
+      "name": "bad UTF8 226,130",
+      "error": "finite joint native receipt: complete UTF8 sequence"
+    },
+    {
+      "name": "bad UTF8 240,144,128",
+      "error": "finite joint native receipt: complete UTF8 sequence"
+    },
+    {
+      "name": "bad UTF8 226,65,161",
+      "error": "finite joint native receipt: UTF8 continuation"
+    },
+    {
+      "name": "modified frozen input",
+      "error": "finite joint native receipt: unique frozen INPUT and REQUEST"
+    },
+    {
+      "name": "modified frozen request",
+      "error": "finite joint native receipt: unique frozen INPUT and REQUEST"
+    },
+    {
+      "name": "manifest duplicate",
+      "error": "finite joint native receipt: unique bounded manifest file"
+    },
+    {
+      "name": "manifest unsorted",
+      "error": "finite joint native receipt: sorted complete manifest and exact total"
+    },
+    {
+      "name": "manifest traversal",
+      "error": "finite joint native receipt: ordinary relative manifest path"
+    },
+    {
+      "name": "manifest absolute",
+      "error": "finite joint native receipt: ordinary relative manifest path"
+    },
+    {
+      "name": "manifest Git private object",
+      "error": "finite joint native receipt: ordinary relative manifest path"
+    },
+    {
+      "name": "manifest wrong total",
+      "error": "finite joint native receipt: sorted complete manifest and exact total"
+    },
+    {
+      "name": "manifest over file cap",
+      "error": "finite joint native receipt: unique bounded manifest file"
+    },
+    {
+      "name": "actual other-family manifest cannot substitute",
+      "error": "finite joint native receipt: bounded manifest"
+    },
+    {
+      "name": "actual other job cannot substitute even with current-family plan",
+      "error": "finite joint native receipt: actual original job/code/key identity"
+    }
+  ],
+  "synthetic_plan": {
+    "file_count": 52,
+    "known_copy_count": 50,
+    "required_actual_count": 2,
+    "native_execution_accepted": false
+  },
+  "partial_retention": {
+    "schema": "hepta.finite-joint-gradient-preserved-partial-reception.v1",
+    "native_execution_accepted": false,
+    "scientific_result_claimed": false,
+    "automatic_retry_or_replacement": false,
+    "reason": "explicit synthetic partial-reception regression; no actual job",
+    "input_pins": {
+      "input": {
+        "bytes": 261271,
+        "sha256": "84df9eafbbda1130710ab03e6660d1e0ed131f057f5552dea886a4c680733172",
+        "git_blob": "21d978330609508417bc52b1c2c5fbbb76034b0f"
+      },
+      "request": {
+        "bytes": 315783,
+        "sha256": "44491f78f2da0f56d17a93f95a857cecc83ed1babc9e683a81d6a71b564e9f8c",
+        "git_blob": "bb841e87c09ec84cdd972dc8cee426d42456d76a"
+      }
+    },
+    "available_files": [
+      {
+        "path": "partial.log",
+        "bytes": 18,
+        "sha256": "2557f8bb9beb8b209bd8d95b26f71be1c2238310fe17de66a3ae51596b405e11",
+        "git_blob": "7a89af6f348f49a100ed80c4ec8dfb20fb8c573a",
+        "declared_provenance": "actual_H_whole_file"
+      }
+    ],
+    "unverified_or_invalid_files": [
+      {
+        "path": "broken.bin",
+        "error": "finite joint native receipt: base64 zero tail bits"
+      }
+    ],
+    "absent_metadata": [
+      "launch",
+      "status",
+      "output",
+      "result",
+      "manifest"
+    ],
+    "verified_complete_receipt": false,
+    "instruction": "Keep every available original and terminal status under their immutable pins. This diagnostic neither replays the job nor treats an earlier internal success flag as terminal acceptance."
+  },
+  "scope": "Pure JavaScript parser/plan/source/rejection checks only. Synthetic manifest and partial files are not native evidence. The complete success path remains subject to the actual original job and full reception.",
+  "H_calls": 0,
+  "Python_execution": false,
+  "native_execution_accepted": false
+}

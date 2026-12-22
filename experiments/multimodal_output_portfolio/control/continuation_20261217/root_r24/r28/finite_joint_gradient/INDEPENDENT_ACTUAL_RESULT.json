@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.finite-joint-gradient.actual-independent-replay.v1",
+  "passed": true,
+  "independent_semantic_checks": 336,
+  "full_receiver_checks": 4402980,
+  "receiver_count_scope": "Byte/structure/representation checks; not scientific observations, distinct training samples, or additional native tests.",
+  "original_job": "1a29fa8971f-d253-d030",
+  "full_expected_pin": {
+    "bytes": 113585,
+    "sha256": "facb0bdc65b23c961e29aa185c1e2616561cd6fa1586c36bd28214db8d1ba1c4",
+    "git_blob": "2d308d3aae9b1235377eddaeba59f47f0a028c90"
+  },
+  "files": 122,
+  "actual_files": 72,
+  "exact_input_reconstructions": 50,
+  "logical_bytes": 1651087,
+  "graph_summaries": [
+    {
+      "remaining": 1,
+      "arm": "mean",
+      "objective": 0.6532678365022826,
+      "coordinates": 830195,
+      "tensor_pairs": 17,
+      "max_absolute_difference": 0,
+      "all_recorded_native_full_word_identities_equal": true
+    },
+    {
+      "remaining": 1,
+      "arm": "implicit_cubic_q8over9",
+      "objective": 0.5755956004116154,
+      "coordinates": 830195,
+      "tensor_pairs": 17,
+      "max_absolute_difference": 0,
+      "all_recorded_native_full_word_identities_equal": true
+    },
+    {
+      "remaining": 2,
+      "arm": "mean",
+      "objective": 0.5235742228081607,
+      "coordinates": 830195,
+      "tensor_pairs": 17,
+      "max_absolute_difference": 0,
+      "all_recorded_native_full_word_identities_equal": true
+    },
+    {
+      "remaining": 2,
+      "arm": "implicit_cubic_q8over9",
+      "objective": 0.4214441638548652,
+      "coordinates": 830195,
+      "tensor_pairs": 17,
+      "max_absolute_difference": 0,
+      "all_recorded_native_full_word_identities_equal": true
+    }
+  ],
+  "identical_recorded_native_tensor_pairs": 68,
+  "coordinates_per_graph": 830195,
+  "coordinates_across_four_checks": 3320780,
+  "max_finite_difference_error": 1.3007383792285054e-7,
+  "fixed_finite_difference_tolerance": 0.00002,
+  "derivative_independence_scope": "Independent conditional second-moment/cubic cotangents and reverse DAG, composed with the same actual Torch model VJP. It is not an independently implemented low-level model AD engine.",
+  "memory_observations": {
+    "H_requested_memory_max_bytes": 536870912,
+    "after_reported_ru_maxrss_bytes": 550883328,
+    "reported_RSS_at_most_requested_cap": false,
+    "shared_page_or_enforcement_cause_assessed": false
+  },
+  "foundation_encoder_calls": 0,
+  "foundation_encoder_parameter_vjps": 0,
+  "optimizer_calls": 0,
+  "quality_advantage_claimed": false,
+  "full_gradient_bytes_received": false,
+  "H_calls_by_reviewer": 0,
+  "native_or_Python_calls_by_reviewer": 0,
+  "ref_changes_by_reviewer": 0
+}

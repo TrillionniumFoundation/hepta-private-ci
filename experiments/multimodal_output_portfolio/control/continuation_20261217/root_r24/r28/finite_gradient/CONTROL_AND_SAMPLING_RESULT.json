@@ -1,0 +1,408 @@
+{
+  "schema": "hepta.finite-control-ties-and-sampling-bias.v1",
+  "passed": true,
+  "checks": 30,
+  "fixed_control_envelope": {
+    "positive_direction": {
+      "value": [
+        "1",
+        "2"
+      ],
+      "active": [
+        "left",
+        "right"
+      ],
+      "directional_derivative": [
+        "1",
+        "4"
+      ],
+      "classical_gradient_available": false,
+      "gradient": null,
+      "active_gradients": [
+        {
+          "id": "left",
+          "gradient": [
+            [
+              "1",
+              "4"
+            ]
+          ]
+        },
+        {
+          "id": "right",
+          "gradient": [
+            [
+              "-1",
+              "4"
+            ]
+          ]
+        }
+      ],
+      "assumptions": "finite fixed feasible controls and C1 branch values at this point; no parameter-dependent action set or shared-policy relaxation"
+    },
+    "negative_direction": {
+      "value": [
+        "1",
+        "2"
+      ],
+      "active": [
+        "left",
+        "right"
+      ],
+      "directional_derivative": [
+        "1",
+        "4"
+      ],
+      "classical_gradient_available": false,
+      "gradient": null,
+      "active_gradients": [
+        {
+          "id": "left",
+          "gradient": [
+            [
+              "1",
+              "4"
+            ]
+          ]
+        },
+        {
+          "id": "right",
+          "gradient": [
+            [
+              "-1",
+              "4"
+            ]
+          ]
+        }
+      ],
+      "assumptions": "finite fixed feasible controls and C1 branch values at this point; no parameter-dependent action set or shared-policy relaxation"
+    },
+    "unique": {
+      "value": [
+        "3",
+        "4"
+      ],
+      "active": [
+        "a"
+      ],
+      "directional_derivative": [
+        "-2",
+        "1"
+      ],
+      "classical_gradient_available": true,
+      "gradient": [
+        [
+          "-2",
+          "3"
+        ]
+      ],
+      "active_gradients": [
+        {
+          "id": "a",
+          "gradient": [
+            [
+              "-2",
+              "3"
+            ]
+          ]
+        }
+      ],
+      "assumptions": "finite fixed feasible controls and C1 branch values at this point; no parameter-dependent action set or shared-policy relaxation"
+    },
+    "common_gradient": {
+      "value": [
+        "1",
+        "2"
+      ],
+      "active": [
+        "a",
+        "b"
+      ],
+      "directional_derivative": [
+        "-1",
+        "1"
+      ],
+      "classical_gradient_available": true,
+      "gradient": [
+        [
+          "1",
+          "3"
+        ]
+      ],
+      "active_gradients": [
+        {
+          "id": "a",
+          "gradient": [
+            [
+              "1",
+              "3"
+            ]
+          ]
+        },
+        {
+          "id": "b",
+          "gradient": [
+            [
+              "1",
+              "3"
+            ]
+          ]
+        }
+      ],
+      "assumptions": "finite fixed feasible controls and C1 branch values at this point; no parameter-dependent action set or shared-policy relaxation"
+    },
+    "exact_finite_differences": [
+      {
+        "epsilon": [
+          "1",
+          "16"
+        ],
+        "positive_direction": [
+          "1",
+          "4"
+        ],
+        "negative_direction": [
+          "1",
+          "4"
+        ],
+        "centered_difference": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "epsilon": [
+          "1",
+          "256"
+        ],
+        "positive_direction": [
+          "1",
+          "4"
+        ],
+        "negative_direction": [
+          "1",
+          "4"
+        ],
+        "centered_difference": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "epsilon": [
+          "1",
+          "65536"
+        ],
+        "positive_direction": [
+          "1",
+          "4"
+        ],
+        "negative_direction": [
+          "1",
+          "4"
+        ],
+        "centered_difference": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "epsilon": [
+          "1",
+          "16777216"
+        ],
+        "positive_direction": [
+          "1",
+          "4"
+        ],
+        "negative_direction": [
+          "1",
+          "4"
+        ],
+        "centered_difference": [
+          "0",
+          "1"
+        ]
+      }
+    ]
+  },
+  "sample_law": {
+    "kind": "two independent Bernoulli outputs",
+    "p": [
+      "1",
+      "2"
+    ],
+    "kappa": [
+      "1",
+      "4"
+    ],
+    "outcomes": [
+      {
+        "sample": "00",
+        "probability": [
+          "1",
+          "4"
+        ],
+        "unbiased_variance": [
+          "0",
+          "1"
+        ],
+        "CE": [
+          "0",
+          "1"
+        ]
+      },
+      {
+        "sample": "11",
+        "probability": [
+          "1",
+          "4"
+        ],
+        "unbiased_variance": [
+          "0",
+          "1"
+        ],
+        "CE": [
+          "1",
+          "1"
+        ]
+      },
+      {
+        "sample": "01 or 10",
+        "probability": [
+          "1",
+          "2"
+        ],
+        "unbiased_variance": [
+          "1",
+          "2"
+        ],
+        "CE": [
+          "3",
+          "8"
+        ]
+      }
+    ]
+  },
+  "exact_mean_CE": [
+    "7",
+    "16"
+  ],
+  "true_CE": [
+    "7",
+    "16"
+  ],
+  "inverse_intervals_120bit": {
+    "true_NDU": [
+      [
+        "32240187440759253632296697840017171",
+        "83076749736557242056487941267521536"
+      ],
+      [
+        "515842999052148058116747165440274737",
+        "1329227995784915872903807060280344576"
+      ]
+    ],
+    "inverse_one": [
+      [
+        "1168978918551688554044091729593991131",
+        "1329227995784915872903807060280344576"
+      ],
+      [
+        "292244729637922138511022932398497783",
+        "332306998946228968225951765070086144"
+      ]
+    ],
+    "inverse_mixed_CE": [
+      [
+        "221197692743356098699615786476419189",
+        "664613997892457936451903530140172288"
+      ],
+      [
+        "442395385486712197399231572952838379",
+        "1329227995784915872903807060280344576"
+      ]
+    ]
+  },
+  "plug_in_objective_interval": [
+    [
+      "2053769689525112948842554875499667887",
+      "5316911983139663491615228241121378304"
+    ],
+    [
+      "1026884844762556474421277437749833945",
+      "2658455991569831745807614120560689152"
+    ]
+  ],
+  "plug_in_objective_bias_interval": [
+    [
+      "-9602306683479283624433786261431061",
+      "5316911983139663491615228241121378304"
+    ],
+    [
+      "-4801153341739641812216893130715527",
+      "2658455991569831745807614120560689152"
+    ]
+  ],
+  "true_gradient_interval": [
+    [
+      "113078212145816597093331040047546785012958969400039613319782796882727665664",
+      "128011270663057014997151393213058938913656118110085646100532395655189881379"
+    ],
+    [
+      "441711766194596082395824375185729628956870974218904739530401550323154944",
+      "500044026027566464832622629738511480119379141077237334968093408838079035"
+    ]
+  ],
+  "plug_in_gradient_interval": [
+    [
+      "1168978918551688554044091729593991131",
+      "1329227995784915872903807060280344576"
+    ],
+    [
+      "292244729637922138511022932398497783",
+      "332306998946228968225951765070086144"
+    ]
+  ],
+  "plug_in_gradient_bias_interval": [
+    [
+      "-2594720919521257061711583280194929588477832506082657118569056583997552218685176726760921075014698890945159",
+      "664672518520842479958466337675727270464698702707584597241025455217535088848468119132265868900093019721564160"
+    ],
+    [
+      "-166062138849360451949541329932475460755249227863376695079625975201954167401382379277166684855515846946476859",
+      "42539041185333918717341845611246545310769226406940064755849631866456407890334728226197023938280296308671512576"
+    ]
+  ],
+  "one_sample_objective_bias_interval": [
+    [
+      "137292920447392437810597398713441657",
+      "2658455991569831745807614120560689152"
+    ],
+    [
+      "34323230111848109452649349678360415",
+      "664613997892457936451903530140172288"
+    ]
+  ],
+  "ordinary_terminal_reward_score_gradient_bias_interval": [
+    [
+      "58332259832970382436798254552781851162508166858332595437691858514924091",
+      "500044026027566464832622629738511480119379141077237334968093408838079035"
+    ],
+    [
+      "14933058517240417903820353165512153900697148710046032780749598772462215715",
+      "128011270663057014997151393213058938913656118110085646100532395655189881379"
+    ]
+  ],
+  "expected_rejections": [
+    "duplicate controls",
+    "out-of-cube",
+    "zero denominator",
+    "shape mismatch"
+  ],
+  "full_actual_decoder_native_execution": false,
+  "unbiased_learned_critic_or_Monte_Carlo_inverse_claim": false,
+  "no_change_to_frozen_R3": true,
+  "H_calls": 0,
+  "ref_changes": 0
+}

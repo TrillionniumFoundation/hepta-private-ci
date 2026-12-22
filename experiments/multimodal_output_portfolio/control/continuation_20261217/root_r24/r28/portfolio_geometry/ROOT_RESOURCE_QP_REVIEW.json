@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.resource-hamiltonian.root-review.v1",
+  "passed": true,
+  "complete_expected_byte_equal": true,
+  "assertions": 7247,
+  "summary": {
+    "cases": 10,
+    "PSD_optimal_cases": 9,
+    "non_PSD_rejected_cases": 1,
+    "enumerated_supports": 123,
+    "singular_supports": 22,
+    "accepted_supports": 13,
+    "PSD_grid_points": 1329,
+    "non_PSD_grid_points": 165
+  },
+  "input_pins": {
+    "proof": {
+      "bytes": 9129,
+      "sha256": "ddd2368de0e9580f99e588226d7d6b5e7a85e531b72ed9705edc5dd35a913997",
+      "git_blob": "d8e1afe8d15131fecd1f572324a2ea011206f1fc"
+    },
+    "solver": {
+      "bytes": 7834,
+      "sha256": "922b9d378bfc9ea434913249cc61b6e841c097514f0a707b6a41aaddf52a5357",
+      "git_blob": "45b70395a82059106f392121391dae87b81a4bd2"
+    },
+    "protocol": {
+      "bytes": 20579,
+      "sha256": "c288e3850c466d422afe45495e2e728392461d2f7558aa6401303fb1290ccb99",
+      "git_blob": "590fde772f9870fb59b51923a19d860117ed83d5"
+    }
+  },
+  "result": {
+    "bytes": 1701993,
+    "sha256": "26c4a2272c9a27c13d50bffe60987336076f391aa55ff92b785e7719089ce69e",
+    "git_blob": "7244ab15342695f8f14597afebded9ae50f43280"
+  },
+  "mathematical_review": [
+    "Direct expansion yields K=lambda Gi'g g'Gj - tr(Gi'H Gj)/2",
+    "H negative semidefinite is sufficient for K PSD; scalar future-value curvature changes effective risk coefficient",
+    "KKT gap identity proves continuous optimum; finite grid is not the optimality proof",
+    "PSD compact positive-cost feasible set has a minimum-support optimum with nonsingular bordered system",
+    "All principal minors PSD criterion and rational pivot/rank/determinant agreement inspected",
+    "Sole positive-cost equality differs from added budget on simplex; normalization retained in latter",
+    "Affine floor transformation includes both constant and shifted linear terms",
+    "Negative-definite K=-I/16 fails PSD route; stationary center is not maximum"
+  ],
+  "limitations": {
+    "maximum_resources": 4,
+    "arithmetic": "normalized exact BigInt rationals",
+    "numerical_conditioning_verified": false,
+    "HIA_executed": false,
+    "global_neural_policy_optimality_proved": false,
+    "full_continuous_time_value_PDE_solved": false,
+    "actual_model_performance_claim": false,
+    "proposed_control_process_not_existing_fixture": true
+  }
+}

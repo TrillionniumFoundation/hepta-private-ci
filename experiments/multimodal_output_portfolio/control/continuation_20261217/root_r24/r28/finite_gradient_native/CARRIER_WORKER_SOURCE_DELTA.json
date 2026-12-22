@@ -1,0 +1,155 @@
+{
+  "schema": "hepta.finite-joint-gradient-native-carrier-derivation.v1",
+  "base_actual_acceptance": "a755ad1e7974a30d17ffaa7185fd614c2a68e524",
+  "base_carrier": "e84fa394b581f5e3199a478ceed8681fcb2e20af",
+  "base_worker": "d3f1e9c023e6d45938c42589bcdb941842ba9141",
+  "carrier_after": {
+    "bytes": 35106,
+    "sha256": "7769664896e516c128a8f4f2dcdd5f9988e14a64bf1789b861187f89135601ff",
+    "git_blob": "228e760a8039e23338bdaba0c800ba5e9c399570",
+    "normal_fullfetch": true
+  },
+  "worker_after": {
+    "bytes": 10253,
+    "sha256": "7f18964cf492b51896e9a9cf5b91bf6a3c4fe6b8fcf1e1ed82525c57807f9c20",
+    "git_blob": "868b95bff11462715ac0aad0d38fafffb09e5c82",
+    "normal_fullfetch": true
+  },
+  "carrier_edits": [
+    {
+      "before": "\"\"\"Bounded actual qualification of the new public-state/credit bridge.\n\nThe isolated old_* arm is a synthetic mutation control, not an old product.\nOnly the original fusion test calls real NeuralMedia.initial. Encoder and R3\nforward/optimization calls remain zero. No package installation or ref writes.\n\"\"\"\n",
+      "after": "\"\"\"Bounded actual-source finite joint-gradient functional qualification.\n\nThe old_* control explicitly detaches the new output probability graph.\nActual original model/codec/flow/operator methods run on declared sparse/media\nfixtures; no historical model cohort, foundation encoder or quality study runs.\n\"\"\"\n",
+      "count": 1
+    },
+    {
+      "before": "ndu-public-state-credit-native-v1",
+      "after": "ndu-finite-joint-gradient-native-v1",
+      "count": 1
+    },
+    {
+      "before": "hepta.public-state-credit.",
+      "after": "hepta.finite-joint-gradient.",
+      "count": 3
+    },
+    {
+      "before": "def run_python(label):\n    arm = \"after\" if label == \"after\" else \"control\"\n    rc, out, err = capture(\"python_\" + label,\n        [cfg[\"torch_python\"][\"path\"], \"-I\", \"-B\", str(ROOT / \"WORKER.py\"),\n         label, pin(raw_input)[\"sha256\"]], ROOT / arm, 45)\n    raw_report = read_regular(ROOT / (\"python_\" + label + \".RESULT.json\"))\n    report = json.loads(raw_report)\n    ids = cfg[\"python_plans\"][label][\"tests\"]\n    expected_rc = 1 if label == \"old_negative\" else 0\n    need(rc == report[\"worker_exit_code\"] == expected_rc, \"actual worker semantic exit\")\n    need(report[\"phase\"] == label and report[\"arm\"] == arm and\n         report[\"input_sha256\"] == pin(raw_input)[\"sha256\"], \"actual worker input binding\")\n    need(report[\"runtime\"] == cfg[\"runtime_expected\"], \"qualified actual Torch metadata\")\n    need(report[\"collected_ids\"] == cfg[\"python_all_ids\"] and report[\"requested_ids\"] == ids\n         and report[\"testsRun\"] == len(ids), \"exact collection and methods run\")\n    need(len(report[\"affinity\"]) == 1 and report[\"nice\"] >= 15,\n         \"one-affinity nice15 actual worker\")\n    for key, requested in ((\"AS\", (1073741824, 1073741824)), (\"CPU\", (45, 46)),\n                           (\"FSIZE\", (SPOOL_LIMIT, SPOOL_LIMIT)), (\"NOFILE\", (256, 256)),\n                           (\"CORE\", (0, 0))):\n        actual = report[\"actual_limits\"][key]\n        need(len(actual) == 2 and all(type(v) is int and 0 <= v <= cap\n             for v, cap in zip(actual, requested)), \"actual inherited resource ceiling \" + key)\n    assert_zero_scope(report)\n    need(set(report[\"module_origins\"]) == set(cfg[\"python_modules\"]), \"whole source-origin map\")\n    identities = {row[\"path\"]: expected(row) for row in cfg[\"expected_sources\"][arm]}\n    for name, relative in cfg[\"python_modules\"].items():\n        origin = report[\"module_origins\"][name]\n        need(origin == {\"path\": str(ROOT / arm / relative), **identities[relative]},\n             \"actual imported whole module identity \" + name)\n    lines = out.decode().splitlines()\n    need(len(lines) == 1, \"one complete worker publication line\")\n    summary = json.loads(lines[0])\n    need(summary == {\"phase\": label, \"report\": pin(raw_report), \"testsRun\": len(ids),\n                     \"wasSuccessful\": label != \"old_negative\"}, \"whole worker result/readback binding\")\n    events = report[\"events\"]\n    need([e[\"id\"] for e in events if e[\"event\"] == \"start\"] == ids and\n         [e[\"id\"] for e in events if e[\"event\"] == \"stop\"] == ids,\n         \"all exact methods start and stop\")\n    need(report[\"skips\"] == report[\"expected_failures\"] == report[\"unexpected_successes\"] == 0\n         and not [e for e in events if e[\"event\"] in\n                  (\"error\", \"skip\", \"expected_failure\", \"unexpected_success\")],\n         \"no import/runtime/skip errors count as semantic negatives\")\n    subtests = [e for e in events if e[\"event\"] == \"subtest\"]\n    failures = [e for e in events if e[\"event\"] == \"failure\"]\n    if label == \"old_negative\":\n        need(not report[\"wasSuccessful\"] and report[\"successes\"] == 0 and\n             report[\"failures\"] == 3 and report[\"errors\"] == 0 and\n             [e[\"id\"] for e in failures] == ids[:2], \"two direct and one subtest semantic failure\")\n        for event, witness in zip(failures, cfg[\"failure_trace_witnesses\"], strict=True):\n            need(event[\"exception_type\"] == \"AssertionError\" and\n                 \" == \" in event[\"exception_message\"] and witness in event[\"traceback\"] and\n                 \"test_public_state_encoder_bridge.py\" in event[\"traceback\"],\n                 \"negative control reached the specific public-state assertion\")\n        need([e[\"parameters\"] for e in subtests] ==\n             [{\"reason\": reason} for reason in cfg[\"subtest_reasons\"]] and\n             all(e[\"id\"] == ids[2] for e in subtests), \"all three actual tape subtests\")\n        bad = subtests[0]\n        need(not bad[\"successful\"] and bad[\"exception_type\"] == \"AssertionError\" and\n             bad[\"exception_message\"] == \"ValueError not raised\" and\n             \"assertRaisesRegex(ValueError\" in bad[\"traceback\"] and\n             all(e[\"successful\"] for e in subtests[1:]),\n             \"cache-credit mutation alone defeats its declared semantic rejection\")\n    else:\n        need(report[\"wasSuccessful\"] and report[\"failures\"] == report[\"errors\"] == 0 and\n             report[\"successes\"] == len(ids) and not failures and\n             [e[\"id\"] for e in events if e[\"event\"] == \"success\"] == ids,\n             \"all actual selected methods pass\")\n        need(len(subtests) == (3 if label == \"after\" else 0) and\n             all(e[\"successful\"] for e in subtests), \"exact successful subtest count\")\n        if label == \"after\":\n            need([e[\"parameters\"] for e in subtests] ==\n                 [{\"reason\": reason} for reason in cfg[\"subtest_reasons\"]],\n                 \"all three after tape rejections executed\")\n    result[\"python_\" + label] = report\n    return report\n\n",
+      "after": "def run_python(label):\n    arm = \"after\" if label == \"after\" else \"control\"\n    rc, out, err = capture(\"python_\" + label,\n        [cfg[\"torch_python\"][\"path\"], \"-I\", \"-B\", str(ROOT / \"WORKER.py\"),\n         label, pin(raw_input)[\"sha256\"]], ROOT / arm, 45)\n    raw_report = read_regular(ROOT / (\"python_\" + label + \".RESULT.json\"))\n    report = json.loads(raw_report)\n    ids = cfg[\"python_plans\"][label][\"tests\"]\n    expected_rc = 1 if label == \"old_negative\" else 0\n    need(rc == report[\"worker_exit_code\"] == expected_rc, \"actual worker semantic exit\")\n    need(report[\"phase\"] == label and report[\"arm\"] == arm and\n         report[\"input_sha256\"] == pin(raw_input)[\"sha256\"], \"actual worker input binding\")\n    need(report[\"runtime\"] == cfg[\"runtime_expected\"], \"qualified actual Torch metadata\")\n    need(report[\"collected_ids\"] == cfg[\"python_all_ids\"] and report[\"requested_ids\"] == ids\n         and report[\"testsRun\"] == len(ids), \"exact collection and methods run\")\n    need(len(report[\"affinity\"]) == 1 and report[\"nice\"] >= 15,\n         \"one-affinity nice15 actual worker\")\n    for key, requested in ((\"AS\", (1073741824, 1073741824)), (\"CPU\", (45, 46)),\n                           (\"FSIZE\", (SPOOL_LIMIT, SPOOL_LIMIT)), (\"NOFILE\", (256, 256)),\n                           (\"CORE\", (0, 0))):\n        actual = report[\"actual_limits\"][key]\n        need(len(actual) == 2 and all(type(v) is int and 0 <= v <= cap\n             for v, cap in zip(actual, requested)), \"actual inherited resource ceiling \" + key)\n    assert_zero_scope(report)\n    need(report[\"historical_model_or_quality_study\"] is False and\n         report[\"full_gradient_words_native_hashed_not_copied\"] is True,\n         \"functional-only scope and explicit gradient-copy boundary\")\n    need(set(report[\"module_origins\"]) == set(cfg[\"python_modules\"]), \"whole source-origin map\")\n    identities = {row[\"path\"]: expected(row) for row in cfg[\"expected_sources\"][arm]}\n    compiled = [{\"path\": row[\"path\"], **expected(row)} for row in cfg[\"expected_sources\"][arm]]\n    need(report[\"compiled_sources\"] == compiled, \"all seven complete sources actually compiled by selected Python\")\n    for name, relative in cfg[\"python_modules\"].items():\n        origin = report[\"module_origins\"][name]\n        need(origin == {\"path\": str(ROOT / arm / relative), **identities[relative]},\n             \"actual imported whole module identity \" + name)\n    lines = out.decode().splitlines()\n    need(len(lines) == 1, \"one complete worker publication line\")\n    summary = json.loads(lines[0])\n    need(summary == {\"phase\": label, \"report\": pin(raw_report), \"testsRun\": len(ids),\n                     \"wasSuccessful\": label != \"old_negative\"}, \"whole worker result/readback binding\")\n    events = report[\"events\"]\n    need([e[\"id\"] for e in events if e[\"event\"] == \"start\"] == ids and\n         [e[\"id\"] for e in events if e[\"event\"] == \"stop\"] == ids,\n         \"all exact methods start and stop\")\n    need(report[\"skips\"] == report[\"expected_failures\"] == report[\"unexpected_successes\"] == 0\n         and not [e for e in events if e[\"event\"] in\n                  (\"error\", \"skip\", \"expected_failure\", \"unexpected_success\", \"subtest\")],\n         \"no compilation/runtime/skip errors count as semantic negatives\")\n    failures = [e for e in events if e[\"event\"] == \"failure\"]\n    if label == \"old_negative\":\n        need(not report[\"wasSuccessful\"] and report[\"successes\"] == 0 and\n             report[\"failures\"] == 3 and report[\"errors\"] == 0 and\n             [e[\"id\"] for e in failures] == ids, \"three actual specified detach failures\")\n        for event in failures:\n            need(event[\"exception_type\"] == \"AssertionError\" and\n                 event[\"exception_message\"] == \"TOTAL_PROBABILITY_GRAPH_DETACHED\" and\n                 'test.fail(\"TOTAL_PROBABILITY_GRAPH_DETACHED\")' in event[\"traceback\"] and\n                 \"test_finite_joint_gradient.py\" in event[\"traceback\"],\n                 \"synthetic negative reached the exact missing probability-graph assertion\")\n    else:\n        need(report[\"wasSuccessful\"] and report[\"failures\"] == report[\"errors\"] == 0 and\n             report[\"successes\"] == len(ids) and not failures and\n             [e[\"id\"] for e in events if e[\"event\"] == \"success\"] == ids,\n             \"all actual selected methods pass\")\n    observations = report[\"observations\"]\n    need(type(observations) is list and len(observations) == (9 if label == \"after\" else 2 if label == \"old_negative\" else 4),\n         \"all exact functional observations retained\")\n    first, second = observations[:2]\n    need(first[\"kind\"] == \"public_catalogue_frozen_before_reference_targets\" and\n         first[\"target_or_model_arguments_to_constructor\"] == 0 and\n         first[\"TRAIN_or_EVAL_cohort\"] is False and first[\"historical_checkpoint\"] is False and\n         second[\"kind\"] == \"identity_reference_targets_created_after_catalogue\",\n         \"actual declared public fixture frozen before identity-reference target construction\")\n    names = [\"catalogue_\" + tag + \".\" + ext for tag in (\"a\", \"b\") for ext in (\"txt\", \"png\", \"wav\", \"avi\")]\n    need([row[\"path\"] for row in first[\"files\"]] == names, \"all eight complete emitted original-codec files\")\n    for row in first[\"files\"]:\n        path = ROOT / (\"fixture_\" + label) / row[\"path\"]\n        body = read_regular(path, 32768)\n        need(pin(body) == expected(row), \"actual emitted full functional media identity\")\n    need(first[\"support_bytes\"] == 4 * sum(row[\"bytes\"] for row in first[\"files\"]) <= 1024 * 1024,\n         \"whole repeated four-allocation support byte count\")\n    expected_support = [[row[\"sha256\"] for row in first[\"files\"][:4]],\n                        [row[\"sha256\"] for row in first[\"files\"][4:]]]\n    need(first[\"support_pins\"] == [expected_support] * 4, \"all declared joint support rows match actual complete bytes\")\n    need(second[\"quality\"] == cfg[\"fixture_quality\"] and\n         second[\"actual_payoff_Q32\"] == cfg[\"fixture_payoff_Q32\"],\n         \"independent exact original-codec quality and Q32 fixture values\")\n    need(report[\"full_graph_call_tallies\"] == cfg[\"functional_call_tallies\"][label],\n         \"all complete one/two-budget graph loops ran with declared source counters\")\n    if label == \"after\":\n        need([row[\"kind\"] for row in observations[2:]] ==\n             [\"actual_original_head_and_operator\", \"public_support_and_exact_cube\"] +\n             [\"complete_actual_finite_graph\"] * 4 + [\"actual_shared_policy_finite_differences\"],\n             \"actual direct operator, all four full graphs and shared-policy differences\")\n        direct = observations[2]\n        need(direct[\"all4_heads_zero_and_plus1_checked\"] is True and\n             direct[\"exact_expected\"] == [\"-40\", \"291\"] and direct[\"missing_dp\"] == [\"-104\", \"291\"] and\n             abs(direct[\"actual_dy_dp\"] + 40 / 291) <= 2e-14, \"actual real local dy plus dp derivative\")\n        for row, pair in zip(observations[4:8], cfg[\"full_graph_cases\"], strict=True):\n            need([row[\"remaining\"], row[\"arm\"]] == pair and\n                 row[\"decisions\"] == (1 if pair[0] == 1 else 9) and\n                 row[\"joint_edges\"] == (9 if pair[0] == 1 else 81) and\n                 row[\"terminal_paths\"] == (9 if pair[0] == 1 else 73) and\n                 row[\"external_weight\"] == [1, 8] and row[\"parameter_bytes_unchanged\"] is True and\n                 row[\"foundation_encoder_calls\"] == 0 and row[\"embedding_is_only_an_input_leaf\"] is True,\n                 \"same real finite graph and single root weight\")\n            need(row[\"full_gradient_words_native_hashed\"] is True and row[\"full_gradient_words_copied\"] is False,\n                 \"full gradients checked natively but not claimed copied\")\n            need([(p[\"name\"], p[\"shape\"]) for p in row[\"parameter_comparisons\"]] ==\n                 [(p[\"name\"], p[\"shape\"]) for p in cfg[\"selected_parameters\"]],\n                 \"all original shared parameter tensors and one input tensor\")\n            for got, wanted in zip(row[\"parameter_comparisons\"], cfg[\"selected_parameters\"], strict=True):\n                need(0 <= got[\"max_absolute_error\"] <= got[\"fixed_allowance\"] ==\n                     2e-7 + 2e-5 * got[\"max_actual_magnitude\"], \"original fixed complete-gradient tolerance\")\n                for key in (\"automatic_full_words\", \"manual_full_words\"):\n                    need(got[key][\"bytes\"] == wanted[\"bytes\"] and\n                         re.fullmatch(\"[0-9a-f]{64}\", got[key][\"sha256\"]) and\n                         re.fullmatch(\"[0-9a-f]{40}\", got[key][\"git_blob\"]), \"whole native gradient word identity\")\n            need(set(row[\"group_magnitudes\"]) == set(cfg[\"nonzero_gradient_groups\"]) and\n                 all(v > 0 for v in row[\"group_magnitudes\"].values()), \"all actual model groups receive credit\")\n        last = observations[-1]\n        need(last[\"same_parameter_used_at_both_levels\"] is True and last[\"parameter_bytes_restored\"] is True\n             and last[\"uniform_F32_error_bound_claimed\"] is False, \"actual shared-policy finite difference scope\")\n        expected_fd = [(arm, epsilon) for arm in (\"mean\", \"implicit_cubic_q8over9\") for epsilon in (1 / 256, 1 / 1024)]\n        need([(r[\"arm\"], r[\"epsilon\"]) for r in last[\"records\"]] == expected_fd,\n             \"all four fixed native centered differences\")\n        for row in last[\"records\"]:\n            need(abs(row[\"analytic\"]) > 1e-4 and row[\"fixed_tolerance\"] == 2e-5 and\n                 row[\"absolute_error\"] == abs(row[\"centered_difference\"] - row[\"analytic\"]) <= 2e-5,\n                 \"unchanged finite difference guard\")\n    result[\"python_\" + label] = report\n    return report\n\n",
+      "count": 1
+    },
+    {
+      "before": "cb107079c106bf3205796f3cc885c700461cd31e",
+      "after": "f27d63209c5601b81c92fa93477acf9b13475961",
+      "count": 1
+    },
+    {
+      "before": "\"final unchanged bridge delivery\"",
+      "after": "\"final complete-gradient source delivery\"",
+      "count": 1
+    },
+    {
+      "before": "len(cfg[\"baseline_sources\"]) == 2",
+      "after": "len(cfg[\"baseline_sources\"]) == 5",
+      "count": 1
+    },
+    {
+      "before": "\"exact model/codec, formatter, bridge/test and observed runtime closure\"",
+      "after": "\"exact five original modules, formatter, adapter/test and observed runtime closure\"",
+      "count": 1
+    },
+    {
+      "before": "len(delta[\"edits\"]) == 2",
+      "after": "len(delta[\"edits\"]) == 1",
+      "count": 1
+    },
+    {
+      "before": "bridge_row",
+      "after": "adapter_row",
+      "count": 4
+    },
+    {
+      "before": "\"new opt-in API and its original prepared tests\"",
+      "after": "\"new finite joint-law API and its five frozen functional methods\"",
+      "count": 1
+    },
+    {
+      "before": "\"unchanged actual model codec and formatting support\"",
+      "after": "\"unchanged actual model codec preference allocation and formatting support\"",
+      "count": 1
+    },
+    {
+      "before": "\"Real NeuralMedia.initial only in the original fusion method with its prepared sparse fixture. Five method kinds; no frozen study, bank, real encoder or model CLI run. The old_* naming denotes explicit synthetic mutation controls.\"",
+      "after": "\"Five function methods on the unchanged actual original model/codecs/allocation/preference using explicit sparse and full-byte media fixtures. Full one/two-step mean/NDU probability graphs, shared derivatives and finite differences. No historical checkpoint, TRAIN/EVAL cohort, theta-ball qualification, foundation encoder, optimizer or scientific gain. old_* names denote the explicit detach mutation.\"",
+      "count": 1
+    },
+    {
+      "before": "for directory in (\"original\", \"control\", \"after\", \"formatted\", \"diffs\"):",
+      "after": "for directory in (\"original\", \"control\", \"after\", \"formatted\", \"diffs\",\n                      \"fixture_old_positive\", \"fixture_old_negative\", \"fixture_after\"):",
+      "count": 1
+    },
+    {
+      "before": "\"Whole original model/codec, unchanged bridge/tests, explicit synthetic negative control and delta, all imported arm files, full worker reports, stdout/stderr, actual formatter postimages/diffs, carrier/input retained. Private Git objects and temporary cache directories are outside the evidence manifest.\"",
+      "after": "\"Whole five original modules, new adapter/tests, explicit synthetic detach control/delta, all imported arm files, all three eight-file actual-codec fixture sets, full worker reports, stdout/stderr, actual formatter postimages/diffs and carrier/input retained. Whole parameter gradients are compared and hashed natively but not copied; no claim all gradient tensor bytes were received. Private Git objects and temporary cache directories are outside the evidence manifest.\"",
+      "count": 1
+    }
+  ],
+  "worker_edits": [
+    {
+      "before": "\"\"\"Native five-method qualification of the new opt-in state/credit bridge.\n\nOnly the fusion method calls the unchanged real NeuralMedia.initial.\nThe prepared sparse adapter/unit fixture is not a trained encoder or a model run.\nThe control arm is a synthetic mutation, never a historical R3 implementation.\n\"\"\"\n",
+      "after": "\"\"\"Bounded functional qualification of the full finite joint-law graph.\n\nUses actual original modules and explicit sparse/valid-media fixtures only.\nNo historical checkpoint, TRAIN/EVAL cohort, theta-ball, foundation encoder or\nscientific improvement is claimed. Control deliberately detaches probabilities.\n\"\"\"\n",
+      "count": 1
+    },
+    {
+      "before": "ndu-public-state-credit-native-v1",
+      "after": "ndu-finite-joint-gradient-native-v1",
+      "count": 1
+    },
+    {
+      "before": "hepta.public-state-credit.native-input.v1",
+      "after": "hepta.finite-joint-gradient.native-input.v1",
+      "count": 1
+    },
+    {
+      "before": "for row in cfg[\"expected_sources\"][arm]:",
+      "after": "compiled_sources = []\nfor row in cfg[\"expected_sources\"][arm]:",
+      "count": 1
+    },
+    {
+      "before": "    need(pin(read_bounded(path, 2 * 1024 * 1024)) ==\n         {key: row[key] for key in (\"bytes\", \"sha256\", \"git_blob\")}, \"exact source identity\")",
+      "after": "    body = read_bounded(path, 2 * 1024 * 1024)\n    need(pin(body) == {key: row[key] for key in (\"bytes\", \"sha256\", \"git_blob\")}, \"exact source identity\")\n    compile(body, str(path), \"exec\", dont_inherit=True)\n    compiled_sources.append({\"path\": row[\"path\"], **pin(body)})",
+      "count": 1
+    },
+    {
+      "before": "tests = sys.modules[\"test_public_state_encoder_bridge\"]\noriginal = sys.modules[\"neural_media_model\"]\nbridge = sys.modules[\"public_state_encoder_bridge\"]\nneed(tests.original is original and tests.bridge is bridge and tests.torch is torch\n     and original.codec is sys.modules[\"neural_media_codecs\"], \"actual unchanged module connections\")\nneed(original.NeuralMedia.initial.__module__ == \"neural_media_model\",\n     \"original fusion method retained without a wrapper\")\n",
+      "after": "tests = sys.modules[\"test_finite_joint_gradient\"]\noriginal = sys.modules[\"neural_media_model\"]\nadapter = sys.modules[\"actual_joint_catalogue_adapter\"]\njoint = sys.modules[\"joint_core\"]\ninterface = sys.modules[\"allocation_interface\"]\ncodec = sys.modules[\"neural_media_codecs\"]\nndu = sys.modules[\"actual_ndu_assessment\"]\nneed(tests.original is original and tests.adapter is adapter and tests.joint is joint\n     and tests.interface is interface and tests.codec is codec and tests.ndu is ndu,\n     \"all actual adjacent test dependencies\")\nneed(original.codec is joint.codec is interface.codec is codec\n     and joint.original is interface.original is original\n     and joint.ndu is interface.ndu is ndu and interface.joint is joint\n     and tests.torch is original.torch is joint.torch is interface.torch is torch,\n     \"one connected actual model codec allocation and preference implementation\")\nneed(original.NeuralMedia.initial.__module__ == original.NeuralMedia.head.__module__ == \"neural_media_model\"\n     and joint.proxy_ce.__module__ == \"joint_core\" and interface.control.__module__ == \"allocation_interface\",\n     \"unchanged actual operators, no substituted or wrapped implementations\")\n",
+      "count": 1
+    },
+    {
+      "before": "\"exact five original prepared methods\"",
+      "after": "\"exact five full-gradient functional methods\"",
+      "count": 1
+    },
+    {
+      "before": "check_budget()\nrun = unittest.TextTestRunner",
+      "after": "tests.configure(ROOT / (\"fixture_\" + label), check_budget)\ncheck_budget()\nrun = unittest.TextTestRunner",
+      "count": 1
+    },
+    {
+      "before": "\"schema\": \"hepta.public-state-credit.python-worker.v1\"",
+      "after": "\"schema\": \"hepta.finite-joint-gradient.python-worker.v1\"",
+      "count": 1
+    },
+    {
+      "before": "\"module_origins\": origins, \"collected_ids\": collected, \"requested_ids\": requested,",
+      "after": "\"module_origins\": origins, \"compiled_sources\": compiled_sources,\n    \"observations\": tests.OBSERVATIONS, \"full_graph_call_tallies\": joint.RUN_TALLIES[\"proxy\"],\n    \"collected_ids\": collected, \"requested_ids\": requested,",
+      "count": 1
+    },
+    {
+      "before": "\"scope\": \"Five prepared methods only. Real NeuralMedia.initial is called only by the fusion method using its fixed synthetic sparse fixture. No foundation encoder, R3 producer/loss, bank, optimizer or model CLI executes. Synthetic negative controls are not historical product failures.\",",
+      "after": "\"scope\": \"Five actual-source functional methods; sparse analytic NeuralMedia and complete original-codec public media fixtures. Full one/two-decision mean/NDU shared gradients and finite differences. No TRAIN/EVAL cohort, historical checkpoint, theta-ball, foundation encoder, frozen R3 run, optimizer, or quality-improvement claim. Synthetic detach control is not a historical product failure.\",\n    \"historical_model_or_quality_study\": False,\n    \"full_gradient_words_native_hashed_not_copied\": True,",
+      "count": 1
+    }
+  ],
+  "replay": "Apply each exact before->after occurrence count in order; inverse in reverse order. All resource/capture helpers and deadlines retained.",
+  "limits_unchanged": true,
+  "Python_or_H_execution": false
+}

@@ -1,0 +1,166 @@
+{
+  "schema": "hepta.fixed-source-audit-network-3843-3846.result.v1",
+  "accepted": true,
+  "checks": 1736,
+  "map": {
+    "bytes": 8018,
+    "sha256": "37659f3324a372779acdb20a5b46cf08285d73c55e7d3939dbc52a634802c145",
+    "git_blob": "ea5567a53ab4356bad195610b5a89b5064ab79cd"
+  },
+  "prior": {
+    "bytes": 1573613,
+    "sha256": "27869b6a66df0d9bc41308dff1e215305ce6ac807ad928ae34f8bbd4725d40cd",
+    "git_blob": "738ed3354bee0a8699007c74f37871493d1abbeb"
+  },
+  "after": {
+    "bytes": 1579268,
+    "sha256": "44d469dd0a50e56aa77a251c639e3a41b101ee8e1a085295324efc5f917e2a0d",
+    "git_blob": "3ec49f5b2f38a6db53d70d44601962bbda4d83fa"
+  },
+  "report": {
+    "bytes": 8872,
+    "sha256": "182f214bb502e5d7258b5d1aceb7959511774f3c2c8f42f8db8846054fb6c458",
+    "git_blob": "d93bb3388608f3c7b9efd5c04ddd05b2d6cb6180"
+  },
+  "rows": {
+    "bytes": 1677,
+    "sha256": "989575a016da42d9e91447a38fdb806dbfe16d0f42ef85d1f427777a6c43418c",
+    "git_blob": "ad3306b6193ffa2c56427f6c49d75397dec72dbf"
+  },
+  "fixed_commit": "22e9f7df460818ba9aaeadd0e08961ca1e81abda",
+  "fixed_tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+  "coverage": {
+    "before": 3843,
+    "added": 3,
+    "after": 3846,
+    "total": 15206,
+    "remaining": 11360,
+    "core_reviewed": 398,
+    "core_total": 704,
+    "protocol_reviewed": 22,
+    "protocol_total": 56
+  },
+  "source_bytes": 93645,
+  "source_test_methods": 26,
+  "native_tests": 0,
+  "complete_input_blob_count": 8,
+  "complete_input_blob_bytes": 191721,
+  "distinct_git_trees": 5,
+  "tree_evidence": [
+    {
+      "name": "root",
+      "evidence": "3e76678d36cc261d5e6fa431f79461c11edc49bb",
+      "root": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+      "recursive": false,
+      "objects": [
+        {
+          "path": "",
+          "sha": "092e11e2f82905aa9703c3b098e97b69be7d5b0f"
+        }
+      ]
+    },
+    {
+      "name": "codex",
+      "evidence": "8bad65d36c329595ba6b0f35d29906a7d21331fd",
+      "root": "72e4b67887554cc41f7750496b1edd9687cde22c",
+      "recursive": false,
+      "objects": [
+        {
+          "path": "",
+          "sha": "72e4b67887554cc41f7750496b1edd9687cde22c"
+        }
+      ]
+    },
+    {
+      "name": "core",
+      "evidence": "e4b4d7574da0369a9dd43fec618cbb31561e8aea",
+      "root": "fed0257c34e50cbf9d1b66decadb654cbdcbcb11",
+      "recursive": false,
+      "objects": [
+        {
+          "path": "",
+          "sha": "fed0257c34e50cbf9d1b66decadb654cbdcbcb11"
+        }
+      ]
+    },
+    {
+      "name": "src",
+      "evidence": "4eb8822b233bf2d0e9590d3cc6a598ab0307b665",
+      "root": "6d4e5072f0bedc6127f8d0613598ed751b3ca3b8",
+      "recursive": false,
+      "objects": [
+        {
+          "path": "",
+          "sha": "6d4e5072f0bedc6127f8d0613598ed751b3ca3b8"
+        }
+      ]
+    },
+    {
+      "name": "tools",
+      "evidence": "6a39891867271dfca4a1da7f99d98f000300fef8",
+      "root": "01161c3cc80592d41113eba5be614ffb19a6be9b",
+      "recursive": false,
+      "objects": [
+        {
+          "path": "",
+          "sha": "01161c3cc80592d41113eba5be614ffb19a6be9b"
+        }
+      ]
+    }
+  ],
+  "source_details": [
+    {
+      "path": "codex-rs/core/src/tools/orchestrator.rs",
+      "git_blob": "184757bb146da53bf93a5ef848ab96a0d826087c",
+      "bytes": 23923,
+      "source_test_methods": []
+    },
+    {
+      "path": "codex-rs/core/src/tools/network_approval.rs",
+      "git_blob": "13f8a2b3755f6b6cd4fea9d03d57d3ea2eef9f28",
+      "bytes": 44072,
+      "source_test_methods": []
+    },
+    {
+      "path": "codex-rs/core/src/tools/network_approval_tests.rs",
+      "git_blob": "95ac30a4064066a3e7775a2de5021d4b6f3c88e7",
+      "bytes": 25650,
+      "source_test_methods": [
+        "pending_approvals_are_deduped_within_one_execution",
+        "pending_approvals_do_not_dedupe_across_ports",
+        "pending_approvals_do_not_dedupe_across_environments",
+        "pending_approvals_do_not_dedupe_across_execution_or_turn",
+        "session_approved_hosts_are_scoped_by_environment",
+        "session_approved_hosts_preserve_protocol_and_port_scope",
+        "sync_session_approved_hosts_to_replaces_existing_target_hosts",
+        "pending_waiters_receive_owner_decision",
+        "dropping_pending_owner_denies_waiters_and_preserves_replacement",
+        "pending_owner_cancels_execution_only_for_denial",
+        "allow_once_and_allow_for_session_both_allow_network",
+        "only_never_policy_disables_network_approval_flow",
+        "network_approval_flow_is_limited_to_restricted_sandbox_modes",
+        "active_call_preserves_triggering_command_context",
+        "multiple_active_calls_are_ambiguous_even_in_the_same_environment",
+        "record_blocked_request_sets_policy_outcome_for_owner_call",
+        "blocked_request_does_not_override_recorded_approval_outcome",
+        "specific_approval_outcome_replaces_earlier_blocked_request",
+        "disconnect_fallback_preserves_earlier_approval_outcome",
+        "disconnect_fallback_cancels_execution_and_yields_to_explicit_denial",
+        "latest_specific_approval_outcome_replaces_earlier_specific_outcome",
+        "approval_denial_messages_are_bounded_for_model_context",
+        "deferred_finish_reuses_denial_result_after_first_consumer",
+        "record_call_outcome_ignores_inactive_call",
+        "record_blocked_request_ignores_ambiguous_unattributed_blocked_requests",
+        "attributed_blocked_request_targets_one_of_multiple_active_calls"
+      ]
+    }
+  ],
+  "source_fix": "NETWORK-APPROVAL-REGISTRATION-DROP-01",
+  "source_fix_native_qualified": false,
+  "support_new_credit": 0,
+  "manual_semantic_reading_not_derived_from_identity_checks": true,
+  "whole_repository_audit_complete": false,
+  "H_calls": 0,
+  "model_runs": 0,
+  "refs_changed": false
+}

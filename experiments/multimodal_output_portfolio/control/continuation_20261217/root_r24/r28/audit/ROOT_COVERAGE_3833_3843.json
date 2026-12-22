@@ -1,0 +1,232 @@
+{
+  "schema": "hepta.fixed-source-audit-admission-3833-3843.result.v1",
+  "accepted": true,
+  "checks": 1966,
+  "map": {
+    "bytes": 8634,
+    "sha256": "af542f3875540c46cbbf0807c4e02ccf3db8bd28b84446aee5a6c65f6e6734af",
+    "git_blob": "fbc4ccfc499c78a0ad0072cc86a20e46b6bf3011"
+  },
+  "prior": {
+    "bytes": 1566635,
+    "sha256": "9faf9f6188f1f1b993e9278c69c9e5c8b547372c88352ed7a0155e75b6ce2e1b",
+    "git_blob": "263ae445406f66c8a55bf2b22b9cc4a07a0e2ab7"
+  },
+  "after": {
+    "bytes": 1573613,
+    "sha256": "27869b6a66df0d9bc41308dff1e215305ce6ac807ad928ae34f8bbd4725d40cd",
+    "git_blob": "738ed3354bee0a8699007c74f37871493d1abbeb"
+  },
+  "report": {
+    "bytes": 11590,
+    "sha256": "6e3d09273e5fd8a01085ecd902acf6999e301234982c9b86662ba9ae43e89ae5",
+    "git_blob": "7c48f0575f23dd91faa23a1f42258884fda588f3"
+  },
+  "rows": {
+    "bytes": 5126,
+    "sha256": "eac75520296527fe603aab89e9328287450017a39401cfbac638d1c97a6c9ddc",
+    "git_blob": "1a27ab4dd27d62fb32f4dee885dacb8bd04572ed"
+  },
+  "fixed_commit": "22e9f7df460818ba9aaeadd0e08961ca1e81abda",
+  "fixed_tree": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+  "coverage": {
+    "before": 3833,
+    "added": 10,
+    "after": 3843,
+    "total": 15206,
+    "remaining": 11363,
+    "core_reviewed": 395,
+    "core_total": 704,
+    "protocol_reviewed": 22,
+    "protocol_total": 56
+  },
+  "source_bytes": 79259,
+  "source_test_methods": 17,
+  "native_tests": 0,
+  "complete_input_blob_count": 17,
+  "complete_input_blob_bytes": 187498,
+  "distinct_git_trees": 11,
+  "tree_evidence": [
+    {
+      "name": "root",
+      "evidence": "3e76678d36cc261d5e6fa431f79461c11edc49bb",
+      "root": "092e11e2f82905aa9703c3b098e97b69be7d5b0f",
+      "recursive": false,
+      "objects": [
+        {
+          "path": "",
+          "sha": "092e11e2f82905aa9703c3b098e97b69be7d5b0f"
+        }
+      ]
+    },
+    {
+      "name": "codex",
+      "evidence": "8bad65d36c329595ba6b0f35d29906a7d21331fd",
+      "root": "72e4b67887554cc41f7750496b1edd9687cde22c",
+      "recursive": false,
+      "objects": [
+        {
+          "path": "",
+          "sha": "72e4b67887554cc41f7750496b1edd9687cde22c"
+        }
+      ]
+    },
+    {
+      "name": "core",
+      "evidence": "e4b4d7574da0369a9dd43fec618cbb31561e8aea",
+      "root": "fed0257c34e50cbf9d1b66decadb654cbdcbcb11",
+      "recursive": false,
+      "objects": [
+        {
+          "path": "",
+          "sha": "fed0257c34e50cbf9d1b66decadb654cbdcbcb11"
+        }
+      ]
+    },
+    {
+      "name": "src",
+      "evidence": "4eb8822b233bf2d0e9590d3cc6a598ab0307b665",
+      "root": "6d4e5072f0bedc6127f8d0613598ed751b3ca3b8",
+      "recursive": false,
+      "objects": [
+        {
+          "path": "",
+          "sha": "6d4e5072f0bedc6127f8d0613598ed751b3ca3b8"
+        }
+      ]
+    },
+    {
+      "name": "exec_policy",
+      "evidence": "930eb3b11b102ef2b7b054f156d899d55b8c4ec5",
+      "root": "0c1672d1dbb0e0ca7811d67cf99843a9e51b9cf8",
+      "recursive": false,
+      "objects": [
+        {
+          "path": "",
+          "sha": "0c1672d1dbb0e0ca7811d67cf99843a9e51b9cf8"
+        }
+      ]
+    },
+    {
+      "name": "protocol",
+      "evidence": "2775c139b9e58dfb033ad072fc66e155740e1acb",
+      "root": "83c09fd2f6411583ad5d53ca26d89841309eaf34",
+      "recursive": true,
+      "objects": [
+        {
+          "path": "",
+          "sha": "83c09fd2f6411583ad5d53ca26d89841309eaf34"
+        },
+        {
+          "path": "src",
+          "sha": "fd8f08a4f2d29d0a52df63418606a7c070628e6b"
+        },
+        {
+          "path": "src/models",
+          "sha": "f930d40c6a4cb302577e42e483252bd5ec9dbe51"
+        },
+        {
+          "path": "src/openai_models",
+          "sha": "392dad4a433c95efaa9994d00d3f1cce4dfe797e"
+        },
+        {
+          "path": "src/prompts",
+          "sha": "77551090039daea6f714fe76967d6958fc0b5a06"
+        },
+        {
+          "path": "src/prompts/base_instructions",
+          "sha": "25a5b8552047c98541bc0797bcd454d5cd7db925"
+        }
+      ]
+    }
+  ],
+  "source_details": [
+    {
+      "path": "codex-rs/core/src/safety.rs",
+      "git_blob": "7c93938c7132ca7051da082a935f5d0e5aa34119",
+      "bytes": 6889,
+      "source_test_methods": []
+    },
+    {
+      "path": "codex-rs/core/src/safety_tests.rs",
+      "git_blob": "cf947d8d2b808ede8fbe66cbe89f44290fd1137e",
+      "bytes": 11604,
+      "source_test_methods": [
+        "test_writable_roots_constraint",
+        "external_sandbox_auto_approves_in_on_request",
+        "granular_with_all_flags_true_matches_on_request_for_out_of_root_patch",
+        "granular_sandbox_approval_false_rejects_out_of_root_patch",
+        "read_only_policy_rejects_patch_with_read_only_reason",
+        "explicit_unreadable_paths_prevent_auto_approval_for_external_sandbox",
+        "explicit_read_only_subpaths_prevent_auto_approval_for_external_sandbox",
+        "missing_project_dot_codex_config_requires_approval"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/apply_patch.rs",
+      "git_blob": "67b53cb0b6110d163b1485e6d8dbdb6f5036569a",
+      "bytes": 3426,
+      "source_test_methods": []
+    },
+    {
+      "path": "codex-rs/core/src/apply_patch_tests.rs",
+      "git_blob": "d845ca92b47187dcd37d44e1fa2ffd054198a235",
+      "bytes": 612,
+      "source_test_methods": [
+        "convert_apply_patch_maps_add_variant"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/network_policy_decision.rs",
+      "git_blob": "bc5c6e27ea54f4b3e19927a4b71e47aa832d919c",
+      "bytes": 3841,
+      "source_test_methods": []
+    },
+    {
+      "path": "codex-rs/core/src/network_policy_decision_tests.rs",
+      "git_blob": "8888bbe9c2d80415a207fc29114a271caaec7afa",
+      "bytes": 6677,
+      "source_test_methods": [
+        "network_approval_context_requires_ask_from_decider",
+        "network_approval_context_maps_http_https_and_socks_protocols",
+        "network_policy_decision_payload_deserializes_proxy_protocol_aliases",
+        "execpolicy_network_rule_amendment_maps_protocol_action_and_justification",
+        "denied_network_policy_message_requires_deny_decision",
+        "denied_network_policy_message_for_denylist_block_is_explicit"
+      ]
+    },
+    {
+      "path": "codex-rs/core/src/exec_policy.rs",
+      "git_blob": "f24b062469d579929739c2cb4221661499ca9248",
+      "bytes": 39414,
+      "source_test_methods": []
+    },
+    {
+      "path": "codex-rs/core/src/exec_policy/executable_identity.rs",
+      "git_blob": "80d7ab8fc5aba21bf2e548e578db6380f9155b80",
+      "bytes": 3772,
+      "source_test_methods": []
+    },
+    {
+      "path": "codex-rs/core/src/exec_policy/executable_identity_tests.rs",
+      "git_blob": "9f90cd629ba0d333cb98817efc6ef763b4751900",
+      "bytes": 2289,
+      "source_test_methods": [
+        "parent_directory_traversal_is_not_a_trusted_system_shell",
+        "windows_shell_identity_is_case_insensitive"
+      ]
+    },
+    {
+      "path": "codex-rs/protocol/src/network_policy.rs",
+      "git_blob": "47d8f87122fc101a4f24a899d2ebade8a03f3d41",
+      "bytes": 735,
+      "source_test_methods": []
+    }
+  ],
+  "support_new_credit": 0,
+  "semantic_reading_is_manual_not_inferred_from_identity_checks": true,
+  "whole_repository_audit_complete": false,
+  "H_calls": 0,
+  "model_runs": 0,
+  "refs_changed": false
+}

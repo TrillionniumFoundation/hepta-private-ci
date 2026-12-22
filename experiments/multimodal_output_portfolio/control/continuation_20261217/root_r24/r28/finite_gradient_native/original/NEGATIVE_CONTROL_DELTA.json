@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.finite-joint-gradient.synthetic-detach-delta.v1",
+  "source": {
+    "bytes": 13721,
+    "sha256": "66972da277e5e5213530759deb258cb55beb9e2b3a1a857d37a1a417ae2ef179",
+    "git_blob": "c4573d38cb7f7e73c940270e25d14dcb0a5770ee"
+  },
+  "control": {
+    "bytes": 13753,
+    "sha256": "8f09ec2b635e272ede0678c252364e1df10d2520f86efc6958749813b7345e88",
+    "git_blob": "19343b2c260e0bc7127ea420907a5d36c09e0389"
+  },
+  "kind": "synthetic_isolated_negative_control_not_historical_product",
+  "edits": [
+    {
+      "tag": "detach_all_joint_edge_probabilities",
+      "before": "result = joint.proxy_ce(child_values, edge_weights, arm)",
+      "after": "result = joint.proxy_ce(child_values, [weight.detach() for weight in edge_weights], arm)"
+    }
+  ],
+  "reverse": "replace the unique after text with before; all original modules and tests are unchanged",
+  "unchanged_test_source": {
+    "bytes": 16492,
+    "sha256": "d1f0115e1217df4fab33679596c77e25d492de9fcd71a5f5c1e9312531d19bd8",
+    "git_blob": "d7477f5fb913950a388e2b7f2fd690c38e71af37"
+  },
+  "claims": {
+    "frozen_R3_defect": false,
+    "historical_failure": false,
+    "positive_methods": 2,
+    "negative_methods": 3,
+    "after_methods": 5
+  }
+}

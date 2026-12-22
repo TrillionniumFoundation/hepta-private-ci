@@ -1,0 +1,394 @@
+{
+  "R3_diagnostic_calls": 0,
+  "actual_limits": {
+    "AS": [
+      1073741824,
+      1073741824
+    ],
+    "CORE": [
+      0,
+      0
+    ],
+    "CPU": [
+      45,
+      46
+    ],
+    "FSIZE": [
+      16777216,
+      16777216
+    ],
+    "NOFILE": [
+      256,
+      256
+    ]
+  },
+  "affinity": [
+    0
+  ],
+  "arm": "control",
+  "collected_ids": [
+    "test_finite_joint_gradient.CompleteFiniteNDUOperatorTests.test_complete_one_step_shared_gradient",
+    "test_finite_joint_gradient.CompleteFiniteNDUOperatorTests.test_complete_two_step_shared_gradient",
+    "test_finite_joint_gradient.CompleteFiniteNDUOperatorTests.test_original_head_innovation_and_actual_operator_dy_dp",
+    "test_finite_joint_gradient.CompleteFiniteNDUOperatorTests.test_preregistered_support_and_budget_gates",
+    "test_finite_joint_gradient.CompleteFiniteNDUOperatorTests.test_shared_policy_finite_difference_both_levels"
+  ],
+  "compiled_sources": [
+    {
+      "bytes": 11489,
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/source_dependencies/neural_media_codecs.py",
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36"
+    },
+    {
+      "bytes": 42699,
+      "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/source_dependencies/neural_media_model.py",
+      "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8"
+    },
+    {
+      "bytes": 21617,
+      "git_blob": "496220f29ebef58f818ae9a0331ce38c8f664295",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/source_dependencies/actual_ndu_assessment.py",
+      "sha256": "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d"
+    },
+    {
+      "bytes": 34123,
+      "git_blob": "7df2baa1e8daac7fb930845b40462c78b96fcb2e",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/source_dependencies/joint_core.py",
+      "sha256": "99fc1ebffbebde727a616d3a2a9f48b2209af6cbe0714bf73662d988295f6a4b"
+    },
+    {
+      "bytes": 10682,
+      "git_blob": "b3bc4f487cf3256f1013ea254d7a89b55850b57c",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/source_dependencies/allocation_interface.py",
+      "sha256": "2d3eb109dae886f058b3675111004952069de4aa7855ea55a4c450863531aa96"
+    },
+    {
+      "bytes": 13753,
+      "git_blob": "19343b2c260e0bc7127ea420907a5d36c09e0389",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/actual_joint_catalogue_adapter.py",
+      "sha256": "8f09ec2b635e272ede0678c252364e1df10d2520f86efc6958749813b7345e88"
+    },
+    {
+      "bytes": 16492,
+      "git_blob": "d7477f5fb913950a388e2b7f2fd690c38e71af37",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py",
+      "sha256": "d1f0115e1217df4fab33679596c77e25d492de9fcd71a5f5c1e9312531d19bd8"
+    }
+  ],
+  "cpu_seconds": 2.147842516,
+  "dependency_installations": 0,
+  "errors": 0,
+  "events": [
+    {
+      "event": "start",
+      "id": "test_finite_joint_gradient.CompleteFiniteNDUOperatorTests.test_complete_one_step_shared_gradient"
+    },
+    {
+      "event": "failure",
+      "exception_message": "TOTAL_PROBABILITY_GRAPH_DETACHED",
+      "exception_type": "AssertionError",
+      "id": "test_finite_joint_gradient.CompleteFiniteNDUOperatorTests.test_complete_one_step_shared_gradient",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py\", line 89, in full_call\n    return adapter.full_finite_objective(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/actual_joint_catalogue_adapter.py\", line 235, in full_finite_objective\n    need(value.requires_grad, \"actual connected parameter/embedding graph is required\")\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/actual_joint_catalogue_adapter.py\", line 35, in need\n    raise ValueError(why)\nValueError: actual connected parameter/embedding graph is required\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/usr/lib/python3.12/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/lib/python3.12/unittest/case.py\", line 634, in run\n    self._callTestMethod(testMethod)\n  File \"/usr/lib/python3.12/unittest/case.py\", line 589, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py\", line 254, in test_complete_one_step_shared_gradient\n    compare_complete_gradient(self, 1, arm)\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py\", line 136, in compare_complete_gradient\n    value, tape = full_call(test, model, embedding, mask, budget, arm)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py\", line 94, in full_call\n    test.fail(\"TOTAL_PROBABILITY_GRAPH_DETACHED\")\n  File \"/usr/lib/python3.12/unittest/case.py\", line 715, in fail\n    raise self.failureException(msg)\nAssertionError: TOTAL_PROBABILITY_GRAPH_DETACHED\n"
+    },
+    {
+      "event": "stop",
+      "id": "test_finite_joint_gradient.CompleteFiniteNDUOperatorTests.test_complete_one_step_shared_gradient"
+    },
+    {
+      "event": "start",
+      "id": "test_finite_joint_gradient.CompleteFiniteNDUOperatorTests.test_complete_two_step_shared_gradient"
+    },
+    {
+      "event": "failure",
+      "exception_message": "TOTAL_PROBABILITY_GRAPH_DETACHED",
+      "exception_type": "AssertionError",
+      "id": "test_finite_joint_gradient.CompleteFiniteNDUOperatorTests.test_complete_two_step_shared_gradient",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py\", line 89, in full_call\n    return adapter.full_finite_objective(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/actual_joint_catalogue_adapter.py\", line 235, in full_finite_objective\n    need(value.requires_grad, \"actual connected parameter/embedding graph is required\")\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/actual_joint_catalogue_adapter.py\", line 35, in need\n    raise ValueError(why)\nValueError: actual connected parameter/embedding graph is required\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/usr/lib/python3.12/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/lib/python3.12/unittest/case.py\", line 634, in run\n    self._callTestMethod(testMethod)\n  File \"/usr/lib/python3.12/unittest/case.py\", line 589, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py\", line 258, in test_complete_two_step_shared_gradient\n    compare_complete_gradient(self, 2, arm)\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py\", line 136, in compare_complete_gradient\n    value, tape = full_call(test, model, embedding, mask, budget, arm)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py\", line 94, in full_call\n    test.fail(\"TOTAL_PROBABILITY_GRAPH_DETACHED\")\n  File \"/usr/lib/python3.12/unittest/case.py\", line 715, in fail\n    raise self.failureException(msg)\nAssertionError: TOTAL_PROBABILITY_GRAPH_DETACHED\n"
+    },
+    {
+      "event": "stop",
+      "id": "test_finite_joint_gradient.CompleteFiniteNDUOperatorTests.test_complete_two_step_shared_gradient"
+    },
+    {
+      "event": "start",
+      "id": "test_finite_joint_gradient.CompleteFiniteNDUOperatorTests.test_shared_policy_finite_difference_both_levels"
+    },
+    {
+      "event": "failure",
+      "exception_message": "TOTAL_PROBABILITY_GRAPH_DETACHED",
+      "exception_type": "AssertionError",
+      "id": "test_finite_joint_gradient.CompleteFiniteNDUOperatorTests.test_shared_policy_finite_difference_both_levels",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py\", line 89, in full_call\n    return adapter.full_finite_objective(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/actual_joint_catalogue_adapter.py\", line 235, in full_finite_objective\n    need(value.requires_grad, \"actual connected parameter/embedding graph is required\")\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/actual_joint_catalogue_adapter.py\", line 35, in need\n    raise ValueError(why)\nValueError: actual connected parameter/embedding graph is required\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/usr/lib/python3.12/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/lib/python3.12/unittest/case.py\", line 634, in run\n    self._callTestMethod(testMethod)\n  File \"/usr/lib/python3.12/unittest/case.py\", line 589, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py\", line 268, in test_shared_policy_finite_difference_both_levels\n    value, tape = full_call(self, model, embedding, mask, 2, arm)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py\", line 94, in full_call\n    test.fail(\"TOTAL_PROBABILITY_GRAPH_DETACHED\")\n  File \"/usr/lib/python3.12/unittest/case.py\", line 715, in fail\n    raise self.failureException(msg)\nAssertionError: TOTAL_PROBABILITY_GRAPH_DETACHED\n"
+    },
+    {
+      "event": "stop",
+      "id": "test_finite_joint_gradient.CompleteFiniteNDUOperatorTests.test_shared_policy_finite_difference_both_levels"
+    }
+  ],
+  "expected_failures": 0,
+  "failures": 3,
+  "foundation_encoder_forward_calls": 0,
+  "foundation_encoder_parameter_vjps": 0,
+  "full_gradient_words_native_hashed_not_copied": true,
+  "full_graph_call_tallies": {
+    "feedback": 140,
+    "head": 304,
+    "initial": 3,
+    "policy": 19,
+    "post_flow": 16,
+    "pre_flow": 76
+  },
+  "function_monkeypatches": 0,
+  "historical_model_or_quality_study": false,
+  "input_sha256": "84df9eafbbda1130710ab03e6660d1e0ed131f057f5552dea886a4c680733172",
+  "module_origins": {
+    "actual_joint_catalogue_adapter": {
+      "bytes": 13753,
+      "git_blob": "19343b2c260e0bc7127ea420907a5d36c09e0389",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/actual_joint_catalogue_adapter.py",
+      "sha256": "8f09ec2b635e272ede0678c252364e1df10d2520f86efc6958749813b7345e88"
+    },
+    "actual_ndu_assessment": {
+      "bytes": 21617,
+      "git_blob": "496220f29ebef58f818ae9a0331ce38c8f664295",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/source_dependencies/actual_ndu_assessment.py",
+      "sha256": "7c30a83f70bf22f46fe484d0c86342fb9d3dffc3b6c027aa4fe36f058288121d"
+    },
+    "allocation_interface": {
+      "bytes": 10682,
+      "git_blob": "b3bc4f487cf3256f1013ea254d7a89b55850b57c",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/source_dependencies/allocation_interface.py",
+      "sha256": "2d3eb109dae886f058b3675111004952069de4aa7855ea55a4c450863531aa96"
+    },
+    "joint_core": {
+      "bytes": 34123,
+      "git_blob": "7df2baa1e8daac7fb930845b40462c78b96fcb2e",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/source_dependencies/joint_core.py",
+      "sha256": "99fc1ebffbebde727a616d3a2a9f48b2209af6cbe0714bf73662d988295f6a4b"
+    },
+    "neural_media_codecs": {
+      "bytes": 11489,
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/source_dependencies/neural_media_codecs.py",
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36"
+    },
+    "neural_media_model": {
+      "bytes": 42699,
+      "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/source_dependencies/neural_media_model.py",
+      "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8"
+    },
+    "test_finite_joint_gradient": {
+      "bytes": 16492,
+      "git_blob": "d7477f5fb913950a388e2b7f2fd690c38e71af37",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py",
+      "sha256": "d1f0115e1217df4fab33679596c77e25d492de9fcd71a5f5c1e9312531d19bd8"
+    }
+  },
+  "nice": 15,
+  "observations": [
+    {
+      "TRAIN_or_EVAL_cohort": false,
+      "constructor": "pinned synthetic original-codec functional fixture",
+      "files": [
+        {
+          "bytes": 24,
+          "git_blob": "3a4cddfc3df741a828b61e3453dad1d31e35f123",
+          "path": "catalogue_a.txt",
+          "sha256": "3db4701fdbcfa84885705657270fdcf616807fabad457aae7d7fd61fc07f31cb"
+        },
+        {
+          "bytes": 3172,
+          "git_blob": "ed60dda09246e10a7cfebe724cd93f0860f45bc7",
+          "path": "catalogue_a.png",
+          "sha256": "5189903e70453fe9f46936fc05ddd4f175ff4fbbe87c4da9dc327ac65e2418b0"
+        },
+        {
+          "bytes": 32044,
+          "git_blob": "5fd1bea4d35f983f59d5d1af3a43fb897f9cd32a",
+          "path": "catalogue_a.wav",
+          "sha256": "f87e0b50b50ad7b8db2fab1a263bea5d5f2ead46947554966727d1a866dd9107"
+        },
+        {
+          "bytes": 12616,
+          "git_blob": "e80dd102fa7f74a80face0727c6a8e13928c8aa6",
+          "path": "catalogue_a.avi",
+          "sha256": "f1344820c0da36fd66d45d78ee0e33091bc81a255469dd397b7ba4538b7039ae"
+        },
+        {
+          "bytes": 24,
+          "git_blob": "f2ecd322da05b0436d315cb71cf4ba3b8c737b59",
+          "path": "catalogue_b.txt",
+          "sha256": "c7ccd7e87b98382db5ce2a06017500cd0dcbea069955b88ce8e4a6c87fc4c4a3"
+        },
+        {
+          "bytes": 3172,
+          "git_blob": "780fb8452dead635e361dd9403852605bb101214",
+          "path": "catalogue_b.png",
+          "sha256": "a5e9094316a6e069664fa5ac1da427f6ae95c72d6bfc98b64242cfdd1def3965"
+        },
+        {
+          "bytes": 32044,
+          "git_blob": "a84c27aa1e19fcc8fb0d38a8e0d1c2a51d5fce27",
+          "path": "catalogue_b.wav",
+          "sha256": "dfcb91fd4c6a80f72ee1e785e8c156a22af4aa3e9fa2de24f9fe97d77a17d52a"
+        },
+        {
+          "bytes": 12616,
+          "git_blob": "79570d3c7ac432a054c9c40a38cdb7ed72e3f32a",
+          "path": "catalogue_b.avi",
+          "sha256": "312bb1719cdbb0e0b93ec488faba5b3c6e1d8c2ef6f2ee580b19cd382e1e3a64"
+        }
+      ],
+      "historical_checkpoint": false,
+      "kind": "public_catalogue_frozen_before_reference_targets",
+      "support_bytes": 382848,
+      "support_pins": [
+        [
+          [
+            "3db4701fdbcfa84885705657270fdcf616807fabad457aae7d7fd61fc07f31cb",
+            "5189903e70453fe9f46936fc05ddd4f175ff4fbbe87c4da9dc327ac65e2418b0",
+            "f87e0b50b50ad7b8db2fab1a263bea5d5f2ead46947554966727d1a866dd9107",
+            "f1344820c0da36fd66d45d78ee0e33091bc81a255469dd397b7ba4538b7039ae"
+          ],
+          [
+            "c7ccd7e87b98382db5ce2a06017500cd0dcbea069955b88ce8e4a6c87fc4c4a3",
+            "a5e9094316a6e069664fa5ac1da427f6ae95c72d6bfc98b64242cfdd1def3965",
+            "dfcb91fd4c6a80f72ee1e785e8c156a22af4aa3e9fa2de24f9fe97d77a17d52a",
+            "312bb1719cdbb0e0b93ec488faba5b3c6e1d8c2ef6f2ee580b19cd382e1e3a64"
+          ]
+        ],
+        [
+          [
+            "3db4701fdbcfa84885705657270fdcf616807fabad457aae7d7fd61fc07f31cb",
+            "5189903e70453fe9f46936fc05ddd4f175ff4fbbe87c4da9dc327ac65e2418b0",
+            "f87e0b50b50ad7b8db2fab1a263bea5d5f2ead46947554966727d1a866dd9107",
+            "f1344820c0da36fd66d45d78ee0e33091bc81a255469dd397b7ba4538b7039ae"
+          ],
+          [
+            "c7ccd7e87b98382db5ce2a06017500cd0dcbea069955b88ce8e4a6c87fc4c4a3",
+            "a5e9094316a6e069664fa5ac1da427f6ae95c72d6bfc98b64242cfdd1def3965",
+            "dfcb91fd4c6a80f72ee1e785e8c156a22af4aa3e9fa2de24f9fe97d77a17d52a",
+            "312bb1719cdbb0e0b93ec488faba5b3c6e1d8c2ef6f2ee580b19cd382e1e3a64"
+          ]
+        ],
+        [
+          [
+            "3db4701fdbcfa84885705657270fdcf616807fabad457aae7d7fd61fc07f31cb",
+            "5189903e70453fe9f46936fc05ddd4f175ff4fbbe87c4da9dc327ac65e2418b0",
+            "f87e0b50b50ad7b8db2fab1a263bea5d5f2ead46947554966727d1a866dd9107",
+            "f1344820c0da36fd66d45d78ee0e33091bc81a255469dd397b7ba4538b7039ae"
+          ],
+          [
+            "c7ccd7e87b98382db5ce2a06017500cd0dcbea069955b88ce8e4a6c87fc4c4a3",
+            "a5e9094316a6e069664fa5ac1da427f6ae95c72d6bfc98b64242cfdd1def3965",
+            "dfcb91fd4c6a80f72ee1e785e8c156a22af4aa3e9fa2de24f9fe97d77a17d52a",
+            "312bb1719cdbb0e0b93ec488faba5b3c6e1d8c2ef6f2ee580b19cd382e1e3a64"
+          ]
+        ],
+        [
+          [
+            "3db4701fdbcfa84885705657270fdcf616807fabad457aae7d7fd61fc07f31cb",
+            "5189903e70453fe9f46936fc05ddd4f175ff4fbbe87c4da9dc327ac65e2418b0",
+            "f87e0b50b50ad7b8db2fab1a263bea5d5f2ead46947554966727d1a866dd9107",
+            "f1344820c0da36fd66d45d78ee0e33091bc81a255469dd397b7ba4538b7039ae"
+          ],
+          [
+            "c7ccd7e87b98382db5ce2a06017500cd0dcbea069955b88ce8e4a6c87fc4c4a3",
+            "a5e9094316a6e069664fa5ac1da427f6ae95c72d6bfc98b64242cfdd1def3965",
+            "dfcb91fd4c6a80f72ee1e785e8c156a22af4aa3e9fa2de24f9fe97d77a17d52a",
+            "312bb1719cdbb0e0b93ec488faba5b3c6e1d8c2ef6f2ee580b19cd382e1e3a64"
+          ]
+        ]
+      ],
+      "target_or_model_arguments_to_constructor": 0
+    },
+    {
+      "actual_payoff_Q32": [
+        [
+          "3623878656",
+          "2617245696",
+          "1677721600"
+        ],
+        [
+          "3512022627",
+          "2505389667",
+          "1565865571"
+        ]
+      ],
+      "kind": "identity_reference_targets_created_after_catalogue",
+      "quality": [
+        [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ],
+        [
+          [
+            "23",
+            "24"
+          ],
+          [
+            "138239",
+            "138240"
+          ],
+          [
+            "4294835201",
+            "4294836225"
+          ],
+          [
+            "799021379",
+            "799027200"
+          ]
+        ]
+      ]
+    }
+  ],
+  "optimizer_calls": 0,
+  "peak_process_rss_bytes": 341549056,
+  "phase": "old_negative",
+  "requested_ids": [
+    "test_finite_joint_gradient.CompleteFiniteNDUOperatorTests.test_complete_one_step_shared_gradient",
+    "test_finite_joint_gradient.CompleteFiniteNDUOperatorTests.test_complete_two_step_shared_gradient",
+    "test_finite_joint_gradient.CompleteFiniteNDUOperatorTests.test_shared_policy_finite_difference_both_levels"
+  ],
+  "runtime": {
+    "cpu_autocast": false,
+    "default_dtype": "torch.float32",
+    "grad_enabled": true,
+    "inference_mode": false,
+    "python": "3.12.3",
+    "torch": "2.14.1+cpu",
+    "torch_config_sha256": "cd818ce1023b8ac3851c5dfc430f9b0c42fcf72d1d3fe1caba197aae9e73e0cc",
+    "torch_git_version": "5c4886908584029761b579af026dcfb627c84070",
+    "torch_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-j1-cpu-env-r23-v1/venv/lib/python3.12/site-packages/torch",
+    "torch_threads": [
+      1,
+      1
+    ]
+  },
+  "schema": "hepta.finite-joint-gradient.python-worker.v1",
+  "scope": "Five actual-source functional methods; sparse analytic NeuralMedia and complete original-codec public media fixtures. Full one/two-decision mean/NDU shared gradients and finite differences. No TRAIN/EVAL cohort, historical checkpoint, theta-ball, foundation encoder, frozen R3 run, optimizer, or quality-improvement claim. Synthetic detach control is not a historical product failure.",
+  "skips": 0,
+  "successes": 0,
+  "testsRun": 3,
+  "unexpected_successes": 0,
+  "wall_seconds": 2.158751593902707,
+  "wasSuccessful": false,
+  "worker_exit_code": 1
+}

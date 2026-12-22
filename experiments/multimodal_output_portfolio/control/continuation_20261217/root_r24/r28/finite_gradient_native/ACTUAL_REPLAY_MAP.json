@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.finite-joint-gradient.actual-replay.v1",
+  "receiver": {
+    "bytes": 30704,
+    "sha256": "c78de66ca67525b84b3a01d76bcca201a2e2a827f52e3abc7d073b17e36d5508",
+    "git_blob": "5a29c2fb50da9444582abfdd0610e0b1bfe6806f"
+  },
+  "integrity": {
+    "git_blob": "ecfc9c63df9f85c23432d86c4249f37f9a4b88d6"
+  },
+  "inputs": {
+    "input": {
+      "bytes": 261271,
+      "sha256": "84df9eafbbda1130710ab03e6660d1e0ed131f057f5552dea886a4c680733172",
+      "git_blob": "21d978330609508417bc52b1c2c5fbbb76034b0f"
+    },
+    "request": {
+      "bytes": 315783,
+      "sha256": "44491f78f2da0f56d17a93f95a857cecc83ed1babc9e683a81d6a71b564e9f8c",
+      "git_blob": "bb841e87c09ec84cdd972dc8cee426d42456d76a"
+    },
+    "launch": {
+      "bytes": 38327,
+      "sha256": "94d73705d0b22f6e0f0b02d3cccac02db289582da1ab98ff0030ee8952c24d9a",
+      "git_blob": "cebcf7b84b29fd93bbddf286c151883933a88b1c"
+    },
+    "status": {
+      "bytes": 730,
+      "sha256": "6473f4c88828ca028cd088d6135744db071700a1fd303c26ef1efbaaedfcca05",
+      "git_blob": "5a95e770f8a90d55af1d9a7a8e14989089f23c4d"
+    },
+    "output": {
+      "bytes": 1875,
+      "sha256": "19f159f6e6b4bd218edbc8d7d1558a6d72c4fcca8c053bb3ed396f922e5bfe1f",
+      "git_blob": "1f2eb8fad5bfe75ecbec7a227ff976658f74402b"
+    },
+    "result": {
+      "bytes": 196843,
+      "sha256": "bdf4afcfed6415ab53e8b5c78a83fdaada25443e44d7a19f429d327d138ae16f",
+      "git_blob": "2dcb1310542c548b40b601a7cccc56028a06e893"
+    },
+    "manifest": {
+      "bytes": 32521,
+      "sha256": "4f0925676dbc29e90767b74f3b04b5504d13576feff76288169032b7e0db760e",
+      "git_blob": "03e6521cde56a0491a5e4ffa8bbb2019fc3175b7"
+    }
+  },
+  "files": {
+    "bytes": 1629637,
+    "sha256": "bd33206a8a3a27daf401afd156f03e17a120d46818aca3413d5cefdac0eb9fa3",
+    "git_blob": "d1bb3b5c8f95ec580711593cb525cacdef1e3cba"
+  },
+  "expected": {
+    "bytes": 113585,
+    "sha256": "facb0bdc65b23c961e29aa185c1e2616561cd6fa1586c36bd28214db8d1ba1c4",
+    "git_blob": "2d308d3aae9b1235377eddaeba59f47f0a028c90"
+  },
+  "call": "eval('('+receiver+')')(I).verify({...whole input strings,files:JSON.parse(whole received files)})"
+}

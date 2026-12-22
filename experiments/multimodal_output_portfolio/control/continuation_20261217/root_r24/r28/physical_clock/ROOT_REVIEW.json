@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.physical-clock.root-review.v1",
+  "passed": true,
+  "proof": {
+    "bytes": 18550,
+    "sha256": "fcca5a11b50af06799b61c9004389010663cd51216846a513e1156151cf1b86a",
+    "git_blob": "7a35f23e86f43e6d65611864b34b8fcaa62ddbb5"
+  },
+  "checker": {
+    "bytes": 12039,
+    "sha256": "c4ea0058a9bf0086aa7983dfa8dd6e4d91910be88bc39452fef3b234c4fcce12",
+    "git_blob": "56f9bec23759edf424a5fae2050793ea3451e448"
+  },
+  "expected": {
+    "bytes": 689922,
+    "sha256": "35e90d6fdf7ef4d8ad9e6d03aa8a72274d61248e1d98e5f1e454daac6de21906",
+    "git_blob": "873ec5308f0de957bb76e7fbb5db7b3fe809fd17"
+  },
+  "complete_result_byte_equal": true,
+  "exact_checks": 4904,
+  "inverse_calls": 35,
+  "inverse_comparisons": 2089,
+  "invariant_interval_rows": 162,
+  "invariant_time_rows": 1458,
+  "mathematical_review": [
+    "bounded random variable Gateaux derivative establishes fixed-law monotonicity and L-infinity nonexpansiveness under 2 lambda width <=1",
+    "implicit h_delta maps invariant interval under declared reward range and contracts by 1/(1+m delta)",
+    "second moment expansion includes squared mean and explicit uniform remainder",
+    "conditional PDE residual commutes with common increasing inverse and action supremum",
+    "global nonuniform sum and uniform geometric recurrence follow from contraction",
+    "C1 time counterexample has admissible reward yet order-3/2 local residual",
+    "spatial witness retains full variance second/third-order terms; BSDE and obstacle signs verified"
+  ],
+  "protocol_proof_pin_is_historical": true,
+  "protocol_note": "Numerical protocol stays byte-identical and points to original proof 5ec9c...; final replay map and checker bind final proof 7a35f... with bounded-RV extension. Numeric rows unchanged; previous whole artifacts retained.",
+  "scope": {
+    "native_calls": 0,
+    "model_calls": 0,
+    "changes_to_registered_finite_decision_protocol": 0,
+    "unconditional_PDE_existence_claim": false
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.finite-joint-native-traceback-witness-correction.v1",
+  "before": {
+    "bytes": 35106,
+    "sha256": "52d872ef04ddc946d7af2922178cfceb4dadce7dab1232a27649b7b2df8a3d08",
+    "git_blob": "debd058b6820647818202893b8fb13949ec4f3a5"
+  },
+  "after": {
+    "bytes": 35106,
+    "sha256": "7769664896e516c128a8f4f2dcdd5f9988e14a64bf1789b861187f89135601ff",
+    "git_blob": "228e760a8039e23338bdaba0c800ba5e9c399570"
+  },
+  "edits": [
+    {
+      "before": "'self.fail(\"TOTAL_PROBABILITY_GRAPH_DETACHED\")'",
+      "after": "'test.fail(\"TOTAL_PROBABILITY_GRAPH_DETACHED\")'",
+      "count": 1
+    }
+  ],
+  "reason": "Synthetic negative is raised by the actual helper variable test.fail, not a test method self.fail; require the exact observed source line in its traceback.",
+  "actual_test_source": {
+    "bytes": 16492,
+    "sha256": "d1f0115e1217df4fab33679596c77e25d492de9fcd71a5f5c1e9312531d19bd8",
+    "git_blob": "d7477f5fb913950a388e2b7f2fd690c38e71af37"
+  },
+  "source_literal": "test.fail(\"TOTAL_PROBABILITY_GRAPH_DETACHED\")",
+  "unexecuted_superseded_request": "f988fd0c65b708aa7331d4f78fafb58fd8178812",
+  "resources_test_methods_and_thresholds_changed": false
+}

@@ -1,0 +1,106 @@
+{
+  "schema": "hepta.pr8785.frozen-formatter-applicability.result.v1",
+  "checks": 1292,
+  "head": "1df111c767a2a8138b281398391feac36ae8e1c6",
+  "tree": "67706a3177554564bc6eb9841065ecfccc3b5793",
+  "request": {
+    "bytes": 265955,
+    "sha256": "37138a9426a79c38190a7e7ed7ee0fbc1adc7b1e38f7daa81a684b660411c59c",
+    "git_blob": "6c9ff27efdcf59c27ee04d22c77b90de77d05159"
+  },
+  "original_input": {
+    "bytes": 223626,
+    "sha256": "efe3a645867aeea16520139e10def4dd3746120c4f805cca32d58f77f4a853c9",
+    "git_blob": "b2bf010059b5d5c6fbd09969e6174bf37c4fb5ad"
+  },
+  "supplemental_head_context": {
+    "bytes": 171826,
+    "sha256": "60b2ab2e99c6adc2b2ccb647a313dd00ca5639952400d4a6a557e4a080d9416c",
+    "git_blob": "6c9637b4cf4f94f4ea1a16be6a3a55099967bcb5"
+  },
+  "literal_request_context_commit": "8f5dcbfa2272c4c9fbd2392846836d71d2c856ad",
+  "exact_candidate_files": [
+    {
+      "path": "codex-rs/core/src/mcp_openai_file.rs",
+      "bytes": 26915,
+      "sha256": "e88df32d8e6f3039d8af3f62f3126c4054e6a0a7eef4e3735046f8b037d19766",
+      "git_blob": "d09d83e27f64ad91b13ecef039324f0cdd73be28"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/unified_exec/exec_command.rs",
+      "bytes": 18907,
+      "sha256": "5eee441635cb6f70660b5f45d96a4fcd357d73143f29253f742eab909d0921aa",
+      "git_blob": "1a8a5f6bceca26c3dc9b9e1bbb6657773e91c7a7"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/unified_exec_tests.rs",
+      "bytes": 18420,
+      "sha256": "9114d8d0b360b635a878bfa2f159daa47296f65df23281a54181d97d8544e067",
+      "git_blob": "6c46421c254cf68585b0f98902dd8133296551b0"
+    }
+  ],
+  "whole_support_count": 8,
+  "whole_candidate_and_support_bytes": 144708,
+  "treePins": [
+    {
+      "path": "",
+      "tree": "67706a3177554564bc6eb9841065ecfccc3b5793"
+    },
+    {
+      "path": "codex-rs",
+      "tree": "eb6b6821e0587f1044d4370efde6b4af773c8b60"
+    },
+    {
+      "path": "codex-rs/core",
+      "tree": "bb61c710a2e7e4c7023ea6ea46db4d483d725f0f"
+    },
+    {
+      "path": "codex-rs/core/src",
+      "tree": "18c0d40396e22c3043588adbafb9b1a2fddbec98"
+    },
+    {
+      "path": "codex-rs/core/src/tools",
+      "tree": "720733ca44158b96cadb2a2b540b540cfa40de4f"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers",
+      "tree": "50744943277efd402ea228b8db00b9b6609b052e"
+    },
+    {
+      "path": "codex-rs/core/src/tools/handlers/unified_exec",
+      "tree": "2b1585f6c5d9510921af69a04ef43dc7a45cf63a"
+    },
+    {
+      "path": "scripts",
+      "tree": "2661df995939139e770bd27adac33042f36d7af5"
+    }
+  ],
+  "configuration": [
+    [
+      "AGENTS.md",
+      "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+    ],
+    [
+      "codex-rs/Cargo.toml",
+      "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8"
+    ],
+    [
+      "codex-rs/core/Cargo.toml",
+      "5f798608844377944b5e5e5ac60642050ccedd24"
+    ],
+    [
+      "codex-rs/rust-toolchain.toml",
+      "917d2492264a35bc9c0feaef41878d8825870866"
+    ],
+    [
+      "codex-rs/rustfmt.toml",
+      "f9686f9732d3d48311c41c4fd06b40781928b8ec"
+    ]
+  ],
+  "frozen_request_applicable_to_exact_head_bytes": true,
+  "literal_context_rewritten": false,
+  "new_formatter_run": false,
+  "new_tests": false,
+  "postformat_retest": false,
+  "scope": "Ready for ROOT's single original formatter request; actual postimages and complete differences require separate receipt. Prior exact CI candidate source was tested; no inference that formatting preserved bytes."
+}

@@ -1,0 +1,140 @@
+{
+  "schema": "hepta.owned-route.independent-final-source.v1",
+  "passed": true,
+  "checks": 533,
+  "closure": {
+    "bytes": 10262,
+    "sha256": "67990b5c6c6beadce0bc6dc2e7535a86dc8bdd3285ea14e792497c9eb4ba3575",
+    "git_blob": "3277391c60d6e762596e4fb0dfa59ed2295316a2"
+  },
+  "delta": {
+    "bytes": 196151,
+    "sha256": "f2cc698da6346de1b1e036d70d1e5e9769448b5bdadb8238722f9e5900c84220",
+    "git_blob": "30711d899e706b67bd408ed60817f10ca28ff05a"
+  },
+  "changes": [
+    {
+      "name": "ownedProtocol",
+      "edits": 11,
+      "before": {
+        "bytes": 16064,
+        "sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
+        "git_blob": "7dfc46383a95cda29484389d8e92272595398c69"
+      },
+      "intermediate": {
+        "bytes": 149178,
+        "sha256": "fa49986624c5ebe344a9c3cdfacd53f25f114b78e217dde774221e7cdf171276",
+        "git_blob": "8c65ad81dc81dc64bce1ed4c3a7c8ec41a4111c2"
+      }
+    },
+    {
+      "name": "profiles",
+      "edits": 17,
+      "before": {
+        "bytes": 12155,
+        "sha256": "260d32198055cbb2b20e4385ac0635f873f26ba9e6dad179fd08d42009da95d7",
+        "git_blob": "ffddacc3c9ca48ce982ebc6059a4cf551359e311"
+      },
+      "intermediate": {
+        "bytes": 14926,
+        "sha256": "c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa",
+        "git_blob": "0aa43c9a0546e9af93dc305321cdd89f974dd88d"
+      }
+    },
+    {
+      "name": "adapter",
+      "edits": 6,
+      "before": {
+        "bytes": 62367,
+        "sha256": "9a6570cbcf6cc08649dd1175fce23194b06b7b00133bd8331d24a36a6cdcce13",
+        "git_blob": "ab4c8d3219a35a15493a99a5d866c4d3fe21c2c5"
+      },
+      "intermediate": {
+        "bytes": 64410,
+        "sha256": "fd066f5fdba6b356395fd4f4b62d787e3713f3a997e54fff5ee7ddbc348f37dd",
+        "git_blob": "9e6339d402b529c40a1a295e3f3ba80a05535b01"
+      }
+    },
+    {
+      "name": "runner",
+      "edits": 7,
+      "before": {
+        "bytes": 21044,
+        "sha256": "74f7fe3111b14888c2f1852339f15a3d9c17387b0408768c00f419183d104d31",
+        "git_blob": "00af5d78467b0a60d51bafe37b9934b4ec4ec067"
+      },
+      "intermediate": {
+        "bytes": 38754,
+        "sha256": "9684d33c9751ff4972012a8fc4c5521d5dcc91ac8762764f45fbf3932b9776fb",
+        "git_blob": "b38c046b059f1b17cfb41ae35402adfba8590f66"
+      }
+    },
+    {
+      "name": "base",
+      "edits": 21,
+      "before": {
+        "bytes": 127376,
+        "sha256": "7f2ddb545dacf0c211511cbd553365f26639e6199618c820f2d11c7e3c601714",
+        "git_blob": "51753df1f3875d71cb0c0e3131a5a3cfe4c44410"
+      },
+      "intermediate": {
+        "bytes": 129455,
+        "sha256": "2597572457a16ad527cb274c399a0e97c5374500b059f42794b355a8e14101e2",
+        "git_blob": "f88d84af0606e27a3fbbbcee36c0a72538c9828f"
+      }
+    },
+    {
+      "name": "adoption",
+      "edits": 9,
+      "before": {
+        "bytes": 26461,
+        "sha256": "a8c5a34906328f44892d64586cded8cb23cb20a8127aaef9f059480028cf656e",
+        "git_blob": "2dbf1fff11e7c96af897fb0b32f7bf6795562c98"
+      },
+      "intermediate": {
+        "bytes": 27201,
+        "sha256": "81da653d820443ee6418162c770e46d8eaee8a4b4f8395b59cc46b12c76348b1",
+        "git_blob": "bb0cc36645653b13ab08c97f8e29eadfb7468f25"
+      }
+    }
+  ],
+  "ownership_checks": 46,
+  "registration_checks": 52,
+  "old_authority_functions": [
+    "base:def task_owned_colab_allocation(",
+    "base:    def require_colab_ownership(",
+    "base:    def effect(",
+    "base:    def observe_locked(",
+    "base:    def cleanup_unstarted(",
+    "base:    def inspect(self, request_id):",
+    "base:    def verify_retained_outputs(",
+    "base:    def release_after_colab_collection(",
+    "base:    def collect(",
+    "adapter:    def claim(",
+    "adapter:    def problem(",
+    "adapter:    def reconcile(",
+    "adapter:    def request_cancel(",
+    "adapter:def read_only_ledger(",
+    "adapter:def inspect_submission_key(",
+    "adapter:    def status(",
+    "adapter:    def cancel(",
+    "adapter:    def fetch(",
+    "adapter:    def read(",
+    "adapter:    def execute(self, job, code_wrapper, output_hook):",
+    "adapter:    def read_bytes(self, remote_path):",
+    "runner:def _hepta_phase_capture(",
+    "runner:    def group_live(",
+    "runner:    def stop_group(",
+    "runner:def _hepta_public_resource_contract("
+  ],
+  "whole_old_main": {
+    "bytes": 12425,
+    "sha256": "32158839c870d1bb0fc6ad8d61de85aeff5d1ef693dee395efdf542fa3e2909c",
+    "git_blob": "f29a3fff0add9ed93dbdf92c64a2f5defb78884f"
+  },
+  "legacy_releases": 14,
+  "new_releases": 15,
+  "native_execution": false,
+  "formal_installation": false,
+  "provider_ready": false
+}

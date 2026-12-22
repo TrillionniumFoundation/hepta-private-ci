@@ -1,0 +1,27 @@
+{
+  "schema": "hepta.transport.decoder.minimum-delta.v1",
+  "old": {
+    "bytes": 4440,
+    "sha256": "5f143ed47c428ce271fc05a4708c7b8bf33f6423210518d245faaa17a174d2e3",
+    "git_blob": "83e0a6223765cf593a90637f95c4f2fab8df8768"
+  },
+  "current": {
+    "bytes": 4060,
+    "sha256": "236e8eb96e85e27bfa4b8ad37785bd6dd7800190a92c70c6974bee177361f89b",
+    "git_blob": "bdf35818c8ad84cb143cf8458fad479a3020d322"
+  },
+  "removed": " function unbase64(t,cap){\n  need(typeof t===\"string\"&&t.length%4===0&&/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(t),\"canonical base64 alphabet/padding\");\n  const pad=t.endsWith(\"==\")?2:t.endsWith(\"=\")?1:0,n=t.length/4*3-pad;need(n<=cap,\"base64 cap\");const out=new Uint8Array(n);let j=0;\n  for(let i=0;i<t.length;i+=4){const a=alphabet.indexOf(t[i]),b=alphabet.indexOf(t[i+1]),c=t[i+2]===\"=\"?0:alphabet.indexOf(t[i+2]),d=t[i+3]===\"=\"?0:alphabet.indexOf(t[i+3]);const word=(a<<18)|(b<<12)|(c<<6)|d;out[j++]=(word>>>16)&255;if(j<n)out[j++]=(word>>>8)&255;if(j<n)out[j++]=word&255;if(i+4===t.length)need((pad!==2||(b&15)===0)&&(pad!==1||(c&3)===0),\"canonical pad bits\");}return out;\n }",
+  "replacement": " function unbase64(t,cap){\n  need(typeof t===\"string\"&&t.length%4===0,\"base64 bounded length\");\n  const pad=t.endsWith(\"==\")?2:t.endsWith(\"=\")?1:0;\n  need(t.length/4*3-pad<=cap,\"base64 cap before allocation\");\n  const decoded=codec.b64decode(t);\n  need(decoded.length<=cap,\"base64 decoded cap\");\n  return decoded;\n }",
+  "signature_change": {
+    "before": "decodePinnedZlibBase64(text,limit,integrity)",
+    "after": "decodePinnedZlibBase64Iterative(text,limit,integrity,codec)"
+  },
+  "actual_old_decoder_failure": {
+    "name": "RangeError",
+    "message": "Maximum call stack size exceeded",
+    "decoder": "83e0a6223765cf593a90637f95c4f2fab8df8768",
+    "base64Bytes": 5255440
+  },
+  "reason": "Nested repeated regular expression overflowed V8 stack for full 5255440-byte canonical base64. Existing iterative codec checks alphabet, padding, pad bits, and complete length; deflate and Adler logic stay byte-identical.",
+  "scientific_data_or_jobs_changed": false
+}

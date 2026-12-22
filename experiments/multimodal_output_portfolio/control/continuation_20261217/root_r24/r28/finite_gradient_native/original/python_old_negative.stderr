@@ -1,0 +1,84 @@
+test_complete_one_step_shared_gradient (test_finite_joint_gradient.CompleteFiniteNDUOperatorTests.test_complete_one_step_shared_gradient) ... /home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/source_dependencies/neural_media_model.py:110: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  codec.need(bool(torch.isfinite(value).all()) and float(value.abs().max()) <= 4,
+FAIL
+test_complete_two_step_shared_gradient (test_finite_joint_gradient.CompleteFiniteNDUOperatorTests.test_complete_two_step_shared_gradient) ... FAIL
+test_shared_policy_finite_difference_both_levels (test_finite_joint_gradient.CompleteFiniteNDUOperatorTests.test_shared_policy_finite_difference_both_levels) ... FAIL
+
+======================================================================
+FAIL: test_complete_one_step_shared_gradient (test_finite_joint_gradient.CompleteFiniteNDUOperatorTests.test_complete_one_step_shared_gradient)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py", line 89, in full_call
+    return adapter.full_finite_objective(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/actual_joint_catalogue_adapter.py", line 235, in full_finite_objective
+    need(value.requires_grad, "actual connected parameter/embedding graph is required")
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/actual_joint_catalogue_adapter.py", line 35, in need
+    raise ValueError(why)
+ValueError: actual connected parameter/embedding graph is required
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py", line 254, in test_complete_one_step_shared_gradient
+    compare_complete_gradient(self, 1, arm)
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py", line 136, in compare_complete_gradient
+    value, tape = full_call(test, model, embedding, mask, budget, arm)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py", line 94, in full_call
+    test.fail("TOTAL_PROBABILITY_GRAPH_DETACHED")
+AssertionError: TOTAL_PROBABILITY_GRAPH_DETACHED
+
+======================================================================
+FAIL: test_complete_two_step_shared_gradient (test_finite_joint_gradient.CompleteFiniteNDUOperatorTests.test_complete_two_step_shared_gradient)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py", line 89, in full_call
+    return adapter.full_finite_objective(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/actual_joint_catalogue_adapter.py", line 235, in full_finite_objective
+    need(value.requires_grad, "actual connected parameter/embedding graph is required")
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/actual_joint_catalogue_adapter.py", line 35, in need
+    raise ValueError(why)
+ValueError: actual connected parameter/embedding graph is required
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py", line 258, in test_complete_two_step_shared_gradient
+    compare_complete_gradient(self, 2, arm)
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py", line 136, in compare_complete_gradient
+    value, tape = full_call(test, model, embedding, mask, budget, arm)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py", line 94, in full_call
+    test.fail("TOTAL_PROBABILITY_GRAPH_DETACHED")
+AssertionError: TOTAL_PROBABILITY_GRAPH_DETACHED
+
+======================================================================
+FAIL: test_shared_policy_finite_difference_both_levels (test_finite_joint_gradient.CompleteFiniteNDUOperatorTests.test_shared_policy_finite_difference_both_levels)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py", line 89, in full_call
+    return adapter.full_finite_objective(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/actual_joint_catalogue_adapter.py", line 235, in full_finite_objective
+    need(value.requires_grad, "actual connected parameter/embedding graph is required")
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/actual_joint_catalogue_adapter.py", line 35, in need
+    raise ValueError(why)
+ValueError: actual connected parameter/embedding graph is required
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py", line 268, in test_shared_policy_finite_difference_both_levels
+    value, tape = full_call(self, model, embedding, mask, 2, arm)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/HeptaRuntimeTasks/ndu-finite-joint-gradient-native-v1/control/experiments/multimodal_output_portfolio/control/continuation_20261217/root_r24/full_tree_ndu_gradient/test_finite_joint_gradient.py", line 94, in full_call
+    test.fail("TOTAL_PROBABILITY_GRAPH_DETACHED")
+AssertionError: TOTAL_PROBABILITY_GRAPH_DETACHED
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.652s
+
+FAILED (failures=3)

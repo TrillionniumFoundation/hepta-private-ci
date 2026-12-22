@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.finite-ndu-final-bounded-interface-fix.v3",
+  "before": {
+    "bytes": 9839,
+    "sha256": "8354c4fca83b4b16426ee6fe8d3cf8ffb647410c41570cbf2863019643c6b1eb",
+    "git_blob": "1d13e38d8b72a14d00b30eae1a8890c38488bd36",
+    "normal_fullfetch": true
+  },
+  "intermediate_depth_only": {
+    "bytes": 10138,
+    "sha256": "937564b844a6be62f8cbc74ccc282b81db1e9fc9c1d5b535bc63fa1f04cda959",
+    "git_blob": "ac52a562f6462c5759a2599adff6e8cafe9860db",
+    "normal_fullfetch": true
+  },
+  "intermediate_dictionary_fix": {
+    "bytes": 10172,
+    "sha256": "cd601efc30424f3d58f74444bf4e88293de92a4fc9b0931a5fdb7958f010e1ab",
+    "git_blob": "b8d382cd5c850f8660c58de4d20da31d3b13f9a5",
+    "normal_fullfetch": true
+  },
+  "after": {
+    "bytes": 10393,
+    "sha256": "c3185aec51f55b5eb5292f040bc88f7565b056b203005ab7c36d06da6386fca2",
+    "git_blob": "b65c2081714fc07dc75fe94e8bc55b16b0ed3320",
+    "normal_fullfetch": true
+  },
+  "anchor": " need(memo.size===nodes.size,\"no unexamined unreachable nodes\");\n",
+  "insert": " const suffixDepth=Object.create(null);\n for(const id of order){const n=nodes.get(id);suffixDepth[id]=n.kind===\"leaf\"?0:1+n.children.reduce((m,child)=>Math.max(m,suffixDepth[child]),0);}\n for(const r of tree.roots)need(suffixDepth[r.id]<=MAX_DEPTH,\"longest root-to-leaf path exceeds budget depth\");\n",
+  "reverseContainerBefore": "const adj=Object.fromEntries(forward.order.map(id=>[id,0])),leaf={},laws={};",
+  "reverseContainerAfter": "const adj=Object.fromEntries(forward.order.map(id=>[id,0])),leaf=Object.create(null),laws=Object.create(null);",
+  "scoreEntryAnchor": "function exactPathScoreExpectation(tree,parameterCount,arm=\"ndu\",maxPaths=200000){\n",
+  "scoreEntryGuard": " need(Number.isInteger(parameterCount)&&parameterCount>0&&parameterCount<=4096,\"bounded score Jacobian width\");\n need(Number.isInteger(maxPaths)&&maxPaths>0&&maxPaths<=200000,\"bounded positive integer score path limit\");\n",
+  "operation": "Three ordered unique textual insert/replace operations; independent inverse and historical actual counterexamples retained.",
+  "old_checker": {
+    "bytes": 11507,
+    "sha256": "bc500c1f2a41ada448bff94637811f3854ed839df18b48514ba6c4d6282c731a",
+    "git_blob": "55ebc2c4b764a2e43677e02d48f18e7c28c07bf8",
+    "normal_fullfetch": true
+  },
+  "new_checker": {
+    "bytes": 11507,
+    "sha256": "52e0ab66ebc018d6183b561a35736c0bb1940d31622417677c1e82176666ee13",
+    "git_blob": "3a673cac09b302a47feddf85a441eb9d3f3bdd15",
+    "normal_fullfetch": true
+  },
+  "checker_only_change": {
+    "before": "1d13e38d8b72a14d00b30eae1a8890c38488bd36",
+    "after": "b65c2081714fc07dc75fe94e8bc55b16b0ed3320"
+  },
+  "old_result": {
+    "bytes": 59331,
+    "sha256": "9d7c839ade751331f42d2ae6fa2bc72b21c8278d3d5f19bf193b462c7497355e",
+    "git_blob": "be58da1b8fe09c402186fa75924158f1599362f8",
+    "normal_fullfetch": true
+  },
+  "new_result": {
+    "bytes": 59332,
+    "sha256": "e87dbb2d18f314d899b7d909e4f9b07fa44b3ae6e19934d7e47d490e29f12c2a",
+    "git_blob": "9fa961c7bfdec9a4e746fce2b32db15c880bc359",
+    "normal_fullfetch": true
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "schema": "hepta.network-registration.actual-draft-publication.v1",
+  "phase": "after",
+  "request": {
+    "branch": "fix/ndu-network-registration-drop-r28-1df111c",
+    "expected_tree_sha": "5f2bf0f054b87bf37ce4e7913006bebc9fa58980",
+    "create_tree": {
+      "tool": "mcp__codex_apps__github_create_tree",
+      "args": {
+        "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+        "base_tree_sha": "67706a3177554564bc6eb9841065ecfccc3b5793",
+        "tree_elements": [
+          {
+            "path": "codex-rs/core/src/tools/network_approval.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "eaedeebd13a595d60c5cd9caec0da709426e1276"
+          },
+          {
+            "path": "codex-rs/core/src/tools/network_approval_tests.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "35026ccde0eb8cf8a3acbe97869165017cd1ea68"
+          }
+        ]
+      }
+    },
+    "create_commit": {
+      "tool": "mcp__codex_apps__github_create_commit",
+      "args": {
+        "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+        "parent_sha": "1df111c767a2a8138b281398391feac36ae8e1c6",
+        "tree_sha": "5f2bf0f054b87bf37ce4e7913006bebc9fa58980",
+        "message": "fix(core): release abandoned network approval registrations"
+      }
+    },
+    "create_branch": {
+      "tool": "mcp__codex_apps__github_create_branch",
+      "args": {
+        "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+        "branch_name": "fix/ndu-network-registration-drop-r28-1df111c",
+        "sha": "<exact SHA returned by this phase create_commit>"
+      }
+    },
+    "create_pull_request": {
+      "tool": "mcp__codex_apps__github_create_pull_request",
+      "args": {
+        "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+        "base": "fix/ndu-core-resource-guards-r27-f3f73e2a",
+        "head": "fix/ndu-network-registration-drop-r28-1df111c",
+        "title": "fix(core): release abandoned network approval registrations",
+        "body": "## Problem\nAn active network approval call remains registered when its owning asynchronous attempt is dropped before the deferred process lifecycle takes ownership. Normal explicit finish and late-denial paths do not cover that early abandonment window.\n\n## Change\nShare a dedicated registration owner between the active and deferred handles. Its last drop removes only the matching Arc generation under the existing service mutex, then cancels the abandoned call after releasing the lock. The service map does not retain this owner. Explicit successful finish and cached outcomes retain their existing behavior.\n\nAdd five regressions using the real session fixture and begin_network_approval API: active drop, deferred clone lifetime, cached normal/denied finish, same-ID replacement preservation, and actual Tokio abort/join of a task holding the registration.\n\n## Validation and scope\nIndependent source review and exact source replay passed; these are not native test results. This PR is based on frozen, already tested PR #8785 head 1df111c767a2a8138b281398391feac36ae8e1c6. Only the two network approval paths differ from that parent.\n\nExpected after qualification is all five named methods passing in the existing source-head CI lane, with complete command output and the exact tested commit. Before-control qualification is separate: the original product plus the same appended tests must pass the two controls and fail the other three at their named semantic assertions. After CI cannot supply those old failures.\n\nThe existing full-repository policy for codex-core is preserved; no workflow or test gate is changed. Actual just fmt and complete postimage review remain pending for these two new Rust images. The older three PR #8785 images already have their own post-test, zero-diff formatter receipt.\n\nGeneration protection is scoped to abandonment Drop. Existing ID-based explicit finish/unregister behavior and later process owners are unchanged. These tests do not send network requests or execute the full tool dispatcher.",
+        "draft": true,
+        "maintainer_can_modify": false
+      }
+    }
+  },
+  "tree": {
+    "sha": "5f2bf0f054b87bf37ce4e7913006bebc9fa58980"
+  },
+  "commit": {
+    "sha": "340df3ab185d8dd1c347bf89c343da58e5ef8ebd"
+  },
+  "branch": {
+    "branch": "fix/ndu-network-registration-drop-r28-1df111c"
+  },
+  "ref": {
+    "ref": "refs/heads/fix/ndu-network-registration-drop-r28-1df111c",
+    "node_id": "REF_kwDOTrgxoNoAOHJlZnMvaGVhZHMvZml4L25kdS1uZXR3b3JrLXJlZ2lzdHJhdGlvbi1kcm9wLXIyOC0xZGYxMTFj",
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/fix/ndu-network-registration-drop-r28-1df111c",
+    "object": {
+      "sha": "340df3ab185d8dd1c347bf89c343da58e5ef8ebd",
+      "type": "commit",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/340df3ab185d8dd1c347bf89c343da58e5ef8ebd"
+    }
+  },
+  "pull_request": {
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8786",
+    "number": 8786,
+    "state": "open",
+    "merged": false,
+    "mergeable": false,
+    "draft": true,
+    "body": "## Problem\nAn active network approval call remains registered when its owning asynchronous attempt is dropped before the deferred process lifecycle takes ownership. Normal explicit finish and late-denial paths do not cover that early abandonment window.\n\n## Change\nShare a dedicated registration owner between the active and deferred handles. Its last drop removes only the matching Arc generation under the existing service mutex, then cancels the abandoned call after releasing the lock. The service map does not retain this owner. Explicit successful finish and cached outcomes retain their existing behavior.\n\nAdd five regressions using the real session fixture and begin_network_approval API: active drop, deferred clone lifetime, cached normal/denied finish, same-ID replacement preservation, and actual Tokio abort/join of a task holding the registration.\n\n## Validation and scope\nIndependent source review and exact source replay passed; these are not native test results. This PR is based on frozen, already tested PR #8785 head 1df111c767a2a8138b281398391feac36ae8e1c6. Only the two network approval paths differ from that parent.\n\nExpected after qualification is all five named methods passing in the existing source-head CI lane, with complete command output and the exact tested commit. Before-control qualification is separate: the original product plus the same appended tests must pass the two controls and fail the other three at their named semantic assertions. After CI cannot supply those old failures.\n\nThe existing full-repository policy for codex-core is preserved; no workflow or test gate is changed. Actual just fmt and complete postimage review remain pending for these two new Rust images. The older three PR #8785 images already have their own post-test, zero-diff formatter receipt.\n\nGeneration protection is scoped to abandonment Drop. Existing ID-based explicit finish/unregister behavior and later process owners are unchanged. These tests do not send network requests or execute the full tool dispatcher.",
+    "title": "fix(core): release abandoned network approval registrations",
+    "base": "fix/ndu-core-resource-guards-r27-f3f73e2a",
+    "base_sha": "1df111c767a2a8138b281398391feac36ae8e1c6",
+    "head": "fix/ndu-network-registration-drop-r28-1df111c",
+    "head_sha": "340df3ab185d8dd1c347bf89c343da58e5ef8ebd",
+    "head_repo_id": 1320694176,
+    "head_repo_full_name": "TrillionniumFoundation/hepta-private-ci",
+    "merge_commit_sha": null,
+    "user": {
+      "login": "ProfHepta",
+      "name": "ProfHepta",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "id": 102159240
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-12-22T23:01:52Z",
+    "updated_at": "2026-12-22T23:01:52Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 1,
+    "changed_files": 2,
+    "additions": 318,
+    "deletions": 4,
+    "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8786",
+    "display_title": "fix(core): release abandoned network approval registrations"
+  },
+  "source_replay": {
+    "schema": "hepta.network-registration-normal-ci-publication-check.v1",
+    "status": "SOURCE_PACKET_REPLAY_PASS_ACTUAL_AFTER_AND_BASELINE_PENDING",
+    "checks": 1001,
+    "parent": "1df111c767a2a8138b281398391feac36ae8e1c6",
+    "base": "fix/ndu-core-resource-guards-r27-f3f73e2a",
+    "after_tree": "5f2bf0f054b87bf37ce4e7913006bebc9fa58980",
+    "baseline_tree": "48302bbe972cad64d8ad0b7d3a6fabed6cf83574",
+    "changes": {
+      "product": {
+        "added": 71,
+        "removed": 4,
+        "hunks": 7
+      },
+      "tests": {
+        "added": 247,
+        "removed": 0,
+        "hunks": 3
+      },
+      "baseline_tests": {
+        "added": 245,
+        "removed": 0,
+        "hunks": 1
+      }
+    },
+    "after_methods": [
+      "active_network_registration_is_released_on_drop",
+      "deferred_registration_survives_one_clone_and_releases_last",
+      "owned_network_finish_reuses_outcome_and_preserves_success",
+      "stale_network_registration_drop_preserves_replacement",
+      "aborting_registered_attempt_removes_its_active_registration"
+    ],
+    "before_expected_controls": 2,
+    "before_expected_distinct_semantic_failures": 3,
+    "native_execution": false,
+    "workflow_mutations": 0,
+    "refs_written": 0,
+    "coverage_credit": 0,
+    "input_pins": {
+      "inputs": {
+        "packet": {
+          "bytes": 12877,
+          "sha256": "28e73f45d6c9c18d4e104bf3e721ee569d353a9d791e6386991649af4254b994",
+          "git_blob": "2f279dba2a7158a7ecd00fcedb4dccbbd013f7fe"
+        },
+        "diffHelper": {
+          "bytes": 2318,
+          "sha256": "5b9b60d229bbfc10bd124fc3743f6fa2109161813d87587532dca3f290dbfd5c",
+          "git_blob": "5b3d4e7977e09d997fd2f87d8fea7f1f8427fac4"
+        },
+        "treeHelper": {
+          "bytes": 1744,
+          "sha256": "84563fafd050347653cec6b91f3d1751e3fec245be622f80571857afdb649a2d",
+          "git_blob": "8eacf7a3676cbc636a81b138b724c4fd4d4072ea"
+        },
+        "productBefore": {
+          "bytes": 44072,
+          "sha256": "dc047d5c91a4f2620d8ec3374e3b90a19714a29b0127fce8d8dbbb7b52e72b3c",
+          "git_blob": "13f8a2b3755f6b6cd4fea9d03d57d3ea2eef9f28"
+        },
+        "productAfter": {
+          "bytes": 46351,
+          "sha256": "ced638fdd4407c35ce1fed1157d30e89080f594eb7489744364c240f69cce031",
+          "git_blob": "eaedeebd13a595d60c5cd9caec0da709426e1276"
+        },
+        "testsBefore": {
+          "bytes": 25650,
+          "sha256": "01b08b71e58ab815556e3390e8fb8975b49c9fcb9d1bbedc197bdaed25749778",
+          "git_blob": "95ac30a4064066a3e7775a2de5021d4b6f3c88e7"
+        },
+        "testsAfter": {
+          "bytes": 34803,
+          "sha256": "c7f03d3fc459b2610325da911091c5813392af25434a2de39a2fd012a1f0d8d7",
+          "git_blob": "35026ccde0eb8cf8a3acbe97869165017cd1ea68"
+        },
+        "baselineTests": {
+          "bytes": 34745,
+          "sha256": "ff0e75f006e64b63583cf6985d1cd0191bc14d5183e6c5affc389a69035e73bd",
+          "git_blob": "7114c62c8141164306b9548ace0d0a6272278879"
+        },
+        "productPatch": {
+          "bytes": 14679,
+          "sha256": "22131f1ec7cfea17dec6752f86ebf9399b8de83e3939cd7bb0032d6c93d88742",
+          "git_blob": "e9e51254d4feaf15b17fb2dca410754ad44e95da"
+        },
+        "baselinePatch": {
+          "bytes": 9611,
+          "sha256": "1d3048e34ccc6078dbdf50254870e7e256b799c845dcdb9fe827c78c821b8627",
+          "git_blob": "591bceaf277c2ee31730b7d4436036580625cb65"
+        },
+        "parentCommit": {
+          "bytes": 1306,
+          "sha256": "e548aee9857a4c1faed4b5bf39e9e2ab0e424872147ef68ad06a0e0e4b3a9d92",
+          "git_blob": "041636f43032ff5f7e1b35d20c821add791d1883"
+        },
+        "parentRef": {
+          "bytes": 502,
+          "sha256": "2b5502d403b4536e5be4377198ab8cd7c37f73552d45e5628a2bc01c2f500038",
+          "git_blob": "3ae1a867fd08edb2de7b9f9247d700725091b4c5"
+        },
+        "branchAbsence": {
+          "bytes": 1268,
+          "sha256": "4485078bce77a0461d654b8a7bce683a1be501e50836f9eb657cce3f88e909be",
+          "git_blob": "b3ba3a3aafd7b4c8971493c2e008e0b275d6d629"
+        },
+        "workflow": {
+          "bytes": 10737,
+          "sha256": "191292fc761c1e276446c1d09bf72733c8cfa7c6d00a909e45c8639051b420f0",
+          "git_blob": "a37c11e515baeaf8f10ca149d7244e471c8a23ea"
+        },
+        "justfile": {
+          "bytes": 7838,
+          "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+          "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+        },
+        "nativePlan": {
+          "bytes": 7187,
+          "sha256": "f572e54f6d2554c9f0674f0e0102e87cd14d4f278bd7277d7d88565ca693e1bd",
+          "git_blob": "fc841963fa09558f18f503744bbc10b0ab58febd"
+        }
+      },
+      "trees": {
+        "": {
+          "bytes": 13461,
+          "sha256": "576fbc636fe2f264355de7506e4823021a678024b41d29a31d8a631ed3a94a13",
+          "git_blob": "87a780348a41e2ee8d2c8904bb009f83a9a4ec66",
+          "normal_fullfetch": true
+        },
+        "codex-rs": {
+          "bytes": 38933,
+          "sha256": "a587ae741b3b777a85b48011f4e67f144163b3127161426072ff808e43571360",
+          "git_blob": "2892ca1516f5b19c814fe884a36662210a3ed79f",
+          "normal_fullfetch": true
+        },
+        "codex-rs/core": {
+          "bytes": 3386,
+          "sha256": "02281454e517ec1b9e900e8606953740a43feefcf219af4364c234e999fbf4a3",
+          "git_blob": "62cea1fb5328932affa91ac308dcd937b861c5bf",
+          "normal_fullfetch": true
+        },
+        "codex-rs/core/src": {
+          "bytes": 33943,
+          "sha256": "977f0836da5f6d8d30a8fddf10ba7bd3594bc2953524082a4d49819f9e636f48",
+          "git_blob": "5cc5cd6f8981fc544c90771a04305da3b2057bbd",
+          "normal_fullfetch": true
+        },
+        "codex-rs/core/src/tools": {
+          "bytes": 8353,
+          "sha256": "1d561f16f6637b21e3f63ecd15b81197f4580c2a07ea06f646e1ae9669ccd390",
+          "git_blob": "0265eab17380df5959c4220e29a3793906629010",
+          "normal_fullfetch": true
+        }
+      },
+      "ciSources": {
+        "scripts/hepta_ci_scope.py": {
+          "bytes": 12802,
+          "sha256": "334e36de1c1d32d34d3a1876288a0b745e577bf6da8ab8fa5676f7d60db5a449",
+          "git_blob": "a9d5b56f960b142e31a0a3b7c5eb58721b9f8c9e",
+          "normal_fullfetch": true
+        },
+        "scripts/hepta_ci_dependencies.py": {
+          "bytes": 33945,
+          "sha256": "6bd043a3c3c1cb2bca1a5800e0fcac5204e949b568f211e7900b1a63591420ab",
+          "git_blob": "8ebc74760c48015fe00978a2d642c40c7b5d2284",
+          "normal_fullfetch": true
+        },
+        "scripts/hepta_ci_exec.py": {
+          "bytes": 12863,
+          "sha256": "9b2bfaa563fff018df4e4f10944f6fbc63d307fa4c4a7e167c392288edb5a5c1",
+          "git_blob": "c9434b3a4afb31f80e323d543936386a2fa738de",
+          "normal_fullfetch": true
+        },
+        "scripts/run-nextest.py": {
+          "bytes": 10206,
+          "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+          "git_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595",
+          "normal_fullfetch": true
+        },
+        "codex-rs/.config/nextest.toml": {
+          "bytes": 5681,
+          "sha256": "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1",
+          "git_blob": "b4d157a15341bce7a32d6a1eb7003787d3ede138",
+          "normal_fullfetch": true
+        },
+        "codex-rs/core/Cargo.toml": {
+          "bytes": 6201,
+          "sha256": "880ea8a23463e801f8c897d4cad2570f105714901e8a9b70facace76a92c29e6",
+          "git_blob": "5f798608844377944b5e5e5ac60642050ccedd24",
+          "normal_fullfetch": true
+        }
+      }
+    }
+  },
+  "actual_test_pending": true,
+  "original_branch_changed": false
+}
