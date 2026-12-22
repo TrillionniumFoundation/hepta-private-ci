@@ -86,6 +86,10 @@ fn ledger_bytes(host: &host::DriverHost) -> TestResult<Vec<Vec<u8>>> {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn retrieval_v2_uses_real_started_owner_and_cold_query_without_replaying_v1() -> TestResult<()>
 {
+    tokio::task::LocalSet::new().run_until(run_fixture()).await
+}
+
+async fn run_fixture() -> TestResult<()> {
     let server = responses::start_mock_server().await;
     let first_physical = response::mount_response(&server, "retrieval-v2-old-capture").await;
     let mut host = host::DriverHost::start_with_retrieval(&server.uri()).await?;

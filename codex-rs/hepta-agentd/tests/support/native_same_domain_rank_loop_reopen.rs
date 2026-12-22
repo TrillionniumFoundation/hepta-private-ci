@@ -236,7 +236,7 @@ pub(super) async fn query(
     codex_utils_home_dir::set_process_codex_home_override(AbsolutePathBuf::from_absolute_path(
         identity.home_root.clone(),
     )?)?;
-    let mut runtime = tokio::spawn(codex_hepta_agentd::run(
+    let mut runtime = tokio::task::spawn_local(codex_hepta_agentd::run(
         config,
         Arg0DispatchPaths {
             codex_self_exe: Some(executable()?),

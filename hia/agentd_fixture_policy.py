@@ -54,7 +54,7 @@ REQUIRED = (
 )
 SOURCES = {
     "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop.rs":
-        "52ca9f5c5b2c82112cf25d53e348cb5080b74b41c6a7a75e33a8153266ed017f",
+        "77cbe9e6f27c7f1d5421cbc2e2ce043128d4a05e3cf6b49abf3a480e8576945c",
     "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop_cold.rs":
         "e69dee4a8cb014f01540bf17d948156b7d64022337e15733ee5327d922bb4cf2",
     "codex-rs/hepta-agentd/tests/optional_module_restart.rs":
