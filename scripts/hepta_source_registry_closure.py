@@ -36,6 +36,25 @@ SOURCE_ROOTS: dict[str, tuple[str, ...]] = {
 
 SOURCE_STATUS = "existing_bound"
 SOURCE_INTERPRETATION = "source_root_present_is_separate_from_production_implementation; activation_acceptance_promotion_and_release_remain_separate"
+# These are registered, non-authoritative source references for the existing
+# opt-in HIA paths. They do not widen the exclusive bootstrap roots or grant a
+# native product, durable-writer or activation qualification.
+HIA_EVIDENCE_ROOTS: dict[str, tuple[str, ...]] = {
+    "neuron.runtime": (
+        "hia/neuron_sparse.hepta",
+        "codex-rs/utils/hia-native/src/neuron_sparse.rs",
+    ),
+    "utility.ndu": (
+        "hia/ndu_pareto.hepta",
+        "codex-rs/utils/hia-native/src/ndu_pareto.rs",
+        "hia/types_fixed.hepta",
+        "codex-rs/utils/hia-native/src/fixed.rs",
+    ),
+}
+HIA_SOURCE_INTERPRETATIONS = {
+    "neuron.runtime": "declared_root_is_materialized_but_activation_acceptance_promotion_and_release_remain_separate;_partial_opt_in_HIA_sparse_successor_in_original_sparse_tick_and_Agentd_neural_signal_consumer;_checkpoint_digests_journal_witness_currentness_and_single_state_owner_retained",
+    "utility.ndu": "declared_root_is_materialized_but_activation_acceptance_promotion_and_release_remain_separate;_partial_opt_in_HIA_Pareto_frontier_and_nearest_ties_even_Q32_products_in_original_policy_scoring_and_preference_solver;_original_validation_iteration_receipts_digests_and_durable_projection_owner_retained",
+}
 SECTION_TWO_HEADING = "## 2. Source binding and implementation status"
 SECTION_THREE_HEADING = "## 3. Boundary, responsibilities and non-goals"
 SOURCE_RECEIPT_HEADING = "## 17. Source implementation receipt"
@@ -141,6 +160,10 @@ def _write_json(
 
 def _technical_section(module_id: str, roots: tuple[str, ...]) -> str:
     root_lines = "\n".join(f"- `{root}`" for root in roots)
+    evidence_lines = (
+        "\n".join(f"- `{root}`" for root in HIA_EVIDENCE_ROOTS.get(module_id, ()))
+        or "None."
+    )
     return f"""{SECTION_TWO_HEADING}
 
 Declared exclusive target roots:
@@ -153,7 +176,7 @@ Existing declared roots at this exact source snapshot:
 
 Non-authoritative implementation evidence roots:
 
-None.
+{evidence_lines}
 
 Declared roots not yet present:
 
@@ -161,6 +184,18 @@ None.
 
 `{SOURCE_STATUS}` is a source-location fact. The declared roots above are materialized in the bounded V8 source candidate and are covered by the dedicated closed-world inventory, focused tests, all-target compilation, strict lint and exact-head qualification. This status does not activate `{module_id}`, create a production caller, grant runtime or effect authority, issue independent acceptance, select or promote a candidate, or authorize release. Any later source move updates `MODULES.json`, `SOURCE_BINDINGS.json` and this guide in one candidate.
 """
+
+
+def _hia_evidence_source_failures() -> list[str]:
+    failures = []
+    for module_id, roots in HIA_EVIDENCE_ROOTS.items():
+        for root in roots:
+            path = ROOT / root
+            if path.is_symlink() or not path.is_file():
+                failures.append(
+                    f"registered HIA evidence source is not a regular file: {module_id}: {root}"
+                )
+    return failures
 
 
 def _source_receipt(module_id: str, roots: tuple[str, ...], bootstrap: str) -> str:
@@ -339,6 +374,9 @@ def _canonical_documents() -> tuple[
 
 
 def normalize() -> bool:
+    evidence_failures = _hia_evidence_source_failures()
+    if evidence_failures:
+        raise RegistryClosureError("; ".join(evidence_failures))
     (
         modules_document,
         modules,
@@ -355,6 +393,7 @@ def normalize() -> bool:
     bootstrap_packages: dict[str, str] = {}
     technical_paths: list[Path] = []
     for module_id, expected_roots in SOURCE_ROOTS.items():
+        expected_evidence = expected_roots + HIA_EVIDENCE_ROOTS.get(module_id, ())
         module = modules_by_id.get(module_id)
         binding = bindings_by_id.get(module_id)
         if module is None or binding is None:
@@ -393,7 +432,7 @@ def normalize() -> bool:
         module["source_root_present"] = True
         if type(module.get("production_implementation")) is not bool:
             module["production_implementation"] = False
-        module["sourceEvidenceRoots"] = list(expected_roots)
+        module["sourceEvidenceRoots"] = list(expected_evidence)
         module["missingDeclaredRoots"] = []
 
         binding["sourceStatus"] = SOURCE_STATUS
@@ -401,9 +440,11 @@ def normalize() -> bool:
         if type(binding.get("production_implementation")) is not bool:
             binding["production_implementation"] = False
         binding["existingDeclaredRoots"] = list(expected_roots)
-        binding["sourceEvidenceRoots"] = list(expected_roots)
+        binding["sourceEvidenceRoots"] = list(expected_evidence)
         binding["missingDeclaredRoots"] = []
-        binding["interpretation"] = SOURCE_INTERPRETATION
+        binding["interpretation"] = HIA_SOURCE_INTERPRETATIONS.get(
+            module_id, SOURCE_INTERPRETATION
+        )
 
         package["state"] = "source_implemented"
 
@@ -445,7 +486,7 @@ def normalize() -> bool:
 
 
 def verify() -> list[str]:
-    failures: list[str] = []
+    failures: list[str] = _hia_evidence_source_failures()
     try:
         (
             _modules_document,
@@ -489,6 +530,7 @@ def verify() -> list[str]:
                     f"{label} production implementation has no source root: {module_id}"
                 )
     for module_id, expected_roots in SOURCE_ROOTS.items():
+        expected_evidence = expected_roots + HIA_EVIDENCE_ROOTS.get(module_id, ())
         module = modules_by_id.get(module_id)
         binding = bindings_by_id.get(module_id)
         if module is None:
@@ -512,7 +554,7 @@ def verify() -> list[str]:
             failures.append(
                 f"module production implementation fact is invalid: {module_id}"
             )
-        if module.get("sourceEvidenceRoots") != list(expected_roots):
+        if module.get("sourceEvidenceRoots") != list(expected_evidence):
             failures.append(f"module source evidence roots are incorrect: {module_id}")
         if module.get("missingDeclaredRoots") != []:
             failures.append(f"module still declares missing source roots: {module_id}")
@@ -529,11 +571,13 @@ def verify() -> list[str]:
             failures.append(f"binding declared roots are incorrect: {module_id}")
         if binding.get("existingDeclaredRoots") != list(expected_roots):
             failures.append(f"binding existing roots are incorrect: {module_id}")
-        if binding.get("sourceEvidenceRoots") != list(expected_roots):
+        if binding.get("sourceEvidenceRoots") != list(expected_evidence):
             failures.append(f"binding evidence roots are incorrect: {module_id}")
         if binding.get("missingDeclaredRoots") != []:
             failures.append(f"binding still declares missing roots: {module_id}")
-        if binding.get("interpretation") != SOURCE_INTERPRETATION:
+        if binding.get("interpretation") != HIA_SOURCE_INTERPRETATIONS.get(
+            module_id, SOURCE_INTERPRETATION
+        ):
             failures.append(f"binding interpretation is incorrect: {module_id}")
 
         bootstrap = module.get("bootstrapWorkPackage")

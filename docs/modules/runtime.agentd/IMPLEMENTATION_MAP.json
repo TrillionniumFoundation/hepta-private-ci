@@ -277,40 +277,55 @@
     {
       "operation": "read_with_retrieval_context_and_learning",
       "designOperation": "assemble_read_only_cognitive_context",
-      "nativeSymbol": "pub(super) async fn read_with_retrieval_context_and_learning(",
-      "sourcePath": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+      "nativeSymbol": "pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(",
+      "sourcePath": "codex-rs/hepta-agentd/src/cognitive_context.rs",
       "sourcePathExists": true,
       "mappingClass": "owner_native",
       "state": "source_composed_partial_hia_opt_in_not_product_qualified",
       "authority": "existing_read_authority_only_no_writer_or_provider_effect_transfer",
       "ownerEntrypoint": {
         "role": "owner_entrypoint",
-        "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
-        "symbol": "pub(super) async fn read_with_retrieval_context_and_learning(",
+        "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+        "symbol": "pub(crate) async fn prepare_with_retrieval_context_and_learning<'host>(",
         "buildTarget": "codex-hepta-agentd"
       },
       "delegatedCallees": [
         {
           "symbol": "decide",
-          "path": "codex-rs/hepta-agentd/src/cognitive_context_delivery_native.rs"
-        },
-        {
-          "symbol": "cognitive_context_delivery",
-          "path": "codex-rs/utils/hia-native/src/context_delivery.rs"
-        },
-        {
-          "symbol": "f0",
-          "path": "hia/cognitive_context_delivery.hepta"
+          "path": "codex-rs/hepta-agentd/src/cognitive_context_delivery_native.rs",
+          "role": "delegated_callee",
+          "buildTarget": "codex-hepta-agentd",
+          "ownerModule": "runtime.agentd"
         }
       ],
       "tests": [
-        "codex-rs/hepta-agentd/src/cognitive_context_delivery_native_tests.rs",
-        "codex-rs/hepta-agentd/src/cognitive_context_budget_tests.rs",
-        "codex-rs/hepta-agentd/src/cognitive_context_tests.rs",
-        "hia/tests/test_cognitive_context_delivery_abi.py",
-        "hia/tests/cognitive_context_delivery_original.py"
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_context_delivery_native_tests.rs",
+          "kind": "native_boundary",
+          "command": "just test --locked -p codex-hepta-agentd --lib --features hia-native"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_context_budget_tests.rs",
+          "kind": "owning_crate_regression",
+          "command": "just test --locked -p codex-hepta-agentd --lib"
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cognitive_context_tests.rs",
+          "kind": "owning_crate_regression",
+          "command": "just test --locked -p codex-hepta-agentd --lib"
+        },
+        {
+          "path": "hia/tests/test_cognitive_context_delivery_abi.py",
+          "kind": "raw_abi_with_original_rust_oracle",
+          "command": "python3 hia/tests/test_cognitive_context_delivery_abi.py --library-dir \"$CODEX_HIA_NATIVE_LIB_DIR\" --report cognitive_context_delivery-abi.json"
+        },
+        {
+          "path": "hia/tests/cognitive_context_delivery_original.py",
+          "kind": "frozen_original_rust_oracle_used_by_raw_abi",
+          "command": "python3 hia/tests/test_cognitive_context_delivery_abi.py --library-dir \"$CODEX_HIA_NATIVE_LIB_DIR\" --report cognitive_context_delivery-abi.json"
+        }
       ],
-      "sourceSemantics": "After the existing ordered, owner-authorized candidate has been materialized, pushed and serialized by real serde JSON, HIA decides DropOversized, Keep or KeepAndFinish. The original 8192-byte maximum, 1024-byte reserve, oversize-before-limit ordering, pop/continue/break, final complete owner-cut revalidation, receipt digests and idempotent learning remain in the caller. A native refusal is ReadUnavailable for this read and does not invalidate the storage owner."
+      "sourceSemantics": "This logical read operation enters the production prepare_with_retrieval_context_and_learning function, which calls core::prepare_read and returns a prepared publication; the same-revision read_with_retrieval_context_and_learning convenience wrapper is test-only. After the existing ordered, owner-authorized candidate has been materialized, pushed and serialized by real serde JSON, HIA decides DropOversized, Keep or KeepAndFinish. The original 8192-byte maximum, 1024-byte reserve, oversize-before-limit ordering, pop/continue/break, final complete owner-cut revalidation, receipt digests and idempotent learning remain in the caller. A native refusal is ReadUnavailable for this read and does not invalidate the storage owner. Final-use revalidation and publication/learning acknowledgment keep their existing authority boundary. The shared bridge codex-rs/utils/hia-native/src/context_delivery.rs::cognitive_context_delivery and pure kernel hia/cognitive_context_delivery.hepta::f0 remain implementation navigation in sourceObjects; they introduce no additional canonical domain delegate or durable fact owner."
     },
     {
       "operation": "compile_canonical_context_v1",
@@ -318,27 +333,49 @@
       "nativeSymbol": "fn compile_context(",
       "sourcePath": "codex-rs/hepta-agentd/src/intelligence_product.rs",
       "sourcePathExists": true,
-      "mappingClass": "canonical_bridge",
+      "mappingClass": "owner_boundary",
       "state": "source_composed_existing_v1_partial_hia_opt_in_not_product_qualified",
       "authority": "none",
       "delegatedCallees": [
         {
           "symbol": "compile",
           "path": "codex-rs/hepta-context-compiler/src/lib.rs",
-          "ownerModule": "context.compiler"
+          "ownerModule": "context.compiler",
+          "role": "delegated_callee",
+          "buildTarget": "codex-hepta-context-compiler"
         },
         {
           "symbol": "select",
           "path": "codex-rs/hepta-context-compiler/src/context_v1_selection_native.rs",
-          "ownerModule": "context.compiler"
+          "ownerModule": "context.compiler",
+          "role": "delegated_callee",
+          "buildTarget": "codex-hepta-context-compiler"
         }
       ],
       "tests": [
-        "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
-        "codex-rs/hepta-context-compiler/src/lib_tests.rs",
-        "hia/tests/test_context_v1_selection_abi.py"
+        {
+          "path": "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+          "kind": "owning_crate_regression",
+          "command": "just test --locked -p codex-hepta-agentd --lib"
+        },
+        {
+          "path": "codex-rs/hepta-context-compiler/src/lib_tests.rs",
+          "kind": "owning_crate_regression",
+          "command": "just test --locked -p codex-hepta-context-compiler --lib"
+        },
+        {
+          "path": "hia/tests/test_context_v1_selection_abi.py",
+          "kind": "raw_abi_with_original_rust_oracle",
+          "command": "python3 hia/tests/test_context_v1_selection_abi.py --library-dir \"$CODEX_HIA_NATIVE_LIB_DIR\" --report context_v1_selection-abi.json"
+        }
       ],
-      "sourceSemantics": "The existing canonical owner-port implementation takes the original CompilationRequest, checks objective and snapshot binding, calls V1 compile, checks the real budget deadline and deny-all receipt, and binds its context digest. The opt-in HIA feature reaches the original V1 selector; this does not claim verified V2 product admission or provider-send completion."
+      "sourceSemantics": "The existing canonical owner-port implementation takes the original CompilationRequest, checks objective and snapshot binding, calls V1 compile, checks the real budget deadline and deny-all receipt, and binds its context digest. The opt-in HIA feature reaches the original V1 selector; this does not claim verified V2 product admission or provider-send completion.",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+        "symbol": "fn compile_context(",
+        "buildTarget": "codex-hepta-agentd"
+      }
     },
     {
       "operation": "evaluate_canonical_ndu",
@@ -346,27 +383,49 @@
       "nativeSymbol": "fn evaluate_utility(",
       "sourcePath": "codex-rs/hepta-agentd/src/intelligence_product.rs",
       "sourcePathExists": true,
-      "mappingClass": "canonical_bridge",
+      "mappingClass": "owner_boundary",
       "state": "source_composed_existing_policy_evaluator_partial_hia_opt_in",
       "authority": "none",
       "delegatedCallees": [
         {
           "path": "codex-rs/hepta-ndu/src/evaluator.rs",
           "symbol": "evaluate_candidates_with_policy",
-          "ownerModule": "utility.ndu"
+          "ownerModule": "utility.ndu",
+          "role": "delegated_callee",
+          "buildTarget": "codex-hepta-ndu"
         },
         {
           "path": "codex-rs/hepta-ndu/src/pareto_native.rs",
           "symbol": "frontier",
-          "ownerModule": "utility.ndu"
+          "ownerModule": "utility.ndu",
+          "role": "delegated_callee",
+          "buildTarget": "codex-hepta-ndu"
         }
       ],
       "tests": [
-        "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
-        "codex-rs/hepta-ndu/src/evaluator_tests.rs",
-        "hia/tests/test_ndu_pareto_abi.py"
+        {
+          "path": "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+          "kind": "owning_crate_regression",
+          "command": "just test --locked -p codex-hepta-agentd --lib"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+          "kind": "owning_crate_regression",
+          "command": "just test --locked -p codex-hepta-ndu --lib"
+        },
+        {
+          "path": "hia/tests/test_ndu_pareto_abi.py",
+          "kind": "raw_abi_with_original_rust_oracle",
+          "command": "python3 hia/tests/test_ndu_pareto_abi.py --library-dir \"$CODEX_HIA_NATIVE_LIB_DIR\" --report ndu_pareto-abi.json"
+        }
       ],
-      "sourceSemantics": "The existing owner port binds the request objective and utility inputs, invokes the policy evaluator and consumes its full receipt. Agentd's opt-in feature now reaches the HIA Pareto implementation. Projection persistence and effects retain their original single owners."
+      "sourceSemantics": "The existing owner port binds the request objective and utility inputs, invokes the policy evaluator and consumes its full receipt. Agentd's opt-in feature now reaches the HIA Pareto implementation. Projection persistence and effects retain their original single owners.",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+        "symbol": "fn evaluate_utility(",
+        "buildTarget": "codex-hepta-agentd"
+      }
     },
     {
       "operation": "collect_canonical_neural_signal",
@@ -374,27 +433,49 @@
       "nativeSymbol": "fn collect_neural_signal(",
       "sourcePath": "codex-rs/hepta-agentd/src/intelligence_product.rs",
       "sourcePathExists": true,
-      "mappingClass": "canonical_bridge",
+      "mappingClass": "owner_boundary",
       "state": "source_composed_existing_sparse_tick_partial_hia_opt_in",
       "authority": "none",
       "delegatedCallees": [
         {
           "path": "codex-rs/hepta-neuron/src/sparse.rs",
           "symbol": "sparse_tick",
-          "ownerModule": "neuron.runtime"
+          "ownerModule": "neuron.runtime",
+          "role": "delegated_callee",
+          "buildTarget": "codex-hepta-neuron"
         },
         {
           "path": "codex-rs/hepta-neuron/src/sparse_native.rs",
           "symbol": "compute",
-          "ownerModule": "neuron.runtime"
+          "ownerModule": "neuron.runtime",
+          "role": "delegated_callee",
+          "buildTarget": "codex-hepta-neuron"
         }
       ],
       "tests": [
-        "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
-        "codex-rs/hepta-neuron/src/sparse_tests.rs",
-        "hia/tests/test_neuron_sparse_abi.py"
+        {
+          "path": "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+          "kind": "owning_crate_regression",
+          "command": "just test --locked -p codex-hepta-agentd --lib"
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/sparse_tests.rs",
+          "kind": "owning_crate_regression",
+          "command": "just test --locked -p codex-hepta-neuron --lib"
+        },
+        {
+          "path": "hia/tests/test_neuron_sparse_abi.py",
+          "kind": "raw_abi_with_original_rust_oracle",
+          "command": "python3 hia/tests/test_neuron_sparse_abi.py --library-dir \"$CODEX_HIA_NATIVE_LIB_DIR\" --report neuron_sparse-abi.json"
+        }
       ],
-      "sourceSemantics": "The original agent objective, NDU receipt and neural feature binding invoke the existing sparse_tick API. Agentd's opt-in feature now reaches the HIA successor; typed receipts and the existing checkpoint, journal, witness and effect owners retain their contracts."
+      "sourceSemantics": "The original agent objective, NDU receipt and neural feature binding invoke the existing sparse_tick API. Agentd's opt-in feature now reaches the HIA successor; typed receipts and the existing checkpoint, journal, witness and effect owners retain their contracts.",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+        "symbol": "fn collect_neural_signal(",
+        "buildTarget": "codex-hepta-agentd"
+      }
     }
   ],
   "repositoryControlledGaps": [
@@ -479,6 +560,10 @@
     {
       "path": "codex-rs/hepta-agentd/Cargo.toml",
       "object": "b0fd65cd1d606b23d04b49e775c251e8b4799717"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+      "object": "f753f64cb4bdb57771f15ad437e9289cf0512698"
     },
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_context_budget_tests.rs",

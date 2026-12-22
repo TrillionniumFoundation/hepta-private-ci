@@ -10,11 +10,35 @@
   "sourceMaturity": "native_execution_spine",
   "declaredRoots": [
     "codex-rs/codex-app-server",
-    "codex-rs/hepta-codex-adapter"
+    "codex-rs/hepta-codex-adapter",
+    "codex-rs/agent-graph-store",
+    "codex-rs/app-server-client",
+    "codex-rs/app-server-protocol",
+    "codex-rs/core-api",
+    "codex-rs/exec",
+    "codex-rs/ext/agent",
+    "codex-rs/ext/git-attribution",
+    "codex-rs/ext/items",
+    "codex-rs/ext/queue",
+    "codex-rs/history",
+    "codex-rs/rollout",
+    "codex-rs/thread-store"
   ],
   "resolvedRoots": [
     "codex-rs/app-server",
-    "codex-rs/hepta-codex-adapter"
+    "codex-rs/hepta-codex-adapter",
+    "codex-rs/agent-graph-store",
+    "codex-rs/app-server-client",
+    "codex-rs/app-server-protocol",
+    "codex-rs/core-api",
+    "codex-rs/exec",
+    "codex-rs/ext/agent",
+    "codex-rs/ext/git-attribution",
+    "codex-rs/ext/items",
+    "codex-rs/ext/queue",
+    "codex-rs/history",
+    "codex-rs/rollout",
+    "codex-rs/thread-store"
   ],
   "stateOwnerDisposition": "The existing App Server and Codex core remain the sole thread, turn, model, and tool execution spine.",
   "terminalObserverDisposition": "The App Server/client path supplies typed process-local terminal and request-level observations; runtime.codex validates exact correlation. External tool/provider terminality remains with its effect owner and target-host trust is independently qualified.",
@@ -164,7 +188,19 @@
   "technicalGuide": "docs/modules/runtime.codex/TECHNICAL.md",
   "sourceRoot": [
     "codex-rs/codex-app-server",
-    "codex-rs/hepta-codex-adapter"
+    "codex-rs/hepta-codex-adapter",
+    "codex-rs/agent-graph-store",
+    "codex-rs/app-server-client",
+    "codex-rs/app-server-protocol",
+    "codex-rs/core-api",
+    "codex-rs/exec",
+    "codex-rs/ext/agent",
+    "codex-rs/ext/git-attribution",
+    "codex-rs/ext/items",
+    "codex-rs/ext/queue",
+    "codex-rs/history",
+    "codex-rs/rollout",
+    "codex-rs/thread-store"
   ],
   "productionCallerBindings": [
     {
@@ -308,8 +344,20 @@
   ],
   "sourceObjects": [
     {
+      "path": "codex-rs/agent-graph-store",
+      "object": "e1993a6260a67d840c5fdd2fb51fe38afa4d3a61"
+    },
+    {
       "path": "codex-rs/app-server",
       "object": "5479b16608a1db866fc1e07704560e2e03be8214"
+    },
+    {
+      "path": "codex-rs/app-server-client",
+      "object": "7d1bf65a3cb0e15cddb5fb560fa756d6017c5cc3"
+    },
+    {
+      "path": "codex-rs/app-server-protocol",
+      "object": "53263376e27d01c4c5e7b4c5ce489349e45663ac"
     },
     {
       "path": "codex-rs/app-server/src/request_processors/thread_processor.rs",
@@ -332,6 +380,10 @@
       "object": "f3dec1f92ed39c2eeed2b7a97b34babb01800197"
     },
     {
+      "path": "codex-rs/core-api",
+      "object": "5ccfe306293ac87fcbb5f5142c2f66236bd133cc"
+    },
+    {
       "path": "codex-rs/core/src/codex_thread.rs",
       "object": "017d71c84dc6d880864811b46eb7e095f11563e7"
     },
@@ -344,12 +396,44 @@
       "object": "f8ff2cfcb8dc0daad9e88077de63a53bc18daa49"
     },
     {
+      "path": "codex-rs/exec",
+      "object": "d683b1bc8ab34f30ad04eb520cce4724d866d659"
+    },
+    {
+      "path": "codex-rs/ext/agent",
+      "object": "3a5120dc5dbdcebb4b64979b83312bdac37ade9e"
+    },
+    {
+      "path": "codex-rs/ext/git-attribution",
+      "object": "720d1e8e0b64981f3fd37034cfbd1fea23c63114"
+    },
+    {
+      "path": "codex-rs/ext/items",
+      "object": "b9d38297bae1acb09c8c3f1dfb38a1fa56c2ad8a"
+    },
+    {
+      "path": "codex-rs/ext/queue",
+      "object": "222047ee394a16991a537f74c0223a95f26f9c98"
+    },
+    {
       "path": "codex-rs/hepta-agentd/src/app_runtime.rs",
       "object": "b25375be9219be18baba2ab4d3488658d0040897"
     },
     {
       "path": "codex-rs/hepta-codex-adapter",
       "object": "9c78f3d153492463cde87f47cc28ed54085f8c4d"
+    },
+    {
+      "path": "codex-rs/history",
+      "object": "ebc0850e42eccd19dfbd5811671bba73c5e7d39f"
+    },
+    {
+      "path": "codex-rs/rollout",
+      "object": "e3463a9581aba1807d9955a7a62e01eabd005314"
+    },
+    {
+      "path": "codex-rs/thread-store",
+      "object": "a14340b7cdac9f7301b75cc8447b1acb7a9186e3"
     },
     {
       "path": "docs/modules/runtime.codex/TECHNICAL.md",
