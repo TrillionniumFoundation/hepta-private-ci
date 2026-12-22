@@ -321,3 +321,7 @@ fn open_parent(path: &Path) -> Result<File, AgentdError> {
     #[cfg(not(windows))]
     Ok(File::open(parent)?)
 }
+
+#[cfg(test)]
+#[path = "intuition_policy_process_bootstrap_tests.rs"]
+mod tests;
