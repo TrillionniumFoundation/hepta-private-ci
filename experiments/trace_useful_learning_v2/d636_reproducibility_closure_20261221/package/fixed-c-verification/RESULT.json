@@ -1,0 +1,70 @@
+{
+  "completed": true,
+  "host": "main",
+  "limits": {
+    "address_space_limit": "not set on macOS; input SHA fixes original bounded 128MiB logical archive",
+    "child_wall_timeout_seconds": 60,
+    "cpu_soft_hard_seconds": [
+      45,
+      50
+    ],
+    "nice": 15
+  },
+  "python": "3.14.3 (main, Feb  3 2026, 15:32:20) [Clang 17.0.0 (clang-1700.6.3.2)]",
+  "runs": [
+    {
+      "argv": [
+        "/opt/homebrew/bin/python3",
+        "/private/tmp/hepta-d636-reproducibility-closure-d01ae8c518bc-v1/source/verify_evidence_bundle.py",
+        "/private/tmp/hepta-d636-reproducibility-closure-d01ae8c518bc-v1/input/Hepta_FixedC_305_Completed_Full_Reproduction_20261221_0b80.private.zip"
+      ],
+      "exit_code": 0,
+      "name": "original-verifier",
+      "result": {
+        "archive_sha256": "17aa64b3f81b454387a77355cd9d6771c4fa4557273d7f2cab074a062a4a241b",
+        "graph_decodes": 0,
+        "logical_files": 861,
+        "passed": true,
+        "provider_calls": 0,
+        "scientific_imports": 0,
+        "unique_objects": 656
+      },
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "37844ec4168744e68a4821175af9659880418b13c1b96151ac0f9de0b67f74df",
+      "wall_seconds": 0.06936500000301749
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/python3",
+        "/private/tmp/hepta-d636-reproducibility-closure-d01ae8c518bc-v1/source/materialize_fixed_c_bundle.py",
+        "/private/tmp/hepta-d636-reproducibility-closure-d01ae8c518bc-v1/input/Hepta_FixedC_305_Completed_Full_Reproduction_20261221_0b80.private.zip",
+        "--manifest-out",
+        "/private/tmp/hepta-d636-reproducibility-closure-d01ae8c518bc-v1/fixed-c-verification/BUNDLE_MANIFEST.json",
+        "--materialize",
+        "/private/tmp/hepta-d636-reproducibility-closure-d01ae8c518bc-v1/fixed-c-logical"
+      ],
+      "exit_code": 0,
+      "name": "materialize",
+      "result": {
+        "archive_sha256": "17aa64b3f81b454387a77355cd9d6771c4fa4557273d7f2cab074a062a4a241b",
+        "graph_decodes": 0,
+        "logical_bytes": 29464452,
+        "logical_files": 861,
+        "manifest_sha256": "19ab9364d21f23f05646c310ece8e290ef4e446087fd195903e9d2d4b16b6522",
+        "materialized_directory": "/private/tmp/hepta-d636-reproducibility-closure-d01ae8c518bc-v1/fixed-c-logical",
+        "materialized_files": 861,
+        "passed": true,
+        "scientific_events_repeated": 0,
+        "scientific_imports": 0,
+        "unique_objects": 656
+      },
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "260b2ed3c8ff2183813f89b2d21caec2e5b9aa0db2056055a507fcfe3c4efe18",
+      "wall_seconds": 0.32863624999299645
+    }
+  ],
+  "scientific_events": 0,
+  "scope": "exact saved evidence verification / logical materialization; no scientific replay",
+  "waited_child_cpu_seconds": 0.26554999999999995,
+  "wall_seconds": 0.3981087499996647
+}

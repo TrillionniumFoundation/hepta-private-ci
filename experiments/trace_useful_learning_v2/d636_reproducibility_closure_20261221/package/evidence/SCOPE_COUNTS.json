@@ -1,0 +1,64 @@
+{
+  "actual_restored_tree": "/private/tmp/hepta-d636-reproducibility-closure-d01ae8c518bc-v1/fixed-c-logical",
+  "alter": {
+    "arms": 25,
+    "compact": {
+      "bytes": 1047897,
+      "gzip_mtime": 0,
+      "gzip_os_byte": 255,
+      "raw_bytes": 8243223,
+      "raw_sha256": "4db179df498f0755bdf2e3f14540dccf7d65bc7b05b1164857c95d368a54f944",
+      "sha256": "86bd7396506e6d22b3da6c6551b506a5fdb5d2505a52926d1246a9fdc10f5487"
+    },
+    "exact_saved_projection": true,
+    "paired_episode_units": 600,
+    "recompression_run": false,
+    "records": 15000,
+    "source_bytes": 79139517,
+    "source_files": 51,
+    "source_reconstruction_run": false
+  },
+  "alter_saved_projection_tool": "source/verify_alter_saved_projection.py",
+  "bootstrap_layout_is_static_only": true,
+  "fixed_c": {
+    "actual_materialized_files": 861,
+    "archive": {
+      "bytes": 12318004,
+      "sha256": "17aa64b3f81b454387a77355cd9d6771c4fa4557273d7f2cab074a062a4a241b"
+    },
+    "batch_count": 40,
+    "case_count_each_phase": 305,
+    "case_gzip_members": 610,
+    "groups": {
+      "development177": 177,
+      "new_confirmation64": 64,
+      "previous_validation64": 64
+    },
+    "input_file_roles": 160,
+    "logical_bytes": 29464452,
+    "logical_files": 861,
+    "manifest": {
+      "bytes": 302254,
+      "sha256": "19ab9364d21f23f05646c310ece8e290ef4e446087fd195903e9d2d4b16b6522"
+    },
+    "payload_references": 5185,
+    "per_batch_unique_object_checks": 4885,
+    "unique_objects": 656
+  },
+  "full_original_public_alter_inputs_in_archive": false,
+  "input_closure_tool": "source/verify_fixed_c_reproduction_inputs.py",
+  "logical_restoration_tool": "source/materialize_fixed_c_bundle.py",
+  "minimum_entry": "python3 source/verify_evidence_bundle.py input/Hepta_FixedC_305_Completed_Full_Reproduction_20261221_0b80.private.zip",
+  "no_scientific_events_repeated": true,
+  "previous_audit_immutable_archive": {
+    "bytes": 1302196,
+    "sha256": "e2f871138258c5c52248f15ea97897ed16e34ab06825ccf9d38c8e30dcc3b8d2"
+  },
+  "previous_audit_publication": {
+    "commit_prefix": "420df06",
+    "source": "root message"
+  },
+  "public_alter_source_locator_manifest": "alter-verification/VERIFIED_PUBLIC_INPUTS.json",
+  "schema": "hepta.d636.reproducibility-closure-summary.v1",
+  "upstream_commit": "d636347fce6be76881ec890a65a1e9b12fea583e"
+}

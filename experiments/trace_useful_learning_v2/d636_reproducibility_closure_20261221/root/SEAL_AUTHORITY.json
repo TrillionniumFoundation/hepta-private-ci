@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.d636.reproducibility-closure-seal-authority.v1",
+  "host": "main",
+  "job_id": "1a29caef178-d253-8a9b",
+  "launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"/opt/homebrew/bin/python3 /private/tmp/hepta-d636-reproducibility-closure-d01ae8c518bc-v1/seal_supplement.py\"\n    ],\n    \"created_unix_ms\": 1797925040504,\n    \"cwd\": \"/private/tmp/hepta-d636-reproducibility-closure-d01ae8c518bc-v1\",\n    \"env_keys\": [],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"main\",\n    \"id\": \"1a29caef178-d253-8a9b\",\n    \"idempotency_key\": \"hepta-d636-repro-supplement-seal-d01ae8c518bc-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a29caef178-d253-8a9b\",\n    \"request_digest\": \"905bf0df8a09760520044c64f59735e16c1c2ddc3845d26936d8785210d17bf8\",\n    \"request_fingerprint\": 10402172607226541573,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29caef178-d253-8a9b\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 87563,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a29caef178-d253-8a9b\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "status": "fulfilled",
+    "value": {
+      "name": "status",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1797925042053,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29caef178-d253-8a9b\",\n  \"launch_nonce\": \"5ba1ecfcb9ceddbd39e7ad1efffc8bfd\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1177,\n      \"stored\": 1177\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  },
+  "read": {
+    "status": "fulfilled",
+    "value": {
+      "name": "read",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29caef178-d253-8a9b\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b0a202022616c6c5f6d656d6265725f62797465735f726561646261636b5f7665726966696564223a20747275652c0a20202261726368697665223a207b0a20202020226279746573223a2031343533303633392c0a2020202022736861323536223a202235383162336137333031383062343538326331323762373965383863666634393431383035323763383138343031316365313337633031306563303033373466220a20207d2c0a202022617263686976655f70617468223a20222f707269766174652f746d702f68657074612d643633362d726570726f6475636962696c6974792d636c6f737572652d6430316165386335313862632d76312f443633365f524550524f4455434942494c4954595f434c4f535552455f32303236313232312e7461722e677a222c0a202022636f6d706c65746564223a20747275652c0a2020226d616e6966657374223a207b0a20202020226279746573223a2031333934352c0a2020202022736861323536223a202237323636646231316532613733343435653331613337386434636234333938336535393266626466356631643435623537323737303739313062343166633361220a20207d2c0a2020226d616e69666573745f66696c6573223a2034342c0a2020226d616e69666573745f70617468223a20222f707269766174652f746d702f68657074612d643633362d726570726f6475636962696c6974792d636c6f737572652d6430316165386335313862632d76312f643633362d726570726f6475636962696c6974792d636c6f737572652d76312f4d414e49464553542e6a736f6e222c0a2020227061636b6167655f726f6f74223a20222f707269766174652f746d702f68657074612d643633362d726570726f6475636962696c6974792d636c6f737572652d6430316165386335313862632d76312f643633362d726570726f6475636962696c6974792d636c6f737572652d7631222c0a2020227072696f725f7061636b6167655f756e6368616e676564223a20747275652c0a202022726567756c61725f617263686976655f6d656d62657273223a2034352c0a2020227265706f7274223a207b0a20202020226279746573223a2031333536382c0a2020202022736861323536223a202231373866343365636639396361333237363131653562353964326535646462343463656664663836643838386432613933393061306132316334306238356135220a20207d2c0a2020227265706f72745f70617468223a20222f707269766174652f746d702f68657074612d643633362d726570726f6475636962696c6974792d636c6f737572652d6430316165386335313862632d76312f524550524f4455434942494c4954595f434c4f535552455f32303236313232315f5a482e6d64222c0a202022736368656d61223a202268657074612e643633362e726570726f6475636962696c6974792d636c6f737572652d7365616c2e7631222c0a202022736369656e74696669635f6576656e74735f7265706561746564223a20302c0a20202277616c6c5f7365636f6e64735f6265666f72655f72656365697074223a20302e32393033313432393039363335373839370a7d0a\",\n    \"eof\": true,\n    \"next_offset\": 1177,\n    \"offset\": 0,\n    \"size\": 1177,\n    \"text\": \"{\\n  \\\"all_member_bytes_readback_verified\\\": true,\\n  \\\"archive\\\": {\\n    \\\"bytes\\\": 14530639,\\n    \\\"sha256\\\": \\\"581b3a730180b4582c127b79e88cff494180527c8184011ce137c010ec00374f\\\"\\n  },\\n  \\\"archive_path\\\": \\\"/private/tmp/hepta-d636-reproducibility-closure-d01ae8c518bc-v1/D636_REPRODUCIBILITY_CLOSURE_20261221.tar.gz\\\",\\n  \\\"completed\\\": true,\\n  \\\"manifest\\\": {\\n    \\\"bytes\\\": 13945,\\n    \\\"sha256\\\": \\\"7266db11e2a73445e31a378d4cb43983e592fbdf5f1d45b5727707910b41fc3a\\\"\\n  },\\n  \\\"manifest_files\\\": 44,\\n  \\\"manifest_path\\\": \\\"/private/tmp/hepta-d636-reproducibility-closure-d01ae8c518bc-v1/d636-reproducibility-closure-v1/MANIFEST.json\\\",\\n  \\\"package_root\\\": \\\"/private/tmp/hepta-d636-reproducibility-closure-d01ae8c518bc-v1/d636-reproducibility-closure-v1\\\",\\n  \\\"prior_package_unchanged\\\": true,\\n  \\\"regular_archive_members\\\": 45,\\n  \\\"report\\\": {\\n    \\\"bytes\\\": 13568,\\n    \\\"sha256\\\": \\\"178f43ecf99ca327611e5b59d2e5ddb44cefdf86d888d2a9390a0a21c40b85a5\\\"\\n  },\\n  \\\"report_path\\\": \\\"/private/tmp/hepta-d636-reproducibility-closure-d01ae8c518bc-v1/REPRODUCIBILITY_CLOSURE_20261221_ZH.md\\\",\\n  \\\"schema\\\": \\\"hepta.d636.reproducibility-closure-seal.v1\\\",\\n  \\\"scientific_events_repeated\\\": 0,\\n  \\\"wall_seconds_before_receipt\\\": 0.29031429096357897\\n}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  }
+}

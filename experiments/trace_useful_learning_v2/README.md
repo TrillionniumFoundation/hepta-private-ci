@@ -116,3 +116,5 @@
 [d636 upper32 三臂完整原件](hcsn_upper32_comparison_d636_20261221/README.md)：原任务已完成，Direct没有质量或时间优势，原始证据与条件推导独立审阅。
 
 [d636 非HCSN研究增量](latest_main_d636_nonhcsn_20261221/README.md)：341条清点、明确细读范围，固定C305世界/1044η完成但门仍拒绝，ALTER/AgentMimic与真实执行边界。
+
+[ALTER与固定C精确原件恢复](d636_reproducibility_closure_20261221/README.md)：缺失COMPACT与305世界完整ZIP已恢复，861实际文件和完整输入/输出闭包核验；原科学程序未重跑。

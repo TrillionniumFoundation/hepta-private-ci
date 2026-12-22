@@ -1,0 +1,59 @@
+{
+  "alter": {
+    "arms": 25,
+    "bytes": 1047897,
+    "episodes_each_arm": 600,
+    "host": "rog",
+    "mapping": "/tmp/wsp0b80-alter-public-meta-v1/arm_map.json",
+    "path": "/tmp/wsp0b80-alter-table2-audit-v1/COMPACT_RECORDS.jsonl.gz",
+    "public_dataset": "lzrbit/ALTER",
+    "public_revision": "34349f603323864809f3b44d037432250d21ef9c",
+    "raw_bytes": 8243223,
+    "raw_sha256": "4db179df498f0755bdf2e3f14540dccf7d65bc7b05b1164857c95d368a54f944",
+    "records": 15000,
+    "sha256": "86bd7396506e6d22b3da6c6551b506a5fdb5d2505a52926d1246a9fdc10f5487",
+    "source_root": "/tmp/wsp0b80-alter-table2-release-v1"
+  },
+  "budget": {
+    "as_bytes": 536870912,
+    "cpu_soft_hard_seconds": [
+      45,
+      50
+    ],
+    "nice": 15,
+    "single_core_on_linux": true,
+    "wall_alarm_seconds": 60
+  },
+  "fixed_c": {
+    "bytes": 12318004,
+    "host": "rog",
+    "logical_files": 861,
+    "manifest_bytes": 302254,
+    "manifest_sha256": "19ab9364d21f23f05646c310ece8e290ef4e446087fd195903e9d2d4b16b6522",
+    "path": "/home/qian-qi/wsp0b80-fixedc305-rog-audit-migration-v6-20261221/delivery_completed_snapshot_v1/Hepta_FixedC_305_Completed_Full_Reproduction_20261221_0b80.private.zip",
+    "sha256": "17aa64b3f81b454387a77355cd9d6771c4fa4557273d7f2cab074a062a4a241b",
+    "unique_objects": 656
+  },
+  "immutable_prior_archive": {
+    "members": 277,
+    "sha256": "e2f871138258c5c52248f15ea97897ed16e34ab06825ccf9d38c8e30dcc3b8d2"
+  },
+  "planned_validation": [
+    "exact original file identity and immutable read metadata",
+    "all 51 fixed public input hashes / sizes / Git blob IDs",
+    "compact raw SHA and exact 25 x 600 schema / pairing / direct stored row projection",
+    "original fixed-C verifier, exact logical / CAS namespace and all object hashes",
+    "bounded materialization helper plus exact saved source / input / output mapping, no evaluation"
+  ],
+  "prohibitions": {
+    "actor_calls": 0,
+    "bootstrap": 0,
+    "model_calls": 0,
+    "optimizer_or_dp": 0,
+    "original_science_repeated": 0,
+    "robot_or_simulator_rollouts": 0
+  },
+  "schema": "hepta.d636.reproducibility-closure.v1",
+  "scope": "recover original saved artifacts and verify identity / saved record projection only",
+  "upstream_commit": "d636347fce6be76881ec890a65a1e9b12fea583e"
+}
