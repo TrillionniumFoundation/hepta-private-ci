@@ -195,7 +195,10 @@ fn pre_rename_write_failure_preserves_available_owner_and_retry() {
         .unwrap();
     let path = directory.path().join("owner").join("lease-registry.json");
     let durable_bytes = std::fs::read(&path).unwrap();
-    let next = directory.path().join("owner").join("lease-registry.json.next");
+    let next = directory
+        .path()
+        .join("owner")
+        .join("lease-registry.json.next");
     std::fs::create_dir(&next).unwrap();
     assert_eq!(
         registry.prepare_issue("op:retry".into(), [4; 32]),

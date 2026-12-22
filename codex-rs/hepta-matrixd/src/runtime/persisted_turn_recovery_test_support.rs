@@ -86,7 +86,9 @@ impl MatrixAppServerTransport for HistoryTransport {
                 Some(cursor) => cursor
                     .strip_prefix("history:")
                     .and_then(|value| value.parse::<usize>().ok())
-                    .ok_or_else(|| MatrixBridgeError::Protocol("invalid fixture cursor".to_string()))?,
+                    .ok_or_else(|| {
+                        MatrixBridgeError::Protocol("invalid fixture cursor".to_string())
+                    })?,
             };
             self.requests
                 .lock()

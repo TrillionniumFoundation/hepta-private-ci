@@ -662,8 +662,7 @@ fn corrupted_legacy_request_digest_is_rejected_without_migration()
     Ok(())
 }
 
-type DirectorySyncHook =
-    Box<dyn FnOnce() -> Result<(), AgentdProviderBoundPromptRuntimeErrorV2>>;
+type DirectorySyncHook = Box<dyn FnOnce() -> Result<(), AgentdProviderBoundPromptRuntimeErrorV2>>;
 
 thread_local! {
     static AFTER_AVAILABILITY_CHECK: RefCell<Option<Box<dyn FnOnce()>>> =
@@ -690,8 +689,8 @@ pub(super) fn before_directory_sync() -> Result<(), AgentdProviderBoundPromptRun
 #[test]
 fn queued_access_rechecks_poison_before_mutation_or_snapshot() {
     for mutate in [false, true] {
-        let temporary = tempfile::tempdir()
-            .unwrap_or_else(|error| panic!("create runtime directory: {error}"));
+        let temporary =
+            tempfile::tempdir().unwrap_or_else(|error| panic!("create runtime directory: {error}"));
         let runtime = AgentdProviderBoundPromptRuntimeV2::open_state_dir(temporary.path())
             .unwrap_or_else(|error| panic!("open runtime: {error}"));
         let dispatch_id = id("dispatch:queued-poison");
@@ -734,7 +733,9 @@ fn queued_access_rechecks_poison_before_mutation_or_snapshot() {
                             .unwrap_or_else(|error| panic!("report published terminal: {error}"));
                         release_rx
                             .recv_timeout(Duration::from_secs(/*secs*/ 5))
-                            .unwrap_or_else(|error| panic!("release directory sync failure: {error}"));
+                            .unwrap_or_else(|error| {
+                                panic!("release directory sync failure: {error}")
+                            });
                         Err(AgentdProviderBoundPromptRuntimeErrorV2::IndeterminateDurability)
                     }));
                 });

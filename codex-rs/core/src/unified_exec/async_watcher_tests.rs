@@ -402,11 +402,7 @@ async fn exit_watcher_waits_for_late_network_denial_before_classifying_end() -> 
             item.exit_code,
             item.aggregated_output.as_deref()
         ),
-        (
-            CommandExecutionStatus::Failed,
-            Some(0),
-            Some("LATE_DENIAL")
-        )
+        (CommandExecutionStatus::Failed, Some(0), Some("LATE_DENIAL"))
     );
     assert!(
         elapsed >= Duration::from_millis(10) && elapsed < TRAILING_OUTPUT_GRACE,

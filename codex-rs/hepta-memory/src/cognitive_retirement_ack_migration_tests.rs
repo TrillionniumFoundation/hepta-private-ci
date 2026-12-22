@@ -181,7 +181,11 @@ async fn retirement_migration_preserves_existing_restrict_children_and_immutable
     let schema = schema_inventory(&pool).await;
     let mut transaction = pool.begin_with("BEGIN IMMEDIATE").await.unwrap();
     MIGRATOR
-        .run_direct(/*target*/ Some(20), &mut *transaction, /*skip*/ false)
+        .run_direct(
+            /*target*/ Some(20),
+            &mut *transaction,
+            /*skip*/ false,
+        )
         .await
         .unwrap();
     transaction.commit().await.unwrap();
@@ -242,7 +246,10 @@ async fn retirement_migration_preserves_existing_restrict_children_and_immutable
         .unwrap();
     transaction.commit().await.unwrap();
     assert_complete_compiled_ledger(&pool).await;
-    assert_eq!(&migration_ledger(&pool).await[..20], target_ledger.as_slice());
+    assert_eq!(
+        &migration_ledger(&pool).await[..20],
+        target_ledger.as_slice()
+    );
     assert_eq!(retained_rows(&pool).await, rows);
     assert_settled_foreign_keys(&pool).await;
     pool.close().await;

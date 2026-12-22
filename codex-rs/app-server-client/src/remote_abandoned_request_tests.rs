@@ -31,10 +31,9 @@ type TestResult<T = ()> = Result<T, Box<dyn Error + Send + Sync>>;
 
 async fn receive_message(stream: &mut WebSocketStream<TcpStream>) -> TestResult<JSONRPCMessage> {
     loop {
-        let message = stream
-            .next()
-            .await
-            .ok_or_else(|| IoError::new(ErrorKind::UnexpectedEof, "peer closed before request"))??;
+        let message = stream.next().await.ok_or_else(|| {
+            IoError::new(ErrorKind::UnexpectedEof, "peer closed before request")
+        })??;
         match message {
             Message::Text(text) => return Ok(serde_json::from_str(&text)?),
             Message::Ping(payload) => stream.send(Message::Pong(payload)).await?,
@@ -132,9 +131,10 @@ async fn abandoned_requests_preserve_ids_then_close_at_connection_capacity() -> 
                 }
                 Some(Ok(Message::Pong(_))) => {}
                 Some(Ok(other)) => {
-                    return Err(
-                        IoError::other(format!("request exceeded retention bound: {other:?}")).into(),
-                    );
+                    return Err(IoError::other(format!(
+                        "request exceeded retention bound: {other:?}"
+                    ))
+                    .into());
                 }
             }
         }

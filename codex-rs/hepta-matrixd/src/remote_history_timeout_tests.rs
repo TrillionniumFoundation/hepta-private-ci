@@ -32,7 +32,11 @@ use super::RemoteMatrixAppServerTransport;
 
 async fn receive_message(stream: &mut WebSocketStream<TcpStream>) -> Result<JSONRPCMessage> {
     loop {
-        match stream.next().await.context("peer closed before JSON-RPC message")?? {
+        match stream
+            .next()
+            .await
+            .context("peer closed before JSON-RPC message")??
+        {
             Message::Text(text) => return Ok(serde_json::from_str(&text)?),
             Message::Ping(payload) => stream.send(Message::Pong(payload)).await?,
             Message::Pong(_) => {}
@@ -188,7 +192,11 @@ async fn history_timeouts_preserve_connection_and_ignore_late_page_responses() -
         }
     }
 
-    let page = timeout(Duration::from_secs(/*secs*/ 2), transport.list_turns(turns_request())).await??;
+    let page = timeout(
+        Duration::from_secs(/*secs*/ 2),
+        transport.list_turns(turns_request()),
+    )
+    .await??;
     assert!(page.data.is_empty());
     assert_eq!(page.next_cursor, None);
     assert_eq!(page.backwards_cursor, None);

@@ -111,7 +111,11 @@ async fn notes_fence_migration_preserves_v20_ack_rows_restrict_children_and_sche
 
     let mut transaction = pool.begin_with("BEGIN IMMEDIATE").await.unwrap();
     MIGRATOR
-        .run_direct(/*target*/ Some(21), &mut *transaction, /*skip*/ false)
+        .run_direct(
+            /*target*/ Some(21),
+            &mut *transaction,
+            /*skip*/ false,
+        )
         .await
         .unwrap();
     transaction.commit().await.unwrap();
@@ -202,7 +206,10 @@ async fn notes_fence_migration_preserves_v20_ack_rows_restrict_children_and_sche
         .unwrap();
     transaction.commit().await.unwrap();
     assert_complete_compiled_ledger(&pool).await;
-    assert_eq!(&migration_ledger(&pool).await[..21], target_ledger.as_slice());
+    assert_eq!(
+        &migration_ledger(&pool).await[..21],
+        target_ledger.as_slice()
+    );
     assert_eq!(retained_rows(&pool).await, rows);
     assert_eq!(foreign_key_graph(&pool).await, foreign_keys);
     assert_no_fence_guard(&pool).await;

@@ -115,10 +115,12 @@ async fn offline_terminal_recovery_replays_existing_final_once_and_ignores_late_
         terminal.items.clear();
         restarted
             .project_app_server_event(
-                &notification(ServerNotification::TurnCompleted(TurnCompletedNotification {
-                    thread_id: "thread-matrix-room".to_string(),
-                    turn: terminal,
-                })),
+                &notification(ServerNotification::TurnCompleted(
+                    TurnCompletedNotification {
+                        thread_id: "thread-matrix-room".to_string(),
+                        turn: terminal,
+                    },
+                )),
                 after_recovery + 2,
             )
             .await?;
@@ -129,7 +131,10 @@ async fn offline_terminal_recovery_replays_existing_final_once_and_ignores_late_
                 .outcomes
                 .is_empty()
         );
-        assert_eq!(restarted.store().pending_outbox(/*limit*/ 10).await?, outbox);
+        assert_eq!(
+            restarted.store().pending_outbox(/*limit*/ 10).await?,
+            outbox
+        );
         assert_eq!(fixture.bridge.inner.admissions(), 1);
         restarted.store().close().await;
     }
@@ -154,7 +159,12 @@ async fn bounded_history_cursor_survives_restart_and_reaches_turn_older_than_160
         .await?
         .ok_or_else(|| anyhow::anyhow!("admitted dispatch"))?;
     let (outcome, after_recovery) = next_recovery(&runtime, /*now_ms*/ 5_000).await?;
-    assert_eq!(outcome, MatrixDispatchOutcome::Admitted { dispatch: admitted.clone() });
+    assert_eq!(
+        outcome,
+        MatrixDispatchOutcome::Admitted {
+            dispatch: admitted.clone()
+        }
+    );
     let inbox = runtime
         .store()
         .inbox(&fixture.id)
@@ -162,19 +172,35 @@ async fn bounded_history_cursor_survives_restart_and_reaches_turn_older_than_160
         .ok_or_else(|| anyhow::anyhow!("pending inbox"))?;
     let attempt = runtime
         .store()
-        .begin_inbox_recovery(&fixture.id, MatrixRecoveryPurpose::Scheduled, after_recovery)
+        .begin_inbox_recovery(
+            &fixture.id,
+            MatrixRecoveryPurpose::Scheduled,
+            after_recovery,
+        )
         .await?
         .ok_or_else(|| anyhow::anyhow!("current attempt for cursor inspection"))?;
     let cursor = format!("history:{}", 2 * crate::MAX_RECONCILIATION_PAGES);
     assert_eq!(
-        runtime.store().turn_recovery_cursor(&inbox, &admitted, attempt).await?,
+        runtime
+            .store()
+            .turn_recovery_cursor(&inbox, &admitted, attempt)
+            .await?,
         Some(cursor.clone())
     );
-    assert!(runtime.store().pending_outbox(/*limit*/ 10).await?.is_empty());
+    assert!(
+        runtime
+            .store()
+            .pending_outbox(/*limit*/ 10)
+            .await?
+            .is_empty()
+    );
     let mut drifted = admitted.clone();
     drifted.turn_id = Some("another-turn".to_string());
     assert_eq!(
-        runtime.store().turn_recovery_cursor(&inbox, &drifted, attempt).await,
+        runtime
+            .store()
+            .turn_recovery_cursor(&inbox, &drifted, attempt)
+            .await,
         Err(MatrixDurableError::Conflict)
     );
     assert_eq!(
@@ -218,7 +244,10 @@ async fn bounded_history_cursor_survives_restart_and_reaches_turn_older_than_160
         Some(&("thread-matrix-room".to_string(), Some(cursor)))
     );
     assert_eq!(fixture.bridge.inner.admissions(), 1);
-    assert_eq!(restarted.store().pending_outbox(/*limit*/ 10).await?.len(), 2);
+    assert_eq!(
+        restarted.store().pending_outbox(/*limit*/ 10).await?.len(),
+        2
+    );
     restarted.store().close().await;
     Ok(())
 }
@@ -235,7 +264,10 @@ async fn shared_page_budget_does_not_starve_a_second_known_terminal_turn() -> an
             br#"{"msgtype":"m.text","body":"recover exactly"}"#,
         ))
         .await?;
-    let admissions = MatrixRuntime::new(fixture.runtime.store().clone(), fixture.bridge.inner.clone());
+    let admissions = MatrixRuntime::new(
+        fixture.runtime.store().clone(),
+        fixture.bridge.inner.clone(),
+    );
     admissions.process_event(&second_id, /*now_ms*/ 50).await?;
     let second_client = client_user_message_id(&agent_id(), &room_id(), &second_id);
     fixture.bridge.inner.admit(&second_client, "turn-2");
@@ -266,11 +298,21 @@ async fn shared_page_budget_does_not_starve_a_second_known_terminal_turn() -> an
     ));
     assert_eq!(bridge.requests().len(), crate::MAX_RECONCILIATION_PAGES + 2);
     assert_eq!(
-        runtime.store().inbox(&fixture.id).await?.ok_or_else(|| anyhow::anyhow!("first inbox"))?.state,
+        runtime
+            .store()
+            .inbox(&fixture.id)
+            .await?
+            .ok_or_else(|| anyhow::anyhow!("first inbox"))?
+            .state,
         InboxState::Pending
     );
     assert_eq!(
-        runtime.store().inbox(&second_id).await?.ok_or_else(|| anyhow::anyhow!("second inbox"))?.state,
+        runtime
+            .store()
+            .inbox(&second_id)
+            .await?
+            .ok_or_else(|| anyhow::anyhow!("second inbox"))?
+            .state,
         InboxState::Processed
     );
     assert_eq!(fixture.bridge.inner.admissions(), 2);

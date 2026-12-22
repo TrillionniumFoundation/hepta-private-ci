@@ -172,7 +172,10 @@ async fn inherited_startup_error_closes_listener_and_established_connection_with
             connection_id: closed_connection_id,
         } if closed_connection_id == *connection_id
     ));
-    assert!(writer.is_closed(), "connection tasks must release the retained writer");
+    assert!(
+        writer.is_closed(),
+        "connection tasks must release the retained writer"
+    );
     assert_eq!(
         std::os::unix::net::UnixStream::connect(&path)
             .expect_err("descriptor no longer listens")

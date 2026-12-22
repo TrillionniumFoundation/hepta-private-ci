@@ -47,7 +47,7 @@ class StandaloneRustEditionTests(unittest.TestCase):
     def test_unowned_rust_2024_formats_and_checks_without_touching_neighbor(self):
         source = self.write(
             "examples/standalone.rs",
-            'fn main(){let number=Some(7);if let Some(number)=number && number>0 '
+            "fn main(){let number=Some(7);if let Some(number)=number && number>0 "
             '{println!("{number}");}}\n',
         )
         neighbor = self.write("examples/neighbor.rs", "fn untouched(){ }\n")
@@ -85,9 +85,7 @@ class StandaloneRustEditionTests(unittest.TestCase):
         )
 
     def test_cargo_owner_keeps_priority_over_standalone_configuration(self):
-        self.write(
-            "crate/Cargo.toml", '[package]\nname="fixture"\nedition="2021"\n'
-        )
+        self.write("crate/Cargo.toml", '[package]\nname="fixture"\nedition="2021"\n')
         self.write("crate/src/rustfmt.toml", 'edition = "2024"\n')
         self.write("crate/src/example.rs", "fn gen() {}\n")
         command = self.format("crate/src/example.rs", check=True)

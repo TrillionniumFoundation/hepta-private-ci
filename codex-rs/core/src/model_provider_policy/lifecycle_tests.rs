@@ -1,8 +1,8 @@
+use pretty_assertions::assert_eq;
 use std::sync::Arc;
 use std::sync::Mutex;
 use std::sync::atomic::AtomicBool;
 use std::sync::atomic::Ordering;
-use pretty_assertions::assert_eq;
 
 use codex_extension_api::ExtensionData;
 use codex_extension_api::ExtensionRegistryBuilder;
@@ -501,7 +501,9 @@ impl ModelProviderAttemptLease for ObservingContributor {
                 resume
                     .acquire()
                     .await
-                    .map_err(|_| ModelProviderPolicyError::new("fixture_closed", "observation gate"))?
+                    .map_err(|_| {
+                        ModelProviderPolicyError::new("fixture_closed", "observation gate")
+                    })?
                     .forget();
             }
             if self.reject {
@@ -663,12 +665,9 @@ async fn cancelled_composite_observation_releases_leases_for_terminal_cleanup()
     .await?;
     let mut observation = lease.observe_final_request(b"bounded composite request");
     assert!(futures::poll!(&mut observation).is_pending());
-    let started = tokio::time::timeout(
-        std::time::Duration::from_secs(/*secs*/ 2),
-        observed.recv(),
-    )
-    .await
-    .map_err(|_| ModelProviderPolicyError::new("fixture_timeout", "observation start"))?;
+    let started = tokio::time::timeout(std::time::Duration::from_secs(/*secs*/ 2), observed.recv())
+        .await
+        .map_err(|_| ModelProviderPolicyError::new("fixture_timeout", "observation start"))?;
     assert_eq!(started.as_deref(), Some("observe:pending"));
     drop(observation);
     tokio::time::timeout(
@@ -679,10 +678,7 @@ async fn cancelled_composite_observation_releases_leases_for_terminal_cleanup()
     )
     .await
     .map_err(|_| ModelProviderPolicyError::new("fixture_timeout", "terminal cleanup"))??;
-    assert_eq!(
-        observed.recv().await.as_deref(),
-        Some("finish:pending")
-    );
+    assert_eq!(observed.recv().await.as_deref(), Some("finish:pending"));
     assert_eq!(observed.recv().await, None);
     Ok(())
 }
