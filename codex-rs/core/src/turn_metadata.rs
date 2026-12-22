@@ -382,7 +382,8 @@ impl TurnMetadataState {
         let configured_extra = self
             .responses_api_metadata
             .read()
-            .unwrap_or_else(std::sync::PoisonError::into_inner);
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone();
         self.metadata_template(&configured_extra)
     }
 

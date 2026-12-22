@@ -24,7 +24,7 @@ fn directory(root: &std::path::Path) -> std::fs::File {
         OpenOptions::new()
             .read(true)
             .write(true)
-            .custom_flags(0x0200_0000) // FILE_FLAG_BACKUP_SEMANTICS
+            .custom_flags(0x0200_0000 | 0x0020_0000) // BACKUP_SEMANTICS | OPEN_REPARSE_POINT
             .open(root)
             .unwrap_or_else(|err| panic!("open segmented ledger directory: {err}"))
     }

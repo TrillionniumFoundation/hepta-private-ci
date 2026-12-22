@@ -18,18 +18,18 @@ use std::sync::atomic::Ordering;
 static NEXT: AtomicU64 = AtomicU64::new(/*v*/ 0);
 const Q: i64 = 1 << 24;
 
-fn checked<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
+pub(super) fn checked<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
     result.unwrap_or_else(|error| panic!("{error:?}"))
 }
 
-fn d(value: &str) -> Digest32 {
+pub(super) fn d(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
 
-struct Fixture(PathBuf);
+pub(super) struct Fixture(pub(super) PathBuf);
 
 impl Fixture {
-    fn new() -> Self {
+    pub(super) fn new() -> Self {
         let serial = NEXT.fetch_add(/*val*/ 1, Ordering::Relaxed);
         let path = std::env::temp_dir().join(format!(
             "hepta-feature-journal-{}-{serial}",
@@ -39,7 +39,7 @@ impl Fixture {
         Self(path.join("control"))
     }
 
-    fn open(&self) -> DurableInferenceControl {
+    pub(super) fn open(&self) -> DurableInferenceControl {
         checked(DurableInferenceControl::open(
             &self.0, /*capacity*/ 2048,
         ))
@@ -54,7 +54,7 @@ impl Drop for Fixture {
 
 // Observe the physical bytes through the actual locked owner. A fresh
 // pathname reader cannot read a byte-range-locked journal on Windows.
-fn held_bytes(control: &mut DurableInferenceControl) -> Vec<u8> {
+pub(super) fn held_bytes(control: &mut DurableInferenceControl) -> Vec<u8> {
     let position = checked(control.file.stream_position());
     let expected = checked(control.file.metadata()).len();
     checked(control.file.rewind());
@@ -69,7 +69,7 @@ fn held_bytes(control: &mut DurableInferenceControl) -> Vec<u8> {
     bytes
 }
 
-fn request(name: &str) -> NeuronFeatureRequestV1 {
+pub(super) fn request(name: &str) -> NeuronFeatureRequestV1 {
     NeuronFeatureRequestV1 {
         request_id: checked(StableId::new(name)),
         generation: checked(Generation::new(/*value*/ 1)),
@@ -83,7 +83,7 @@ fn request(name: &str) -> NeuronFeatureRequestV1 {
     }
 }
 
-fn runtime() -> NeuronModelRuntimeTupleV1 {
+pub(super) fn runtime() -> NeuronModelRuntimeTupleV1 {
     NeuronModelRuntimeTupleV1 {
         model_id: checked(StableId::new("selected-model")),
         model_manifest_digest: d("manifest"),
@@ -96,7 +96,7 @@ fn runtime() -> NeuronModelRuntimeTupleV1 {
     }
 }
 
-fn observation(request: &NeuronFeatureRequestV1) -> NeuronFeatureObservationV1 {
+pub(super) fn observation(request: &NeuronFeatureRequestV1) -> NeuronFeatureObservationV1 {
     NeuronFeatureObservationV1 {
         encoder_digest: request.encoder_digest,
         head_digest: request.head_digest,
@@ -110,7 +110,7 @@ fn observation(request: &NeuronFeatureRequestV1) -> NeuronFeatureObservationV1 {
     }
 }
 
-fn assign(
+pub(super) fn assign(
     control: &mut DurableInferenceControl,
     request: &NeuronFeatureRequestV1,
 ) -> Result<(), Error> {

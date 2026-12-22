@@ -127,6 +127,14 @@ impl DurableInferenceControl {
     ) -> Result<Option<&NeuronFeatureRecordV1>, Error> {
         self.require_feature_writer()?;
         neuron_feature_request_digest_v1(request).map_err(|_| Error::FeatureContract)?;
+        if self
+            .features
+            .requests
+            .records
+            .contains_key(request.request_id.as_str())
+        {
+            return Err(Error::Conflict);
+        }
         let Some(record) = self.features.records.get(request.request_id.as_str()) else {
             return Ok(None);
         };

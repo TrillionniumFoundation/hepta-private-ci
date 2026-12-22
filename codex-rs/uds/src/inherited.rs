@@ -10,11 +10,33 @@ use std::path::Path;
 use crate::UnixListener;
 
 impl UnixListener {
-    /// Adopt one already-listening Linux Unix socket at the exact private
-    /// rendezvous supplied by its owner. The caller retains pathname cleanup
-    /// ownership; this listener only owns the descriptor. In particular this
-    /// operation does not bind, listen, chmod, probe or unlink any path.
+    /// Adopt one already-listening Linux Unix stream socket after checking its
+    /// address and the current private rendezvous node. This listener owns only
+    /// the descriptor; the caller retains pathname cleanup ownership.
+    ///
+    /// The caller must separately establish and retain parent/pathname custody
+    /// and the descriptor's trusted provenance. These metadata checks do not
+    /// prove that a node was not replaced after the original bind, authenticate
+    /// a Root supervisor, or authorize any connected peer.
+    ///
+    /// Call inside a Tokio runtime with I/O enabled and exclude concurrent exec
+    /// until adoption returns. This restores close-on-exec on the owned
+    /// descriptor; it cannot revoke prior inherited copies or other duplicates.
+    /// Setting nonblocking mode changes the shared open-file-description, so
+    /// every duplicate observes that status flag. This operation does not bind,
+    /// listen, chmod, connect to, or unlink any path.
     pub fn from_inherited(fd: OwnedFd, expected_path: &Path) -> io::Result<Self> {
+        // SAFETY: fd is owned and remains live; inspect and tighten only this
+        // descriptor's flags, preserving every existing flag.
+        let flags = unsafe { libc::fcntl(fd.as_raw_fd(), libc::F_GETFD) };
+        if flags < 0 {
+            return Err(io::Error::last_os_error());
+        }
+        // SAFETY: the same owned descriptor remains live. Failure still drops
+        // it; no listener with uncertain exec inheritance is returned.
+        if unsafe { libc::fcntl(fd.as_raw_fd(), libc::F_SETFD, flags | libc::FD_CLOEXEC) } != 0 {
+            return Err(io::Error::last_os_error());
+        }
         for (option, expected) in [
             (libc::SO_DOMAIN, libc::AF_UNIX),
             (libc::SO_TYPE, libc::SOCK_STREAM),

@@ -154,15 +154,12 @@ pub(crate) async fn prepare_unified_exec_zsh_fork(
         approval_policy: ctx.step_context.turn.approval_policy(),
         permission_profile: exec_request.permission_profile.clone(),
         sandbox_permissions: req.sandbox_permissions,
-        // The orchestrator has already handled parent approval. When denied reads
-        // keep that approved command sandboxed, its intercepted children do not
-        // request a second override; explicit exec-policy rules still apply.
-        approval_sandbox_permissions: approval_sandbox_permissions(
-            sandbox_permissions_preserving_denied_reads(
+        approval_sandbox_permissions: sandbox_permissions_preserving_denied_reads(
+            approval_sandbox_permissions(
                 req.sandbox_permissions,
-                &exec_request.permission_profile.file_system_sandbox_policy(),
+                req.additional_permissions_preapproved,
             ),
-            req.additional_permissions_preapproved,
+            &exec_request.permission_profile.file_system_sandbox_policy(),
         ),
         prompt_permissions: req.additional_permissions.clone(),
         stopwatch: Stopwatch::unlimited(),

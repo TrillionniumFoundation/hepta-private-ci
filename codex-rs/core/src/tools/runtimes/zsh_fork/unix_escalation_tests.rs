@@ -976,6 +976,131 @@ host_executable(name = "git", paths = ["{allowed_git_literal}"])
     ));
 }
 
+#[tokio::test(flavor = "current_thread")]
+async fn parent_approved_denied_read_escalation_keeps_unmatched_exec_sandboxed()
+-> anyhow::Result<()> {
+    let (session, turn_context) = make_session_and_context().await;
+    let permission_profile = PermissionProfile::from_runtime_permissions(
+        &denied_read_file_system_sandbox_policy(),
+        NetworkSandboxPolicy::Restricted,
+    );
+    let approval_sandbox_permissions = super::sandbox_permissions_preserving_denied_reads(
+        super::approval_sandbox_permissions(
+            SandboxPermissions::RequireEscalated,
+            /*additional_permissions_preapproved*/ false,
+        ),
+        &permission_profile.file_system_sandbox_policy(),
+    );
+    assert_eq!(approval_sandbox_permissions, SandboxPermissions::UseDefault,);
+    assert!(
+        permission_profile
+            .file_system_sandbox_policy()
+            .has_denied_read_restrictions()
+    );
+    let provider = CoreShellActionProvider {
+        policy: Arc::new(RwLock::new(PolicyParser::new().build())),
+        session: Arc::new(session),
+        review_context: GuardianReviewContext::from(Arc::new(turn_context)),
+        call_id: "deny-read-approved-parent".to_string(),
+        environment_id: "local".to_string(),
+        source: GuardianCommandSource::UnifiedExec,
+        tool_name: ToolName::plain("exec_command"),
+        approval_policy: AskForApproval::OnRequest,
+        permission_profile: permission_profile.clone(),
+        sandbox_permissions: SandboxPermissions::RequireEscalated,
+        approval_sandbox_permissions,
+        prompt_permissions: None,
+        stopwatch: codex_shell_escalation::Stopwatch::new(Duration::from_secs(1)),
+    };
+    let action = codex_shell_escalation::EscalationPolicy::determine_action(
+        &provider,
+        &AbsolutePathBuf::try_from(host_absolute_path(&["usr", "bin", "cat"]))?,
+        &["cat".to_string(), "/tmp/secret.env".to_string()],
+        &test_sandbox_cwd(),
+    )
+    .await?;
+    assert_eq!(action, codex_shell_escalation::EscalationDecision::Run);
+    assert_eq!(provider.permission_profile, permission_profile);
+    assert_eq!(
+        CoreShellActionProvider::shell_request_escalation_execution(
+            SandboxPermissions::RequireEscalated,
+            &provider.permission_profile,
+            /*additional_permissions*/ None,
+        ),
+        EscalationExecution::TurnDefault,
+    );
+    Ok(())
+}
+
+#[test]
+fn denied_read_approval_normalization_preserves_explicit_rules_and_other_profiles() {
+    let program = AbsolutePathBuf::try_from(host_absolute_path(&["usr", "bin", "cat"]))
+        .expect("absolute fixture executable");
+    let argv = ["cat".to_string(), "/tmp/secret.env".to_string()];
+    let permission_profile = PermissionProfile::from_runtime_permissions(
+        &denied_read_file_system_sandbox_policy(),
+        NetworkSandboxPolicy::Restricted,
+    );
+    let approval_sandbox_permissions = super::sandbox_permissions_preserving_denied_reads(
+        super::approval_sandbox_permissions(
+            SandboxPermissions::RequireEscalated,
+            /*additional_permissions_preapproved*/ false,
+        ),
+        &permission_profile.file_system_sandbox_policy(),
+    );
+    let program_literal = starlark_string(program.as_path().to_string_lossy().as_ref());
+    for (rule, expected) in [
+        ("prompt", Decision::Prompt),
+        ("forbidden", Decision::Forbidden),
+    ] {
+        let policy_src =
+            format!(r#"prefix_rule(pattern = ["{program_literal}"], decision = "{rule}")"#,);
+        let mut parser = PolicyParser::new();
+        parser
+            .parse("test.rules", &policy_src)
+            .expect("valid fixture rule");
+        let evaluation = evaluate_intercepted_exec_policy(
+            &parser.build(),
+            &program,
+            &argv,
+            InterceptedExecPolicyContext {
+                approval_policy: AskForApproval::OnRequest,
+                permission_profile: permission_profile.clone(),
+                windows_sandbox_level: WindowsSandboxLevel::Disabled,
+                sandbox_permissions: approval_sandbox_permissions,
+                enable_shell_wrapper_parsing: false,
+            },
+        );
+        assert_eq!(evaluation.decision, expected);
+        assert!(CoreShellActionProvider::decision_driven_by_policy(
+            &evaluation.matched_rules,
+            expected,
+        ));
+    }
+    let without_denied_reads = PermissionProfile::read_only();
+    let original_hint = super::sandbox_permissions_preserving_denied_reads(
+        super::approval_sandbox_permissions(
+            SandboxPermissions::RequireEscalated,
+            /*additional_permissions_preapproved*/ false,
+        ),
+        &without_denied_reads.file_system_sandbox_policy(),
+    );
+    assert_eq!(original_hint, SandboxPermissions::RequireEscalated);
+    let original_evaluation = evaluate_intercepted_exec_policy(
+        &PolicyParser::new().build(),
+        &program,
+        &argv,
+        InterceptedExecPolicyContext {
+            approval_policy: AskForApproval::OnRequest,
+            permission_profile: without_denied_reads,
+            windows_sandbox_level: WindowsSandboxLevel::Disabled,
+            sandbox_permissions: original_hint,
+            enable_shell_wrapper_parsing: false,
+        },
+    );
+    assert_eq!(original_evaluation.decision, Decision::Prompt);
+}
+
 #[test]
 fn approved_parent_denied_reads_preserve_intercepted_policy_boundaries() {
     let permission_profile = PermissionProfile::from_runtime_permissions(

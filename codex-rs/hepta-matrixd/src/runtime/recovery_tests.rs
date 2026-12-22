@@ -20,6 +20,18 @@ struct FaultBridge {
 }
 
 impl MatrixRuntimeBridge for FaultBridge {
+    fn uses_canonical_persisted_turns(&self) -> bool {
+        self.inner.uses_canonical_persisted_turns()
+    }
+
+    fn read_persisted_turn<'a>(
+        &'a self,
+        binding: &'a RoomThreadBinding,
+        turn_id: &'a str,
+    ) -> MatrixRuntimeFuture<'a, Option<Turn>> {
+        self.inner.read_persisted_turn(binding, turn_id)
+    }
+
     fn list_persisted_turns<'a>(
         &'a self,
         thread_id: &'a str,
@@ -218,6 +230,7 @@ async fn budget_yields_without_canceling_or_reordering_identity() -> anyhow::Res
                     // first batch. Only retry if it yielded before admitting anything.
                     assert!(report.budget_exhausted);
                     assert_eq!(fake.admissions(), completed);
+                    tokio::task::yield_now().await;
                     continue;
                 }
                 assert!(

@@ -10,6 +10,7 @@
 /// Logical shared encoder and private head residency accounting.
 pub mod composition;
 
+pub mod generation_driver;
 /// Model-manifest/grant state machine for native driver implementations.
 pub mod model_worker;
 
@@ -32,10 +33,13 @@ mod actor_record_observation;
 pub mod control_actor;
 pub mod control_port;
 pub mod final_use_authorizer;
+#[cfg(feature = "experimental-local-model")]
+pub mod local_model;
 pub mod native_app_server;
 pub mod neuron_feature_intent;
 pub mod neuron_microbatch;
 pub mod neuron_worker_control;
+pub mod profiles;
 pub mod runtime_codex_attempt;
 pub mod runtime_codex_quarantine;
 pub mod runtime_codex_thread_lifecycle;
@@ -58,6 +62,7 @@ pub use output_protection::NativeOutputProtectionFuture;
 pub use output_protection::NativeOutputProtector;
 pub use unix_output_protector::UnixOutputProtector;
 pub use unix_output_protector::UnixOutputProtectorConfig;
+pub mod private_documents;
 
 mod sequence_reader_artifact_v1;
 pub use sequence_reader_artifact_v1::LoadedSequenceHeadV1;

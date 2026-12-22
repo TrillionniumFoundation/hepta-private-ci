@@ -64,8 +64,34 @@ pub(super) async fn migrate_owner(
         }
         existing_schema = Some(schema);
     }
+    let has_tasks: bool = sqlx::query_scalar(
+        "SELECT EXISTS(SELECT 1 FROM main.sqlite_schema
+                       WHERE type = 'table' AND name = 'automation_tasks')",
+    )
+    .fetch_one(&mut *transaction)
+    .await
+    .map_err(unavailable)?;
+    if has_tasks
+        && sqlx::query_scalar::<_, bool>(
+            "SELECT EXISTS(SELECT 1 FROM automation_tasks WHERE owner_agent_id IS NOT ?)",
+        )
+        .bind(owner_agent_id.as_str())
+        .fetch_one(&mut *transaction)
+        .await
+        .map_err(unavailable)?
+    {
+        return Err(AutomationError::AccessDenied);
+    }
     let catalog = migration_profiles::catalog(&mut transaction).await?;
-    if existing_schema.is_some_and(|schema| !catalog.supports_schema(schema)) {
+    if let Some(schema) = existing_schema
+        && !catalog.supports_schema(schema)
+        && !migration_profiles::supports_committed_current_effect_prefix(
+            &mut transaction,
+            catalog,
+            schema,
+        )
+        .await?
+    {
         return Err(AutomationError::Corrupt);
     }
     let migrator = catalog.migrator()?;

@@ -1,4 +1,5 @@
 load("//:defs.bzl", "codex_rust_crate")
+load("//bazel/rules/testing:qualification_lease_clock.bzl", "qualification_lease_clock_library")
 
 codex_rust_crate(
     name = "hepta-supervisor",
@@ -6,6 +7,11 @@ codex_rust_crate(
         "hepta-supervisor-paired-fixture": ["tests/support/paired_fixture.rs"],
     },
     crate_name = "codex_hepta_supervisor",
+    integration_compile_data_extra = [
+        "src/bin/paired_fixture_support/agent_fixture.rs",
+        "src/bin/paired_fixture_support/agent_fixture_tests.rs",
+        "src/bin/paired_fixture_support/mod.rs",
+    ],
     # This target serially exercises two- and five-pair process fleets.
     # The five-minute default has cut off real adoption on macOS ARM.
     integration_test_timeout_overrides = {
@@ -18,6 +24,7 @@ codex_rust_crate(
             "hepta-final-use-approver",
             "hepta-final-use-revocation-signer",
             "hepta-final-use-signer",
+            "hepta-supervisor-production-caller",
         ],
     },
     test_data_extra = glob(
@@ -36,4 +43,11 @@ exports_files(
         "tests/robrix_control_projection.rs",
     ],
     visibility = ["//codex-rs/hepta-contracts:__pkg__"],
+)
+
+qualification_lease_clock_library(
+    name = "hepta-supervisor",
+    # Reuse the current script; its only link directive is scoped to the paired fixture binary.
+    build_script = ":hepta-supervisor-build-script",
+    crate_name = "codex_hepta_supervisor",
 )

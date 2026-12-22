@@ -39,6 +39,7 @@ thiserror = { workspace = true }
 rustix = { workspace = true, features = ["event", "fs"] }
 
 [target.'cfg(windows)'.dependencies]
+codex-utils-path = { workspace = true }
 winapi-util = { workspace = true }
 windows-sys = { version = "0.52", features = ["Win32_Foundation", "Win32_Storage_FileSystem"] }
 

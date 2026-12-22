@@ -947,13 +947,13 @@ async fn run_review_on_session(
     {
         return (outcome, false, analytics_result);
     }
-    if send_followup_reminder {
-        append_guardian_followup_reminder(review_session).await;
-    }
     let prompt_items = run_before_review_deadline(
         deadline,
         params.external_cancel.as_ref(),
         Box::pin(async {
+            if send_followup_reminder {
+                append_guardian_followup_reminder(review_session).await?;
+            }
             params
                 .parent_session
                 .services
@@ -1256,12 +1256,16 @@ async fn run_review_on_session(
     (outcome.0, outcome.1, analytics_result)
 }
 
-async fn append_guardian_followup_reminder(review_session: &GuardianReviewSession) {
+async fn append_guardian_followup_reminder(
+    review_session: &GuardianReviewSession,
+) -> anyhow::Result<()> {
     let reminder: ResponseItem = ContextualUserFragment::into(GuardianFollowupReviewReminder);
+    let turn_context = review_session.session.new_default_turn().await;
     review_session
         .session
-        .inject_no_new_turn(vec![reminder], /*current_turn_context*/ None)
-        .await;
+        .inject_internal_response_items(vec![reminder], turn_context.as_ref())
+        .await?;
+    Ok(())
 }
 
 async fn load_rollout_items_for_fork(
@@ -1476,6 +1480,15 @@ async fn run_before_review_deadline<T>(
     external_cancel: Option<&CancellationToken>,
     future: impl Future<Output = T>,
 ) -> Result<T, GuardianReviewSessionOutcome> {
+    // Admission is bounded by the review deadline even if this task was not
+    // scheduled until several branches were ready.
+    if tokio::time::Instant::now() >= deadline {
+        return Err(GuardianReviewSessionOutcome::TimedOut);
+    }
+    if external_cancel.is_some_and(CancellationToken::is_cancelled) {
+        return Err(GuardianReviewSessionOutcome::Aborted);
+    }
+
     tokio::select! {
         biased;
         _ = tokio::time::sleep_until(deadline) => Err(GuardianReviewSessionOutcome::TimedOut),
@@ -2542,3 +2555,7 @@ mod tests {
         assert!(review_session.io.rx_event.try_recv().is_err());
     }
 }
+
+#[cfg(test)]
+#[path = "review_deadline_tests.rs"]
+mod review_deadline_tests;

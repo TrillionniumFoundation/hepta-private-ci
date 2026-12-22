@@ -724,12 +724,14 @@ async fn authbus_product_path_reserves_fences_final_use_and_settles_observed_cos
     let effects = authbus.effects();
 
     let receipt = client
-        .consume_kv_v2_with_authbus(
+        .consume_kv_v2_with_authbus_read(
             &effects,
-            &admission,
+            BaoAuthBusRead {
+                admission: &admission,
+                request: &request,
+            },
             &authority,
             &grant,
-            &request,
             &mut evidence,
             |bytes| {
                 assert_eq!(bytes, SECRET.as_bytes());

@@ -1874,6 +1874,11 @@ impl App {
                                 error = %err,
                                 "failed to preflight non-admin Windows sandbox setup"
                             );
+                            tx.send(AppEvent::OpenWindowsSandboxFallbackPrompt {
+                                preset,
+                                profile_selection,
+                            });
+                            return;
                         }
                         tx.send(AppEvent::EnableWindowsSandboxForAgentMode {
                             preset,
@@ -1949,6 +1954,15 @@ impl App {
                 mode,
                 profile_selection,
             } => {
+                #[cfg(any(target_os = "windows", test))]
+                if matches!(mode, crate::app_event::WindowsSandboxEnableMode::Legacy) {
+                    self.chat_widget.clear_windows_sandbox_setup_status();
+                    self.chat_widget.add_error_message(
+                        "The non-admin Windows sandbox is unavailable. Choose admin setup explicitly to request a different backend."
+                            .to_string(),
+                    );
+                    return Ok(AppRunControl::Continue);
+                }
                 #[cfg(target_os = "windows")]
                 {
                     self.chat_widget.clear_windows_sandbox_setup_status();

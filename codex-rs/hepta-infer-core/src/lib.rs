@@ -7,11 +7,13 @@
 /// Reusable state machine; does not install a second runtime owner.
 pub mod cell_batch;
 pub mod cell_worker;
+pub mod control_contracts;
 pub mod durable_control;
 mod generation_step;
 pub mod microbatch;
 mod neuron_feature;
 pub mod pinned_projection_v1;
+pub mod recovery_contracts;
 pub mod scoped_cache;
 pub mod sequence_feature_v3;
 pub mod shared_feature;

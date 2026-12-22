@@ -122,6 +122,14 @@ impl FakeRuntimeBridge {
 }
 
 impl MatrixRuntimeBridge for FakeRuntimeBridge {
+    fn read_persisted_turn<'a>(
+        &'a self,
+        _binding: &'a RoomThreadBinding,
+        _turn_id: &'a str,
+    ) -> MatrixRuntimeFuture<'a, Option<Turn>> {
+        Box::pin(async { Ok(None) })
+    }
+
     fn list_persisted_turns<'a>(
         &'a self,
         thread_id: &'a str,
@@ -762,3 +770,6 @@ mod recovery_tests;
 
 #[path = "recovery_clock_tests.rs"]
 mod recovery_clock_tests;
+
+#[path = "persisted_turn_tests.rs"]
+mod persisted_turn_tests;

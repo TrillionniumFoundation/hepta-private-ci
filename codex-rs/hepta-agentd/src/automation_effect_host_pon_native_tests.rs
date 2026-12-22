@@ -330,3 +330,176 @@ async fn current_chain_observation_requires_the_post_read_owner_boundary() -> Te
     owner.store.close().await;
     Ok(())
 }
+
+// The original non-exact occurrence is created only through the explicit
+// legacy qualification fixture. Ordinary production PQ admission is unchanged.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn legacy_pon_recovery_uses_retained_packet_after_reopen_and_checks_post_read_owner()
+-> TestResult {
+    use super::super::AgentdAutomationEffectReconcileOutcome;
+    use super::super::AgentdError;
+    use super::super::AgentdProviderEffectAdapter;
+    use super::super::HttpAuthorizedEffectDriver;
+    use super::super::original_tests::Fixture;
+    use super::super::original_tests::WIRE;
+    use super::super::original_tests::effect_intent;
+    use super::super::original_tests::open_http_effect_host;
+    use super::super::original_tests::prepare_effect;
+    use super::super::original_tests::signed_final_use;
+    use codex_hepta_automation::AuthorizedEffectExecutionRequest;
+    use codex_hepta_automation::AutomationStore;
+    use codex_hepta_automation::TaskFlowReconcileOutcome;
+    use codex_hepta_automation::TaskFlowStepObservation;
+    use std::sync::atomic::AtomicUsize;
+    use std::sync::atomic::Ordering;
+    use wiremock::MockServer;
+
+    let owner = Fixture::new().await?;
+    let now = crate::authbus_ingress::now_ms()?;
+    let scope = Sha256Digest::for_bytes(b"provider-fixture-scope");
+    let intent = effect_intent(&scope);
+    let fence = prepare_effect(&owner, now, &intent).await?;
+    let server = MockServer::start().await;
+    let (mut host, signer, _) = open_http_effect_host(&owner, &server, &scope)?;
+    let (_native, adapter) = fixture(Duration::from_secs(3))?;
+    host.adapter = AgentdProviderEffectAdapter::Pon(adapter);
+    let grant = signed_final_use(&intent, now, &signer)?;
+    let binding = intent.final_use_binding()?;
+    let key = ProviderEffectKey::for_operation(
+        "provider/fixture-v1",
+        &intent.run_id,
+        &intent.step_id,
+    )
+    .map_err(|error| io::Error::other(format!("legacy fixture key: {error:?}")))?;
+    let mut driver = HttpAuthorizedEffectDriver {
+        adapter: host.adapter.clone(),
+        provider_scope: host.provider_scope.clone(),
+        destination_id: host.destination_id.clone(),
+    };
+    let dispatched = owner
+        .store
+        .execute_authorized_taskflow_effect_retaining_wire(
+            &host.authority,
+            &mut driver,
+            AuthorizedEffectExecutionRequest {
+                intent: &intent,
+                wire_payload: WIRE,
+                fence: &fence,
+                command_id: "legacy-pon-original-wire",
+                now_ms: now + 5,
+            },
+            &grant,
+            &binding,
+        )
+        .await?;
+    assert_eq!(
+        dispatched.observation,
+        Some(TaskFlowStepObservation::Indeterminate)
+    );
+    owner.store.close().await;
+    let reopened = AutomationStore::open(&owner.identity.layout).await?;
+    let pending = reopened
+        .authorized_taskflow_effect_attempt(&intent.run_id, &intent.step_id, intent.attempt)
+        .await?
+        .expect("original legacy occurrence survives reopen");
+    assert!(!pending.exact_recovery);
+    assert_eq!(pending.provider_effect_key.as_ref(), Some(&key));
+    assert_eq!(
+        reopened
+            .authorized_taskflow_effect_wire_payload(&pending)
+            .await?
+            .as_deref(),
+        Some(WIRE)
+    );
+    let run = reopened
+        .taskflow_run(&intent.run_id)
+        .await?
+        .expect("same original owner");
+    let calls = AtomicUsize::new(0);
+    let boundary = || {
+        if calls.fetch_add(1, Ordering::SeqCst) == 0 {
+            Ok(())
+        } else {
+            Err(AgentdError::GenerationFenced(
+                "legacy owner changed during external read".into(),
+            ))
+        }
+    };
+    assert!(matches!(
+        host.reconcile_at_boundary(
+            &reopened,
+            &intent.run_id,
+            &intent.step_id,
+            intent.attempt,
+            now + 6,
+            &boundary,
+        )
+        .await,
+        Err(AgentdError::GenerationFenced(_))
+    ));
+    assert_eq!(calls.load(Ordering::SeqCst), 2);
+    assert_eq!(
+        reopened
+            .authorized_taskflow_effect_attempt(&intent.run_id, &intent.step_id, intent.attempt)
+            .await?
+            .expect("same occurrence after refused observation"),
+        pending
+    );
+    assert_eq!(
+        reopened
+            .taskflow_run(&intent.run_id)
+            .await?
+            .expect("same owner after refused observation")
+            .state_digest,
+        run.state_digest
+    );
+
+    let recovered = host
+        .reconcile(
+            &reopened,
+            &intent.run_id,
+            &intent.step_id,
+            intent.attempt,
+            now + 7,
+        )
+        .await?;
+    let AgentdAutomationEffectReconcileOutcome::Observed { receipt, chain } = recovered else {
+        panic!("retained original packet did not recover its existing occurrence");
+    };
+    assert_eq!(
+        receipt.final_outcome,
+        Some(TaskFlowReconcileOutcome::Succeeded)
+    );
+    let chain = chain.expect("current native read is bound to the retained packet");
+    assert_eq!(chain.provider_effect_key.as_deref(), Some(key.as_str()));
+    assert_eq!(
+        chain.payload_sha256.as_deref(),
+        Some(intent.payload_digest.as_str())
+    );
+    assert!(chain.accepted_task.is_none());
+    let settled = reopened
+        .authorized_taskflow_effect_attempt(&intent.run_id, &intent.step_id, intent.attempt)
+        .await?
+        .expect("same legacy occurrence after recovery");
+    assert!(!settled.exact_recovery);
+    assert_eq!(settled.owner_agent_id, pending.owner_agent_id);
+    assert_eq!(settled.provider_effect_key, pending.provider_effect_key);
+    assert_eq!(settled.payload_digest, pending.payload_digest);
+    assert_eq!(
+        reopened
+            .authorized_taskflow_effect_wire_payload(&settled)
+            .await?
+            .as_deref(),
+        Some(WIRE)
+    );
+    assert_eq!(host.authority.capacity().expect("capacity").used_nonces, 1);
+    assert!(
+        server
+            .received_requests()
+            .await
+            .expect("unused HTTP fixture")
+            .is_empty()
+    );
+    reopened.close().await;
+    Ok(())
+}

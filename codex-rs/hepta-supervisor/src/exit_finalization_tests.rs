@@ -181,6 +181,10 @@ fn exact_exit_survives_cleanup_failure_without_repolling_or_resignalling() -> Re
             },
             healthy: true,
             fenced: false,
+            #[cfg(unix)]
+            pending_exit: None,
+            #[cfg(unix)]
+            pending_launch_ack: false,
         });
 
         // First prove the exact exit, but force strict cleanup to reject an

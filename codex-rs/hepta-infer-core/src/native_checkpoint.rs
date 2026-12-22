@@ -19,6 +19,9 @@ impl NativeJournal {
         self.maximum_in_flight == other.maximum_in_flight
             && self.active_reservations == other.active_reservations
             && self.records == other.records
+            && self.checkpoint_generation == other.checkpoint_generation
+            && self.archive_chain_digest == other.archive_chain_digest
+            && self.checkpoint_digest == other.checkpoint_digest
     }
 
     pub(in crate::durable_control) fn required_headroom_bytes(&self) -> Result<u64, Error> {
@@ -142,7 +145,7 @@ pub(in crate::durable_control) fn record_headroom(record: &NativeRunRecord) -> u
     }
 }
 
-fn validate_checkpoint_record(
+pub(super) fn validate_checkpoint_record(
     record: &NativeRunRecord,
     maximum_in_flight: usize,
 ) -> Result<(), Error> {
@@ -186,6 +189,24 @@ fn checkpoint_events(
         },
     };
     let mut events = vec![initial];
+    if let Some(binding) = &record.execution_binding {
+        events.push(Event::BindExecution {
+            request_id: request_id.clone(),
+            binding: binding.clone(),
+        });
+    }
+    if (record.protected_output.is_some() || record.reconciliation.is_some())
+        && record.observation.is_none()
+    {
+        return Err(Error::CorruptJournal(
+            "native checkpoint extension observation",
+        ));
+    }
+    if record.reconciliation.is_some() && record.retirement.is_some() {
+        return Err(Error::CorruptJournal(
+            "native checkpoint incompatible settlements",
+        ));
+    }
     if let Some(dispatch) = &record.dispatch {
         events.push(Event::Dispatch {
             request_id: request_id.clone(),
@@ -196,6 +217,9 @@ fn checkpoint_events(
             || record.dispatch_rejection.is_some()
             || record.observation.is_some()
             || record.cancel_requested
+            || record.protected_output.is_some()
+            || record.reconciliation.is_some()
+            || record.retirement.is_some()
         {
             return Err(Error::CorruptJournal("native checkpoint without dispatch"));
         }
@@ -212,6 +236,9 @@ fn checkpoint_events(
             || record.dispatch_rejection.is_some()
             || record.observation.is_some()
             || record.cancel_requested
+            || record.protected_output.is_some()
+            || record.reconciliation.is_some()
+            || record.retirement.is_some()
         {
             return Err(Error::CorruptJournal("native checkpoint stopped dispatch"));
         }
@@ -228,29 +255,62 @@ fn checkpoint_events(
         });
     }
     if let Some(output) = &record.observation {
+        let append_observation = |events: &mut Vec<Event>| -> Result<(), Error> {
+            if let Some(audit) = &record.reconciliation {
+                if let Some(protected) = &record.protected_output {
+                    // Reachability validation reconstructs the earlier nonterminal
+                    // protected observation whose metadata survived reconciliation.
+                    // It is not written as a historical event or a terminal claim.
+                    let mut preceding = output.clone();
+                    preceding.status = NativeRunStatus::Indeterminate;
+                    preceding.boundary_status = NativeBoundaryStatus::Indeterminate;
+                    preceding.terminal_observed = false;
+                    preceding.observed_output_tokens = None;
+                    preceding.stop_reason = None;
+                    preceding.owner_authority = NativeOwnerAuthority::Unverified;
+                    preceding.codex_terminal_correlation_digest = None;
+                    preceding.output = protected
+                        .journal_marker()
+                        .map_err(|_| Error::CorruptJournal("native checkpoint protected output"))?;
+                    events.push(Event::Observe {
+                        request_id: request_id.clone(),
+                        output: preceding,
+                        protected_output: Some(protected.clone()),
+                    });
+                }
+                events.push(Event::Reconcile {
+                    request_id: request_id.clone(),
+                    output: output.clone(),
+                    audit: audit.clone(),
+                });
+            } else {
+                events.push(Event::Observe {
+                    request_id: request_id.clone(),
+                    output: output.clone(),
+                    protected_output: record.protected_output.clone(),
+                });
+            }
+            Ok(())
+        };
         if record.state == NativeReservationState::Cancelling {
-            events.push(Event::Observe {
+            append_observation(&mut events)?;
+            events.push(Event::Cancel {
                 request_id: request_id.clone(),
-                output: output.clone(),
             });
-            events.push(Event::Cancel { request_id });
         } else {
             if record.cancel_requested {
                 events.push(Event::Cancel {
                     request_id: request_id.clone(),
                 });
             }
-            events.push(Event::Observe {
-                request_id,
-                output: output.clone(),
-            });
+            append_observation(&mut events)?;
         }
     } else {
         match record.state {
             NativeReservationState::Dispatching => {}
             NativeReservationState::Running => {
                 events.push(Event::Started {
-                    request_id,
+                    request_id: request_id.clone(),
                     turn_id: record
                         .turn_id
                         .clone()
@@ -264,7 +324,9 @@ fn checkpoint_events(
                         turn_id: turn_id.clone(),
                     });
                 }
-                events.push(Event::Cancel { request_id });
+                events.push(Event::Cancel {
+                    request_id: request_id.clone(),
+                });
             }
             NativeReservationState::Indeterminate
                 if record
@@ -276,8 +338,20 @@ fn checkpoint_events(
                     .dispatch_rejection
                     .as_ref()
                     .is_some_and(|rejection| rejection.retry_safe_before_admission) => {}
+            NativeReservationState::Released
+                if record.retirement.is_some()
+                    && record
+                        .dispatch_rejection
+                        .as_ref()
+                        .is_some_and(|rejection| !rejection.retry_safe_before_admission) => {}
             _ => return Err(Error::CorruptJournal("native checkpoint state")),
         }
+    }
+    if let Some(audit) = &record.retirement {
+        events.push(Event::Retire {
+            request_id,
+            audit: audit.clone(),
+        });
     }
     Ok(events)
 }

@@ -743,24 +743,20 @@ impl ProviderEffectAdapter for PonLocalProviderEffectAdapter {
     }
 }
 
-fn verify_pinned_binary(path: &Path, expected: &Sha256Digest) -> Result<(), AgentdError> {
-    if !path.is_absolute() {
+fn verify_pinned_binary(
+    path: &Path,
+    expected: &Sha256Digest,
+) -> Result<(), AgentdError> {
+    if !path.is_absolute() || path.canonicalize()? != path {
         return Err(AgentdError::Invalid(
-            "PoN binary path must be absolute".to_string(),
+            "PoN binary must be absolute, canonical and symlink-free".to_string(),
         ));
     }
-    let canonical = path.canonicalize()?;
-    if canonical != path {
-        return Err(AgentdError::Invalid(
-            "PoN binary must be canonical and symlink-free".to_string(),
-        ));
-    }
-    let metadata = fs::symlink_metadata(path)?;
-    if metadata.file_type().is_symlink()
-        || !metadata.is_file()
-        || metadata.len() == 0
-        || metadata.len() > MAX_PON_BINARY_BYTES
-    {
+    // Use the same non-following, non-blocking descriptor for metadata and bytes.
+    // Executable mode permits reads, but never group/world writes.
+    let mut file = open_protected_file(path)?;
+    let metadata = file.metadata()?;
+    if !metadata.is_file() || metadata.len() == 0 || metadata.len() > MAX_PON_BINARY_BYTES {
         return Err(AgentdError::Invalid(
             "PoN binary identity is invalid".to_string(),
         ));
@@ -775,18 +771,57 @@ fn verify_pinned_binary(path: &Path, expected: &Sha256Digest) -> Result<(), Agen
             ));
         }
     }
-    let mut file = fs::File::open(path)?;
     let mut hasher = Sha256::new();
     let mut buffer = [0_u8; 64 * 1024];
+    let mut observed_size = 0_u64;
+    let mut bounded = (&mut file).take(MAX_PON_BINARY_BYTES + 1);
     loop {
-        let read = file.read(&mut buffer)?;
+        let read = bounded.read(&mut buffer)?;
         if read == 0 {
             break;
         }
+        observed_size =
+            observed_size
+                .checked_add(u64::try_from(read).map_err(|_| {
+                    AgentdError::Invalid("PoN binary length is invalid".to_string())
+                })?)
+                .ok_or_else(|| AgentdError::Invalid("PoN binary length overflow".to_string()))?;
         hasher.update(&buffer[..read]);
     }
-    let digest = hasher.finalize();
-    let observed = Sha256Digest::parse(format!("{digest:x}")).map_err(AgentdError::Invalid)?;
+    let final_metadata = file.metadata()?;
+    let named_metadata = fs::symlink_metadata(path)?;
+    let unchanged = observed_size > 0
+        && observed_size <= MAX_PON_BINARY_BYTES
+        && observed_size == metadata.len()
+        && final_metadata.len() == observed_size
+        && final_metadata.modified()? == metadata.modified()?
+        && named_metadata.is_file();
+    #[cfg(unix)]
+    let unchanged = {
+        use std::os::unix::fs::MetadataExt;
+        unchanged
+            && named_metadata.dev() == metadata.dev()
+            && named_metadata.ino() == metadata.ino()
+            && final_metadata.mode() == metadata.mode()
+            && final_metadata.ctime() == metadata.ctime()
+            && final_metadata.ctime_nsec() == metadata.ctime_nsec()
+    };
+    #[cfg(windows)]
+    let unchanged = {
+        let named = open_protected_file(path)?;
+        let named = winapi_util::file::information(&named)?;
+        let opened = winapi_util::file::information(&file)?;
+        unchanged
+            && named.volume_serial_number() == opened.volume_serial_number()
+            && named.file_index() == opened.file_index()
+    };
+    if !unchanged {
+        return Err(AgentdError::Invalid(
+            "PoN binary changed during its bounded read".to_string(),
+        ));
+    }
+    let observed =
+        Sha256Digest::parse(format!("{:x}", hasher.finalize())).map_err(AgentdError::Invalid)?;
     if &observed != expected {
         return Err(AgentdError::GenerationFenced(
             "PoN binary digest changed".to_string(),
@@ -1378,6 +1413,20 @@ impl AgentdAutomationEffectHost {
         pending: &AuthorizedEffectPending,
         before_lookup: &(dyn Fn() -> Result<(), AgentdError> + Sync),
     ) -> Option<crate::AutomationEffectChainObservation> {
+        self.observe_chain_with_wire_at_boundary(
+            pending,
+            pending.wire_payload.as_deref(),
+            before_lookup,
+        )
+        .await
+    }
+
+    async fn observe_chain_with_wire_at_boundary(
+        &self,
+        pending: &AuthorizedEffectPending,
+        wire_payload: Option<&[u8]>,
+        before_lookup: &(dyn Fn() -> Result<(), AgentdError> + Sync),
+    ) -> Option<crate::AutomationEffectChainObservation> {
         // The durable terminal receipt remains readable when optional current
         // chain observation is unavailable. This never manufactures absence.
         if !matches!(self.adapter, AgentdProviderEffectAdapter::Pon(_)) {
@@ -1387,7 +1436,7 @@ impl AgentdAutomationEffectHost {
         let intent = self.provider_intent(pending).ok()?;
         let observation = self
             .adapter
-            .current_chain_observation(&intent, pending.wire_payload.as_deref())
+            .current_chain_observation(&intent, wire_payload)
             .await;
         // Optional current chain data cannot outlive the generation/trust
         // boundary crossed by the real external status read.
@@ -1606,6 +1655,18 @@ impl AgentdAutomationEffectHost {
             return Ok(AgentdAutomationEffectReconcileOutcome::ProvenAbsent);
         }
         let fence = self.current_fence(&run, now_ms)?;
+        // Legacy PoN attempts retain their exact packet in the original
+        // immutable payload table. This read cannot backfill or redispatch.
+        let wire_payload = if matches!(self.adapter, AgentdProviderEffectAdapter::Pon(_)) {
+            store
+                .authorized_taskflow_effect_wire_payload(pending)
+                .await
+                .map_err(|error| {
+                    AgentdError::Protocol(format!("read immutable effect wire payload: {error}"))
+                })?
+        } else {
+            None
+        };
         if let Some(local) = store
             .settle_authorized_taskflow_effect_observation(run_id, step_id, attempt, &fence)
             .await
@@ -1619,9 +1680,16 @@ impl AgentdAutomationEffectHost {
                 AuthorizedEffectRecoveryResult::Observed(receipt)
                     if receipt.observation != Some(TaskFlowStepObservation::Indeterminate) =>
                 {
+                    let chain = self
+                        .observe_chain_with_wire_at_boundary(
+                            pending,
+                            wire_payload.as_deref(),
+                            before_lookup,
+                        )
+                        .await;
                     return Ok(AgentdAutomationEffectReconcileOutcome::Observed {
                         receipt,
-                        chain: None,
+                        chain: chain.map(Box::new),
                     });
                 }
                 AuthorizedEffectRecoveryResult::ProvenAbsent => {
@@ -1632,7 +1700,10 @@ impl AgentdAutomationEffectHost {
         }
         let provider_intent = self.provider_intent(&pending)?;
         before_lookup()?;
-        let observation = self.adapter.lookup_for_intent(&provider_intent).await;
+        let observation = self
+            .adapter
+            .lookup_for_reconciliation(&provider_intent, wire_payload.as_deref())
+            .await;
         before_lookup()?;
         match observation {
             ProviderEffectLookup::Ack(ack) => {
@@ -1658,9 +1729,16 @@ impl AgentdAutomationEffectHost {
                         ))
                     })? {
                     AuthorizedEffectRecoveryResult::Observed(receipt) => {
+                        let chain = self
+                            .observe_chain_with_wire_at_boundary(
+                                pending,
+                                wire_payload.as_deref(),
+                                before_lookup,
+                            )
+                            .await;
                         Ok(AgentdAutomationEffectReconcileOutcome::Observed {
                             receipt,
-                            chain: None,
+                            chain: chain.map(Box::new),
                         })
                     }
                     AuthorizedEffectRecoveryResult::ProvenAbsent => Err(AgentdError::Protocol(

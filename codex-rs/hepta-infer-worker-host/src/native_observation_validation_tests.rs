@@ -92,6 +92,7 @@ fn fixture() -> Result<(NativeRunRecord, CodexOperationIntent)> {
             model: MODEL.to_string(),
             payload_digest: source.to_string(),
         },
+        prepared_input_v2: None,
         revision: 3,
         state: NativeReservationState::Indeterminate,
         dispatch: Some(NativeDispatch {

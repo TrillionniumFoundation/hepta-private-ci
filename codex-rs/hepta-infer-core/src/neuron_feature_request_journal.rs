@@ -112,6 +112,13 @@ impl DurableInferenceControl {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
         }
+        if self
+            .features
+            .records
+            .contains_key(request.request_id.as_str())
+        {
+            return Err(Error::Conflict);
+        }
         let Some(record) = self
             .features
             .requests
@@ -264,3 +271,7 @@ fn validate_binding(
 #[cfg(test)]
 #[path = "neuron_feature_request_journal_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "neuron_feature_request_journal_union_tests.rs"]
+mod union_tests;

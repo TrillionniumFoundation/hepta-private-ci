@@ -1,6 +1,7 @@
 //! Durable ownership and exact exit facts. This record never owns retry budgets.
 use crate::ProcessExit;
 use crate::lease::ProcessLease;
+use crate::process_exit_bridge::ObservedExitBridge;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_fleet::ReleaseId;
 use std::path::Path;
@@ -184,6 +185,31 @@ pub(crate) fn observe(
     exit: ProcessExit,
     cleanup: ExitCleanup,
 ) -> Result<DurableProcessExitWitness, ProcessExitWitnessError> {
+    observe_inner(run_root, lease, kind, exit, cleanup, None)
+}
+
+/// Bind the complete Unix settlement operation in the portable durable journal
+/// before publishing its secondary witness. Replays may not remove that binding.
+#[cfg(unix)]
+pub(crate) fn observe_bridged(
+    run_root: &Path,
+    lease: &ProcessLease,
+    kind: ProcessExitObservationKind,
+    exit: ProcessExit,
+    cleanup: ExitCleanup,
+    bridge: ObservedExitBridge,
+) -> Result<DurableProcessExitWitness, ProcessExitWitnessError> {
+    observe_inner(run_root, lease, kind, exit, cleanup, Some(bridge))
+}
+
+fn observe_inner(
+    run_root: &Path,
+    lease: &ProcessLease,
+    kind: ProcessExitObservationKind,
+    exit: ProcessExit,
+    cleanup: ExitCleanup,
+    bridge: Option<ObservedExitBridge>,
+) -> Result<DurableProcessExitWitness, ProcessExitWitnessError> {
     let current = required(run_root)?;
     if !current.matches_lease(lease) {
         return Err(ProcessExitWitnessError::Invalid(
@@ -192,12 +218,15 @@ pub(crate) fn observe(
     }
     let observed = match current.phase {
         ProcessExitWitnessPhase::OwnerBound | ProcessExitWitnessPhase::LeasePublished => {
-            current.observed(kind, exit, cleanup)?
+            current.observed(kind, exit, cleanup, bridge)?
         }
         ProcessExitWitnessPhase::ExitObserved | ProcessExitWitnessPhase::Completed
             if current.observation_kind == Some(kind)
                 && current.exit() == Some(exit)
-                && current.cleanup == Some(cleanup) =>
+                && current.cleanup == Some(cleanup)
+                && bridge.as_ref().is_none_or(|expected| {
+                    current.observed_exit_bridge.as_ref() == Some(expected)
+                }) =>
         {
             current
         }

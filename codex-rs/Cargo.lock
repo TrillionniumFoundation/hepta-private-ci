@@ -2343,6 +2343,7 @@ dependencies = [
  "codex-sandboxing",
  "codex-shell-escalation",
  "codex-utils-absolute-path",
+ "codex-utils-cargo-bin",
  "codex-utils-home-dir",
  "codex-windows-sandbox",
  "dotenvy",
@@ -3109,6 +3110,7 @@ dependencies = [
  "codex-shell-command",
  "codex-test-binary-support",
  "codex-utils-absolute-path",
+ "codex-utils-cargo-bin",
  "codex-utils-home-dir",
  "codex-utils-path-uri",
  "codex-utils-pty",
@@ -3358,6 +3360,7 @@ dependencies = [
  "codex-utils-absolute-path",
  "codex-utils-path-uri",
  "codex-utils-pty",
+ "ctor 0.6.3",
  "futures",
  "gix",
  "once_cell",
@@ -3594,6 +3597,7 @@ version = "0.0.0"
 dependencies = [
  "codex-hepta-authbus",
  "codex-hepta-types",
+ "ed25519-dalek",
 ]
 
 [[package]]
@@ -3609,6 +3613,7 @@ dependencies = [
  "codex-utils-absolute-path",
  "ed25519-dalek",
  "pretty_assertions",
+ "rustix 1.1.6",
  "serde",
  "serde_json",
  "sha2 0.10.9",
@@ -3812,6 +3817,7 @@ dependencies = [
  "aws-lc-rs",
  "codex-hepta-contracts",
  "codex-hepta-paths",
+ "codex-state",
  "codex-utils-path",
  "ed25519-dalek",
  "libc",
@@ -3820,8 +3826,10 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.10.9",
+ "sqlx",
  "tempfile",
  "thiserror 2.0.21",
+ "tokio",
  "toml 0.9.11+spec-1.1.0",
 ]
 
@@ -3845,9 +3853,12 @@ name = "codex-hepta-infer-core"
 version = "0.0.0"
 dependencies = [
  "codex-hepta-types",
+ "ed25519-dalek",
+ "libc",
  "pretty_assertions",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
 ]
 
 [[package]]
@@ -4266,6 +4277,7 @@ dependencies = [
  "codex-hepta-evidence",
  "codex-hepta-neuron",
  "codex-hepta-types",
+ "codex-utils-path",
  "ed25519-dalek",
  "libc",
  "pretty_assertions",
@@ -4658,6 +4670,7 @@ dependencies = [
  "http 1.5.0",
  "jsonwebtoken",
  "keyring",
+ "keyring-core",
  "once_cell",
  "os_info",
  "pretty_assertions",
@@ -5643,11 +5656,12 @@ dependencies = [
  "async-io",
  "libc",
  "pretty_assertions",
+ "sha2 0.10.9",
  "tempfile",
  "tokio",
  "tokio-util",
  "uds_windows",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

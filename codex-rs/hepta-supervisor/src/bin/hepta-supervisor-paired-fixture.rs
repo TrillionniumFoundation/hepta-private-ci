@@ -5,9 +5,21 @@
 mod paired_fixture;
 
 #[cfg(unix)]
-fn main() {
+mod paired_fixture_support;
+
+#[cfg(unix)]
+fn main() -> anyhow::Result<()> {
+    let arguments: Vec<_> = std::env::args_os().skip(1).collect();
+    if arguments
+        .iter()
+        .eq(std::iter::once(&std::ffi::OsString::from(
+            "--paired-process-fixture",
+        )))
+    {
+        return paired_fixture_support::run();
+    }
     assert!(
-        std::env::args_os().skip(1).eq([
+        arguments.into_iter().eq([
             "--exact",
             "paired_child_process",
             "--ignored",
@@ -25,6 +37,7 @@ fn main() {
     if let Err(error) = result {
         panic!("paired child failed: {error:#}");
     }
+    Ok(())
 }
 
 #[cfg(not(unix))]

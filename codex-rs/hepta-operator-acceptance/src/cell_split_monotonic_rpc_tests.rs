@@ -610,32 +610,34 @@ fn independent_server_fences_revoked_domain_before_signed_reply() {
 
 #[test]
 fn independent_server_rejects_revoke_during_final_signed_read() {
-    let root = tempfile::tempdir().expect("private registry");
-    let file = write_test_registry(root.path());
-    let mut backend = DiskAuthoritativeRegistry::open(file.clone());
-    // The first two checks see committed state; the third check must reject
-    // revocation before creating or sending a positive signed reply.
-    backend.revoke_on_read = Some(3);
-    let mut service = CellSplitMonotonicRpcServiceV1::new(
-        backend,
-        signer(),
-        custody_signer().verifying_key(),
-        Duration::from_secs(2),
-    )
-    .expect("independent owner");
-    let (mut client, mut server) = std::os::unix::net::UnixStream::pair().expect("socket pair");
-    send_frame(
-        &mut client,
-        &CellSplitMonotonicRpcRequestV1 {
-            schema: CELL_SPLIT_MONOTONIC_RPC_SCHEMA_V1.into(),
-            method: READ_METHOD.into(),
-            journal_domain_id: DOMAIN.into(),
-            challenge_nonce: "ce".repeat(32),
-        },
-    )
-    .expect("read-only request");
-    assert!(service.serve_connection(&mut server).is_err());
-    assert!(!file.exists());
+    for revocation_read in [3, 4] {
+        let root = tempfile::tempdir().expect("private registry");
+        let file = write_test_registry(root.path());
+        let mut backend = DiskAuthoritativeRegistry::open(file.clone());
+        // Check both the pre-signature and post-signature source fences.
+        // Neither revoked source may produce a positive reply.
+        backend.revoke_on_read = Some(revocation_read);
+        let mut service = CellSplitMonotonicRpcServiceV1::new(
+            backend,
+            signer(),
+            custody_signer().verifying_key(),
+            Duration::from_secs(2),
+        )
+        .expect("independent owner");
+        let (mut client, mut server) = std::os::unix::net::UnixStream::pair().expect("socket pair");
+        send_frame(
+            &mut client,
+            &CellSplitMonotonicRpcRequestV1 {
+                schema: CELL_SPLIT_MONOTONIC_RPC_SCHEMA_V1.into(),
+                method: READ_METHOD.into(),
+                journal_domain_id: DOMAIN.into(),
+                challenge_nonce: "ce".repeat(32),
+            },
+        )
+        .expect("read-only request");
+        assert!(service.serve_connection(&mut server).is_err());
+        assert!(!file.exists());
+    }
 }
 
 #[test]

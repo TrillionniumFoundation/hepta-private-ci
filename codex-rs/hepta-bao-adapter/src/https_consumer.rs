@@ -90,6 +90,13 @@ pub struct BaoAuthBusAdmission {
     pub expires_at_ms: u64,
 }
 
+/// One provider request paired with its host-selected admission. This grouping
+/// carries borrowed inputs only; it does not validate or issue authority.
+pub struct BaoAuthBusRead<'a> {
+    pub admission: &'a BaoAuthBusAdmission,
+    pub request: &'a BaoReadRequest,
+}
+
 /// Independent evidence producer used by the product host. AuthBus verifies
 /// every returned signature; the Bao adapter never owns trusted-time or
 /// settlement signing keys.
@@ -238,6 +245,27 @@ impl BaoClient {
     /// Product composition for a quota-controlled Bao read:
     /// authenticated time -> policy -> reservation -> durable dispatch fence ->
     /// kernel final-use claim -> provider observation -> signed settlement.
+    /// Group request and admission while preserving the established owner,
+    /// trusted-time challenge, dispatch and final-delivery checks.
+    pub async fn consume_kv_v2_with_authbus_read<E: BaoAuthBusEvidenceProvider>(
+        &self,
+        authbus: &AuthBusEffectPort<'_>,
+        read: BaoAuthBusRead<'_>,
+        authority: &FinalUseAuthority,
+        grant: &SignedFinalUseGrant,
+        evidence: &mut E,
+        consumer: impl FnOnce(&[u8]) -> Result<(), ()>,
+    ) -> Result<BaoSecretReceipt, BaoAuthBusError> {
+        let BaoAuthBusRead { admission, request } = read;
+        self.consume_kv_v2_with_authbus(
+            authbus, admission, authority, grant, request, evidence, consumer,
+        )
+        .await
+    }
+
+    /// Product composition for a quota-controlled Bao read:
+    /// authenticated time -> policy -> reservation -> durable dispatch fence ->
+    /// kernel final-use claim -> provider observation -> signed settlement.
     pub async fn consume_kv_v2_with_authbus<E: BaoAuthBusEvidenceProvider>(
         &self,
         authbus: &AuthBusEffectPort<'_>,
@@ -371,8 +399,9 @@ impl BaoClient {
     }
 
     /// Claim a kernel permit, fetch exactly one version, then deliver only to
-    /// the supplied trusted in-process consumer under a live revocation fence.
-    /// No automatic retry occurs. The consumer must not reenter the authority.
+    /// the supplied trusted in-process consumer after final live entry validation.
+    /// The entry mutex is released before the bounded callback; later revocation
+    /// cannot undo an entered effect. No automatic retry occurs.
     pub async fn consume_kv_v2(
         &self,
         authority: &FinalUseAuthority,

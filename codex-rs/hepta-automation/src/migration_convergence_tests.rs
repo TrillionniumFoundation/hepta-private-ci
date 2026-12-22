@@ -517,3 +517,182 @@ async fn unknown_dirty_or_occupied_listing_history_is_not_relabelled() {
         pool.close().await;
     }
 }
+
+#[tokio::test]
+async fn matching_metadata_does_not_migrate_foreign_task_owner() {
+    use pretty_assertions::assert_eq;
+
+    for displaced in [false, true] {
+        let (pool, _history_home) = historical_pool(displaced).await;
+        sqlx::query(
+            "INSERT INTO automation_tasks
+             (task_id, owner_agent_id, thread_id, prompt, schedule_kind, state,
+              next_occurrence, created_at_ms, updated_at_ms)
+             VALUES
+             ('018f4f72-5f8f-7cc1-8f55-df9fb3aa2c30',
+              '018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13',
+              'retained-thread', 'retained foreign task', 'once', 'cancelled', 1, 10, 20)",
+        )
+        .execute(&pool)
+        .await
+        .expect("foreign task in an otherwise matching historical owner");
+        let read_history = || {
+            sqlx::query_as::<_, (i64, String, String, Vec<u8>, bool, i64)>(
+                "SELECT version, description, CAST(installed_on AS TEXT), checksum,
+                        success, execution_time
+                 FROM _sqlx_migrations ORDER BY version",
+            )
+            .fetch_all(&pool)
+        };
+        let before = read_history().await.expect("original migration history");
+        let metadata_before: (i64, i64, String) =
+            sqlx::query_as("SELECT singleton, schema_version, owner_agent_id FROM automation_meta")
+                .fetch_one(&pool)
+                .await
+                .expect("original metadata");
+        let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("metadata owner");
+        assert!(matches!(
+            open::migrate_owner(&pool, &owner).await,
+            Err(AutomationError::AccessDenied)
+        ));
+        assert_eq!(
+            read_history().await.expect("unchanged migration history"),
+            before
+        );
+        let metadata: (i64, i64, String) =
+            sqlx::query_as("SELECT singleton, schema_version, owner_agent_id FROM automation_meta")
+                .fetch_one(&pool)
+                .await
+                .expect("unchanged metadata");
+        assert_eq!(metadata, metadata_before);
+        let tasks: Vec<(String, String)> =
+            sqlx::query_as("SELECT owner_agent_id, prompt FROM automation_tasks")
+                .fetch_all(&pool)
+                .await
+                .expect("unchanged task records");
+        assert_eq!(
+            tasks,
+            vec![(
+                "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13".to_owned(),
+                "retained foreign task".to_owned()
+            )]
+        );
+        pool.close().await;
+    }
+}
+
+#[tokio::test]
+async fn unsupported_effect_schema_requires_its_complete_original_committed_prefix() {
+    for (cut, expected_schema) in [(26, 26), (27, 21)] {
+        for mutation in [
+            "UPDATE _sqlx_migrations SET checksum = x'00' WHERE version = 5",
+            "UPDATE _sqlx_migrations SET success = 0 WHERE version = 5",
+            "DELETE FROM _sqlx_migrations WHERE version = 5",
+            "DELETE FROM _sqlx_migrations WHERE version = 26",
+            "INSERT INTO _sqlx_migrations(version, description, installed_on, success, checksum, execution_time)
+             SELECT 1000, description, installed_on, success, checksum, execution_time FROM _sqlx_migrations WHERE version = 5",
+        ] {
+            let (pool, _history_home) = historical_pool(/*displaced*/ false).await;
+            MIGRATOR
+                .run_to(cut, &pool)
+                .await
+                .expect("actual current committed migration prefix");
+            let actual_schema: i64 = sqlx::query_scalar(
+                "SELECT schema_version FROM automation_meta WHERE singleton = 1",
+            )
+            .fetch_one(&pool)
+            .await
+            .expect("schema emitted by original SQL");
+            assert_eq!(actual_schema, expected_schema);
+            sqlx::query(
+                "INSERT INTO automation_tasks
+                 (task_id, owner_agent_id, thread_id, prompt, schedule_kind, state,
+                  next_occurrence, created_at_ms, updated_at_ms)
+                 VALUES ('018f4f72-5f8f-7cc1-8f55-df9fb3aa2c30',
+                         '018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12',
+                         'retained-prefix-thread', 'retained prefix task',
+                         'once', 'cancelled', 1, 10, 20)",
+            )
+            .execute(&pool)
+            .await
+            .expect("retained original task");
+            sqlx::query(mutation)
+                .execute(&pool)
+                .await
+                .expect("controlled incomplete or substituted journal");
+            let before: Vec<(i64, String, String, bool, Vec<u8>, i64)> = sqlx::query_as(
+                "SELECT version, description, CAST(installed_on AS TEXT), success, checksum,
+                        execution_time FROM _sqlx_migrations ORDER BY version",
+            )
+            .fetch_all(&pool)
+            .await
+            .expect("all six journal fields before refusal");
+            let metadata_before: (i64, i64, String) = sqlx::query_as(
+                "SELECT singleton, schema_version, owner_agent_id FROM automation_meta",
+            )
+            .fetch_one(&pool)
+            .await
+            .expect("original owner metadata");
+            let schema_before: Vec<(String, String, String, String)> = sqlx::query_as(
+                "SELECT type, name, tbl_name, sql FROM main.sqlite_schema
+                 WHERE sql IS NOT NULL ORDER BY type, name",
+            )
+            .fetch_all(&pool)
+            .await
+            .expect("original logical schema");
+            let owner =
+                AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("owner");
+            assert!(matches!(
+                open::migrate_owner(&pool, &owner).await,
+                Err(AutomationError::Corrupt)
+            ));
+            let after: Vec<(i64, String, String, bool, Vec<u8>, i64)> = sqlx::query_as(
+                "SELECT version, description, CAST(installed_on AS TEXT), success, checksum,
+                        execution_time FROM _sqlx_migrations ORDER BY version",
+            )
+            .fetch_all(&pool)
+            .await
+            .expect("unchanged complete journal");
+            assert_eq!(after, before, "cut {cut}: {mutation}");
+            let metadata_after: (i64, i64, String) = sqlx::query_as(
+                "SELECT singleton, schema_version, owner_agent_id FROM automation_meta",
+            )
+            .fetch_one(&pool)
+            .await
+            .expect("unchanged metadata");
+            assert_eq!(metadata_after, metadata_before);
+            let schema_after: Vec<(String, String, String, String)> = sqlx::query_as(
+                "SELECT type, name, tbl_name, sql FROM main.sqlite_schema
+                 WHERE sql IS NOT NULL ORDER BY type, name",
+            )
+            .fetch_all(&pool)
+            .await
+            .expect("unchanged logical schema");
+            assert_eq!(schema_after, schema_before);
+            let tasks: Vec<(String, String, String, String, String, String, i64, i64, i64)> =
+                sqlx::query_as(
+                    "SELECT task_id, owner_agent_id, thread_id, prompt, schedule_kind, state,
+                            next_occurrence, created_at_ms, updated_at_ms
+                     FROM automation_tasks ORDER BY task_id",
+                )
+                .fetch_all(&pool)
+                .await
+                .expect("unchanged task history");
+            assert_eq!(
+                tasks,
+                vec![(
+                    "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c30".to_owned(),
+                    owner.to_string(),
+                    "retained-prefix-thread".to_owned(),
+                    "retained prefix task".to_owned(),
+                    "once".to_owned(),
+                    "cancelled".to_owned(),
+                    1,
+                    10,
+                    20,
+                )]
+            );
+            pool.close().await;
+        }
+    }
+}

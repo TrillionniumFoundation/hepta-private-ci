@@ -581,6 +581,42 @@ mod tests {
         Ok(())
     }
 
+    #[tokio::test]
+    async fn loopback_without_bundle_preserves_existing_read_only_shell() -> Result<()> {
+        let listener = TcpListener::bind("127.0.0.1:0").await?;
+        let address = listener.local_addr()?;
+        let runtime = Arc::new(fixture_runtime()?);
+        let server = tokio::spawn(async move {
+            let (stream, _) = listener.accept().await?;
+            serve_connection(
+                stream,
+                Some(runtime),
+                /*ui*/ None,
+                OwnerStatusProvider::default(),
+            )
+            .await
+        });
+        let mut client = TcpStream::connect(address).await?;
+        client
+            .write_all(format!("GET / HTTP/1.1\r\nHost: {address}\r\n\r\n").as_bytes())
+            .await?;
+        let mut bytes = Vec::new();
+        tokio::time::timeout(RESPONSE_TIMEOUT, client.read_to_end(&mut bytes)).await??;
+        server.await??;
+        assert!(bytes.starts_with(b"HTTP/1.1 200 OK"));
+        let boundary = bytes
+            .windows(4)
+            .position(|window| window == b"\r\n\r\n")
+            .context("shell response headers")?
+            + 4;
+        assert!(
+            std::str::from_utf8(&bytes[..boundary])?
+                .contains("Content-Type: text/html; charset=utf-8")
+        );
+        assert_eq!(&bytes[boundary..], CONTROL_SHELL.as_bytes());
+        Ok(())
+    }
+
     #[test]
     fn exposes_only_health_shell_and_closed_runtime_status() -> Result<()> {
         let runtime = fixture_runtime()?;

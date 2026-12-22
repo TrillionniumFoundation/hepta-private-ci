@@ -421,6 +421,12 @@ impl<R: CellSplitMonotonicAuthoritativeRegistryV1> CellSplitMonotonicRpcServiceV
             )
             .to_bytes()
             .to_vec();
+        // Signing is not a commit. A fresh fourth read must prove the same
+        // durable source before writing this positive evidence to the socket.
+        if self.read_verified_domain(&first.journal_domain_id)? != first {
+            return Err(CellSplitMonotonicRpcErrorV1::Invalid);
+        }
+        self.verify_retained_frontier(&first)?;
         // Read/write socket deadlines do not cover time spent querying the
         // separate custody and durable registry. Do not acknowledge a signed
         // high-water if that independent verification outlived the request

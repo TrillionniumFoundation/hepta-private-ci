@@ -2,6 +2,7 @@ use std::borrow::Cow;
 use std::collections::HashMap;
 use std::fs;
 use std::io::ErrorKind;
+use std::net::IpAddr;
 use std::net::SocketAddr;
 use std::sync::Arc;
 use std::time::Duration;
@@ -146,6 +147,21 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
     };
     let actual_bind_addr = listener.local_addr()?;
+    let mut http_config = StreamableHttpServerConfig::default();
+    if let Some(allowed_host) = std::env::var_os("MCP_STREAMABLE_HTTP_ALLOWED_HOST") {
+        let allowed_host = allowed_host
+            .into_string()
+            .map_err(|_| "MCP_STREAMABLE_HTTP_ALLOWED_HOST must be valid UTF-8")?;
+        let allowed_host: IpAddr = allowed_host.parse()?;
+        if allowed_host.is_unspecified() {
+            return Err("MCP_STREAMABLE_HTTP_ALLOWED_HOST must identify an actual address".into());
+        }
+        // Keep the default loopback allowlist and add only this fixture's
+        // advertised address with the listener's actual ephemeral port.
+        http_config
+            .allowed_hosts
+            .push(SocketAddr::new(allowed_host, actual_bind_addr.port()).to_string());
+    }
 
     let router = Router::new()
         .route(
@@ -202,7 +218,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             StreamableHttpService::new(
                 || Ok(TestToolServer::new()),
                 Arc::new(LocalSessionManager::default()),
-                StreamableHttpServerConfig::default(),
+                http_config,
             ),
         )
         .layer(middleware::from_fn_with_state(

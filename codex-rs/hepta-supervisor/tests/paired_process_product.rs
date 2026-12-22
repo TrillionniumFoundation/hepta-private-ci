@@ -24,13 +24,11 @@ use codex_hepta_supervisor::Supervisor;
 use codex_hepta_supervisor::SupervisorConfig;
 use codex_hepta_supervisor::UnixProcessDriver;
 
-#[path = "support/paired_fixture.rs"]
-mod paired_fixture;
+#[path = "../src/bin/paired_fixture_support/mod.rs"]
+mod paired_fixture_support;
 
-use paired_fixture::read_fixture_request;
-use paired_fixture::run_agent_child;
-use paired_fixture::run_matrix_child;
-use paired_fixture::write_fixture_response;
+use paired_fixture_support::read_fixture_request;
+use paired_fixture_support::write_fixture_response;
 
 const IDS: [&str; 5] = [
     "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12",
@@ -40,7 +38,8 @@ const IDS: [&str; 5] = [
     "019153a4-3088-7e03-a56a-9b1964f75dd6",
 ];
 
-// Both product tests spawn real agentd+matrixd pairs. Running them in parallel
+// Both lifecycle tests spawn native child pairs with controlled Agentd/Matrixd
+// protocols. Running them in parallel
 // can make one test's bounded shutdown compete with the other's ten-child
 // adoption workload, which turns a lifecycle assertion into host-load timing.
 // Keep the product scenarios isolated while leaving their child processes and
@@ -179,13 +178,37 @@ fn five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash() -> Resu
         "all five exact process pairs must be adopted"
     );
 
+    let failed_agent = fixture.agents[0].clone();
+    let failed_before = fixture.pair_runtime_fence(&failed_agent)?;
+    assert_eq!(
+        (failed_before.agent_pid, failed_before.matrix_pid),
+        adopted[0],
+        "victim pair must retain its adopted process identities before the crash"
+    );
     let failed_matrix_pid = adopted[0].1;
     send_kill(failed_matrix_pid)?;
-    let failed_agent = fixture.agents[0].clone();
     fixture.wait_matrix_replaced(&failed_agent, failed_matrix_pid, Duration::from_secs(60))?;
     eprintln!(
         "paired-stage isolated_matrix_replaced elapsed={:?}",
         started.elapsed()
+    );
+    let failed_after = fixture.pair_runtime_fence(&failed_agent)?;
+    assert_eq!(
+        failed_after.agent_pid, failed_before.agent_pid,
+        "Matrix-only restart must preserve the victim Agent fence: agent_pid"
+    );
+    assert_eq!(
+        failed_after.spawn_generation, failed_before.spawn_generation,
+        "Matrix-only restart must preserve the victim Agent fence: spawn_generation"
+    );
+    assert_eq!(
+        failed_after.runtime_generation, failed_before.runtime_generation,
+        "Matrix-only restart must preserve the victim Agent fence: runtime_generation"
+    );
+    assert_eq!(
+        failed_after.matrix_attached_agent_generation,
+        failed_before.matrix_attached_agent_generation,
+        "Matrix-only restart must preserve the victim Agent fence: matrix_attached_agent_generation"
     );
     for (agent_id, expected) in fixture.agents.iter().skip(1).zip(before.iter().skip(1)) {
         assert_eq!(fixture.pids(agent_id)?, *expected, "peer pair changed");
@@ -247,10 +270,11 @@ fn paired_product_tempdir() -> Result<tempfile::TempDir> {
     let mut builder = tempfile::Builder::new();
     builder.prefix("hsup-pairs-");
 
-    if let Some(socket_tmp) = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR").map(PathBuf::from) {
+    if let Some(socket_tmp) = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR") {
+        let socket_tmp = PathBuf::from(socket_tmp);
         anyhow::ensure!(
             socket_tmp.is_absolute(),
-            "HEPTA_TEST_SOCKET_TMPDIR must be an absolute directory"
+            "HEPTA_TEST_SOCKET_TMPDIR must be an absolute short writable directory"
         );
         let candidate = builder.tempdir_in(socket_tmp.canonicalize()?)?;
         let fleet = HeptaFleetRoot::parse(candidate.path().canonicalize()?.join("fleet"))?;
@@ -287,7 +311,7 @@ fn paired_product_tempdir() -> Result<tempfile::TempDir> {
 }
 
 struct PairFleet {
-    _temp: tempfile::TempDir,
+    _temp: Option<tempfile::TempDir>,
     registry: FleetRegistry,
     agents: Vec<AgentId>,
     release_id: ReleaseId,
@@ -297,32 +321,47 @@ struct PairFleet {
 impl PairFleet {
     fn new(count: usize) -> Result<Self> {
         let temp = paired_product_tempdir()?;
-        let root = HeptaFleetRoot::parse(temp.path().join("fleet"))?;
+        let temp_root = temp.path().canonicalize()?;
+        let temp = if std::env::var_os("HEPTA_KEEP_SUPERVISOR_FIXTURE_ROOTS").is_some() {
+            eprintln!("SUPERVISOR_PAIRED_FIXTURE_ROOT={}", temp.keep().display());
+            None
+        } else {
+            Some(temp)
+        };
+        let root = HeptaFleetRoot::parse(temp_root.join("fleet"))?;
         let registry = FleetRegistry::initialize(root.clone())?;
         let mut agents = Vec::new();
         for (index, value) in IDS.iter().take(count).enumerate() {
-            let workspace = temp.path().join(format!("workspace-{index}"));
+            let workspace = temp_root.join(format!("workspace-{index}"));
             std::fs::create_dir(&workspace)?;
             let agent_id = AgentId::parse(*value)?;
-            registry.register(AgentManifest::new(
+            let record = registry.register(AgentManifest::new(
                 agent_id.clone(),
                 WorkspaceBinding::new(workspace.canonicalize()?, &root)?,
                 ResourceBudget::local_default(),
             )?)?;
+            // Bound the real paths, including the longest App Server suffix,
+            // before any pair starts. Darwin's 104-byte limit is the smaller one.
+            for socket in [
+                record.layout.agentd_control_socket(),
+                record.layout.matrixd_control_socket(),
+                record.layout.app_server_socket(),
+            ] {
+                anyhow::ensure!(
+                    socket.as_os_str().len() < 104,
+                    "test socket exceeds portable Unix limit; select a shorter HEPTA_TEST_SOCKET_TMPDIR: {}",
+                    socket.display()
+                );
+            }
             agents.push(agent_id);
         }
         let release_id = ReleaseId::parse("paired-process-fixture-v1")?;
-        // Keep the original child handlers in a same-source fixture executable:
-        // release validation still reads and hashes both complete role files.
-        // Resolve declared Cargo/Bazel runfiles to the real regular executable.
+        // Register the small child fixture, not this parent test executable.
+        // Both installed programs still pass the production full-file hash,
+        // allowance and immutable-release checks at every existing boundary.
         let fixture_binary =
             codex_utils_cargo_bin::cargo_bin("hepta-supervisor-paired-fixture")?.canonicalize()?;
-        let child_args = vec![
-            "--exact".to_string(),
-            "paired_child_process".to_string(),
-            "--ignored".to_string(),
-            "--nocapture".to_string(),
-        ];
+        let child_args = vec!["--paired-process-fixture".to_string()];
         registry.install_release_bundle(
             release_id.clone(),
             &fixture_binary,
@@ -603,11 +642,7 @@ fn send_kill(pid: u64) -> Result<()> {
 #[test]
 #[ignore = "spawned only as a controlled process fixture"]
 fn paired_child_process() {
-    let result = if std::env::var_os("HEPTA_MATRIXD_CONTROL_SOCKET").is_some() {
-        run_matrix_child()
-    } else {
-        run_agent_child()
-    };
+    let result = paired_fixture_support::run();
     if let Err(error) = result {
         panic!("paired child failed: {error:#}");
     }

@@ -159,6 +159,62 @@ pub(super) async fn catalog(
     Ok(Catalog::Current)
 }
 
+/// Recognize only the two intermediate schemas actually emitted by the
+/// current catalog's original effect migrations. A schema number alone is
+/// insufficient: retain and verify the complete committed prefix, including
+/// every original checksum, success flag and absence of any later entry.
+pub(super) async fn supports_committed_current_effect_prefix(
+    connection: &mut sqlx::SqliteConnection,
+    catalog: Catalog,
+    schema: i64,
+) -> Result<bool, AutomationError> {
+    let last_version = match (catalog, schema) {
+        (Catalog::Current, 26) => 26,
+        (Catalog::Current, 21) => 27,
+        _ => return Ok(false),
+    };
+    let has_journal: bool = sqlx::query_scalar(
+        "SELECT EXISTS(SELECT 1 FROM main.sqlite_schema
+                       WHERE type = 'table' AND name = '_sqlx_migrations')",
+    )
+    .fetch_one(&mut *connection)
+    .await
+    .map_err(unavailable)?;
+    if !has_journal {
+        return Ok(false);
+    }
+    let expected = MIGRATOR
+        .iter()
+        .filter(|migration| migration.version <= last_version)
+        .collect::<Vec<_>>();
+    if expected.last().map(|migration| migration.version) != Some(last_version) {
+        return Err(AutomationError::Corrupt);
+    }
+    let limit = i64::try_from(expected.len() + 1).map_err(|_| AutomationError::Corrupt)?;
+    let rows = sqlx::query(
+        "SELECT version, checksum, success FROM _sqlx_migrations ORDER BY version LIMIT ?",
+    )
+    .bind(limit)
+    .fetch_all(&mut *connection)
+    .await
+    .map_err(unavailable)?;
+    if rows.len() != expected.len() {
+        return Ok(false);
+    }
+    for (row, migration) in rows.iter().zip(expected) {
+        let version: i64 = row.try_get("version").map_err(unavailable)?;
+        let checksum: Vec<u8> = row.try_get("checksum").map_err(unavailable)?;
+        let success: bool = row.try_get("success").map_err(unavailable)?;
+        if version != migration.version
+            || checksum.as_slice() != migration.checksum.as_ref()
+            || !success
+        {
+            return Ok(false);
+        }
+    }
+    Ok(true)
+}
+
 #[cfg(test)]
 pub(super) fn original_pq_migrator() -> Result<&'static Migrator, AutomationError> {
     Catalog::OriginalPq.migrator()

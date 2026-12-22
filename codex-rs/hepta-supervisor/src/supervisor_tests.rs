@@ -43,6 +43,24 @@ use crate::SupervisorEventKind;
 use crate::TickReport;
 use crate::driver::SpawnedProcess;
 
+#[path = "recovery_empty_tests.rs"]
+mod recovery_empty_tests;
+
+#[cfg(unix)]
+#[path = "restart_rejection_tests.rs"]
+mod restart_rejection_tests;
+
+#[path = "matrix_restart_recovery_tests.rs"]
+mod matrix_restart_recovery_tests;
+
+#[cfg(unix)]
+#[path = "process_exit_settlement_tests.rs"]
+mod process_exit_settlement_tests;
+
+#[cfg(unix)]
+#[path = "process_launch_tests.rs"]
+mod process_launch_tests;
+
 const FIRST_AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
 const SECOND_AGENT_ID: &str = "019153a4-3088-7e03-a56a-9b1964f75dd3";
 
@@ -134,13 +152,6 @@ fn fake_program(relative: &str) -> PathBuf {
 
 fn command() -> Result<AgentCommand, SupervisorError> {
     AgentCommand::new(fake_program("hepta-agentd"), Vec::new())
-}
-
-fn release(identity: &str, program: &str) -> Result<AgentRelease, SupervisorError> {
-    AgentRelease::new(
-        identity,
-        AgentCommand::new(fake_program(program), Vec::new())?,
-    )
 }
 
 fn config() -> SupervisorConfig {
@@ -335,7 +346,9 @@ impl ProcessDriver for FakeDriver {
     ) -> Result<SpawnedProcess<Self::Process>, ProcessDriverError> {
         let mut world = self.world.lock().expect("fake world lock");
         if world.reject_spawn_programs.contains(&spec.command.program) {
-            return Err(ProcessDriverError::before_spawn("injected spawn failure"));
+            return Err(ProcessDriverError::before_process_creation(
+                "injected spawn failure",
+            ));
         }
         world.next_id += 1;
         let id = world.next_id;
@@ -1659,9 +1672,27 @@ fn paired_companions_stop_before_agent_restart_and_fail_independently()
     );
 
     supervisor.restart(&fleet.first, now)?;
+    let run_root = supervisor
+        .record(&fleet.first)?
+        .layout
+        .run_root()
+        .to_path_buf();
+    let pending_claim = crate::restart_journal::read_main_restart_budget(&run_root)?
+        .expect("restart has a canonical claim");
+    assert!(pending_claim.pending);
     assert_eq!(control.matrix_counts(&fleet.first), (0, 1, 0));
     assert_eq!(control.counts(&fleet.first), (0, 0, 0));
     assert!(supervisor.snapshot(&fleet.second).unwrap().matrix.healthy);
+
+    // Health from the old Agent while its companion is still stopping
+    // cannot acknowledge the replacement that has not been launched.
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    assert_eq!(
+        crate::restart_journal::read_main_restart_budget(&run_root)?,
+        Some(pending_claim.clone())
+    );
+    assert!(supervisor.snapshot(&fleet.first).unwrap().restart_pending());
+    assert_eq!(control.counts(&fleet.first), (0, 0, 0));
 
     control.set_matrix_exit(&fleet.first);
     assert_eq!(supervisor.tick(now), TickReport::default());
@@ -1669,11 +1700,41 @@ fn paired_companions_stop_before_agent_restart_and_fail_independently()
     control.set_drained(&fleet.first);
     assert_eq!(supervisor.tick(now), TickReport::default());
     assert_eq!(control.counts(&fleet.first), (1, 1, 0));
+    assert_eq!(
+        crate::restart_journal::read_main_restart_budget(&run_root)?,
+        Some(pending_claim.clone())
+    );
     control.set_exit(&fleet.first);
     assert_eq!(supervisor.tick(now), TickReport::default());
+    assert_eq!(control.spawn_count(&fleet.first), 1);
+    assert_eq!(control.matrix_spawn_count(&fleet.first), 1);
+    assert_eq!(pending_claim.attempts, 1);
+    let eligible = now + config().restart_backoff_base;
+    assert_eq!(
+        supervisor.tick(eligible - Duration::from_nanos(1)),
+        TickReport::default()
+    );
+    assert_eq!(control.spawn_count(&fleet.first), 1);
+    assert_eq!(
+        crate::restart_journal::read_main_restart_budget(&run_root)?,
+        Some(pending_claim.clone())
+    );
+    // The existing backoff applies even when the old pair has exited. A
+    // healthy observation must belong to the newly acquired replacement.
+    let now = eligible;
+    assert_eq!(supervisor.tick(now), TickReport::default());
+    assert_eq!(control.spawn_count(&fleet.first), 2);
     control.set_healthy(&fleet.first);
     assert_eq!(supervisor.tick(now), TickReport::default());
     assert_eq!(control.matrix_spawn_count(&fleet.first), 2);
+    let completed_claim = crate::restart_journal::read_main_restart_budget(&run_root)?
+        .expect("completed restart retains its canonical history");
+    assert!(!completed_claim.pending);
+    assert_eq!(completed_claim.attempts, pending_claim.attempts);
+    assert_eq!(
+        completed_claim.window_started_unix_ms,
+        pending_claim.window_started_unix_ms
+    );
     control.set_matrix_healthy(&fleet.first);
     assert_eq!(supervisor.tick(now), TickReport::default());
 
@@ -2380,3 +2441,6 @@ mod launch_publication_tests;
 
 #[path = "process_exit_recovery_tests.rs"]
 mod process_exit_recovery_tests;
+
+#[path = "supervisor_signed_grant_tests.rs"]
+mod signed_grant;

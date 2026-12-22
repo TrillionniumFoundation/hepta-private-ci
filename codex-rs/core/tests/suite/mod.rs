@@ -123,6 +123,7 @@ mod plugins;
 mod prompt_cache_key;
 mod prompt_caching;
 mod prompt_debug_tests;
+mod proxy_fixture;
 mod quota_exceeded;
 mod realtime_conversation;
 mod realtime_initial_items;
@@ -160,6 +161,9 @@ mod stream_error_allows_next_turn;
 mod stream_no_completed;
 mod subagent_notifications;
 mod terminal_event_cleanup;
+#[path = "terminal_persistence_recovery_tests.rs"]
+mod terminal_persistence_recovery;
+mod terminalization_submission;
 mod token_budget;
 mod tool_harness;
 mod tool_lifecycle;

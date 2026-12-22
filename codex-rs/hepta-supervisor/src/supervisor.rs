@@ -1,4 +1,5 @@
 use std::collections::BTreeMap;
+use std::path::Path;
 use std::time::Instant;
 
 use codex_hepta_contracts::AgentId;
@@ -38,12 +39,22 @@ use crate::signed_authority::ProductionMutationReceipt;
 use crate::signed_authority::ProductionMutationState;
 use crate::signed_authority::ProductionRecoveryDecision;
 use crate::signed_authority::ProductionRecoveryOutcome;
-use crate::signed_intent::SignedIntentRecoveryAction;
+use crate::signed_intent::SignedIntentError;
 use crate::signed_intent::SignedIntentStatus;
 use crate::signed_intent::SignedSupervisorIntent;
 use crate::signed_intent::read_intent;
-use crate::signed_intent::read_recovery_directive;
 use crate::signed_intent::write_intent;
+
+/// Explicit authority and clock inputs for one signed lifecycle admission.
+struct SignedGrantAdmission<'a> {
+    agent_id: &'a AgentId,
+    grant: &'a H7H89ProductionGrant,
+    h7_envelope: &'a H7SignedArtifactEnvelope,
+    verifier: &'a H7H89ProductionGrantVerifier,
+    expected_authority_epoch: u64,
+    now_unix_seconds: u64,
+    now: Instant,
+}
 
 /// Lifecycle-only controller with one process handle and bounded buffers per agent.
 pub struct Supervisor<D: ProcessDriver> {
@@ -80,6 +91,14 @@ impl<D: ProcessDriver> Supervisor<D> {
         };
         let mut report = TickReport::default();
         for (agent_id, record) in snapshot.agents {
+            if crate::recovery_empty::is_new_empty_owner(&supervisor.registry, &agent_id, &record)?
+            {
+                // All initial slot fields already match the no-op recovery path.
+                continue;
+            }
+            // An owner with state retains the original recovery sequence. Check
+            // all peers before it can adopt, write, transition or stop a process.
+            supervisor.registry.load()?;
             let result = supervisor.with_slot(&agent_id, |supervisor, slot| {
                 // Durable control state is safety-critical and must always be
                 // hydrated even when exact process adoption/revalidation
@@ -87,21 +106,22 @@ impl<D: ProcessDriver> Supervisor<D> {
                 // hide a recovery-required signed intent or restart/release
                 // fence and incorrectly make the daemon appear ready.
                 supervisor.restore_release_state(&agent_id, slot, &record)?;
-                // Never infer a clean abort from a lease removed during recovery:
-                // an attempted kill alone does not prove the child has exited.
-                let clean_lease_cut = crate::lease::read_lease(record.layout.run_root())
-                    .is_ok_and(|lease| lease.is_none())
-                    && crate::lease::read_matrix_lease(record.layout.matrixd_process_lease())
-                        .is_ok_and(|lease| lease.is_none());
-                let process_fault = supervisor.recover_slot(&agent_id, slot, &record, now).err();
+                let mut process_fault =
+                    supervisor.recover_slot(&agent_id, slot, &record, now).err();
+                // Exact main-process adoption may resolve a newer active release.
+                // Restore that release's Matrix window before orphan recovery can
+                // charge and persist another companion failure.
+                supervisor.restore_matrix_restart_budget(&agent_id, slot, &record, now)?;
+                if process_fault.is_none() {
+                    process_fault = supervisor
+                        .recover_matrix_companion(&agent_id, slot, &record, now)
+                        .err();
+                }
                 supervisor.recover_restart_budget(&agent_id, slot, now)?;
                 supervisor.recover_release_transaction(&agent_id, slot, now)?;
-                supervisor.recover_signed_intent(
-                    &agent_id,
-                    slot,
-                    &record,
-                    clean_lease_cut && process_fault.is_none(),
-                )?;
+                supervisor.recover_signed_intent(&agent_id, slot, &record)?;
+                #[cfg(unix)]
+                crate::observed_exit_witness::check_startable(record.layout.run_root(), &agent_id)?;
                 Ok(process_fault)
             });
             match result {
@@ -113,6 +133,9 @@ impl<D: ProcessDriver> Supervisor<D> {
                 Err(error) => return Err(error),
             }
         }
+        // Never expose the daemon after skipping empty owners without a final
+        // full current admission check. This is not a rollback of recovery.
+        supervisor.registry.load()?;
         Ok((supervisor, report))
     }
 
@@ -276,6 +299,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             .slots
             .get(agent_id)
             .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
+        crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
         crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         let runtime = slot
             .runtime
@@ -303,6 +327,10 @@ impl<D: ProcessDriver> Supervisor<D> {
     #[cfg(unix)]
     pub(crate) fn preflight_start(&self, agent_id: &AgentId) -> Result<(), SupervisorError> {
         let record = self.record(agent_id)?;
+        crate::observed_exit_witness::check_startable(record.layout.run_root(), agent_id)?;
+        crate::process_launch_witness::check_startable(record.layout.run_root(), agent_id)?;
+        crate::process_exit_witness::ensure_startable(record.layout.run_root(), agent_id)
+            .map_err(crate::process_exit_recovery::fault)?;
         let slot = self
             .slots
             .get(agent_id)
@@ -313,8 +341,6 @@ impl<D: ProcessDriver> Supervisor<D> {
         if crate::lease::read_lease(record.layout.run_root())?.is_some() {
             return Err(SupervisorError::UnresolvedLease(agent_id.clone()));
         }
-        crate::process_exit_witness::ensure_startable(record.layout.run_root(), agent_id)
-            .map_err(crate::process_exit_recovery::fault)?;
         if !matches!(
             record.lifecycle.lifecycle,
             AgentLifecycle::Stopped | AgentLifecycle::Failed
@@ -334,6 +360,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             .slots
             .get(agent_id)
             .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
+        crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
         crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         let runtime = slot
             .runtime
@@ -349,9 +376,51 @@ impl<D: ProcessDriver> Supervisor<D> {
         Ok(())
     }
 
+    /// A read-only rejection shortcut for a never-started owner. Any state,
+    /// drift or read error keeps the original complete restart preflight.
+    #[cfg(unix)]
+    pub(crate) fn new_owner_restart_has_no_command(
+        &self,
+        agent_id: &AgentId,
+        admitted: &AgentRecord,
+    ) -> bool {
+        let Some(slot) = self.slots.get(agent_id) else {
+            return false;
+        };
+        if slot.runtime.is_some()
+            || slot.last_command.is_some()
+            || slot.active_release.is_some()
+            || slot.previous_release.is_some()
+            || slot.release_change.is_some()
+            || slot.deferred_agent_action.is_some()
+            || slot.release_transaction.is_some()
+            || slot.signed_intent.is_some()
+            || slot.restart_pending
+            || slot.restart_after_exit
+            || slot.restart_exhausted
+            || slot.observed_exit.is_some()
+            || slot.exit_lease_removal.is_some()
+            || slot.observed_exit_restart_fault.is_some()
+            || slot.restart_not_before.is_some()
+            || slot.restart_retry_at.is_some()
+            || slot.restart_attempt != 0
+            || slot.control_revision != 0
+            || slot.release_state_generation != 0
+        {
+            return false;
+        }
+        // Main restart windows and exhaustion are authoritative in the fresh
+        // canonical restart record checked below, including companion state.
+        matches!(
+            crate::recovery_empty::is_new_empty_owner(&self.registry, agent_id, admitted),
+            Ok(true)
+        )
+    }
+
     #[cfg(unix)]
     pub(crate) fn preflight_restart(&self, agent_id: &AgentId) -> Result<(), SupervisorError> {
         let record = self.record(agent_id)?;
+        crate::process_launch_witness::check_startable(record.layout.run_root(), agent_id)?;
         let available = crate::restart_budget::restart_available(
             record.layout.run_root(),
             self.config.restart_max_attempts,
@@ -365,6 +434,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             .slots
             .get(agent_id)
             .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
+        crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
         crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
         if slot.release_change.is_some() || slot.restart_pending {
             return Err(SupervisorError::ReleaseChangePending(agent_id.clone()));
@@ -404,24 +474,28 @@ impl<D: ProcessDriver> Supervisor<D> {
         agent_id: &AgentId,
         target: &AgentRelease,
     ) -> Result<(), SupervisorError> {
-        // Resolve again before consuming the caller's control revision so a
-        // revoked/withdrawn predecessor remains a clean pre-dispatch rejection.
-        let target = self.refresh_release_for_transition(agent_id, target)?;
-        let record = self.record(agent_id)?;
         let slot = self
             .slots
             .get(agent_id)
             .ok_or_else(|| SupervisorError::UnknownAgent(agent_id.clone()))?;
-        Self::validate_upgrade_slot(agent_id, slot, &target, &record)
+        self.preflight_upgrade_slot(agent_id, slot, target)
     }
 
-    fn validate_upgrade_slot(
+    fn preflight_upgrade_slot(
+        &self,
         agent_id: &AgentId,
         slot: &AgentSlot<D::Process>,
         target: &AgentRelease,
-        record: &AgentRecord,
     ) -> Result<(), SupervisorError> {
+        #[cfg(unix)]
+        crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
         crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
+        // Resolve again before consuming the caller's control revision so a
+        // revoked/withdrawn predecessor remains a clean pre-dispatch rejection.
+        // with_slot temporarily removes this same slot from the map, so signed
+        // admission must validate the borrowed slot instead of looking it up.
+        let target = self.refresh_release_for_transition(agent_id, target)?;
+        let record = self.record(agent_id)?;
         if slot.release_change.is_some()
             || slot.restart_pending
             || slot
@@ -568,7 +642,37 @@ impl<D: ProcessDriver> Supervisor<D> {
         now_unix_seconds: u64,
         now: Instant,
     ) -> Result<ProductionMutationReceipt, SupervisorError> {
+        self.apply_production_grant_with_writer(
+            SignedGrantAdmission {
+                agent_id,
+                grant,
+                h7_envelope,
+                verifier,
+                expected_authority_epoch,
+                now_unix_seconds,
+                now,
+            },
+            write_intent,
+        )
+    }
+
+    fn apply_production_grant_with_writer(
+        &mut self,
+        admission: SignedGrantAdmission<'_>,
+        mut persist_intent: impl FnMut(&Path, &SignedSupervisorIntent) -> Result<(), SignedIntentError>,
+    ) -> Result<ProductionMutationReceipt, SupervisorError> {
+        let SignedGrantAdmission {
+            agent_id,
+            grant,
+            h7_envelope,
+            verifier,
+            expected_authority_epoch,
+            now_unix_seconds,
+            now,
+        } = admission;
         self.with_slot(agent_id, |supervisor, slot| {
+            #[cfg(unix)]
+            crate::process_exit_settlement::require_no_pending_exit(agent_id, slot)?;
             crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
             let record = supervisor.record(agent_id)?;
             let current = slot.active_release.as_ref().ok_or_else(|| {
@@ -605,11 +709,7 @@ impl<D: ProcessDriver> Supervisor<D> {
                     now_unix_seconds,
                 )
                 .map_err(|error| SupervisorError::ProductionAuthority(error.to_string()))?;
-            // with_slot temporarily removes this Agent from the map.
-            // Refresh admission as before, then validate the borrowed slot.
-            let preflight_target = supervisor.refresh_release_for_transition(agent_id, &target)?;
-            let preflight_record = supervisor.record(agent_id)?;
-            Self::validate_upgrade_slot(agent_id, slot, &preflight_target, &preflight_record)?;
+            supervisor.preflight_upgrade_slot(agent_id, slot, &target)?;
             // The operator's abort is terminal for exactly this signed grant.
             // Never let the same digest re-enter the effect boundary even if
             // a pre-crash control revision was not durably advanced.
@@ -646,31 +746,56 @@ impl<D: ProcessDriver> Supervisor<D> {
                 SignedIntentStatus::Prepared,
             )
             .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
-            write_intent(record.layout.run_root(), &intent)
-                .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
-            Self::set_control_revision_for_slot(slot, next_control_revision)?;
-            slot.signed_intent = Some(intent.clone());
-            let explicit_rollback = grant.transition == H7H89ProductionTransition::Rollback;
-            if let Err(error) = supervisor.upgrade_slot(
-                agent_id,
-                slot,
-                target,
-                now,
-                explicit_rollback,
-                Some((grant.digest().clone(), expected_authority_epoch)),
-            ) {
-                let recovery = intent
-                    .with_status(SignedIntentStatus::RecoveryRequired)
-                    .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
-                let _ = write_intent(record.layout.run_root(), &recovery);
-                slot.signed_intent = Some(recovery);
-                return Err(error);
-            }
+            // Prepare both status records before crossing the durable effect boundary.
             let queued = intent
                 .with_status(SignedIntentStatus::Queued)
                 .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
-            write_intent(record.layout.run_root(), &queued)
+            let recovery = intent
+                .with_status(SignedIntentStatus::RecoveryRequired)
                 .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
+            // An unreadable prior witness is still a pre-admission failure.
+            // Preserve its bytes and the current control fence without attempting
+            // a new intent write or claiming a recovery record for this grant.
+            read_intent(record.layout.run_root())
+                .map_err(|_| SupervisorError::SignedMutationIndeterminate(agent_id.clone()))?;
+            // A writer error may follow publication. Consume the checked
+            // revision before this attempt so a stale control token cannot
+            // re-enter an uncertain durable boundary.
+            Self::set_control_revision_for_slot(slot, next_control_revision)?;
+            if persist_intent(record.layout.run_root(), &intent).is_err() {
+                // No lifecycle call has run, but Prepared may already exist.
+                // Keep the live gate even if recovery cannot be persisted.
+                slot.signed_intent = Some(recovery.clone());
+                let _ = persist_intent(record.layout.run_root(), &recovery);
+                return Err(SupervisorError::SignedMutationIndeterminate(
+                    agent_id.clone(),
+                ));
+            }
+            slot.signed_intent = Some(intent);
+            let explicit_rollback = grant.transition == H7H89ProductionTransition::Rollback;
+            let outcome = supervisor
+                .upgrade_slot(
+                    agent_id,
+                    slot,
+                    target,
+                    now,
+                    explicit_rollback,
+                    Some((grant.digest().clone(), expected_authority_epoch)),
+                )
+                .and_then(|()| {
+                    persist_intent(record.layout.run_root(), &queued)
+                        .map_err(|error| SupervisorError::Invalid(error.to_string()))
+                });
+            if outcome.is_err() {
+                // A returned error does not prove that the lifecycle or the
+                // Queued publication had no effect. Retain the live evidence
+                // and fence further admission even if recovery persistence fails.
+                slot.signed_intent = Some(recovery.clone());
+                let _ = persist_intent(record.layout.run_root(), &recovery);
+                return Err(SupervisorError::SignedMutationIndeterminate(
+                    agent_id.clone(),
+                ));
+            }
             slot.signed_intent = Some(queued);
             Ok(ProductionMutationReceipt::queued(
                 grant,
@@ -732,7 +857,6 @@ impl<D: ProcessDriver> Supervisor<D> {
         agent_id: &AgentId,
         slot: &mut AgentSlot<D::Process>,
         record: &AgentRecord,
-        clean_recovery_cut: bool,
     ) -> Result<(), SupervisorError> {
         let intent = read_intent(record.layout.run_root())
             .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
@@ -821,66 +945,9 @@ impl<D: ProcessDriver> Supervisor<D> {
             }
         }
 
-        // The explicit operator directive rejects a particular ambiguous grant;
-        // it cannot authorize a transition or infer that a process was killed.
-        // Verify lease absence *before* adoption and require a clean, process-free
-        // recovery cut. A stale directive never terminalizes a different intent.
-        if let Some(directive) = read_recovery_directive(record.layout.run_root())
-            .map_err(|error| SupervisorError::Invalid(error.to_string()))?
-            && directive.intent_sha256 == intent.intent_sha256
-            && directive.action == SignedIntentRecoveryAction::Abort
-            && clean_recovery_cut
-            && slot.runtime.is_none()
-            && slot.matrix.runtime.is_none()
-            && slot.release_change.is_none()
-            && slot.release_transaction.as_ref().is_none_or(|transaction| {
-                transaction.agent_id == intent.agent_id
-                    && transaction.grant_sha256.as_ref() == Some(&intent.grant_sha256)
-                    && transaction.source_release == intent.source_release
-                    && transaction.target_release == intent.target_release
-                    && matches!(
-                        (intent.transition, transaction.kind),
-                        (
-                            H7H89ProductionTransition::Upgrade,
-                            ReleaseTransactionKind::Upgrade
-                        ) | (
-                            H7H89ProductionTransition::Rollback,
-                            ReleaseTransactionKind::ExplicitRollback
-                        )
-                    )
-                    && matches!(
-                        transaction.phase,
-                        ReleaseTransactionPhase::RecoveryRequired
-                            | ReleaseTransactionPhase::Aborted
-                    )
-            })
-        {
-            // Clear the durable pending automatic restart before publishing a
-            // terminal signed intent. A crash between these writes can be
-            // retried under the same digest-bound directive.
-            crate::restart_budget::complete_restart(record.layout.run_root())
-                .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
-            if slot
-                .release_transaction
-                .as_ref()
-                .is_some_and(|transaction| {
-                    transaction.phase == ReleaseTransactionPhase::RecoveryRequired
-                })
-            {
-                self.advance_release_transaction(agent_id, slot, ReleaseTransactionPhase::Aborted)?;
-            }
-            let aborted = intent
-                .with_status(SignedIntentStatus::Aborted)
-                .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
-            write_intent(record.layout.run_root(), &aborted)
-                .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
-            slot.signed_intent = Some(aborted);
-            slot.restart_pending = false;
-            slot.restart_not_before = None;
-            slot.restart_retry_at = None;
-            slot.restart_after_exit = false;
-            return Ok(());
-        }
+        // A digest-only legacy directive is not an independently signed recovery
+        // decision. Only the exact durable terminal witness above or the
+        // production recovery verifier may close this unresolved intent.
 
         // Keep the daemon reachable for the status/recovery ceremony while
         // quarantining this Agent generation. Ordinary mutation admission is
@@ -1225,26 +1292,53 @@ impl<D: ProcessDriver> Supervisor<D> {
 
     pub fn tick(&mut self, now: Instant) -> TickReport {
         let mut report = TickReport::default();
-        let agent_ids: Vec<_> = self.slots.keys().cloned().collect();
-        for agent_id in agent_ids {
-            let result = self.with_slot(&agent_id, |supervisor, slot| {
-                supervisor.tick_slot(&agent_id, slot, now)
-            });
-            if let Err(error) = result {
-                self.record_fault(&agent_id, &error, &mut report);
+        #[cfg(unix)]
+        let launch_fleet = crate::process_launch_settlement::TickLaunchFleet::new();
+        for agent_id in self.agent_ids() {
+            report.faults.extend(
+                self.tick_agent(
+                    &agent_id,
+                    now,
+                    #[cfg(unix)]
+                    &launch_fleet,
+                )
+                .faults,
+            );
+        }
+        report
+    }
+
+    // Keep one complete owner transition and its fault recording under the caller's lock.
+    pub(crate) fn tick_agent(
+        &mut self,
+        agent_id: &AgentId,
+        now: Instant,
+        #[cfg(unix)] launch_fleet: &crate::process_launch_settlement::TickLaunchFleet,
+    ) -> TickReport {
+        let mut report = TickReport::default();
+        let result = self.with_slot(agent_id, |supervisor, slot| {
+            supervisor.tick_slot_with_launch_fleet(
+                agent_id,
+                slot,
+                now,
+                #[cfg(unix)]
+                launch_fleet,
+            )
+        });
+        if let Err(error) = result {
+            self.record_fault(agent_id, &error, &mut report);
+        }
+        // A later release or companion error must not consume the main exit's
+        // retained restart fault before it has been reported.
+        let post_exit_fault = self.slots.get_mut(agent_id).and_then(|slot| {
+            if slot.observed_exit.is_none() {
+                slot.observed_exit_restart_fault.take()
+            } else {
+                None
             }
-            // Main cleanup may finish before a later operation returns an error.
-            // Report both faults without consuming the main fault during cleanup.
-            let post_exit_fault = self.slots.get_mut(&agent_id).and_then(|slot| {
-                if slot.observed_exit.is_none() {
-                    slot.observed_exit_restart_fault.take()
-                } else {
-                    None
-                }
-            });
-            if let Some(error) = post_exit_fault {
-                self.record_fault(&agent_id, &error, &mut report);
-            }
+        });
+        if let Some(error) = post_exit_fault {
+            self.record_fault(agent_id, &error, &mut report);
         }
         report
     }

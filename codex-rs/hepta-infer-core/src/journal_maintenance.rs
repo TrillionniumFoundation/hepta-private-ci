@@ -100,7 +100,7 @@ impl DurableInferenceControl {
             && committed_and_family_bytes <= MAX_JOURNAL_BYTES)
     }
 
-    fn held_checkpoint_bytes(&mut self) -> Result<Vec<u8>, Error> {
+    pub(super) fn held_checkpoint_bytes(&mut self) -> Result<Vec<u8>, Error> {
         // This private bounded reader uses only the live owner's File. It never
         // calls open/open_file/replay_file or unlocks a cloned file description.
         let result = (|| -> Result<Vec<u8>, Error> {
@@ -210,7 +210,7 @@ impl DurableInferenceControl {
         Ok(image)
     }
 
-    fn matches_replayed_state(
+    pub(super) fn matches_replayed_state(
         &self,
         replayed: &checkpoint_replay::ReplayState,
     ) -> Result<bool, Error> {

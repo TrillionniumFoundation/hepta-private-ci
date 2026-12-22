@@ -4,8 +4,10 @@ mod capability_discovery;
 mod capability_discovery_cache;
 mod client;
 mod client_api;
-#[cfg(all(test, windows))]
+#[cfg(test)]
 mod client_stdio_fixture;
+#[cfg(test)]
+mod client_stdio_tests;
 mod client_transport;
 mod connection;
 mod environment;

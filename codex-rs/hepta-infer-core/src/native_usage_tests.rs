@@ -185,6 +185,7 @@ fn legacy_full_observation_usage_refinement_replays_and_compacts() {
         .commit_native(
             "live",
             Event::Observe {
+                protected_output: None,
                 request_id: "live".into(),
                 output: usage,
             },
