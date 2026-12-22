@@ -99,7 +99,7 @@ pub struct ProductFrozenEvaluationPlanV1 {
 }
 
 impl ProductFrozenEvaluationPlanV1 {
-    fn validate_integrity(&self) -> Result<(), ProductEvaluationError> {
+    pub(crate) fn validate_integrity(&self) -> Result<(), ProductEvaluationError> {
         if self.receipt_seal != product_plan_seal(self)? {
             return Err(ProductEvaluationError::Integrity("product plan"));
         }
@@ -501,6 +501,51 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
     #[must_use]
     pub fn holdout_anchor(&self) -> crate::FinalHoldoutCasAnchorV1 {
         self.holdout.anchor()
+    }
+
+    /// Versioned execution profiles share the same authoritative custody owner.
+    pub(crate) fn consume_profile_holdout(
+        &mut self,
+        plan: &CrossFoldPlanReceiptV1,
+    ) -> Result<FinalHoldoutJournalReceiptV1, ProductEvaluationError> {
+        Ok(self.holdout.consume(plan)?)
+    }
+
+    /// Distinct paired full-information profile, sharing this owner's exact
+    /// fenced CAS/journal. Existing temporal/OPE entry points stay unchanged.
+    #[allow(clippy::too_many_arguments)]
+    pub fn evaluate_paired_profile<P, E, F>(
+        &mut self,
+        plan: &crate::FrozenPairedPlanV1,
+        manifest: &crate::PairedManifestV1,
+        provider: &mut P,
+        generator_plan: &codex_hepta_learning_ledger::SignedLearningEvidenceV1,
+        verifier: &LearningEvidenceVerifierV1,
+        evaluator_attest: F,
+        sink: &mut E,
+        now: u64,
+    ) -> Result<crate::PublishedPairedEvaluationV1, crate::PairedEvaluationError>
+    where
+        P: crate::PairedFinalHoldoutProviderV1,
+        E: crate::PairedEvaluationEvidenceSinkV1,
+        F: FnOnce(
+            &crate::PairedEvaluationReceiptV1,
+        ) -> Result<
+            codex_hepta_learning_ledger::SignedLearningEvidenceV1,
+            codex_hepta_learning_ledger::SignedEvidenceError,
+        >,
+    {
+        crate::evaluate_paired_full_information_v1(
+            &mut self.holdout,
+            plan,
+            manifest,
+            provider,
+            generator_plan,
+            verifier,
+            evaluator_attest,
+            sink,
+            now,
+        )
     }
 
     /// Preserve the established SharedBehavior replay contract. A repeated
@@ -1390,3 +1435,25 @@ pub use paired::OnPolicyPairingContractV1;
 pub use paired::OnPolicyTemporalComparisonInputsV1;
 pub use paired::ProductComparisonModeV1;
 pub use paired::freeze_paired_on_policy_product_evaluation_plan_v1;
+
+#[cfg(all(target_os = "linux", feature = "fixed-calibration-host"))]
+impl ProductEvaluationRunnerV1<crate::LockedFileFinalHoldoutCasStoreV1> {
+    /// Borrow the same private owner to issue its managed observation reader.
+    pub(crate) fn protected_observer_provider(
+        &self,
+        original_cas_path: &std::path::Path,
+        original_witness_path: &std::path::Path,
+        original_cut_path: &std::path::Path,
+        registration: &crate::AuthenticatedPairedRegistrationV1,
+    ) -> Result<
+        crate::protected_paired_provider::ProtectedPairedObservationProviderV1,
+        crate::ProductProviderErrorV1,
+    > {
+        self.holdout.protected_observer_provider(
+            original_cas_path,
+            original_witness_path,
+            original_cut_path,
+            registration,
+        )
+    }
+}

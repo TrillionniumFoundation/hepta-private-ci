@@ -34,7 +34,35 @@ pub struct CellSplitCanaryReceiptV1 {
     pub receipt_digest: Digest32,
 }
 
+/// Unsealed inputs checked by the corresponding receipt or policy constructor.
+/// The constructor retains validation and computes the bound digest.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CellSplitCanaryReceiptInputsV1 {
+    pub split_id: StableId,
+    pub candidate_generation: Generation,
+    pub dispatch_receipt_digest: Digest32,
+    pub old_route_fence_digest: Digest32,
+    pub child_route_digest: Digest32,
+    pub observed_requests: u64,
+    pub failed_requests: u64,
+    pub rollback_verified: bool,
+}
+
 impl CellSplitCanaryReceiptV1 {
+    /// Construct from named inputs while retaining the existing validated constructor.
+    pub fn from_inputs(inputs: CellSplitCanaryReceiptInputsV1) -> Result<Self, CellSplitLifecycleErrorV1> {
+        Self::new(
+            inputs.split_id,
+            inputs.candidate_generation,
+            inputs.dispatch_receipt_digest,
+            inputs.old_route_fence_digest,
+            inputs.child_route_digest,
+            inputs.observed_requests,
+            inputs.failed_requests,
+            inputs.rollback_verified,
+        )
+    }
+
     pub fn new(
         split_id: StableId,
         candidate_generation: Generation,

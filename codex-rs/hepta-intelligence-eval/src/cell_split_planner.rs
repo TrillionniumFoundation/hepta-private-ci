@@ -148,7 +148,71 @@ pub struct CellSplitProposalPolicyV1 {
     policy_digest: Digest32,
 }
 
+/// Unsealed inputs checked by the corresponding receipt or policy constructor.
+/// The constructor retains validation and computes the bound digest.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CellSplitProposalPolicyInputsV1 {
+    pub policy_id: StableId,
+    pub proposer_id: StableId,
+    pub evaluator_id: StableId,
+    pub organ_id: StableId,
+    pub utility_regression_threshold_q24: i64,
+    pub task_coverage_gap_ppm: u32,
+    pub latency_pressure_micros: u64,
+    pub resident_pressure_bytes: u64,
+    pub child_count: u8,
+    pub child_id_prefix: StableId,
+    pub parent_disposition: CellParentDispositionV1,
+    pub base_mode: CellBundleModeV1,
+    pub organ_adapter_mode: CellBundleModeV1,
+    pub cell_adapter_mode: CellBundleModeV1,
+    pub head_mode: CellBundleModeV1,
+    pub recurrent_transform: CellStateTransformKindV1,
+    pub eligibility_transform: CellStateTransformKindV1,
+    pub optimizer_transform: CellStateTransformKindV1,
+    pub cache_policy: CellCachePolicyV1,
+    pub in_flight_policy: CellInFlightPolicyV1,
+    pub training_steps_per_child: u64,
+    pub evaluation_steps_per_child: u64,
+    pub resident_bytes_per_child: u64,
+    pub checkpoint_bytes_per_child: u64,
+    pub communication_bytes_per_child: u64,
+    pub migration_bytes_per_child: u64,
+}
+
 impl CellSplitProposalPolicyV1 {
+    /// Construct from named inputs while retaining the existing validated constructor.
+    pub fn from_inputs(inputs: CellSplitProposalPolicyInputsV1) -> Result<Self, CellSplitPlannerErrorV1> {
+        Self::new(
+            inputs.policy_id,
+            inputs.proposer_id,
+            inputs.evaluator_id,
+            inputs.organ_id,
+            inputs.utility_regression_threshold_q24,
+            inputs.task_coverage_gap_ppm,
+            inputs.latency_pressure_micros,
+            inputs.resident_pressure_bytes,
+            inputs.child_count,
+            inputs.child_id_prefix,
+            inputs.parent_disposition,
+            inputs.base_mode,
+            inputs.organ_adapter_mode,
+            inputs.cell_adapter_mode,
+            inputs.head_mode,
+            inputs.recurrent_transform,
+            inputs.eligibility_transform,
+            inputs.optimizer_transform,
+            inputs.cache_policy,
+            inputs.in_flight_policy,
+            inputs.training_steps_per_child,
+            inputs.evaluation_steps_per_child,
+            inputs.resident_bytes_per_child,
+            inputs.checkpoint_bytes_per_child,
+            inputs.communication_bytes_per_child,
+            inputs.migration_bytes_per_child,
+        )
+    }
+
     pub fn new(
         policy_id: StableId,
         proposer_id: StableId,

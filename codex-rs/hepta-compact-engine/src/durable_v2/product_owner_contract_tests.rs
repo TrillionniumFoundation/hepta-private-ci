@@ -217,7 +217,22 @@ async fn outbox_and_revocation_writes_reject_replaced_owner()
     );
     // These valid writes/readbacks would fail if a rejected stale call had
     // consumed the claim, reconciled it, revoked the checkpoint or revoked trust.
-    current.complete_outbox(&event, NOW + 603).await?;
+    // The successor must recover the old owner's expired worker claim before
+    // acquiring a current-epoch claim for the same durable event.
+    assert_storage_conflict(current.complete_outbox(&event, NOW + 603).await);
+    assert_eq!(current.reconcile_claims(NOW + 603).await?, 1);
+    let reclaimed = current
+        .claim_next_outbox(NOW + 603, "successor-claim")
+        .await?
+        .ok_or("successor outbox missing after claim recovery")?;
+    let mut expected_reclaimed = event.clone();
+    expected_reclaimed.attempt_count = event
+        .attempt_count
+        .checked_add(1)
+        .ok_or("claim attempt overflow")?;
+    expected_reclaimed.claim_token = "successor-claim".to_owned();
+    assert_eq!(reclaimed, expected_reclaimed);
+    current.complete_outbox(&reclaimed, NOW + 603).await?;
     assert_eq!(current.reconcile_claims(NOW + 603).await?, 0);
     let recovered = successor
         .recover_current_checkpoint("scope:e2e", "purpose:e2e", NOW + 603)

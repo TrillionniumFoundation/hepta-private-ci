@@ -229,7 +229,9 @@ def codex_rust_crate(
         extra_binaries_non_windows = [],
         run_tests_with_wine_exec = False,
         integration_test_library_targets = {},
-        opt_in_binary_features = {}):
+        opt_in_binary_features = {},
+        opt_in_feature_deps = {},
+        opt_in_feature_dependency_replacements = {}):
     """Defines a Rust crate with library, binaries, and tests wired for Bazel + Cargo parity.
 
     The macro mirrors Cargo conventions: it builds a library when `src/` exists,
@@ -246,6 +248,11 @@ def codex_rust_crate(
             Crates are only compiled in a single configuration across the workspace, i.e.
             with all features in this list enabled. So use sparingly, and prefer to refactor
             optional functionality to a separate crate.
+        opt_in_feature_deps: Additional dependency labels for each opt-in feature.
+            Applied only to that feature library and its explicit binaries.
+        opt_in_feature_dependency_replacements: Workspace variants per opt-in feature.
+            Select the same dependency and alias identities for its library,
+            binaries, and binary test harnesses. Default instances stay unchanged.
         unit_test_dependency_replacements: Test-only workspace dependency variants.
             Replace the complete transitive closure when public types cross crates.
         unit_test_deps_extra: Dependencies required only by the test-only library and harness.
@@ -473,22 +480,31 @@ def codex_rust_crate(
 
         maybe_deps += [name]
 
+    for feature in opt_in_feature_deps:
+        if feature not in opt_in_binary_features:
+            fail("opt_in_feature_deps names an unknown opt-in feature: " + feature)
+    for feature in opt_in_feature_dependency_replacements:
+        if feature not in opt_in_binary_features:
+            fail("opt_in_feature_dependency_replacements names an unknown opt-in feature: " + feature)
+
     opt_in_binaries = {}
     for feature, members in opt_in_binary_features.items():
         if not lib_srcs or proc_macro:
             fail("opt_in_binary_features requires an ordinary Rust library")
         features = crate_features + [feature]
+        feature_deps = opt_in_feature_deps.get(feature, [])
+        feature_replacements = opt_in_feature_dependency_replacements.get(feature, {})
         library = name + "-" + feature + "-lib"
         for binary in members:
             if binary not in binaries or binary in opt_in_binaries:
                 fail("unknown or duplicate opt-in binary: " + binary)
-            opt_in_binaries[binary] = (features, build_deps + [library])
+            opt_in_binaries[binary] = (features, build_deps + [library] + feature_deps, feature_replacements)
         rust_library(
             name = library,
             crate_name = crate_name,
             crate_features = features,
-            aliases = crate_aliases(crate_data, RESOLVED_PLATFORMS),
-            deps = all_crate_deps() + build_deps + deps_extra,
+            aliases = crate_aliases(crate_data, RESOLVED_PLATFORMS, replacements = feature_replacements),
+            deps = rust_test_dependencies(feature_replacements) + build_deps + deps_extra + feature_deps,
             compile_data = compile_data,
             data = lib_data_extra,
             srcs = lib_srcs,
@@ -504,7 +520,7 @@ def codex_rust_crate(
     cargo_env = {}
     cargo_env_runfiles = {}
     for binary, main in binaries.items():
-        features, binary_deps = opt_in_binaries.get(binary, ([], maybe_deps))
+        features, binary_deps, binary_replacements = opt_in_binaries.get(binary, ([], maybe_deps, {}))
         opt_in_tags = ["manual"] if binary in opt_in_binaries else []
         if not opt_in_tags:
             sanitized_binaries.append(binary)
@@ -515,8 +531,8 @@ def codex_rust_crate(
             crate_name = binary.replace("-", "_"),
             crate_root = main,
             crate_features = features,
-            aliases = crate_aliases(crate_data, RESOLVED_PLATFORMS),
-            deps = all_crate_deps() + binary_deps + deps_extra,
+            aliases = crate_aliases(crate_data, RESOLVED_PLATFORMS, replacements = binary_replacements),
+            deps = rust_test_dependencies(binary_replacements) + binary_deps + deps_extra,
             edition = crate_edition,
             # Keep per-binary Cargo link behavior scoped to the matching
             # generated rust_binary instead of leaking it to sibling binaries.
@@ -544,8 +560,14 @@ def codex_rust_crate(
             name = binary_unit_test_binary,
             crate = ":" + binary,
             crate_features = features if opt_in_tags else crate_features,
-            aliases = crate_aliases(crate_data, RESOLVED_PLATFORMS, normal_dev = True),
-            deps = all_crate_deps(normal_dev = True),
+            aliases = crate_aliases(
+                crate_data,
+                RESOLVED_PLATFORMS,
+                normal = bool(binary_replacements),
+                normal_dev = True,
+                replacements = binary_replacements,
+            ),
+            deps = rust_test_dependencies(binary_replacements, normal_dev = True) if binary_replacements else all_crate_deps(normal_dev = True),
             rustc_flags = rustc_flags_extra + WINDOWS_RUSTC_LINK_FLAGS + [
                 "--remap-path-prefix=../codex-rs=",
                 "--remap-path-prefix=codex-rs=",

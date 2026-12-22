@@ -33,6 +33,64 @@ struct Fixture {
     audits: Vec<VerifiedCitationAuditV1>,
     timing: LongitudinalTimeEvidenceV1,
 }
+
+#[derive(Clone)]
+struct SignedAuditFixture {
+    request: CitationAuditRequestV1,
+    judgement: CitationAuditJudgementV1,
+    generator: SignedLearningEvidenceV1,
+    evaluator: SignedLearningEvidenceV1,
+}
+
+/// Only raw signed inputs are shared. Every variant authenticates all 360
+/// audit pairs again before its independent mutation and production gate.
+struct SignedFixture {
+    fixture: Fixture,
+    audits: Vec<SignedAuditFixture>,
+}
+
+impl Clone for SignedFixture {
+    fn clone(&self) -> Self {
+        assert!(self.fixture.audits.is_empty());
+        Self {
+            fixture: Fixture {
+                keys: self.fixture.keys.clone(),
+                verifier: self.fixture.verifier.clone(),
+                selection: self.fixture.selection.clone(),
+                census: self.fixture.census.clone(),
+                audits: Vec::new(),
+                timing: self.fixture.timing.clone(),
+            },
+            audits: self.audits.clone(),
+        }
+    }
+}
+
+impl SignedFixture {
+    fn verify(self) -> Fixture {
+        let Self {
+            mut fixture,
+            audits,
+        } = self;
+        assert!(fixture.audits.is_empty());
+        for audit in audits {
+            fixture.audits.push(
+                verify_signed_citation_audit_v1(
+                    &audit.request,
+                    &audit.judgement,
+                    &audit.generator,
+                    &audit.evaluator,
+                    &fixture.verifier,
+                    &BTreeSet::new(),
+                    /*now*/ 85,
+                )
+                .expect("signed fixture audit"),
+            );
+        }
+        fixture
+    }
+}
+
 #[derive(Clone, Copy)]
 enum Data {
     Valid,
@@ -44,6 +102,10 @@ enum Data {
 }
 impl Fixture {
     fn new(data: Data) -> Self {
+        Self::signed(data).verify()
+    }
+
+    fn signed(data: Data) -> SignedFixture {
         let keys = [
             SigningKey::from_bytes(&[51; 32]),
             SigningKey::from_bytes(&[52; 32]),
@@ -130,6 +192,7 @@ impl Fixture {
                 observer: dummy,
             },
         };
+        let mut signed_audits = Vec::new();
         let per_snapshot = if matches!(data, Data::SmallPerfect) {
             70
         } else {
@@ -206,18 +269,12 @@ impl Fixture {
                 let request_bytes = citation_request_payload_v1(&request).expect("request");
                 let judged_bytes =
                     citation_judgement_payload_v1(&request, &judgement).expect("judgement");
-                f.audits.push(
-                    verify_signed_citation_audit_v1(
-                        &request,
-                        &judgement,
-                        &f.sign(/*index*/ 0, &request_bytes),
-                        &f.sign(/*index*/ 1, &judged_bytes),
-                        &f.verifier,
-                        &BTreeSet::new(),
-                        /*now*/ 85,
-                    )
-                    .expect("signed fixture audit"),
-                );
+                signed_audits.push(SignedAuditFixture {
+                    generator: f.sign(/*index*/ 0, &request_bytes),
+                    evaluator: f.sign(/*index*/ 1, &judged_bytes),
+                    request,
+                    judgement,
+                });
                 requests.push(Digest32::of_bytes(&request_bytes));
             }
             let snapshot_id = id(&format!("snapshot-{snapshot}"));
@@ -242,7 +299,10 @@ impl Fixture {
                 });
             }
         }
-        f
+        SignedFixture {
+            fixture: f,
+            audits: signed_audits,
+        }
     }
     fn sign(&self, index: usize, payload: &[u8]) -> SignedLearningEvidenceV1 {
         let role = [
@@ -345,16 +405,17 @@ fn duplicate_roots_wrong_experiments_abstentions_and_low_precision_fail() {
 
 #[test]
 fn missing_audits_and_renamed_snapshots_cannot_shrink_the_denominator() {
-    let mut f = Fixture::new(Data::Valid);
+    let signed = Fixture::signed(Data::Valid);
+    let mut f = signed.clone().verify();
     f.audits.pop();
     assert!(f.check().is_err());
-    let mut f = Fixture::new(Data::Valid);
+    let mut f = signed.clone().verify();
     f.census.snapshots[0].attempted_deliveries += 1;
     assert!(f.check().is_err());
-    let mut f = Fixture::new(Data::Valid);
+    let mut f = signed.clone().verify();
     f.census.snapshots[1].source_cut = f.census.snapshots[0].source_cut;
     assert!(f.check().is_err());
-    let mut f = Fixture::new(Data::Valid);
+    let mut f = signed.verify();
     f.census.snapshots[1].request_digests[0] = f.census.snapshots[0].request_digests[0];
     assert!(f.check().is_err());
 }

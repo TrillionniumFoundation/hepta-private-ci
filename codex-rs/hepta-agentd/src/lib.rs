@@ -1029,7 +1029,6 @@ mod native_memory_process_schema;
 mod native_memory_process_trust;
 pub mod provider_bound_prompt_runtime;
 mod self_iteration;
-pub use codex_hepta_agent_protocol::AutomationEffectChainObservation;
 pub use cognitive_leased_retrieval_provider::LeasedMemoryRetrievalProviderV1;
 pub use cognitive_leased_retrieval_provider::MemoryRetrievalFrontierOwnerV1;
 pub use cognitive_leased_retrieval_provider::MemoryRetrievalFrontierV1;

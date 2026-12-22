@@ -27,6 +27,7 @@ fn effect_reconcile_chain_round_trip_preserves_the_complete_non_authoritative_ob
             confirmation_policy_satisfied: false,
             provider_effect_key: Some("provider/fixture-v1:effect".to_string()),
             payload_sha256: Some("33".repeat(32)),
+            accepted_task: None,
             owner_generation: 9,
             local_target_only: true,
             global_absence_authority: false,

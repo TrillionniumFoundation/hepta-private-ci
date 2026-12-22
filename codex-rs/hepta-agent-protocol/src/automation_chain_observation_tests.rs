@@ -215,3 +215,79 @@ fn chain_observation_requires_its_explicit_capability() {
         required.capabilities,
     );
 }
+
+#[test]
+fn original_chain_wire_preserves_read_only_facts_without_task_acceptance() {
+    let (current, expected) = fixture();
+    let original_with_task = crate::AutomationEffectReconcileSnapshot {
+        state: crate::AutomationEffectReconcileState::Terminal,
+        effect: None,
+        chain: Some(current.clone()),
+    };
+    assert!(
+        serde_json::to_vec(&original_with_task).is_err(),
+        "the original response must not silently discard a V4 task acceptance",
+    );
+
+    let mut legacy = current.clone();
+    legacy.schema_version = 3;
+    legacy.accepted_task = None;
+    let original = crate::AutomationEffectReconcileSnapshot {
+        state: crate::AutomationEffectReconcileState::Terminal,
+        effect: None,
+        chain: Some(legacy),
+    };
+    let bytes = serde_json::to_vec(&original).expect("original read-only Chain wire");
+    let decoded: crate::AutomationEffectReconcileSnapshot =
+        serde_json::from_slice(&bytes).expect("original complete Chain observation");
+    assert_eq!(decoded, original);
+    let observation = decoded.chain.as_ref().expect("original Chain facts");
+    assert!(observation.accepted_task.is_none());
+    assert!(!observation.matches_expected_task_acceptance(&expected));
+
+    let wire = serde_json::to_value(&original).expect("original Chain fields");
+    assert!(
+        !wire["chain"]
+            .as_object()
+            .expect("typed Chain object")
+            .contains_key("accepted_task"),
+    );
+    for task in [
+        serde_json::Value::Null,
+        serde_json::to_value(current.accepted_task.as_ref().expect("V4 task")).unwrap(),
+    ] {
+        let mut unsupported = wire.clone();
+        unsupported["chain"]["accepted_task"] = task;
+        assert!(
+            serde_json::from_value::<crate::AutomationEffectReconcileSnapshot>(unsupported).is_err(),
+            "even a null V4-only field is unknown to the original wire",
+        );
+    }
+
+    let mut unbound = wire;
+    let chain = unbound["chain"].as_object_mut().unwrap();
+    chain.remove("provider_effect_key");
+    chain.remove("payload_sha256");
+    let unbound: crate::AutomationEffectReconcileSnapshot =
+        serde_json::from_value(unbound).expect("original optional effect bindings");
+    let unbound = unbound.chain.expect("unbound read-only Chain observation");
+    assert!(unbound.provider_effect_key.is_none());
+    assert!(unbound.payload_sha256.is_none());
+    assert!(unbound.accepted_task.is_none());
+    assert!(!unbound.matches_expected_task_acceptance(&expected));
+
+    let text = String::from_utf8(bytes).unwrap();
+    for duplicate in [
+        text.replacen(
+            "\"block_id\":",
+            "\"schema_version\":3,\"block_id\":",
+            1,
+        ),
+        text.replacen("\"chain\":", "\"chain\":null,\"chain\":", 1),
+    ] {
+        assert!(
+            serde_json::from_str::<crate::AutomationEffectReconcileSnapshot>(&duplicate).is_err(),
+            "the original envelope and nested observation reject duplicate fields",
+        );
+    }
+}

@@ -78,7 +78,35 @@ pub struct CellSplitProposalSignalV1 {
     signal_digest: Digest32,
 }
 
+/// Unsealed inputs checked by the corresponding receipt or policy constructor.
+/// The constructor retains validation and computes the bound digest.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct CellSplitProposalSignalInputsV1 {
+    pub parent_cell_id: StableId,
+    pub parent_generation: Generation,
+    pub parent_bundle_digest: Digest32,
+    pub trigger: CellSplitProposalTriggerV1,
+    pub trigger_evidence_digest: Digest32,
+    pub policy_digest: Digest32,
+    pub observation_sequence: u64,
+    pub observed_at_micros: u64,
+}
+
 impl CellSplitProposalSignalV1 {
+    /// Construct from named inputs while retaining the existing validated constructor.
+    pub fn from_inputs(inputs: CellSplitProposalSignalInputsV1) -> Result<Self, CellSplitAutomationErrorV1> {
+        Self::new(
+            inputs.parent_cell_id,
+            inputs.parent_generation,
+            inputs.parent_bundle_digest,
+            inputs.trigger,
+            inputs.trigger_evidence_digest,
+            inputs.policy_digest,
+            inputs.observation_sequence,
+            inputs.observed_at_micros,
+        )
+    }
+
     pub fn new(
         parent_cell_id: StableId,
         parent_generation: Generation,

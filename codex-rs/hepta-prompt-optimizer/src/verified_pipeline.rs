@@ -77,6 +77,7 @@ pub fn price_verified_factors_v2(
     let mut seen = BTreeSet::new();
     let mut evaluator_controller_ids = BTreeSet::new();
     let mut lineage_parts = vec![generator.payload_digest()];
+    let mut earliest_issued = completeness_evidence.issued_at;
     let mut valid_until = completeness_evidence.expires_at;
 
     for bound in pricing_evidence {
@@ -86,9 +87,12 @@ pub fn price_verified_factors_v2(
                 factor_id.to_string(),
             ));
         }
-        let candidate = by_factor.get(&factor_id).ok_or(VerifiedPromptErrorV2::IdentityMismatch(
-            "pricing factor is outside candidate set",
-        ))?;
+        let candidate =
+            by_factor
+                .get(&factor_id)
+                .ok_or(VerifiedPromptErrorV2::IdentityMismatch(
+                    "pricing factor is outside candidate set",
+                ))?;
         if bound.candidate_set_digest != candidates.value.candidates_digest
             || bound.registry_snapshot_digest != candidates.value.registry_snapshot.snapshot_digest
             || bound.generation_vector_digest != candidates.value.generation_vector_digest
@@ -121,6 +125,7 @@ pub fn price_verified_factors_v2(
         })?;
         evaluator_controller_ids.insert(evaluator.controller_id().clone());
         lineage_parts.push(evaluator.payload_digest());
+        earliest_issued = earliest_issued.min(bound.evidence.evidence.issued_at);
         valid_until = valid_until.min(bound.evidence.evidence.expires_at);
         if let Some(expires) = candidate.realization.expires_unix_ms {
             valid_until = valid_until.min(expires);
@@ -151,6 +156,7 @@ pub fn price_verified_factors_v2(
         scope_digest: evidence_scope_digest(&value.candidates),
         trust_digest: verifier.trust_digest(),
         authority_epoch: verifier.authority_epoch(),
+        issued_at_unix_ms: earliest_issued,
         valid_until_unix_ms: valid_until,
         evidence_lineage_digest,
         generator_controller_id: generator.controller_id().clone(),
@@ -170,111 +176,29 @@ pub fn select_verified_portfolio_v2(
     request: PromptPortfolioRequestV1,
     now_unix_ms: u64,
 ) -> Result<VerifiedSelectedPromptPortfolioV2, VerifiedPromptErrorV2> {
-    validate_priced(&priced.value)?;
-    validate_verifier_context(priced, verifier)?;
-    if request.maximum_selected_factors == 0
-        || request.maximum_selected_factors > MAX_CANONICAL_SELECTED_FACTORS
-    {
-        return Err(VerifiedPromptErrorV2::BoundExceeded(
-            "selected factor limit",
-        ));
-    }
-    if request.token_budget > MAX_CANONICAL_TOKEN_BUDGET {
-        return Err(VerifiedPromptErrorV2::BoundExceeded("token budget"));
-    }
-    graph
-        .validate()
-        .map_err(|error| VerifiedPromptErrorV2::KnowledgeGraph(error.to_string()))?;
-    if graph.generation_vector_digest != priced.value.candidates.generation_vector_digest {
-        return Err(VerifiedPromptErrorV2::GraphDrift);
-    }
-
-    let by_factor = priced
-        .value
-        .rows
-        .iter()
-        .map(|row| (row.binding.factor_id.clone(), &row.binding))
-        .collect::<BTreeMap<_, _>>();
-    let mut raw_pair_rows = Vec::with_capacity(pair_evidence.len());
-    let mut seen_pairs = BTreeSet::new();
-    let mut lineage_parts = vec![priced.evidence_lineage_digest];
-    let mut valid_until = priced.valid_until_unix_ms.min(graph_valid_until(graph)?);
-
-    for bound in pair_evidence {
-        let left = by_factor
-            .get(&bound.evidence.left_factor_id)
-            .ok_or(VerifiedPromptErrorV2::IdentityMismatch("left pair factor"))?;
-        let right = by_factor
-            .get(&bound.evidence.right_factor_id)
-            .ok_or(VerifiedPromptErrorV2::IdentityMismatch("right pair factor"))?;
-        let pair = canonical_pair(
-            &bound.evidence.left_factor_id,
-            &bound.evidence.right_factor_id,
-        );
-        if !seen_pairs.insert(pair) {
-            return Err(VerifiedPromptErrorV2::DuplicateIdentity(
-                "pair evidence".to_owned(),
-            ));
-        }
-        if bound.candidate_set_digest != priced.value.candidates.candidates_digest
-            || bound.pricing_set_digest != priced.value.pricing_set_digest
-            || bound.left_realization_binding_digest != left.binding_digest
-            || bound.right_realization_binding_digest != right.binding_digest
-            || bound.evidence.graph_generation_digest != graph.generation_digest
-            || bound.evidence.state_digest != priced.value.candidates.receipt.state_digest
-        {
-            return Err(VerifiedPromptErrorV2::IdentityMismatch(
-                "pair evidence context",
-            ));
-        }
-        let payload = pair_utility_evidence_signing_payload_v1(&bound.evidence);
-        let evaluator = verifier
-            .verify(
-                LearningEvidenceRoleV1::Evaluator,
-                &bound.evidence.evidence,
-                &payload,
-                now_unix_ms,
-            )
-            .map_err(|error| VerifiedPromptErrorV2::LearningEvidence(error.to_string()))?;
-        if evaluator.controller_id() == &priced.generator_controller_id {
-            return Err(VerifiedPromptErrorV2::ControllerCollision);
-        }
-        lineage_parts.push(evaluator.payload_digest());
-        valid_until = valid_until.min(bound.evidence.evidence.expires_at);
-        raw_pair_rows.push(bound.evidence);
-    }
-    if valid_until <= now_unix_ms {
-        return Err(VerifiedPromptErrorV2::EvidenceExpired);
-    }
-
+    let admission = admit_selection_evidence_v2(
+        priced,
+        graph,
+        pair_evidence,
+        verifier,
+        &request,
+        now_unix_ms,
+    )?;
     let value = select_portfolio_v1(
         &priced.value,
         graph,
-        raw_pair_rows,
+        admission.raw_pair_rows,
         verifier,
         request,
         now_unix_ms,
     )?;
-    lineage_parts.sort();
-    let evidence_lineage_digest =
-        digest_lineage(priced.trust_digest, priced.authority_epoch, &lineage_parts);
-    let context = PromptPortfolioVerificationContextV2 {
-        selected_portfolio_digest: selected_portfolio_digest(&value),
-        candidate_set_digest: priced.value.candidates.candidates_digest,
-        pricing_set_digest: priced.value.pricing_set_digest,
-        registry_snapshot_digest: priced.value.candidates.registry_snapshot.snapshot_digest,
-        generation_vector_digest: priced.value.candidates.generation_vector_digest,
-        model_tuple_digest: priced.value.candidates.model_tuple.digest(),
-        graph_generation_digest: graph.generation_digest,
-        objective_digest: priced.value.candidates.receipt.objective_digest,
-        state_digest: priced.value.candidates.receipt.state_digest,
-        scope_digest: priced.scope_digest,
-        trust_digest: priced.trust_digest,
-        authority_epoch: priced.authority_epoch,
-        valid_until_unix_ms: valid_until.min(value.receipt.valid_until_unix_ms),
-        evidence_lineage_digest,
-    };
-    verify_selected_prompt_portfolio_v2(value, context)
+    seal_selected_portfolio_v2(
+        value,
+        priced,
+        graph,
+        admission.valid_until_unix_ms,
+        admission.evidence_lineage_digest,
+    )
 }
 
 /// Reopen a selected portfolio after persistence or transport. The caller must
@@ -297,33 +221,52 @@ pub fn exercise_verified_portfolio_v2(
     request: PromptExerciseRequestV1,
 ) -> Result<PromptExerciseDecisionV1, VerifiedPromptErrorV2> {
     validate_selected(&portfolio.value, &portfolio.context)?;
-    if verifier.trust_digest() != portfolio.context.trust_digest
-        || verifier.authority_epoch() != portfolio.context.authority_epoch
+    exercise_admitted_portfolio(
+        registry,
+        &portfolio.value,
+        &portfolio.context,
+        graph,
+        verifier,
+        request,
+    )
+}
+
+// Called only after the distinct V2 or V3 sealed entry has validated its value.
+fn exercise_admitted_portfolio(
+    registry: &PromptRegistry,
+    value: &SelectedPromptPortfolioV1,
+    context: &PromptPortfolioVerificationContextV2,
+    graph: &KnowledgeGenerationV2,
+    verifier: &LearningEvidenceVerifierV1,
+    request: PromptExerciseRequestV1,
+) -> Result<PromptExerciseDecisionV1, VerifiedPromptErrorV2> {
+    if verifier.trust_digest() != context.trust_digest
+        || verifier.authority_epoch() != context.authority_epoch
     {
         return Err(VerifiedPromptErrorV2::TrustRotated);
     }
-    if verifier.objective_digest() != portfolio.context.objective_digest {
+    if verifier.objective_digest() != context.objective_digest {
         return Err(VerifiedPromptErrorV2::ObjectiveMismatch);
     }
-    if verifier.scope_digest() != portfolio.context.scope_digest {
+    if verifier.scope_digest() != context.scope_digest {
         return Err(VerifiedPromptErrorV2::ScopeMismatch);
     }
     graph
         .validate()
         .map_err(|error| VerifiedPromptErrorV2::KnowledgeGraph(error.to_string()))?;
-    if graph.generation_digest != portfolio.context.graph_generation_digest
-        || graph.generation_vector_digest != portfolio.context.generation_vector_digest
+    if graph.generation_digest != context.graph_generation_digest
+        || graph.generation_vector_digest != context.generation_vector_digest
     {
         return Err(VerifiedPromptErrorV2::GraphDrift);
     }
     let graph_valid_until = graph_valid_until(graph)?;
     if request.now_unix_ms == 0
-        || request.now_unix_ms >= portfolio.context.valid_until_unix_ms
+        || request.now_unix_ms >= context.valid_until_unix_ms
         || request.now_unix_ms >= graph_valid_until
     {
         return Err(VerifiedPromptErrorV2::EvidenceExpired);
     }
-    let decision = exercise_v1(registry, &portfolio.value, request)?;
+    let decision = exercise_v1(registry, value, request)?;
     match decision.decision {
         PromptExerciseActionV1::RejectStale => Err(VerifiedPromptErrorV2::Stale),
         PromptExerciseActionV1::Exercise

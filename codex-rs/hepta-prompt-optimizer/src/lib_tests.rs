@@ -86,3 +86,25 @@ fn registry_snapshot_drift_is_rejected() {
         Err(Error::RegistrySnapshotMismatch("a".to_string()))
     );
 }
+
+#[test]
+fn explicit_compat_profile_preserves_original_receipt_domains_and_selection() {
+    let value = request(vec![
+        candidate("b", /*gain*/ 20, /*cost*/ 4),
+        candidate("a", /*gain*/ 30, /*cost*/ 7),
+        candidate("c", /*gain*/ 10, /*cost*/ 3),
+    ]);
+    let current = optimize(value.clone()).expect("current profile");
+    let explicit = crate::compat::optimize(value).expect("explicit compatibility profile");
+    assert_eq!(
+        current.receipt_digest.to_string(),
+        "45e4b3381836da613632d6bb51a22a9ff1e26dc5349c024545f6f4a1cab0f206",
+    );
+    assert_eq!(
+        explicit.receipt_digest.to_string(),
+        "129043d56137ba3446b44959d6ad07838bd4b8f1aa003ca6d71e8fae9b98f002",
+    );
+    let mut same_selection = explicit;
+    same_selection.receipt_digest = current.receipt_digest;
+    assert_eq!(same_selection, current);
+}

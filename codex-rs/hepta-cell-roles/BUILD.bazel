@@ -1,4 +1,9 @@
+load("@crates//:data.bzl", "DEP_DATA")
+load("@crates//:defs.bzl", "RESOLVED_PLATFORMS")
+load("@rules_rust//rust:defs.bzl", "rust_library")
 load("//:defs.bzl", "codex_rust_crate")
+load("//bazel/rules:crate_aliases.bzl", "crate_aliases")
+load("//bazel/rules/testing:rust_test_dependencies.bzl", "rust_test_dependencies")
 
 codex_rust_crate(
     name = "hepta-cell-roles",
@@ -8,4 +13,51 @@ codex_rust_crate(
         "//codex-rs/hepta-ndu": "//codex-rs/hepta-ndu:hepta-ndu-test-lib",
         "//codex-rs/hepta-neuron": "//codex-rs/hepta-neuron:hepta-neuron-test-lib",
     },
+)
+
+# Explicit Eval host production dependency identity.
+_EVAL_HOST_DEPENDENCIES = {
+    "//codex-rs/hepta-bellman-operator": "//codex-rs/hepta-bellman-operator:hepta-bellman-operator-eval-host-lib",
+}
+
+rust_library(
+    name = "hepta-cell-roles-eval-host-lib",
+    srcs = glob(["src/**/*.rs"]),
+    aliases = crate_aliases(
+        DEP_DATA[package_name()],
+        RESOLVED_PLATFORMS,
+        replacements = _EVAL_HOST_DEPENDENCIES,
+    ),
+    crate_name = "codex_hepta_cell_roles",
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    rustc_env = {"BAZEL_PACKAGE": package_name()},
+    tags = ["manual"],
+    target_compatible_with = ["@platforms//os:linux"],
+    visibility = ["//codex-rs/hepta-intelligence-eval:__pkg__"],
+    deps = rust_test_dependencies(_EVAL_HOST_DEPENDENCIES),
+)
+
+# Explicit Eval host qualification dependency identity.
+_EVAL_HOST_QUALIFICATION_DEPENDENCIES = {
+    "//codex-rs/hepta-bellman-operator": "//codex-rs/hepta-bellman-operator:hepta-bellman-operator-eval-host-qualification-lib",
+}
+
+rust_library(
+    name = "hepta-cell-roles-eval-host-qualification-lib",
+    testonly = True,
+    srcs = glob(["src/**/*.rs"]),
+    aliases = crate_aliases(
+        DEP_DATA[package_name()],
+        RESOLVED_PLATFORMS,
+        replacements = _EVAL_HOST_QUALIFICATION_DEPENDENCIES,
+    ),
+    crate_name = "codex_hepta_cell_roles",
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    rustc_env = {"BAZEL_PACKAGE": package_name()},
+    tags = ["manual"],
+    target_compatible_with = ["@platforms//os:linux"],
+    visibility = ["//codex-rs/hepta-intelligence-eval:__pkg__"],
+    deps = rust_test_dependencies(_EVAL_HOST_QUALIFICATION_DEPENDENCIES),
 )

@@ -1024,7 +1024,19 @@ impl AgentdState {
                     ))
                 } else {
                     AgentdPayload::AutomationEffectReconcile(
-                        crate::AutomationEffectReconcileSnapshot { state, effect },
+                        crate::AutomationEffectReconcileSnapshot {
+                            state,
+                            effect,
+                            // Keep every original read-only Chain fact in the V3
+                            // response. Task acceptance belongs to the explicit
+                            // V4 response and cannot survive this projection.
+                            chain: chain.map(|observation| {
+                                let mut observation = *observation;
+                                observation.schema_version = 3;
+                                observation.accepted_task = None;
+                                observation
+                            }),
+                        },
                     )
                 }
             }

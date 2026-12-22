@@ -3717,6 +3717,7 @@ name = "codex-hepta-compact-engine"
 version = "0.0.0"
 dependencies = [
  "codex-hepta-cognitive-types",
+ "codex-hepta-contracts",
  "codex-hepta-types",
  "codex-state",
  "ed25519-dalek",
@@ -3929,9 +3930,13 @@ dependencies = [
  "codex-hepta-fleet",
  "codex-hepta-learning-ledger",
  "codex-hepta-paths",
+ "codex-hepta-plasticity",
  "codex-hepta-types",
+ "codex-utils-cargo-bin",
  "ed25519-dalek",
  "pretty_assertions",
+ "rustix 1.1.6",
+ "serde",
  "serde_json",
  "tempfile",
  "tokio",
@@ -4131,6 +4136,7 @@ dependencies = [
  "codex-utils-path",
  "codex-utils-path-uri",
  "codex-utils-time",
+ "pretty_assertions",
  "serde",
  "serde_json",
  "sha2 0.10.9",
@@ -4295,8 +4301,10 @@ name = "codex-hepta-prompt-extension"
 version = "0.0.0"
 dependencies = [
  "codex-extension-api",
+ "codex-hepta-contracts",
  "codex-hepta-types",
  "codex-protocol",
+ "pretty_assertions",
  "tokio",
 ]
 

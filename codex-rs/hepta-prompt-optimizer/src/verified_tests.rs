@@ -306,3 +306,6 @@ fn portfolio_context_only_reopens_its_original_selection() {
         Err(VerifiedPromptErrorV2::DigestMismatch("portfolio receipt"))
     );
 }
+
+#[path = "verified_exercise_policy_tests.rs"]
+mod exercise_policy_tests;

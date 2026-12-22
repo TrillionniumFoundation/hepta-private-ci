@@ -15,9 +15,11 @@ workspace = true
 
 [dependencies]
 codex-extension-api = { workspace = true }
+codex-hepta-contracts = { path = "../../hepta-contracts" }
 codex-hepta-types = { path = "../../hepta-types" }
 tokio = { workspace = true, features = ["sync"] }
 
 [dev-dependencies]
+pretty_assertions = { workspace = true }
 codex-protocol = { workspace = true }
 tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
