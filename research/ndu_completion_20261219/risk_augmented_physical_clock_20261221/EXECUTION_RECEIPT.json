@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.physical-clock-risk.execution-receipt.v1",
+  "record_kind": "Normalized source and execution record containing the unmodified authoritative final-status object",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "b3b0e15138e566c02a9f3253c11d2f59c4ac5bb6",
+    "path": "research/ndu_completion_20261219/risk_augmented_physical_clock_20261221/check_physical_clock_risk.py",
+    "git_blob_sha": "d03ccbd1236c14b6f3083544666bbff8c250c327",
+    "bytes": 8558,
+    "full_readback_equal_to_submitted_stdin": true
+  },
+  "execution": {
+    "host": "rog",
+    "job_id": "1a29b0e5002-d253-69b4",
+    "idempotency_key": "ndu-physical-clock-risk-fraction-282018167c22-v1",
+    "request_digest": "8545fac6584ab155aef5d95c4a5ef0625d9cb3e1ce2d87bb8b4eb854b60b6a1c",
+    "arguments": [
+      "-I",
+      "-S",
+      "-B",
+      "-"
+    ],
+    "stdin_source": "exact published check_physical_clock_risk.py",
+    "python_version_from_predeclared_contract": "3.14.4",
+    "timeout_seconds": 15,
+    "memory_max_bytes": 134217728,
+    "cpu_quota_percent": 100,
+    "nice": 10,
+    "created_unix_ms": 1797897736194,
+    "scientific_launches": 1,
+    "packages_installed": 0,
+    "network_downloads": 0,
+    "new_cloud_jobs": 0
+  },
+  "authoritative_final_status": {
+    "at_unix_ms": 1797897736867,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a29b0e5002-d253-69b4",
+    "launch_nonce": "cd45ebbb4d9b22f6bb662ff2e4611f5d",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 15265,
+        "stored": 15265
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "logs": {
+    "stdout": {
+      "file": "ACTUAL_STDOUT.json",
+      "offset": 0,
+      "next_offset": 15265,
+      "size": 15265,
+      "eof": true,
+      "retained_text_equal_to_complete_read": true,
+      "hex_reconstruction_checked": true
+    },
+    "stderr": {
+      "text": "",
+      "offset": 0,
+      "next_offset": 0,
+      "size": 0,
+      "eof": true
+    }
+  },
+  "outcome": {
+    "passed": true,
+    "cases": 22,
+    "checks": 152,
+    "record_checks_recounted": 152,
+    "negative_cases": [
+      "too_small",
+      "negative_budget",
+      "above_bound",
+      "saturated_infeasible",
+      "revealed_initial_D",
+      "nonzero_viability_boundary",
+      "omit_Vxr_cross",
+      "omit_utility_nuVr",
+      "zero_curvature_nonzero_d",
+      "positive_curvature",
+      "flat_nonunique",
+      "charged_STOP_zero_slack"
+    ],
+    "all_case_checks_passed": true,
+    "clock_cases": 3,
+    "grid_points_per_clock_case": 17
+  },
+  "timing": {
+    "supervisor_created_to_terminal_ms": 673,
+    "scope": "Supervisor observation interval including startup and completion; not a mathematical-kernel benchmark"
+  },
+  "interpretation": {
+    "qualification": "Finite physical-probability trees, exact rational quadratic identities and finite allocation grids",
+    "continuous_theory": "Conditional hand derivation with stated representation, regularity, comparison and viability assumptions; not numerically solved by this script",
+    "above_bound": "Constructor input-domain refusal only; if H<=M and z>M, the original expectation constraint is inactive",
+    "nu_zero_comparison": "Only an unconstrained local menu includes zero nu; a true viability boundary can exclude it",
+    "flat_nonunique": "Refuses a unique closed-form optimizer; does not imply an infinite true control value",
+    "charged_stop": "Uses the explicitly declared hinge(cost-0) loss",
+    "hand_only": "The changing-eta 7/5 mixture example and continuous viability-boundary formula are not counted among the 22 executed cases"
+  }
+}

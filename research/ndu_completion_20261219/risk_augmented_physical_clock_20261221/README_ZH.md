@@ -23,3 +23,7 @@ above_bound案例是构造函数输入域拒绝；真实z>M固定hinge约束仍�
 失败、超时或未知按原身份留存，不修改案例后自动重跑；执行结果单独提交并引用此源提交。主工作环境离线，代码与文稿通过GitHub源对象发布。
 
 此前固定来源：[端到端SPEC](../end_to_end_portfolio_contract_20261221/SPECIFICATION_ZH.md)、[物理时钟理论](../physical_clock_allocation_20261221/THEORY_ZH.md)、[时钟集成附录](../physical_clock_integration_20261221/APPENDIX_ZH.md)。
+
+## 后继实际结果
+
+该固定源的一次实际执行已经完成：22案例、152检查、12反例/预期拒绝全部通过，OS退出0。完整输出15,265 B、stderr为空，双EOF已核对。[实际结果与范围](RESULTS_ZH.md)；[原stdout](ACTUAL_STDOUT.json)；[执行收据](EXECUTION_RECEIPT.json)。上面的预声明文字作为执行前合同原样保留。
