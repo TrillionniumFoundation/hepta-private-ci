@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.hcsn.saved-target-error.protocol.v1",
+  "intent": "Post-outcome saved arithmetic using the stronger target-relative bound already present in upstream dc6; not a new model experiment or a novelty claim for that bound.",
+  "inputs": {
+    "archive": {
+      "bytes": 1769490,
+      "sha256": "f603c43fc9ba102dba7add4e27a7cb80ec8ec4b3a2574c4235fee5ecaeaaff73",
+      "fixed_repository_path": "66c9ab16884ee4887a774aa61c5d40305de1f983/experiments/trace_useful_learning_v2/hcsn_shared_realization_20261221/package/original/RAW_RESULTS.zip"
+    },
+    "prior_rows": {
+      "bytes": 271439,
+      "sha256": "21cdd3fa23acf8c4dea90fc508a81c5a7f3f2ea259f4d8a144dea4164cfaffb6",
+      "fixed_repository_path": "66c9ab16884ee4887a774aa61c5d40305de1f983/experiments/trace_useful_learning_v2/hcsn_shared_realization_20261221/package/analysis/PER_SAMPLE.csv"
+    }
+  },
+  "mathematical_source": {
+    "commit": "dc6deeb06c42da6d304a80c97817fe3ef43f577a",
+    "path": "tools/hcsn/reflected_comparison_20261221/DIRECT_REALIZATION_BOUND.md",
+    "git_blob": "481ce7856955435d88375c25b94eed7b0458494d",
+    "application_scope": "The affine-head error identity holds for arbitrary finite target and free logits; the old absorbing-v3 rows are not reflected-comparison outputs."
+  },
+  "candidate_indices": [0, 1, 2, 3],
+  "scales": [1, 0.5, 0.25, 0.125],
+  "sample_order": "(37*i+17)%1000 for i=0..255",
+  "target": "Preserve original scale times saved displacement and saved baseline logit plus fixed-head delta; no post-outcome target reoptimization.",
+  "checks": [
+    "Original archive, all 256 samples including the first headerless target row, fixed 90-value head and old diagnostic identities",
+    "Exact target-drop plus signed target-gradient error plus KL decomposition in declared floating tolerance",
+    "KL <= logit-error-range squared / 8 <= centered logit-error squared norm / 4",
+    "True-class max-error upper bound and minimum of independently valid bounds",
+    "Target-relative sufficient ball based on pairwise fixed-head column norms",
+    "Per-row and per-candidate arithmetic, stricter-bound counts and unchanged actual CE outcomes"
+  ],
+  "scaled_arithmetic_tolerance": 1e-11,
+  "kl_clamping": false,
+  "new_model_forwards": 0,
+  "new_training_or_regression": 0,
+  "new_development_evaluations": 0,
+  "parameter_or_candidate_changes": 0,
+  "output_policy": "Create a new output directory; retain any failure and use the original execution identity for observation."
+}

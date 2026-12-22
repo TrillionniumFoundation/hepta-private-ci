@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.hcsn.saved-target-error.execution.v1",
+  "client_date": "2026-12-21",
+  "source_pins": {
+    "analyze-saved-target-error-v1.py": "3e3bb3df80d30c4dda32dc57f97273e98a60b66845a591556ce8173131d60225",
+    "hcsn-target-error-protocol-v1.json": "c8eb0eaf4268954603eaa9bd7dadccb9bd7aa1823ea0622b30203b85c3bfcc69",
+    "hcsn-target-error-preexecution-v1.json": "6d6de7005816e7e82ced2602e64ce6b67e0d58dac4733ebb76cc5db687fb507a"
+  },
+  "command": [
+    "/opt/homebrew/bin/python3",
+    "/private/tmp/hepta-hcsn-target-error-d01ae8c518bc-v1/analyze-saved-target-error-v1.py",
+    "--archive",
+    "/private/tmp/hepta-trace-publish-d01ae8c518bc/payload/experiments/trace_useful_learning_v2/hcsn_shared_realization_20261221/package/original/RAW_RESULTS.zip",
+    "--prior-rows",
+    "/private/tmp/hepta-trace-publish-d01ae8c518bc/payload/experiments/trace_useful_learning_v2/hcsn_shared_realization_20261221/package/analysis/PER_SAMPLE.csv",
+    "--protocol",
+    "/private/tmp/hepta-hcsn-target-error-d01ae8c518bc-v1/hcsn-target-error-protocol-v1.json",
+    "--output",
+    "/private/tmp/hepta-hcsn-target-error-d01ae8c518bc-v1/analysis"
+  ],
+  "python": "3.14.3 (main, Feb  3 2026, 15:32:20) [Clang 17.0.0 (clang-1700.6.3.2)]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "started_unix": 1797913278.949269,
+  "new_model_or_dynamics_calls": 0,
+  "new_training_steps": 0,
+  "new_regression_solves": 0,
+  "new_development_evaluations": 0
+}
