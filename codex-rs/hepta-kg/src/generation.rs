@@ -941,13 +941,18 @@ fn canonicalize_supports(
         return Err(KnowledgeGenerationErrorV2::SupportLimitExceeded);
     }
     supports.sort();
-    let mut identities = BTreeSet::new();
+    // Derived Ord compares source_id, then source_revision, before every
+    // other support field. Equal identities therefore form one sorted run.
+    // Keep each original validation before detecting that item's duplicate.
+    let mut previous: Option<&KnowledgeSupportV2> = None;
     for support in supports.iter() {
         support.validate()?;
-        let identity = (support.source_id.clone(), support.source_revision);
-        if !identities.insert(identity) {
+        if previous.is_some_and(|value| {
+            value.source_id == support.source_id && value.source_revision == support.source_revision
+        }) {
             return Err(KnowledgeGenerationErrorV2::DuplicateSupport);
         }
+        previous = Some(support);
     }
     Ok(())
 }
@@ -1225,3 +1230,7 @@ fn push_relation_kind(digest: &mut Digest32Builder, value: &KnowledgeRelationKin
 #[cfg(test)]
 #[path = "generation_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "generation_support_order_tests.rs"]
+mod support_order_tests;

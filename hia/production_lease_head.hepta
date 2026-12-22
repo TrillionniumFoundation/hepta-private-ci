@@ -289,7 +289,7 @@ block fields(frame_valid_fields_s:readbuf)
   v236:u64 = const() {"value":0}
   v237:bool = compare.ge(v236,v140)
   v238:usize = const() {"value":192}
-  v239:u8 = buffer.load.u8(frame_valid_fields_s,v238)
+  v239:u8 = buffer.load(frame_valid_fields_s,v238)
   v240:u8 = const() {"value":0}
   v241:bool = compare.eq(v239,v240)
   v242:bool = const() {"value":true}
@@ -297,7 +297,7 @@ block fields(frame_valid_fields_s:readbuf)
   v244:u64 = const() {"value":1}
   v245:bool = compare.ge(v244,v140)
   v246:usize = const() {"value":193}
-  v247:u8 = buffer.load.u8(frame_valid_fields_s,v246)
+  v247:u8 = buffer.load(frame_valid_fields_s,v246)
   v248:u8 = const() {"value":0}
   v249:bool = compare.eq(v247,v248)
   v250:bool = const() {"value":true}
@@ -305,7 +305,7 @@ block fields(frame_valid_fields_s:readbuf)
   v252:u64 = const() {"value":2}
   v253:bool = compare.ge(v252,v140)
   v254:usize = const() {"value":194}
-  v255:u8 = buffer.load.u8(frame_valid_fields_s,v254)
+  v255:u8 = buffer.load(frame_valid_fields_s,v254)
   v256:u8 = const() {"value":0}
   v257:bool = compare.eq(v255,v256)
   v258:bool = const() {"value":true}
@@ -313,7 +313,7 @@ block fields(frame_valid_fields_s:readbuf)
   v260:u64 = const() {"value":3}
   v261:bool = compare.ge(v260,v140)
   v262:usize = const() {"value":195}
-  v263:u8 = buffer.load.u8(frame_valid_fields_s,v262)
+  v263:u8 = buffer.load(frame_valid_fields_s,v262)
   v264:u8 = const() {"value":0}
   v265:bool = compare.eq(v263,v264)
   v266:bool = const() {"value":true}
@@ -321,7 +321,7 @@ block fields(frame_valid_fields_s:readbuf)
   v268:u64 = const() {"value":4}
   v269:bool = compare.ge(v268,v140)
   v270:usize = const() {"value":196}
-  v271:u8 = buffer.load.u8(frame_valid_fields_s,v270)
+  v271:u8 = buffer.load(frame_valid_fields_s,v270)
   v272:u8 = const() {"value":0}
   v273:bool = compare.eq(v271,v272)
   v274:bool = const() {"value":true}
@@ -329,7 +329,7 @@ block fields(frame_valid_fields_s:readbuf)
   v276:u64 = const() {"value":5}
   v277:bool = compare.ge(v276,v140)
   v278:usize = const() {"value":197}
-  v279:u8 = buffer.load.u8(frame_valid_fields_s,v278)
+  v279:u8 = buffer.load(frame_valid_fields_s,v278)
   v280:u8 = const() {"value":0}
   v281:bool = compare.eq(v279,v280)
   v282:bool = const() {"value":true}
@@ -337,7 +337,7 @@ block fields(frame_valid_fields_s:readbuf)
   v284:u64 = const() {"value":6}
   v285:bool = compare.ge(v284,v140)
   v286:usize = const() {"value":198}
-  v287:u8 = buffer.load.u8(frame_valid_fields_s,v286)
+  v287:u8 = buffer.load(frame_valid_fields_s,v286)
   v288:u8 = const() {"value":0}
   v289:bool = compare.eq(v287,v288)
   v290:bool = const() {"value":true}
@@ -345,7 +345,7 @@ block fields(frame_valid_fields_s:readbuf)
   v292:u64 = const() {"value":7}
   v293:bool = compare.ge(v292,v140)
   v294:usize = const() {"value":199}
-  v295:u8 = buffer.load.u8(frame_valid_fields_s,v294)
+  v295:u8 = buffer.load(frame_valid_fields_s,v294)
   v296:u8 = const() {"value":0}
   v297:bool = compare.eq(v295,v296)
   v298:bool = const() {"value":true}
@@ -353,7 +353,7 @@ block fields(frame_valid_fields_s:readbuf)
   v300:u64 = const() {"value":8}
   v301:bool = compare.ge(v300,v140)
   v302:usize = const() {"value":200}
-  v303:u8 = buffer.load.u8(frame_valid_fields_s,v302)
+  v303:u8 = buffer.load(frame_valid_fields_s,v302)
   v304:u8 = const() {"value":0}
   v305:bool = compare.eq(v303,v304)
   v306:bool = const() {"value":true}
@@ -361,7 +361,7 @@ block fields(frame_valid_fields_s:readbuf)
   v308:u64 = const() {"value":9}
   v309:bool = compare.ge(v308,v140)
   v310:usize = const() {"value":201}
-  v311:u8 = buffer.load.u8(frame_valid_fields_s,v310)
+  v311:u8 = buffer.load(frame_valid_fields_s,v310)
   v312:u8 = const() {"value":0}
   v313:bool = compare.eq(v311,v312)
   v314:bool = const() {"value":true}
@@ -369,7 +369,7 @@ block fields(frame_valid_fields_s:readbuf)
   v316:u64 = const() {"value":10}
   v317:bool = compare.ge(v316,v140)
   v318:usize = const() {"value":202}
-  v319:u8 = buffer.load.u8(frame_valid_fields_s,v318)
+  v319:u8 = buffer.load(frame_valid_fields_s,v318)
   v320:u8 = const() {"value":0}
   v321:bool = compare.eq(v319,v320)
   v322:bool = const() {"value":true}
@@ -377,7 +377,7 @@ block fields(frame_valid_fields_s:readbuf)
   v324:u64 = const() {"value":11}
   v325:bool = compare.ge(v324,v140)
   v326:usize = const() {"value":203}
-  v327:u8 = buffer.load.u8(frame_valid_fields_s,v326)
+  v327:u8 = buffer.load(frame_valid_fields_s,v326)
   v328:u8 = const() {"value":0}
   v329:bool = compare.eq(v327,v328)
   v330:bool = const() {"value":true}
@@ -385,7 +385,7 @@ block fields(frame_valid_fields_s:readbuf)
   v332:u64 = const() {"value":12}
   v333:bool = compare.ge(v332,v140)
   v334:usize = const() {"value":204}
-  v335:u8 = buffer.load.u8(frame_valid_fields_s,v334)
+  v335:u8 = buffer.load(frame_valid_fields_s,v334)
   v336:u8 = const() {"value":0}
   v337:bool = compare.eq(v335,v336)
   v338:bool = const() {"value":true}
@@ -393,7 +393,7 @@ block fields(frame_valid_fields_s:readbuf)
   v340:u64 = const() {"value":13}
   v341:bool = compare.ge(v340,v140)
   v342:usize = const() {"value":205}
-  v343:u8 = buffer.load.u8(frame_valid_fields_s,v342)
+  v343:u8 = buffer.load(frame_valid_fields_s,v342)
   v344:u8 = const() {"value":0}
   v345:bool = compare.eq(v343,v344)
   v346:bool = const() {"value":true}
@@ -401,7 +401,7 @@ block fields(frame_valid_fields_s:readbuf)
   v348:u64 = const() {"value":14}
   v349:bool = compare.ge(v348,v140)
   v350:usize = const() {"value":206}
-  v351:u8 = buffer.load.u8(frame_valid_fields_s,v350)
+  v351:u8 = buffer.load(frame_valid_fields_s,v350)
   v352:u8 = const() {"value":0}
   v353:bool = compare.eq(v351,v352)
   v354:bool = const() {"value":true}
@@ -409,7 +409,7 @@ block fields(frame_valid_fields_s:readbuf)
   v356:u64 = const() {"value":15}
   v357:bool = compare.ge(v356,v140)
   v358:usize = const() {"value":207}
-  v359:u8 = buffer.load.u8(frame_valid_fields_s,v358)
+  v359:u8 = buffer.load(frame_valid_fields_s,v358)
   v360:u8 = const() {"value":0}
   v361:bool = compare.eq(v359,v360)
   v362:bool = const() {"value":true}
@@ -417,7 +417,7 @@ block fields(frame_valid_fields_s:readbuf)
   v364:u64 = const() {"value":16}
   v365:bool = compare.ge(v364,v140)
   v366:usize = const() {"value":208}
-  v367:u8 = buffer.load.u8(frame_valid_fields_s,v366)
+  v367:u8 = buffer.load(frame_valid_fields_s,v366)
   v368:u8 = const() {"value":0}
   v369:bool = compare.eq(v367,v368)
   v370:bool = const() {"value":true}
@@ -425,7 +425,7 @@ block fields(frame_valid_fields_s:readbuf)
   v372:u64 = const() {"value":17}
   v373:bool = compare.ge(v372,v140)
   v374:usize = const() {"value":209}
-  v375:u8 = buffer.load.u8(frame_valid_fields_s,v374)
+  v375:u8 = buffer.load(frame_valid_fields_s,v374)
   v376:u8 = const() {"value":0}
   v377:bool = compare.eq(v375,v376)
   v378:bool = const() {"value":true}
@@ -433,7 +433,7 @@ block fields(frame_valid_fields_s:readbuf)
   v380:u64 = const() {"value":18}
   v381:bool = compare.ge(v380,v140)
   v382:usize = const() {"value":210}
-  v383:u8 = buffer.load.u8(frame_valid_fields_s,v382)
+  v383:u8 = buffer.load(frame_valid_fields_s,v382)
   v384:u8 = const() {"value":0}
   v385:bool = compare.eq(v383,v384)
   v386:bool = const() {"value":true}
@@ -441,7 +441,7 @@ block fields(frame_valid_fields_s:readbuf)
   v388:u64 = const() {"value":19}
   v389:bool = compare.ge(v388,v140)
   v390:usize = const() {"value":211}
-  v391:u8 = buffer.load.u8(frame_valid_fields_s,v390)
+  v391:u8 = buffer.load(frame_valid_fields_s,v390)
   v392:u8 = const() {"value":0}
   v393:bool = compare.eq(v391,v392)
   v394:bool = const() {"value":true}
@@ -449,7 +449,7 @@ block fields(frame_valid_fields_s:readbuf)
   v396:u64 = const() {"value":20}
   v397:bool = compare.ge(v396,v140)
   v398:usize = const() {"value":212}
-  v399:u8 = buffer.load.u8(frame_valid_fields_s,v398)
+  v399:u8 = buffer.load(frame_valid_fields_s,v398)
   v400:u8 = const() {"value":0}
   v401:bool = compare.eq(v399,v400)
   v402:bool = const() {"value":true}
@@ -457,7 +457,7 @@ block fields(frame_valid_fields_s:readbuf)
   v404:u64 = const() {"value":21}
   v405:bool = compare.ge(v404,v140)
   v406:usize = const() {"value":213}
-  v407:u8 = buffer.load.u8(frame_valid_fields_s,v406)
+  v407:u8 = buffer.load(frame_valid_fields_s,v406)
   v408:u8 = const() {"value":0}
   v409:bool = compare.eq(v407,v408)
   v410:bool = const() {"value":true}
@@ -465,7 +465,7 @@ block fields(frame_valid_fields_s:readbuf)
   v412:u64 = const() {"value":22}
   v413:bool = compare.ge(v412,v140)
   v414:usize = const() {"value":214}
-  v415:u8 = buffer.load.u8(frame_valid_fields_s,v414)
+  v415:u8 = buffer.load(frame_valid_fields_s,v414)
   v416:u8 = const() {"value":0}
   v417:bool = compare.eq(v415,v416)
   v418:bool = const() {"value":true}
@@ -473,7 +473,7 @@ block fields(frame_valid_fields_s:readbuf)
   v420:u64 = const() {"value":23}
   v421:bool = compare.ge(v420,v140)
   v422:usize = const() {"value":215}
-  v423:u8 = buffer.load.u8(frame_valid_fields_s,v422)
+  v423:u8 = buffer.load(frame_valid_fields_s,v422)
   v424:u8 = const() {"value":0}
   v425:bool = compare.eq(v423,v424)
   v426:bool = const() {"value":true}
@@ -481,7 +481,7 @@ block fields(frame_valid_fields_s:readbuf)
   v428:u64 = const() {"value":24}
   v429:bool = compare.ge(v428,v140)
   v430:usize = const() {"value":216}
-  v431:u8 = buffer.load.u8(frame_valid_fields_s,v430)
+  v431:u8 = buffer.load(frame_valid_fields_s,v430)
   v432:u8 = const() {"value":0}
   v433:bool = compare.eq(v431,v432)
   v434:bool = const() {"value":true}
@@ -489,7 +489,7 @@ block fields(frame_valid_fields_s:readbuf)
   v436:u64 = const() {"value":25}
   v437:bool = compare.ge(v436,v140)
   v438:usize = const() {"value":217}
-  v439:u8 = buffer.load.u8(frame_valid_fields_s,v438)
+  v439:u8 = buffer.load(frame_valid_fields_s,v438)
   v440:u8 = const() {"value":0}
   v441:bool = compare.eq(v439,v440)
   v442:bool = const() {"value":true}
@@ -497,7 +497,7 @@ block fields(frame_valid_fields_s:readbuf)
   v444:u64 = const() {"value":26}
   v445:bool = compare.ge(v444,v140)
   v446:usize = const() {"value":218}
-  v447:u8 = buffer.load.u8(frame_valid_fields_s,v446)
+  v447:u8 = buffer.load(frame_valid_fields_s,v446)
   v448:u8 = const() {"value":0}
   v449:bool = compare.eq(v447,v448)
   v450:bool = const() {"value":true}
@@ -505,7 +505,7 @@ block fields(frame_valid_fields_s:readbuf)
   v452:u64 = const() {"value":27}
   v453:bool = compare.ge(v452,v140)
   v454:usize = const() {"value":219}
-  v455:u8 = buffer.load.u8(frame_valid_fields_s,v454)
+  v455:u8 = buffer.load(frame_valid_fields_s,v454)
   v456:u8 = const() {"value":0}
   v457:bool = compare.eq(v455,v456)
   v458:bool = const() {"value":true}
@@ -513,7 +513,7 @@ block fields(frame_valid_fields_s:readbuf)
   v460:u64 = const() {"value":28}
   v461:bool = compare.ge(v460,v140)
   v462:usize = const() {"value":220}
-  v463:u8 = buffer.load.u8(frame_valid_fields_s,v462)
+  v463:u8 = buffer.load(frame_valid_fields_s,v462)
   v464:u8 = const() {"value":0}
   v465:bool = compare.eq(v463,v464)
   v466:bool = const() {"value":true}
@@ -521,7 +521,7 @@ block fields(frame_valid_fields_s:readbuf)
   v468:u64 = const() {"value":29}
   v469:bool = compare.ge(v468,v140)
   v470:usize = const() {"value":221}
-  v471:u8 = buffer.load.u8(frame_valid_fields_s,v470)
+  v471:u8 = buffer.load(frame_valid_fields_s,v470)
   v472:u8 = const() {"value":0}
   v473:bool = compare.eq(v471,v472)
   v474:bool = const() {"value":true}
@@ -529,7 +529,7 @@ block fields(frame_valid_fields_s:readbuf)
   v476:u64 = const() {"value":30}
   v477:bool = compare.ge(v476,v140)
   v478:usize = const() {"value":222}
-  v479:u8 = buffer.load.u8(frame_valid_fields_s,v478)
+  v479:u8 = buffer.load(frame_valid_fields_s,v478)
   v480:u8 = const() {"value":0}
   v481:bool = compare.eq(v479,v480)
   v482:bool = const() {"value":true}
@@ -537,7 +537,7 @@ block fields(frame_valid_fields_s:readbuf)
   v484:u64 = const() {"value":31}
   v485:bool = compare.ge(v484,v140)
   v486:usize = const() {"value":223}
-  v487:u8 = buffer.load.u8(frame_valid_fields_s,v486)
+  v487:u8 = buffer.load(frame_valid_fields_s,v486)
   v488:u8 = const() {"value":0}
   v489:bool = compare.eq(v487,v488)
   v490:bool = const() {"value":true}
@@ -545,7 +545,7 @@ block fields(frame_valid_fields_s:readbuf)
   v492:u64 = const() {"value":32}
   v493:bool = compare.ge(v492,v140)
   v494:usize = const() {"value":224}
-  v495:u8 = buffer.load.u8(frame_valid_fields_s,v494)
+  v495:u8 = buffer.load(frame_valid_fields_s,v494)
   v496:u8 = const() {"value":0}
   v497:bool = compare.eq(v495,v496)
   v498:bool = const() {"value":true}
@@ -553,7 +553,7 @@ block fields(frame_valid_fields_s:readbuf)
   v500:u64 = const() {"value":33}
   v501:bool = compare.ge(v500,v140)
   v502:usize = const() {"value":225}
-  v503:u8 = buffer.load.u8(frame_valid_fields_s,v502)
+  v503:u8 = buffer.load(frame_valid_fields_s,v502)
   v504:u8 = const() {"value":0}
   v505:bool = compare.eq(v503,v504)
   v506:bool = const() {"value":true}
@@ -561,7 +561,7 @@ block fields(frame_valid_fields_s:readbuf)
   v508:u64 = const() {"value":34}
   v509:bool = compare.ge(v508,v140)
   v510:usize = const() {"value":226}
-  v511:u8 = buffer.load.u8(frame_valid_fields_s,v510)
+  v511:u8 = buffer.load(frame_valid_fields_s,v510)
   v512:u8 = const() {"value":0}
   v513:bool = compare.eq(v511,v512)
   v514:bool = const() {"value":true}
@@ -569,7 +569,7 @@ block fields(frame_valid_fields_s:readbuf)
   v516:u64 = const() {"value":35}
   v517:bool = compare.ge(v516,v140)
   v518:usize = const() {"value":227}
-  v519:u8 = buffer.load.u8(frame_valid_fields_s,v518)
+  v519:u8 = buffer.load(frame_valid_fields_s,v518)
   v520:u8 = const() {"value":0}
   v521:bool = compare.eq(v519,v520)
   v522:bool = const() {"value":true}
@@ -577,7 +577,7 @@ block fields(frame_valid_fields_s:readbuf)
   v524:u64 = const() {"value":36}
   v525:bool = compare.ge(v524,v140)
   v526:usize = const() {"value":228}
-  v527:u8 = buffer.load.u8(frame_valid_fields_s,v526)
+  v527:u8 = buffer.load(frame_valid_fields_s,v526)
   v528:u8 = const() {"value":0}
   v529:bool = compare.eq(v527,v528)
   v530:bool = const() {"value":true}
@@ -585,7 +585,7 @@ block fields(frame_valid_fields_s:readbuf)
   v532:u64 = const() {"value":37}
   v533:bool = compare.ge(v532,v140)
   v534:usize = const() {"value":229}
-  v535:u8 = buffer.load.u8(frame_valid_fields_s,v534)
+  v535:u8 = buffer.load(frame_valid_fields_s,v534)
   v536:u8 = const() {"value":0}
   v537:bool = compare.eq(v535,v536)
   v538:bool = const() {"value":true}
@@ -593,7 +593,7 @@ block fields(frame_valid_fields_s:readbuf)
   v540:u64 = const() {"value":38}
   v541:bool = compare.ge(v540,v140)
   v542:usize = const() {"value":230}
-  v543:u8 = buffer.load.u8(frame_valid_fields_s,v542)
+  v543:u8 = buffer.load(frame_valid_fields_s,v542)
   v544:u8 = const() {"value":0}
   v545:bool = compare.eq(v543,v544)
   v546:bool = const() {"value":true}
@@ -601,7 +601,7 @@ block fields(frame_valid_fields_s:readbuf)
   v548:u64 = const() {"value":39}
   v549:bool = compare.ge(v548,v140)
   v550:usize = const() {"value":231}
-  v551:u8 = buffer.load.u8(frame_valid_fields_s,v550)
+  v551:u8 = buffer.load(frame_valid_fields_s,v550)
   v552:u8 = const() {"value":0}
   v553:bool = compare.eq(v551,v552)
   v554:bool = const() {"value":true}
@@ -609,7 +609,7 @@ block fields(frame_valid_fields_s:readbuf)
   v556:u64 = const() {"value":40}
   v557:bool = compare.ge(v556,v140)
   v558:usize = const() {"value":232}
-  v559:u8 = buffer.load.u8(frame_valid_fields_s,v558)
+  v559:u8 = buffer.load(frame_valid_fields_s,v558)
   v560:u8 = const() {"value":0}
   v561:bool = compare.eq(v559,v560)
   v562:bool = const() {"value":true}
@@ -617,7 +617,7 @@ block fields(frame_valid_fields_s:readbuf)
   v564:u64 = const() {"value":41}
   v565:bool = compare.ge(v564,v140)
   v566:usize = const() {"value":233}
-  v567:u8 = buffer.load.u8(frame_valid_fields_s,v566)
+  v567:u8 = buffer.load(frame_valid_fields_s,v566)
   v568:u8 = const() {"value":0}
   v569:bool = compare.eq(v567,v568)
   v570:bool = const() {"value":true}
@@ -625,7 +625,7 @@ block fields(frame_valid_fields_s:readbuf)
   v572:u64 = const() {"value":42}
   v573:bool = compare.ge(v572,v140)
   v574:usize = const() {"value":234}
-  v575:u8 = buffer.load.u8(frame_valid_fields_s,v574)
+  v575:u8 = buffer.load(frame_valid_fields_s,v574)
   v576:u8 = const() {"value":0}
   v577:bool = compare.eq(v575,v576)
   v578:bool = const() {"value":true}
@@ -633,7 +633,7 @@ block fields(frame_valid_fields_s:readbuf)
   v580:u64 = const() {"value":43}
   v581:bool = compare.ge(v580,v140)
   v582:usize = const() {"value":235}
-  v583:u8 = buffer.load.u8(frame_valid_fields_s,v582)
+  v583:u8 = buffer.load(frame_valid_fields_s,v582)
   v584:u8 = const() {"value":0}
   v585:bool = compare.eq(v583,v584)
   v586:bool = const() {"value":true}
@@ -641,7 +641,7 @@ block fields(frame_valid_fields_s:readbuf)
   v588:u64 = const() {"value":44}
   v589:bool = compare.ge(v588,v140)
   v590:usize = const() {"value":236}
-  v591:u8 = buffer.load.u8(frame_valid_fields_s,v590)
+  v591:u8 = buffer.load(frame_valid_fields_s,v590)
   v592:u8 = const() {"value":0}
   v593:bool = compare.eq(v591,v592)
   v594:bool = const() {"value":true}
@@ -649,7 +649,7 @@ block fields(frame_valid_fields_s:readbuf)
   v596:u64 = const() {"value":45}
   v597:bool = compare.ge(v596,v140)
   v598:usize = const() {"value":237}
-  v599:u8 = buffer.load.u8(frame_valid_fields_s,v598)
+  v599:u8 = buffer.load(frame_valid_fields_s,v598)
   v600:u8 = const() {"value":0}
   v601:bool = compare.eq(v599,v600)
   v602:bool = const() {"value":true}
@@ -657,7 +657,7 @@ block fields(frame_valid_fields_s:readbuf)
   v604:u64 = const() {"value":46}
   v605:bool = compare.ge(v604,v140)
   v606:usize = const() {"value":238}
-  v607:u8 = buffer.load.u8(frame_valid_fields_s,v606)
+  v607:u8 = buffer.load(frame_valid_fields_s,v606)
   v608:u8 = const() {"value":0}
   v609:bool = compare.eq(v607,v608)
   v610:bool = const() {"value":true}
@@ -665,7 +665,7 @@ block fields(frame_valid_fields_s:readbuf)
   v612:u64 = const() {"value":47}
   v613:bool = compare.ge(v612,v140)
   v614:usize = const() {"value":239}
-  v615:u8 = buffer.load.u8(frame_valid_fields_s,v614)
+  v615:u8 = buffer.load(frame_valid_fields_s,v614)
   v616:u8 = const() {"value":0}
   v617:bool = compare.eq(v615,v616)
   v618:bool = const() {"value":true}
@@ -673,7 +673,7 @@ block fields(frame_valid_fields_s:readbuf)
   v620:u64 = const() {"value":48}
   v621:bool = compare.ge(v620,v140)
   v622:usize = const() {"value":240}
-  v623:u8 = buffer.load.u8(frame_valid_fields_s,v622)
+  v623:u8 = buffer.load(frame_valid_fields_s,v622)
   v624:u8 = const() {"value":0}
   v625:bool = compare.eq(v623,v624)
   v626:bool = const() {"value":true}
@@ -681,7 +681,7 @@ block fields(frame_valid_fields_s:readbuf)
   v628:u64 = const() {"value":49}
   v629:bool = compare.ge(v628,v140)
   v630:usize = const() {"value":241}
-  v631:u8 = buffer.load.u8(frame_valid_fields_s,v630)
+  v631:u8 = buffer.load(frame_valid_fields_s,v630)
   v632:u8 = const() {"value":0}
   v633:bool = compare.eq(v631,v632)
   v634:bool = const() {"value":true}
@@ -689,7 +689,7 @@ block fields(frame_valid_fields_s:readbuf)
   v636:u64 = const() {"value":50}
   v637:bool = compare.ge(v636,v140)
   v638:usize = const() {"value":242}
-  v639:u8 = buffer.load.u8(frame_valid_fields_s,v638)
+  v639:u8 = buffer.load(frame_valid_fields_s,v638)
   v640:u8 = const() {"value":0}
   v641:bool = compare.eq(v639,v640)
   v642:bool = const() {"value":true}
@@ -697,7 +697,7 @@ block fields(frame_valid_fields_s:readbuf)
   v644:u64 = const() {"value":51}
   v645:bool = compare.ge(v644,v140)
   v646:usize = const() {"value":243}
-  v647:u8 = buffer.load.u8(frame_valid_fields_s,v646)
+  v647:u8 = buffer.load(frame_valid_fields_s,v646)
   v648:u8 = const() {"value":0}
   v649:bool = compare.eq(v647,v648)
   v650:bool = const() {"value":true}
@@ -705,7 +705,7 @@ block fields(frame_valid_fields_s:readbuf)
   v652:u64 = const() {"value":52}
   v653:bool = compare.ge(v652,v140)
   v654:usize = const() {"value":244}
-  v655:u8 = buffer.load.u8(frame_valid_fields_s,v654)
+  v655:u8 = buffer.load(frame_valid_fields_s,v654)
   v656:u8 = const() {"value":0}
   v657:bool = compare.eq(v655,v656)
   v658:bool = const() {"value":true}
@@ -713,7 +713,7 @@ block fields(frame_valid_fields_s:readbuf)
   v660:u64 = const() {"value":53}
   v661:bool = compare.ge(v660,v140)
   v662:usize = const() {"value":245}
-  v663:u8 = buffer.load.u8(frame_valid_fields_s,v662)
+  v663:u8 = buffer.load(frame_valid_fields_s,v662)
   v664:u8 = const() {"value":0}
   v665:bool = compare.eq(v663,v664)
   v666:bool = const() {"value":true}
@@ -721,7 +721,7 @@ block fields(frame_valid_fields_s:readbuf)
   v668:u64 = const() {"value":54}
   v669:bool = compare.ge(v668,v140)
   v670:usize = const() {"value":246}
-  v671:u8 = buffer.load.u8(frame_valid_fields_s,v670)
+  v671:u8 = buffer.load(frame_valid_fields_s,v670)
   v672:u8 = const() {"value":0}
   v673:bool = compare.eq(v671,v672)
   v674:bool = const() {"value":true}
@@ -729,7 +729,7 @@ block fields(frame_valid_fields_s:readbuf)
   v676:u64 = const() {"value":55}
   v677:bool = compare.ge(v676,v140)
   v678:usize = const() {"value":247}
-  v679:u8 = buffer.load.u8(frame_valid_fields_s,v678)
+  v679:u8 = buffer.load(frame_valid_fields_s,v678)
   v680:u8 = const() {"value":0}
   v681:bool = compare.eq(v679,v680)
   v682:bool = const() {"value":true}
@@ -737,7 +737,7 @@ block fields(frame_valid_fields_s:readbuf)
   v684:u64 = const() {"value":56}
   v685:bool = compare.ge(v684,v140)
   v686:usize = const() {"value":248}
-  v687:u8 = buffer.load.u8(frame_valid_fields_s,v686)
+  v687:u8 = buffer.load(frame_valid_fields_s,v686)
   v688:u8 = const() {"value":0}
   v689:bool = compare.eq(v687,v688)
   v690:bool = const() {"value":true}
@@ -745,7 +745,7 @@ block fields(frame_valid_fields_s:readbuf)
   v692:u64 = const() {"value":57}
   v693:bool = compare.ge(v692,v140)
   v694:usize = const() {"value":249}
-  v695:u8 = buffer.load.u8(frame_valid_fields_s,v694)
+  v695:u8 = buffer.load(frame_valid_fields_s,v694)
   v696:u8 = const() {"value":0}
   v697:bool = compare.eq(v695,v696)
   v698:bool = const() {"value":true}
@@ -753,7 +753,7 @@ block fields(frame_valid_fields_s:readbuf)
   v700:u64 = const() {"value":58}
   v701:bool = compare.ge(v700,v140)
   v702:usize = const() {"value":250}
-  v703:u8 = buffer.load.u8(frame_valid_fields_s,v702)
+  v703:u8 = buffer.load(frame_valid_fields_s,v702)
   v704:u8 = const() {"value":0}
   v705:bool = compare.eq(v703,v704)
   v706:bool = const() {"value":true}
@@ -761,7 +761,7 @@ block fields(frame_valid_fields_s:readbuf)
   v708:u64 = const() {"value":59}
   v709:bool = compare.ge(v708,v140)
   v710:usize = const() {"value":251}
-  v711:u8 = buffer.load.u8(frame_valid_fields_s,v710)
+  v711:u8 = buffer.load(frame_valid_fields_s,v710)
   v712:u8 = const() {"value":0}
   v713:bool = compare.eq(v711,v712)
   v714:bool = const() {"value":true}
@@ -769,7 +769,7 @@ block fields(frame_valid_fields_s:readbuf)
   v716:u64 = const() {"value":60}
   v717:bool = compare.ge(v716,v140)
   v718:usize = const() {"value":252}
-  v719:u8 = buffer.load.u8(frame_valid_fields_s,v718)
+  v719:u8 = buffer.load(frame_valid_fields_s,v718)
   v720:u8 = const() {"value":0}
   v721:bool = compare.eq(v719,v720)
   v722:bool = const() {"value":true}
@@ -777,7 +777,7 @@ block fields(frame_valid_fields_s:readbuf)
   v724:u64 = const() {"value":61}
   v725:bool = compare.ge(v724,v140)
   v726:usize = const() {"value":253}
-  v727:u8 = buffer.load.u8(frame_valid_fields_s,v726)
+  v727:u8 = buffer.load(frame_valid_fields_s,v726)
   v728:u8 = const() {"value":0}
   v729:bool = compare.eq(v727,v728)
   v730:bool = const() {"value":true}
@@ -785,7 +785,7 @@ block fields(frame_valid_fields_s:readbuf)
   v732:u64 = const() {"value":62}
   v733:bool = compare.ge(v732,v140)
   v734:usize = const() {"value":254}
-  v735:u8 = buffer.load.u8(frame_valid_fields_s,v734)
+  v735:u8 = buffer.load(frame_valid_fields_s,v734)
   v736:u8 = const() {"value":0}
   v737:bool = compare.eq(v735,v736)
   v738:bool = const() {"value":true}
@@ -793,7 +793,7 @@ block fields(frame_valid_fields_s:readbuf)
   v740:u64 = const() {"value":63}
   v741:bool = compare.ge(v740,v140)
   v742:usize = const() {"value":255}
-  v743:u8 = buffer.load.u8(frame_valid_fields_s,v742)
+  v743:u8 = buffer.load(frame_valid_fields_s,v742)
   v744:u8 = const() {"value":0}
   v745:bool = compare.eq(v743,v744)
   v746:bool = const() {"value":true}

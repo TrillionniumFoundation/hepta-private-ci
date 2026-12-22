@@ -42,9 +42,12 @@ use crate::SourceRevisionId;
 use crate::cognitive_intelligence_writer::CanonicalFactSet;
 use crate::cognitive_intelligence_writer::ExpectedIdentities;
 use crate::cognitive_intelligence_writer::occurrence_edge_id;
-use crate::cognitive_intelligence_writer::occurrence_node_id;
 use crate::cognitive_store::unavailable;
 use crate::framing::frame_part;
+
+#[path = "cognitive_projection_occurrence_ids.rs"]
+mod occurrence_ids;
+use occurrence_ids::ExpectedOccurrenceNodeIds;
 
 pub(crate) const MAX_SCOPE_HEADS: usize = 10_000;
 pub(crate) const MAX_SCOPE_NODES: usize = 10_000;
@@ -345,13 +348,14 @@ pub(crate) async fn load_canonical_generation_tx(
             "historical KG projection exceeds the canonical node limit".to_string(),
         ));
     }
+    let mut expected_occurrences = ExpectedOccurrenceNodeIds::default();
     let mut nodes = Vec::with_capacity(node_rows.len());
     for row in node_rows {
         let memory_id: String = row.try_get("memory_id").map_err(unavailable)?;
         let memory_revision: i64 = row.try_get("memory_revision").map_err(unavailable)?;
         let entity_key: String = row.try_get("entity_key").map_err(unavailable)?;
         nodes.push(ProjectionNode {
-            node_id: occurrence_node_id(&memory_id, memory_revision, &entity_key),
+            node_id: expected_occurrences.node_id(&memory_id, memory_revision, &entity_key),
             canonical_entity_id: row.try_get("canonical_entity_id").map_err(unavailable)?,
             entity_type: row.try_get("entity_type").map_err(unavailable)?,
             label: row.try_get("label").map_err(unavailable)?,
@@ -415,8 +419,12 @@ pub(crate) async fn load_canonical_generation_tx(
         edges.push(ProjectionEdge {
             edge_id: occurrence_edge_id(&memory_id, memory_revision, &relation_key),
             canonical_relation_id: row.try_get("canonical_relation_id").map_err(unavailable)?,
-            from_node_id: occurrence_node_id(&memory_id, memory_revision, &from_entity_key),
-            to_node_id: occurrence_node_id(&memory_id, memory_revision, &to_entity_key),
+            from_node_id: expected_occurrences.node_id(
+                &memory_id,
+                memory_revision,
+                &from_entity_key,
+            ),
+            to_node_id: expected_occurrences.node_id(&memory_id, memory_revision, &to_entity_key),
             relation: row.try_get("relation").map_err(unavailable)?,
             valid_from: row
                 .try_get("valid_from_unix_seconds")
@@ -861,6 +869,7 @@ impl CognitiveStore {
         }
         let mut expected_ids = ExpectedIdentities::default();
         let mut canonical_shapes = BTreeMap::<String, (String, String)>::new();
+        let mut expected_occurrences = ExpectedOccurrenceNodeIds::default();
         let mut nodes = Vec::with_capacity(entity_rows.len());
         for row in entity_rows {
             let memory_id: String = row.try_get("memory_id").map_err(unavailable)?;
@@ -893,7 +902,7 @@ impl CognitiveStore {
                 );
             }
             nodes.push(ProjectionNode {
-                node_id: occurrence_node_id(&memory_id, memory_revision, &entity_key),
+                node_id: expected_occurrences.node_id(&memory_id, memory_revision, &entity_key),
                 canonical_entity_id: stored_canonical_entity_id,
                 entity_type,
                 label,
@@ -972,8 +981,16 @@ impl CognitiveStore {
             edges.push(ProjectionEdge {
                 edge_id: occurrence_edge_id(&memory_id, memory_revision, &relation_key),
                 canonical_relation_id: stored_canonical_relation_id,
-                from_node_id: occurrence_node_id(&memory_id, memory_revision, &from_entity_key),
-                to_node_id: occurrence_node_id(&memory_id, memory_revision, &to_entity_key),
+                from_node_id: expected_occurrences.node_id(
+                    &memory_id,
+                    memory_revision,
+                    &from_entity_key,
+                ),
+                to_node_id: expected_occurrences.node_id(
+                    &memory_id,
+                    memory_revision,
+                    &to_entity_key,
+                ),
                 relation,
                 valid_from: row
                     .try_get("valid_from_unix_seconds")
