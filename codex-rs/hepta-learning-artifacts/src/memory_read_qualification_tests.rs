@@ -22,8 +22,7 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use ed25519_dalek::SigningKey;
-use std::sync::atomic::AtomicU64;
-use std::sync::atomic::Ordering;
+use tempfile::TempDir;
 
 fn id(value: &str) -> StableId {
     StableId::new(value).expect("id")
@@ -191,16 +190,10 @@ impl MemoryReadQualificationStepExecutorV1 for FixtureExecutor {
 
 fn setup() -> (
     MemoryReadQualificationOwnerV1<FixtureExecutor>,
-    std::path::PathBuf,
+    TempDir,
     StateCommitReceiptV1,
 ) {
-    static NEXT: AtomicU64 = AtomicU64::new(0);
-    let root = std::env::temp_dir().join(format!(
-        "hepta-memory-read-qualification-{}",
-        NEXT.fetch_add(1, Ordering::Relaxed)
-    ));
-    let _ = std::fs::remove_dir_all(&root);
-    std::fs::create_dir_all(&root).expect("root");
+    let root = TempDir::new().expect("root");
     let relative = std::path::PathBuf::from("memory-read.bundle");
     let bytes = b"memory-read-opaque-bundle-v2";
     let mut definition = definition();
@@ -215,7 +208,7 @@ fn setup() -> (
         .materialize_bundle(
             &cas_owner,
             id("write.memory-read"),
-            &root,
+            root.path(),
             &relative,
             &registry,
             definition.clone(),
@@ -236,7 +229,7 @@ fn setup() -> (
             None,
         )
         .expect("initial state");
-    let state_path = root.join("state.snapshot");
+    let state_path = root.path().join("state.snapshot");
     state_owner.persist(&state_path).expect("state snapshot");
     let owner = MemoryReadQualificationOwnerV1::new(
         definition,
@@ -246,7 +239,7 @@ fn setup() -> (
         cas_owner,
         materialized.write_receipt,
         registry,
-        &root,
+        root.path(),
         relative,
         state_owner,
         state_path,
@@ -278,7 +271,7 @@ fn memory_read_qualification_reloads_steps_restarts_and_rolls_back() {
         .expect("rollback");
     assert!(rollback.rollback_verified);
     assert_eq!(owner.current_state(), &initial);
-    std::fs::remove_dir_all(root).expect("cleanup");
+    root.close().expect("cleanup");
 }
 
 #[test]
@@ -292,5 +285,5 @@ fn memory_read_qualification_refuses_external_faults() {
         owner.exercise_fault(RoleQualificationFaultKindV1::RouteFence),
         Err(RoleQualificationOwnerErrorV1::FaultUnavailable)
     );
-    std::fs::remove_dir_all(root).expect("cleanup");
+    root.close().expect("cleanup");
 }
