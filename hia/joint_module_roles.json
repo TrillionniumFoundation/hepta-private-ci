@@ -2984,6 +2984,55 @@
       "abi_contract": "hia/memory_engram_resource_budget.buffer_contract.json"
     },
     {
+      "module": "memory_engram_sparse_select",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_engram_sparse_select.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The original snapshot, policy, cue, union and index validation, recurrence, resource receipts, coverage, confidence and digest construction remain in the Rust owner. With hia-native selected, only sparse_select delegates to memory_engram_sparse_select. The kernel retains the positive-only per-population cutoff before inhibition and clamping, then the global cutoff after inhibition; equal scores retain canonical node ordinal order. The default branch preserves the complete original sparse_select body. The borrowed-buffer adapter validates the entire returned activation frame before changing caller-owned activations and propagates Arithmetic on native refusal or malformed replies without fallback. This pure computation owns no state or external effects and does not establish product execution or activation.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory-retrieval",
+          "path": "codex-rs/hepta-memory-retrieval"
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            },
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_engram_sparse_select_abi.py",
+      "source_revision": null,
+      "source_origin": "New HIA sparse competition source authored from the exact 02c4229 original Rust function. Historical execution qualification is not transferred.",
+      "source_git_blob": "6cc40b856e55736f123065754dd179e9faa8ead4",
+      "source_sha256": "03070e3f9aaba72b92fe5f1822e75c3e8915eb82e1d0ab3da8c03159fadf6a9b",
+      "authored_from_revision": "02c4229b2576a31a620a2945aac659fc43acb4ae",
+      "abi_contract": "hia/memory_engram_sparse_select.buffer_contract.json"
+    },
+    {
       "module": "memory_candidate_admission",
       "role": "current_opt_in_production",
       "production_protocol_superseded": false,

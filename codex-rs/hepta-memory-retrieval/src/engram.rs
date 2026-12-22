@@ -59,6 +59,7 @@ pub enum EngramPopulationV1 {
     MetaMemory,
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 impl EngramPopulationV1 {
     const ALL: [Self; 7] = [
         Self::SensoryTrace,
@@ -1283,6 +1284,7 @@ fn contribution(edge: &SynapseV1, source: FixedQ32) -> Result<FixedQ32, EngramEr
     }
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn sparse_select(
     nodes: &[EngramNodeV1],
     raw: &[FixedQ32],
@@ -1419,6 +1421,7 @@ fn abs_fixed(value: FixedQ32) -> Result<FixedQ32, EngramErrorV1> {
     Ok(FixedQ32::from_raw(value.raw().abs()))
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn scalar_mul(value: FixedQ32, scalar: usize) -> Result<FixedQ32, EngramErrorV1> {
     let raw = i128::from(value.raw())
         .checked_mul(i128::try_from(scalar).map_err(|_| EngramErrorV1::Arithmetic)?)
@@ -1537,6 +1540,12 @@ const fn relation_code(value: SynapseRelationV1) -> u8 {
         SynapseRelationV1::Contradicts => 7,
     }
 }
+
+#[cfg(feature = "hia-native")]
+#[path = "engram_sparse_selection.rs"]
+mod sparse_selection;
+#[cfg(feature = "hia-native")]
+use sparse_selection::select as sparse_select;
 
 #[cfg(any(feature = "hia-native", test))]
 #[path = "engram_resource_budget.rs"]

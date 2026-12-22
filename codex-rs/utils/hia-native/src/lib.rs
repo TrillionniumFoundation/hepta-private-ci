@@ -65,6 +65,7 @@ impl Error for NativeAbiError {}
     feature = "tabular-grid-lookup",
     feature = "memory-candidate-admission",
     feature = "memory-engram-resource-budget",
+    feature = "memory-engram-sparse-select",
     feature = "knowledge-query-rules",
     feature = "neuron-output-plan",
     feature = "inference-admission",
@@ -384,6 +385,11 @@ pub use memory_candidate_admission::memory_candidate_admission;
 mod engram_resource_budget;
 #[cfg(feature = "memory-engram-resource-budget")]
 pub use engram_resource_budget::memory_engram_resource_budget;
+
+#[cfg(feature = "memory-engram-sparse-select")]
+mod engram_sparse_selection;
+#[cfg(feature = "memory-engram-sparse-select")]
+pub use engram_sparse_selection::memory_engram_sparse_select;
 
 #[cfg(feature = "tabular-grid-lookup")]
 mod tabular_grid_lookup;
