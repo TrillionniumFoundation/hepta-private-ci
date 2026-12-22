@@ -1,0 +1,294 @@
+{
+  "actual_resources_before_final_control": {
+    "cgroup_cpu_at_budget_initialization": 0.052639,
+    "cgroup_cpu_scope": "cumulative actual managed unit CPU since creation; includes interpreter/control startup",
+    "cgroup_cpu_seconds": 1.064429,
+    "cgroup_memory_peak_bytes": "375173120",
+    "completed_child_cpu_seconds": 0.33520799999999995,
+    "cpu_affinity": [
+      0
+    ],
+    "memory_peak_scope": "actual managed job cgroup since its creation; runner peak includes imports",
+    "nice": 19,
+    "runner_cpu_seconds": 0.674068745,
+    "runner_peak_rss_kib": 26376,
+    "wall_seconds": 1.4805743051692843
+  },
+  "automatic_retry": false,
+  "compiler_calls_attempted": 1,
+  "compiler_stage": {
+    "argv": [
+      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "--edition=2021",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "codegen-units=1",
+      "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/candidate-v2/source-v1/interval_sse_v1.rs",
+      "-o",
+      "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/build-v1-codegen1/interval_sse_v1"
+    ],
+    "child_cpu_limit_seconds": 59,
+    "control_failure": null,
+    "cpu_seconds": 0.33432799999999996,
+    "exit_code": 0,
+    "log_bytes_seen": {
+      "stderr": 0,
+      "stdout": 0
+    },
+    "log_bytes_stored": {
+      "stderr": 0,
+      "stdout": 0
+    },
+    "logs_complete": true,
+    "name": "compile",
+    "peak_rss_kib": 143316,
+    "peak_rss_scope": "wait4 rusage for this direct child and waited descendants; not claimed simultaneous aggregate peak",
+    "pid": 3827513,
+    "stderr": "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/build-v1-codegen1/compile.stderr",
+    "stdout": "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/build-v1-codegen1/compile.stdout",
+    "system_cpu_seconds": 0.035248999999999996,
+    "timed_out": false,
+    "user_cpu_seconds": 0.299079,
+    "wall_seconds": 0.38606076990254223
+  },
+  "complete_output_before_final_control": {
+    "files": [
+      {
+        "bytes": 2192,
+        "path": "ELF_RUNTIME_PIN_V1.json",
+        "sha256": "3b9fb2534e4cd37d0e5b44e88a78f5661e0665a77b8b0ee8c404a4c0f02f44e3"
+      },
+      {
+        "bytes": 1421,
+        "path": "START.json",
+        "sha256": "e4bd00a809ac283d4ffb7b51dca61ac985c34d89d47f83e39c8a410434047d77"
+      },
+      {
+        "bytes": 1182,
+        "path": "compile.PROCESS_RESULT.json",
+        "sha256": "dc5399fa3073a8d168c4eb2845480eb9ad1957b47f2b965dd7eb46db4e7f666f"
+      },
+      {
+        "bytes": 0,
+        "path": "compile.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 0,
+        "path": "compile.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 4415136,
+        "path": "interval_sse_v1",
+        "sha256": "571e3cda461821e2c2902055cfe9582c703b9f828c760944373a77820e037913"
+      },
+      {
+        "bytes": 978,
+        "path": "loader_metadata.PROCESS_RESULT.json",
+        "sha256": "7280e8b0a50d2c2433a9be6161d3a6415939d8488f310d58a62e9c1fbbbc6961"
+      },
+      {
+        "bytes": 0,
+        "path": "loader_metadata.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 238,
+        "path": "loader_metadata.stdout",
+        "sha256": "01da4d348413bc25c6246ba56beffd5f4fa16e88371c8874e5810b90b0012460"
+      }
+    ],
+    "retained_bytes": 4421147,
+    "scope": "all actual files before final control receipt, including partial native/checker faces"
+  },
+  "control_manifest_sha256": "088c21e8767d9153ded3ec0822c502b14a6a962d62b7e1c32dc21c0d484b95ba",
+  "cost_scope": "runner precheck, actual children, full output enumeration and postcheck; final JSON write follows this timestamp and remains in outer managed job",
+  "dependency_observation_stage": {
+    "argv": [
+      "/lib64/ld-linux-x86-64.so.2",
+      "--list",
+      "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/build-v1-codegen1/interval_sse_v1"
+    ],
+    "child_cpu_limit_seconds": 59,
+    "control_failure": null,
+    "cpu_seconds": 0.0008799999999999999,
+    "exit_code": 0,
+    "log_bytes_seen": {
+      "stderr": 0,
+      "stdout": 238
+    },
+    "log_bytes_stored": {
+      "stderr": 0,
+      "stdout": 238
+    },
+    "logs_complete": true,
+    "name": "loader_metadata",
+    "peak_rss_kib": 15276,
+    "peak_rss_scope": "wait4 rusage for this direct child and waited descendants; not claimed simultaneous aggregate peak",
+    "pid": 3827524,
+    "stderr": "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/build-v1-codegen1/loader_metadata.stderr",
+    "stdout": "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/build-v1-codegen1/loader_metadata.stdout",
+    "system_cpu_seconds": 0.0008799999999999999,
+    "timed_out": false,
+    "user_cpu_seconds": 0.0,
+    "wall_seconds": 0.04357101605273783
+  },
+  "elf": {
+    "bytes": 4415136,
+    "device": 66306,
+    "inode": 37112088,
+    "mode": "0o700",
+    "path": "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/build-v1-codegen1/interval_sse_v1",
+    "resolved": "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/build-v1-codegen1/interval_sse_v1",
+    "sha256": "571e3cda461821e2c2902055cfe9582c703b9f828c760944373a77820e037913"
+  },
+  "elf_runtime_manifest": {
+    "bytes": 2192,
+    "device": 66306,
+    "inode": 37112083,
+    "mode": "0o600",
+    "path": "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/build-v1-codegen1/ELF_RUNTIME_PIN_V1.json",
+    "resolved": "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/build-v1-codegen1/ELF_RUNTIME_PIN_V1.json",
+    "sha256": "3b9fb2534e4cd37d0e5b44e88a78f5661e0665a77b8b0ee8c404a4c0f02f44e3"
+  },
+  "initial_managed_cgroup": {
+    "cpu.max": "100000 100000",
+    "cpuset.cpus.effective": null,
+    "memory.current": "21725184",
+    "memory.max": "536870912",
+    "memory.peak": "21725184"
+  },
+  "new_checker_execute_calls": 0,
+  "new_interval_core_calls": 0,
+  "new_model_calls": 0,
+  "new_solver_calls": 0,
+  "postcheck": {
+    "compiler_runtime": {
+      "bytes": 552064369,
+      "files": 96,
+      "manifest": "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/readiness-v1/COMPILER_RUNTIME_BASE_V1.json",
+      "sha256": "a65ba77b0f879fd04f4c432605a215f6bb74f192a7fab7a414e6ff9af67958df"
+    },
+    "control": {
+      "files": 5,
+      "manifest_sha256": "088c21e8767d9153ded3ec0822c502b14a6a962d62b7e1c32dc21c0d484b95ba"
+    },
+    "input": {
+      "bytes": 2565819,
+      "files": 47,
+      "manifest_sha256": "6a218c38a1be149398d186f943992faa04e762c9cae02fd8af9e5c6c9d553eb5"
+    },
+    "python_runtime": {
+      "bytes": 30216823,
+      "files": 164,
+      "manifest": "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/runtime-v2/PYTHON_RUNTIME_PIN_V2.json",
+      "sha256": "66615e6dfc28e6ce74516c37bc923fa6dce278db6219f5e73955f358a1cfb138"
+    },
+    "source": {
+      "bytes": 62599,
+      "files": 10,
+      "manifest_sha256": "2de518c3f92a27d264ab062c5e5829b875036f96a6f57f812f779a72125e04c1"
+    }
+  },
+  "precheck": {
+    "compiler_runtime": {
+      "bytes": 552064369,
+      "files": 96,
+      "manifest": "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/readiness-v1/COMPILER_RUNTIME_BASE_V1.json",
+      "sha256": "a65ba77b0f879fd04f4c432605a215f6bb74f192a7fab7a414e6ff9af67958df"
+    },
+    "control": {
+      "files": 5,
+      "manifest_sha256": "088c21e8767d9153ded3ec0822c502b14a6a962d62b7e1c32dc21c0d484b95ba"
+    },
+    "input": {
+      "bytes": 2565819,
+      "files": 47,
+      "manifest_sha256": "6a218c38a1be149398d186f943992faa04e762c9cae02fd8af9e5c6c9d553eb5"
+    },
+    "python_runtime": {
+      "bytes": 30216823,
+      "files": 164,
+      "manifest": "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/runtime-v2/PYTHON_RUNTIME_PIN_V2.json",
+      "sha256": "66615e6dfc28e6ce74516c37bc923fa6dce278db6219f5e73955f358a1cfb138"
+    },
+    "source": {
+      "bytes": 62599,
+      "files": 10,
+      "manifest_sha256": "2de518c3f92a27d264ab062c5e5829b875036f96a6f57f812f779a72125e04c1"
+    }
+  },
+  "received_signal": null,
+  "schema": "p15-interval-compile-control-v1",
+  "stages": [
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "codegen-units=1",
+        "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/candidate-v2/source-v1/interval_sse_v1.rs",
+        "-o",
+        "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/build-v1-codegen1/interval_sse_v1"
+      ],
+      "child_cpu_limit_seconds": 59,
+      "control_failure": null,
+      "cpu_seconds": 0.33432799999999996,
+      "exit_code": 0,
+      "log_bytes_seen": {
+        "stderr": 0,
+        "stdout": 0
+      },
+      "log_bytes_stored": {
+        "stderr": 0,
+        "stdout": 0
+      },
+      "logs_complete": true,
+      "name": "compile",
+      "peak_rss_kib": 143316,
+      "peak_rss_scope": "wait4 rusage for this direct child and waited descendants; not claimed simultaneous aggregate peak",
+      "pid": 3827513,
+      "stderr": "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/build-v1-codegen1/compile.stderr",
+      "stdout": "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/build-v1-codegen1/compile.stdout",
+      "system_cpu_seconds": 0.035248999999999996,
+      "timed_out": false,
+      "user_cpu_seconds": 0.299079,
+      "wall_seconds": 0.38606076990254223
+    },
+    {
+      "argv": [
+        "/lib64/ld-linux-x86-64.so.2",
+        "--list",
+        "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/build-v1-codegen1/interval_sse_v1"
+      ],
+      "child_cpu_limit_seconds": 59,
+      "control_failure": null,
+      "cpu_seconds": 0.0008799999999999999,
+      "exit_code": 0,
+      "log_bytes_seen": {
+        "stderr": 0,
+        "stdout": 238
+      },
+      "log_bytes_stored": {
+        "stderr": 0,
+        "stdout": 238
+      },
+      "logs_complete": true,
+      "name": "loader_metadata",
+      "peak_rss_kib": 15276,
+      "peak_rss_scope": "wait4 rusage for this direct child and waited descendants; not claimed simultaneous aggregate peak",
+      "pid": 3827524,
+      "stderr": "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/build-v1-codegen1/loader_metadata.stderr",
+      "stdout": "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/build-v1-codegen1/loader_metadata.stdout",
+      "system_cpu_seconds": 0.0008799999999999999,
+      "timed_out": false,
+      "user_cpu_seconds": 0.0,
+      "wall_seconds": 0.04357101605273783
+    }
+  ],
+  "status": "SUCCEEDED"
+}

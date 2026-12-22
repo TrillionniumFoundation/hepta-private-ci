@@ -1,0 +1,36 @@
+--- candidate-v1/source-v1/interval_sse_v1.rs
++++ candidate-v2/source-v1/interval_sse_v1.rs
+@@ -162,12 +162,18 @@
+         Self { lo: down(p, c)?, hi: up(p, c)? }.valid()
+     }
+     fn add(self, rhs: Self, c: &mut Counts) -> Res<Self> {
+-        c.endpoint_adds += 2;
+-        Self { lo: down(self.lo + rhs.lo, c)?, hi: up(self.hi + rhs.hi, c)? }.valid()
++        c.endpoint_adds += 1;
++        let lo = down(self.lo + rhs.lo, c)?;
++        c.endpoint_adds += 1;
++        let hi = up(self.hi + rhs.hi, c)?;
++        Self { lo, hi }.valid()
+     }
+     fn subtract_point(self, y: f64, c: &mut Counts) -> Res<Self> {
+-        c.endpoint_subtracts += 2;
+-        Self { lo: down(self.lo - y, c)?, hi: up(self.hi - y, c)? }.valid()
++        c.endpoint_subtracts += 1;
++        let lo = down(self.lo - y, c)?;
++        c.endpoint_subtracts += 1;
++        let hi = up(self.hi - y, c)?;
++        Self { lo, hi }.valid()
+     }
+     fn square(self, c: &mut Counts) -> Res<Self> {
+         let minimum_absolute = if self.lo >= 0.0 { self.lo }
+@@ -175,8 +181,9 @@
+             else { c.zero_crossing_rows += 1; 0.0 };
+         let maximum_absolute = self.lo.abs().max(self.hi.abs());
+         // Always perform both products, including exact zero, for fixed row coverage.
+-        c.square_products += 2;
++        c.square_products += 1;
+         let lo = down(minimum_absolute * minimum_absolute, c)?.max(0.0);
++        c.square_products += 1;
+         let hi = up(maximum_absolute * maximum_absolute, c)?;
+         Self { lo, hi }.valid()
+     }

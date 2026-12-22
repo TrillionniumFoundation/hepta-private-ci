@@ -1,0 +1,22 @@
+{
+  "schema": "hepta-circuit-tracking-source-map-v1",
+  "theory_source": "root-proposed formula in this task, independently expanded and checked in the report; no numerical replay",
+  "previous_fixed_operator_contract": {
+    "original_path": "/workspace/scratch/d01ae8c518bc/hepta-delivery-work/ASYNC_CIRCUIT_ERROR_CONTRACT_20261221_ZH.md",
+    "packaged_path": "reference/FIXED_OPERATOR_ASYNC_CONTRACT_20261221_ZH.md",
+    "bytes": 11779,
+    "sha256": "c3e8115c027f96b3bca490f085b317f82b71d4b2f6d3250a112f8e8c632837dd",
+    "role": "unchanged previously supplied and fully read fixed-operator theory reference"
+  },
+  "formulas": {
+    "last_update_recurrence": "E(t)<=alpha*max(E(r): t-(B+D)<=r<t)+eta+(alpha*D+B)*nu, t>=B",
+    "radius": "R=(eta+(alpha*D+B)*nu)/(1-alpha)",
+    "initial_excess": "H=max((E(r)-R)_+: -D<=r<=B-1)",
+    "bound": "E(t)<=R+alpha^(1+floor((t-B)/(B+D)))*H",
+    "warmup_upper": "H<=(E_-+(B-1)*nu-R)_+",
+    "future_actual_drift": "sup_t>=0 ||u_(t+1)-u_t||_w <= delta/(1-alpha)",
+    "history_caveat": "Future operator-drift replacement also needs a compatible initial reference history."
+  },
+  "source_code_imports_executed": [],
+  "frozen_science_results_read_or_changed_for_this_task": false
+}

@@ -1,0 +1,3558 @@
+{
+  "schema": "interval-result-independent-saved-record-readback-v1",
+  "status": "PASS",
+  "scope": "Existing byte identities and saved JSON scalar consistency only; no interval/core/checker/oracle/model/solver execution and no SSE reconstruction from rows or moments. Missing older source paths are recorded, never restored or counted as directly read.",
+  "package_regular_files_verified": 203,
+  "package_manifest_sha256": "0d858a051a160702cbd3004218f53a76d7175b7592e8b834e291c124832d0fb7",
+  "retained_input_members_verified": 46,
+  "available_prior_manifest_input_relations_verified": 44,
+  "direct_original_inputs_identical": 45,
+  "direct_original_inputs_unavailable": [
+    {
+      "relative_input": "reference/ORIGINAL_EXACT_RESULT.json",
+      "original_source": "/private/tmp/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/execution-mirror-scp-v1/f64-shared-qr-execution-v1/qualification-v1/exact-check/RESULT.json",
+      "bytes": 179090,
+      "sha256": "82fb740272355126325c7e85e27cd01ac3bc01a33f714417ba7039825548b676",
+      "retained_input_manifest_matches": true,
+      "direct_original_manifest_match": true,
+      "prior_manifest": {
+        "bytes": 22286,
+        "package": "qr",
+        "path": "/private/tmp/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/execution-mirror-scp-v1/f64-shared-qr-execution-v1/PACKAGE_MANIFEST.json",
+        "sha256": "2fdefcb2ecfb226cf470c3ab06a7707fe29a1f98150a65f6252c9b02f56eea3f"
+      },
+      "direct_original_readback": "unavailable_ENOENT",
+      "error": "[Errno 2] No such file or directory: '/private/tmp/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/execution-mirror-scp-v1/f64-shared-qr-execution-v1/qualification-v1/exact-check/RESULT.json'"
+    }
+  ],
+  "original_prior_manifests_verified": 2,
+  "original_prior_manifest_observations": [
+    {
+      "manifest": {
+        "bytes": 29992,
+        "package": "candidate",
+        "path": "/private/tmp/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/candidate-v1/PACKAGE_MANIFEST.json",
+        "sha256": "a0f8e9f6bc7ee0b97a4f548e2f7e8f27f525c48247e44d9fd9017c996616482b"
+      },
+      "direct_original_readback": "identical"
+    },
+    {
+      "manifest": {
+        "bytes": 22286,
+        "package": "qr",
+        "path": "/private/tmp/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/execution-mirror-scp-v1/f64-shared-qr-execution-v1/PACKAGE_MANIFEST.json",
+        "sha256": "2fdefcb2ecfb226cf470c3ab06a7707fe29a1f98150a65f6252c9b02f56eea3f"
+      },
+      "direct_original_readback": "identical"
+    },
+    {
+      "manifest": {
+        "bytes": 102631,
+        "package": "ce",
+        "path": "/private/tmp/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/native-ce-results-mirror-v1/f64-qr-native226-ce-v1/PACKAGE_MANIFEST.json",
+        "sha256": "3635ae9aec40d63a71832bda092bf2db0223a25c765a8fd47fcdc47833e0027a"
+      },
+      "direct_original_readback": "unavailable_ENOENT",
+      "error": "[Errno 2] No such file or directory: '/private/tmp/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/native-ce-results-mirror-v1/f64-qr-native226-ce-v1/PACKAGE_MANIFEST.json'"
+    }
+  ],
+  "record_checks": [
+    {
+      "name": "fixed complete package manifest",
+      "ok": true
+    },
+    {
+      "name": "203 logical files / 202 nonself entries",
+      "ok": true
+    },
+    {
+      "name": "safe package member PACKAGE_ASSEMBLY_CHECKS_V1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity PACKAGE_ASSEMBLY_CHECKS_V1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member README.md",
+      "ok": true
+    },
+    {
+      "name": "member identity README.md",
+      "ok": true
+    },
+    {
+      "name": "safe package member RESULTS_20261221_ZH.md",
+      "ok": true
+    },
+    {
+      "name": "member identity RESULTS_20261221_ZH.md",
+      "ok": true
+    },
+    {
+      "name": "safe package member assembly/ASSEMBLE_PACKAGE_V1.py",
+      "ok": true
+    },
+    {
+      "name": "member identity assembly/ASSEMBLE_PACKAGE_V1.py",
+      "ok": true
+    },
+    {
+      "name": "safe package member assembly/SUMMARIZE_SAVED_INTERVAL_RESULTS_V1.py",
+      "ok": true
+    },
+    {
+      "name": "member identity assembly/SUMMARIZE_SAVED_INTERVAL_RESULTS_V1.py",
+      "ok": true
+    },
+    {
+      "name": "safe package member candidate-v1/EXECUTION_PLAN_V1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity candidate-v1/EXECUTION_PLAN_V1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member candidate-v1/FREEZE.json",
+      "ok": true
+    },
+    {
+      "name": "member identity candidate-v1/FREEZE.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member candidate-v1/PACKAGE_MANIFEST.json",
+      "ok": true
+    },
+    {
+      "name": "member identity candidate-v1/PACKAGE_MANIFEST.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member candidate-v1/PROTOCOL_INTERVAL_SSE_V1.md",
+      "ok": true
+    },
+    {
+      "name": "member identity candidate-v1/PROTOCOL_INTERVAL_SSE_V1.md",
+      "ok": true
+    },
+    {
+      "name": "safe package member candidate-v1/README.md",
+      "ok": true
+    },
+    {
+      "name": "member identity candidate-v1/README.md",
+      "ok": true
+    },
+    {
+      "name": "safe package member candidate-v1/THEORY_INTERVAL_SSE_20261221_ZH.md",
+      "ok": true
+    },
+    {
+      "name": "member identity candidate-v1/THEORY_INTERVAL_SSE_20261221_ZH.md",
+      "ok": true
+    },
+    {
+      "name": "safe package member candidate-v1/source-v1/check_interval_sse_v1.py",
+      "ok": true
+    },
+    {
+      "name": "member identity candidate-v1/source-v1/check_interval_sse_v1.py",
+      "ok": true
+    },
+    {
+      "name": "safe package member candidate-v1/source-v1/interval_sse_v1.rs",
+      "ok": true
+    },
+    {
+      "name": "member identity candidate-v1/source-v1/interval_sse_v1.rs",
+      "ok": true
+    },
+    {
+      "name": "safe package member candidate-v2/EXECUTION_PLAN_V1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity candidate-v2/EXECUTION_PLAN_V1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member candidate-v2/FREEZE.json",
+      "ok": true
+    },
+    {
+      "name": "member identity candidate-v2/FREEZE.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member candidate-v2/PACKAGE_MANIFEST.json",
+      "ok": true
+    },
+    {
+      "name": "member identity candidate-v2/PACKAGE_MANIFEST.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member candidate-v2/PROTOCOL_INTERVAL_SSE_V1.md",
+      "ok": true
+    },
+    {
+      "name": "member identity candidate-v2/PROTOCOL_INTERVAL_SSE_V1.md",
+      "ok": true
+    },
+    {
+      "name": "safe package member candidate-v2/README.md",
+      "ok": true
+    },
+    {
+      "name": "member identity candidate-v2/README.md",
+      "ok": true
+    },
+    {
+      "name": "safe package member candidate-v2/REVIEW_REVISION_V2.md",
+      "ok": true
+    },
+    {
+      "name": "member identity candidate-v2/REVIEW_REVISION_V2.md",
+      "ok": true
+    },
+    {
+      "name": "safe package member candidate-v2/THEORY_INTERVAL_SSE_20261221_ZH.md",
+      "ok": true
+    },
+    {
+      "name": "member identity candidate-v2/THEORY_INTERVAL_SSE_20261221_ZH.md",
+      "ok": true
+    },
+    {
+      "name": "safe package member candidate-v2/V1_TO_V2.patch",
+      "ok": true
+    },
+    {
+      "name": "member identity candidate-v2/V1_TO_V2.patch",
+      "ok": true
+    },
+    {
+      "name": "safe package member candidate-v2/source-v1/check_interval_sse_v1.py",
+      "ok": true
+    },
+    {
+      "name": "member identity candidate-v2/source-v1/check_interval_sse_v1.py",
+      "ok": true
+    },
+    {
+      "name": "safe package member candidate-v2/source-v1/interval_sse_v1.rs",
+      "ok": true
+    },
+    {
+      "name": "member identity candidate-v2/source-v1/interval_sse_v1.rs",
+      "ok": true
+    },
+    {
+      "name": "safe package member compile-and-binding/MIRROR_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "member identity compile-and-binding/MIRROR_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member compile-and-binding/TRANSFER.stderr",
+      "ok": true
+    },
+    {
+      "name": "member identity compile-and-binding/TRANSFER.stderr",
+      "ok": true
+    },
+    {
+      "name": "safe package member compile-and-binding/TRANSFER.stdout",
+      "ok": true
+    },
+    {
+      "name": "member identity compile-and-binding/TRANSFER.stdout",
+      "ok": true
+    },
+    {
+      "name": "safe package member compile-and-binding/build-v1-codegen1/ELF_RUNTIME_PIN_V1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity compile-and-binding/build-v1-codegen1/ELF_RUNTIME_PIN_V1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member compile-and-binding/build-v1-codegen1/RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "member identity compile-and-binding/build-v1-codegen1/RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member compile-and-binding/build-v1-codegen1/START.json",
+      "ok": true
+    },
+    {
+      "name": "member identity compile-and-binding/build-v1-codegen1/START.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member compile-and-binding/build-v1-codegen1/compile.PROCESS_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "member identity compile-and-binding/build-v1-codegen1/compile.PROCESS_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member compile-and-binding/build-v1-codegen1/compile.stderr",
+      "ok": true
+    },
+    {
+      "name": "member identity compile-and-binding/build-v1-codegen1/compile.stderr",
+      "ok": true
+    },
+    {
+      "name": "safe package member compile-and-binding/build-v1-codegen1/compile.stdout",
+      "ok": true
+    },
+    {
+      "name": "member identity compile-and-binding/build-v1-codegen1/compile.stdout",
+      "ok": true
+    },
+    {
+      "name": "safe package member compile-and-binding/build-v1-codegen1/interval_sse_v1",
+      "ok": true
+    },
+    {
+      "name": "member identity compile-and-binding/build-v1-codegen1/interval_sse_v1",
+      "ok": true
+    },
+    {
+      "name": "safe package member compile-and-binding/build-v1-codegen1/loader_metadata.PROCESS_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "member identity compile-and-binding/build-v1-codegen1/loader_metadata.PROCESS_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member compile-and-binding/build-v1-codegen1/loader_metadata.stderr",
+      "ok": true
+    },
+    {
+      "name": "member identity compile-and-binding/build-v1-codegen1/loader_metadata.stderr",
+      "ok": true
+    },
+    {
+      "name": "safe package member compile-and-binding/build-v1-codegen1/loader_metadata.stdout",
+      "ok": true
+    },
+    {
+      "name": "member identity compile-and-binding/build-v1-codegen1/loader_metadata.stdout",
+      "ok": true
+    },
+    {
+      "name": "safe package member compile-and-binding/qualification-binding-v1/BINDING.json",
+      "ok": true
+    },
+    {
+      "name": "member identity compile-and-binding/qualification-binding-v1/BINDING.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member compile-and-binding/qualification-binding-v1/COMPILE_AUTHORITY_V1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity compile-and-binding/qualification-binding-v1/COMPILE_AUTHORITY_V1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member compile-and-binding/qualification-binding-v1/COMPILE_START_NATIVE_V1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity compile-and-binding/qualification-binding-v1/COMPILE_START_NATIVE_V1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member compile-and-binding/qualification-binding-v1/H_REQUEST_QUALIFY_V1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity compile-and-binding/qualification-binding-v1/H_REQUEST_QUALIFY_V1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member compile-and-binding/qualification-binding-v1/PREPARATION_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "member identity compile-and-binding/qualification-binding-v1/PREPARATION_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member control-v1/COMPILE_ONCE_V1.py",
+      "ok": true
+    },
+    {
+      "name": "member identity control-v1/COMPILE_ONCE_V1.py",
+      "ok": true
+    },
+    {
+      "name": "safe package member control-v1/CONTROL_MANIFEST.json",
+      "ok": true
+    },
+    {
+      "name": "member identity control-v1/CONTROL_MANIFEST.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member control-v1/FREEZE_RUNTIME_RECOVERY_V2.py",
+      "ok": true
+    },
+    {
+      "name": "member identity control-v1/FREEZE_RUNTIME_RECOVERY_V2.py",
+      "ok": true
+    },
+    {
+      "name": "safe package member control-v1/H_REQUEST_COMPILE_V1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity control-v1/H_REQUEST_COMPILE_V1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member control-v1/H_REQUEST_QUALIFY_TEMPLATE_V1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity control-v1/H_REQUEST_QUALIFY_TEMPLATE_V1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member control-v1/QUALIFY_ONCE_V1.py",
+      "ok": true
+    },
+    {
+      "name": "member identity control-v1/QUALIFY_ONCE_V1.py",
+      "ok": true
+    },
+    {
+      "name": "safe package member control-v1/README_20261221_ZH.md",
+      "ok": true
+    },
+    {
+      "name": "member identity control-v1/README_20261221_ZH.md",
+      "ok": true
+    },
+    {
+      "name": "safe package member control-v1/runner_common_v1.py",
+      "ok": true
+    },
+    {
+      "name": "member identity control-v1/runner_common_v1.py",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/MIRROR_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/MIRROR_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/TRANSFER.stderr",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/TRANSFER.stderr",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/TRANSFER.stdout",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/TRANSFER.stdout",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/authority-v1/COMPILE_AUTHORITY_NATIVE.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/authority-v1/COMPILE_AUTHORITY_NATIVE.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/authority-v1/COMPILE_START_NATIVE.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/authority-v1/COMPILE_START_NATIVE.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/authority-v1/PROCESS_LIST_REFUSAL_TOOL_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/authority-v1/PROCESS_LIST_REFUSAL_TOOL_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/authority-v1/QUALIFY_AUTHORITY_NATIVE.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/authority-v1/QUALIFY_AUTHORITY_NATIVE.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/authority-v1/QUALIFY_START_NATIVE.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/authority-v1/QUALIFY_START_NATIVE.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/START.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/START.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/checker-output/RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/checker-output/RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/checker-output/cell_4/SELECTED_BOUND.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/checker-output/cell_4/SELECTED_BOUND.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/checker-output/cell_4/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/checker-output/cell_4/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/checker-output/cell_4/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/checker-output/cell_4/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/checker-output/cell_4/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/checker-output/cell_4/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/checker-output/cell_4/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/checker-output/cell_4/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/checker-output/cell_5/SELECTED_BOUND.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/checker-output/cell_5/SELECTED_BOUND.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/checker-output/cell_5/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/checker-output/cell_5/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/checker-output/cell_5/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/checker-output/cell_5/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/checker-output/cell_5/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/checker-output/cell_5/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/checker-output/cell_5/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/checker-output/cell_5/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/checker-output/cell_6/SELECTED_BOUND.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/checker-output/cell_6/SELECTED_BOUND.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/checker-output/cell_6/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/checker-output/cell_6/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/checker-output/cell_6/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/checker-output/cell_6/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/checker-output/cell_6/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/checker-output/cell_6/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/checker-output/cell_6/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/checker-output/cell_6/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/checker-output/cell_7/SELECTED_BOUND.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/checker-output/cell_7/SELECTED_BOUND.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/checker-output/cell_7/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/checker-output/cell_7/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/checker-output/cell_7/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/checker-output/cell_7/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/checker-output/cell_7/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/checker-output/cell_7/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/checker-output/cell_7/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/checker-output/cell_7/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/exact_reference_checker.PROCESS_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/exact_reference_checker.PROCESS_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/exact_reference_checker.stderr",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/exact_reference_checker.stderr",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/exact_reference_checker.stdout",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/exact_reference_checker.stdout",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/interval_core.PROCESS_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/interval_core.PROCESS_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/interval_core.stderr",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/interval_core.stderr",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/interval_core.stdout",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/interval_core.stdout",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/STAGES.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/STAGES.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_4/mask_0.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_4/mask_0.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_4/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_4/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_4/mask_1.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_4/mask_1.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_4/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_4/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_4/mask_2.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_4/mask_2.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_4/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_4/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_4/mask_3.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_4/mask_3.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_4/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_4/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_5/mask_0.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_5/mask_0.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_5/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_5/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_5/mask_1.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_5/mask_1.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_5/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_5/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_5/mask_2.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_5/mask_2.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_5/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_5/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_5/mask_3.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_5/mask_3.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_5/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_5/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_6/mask_0.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_6/mask_0.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_6/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_6/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_6/mask_1.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_6/mask_1.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_6/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_6/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_6/mask_2.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_6/mask_2.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_6/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_6/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_6/mask_3.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_6/mask_3.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_6/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_6/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_7/mask_0.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_7/mask_0.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_7/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_7/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_7/mask_1.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_7/mask_1.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_7/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_7/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_7/mask_2.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_7/mask_2.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_7/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_7/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_7/mask_3.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_7/mask_3.bounds.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member execution/qualification-v1/native-output/cell_7/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "member identity execution/qualification-v1/native-output/cell_7/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member independent-review/INDEPENDENT_INTERVAL_SSE_REVIEW_20261221_ZH.md",
+      "ok": true
+    },
+    {
+      "name": "member identity independent-review/INDEPENDENT_INTERVAL_SSE_REVIEW_20261221_ZH.md",
+      "ok": true
+    },
+    {
+      "name": "safe package member independent-review/PACKAGE_MANIFEST.json",
+      "ok": true
+    },
+    {
+      "name": "member identity independent-review/PACKAGE_MANIFEST.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member independent-review/SOURCE_PINS.json",
+      "ok": true
+    },
+    {
+      "name": "member identity independent-review/SOURCE_PINS.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member independent-review/STATIC_DELTA_CHECK.json",
+      "ok": true
+    },
+    {
+      "name": "member identity independent-review/STATIC_DELTA_CHECK.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member independent-review/inputs/v1/FREEZE.json",
+      "ok": true
+    },
+    {
+      "name": "member identity independent-review/inputs/v1/FREEZE.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member independent-review/inputs/v1/source-v1/interval_sse_v1.rs",
+      "ok": true
+    },
+    {
+      "name": "member identity independent-review/inputs/v1/source-v1/interval_sse_v1.rs",
+      "ok": true
+    },
+    {
+      "name": "safe package member independent-review/inputs/v2/EXECUTION_PLAN_V1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity independent-review/inputs/v2/EXECUTION_PLAN_V1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member independent-review/inputs/v2/FREEZE.json",
+      "ok": true
+    },
+    {
+      "name": "member identity independent-review/inputs/v2/FREEZE.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member independent-review/inputs/v2/PROTOCOL_INTERVAL_SSE_V1.md",
+      "ok": true
+    },
+    {
+      "name": "member identity independent-review/inputs/v2/PROTOCOL_INTERVAL_SSE_V1.md",
+      "ok": true
+    },
+    {
+      "name": "safe package member independent-review/inputs/v2/README.md",
+      "ok": true
+    },
+    {
+      "name": "member identity independent-review/inputs/v2/README.md",
+      "ok": true
+    },
+    {
+      "name": "safe package member independent-review/inputs/v2/REVIEW_REVISION_V2.md",
+      "ok": true
+    },
+    {
+      "name": "member identity independent-review/inputs/v2/REVIEW_REVISION_V2.md",
+      "ok": true
+    },
+    {
+      "name": "safe package member independent-review/inputs/v2/THEORY_INTERVAL_SSE_20261221_ZH.md",
+      "ok": true
+    },
+    {
+      "name": "member identity independent-review/inputs/v2/THEORY_INTERVAL_SSE_20261221_ZH.md",
+      "ok": true
+    },
+    {
+      "name": "safe package member independent-review/inputs/v2/V1_TO_V2.patch",
+      "ok": true
+    },
+    {
+      "name": "member identity independent-review/inputs/v2/V1_TO_V2.patch",
+      "ok": true
+    },
+    {
+      "name": "safe package member independent-review/inputs/v2/source-v1/check_interval_sse_v1.py",
+      "ok": true
+    },
+    {
+      "name": "member identity independent-review/inputs/v2/source-v1/check_interval_sse_v1.py",
+      "ok": true
+    },
+    {
+      "name": "safe package member independent-review/inputs/v2/source-v1/interval_sse_v1.rs",
+      "ok": true
+    },
+    {
+      "name": "member identity independent-review/inputs/v2/source-v1/interval_sse_v1.rs",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/INPUT_MANIFEST.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/INPUT_MANIFEST.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/coefficients/cell_4/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/coefficients/cell_4/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/coefficients/cell_4/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/coefficients/cell_4/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/coefficients/cell_4/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/coefficients/cell_4/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/coefficients/cell_4/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/coefficients/cell_4/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/coefficients/cell_5/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/coefficients/cell_5/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/coefficients/cell_5/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/coefficients/cell_5/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/coefficients/cell_5/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/coefficients/cell_5/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/coefficients/cell_5/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/coefficients/cell_5/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/coefficients/cell_6/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/coefficients/cell_6/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/coefficients/cell_6/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/coefficients/cell_6/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/coefficients/cell_6/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/coefficients/cell_6/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/coefficients/cell_6/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/coefficients/cell_6/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/coefficients/cell_7/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/coefficients/cell_7/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/coefficients/cell_7/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/coefficients/cell_7/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/coefficients/cell_7/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/coefficients/cell_7/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/coefficients/cell_7/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/coefficients/cell_7/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/ORIGINAL_EXACT_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/ORIGINAL_EXACT_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/ORIGINAL_INPUT_CLOSURE.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/ORIGINAL_INPUT_CLOSURE.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/ORIGINAL_NATIVE_CE_COMPARISON.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/ORIGINAL_NATIVE_CE_COMPARISON.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/ORIGINAL_NATIVE_CE_SUMMARY.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/ORIGINAL_NATIVE_CE_SUMMARY.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/ORIGINAL_QR_QUALIFICATION.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/ORIGINAL_QR_QUALIFICATION.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/ORIGINAL_QR_SOURCE_FREEZE.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/ORIGINAL_QR_SOURCE_FREEZE.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/exact/cell_4/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/exact/cell_4/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/exact/cell_4/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/exact/cell_4/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/exact/cell_4/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/exact/cell_4/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/exact/cell_4/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/exact/cell_4/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/exact/cell_4/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/exact/cell_4/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/exact/cell_5/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/exact/cell_5/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/exact/cell_5/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/exact/cell_5/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/exact/cell_5/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/exact/cell_5/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/exact/cell_5/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/exact/cell_5/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/exact/cell_5/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/exact/cell_5/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/exact/cell_6/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/exact/cell_6/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/exact/cell_6/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/exact/cell_6/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/exact/cell_6/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/exact/cell_6/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/exact/cell_6/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/exact/cell_6/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/exact/cell_6/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/exact/cell_6/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/exact/cell_7/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/exact/cell_7/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/exact/cell_7/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/exact/cell_7/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/exact/cell_7/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/exact/cell_7/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/exact/cell_7/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/exact/cell_7/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/reference/exact/cell_7/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/reference/exact/cell_7/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/rows/cell_4.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/rows/cell_4.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/rows/cell_5.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/rows/cell_5.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/rows/cell_6.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/rows/cell_6.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member input-bundle-v1/rows/cell_7.f64le",
+      "ok": true
+    },
+    {
+      "name": "member identity input-bundle-v1/rows/cell_7.f64le",
+      "ok": true
+    },
+    {
+      "name": "safe package member runtime/readiness-v1/CLOUD_CONTRACT_SCOPE.json",
+      "ok": true
+    },
+    {
+      "name": "member identity runtime/readiness-v1/CLOUD_CONTRACT_SCOPE.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member runtime/readiness-v1/COMPILER_RUNTIME_BASE_V1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity runtime/readiness-v1/COMPILER_RUNTIME_BASE_V1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member runtime/readiness-v1/PYTHON_RUNTIME_BASE_V1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity runtime/readiness-v1/PYTHON_RUNTIME_BASE_V1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member runtime/readiness-v1/RESOURCE_FACTS.json",
+      "ok": true
+    },
+    {
+      "name": "member identity runtime/readiness-v1/RESOURCE_FACTS.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member runtime/readiness-v1/RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "member identity runtime/readiness-v1/RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member runtime/readiness-v1/evaluate-colab.json",
+      "ok": true
+    },
+    {
+      "name": "member identity runtime/readiness-v1/evaluate-colab.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member runtime/readiness-v1/evaluate-kaggle.json",
+      "ok": true
+    },
+    {
+      "name": "member identity runtime/readiness-v1/evaluate-kaggle.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member runtime/readiness-v1/process-names.json",
+      "ok": true
+    },
+    {
+      "name": "member identity runtime/readiness-v1/process-names.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member runtime/readiness-v1/rustc-version.json",
+      "ok": true
+    },
+    {
+      "name": "member identity runtime/readiness-v1/rustc-version.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member runtime/runtime-v2/PYTHON_RUNTIME_PIN_V2.json",
+      "ok": true
+    },
+    {
+      "name": "member identity runtime/runtime-v2/PYTHON_RUNTIME_PIN_V2.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member runtime/runtime-v2/RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "member identity runtime/runtime-v2/RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member summary/SOURCE_GROUP_INVENTORY_V1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity summary/SOURCE_GROUP_INVENTORY_V1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member summary/WIDTH_AND_MARGIN_SUMMARY_V1.json",
+      "ok": true
+    },
+    {
+      "name": "member identity summary/WIDTH_AND_MARGIN_SUMMARY_V1.json",
+      "ok": true
+    },
+    {
+      "name": "safe package member transport-control-v1/0.stderr",
+      "ok": true
+    },
+    {
+      "name": "member identity transport-control-v1/0.stderr",
+      "ok": true
+    },
+    {
+      "name": "safe package member transport-control-v1/0.stdout",
+      "ok": true
+    },
+    {
+      "name": "member identity transport-control-v1/0.stdout",
+      "ok": true
+    },
+    {
+      "name": "safe package member transport-control-v1/1.stderr",
+      "ok": true
+    },
+    {
+      "name": "member identity transport-control-v1/1.stderr",
+      "ok": true
+    },
+    {
+      "name": "safe package member transport-control-v1/1.stdout",
+      "ok": true
+    },
+    {
+      "name": "member identity transport-control-v1/1.stdout",
+      "ok": true
+    },
+    {
+      "name": "safe package member transport-control-v1/2.stderr",
+      "ok": true
+    },
+    {
+      "name": "member identity transport-control-v1/2.stderr",
+      "ok": true
+    },
+    {
+      "name": "safe package member transport-control-v1/2.stdout",
+      "ok": true
+    },
+    {
+      "name": "member identity transport-control-v1/2.stdout",
+      "ok": true
+    },
+    {
+      "name": "safe package member transport-control-v1/RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "member identity transport-control-v1/RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "no duplicate package members",
+      "ok": true
+    },
+    {
+      "name": "complete actual regular file roster",
+      "ok": true
+    },
+    {
+      "name": "46 retained members plus input manifest",
+      "ok": true
+    },
+    {
+      "name": "available original prior manifest candidate",
+      "ok": true
+    },
+    {
+      "name": "available original prior manifest qr",
+      "ok": true
+    },
+    {
+      "name": "retained input identity rows/cell_4.f64le",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package rows/cell_4.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership rows/cell_4.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees rows/cell_4.f64le",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused rows/cell_4.f64le",
+      "ok": true
+    },
+    {
+      "name": "retained input identity coefficients/cell_4/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package coefficients/cell_4/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership coefficients/cell_4/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees coefficients/cell_4/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused coefficients/cell_4/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/exact/cell_4/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/exact/cell_4/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/exact/cell_4/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/exact/cell_4/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/exact/cell_4/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity coefficients/cell_4/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package coefficients/cell_4/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership coefficients/cell_4/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees coefficients/cell_4/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused coefficients/cell_4/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/exact/cell_4/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/exact/cell_4/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/exact/cell_4/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/exact/cell_4/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/exact/cell_4/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity coefficients/cell_4/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package coefficients/cell_4/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership coefficients/cell_4/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees coefficients/cell_4/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused coefficients/cell_4/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/exact/cell_4/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/exact/cell_4/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/exact/cell_4/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/exact/cell_4/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/exact/cell_4/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity coefficients/cell_4/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package coefficients/cell_4/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership coefficients/cell_4/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees coefficients/cell_4/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused coefficients/cell_4/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/exact/cell_4/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/exact/cell_4/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/exact/cell_4/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/exact/cell_4/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/exact/cell_4/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/exact/cell_4/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/exact/cell_4/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/exact/cell_4/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/exact/cell_4/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/exact/cell_4/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity rows/cell_5.f64le",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package rows/cell_5.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership rows/cell_5.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees rows/cell_5.f64le",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused rows/cell_5.f64le",
+      "ok": true
+    },
+    {
+      "name": "retained input identity coefficients/cell_5/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package coefficients/cell_5/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership coefficients/cell_5/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees coefficients/cell_5/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused coefficients/cell_5/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/exact/cell_5/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/exact/cell_5/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/exact/cell_5/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/exact/cell_5/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/exact/cell_5/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity coefficients/cell_5/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package coefficients/cell_5/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership coefficients/cell_5/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees coefficients/cell_5/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused coefficients/cell_5/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/exact/cell_5/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/exact/cell_5/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/exact/cell_5/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/exact/cell_5/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/exact/cell_5/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity coefficients/cell_5/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package coefficients/cell_5/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership coefficients/cell_5/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees coefficients/cell_5/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused coefficients/cell_5/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/exact/cell_5/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/exact/cell_5/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/exact/cell_5/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/exact/cell_5/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/exact/cell_5/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity coefficients/cell_5/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package coefficients/cell_5/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership coefficients/cell_5/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees coefficients/cell_5/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused coefficients/cell_5/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/exact/cell_5/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/exact/cell_5/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/exact/cell_5/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/exact/cell_5/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/exact/cell_5/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/exact/cell_5/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/exact/cell_5/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/exact/cell_5/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/exact/cell_5/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/exact/cell_5/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity rows/cell_6.f64le",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package rows/cell_6.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership rows/cell_6.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees rows/cell_6.f64le",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused rows/cell_6.f64le",
+      "ok": true
+    },
+    {
+      "name": "retained input identity coefficients/cell_6/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package coefficients/cell_6/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership coefficients/cell_6/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees coefficients/cell_6/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused coefficients/cell_6/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/exact/cell_6/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/exact/cell_6/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/exact/cell_6/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/exact/cell_6/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/exact/cell_6/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity coefficients/cell_6/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package coefficients/cell_6/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership coefficients/cell_6/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees coefficients/cell_6/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused coefficients/cell_6/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/exact/cell_6/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/exact/cell_6/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/exact/cell_6/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/exact/cell_6/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/exact/cell_6/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity coefficients/cell_6/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package coefficients/cell_6/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership coefficients/cell_6/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees coefficients/cell_6/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused coefficients/cell_6/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/exact/cell_6/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/exact/cell_6/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/exact/cell_6/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/exact/cell_6/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/exact/cell_6/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity coefficients/cell_6/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package coefficients/cell_6/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership coefficients/cell_6/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees coefficients/cell_6/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused coefficients/cell_6/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/exact/cell_6/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/exact/cell_6/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/exact/cell_6/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/exact/cell_6/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/exact/cell_6/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/exact/cell_6/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/exact/cell_6/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/exact/cell_6/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/exact/cell_6/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/exact/cell_6/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity rows/cell_7.f64le",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package rows/cell_7.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership rows/cell_7.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees rows/cell_7.f64le",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused rows/cell_7.f64le",
+      "ok": true
+    },
+    {
+      "name": "retained input identity coefficients/cell_7/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package coefficients/cell_7/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership coefficients/cell_7/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees coefficients/cell_7/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused coefficients/cell_7/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/exact/cell_7/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/exact/cell_7/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/exact/cell_7/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/exact/cell_7/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/exact/cell_7/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity coefficients/cell_7/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package coefficients/cell_7/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership coefficients/cell_7/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees coefficients/cell_7/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused coefficients/cell_7/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/exact/cell_7/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/exact/cell_7/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/exact/cell_7/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/exact/cell_7/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/exact/cell_7/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity coefficients/cell_7/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package coefficients/cell_7/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership coefficients/cell_7/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees coefficients/cell_7/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused coefficients/cell_7/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/exact/cell_7/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/exact/cell_7/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/exact/cell_7/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/exact/cell_7/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/exact/cell_7/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity coefficients/cell_7/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package coefficients/cell_7/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership coefficients/cell_7/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees coefficients/cell_7/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused coefficients/cell_7/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/exact/cell_7/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/exact/cell_7/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/exact/cell_7/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/exact/cell_7/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/exact/cell_7/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/exact/cell_7/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/exact/cell_7/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/exact/cell_7/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/exact/cell_7/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/exact/cell_7/SELECTION.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/ORIGINAL_INPUT_CLOSURE.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/ORIGINAL_INPUT_CLOSURE.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/ORIGINAL_INPUT_CLOSURE.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/ORIGINAL_INPUT_CLOSURE.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/ORIGINAL_INPUT_CLOSURE.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/ORIGINAL_QR_SOURCE_FREEZE.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/ORIGINAL_QR_SOURCE_FREEZE.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/ORIGINAL_QR_SOURCE_FREEZE.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/ORIGINAL_QR_SOURCE_FREEZE.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/ORIGINAL_QR_SOURCE_FREEZE.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/ORIGINAL_QR_QUALIFICATION.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/ORIGINAL_QR_QUALIFICATION.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/ORIGINAL_QR_QUALIFICATION.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/ORIGINAL_QR_QUALIFICATION.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/ORIGINAL_QR_QUALIFICATION.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/ORIGINAL_EXACT_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/ORIGINAL_EXACT_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest membership reference/ORIGINAL_EXACT_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "available prior original manifest agrees reference/ORIGINAL_EXACT_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/ORIGINAL_NATIVE_CE_COMPARISON.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/ORIGINAL_NATIVE_CE_COMPARISON.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/ORIGINAL_NATIVE_CE_COMPARISON.json",
+      "ok": true
+    },
+    {
+      "name": "retained input identity reference/ORIGINAL_NATIVE_CE_SUMMARY.json",
+      "ok": true
+    },
+    {
+      "name": "source names declared prior package reference/ORIGINAL_NATIVE_CE_SUMMARY.json",
+      "ok": true
+    },
+    {
+      "name": "direct original input bytes reused reference/ORIGINAL_NATIVE_CE_SUMMARY.json",
+      "ok": true
+    },
+    {
+      "name": "actual success scopes",
+      "ok": true
+    },
+    {
+      "name": "320 individually true uniquely named saved checks",
+      "ok": true
+    },
+    {
+      "name": "coverage and postcheck completed",
+      "ok": true
+    },
+    {
+      "name": "fixed face roster complete",
+      "ok": true
+    },
+    {
+      "name": "saved prior exact SSE unchanged 4/0",
+      "ok": true
+    },
+    {
+      "name": "same actual coefficient identity 4/0",
+      "ok": true
+    },
+    {
+      "name": "same feasibility class 4/0",
+      "ok": true
+    },
+    {
+      "name": "saved scalar enclosure 4/0",
+      "ok": true
+    },
+    {
+      "name": "saved scalar width and slack identities 4/0",
+      "ok": true
+    },
+    {
+      "name": "summary face fields 4/0",
+      "ok": true
+    },
+    {
+      "name": "saved prior exact SSE unchanged 4/1",
+      "ok": true
+    },
+    {
+      "name": "same actual coefficient identity 4/1",
+      "ok": true
+    },
+    {
+      "name": "same feasibility class 4/1",
+      "ok": true
+    },
+    {
+      "name": "saved scalar enclosure 4/1",
+      "ok": true
+    },
+    {
+      "name": "saved scalar width and slack identities 4/1",
+      "ok": true
+    },
+    {
+      "name": "summary face fields 4/1",
+      "ok": true
+    },
+    {
+      "name": "saved prior exact SSE unchanged 4/2",
+      "ok": true
+    },
+    {
+      "name": "same actual coefficient identity 4/2",
+      "ok": true
+    },
+    {
+      "name": "same feasibility class 4/2",
+      "ok": true
+    },
+    {
+      "name": "saved scalar enclosure 4/2",
+      "ok": true
+    },
+    {
+      "name": "saved scalar width and slack identities 4/2",
+      "ok": true
+    },
+    {
+      "name": "summary face fields 4/2",
+      "ok": true
+    },
+    {
+      "name": "saved prior exact SSE unchanged 4/3",
+      "ok": true
+    },
+    {
+      "name": "same actual coefficient identity 4/3",
+      "ok": true
+    },
+    {
+      "name": "same feasibility class 4/3",
+      "ok": true
+    },
+    {
+      "name": "saved scalar enclosure 4/3",
+      "ok": true
+    },
+    {
+      "name": "saved scalar width and slack identities 4/3",
+      "ok": true
+    },
+    {
+      "name": "summary face fields 4/3",
+      "ok": true
+    },
+    {
+      "name": "saved prior exact SSE unchanged 5/0",
+      "ok": true
+    },
+    {
+      "name": "same actual coefficient identity 5/0",
+      "ok": true
+    },
+    {
+      "name": "same feasibility class 5/0",
+      "ok": true
+    },
+    {
+      "name": "saved scalar enclosure 5/0",
+      "ok": true
+    },
+    {
+      "name": "saved scalar width and slack identities 5/0",
+      "ok": true
+    },
+    {
+      "name": "summary face fields 5/0",
+      "ok": true
+    },
+    {
+      "name": "saved prior exact SSE unchanged 5/1",
+      "ok": true
+    },
+    {
+      "name": "same actual coefficient identity 5/1",
+      "ok": true
+    },
+    {
+      "name": "same feasibility class 5/1",
+      "ok": true
+    },
+    {
+      "name": "saved scalar enclosure 5/1",
+      "ok": true
+    },
+    {
+      "name": "saved scalar width and slack identities 5/1",
+      "ok": true
+    },
+    {
+      "name": "summary face fields 5/1",
+      "ok": true
+    },
+    {
+      "name": "saved prior exact SSE unchanged 5/2",
+      "ok": true
+    },
+    {
+      "name": "same actual coefficient identity 5/2",
+      "ok": true
+    },
+    {
+      "name": "same feasibility class 5/2",
+      "ok": true
+    },
+    {
+      "name": "saved scalar enclosure 5/2",
+      "ok": true
+    },
+    {
+      "name": "saved scalar width and slack identities 5/2",
+      "ok": true
+    },
+    {
+      "name": "summary face fields 5/2",
+      "ok": true
+    },
+    {
+      "name": "saved prior exact SSE unchanged 5/3",
+      "ok": true
+    },
+    {
+      "name": "same actual coefficient identity 5/3",
+      "ok": true
+    },
+    {
+      "name": "same feasibility class 5/3",
+      "ok": true
+    },
+    {
+      "name": "saved scalar enclosure 5/3",
+      "ok": true
+    },
+    {
+      "name": "saved scalar width and slack identities 5/3",
+      "ok": true
+    },
+    {
+      "name": "summary face fields 5/3",
+      "ok": true
+    },
+    {
+      "name": "saved prior exact SSE unchanged 6/0",
+      "ok": true
+    },
+    {
+      "name": "same actual coefficient identity 6/0",
+      "ok": true
+    },
+    {
+      "name": "same feasibility class 6/0",
+      "ok": true
+    },
+    {
+      "name": "saved scalar enclosure 6/0",
+      "ok": true
+    },
+    {
+      "name": "saved scalar width and slack identities 6/0",
+      "ok": true
+    },
+    {
+      "name": "summary face fields 6/0",
+      "ok": true
+    },
+    {
+      "name": "saved prior exact SSE unchanged 6/1",
+      "ok": true
+    },
+    {
+      "name": "same actual coefficient identity 6/1",
+      "ok": true
+    },
+    {
+      "name": "same feasibility class 6/1",
+      "ok": true
+    },
+    {
+      "name": "saved scalar enclosure 6/1",
+      "ok": true
+    },
+    {
+      "name": "saved scalar width and slack identities 6/1",
+      "ok": true
+    },
+    {
+      "name": "summary face fields 6/1",
+      "ok": true
+    },
+    {
+      "name": "saved prior exact SSE unchanged 6/2",
+      "ok": true
+    },
+    {
+      "name": "same actual coefficient identity 6/2",
+      "ok": true
+    },
+    {
+      "name": "same feasibility class 6/2",
+      "ok": true
+    },
+    {
+      "name": "saved scalar enclosure 6/2",
+      "ok": true
+    },
+    {
+      "name": "saved scalar width and slack identities 6/2",
+      "ok": true
+    },
+    {
+      "name": "summary face fields 6/2",
+      "ok": true
+    },
+    {
+      "name": "saved prior exact SSE unchanged 6/3",
+      "ok": true
+    },
+    {
+      "name": "same actual coefficient identity 6/3",
+      "ok": true
+    },
+    {
+      "name": "same feasibility class 6/3",
+      "ok": true
+    },
+    {
+      "name": "saved scalar enclosure 6/3",
+      "ok": true
+    },
+    {
+      "name": "saved scalar width and slack identities 6/3",
+      "ok": true
+    },
+    {
+      "name": "summary face fields 6/3",
+      "ok": true
+    },
+    {
+      "name": "saved prior exact SSE unchanged 7/0",
+      "ok": true
+    },
+    {
+      "name": "same actual coefficient identity 7/0",
+      "ok": true
+    },
+    {
+      "name": "same feasibility class 7/0",
+      "ok": true
+    },
+    {
+      "name": "saved scalar enclosure 7/0",
+      "ok": true
+    },
+    {
+      "name": "saved scalar width and slack identities 7/0",
+      "ok": true
+    },
+    {
+      "name": "summary face fields 7/0",
+      "ok": true
+    },
+    {
+      "name": "saved prior exact SSE unchanged 7/1",
+      "ok": true
+    },
+    {
+      "name": "same actual coefficient identity 7/1",
+      "ok": true
+    },
+    {
+      "name": "same feasibility class 7/1",
+      "ok": true
+    },
+    {
+      "name": "saved scalar enclosure 7/1",
+      "ok": true
+    },
+    {
+      "name": "saved scalar width and slack identities 7/1",
+      "ok": true
+    },
+    {
+      "name": "summary face fields 7/1",
+      "ok": true
+    },
+    {
+      "name": "saved prior exact SSE unchanged 7/2",
+      "ok": true
+    },
+    {
+      "name": "same actual coefficient identity 7/2",
+      "ok": true
+    },
+    {
+      "name": "same feasibility class 7/2",
+      "ok": true
+    },
+    {
+      "name": "saved scalar enclosure 7/2",
+      "ok": true
+    },
+    {
+      "name": "saved scalar width and slack identities 7/2",
+      "ok": true
+    },
+    {
+      "name": "summary face fields 7/2",
+      "ok": true
+    },
+    {
+      "name": "saved prior exact SSE unchanged 7/3",
+      "ok": true
+    },
+    {
+      "name": "same actual coefficient identity 7/3",
+      "ok": true
+    },
+    {
+      "name": "same feasibility class 7/3",
+      "ok": true
+    },
+    {
+      "name": "saved scalar enclosure 7/3",
+      "ok": true
+    },
+    {
+      "name": "saved scalar width and slack identities 7/3",
+      "ok": true
+    },
+    {
+      "name": "summary face fields 7/3",
+      "ok": true
+    },
+    {
+      "name": "selected identity and no reselection 4",
+      "ok": true
+    },
+    {
+      "name": "prior lower and selected upper retained 4",
+      "ok": true
+    },
+    {
+      "name": "strict saved scalar margin 4",
+      "ok": true
+    },
+    {
+      "name": "summary selected fields 4",
+      "ok": true
+    },
+    {
+      "name": "selected identity and no reselection 5",
+      "ok": true
+    },
+    {
+      "name": "prior lower and selected upper retained 5",
+      "ok": true
+    },
+    {
+      "name": "strict saved scalar margin 5",
+      "ok": true
+    },
+    {
+      "name": "summary selected fields 5",
+      "ok": true
+    },
+    {
+      "name": "selected identity and no reselection 6",
+      "ok": true
+    },
+    {
+      "name": "prior lower and selected upper retained 6",
+      "ok": true
+    },
+    {
+      "name": "strict saved scalar margin 6",
+      "ok": true
+    },
+    {
+      "name": "summary selected fields 6",
+      "ok": true
+    },
+    {
+      "name": "selected identity and no reselection 7",
+      "ok": true
+    },
+    {
+      "name": "prior lower and selected upper retained 7",
+      "ok": true
+    },
+    {
+      "name": "strict saved scalar margin 7",
+      "ok": true
+    },
+    {
+      "name": "summary selected fields 7",
+      "ok": true
+    },
+    {
+      "name": "all native counts exact across saved records",
+      "ok": true
+    },
+    {
+      "name": "all source/runtime before-after records equal",
+      "ok": true
+    },
+    {
+      "name": "one core/checker and no models/solves/targets",
+      "ok": true
+    },
+    {
+      "name": "one compile no numerical calls",
+      "ok": true
+    },
+    {
+      "name": "actual compiled ELF reused",
+      "ok": true
+    },
+    {
+      "name": "native report references match bytes",
+      "ok": true
+    },
+    {
+      "name": "checker report references match bytes",
+      "ok": true
+    },
+    {
+      "name": "summary cost fields unchanged",
+      "ok": true
+    },
+    {
+      "name": "saved direct child receipts unchanged",
+      "ok": true
+    },
+    {
+      "name": "successful direct process receipts",
+      "ok": true
+    },
+    {
+      "name": "ten saved fp snapshots agree",
+      "ok": true
+    },
+    {
+      "name": "34 native and21 checker files",
+      "ok": true
+    }
+  ],
+  "record_checks_count": 764,
+  "faces": [
+    {
+      "cell": 4,
+      "mask": 0,
+      "enclosed": true,
+      "gain_feasible": false,
+      "saved_width_decimal": "9.5354835139005444943904876708984375E-12",
+      "saved_scalar_comparison_only": true,
+      "prior_sse_recomputed": false
+    },
+    {
+      "cell": 4,
+      "mask": 1,
+      "enclosed": true,
+      "gain_feasible": false,
+      "saved_width_decimal": "1.09867670516905491240322589874267578125E-11",
+      "saved_scalar_comparison_only": true,
+      "prior_sse_recomputed": false
+    },
+    {
+      "cell": 4,
+      "mask": 2,
+      "enclosed": true,
+      "gain_feasible": false,
+      "saved_width_decimal": "9.748646334628574550151824951171875E-12",
+      "saved_scalar_comparison_only": true,
+      "prior_sse_recomputed": false
+    },
+    {
+      "cell": 4,
+      "mask": 3,
+      "enclosed": true,
+      "gain_feasible": true,
+      "saved_width_decimal": "9.510614518148940987884998321533203125E-12",
+      "saved_scalar_comparison_only": true,
+      "prior_sse_recomputed": false
+    },
+    {
+      "cell": 5,
+      "mask": 0,
+      "enclosed": true,
+      "gain_feasible": false,
+      "saved_width_decimal": "9.1432639237609691917896270751953125E-11",
+      "saved_scalar_comparison_only": true,
+      "prior_sse_recomputed": false
+    },
+    {
+      "cell": 5,
+      "mask": 1,
+      "enclosed": true,
+      "gain_feasible": false,
+      "saved_width_decimal": "8.90167939360253512859344482421875E-11",
+      "saved_scalar_comparison_only": true,
+      "prior_sse_recomputed": false
+    },
+    {
+      "cell": 5,
+      "mask": 2,
+      "enclosed": true,
+      "gain_feasible": false,
+      "saved_width_decimal": "7.5715433922596275806427001953125E-11",
+      "saved_scalar_comparison_only": true,
+      "prior_sse_recomputed": false
+    },
+    {
+      "cell": 5,
+      "mask": 3,
+      "enclosed": true,
+      "gain_feasible": true,
+      "saved_width_decimal": "7.5573325375444255769252777099609375E-11",
+      "saved_scalar_comparison_only": true,
+      "prior_sse_recomputed": false
+    },
+    {
+      "cell": 6,
+      "mask": 0,
+      "enclosed": true,
+      "gain_feasible": false,
+      "saved_width_decimal": "8.76525518833659589290618896484375E-11",
+      "saved_scalar_comparison_only": true,
+      "prior_sse_recomputed": false
+    },
+    {
+      "cell": 6,
+      "mask": 1,
+      "enclosed": true,
+      "gain_feasible": true,
+      "saved_width_decimal": "4.73363570563378743827342987060546875E-11",
+      "saved_scalar_comparison_only": true,
+      "prior_sse_recomputed": false
+    },
+    {
+      "cell": 6,
+      "mask": 2,
+      "enclosed": true,
+      "gain_feasible": true,
+      "saved_width_decimal": "4.7151615945040248334407806396484375E-11",
+      "saved_scalar_comparison_only": true,
+      "prior_sse_recomputed": false
+    },
+    {
+      "cell": 6,
+      "mask": 3,
+      "enclosed": true,
+      "gain_feasible": true,
+      "saved_width_decimal": "4.76347850053571164608001708984375E-11",
+      "saved_scalar_comparison_only": true,
+      "prior_sse_recomputed": false
+    },
+    {
+      "cell": 7,
+      "mask": 0,
+      "enclosed": true,
+      "gain_feasible": false,
+      "saved_width_decimal": "8.00781663201632909476757049560546875E-11",
+      "saved_scalar_comparison_only": true,
+      "prior_sse_recomputed": false
+    },
+    {
+      "cell": 7,
+      "mask": 1,
+      "enclosed": true,
+      "gain_feasible": false,
+      "saved_width_decimal": "4.298073008612846024334430694580078125E-11",
+      "saved_scalar_comparison_only": true,
+      "prior_sse_recomputed": false
+    },
+    {
+      "cell": 7,
+      "mask": 2,
+      "enclosed": true,
+      "gain_feasible": false,
+      "saved_width_decimal": "3.996092345914803445339202880859375E-11",
+      "saved_scalar_comparison_only": true,
+      "prior_sse_recomputed": false
+    },
+    {
+      "cell": 7,
+      "mask": 3,
+      "enclosed": true,
+      "gain_feasible": true,
+      "saved_width_decimal": "4.03161948270280845463275909423828125E-11",
+      "saved_scalar_comparison_only": true,
+      "prior_sse_recomputed": false
+    }
+  ],
+  "selected": [
+    {
+      "cell": 4,
+      "mask": 3,
+      "strict": true,
+      "saved_margin_decimal": "2.5020898287443665846416297407399445472122672178347",
+      "old_lower_recomputed": false
+    },
+    {
+      "cell": 5,
+      "mask": 3,
+      "strict": true,
+      "saved_margin_decimal": "82.399427058345800715079560016352859171227544862111",
+      "old_lower_recomputed": false
+    },
+    {
+      "cell": 6,
+      "mask": 2,
+      "strict": true,
+      "saved_margin_decimal": "19.461416852251101600198554425645575117221023674773",
+      "old_lower_recomputed": false
+    },
+    {
+      "cell": 7,
+      "mask": 3,
+      "strict": true,
+      "saved_margin_decimal": "15.019191801748722207733393979041258051018243470994",
+      "old_lower_recomputed": false
+    }
+  ],
+  "saved_checks": {
+    "count": 320,
+    "all_true": true,
+    "unique_names": 320
+  },
+  "actual_native_counts": {
+    "input_row_values": 245760,
+    "input_coefficients": 368,
+    "cells_started": 4,
+    "cells_completed": 4,
+    "faces_started": 16,
+    "faces_completed": 16,
+    "residual_rows_completed": 40960,
+    "point_products": 942080,
+    "square_products": 81920,
+    "endpoint_adds": 1966080,
+    "endpoint_subtracts": 81920,
+    "next_down_calls": 2007040,
+    "next_up_calls": 2007040,
+    "zero_crossing_rows": 0,
+    "fp_environment_reads": 10,
+    "fp_probe_operations": 4,
+    "output_bound_values": 32
+  },
+  "actual_checker_counts": {
+    "binary64_endpoints_converted": 32,
+    "bytes_read": 2592706,
+    "bytes_written": 28946,
+    "cell_comparisons_completed": 4,
+    "endpoint_enclosures_checked": 16,
+    "face_comparisons_completed": 16,
+    "file_reads": 81,
+    "files_written": 20,
+    "post_bytes_read": 2592706,
+    "post_file_reads": 81,
+    "saved_coefficients_decoded": 368,
+    "saved_rational_records_decoded": 20,
+    "selected_strict_bounds_checked": 4,
+    "small_rational_subtracts": 52
+  },
+  "cost": {
+    "core": {
+      "argv": [
+        "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/build-v1-codegen1/interval_sse_v1",
+        "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/input-bundle-v1/rows",
+        "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/input-bundle-v1/coefficients",
+        "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/qualification-v1/native-output"
+      ],
+      "child_cpu_limit_seconds": 59,
+      "control_failure": null,
+      "cpu_seconds": 0.016992,
+      "exit_code": 0,
+      "log_bytes_seen": {
+        "stderr": 0,
+        "stdout": 0
+      },
+      "log_bytes_stored": {
+        "stderr": 0,
+        "stdout": 0
+      },
+      "logs_complete": true,
+      "name": "interval_core",
+      "peak_rss_kib": 13600,
+      "peak_rss_scope": "wait4 rusage for this direct child and waited descendants; not claimed simultaneous aggregate peak",
+      "pid": 3850460,
+      "stderr": "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/qualification-v1/interval_core.stderr",
+      "stdout": "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/qualification-v1/interval_core.stdout",
+      "system_cpu_seconds": 0.004248,
+      "timed_out": false,
+      "user_cpu_seconds": 0.012744,
+      "wall_seconds": 0.09638547105714679
+    },
+    "checker": {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/candidate-v2/source-v1/check_interval_sse_v1.py",
+        "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/input-bundle-v1",
+        "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/qualification-v1/native-output",
+        "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/qualification-v1/checker-output",
+        "6a218c38a1be149398d186f943992faa04e762c9cae02fd8af9e5c6c9d553eb5"
+      ],
+      "child_cpu_limit_seconds": 59,
+      "control_failure": null,
+      "cpu_seconds": 0.046647999999999995,
+      "exit_code": 0,
+      "log_bytes_seen": {
+        "stderr": 0,
+        "stdout": 0
+      },
+      "log_bytes_stored": {
+        "stderr": 0,
+        "stdout": 0
+      },
+      "logs_complete": true,
+      "name": "exact_reference_checker",
+      "peak_rss_kib": 24652,
+      "peak_rss_scope": "wait4 rusage for this direct child and waited descendants; not claimed simultaneous aggregate peak",
+      "pid": 3850463,
+      "stderr": "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/qualification-v1/exact_reference_checker.stderr",
+      "stdout": "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/qualification-v1/exact_reference_checker.stdout",
+      "system_cpu_seconds": 0.009718,
+      "timed_out": false,
+      "user_cpu_seconds": 0.03693,
+      "wall_seconds": 0.11326360586099327
+    },
+    "parent_work": [
+      {
+        "cpu_seconds": 0.029035737000000006,
+        "scope": "actual controller CPU/wall for this named block; not native child CPU",
+        "stage": "identity_precheck",
+        "wall_seconds": 0.029966508969664574
+      },
+      {
+        "cpu_seconds": 0.0007240839999999998,
+        "scope": "actual controller CPU/wall for this named block; not native child CPU",
+        "stage": "post_core_byte_and_ieee_record_check",
+        "wall_seconds": 0.0015800648834556341
+      },
+      {
+        "cpu_seconds": 0.031813602999999996,
+        "scope": "actual controller CPU/wall for this named block; not native child CPU",
+        "stage": "identity_postcheck",
+        "wall_seconds": 0.03133586491458118
+      }
+    ],
+    "q_managed": {
+      "cgroup_cpu_at_budget_initialization": 0.056834,
+      "cgroup_cpu_scope": "cumulative actual managed unit CPU since creation; includes interpreter/control startup",
+      "cgroup_cpu_seconds": 0.197568,
+      "cgroup_memory_peak_bytes": "35930112",
+      "completed_child_cpu_seconds": 0.06364,
+      "cpu_affinity": [
+        0
+      ],
+      "memory_peak_scope": "actual managed job cgroup since its creation; runner peak includes imports",
+      "nice": 19,
+      "runner_cpu_seconds": 0.076726657,
+      "runner_peak_rss_kib": 22984,
+      "wall_seconds": 0.2789481820072979
+    },
+    "native_instant_wall_seconds": 0.050114275,
+    "checker_internal_cpu_before_result": 0.013899553999999998,
+    "checker_internal_wall_before_result": 0.034550825133919716,
+    "compile": {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "codegen-units=1",
+        "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/candidate-v2/source-v1/interval_sse_v1.rs",
+        "-o",
+        "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/build-v1-codegen1/interval_sse_v1"
+      ],
+      "child_cpu_limit_seconds": 59,
+      "control_failure": null,
+      "cpu_seconds": 0.33432799999999996,
+      "exit_code": 0,
+      "log_bytes_seen": {
+        "stderr": 0,
+        "stdout": 0
+      },
+      "log_bytes_stored": {
+        "stderr": 0,
+        "stdout": 0
+      },
+      "logs_complete": true,
+      "name": "compile",
+      "peak_rss_kib": 143316,
+      "peak_rss_scope": "wait4 rusage for this direct child and waited descendants; not claimed simultaneous aggregate peak",
+      "pid": 3827513,
+      "stderr": "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/build-v1-codegen1/compile.stderr",
+      "stdout": "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/build-v1-codegen1/compile.stdout",
+      "system_cpu_seconds": 0.035248999999999996,
+      "timed_out": false,
+      "user_cpu_seconds": 0.299079,
+      "wall_seconds": 0.38606076990254223
+    },
+    "compile_managed": {
+      "cgroup_cpu_at_budget_initialization": 0.052639,
+      "cgroup_cpu_scope": "cumulative actual managed unit CPU since creation; includes interpreter/control startup",
+      "cgroup_cpu_seconds": 1.064429,
+      "cgroup_memory_peak_bytes": "375173120",
+      "completed_child_cpu_seconds": 0.33520799999999995,
+      "cpu_affinity": [
+        0
+      ],
+      "memory_peak_scope": "actual managed job cgroup since its creation; runner peak includes imports",
+      "nice": 19,
+      "runner_cpu_seconds": 0.674068745,
+      "runner_peak_rss_kib": 26376,
+      "wall_seconds": 1.4805743051692843
+    },
+    "prior_broader_exact_checker": {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/source-v1/check_f64_shared_qr_v1.py",
+        "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle",
+        "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native",
+        "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/exact-check"
+      ],
+      "child_cpu_limit_seconds": 59,
+      "control_failure": null,
+      "cpu_seconds": 0.41384099999999996,
+      "exit_code": 0,
+      "log_bytes_seen": {
+        "stderr": 0,
+        "stdout": 0
+      },
+      "log_bytes_stored": {
+        "stderr": 0,
+        "stdout": 0
+      },
+      "logs_complete": true,
+      "name": "exact-checker",
+      "peak_rss_kib": 24660,
+      "peak_rss_scope": "wait4 rusage for this direct child and waited descendants; not claimed simultaneous aggregate peak",
+      "pid": 3611028,
+      "stderr": "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/exact-checker.stderr",
+      "stdout": "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/exact-checker.stdout",
+      "system_cpu_seconds": 0.011767999999999999,
+      "timed_out": false,
+      "user_cpu_seconds": 0.40207299999999996,
+      "wall_seconds": 0.61132509005256
+    }
+  },
+  "authority_paths": [
+    "execution/authority-v1/COMPILE_AUTHORITY_NATIVE.json",
+    "execution/authority-v1/COMPILE_START_NATIVE.json",
+    "execution/authority-v1/PROCESS_LIST_REFUSAL_TOOL_RESULT.json",
+    "execution/authority-v1/QUALIFY_AUTHORITY_NATIVE.json",
+    "execution/authority-v1/QUALIFY_START_NATIVE.json"
+  ],
+  "original_exact_result_status": "QUALIFIED_SAVED_MOMENT_SSE",
+  "original_exact_result_top_keys": [
+    "CE_scope",
+    "actual_counts_before_control_output",
+    "all_four_selected_coefficients_same_original_bytes",
+    "candidate_generation_source",
+    "cells",
+    "checks",
+    "cost_scope",
+    "coverage_gate_reached",
+    "cpu_seconds_before_control_output",
+    "elapsed_wall_seconds_before_control_output",
+    "native_saved_counts",
+    "new_model_calls",
+    "new_solver_calls",
+    "new_target_calls",
+    "post_identity_rechecks_completed",
+    "read_identities",
+    "schema",
+    "stages",
+    "status",
+    "structural_error",
+    "tolerances"
+  ],
+  "new_numerical_program_calls": 0,
+  "new_sse_reconstruction_from_rows_or_moments": 0,
+  "new_lower_bound_computation": 0,
+  "source_unchanged": true
+}

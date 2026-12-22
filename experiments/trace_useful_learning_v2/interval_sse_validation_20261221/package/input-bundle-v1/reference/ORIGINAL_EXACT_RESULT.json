@@ -1,0 +1,5287 @@
+{
+  "CE_scope": "only identical complete model/input bytes can reference prior CE; otherwise CE unavailable; no new forward",
+  "actual_counts_before_control_output": {
+    "binary64_coefficients_decoded": 368,
+    "bytes_read": 10164792,
+    "bytes_written": 344299,
+    "cell_qualifications_completed": 4,
+    "delta_quadratic_evaluations": 16,
+    "dot_calls": 1184,
+    "dot_terms": 27232,
+    "face_qualifications_completed": 16,
+    "file_reads": 174,
+    "files_written": 20,
+    "fraction_results": 80172,
+    "full_moment_evaluations": 32,
+    "post_bytes_read": 8268667,
+    "post_file_reads": 118,
+    "rational_adds": 35744,
+    "rational_divisions": 16,
+    "rational_products": 38404,
+    "rational_subtracts": 1540
+  },
+  "all_four_selected_coefficients_same_original_bytes": false,
+  "candidate_generation_source": "separate binary64 QR process; this checker never supplies coefficients",
+  "cells": [
+    {
+      "cell": 4,
+      "same_selected_bytes": false,
+      "selected_SSE": {
+        "denominator": "1897137590064188545819787018382342682267975428761855001222473056385648716020711424",
+        "numerator": "30383141438518334108816224263166963126642700403114620708348614023891326459298976717"
+      },
+      "selected_coefficient_sha256": "0de646f7aea7a220f9648346c6bc3b9d2f27f2874bd4b973b1df75cc2dd5e90e",
+      "selected_mask": 3,
+      "upper_strictly_below_old_lower": true
+    },
+    {
+      "cell": 5,
+      "same_selected_bytes": false,
+      "selected_SSE": {
+        "denominator": "7770675568902916283677847627294075626569627356208558085007249638955617140820833992704",
+        "numerator": "1087279309203139161986656065085282208827278881031926724246885110683102929536021702112601"
+      },
+      "selected_coefficient_sha256": "0d84e1b79ec80c2b36fb055aab1319ccf1ef8f7899118e4491f537bd9d2e193b",
+      "selected_mask": 3,
+      "upper_strictly_below_old_lower": true
+    },
+    {
+      "cell": 6,
+      "same_selected_bytes": false,
+      "selected_SSE": {
+        "denominator": "237142198758023568227473377297792835283496928595231875152809132048206089502588928",
+        "numerator": "18440507847371508592195200141351393450479132072559846158758409413555482769726883771"
+      },
+      "selected_coefficient_sha256": "9f85fcd1cb0e300db45eaf91faff7bd2b3182d4d802728f1f258af4ca5312c47",
+      "selected_mask": 2,
+      "upper_strictly_below_old_lower": true
+    },
+    {
+      "cell": 7,
+      "same_selected_bytes": false,
+      "selected_SSE": {
+        "denominator": "948568795032094272909893509191171341133987714380927500611236528192824358010355712",
+        "numerator": "59253479761708370673455940567328972665200221813615659060780580548605612939410256827"
+      },
+      "selected_coefficient_sha256": "8ece9ab4fafc837da2ac34995ff475216887e74a9475f52a1ce4241b6c899985",
+      "selected_mask": 3,
+      "upper_strictly_below_old_lower": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "frozen input closure SHA",
+      "ok": true
+    },
+    {
+      "name": "byte-only input closure",
+      "ok": true
+    },
+    {
+      "name": "bounded exact closure member count",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/frozen-source/inputs/COLLOCATION_ROWS.f64le",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/frozen-source/inputs/COLLOCATION_ROWS.f64le",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/frozen-source/inputs/REGRESSION.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/frozen-source/inputs/REGRESSION.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/frozen-source/PROTOCOL_GAIN_FLOOR_SSE_V1.md",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/frozen-source/PROTOCOL_GAIN_FLOOR_SSE_V1.md",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/frozen-source/gain_floor_sse_v1.py",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/frozen-source/gain_floor_sse_v1.py",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/COUNTS.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/COUNTS.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/LAUNCH_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/LAUNCH_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/frozen-source/inputs/cell_4/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/frozen-source/inputs/cell_4/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_4/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_4/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_4/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_4/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_4/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_4/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_4/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_4/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_4/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_4/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_4/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_4/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_4/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_4/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_4/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_4/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_4/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_4/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_4/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_4/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_4/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_4/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_4/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_4/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_4/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_4/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_4/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_4/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/frozen-source/inputs/cell_5/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/frozen-source/inputs/cell_5/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_5/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_5/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_5/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_5/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_5/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_5/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_5/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_5/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_5/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_5/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_5/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_5/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_5/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_5/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_5/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_5/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_5/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_5/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_5/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_5/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_5/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_5/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_5/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_5/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_5/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_5/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_5/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_5/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/frozen-source/inputs/cell_6/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/frozen-source/inputs/cell_6/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_6/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_6/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_6/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_6/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_6/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_6/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_6/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_6/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_6/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_6/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_6/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_6/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_6/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_6/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_6/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_6/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_6/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_6/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_6/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_6/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_6/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_6/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_6/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_6/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_6/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_6/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_6/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_6/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/frozen-source/inputs/cell_7/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/frozen-source/inputs/cell_7/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_7/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_7/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_7/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_7/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_7/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_7/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_7/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_7/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_7/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_7/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_7/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_7/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_7/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_7/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_7/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_7/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_7/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_7/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_7/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_7/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_7/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_7/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_7/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_7/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_7/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_7/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path reference/original-sse/execution-v1/cell_7/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry reference/original-sse/execution-v1/cell_7/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path inputs/cell_4.f64le",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry inputs/cell_4.f64le",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path inputs/cell_5.f64le",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry inputs/cell_5.f64le",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path inputs/cell_6.f64le",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry inputs/cell_6.f64le",
+      "ok": true
+    },
+    {
+      "name": "distinct closure path inputs/cell_7.f64le",
+      "ok": true
+    },
+    {
+      "name": "bounded closure entry inputs/cell_7.f64le",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/PACKAGE_MANIFEST.json",
+      "ok": true
+    },
+    {
+      "name": "distinct original manifest entries",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/frozen-source/inputs/COLLOCATION_ROWS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/frozen-source/inputs/COLLOCATION_ROWS.f64le",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/inputs/COLLOCATION_ROWS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/frozen-source/inputs/REGRESSION.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/frozen-source/inputs/REGRESSION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/inputs/REGRESSION.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/frozen-source/PROTOCOL_GAIN_FLOOR_SSE_V1.md",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/frozen-source/PROTOCOL_GAIN_FLOOR_SSE_V1.md",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/PROTOCOL_GAIN_FLOOR_SSE_V1.md",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/frozen-source/gain_floor_sse_v1.py",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/frozen-source/gain_floor_sse_v1.py",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/gain_floor_sse_v1.py",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/COUNTS.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/COUNTS.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/COUNTS.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/LAUNCH_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/LAUNCH_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/LAUNCH_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/frozen-source/inputs/cell_4/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/frozen-source/inputs/cell_4/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/inputs/cell_4/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_4/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_4/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_4/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_4/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_4/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_4/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_4/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_4/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_4/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_4/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_4/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_4/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_4/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_4/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_4/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_4/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_4/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_4/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_4/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_4/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_4/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_4/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_4/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_4/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_4/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_4/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_4/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_4/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/frozen-source/inputs/cell_5/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/frozen-source/inputs/cell_5/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/inputs/cell_5/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_5/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_5/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_5/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_5/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_5/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_5/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_5/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_5/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_5/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_5/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_5/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_5/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_5/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_5/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_5/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_5/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_5/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_5/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_5/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_5/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_5/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_5/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_5/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_5/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_5/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_5/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_5/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_5/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/frozen-source/inputs/cell_6/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/frozen-source/inputs/cell_6/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/inputs/cell_6/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_6/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_6/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_6/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_6/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_6/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_6/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_6/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_6/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_6/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_6/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_6/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_6/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_6/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_6/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_6/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_6/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_6/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_6/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_6/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_6/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_6/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_6/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_6/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_6/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_6/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_6/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_6/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_6/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/frozen-source/inputs/cell_7/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/frozen-source/inputs/cell_7/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/inputs/cell_7/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_7/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_7/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_7/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_7/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_7/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_7/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_7/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_7/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_7/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_7/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_7/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_7/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_7/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_7/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_7/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_7/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_7/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_7/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_7/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_7/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_7/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_7/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_7/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_7/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_7/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_7/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "original prefix reference/original-sse/execution-v1/cell_7/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "original-to-closure identity reference/original-sse/execution-v1/cell_7/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "exact four input row identities",
+      "ok": true
+    },
+    {
+      "name": "packed input extent inputs/cell_4.f64le",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/inputs/cell_4.f64le",
+      "ok": true
+    },
+    {
+      "name": "packed input extent inputs/cell_5.f64le",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/inputs/cell_5.f64le",
+      "ok": true
+    },
+    {
+      "name": "packed input extent inputs/cell_6.f64le",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/inputs/cell_6.f64le",
+      "ok": true
+    },
+    {
+      "name": "packed input extent inputs/cell_7.f64le",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/inputs/cell_7.f64le",
+      "ok": true
+    },
+    {
+      "name": "native numerical output is complete",
+      "ok": true
+    },
+    {
+      "name": "native did not self-certify exact qualification",
+      "ok": true
+    },
+    {
+      "name": "native target/model/oracle call counts",
+      "ok": true
+    },
+    {
+      "name": "native actual coverage input_values",
+      "ok": true
+    },
+    {
+      "name": "native actual coverage qr_started",
+      "ok": true
+    },
+    {
+      "name": "native actual coverage qr_completed",
+      "ok": true
+    },
+    {
+      "name": "native actual coverage reflections",
+      "ok": true
+    },
+    {
+      "name": "native actual coverage long_rhs_started",
+      "ok": true
+    },
+    {
+      "name": "native actual coverage long_rhs_completed",
+      "ok": true
+    },
+    {
+      "name": "native actual coverage small_rhs_completed",
+      "ok": true
+    },
+    {
+      "name": "native actual coverage face_started",
+      "ok": true
+    },
+    {
+      "name": "native actual coverage face_completed",
+      "ok": true
+    },
+    {
+      "name": "native actual coverage residual_rows",
+      "ok": true
+    },
+    {
+      "name": "native actual coverage output_coefficients",
+      "ok": true
+    },
+    {
+      "name": "native complete cell 4",
+      "ok": true
+    },
+    {
+      "name": "native exponent arity cell 4",
+      "ok": true
+    },
+    {
+      "name": "native finite exponent range cell 4",
+      "ok": true
+    },
+    {
+      "name": "actual free permutation cell 4",
+      "ok": true
+    },
+    {
+      "name": "native row count cell 4",
+      "ok": true
+    },
+    {
+      "name": "no inverse formed cell 4",
+      "ok": true
+    },
+    {
+      "name": "projected tail extent cell 4",
+      "ok": true
+    },
+    {
+      "name": "projected tail finite cell 4",
+      "ok": true
+    },
+    {
+      "name": "scaled floor arity cell 4",
+      "ok": true
+    },
+    {
+      "name": "scaled floor finite cell 4 gain0",
+      "ok": true
+    },
+    {
+      "name": "scaled floor exact identity cell 4 gain0",
+      "ok": true
+    },
+    {
+      "name": "scaled floor finite cell 4 gain1",
+      "ok": true
+    },
+    {
+      "name": "scaled floor exact identity cell 4 gain1",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "moment exponent arity",
+      "ok": true
+    },
+    {
+      "name": "bounded integer moment exponents",
+      "ok": true
+    },
+    {
+      "name": "moment matrix shape",
+      "ok": true
+    },
+    {
+      "name": "moment RHS shape",
+      "ok": true
+    },
+    {
+      "name": "moment symmetry",
+      "ok": true
+    },
+    {
+      "name": "nonnegative target energy",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "original cell identity 4",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "old float extent c4m0",
+      "ok": true
+    },
+    {
+      "name": "oracle coefficient/rho/weight arity",
+      "ok": true
+    },
+    {
+      "name": "oracle floor identity",
+      "ok": true
+    },
+    {
+      "name": "oracle active equalities",
+      "ok": true
+    },
+    {
+      "name": "oracle SSE exact c4m0",
+      "ok": true
+    },
+    {
+      "name": "oracle scaled weights exact c4m0",
+      "ok": true
+    },
+    {
+      "name": "oracle rho exact c4m0",
+      "ok": true
+    },
+    {
+      "name": "oracle face stationarity c4m0",
+      "ok": true
+    },
+    {
+      "name": "coefficient extent /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "finite coefficients /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "saved diagnostic coefficient bits c4m0",
+      "ok": true
+    },
+    {
+      "name": "actual active equality bits c4m0",
+      "ok": true
+    },
+    {
+      "name": "gain diagnostic exact c4m0",
+      "ok": true
+    },
+    {
+      "name": "same face feasibility class c4m0",
+      "ok": true
+    },
+    {
+      "name": "same-face exact quadratic identity c4m0",
+      "ok": true
+    },
+    {
+      "name": "nonnegative exact face excess c4m0",
+      "ok": true
+    },
+    {
+      "name": "frozen exact face excess budget c4m0",
+      "ok": true
+    },
+    {
+      "name": "frozen scaled free residual budget c4m0",
+      "ok": true
+    },
+    {
+      "name": "nonnegative actual SSE c4m0",
+      "ok": true
+    },
+    {
+      "name": "old finite binary64 c4m0",
+      "ok": true
+    },
+    {
+      "name": "old float record arity c4m0",
+      "ok": true
+    },
+    {
+      "name": "old coefficient exact record c4m0",
+      "ok": true
+    },
+    {
+      "name": "old coefficient hex record c4m0",
+      "ok": true
+    },
+    {
+      "name": "oracle exact KKT record c4m0",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "old float extent c4m1",
+      "ok": true
+    },
+    {
+      "name": "oracle coefficient/rho/weight arity",
+      "ok": true
+    },
+    {
+      "name": "oracle floor identity",
+      "ok": true
+    },
+    {
+      "name": "oracle active equalities",
+      "ok": true
+    },
+    {
+      "name": "oracle SSE exact c4m1",
+      "ok": true
+    },
+    {
+      "name": "oracle scaled weights exact c4m1",
+      "ok": true
+    },
+    {
+      "name": "oracle rho exact c4m1",
+      "ok": true
+    },
+    {
+      "name": "oracle face stationarity c4m1",
+      "ok": true
+    },
+    {
+      "name": "coefficient extent /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "finite coefficients /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "saved diagnostic coefficient bits c4m1",
+      "ok": true
+    },
+    {
+      "name": "actual active equality bits c4m1",
+      "ok": true
+    },
+    {
+      "name": "gain diagnostic exact c4m1",
+      "ok": true
+    },
+    {
+      "name": "same face feasibility class c4m1",
+      "ok": true
+    },
+    {
+      "name": "same-face exact quadratic identity c4m1",
+      "ok": true
+    },
+    {
+      "name": "nonnegative exact face excess c4m1",
+      "ok": true
+    },
+    {
+      "name": "frozen exact face excess budget c4m1",
+      "ok": true
+    },
+    {
+      "name": "frozen scaled free residual budget c4m1",
+      "ok": true
+    },
+    {
+      "name": "nonnegative actual SSE c4m1",
+      "ok": true
+    },
+    {
+      "name": "old finite binary64 c4m1",
+      "ok": true
+    },
+    {
+      "name": "old float record arity c4m1",
+      "ok": true
+    },
+    {
+      "name": "old coefficient exact record c4m1",
+      "ok": true
+    },
+    {
+      "name": "old coefficient hex record c4m1",
+      "ok": true
+    },
+    {
+      "name": "oracle exact KKT record c4m1",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "old float extent c4m2",
+      "ok": true
+    },
+    {
+      "name": "oracle coefficient/rho/weight arity",
+      "ok": true
+    },
+    {
+      "name": "oracle floor identity",
+      "ok": true
+    },
+    {
+      "name": "oracle active equalities",
+      "ok": true
+    },
+    {
+      "name": "oracle SSE exact c4m2",
+      "ok": true
+    },
+    {
+      "name": "oracle scaled weights exact c4m2",
+      "ok": true
+    },
+    {
+      "name": "oracle rho exact c4m2",
+      "ok": true
+    },
+    {
+      "name": "oracle face stationarity c4m2",
+      "ok": true
+    },
+    {
+      "name": "coefficient extent /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "finite coefficients /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "saved diagnostic coefficient bits c4m2",
+      "ok": true
+    },
+    {
+      "name": "actual active equality bits c4m2",
+      "ok": true
+    },
+    {
+      "name": "gain diagnostic exact c4m2",
+      "ok": true
+    },
+    {
+      "name": "same face feasibility class c4m2",
+      "ok": true
+    },
+    {
+      "name": "same-face exact quadratic identity c4m2",
+      "ok": true
+    },
+    {
+      "name": "nonnegative exact face excess c4m2",
+      "ok": true
+    },
+    {
+      "name": "frozen exact face excess budget c4m2",
+      "ok": true
+    },
+    {
+      "name": "frozen scaled free residual budget c4m2",
+      "ok": true
+    },
+    {
+      "name": "nonnegative actual SSE c4m2",
+      "ok": true
+    },
+    {
+      "name": "old finite binary64 c4m2",
+      "ok": true
+    },
+    {
+      "name": "old float record arity c4m2",
+      "ok": true
+    },
+    {
+      "name": "old coefficient exact record c4m2",
+      "ok": true
+    },
+    {
+      "name": "old coefficient hex record c4m2",
+      "ok": true
+    },
+    {
+      "name": "oracle exact KKT record c4m2",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "old float extent c4m3",
+      "ok": true
+    },
+    {
+      "name": "oracle coefficient/rho/weight arity",
+      "ok": true
+    },
+    {
+      "name": "oracle floor identity",
+      "ok": true
+    },
+    {
+      "name": "oracle active equalities",
+      "ok": true
+    },
+    {
+      "name": "oracle SSE exact c4m3",
+      "ok": true
+    },
+    {
+      "name": "oracle scaled weights exact c4m3",
+      "ok": true
+    },
+    {
+      "name": "oracle rho exact c4m3",
+      "ok": true
+    },
+    {
+      "name": "oracle face stationarity c4m3",
+      "ok": true
+    },
+    {
+      "name": "coefficient extent /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "finite coefficients /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "saved diagnostic coefficient bits c4m3",
+      "ok": true
+    },
+    {
+      "name": "actual active equality bits c4m3",
+      "ok": true
+    },
+    {
+      "name": "gain diagnostic exact c4m3",
+      "ok": true
+    },
+    {
+      "name": "same face feasibility class c4m3",
+      "ok": true
+    },
+    {
+      "name": "same-face exact quadratic identity c4m3",
+      "ok": true
+    },
+    {
+      "name": "nonnegative exact face excess c4m3",
+      "ok": true
+    },
+    {
+      "name": "frozen exact face excess budget c4m3",
+      "ok": true
+    },
+    {
+      "name": "frozen scaled free residual budget c4m3",
+      "ok": true
+    },
+    {
+      "name": "nonnegative actual SSE c4m3",
+      "ok": true
+    },
+    {
+      "name": "old finite binary64 c4m3",
+      "ok": true
+    },
+    {
+      "name": "old float record arity c4m3",
+      "ok": true
+    },
+    {
+      "name": "old coefficient exact record c4m3",
+      "ok": true
+    },
+    {
+      "name": "old coefficient hex record c4m3",
+      "ok": true
+    },
+    {
+      "name": "oracle exact KKT record c4m3",
+      "ok": true
+    },
+    {
+      "name": "at least one actual feasible face cell 4",
+      "ok": true
+    },
+    {
+      "name": "same original selected face cell 4",
+      "ok": true
+    },
+    {
+      "name": "actual upper strictly below original lower cell 4",
+      "ok": true
+    },
+    {
+      "name": "native complete cell 5",
+      "ok": true
+    },
+    {
+      "name": "native exponent arity cell 5",
+      "ok": true
+    },
+    {
+      "name": "native finite exponent range cell 5",
+      "ok": true
+    },
+    {
+      "name": "actual free permutation cell 5",
+      "ok": true
+    },
+    {
+      "name": "native row count cell 5",
+      "ok": true
+    },
+    {
+      "name": "no inverse formed cell 5",
+      "ok": true
+    },
+    {
+      "name": "projected tail extent cell 5",
+      "ok": true
+    },
+    {
+      "name": "projected tail finite cell 5",
+      "ok": true
+    },
+    {
+      "name": "scaled floor arity cell 5",
+      "ok": true
+    },
+    {
+      "name": "scaled floor finite cell 5 gain0",
+      "ok": true
+    },
+    {
+      "name": "scaled floor exact identity cell 5 gain0",
+      "ok": true
+    },
+    {
+      "name": "scaled floor finite cell 5 gain1",
+      "ok": true
+    },
+    {
+      "name": "scaled floor exact identity cell 5 gain1",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "moment exponent arity",
+      "ok": true
+    },
+    {
+      "name": "bounded integer moment exponents",
+      "ok": true
+    },
+    {
+      "name": "moment matrix shape",
+      "ok": true
+    },
+    {
+      "name": "moment RHS shape",
+      "ok": true
+    },
+    {
+      "name": "moment symmetry",
+      "ok": true
+    },
+    {
+      "name": "nonnegative target energy",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "original cell identity 5",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "old float extent c5m0",
+      "ok": true
+    },
+    {
+      "name": "oracle coefficient/rho/weight arity",
+      "ok": true
+    },
+    {
+      "name": "oracle floor identity",
+      "ok": true
+    },
+    {
+      "name": "oracle active equalities",
+      "ok": true
+    },
+    {
+      "name": "oracle SSE exact c5m0",
+      "ok": true
+    },
+    {
+      "name": "oracle scaled weights exact c5m0",
+      "ok": true
+    },
+    {
+      "name": "oracle rho exact c5m0",
+      "ok": true
+    },
+    {
+      "name": "oracle face stationarity c5m0",
+      "ok": true
+    },
+    {
+      "name": "coefficient extent /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "finite coefficients /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "saved diagnostic coefficient bits c5m0",
+      "ok": true
+    },
+    {
+      "name": "actual active equality bits c5m0",
+      "ok": true
+    },
+    {
+      "name": "gain diagnostic exact c5m0",
+      "ok": true
+    },
+    {
+      "name": "same face feasibility class c5m0",
+      "ok": true
+    },
+    {
+      "name": "same-face exact quadratic identity c5m0",
+      "ok": true
+    },
+    {
+      "name": "nonnegative exact face excess c5m0",
+      "ok": true
+    },
+    {
+      "name": "frozen exact face excess budget c5m0",
+      "ok": true
+    },
+    {
+      "name": "frozen scaled free residual budget c5m0",
+      "ok": true
+    },
+    {
+      "name": "nonnegative actual SSE c5m0",
+      "ok": true
+    },
+    {
+      "name": "old finite binary64 c5m0",
+      "ok": true
+    },
+    {
+      "name": "old float record arity c5m0",
+      "ok": true
+    },
+    {
+      "name": "old coefficient exact record c5m0",
+      "ok": true
+    },
+    {
+      "name": "old coefficient hex record c5m0",
+      "ok": true
+    },
+    {
+      "name": "oracle exact KKT record c5m0",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "old float extent c5m1",
+      "ok": true
+    },
+    {
+      "name": "oracle coefficient/rho/weight arity",
+      "ok": true
+    },
+    {
+      "name": "oracle floor identity",
+      "ok": true
+    },
+    {
+      "name": "oracle active equalities",
+      "ok": true
+    },
+    {
+      "name": "oracle SSE exact c5m1",
+      "ok": true
+    },
+    {
+      "name": "oracle scaled weights exact c5m1",
+      "ok": true
+    },
+    {
+      "name": "oracle rho exact c5m1",
+      "ok": true
+    },
+    {
+      "name": "oracle face stationarity c5m1",
+      "ok": true
+    },
+    {
+      "name": "coefficient extent /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "finite coefficients /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "saved diagnostic coefficient bits c5m1",
+      "ok": true
+    },
+    {
+      "name": "actual active equality bits c5m1",
+      "ok": true
+    },
+    {
+      "name": "gain diagnostic exact c5m1",
+      "ok": true
+    },
+    {
+      "name": "same face feasibility class c5m1",
+      "ok": true
+    },
+    {
+      "name": "same-face exact quadratic identity c5m1",
+      "ok": true
+    },
+    {
+      "name": "nonnegative exact face excess c5m1",
+      "ok": true
+    },
+    {
+      "name": "frozen exact face excess budget c5m1",
+      "ok": true
+    },
+    {
+      "name": "frozen scaled free residual budget c5m1",
+      "ok": true
+    },
+    {
+      "name": "nonnegative actual SSE c5m1",
+      "ok": true
+    },
+    {
+      "name": "old finite binary64 c5m1",
+      "ok": true
+    },
+    {
+      "name": "old float record arity c5m1",
+      "ok": true
+    },
+    {
+      "name": "old coefficient exact record c5m1",
+      "ok": true
+    },
+    {
+      "name": "old coefficient hex record c5m1",
+      "ok": true
+    },
+    {
+      "name": "oracle exact KKT record c5m1",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "old float extent c5m2",
+      "ok": true
+    },
+    {
+      "name": "oracle coefficient/rho/weight arity",
+      "ok": true
+    },
+    {
+      "name": "oracle floor identity",
+      "ok": true
+    },
+    {
+      "name": "oracle active equalities",
+      "ok": true
+    },
+    {
+      "name": "oracle SSE exact c5m2",
+      "ok": true
+    },
+    {
+      "name": "oracle scaled weights exact c5m2",
+      "ok": true
+    },
+    {
+      "name": "oracle rho exact c5m2",
+      "ok": true
+    },
+    {
+      "name": "oracle face stationarity c5m2",
+      "ok": true
+    },
+    {
+      "name": "coefficient extent /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "finite coefficients /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "saved diagnostic coefficient bits c5m2",
+      "ok": true
+    },
+    {
+      "name": "actual active equality bits c5m2",
+      "ok": true
+    },
+    {
+      "name": "gain diagnostic exact c5m2",
+      "ok": true
+    },
+    {
+      "name": "same face feasibility class c5m2",
+      "ok": true
+    },
+    {
+      "name": "same-face exact quadratic identity c5m2",
+      "ok": true
+    },
+    {
+      "name": "nonnegative exact face excess c5m2",
+      "ok": true
+    },
+    {
+      "name": "frozen exact face excess budget c5m2",
+      "ok": true
+    },
+    {
+      "name": "frozen scaled free residual budget c5m2",
+      "ok": true
+    },
+    {
+      "name": "nonnegative actual SSE c5m2",
+      "ok": true
+    },
+    {
+      "name": "old finite binary64 c5m2",
+      "ok": true
+    },
+    {
+      "name": "old float record arity c5m2",
+      "ok": true
+    },
+    {
+      "name": "old coefficient exact record c5m2",
+      "ok": true
+    },
+    {
+      "name": "old coefficient hex record c5m2",
+      "ok": true
+    },
+    {
+      "name": "oracle exact KKT record c5m2",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "old float extent c5m3",
+      "ok": true
+    },
+    {
+      "name": "oracle coefficient/rho/weight arity",
+      "ok": true
+    },
+    {
+      "name": "oracle floor identity",
+      "ok": true
+    },
+    {
+      "name": "oracle active equalities",
+      "ok": true
+    },
+    {
+      "name": "oracle SSE exact c5m3",
+      "ok": true
+    },
+    {
+      "name": "oracle scaled weights exact c5m3",
+      "ok": true
+    },
+    {
+      "name": "oracle rho exact c5m3",
+      "ok": true
+    },
+    {
+      "name": "oracle face stationarity c5m3",
+      "ok": true
+    },
+    {
+      "name": "coefficient extent /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "finite coefficients /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "saved diagnostic coefficient bits c5m3",
+      "ok": true
+    },
+    {
+      "name": "actual active equality bits c5m3",
+      "ok": true
+    },
+    {
+      "name": "gain diagnostic exact c5m3",
+      "ok": true
+    },
+    {
+      "name": "same face feasibility class c5m3",
+      "ok": true
+    },
+    {
+      "name": "same-face exact quadratic identity c5m3",
+      "ok": true
+    },
+    {
+      "name": "nonnegative exact face excess c5m3",
+      "ok": true
+    },
+    {
+      "name": "frozen exact face excess budget c5m3",
+      "ok": true
+    },
+    {
+      "name": "frozen scaled free residual budget c5m3",
+      "ok": true
+    },
+    {
+      "name": "nonnegative actual SSE c5m3",
+      "ok": true
+    },
+    {
+      "name": "old finite binary64 c5m3",
+      "ok": true
+    },
+    {
+      "name": "old float record arity c5m3",
+      "ok": true
+    },
+    {
+      "name": "old coefficient exact record c5m3",
+      "ok": true
+    },
+    {
+      "name": "old coefficient hex record c5m3",
+      "ok": true
+    },
+    {
+      "name": "oracle exact KKT record c5m3",
+      "ok": true
+    },
+    {
+      "name": "at least one actual feasible face cell 5",
+      "ok": true
+    },
+    {
+      "name": "same original selected face cell 5",
+      "ok": true
+    },
+    {
+      "name": "actual upper strictly below original lower cell 5",
+      "ok": true
+    },
+    {
+      "name": "native complete cell 6",
+      "ok": true
+    },
+    {
+      "name": "native exponent arity cell 6",
+      "ok": true
+    },
+    {
+      "name": "native finite exponent range cell 6",
+      "ok": true
+    },
+    {
+      "name": "actual free permutation cell 6",
+      "ok": true
+    },
+    {
+      "name": "native row count cell 6",
+      "ok": true
+    },
+    {
+      "name": "no inverse formed cell 6",
+      "ok": true
+    },
+    {
+      "name": "projected tail extent cell 6",
+      "ok": true
+    },
+    {
+      "name": "projected tail finite cell 6",
+      "ok": true
+    },
+    {
+      "name": "scaled floor arity cell 6",
+      "ok": true
+    },
+    {
+      "name": "scaled floor finite cell 6 gain0",
+      "ok": true
+    },
+    {
+      "name": "scaled floor exact identity cell 6 gain0",
+      "ok": true
+    },
+    {
+      "name": "scaled floor finite cell 6 gain1",
+      "ok": true
+    },
+    {
+      "name": "scaled floor exact identity cell 6 gain1",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "moment exponent arity",
+      "ok": true
+    },
+    {
+      "name": "bounded integer moment exponents",
+      "ok": true
+    },
+    {
+      "name": "moment matrix shape",
+      "ok": true
+    },
+    {
+      "name": "moment RHS shape",
+      "ok": true
+    },
+    {
+      "name": "moment symmetry",
+      "ok": true
+    },
+    {
+      "name": "nonnegative target energy",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "original cell identity 6",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "old float extent c6m0",
+      "ok": true
+    },
+    {
+      "name": "oracle coefficient/rho/weight arity",
+      "ok": true
+    },
+    {
+      "name": "oracle floor identity",
+      "ok": true
+    },
+    {
+      "name": "oracle active equalities",
+      "ok": true
+    },
+    {
+      "name": "oracle SSE exact c6m0",
+      "ok": true
+    },
+    {
+      "name": "oracle scaled weights exact c6m0",
+      "ok": true
+    },
+    {
+      "name": "oracle rho exact c6m0",
+      "ok": true
+    },
+    {
+      "name": "oracle face stationarity c6m0",
+      "ok": true
+    },
+    {
+      "name": "coefficient extent /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "finite coefficients /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "saved diagnostic coefficient bits c6m0",
+      "ok": true
+    },
+    {
+      "name": "actual active equality bits c6m0",
+      "ok": true
+    },
+    {
+      "name": "gain diagnostic exact c6m0",
+      "ok": true
+    },
+    {
+      "name": "same face feasibility class c6m0",
+      "ok": true
+    },
+    {
+      "name": "same-face exact quadratic identity c6m0",
+      "ok": true
+    },
+    {
+      "name": "nonnegative exact face excess c6m0",
+      "ok": true
+    },
+    {
+      "name": "frozen exact face excess budget c6m0",
+      "ok": true
+    },
+    {
+      "name": "frozen scaled free residual budget c6m0",
+      "ok": true
+    },
+    {
+      "name": "nonnegative actual SSE c6m0",
+      "ok": true
+    },
+    {
+      "name": "old finite binary64 c6m0",
+      "ok": true
+    },
+    {
+      "name": "old float record arity c6m0",
+      "ok": true
+    },
+    {
+      "name": "old coefficient exact record c6m0",
+      "ok": true
+    },
+    {
+      "name": "old coefficient hex record c6m0",
+      "ok": true
+    },
+    {
+      "name": "oracle exact KKT record c6m0",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "old float extent c6m1",
+      "ok": true
+    },
+    {
+      "name": "oracle coefficient/rho/weight arity",
+      "ok": true
+    },
+    {
+      "name": "oracle floor identity",
+      "ok": true
+    },
+    {
+      "name": "oracle active equalities",
+      "ok": true
+    },
+    {
+      "name": "oracle SSE exact c6m1",
+      "ok": true
+    },
+    {
+      "name": "oracle scaled weights exact c6m1",
+      "ok": true
+    },
+    {
+      "name": "oracle rho exact c6m1",
+      "ok": true
+    },
+    {
+      "name": "oracle face stationarity c6m1",
+      "ok": true
+    },
+    {
+      "name": "coefficient extent /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "finite coefficients /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "saved diagnostic coefficient bits c6m1",
+      "ok": true
+    },
+    {
+      "name": "actual active equality bits c6m1",
+      "ok": true
+    },
+    {
+      "name": "gain diagnostic exact c6m1",
+      "ok": true
+    },
+    {
+      "name": "same face feasibility class c6m1",
+      "ok": true
+    },
+    {
+      "name": "same-face exact quadratic identity c6m1",
+      "ok": true
+    },
+    {
+      "name": "nonnegative exact face excess c6m1",
+      "ok": true
+    },
+    {
+      "name": "frozen exact face excess budget c6m1",
+      "ok": true
+    },
+    {
+      "name": "frozen scaled free residual budget c6m1",
+      "ok": true
+    },
+    {
+      "name": "nonnegative actual SSE c6m1",
+      "ok": true
+    },
+    {
+      "name": "old finite binary64 c6m1",
+      "ok": true
+    },
+    {
+      "name": "old float record arity c6m1",
+      "ok": true
+    },
+    {
+      "name": "old coefficient exact record c6m1",
+      "ok": true
+    },
+    {
+      "name": "old coefficient hex record c6m1",
+      "ok": true
+    },
+    {
+      "name": "oracle exact KKT record c6m1",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "old float extent c6m2",
+      "ok": true
+    },
+    {
+      "name": "oracle coefficient/rho/weight arity",
+      "ok": true
+    },
+    {
+      "name": "oracle floor identity",
+      "ok": true
+    },
+    {
+      "name": "oracle active equalities",
+      "ok": true
+    },
+    {
+      "name": "oracle SSE exact c6m2",
+      "ok": true
+    },
+    {
+      "name": "oracle scaled weights exact c6m2",
+      "ok": true
+    },
+    {
+      "name": "oracle rho exact c6m2",
+      "ok": true
+    },
+    {
+      "name": "oracle face stationarity c6m2",
+      "ok": true
+    },
+    {
+      "name": "coefficient extent /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "finite coefficients /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "saved diagnostic coefficient bits c6m2",
+      "ok": true
+    },
+    {
+      "name": "actual active equality bits c6m2",
+      "ok": true
+    },
+    {
+      "name": "gain diagnostic exact c6m2",
+      "ok": true
+    },
+    {
+      "name": "same face feasibility class c6m2",
+      "ok": true
+    },
+    {
+      "name": "same-face exact quadratic identity c6m2",
+      "ok": true
+    },
+    {
+      "name": "nonnegative exact face excess c6m2",
+      "ok": true
+    },
+    {
+      "name": "frozen exact face excess budget c6m2",
+      "ok": true
+    },
+    {
+      "name": "frozen scaled free residual budget c6m2",
+      "ok": true
+    },
+    {
+      "name": "nonnegative actual SSE c6m2",
+      "ok": true
+    },
+    {
+      "name": "old finite binary64 c6m2",
+      "ok": true
+    },
+    {
+      "name": "old float record arity c6m2",
+      "ok": true
+    },
+    {
+      "name": "old coefficient exact record c6m2",
+      "ok": true
+    },
+    {
+      "name": "old coefficient hex record c6m2",
+      "ok": true
+    },
+    {
+      "name": "oracle exact KKT record c6m2",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "old float extent c6m3",
+      "ok": true
+    },
+    {
+      "name": "oracle coefficient/rho/weight arity",
+      "ok": true
+    },
+    {
+      "name": "oracle floor identity",
+      "ok": true
+    },
+    {
+      "name": "oracle active equalities",
+      "ok": true
+    },
+    {
+      "name": "oracle SSE exact c6m3",
+      "ok": true
+    },
+    {
+      "name": "oracle scaled weights exact c6m3",
+      "ok": true
+    },
+    {
+      "name": "oracle rho exact c6m3",
+      "ok": true
+    },
+    {
+      "name": "oracle face stationarity c6m3",
+      "ok": true
+    },
+    {
+      "name": "coefficient extent /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "finite coefficients /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "saved diagnostic coefficient bits c6m3",
+      "ok": true
+    },
+    {
+      "name": "actual active equality bits c6m3",
+      "ok": true
+    },
+    {
+      "name": "gain diagnostic exact c6m3",
+      "ok": true
+    },
+    {
+      "name": "same face feasibility class c6m3",
+      "ok": true
+    },
+    {
+      "name": "same-face exact quadratic identity c6m3",
+      "ok": true
+    },
+    {
+      "name": "nonnegative exact face excess c6m3",
+      "ok": true
+    },
+    {
+      "name": "frozen exact face excess budget c6m3",
+      "ok": true
+    },
+    {
+      "name": "frozen scaled free residual budget c6m3",
+      "ok": true
+    },
+    {
+      "name": "nonnegative actual SSE c6m3",
+      "ok": true
+    },
+    {
+      "name": "old finite binary64 c6m3",
+      "ok": true
+    },
+    {
+      "name": "old float record arity c6m3",
+      "ok": true
+    },
+    {
+      "name": "old coefficient exact record c6m3",
+      "ok": true
+    },
+    {
+      "name": "old coefficient hex record c6m3",
+      "ok": true
+    },
+    {
+      "name": "oracle exact KKT record c6m3",
+      "ok": true
+    },
+    {
+      "name": "at least one actual feasible face cell 6",
+      "ok": true
+    },
+    {
+      "name": "same original selected face cell 6",
+      "ok": true
+    },
+    {
+      "name": "actual upper strictly below original lower cell 6",
+      "ok": true
+    },
+    {
+      "name": "native complete cell 7",
+      "ok": true
+    },
+    {
+      "name": "native exponent arity cell 7",
+      "ok": true
+    },
+    {
+      "name": "native finite exponent range cell 7",
+      "ok": true
+    },
+    {
+      "name": "actual free permutation cell 7",
+      "ok": true
+    },
+    {
+      "name": "native row count cell 7",
+      "ok": true
+    },
+    {
+      "name": "no inverse formed cell 7",
+      "ok": true
+    },
+    {
+      "name": "projected tail extent cell 7",
+      "ok": true
+    },
+    {
+      "name": "projected tail finite cell 7",
+      "ok": true
+    },
+    {
+      "name": "scaled floor arity cell 7",
+      "ok": true
+    },
+    {
+      "name": "scaled floor finite cell 7 gain0",
+      "ok": true
+    },
+    {
+      "name": "scaled floor exact identity cell 7 gain0",
+      "ok": true
+    },
+    {
+      "name": "scaled floor finite cell 7 gain1",
+      "ok": true
+    },
+    {
+      "name": "scaled floor exact identity cell 7 gain1",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "moment exponent arity",
+      "ok": true
+    },
+    {
+      "name": "bounded integer moment exponents",
+      "ok": true
+    },
+    {
+      "name": "moment matrix shape",
+      "ok": true
+    },
+    {
+      "name": "moment RHS shape",
+      "ok": true
+    },
+    {
+      "name": "moment symmetry",
+      "ok": true
+    },
+    {
+      "name": "nonnegative target energy",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "original cell identity 7",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "old float extent c7m0",
+      "ok": true
+    },
+    {
+      "name": "oracle coefficient/rho/weight arity",
+      "ok": true
+    },
+    {
+      "name": "oracle floor identity",
+      "ok": true
+    },
+    {
+      "name": "oracle active equalities",
+      "ok": true
+    },
+    {
+      "name": "oracle SSE exact c7m0",
+      "ok": true
+    },
+    {
+      "name": "oracle scaled weights exact c7m0",
+      "ok": true
+    },
+    {
+      "name": "oracle rho exact c7m0",
+      "ok": true
+    },
+    {
+      "name": "oracle face stationarity c7m0",
+      "ok": true
+    },
+    {
+      "name": "coefficient extent /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "finite coefficients /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "saved diagnostic coefficient bits c7m0",
+      "ok": true
+    },
+    {
+      "name": "actual active equality bits c7m0",
+      "ok": true
+    },
+    {
+      "name": "gain diagnostic exact c7m0",
+      "ok": true
+    },
+    {
+      "name": "same face feasibility class c7m0",
+      "ok": true
+    },
+    {
+      "name": "same-face exact quadratic identity c7m0",
+      "ok": true
+    },
+    {
+      "name": "nonnegative exact face excess c7m0",
+      "ok": true
+    },
+    {
+      "name": "frozen exact face excess budget c7m0",
+      "ok": true
+    },
+    {
+      "name": "frozen scaled free residual budget c7m0",
+      "ok": true
+    },
+    {
+      "name": "nonnegative actual SSE c7m0",
+      "ok": true
+    },
+    {
+      "name": "old finite binary64 c7m0",
+      "ok": true
+    },
+    {
+      "name": "old float record arity c7m0",
+      "ok": true
+    },
+    {
+      "name": "old coefficient exact record c7m0",
+      "ok": true
+    },
+    {
+      "name": "old coefficient hex record c7m0",
+      "ok": true
+    },
+    {
+      "name": "oracle exact KKT record c7m0",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "old float extent c7m1",
+      "ok": true
+    },
+    {
+      "name": "oracle coefficient/rho/weight arity",
+      "ok": true
+    },
+    {
+      "name": "oracle floor identity",
+      "ok": true
+    },
+    {
+      "name": "oracle active equalities",
+      "ok": true
+    },
+    {
+      "name": "oracle SSE exact c7m1",
+      "ok": true
+    },
+    {
+      "name": "oracle scaled weights exact c7m1",
+      "ok": true
+    },
+    {
+      "name": "oracle rho exact c7m1",
+      "ok": true
+    },
+    {
+      "name": "oracle face stationarity c7m1",
+      "ok": true
+    },
+    {
+      "name": "coefficient extent /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "finite coefficients /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "saved diagnostic coefficient bits c7m1",
+      "ok": true
+    },
+    {
+      "name": "actual active equality bits c7m1",
+      "ok": true
+    },
+    {
+      "name": "gain diagnostic exact c7m1",
+      "ok": true
+    },
+    {
+      "name": "same face feasibility class c7m1",
+      "ok": true
+    },
+    {
+      "name": "same-face exact quadratic identity c7m1",
+      "ok": true
+    },
+    {
+      "name": "nonnegative exact face excess c7m1",
+      "ok": true
+    },
+    {
+      "name": "frozen exact face excess budget c7m1",
+      "ok": true
+    },
+    {
+      "name": "frozen scaled free residual budget c7m1",
+      "ok": true
+    },
+    {
+      "name": "nonnegative actual SSE c7m1",
+      "ok": true
+    },
+    {
+      "name": "old finite binary64 c7m1",
+      "ok": true
+    },
+    {
+      "name": "old float record arity c7m1",
+      "ok": true
+    },
+    {
+      "name": "old coefficient exact record c7m1",
+      "ok": true
+    },
+    {
+      "name": "old coefficient hex record c7m1",
+      "ok": true
+    },
+    {
+      "name": "oracle exact KKT record c7m1",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "old float extent c7m2",
+      "ok": true
+    },
+    {
+      "name": "oracle coefficient/rho/weight arity",
+      "ok": true
+    },
+    {
+      "name": "oracle floor identity",
+      "ok": true
+    },
+    {
+      "name": "oracle active equalities",
+      "ok": true
+    },
+    {
+      "name": "oracle SSE exact c7m2",
+      "ok": true
+    },
+    {
+      "name": "oracle scaled weights exact c7m2",
+      "ok": true
+    },
+    {
+      "name": "oracle rho exact c7m2",
+      "ok": true
+    },
+    {
+      "name": "oracle face stationarity c7m2",
+      "ok": true
+    },
+    {
+      "name": "coefficient extent /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "finite coefficients /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "saved diagnostic coefficient bits c7m2",
+      "ok": true
+    },
+    {
+      "name": "actual active equality bits c7m2",
+      "ok": true
+    },
+    {
+      "name": "gain diagnostic exact c7m2",
+      "ok": true
+    },
+    {
+      "name": "same face feasibility class c7m2",
+      "ok": true
+    },
+    {
+      "name": "same-face exact quadratic identity c7m2",
+      "ok": true
+    },
+    {
+      "name": "nonnegative exact face excess c7m2",
+      "ok": true
+    },
+    {
+      "name": "frozen exact face excess budget c7m2",
+      "ok": true
+    },
+    {
+      "name": "frozen scaled free residual budget c7m2",
+      "ok": true
+    },
+    {
+      "name": "nonnegative actual SSE c7m2",
+      "ok": true
+    },
+    {
+      "name": "old finite binary64 c7m2",
+      "ok": true
+    },
+    {
+      "name": "old float record arity c7m2",
+      "ok": true
+    },
+    {
+      "name": "old coefficient exact record c7m2",
+      "ok": true
+    },
+    {
+      "name": "old coefficient hex record c7m2",
+      "ok": true
+    },
+    {
+      "name": "oracle exact KKT record c7m2",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "input pin /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "repeated read identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "old float extent c7m3",
+      "ok": true
+    },
+    {
+      "name": "oracle coefficient/rho/weight arity",
+      "ok": true
+    },
+    {
+      "name": "oracle floor identity",
+      "ok": true
+    },
+    {
+      "name": "oracle active equalities",
+      "ok": true
+    },
+    {
+      "name": "oracle SSE exact c7m3",
+      "ok": true
+    },
+    {
+      "name": "oracle scaled weights exact c7m3",
+      "ok": true
+    },
+    {
+      "name": "oracle rho exact c7m3",
+      "ok": true
+    },
+    {
+      "name": "oracle face stationarity c7m3",
+      "ok": true
+    },
+    {
+      "name": "coefficient extent /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "finite coefficients /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "saved diagnostic coefficient bits c7m3",
+      "ok": true
+    },
+    {
+      "name": "actual active equality bits c7m3",
+      "ok": true
+    },
+    {
+      "name": "gain diagnostic exact c7m3",
+      "ok": true
+    },
+    {
+      "name": "same face feasibility class c7m3",
+      "ok": true
+    },
+    {
+      "name": "same-face exact quadratic identity c7m3",
+      "ok": true
+    },
+    {
+      "name": "nonnegative exact face excess c7m3",
+      "ok": true
+    },
+    {
+      "name": "frozen exact face excess budget c7m3",
+      "ok": true
+    },
+    {
+      "name": "frozen scaled free residual budget c7m3",
+      "ok": true
+    },
+    {
+      "name": "nonnegative actual SSE c7m3",
+      "ok": true
+    },
+    {
+      "name": "old finite binary64 c7m3",
+      "ok": true
+    },
+    {
+      "name": "old float record arity c7m3",
+      "ok": true
+    },
+    {
+      "name": "old coefficient exact record c7m3",
+      "ok": true
+    },
+    {
+      "name": "old coefficient hex record c7m3",
+      "ok": true
+    },
+    {
+      "name": "oracle exact KKT record c7m3",
+      "ok": true
+    },
+    {
+      "name": "at least one actual feasible face cell 7",
+      "ok": true
+    },
+    {
+      "name": "same original selected face cell 7",
+      "ok": true
+    },
+    {
+      "name": "actual upper strictly below original lower cell 7",
+      "ok": true
+    },
+    {
+      "name": "actual checker completed four cells",
+      "ok": true
+    },
+    {
+      "name": "actual checker completed sixteen faces",
+      "ok": true
+    },
+    {
+      "name": "actual checker performed 32 full moment evaluations",
+      "ok": true
+    },
+    {
+      "name": "actual checker performed 16 quadratic evaluations",
+      "ok": true
+    },
+    {
+      "name": "actual checker decoded 368 output coefficients",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/INPUT_CLOSURE.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/PACKAGE_MANIFEST.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/inputs/COLLOCATION_ROWS.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/inputs/REGRESSION.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/PROTOCOL_GAIN_FLOOR_SSE_V1.md",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/gain_floor_sse_v1.py",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/COUNTS.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/LAUNCH_RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/inputs/cell_4/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/inputs/cell_5/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/inputs/cell_6/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/inputs/cell_7/FEATURES.npz",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/INTEGER_MOMENTS.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/CELL_REPORT.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_0/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_0/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_0/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_1/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_1/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_1/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_2/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_2/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_2/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_3/RATIONAL_SOLUTION.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_3/FLOAT_CANDIDATE.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_3/COEFFICIENTS.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/inputs/cell_4.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/inputs/cell_5.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/inputs/cell_6.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/inputs/cell_7.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/RESULT.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/CELL_STATUS.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/SHARED_QR.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/PROJECTED_GAIN_TARGET.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/CELL_STATUS.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/SHARED_QR.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/PROJECTED_GAIN_TARGET.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/CELL_STATUS.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/SHARED_QR.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/PROJECTED_GAIN_TARGET.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_3.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/CELL_STATUS.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/SHARED_QR.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/PROJECTED_GAIN_TARGET.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_0.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_0.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_1.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_1.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_2.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_2.json",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_3.f64le",
+      "ok": true
+    },
+    {
+      "name": "post identity /home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_3.json",
+      "ok": true
+    }
+  ],
+  "cost_scope": "exact rational verification and source checks included; final JSON serialization/file sync excluded from these inner timestamps and included by the outer runner",
+  "coverage_gate_reached": true,
+  "cpu_seconds_before_control_output": 0.380616215,
+  "elapsed_wall_seconds_before_control_output": 0.5124200959689915,
+  "native_saved_counts": {
+    "adds": 22339724,
+    "column_swaps": 57,
+    "divides": 2880352,
+    "dot_calls": 41604,
+    "dot_terms": 1927308,
+    "face_completed": 16,
+    "face_started": 16,
+    "finite_checks": 6543772,
+    "input_values": 245760,
+    "long_rhs_completed": 12,
+    "long_rhs_started": 12,
+    "norm_calls": 1036,
+    "norm_values": 5291152,
+    "output_coefficients": 368,
+    "pivot_columns": 936,
+    "products": 10762964,
+    "qr_completed": 8,
+    "qr_started": 8,
+    "reflections": 92,
+    "residual_rows": 40960,
+    "small_rhs_completed": 4,
+    "square_roots": 1036,
+    "subtracts": 10312520
+  },
+  "new_model_calls": 0,
+  "new_solver_calls": 0,
+  "new_target_calls": 0,
+  "post_identity_rechecks_completed": true,
+  "read_identities": {
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/INPUT_CLOSURE.json": {
+      "bytes": 27180,
+      "sha256": "d8d20a28f0515c316c854cc48542a38a4eaab37a8fb0f386f66d52b33e331a63"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/inputs/cell_4.f64le": {
+      "bytes": 491520,
+      "sha256": "c481e723ae091a41a797209e1116ffa7c4377c212cd6d1e01b501e9dd426166a"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/inputs/cell_5.f64le": {
+      "bytes": 491520,
+      "sha256": "9456d1313723b98b843cca54b664fe0e2405a79016baf2ec0d58269a2644b5de"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/inputs/cell_6.f64le": {
+      "bytes": 491520,
+      "sha256": "a4a95bebd23cb1aa5108553db160b1829024aaa6523fe3cc2645e3278a1a3547"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/inputs/cell_7.f64le": {
+      "bytes": 491520,
+      "sha256": "c0f7fa98eaef70bcb3f1a0d2a0d904c4d6b44450254d7cba6e8c10ce41e054fe"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/PACKAGE_MANIFEST.json": {
+      "bytes": 32075,
+      "sha256": "8a44f2651088dad16db47c81368fb810fc4c12898d7c5e0941eb5e6ba106d581"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/COUNTS.json": {
+      "bytes": 4906,
+      "sha256": "716e45d131091e2e94d5d2943116559a9c070c7e3fc84fca58fed1de4ca42d53"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/LAUNCH_RESULT.json": {
+      "bytes": 1512,
+      "sha256": "65df53ce0f3e65fc019fa6476213cd69aa086806c755aaf073a62934631d51da"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/REPORT.json": {
+      "bytes": 26995,
+      "sha256": "c3eaa0a6ca03cf88511d8933f5e0165482c6da47459410062546938218d521be"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/CELL_REPORT.json": {
+      "bytes": 6208,
+      "sha256": "a4b0cd6748249faa936c455d9d32481c6921c4f2b3d7f5a54c074b5080d7cdaf"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/INTEGER_MOMENTS.json": {
+      "bytes": 28225,
+      "sha256": "4b1f5da270d3e6aa43520cc5f182b859e7479c5e63ae861bbe5c23f52edae639"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_0/COEFFICIENTS.f64le": {
+      "bytes": 184,
+      "sha256": "eb0eb7ce8ad8982d2954fc5bb18beaaa6716f95dced4143a00fe53a6832dbc10"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_0/FLOAT_CANDIDATE.json": {
+      "bytes": 12946,
+      "sha256": "992a6f29c02f5dc30ac04ebb1ece3beba64320266124724a21892f207ee11fb7"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_0/RATIONAL_SOLUTION.json": {
+      "bytes": 99965,
+      "sha256": "531c1e72d5c4115bcc57eb1e702e06b60d35c1c7c472010c8f011308a9f47d08"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_1/COEFFICIENTS.f64le": {
+      "bytes": 184,
+      "sha256": "26aa350b2d8fc3cdfcf5e905d1805dca8880a6397a4182ae06b13fb4ce837e4a"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_1/FLOAT_CANDIDATE.json": {
+      "bytes": 12933,
+      "sha256": "c03957a843f13f6110753ad06afa99e17495999d6d15ac7d0b50f5a4e0910352"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_1/RATIONAL_SOLUTION.json": {
+      "bytes": 97718,
+      "sha256": "86a2cc151e2764b7888f0f8da496ed98f463ffd758b8a40775c510dc8e870410"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_2/COEFFICIENTS.f64le": {
+      "bytes": 184,
+      "sha256": "fc24b11383cbb8d62e069bf39a867a0cca4ceb3803c25d0a4b94ab2cbf5bd02a"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_2/FLOAT_CANDIDATE.json": {
+      "bytes": 12941,
+      "sha256": "b77a347a836edbd1fbbc27266e0eb98ce9fdc045feaaebcdedd800874e98466a"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_2/RATIONAL_SOLUTION.json": {
+      "bytes": 97830,
+      "sha256": "82a73460734869862cd376b833231b55a9ada8660b1de46a1aac106dffa03d4b"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_3/COEFFICIENTS.f64le": {
+      "bytes": 184,
+      "sha256": "b3601ebe3a8c0b694504975e0acb2fa60c9a402b2fa0e71d564ab81754257907"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_3/FLOAT_CANDIDATE.json": {
+      "bytes": 12868,
+      "sha256": "8df2ab1d937265ceeb05c83005b3357620f911c789dfbeaf18bd074a92164e07"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_4/mask_3/RATIONAL_SOLUTION.json": {
+      "bytes": 93198,
+      "sha256": "92d78fa60e6a5e325d9f0ec4f55810b7e45908c55dfa7f9a3883488bdc9e2d05"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/CELL_REPORT.json": {
+      "bytes": 6236,
+      "sha256": "97690d8b9d21ce40746b8af07fbe6eda117aad20c15d05b040b851906d3c963c"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/INTEGER_MOMENTS.json": {
+      "bytes": 28318,
+      "sha256": "6512d8c1da14b8a84594ed8ee0a261a86ebcd9661998c20aabf81f13968544ab"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_0/COEFFICIENTS.f64le": {
+      "bytes": 184,
+      "sha256": "6d4880e61f2d9f1610e827aaae1ea8967ffe10f45a208353f024b4d6425c0716"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_0/FLOAT_CANDIDATE.json": {
+      "bytes": 12936,
+      "sha256": "aeddfc3b66bfac8ecb76a6fb0ac9759324ca7c883fe7c280a98bbfcf4cc4da20"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_0/RATIONAL_SOLUTION.json": {
+      "bytes": 100234,
+      "sha256": "b92afb02607fa46061adb8978b2cbf498b3192065e55a5c9e4db19c4e6f26c45"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_1/COEFFICIENTS.f64le": {
+      "bytes": 184,
+      "sha256": "6af2071640a08ba50fa3d05f7cb88f29504b1addb6196d4bbaeba7298d003dbb"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_1/FLOAT_CANDIDATE.json": {
+      "bytes": 12954,
+      "sha256": "f17717b47447a01bd65adaa1819988b1871e798e737dceabcd6de748f6592009"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_1/RATIONAL_SOLUTION.json": {
+      "bytes": 97875,
+      "sha256": "e9713a396d247e467cf1e1845e302976b1f4975c1085c30bdd12ec9b1b46e59a"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_2/COEFFICIENTS.f64le": {
+      "bytes": 184,
+      "sha256": "32b1179268bd4727b6e243b77b9a722c04d3699f44c22ef61135cedb4b506c36"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_2/FLOAT_CANDIDATE.json": {
+      "bytes": 12900,
+      "sha256": "262e9708e65ede9866397e10dbc89d594129a18db0e41895515417caf4836903"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_2/RATIONAL_SOLUTION.json": {
+      "bytes": 96149,
+      "sha256": "ffa47cf5dad8d4ce050484884104a0aed10e33f7a46d96ac11dd376307a8b35c"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_3/COEFFICIENTS.f64le": {
+      "bytes": 184,
+      "sha256": "f576960640e7b4916bca3b96d6bb29004e4dae1b810c0879db560f6f1e9b011c"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_3/FLOAT_CANDIDATE.json": {
+      "bytes": 12937,
+      "sha256": "867d707a5315e00de420f8e9ef538aa7dec562d09a338791e522e8b0d644c232"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_5/mask_3/RATIONAL_SOLUTION.json": {
+      "bytes": 93459,
+      "sha256": "66a6659b10b6a162cf82ec667c43b569d2f2e5b58c1d0fc3e8b9157021a00484"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/CELL_REPORT.json": {
+      "bytes": 6342,
+      "sha256": "13422c50775a69b807009d86d6124df4ff6eef1db0a065ffd5fbaf8ef9594262"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/INTEGER_MOMENTS.json": {
+      "bytes": 28323,
+      "sha256": "f2fc3dc0beda075ddf26f5d1338a65efccdb6f6e12702f37ca73dcaad33a54e1"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_0/COEFFICIENTS.f64le": {
+      "bytes": 184,
+      "sha256": "5860b821760868814807e3f87db081134543c8faa6157b2ba000fca9e3cdfbf9"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_0/FLOAT_CANDIDATE.json": {
+      "bytes": 12923,
+      "sha256": "196180e66797baa2c30d63b845e61256831833d96b2b06a006449d3a7e98224f"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_0/RATIONAL_SOLUTION.json": {
+      "bytes": 100228,
+      "sha256": "73fae6855d1f59429bc4dc7687dbecc950996890ea4feefe07bd069deab576c4"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_1/COEFFICIENTS.f64le": {
+      "bytes": 184,
+      "sha256": "f4e58f73e45c0874bc9bf30fb478ce360ad7d92b341752cc704e612115e3eb00"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_1/FLOAT_CANDIDATE.json": {
+      "bytes": 12954,
+      "sha256": "6fe94d0fce3d8015afc7e49a939270f4240185aac5118ee57e74d29725df7099"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_1/RATIONAL_SOLUTION.json": {
+      "bytes": 95915,
+      "sha256": "5697f23db298d5bdb20c15003e348877f08808efc55867be4049e46ca041fc9e"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_2/COEFFICIENTS.f64le": {
+      "bytes": 184,
+      "sha256": "866ea5c0889d69949200860f6ad4a3086003d68d4754a501732310db525e319b"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_2/FLOAT_CANDIDATE.json": {
+      "bytes": 12882,
+      "sha256": "1ff4a0edc091708980dc9a2cfd3c43f1195f3d036a92a5a84b218c33bf6b3b92"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_2/RATIONAL_SOLUTION.json": {
+      "bytes": 98091,
+      "sha256": "9f8f8478e99ceeaf546c1af85ed80019ab58ce3753b0a892c37845fab90616c3"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_3/COEFFICIENTS.f64le": {
+      "bytes": 184,
+      "sha256": "8f662e32b060e79005a21a14d2fd8e5414385e535ea8d15b8caa869680d2147c"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_3/FLOAT_CANDIDATE.json": {
+      "bytes": 12859,
+      "sha256": "47407fe39a1ae25fdbce26567c9467fd5c0e46b9dfdcb48259f874899e59e4af"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_6/mask_3/RATIONAL_SOLUTION.json": {
+      "bytes": 91486,
+      "sha256": "01475043c18a076ed8de642c88f1772c275f66da03bba111aaa4fb808b769109"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/CELL_REPORT.json": {
+      "bytes": 6196,
+      "sha256": "9de4f2a580f4fc502281c6ff6f983cc547e668b87c80abfa009fed53eceb4d79"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/INTEGER_MOMENTS.json": {
+      "bytes": 28244,
+      "sha256": "3e090254227914f93fc1c4c50b6aff30fe40764b7f8162afd70c0649bf202260"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_0/COEFFICIENTS.f64le": {
+      "bytes": 184,
+      "sha256": "7552568d0285e22f0a4cfd14b894f6e8e6555df344caf020b873d1eb93ad3b38"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_0/FLOAT_CANDIDATE.json": {
+      "bytes": 12975,
+      "sha256": "16c215c544bbeea2365f5b0799dd00bb96694ff749a8ccebd927ab9b70bac358"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_0/RATIONAL_SOLUTION.json": {
+      "bytes": 99822,
+      "sha256": "6100d08e157058355330adcc891c0ab35ad4ac2b786295553b5ebef334ebfad6"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_1/COEFFICIENTS.f64le": {
+      "bytes": 184,
+      "sha256": "b1e3b9875c73b81a3f22ede0f4d55a9064508bee7b0e6490e831bfa381d15d58"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_1/FLOAT_CANDIDATE.json": {
+      "bytes": 12948,
+      "sha256": "60668a614ad15ece344fd0f3a2073a209c896157c9c70d988259f46346132203"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_1/RATIONAL_SOLUTION.json": {
+      "bytes": 95628,
+      "sha256": "5160911cb9305ec739e86259fa7e137ee29f0bc27ce947b4a312f97cc80e51a2"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_2/COEFFICIENTS.f64le": {
+      "bytes": 184,
+      "sha256": "dbc817d980115ee4c750e705106c7e47de01e263e0e7298754bec68e559d9907"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_2/FLOAT_CANDIDATE.json": {
+      "bytes": 12887,
+      "sha256": "24f2a5f127bc964b74c4b5c344415c60fea56a3013cb65fb043fb1b037cbb1d0"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_2/RATIONAL_SOLUTION.json": {
+      "bytes": 97671,
+      "sha256": "88224413a08553c719a183daba135cb4a37644a9e4a44c8c4df9350ef9a6164b"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_3/COEFFICIENTS.f64le": {
+      "bytes": 184,
+      "sha256": "79d863b79d1ef43672c8cd5d6bd907139b7dc62ae674d2d034d9a1be5ede5208"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_3/FLOAT_CANDIDATE.json": {
+      "bytes": 12879,
+      "sha256": "242a6716e9ed1f3110be2d77aaa429041d6b8a8eff260edfa849a5078efea8e2"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/execution-v1/cell_7/mask_3/RATIONAL_SOLUTION.json": {
+      "bytes": 93098,
+      "sha256": "5eebb0a947003bb5da6c7c74a65947893065df43320b10d78ae16723e2b25e89"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/PROTOCOL_GAIN_FLOOR_SSE_V1.md": {
+      "bytes": 9928,
+      "sha256": "e510833c2a19e1f5bd932fb5685e6ec9a2ad0c7f2de9b227c6d810306cfb92a9"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/gain_floor_sse_v1.py": {
+      "bytes": 37108,
+      "sha256": "264de5900c8b2299cba3b66c9bf769e6223a9d932a470df15c6222c6017b7a48"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/inputs/COLLOCATION_ROWS.f64le": {
+      "bytes": 737280,
+      "sha256": "114e1a3d463bbc22ec95525809fc8b919e971f01bf1e4689994c8096de8fa928"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/inputs/REGRESSION.json": {
+      "bytes": 10792,
+      "sha256": "f921fb8ba59ffb8e1eccbad725a218a1d3b9809207b0decac2befa5e0dab95a6"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/inputs/cell_4/FEATURES.npz": {
+      "bytes": 793372,
+      "sha256": "927561284f8ba22ef0cdbd364572385bf1a982112ad6150563495147b974ef85"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/inputs/cell_5/FEATURES.npz": {
+      "bytes": 793372,
+      "sha256": "6ee16bc0325b46e3f9b737aa489c9db5d8f2eb68f07cad83f378bac0995dee3a"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/inputs/cell_6/FEATURES.npz": {
+      "bytes": 793372,
+      "sha256": "a32f7efd061befb03d800e2cfe390dcc58abb1bb7b6e4f93a8c7d565c0431a01"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/bundle/reference/original-sse/frozen-source/inputs/cell_7/FEATURES.npz": {
+      "bytes": 793372,
+      "sha256": "0bb54bc521a64d16881c274a7416a0b3975f97b4d25946ac1bd758167d9bbed9"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/RESULT.json": {
+      "bytes": 45329,
+      "sha256": "1a97d0cb6a695933efb32442be3dad5dd6e2c284817ba3d7507d7fb3d338fab2"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/CELL_STATUS.json": {
+      "bytes": 67,
+      "sha256": "9e1cdec1763f6dd331c2072f9efd83aac8cae61b0fdc097134a822ee151fd822"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/PROJECTED_GAIN_TARGET.f64le": {
+      "bytes": 60936,
+      "sha256": "6d1e5f29535e8b9a97403c337c1dff7e39c48c0d10278e223c7d78f93f606072"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/SHARED_QR.json": {
+      "bytes": 8095,
+      "sha256": "1d31bbec00c3b086f6289e58e8d4e4836853dc6224ae2f1ea39360b132613b46"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_0.f64le": {
+      "bytes": 184,
+      "sha256": "ed24fc025def1ed51923088e38d12a543a3f3623dd91939a3645afeb404c951d"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_0.json": {
+      "bytes": 1286,
+      "sha256": "75d114a5077b14fc4ffdb4a1a31fd685ed1fd9b38b07e8eae5a6b14720361b73"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_1.f64le": {
+      "bytes": 184,
+      "sha256": "7aee040052e53f4836ff76712176c5b0deb82e71c97699a69cad7309a8b34a66"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_1.json": {
+      "bytes": 1279,
+      "sha256": "57b12c222c61733b59724d69dca40ea72ad71fab505d36b42a7c762e3610211f"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_2.f64le": {
+      "bytes": 184,
+      "sha256": "e56e3ee817235c2765c1d17b4eb88ccab93a81ffe45636738d95de29fd6c9c67"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_2.json": {
+      "bytes": 1281,
+      "sha256": "6370077eb9b49850303606560ee6fa5a4d5b961dd31f97903360f2492d7773e2"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_3.f64le": {
+      "bytes": 184,
+      "sha256": "0de646f7aea7a220f9648346c6bc3b9d2f27f2874bd4b973b1df75cc2dd5e90e"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_4/mask_3.json": {
+      "bytes": 1273,
+      "sha256": "aa5c1c27a4c28a6cf03756ff65f4932c7fdcf7e7d10963d931b77b60d3a10e12"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/CELL_STATUS.json": {
+      "bytes": 67,
+      "sha256": "9e1cdec1763f6dd331c2072f9efd83aac8cae61b0fdc097134a822ee151fd822"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/PROJECTED_GAIN_TARGET.f64le": {
+      "bytes": 60936,
+      "sha256": "fa658c9c1020b2debc4a682674f282f390db19c28e263e27b304b4b5c1cd3fc1"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/SHARED_QR.json": {
+      "bytes": 8123,
+      "sha256": "a6b497975b6ff8ba9b3d3eb264dc8d47e66d368de822eb49001e482b2f42bd90"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_0.f64le": {
+      "bytes": 184,
+      "sha256": "9dd20522853dfa3a599cfb6649cb2ca53b892602edc726212b72f293592b5c14"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_0.json": {
+      "bytes": 1284,
+      "sha256": "c3c29b0a0a6273dc7fc86f18b6bab1f1aaa6263e065087d961ceb7ff5ff2b654"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_1.f64le": {
+      "bytes": 184,
+      "sha256": "e2a4bc3137b4421fb38606408a5b3d7374720194ae61a302a5f9149388b804fe"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_1.json": {
+      "bytes": 1275,
+      "sha256": "c0f74844d1812863b5a13092534476197bf487afedc0176c3daae5923de8f1c2"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_2.f64le": {
+      "bytes": 184,
+      "sha256": "e0e55f9d4449738ca512b143b1e95e714c3ed246a52f8bd6c2dc98c6a294b211"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_2.json": {
+      "bytes": 1280,
+      "sha256": "e0e520a980e150bb88c98ce8ce52c6c6f8f2a1b1bbb6f55e9beae8c7d4862cb1"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_3.f64le": {
+      "bytes": 184,
+      "sha256": "0d84e1b79ec80c2b36fb055aab1319ccf1ef8f7899118e4491f537bd9d2e193b"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_5/mask_3.json": {
+      "bytes": 1268,
+      "sha256": "fd6458b1cc5dd9217767fed8542c86318a90fdd48ccef50f34c52ff8ad39cc98"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/CELL_STATUS.json": {
+      "bytes": 67,
+      "sha256": "9e1cdec1763f6dd331c2072f9efd83aac8cae61b0fdc097134a822ee151fd822"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/PROJECTED_GAIN_TARGET.f64le": {
+      "bytes": 60936,
+      "sha256": "359caff4b2fca158c1d3d6e95b46342c3fca0af08fa8bffdbaba7d31fa9b51c1"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/SHARED_QR.json": {
+      "bytes": 8125,
+      "sha256": "a435333e73f82253b502d9e5ffaa9f40d5f18bcf3afd136b2755672adf40c36f"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_0.f64le": {
+      "bytes": 184,
+      "sha256": "f23d46393143207326ebb59e477d4ed89e214e445f78911716002714b440ade7"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_0.json": {
+      "bytes": 1285,
+      "sha256": "48e2ccc9fdd81d6217d580bc1ea78e0ef4e691f2448b12d41dc8405640b43c68"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_1.f64le": {
+      "bytes": 184,
+      "sha256": "eb2db0a4bcf667e02b3297f0de5ad5e798d6ec176790914fdc20bca3edb95d4c"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_1.json": {
+      "bytes": 1277,
+      "sha256": "b77c57cf008a68d73bf9e3bd6c11e71b9cf451805d6ec07fe2d99837a0853639"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_2.f64le": {
+      "bytes": 184,
+      "sha256": "9f85fcd1cb0e300db45eaf91faff7bd2b3182d4d802728f1f258af4ca5312c47"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_2.json": {
+      "bytes": 1270,
+      "sha256": "62de556ef599df82e6d3c2df060d66305170c2950870c230e310e6e3b34ab225"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_3.f64le": {
+      "bytes": 184,
+      "sha256": "1b63e71db868b4d57e648335a0ac9b193277d98dc0af2d18dd1031174d1ba999"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_6/mask_3.json": {
+      "bytes": 1271,
+      "sha256": "46f39ffe0bbb0a44966cf81e8cc171c8fac60b534e59ea27ed833e8415c50311"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/CELL_STATUS.json": {
+      "bytes": 67,
+      "sha256": "9e1cdec1763f6dd331c2072f9efd83aac8cae61b0fdc097134a822ee151fd822"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/PROJECTED_GAIN_TARGET.f64le": {
+      "bytes": 60936,
+      "sha256": "54396d75acf67d05af4ee9f2b9ce84a5461aac7e887ab9e10c8e9af5dc6d4618"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/SHARED_QR.json": {
+      "bytes": 8139,
+      "sha256": "37420623db318eba9dbbce1adcec6496ff54ecda237c6e254935dad9a90ef444"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_0.f64le": {
+      "bytes": 184,
+      "sha256": "ff408d884abca03577dce1731d66684e97b89f6c973e15e4e36a83bd207fb9bb"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_0.json": {
+      "bytes": 1282,
+      "sha256": "c7b135e0789b90e7b8c9a7b131bdd032aa11e7c403b72006548b2be9fbb09691"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_1.f64le": {
+      "bytes": 184,
+      "sha256": "f5e4851ebc0825aea4c68131f62f37c5668372bfee66c074405fe7f5f75f212d"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_1.json": {
+      "bytes": 1274,
+      "sha256": "5b00def908bb4c4d2170408f4ceed4a72fbc6e298534b59accae92eb1912e3c9"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_2.f64le": {
+      "bytes": 184,
+      "sha256": "3b595fd04b90e2fad7e894616a5e960e6883c692f33ef35750eb328fad4c15d4"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_2.json": {
+      "bytes": 1273,
+      "sha256": "d546b36631fd9667d0aa314a9c909fc39405047d6f1dc4733b4280bee5892613"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_3.f64le": {
+      "bytes": 184,
+      "sha256": "8ece9ab4fafc837da2ac34995ff475216887e74a9475f52a1ce4241b6c899985"
+    },
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/qualification-v1/native/cell_7/mask_3.json": {
+      "bytes": 1273,
+      "sha256": "0da4ddfd765b4d5e122f8c9e67c3d672becf9326c2175c0cba2386ed619475ae"
+    }
+  },
+  "schema": "hepta.p15.f64-shared-qr.exact-check.v1",
+  "stages": [
+    {
+      "counts_delta": {
+        "binary64_coefficients_decoded": 23,
+        "bytes_read": 114565,
+        "bytes_written": 21009,
+        "delta_quadratic_evaluations": 1,
+        "dot_calls": 74,
+        "dot_terms": 1702,
+        "face_qualifications_completed": 1,
+        "file_reads": 5,
+        "files_written": 1,
+        "fraction_results": 4870,
+        "full_moment_evaluations": 2,
+        "rational_adds": 2234,
+        "rational_divisions": 1,
+        "rational_products": 2400,
+        "rational_subtracts": 95
+      },
+      "cpu_seconds": 0.023957834999999997,
+      "stage": "cell4.mask0.exact_moment_qualification",
+      "wall_seconds": 0.035650564124807715
+    },
+    {
+      "counts_delta": {
+        "binary64_coefficients_decoded": 23,
+        "bytes_read": 112298,
+        "bytes_written": 20909,
+        "delta_quadratic_evaluations": 1,
+        "dot_calls": 74,
+        "dot_terms": 1702,
+        "face_qualifications_completed": 1,
+        "file_reads": 5,
+        "files_written": 1,
+        "fraction_results": 4871,
+        "full_moment_evaluations": 2,
+        "rational_adds": 2234,
+        "rational_divisions": 1,
+        "rational_products": 2400,
+        "rational_subtracts": 96
+      },
+      "cpu_seconds": 0.02274066000000001,
+      "stage": "cell4.mask1.exact_moment_qualification",
+      "wall_seconds": 0.031182120088487864
+    },
+    {
+      "counts_delta": {
+        "binary64_coefficients_decoded": 23,
+        "bytes_read": 112420,
+        "bytes_written": 20934,
+        "delta_quadratic_evaluations": 1,
+        "dot_calls": 74,
+        "dot_terms": 1702,
+        "face_qualifications_completed": 1,
+        "file_reads": 5,
+        "files_written": 1,
+        "fraction_results": 4869,
+        "full_moment_evaluations": 2,
+        "rational_adds": 2234,
+        "rational_divisions": 1,
+        "rational_products": 2399,
+        "rational_subtracts": 95
+      },
+      "cpu_seconds": 0.02285037599999999,
+      "stage": "cell4.mask2.exact_moment_qualification",
+      "wall_seconds": 0.027801936957985163
+    },
+    {
+      "counts_delta": {
+        "binary64_coefficients_decoded": 23,
+        "bytes_read": 107707,
+        "bytes_written": 20710,
+        "delta_quadratic_evaluations": 1,
+        "dot_calls": 74,
+        "dot_terms": 1702,
+        "face_qualifications_completed": 1,
+        "file_reads": 5,
+        "files_written": 1,
+        "fraction_results": 4872,
+        "full_moment_evaluations": 2,
+        "rational_adds": 2234,
+        "rational_divisions": 1,
+        "rational_products": 2400,
+        "rational_subtracts": 97
+      },
+      "cpu_seconds": 0.021357051000000002,
+      "stage": "cell4.mask3.exact_moment_qualification",
+      "wall_seconds": 0.027382140047848225
+    },
+    {
+      "counts_delta": {
+        "binary64_coefficients_decoded": 23,
+        "bytes_read": 114822,
+        "bytes_written": 20940,
+        "cell_qualifications_completed": 0,
+        "delta_quadratic_evaluations": 1,
+        "dot_calls": 74,
+        "dot_terms": 1702,
+        "face_qualifications_completed": 1,
+        "file_reads": 5,
+        "files_written": 1,
+        "fraction_results": 4870,
+        "full_moment_evaluations": 2,
+        "rational_adds": 2234,
+        "rational_divisions": 1,
+        "rational_products": 2400,
+        "rational_subtracts": 95
+      },
+      "cpu_seconds": 0.02358379799999999,
+      "stage": "cell5.mask0.exact_moment_qualification",
+      "wall_seconds": 0.029501660959795117
+    },
+    {
+      "counts_delta": {
+        "binary64_coefficients_decoded": 23,
+        "bytes_read": 112472,
+        "bytes_written": 20982,
+        "cell_qualifications_completed": 0,
+        "delta_quadratic_evaluations": 1,
+        "dot_calls": 74,
+        "dot_terms": 1702,
+        "face_qualifications_completed": 1,
+        "file_reads": 5,
+        "files_written": 1,
+        "fraction_results": 4871,
+        "full_moment_evaluations": 2,
+        "rational_adds": 2234,
+        "rational_divisions": 1,
+        "rational_products": 2400,
+        "rational_subtracts": 96
+      },
+      "cpu_seconds": 0.023118898,
+      "stage": "cell5.mask1.exact_moment_qualification",
+      "wall_seconds": 0.0310579480137676
+    },
+    {
+      "counts_delta": {
+        "binary64_coefficients_decoded": 23,
+        "bytes_read": 110697,
+        "bytes_written": 20873,
+        "cell_qualifications_completed": 0,
+        "delta_quadratic_evaluations": 1,
+        "dot_calls": 74,
+        "dot_terms": 1702,
+        "face_qualifications_completed": 1,
+        "file_reads": 5,
+        "files_written": 1,
+        "fraction_results": 4869,
+        "full_moment_evaluations": 2,
+        "rational_adds": 2234,
+        "rational_divisions": 1,
+        "rational_products": 2399,
+        "rational_subtracts": 95
+      },
+      "cpu_seconds": 0.022829527000000016,
+      "stage": "cell5.mask2.exact_moment_qualification",
+      "wall_seconds": 0.030023899860680103
+    },
+    {
+      "counts_delta": {
+        "binary64_coefficients_decoded": 23,
+        "bytes_read": 108032,
+        "bytes_written": 20822,
+        "cell_qualifications_completed": 0,
+        "delta_quadratic_evaluations": 1,
+        "dot_calls": 74,
+        "dot_terms": 1702,
+        "face_qualifications_completed": 1,
+        "file_reads": 5,
+        "files_written": 1,
+        "fraction_results": 4872,
+        "full_moment_evaluations": 2,
+        "rational_adds": 2234,
+        "rational_divisions": 1,
+        "rational_products": 2400,
+        "rational_subtracts": 97
+      },
+      "cpu_seconds": 0.02151518799999999,
+      "stage": "cell5.mask3.exact_moment_qualification",
+      "wall_seconds": 0.027297612046822906
+    },
+    {
+      "counts_delta": {
+        "binary64_coefficients_decoded": 23,
+        "bytes_read": 114804,
+        "bytes_written": 20971,
+        "cell_qualifications_completed": 0,
+        "delta_quadratic_evaluations": 1,
+        "dot_calls": 74,
+        "dot_terms": 1702,
+        "face_qualifications_completed": 1,
+        "file_reads": 5,
+        "files_written": 1,
+        "fraction_results": 4872,
+        "full_moment_evaluations": 2,
+        "rational_adds": 2234,
+        "rational_divisions": 1,
+        "rational_products": 2401,
+        "rational_subtracts": 96
+      },
+      "cpu_seconds": 0.02405965800000001,
+      "stage": "cell6.mask0.exact_moment_qualification",
+      "wall_seconds": 0.028415226144716144
+    },
+    {
+      "counts_delta": {
+        "binary64_coefficients_decoded": 23,
+        "bytes_read": 110514,
+        "bytes_written": 20940,
+        "cell_qualifications_completed": 0,
+        "delta_quadratic_evaluations": 1,
+        "dot_calls": 74,
+        "dot_terms": 1702,
+        "face_qualifications_completed": 1,
+        "file_reads": 5,
+        "files_written": 1,
+        "fraction_results": 4869,
+        "full_moment_evaluations": 2,
+        "rational_adds": 2234,
+        "rational_divisions": 1,
+        "rational_products": 2399,
+        "rational_subtracts": 95
+      },
+      "cpu_seconds": 0.022774833999999966,
+      "stage": "cell6.mask1.exact_moment_qualification",
+      "wall_seconds": 0.031779900193214417
+    },
+    {
+      "counts_delta": {
+        "binary64_coefficients_decoded": 23,
+        "bytes_read": 112611,
+        "bytes_written": 20859,
+        "cell_qualifications_completed": 0,
+        "delta_quadratic_evaluations": 1,
+        "dot_calls": 74,
+        "dot_terms": 1702,
+        "face_qualifications_completed": 1,
+        "file_reads": 5,
+        "files_written": 1,
+        "fraction_results": 4873,
+        "full_moment_evaluations": 2,
+        "rational_adds": 2234,
+        "rational_divisions": 1,
+        "rational_products": 2401,
+        "rational_subtracts": 97
+      },
+      "cpu_seconds": 0.022774162000000042,
+      "stage": "cell6.mask2.exact_moment_qualification",
+      "wall_seconds": 0.030800736043602228
+    },
+    {
+      "counts_delta": {
+        "binary64_coefficients_decoded": 23,
+        "bytes_read": 105984,
+        "bytes_written": 20726,
+        "cell_qualifications_completed": 0,
+        "delta_quadratic_evaluations": 1,
+        "dot_calls": 74,
+        "dot_terms": 1702,
+        "face_qualifications_completed": 1,
+        "file_reads": 5,
+        "files_written": 1,
+        "fraction_results": 4868,
+        "full_moment_evaluations": 2,
+        "rational_adds": 2234,
+        "rational_divisions": 1,
+        "rational_products": 2398,
+        "rational_subtracts": 95
+      },
+      "cpu_seconds": 0.021738043999999956,
+      "stage": "cell6.mask3.exact_moment_qualification",
+      "wall_seconds": 0.02951919403858483
+    },
+    {
+      "counts_delta": {
+        "binary64_coefficients_decoded": 23,
+        "bytes_read": 114447,
+        "bytes_written": 20888,
+        "cell_qualifications_completed": 0,
+        "delta_quadratic_evaluations": 1,
+        "dot_calls": 74,
+        "dot_terms": 1702,
+        "face_qualifications_completed": 1,
+        "file_reads": 5,
+        "files_written": 1,
+        "fraction_results": 4872,
+        "full_moment_evaluations": 2,
+        "rational_adds": 2234,
+        "rational_divisions": 1,
+        "rational_products": 2401,
+        "rational_subtracts": 96
+      },
+      "cpu_seconds": 0.024701448000000015,
+      "stage": "cell7.mask0.exact_moment_qualification",
+      "wall_seconds": 0.03591292514465749
+    },
+    {
+      "counts_delta": {
+        "binary64_coefficients_decoded": 23,
+        "bytes_read": 110218,
+        "bytes_written": 20917,
+        "cell_qualifications_completed": 0,
+        "delta_quadratic_evaluations": 1,
+        "dot_calls": 74,
+        "dot_terms": 1702,
+        "face_qualifications_completed": 1,
+        "file_reads": 5,
+        "files_written": 1,
+        "fraction_results": 4869,
+        "full_moment_evaluations": 2,
+        "rational_adds": 2234,
+        "rational_divisions": 1,
+        "rational_products": 2399,
+        "rational_subtracts": 95
+      },
+      "cpu_seconds": 0.023432964999999972,
+      "stage": "cell7.mask1.exact_moment_qualification",
+      "wall_seconds": 0.031583673087880015
+    },
+    {
+      "counts_delta": {
+        "binary64_coefficients_decoded": 23,
+        "bytes_read": 112199,
+        "bytes_written": 20819,
+        "cell_qualifications_completed": 0,
+        "delta_quadratic_evaluations": 1,
+        "dot_calls": 74,
+        "dot_terms": 1702,
+        "face_qualifications_completed": 1,
+        "file_reads": 5,
+        "files_written": 1,
+        "fraction_results": 4869,
+        "full_moment_evaluations": 2,
+        "rational_adds": 2234,
+        "rational_divisions": 1,
+        "rational_products": 2399,
+        "rational_subtracts": 95
+      },
+      "cpu_seconds": 0.022795343000000023,
+      "stage": "cell7.mask2.exact_moment_qualification",
+      "wall_seconds": 0.031516968039795756
+    },
+    {
+      "counts_delta": {
+        "binary64_coefficients_decoded": 23,
+        "bytes_read": 107618,
+        "bytes_written": 20660,
+        "cell_qualifications_completed": 0,
+        "delta_quadratic_evaluations": 1,
+        "dot_calls": 74,
+        "dot_terms": 1702,
+        "face_qualifications_completed": 1,
+        "file_reads": 5,
+        "files_written": 1,
+        "fraction_results": 4872,
+        "full_moment_evaluations": 2,
+        "rational_adds": 2234,
+        "rational_divisions": 1,
+        "rational_products": 2400,
+        "rational_subtracts": 97
+      },
+      "cpu_seconds": 0.02132159499999997,
+      "stage": "cell7.mask3.exact_moment_qualification",
+      "wall_seconds": 0.030551098054274917
+    }
+  ],
+  "status": "QUALIFIED_SAVED_MOMENT_SSE",
+  "structural_error": null,
+  "tolerances": {
+    "face_excess_multiplier_of_max_one_target_energy": {
+      "denominator": "1099511627776",
+      "numerator": "1"
+    },
+    "scaled_free_residual": {
+      "denominator": "4294967296",
+      "numerator": "1"
+    }
+  }
+}

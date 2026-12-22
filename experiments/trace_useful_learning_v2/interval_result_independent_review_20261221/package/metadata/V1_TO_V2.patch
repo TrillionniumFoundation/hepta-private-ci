@@ -1,0 +1,48 @@
+--- READBACK_V1.py
++++ READBACK_V2.py
+@@ -34,13 +34,30 @@
+ inputs=js("input-bundle-v1/INPUT_MANIFEST.json")
+ ck("46 retained members plus input manifest",len(inputs["files"])==46 and inputs["cells"]==[4,5,6,7] and inputs["masks"]==[0,1,2,3] and inputs["selected_masks"]==[3,3,2,3] and inputs["columns"]==23 and inputs["rows_per_cell"]==2560)
+ original_sources=[]
++prior_manifests=[]
++for p in inputs["original_package_manifests"]:
++    pp=pathlib.Path(p["path"]);b=pp.read_bytes()
++    ck("original prior manifest "+p["package"],len(b)==p["bytes"] and sha(b)==p["sha256"])
++    prior_manifests.append((pp.parent,json.loads(b),p))
+ for item in inputs["files"]:
+-    a=raw("input-bundle-v1/"+item["path"]);sp=pathlib.Path(item["source"]);b=sp.read_bytes()
+-    ck("original input bytes reused "+item["path"],a==b and len(a)==item["bytes"] and sha(a)==item["sha256"])
+-    original_sources.append({"relative_input":item["path"],"original_source":str(sp),"bytes":len(b),"sha256":sha(b)})
+-for p in inputs["original_package_manifests"]:
+-    b=pathlib.Path(p["path"]).read_bytes()
+-    ck("original prior manifest "+p["package"],len(b)==p["bytes"] and sha(b)==p["sha256"])
++    a=raw("input-bundle-v1/"+item["path"]);sp=pathlib.Path(item["source"])
++    ck("retained input identity "+item["path"],len(a)==item["bytes"] and sha(a)==item["sha256"])
++    possible=[]
++    for prefix,pm,pin in prior_manifests:
++        try: rel=str(sp.relative_to(prefix))
++        except ValueError: continue
++        matching=[x for x in pm["files"] if x["path"]==rel]
++        if matching:possible.append((len(str(prefix)),matching[0],pin))
++    ck("prior original manifest membership "+item["path"],bool(possible))
++    _,entry,pin=max(possible,key=lambda x:x[0])
++    ck("prior original manifest agrees "+item["path"],entry["bytes"]==len(a) and entry["sha256"]==sha(a))
++    try:
++        b=sp.read_bytes()
++    except FileNotFoundError as err:
++        original_sources.append({"relative_input":item["path"],"original_source":str(sp),"bytes":len(a),"sha256":sha(a),"direct_original_readback":"unavailable_ENOENT","error":str(err),"retained_copy_and_prior_manifest_match":True,"prior_manifest":pin})
++    else:
++        ck("direct original input bytes reused "+item["path"],a==b)
++        original_sources.append({"relative_input":item["path"],"original_source":str(sp),"bytes":len(b),"sha256":sha(b),"direct_original_readback":"identical","prior_manifest":pin})
+ q=js("execution/qualification-v1/RESULT.json")
+ c=js("execution/qualification-v1/checker-output/RESULT.json")
+ n=js("execution/qualification-v1/native-output/RESULT.json")
+@@ -95,7 +112,7 @@
+ oldq=js("input-bundle-v1/reference/ORIGINAL_QR_QUALIFICATION.json")
+ oldstage=next(x for x in oldq["stages"] if x["name"]=="exact-checker")
+ authority_paths=[p for p in paths if p.startswith("execution/authority-v1/")]
+-summary={"schema":"interval-result-independent-saved-record-readback-v1","status":"PASS","scope":"Existing byte identities and saved JSON scalar consistency only; no interval/core/checker/oracle/model/solver execution and no SSE reconstruction from rows or moments.","package_regular_files_verified":203,"package_manifest_sha256":sha(manifest_raw),"original_input_members_verified_against_original_paths":46,"original_prior_manifests_verified":3,"record_checks":checks,"record_checks_count":len(checks),"faces":face_rows,"selected":selected_rows,"saved_checks":{"count":320,"all_true":True,"unique_names":320},"actual_native_counts":counts,"actual_checker_counts":c["actual_counts_before_result"],"cost":{"core":q["core_stage"],"checker":q["exact_reference_checker_stage"],"parent_work":q["parent_work"],"q_managed":q["actual_resources_before_final_control"],"native_instant_wall_seconds":n["wall_seconds"],"checker_internal_cpu_before_result":c["cpu_seconds_before_result"],"checker_internal_wall_before_result":c["wall_seconds_before_result"],"compile":comp["compiler_stage"],"compile_managed":comp["actual_resources_before_final_control"],"prior_broader_exact_checker":oldstage},"authority_paths":authority_paths,"original_exact_result_status":old.get("status"),"original_exact_result_top_keys":list(old),"new_numerical_program_calls":0,"new_sse_reconstruction_from_rows_or_moments":0,"new_lower_bound_computation":0,"source_unchanged":True}
++summary={"schema":"interval-result-independent-saved-record-readback-v1","status":"PASS","scope":"Existing byte identities and saved JSON scalar consistency only; no interval/core/checker/oracle/model/solver execution and no SSE reconstruction from rows or moments. Missing older source paths are recorded, never restored or counted as directly read.","package_regular_files_verified":203,"package_manifest_sha256":sha(manifest_raw),"original_input_members_verified_against_prior_manifest":46,"direct_original_inputs_identical":sum(x["direct_original_readback"]=="identical" for x in original_sources),"direct_original_inputs_unavailable":[x for x in original_sources if x["direct_original_readback"]!="identical"],"original_prior_manifests_verified":3,"record_checks":checks,"record_checks_count":len(checks),"faces":face_rows,"selected":selected_rows,"saved_checks":{"count":320,"all_true":True,"unique_names":320},"actual_native_counts":counts,"actual_checker_counts":c["actual_counts_before_result"],"cost":{"core":q["core_stage"],"checker":q["exact_reference_checker_stage"],"parent_work":q["parent_work"],"q_managed":q["actual_resources_before_final_control"],"native_instant_wall_seconds":n["wall_seconds"],"checker_internal_cpu_before_result":c["cpu_seconds_before_result"],"checker_internal_wall_before_result":c["wall_seconds_before_result"],"compile":comp["compiler_stage"],"compile_managed":comp["actual_resources_before_final_control"],"prior_broader_exact_checker":oldstage},"authority_paths":authority_paths,"original_exact_result_status":old.get("status"),"original_exact_result_top_keys":list(old),"new_numerical_program_calls":0,"new_sse_reconstruction_from_rows_or_moments":0,"new_lower_bound_computation":0,"source_unchanged":True}
+ OUT.mkdir(mode=0o700)
+ def save(name,obj):
+     b=(json.dumps(obj,ensure_ascii=False,indent=2)+"\n").encode()

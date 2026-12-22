@@ -1,0 +1,457 @@
+{
+  "compiler_calls": 0,
+  "feature_products": 0,
+  "model_calls": 0,
+  "original_X_y_row_comparisons": 20480,
+  "original_files": [
+    {
+      "bytes": 737280,
+      "path": "reference/original-sse/frozen-source/inputs/COLLOCATION_ROWS.f64le",
+      "sha256": "114e1a3d463bbc22ec95525809fc8b919e971f01bf1e4689994c8096de8fa928",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/frozen-source/inputs/COLLOCATION_ROWS.f64le"
+    },
+    {
+      "bytes": 10792,
+      "path": "reference/original-sse/frozen-source/inputs/REGRESSION.json",
+      "sha256": "f921fb8ba59ffb8e1eccbad725a218a1d3b9809207b0decac2befa5e0dab95a6",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/frozen-source/inputs/REGRESSION.json"
+    },
+    {
+      "bytes": 9928,
+      "path": "reference/original-sse/frozen-source/PROTOCOL_GAIN_FLOOR_SSE_V1.md",
+      "sha256": "e510833c2a19e1f5bd932fb5685e6ec9a2ad0c7f2de9b227c6d810306cfb92a9",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/frozen-source/PROTOCOL_GAIN_FLOOR_SSE_V1.md"
+    },
+    {
+      "bytes": 37108,
+      "path": "reference/original-sse/frozen-source/gain_floor_sse_v1.py",
+      "sha256": "264de5900c8b2299cba3b66c9bf769e6223a9d932a470df15c6222c6017b7a48",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/frozen-source/gain_floor_sse_v1.py"
+    },
+    {
+      "bytes": 4906,
+      "path": "reference/original-sse/execution-v1/COUNTS.json",
+      "sha256": "716e45d131091e2e94d5d2943116559a9c070c7e3fc84fca58fed1de4ca42d53",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/COUNTS.json"
+    },
+    {
+      "bytes": 1512,
+      "path": "reference/original-sse/execution-v1/LAUNCH_RESULT.json",
+      "sha256": "65df53ce0f3e65fc019fa6476213cd69aa086806c755aaf073a62934631d51da",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/LAUNCH_RESULT.json"
+    },
+    {
+      "bytes": 26995,
+      "path": "reference/original-sse/execution-v1/REPORT.json",
+      "sha256": "c3eaa0a6ca03cf88511d8933f5e0165482c6da47459410062546938218d521be",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/REPORT.json"
+    },
+    {
+      "bytes": 793372,
+      "path": "reference/original-sse/frozen-source/inputs/cell_4/FEATURES.npz",
+      "sha256": "927561284f8ba22ef0cdbd364572385bf1a982112ad6150563495147b974ef85",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/frozen-source/inputs/cell_4/FEATURES.npz"
+    },
+    {
+      "bytes": 28225,
+      "path": "reference/original-sse/execution-v1/cell_4/INTEGER_MOMENTS.json",
+      "sha256": "4b1f5da270d3e6aa43520cc5f182b859e7479c5e63ae861bbe5c23f52edae639",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_4/INTEGER_MOMENTS.json"
+    },
+    {
+      "bytes": 6208,
+      "path": "reference/original-sse/execution-v1/cell_4/CELL_REPORT.json",
+      "sha256": "a4b0cd6748249faa936c455d9d32481c6921c4f2b3d7f5a54c074b5080d7cdaf",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_4/CELL_REPORT.json"
+    },
+    {
+      "bytes": 99965,
+      "path": "reference/original-sse/execution-v1/cell_4/mask_0/RATIONAL_SOLUTION.json",
+      "sha256": "531c1e72d5c4115bcc57eb1e702e06b60d35c1c7c472010c8f011308a9f47d08",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_4/mask_0/RATIONAL_SOLUTION.json"
+    },
+    {
+      "bytes": 12946,
+      "path": "reference/original-sse/execution-v1/cell_4/mask_0/FLOAT_CANDIDATE.json",
+      "sha256": "992a6f29c02f5dc30ac04ebb1ece3beba64320266124724a21892f207ee11fb7",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_4/mask_0/FLOAT_CANDIDATE.json"
+    },
+    {
+      "bytes": 184,
+      "path": "reference/original-sse/execution-v1/cell_4/mask_0/COEFFICIENTS.f64le",
+      "sha256": "eb0eb7ce8ad8982d2954fc5bb18beaaa6716f95dced4143a00fe53a6832dbc10",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_4/mask_0/COEFFICIENTS.f64le"
+    },
+    {
+      "bytes": 97718,
+      "path": "reference/original-sse/execution-v1/cell_4/mask_1/RATIONAL_SOLUTION.json",
+      "sha256": "86a2cc151e2764b7888f0f8da496ed98f463ffd758b8a40775c510dc8e870410",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_4/mask_1/RATIONAL_SOLUTION.json"
+    },
+    {
+      "bytes": 12933,
+      "path": "reference/original-sse/execution-v1/cell_4/mask_1/FLOAT_CANDIDATE.json",
+      "sha256": "c03957a843f13f6110753ad06afa99e17495999d6d15ac7d0b50f5a4e0910352",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_4/mask_1/FLOAT_CANDIDATE.json"
+    },
+    {
+      "bytes": 184,
+      "path": "reference/original-sse/execution-v1/cell_4/mask_1/COEFFICIENTS.f64le",
+      "sha256": "26aa350b2d8fc3cdfcf5e905d1805dca8880a6397a4182ae06b13fb4ce837e4a",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_4/mask_1/COEFFICIENTS.f64le"
+    },
+    {
+      "bytes": 97830,
+      "path": "reference/original-sse/execution-v1/cell_4/mask_2/RATIONAL_SOLUTION.json",
+      "sha256": "82a73460734869862cd376b833231b55a9ada8660b1de46a1aac106dffa03d4b",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_4/mask_2/RATIONAL_SOLUTION.json"
+    },
+    {
+      "bytes": 12941,
+      "path": "reference/original-sse/execution-v1/cell_4/mask_2/FLOAT_CANDIDATE.json",
+      "sha256": "b77a347a836edbd1fbbc27266e0eb98ce9fdc045feaaebcdedd800874e98466a",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_4/mask_2/FLOAT_CANDIDATE.json"
+    },
+    {
+      "bytes": 184,
+      "path": "reference/original-sse/execution-v1/cell_4/mask_2/COEFFICIENTS.f64le",
+      "sha256": "fc24b11383cbb8d62e069bf39a867a0cca4ceb3803c25d0a4b94ab2cbf5bd02a",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_4/mask_2/COEFFICIENTS.f64le"
+    },
+    {
+      "bytes": 93198,
+      "path": "reference/original-sse/execution-v1/cell_4/mask_3/RATIONAL_SOLUTION.json",
+      "sha256": "92d78fa60e6a5e325d9f0ec4f55810b7e45908c55dfa7f9a3883488bdc9e2d05",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_4/mask_3/RATIONAL_SOLUTION.json"
+    },
+    {
+      "bytes": 12868,
+      "path": "reference/original-sse/execution-v1/cell_4/mask_3/FLOAT_CANDIDATE.json",
+      "sha256": "8df2ab1d937265ceeb05c83005b3357620f911c789dfbeaf18bd074a92164e07",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_4/mask_3/FLOAT_CANDIDATE.json"
+    },
+    {
+      "bytes": 184,
+      "path": "reference/original-sse/execution-v1/cell_4/mask_3/COEFFICIENTS.f64le",
+      "sha256": "b3601ebe3a8c0b694504975e0acb2fa60c9a402b2fa0e71d564ab81754257907",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_4/mask_3/COEFFICIENTS.f64le"
+    },
+    {
+      "bytes": 793372,
+      "path": "reference/original-sse/frozen-source/inputs/cell_5/FEATURES.npz",
+      "sha256": "6ee16bc0325b46e3f9b737aa489c9db5d8f2eb68f07cad83f378bac0995dee3a",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/frozen-source/inputs/cell_5/FEATURES.npz"
+    },
+    {
+      "bytes": 28318,
+      "path": "reference/original-sse/execution-v1/cell_5/INTEGER_MOMENTS.json",
+      "sha256": "6512d8c1da14b8a84594ed8ee0a261a86ebcd9661998c20aabf81f13968544ab",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_5/INTEGER_MOMENTS.json"
+    },
+    {
+      "bytes": 6236,
+      "path": "reference/original-sse/execution-v1/cell_5/CELL_REPORT.json",
+      "sha256": "97690d8b9d21ce40746b8af07fbe6eda117aad20c15d05b040b851906d3c963c",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_5/CELL_REPORT.json"
+    },
+    {
+      "bytes": 100234,
+      "path": "reference/original-sse/execution-v1/cell_5/mask_0/RATIONAL_SOLUTION.json",
+      "sha256": "b92afb02607fa46061adb8978b2cbf498b3192065e55a5c9e4db19c4e6f26c45",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_5/mask_0/RATIONAL_SOLUTION.json"
+    },
+    {
+      "bytes": 12936,
+      "path": "reference/original-sse/execution-v1/cell_5/mask_0/FLOAT_CANDIDATE.json",
+      "sha256": "aeddfc3b66bfac8ecb76a6fb0ac9759324ca7c883fe7c280a98bbfcf4cc4da20",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_5/mask_0/FLOAT_CANDIDATE.json"
+    },
+    {
+      "bytes": 184,
+      "path": "reference/original-sse/execution-v1/cell_5/mask_0/COEFFICIENTS.f64le",
+      "sha256": "6d4880e61f2d9f1610e827aaae1ea8967ffe10f45a208353f024b4d6425c0716",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_5/mask_0/COEFFICIENTS.f64le"
+    },
+    {
+      "bytes": 97875,
+      "path": "reference/original-sse/execution-v1/cell_5/mask_1/RATIONAL_SOLUTION.json",
+      "sha256": "e9713a396d247e467cf1e1845e302976b1f4975c1085c30bdd12ec9b1b46e59a",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_5/mask_1/RATIONAL_SOLUTION.json"
+    },
+    {
+      "bytes": 12954,
+      "path": "reference/original-sse/execution-v1/cell_5/mask_1/FLOAT_CANDIDATE.json",
+      "sha256": "f17717b47447a01bd65adaa1819988b1871e798e737dceabcd6de748f6592009",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_5/mask_1/FLOAT_CANDIDATE.json"
+    },
+    {
+      "bytes": 184,
+      "path": "reference/original-sse/execution-v1/cell_5/mask_1/COEFFICIENTS.f64le",
+      "sha256": "6af2071640a08ba50fa3d05f7cb88f29504b1addb6196d4bbaeba7298d003dbb",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_5/mask_1/COEFFICIENTS.f64le"
+    },
+    {
+      "bytes": 96149,
+      "path": "reference/original-sse/execution-v1/cell_5/mask_2/RATIONAL_SOLUTION.json",
+      "sha256": "ffa47cf5dad8d4ce050484884104a0aed10e33f7a46d96ac11dd376307a8b35c",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_5/mask_2/RATIONAL_SOLUTION.json"
+    },
+    {
+      "bytes": 12900,
+      "path": "reference/original-sse/execution-v1/cell_5/mask_2/FLOAT_CANDIDATE.json",
+      "sha256": "262e9708e65ede9866397e10dbc89d594129a18db0e41895515417caf4836903",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_5/mask_2/FLOAT_CANDIDATE.json"
+    },
+    {
+      "bytes": 184,
+      "path": "reference/original-sse/execution-v1/cell_5/mask_2/COEFFICIENTS.f64le",
+      "sha256": "32b1179268bd4727b6e243b77b9a722c04d3699f44c22ef61135cedb4b506c36",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_5/mask_2/COEFFICIENTS.f64le"
+    },
+    {
+      "bytes": 93459,
+      "path": "reference/original-sse/execution-v1/cell_5/mask_3/RATIONAL_SOLUTION.json",
+      "sha256": "66a6659b10b6a162cf82ec667c43b569d2f2e5b58c1d0fc3e8b9157021a00484",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_5/mask_3/RATIONAL_SOLUTION.json"
+    },
+    {
+      "bytes": 12937,
+      "path": "reference/original-sse/execution-v1/cell_5/mask_3/FLOAT_CANDIDATE.json",
+      "sha256": "867d707a5315e00de420f8e9ef538aa7dec562d09a338791e522e8b0d644c232",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_5/mask_3/FLOAT_CANDIDATE.json"
+    },
+    {
+      "bytes": 184,
+      "path": "reference/original-sse/execution-v1/cell_5/mask_3/COEFFICIENTS.f64le",
+      "sha256": "f576960640e7b4916bca3b96d6bb29004e4dae1b810c0879db560f6f1e9b011c",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_5/mask_3/COEFFICIENTS.f64le"
+    },
+    {
+      "bytes": 793372,
+      "path": "reference/original-sse/frozen-source/inputs/cell_6/FEATURES.npz",
+      "sha256": "a32f7efd061befb03d800e2cfe390dcc58abb1bb7b6e4f93a8c7d565c0431a01",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/frozen-source/inputs/cell_6/FEATURES.npz"
+    },
+    {
+      "bytes": 28323,
+      "path": "reference/original-sse/execution-v1/cell_6/INTEGER_MOMENTS.json",
+      "sha256": "f2fc3dc0beda075ddf26f5d1338a65efccdb6f6e12702f37ca73dcaad33a54e1",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_6/INTEGER_MOMENTS.json"
+    },
+    {
+      "bytes": 6342,
+      "path": "reference/original-sse/execution-v1/cell_6/CELL_REPORT.json",
+      "sha256": "13422c50775a69b807009d86d6124df4ff6eef1db0a065ffd5fbaf8ef9594262",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_6/CELL_REPORT.json"
+    },
+    {
+      "bytes": 100228,
+      "path": "reference/original-sse/execution-v1/cell_6/mask_0/RATIONAL_SOLUTION.json",
+      "sha256": "73fae6855d1f59429bc4dc7687dbecc950996890ea4feefe07bd069deab576c4",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_6/mask_0/RATIONAL_SOLUTION.json"
+    },
+    {
+      "bytes": 12923,
+      "path": "reference/original-sse/execution-v1/cell_6/mask_0/FLOAT_CANDIDATE.json",
+      "sha256": "196180e66797baa2c30d63b845e61256831833d96b2b06a006449d3a7e98224f",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_6/mask_0/FLOAT_CANDIDATE.json"
+    },
+    {
+      "bytes": 184,
+      "path": "reference/original-sse/execution-v1/cell_6/mask_0/COEFFICIENTS.f64le",
+      "sha256": "5860b821760868814807e3f87db081134543c8faa6157b2ba000fca9e3cdfbf9",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_6/mask_0/COEFFICIENTS.f64le"
+    },
+    {
+      "bytes": 95915,
+      "path": "reference/original-sse/execution-v1/cell_6/mask_1/RATIONAL_SOLUTION.json",
+      "sha256": "5697f23db298d5bdb20c15003e348877f08808efc55867be4049e46ca041fc9e",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_6/mask_1/RATIONAL_SOLUTION.json"
+    },
+    {
+      "bytes": 12954,
+      "path": "reference/original-sse/execution-v1/cell_6/mask_1/FLOAT_CANDIDATE.json",
+      "sha256": "6fe94d0fce3d8015afc7e49a939270f4240185aac5118ee57e74d29725df7099",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_6/mask_1/FLOAT_CANDIDATE.json"
+    },
+    {
+      "bytes": 184,
+      "path": "reference/original-sse/execution-v1/cell_6/mask_1/COEFFICIENTS.f64le",
+      "sha256": "f4e58f73e45c0874bc9bf30fb478ce360ad7d92b341752cc704e612115e3eb00",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_6/mask_1/COEFFICIENTS.f64le"
+    },
+    {
+      "bytes": 98091,
+      "path": "reference/original-sse/execution-v1/cell_6/mask_2/RATIONAL_SOLUTION.json",
+      "sha256": "9f8f8478e99ceeaf546c1af85ed80019ab58ce3753b0a892c37845fab90616c3",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_6/mask_2/RATIONAL_SOLUTION.json"
+    },
+    {
+      "bytes": 12882,
+      "path": "reference/original-sse/execution-v1/cell_6/mask_2/FLOAT_CANDIDATE.json",
+      "sha256": "1ff4a0edc091708980dc9a2cfd3c43f1195f3d036a92a5a84b218c33bf6b3b92",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_6/mask_2/FLOAT_CANDIDATE.json"
+    },
+    {
+      "bytes": 184,
+      "path": "reference/original-sse/execution-v1/cell_6/mask_2/COEFFICIENTS.f64le",
+      "sha256": "866ea5c0889d69949200860f6ad4a3086003d68d4754a501732310db525e319b",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_6/mask_2/COEFFICIENTS.f64le"
+    },
+    {
+      "bytes": 91486,
+      "path": "reference/original-sse/execution-v1/cell_6/mask_3/RATIONAL_SOLUTION.json",
+      "sha256": "01475043c18a076ed8de642c88f1772c275f66da03bba111aaa4fb808b769109",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_6/mask_3/RATIONAL_SOLUTION.json"
+    },
+    {
+      "bytes": 12859,
+      "path": "reference/original-sse/execution-v1/cell_6/mask_3/FLOAT_CANDIDATE.json",
+      "sha256": "47407fe39a1ae25fdbce26567c9467fd5c0e46b9dfdcb48259f874899e59e4af",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_6/mask_3/FLOAT_CANDIDATE.json"
+    },
+    {
+      "bytes": 184,
+      "path": "reference/original-sse/execution-v1/cell_6/mask_3/COEFFICIENTS.f64le",
+      "sha256": "8f662e32b060e79005a21a14d2fd8e5414385e535ea8d15b8caa869680d2147c",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_6/mask_3/COEFFICIENTS.f64le"
+    },
+    {
+      "bytes": 793372,
+      "path": "reference/original-sse/frozen-source/inputs/cell_7/FEATURES.npz",
+      "sha256": "0bb54bc521a64d16881c274a7416a0b3975f97b4d25946ac1bd758167d9bbed9",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/frozen-source/inputs/cell_7/FEATURES.npz"
+    },
+    {
+      "bytes": 28244,
+      "path": "reference/original-sse/execution-v1/cell_7/INTEGER_MOMENTS.json",
+      "sha256": "3e090254227914f93fc1c4c50b6aff30fe40764b7f8162afd70c0649bf202260",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_7/INTEGER_MOMENTS.json"
+    },
+    {
+      "bytes": 6196,
+      "path": "reference/original-sse/execution-v1/cell_7/CELL_REPORT.json",
+      "sha256": "9de4f2a580f4fc502281c6ff6f983cc547e668b87c80abfa009fed53eceb4d79",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_7/CELL_REPORT.json"
+    },
+    {
+      "bytes": 99822,
+      "path": "reference/original-sse/execution-v1/cell_7/mask_0/RATIONAL_SOLUTION.json",
+      "sha256": "6100d08e157058355330adcc891c0ab35ad4ac2b786295553b5ebef334ebfad6",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_7/mask_0/RATIONAL_SOLUTION.json"
+    },
+    {
+      "bytes": 12975,
+      "path": "reference/original-sse/execution-v1/cell_7/mask_0/FLOAT_CANDIDATE.json",
+      "sha256": "16c215c544bbeea2365f5b0799dd00bb96694ff749a8ccebd927ab9b70bac358",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_7/mask_0/FLOAT_CANDIDATE.json"
+    },
+    {
+      "bytes": 184,
+      "path": "reference/original-sse/execution-v1/cell_7/mask_0/COEFFICIENTS.f64le",
+      "sha256": "7552568d0285e22f0a4cfd14b894f6e8e6555df344caf020b873d1eb93ad3b38",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_7/mask_0/COEFFICIENTS.f64le"
+    },
+    {
+      "bytes": 95628,
+      "path": "reference/original-sse/execution-v1/cell_7/mask_1/RATIONAL_SOLUTION.json",
+      "sha256": "5160911cb9305ec739e86259fa7e137ee29f0bc27ce947b4a312f97cc80e51a2",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_7/mask_1/RATIONAL_SOLUTION.json"
+    },
+    {
+      "bytes": 12948,
+      "path": "reference/original-sse/execution-v1/cell_7/mask_1/FLOAT_CANDIDATE.json",
+      "sha256": "60668a614ad15ece344fd0f3a2073a209c896157c9c70d988259f46346132203",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_7/mask_1/FLOAT_CANDIDATE.json"
+    },
+    {
+      "bytes": 184,
+      "path": "reference/original-sse/execution-v1/cell_7/mask_1/COEFFICIENTS.f64le",
+      "sha256": "b1e3b9875c73b81a3f22ede0f4d55a9064508bee7b0e6490e831bfa381d15d58",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_7/mask_1/COEFFICIENTS.f64le"
+    },
+    {
+      "bytes": 97671,
+      "path": "reference/original-sse/execution-v1/cell_7/mask_2/RATIONAL_SOLUTION.json",
+      "sha256": "88224413a08553c719a183daba135cb4a37644a9e4a44c8c4df9350ef9a6164b",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_7/mask_2/RATIONAL_SOLUTION.json"
+    },
+    {
+      "bytes": 12887,
+      "path": "reference/original-sse/execution-v1/cell_7/mask_2/FLOAT_CANDIDATE.json",
+      "sha256": "24f2a5f127bc964b74c4b5c344415c60fea56a3013cb65fb043fb1b037cbb1d0",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_7/mask_2/FLOAT_CANDIDATE.json"
+    },
+    {
+      "bytes": 184,
+      "path": "reference/original-sse/execution-v1/cell_7/mask_2/COEFFICIENTS.f64le",
+      "sha256": "dbc817d980115ee4c750e705106c7e47de01e263e0e7298754bec68e559d9907",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_7/mask_2/COEFFICIENTS.f64le"
+    },
+    {
+      "bytes": 93098,
+      "path": "reference/original-sse/execution-v1/cell_7/mask_3/RATIONAL_SOLUTION.json",
+      "sha256": "5eebb0a947003bb5da6c7c74a65947893065df43320b10d78ae16723e2b25e89",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_7/mask_3/RATIONAL_SOLUTION.json"
+    },
+    {
+      "bytes": 12879,
+      "path": "reference/original-sse/execution-v1/cell_7/mask_3/FLOAT_CANDIDATE.json",
+      "sha256": "242a6716e9ed1f3110be2d77aaa429041d6b8a8eff260edfa849a5078efea8e2",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_7/mask_3/FLOAT_CANDIDATE.json"
+    },
+    {
+      "bytes": 184,
+      "path": "reference/original-sse/execution-v1/cell_7/mask_3/COEFFICIENTS.f64le",
+      "sha256": "79d863b79d1ef43672c8cd5d6bd907139b7dc62ae674d2d034d9a1be5ede5208",
+      "source": "/private/tmp/hepta-p15-gain-floor-sse-implementation-d01ae8c518bc-v1/result-mirror-v1/p15-gain-floor-sse-v1/execution-v1/cell_7/mask_3/COEFFICIENTS.f64le"
+    }
+  ],
+  "original_manifest_sha256": "8a44f2651088dad16db47c81368fb810fc4c12898d7c5e0941eb5e6ba106d581",
+  "rows": [
+    {
+      "bytes": 491520,
+      "cell": 4,
+      "columns_including_target": 24,
+      "encoding": "23 original X+Z f64le words then original y word; no floating arithmetic",
+      "original_npz_sha256": "927561284f8ba22ef0cdbd364572385bf1a982112ad6150563495147b974ef85",
+      "path": "inputs/cell_4.f64le",
+      "rows": 2560,
+      "sha256": "c481e723ae091a41a797209e1116ffa7c4377c212cd6d1e01b501e9dd426166a"
+    },
+    {
+      "bytes": 491520,
+      "cell": 5,
+      "columns_including_target": 24,
+      "encoding": "23 original X+Z f64le words then original y word; no floating arithmetic",
+      "original_npz_sha256": "6ee16bc0325b46e3f9b737aa489c9db5d8f2eb68f07cad83f378bac0995dee3a",
+      "path": "inputs/cell_5.f64le",
+      "rows": 2560,
+      "sha256": "9456d1313723b98b843cca54b664fe0e2405a79016baf2ec0d58269a2644b5de"
+    },
+    {
+      "bytes": 491520,
+      "cell": 6,
+      "columns_including_target": 24,
+      "encoding": "23 original X+Z f64le words then original y word; no floating arithmetic",
+      "original_npz_sha256": "a32f7efd061befb03d800e2cfe390dcc58abb1bb7b6e4f93a8c7d565c0431a01",
+      "path": "inputs/cell_6.f64le",
+      "rows": 2560,
+      "sha256": "a4a95bebd23cb1aa5108553db160b1829024aaa6523fe3cc2645e3278a1a3547"
+    },
+    {
+      "bytes": 491520,
+      "cell": 7,
+      "columns_including_target": 24,
+      "encoding": "23 original X+Z f64le words then original y word; no floating arithmetic",
+      "original_npz_sha256": "0bb54bc521a64d16881c274a7416a0b3975f97b4d25946ac1bd758167d9bbed9",
+      "path": "inputs/cell_7.f64le",
+      "rows": 2560,
+      "sha256": "c0f7fa98eaef70bcb3f1a0d2a0d904c4d6b44450254d7cba6e8c10ce41e054fe"
+    }
+  ],
+  "schema": "hepta.p15.f64-qr.byte-input-closure.v1",
+  "solver_calls": 0,
+  "status": "BYTE_PREPARATION_ONLY",
+  "target_calls": 0
+}

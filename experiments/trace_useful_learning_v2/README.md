@@ -1,5 +1,21 @@
 # 从轨迹模仿到可验证的 Cell 学习与 Neural Circuit
 
+
+## 最新交付：在线 Circuit 漂移预算与区间数值验证
+
+[在线 Cell 学习、Circuit 漂移预算与区间数值验证](ONLINE_CIRCUIT_AND_INTERVAL_VALIDATION_20261221_ZH.md)汇总最新实际结果、完整推导、成本口径与生产接线边界。
+
+- [区间 SSE 原始报告](interval_sse_validation_20261221/package/RESULTS_20261221_ZH.md)：16/16 面包络成立，原预定 3/3/2/3 四面保持严格改善，原 checker 320 项通过；一次实际编译和一次 Q，未新增目标、求解、选面或模型前向。
+- [区间实际结果独立复核](interval_result_independent_review_20261221/package/INDEPENDENT_INTERVAL_RESULT_REVIEW_20261221_ZH.md)：203 个包成员及 764 条保存记录关系一致；764 与原科学 320 分开计数，原临时路径缺失观察保留。
+- [在线异步 Circuit 跟踪合同](online_circuit_tracking_20261221/package/ONLINE_ASYNC_CIRCUIT_TRACKING_CONTRACT_20261221_ZH.md)：含调度 B、消息 D、版本 V、持续编辑漂移及有限精度，提供完整 warm-up 和误差预算证明。
+- [连续读出编辑漂移附录](continuous_readout_drift_20261221/package/CONTINUOUS_READOUT_EDIT_DRIFT_APPENDIX_20261221_ZH.md)：给出一般 ΔW、低秩、单列及带权 RLS 的条件上界；全域 feature 界、共同收缩和 reset regime 仍须单独验证。
+- [生产闭环调用链审计](production_loop_audit_20261221/package/PRODUCTION_LOOP_INTEGRATION_AUDIT_20261221_ZH.md)：77 份固定原文件及真实构造链明确外部 capture owner、全 g3 Circuit、独立 evaluator/adoption 和结算接线边界；95 文件完整留存，0 新功能测试。
+- [当前实际 HIA manifest](HIA_LIVE_MANIFEST_20261221.json)固定本次会话实际返回的 catalog/backend 身份，保持语言目录、后端与模型执行资格的区分。
+- [Chain 共享历史 f1c354e](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/f1c354e86cd016b27ef607189ad21142ce8a0ef1)已发布 170 路径，真实 native 90/90、0 跳过。该功能显式启用，未执行生产迁移；普通 get/apply 的 CPU 扩展性仍未关闭。
+
+相同特征的固定批更新观察到约 6.7–6.8 倍阶段 CPU 比；通用 Woodbury 较慢的结果与 BP 24 步 CE 更低的对照同时保留。当前结果没有把低层代数优化扩写成整体训练速度、真实来源新泛化或普遍 BP 替代。
+
+
 更新：2026-12-21，America/New_York。
 
 **已有真实来源数值学习、模型恢复和选择性 Circuit 的工程基础；真实多代在线学习、共同表示、长期自动组织和新 foundation model 仍未完成。** 现有结果支持继续建设分布式专业学习系统，不能推出用户或 Cell 数越多就必然更强，也没有证明普遍的 BP 替代或训练时间优势。
@@ -20,7 +36,7 @@
 | 合法 P15 与 226 维模型 | 4 Cell 的 U<L；新浮点QR 1,082项精确资格及真实96前向/3,982读回全过，CE0.938203；固定24步BP CE0.927554；均21/32正确 | 分类提升、新未曝光泛化、计入目标/验证/采用的同质量完整成本优势 |
 | 共享与在线 Schur | 共享大分解16→4；原在线31组状态全过；新同特征8行路径112阶段/11,747检查通过，保持原16面系数，单批4,087次计算 | 生产接线、真实多用户及一般批次成本；原Woodbury较慢的负结果仍保留 |
 | HIA | Q24、Q48 有限原生互操作和研究程序；具体 ABI/验证范围有原件 | 完整浮点学习链、特定新算子的原生资格、总路径速度优势 |
-| Chain | 曝光历史 V2；新 completion admission 修复单次 69/69，已发布 961a67c | 历史无限增长、独立效用与贡献评价、完整 PoUW 奖励 |
+| Chain | 曝光历史 V2 与历史 completion 69/69 保留；当前 f1c354e 的 opt-in 共享历史真实 90/90、0 跳过 | 有限额度和 payload 增长；普通 get/apply 的 CPU 扩展性；未生产迁移，独立效用与实际 PoUW 结算仍待验证 |
 | 用户/Cell 增长与 foundation model | 有容量、结构、闭环模仿、权重编程和合并条件的正负证据 | 多用户规模收益、共同表示、教师关闭后迁移与长期自动组织 |
 
 已发布代码包含真正的 learned-abstain：模型停止动作直接进入 ExitAbstain，不要求 dummy child；旧路由构造器语义保留。native首轮测试宏导入冲突已按实际原因修复，原失败日志保留。新组合恢复验证 A 持久化的原签名 bootstrap，B 不 fit/publish/re-sign；bootstrap 与 Fleet lease 是可信测试 fixture。
@@ -84,7 +100,7 @@
 
 ### 主线分叉、组合与Chain
 
-- [main功能增量与真实共同祖先](HEPTA_MAIN_DELTA_STATIC_AUDIT_20261221.md)；[固定对象和原证据](main_delta_evidence/README.md)；[未应用三方预览](main_merge_preview_20261221/README.md)。当前组合执行状态以综合报告第2节为准。
+- [main功能增量与真实共同祖先](HEPTA_MAIN_DELTA_STATIC_AUDIT_20261221.md)；[固定对象和原证据](main_delta_evidence/README.md)；[未应用三方预览](main_merge_preview_20261221/README.md)。原组合资格见综合报告第2节的固定记录；当前 main 候选以本页保留的取消状态与 0/124 为准。
 - [Chain曝光历史V2修复、42项测试和迁移边界](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f/qualification/trajectory-useful-learning/EXPOSURE_HISTORY_V2.md)，已发布固定提交7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f。
 
 ## 5. 来源与复现口径
@@ -156,9 +172,9 @@
 研究证据发布保持已发布C7.3的codex树586a6dcace5e36fe877adb8c8a649fb1c49b9364。旧C75部分执行和本次固定main的0/124取消分别保留；完整138路径候选作为独立证据目录交付，不追溯改写旧事件，也不合入未通过资格的生产树。
 
 
-## 最新跨仓采用修复
+## 历史：Chain completion admission（961a67c）
 
-Chain 已发布 [961a67c](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/961a67c380841b82f90af3824a0f7a157fae578f)：在新 native checkpoint 获准前预存确定性的 abort→close 后缀，避免允许进入却因对象额度耗尽而无法完成该退出路径。单次正常门 69/69；不保证任意 finish、不回收历史额度，也未消除历史存储二次增长。[完整实现与原始证据](https://github.com/TrillionniumFoundation/Trillionnium-Chain/tree/961a67c380841b82f90af3824a0f7a157fae578f/qualification/trajectory-useful-learning/g4_completion_20261221)。
+此前已发布 [961a67c](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/961a67c380841b82f90af3824a0f7a157fae578f)：在新 native checkpoint 获准前预存确定性的 abort→close 后缀，避免允许进入却因对象额度耗尽而无法完成该退出路径。该历史事件单次正常门 69/69；不保证任意 finish、不回收历史额度，当时完整历史仍重复落盘。后续 [f1c354e 的共享历史实现](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/f1c354e86cd016b27ef607189ad21142ce8a0ef1)已在 opt-in 路径引入局部增量和 terminal view，真实 90/90、0 跳过；普通读取/追加 CPU 扩展性、有限配额和实际生产迁移仍另行验收。[完整实现与原始证据](https://github.com/TrillionniumFoundation/Trillionnium-Chain/tree/961a67c380841b82f90af3824a0f7a157fae578f/qualification/trajectory-useful-learning/g4_completion_20261221)。
 
 ## 同维度 BP 与在线实现的完整执行包
 

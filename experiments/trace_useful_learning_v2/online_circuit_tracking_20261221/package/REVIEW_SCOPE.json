@@ -1,0 +1,49 @@
+{
+  "schema": "hepta-circuit-tracking-theory-scope-v1",
+  "date_context": "2026-12-21 America/New_York",
+  "author_role": "joint_review independent derivation of root-proposed conditional tracking bound",
+  "disposition": "PASS: the stated conditional tracking recurrence and window bound are proved with the explicit assumptions and boundary qualifications in the report",
+  "work_performed": [
+    "manual symbolic proof and index review",
+    "initial-history and warmup derivation",
+    "operator-drift quantifier review",
+    "analytic sharp example and reset counterexample",
+    "document byte readback, identity calculation and packaging"
+  ],
+  "scientific_execution": {
+    "simulations": 0,
+    "numerical_qualification_runs": 0,
+    "solver_calls": 0,
+    "model_forward_calls": 0,
+    "training_runs": 0,
+    "compiler_calls": 0,
+    "system_runtime_gates": 0
+  },
+  "novel_theorem_claim": false,
+  "current_hepta_or_hcsn_contract_qualification": false,
+  "logical_time_not_wall_time": true,
+  "existing_frozen_documents_modified": false,
+  "conditions": [
+    "finite fixed block set; common complete product domain and weighted maximum norm",
+    "all state, mixed-message, decoded-message and update values remain in that domain",
+    "uniform current-reference contraction 0<=alpha<1",
+    "actual per-update error <=eta relative to current reference operator",
+    "each block completes a valid update in every B consecutive logical transitions",
+    "coordinate message ages <=D",
+    "reference fixed-point drift <=nu also for the initial-history extension"
+  ],
+  "refinements": [
+    "H_pre=(E_-+(B-1)*nu-R)_+ is a valid pre-warmup upper bound for H",
+    "delta/(1-alpha) bounds actual future fixed-point drift, not an arbitrary previously chosen loose nu",
+    "replacing nu also requires a compatible initial reference history",
+    "limsup radius does not imply finite entry into its closed ball",
+    "operator version age V differs from state message age D",
+    "small reset-threshold edits need not imply small operator drift"
+  ],
+  "external_claims_not_newly_verified": [
+    "no new actual global Lipschitz/contraction/operator-drift constants for Hepta/HCSN",
+    "no actual deployment fairness, delay or wall-clock bound",
+    "no task-utility, source-authorization, model-adoption or foundation-model qualification"
+  ],
+  "package_mutation_policy": "create-only new directory; prior reference copied unchanged; publisher and Git refs untouched"
+}

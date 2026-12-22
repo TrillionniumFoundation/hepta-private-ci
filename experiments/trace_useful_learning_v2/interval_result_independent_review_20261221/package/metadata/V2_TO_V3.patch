@@ -1,0 +1,65 @@
+--- READBACK_V2.py
++++ READBACK_V3.py
+@@ -35,10 +35,18 @@
+ ck("46 retained members plus input manifest",len(inputs["files"])==46 and inputs["cells"]==[4,5,6,7] and inputs["masks"]==[0,1,2,3] and inputs["selected_masks"]==[3,3,2,3] and inputs["columns"]==23 and inputs["rows_per_cell"]==2560)
+ original_sources=[]
+ prior_manifests=[]
++prior_manifest_observations=[]
+ for p in inputs["original_package_manifests"]:
+-    pp=pathlib.Path(p["path"]);b=pp.read_bytes()
+-    ck("original prior manifest "+p["package"],len(b)==p["bytes"] and sha(b)==p["sha256"])
+-    prior_manifests.append((pp.parent,json.loads(b),p))
++    pp=pathlib.Path(p["path"])
++    try:
++        b=pp.read_bytes()
++    except FileNotFoundError as err:
++        prior_manifests.append((pp.parent,None,p))
++        prior_manifest_observations.append({"manifest":p,"direct_original_readback":"unavailable_ENOENT","error":str(err)})
++    else:
++        ck("available original prior manifest "+p["package"],len(b)==p["bytes"] and sha(b)==p["sha256"])
++        prior_manifests.append((pp.parent,json.loads(b),p))
++        prior_manifest_observations.append({"manifest":p,"direct_original_readback":"identical"})
+ for item in inputs["files"]:
+     a=raw("input-bundle-v1/"+item["path"]);sp=pathlib.Path(item["source"])
+     ck("retained input identity "+item["path"],len(a)==item["bytes"] and sha(a)==item["sha256"])
+@@ -46,18 +54,25 @@
+     for prefix,pm,pin in prior_manifests:
+         try: rel=str(sp.relative_to(prefix))
+         except ValueError: continue
++        possible.append((len(str(prefix)),rel,pm,pin))
++    ck("source names declared prior package "+item["path"],bool(possible))
++    _,rel,pm,pin=max(possible,key=lambda x:x[0])
++    original_manifest_match=None
++    if pm is not None:
+         matching=[x for x in pm["files"] if x["path"]==rel]
+-        if matching:possible.append((len(str(prefix)),matching[0],pin))
+-    ck("prior original manifest membership "+item["path"],bool(possible))
+-    _,entry,pin=max(possible,key=lambda x:x[0])
+-    ck("prior original manifest agrees "+item["path"],entry["bytes"]==len(a) and entry["sha256"]==sha(a))
++        ck("available prior original manifest membership "+item["path"],len(matching)==1)
++        entry=matching[0]
++        ck("available prior original manifest agrees "+item["path"],entry["bytes"]==len(a) and entry["sha256"]==sha(a))
++        original_manifest_match=True
++    observation={"relative_input":item["path"],"original_source":str(sp),"bytes":len(a),"sha256":sha(a),"retained_input_manifest_matches":True,"direct_original_manifest_match":original_manifest_match,"prior_manifest":pin}
+     try:
+         b=sp.read_bytes()
+     except FileNotFoundError as err:
+-        original_sources.append({"relative_input":item["path"],"original_source":str(sp),"bytes":len(a),"sha256":sha(a),"direct_original_readback":"unavailable_ENOENT","error":str(err),"retained_copy_and_prior_manifest_match":True,"prior_manifest":pin})
++        observation.update({"direct_original_readback":"unavailable_ENOENT","error":str(err)})
+     else:
+         ck("direct original input bytes reused "+item["path"],a==b)
+-        original_sources.append({"relative_input":item["path"],"original_source":str(sp),"bytes":len(b),"sha256":sha(b),"direct_original_readback":"identical","prior_manifest":pin})
++        observation["direct_original_readback"]="identical"
++    original_sources.append(observation)
+ q=js("execution/qualification-v1/RESULT.json")
+ c=js("execution/qualification-v1/checker-output/RESULT.json")
+ n=js("execution/qualification-v1/native-output/RESULT.json")
+@@ -112,7 +127,7 @@
+ oldq=js("input-bundle-v1/reference/ORIGINAL_QR_QUALIFICATION.json")
+ oldstage=next(x for x in oldq["stages"] if x["name"]=="exact-checker")
+ authority_paths=[p for p in paths if p.startswith("execution/authority-v1/")]
+-summary={"schema":"interval-result-independent-saved-record-readback-v1","status":"PASS","scope":"Existing byte identities and saved JSON scalar consistency only; no interval/core/checker/oracle/model/solver execution and no SSE reconstruction from rows or moments. Missing older source paths are recorded, never restored or counted as directly read.","package_regular_files_verified":203,"package_manifest_sha256":sha(manifest_raw),"original_input_members_verified_against_prior_manifest":46,"direct_original_inputs_identical":sum(x["direct_original_readback"]=="identical" for x in original_sources),"direct_original_inputs_unavailable":[x for x in original_sources if x["direct_original_readback"]!="identical"],"original_prior_manifests_verified":3,"record_checks":checks,"record_checks_count":len(checks),"faces":face_rows,"selected":selected_rows,"saved_checks":{"count":320,"all_true":True,"unique_names":320},"actual_native_counts":counts,"actual_checker_counts":c["actual_counts_before_result"],"cost":{"core":q["core_stage"],"checker":q["exact_reference_checker_stage"],"parent_work":q["parent_work"],"q_managed":q["actual_resources_before_final_control"],"native_instant_wall_seconds":n["wall_seconds"],"checker_internal_cpu_before_result":c["cpu_seconds_before_result"],"checker_internal_wall_before_result":c["wall_seconds_before_result"],"compile":comp["compiler_stage"],"compile_managed":comp["actual_resources_before_final_control"],"prior_broader_exact_checker":oldstage},"authority_paths":authority_paths,"original_exact_result_status":old.get("status"),"original_exact_result_top_keys":list(old),"new_numerical_program_calls":0,"new_sse_reconstruction_from_rows_or_moments":0,"new_lower_bound_computation":0,"source_unchanged":True}
++summary={"schema":"interval-result-independent-saved-record-readback-v1","status":"PASS","scope":"Existing byte identities and saved JSON scalar consistency only; no interval/core/checker/oracle/model/solver execution and no SSE reconstruction from rows or moments. Missing older source paths are recorded, never restored or counted as directly read.","package_regular_files_verified":203,"package_manifest_sha256":sha(manifest_raw),"retained_input_members_verified":46,"available_prior_manifest_input_relations_verified":sum(x["direct_original_manifest_match"] is True for x in original_sources),"direct_original_inputs_identical":sum(x["direct_original_readback"]=="identical" for x in original_sources),"direct_original_inputs_unavailable":[x for x in original_sources if x["direct_original_readback"]!="identical"],"original_prior_manifests_verified":sum(x["direct_original_readback"]=="identical" for x in prior_manifest_observations),"original_prior_manifest_observations":prior_manifest_observations,"record_checks":checks,"record_checks_count":len(checks),"faces":face_rows,"selected":selected_rows,"saved_checks":{"count":320,"all_true":True,"unique_names":320},"actual_native_counts":counts,"actual_checker_counts":c["actual_counts_before_result"],"cost":{"core":q["core_stage"],"checker":q["exact_reference_checker_stage"],"parent_work":q["parent_work"],"q_managed":q["actual_resources_before_final_control"],"native_instant_wall_seconds":n["wall_seconds"],"checker_internal_cpu_before_result":c["cpu_seconds_before_result"],"checker_internal_wall_before_result":c["wall_seconds_before_result"],"compile":comp["compiler_stage"],"compile_managed":comp["actual_resources_before_final_control"],"prior_broader_exact_checker":oldstage},"authority_paths":authority_paths,"original_exact_result_status":old.get("status"),"original_exact_result_top_keys":list(old),"new_numerical_program_calls":0,"new_sse_reconstruction_from_rows_or_moments":0,"new_lower_bound_computation":0,"source_unchanged":True}
+ OUT.mkdir(mode=0o700)
+ def save(name,obj):
+     b=(json.dumps(obj,ensure_ascii=False,indent=2)+"\n").encode()

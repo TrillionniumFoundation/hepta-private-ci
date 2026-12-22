@@ -1,0 +1,141 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/ssh",
+        "rog-ts",
+        "/usr/bin/test",
+        "!",
+        "-e",
+        "/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/control-v1"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.024594916999999997
+    },
+    {
+      "argv": [
+        "/usr/bin/scp",
+        "-p",
+        "-r",
+        "/private/tmp/hepta-p15-interval-sse-d01ae8c518bc-v1/control-v1",
+        "rog-ts:/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.187119708
+    },
+    {
+      "argv": [
+        "/usr/bin/scp",
+        "-p",
+        "-r",
+        "rog-ts:/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/readiness-v1",
+        "rog-ts:/home/qian-qi/hepta-p15-interval-sse-d01ae8c518bc-v1/runtime-v2",
+        "/private/tmp/hepta-p15-interval-sse-d01ae8c518bc-v1/runtime-readback-v2/"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.421512208
+    }
+  ],
+  "compiler_calls": 0,
+  "files": [
+    {
+      "bytes": 5419,
+      "path": "/private/tmp/hepta-p15-interval-sse-d01ae8c518bc-v1/control-v1/COMPILE_ONCE_V1.py",
+      "sha256": "14402367f43e5a74e1018e9a73c425410dfd1cc78e2ef0d819afad874932b26c"
+    },
+    {
+      "bytes": 1047,
+      "path": "/private/tmp/hepta-p15-interval-sse-d01ae8c518bc-v1/control-v1/CONTROL_MANIFEST.json",
+      "sha256": "088c21e8767d9153ded3ec0822c502b14a6a962d62b7e1c32dc21c0d484b95ba"
+    },
+    {
+      "bytes": 6063,
+      "path": "/private/tmp/hepta-p15-interval-sse-d01ae8c518bc-v1/control-v1/FREEZE_RUNTIME_RECOVERY_V2.py",
+      "sha256": "f43da5998bb519aa2864772bd435e73af5db308a2cc0d78429b41ef1122d3daa"
+    },
+    {
+      "bytes": 417,
+      "path": "/private/tmp/hepta-p15-interval-sse-d01ae8c518bc-v1/control-v1/H_REQUEST_COMPILE_V1.json",
+      "sha256": "a4255e794bd2e8cb868d2dddd01f46d243f5951b662a4077b1f3a1520eb242c2"
+    },
+    {
+      "bytes": 530,
+      "path": "/private/tmp/hepta-p15-interval-sse-d01ae8c518bc-v1/control-v1/H_REQUEST_QUALIFY_TEMPLATE_V1.json",
+      "sha256": "2e1f8e6fbad0ab9dfe7bbabbcb7ab19c512d5ffca3baff636bfa52dc68d6d733"
+    },
+    {
+      "bytes": 10021,
+      "path": "/private/tmp/hepta-p15-interval-sse-d01ae8c518bc-v1/control-v1/QUALIFY_ONCE_V1.py",
+      "sha256": "3b0551555572a272bbd607ec28beef9788eb0eeb8716b25506d94f2dc8f90d68"
+    },
+    {
+      "bytes": 4229,
+      "path": "/private/tmp/hepta-p15-interval-sse-d01ae8c518bc-v1/control-v1/README_20261221_ZH.md",
+      "sha256": "b18714f5253b222cc9a42db73cbe865833d58487394c89b8d92bbdf6e1a2bd21"
+    },
+    {
+      "bytes": 15402,
+      "path": "/private/tmp/hepta-p15-interval-sse-d01ae8c518bc-v1/control-v1/runner_common_v1.py",
+      "sha256": "f7b2bab3d44e04d3f8f9b89e680baf28a1287f6f1ff5977a7be1136eb9e5fd9e"
+    },
+    {
+      "bytes": 982,
+      "path": "/private/tmp/hepta-p15-interval-sse-d01ae8c518bc-v1/runtime-readback-v2/readiness-v1/CLOUD_CONTRACT_SCOPE.json",
+      "sha256": "03da36daff28c8d514454f09b1593e11f839ae1d7c9eef04c958e082e52e7625"
+    },
+    {
+      "bytes": 44045,
+      "path": "/private/tmp/hepta-p15-interval-sse-d01ae8c518bc-v1/runtime-readback-v2/readiness-v1/COMPILER_RUNTIME_BASE_V1.json",
+      "sha256": "a65ba77b0f879fd04f4c432605a215f6bb74f192a7fab7a414e6ff9af67958df"
+    },
+    {
+      "bytes": 29276,
+      "path": "/private/tmp/hepta-p15-interval-sse-d01ae8c518bc-v1/runtime-readback-v2/readiness-v1/PYTHON_RUNTIME_BASE_V1.json",
+      "sha256": "6219e0345a01f40075abff81f5cc75b4c99c022b7cefcda69cb7bd6ec5dcbb6c"
+    },
+    {
+      "bytes": 2637,
+      "path": "/private/tmp/hepta-p15-interval-sse-d01ae8c518bc-v1/runtime-readback-v2/readiness-v1/RESOURCE_FACTS.json",
+      "sha256": "68c2b3daa82db03f03dc974463121ea96dcd6289d33c8403e8dae0ef7ce4815e"
+    },
+    {
+      "bytes": 1934,
+      "path": "/private/tmp/hepta-p15-interval-sse-d01ae8c518bc-v1/runtime-readback-v2/readiness-v1/RESULT.json",
+      "sha256": "8f419a838e129550f1ba4a9b13f9d233a3c3e70157c3b368a8f1628869e25ea8"
+    },
+    {
+      "bytes": 1081,
+      "path": "/private/tmp/hepta-p15-interval-sse-d01ae8c518bc-v1/runtime-readback-v2/readiness-v1/evaluate-colab.json",
+      "sha256": "36f2ce016023e17a243b48c6a4ce7f99e4ae9391a72675fb41b3acb1c722c0c9"
+    },
+    {
+      "bytes": 834,
+      "path": "/private/tmp/hepta-p15-interval-sse-d01ae8c518bc-v1/runtime-readback-v2/readiness-v1/evaluate-kaggle.json",
+      "sha256": "db980a7daa1249fbb7b5097bd81fd7ced4272a0f8da134b38d97fed2200cd980"
+    },
+    {
+      "bytes": 16507,
+      "path": "/private/tmp/hepta-p15-interval-sse-d01ae8c518bc-v1/runtime-readback-v2/readiness-v1/process-names.json",
+      "sha256": "2adfab44edb3eb9c261ebe6763082e8d1e438c41e488783f93d92d018cc26274"
+    },
+    {
+      "bytes": 448,
+      "path": "/private/tmp/hepta-p15-interval-sse-d01ae8c518bc-v1/runtime-readback-v2/readiness-v1/rustc-version.json",
+      "sha256": "9b52630d2d6b612a28ba677a1c1fa1db92d1bcc04d36de06b0ecf9d6e19aa735"
+    },
+    {
+      "bytes": 52495,
+      "path": "/private/tmp/hepta-p15-interval-sse-d01ae8c518bc-v1/runtime-readback-v2/runtime-v2/PYTHON_RUNTIME_PIN_V2.json",
+      "sha256": "66615e6dfc28e6ce74516c37bc923fa6dce278db6219f5e73955f358a1cfb138"
+    },
+    {
+      "bytes": 1620,
+      "path": "/private/tmp/hepta-p15-interval-sse-d01ae8c518bc-v1/runtime-readback-v2/runtime-v2/RESULT.json",
+      "sha256": "b4e665a38740b79a76d4729a0a3c94f80645e8093dec5ca78ed12dcd0d1b8897"
+    }
+  ],
+  "numerical_calls": 0,
+  "schema": "interval-controls-and-runtime-transport-v1",
+  "source_control_files": 8,
+  "status": "COMPLETE_NO_COMPILER_OR_SCIENCE"
+}
