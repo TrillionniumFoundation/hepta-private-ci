@@ -126,12 +126,19 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
 
     def test_clippy_selects_test_binaries_for_the_build_mode(self) -> None:
         unit = "//codex-rs/fake:fake-unit-tests-bin"
+        retrieval = (
+            "//codex-rs/hepta-memory-retrieval:hepta-memory-retrieval-unit-tests-bin"
+        )
+        gnu_owner = "//codex-rs/hepta-memory-retrieval:hepta-memory-retrieval-hia-gnu-owner-tests-bin"
+        other_package = "//codex-rs/fake:hepta-memory-retrieval-hia-gnu-owner-tests-bin"
         native = "//codex-rs/fake:fake-integration-test-bin"
         cross = "//codex-rs/fake:fake-integration-test-windows-cross-bin"
         unix_process = "//codex-rs/hepta-agentd:hepta-agentd-cognitive-product-qualification-test-bin"
         query_output = self.root / "clippy-query.txt"
         query_output.write_text(
-            f"{unit}\n{native}\n{cross}\n{unix_process}\n", encoding="utf-8"
+            f"{unit}\n{retrieval}\n{gnu_owner}\n{other_package}\n"
+            f"{native}\n{cross}\n{unix_process}\n",
+            encoding="utf-8",
         )
         script = SCRIPTS.parents[1] / "scripts/list-bazel-clippy-targets.sh"
         for runner_os, flags, integration in (
@@ -155,7 +162,14 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(
                     result.stdout.splitlines(),
-                    ["//codex-rs/...", "-//codex-rs/v8-poc:all", unit, *integration],
+                    [
+                        "//codex-rs/...",
+                        "-//codex-rs/v8-poc:all",
+                        unit,
+                        retrieval,
+                        other_package,
+                        *integration,
+                    ],
                 )
 
     def run_wrapper(
