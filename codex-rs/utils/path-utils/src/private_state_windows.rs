@@ -93,6 +93,7 @@ pub use recovery::open_existing_private_state_directory_for_sync;
 pub use recovery::open_frozen_private_state_child;
 pub use recovery::private_state_directory_snapshot;
 pub use recovery::private_state_file_snapshot;
+pub use recovery::read_private_state_child;
 
 const ACCESS_ALLOWED_ACE_TYPE: u8 = 0;
 const ACCESS_DENIED_ACE_TYPE: u8 = 1;

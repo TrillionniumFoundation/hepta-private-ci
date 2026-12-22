@@ -83,3 +83,68 @@ fn fresh_materialization_never_opens_an_occupied_name() -> io::Result<()> {
     assert_eq!(bytes, b"original");
     Ok(())
 }
+
+#[test]
+fn bounded_private_child_read_retains_exact_bytes_and_refuses_live_writers() -> io::Result<()> {
+    let temporary = tempfile::tempdir()?;
+    let root = temporary.path().join("private");
+    let directory = open_private_state_directory(&root)?;
+    let mut source = create_new_private_state_child(&directory, "source")?;
+    source.write_all(b"retained bytes")?;
+    source.sync_all()?;
+    assert!(read_private_state_child(&directory, "source", 14).is_err());
+    drop(source);
+
+    let before = private_state_directory_snapshot(&directory)?;
+    let (mut retained, bytes) = read_private_state_child(&directory, "source", 14)?;
+    assert_eq!(bytes, b"retained bytes");
+    assert_eq!(private_state_directory_snapshot(&directory)?, before);
+    assert!(retained.write_all(b"not writable").is_err());
+    assert!(
+        OpenOptions::new()
+            .write(true)
+            .open(root.join("source"))
+            .is_err()
+    );
+    assert!(std::fs::remove_file(root.join("source")).is_err());
+    assert!(std::fs::rename(root.join("source"), root.join("moved")).is_err());
+    assert_eq!(std::fs::read(root.join("source"))?, b"retained bytes");
+    Ok(())
+}
+
+#[test]
+fn bounded_private_child_read_rejects_oversize_aliases_and_links_without_repair() -> io::Result<()>
+{
+    let temporary = tempfile::tempdir()?;
+    let root = temporary.path().join("private");
+    let directory = open_private_state_directory(&root)?;
+    let mut source = create_new_private_state_child(&directory, "source")?;
+    source.write_all(b"retained bytes")?;
+    source.sync_all()?;
+    drop(source);
+
+    assert!(read_private_state_child(&directory, "source", 13).is_err());
+    assert!(read_private_state_child(&directory, "source", 0).is_err());
+    for name in [
+        "missing",
+        "../escape",
+        "source:stream",
+        "source.",
+        "source ",
+    ] {
+        assert!(read_private_state_child(&directory, name, 14).is_err());
+    }
+    assert!(!root.join("missing").exists());
+    assert_eq!(std::fs::read(root.join("source"))?, b"retained bytes");
+
+    drop(create_new_private_state_child(&directory, "empty")?);
+    let (empty, bytes) = read_private_state_child(&directory, "empty", 0)?;
+    assert!(bytes.is_empty());
+    drop(empty);
+    let (retained, bytes) = read_private_state_child(&directory, "source", u64::MAX)?;
+    assert_eq!(bytes, b"retained bytes");
+    drop(retained);
+    std::fs::hard_link(root.join("source"), root.join("linked"))?;
+    assert!(read_private_state_child(&directory, "source", 14).is_err());
+    Ok(())
+}

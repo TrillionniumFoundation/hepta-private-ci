@@ -41,6 +41,8 @@ pub use private_state_windows::private_state_directory_snapshot;
 #[cfg(windows)]
 pub use private_state_windows::private_state_file_snapshot;
 #[cfg(windows)]
+pub use private_state_windows::read_private_state_child;
+#[cfg(windows)]
 pub use private_state_windows::replace_private_state_child;
 #[cfg(windows)]
 pub use private_state_windows::replace_synced_file;

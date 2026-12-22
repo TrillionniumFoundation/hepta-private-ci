@@ -172,7 +172,9 @@ pub(crate) struct AgentSlot<P> {
     pub restart_pending: bool,
     pub restart_not_before: Option<Instant>,
     pub restart_attempt: u32,
+    #[cfg(unix)]
     pub restart_retry_at: Option<Instant>,
+    #[cfg(unix)]
     pub restart_after_exit: bool,
     pub active_release: Option<AgentRelease>,
     pub previous_release: Option<AgentRelease>,
@@ -205,7 +207,9 @@ impl<P> AgentSlot<P> {
             restart_pending: false,
             restart_not_before: None,
             restart_attempt: 0,
+            #[cfg(unix)]
             restart_retry_at: None,
+            #[cfg(unix)]
             restart_after_exit: false,
             active_release: None,
             previous_release: None,

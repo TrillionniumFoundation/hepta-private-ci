@@ -428,6 +428,122 @@ class NominalAuthorityCallTests(unittest.TestCase):
         ):
             self.match(sources, "src/shared.rs")
 
+    def test_foreign_raw_keyword_import_does_not_block_nominal_indexing(self):
+        for imported, expected in (("ProfiledGate", True), ("Gate", False)):
+            with self.subTest(imported=imported):
+                sources = self.sources(
+                    f"use crate::{imported}; "
+                    f"fn f(value: &{imported}) {{ value.enter(); }}"
+                )
+                sources["config/src/schema.rs"] = (
+                    "use schemars::r#gen::SchemaGenerator; "
+                    "use schemars::r#gen::SchemaSettings;"
+                )
+                self.assertIs(self.match(sources), expected)
+
+    def test_raw_module_and_declared_type_keep_the_same_nominal_identity(self):
+        for imported, expected in (("profile", True), ("native", False)):
+            with self.subTest(imported=imported):
+                sources = self.sources(
+                    f"use crate::r#{imported}::r#Gate; "
+                    "fn f(value: &r#Gate) { value.enter(); }"
+                )
+                sources["src/lib.rs"] = "mod r#native; mod r#profile; mod caller;"
+                sources["src/profile.rs"] = "pub struct r#Gate;"
+                sources["src/native.rs"] = "pub struct r#Gate;"
+                self.assertIs(self.match(sources), expected)
+
+    def test_raw_reexport_and_simple_type_alias_keep_their_origin(self):
+        for exported, expected in (("profile", True), ("native", False)):
+            with self.subTest(exported=exported):
+                sources = self.sources(
+                    "use crate::r#Again; fn f(value: &r#Again) { value.enter(); }"
+                )
+                sources["src/lib.rs"] += (
+                    f"pub use {exported}::r#Gate as r#Chosen; "
+                    "pub type r#Again = r#Chosen;"
+                )
+                self.assertIs(self.match(sources), expected)
+
+    def test_raw_keyword_module_group_and_glob_preserve_parent_identity(self):
+        for exported, expected in (("profile", True), ("native", False)):
+            for imported in (
+                "use crate::r#type::{r#Chosen as r#Alias};",
+                "use crate::r#type::*;",
+            ):
+                with self.subTest(exported=exported, imported=imported):
+                    name = "r#Alias" if " as " in imported else "r#Chosen"
+                    sources = self.sources(
+                        imported + f" fn f(value: &{name}) {{ value.enter(); }}"
+                    )
+                    sources["src/lib.rs"] += (
+                        "mod r#type { pub use super::"
+                        + exported
+                        + "::r#Gate as r#Chosen; }"
+                    )
+                    self.assertIs(self.match(sources), expected)
+
+    def test_raw_conditional_missing_branch_remains_possible_authority(self):
+        sources = self.sources(
+            "use crate::r#choice::r#Gate; fn f(value: &r#Gate) { value.enter(); }"
+        )
+        sources["src/lib.rs"] += (
+            "#[cfg(unix)] mod r#choice { pub use super::native::r#Gate; }"
+            '#[cfg(windows)] #[path = "absent.rs"] mod choice;'
+        )
+        self.assertTrue(self.match(sources))
+
+    def test_raw_and_plain_duplicate_module_names_still_refuse(self):
+        sources = self.sources("")
+        sources["src/lib.rs"] += "mod choice {} mod r#choice {}"
+        with self.assertRaisesRegex(
+            UnresolvedTypedReceiver, "ambiguous nominal module registration"
+        ):
+            self.match(sources)
+
+    def test_raw_local_and_generic_authority_shadowing_still_refuses(self):
+        for caller in (
+            "use crate::native::Gate; fn f() { "
+            "type r#Gate = crate::profile::Gate; r#Gate::enter(); }",
+            "use crate::native::Gate; fn f<r#Gate>(value: &r#Gate) { value.enter(); }",
+            "use crate::native::Gate; "
+            "fn r#type<r#Gate>(value: &r#Gate) { value.enter(); }",
+            "use crate::native::Gate; struct Holder<r#Gate> { retained: r#Gate }",
+        ):
+            with self.subTest(caller=caller):
+                with self.assertRaisesRegex(
+                    UnresolvedTypedReceiver, "unsupported .*authority type shadowing"
+                ):
+                    self.match(self.sources(caller))
+
+    def test_reserved_raw_identifiers_are_not_import_paths_or_aliases(self):
+        for name in ("_", "crate", "self", "Self", "super"):
+            for imported in (
+                f"use crate::r#{name}::Gate;",
+                f"use crate::profile::Gate as r#{name};",
+            ):
+                with self.subTest(imported=imported):
+                    with self.assertRaisesRegex(
+                        UnresolvedTypedReceiver, "unsupported nominal identifier"
+                    ):
+                        self.match(self.sources(imported))
+
+    def test_malformed_raw_and_unsupported_import_syntax_still_refuses(self):
+        for imported in (
+            "use crate::r##profile::Gate;",
+            "use crate::r#::Gate;",
+            "use crate::r# profile::Gate;",
+            "use crate::profile::Gate as r##Alias;",
+            "use crate::profile::{Gate} as Alias;",
+            "use crate::profile::Gate as Alias as Other;",
+            "use crate::profile::Gate::<Other>;",
+        ):
+            with self.subTest(imported=imported):
+                with self.assertRaisesRegex(
+                    UnresolvedTypedReceiver, "unsupported .*nominal import"
+                ):
+                    self.match(self.sources(imported))
+
 
 if __name__ == "__main__":
     unittest.main()

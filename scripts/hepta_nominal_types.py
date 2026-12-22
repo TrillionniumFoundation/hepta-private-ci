@@ -19,8 +19,20 @@ class NominalTypeError(ValueError):
 
 _PREFIX = "__HEPTA_NOMINAL_OTHER_"
 _UNKNOWN = ("unknown", ())
-_PATH = re.compile(r"\b[A-Za-z_]\w*(?:\s*::\s*[A-Za-z_]\w*)*")
-_ITEM = re.compile(r"\b(mod|use|struct|enum|union|trait|type)\s+")
+_IDENTIFIER = r"(?:r#)?[A-Za-z_]\w*"
+_PATH = re.compile(rf"(?<![\w#]){_IDENTIFIER}(?:\s*::\s*{_IDENTIFIER})*(?![\w#])")
+_ITEM = re.compile(r"(?<![\w#])(mod|use|struct|enum|union|trait|type)\s+")
+
+
+def _identifier(spelling: str) -> str:
+    # Rust's r# prefix is lexical spelling, not part of the nominal identity.
+    raw = spelling.startswith("r#")
+    name = spelling[2:] if raw else spelling
+    if not re.fullmatch(r"[A-Za-z_]\w*", name) or (
+        raw and name in {"_", "crate", "self", "Self", "super"}
+    ):
+        raise NominalTypeError("unsupported nominal identifier")
+    return name
 
 
 def _closing(code: str, start: int, opening: str, closing: str) -> int:
@@ -69,16 +81,17 @@ def _use_paths(expression: str, prefix: tuple[str, ...] = ()):
     if len(parts) > 2:
         raise NominalTypeError("unsupported nominal import alias")
     path = prefix + tuple(part.strip() for part in parts[0].split("::") if part.strip())
-    if not path or any(not re.fullmatch(r"[A-Za-z_]\w*|\*", part) for part in path):
+    if not path or any(not re.fullmatch(rf"{_IDENTIFIER}|\*", part) for part in path):
         raise NominalTypeError("unsupported nominal import path")
+    path = tuple(_identifier(part) if part != "*" else part for part in path)
     if path[-1] == "self":
         path = path[:-1]
     if not path:
         raise NominalTypeError("empty nominal import path")
     name = parts[1].strip() if len(parts) == 2 else path[-1]
-    if name != "*" and not re.fullmatch(r"[A-Za-z_]\w*", name):
+    if name != "*" and not re.fullmatch(_IDENTIFIER, name):
         raise NominalTypeError("unsupported nominal import name")
-    yield name, path
+    yield _identifier(name) if name != "*" else name, path
 
 
 def _attributes(code: str, raw: str, position: int):
@@ -176,16 +189,23 @@ class NominalTypes:
             for code in sources.values():
                 for name in previous:
                     self.names.update(
-                        re.findall(rf"\b{re.escape(name)}\s+as\s+(\w+)", code)
+                        _identifier(alias)
+                        for alias in re.findall(
+                            rf"(?<![\w#])(?:r#)?{re.escape(name)}\s+as\s+"
+                            rf"({_IDENTIFIER})(?![\w#])",
+                            code,
+                        )
                     )
                 for alias in re.finditer(
-                    r"\btype\s+(\w+)(?:\s*<[^;{}]*>)?\s*=\s*([^;]+);", code
+                    rf"(?<![\w#])type\s+({_IDENTIFIER})(?:\s*<[^;{{}}]*>)?"
+                    r"\s*=\s*([^;]+);",
+                    code,
                 ):
                     if any(
                         re.search(rf"\b{re.escape(name)}\b", alias.group(2))
                         for name in previous
                     ):
-                        self.names.add(alias.group(1))
+                        self.names.add(_identifier(alias.group(1)))
             if self.names == previous:
                 break
         self._file(self.root, crate_root, ())
@@ -269,10 +289,10 @@ class NominalTypes:
                         if conditional:
                             scope.conditional_names.add(name)
                 continue
-            name_match = re.match(r"([A-Za-z_]\w*)", code[match.end() : end])
+            name_match = re.match(rf"({_IDENTIFIER})(?![\w#])", code[match.end() : end])
             if name_match is None:
                 continue
-            name = name_match.group(1)
+            name = _identifier(name_match.group(1))
             after_name = match.end() + name_match.end()
             if conditional:
                 scope.conditional_names.add(name)
@@ -373,7 +393,12 @@ class NominalTypes:
                     found.add(_UNKNOWN)
                 else:
                     values = self._resolve(
-                        scope, tuple(re.split(r"\s*::\s*", match.group())), seen
+                        scope,
+                        tuple(
+                            _identifier(part)
+                            for part in re.split(r"\s*::\s*", match.group())
+                        ),
+                        seen,
                     )
                     found.update(values or {_UNKNOWN})
         if name in scope.imports:
@@ -450,7 +475,9 @@ class NominalTypes:
                 ):
                     raise NominalTypeError("unsupported local authority type shadowing")
             for generic in re.finditer(
-                r"\b(?:(?:fn|struct|enum|union|trait|type)\s+\w+\s*|impl\s*)<", code
+                rf"(?<![\w#])(?:(?:fn|struct|enum|union|trait|type)"
+                rf"\s+{_IDENTIFIER}\s*|impl\s*)<",
+                code,
             ):
                 depth = 1
                 closing = generic.end()
@@ -464,9 +491,13 @@ class NominalTypes:
                 if depth:
                     raise NominalTypeError("unbalanced generic authority context")
                 parameters = code[generic.end() : closing - 1]
-                declared = re.findall(
-                    r"(?:^|,)\s*([A-Za-z_]\w*)(?=\s*(?::|=|,|$))", parameters
-                )
+                declared = {
+                    _identifier(name)
+                    for name in re.findall(
+                        rf"(?:^|,)\s*({_IDENTIFIER})(?=\s*(?::|=|,|$))",
+                        parameters,
+                    )
+                }
                 if self.names.intersection(declared):
                     raise NominalTypeError(
                         "unsupported generic authority type shadowing"
@@ -476,7 +507,9 @@ class NominalTypes:
         code = self.sources[path]
 
         def replacement(match):
-            parts = tuple(re.split(r"\s*::\s*", match.group()))
+            parts = tuple(
+                _identifier(part) for part in re.split(r"\s*::\s*", match.group())
+            )
             if not any(part in self.names for part in parts):
                 return match.group()
             scope = self._scope_at(path, match.start())

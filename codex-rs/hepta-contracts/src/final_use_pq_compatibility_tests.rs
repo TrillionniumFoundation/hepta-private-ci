@@ -1,4 +1,6 @@
 //! Cross-profile composition preserves the current durable and controlled owner.
+use pretty_assertions::assert_eq;
+
 use super::*;
 use crate::FinalUseControlEnvelopeV1;
 use crate::FinalUseControlError;

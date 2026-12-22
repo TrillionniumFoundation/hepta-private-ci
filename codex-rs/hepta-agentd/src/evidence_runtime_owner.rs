@@ -25,15 +25,28 @@ pub(crate) struct EvidenceRuntimeOwner {
 }
 
 impl EvidenceRuntimeOwner {
-    pub(crate) async fn open(config: &AgentdConfig) -> Result<Self, AgentdError> {
-        let frontier = crate::evidence_frontier_v4::load_evidence_recovery_for_config(config)?;
-        let identity = config.identity().clone();
-        Self::open_owned(
-            config.retain_registered_writer(),
-            async move { frontier.open_with_close_status(&identity).await },
-            CloseSchedule::default(),
-        )
-        .await
+    pub(crate) fn open(
+        config: &AgentdConfig,
+    ) -> impl Future<Output = Result<Self, AgentdError>> + Send + 'static + use<> {
+        // Only owned inputs cross the await; AgentdConfig need not be Sync.
+        let prepared = crate::evidence_frontier_v4::load_evidence_recovery_for_config(config).map(
+            |frontier| {
+                (
+                    frontier,
+                    config.identity().clone(),
+                    config.retain_registered_writer(),
+                )
+            },
+        );
+        async move {
+            let (frontier, identity, writer) = prepared?;
+            Self::open_owned(
+                writer,
+                async move { frontier.open_with_close_status(&identity).await },
+                CloseSchedule::default(),
+            )
+            .await
+        }
     }
 
     async fn open_owned<Open>(

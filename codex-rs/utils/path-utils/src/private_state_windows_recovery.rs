@@ -13,6 +13,7 @@ use std::ffi::c_void;
 use std::fs::File;
 use std::fs::OpenOptions;
 use std::io;
+use std::io::Read;
 use std::mem::size_of;
 use std::os::windows::fs::OpenOptionsExt;
 use std::os::windows::io::AsRawHandle;
@@ -91,6 +92,39 @@ pub fn open_frozen_private_state_child(directory: &File, name: &str) -> io::Resu
         ));
     }
     Ok(file)
+}
+
+/// Read one existing private child within a byte bound and retain its frozen
+/// handle. Ownership, identity, mutation metadata and the retained directory
+/// must agree before and after the complete read. Missing sources are never
+/// created, and an existing write/delete handle prevents opening the child.
+pub fn read_private_state_child(
+    directory: &File,
+    name: &str,
+    maximum_bytes: u64,
+) -> io::Result<(File, Vec<u8>)> {
+    let directory_before = private_state_directory_snapshot(directory)?;
+    let mut file = open_frozen_private_state_child(directory, name)?;
+    let before = private_state_file_snapshot(&file)?;
+    let length = u64::try_from(before.length)
+        .map_err(|_| unsafe_state("recovery child has an invalid length"))?;
+    if length > maximum_bytes {
+        return Err(unsafe_state("recovery child exceeds the byte bound"));
+    }
+
+    let mut bytes = Vec::new();
+    (&mut file)
+        .take(length.saturating_add(1))
+        .read_to_end(&mut bytes)?;
+    if u64::try_from(bytes.len()).ok() != Some(length)
+        || private_state_file_snapshot(&file)? != before
+        || private_state_directory_snapshot(directory)? != directory_before
+    {
+        return Err(unsafe_state(
+            "recovery child changed during its bounded read",
+        ));
+    }
+    Ok((file, bytes))
 }
 
 /// Create a new private materialization leaf. An occupied name is always a
