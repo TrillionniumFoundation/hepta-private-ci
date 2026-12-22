@@ -42,7 +42,7 @@ def controller_files(root: Path, workflow: str) -> list[Path]:
         if not line.strip():
             continue
         args = shlex.split(line)
-        if args and args[0] == 'CODEX_REPO_ROOT=$PWD':
+        if args and args[0] == "CODEX_REPO_ROOT=$PWD":
             args = args[1:]
         if len(args) != 2 or args[0] != "python3":
             raise ValueError("unrecognized HIA controller command: " + line)
@@ -73,24 +73,38 @@ class RequiredHiaTests(unittest.TestCase):
             "          python3 hia/tests/present.py\n"
             "          python3 hia/tests/required.py\n"
         )
-        with tempfile.TemporaryDirectory(prefix="hia-controller-inventory-") as temporary:
+        with tempfile.TemporaryDirectory(
+            prefix="hia-controller-inventory-"
+        ) as temporary:
             root = Path(temporary)
             tests = root / "hia/tests"
             tests.mkdir(parents=True)
             (tests / "present.py").write_text("# fixture\n")
-            with self.assertRaisesRegex(ValueError, "missing HIA controller file: hia/tests/required.py"):
+            with self.assertRaisesRegex(
+                ValueError, "missing HIA controller file: hia/tests/required.py"
+            ):
                 controller_files(root, workflow)
             (tests / "required.py").mkdir()
             with self.assertRaisesRegex(ValueError, "missing HIA controller file"):
                 controller_files(root, workflow)
             (tests / "required.py").rmdir()
             (tests / "required.py").write_text("# fixture\n")
-            self.assertEqual(controller_files(root, workflow), [
-                Path("hia/tests/present.py"), Path("hia/tests/required.py"),
-            ])
-            with self.assertRaisesRegex(ValueError, "unrecognized HIA controller command"):
-                controller_files(root, workflow.replace("python3 hia/tests/required.py", "true"))
-            with self.assertRaisesRegex(ValueError, "repeated HIA controller inventory"):
+            self.assertEqual(
+                controller_files(root, workflow),
+                [
+                    Path("hia/tests/present.py"),
+                    Path("hia/tests/required.py"),
+                ],
+            )
+            with self.assertRaisesRegex(
+                ValueError, "unrecognized HIA controller command"
+            ):
+                controller_files(
+                    root, workflow.replace("python3 hia/tests/required.py", "true")
+                )
+            with self.assertRaisesRegex(
+                ValueError, "repeated HIA controller inventory"
+            ):
                 controller_files(root, workflow.replace("required.py", "present.py"))
 
     def test_native_and_full_scopes_require_hia_success(self):
@@ -138,9 +152,18 @@ class RequiredHiaTests(unittest.TestCase):
         self.assertEqual(
             set(actual) - {"hia-native"},
             {
-                "scope", "hepta-contract-gate", "bazel", "blob-size-policy",
-                "cargo-deny", "codespell", "repo-checks", "rust-ci", "sdk",
-                "hepta-scoped", "windows-scope-wal", "lightweight",
+                "scope",
+                "hepta-contract-gate",
+                "bazel",
+                "blob-size-policy",
+                "cargo-deny",
+                "codespell",
+                "repo-checks",
+                "rust-ci",
+                "sdk",
+                "hepta-scoped",
+                "windows-scope-wal",
+                "lightweight",
             },
         )
         call = job(BLOCKING, "hia-native")
@@ -152,7 +175,9 @@ class RequiredHiaTests(unittest.TestCase):
             call,
         )
         self.assertIn("secrets: inherit", call)
-        self.assertIn("python3 .github/scripts/test_hepta_hia_required.py", job(BLOCKING, "scope"))
+        self.assertIn(
+            "python3 .github/scripts/test_hepta_hia_required.py", job(BLOCKING, "scope")
+        )
         self.assertIn("  workflow_call:\n    inputs:\n      source_revision:", HIA)
         self.assertIn("        required: true\n        type: string", HIA)
         for event in ("workflow_dispatch", "pull_request", "push"):
@@ -184,11 +209,17 @@ class RequiredHiaTests(unittest.TestCase):
         caller = re.search(r"^name: (.+)$", BLOCKING, re.MULTILINE).group(1)
         standalone = re.search(r"^name: (.+)$", HIA, re.MULTILINE).group(1)
         parent_group = re.search(r"^  group: (.+)$", BLOCKING, re.MULTILINE).group(1)
-        branch_expression = "${{ github.event.pull_request.head.ref || github.ref_name }}"
+        branch_expression = (
+            "${{ github.event.pull_request.head.ref || github.ref_name }}"
+        )
         for branch in ("rewrite/hia-native", "main"):
             with self.subTest(branch=branch):
-                called = group.replace("${{ github.workflow }}", caller).replace(branch_expression, branch)
-                direct = group.replace("${{ github.workflow }}", standalone).replace(branch_expression, branch)
+                called = group.replace("${{ github.workflow }}", caller).replace(
+                    branch_expression, branch
+                )
+                direct = group.replace("${{ github.workflow }}", standalone).replace(
+                    branch_expression, branch
+                )
                 parent = parent_group.replace(branch_expression, branch)
                 self.assertEqual(len({called, direct, parent}), 3)
 
@@ -211,13 +242,27 @@ class RequiredHiaTests(unittest.TestCase):
                 (source / "fixture").write_text(content)
                 subprocess.run(["git", "-C", str(source), "add", "fixture"], check=True)
                 subprocess.run(
-                    ["git", "-C", str(source), "-c", "user.name=CI fixture",
-                     "-c", "user.email=ci-fixture@example.invalid", "commit", "--quiet", "-m", content.strip()],
+                    [
+                        "git",
+                        "-C",
+                        str(source),
+                        "-c",
+                        "user.name=CI fixture",
+                        "-c",
+                        "user.email=ci-fixture@example.invalid",
+                        "commit",
+                        "--quiet",
+                        "-m",
+                        content.strip(),
+                    ],
                     check=True,
                 )
-                revisions.append(subprocess.check_output(
-                    ["git", "-C", str(source), "rev-parse", "HEAD"], text=True,
-                ).strip())
+                revisions.append(
+                    subprocess.check_output(
+                        ["git", "-C", str(source), "rev-parse", "HEAD"],
+                        text=True,
+                    ).strip()
+                )
             base, head = revisions
             scenarios = (
                 (head, head, base, None),
@@ -231,11 +276,22 @@ class RequiredHiaTests(unittest.TestCase):
                 ("", head, "", "exact commit SHA"),
             )
             for requested, event_head, workflow_revision, failure in scenarios:
-                with self.subTest(requested=requested, event_head=event_head, workflow_revision=workflow_revision):
+                with self.subTest(
+                    requested=requested,
+                    event_head=event_head,
+                    workflow_revision=workflow_revision,
+                ):
                     result = subprocess.run(
-                        ["bash", "-e", "-c", script], cwd=root, text=True, capture_output=True,
-                        env={**os.environ, "REQUESTED_REVISION": requested,
-                             "EVENT_HEAD_REVISION": event_head, "WORKFLOW_REVISION": workflow_revision},
+                        ["bash", "-e", "-c", script],
+                        cwd=root,
+                        text=True,
+                        capture_output=True,
+                        env={
+                            **os.environ,
+                            "REQUESTED_REVISION": requested,
+                            "EVENT_HEAD_REVISION": event_head,
+                            "WORKFLOW_REVISION": workflow_revision,
+                        },
                     )
                     if failure is None:
                         self.assertEqual(result.returncode, 0, result.stderr)
