@@ -24,32 +24,18 @@ def build_original(output, dependency_target=None):
     current_lock = tomllib.loads((ROOT / "codex-rs/Cargo.lock").read_text())
     locked = lambda lock: {(p["name"], p["version"], p.get("source"), p.get("checksum"))
                            for p in lock["package"] if p.get("source")}
-    require(locked(current_lock) <= locked(original_lock),
-            "oracle dependency lock drift: preserve the original dependency versions")
     libraries = {}
     env = dict(os.environ)
     for key in ("CODEX_HIA_NATIVE_LIB_DIR", "HIA_SOURCE", "LD_PRELOAD"):
         env.pop(key, None)
+    frozen_dependency_receipt = None
     if dependency_target is None:
-        target = output / "dependency-target"
-        env.update(CARGO_TARGET_DIR=str(target), CARGO_BUILD_JOBS="1", CARGO_INCREMENTAL="0")
-        command = ["cargo", "+1.96.0", "build", "--locked", "-p", "codex-hepta-objective",
-                   "--no-default-features", "--lib", "--message-format=json"]
-        result = subprocess.run(command, cwd=ROOT / "codex-rs", env=env,
-                                capture_output=True, timeout=900)
-        (output / "dependencies.stdout").write_bytes(result.stdout)
-        (output / "dependencies.stderr").write_bytes(result.stderr)
-        require(result.returncode == 0, "oracle dependency build failed")
-        for line in result.stdout.decode().splitlines():
-            row = json.loads(line)
-            if row.get("reason") != "compiler-artifact":
-                continue
-            name = row["target"]["name"]
-            if name in ("sha2", "serde", "serde_json"):
-                paths = [Path(p) for p in row["filenames"] if p.endswith(".rlib")]
-                require(len(paths) == 1, "ambiguous oracle dependency artifact")
-                libraries[name] = paths[0]
+        from original_registry_dependencies import build
+        target, libraries, frozen_dependency_receipt = build(
+            output, sources["codex-rs/Cargo.lock"], "objective", env)
     else:
+        require(locked(current_lock) <= locked(original_lock),
+                "oracle dependency lock drift: preserve the original dependency versions")
         target = Path(dependency_target).resolve()
         for name in ("sha2", "serde", "serde_json"):
             paths = list((target / "debug/deps").glob(f"lib{name}-*.rlib"))
@@ -88,10 +74,15 @@ def build_original(output, dependency_target=None):
             "original source changed while compiling")
     require(all(sha(Path(p).read_bytes()) == expected for p, expected in dependency_hashes.items()),
             "original dependency artifact changed while compiling")
+    if frozen_dependency_receipt is not None:
+        require(all(sha(Path(p).read_bytes()) == expected
+                    for p, expected in frozen_dependency_receipt["inputs"].items()),
+                "frozen original dependency input changed while compiling")
     receipt = {
         "passed": True, "original_revision": inventory["revision"],
         "complete_original_files": len(sources), "original_archive_sha256": inventory["archive_sha256"],
         "commands": commands, "dependency_hashes": dependency_hashes,
+        "frozen_dependency_receipt": frozen_dependency_receipt,
         "rustc_version": subprocess.check_output(["rustc", "+1.96.0", "--version"], env=env, text=True).strip(),
         "driver_sha256": sha(driver.read_bytes()), "executable_sha256": sha(executable.read_bytes()),
         "library_hashes": {str(p): sha(p.read_bytes()) for p in (types, objective)},

@@ -135,5 +135,121 @@ class OriginalDependencySelectionTests(unittest.TestCase):
             fingerprint_libraries(self.target, self.parent, self.names)
 
 
+class OriginalRegistryDependencyAdmissionTests(unittest.TestCase):
+    """Exercise lock admission only; these controls do not compile an oracle."""
+
+    @classmethod
+    def setUpClass(cls):
+        import hashlib
+        import tomllib
+
+        from cognitive_revision_original import frozen_sources
+        from objective_original import frozen_sources as objective_sources
+        import original_registry_dependencies
+
+        cls.registry = original_registry_dependencies
+        cls.prepared_raw = (cls.registry.FIXTURE / "Cargo.lock.txt").read_bytes()
+        cls.prepared_rows = tomllib.loads(cls.prepared_raw.decode())["package"]
+        cognitive, _ = frozen_sources()
+        objective, _ = objective_sources()
+        prompt = (Path(__file__).parent / "fixtures/prompt_portfolio_selection/original_Cargo.lock").read_bytes()
+        if hashlib.sha256(prompt).hexdigest() != "8aa7d2e78f3327ac085c0ee6b1f2be61da7aec201b5069cf299d0c47abbf3c96":
+            raise AssertionError("original Prompt dependency lock changed")
+        cls.original_raw = {"contracts": cognitive["codex-rs/Cargo.lock"],
+                            "objective": objective["codex-rs/Cargo.lock"], "sha2": prompt}
+        cls.original_rows = {
+            name: tomllib.loads(raw.decode())["package"] for name, raw in cls.original_raw.items()}
+
+    @staticmethod
+    def encode(rows):
+        # Cargo lock values are strings and arrays of strings; JSON string
+        # escaping is also valid TOML basic-string escaping for these inputs.
+        text = ["version = 4\n"]
+        for row in rows:
+            text.append("\n[[package]]\n")
+            text.extend(key + " = " + json.dumps(value) + "\n" for key, value in row.items())
+        return "".join(text).encode()
+
+    @staticmethod
+    def sha2(rows):
+        return next(row for row in rows if row["name"] == "sha2" and row["version"] == "0.10.9")
+
+    def test_three_frozen_locks_admit_the_complete_actual_61_package_subgraph(self):
+        expected = {(row["name"], row["version"], row["source"]): row
+                    for row in self.prepared_rows if row.get("source")}
+        self.assertEqual(len(expected), 61)
+        for name, original in self.original_raw.items():
+            with self.subTest(original=name):
+                self.assertEqual(self.registry.admit_lock(original, self.prepared_raw), expected)
+
+    def test_registry_version_replacement_is_rejected(self):
+        rows = copy.deepcopy(self.prepared_rows)
+        self.sha2(rows)["version"] = "0.10.8"
+        with self.assertRaisesRegex(ValueError, "version, source or checksum changed: sha2"):
+            self.registry.admit_lock(self.original_raw["contracts"], self.encode(rows))
+
+    def test_registry_source_replacement_is_rejected(self):
+        rows = copy.deepcopy(self.prepared_rows)
+        self.sha2(rows)["source"] = "registry+https://invalid.example/frozen-index"
+        with self.assertRaisesRegex(ValueError, "version, source or checksum changed: sha2"):
+            self.registry.admit_lock(self.original_raw["contracts"], self.encode(rows))
+
+    def test_registry_checksum_replacement_is_rejected(self):
+        rows = copy.deepcopy(self.prepared_rows)
+        self.sha2(rows)["checksum"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "version, source or checksum changed: sha2"):
+            self.registry.admit_lock(self.original_raw["contracts"], self.encode(rows))
+
+    def test_edge_to_an_existing_but_unrelated_package_is_rejected(self):
+        rows = copy.deepcopy(self.prepared_rows)
+        dependencies = self.sha2(rows)["dependencies"]
+        self.assertNotIn("zeroize", dependencies)
+        self.assertTrue(any(row["name"] == "zeroize" for row in rows))
+        dependencies[dependencies.index("cfg-if")] = "zeroize"
+        with self.assertRaisesRegex(ValueError, "resolution edge changed: sha2"):
+            self.registry.admit_lock(self.original_raw["contracts"], self.encode(rows))
+
+    def test_missing_dependency_edges_are_rejected_in_both_graphs(self):
+        for side in ("original", "prepared"):
+            with self.subTest(side=side):
+                rows = copy.deepcopy(self.original_rows["contracts"] if side == "original"
+                                     else self.prepared_rows)
+                self.sha2(rows)["dependencies"].append("missing-original-dependency 0.0.0")
+                original = self.encode(rows) if side == "original" else self.original_raw["contracts"]
+                prepared = self.encode(rows) if side == "prepared" else self.prepared_raw
+                with self.assertRaisesRegex(ValueError, "missing or ambiguous frozen dependency edge"):
+                    self.registry.admit_lock(original, prepared)
+
+    def test_ambiguous_dependency_edges_are_rejected_in_both_graphs(self):
+        for side in ("original", "prepared"):
+            with self.subTest(side=side):
+                rows = copy.deepcopy(self.original_rows["contracts"] if side == "original"
+                                     else self.prepared_rows)
+                self.assertGreater(len([row for row in rows if row["name"] == "digest"]), 1)
+                dependencies = self.sha2(rows)["dependencies"]
+                dependencies[dependencies.index("digest 0.10.7")] = "digest"
+                original = self.encode(rows) if side == "original" else self.original_raw["contracts"]
+                prepared = self.encode(rows) if side == "prepared" else self.prepared_raw
+                with self.assertRaisesRegex(ValueError, "missing or ambiguous frozen dependency edge: digest"):
+                    self.registry.admit_lock(original, prepared)
+
+    def test_duplicate_package_identities_are_rejected_in_both_graphs(self):
+        for side in ("original", "prepared"):
+            with self.subTest(side=side):
+                rows = copy.deepcopy(self.original_rows["contracts"] if side == "original"
+                                     else self.prepared_rows)
+                rows.append(copy.deepcopy(self.sha2(rows)))
+                original = self.encode(rows) if side == "original" else self.original_raw["contracts"]
+                prepared = self.encode(rows) if side == "prepared" else self.prepared_raw
+                with self.assertRaisesRegex(ValueError, "duplicate original dependency package"):
+                    self.registry.admit_lock(original, prepared)
+
+    def test_unregistered_local_compilation_root_is_rejected(self):
+        rows = copy.deepcopy(self.prepared_rows)
+        rows.append({"name": "unregistered-oracle-owner", "version": "0.0.0"})
+        with self.assertRaisesRegex(ValueError, "unexpected dependency compilation root"):
+            self.registry.admit_lock(self.original_raw["contracts"], self.encode(rows))
+
+
 if __name__ == "__main__":
     unittest.main()
