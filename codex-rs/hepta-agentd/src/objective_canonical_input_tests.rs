@@ -289,3 +289,6 @@ mod compiled_actions;
 
 #[path = "objective_provider_budget_tests.rs"]
 mod provider_budget;
+
+#[path = "objective_prompt_registry_tests.rs"]
+mod prompt_registry;

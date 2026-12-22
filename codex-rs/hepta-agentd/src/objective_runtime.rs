@@ -180,6 +180,7 @@ impl ObjectiveRuntimeHost {
                         context: &publication.context,
                         publication: &publication.published.publication,
                         compiled: &publication.published.objective,
+                        prompt_owner: &agentd.prompt_pipeline,
                     })
                     .await?
                 {

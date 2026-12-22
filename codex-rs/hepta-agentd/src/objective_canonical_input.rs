@@ -7,6 +7,9 @@
 //! use still requires the original live RunStart and canonical owner fences.
 //! Its bounded provider worker may retain an immutable owned copy; that copy
 //! cannot renew the submission deadline or establish current use authority.
+//! It retains the same Agentd Prompt owner for fresh read-only observations.
+
+use std::sync::Arc;
 
 use codex_hepta_learning_ledger::RunStartAppendReceipt;
 use codex_hepta_learning_ledger::RunStartRecordV1;
@@ -14,6 +17,10 @@ use codex_hepta_objective::ObjectiveAdmissionContextV1;
 use codex_hepta_objective::ObjectiveAdmissionProfileV1;
 use codex_hepta_objective::ObjectiveCompileReceipt;
 use codex_hepta_objective::ObjectiveSourceEnvelopeV1;
+
+use crate::AgentdPromptPipelineError;
+use crate::AgentdPromptPipelineOwner;
+use crate::PromptRegistryCurrentV1;
 
 /// Exact owner-selected Objective material for the canonical provider call.
 /// The private borrowed fields have no wire, deserialization or public factory.
@@ -24,6 +31,7 @@ pub struct AgentdPublishedObjectiveInputV1<'a> {
     pub(super) context: &'a ObjectiveAdmissionContextV1,
     pub(super) publication: &'a RunStartAppendReceipt,
     pub(super) compiled: &'a ObjectiveCompileReceipt,
+    pub(super) prompt_owner: &'a Arc<AgentdPromptPipelineOwner>,
 }
 
 impl AgentdPublishedObjectiveInputV1<'_> {
@@ -35,6 +43,7 @@ impl AgentdPublishedObjectiveInputV1<'_> {
             context: self.context.clone(),
             publication: self.publication.clone(),
             compiled: self.compiled.clone(),
+            prompt_owner: Arc::clone(self.prompt_owner),
         }
     }
 
@@ -65,9 +74,20 @@ impl AgentdPublishedObjectiveInputV1<'_> {
     pub fn compiled_objective(&self) -> &ObjectiveCompileReceipt {
         self.compiled
     }
+
+    /// Read the registry retained by this submission's actual Agentd owner.
+    /// This observes only its current revision, frontiers and snapshot digest.
+    /// It does not select or authorize exposing prompt factors for any scope.
+    /// It grants no Context profile, tokenizer, model selection or use authority;
+    /// consumers must reacquire current inputs at their final-use boundary.
+    pub fn current_prompt_registry(
+        &self,
+    ) -> Result<PromptRegistryCurrentV1, AgentdPromptPipelineError> {
+        self.prompt_owner.current_registry()
+    }
 }
 
-/// Immutable copies created only from the actual owner's published view.
+/// Immutable Objective copies and the same read-only Prompt owner reference.
 /// Private fields retain the original Objective construction boundary.
 pub(crate) struct AgentdPublishedObjectiveWorkV1 {
     record: RunStartRecordV1,
@@ -76,6 +96,7 @@ pub(crate) struct AgentdPublishedObjectiveWorkV1 {
     context: ObjectiveAdmissionContextV1,
     publication: RunStartAppendReceipt,
     compiled: ObjectiveCompileReceipt,
+    prompt_owner: Arc<AgentdPromptPipelineOwner>,
 }
 
 impl AgentdPublishedObjectiveWorkV1 {
@@ -87,6 +108,7 @@ impl AgentdPublishedObjectiveWorkV1 {
             context: &self.context,
             publication: &self.publication,
             compiled: &self.compiled,
+            prompt_owner: &self.prompt_owner,
         }
     }
 }
