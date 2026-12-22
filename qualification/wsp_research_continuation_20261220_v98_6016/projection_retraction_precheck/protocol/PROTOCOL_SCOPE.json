@@ -1,0 +1,52 @@
+{
+  "arithmetic": "exact Fraction for every decision; float only for report approximations",
+  "checks": [
+    "reproduce every original parent gap, target direction, stored-x half slack and original action gap",
+    "reproduce original primal/dual/gap identity and full196 radius",
+    "all row L1/L2_squared/Linf, signed normalized slack, alpha-zero versus positive",
+    "s_p > sum |A|*(2^-53 max(|p|,|x|)+2^-1075)",
+    "one fixed t_star and K64 scalar interval; no actual RN64 candidate",
+    "exact line-objective identity plus independent RN64 box lower/upper bounds versus original dual and gap threshold",
+    "original complete radius upper bound and strict parent/ray distance upper bound",
+    "complete fixed source and input rereads"
+  ],
+  "future_action_if_objective_lower_bound_exceeds_original_gap": "do not generate an already-provably-rejected rounded candidate merely as a test; retain forecast and consider separately reviewed actual-x machine-quality diagnosis",
+  "future_fixed_K": 64,
+  "limits": {
+    "AS_bytes": 536870912,
+    "CPU_soft_hard": [
+      30,
+      31
+    ],
+    "FDs": 64,
+    "cores": 1,
+    "input_bytes": 33554432,
+    "logical_gzip_read_cap": 16777216,
+    "logical_rows_cap": 33554432,
+    "outer_wall": 60,
+    "output_files": 6,
+    "science_CPU": 25,
+    "science_wall": 38,
+    "single_input_bytes": 8388608,
+    "single_output_bytes": 8388608,
+    "total_output_bytes": 16777216,
+    "wall_alarm": 45
+  },
+  "no_new64_quality_read": true,
+  "no_threshold_revisions": true,
+  "old_v2_rejection_unchanged": true,
+  "only_original_4133_rows": true,
+  "outputs": [
+    "ROWS_DIAGNOSTIC.private.json.gz",
+    "INPUT_READS.json",
+    "RESULT.json",
+    "TERMINAL.json",
+    "LATE_COMPLETION_FAILURE.json only on finalization failure"
+  ],
+  "saved_candidate_sha256": "cdcbe0dc2c0bba9e617498e11669938aa7f667f08963f6d1ec65eb91603b3fe9",
+  "schema": "readonly-retained-projection-retraction-precheck-protocol-v1",
+  "source_sha256": "ef831d40c4bfef58d827d42e6df2533126225c7636d8d09a53fbded24a1f5a93",
+  "status": "SOURCE_ONLY_UNEXECUTED",
+  "zero_new_serialized_candidates": true,
+  "zero_solver_Actor_PMF_BP_native_calls": true
+}
