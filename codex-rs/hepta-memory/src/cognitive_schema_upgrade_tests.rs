@@ -95,12 +95,12 @@ impl CognitiveSchemaUpgradeHostV1 for TestHost {
         }
         let current = self.current_witness(&t.old_anchor.owner_agent_id)?;
         if current != CognitiveSchemaUpgradeWitnessV1::CurrentAnchor(t.old_anchor.clone())
-            && current != CognitiveSchemaUpgradeWitnessV1::RetainedTransition(t.clone())
+            && current != CognitiveSchemaUpgradeWitnessV1::RetainedTransition(Box::new(t.clone()))
         {
             return Err("independent witness compare-and-swap conflict".into());
         }
         self.write(&CognitiveSchemaUpgradeWitnessV1::RetainedTransition(
-            t.clone(),
+            Box::new(t.clone()),
         ));
         if self.fail_after.load(Ordering::SeqCst) {
             return Err("injected process failure after durable retention".into());
@@ -292,7 +292,7 @@ async fn approved_0015_and_0016_upgrade_preserve_source_and_new_cut_after_restar
         assert_eq!(tables, 2);
         assert_eq!(
             f.host.current_witness(&f.owner).unwrap(),
-            CognitiveSchemaUpgradeWitnessV1::RetainedTransition(t.clone())
+            CognitiveSchemaUpgradeWitnessV1::RetainedTransition(Box::new(t.clone()))
         );
         store.close().await;
         assert_eq!(std::fs::read(&f.source_path).unwrap(), f.source_bytes);
@@ -497,7 +497,7 @@ async fn retained_transition_rejects_wrong_plan_owner_fence_and_candidate_locato
         }
         f.host
             .write(&CognitiveSchemaUpgradeWitnessV1::RetainedTransition(
-                changed,
+                Box::new(changed),
             ));
         assert!(
             CognitiveStore::resume_schema_upgrade(&f.layout, &f.host, &f.authority, &f.verifier)

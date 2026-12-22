@@ -45,7 +45,7 @@ pub fn spawn_response_stream(
         telemetry,
         turn_state,
         redact_provider_diagnostics,
-        None,
+        /*capture*/ None,
     )
 }
 

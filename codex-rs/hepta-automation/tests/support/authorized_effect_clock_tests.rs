@@ -1,6 +1,7 @@
 //! Same-clock tests use the real original SQLite and FinalUse owners.
 #![allow(clippy::expect_used, reason = "explicit clock race fixture invariants")]
 
+use codex_hepta_automation::AuthorizedEffectError;
 use codex_hepta_automation::AutomationStore;
 use codex_hepta_automation::TaskFlowError;
 use codex_hepta_automation::TaskFlowRunState;
@@ -39,6 +40,7 @@ use driver::FileDriver;
 use driver::activate;
 use driver::queued_store;
 use driver::spawn_dispatch;
+use driver::spawn_dispatch_with_nonce_wait;
 use fixture::Clock;
 use fixture::Security;
 
@@ -240,18 +242,28 @@ async fn effect_clock_expiry_during_actual_sqlite_lock_wait_prevents_attempt_and
     let witness = fixture._temp.path().join("effect");
     let driver = FileDriver::new(witness.clone());
     let calls = driver.calls.clone();
-    let running = spawn_dispatch(
+    let (waiting_sender, waiting) = tokio::sync::oneshot::channel();
+    let running = spawn_dispatch_with_nonce_wait(
         store,
         security,
         effect.clone(),
         driver,
         /*lease_duration*/ 100,
         /*asynchronous*/ true,
+        Some(waiting_sender),
     );
     running
         .ready
         .await
         .expect("typed claim and original step ready");
+    // Call 1 belongs to preflight; calls 2 and 3 belong to the nonce claim.
+    // Pause after nonce persistence, with preflight's write transaction closed.
+    clock.block_on(/*call*/ 3);
+    running
+        .start
+        .send(())
+        .expect("start effect before the competing writer");
+    clock.entered().await;
 
     let blocker_clock = Clock::new(/*now*/ 1_000);
     let blocker = Security::new(
@@ -274,13 +286,11 @@ async fn effect_clock_expiry_during_actual_sqlite_lock_wait_prevents_attempt_and
     });
     // The new claim samples only AFTER BEGIN IMMEDIATE and awaited state reads.
     blocker_clock.entered().await;
-    running
-        .start
-        .send(())
-        .expect("start effect behind actual SQLite writer");
-    // The retained preflight also takes BEGIN IMMEDIATE. Only its initial clock
-    // sample can occur while the other writer holds the database lock.
-    clock.calls_reached(/*count*/ 1).await;
+    clock.release();
+    tokio::time::timeout(Duration::from_secs(/*secs*/ 3), waiting)
+        .await
+        .expect("dispatch yields after claiming its original nonce")
+        .expect("post-claim wait observed behind the SQLite writer");
     clock.set(/*now*/ 1_100); // Lease expiry; grant remains valid until 5,000.
     blocker_clock.release();
     tokio::time::timeout(Duration::from_secs(/*secs*/ 3), holding)
@@ -293,6 +303,10 @@ async fn effect_clock_expiry_during_actual_sqlite_lock_wait_prevents_attempt_and
         .expect("bounded dispatch")
         .expect("dispatch task");
     assert!(result.is_err());
+    assert!(matches!(
+        result,
+        Err(AuthorizedEffectError::TaskFlow(TaskFlowError::StaleFence))
+    ));
     assert_eq!(calls.load(Ordering::SeqCst), 0);
     assert!(!witness.exists());
     assert_eq!(

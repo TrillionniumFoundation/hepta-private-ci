@@ -623,6 +623,7 @@ mod tests {
         ModelProviderInfo {
             name: "mock".into(),
             base_url: Some(base_url),
+            content_item_kinds_capability: None,
             env_key: None,
             env_key_instructions: None,
             experimental_bearer_token: None,

@@ -150,7 +150,7 @@ impl CognitiveStore {
         PreparedCognitiveSchemaUpgradeV1 {
             root,
             config,
-            transition,
+            transition: *transition,
             open_guard: Some(Arc::new(guard)),
         }
         .activate(host, authority, verifier)
@@ -197,7 +197,8 @@ impl PreparedCognitiveSchemaUpgradeV1 {
                 host.retain_transition(t)
                     .map_err(CognitiveRecoveryError::AccessDenied)?
             }
-            CognitiveSchemaUpgradeWitnessV1::RetainedTransition(retained) if retained == *t => {}
+            CognitiveSchemaUpgradeWitnessV1::RetainedTransition(retained)
+                if retained.as_ref() == t => {}
             _ => {
                 return Err(CognitiveRecoveryError::AccessDenied(
                     "host upgrade witness changed or was revoked".into(),
@@ -322,7 +323,7 @@ fn require_transition<H: CognitiveSchemaUpgradeHostV1 + ?Sized>(
     if host
         .current_witness(&t.old_anchor.owner_agent_id)
         .map_err(CognitiveRecoveryError::AccessDenied)?
-        != CognitiveSchemaUpgradeWitnessV1::RetainedTransition(t.clone())
+        != CognitiveSchemaUpgradeWitnessV1::RetainedTransition(Box::new(t.clone()))
     {
         return Err(CognitiveRecoveryError::AccessDenied(
             "exact durable host transition acknowledgement is missing".into(),

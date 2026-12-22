@@ -21,6 +21,7 @@ use codex_hepta_automation::TaskFlowStepReceipt;
 use codex_hepta_automation::TaskFlowTransition;
 use codex_hepta_contracts::Sha256Digest;
 use std::fs::File;
+use std::future::Future;
 use std::io::Write;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -191,9 +192,29 @@ pub(super) fn spawn_dispatch(
     store: AutomationStore,
     security: Security,
     effect: AuthorizedEffectIntent,
+    driver: FileDriver,
+    lease_duration: u64,
+    asynchronous: bool,
+) -> RunningDispatch {
+    spawn_dispatch_with_nonce_wait(
+        store,
+        security,
+        effect,
+        driver,
+        lease_duration,
+        asynchronous,
+        /*nonce_wait*/ None,
+    )
+}
+
+pub(super) fn spawn_dispatch_with_nonce_wait(
+    store: AutomationStore,
+    security: Security,
+    effect: AuthorizedEffectIntent,
     mut driver: FileDriver,
     lease_duration: u64,
     asynchronous: bool,
+    mut nonce_wait: Option<oneshot::Sender<()>>,
 ) -> RunningDispatch {
     let (ready_sender, ready) = oneshot::channel();
     let (start, start_receiver) = oneshot::channel();
@@ -223,16 +244,39 @@ pub(super) fn spawn_dispatch(
             .expect("controller observes ready claim");
         start_receiver.await.expect("explicit controlled start");
         let result = if asynchronous {
-            claim
-                .execute_authorized_effect_async(
-                    &mut driver,
-                    &effect,
-                    EFFECT_PAYLOAD,
-                    &security.signed,
-                    &expected,
-                    "clock-effect",
-                )
-                .await
+            let dispatch = claim.execute_authorized_effect_async(
+                &mut driver,
+                &effect,
+                EFFECT_PAYLOAD,
+                &security.signed,
+                &expected,
+                "clock-effect",
+            );
+            tokio::pin!(dispatch);
+            std::future::poll_fn(|cx| {
+                let result = dispatch.as_mut().poll(cx);
+                // A synchronous nonce claim finishes before dispatch can yield
+                // to its next SQLite admission. The lock-wait fixture observes
+                // that pending future while the competing writer still owns
+                // the transaction, before it advances the authority clock.
+                if result.is_pending()
+                    && nonce_wait.is_some()
+                    && security
+                        .authority
+                        .capacity()
+                        .expect("original nonce observation")
+                        .used_nonces
+                        == 1
+                {
+                    nonce_wait
+                        .take()
+                        .expect("one pending-dispatch observation")
+                        .send(())
+                        .expect("controller observes post-claim wait");
+                }
+                result
+            })
+            .await
         } else {
             claim
                 .execute_authorized_effect(

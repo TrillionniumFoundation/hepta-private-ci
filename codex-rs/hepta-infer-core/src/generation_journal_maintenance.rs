@@ -104,7 +104,7 @@ impl DurableInferenceControl {
             native_records: self.native.records.len(),
             generation_records: self.generation.records.len(),
             reserved_headroom_bytes: self
-                .required_append_bytes(0, self.generation.reserved_bytes()?)?,
+                .required_append_bytes(/*next_bytes*/ 0, self.generation.reserved_bytes()?)?,
         })
     }
 
@@ -236,9 +236,9 @@ pub(super) fn replay_legacy_checkpoint(
 }
 
 fn validate_legacy_checkpoint(record: &RequestRecord) -> Result<(), Error> {
-    validate_request(0, &record.request)?;
+    validate_request(/*now_ms*/ 0, &record.request)?;
     if let Some(reservation) = &record.reservation {
-        validate_reservation(0, reservation)?;
+        validate_reservation(/*now_ms*/ 0, reservation)?;
         if reservation.maximum_tokens < record.request.maximum_tokens
             || record.consumed_tokens > reservation.maximum_tokens
         {

@@ -42,7 +42,7 @@ impl CognitiveSchemaUpgradeTransitionV1 {
 #[serde(deny_unknown_fields)]
 pub enum CognitiveSchemaUpgradeWitnessV1 {
     CurrentAnchor(CognitiveRecoveryAnchor),
-    RetainedTransition(CognitiveSchemaUpgradeTransitionV1),
+    RetainedTransition(Box<CognitiveSchemaUpgradeTransitionV1>),
     Revoked,
 }
 

@@ -254,13 +254,13 @@ impl AgentdMemoryCellPersistenceHostV1 {
 
 fn retains(plan: &MemoryCellPersistencePlanV1, pending: &PendingMemoryCellCheckpointV1) -> bool {
     let mut expected = pending.expected_plan.clone();
-    expected.position = MemoryCellPersistencePositionV1::Resume(
+    expected.position = MemoryCellPersistencePositionV1::Resume(Box::new(
         codex_hepta_memory::MemoryCellCheckpointReadPinsV1 {
             manifest: expected.manifest.clone(),
             checkpoint_digest: pending.receipt.checkpoint_digest,
             owner_cut_digest: pending.receipt.owner_cut_digest,
         },
-    );
+    ));
     // Identical pins cannot acknowledge a changed authenticated context,
     // objective, NDU state or resource budget after the commit.
     *plan == expected

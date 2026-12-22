@@ -39,7 +39,7 @@ impl Codec for Digest32 {
     }
     fn read(reader: &mut Reader<'_>) -> Result<Self> {
         let mut bytes = [0; 32];
-        bytes.copy_from_slice(reader.take(32)?);
+        bytes.copy_from_slice(reader.take(/*count*/ 32)?);
         Ok(Self::from_array(bytes))
     }
 }

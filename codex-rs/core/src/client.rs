@@ -74,6 +74,7 @@ use codex_login::UnauthorizedRecovery;
 use codex_login::default_client::add_originator_header;
 use codex_login::default_client::create_client_for_route;
 use codex_login::default_client::create_client_for_sensitive_route;
+use codex_model_provider_info::InternalChatMessageMetadataPolicy;
 use codex_otel::SessionTelemetry;
 use codex_otel::current_span_w3c_trace_context;
 use codex_protocol::auth::AuthMode;
@@ -1248,15 +1249,13 @@ impl ModelClient {
                 }
             }
         }
-        if !self
+        let internal_metadata_policy = self
             .state
             .provider
             .info()
-            .accepts_internal_chat_message_metadata_for_request(&api_provider.base_url)
-        {
-            for item in &mut input {
-                item.clear_internal_chat_message_metadata_passthrough();
-            }
+            .internal_chat_message_metadata_policy(&api_provider.base_url);
+        for item in &mut input {
+            internal_metadata_policy.apply(item);
         }
         let reasoning = Self::build_reasoning(model_info, effort, summary);
         let stream_options = (self.state.concurrent_reasoning_summaries_enabled
@@ -1309,22 +1308,18 @@ impl ModelClient {
         input: &mut [ResponseItem],
         api_provider: &ApiProvider,
     ) {
-        let strip_internal_metadata = !self
+        let internal_metadata_policy = self
             .state
             .provider
             .info()
-            .accepts_internal_chat_message_metadata_for_request(&api_provider.base_url);
+            .internal_chat_message_metadata_policy(&api_provider.base_url);
         for item in input {
             if item.id().is_some_and(|id| !id.is_prefixed()) {
                 item.set_id(/*new_id*/ None);
             }
-            if strip_internal_metadata {
-                // The ChatGPT Codex backend does not accept Hepta's local
-                // content classification metadata on the wire. Keep it in
-                // durable history, but strip it from this provider-specific
-                // request copy immediately before serialization.
-                item.clear_internal_chat_message_metadata_passthrough();
-            }
+            // Filter only the request copy. An explicit field capability must
+            // never authorize turn IDs, timestamps, or executed-tool metadata.
+            internal_metadata_policy.apply(item);
             if !self.state.content_item_kinds_enabled {
                 item.clear_content_item_kinds();
             }
@@ -1403,11 +1398,26 @@ impl ModelClient {
             return ModelApiTransport::for_fixture(Arc::clone(fixture), &request_url)
                 .map_err(Into::into);
         }
-        let client = create_client_for_route(
-            &self.http_client_factory,
-            &request_url,
-            ClientRouteClass::Api,
-        )
+        let client = if matches!(
+            self.state
+                .provider
+                .info()
+                .internal_chat_message_metadata_policy(&api_provider.base_url),
+            InternalChatMessageMetadataPolicy::ContentItemKindsOnly
+        ) {
+            // A redirect would leave the endpoint bound by the field capability.
+            create_client_for_sensitive_route(
+                &self.http_client_factory,
+                &request_url,
+                ClientRouteClass::Api,
+            )
+        } else {
+            create_client_for_route(
+                &self.http_client_factory,
+                &request_url,
+                ClientRouteClass::Api,
+            )
+        }
         .map_err(std::io::Error::from)?;
         Ok(ModelApiTransport::production(
             ReqwestTransport::from_http_client(client),

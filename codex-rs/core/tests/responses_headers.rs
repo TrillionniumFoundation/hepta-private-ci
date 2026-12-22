@@ -82,6 +82,7 @@ async fn responses_stream_includes_subagent_header_on_review() -> anyhow::Result
     let provider = ModelProviderInfo {
         name: "mock".into(),
         base_url: Some(format!("{}/v1", server.uri())),
+        content_item_kinds_capability: None,
         env_key: None,
         env_key_instructions: None,
         experimental_bearer_token: None,
@@ -221,6 +222,7 @@ async fn responses_stream_includes_subagent_header_on_other() -> anyhow::Result<
     let provider = ModelProviderInfo {
         name: "mock".into(),
         base_url: Some(format!("{}/v1", server.uri())),
+        content_item_kinds_capability: None,
         env_key: None,
         env_key_instructions: None,
         experimental_bearer_token: None,
@@ -341,6 +343,7 @@ async fn responses_respects_model_info_overrides_from_config() -> anyhow::Result
     let provider = ModelProviderInfo {
         name: "mock".into(),
         base_url: Some(format!("{}/v1", server.uri())),
+        content_item_kinds_capability: None,
         env_key: None,
         env_key_instructions: None,
         experimental_bearer_token: None,

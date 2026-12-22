@@ -95,7 +95,7 @@ impl RawResponsesInput {
         &self,
         request: &ResponsesApiRequest,
     ) -> Result<EncodedJsonBody, ApiError> {
-        self.encode_request_with_limit(request, None)
+        self.encode_request_with_limit(request, /*limit*/ None)
     }
 
     pub(crate) fn encode_request_with_limit(

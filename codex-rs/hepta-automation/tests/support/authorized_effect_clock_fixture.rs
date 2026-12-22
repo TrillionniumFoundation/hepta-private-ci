@@ -33,7 +33,6 @@ pub(super) struct Clock {
     unavailable: AtomicBool,
     calls: AtomicUsize,
     block_at: AtomicUsize,
-    changed: Notify,
     entered: Notify,
     release: Mutex<mpsc::Receiver<()>>,
     sender: mpsc::Sender<()>,
@@ -47,7 +46,6 @@ impl Clock {
             unavailable: AtomicBool::new(/*v*/ false),
             calls: AtomicUsize::new(/*v*/ 0),
             block_at: AtomicUsize::new(/*v*/ 0),
-            changed: Notify::new(),
             entered: Notify::new(),
             release: Mutex::new(receiver),
             sender,
@@ -75,22 +73,11 @@ impl Clock {
             .await
             .expect("original clock reached selected boundary");
     }
-
-    pub(super) async fn calls_reached(&self, count: usize) {
-        tokio::time::timeout(Duration::from_secs(/*secs*/ 3), async {
-            while self.calls.load(Ordering::SeqCst) < count {
-                self.changed.notified().await;
-            }
-        })
-        .await
-        .expect("original clock reached expected sample count");
-    }
 }
 
 impl AuthorityClock for Clock {
     fn now_unix_ms(&self) -> Result<u64, AuthorityTrustError> {
         let call = self.calls.fetch_add(/*val*/ 1, Ordering::SeqCst) + 1;
-        self.changed.notify_one();
         if call == self.block_at.load(Ordering::SeqCst) {
             self.entered.notify_one();
             self.release

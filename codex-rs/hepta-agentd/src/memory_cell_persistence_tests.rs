@@ -99,12 +99,13 @@ impl CurrentMemoryRetrievalContext for TestRegistry {
             Ok(bytes) => {
                 let retained: Retained =
                     serde_json::from_slice(&bytes).map_err(|error| error.to_string())?;
-                plan.position =
-                    MemoryCellPersistencePositionV1::Resume(MemoryCellCheckpointReadPinsV1 {
+                plan.position = MemoryCellPersistencePositionV1::Resume(Box::new(
+                    MemoryCellCheckpointReadPinsV1 {
                         manifest: retained.manifest,
                         checkpoint_digest: retained.checkpoint,
                         owner_cut_digest: retained.cut,
-                    });
+                    },
+                ));
             }
             Err(error)
                 if error.kind() == std::io::ErrorKind::NotFound && self.bootstrap_allowed => {}

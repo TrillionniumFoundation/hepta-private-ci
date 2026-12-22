@@ -42,7 +42,7 @@ pub struct MemoryCellPersistencePlanV1 {
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum MemoryCellPersistencePositionV1 {
     Bootstrap,
-    Resume(MemoryCellCheckpointReadPinsV1),
+    Resume(Box<MemoryCellCheckpointReadPinsV1>),
 }
 
 /// Only preparation can construct this exact restored context and sequence.

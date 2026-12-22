@@ -2395,6 +2395,7 @@ fn websocket_provider_with_connect_timeout(
     ModelProviderInfo {
         name: "mock-ws".into(),
         base_url: Some(format!("{}/v1", server.uri())),
+        content_item_kinds_capability: None,
         env_key: None,
         env_key_instructions: None,
         experimental_bearer_token: None,
@@ -2661,3 +2662,6 @@ async fn stream_until_complete_with_metadata(
 
 #[path = "client_websocket_lineage_tests.rs"]
 mod lineage;
+
+#[path = "client_content_item_kinds_tests.rs"]
+mod content_item_kinds_tests;

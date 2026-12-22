@@ -60,6 +60,10 @@ BINARY_ARCHIVE_PATHS = frozenset(
 # These retained qualification inputs admit only their registered original bytes.
 QUALIFICATION_SOURCE_SHA256 = {
     (
+        "research/wsp_private_gpu_sixff_preparation_20261222_0b80/archives/"
+        "Hepta_Private_T4_Contract_Engineering_Install_0b80.private.zip.part001"
+    ): "97c6eef55df9f48a002f696b78f7ebc3743450aaf92ffab7541005c232957630",
+    (
         "qualification/hcsn_adaptive/evidence/20261120-1d88/"
         "ci-followup-v1.tar.gz.part-02"
     ): "ef91bc155c41c5d657fa7f1d9ea112566e2cb0319613fac066b3c3fdef483a7f",

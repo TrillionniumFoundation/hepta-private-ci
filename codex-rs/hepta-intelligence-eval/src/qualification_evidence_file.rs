@@ -152,7 +152,7 @@ fn validate_path(path: &Path) -> Result<(), ProductEvidenceSinkErrorV1> {
     #[cfg(not(any(target_os = "linux", target_os = "macos")))]
     {
         let _ = path;
-        return Err(ProductEvidenceSinkErrorV1::Unavailable);
+        Err(ProductEvidenceSinkErrorV1::Unavailable)
     }
     #[cfg(any(target_os = "linux", target_os = "macos"))]
     {

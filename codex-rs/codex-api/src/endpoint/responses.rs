@@ -93,7 +93,7 @@ impl<T: HttpTransport> ResponsesClient<T> {
             request,
             options,
             StreamRetryMode::ProviderDefault,
-            None,
+            /*capture*/ None,
         )
         .await
     }
@@ -112,7 +112,7 @@ impl<T: HttpTransport> ResponsesClient<T> {
             request,
             options,
             StreamRetryMode::SingleTransportAttempt(dispatch_metadata),
-            None,
+            /*capture*/ None,
         )
         .await
     }
@@ -267,7 +267,7 @@ impl<T: HttpTransport> ResponsesClient<T> {
             compression,
             turn_state,
             StreamRetryMode::ProviderDefault,
-            None,
+            /*capture*/ None,
         )
         .await
     }

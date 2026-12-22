@@ -90,7 +90,9 @@ impl ControlledCellGenerationPortV2 {
         worker: Arc<dyn CellGenerationWorkerV2>,
         clock: Clock,
     ) -> Result<Self, CellGenerationErrorV2> {
-        Self::spawn_retaining(control, config, worker, clock, None)
+        Self::spawn_retaining(
+            control, config, worker, clock, /*retained_resource*/ None,
+        )
     }
 
     /// Retain an existing host resource through the original actor and worker

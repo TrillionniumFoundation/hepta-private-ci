@@ -57,7 +57,7 @@ async fn historical_0017_and_current_0021_preserve_every_prior_ledger_column() {
         assert_eq!(source, b"retained old bytes\0including a NUL");
         assert_eq!(
             f.host.current_witness(&f.owner).unwrap(),
-            CognitiveSchemaUpgradeWitnessV1::RetainedTransition(transition.clone())
+            CognitiveSchemaUpgradeWitnessV1::RetainedTransition(Box::new(transition.clone()))
         );
         store.close().await;
         assert_eq!(std::fs::read(&f.source_path).unwrap(), f.source_bytes);

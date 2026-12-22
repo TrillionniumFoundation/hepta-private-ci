@@ -1,3 +1,5 @@
+#![cfg(test)]
+
 //! Actual ordinary A and original journals, with explicit fixture enrollment.
 //! These component receipts do not establish the ordinary StageOwner aggregate,
 //! an independent B evaluation, adoption, or a daemon/Root process restart.
