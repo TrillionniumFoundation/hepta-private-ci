@@ -1,0 +1,121 @@
+{
+  "cases": {
+    "extent": {
+      "context_tool_wall_ns_before_evaluation": "1824755427",
+      "core_sha256": "cc9a168eed83ab9047bebe518b814ec04882411cbea34322f19c1e5bcf6dade8",
+      "evaluation_wall_ns_through_report": "3083065468",
+      "external_costs_complete": false,
+      "full_search_cost_complete": false,
+      "improvement_ratio": 0.0,
+      "independent_validation_model_counts": {
+        "core_terminal_paths": 1,
+        "decoded_instructions": 255,
+        "machine_terminal_paths": 16,
+        "maximum_observed_stack_bytes": 584,
+        "symbolic_machine_steps": 769
+      },
+      "independent_validation_seconds": 0.6216524610063061,
+      "metric": "artifact_bytes",
+      "native_bytes": 13728,
+      "native_child_wall_ns": "202736652",
+      "native_sha256": "5ae01fa8c3a341dd02774729def15198c6e1d6083455825ebc174412fb53f015",
+      "net_optimization_benefit_proved": false,
+      "object_sha256": "b5c9a9110d353d8ca438a517d0603964dccb5eb03ceb52e68f82ddb177853995",
+      "planned_cases": 123,
+      "runs": {
+        "baseline": {
+          "VM_child_wall_ns": "1158708680",
+          "native_calls": 123,
+          "native_child_wall_ns": "98947240",
+          "native_elapsed_ns_including_FFI": "352614",
+          "native_mismatches": 0,
+          "reference_VM_calls": 123
+        },
+        "candidate": {
+          "VM_child_wall_ns": "936867057",
+          "native_calls": 123,
+          "native_child_wall_ns": "103789412",
+          "native_elapsed_ns_including_FFI": "325525",
+          "native_mismatches": 0,
+          "reference_VM_calls": 123
+        }
+      },
+      "scoped_claims": {
+        "acyclic_model_termination_checked": true,
+        "all_input_refinement_in_independent_model": true,
+        "core_abort_and_foreign_memory_effects_preserved": true,
+        "exact_final_image_and_relocations_bound": true,
+        "foreign_memory_access_bounds_checked": true,
+        "foreign_pointer_provenance_or_liveness_proved": false,
+        "machine_checked_isa_refinement_proved": false,
+        "python_checker_soundness_proved": false,
+        "serialized_receipt_authorizes_execution": false,
+        "sysv_saved_registers_and_stack_checked": true,
+        "timing_or_side_channels_proved": false,
+        "whole_language_soundness_proved": false
+      }
+    },
+    "word": {
+      "context_tool_wall_ns_before_evaluation": "1470137762",
+      "core_sha256": "7bed9384ff415562516c025f1372da4a2fc40bdf2faa02997b08bbfc15e01216",
+      "evaluation_wall_ns_through_report": "3230371324",
+      "external_costs_complete": false,
+      "full_search_cost_complete": false,
+      "improvement_ratio": 0.0,
+      "independent_validation_model_counts": {
+        "core_terminal_paths": 1,
+        "decoded_instructions": 147,
+        "machine_terminal_paths": 8,
+        "maximum_observed_stack_bytes": 376,
+        "symbolic_machine_steps": 339
+      },
+      "independent_validation_seconds": 0.27654955396428704,
+      "metric": "artifact_bytes",
+      "native_bytes": 13728,
+      "native_child_wall_ns": "235441547",
+      "native_sha256": "7f489da5c92ad40f16db4c47f78e876bb92f208433a5a16570c8dc499b81b3db",
+      "net_optimization_benefit_proved": false,
+      "object_sha256": "eb568758dd3f02798182780bb5f307797caa5c4983f3f108a5565f3d90df6c24",
+      "planned_cases": 252,
+      "runs": {
+        "baseline": {
+          "VM_child_wall_ns": "960792897",
+          "native_calls": 252,
+          "native_child_wall_ns": "114457982",
+          "native_elapsed_ns_including_FFI": "714469",
+          "native_mismatches": 0,
+          "reference_VM_calls": 252
+        },
+        "candidate": {
+          "VM_child_wall_ns": "1050418840",
+          "native_calls": 252,
+          "native_child_wall_ns": "120983565",
+          "native_elapsed_ns_including_FFI": "1116189",
+          "native_mismatches": 0,
+          "reference_VM_calls": 252
+        }
+      },
+      "scoped_claims": {
+        "acyclic_model_termination_checked": true,
+        "all_input_refinement_in_independent_model": true,
+        "core_abort_and_foreign_memory_effects_preserved": true,
+        "exact_final_image_and_relocations_bound": true,
+        "foreign_memory_access_bounds_checked": true,
+        "foreign_pointer_provenance_or_liveness_proved": false,
+        "machine_checked_isa_refinement_proved": false,
+        "python_checker_soundness_proved": false,
+        "serialized_receipt_authorizes_execution": false,
+        "sysv_saved_registers_and_stack_checked": true,
+        "timing_or_side_channels_proved": false,
+        "whole_language_soundness_proved": false
+      }
+    }
+  },
+  "gradient_steps": 0,
+  "kind": "functional_and_scoped_formal_qualification",
+  "model_forward_calls": 0,
+  "production_adoptions": 0,
+  "schema": "hepta.wsp.f64-native-primitives.qualification.v1",
+  "total_native_calls": 750,
+  "total_reference_VM_calls": 750
+}

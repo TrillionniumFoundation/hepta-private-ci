@@ -1,0 +1,49 @@
+hia-asm.v1 hepta.hia.program.v8 wsp_f64_extent_gate_v1
+exports(wsp_f64_extent_gate_v1)
+fn wsp_f64_extent_gate_v1(source_bytes:u32,header_end:u32,tensor_start:u32,tensor_bytes:u32,index_lo:u32,index_hi:u32) -> (u32) effects() entry(entry)
+block entry(source_bytes:u32,header_end:u32,tensor_start:u32,tensor_bytes:u32,index_lo:u32,index_hi:u32)
+  v0:u32 = const() {"value":0}
+  v1:u32 = const() {"value":8}
+  v2:u32 = const() {"value":7}
+  v3:bool = compare.lt(source_bytes,v1)
+  v4:u32 = const() {"value":2147483648}
+  v5:bool = compare.gt(source_bytes,v4)
+  v6:bool = bool.or(v3,v5)
+  v7:bool = compare.lt(header_end,v1)
+  v8:bool = compare.gt(header_end,source_bytes)
+  v9:bool = bool.or(v7,v8)
+  v10:u64 = int.cast(source_bytes) {"mode":"wrap"}
+  v11:u64 = int.cast(tensor_start) {"mode":"wrap"}
+  v12:u64 = int.cast(tensor_bytes) {"mode":"wrap"}
+  v13:u64 = int.add.wrap(v11,v12)
+  v14:u32 = bit.and(tensor_bytes,v2)
+  v15:bool = compare.lt(tensor_start,header_end)
+  v16:bool = compare.gt(tensor_start,source_bytes)
+  v17:bool = compare.lt(tensor_bytes,v1)
+  v18:bool = compare.ne(v14,v0)
+  v19:bool = compare.gt(v13,v10)
+  v20:bool = bool.or(v15,v16)
+  v21:bool = bool.or(v20,v17)
+  v22:bool = bool.or(v21,v18)
+  v23:bool = bool.or(v22,v19)
+  v24:u64 = int.cast(index_lo) {"mode":"wrap"}
+  v25:u64 = const() {"value":1}
+  v26:u64 = int.add.wrap(v24,v25)
+  v27:u64 = int.add.wrap(v26,v26)
+  v28:u64 = int.add.wrap(v27,v27)
+  v29:u64 = int.add.wrap(v28,v28)
+  v30:bool = compare.ne(index_hi,v0)
+  v31:bool = compare.gt(v29,v12)
+  v32:bool = bool.or(v30,v31)
+  v33:u32 = const() {"value":1}
+  v34:u32 = select(v6,v33,v0)
+  v35:u32 = const() {"value":2}
+  v36:u32 = select(v9,v35,v0)
+  v37:u32 = const() {"value":4}
+  v38:u32 = select(v23,v37,v0)
+  v39:u32 = select(v32,v1,v0)
+  v40:u32 = bit.or(v34,v36)
+  v41:u32 = bit.or(v40,v38)
+  v42:u32 = bit.or(v41,v39)
+  ret(v42)
+end
