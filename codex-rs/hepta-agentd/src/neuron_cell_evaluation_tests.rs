@@ -10,6 +10,9 @@ use super::*;
 mod support;
 use support::*;
 
+#[path = "neuron_cell_evaluation_cohort_tests.rs"]
+mod cohort;
+
 #[path = "neuron_cell_learning_evaluation_tests.rs"]
 pub(crate) mod learning;
 #[path = "neuron_cell_evaluation_owner_tests.rs"]

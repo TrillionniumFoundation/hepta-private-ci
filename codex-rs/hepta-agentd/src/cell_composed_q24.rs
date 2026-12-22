@@ -61,12 +61,15 @@ pub use training_plan::CellQ24TrainingPlanErrorV1;
 pub use training_plan::CellQ24TrainingSampleV1;
 pub(crate) use training_plan::OriginalQ24DatasetReadV1;
 pub(crate) use training_plan::OriginalQ24OwnerReadV1;
+#[cfg(any(not(windows), test))]
 pub(crate) use training_plan::OriginalQ24TrainingWorkDataV1;
+#[cfg(any(not(windows), test))]
 pub(crate) use training_plan::OriginalQ24TrainingWorkObservedV1;
 pub use training_plan::cell_q24_dataset_run_snapshot_digest_v1;
 pub use training_plan::cell_q24_single_head_update_rule_v1;
 #[cfg(test)]
 pub(crate) use training_plan::original_q24_work_contract;
+#[cfg(any(not(windows), test))]
 pub(crate) use training_plan::project_original_q24_dataset_v1;
 
 #[cfg(target_os = "linux")]
@@ -136,12 +139,14 @@ pub struct CellQ24GenerationWorkerV1 {
 #[cfg(target_os = "linux")]
 #[path = "cell_composed_q24_benchmark.rs"]
 mod benchmark;
+#[cfg(any(not(windows), test))]
 #[path = "cell_composed_q24_candidate_data.rs"]
 mod candidate_data;
 #[cfg(target_os = "linux")]
 pub(crate) use benchmark::OriginalQ24BenchmarkMeterV1;
 #[cfg(target_os = "linux")]
 pub(crate) use benchmark::original_q24_benchmark_meter_contract;
+#[cfg(any(not(windows), test))]
 pub(crate) use candidate_data::require_original_head_data;
 
 impl LoadedCellQ24ModelV1 {

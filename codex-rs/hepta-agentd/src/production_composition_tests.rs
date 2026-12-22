@@ -109,15 +109,22 @@ async fn original_live_verifier_and_protected_clock_failures_during_recovery_do_
     for failure in 0..3 {
         let (mut config, fixture) = Fixture::new().await?;
         let (inputs, probes, peer) = fixture.inputs()?;
-        // Call 1 is the composition preflight. The next original verifier
-        // invocation belongs to recovery, after protected FinalUse opened.
+        // Calls 1 and 2 are the authority and sender-process preflights.
+        // The next original verifier invocation belongs to recovery, after
+        // protected FinalUse opened.
         match failure {
-            0 => probes.verifier.expire_at_call.store(2, Ordering::SeqCst),
+            0 => probes
+                .verifier
+                .expire_at_call
+                .store(/*val*/ 3, Ordering::SeqCst),
             1 => probes
                 .verifier
                 .unavailable_at_call
-                .store(2, Ordering::SeqCst),
-            _ => probes.verifier.reject_at_call.store(2, Ordering::SeqCst),
+                .store(/*val*/ 3, Ordering::SeqCst),
+            _ => probes
+                .verifier
+                .reject_at_call
+                .store(/*val*/ 3, Ordering::SeqCst),
         }
         assert!(
             attach_production_operation_host(&mut config, inputs)
@@ -125,7 +132,7 @@ async fn original_live_verifier_and_protected_clock_failures_during_recovery_do_
                 .is_err()
         );
         assert_uninstalled(&mut config);
-        assert_eq!(probes.verifier.calls.load(Ordering::SeqCst), 2);
+        assert_eq!(probes.verifier.calls.load(Ordering::SeqCst), 3);
         assert_eq!(probes.frontier.loads.load(Ordering::SeqCst), 1);
         assert_eq!(probes.target.effects.load(Ordering::SeqCst), 0);
         assert!(probes.checkpoint.seen.lock().unwrap().is_empty());
@@ -155,6 +162,9 @@ async fn final_metadata_callback_cannot_expire_authority_before_atomic_install()
         };
         assert!(error.to_string().contains(expected));
         assert!(probes.verifier.calls.load(Ordering::SeqCst) > 2);
+        let seen = probes.checkpoint.seen.lock().unwrap().clone();
+        assert_eq!(seen.len(), 1);
+        assert_ne!(seen[0].0, fixture.cut);
         assert_uninstalled(&mut config);
         assert_eq!(probes.target.effects.load(Ordering::SeqCst), 0);
         assert_no_issuer_request(peer)?;

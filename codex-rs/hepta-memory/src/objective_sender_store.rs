@@ -178,7 +178,7 @@ pub(super) async fn retained_page(
     owner: &AgentId,
     after: &str,
 ) -> Result<Vec<ObjectiveSenderRequest>, ObjectiveSenderError> {
-    retained_range(tx, owner, after, 17).await
+    retained_range(tx, owner, after, /*limit*/ 17).await
 }
 
 pub(super) async fn retained_owner_requests(

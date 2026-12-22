@@ -27,7 +27,7 @@ pub async fn run_notes_organ(
     config: AgentdConfig,
     root: Arc<AgentdRootAuthoritySession>,
 ) -> Result<(), AgentdError> {
-    run_notes_organ_inner(config, root, None).await
+    run_notes_organ_with_evidence_owner(config, root, None).await
 }
 
 /// Trusted startup may explicitly attach one old retained operation to the
@@ -38,17 +38,16 @@ pub async fn run_notes_organ_with_previous_recovery(
     root: Arc<AgentdRootAuthoritySession>,
     previous: crate::AgentdNotesPreviousRecoveryLaunch,
 ) -> Result<(), AgentdError> {
-    run_notes_organ_inner(config, root, Some(previous)).await
+    run_notes_organ_with_evidence_owner(config, root, Some(previous)).await
 }
 
-async fn run_notes_organ_inner(
+async fn run_notes_organ_with_evidence_owner(
     config: AgentdConfig,
     root: Arc<AgentdRootAuthoritySession>,
     previous: Option<crate::AgentdNotesPreviousRecoveryLaunch>,
 ) -> Result<(), AgentdError> {
     let evidence_owner = crate::evidence_runtime_owner::EvidenceRuntimeOwner::open(&config).await?;
-    let result =
-        run_notes_organ_with_admitted_store(config, root, previous, evidence_owner.store()).await;
+    let result = run_notes_organ_inner(config, root, previous, evidence_owner.store()).await;
     let closed = evidence_owner.close().await;
     match (result, closed) {
         (Err(error), _) => Err(error),
@@ -56,7 +55,7 @@ async fn run_notes_organ_inner(
     }
 }
 
-async fn run_notes_organ_with_admitted_store(
+async fn run_notes_organ_inner(
     mut config: AgentdConfig,
     root: Arc<AgentdRootAuthoritySession>,
     previous: Option<crate::AgentdNotesPreviousRecoveryLaunch>,

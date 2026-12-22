@@ -10,10 +10,18 @@ name = "codex_hepta_cognitive_store"
 path = "src/lib.rs"
 doctest = false
 
+[features]
+default = []
+# Expose the federation-policy facade for host composition.
+agentd-production-host = []
+# Qualification shares the same policy facade and adds its owner alias.
+qualification-cognitive-write = ["agentd-production-host"]
+
 [lints]
 workspace = true
 
 [dependencies]
 codex-hepta-types = { path = "../hepta-types" }
 codex-hepta-cognitive-types = { path = "../hepta-cognitive-types" }
+codex-hepta-contracts = { workspace = true }
 codex-hepta-memory = { workspace = true }

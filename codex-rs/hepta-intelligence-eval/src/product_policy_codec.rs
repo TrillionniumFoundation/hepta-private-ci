@@ -148,9 +148,9 @@ pub(super) fn encode(
             EvaluationDirectionV1::Minimize => 1,
         })?;
         match metric.safety_floor {
-            None => out.byte(0)?,
+            None => out.byte(/*value*/ 0)?,
             Some(value) => {
-                out.byte(1)?;
+                out.byte(/*value*/ 1)?;
                 out.fixed(value)?;
             }
         }
@@ -162,14 +162,14 @@ pub(super) fn encode(
             MetricRoleV2::PrimarySuperiority {
                 minimum_improvement,
             } => {
-                out.byte(0)?;
+                out.byte(/*value*/ 0)?;
                 out.fixed(minimum_improvement)?;
             }
             MetricRoleV2::NonInferiority { maximum_regression } => {
-                out.byte(1)?;
+                out.byte(/*value*/ 1)?;
                 out.fixed(maximum_regression)?;
             }
-            MetricRoleV2::AbsoluteConstraint => out.byte(2)?,
+            MetricRoleV2::AbsoluteConstraint => out.byte(/*value*/ 2)?,
         }
     }
     out.count(input.metric_sources.len(), MAX_METRICS)?;
@@ -212,18 +212,18 @@ impl<'a> Reader<'a> {
     }
 
     fn byte(&mut self) -> Result<u8, ProductEvaluationError> {
-        Ok(self.take(1)?[0])
+        Ok(self.take(/*size*/ 1)?[0])
     }
 
     fn u32(&mut self) -> Result<u32, ProductEvaluationError> {
         Ok(u32::from_be_bytes(
-            self.take(4)?.try_into().map_err(|_| invalid())?,
+            self.take(/*size*/ 4)?.try_into().map_err(|_| invalid())?,
         ))
     }
 
     fn u64(&mut self) -> Result<u64, ProductEvaluationError> {
         Ok(u64::from_be_bytes(
-            self.take(8)?.try_into().map_err(|_| invalid())?,
+            self.take(/*size*/ 8)?.try_into().map_err(|_| invalid())?,
         ))
     }
 
@@ -233,19 +233,19 @@ impl<'a> Reader<'a> {
 
     fn digest(&mut self) -> Result<Digest32, ProductEvaluationError> {
         Ok(Digest32::from_array(
-            self.take(32)?.try_into().map_err(|_| invalid())?,
+            self.take(/*size*/ 32)?.try_into().map_err(|_| invalid())?,
         ))
     }
 
     fn fixed(&mut self) -> Result<FixedQ32, ProductEvaluationError> {
         Ok(FixedQ32::from_raw(i64::from_be_bytes(
-            self.take(8)?.try_into().map_err(|_| invalid())?,
+            self.take(/*size*/ 8)?.try_into().map_err(|_| invalid())?,
         )))
     }
 
     fn id(&mut self) -> Result<StableId, ProductEvaluationError> {
         let length = usize::from(u16::from_be_bytes(
-            self.take(2)?.try_into().map_err(|_| invalid())?,
+            self.take(/*size*/ 2)?.try_into().map_err(|_| invalid())?,
         ));
         if !(1..=128).contains(&length) {
             return Err(invalid());
@@ -268,7 +268,7 @@ impl<'a> Reader<'a> {
     }
 
     fn ids(&mut self) -> Result<Vec<StableId>, ProductEvaluationError> {
-        let count = self.count(MAX_LINEAGE, 3)?;
+        let count = self.count(MAX_LINEAGE, /*minimum_bytes*/ 3)?;
         let mut values = Vec::with_capacity(count);
         for _ in 0..count {
             values.push(self.id()?);
@@ -332,7 +332,7 @@ pub(super) fn decode(
     };
     let base_estimand_digest = source.digest()?;
     let baseline_id = source.id()?;
-    let count = source.count(MAX_METRICS, 5)?;
+    let count = source.count(MAX_METRICS, /*minimum_bytes*/ 5)?;
     let mut metric_contracts = Vec::with_capacity(count);
     for _ in 0..count {
         let metric_id = source.id()?;
@@ -352,7 +352,7 @@ pub(super) fn decode(
             safety_floor,
         });
     }
-    let count = source.count(MAX_METRICS, 4)?;
+    let count = source.count(MAX_METRICS, /*minimum_bytes*/ 4)?;
     let mut metric_roles = Vec::with_capacity(count);
     for _ in 0..count {
         let metric_id = source.id()?;
@@ -368,7 +368,7 @@ pub(super) fn decode(
         };
         metric_roles.push(MetricRoleContractV2 { metric_id, role });
     }
-    let count = source.count(MAX_METRICS, 4)?;
+    let count = source.count(MAX_METRICS, /*minimum_bytes*/ 4)?;
     let mut metric_sources = Vec::with_capacity(count);
     for _ in 0..count {
         let metric_id = source.id()?;
@@ -383,7 +383,7 @@ pub(super) fn decode(
             source: value,
         });
     }
-    let count = source.count(MAX_FOLDS, 91)?;
+    let count = source.count(MAX_FOLDS, /*minimum_bytes*/ 91)?;
     let mut folds = Vec::with_capacity(count);
     for _ in 0..count {
         folds.push(CrossFoldPartitionV1 {

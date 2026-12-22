@@ -260,7 +260,7 @@ async fn writer_at_lease_generation(
     Arc<ProductionDurableWriter>,
     Arc<dyn ProductionAuthorityVerifier>,
 ) {
-    let authority = ProductionAuthorityLease::from_verified_parts(
+    let mut authority = ProductionAuthorityLease::from_verified_parts(
         owner.clone(),
         Sha256Digest::for_bytes(b"test-only-agentd-memory-cell-grant"),
         /*authority_epoch*/ 1,
@@ -283,6 +283,33 @@ async fn writer_at_lease_generation(
                 Ok(())
             }
         });
+    // Exercise the durable handoff path: a fresh lease starts at one, and
+    // each successor requires a released predecessor and a new host epoch.
+    for generation in 1..lease_generation {
+        let predecessor = ProductionDurableWriter::open_with_live_verifier(
+            store.clone(),
+            authority.clone(),
+            Arc::clone(&verifier),
+            "agentd-memory-cell-tests",
+            generation,
+        )
+        .await
+        .unwrap();
+        predecessor.release().await.unwrap();
+        drop(predecessor);
+        authority = ProductionAuthorityLease::from_verified_parts(
+            owner.clone(),
+            Sha256Digest::for_bytes(b"test-only-agentd-memory-cell-grant"),
+            /*authority_epoch*/ 1,
+            /*owner_epoch*/ generation + 1,
+            authority.lease_expires_at_unix_seconds,
+            ProductionAuthorityToken::from_verified_bytes(
+                format!("test-only-agentd-memory-cell-token-{}", generation + 1).into_bytes(),
+            )
+            .unwrap(),
+        )
+        .unwrap();
+    }
     let writer = Arc::new(
         ProductionDurableWriter::open_with_live_verifier(
             store,

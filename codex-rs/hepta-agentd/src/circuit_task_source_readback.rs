@@ -38,6 +38,7 @@ impl<W: AnchorWitnessStore> CircuitTaskSourceReadbackV1<W> {
     /// Check the original configured input without admitting a request or
     /// requiring a completed task. Selection can precede ordinary C execution.
     /// Both physical CURRENT reads retain the original lock and witness.
+    #[cfg(any(not(windows), test))]
     pub(crate) fn require_original_input(
         &self,
         identity: &AgentdIdentity,
@@ -57,6 +58,7 @@ impl<W: AnchorWitnessStore> CircuitTaskSourceReadbackV1<W> {
     /// Read-only exact protocol check for the separately frozen on-policy
     /// evaluator. The original journal/witness is read on both sides; matching
     /// declarations never replace the actual Source capability or admit work.
+    #[cfg(any(not(windows), test))]
     pub(crate) fn require_original_evaluation_protocol(
         &self,
         identity: &AgentdIdentity,

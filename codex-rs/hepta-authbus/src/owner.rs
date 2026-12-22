@@ -7,6 +7,10 @@ use std::path::Path;
 use std::path::PathBuf;
 use std::pin::Pin;
 use std::sync::Arc;
+#[cfg(unix)]
+use std::sync::atomic::AtomicBool;
+#[cfg(unix)]
+use std::sync::atomic::Ordering;
 
 #[cfg(unix)]
 use std::os::unix::fs::FileExt;
@@ -58,7 +62,7 @@ type AuthorityCommand = Box<dyn FnOnce() -> Pin<Box<dyn Future<Output = ()> + Se
 
 struct AuthorityState {
     host: Arc<AuthBusAuthorityHost>,
-    lease: AuthorityWriterLease,
+    lease: Arc<AuthorityWriterLease>,
 }
 
 /// The only public constructor for the durable AuthBus authority owner.
@@ -121,14 +125,27 @@ impl AuthBusAuthorityOwner {
         lease: AuthorityWriterLease,
         algorithm: AuthBusAlgorithm,
     ) -> Result<Self, AuthBusAuthorityError> {
+        let lease = Arc::new(lease);
         lease.assert_current()?;
         validate_database_files(database_path)?;
         let host = match algorithm {
             AuthBusAlgorithm::Ed25519V1 => {
-                AuthBusAuthorityHost::open(database_path, checkpoint_path, owner_id).await?
+                AuthBusAuthorityHost::open(
+                    database_path,
+                    checkpoint_path,
+                    owner_id,
+                    Arc::clone(&lease),
+                )
+                .await?
             }
             AuthBusAlgorithm::MlDsa65V2 => {
-                AuthBusAuthorityHost::open_pq(database_path, checkpoint_path, owner_id).await?
+                AuthBusAuthorityHost::open_pq(
+                    database_path,
+                    checkpoint_path,
+                    owner_id,
+                    Arc::clone(&lease),
+                )
+                .await?
             }
         };
         if let Err(error) =
@@ -762,7 +779,7 @@ struct WriterLeaseDocument<'a> {
     checkpoint_path_digest: String,
 }
 
-struct AuthorityWriterLease {
+pub(crate) struct AuthorityWriterLease {
     database: WriterLeaseFile,
     checkpoint: WriterLeaseFile,
 }
@@ -804,7 +821,7 @@ impl AuthorityWriterLease {
         Ok(lease)
     }
 
-    fn assert_current(&self) -> Result<(), AuthBusAuthorityError> {
+    pub(crate) fn assert_current(&self) -> Result<(), AuthBusAuthorityError> {
         self.database.assert_current()?;
         self.checkpoint.assert_current()
     }
@@ -851,6 +868,8 @@ struct WriterLeaseFile {
     payload: Vec<u8>,
     #[cfg(unix)]
     identity: LeaseFileIdentity,
+    #[cfg(unix)]
+    fenced: AtomicBool,
 }
 
 impl WriterLeaseFile {
@@ -874,6 +893,8 @@ impl WriterLeaseFile {
             payload,
             #[cfg(unix)]
             identity,
+            #[cfg(unix)]
+            fenced: AtomicBool::new(/*v*/ false),
         };
         // A failed identity check retains the witness for explicit recovery.
         // Never unlink a pathname after observing lost ownership.
@@ -883,6 +904,18 @@ impl WriterLeaseFile {
 
     #[cfg(unix)]
     fn assert_current(&self) -> Result<(), AuthBusAuthorityError> {
+        if self.fenced.load(Ordering::Acquire) {
+            return Err(AuthBusAuthorityError::WriterLeaseLost);
+        }
+        self.validate_identity().inspect_err(|_| {
+            // Restoring a pathname or directory mode cannot revive a handle
+            // that has already observed lost authority.
+            self.fenced.store(/*val*/ true, Ordering::Release);
+        })
+    }
+
+    #[cfg(unix)]
+    fn validate_identity(&self) -> Result<(), AuthBusAuthorityError> {
         let metadata_matches = || -> Result<(), AuthBusAuthorityError> {
             validate_private_regular_file(&self.path)
                 .map_err(|_| AuthBusAuthorityError::WriterLeaseLost)?;
@@ -1171,3 +1204,7 @@ mod lease_identity_tests;
 #[cfg(all(test, unix))]
 #[path = "owner_serialization_tests.rs"]
 mod serialization_tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_publication_fence_tests.rs"]
+mod publication_fence_tests;

@@ -15,7 +15,7 @@ async fn typed_absence_preserves_the_independent_checkpoint_and_never_admits_tex
         .await
         .unwrap();
     let method: crate::AgentdMethod = serde_json::from_value(serde_json::json!({
-        "type": "authbus_text_lookup",
+        "type": "auth_bus_text_lookup",
         "delivery_id": id.to_string(),
     }))
     .unwrap();

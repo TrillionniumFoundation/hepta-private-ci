@@ -2286,14 +2286,17 @@ async fn interrupted_or_failed_turn_does_not_invent_native_exit() {
                 );
                 let display = lines_to_single_string(&cell.display_lines(/*width*/ 80));
                 let transcript = lines_to_single_string(&cell.transcript_lines(/*width*/ 80));
-                insta::assert_snapshot!(display, @r"• Ran sleep 5
+                // Each notification path must match the same two inline snapshots.
+                insta::allow_duplicates!({
+                    insta::assert_snapshot!(display, @r"• Ran sleep 5
   └ partial output
   └ Exit unconfirmed
 ");
-                insta::assert_snapshot!(transcript, @r"$ sleep 5
+                    insta::assert_snapshot!(transcript, @r"$ sleep 5
 partial output
 ✗ (exit unconfirmed) • 0ms
 ");
+                });
             }
         }
         assert_eq!(exec_cells, 1, "{reason}");

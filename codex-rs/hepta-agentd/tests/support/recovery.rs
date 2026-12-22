@@ -18,12 +18,16 @@ use codex_hepta_contracts::pq_auth::ML_DSA_65_SIGNATURE_BYTES;
 use codex_hepta_contracts::pq_auth::PqNativeSigningKey;
 use codex_hepta_contracts::pq_auth::ml_dsa_65_key_id_from_spki;
 use serde_json::json;
+#[cfg(unix)]
 use std::fs::OpenOptions;
 use std::io::Write;
+#[cfg(unix)]
 use std::os::unix::fs::OpenOptionsExt;
+#[cfg(unix)]
 use std::process::Command;
 
 /// Real standalone product preparation for the process fixtures.
+#[cfg(unix)]
 #[allow(dead_code)]
 pub(crate) fn stage_initial(
     root: &Path,
@@ -85,12 +89,19 @@ fn stage_prepared(
     expected_generation: u64,
     prepared: PreparedEvidenceRecoveryImage,
 ) -> Result<(PathBuf, PathBuf)> {
+    #[cfg(unix)]
     use std::os::unix::fs::DirBuilderExt;
     let directory = root.join("recovery").join(agent_id.as_str());
+    #[cfg(unix)]
     std::fs::DirBuilder::new()
         .recursive(true)
         .mode(0o700)
         .create(&directory)?;
+    #[cfg(windows)]
+    let recovery_directory = {
+        let _parent = codex_utils_path::open_private_state_directory(&root.join("recovery"))?;
+        codex_utils_path::open_private_state_directory(&directory)?
+    };
     let (frontier_file, trust_file) = existing_files(root, agent_id);
     ensure!(
         !frontier_file.exists() && !trust_file.exists(),
@@ -139,11 +150,20 @@ fn stage_prepared(
             }),
         ),
     ] {
+        #[cfg(unix)]
         let mut file = OpenOptions::new()
             .write(true)
             .create_new(true)
             .mode(0o600)
             .open(path)?;
+        #[cfg(windows)]
+        let mut file = {
+            let name = path
+                .file_name()
+                .and_then(std::ffi::OsStr::to_str)
+                .ok_or_else(|| anyhow::anyhow!("recovery fixture file needs a UTF-8 leaf"))?;
+            codex_utils_path::create_new_private_state_child(&recovery_directory, name)?
+        };
         file.write_all(&serde_json::to_vec(&value)?)?;
         file.sync_all()?;
     }
@@ -152,6 +172,7 @@ fn stage_prepared(
 
 /// Renew only after the test has observed legitimate business advancement and
 /// stopped admission for this exact owner. Ordinary restart never calls this.
+#[cfg(unix)]
 #[allow(dead_code)]
 pub(crate) fn checkpoint_stopped(
     root: &Path,

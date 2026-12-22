@@ -367,6 +367,7 @@ def inspect_reviewed_successor_delta(before, after, policy):
             "codex-hepta-agent-loop",
             "codex-hepta-agent-qualification",
             "codex-hepta-authbus",
+            "codex-hepta-cognitive-store",
             "codex-hepta-evidence",
             "codex-hepta-contracts",
             "codex-hepta-infer-worker-host",

@@ -672,7 +672,7 @@ pub async fn run_main_with_transport_options(
             runtime_options,
         },
         transport,
-        None,
+        /*inherited_socket*/ None,
     )
     .await
 }

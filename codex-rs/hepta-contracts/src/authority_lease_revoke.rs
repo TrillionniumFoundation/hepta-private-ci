@@ -32,7 +32,7 @@ impl AuthorityLeaseRegistry {
             expected_revision,
             reason_sha256,
             Deadline::Before(before),
-            None,
+            /*expected_original*/ None,
         )
     }
 

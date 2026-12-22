@@ -37,6 +37,8 @@ pub use durable::CognitiveWriteReceipt;
 pub use durable::DURABLE_BACKEND_ID;
 pub use durable::DURABLE_DATABASE_BASENAME;
 pub use durable::DURABLE_SINGLE_WRITER;
+pub use durable::DurableCognitiveReadCapability;
+pub use durable::DurableCognitiveReadStore;
 pub use durable::DurableCognitiveSnapshot;
 pub use durable::DurableCognitiveSnapshotCursor;
 pub use durable::DurableCognitiveSnapshotPage;
@@ -47,6 +49,16 @@ pub use durable::EpisodicMemoryBinding;
 pub use durable::EpisodicRecordAdmission;
 pub use durable::EpisodicSnapshotAdmission;
 pub use durable::EpisodicSnapshotVerifier;
+pub use durable::FederationCapability;
+pub use durable::FederationCapabilityId;
+pub use durable::FederationCapabilityStatus;
+pub use durable::FederationGrantRequest;
+#[cfg(any(
+    feature = "agentd-production-host",
+    feature = "qualification-cognitive-write"
+))]
+pub use durable::FederationPolicyCapability;
+pub use durable::FederationRevocation;
 pub use durable::ForgetMemoryDraft;
 pub use durable::KgFactSetDraft;
 pub use durable::KgRelationFactDraft;
@@ -76,6 +88,8 @@ pub use durable::ProductionFinalUseOutboxDispatcher;
 pub use durable::ProductionOutboxTarget;
 pub use durable::ProductionQueuedReceipt;
 pub use durable::ProductionWriterError;
+#[cfg(feature = "qualification-cognitive-write")]
+pub use durable::QualificationDurableCognitiveStore;
 pub use durable::RecoveredCognitiveReadOnly;
 pub use durable::SourceDraft;
 pub use durable::StableMemoryId;
@@ -151,6 +165,15 @@ pub struct CognitiveStore {
     sequence: LogicalSequence,
     maximum_records: usize,
 }
+
+/// Compatibility name for the in-memory qualification model.
+pub type InMemoryCognitiveModel = CognitiveStore;
+
+/// Explicit qualification spelling for the same in-memory model.
+pub type QualificationCognitiveStore = CognitiveStore;
+
+/// Compatibility name for the existing sealed production mutation capability.
+pub type ProductionMutationCapability = ProductionCognitiveMutationCapability;
 
 impl CognitiveStore {
     pub fn new(maximum_records: usize) -> Result<Self, Error> {

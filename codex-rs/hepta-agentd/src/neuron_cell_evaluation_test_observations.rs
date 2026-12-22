@@ -83,7 +83,7 @@ pub(super) fn observations(
         final_holdout_window_id: id("final-window"),
         final_holdout_digest: digest("final-holdout"),
     };
-    let registration = CellEvaluationRegistrationV1 {
+    let mut registration = CellEvaluationRegistrationV1 {
         product,
         comparison: comparison(),
         metric_roles: vec![MetricRoleContractV2 {
@@ -160,6 +160,44 @@ pub(super) fn observations(
             cluster_id: id(&format!("cluster-{index}")),
         });
     }
+    // Preregister the synthetic rows that this fixture will actually release.
+    // The final window is already the same single window in every target;
+    // the other fold remains independent and is not pooled into this cohort.
+    let final_window = &registration.product.final_holdout_window_id;
+    let Some(final_fold) = registration
+        .product
+        .folds
+        .iter_mut()
+        .find(|fold| fold.holdout_windows.contains(final_window))
+    else {
+        panic!("synthetic final holdout fold");
+    };
+    final_fold.training_principals = inputs
+        .training
+        .iter()
+        .map(|row| row.principal_lineage.clone())
+        .collect();
+    final_fold.training_episodes = inputs
+        .training
+        .iter()
+        .map(|row| row.episode_lineage.clone())
+        .collect();
+    final_fold.training_windows = inputs
+        .training
+        .iter()
+        .map(|row| row.window_id.clone())
+        .collect();
+    final_fold.holdout_principals = inputs
+        .targets
+        .iter()
+        .map(|row| row.principal_lineage.clone())
+        .collect();
+    final_fold.holdout_episodes = inputs
+        .targets
+        .iter()
+        .map(|row| row.episode_lineage.clone())
+        .collect();
+
     (
         registration,
         temporal("candidate"),

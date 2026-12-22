@@ -58,7 +58,7 @@ pub(super) fn replay_image(
     let mut witnessed = anchor == minimum;
     let mut remaining = &bytes[HEADER..];
     while !remaining.is_empty() {
-        let raw: [u8; 4] = take(&mut remaining, 4)?
+        let raw: [u8; 4] = take(&mut remaining, /*count*/ 4)?
             .try_into()
             .map_err(|_| FileError::Corrupt)?;
         let count = u32::from_be_bytes(raw) as usize;
@@ -66,7 +66,7 @@ pub(super) fn replay_image(
             return Err(FileError::Capacity);
         }
         let payload = take(&mut remaining, count)?;
-        let checksum = take(&mut remaining, 32)?;
+        let checksum = take(&mut remaining, /*count*/ 32)?;
         let next = next_anchor(anchor, payload)?;
         if checksum != next.history_digest.as_array() {
             return Err(FileError::Corrupt);

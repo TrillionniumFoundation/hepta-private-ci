@@ -1,5 +1,6 @@
 use std::path::Path;
 use std::path::PathBuf;
+use std::sync::Arc;
 
 #[cfg(test)]
 use std::sync::atomic::AtomicBool;
@@ -40,6 +41,7 @@ use crate::Settlement;
 use crate::SignedSettlementEvidence;
 use crate::SignedTrustedTimeAttestation;
 use crate::TrustedTimeSample;
+use crate::owner::AuthorityWriterLease;
 
 const CHECKPOINT_SCHEMA_VERSION: u32 = 1;
 #[cfg(unix)]
@@ -56,6 +58,7 @@ mod maintenance;
 pub(crate) struct AuthBusAuthorityHost {
     store: AuthBusAuthorityStore,
     checkpoint: AuthorityCheckpointFile,
+    lease: Arc<AuthorityWriterLease>,
     #[cfg(test)]
     fail_after_external_replace: AtomicBool,
 }
@@ -65,12 +68,14 @@ impl AuthBusAuthorityHost {
         database_path: &Path,
         checkpoint_path: PathBuf,
         owner_id: &str,
+        lease: Arc<AuthorityWriterLease>,
     ) -> Result<Self, AuthBusAuthorityError> {
         Self::open_with_algorithm(
             database_path,
             checkpoint_path,
             owner_id,
             AuthBusAlgorithm::Ed25519V1,
+            lease,
         )
         .await
     }
@@ -79,12 +84,14 @@ impl AuthBusAuthorityHost {
         database_path: &Path,
         checkpoint_path: PathBuf,
         owner_id: &str,
+        lease: Arc<AuthorityWriterLease>,
     ) -> Result<Self, AuthBusAuthorityError> {
         Self::open_with_algorithm(
             database_path,
             checkpoint_path,
             owner_id,
             AuthBusAlgorithm::MlDsa65V2,
+            lease,
         )
         .await
     }
@@ -94,7 +101,9 @@ impl AuthBusAuthorityHost {
         checkpoint_path: PathBuf,
         owner_id: &str,
         algorithm: AuthBusAlgorithm,
+        lease: Arc<AuthorityWriterLease>,
     ) -> Result<Self, AuthBusAuthorityError> {
+        lease.assert_current()?;
         let (checkpoint, external) =
             AuthorityCheckpointFile::open(checkpoint_path, database_path, owner_id)?;
         let store = match algorithm {
@@ -105,6 +114,7 @@ impl AuthBusAuthorityHost {
             None => store.initialize_authority_checkpoint(external).await?,
             Some(_) => {
                 if let Some(next) = store.reconcile_authority_checkpoint(external).await? {
+                    lease.assert_current()?;
                     checkpoint.replace(external, next)?;
                     store
                         .advance_authority_checkpoint(external.generation, next)
@@ -116,6 +126,7 @@ impl AuthBusAuthorityHost {
         let host = Self {
             store,
             checkpoint,
+            lease,
             #[cfg(test)]
             fail_after_external_replace: AtomicBool::new(false),
         };
@@ -128,8 +139,12 @@ impl AuthBusAuthorityHost {
     }
 
     pub async fn sync_checkpoint(&self) -> Result<(), AuthBusAuthorityError> {
+        self.lease.assert_current()?;
         let external = self.checkpoint.read()?;
         if let Some(next) = self.store.reconcile_authority_checkpoint(external).await? {
+            // SQLite reconciliation can suspend. Recheck the same lease before
+            // publishing the external successor, including from Host::finish.
+            self.lease.assert_current()?;
             self.checkpoint.replace(external, next)?;
             #[cfg(test)]
             if self
@@ -144,7 +159,7 @@ impl AuthBusAuthorityHost {
                 .advance_authority_checkpoint(external.generation, next)
                 .await?;
         }
-        Ok(())
+        self.lease.assert_current()
     }
 
     /// Inspect the local checkpoint and reservation backlog without reconciling

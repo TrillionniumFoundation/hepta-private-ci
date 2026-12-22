@@ -28,7 +28,8 @@ impl HeptaEvidenceStore {
         &self,
         issuer: &IssuerRegistration,
     ) -> Result<(), AuthBusAdmissionError> {
-        self.pin_authbus_issuer_and_policy(issuer, None).await
+        self.pin_authbus_issuer_and_policy(issuer, /*policy*/ None)
+            .await
     }
 
     /// Pin the current text-owner policy and its issuer in the same write

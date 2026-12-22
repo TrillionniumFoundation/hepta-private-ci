@@ -232,9 +232,10 @@ impl FinalUseProductionOutboxTarget for Target {
                 result => panic!("unexpected fixture ACK observation: {result:?}"),
             }
         }
-        // Preflight is original verifier call 1. Later metadata validation
-        // occurs only after recovery's live authority checks have run.
-        if self.verifier.calls.load(Ordering::SeqCst) > 1 {
+        // The authority and sender-process preflights consume calls 1 and 2.
+        // Later metadata validation occurs after recovery's live authority
+        // checks have run.
+        if self.verifier.calls.load(Ordering::SeqCst) > 2 {
             match self.late_clock_fault.load(Ordering::SeqCst) {
                 1 => self.clock.now_ms.store(EXPIRES * 1_000, Ordering::SeqCst),
                 2 => self.clock.unavailable.store(true, Ordering::SeqCst),

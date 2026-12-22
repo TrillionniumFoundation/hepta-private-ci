@@ -7,6 +7,7 @@ import errno
 import importlib.util
 import io
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -546,6 +547,11 @@ class RuntimeBinaryTests(unittest.TestCase):
             ("cli", "codex-cli", ["codex"]),
             ("code-mode-host", "codex-code-mode-host", ["codex-code-mode-host"]),
             (
+                "hepta-infer-worker-host",
+                "codex-hepta-infer-worker-host",
+                ["hepta-joint-propose"],
+            ),
+            (
                 "rmcp-client",
                 "codex-rmcp-client",
                 ["test_stdio_server", "test_streamable_http_server"],
@@ -557,7 +563,7 @@ class RuntimeBinaryTests(unittest.TestCase):
                 "core",
                 "app-server",
                 "tui",
-                "hepta-infer-worker-host",
+                "hepta-neuron",
                 "hepta-agentd",
             )
         ]
@@ -590,6 +596,14 @@ class RuntimeBinaryTests(unittest.TestCase):
                     "targets": targets,
                 }
             )
+        self.fixture.write(
+            "codex-rs/hepta-neuron/src/cell_joint_generation_tests.rs",
+            "// fixture for the helper metadata consumer\n",
+        )
+        self.fixture.write(
+            "codex-rs/hepta-neuron/tests/support/joint_synthetic.rs",
+            "// fixture for synthetic Joint assets\n",
+        )
         self.target = self.root / "build artifacts"
         self.metadata = {"target_directory": str(self.target), "packages": packages}
         self.base = self.fixture.commit()
@@ -796,6 +810,165 @@ class RuntimeBinaryTests(unittest.TestCase):
         self.assertEqual(
             self.test_environment["CARGO_BIN_EXE_test_arg0_preflight"], artifact["path"]
         )
+
+    def test_neuron_shard_binds_the_actual_joint_owner_without_selecting_its_tests(
+        self,
+    ):
+        self.select("codex-hepta-neuron")
+        with patch.dict(
+            "os.environ",
+            {
+                "CARGO_BIN_EXE_hepta-joint-propose": "/unverified/old-helper",
+                "CARGO_BIN_EXE_hepta_joint_propose": "/unverified/other-helper",
+            },
+        ):
+            status, result = self.dispatch()
+        self.assertEqual(status, 0)
+        self.assertEqual(result["execution_shard"]["packages"], ["codex-hepta-neuron"])
+        self.assertEqual(
+            self.calls[-1], ["just", "test", "--locked", "-p", "codex-hepta-neuron"]
+        )
+        self.assertEqual(
+            result["test_binary_builds"],
+            [
+                [
+                    "cargo",
+                    "build",
+                    "--locked",
+                    "-p",
+                    "codex-hepta-infer-worker-host",
+                    "--bin",
+                    "hepta-joint-propose",
+                    "--message-format=json-render-diagnostics",
+                ]
+            ],
+        )
+        (artifact,) = result["runtime_binary_artifacts"]
+        self.assertEqual(artifact["package"], "codex-hepta-infer-worker-host")
+        self.assertEqual(artifact["target"], "hepta-joint-propose")
+        self.assertIn("build artifacts", artifact["path"])
+        self.assertTrue(Path(artifact["path"]).is_file())
+        for name in ("hepta-joint-propose", "hepta_joint_propose"):
+            self.assertEqual(
+                self.test_environment[f"CARGO_BIN_EXE_{name}"], artifact["path"]
+            )
+        self.assertEqual(self.fixture.git("diff", "HEAD", "--"), "")
+
+    def stage_joint_archive(self):
+        helper_dir = self.target / "uploaded helpers"
+        with (
+            patch.object(subprocess, "run", side_effect=self.native),
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            binding = self.runtime.stage_joint_helper(
+                self.root / "codex-rs",
+                helper_dir,
+                target="x86_64-unknown-linux-gnu",
+                profile="ci",
+            )
+        return helper_dir, binding
+
+    def load_joint_archive(self, helper_dir):
+        return self.runtime.joint_helper_environment(
+            self.root / "codex-rs",
+            helper_dir,
+            target="x86_64-unknown-linux-gnu",
+            profile="ci",
+        )
+
+    def test_joint_archive_transfer_uses_only_the_downloaded_verified_binary(self):
+        self.select("codex-hepta-neuron")
+        uploaded, binding = self.stage_joint_archive()
+        downloaded = self.target / "downloaded helpers"
+        shutil.copytree(uploaded, downloaded)
+        Path(binding["compiler_artifact"]["path"]).unlink()
+        shutil.rmtree(uploaded)
+        executable = downloaded / "hepta-joint-propose"
+        executable.chmod(0o600)
+        environment = self.load_joint_archive(downloaded)
+        self.assertEqual(
+            environment,
+            {
+                f"{prefix}_BIN_EXE_{name}": str(executable.resolve())
+                for prefix in ("CARGO", "NEXTEST")
+                for name in ("hepta-joint-propose", "hepta_joint_propose")
+            },
+        )
+        self.assertEqual(binding["source_commit"], self.head)
+        self.assertEqual(self.runtime.file_digest(executable), binding["binary_sha256"])
+        self.assertEqual(self.fixture.git("diff", "HEAD", "--"), "")
+
+    def test_joint_archive_rejects_rebound_source_build_or_owner_metadata(self):
+        self.select("codex-hepta-neuron")
+        helper_dir, binding = self.stage_joint_archive()
+        binding_file = helper_dir / "joint-binding.json"
+        mutations = {
+            "schema": "other-helper",
+            "source_commit": "0" * 40,
+            "target_triple": "aarch64-unknown-linux-gnu",
+            "cargo_profile": "release",
+            "source_files": {},
+            "binary_file": "../hepta-joint-propose",
+            "binary_sha256": "0" * 64,
+            "compiler_artifact": {
+                **binding["compiler_artifact"],
+                "package": "codex-hepta-neuron",
+            },
+        }
+        for key, value in mutations.items():
+            with self.subTest(field=key):
+                binding_file.write_text(
+                    json.dumps({**binding, key: value}), encoding="utf-8"
+                )
+                with self.assertRaisesRegex(ValueError, "Joint"):
+                    self.load_joint_archive(helper_dir)
+        binding_file.write_text(json.dumps(binding), encoding="utf-8")
+        self.assertEqual(len(self.load_joint_archive(helper_dir)), 4)
+
+    def test_joint_archive_rejects_changed_bytes_dirty_source_and_missing_binary(self):
+        self.select("codex-hepta-neuron")
+        helper_dir, binding = self.stage_joint_archive()
+        executable = helper_dir / "hepta-joint-propose"
+        original = executable.read_bytes()
+        executable.write_bytes(original + b"changed")
+        with self.assertRaisesRegex(ValueError, "changed after staging"):
+            self.load_joint_archive(helper_dir)
+        executable.write_bytes(original)
+        source = "codex-rs/hepta-neuron/tests/support/joint_synthetic.rs"
+        self.fixture.write(source, "// changed after the archive was built\n")
+        try:
+            with self.assertRaises(subprocess.CalledProcessError):
+                self.load_joint_archive(helper_dir)
+        finally:
+            self.fixture.git("checkout", "--", source)
+        executable.unlink()
+        with self.assertRaisesRegex(ValueError, "regular staged executable"):
+            self.load_joint_archive(helper_dir)
+        self.assertEqual(binding["source_commit"], self.head)
+
+    def test_joint_archive_rejects_source_changes_during_helper_build(self):
+        self.select("codex-hepta-neuron")
+        original_native = self.native
+        source = "codex-rs/hepta-neuron/tests/support/joint_synthetic.rs"
+
+        def change_source_after_build(command, **kwargs):
+            result = original_native(command, **kwargs)
+            if command[:2] == ["cargo", "build"]:
+                self.fixture.write(source, "// changed during helper preparation\n")
+            return result
+
+        try:
+            with patch.object(self, "native", side_effect=change_source_after_build):
+                with self.assertRaises(subprocess.CalledProcessError):
+                    self.stage_joint_archive()
+            self.assertFalse(
+                (self.target / "uploaded helpers" / "joint-binding.json").exists()
+            )
+            self.assertEqual(
+                sum(command[:2] == ["cargo", "build"] for command in self.calls), 1
+            )
+        finally:
+            self.fixture.git("checkout", "--", source)
 
     def test_shared_consumers_build_each_target_once_without_owner_tests(self):
         plan = self.runtime.binary_plan(

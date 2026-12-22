@@ -482,6 +482,7 @@ impl Error for CellEvaluationErrorV1 {
 #[path = "neuron_cell_evaluation_tests.rs"]
 pub(crate) mod tests;
 
+#[cfg(any(not(windows), test))]
 #[path = "neuron_cell_evaluation_material_projection.rs"]
 mod material_projection;
 

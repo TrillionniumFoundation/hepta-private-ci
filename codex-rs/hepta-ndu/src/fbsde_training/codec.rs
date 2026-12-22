@@ -280,11 +280,11 @@ pub(super) fn metric_to_q24(value: f64) -> Result<i64, NduFbsdeTrainingError> {
     if !value.is_finite() || value < 0.0 {
         return Err(NduFbsdeTrainingError::Arithmetic);
     }
-    f64_to_q24(value, 1e9)
+    f64_to_q24(value, /*maximum_absolute*/ 1e9)
 }
 
 pub(super) fn signed_metric_to_q24(value: f64) -> Result<i64, NduFbsdeTrainingError> {
-    f64_to_q24(value, 1e9)
+    f64_to_q24(value, /*maximum_absolute*/ 1e9)
 }
 
 pub(super) fn round_ties_even(value: f64) -> f64 {

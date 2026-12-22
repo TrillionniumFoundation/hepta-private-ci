@@ -96,7 +96,7 @@ impl LockedFileFinalHoldoutCasStoreV1 {
         file.write_all(&header)
             .and_then(|()| file.sync_all())
             .map_err(|_| LockedFileCasErrorV1::Indeterminate)?;
-        let observed = current::read_physical(&mut file, binding, None)
+        let observed = current::read_physical(&mut file, binding, /*minimum*/ None)
             .map_err(|_| LockedFileCasErrorV1::Indeterminate)?;
         if observed.bytes != header || observed.state.is_some() {
             return Err(LockedFileCasErrorV1::Indeterminate);
@@ -228,7 +228,7 @@ impl LockedFileFinalHoldoutCasStoreV1 {
             return Err(FinalHoldoutCasStoreError::Indeterminate);
         }
         let stable = self.require_physical_current()?;
-        let observed = current::read_physical(&mut self.file, self.binding, None);
+        let observed = current::read_physical(&mut self.file, self.binding, /*minimum*/ None);
         match observed {
             Ok(current)
                 if current.bytes == stable
@@ -321,7 +321,7 @@ impl FinalHoldoutCasStoreV1 for LockedFileFinalHoldoutCasStoreV1 {
         {
             return Err(FinalHoldoutCasStoreError::Indeterminate);
         }
-        let observed = current::read_physical(&mut self.file, self.binding, None);
+        let observed = current::read_physical(&mut self.file, self.binding, /*minimum*/ None);
         match observed {
             Ok(current)
                 if current.bytes == expected_image

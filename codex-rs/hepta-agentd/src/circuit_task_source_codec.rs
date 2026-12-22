@@ -446,6 +446,7 @@ pub(super) fn publication(bytes: &[u8], input: &[u8]) -> Result<(Sha256Digest, V
     Ok((history, output))
 }
 
+#[cfg(any(not(windows), test))]
 pub(super) fn require_decision(
     bytes: &[u8],
     decision: &codex_hepta_neuron::CellDecisionReceiptV1,

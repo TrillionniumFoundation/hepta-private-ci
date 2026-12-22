@@ -221,7 +221,7 @@ impl ProductionTypedMemoryCapabilityV1 {
         let (token, admission) = match checked {
             Ok(value) => value,
             Err(error) => {
-                write.settle(false).await.map_err(|source| {
+                write.settle(/*commit*/ false).await.map_err(|source| {
                     ProductionCognitiveMutationError::TransactionSettlementUnknown {
                         operation: "typed pre-entry rollback",
                         source: unavailable(source),
@@ -328,7 +328,7 @@ impl ProductionTypedMemoryCapabilityV1 {
                 let write = pending.take().ok_or_else(|| {
                     CognitiveStoreError::Corrupt("rejected typed entry lost its transaction".into())
                 })?;
-                write.settle(false).await.map_err(|source| {
+                write.settle(/*commit*/ false).await.map_err(|source| {
                     ProductionCognitiveMutationError::TransactionSettlementUnknown {
                         operation: "typed rejected-entry rollback",
                         source: unavailable(source),

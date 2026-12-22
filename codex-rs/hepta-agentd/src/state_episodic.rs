@@ -88,7 +88,7 @@ impl AgentdState {
                 ));
             }
             self.episodic_imports
-                .try_update(Ordering::AcqRel, Ordering::Acquire, |count| {
+                .fetch_update(Ordering::AcqRel, Ordering::Acquire, |count| {
                     if count < MAX_PENDING_IMPORTS {
                         Some(count + 1)
                     } else {

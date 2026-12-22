@@ -103,6 +103,7 @@ impl AgentdProductionWriterHost {
 
     /// Renew only internally proved pre-boundary work for a fixed destination.
     /// This selector comes from trusted composition, never an IPC request.
+    #[cfg(any(not(windows), test))]
     pub(crate) async fn reauthorize_pending_for_destination(
         &self,
         destination: &str,

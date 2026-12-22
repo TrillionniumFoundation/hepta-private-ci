@@ -2,6 +2,8 @@
 
 import hashlib
 import json
+import shutil
+import stat
 import subprocess
 import sys
 from pathlib import Path
@@ -23,11 +25,13 @@ REQUIREMENTS = {
     "codex-tui": ("codex",),
     "codex-hepta-infer-worker-host": ("codex",),
     "codex-hepta-agentd": ("codex",),
+    "codex-hepta-neuron": ("hepta-joint-propose",),
 }
 OWNERS = {
     "codex": ("codex-cli", "cli"),
     "codex-code-mode-host": ("codex-code-mode-host", "code-mode-host"),
     "test_arg0_preflight": ("codex-arg0", "arg0"),
+    "hepta-joint-propose": ("codex-hepta-infer-worker-host", "hepta-infer-worker-host"),
     "test_stdio_server": ("codex-rmcp-client", "rmcp-client"),
     "test_streamable_http_server": ("codex-rmcp-client", "rmcp-client"),
 }
@@ -212,3 +216,101 @@ def test_environment(artifacts, packages, inherited):
         ):
             environment["HEPTA_COGNITIVE_TEST_CODEX_EXE"] = str(path)
     return environment
+
+
+JOINT_HELPER_NAME = "hepta-joint-propose"
+JOINT_HELPER_SOURCES = (
+    "codex-rs/hepta-infer-worker-host/src/bin/hepta-joint-propose.rs",
+    "codex-rs/hepta-neuron/src/cell_joint_generation_tests.rs",
+    "codex-rs/hepta-neuron/tests/support/joint_synthetic.rs",
+)
+
+
+def _joint_source_binding(workspace, target, profile):
+    root = workspace.resolve().parent
+    subprocess.run(
+        ["git", "diff", "--no-ext-diff", "--quiet", "HEAD", "--"],
+        cwd=root,
+        check=True,
+    )
+    return {
+        "schema": "hepta.joint-helper-ci.v1",
+        "source_commit": subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=root, text=True
+        ).strip(),
+        "target_triple": target,
+        "cargo_profile": profile,
+        "source_files": {
+            path: file_digest(root / path) for path in JOINT_HELPER_SOURCES
+        },
+    }
+
+
+def stage_joint_helper(workspace, helper_dir, *, target, profile):
+    """Carry the real normal-main helper alongside the nextest archive."""
+    workspace = workspace.resolve()
+    source = _joint_source_binding(workspace, target, profile)
+    (artifact,) = build_binaries(
+        workspace,
+        binary_plan(["codex-hepta-neuron"]),
+        target=target,
+        profile=profile,
+    )
+    executable = Path(artifact["path"])
+    if executable.name != JOINT_HELPER_NAME:
+        raise ValueError("Joint compiler artifact has the wrong executable name")
+    helper_dir = helper_dir.resolve()
+    helper_dir.mkdir(parents=True, exist_ok=True)
+    staged = helper_dir / JOINT_HELPER_NAME
+    if staged.is_symlink():
+        raise ValueError("Joint staging destination is a symlink")
+    shutil.copy2(executable, staged)
+    if file_digest(staged) != artifact["sha256"]:
+        raise ValueError("Joint executable changed while staging")
+    if _joint_source_binding(workspace, target, profile) != source:
+        raise ValueError("Joint source changed while building")
+    binding = {
+        **source,
+        "binary_file": JOINT_HELPER_NAME,
+        "binary_sha256": artifact["sha256"],
+        "compiler_artifact": artifact,
+    }
+    (helper_dir / "joint-binding.json").write_text(
+        json.dumps(binding, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    return binding
+
+
+def joint_helper_environment(workspace, helper_dir, *, target, profile):
+    """Validate a downloaded helper and bind all metadata spellings it consumes."""
+    source = _joint_source_binding(workspace, target, profile)
+    helper_dir = helper_dir.resolve()
+    binding = json.loads((helper_dir / "joint-binding.json").read_text("utf-8"))
+    for key, expected in source.items():
+        if binding.get(key) != expected:
+            raise ValueError(f"Joint helper binding does not match {key}")
+    if binding.get("binary_file") != JOINT_HELPER_NAME:
+        raise ValueError("Joint helper binding has the wrong binary file")
+    artifact = binding.get("compiler_artifact", {})
+    if (
+        artifact.get("package") != "codex-hepta-infer-worker-host"
+        or artifact.get("target") != JOINT_HELPER_NAME
+        or artifact.get("sha256") != binding.get("binary_sha256")
+    ):
+        raise ValueError("Joint helper binding has the wrong compiler artifact")
+    executable = helper_dir / JOINT_HELPER_NAME
+    if executable.is_symlink() or not executable.is_file():
+        raise ValueError("Joint helper must be a regular staged executable")
+    if file_digest(executable) != binding.get("binary_sha256"):
+        raise ValueError("Joint executable changed after staging")
+    path = str(executable.resolve(strict=True))
+    if "\n" in path or "\r" in path:
+        raise ValueError("Joint executable path cannot be an environment record")
+    # Artifact downloads may discard mode bits; restore execution only after
+    # the complete staged bytes and their source binding have been checked.
+    executable.chmod(executable.stat().st_mode | stat.S_IXUSR)
+    return {
+        f"{prefix}_BIN_EXE_{name}": path
+        for prefix in ("CARGO", "NEXTEST")
+        for name in (JOINT_HELPER_NAME, JOINT_HELPER_NAME.replace("-", "_"))
+    }

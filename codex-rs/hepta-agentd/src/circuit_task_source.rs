@@ -56,8 +56,10 @@ pub use history::HistoricalCircuitTaskSourceObservationV1;
 pub use history::HistoricalCircuitTaskSourceV1;
 #[path = "circuit_task_source_journal.rs"]
 mod journal;
+#[cfg(any(not(windows), test))]
 #[path = "circuit_task_source_policy.rs"]
 mod policy;
+#[cfg(any(not(windows), test))]
 pub(crate) use policy::CircuitTaskPolicyProjectionV1;
 #[path = "circuit_task_source_readback.rs"]
 mod readback;
@@ -138,10 +140,12 @@ impl CircuitTaskSourcePublicationV1 {
 
     /// Decode only the exact policy retained by this original publication.
     /// Current custody still requires reading the original Source before and after use.
+    #[cfg(any(not(windows), test))]
     pub(crate) fn original_policy(&self) -> Result<CircuitTaskPolicyProjectionV1, Error> {
         policy::read(self)
     }
 
+    #[cfg(any(not(windows), test))]
     pub(crate) fn require_decision(
         &self,
         decision: &codex_hepta_neuron::CellDecisionReceiptV1,

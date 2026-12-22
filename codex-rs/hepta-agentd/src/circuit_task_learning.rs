@@ -101,6 +101,7 @@ impl AgentdState {
         let origin = self.circuit_learning_origin(&record.snapshot.run_id);
         match readiness {
             CircuitTaskLearningReadinessV1::NonLearning => {
+                #[cfg(any(not(windows), test))]
                 if matches!(origin, Some(CircuitLearningSourceV1::OriginalQ24)) {
                     eprintln!(
                         "Q24 learning is pending: original producer unavailable (run_id={}, task_committed=true)",

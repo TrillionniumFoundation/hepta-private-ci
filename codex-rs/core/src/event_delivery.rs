@@ -94,7 +94,9 @@ impl EventSender {
     }
 
     pub async fn send(&self, event: Event) -> Result<(), SendError<Event>> {
-        self.publications.deliver(&self.sender, event, None).await
+        self.publications
+            .deliver(&self.sender, event, /*completion*/ None)
+            .await
     }
 
     pub(crate) async fn send_delivery(

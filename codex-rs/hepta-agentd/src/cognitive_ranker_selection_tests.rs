@@ -80,36 +80,68 @@ fn selected_fixture(lifetime: EvidenceLifetime) -> (Fixture, VerifiedSelfEvoluti
         evidence.signature = keys[index].sign(&evidence.signing_bytes()).to_bytes();
         evidence
     };
+    let generator = &principals[0];
+    let observer = &principals[2];
     let mut learning = ledger::LearningLedger::new();
+    // Synthetic typed facts exercise the current dataset projection.
     learning
-        .append(ledger::LedgerEvent::Decision(ledger::EpisodeDecision {
-            record_id: id("controlled-source"),
-            episode_id: id("controlled-episode"),
-            objective_digest: objective,
-            policy_id: id("controlled-policy"),
-            candidate_ids: vec![id("abstain"), id("read-ranker")],
-            selected_candidate_id: id("read-ranker"),
-            selected_propensity: ProbabilityQ32::ONE,
-            completeness: ledger::CandidateSetCompleteness::Complete,
-            support_digest: hash("controlled-ledger-support"),
-        }))
+        .append(ledger::LedgerEvent::AuthenticatedDecisionV2(
+            ledger::AuthenticatedDecisionRecordV2 {
+                record_id: id("controlled-source"),
+                episode_id: id("controlled-episode"),
+                run_snapshot_digest: hash("controlled-source-run"),
+                objective_digest: objective,
+                policy_digest: hash("controlled-policy"),
+                generator_id: generator.principal_id.clone(),
+                generator_controller_id: id("controller-generator"),
+                generator_credential_chain_digest: generator.credential_chain_digest,
+                generator_signing_key_digest: generator.signing_key_digest,
+                generator_scope_digest: generator.scope_digest,
+                generator_authority_epoch: generator.authority_epoch,
+                candidate_ids: vec![id("abstain"), id("read-ranker")],
+                selected_candidate_id: id("read-ranker"),
+                selected_propensity: ProbabilityQ32::ONE,
+                candidate_completeness_digest: hash("controlled-source-completeness"),
+                support_digest: hash("controlled-ledger-support"),
+                authentication_digest: hash("controlled-generator-evidence"),
+            },
+        ))
+        .unwrap();
+    learning
+        .append(ledger::LedgerEvent::AuthenticatedOutcomeV2(
+            ledger::AuthenticatedOutcomeRecordV2 {
+                record_id: id("controlled-observation"),
+                outcome_id: id("controlled-outcome"),
+                episode_id: id("controlled-episode"),
+                observer_id: observer.principal_id.clone(),
+                observer_controller_id: id("controller-observer"),
+                observer_credential_chain_digest: observer.credential_chain_digest,
+                observer_signing_key_digest: observer.signing_key_digest,
+                observer_scope_digest: observer.scope_digest,
+                observer_authority_epoch: observer.authority_epoch,
+                observed_at: Some(now),
+                value: Some(FixedQ32::ZERO),
+                unit_profile_digest: hash("controlled-source-unit"),
+                support_digest: hash("controlled-outcome-support"),
+                latest_observable_at: now,
+                expected_delay_profile_digest: hash("controlled-source-delay"),
+                terminality: ledger::AuthenticatedOutcomeTerminality::Terminal,
+                censoring_reason: None,
+                correction_predecessor: None,
+                finalized_at: Some(now),
+                authentication_digest: hash("controlled-observer-evidence"),
+            },
+        ))
         .unwrap();
     let ledger_snapshot = learning.snapshot();
-    let dataset = ledger::freeze_dataset_receipt_v3(
-        ledger::DatasetFreezeRequestV1 {
+    let dataset = ledger::freeze_dataset_from_ledger(
+        &ledger_snapshot,
+        ledger::DatasetFreezePlanV2 {
             snapshot_id: id("snapshot-1"),
-            producer: principals[0].clone(),
-            ledger_head_digest: ledger_snapshot.head_digest,
             objective_digest: objective,
-            eligible_frontier: 1,
-            outcome_watermark: now,
-            correction_cut_digest: hash("correction-cut"),
-            revocation_cut_digest: hash("revocation-cut"),
             inclusion_policy_digest: hash("inclusion-policy"),
-            source_record_digests: vec![ledger_snapshot.records()[0].event_digest],
-            pending_outcomes: 0,
-            censored_outcomes: 0,
         },
+        generator.clone(),
         now,
     )
     .unwrap();

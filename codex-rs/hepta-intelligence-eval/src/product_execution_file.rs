@@ -349,8 +349,8 @@ fn replay(
     records: &mut BTreeMap<StableId, (Digest32, State)>,
     mut payload: &[u8],
 ) -> Result<(), FileError> {
-    let tag = take(&mut payload, 1)?[0];
-    let raw = take(&mut payload, 2)?;
+    let tag = take(&mut payload, /*count*/ 1)?[0];
+    let raw = take(&mut payload, /*count*/ 2)?;
     let id_length = u16::from_be_bytes([raw[0], raw[1]]) as usize;
     if !(1..=128).contains(&id_length) {
         return Err(FileError::Corrupt);
@@ -359,7 +359,7 @@ fn replay(
         std::str::from_utf8(take(&mut payload, id_length)?).map_err(|_| FileError::Corrupt)?;
     let plan_id = StableId::new(name).map_err(|_| FileError::Corrupt)?;
     let binding = Digest32::from_array(
-        take(&mut payload, 32)?
+        take(&mut payload, /*count*/ 32)?
             .try_into()
             .map_err(|_| FileError::Corrupt)?,
     );

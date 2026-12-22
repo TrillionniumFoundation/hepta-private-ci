@@ -198,8 +198,16 @@ impl CognitiveStore {
         draft: &MemoryRevisionDraft,
         facts: &KgFactSetDraft,
     ) -> Result<CognitiveWriteReceipt, CognitiveStoreError> {
-        self.correct_admitted_with_kg_tx(transaction, access, target, source, draft, facts, None)
-            .await
+        self.correct_admitted_with_kg_tx(
+            transaction,
+            access,
+            target,
+            source,
+            draft,
+            facts,
+            /*admission*/ None,
+        )
+        .await
     }
 
     #[expect(

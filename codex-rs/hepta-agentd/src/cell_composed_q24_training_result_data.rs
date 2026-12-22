@@ -3,6 +3,7 @@
 
 use super::*;
 
+#[cfg(any(not(windows), test))]
 pub(super) const PREFIX_BYTES: usize = 221;
 
 pub(super) struct OriginalResultHeader {

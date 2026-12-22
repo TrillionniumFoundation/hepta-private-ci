@@ -607,6 +607,7 @@ fn objective_fence(identity: &AgentdIdentity, current_generation: u64) -> Digest
 /// Check the original publisher's Running generation, independently of the
 /// Cell/model generation. This data binding does not authenticate the record;
 /// callers must retain their original session, physical and trust checks.
+#[cfg(any(not(windows), test))]
 pub(crate) fn run_start_matches_original_publisher(
     identity: &AgentdIdentity,
     snapshot: &RunStartSnapshotV1,

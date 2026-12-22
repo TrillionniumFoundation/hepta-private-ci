@@ -406,7 +406,7 @@ pub(crate) async fn load_reservation(
     reservation_from_row(&row)
 }
 
-async fn load_reservation_by_operation(
+pub(crate) async fn load_reservation_by_operation(
     tx: &mut Transaction<'_, Sqlite>,
     operation_id: &StableId,
 ) -> Result<Option<QuotaReservation>, AuthBusAuthorityError> {

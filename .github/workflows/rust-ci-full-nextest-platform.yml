@@ -256,6 +256,31 @@ jobs:
             cp "${CARGO_TARGET_DIR}/${CODEX_CI_TARGET}/${CODEX_CI_PROFILE}/codex-fs-helper.exe" "${helper_dir}/"
           fi
 
+      - name: Build and bind native Joint helper
+        if: ${{ runner.os == 'Linux' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import sys
+
+          workspace = Path.cwd().resolve()
+          sys.dont_write_bytecode = True
+          sys.path.insert(0, str(workspace.parent / "scripts"))
+          from hepta_ci_runtime_binaries import stage_joint_helper
+
+          helper_dir = Path(os.environ["RUNNER_TEMP"]) / os.environ["TEST_HELPERS_ARTIFACT"]
+          binding = stage_joint_helper(
+              workspace, helper_dir,
+              target=os.environ["CODEX_CI_TARGET"],
+              profile=os.environ["CODEX_CI_PROFILE"],
+          )
+          print(json.dumps(binding, sort_keys=True))
+          PY
+
       - name: Build and bind native population CLI
         shell: bash
         run: |
@@ -448,6 +473,32 @@ jobs:
         with:
           name: ${{ env.TEST_HELPERS_ARTIFACT }}
           path: ${{ runner.temp }}/${{ env.TEST_HELPERS_ARTIFACT }}
+
+      - name: Bind native Joint helper for tests
+        if: ${{ runner.os == 'Linux' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          import sys
+
+          workspace = Path.cwd().resolve()
+          sys.dont_write_bytecode = True
+          sys.path.insert(0, str(workspace.parent / "scripts"))
+          from hepta_ci_runtime_binaries import joint_helper_environment
+
+          helper_dir = Path(os.environ["RUNNER_TEMP"]) / os.environ["TEST_HELPERS_ARTIFACT"]
+          environment = joint_helper_environment(
+              workspace, helper_dir,
+              target=os.environ["CODEX_CI_TARGET"],
+              profile=os.environ["CODEX_CI_PROFILE"],
+          )
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as stream:
+              for key, value in environment.items():
+                  stream.write(f"{key}={value}\n")
+          PY
 
       - name: tests
         id: test

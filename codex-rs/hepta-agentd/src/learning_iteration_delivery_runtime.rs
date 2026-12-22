@@ -9,7 +9,9 @@ use super::*;
 #[derive(Clone, Copy)]
 pub(crate) enum CircuitLearningSourceV1 {
     HostStageOwners,
+    #[cfg(any(not(windows), test))]
     OriginalObjective,
+    #[cfg(any(not(windows), test))]
     OriginalQ24,
 }
 
@@ -17,6 +19,7 @@ impl CircuitLearningSourceV1 {
     fn requires_original_objective(self) -> bool {
         match self {
             Self::HostStageOwners => false,
+            #[cfg(any(not(windows), test))]
             Self::OriginalObjective | Self::OriginalQ24 => true,
         }
     }
@@ -38,6 +41,7 @@ impl LearningIterationRuntimeBootstrapV1 {
     /// Only the original Root-capability consumer selects this mandatory
     /// Objective/Circuit source join. The generic host-owned channel retains
     /// its existing explicit stage-owner contract.
+    #[cfg(any(not(windows), test))]
     pub(crate) fn with_original_circuit_learning_delivery(
         self,
         request: LearningIterationRequestV1,

@@ -8,6 +8,7 @@ use std::time::Duration;
 use std::time::Instant;
 
 use codex_arg0::Arg0DispatchPaths;
+use codex_hepta_agentd as recovery_api;
 use codex_hepta_agentd::*;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
@@ -29,6 +30,9 @@ use crate::effect;
 use crate::owners::Signing;
 use crate::owners::digest;
 use crate::owners::{self};
+
+#[path = "recovery.rs"]
+mod recovery;
 
 pub(super) struct DriverHost {
     pub root: tempfile::TempDir,
@@ -137,6 +141,14 @@ impl DriverHost {
             ResourceBudget::local_default(),
         )?)?;
         observe_capture_host_phase(observed_start, "consumer-registered");
+        // The real owner prepares the fresh image before ordinary startup can
+        // acquire its writer; the frontier stays outside the Fleet rollback root.
+        let (recovery_frontier, recovery_trust) = recovery::stage_initial_with_owner(
+            canonical.clone(),
+            fleet_path.clone(),
+            agent.clone(),
+            record.lifecycle.generation,
+        )?;
         registry.compare_and_transition(&agent, 0, AgentLifecycle::Starting)?;
         let config = AgentdConfig::load(
             fleet_path,
@@ -146,7 +158,8 @@ impl DriverHost {
             record.layout.run_root().to_path_buf(),
             record.layout.home_root().to_path_buf(),
             workspace,
-        )?;
+        )?
+        .with_evidence_recovery_frontier_files(recovery_frontier, recovery_trust);
         let identity = config.identity().clone();
         let now = owners::now_ms()?;
         let (writer, signing) = owners::learning(

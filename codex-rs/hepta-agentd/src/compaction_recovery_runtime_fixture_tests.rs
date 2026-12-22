@@ -43,6 +43,13 @@ use sqlx::Connection;
 #[cfg(unix)]
 use sqlx::SqlitePool;
 
+#[cfg(any(unix, windows))]
+use crate as recovery_api;
+
+#[cfg(any(unix, windows))]
+#[path = "../tests/support/recovery.rs"]
+mod recovery;
+
 use super::AgentdConfig;
 use crate::AgentdProductionWriterHost;
 use crate::compaction_checkpoint_host::AgentdCompactionCheckpointHostV1;
@@ -230,6 +237,15 @@ impl FleetFixture {
             binding,
             ResourceBudget::local_default(),
         )?)?;
+        // Prepare the real image while registration is still stopped and before
+        // AgentdConfig acquires the original writer. Startup keeps the V4 gate.
+        #[cfg(any(unix, windows))]
+        let (recovery_frontier, recovery_trust) = recovery::stage_initial_with_owner(
+            root.clone(),
+            fleet_path.clone(),
+            owner.clone(),
+            record.lifecycle.generation,
+        )?;
         registry.compare_and_transition(
             &owner,
             /*expected_generation*/ 0,
@@ -244,6 +260,9 @@ impl FleetFixture {
             record.layout.home_root().to_path_buf(),
             workspace,
         )?;
+        #[cfg(any(unix, windows))]
+        let config =
+            config.with_evidence_recovery_frontier_files(recovery_frontier, recovery_trust);
         Ok(Self {
             directory,
             config: Some(config),

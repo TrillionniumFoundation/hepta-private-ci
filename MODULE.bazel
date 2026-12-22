@@ -357,6 +357,20 @@ crate.from_cargo(
 
 bazel_dep(name = "zstd", version = "1.5.7")
 
+# Match the AgentLoop BUILD target before resolving its optional workspace
+# dependencies into all_crate_deps().
+crate.annotation(
+    crate = "codex-hepta-agent-loop",
+    crate_features = [
+        "automation-effects",
+        "context-v2",
+        "taskflow-owner",
+        "managed-responses",
+        "responses-api",
+    ],
+    repositories = ["crates"],
+)
+
 # Resolve the explicit desktop variant's optional path dependency and features
 # on the Linux platforms that support the original authenticated owner transport.
 # The default Agentd Bazel library still does not enable this variant.
@@ -586,6 +600,13 @@ crate.annotation(
     patches = ["//patches:lock_api_nightly_pointer_compat.patch"],
     repositories = ["crates"],
     version = "0.5.0",
+)
+crate.annotation(
+    crate = "matrix-sdk-crypto",
+    patch_args = ["-p1"],
+    patches = ["//patches:matrix_sdk_crypto_nightly_cfg_select_compat.patch"],
+    repositories = ["crates"],
+    version = "0.20.1",
 )
 crate.annotation(
     crate = "parking_lot",

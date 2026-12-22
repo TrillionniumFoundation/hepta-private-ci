@@ -124,6 +124,7 @@ impl AgentdTextRequests {
             .await
     }
 
+    #[cfg(any(not(windows), test))]
     pub(crate) async fn close_expired_original(
         &self,
         message_id: &str,

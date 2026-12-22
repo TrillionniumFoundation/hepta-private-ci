@@ -348,6 +348,7 @@ impl<TW: AnchorWitnessStore + Send + 'static, RW: AnchorWitnessStore + Send + 's
 }
 
 impl<TW: AnchorWitnessStore, RW: AnchorWitnessStore> Owners<TW, RW> {
+    #[cfg(any(not(windows), test))]
     fn execute_original_training_with_source(
         &mut self,
         cancellation: &AtomicBool,
