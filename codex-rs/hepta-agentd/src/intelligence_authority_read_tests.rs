@@ -1,5 +1,5 @@
-use super::*;
 use super::super::authority_read::AuthorityFileRead;
+use super::*;
 use std::io::Write;
 
 #[test]
@@ -41,7 +41,10 @@ fn authority_read_rejects_growth_after_descriptor_admission() {
         .open(&path)
         .expect("same-file authority writer");
     writer
-        .write_all(&vec![b' '; MAX_INTELLIGENCE_AUTHORITY_FILE_BYTES as usize + 1])
+        .write_all(&vec![
+            b' ';
+            MAX_INTELLIGENCE_AUTHORITY_FILE_BYTES as usize + 1
+        ])
         .expect("grow the file after the size check");
     drop(writer);
     assert!(opened.read().is_err());

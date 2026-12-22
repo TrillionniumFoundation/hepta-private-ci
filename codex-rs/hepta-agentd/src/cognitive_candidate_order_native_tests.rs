@@ -55,7 +55,14 @@ fn native_candidate_order_matches_unsigned_extremes_and_stable_identity_ties() {
 
 #[test]
 fn native_candidate_order_matches_complete_owner_and_kernel_capacity_cuts() {
-    let scores = [0, 1, (1_u64 << 63) - 1, 1_u64 << 63, (1_u64 << 63) + 1, u64::MAX];
+    let scores = [
+        0,
+        1,
+        (1_u64 << 63) - 1,
+        1_u64 << 63,
+        (1_u64 << 63) + 1,
+        u64::MAX,
+    ];
     for count in [0, 1, 2, 31, 224, 1024] {
         let ids = (0..count)
             .map(|index| format!("memory-{}", index % 17))
@@ -83,10 +90,16 @@ fn native_candidate_order_matches_complete_owner_and_kernel_capacity_cuts() {
 
 #[test]
 fn native_candidate_order_preserves_all_original_candidate_fields() {
-    let candidates = [(3_u64, 2_u64, 0_u64), (1, 2, u64::MAX), (1, 1, u64::MAX), (2, 1, 1_u64 << 63)]
-        .into_iter()
-        .enumerate()
-        .map(|(ordinal, (identity, revision, score))| ObservedRetrievalCandidate {
+    let candidates = [
+        (3_u64, 2_u64, 0_u64),
+        (1, 2, u64::MAX),
+        (1, 1, u64::MAX),
+        (2, 1, 1_u64 << 63),
+    ]
+    .into_iter()
+    .enumerate()
+    .map(
+        |(ordinal, (identity, revision, score))| ObservedRetrievalCandidate {
             revalidation: MemoryRevalidationBinding {
                 memory: MemoryRevisionId {
                     memory_id: StableMemoryId::parse(format!("memory:v2:{identity:064x}"))
@@ -109,18 +122,29 @@ fn native_candidate_order_preserves_all_original_candidate_fields() {
                 channel: RetrievalChannel::MemoryFts,
                 rank: ordinal as u32 + 1,
             }],
-        })
-        .collect::<Vec<_>>();
+        },
+    )
+    .collect::<Vec<_>>();
     let expected = [2, 1, 3, 0]
         .into_iter()
         .map(|index| candidates[index].clone())
         .collect::<Vec<_>>();
-    assert_eq!(order(candidates).expect("actual HIA candidate permutation"), expected);
+    assert_eq!(
+        order(candidates).expect("actual HIA candidate permutation"),
+        expected
+    );
 }
 
 #[test]
 fn native_candidate_order_rejects_excess_without_truncation_or_score_fallback() {
-    let candidates = vec![CandidateKey { memory_id: "same", revision: 1, score: u64::MAX }; 1025];
+    let candidates = vec![
+        CandidateKey {
+            memory_id: "same",
+            revision: 1,
+            score: u64::MAX
+        };
+        1025
+    ];
     assert_eq!(
         ordered_indices(&candidates).unwrap_err(),
         "native learned ordering exceeds the cognitive read bound"
@@ -130,13 +154,22 @@ fn native_candidate_order_rejects_excess_without_truncation_or_score_fallback() 
 #[test]
 fn candidate_reply_rejects_incomplete_duplicate_and_out_of_range_permutations() {
     let keys = keys(&[("a", 1, 3), ("b", 1, 2), ("c", 1, 1)]);
-    for bad in [vec![], vec![0, 1], vec![0, 1, 2, 3], vec![0, 0, 2], vec![0, 1, usize::MAX]] {
+    for bad in [
+        vec![],
+        vec![0, 1],
+        vec![0, 1, 2, 3],
+        vec![0, 0, 2],
+        vec![0, 1, usize::MAX],
+    ] {
         assert!(validate_order(&keys, &[0, 1, 2], &bad).is_err());
     }
     for bad_identity in [vec![0, 1], vec![0, 0, 2], vec![0, 1, usize::MAX]] {
         assert!(validate_order(&keys, &bad_identity, &[0, 1, 2]).is_err());
     }
-    assert_eq!(validate_order(&keys, &[0, 1, 2], &[0, 1, 2]).unwrap(), vec![0, 1, 2]);
+    assert_eq!(
+        validate_order(&keys, &[0, 1, 2], &[0, 1, 2]).unwrap(),
+        vec![0, 1, 2]
+    );
 }
 
 #[test]

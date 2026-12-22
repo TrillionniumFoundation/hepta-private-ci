@@ -90,7 +90,10 @@ impl AgentdCurrentNduEvaluationV1 {
         if actual != expected {
             return Err(AgentdNduOwnerErrorV1::CandidateSet);
         }
-        let allowed = request.budget.utility_micros.min(request.budget.total_micros);
+        let allowed = request
+            .budget
+            .utility_micros
+            .min(request.budget.total_micros);
         if allowed == 0 {
             return Err(AgentdNduOwnerErrorV1::Budget);
         }

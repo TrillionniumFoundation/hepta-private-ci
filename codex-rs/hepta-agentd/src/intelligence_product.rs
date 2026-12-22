@@ -114,8 +114,8 @@ use memory_neuron::MemoryNeuronObservation;
 #[path = "intelligence_memory_inputs.rs"]
 mod memory_inputs;
 pub use memory_inputs::AgentdIntelligenceMemoryInputsV1;
-pub use memory_inputs::AgentdMemoryUtilityInputsV1;
 pub(crate) use memory_inputs::AgentdIntelligenceOwnerInputsV2;
+pub use memory_inputs::AgentdMemoryUtilityInputsV1;
 use memory_inputs::CurrentMemoryStage;
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -711,7 +711,6 @@ fn verify_authority_file(
         .verify(&payload, &signature)
         .map_err(|_| CanonicalIntelligenceError::FreshnessUnavailable(requested.clone()))
 }
-
 
 fn wall_clock_ms() -> Result<u64, AgentdIntelligenceProductError> {
     let millis = SystemTime::now()

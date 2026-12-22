@@ -250,7 +250,9 @@ async fn objective_candidate_delivery_orders_the_complete_sqlite_cut_before_outp
     assert_eq!(found.omitted_observed_candidates, 3);
     assert_eq!(
         found.candidate_receipt_digest,
-        found.recompute_candidate_receipt().expect("original receipt binding")
+        found
+            .recompute_candidate_receipt()
+            .expect("original receipt binding")
     );
     assert_eq!(test.cut_digest().await, before);
     test.stop().await;

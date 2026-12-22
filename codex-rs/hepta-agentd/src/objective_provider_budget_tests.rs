@@ -40,7 +40,10 @@ impl AgentdIntelligenceInvocationProviderV1 for BlockedProvider {
             .expect("one provider invocation")
             .send(std::thread::current().id())
             .expect("host observes provider entry");
-        let released = self.release.lock().expect("release slot")
+        let released = self
+            .release
+            .lock()
+            .expect("release slot")
             .recv_timeout(Duration::from_secs(5));
         if let Some(finished) = self.finished.lock().expect("completion slot").take() {
             let _ = finished.send(());
@@ -57,12 +60,15 @@ async fn signed_objective_provider_timeout_keeps_publication_and_never_admits_la
     let (release_tx, release_rx) = mpsc::channel();
     let calls = Arc::new(AtomicUsize::new(0));
     let provider_calls = Arc::clone(&calls);
-    let mut test = InputFixture::start(move |_inner| Arc::new(BlockedProvider {
-        entered: Mutex::new(Some(entered_tx)),
-        release: Mutex::new(release_rx),
-        finished: Mutex::new(Some(finished_tx)),
-        calls: provider_calls,
-    })).await;
+    let mut test = InputFixture::start(move |_inner| {
+        Arc::new(BlockedProvider {
+            entered: Mutex::new(Some(entered_tx)),
+            release: Mutex::new(release_rx),
+            finished: Mutex::new(Some(finished_tx)),
+            calls: provider_calls,
+        })
+    })
+    .await;
     // The owner authenticates this new expiry through the original signed wire.
     test.request.expires_at_ms = now_ms().expect("clock") + 2_000;
     sign_request(&test._fixture, &mut test.request);
@@ -75,7 +81,10 @@ async fn signed_objective_provider_timeout_keeps_publication_and_never_admits_la
             result = tokio::time::timeout(Duration::from_secs(3), entered_rx) =>
                 result.expect("real provider entered").expect("entry observed"),
         };
-        assert_ne!(provider_thread, host_thread, "provider work leaves the async host");
+        assert_ne!(
+            provider_thread, host_thread,
+            "provider work leaves the async host"
+        );
         let error = tokio::time::timeout(Duration::from_secs(4), &mut start)
             .await
             .expect("authenticated submission deadline remains effective")
@@ -84,15 +93,33 @@ async fn signed_objective_provider_timeout_keeps_publication_and_never_admits_la
         assert!(error.contains("TimedOut"), "{error}");
     }
     assert_eq!(calls.load(Ordering::SeqCst), 1);
-    assert!(test.owner.get(&id(&test.request.body.run_id))
-        .expect("published owner read").is_some());
-    assert!(test.client.run_status(test.request.body.run_id.clone()).await
-        .expect("actual run owner").is_none());
-    release_tx.send(()).expect("release the actual provider worker");
-    tokio::time::timeout(Duration::from_secs(2), finished_rx).await
-        .expect("provider worker completes").expect("completion observed");
+    assert!(
+        test.owner
+            .get(&id(&test.request.body.run_id))
+            .expect("published owner read")
+            .is_some()
+    );
+    assert!(
+        test.client
+            .run_status(test.request.body.run_id.clone())
+            .await
+            .expect("actual run owner")
+            .is_none()
+    );
+    release_tx
+        .send(())
+        .expect("release the actual provider worker");
+    tokio::time::timeout(Duration::from_secs(2), finished_rx)
+        .await
+        .expect("provider worker completes")
+        .expect("completion observed");
     assert_eq!(calls.load(Ordering::SeqCst), 1);
-    assert!(test.client.run_status(test.request.body.run_id.clone()).await
-        .expect("late completion cannot admit a run").is_none());
+    assert!(
+        test.client
+            .run_status(test.request.body.run_id.clone())
+            .await
+            .expect("late completion cannot admit a run")
+            .is_none()
+    );
     test.stop().await;
 }

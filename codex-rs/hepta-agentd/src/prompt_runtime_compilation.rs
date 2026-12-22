@@ -57,11 +57,15 @@ impl AgentdCurrentPromptCompilationV1 {
                 "prompt exercise clock predates compilation".to_string(),
             ));
         }
-        let registry = owner.registry()
+        let registry = owner
+            .registry()
             .map_err(|error| AgentdPromptPipelineError::CandidateSource(error.to_string()))?;
         let decision = exercise_v1(registry, &self.portfolio, request.clone())
             .map_err(|error| AgentdPromptPipelineError::CandidateSource(format!("{error:?}")))?;
-        if !matches!(decision.decision, PromptExerciseActionV1::Exercise | PromptExerciseActionV1::NoIntervention) {
+        if !matches!(
+            decision.decision,
+            PromptExerciseActionV1::Exercise | PromptExerciseActionV1::NoIntervention
+        ) {
             return Err(AgentdPromptPipelineError::CandidateSource(
                 "prompt portfolio is not exercisable".to_string(),
             ));

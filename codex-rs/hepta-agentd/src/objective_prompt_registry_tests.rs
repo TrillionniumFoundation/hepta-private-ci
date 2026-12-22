@@ -69,7 +69,9 @@ async fn published_objective_prompt_reader_uses_retained_agentd_owner() {
     })
     .await;
     let prompt_owner = test._fixture.state.prompt_pipeline_owner();
-    let expected_registry = prompt_owner.current_registry().expect("actual Prompt owner");
+    let expected_registry = prompt_owner
+        .current_registry()
+        .expect("actual Prompt owner");
     let staged_before = prompt_owner
         .runtime_owner()
         .staged_count()
@@ -81,7 +83,10 @@ async fn published_objective_prompt_reader_uses_retained_agentd_owner() {
         .await
         .expect_err("read-only probe does not construct an invocation")
         .to_string();
-    assert!(error.contains("read-only Prompt registry probe completed"), "{error}");
+    assert!(
+        error.contains("read-only Prompt registry probe completed"),
+        "{error}"
+    );
     let publication = test
         .owner
         .get(&id(&test.request.body.run_id))
@@ -102,13 +107,23 @@ async fn published_objective_prompt_reader_uses_retained_agentd_owner() {
         .take()
         .expect("actual provider owned copy");
     assert_eq!(
-        work.view().current_prompt_registry().expect("same retained owner"),
+        work.view()
+            .current_prompt_registry()
+            .expect("same retained owner"),
         expected_registry
     );
     assert_eq!(work.view().record(), publication.record());
-    assert_eq!(prompt_owner.current_registry().expect("actual Prompt owner"), expected_registry);
     assert_eq!(
-        prompt_owner.runtime_owner().staged_count().expect("actual Prompt runtime"),
+        prompt_owner
+            .current_registry()
+            .expect("actual Prompt owner"),
+        expected_registry
+    );
+    assert_eq!(
+        prompt_owner
+            .runtime_owner()
+            .staged_count()
+            .expect("actual Prompt runtime"),
         staged_before
     );
     assert!(

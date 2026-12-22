@@ -82,7 +82,10 @@ impl AnchorWitnessStore for WitnessProbe {
             return Err(WitnessStoreError::Unavailable);
         }
         let gate = {
-            let mut slot = self.read_gate.lock().map_err(|_| WitnessStoreError::Unavailable)?;
+            let mut slot = self
+                .read_gate
+                .lock()
+                .map_err(|_| WitnessStoreError::Unavailable)?;
             if slot.as_ref().is_some_and(|gate| gate.call == call) {
                 slot.take()
             } else {
@@ -159,7 +162,8 @@ impl ModelFixture {
             "input_dimension":artifact.input_dimension(),
             "hidden_width":artifact.hidden_width(),
             "output_bits":artifact.output_bits()
-        })).expect("original manifest schema");
+        }))
+        .expect("original manifest schema");
         let native = SparseConfig {
             model_digest: artifact.head_digest(),
             normalization_digest: preprocessing,
@@ -259,7 +263,8 @@ impl ModelFixture {
             /*max_records*/ 8,
             fixture.binding.clone(),
             fixture.witness(witness),
-        ).expect("original bound runtime");
+        )
+        .expect("original bound runtime");
         let model = fixture.model();
         let owner = AgentdMemoryNeuronOwnerV1::new(runtime, model).expect("actual model owner");
         (fixture, owner)
@@ -282,7 +287,8 @@ impl ModelFixture {
                 self.scope,
                 self.config.generation,
                 /*max_records*/ 8,
-            ).expect("independent original file witness"),
+            )
+            .expect("independent original file witness"),
             reads: Arc::clone(&self.reads),
             fail_read_at: Arc::clone(&self.fail_read_at),
             fail_cas: Arc::clone(&self.fail_cas),
@@ -319,16 +325,20 @@ impl ModelFixture {
     }
 
     pub(super) fn snapshot(&mut self) -> Vec<Vec<u8>> {
-        self.views.iter_mut().map(|file| {
-            // Probe only the actual idle owner's open descriptions. No second
-            // path-open bypasses its Windows range lock; its cursor is restored.
-            let position = file.stream_position().expect("probe cursor");
-            file.rewind().expect("probe rewind");
-            let mut bytes = Vec::new();
-            file.read_to_end(&mut bytes).expect("probe all bytes");
-            file.seek(SeekFrom::Start(position)).expect("restore probe cursor");
-            bytes
-        }).collect()
+        self.views
+            .iter_mut()
+            .map(|file| {
+                // Probe only the actual idle owner's open descriptions. No second
+                // path-open bypasses its Windows range lock; its cursor is restored.
+                let position = file.stream_position().expect("probe cursor");
+                file.rewind().expect("probe rewind");
+                let mut bytes = Vec::new();
+                file.read_to_end(&mut bytes).expect("probe all bytes");
+                file.seek(SeekFrom::Start(position))
+                    .expect("restore probe cursor");
+                bytes
+            })
+            .collect()
     }
 
     pub(super) fn close_probes(&mut self) {
@@ -339,7 +349,10 @@ impl ModelFixture {
         &mut self,
         anchor: JournalAnchor,
     ) -> AgentdMemoryNeuronOwnerV1<WitnessProbe> {
-        assert!(self.views.is_empty(), "close duplicate descriptions before the owner");
+        assert!(
+            self.views.is_empty(),
+            "close duplicate descriptions before the owner"
+        );
         let journal = self.file("journal");
         let witness = self.file("witness");
         let binding_file = self.file("binding");
@@ -356,7 +369,8 @@ impl ModelFixture {
             self.binding.clone(),
             anchor,
             self.witness(witness),
-        ).expect("independently anchored actual recovery");
+        )
+        .expect("independently anchored actual recovery");
         AgentdMemoryNeuronOwnerV1::new(runtime, self.model()).expect("new owner incarnation")
     }
 

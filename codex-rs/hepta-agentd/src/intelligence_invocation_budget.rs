@@ -88,7 +88,10 @@ impl AgentdIntelligenceProductRunnerV1 {
         objective: &crate::AgentdPublishedObjectiveInputV1<'_>,
         provider: Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>,
     ) -> Result<
-        (crate::AgentdIntelligenceInvocationV2, AgentdInvocationBudgetV1),
+        (
+            crate::AgentdIntelligenceInvocationV2,
+            AgentdInvocationBudgetV1,
+        ),
         crate::AgentdError,
     > {
         let preparation_error = |error| {

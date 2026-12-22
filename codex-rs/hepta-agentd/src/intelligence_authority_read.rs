@@ -69,7 +69,9 @@ fn check_metadata(metadata: &Metadata) -> io::Result<()> {
         || metadata.len() == 0
         || metadata.len() > MAX_INTELLIGENCE_AUTHORITY_FILE_BYTES
     {
-        return Err(invalid("authority input must be a nonempty bounded regular file"));
+        return Err(invalid(
+            "authority input must be a nonempty bounded regular file",
+        ));
     }
     #[cfg(unix)]
     {

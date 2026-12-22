@@ -276,7 +276,10 @@ impl AgentdIntelligenceProductRunnerV1 {
             let outcome = prepare_intelligence_run(request, &mut ports, &mut oracle)
                 .map_err(AgentdIntelligenceProductError::Canonical)?;
             Ok::<_, AgentdIntelligenceProductError>((
-                outcome, ports.memory_observation, ports.utility_observation, permit,
+                outcome,
+                ports.memory_observation,
+                ports.utility_observation,
+                permit,
             ))
         };
         let worker = match invocation_budget {

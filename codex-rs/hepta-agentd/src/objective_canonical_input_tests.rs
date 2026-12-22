@@ -51,17 +51,20 @@ impl AgentdIntelligenceInvocationProviderV1 for CaptureProvider {
         identity: &AgentdIdentity,
         objective: &AgentdPublishedObjectiveInputV1<'_>,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
-        self.seen.lock().expect("capture owner").push(CapturedInput {
-            record: objective.record().clone(),
-            source: objective.source().clone(),
-            profile: objective.profile().clone(),
-            context: objective.context().clone(),
-            publication: (
-                objective.publication().sequence,
-                objective.publication().record_digest,
-                objective.publication().chain_digest,
-            ),
-        });
+        self.seen
+            .lock()
+            .expect("capture owner")
+            .push(CapturedInput {
+                record: objective.record().clone(),
+                source: objective.source().clone(),
+                profile: objective.profile().clone(),
+                context: objective.context().clone(),
+                publication: (
+                    objective.publication().sequence,
+                    objective.publication().record_digest,
+                    objective.publication().chain_digest,
+                ),
+            });
         let mut invocation = self.inner.build(identity, objective.record())?;
         // Only the Objective stage now comes from the real runtime. Independent
         // task utility/model/current-owner values remain the named test fixture.
@@ -187,7 +190,8 @@ async fn published_objective_inputs_reach_canonical_provider_and_real_objective_
     assert!((before..=after).contains(&actual.context.now_unix_micros));
     let source = decode_source_envelope_json_v1(test.request.body.source_envelope_json.as_bytes())
         .expect("signed request source");
-    let profile = decode_admission_profile_json_v1(&profile_json()).expect("selected owner profile");
+    let profile =
+        decode_admission_profile_json_v1(&profile_json()).expect("selected owner profile");
     let expected = CapturedInput {
         record: observed.record().clone(),
         context: ObjectiveAdmissionContextV1 {

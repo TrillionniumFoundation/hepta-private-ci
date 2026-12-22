@@ -24,8 +24,7 @@ use support::port_input;
 async fn canonical_memory_readback_uses_real_model_and_preserves_committed_files() {
     let (value, trust) = signed::signed_fixture();
     let ndu = value.inputs.neural_tick.ndu_digest;
-    let (mut files, mut owner) =
-        ModelFixture::create(&value.request, CalibrationFixture::InDomain);
+    let (mut files, mut owner) = ModelFixture::create(&value.request, CalibrationFixture::InDomain);
     let input = files.input(&value.request, ndu, /*sequence*/ 1, Digest32::ZERO);
     let output = owner
         .tick_for_canonical(&value.request, input)
@@ -57,7 +56,10 @@ async fn canonical_memory_readback_uses_real_model_and_preserves_committed_files
     let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = outcome else {
         panic!("qualified in-domain fixture must prepare");
     };
-    assert_eq!(prepared.envelope.neural_receipt_digest, output.tick.checkpoint_after);
+    assert_eq!(
+        prepared.envelope.neural_receipt_digest,
+        output.tick.checkpoint_after
+    );
     assert_eq!(prepared.envelope.authority, AuthorityPosture::DENY_ALL);
     assert_eq!(owner.current_anchor().expect("same anchor"), anchor);
     assert_eq!(files.snapshot(), before);
@@ -72,7 +74,9 @@ async fn canonical_memory_readback_preserves_original_runtime_abstention() {
     let (mut files, mut owner) =
         ModelFixture::create(&value.request, CalibrationFixture::AlwaysAbstain);
     let input = files.input(&value.request, ndu, /*sequence*/ 1, Digest32::ZERO);
-    let output = owner.tick_for_canonical(&value.request, input).expect("real model tick");
+    let output = owner
+        .tick_for_canonical(&value.request, input)
+        .expect("real model tick");
     assert!(output.tick.abstain);
     assert!(output.signal.abstain);
     let before = files.snapshot();
@@ -85,7 +89,11 @@ async fn canonical_memory_readback_preserves_original_runtime_abstention() {
     );
     let runner = AgentdIntelligenceProductRunnerV1::new(authority, authority_verifier())
         .expect("original runner");
-    let inputs = memory_inputs(value.inputs, owner.canonical_source(), output.tick.checkpoint_after);
+    let inputs = memory_inputs(
+        value.inputs,
+        owner.canonical_source(),
+        output.tick.checkpoint_after,
+    );
     let coordinator = product_test_coordinator();
     assert_eq!(
         runner
@@ -103,15 +111,18 @@ async fn canonical_memory_readback_preserves_original_runtime_abstention() {
 fn canonical_memory_readback_rejects_wrong_run_snapshot_objective_ndu_and_body() {
     let value = fixture();
     let ndu = value.inputs.neural_tick.ndu_digest;
-    let (mut files, mut owner) =
-        ModelFixture::create(&value.request, CalibrationFixture::InDomain);
+    let (mut files, mut owner) = ModelFixture::create(&value.request, CalibrationFixture::InDomain);
     let tick = files.input(&value.request, ndu, /*sequence*/ 1, Digest32::ZERO);
-    let output = owner.tick_for_canonical(&value.request, tick).expect("real tick");
+    let output = owner
+        .tick_for_canonical(&value.request, tick)
+        .expect("real tick");
     let source = owner.canonical_source();
     let input = port_input(&value.request, ndu);
     let body = value.request.snapshot.body_generation().get();
     let expires = deadline(&value.request);
-    let observed = source.observe(&input, body, expires).expect("exact actual read");
+    let observed = source
+        .observe(&input, body, expires)
+        .expect("exact actual read");
     assert_eq!(observed.output(), &output);
     let before = files.snapshot();
     let mut mutations = Vec::new();
@@ -144,7 +155,9 @@ fn canonical_memory_readback_rejects_wrong_run_snapshot_objective_ndu_and_body()
         source.observe(&input, body, /*deadline_ms*/ 1),
         Err(AgentdMemoryNeuronErrorV1::Deadline)
     ));
-    observed.revalidate().expect("mismatched reads did not mutate the owner");
+    observed
+        .revalidate()
+        .expect("mismatched reads did not mutate the owner");
     assert_eq!(files.snapshot(), before);
     files.close_probes();
     drop(owner);
@@ -154,22 +167,30 @@ fn canonical_memory_readback_rejects_wrong_run_snapshot_objective_ndu_and_body()
 fn canonical_memory_readback_invalidates_after_failed_attempt_and_owner_reopen() {
     let value = fixture();
     let ndu = value.inputs.neural_tick.ndu_digest;
-    let (mut files, mut owner) =
-        ModelFixture::create(&value.request, CalibrationFixture::InDomain);
+    let (mut files, mut owner) = ModelFixture::create(&value.request, CalibrationFixture::InDomain);
     let input = files.input(&value.request, ndu, /*sequence*/ 1, Digest32::ZERO);
-    let first = owner.tick_for_canonical(&value.request, input).expect("first model tick");
+    let first = owner
+        .tick_for_canonical(&value.request, input)
+        .expect("first model tick");
     let source = owner.canonical_source();
     let port = port_input(&value.request, ndu);
     let body = value.request.snapshot.body_generation().get();
     let expires = deadline(&value.request);
     let observed = source.observe(&port, body, expires).expect("first read");
     let before = files.snapshot();
-    let mut invalid = files.input(&value.request, ndu, /*sequence*/ 2, first.tick.checkpoint_after);
+    let mut invalid = files.input(
+        &value.request,
+        ndu,
+        /*sequence*/ 2,
+        first.tick.checkpoint_after,
+    );
     invalid.feature_vector_q24[0] = 2 * Q24;
     invalid.input_feature_digest = canonical_feature_vector_digest_v1(&invalid.feature_vector_q24);
     assert!(matches!(
         owner.tick_for_canonical(&value.request, invalid),
-        Err(AgentdMemoryNeuronErrorV1::Runtime(NeuronRuntimeError::Model(_)))
+        Err(AgentdMemoryNeuronErrorV1::Runtime(
+            NeuronRuntimeError::Model(_)
+        ))
     ));
     assert!(matches!(
         observed.revalidate(),
@@ -177,13 +198,23 @@ fn canonical_memory_readback_invalidates_after_failed_attempt_and_owner_reopen()
     ));
     assert_eq!(files.snapshot(), before);
 
-    let input = files.input(&value.request, ndu, /*sequence*/ 2, first.tick.checkpoint_after);
-    owner.tick_for_canonical(&value.request, input).expect("actual next tick");
+    let input = files.input(
+        &value.request,
+        ndu,
+        /*sequence*/ 2,
+        first.tick.checkpoint_after,
+    );
+    owner
+        .tick_for_canonical(&value.request, input)
+        .expect("actual next tick");
     assert!(matches!(
         observed.revalidate(),
         Err(AgentdMemoryNeuronErrorV1::ObservationAdvanced)
     ));
-    let anchor = owner.current_anchor().expect("actual second anchor").expect("committed");
+    let anchor = owner
+        .current_anchor()
+        .expect("actual second anchor")
+        .expect("committed");
     let reopened_before = files.snapshot();
     files.close_probes();
     drop(owner);
@@ -192,7 +223,10 @@ fn canonical_memory_readback_invalidates_after_failed_attempt_and_owner_reopen()
         Err(AgentdMemoryNeuronErrorV1::OwnerUnavailable)
     ));
     let reopened = files.reopen(anchor);
-    assert_eq!(reopened.current_anchor().expect("actual recovered anchor"), Some(anchor));
+    assert_eq!(
+        reopened.current_anchor().expect("actual recovered anchor"),
+        Some(anchor)
+    );
     assert!(matches!(
         reopened.canonical_source().observe(&port, body, expires),
         Err(AgentdMemoryNeuronErrorV1::MissingObservation)
@@ -206,15 +240,17 @@ fn canonical_memory_readback_invalidates_after_failed_attempt_and_owner_reopen()
 fn canonical_memory_pending_publication_cannot_be_relabelled_to_another_run() {
     let value = fixture();
     let ndu = value.inputs.neural_tick.ndu_digest;
-    let (mut files, mut owner) =
-        ModelFixture::create(&value.request, CalibrationFixture::InDomain);
+    let (mut files, mut owner) = ModelFixture::create(&value.request, CalibrationFixture::InDomain);
     let input = files.input(&value.request, ndu, /*sequence*/ 1, Digest32::ZERO);
     files.fail_cas();
-    let error = owner.tick_for_canonical(&value.request, input.clone()).expect_err("CAS uncertainty");
+    let error = owner
+        .tick_for_canonical(&value.request, input.clone())
+        .expect_err("CAS uncertainty");
     let AgentdMemoryNeuronErrorV1::Runtime(NeuronRuntimeError::WitnessAfterCommit {
         anchor,
         error: WitnessStoreError::Indeterminate,
-    }) = error else {
+    }) = error
+    else {
         panic!("original uncertain-publication error required");
     };
     let partial = files.snapshot();
@@ -226,10 +262,15 @@ fn canonical_memory_pending_publication_cannot_be_relabelled_to_another_run() {
     ));
     assert_eq!(files.snapshot(), partial);
     files.restore_cas();
-    let output = owner.tick_for_canonical(&value.request, input).expect("original reconciliation");
+    let output = owner
+        .tick_for_canonical(&value.request, input)
+        .expect("original reconciliation");
     assert_eq!(output.tick.checkpoint_after, anchor.checkpoint_digest);
     let after = files.snapshot();
-    assert_eq!(after[0], partial[0], "reconciliation must not append a journal frame");
+    assert_eq!(
+        after[0], partial[0],
+        "reconciliation must not append a journal frame"
+    );
     assert_eq!(after[2], partial[2], "binding record must remain exact");
     assert_ne!(after[1], partial[1], "original witness CAS must finish");
     files.close_probes();
@@ -240,10 +281,11 @@ fn canonical_memory_pending_publication_cannot_be_relabelled_to_another_run() {
 async fn canonical_memory_final_witness_fence_blocks_prepared_result_without_writes() {
     let (value, trust) = signed::signed_fixture();
     let ndu = value.inputs.neural_tick.ndu_digest;
-    let (mut files, mut owner) =
-        ModelFixture::create(&value.request, CalibrationFixture::InDomain);
+    let (mut files, mut owner) = ModelFixture::create(&value.request, CalibrationFixture::InDomain);
     let input = files.input(&value.request, ndu, /*sequence*/ 1, Digest32::ZERO);
-    let output = owner.tick_for_canonical(&value.request, input).expect("real committed model");
+    let output = owner
+        .tick_for_canonical(&value.request, input)
+        .expect("real committed model");
     assert!(!output.tick.abstain);
     let before = files.snapshot();
     let temp = tempfile::tempdir().expect("authority directory");
@@ -257,7 +299,11 @@ async fn canonical_memory_final_witness_fence_blocks_prepared_result_without_wri
         .expect("runner")
         .with_evaluation_trust(trust)
         .expect("fixture evaluator trust");
-    let inputs = memory_inputs(value.inputs, owner.canonical_source(), output.tick.checkpoint_after);
+    let inputs = memory_inputs(
+        value.inputs,
+        owner.canonical_source(),
+        output.tick.checkpoint_after,
+    );
     // First read is the canonical neural stage; second is the post-await fence.
     // Only the witness read is faulted. The real model is not replaced.
     files.fail_second_read();

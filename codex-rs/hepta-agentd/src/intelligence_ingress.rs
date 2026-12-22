@@ -18,8 +18,8 @@ use codex_hepta_types::Digest32;
 
 use crate::AgentdError;
 use crate::AgentdIdentity;
-use crate::AgentdIntelligenceOwnerInputsV1;
 use crate::AgentdIntelligenceMemoryInputsV1;
+use crate::AgentdIntelligenceOwnerInputsV1;
 use crate::intelligence_product::AgentdIntelligenceOwnerInputsV2;
 
 /// Host-owned authenticated product material for the intuition stage.
@@ -163,8 +163,7 @@ fn validate_invocation(
             || product.profile.objective_class_digest != request.objective_class_digest
             || product.profile.generation != request.policy_generation
             || product.scoring.policy_generation.get() != request.policy_generation
-            || product.profile.calibration_artifact_digest
-                != request.calibration.artifact_digest
+            || product.profile.calibration_artifact_digest != request.calibration.artifact_digest
             || product.profile.ood_artifact_digest != request.ood.artifact_digest
         {
             return Err(AgentdError::Invalid(

@@ -52,10 +52,10 @@ use codex_hepta_types::StableId;
 use serde::Deserialize;
 use serde::Serialize;
 
-#[path = "prompt_runtime_current.rs"]
-mod current;
 #[path = "prompt_runtime_compilation.rs"]
 mod compilation;
+#[path = "prompt_runtime_current.rs"]
+mod current;
 
 pub use compilation::AgentdCurrentPromptCompilationV1;
 
@@ -604,7 +604,12 @@ impl AgentdPromptPipelineOwner {
             tokenizer,
         )?;
         self.stage_current_context(
-            thread_id, turn_id, model, requested_deadline_ms, &compiled, exercise_request,
+            thread_id,
+            turn_id,
+            model,
+            requested_deadline_ms,
+            &compiled,
+            exercise_request,
         )
     }
 }

@@ -125,7 +125,11 @@ impl<W: AnchorWitnessStore> AgentdMemoryNeuronOwnerV1<W> {
             snapshot_digest: request.snapshot.digest(),
             input_digest,
         };
-        if state.pending.as_ref().is_some_and(|pending| pending != &attempt) {
+        if state
+            .pending
+            .as_ref()
+            .is_some_and(|pending| pending != &attempt)
+        {
             return Err(AgentdMemoryNeuronErrorV1::RunBinding);
         }
         let MemoryNeuronState { runtime, model, .. } = &mut *state;

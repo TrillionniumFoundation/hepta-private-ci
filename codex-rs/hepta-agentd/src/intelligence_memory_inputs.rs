@@ -67,7 +67,13 @@ impl AgentdOwnerPortsV1 {
                 profile,
                 scalarization,
                 policy,
-            } => (Some(contributions), Some(profile), Some(scalarization), Some(policy), None),
+            } => (
+                Some(contributions),
+                Some(profile),
+                Some(scalarization),
+                Some(policy),
+                None,
+            ),
             AgentdMemoryUtilityInputsV1::CurrentOwner(current) => {
                 (None, None, None, None, Some((current, deadline_ms)))
             }

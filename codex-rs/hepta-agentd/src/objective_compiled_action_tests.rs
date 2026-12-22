@@ -43,11 +43,14 @@ impl AgentdIntelligenceInvocationProviderV1 for CompiledCaptureProvider {
         identity: &AgentdIdentity,
         objective: &AgentdPublishedObjectiveInputV1<'_>,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
-        self.seen.lock().expect("capture").push(CompiledObservation {
-            record: objective.record().clone(),
-            compiled: objective.compiled_objective().clone(),
-            publication: objective.publication().clone(),
-        });
+        self.seen
+            .lock()
+            .expect("capture")
+            .push(CompiledObservation {
+                record: objective.record().clone(),
+                compiled: objective.compiled_objective().clone(),
+                publication: objective.publication().clone(),
+            });
         if self.stop_after_observation {
             return Err(AgentdError::Invalid(
                 "independent canonical owner inputs unavailable".to_string(),
@@ -113,9 +116,13 @@ async fn actual_published_compilation_reaches_the_canonical_provider() {
     assert_eq!(actual.publication.record_digest, observed.record_digest());
     assert_eq!(actual.publication.chain_digest, observed.chain_digest());
     assert_eq!(
-        actual.compiled.objective.legal_actions.iter().map(|action| {
-            (action.id.as_str(), action.confirmation)
-        }).collect::<Vec<_>>(),
+        actual
+            .compiled
+            .objective
+            .legal_actions
+            .iter()
+            .map(|action| { (action.id.as_str(), action.confirmation) })
+            .collect::<Vec<_>>(),
         vec![
             ("abstain", ConfirmationPolicy::NotRequired),
             ("action.read", ConfirmationPolicy::NotRequired),
@@ -147,8 +154,9 @@ async fn actual_published_actions_preserve_confirmation_without_granting_a_run()
     let mut source: serde_json::Value =
         serde_json::from_str(&request.body.source_envelope_json).expect("source");
     source["structuredIntent"]["confirmationActionClasses"] = json!(["read"]);
-    let parsed = decode_source_envelope_json_v1(&serde_json::to_vec(&source).expect("source bytes"))
-        .expect("original source decoder");
+    let parsed =
+        decode_source_envelope_json_v1(&serde_json::to_vec(&source).expect("source bytes"))
+            .expect("original source decoder");
     source["intentDigest"] = json!(
         canonical_objective_intent_digest_v1(&parsed)
             .expect("original intent")
@@ -162,16 +170,23 @@ async fn actual_published_actions_preserve_confirmation_without_granting_a_run()
         .await
         .expect_err("missing independent owner inputs stay unavailable")
         .to_string();
-    assert!(error.contains("independent canonical owner inputs unavailable"), "{error}");
+    assert!(
+        error.contains("independent canonical owner inputs unavailable"),
+        "{error}"
+    );
     let values = seen.lock().expect("capture").clone();
     let [actual] = values.as_slice() else {
         panic!("one authenticated provider call");
     };
     assert_same_durable_compilation(actual);
     assert_eq!(
-        actual.compiled.objective.legal_actions.iter().map(|action| {
-            (action.id.as_str(), action.confirmation)
-        }).collect::<Vec<_>>(),
+        actual
+            .compiled
+            .objective
+            .legal_actions
+            .iter()
+            .map(|action| { (action.id.as_str(), action.confirmation) })
+            .collect::<Vec<_>>(),
         vec![
             ("abstain", ConfirmationPolicy::NotRequired),
             ("action.read", ConfirmationPolicy::Required),
