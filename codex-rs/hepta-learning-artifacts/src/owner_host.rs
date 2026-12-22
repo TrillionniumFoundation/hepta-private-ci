@@ -80,9 +80,6 @@ pub use read_channel::RootArtifactCurrentReadV1;
 
 #[path = "owner_acknowledgement.rs"]
 mod acknowledgement;
-#[path = "owner_retained_fence.rs"]
-mod retained_fence;
-pub(crate) use retained_fence::RetainedArtifactOwnerFence;
 
 #[path = "owner_current_reader.rs"]
 mod current_reader;
