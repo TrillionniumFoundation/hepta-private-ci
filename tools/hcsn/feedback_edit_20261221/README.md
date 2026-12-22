@@ -2,7 +2,7 @@
 
 This is an adaptive continuation after the [saved v3 result](../reachable_inverse_20261221/RESULT_REPORT.md): every registered target trajectory became reachable, but all four fitted autonomous candidates worsened fit CE and correct count. V4 freezes one inherited direction and evaluates four negative points. It does not rerun v3, refit a direction, alter lambda, or change the model equations.
 
-At the initial source handoff, no v4 model execution has occurred. The executor must bind the reviewed source and binary identities before running it.
+The frozen v4 experiment has completed once. All four negative probes improved fit CE and kept 195/256 correct; factor -1 was selected. Its development CE worsened and correct count fell from 1135 to 1133. See [RESULT_REPORT.md](RESULT_REPORT.md), [independent saved audit](SAVED_RESULTS_AUDIT.md), and [complete raw archive](RAW_RESULTS.zip). The archive retains the original pre-execution source handoff and its precise identities.
 
 ## Fixed experiment
 
@@ -43,7 +43,7 @@ The original fit split can be reconstructed with [RESTORE_TRAINING_INPUTS.md](..
 
 ## Reproduction after review
 
-From the repository root, compile the unchanged worker or reuse its appropriately bound binary. These commands are executor instructions, not a claim they have been run for v4.
+From the repository root, compile the unchanged worker or reuse its appropriately bound binary. The recorded run reused the hash-bound parent binary instead of recompiling it; the commands below describe a fresh reproduction.
 
 ```bash
 rustc --edition 2024 -O tools/hcsn/inverse_force_20261221/inverse_force.rs -o /tmp/hcsn_v2_inverse_worker
@@ -68,4 +68,4 @@ The unchanged receipt class writes stdout, stderr and call metadata before parsi
 
 The verified parent execution costs and protocol references to v2/v3 plus both v3 build failures remain in the result. Avoid summing overlapping inner and outer timers; the truncated second-build total remains unknown. Reusing a trained direction and raw-fit measurements reduces new queries but does not make their historical cost disappear.
 
-The new four-point selection uses forward feedback only. Its inherited direction used analytic output CE information, so the complete method is not globally derivative-free. Any accepted point would demonstrate improvement along one existing direction on this fit panel; it would not establish end-to-end training speedup, independence from global credit assignment, or large multimodal model superiority.
+The new four-point selection uses forward feedback only. Its inherited direction used analytic output CE information, so the complete method is not globally derivative-free. The accepted point demonstrates improvement along one existing direction on this fit panel. Its observed development deterioration leaves generalization unresolved, and establishes no end-to-end training speedup or large multimodal model superiority. The separate [saved-v3 algebraic analysis](analysis/README.md) records its own additional offline OLS/QP work; those diagnostics were not part of v4 selection.
