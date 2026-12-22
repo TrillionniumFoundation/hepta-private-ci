@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.hcsn.shared-realization-diagnostic.v1",
+  "scope": "post-outcome diagnosis of all saved v3 candidates, not fresh confirmation",
+  "fixed_ref": "6fb41fddbb9edfe4cadf98ae42bd99bb59107c6f",
+  "archive_sha256": "f603c43fc9ba102dba7add4e27a7cb80ec8ec4b3a2574c4235fee5ecaeaaff73",
+  "candidates": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "expected_examples_per_candidate": 256,
+  "definitions": {
+    "logits": "W^T f+b",
+    "A": "W W^T",
+    "g": "W(softmax(logits_0)-onehot(label))",
+    "delta": "saved target feature displacement at its saved scale",
+    "e": "saved free feature - original feature - delta",
+    "m": "-g^T delta - delta^T A delta / 4",
+    "r": "g + A delta / 2",
+    "upper_bound": "-m + r^T e + e^T A e / 4",
+    "norm_tolerance": "2 m/(norm(r)+sqrt(norm(r)^2+L*m)) if m>0",
+    "L": "max row sum of absolute A; an upper bound on spectral norm for symmetric A"
+  },
+  "outputs": [
+    "all per-sample CE changes and directional upper bounds",
+    "target descent margin and realization error terms",
+    "norm sufficient condition counts",
+    "aggregate for every fixed candidate",
+    "head/logit reconstruction errors",
+    "bound violation maximum and counts"
+  ],
+  "numeric_verification_tolerance": "1e-11*(1+sum(abs(relevant scalar terms))) for identity/bound rounding only; never alters any original quality gate",
+  "forbidden_changes": [
+    "new candidate selection",
+    "new model forward",
+    "model import",
+    "training",
+    "new regression solve",
+    "original archive mutation",
+    "official test access"
+  ],
+  "source_or_result_preservation": true
+}
