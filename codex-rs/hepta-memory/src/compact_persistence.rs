@@ -23,6 +23,10 @@ use crate::framing::frame_part;
 #[path = "compact_replay_memo.rs"]
 mod replay_memo;
 
+#[cfg(feature = "hia-native")]
+#[path = "compact_replay_native.rs"]
+mod replay_native;
+
 pub(crate) fn decode_compact_event(
     text: &str,
 ) -> Result<CompactPersistenceEvent, serde_json::Error> {
@@ -471,6 +475,7 @@ impl CompactPersistenceJournal {
         entry
     }
 
+    #[cfg(not(feature = "hia-native"))]
     fn replay(&mut self, entry: CompactPersistenceEvent) -> Result<(), CompactPersistenceError> {
         let expected = self.entries.len() as u64 + 1;
         if entry.sequence != expected {

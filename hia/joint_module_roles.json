@@ -3266,6 +3266,31 @@
       "integration_parent": "fc7cfeaac4ad139e6c643157376d9a02ae2e17bd",
       "abi_contract": "hia/sqlite_reconcile_transaction.buffer_contract.json",
       "source_origin": "New source candidate; source identities are current bytes. No earlier runtime qualification transfers."
+    },
+    {
+      "module": "memory_compact_replay",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_compact_replay.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "CompactPersistenceJournal::reopen calls its original replay position. With hia-native, the private replay_native adapter obtains finite state and original service-order decisions from the HIA module before any mutation. Original complete operation String keys, text validation, full digest/revision equality, sequence/fence/previous/digest checks and final journal updates retain their existing types and order. The default replay body is unchanged. This route does not replace the durable writer or SQLx.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        }
+      ],
+      "raw_abi_gate": "test_memory_compact_replay_abi.py",
+      "source_git_blob": "cdaae979e28d9dec15508714ca281a110b5e821e",
+      "source_sha256": "eea7ffd8552b7e84424231b82ab03d0fed75efd6cc3cca46dbc8d365008e8944",
+      "integration_parent": "44ffada6b24dff4e0aa8b4559e9522269dd37059",
+      "effective_actual_parent_tree": "4ad6890f465be98803b69f9913c73473a777ecdc",
+      "abi_contract": "hia/memory_compact_replay.buffer_contract.json",
+      "source_origin": "Core restored exactly from retained raw770 evidence. The Rust consumer was reauthored after temporary storage loss and is source-only; prior pure ABI success is not a product consumer qualification."
     }
   ],
   "platform_components": [
