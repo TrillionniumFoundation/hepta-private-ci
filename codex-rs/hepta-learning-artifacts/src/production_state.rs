@@ -258,7 +258,7 @@ impl StateCheckpointOwnerV1 {
             || self
                 .entries
                 .get(&cell_id)
-                .is_none_or(|history| history.is_empty())
+                .is_none_or(std::vec::Vec::is_empty)
         {
             return Err(ProductionOwnerError::StateNotFound(cell_id));
         }
