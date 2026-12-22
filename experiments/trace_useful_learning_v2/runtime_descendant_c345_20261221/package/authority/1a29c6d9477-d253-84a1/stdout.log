@@ -1,0 +1,253 @@
+{"schema": "hepta.c345.mechanical-postprocess.v1", "phase": "fix", "input_manifest": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/gate-source-agentd-attempt1/FULL_SOURCE_MANIFEST.json", "input_manifest_sha256": "1f374c7c4fe0f8d179d82ffba006b4ae40d561e0ab8d45df3891700e74853acd", "input_tree": "6c65ca727165c4e378e69805ed71235c5fc457a7", "command": ["/opt/homebrew/bin/just", "fix", "-p", "codex-hepta-agentd", "-p", "codex-hepta-neuron", "-p", "codex-hepta-intelligence", "--locked", "--offline"], "environment": {"PATH": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin:/opt/homebrew/bin:/Users/qianqi/.cargo/bin:/usr/bin:/bin:/usr/sbin:/sbin", "RUSTUP_TOOLCHAIN": "1.96.0", "CARGO_BUILD_JOBS": "2", "CARGO_TARGET_DIR": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/target-c3-c4-c5-rust196-main", "CARGO_NET_OFFLINE": "true", "TMPDIR": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/tmp-c3-c4-c5-main", "RUSTFLAGS": null, "CARGO_ENCODED_RUSTFLAGS": null, "RUSTC_WRAPPER": null, "RUSTC_WORKSPACE_WRAPPER": null, "CARGO_BUILD_TARGET": null, "CARGO_INCREMENTAL": null, "CARGO_PROFILE_DEV_OPT_LEVEL": null, "CARGO_PROFILE_DEV_DEBUG": null, "CARGO_PROFILE_TEST_OPT_LEVEL": null, "CARGO_PROFILE_TEST_DEBUG": null}, "functional_tests_run": false, "postprocess_success": false, "start_unix": 1797920758.827967}
+{"schema": "hepta.c345.mechanical-postprocess.v1", "phase": "fix", "input_manifest": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/gate-source-agentd-attempt1/FULL_SOURCE_MANIFEST.json", "input_manifest_sha256": "1f374c7c4fe0f8d179d82ffba006b4ae40d561e0ab8d45df3891700e74853acd", "input_tree": "6c65ca727165c4e378e69805ed71235c5fc457a7", "command": ["/opt/homebrew/bin/just", "fix", "-p", "codex-hepta-agentd", "-p", "codex-hepta-neuron", "-p", "codex-hepta-intelligence", "--locked", "--offline"], "environment": {"PATH": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin:/opt/homebrew/bin:/Users/qianqi/.cargo/bin:/usr/bin:/bin:/usr/sbin:/sbin", "RUSTUP_TOOLCHAIN": "1.96.0", "CARGO_BUILD_JOBS": "2", "CARGO_TARGET_DIR": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/target-c3-c4-c5-rust196-main", "CARGO_NET_OFFLINE": "true", "TMPDIR": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/tmp-c3-c4-c5-main", "RUSTFLAGS": null, "CARGO_ENCODED_RUSTFLAGS": null, "RUSTC_WRAPPER": null, "RUSTC_WORKSPACE_WRAPPER": null, "CARGO_BUILD_TARGET": null, "CARGO_INCREMENTAL": null, "CARGO_PROFILE_DEV_OPT_LEVEL": null, "CARGO_PROFILE_DEV_DEBUG": null, "CARGO_PROFILE_TEST_OPT_LEVEL": null, "CARGO_PROFILE_TEST_DEBUG": null}, "functional_tests_run": false, "postprocess_success": true, "start_unix": 1797920758.827967, "exit_code": 0, "wall_seconds": 194.9554090499878, "child_user_cpu_seconds": 257.295281, "child_system_cpu_seconds": 51.749643999999996, "child_maxrss_bytes_darwin": 1895350272, "log_bytes": 105790, "log_sha256": "bafb65fe6c8387ebb325079a28a66a815e29ffe4bed09d46e923472bbeda6391", "changes": [{"path": "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs", "before_sha256": "1df528acb7dc1cae1c7dec872ab641df907691f6433aba0f9e59aa0e60e48576", "after_raw_sha256": "d7d236334629b59b0cb26746fee8ec8aafe933cc0e5383982f5038304b0842df", "retained": false}, {"path": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_v3.rs", "before_sha256": "bb671e79cfe769aa00545574ca780507de3fa770bcff5c32e5bb72cd24aab7ae", "after_raw_sha256": "b995b7d76bd56c7dc2c0a6389fa9f2544cfb9d8eeb6b334fd05dab92acb63d4e", "retained": true}, {"path": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_adoption.rs", "before_sha256": "ea038069add2aec29df050fa722640464b22ce87aa2f429927d0ea5cb6798300", "after_raw_sha256": "42d0961ae84c36c9041594a4095129f53ef90ef8aec6a51ae03519ea5b964c06", "retained": true}], "output_tree": "43518552cb1c4178fa2f1217db72e17aab99f8bb", "output_codex_tree": "cd18ccfaeaeeb470ce47cb67f883f65bc538326c", "output_manifest_sha256": "1096231a6a21359cec7c749f5d30712505808b9a25e01670477b9f4c5e35f6bc", "raw_patch_sha256": "18acf359ce5256a55c4fc7ffb3ffdeb94805836844b54f9fb0150b019f79da95", "retained_changes": 2, "reverted_unrelated_changes": 1}
+
+warning: variant `ReadOnly` is never constructed
+  --> hepta-agentd/tests/../src/native_terminal_owners_test_support.rs:36:5
+   |
+34 | pub(crate) enum WitnessMode {
+   |                 ----------- variant in this enum
+35 |     Writable,
+36 |     ReadOnly,
+   |     ^^^^^^^^
+
+warning: `codex-hepta-agentd` (test "native_terminal_capture_durable_driver") generated 3 warnings
+warning: variant `ReadOnly` is never constructed
+  --> hepta-agentd/tests/../src/native_terminal_owners_test_support.rs:36:5
+   |
+34 | pub(crate) enum WitnessMode {
+   |                 ----------- variant in this enum
+35 |     Writable,
+36 |     ReadOnly,
+   |     ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: used `expect()` on an `Option` value
+   --> hepta-agentd/tests/native_terminal_capture_driver.rs:157:9
+    |
+157 | /         control
+158 | |             .native_record(&request_id)
+159 | |             .expect("durable record")
+    | |_____________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+    = note: requested on the command line with `-D clippy::expect-used`
+
+warning: used `expect()` on a `Result` value
+   --> hepta-agentd/tests/native_terminal_capture_driver.rs:278:9
+    |
+278 |         observed.intent.lock().expect("fixture intent").as_ref(),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is an `Err`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-agentd/tests/native_terminal_capture_driver.rs:299:9
+    |
+299 | /         control
+300 | |             .native_record(&request_id)
+301 | |             .expect("durable physical record")
+    | |______________________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: `codex-hepta-agentd` (test "native_terminal_capture_driver") generated 4 warnings
+       Fixed hepta-agentd/tests/support/shared_ridge_readout_artifact_v3.rs (2 fixes)
+       Fixed hepta-agentd/tests/support/shared_ridge_registered_adoption.rs (1 fix)
+warning: file is loaded as a module multiple times: `hepta-agentd/tests/support/shared_ridge_fixture.rs`
+  |
+  = help: replace all but one `mod` item with `use` items
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#duplicate_mod
+  = note: `#[warn(clippy::duplicate_mod)]` on by default
+
+warning: file is loaded as a module multiple times: `hepta-agentd/tests/support/shared_ridge_restore_circuit_trust.rs`
+  |
+  = help: replace all but one `mod` item with `use` items
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#duplicate_mod
+
+warning: file is loaded as a module multiple times: `hepta-agentd/tests/support/terminal_publication_owner.rs`
+  |
+  = help: replace all but one `mod` item with `use` items
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#duplicate_mod
+
+warning: use of a disallowed method `sqlx::Connection::connect_with`
+   --> hepta-agentd/tests/support/shared_ridge_descendant.rs:349:26
+    |
+349 |     let mut connection = sqlx::SqliteConnection::connect_with(&options)
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Create SQLite connections through codex-state's sqlite shim.
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#disallowed_methods
+    = note: requested on the command line with `-D clippy::disallowed-methods`
+
+warning: used `expect()` on an `Option` value
+   --> hepta-agentd/tests/support/shared_ridge_readout_artifact_consumer.rs:166:21
+    |
+166 |           let error = host
+    |  _____________________^
+167 | |             .load_readout_from_restore_v3(files, &changed_identity, &ledger, &owner, 50)
+168 | |             .await
+169 | |             .err()
+170 | |             .expect("invalid saved signature must be rejected by actual owners");
+    | |________________________________________________________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+    = note: requested on the command line with `-D clippy::expect-used`
+
+warning: used `expect()` on an `Option` value
+   --> hepta-agentd/tests/support/shared_ridge_readout_artifact_consumer.rs:187:21
+    |
+187 |           let error = host
+    |  _____________________^
+188 | |             .load_readout_from_restore_v3(files, &identity, &ledger, &owner, 50)
+189 | |             .await
+190 | |             .err()
+191 | |             .expect("a real older registry snapshot cannot replace the current snapshot");
+    | |_________________________________________________________________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-agentd/tests/support/shared_ridge_readout_artifact_consumer.rs:202:21
+    |
+202 |           let error = host
+    |  _____________________^
+203 | |             .load_readout_from_restore_v3(files, &identity, &ledger, &owner, 50)
+204 | |             .await
+205 | |             .err()
+206 | |             .expect("actual g2 payload cannot replace the original g3 payload");
+    | |_______________________________________________________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-agentd/tests/support/shared_ridge_readout_artifact_consumer.rs:215:21
+    |
+215 |           let error = result
+    |  _____________________^
+216 | |             .err()
+217 | |             .expect("revoked original or descendant grant must deny cold load");
+    | |_______________________________________________________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-agentd/tests/support/shared_ridge_readout_artifact_v3.rs:406:9
+    |
+406 | /         stdout
+407 | |             .lines()
+408 | |             .find_map(|line| {
+409 | |                 line.split_once("READOUT_ARTIFACT_PROCESS_EVIDENCE ")
+410 | |                     .map(|(_, value)| value)
+411 | |             })
+412 | |             .expect("the actual child must emit its own result"),
+    | |________________________________________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-agentd/tests/support/shared_ridge_registered_consumer.rs:115:19
+    |
+115 |         let error=result.err().expect("current old/new source withdrawal must deny actual g3 recovery");
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+  --> hepta-agentd/tests/support/shared_ridge_registered_process.rs:23:26
+   |
+23 |       serde_json::from_str(stdout.lines().find_map(|line| {
+   |  __________________________^
+24 | |         line.split_once("REGISTERED_READOUT_PROCESS_EVIDENCE ").map(|(_, value)| value)
+25 | |     }).expect("the actual process must emit its own result")).unwrap()
+   | |____________________________________________________________^
+   |
+   = note: if this value is `None`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-agentd/tests/support/shared_ridge_restore.rs:205:25
+    |
+205 |             let error = result.err().expect("changed or revoked claims must fail");
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: use of a disallowed method `sqlx::Connection::connect_with`
+   --> hepta-agentd/tests/support/shared_ridge_circuit_fixture.rs:406:26
+    |
+406 |     let mut connection = sqlx::SqliteConnection::connect_with(
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Create SQLite connections through codex-state's sqlite shim.
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#disallowed_methods
+
+warning: used `expect()` on an `Option` value
+   --> hepta-agentd/tests/support/shared_ridge_restore_circuit_consumer.rs:362:25
+    |
+362 |               let error = result
+    |  _________________________^
+363 | |                 .err()
+364 | |                 .expect("current source withdrawal must discard the advisory");
+    | |______________________________________________________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: used `expect()` on an `Option` value
+   --> hepta-agentd/tests/support/shared_ridge_restore_circuit.rs:168:18
+    |
+168 |       let report = stdout
+    |  __________________^
+169 | |         .lines()
+170 | |         .find_map(|line| {
+171 | |             line.split_once("CIRCUIT_RESTORE_PROCESS_EVIDENCE ")
+172 | |                 .map(|(_, value)| value)
+173 | |         })
+174 | |         .expect("the actual child process must report its own outcome");
+    | |_______________________________________________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#expect_used
+
+warning: `codex-hepta-agentd` (test "decision_replay_binding") generated 15 warnings
+warning: fields `identity` and `registry` are never read
+  --> hepta-agentd/tests/support/native_capture_driver_host.rs:35:9
+   |
+33 | pub(super) struct DriverHost {
+   |                   ---------- fields in this struct
+34 |     pub root: tempfile::TempDir,
+35 |     pub identity: AgentdIdentity,
+   |         ^^^^^^^^
+...
+42 |     registry: FleetRegistry,
+   |     ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `admit_next` and `learning` are never used
+   --> hepta-agentd/tests/support/native_capture_driver_host.rs:272:18
+    |
+ 47 | impl DriverHost {
+    | --------------- methods in this implementation
+...
+272 |     pub async fn admit_next(&mut self) -> TestResult<()> {
+    |                  ^^^^^^^^^^
+...
+298 |     pub fn learning(
+    |            ^^^^^^^^
+
+warning: `codex-hepta-agentd` (test "native_terminal_capture_durable_history") generated 4 warnings (2 duplicates)
+warning: `codex-hepta-intelligence` (lib test) generated 1 warning (1 duplicate)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3m 14s
+

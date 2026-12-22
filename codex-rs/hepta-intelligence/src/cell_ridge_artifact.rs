@@ -26,8 +26,17 @@ use codex_hepta_types::StableId;
 
 #[path = "cell_ridge_artifact_owner.rs"]
 mod owner;
+#[path = "cell_ridge_readout_artifact_v3.rs"]
+mod readout_v3;
 #[path = "cell_ridge_artifact_v2.rs"]
 mod sources;
+pub use readout_v3::CellRidgeReadoutArtifactOutcomeV3;
+pub use readout_v3::CellRidgeReadoutArtifactPinV3;
+pub use readout_v3::CellRidgeReadoutArtifactV3;
+pub use readout_v3::CellRidgeReadoutProvenanceV3;
+pub use readout_v3::LoadedCellRidgeReadoutArtifactV3;
+pub use readout_v3::load_cell_ridge_readout_artifact_v3;
+pub use readout_v3::publish_cell_ridge_readout_artifact_v3;
 
 pub use owner::LoadedCellRidgeArtifactV1;
 pub use sources::CellRidgeArtifactPinV2;

@@ -1,0 +1,84 @@
+diff --git a/codex-rs/hepta-agentd/tests/support/shared_ridge_readout_fit.rs b/codex-rs/hepta-agentd/tests/support/shared_ridge_readout_fit.rs
+--- a/codex-rs/hepta-agentd/tests/support/shared_ridge_readout_fit.rs
++++ b/codex-rs/hepta-agentd/tests/support/shared_ridge_readout_fit.rs
+@@ -6,7 +6,6 @@
+     SharedRidgeReadoutBuildOutcomeV3,
+ };
+ use codex_hepta_neuron::decode_cell_head_payload_v1;
+-use pretty_assertions::assert_eq;
+ use tracing::instrument::WithSubscriber;
+ 
+ fn budget() -> RidgeReadoutFitBudgetV1 {
+diff --git a/codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_process.rs b/codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_process.rs
+--- a/codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_process.rs
++++ b/codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_process.rs
+@@ -175,8 +175,10 @@
+     } = r;
+     drop(host);
+     assert_eq!(Arc::strong_count(&store), 1);
+-    store.close().await;
+-    drop(store);
++    Arc::try_unwrap(store)
++        .unwrap_or_else(|_| panic!("process A still retains another Memory owner"))
++        .close()
++        .await;
+     drop(owner);
+     let Experiment { _files, owner, .. } = experiment;
+     drop(owner);
+diff --git a/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_adoption.rs b/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_adoption.rs
+--- a/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_adoption.rs
++++ b/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_adoption.rs
+@@ -3,7 +3,6 @@
+ use codex_hepta_agentd::{RegisteredRidgeReadoutErrorV1, RegisteredRidgeReadoutOwnerV1,
+     RidgeReadoutErrorV1, RidgeReadoutRegistrationIdentityV1, RidgeReadoutRecordKindV1,
+     RestoredSharedRidgeReadoutV3};
+-use pretty_assertions::assert_eq;
+ 
+ #[path = "shared_ridge_registered_fixture.rs"]
+ mod native;
+diff --git a/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_consumer.rs b/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_consumer.rs
+--- a/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_consumer.rs
++++ b/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_consumer.rs
+@@ -2,7 +2,6 @@
+ //! It contains no fit, sign, publish or adopt operation.
+ use super::*;
+ use codex_hepta_agentd::RidgeReadoutHistoryV1;
+-use pretty_assertions::assert_eq;
+ 
+ pub(super) async fn recover(root: &Path, scenario: &str) {
+     let value: serde_json::Value = serde_json::from_slice(
+diff --git a/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_process.rs b/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_process.rs
+--- a/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_process.rs
++++ b/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_process.rs
+@@ -1,7 +1,6 @@
+ //! Actual independent A/B process invocation; the ignored helper is called by
+ //! this active parent and is not an unexecuted coverage placeholder.
+ use super::*;
+-use pretty_assertions::assert_eq;
+ 
+ #[path = "shared_ridge_registered_publisher.rs"]
+ mod publisher;
+diff --git a/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_publisher.rs b/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_publisher.rs
+--- a/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_publisher.rs
++++ b/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_publisher.rs
+@@ -1,7 +1,6 @@
+ //! Process A is allowed to sign, fit, publish, register and adopt. The generated
+ //! bootstrap is independent trusted test configuration, not sidecar authority.
+ use super::*;
+-use pretty_assertions::assert_eq;
+ 
+ pub(super) async fn adopt(root: &Path, scenario: &str) {
+     let mut r = Ready::new(500).await;
+@@ -68,8 +67,10 @@
+     let Ready { _root, store, experiment, host, publication, owner, .. } = r;
+     drop(host);
+     assert_eq!(Arc::strong_count(&store), 1);
+-    store.close().await;
+-    drop(store);
++    Arc::try_unwrap(store)
++        .unwrap_or_else(|_| panic!("process A still retains another Memory owner"))
++        .close()
++        .await;
+     drop(owner);
+     let Experiment { _files, owner, .. } = experiment;
+     drop(owner);

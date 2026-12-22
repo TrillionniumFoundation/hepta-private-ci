@@ -1,0 +1,53 @@
+{
+  "scope": "Mechanical patch application only; no build or tests",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "init",
+        "-q"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--check",
+        "/workspace/scratch/d01ae8c518bc/joint_fixed_anchor_readout_v1/candidate.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "/workspace/scratch/d01ae8c518bc/joint_fixed_anchor_readout_v1/candidate.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "exact_files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "bytes": 18139,
+      "sha256": "88295458a594d68685f9a879c5735bbd80f0389b9ddf0fee135d0d5eac32a875"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/fixed_anchor_readout.rs",
+      "bytes": 6170,
+      "sha256": "43e12a8cdbd64c1ab595882ec60c4a6c83cccd1bc88985a69a917d3673aa260d"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/fixed_anchor_readout_tests.rs",
+      "bytes": 8863,
+      "sha256": "9767ba91ebd509d8b60de3b527016802a0a8b8b9f1c21fcaca9043a18a996e33"
+    }
+  ]
+}

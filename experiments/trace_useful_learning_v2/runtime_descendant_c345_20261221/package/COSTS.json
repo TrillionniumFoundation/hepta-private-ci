@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.c345.measured-command-costs.v1",
+  "events": [
+    {
+      "event": "\u6b63\u5e38\u5e93\u95e8\u69db",
+      "role": "libs",
+      "job_id": "1a29c5ce1ac-d253-82c1",
+      "result_path": "gate-libs-attempt1/RESULT.json",
+      "result_sha256": "eef74a56c7c953bf0f17e726b20962a9507aa2eacad489cbd24f834e9d749942",
+      "exit_code": 0,
+      "wall_seconds": 43.51332092285156,
+      "child_user_cpu_seconds": 44.049358,
+      "child_system_cpu_seconds": 6.527355,
+      "child_maxrss_bytes_darwin": 571064320,
+      "log_sha256": "b6e7e5add616bebe6b47273311b7c3d61f7d06f1c5ef86a7db06044b4419f876"
+    },
+    {
+      "event": "--no-run \u51c6\u5907\u5931\u8d25",
+      "role": "no_run_prep",
+      "job_id": "1a29c5ffbb5-d253-8318",
+      "result_path": "gate-agentd-build-attempt1/RESULT.json",
+      "result_sha256": "30996173a7df7cb8f6c977ed8a53de615e4d6800a9a255e15b09b88e2f838182",
+      "exit_code": 2,
+      "wall_seconds": 0.25159573554992676,
+      "child_user_cpu_seconds": 0.110175,
+      "child_system_cpu_seconds": 0.059198999999999995,
+      "child_maxrss_bytes_darwin": 39895040,
+      "log_sha256": "0dd10729f78afeecc20974f05fc9ed0a1c7b9244d9a202016970b766a78a27e3"
+    },
+    {
+      "event": "Cargo build \u6d4b\u8bd5\u7f16\u8bd1\u5931\u8d25",
+      "role": "cargo_build_prep",
+      "job_id": "1a29c62603f-d253-835a",
+      "result_path": "gate-agentd-build-attempt2/RESULT.json",
+      "result_sha256": "78701c8286578a8be71252571b81f4698f19a75787f0b3d1832c4276f22ee4bb",
+      "exit_code": 101,
+      "wall_seconds": 386.53831005096436,
+      "child_user_cpu_seconds": 554.409232,
+      "child_system_cpu_seconds": 74.488781,
+      "child_maxrss_bytes_darwin": 2925658112,
+      "log_sha256": "d173c692cdb1bae9d25648e8bac1ab320eb716b8b6dc45635d4a22ff26624a68"
+    },
+    {
+      "event": "\u6b63\u5e38 Agentd \u95e8\u69db",
+      "role": "agentd",
+      "job_id": "1a29c6a70d7-d253-8441",
+      "result_path": "gate-agentd-attempt1/RESULT.json",
+      "result_sha256": "d479254cd91948cf311947bdc4fec121ecc25f36bdb149e0c609772abd72343d",
+      "exit_code": 0,
+      "wall_seconds": 56.108412981033325,
+      "child_user_cpu_seconds": 35.060697,
+      "child_system_cpu_seconds": 7.195863,
+      "child_maxrss_bytes_darwin": 3866476544,
+      "log_sha256": "fc532454f752a89d76924e792124fed59e154c0f71358977e116106066451c42"
+    },
+    {
+      "event": "scoped just fix",
+      "role": "fix",
+      "job_id": "1a29c6d9477-d253-84a1",
+      "result_path": "postprocess/fix-v1/RESULT.json",
+      "result_sha256": "b30734817d6ad19213f6619ea5ff55630e90062831ebf1fd8f662b36597754c4",
+      "exit_code": 0,
+      "wall_seconds": 194.9554090499878,
+      "child_user_cpu_seconds": 257.295281,
+      "child_system_cpu_seconds": 51.749643999999996,
+      "child_maxrss_bytes_darwin": 1895350272,
+      "log_sha256": "bafb65fe6c8387ebb325079a28a66a815e29ffe4bed09d46e923472bbeda6391"
+    },
+    {
+      "event": "just fmt",
+      "role": "fmt",
+      "job_id": "1a29c726258-d253-8530",
+      "result_path": "postprocess/fmt-v1/RESULT.json",
+      "result_sha256": "f2ccb90fdcdfa54a0535786116c8fce782e9ce35968e380cf09d3df9206e0545",
+      "exit_code": 0,
+      "wall_seconds": 0.48219966888427734,
+      "child_user_cpu_seconds": 0.264866,
+      "child_system_cpu_seconds": 0.23367500000000002,
+      "child_maxrss_bytes_darwin": 32653312,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "scope": "recorded six command-driver measurements, not whole-session wall/CPU and not a training-speed benchmark; Nextest test-only durations are nested within gate wall; child RSS is not summed concurrency RSS"
+}

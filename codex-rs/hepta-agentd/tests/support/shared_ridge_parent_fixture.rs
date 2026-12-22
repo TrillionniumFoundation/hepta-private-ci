@@ -19,13 +19,20 @@ pub(super) struct Ready {
 
 impl Ready {
     pub(super) async fn new(parent_expires_at: u64) -> Self {
+        Self::new_with_content(parent_expires_at, &fixture::content()).await
+    }
+
+    pub(super) async fn new_with_content(
+        parent_expires_at: u64,
+        content: &serde_json::Value,
+    ) -> Self {
         let Source {
             _root,
             store,
             owner: memory_owner,
             current,
             ..
-        } = ridge_source(&fixture::content()).await;
+        } = ridge_source(content).await;
         let experiment = Experiment::new_with_actions(&current, ["read", "abstain"]);
         let store = Arc::new(store);
         let host = host(store.clone(), &current);

@@ -28,6 +28,14 @@ mod codec;
 mod descendant_sources;
 pub use descendant_sources::DescendantRidgeInputSummaryV2;
 pub use descendant_sources::PreparedDescendantRidgeInputV2;
+pub use descendant_sources::RestoredSharedRidgeReadoutV3;
+pub use descendant_sources::RidgeReadoutRestoreFilesV3;
+pub use descendant_sources::SharedRidgeReadoutRestoreIdentityV3;
+pub use descendant_sources::SharedRidgeReadoutRestoreRecordV3;
+pub use descendant_sources::decode_shared_ridge_readout_restore_v3;
+pub use descendant_sources::encode_shared_ridge_readout_restore_v3;
+pub use descendant_sources::read_shared_ridge_readout_restore_v3;
+pub use descendant_sources::write_shared_ridge_readout_restore_v3;
 
 /// Expected identity retained independently by the host, outside checkpoint
 /// bytes. It is not a permission, monotonic checkpoint owner or trusted clock.

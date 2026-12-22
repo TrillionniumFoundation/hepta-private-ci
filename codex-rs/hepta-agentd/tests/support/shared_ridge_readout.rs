@@ -9,12 +9,12 @@ use std::fs::OpenOptions;
 use std::io::Write;
 use tracing::instrument::WithSubscriber;
 
-struct Files {
+pub(super) struct Files {
     root: tempfile::TempDir,
     capacity: usize,
 }
 impl Files {
-    fn new(capacity: usize) -> Self {
+    pub(super) fn new(capacity: usize) -> Self {
         Self {
             root: tempfile::tempdir().unwrap(),
             capacity,
@@ -30,7 +30,7 @@ impl Files {
         }
         options.open(self.root.path().join(name)).unwrap()
     }
-    fn handles(&self) -> RidgeReadoutFilesV1 {
+    pub(super) fn handles(&self) -> RidgeReadoutFilesV1 {
         RidgeReadoutFilesV1 {
             journal: self.file("journal"),
             witness: self.file("witness"),
@@ -47,7 +47,7 @@ impl Files {
         file.sync_all().unwrap();
     }
 }
-async fn open(r: &Ready, files: &Files) -> RidgeReadoutSlotV1 {
+pub(super) async fn open(r: &Ready, files: &Files) -> RidgeReadoutSlotV1 {
     r.host
         .open_ridge_readout_slot_v1(
             id("readout-slot"),

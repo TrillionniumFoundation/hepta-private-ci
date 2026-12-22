@@ -1,0 +1,111 @@
+{"schema": "hepta.descendant-normal-gate.v1", "attempt": "agentd-attempt1", "suite": "agentd", "command": ["/opt/homebrew/bin/just", "test", "-p", "codex-hepta-agentd", "--test", "decision_replay_binding", "--locked", "--offline", "--test-threads", "2"], "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs", "source": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source", "manifest": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/gate-source-agentd-attempt1/FULL_SOURCE_MANIFEST.json", "manifest_sha256": "1f374c7c4fe0f8d179d82ffba006b4ae40d561e0ab8d45df3891700e74853acd", "tree": "6c65ca727165c4e378e69805ed71235c5fc457a7", "codex_tree": "1317167bb3e622ca10b9fa02f6756bd715bf5a18", "source_count": 13630, "start_unix": 1797920551.8742762, "environment": {"PATH": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin:/opt/homebrew/bin:/Users/qianqi/.cargo/bin:/usr/bin:/bin:/usr/sbin:/sbin", "RUSTUP_TOOLCHAIN": "1.96.0", "CARGO_BUILD_JOBS": "2", "CARGO_TARGET_DIR": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/target-c3-c4-c5-rust196-main", "CARGO_NET_OFFLINE": "true", "TMPDIR": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/tmp-c3-c4-c5-main", "RUSTFLAGS": null, "CARGO_ENCODED_RUSTFLAGS": null, "RUSTC_WRAPPER": null, "RUSTC_WORKSPACE_WRAPPER": null, "CARGO_BUILD_TARGET": null, "CARGO_INCREMENTAL": null, "CARGO_PROFILE_DEV_OPT_LEVEL": null, "CARGO_PROFILE_DEV_DEBUG": null, "CARGO_PROFILE_TEST_OPT_LEVEL": null, "CARGO_PROFILE_TEST_DEBUG": null}, "scope": "new independent C3 C4 C5 code; new target; no restoration of retired C1/C2 target or cancelled Linux gate; normal unchanged local nextest profile"}
+{"schema": "hepta.descendant-normal-gate.v1", "attempt": "agentd-attempt1", "suite": "agentd", "command": ["/opt/homebrew/bin/just", "test", "-p", "codex-hepta-agentd", "--test", "decision_replay_binding", "--locked", "--offline", "--test-threads", "2"], "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs", "source": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source", "manifest": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/gate-source-agentd-attempt1/FULL_SOURCE_MANIFEST.json", "manifest_sha256": "1f374c7c4fe0f8d179d82ffba006b4ae40d561e0ab8d45df3891700e74853acd", "tree": "6c65ca727165c4e378e69805ed71235c5fc457a7", "codex_tree": "1317167bb3e622ca10b9fa02f6756bd715bf5a18", "source_count": 13630, "start_unix": 1797920551.8742762, "environment": {"PATH": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin:/opt/homebrew/bin:/Users/qianqi/.cargo/bin:/usr/bin:/bin:/usr/sbin:/sbin", "RUSTUP_TOOLCHAIN": "1.96.0", "CARGO_BUILD_JOBS": "2", "CARGO_TARGET_DIR": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/target-c3-c4-c5-rust196-main", "CARGO_NET_OFFLINE": "true", "TMPDIR": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/tmp-c3-c4-c5-main", "RUSTFLAGS": null, "CARGO_ENCODED_RUSTFLAGS": null, "RUSTC_WRAPPER": null, "RUSTC_WORKSPACE_WRAPPER": null, "CARGO_BUILD_TARGET": null, "CARGO_INCREMENTAL": null, "CARGO_PROFILE_DEV_OPT_LEVEL": null, "CARGO_PROFILE_DEV_DEBUG": null, "CARGO_PROFILE_TEST_OPT_LEVEL": null, "CARGO_PROFILE_TEST_DEBUG": null}, "scope": "new independent C3 C4 C5 code; new target; no restoration of retired C1/C2 target or cancelled Linux gate; normal unchanged local nextest profile", "exit_code": 0, "wall_seconds": 56.108412981033325, "child_user_cpu_seconds": 35.060697, "child_system_cpu_seconds": 7.195863, "child_maxrss_bytes_darwin": 3866476544, "source_mismatches": [], "log_bytes": 58975, "log_sha256": "fc532454f752a89d76924e792124fed59e154c0f71358977e116106066451c42", "junit_original_path": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/target/nextest/local/junit.xml", "junit_sha256": "f29b01291d93ce6297a89b76221663c5282e4f8f4fe72a5f488fca8b086894ab"}
+8bc/source/codex-rs/hepta-agentd)
+warning: `codex-hepta-infer-worker-host` (lib) generated 1 warning
+warning: unused import: `codex_hepta_learning_artifacts::*`
+  --> hepta-agentd/tests/support/shared_ridge_readout_artifact_v3.rs:11:5
+   |
+11 | use codex_hepta_learning_artifacts::*;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `codex_hepta_learning_ledger::*`
+  --> hepta-agentd/tests/support/shared_ridge_readout_artifact_v3.rs:12:5
+   |
+12 | use codex_hepta_learning_ledger::*;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `RegisteredRidgeReadoutOwnerV1`
+ --> hepta-agentd/tests/support/shared_ridge_registered_adoption.rs:3:57
+  |
+3 | use codex_hepta_agentd::{RegisteredRidgeReadoutErrorV1, RegisteredRidgeReadoutOwnerV1,
+  |                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `codex-hepta-agentd` (test "decision_replay_binding") generated 3 warnings (run `cargo fix --test "decision_replay_binding" -p codex-hepta-agentd` to apply 3 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.47s
+────────────
+ Nextest run ID f8961f08-a35f-4f0b-9987-4e9fec1bef44 with nextest profile: local
+    Starting 79 tests across 1 binary (4 tests skipped)
+        PASS [   0.192s] ( 1/79) codex-hepta-agentd::decision_replay_binding dataset_records_and_original_decision_support_cannot_be_substituted
+        PASS [   0.271s] ( 2/79) codex-hepta-agentd::decision_replay_binding actual_replay_revision_scope_consumer_and_owner_are_exact
+        PASS [   0.202s] ( 3/79) codex-hepta-agentd::decision_replay_binding incomplete_duplicate_extra_and_other_dataset_relations_are_rejected
+        PASS [   0.480s] ( 4/79) codex-hepta-agentd::decision_replay_binding real_owner_relation_preserves_distinct_commitments_and_canonical_order
+        PASS [   2.418s] ( 5/79) codex-hepta-agentd::decision_replay_binding ridge_circuit::dropping_committed_frame_never_dispatches_a_child_or_recreates_frame_from_ack
+        PASS [   2.145s] ( 6/79) codex-hepta-agentd::decision_replay_binding ridge_circuit::failures::concurrent_native_decide_completions_create_exactly_one_child_frame
+        PASS [   1.734s] ( 7/79) codex-hepta-agentd::decision_replay_binding ridge_circuit::failures::deferred_decide_commit_failure_retains_attempt_without_child_and_reconciles_original
+        PASS [   1.783s] ( 8/79) codex-hepta-agentd::decision_replay_binding ridge_circuit::failures::deferred_exit_commit_failure_discards_output_and_preserves_decide_receipt
+        PASS [   1.840s] ( 9/79) codex-hepta-agentd::decision_replay_binding ridge_circuit::failures::dropping_polled_selected_future_closes_consumer_and_preserves_decide
+        PASS [   1.904s] (10/79) codex-hepta-agentd::decision_replay_binding ridge_circuit::failures::renewed_run_fence_rejects_the_original_committed_frame
+        PASS [   2.479s] (11/79) codex-hepta-agentd::decision_replay_binding ridge_circuit::fitted_route_commits_before_only_selected_child_and_cold_owner_readback
+        PASS [   1.912s] (12/79) codex-hepta-agentd::decision_replay_binding ridge_circuit::learned_abstain::authenticated_learned_abstain_commits_the_real_stop_exit_without_a_child
+        PASS [   4.483s] (13/79) codex-hepta-agentd::decision_replay_binding ridge_circuit::fixture::restore_circuit::separate_process_restore_composes_actual_source_circuit
+        PASS [   1.707s] (14/79) codex-hepta-agentd::decision_replay_binding ridge_circuit::learned_abstain::complete_router_schema_rejects_missing_branch_or_dummy_abstain_child
+        PASS [   2.142s] (15/79) codex-hepta-agentd::decision_replay_binding ridge_circuit::native_margin_abstention_commits_read_only_abstain_exit
+        PASS [   1.989s] (16/79) codex-hepta-agentd::decision_replay_binding ridge_circuit::revoked_source_after_decide_closes_consumer_but_keeps_actual_ack
+        PASS [   3.320s] (17/79) codex-hepta-agentd::decision_replay_binding ridge_circuit::replay_host_model_pair_schema_owner_and_native_input_are_bound
+        PASS [   0.731s] (18/79) codex-hepta-agentd::decision_replay_binding ridge_training::actual_memory_rows_native_fit_publication_and_cold_use_close_on_revoke
+        PASS [   0.456s] (19/79) codex-hepta-agentd::decision_replay_binding ridge_training::expired_relation_closes_consumer_before_inner_use_and_retains_historical_ack
+        PASS [   0.201s] (20/79) codex-hepta-agentd::decision_replay_binding ridge_training::first_hop_rejects_declared_history_and_mismatched_parent_bytes
+        PASS [   1.023s] (21/79) codex-hepta-agentd::decision_replay_binding ridge_training::exact_decision_row_membership_and_fixed_semantics_are_required
+        PASS [   0.647s] (22/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::ancestor_expiry_is_checked_even_when_child_manifest_remains_current
+        PASS [   0.774s] (23/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::cold_published_payload_and_original_ancestry_are_required
+        PASS [   0.835s] (24/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::conflicting_same_member_rejects_and_cannot_reuse_parent_consumer
+        PASS [   0.770s] (25/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::descendant_ancestor_expiry_after_valid_preparation_closes_both_consumers
+        PASS [   0.653s] (26/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::descendant_cancel_after_original_owner_recheck_closes_parent_and_prepared
+        PASS [   0.638s] (27/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::descendant_equal_receipts_in_another_real_memory_cannot_replace_composition
+        PASS [   1.184s] (28/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::descendant_enforces_union_bound_with_real_new_grants
+        PASS [   0.531s] (29/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::descendant_explicit_grants_preserve_exact_members_and_objective
+        PASS [   0.667s] (30/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::descendant_requires_new_relation_and_original_recipient
+        PASS [   1.288s] (31/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::descendant_old_and_new_grants_remain_independent_live_obligations
+        PASS [   0.895s] (32/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::descendant_wrapper_retries_deduplicate_missing_and_changed_members_fail
+        PASS [   2.167s] (33/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::readout_artifact_v3::loaded_readout_closes_on_either_source_revocation_without_erasing_ack
+        PASS [   2.095s] (34/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::readout_artifact_v3::published_readout_accepts_new_log_tail_but_rejects_epoch_and_reopen_aba
+        PASS [   3.780s] (35/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::readout_artifact_v3::published_g3_readout_restores_in_new_process_with_original_signed_owner_files
+        PASS [   2.156s] (36/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::adopted_owner_rechecks_both_source_scopes_and_retains_original_commit
+        PASS [   2.764s] (37/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::cancellation::cancelled_adoption_keeps_commit_and_cancelled_g3_forward_recovers_as_aborted
+        PASS [   1.474s] (38/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::native_adoption_preserves_g2_header_and_accepts_inference_tail_then_reopens_g3
+        PASS [   2.948s] (39/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::native_adoption_rejects_bad_signature_changed_epoch_and_another_actual_file_pair
+        PASS [   0.597s] (40/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::registered_g2_training_returns_full_no_change_input_without_adopting
+        PASS [   0.487s] (41/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::readout_fit::fit_budget_and_elapsed_owner_checks_fail_without_a_candidate
+        PASS [   0.629s] (42/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::readout_fit::fit_cancellation_in_real_descendant_read_closes_the_slot
+        PASS [   0.772s] (43/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::readout_fit::fit_other_slot_stale_epoch_and_pending_do_not_mutate_the_current_slot
+        PASS [   4.976s] (44/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::process_registered::registered_g3_recovers_in_independent_process_without_refit_resign_or_republication
+        PASS [   0.832s] (45/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::readout_fit::fit_real_slot_uses_original_anchor_and_does_not_adopt_the_candidate
+        PASS [   0.648s] (46/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::readout_fit::fit_same_receipts_in_a_different_real_memory_owner_are_not_a_capability
+        PASS [   1.391s] (47/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::readout_fit::fit_rechecks_both_old_and_explicit_descendant_grants
+        PASS [   0.665s] (48/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::readout_fit::recovered_input_after_unchanged_fit_cannot_outlive_original_source_grant
+        PASS [   0.936s] (49/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::descendant::readout_fit::no_parameter_change_returns_new_unique_rows_for_real_extension_and_retry
+        PASS [   0.685s] (50/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::equal_values_from_distinct_decisions_remain_unique_and_union_is_canonical
+        PASS [   0.471s] (51/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::fixed_anchor::changed_checkpoint_identity_or_rehashed_numeric_claim_is_rejected
+        PASS [   1.171s] (52/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::exact_64_dependency_boundary_retains_every_old_source
+        PASS [   0.621s] (53/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::fixed_anchor::checkpoint_reopens_real_owners_and_restores_exact_members_and_moments
+        PASS [   0.664s] (54/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::fixed_anchor::conflicting_existing_member_cannot_replace_cumulative_state
+        PASS [   0.606s] (55/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::fixed_anchor::correction_of_only_new_source_closes_state_while_g2_parent_remains_current
+        PASS [   0.832s] (56/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::fixed_anchor::cumulative_unique_rows_match_whole_batch_under_original_anchor
+        PASS [   0.696s] (57/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::fixed_anchor::fresh_equal_parent_in_other_real_ledger_cannot_migrate_pending_state
+        PASS [   0.688s] (58/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::fixed_anchor::original_parent_withdrawal_blocks_checkpoint_append_and_restore
+        PASS [   0.550s] (59/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::other_real_ledger_storage_binding_cannot_reuse_a_parent
+        PASS [   0.569s] (60/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::overlapping_snapshot_and_renewed_wrapper_do_not_create_rows
+        PASS [   0.664s] (61/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::readout::readout_cancel_during_post_forward_owner_read_keeps_durable_pending
+        PASS [   2.401s] (62/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::old_memory_ledger_and_artifact_revocation_propagate_to_the_parent
+        PASS [   0.710s] (63/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::readout::readout_complete_lost_ack_is_recovered_without_a_second_completion
+        PASS [   0.868s] (64/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::readout::readout_duplicate_descriptors_and_partial_pair_overlap_do_not_unlock_owner
+        PASS [   0.621s] (65/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::readout::readout_partial_tail_repair_requires_the_real_witness_prefix
+        PASS [   1.332s] (66/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::readout::readout_ledger_correction_and_unlearning_close_pending_use
+        PASS [   0.674s] (67/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::readout::readout_pending_is_durable_and_recovery_reserves_abort_and_epoch
+        PASS [   0.732s] (68/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::readout::readout_real_forward_cold_owner_reopen_exact_readback_and_epoch_aba
+        PASS [   0.731s] (69/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::readout::readout_withdrawal_closes_output_but_keeps_exact_committed_history
+        PASS [   0.810s] (70/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::readout::readout_wrong_ledger_binding_and_insufficient_begin_reservation_fail
+        PASS [   0.163s] (71/79) codex-hepta-agentd::decision_replay_binding ridge_training::replay_renewal_changes_row_provenance_without_renaming_original_samples
+        PASS [   0.750s] (72/79) codex-hepta-agentd::decision_replay_binding ridge_training::published_parent::readout::readout_wrong_real_memory_and_artifact_owners_and_expired_ancestor_fail
+        PASS [   0.345s] (73/79) codex-hepta-agentd::decision_replay_binding ridge_training::retained_rows_and_fitted_candidate_cannot_cross_revoke_and_restart
+        PASS [   0.146s] (74/79) codex-hepta-agentd::decision_replay_binding ridge_training::valid_grant_cannot_target_another_cell_or_an_unrelated_owner_frontier
+        PASS [   0.454s] (75/79) codex-hepta-agentd::decision_replay_binding ridge_training::shared_features_keep_action_contracts_and_replay_targets_distinct
+        PASS [   0.214s] (76/79) codex-hepta-agentd::decision_replay_binding signatures_roles_and_validity_windows_are_checked_by_existing_verifier
+        PASS [   0.302s] (77/79) codex-hepta-agentd::decision_replay_binding training::bound_training_binds_full_relation_and_retains_ack_after_relation_expiry
+        PASS [   0.286s] (78/79) codex-hepta-agentd::decision_replay_binding valid_signatures_cannot_borrow_a_changed_generator_identity
+        PASS [   2.220s] (79/79) codex-hepta-agentd::decision_replay_binding shared_ridge_restore::separate_process_restore_revalidates_original_durable_owners
+────────────
+     Summary [  47.457s] 79 tests run: 79 passed, 4 skipped
+

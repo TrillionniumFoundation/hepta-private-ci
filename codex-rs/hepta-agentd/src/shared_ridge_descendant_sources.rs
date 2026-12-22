@@ -29,6 +29,17 @@ use crate::shared_ridge_parent::RidgeParentUseGuardV2;
 use crate::shared_ridge_rows::compile_rows;
 use crate::verify_decision_replay_bindings_v1;
 
+#[path = "shared_ridge_readout_restore.rs"]
+mod readout_restore;
+pub use readout_restore::RestoredSharedRidgeReadoutV3;
+pub use readout_restore::RidgeReadoutRestoreFilesV3;
+pub use readout_restore::SharedRidgeReadoutRestoreIdentityV3;
+pub use readout_restore::SharedRidgeReadoutRestoreRecordV3;
+pub use readout_restore::decode_shared_ridge_readout_restore_v3;
+pub use readout_restore::encode_shared_ridge_readout_restore_v3;
+pub use readout_restore::read_shared_ridge_readout_restore_v3;
+pub use readout_restore::write_shared_ridge_readout_restore_v3;
+
 /// Historical compilation metadata; it cannot authorize a fit or an install.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct DescendantRidgeInputSummaryV2 {
@@ -49,13 +60,28 @@ struct AuthorizedDescendantInnerV2 {
 }
 
 /// An exact input collection with both old and new source obligations.
-/// Any failed revalidation closes it. No production fitting entry consumes it.
+/// Any failed revalidation closes it. The readout fitter requires its own live slot checks.
 pub struct PreparedDescendantRidgeInputV2 {
     summary: DescendantRidgeInputSummaryV2,
     inner: Option<AuthorizedDescendantInnerV2>,
 }
 
 impl PreparedDescendantRidgeInputV2 {
+    /// Return the exact original-scope input collection by ownership transfer.
+    /// New-scope grants are not renewed here. Any subsequent extension or
+    /// descendant preparation must recheck every actual current owner again.
+    pub(crate) fn into_fixed_anchor_state(
+        mut self,
+    ) -> Result<FixedAnchorRidgeStateV1, SharedRidgeCellErrorV1> {
+        let previous = self
+            .inner
+            .take()
+            .ok_or(SharedRidgeCellErrorV1::Binding("descendant input closed"))?;
+        Ok(FixedAnchorRidgeStateV1 {
+            inner: Some(previous.original),
+        })
+    }
+
     pub fn summary(&self) -> &DescendantRidgeInputSummaryV2 {
         &self.summary
     }

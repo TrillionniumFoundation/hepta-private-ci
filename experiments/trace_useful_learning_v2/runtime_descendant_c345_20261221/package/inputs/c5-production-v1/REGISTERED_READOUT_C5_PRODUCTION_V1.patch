@@ -1,0 +1,1154 @@
+diff --git a/codex-rs/hepta-agentd/src/lib.rs b/codex-rs/hepta-agentd/src/lib.rs
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -371,6 +371,10 @@
+ 
+ mod shared_ridge_readout;
+ pub use shared_ridge_readout::PendingRidgeReadoutV1;
++pub use shared_ridge_readout::RegisteredRidgeReadoutErrorV1;
++pub use shared_ridge_readout::RegisteredRidgeReadoutOwnerV1;
++pub use shared_ridge_readout::RegisteredRidgeReadoutVersionV1;
++pub use shared_ridge_readout::RidgeReadoutRegistrationIdentityV1;
+ pub use shared_ridge_readout::RidgeReadoutBindingV1;
+ pub use shared_ridge_readout::RidgeReadoutErrorV1;
+ pub use shared_ridge_readout::RidgeReadoutFilesV1;
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_readout.rs b/codex-rs/hepta-agentd/src/shared_ridge_readout.rs
+--- a/codex-rs/hepta-agentd/src/shared_ridge_readout.rs
++++ b/codex-rs/hepta-agentd/src/shared_ridge_readout.rs
+@@ -28,7 +28,7 @@
+ type Error = RidgeReadoutErrorV1;
+ 
+ /// The owner holds the actual owner-loaded g2 model and executes its native
+-/// head, not a manifest-only token. No g3 fit/publish/adopt entry exists here.
++/// head. Adopting g3 requires the separately registered native owner below.
+ pub struct RidgeReadoutSlotV1 {
+     host: AgentdSharedReplayHostV1,
+     parent: Option<CurrentPublishedRidgeParent>,
+@@ -82,6 +82,9 @@
+             action_width: parent.head.action_width(),
+         };
+         let mut journal = Journal::open(files, &slot_id, Some(&binding))?;
++        if journal.state.registration.is_some() {
++            return Err(Error::RegisteredOwnerRequired);
++        }
+         if journal.state.epoch == 0 {
+             journal.reserve(2)?;
+             journal.append(Event::Bootstrap, 1)?;
+@@ -339,3 +342,22 @@
+         self.version()
+     }
+ }
++
++#[path = "shared_ridge_readout_registration_records.rs"]
++mod registration_records;
++#[path = "shared_ridge_readout_registration_types.rs"]
++mod registration_types;
++#[path = "shared_ridge_readout_registration.rs"]
++mod registration;
++#[path = "shared_ridge_readout_adoption.rs"]
++mod adoption;
++#[path = "shared_ridge_readout_registered_recovery.rs"]
++mod registered_recovery;
++#[path = "shared_ridge_readout_registered_execution.rs"]
++mod registered_execution;
++#[path = "shared_ridge_readout_registered_training.rs"]
++mod registered_training;
++pub use registration_types::RegisteredRidgeReadoutErrorV1;
++pub use registration_types::RegisteredRidgeReadoutOwnerV1;
++pub use registration_types::RegisteredRidgeReadoutVersionV1;
++pub use registration_types::RidgeReadoutRegistrationIdentityV1;
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_readout_adoption.rs b/codex-rs/hepta-agentd/src/shared_ridge_readout_adoption.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_ridge_readout_adoption.rs
+@@ -0,0 +1,147 @@
++//! Real selection and actual held-model adoption under a separate head CAS.
++//! Selection remains DENY_ALL; only the native registered runtime commits.
++use std::sync::Arc;
++
++use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
++use codex_hepta_learning_artifacts::SignedArtifactSelectionV1;
++use codex_hepta_neuron::{CellHeadV1, JournalAnchor};
++use codex_hepta_types::StableId;
++use crate::RestoredSharedRidgeReadoutV3;
++use super::cold::LoadedSharedRidgeReadoutCandidateV3;
++use super::publication::RidgeReadoutPublicationErrorV3;
++use super::registration::{expected_binding, record_for};
++use super::registration_records::G3AdoptionRecordV1;
++use super::registration_types::{RegisteredRidgeReadoutErrorV1 as Error,
++    RegisteredRidgeReadoutOwnerV1, RegisteredRidgeReadoutVersionV1};
++use super::state::Event;
++use super::{RidgeReadoutBindingV1, RidgeReadoutErrorV1, RidgeReadoutReceiptV1};
++
++pub(super) fn require_selected_model(model: &LoadedSharedRidgeReadoutCandidateV3,
++    head: &CellHeadV1, selection: &SignedArtifactSelectionV1,
++    original: &RidgeReadoutBindingV1) -> Result<(), Error> {
++    let loaded = model.loaded.as_ref().ok_or(RidgeReadoutErrorV1::Closed)?;
++    let validated = loaded.manifest();
++    let manifest = &validated.manifest;
++    let compatibility = model.pin.compatibility_digest()
++        .map_err(RidgeReadoutPublicationErrorV3::from)?;
++    if model.pin.head_digest != head.head_digest() || head.generation().get() != 3
++        || head.cell_id() != &original.cell_id || head.input_width() != original.feature_width
++        || head.action_width() != original.action_width
++        || model.pin.predecessor_head.head_digest() != original.head_digest
++        || model.pin.predecessor_manifest.manifest.artifact_id != original.artifact_id
++        || model.pin.predecessor_manifest.manifest_digest != original.manifest_digest
++        || selection.artifact_id != manifest.artifact_id || selection.artifact_kind != manifest.kind
++        || selection.artifact_generation != manifest.generation
++        || selection.predecessor_id.as_ref() != Some(&original.artifact_id)
++        || selection.content_digest != manifest.bytes_digest
++        || selection.content_digest != head.head_digest()
++        || selection.objective_digest != manifest.objective_class_digest
++        || selection.support_digest != validated.manifest_digest
++        || selection.compatibility_digest != manifest.compatibility_digest
++        || selection.compatibility_digest != compatibility
++        || selection.encoded_size_bytes != manifest.encoded_size_bytes {
++        return Err(Error::Binding("registered selection actual loaded g3"));
++    }
++    Ok(())
++}
++
++impl RegisteredRidgeReadoutOwnerV1<'_> {
++    /// Historical completion lookup, not current permission or another adoption.
++    pub fn adoption_receipt(&self, operation_id: &StableId) -> Option<RidgeReadoutReceiptV1> {
++        self.slot.journal.state.adoption.as_ref()
++            .filter(|(record, _)| &record.operation_id == operation_id)
++            .map(|(_, receipt)| receipt.clone())
++    }
++
++    /// The g3 bytes have already been loaded through actual owners. This call
++    /// never fits, signs, publishes or changes the immutable g2 journal header.
++    /// Capture must be a real no-pending prefix in the same current epoch;
++    /// inference may advance the tail between capture and this separate CAS.
++    #[allow(clippy::too_many_arguments, reason = "native owner, independent selection and real loaded g3")]
++    pub async fn adopt_g3_v1(&mut self, expected: &RegisteredRidgeReadoutVersionV1,
++        operation_id: StableId, restored: RestoredSharedRidgeReadoutV3,
++        selection: SignedArtifactSelectionV1, owner: &LearningArtifactOwnerService, now: u64)
++        -> Result<RidgeReadoutReceiptV1, Error> {
++        self.require_version(expected)?;
++        if self.slot.journal.state.pending.is_some() { return Err(RidgeReadoutErrorV1::Pending.into()); }
++        if self.g3.is_some() || self.slot.journal.state.adoption.is_some() {
++            return Err(Error::RetiredG2);
++        }
++        // Cancellation or error after this point closes the old consumer.
++        let mut old_parent = self.slot.parent.take().ok_or(RidgeReadoutErrorV1::Closed)?;
++        let mut old_loaded = old_parent.loaded.take().ok_or(RidgeReadoutErrorV1::Closed)?;
++        let (descendant, mut model) = restored.into_parts();
++        if !Arc::ptr_eq(self.slot.host.ridge_memory_owner(), descendant.original.ridge_memory_owner()) {
++            return Err(Error::Binding("registered adoption native Memory owner"));
++        }
++        self.require_native_scope(owner, now)?;
++        self.slot.host.check_ridge_parent_current(
++            &old_parent, &mut old_loaded, self.ledger, owner, now).await?;
++        let head = descendant.revalidate_loaded_readout_candidate_v3(
++            &mut model, self.ledger, owner, now).await?;
++        let parent = model.parent.as_ref().ok_or(RidgeReadoutErrorV1::Closed)?;
++        if expected_binding(&self.slot.host, self.slot.journal.binding.slot_id.clone(), parent)?
++            != self.slot.journal.binding {
++            return Err(Error::Binding("registered adoption actual predecessor"));
++        }
++        require_selected_model(&model, &head, &selection, &self.slot.journal.binding)?;
++        let provenance = &model.pin.provenance;
++        let capture = JournalAnchor { sequence: provenance.captured_sequence,
++            checkpoint_digest: provenance.captured_checkpoint_digest };
++        self.slot.journal.state.require_capture(provenance.captured_epoch, capture)?;
++
++        let current = owner.current_registry_view(now)?;
++        let verified = self.selector.verify(&selection, &current, now)?;
++        let record = G3AdoptionRecordV1 {
++            operation_id, namespace_digest: self.identity.namespace_digest,
++            expected_active_digest: expected.active_binding_digest,
++            captured_epoch: provenance.captured_epoch, captured_anchor: capture, selection,
++        };
++        if verified.artifact_id() != &record.selection.artifact_id
++            || verified.selection_digest() != record.selection_digest() {
++            return Err(Error::Binding("registered verified selection identity"));
++        }
++        self.slot.host.check_ridge_parent_current(
++            &old_parent, &mut old_loaded, self.ledger, owner, now).await?;
++        let after = descendant.revalidate_loaded_readout_candidate_v3(
++            &mut model, self.ledger, owner, now).await?;
++        if after != head { return Err(Error::Binding("registered candidate changed")); }
++        require_selected_model(&model, &after, &record.selection, &self.slot.journal.binding)?;
++        self.require_native_scope(owner, now)?;
++        owner.revalidate_current_registry_view(&current, now)?;
++        if self.slot.journal.state.pending.is_some()
++            || self.slot.journal.state.registration.as_ref() != Some(&record_for(&self.identity))
++            || self.slot.journal.state.epoch != expected.epoch
++            || self.slot.journal.state.active_digest(&self.slot.journal.binding)?
++                != expected.active_binding_digest {
++            return Err(RidgeReadoutErrorV1::Conflict.into());
++        }
++        self.slot.journal.state.require_capture(record.captured_epoch, record.captured_anchor)?;
++        // Reserve adoption plus a later recovery fence, before the commit.
++        self.slot.journal.reserve(2)?;
++        let epoch = self.slot.journal.state.epoch.checked_add(1).ok_or(RidgeReadoutErrorV1::Capacity)?;
++        let receipt = self.slot.journal.append(Event::AdoptG3(record), epoch)?;
++        // The durable journal/witness is already g3. Postcheck failure cannot
++        // restore the retired g2, even when the caller did not receive this ACK.
++        let final_head = descendant.revalidate_loaded_readout_candidate_v3(
++            &mut model, self.ledger, owner, now).await
++            .map_err(|source| Error::CommittedUnavailable { receipt: Box::new(receipt.clone()),
++                source: Box::new(Error::Candidate(source)) })?;
++        let committed_record = &self.slot.journal.state.adoption.as_ref()
++            .ok_or(Error::Binding("missing committed adoption"))?.0;
++        if final_head != head {
++            return Err(Error::CommittedUnavailable { receipt: Box::new(receipt),
++                source: Box::new(Error::Binding("committed candidate changed")) });
++        }
++        require_selected_model(&model, &final_head, &committed_record.selection,
++            &self.slot.journal.binding)
++            .map_err(|source| Error::CommittedUnavailable { receipt: Box::new(receipt.clone()),
++                source: Box::new(source) })?;
++        if let Err(source) = self.require_native_scope(owner, now) {
++            return Err(Error::CommittedUnavailable { receipt: Box::new(receipt),
++                source: Box::new(source) });
++        }
++        self.g3 = Some((descendant, model));
++        Ok(receipt)
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_readout_journal.rs b/codex-rs/hepta-agentd/src/shared_ridge_readout_journal.rs
+--- a/codex-rs/hepta-agentd/src/shared_ridge_readout_journal.rs
++++ b/codex-rs/hepta-agentd/src/shared_ridge_readout_journal.rs
+@@ -39,6 +39,7 @@
+     poisoned: bool,
+ }
+ impl Journal {
++    pub(super) fn actual_file_pair_digest(&self) -> Digest32 { self._lease.digest }
+     pub(super) fn open(
+         files: RidgeReadoutFilesV1,
+         slot: &StableId,
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_readout_registered_execution.rs b/codex-rs/hepta-agentd/src/shared_ridge_readout_registered_execution.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_ridge_readout_registered_execution.rs
+@@ -0,0 +1,126 @@
++//! Actual native forward/readback for the model held by a registered owner.
++use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
++use codex_hepta_types::StableId;
++
++use super::registration_types::{RegisteredRidgeReadoutErrorV1 as Error,
++    RegisteredRidgeReadoutOwnerV1, RegisteredRidgeReadoutVersionV1};
++use super::state::{Event, Query};
++use super::{RidgeReadoutErrorV1, RidgeReadoutResultV1};
++
++impl RegisteredRidgeReadoutOwnerV1<'_> {
++    /// One actual forward, preceded by durable Begin and followed by durable
++    /// Complete. Inference changes the journal tail, never the model CAS.
++    /// After any awaited owner check starts, cancellation closes this consumer.
++    #[allow(clippy::too_many_arguments, reason = "model CAS, exact request and current owners")]
++    pub async fn execute_v1(&mut self, expected: &RegisteredRidgeReadoutVersionV1,
++        operation_id: StableId, request_id: StableId, features: &[i64],
++        owner: &LearningArtifactOwnerService, now: u64) -> Result<RidgeReadoutResultV1, Error> {
++        if self.slot.journal.state.pending.is_some() { return Err(RidgeReadoutErrorV1::Pending.into()); }
++        self.require_version(expected)?;
++        self.require_native_scope(owner, now)?;
++        let Some((descendant, mut model)) = self.g3.take() else {
++            let current = self.slot.version()?;
++            let pending = self.slot.begin(&current, operation_id, request_id, features,
++                self.ledger, owner, now).await?;
++            let result = self.slot.complete(&pending, self.ledger, owner, now).await?;
++            self.require_native_scope(owner, now)
++                .map_err(|source| Error::CommittedUnavailable { receipt: Box::new(result.receipt.clone()),
++                    source: Box::new(source) })?;
++            return Ok(result);
++        };
++        let head = descendant.revalidate_loaded_readout_candidate_v3(
++            &mut model, self.ledger, owner, now).await?;
++        if head.head_digest() != expected.head_digest {
++            return Err(Error::Binding("registered forward current head"));
++        }
++        model.parent.as_ref().ok_or(RidgeReadoutErrorV1::Closed)?.source.profile
++            .features_for_head(&head, request_id.clone(), features)?;
++        let query = Query { operation_id: operation_id.clone(), request_id: request_id.clone(),
++            features: features.to_vec() };
++        self.slot.journal.reserve(3)?;
++        self.slot.journal.append(Event::Begin(query), self.slot.journal.state.epoch)?;
++        let output = descendant.predict_descendant_readout_candidate_v3(
++            &mut model, self.ledger, owner, request_id, features, now).await?;
++        self.require_native_scope(owner, now)?;
++        let receipt = self.slot.journal.append(Event::Complete(operation_id, output.clone().into()),
++            self.slot.journal.state.epoch)?;
++        self.g3 = Some((descendant, model));
++        Ok(RidgeReadoutResultV1 { output, receipt })
++    }
++
++    /// Exact completed output under fresh actual owner checks, with no forward
++    /// and no journal mutation. Historical g2 output is not returned as g3 use.
++    pub async fn readback_v1(&mut self, operation_id: &StableId, request_id: &StableId,
++        features: &[i64], owner: &LearningArtifactOwnerService, now: u64)
++        -> Result<RidgeReadoutResultV1, Error> {
++        self.require_native_scope(owner, now)?;
++        let Some((descendant, mut model)) = self.g3.take() else {
++            let result = self.slot.readback(operation_id, request_id, features, self.ledger, owner, now).await?;
++            self.require_native_scope(owner, now)
++                .map_err(|source| Error::CommittedUnavailable { receipt: Box::new(result.receipt.clone()),
++                    source: Box::new(source) })?;
++            return Ok(result);
++        };
++        let operation = self.slot.journal.state.operations.get(operation_id)
++            .ok_or(RidgeReadoutErrorV1::Binding("unknown operation"))?;
++        if &operation.query.request_id != request_id || operation.query.features != features {
++            return Err(RidgeReadoutErrorV1::Conflict.into());
++        }
++        if operation.aborted { return Err(RidgeReadoutErrorV1::Binding("operation was durably aborted").into()); }
++        let (output, receipt) = operation.completion.clone()
++            .ok_or(RidgeReadoutErrorV1::Binding("operation has no completed result"))?;
++        let output = output.native();
++        if output.head_digest != self.slot.journal.state.active_head_digest(&self.slot.journal.binding) {
++            return Err(Error::CommittedUnavailable { receipt: Box::new(receipt),
++                source: Box::new(Error::Binding("recorded output belongs to retired g2")) });
++        }
++        for _ in 0..2 {
++            let head = descendant.revalidate_loaded_readout_candidate_v3(
++                &mut model, self.ledger, owner, now).await
++                .map_err(|source| Error::CommittedUnavailable { receipt: Box::new(receipt.clone()),
++                    source: Box::new(Error::Candidate(source)) })?;
++            if head.head_digest() != output.head_digest {
++                return Err(Error::CommittedUnavailable { receipt: Box::new(receipt),
++                    source: Box::new(Error::Binding("registered readback current head")) });
++            }
++        }
++        self.require_native_scope(owner, now)
++            .map_err(|source| Error::CommittedUnavailable { receipt: Box::new(receipt.clone()),
++                source: Box::new(source) })?;
++        self.g3 = Some((descendant, model));
++        Ok(RidgeReadoutResultV1 { output, receipt })
++    }
++
++    /// Fence the actual current model without parameter adoption. Pending calls
++    /// require explicit cold recovery/abort. This invalidates old captures.
++    pub async fn advance_epoch(&mut self, expected: &RegisteredRidgeReadoutVersionV1,
++        owner: &LearningArtifactOwnerService, now: u64) -> Result<RegisteredRidgeReadoutVersionV1, Error> {
++        if self.slot.journal.state.pending.is_some() { return Err(RidgeReadoutErrorV1::Pending.into()); }
++        self.require_version(expected)?;
++        self.require_native_scope(owner, now)?;
++        let Some((descendant, mut model)) = self.g3.take() else {
++            let current = self.slot.version()?;
++            self.slot.advance_epoch(&current, self.ledger, owner, now).await?;
++            self.require_native_scope(owner, now)?;
++            return self.version();
++        };
++        let head = descendant.revalidate_loaded_readout_candidate_v3(
++            &mut model, self.ledger, owner, now).await?;
++        if head.head_digest() != expected.head_digest { return Err(Error::Binding("registered fence actual head")); }
++        self.slot.journal.reserve(2)?;
++        let next = self.slot.journal.state.epoch.checked_add(1).ok_or(RidgeReadoutErrorV1::Capacity)?;
++        let receipt = self.slot.journal.append(Event::EpochAdvance, next)?;
++        let after = descendant.revalidate_loaded_readout_candidate_v3(
++            &mut model, self.ledger, owner, now).await
++            .map_err(|source| Error::CommittedUnavailable { receipt: Box::new(receipt.clone()),
++                source: Box::new(Error::Candidate(source)) })?;
++        if after != head {
++            return Err(Error::CommittedUnavailable { receipt: Box::new(receipt),
++                source: Box::new(Error::Binding("registered fence changed head")) });
++        }
++        self.require_native_scope(owner, now)
++            .map_err(|source| Error::CommittedUnavailable { receipt: Box::new(receipt), source: Box::new(source) })?;
++        self.g3 = Some((descendant, model));
++        self.version()
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_readout_registered_recovery.rs b/codex-rs/hepta-agentd/src/shared_ridge_readout_registered_recovery.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_ridge_readout_registered_recovery.rs
+@@ -0,0 +1,85 @@
++//! Registered recovery uses actual native files and independently retained host
++//! configuration. Historical selection/ACK bytes do not create a new capability.
++use std::sync::Arc;
++
++use codex_hepta_learning_artifacts::{ArtifactSelectionVerifierV1, LearningArtifactOwnerService};
++use codex_hepta_learning_ledger::LedgerWriter;
++use crate::{AgentdSharedReplayHostV1, RestoredSharedRidgeReadoutV3, SharedRidgeCellErrorV1};
++use super::adoption::require_selected_model;
++use super::journal::Journal;
++use super::registration::{advance_after_reopen, expected_binding, native_identity, record_for};
++use super::registration_types::{RegisteredRidgeReadoutErrorV1 as Error,
++    RegisteredRidgeReadoutOwnerV1, RidgeReadoutRegistrationIdentityV1};
++use super::{RidgeReadoutErrorV1, RidgeReadoutFilesV1, RidgeReadoutSlotV1};
++
++impl AgentdSharedReplayHostV1 {
++    /// Reopen a committed g3 from the original fixed file pair and real C4 cold
++    /// loader result. A fresh process uses fresh native Memory/Ledger objects;
++    /// the expected identity comes from its trusted host bootstrap, not a log.
++    /// Original publication signatures and the witnessed adoption are retained.
++    /// No fit, publication, selection signing or native forward occurs here.
++    #[allow(clippy::too_many_arguments, reason = "real cold candidate and fixed native owner files")]
++    pub async fn reopen_registered_ridge_readout_g3_v1<'ledger>(
++        &self, expected: &RidgeReadoutRegistrationIdentityV1,
++        restored: RestoredSharedRidgeReadoutV3, files: RidgeReadoutFilesV1,
++        ledger: &'ledger LedgerWriter, selector: ArtifactSelectionVerifierV1,
++        owner: &LearningArtifactOwnerService, now: u64,
++    ) -> Result<RegisteredRidgeReadoutOwnerV1<'ledger>, Error> {
++        let (descendant, mut model) = restored.into_parts();
++        if !Arc::ptr_eq(self.ridge_memory_owner(), descendant.original.ridge_memory_owner()) {
++            return Err(Error::Binding("registered recovery actual Memory owner"));
++        }
++        let head = descendant.revalidate_loaded_readout_candidate_v3(
++            &mut model, ledger, owner, now).await?;
++        let parent = model.parent.as_ref().ok_or(RidgeReadoutErrorV1::Closed)?;
++        let binding = expected_binding(self, expected.original_binding.slot_id.clone(), parent)?;
++        if binding != expected.original_binding {
++            return Err(Error::Binding("registered g3 original bootstrap"));
++        }
++        let host = self.ridge_host_with_scope(parent.source.profile.parameter_scope()?)
++            .map_err(SharedRidgeCellErrorV1::from)?;
++        let mut journal = Journal::open(files, &binding.slot_id, Some(&binding))?;
++        let identity = native_identity(&journal, ledger, &selector, owner, now)?;
++        if &identity != expected || journal.state.registration.as_ref() != Some(&record_for(expected)) {
++            return Err(Error::Binding("registered recovery fixed file/owner identity"));
++        }
++        let (record, _) = journal.state.adoption.clone().ok_or(Error::RegistrationRequired)?;
++        require_selected_model(&model, &head, &record.selection, &binding)?;
++        if record.namespace_digest != identity.namespace_digest
++            || journal.state.active_head_digest(&binding) != head.head_digest()
++            || record.captured_epoch != model.pin.provenance.captured_epoch
++            || record.captured_anchor.sequence != model.pin.provenance.captured_sequence
++            || record.captured_anchor.checkpoint_digest
++                != model.pin.provenance.captured_checkpoint_digest {
++            return Err(Error::Binding("registered recovery committed g3/capture"));
++        }
++        // Replay checked capture against the pre-adoption epoch. It is history,
++        // not a request to fit/adopt again in the later recovery epoch.
++        // A previously verified selection need not be reissued for an unrelated
++        // CURRENT advance. Fresh owner/source checks still govern every use.
++        advance_after_reopen(&mut journal)?;
++        let receipt = journal.state.receipts.last().cloned()
++            .ok_or(RidgeReadoutErrorV1::Binding("registered g3 recovery receipt"))?;
++        let after = descendant.revalidate_loaded_readout_candidate_v3(
++            &mut model, ledger, owner, now).await
++            .map_err(|source| Error::CommittedUnavailable { receipt: Box::new(receipt.clone()),
++                source: Box::new(Error::Candidate(source)) })?;
++        if after != head {
++            return Err(Error::CommittedUnavailable { receipt: Box::new(receipt),
++                source: Box::new(Error::Binding("registered recovery changed g3")) });
++        }
++        require_selected_model(&model, &after, &record.selection, &binding)
++            .map_err(|source| Error::CommittedUnavailable { receipt: Box::new(receipt.clone()),
++                source: Box::new(source) })?;
++        let after_identity = native_identity(&journal, ledger, &selector, owner, now)
++            .map_err(|source| Error::CommittedUnavailable { receipt: Box::new(receipt.clone()),
++                source: Box::new(source) })?;
++        if after_identity != identity {
++            return Err(Error::CommittedUnavailable { receipt: Box::new(receipt),
++                source: Box::new(Error::Binding("registered recovery owner changed")) });
++        }
++        let slot = RidgeReadoutSlotV1 { host, parent: None, journal };
++        Ok(RegisteredRidgeReadoutOwnerV1 { slot, ledger, selector, identity,
++            g3: Some((descendant, model)) })
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_readout_registered_training.rs b/codex-rs/hepta-agentd/src/shared_ridge_readout_registered_training.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_ridge_readout_registered_training.rs
+@@ -0,0 +1,69 @@
++//! A registered g2 owner keeps the real C3/C4 training path. No mutable slot is
++//! exposed, and no publication is silently converted to runtime adoption.
++use codex_hepta_learning_artifacts::{ArtifactPublicationReceiptV1,
++    LearningArtifactOwnerService, LearningArtifactPublishRequestV1};
++use codex_hepta_types::StableId;
++use crate::{DescendantRidgeReplayHostV2, PreparedDescendantRidgeInputV2};
++use super::fit::{RidgeReadoutFitBudgetV1, RidgeReadoutFittedCandidateV1};
++use super::publication::{SharedRidgeReadoutBuildOutcomeV3, SharedRidgeReadoutCandidateV3};
++use super::registration_types::{RegisteredRidgeReadoutErrorV1 as Error,
++    RegisteredRidgeReadoutOwnerV1, RegisteredRidgeReadoutVersionV1};
++use super::RidgeReadoutErrorV1;
++
++impl RegisteredRidgeReadoutOwnerV1<'_> {
++    fn require_training_g2(&mut self, expected: &RegisteredRidgeReadoutVersionV1,
++        owner: &LearningArtifactOwnerService, now: u64) -> Result<(), Error> {
++        self.require_version(expected)?;
++        self.require_native_scope(owner, now)?;
++        if self.g3.is_some() || self.slot.journal.state.adoption.is_some() { return Err(Error::RetiredG2); }
++        if self.slot.journal.state.pending.is_some() { return Err(RidgeReadoutErrorV1::Pending.into()); }
++        Ok(())
++    }
++
++    /// Capture the current prefix after real current-model CAS. Existing C3
++    /// consumes/retains the entire prepared input, including NoActionChange.
++    /// Error or cancellation after its first awaited check closes the slot.
++    #[allow(clippy::too_many_arguments, reason = "real C3 source closure, budget and model CAS")]
++    pub async fn fit_descendant_readout_v1(&mut self, expected: &RegisteredRidgeReadoutVersionV1,
++        proposal_id: StableId, descendant: &DescendantRidgeReplayHostV2,
++        prepared: PreparedDescendantRidgeInputV2, owner: &LearningArtifactOwnerService,
++        budget: RidgeReadoutFitBudgetV1, now: u64) -> Result<RidgeReadoutFittedCandidateV1, Error> {
++        self.require_training_g2(expected, owner, now)?;
++        let current = self.slot.version()?;
++        let fitted = self.slot.fit_descendant_readout_v1(&current, proposal_id, descendant,
++            prepared, self.ledger, owner, budget, now).await?;
++        self.require_native_scope(owner, now)?;
++        Ok(fitted)
++    }
++
++    /// A new inference tail is allowed; the original fitted prefix and epoch
++    /// must still be valid. NoParameterChange returns the full original input.
++    pub async fn build_descendant_readout_artifact_v3(&mut self,
++        expected: &RegisteredRidgeReadoutVersionV1, fitted: RidgeReadoutFittedCandidateV1,
++        descendant: &DescendantRidgeReplayHostV2, owner: &LearningArtifactOwnerService, now: u64)
++        -> Result<SharedRidgeReadoutBuildOutcomeV3, Error> {
++        self.require_training_g2(expected, owner, now)?;
++        let current = self.slot.version()?;
++        let result = self.slot.build_descendant_readout_artifact_v3(&current, fitted,
++            descendant, self.ledger, owner, now).await?;
++        self.require_native_scope(owner, now)?;
++        Ok(result)
++    }
++
++    /// The artifact owner publishes; the registered owner remains g2 until a
++    /// separate, verified AdoptG3 commits. Original publication ACK is retained.
++    pub async fn publish_descendant_readout_artifact_v3(&mut self,
++        expected: &RegisteredRidgeReadoutVersionV1, candidate: &mut SharedRidgeReadoutCandidateV3,
++        descendant: &DescendantRidgeReplayHostV2, owner: &mut LearningArtifactOwnerService,
++        request: LearningArtifactPublishRequestV1) -> Result<ArtifactPublicationReceiptV1, Error> {
++        let now = request.now;
++        self.require_training_g2(expected, owner, now)?;
++        let current = self.slot.version()?;
++        let receipt = self.slot.publish_descendant_readout_artifact_v3(&current, candidate,
++            descendant, self.ledger, owner, request).await?;
++        self.require_native_scope(owner, now)
++            .map_err(|source| Error::PublishedUnavailable { receipt: Box::new(receipt.clone()),
++                source: Box::new(source) })?;
++        Ok(receipt)
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_readout_registration.rs b/codex-rs/hepta-agentd/src/shared_ridge_readout_registration.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_ridge_readout_registration.rs
+@@ -0,0 +1,216 @@
++//! Host-native registration of one fixed readout file-pair namespace.
++//! No public constructor turns a decoded record into an active owner.
++use std::sync::Arc;
++
++use codex_hepta_learning_artifacts::{ArtifactSelectionVerifierV1, LearningArtifactOwnerService};
++use codex_hepta_learning_ledger::LedgerWriter;
++use codex_hepta_types::{Digest32, StableId};
++use crate::{AgentdSharedReplayHostV1, CurrentPublishedRidgeParent, SharedRidgeCellErrorV1};
++use crate::shared_ridge_descendant_target::parent_binding;
++use crate::shared_ridge_parent::RidgeLedgerIdentityV2;
++use super::journal::Journal;
++use super::registration_records::RegistrationRecordV1;
++use super::registration_types::{RegisteredRidgeReadoutErrorV1 as Error,
++    RegisteredRidgeReadoutOwnerV1, RegisteredRidgeReadoutVersionV1,
++    RidgeReadoutRegistrationIdentityV1};
++use super::state::Event;
++use super::{RidgeReadoutBindingV1, RidgeReadoutErrorV1, RidgeReadoutFilesV1,
++    RidgeReadoutHistoryV1, RidgeReadoutSlotV1};
++
++pub(super) fn expected_binding(host: &AgentdSharedReplayHostV1,
++    slot_id: StableId, parent: &CurrentPublishedRidgeParent)
++    -> Result<RidgeReadoutBindingV1, Error> {
++    let memory = host.ridge_memory_owner();
++    if !Arc::ptr_eq(memory, &parent.memory_owner) {
++        return Err(Error::Binding("native registration Memory composition"));
++    }
++    Ok(RidgeReadoutBindingV1 {
++        slot_id, cell_id: parent.head.cell_id().clone(), artifact_id: parent.artifact_id().clone(),
++        manifest_digest: parent.manifest.manifest_digest,
++        payload_digest: parent.manifest.manifest.bytes_digest, head_digest: parent.head_digest(),
++        exact_parent_digest: parent_binding(parent)?,
++        memory_owner_domain: Digest32::of_parts(&[
++            b"hepta.ridge-readout.native-memory-namespace.v1",
++            memory.owner_agent_id().as_str().as_bytes(), memory.path().as_os_str().as_encoded_bytes(),
++        ]),
++        original_objective_digest: parent.source.profile.contract()?.digest()
++            .map_err(SharedRidgeCellErrorV1::from)?,
++        running_g2_source_frontier: parent.source.row_sources.digest(),
++        feature_width: parent.head.input_width(), action_width: parent.head.action_width(),
++    })
++}
++
++pub(super) fn native_identity(journal: &Journal, ledger: &LedgerWriter,
++    selector: &ArtifactSelectionVerifierV1, owner: &LearningArtifactOwnerService, now: u64)
++    -> Result<RidgeReadoutRegistrationIdentityV1, Error> {
++    let current = owner.current_registry_view(now)?;
++    owner.revalidate_current_registry_view(&current, now)?;
++    let file_pair_digest = journal.actual_file_pair_digest();
++    let ledger_identity_digest = RidgeLedgerIdentityV2::current(ledger).digest();
++    let selector_trust_digest = selector.trust_digest();
++    let artifact_trust_digest = current.trust_digest();
++    let artifact_storage_binding = current.receipt().binding;
++    let namespace_digest = Digest32::of_parts(&[
++        b"hepta.readout.native-fixed-pair-registration.v1",
++        file_pair_digest.as_array(), journal.binding_digest.as_array(),
++        ledger_identity_digest.as_array(), selector_trust_digest.as_array(),
++        artifact_trust_digest.as_array(), artifact_storage_binding.as_array(),
++    ]);
++    Ok(RidgeReadoutRegistrationIdentityV1 {
++        namespace_digest, file_pair_digest, original_binding: journal.binding.clone(),
++        ledger_identity_digest, selector_trust_digest, artifact_trust_digest,
++        artifact_storage_binding,
++    })
++}
++
++pub(super) fn record_for(identity: &RidgeReadoutRegistrationIdentityV1) -> RegistrationRecordV1 {
++    RegistrationRecordV1 {
++        namespace_digest: identity.namespace_digest,
++        ledger_identity_digest: identity.ledger_identity_digest,
++        selector_trust_digest: identity.selector_trust_digest,
++        artifact_trust_digest: identity.artifact_trust_digest,
++        artifact_storage_binding: identity.artifact_storage_binding,
++    }
++}
++
++pub(super) fn advance_after_reopen(journal: &mut Journal) -> Result<(), Error> {
++    journal.reserve(if journal.state.pending.is_some() { 2 } else { 1 })?;
++    if let Some(pending) = journal.state.pending.clone() {
++        journal.append(Event::Aborted(pending.query.operation_id), journal.state.epoch)?;
++    }
++    let epoch = journal.state.epoch.checked_add(1).ok_or(RidgeReadoutErrorV1::Capacity)?;
++    journal.append(Event::EpochAdvance, epoch)?;
++    Ok(())
++}
++
++impl AgentdSharedReplayHostV1 {
++    /// Native host entry point, not an agent-supplied namespace/permission flag.
++    /// The independent selector verifier is trusted startup configuration.
++    /// The returned identity is suitable for the host's original bootstrap;
++    /// history alone cannot reconstruct this process's owner capability.
++    pub async fn register_ridge_readout_owner_v1<'ledger>(
++        &self, mut slot: RidgeReadoutSlotV1, ledger: &'ledger LedgerWriter,
++        selector: ArtifactSelectionVerifierV1, owner: &LearningArtifactOwnerService, now: u64,
++    ) -> Result<RegisteredRidgeReadoutOwnerV1<'ledger>, Error> {
++        if slot.journal.state.registration.is_some() { return Err(Error::AlreadyRegistered); }
++        if slot.journal.state.pending.is_some() { return Err(RidgeReadoutErrorV1::Pending.into()); }
++        let mut parent = slot.parent.take().ok_or(RidgeReadoutErrorV1::Closed)?;
++        let mut loaded = parent.loaded.take().ok_or(RidgeReadoutErrorV1::Closed)?;
++        if !Arc::ptr_eq(self.ridge_memory_owner(), slot.host.ridge_memory_owner())
++            || expected_binding(self, slot.journal.binding.slot_id.clone(), &parent)?
++                != slot.journal.binding {
++            return Err(Error::Binding("native registration actual slot"));
++        }
++        self.check_ridge_parent_current(&parent, &mut loaded, ledger, owner, now).await?;
++        let identity = native_identity(&slot.journal, ledger, &selector, owner, now)?;
++        slot.journal.reserve(2)?;
++        let receipt = slot.journal.append(Event::Registered(record_for(&identity)), slot.journal.state.epoch)?;
++        if let Err(source) = self.check_ridge_parent_current(&parent, &mut loaded, ledger, owner, now).await {
++            return Err(Error::CommittedUnavailable { receipt: Box::new(receipt),
++                source: Box::new(Error::Source(source)) });
++        }
++        let after = native_identity(&slot.journal, ledger, &selector, owner, now)
++            .map_err(|source| Error::CommittedUnavailable { receipt: Box::new(receipt.clone()),
++                source: Box::new(source) })?;
++        if after != identity {
++            return Err(Error::CommittedUnavailable { receipt: Box::new(receipt),
++                source: Box::new(Error::Binding("native registration owner changed")) });
++        }
++        parent.loaded = Some(loaded);
++        slot.parent = Some(parent);
++        Ok(RegisteredRidgeReadoutOwnerV1 { slot, ledger, selector, identity, g3: None })
++    }
++
++    /// Cold opening uses fresh process-local owners and the original host
++    /// bootstrap identity. It never derives authority from Registered alone.
++    /// An adopted g3 cannot be reopened as a g2 service.
++    #[allow(clippy::too_many_arguments, reason = "fixed native files and original trusted bootstrap")]
++    pub async fn reopen_registered_ridge_readout_g2_v1<'ledger>(
++        &self, expected: &RidgeReadoutRegistrationIdentityV1,
++        mut parent: CurrentPublishedRidgeParent, files: RidgeReadoutFilesV1,
++        ledger: &'ledger LedgerWriter, selector: ArtifactSelectionVerifierV1,
++        owner: &LearningArtifactOwnerService, now: u64,
++    ) -> Result<RegisteredRidgeReadoutOwnerV1<'ledger>, Error> {
++        let mut loaded = parent.loaded.take().ok_or(RidgeReadoutErrorV1::Closed)?;
++        let binding = expected_binding(self, expected.original_binding.slot_id.clone(), &parent)?;
++        if binding != expected.original_binding { return Err(Error::Binding("registered g2 bootstrap")); }
++        self.check_ridge_parent_current(&parent, &mut loaded, ledger, owner, now).await?;
++        let mut journal = Journal::open(files, &binding.slot_id, Some(&binding))?;
++        let identity = native_identity(&journal, ledger, &selector, owner, now)?;
++        if &identity != expected || journal.state.registration.as_ref() != Some(&record_for(expected)) {
++            return Err(Error::Binding("registered native identity"));
++        }
++        if journal.state.adoption.is_some() { return Err(Error::RetiredG2); }
++        advance_after_reopen(&mut journal)?;
++        if let Err(source) = self.check_ridge_parent_current(&parent, &mut loaded, ledger, owner, now).await {
++            let receipt = journal.state.receipts.last().cloned()
++                .ok_or(RidgeReadoutErrorV1::Binding("registered reopen receipt"))?;
++            return Err(Error::CommittedUnavailable { receipt: Box::new(receipt),
++                source: Box::new(Error::Source(source)) });
++        }
++        let receipt = journal.state.receipts.last().cloned()
++            .ok_or(RidgeReadoutErrorV1::Binding("registered reopen receipt"))?;
++        let after = native_identity(&journal, ledger, &selector, owner, now)
++            .map_err(|source| Error::CommittedUnavailable { receipt: Box::new(receipt.clone()),
++                source: Box::new(source) })?;
++        if after != identity {
++            return Err(Error::CommittedUnavailable { receipt: Box::new(receipt),
++                source: Box::new(Error::Binding("registered reopen owner changed")) });
++        }
++        parent.loaded = Some(loaded);
++        let host = self.ridge_host_with_scope(parent.source.profile.parameter_scope()?)
++            .map_err(SharedRidgeCellErrorV1::from)?;
++        let slot = RidgeReadoutSlotV1 { host, parent: Some(parent), journal };
++        Ok(RegisteredRidgeReadoutOwnerV1 { slot, ledger, selector, identity, g3: None })
++    }
++}
++
++impl RegisteredRidgeReadoutOwnerV1<'_> {
++    /// Historical identity; copying it does not copy a native owner or grant.
++    pub fn registration_identity(&self) -> &RidgeReadoutRegistrationIdentityV1 { &self.identity }
++    pub fn history(&self) -> RidgeReadoutHistoryV1 { self.slot.history() }
++
++    pub fn version(&self) -> Result<RegisteredRidgeReadoutVersionV1, Error> {
++        self.slot.journal.reserve(0)?;
++        if self.slot.journal.state.registration.as_ref() != Some(&record_for(&self.identity)) {
++            return Err(Error::RegistrationRequired);
++        }
++        let head_digest = if let Some((_, model)) = &self.g3 {
++            if self.slot.parent.is_some() || model.parent.is_none() || model.loaded.is_none() {
++                return Err(RidgeReadoutErrorV1::Closed.into());
++            }
++            model.pin.head_digest
++        } else {
++            let parent = self.slot.parent.as_ref().ok_or(RidgeReadoutErrorV1::Closed)?;
++            if parent.loaded.is_none() { return Err(RidgeReadoutErrorV1::Closed.into()); }
++            parent.head_digest()
++        };
++        if head_digest != self.slot.journal.state.active_head_digest(&self.slot.journal.binding) {
++            return Err(Error::Binding("registered actual active head"));
++        }
++        Ok(RegisteredRidgeReadoutVersionV1 {
++            namespace_digest: self.identity.namespace_digest,
++            active_binding_digest: self.slot.journal.state.active_digest(&self.slot.journal.binding)?,
++            head_digest, epoch: self.slot.journal.state.epoch,
++        })
++    }
++
++    pub(super) fn require_version(&self, expected: &RegisteredRidgeReadoutVersionV1)
++        -> Result<(), Error> {
++        if &self.version()? != expected { return Err(RidgeReadoutErrorV1::Conflict.into()); }
++        Ok(())
++    }
++
++    pub(super) fn require_native_scope(&mut self, owner: &LearningArtifactOwnerService, now: u64)
++        -> Result<(), Error> {
++        match native_identity(&self.slot.journal, self.ledger, &self.selector, owner, now) {
++            Ok(identity) if identity == self.identity => Ok(()),
++            result => {
++                self.slot.parent = None;
++                self.g3 = None;
++                Err(result.err().unwrap_or(Error::Binding("registered current native owner")))
++            }
++        }
++    }
++
++}
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_readout_registration_records.rs b/codex-rs/hepta-agentd/src/shared_ridge_readout_registration_records.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_ridge_readout_registration_records.rs
+@@ -0,0 +1,156 @@
++//! Bounded historical registration/adoption records, never native capabilities.
++use codex_hepta_learning_artifacts::ArtifactKind;
++use codex_hepta_learning_artifacts::SignedArtifactSelectionV1;
++use codex_hepta_neuron::JournalAnchor;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++
++use crate::shared_ridge_restore_codec::{Reader, Wire};
++use super::{RidgeReadoutBindingV1, RidgeReadoutErrorV1 as Error};
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub(super) struct RegistrationRecordV1 {
++    pub(super) namespace_digest: Digest32,
++    pub(super) ledger_identity_digest: Digest32,
++    pub(super) selector_trust_digest: Digest32,
++    pub(super) artifact_trust_digest: Digest32,
++    pub(super) artifact_storage_binding: Digest32,
++}
++impl RegistrationRecordV1 {
++    pub(super) fn put(&self, bytes: &mut Vec<u8>) -> Result<(), Error> {
++        for value in [self.namespace_digest, self.ledger_identity_digest,
++            self.selector_trust_digest, self.artifact_trust_digest,
++            self.artifact_storage_binding] { value.put(bytes)?; }
++        Ok(())
++    }
++    pub(super) fn get(input: &mut Reader<'_>) -> Result<Self, Error> {
++        let value = Self {
++            namespace_digest: Digest32::get(input)?,
++            ledger_identity_digest: Digest32::get(input)?,
++            selector_trust_digest: Digest32::get(input)?,
++            artifact_trust_digest: Digest32::get(input)?,
++            artifact_storage_binding: Digest32::get(input)?,
++        };
++        if [value.namespace_digest, value.ledger_identity_digest,
++            value.selector_trust_digest, value.artifact_trust_digest,
++            value.artifact_storage_binding].iter().copied().any(Digest32::is_zero) {
++            return Err(Error::Binding("registered readout zero identity"));
++        }
++        Ok(value)
++    }
++    pub(super) fn initial_active_digest(&self, binding: &RidgeReadoutBindingV1)
++        -> Result<Digest32, Error> {
++        Ok(Digest32::of_parts(&[
++            b"hepta.readout.registered-active.g2.v1",
++            self.namespace_digest.as_array(), binding.digest()?.as_array(),
++        ]))
++    }
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub(super) struct G3AdoptionRecordV1 {
++    pub(super) operation_id: StableId,
++    pub(super) namespace_digest: Digest32,
++    pub(super) expected_active_digest: Digest32,
++    pub(super) captured_epoch: u64,
++    pub(super) captured_anchor: JournalAnchor,
++    pub(super) selection: SignedArtifactSelectionV1,
++}
++impl G3AdoptionRecordV1 {
++    pub(super) fn selection_digest(&self) -> Digest32 {
++        let mut bytes = self.selection.signing_bytes();
++        bytes.extend_from_slice(&self.selection.signature);
++        Digest32::of_bytes(&bytes)
++    }
++    pub(super) fn active_digest(&self) -> Digest32 {
++        Digest32::of_parts(&[
++            b"hepta.readout.registered-active.g3.v1",
++            self.namespace_digest.as_array(),
++            self.selection_digest().as_array(),
++            self.selection.support_digest.as_array(),
++            self.selection.content_digest.as_array(),
++        ])
++    }
++    pub(super) fn put(&self, bytes: &mut Vec<u8>) -> Result<(), Error> {
++        if self.selection.artifact_kind != ArtifactKind::Parameters
++            || self.selection.artifact_generation.get() != 3 {
++            return Err(Error::Binding("registered readout selection kind/generation"));
++        }
++        self.operation_id.put(bytes)?;
++        self.namespace_digest.put(bytes)?;
++        self.expected_active_digest.put(bytes)?;
++        self.captured_epoch.put(bytes)?;
++        self.captured_anchor.sequence.put(bytes)?;
++        self.captured_anchor.checkpoint_digest.put(bytes)?;
++        put_selection(&self.selection, bytes)?;
++        Ok(())
++    }
++    pub(super) fn get(input: &mut Reader<'_>) -> Result<Self, Error> {
++        Ok(Self {
++            operation_id: StableId::get(input)?,
++            namespace_digest: Digest32::get(input)?,
++            expected_active_digest: Digest32::get(input)?,
++            captured_epoch: u64::get(input)?,
++            captured_anchor: JournalAnchor {
++                sequence: u64::get(input)?,
++                checkpoint_digest: Digest32::get(input)?,
++            },
++            selection: get_selection(input)?,
++        })
++    }
++}
++
++// Parameters/g3 are implicit in this codec. The original signature is retained;
++// this module has no signer and replay does not manufacture a current grant.
++fn put_selection(v: &SignedArtifactSelectionV1, bytes: &mut Vec<u8>) -> Result<(), Error> {
++    v.selection_id.put(bytes)?;
++    v.artifact_id.put(bytes)?;
++    v.registry_id.put(bytes)?;
++    v.withdrawal_scope_digest.put(bytes)?;
++    v.registry_head_digest.put(bytes)?;
++    v.current_witness_digest.put(bytes)?;
++    v.current_trust_digest.put(bytes)?;
++    v.predecessor_id.put(bytes)?;
++    v.content_digest.put(bytes)?;
++    v.objective_digest.put(bytes)?;
++    v.support_digest.put(bytes)?;
++    v.compatibility_digest.put(bytes)?;
++    v.encoded_size_bytes.put(bytes)?;
++    v.selector_id.put(bytes)?;
++    v.selector_credential_digest.put(bytes)?;
++    v.signing_key_digest.put(bytes)?;
++    v.authority_epoch.put(bytes)?;
++    v.issued_at.put(bytes)?;
++    v.expires_at.put(bytes)?;
++    bytes.extend_from_slice(&v.signature);
++    Ok(())
++}
++fn get_selection(input: &mut Reader<'_>) -> Result<SignedArtifactSelectionV1, Error> {
++    Ok(SignedArtifactSelectionV1 {
++        selection_id: StableId::get(input)?,
++        artifact_id: StableId::get(input)?,
++        registry_id: StableId::get(input)?,
++        withdrawal_scope_digest: Digest32::get(input)?,
++        registry_head_digest: Digest32::get(input)?,
++        current_witness_digest: Digest32::get(input)?,
++        current_trust_digest: Digest32::get(input)?,
++        artifact_kind: ArtifactKind::Parameters,
++        artifact_generation: Generation::new(/*value*/ 3)
++            .map_err(|_| Error::Binding("registered readout g3"))?,
++        predecessor_id: Option::<StableId>::get(input)?,
++        content_digest: Digest32::get(input)?,
++        objective_digest: Digest32::get(input)?,
++        support_digest: Digest32::get(input)?,
++        compatibility_digest: Digest32::get(input)?,
++        encoded_size_bytes: u64::get(input)?,
++        selector_id: StableId::get(input)?,
++        selector_credential_digest: Digest32::get(input)?,
++        signing_key_digest: Digest32::get(input)?,
++        authority_epoch: u64::get(input)?,
++        issued_at: u64::get(input)?,
++        expires_at: u64::get(input)?,
++        signature: input.take(64)?.try_into()
++            .map_err(|_| Error::Binding("registered readout selection signature"))?,
++    })
++}
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_readout_registration_types.rs b/codex-rs/hepta-agentd/src/shared_ridge_readout_registration_types.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_ridge_readout_registration_types.rs
+@@ -0,0 +1,84 @@
++//! Native-owned registered readout types. Serialized identities are observations.
++use codex_hepta_learning_artifacts::ArtifactSelectionError;
++use codex_hepta_learning_artifacts::ArtifactSelectionVerifierV1;
++use codex_hepta_learning_artifacts::ArtifactPublicationReceiptV1;
++use codex_hepta_learning_artifacts::LearningArtifactOwnerServiceError;
++use codex_hepta_learning_ledger::LedgerWriter;
++use codex_hepta_types::Digest32;
++use crate::DescendantRidgeReplayHostV2;
++use crate::SharedRidgeCellErrorV1;
++use super::cold::LoadedSharedRidgeReadoutCandidateV3;
++use super::fit::RidgeReadoutFitErrorV1;
++use super::publication::RidgeReadoutPublicationErrorV3;
++use super::{RidgeReadoutBindingV1, RidgeReadoutErrorV1, RidgeReadoutReceiptV1, RidgeReadoutSlotV1};
++
++/// Host configuration / original trusted-bootstrap identity, never authority.
++/// Cold opening recomputes it from native files and current durable owners.
++/// A new process need not retain a previous process's Arc or pointer address.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct RidgeReadoutRegistrationIdentityV1 {
++    pub namespace_digest: Digest32,
++    pub file_pair_digest: Digest32,
++    pub original_binding: RidgeReadoutBindingV1,
++    pub ledger_identity_digest: Digest32,
++    pub selector_trust_digest: Digest32,
++    pub artifact_trust_digest: Digest32,
++    pub artifact_storage_binding: Digest32,
++}
++/// Current model CAS. Inference tail growth does not change this observation;
++/// genuine writer epoch changes and adoption do.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct RegisteredRidgeReadoutVersionV1 {
++    pub(super) namespace_digest: Digest32,
++    pub(super) active_binding_digest: Digest32,
++    pub(super) head_digest: Digest32,
++    pub(super) epoch: u64,
++}
++impl RegisteredRidgeReadoutVersionV1 {
++    pub fn namespace_digest(&self) -> Digest32 { self.namespace_digest }
++    pub fn head_digest(&self) -> Digest32 { self.head_digest }
++    pub fn epoch(&self) -> u64 { self.epoch }
++}
++/// Only actual host entry points construct this owner. Decoded records and
++/// namespace strings cannot construct it. The Ledger borrow fixes the actual
++/// process-local instance; fixed native files retain the durable identity.
++pub struct RegisteredRidgeReadoutOwnerV1<'ledger> {
++    pub(super) slot: RidgeReadoutSlotV1,
++    pub(super) ledger: &'ledger LedgerWriter,
++    pub(super) selector: ArtifactSelectionVerifierV1,
++    pub(super) identity: RidgeReadoutRegistrationIdentityV1,
++    pub(super) g3: Option<(DescendantRidgeReplayHostV2, LoadedSharedRidgeReadoutCandidateV3)>,
++}
++#[derive(Debug, thiserror::Error)]
++pub enum RegisteredRidgeReadoutErrorV1 {
++    #[error("registered readout state: {0}")]
++    Readout(#[from] RidgeReadoutErrorV1),
++    #[error("registered readout source: {0}")]
++    Source(#[from] SharedRidgeCellErrorV1),
++    #[error("registered readout candidate: {0}")]
++    Candidate(#[from] RidgeReadoutPublicationErrorV3),
++    #[error("registered readout numerical candidate: {0}")]
++    Fit(#[from] RidgeReadoutFitErrorV1),
++    #[error("registered readout selection: {0}")]
++    Selection(#[from] ArtifactSelectionError),
++    #[error("registered readout artifact owner: {0}")]
++    ArtifactOwner(#[from] LearningArtifactOwnerServiceError),
++    #[error("registered readout native binding: {0}")]
++    Binding(&'static str),
++    #[error("registered readout requires original host registration")]
++    RegistrationRequired,
++    #[error("registered readout already registered")]
++    AlreadyRegistered,
++    #[error("registered readout g2 is retired")]
++    RetiredG2,
++    #[error("registered readout committed but consumer unavailable: {source}")]
++    CommittedUnavailable {
++        receipt: Box<RidgeReadoutReceiptV1>,
++        source: Box<RegisteredRidgeReadoutErrorV1>,
++    },
++    #[error("registered readout publication acknowledged but consumer unavailable: {source}")]
++    PublishedUnavailable {
++        receipt: Box<ArtifactPublicationReceiptV1>,
++        source: Box<RegisteredRidgeReadoutErrorV1>,
++    },
++}
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_readout_state.rs b/codex-rs/hepta-agentd/src/shared_ridge_readout_state.rs
+--- a/codex-rs/hepta-agentd/src/shared_ridge_readout_state.rs
++++ b/codex-rs/hepta-agentd/src/shared_ridge_readout_state.rs
+@@ -9,6 +9,7 @@
+ use codex_hepta_neuron::JournalAnchor;
+ use codex_hepta_types::Digest32;
+ use codex_hepta_types::StableId;
++use super::registration_records::{G3AdoptionRecordV1, RegistrationRecordV1};
+ use std::collections::BTreeMap;
+ use std::sync::Arc;
+ 
+@@ -113,10 +114,10 @@
+             abstain: self.abstain == 1,
+         }
+     }
+-    fn validate(&self, binding: &RidgeReadoutBindingV1) -> Result<(), Error> {
++    fn validate(&self, binding: &RidgeReadoutBindingV1, expected_head: Digest32) -> Result<(), Error> {
+         let limit = 8_i64 << 24;
+         if self.cell_id != binding.cell_id
+-            || self.head_digest != binding.head_digest
++            || self.head_digest != expected_head
+             || self.action_digest.is_zero()
+             || self.logits.len() != binding.action_width
+             || self
+@@ -139,6 +140,8 @@
+     Begin(Query),
+     Complete(StableId, Output),
+     Aborted(StableId),
++    Registered(RegistrationRecordV1),
++    AdoptG3(G3AdoptionRecordV1),
+ }
+ impl Event {
+     pub(super) fn put(&self, bytes: &mut Vec<u8>) -> Result<(), Error> {
+@@ -158,6 +161,8 @@
+                 4_u8.put(bytes)?;
+                 id.put(bytes)?;
+             }
++            Self::Registered(record) => { 5_u8.put(bytes)?; record.put(bytes)?; }
++            Self::AdoptG3(record) => { 6_u8.put(bytes)?; record.put(bytes)?; }
+         }
+         Ok(())
+     }
+@@ -168,6 +173,8 @@
+             2 => Self::Begin(Query::get(input)?),
+             3 => Self::Complete(StableId::get(input)?, Output::get(input)?),
+             4 => Self::Aborted(StableId::get(input)?),
++            5 => Self::Registered(RegistrationRecordV1::get(input)?),
++            6 => Self::AdoptG3(G3AdoptionRecordV1::get(input)?),
+             _ => return Err(Error::Binding("journal event tag")),
+         })
+     }
+@@ -189,8 +196,28 @@
+     pub(super) pending: Option<Pending>,
+     pub(super) operations: BTreeMap<StableId, Operation>,
+     pub(super) receipts: Vec<RidgeReadoutReceiptV1>,
++    pub(super) registration: Option<RegistrationRecordV1>,
++    pub(super) adoption: Option<(G3AdoptionRecordV1, RidgeReadoutReceiptV1)>,
+ }
+ impl State {
++    pub(super) fn active_digest(&self, binding: &RidgeReadoutBindingV1) -> Result<Digest32, Error> {
++        let registration = self.registration.as_ref().ok_or(Error::RegisteredOwnerRequired)?;
++        match &self.adoption {
++            Some((record, _)) => Ok(record.active_digest()),
++            None => registration.initial_active_digest(binding),
++        }
++    }
++    pub(super) fn active_head_digest(&self, binding: &RidgeReadoutBindingV1) -> Digest32 {
++        self.adoption.as_ref().map_or(binding.head_digest, |(record, _)| record.selection.content_digest)
++    }
++    pub(super) fn require_capture(&self, epoch: u64, anchor: JournalAnchor) -> Result<(), Error> {
++        if epoch != self.epoch || anchor.sequence == 0 { return Err(Error::Conflict); }
++        let index = usize::try_from(anchor.sequence - 1).map_err(|_| Error::Conflict)?;
++        let receipt = self.receipts.get(index).ok_or(Error::Conflict)?;
++        if receipt.epoch != epoch || receipt.checkpoint_digest != anchor.checkpoint_digest
++            || receipt.kind == Kind::Begin { return Err(Error::Conflict); }
++        Ok(())
++    }
+     pub(super) fn apply(
+         &mut self,
+         event: Event,
+@@ -204,6 +231,8 @@
+             Event::Begin(q) => (Kind::Begin, Some(q.operation_id.clone())),
+             Event::Complete(id, _) => (Kind::Complete, Some(id.clone())),
+             Event::Aborted(id) => (Kind::Aborted, Some(id.clone())),
++            Event::Registered(_) => (Kind::Registered, None),
++            Event::AdoptG3(record) => (Kind::AdoptedG3, Some(record.operation_id.clone())),
+         };
+         let receipt = RidgeReadoutReceiptV1 {
+             sequence: anchor.sequence,
+@@ -228,7 +257,8 @@
+                     && epoch == self.epoch
+                     && self.pending.is_none()
+                     && query.features.len() == binding.feature_width
+-                    && !self.operations.contains_key(&query.operation_id) =>
++                    && !self.operations.contains_key(&query.operation_id)
++                    && self.adoption.as_ref().is_none_or(|(record, _)| record.operation_id != query.operation_id) =>
+             {
+                 self.operations.insert(
+                     query.operation_id.clone(),
+@@ -247,7 +277,7 @@
+                         .as_ref()
+                         .is_some_and(|p| p.query.operation_id == id) =>
+             {
+-                output.validate(binding)?;
++                output.validate(binding, self.active_head_digest(binding))?;
+                 self.operations
+                     .get_mut(&id)
+                     .ok_or(Error::Binding("missing operation"))?
+@@ -267,6 +297,36 @@
+                     .aborted = true;
+                 self.pending = None;
+             }
++            Event::Registered(record) if epoch == self.epoch && self.epoch > 0
++                && self.pending.is_none() && self.registration.is_none() && self.adoption.is_none() => {
++                if [record.namespace_digest, record.ledger_identity_digest, record.selector_trust_digest,
++                    record.artifact_trust_digest, record.artifact_storage_binding]
++                    .iter().copied().any(Digest32::is_zero) {
++                    return Err(Error::Binding("registered readout identity"));
++                }
++                self.registration = Some(record);
++            }
++            Event::AdoptG3(record) if self.pending.is_none() && self.adoption.is_none()
++                && self.epoch.checked_add(1) == Some(epoch) => {
++                let registration = self.registration.as_ref().ok_or(Error::RegisteredOwnerRequired)?;
++                if record.namespace_digest != registration.namespace_digest
++                    || record.expected_active_digest != registration.initial_active_digest(binding)?
++                    || self.operations.contains_key(&record.operation_id)
++                    || record.selection.artifact_kind != codex_hepta_learning_artifacts::ArtifactKind::Parameters
++                    || record.selection.artifact_generation.get() != 3
++                    || record.selection.predecessor_id.as_ref() != Some(&binding.artifact_id)
++                    || record.selection.artifact_id == binding.artifact_id
++                    || record.selection.content_digest.is_zero()
++                    || record.selection.support_digest.is_zero()
++                    || record.selection.compatibility_digest.is_zero()
++                    || record.selection.encoded_size_bytes == 0
++                    || record.selection.issued_at > record.selection.expires_at {
++                    return Err(Error::Binding("registered readout adoption transition"));
++                }
++                self.require_capture(record.captured_epoch, record.captured_anchor)?;
++                self.epoch = epoch;
++                self.adoption = Some((record, receipt.clone()));
++            }
+             _ => return Err(Error::Binding("journal transition")),
+         }
+         self.receipts.push(receipt);
+diff --git a/codex-rs/hepta-agentd/src/shared_ridge_readout_types.rs b/codex-rs/hepta-agentd/src/shared_ridge_readout_types.rs
+--- a/codex-rs/hepta-agentd/src/shared_ridge_readout_types.rs
++++ b/codex-rs/hepta-agentd/src/shared_ridge_readout_types.rs
+@@ -17,6 +17,8 @@
+ 
+ #[derive(Debug, thiserror::Error)]
+ pub enum RidgeReadoutErrorV1 {
++    #[error("readout requires its native registered owner")]
++    RegisteredOwnerRequired,
+     #[error("ridge readout owner: {0}")]
+     Owner(#[from] SharedRidgeCellErrorV1),
+     #[error("ridge readout I/O: {0}")]
+@@ -68,6 +70,8 @@
+     Begin,
+     Complete,
+     Aborted,
++    Registered,
++    AdoptedG3,
+ }
+ #[derive(Clone, Debug, Eq, PartialEq)]
+ pub struct RidgeReadoutReceiptV1 {

@@ -30,6 +30,14 @@ pub use fixed_anchor::FixedAnchorRidgeMemberV1;
 pub use fixed_anchor::FixedAnchorRidgeSnapshotV1;
 pub use fixed_anchor::FixedAnchorRidgeStateV1;
 pub use fixed_anchor::PreparedDescendantRidgeInputV2;
+pub use fixed_anchor::RestoredSharedRidgeReadoutV3;
+pub use fixed_anchor::RidgeReadoutRestoreFilesV3;
+pub use fixed_anchor::SharedRidgeReadoutRestoreIdentityV3;
+pub use fixed_anchor::SharedRidgeReadoutRestoreRecordV3;
+pub use fixed_anchor::decode_shared_ridge_readout_restore_v3;
+pub use fixed_anchor::encode_shared_ridge_readout_restore_v3;
+pub use fixed_anchor::read_shared_ridge_readout_restore_v3;
+pub use fixed_anchor::write_shared_ridge_readout_restore_v3;
 
 const MAX_SOURCES: usize = 64;
 const MAX_ROWS: usize = 65_536;

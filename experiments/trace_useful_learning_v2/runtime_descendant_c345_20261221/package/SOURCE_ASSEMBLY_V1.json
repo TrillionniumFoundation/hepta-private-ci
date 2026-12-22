@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.descendant-combination-source.v1",
+  "completed": true,
+  "source": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source",
+  "baseline_tree": "45caf5b958603099b5e0ed19745fa2d8d1c53647",
+  "baseline_codex_tree": "5ee4032550726466e550087f3015dbf110788a8b",
+  "baseline_files": 13603,
+  "baseline_manifest_sha256": "3c2d20c1afaa2f7c7474554c47edd13123d9cb2a3bd5b9d51b1ab17064630a6e",
+  "local_baseline_commit": "976858abff904fe13605ffbcad548fb699ad7c99",
+  "upstream_ancestry_claim": false,
+  "inputs": [
+    {
+      "original_path": "/private/tmp/hepta-fixed-anchor-readout-d01ae8c518bc/v1/candidate.patch",
+      "copy": "c3-neuron-original.patch",
+      "bytes": 16717,
+      "sha256": "31a2e04889904e78b6748a6ef0617bb838c70e0c4091276b524f260bc9a6aa68"
+    },
+    {
+      "original_path": "/private/tmp/hepta-ridge-readout-fit-overlay-d01ae8c518bc-v2.rs",
+      "copy": "c3-slot-wrapper-original-v2.rs",
+      "bytes": 9952,
+      "sha256": "018527049f1159ab579881eb95b51730dc7dc20813c842357ca626762c2d7072"
+    }
+  ],
+  "wrapper_comment_revision": {
+    "before": "    /// No action change advances neither deployed generation nor membership.\n    /// The original durable source records remain available for reconstruction.",
+    "after": "    /// No action change does not advance the deployed generation.\n    /// Newly authorized members and moments remain retained in candidate.prepared;\n    /// this method neither discards them nor commits them to the runtime slot."
+  },
+  "wrapper_combined_sha256": "9c2eacb368d1d1e8fb5a42be29cbb37eb18fed78c1fd78a2ededbc90c4aebed2",
+  "rust_started": false,
+  "elapsed_seconds": 11.8823881149292
+}

@@ -1,0 +1,143 @@
+{
+  "schema": "hepta.readout-artifact-v3.isolated-apply.v1",
+  "scope": "eight original base files plus ten new files in isolated scratch; not full-repository type checking",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "init",
+        "-q"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "codex-rs"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "--check",
+        "/workspace/scratch/d01ae8c518bc/ridge-readout-artifact-v3-overlay-v1/delivery-v1/candidate.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "apply",
+        "/workspace/scratch/d01ae8c518bc/ridge-readout-artifact-v3-overlay-v1/delivery-v1/candidate.patch"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "add",
+        "-N",
+        "codex-rs"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "output_checks": [
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "exact": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs",
+      "exact": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs",
+      "exact": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs",
+      "exact": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+      "exact": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_cold.rs",
+      "exact": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_publication.rs",
+      "exact": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_restore.rs",
+      "exact": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_restore_codec.rs",
+      "exact": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_descendant.rs",
+      "exact": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_bootstrap.rs",
+      "exact": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_consumer.rs",
+      "exact": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_process.rs",
+      "exact": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_v3.rs",
+      "exact": true
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_ridge_artifact.rs",
+      "exact": true
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_owner_v3.rs",
+      "exact": true
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_v3.rs",
+      "exact": true
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/lib.rs",
+      "exact": true
+    }
+  ],
+  "passed": true
+}

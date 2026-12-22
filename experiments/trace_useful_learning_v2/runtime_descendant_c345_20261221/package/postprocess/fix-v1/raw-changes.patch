@@ -1,0 +1,44 @@
+diff --git a/codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs b/codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs
+--- a/codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs
++++ b/codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs
+@@ -137,7 +137,7 @@
+             let timing = self
+                 .timing
+                 .lock()
+-                .unwrap_or_else(|error| error.into_inner());
++                .unwrap_or_else(std::sync::PoisonError::into_inner);
+             timing.0.clone()
+         };
+         summarize_timings(samples)
+@@ -165,7 +165,7 @@
+         let end_to_end = started.elapsed();
+         self.timing
+             .lock()
+-            .unwrap_or_else(|error| error.into_inner())
++            .unwrap_or_else(std::sync::PoisonError::into_inner)
+             .record(TimingSample {
+                 queue_wait: queue_wait.unwrap_or(end_to_end),
+                 end_to_end,
+diff --git a/codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_v3.rs b/codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_v3.rs
+--- a/codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_v3.rs
++++ b/codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_v3.rs
+@@ -8,8 +8,6 @@
+     read_shared_ridge_readout_restore_v3, read_shared_ridge_restore_v1,
+     write_shared_ridge_readout_restore_v3, write_shared_ridge_restore_v1,
+ };
+-use codex_hepta_learning_artifacts::*;
+-use codex_hepta_learning_ledger::*;
+ use codex_hepta_neuron::CellHeadOutputV1;
+ use codex_hepta_types::Generation;
+ use std::assert_eq;
+diff --git a/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_adoption.rs b/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_adoption.rs
+--- a/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_adoption.rs
++++ b/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_adoption.rs
+@@ -1,6 +1,6 @@
+ //! C5 actual native owner/adoption tests, as a child of the real C4 fixture.
+ use super::*;
+-use codex_hepta_agentd::{RegisteredRidgeReadoutErrorV1, RegisteredRidgeReadoutOwnerV1,
++use codex_hepta_agentd::{RegisteredRidgeReadoutErrorV1,
+     RidgeReadoutErrorV1, RidgeReadoutRegistrationIdentityV1, RidgeReadoutRecordKindV1,
+     RestoredSharedRidgeReadoutV3};
+ 

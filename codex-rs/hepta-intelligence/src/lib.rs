@@ -12,13 +12,20 @@ pub use cell_ridge_artifact::CellRidgeArtifactPinV1;
 pub use cell_ridge_artifact::CellRidgeArtifactPinV2;
 pub use cell_ridge_artifact::CellRidgeArtifactV1;
 pub use cell_ridge_artifact::CellRidgeArtifactV2;
+pub use cell_ridge_artifact::CellRidgeReadoutArtifactOutcomeV3;
+pub use cell_ridge_artifact::CellRidgeReadoutArtifactPinV3;
+pub use cell_ridge_artifact::CellRidgeReadoutArtifactV3;
+pub use cell_ridge_artifact::CellRidgeReadoutProvenanceV3;
 pub use cell_ridge_artifact::CellRidgeRowSourcesV1;
 pub use cell_ridge_artifact::LoadedCellRidgeArtifactV1;
 pub use cell_ridge_artifact::LoadedCellRidgeArtifactV2;
+pub use cell_ridge_artifact::LoadedCellRidgeReadoutArtifactV3;
 pub use cell_ridge_artifact::load_cell_ridge_artifact_v1;
 pub use cell_ridge_artifact::load_cell_ridge_artifact_v2;
+pub use cell_ridge_artifact::load_cell_ridge_readout_artifact_v3;
 pub use cell_ridge_artifact::publish_cell_ridge_artifact_v1;
 pub use cell_ridge_artifact::publish_cell_ridge_artifact_v2;
+pub use cell_ridge_artifact::publish_cell_ridge_readout_artifact_v3;
 
 // `CanonicalRunOutcomeV1` intentionally keeps its bounded ready envelope inline.
 // Boxing that public product boundary would add heap allocation and break the

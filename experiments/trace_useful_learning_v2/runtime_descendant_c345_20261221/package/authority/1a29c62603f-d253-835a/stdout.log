@@ -1,0 +1,248 @@
+{"schema": "hepta.descendant-build-preparation.v1", "compile_only": true, "test_execution": false, "attempt": "agentd-build-attempt2", "suite": "agentd-build", "command": ["/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/cargo", "build", "-p", "codex-hepta-agentd", "--test", "decision_replay_binding", "--locked", "--offline"], "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs", "source": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source", "manifest": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/gate-source-agentd-build-attempt2/FULL_SOURCE_MANIFEST.json", "manifest_sha256": "4afd903d9a4fe81bc3940e67fa71a849c2be770da0b66883e6356ed2c03f4cb4", "tree": "3b9e031a071f1612e983aa2f88ce56bcfb81a6b8", "codex_tree": "eb5b883d1bcd13829b99167ffebad5b4477f3977", "source_count": 13624, "start_unix": 1797920023.706248, "environment": {"PATH": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin:/opt/homebrew/bin:/Users/qianqi/.cargo/bin:/usr/bin:/bin:/usr/sbin:/sbin", "RUSTUP_TOOLCHAIN": "1.96.0", "CARGO_BUILD_JOBS": "2", "CARGO_TARGET_DIR": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/target-c3-c4-c5-rust196-main", "CARGO_NET_OFFLINE": "true", "TMPDIR": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/tmp-c3-c4-c5-main", "RUSTFLAGS": null, "CARGO_ENCODED_RUSTFLAGS": null, "RUSTC_WRAPPER": null, "RUSTC_WORKSPACE_WRAPPER": null, "CARGO_BUILD_TARGET": null, "CARGO_INCREMENTAL": null, "CARGO_PROFILE_DEV_OPT_LEVEL": null, "CARGO_PROFILE_DEV_DEBUG": null, "CARGO_PROFILE_TEST_OPT_LEVEL": null, "CARGO_PROFILE_TEST_DEBUG": null}, "scope": "new independent C3 C4 C5 code; new target; no restoration of retired C1/C2 target or cancelled Linux gate; normal unchanged local nextest profile"}
+{"schema": "hepta.descendant-build-preparation.v1", "compile_only": true, "test_execution": false, "attempt": "agentd-build-attempt2", "suite": "agentd-build", "command": ["/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/cargo", "build", "-p", "codex-hepta-agentd", "--test", "decision_replay_binding", "--locked", "--offline"], "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs", "source": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source", "manifest": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/gate-source-agentd-build-attempt2/FULL_SOURCE_MANIFEST.json", "manifest_sha256": "4afd903d9a4fe81bc3940e67fa71a849c2be770da0b66883e6356ed2c03f4cb4", "tree": "3b9e031a071f1612e983aa2f88ce56bcfb81a6b8", "codex_tree": "eb5b883d1bcd13829b99167ffebad5b4477f3977", "source_count": 13624, "start_unix": 1797920023.706248, "environment": {"PATH": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin:/opt/homebrew/bin:/Users/qianqi/.cargo/bin:/usr/bin:/bin:/usr/sbin:/sbin", "RUSTUP_TOOLCHAIN": "1.96.0", "CARGO_BUILD_JOBS": "2", "CARGO_TARGET_DIR": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/target-c3-c4-c5-rust196-main", "CARGO_NET_OFFLINE": "true", "TMPDIR": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/tmp-c3-c4-c5-main", "RUSTFLAGS": null, "CARGO_ENCODED_RUSTFLAGS": null, "RUSTC_WRAPPER": null, "RUSTC_WORKSPACE_WRAPPER": null, "CARGO_BUILD_TARGET": null, "CARGO_INCREMENTAL": null, "CARGO_PROFILE_DEV_OPT_LEVEL": null, "CARGO_PROFILE_DEV_DEBUG": null, "CARGO_PROFILE_TEST_OPT_LEVEL": null, "CARGO_PROFILE_TEST_DEBUG": null}, "scope": "new independent C3 C4 C5 code; new target; no restoration of retired C1/C2 target or cancelled Linux gate; normal unchanged local nextest profile", "exit_code": 101, "wall_seconds": 386.53831005096436, "child_user_cpu_seconds": 554.409232, "child_system_cpu_seconds": 74.488781, "child_maxrss_bytes_darwin": 2925658112, "source_mismatches": [], "log_bytes": 81523, "log_sha256": "d173c692cdb1bae9d25648e8bac1ab320eb716b8b6dc45635d4a22ff26624a68"}
+/hepta-cognitive-read)
+   Compiling codex-backend-openapi-models v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/codex-backend-openapi-models)
+   Compiling codex-linux-sandbox v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/linux-sandbox)
+   Compiling codex-backend-client v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/backend-client)
+   Compiling codex-hepta-memory-federation v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-memory-federation)
+   Compiling notify-types v2.1.0
+   Compiling fsevent-sys v4.1.0
+   Compiling is_ci v1.2.0
+   Compiling notify v8.2.0
+   Compiling codex-hepta-memory v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-memory)
+   Compiling codex-hepta-intuition v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-intuition)
+   Compiling is-terminal v0.4.17
+   Compiling owo-colors v4.3.0
+   Compiling supports-color v2.1.0
+   Compiling codex-hepta-learning-ledger v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-learning-ledger)
+   Compiling codex-arg0 v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/arg0)
+   Compiling supports-color v3.0.2
+   Compiling codex-home v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/codex-home)
+   Compiling codex-hepta-authbus v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-authbus)
+   Compiling codex-uds v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/uds)
+   Compiling constant_time_eq v0.3.1
+   Compiling codex-hepta-evidence v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-evidence)
+   Compiling codex-memories-write v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/memories/write)
+   Compiling codex-connectors-extension v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/ext/connectors)
+   Compiling codex-utils-cli v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/utils/cli)
+   Compiling codex-chatgpt v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/chatgpt)
+   Compiling codex-mcp-extension v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/ext/mcp)
+   Compiling codex-external-agent-migration v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/external-agent-migration)
+   Compiling codex-app-server-transport v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/app-server-transport)
+   Compiling codex-hepta-governance v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/ext/hepta-governance)
+   Compiling codex-agent-extension v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/ext/agent)
+   Compiling codex-history-notes-extension v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/ext/history-notes)
+   Compiling codex-cloud-config v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/cloud-config)
+   Compiling codex-memories-extension v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/ext/memories)
+   Compiling codex-image-generation-extension v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/ext/image-generation)
+   Compiling codex-web-search-extension v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/ext/web-search)
+   Compiling codex-queue-extension v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/ext/queue)
+   Compiling codex-guardian-v2 v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/ext/guardian-v2)
+   Compiling codex-goal-extension v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/ext/goal)
+   Compiling codex-hepta-memory-extension v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/ext/hepta-memory)
+   Compiling codex-file-watcher v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/file-watcher)
+   Compiling codex-git-attribution v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/ext/git-attribution)
+warning: associated function `new` is never used
+   --> ext/hepta-memory/src/cognitive/mod.rs:274:19
+    |
+273 | impl CognitiveExtension {
+    | ----------------------- associated function in this implementation
+274 |     pub(crate) fn new(runtime: CognitiveRuntime) -> Self {
+    |                   ^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling codex-hepta-prompt-extension v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/ext/hepta-prompt)
+   Compiling codex-hepta-ndu v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-ndu)
+warning: `codex-hepta-memory-extension` (lib) generated 1 warning
+   Compiling codex-hepta-wire v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-wire)
+   Compiling codex-utils-json-to-toml v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/utils/json-to-toml)
+   Compiling codex-app-server v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/app-server)
+   Compiling codex-hepta-intelligence-eval v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-intelligence-eval)
+   Compiling codex-hepta-automation v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-automation)
+   Compiling codex-hepta-fleet v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-fleet)
+   Compiling codex-hepta-infer-core v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-infer-core)
+   Compiling codex-hepta-neuron v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-neuron)
+   Compiling codex-hepta-agent-protocol v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agent-protocol)
+   Compiling codex-hepta-context-compiler v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-context-compiler)
+   Compiling codex-app-server-client v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/app-server-client)
+   Compiling codex-hepta-control-plane v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-control-plane)
+   Compiling codex-hepta-prompt-optimizer v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-prompt-optimizer)
+   Compiling codex-hepta-learning-artifacts v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-learning-artifacts)
+   Compiling codex-hepta-plasticity v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-plasticity)
+   Compiling codex-hepta-objective v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-objective)
+   Compiling predicates-core v1.0.9
+   Compiling codex-hepta-codex-adapter v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-codex-adapter)
+   Compiling codex-hepta-intelligence v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-intelligence)
+   Compiling codex-hepta-bellman-operator v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-bellman-operator)
+   Compiling codex-hepta-cognitive-store v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-cognitive-store)
+   Compiling codex-hepta-compact-engine v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-compact-engine)
+   Compiling num_cpus v1.17.0
+   Compiling dtor-proc-macro v0.0.6
+   Compiling assert_cmd v2.1.2
+   Compiling termtree v0.5.1
+   Compiling deadpool-runtime v0.1.4
+   Compiling difflib v0.4.0
+   Compiling predicates v3.1.3
+   Compiling codex-hepta-agentd v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd)
+   Compiling deadpool v0.12.3
+   Compiling predicates-tree v1.0.12
+warning: field `handle` is never read
+  --> hepta-agentd/src/plasticity_learning_producer.rs:24:5
+   |
+23 | pub(crate) struct AgentdLearningPlasticityProducerV1 {
+   |                   ---------------------------------- field in this struct
+24 |     handle: PlasticityRuntimeHandleV1,
+   |     ^^^^^^
+   |
+   = note: `AgentdLearningPlasticityProducerV1` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `submit_parameter` and `submit_topology` are never used
+  --> hepta-agentd/src/plasticity_learning_producer.rs:32:25
+   |
+27 | impl AgentdLearningPlasticityProducerV1 {
+   | --------------------------------------- methods in this implementation
+...
+32 |     pub(crate) async fn submit_parameter(
+   |                         ^^^^^^^^^^^^^^^^
+...
+40 |     pub(crate) async fn submit_topology(
+   |                         ^^^^^^^^^^^^^^^
+
+warning: methods `submit_parameter_plasticity_v1` and `submit_topology_plasticity_v1` are never used
+   --> hepta-agentd/src/state.rs:245:25
+    |
+ 79 | impl AgentdState {
+    | ---------------- methods in this implementation
+...
+245 |     pub(crate) async fn submit_parameter_plasticity_v1(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+262 |     pub(crate) async fn submit_topology_plasticity_v1(
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+   Compiling dtor v0.1.1
+   Compiling assert-json-diff v2.0.2
+   Compiling wait-timeout v0.2.1
+   Compiling ctor-proc-macro v0.0.7
+   Compiling ctor v0.6.3
+   Compiling wiremock v0.6.5
+   Compiling core_test_support v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/core/tests/common)
+   Compiling codex-hepta-matrix-protocol v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-matrix-protocol)
+   Compiling codex-hepta-supervisor v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-supervisor)
+warning: `codex-hepta-agentd` (lib) generated 3 warnings
+   Compiling app_test_support v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/app-server/tests/common)
+warning: function `read_restart_journal` is never used
+   --> hepta-supervisor/src/restart_journal.rs:395:15
+    |
+395 | pub(crate) fn read_restart_journal(
+    |               ^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `restore_window` is never used
+   --> hepta-supervisor/src/restart_journal.rs:438:15
+    |
+438 | pub(crate) fn restore_window(
+    |               ^^^^^^^^^^^^^^
+
+warning: methods `reset_restart_budget_for_release`, `reset_restart_budget`, and `restore_restart_budget` are never used
+  --> hepta-supervisor/src/restart_state.rs:37:19
+   |
+19 | impl<D: ProcessDriver> Supervisor<D> {
+   | ------------------------------------ methods in this implementation
+...
+37 |     pub(crate) fn reset_restart_budget_for_release(
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+...
+47 |     pub(crate) fn reset_restart_budget(
+   |                   ^^^^^^^^^^^^^^^^^^^^
+...
+64 |     pub(crate) fn restore_restart_budget(
+   |                   ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `reset_slot_restart_budget` is never used
+   --> hepta-supervisor/src/restart_state.rs:147:4
+    |
+147 | fn reset_slot_restart_budget<P>(slot: &mut AgentSlot<P>) {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: fields `restart_window_started_at`, `restart_window_started_unix_millis`, `restart_automatic`, and `restart_exhausted` are never read
+   --> hepta-supervisor/src/runtime.rs:160:9
+    |
+147 | pub(crate) struct AgentSlot<P> {
+    |                   --------- fields in this struct
+...
+160 |     pub restart_window_started_at: Option<Instant>,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+161 |     pub restart_window_started_unix_millis: Option<u64>,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+162 |     pub restart_retry_at: Option<Instant>,
+163 |     pub restart_automatic: bool,
+    |         ^^^^^^^^^^^^^^^^^
+164 |     pub restart_after_exit: bool,
+165 |     pub restart_exhausted: bool,
+    |         ^^^^^^^^^^^^^^^^^
+
+   Compiling codex-hepta-infer-worker-host v0.0.0 (/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-infer-worker-host)
+warning: constant `MAX_EXECUTABLE_BYTES` is never used
+  --> hepta-infer-worker-host/src/sequence_reader_runtime_v1.rs:14:7
+   |
+14 | const MAX_EXECUTABLE_BYTES: u64 = 2 * 1024 * 1024 * 1024;
+   |       ^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `codex-hepta-infer-worker-host` (lib) generated 1 warning
+warning: `codex-hepta-supervisor` (lib) generated 5 warnings
+error[E0432]: unresolved import `pretty_assertions`
+ --> hepta-agentd/tests/support/shared_ridge_readout_fit.rs:9:5
+  |
+9 | use pretty_assertions::assert_eq;
+  |     ^^^^^^^^^^^^^^^^^ use of unresolved module or unlinked crate `pretty_assertions`
+  |
+  = help: if you wanted to use a crate named `pretty_assertions`, use `cargo add pretty_assertions` to add it to your `Cargo.toml`
+
+warning: unused import: `codex_hepta_learning_artifacts::*`
+  --> hepta-agentd/tests/support/shared_ridge_readout_artifact_v3.rs:11:5
+   |
+11 | use codex_hepta_learning_artifacts::*;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `codex_hepta_learning_ledger::*`
+  --> hepta-agentd/tests/support/shared_ridge_readout_artifact_v3.rs:12:5
+   |
+12 | use codex_hepta_learning_ledger::*;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0507]: cannot move out of an `Arc`
+   --> hepta-agentd/tests/support/shared_ridge_readout_artifact_process.rs:178:5
+    |
+178 |     store.close().await;
+    |     ^^^^^ ------- value moved due to this method call
+    |     |
+    |     move occurs because value has type `codex_hepta_memory::CognitiveStore`, which does not implement the `Copy` trait
+    |
+note: `codex_hepta_memory::CognitiveStore::close` takes ownership of the receiver `self`, which moves value
+   --> hepta-memory/src/cognitive_store.rs:363:24
+    |
+363 |     pub async fn close(self) {
+    |                        ^^^^
+help: you can `clone` the value and consume it, but this might not be your desired behavior
+    |
+178 |     <codex_hepta_memory::CognitiveStore as Clone>::clone(&store).close().await;
+    |     ++++++++++++++++++++++++++++++++++++++++++++++++++++++     +
+help: consider cloning the value if the performance cost is acceptable
+    |
+178 |     store.clone().close().await;
+    |          ++++++++
+
+Some errors have detailed explanations: E0432, E0507.
+For more information about an error, try `rustc --explain E0432`.
+warning: `codex-hepta-agentd` (test "decision_replay_binding") generated 2 warnings
+error: could not compile `codex-hepta-agentd` (test "decision_replay_binding") due to 2 previous errors; 2 warnings emitted
+warning: build failed, waiting for other jobs to finish...
+

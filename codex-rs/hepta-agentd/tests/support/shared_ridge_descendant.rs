@@ -647,3 +647,9 @@ async fn descendant_enforces_union_bound_with_real_new_grants() {
             .is_err()
     );
 }
+
+#[path = "shared_ridge_readout_artifact_v3.rs"]
+mod readout_artifact_v3;
+
+#[path = "shared_ridge_readout_fit.rs"]
+mod readout_fit;

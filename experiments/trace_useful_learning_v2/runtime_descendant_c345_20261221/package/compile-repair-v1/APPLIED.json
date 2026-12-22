@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.c345.compile-repair.v1",
+  "original_job": "1a29c62603f-d253-835a",
+  "original_exit_code": 101,
+  "original_tests_executed": 0,
+  "original_result_sha256": "78701c8286578a8be71252571b81f4698f19a75787f0b3d1832c4276f22ee4bb",
+  "cause": [
+    "E0432: pretty_assertions is not an Agentd dev dependency; retain existing built-in assertion semantics without dependency/lock changes",
+    "E0507: CognitiveStore::close(self) consumes receiver; unwrap the sole actual Arc before close, reject additional owners"
+  ],
+  "production_changes": false,
+  "entries": [
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_fit.rs",
+      "before_bytes": 16843,
+      "before_sha256": "432bf5a9f169a162f5280e752de89bf2e86ab32e10a124686466cb95331cd2dd",
+      "after_bytes": 16809,
+      "after_sha256": "e8c91d740861d1722f9f70c1ae0b1c767b00b3eced8c8869c0ab2e98fd2b39bd"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_process.rs",
+      "before_bytes": 7390,
+      "before_sha256": "5f1ecea86d82708b004454b8955ec4c1029b3cc9c9000f11cb20278c63bbcaa0",
+      "after_bytes": 7492,
+      "after_sha256": "5f7965ed2565a50573daebadc38f400c11d78d531cba1bd9beb833dc1517ff96"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_adoption.rs",
+      "before_bytes": 11642,
+      "before_sha256": "ee920d8970b03269bcaf99eb5b1a38c02a5506eae6304bdc736019ec08828083",
+      "after_bytes": 11608,
+      "after_sha256": "ea038069add2aec29df050fa722640464b22ce87aa2f429927d0ea5cb6798300"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_consumer.rs",
+      "before_bytes": 9408,
+      "before_sha256": "9a1ac0635df1c3a532339602e92a8b1b8e356180a7640ac63a28a53dc81a5d7c",
+      "after_bytes": 9374,
+      "after_sha256": "7ca8a33688c0a5f922eb02dfde0c1cde2122179ed4f327e8268c837ed670f99a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_process.rs",
+      "before_bytes": 3312,
+      "before_sha256": "0f2d171808bf14816db4ba439a83f8263613147638d0a3935d1286af04c406e0",
+      "after_bytes": 3278,
+      "after_sha256": "40d57f8d442875310598dc5b96afa85bab691432f187f7809efdda8c3aa53835"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_publisher.rs",
+      "before_bytes": 5628,
+      "before_sha256": "ee7799d49b5e0824b1571debe1722de8fdced6535fc6f656319eda25675e61cf",
+      "after_bytes": 5696,
+      "after_sha256": "c29558aab1bda0e0d9b1a0cf1f19203d30c0d6a383f662d98cbe2d164d503483"
+    }
+  ],
+  "patch_sha256": "86a01af1c1c9ffceb2251f0ffde74db9eb118d7c3afcbc015d15a2e145924023"
+}

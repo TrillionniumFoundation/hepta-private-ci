@@ -39,6 +39,9 @@ pub(super) struct Journal {
     poisoned: bool,
 }
 impl Journal {
+    pub(super) fn actual_file_pair_digest(&self) -> Digest32 {
+        self._lease.digest
+    }
     pub(super) fn open(
         files: RidgeReadoutFilesV1,
         slot: &StableId,

@@ -17,6 +17,8 @@ pub struct RidgeReadoutFilesV1 {
 
 #[derive(Debug, thiserror::Error)]
 pub enum RidgeReadoutErrorV1 {
+    #[error("readout requires its native registered owner")]
+    RegisteredOwnerRequired,
     #[error("ridge readout owner: {0}")]
     Owner(#[from] SharedRidgeCellErrorV1),
     #[error("ridge readout I/O: {0}")]
@@ -68,6 +70,8 @@ pub enum RidgeReadoutRecordKindV1 {
     Begin,
     Complete,
     Aborted,
+    Registered,
+    AdoptedG3,
 }
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct RidgeReadoutReceiptV1 {

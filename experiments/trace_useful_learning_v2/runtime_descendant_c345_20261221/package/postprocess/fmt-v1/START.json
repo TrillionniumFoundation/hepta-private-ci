@@ -1,0 +1,572 @@
+{
+  "schema": "hepta.c345.mechanical-postprocess.v1",
+  "phase": "fmt",
+  "input_manifest": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/postprocess/fix-v1/FULL_SOURCE_MANIFEST.json",
+  "input_manifest_sha256": "1096231a6a21359cec7c749f5d30712505808b9a25e01670477b9f4c5e35f6bc",
+  "input_tree": "43518552cb1c4178fa2f1217db72e17aab99f8bb",
+  "command": [
+    "/opt/homebrew/bin/just",
+    "fmt"
+  ],
+  "environment": {
+    "PATH": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin:/opt/homebrew/bin:/Users/qianqi/.cargo/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_TARGET_DIR": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/target-c3-c4-c5-rust196-main",
+    "CARGO_NET_OFFLINE": "true",
+    "TMPDIR": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/tmp-c3-c4-c5-main",
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTC_WORKSPACE_WRAPPER": null,
+    "CARGO_BUILD_TARGET": null,
+    "CARGO_INCREMENTAL": null,
+    "CARGO_PROFILE_DEV_OPT_LEVEL": null,
+    "CARGO_PROFILE_DEV_DEBUG": null,
+    "CARGO_PROFILE_TEST_OPT_LEVEL": null,
+    "CARGO_PROFILE_TEST_DEBUG": null
+  },
+  "functional_tests_run": false,
+  "postprocess_success": false,
+  "selected_paths": [
+    "codex-rs/hepta-agentd/src/lib.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_readout_adoption.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_readout_cold.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_readout_fit.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_readout_journal.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_readout_publication.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_readout_registered_execution.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_readout_registered_recovery.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_readout_registered_training.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_readout_registration.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_readout_registration_records.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_readout_registration_types.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_readout_restore.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_readout_restore_codec.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_readout_state.rs",
+    "codex-rs/hepta-agentd/src/shared_ridge_readout_types.rs",
+    "codex-rs/hepta-agentd/tests/support/shared_ridge_descendant.rs",
+    "codex-rs/hepta-agentd/tests/support/shared_ridge_parent_fixture.rs",
+    "codex-rs/hepta-agentd/tests/support/shared_ridge_readout.rs",
+    "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_bootstrap.rs",
+    "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_consumer.rs",
+    "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_process.rs",
+    "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_v3.rs",
+    "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_fit.rs",
+    "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_adoption.rs",
+    "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_cancellation.rs",
+    "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_consumer.rs",
+    "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_fixture.rs",
+    "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_process.rs",
+    "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_publisher.rs",
+    "codex-rs/hepta-intelligence/src/cell_ridge_artifact.rs",
+    "codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_owner_v3.rs",
+    "codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_v3.rs",
+    "codex-rs/hepta-intelligence/src/lib.rs",
+    "codex-rs/hepta-neuron/src/fixed_anchor_readout.rs",
+    "codex-rs/hepta-neuron/src/fixed_anchor_readout_tests.rs",
+    "codex-rs/hepta-neuron/src/lib.rs"
+  ],
+  "actual_formatter_commands": [
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/src/lib.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/src/shared_ridge_readout.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/src/shared_ridge_readout_adoption.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/src/shared_ridge_readout_cold.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/src/shared_ridge_readout_fit.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/src/shared_ridge_readout_journal.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/src/shared_ridge_readout_publication.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/src/shared_ridge_readout_registered_execution.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/src/shared_ridge_readout_registered_recovery.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/src/shared_ridge_readout_registered_training.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/src/shared_ridge_readout_registration.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/src/shared_ridge_readout_registration_records.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/src/shared_ridge_readout_registration_types.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/src/shared_ridge_readout_restore.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/src/shared_ridge_readout_restore_codec.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/src/shared_ridge_readout_state.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/src/shared_ridge_readout_types.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/tests/support/shared_ridge_descendant.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/tests/support/shared_ridge_parent_fixture.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/tests/support/shared_ridge_readout.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_bootstrap.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_consumer.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_process.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_v3.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/tests/support/shared_ridge_readout_fit.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_adoption.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_cancellation.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_consumer.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_fixture.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_process.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd/tests/support/shared_ridge_registered_publisher.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-agentd"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-intelligence/src/cell_ridge_artifact.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-intelligence"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_owner_v3.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-intelligence"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_v3.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-intelligence"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-intelligence/src/lib.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-intelligence"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-neuron/src/fixed_anchor_readout.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-neuron"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-neuron/src/fixed_anchor_readout_tests.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-neuron"
+    },
+    {
+      "args": [
+        "rustfmt",
+        "--edition",
+        "2024",
+        "--config",
+        "imports_granularity=Item,skip_children=true",
+        "--",
+        "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-neuron/src/lib.rs"
+      ],
+      "cwd": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source/codex-rs/hepta-neuron"
+    }
+  ],
+  "rustfmt_path": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustfmt",
+  "rustfmt_version": "rustfmt 1.9.0-stable (ac68faa20c 2026-05-25)",
+  "rustfmt_binary_sha256": "d3bf25e0aef37bbe0951090017f8c1f913cf5ac50e8108747c6e704c2ac1f8b9",
+  "start_unix": 1797921072.5765371
+}

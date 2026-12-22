@@ -3,6 +3,8 @@ use super::RidgeReadoutBindingV1;
 use super::RidgeReadoutErrorV1 as Error;
 use super::RidgeReadoutReceiptV1;
 use super::RidgeReadoutRecordKindV1 as Kind;
+use super::registration_records::G3AdoptionRecordV1;
+use super::registration_records::RegistrationRecordV1;
 use crate::shared_ridge_restore_codec::Reader;
 use crate::shared_ridge_restore_codec::Wire;
 use codex_hepta_neuron::CellHeadOutputV1;
@@ -113,10 +115,14 @@ impl Output {
             abstain: self.abstain == 1,
         }
     }
-    fn validate(&self, binding: &RidgeReadoutBindingV1) -> Result<(), Error> {
+    fn validate(
+        &self,
+        binding: &RidgeReadoutBindingV1,
+        expected_head: Digest32,
+    ) -> Result<(), Error> {
         let limit = 8_i64 << 24;
         if self.cell_id != binding.cell_id
-            || self.head_digest != binding.head_digest
+            || self.head_digest != expected_head
             || self.action_digest.is_zero()
             || self.logits.len() != binding.action_width
             || self
@@ -139,6 +145,8 @@ pub(super) enum Event {
     Begin(Query),
     Complete(StableId, Output),
     Aborted(StableId),
+    Registered(RegistrationRecordV1),
+    AdoptG3(G3AdoptionRecordV1),
 }
 impl Event {
     pub(super) fn put(&self, bytes: &mut Vec<u8>) -> Result<(), Error> {
@@ -158,6 +166,14 @@ impl Event {
                 4_u8.put(bytes)?;
                 id.put(bytes)?;
             }
+            Self::Registered(record) => {
+                5_u8.put(bytes)?;
+                record.put(bytes)?;
+            }
+            Self::AdoptG3(record) => {
+                6_u8.put(bytes)?;
+                record.put(bytes)?;
+            }
         }
         Ok(())
     }
@@ -168,6 +184,8 @@ impl Event {
             2 => Self::Begin(Query::get(input)?),
             3 => Self::Complete(StableId::get(input)?, Output::get(input)?),
             4 => Self::Aborted(StableId::get(input)?),
+            5 => Self::Registered(RegistrationRecordV1::get(input)?),
+            6 => Self::AdoptG3(G3AdoptionRecordV1::get(input)?),
             _ => return Err(Error::Binding("journal event tag")),
         })
     }
@@ -189,8 +207,41 @@ pub(super) struct State {
     pub(super) pending: Option<Pending>,
     pub(super) operations: BTreeMap<StableId, Operation>,
     pub(super) receipts: Vec<RidgeReadoutReceiptV1>,
+    pub(super) registration: Option<RegistrationRecordV1>,
+    pub(super) adoption: Option<(G3AdoptionRecordV1, RidgeReadoutReceiptV1)>,
 }
 impl State {
+    pub(super) fn active_digest(&self, binding: &RidgeReadoutBindingV1) -> Result<Digest32, Error> {
+        let registration = self
+            .registration
+            .as_ref()
+            .ok_or(Error::RegisteredOwnerRequired)?;
+        match &self.adoption {
+            Some((record, _)) => Ok(record.active_digest()),
+            None => registration.initial_active_digest(binding),
+        }
+    }
+    pub(super) fn active_head_digest(&self, binding: &RidgeReadoutBindingV1) -> Digest32 {
+        self.adoption
+            .as_ref()
+            .map_or(binding.head_digest, |(record, _)| {
+                record.selection.content_digest
+            })
+    }
+    pub(super) fn require_capture(&self, epoch: u64, anchor: JournalAnchor) -> Result<(), Error> {
+        if epoch != self.epoch || anchor.sequence == 0 {
+            return Err(Error::Conflict);
+        }
+        let index = usize::try_from(anchor.sequence - 1).map_err(|_| Error::Conflict)?;
+        let receipt = self.receipts.get(index).ok_or(Error::Conflict)?;
+        if receipt.epoch != epoch
+            || receipt.checkpoint_digest != anchor.checkpoint_digest
+            || receipt.kind == Kind::Begin
+        {
+            return Err(Error::Conflict);
+        }
+        Ok(())
+    }
     pub(super) fn apply(
         &mut self,
         event: Event,
@@ -204,6 +255,8 @@ impl State {
             Event::Begin(q) => (Kind::Begin, Some(q.operation_id.clone())),
             Event::Complete(id, _) => (Kind::Complete, Some(id.clone())),
             Event::Aborted(id) => (Kind::Aborted, Some(id.clone())),
+            Event::Registered(_) => (Kind::Registered, None),
+            Event::AdoptG3(record) => (Kind::AdoptedG3, Some(record.operation_id.clone())),
         };
         let receipt = RidgeReadoutReceiptV1 {
             sequence: anchor.sequence,
@@ -228,7 +281,11 @@ impl State {
                     && epoch == self.epoch
                     && self.pending.is_none()
                     && query.features.len() == binding.feature_width
-                    && !self.operations.contains_key(&query.operation_id) =>
+                    && !self.operations.contains_key(&query.operation_id)
+                    && self
+                        .adoption
+                        .as_ref()
+                        .is_none_or(|(record, _)| record.operation_id != query.operation_id) =>
             {
                 self.operations.insert(
                     query.operation_id.clone(),
@@ -247,7 +304,7 @@ impl State {
                         .as_ref()
                         .is_some_and(|p| p.query.operation_id == id) =>
             {
-                output.validate(binding)?;
+                output.validate(binding, self.active_head_digest(binding))?;
                 self.operations
                     .get_mut(&id)
                     .ok_or(Error::Binding("missing operation"))?
@@ -266,6 +323,58 @@ impl State {
                     .ok_or(Error::Binding("missing operation"))?
                     .aborted = true;
                 self.pending = None;
+            }
+            Event::Registered(record)
+                if epoch == self.epoch
+                    && self.epoch > 0
+                    && self.pending.is_none()
+                    && self.registration.is_none()
+                    && self.adoption.is_none() =>
+            {
+                if [
+                    record.namespace_digest,
+                    record.ledger_identity_digest,
+                    record.selector_trust_digest,
+                    record.artifact_trust_digest,
+                    record.artifact_storage_binding,
+                ]
+                .iter()
+                .copied()
+                .any(Digest32::is_zero)
+                {
+                    return Err(Error::Binding("registered readout identity"));
+                }
+                self.registration = Some(record);
+            }
+            Event::AdoptG3(record)
+                if self.pending.is_none()
+                    && self.adoption.is_none()
+                    && self.epoch.checked_add(1) == Some(epoch) =>
+            {
+                let registration = self
+                    .registration
+                    .as_ref()
+                    .ok_or(Error::RegisteredOwnerRequired)?;
+                if record.namespace_digest != registration.namespace_digest
+                    || record.expected_active_digest
+                        != registration.initial_active_digest(binding)?
+                    || self.operations.contains_key(&record.operation_id)
+                    || record.selection.artifact_kind
+                        != codex_hepta_learning_artifacts::ArtifactKind::Parameters
+                    || record.selection.artifact_generation.get() != 3
+                    || record.selection.predecessor_id.as_ref() != Some(&binding.artifact_id)
+                    || record.selection.artifact_id == binding.artifact_id
+                    || record.selection.content_digest.is_zero()
+                    || record.selection.support_digest.is_zero()
+                    || record.selection.compatibility_digest.is_zero()
+                    || record.selection.encoded_size_bytes == 0
+                    || record.selection.issued_at > record.selection.expires_at
+                {
+                    return Err(Error::Binding("registered readout adoption transition"));
+                }
+                self.require_capture(record.captured_epoch, record.captured_anchor)?;
+                self.epoch = epoch;
+                self.adoption = Some((record, receipt.clone()));
             }
             _ => return Err(Error::Binding("journal transition")),
         }

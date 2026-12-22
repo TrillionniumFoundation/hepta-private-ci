@@ -1,0 +1,56 @@
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -380,6 +380,10 @@
+ mod shared_ridge_readout;
+ pub use shared_ridge_readout::LoadedSharedRidgeReadoutCandidateV3;
+ pub use shared_ridge_readout::PendingRidgeReadoutV1;
++pub use shared_ridge_readout::RegisteredRidgeReadoutErrorV1;
++pub use shared_ridge_readout::RegisteredRidgeReadoutOwnerV1;
++pub use shared_ridge_readout::RegisteredRidgeReadoutVersionV1;
++pub use shared_ridge_readout::RidgeReadoutRegistrationIdentityV1;
+ pub use shared_ridge_readout::RidgeReadoutBindingV1;
+ pub use shared_ridge_readout::RidgeReadoutErrorV1;
+ pub use shared_ridge_readout::RidgeReadoutFilesV1;
+--- a/codex-rs/hepta-agentd/src/shared_ridge_readout.rs
++++ b/codex-rs/hepta-agentd/src/shared_ridge_readout.rs
+@@ -45,6 +45,7 @@
+ /// The owner holds the actual owner-loaded g2 model and executes its native
+ /// head, not a manifest-only token. Private fitting and publication modules
+ /// preserve current source checks; publication alone never installs g3.
++/// A registered native owner is required to adopt and continue serving g3.
+ pub struct RidgeReadoutSlotV1 {
+     host: AgentdSharedReplayHostV1,
+     parent: Option<CurrentPublishedRidgeParent>,
+@@ -98,6 +99,9 @@
+             action_width: parent.head.action_width(),
+         };
+         let mut journal = Journal::open(files, &slot_id, Some(&binding))?;
++        if journal.state.registration.is_some() {
++            return Err(Error::RegisteredOwnerRequired);
++        }
+         if journal.state.epoch == 0 {
+             journal.reserve(2)?;
+             journal.append(Event::Bootstrap, 1)?;
+@@ -355,3 +359,22 @@
+         self.version()
+     }
+ }
++
++#[path = "shared_ridge_readout_registration_records.rs"]
++mod registration_records;
++#[path = "shared_ridge_readout_registration_types.rs"]
++mod registration_types;
++#[path = "shared_ridge_readout_registration.rs"]
++mod registration;
++#[path = "shared_ridge_readout_adoption.rs"]
++mod adoption;
++#[path = "shared_ridge_readout_registered_recovery.rs"]
++mod registered_recovery;
++#[path = "shared_ridge_readout_registered_execution.rs"]
++mod registered_execution;
++#[path = "shared_ridge_readout_registered_training.rs"]
++mod registered_training;
++pub use registration_types::RegisteredRidgeReadoutErrorV1;
++pub use registration_types::RegisteredRidgeReadoutOwnerV1;
++pub use registration_types::RegisteredRidgeReadoutVersionV1;
++pub use registration_types::RidgeReadoutRegistrationIdentityV1;

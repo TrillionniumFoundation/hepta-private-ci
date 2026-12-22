@@ -108,3 +108,5 @@
 [Circuit通信与稳定条件](circuit_message_bounds_20261221/README.md)：完整误差递推、共同收缩条件、DAG边精度预算与关键路径下界；推导已独立复核，当前系统资格另计。
 
 [显式后代授权与真实持久 readout](runtime_owner_9c12_20261221/README.md)：§9C.1/§9C.2 的17路径实际源码、62/62正常测试、完整252成员原始包及root独立全源/格式/归档核验；g3拟合与采用另行推进。
+
+[真实 g2→g3 readout 与固定锚后代训练](runtime_descendant_c345_20261221/README.md)：C3/C4/C5 的41条实际源码变化、429项库测试和79项Agentd测试、438成员证据；固定g1、真实g2、g3发布/采用/原文件冷恢复。

@@ -1,0 +1,44 @@
+{
+  "format_launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"python3 - <<'PY'\\nfrom pathlib import Path, PurePosixPath\\nimport hashlib,json,subprocess,tarfile\\narchive=Path('/private/tmp/hepta-ridge-readout-artifact-v3-input-d01ae8c518bc-v1.tar.gz')\\nif hashlib.sha256(archive.read_bytes()).hexdigest()!='2bcd665de3c54f7c041e0e0f0a8e003cdb3858b2714eb6b6c59bbdc5b69954ed': raise RuntimeError('input archive SHA')\\nroot=Path('/private/tmp/hepta-ridge-readout-artifact-v3-d01ae8c518bc-v1')\\nroot.mkdir()\\nwith tarfile.open(archive,'r:gz') as src:\\n for item in src.getmembers():\\n  rel=PurePosixPath(item.name)\\n  if rel.is_absolute() or '..' in rel.parts: raise RuntimeError('unsafe archive path')\\n  dst=root.joinpath(*rel.parts)\\n  if item.isdir(): dst.mkdir(parents=True,exist_ok=True)\\n  elif item.isfile():\\n   dst.parent.mkdir(parents=True,exist_ok=True)\\n   with dst.open('xb') as f: f.write(src.extractfile(item).read())\\n  else: raise RuntimeError('unexpected archive type')\\nmanifest=json.loads((root/'MANIFEST.unformatted.json').read_text())\\nfor entry in manifest['files']:\\n b=(root/'source'/entry['path']).read_bytes()\\n if len(b)!=entry['bytes'] or hashlib.sha256(b).hexdigest()!=entry['sha256']: raise RuntimeError('source pin '+entry['path'])\\nfmt='/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustfmt'\\nversion=subprocess.run([fmt,'--version'],capture_output=True,text=True,check=True).stdout.strip()\\nresults=[]\\nfor entry in manifest['files']:\\n src=root/'source'/entry['path']\\n result=subprocess.run([fmt,'--edition','2024','--emit','stdout','--config','skip_children=true'],input=src.read_bytes(),capture_output=True)\\n record={'path':entry['path'],'exit_code':result.returncode,'stderr':result.stderr.decode()}\\n results.append(record)\\n (root/'format-progress.json').write_text(json.dumps({'tool':version,'results':results},indent=2)+'\\\\n')\\n if result.returncode: raise RuntimeError('rustfmt '+entry['path'])\\n dst=root/'formatted'/'source'/entry['path']; dst.parent.mkdir(parents=True,exist_ok=True)\\n with dst.open('xb') as out: out.write(result.stdout)\\n record['bytes']=len(result.stdout); record['sha256']=hashlib.sha256(result.stdout).hexdigest()\\n(root/'format-progress.json').write_text(json.dumps({'tool':version,'scope':'format/parse only; no Rust compilation or tests','results':results},indent=2)+'\\\\n')\\nprint(json.dumps({'root':str(root),'tool':version,'files':len(results),'all_formatter_exit_zero':True}))\\nPY\"\n    ],\n    \"created_unix_ms\": 1797918323520,\n    \"cwd\": \"/private/tmp\",\n    \"env_keys\": [\n      \"PATH\"\n    ],\n    \"executable\": \"/bin/sh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"main\",\n    \"id\": \"1a29c487340-d253-80df\",\n    \"idempotency_key\": \"d01ae8c518bc-c4-isolated-format-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a29c487340-d253-80df\",\n    \"request_digest\": \"3c245294c3205a6df9a6b8e155d45d4db2bd7b31d93e5867f82c0413404e74dd\",\n    \"request_fingerprint\": 4333679540319574637,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29c487340-d253-80df\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 10168,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a29c487340-d253-80df\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797918324847,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29c487340-d253-80df\",\n  \"launch_nonce\": \"c226faf90a2b4de78ae475d5456ce912\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 175,\n      \"stored\": 175\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "output": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29c487340-d253-80df\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22726f6f74223a20222f707269766174652f746d702f68657074612d72696467652d726561646f75742d61727469666163742d76332d6430316165386335313862632d7631222c2022746f6f6c223a202272757374666d7420312e392e302d737461626c6520286163363866616132306320323032362d30352d323529222c202266696c6573223a2031382c2022616c6c5f666f726d61747465725f657869745f7a65726f223a20747275657d0a\",\n    \"eof\": true,\n    \"next_offset\": 175,\n    \"offset\": 0,\n    \"size\": 175,\n    \"text\": \"{\\\"root\\\": \\\"/private/tmp/hepta-ridge-readout-artifact-v3-d01ae8c518bc-v1\\\", \\\"tool\\\": \\\"rustfmt 1.9.0-stable (ac68faa20c 2026-05-25)\\\", \\\"files\\\": 18, \\\"all_formatter_exit_zero\\\": true}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "optional_help_probe": {
+    "job_id": "1a29c449b15-d253-808e",
+    "exit_code": 1,
+    "reason": "rustfmt --config-help is not recognized; this was not compilation",
+    "following_help_job": "1a29c468384-d253-80b0"
+  }
+}

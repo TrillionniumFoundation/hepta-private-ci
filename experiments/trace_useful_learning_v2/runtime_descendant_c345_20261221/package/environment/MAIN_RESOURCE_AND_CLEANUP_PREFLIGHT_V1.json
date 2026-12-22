@@ -1,0 +1,145 @@
+{
+  "schema": "hepta.new-descendant-work-resource-preflight.v1",
+  "at_unix": 1797919380.570612,
+  "new_scope": "independent C3 C4 C5 source, not the cancelled ROG gate",
+  "source": "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc/source",
+  "hardware": {
+    "args": [
+      "/usr/sbin/sysctl",
+      "hw.ncpu",
+      "hw.memsize",
+      "vm.loadavg",
+      "vm.swapusage"
+    ],
+    "exit_code": 0,
+    "stdout": "hw.ncpu: 10\nhw.memsize: 34359738368\nvm.loadavg: { 23.50 23.44 24.22 }\nvm.swapusage: total = 5120.00M  used = 3484.31M  free = 1635.69M  (encrypted)\n",
+    "stderr": ""
+  },
+  "memory": {
+    "args": [
+      "/usr/bin/vm_stat"
+    ],
+    "exit_code": 0,
+    "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4193.\nPages active:                                 675387.\nPages inactive:                               607358.\nPages speculative:                             73743.\nPages throttled:                                   0.\nPages wired down:                             299163.\nPages purgeable:                                4060.\n\"Translation faults\":                    23689871700.\nPages copy-on-write:                      1715106962.\nPages zero filled:                       10050214234.\nPages reactivated:                         268630255.\nPages purged:                               16339758.\nFile-backed pages:                            500601.\nAnonymous pages:                              855887.\nPages stored in compressor:                  1474586.\nPages occupied by compressor:                 380967.\nDecompressions:                            259886205.\nCompressions:                              299496033.\nPageins:                                   876045592.\nPageouts:                                    6248459.\nSwapins:                                     2036808.\nSwapouts:                                    3096541.\nPages tagged:                                 281444.\nPages tagged resident:                        193453.\nPages tagged compressed:                       87991.\nPages tag-storage:                             65536.\nPages tag-storage holding tags:                10773.\nPages tag-storage free:                          152.\nPages tag-storage non-tag pageable:            54451.\nPages tag-storage non-tag wired:                 160.\nBytes of compressed tags:                   12373440.\nTagged compressions:                        11919616.\nTagged decompressions:                      11478535.\n",
+    "stderr": ""
+  },
+  "disk": {
+    "args": [
+      "/bin/df",
+      "-Pk",
+      "/private/tmp/hepta-ridge-descendant-combination-d01ae8c518bc"
+    ],
+    "exit_code": 0,
+    "stdout": "Filesystem   1024-blocks      Used Available Capacity  Mounted on\n/dev/disk3s5   971298980 625421204 315486212    67%    /System/Volumes/Data\n",
+    "stderr": ""
+  },
+  "prior_cleanup_markers": [
+    {
+      "path": "/private/tmp/hepta-fixed-anchor-state-d01ae8c518bc/GENERATED_BUILD_OUTPUT_RETIRED_795c.json",
+      "bytes": 490,
+      "sha256": "ba987f5b9910f1ae3b48994d6b327018583b1adf5c8eb930dfbef3bf96b11820",
+      "text": "{\n  \"time\": 1797911716.489802,\n  \"reason\": \"User requested direct source-only cleanup. This closed regenerable Rust target was retired after process/FD/inode checks. Source, Git refs, source patches, drivers and true existing results remain. No test pass is implied.\",\n  \"retired_target\": \"/private/tmp/hepta-fixed-anchor-state-d01ae8c518bc/target-rust196-macos/debug\",\n  \"source_proof\": \"/Users/qianqi/.local/state/manual-cleanup-795c-mac-tmp/closed-fixed-anchor-refill335-manifest.json\"\n}"
+    },
+    {
+      "path": "/private/tmp/hepta-linux-combination-evidence-d01ae8c518bc/rog-v1/linux-combination-rog-cancelled-v1/diagnostics/cancelled-v3/GENERATED_BUILD_RETIRED_795c.json",
+      "bytes": 667,
+      "sha256": "490e5cd01d11cb1a338e7cc9cc2f2794f7b29bfb19bc2800e6934166df16ff7f",
+      "text": "{\n  \"schema\": \"generated-cargo-retirement/795c\",\n  \"time\": 1797912467.586523,\n  \"retired_path\": \"/home/qian-qi/hepta-linux-combination-d01ae8c518bc-rog-v1/target-linux-rust196/debug\",\n  \"reason\": \"User directed disk cleanup; reproducible compiler outputs retired. This is not a passing validation result.\",\n  \"independent_job_terminal_proof\": \"/home/qian-qi/.local/state/manual-cleanup-795c-rog/independent-validations344-terminal.json\",\n  \"source_inputs_drivers_and_reports\": \"Preserved in original parent workspace; no source or Git modification.\",\n  \"manifest\": \"/home/qian-qi/.local/state/manual-cleanup-795c-rog/closed-independent-validations344-manifest.json\"\n}"
+    }
+  ],
+  "new_scope_retirement_markers": [
+    "/private/tmp/hepta-ridge-runtime-owner-d01ae8c518bc/GENERATED_BUILD_OUTPUT_RETIRED_795c.json"
+  ],
+  "candidate_reusable_target": "/private/tmp/hepta-ridge-runtime-owner-d01ae8c518bc/target-9c-rust196-main",
+  "candidate_target_exists": true,
+  "actual_build_processes": [
+    "28629 28604 SN     0.0  19312 /opt/homebrew/bin/cargo-nextest",
+    "28632 28629 SN     0.5 291088 /Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/cargo",
+    "33591 28632 UN    30.1 255264 rustc",
+    "33606 28632 RN    42.0 176048 rustc"
+  ],
+  "tools": {
+    "rustc": {
+      "path": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustc",
+      "sha256": "c5922366bfe3d6d028a65d626f4e629b3adad066995cf0b60c8a4b617bba5ffe",
+      "bytes": 412504,
+      "version": {
+        "args": [
+          "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustc",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\n",
+        "stderr": ""
+      }
+    },
+    "cargo": {
+      "path": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/cargo",
+      "sha256": "fec239e6b74df873f54ef52912bfcfcc8d8414bc14a7ae1e0be80460bae72841",
+      "bytes": 31817288,
+      "version": {
+        "args": [
+          "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/cargo",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "cargo 1.96.0 (30a34c682 2026-05-25)\n",
+        "stderr": ""
+      }
+    },
+    "rustfmt": {
+      "path": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustfmt",
+      "sha256": "d3bf25e0aef37bbe0951090017f8c1f913cf5ac50e8108747c6e704c2ac1f8b9",
+      "bytes": 4476072,
+      "version": {
+        "args": [
+          "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustfmt",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "rustfmt 1.9.0-stable (ac68faa20c 2026-05-25)\n",
+        "stderr": ""
+      }
+    },
+    "just": {
+      "path": "/opt/homebrew/bin/just",
+      "sha256": "bf4c17d493fcae13994243c3626d5a8272d7fb093c43881a7e3a9c697d80d213",
+      "bytes": 5110880,
+      "version": {
+        "args": [
+          "/opt/homebrew/bin/just",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "just 1.58.0\n",
+        "stderr": ""
+      }
+    },
+    "nextest": {
+      "path": "/opt/homebrew/bin/cargo-nextest",
+      "sha256": "e75586399603768dc2915eb8f3280dad91ce27befaad26fdf5c54d1604d55949",
+      "bytes": 22411056,
+      "version": {
+        "args": [
+          "/opt/homebrew/bin/cargo-nextest",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "cargo-nextest 0.9.146\nrelease: 0.9.146\nhost: aarch64-apple-darwin\n",
+        "stderr": ""
+      }
+    }
+  },
+  "environment_inherited": {
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null,
+    "RUSTC_WRAPPER": null,
+    "RUSTC_WORKSPACE_WRAPPER": null,
+    "CARGO_BUILD_TARGET": null,
+    "CARGO_INCREMENTAL": null,
+    "CARGO_PROFILE_DEV_OPT_LEVEL": null,
+    "CARGO_PROFILE_DEV_DEBUG": null,
+    "CARGO_PROFILE_TEST_OPT_LEVEL": null,
+    "CARGO_PROFILE_TEST_DEBUG": null
+  }
+}

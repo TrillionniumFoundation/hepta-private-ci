@@ -13,22 +13,39 @@ use codex_hepta_types::StableId;
 use std::sync::Arc;
 use tracing::Instrument;
 
+#[path = "shared_ridge_readout_cold.rs"]
+mod cold;
 #[path = "shared_ridge_readout_files.rs"]
 mod files;
+#[path = "shared_ridge_readout_fit.rs"]
+mod fit;
 #[path = "shared_ridge_readout_journal.rs"]
 mod journal;
+#[path = "shared_ridge_readout_publication.rs"]
+mod publication;
 #[path = "shared_ridge_readout_state.rs"]
 mod state;
 #[path = "shared_ridge_readout_types.rs"]
 mod types;
+pub use cold::LoadedSharedRidgeReadoutCandidateV3;
+pub use fit::RidgeReadoutFitBindingV1;
+pub use fit::RidgeReadoutFitBudgetV1;
+pub use fit::RidgeReadoutFitCostV1;
+pub use fit::RidgeReadoutFitErrorV1;
+pub use fit::RidgeReadoutFittedCandidateV1;
 use journal::Journal;
+pub use publication::RidgeReadoutPublicationErrorV3;
+pub use publication::SharedRidgeReadoutBuildOutcomeV3;
+pub use publication::SharedRidgeReadoutCandidateV3;
 use state::Event;
 use state::Query;
 pub use types::*;
 type Error = RidgeReadoutErrorV1;
 
 /// The owner holds the actual owner-loaded g2 model and executes its native
-/// head, not a manifest-only token. No g3 fit/publish/adopt entry exists here.
+/// head, not a manifest-only token. Private fitting and publication modules
+/// preserve current source checks; publication alone never installs g3.
+/// A registered native owner is required to adopt and continue serving g3.
 pub struct RidgeReadoutSlotV1 {
     host: AgentdSharedReplayHostV1,
     parent: Option<CurrentPublishedRidgeParent>,
@@ -82,6 +99,9 @@ impl AgentdSharedReplayHostV1 {
             action_width: parent.head.action_width(),
         };
         let mut journal = Journal::open(files, &slot_id, Some(&binding))?;
+        if journal.state.registration.is_some() {
+            return Err(Error::RegisteredOwnerRequired);
+        }
         if journal.state.epoch == 0 {
             journal.reserve(2)?;
             journal.append(Event::Bootstrap, 1)?;
@@ -339,3 +359,22 @@ impl RidgeReadoutSlotV1 {
         self.version()
     }
 }
+
+#[path = "shared_ridge_readout_adoption.rs"]
+mod adoption;
+#[path = "shared_ridge_readout_registered_execution.rs"]
+mod registered_execution;
+#[path = "shared_ridge_readout_registered_recovery.rs"]
+mod registered_recovery;
+#[path = "shared_ridge_readout_registered_training.rs"]
+mod registered_training;
+#[path = "shared_ridge_readout_registration.rs"]
+mod registration;
+#[path = "shared_ridge_readout_registration_records.rs"]
+mod registration_records;
+#[path = "shared_ridge_readout_registration_types.rs"]
+mod registration_types;
+pub use registration_types::RegisteredRidgeReadoutErrorV1;
+pub use registration_types::RegisteredRidgeReadoutOwnerV1;
+pub use registration_types::RegisteredRidgeReadoutVersionV1;
+pub use registration_types::RidgeReadoutRegistrationIdentityV1;
