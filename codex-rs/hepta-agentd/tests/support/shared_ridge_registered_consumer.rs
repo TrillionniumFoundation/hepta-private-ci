@@ -33,9 +33,7 @@ pub(super) async fn recover(root: &Path, scenario: &str) {
         value["journal_prefix_digest"].as_str().unwrap()
     );
 
-    let ledger_files = ManuallyDrop::new(Fixture {
-        root: path("ledger_root"),
-    });
+    let ledger_files = Fixture::reopen(path("ledger_root"));
     let witness = LedgerWitnessStore::recover(
         ledger_files.file("witness"),
         digest("production-ledger-binding"),

@@ -106,7 +106,7 @@ fn trust_root_key() -> SigningKey {
     SigningKey::from_bytes(&[99; 32])
 }
 
-pub(super) fn activated_trust() -> ActivatedLearningTrustV1 {
+pub(super) fn signed_trust_fixture() -> (LearningTrustRootV1, SignedLearningTrustDistributionV1) {
     let root_key = trust_root_key();
     let root = LearningTrustRootV1 {
         root_id: id("learning-root"),
@@ -129,6 +129,11 @@ pub(super) fn activated_trust() -> ActivatedLearningTrustV1 {
         signature: [0; 64],
     };
     signed.signature = root_key.sign(&signed.signing_bytes().unwrap()).to_bytes();
+    (root, signed)
+}
+
+pub(super) fn activated_trust() -> ActivatedLearningTrustV1 {
+    let (root, signed) = signed_trust_fixture();
     activate_learning_trust(&root, signed, /*previous*/ None, /*now*/ 50).unwrap()
 }
 
@@ -173,7 +178,7 @@ pub(super) struct Fixture {
     #[cfg(windows)]
     directory_handle: File,
     // Fields drop in declaration order, closing the retained handle before cleanup.
-    _temporary: tempfile::TempDir,
+    _temporary: Option<tempfile::TempDir>,
 }
 
 impl Fixture {
@@ -201,7 +206,25 @@ impl Fixture {
             root,
             #[cfg(windows)]
             directory_handle,
-            _temporary: temporary,
+            _temporary: Some(temporary),
+        }
+    }
+
+    /// Reopen the producer's existing owner files without taking cleanup ownership.
+    #[allow(
+        dead_code,
+        reason = "shared fixture is also included by creation-only tests"
+    )]
+    pub(super) fn reopen(root: PathBuf) -> Self {
+        assert!(std::fs::symlink_metadata(&root).unwrap().is_dir());
+        #[cfg(windows)]
+        let directory_handle =
+            codex_utils_path::open_existing_private_state_directory(&root).unwrap();
+        Self {
+            root,
+            #[cfg(windows)]
+            directory_handle,
+            _temporary: None,
         }
     }
 

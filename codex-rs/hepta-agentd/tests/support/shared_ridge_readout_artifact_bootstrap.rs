@@ -45,10 +45,23 @@ pub(super) fn staged<T>(path: &Path, action: impl FnOnce(File) -> T) -> T {
     let temporary = path.with_extension("staged");
     let result = action(create(&temporary));
     fs::rename(temporary, path).unwrap();
-    let directory = ManuallyDrop::new(Fixture {
-        root: path.parent().unwrap().to_path_buf(),
-    })
-    .directory();
+    let parent = path.parent().unwrap();
+    #[cfg(windows)]
+    let directory = {
+        use std::os::windows::fs::OpenOptionsExt;
+        use windows_sys::Win32::Storage::FileSystem::FILE_FLAG_BACKUP_SEMANTICS;
+        use windows_sys::Win32::Storage::FileSystem::FILE_FLAG_OPEN_REPARSE_POINT;
+
+        // Match the existing fixture directory-flush contract without creating state.
+        OpenOptions::new()
+            .read(true)
+            .write(true)
+            .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT)
+            .open(parent)
+            .unwrap()
+    };
+    #[cfg(not(windows))]
+    let directory = File::open(parent).unwrap();
     sync_directory_handle(&directory).unwrap();
     result
 }

@@ -37,6 +37,8 @@ pub static CODEX_ALIASES_TEMP_DIR: Option<TestBinaryDispatchGuard> = {
 mod abort_tasks;
 mod additional_context;
 mod agent_execution;
+#[path = "agent_lifecycle_public_tests.rs"]
+mod agent_lifecycle_public;
 mod agent_websocket;
 mod agents_md;
 mod apply_patch_cli;

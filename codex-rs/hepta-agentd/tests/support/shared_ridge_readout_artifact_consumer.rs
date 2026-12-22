@@ -18,9 +18,7 @@ pub(in super::super) async fn consume(root: &Path, scenario: &str) {
         );
         path
     };
-    let ledger_files = ManuallyDrop::new(Fixture {
-        root: path("ledger_root"),
-    });
+    let ledger_files = Fixture::reopen(path("ledger_root"));
     let witness = LedgerWitnessStore::recover(
         ledger_files.file("witness"),
         digest("production-ledger-binding"),
