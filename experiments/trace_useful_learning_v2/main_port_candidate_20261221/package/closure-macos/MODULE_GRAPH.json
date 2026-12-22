@@ -1,0 +1,5558 @@
+[
+  {
+    "attributes": [
+      "allow(dead_code, reason = \"reuse existing real ledger and trust fixture\")",
+      "path = \"support/terminal_cell_owner.rs\""
+    ],
+    "group": "owner-124",
+    "line": 24,
+    "module": "support",
+    "source": "codex-rs/hepta-agentd/tests/decision_replay_binding.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/terminal_cell_owner.rs"
+  },
+  {
+    "attributes": [
+      "path = \"support/decision_replay_training.rs\""
+    ],
+    "group": "owner-124",
+    "line": 540,
+    "module": "training",
+    "source": "codex-rs/hepta-agentd/tests/decision_replay_binding.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/decision_replay_training.rs"
+  },
+  {
+    "attributes": [
+      "path = \"terminal_publication_owner.rs\""
+    ],
+    "group": "owner-124",
+    "line": 13,
+    "module": "training::publication",
+    "source": "codex-rs/hepta-agentd/tests/support/decision_replay_training.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/terminal_publication_owner.rs"
+  },
+  {
+    "attributes": [
+      "path = \"support/shared_ridge_replay.rs\""
+    ],
+    "group": "owner-124",
+    "line": 543,
+    "module": "ridge_training",
+    "source": "codex-rs/hepta-agentd/tests/decision_replay_binding.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_replay.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_fixture.rs\""
+    ],
+    "group": "owner-124",
+    "line": 15,
+    "module": "ridge_training::fixture",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_replay.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_fixture.rs"
+  },
+  {
+    "attributes": [
+      "allow(dead_code, reason = \"reuse the actual signed publication fixture\")",
+      "path = \"terminal_publication_owner.rs\""
+    ],
+    "group": "owner-124",
+    "line": 18,
+    "module": "ridge_training::publication",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_replay.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/terminal_publication_owner.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_parent.rs\""
+    ],
+    "group": "owner-124",
+    "line": 723,
+    "module": "ridge_training::published_parent",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_replay.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_parent.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_parent_fixture.rs\""
+    ],
+    "group": "owner-124",
+    "line": 7,
+    "module": "ridge_training::published_parent::parent_fixture",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_parent.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_parent_fixture.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_fixed_anchor.rs\""
+    ],
+    "group": "owner-124",
+    "line": 534,
+    "module": "ridge_training::published_parent::fixed_anchor",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_parent.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_fixed_anchor.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_descendant.rs\""
+    ],
+    "group": "owner-124",
+    "line": 537,
+    "module": "ridge_training::published_parent::descendant",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_parent.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_descendant.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_artifact_v3.rs\""
+    ],
+    "group": "owner-124",
+    "line": 652,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_descendant.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_v3.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_restore_circuit_trust.rs\""
+    ],
+    "group": "owner-124",
+    "line": 29,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::bootstrap",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_v3.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_restore_circuit_trust.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_artifact_process.rs\""
+    ],
+    "group": "owner-124",
+    "line": 31,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::process",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_v3.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_process.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_artifact_consumer.rs\""
+    ],
+    "group": "owner-124",
+    "line": 5,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::process::consumer",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_process.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_consumer.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_artifact_bootstrap.rs\""
+    ],
+    "group": "owner-124",
+    "line": 33,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::saved",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_v3.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_bootstrap.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_registered_adoption.rs\""
+    ],
+    "group": "owner-124",
+    "line": 467,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_v3.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_adoption.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_registered_cancellation.rs\""
+    ],
+    "group": "owner-124",
+    "line": 10,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::cancellation",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_adoption.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_cancellation.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_registered_fixture.rs\""
+    ],
+    "group": "owner-124",
+    "line": 12,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::native",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_adoption.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_fixture.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_registered_process.rs\""
+    ],
+    "group": "owner-124",
+    "line": 14,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::process_registered",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_adoption.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_process.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_registered_consumer.rs\""
+    ],
+    "group": "owner-124",
+    "line": 6,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::process_registered::consumer",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_process.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_consumer.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_registered_publisher.rs\""
+    ],
+    "group": "owner-124",
+    "line": 8,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::process_registered::publisher",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_process.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_publisher.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_detached_fit.rs\""
+    ],
+    "group": "owner-124",
+    "line": 476,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::detached_fit",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_adoption.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_detached_fit.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_g4_target.rs\""
+    ],
+    "group": "owner-124",
+    "line": 479,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_adoption.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_target.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_g4_sources.rs\""
+    ],
+    "group": "owner-124",
+    "line": 298,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_target.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_sources.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_g4_source_cancellation.rs\""
+    ],
+    "group": "owner-124",
+    "line": 245,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::cancellation",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_sources.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_source_cancellation.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_g4_source_failures.rs\""
+    ],
+    "group": "owner-124",
+    "line": 247,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::failures",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_sources.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_source_failures.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_g4_detached_fit.rs\""
+    ],
+    "group": "owner-124",
+    "line": 250,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_sources.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_detached_fit.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_g4_detached_failures.rs\""
+    ],
+    "group": "owner-124",
+    "line": 319,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::failures",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_detached_fit.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_detached_failures.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_g4_detached_retention.rs\""
+    ],
+    "group": "owner-124",
+    "line": 321,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::retention",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_detached_fit.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_detached_retention.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_g4_publication.rs\""
+    ],
+    "group": "owner-124",
+    "line": 228,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::retention::publication_v4",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_detached_retention.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_g4_publication_failures.rs\""
+    ],
+    "group": "owner-124",
+    "line": 162,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::retention::publication_v4::publication_failures",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication_failures.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_g4_publication_process.rs\""
+    ],
+    "group": "owner-124",
+    "line": 164,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::retention::publication_v4::publication_process",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication_process.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_g4_publication_publisher.rs\""
+    ],
+    "group": "owner-124",
+    "line": 4,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::retention::publication_v4::publication_process::publisher",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication_process.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication_publisher.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_g4_publication_consumer.rs\""
+    ],
+    "group": "owner-124",
+    "line": 6,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::retention::publication_v4::publication_process::consumer",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication_process.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication_consumer.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_g4_publication_cancellation.rs\""
+    ],
+    "group": "owner-124",
+    "line": 167,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::retention::publication_v4::publication_cancellation",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication_cancellation.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_g4_adoption.rs\""
+    ],
+    "group": "owner-124",
+    "line": 170,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::retention::publication_v4::native_g4",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_g4_adoption_failures.rs\""
+    ],
+    "group": "owner-124",
+    "line": 6,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::retention::publication_v4::native_g4::failures",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption_failures.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_g4_adoption_cancellation.rs\""
+    ],
+    "group": "owner-124",
+    "line": 8,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::retention::publication_v4::native_g4::cancellation",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption_cancellation.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_g4_adoption_process.rs\""
+    ],
+    "group": "owner-124",
+    "line": 10,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::retention::publication_v4::native_g4::process_adoption",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption_process.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_g4_adoption_publisher.rs\""
+    ],
+    "group": "owner-124",
+    "line": 4,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::retention::publication_v4::native_g4::process_adoption::publisher",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption_process.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption_publisher.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_g4_adoption_consumer.rs\""
+    ],
+    "group": "owner-124",
+    "line": 6,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::retention::publication_v4::native_g4::process_adoption::consumer",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption_process.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption_consumer.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_g4_adoption_durability.rs\""
+    ],
+    "group": "owner-124",
+    "line": 12,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::retention::publication_v4::native_g4::durability",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption_durability.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_g4_trial_binding.rs\""
+    ],
+    "group": "owner-124",
+    "line": 324,
+    "module": "ridge_training::published_parent::descendant::readout_artifact_v3::registered_adoption::g4_target::source_admission::detached_fit::trial_binding",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_detached_fit.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_trial_binding.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_fit.rs\""
+    ],
+    "group": "owner-124",
+    "line": 655,
+    "module": "ridge_training::published_parent::descendant::readout_fit",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_descendant.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_fit.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout.rs\""
+    ],
+    "group": "owner-124",
+    "line": 540,
+    "module": "ridge_training::published_parent::readout",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_parent.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout.rs"
+  },
+  {
+    "attributes": [
+      "path = \"support/shared_ridge_restore.rs\""
+    ],
+    "group": "owner-124",
+    "line": 546,
+    "module": "shared_ridge_restore",
+    "source": "codex-rs/hepta-agentd/tests/decision_replay_binding.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_restore.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_fixture.rs\""
+    ],
+    "group": "owner-124",
+    "line": 29,
+    "module": "shared_ridge_restore::fixture",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_restore.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_fixture.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_restore_publish.rs\""
+    ],
+    "group": "owner-124",
+    "line": 31,
+    "module": "shared_ridge_restore::producer",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_restore.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_restore_publish.rs"
+  },
+  {
+    "attributes": [
+      "allow(dead_code, reason = \"reuse the actual signed publication fixture\")",
+      "path = \"terminal_publication_owner.rs\""
+    ],
+    "group": "owner-124",
+    "line": 34,
+    "module": "shared_ridge_restore::publication",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_restore.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/terminal_publication_owner.rs"
+  },
+  {
+    "attributes": [
+      "path = \"support/shared_ridge_circuit.rs\""
+    ],
+    "group": "owner-124",
+    "line": 549,
+    "module": "ridge_circuit",
+    "source": "codex-rs/hepta-agentd/tests/decision_replay_binding.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_circuit.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_circuit_fixture.rs\""
+    ],
+    "group": "owner-124",
+    "line": 24,
+    "module": "ridge_circuit::fixture",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_circuit.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_circuit_fixture.rs"
+  },
+  {
+    "attributes": [
+      "allow(\n    dead_code,\n    reason = \"reuse the original numerical and actual owner fixtures\"\n)",
+      "path = \"shared_ridge_fixture.rs\""
+    ],
+    "group": "owner-124",
+    "line": 16,
+    "module": "ridge_circuit::fixture::fit",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_circuit_fixture.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_fixture.rs"
+  },
+  {
+    "attributes": [
+      "allow(\n    dead_code,\n    reason = \"reuse actual signed artifact owner, not its tabular path\"\n)",
+      "path = \"terminal_publication_owner.rs\""
+    ],
+    "group": "owner-124",
+    "line": 22,
+    "module": "ridge_circuit::fixture::publication",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_circuit_fixture.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/terminal_publication_owner.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_restore_circuit.rs\""
+    ],
+    "group": "owner-124",
+    "line": 445,
+    "module": "ridge_circuit::fixture::restore_circuit",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_circuit_fixture.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_restore_circuit.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_restore_circuit_trust.rs\""
+    ],
+    "group": "owner-124",
+    "line": 17,
+    "module": "ridge_circuit::fixture::restore_circuit::bootstrap",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_restore_circuit.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_restore_circuit_trust.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_restore_circuit_consumer.rs\""
+    ],
+    "group": "owner-124",
+    "line": 19,
+    "module": "ridge_circuit::fixture::restore_circuit::consumer",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_restore_circuit.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_restore_circuit_consumer.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_circuit_failures.rs\""
+    ],
+    "group": "owner-124",
+    "line": 27,
+    "module": "ridge_circuit::failures",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_circuit.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_circuit_failures.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_circuit_learned_abstain.rs\""
+    ],
+    "group": "owner-124",
+    "line": 481,
+    "module": "ridge_circuit::learned_abstain",
+    "source": "codex-rs/hepta-agentd/tests/support/shared_ridge_circuit.rs",
+    "target": "codex-rs/hepta-agentd/tests/support/shared_ridge_circuit_learned_abstain.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 7,
+    "module": "app_runtime",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/app_runtime.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 8,
+    "module": "authbus_checkpoint",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/authbus_checkpoint.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 9,
+    "module": "authbus_dispatch",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/authbus_dispatch.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 10,
+    "module": "authbus_ingress",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/authbus_ingress.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 11,
+    "module": "authbus_trust",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/authbus_trust.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 12,
+    "module": "automation",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/automation.rs"
+  },
+  {
+    "attributes": [
+      "path = \"automation_service.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 477,
+    "module": "automation::service",
+    "source": "codex-rs/hepta-agentd/src/automation.rs",
+    "target": "codex-rs/hepta-agentd/src/automation_service.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 13,
+    "module": "automation_effect_host",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/automation_effect_host.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 14,
+    "module": "automation_recovery",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/automation_recovery.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 15,
+    "module": "browser_servo",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/browser_servo.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 16,
+    "module": "cell_split_owner",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/cell_split_owner.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 17,
+    "module": "client",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/client.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 18,
+    "module": "cognitive_context",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/cognitive_context.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cognitive_context_core.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 36,
+    "module": "cognitive_context::core",
+    "source": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+    "target": "codex-rs/hepta-agentd/src/cognitive_context_core.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 19,
+    "module": "cognitive_ranker",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/cognitive_ranker.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 20,
+    "module": "cognitive_retrieval_context",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/cognitive_retrieval_context.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 21,
+    "module": "cognitive_retrieval_learning",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 22,
+    "module": "compaction_checkpoint_host",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 23,
+    "module": "config",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/config.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 24,
+    "module": "control",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/control.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 25,
+    "module": "cross_owner_terminal",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/cross_owner_terminal.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cross_owner_terminal_validation.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 33,
+    "module": "cross_owner_terminal::validation",
+    "source": "codex-rs/hepta-agentd/src/cross_owner_terminal.rs",
+    "target": "codex-rs/hepta-agentd/src/cross_owner_terminal_validation.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cross_owner_terminal_preview.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 244,
+    "module": "cross_owner_terminal::preview",
+    "source": "codex-rs/hepta-agentd/src/cross_owner_terminal.rs",
+    "target": "codex-rs/hepta-agentd/src/cross_owner_terminal_preview.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 26,
+    "module": "cross_owner_terminal_relation",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/cross_owner_terminal_relation.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 27,
+    "module": "error",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/error.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 28,
+    "module": "event_buffer",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/event_buffer.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 29,
+    "module": "evidence_frontier",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/evidence_frontier.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 30,
+    "module": "evidence_host",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/evidence_host.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 31,
+    "module": "evidence_trust",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/evidence_trust.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 32,
+    "module": "hcsn_pen_model",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/hcsn_pen_model.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 33,
+    "module": "intelligence_ingress",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/intelligence_ingress.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 34,
+    "module": "intelligence_product",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/intelligence_product.rs"
+  },
+  {
+    "attributes": [
+      "path = \"intelligence_evaluation.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 30,
+    "module": "intelligence_product::evaluation",
+    "source": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+    "target": "codex-rs/hepta-agentd/src/intelligence_evaluation.rs"
+  },
+  {
+    "attributes": [
+      "path = \"intelligence_product_runner.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 631,
+    "module": "intelligence_product::runner",
+    "source": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+    "target": "codex-rs/hepta-agentd/src/intelligence_product_runner.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 35,
+    "module": "intuition_policy",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/intuition_policy.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 36,
+    "module": "intuition_policy_service",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/intuition_policy_service.rs"
+  },
+  {
+    "attributes": [
+      "path = \"intuition_policy_admission.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 27,
+    "module": "intuition_policy_service::admission",
+    "source": "codex-rs/hepta-agentd/src/intuition_policy_service.rs",
+    "target": "codex-rs/hepta-agentd/src/intuition_policy_admission.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 37,
+    "module": "intuition_policy_serving",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/intuition_policy_serving.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 38,
+    "module": "lane_b_runtime",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/lane_b_runtime.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 39,
+    "module": "neuron_runtime",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/neuron_runtime.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 42,
+    "module": "objective_input_replay",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/objective_input_replay.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 43,
+    "module": "objective_runtime",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/objective_runtime.rs"
+  },
+  {
+    "attributes": [
+      "path = \"objective_input.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 56,
+    "module": "objective_runtime::input",
+    "source": "codex-rs/hepta-agentd/src/objective_runtime.rs",
+    "target": "codex-rs/hepta-agentd/src/objective_input.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 44,
+    "module": "plasticity_anchor_journal",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/plasticity_anchor_journal.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 45,
+    "module": "plasticity_host",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/plasticity_host.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 46,
+    "module": "plasticity_learning_producer",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 47,
+    "module": "plasticity_owner_evidence",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 48,
+    "module": "plasticity_process_bootstrap",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs"
+  },
+  {
+    "attributes": [
+      "path = \"neuron_chain_recovery.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 65,
+    "module": "plasticity_process_bootstrap::neuron_chain_recovery",
+    "source": "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs",
+    "target": "codex-rs/hepta-agentd/src/neuron_chain_recovery.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 49,
+    "module": "plasticity_runtime",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/plasticity_runtime.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 50,
+    "module": "production_writer_host",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/production_writer_host.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 51,
+    "module": "prompt_runtime",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/prompt_runtime.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 52,
+    "module": "qualification_writer",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/qualification_writer.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 53,
+    "module": "runtime",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/runtime.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 54,
+    "module": "runtime_tasks",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/runtime_tasks.rs"
+  },
+  {
+    "attributes": [
+      "path = \"runtime_service_generations.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 27,
+    "module": "runtime_tasks::service_generations",
+    "source": "codex-rs/hepta-agentd/src/runtime_tasks.rs",
+    "target": "codex-rs/hepta-agentd/src/runtime_service_generations.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 55,
+    "module": "shared_ridge_cell",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_cell.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 56,
+    "module": "shared_ridge_circuit",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_circuit.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 57,
+    "module": "shared_ridge_circuit_binding",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_circuit_binding.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 58,
+    "module": "shared_ridge_circuit_error",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_circuit_error.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 59,
+    "module": "shared_ridge_circuit_execution",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_circuit_execution.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 60,
+    "module": "shared_ridge_circuit_receipt",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_circuit_receipt.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 61,
+    "module": "shared_ridge_continuation_sources",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_fixed_anchor_state.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 26,
+    "module": "shared_ridge_continuation_sources::fixed_anchor",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_fixed_anchor_codec.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 26,
+    "module": "shared_ridge_continuation_sources::fixed_anchor::codec",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_codec.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_descendant_sources.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 28,
+    "module": "shared_ridge_continuation_sources::fixed_anchor::descendant_sources",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_restore.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 33,
+    "module": "shared_ridge_continuation_sources::fixed_anchor::descendant_sources::readout_restore",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_restore.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_restore_codec.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 28,
+    "module": "shared_ridge_continuation_sources::fixed_anchor::descendant_sources::readout_restore::codec",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout_restore.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_restore_codec.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_g4_sources.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 394,
+    "module": "shared_ridge_continuation_sources::fixed_anchor::descendant_sources::g4_sources",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_g4_sources.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_cold.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 388,
+    "module": "shared_ridge_continuation_sources::fixed_anchor::descendant_sources::g4_sources::cold_v4",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_g4_sources.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_cold.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_restore.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 390,
+    "module": "shared_ridge_continuation_sources::fixed_anchor::descendant_sources::g4_sources::restore_v4",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_g4_sources.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_restore.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_restore_codec.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 25,
+    "module": "shared_ridge_continuation_sources::fixed_anchor::descendant_sources::g4_sources::restore_v4::codec",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_restore.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_restore_codec.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 62,
+    "module": "shared_ridge_descendant_target",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_descendant_target.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 63,
+    "module": "shared_ridge_error",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_error.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 64,
+    "module": "shared_ridge_parent",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_parent.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 65,
+    "module": "shared_ridge_profile",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_profile.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 66,
+    "module": "shared_ridge_publication",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_publication.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 67,
+    "module": "shared_ridge_restore",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_restore.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 68,
+    "module": "shared_ridge_restore_codec",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_restore_codec.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 69,
+    "module": "shared_ridge_restore_types",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_restore_types.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 70,
+    "module": "shared_ridge_rows",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_rows.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 71,
+    "module": "shared_ridge_source",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_source.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 72,
+    "module": "shared_terminal_cell",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_terminal_bound_training.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 42,
+    "module": "shared_terminal_cell::bound_training",
+    "source": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 73,
+    "module": "shared_terminal_clock",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_terminal_clock.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 74,
+    "module": "shared_terminal_publication",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_terminal_publication.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 75,
+    "module": "shared_terminal_runtime",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_terminal_pen_runtime.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 28,
+    "module": "shared_terminal_runtime::pen",
+    "source": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_terminal_pen_runtime.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_terminal_runtime_protocol.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 30,
+    "module": "shared_terminal_runtime::protocol",
+    "source": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs"
+  },
+  {
+    "attributes": [
+      "path = \"native_terminal_capture.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 40,
+    "module": "shared_terminal_runtime::native_capture",
+    "source": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+    "target": "codex-rs/hepta-agentd/src/native_terminal_capture.rs"
+  },
+  {
+    "attributes": [
+      "path = \"native_terminal_capture_protocol.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 27,
+    "module": "shared_terminal_runtime::native_capture::protocol",
+    "source": "codex-rs/hepta-agentd/src/native_terminal_capture.rs",
+    "target": "codex-rs/hepta-agentd/src/native_terminal_capture_protocol.rs"
+  },
+  {
+    "attributes": [
+      "path = \"native_terminal_capture_wire.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 31,
+    "module": "shared_terminal_runtime::native_capture::wire",
+    "source": "codex-rs/hepta-agentd/src/native_terminal_capture.rs",
+    "target": "codex-rs/hepta-agentd/src/native_terminal_capture_wire.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 76,
+    "module": "shared_terminal_source_binding",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 77,
+    "module": "state",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/state.rs"
+  },
+  {
+    "attributes": [
+      "path = \"state_control.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 31,
+    "module": "state::control",
+    "source": "codex-rs/hepta-agentd/src/state.rs",
+    "target": "codex-rs/hepta-agentd/src/state_control.rs"
+  },
+  {
+    "attributes": [
+      "doc(hidden)"
+    ],
+    "group": "agentd-production",
+    "line": 167,
+    "module": "test_support",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/test_support.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 168,
+    "module": "topology_plasticity_host",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/topology_plasticity_host.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-production",
+    "line": 380,
+    "module": "shared_ridge_readout",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_cold.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 17,
+    "module": "shared_ridge_readout::cold",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_cold.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_detached.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 19,
+    "module": "shared_ridge_readout::detached",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_detached.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_detached.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 21,
+    "module": "shared_ridge_readout::g4_detached",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_detached.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_publication.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 408,
+    "module": "shared_ridge_readout::g4_detached::publication_v4",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_detached.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_publication.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_trial_binding.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 414,
+    "module": "shared_ridge_readout::g4_detached::trial_binding",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_detached.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_trial_binding.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_files.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 27,
+    "module": "shared_ridge_readout::files",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_files.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_fit.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 29,
+    "module": "shared_ridge_readout::fit",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_fit.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_target.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 31,
+    "module": "shared_ridge_readout::g4_target",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_target.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_journal.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 34,
+    "module": "shared_ridge_readout::journal",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_journal.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_publication.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 36,
+    "module": "shared_ridge_readout::publication",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_publication.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_state.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 38,
+    "module": "shared_ridge_readout::state",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_state.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_adoption_records.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 40,
+    "module": "shared_ridge_readout::g4_adoption_records",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_adoption_records.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_adoption.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 42,
+    "module": "shared_ridge_readout::g4_adoption",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_adoption.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_execution.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 44,
+    "module": "shared_ridge_readout::g4_execution",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_execution.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_recovery.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 46,
+    "module": "shared_ridge_readout::g4_recovery",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_recovery.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_types.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 48,
+    "module": "shared_ridge_readout::types",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_types.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_adoption.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 385,
+    "module": "shared_ridge_readout::adoption",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_adoption.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_registered_execution.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 387,
+    "module": "shared_ridge_readout::registered_execution",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_registered_execution.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_registered_recovery.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 389,
+    "module": "shared_ridge_readout::registered_recovery",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_registered_recovery.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_registered_training.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 391,
+    "module": "shared_ridge_readout::registered_training",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_registered_training.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_registration.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 393,
+    "module": "shared_ridge_readout::registration",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_registration.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_registration_records.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 395,
+    "module": "shared_ridge_readout::registration_records",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_registration_records.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_registration_types.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 397,
+    "module": "shared_ridge_readout::registration_types",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_registration_types.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_sources.rs\""
+    ],
+    "group": "agentd-production",
+    "line": 404,
+    "module": "shared_ridge_readout::g4_sources",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_sources.rs"
+  },
+  {
+    "attributes": [
+      "forbid(unsafe_code)"
+    ],
+    "group": "intelligence-production",
+    "line": 9,
+    "module": "cell_ridge_artifact",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/cell_ridge_artifact.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_ridge_artifact_owner.rs\""
+    ],
+    "group": "intelligence-production",
+    "line": 28,
+    "module": "cell_ridge_artifact::owner",
+    "source": "codex-rs/hepta-intelligence/src/cell_ridge_artifact.rs",
+    "target": "codex-rs/hepta-intelligence/src/cell_ridge_artifact_owner.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_ridge_readout_artifact_v3.rs\""
+    ],
+    "group": "intelligence-production",
+    "line": 30,
+    "module": "cell_ridge_artifact::readout_v3",
+    "source": "codex-rs/hepta-intelligence/src/cell_ridge_artifact.rs",
+    "target": "codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_v3.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_ridge_readout_artifact_owner_v3.rs\""
+    ],
+    "group": "intelligence-production",
+    "line": 25,
+    "module": "cell_ridge_artifact::readout_v3::owner",
+    "source": "codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_v3.rs",
+    "target": "codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_owner_v3.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_ridge_readout_artifact_v4.rs\""
+    ],
+    "group": "intelligence-production",
+    "line": 32,
+    "module": "cell_ridge_artifact::readout_v4",
+    "source": "codex-rs/hepta-intelligence/src/cell_ridge_artifact.rs",
+    "target": "codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_v4.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_ridge_readout_artifact_owner_v4.rs\""
+    ],
+    "group": "intelligence-production",
+    "line": 22,
+    "module": "cell_ridge_artifact::readout_v4::owner",
+    "source": "codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_v4.rs",
+    "target": "codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_owner_v4.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_ridge_artifact_v2.rs\""
+    ],
+    "group": "intelligence-production",
+    "line": 42,
+    "module": "cell_ridge_artifact::sources",
+    "source": "codex-rs/hepta-intelligence/src/cell_ridge_artifact.rs",
+    "target": "codex-rs/hepta-intelligence/src/cell_ridge_artifact_v2.rs"
+  },
+  {
+    "attributes": [
+      "allow(clippy::large_enum_variant)"
+    ],
+    "group": "intelligence-production",
+    "line": 35,
+    "module": "canonical",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/canonical.rs"
+  },
+  {
+    "attributes": [
+      "path = \"canonical_continuation.rs\""
+    ],
+    "group": "intelligence-production",
+    "line": 665,
+    "module": "canonical::continuation",
+    "source": "codex-rs/hepta-intelligence/src/canonical.rs",
+    "target": "codex-rs/hepta-intelligence/src/canonical_continuation.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-production",
+    "line": 70,
+    "module": "cell_circuit_route",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/cell_circuit_route.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-production",
+    "line": 71,
+    "module": "evaluated_shadow",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/evaluated_shadow.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-production",
+    "line": 72,
+    "module": "ndu_stochastic_admission",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-production",
+    "line": 73,
+    "module": "neuron_observation",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/neuron_observation.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-production",
+    "line": 74,
+    "module": "neuron_runtime",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/neuron_runtime.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-production",
+    "line": 75,
+    "module": "outcome_credit_v2",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-production",
+    "line": 95,
+    "module": "objective_run",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/objective_run.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-production",
+    "line": 107,
+    "module": "plasticity_product",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/plasticity_product.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-production",
+    "line": 123,
+    "module": "topology_canary_product",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/topology_canary_product.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-production",
+    "line": 124,
+    "module": "topology_product",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/topology_product.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-production",
+    "line": 140,
+    "module": "intuition_qualification",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/intuition_qualification.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-production",
+    "line": 141,
+    "module": "intuition_qualification_v3",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-production",
+    "line": 162,
+    "module": "capability_snapshot",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/capability_snapshot.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-production",
+    "line": 171,
+    "module": "prompt_pipeline",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/prompt_pipeline.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-production",
+    "line": 185,
+    "module": "ndu_snapshot",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/ndu_snapshot.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-production",
+    "line": 186,
+    "module": "pipeline_v2",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/pipeline_v2.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-production",
+    "line": 187,
+    "module": "pipeline_v3",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/pipeline_v3.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-production",
+    "line": 188,
+    "module": "prompt_delivery",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/prompt_delivery.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-production",
+    "line": 205,
+    "module": "pipeline",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/pipeline.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-production",
+    "line": 224,
+    "module": "vertical",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/vertical.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 18,
+    "module": "cell",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 19,
+    "module": "cell_batch",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_batch.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 20,
+    "module": "cell_binding",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_binding.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 21,
+    "module": "cell_evidence",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_evidence.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 22,
+    "module": "cell_head",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_head.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 23,
+    "module": "cell_inference",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_inference.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 24,
+    "module": "cell_journal",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_journal.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_journal_export.rs\""
+    ],
+    "group": "neuron-production",
+    "line": 30,
+    "module": "cell_journal::export",
+    "source": "codex-rs/hepta-neuron/src/cell_journal.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_journal_export.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_journal_history.rs\""
+    ],
+    "group": "neuron-production",
+    "line": 33,
+    "module": "cell_journal::history",
+    "source": "codex-rs/hepta-neuron/src/cell_journal.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_journal_history.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_journal_readback.rs\""
+    ],
+    "group": "neuron-production",
+    "line": 39,
+    "module": "cell_journal::readback",
+    "source": "codex-rs/hepta-neuron/src/cell_journal.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_journal_readback.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 25,
+    "module": "cell_journal_codec",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_journal_codec.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 26,
+    "module": "cell_owner",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_owner.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 27,
+    "module": "cell_population",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_population.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_population_staged.rs\""
+    ],
+    "group": "neuron-production",
+    "line": 185,
+    "module": "cell_population::staged",
+    "source": "codex-rs/hepta-neuron/src/cell_population.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_population_staged.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 28,
+    "module": "cell_ridge_update",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_ridge_update.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 31,
+    "module": "cell_types",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_types.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 32,
+    "module": "cell_update",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_update.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 33,
+    "module": "continuous_time",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/continuous_time.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 34,
+    "module": "deletion",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/deletion.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 35,
+    "module": "fixed_anchor_readout",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/fixed_anchor_readout.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 36,
+    "module": "fixed_anchor_readout_g4",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/fixed_anchor_readout_g4.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 37,
+    "module": "hcsn_pen_phase",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 38,
+    "module": "hcsn_qvi",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/hcsn_qvi.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 39,
+    "module": "hcsn_shadow_readout",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/hcsn_shadow_readout.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 40,
+    "module": "head_learning_contract",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/head_learning_contract.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 41,
+    "module": "head_payload",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/head_payload.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 42,
+    "module": "head_ridge",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/head_ridge.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 43,
+    "module": "inference_control",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/inference_control.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 44,
+    "module": "journal",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/journal.rs"
+  },
+  {
+    "attributes": [
+      "path = \"journal_bootstrap.rs\""
+    ],
+    "group": "neuron-production",
+    "line": 25,
+    "module": "journal::bootstrap",
+    "source": "codex-rs/hepta-neuron/src/journal.rs",
+    "target": "codex-rs/hepta-neuron/src/journal_bootstrap.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 45,
+    "module": "journal_lock",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/journal_lock.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 46,
+    "module": "memory_model",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/memory_model.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 47,
+    "module": "metrics",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/metrics.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 48,
+    "module": "multimodal_stem",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/multimodal_stem.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 49,
+    "module": "plasticity",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/plasticity.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 18,
+    "module": "plasticity::real_time_credit",
+    "source": "codex-rs/hepta-neuron/src/plasticity.rs",
+    "target": "codex-rs/hepta-neuron/src/plasticity/real_time_credit.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 19,
+    "module": "plasticity::temporal_credit",
+    "source": "codex-rs/hepta-neuron/src/plasticity.rs",
+    "target": "codex-rs/hepta-neuron/src/plasticity/temporal_credit.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 50,
+    "module": "population_v2",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/population_v2.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 51,
+    "module": "protocol",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/protocol.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 52,
+    "module": "qualification",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/qualification.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 53,
+    "module": "runtime",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/runtime.rs"
+  },
+  {
+    "attributes": [
+      "path = \"runtime_bound.rs\""
+    ],
+    "group": "neuron-production",
+    "line": 20,
+    "module": "runtime::bound",
+    "source": "codex-rs/hepta-neuron/src/runtime.rs",
+    "target": "codex-rs/hepta-neuron/src/runtime_bound.rs"
+  },
+  {
+    "attributes": [
+      "path = \"runtime_output.rs\""
+    ],
+    "group": "neuron-production",
+    "line": 23,
+    "module": "runtime::output",
+    "source": "codex-rs/hepta-neuron/src/runtime.rs",
+    "target": "codex-rs/hepta-neuron/src/runtime_output.rs"
+  },
+  {
+    "attributes": [
+      "path = \"runtime_prepared.rs\""
+    ],
+    "group": "neuron-production",
+    "line": 25,
+    "module": "runtime::prepared",
+    "source": "codex-rs/hepta-neuron/src/runtime.rs",
+    "target": "codex-rs/hepta-neuron/src/runtime_prepared.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 54,
+    "module": "runtime_binding",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/runtime_binding.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 55,
+    "module": "runtime_types",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/runtime_types.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 56,
+    "module": "shared_encoder",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/shared_encoder.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 57,
+    "module": "sparse",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/sparse.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 58,
+    "module": "task_head_native",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/task_head_native.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 59,
+    "module": "weight_edit",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/weight_edit.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 60,
+    "module": "witness",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/witness.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-production",
+    "line": 306,
+    "module": "cell_split",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_split.rs"
+  },
+  {
+    "attributes": [],
+    "group": "ledger-production",
+    "line": 14,
+    "module": "causal_v2",
+    "source": "codex-rs/hepta-learning-ledger/src/lib.rs",
+    "target": "codex-rs/hepta-learning-ledger/src/causal_v2.rs"
+  },
+  {
+    "attributes": [],
+    "group": "ledger-production",
+    "line": 15,
+    "module": "checkpoint",
+    "source": "codex-rs/hepta-learning-ledger/src/lib.rs",
+    "target": "codex-rs/hepta-learning-ledger/src/checkpoint.rs"
+  },
+  {
+    "attributes": [],
+    "group": "ledger-production",
+    "line": 16,
+    "module": "dataset_receipt_v3",
+    "source": "codex-rs/hepta-learning-ledger/src/lib.rs",
+    "target": "codex-rs/hepta-learning-ledger/src/dataset_receipt_v3.rs"
+  },
+  {
+    "attributes": [],
+    "group": "ledger-production",
+    "line": 17,
+    "module": "durable",
+    "source": "codex-rs/hepta-learning-ledger/src/lib.rs",
+    "target": "codex-rs/hepta-learning-ledger/src/durable.rs"
+  },
+  {
+    "attributes": [],
+    "group": "ledger-production",
+    "line": 18,
+    "module": "durable_codec",
+    "source": "codex-rs/hepta-learning-ledger/src/lib.rs",
+    "target": "codex-rs/hepta-learning-ledger/src/durable_codec.rs"
+  },
+  {
+    "attributes": [],
+    "group": "ledger-production",
+    "line": 19,
+    "module": "durable_lock",
+    "source": "codex-rs/hepta-learning-ledger/src/lib.rs",
+    "target": "codex-rs/hepta-learning-ledger/src/durable_lock.rs"
+  },
+  {
+    "attributes": [],
+    "group": "ledger-production",
+    "line": 20,
+    "module": "error",
+    "source": "codex-rs/hepta-learning-ledger/src/lib.rs",
+    "target": "codex-rs/hepta-learning-ledger/src/error.rs"
+  },
+  {
+    "attributes": [],
+    "group": "ledger-production",
+    "line": 21,
+    "module": "journal",
+    "source": "codex-rs/hepta-learning-ledger/src/lib.rs",
+    "target": "codex-rs/hepta-learning-ledger/src/journal.rs"
+  },
+  {
+    "attributes": [],
+    "group": "ledger-production",
+    "line": 22,
+    "module": "ledger",
+    "source": "codex-rs/hepta-learning-ledger/src/lib.rs",
+    "target": "codex-rs/hepta-learning-ledger/src/ledger.rs"
+  },
+  {
+    "attributes": [],
+    "group": "ledger-production",
+    "line": 23,
+    "module": "model",
+    "source": "codex-rs/hepta-learning-ledger/src/lib.rs",
+    "target": "codex-rs/hepta-learning-ledger/src/model.rs"
+  },
+  {
+    "attributes": [],
+    "group": "ledger-production",
+    "line": 24,
+    "module": "production",
+    "source": "codex-rs/hepta-learning-ledger/src/lib.rs",
+    "target": "codex-rs/hepta-learning-ledger/src/production.rs"
+  },
+  {
+    "attributes": [
+      "path = \"historical_append.rs\""
+    ],
+    "group": "ledger-production",
+    "line": 60,
+    "module": "production::historical_append",
+    "source": "codex-rs/hepta-learning-ledger/src/production.rs",
+    "target": "codex-rs/hepta-learning-ledger/src/historical_append.rs"
+  },
+  {
+    "attributes": [],
+    "group": "ledger-production",
+    "line": 25,
+    "module": "protocol",
+    "source": "codex-rs/hepta-learning-ledger/src/lib.rs",
+    "target": "codex-rs/hepta-learning-ledger/src/protocol.rs"
+  },
+  {
+    "attributes": [],
+    "group": "ledger-production",
+    "line": 26,
+    "module": "retrieval_assignment",
+    "source": "codex-rs/hepta-learning-ledger/src/lib.rs",
+    "target": "codex-rs/hepta-learning-ledger/src/retrieval_assignment.rs"
+  },
+  {
+    "attributes": [],
+    "group": "ledger-production",
+    "line": 27,
+    "module": "run_start",
+    "source": "codex-rs/hepta-learning-ledger/src/lib.rs",
+    "target": "codex-rs/hepta-learning-ledger/src/run_start.rs"
+  },
+  {
+    "attributes": [],
+    "group": "ledger-production",
+    "line": 28,
+    "module": "segment_codec",
+    "source": "codex-rs/hepta-learning-ledger/src/lib.rs",
+    "target": "codex-rs/hepta-learning-ledger/src/segment_codec.rs"
+  },
+  {
+    "attributes": [],
+    "group": "ledger-production",
+    "line": 29,
+    "module": "segments",
+    "source": "codex-rs/hepta-learning-ledger/src/lib.rs",
+    "target": "codex-rs/hepta-learning-ledger/src/segments.rs"
+  },
+  {
+    "attributes": [],
+    "group": "ledger-production",
+    "line": 30,
+    "module": "shadow",
+    "source": "codex-rs/hepta-learning-ledger/src/lib.rs",
+    "target": "codex-rs/hepta-learning-ledger/src/shadow.rs"
+  },
+  {
+    "attributes": [],
+    "group": "ledger-production",
+    "line": 31,
+    "module": "signed_evidence",
+    "source": "codex-rs/hepta-learning-ledger/src/lib.rs",
+    "target": "codex-rs/hepta-learning-ledger/src/signed_evidence.rs"
+  },
+  {
+    "attributes": [],
+    "group": "ledger-production",
+    "line": 32,
+    "module": "trust_distribution",
+    "source": "codex-rs/hepta-learning-ledger/src/lib.rs",
+    "target": "codex-rs/hepta-learning-ledger/src/trust_distribution.rs"
+  },
+  {
+    "attributes": [],
+    "group": "ledger-production",
+    "line": 33,
+    "module": "witness",
+    "source": "codex-rs/hepta-learning-ledger/src/lib.rs",
+    "target": "codex-rs/hepta-learning-ledger/src/witness.rs"
+  },
+  {
+    "attributes": [],
+    "group": "ledger-production",
+    "line": 201,
+    "module": "recovery_work",
+    "source": "codex-rs/hepta-learning-ledger/src/lib.rs",
+    "target": "codex-rs/hepta-learning-ledger/src/recovery_work.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 7,
+    "module": "app_runtime",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/app_runtime.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 8,
+    "module": "authbus_checkpoint",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/authbus_checkpoint.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 9,
+    "module": "authbus_dispatch",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/authbus_dispatch.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "cfg(unix)",
+      "path = \"authbus_dispatch_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 334,
+    "module": "authbus_dispatch::tests",
+    "source": "codex-rs/hepta-agentd/src/authbus_dispatch.rs",
+    "target": "codex-rs/hepta-agentd/src/authbus_dispatch_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"objective_input_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 485,
+    "module": "authbus_dispatch::tests::objective_input_tests",
+    "source": "codex-rs/hepta-agentd/src/authbus_dispatch_tests.rs",
+    "target": "codex-rs/hepta-agentd/src/objective_input_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"objective_input_replay_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 426,
+    "module": "authbus_dispatch::tests::objective_input_tests::replay",
+    "source": "codex-rs/hepta-agentd/src/objective_input_tests.rs",
+    "target": "codex-rs/hepta-agentd/src/objective_input_replay_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 10,
+    "module": "authbus_ingress",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/authbus_ingress.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 11,
+    "module": "authbus_trust",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/authbus_trust.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 12,
+    "module": "automation",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/automation.rs"
+  },
+  {
+    "attributes": [
+      "path = \"automation_service.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 477,
+    "module": "automation::service",
+    "source": "codex-rs/hepta-agentd/src/automation.rs",
+    "target": "codex-rs/hepta-agentd/src/automation_service.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"automation_service_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 482,
+    "module": "automation::service_tests",
+    "source": "codex-rs/hepta-agentd/src/automation.rs",
+    "target": "codex-rs/hepta-agentd/src/automation_service_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 13,
+    "module": "automation_effect_host",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/automation_effect_host.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 14,
+    "module": "automation_recovery",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/automation_recovery.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"automation_recovery_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 593,
+    "module": "automation_recovery::tests",
+    "source": "codex-rs/hepta-agentd/src/automation_recovery.rs",
+    "target": "codex-rs/hepta-agentd/src/automation_recovery_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 15,
+    "module": "browser_servo",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/browser_servo.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 16,
+    "module": "cell_split_owner",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/cell_split_owner.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"cell_split_owner_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 909,
+    "module": "cell_split_owner::tests",
+    "source": "codex-rs/hepta-agentd/src/cell_split_owner.rs",
+    "target": "codex-rs/hepta-agentd/src/cell_split_owner_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 17,
+    "module": "client",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/client.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 18,
+    "module": "cognitive_context",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/cognitive_context.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cognitive_context_core.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 36,
+    "module": "cognitive_context::core",
+    "source": "codex-rs/hepta-agentd/src/cognitive_context.rs",
+    "target": "codex-rs/hepta-agentd/src/cognitive_context_core.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"cognitive_context_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 741,
+    "module": "cognitive_context::core::tests",
+    "source": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
+    "target": "codex-rs/hepta-agentd/src/cognitive_context_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cognitive_context_budget_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 18,
+    "module": "cognitive_context::core::tests::budget",
+    "source": "codex-rs/hepta-agentd/src/cognitive_context_tests.rs",
+    "target": "codex-rs/hepta-agentd/src/cognitive_context_budget_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cognitive_context_hnmf_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 34,
+    "module": "cognitive_context::core::tests::hnmf",
+    "source": "codex-rs/hepta-agentd/src/cognitive_context_tests.rs",
+    "target": "codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 19,
+    "module": "cognitive_ranker",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/cognitive_ranker.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"cognitive_ranker_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 490,
+    "module": "cognitive_ranker::tests",
+    "source": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+    "target": "codex-rs/hepta-agentd/src/cognitive_ranker_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 20,
+    "module": "cognitive_retrieval_context",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/cognitive_retrieval_context.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 21,
+    "module": "cognitive_retrieval_learning",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"cognitive_retrieval_learning_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 116,
+    "module": "cognitive_retrieval_learning::tests",
+    "source": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning.rs",
+    "target": "codex-rs/hepta-agentd/src/cognitive_retrieval_learning_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 22,
+    "module": "compaction_checkpoint_host",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 23,
+    "module": "config",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/config.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"config_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 643,
+    "module": "config::tests",
+    "source": "codex-rs/hepta-agentd/src/config.rs",
+    "target": "codex-rs/hepta-agentd/src/config_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 24,
+    "module": "control",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/control.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 25,
+    "module": "cross_owner_terminal",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/cross_owner_terminal.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cross_owner_terminal_validation.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 33,
+    "module": "cross_owner_terminal::validation",
+    "source": "codex-rs/hepta-agentd/src/cross_owner_terminal.rs",
+    "target": "codex-rs/hepta-agentd/src/cross_owner_terminal_validation.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cross_owner_terminal_preview.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 244,
+    "module": "cross_owner_terminal::preview",
+    "source": "codex-rs/hepta-agentd/src/cross_owner_terminal.rs",
+    "target": "codex-rs/hepta-agentd/src/cross_owner_terminal_preview.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"cross_owner_terminal_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 250,
+    "module": "cross_owner_terminal::tests",
+    "source": "codex-rs/hepta-agentd/src/cross_owner_terminal.rs",
+    "target": "codex-rs/hepta-agentd/src/cross_owner_terminal_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cross_owner_terminal_test_evaluation.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 15,
+    "module": "cross_owner_terminal::tests::evaluation",
+    "source": "codex-rs/hepta-agentd/src/cross_owner_terminal_tests.rs",
+    "target": "codex-rs/hepta-agentd/src/cross_owner_terminal_test_evaluation.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cross_owner_terminal_test_fixture.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 17,
+    "module": "cross_owner_terminal::tests::fixture",
+    "source": "codex-rs/hepta-agentd/src/cross_owner_terminal_tests.rs",
+    "target": "codex-rs/hepta-agentd/src/cross_owner_terminal_test_fixture.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cross_owner_terminal_test_owners.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 19,
+    "module": "cross_owner_terminal::tests::owners",
+    "source": "codex-rs/hepta-agentd/src/cross_owner_terminal_tests.rs",
+    "target": "codex-rs/hepta-agentd/src/cross_owner_terminal_test_owners.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 26,
+    "module": "cross_owner_terminal_relation",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/cross_owner_terminal_relation.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 27,
+    "module": "error",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/error.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 28,
+    "module": "event_buffer",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/event_buffer.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 29,
+    "module": "evidence_frontier",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/evidence_frontier.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 30,
+    "module": "evidence_host",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/evidence_host.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 31,
+    "module": "evidence_trust",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/evidence_trust.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 32,
+    "module": "hcsn_pen_model",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/hcsn_pen_model.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 33,
+    "module": "intelligence_ingress",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/intelligence_ingress.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 34,
+    "module": "intelligence_product",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/intelligence_product.rs"
+  },
+  {
+    "attributes": [
+      "path = \"intelligence_evaluation.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 30,
+    "module": "intelligence_product::evaluation",
+    "source": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+    "target": "codex-rs/hepta-agentd/src/intelligence_evaluation.rs"
+  },
+  {
+    "attributes": [
+      "path = \"intelligence_product_runner.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 631,
+    "module": "intelligence_product::runner",
+    "source": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+    "target": "codex-rs/hepta-agentd/src/intelligence_product_runner.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"intelligence_product_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 739,
+    "module": "intelligence_product::tests",
+    "source": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+    "target": "codex-rs/hepta-agentd/src/intelligence_product_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"intelligence_product_signed_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 1003,
+    "module": "intelligence_product::tests::signed",
+    "source": "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+    "target": "codex-rs/hepta-agentd/src/intelligence_product_signed_tests.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"intelligence_evaluation_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 743,
+    "module": "intelligence_product::evaluation_tests",
+    "source": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+    "target": "codex-rs/hepta-agentd/src/intelligence_evaluation_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 35,
+    "module": "intuition_policy",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/intuition_policy.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"shared_terminal_runtime_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 1176,
+    "module": "intuition_policy::shared_terminal_runtime_tests",
+    "source": "codex-rs/hepta-agentd/src/intuition_policy.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_terminal_runtime_test_support.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 29,
+    "module": "intuition_policy::shared_terminal_runtime_tests::support",
+    "source": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs"
+  },
+  {
+    "attributes": [
+      "path = \"native_terminal_owners_test_support.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 29,
+    "module": "intuition_policy::shared_terminal_runtime_tests::support::owners",
+    "source": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+    "target": "codex-rs/hepta-agentd/src/native_terminal_owners_test_support.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_terminal_runtime_training_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 379,
+    "module": "intuition_policy::shared_terminal_runtime_tests::training",
+    "source": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_terminal_runtime_historical_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 382,
+    "module": "intuition_policy::shared_terminal_runtime_tests::historical",
+    "source": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_terminal_runtime_historical_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"native_terminal_capture_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 385,
+    "module": "intuition_policy::shared_terminal_runtime_tests::capture",
+    "source": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+    "target": "codex-rs/hepta-agentd/src/native_terminal_capture_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"native_terminal_capture_test_support.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 18,
+    "module": "intuition_policy::shared_terminal_runtime_tests::capture::support",
+    "source": "codex-rs/hepta-agentd/src/native_terminal_capture_tests.rs",
+    "target": "codex-rs/hepta-agentd/src/native_terminal_capture_test_support.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cross_owner_terminal_relation_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 388,
+    "module": "intuition_policy::shared_terminal_runtime_tests::cross_owner_relation",
+    "source": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+    "target": "codex-rs/hepta-agentd/src/cross_owner_terminal_relation_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 36,
+    "module": "intuition_policy_service",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/intuition_policy_service.rs"
+  },
+  {
+    "attributes": [
+      "path = \"intuition_policy_admission.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 27,
+    "module": "intuition_policy_service::admission",
+    "source": "codex-rs/hepta-agentd/src/intuition_policy_service.rs",
+    "target": "codex-rs/hepta-agentd/src/intuition_policy_admission.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"intuition_policy_admission_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 173,
+    "module": "intuition_policy_service::admission::tests",
+    "source": "codex-rs/hepta-agentd/src/intuition_policy_admission.rs",
+    "target": "codex-rs/hepta-agentd/src/intuition_policy_admission_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 37,
+    "module": "intuition_policy_serving",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/intuition_policy_serving.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 38,
+    "module": "lane_b_runtime",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/lane_b_runtime.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"lane_b_runtime_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 745,
+    "module": "lane_b_runtime::tests",
+    "source": "codex-rs/hepta-agentd/src/lane_b_runtime.rs",
+    "target": "codex-rs/hepta-agentd/src/lane_b_runtime_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 39,
+    "module": "neuron_runtime",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/neuron_runtime.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"neuron_runtime_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 70,
+    "module": "neuron_runtime::tests",
+    "source": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
+    "target": "codex-rs/hepta-agentd/src/neuron_runtime_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 42,
+    "module": "objective_input_replay",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/objective_input_replay.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 43,
+    "module": "objective_runtime",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/objective_runtime.rs"
+  },
+  {
+    "attributes": [
+      "path = \"objective_input.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 56,
+    "module": "objective_runtime::input",
+    "source": "codex-rs/hepta-agentd/src/objective_runtime.rs",
+    "target": "codex-rs/hepta-agentd/src/objective_input.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"objective_runtime_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 652,
+    "module": "objective_runtime::tests",
+    "source": "codex-rs/hepta-agentd/src/objective_runtime.rs",
+    "target": "codex-rs/hepta-agentd/src/objective_runtime_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 44,
+    "module": "plasticity_anchor_journal",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/plasticity_anchor_journal.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 45,
+    "module": "plasticity_host",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/plasticity_host.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 46,
+    "module": "plasticity_learning_producer",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/plasticity_learning_producer.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 47,
+    "module": "plasticity_owner_evidence",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/plasticity_owner_evidence.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 48,
+    "module": "plasticity_process_bootstrap",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs"
+  },
+  {
+    "attributes": [
+      "path = \"neuron_chain_recovery.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 65,
+    "module": "plasticity_process_bootstrap::neuron_chain_recovery",
+    "source": "codex-rs/hepta-agentd/src/plasticity_process_bootstrap.rs",
+    "target": "codex-rs/hepta-agentd/src/neuron_chain_recovery.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 49,
+    "module": "plasticity_runtime",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/plasticity_runtime.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"plasticity_runtime_lifetime_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 341,
+    "module": "plasticity_runtime::lifetime_tests",
+    "source": "codex-rs/hepta-agentd/src/plasticity_runtime.rs",
+    "target": "codex-rs/hepta-agentd/src/plasticity_runtime_lifetime_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 50,
+    "module": "production_writer_host",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/production_writer_host.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 51,
+    "module": "prompt_runtime",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/prompt_runtime.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"prompt_runtime_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 1321,
+    "module": "prompt_runtime::tests",
+    "source": "codex-rs/hepta-agentd/src/prompt_runtime.rs",
+    "target": "codex-rs/hepta-agentd/src/prompt_runtime_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 52,
+    "module": "qualification_writer",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/qualification_writer.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 53,
+    "module": "runtime",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/runtime.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"runtime_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 574,
+    "module": "runtime::tests",
+    "source": "codex-rs/hepta-agentd/src/runtime.rs",
+    "target": "codex-rs/hepta-agentd/src/runtime_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 54,
+    "module": "runtime_tasks",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/runtime_tasks.rs"
+  },
+  {
+    "attributes": [
+      "path = \"runtime_service_generations.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 27,
+    "module": "runtime_tasks::service_generations",
+    "source": "codex-rs/hepta-agentd/src/runtime_tasks.rs",
+    "target": "codex-rs/hepta-agentd/src/runtime_service_generations.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"runtime_service_generation_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 177,
+    "module": "runtime_tasks::service_generations::tests",
+    "source": "codex-rs/hepta-agentd/src/runtime_service_generations.rs",
+    "target": "codex-rs/hepta-agentd/src/runtime_service_generation_tests.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"runtime_service_writer_rotation_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 181,
+    "module": "runtime_tasks::service_generations::writer_tests",
+    "source": "codex-rs/hepta-agentd/src/runtime_service_generations.rs",
+    "target": "codex-rs/hepta-agentd/src/runtime_service_writer_rotation_tests.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"runtime_service_abi_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 185,
+    "module": "runtime_tasks::service_generations::abi_tests",
+    "source": "codex-rs/hepta-agentd/src/runtime_service_generations.rs",
+    "target": "codex-rs/hepta-agentd/src/runtime_service_abi_tests.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"runtime_tasks_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 492,
+    "module": "runtime_tasks::tests",
+    "source": "codex-rs/hepta-agentd/src/runtime_tasks.rs",
+    "target": "codex-rs/hepta-agentd/src/runtime_tasks_tests.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"runtime_service_retirement_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 496,
+    "module": "runtime_tasks::retirement_tests",
+    "source": "codex-rs/hepta-agentd/src/runtime_tasks.rs",
+    "target": "codex-rs/hepta-agentd/src/runtime_service_retirement_tests.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"runtime_task_fence_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 500,
+    "module": "runtime_tasks::failure_latch_tests",
+    "source": "codex-rs/hepta-agentd/src/runtime_tasks.rs",
+    "target": "codex-rs/hepta-agentd/src/runtime_task_fence_tests.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"runtime_task_outcome_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 504,
+    "module": "runtime_tasks::outcome_tests",
+    "source": "codex-rs/hepta-agentd/src/runtime_tasks.rs",
+    "target": "codex-rs/hepta-agentd/src/runtime_task_outcome_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 55,
+    "module": "shared_ridge_cell",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_cell.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 56,
+    "module": "shared_ridge_circuit",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_circuit.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 57,
+    "module": "shared_ridge_circuit_binding",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_circuit_binding.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 58,
+    "module": "shared_ridge_circuit_error",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_circuit_error.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 59,
+    "module": "shared_ridge_circuit_execution",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_circuit_execution.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 60,
+    "module": "shared_ridge_circuit_receipt",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_circuit_receipt.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 61,
+    "module": "shared_ridge_continuation_sources",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_fixed_anchor_state.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 26,
+    "module": "shared_ridge_continuation_sources::fixed_anchor",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_fixed_anchor_codec.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 26,
+    "module": "shared_ridge_continuation_sources::fixed_anchor::codec",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_codec.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"shared_ridge_fixed_anchor_codec_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 140,
+    "module": "shared_ridge_continuation_sources::fixed_anchor::codec::tests",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_codec.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_codec_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_descendant_sources.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 28,
+    "module": "shared_ridge_continuation_sources::fixed_anchor::descendant_sources",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_restore.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 33,
+    "module": "shared_ridge_continuation_sources::fixed_anchor::descendant_sources::readout_restore",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_restore.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_restore_codec.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 28,
+    "module": "shared_ridge_continuation_sources::fixed_anchor::descendant_sources::readout_restore::codec",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout_restore.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_restore_codec.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_g4_sources.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 394,
+    "module": "shared_ridge_continuation_sources::fixed_anchor::descendant_sources::g4_sources",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_g4_sources.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_cold.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 388,
+    "module": "shared_ridge_continuation_sources::fixed_anchor::descendant_sources::g4_sources::cold_v4",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_g4_sources.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_cold.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_restore.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 390,
+    "module": "shared_ridge_continuation_sources::fixed_anchor::descendant_sources::g4_sources::restore_v4",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_g4_sources.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_restore.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_restore_codec.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 25,
+    "module": "shared_ridge_continuation_sources::fixed_anchor::descendant_sources::g4_sources::restore_v4::codec",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_restore.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_restore_codec.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 62,
+    "module": "shared_ridge_descendant_target",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_descendant_target.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 63,
+    "module": "shared_ridge_error",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_error.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 64,
+    "module": "shared_ridge_parent",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_parent.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 65,
+    "module": "shared_ridge_profile",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_profile.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 66,
+    "module": "shared_ridge_publication",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_publication.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 67,
+    "module": "shared_ridge_restore",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_restore.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 68,
+    "module": "shared_ridge_restore_codec",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_restore_codec.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 69,
+    "module": "shared_ridge_restore_types",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_restore_types.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 70,
+    "module": "shared_ridge_rows",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_rows.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 71,
+    "module": "shared_ridge_source",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_source.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 72,
+    "module": "shared_terminal_cell",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_terminal_bound_training.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 42,
+    "module": "shared_terminal_cell::bound_training",
+    "source": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 73,
+    "module": "shared_terminal_clock",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_terminal_clock.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 74,
+    "module": "shared_terminal_publication",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_terminal_publication.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 75,
+    "module": "shared_terminal_runtime",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_terminal_pen_runtime.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 28,
+    "module": "shared_terminal_runtime::pen",
+    "source": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_terminal_pen_runtime.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_terminal_runtime_protocol.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 30,
+    "module": "shared_terminal_runtime::protocol",
+    "source": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs"
+  },
+  {
+    "attributes": [
+      "path = \"native_terminal_capture.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 40,
+    "module": "shared_terminal_runtime::native_capture",
+    "source": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+    "target": "codex-rs/hepta-agentd/src/native_terminal_capture.rs"
+  },
+  {
+    "attributes": [
+      "path = \"native_terminal_capture_protocol.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 27,
+    "module": "shared_terminal_runtime::native_capture::protocol",
+    "source": "codex-rs/hepta-agentd/src/native_terminal_capture.rs",
+    "target": "codex-rs/hepta-agentd/src/native_terminal_capture_protocol.rs"
+  },
+  {
+    "attributes": [
+      "path = \"native_terminal_capture_wire.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 31,
+    "module": "shared_terminal_runtime::native_capture::wire",
+    "source": "codex-rs/hepta-agentd/src/native_terminal_capture.rs",
+    "target": "codex-rs/hepta-agentd/src/native_terminal_capture_wire.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"hcsn_pen_runtime_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 48,
+    "module": "shared_terminal_runtime::pen_tests",
+    "source": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+    "target": "codex-rs/hepta-agentd/src/hcsn_pen_runtime_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"hcsn_pen_runtime_test_support.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 17,
+    "module": "shared_terminal_runtime::pen_tests::support",
+    "source": "codex-rs/hepta-agentd/src/hcsn_pen_runtime_tests.rs",
+    "target": "codex-rs/hepta-agentd/src/hcsn_pen_runtime_test_support.rs"
+  },
+  {
+    "attributes": [
+      "path = \"hcsn_pen_runtime_rejection_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 24,
+    "module": "shared_terminal_runtime::pen_tests::rejection",
+    "source": "codex-rs/hepta-agentd/src/hcsn_pen_runtime_tests.rs",
+    "target": "codex-rs/hepta-agentd/src/hcsn_pen_runtime_rejection_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 76,
+    "module": "shared_terminal_source_binding",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 77,
+    "module": "state",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/state.rs"
+  },
+  {
+    "attributes": [
+      "path = \"state_control.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 31,
+    "module": "state::control",
+    "source": "codex-rs/hepta-agentd/src/state.rs",
+    "target": "codex-rs/hepta-agentd/src/state_control.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"state_isolation_tests.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 932,
+    "module": "state::isolation_tests",
+    "source": "codex-rs/hepta-agentd/src/state.rs",
+    "target": "codex-rs/hepta-agentd/src/state_isolation_tests.rs"
+  },
+  {
+    "attributes": [
+      "doc(hidden)"
+    ],
+    "group": "agentd-companion-unit",
+    "line": 167,
+    "module": "test_support",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/test_support.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 168,
+    "module": "topology_plasticity_host",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/topology_plasticity_host.rs"
+  },
+  {
+    "attributes": [],
+    "group": "agentd-companion-unit",
+    "line": 380,
+    "module": "shared_ridge_readout",
+    "source": "codex-rs/hepta-agentd/src/lib.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_cold.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 17,
+    "module": "shared_ridge_readout::cold",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_cold.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_detached.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 19,
+    "module": "shared_ridge_readout::detached",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_detached.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_detached.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 21,
+    "module": "shared_ridge_readout::g4_detached",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_detached.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_publication.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 408,
+    "module": "shared_ridge_readout::g4_detached::publication_v4",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_detached.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_publication.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_trial_binding.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 414,
+    "module": "shared_ridge_readout::g4_detached::trial_binding",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_detached.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_trial_binding.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_files.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 27,
+    "module": "shared_ridge_readout::files",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_files.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_fit.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 29,
+    "module": "shared_ridge_readout::fit",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_fit.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_target.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 31,
+    "module": "shared_ridge_readout::g4_target",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_target.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_journal.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 34,
+    "module": "shared_ridge_readout::journal",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_journal.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_publication.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 36,
+    "module": "shared_ridge_readout::publication",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_publication.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_state.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 38,
+    "module": "shared_ridge_readout::state",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_state.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_adoption_records.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 40,
+    "module": "shared_ridge_readout::g4_adoption_records",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_adoption_records.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_adoption.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 42,
+    "module": "shared_ridge_readout::g4_adoption",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_adoption.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_execution.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 44,
+    "module": "shared_ridge_readout::g4_execution",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_execution.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_recovery.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 46,
+    "module": "shared_ridge_readout::g4_recovery",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_recovery.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_types.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 48,
+    "module": "shared_ridge_readout::types",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_types.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_adoption.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 385,
+    "module": "shared_ridge_readout::adoption",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_adoption.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_registered_execution.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 387,
+    "module": "shared_ridge_readout::registered_execution",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_registered_execution.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_registered_recovery.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 389,
+    "module": "shared_ridge_readout::registered_recovery",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_registered_recovery.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_registered_training.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 391,
+    "module": "shared_ridge_readout::registered_training",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_registered_training.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_registration.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 393,
+    "module": "shared_ridge_readout::registration",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_registration.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_registration_records.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 395,
+    "module": "shared_ridge_readout::registration_records",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_registration_records.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_registration_types.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 397,
+    "module": "shared_ridge_readout::registration_types",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_registration_types.rs"
+  },
+  {
+    "attributes": [
+      "path = \"shared_ridge_readout_g4_sources.rs\""
+    ],
+    "group": "agentd-companion-unit",
+    "line": 404,
+    "module": "shared_ridge_readout::g4_sources",
+    "source": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "target": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_sources.rs"
+  },
+  {
+    "attributes": [
+      "forbid(unsafe_code)"
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 9,
+    "module": "cell_ridge_artifact",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/cell_ridge_artifact.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_ridge_artifact_owner.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 28,
+    "module": "cell_ridge_artifact::owner",
+    "source": "codex-rs/hepta-intelligence/src/cell_ridge_artifact.rs",
+    "target": "codex-rs/hepta-intelligence/src/cell_ridge_artifact_owner.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_ridge_readout_artifact_v3.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 30,
+    "module": "cell_ridge_artifact::readout_v3",
+    "source": "codex-rs/hepta-intelligence/src/cell_ridge_artifact.rs",
+    "target": "codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_v3.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_ridge_readout_artifact_owner_v3.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 25,
+    "module": "cell_ridge_artifact::readout_v3::owner",
+    "source": "codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_v3.rs",
+    "target": "codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_owner_v3.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_ridge_readout_artifact_v4.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 32,
+    "module": "cell_ridge_artifact::readout_v4",
+    "source": "codex-rs/hepta-intelligence/src/cell_ridge_artifact.rs",
+    "target": "codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_v4.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_ridge_readout_artifact_owner_v4.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 22,
+    "module": "cell_ridge_artifact::readout_v4::owner",
+    "source": "codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_v4.rs",
+    "target": "codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_owner_v4.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_ridge_artifact_v2.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 42,
+    "module": "cell_ridge_artifact::sources",
+    "source": "codex-rs/hepta-intelligence/src/cell_ridge_artifact.rs",
+    "target": "codex-rs/hepta-intelligence/src/cell_ridge_artifact_v2.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"cell_ridge_artifact_tests.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 261,
+    "module": "cell_ridge_artifact::tests",
+    "source": "codex-rs/hepta-intelligence/src/cell_ridge_artifact.rs",
+    "target": "codex-rs/hepta-intelligence/src/cell_ridge_artifact_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_ridge_artifact_v2_tests.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 705,
+    "module": "cell_ridge_artifact::tests::v2",
+    "source": "codex-rs/hepta-intelligence/src/cell_ridge_artifact_tests.rs",
+    "target": "codex-rs/hepta-intelligence/src/cell_ridge_artifact_v2_tests.rs"
+  },
+  {
+    "attributes": [
+      "allow(clippy::large_enum_variant)"
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 35,
+    "module": "canonical",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/canonical.rs"
+  },
+  {
+    "attributes": [
+      "path = \"canonical_continuation.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 665,
+    "module": "canonical::continuation",
+    "source": "codex-rs/hepta-intelligence/src/canonical.rs",
+    "target": "codex-rs/hepta-intelligence/src/canonical_continuation.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"canonical_tests.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 773,
+    "module": "canonical::tests",
+    "source": "codex-rs/hepta-intelligence/src/canonical.rs",
+    "target": "codex-rs/hepta-intelligence/src/canonical_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"canonical_continuation_tests.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 372,
+    "module": "canonical::tests::continuation_tests",
+    "source": "codex-rs/hepta-intelligence/src/canonical_tests.rs",
+    "target": "codex-rs/hepta-intelligence/src/canonical_continuation_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-companion-unit",
+    "line": 70,
+    "module": "cell_circuit_route",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/cell_circuit_route.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-companion-unit",
+    "line": 71,
+    "module": "evaluated_shadow",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/evaluated_shadow.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"evaluated_shadow_tests.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 529,
+    "module": "evaluated_shadow::tests",
+    "source": "codex-rs/hepta-intelligence/src/evaluated_shadow.rs",
+    "target": "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"evaluated_shadow_test_support.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 24,
+    "module": "evaluated_shadow::tests::support",
+    "source": "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
+    "target": "codex-rs/hepta-intelligence/src/evaluated_shadow_test_support.rs"
+  },
+  {
+    "attributes": [
+      "path = \"evaluated_shadow_segment_tests.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 526,
+    "module": "evaluated_shadow::tests::segmented",
+    "source": "codex-rs/hepta-intelligence/src/evaluated_shadow_tests.rs",
+    "target": "codex-rs/hepta-intelligence/src/evaluated_shadow_segment_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-companion-unit",
+    "line": 72,
+    "module": "ndu_stochastic_admission",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs"
+  },
+  {
+    "attributes": [
+      "cfg(all(test, unix))",
+      "path = \"ndu_stochastic_admission_tests.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 316,
+    "module": "ndu_stochastic_admission::tests",
+    "source": "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs",
+    "target": "codex-rs/hepta-intelligence/src/ndu_stochastic_admission_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-companion-unit",
+    "line": 73,
+    "module": "neuron_observation",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/neuron_observation.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"neuron_observation_tests.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 54,
+    "module": "neuron_observation::tests",
+    "source": "codex-rs/hepta-intelligence/src/neuron_observation.rs",
+    "target": "codex-rs/hepta-intelligence/src/neuron_observation_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-companion-unit",
+    "line": 74,
+    "module": "neuron_runtime",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/neuron_runtime.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"neuron_runtime_tests.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 29,
+    "module": "neuron_runtime::tests",
+    "source": "codex-rs/hepta-intelligence/src/neuron_runtime.rs",
+    "target": "codex-rs/hepta-intelligence/src/neuron_runtime_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-companion-unit",
+    "line": 75,
+    "module": "outcome_credit_v2",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/outcome_credit_v2.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-companion-unit",
+    "line": 95,
+    "module": "objective_run",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/objective_run.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"objective_run_tests.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 219,
+    "module": "objective_run::tests",
+    "source": "codex-rs/hepta-intelligence/src/objective_run.rs",
+    "target": "codex-rs/hepta-intelligence/src/objective_run_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-companion-unit",
+    "line": 107,
+    "module": "plasticity_product",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/plasticity_product.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-companion-unit",
+    "line": 123,
+    "module": "topology_canary_product",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/topology_canary_product.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-companion-unit",
+    "line": 124,
+    "module": "topology_product",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/topology_product.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-companion-unit",
+    "line": 140,
+    "module": "intuition_qualification",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/intuition_qualification.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-companion-unit",
+    "line": 141,
+    "module": "intuition_qualification_v3",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/intuition_qualification_v3.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-companion-unit",
+    "line": 162,
+    "module": "capability_snapshot",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/capability_snapshot.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"capability_snapshot_tests.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 222,
+    "module": "capability_snapshot::tests",
+    "source": "codex-rs/hepta-intelligence/src/capability_snapshot.rs",
+    "target": "codex-rs/hepta-intelligence/src/capability_snapshot_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-companion-unit",
+    "line": 171,
+    "module": "prompt_pipeline",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/prompt_pipeline.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"prompt_pipeline_tests.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 729,
+    "module": "prompt_pipeline::tests",
+    "source": "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+    "target": "codex-rs/hepta-intelligence/src/prompt_pipeline_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-companion-unit",
+    "line": 185,
+    "module": "ndu_snapshot",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/ndu_snapshot.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-companion-unit",
+    "line": 186,
+    "module": "pipeline_v2",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/pipeline_v2.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"pipeline_v2_tests.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 191,
+    "module": "pipeline_v2::tests",
+    "source": "codex-rs/hepta-intelligence/src/pipeline_v2.rs",
+    "target": "codex-rs/hepta-intelligence/src/pipeline_v2_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-companion-unit",
+    "line": 187,
+    "module": "pipeline_v3",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/pipeline_v3.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-companion-unit",
+    "line": 188,
+    "module": "prompt_delivery",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/prompt_delivery.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"prompt_delivery_tests.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 318,
+    "module": "prompt_delivery::tests",
+    "source": "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+    "target": "codex-rs/hepta-intelligence/src/prompt_delivery_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-companion-unit",
+    "line": 205,
+    "module": "pipeline",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/pipeline.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"pipeline_tests.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 901,
+    "module": "pipeline::tests",
+    "source": "codex-rs/hepta-intelligence/src/pipeline.rs",
+    "target": "codex-rs/hepta-intelligence/src/pipeline_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "intelligence-companion-unit",
+    "line": 224,
+    "module": "vertical",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/vertical.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"lib_tests.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 374,
+    "module": "tests",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/lib_tests.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"vertical_tests.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 378,
+    "module": "vertical_tests",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/vertical_tests.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"plasticity_product_tests.rs\""
+    ],
+    "group": "intelligence-companion-unit",
+    "line": 382,
+    "module": "plasticity_product_tests",
+    "source": "codex-rs/hepta-intelligence/src/lib.rs",
+    "target": "codex-rs/hepta-intelligence/src/plasticity_product_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 18,
+    "module": "cell",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"cell_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 311,
+    "module": "cell::tests",
+    "source": "codex-rs/hepta-neuron/src/cell.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_batch_scope_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 9,
+    "module": "cell::tests::batch_scope",
+    "source": "codex-rs/hepta-neuron/src/cell_tests.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_batch_scope_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 19,
+    "module": "cell_batch",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_batch.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 20,
+    "module": "cell_binding",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_binding.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 21,
+    "module": "cell_evidence",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_evidence.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"cell_evidence_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 167,
+    "module": "cell_evidence::tests",
+    "source": "codex-rs/hepta-neuron/src/cell_evidence.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_evidence_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 22,
+    "module": "cell_head",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_head.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"cell_head_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 385,
+    "module": "cell_head::tests",
+    "source": "codex-rs/hepta-neuron/src/cell_head.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_head_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 23,
+    "module": "cell_inference",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_inference.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"cell_inference_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 248,
+    "module": "cell_inference::tests",
+    "source": "codex-rs/hepta-neuron/src/cell_inference.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_inference_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 24,
+    "module": "cell_journal",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_journal.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_journal_export.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 30,
+    "module": "cell_journal::export",
+    "source": "codex-rs/hepta-neuron/src/cell_journal.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_journal_export.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_journal_history.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 33,
+    "module": "cell_journal::history",
+    "source": "codex-rs/hepta-neuron/src/cell_journal.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_journal_history.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_journal_readback.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 39,
+    "module": "cell_journal::readback",
+    "source": "codex-rs/hepta-neuron/src/cell_journal.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_journal_readback.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"cell_journal_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 516,
+    "module": "cell_journal::tests",
+    "source": "codex-rs/hepta-neuron/src/cell_journal.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_journal_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_batch_cost_recovery_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 16,
+    "module": "cell_journal::tests::batch_cost_recovery",
+    "source": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_journal_export_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 18,
+    "module": "cell_journal::tests::export",
+    "source": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_journal_export_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_journal_history_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 20,
+    "module": "cell_journal::tests::history",
+    "source": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_journal_history_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_journal_history_capacity_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 349,
+    "module": "cell_journal::tests::history::capacity",
+    "source": "codex-rs/hepta-neuron/src/cell_journal_history_tests.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_journal_history_capacity_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_inference_clock_journal_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 22,
+    "module": "cell_journal::tests::inference_clock",
+    "source": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_queue_cost_journal_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 24,
+    "module": "cell_journal::tests::queue_cost",
+    "source": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_queue_cost_journal_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_journal_readback_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 26,
+    "module": "cell_journal::tests::readback",
+    "source": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_journal_readback_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_representation_journal_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 28,
+    "module": "cell_journal::tests::representation",
+    "source": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_representation_journal_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 25,
+    "module": "cell_journal_codec",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_journal_codec.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 26,
+    "module": "cell_owner",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_owner.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 27,
+    "module": "cell_population",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_population.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_population_staged.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 185,
+    "module": "cell_population::staged",
+    "source": "codex-rs/hepta-neuron/src/cell_population.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_population_staged.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"cell_population_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 193,
+    "module": "cell_population::tests",
+    "source": "codex-rs/hepta-neuron/src/cell_population.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_population_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"cell_population_staged_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 3,
+    "module": "cell_population::tests::staged",
+    "source": "codex-rs/hepta-neuron/src/cell_population_tests.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_population_staged_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 28,
+    "module": "cell_ridge_update",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_ridge_update.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"cell_ridge_update_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 319,
+    "module": "cell_ridge_update::tests",
+    "source": "codex-rs/hepta-neuron/src/cell_ridge_update.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_ridge_update_tests.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)"
+    ],
+    "group": "neuron-companion-unit",
+    "line": 30,
+    "module": "cell_test_support",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_test_support.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 31,
+    "module": "cell_types",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_types.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 32,
+    "module": "cell_update",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_update.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 33,
+    "module": "continuous_time",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/continuous_time.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"continuous_time_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 492,
+    "module": "continuous_time::tests",
+    "source": "codex-rs/hepta-neuron/src/continuous_time.rs",
+    "target": "codex-rs/hepta-neuron/src/continuous_time_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 34,
+    "module": "deletion",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/deletion.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"deletion_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 128,
+    "module": "deletion::tests",
+    "source": "codex-rs/hepta-neuron/src/deletion.rs",
+    "target": "codex-rs/hepta-neuron/src/deletion_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 35,
+    "module": "fixed_anchor_readout",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/fixed_anchor_readout.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"fixed_anchor_readout_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 176,
+    "module": "fixed_anchor_readout::tests",
+    "source": "codex-rs/hepta-neuron/src/fixed_anchor_readout.rs",
+    "target": "codex-rs/hepta-neuron/src/fixed_anchor_readout_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 36,
+    "module": "fixed_anchor_readout_g4",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/fixed_anchor_readout_g4.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"fixed_anchor_readout_g4_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 158,
+    "module": "fixed_anchor_readout_g4::tests",
+    "source": "codex-rs/hepta-neuron/src/fixed_anchor_readout_g4.rs",
+    "target": "codex-rs/hepta-neuron/src/fixed_anchor_readout_g4_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 37,
+    "module": "hcsn_pen_phase",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 38,
+    "module": "hcsn_qvi",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/hcsn_qvi.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 39,
+    "module": "hcsn_shadow_readout",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/hcsn_shadow_readout.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 40,
+    "module": "head_learning_contract",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/head_learning_contract.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"head_learning_contract_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 273,
+    "module": "head_learning_contract::tests",
+    "source": "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+    "target": "codex-rs/hepta-neuron/src/head_learning_contract_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 41,
+    "module": "head_payload",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/head_payload.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"head_payload_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 134,
+    "module": "head_payload::tests",
+    "source": "codex-rs/hepta-neuron/src/head_payload.rs",
+    "target": "codex-rs/hepta-neuron/src/head_payload_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 42,
+    "module": "head_ridge",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/head_ridge.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"head_ridge_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 280,
+    "module": "head_ridge::tests",
+    "source": "codex-rs/hepta-neuron/src/head_ridge.rs",
+    "target": "codex-rs/hepta-neuron/src/head_ridge_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 43,
+    "module": "inference_control",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/inference_control.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"inference_control_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 128,
+    "module": "inference_control::tests",
+    "source": "codex-rs/hepta-neuron/src/inference_control.rs",
+    "target": "codex-rs/hepta-neuron/src/inference_control_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 44,
+    "module": "journal",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/journal.rs"
+  },
+  {
+    "attributes": [
+      "path = \"journal_bootstrap.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 25,
+    "module": "journal::bootstrap",
+    "source": "codex-rs/hepta-neuron/src/journal.rs",
+    "target": "codex-rs/hepta-neuron/src/journal_bootstrap.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"journal_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 836,
+    "module": "journal::tests",
+    "source": "codex-rs/hepta-neuron/src/journal.rs",
+    "target": "codex-rs/hepta-neuron/src/journal_tests.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"journal_anchor_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 840,
+    "module": "journal::anchor_tests",
+    "source": "codex-rs/hepta-neuron/src/journal.rs",
+    "target": "codex-rs/hepta-neuron/src/journal_anchor_tests.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"journal_segment_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 844,
+    "module": "journal::segment_tests",
+    "source": "codex-rs/hepta-neuron/src/journal.rs",
+    "target": "codex-rs/hepta-neuron/src/journal_segment_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 45,
+    "module": "journal_lock",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/journal_lock.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 46,
+    "module": "memory_model",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/memory_model.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"memory_model_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 363,
+    "module": "memory_model::tests",
+    "source": "codex-rs/hepta-neuron/src/memory_model.rs",
+    "target": "codex-rs/hepta-neuron/src/memory_model_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 47,
+    "module": "metrics",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/metrics.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"metrics_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 508,
+    "module": "metrics::tests",
+    "source": "codex-rs/hepta-neuron/src/metrics.rs",
+    "target": "codex-rs/hepta-neuron/src/metrics_tests.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"metrics_recovery_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 512,
+    "module": "metrics::recovery_tests",
+    "source": "codex-rs/hepta-neuron/src/metrics.rs",
+    "target": "codex-rs/hepta-neuron/src/metrics_recovery_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 48,
+    "module": "multimodal_stem",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/multimodal_stem.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"multimodal_stem_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 638,
+    "module": "multimodal_stem::tests",
+    "source": "codex-rs/hepta-neuron/src/multimodal_stem.rs",
+    "target": "codex-rs/hepta-neuron/src/multimodal_stem_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 49,
+    "module": "plasticity",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/plasticity.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 18,
+    "module": "plasticity::real_time_credit",
+    "source": "codex-rs/hepta-neuron/src/plasticity.rs",
+    "target": "codex-rs/hepta-neuron/src/plasticity/real_time_credit.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"real_time_credit_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 319,
+    "module": "plasticity::real_time_credit::tests",
+    "source": "codex-rs/hepta-neuron/src/plasticity/real_time_credit.rs",
+    "target": "codex-rs/hepta-neuron/src/plasticity/real_time_credit_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 19,
+    "module": "plasticity::temporal_credit",
+    "source": "codex-rs/hepta-neuron/src/plasticity.rs",
+    "target": "codex-rs/hepta-neuron/src/plasticity/temporal_credit.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"temporal_credit_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 547,
+    "module": "plasticity::temporal_credit::tests",
+    "source": "codex-rs/hepta-neuron/src/plasticity/temporal_credit.rs",
+    "target": "codex-rs/hepta-neuron/src/plasticity/temporal_credit_tests.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"plasticity_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 458,
+    "module": "plasticity::tests",
+    "source": "codex-rs/hepta-neuron/src/plasticity.rs",
+    "target": "codex-rs/hepta-neuron/src/plasticity_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 50,
+    "module": "population_v2",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/population_v2.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"population_v2_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 659,
+    "module": "population_v2::tests",
+    "source": "codex-rs/hepta-neuron/src/population_v2.rs",
+    "target": "codex-rs/hepta-neuron/src/population_v2_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 51,
+    "module": "protocol",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/protocol.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"protocol_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 992,
+    "module": "protocol::tests",
+    "source": "codex-rs/hepta-neuron/src/protocol.rs",
+    "target": "codex-rs/hepta-neuron/src/protocol_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 52,
+    "module": "qualification",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/qualification.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"qualification_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 253,
+    "module": "qualification::tests",
+    "source": "codex-rs/hepta-neuron/src/qualification.rs",
+    "target": "codex-rs/hepta-neuron/src/qualification_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 53,
+    "module": "runtime",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/runtime.rs"
+  },
+  {
+    "attributes": [
+      "path = \"runtime_bound.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 20,
+    "module": "runtime::bound",
+    "source": "codex-rs/hepta-neuron/src/runtime.rs",
+    "target": "codex-rs/hepta-neuron/src/runtime_bound.rs"
+  },
+  {
+    "attributes": [
+      "path = \"runtime_output.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 23,
+    "module": "runtime::output",
+    "source": "codex-rs/hepta-neuron/src/runtime.rs",
+    "target": "codex-rs/hepta-neuron/src/runtime_output.rs"
+  },
+  {
+    "attributes": [
+      "path = \"runtime_prepared.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 25,
+    "module": "runtime::prepared",
+    "source": "codex-rs/hepta-neuron/src/runtime.rs",
+    "target": "codex-rs/hepta-neuron/src/runtime_prepared.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"runtime_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 419,
+    "module": "runtime::tests",
+    "source": "codex-rs/hepta-neuron/src/runtime.rs",
+    "target": "codex-rs/hepta-neuron/src/runtime_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"runtime_binding_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 22,
+    "module": "runtime::tests::binding_tests",
+    "source": "codex-rs/hepta-neuron/src/runtime_tests.rs",
+    "target": "codex-rs/hepta-neuron/src/runtime_binding_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"runtime_bound_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 25,
+    "module": "runtime::tests::bound_tests",
+    "source": "codex-rs/hepta-neuron/src/runtime_tests.rs",
+    "target": "codex-rs/hepta-neuron/src/runtime_bound_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"runtime_export_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 28,
+    "module": "runtime::tests::export_tests",
+    "source": "codex-rs/hepta-neuron/src/runtime_tests.rs",
+    "target": "codex-rs/hepta-neuron/src/runtime_export_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"runtime_prepared_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 31,
+    "module": "runtime::tests::prepared_tests",
+    "source": "codex-rs/hepta-neuron/src/runtime_tests.rs",
+    "target": "codex-rs/hepta-neuron/src/runtime_prepared_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 54,
+    "module": "runtime_binding",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/runtime_binding.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 55,
+    "module": "runtime_types",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/runtime_types.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 56,
+    "module": "shared_encoder",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/shared_encoder.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"shared_encoder_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 361,
+    "module": "shared_encoder::tests",
+    "source": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+    "target": "codex-rs/hepta-neuron/src/shared_encoder_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 57,
+    "module": "sparse",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/sparse.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"sparse_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 539,
+    "module": "sparse::tests",
+    "source": "codex-rs/hepta-neuron/src/sparse.rs",
+    "target": "codex-rs/hepta-neuron/src/sparse_tests.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"sparse_body_scope_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 543,
+    "module": "sparse::body_scope_tests",
+    "source": "codex-rs/hepta-neuron/src/sparse.rs",
+    "target": "codex-rs/hepta-neuron/src/sparse_body_scope_tests.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"cell_preflight_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 547,
+    "module": "sparse::cell_preflight_tests",
+    "source": "codex-rs/hepta-neuron/src/sparse.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_preflight_tests.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"cell_split_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 551,
+    "module": "sparse::cell_split_tests",
+    "source": "codex-rs/hepta-neuron/src/sparse.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_split_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 58,
+    "module": "task_head_native",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/task_head_native.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"task_head_native_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 376,
+    "module": "task_head_native::tests",
+    "source": "codex-rs/hepta-neuron/src/task_head_native.rs",
+    "target": "codex-rs/hepta-neuron/src/task_head_native_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 59,
+    "module": "weight_edit",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/weight_edit.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"weight_edit_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 368,
+    "module": "weight_edit::tests",
+    "source": "codex-rs/hepta-neuron/src/weight_edit.rs",
+    "target": "codex-rs/hepta-neuron/src/weight_edit_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 60,
+    "module": "witness",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/witness.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"witness_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 269,
+    "module": "witness::tests",
+    "source": "codex-rs/hepta-neuron/src/witness.rs",
+    "target": "codex-rs/hepta-neuron/src/witness_tests.rs"
+  },
+  {
+    "attributes": [],
+    "group": "neuron-companion-unit",
+    "line": 306,
+    "module": "cell_split",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/cell_split.rs"
+  },
+  {
+    "attributes": [
+      "cfg(test)",
+      "path = \"lib_tests.rs\""
+    ],
+    "group": "neuron-companion-unit",
+    "line": 477,
+    "module": "tests",
+    "source": "codex-rs/hepta-neuron/src/lib.rs",
+    "target": "codex-rs/hepta-neuron/src/lib_tests.rs"
+  },
+  {
+    "attributes": [
+      "path = \"support/cell_circuit_learned_abstain.rs\""
+    ],
+    "group": "circuit-companion-integration",
+    "line": 379,
+    "module": "learned_abstain",
+    "source": "codex-rs/hepta-intelligence/tests/cell_circuit_route.rs",
+    "target": "codex-rs/hepta-intelligence/tests/support/cell_circuit_learned_abstain.rs"
+  }
+]

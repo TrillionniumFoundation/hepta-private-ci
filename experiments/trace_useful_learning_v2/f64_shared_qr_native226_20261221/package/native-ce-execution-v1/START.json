@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/native-ce-preparation-v1/bin/native226",
+    "--execute-frozen-forward-once",
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/native-ce-preparation-v1/source/inputs",
+    "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/native-ce-execution-v1/native"
+  ],
+  "expected_model_sha256": "83827eb6735e8557986bd5089bfe25ef4586f04583bdc225057a4749c8fb3701",
+  "expected_profile": "hepta.hcsn.reflected-network.p15.226parameter.upper-effective-gain.research.v1",
+  "input_manifest_sha256": "ed1ba85185de63d165112f268ff49cc172cbd9ab95c859df6e8fdc497c356f7f",
+  "no_model_calls_in_preparation": true,
+  "planned_forward_calls": {
+    "actual_new226": 32,
+    "original166": 32,
+    "total": 96,
+    "zero_extension226": 32
+  },
+  "planned_steps_per_sample": 80,
+  "quality_rule": {
+    "accuracy_at_least_original_direct": true,
+    "all32_required": true,
+    "mean_ce_at_most_original_direct_plus": 1e-10
+  },
+  "resources": {
+    "CPU": 1,
+    "CPU_seconds_total": 60,
+    "MemoryMax_bytes": 536870912,
+    "address_space_bytes": 536870912,
+    "affinity": [
+      0
+    ],
+    "file_bytes": 4194304,
+    "nice": 19,
+    "retained_output_bytes": 33554432,
+    "wall_seconds_total": 90
+  },
+  "schema": "hepta.p15.f64-qr.native226-start.v1"
+}

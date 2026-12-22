@@ -1,0 +1,340 @@
+{
+  "schema": "hepta.p15.f64-qr.h-authority.v1",
+  "compile_request": {
+    "args": [
+      "-B",
+      "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/launchers-v2/COMPILE_ONCE_V2.py"
+    ],
+    "cpu_quota_percent": 100,
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "executable": "/usr/bin/python3.14",
+    "host": "rog",
+    "idempotency_key": "d01ae8c518bc-p15-f64-qr-v1-compile-once",
+    "memory_max_bytes": 536870912,
+    "nice": 19,
+    "timeout_seconds": 105
+  },
+  "compile_launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-B",
+        "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/launchers-v2/COMPILE_ONCE_V2.py"
+      ],
+      "created_unix_ms": 1797961196054,
+      "cwd": null,
+      "env_keys": [
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "executable": "/usr/bin/python3.14",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a29ed6a216-d253-bdfb",
+      "idempotency_key": "d01ae8c518bc-p15-f64-qr-v1-compile-once",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29ed6a216-d253-bdfb",
+      "request_digest": "b0c93793021bf60c77d7fe1c5e5dd0d0f7b1faa7b78655fcef6232be236cf9d5",
+      "request_fingerprint": 12738774125529266000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a29ed6a216-d253-bdfb"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a29ed6a216-d253-bdfb"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "compile_status": {
+    "at_unix_ms": 1797961198428,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a29ed6a216-d253-bdfb",
+    "launch_nonce": "a085cce0e4185283d74fb504de5d9a46",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "qualification_request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-B",
+      "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/launchers-v2/QUALIFY_ONCE_V3.py"
+    ],
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 19,
+    "timeout_seconds": 105,
+    "idempotency_key": "d01ae8c518bc-p15-f64-qr-v1-qualify-once"
+  },
+  "qualification_launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-B",
+        "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/launchers-v2/QUALIFY_ONCE_V3.py"
+      ],
+      "created_unix_ms": 1797961879801,
+      "cwd": null,
+      "env_keys": [
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "executable": "/usr/bin/python3.14",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a29ee110f9-d253-bed1",
+      "idempotency_key": "d01ae8c518bc-p15-f64-qr-v1-qualify-once",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29ee110f9-d253-bed1",
+      "request_digest": "da6a7d203a38f5b6f3782e9a6313d28ef1f6d13ff69f50345a22d9312bd2ad83",
+      "request_fingerprint": 15738529425168857000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a29ee110f9-d253-bed1"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a29ee110f9-d253-bed1"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "qualification_status": {
+    "at_unix_ms": 1797961881034,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a29ee110f9-d253-bed1",
+    "launch_nonce": "abcff0a61d0b3a568452e4ef81f3e644",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 0,
+        "stored": 0
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "qualification_logs": {
+    "audit_recorded": true,
+    "job_id": "1a29ee110f9-d253-bed1",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    }
+  },
+  "metadata_binding_unknown_launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-B",
+        "-c",
+        "from pathlib import Path\nimport ast,difflib,hashlib,json,os,stat,sys\nroot=Path('/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1')\nreceipts=json.loads(sys.stdin.read())\nstatus=receipts['authoritative_status_decoded']\nif status['job_id']!='1a29ed6a216-d253-bdfb' or status['exit_code']!=0 or status['cancelled'] or status['timed_out']:raise RuntimeError('actual compile authority')\ndef pin(path):\n p=Path(path);s=p.stat();b=p.read_bytes()\n if not stat.S_ISREG(s.st_mode):raise RuntimeError('pin type')\n return dict(path=str(p),resolved=str(p.resolve()),bytes=len(b),sha256=hashlib.sha256(b).hexdigest(),device=s.st_dev,inode=s.st_ino,mode=oct(stat.S_IMODE(s.st_mode)))\np=root/'build-v1-codegen1/RESULT.json';cp=pin(p)\nif cp['sha256']!='24c9b8d456ec65392f8b9fcd7f37970c20097398f6db440c722e3a6428807a3f':raise RuntimeError('compile RESULT pin')\ncompiled=json.loads(p.read_bytes())\nif compiled['status']!='SUCCEEDED' or compiled['compiler_successes']!=1 or not compiled['source_and_runtime_postcheck']:raise RuntimeError('compile status')\nep=pin(root/'build-v1-codegen1/f64_shared_qr_v1')\nrp=pin(root/'build-v1-codegen1/ELF_RUNTIME_PIN_V1.json')\nif ep!=compiled['elf'] or rp!=compiled['elf_runtime_manifest']:raise RuntimeError('ELF actual identity')\nbinding=dict(schema='hepta.p15.f64-qr.actual-qualification-binding.v1',compile_result=cp,elf=ep,elf_runtime_manifest=rp,authoritative_compile_job=status,source_manifest_sha256='a0f8e9f6bc7ee0b97a4f548e2f7e8f27f525c48247e44d9fd9017c996616482b',core_sha256='add54da65925553c0b191f2d3d848f45d6c0028b47b717ca8a2bab96dc3f53d9',checker_sha256='068e9acba7f0752c63e0fd8d9076fe1dc0dd5ec8c8a196c186ce0126648600e0',numerical_execution_not_yet_started=True)\nraw=(json.dumps(binding,indent=2,sort_keys=True)+'\\n').encode()\nbinding_sha=hashlib.sha256(raw).hexdigest()\nwith (root/'preparation/QUALIFICATION_BINDING_V1.json').open('xb') as f:f.write(raw)\nwith (root/'preparation/COMPILE_H_RECEIPTS_V1.json').open('x') as f:json.dump(receipts,f,indent=2,sort_keys=True);f.write('\\n')\nbefore=(root/'launchers-v2/QUALIFY_ONCE_V2_DRAFT.py').read_bytes()\nif hashlib.sha256(before).hexdigest()!='d855473c28a08deb214ecc4e2794fc0e6bc316e0a9e8e261226e222a0f256a3b':raise RuntimeError('draft source pin')\nif before.count(b'EXPECTED_BINDING_SHA=None')!=1:raise RuntimeError('binding edit arity')\nafter=before.replace(b'EXPECTED_BINDING_SHA=None',('EXPECTED_BINDING_SHA=\"'+binding_sha+'\"').encode())\nast.parse(after)\nout=root/'launchers-v2/QUALIFY_ONCE_V3.py'\nwith out.open('xb') as f:f.write(after)\ndelta=''.join(difflib.unified_diff(before.decode().splitlines(True),after.decode().splitlines(True),fromfile='QUALIFY_ONCE_V2_DRAFT.py',tofile='QUALIFY_ONCE_V3.py'))\nwith (root/'launchers-v2/V2_DRAFT_TO_V3_BOUND.patch').open('x') as f:f.write(delta)\nrequest=dict(host='rog',executable='/usr/bin/python3.14',args=['-B',str(out)],env={'PYTHONDONTWRITEBYTECODE':'1'},cpu_quota_percent=100,memory_max_bytes=536870912,nice=19,timeout_seconds=105,idempotency_key='d01ae8c518bc-p15-f64-qr-v1-qualify-once')\nwith (root/'launchers-v2/H_REQUEST_QUALIFY_V3.json').open('x') as f:json.dump(request,f,indent=2,sort_keys=True);f.write('\\n')\npaths=[root/'preparation/QUALIFICATION_BINDING_V1.json',out,root/'launchers-v2/V2_DRAFT_TO_V3_BOUND.patch',root/'launchers-v2/H_REQUEST_QUALIFY_V3.json']\nresult=dict(status='BOUND_TO_ACTUAL_COMPILE_NOT_EXECUTED',files=[pin(p) for p in paths],solver_calls=0,model_calls=0,new_compiler_calls=0)\nwith (root/'preparation/QUALIFICATION_LAUNCHER_FREEZE_V3.json').open('x') as f:json.dump(result,f,indent=2,sort_keys=True);f.write('\\n')\nprint(json.dumps(result))\n"
+      ],
+      "created_unix_ms": 1797961351437,
+      "cwd": null,
+      "env_keys": [
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "executable": "/usr/bin/python3.14",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a29ed9010d-d253-be26",
+      "idempotency_key": "d01ae8c518bc-p15-f64-qr-bind-actual-qualification-v3",
+      "launch_error": "Remote launch outcome unavailable",
+      "launch_state": "launch_unknown",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29ed9010d-d253-be26",
+      "request_digest": "3011cc677ea4af7da7b39b9834e1e868a281c0794872005f2c6948bf7bce72bb",
+      "request_fingerprint": 3463774333303042000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a29ed9010d-d253-be26"
+    },
+    "launch": {
+      "automatic_retry": false,
+      "job_id": "1a29ed9010d-d253-be26",
+      "outcome": "unknown",
+      "reconcile_via": "process_status",
+      "state": "launch_unknown",
+      "status_authoritative": false
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "metadata_binding_official_fence": {
+    "audit_recorded": true,
+    "business_effects_reverted": false,
+    "created_unix_ms": 1797961492803,
+    "current_process_quiescence_verified": false,
+    "directory_identity": {
+      "device": 66306,
+      "inode": 43296962,
+      "uid": 1000
+    },
+    "fence_bytes": 818,
+    "fence_sha256": "7d4c11e98aff1f128d1598b3c45ed47e8765f425267c1915fd2bd7941e33f9cb",
+    "future_original_launch_fenced": true,
+    "historical_execution_outcome": "unknown",
+    "job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29ed9010d-d253-be26",
+    "job_id": "1a29ed9010d-d253-be26",
+    "launch_lock_identity": {
+      "device": 66306,
+      "inode": 43296963,
+      "uid": 1000
+    },
+    "old_start_helper_sha256": "b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec",
+    "original_request_must_not_be_replayed": true,
+    "request_digest": "3011cc677ea4af7da7b39b9834e1e868a281c0794872005f2c6948bf7bce72bb",
+    "retirement_observed_unix_ms": 1797961492807,
+    "retirement_publication_confirmed": true,
+    "reused_retirement": false,
+    "schema": "hepta.process-retire-unobserved-result.v1",
+    "state": "retired_unobserved",
+    "unit": "hepta-runtime-job-1a29ed9010d-d253-be26"
+  },
+  "bound_launcher_writes": [
+    {
+      "index": 0,
+      "response": {
+        "mode": 384,
+        "sha256": "e8c1dd76409db8f38a9dcb58a2a7e42534b5b36092225860f05ed15422651f4f",
+        "size": 6969,
+        "version": "66306:36842311:6969:1797961630038581876:1797961630040873106",
+        "written": 6969
+      }
+    },
+    {
+      "index": 1,
+      "response": {
+        "mode": 384,
+        "sha256": "ceeaa8407a384021b92477396da6b8ef002db1accc6ad3ac1e784639eca761ae",
+        "size": 394,
+        "version": "66306:36842313:394:1797961631456209024:1797961631458879930",
+        "written": 394
+      }
+    },
+    {
+      "index": 2,
+      "response": {
+        "mode": 384,
+        "sha256": "64ef8c878006fd468a5b4d3aa4a9f37cc2f0ffe400a06f03d6dcc2a7751fca6d",
+        "size": 525,
+        "version": "66306:36842309:525:1797961628278019388:1797961628281864615",
+        "written": 525
+      }
+    },
+    {
+      "index": 3,
+      "response": {
+        "mode": 384,
+        "sha256": "e8c1dd76409db8f38a9dcb58a2a7e42534b5b36092225860f05ed15422651f4f",
+        "size": 6969,
+        "version": "16777232:834436494:6969:1797961634735029987:1797961634735454409",
+        "written": 6969
+      }
+    },
+    {
+      "index": 4,
+      "response": {
+        "mode": 384,
+        "sha256": "ceeaa8407a384021b92477396da6b8ef002db1accc6ad3ac1e784639eca761ae",
+        "size": 394,
+        "version": "16777232:834436521:394:1797961636010888024:1797961636011379905",
+        "written": 394
+      }
+    },
+    {
+      "index": 5,
+      "response": {
+        "mode": 384,
+        "sha256": "64ef8c878006fd468a5b4d3aa4a9f37cc2f0ffe400a06f03d6dcc2a7751fca6d",
+        "size": 525,
+        "version": "16777232:834436374:525:1797961632442646689:1797961632443173279",
+        "written": 525
+      }
+    },
+    {
+      "index": 6,
+      "response": {
+        "mode": 384,
+        "sha256": "3f014f67804d1619e5f294a7a0312d38cba6b2f6610117ce4d685898bafd49b6",
+        "size": 2427,
+        "version": "16777232:834436554:2427:1797961637202575232:1797961637202932403",
+        "written": 2427
+      }
+    }
+  ]
+}

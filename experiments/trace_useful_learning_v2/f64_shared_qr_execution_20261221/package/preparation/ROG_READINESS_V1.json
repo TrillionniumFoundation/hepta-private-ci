@@ -1,0 +1,165 @@
+{
+  "active_named_processes": [
+    {
+      "allowed_cpu_list": "0-31",
+      "name": "cargo",
+      "pid": 3527272
+    },
+    {
+      "allowed_cpu_list": "0-31",
+      "name": "rustc",
+      "pid": 3541272
+    },
+    {
+      "allowed_cpu_list": "0-31",
+      "name": "rustc",
+      "pid": 3542033
+    }
+  ],
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a29ec4158e-d253-bc8c.service\n",
+  "cgroup_files": {
+    "cpu.max": "max 100000\n",
+    "cpu.stat": "usage_usec 442085\nuser_usec 307315\nsystem_usec 134769\nnice_usec 298000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n",
+    "memory.current": "309293056\n",
+    "memory.max": "max\n",
+    "memory.peak": "312496128\n"
+  },
+  "compiler_invocations": 0,
+  "disk": {
+    "free": 292991016960,
+    "total": 1005867986944,
+    "used": 707740192768
+  },
+  "machine": "x86_64",
+  "meminfo": "MemTotal:       128651320 kB\nMemFree:         6454100 kB\nMemAvailable:   48974808 kB\nBuffers:         3469924 kB\nCached:         88173944 kB\nSwapCached:       349124 kB\nActive:         35861376 kB\nInactive:       64289832 kB\nActive(anon):   31003696 kB\nInactive(anon): 42706148 kB\nActive(file):    4857680 kB\nInactive(file): 21583684 kB\nUnevictable:         192 kB\nMlocked:             192 kB\nSwapTotal:       8388604 kB\nSwapFree:            996 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:           1162268 kB\nWriteback:             0 kB\nAnonPages:       8158456 kB\nMapped:           976460 kB\nShmem:          65202528 kB\nKReclaimable:   17252732 kB\nSlab:           20887180 kB\nSReclaimable:   17252732 kB\nSUnreclaim:      3634448 kB\nKernelStack:       50304 kB\nPageTables:       222412 kB\nSecPageTables:      9556 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    72714264 kB\nCommitted_AS:   111512860 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:      147568 kB\nVmallocChunk:          0 kB\nPercpu:           189696 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:    460800 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:          347152 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:      52556672 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:    40693960 kB\nDirectMap2M:    76902400 kB\nDirectMap1G:    16777216 kB\n",
+  "metadata_commands": [
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--version",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n"
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--print",
+        "target-libdir"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "\tlinux-vdso.so.1 (0x00007e2ec5673000)\n\tlibrustc_driver-6108105cd7e839cf.so => /home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/../lib/librustc_driver-6108105cd7e839cf.so (0x00007e2ebd600000)\n\tlibdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (0x00007e2ec5641000)\n\tlibrt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (0x00007e2ec563c000)\n\tlibpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0 (0x00007e2ec5637000)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007e2ebd200000)\n\tlibLLVM.so.22.1-rust-1.95.0-stable => /home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/../lib/../lib/libLLVM.so.22.1-rust-1.95.0-stable (0x00007e2eb2a00000)\n\tlibgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007e2ec5607000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007e2ec5675000)\n\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007e2ec54e1000)\n\tlibz.so.1 => /usr/lib/x86_64-linux-gnu/libz.so.1 (0x00007e2ec54c3000)\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/bin/python3.14"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "\tlinux-vdso.so.1 (0x00007d8ce1f06000)\n\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007d8ce1db3000)\n\tlibz.so.1 => /usr/lib/x86_64-linux-gnu/libz.so.1 (0x00007d8ce1d95000)\n\tlibexpat.so.1 => /usr/lib/x86_64-linux-gnu/libexpat.so.1 (0x00007d8ce1d66000)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007d8ce1a00000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007d8ce1f08000)\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "\tlinux-vdso.so.1 (0x000078019ce64000)\n\tlibbz2.so.1.0 => /usr/lib/x86_64-linux-gnu/libbz2.so.1.0 (0x000078019ce19000)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x000078019ca00000)\n\t/lib64/ld-linux-x86-64.so.2 (0x000078019ce66000)\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/lib/python3.14/lib-dynload/_hashlib.cpython-314-x86_64-linux-gnu.so"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "\tlinux-vdso.so.1 (0x0000759505892000)\n\tlibcrypto.so.3 => /usr/lib/x86_64-linux-gnu/libcrypto.so.3 (0x0000759505200000)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x0000759504e00000)\n\tlibz.so.1 => /usr/lib/x86_64-linux-gnu/libz.so.1 (0x0000759505836000)\n\tlibzstd.so.1 => /usr/lib/x86_64-linux-gnu/libzstd.so.1 (0x000075950513d000)\n\t/lib64/ld-linux-x86-64.so.2 (0x0000759505894000)\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "\tlinux-vdso.so.1 (0x000072fd2f33c000)\n\tliblzma.so.5 => /usr/lib/x86_64-linux-gnu/liblzma.so.5 (0x000072fd2f2ce000)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x000072fd2f000000)\n\t/lib64/ld-linux-x86-64.so.2 (0x000072fd2f33e000)\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "\tlinux-vdso.so.1 (0x000078cbf29c3000)\n\tlibzstd.so.1 => /usr/lib/x86_64-linux-gnu/libzstd.so.1 (0x000078cbf28c4000)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x000078cbf2600000)\n\t/lib64/ld-linux-x86-64.so.2 (0x000078cbf29c5000)\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/ldd",
+        "/usr/lib/python3.14/lib-dynload/resource.cpython-314-x86_64-linux-gnu.so"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "\tlinux-vdso.so.1 (0x00007f025ad04000)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007f025aa00000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f025ad06000)\n"
+    }
+  ],
+  "model_calls": 0,
+  "observation_only": true,
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "root": "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1",
+  "root_retirement_markers": [],
+  "schema": "hepta.p15.f64-qr.runtime-readiness.v1",
+  "solver_calls": 0,
+  "target_directories_read_or_created": [],
+  "unexpected_environment_names": [],
+  "version_metadata_invocations": 2
+}

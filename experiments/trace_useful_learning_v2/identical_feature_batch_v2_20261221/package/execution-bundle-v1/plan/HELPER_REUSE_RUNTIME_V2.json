@@ -1,0 +1,47 @@
+{
+  "source": "/private/tmp/hepta-online-schur-qualification-results-d01ae8c518bc-v1/online-schur-qualification-v1/execution-bundle-v1/source-v1/qualify_online_v1.py",
+  "sha256": "43799bb40ed09d0d3ae1963e82a746d72c9d82fcf8661fb9632c046c403ad870",
+  "functions": [
+    "frac",
+    "flatten",
+    "qbytes",
+    "digest_values",
+    "exact_display",
+    "state_groups",
+    "state_fingerprint",
+    "npy_bytes"
+  ],
+  "methods": [
+    "Trial.__init__",
+    "Trial.ref_add",
+    "Trial.ref_sub",
+    "Trial.ref_mul",
+    "Trial.check",
+    "Trial.stage",
+    "Trial.compare_values",
+    "Trial.compare_state",
+    "Trial.saved_rows",
+    "Trial.original_reference",
+    "Trial.verify_faces",
+    "Trial.prior_check"
+  ],
+  "forbidden_entry": "run",
+  "loaded_only_in_authorized_event": true,
+  "models": 0,
+  "solvers_executed_during_preparation": 0,
+  "failure_closure": {
+    "method": "Trial.check",
+    "steps": [
+      "increment check count",
+      "emit actual bool result",
+      "raise AssertionError for every false condition"
+    ],
+    "driver_policy": "Cell failures may leave retained prefixes; any error or missing fixed Cell makes the entire event FAIL"
+  },
+  "module_identity": {
+    "loader_name": "online_schur_v1",
+    "extension_identity_check": "extension.v1 is kernel and extension._Q is kernel.Q",
+    "helper_parameter": "Trial.__init__(kernel, context) retains the same kernel in self.k",
+    "old_helper_run_called": false
+  }
+}

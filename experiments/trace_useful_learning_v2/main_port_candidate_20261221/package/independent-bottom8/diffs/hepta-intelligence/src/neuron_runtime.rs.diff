@@ -1,0 +1,8 @@
+--- main87cd/codex-rs/hepta-intelligence/src/neuron_runtime.rs
++++ candidate/codex-rs/hepta-intelligence/src/neuron_runtime.rs
+@@ -26,4 +26,4 @@
+ 
+ #[cfg(test)]
+ #[path = "neuron_runtime_tests.rs"]
+-mod tests;
++pub(crate) mod tests;

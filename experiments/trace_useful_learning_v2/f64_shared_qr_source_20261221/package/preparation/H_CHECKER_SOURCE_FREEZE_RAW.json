@@ -1,0 +1,38 @@
+{
+  "launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"from pathlib import Path\\nimport ast,hashlib,json,sys\\nroot=Path('/private/tmp/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/candidate-v1')\\npayload=json.loads(sys.stdin.read())\\nsource=payload['source'].encode()\\npath=root/'source-v1/check_f64_shared_qr_v1.py'\\nwith path.open('xb') as f:f.write(source)\\ntree=ast.parse(source,filename=str(path))\\nresult={'path':str(path),'bytes':len(source),'sha256':hashlib.sha256(source).hexdigest(),'syntax':'Python AST parse only; module was not executed or imported','ast_top_level_nodes':len(tree.body),'new_solver_calls':0,'new_model_calls':0,'new_compiler_invocations':0}\\nout=root/'CHECKER_SOURCE_IDENTITY.json'\\nwith out.open('x') as f:json.dump(result,f,indent=2,sort_keys=True);f.write('\\\\n')\\nprint(json.dumps(result))\\n\"\n    ],\n    \"created_unix_ms\": 1797959452781,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/opt/homebrew/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"main\",\n    \"id\": \"1a29ebc086d-d253-bbbd\",\n    \"idempotency_key\": \"d01ae8c518bc-f64-exact-checker-source-freeze-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a29ebc086d-d253-bbbd\",\n    \"request_digest\": \"12f74cac4da494b11f5cdd30a806021e596338ed1aed081fe42bf4f76ab32b36\",\n    \"request_fingerprint\": 1366645314850952369,\n    \"ssh_target\": \"hepta-mac-local\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29ebc086d-d253-bbbd\"\n  },\n  \"launch\": {\n    \"backend\": \"detached\",\n    \"launcher_pid\": 85407,\n    \"ok\": true,\n    \"systemd_error\": \"systemd user units unavailable on this platform\",\n    \"unit\": \"hepta-runtime-job-1a29ebc086d-d253-bbbd\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797959453155,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29ebc086d-d253-bbbd\",\n  \"launch_nonce\": \"6c14815f67b20aafa9cbfc1abe02d6d8\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 383,\n      \"stored\": 383\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "read": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29ebc086d-d253-bbbd\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2270617468223a20222f707269766174652f746d702f68657074612d7031352d6636342d7368617265642d71722d6430316165386335313862632d76312f63616e6469646174652d76312f736f757263652d76312f636865636b5f6636345f7368617265645f71725f76312e7079222c20226279746573223a2032353838332c2022736861323536223a202230363865396163626137663037353263363365306664386439303736666531646330646435656338633861313936633138366365303132363634383630306530222c202273796e746178223a2022507974686f6e20415354207061727365206f6e6c793b206d6f64756c6520776173206e6f74206578656375746564206f7220696d706f72746564222c20226173745f746f705f6c6576656c5f6e6f646573223a2034312c20226e65775f736f6c7665725f63616c6c73223a20302c20226e65775f6d6f64656c5f63616c6c73223a20302c20226e65775f636f6d70696c65725f696e766f636174696f6e73223a20307d0a\",\n    \"eof\": true,\n    \"next_offset\": 383,\n    \"offset\": 0,\n    \"size\": 383,\n    \"text\": \"{\\\"path\\\": \\\"/private/tmp/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/candidate-v1/source-v1/check_f64_shared_qr_v1.py\\\", \\\"bytes\\\": 25883, \\\"sha256\\\": \\\"068e9acba7f0752c63e0fd8d9076fe1dc0dd5ec8c8a196c186ce0126648600e0\\\", \\\"syntax\\\": \\\"Python AST parse only; module was not executed or imported\\\", \\\"ast_top_level_nodes\\\": 41, \\\"new_solver_calls\\\": 0, \\\"new_model_calls\\\": 0, \\\"new_compiler_invocations\\\": 0}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  }
+}

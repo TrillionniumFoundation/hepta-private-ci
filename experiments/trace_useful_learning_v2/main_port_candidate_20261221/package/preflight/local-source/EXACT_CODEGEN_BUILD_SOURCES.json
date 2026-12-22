@@ -1,0 +1,47 @@
+{
+  "callers": [
+    "codex-code-mode-protocol",
+    "codex-config",
+    "protoc-bin-vendored",
+    "tonic-prost-build"
+  ],
+  "cargo_runs": 0,
+  "codegen_package_names": [
+    "prost-build",
+    "protoc-bin-vendored",
+    "protoc-bin-vendored-linux-aarch_64",
+    "protoc-bin-vendored-linux-ppcle_64",
+    "protoc-bin-vendored-linux-s390_64",
+    "protoc-bin-vendored-linux-x86_32",
+    "protoc-bin-vendored-linux-x86_64",
+    "protoc-bin-vendored-macos-aarch_64",
+    "protoc-bin-vendored-macos-x86_64",
+    "protoc-bin-vendored-win32",
+    "tonic-build",
+    "tonic-prost-build"
+  ],
+  "local_callers": [
+    {
+      "build_value": null,
+      "manifest": "codex-rs/config/Cargo.toml",
+      "manifest_sha256": "51fc171c46ddb1f5fec07edf13949b65fa427974efcb2ab54dcdc64bbb1e7814",
+      "package": "codex-config"
+    },
+    {
+      "build_path": "codex-rs/code-mode-protocol/build.rs",
+      "build_sha256": "92171dbc25135066d8a17dbdab947566f56e44d8ff39629de67842fa01856658",
+      "build_source": "use std::path::PathBuf;\n\nfn main() -> Result<(), Box<dyn std::error::Error>> {\n    println!(\"cargo:rustc-check-cfg=cfg(codex_bazel)\");\n    println!(\"cargo:rerun-if-changed=src/grpc\");\n\n    let mut config = tonic_prost_build::Config::new();\n    config.protoc_executable(protoc_bin_vendored::protoc_bin_path()?);\n    let proto_files = glob::glob(\"src/grpc/*.proto\")?.collect::<Result<Vec<_>, _>>()?;\n\n    tonic_prost_build::configure()\n        .build_client(/*enable*/ true)\n        .build_server(/*enable*/ true)\n        .compile_with_config(config, &proto_files, &[PathBuf::from(\"src/grpc\")])?;\n\n    Ok(())\n}\n",
+      "build_value": null,
+      "manifest": "codex-rs/code-mode-protocol/Cargo.toml",
+      "manifest_sha256": "2ac9af96867f5babb423d9865e1e1277329e6e1fb10a069d0cb9e380beef2b70",
+      "package": "codex-code-mode-protocol"
+    }
+  ],
+  "possible_reachable_codegen_callers": [
+    "codex-code-mode-protocol",
+    "codex-config",
+    "protoc-bin-vendored",
+    "tonic-prost-build"
+  ],
+  "reachability_scope": "lock overapproximation includes feature/dev edges; not Cargo resolution"
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.p15.f64-shared-qr.preexecution-plan.v1",
+  "status": "SOURCE_PREPARATION_ONLY_NOT_AUTHORIZED_TO_COMPILE_OR_RUN",
+  "scientific_objective": "original four-cell, 2560-row, 23-column, two-gain-floor unconstrained-ridge-zero SSE; all sixteen faces",
+  "source_file": "source-v1/f64_shared_qr_v1.rs",
+  "source_sha256": "add54da65925553c0b191f2d3d848f45d6c0028b47b717ca8a2bab96dc3f53d9",
+  "exact_checker_file": "source-v1/check_f64_shared_qr_v1.py",
+  "exact_checker_sha256": "068e9acba7f0752c63e0fd8d9076fe1dc0dd5ec8c8a196c186ce0126648600e0",
+  "input_closure_sha256": "d8d20a28f0515c316c854cc48542a38a4eaab37a8fb0f386f66d52b33e331a63",
+  "compile_proposal": {
+    "separate_from_science": true,
+    "toolchain": "Rust 1.95.0 exact observed runtime must be revalidated before compile",
+    "args": [
+      "--edition=2021",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "codegen-units=1",
+      "source-v1/f64_shared_qr_v1.rs",
+      "-o",
+      "NEW_BUILD/f64_shared_qr_v1"
+    ],
+    "forbidden": [
+      "Cargo",
+      "retired target reuse",
+      "target-cpu=native",
+      "fast-math",
+      "unreviewed flags",
+      "automatic retry"
+    ],
+    "resources": {
+      "cpu_count": 1,
+      "nice": 19,
+      "address_space_bytes": 536870912,
+      "cpu_seconds": 60,
+      "wall_seconds": 90,
+      "total_new_output_bytes": 33554432,
+      "single_compiler_artifact_bytes": 8388608,
+      "single_log_bytes": 4194304
+    }
+  },
+  "qualification_proposal": {
+    "status": "actual binary/runtime and runner still to be pinned and reviewed",
+    "invocations": [
+      [
+        "ACTUAL_PINNED_ELF",
+        "FIXED_BUNDLE/inputs",
+        "NEW_EVENT/native"
+      ],
+      [
+        "ACTUAL_PINNED_PYTHON",
+        "FIXED_BUNDLE/source-v1/check_f64_shared_qr_v1.py",
+        "FIXED_BUNDLE",
+        "NEW_EVENT/native",
+        "NEW_EVENT/exact-check"
+      ]
+    ],
+    "sequential_same_event": true,
+    "automatic_retry": false,
+    "resources": {
+      "cpu_count": 1,
+      "cpu_affinity_proposed": [
+        0
+      ],
+      "nice": 19,
+      "address_space_bytes": 536870912,
+      "memory_max_bytes": 536870912,
+      "cpu_seconds": 60,
+      "wall_seconds": 90,
+      "outer_h_timeout_seconds": 105,
+      "total_new_output_bytes": 16777216,
+      "single_science_file_bytes": 4194304
+    },
+    "event_cost_includes": [
+      "source/runtime precheck",
+      "native rows/scaling/QR/solve/f64 diagnostic/output",
+      "independent exact-moment qualification",
+      "source/runtime postcheck",
+      "all control serialization and writes"
+    ],
+    "preserve_on_failure": "entire directory including partial cell/face files, stdout/stderr, actual counts, signal/timeout/exit and raw managed process receipts"
+  },
+  "native_expected_success_counts": {
+    "input_values": 245760,
+    "qr_completed": 8,
+    "reflections": 92,
+    "long_rhs_completed": 12,
+    "small_rhs_completed": 4,
+    "face_completed": 16,
+    "output_coefficients": 368,
+    "residual_rows": 40960
+  },
+  "checker_expected_success_counts": {
+    "cell_qualifications_completed": 4,
+    "face_qualifications_completed": 16,
+    "full_moment_evaluations": 32,
+    "delta_quadratic_evaluations": 16,
+    "binary64_coefficients_decoded": 368
+  },
+  "quality": {
+    "residual_limit": "1/2^32",
+    "face_excess_limit": "max(1,original physical target energy)/2^40",
+    "actual_gain_floor": "exact binary64 1e-8",
+    "selected_mask_matches_original": true,
+    "actual_selected_sse_strictly_below_original_8d_lower": true,
+    "no_clip_or_tolerance_retry": true,
+    "exact_kkt_of_actual_f64": "reported, not required",
+    "bit_equality_to_original": "reported, not assumed",
+    "CE": "Unavailable if changed bytes; no new forward in this event"
+  },
+  "new_compiler_calls_so_far": 0,
+  "new_solver_calls_so_far": 0,
+  "new_model_calls_so_far": 0,
+  "new_training_calls_so_far": 0
+}

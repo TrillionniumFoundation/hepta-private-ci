@@ -1,0 +1,2656 @@
+[
+  {
+    "after": {
+      "bytes": 419848,
+      "git_blob": "9a295e2459c8f639c12bb72d53ad141d3351ecbe",
+      "sha256": "c20df9dcd05519a3e97765a8ab16a83c6b6d5ebd1aee70b899d2b5887a3b718b"
+    },
+    "before": {
+      "bytes": 419825,
+      "git_blob": "f6e76802cbc4c30923a7324a28086d9860588155",
+      "sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a"
+    },
+    "decision": "modify",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 415046,
+      "git_blob": "dff1d7eccde4fe7f3bcf1fbc0c46e0efb0319be7",
+      "sha256": "99ffafb361d629fbb9e4fa96a9e03859f1ecb2fc8d7d3adde803243599dba852"
+    },
+    "old_candidate_exact": false,
+    "path": "codex-rs/Cargo.lock",
+    "reason": "Add only existing locked tracing-subscriber to Agentd dev graph; every package version/source/checksum and other dependency record remains exact main."
+  },
+  {
+    "decision": "retain_main_or_exclude_new",
+    "main": {
+      "bytes": 23519,
+      "git_blob": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8",
+      "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d"
+    },
+    "old_candidate": {
+      "bytes": 23519,
+      "git_blob": "da2105379301a6252ef38b81588f2f63c78f2672",
+      "sha256": "8f527776f976a4fea14e7f597dae70f0149479e5f9ebbe514f5940bfc4891197"
+    },
+    "path": "codex-rs/Cargo.toml",
+    "reason": "Preserve main gix 0.83.0; workspace dependency upgrade is unrelated."
+  },
+  {
+    "after": {
+      "bytes": 4898,
+      "git_blob": "bcd6dbeb5a13527e04b05578ae1c1a73fc7474f8",
+      "sha256": "6be8dbfb8e749f59bf0bebdbf8a4dcf8e5198d2d4a1417b3469199ad60068edb"
+    },
+    "before": {
+      "bytes": 4856,
+      "git_blob": "75b207828f8d29d9eab70aed62ece44ddbf05337",
+      "sha256": "35ac40d3a3a82f3c5cc7ed104caf6ecdd2325b02862b867f74ea6f039bc5ec16"
+    },
+    "decision": "modify",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 4898,
+      "git_blob": "bcd6dbeb5a13527e04b05578ae1c1a73fc7474f8",
+      "sha256": "6be8dbfb8e749f59bf0bebdbf8a4dcf8e5198d2d4a1417b3469199ad60068edb"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/Cargo.toml",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 22689,
+      "git_blob": "396fc7a7e5ba926b618d7880f8113634d5ae4944",
+      "sha256": "9c9bfec09bccd7be84c60e12dfcb96f0a3ca1fa71362b808241b8676f83ab3e0"
+    },
+    "before": {
+      "bytes": 16220,
+      "git_blob": "bc691719ebbd1af7747814e41fc3cd668a647624",
+      "sha256": "6f07892fb301027aea18a9cd9b2eb7d3aedee847b4c857f80adb5656cda8c05b"
+    },
+    "decision": "modify",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 22689,
+      "git_blob": "396fc7a7e5ba926b618d7880f8113634d5ae4944",
+      "sha256": "9c9bfec09bccd7be84c60e12dfcb96f0a3ca1fa71362b808241b8676f83ab3e0"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/lib.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 5424,
+      "git_blob": "a95ce3b3c640e1a07ea4a10fd61bf7b60a57409a",
+      "sha256": "a683a39f6cdc8744da2c32cd3be4b33e04a91b33424ea83799c32bb945a5b002"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 5424,
+      "git_blob": "a95ce3b3c640e1a07ea4a10fd61bf7b60a57409a",
+      "sha256": "a683a39f6cdc8744da2c32cd3be4b33e04a91b33424ea83799c32bb945a5b002"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_cell.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 12214,
+      "git_blob": "a54c3022784b1d5c8fb41df040c4585b87143d4f",
+      "sha256": "9ea4ab7de5600e5ad367083a7d2d9078a445dd9a2bace078b518b83bf2b913dc"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 12214,
+      "git_blob": "a54c3022784b1d5c8fb41df040c4585b87143d4f",
+      "sha256": "9ea4ab7de5600e5ad367083a7d2d9078a445dd9a2bace078b518b83bf2b913dc"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_circuit.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 7157,
+      "git_blob": "a05961e7e1c9c170a6163baa3e6ff1aaa51daa18",
+      "sha256": "06bdf6aca0f201aeba7974459fd6488cde18bbe175f2136da97e9502d7d60f17"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 7157,
+      "git_blob": "a05961e7e1c9c170a6163baa3e6ff1aaa51daa18",
+      "sha256": "06bdf6aca0f201aeba7974459fd6488cde18bbe175f2136da97e9502d7d60f17"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_circuit_binding.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 3070,
+      "git_blob": "8ee26393398c9106979bab616d837cb3331f3165",
+      "sha256": "ca854226640e89bd066524866400dbc7207d031bad753be229653628eca10147"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 3070,
+      "git_blob": "8ee26393398c9106979bab616d837cb3331f3165",
+      "sha256": "ca854226640e89bd066524866400dbc7207d031bad753be229653628eca10147"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_circuit_error.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 16443,
+      "git_blob": "1c4eee496b36965f2b1a94f37ced6c1908ab24ba",
+      "sha256": "2577218f8b769aa5df6af171098d21d6ff8952d3e03fe583e4465f6a7aa624c0"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 16443,
+      "git_blob": "1c4eee496b36965f2b1a94f37ced6c1908ab24ba",
+      "sha256": "2577218f8b769aa5df6af171098d21d6ff8952d3e03fe583e4465f6a7aa624c0"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_circuit_execution.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 4315,
+      "git_blob": "3be783317252f7110ca8ca79182ff2bddef9a0a1",
+      "sha256": "cd2f81e733552f3ff642351651cdeb24c5b7c92108d4c091c7b3d527cb9f60ba"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 4315,
+      "git_blob": "3be783317252f7110ca8ca79182ff2bddef9a0a1",
+      "sha256": "cd2f81e733552f3ff642351651cdeb24c5b7c92108d4c091c7b3d527cb9f60ba"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_circuit_receipt.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 14964,
+      "git_blob": "08ec59de5b7cc6a63e87f539915c1e72b945c68b",
+      "sha256": "93f81aade0a841c2d152a6800697dfd00e36dd295613b640694c9002fe5017b4"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 14964,
+      "git_blob": "08ec59de5b7cc6a63e87f539915c1e72b945c68b",
+      "sha256": "93f81aade0a841c2d152a6800697dfd00e36dd295613b640694c9002fe5017b4"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 16247,
+      "git_blob": "9e7634985c7228168d3dc4c0b0fe4118646259bb",
+      "sha256": "e77483fbe3c170df63da00a34367765e8982b00497ae7a4ea40dd8c5c2f4a3fa"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 16247,
+      "git_blob": "9e7634985c7228168d3dc4c0b0fe4118646259bb",
+      "sha256": "e77483fbe3c170df63da00a34367765e8982b00497ae7a4ea40dd8c5c2f4a3fa"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 5798,
+      "git_blob": "8f0e4c023575e041ed60685bb003e45cd5ad852e",
+      "sha256": "fc264ac1f329d22a79da301db47baa91966160ad23d00a691e0dfd2f7d39551e"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 5798,
+      "git_blob": "8f0e4c023575e041ed60685bb003e45cd5ad852e",
+      "sha256": "fc264ac1f329d22a79da301db47baa91966160ad23d00a691e0dfd2f7d39551e"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_descendant_target.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 2388,
+      "git_blob": "ed1e2db0eecca8f52b10408648b9b944185fdcf0",
+      "sha256": "f38f09a76afb138c42bbef0c5b8d92a08b60fb6c65cf9b6399ccb6a0b9382b7a"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 2388,
+      "git_blob": "ed1e2db0eecca8f52b10408648b9b944185fdcf0",
+      "sha256": "f38f09a76afb138c42bbef0c5b8d92a08b60fb6c65cf9b6399ccb6a0b9382b7a"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_error.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 4804,
+      "git_blob": "8affdf97807d0649a75b45eb8d1eef7b34c56a05",
+      "sha256": "c06d2a7851ab200b511b2cb08cde927e15c2c4626486b7c0c57376ab9c212913"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 4804,
+      "git_blob": "8affdf97807d0649a75b45eb8d1eef7b34c56a05",
+      "sha256": "c06d2a7851ab200b511b2cb08cde927e15c2c4626486b7c0c57376ab9c212913"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_codec.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 3647,
+      "git_blob": "fed6d94d1308c7161a5d23a0ba3a28843b1b2b57",
+      "sha256": "b854bc89c34e45132a7bcddb67248fbfe83d5759f2e6ccf00425b54aa5a469b3"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 3647,
+      "git_blob": "fed6d94d1308c7161a5d23a0ba3a28843b1b2b57",
+      "sha256": "b854bc89c34e45132a7bcddb67248fbfe83d5759f2e6ccf00425b54aa5a469b3"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_codec_tests.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 15279,
+      "git_blob": "3f95610fbe76d3b23f668308204b21feabf44ff9",
+      "sha256": "47c71519e59ae57ecfb0686bbb91d5d10baff81334db7d6127900bbb4af90764"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 15279,
+      "git_blob": "3f95610fbe76d3b23f668308204b21feabf44ff9",
+      "sha256": "47c71519e59ae57ecfb0686bbb91d5d10baff81334db7d6127900bbb4af90764"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 16197,
+      "git_blob": "34fb71da2c9f650650a4b6537067480130ba9849",
+      "sha256": "e7cdbb9cbfa1bb54ca005f02bcac5a2dd125398524791885a6d184180f4c332d"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 16197,
+      "git_blob": "34fb71da2c9f650650a4b6537067480130ba9849",
+      "sha256": "e7cdbb9cbfa1bb54ca005f02bcac5a2dd125398524791885a6d184180f4c332d"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_g4_sources.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 6817,
+      "git_blob": "81cadadc2370184e6bbbb46ad59b94e1cd1fee25",
+      "sha256": "b1ebba2cff77a265aff236c38e909a19815b366021b4c715c403ffd7be63e148"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 6817,
+      "git_blob": "81cadadc2370184e6bbbb46ad59b94e1cd1fee25",
+      "sha256": "b1ebba2cff77a265aff236c38e909a19815b366021b4c715c403ffd7be63e148"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_parent.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 9162,
+      "git_blob": "d42035d346c2b7432598d4438cab6dd82dc364bc",
+      "sha256": "6c9d5bb67ca058682056bfd10c591a836f04c3b4d74aa2dfb6deb59dba31388b"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 9162,
+      "git_blob": "d42035d346c2b7432598d4438cab6dd82dc364bc",
+      "sha256": "6c9d5bb67ca058682056bfd10c591a836f04c3b4d74aa2dfb6deb59dba31388b"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_profile.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 8628,
+      "git_blob": "bd311bd0e6919cd678df5459bd056a82e8201ad4",
+      "sha256": "2c528601ee7e8c0d974b2da416c7f11ba7bc4c1318833d4d701fc59d98a5d255"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 8628,
+      "git_blob": "bd311bd0e6919cd678df5459bd056a82e8201ad4",
+      "sha256": "2c528601ee7e8c0d974b2da416c7f11ba7bc4c1318833d4d701fc59d98a5d255"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_publication.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 15982,
+      "git_blob": "91b6c87b662e2afbf307d5183da59753f06815cb",
+      "sha256": "00c5f3e0006fbddd23c0dcb53d957f1157742fa9151be0011c038e04dcd133af"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 15982,
+      "git_blob": "91b6c87b662e2afbf307d5183da59753f06815cb",
+      "sha256": "00c5f3e0006fbddd23c0dcb53d957f1157742fa9151be0011c038e04dcd133af"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 10033,
+      "git_blob": "3c39dc942930c22d7315be46c17fdf99797a049a",
+      "sha256": "69a1751cf2a4551baac2ea9a70417c829409af72aba074476e6ceb940f90328d"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 10033,
+      "git_blob": "3c39dc942930c22d7315be46c17fdf99797a049a",
+      "sha256": "69a1751cf2a4551baac2ea9a70417c829409af72aba074476e6ceb940f90328d"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_adoption.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 7830,
+      "git_blob": "caeacdb14697eed5cb788c86373702bb57890bfe",
+      "sha256": "82cb4ad31127a0cd165dc87a47f95a31251a1fd518995421c298146045a785b6"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 7830,
+      "git_blob": "caeacdb14697eed5cb788c86373702bb57890bfe",
+      "sha256": "82cb4ad31127a0cd165dc87a47f95a31251a1fd518995421c298146045a785b6"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_cold.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 14961,
+      "git_blob": "5831ae0243249a114ee9689dca0e09a811561870",
+      "sha256": "2fe38b6e47087a41fab2f6645c9741eca9669aa59c8c5f7044e2ade1fc584150"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 14961,
+      "git_blob": "5831ae0243249a114ee9689dca0e09a811561870",
+      "sha256": "2fe38b6e47087a41fab2f6645c9741eca9669aa59c8c5f7044e2ade1fc584150"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_detached.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 3171,
+      "git_blob": "f549fb1324816ca2fef9d881774fcc6fad690752",
+      "sha256": "f38f2b56a8827c5d38f91ccb1cb83f58fed8f8381410622e3e8dcfd906a9359b"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 3171,
+      "git_blob": "f549fb1324816ca2fef9d881774fcc6fad690752",
+      "sha256": "f38f2b56a8827c5d38f91ccb1cb83f58fed8f8381410622e3e8dcfd906a9359b"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_files.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 11159,
+      "git_blob": "7444b4c4ff4feead89f9a8db11b442b3c88113ae",
+      "sha256": "3716fd5d35278356e3a6b4f11c7b36cda96186f74b6efad53b8d0c91c00fa8a9"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 11159,
+      "git_blob": "7444b4c4ff4feead89f9a8db11b442b3c88113ae",
+      "sha256": "3716fd5d35278356e3a6b4f11c7b36cda96186f74b6efad53b8d0c91c00fa8a9"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_fit.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 10781,
+      "git_blob": "c1aec1f4ee32450107b56dd8e3cfd3505fe56bc0",
+      "sha256": "d32319b907836a9b363018631aa7f4322d4834ada734d8b205decfe633536a47"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 10781,
+      "git_blob": "c1aec1f4ee32450107b56dd8e3cfd3505fe56bc0",
+      "sha256": "d32319b907836a9b363018631aa7f4322d4834ada734d8b205decfe633536a47"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_adoption.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 4146,
+      "git_blob": "3a1478f09cb239f82e86ab0d133a41259a5f1028",
+      "sha256": "4713a9993fa77a189a494d2e1983bffda509a72b68c3b590fd9687ae08bf0926"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 4146,
+      "git_blob": "3a1478f09cb239f82e86ab0d133a41259a5f1028",
+      "sha256": "4713a9993fa77a189a494d2e1983bffda509a72b68c3b590fd9687ae08bf0926"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_adoption_records.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 9574,
+      "git_blob": "8cbbc36bdd753af444174ea2fb42dcd2fea988d6",
+      "sha256": "ad77baf19bb1d9eb9dd044beb55878bd771499d01db8946fa95d7d370d565acb"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 9574,
+      "git_blob": "8cbbc36bdd753af444174ea2fb42dcd2fea988d6",
+      "sha256": "ad77baf19bb1d9eb9dd044beb55878bd771499d01db8946fa95d7d370d565acb"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_cold.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 16367,
+      "git_blob": "1d86ba1af48bba069f3c6fc67e06995048340842",
+      "sha256": "19cf9f6c7ae540fa8c0bd76654c4452ede994d40224c108da623c25cb3751d97"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 16367,
+      "git_blob": "1d86ba1af48bba069f3c6fc67e06995048340842",
+      "sha256": "19cf9f6c7ae540fa8c0bd76654c4452ede994d40224c108da623c25cb3751d97"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_detached.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 5661,
+      "git_blob": "5ef294959fbaddcb36173df1ddab453fa812d2df",
+      "sha256": "a5b018129c395ae3870013954a0bd5dd1167c7f34bdf218438be4e1728f257e8"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 5661,
+      "git_blob": "5ef294959fbaddcb36173df1ddab453fa812d2df",
+      "sha256": "a5b018129c395ae3870013954a0bd5dd1167c7f34bdf218438be4e1728f257e8"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_execution.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 10786,
+      "git_blob": "727fbc60813d3c2fdae43960f02d8c9aeabeebc4",
+      "sha256": "2adcacd8f0014911c9686cfad72cf4a0f08e40fa5670532eb8adaade5c96e079"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 10786,
+      "git_blob": "727fbc60813d3c2fdae43960f02d8c9aeabeebc4",
+      "sha256": "2adcacd8f0014911c9686cfad72cf4a0f08e40fa5670532eb8adaade5c96e079"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_publication.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 5581,
+      "git_blob": "c3129c08ebe07eb861b9798b7b7fe0b84616374b",
+      "sha256": "c659613276b7bca939fd4cfe21b36dbc338846e27cda6b0cb991b1fdc9ef9477"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 5581,
+      "git_blob": "c3129c08ebe07eb861b9798b7b7fe0b84616374b",
+      "sha256": "c659613276b7bca939fd4cfe21b36dbc338846e27cda6b0cb991b1fdc9ef9477"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_recovery.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 7865,
+      "git_blob": "2a84110bccbdedf7418a414eb0960d54927334e6",
+      "sha256": "3cc5ee4eb0bec24236cae4cdf810f2ef23c8e8684973345689c746dc9e3f7fea"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 7865,
+      "git_blob": "2a84110bccbdedf7418a414eb0960d54927334e6",
+      "sha256": "3cc5ee4eb0bec24236cae4cdf810f2ef23c8e8684973345689c746dc9e3f7fea"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_restore.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 11110,
+      "git_blob": "4a8077a8b553afcbfeb7cdab3364cebd154e2195",
+      "sha256": "6679588a8c07cfb36b030ad91fa512ce46f0ddfbe3b85a1314b2546eb449aeb0"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 11110,
+      "git_blob": "4a8077a8b553afcbfeb7cdab3364cebd154e2195",
+      "sha256": "6679588a8c07cfb36b030ad91fa512ce46f0ddfbe3b85a1314b2546eb449aeb0"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_restore_codec.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 3947,
+      "git_blob": "87b4dd81726299a1d1b15302abab75ee24be91e5",
+      "sha256": "03b8081cb23cb4c30775d1fdacd7f176227b2f927fbf945ad7935fd1ccd6a348"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 3947,
+      "git_blob": "87b4dd81726299a1d1b15302abab75ee24be91e5",
+      "sha256": "03b8081cb23cb4c30775d1fdacd7f176227b2f927fbf945ad7935fd1ccd6a348"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_sources.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 7616,
+      "git_blob": "e3a6eb08965efff730d905a0b0a2b0fa11d688e8",
+      "sha256": "47aa2aaee94f9530520501d2d7283f440d6fbc881e115ac066e585917f276da9"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 7616,
+      "git_blob": "e3a6eb08965efff730d905a0b0a2b0fa11d688e8",
+      "sha256": "47aa2aaee94f9530520501d2d7283f440d6fbc881e115ac066e585917f276da9"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_target.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 14350,
+      "git_blob": "5198297041a20130e478e1ef34daa9ed8db3409d",
+      "sha256": "dc8fc7f7477b3342f2592b3f5808c1e2901042b871d2493c676c3e555d9afc55"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 14350,
+      "git_blob": "5198297041a20130e478e1ef34daa9ed8db3409d",
+      "sha256": "dc8fc7f7477b3342f2592b3f5808c1e2901042b871d2493c676c3e555d9afc55"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_trial_binding.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 11729,
+      "git_blob": "2ddc635a64d45f98ae3330192a12212709d8249b",
+      "sha256": "e72c05f2fce104c225bc5571024da6248588fda07d6fa339e73617ed2f3559a9"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 11729,
+      "git_blob": "2ddc635a64d45f98ae3330192a12212709d8249b",
+      "sha256": "e72c05f2fce104c225bc5571024da6248588fda07d6fa339e73617ed2f3559a9"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_journal.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 10445,
+      "git_blob": "07c7bfbf03baf25ef71680404d1414e4164c2db2",
+      "sha256": "92c0ab7bc0735f2f640a682dcf5db30ae13f414265365c7c8ff476742c63ce9c"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 10445,
+      "git_blob": "07c7bfbf03baf25ef71680404d1414e4164c2db2",
+      "sha256": "92c0ab7bc0735f2f640a682dcf5db30ae13f414265365c7c8ff476742c63ce9c"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_publication.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 9700,
+      "git_blob": "53d28d92503139d7fe04ef3fd6ef27a338b9d2fa",
+      "sha256": "258abf480d59e6d746818cba5c94fbb2ef3df88d2fde004dbf90eaab68fe646e"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 9700,
+      "git_blob": "53d28d92503139d7fe04ef3fd6ef27a338b9d2fa",
+      "sha256": "258abf480d59e6d746818cba5c94fbb2ef3df88d2fde004dbf90eaab68fe646e"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_registered_execution.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 6488,
+      "git_blob": "275f8ba489cf3cec95eb90e398dc46b6f91e988f",
+      "sha256": "a70efd7ac8dedc3c32f525b713de47288373d710a89ecec7f0073e04cedbb6ca"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 6488,
+      "git_blob": "275f8ba489cf3cec95eb90e398dc46b6f91e988f",
+      "sha256": "a70efd7ac8dedc3c32f525b713de47288373d710a89ecec7f0073e04cedbb6ca"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_registered_recovery.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 5047,
+      "git_blob": "79e8b146a715c6f0e7690adfa52bdfcefb6f783b",
+      "sha256": "f9ad11eb4518099f766dc12d981e045e50a952347622e8fd1664b5d6eeefb010"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 5047,
+      "git_blob": "79e8b146a715c6f0e7690adfa52bdfcefb6f783b",
+      "sha256": "f9ad11eb4518099f766dc12d981e045e50a952347622e8fd1664b5d6eeefb010"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_registered_training.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 14459,
+      "git_blob": "9c5902914e68dde193c25a9cd44a5d98b96cc25f",
+      "sha256": "08d9cb39b35d42b3f4d6efdb5040ea78ec3de81cf1c9ce2a78e63d393a71706e"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 14459,
+      "git_blob": "9c5902914e68dde193c25a9cd44a5d98b96cc25f",
+      "sha256": "08d9cb39b35d42b3f4d6efdb5040ea78ec3de81cf1c9ce2a78e63d393a71706e"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_registration.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 6905,
+      "git_blob": "e60474f01a485b0a5e0afb5a64944ad6320fd4c7",
+      "sha256": "a52bfe6f8589cb829eaa7deff3f3ca6a2b52aaf5f810664dba812a9d103c3873"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 6905,
+      "git_blob": "e60474f01a485b0a5e0afb5a64944ad6320fd4c7",
+      "sha256": "a52bfe6f8589cb829eaa7deff3f3ca6a2b52aaf5f810664dba812a9d103c3873"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_registration_records.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 4633,
+      "git_blob": "1c75b3c0b98e95736833a296b1a05bb0075b8085",
+      "sha256": "b022dff30fa40c17d8c15c02fbe45f762c5a1180a9416a49d912e052e2c8f1d6"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 4633,
+      "git_blob": "1c75b3c0b98e95736833a296b1a05bb0075b8085",
+      "sha256": "b022dff30fa40c17d8c15c02fbe45f762c5a1180a9416a49d912e052e2c8f1d6"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_registration_types.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 10367,
+      "git_blob": "652f9d4e94d77b5f12db345861841e6b6c715fae",
+      "sha256": "dbc8f5220e4785506cbcdb913e6b430d00201665604a7cfa508f2325ebf09160"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 10367,
+      "git_blob": "652f9d4e94d77b5f12db345861841e6b6c715fae",
+      "sha256": "dbc8f5220e4785506cbcdb913e6b430d00201665604a7cfa508f2325ebf09160"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_restore.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 9286,
+      "git_blob": "532ef7eae47ced670db023c28513a69ca674c6b9",
+      "sha256": "8ab76c144270017ba4e89b50899b09868f5addf8dbd120bb937a6e6d4bae41c1"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 9286,
+      "git_blob": "532ef7eae47ced670db023c28513a69ca674c6b9",
+      "sha256": "8ab76c144270017ba4e89b50899b09868f5addf8dbd120bb937a6e6d4bae41c1"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_restore_codec.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 16224,
+      "git_blob": "5a3bff732521f2471c29c5516549cc85b98b83dc",
+      "sha256": "19f9134dd4513717d08972d27cf69910f9f6defcf58bda2a8f8d81634298b83d"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 16224,
+      "git_blob": "5a3bff732521f2471c29c5516549cc85b98b83dc",
+      "sha256": "19f9134dd4513717d08972d27cf69910f9f6defcf58bda2a8f8d81634298b83d"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_state.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 3884,
+      "git_blob": "2a18f99e2a1e1e5ccab7b4985a3eef7afb87feee",
+      "sha256": "8c8cac0149c46d6ca45c383802b94bb6f467e7fcfcc6bda6359cd4a9c8a507a6"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 3884,
+      "git_blob": "2a18f99e2a1e1e5ccab7b4985a3eef7afb87feee",
+      "sha256": "8c8cac0149c46d6ca45c383802b94bb6f467e7fcfcc6bda6359cd4a9c8a507a6"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_types.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 10950,
+      "git_blob": "6b3dc3643b0c3de24ced2f10b0f7078a07a9bd06",
+      "sha256": "8b6dfa5f4e1b2e3a5cb2dc47a8f9946f7d877817953a7f4571e4fe592341267f"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 10950,
+      "git_blob": "6b3dc3643b0c3de24ced2f10b0f7078a07a9bd06",
+      "sha256": "8b6dfa5f4e1b2e3a5cb2dc47a8f9946f7d877817953a7f4571e4fe592341267f"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_restore.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 7045,
+      "git_blob": "084c008c7e91d17a817fc1568b89b150534b0b3b",
+      "sha256": "17afd5eccb2f84937ae01131d2bccf235a0da908a2a64989265fb7130238f65e"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 7045,
+      "git_blob": "084c008c7e91d17a817fc1568b89b150534b0b3b",
+      "sha256": "17afd5eccb2f84937ae01131d2bccf235a0da908a2a64989265fb7130238f65e"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_restore_codec.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 10418,
+      "git_blob": "3b442847a957daa3893db8380d6b9e9fea80d6ee",
+      "sha256": "17e52066fe038a5e6fab01f751b1d4db9bd7c0a82433626da6544199a708acdd"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 10418,
+      "git_blob": "3b442847a957daa3893db8380d6b9e9fea80d6ee",
+      "sha256": "17e52066fe038a5e6fab01f751b1d4db9bd7c0a82433626da6544199a708acdd"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_restore_types.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 7636,
+      "git_blob": "b6d295f7e6dc6c170bc9416247fd3d43a072d663",
+      "sha256": "688a7879c30887c0de8c03a141a2068d2f81fdac266f0f23c41d3807f9c04b4e"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 7636,
+      "git_blob": "b6d295f7e6dc6c170bc9416247fd3d43a072d663",
+      "sha256": "688a7879c30887c0de8c03a141a2068d2f81fdac266f0f23c41d3807f9c04b4e"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_rows.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 6687,
+      "git_blob": "705a1d0f5ebc2774a6a4261bad137efec118b640",
+      "sha256": "25636b959f56d96fc07815ef91a69f6e4daace3edad2d5a9f9b80ea05adcbb5e"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 6687,
+      "git_blob": "705a1d0f5ebc2774a6a4261bad137efec118b640",
+      "sha256": "25636b959f56d96fc07815ef91a69f6e4daace3edad2d5a9f9b80ea05adcbb5e"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_ridge_source.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 21437,
+      "git_blob": "d12a42c6d0173dcb6185f50d311ab79d390f1874",
+      "sha256": "11aacfaed8436ea57127c0ff0214c9a9cd722e8ff015b31cc962fc88d92c900b"
+    },
+    "before": {
+      "bytes": 21017,
+      "git_blob": "cf41ee70b14473f8c590e3b593b0021642268709",
+      "sha256": "922161f7e21e82a2034423b5b20081dffa30e853086baaab4ec1e49b9b95bb66"
+    },
+    "decision": "modify",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 21437,
+      "git_blob": "d12a42c6d0173dcb6185f50d311ab79d390f1874",
+      "sha256": "11aacfaed8436ea57127c0ff0214c9a9cd722e8ff015b31cc962fc88d92c900b"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 19376,
+      "git_blob": "5f484ed29f43c503f8c631a0fcff338daca92ef7",
+      "sha256": "b85c3ccfd5982ab4175fbd5f9501d9cc27ed5ab4ff3e4c7c8c6c9e9ad9cf4533"
+    },
+    "before": {
+      "bytes": 17835,
+      "git_blob": "895b7f4d59c6c122bdce06ac0a14650b8cae83f7",
+      "sha256": "9c683591134a789d1c2470e56b9a8a814d6f44de23d3014a998764d373e1b8d0"
+    },
+    "decision": "modify",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 19376,
+      "git_blob": "5f484ed29f43c503f8c631a0fcff338daca92ef7",
+      "sha256": "b85c3ccfd5982ab4175fbd5f9501d9cc27ed5ab4ff3e4c7c8c6c9e9ad9cf4533"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/decision_replay_binding.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 15017,
+      "git_blob": "538e386e65975abb79d5171abf8bfd7a294fb6ff",
+      "sha256": "40d458b222756f7cd84aab08979504dd9daea53fb09a58689e59230855320e3d"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 15017,
+      "git_blob": "538e386e65975abb79d5171abf8bfd7a294fb6ff",
+      "sha256": "40d458b222756f7cd84aab08979504dd9daea53fb09a58689e59230855320e3d"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_circuit.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 14036,
+      "git_blob": "388c6d0217125df08bc534131ece70991b4eaf73",
+      "sha256": "506a9197a1fdb5ab8eb7603f03202101ef584313978c01946eb4f97cf6f8ec78"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 14036,
+      "git_blob": "388c6d0217125df08bc534131ece70991b4eaf73",
+      "sha256": "506a9197a1fdb5ab8eb7603f03202101ef584313978c01946eb4f97cf6f8ec78"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_circuit_failures.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 14034,
+      "git_blob": "f4ef7dd1f7cc19cb0042e59320b5e98bf7b02ce0",
+      "sha256": "2f81a2ec8f06d169a93a23aa4773127cd0ac0f78cad5ca2116794b51663a9725"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 14034,
+      "git_blob": "f4ef7dd1f7cc19cb0042e59320b5e98bf7b02ce0",
+      "sha256": "2f81a2ec8f06d169a93a23aa4773127cd0ac0f78cad5ca2116794b51663a9725"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_circuit_fixture.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 3755,
+      "git_blob": "1e136310e47a4828c8271a6f0d1f92e00437b2fe",
+      "sha256": "62f1997a102b591f6a7158d78ce559ddcb23691f4e72432168151e08bd2a02f1"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 3755,
+      "git_blob": "1e136310e47a4828c8271a6f0d1f92e00437b2fe",
+      "sha256": "62f1997a102b591f6a7158d78ce559ddcb23691f4e72432168151e08bd2a02f1"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_circuit_learned_abstain.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 20470,
+      "git_blob": "6263611bf599cf3a984d898a117c19bf4991ec8c",
+      "sha256": "07545a2da72a706f7e403996d674c1c0f056ec31b813156267f289c5cc9cd401"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 20470,
+      "git_blob": "6263611bf599cf3a984d898a117c19bf4991ec8c",
+      "sha256": "07545a2da72a706f7e403996d674c1c0f056ec31b813156267f289c5cc9cd401"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_descendant.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 25016,
+      "git_blob": "edf1cb12a942e791fd58b101e601809a2ed32db9",
+      "sha256": "cae6d8fad8347c18ab19d17dc7d671d64224ec5bbe629989814423d67e19f29d"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 25016,
+      "git_blob": "edf1cb12a942e791fd58b101e601809a2ed32db9",
+      "sha256": "cae6d8fad8347c18ab19d17dc7d671d64224ec5bbe629989814423d67e19f29d"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_detached_fit.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 18912,
+      "git_blob": "1a85fcd56ab65b439103a8e8dd6c79ee2fc17f14",
+      "sha256": "a9cf076e9f535887f91d861fda4aa68ffc513503b43da9b6af2a79fb1116c160"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 18912,
+      "git_blob": "1a85fcd56ab65b439103a8e8dd6c79ee2fc17f14",
+      "sha256": "a9cf076e9f535887f91d861fda4aa68ffc513503b43da9b6af2a79fb1116c160"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_fixed_anchor.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 8653,
+      "git_blob": "c5dbb293849b40ec3f0024eafb62858c164ca563",
+      "sha256": "48333b42abe9645660888b8bda20e484cb1a1f7da494b9cdcb111ca8a3e0aa57"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 8653,
+      "git_blob": "c5dbb293849b40ec3f0024eafb62858c164ca563",
+      "sha256": "48333b42abe9645660888b8bda20e484cb1a1f7da494b9cdcb111ca8a3e0aa57"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_fixture.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 7715,
+      "git_blob": "771922d39c1f0e8d9272d204bf81baf7e3022e06",
+      "sha256": "14fa737c5f0fb131206586ac7c4a221235b0cd9c8012cabb5fef09c391a926db"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 7715,
+      "git_blob": "771922d39c1f0e8d9272d204bf81baf7e3022e06",
+      "sha256": "14fa737c5f0fb131206586ac7c4a221235b0cd9c8012cabb5fef09c391a926db"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 4971,
+      "git_blob": "0daf4410cb2f8610ed72781bf5b1fabc496fa05c",
+      "sha256": "a20f2320275be4ac2ee8775055c800bf18aeb2e22cb038c48ffa4b7c87ec7d96"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 4971,
+      "git_blob": "0daf4410cb2f8610ed72781bf5b1fabc496fa05c",
+      "sha256": "a20f2320275be4ac2ee8775055c800bf18aeb2e22cb038c48ffa4b7c87ec7d96"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption_cancellation.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 10658,
+      "git_blob": "2ed92fd28e52ee3de7ee40c7c301684ac69cf6bc",
+      "sha256": "f62eeff328a0cd39a29e0bd1c5592484c8c7b1983ad4f916886f6d29a6726def"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 10658,
+      "git_blob": "2ed92fd28e52ee3de7ee40c7c301684ac69cf6bc",
+      "sha256": "f62eeff328a0cd39a29e0bd1c5592484c8c7b1983ad4f916886f6d29a6726def"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption_consumer.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 3680,
+      "git_blob": "82fbdf3b6c2bd8577e91d51d2a866cb7d089e07f",
+      "sha256": "60cc84c568b2186c87af0a0a464cdc0409039c344b82b3651d5d3f651375ce2e"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 3680,
+      "git_blob": "82fbdf3b6c2bd8577e91d51d2a866cb7d089e07f",
+      "sha256": "60cc84c568b2186c87af0a0a464cdc0409039c344b82b3651d5d3f651375ce2e"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption_durability.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 8278,
+      "git_blob": "37b2a7e1903b3e097ff8baf91c4fb57e50354b9b",
+      "sha256": "c9115fa751adfa19d03099addaa84eb24a5ec661b016d5fd0f83d385587b1e22"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 8278,
+      "git_blob": "37b2a7e1903b3e097ff8baf91c4fb57e50354b9b",
+      "sha256": "c9115fa751adfa19d03099addaa84eb24a5ec661b016d5fd0f83d385587b1e22"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption_failures.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 6376,
+      "git_blob": "d12941d907535bbcec0903028900a51a9d5a8ff9",
+      "sha256": "f4607d8d890c799fb535e90ada15b7eba5fe45d6dc9a2883e10332a5769b8b21"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 6376,
+      "git_blob": "d12941d907535bbcec0903028900a51a9d5a8ff9",
+      "sha256": "f4607d8d890c799fb535e90ada15b7eba5fe45d6dc9a2883e10332a5769b8b21"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption_process.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 7019,
+      "git_blob": "89710df155e0ae8a7ce5a39c4fb3fd835d9b3824",
+      "sha256": "92756a103cdc41ad00c5ed087b547dba7da9c5b1928d16e2f4c62ba76ef5f28e"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 7019,
+      "git_blob": "89710df155e0ae8a7ce5a39c4fb3fd835d9b3824",
+      "sha256": "92756a103cdc41ad00c5ed087b547dba7da9c5b1928d16e2f4c62ba76ef5f28e"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption_publisher.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 10220,
+      "git_blob": "ef9e2fe717bfdbb3004a5c8b3d093ba9bad6b28f",
+      "sha256": "908ff5704a5c7c1eeb8f32c8ee198290c3202accfc574c262cec17482a4775a2"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 10220,
+      "git_blob": "ef9e2fe717bfdbb3004a5c8b3d093ba9bad6b28f",
+      "sha256": "908ff5704a5c7c1eeb8f32c8ee198290c3202accfc574c262cec17482a4775a2"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_detached_failures.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 10632,
+      "git_blob": "85c1927ec1e33e1c345335a9970924cc8b2c9313",
+      "sha256": "716bf7e2aa41be1a2e75a650cb9a93f7e396cd495cbfde31798aa821c4f8c5f7"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 10632,
+      "git_blob": "85c1927ec1e33e1c345335a9970924cc8b2c9313",
+      "sha256": "716bf7e2aa41be1a2e75a650cb9a93f7e396cd495cbfde31798aa821c4f8c5f7"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_detached_fit.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 7500,
+      "git_blob": "56a874f67fee061856cb37888b54872602da4204",
+      "sha256": "b690b24a7d568c885493f00d283e567b644b78045e4cfb0e1f3ae0a800037edf"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 7500,
+      "git_blob": "56a874f67fee061856cb37888b54872602da4204",
+      "sha256": "b690b24a7d568c885493f00d283e567b644b78045e4cfb0e1f3ae0a800037edf"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_detached_retention.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 10681,
+      "git_blob": "bbf76003d6ef8f20333a2cc08b5dc0fdf001cca1",
+      "sha256": "69d1c9303c936c08c631f315ed5940256277ea3c63d9945c6f8f7595023fbb85"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 10681,
+      "git_blob": "bbf76003d6ef8f20333a2cc08b5dc0fdf001cca1",
+      "sha256": "69d1c9303c936c08c631f315ed5940256277ea3c63d9945c6f8f7595023fbb85"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 5129,
+      "git_blob": "cd39c25ec9dcd7f0d721dd39092e71768ea6b384",
+      "sha256": "f8dba3d6d7e33b2cd386b7111be2d9f8c1c059a5082e6b47c45242aed9875fae"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 5129,
+      "git_blob": "cd39c25ec9dcd7f0d721dd39092e71768ea6b384",
+      "sha256": "f8dba3d6d7e33b2cd386b7111be2d9f8c1c059a5082e6b47c45242aed9875fae"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication_cancellation.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 7725,
+      "git_blob": "278d4c945df1e8891a5617dd5cbe04971e692733",
+      "sha256": "e955579d767e8c04dffcdb886267e88ec5f6e9e64b7fcc3d18b9f5117f9c0002"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 7725,
+      "git_blob": "278d4c945df1e8891a5617dd5cbe04971e692733",
+      "sha256": "e955579d767e8c04dffcdb886267e88ec5f6e9e64b7fcc3d18b9f5117f9c0002"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication_consumer.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 12405,
+      "git_blob": "b00d3d2de1d3db578123f7628bfe9c4518645e9e",
+      "sha256": "d1f9c11cc7c5d06e7c9bcd00ca5cf5a85acc09276411cbfa09e3abfbd849c5a5"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 12405,
+      "git_blob": "b00d3d2de1d3db578123f7628bfe9c4518645e9e",
+      "sha256": "d1f9c11cc7c5d06e7c9bcd00ca5cf5a85acc09276411cbfa09e3abfbd849c5a5"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication_failures.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 6485,
+      "git_blob": "d52feaba53067dfb66c40af7bd6132627eb65c57",
+      "sha256": "ff01124390a0dd5754e3979bf7e5b91017cae154060148731d56eea2e6acd09a"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 6485,
+      "git_blob": "d52feaba53067dfb66c40af7bd6132627eb65c57",
+      "sha256": "ff01124390a0dd5754e3979bf7e5b91017cae154060148731d56eea2e6acd09a"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication_process.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 6441,
+      "git_blob": "2923abd1f070f256b46c0177d7177c0326f60857",
+      "sha256": "0061ef997c10fec66fea0edf0601570243955cc17900dd849d72eb512a6bbb56"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 6441,
+      "git_blob": "2923abd1f070f256b46c0177d7177c0326f60857",
+      "sha256": "0061ef997c10fec66fea0edf0601570243955cc17900dd849d72eb512a6bbb56"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication_publisher.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 7534,
+      "git_blob": "5183f013b9d5023026a9a2f43169aaf2f3da0f1c",
+      "sha256": "08f765f81d51ea469b1273df5ec09cb1dbf8ca64d0dcee7012fff464057e6eee"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 7534,
+      "git_blob": "5183f013b9d5023026a9a2f43169aaf2f3da0f1c",
+      "sha256": "08f765f81d51ea469b1273df5ec09cb1dbf8ca64d0dcee7012fff464057e6eee"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_source_cancellation.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 8440,
+      "git_blob": "95324ad126dbea6d3f26ba3a65bbe89ba9162088",
+      "sha256": "d9ba016bb3ad63cf9335e96f76ea6a230ebf45492b9772275ff3970d0d9c633e"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 8440,
+      "git_blob": "95324ad126dbea6d3f26ba3a65bbe89ba9162088",
+      "sha256": "d9ba016bb3ad63cf9335e96f76ea6a230ebf45492b9772275ff3970d0d9c633e"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_source_failures.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 8530,
+      "git_blob": "3d815a71517e9be2cc469bd7b978d41af6b073a5",
+      "sha256": "4f90f7602155097cc1c52ddf0641fb2f76d33e84dc8cf6d5d58b93631657baec"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 8530,
+      "git_blob": "3d815a71517e9be2cc469bd7b978d41af6b073a5",
+      "sha256": "4f90f7602155097cc1c52ddf0641fb2f76d33e84dc8cf6d5d58b93631657baec"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_sources.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 10564,
+      "git_blob": "0ddaa5031bb6832469b8a8cbbf8e790390927261",
+      "sha256": "f59294ba5e755377c7cee4db07c04b316c92328b04989d549d0afabbacdad395"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 10564,
+      "git_blob": "0ddaa5031bb6832469b8a8cbbf8e790390927261",
+      "sha256": "f59294ba5e755377c7cee4db07c04b316c92328b04989d549d0afabbacdad395"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_target.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 9142,
+      "git_blob": "64bff0f15834fd5bce2ad1b6b5c718563b8eb98f",
+      "sha256": "04510eaf489493674f1e3d65c6ba10bf8b73912f7e7411af2b2a51317f11906b"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 9142,
+      "git_blob": "64bff0f15834fd5bce2ad1b6b5c718563b8eb98f",
+      "sha256": "04510eaf489493674f1e3d65c6ba10bf8b73912f7e7411af2b2a51317f11906b"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_trial_binding.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 17709,
+      "git_blob": "d8896cda200d216a6aa2be1e7afa23a2b4813cb9",
+      "sha256": "0ceb74f31e73318cbc538ed26a1564743565b544d7cbf320a833a7ed31c3247e"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 17709,
+      "git_blob": "d8896cda200d216a6aa2be1e7afa23a2b4813cb9",
+      "sha256": "0ceb74f31e73318cbc538ed26a1564743565b544d7cbf320a833a7ed31c3247e"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_parent.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 9240,
+      "git_blob": "e319529bad5ffaba0c4d57ff106ca32db52899e6",
+      "sha256": "55855bf9546e5bfd17441623c8c4d91996622f9a02e23b1684e1c4e171b85041"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 9240,
+      "git_blob": "e319529bad5ffaba0c4d57ff106ca32db52899e6",
+      "sha256": "55855bf9546e5bfd17441623c8c4d91996622f9a02e23b1684e1c4e171b85041"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_parent_fixture.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 23396,
+      "git_blob": "50f8f66a6a0e532467d768b3c048a2b1cdb3fbdd",
+      "sha256": "7053a9c4bb3003081225164fc134897f59b828f33234b6fe680fd52ea2a34698"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 23396,
+      "git_blob": "50f8f66a6a0e532467d768b3c048a2b1cdb3fbdd",
+      "sha256": "7053a9c4bb3003081225164fc134897f59b828f33234b6fe680fd52ea2a34698"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 5108,
+      "git_blob": "eeac6188870c250febde9a396c98edb53d1fa41a",
+      "sha256": "daacf25e5ab745f67de1d4a38b2f91504a6823ce0252b6015a25f6ec2cf3e3e6"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 5108,
+      "git_blob": "eeac6188870c250febde9a396c98edb53d1fa41a",
+      "sha256": "daacf25e5ab745f67de1d4a38b2f91504a6823ce0252b6015a25f6ec2cf3e3e6"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_bootstrap.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 9980,
+      "git_blob": "766bcb945dfa1af3b5bfdac2b4caab29c1a69d3c",
+      "sha256": "d34d6922e1c56ff6995d9b55c4d0081109e418928c858db26031f1455843d514"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 9980,
+      "git_blob": "766bcb945dfa1af3b5bfdac2b4caab29c1a69d3c",
+      "sha256": "d34d6922e1c56ff6995d9b55c4d0081109e418928c858db26031f1455843d514"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_consumer.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 7492,
+      "git_blob": "d540a55f36cd5b89749ee96e441fdf4803fc6866",
+      "sha256": "5f7965ed2565a50573daebadc38f400c11d78d531cba1bd9beb833dc1517ff96"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 7492,
+      "git_blob": "d540a55f36cd5b89749ee96e441fdf4803fc6866",
+      "sha256": "5f7965ed2565a50573daebadc38f400c11d78d531cba1bd9beb833dc1517ff96"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_process.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 15895,
+      "git_blob": "2cf4979c3aa47fdc31bb84e83cf56c932fb03b24",
+      "sha256": "d8bc2e5b9f08b60a4357f5667e83b1651afc8748228c34f3eefbb8d8f97f853e"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 15895,
+      "git_blob": "2cf4979c3aa47fdc31bb84e83cf56c932fb03b24",
+      "sha256": "d8bc2e5b9f08b60a4357f5667e83b1651afc8748228c34f3eefbb8d8f97f853e"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_artifact_v3.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 19641,
+      "git_blob": "a4908c852eac030f6c295ba2d2b6694a3f640894",
+      "sha256": "e236fe9229b54733205f9e545e8f189b970436678a886787eb2aa1aa681b5e09"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 19641,
+      "git_blob": "a4908c852eac030f6c295ba2d2b6694a3f640894",
+      "sha256": "e236fe9229b54733205f9e545e8f189b970436678a886787eb2aa1aa681b5e09"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_readout_fit.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 15174,
+      "git_blob": "92666639730ad1b9f30fa6f3df76aa84e0a92fd9",
+      "sha256": "75a74aa4e33747649443f8f919588d55a8c853e5085172e3918102c58c4003e2"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 15174,
+      "git_blob": "92666639730ad1b9f30fa6f3df76aa84e0a92fd9",
+      "sha256": "75a74aa4e33747649443f8f919588d55a8c853e5085172e3918102c58c4003e2"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_adoption.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 6311,
+      "git_blob": "b757a7c12a80f75bd0d8b0d9d94144039dcb134c",
+      "sha256": "0d75201af41e8aefd0d5b0f37bc770aa4c9da1c829bda2683e271cb4b153be39"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 6311,
+      "git_blob": "b757a7c12a80f75bd0d8b0d9d94144039dcb134c",
+      "sha256": "0d75201af41e8aefd0d5b0f37bc770aa4c9da1c829bda2683e271cb4b153be39"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_cancellation.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 12169,
+      "git_blob": "d7be64277012db70baf9cf8df7db42d960502a0f",
+      "sha256": "a214d63b6fca17e6287d515fdf92de297c58ec76e466cda7a485ac634ecac649"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 12169,
+      "git_blob": "d7be64277012db70baf9cf8df7db42d960502a0f",
+      "sha256": "a214d63b6fca17e6287d515fdf92de297c58ec76e466cda7a485ac634ecac649"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_consumer.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 5991,
+      "git_blob": "8de9b0f5b6dbec4e6ecc5ed263f343d092a6412b",
+      "sha256": "c8e72a0d313d0395c8f97c50526d8e6f22c9a60a01c385a04398fe480c4292d5"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 5991,
+      "git_blob": "8de9b0f5b6dbec4e6ecc5ed263f343d092a6412b",
+      "sha256": "c8e72a0d313d0395c8f97c50526d8e6f22c9a60a01c385a04398fe480c4292d5"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_fixture.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 3585,
+      "git_blob": "202347fc455ed582727715510fb2868d9fdb48ed",
+      "sha256": "666166afed9fb79fe71a9417f6856a0e97d460bc5c8fb73beadc8bf48dc85a57"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 3585,
+      "git_blob": "202347fc455ed582727715510fb2868d9fdb48ed",
+      "sha256": "666166afed9fb79fe71a9417f6856a0e97d460bc5c8fb73beadc8bf48dc85a57"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_process.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 6525,
+      "git_blob": "f6b134275e6bd7973fc45f5935053e2fa5d02a78",
+      "sha256": "dae7e26bd13f99e71c642d2128d84e2fb517a2f5e38e3c7d183e1058c6a2b9f8"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 6525,
+      "git_blob": "f6b134275e6bd7973fc45f5935053e2fa5d02a78",
+      "sha256": "dae7e26bd13f99e71c642d2128d84e2fb517a2f5e38e3c7d183e1058c6a2b9f8"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_registered_publisher.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 24320,
+      "git_blob": "497346d5615df825e58fc6257b79d99af16fafb4",
+      "sha256": "93d580661e00f6ae8ceb6c6033efa1379b18aee507b871939e55ce1400a96636"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 24320,
+      "git_blob": "497346d5615df825e58fc6257b79d99af16fafb4",
+      "sha256": "93d580661e00f6ae8ceb6c6033efa1379b18aee507b871939e55ce1400a96636"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_replay.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 13700,
+      "git_blob": "f534c70978bf47bd725374f8382fcc6c3bc8a194",
+      "sha256": "25f88ee29b2215f74d4190e48c9793635901828ff6a4ff90d78057d9b0734183"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 13700,
+      "git_blob": "f534c70978bf47bd725374f8382fcc6c3bc8a194",
+      "sha256": "25f88ee29b2215f74d4190e48c9793635901828ff6a4ff90d78057d9b0734183"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_restore.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 8945,
+      "git_blob": "60f5e57d1102513f5071a0b243e89a998f744ba0",
+      "sha256": "e6559a665f712703c6179dd3fba678a09b605a44d3d1f7c75fb779c60f078e92"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 8945,
+      "git_blob": "60f5e57d1102513f5071a0b243e89a998f744ba0",
+      "sha256": "e6559a665f712703c6179dd3fba678a09b605a44d3d1f7c75fb779c60f078e92"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_restore_circuit.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 16204,
+      "git_blob": "c2f6da462e35fbb8de2d724a97485e192fa840e1",
+      "sha256": "a686c365fe043a86a0dd4af5e88e0e4185cf5e6ea40b9936af0dd424f256d0cf"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 16204,
+      "git_blob": "c2f6da462e35fbb8de2d724a97485e192fa840e1",
+      "sha256": "a686c365fe043a86a0dd4af5e88e0e4185cf5e6ea40b9936af0dd424f256d0cf"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_restore_circuit_consumer.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 6996,
+      "git_blob": "4e3eabe8487e26480eea8d212e49537cbcd60f65",
+      "sha256": "a42c9a05b6eca15cf8d5f7a05c01f5b463dc7bc0269c82e59e8d8c2daae42eb3"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 6996,
+      "git_blob": "4e3eabe8487e26480eea8d212e49537cbcd60f65",
+      "sha256": "a42c9a05b6eca15cf8d5f7a05c01f5b463dc7bc0269c82e59e8d8c2daae42eb3"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_restore_circuit_trust.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 12729,
+      "git_blob": "1f8db0e215a52fde14efdfecac5f5c6c47e83cae",
+      "sha256": "826fc8004c02b2497501818794e01b37387e6e2985ea654892440b75aae6522d"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 12729,
+      "git_blob": "1f8db0e215a52fde14efdfecac5f5c6c47e83cae",
+      "sha256": "826fc8004c02b2497501818794e01b37387e6e2985ea654892440b75aae6522d"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_restore_publish.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 9853,
+      "git_blob": "d69d7bc148a1852b46bd997edb232253d43b24ea",
+      "sha256": "8dcda6b91e5087cd1262982d5ae8e05f008a6dc65c9927bd7bd03f3b9c90edb9"
+    },
+    "before": {
+      "bytes": 9684,
+      "git_blob": "ca00208afec224039dc1d0c7ce18024ca63c2db7",
+      "sha256": "4adabb951f845efa02f92717d91ce4c6b4a27ac5999437a8f40d7b33e6e9a78f"
+    },
+    "decision": "modify",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 9853,
+      "git_blob": "d69d7bc148a1852b46bd997edb232253d43b24ea",
+      "sha256": "8dcda6b91e5087cd1262982d5ae8e05f008a6dc65c9927bd7bd03f3b9c90edb9"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/terminal_cell_owner.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 12502,
+      "git_blob": "872b2563385c2124984ef3d8b15afd2682680564",
+      "sha256": "24368aab96d4cc1d0b992e596d911466e8bd68bfc153e46427900157c96ff138"
+    },
+    "before": {
+      "bytes": 8889,
+      "git_blob": "9e4ee8b14417705160dc80a25311388239ff66da",
+      "sha256": "2d536bd278bdce67e4a84f2994524dc7ddcab3ae83b182048d9942df444ae74b"
+    },
+    "decision": "modify",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 12502,
+      "git_blob": "872b2563385c2124984ef3d8b15afd2682680564",
+      "sha256": "24368aab96d4cc1d0b992e596d911466e8bd68bfc153e46427900157c96ff138"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-agentd/tests/support/terminal_publication_owner.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 14753,
+      "git_blob": "ddc0c432d845dc25842bdf2dd38d097b419025c0",
+      "sha256": "1276f69955cb7b1cdfa67efd1c4c6bac895809ce0613bc2d24c7e47bd20d50c2"
+    },
+    "before": {
+      "bytes": 10511,
+      "git_blob": "fb5986c9de97e1a3f2b24b7363a44b9e8cd76d3e",
+      "sha256": "2006fc82c39ab3c3c0359b5eb96217630d3b06698c4a9cb5705056f2e8d2befe"
+    },
+    "decision": "modify",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 14753,
+      "git_blob": "ddc0c432d845dc25842bdf2dd38d097b419025c0",
+      "sha256": "1276f69955cb7b1cdfa67efd1c4c6bac895809ce0613bc2d24c7e47bd20d50c2"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-intelligence/src/cell_circuit_route.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 10381,
+      "git_blob": "c88e7896d1e5ac4f5f4fcdf4a0b22b97e2bc716e",
+      "sha256": "ce8eec06fd5a5bbfc1a5ac265c152d87bb004c3fef83d7d0508f645cefd28dcc"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 10381,
+      "git_blob": "c88e7896d1e5ac4f5f4fcdf4a0b22b97e2bc716e",
+      "sha256": "ce8eec06fd5a5bbfc1a5ac265c152d87bb004c3fef83d7d0508f645cefd28dcc"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-intelligence/src/cell_ridge_artifact.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 13375,
+      "git_blob": "2935a64fdfee9f6cfad07ca35c81930f7b45f270",
+      "sha256": "c76eb61fdf7dd82e0a856fd4c173c6c15122af4090bdabc0f23c8bb9cf72c96f"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 13375,
+      "git_blob": "2935a64fdfee9f6cfad07ca35c81930f7b45f270",
+      "sha256": "c76eb61fdf7dd82e0a856fd4c173c6c15122af4090bdabc0f23c8bb9cf72c96f"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-intelligence/src/cell_ridge_artifact_owner.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 24326,
+      "git_blob": "6b33b1555836cb243c1597fbce3fe696585fc873",
+      "sha256": "0b9f8204ebaab1e05b79682538370c348c002a72fe03ef4b75d5dcbd12431a5f"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 24326,
+      "git_blob": "6b33b1555836cb243c1597fbce3fe696585fc873",
+      "sha256": "0b9f8204ebaab1e05b79682538370c348c002a72fe03ef4b75d5dcbd12431a5f"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-intelligence/src/cell_ridge_artifact_tests.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 8645,
+      "git_blob": "c47d1d7b943f82cb5e474169b4bd0710fa399aca",
+      "sha256": "3997cabca01aa4eb80b915ce9ed4f61f14c54e5754cda36b59572240c1401f93"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 8645,
+      "git_blob": "c47d1d7b943f82cb5e474169b4bd0710fa399aca",
+      "sha256": "3997cabca01aa4eb80b915ce9ed4f61f14c54e5754cda36b59572240c1401f93"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-intelligence/src/cell_ridge_artifact_v2.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 10651,
+      "git_blob": "8e754041a3933d790990db1dce0a046ec7362996",
+      "sha256": "2a4c15bb6d124df2a69c8b7df92f99387c2fab70ef5b553e86e0376eda0e85d3"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 10651,
+      "git_blob": "8e754041a3933d790990db1dce0a046ec7362996",
+      "sha256": "2a4c15bb6d124df2a69c8b7df92f99387c2fab70ef5b553e86e0376eda0e85d3"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-intelligence/src/cell_ridge_artifact_v2_tests.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 10945,
+      "git_blob": "55aa625c81a6f6913f80addbc398a74d8ca0f6ff",
+      "sha256": "bade6f9f71641bfff1f994f870d1a54bf014d8e0b26aa0ff7d7c77e15b2483e2"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 10945,
+      "git_blob": "55aa625c81a6f6913f80addbc398a74d8ca0f6ff",
+      "sha256": "bade6f9f71641bfff1f994f870d1a54bf014d8e0b26aa0ff7d7c77e15b2483e2"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_owner_v3.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 11006,
+      "git_blob": "d893acfa532e311476f71b5736a6ece69d1adb70",
+      "sha256": "3e21a2fcb7ed195a452f1cde200b4f3421674da6f626a4783b3ad62bd2fd72ab"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 11006,
+      "git_blob": "d893acfa532e311476f71b5736a6ece69d1adb70",
+      "sha256": "3e21a2fcb7ed195a452f1cde200b4f3421674da6f626a4783b3ad62bd2fd72ab"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_owner_v4.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 13075,
+      "git_blob": "ec57709dddd87218d22cfd2ee3fda965eb218334",
+      "sha256": "1dc6e9667cb3d41e286d9be71a02988c4e9b84d7d26b7cb2506f5e95ff3279a7"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 13075,
+      "git_blob": "ec57709dddd87218d22cfd2ee3fda965eb218334",
+      "sha256": "1dc6e9667cb3d41e286d9be71a02988c4e9b84d7d26b7cb2506f5e95ff3279a7"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_v3.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 12146,
+      "git_blob": "cc1c4abf7cccde781b5d550e6030899945960f22",
+      "sha256": "9ccaf05def6879139c1063a1412065dbb7d7c1998e687fe6b1f73d985296792d"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 12146,
+      "git_blob": "cc1c4abf7cccde781b5d550e6030899945960f22",
+      "sha256": "9ccaf05def6879139c1063a1412065dbb7d7c1998e687fe6b1f73d985296792d"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_v4.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 15351,
+      "git_blob": "8fdfffd19eec6f1412b867fa26cf18a6f3e87e5d",
+      "sha256": "667ac661c40a29eb678f372a1d210e40477a2c51a73fc241b482b464a606d97a"
+    },
+    "before": {
+      "bytes": 13785,
+      "git_blob": "6015026bfd07cb98a3cb62f9da044921f9e73065",
+      "sha256": "e458d0f212b2377b76e3bb33404863fa7c15cc07a0e5c7a9f2efa87fbe0898e8"
+    },
+    "decision": "modify",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 15351,
+      "git_blob": "8fdfffd19eec6f1412b867fa26cf18a6f3e87e5d",
+      "sha256": "667ac661c40a29eb678f372a1d210e40477a2c51a73fc241b482b464a606d97a"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-intelligence/src/lib.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 986,
+      "git_blob": "583a37dd86c5fbec5d14c75201ac3d7e51f0794b",
+      "sha256": "ca5f0358a1a2abc589953c1eb14a0919cad6f042541efa00db120decf90ffacc"
+    },
+    "before": {
+      "bytes": 975,
+      "git_blob": "d8ec317e73cf73b8e971654d977ca436053a018f",
+      "sha256": "1b7ee7702f17127f2a374f6427e34e03f9e03b336d20d4bb6b70b36b8d230089"
+    },
+    "decision": "modify",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 986,
+      "git_blob": "583a37dd86c5fbec5d14c75201ac3d7e51f0794b",
+      "sha256": "ca5f0358a1a2abc589953c1eb14a0919cad6f042541efa00db120decf90ffacc"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-intelligence/src/neuron_runtime.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 8674,
+      "git_blob": "f829107a3183d8fd033d4d6d0b566aab33b20dee",
+      "sha256": "ed4d3c4f6062b2d92f04e18ecf6ff33186eec04d5a688d6bd7814b9c700b19fd"
+    },
+    "before": {
+      "bytes": 8652,
+      "git_blob": "fde4f1da35b01f75af6b1b0a876249b94b906e8d",
+      "sha256": "62ed31eab4fa2e16614d0641116089e8a368300f288c59925a376e1189fb78f0"
+    },
+    "decision": "modify",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 8674,
+      "git_blob": "f829107a3183d8fd033d4d6d0b566aab33b20dee",
+      "sha256": "ed4d3c4f6062b2d92f04e18ecf6ff33186eec04d5a688d6bd7814b9c700b19fd"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-intelligence/src/neuron_runtime_tests.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 12475,
+      "git_blob": "5bc7697f837c7c4dde6d94998a3e1494bf2d46dc",
+      "sha256": "67b33756c5ef104efb4803f55df41ee245163831094a218b486bbb47084e8352"
+    },
+    "before": {
+      "bytes": 12401,
+      "git_blob": "168102c901d183f2485810f7f2c22bf02a38d55d",
+      "sha256": "719b817ff06b58b85bdfd5d975787e08ef52819ccd4c91f046331a7fd018eff0"
+    },
+    "decision": "modify",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 12475,
+      "git_blob": "5bc7697f837c7c4dde6d94998a3e1494bf2d46dc",
+      "sha256": "67b33756c5ef104efb4803f55df41ee245163831094a218b486bbb47084e8352"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-intelligence/tests/cell_circuit_route.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 7882,
+      "git_blob": "a9384a4a282ebdcb663ff6e560a86da87616ea98",
+      "sha256": "7cce5bdbce40ca347f9b539bd65832fc09989fa86a1ed5442206a61313a29d76"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 7882,
+      "git_blob": "a9384a4a282ebdcb663ff6e560a86da87616ea98",
+      "sha256": "7cce5bdbce40ca347f9b539bd65832fc09989fa86a1ed5442206a61313a29d76"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-intelligence/tests/support/cell_circuit_learned_abstain.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "decision": "retain_main_or_exclude_new",
+    "main": {
+      "bytes": 9828,
+      "git_blob": "f01a20790c46ffc298c4923bc66b38648083524c",
+      "sha256": "8b5ebecdd6176d1d79749aba21ea16d1950c6244c91beb8448243cd3f671ab00"
+    },
+    "old_candidate": {
+      "bytes": 10041,
+      "git_blob": "a74cfaf2d95d946beff415c63656e4d0e2da41d9",
+      "sha256": "78995d7958ccb3a48b2bbbc492ef2991ae340aa84c621b55a8853c27275b8aef"
+    },
+    "path": "codex-rs/hepta-intelligence-eval/EVIDENCE_ADMISSION.md",
+    "reason": "Evidence-admission documentation is not required by the ridge APIs or owner test target."
+  },
+  {
+    "after": {
+      "bytes": 48685,
+      "git_blob": "4ec38b4e92b85ef5f931f742c3b9053e3781f3e6",
+      "sha256": "e1ee5b04e074286ed0bc1c8e8af27ebe3712f192c6e3557ce94f70842d31d7a7"
+    },
+    "before": {
+      "bytes": 48424,
+      "git_blob": "9b45e099134fb06df367fd13eac87f06f26f4980",
+      "sha256": "dbeed43a3393711f4ffe757e5127f9937be6820153fbd8008f95a0ee08f46db6"
+    },
+    "decision": "modify",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 48685,
+      "git_blob": "4ec38b4e92b85ef5f931f742c3b9053e3781f3e6",
+      "sha256": "e1ee5b04e074286ed0bc1c8e8af27ebe3712f192c6e3557ce94f70842d31d7a7"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "decision": "retain_main_or_exclude_new",
+    "main": null,
+    "old_candidate": {
+      "bytes": 4617,
+      "git_blob": "264da3e98b88c1521ebbdea8dddffbd93e2846e8",
+      "sha256": "0337351ccd0feb045a472646197b8e66e3a19c564e3eccaa8d2ef216aa413e98"
+    },
+    "path": "codex-rs/hepta-neuron/examples/head_ridge_fit.rs",
+    "reason": "Standalone example is not a dependency of the selected libraries or 124 owner tests."
+  },
+  {
+    "after": {
+      "bytes": 11914,
+      "git_blob": "1494ba0254ea3be2dbb3aaa721d6a7eb0b19fff6",
+      "sha256": "2fbef7c3e3ae1723eb0fe4038d0af05d2854c25bbb9ce356a41e95870a57e5a8"
+    },
+    "before": {
+      "bytes": 11391,
+      "git_blob": "43e2259fd71a000c953cad69b85f024e506de1e3",
+      "sha256": "1c1f81c3dcf8e9839b1f45223272304816dc4e3625e46e68ba491f01f959a4e7"
+    },
+    "decision": "modify",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 11914,
+      "git_blob": "1494ba0254ea3be2dbb3aaa721d6a7eb0b19fff6",
+      "sha256": "2fbef7c3e3ae1723eb0fe4038d0af05d2854c25bbb9ce356a41e95870a57e5a8"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 13318,
+      "git_blob": "e9d83432f44b3f6ae793d1e69147295368c7013b",
+      "sha256": "2c8568152e0332a357d1acf7bf5b8de46cafcccc32196486bf9f41828b9e1c7a"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 13318,
+      "git_blob": "e9d83432f44b3f6ae793d1e69147295368c7013b",
+      "sha256": "2c8568152e0332a357d1acf7bf5b8de46cafcccc32196486bf9f41828b9e1c7a"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-neuron/src/cell_ridge_update.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 15947,
+      "git_blob": "d0ad377a9f4c2b8a8cf7f7bffb6b6bc8fc96d2cb",
+      "sha256": "a7dab429d104a7d8495d03e264ceb18be89f97fecb22e04d8f989c62df0a7745"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 15947,
+      "git_blob": "d0ad377a9f4c2b8a8cf7f7bffb6b6bc8fc96d2cb",
+      "sha256": "a7dab429d104a7d8495d03e264ceb18be89f97fecb22e04d8f989c62df0a7745"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-neuron/src/cell_ridge_update_tests.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 6343,
+      "git_blob": "ce0c609b6476ddabcb72083929148fb55cf877d3",
+      "sha256": "d634fc86466f12d4bcb156cf8dab66427a59093c921264959f4a64f3962ca018"
+    },
+    "before": {
+      "bytes": 5895,
+      "git_blob": "98450a43ac2306f79dfe309628be23108f020094",
+      "sha256": "046d541e513435ed010194920a25cba8919d1862562361776ce2eacb7dd1349a"
+    },
+    "decision": "modify",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 6343,
+      "git_blob": "ce0c609b6476ddabcb72083929148fb55cf877d3",
+      "sha256": "d634fc86466f12d4bcb156cf8dab66427a59093c921264959f4a64f3962ca018"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-neuron/src/cell_update.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "decision": "retain_main_or_exclude_new",
+    "main": null,
+    "old_candidate": {
+      "bytes": 10603,
+      "git_blob": "447f5a392048c102168b98d628cfab7b809dcf7d",
+      "sha256": "c7d5baad6c7577711b5a5f60426e1889015c1f1533a5adcc6aac841b2c5bfc5a"
+    },
+    "path": "codex-rs/hepta-neuron/src/context_filter.rs",
+    "reason": "Separate two-cell context-filter API has no selected ridge caller."
+  },
+  {
+    "decision": "retain_main_or_exclude_new",
+    "main": null,
+    "old_candidate": {
+      "bytes": 12398,
+      "git_blob": "61f2152a788d1c887efee04b98adb24973a7c6f0",
+      "sha256": "11f09d8b7a29c14463a81f79880f0b91309a4222754833b85a1e93a20fe44b7f"
+    },
+    "path": "codex-rs/hepta-neuron/src/context_filter_tests.rs",
+    "reason": "Companion tests of excluded context-filter API."
+  },
+  {
+    "after": {
+      "bytes": 6169,
+      "git_blob": "d15cdd7da8dda51d52a2b7ed4ab7779c93ca4efb",
+      "sha256": "2174705009e617aa69682235b5a6f46fc1fa16215af8ab55a2047d2d33839b6d"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 6169,
+      "git_blob": "d15cdd7da8dda51d52a2b7ed4ab7779c93ca4efb",
+      "sha256": "2174705009e617aa69682235b5a6f46fc1fa16215af8ab55a2047d2d33839b6d"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-neuron/src/fixed_anchor_readout.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 5869,
+      "git_blob": "ae37feceaab8632777b1e05c59f964b98e214e8e",
+      "sha256": "8a473990f93905b61aba2653992ff38bd11b0965851424f409c514994b8f2a58"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 5869,
+      "git_blob": "ae37feceaab8632777b1e05c59f964b98e214e8e",
+      "sha256": "8a473990f93905b61aba2653992ff38bd11b0965851424f409c514994b8f2a58"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-neuron/src/fixed_anchor_readout_g4.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 14536,
+      "git_blob": "14be59e1938befd4eb5e0cf66354929855b2567a",
+      "sha256": "31ce1cb5273def95f76c161c4b0574d376b6b42d76928b7412c800548f7960d9"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 14536,
+      "git_blob": "14be59e1938befd4eb5e0cf66354929855b2567a",
+      "sha256": "31ce1cb5273def95f76c161c4b0574d376b6b42d76928b7412c800548f7960d9"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-neuron/src/fixed_anchor_readout_g4_tests.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 10234,
+      "git_blob": "2bebfcbdafd7f77556fdbca31ad1b1e2c8a563c9",
+      "sha256": "1ae66062090ab3c3da3478263904d245a4a8a91deb12ceede201a412ac99159b"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 10234,
+      "git_blob": "2bebfcbdafd7f77556fdbca31ad1b1e2c8a563c9",
+      "sha256": "1ae66062090ab3c3da3478263904d245a4a8a91deb12ceede201a412ac99159b"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-neuron/src/fixed_anchor_readout_tests.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 9948,
+      "git_blob": "57d173b833a278086685ef18784cd173ffd40d58",
+      "sha256": "fcc5e511885dbc126e7c8e6824afa9482028ba6f5cdd690194a1bf8eb144e8a6"
+    },
+    "before": {
+      "bytes": 8921,
+      "git_blob": "591b360f9a251b9a7965cecd6afcc26879241e76",
+      "sha256": "2b10e80da3b26b8acf289000f3717c326a3d6e6e3f3673fe857c22399d8eb7c9"
+    },
+    "decision": "modify",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 9948,
+      "git_blob": "57d173b833a278086685ef18784cd173ffd40d58",
+      "sha256": "fcc5e511885dbc126e7c8e6824afa9482028ba6f5cdd690194a1bf8eb144e8a6"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 4328,
+      "git_blob": "2c69ff66ee302a20c31bbbcc94756301256bbb63",
+      "sha256": "87845193f1bc0bda75d552b0899a543d3d3598d712b97025c607f029542b7b95"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 4328,
+      "git_blob": "2c69ff66ee302a20c31bbbcc94756301256bbb63",
+      "sha256": "87845193f1bc0bda75d552b0899a543d3d3598d712b97025c607f029542b7b95"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-neuron/src/head_payload.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 2972,
+      "git_blob": "c6841c907a090113dbc54546917811deffaa09e0",
+      "sha256": "8626de16bd804349dee722e1154f37f0eb085294eb06d1fb0c68dd0435e34976"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 2972,
+      "git_blob": "c6841c907a090113dbc54546917811deffaa09e0",
+      "sha256": "8626de16bd804349dee722e1154f37f0eb085294eb06d1fb0c68dd0435e34976"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-neuron/src/head_payload_tests.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 11272,
+      "git_blob": "bd4436097da262e2eeed18c0762d709536497d82",
+      "sha256": "9699e903f716eb63686ac0f1c2f12bb6911cb2649dc9b8f402bcf922dc015f60"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 11272,
+      "git_blob": "bd4436097da262e2eeed18c0762d709536497d82",
+      "sha256": "9699e903f716eb63686ac0f1c2f12bb6911cb2649dc9b8f402bcf922dc015f60"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-neuron/src/head_ridge.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 8479,
+      "git_blob": "dc2cc43617a4e6b37da690bae3ae8b6ace22e20a",
+      "sha256": "22192ab31b1a8f516590b89dec3a79a572d184b402c91ec521194e5ecec78fc6"
+    },
+    "before": null,
+    "decision": "add",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 8479,
+      "git_blob": "dc2cc43617a4e6b37da690bae3ae8b6ace22e20a",
+      "sha256": "22192ab31b1a8f516590b89dec3a79a572d184b402c91ec521194e5ecec78fc6"
+    },
+    "old_candidate_exact": true,
+    "path": "codex-rs/hepta-neuron/src/head_ridge_tests.rs",
+    "reason": "Reuse fixed ridge implementation or its declared companion test module."
+  },
+  {
+    "after": {
+      "bytes": 18040,
+      "git_blob": "7818f1ea41d72827f2f1d8403bf0485e35689cd0",
+      "sha256": "c7e45be617c2cee5124f7809a67db15276ea31999c8b26303f062c7e5503f84e"
+    },
+    "before": {
+      "bytes": 17114,
+      "git_blob": "833bb5df9806311b591454f68d9612ceff8d728d",
+      "sha256": "9cc3074d613046f785ef90eebf45692c89fa6592a4de5b34fb22ca5135ce1247"
+    },
+    "decision": "modify",
+    "mode": "100644",
+    "old_candidate": {
+      "bytes": 18293,
+      "git_blob": "2f9f52275df854d0969c46801a47aa83273e8ee1",
+      "sha256": "0460ab9aa0eb667953ad48a02797c71254f028fbf710516f5c52c3de82aae72c"
+    },
+    "old_candidate_exact": false,
+    "path": "codex-rs/hepta-neuron/src/lib.rs",
+    "reason": "Reuse only ridge module/reexports; omit unrelated context-filter declaration and five reexports."
+  },
+  {
+    "decision": "retain_main_or_exclude_new",
+    "main": {
+      "bytes": 13838,
+      "git_blob": "36f1052b2618202890188e4b49d4ddd859a1b6d6",
+      "sha256": "502765c8a8c52a160ad1c31e10d945fb93012f1f98643732088376db971c96a3"
+    },
+    "old_candidate": {
+      "bytes": 11455,
+      "git_blob": "263844f4dc23082ffa2d521ed281402c256db00a",
+      "sha256": "d8c6cb617e2dc9c34baf65a2845e49d526c590410e913117eff2d14e2beaca76"
+    },
+    "path": "codex-rs/hepta-plasticity/src/parameter_mutation_policy_v1.rs",
+    "reason": "Preserve main inverted-bound rejection and both regression tests; old candidate removal is not imported."
+  },
+  {
+    "decision": "unchanged",
+    "main": {
+      "bytes": 564,
+      "git_blob": "b07fa2eca8d566939def6860774eb3237f6fdc1a",
+      "sha256": "d6e6791a55c1536f5e3ffe85ed33b28e3f7bae5f59145007ecb9ef8638730a51"
+    },
+    "path": "codex-rs/tui/src/bottom_pane/AGENTS.md"
+  },
+  {
+    "decision": "retain_main_or_exclude_new",
+    "main": {
+      "bytes": 2890,
+      "git_blob": "093ccd5eb21118b6b5f477c8ffedc234007eaad0",
+      "sha256": "b3518f397769e4fa5c5dd9e3e1984e8dade8ca3d870eaf703abe34a625720de6"
+    },
+    "old_candidate": {
+      "bytes": 3244,
+      "git_blob": "b49ba425ff8b27bb3f632dbf2e3f0101dde61028",
+      "sha256": "05202adf7d0f5684508ab1d30a08a743024536044d7735889dcc5ef435959b2b"
+    },
+    "path": "codex-rs/v8-poc/src/lib.rs",
+    "reason": "V8 sandbox feature-unification test change is unrelated to the ridge closure."
+  }
+]

@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.numerical-cost.saved-observations.v1",
+  "new_models": 0,
+  "new_solvers": 0,
+  "scope": "Saved component CPU times from distinct events and different fixed problems, not timing replicates or end-to-end training.",
+  "qr": {
+    "job": "1a29ee110f9-d253-bed1",
+    "result_sha256": "7a12e73141f129cfc189c17c87e9cdacdb37071241e8155d5f2d27a4c212345a",
+    "core_cpu_seconds": 0.021478,
+    "exact_verification_cpu_seconds": 0.413841,
+    "cgroup_cpu_seconds": 0.533648
+  },
+  "native_ce": {
+    "job": "1a29ef1152e-d253-c018",
+    "result_sha256": "c29aa7d97c7eecc16a049772384259d8e12b724abe44cd87df58761df83f630b",
+    "child_cpu_seconds": 0.099316,
+    "readback_cpu_seconds": 0.12796475799999998,
+    "cgroup_cpu_seconds": 0.41007400000000005,
+    "forward_calls": 96,
+    "actual_model_ce": 0.9382032984669353
+  },
+  "identical_feature": {
+    "job": "1a29ee23956-d253-bee8",
+    "stages_sha256": "795cbb71db2b6f766c42f0a25af6a940cb5b6b02dc303ff8f13b02110bf725a8",
+    "cases": [
+      {
+        "cell": 4,
+        "identical_ops": 4087,
+        "woodbury_ops": 33164,
+        "rebuild_ops": 27574,
+        "identical_cpu_s": 0.06302136199999975,
+        "woodbury_cpu_s": 0.4229983380000002,
+        "rebuild_cpu_s": 0.21595533099999997,
+        "woodbury_over_v2": 6.711983438250698,
+        "rebuild_over_v2": 3.426700473404571,
+        "v2_wall_s": 0.06306663411669433,
+        "sequential_cpu_s": 0.49577638000000057
+      },
+      {
+        "cell": 5,
+        "identical_ops": 4087,
+        "woodbury_ops": 33164,
+        "rebuild_ops": 27574,
+        "identical_cpu_s": 0.06289071800000023,
+        "woodbury_cpu_s": 0.4259608910000008,
+        "rebuild_cpu_s": 0.21542917600000067,
+        "woodbury_over_v2": 6.773032723207249,
+        "rebuild_over_v2": 3.4254526399269265,
+        "v2_wall_s": 0.06373264896683395,
+        "sequential_cpu_s": 0.49990009399999913
+      },
+      {
+        "cell": 6,
+        "identical_ops": 4087,
+        "woodbury_ops": 33164,
+        "rebuild_ops": 27574,
+        "identical_cpu_s": 0.06355034099999912,
+        "woodbury_cpu_s": 0.4257577139999995,
+        "rebuild_cpu_s": 0.2166391499999989,
+        "woodbury_over_v2": 6.699534688570836,
+        "rebuild_over_v2": 3.408937648344041,
+        "v2_wall_s": 0.0639138869009912,
+        "sequential_cpu_s": 0.4998702710000025
+      },
+      {
+        "cell": 7,
+        "identical_ops": 4087,
+        "woodbury_ops": 33164,
+        "rebuild_ops": 27574,
+        "identical_cpu_s": 0.061950399000000544,
+        "woodbury_cpu_s": 0.42196629800000096,
+        "rebuild_cpu_s": 0.21562164500000236,
+        "woodbury_over_v2": 6.811357227900942,
+        "rebuild_over_v2": 3.4805529662528962,
+        "v2_wall_s": 0.06290342309512198,
+        "sequential_cpu_s": 0.5013901139999923
+      }
+    ]
+  }
+}

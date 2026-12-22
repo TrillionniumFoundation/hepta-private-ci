@@ -1,0 +1,85 @@
+{
+  "actual_resources_before_final_control": {
+    "cgroup_cpu_seconds": 0.41007400000000005,
+    "cgroup_memory_peak_bytes": "59924480",
+    "completed_child_cpu_seconds": 0.099316,
+    "cpu_affinity": [
+      0
+    ],
+    "memory_peak_scope": "actual managed job cgroup since its creation; runner peak includes imports",
+    "nice": 19,
+    "runner_cpu_seconds": 0.309993513,
+    "runner_peak_rss_kib": 26420,
+    "wall_seconds": 1.0253498030360788
+  },
+  "actual_work": {
+    "body_jvp": 0,
+    "body_vjp": 0,
+    "completed_network_steps": 7680,
+    "failed_partial_step_internal_work": "not applicable",
+    "forward_attempts": 96,
+    "forward_completed": 96,
+    "initial_state_attempts_including_extra32": 128,
+    "initial_states_completed_including_extra32": 128,
+    "network_constructors": 3,
+    "new_targets": 0,
+    "p15_feature_products_completed": 460800,
+    "solver_calls": 0,
+    "source_derived_completed_cell_law_updates": 61440
+  },
+  "automatic_retry": false,
+  "comparison": {
+    "actual_minus_original_exact_direct_mean_ce": 1.1102230246251565e-16,
+    "actual_qr_mean_ce": 0.9382032984669353,
+    "all32_completed": true,
+    "at_least_original_direct_accuracy": true,
+    "baseline_positive_observation": true,
+    "frozen_quality_margin": 1e-10,
+    "meets_frozen_original_direct_quality": true,
+    "original_exact_direct_mean_ce": 0.9382032984669352,
+    "quality_rejection_is_retained_and_does_not_trigger_retry": true,
+    "scope": "recorded native CE on same exposed32; no new fitting/target/holdout"
+  },
+  "new_forward_solver_calls_in_summary": 0,
+  "raw_RESULT_sha256": "c29aa7d97c7eecc16a049772384259d8e12b724abe44cd87df58761df83f630b",
+  "readback_checks": 3982,
+  "readback_cpu_seconds": 0.12796475799999998,
+  "readback_failed_checks": 0,
+  "readback_wall_seconds": 0.12838400504551828,
+  "schema": "hepta.p15.f64-qr.native226-saved-summary.v1",
+  "source_runtime_postcheck": true,
+  "stages": [
+    {
+      "argv": [
+        "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/native-ce-preparation-v1/bin/native226",
+        "--execute-frozen-forward-once",
+        "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/native-ce-preparation-v1/source/inputs",
+        "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/native-ce-execution-v1/native"
+      ],
+      "child_cpu_limit_seconds": 59,
+      "control_failure": null,
+      "cpu_seconds": 0.099316,
+      "exit_code": 0,
+      "log_bytes_seen": {
+        "stderr": 0,
+        "stdout": 0
+      },
+      "log_bytes_stored": {
+        "stderr": 0,
+        "stdout": 0
+      },
+      "logs_complete": true,
+      "name": "native-forward",
+      "peak_rss_kib": 13968,
+      "peak_rss_scope": "wait4 rusage for this direct child and waited descendants; not claimed simultaneous aggregate peak",
+      "pid": 3649349,
+      "stderr": "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/native-ce-execution-v1/native-forward.stderr",
+      "stdout": "/home/qian-qi/hepta-p15-f64-shared-qr-d01ae8c518bc-v1/native-ce-execution-v1/native-forward.stdout",
+      "system_cpu_seconds": 0.036704,
+      "timed_out": false,
+      "user_cpu_seconds": 0.062612,
+      "wall_seconds": 0.7951740950811654
+    }
+  ],
+  "status": "SUCCEEDED"
+}

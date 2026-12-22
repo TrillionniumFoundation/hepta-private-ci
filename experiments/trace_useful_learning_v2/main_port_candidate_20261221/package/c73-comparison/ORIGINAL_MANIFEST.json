@@ -1,0 +1,806 @@
+{
+  "after_codex": "39f0429c4a4d630cc5ae7ed99b8725ee638d4987",
+  "all_after_reproduced": true,
+  "before_codex": "586a6dcace5e36fe877adb8c8a649fb1c49b9364",
+  "before_whole": "ce11cfc0fa46c9d997969c9e2a14ae081cfb6aa1",
+  "counts": {
+    "add": 25,
+    "delete": 3,
+    "modify": 25
+  },
+  "git_objects_index_refs_written": false,
+  "patch": {
+    "bytes": 315719,
+    "git_blob": "5126f7875fc8dcfe2d6c0e8c7cc6ba329ab7a838",
+    "sha256": "51db028cefa6ef221c55297fd8baae7f0d1aff057f9677bcb16b741ee8e0b148"
+  },
+  "patch_checks": [
+    {
+      "argv": [
+        "/usr/bin/git",
+        "apply",
+        "--check",
+        "/private/tmp/hepta-c75-main-port-d01ae8c518bc-v1/c73-to-main-candidate-v1/C73_TO_MAIN_CANDIDATE.patch"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "apply",
+        "/private/tmp/hepta-c75-main-port-d01ae8c518bc-v1/c73-to-main-candidate-v1/C73_TO_MAIN_CANDIDATE.patch"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "paths": [
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 419848,
+        "git_blob": "9a295e2459c8f639c12bb72d53ad141d3351ecbe",
+        "mode": "100644",
+        "sha256": "c20df9dcd05519a3e97765a8ab16a83c6b6d5ebd1aee70b899d2b5887a3b718b"
+      },
+      "before": {
+        "bytes": 415046,
+        "git_blob": "dff1d7eccde4fe7f3bcf1fbc0c46e0efb0319be7",
+        "mode": "100644",
+        "sha256": "99ffafb361d629fbb9e4fa96a9e03859f1ecb2fc8d7d3adde803243599dba852"
+      },
+      "category": "preserve-fixed-main-dependency-versions",
+      "path": "codex-rs/Cargo.lock"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 23519,
+        "git_blob": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8",
+        "mode": "100644",
+        "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d"
+      },
+      "before": {
+        "bytes": 23519,
+        "git_blob": "da2105379301a6252ef38b81588f2f63c78f2672",
+        "mode": "100644",
+        "sha256": "8f527776f976a4fea14e7f597dae70f0149479e5f9ebbe514f5940bfc4891197"
+      },
+      "category": "preserve-fixed-main-dependency-versions",
+      "path": "codex-rs/Cargo.toml"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 22689,
+        "git_blob": "396fc7a7e5ba926b618d7880f8113634d5ae4944",
+        "mode": "100644",
+        "sha256": "9c9bfec09bccd7be84c60e12dfcb96f0a3ca1fa71362b808241b8676f83ab3e0"
+      },
+      "before": {
+        "bytes": 21729,
+        "git_blob": "3f28c5fe9c023d1661dc6b185caf21787d9caa4b",
+        "mode": "100644",
+        "sha256": "8cf901851c274032d2824773ce09b6acf393cc59e1df9ac7379ebc4e8059bde8"
+      },
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/lib.rs"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 14964,
+        "git_blob": "08ec59de5b7cc6a63e87f539915c1e72b945c68b",
+        "mode": "100644",
+        "sha256": "93f81aade0a841c2d152a6800697dfd00e36dd295613b640694c9002fe5017b4"
+      },
+      "before": {
+        "bytes": 14441,
+        "git_blob": "8a2f87a1eb0a06d909165800c21ee178f058761e",
+        "mode": "100644",
+        "sha256": "d541eaca6e5d22d70b9eeadac0d1f3aeedf38d98183b7b2780fdc4adef845d7b"
+      },
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_continuation_sources.rs"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 16247,
+        "git_blob": "9e7634985c7228168d3dc4c0b0fe4118646259bb",
+        "mode": "100644",
+        "sha256": "e77483fbe3c170df63da00a34367765e8982b00497ae7a4ea40dd8c5c2f4a3fa"
+      },
+      "before": {
+        "bytes": 15742,
+        "git_blob": "1d8f759231ef255f0620214a5030be4ab5df3adc",
+        "mode": "100644",
+        "sha256": "7da32756e6c96885693bbe0f2e308e80de6a9c043d48dc213538b056689b503e"
+      },
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_descendant_sources.rs"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 15279,
+        "git_blob": "3f95610fbe76d3b23f668308204b21feabf44ff9",
+        "mode": "100644",
+        "sha256": "47c71519e59ae57ecfb0686bbb91d5d10baff81334db7d6127900bbb4af90764"
+      },
+      "before": {
+        "bytes": 14702,
+        "git_blob": "d6645824c9ab95a664c27b6dfa7f0cc8557292ef",
+        "mode": "100644",
+        "sha256": "6d01b71acb4e5d6a6cf76a25bbd68d12ca943817660e2107bcfcf0f29773d4fe"
+      },
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_fixed_anchor_state.rs"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 16197,
+        "git_blob": "34fb71da2c9f650650a4b6537067480130ba9849",
+        "mode": "100644",
+        "sha256": "e7cdbb9cbfa1bb54ca005f02bcac5a2dd125398524791885a6d184180f4c332d"
+      },
+      "before": {
+        "bytes": 13555,
+        "git_blob": "c4afe8b1b0536cc43e24ae85d78b77e80ef75ee3",
+        "mode": "100644",
+        "sha256": "d490196bfcb44fb4704a9adc48ca48d63b39565d4e39b94c6593b16022059fc5"
+      },
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_g4_sources.rs"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 15982,
+        "git_blob": "91b6c87b662e2afbf307d5183da59753f06815cb",
+        "mode": "100644",
+        "sha256": "00c5f3e0006fbddd23c0dcb53d957f1157742fa9151be0011c038e04dcd133af"
+      },
+      "before": {
+        "bytes": 15446,
+        "git_blob": "a5ea386f935d13fd6a97aceed19a7cafffee7648",
+        "mode": "100644",
+        "sha256": "a2c497f531d916bdbef3cba907301f60e77b7c72a53a0677104798e1fd9d3b28"
+      },
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 10781,
+        "git_blob": "c1aec1f4ee32450107b56dd8e3cfd3505fe56bc0",
+        "mode": "100644",
+        "sha256": "d32319b907836a9b363018631aa7f4322d4834ada734d8b205decfe633536a47"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_adoption.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 4146,
+        "git_blob": "3a1478f09cb239f82e86ab0d133a41259a5f1028",
+        "mode": "100644",
+        "sha256": "4713a9993fa77a189a494d2e1983bffda509a72b68c3b590fd9687ae08bf0926"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_adoption_records.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 9574,
+        "git_blob": "8cbbc36bdd753af444174ea2fb42dcd2fea988d6",
+        "mode": "100644",
+        "sha256": "ad77baf19bb1d9eb9dd044beb55878bd771499d01db8946fa95d7d370d565acb"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_cold.rs"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 16367,
+        "git_blob": "1d86ba1af48bba069f3c6fc67e06995048340842",
+        "mode": "100644",
+        "sha256": "19cf9f6c7ae540fa8c0bd76654c4452ede994d40224c108da623c25cb3751d97"
+      },
+      "before": {
+        "bytes": 16000,
+        "git_blob": "d5c1a1e86e78d89b74660178acd56b115d980f7b",
+        "mode": "100644",
+        "sha256": "d90f800f03e1b908becb0c5edc0c8bacca76400f149fb944c1553653e142575c"
+      },
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_detached.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 5661,
+        "git_blob": "5ef294959fbaddcb36173df1ddab453fa812d2df",
+        "mode": "100644",
+        "sha256": "a5b018129c395ae3870013954a0bd5dd1167c7f34bdf218438be4e1728f257e8"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_execution.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 10786,
+        "git_blob": "727fbc60813d3c2fdae43960f02d8c9aeabeebc4",
+        "mode": "100644",
+        "sha256": "2adcacd8f0014911c9686cfad72cf4a0f08e40fa5670532eb8adaade5c96e079"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_publication.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 5581,
+        "git_blob": "c3129c08ebe07eb861b9798b7b7fe0b84616374b",
+        "mode": "100644",
+        "sha256": "c659613276b7bca939fd4cfe21b36dbc338846e27cda6b0cb991b1fdc9ef9477"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_recovery.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 7865,
+        "git_blob": "2a84110bccbdedf7418a414eb0960d54927334e6",
+        "mode": "100644",
+        "sha256": "3cc5ee4eb0bec24236cae4cdf810f2ef23c8e8684973345689c746dc9e3f7fea"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_restore.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 11110,
+        "git_blob": "4a8077a8b553afcbfeb7cdab3364cebd154e2195",
+        "mode": "100644",
+        "sha256": "6679588a8c07cfb36b030ad91fa512ce46f0ddfbe3b85a1314b2546eb449aeb0"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_restore_codec.rs"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 7616,
+        "git_blob": "e3a6eb08965efff730d905a0b0a2b0fa11d688e8",
+        "mode": "100644",
+        "sha256": "47aa2aaee94f9530520501d2d7283f440d6fbc881e115ac066e585917f276da9"
+      },
+      "before": {
+        "bytes": 6887,
+        "git_blob": "0b9e623ed1b7478f3dd0af92b5328a899dc13c8b",
+        "mode": "100644",
+        "sha256": "f16571a72ac5511dcde6bed365969baaa4dd64e37f0bcf64593c73e32a8cd6f0"
+      },
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_target.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 14350,
+        "git_blob": "5198297041a20130e478e1ef34daa9ed8db3409d",
+        "mode": "100644",
+        "sha256": "dc8fc7f7477b3342f2592b3f5808c1e2901042b871d2493c676c3e555d9afc55"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_g4_trial_binding.rs"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 9700,
+        "git_blob": "53d28d92503139d7fe04ef3fd6ef27a338b9d2fa",
+        "mode": "100644",
+        "sha256": "258abf480d59e6d746818cba5c94fbb2ef3df88d2fde004dbf90eaab68fe646e"
+      },
+      "before": {
+        "bytes": 9232,
+        "git_blob": "19e15656d959c88af9b02312ee0ab2057b927116",
+        "mode": "100644",
+        "sha256": "a3c604da7a0aa4a194ca2d0c14c2e8bebf36c6892670bd79f743df77d457cdb7"
+      },
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_registered_execution.rs"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 6488,
+        "git_blob": "275f8ba489cf3cec95eb90e398dc46b6f91e988f",
+        "mode": "100644",
+        "sha256": "a70efd7ac8dedc3c32f525b713de47288373d710a89ecec7f0073e04cedbb6ca"
+      },
+      "before": {
+        "bytes": 6365,
+        "git_blob": "9d17124a22643d943fcaad431a31e3b18fd11ca7",
+        "mode": "100644",
+        "sha256": "f42581889b75f48cc433ad72178028c198d8bafef09bd6534e4a1449cc6800c6"
+      },
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_registered_recovery.rs"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 14459,
+        "git_blob": "9c5902914e68dde193c25a9cd44a5d98b96cc25f",
+        "mode": "100644",
+        "sha256": "08d9cb39b35d42b3f4d6efdb5040ea78ec3de81cf1c9ce2a78e63d393a71706e"
+      },
+      "before": {
+        "bytes": 13770,
+        "git_blob": "c369d4968da7d4588686274881f20dc3265317bf",
+        "mode": "100644",
+        "sha256": "28bb4f5312fbe929975a8647455658ad8dcca40fb76612fc1493693ceffe0e3d"
+      },
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_registration.rs"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 6905,
+        "git_blob": "e60474f01a485b0a5e0afb5a64944ad6320fd4c7",
+        "mode": "100644",
+        "sha256": "a52bfe6f8589cb829eaa7deff3f3ca6a2b52aaf5f810664dba812a9d103c3873"
+      },
+      "before": {
+        "bytes": 6894,
+        "git_blob": "420290ae43fbb93c8aefe2f378a9adbd7a202892",
+        "mode": "100644",
+        "sha256": "ed252fa6c6af3f09240718b6cc30f6d8aa845eb034a2f9d1ed1f9959b4c2c442"
+      },
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_registration_records.rs"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 4633,
+        "git_blob": "1c75b3c0b98e95736833a296b1a05bb0075b8085",
+        "mode": "100644",
+        "sha256": "b022dff30fa40c17d8c15c02fbe45f762c5a1180a9416a49d912e052e2c8f1d6"
+      },
+      "before": {
+        "bytes": 4070,
+        "git_blob": "f91a8ba7cf7740e6ad59bad44dea173705238898",
+        "mode": "100644",
+        "sha256": "496925628c211d18724d17ab14ddd077459108844a8ceabf7a9cebdf6bf5471b"
+      },
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_registration_types.rs"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 16224,
+        "git_blob": "5a3bff732521f2471c29c5516549cc85b98b83dc",
+        "mode": "100644",
+        "sha256": "19f9134dd4513717d08972d27cf69910f9f6defcf58bda2a8f8d81634298b83d"
+      },
+      "before": {
+        "bytes": 13642,
+        "git_blob": "97fa892e6e5987178e4699b8d9e0e44cf480883d",
+        "mode": "100644",
+        "sha256": "99c2a68c538d45831d067fa9f2f89bf99ac1b9380417d72703c4d67626085d7c"
+      },
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_state.rs"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 3884,
+        "git_blob": "2a18f99e2a1e1e5ccab7b4985a3eef7afb87feee",
+        "mode": "100644",
+        "sha256": "8c8cac0149c46d6ca45c383802b94bb6f467e7fcfcc6bda6359cd4a9c8a507a6"
+      },
+      "before": {
+        "bytes": 3869,
+        "git_blob": "d2590dfa4d5a302b26de5eb786ce2ecc19365b8c",
+        "mode": "100644",
+        "sha256": "be1561b0f17cd5411a07f83929cc2780dae610204435f1bd6d247b4e885c07e3"
+      },
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/src/shared_ridge_readout_types.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 7715,
+        "git_blob": "771922d39c1f0e8d9272d204bf81baf7e3022e06",
+        "mode": "100644",
+        "sha256": "14fa737c5f0fb131206586ac7c4a221235b0cd9c8012cabb5fef09c391a926db"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 4971,
+        "git_blob": "0daf4410cb2f8610ed72781bf5b1fabc496fa05c",
+        "mode": "100644",
+        "sha256": "a20f2320275be4ac2ee8775055c800bf18aeb2e22cb038c48ffa4b7c87ec7d96"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption_cancellation.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 10658,
+        "git_blob": "2ed92fd28e52ee3de7ee40c7c301684ac69cf6bc",
+        "mode": "100644",
+        "sha256": "f62eeff328a0cd39a29e0bd1c5592484c8c7b1983ad4f916886f6d29a6726def"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption_consumer.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 3680,
+        "git_blob": "82fbdf3b6c2bd8577e91d51d2a866cb7d089e07f",
+        "mode": "100644",
+        "sha256": "60cc84c568b2186c87af0a0a464cdc0409039c344b82b3651d5d3f651375ce2e"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption_durability.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 8278,
+        "git_blob": "37b2a7e1903b3e097ff8baf91c4fb57e50354b9b",
+        "mode": "100644",
+        "sha256": "c9115fa751adfa19d03099addaa84eb24a5ec661b016d5fd0f83d385587b1e22"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption_failures.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 6376,
+        "git_blob": "d12941d907535bbcec0903028900a51a9d5a8ff9",
+        "mode": "100644",
+        "sha256": "f4607d8d890c799fb535e90ada15b7eba5fe45d6dc9a2883e10332a5769b8b21"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption_process.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 7019,
+        "git_blob": "89710df155e0ae8a7ce5a39c4fb3fd835d9b3824",
+        "mode": "100644",
+        "sha256": "92756a103cdc41ad00c5ed087b547dba7da9c5b1928d16e2f4c62ba76ef5f28e"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_adoption_publisher.rs"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 10632,
+        "git_blob": "85c1927ec1e33e1c345335a9970924cc8b2c9313",
+        "mode": "100644",
+        "sha256": "716bf7e2aa41be1a2e75a650cb9a93f7e396cd495cbfde31798aa821c4f8c5f7"
+      },
+      "before": {
+        "bytes": 10567,
+        "git_blob": "7f40994f00ec69a014c46314fbb4f4f2d0e2ccac",
+        "mode": "100644",
+        "sha256": "c5299b770b585066042dac386608c509bf614938d9bd1348e61d774db6ae97de"
+      },
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_detached_fit.rs"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 7500,
+        "git_blob": "56a874f67fee061856cb37888b54872602da4204",
+        "mode": "100644",
+        "sha256": "b690b24a7d568c885493f00d283e567b644b78045e4cfb0e1f3ae0a800037edf"
+      },
+      "before": {
+        "bytes": 7425,
+        "git_blob": "3c38efce1f0c17a7958e3d53ad0f1c91ac1f8f36",
+        "mode": "100644",
+        "sha256": "083b26867f09adf15245a6887d3a9bf9b139365652e5482634c73d520f1fb5ba"
+      },
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_detached_retention.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 10681,
+        "git_blob": "bbf76003d6ef8f20333a2cc08b5dc0fdf001cca1",
+        "mode": "100644",
+        "sha256": "69d1c9303c936c08c631f315ed5940256277ea3c63d9945c6f8f7595023fbb85"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 5129,
+        "git_blob": "cd39c25ec9dcd7f0d721dd39092e71768ea6b384",
+        "mode": "100644",
+        "sha256": "f8dba3d6d7e33b2cd386b7111be2d9f8c1c059a5082e6b47c45242aed9875fae"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication_cancellation.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 7725,
+        "git_blob": "278d4c945df1e8891a5617dd5cbe04971e692733",
+        "mode": "100644",
+        "sha256": "e955579d767e8c04dffcdb886267e88ec5f6e9e64b7fcc3d18b9f5117f9c0002"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication_consumer.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 12405,
+        "git_blob": "b00d3d2de1d3db578123f7628bfe9c4518645e9e",
+        "mode": "100644",
+        "sha256": "d1f9c11cc7c5d06e7c9bcd00ca5cf5a85acc09276411cbfa09e3abfbd849c5a5"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication_failures.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 6485,
+        "git_blob": "d52feaba53067dfb66c40af7bd6132627eb65c57",
+        "mode": "100644",
+        "sha256": "ff01124390a0dd5754e3979bf7e5b91017cae154060148731d56eea2e6acd09a"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication_process.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 6441,
+        "git_blob": "2923abd1f070f256b46c0177d7177c0326f60857",
+        "mode": "100644",
+        "sha256": "0061ef997c10fec66fea0edf0601570243955cc17900dd849d72eb512a6bbb56"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_publication_publisher.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 9142,
+        "git_blob": "64bff0f15834fd5bce2ad1b6b5c718563b8eb98f",
+        "mode": "100644",
+        "sha256": "04510eaf489493674f1e3d65c6ba10bf8b73912f7e7411af2b2a51317f11906b"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-agentd/tests/support/shared_ridge_g4_trial_binding.rs"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 9828,
+        "git_blob": "f01a20790c46ffc298c4923bc66b38648083524c",
+        "mode": "100644",
+        "sha256": "8b5ebecdd6176d1d79749aba21ea16d1950c6244c91beb8448243cd3f671ab00"
+      },
+      "before": {
+        "bytes": 10041,
+        "git_blob": "a74cfaf2d95d946beff415c63656e4d0e2da41d9",
+        "mode": "100644",
+        "sha256": "78995d7958ccb3a48b2bbbc492ef2991ae340aa84c621b55a8853c27275b8aef"
+      },
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-intelligence-eval/EVIDENCE_ADMISSION.md"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 10381,
+        "git_blob": "c88e7896d1e5ac4f5f4fcdf4a0b22b97e2bc716e",
+        "mode": "100644",
+        "sha256": "ce8eec06fd5a5bbfc1a5ac265c152d87bb004c3fef83d7d0508f645cefd28dcc"
+      },
+      "before": {
+        "bytes": 9943,
+        "git_blob": "f0c1616dd16ecac3c600b835c092972bd9deabc7",
+        "mode": "100644",
+        "sha256": "3f6d3aeaaa78f9a9bcfcfb08256e944644fb0d01ff6357d910e989fa83c8c484"
+      },
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-intelligence/src/cell_ridge_artifact.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 11006,
+        "git_blob": "d893acfa532e311476f71b5736a6ece69d1adb70",
+        "mode": "100644",
+        "sha256": "3e21a2fcb7ed195a452f1cde200b4f3421674da6f626a4783b3ad62bd2fd72ab"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_owner_v4.rs"
+    },
+    {
+      "action": "add",
+      "after": {
+        "bytes": 12146,
+        "git_blob": "cc1c4abf7cccde781b5d550e6030899945960f22",
+        "mode": "100644",
+        "sha256": "9ccaf05def6879139c1063a1412065dbb7d7c1998e687fe6b1f73d985296792d"
+      },
+      "before": null,
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-intelligence/src/cell_ridge_readout_artifact_v4.rs"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 15351,
+        "git_blob": "8fdfffd19eec6f1412b867fa26cf18a6f3e87e5d",
+        "mode": "100644",
+        "sha256": "667ac661c40a29eb678f372a1d210e40477a2c51a73fc241b482b464a606d97a"
+      },
+      "before": {
+        "bytes": 14912,
+        "git_blob": "364073e1775fae24a04e72f98243d9e8636770be",
+        "mode": "100644",
+        "sha256": "165d60b45c0bd256f70d219c1e8331a16866123c797fb26858a3e1e51a8775a2"
+      },
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-intelligence/src/lib.rs"
+    },
+    {
+      "action": "delete",
+      "after": null,
+      "before": {
+        "bytes": 4617,
+        "git_blob": "264da3e98b88c1521ebbdea8dddffbd93e2846e8",
+        "mode": "100644",
+        "sha256": "0337351ccd0feb045a472646197b8e66e3a19c564e3eccaa8d2ef216aa413e98"
+      },
+      "category": "exclude-unneeded-c73-files",
+      "path": "codex-rs/hepta-neuron/examples/head_ridge_fit.rs"
+    },
+    {
+      "action": "delete",
+      "after": null,
+      "before": {
+        "bytes": 10603,
+        "git_blob": "447f5a392048c102168b98d628cfab7b809dcf7d",
+        "mode": "100644",
+        "sha256": "c7d5baad6c7577711b5a5f60426e1889015c1f1533a5adcc6aac841b2c5bfc5a"
+      },
+      "category": "exclude-unneeded-c73-files",
+      "path": "codex-rs/hepta-neuron/src/context_filter.rs"
+    },
+    {
+      "action": "delete",
+      "after": null,
+      "before": {
+        "bytes": 12398,
+        "git_blob": "61f2152a788d1c887efee04b98adb24973a7c6f0",
+        "mode": "100644",
+        "sha256": "11f09d8b7a29c14463a81f79880f0b91309a4222754833b85a1e93a20fe44b7f"
+      },
+      "category": "exclude-unneeded-c73-files",
+      "path": "codex-rs/hepta-neuron/src/context_filter_tests.rs"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 18040,
+        "git_blob": "7818f1ea41d72827f2f1d8403bf0485e35689cd0",
+        "mode": "100644",
+        "sha256": "c7e45be617c2cee5124f7809a67db15276ea31999c8b26303f062c7e5503f84e"
+      },
+      "before": {
+        "bytes": 18293,
+        "git_blob": "2f9f52275df854d0969c46801a47aa83273e8ee1",
+        "mode": "100644",
+        "sha256": "0460ab9aa0eb667953ad48a02797c71254f028fbf710516f5c52c3de82aae72c"
+      },
+      "category": "ridge-exports-without-context-filter",
+      "path": "codex-rs/hepta-neuron/src/lib.rs"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 13838,
+        "git_blob": "36f1052b2618202890188e4b49d4ddd859a1b6d6",
+        "mode": "100644",
+        "sha256": "502765c8a8c52a160ad1c31e10d945fb93012f1f98643732088376db971c96a3"
+      },
+      "before": {
+        "bytes": 11455,
+        "git_blob": "263844f4dc23082ffa2d521ed281402c256db00a",
+        "mode": "100644",
+        "sha256": "d8c6cb617e2dc9c34baf65a2845e49d526c590410e913117eff2d14e2beaca76"
+      },
+      "category": "ridge-c75-bridge",
+      "path": "codex-rs/hepta-plasticity/src/parameter_mutation_policy_v1.rs"
+    },
+    {
+      "action": "modify",
+      "after": {
+        "bytes": 2890,
+        "git_blob": "093ccd5eb21118b6b5f477c8ffedc234007eaad0",
+        "mode": "100644",
+        "sha256": "b3518f397769e4fa5c5dd9e3e1984e8dade8ca3d870eaf703abe34a625720de6"
+      },
+      "before": {
+        "bytes": 3244,
+        "git_blob": "b49ba425ff8b27bb3f632dbf2e3f0101dde61028",
+        "mode": "100644",
+        "sha256": "05202adf7d0f5684508ab1d30a08a743024536044d7735889dcc5ef435959b2b"
+      },
+      "category": "preserve-main-unrelated-existing-behavior",
+      "path": "codex-rs/v8-poc/src/lib.rs"
+    }
+  ],
+  "qualification": "source-only; original C75 gate remains cancelled and new main-port has zero Cargo runs",
+  "schema": "hepta.c73-to-main-candidate.exact-delta.v1",
+  "warning": "This is the exact codex delta, not a ridge-only upgrade: preserving fixed main also changes C73 gix0.90 to main gix0.83 and its exact main lock closure. Publisher must assess that explicit dependency delta; no install/publish performed."
+}

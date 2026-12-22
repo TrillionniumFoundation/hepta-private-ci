@@ -8,15 +8,17 @@
 
 **新增实证见[合法编辑、共享 Schur 与在线合并进展](EXACT_EDIT_AND_ONLINE_LEARNING_UPDATE_20261221_ZH.md)：四个 Cell 的合法 P15 SSE 均突破旧设计下界；226 维实际前向平均 CE 下降，分类保持 21/32；共享 Schur 完整复现原解，并将大分解从 16 次减为 4 次。在线和跨 worker 合并推导已经独审。其后的[同维度 BP 与完整在线执行](MATCHED_BP_AND_ONLINE_EXECUTION_20261221_ZH.md)已完成：固定 24 步 BP 的 CE 为 0.927554，在线实现通过 31 组完整状态与 58,987 项精确标量比较；完整包保留原失败与真实成本。**
 
+**最新执行见[快速算子更新、真实模型验证与异步 Circuit](NUMERICAL_SPEED_AND_ASYNC_CIRCUIT_20261221_ZH.md)：QR 系数产生 CPU 0.021478 秒，原精确资格 1,082 项全过；实际新模型 CE 0.9382032984669353、21/32，与原直接编辑在预定容差内一致。同特征8行更新通过11,747检查，计算量33,164→4,087，原四问题单次CPU改善6.700–6.811倍。异步延迟误差合同已独审；固定main移植候选及其0/124取消原件完整交付。**
+
 ## 1. 当前状态
 
 | 对象 | 已有证据 | 尚待完成的对应目标 |
 | --- | --- | --- |
 | 真实来源与多代 readout | Memory Replay、原始 Decision、Ledger、native learner；固定 g1、实际 g2/g3、fitted g4 candidate；C7.3 单次正常门 102 PASS | 任意外部 agent 的完整轨迹接入、g4 全链发布/采用的完整新门槛 |
 | 联合恢复与 Circuit | 原恢复/路由资格及 Mac 组合 213 个不同 Rust 用例、4 个真实 population CLI 用例；当前实现见下方版本索引 | 全 workspace、完整用户入口、真实多设备长期组织 |
-| C75 与 Chain bridge 组合 | 独立源码已组装；正常 124 项门槛有 65 PASS、1 项启动后 TERM、58 未运行，原取消与部分输出保留 | 完整门槛通过；原 retired target 不复用；当前 main 另需依赖整合 |
-| 合法 P15 与 226 维模型 | 4 Cell 的 U<L；直接编辑 CE 0.938203；同226/92支持的固定24步BP CE 0.927554；两者21/32正确 | 分类提升、新未曝光泛化、同质量完整成本优势 |
-| 共享与在线 Schur | 共享16面有理解相等、浮点系数原字相同；大分解16→4；在线31组完整状态、58,987标量比较与12066检查通过 | 生产采用、真实多用户闭环、稳定完整成本优势；原8行Woodbury较重建更慢 |
+| C75、Chain bridge 与固定 main 移植 | 旧C75为65 PASS、1 TERM、58未跑；新main候选138路径完整封存，唯一正常门在依赖编译期取消、0/124 | 候选完整编译/owner/wire/Bazel资格；已明确退役的target不重建或迁移 |
+| 合法 P15 与 226 维模型 | 4 Cell 的 U<L；新浮点QR 1,082项精确资格及真实96前向/3,982读回全过，CE0.938203；固定24步BP CE0.927554；均21/32正确 | 分类提升、新未曝光泛化、计入目标/验证/采用的同质量完整成本优势 |
+| 共享与在线 Schur | 共享大分解16→4；原在线31组状态全过；新同特征8行路径112阶段/11,747检查通过，保持原16面系数，单批4,087次计算 | 生产接线、真实多用户及一般批次成本；原Woodbury较慢的负结果仍保留 |
 | HIA | Q24、Q48 有限原生互操作和研究程序；具体 ABI/验证范围有原件 | 完整浮点学习链、特定新算子的原生资格、总路径速度优势 |
 | Chain | 曝光历史 V2；新 completion admission 修复单次 69/69，已发布 961a67c | 历史无限增长、独立效用与贡献评价、完整 PoUW 奖励 |
 | 用户/Cell 增长与 foundation model | 有容量、结构、闭环模仿、权重编程和合并条件的正负证据 | 多用户规模收益、共同表示、教师关闭后迁移与长期自动组织 |
@@ -151,7 +153,7 @@
 - [目标冲突的原源码定位](hcsn_upper32_causal_observability_20261221/README.md)与[唯一S/C完整历史诊断](hcsn_upper32_causal_projection_20261221/README.md)。
 - [06cb主线增量审读](latest_main_06cb_increment_20261221/README.md)、[完整审计与后续问题](SYSTEM_AUDIT_AND_RESEARCH_20261221_ZH.md)及[发布映射和原核验记录](scientific_delivery_s51_s59_20261221/README.md)。
 
-本批只发布研究证据与说明，codex树保持已发布C7.3的586a6dcace5e36fe877adb8c8a649fb1c49b9364；C74/C75另在新Linux组合执行资格，结果不会追溯改写旧取消事件。
+研究证据发布保持已发布C7.3的codex树586a6dcace5e36fe877adb8c8a649fb1c49b9364。旧C75部分执行和本次固定main的0/124取消分别保留；完整138路径候选作为独立证据目录交付，不追溯改写旧事件，也不合入未通过资格的生产树。
 
 
 ## 最新跨仓采用修复
@@ -167,3 +169,14 @@ Chain 已发布 [961a67c](https://github.com/TrillionniumFoundation/Trillionnium
 - [保存 CE 曲线](native226_bp_online_update_20261221/NATIVE226_FIXED_ENDPOINT.svg)、[原始作图数据](native226_bp_online_update_20261221/CURVE_SOURCE.json)、[可移植作图代码](native226_bp_online_update_20261221/plot_saved_curve.py)。
 
 
+## 快速数值更新、异步合同与 main 源码候选
+
+- [本批完整结果、实际成本与剩余目标](NUMERICAL_SPEED_AND_ASYNC_CIRCUIT_20261221_ZH.md)。
+- [QR 原源码与冻结数值协议](f64_shared_qr_source_20261221/package/PROTOCOL_F64_SHARED_QR_V1.md)；[原编译、16面候选与精确资格清单](f64_shared_qr_execution_20261221/package/PACKAGE_MANIFEST.json)。
+- [新系数的实际 native CE 协议](f64_shared_qr_native226_20261221/package/control/NATIVE_CE_PROTOCOL_V1.md)；[全部96前向与检查的保存摘要](f64_shared_qr_native226_20261221/package/SAVED_EXECUTION_SUMMARY_V1.json)。
+- [同特征批次 V2：推导、完整状态、负控和成本](identical_feature_batch_v2_20261221/package/IDENTICAL_FEATURE_BATCH_RESULTS_20261221_ZH.md)。
+- [异步 Circuit 的有界延迟误差合同](ASYNC_CIRCUIT_ERROR_CONTRACT_20261221_ZH.md)；[独审及渐近/有限时修正](async_circuit_independent_review_20261221/package/INDEPENDENT_ASYNC_CIRCUIT_REVIEW_20261221_ZH.md)。
+- [固定main的完整138路径源码候选、原124项取消与复核入口](main_port_candidate_20261221/package/README.md)。
+- [分项成本图](numerical_speed_20261221/NUMERICAL_COMPONENT_COSTS.svg)、[原始作图数据](numerical_speed_20261221/COST_SOURCE.json)、[作图代码](numerical_speed_20261221/plot_component_costs.py)。
+
+数值资格、模型前向与条件性数学推导各有明确范围。本批没有增加新未曝光任务、真实外部agent轨迹或foundation模型规模实证；完整来源/采用、链端长期容量和多设备净收益仍按各自门槛继续推进。

@@ -1,0 +1,220 @@
+{
+  "cargo_started": true,
+  "cgroup_current": {},
+  "current_root_markers": [],
+  "gate_evidence": [
+    {
+      "bytes": 627766,
+      "original_path": "/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/gate-attempt1/START.json",
+      "path": "/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/cancelled-attempt1-v1/gate/START.json",
+      "sha256": "8faaa13985ef2daa8b4152dc16963168c277e1f2dedd8e28ceea041117ece1f2"
+    },
+    {
+      "bytes": 77434,
+      "original_path": "/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/gate-attempt1/gate.log",
+      "path": "/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/cancelled-attempt1-v1/gate/gate.log",
+      "sha256": "ed911679dab538315794747991c5f9490eab8ee2d3edbae4c53a4ada18d06c43"
+    }
+  ],
+  "gate_log_tail": "ame lifetime is hidden here\n     |\n     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing\nhelp: use `'_` for type paths\n     |\n1095 |     ) -> Result<DeviceAuthorizationRequest<'_, TE>, ConfigurationError> {\n     |                                            +++\n\nwarning: hiding a lifetime that's elided elsewhere is confusing\n    --> third_party/oauth2-5.0.0-time/src/client.rs:1234:9\n     |\n1234 |         &self,\n     |         ^^^^^ the lifetime is elided here\n1235 |         token: RT,\n1236 |     ) -> Result<RevocationRequest<RT, TRE>, ConfigurationError> {\n     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here\n     |\n     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing\nhelp: use `'_` for type paths\n     |\n1236 |     ) -> Result<RevocationRequest<'_, RT, TRE>, ConfigurationError> {\n     |                                   +++\n\nwarning: hiding a lifetime that's elided elsewhere is confusing\n    --> third_party/oauth2-5.0.0-time/src/client.rs:1282:9\n     |\n1282 |         &self,\n     |         ^^^^^ the lifetime is elided here\n1283 |         token: RT,\n1284 |     ) -> Result<RevocationRequest<RT, TRE>, ConfigurationError> {\n     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here\n     |\n     = help: the same lifetime is referred to in inconsistent ways, making the signature confusing\nhelp: use `'_` for type paths\n     |\n1284 |     ) -> Result<RevocationRequest<'_, RT, TRE>, ConfigurationError> {\n     |                                   +++\n\nwarning: `oauth2` (lib) generated 10 warnings (run `cargo fix --lib -p oauth2` to apply 10 suggestions)\n   Compiling codex-utils-output-truncation v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/utils/output-truncation)\n   Compiling sse-stream v0.2.5\n   Compiling codex-hepta-types v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/hepta-types)\n   Compiling tonic-build v0.14.3\n   Compiling uname v0.1.1\n   Compiling hostname v0.4.2\n   Compiling protoc-bin-vendored-linux-aarch_64 v3.2.0\n   Compiling protoc-bin-vendored-linux-x86_64 v3.2.0\n   Compiling protoc-bin-vendored-linux-ppcle_64 v3.2.0\n   Compiling protoc-bin-vendored-win32 v3.2.0\n   Compiling pastey v0.2.1\n   Compiling protoc-bin-vendored-macos-x86_64 v3.2.0\n   Compiling protoc-bin-vendored-linux-s390_64 v3.2.0\n   Compiling protoc-bin-vendored-macos-aarch_64 v3.2.0\n   Compiling protoc-bin-vendored-linux-x86_32 v3.2.0\n   Compiling protoc-bin-vendored v3.2.0\nwarning: constant `JSON_RPC_BODY_PREVIEW_LEN` is never used\n   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:280:18\n    |\n280 | pub(crate) const JSON_RPC_BODY_PREVIEW_LEN: usize = 256;\n    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^\n    |\n    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: function `json_rpc_body_preview` is never used\n   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:283:15\n    |\n283 | pub(crate) fn json_rpc_body_preview(body: &[u8]) -> Cow<'static, str> {\n    |               ^^^^^^^^^^^^^^^^^^^^^\n\nwarning: function `json_rpc_parse_error_message` is never used\n   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:300:15\n    |\n300 | pub(crate) fn json_rpc_parse_error_message(err: &serde_json::Error, body: &[u8]) -> String {\n    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: function `legacy_discover_response` is never used\n   --> third_party/rmcp-3.9.0-time/src/transport/streamable_http_client.rs:431:15\n    |\n431 | pub(super) fn legacy_discover_response(\n    |               ^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: function `validate_custom_header` is never used\n  --> third_party/rmcp-3.9.0-time/src/transport/common/http_header.rs:31:15\n   |\n31 | pub(crate) fn validate_custom_header(name: &http::HeaderName) -> Result<(), String> {\n   |               ^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: function `extract_scope_from_header` is never used\n  --> third_party/rmcp-3.9.0-time/src/transport/common/http_header.rs:50:15\n   |\n50 | pub(crate) fn extract_scope_from_header(header: &str) -> Option<String> {\n   |               ^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: associated function `new` is never used\n  --> third_party/rmcp-3.9.0-time/src/transport/common/client_side_sse.rs:41:8\n   |\n40 | impl SseEventSizeLimiter {\n   | ------------------------ associated function in this implementation\n41 |     fn new(max_size: usize) -> Self {\n   |        ^^^\n\nwarning: function `bounded_sse_stream` is never used\n   --> third_party/rmcp-3.9.0-time/src/transport/common/client_side_sse.rs:147:15\n    |\n147 | pub(crate) fn bounded_sse_stream<S, E>(stream: S, max_event_size: usize) -> BoxedSseResponse\n    |               ^^^^^^^^^^^^^^^^^^\n\nwarning: `rmcp` (lib) generated 8 warnings\n   Compiling codex-install-context v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/install-context)\n   Compiling tonic-prost-build v0.14.3\n   Compiling sentry-panic v0.46.1\n   Compiling aws-sdk-sts v1.119.0\n   Compiling sentry-debug-images v0.46.1\n   Compiling p256 v0.14.0\n   Compiling aws-sdk-signin v1.27.0\n   Compiling aws-sdk-ssooidc v1.116.0\n   Compiling aws-sdk-sso v1.114.0\n   Compiling codex-utils-plugins v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/utils/plugins)\n   Compiling codex-plugin v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/plugin)\n   Compiling aws-config v1.12.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/third_party/aws-config-1.12.0)\n   Compiling sentry v0.46.1\n   Compiling codex-code-mode-protocol v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/code-mode-protocol)\n   Compiling codex-collaboration-mode-templates v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/collaboration-mode-templates)\n   Compiling codex-models-manager v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/models-manager)\n   Compiling codex-feedback v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/feedback)\n   Compiling codex-aws-auth v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/aws-auth)\n   Compiling codex-response-debug-context v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/response-debug-context)\n   Compiling codex-model-provider v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/model-provider)\n   Compiling codex-code-mode v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/code-mode)\n   Compiling codex-connectors v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/connectors)\n   Compiling codex-rmcp-client v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/rmcp-client)\n   Compiling codex-exec-server-test-support v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/exec-server/tests/support)\n   Compiling codex-diagnostics v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/diagnostics)\n   Compiling jsonptr v0.7.1\n   Compiling codex-tools v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/tools)\n   Compiling codex-mcp v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/codex-mcp)\n   Compiling symphonia-core v0.6.0\n   Compiling rayon v1.11.0\n   Compiling nucleo-matcher v0.3.1 (https://github.com/helix-editor/nucleo.git?rev=4253de9faabb4e5c6d81d946a5e35a90f87347ee#4253de9f)\n   Compiling nucleo v0.5.0 (https://github.com/helix-editor/nucleo.git?rev=4253de9faabb4e5c6d81d946a5e35a90f87347ee#4253de9f)\n   Compiling codex-context-fragments v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/context-fragments)\n   Compiling ignore v0.4.25\n   Compiling codex-file-search v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/file-search)\n   Compiling symphonia-metadata v0.6.0\n   Compiling arraydeque v0.5.1\n   Compiling unicode-width v0.2.2\n   Compiling runfiles v0.1.0 (https://github.com/dzbarsky/rules_rust?rev=b56cbaa8465e74127f1ea216f813cd377295ad81#b56cbaa8)\n   Compiling codex-utils-cargo-bin v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/utils/cargo-bin)\n   Compiling annotate-snippets v0.12.18\n   Compiling granit-parser v2.2.0\n   Compiling codex-rollout v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/rollout)\n   Compiling codex-extension-api v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/ext/extension-api)\n   Compiling encoding_rs_io v0.1.8\n   Compiling codex-experimental-api-macros v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/codex-experimental-api-macros)\n   Compiling codex-app-server-protocol-noop-macros v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/app-server-protocol-noop-macros)\n   Compiling nohash-hasher v0.2.0\n   Compiling serde-saphyr v2.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/third_party/serde-saphyr-2.0.0)\n   Compiling codex-app-server-protocol v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/app-server-protocol)\n   Compiling symphonia-common v0.6.0\n   Compiling darling_core v0.20.11\n   Compiling include_dir_macros v0.7.4\n   Compiling codex-skills v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/skills)\n   Compiling include_dir v0.7.4\n   Compiling darling_macro v0.20.11\n   Compiling codex-utils-yaml v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/utils/yaml)\n   Compiling darling v0.20.11\n   Compiling codex-analytics v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/analytics)\n   Compiling zopfli v0.8.3\n   Compiling stop-words v0.9.0\n   Compiling filetime v0.2.27\n   Compiling extended v0.1.0\n   Compiling pulldown-cmark v0.10.3\n   Compiling typed-path v0.13.0\n   Compiling zip v9.1.3 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/third_party/zip-9.1.3)\nwarning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#pulldown-cmark@0.10.3` which wasn't produced by cargo metadata\n   Compiling symphonia-format-riff v0.6.0\n   Compiling tar v0.4.46\nwarning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#stop-words@0.9.0` which wasn't produced by cargo metadata\n   Compiling cached_proc_macro v0.25.0\n   Compiling symphonia-format-isomp4 v0.6.0\n   Compiling symphonia-format-mkv v0.6.0\n   Compiling symphonia-format-ogg v0.6.0\n   Compiling symphonia-bundle-mp3 v0.6.0\n   Compiling codex-hooks v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/hooks)\n   Compiling web-time v1.1.0\n   Compiling cached_proc_macro_types v0.1.1\n   Compiling cached v0.56.0\n   Compiling codex-core-plugins v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/core-plugins)\n   Compiling symphonia v0.6.0\n   Compiling codex-apply-patch v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/apply-patch)\n   Compiling codex-shell-escalation v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/shell-escalation)\n   Compiling rust-stemmers v1.2.0\n   Compiling deunicode v1.6.2\n   Compiling bm25 v2.3.2\n   Compiling codex-thread-store v0.0.0 (/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source/codex-rs/thread-store)\nerror: recipe `test` was terminated on line 89 by signal 15\n",
+  "gate_qualified": false,
+  "h_authority": {
+    "at_unix_ms": 1797962256712,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": true,
+    "exit_code": -15,
+    "job_id": "1a29ede8b76-d253-be97",
+    "launch_nonce": "b7792efefd7a15b03a7724229d0d0c76",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 342,
+        "stored": 342
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "cancelled",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "job_entries": [
+    {
+      "bytes": 117,
+      "mode": "0o100600",
+      "name": "cancel-request.json"
+    },
+    {
+      "bytes": 118,
+      "mode": "0o100600",
+      "name": "child.json"
+    },
+    {
+      "bytes": 499,
+      "mode": "0o100600",
+      "name": "exit.json"
+    },
+    {
+      "bytes": 207,
+      "mode": "0o100600",
+      "name": "exit.witness.json"
+    },
+    {
+      "bytes": 96,
+      "mode": "0o100600",
+      "name": "launch.json"
+    },
+    {
+      "bytes": 0,
+      "mode": "0o100600",
+      "name": "launch.lock"
+    },
+    {
+      "bytes": 332,
+      "mode": "0o100600",
+      "name": "owner-intent.json"
+    },
+    {
+      "bytes": 0,
+      "mode": "0o100600",
+      "name": "owner.lock"
+    },
+    {
+      "bytes": 934,
+      "mode": "0o100600",
+      "name": "request.json"
+    },
+    {
+      "bytes": 40463,
+      "mode": "0o100700",
+      "name": "runner.py"
+    },
+    {
+      "bytes": 332,
+      "mode": "0o100600",
+      "name": "started.json"
+    },
+    {
+      "bytes": 0,
+      "mode": "0o100600",
+      "name": "stderr.log"
+    },
+    {
+      "bytes": 342,
+      "mode": "0o100600",
+      "name": "stdout.log"
+    }
+  ],
+  "job_id": "1a29ede8b76-d253-be97",
+  "no_restart": true,
+  "observation_wall_seconds": 1.2362994079012424,
+  "observed_test_start_lines": [],
+  "root_entries": [
+    {
+      "bytes": 456,
+      "mode": "0o100600",
+      "name": "SOURCE_CONTROL_MATERIALIZATION.json"
+    },
+    {
+      "bytes": 296,
+      "mode": "0o100600",
+      "name": "SOURCE_STAGING_STARTED.json"
+    },
+    {
+      "bytes": 4096,
+      "mode": "0o40700",
+      "name": "cancelled-attempt1-v1"
+    },
+    {
+      "bytes": 4096,
+      "mode": "0o40700",
+      "name": "cargo-home-mainport"
+    },
+    {
+      "bytes": 4096,
+      "mode": "0o40700",
+      "name": "control"
+    },
+    {
+      "bytes": 4096,
+      "mode": "0o40700",
+      "name": "gate-attempt1"
+    },
+    {
+      "bytes": 4096,
+      "mode": "0o40700",
+      "name": "input"
+    },
+    {
+      "bytes": 4096,
+      "mode": "0o40700",
+      "name": "native-wire"
+    },
+    {
+      "bytes": 4096,
+      "mode": "0o40700",
+      "name": "observations"
+    },
+    {
+      "bytes": 4096,
+      "mode": "0o40700",
+      "name": "source"
+    },
+    {
+      "bytes": 4096,
+      "mode": "0o40700",
+      "name": "target-rust196-mainport"
+    }
+  ],
+  "runner_result_exists": false,
+  "selected_job_evidence": [
+    {
+      "bytes": 117,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29ede8b76-d253-be97/cancel-request.json",
+      "path": "/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/cancelled-attempt1-v1/job/cancel-request.json",
+      "sha256": "a6b4019697e9ef2593830e8fe8c43b71e9256217152067a5319fe28bf71f19d1"
+    },
+    {
+      "bytes": 934,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29ede8b76-d253-be97/request.json",
+      "path": "/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/cancelled-attempt1-v1/job/request.json",
+      "sha256": "f10abf01403a26dcb87d4980afe006fdc99148c5be7979a2c497af5ef0aaf0db"
+    },
+    {
+      "bytes": 0,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29ede8b76-d253-be97/stderr.log",
+      "path": "/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/cancelled-attempt1-v1/job/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 342,
+      "original_path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29ede8b76-d253-be97/stdout.log",
+      "path": "/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/cancelled-attempt1-v1/job/stdout.log",
+      "sha256": "176286b43811a6b48565f81c91ab7bb86da3783ee2f854617ae1952c3b943994"
+    }
+  ],
+  "source_after_cancellation": {
+    "bytes": 187208871,
+    "codex_tree": "39f0429c4a4d630cc5ae7ed99b8725ee638d4987",
+    "paths": 13291,
+    "physical_tree": "0557677a9e8316062b4730a47a41d51101951d0f"
+  },
+  "target_accessed": false
+}

@@ -1,0 +1,36 @@
+--- reference/original_probe_runtime_v1.py
++++ source-v2/probe_runtime_v2.py
+@@ -33,15 +33,20 @@
+             if p.is_symlink() or p.stat().st_nlink!=1 or p.stat().st_size!=row["bytes"] or digest(p)!=row["sha256"]:
+                 raise ValueError("preparation pin mismatch: "+row["path"])
+         syntax=[]
+-        for rel in ("source-v1/run_once_v1.py","source-v1/qualify_online_v1.py",
+-                    "source-v1/probe_runtime_v1.py","kernel-candidate/source/online_schur_v1.py"):
++        for rel in ("source-v2/run_once_identical_v2.py","source-v2/qualify_identical_v2.py",
++                    "source-v2/probe_runtime_v2.py","source-v2/online_schur_v1.py",
++                    "source-v2/identical_feature_batch_v2.py","reference/qualify_online_v1.py"):
+             p=ROOT/rel;tree=ast.parse(p.read_bytes(),filename=str(p))
+             compile(tree,str(p),"exec")
+             syntax.append({"path":rel,"sha256":digest(p),"parsed_and_compiled_only":True})
+-        path=ROOT/"source-v1/run_once_v1.py"
+-        scope={"__name__":"metadata_launcher_v1","__file__":str(path)}
++        path=ROOT/"source-v2/run_once_identical_v2.py"
++        scope={"__name__":"metadata_identical_launcher_v2","__file__":str(path)}
+         exec(compile(path.read_bytes(),str(path),"exec"),scope)
+         warm=scope["warm_runtime"]()
++        forbidden=("online_schur_v1","frozen_identical_feature_v2",
++                   "frozen_online_helper_v1","frozen_identical_qualification_v2")
++        if any(name in sys.modules for name in forbidden):
++            raise ValueError("metadata imported a mathematical module")
+         limits=scope["cgroup_limits"]()
+         identity=scope["runtime_identity"]()
+         if identity["python_flags"]!=scope["EXPECTED_PYTHON_FLAGS"] or identity["ld_so_preload_exists"]:
+@@ -55,7 +60,7 @@
+         for row in manifest["files"]:
+             if digest(ROOT/row["path"])!=row["sha256"]:
+                 raise ValueError("preparation changed after metadata")
+-        pinned_sha=write("RUNTIME_PINNED_V1.json",pinned)
++        pinned_sha=write("RUNTIME_PINNED_V2.json",pinned)
+         syntax_sha=write("SYNTAX_ONLY.json",syntax)
+         result.update(status="passed",runtime_pinned_sha256=pinned_sha,
+             syntax_sha256=syntax_sha,preparation_files=len(manifest["files"]),

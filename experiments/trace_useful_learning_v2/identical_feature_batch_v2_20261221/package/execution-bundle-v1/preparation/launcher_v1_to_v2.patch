@@ -1,0 +1,63 @@
+--- reference/original_run_once_v1.py
++++ source-v2/run_once_identical_v2.py
+@@ -24,10 +24,10 @@
+ import traceback
+ import zipfile
+ 
+-ID = "hepta-online-schur-exact-qualification-d01ae8c518bc-v1"
++ID = "online-identical-feature-batch-exact-qualification-d01ae8c518bc-v2"
+ ROOT = Path(__file__).resolve().parent.parent
+ OUTPUT = ROOT / "execution-v1"
+-CPU_SECONDS, WALL_SECONDS = 180, 240
++CPU_SECONDS, WALL_SECONDS = 45, 60
+ ADDRESS_SPACE = 512*1024*1024
+ MAX_OUTPUT, MAX_FILE = 16*1024*1024, 4*1024*1024
+ CONTROL_RESERVE = 512*1024
+@@ -82,8 +82,10 @@
+         if name == "__main__":
+             continue
+         private = {
+-            "frozen_online_schur_v1": ROOT / "kernel-candidate/source/online_schur_v1.py",
+-            "frozen_online_qualification_v1": ROOT / "source-v1/qualify_online_v1.py",
++            "online_schur_v1": ROOT / "source-v2/online_schur_v1.py",
++            "frozen_identical_feature_v2": ROOT / "source-v2/identical_feature_batch_v2.py",
++            "frozen_online_helper_v1": ROOT / "reference/qualify_online_v1.py",
++            "frozen_identical_qualification_v2": ROOT / "source-v2/qualify_identical_v2.py",
+         }
+         if name in private:
+             expected = private[name]
+@@ -353,7 +355,7 @@
+         freeze=json.loads((ROOT/"EXECUTION_FREEZE.json").read_bytes())
+         reference_index={row["path"]:row for row in freeze["files"]}
+         probe=warm_runtime()
+-        runtime=json.loads(read_frozen("runtime/RUNTIME_PINNED_V1.json"))
++        runtime=json.loads(read_frozen("runtime/RUNTIME_PINNED_V2.json"))
+         runtime_before=verify_runtime(runtime)
+         memory={}
+         for line in Path("/proc/meminfo").read_text().splitlines():
+@@ -386,12 +388,19 @@
+             "single_file_bytes":MAX_FILE,"automatic_retry":False,"metadata_probe":probe})
+         phase="frozen_module_load"
+         qualification_started=True
+-        kernel=load_frozen_module("frozen_online_schur_v1",
+-                  "kernel-candidate/source/online_schur_v1.py",read_frozen)
+-        driver=load_frozen_module("frozen_online_qualification_v1",
+-                  "source-v1/qualify_online_v1.py",read_frozen)
+-        phase="exact_online_qualification"
+-        report=driver.run(kernel,Context())
++        kernel=load_frozen_module("online_schur_v1",
++                  "source-v2/online_schur_v1.py",read_frozen)
++        extension=load_frozen_module("frozen_identical_feature_v2",
++                  "source-v2/identical_feature_batch_v2.py",read_frozen)
++        if extension.v1 is not kernel or extension._Q is not kernel.Q:
++            raise ValueError("extension does not share the single frozen V1 module")
++        helpers=load_frozen_module("frozen_online_helper_v1",
++                  "reference/qualify_online_v1.py",read_frozen)
++        driver=load_frozen_module("frozen_identical_qualification_v2",
++                  "source-v2/qualify_identical_v2.py",read_frozen)
++        expectations=json.loads(read_frozen("plan/QUALIFICATION_EXPECTATIONS_V2.json"))
++        phase="exact_identical_feature_qualification"
++        report=driver.run(kernel,extension,helpers,expectations,Context())
+         save_json(OUTPUT/"RESULT.json",report)
+         if report.get("status")!="passed":
+             raise ValueError("qualification did not pass")

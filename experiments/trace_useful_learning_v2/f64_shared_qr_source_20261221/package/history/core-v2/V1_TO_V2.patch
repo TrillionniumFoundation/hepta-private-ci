@@ -1,0 +1,15 @@
+--- core-v1/f64_shared_qr_v1.rs
++++ core-v2/f64_shared_qr_v2.rs
+@@ -276,6 +276,12 @@
+         m.products+=1;
+         floor[k]=finite(FLOOR*power(exponents[j]-exponents[P])?,"scaled gain floor",m)?;
+         if floor[k] <= 0.0 {return Err("scaled gain floor underflow".into());}
++        m.products+=1;
++        let round_trip=finite(floor[k]*power(exponents[P]-exponents[j])?,
++                              "gain floor scaling round trip",m)?;
++        if round_trip.to_bits()!=FLOOR.to_bits() {
++            return Err("scaled floor changed the physical gain equality".into());
++        }
+     }
+     m.products+=1;
+     let gain_threshold=finite(RANK_REL*gain_base,"gain rank threshold",m)?;

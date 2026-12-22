@@ -1,0 +1,94 @@
+{
+  "all_direct_locked_parents": [
+    {
+      "archive": {
+        "bytes": 42012,
+        "matches": true,
+        "path": "/Users/qianqi/.cargo/registry/cache/index.crates.io-1949cf8c6b5b557f/backon-1.6.0.crate",
+        "sha256": "cffb0e931875b666fc4fcb20fee52e9bbd1ef836fd9e9e04ec21555f9f85f7ef"
+      },
+      "cargo_toml": {
+        "bytes": 2624,
+        "git_blob": "a3f050c3e37d663a0485e46892241f8c026d985d",
+        "path": "backon-1.6.0-Cargo.toml",
+        "sha256": "ed4f4040254a5d5778b8bf91b62aff9776ef1f5cf058a15cded834a7e9b4fa35"
+      },
+      "gloo_timers_edges": [
+        {
+          "name": "gloo-timers",
+          "section": "dependencies",
+          "spec": {
+            "optional": true,
+            "version": "0.3"
+          },
+          "target": "cfg(target_arch = \"wasm32\")"
+        }
+      ],
+      "name": "backon",
+      "version": "1.6.0"
+    },
+    {
+      "archive": {
+        "bytes": 1027097,
+        "matches": true,
+        "path": "/Users/qianqi/.cargo/registry/cache/index.crates.io-1949cf8c6b5b557f/matrix-sdk-0.19.1.crate",
+        "sha256": "2afc652a144822f6fbe24084e08bc59cb483fd0b504396d492131dec0749396e"
+      },
+      "cargo_toml": {
+        "bytes": 12580,
+        "git_blob": "1afd14a7dfd12eadb3914b697a2449872729efa4",
+        "path": "matrix-sdk-0.19.1-Cargo.toml",
+        "sha256": "a2e68b948c26633c9b22b6bcb5be1cecaedb50f6eb5359aaed54402697aa8e62"
+      },
+      "gloo_timers_edges": [
+        {
+          "name": "gloo-timers",
+          "section": "dependencies",
+          "spec": {
+            "default-features": false,
+            "features": [
+              "futures"
+            ],
+            "version": "0.4.0"
+          },
+          "target": "cfg(target_family = \"wasm\")"
+        }
+      ],
+      "name": "matrix-sdk",
+      "version": "0.19.1"
+    },
+    {
+      "archive": {
+        "bytes": 133456,
+        "matches": true,
+        "path": "/Users/qianqi/.cargo/registry/cache/index.crates.io-1949cf8c6b5b557f/matrix-sdk-common-0.19.1.crate",
+        "sha256": "457c2b3c8995cb0f20b882ece41f5a31f07e4e556bafbe37c2c8f3f2d02f638f"
+      },
+      "cargo_toml": {
+        "bytes": 5907,
+        "git_blob": "82d25ea1a619be49099d182a9813fa0156e36969",
+        "path": "matrix-sdk-common-0.19.1-Cargo.toml",
+        "sha256": "40cc03a70ff0605094517db8bd5b8b037006e6337440089bdc1a84d8bc49c8dc"
+      },
+      "gloo_timers_edges": [
+        {
+          "name": "gloo-timers",
+          "section": "dependencies",
+          "spec": {
+            "default-features": false,
+            "features": [
+              "futures"
+            ],
+            "version": "0.4.0"
+          },
+          "target": "cfg(target_family = \"wasm\")"
+        }
+      ],
+      "name": "matrix-sdk-common",
+      "version": "0.19.1"
+    }
+  ],
+  "missing_archive": "gloo-timers 0.4.0",
+  "no_fetch_no_cargo": true,
+  "note": "Manifest evidence only. Actual Cargo/nextest resolution remains a future gate; full workspace/all-platform metadata can still require this archive."
+}

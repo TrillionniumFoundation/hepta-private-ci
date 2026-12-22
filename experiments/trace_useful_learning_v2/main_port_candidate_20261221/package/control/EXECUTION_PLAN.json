@@ -1,0 +1,146 @@
+{
+  "H_LAUNCH": {
+    "args": [
+      "-c",
+      "1-4",
+      "/usr/bin/python3",
+      "/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/control/run-normal-gate-v1.py"
+    ],
+    "cpu_quota_percent": 200,
+    "cwd": "/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1",
+    "executable": "/usr/bin/taskset",
+    "host": "rog",
+    "idempotency_key": "c75-fixed-main-port-owner-124-normal-v1-d01ae8c518bc",
+    "memory_max_bytes": 17179869184,
+    "nice": 19,
+    "timeout_seconds": 7200
+  },
+  "cwd": "/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/source",
+  "environment": {
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_HOME": "/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/cargo-home-mainport",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_TARGET_DIR": "/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1/target-rust196-mainport",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin:/home/qian-qi/hepta-c6-linux-qualification-d01ae8c518bc-v1/tools/bin:/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin",
+    "RUSTUP_TOOLCHAIN": "1.96.0-x86_64-unknown-linux-gnu",
+    "TEMP": "/tmp/hmp-d01ae8c518bc-v1",
+    "TMP": "/tmp/hmp-d01ae8c518bc-v1",
+    "TMPDIR": "/tmp/hmp-d01ae8c518bc-v1"
+  },
+  "expected_roster": {
+    "active": 124,
+    "actual_authority": "full normal nextest log + original JUnit + H process terminal result",
+    "basis": "Linux text module/cfg/test-attribute resolver, not a nextest listing",
+    "default_ignored_helpers": 6,
+    "default_nextest_retries": 1,
+    "source_files_exact_old_candidate": 53,
+    "watchdog": "unchanged repository local profile; 30s x2 slow-timeout"
+  },
+  "fresh_admission": {
+    "actual_cgroup_cpu_quota_percent": 200,
+    "actual_cgroup_memory_max_bytes": 17179869184,
+    "cpu_affinity": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "disk_available_min_bytes": 68719476736,
+    "existing_independent_rust_process": "record; not an automatic global ban; no termination",
+    "memory_available_min_bytes": 34359738368,
+    "ordinary_inputs": "all selected SHA/size/resolved path rechecked",
+    "swap": "record; no claim that large unused swap exists",
+    "target": "must not exist; no retired target or compiled cache copied"
+  },
+  "just": "/home/qian-qi/hepta-c6-linux-qualification-d01ae8c518bc-v1/tools/bin/just",
+  "known_input_markers": [
+    {
+      "path": "/home/qian-qi/hepta-c6-linux-qualification-d01ae8c518bc-v1/GENERATED_CARGO_TARGET_RETIRED_795c_554.json",
+      "scope": "only old target-c6-linux-rust196 retired; never accessed",
+      "sha256": "958847f6bf7b2f9b524dac8ffceca4063f85b7b842166c3d73887631798daa87"
+    },
+    {
+      "path": "/home/qian-qi/hepta-c6-linux-qualification-d01ae8c518bc-v1/PRIVATE_DEPENDENCY_DUPLICATES_RETIRED_795c_557.json",
+      "scope": "duplicate inputs mapped to ordinary primary keepers; read exact still-existing keeper bytes, do not restore old duplicate directories",
+      "sha256": "cebe14ff26ac10a6be290591eed84ee413bd5b8b460c2afe99f9f36b62da73ba"
+    }
+  ],
+  "nextest": "/home/qian-qi/hepta-c6-linux-qualification-d01ae8c518bc-v1/tools/bin/cargo-nextest",
+  "normal_argv": [
+    "/home/qian-qi/hepta-c6-linux-qualification-d01ae8c518bc-v1/tools/bin/just",
+    "test",
+    "-p",
+    "codex-hepta-agentd",
+    "--test",
+    "decision_replay_binding",
+    "--locked",
+    "--offline",
+    "--test-threads",
+    "1"
+  ],
+  "not_claimed": [
+    "full main research/tools materialization",
+    "old C75 completion",
+    "Bazel qualification",
+    "no-iteration production learning utility",
+    "all-platform dependency compilation"
+  ],
+  "post_gate": {
+    "bazel": "MODULE.bazel.lock remains exact main. Bazel graph regeneration/qualification is pending for the new direct dev edge; Cargo test is not a Bazel pass.",
+    "cleanup": "only the new exact target after terminal owned-job reconciliation, full raw evidence/source seal and root receipt; preserve source/control/cache inputs/logs. Check target dev/inode and absence of live owned processes. No cleanup action is implemented or executed by this one-shot gate.",
+    "fix_scope": "preserve full delta; restore unrelated suggestions; final source identity distinct from tested source",
+    "format": "checked-in scripts/format.py scoped_formatter_groups on the exact 136 changed .rs files, with its native rustfmt args. Explicit API because source-only directory has no .git and source Git writes are forbidden; not represented as successful just fmt CLI.",
+    "format_script": "format-scoped-v1.py",
+    "functional_rerun": "none unless a concrete semantic fix or new required risk justifies it",
+    "scoped_fix_argv": [
+      "/home/qian-qi/hepta-c6-linux-qualification-d01ae8c518bc-v1/tools/bin/just",
+      "fix",
+      "-p",
+      "codex-hepta-agentd",
+      "-p",
+      "codex-hepta-intelligence",
+      "-p",
+      "codex-hepta-neuron",
+      "-p",
+      "codex-hepta-learning-ledger",
+      "--allow-no-vcs",
+      "--locked",
+      "--offline"
+    ]
+  },
+  "raw_evidence": {
+    "compiled_source_qualification": "new fixed-main candidate only; old C75 remains partial",
+    "external_cancel": "no automatic rerun; preserve process status/cancel metadata/raw source/log/JUnit/current target state; reconcile own descendants",
+    "full_gate_log": "gate-attempt1/gate.log",
+    "junit": "copy original CARGO_TARGET_DIR/nextest/local/junit.xml after return; retain failures",
+    "log_threshold_bytes": 67108864,
+    "log_threshold_is_post_return_check_not_hard_live_limit": true,
+    "maximum_normal_gate_attempts": 1,
+    "native_wire_files": [
+      "native-g4-initial.json",
+      "native-g4-current.json",
+      "native-g4-no-change.json"
+    ],
+    "normal_retry_records": "full log retained; JUnit final statuses",
+    "runner_stdout": "start/final summary only; never claim it contains all cases"
+  },
+  "rustc": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+  "schema": "hepta.main-port.owner-124.normal-gate.plan.v1",
+  "source": {
+    "codex_tree": "39f0429c4a4d630cc5ae7ed99b8725ee638d4987",
+    "complete_main_materialization": false,
+    "main_commit": "87cd498314ee649c5f29b88f6414aecad939e541",
+    "omitted_fixed_main_research_tools_paths": 4163,
+    "physical_execution_tree": "0557677a9e8316062b4730a47a41d51101951d0f",
+    "source_bytes": 187208871,
+    "source_paths": 13291
+  },
+  "status": "NOT_EXECUTED; root review required before Cargo",
+  "task_root": "/home/qian-qi/hepta-main-port-qualification-d01ae8c518bc-v1",
+  "unrun_native_build_risks": {
+    "offline_scope": "Cargo resolution offline; not a global network sandbox",
+    "protoc_on_PATH": false,
+    "source": "actual read-only native tool inventory; no assertion that every native build-script input was proven",
+    "toolchain_sources": "exact existing Rust1.96 + ordinary just1.58/nextest0.9.137"
+  }
+}
