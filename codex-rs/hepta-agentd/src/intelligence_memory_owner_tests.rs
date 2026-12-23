@@ -109,7 +109,10 @@ async fn canonical_memory_readback_preserves_original_runtime_abstention() {
             CanonicalIntelligenceError::UnexpectedDecision
         ))
     ));
-    assert_eq!(owner.current_anchor().expect("same abstaining anchor"), anchor);
+    assert_eq!(
+        owner.current_anchor().expect("same abstaining anchor"),
+        anchor
+    );
     assert_eq!(files.snapshot(), before);
     files.close_probes();
     drop(owner);
