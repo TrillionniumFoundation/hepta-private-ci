@@ -1118,3 +1118,6 @@ fn product_runner_binds_estimator_receipts_and_persists_signed_decision_with_ori
     tampered.metrics[0].candidate.lower = FixedQ32::ZERO;
     assert!(runner.qualification_bundle(&tampered, &context).is_err());
 }
+
+#[path = "product_resource_tests.rs"]
+mod resource_tests;

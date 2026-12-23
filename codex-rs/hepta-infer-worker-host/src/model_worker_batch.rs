@@ -1,6 +1,6 @@
-//! Research-only batch-admission seam for the existing loaded Neuron model.
-//! External crates cannot invoke this new batch path until an independent,
-//! exact-binding signed Final-use owner is part of the execution API.
+//! Managed batch admission for the existing owned, loaded Neuron model.
+//! External execution is mediated by the exact-binding signed Final-use owner;
+//! the raw managed execution methods remain crate-private.
 //!
 //! This module NEVER fakes backend batching by repeatedly calling the V1
 //! single-request driver. A backend must implement one batch invocation; absent
@@ -34,11 +34,11 @@ pub struct NeuronFeatureBatchItemObservationV2 {
     pub feature: DriverNeuronFeatureObservation,
 }
 
-/// A research-only, crate-private backend seam. It is intentionally not
-/// a public execution capability until an independently signed final-use
-/// admission API is present. Never implement by looping over V1 requests.
-/// A physical backend implements one batch forward over compatible requests.
-pub(crate) trait NeuronFeatureBatchDriver: ModelDriver + NeuronFeatureDriver {
+/// Implementation interface for one physical backend batch. The managed
+/// worker execution API is crate-private; the signed owner controls admission.
+/// Never implement by looping over V1 requests. A physical backend implements
+/// one batch forward over compatible requests.
+pub trait NeuronFeatureBatchDriver: ModelDriver + NeuronFeatureDriver {
     fn run_neuron_features_batch(
         &mut self,
         handle: &DriverModelHandle,

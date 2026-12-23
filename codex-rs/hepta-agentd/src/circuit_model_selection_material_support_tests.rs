@@ -76,6 +76,18 @@ pub(super) fn ledger_at(
     at: u64,
     binding: Digest32,
 ) -> anyhow::Result<(LedgerWriter, Credentials)> {
+    ledger_at_with_activation_time(root, objective, at, binding, at)
+}
+
+// The credential/distribution time stays fixed across Original and B. A
+// historical B fixture separately activates that same trust before its records.
+pub(super) fn ledger_at_with_activation_time(
+    root: &std::path::Path,
+    objective: Digest32,
+    at: u64,
+    binding: Digest32,
+    activated_at: u64,
+) -> anyhow::Result<(LedgerWriter, Credentials)> {
     let credentials = Credentials {
         generator: signer(
             "positive-generator",
@@ -147,8 +159,8 @@ pub(super) fn ledger_at(
             revoked_at: None,
         },
         distribution,
-        None,
-        at,
+        /*previous*/ None,
+        activated_at,
     )?;
     let ledger = DurableLedger::create(opened(root, "positive-ledger", true)?, binding, 64)?;
     let witness =

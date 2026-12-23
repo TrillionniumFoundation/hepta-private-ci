@@ -270,3 +270,6 @@ async fn dropping_old_host_cannot_remove_a_replacement_attachment() -> Result<()
     assert!(data.get::<VisibleProviderCaptureV1>().is_some());
     Ok(())
 }
+
+#[path = "ordinary_memory_bridge_concurrency_tests.rs"]
+mod concurrency;

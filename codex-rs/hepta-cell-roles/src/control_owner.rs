@@ -14,6 +14,10 @@ mod bounded_read;
 mod control_wal;
 pub use control_wal::ScopedControlWalOwnerV1;
 
+#[path = "control_owner_wal.rs"]
+mod wal;
+pub use wal::IncrementalControlRoleWalV2;
+
 use std::collections::BTreeMap;
 use std::error::Error as StdError;
 use std::fmt;
@@ -254,6 +258,7 @@ pub enum ControlOwnerErrorV1 {
     WriterUnavailable,
     StaleWriter,
     BackendReceiptMismatch,
+    ClockRegressed,
 }
 
 impl fmt::Display for ControlOwnerErrorV1 {

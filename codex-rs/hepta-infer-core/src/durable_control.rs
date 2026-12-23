@@ -363,13 +363,6 @@ impl DurableInferenceControl {
                 || capture.records.len() > capacity
                 || neuron.records.len() > capacity
                 || material.records.len() > capacity
-                || records.keys().any(|id| {
-                    native.records.contains_key(id) || generation.records.contains_key(id)
-                })
-                || native
-                    .records
-                    .keys()
-                    .any(|id| generation.records.contains_key(id))
             {
                 return Err(Error::CapacityExceeded);
             }
@@ -389,6 +382,19 @@ impl DurableInferenceControl {
             }
         }
         checkpoint_frame.finish()?;
+        // Request IDs are retained throughout replay, including checkpoint
+        // imports. One complete namespace check therefore detects every
+        // cross-family collision without rescanning the history after each line.
+        if records
+            .keys()
+            .any(|id| native.records.contains_key(id) || generation.records.contains_key(id))
+            || native
+                .records
+                .keys()
+                .any(|id| generation.records.contains_key(id))
+        {
+            return Err(Error::CapacityExceeded);
+        }
         let generation_reserved = generation.reserved_bytes()?;
         let reserved = capture
             .pending_response_bytes()
@@ -1252,6 +1258,10 @@ mod tests;
 #[cfg(test)]
 #[path = "durable_history_tests.rs"]
 mod history_tests;
+
+#[cfg(test)]
+#[path = "durable_scaling_tests.rs"]
+mod scaling_tests;
 
 #[cfg(all(test, target_os = "linux"))]
 #[path = "durable_control_file_tests.rs"]

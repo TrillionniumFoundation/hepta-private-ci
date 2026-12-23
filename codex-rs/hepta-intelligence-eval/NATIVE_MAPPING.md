@@ -142,3 +142,27 @@ Cross-crate composition is exercised by
 `../hepta-shadow-qualification/src/lane_e_closure_tests.rs`. Exact dossier IDs,
 test functions and CI jobs are registered in
 `../../qualification/lane-e/TEST_TRACEABILITY.json`.
+
+## DecisionCell split mapping
+
+| Boundary | API | Implementation | Obligation |
+| --- | --- | --- | --- |
+| CellSplit subject/estimand binding | `cell_split_bound_estimand_digest_v1` | `src/cell_split_evaluation.rs` | binds `CellSplitV1::evaluation_subject_digest()` before holdout |
+| CellSplit signed long-horizon adapter | `evaluate_cell_split_long_horizon_v1` | `src/cell_split_evaluation.rs` | reuses product runner/V3 timing/role-separated observer; evidence only |
+| CellSplit lifecycle gate | `CellSplitLifecycleJournalV1` | `src/cell_split_lifecycle.rs` | replayable proposal/evaluate/canary/retain/quarantine/retire/rollback boundary |
+| CellSplit autonomous proposal/driver | `CellSplitProposalSourceV1` / `run_cell_split_automation_v1` | `src/cell_split_automation.rs` | deterministic trigger-to-lifecycle driver; durable TaskFlow and learning-ledger adapters retain owner boundaries |
+| CellSplit resource evidence | `CellSplitResourceReceiptV1` | `src/cell_split_resources.rs` | host-observer-signed cost payload; local simulation rejected by production adapter |
+
+The governed planner is implemented by `cell_split_planner.rs`,
+`cell_split_planner_plan.rs` and `cell_split_planner_build.rs`. The
+orchestration, durable ledger, TaskFlow writer, paginated reader and token codec
+are private implementation modules with explicit exports from
+`cell_split_automation.rs`.
+
+`cell_split_lifecycle_tests.rs` retains canary/fence and tamper checks.
+`cell_split_ledger_owner_tests.rs` covers real witnessed files and exact
+last-record payload retries. `cell_split_taskflow_tests.rs` is registered
+under the original automation test module and covers complete role payloads,
+same-run pagination, invalid-candidate zero writes and terminal crash recovery.
+The operator-acceptance target-host fixture remains a source simulation and
+does not establish external target-host or production qualification.

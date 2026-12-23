@@ -418,16 +418,16 @@ async fn provider_first_then_cancelled_handler_preserves_distinct_stop_ownership
             CancellationToken::new(),
         )
         .unwrap();
+        // Route the same provider item so dispatch has the normalized namespace
+        // required by the captured origin.
+        let item = raw_tool("fc_cancel", "same-call", "cancel");
         let ticket = controller
-            .observe_event(&ResponseEvent::OutputItemDone(raw_tool(
-                "fc_cancel",
-                "same-call",
-                "cancel",
-            )))
+            .observe_event(&ResponseEvent::OutputItemDone(item.clone()))
             .unwrap();
+        let actual_call = ToolRouter::build_tool_call(item)?.unwrap();
         let cancellation = CancellationToken::new();
         let task = tokio::spawn(runtime.handle_tool_call_with_provider_origin(
-            call("cancel"),
+            actual_call,
             cancellation.clone(),
             Some(ticket),
         ));

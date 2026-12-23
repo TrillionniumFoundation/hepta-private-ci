@@ -480,6 +480,62 @@ impl Store {
         Ok(())
     }
 
+    /// Persist one bounded group in the unchanged fixed-width nonce format.
+    /// The retained journal checks and one fsync cover the complete append.
+    pub(super) fn append_claims(
+        &self,
+        authority_epoch: u64,
+        nonces: &[[u8; 32]],
+    ) -> Result<(), FinalUseError> {
+        if authority_epoch == 0
+            || nonces.is_empty()
+            || nonces.len() > super::MAX_BATCH_CLAIMS
+            || nonces.contains(&[0; 32])
+            || nonces.iter().collect::<BTreeSet<_>>().len() != nonces.len()
+        {
+            return Err(FinalUseError::InvalidTrust);
+        }
+        let mut bytes = Vec::with_capacity(nonces.len() * CLAIM_FRAME_BYTES);
+        for nonce in nonces {
+            bytes.extend_from_slice(&authority_epoch.to_be_bytes());
+            bytes.extend_from_slice(nonce);
+        }
+        #[cfg(unix)]
+        let mut claims = self.claims.lock().map_err(|_| FinalUseError::Unavailable)?;
+        #[cfg(unix)]
+        let mut journal = claims.take().ok_or(FinalUseError::Unavailable)?;
+        #[cfg(unix)]
+        journal.revalidate(&self.root)?;
+        #[cfg(unix)]
+        let file = &mut journal.file;
+        #[cfg(not(unix))]
+        let mut file = open_private(&self.root, "authority.claims", Access::Write)?;
+        #[cfg(unix)]
+        if file
+            .seek(SeekFrom::End(0))
+            .map_err(|_| FinalUseError::Unavailable)?
+            != journal.durable_length
+        {
+            return Err(FinalUseError::Unavailable);
+        }
+        #[cfg(not(unix))]
+        file.seek(SeekFrom::End(0))
+            .map_err(|_| FinalUseError::Unavailable)?;
+        file.write_all(&bytes)
+            .and_then(|()| file.sync_all())
+            .map_err(|_| FinalUseError::Unavailable)?;
+        #[cfg(unix)]
+        {
+            journal.durable_length = journal
+                .durable_length
+                .checked_add(bytes.len() as u64)
+                .ok_or(FinalUseError::Unavailable)?;
+            journal.revalidate(&self.root)?;
+            *claims = Some(journal);
+        }
+        Ok(())
+    }
+
     pub(super) fn verify_persisted_state(&self, state: &State) -> Result<(), FinalUseError> {
         #[cfg(unix)]
         self.revalidate_owner()?;

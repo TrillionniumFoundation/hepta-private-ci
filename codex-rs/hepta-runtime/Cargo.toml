@@ -10,10 +10,17 @@ name = "codex_hepta_runtime"
 path = "src/lib.rs"
 doctest = false
 
+[features]
+default = []
+# Explicit opt-in; default HeptaRuntime never opens a CellSplit effect port.
+cell-split-cns-port = ["dep:codex-hepta-operator-acceptance", "dep:ed25519-dalek"]
+
 [lints]
 workspace = true
 
 [dependencies]
+codex-hepta-operator-acceptance = { path = "../hepta-operator-acceptance", optional = true }
+ed25519-dalek = { workspace = true, optional = true }
 codex-execution-core = { workspace = true }
 anyhow = { workspace = true }
 codex-hepta-paths = { workspace = true }

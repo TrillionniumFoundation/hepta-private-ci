@@ -350,6 +350,7 @@ fn apply_replay_transition(
     transition: &TaskFlowTransition,
     recorded_at_ms: u64,
 ) -> Result<(), TaskFlowError> {
+    transition.validate_wait_evidence()?;
     match transition {
         TaskFlowTransition::Start => {
             if state.state != TaskFlowRunState::Queued || state.cancel_requested {
@@ -359,7 +360,10 @@ fn apply_replay_transition(
             }
             state.state = TaskFlowRunState::Running;
         }
-        TaskFlowTransition::Wait { token, resume_node } => {
+        TaskFlowTransition::Wait { token, resume_node }
+        | TaskFlowTransition::WaitWithEvidence {
+            token, resume_node, ..
+        } => {
             if state.state != TaskFlowRunState::Running {
                 return Err(invalid_transition("wait requires running state"));
             }
@@ -550,6 +554,7 @@ fn transition_name(transition: &TaskFlowTransition) -> &'static str {
     match transition {
         TaskFlowTransition::Start => "started",
         TaskFlowTransition::Wait { .. } => "waiting",
+        TaskFlowTransition::WaitWithEvidence { .. } => "waiting_with_evidence",
         TaskFlowTransition::Resume { .. } => "resumed",
         TaskFlowTransition::Retry { .. } => "retry_scheduled",
         TaskFlowTransition::RequeueProvenAbsent { .. } => "requeued_proven_absent",

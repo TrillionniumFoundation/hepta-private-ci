@@ -7,6 +7,7 @@
 
 #![forbid(unsafe_code)]
 
+pub mod batched_neuron;
 /// Logical shared encoder and private head residency accounting.
 pub mod composition;
 pub mod controlled_aggregate;

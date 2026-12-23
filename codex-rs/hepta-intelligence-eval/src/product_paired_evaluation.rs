@@ -28,6 +28,11 @@ pub(super) fn evaluate<S: FinalHoldoutCasStoreV1, P: FinalHoldoutProviderV1>(
     provider: &mut P,
 ) -> Result<ProductTemporalEvaluationReceiptV1, ProductEvaluationError> {
     product_plan.validate_integrity()?;
+    if super::super::resources::has_resource_sources(product_plan) {
+        return Err(ProductEvaluationError::Binding(
+            "resource paired execution unsupported",
+        ));
+    }
     let ProductComparisonModeV1::PairedOnPolicy(pairing) = &product_plan.comparison else {
         return Err(ProductEvaluationError::Binding("paired execution mode"));
     };
@@ -122,6 +127,7 @@ pub(super) fn evaluate<S: FinalHoldoutCasStoreV1, P: FinalHoldoutProviderV1>(
         receipt_seal: Digest32::ZERO,
         execution_evaluator: None,
         paired_input_digest: Some(paired_input),
+        resource_metrics: None,
     };
     receipt.receipt_seal = super::super::product_evaluation_seal(&receipt)?;
     receipt.validate_integrity()?;

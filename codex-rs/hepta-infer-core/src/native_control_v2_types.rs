@@ -294,6 +294,10 @@ pub struct NativeRunRecord {
 #[derive(Clone, Debug, Default)]
 pub(super) struct NativeJournal {
     maximum_in_flight: Option<usize>,
+    // Exact derived totals. They are rebuilt from validated checkpoint records,
+    // never serialized, and updated only with the affected record's delta.
+    in_flight_count: usize,
+    pending_headroom_bytes: u64,
     pub(super) records: BTreeMap<String, NativeRunRecord>,
     checkpoint_generation: u64,
     archive_chain_digest: Option<String>,

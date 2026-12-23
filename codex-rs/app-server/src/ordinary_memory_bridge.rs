@@ -25,6 +25,7 @@ use codex_hepta_memory::ProductionCognitiveReadbackError;
 use codex_hepta_memory::SourceDraft;
 use codex_protocol::ThreadId;
 use tokio::sync::Mutex;
+use tokio::sync::Semaphore;
 
 #[path = "ordinary_memory_document.rs"]
 mod document;
@@ -64,6 +65,9 @@ pub struct OrdinaryMemoryHostV1 {
     writer: Arc<dyn ProductionCognitiveMutation>,
     manager: OnceLock<Weak<ThreadManager>>,
     unavailable: AtomicBool,
+    // Serialize complete mutating operations, including external writer awaits.
+    // The separate data mutex is held only for synchronous selection access.
+    operation: Semaphore,
     selection: Mutex<Option<Selection>>,
 }
 
@@ -99,6 +103,7 @@ impl OrdinaryMemoryHostV1 {
             writer,
             manager: OnceLock::new(),
             unavailable: AtomicBool::new(/*v*/ false),
+            operation: Semaphore::new(/*permits*/ 1),
             selection: Mutex::new(/*t*/ None),
         }
     }
@@ -132,6 +137,11 @@ impl OrdinaryMemoryHostV1 {
             .get_thread(thread_id)
             .await
             .map_err(|_| OrdinaryMemoryHostError::SelectionMismatch)?;
+        let _operation = self
+            .operation
+            .acquire()
+            .await
+            .map_err(|_| OrdinaryMemoryHostError::Unavailable)?;
         let mut selection = self.selection.lock().await;
         if let Some(current) = selection.as_mut() {
             if !current.stopped {
@@ -201,6 +211,11 @@ impl OrdinaryMemoryHostV1 {
         &self,
         thread_id: ThreadId,
     ) -> Result<Option<ProductionCognitiveMutationQueryV1>, OrdinaryMemoryHostError> {
+        let _operation = self
+            .operation
+            .acquire()
+            .await
+            .map_err(|_| OrdinaryMemoryHostError::Unavailable)?;
         let mut selection = self.selection.lock().await;
         let current = selection
             .as_mut()
@@ -234,65 +249,84 @@ impl OrdinaryMemoryHostV1 {
             .get_thread(thread_id)
             .await
             .map_err(|_| OrdinaryMemoryHostError::SelectionMismatch)?;
+        let _operation = self
+            .operation
+            .acquire()
+            .await
+            .map_err(|_| OrdinaryMemoryHostError::Unavailable)?;
+        let (source, draft, facts) = {
+            let mut selection = self.selection.lock().await;
+            let current = selection
+                .as_mut()
+                .filter(|current| current.thread_id == thread_id && !current.stopped)
+                .ok_or(OrdinaryMemoryHostError::SelectionMismatch)?;
+            let installed = thread
+                .thread_extension_data()
+                .get::<VisibleProviderCaptureV1>()
+                .ok_or(OrdinaryMemoryHostError::SelectionMismatch)?;
+            if !Arc::ptr_eq(&installed, &current.capture) {
+                return Err(OrdinaryMemoryHostError::SelectionMismatch);
+            }
+            if matches!(current.material, Material::Empty) {
+                let record = current
+                    .capture
+                    .take()
+                    .ok_or(OrdinaryMemoryHostError::NoObservation)?;
+                if record.binding().thread_id != thread_id.to_string() {
+                    return Err(OrdinaryMemoryHostError::SelectionMismatch);
+                }
+                let (source, draft) = document::material(self.owner_agent_id(), &record)?;
+                // Freeze the exact time/material before the first await. Cancellation
+                // during read-only preparation cannot replace it with a later turn.
+                current.material = Material::Prepared {
+                    source,
+                    draft,
+                    facts: KgFactSetDraft::default(),
+                    query: None,
+                };
+            }
+            match &current.material {
+                Material::Empty => return Err(OrdinaryMemoryHostError::NoObservation),
+                Material::Submitted(query)
+                | Material::Prepared {
+                    query: Some(query), ..
+                } => return Ok(query.clone()),
+                Material::Prepared {
+                    source,
+                    draft,
+                    facts,
+                    query: None,
+                } => (source.clone(), draft.clone(), facts.clone()),
+            }
+        };
+        // Keep the operation permit across this await, but not the data lock.
+        // These bounded temporary copies leave the frozen material available
+        // for a later prepare if this read-only request is cancelled.
+        let query = self
+            .writer
+            .prepare_remember_query(
+                &CognitiveAccess::agent_private(self.writer.owner_agent_id().clone()),
+                &source,
+                &draft,
+                &facts,
+            )
+            .await
+            .map_err(|_| OrdinaryMemoryHostError::PreparationRejected)?;
         let mut selection = self.selection.lock().await;
         let current = selection
             .as_mut()
             .filter(|current| current.thread_id == thread_id && !current.stopped)
             .ok_or(OrdinaryMemoryHostError::SelectionMismatch)?;
-        let installed = thread
-            .thread_extension_data()
-            .get::<VisibleProviderCaptureV1>()
-            .ok_or(OrdinaryMemoryHostError::SelectionMismatch)?;
-        if !Arc::ptr_eq(&installed, &current.capture) {
-            return Err(OrdinaryMemoryHostError::SelectionMismatch);
-        }
-        if matches!(current.material, Material::Empty) {
-            let record = current
-                .capture
-                .take()
-                .ok_or(OrdinaryMemoryHostError::NoObservation)?;
-            if record.binding().thread_id != thread_id.to_string() {
-                return Err(OrdinaryMemoryHostError::SelectionMismatch);
-            }
-            let (source, draft) = document::material(self.owner_agent_id(), &record)?;
-            // Freeze the exact time/material before the first await. Cancellation
-            // during read-only preparation cannot replace it with a later turn.
-            current.material = Material::Prepared {
-                source,
-                draft,
-                facts: KgFactSetDraft::default(),
-                query: None,
-            };
-        }
-        match &mut current.material {
-            Material::Empty => Err(OrdinaryMemoryHostError::NoObservation),
-            Material::Submitted(query) => Ok(query.clone()),
-            Material::Prepared {
-                source,
-                draft,
-                facts,
-                query,
-            } => {
-                if query.is_none() {
-                    *query = Some(
-                        self.writer
-                            .prepare_remember_query(
-                                &CognitiveAccess::agent_private(
-                                    self.writer.owner_agent_id().clone(),
-                                ),
-                                source,
-                                draft,
-                                facts,
-                            )
-                            .await
-                            .map_err(|_| OrdinaryMemoryHostError::PreparationRejected)?,
-                    );
-                }
-                query
-                    .clone()
-                    .ok_or(OrdinaryMemoryHostError::PreparationRejected)
-            }
-        }
+        let Material::Prepared {
+            query: prepared, ..
+        } = &mut current.material
+        else {
+            return Err(OrdinaryMemoryHostError::PreparationRejected);
+        };
+        // No enable, disable, prepare or commit can replace this selection
+        // before the operation permit is released.
+        *prepared = Some(query.clone());
+        Ok(query)
     }
 
     pub async fn commit(
@@ -301,36 +335,45 @@ impl OrdinaryMemoryHostV1 {
         query: &ProductionCognitiveMutationQueryV1,
     ) -> Result<ProductionCognitiveCommitAcknowledgementV1, OrdinaryMemoryHostError> {
         self.manager()?;
-        let mut selection = self.selection.lock().await;
-        let current = selection
-            .as_mut()
-            .filter(|current| current.thread_id == thread_id && !current.stopped)
-            .ok_or(OrdinaryMemoryHostError::SelectionMismatch)?;
-        match &current.material {
-            Material::Prepared {
-                query: Some(prepared),
+        let _operation = self
+            .operation
+            .acquire()
+            .await
+            .map_err(|_| OrdinaryMemoryHostError::Unavailable)?;
+        let (source, draft, facts) = {
+            let mut selection = self.selection.lock().await;
+            let current = selection
+                .as_mut()
+                .filter(|current| current.thread_id == thread_id && !current.stopped)
+                .ok_or(OrdinaryMemoryHostError::SelectionMismatch)?;
+            match &current.material {
+                Material::Prepared {
+                    query: Some(prepared),
+                    ..
+                } if prepared == query => {}
+                Material::Submitted(submitted) if submitted == query => {
+                    return Err(OrdinaryMemoryHostError::AlreadySubmitted);
+                }
+                Material::Submitted(_) => return Err(OrdinaryMemoryHostError::QueryMismatch),
+                Material::Empty | Material::Prepared { .. } => {
+                    return Err(OrdinaryMemoryHostError::QueryMismatch);
+                }
+            }
+            let old = std::mem::replace(&mut current.material, Material::Submitted(query.clone()));
+            let Material::Prepared {
+                source,
+                draft,
+                facts,
                 ..
-            } if prepared == query => {}
-            Material::Submitted(submitted) if submitted == query => {
-                return Err(OrdinaryMemoryHostError::AlreadySubmitted);
-            }
-            Material::Submitted(_) => return Err(OrdinaryMemoryHostError::QueryMismatch),
-            Material::Empty | Material::Prepared { .. } => {
+            } = old
+            else {
                 return Err(OrdinaryMemoryHostError::QueryMismatch);
-            }
-        }
-        let old = std::mem::replace(&mut current.material, Material::Submitted(query.clone()));
-        let Material::Prepared {
-            source,
-            draft,
-            facts,
-            ..
-        } = old
-        else {
-            return Err(OrdinaryMemoryHostError::QueryMismatch);
+            };
+            (source, draft, facts)
         };
         // Submitted is installed before await and survives cancellation. No
         // later commit request may repeat this write, even when no reply arrived.
+        // The operation permit preserves serialization while the data lock is free.
         let receipt = self
             .writer
             .remember_prepared(

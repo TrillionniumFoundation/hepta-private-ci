@@ -38,34 +38,37 @@ impl NativeJournal {
             {
                 return Err(Error::Conflict);
             }
-            if self
-                .records
-                .values()
-                .filter(|record| record.state != NativeReservationState::Released)
-                .count()
-                >= maximum_in_flight
-            {
+            if self.in_flight_count >= maximum_in_flight {
                 return Err(Error::CapacityExceeded);
             }
+            let record = NativeRunRecord {
+                request,
+                revision: 1,
+                state: NativeReservationState::Reserved,
+                dispatch: None,
+                turn_id: None,
+                cancel_requested: false,
+                pre_dispatch_stop: None,
+                dispatch_rejection: None,
+                observation: None,
+                execution_binding: None,
+                protected_output: None,
+                reconciliation: None,
+                retirement: None,
+            };
+            let in_flight_count = self
+                .in_flight_count
+                .checked_add(1)
+                .ok_or(Error::ArithmeticOverflow)?;
+            let pending_headroom_bytes = self
+                .pending_headroom_bytes
+                .checked_add(record_headroom(&record))
+                .ok_or(Error::ArithmeticOverflow)?;
             self.maximum_in_flight = Some(maximum_in_flight);
-            self.records.insert(
-                request.request_id.clone(),
-                NativeRunRecord {
-                    request,
-                    revision: 1,
-                    state: NativeReservationState::Reserved,
-                    dispatch: None,
-                    turn_id: None,
-                    cancel_requested: false,
-                    pre_dispatch_stop: None,
-                    dispatch_rejection: None,
-                    observation: None,
-                    execution_binding: None,
-                    protected_output: None,
-                    reconciliation: None,
-                    retirement: None,
-                },
-            );
+            self.in_flight_count = in_flight_count;
+            self.pending_headroom_bytes = pending_headroom_bytes;
+            self.records
+                .insert(record.request.request_id.clone(), record);
             return Ok(());
         }
         let id = match &event {
@@ -85,6 +88,8 @@ impl NativeJournal {
             | Event::Retire { request_id, .. } => request_id,
         };
         let record = self.records.get_mut(id).ok_or(Error::RequestNotFound)?;
+        let was_in_flight = record.state != NativeReservationState::Released;
+        let previous_headroom = record_headroom(record);
         match event {
             Event::Reserve { .. } | Event::CheckpointReference { .. } => {
                 return Err(Error::InvalidTransition);
@@ -285,6 +290,25 @@ impl NativeJournal {
             .revision
             .checked_add(1)
             .ok_or(Error::ArithmeticOverflow)?;
+        let is_in_flight = record.state != NativeReservationState::Released;
+        let in_flight_count = match (was_in_flight, is_in_flight) {
+            (true, false) => self
+                .in_flight_count
+                .checked_sub(1)
+                .ok_or(Error::ArithmeticOverflow)?,
+            (false, true) => self
+                .in_flight_count
+                .checked_add(1)
+                .ok_or(Error::ArithmeticOverflow)?,
+            _ => self.in_flight_count,
+        };
+        let pending_headroom_bytes = self
+            .pending_headroom_bytes
+            .checked_sub(previous_headroom)
+            .and_then(|bytes| bytes.checked_add(record_headroom(record)))
+            .ok_or(Error::ArithmeticOverflow)?;
+        self.in_flight_count = in_flight_count;
+        self.pending_headroom_bytes = pending_headroom_bytes;
         Ok(())
     }
 
@@ -332,23 +356,30 @@ impl NativeJournal {
         {
             return Err(Error::CorruptJournal("native checkpoint binding"));
         }
+        let mut in_flight_count = 0_usize;
+        let mut pending_headroom_bytes = 0_u64;
         for (id, record) in &checkpoint.records {
             if id != &record.request.request_id {
                 return Err(Error::CorruptJournal("native checkpoint request key"));
             }
             validate_checkpoint_record(record)?;
+            if record.state != NativeReservationState::Released {
+                in_flight_count = in_flight_count
+                    .checked_add(1)
+                    .ok_or(Error::ArithmeticOverflow)?;
+            }
+            pending_headroom_bytes = pending_headroom_bytes
+                .checked_add(record_headroom(record))
+                .ok_or(Error::ArithmeticOverflow)?;
         }
         if let Some(limit) = checkpoint.maximum_in_flight
-            && checkpoint
-                .records
-                .values()
-                .filter(|record| record.state != NativeReservationState::Released)
-                .count()
-                > limit
+            && in_flight_count > limit
         {
             return Err(Error::CorruptJournal("native checkpoint capacity"));
         }
         self.maximum_in_flight = checkpoint.maximum_in_flight;
+        self.in_flight_count = in_flight_count;
+        self.pending_headroom_bytes = pending_headroom_bytes;
         self.records = checkpoint.records;
         self.checkpoint_generation = generation;
         self.archive_chain_digest = Some(archive_chain_digest.to_string());

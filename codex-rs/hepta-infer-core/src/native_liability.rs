@@ -5,11 +5,7 @@ const TERMINAL_HEADROOM_BYTES: u64 = super::MAX_JOURNAL_LINE_BYTES as u64 + 128 
 
 impl NativeJournal {
     pub(super) fn required_headroom_bytes(&self) -> Result<u64, Error> {
-        self.records.values().try_fold(0_u64, |total, record| {
-            total
-                .checked_add(record_headroom(record))
-                .ok_or(Error::ArithmeticOverflow)
-        })
+        Ok(self.pending_headroom_bytes)
     }
 }
 

@@ -19,8 +19,11 @@ use crate::validate_deletion_rebuild;
 #[path = "runtime_bound.rs"]
 mod bound;
 
+#[path = "runtime_ndu.rs"]
+mod ndu;
 #[path = "runtime_output.rs"]
 mod output;
+pub use ndu::neuron_tick_final_use_binding_v1;
 #[path = "runtime_prepared.rs"]
 mod prepared;
 #[path = "runtime_shadow.rs"]

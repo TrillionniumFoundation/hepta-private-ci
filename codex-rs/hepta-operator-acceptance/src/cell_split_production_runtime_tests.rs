@@ -370,6 +370,7 @@ fn test_receipt(
         generation: 8,
         predecessor_receipt_digest: predecessor_receipt_digest.to_owned(),
         artifact_digest: DIGEST_B.to_owned(),
+        predecessor_route_digest: DIGEST_A.to_owned(),
         route_digest: DIGEST_C.to_owned(),
         tombstone_digest: DIGEST_A.to_owned(),
         witness_digest: DIGEST_B.to_owned(),
@@ -441,6 +442,7 @@ fn blocked_packet_retains_transient_owner_receipts() {
         generation: 8,
         predecessor_receipt_digest: DIGEST_A.to_owned(),
         artifact_digest: DIGEST_B.to_owned(),
+        predecessor_route_digest: DIGEST_A.to_owned(),
         route_digest: DIGEST_C.to_owned(),
         tombstone_digest: DIGEST_A.to_owned(),
         witness_digest: DIGEST_B.to_owned(),
@@ -461,4 +463,376 @@ fn blocked_packet_retains_transient_owner_receipts() {
         blocked.transient_receipts,
         runtime.packet.transient_receipts
     );
+}
+
+#[derive(Debug)]
+struct BoundRoute(ProductionOwnerBindingV1);
+
+impl CnsRouteOwnerHandleV1 for BoundRoute {
+    fn binding(&self) -> &ProductionOwnerBindingV1 {
+        &self.0
+    }
+
+    fn cutover(
+        &self,
+        request: &ProductionOwnerRequestV1,
+    ) -> Result<ProductionOwnerOperationReceiptV1, ProductionExternalErrorV1> {
+        Ok(route_receipt(
+            request,
+            CellSplitProductionLifecycleStepV1::RouteCutover,
+        ))
+    }
+
+    fn dispatch(
+        &self,
+        request: &ProductionOwnerRequestV1,
+    ) -> Result<ProductionOwnerOperationReceiptV1, ProductionExternalErrorV1> {
+        Ok(route_receipt(
+            request,
+            CellSplitProductionLifecycleStepV1::Dispatched,
+        ))
+    }
+
+    fn reject_old_generation(
+        &self,
+        request: &ProductionOwnerRequestV1,
+    ) -> Result<ProductionOwnerOperationReceiptV1, ProductionExternalErrorV1> {
+        Ok(route_receipt(
+            request,
+            CellSplitProductionLifecycleStepV1::OldGenerationRejected,
+        ))
+    }
+
+    fn rollback_route(
+        &self,
+        request: &ProductionOwnerRequestV1,
+    ) -> Result<ProductionOwnerOperationReceiptV1, ProductionExternalErrorV1> {
+        Ok(route_receipt(
+            request,
+            CellSplitProductionLifecycleStepV1::RolledBack,
+        ))
+    }
+}
+
+#[derive(Clone, Copy, Debug)]
+enum TombstoneReceiptFault {
+    WrongTombstone,
+    WrongStep,
+    WrongPredecessor,
+    EmptyOperationId,
+    EmptyReceiptDigest,
+    ZeroTimestamp,
+    ReusedOperationId,
+    ReusedReceiptDigest,
+}
+
+#[derive(Debug)]
+struct BoundTombstone {
+    binding: ProductionOwnerBindingV1,
+    fault: Option<TombstoneReceiptFault>,
+}
+
+impl TombstoneOwnerHandleV1 for BoundTombstone {
+    fn binding(&self) -> &ProductionOwnerBindingV1 {
+        &self.binding
+    }
+
+    fn commit_tombstone(
+        &self,
+        request: &ProductionOwnerRequestV1,
+    ) -> Result<ProductionOwnerOperationReceiptV1, ProductionExternalErrorV1> {
+        Ok(route_receipt(
+            request,
+            CellSplitProductionLifecycleStepV1::Tombstoned,
+        ))
+    }
+
+    fn verify_no_resurrection(
+        &self,
+        request: &ProductionOwnerRequestV1,
+    ) -> Result<ProductionOwnerOperationReceiptV1, ProductionExternalErrorV1> {
+        let mut receipt = route_receipt(
+            request,
+            CellSplitProductionLifecycleStepV1::OldGenerationRejected,
+        );
+        receipt.operation_id = "tombstone-owner-no-resurrection".to_owned();
+        receipt.receipt_digest = format!("{:064x}", 1000);
+        match self.fault {
+            Some(TombstoneReceiptFault::WrongTombstone) => {
+                receipt.tombstone_digest = DIGEST_C.to_owned();
+            }
+            Some(TombstoneReceiptFault::WrongStep) => {
+                receipt.step = CellSplitProductionLifecycleStepV1::Tombstoned;
+            }
+            Some(TombstoneReceiptFault::WrongPredecessor) => {
+                receipt.predecessor_receipt_digest = DIGEST_C.to_owned();
+            }
+            Some(TombstoneReceiptFault::EmptyOperationId) => receipt.operation_id.clear(),
+            Some(TombstoneReceiptFault::EmptyReceiptDigest) => receipt.receipt_digest.clear(),
+            Some(TombstoneReceiptFault::ZeroTimestamp) => receipt.occurred_at_unix_nanos = 0,
+            Some(TombstoneReceiptFault::ReusedOperationId) => {
+                receipt.operation_id = "route-operation-Tombstoned".to_owned();
+            }
+            Some(TombstoneReceiptFault::ReusedReceiptDigest) => {
+                receipt.receipt_digest = format!(
+                    "{:064x}",
+                    u64::from(CellSplitProductionLifecycleStepV1::Tombstoned.ordinal()) + 100
+                );
+            }
+            None => {}
+        }
+        Ok(receipt)
+    }
+}
+
+fn route_binding() -> ProductionOwnerBindingV1 {
+    ProductionOwnerBindingV1 {
+        owner_id: "route-owner".to_owned(),
+        namespace: "runtime.test".to_owned(),
+        trust_root_digest: DIGEST_C.to_owned(),
+    }
+}
+
+fn route_receipt(
+    request: &ProductionOwnerRequestV1,
+    step: CellSplitProductionLifecycleStepV1,
+) -> ProductionOwnerOperationReceiptV1 {
+    use CellSplitProductionLifecycleStepV1 as Step;
+    let (route, predecessor_route, generation) = match step {
+        Step::RolledBack => (DIGEST_A, DIGEST_C, request.parent_generation),
+        Step::Tombstoned | Step::OldGenerationRejected => {
+            (DIGEST_A, DIGEST_A, request.parent_generation)
+        }
+        Step::CleanRestarted | Step::Recovered => {
+            // Fault-owner state linkage is independent from the CNS predecessor.
+            (DIGEST_C, "fault-owner-state-link", request.child_generation)
+        }
+        _ => (DIGEST_C, DIGEST_A, request.child_generation),
+    };
+    ProductionOwnerOperationReceiptV1 {
+        operation_id: format!("route-operation-{step:?}"),
+        step,
+        occurred_at_unix_nanos: u128::from(step.ordinal()) + 1,
+        generation,
+        predecessor_receipt_digest: request.predecessor_receipt_digest.clone(),
+        artifact_digest: request.child_artifact_digest.clone(),
+        predecessor_route_digest: predecessor_route.to_owned(),
+        route_digest: route.to_owned(),
+        tombstone_digest: DIGEST_B.to_owned(),
+        witness_digest: DIGEST_C.to_owned(),
+        receipt_digest: format!("{:064x}", u64::from(step.ordinal()) + 100),
+    }
+}
+
+fn route_runtime_before(target: CellSplitProductionLifecycleStepV1) -> ProductionTargetHostRuntime {
+    use CellSplitProductionLifecycleStepV1 as Step;
+    let mut configuration = config();
+    configuration.route_owner = Some(Arc::new(BoundRoute(route_binding())));
+    let mut runtime = ProductionTargetHostRuntime::new(configuration);
+    for step in [
+        Step::OwnersBound,
+        Step::ArtifactsLoaded,
+        Step::RouteCutover,
+        Step::Dispatched,
+        Step::CleanRestarted,
+        Step::ApprovedPowerLoss,
+        Step::Recovered,
+        Step::RolledBack,
+        Step::Tombstoned,
+    ] {
+        if step == target {
+            break;
+        }
+        let receipt = route_receipt(&runtime.owner_request(), step);
+        runtime.record(step, receipt).expect("valid owner receipt");
+    }
+    runtime
+}
+
+#[test]
+fn route_cutover_preserves_route_identity_separately_from_receipt_order() {
+    use CellSplitProductionLifecycleStepV1 as Step;
+    let mut runtime = route_runtime_before(Step::RouteCutover);
+    let artifact_receipt = runtime
+        .receipt(Step::ArtifactsLoaded)
+        .expect("artifact receipt")
+        .receipt_digest
+        .clone();
+    let operation =
+        CellSplitTargetHostRuntimeV1::route_cutover(&mut runtime).expect("bound route owner");
+    let cutover = runtime.receipt(Step::RouteCutover).expect("cutover");
+    let dispatch = runtime.receipt(Step::Dispatched).expect("dispatch");
+    assert_eq!(operation.predecessor_digest, DIGEST_A);
+    assert_eq!(operation.route_digest, DIGEST_C);
+    assert_eq!(cutover.predecessor_receipt_digest, artifact_receipt);
+    assert_eq!(dispatch.predecessor_receipt_digest, cutover.receipt_digest);
+    assert_ne!(
+        dispatch.predecessor_receipt_digest,
+        operation.predecessor_digest
+    );
+    let packet = runtime
+        .packet()
+        .cns_dispatch
+        .as_ref()
+        .expect("CNS dispatch");
+    assert_eq!(packet.predecessor_route_digest, DIGEST_A);
+    assert_eq!(packet.successor_route_digest, DIGEST_C);
+    assert_eq!(runtime.phase(), Some(Step::Dispatched));
+}
+
+#[test]
+fn legacy_receipt_without_route_predecessor_remains_readable_but_cannot_advance() {
+    use CellSplitProductionLifecycleStepV1 as Step;
+    let mut runtime = route_runtime_before(Step::RouteCutover);
+    let receipt = route_receipt(&runtime.owner_request(), Step::RouteCutover);
+    let mut value = serde_json::to_value(&receipt).expect("receipt JSON");
+    value
+        .as_object_mut()
+        .expect("receipt object")
+        .remove("predecessorRouteDigest");
+    let legacy: ProductionOwnerOperationReceiptV1 =
+        serde_json::from_value(value).expect("legacy receipt remains readable");
+    assert!(legacy.predecessor_route_digest.is_empty());
+    let error = runtime
+        .record(Step::RouteCutover, legacy)
+        .expect_err("missing route predecessor must fail closed");
+    assert_eq!(
+        error,
+        CellSplitTargetHostRuntimeErrorV1::ReceiptMismatch {
+            step: Step::RouteCutover,
+            detail: "cutover route binding",
+        }
+    );
+    assert_eq!(runtime.phase(), Some(Step::ArtifactsLoaded));
+    assert!(runtime.receipts.get(&Step::RouteCutover).is_none());
+}
+
+#[test]
+fn invalid_owner_route_chain_never_advances_and_valid_receipts_still_do() {
+    use CellSplitProductionLifecycleStepV1 as Step;
+    for step in [
+        Step::RouteCutover,
+        Step::Dispatched,
+        Step::CleanRestarted,
+        Step::Recovered,
+        Step::RolledBack,
+        Step::Tombstoned,
+        Step::OldGenerationRejected,
+    ] {
+        let mut runtime = route_runtime_before(step);
+        let phase_before = runtime.phase();
+        let valid = route_receipt(&runtime.owner_request(), step);
+        let mut invalid = valid.clone();
+        match step {
+            Step::RouteCutover => {
+                invalid.predecessor_route_digest = invalid.route_digest.clone();
+            }
+            Step::Dispatched => {
+                invalid.predecessor_route_digest = invalid.predecessor_receipt_digest.clone();
+            }
+            Step::CleanRestarted | Step::Recovered => {
+                invalid.route_digest = DIGEST_B.to_owned();
+            }
+            Step::RolledBack => invalid.predecessor_route_digest = DIGEST_A.to_owned(),
+            Step::Tombstoned => invalid.predecessor_route_digest = DIGEST_C.to_owned(),
+            Step::OldGenerationRejected => invalid.tombstone_digest = DIGEST_C.to_owned(),
+            _ => unreachable!("selected route step"),
+        }
+        assert!(matches!(
+            runtime.record(step, invalid),
+            Err(CellSplitTargetHostRuntimeErrorV1::ReceiptMismatch { .. })
+        ));
+        assert_eq!(runtime.phase(), phase_before);
+        assert!(runtime.receipts.get(&step).is_none());
+        runtime
+            .record(step, valid)
+            .expect("valid bound owner receipt");
+        assert_eq!(runtime.phase(), Some(step));
+    }
+}
+
+#[test]
+fn secondary_no_resurrection_owner_must_bind_the_committed_tombstone() {
+    use CellSplitProductionLifecycleStepV1 as Step;
+    use TombstoneReceiptFault as Fault;
+    for fault in [
+        Fault::WrongTombstone,
+        Fault::WrongStep,
+        Fault::WrongPredecessor,
+        Fault::EmptyOperationId,
+        Fault::EmptyReceiptDigest,
+        Fault::ZeroTimestamp,
+        Fault::ReusedOperationId,
+        Fault::ReusedReceiptDigest,
+    ] {
+        let mut runtime = route_runtime_before(Step::OldGenerationRejected);
+        runtime.config.tombstone_owner = Some(Arc::new(BoundTombstone {
+            binding: route_binding(),
+            fault: Some(fault),
+        }));
+        let error = runtime
+            .reject_old_generation()
+            .expect_err("invalid secondary receipt must not complete the lifecycle");
+        let expected = match fault {
+            Fault::WrongTombstone => CellSplitTargetHostRuntimeErrorV1::ReceiptMismatch {
+                step: Step::OldGenerationRejected,
+                detail: "committed tombstone",
+            },
+            Fault::WrongStep => CellSplitTargetHostRuntimeErrorV1::ReceiptMismatch {
+                step: Step::OldGenerationRejected,
+                detail: "step",
+            },
+            Fault::WrongPredecessor => {
+                CellSplitTargetHostRuntimeErrorV1::PredecessorReceiptMissing {
+                    step: Step::OldGenerationRejected,
+                }
+            }
+            Fault::EmptyOperationId | Fault::EmptyReceiptDigest | Fault::ZeroTimestamp => {
+                CellSplitTargetHostRuntimeErrorV1::ReceiptMismatch {
+                    step: Step::OldGenerationRejected,
+                    detail: "identity/timestamp",
+                }
+            }
+            Fault::ReusedOperationId => CellSplitTargetHostRuntimeErrorV1::IdempotencyConflict {
+                operation_id: "route-operation-Tombstoned".to_owned(),
+            },
+            Fault::ReusedReceiptDigest => CellSplitTargetHostRuntimeErrorV1::IdempotencyConflict {
+                operation_id: "tombstone-owner-no-resurrection".to_owned(),
+            },
+        };
+        assert_eq!(error, expected);
+        assert_eq!(runtime.phase(), Some(Step::Tombstoned));
+        assert!(runtime.receipts.get(&Step::OldGenerationRejected).is_none());
+        assert!(runtime.packet().lifecycle_witness.is_none());
+        let observed = runtime
+            .packet()
+            .transient_receipts
+            .tombstone_no_resurrection_receipt
+            .as_ref()
+            .expect("failed owner observation retained");
+        let expected_observation = BoundTombstone {
+            binding: route_binding(),
+            fault: Some(fault),
+        }
+        .verify_no_resurrection(&runtime.owner_request())
+        .expect("fixture observation");
+        assert_eq!(observed, &expected_observation);
+        runtime.config.tombstone_owner = Some(Arc::new(BoundTombstone {
+            binding: route_binding(),
+            fault: None,
+        }));
+        runtime
+            .reject_old_generation()
+            .expect("same committed tombstone");
+        assert_eq!(runtime.phase(), Some(Step::OldGenerationRejected));
+        assert_eq!(
+            runtime
+                .packet()
+                .lifecycle_witness
+                .as_ref()
+                .expect("lifecycle witness")
+                .no_resurrection_digest,
+            DIGEST_B,
+        );
+    }
 }

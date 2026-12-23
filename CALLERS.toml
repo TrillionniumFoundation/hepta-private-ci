@@ -22,6 +22,7 @@ required_boundary_ids = [
   "final_use_open_state_with_issuer_keys",
   "final_use_claim",
   "final_use_claim_raw",
+  "final_use_claim_batch_raw",
   "final_use_controlled_open",
   "final_use_controlled_claim",
   "final_use_controlled_refresh",
@@ -59,6 +60,7 @@ required_boundary_ids = [
   "final_use_async_dispatch_fence",
   "automation_taskflow_provider_effect_bridge",
   "final_use_guarded_effect",
+  "final_use_guarded_batch_effect",
   "cell_q24_model_material_owner_create",
   "cell_q24_model_material_owner_recover",
   "cell_q24_model_material_owner_commit",
@@ -230,7 +232,7 @@ symbol = "FinalUseAuthority::claim"
 receiver_type = "FinalUseAuthority"
 definition_path = "codex-rs/hepta-contracts/src/final_use_claim.rs"
 definition_markers = ["pub fn claim(", "ControlRequired", "verify_exact_grant", "candidate.key.verify(&input, &signed.signature)", "used_nonces"]
-product_callers = ["codex-rs/hepta-contracts/src/final_use.rs", "codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-ndu/src/owner_current.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-runtime/src/organs.rs", "codex-rs/hepta-memory/src/production_hos2_dispatch.rs", "codex-rs/hepta-memory/src/production_cognitive_entry.rs", "codex-rs/hepta-memory/src/production_typed_memory.rs"]
+product_callers = ["codex-rs/hepta-contracts/src/final_use.rs", "codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-ndu/src/owner.rs", "codex-rs/hepta-ndu/src/owner_current.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-prompt-registry/src/admission.rs", "codex-rs/hepta-prompt-registry/src/durable.rs", "codex-rs/hepta-runtime/src/organs.rs", "codex-rs/hepta-memory/src/production_hos2_dispatch.rs", "codex-rs/hepta-memory/src/production_cognitive_entry.rs", "codex-rs/hepta-memory/src/production_typed_memory.rs", "codex-rs/hepta-neuron/src/runtime_ndu.rs", "codex-rs/hepta-infer-worker-host/src/batched_neuron.rs"]
 caller_markers = ["authority", "binding"]
 
 [[boundary]]
@@ -725,10 +727,10 @@ caller_markers = [
 [[boundary]]
 id = "final_use_guarded_effect"
 symbol = "FinalUseAuthority::with_verified_effect"
-call_pattern = '\bauthority\s*\.\s*with_verified_effect\s*\('
+call_pattern = '(?:\bauthority\s*\.\s*|\bFinalUseAuthority\s*::\s*)with_verified_effect\s*\('
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub fn with_verified_effect", "enter_verified_effect", "active_dispatches"]
-product_callers = ["codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-infer-worker-host/src/model_worker_stem_final_use.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-memory/src/cognitive_store_publication.rs", "codex-rs/hepta-agentd/src/cross_owner_terminal_use.rs"]
+product_callers = ["codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs", "codex-rs/hepta-infer-worker-host/src/model_worker_stem_final_use.rs", "codex-rs/hepta-operations/src/durable_store.rs", "codex-rs/hepta-memory/src/cognitive_store_publication.rs", "codex-rs/hepta-agentd/src/cross_owner_terminal_use.rs", "codex-rs/hepta-neuron/src/runtime_ndu.rs", "codex-rs/hepta-infer-worker-host/src/batched_neuron.rs"]
 caller_markers = ["with_verified_effect"]
 
 [[protected_file]]
@@ -2631,3 +2633,21 @@ required_function_order = [
   { function = "fn verify_target_authority(", sequence = ["self.authority.shares_owner(authority)", "Ok(())", "Err(FinalUseError::BindingMismatch)"] },
 ]
 forbidden = ["impl Clone for ProductionVerifiedDispatch", "pub request:", "pub authority:", "pub token:", "pub expected:"]
+
+[[boundary]]
+id = "final_use_claim_batch_raw"
+symbol = "FinalUseAuthority::claim_batch"
+receiver_type = "FinalUseAuthority"
+definition_path = "codex-rs/hepta-contracts/src/final_use_claim.rs"
+definition_markers = ["pub fn claim_batch(", "ControlRequired", "verify_exact_grant", "ensure_persisted_state", "append_claims", "nonces.insert"]
+product_callers = ["codex-rs/hepta-infer-worker-host/src/batched_neuron_execute.rs"]
+caller_markers = ["claim_batch"]
+
+[[boundary]]
+id = "final_use_guarded_batch_effect"
+symbol = "FinalUseAuthority::with_verified_effect_batch"
+call_pattern = '(?:\bauthority\s*\.\s*|\bFinalUseAuthority\s*::\s*)with_verified_effect_batch\s*\('
+definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
+definition_markers = ["pub fn with_verified_effect_batch<T>(", "token.validate_entry", "active_dispatches.fetch_add", "let result = consumer()"]
+product_callers = ["codex-rs/hepta-infer-worker-host/src/batched_neuron_execute.rs"]
+caller_markers = ["with_verified_effect_batch"]

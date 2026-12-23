@@ -7,6 +7,14 @@
 
 #![forbid(unsafe_code)]
 
+mod cell_split;
+#[cfg(test)]
+#[path = "cell_split_tests.rs"]
+mod cell_split_tests;
+pub use cell_split::CellSplitLearningLedgerV1;
+pub use cell_split::CellSplitLifecycleAppendReceiptV1;
+pub use cell_split::CellSplitLifecycleRecordV1;
+
 #[cfg(feature = "qualification-ack-only-recovery")]
 mod ack_only_nonce;
 #[cfg(feature = "qualification-ack-only-recovery")]

@@ -483,11 +483,14 @@ async fn thread_resume_materializes_live_thread_without_starting_a_turn() -> Res
         .await?;
     let started: ThreadStartResponse =
         timeout(DEFAULT_READ_TIMEOUT, mcp.read_response(start_id)).await??;
+    // Compare absolute path identities without reading a target-native path locally.
+    // Persisted Windows paths can gain a verbatim prefix while naming the same rollout.
     let rollout_path = started
         .thread
         .path
-        .clone()
-        .ok_or_else(|| anyhow::anyhow!("started thread has no deferred rollout path"))?;
+        .as_deref()
+        .and_then(|path| LegacyAppPathString::from_path(path).to_inferred_path_uri())
+        .ok_or_else(|| anyhow::anyhow!("started thread has no absolute deferred rollout path"))?;
     let mut observer = TestAppServer::builder()
         .with_codex_home(codex_home.path())
         .build_initialized()
@@ -521,7 +524,15 @@ async fn thread_resume_materializes_live_thread_without_starting_a_turn() -> Res
             timeout(DEFAULT_READ_TIMEOUT, mcp.read_response(resume_id)).await??;
         assert_eq!(resumed.thread.id, started.thread.id);
         assert_eq!(resumed.thread.session_id, started.thread.session_id);
-        assert_eq!(resumed.thread.path.as_ref(), Some(&rollout_path));
+        assert_eq!(
+            resumed
+                .thread
+                .path
+                .as_deref()
+                .and_then(|path| LegacyAppPathString::from_path(path).to_inferred_path_uri())
+                .as_ref(),
+            Some(&rollout_path)
+        );
         assert_eq!(resumed.model, started.model);
         assert_eq!(resumed.model_provider, started.model_provider);
         assert_eq!(resumed.cwd, started.cwd);
@@ -540,7 +551,15 @@ async fn thread_resume_materializes_live_thread_without_starting_a_turn() -> Res
     let stored: ThreadReadResponse =
         timeout(DEFAULT_READ_TIMEOUT, observer.read_response(read_id)).await??;
     assert_eq!(stored.thread.id, started.thread.id);
-    assert_eq!(stored.thread.path.as_ref(), Some(&rollout_path));
+    assert_eq!(
+        stored
+            .thread
+            .path
+            .as_deref()
+            .and_then(|path| LegacyAppPathString::from_path(path).to_inferred_path_uri())
+            .as_ref(),
+        Some(&rollout_path)
+    );
     assert!(stored.thread.turns.is_empty());
     let observed_loaded: ThreadLoadedListResponse = timeout(
         DEFAULT_READ_TIMEOUT,

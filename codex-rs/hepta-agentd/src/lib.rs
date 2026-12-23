@@ -382,6 +382,7 @@ mod neuron_generation_update_forward;
 mod neuron_generation_update_live;
 #[cfg(unix)]
 mod neuron_generation_update_selection;
+mod neuron_ndu_read;
 mod neuron_runtime;
 #[cfg(target_os = "linux")]
 mod neuron_v13_generation_bootstrap;
@@ -842,8 +843,13 @@ pub use neuron_generation_update_selection::AgentdGenerationSelectionFilesV1;
 pub use neuron_generation_update_selection::AgentdGenerationSelectionObservationV1;
 #[cfg(unix)]
 pub use neuron_generation_update_selection::AgentdSelectedGenerationV1;
+pub use neuron_ndu_read::NduReadFrontierPortV1;
+pub use neuron_ndu_read::NduReadVerificationErrorV1;
+pub use neuron_ndu_read::NduReadVerifierV1;
+pub use neuron_ndu_read::SignedNduSnapshotReadV1;
 pub use neuron_runtime::AgentdNeuronOwner;
 pub use neuron_runtime::PreparedAgentdNeuronTickV1;
+pub use neuron_runtime::neuron_ndu_final_use_binding_v1;
 #[cfg(target_os = "linux")]
 pub use neuron_v13_generation_bootstrap::AgentdV13GenerationBootstrapConfigV1;
 #[cfg(target_os = "linux")]

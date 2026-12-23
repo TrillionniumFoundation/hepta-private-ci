@@ -122,10 +122,16 @@ pub use control::NativeAdmission;
 pub use control::NativeAuthorizedRunInput;
 pub use control::NativeBoundedIntelligenceRunV1;
 pub use control::NativeIntelligenceRunBinding;
+#[path = "native_run_monitor.rs"]
+mod run_monitor;
 pub use passive_capture::NATIVE_PASSIVE_VISIBLE_PROFILE_V1;
 pub use passive_capture::NativePassiveVisibleAnswerV1;
 use passive_capture::PassiveAnswerCapture;
 use passive_capture::PendingPassiveAnswer;
+use run_monitor::ObservationFailure;
+use run_monitor::OwnerRunObservation;
+use run_monitor::RetainedIntelligenceRun;
+use run_monitor::RunObservation;
 pub use teacher_capture::NativeTeacherProfileV1;
 pub use teacher_capture::NativeVisibleTeacherAnswerV1;
 use teacher_capture::PendingTeacherAnswer;
@@ -598,17 +604,16 @@ impl AppServerModelDriver {
                 );
             }
         }
-        let intelligence_handoff = match intelligence {
+        let mut retained_intelligence = match intelligence {
             Some(binding) => Some(
                 before_original_deadline(
                     original_deadline,
-                    require_intelligence_handoff(&owner, binding),
+                    require_intelligence_handoff(&owner, binding, &self.config),
                 )
                 .await?,
             ),
             None => None,
         };
-        let mut intelligence_revision = intelligence_handoff.map(|handoff| handoff.revision);
         let ingress = before_original_deadline(original_deadline, owner.session_ingress()).await?;
         let ingress_socket_path = ingress.socket_path;
         let socket_path = AbsolutePathBuf::from_absolute_path(ingress_socket_path.clone())?;
@@ -696,10 +701,10 @@ impl AppServerModelDriver {
         if let Some(binding) = intelligence {
             let current_handoff = before_original_deadline(
                 original_deadline,
-                require_intelligence_handoff(&owner, binding),
+                require_intelligence_handoff(&owner, binding, &self.config),
             )
             .await?;
-            if Some(current_handoff) != intelligence_handoff {
+            if Some(&current_handoff) != retained_intelligence.as_ref() {
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                 return Err("intelligence handoff fence changed before dispatch".into());
             }
@@ -829,9 +834,9 @@ impl AppServerModelDriver {
                 .capture_cell_input_before_send(&adapter_intent, plain_without_cognitive_context);
         }
 
-        if let Some(binding) = intelligence {
+        if let Some(retained) = retained_intelligence.as_mut() {
             let dispatched = match owner
-                .run_mark_dispatched(binding.run_id.clone(), binding.expected_revision)
+                .run_mark_dispatched(retained.run_id().to_string(), retained.revision())
                 .await
             {
                 Ok(receipt) => receipt,
@@ -851,24 +856,13 @@ impl AppServerModelDriver {
             };
             // Idempotent acknowledgement is reconciliation, not a second
             // physical-send permit. A competing worker must not redispatch.
-            if dispatched.phase != AgentRunPhase::Dispatched
-                || dispatched.idempotent
-                || Some(dispatched.generation)
-                    != intelligence_handoff.map(|handoff| handoff.generation)
-                || dispatched.terminal_observed
-                || dispatched.context_digest.as_deref() != Some(binding.context_digest.as_str())
-                || dispatched.compilation_receipt_digest.as_deref()
-                    != Some(binding.envelope_digest.as_str())
-            {
-                let reason =
-                    "Agentd did not newly commit this exact intelligence dispatch".to_string();
+            if let Err(reason) = retained.accept_dispatch(&dispatched) {
                 control
                     .abort_native_before_effect(pre_effect_abort, reason.clone())
                     .await?;
                 let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
                 return Err(reason.into());
             }
-            intelligence_revision = Some(dispatched.revision);
         }
 
         let post_health = match owner.health().await {
@@ -1053,7 +1047,7 @@ impl AppServerModelDriver {
                             turn
                         } else {
                             let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
-                            return Ok(reconcile_intelligence_start_unknown(&owner, intelligence, intelligence_revision, indeterminate_start_output(
+                            return Ok(reconcile_intelligence_start_unknown(&owner, intelligence, retained_intelligence.as_ref().map(RetainedIntelligenceRun::revision), indeterminate_start_output(
                                 started,
                                 format!(
                                     "turn/start returned an accepted-or-unknown JSON-RPC error ({reason}); reconciliation found no exact turn; do not replay"
@@ -1069,7 +1063,7 @@ impl AppServerModelDriver {
                     turn
                 } else {
                     let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
-                    return Ok(reconcile_intelligence_start_unknown(&owner, intelligence, intelligence_revision, indeterminate_start_output(
+                    return Ok(reconcile_intelligence_start_unknown(&owner, intelligence, retained_intelligence.as_ref().map(RetainedIntelligenceRun::revision), indeterminate_start_output(
                         started,
                         format!(
                             "turn/start transport outcome unknown ({error}); reconciliation found no exact turn; do not replay"
@@ -1082,7 +1076,7 @@ impl AppServerModelDriver {
                     turn
                 } else {
                     let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
-                    return Ok(reconcile_intelligence_start_unknown(&owner, intelligence, intelligence_revision, indeterminate_start_output(
+                    return Ok(reconcile_intelligence_start_unknown(&owner, intelligence, retained_intelligence.as_ref().map(RetainedIntelligenceRun::revision), indeterminate_start_output(
                         started,
                         "turn/start timed out; reconciliation found no exact turn; do not replay"
                             .to_string(),
@@ -1112,11 +1106,11 @@ impl AppServerModelDriver {
             .native_started(request_id, output.turn_id.clone())
             .await
         {
-            if let (Some(binding), Some(revision)) = (intelligence, intelligence_revision) {
+            if let Some(retained) = retained_intelligence.as_ref() {
                 let _ = owner
                     .run_cancel(
-                        binding.run_id.clone(),
-                        revision,
+                        retained.run_id().to_string(),
+                        retained.revision(),
                         "native start journal update failed".to_string(),
                     )
                     .await;
@@ -1134,28 +1128,55 @@ impl AppServerModelDriver {
                 monotonic_deadline.saturating_duration_since(now),
             );
         let mut turn_observation = NativeTurnObservation::new(binding.clone());
+        let mut intelligence_reconciled = true;
         let result = self
             .observe(
                 &mut client,
                 (&mut output, &mut turn_observation),
                 deadline,
                 cancellation,
-                Some(&owner),
+                Some(OwnerRunObservation {
+                    owner: &owner,
+                    intelligence: retained_intelligence.as_mut(),
+                }),
             )
             .await;
-        if let Err(reason) = &result {
-            output.boundary_status = classify_observation_failure(reason);
+        if let Err(failure) = &result {
+            let reason = failure.reason().to_string();
+            output.boundary_status = match failure {
+                ObservationFailure::OwnerCancelling => NativeBoundaryStatus::Cancelled,
+                ObservationFailure::Existing(_) | ObservationFailure::RunUnresolved(_) => {
+                    classify_observation_failure(&reason)
+                }
+            };
             output.stop_reason = Some(reason.clone());
-            if let (Some(binding), Some(revision)) = (intelligence, intelligence_revision)
-                && let Ok(cancelled) = owner
+            intelligence_reconciled = !matches!(failure, ObservationFailure::RunUnresolved(_));
+            // An owner-observed Cancelling is already the cancellation request.
+            // A lost binding permits containment of this turn, not run mutation.
+            if matches!(failure, ObservationFailure::Existing(_))
+                && let Some(retained) = retained_intelligence.as_mut()
+            {
+                intelligence_reconciled = match owner
                     .run_cancel(
-                        binding.run_id.clone(),
-                        revision,
-                        reason.chars().take(512).collect(),
+                        retained.run_id().to_string(),
+                        retained.revision(),
+                        truncate_utf8(&reason, /*maximum_bytes*/ 512).to_string(),
                     )
                     .await
-            {
-                intelligence_revision = Some(cancelled.receipt.revision);
+                {
+                    Ok(cancelled) => retained.accept_cancellation(&cancelled).is_ok(),
+                    // Expiry may mutate the run before rejecting the request.
+                    // A rejected ACK never supplies a replacement revision.
+                    Err(_) => false,
+                };
+                if !intelligence_reconciled {
+                    output.boundary_status = NativeBoundaryStatus::Quarantined;
+                    output.stop_reason = Some(append_stop_reason(
+                        output.stop_reason.take(),
+                        "Agentd cancellation acknowledgement unresolved; retained revision cannot advance"
+                            .to_string(),
+                    ));
+                }
             }
             // Persist cancellation intent, but still interrupt if that write
             // fails. A failed journal write fences later admission/settlement.
@@ -1189,11 +1210,12 @@ impl AppServerModelDriver {
             loss_recorded?;
             cancel_recorded?;
             if !output.terminal_observed
-                && let (Some(binding), Some(revision)) = (intelligence, intelligence_revision)
+                && intelligence_reconciled
+                && let Some(retained) = retained_intelligence.as_ref()
                 && let Err(error) = owner
                     .run_observe_terminal(
-                        binding.run_id.clone(),
-                        revision,
+                        retained.run_id().to_string(),
+                        retained.revision(),
                         AgentRunPhase::Indeterminate,
                         /*terminal_observed*/ false,
                     )
@@ -1223,10 +1245,13 @@ impl AppServerModelDriver {
             let _ = verify_owner_health(&mut output, owner.health(), Instant::now() + RPC_TIMEOUT)
                 .await;
             downgrade_for_owner_loss(&mut output);
-            if let (Some(binding), Some(revision)) = (intelligence, intelligence_revision)
-                && let Err(error) =
-                    commit_intelligence_terminal(&owner, binding, revision, &output).await
+            if intelligence_reconciled
+                && let Some(retained) = retained_intelligence.as_ref()
+                && let Err(error) = commit_intelligence_terminal(&owner, retained, &output).await
             {
+                // A late owner transition or an unacknowledged terminal cannot
+                // publish native success or a fresh Teacher/plain capture.
+                output.boundary_status = NativeBoundaryStatus::Quarantined;
                 let note = format!("Agentd terminal reconciliation required: {error}");
                 output.stop_reason = Some(append_stop_reason(output.stop_reason.take(), note));
             }
@@ -1254,8 +1279,8 @@ impl AppServerModelDriver {
         observation: (&mut NativeRunOutput, &mut NativeTurnObservation),
         deadline: Instant,
         cancellation: &CancellationToken,
-        owner: Option<&AgentdClient>,
-    ) -> std::result::Result<Option<ObservedTerminal>, String> {
+        mut owner: Option<OwnerRunObservation<'_>>,
+    ) -> std::result::Result<Option<ObservedTerminal>, ObservationFailure> {
         let (output, turn_observation) = observation;
         let mut teacher = self
             .observation_owner
@@ -1270,10 +1295,23 @@ impl AppServerModelDriver {
         let mut health_tick = tokio::time::interval(Duration::from_millis(500));
         loop {
             let event = tokio::select! {
-                _ = cancellation.cancelled() => return Err(LOCAL_CANCELLED.to_string()),
+                _ = cancellation.cancelled() => return Err(LOCAL_CANCELLED.to_string().into()),
                 _ = health_tick.tick(), if owner.is_some() => {
-                    if let Some(owner) = owner {
-                        verify_owner_health(output, owner.health(), deadline).await?;
+                    if let Some(observation) = owner.as_mut() {
+                        verify_owner_health(output, observation.owner.health(), deadline).await?;
+                        if let Some(retained) = observation.intelligence.as_deref_mut() {
+                            let receipt = timeout_at(
+                                deadline.min(Instant::now() + RPC_TIMEOUT),
+                                observation.owner.run_status(retained.run_id().to_string()),
+                            )
+                            .await
+                            .map_err(|_| ObservationFailure::RunUnresolved("bound Agentd run read timed out".to_string()))?
+                            .map_err(|_| ObservationFailure::RunUnresolved("bound Agentd run read failed".to_string()))?;
+                            match retained.observe(receipt).map_err(ObservationFailure::RunUnresolved)? {
+                                RunObservation::Dispatched => {}
+                                RunObservation::Cancelling => return Err(ObservationFailure::OwnerCancelling),
+                            }
+                        }
                     }
                     continue;
                 },
@@ -1322,8 +1360,10 @@ impl AppServerModelDriver {
                     .map_err(|_| "approval rejection timed out".to_string())?
                     .map_err(|error| error.to_string())?;
                 }
-                AppServerEvent::Lagged { .. } => return Err("provider events lost".to_string()),
-                AppServerEvent::Disconnected { message } => return Err(message.clone()),
+                AppServerEvent::Lagged { .. } => {
+                    return Err("provider events lost".to_string().into());
+                }
+                AppServerEvent::Disconnected { message } => return Err(message.clone().into()),
             }
         }
     }
@@ -1579,18 +1619,11 @@ async fn reconcile_intelligence_start_unknown(
     output
 }
 
-// Control requests pin the process spawn generation. Run receipts instead
-// carry the Fleet lifecycle generation admitted for this intelligence run.
-#[derive(Clone, Copy, Eq, PartialEq)]
-struct IntelligenceHandoffFence {
-    revision: u64,
-    generation: u64,
-}
-
 async fn require_intelligence_handoff(
     owner: &AgentdClient,
     binding: &NativeIntelligenceRunBinding,
-) -> Result<IntelligenceHandoffFence> {
+    config: &NativeWorkerConfig,
+) -> Result<RetainedIntelligenceRun> {
     if binding.run_id.is_empty()
         || binding.expected_revision == 0
         || binding.context_digest.is_empty()
@@ -1608,40 +1641,25 @@ async fn require_intelligence_handoff(
         .run_status(binding.run_id.clone())
         .await?
         .ok_or("intelligence run is not admitted in Agentd")?;
-    if run.phase != AgentRunPhase::ContextAttached
-        || run.revision != binding.expected_revision
-        || run.context_digest.as_deref() != Some(binding.context_digest.as_str())
-        || run.compilation_receipt_digest.as_deref() != Some(binding.envelope_digest.as_str())
-        || run.terminal_observed
-    {
-        return Err("Agentd intelligence handoff is stale or mixed".into());
-    }
-    Ok(IntelligenceHandoffFence {
-        revision: run.revision,
-        generation: run.generation,
-    })
+    RetainedIntelligenceRun::from_handoff(config, binding, run).map_err(Into::into)
 }
 
 async fn commit_intelligence_terminal(
     owner: &AgentdClient,
-    binding: &NativeIntelligenceRunBinding,
-    expected_revision: u64,
+    retained: &RetainedIntelligenceRun,
     output: &NativeRunOutput,
 ) -> Result<()> {
     let phase = validation::intelligence_terminal_phase(output)?;
     let receipt = owner
         .run_observe_terminal(
-            binding.run_id.clone(),
-            expected_revision,
+            retained.run_id().to_string(),
+            retained.revision(),
             phase,
             /*terminal_observed*/ true,
         )
         .await?;
-    if receipt.phase != phase
-        || !receipt.terminal_observed
-        || receipt.context_digest.as_deref() != Some(binding.context_digest.as_str())
-        || receipt.compilation_receipt_digest.as_deref() != Some(binding.envelope_digest.as_str())
-    {
+    retained.validate_receipt(&receipt)?;
+    if receipt.phase != phase || !receipt.terminal_observed {
         return Err("Agentd terminal receipt lost the intelligence handoff binding".into());
     }
     Ok(())
@@ -1714,6 +1732,8 @@ fn downgrade_for_owner_loss(output: &mut NativeRunOutput) {
 }
 
 async fn interrupt(client: &mut RemoteAppServerClient, output: &NativeRunOutput) {
+    #[cfg(all(test, unix))]
+    cancellation_tests::record_interrupt(output);
     // An interrupt acknowledgement is not a terminal model outcome.
     let _ = timeout(
         RPC_TIMEOUT,
@@ -1827,3 +1847,7 @@ fn observe_event(
 #[cfg(test)]
 #[path = "native_app_server_tests.rs"]
 mod tests;
+
+#[cfg(all(test, unix))]
+#[path = "native_run_cancellation_tests.rs"]
+mod cancellation_tests;

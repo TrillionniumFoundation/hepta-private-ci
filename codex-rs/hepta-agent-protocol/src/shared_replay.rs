@@ -18,9 +18,11 @@ use serde::Serialize;
 pub struct SharedReplayGrantRequestV1 {
     pub memory_id: String,
     pub memory_revision: u64,
+    #[serde(deserialize_with = "deserialize_sha256_digest")]
     pub content_sha256: Sha256Digest,
     pub owner_scope: MemoryFederationScopeKind,
     pub consumer_agent_id: AgentId,
+    #[serde(deserialize_with = "deserialize_sha256_digest")]
     pub consumer_workspace_sha256: Sha256Digest,
     pub parameter_scope: String,
     pub artifact_consumer: AgentId,
@@ -32,6 +34,7 @@ pub struct SharedReplayGrantRequestV1 {
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct SharedReplayRevokeRequestV1 {
+    #[serde(deserialize_with = "deserialize_sha256_digest")]
     pub policy_id: Sha256Digest,
     pub expected_policy_revision: u64,
     /// Exact source scope, checked against the stored Memory in the CAS transaction.
@@ -55,10 +58,19 @@ pub enum SharedReplayMutationV1 {
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct SharedReplayAcknowledgementV1 {
+    #[serde(deserialize_with = "deserialize_sha256_digest")]
     pub policy_id: Sha256Digest,
     pub policy_revision: u64,
     pub mutation: SharedReplayMutationV1,
     pub owner_generation_current: bool,
+}
+
+fn deserialize_sha256_digest<'de, D>(deserializer: D) -> Result<Sha256Digest, D::Error>
+where
+    D: serde::Deserializer<'de>,
+{
+    let value = String::deserialize(deserializer)?;
+    Sha256Digest::parse(value).map_err(serde::de::Error::custom)
 }
 
 #[cfg(test)]

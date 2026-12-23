@@ -113,10 +113,27 @@ pub(super) fn spawn_certificate_rejection_server()
                             deadline: deadline
                                 .min(Instant::now() + Duration::from_secs(/*secs*/ 2)),
                         };
-                        if connection.complete_io(&mut stream).is_ok() {
-                            return Err(io::Error::other(
-                                "untrusted certificate unexpectedly accepted",
-                            ));
+                        // A server can finish its handshake before the client rejects
+                        // its certificate. Observe application data or closure instead;
+                        // the client-side assertions establish the certificate denial.
+                        match rustls::Stream::new(&mut connection, &mut stream).read(&mut [0_u8; 1])
+                        {
+                            Ok(0) => {}
+                            Ok(_) => {
+                                return Err(io::Error::other(
+                                    "untrusted certificate unexpectedly accepted",
+                                ));
+                            }
+                            Err(error)
+                                if matches!(
+                                    error.kind(),
+                                    io::ErrorKind::InvalidData
+                                        | io::ErrorKind::UnexpectedEof
+                                        | io::ErrorKind::ConnectionReset
+                                        | io::ErrorKind::ConnectionAborted
+                                        | io::ErrorKind::BrokenPipe
+                                ) => {}
+                            Err(error) => return Err(error),
                         }
                         attempts += 1;
                     }

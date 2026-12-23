@@ -203,6 +203,7 @@ pub use taskflow::TASKFLOW_NAMESPACE;
 pub use taskflow::TASKFLOW_PRODUCTION_CALLER;
 pub use taskflow::TASKFLOW_SCHEDULER_AUTHORITY;
 pub use taskflow::TASKFLOW_SCHEMA_VERSION;
+pub use taskflow::TASKFLOW_WAIT_EVIDENCE_MAX_BYTES;
 pub use taskflow::TaskFlowCommand;
 pub use taskflow::TaskFlowCommandResult;
 pub use taskflow::TaskFlowCommandStatus;

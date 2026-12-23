@@ -118,6 +118,7 @@ pub(super) fn decode_execution(
         authority: AuthorityPosture::DENY_ALL,
         execution_evaluator: None,
         paired_input_digest: Some(paired_input),
+        resource_metrics: None,
     };
     reader.finish()?;
     receipt.validate_integrity()?;

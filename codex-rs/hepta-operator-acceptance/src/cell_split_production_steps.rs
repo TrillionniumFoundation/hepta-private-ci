@@ -260,7 +260,7 @@ impl ProductionTargetHostRuntime {
             .map_err(|error| self.external("cns-route", error))?;
         let predecessor = self
             .receipt(CellSplitProductionLifecycleStepV1::RouteCutover)?
-            .receipt_digest
+            .predecessor_route_digest
             .clone();
         self.record(
             CellSplitProductionLifecycleStepV1::Dispatched,
@@ -430,6 +430,14 @@ impl ProductionTargetHostRuntime {
         {
             return Err(CellSplitTargetHostRuntimeErrorV1::TombstoneMissing);
         }
+        self.validate_receipt_identity(
+            CellSplitProductionLifecycleStepV1::OldGenerationRejected,
+            &no_resurrection,
+        )?;
+        self.validate_route_receipt(
+            CellSplitProductionLifecycleStepV1::OldGenerationRejected,
+            &no_resurrection,
+        )?;
         self.record(
             CellSplitProductionLifecycleStepV1::OldGenerationRejected,
             receipt.clone(),
@@ -658,6 +666,18 @@ impl ProductionTargetHostRuntime {
                 operation_id: receipt.operation_id,
             });
         }
+        self.validate_receipt_identity(step, &receipt)?;
+        self.validate_route_receipt(step, &receipt)?;
+        self.receipts.insert(step, receipt);
+        self.step = Some(step);
+        Ok(())
+    }
+
+    fn validate_receipt_identity(
+        &self,
+        step: CellSplitProductionLifecycleStepV1,
+        receipt: &ProductionOwnerOperationReceiptV1,
+    ) -> Result<(), CellSplitTargetHostRuntimeErrorV1> {
         let expected_previous = self.last_receipt_digest();
         if receipt.predecessor_receipt_digest != expected_previous {
             return Err(CellSplitTargetHostRuntimeErrorV1::PredecessorReceiptMissing { step });
@@ -682,11 +702,81 @@ impl ProductionTargetHostRuntime {
                 || existing.receipt_digest == receipt.receipt_digest
         }) {
             return Err(CellSplitTargetHostRuntimeErrorV1::IdempotencyConflict {
-                operation_id: receipt.operation_id,
+                operation_id: receipt.operation_id.clone(),
             });
         }
-        self.receipts.insert(step, receipt);
-        self.step = Some(step);
+        Ok(())
+    }
+
+    fn validate_route_receipt(
+        &self,
+        step: CellSplitProductionLifecycleStepV1,
+        receipt: &ProductionOwnerOperationReceiptV1,
+    ) -> Result<(), CellSplitTargetHostRuntimeErrorV1> {
+        use CellSplitProductionLifecycleStepV1 as Step;
+        match step {
+            Step::RouteCutover => {
+                if !digest_shape(&receipt.predecessor_route_digest)
+                    || !digest_shape(&receipt.route_digest)
+                    || receipt.predecessor_route_digest == receipt.route_digest
+                    || receipt.generation != self.config.child_generation
+                {
+                    return Err(CellSplitTargetHostRuntimeErrorV1::ReceiptMismatch {
+                        step,
+                        detail: "cutover route binding",
+                    });
+                }
+                return Ok(());
+            }
+            Step::Dispatched
+            | Step::CleanRestarted
+            | Step::Recovered
+            | Step::RolledBack
+            | Step::Tombstoned
+            | Step::OldGenerationRejected => {}
+            _ => return Ok(()),
+        }
+        let cutover = self.receipt(Step::RouteCutover)?;
+        let parent_route = cutover.predecessor_route_digest.as_str();
+        let child_route = cutover.route_digest.as_str();
+        let (route, predecessor, generation) = match step {
+            Step::Dispatched => (
+                child_route,
+                Some(parent_route),
+                self.config.child_generation,
+            ),
+            Step::CleanRestarted | Step::Recovered => {
+                (child_route, None, self.config.child_generation)
+            }
+            Step::RolledBack => (
+                parent_route,
+                Some(child_route),
+                self.config.parent_generation,
+            ),
+            Step::Tombstoned | Step::OldGenerationRejected => (
+                parent_route,
+                Some(parent_route),
+                self.config.parent_generation,
+            ),
+            _ => unreachable!("route receipt step was selected above"),
+        };
+        if receipt.route_digest != route
+            || receipt.generation != generation
+            || predecessor.is_some_and(|expected| receipt.predecessor_route_digest != expected)
+        {
+            return Err(CellSplitTargetHostRuntimeErrorV1::ReceiptMismatch {
+                step,
+                detail: "owner route chain",
+            });
+        }
+        if step == Step::OldGenerationRejected
+            && receipt.tombstone_digest != self.receipt(Step::Tombstoned)?.tombstone_digest
+        {
+            return Err(CellSplitTargetHostRuntimeErrorV1::ReceiptMismatch {
+                step,
+                detail: "committed tombstone",
+            });
+        }
         Ok(())
     }
 

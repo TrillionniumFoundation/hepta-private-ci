@@ -9,6 +9,9 @@ mod material_tests;
 #[path = "native_maintenance_tests.rs"]
 mod maintenance;
 
+#[path = "native_incremental_tests.rs"]
+mod incremental;
+
 fn path(label: &str) -> PathBuf {
     let nonce = SystemTime::now()
         .duration_since(UNIX_EPOCH)
@@ -203,7 +206,7 @@ fn cancellation_intent_and_terminal_failure_do_not_invent_zero_usage() {
 #[test]
 fn completed_after_durable_cancel_keeps_terminal_facts_without_authorizing_success() {
     let path = path("cancelled-completion");
-    let mut control = DurableInferenceControl::open(&path, 8).unwrap();
+    let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
     start(&mut control, "r1");
     control.cancel_native("r1").unwrap();
     let mut completed = output(NativeRunStatus::Completed, Some(19));
@@ -225,7 +228,7 @@ fn completed_after_durable_cancel_keeps_terminal_facts_without_authorizing_succe
         .unwrap();
     drop(control);
     let historical = std::fs::read(&path).unwrap();
-    let mut control = DurableInferenceControl::open(&path, 8).unwrap();
+    let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
     let settled = control.native_record("r1").unwrap().clone();
     let observed = settled.observation.as_ref().unwrap();
     assert_eq!(settled.state, NativeReservationState::Released);
@@ -242,7 +245,7 @@ fn completed_after_durable_cancel_keeps_terminal_facts_without_authorizing_succe
     drop(control);
     assert_eq!(std::fs::read(&path).unwrap(), historical);
 
-    let mut control = DurableInferenceControl::open(&path, 8).unwrap();
+    let mut control = DurableInferenceControl::open(&path, /*capacity*/ 8).unwrap();
     start(&mut control, "r2");
     control.cancel_native("r2").unwrap();
     let live = control.settle_native("r2", completed).unwrap();
@@ -266,7 +269,7 @@ fn missing_terminal_usage_can_be_completed_without_changing_the_outcome() {
     assert_eq!(
         control.settle_native(
             /*request_id*/ "r1",
-            output(NativeRunStatus::Completed, None)
+            output(NativeRunStatus::Completed, /*tokens*/ None)
         ),
         Err(Error::Conflict)
     );
@@ -769,13 +772,18 @@ fn historical_codex_dispatch_without_frontier_reopens_but_cannot_upgrade_to_succ
 fn native_incremental_slot_counter_replays_across_many_released_records() {
     let location = path("native-incremental-slots");
     {
-        let mut owner = DurableInferenceControl::open(&location, 512).unwrap();
+        let mut owner = DurableInferenceControl::open(&location, /*capacity*/ 512).unwrap();
         for index in 0..128 {
             let id = format!("released-{index}");
-            owner.reserve_native(request(&id), 1).unwrap();
+            owner
+                .reserve_native(request(&id), /*maximum_in_flight*/ 1)
+                .unwrap();
             assert_eq!(
                 owner
-                    .reserve_native(request(&format!("blocked-{index}")), 1)
+                    .reserve_native(
+                        request(&format!("blocked-{index}")),
+                        /*maximum_in_flight*/ 1
+                    )
                     .unwrap_err()
                     .to_string(),
                 Error::CapacityExceeded.to_string()
@@ -785,13 +793,15 @@ fn native_incremental_slot_counter_replays_across_many_released_records() {
                 .unwrap();
             assert_eq!(released.state, NativeReservationState::Released);
         }
-        owner.reserve_native(request("active"), 1).unwrap();
+        owner
+            .reserve_native(request("active"), /*maximum_in_flight*/ 1)
+            .unwrap();
     }
     {
-        let mut recovered = DurableInferenceControl::open(&location, 512).unwrap();
+        let mut recovered = DurableInferenceControl::open(&location, /*capacity*/ 512).unwrap();
         assert_eq!(
             recovered
-                .reserve_native(request("fenced"), 1)
+                .reserve_native(request("fenced"), /*maximum_in_flight*/ 1)
                 .unwrap_err()
                 .to_string(),
             Error::CapacityExceeded.to_string()
@@ -800,7 +810,7 @@ fn native_incremental_slot_counter_replays_across_many_released_records() {
             .stop_native_before_dispatch("active", "proven-before-effect".to_string())
             .unwrap();
         recovered
-            .reserve_native(request("after-reopen"), 1)
+            .reserve_native(request("after-reopen"), /*maximum_in_flight*/ 1)
             .unwrap();
     }
     std::fs::remove_file(location).unwrap();

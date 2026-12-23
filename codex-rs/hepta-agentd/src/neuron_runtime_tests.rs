@@ -458,3 +458,300 @@ fn agentd_neuron_owner_is_a_compiled_product_surface() {
     let name = std::any::type_name::<AgentdNeuronOwner<StubWitness, StubInferenceControl>>();
     assert!(name.contains("AgentdNeuronOwner"));
 }
+
+#[test]
+fn ndu_final_use_binding_fences_snapshot_read_and_owner() {
+    use codex_hepta_neuron::NeuronTickInputV1;
+    use codex_hepta_neuron::canonical_feature_vector_digest_v1;
+    use codex_hepta_types::Digest32;
+    use codex_hepta_types::Generation;
+    use codex_hepta_types::NduSnapshotRefV1;
+    use codex_hepta_types::StableId;
+    let digest = |label: &[u8]| Digest32::of_bytes(label);
+    let subject = StableId::new("subject").unwrap();
+    let tick = NeuronTickInputV1 {
+        tick_id: StableId::new("tick").unwrap(),
+        subject_id: subject.clone(),
+        logical_sequence: 1,
+        monotonic_time_micros: 1,
+        checkpoint_digest: Digest32::ZERO,
+        input_feature_digest: canonical_feature_vector_digest_v1(&[1 << 24]),
+        feature_vector_q24: vec![1 << 24],
+        objective_digest: digest(b"objective"),
+        ndu_snapshot_digest: digest(b"ndu"),
+        body_generation: None,
+        modulator_digest: None,
+    };
+    let snapshot = NduSnapshotRefV1 {
+        scope_id: subject,
+        owner_id: StableId::new("ndu-owner").unwrap(),
+        generation: Generation::new(/*value*/ 3).unwrap(),
+        route_fence: 9,
+        revocation_epoch: 7,
+        policy_digest: digest(b"policy"),
+        snapshot_digest: tick.ndu_snapshot_digest,
+        projection_head_digest: digest(b"head"),
+    };
+    let read_receipt = digest(b"independently-verified-read");
+    let owner = StableId::new("neuron-owner").unwrap();
+    let baseline =
+        super::neuron_ndu_final_use_binding_v1(&owner, &tick, &snapshot, read_receipt).unwrap();
+    let different_fence = NduSnapshotRefV1 {
+        route_fence: 10,
+        ..snapshot.clone()
+    };
+    assert_ne!(
+        baseline,
+        super::neuron_ndu_final_use_binding_v1(&owner, &tick, &different_fence, read_receipt)
+            .unwrap()
+    );
+    assert_ne!(
+        baseline,
+        super::neuron_ndu_final_use_binding_v1(&owner, &tick, &snapshot, digest(b"other-read"))
+            .unwrap()
+    );
+    assert!(
+        super::neuron_ndu_final_use_binding_v1(&owner, &tick, &snapshot, Digest32::ZERO).is_err()
+    );
+    let wrong_scope = NduSnapshotRefV1 {
+        scope_id: StableId::new("wrong").unwrap(),
+        ..snapshot
+    };
+    assert!(
+        super::neuron_ndu_final_use_binding_v1(&owner, &tick, &wrong_scope, read_receipt).is_err()
+    );
+}
+
+#[cfg(unix)]
+mod authorized_mode {
+    use super::*;
+    use crate::NduReadFrontierPortV1;
+    use crate::NduReadVerificationErrorV1;
+    use crate::NduReadVerifierV1;
+    use crate::SignedNduSnapshotReadV1;
+    use codex_hepta_contracts::AuthorityClock;
+    use codex_hepta_contracts::AuthorityTrustError;
+    use codex_hepta_contracts::FinalUseAuthority;
+    use codex_hepta_contracts::FinalUseGrant;
+    use codex_hepta_contracts::FinalUseRevocations;
+    use codex_hepta_contracts::SignedFinalUseGrant;
+    use codex_hepta_types::NduSnapshotRefV1;
+    use ed25519_dalek::Signer;
+    use ed25519_dalek::SigningKey;
+    use pretty_assertions::assert_eq;
+
+    #[derive(Debug)]
+    struct FixedClock;
+
+    impl AuthorityClock for FixedClock {
+        fn now_unix_ms(&self) -> Result<u64, AuthorityTrustError> {
+            Ok(1000)
+        }
+    }
+
+    #[derive(Debug)]
+    struct Frontier {
+        selected: NduSnapshotRefV1,
+        calls: AtomicUsize,
+        change_after_first: bool,
+    }
+
+    impl NduReadFrontierPortV1 for Frontier {
+        fn latest(&self, scope: &StableId) -> Result<NduSnapshotRefV1, NduReadVerificationErrorV1> {
+            if scope != &self.selected.scope_id {
+                return Err(NduReadVerificationErrorV1::FrontierUnavailable);
+            }
+            let count = self.calls.fetch_add(/*val*/ 1, Ordering::SeqCst);
+            let mut current = self.selected.clone();
+            if self.change_after_first && count > 0 {
+                current.route_fence += 1;
+            }
+            Ok(current)
+        }
+    }
+
+    struct AdmissionFixture {
+        owner: AgentdNeuronOwner<FileAnchorWitnessStore, ProtocolFixtureControl>,
+        authority: FinalUseAuthority,
+        read: SignedNduSnapshotReadV1,
+        grant: SignedFinalUseGrant,
+    }
+
+    fn admitted_owner(
+        fixture: &Fixture,
+        control: ProtocolFixtureControl,
+        change_after_first: bool,
+    ) -> AdmissionFixture {
+        let request = input(/*sequence*/ 1, Digest32::ZERO);
+        let selected = NduSnapshotRefV1 {
+            scope_id: request.subject_id.clone(),
+            owner_id: checked(StableId::new("ndu.fixture")),
+            generation: native_config().generation,
+            route_fence: 7,
+            revocation_epoch: 9,
+            policy_digest: Digest32::of_bytes(b"policy"),
+            snapshot_digest: request.ndu_snapshot_digest,
+            projection_head_digest: Digest32::of_bytes(b"head"),
+        };
+        let read_secret = [43; 32];
+        let read_key = SigningKey::from_bytes(&read_secret);
+        let mut read = SignedNduSnapshotReadV1 {
+            snapshot: selected.clone(),
+            read_id: checked(StableId::new("read.fixture")),
+            read_receipt_digest: Digest32::of_bytes(b"durable read fixture"),
+            issued_at_unix_ms: 900,
+            expires_at_unix_ms: 1100,
+            signature: [0; 64],
+        };
+        read.signature = read_key.sign(&checked(read.signing_bytes())).to_bytes();
+        let frontier = Arc::new(Frontier {
+            selected,
+            calls: AtomicUsize::new(/*v*/ 0),
+            change_after_first,
+        });
+        let verifier = checked(NduReadVerifierV1::new(
+            read.snapshot.owner_id.clone(),
+            read_key.verifying_key().to_bytes(),
+            Arc::new(FixedClock),
+            frontier.clone(),
+        ));
+        let verified_read = checked(verifier.verify(&read));
+        frontier.calls.store(/*val*/ 0, Ordering::SeqCst);
+        let neuron_owner_id = checked(StableId::new("neuron.fixture"));
+        let binding = checked(super::super::neuron_ndu_final_use_binding_v1(
+            &neuron_owner_id,
+            &request,
+            &read.snapshot,
+            verified_read,
+        ));
+        let issuer_secret = [71; 32];
+        let issuer = SigningKey::from_bytes(&issuer_secret);
+        let authority = checked(FinalUseAuthority::open_state_dir_with_clock(
+            &fixture.0.join("authority"),
+            "issuer.fixture".to_owned(),
+            issuer.verifying_key().to_bytes(),
+            FinalUseRevocations {
+                authority_epoch: read.snapshot.revocation_epoch,
+                revision: 1,
+                revoked_grant_ids: std::collections::BTreeSet::new(),
+            },
+            Arc::new(FixedClock),
+        ));
+        let unsigned = FinalUseGrant {
+            schema_version: 1,
+            signer_id: "issuer.fixture".to_owned(),
+            authority_epoch: read.snapshot.revocation_epoch,
+            grant_id: "grant.fixture".to_owned(),
+            nonce: [5; 32],
+            binding,
+            not_before_unix_ms: 900,
+            expires_at_unix_ms: 1100,
+        };
+        let signature = issuer
+            .sign(&checked(unsigned.signing_bytes()))
+            .to_bytes()
+            .to_vec();
+        let grant = SignedFinalUseGrant {
+            grant: unsigned,
+            signature,
+        };
+        let owner = AgentdNeuronOwner::new_authorized(
+            fixture.runtime(fixture.witness()),
+            control,
+            neuron_owner_id,
+            authority.clone(),
+            verifier,
+        );
+        AdmissionFixture {
+            owner,
+            authority,
+            read,
+            grant,
+        }
+    }
+
+    #[test]
+    fn authorized_owner_rejects_unsigned_tick_prepare_and_commit() {
+        let fixture = Fixture::new();
+        let control = ProtocolFixtureControl::default();
+        let mut admitted =
+            admitted_owner(&fixture, control.clone(), /*change_after_first*/ false);
+        let before = snapshot(&mut admitted.owner);
+        assert_eq!(
+            admitted.owner.tick(input(/*sequence*/ 1, Digest32::ZERO)),
+            Err(NeuronRuntimeError::MissingFinalUseAuthorization)
+        );
+        assert!(matches!(
+            admitted
+                .owner
+                .prepare(input(/*sequence*/ 1, Digest32::ZERO)),
+            Err(NeuronRuntimeError::MissingFinalUseAuthorization)
+        ));
+        let foreign_fixture = Fixture::new();
+        let mut foreign = foreign_fixture.owner(ProtocolFixtureControl::default());
+        let prepared = checked(foreign.prepare(input(/*sequence*/ 1, Digest32::ZERO)));
+        assert_eq!(
+            admitted.owner.commit(prepared),
+            Err(NeuronRuntimeError::MissingFinalUseAuthorization)
+        );
+        assert_eq!(snapshot(&mut admitted.owner), before);
+        assert_eq!(checked(admitted.owner.runtime().current_anchor()), None);
+        assert_eq!(control.calls.load(Ordering::SeqCst), 0);
+        assert_eq!(checked(admitted.authority.capacity()).used_nonces, 0);
+    }
+
+    #[test]
+    fn authorized_owner_executes_once_with_the_exact_signed_read() {
+        let fixture = Fixture::new();
+        let control = ProtocolFixtureControl::default();
+        let mut admitted =
+            admitted_owner(&fixture, control.clone(), /*change_after_first*/ false);
+        let request = input(/*sequence*/ 1, Digest32::ZERO);
+        let output = checked(admitted.owner.tick_bound(
+            request.clone(),
+            &admitted.read,
+            &admitted.grant,
+        ));
+        assert_eq!(control.calls.load(Ordering::SeqCst), 1);
+        assert_eq!(checked(admitted.authority.capacity()).used_nonces, 1);
+        assert_eq!(
+            checked(admitted.owner.runtime().current_anchor()),
+            Some(JournalAnchor {
+                sequence: 1,
+                checkpoint_digest: output.tick.checkpoint_after
+            })
+        );
+        let committed = snapshot(&mut admitted.owner);
+        assert!(
+            admitted
+                .owner
+                .tick_bound(request, &admitted.read, &admitted.grant)
+                .is_err()
+        );
+        assert_eq!(snapshot(&mut admitted.owner), committed);
+        assert_eq!(control.calls.load(Ordering::SeqCst), 1);
+    }
+
+    #[test]
+    fn changed_ndu_frontier_after_claim_prevents_model_and_publication() {
+        let fixture = Fixture::new();
+        let control = ProtocolFixtureControl::default();
+        let mut admitted =
+            admitted_owner(&fixture, control.clone(), /*change_after_first*/ true);
+        let before = snapshot(&mut admitted.owner);
+        assert!(
+            admitted
+                .owner
+                .tick_bound(
+                    input(/*sequence*/ 1, Digest32::ZERO),
+                    &admitted.read,
+                    &admitted.grant,
+                )
+                .is_err()
+        );
+        assert_eq!(checked(admitted.authority.capacity()).used_nonces, 1);
+        assert_eq!(control.calls.load(Ordering::SeqCst), 0);
+        assert_eq!(checked(admitted.owner.runtime().current_anchor()), None);
+        assert_eq!(snapshot(&mut admitted.owner), before);
+    }
+}

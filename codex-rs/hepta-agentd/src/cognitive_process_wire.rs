@@ -132,7 +132,13 @@ simple_enum!(
     codex_hepta_intelligence_eval::ProductMetricSourceV1,
     Ips,
     Snips,
-    DoublyRobust
+    DoublyRobust,
+    ResourceLatencySeconds,
+    ResourceResidentMiB,
+    ResourceCommunicationMiB,
+    ResourceTrainingSteps,
+    ResourceFailureRate,
+    ResourceRollbackRate,
 );
 simple_enum!(
     LearningEvidenceRoleV1Raw,

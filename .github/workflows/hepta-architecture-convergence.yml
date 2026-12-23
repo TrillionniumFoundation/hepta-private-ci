@@ -26,7 +26,7 @@ jobs:
   qualification:
     name: Architecture convergence (${{ matrix.lane }})
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -226,6 +226,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/hepta-command-records"
           python3 -m unittest -v scripts.tests.test_hepta_ci_candidate
+          python3 -m unittest -v scripts.test_hepta_exact_pr_ci
           python3 scripts/hepta_ci_candidate.py --source "$SOURCE_SHA" --tested "$TESTED_SHA" --base "$BASE_SHA" --lane "$LANE" --github-output "$GITHUB_OUTPUT" | tee "$RUNNER_TEMP/hepta-command-records/candidate-tree.json"
       - name: Select affected architecture boundaries
         id: scope
@@ -262,16 +263,21 @@ jobs:
             sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           fi
       - uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
-        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
+        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.inference == 'true' || steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
       - name: Expose DotSlash for existing integration tests
-        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
+        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.inference == 'true' || steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
         run: sudo install -m 0755 "$(command -v dotslash)" /usr/local/bin/dotslash
+      - name: Install the locked Rust compiler and check components
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.native == 'true'
+        with:
+          components: rustfmt,clippy
       - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
         if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.native == 'true'
         with:
           tool: just@1.51.0,nextest@0.9.103
       - name: Resolve verified V8 artifacts
-        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
+        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.inference == 'true' || steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
         env:
           CODEX_REPO_ROOT: ${{ github.workspace }}
           PYTHONPATH: scripts
@@ -306,6 +312,90 @@ jobs:
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/inference.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-infer-core -p codex-hepta-types
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/inference-scale.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-infer-core bounded_single_writer_history_emits_append_update_recovery_memory_and_disk_curve -- --ignored --nocapture --test-threads=1
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/inference-microbatch-4096.json" --minimum-tests 1 -- just test --locked -p codex-hepta-infer-core --lib --run-ignored only -E 'test(=scaling_tests::workload_64_256_1024_4096_scope_cells)' --test-threads 1 --retries 0
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/inference-durable-4096.json" --minimum-tests 1 -- just test --locked -p codex-hepta-infer-core --lib --run-ignored only -E 'test(=durable_control::scaling_tests::durable_writer_reopen_64_256_1024_4096_scope_history)' --test-threads 1 --retries 0
+      - name: Four-mode CellSplit comparison regressions
+        run: python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-comparison-tests.json" --minimum-tests 1 -- python3 -m unittest discover -s .github/scripts -p 'test_hepta_cell_split_perf_gate.py' -v
+      - name: Frozen-source CellSplit measurement capture regressions
+        run: python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-capture-tests.json" --minimum-tests 1 -- python3 -m unittest discover -s .github/scripts -p 'test_hepta_cell_split_matrix_capture.py' -v
+      - name: Build verified runtime binaries for complete serving libraries
+        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.inference == 'true' || steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
+        env:
+          PYTHONPATH: scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from hepta_ci_runtime_binaries import binary_plan, build_binaries, test_environment
+
+          packages = ["codex-hepta-infer-worker-host", "codex-hepta-agentd", "codex-hepta-neuron"]
+          workspace = Path.cwd() / "codex-rs"
+          output = Path(os.environ["RUNNER_TEMP"]) / "hepta-command-records" / "cell-split-runtime-binaries.json"
+          artifacts = build_binaries(workspace, binary_plan(packages), output)
+          environment = test_environment(artifacts, packages, {})
+          output.write_text(json.dumps(artifacts, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as stream:
+              for key, value in sorted(environment.items()):
+                  if any(char in key + value for char in "\r\n") or "=" in key:
+                      raise ValueError("runtime environment record is malformed")
+                  stream.write(f"{key}={value}\n")
+          PY
+      - name: Complete signed serving and CellSplit library regressions
+        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.inference == 'true' || steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo fmt --manifest-path codex-rs/Cargo.toml -p codex-hepta-contracts -p codex-hepta-neuron -p codex-hepta-agentd -p codex-hepta-infer-core -p codex-hepta-infer-worker-host -p codex-hepta-cell-roles -p codex-hepta-evidence -p codex-hepta-operator-acceptance -p codex-hepta-supervisor -p codex-hepta-intelligence-eval -- --check
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-serving-libraries.json" --minimum-tests 1 -- just test --locked -p codex-hepta-infer-core -p codex-hepta-neuron -p codex-hepta-cell-roles -p codex-hepta-contracts -p codex-hepta-infer-worker-host -p codex-hepta-agentd -p codex-hepta-evidence -p codex-hepta-operator-acceptance -p codex-hepta-intelligence-eval -p codex-hepta-supervisor --lib --retries 0
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-operator-binary.json" --minimum-tests 0 -- cargo check --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-operator-acceptance --bin hepta-operator-acceptance
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/live-cns-split-kernel-full-library.json" --minimum-tests 1 -- just test --locked -p codex-hepta-runtime --features cell-split-cns-port --lib --retries 0
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/supervisor-real-journal-effect-port-full-library.json" --minimum-tests 1 -- just test --locked -p codex-hepta-supervisor --features cell-split-supervisor-port --lib --retries 0
+      - name: Original serving and CellSplit scope minimums
+        if: steps.execution.outputs.run_native == 'true' && (steps.scope.outputs.inference == 'true' || steps.scope.outputs.effects == 'true' || steps.scope.outputs.learning == 'true')
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/signed-neuron-mechanism.json" --minimum-tests 1 -- just test --locked -p codex-hepta-neuron --lib -E 'test(/runtime::tests/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/role-control-durable-cas.json" --minimum-tests 1 -- just test --locked -p codex-hepta-cell-roles --lib -E 'test(/control_owner/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/signed-final-use-library.json" --minimum-tests 1 -- just test --locked -p codex-hepta-contracts --lib -E 'test(/final_use::tests/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/signed-batch-worker.json" --minimum-tests 1 -- just test --locked -p codex-hepta-infer-worker-host --lib -E 'test(/batched_neuron/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/model-worker-index.json" --minimum-tests 1 -- just test --locked -p codex-hepta-infer-worker-host --lib -E 'test(/model_worker/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/signed-ndu-reader.json" --minimum-tests 1 -- just test --locked -p codex-hepta-agentd --lib -E 'test(/neuron_ndu_read/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/signed-agentd-neuron.json" --minimum-tests 1 -- just test --locked -p codex-hepta-agentd --lib -E 'test(/neuron_runtime/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/metrics-group-commit.json" --minimum-tests 1 -- just test --locked -p codex-hepta-evidence --lib -E 'test(/metrics_/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-durable-execution-owner.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_execution_owner/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-online-minimum-lock.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_observer_minimum/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-execution-cli.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_execution_cli/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-execution-owner.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_execution_owner/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-signed-rpc-port.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_effect_rpc/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-effect-service.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_effect_service/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-artifact-cas.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_artifact_cas/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-child-state-cas.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_child_state_cas/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-cns-cutover.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_cns_cutover/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-supervisor-fence.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_supervisor_fence/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-observer-join.json" --minimum-tests 2 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/observer_join/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-observer-deep.json" --minimum-tests 2 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/deep_observer/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-independent-minimum.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_observer_minimum/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-monotonic-frontier.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/monotonic_frontier/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-monotonic-rpc.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_monotonic_rpc/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-independent-high-water-join.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/production_deep_join_requires_fresh_independent_minimum_store/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-online-minimum-join.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/production_deep_join_requires_fresh_independent_minimum_store/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-target-host-evidence.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_target_host_evidence/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-target-host-runtime.json" --minimum-tests 1 -- just test --locked -p codex-hepta-operator-acceptance --lib -E 'test(/cell_split_target_host_runtime/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/live-cns-split-kernel.json" --minimum-tests 1 -- just test --locked -p codex-hepta-runtime --features cell-split-cns-port --lib -E 'test(/cell_split_cns_runtime_port/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/supervisor-cell-split-journal-finalization.json" --minimum-tests 1 -- just test --locked -p codex-hepta-supervisor --lib -E 'test(/cell_split_finalization/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/supervisor-real-journal-effect-port.json" --minimum-tests 1 -- just test --locked -p codex-hepta-supervisor --features cell-split-supervisor-port --lib -E 'test(/real_journal_port/)' --retries 0 --no-capture
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cell-split-automation.json" --minimum-tests 1 -- just test --locked -p codex-hepta-intelligence-eval --lib -E 'test(/cell_split_automation/)' --retries 0 --no-capture
+      - name: Original inference target compilation and safety lints
+        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.inference == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/inference-all-targets.json" --minimum-tests 0 -- cargo check --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-infer-core -p codex-hepta-infer-worker-host --all-targets
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/inference-safety-clippy.json" --minimum-tests 0 -- cargo clippy --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-infer-core -p codex-hepta-infer-worker-host --all-targets -- -D clippy::correctness -D clippy::await_holding_lock -D clippy::await_holding_invalid_type
       - name: Durable operation and external-effect recovery
         if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.effects == 'true'
         run: |

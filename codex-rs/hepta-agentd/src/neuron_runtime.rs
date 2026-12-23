@@ -8,6 +8,15 @@
 
 use std::fs::File;
 
+use crate::neuron_ndu_read::NduReadVerifierV1;
+use crate::neuron_ndu_read::SignedNduSnapshotReadV1;
+use codex_hepta_contracts::FinalUseAuthority;
+use codex_hepta_contracts::FinalUseBinding;
+use codex_hepta_contracts::SignedFinalUseGrant;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::NduSnapshotRefV1;
+use codex_hepta_types::StableId;
+
 use codex_hepta_neuron::AnchorWitnessStore;
 use codex_hepta_neuron::InferenceControlModelPort;
 use codex_hepta_neuron::NeuronInferenceControlPort;
@@ -38,6 +47,27 @@ impl PreparedAgentdNeuronTickV1 {
     }
 }
 
+/// Recompute the request and independently verified NDU read for the issuer.
+pub fn neuron_ndu_final_use_binding_v1(
+    neuron_owner_id: &StableId,
+    input: &NeuronTickInputV1,
+    snapshot: &NduSnapshotRefV1,
+    authenticated_read_receipt_digest: Digest32,
+) -> Result<FinalUseBinding, NeuronRuntimeError> {
+    codex_hepta_neuron::neuron_tick_final_use_binding_v1(
+        neuron_owner_id,
+        input,
+        snapshot,
+        authenticated_read_receipt_digest,
+    )
+}
+
+struct AuthorizedNeuronNduV1 {
+    final_use: FinalUseAuthority,
+    neuron_owner_id: StableId,
+    ndu_read_verifier: NduReadVerifierV1,
+}
+
 pub struct AgentdNeuronOwner<W, P>
 where
     W: AnchorWitnessStore,
@@ -45,6 +75,7 @@ where
 {
     runtime: NeuronRuntime<W>,
     inference_control: P,
+    authorization: Option<AuthorizedNeuronNduV1>,
 }
 
 impl<W, P> AgentdNeuronOwner<W, P>
@@ -56,13 +87,86 @@ where
         Self {
             runtime,
             inference_control,
+            authorization: None,
         }
+    }
+
+    /// Compose a snapshot-bound owner with independently pinned authority and
+    /// NDU verifier. This mode has no unsigned model or preparation entry.
+    /// Existing mechanism owners created with `new` retain their host-owned
+    /// authorization and preparation contract.
+    pub fn new_authorized(
+        runtime: NeuronRuntime<W>,
+        inference_control: P,
+        neuron_owner_id: StableId,
+        final_use: FinalUseAuthority,
+        ndu_read_verifier: NduReadVerifierV1,
+    ) -> Self {
+        Self {
+            runtime,
+            inference_control,
+            authorization: Some(AuthorizedNeuronNduV1 {
+                final_use,
+                neuron_owner_id,
+                ndu_read_verifier,
+            }),
+        }
+    }
+
+    /// Execute one independently signed read and exact final-use grant.
+    /// The same verifier is called again after the durable nonce claim and
+    /// before the existing inference-control entry.
+    pub fn tick_bound(
+        &mut self,
+        input: NeuronTickInputV1,
+        signed_read: &SignedNduSnapshotReadV1,
+        signed_grant: &SignedFinalUseGrant,
+    ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
+        let authorization = self
+            .authorization
+            .as_ref()
+            .ok_or(NeuronRuntimeError::MissingFinalUseAuthorization)?;
+        let read_verifier = &authorization.ndu_read_verifier;
+        let authenticated_read_receipt_digest = read_verifier
+            .verify(signed_read)
+            .map_err(|_| NeuronRuntimeError::InvalidInput)?;
+        let snapshot = &signed_read.snapshot;
+        if signed_grant.grant.authority_epoch != snapshot.revocation_epoch {
+            return Err(NeuronRuntimeError::InvalidInput);
+        }
+        let binding = neuron_ndu_final_use_binding_v1(
+            &authorization.neuron_owner_id,
+            &input,
+            snapshot,
+            authenticated_read_receipt_digest,
+        )?;
+        if signed_grant.grant.binding != binding {
+            return Err(NeuronRuntimeError::InvalidInput);
+        }
+        let mut model = InferenceControlModelPort::new(&mut self.inference_control);
+        self.runtime.tick_with_ndu_snapshot(
+            &mut model,
+            input,
+            snapshot,
+            authenticated_read_receipt_digest,
+            &authorization.neuron_owner_id,
+            &authorization.final_use,
+            signed_grant,
+            || {
+                read_verifier
+                    .verify(signed_read)
+                    .map_err(|_| NeuronRuntimeError::InvalidInput)
+            },
+        )
     }
 
     pub fn tick(
         &mut self,
         input: NeuronTickInputV1,
     ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
+        if self.authorization.is_some() {
+            return Err(NeuronRuntimeError::MissingFinalUseAuthorization);
+        }
         let mut model = InferenceControlModelPort::new(&mut self.inference_control);
         self.runtime.tick_with_inference_control(&mut model, input)
     }
@@ -74,6 +178,9 @@ where
         &mut self,
         input: NeuronTickInputV1,
     ) -> Result<PreparedAgentdNeuronTickV1, NeuronRuntimeError> {
+        if self.authorization.is_some() {
+            return Err(NeuronRuntimeError::MissingFinalUseAuthorization);
+        }
         let mut model = InferenceControlModelPort::new(&mut self.inference_control);
         let prepared = self
             .runtime
@@ -88,6 +195,9 @@ where
         &mut self,
         prepared: PreparedAgentdNeuronTickV1,
     ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
+        if self.authorization.is_some() {
+            return Err(NeuronRuntimeError::MissingFinalUseAuthorization);
+        }
         self.runtime.commit_prepared(prepared.prepared)
     }
 

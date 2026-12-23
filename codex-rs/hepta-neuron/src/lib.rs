@@ -104,6 +104,7 @@ mod low_rank_min_gru_shadow;
 mod memory_model;
 mod metrics;
 mod multimodal_stem;
+mod ndu_stage;
 mod perception;
 mod perception_encoder;
 mod perception_proposal;
@@ -500,6 +501,9 @@ pub use multimodal_stem::canonical_modality_projector_digest_v1;
 pub use multimodal_stem::canonical_multimodal_manifest_digest_v1;
 pub use multimodal_stem::canonical_multimodal_source_digest_v1;
 pub use multimodal_stem::canonical_multimodal_stem_digest_v1;
+pub use ndu_stage::NeuronNduStageBindingV1;
+pub use ndu_stage::NeuronStageBindingErrorV1;
+pub use ndu_stage::bind_ndu_snapshot_stage_v1;
 pub use perception::PerceptionEncoderBindingV1;
 pub use perception::PerceptionLatentV1;
 pub use perception::PerceptionObservationV1;
@@ -574,6 +578,7 @@ pub use qualification::summarize_resource_samples;
 pub use runtime::NeuronRuntime;
 pub use runtime::NeuronShadowRuntimeV1;
 pub use runtime::PreparedNeuronTickV1;
+pub use runtime::neuron_tick_final_use_binding_v1;
 pub use runtime_binding::NeuronRuntimeBindingErrorV2;
 pub use runtime_binding::NeuronRuntimeBindingV2;
 pub use runtime_shadow_types::NeuronShadowConfigV1;
@@ -635,6 +640,7 @@ pub use witness::observe_original_file_anchor_v1;
 
 // Pure state split planning is independent of worker and journal ownership.
 mod cell_split;
+mod cell_state_migration;
 pub use cell_split::CellStateSplitChildV1;
 pub use cell_split::CellStateSplitChildV1 as NeuronCellStateSplitChildV1;
 pub use cell_split::CellStateSplitError;
@@ -642,6 +648,17 @@ pub use cell_split::CellStateSplitPlanV1;
 pub use cell_split::CellStateSplitPlanV1 as NeuronCellStateSplitPlanV1;
 pub use cell_split::MAX_CELL_SPLIT_CHILDREN_V1;
 pub use cell_split::canonical_partition_digest_v1;
+pub use cell_state_migration::CellStateBatchReceiptV1;
+pub use cell_state_migration::CellStateCasReceiptV1;
+pub use cell_state_migration::CellStateMigrationErrorV1;
+pub use cell_state_migration::CellStateMigrationPhaseV1;
+pub use cell_state_migration::CellStateMigrationReceiptV1;
+pub use cell_state_migration::CellStateMigrationV1;
+pub use cell_state_migration::encode_cell_state_v1;
+
+#[cfg(test)]
+#[path = "cell_state_migration_tests.rs"]
+mod cell_state_migration_tests;
 
 const MAX_FEATURES: usize = 4_096;
 

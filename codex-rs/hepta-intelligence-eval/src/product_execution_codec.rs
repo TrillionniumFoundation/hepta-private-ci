@@ -87,6 +87,12 @@ pub(super) fn decode_envelope(
 pub(super) fn encode_execution(
     receipt: &ProductTemporalEvaluationReceiptV1,
 ) -> Result<Vec<u8>, ProductEvaluationError> {
+    // HPEXR001/HPEXRP01 carry OPE inputs only. Never emit a truncated resource receipt.
+    if receipt.resource_metrics.is_some() {
+        return Err(ProductEvaluationError::Binding(
+            "resource execution encoding",
+        ));
+    }
     if matches!(
         receipt.product_plan.comparison_mode(),
         ProductComparisonModeV1::PairedOnPolicy(_)
@@ -187,6 +193,7 @@ pub(super) fn decode_execution(
         authority: AuthorityPosture::DENY_ALL,
         execution_evaluator: None,
         paired_input_digest: None,
+        resource_metrics: None,
     };
     reader.finish()?;
     receipt.validate_integrity()?;

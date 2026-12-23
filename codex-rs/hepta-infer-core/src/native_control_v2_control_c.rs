@@ -75,7 +75,22 @@ impl DurableInferenceControl {
     }
 
     fn commit_native(&mut self, request_id: &str, event: Event) -> Result<NativeRunRecord, Error> {
-        let mut next = self.native.clone();
+        // Stage one predecessor while retaining global admission and liability
+        // totals. Unrelated reservations remain fully charged without cloning
+        // the retained history on every transition.
+        let mut next = NativeJournal {
+            maximum_in_flight: self.native.maximum_in_flight,
+            in_flight_count: self.native.in_flight_count,
+            pending_headroom_bytes: self.native.pending_headroom_bytes,
+            records: BTreeMap::new(),
+            checkpoint_generation: self.native.checkpoint_generation,
+            archive_chain_digest: self.native.archive_chain_digest.clone(),
+            checkpoint_digest: self.native.checkpoint_digest.clone(),
+        };
+        if let Some(previous) = self.native.records.get(request_id) {
+            next.records
+                .insert(request_id.to_string(), previous.clone());
+        }
         next.apply(event.clone())?;
         let updated = next
             .records
@@ -120,14 +135,16 @@ impl DurableInferenceControl {
                 return Err(Error::CapacityExceeded);
             }
             self.compact_native_journal()?;
-            // Maintenance changes only checkpoint lineage, not the staged
-            // request transition. Do not restore the predecessor's lineage.
-            next.checkpoint_generation = self.native.checkpoint_generation;
-            next.archive_chain_digest = self.native.archive_chain_digest.clone();
-            next.checkpoint_digest = self.native.checkpoint_digest.clone();
         }
         self.append_with_native_reserve(&encoded, reserved)?;
-        self.native = next;
+        // Publish only after the durable append. Keep any fresh checkpoint
+        // lineage installed by maintenance and every unrelated record intact.
+        self.native.maximum_in_flight = next.maximum_in_flight;
+        self.native.in_flight_count = next.in_flight_count;
+        self.native.pending_headroom_bytes = next.pending_headroom_bytes;
+        self.native
+            .records
+            .insert(request_id.to_string(), updated.clone());
         Ok(updated)
     }
 

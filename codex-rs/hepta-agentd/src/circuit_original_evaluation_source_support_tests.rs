@@ -8,6 +8,7 @@ use anyhow::Context;
 use codex_hepta_learning_ledger::*;
 use codex_hepta_types::FixedQ32;
 use pretty_assertions::assert_eq;
+use pretty_assertions::assert_ne;
 
 pub(super) enum ObservationMode {
     Complete,
@@ -47,11 +48,15 @@ impl BFixture {
     pub(super) fn new(label: &str, objective: Digest32, trust_time: u64) -> anyhow::Result<Self> {
         let directory = tempfile::tempdir()?;
         let root = directory.path().canonicalize()?;
-        let (writer, credentials) = material::ledger_at(
+        let history_start_unix_seconds = trust_time
+            .checked_sub(/*rhs*/ 30)
+            .context("fixture trust time precedes its history window")?;
+        let (writer, credentials) = material::ledger_at_with_activation_time(
             &root,
             objective,
             trust_time,
             d(&format!("explicit-independent-{label}-ledger")),
+            history_start_unix_seconds,
         )?;
         let identity = source_support::identity(&root)?;
         let episode = |name: &str| -> anyhow::Result<OriginalCircuitEvaluationEpisodeV1> {
@@ -114,7 +119,7 @@ impl BFixture {
             snapshot_id: id(&format!("{label}-original-dataset"))?,
             unit_profile_digest: d("explicit-original-B-success-unit"),
             expected_delay_profile_digest: d("explicit-original-B-outcome-delay"),
-            history_start_unix_seconds: trust_time - 30,
+            history_start_unix_seconds,
             evaluation_end_unix_seconds: trust_time + 123,
             history_window_id: id(&format!("{label}-history-window"))?,
             holdout_window_id: id(&format!("{label}-heldout-window"))?,
@@ -404,4 +409,70 @@ impl BFixture {
             plan.fixed_expert.manifest.clone(),
         ]
     }
+}
+
+#[test]
+fn original_b_ledger_activates_before_history_and_rejects_clock_regression() -> anyhow::Result<()> {
+    let trust_time = now()?;
+    let mut fixture = BFixture::new("activation-boundary", d("activation-objective"), trust_time)?;
+    let activation = fixture.rule.history_start_unix_seconds;
+    let episode = fixture.rule.history[0].clone();
+    let input = fixture.input(
+        &episode.behavior_run_id,
+        d("activation-history-principal"),
+        /*index*/ 0,
+    );
+    let later_episode = fixture.rule.history[1].clone();
+    let later_input = fixture.input(
+        &later_episode.behavior_run_id,
+        d("later-history-principal"),
+        /*index*/ 1,
+    );
+    let ledger_path = fixture.root.join("positive-ledger");
+    let witness_path = fixture.root.join("positive-ledger-witness");
+    let read_bytes =
+        || -> anyhow::Result<_> { Ok((fs::read(&ledger_path)?, fs::read(&witness_path)?)) };
+    let writer = fixture.writer.as_mut().context("original B ledger")?;
+    let before = read_bytes()?;
+    let snapshot = writer.snapshot()?;
+    let frontier = writer.witness_frontier()?;
+    let error = material::evaluation_provider::decision(
+        writer,
+        &fixture.credentials,
+        &episode.episode_id,
+        &input,
+        /*selected_index*/ 0,
+        activation - 1,
+    )
+    .expect_err("the production owner must reject use before trust activation");
+    assert!(matches!(
+        error.downcast_ref::<ProductionLedgerError>(),
+        Some(ProductionLedgerError::Binding(
+            "learning trust is not current"
+        ))
+    ));
+    assert_eq!(writer.snapshot()?, snapshot);
+    assert_eq!(writer.witness_frontier()?, frontier);
+    assert_eq!(read_bytes()?, before);
+
+    material::evaluation_provider::decision(
+        writer,
+        &fixture.credentials,
+        &episode.episode_id,
+        &input,
+        /*selected_index*/ 0,
+        activation,
+    )?;
+    assert_eq!(writer.records()?.len(), 1);
+    material::evaluation_provider::decision(
+        writer,
+        &fixture.credentials,
+        &later_episode.episode_id,
+        &later_input,
+        /*selected_index*/ 1,
+        activation + 10,
+    )?;
+    assert_eq!(writer.records()?.len(), 2);
+    assert_ne!(read_bytes()?, before);
+    Ok(())
 }

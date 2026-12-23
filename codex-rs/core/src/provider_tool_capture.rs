@@ -226,7 +226,7 @@ impl ProviderToolController {
         self.ordinal = ordinal;
         match event {
             ResponseEvent::OutputItemAdded(item) | ResponseEvent::OutputItemDone(item) => {
-                let item_id = item.id().map(|id| id.as_str());
+                let item_id = item.id().map(codex_protocol::ResponseItemId::as_str);
                 let call_id = match item {
                     ResponseItem::FunctionCall { call_id, .. }
                     | ResponseItem::CustomToolCall { call_id, .. } => Some(call_id.as_str()),

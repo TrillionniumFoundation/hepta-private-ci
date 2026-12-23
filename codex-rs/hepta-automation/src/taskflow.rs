@@ -40,6 +40,10 @@ pub use history::TaskFlowEventCursor;
 pub use history::TaskFlowEventPage;
 pub use history::TaskFlowEventRun;
 
+#[path = "taskflow_wait_evidence.rs"]
+mod wait_evidence;
+use wait_evidence::deserialize_wait_evidence;
+
 pub const TASKFLOW_SCHEMA_VERSION: u32 = 1;
 // Retained for on-disk compatibility with the original ledger namespace. The
 // namespace string is not an authority or activation claim.
@@ -50,6 +54,8 @@ pub const TASKFLOW_PRODUCTION_CALLER: bool = false;
 pub const TASKFLOW_SCHEDULER_AUTHORITY: bool = false;
 
 const MAX_ID_BYTES: usize = 256;
+/// Maximum retained bytes in an authority-free wait evidence payload.
+pub const TASKFLOW_WAIT_EVIDENCE_MAX_BYTES: usize = 16 * 1024;
 const MAX_NODES: usize = 256;
 const MAX_EDGES: usize = 1_024;
 const MAX_CAPABILITIES: usize = 256;
@@ -578,6 +584,15 @@ pub enum TaskFlowTransition {
         token: String,
         resume_node: Option<String>,
     },
+    /// Retain bounded opaque evidence without expanding the wait token or
+    /// granting scheduler, provider, or effect authority. The evidence is
+    /// part of the immutable command and event payload, not a new run fence.
+    WaitWithEvidence {
+        token: String,
+        resume_node: Option<String>,
+        #[serde(deserialize_with = "deserialize_wait_evidence")]
+        evidence: Vec<u8>,
+    },
     Resume {
         token: String,
     },
@@ -662,6 +677,7 @@ impl TaskFlowCommand {
         validate_text(&command.run_id, "run_id", MAX_ID_BYTES)?;
         validate_text(&command.command_id, "command_id", MAX_ID_BYTES)?;
         command.fence.validate()?;
+        command.transition.validate_wait_evidence()?;
         Ok(command)
     }
 
@@ -1269,6 +1285,9 @@ impl AutomationStore {
         validate_text(&command.run_id, "run_id", MAX_ID_BYTES)?;
         validate_text(&command.command_id, "command_id", MAX_ID_BYTES)?;
         self.validate_taskflow_fence(&command.fence)?;
+        // Public command fields may bypass the constructor. Bound evidence
+        // before cloning, encoding, or reserving a SQLite writer.
+        command.transition.validate_wait_evidence()?;
         let mut command = command.clone();
         let mut command_digest = command.digest()?;
         let mut tx = self.begin_taskflow_write().await?;
@@ -1559,7 +1578,10 @@ fn apply_transition(
             }
             run.state = TaskFlowRunState::Running;
         }
-        TaskFlowTransition::Wait { token, resume_node } => {
+        TaskFlowTransition::Wait { token, resume_node }
+        | TaskFlowTransition::WaitWithEvidence {
+            token, resume_node, ..
+        } => {
             if run.state != TaskFlowRunState::Running {
                 return Err(invalid_transition("wait requires running state"));
             }
@@ -1758,6 +1780,7 @@ fn transition_name(transition: &TaskFlowTransition) -> &'static str {
     match transition {
         TaskFlowTransition::Start => "started",
         TaskFlowTransition::Wait { .. } => "waiting",
+        TaskFlowTransition::WaitWithEvidence { .. } => "waiting_with_evidence",
         TaskFlowTransition::Resume { .. } => "resumed",
         TaskFlowTransition::Retry { .. } => "retry_scheduled",
         TaskFlowTransition::RequeueProvenAbsent { .. } => "requeued_proven_absent",
@@ -2190,6 +2213,17 @@ pub(crate) async fn verify_taskflow_event_chain_tx(
             let payload: String = row
                 .try_get("payload_json")
                 .map_err(|_| corrupt("event payload column"))?;
+            if transition == "waiting_with_evidence" {
+                // The bounded decoder also rejects an oversized retained
+                // carrier during ordinary read-only history verification.
+                let decoded: TaskFlowTransition = serde_json::from_str(&payload)
+                    .map_err(|_| corrupt("TaskFlow wait evidence payload is invalid"))?;
+                if !matches!(decoded, TaskFlowTransition::WaitWithEvidence { .. }) {
+                    return Err(corrupt(
+                        "TaskFlow wait evidence kind does not match payload",
+                    ));
+                }
+            }
             let revision = to_u64(
                 row.try_get("revision")
                     .map_err(|_| corrupt("event revision column"))?,
@@ -2643,3 +2677,7 @@ impl fmt::Display for TaskFlowCommandStatus {
         })
     }
 }
+
+#[cfg(test)]
+#[path = "taskflow_wait_evidence_tests.rs"]
+mod wait_evidence_tests;

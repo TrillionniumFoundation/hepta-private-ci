@@ -179,6 +179,12 @@ pub(super) fn encode(
             ProductMetricSourceV1::Ips => 0,
             ProductMetricSourceV1::Snips => 1,
             ProductMetricSourceV1::DoublyRobust => 2,
+            ProductMetricSourceV1::ResourceLatencySeconds => 3,
+            ProductMetricSourceV1::ResourceResidentMiB => 4,
+            ProductMetricSourceV1::ResourceCommunicationMiB => 5,
+            ProductMetricSourceV1::ResourceTrainingSteps => 6,
+            ProductMetricSourceV1::ResourceFailureRate => 7,
+            ProductMetricSourceV1::ResourceRollbackRate => 8,
         })?;
     }
     out.count(input.folds.len(), MAX_FOLDS)?;
@@ -376,6 +382,12 @@ pub(super) fn decode(
             0 => ProductMetricSourceV1::Ips,
             1 => ProductMetricSourceV1::Snips,
             2 => ProductMetricSourceV1::DoublyRobust,
+            3 => ProductMetricSourceV1::ResourceLatencySeconds,
+            4 => ProductMetricSourceV1::ResourceResidentMiB,
+            5 => ProductMetricSourceV1::ResourceCommunicationMiB,
+            6 => ProductMetricSourceV1::ResourceTrainingSteps,
+            7 => ProductMetricSourceV1::ResourceFailureRate,
+            8 => ProductMetricSourceV1::ResourceRollbackRate,
             _ => return Err(invalid()),
         };
         metric_sources.push(ProductMetricSourceContractV1 {

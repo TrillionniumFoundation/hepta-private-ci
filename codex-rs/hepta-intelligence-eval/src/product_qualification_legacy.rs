@@ -532,8 +532,8 @@ fn derive_metric_gates(
         if contract.metric_id != source.metric_id {
             return Err(ProductEvaluationError::Integrity("metric source identity"));
         }
-        let candidate_interval = select_interval(candidate, source.source);
-        let baseline_interval = select_interval(baseline, source.source);
+        let candidate_interval = select_interval(candidate, source.source)?;
+        let baseline_interval = select_interval(baseline, source.source)?;
         let mut support = b"hepta.intelligence-eval.product-metric-support.v1".to_vec();
         push_id(&mut support, &contract.metric_id);
         support.push(source.source.tag());

@@ -61,6 +61,11 @@ pub use policy::ProductEvaluationPolicyContextV2;
 pub use policy::ProductEvaluationPolicyInputV2;
 pub use policy::ProductEvaluationPolicyV2;
 
+#[path = "product_resource.rs"]
+mod resources;
+pub use resources::CellSplitProductEvaluationRequestV1;
+pub use resources::cell_split_product_window_signing_payload_v1;
+
 #[path = "product_consumption.rs"]
 mod consumption;
 pub use consumption::ConsumedProductQualificationV1;
@@ -72,6 +77,12 @@ pub enum ProductMetricSourceV1 {
     Ips,
     Snips,
     DoublyRobust,
+    ResourceLatencySeconds,
+    ResourceResidentMiB,
+    ResourceCommunicationMiB,
+    ResourceTrainingSteps,
+    ResourceFailureRate,
+    ResourceRollbackRate,
 }
 
 impl ProductMetricSourceV1 {
@@ -80,7 +91,25 @@ impl ProductMetricSourceV1 {
             Self::Ips => 0,
             Self::Snips => 1,
             Self::DoublyRobust => 2,
+            Self::ResourceLatencySeconds => 3,
+            Self::ResourceResidentMiB => 4,
+            Self::ResourceCommunicationMiB => 5,
+            Self::ResourceTrainingSteps => 6,
+            Self::ResourceFailureRate => 7,
+            Self::ResourceRollbackRate => 8,
         }
+    }
+
+    const fn is_resource(self) -> bool {
+        matches!(
+            self,
+            Self::ResourceLatencySeconds
+                | Self::ResourceResidentMiB
+                | Self::ResourceCommunicationMiB
+                | Self::ResourceTrainingSteps
+                | Self::ResourceFailureRate
+                | Self::ResourceRollbackRate
+        )
     }
 }
 
@@ -371,19 +400,33 @@ pub struct ProductTemporalEvaluationReceiptV1 {
     execution_evaluator: Option<AuthenticatedPrincipalV1>,
     // Only validated paired execution or authenticated original decoding sets this.
     paired_input_digest: Option<Digest32>,
+    // Only the resource-aware owner entry admits and retains signed raw measurements.
+    resource_metrics: Option<resources::ProductResourceBindingV1>,
 }
 
 impl ProductTemporalEvaluationReceiptV1 {
-    fn validate_integrity(&self) -> Result<(), ProductEvaluationError> {
+    /// Verify the sealed temporal receipt, including its paired-evaluation
+    /// commitments, before another evaluator consumes it.
+    pub fn validate_integrity(&self) -> Result<(), ProductEvaluationError> {
         self.product_plan.validate_integrity()?;
         paired::commitments::require_receipt_mode(&self.product_plan, self.paired_input_digest)?;
         self.candidate.validate_integrity()?;
         self.baseline.validate_integrity()?;
-        let expected_metrics = derive_metric_gates(
-            &self.product_plan,
-            &self.candidate.estimate,
-            &self.baseline.estimate,
-        )?;
+        let expected_metrics = match &self.resource_metrics {
+            Some(resources) => {
+                resources.validate_ids(&self.snapshot_ids, &self.future_window_ids)?;
+                resources.derive_metrics(
+                    &self.product_plan,
+                    &self.candidate.estimate,
+                    &self.baseline.estimate,
+                )?
+            }
+            None => derive_metric_gates(
+                &self.product_plan,
+                &self.candidate.estimate,
+                &self.baseline.estimate,
+            )?,
+        };
         if expected_metrics != self.metrics {
             return Err(ProductEvaluationError::Integrity("metric evidence"));
         }
@@ -553,6 +596,28 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         baseline_plan: &TemporalEvaluationPlan,
         provider: &mut P,
     ) -> Result<ProductTemporalEvaluationReceiptV1, ProductEvaluationError> {
+        self.evaluate_temporal_comparison_inner(
+            product_plan,
+            candidate_plan,
+            baseline_plan,
+            provider,
+            /*resource_metrics*/ None,
+        )
+    }
+
+    fn evaluate_temporal_comparison_inner<P: FinalHoldoutProviderV1>(
+        &mut self,
+        product_plan: &ProductFrozenEvaluationPlanV1,
+        candidate_plan: &TemporalEvaluationPlan,
+        baseline_plan: &TemporalEvaluationPlan,
+        provider: &mut P,
+        resource_metrics: Option<resources::ProductResourceBindingV1>,
+    ) -> Result<ProductTemporalEvaluationReceiptV1, ProductEvaluationError> {
+        if resource_metrics.is_none() && resources::has_resource_sources(product_plan) {
+            return Err(ProductEvaluationError::Binding(
+                "resource-aware producer required",
+            ));
+        }
         if matches!(
             product_plan.comparison_mode(),
             ProductComparisonModeV1::PairedOnPolicy(_)
@@ -603,6 +668,9 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         )?;
         normalize_unique_ids(&mut inputs.snapshot_ids)?;
         normalize_unique_ids(&mut inputs.future_window_ids)?;
+        if let Some(resources) = &resource_metrics {
+            resources.validate_ids(&inputs.snapshot_ids, &inputs.future_window_ids)?;
+        }
 
         let candidate = evaluate_temporal_holdout(
             candidate_plan,
@@ -621,7 +689,12 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
         candidate.validate_integrity()?;
         baseline.validate_integrity()?;
 
-        let metrics = derive_metric_gates(product_plan, &candidate.estimate, &baseline.estimate)?;
+        let metrics = match &resource_metrics {
+            Some(resources) => {
+                resources.derive_metrics(product_plan, &candidate.estimate, &baseline.estimate)?
+            }
+            None => derive_metric_gates(product_plan, &candidate.estimate, &baseline.estimate)?,
+        };
         let (estimate_receipt_digest, support_audit_digest, confidence_receipt_digest) =
             comparison_digests(&candidate, &baseline, &metrics);
         let execution_digest = execution_digest(
@@ -652,6 +725,7 @@ impl<S: FinalHoldoutCasStoreV1> ProductEvaluationRunnerV1<S> {
             receipt_seal: Digest32::ZERO,
             execution_evaluator: None,
             paired_input_digest: None,
+            resource_metrics,
         };
         receipt.receipt_seal = product_evaluation_seal(&receipt)?;
         Ok(receipt)
@@ -967,8 +1041,8 @@ fn derive_metric_gates(
         if contract.metric_id != source.metric_id {
             return Err(ProductEvaluationError::Integrity("metric source identity"));
         }
-        let candidate_interval = select_interval(candidate, source.source);
-        let baseline_interval = select_interval(baseline, source.source);
+        let candidate_interval = select_interval(candidate, source.source)?;
+        let baseline_interval = select_interval(baseline, source.source)?;
         let mut support = b"hepta.intelligence-eval.product-metric-support.v1".to_vec();
         push_id(&mut support, &contract.metric_id);
         support.push(source.source.tag());
@@ -998,11 +1072,22 @@ fn derive_metric_gates(
     Ok(metrics)
 }
 
-fn select_interval(estimate: &ClusterOpeEstimate, source: ProductMetricSourceV1) -> OpeInterval {
+fn select_interval(
+    estimate: &ClusterOpeEstimate,
+    source: ProductMetricSourceV1,
+) -> Result<OpeInterval, ProductEvaluationError> {
     match source {
-        ProductMetricSourceV1::Ips => estimate.ips,
-        ProductMetricSourceV1::Snips => estimate.snips,
-        ProductMetricSourceV1::DoublyRobust => estimate.doubly_robust,
+        ProductMetricSourceV1::Ips => Ok(estimate.ips),
+        ProductMetricSourceV1::Snips => Ok(estimate.snips),
+        ProductMetricSourceV1::DoublyRobust => Ok(estimate.doubly_robust),
+        ProductMetricSourceV1::ResourceLatencySeconds
+        | ProductMetricSourceV1::ResourceResidentMiB
+        | ProductMetricSourceV1::ResourceCommunicationMiB
+        | ProductMetricSourceV1::ResourceTrainingSteps
+        | ProductMetricSourceV1::ResourceFailureRate
+        | ProductMetricSourceV1::ResourceRollbackRate => Err(ProductEvaluationError::Binding(
+            "resource-aware producer required",
+        )),
     }
 }
 
@@ -1110,6 +1195,9 @@ fn product_evaluation_seal(
     push_ids(&mut bytes, &receipt.snapshot_ids);
     push_ids(&mut bytes, &receipt.future_window_ids);
     bytes.push(u8::from(receipt.authority.grants_any()));
+    if let Some(resources) = &receipt.resource_metrics {
+        resources.append_seal(&mut bytes);
+    }
     Ok(Digest32::of_bytes(&bytes))
 }
 

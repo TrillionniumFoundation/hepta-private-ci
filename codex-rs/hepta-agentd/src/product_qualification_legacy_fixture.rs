@@ -463,6 +463,16 @@ fn original_plan_seal(
             ProductMetricSourceV1::Ips => 0,
             ProductMetricSourceV1::Snips => 1,
             ProductMetricSourceV1::DoublyRobust => 2,
+            ProductMetricSourceV1::ResourceLatencySeconds
+            | ProductMetricSourceV1::ResourceResidentMiB
+            | ProductMetricSourceV1::ResourceCommunicationMiB
+            | ProductMetricSourceV1::ResourceTrainingSteps
+            | ProductMetricSourceV1::ResourceFailureRate
+            | ProductMetricSourceV1::ResourceRollbackRate => {
+                return Err(ProductEvaluationError::Binding(
+                    "resource qualification encoding",
+                ));
+            }
         });
     }
     Ok(Digest32::of_bytes(&bytes))

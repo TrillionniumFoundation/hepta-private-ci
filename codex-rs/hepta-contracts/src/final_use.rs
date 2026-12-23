@@ -47,6 +47,7 @@ pub use controlled::FinalUseControlProfileV1;
 use controlled::VerifiedControlV1;
 
 const MAX_CLAIMS: usize = 1_048_576;
+const MAX_BATCH_CLAIMS: usize = 256;
 const MAX_REVOKED_GRANTS: usize = 16_384;
 const MAX_LIFETIME_MS: u64 = 300_000;
 const MAX_ISSUER_TRUST_KEYS: usize = 8;
@@ -666,6 +667,59 @@ impl FinalUseAuthority {
         consumer: impl FnOnce() -> T,
     ) -> Result<T, FinalUseError> {
         let guard = self.enter_verified_effect(token, expected)?;
+        let result = consumer();
+        drop(guard);
+        Ok(result)
+    }
+
+    /// Admit every member at one owner-locked boundary, then retain one active
+    /// dispatch fence across the single bounded backend call. A denied member
+    /// prevents the entire effect; the already-consumed nonces stay consumed.
+    /// The original guard releases the fence on normal return or unwinding.
+    pub fn with_verified_effect_batch<T>(
+        &self,
+        claims: Vec<(VerifiedUseToken, FinalUseBinding)>,
+        consumer: impl FnOnce() -> T,
+    ) -> Result<T, FinalUseError> {
+        if claims.is_empty() {
+            return Err(FinalUseError::InvalidGrant);
+        }
+        if claims.len() > MAX_BATCH_CLAIMS {
+            return Err(FinalUseError::CapacityExceeded);
+        }
+        if claims.iter().any(|(token, binding)| {
+            !Arc::ptr_eq(&self.0, &token.owner) || &token.grant.binding != binding
+        }) {
+            return Err(FinalUseError::BindingMismatch);
+        }
+        let state = self
+            .0
+            .state
+            .lock()
+            .map_err(|_| FinalUseError::Unavailable)?;
+        let state = self.0.ensure_current_effect_state(state)?;
+        let mut entered_at = self.now_unix_ms()?;
+        for (token, _) in &claims {
+            entered_at = token.validate_entry(&state.head, entered_at)?;
+        }
+        // A later member's live-owner I/O and clock callback may outlast an
+        // earlier grant. Recheck the complete group at the last fresh sample
+        // without another callback between that check and the shared fence.
+        for (token, _) in &claims {
+            self.0.validate_grant_live(
+                &token.grant,
+                token.control.as_ref(),
+                &state.head,
+                entered_at,
+            )?;
+        }
+        self.0
+            .active_dispatches
+            .fetch_add(/*val*/ 1, Ordering::AcqRel);
+        drop(state);
+        let guard = ActiveDispatchGuard {
+            owner: Arc::clone(&self.0),
+        };
         let result = consumer();
         drop(guard);
         Ok(result)

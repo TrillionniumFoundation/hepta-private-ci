@@ -1395,3 +1395,484 @@ fn either_clock_sample_must_leave_the_original_journal_live_at_every_entry() {
 
 #[path = "final_use_pq_tests.rs"]
 mod pq;
+
+fn second_batch_grant(
+    original: &SignedFinalUseGrant,
+    nonce: u8,
+) -> Result<SignedFinalUseGrant, FinalUseError> {
+    let issuer = SigningKey::from_bytes(&[47; 32]);
+    let mut signed = original.clone();
+    signed.grant.grant_id = format!("batch-{nonce}");
+    signed.grant.nonce = [nonce; 32];
+    signed.grant.binding.request_sha256 = [nonce; 32];
+    signed.signature = issuer
+        .sign(&signed.grant.signing_bytes()?)
+        .to_bytes()
+        .to_vec();
+    Ok(signed)
+}
+
+#[test]
+fn batch_claim_durably_commits_all_nonces_before_one_effect() {
+    let (authority, original, dir) = fixture().unwrap();
+    let first = second_batch_grant(&original, /*nonce*/ 70).unwrap();
+    let second = second_batch_grant(&original, /*nonce*/ 71).unwrap();
+    let entries = [
+        (&first, &first.grant.binding),
+        (&second, &second.grant.binding),
+    ];
+    let tokens = authority.claim_batch(&entries).unwrap();
+    assert_eq!(tokens.len(), 2);
+    assert_eq!(authority.capacity().unwrap().used_nonces, 2);
+    assert_eq!(
+        std::fs::read(dir.path().join("authority.claims"))
+            .unwrap()
+            .len(),
+        80
+    );
+    let claims = tokens
+        .into_iter()
+        .zip(entries.iter())
+        .map(|(token, (_, binding))| (token, (**binding).clone()))
+        .collect();
+    assert_eq!(authority.with_verified_effect_batch(claims, || 7), Ok(7));
+    assert_eq!(
+        authority.claim_batch(&entries).unwrap_err(),
+        FinalUseError::AlreadyClaimed
+    );
+    drop(authority);
+    let reopened = reopen(dir.path()).unwrap();
+    assert_eq!(
+        reopened.claim(&first, &first.grant.binding).unwrap_err(),
+        FinalUseError::AlreadyClaimed
+    );
+    assert_eq!(
+        reopened.claim(&second, &second.grant.binding).unwrap_err(),
+        FinalUseError::AlreadyClaimed
+    );
+}
+
+#[test]
+fn invalid_or_duplicate_batch_member_never_burns_valid_nonce() {
+    let (authority, original, dir) = fixture().unwrap();
+    let first = second_batch_grant(&original, /*nonce*/ 72).unwrap();
+    let mut invalid = second_batch_grant(&original, /*nonce*/ 73).unwrap();
+    invalid.signature[0] ^= 0x80;
+    assert_eq!(
+        authority
+            .claim_batch(&[
+                (&first, &first.grant.binding),
+                (&invalid, &invalid.grant.binding),
+            ])
+            .unwrap_err(),
+        FinalUseError::InvalidSignature
+    );
+    assert_eq!(authority.capacity().unwrap().used_nonces, 0);
+    assert_eq!(
+        std::fs::read(dir.path().join("authority.claims"))
+            .unwrap()
+            .len(),
+        0
+    );
+
+    let mut duplicate = second_batch_grant(&original, /*nonce*/ 72).unwrap();
+    duplicate.grant.grant_id = "different-id-same-nonce".into();
+    duplicate.signature = SigningKey::from_bytes(&[47; 32])
+        .sign(&duplicate.grant.signing_bytes().unwrap())
+        .to_bytes()
+        .to_vec();
+    assert_eq!(
+        authority
+            .claim_batch(&[
+                (&first, &first.grant.binding),
+                (&duplicate, &duplicate.grant.binding),
+            ])
+            .unwrap_err(),
+        FinalUseError::AlreadyClaimed
+    );
+    assert_eq!(authority.capacity().unwrap().used_nonces, 0);
+    assert!(authority.claim(&first, &first.grant.binding).is_ok());
+}
+
+#[test]
+fn batch_limits_and_control_profile_refuse_before_consuming_nonces() {
+    let (authority, signed, directory) = fixture().unwrap();
+    assert_eq!(
+        authority.claim_batch(&[]).unwrap_err(),
+        FinalUseError::CapacityExceeded
+    );
+    let too_many = vec![(&signed, &signed.grant.binding); MAX_BATCH_CLAIMS + 1];
+    assert_eq!(
+        authority.claim_batch(&too_many).unwrap_err(),
+        FinalUseError::CapacityExceeded
+    );
+    assert_eq!(authority.capacity().unwrap().used_nonces, 0);
+    assert!(
+        std::fs::read(directory.path().join("authority.claims"))
+            .unwrap()
+            .is_empty()
+    );
+
+    let issuer = SigningKey::from_bytes(&[47; 32]);
+    let approver = SigningKey::from_bytes(&[48; 32]);
+    let distributor = SigningKey::from_bytes(&[49; 32]);
+    let role_key = |id: &str, key: &SigningKey| crate::FinalUseTrustKey {
+        key_id: id.to_owned(),
+        verifying_key: key.verifying_key().to_bytes(),
+        not_before_authority_epoch: 9,
+        not_after_authority_epoch: 9,
+    };
+    let profile = FinalUseControlProfileV1::new(
+        "security-owner".to_owned(),
+        vec![FinalUseIssuerTrustKey {
+            key_id: "batch-issuer".to_owned(),
+            verifying_key: issuer.verifying_key().to_bytes(),
+            not_before_authority_epoch: 9,
+            not_after_authority_epoch: 9,
+        }],
+        "batch-approver".to_owned(),
+        vec![role_key("approver-key", &approver)],
+        "batch-distributor".to_owned(),
+        vec![role_key("distributor-key", &distributor)],
+    )
+    .unwrap();
+    let head = FinalUseRevocations {
+        authority_epoch: 9,
+        revision: 1,
+        revoked_grant_ids: BTreeSet::new(),
+    };
+    let frontier = Arc::new(MemoryFinalUseFrontier(Mutex::new(
+        profile.initial_frontier(&head).unwrap(),
+    )));
+    let controlled_dir = tempfile::tempdir().unwrap();
+    std::fs::set_permissions(
+        controlled_dir.path(),
+        std::fs::Permissions::from_mode(0o700),
+    )
+    .unwrap();
+    let controlled = FinalUseAuthority::open_state_dir_with_control_profile(
+        controlled_dir.path(),
+        profile,
+        head,
+        Arc::new(FixedClock(signed.grant.not_before_unix_ms + 1000)),
+        frontier,
+    )
+    .unwrap();
+    assert_eq!(
+        controlled
+            .claim_batch(&[(&signed, &signed.grant.binding)])
+            .unwrap_err(),
+        FinalUseError::ControlRequired,
+    );
+    assert_eq!(controlled.capacity().unwrap().used_nonces, 0);
+    assert!(
+        std::fs::read(controlled_dir.path().join("authority.claims"))
+            .unwrap()
+            .is_empty()
+    );
+}
+
+#[test]
+fn batch_effect_refuses_bad_binding_or_foreign_owner_before_any_callback() {
+    for foreign in [false, true] {
+        let (authority, original, _directory) = fixture().unwrap();
+        let (other, other_signed, _other_directory) = fixture().unwrap();
+        let first = second_batch_grant(&original, /*nonce*/ 74).unwrap();
+        let second = second_batch_grant(&original, /*nonce*/ 75).unwrap();
+        let first_token = authority.claim(&first, &first.grant.binding).unwrap();
+        let (second_token, binding) = if foreign {
+            (
+                other
+                    .claim(&other_signed, &other_signed.grant.binding)
+                    .unwrap(),
+                other_signed.grant.binding.clone(),
+            )
+        } else {
+            let token = authority.claim(&second, &second.grant.binding).unwrap();
+            let mut binding = second.grant.binding.clone();
+            binding.destination_id = "different-destination".to_owned();
+            (token, binding)
+        };
+        let called = std::cell::Cell::new(/*value*/ false);
+        assert_eq!(
+            authority.with_verified_effect_batch(
+                vec![
+                    (first_token, first.grant.binding.clone()),
+                    (second_token, binding)
+                ],
+                || called.set(/*val*/ true),
+            ),
+            Err(FinalUseError::BindingMismatch),
+        );
+        assert!(!called.get());
+        assert_eq!(authority.0.active_dispatches.load(Ordering::Acquire), 0);
+        assert_eq!(
+            authority.claim(&first, &first.grant.binding).unwrap_err(),
+            FinalUseError::AlreadyClaimed,
+        );
+    }
+}
+
+#[test]
+fn batch_effect_holds_one_fence_and_releases_it_on_unwind() {
+    let (authority, original, _directory) = fixture().unwrap();
+    let first = second_batch_grant(&original, /*nonce*/ 76).unwrap();
+    let second = second_batch_grant(&original, /*nonce*/ 77).unwrap();
+    let tokens = authority
+        .claim_batch(&[
+            (&first, &first.grant.binding),
+            (&second, &second.grant.binding),
+        ])
+        .unwrap();
+    let claims = tokens
+        .into_iter()
+        .zip([first.grant.binding.clone(), second.grant.binding.clone()])
+        .collect();
+    let head = FinalUseRevocations {
+        authority_epoch: 9,
+        revision: 2,
+        revoked_grant_ids: BTreeSet::new(),
+    };
+    let calls = std::cell::Cell::new(/*value*/ 0);
+    let unwind = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        authority.with_verified_effect_batch(claims, || -> () {
+            calls.set(calls.get() + 1);
+            assert_eq!(authority.0.active_dispatches.load(Ordering::Acquire), 1);
+            assert_eq!(
+                authority.update_revocations(head.clone()),
+                Err(FinalUseError::DispatchInProgress)
+            );
+            panic!("test consumer unwind");
+        })
+    }));
+    assert!(unwind.is_err());
+    assert_eq!(calls.get(), 1);
+    assert_eq!(authority.0.active_dispatches.load(Ordering::Acquire), 0);
+    assert_eq!(authority.update_revocations(head), Ok(()));
+}
+
+#[test]
+fn batch_expiry_after_append_or_during_last_entry_never_dispatches() {
+    #[derive(Debug)]
+    struct BatchClock {
+        early: u64,
+        late: u64,
+        samples: AtomicUsize,
+        advance_at: AtomicUsize,
+    }
+    impl AuthorityClock for BatchClock {
+        fn now_unix_ms(&self) -> Result<u64, AuthorityTrustError> {
+            let sample = self.samples.fetch_add(/*val*/ 1, Ordering::AcqRel);
+            Ok(if sample >= self.advance_at.load(Ordering::Acquire) {
+                self.late
+            } else {
+                self.early
+            })
+        }
+    }
+    for during_append in [true, false] {
+        let (mut authority, original, directory) = fixture().unwrap();
+        let first = second_batch_grant(&original, /*nonce*/ 78).unwrap();
+        let mut second = second_batch_grant(&original, /*nonce*/ 79).unwrap();
+        second.grant.expires_at_unix_ms += 30_000;
+        second.signature = SigningKey::from_bytes(&[47; 32])
+            .sign(&second.grant.signing_bytes().unwrap())
+            .to_bytes()
+            .to_vec();
+        let clock = Arc::new(BatchClock {
+            early: first.grant.not_before_unix_ms + 1000,
+            late: first.grant.expires_at_unix_ms,
+            samples: AtomicUsize::default(),
+            advance_at: AtomicUsize::new(usize::MAX),
+        });
+        Arc::get_mut(&mut authority.0).unwrap().clock = clock.clone();
+        let entries = [
+            (&first, &first.grant.binding),
+            (&second, &second.grant.binding),
+        ];
+        if during_append {
+            clock.advance_at.store(/*val*/ 1, Ordering::Release);
+            assert_eq!(
+                authority.claim_batch(&entries).unwrap_err(),
+                FinalUseError::Expired
+            );
+        } else {
+            let tokens = authority.claim_batch(&entries).unwrap();
+            clock.samples.store(/*val*/ 0, Ordering::Release);
+            clock.advance_at.store(/*val*/ 2, Ordering::Release);
+            let claims = tokens
+                .into_iter()
+                .zip([first.grant.binding.clone(), second.grant.binding.clone()])
+                .collect();
+            let called = std::cell::Cell::new(/*value*/ false);
+            assert_eq!(
+                authority.with_verified_effect_batch(claims, || called.set(/*val*/ true)),
+                Err(FinalUseError::Expired),
+            );
+            assert!(!called.get());
+            assert_eq!(clock.samples.load(Ordering::Acquire), 3);
+            assert_eq!(authority.0.active_dispatches.load(Ordering::Acquire), 0);
+        }
+        assert_eq!(authority.capacity().unwrap().used_nonces, 2);
+        assert_eq!(
+            std::fs::read(directory.path().join("authority.claims"))
+                .unwrap()
+                .len(),
+            80
+        );
+    }
+}
+
+#[test]
+fn batch_effect_revalidates_the_journal_at_every_clock_callback() {
+    #[derive(Debug)]
+    struct BatchJournalClock {
+        now: u64,
+        path: std::path::PathBuf,
+        remaining: AtomicUsize,
+    }
+    impl AuthorityClock for BatchJournalClock {
+        fn now_unix_ms(&self) -> Result<u64, AuthorityTrustError> {
+            if self
+                .remaining
+                .fetch_update(Ordering::AcqRel, Ordering::Acquire, |n| {
+                    n.checked_sub(/*rhs*/ 1)
+                })
+                == Ok(1)
+            {
+                std::fs::OpenOptions::new()
+                    .write(/*write*/ true)
+                    .open(&self.path)
+                    .and_then(|file| file.set_len(/*size*/ 0))
+                    .map_err(|_| AuthorityTrustError::Unavailable)?;
+            }
+            Ok(self.now)
+        }
+    }
+    for sample in [1, 2, 3] {
+        let (mut authority, original, directory) = fixture().unwrap();
+        let first = second_batch_grant(&original, /*nonce*/ 82).unwrap();
+        let second = second_batch_grant(&original, /*nonce*/ 83).unwrap();
+        let clock = Arc::new(BatchJournalClock {
+            now: original.grant.not_before_unix_ms + 1000,
+            path: directory.path().join("authority.claims"),
+            remaining: AtomicUsize::default(),
+        });
+        Arc::get_mut(&mut authority.0).unwrap().clock = clock.clone();
+        let tokens = authority
+            .claim_batch(&[
+                (&first, &first.grant.binding),
+                (&second, &second.grant.binding),
+            ])
+            .unwrap();
+        let bytes = std::fs::read(&clock.path).unwrap();
+        let clone = authority.clone();
+        clock.remaining.store(sample, Ordering::Release);
+        let claims = tokens
+            .into_iter()
+            .zip([first.grant.binding.clone(), second.grant.binding.clone()])
+            .collect();
+        let called = std::cell::Cell::new(/*value*/ false);
+        assert_eq!(
+            authority.with_verified_effect_batch(claims, || called.set(/*val*/ true)),
+            Err(FinalUseError::Unavailable),
+        );
+        assert!(!called.get());
+        assert_eq!(authority.0.active_dispatches.load(Ordering::Acquire), 0);
+        assert_eq!(clock.remaining.load(Ordering::Acquire), 0);
+        std::fs::write(&clock.path, bytes).unwrap();
+        assert_eq!(clone.revocation_head(), Err(FinalUseError::Unavailable));
+    }
+}
+
+#[test]
+fn batch_claim_uses_one_frontier_transition_and_fences_uncertain_append() {
+    #[derive(Debug)]
+    struct BatchFrontier {
+        inner: MemoryFinalUseFrontier,
+        calls: AtomicUsize,
+        fail_after_cas: bool,
+        directory: std::path::PathBuf,
+    }
+    impl AuthorityFrontierStore<FinalUseFrontier> for BatchFrontier {
+        fn load(&self, owner_id: &str) -> Result<FinalUseFrontier, AuthorityTrustError> {
+            self.inner.load(owner_id)
+        }
+        fn compare_and_set(
+            &self,
+            owner_id: &str,
+            expected: &FinalUseFrontier,
+            next: &FinalUseFrontier,
+        ) -> Result<(), AuthorityTrustError> {
+            self.inner.compare_and_set(owner_id, expected, next)?;
+            self.calls.fetch_add(/*val*/ 1, Ordering::AcqRel);
+            if self.fail_after_cas {
+                std::fs::rename(
+                    self.directory.join("authority.claims"),
+                    self.directory.join("saved.claims"),
+                )
+                .and_then(|()| std::fs::create_dir(self.directory.join("authority.claims")))
+                .map_err(|_| AuthorityTrustError::Unavailable)?;
+            }
+            Ok(())
+        }
+    }
+    for fail_after_cas in [false, true] {
+        let (mut authority, original, directory) = fixture().unwrap();
+        let first = second_batch_grant(&original, /*nonce*/ 80).unwrap();
+        let second = second_batch_grant(&original, /*nonce*/ 81).unwrap();
+        let head = authority.revocation_head().unwrap();
+        let initial = FinalUseFrontier::for_initial_head(&head).unwrap();
+        let frontier = Arc::new(BatchFrontier {
+            inner: MemoryFinalUseFrontier(Mutex::new(initial)),
+            calls: AtomicUsize::default(),
+            fail_after_cas,
+            directory: directory.path().to_path_buf(),
+        });
+        Arc::get_mut(&mut authority.0).unwrap().frontier_store = Some(frontier.clone());
+        let result = authority.claim_batch(&[
+            (&first, &first.grant.binding),
+            (&second, &second.grant.binding),
+        ]);
+        assert_eq!(frontier.calls.load(Ordering::Acquire), 1);
+        assert_ne!(
+            frontier.load(/*owner_id*/ "security-owner").unwrap(),
+            initial
+        );
+        if fail_after_cas {
+            assert_eq!(result.unwrap_err(), FinalUseError::Unavailable);
+            assert_eq!(
+                authority.capacity().unwrap_err(),
+                FinalUseError::Unavailable
+            );
+            std::fs::remove_dir(directory.path().join("authority.claims")).unwrap();
+            std::fs::rename(
+                directory.path().join("saved.claims"),
+                directory.path().join("authority.claims"),
+            )
+            .unwrap();
+            drop(authority);
+            assert_eq!(
+                FinalUseAuthority::open_state_dir_with_trust(
+                    directory.path(),
+                    "security-owner".to_owned(),
+                    SigningKey::from_bytes(&[47; 32]).verifying_key().to_bytes(),
+                    head,
+                    Arc::new(FixedClock(original.grant.not_before_unix_ms + 1000)),
+                    frontier,
+                )
+                .unwrap_err(),
+                FinalUseError::AntiRollbackViolation,
+            );
+        } else {
+            assert_eq!(result.unwrap().len(), 2);
+            assert_eq!(authority.capacity().unwrap().used_nonces, 2);
+            assert_eq!(
+                std::fs::read(directory.path().join("authority.claims"))
+                    .unwrap()
+                    .len(),
+                80
+            );
+        }
+    }
+}
