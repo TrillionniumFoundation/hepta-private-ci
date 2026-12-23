@@ -174,3 +174,6 @@ async fn owned_memory_predictions_keep_original_identity_bounds_and_revocation_c
     assert!(found.observe_rank_predictions().await.is_err());
     test.stop().await;
 }
+
+#[path = "objective_memory_physical_tests.rs"]
+mod physical_inputs;
