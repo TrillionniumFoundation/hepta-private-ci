@@ -1,6 +1,6 @@
 # 有限 DAG 的递归 NDU 数值后端与 pullback
 
-状态：**源码提交 `6afe18a573d9441f52302c67b4af50aa99ddd4d6` 的首次六项功能检查已全部通过。** 实际记录见 [RESULTS_ZH.md](RESULTS_ZH.md)。这里的文档更新不改写原冻结提交或原测试时点的来源身份。
+状态：**源码提交 `6afe18a573d9441f52302c67b4af50aa99ddd4d6` 的首次六项功能检查已全部通过。** 实际记录见 [RESULTS_ZH.md](RESULTS_ZH.md)。新增Torch桥的首次两项连接检查也已完成，175个梯度坐标与保存参考的最大差为0，见 [TORCH_RESULTS_ZH.md](TORCH_RESULTS_ZH.md)。这里的文档更新不改写原冻结提交或原测试时点的来源身份。
 
 本模块落实[既有 DESIGN](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/da6be95fbbc1c9fa34d8ddb6625ab358c20ade9b/research/ndu_recursive_profile_20261223/DESIGN_ZH.md)式(5)、(11)，只实现固定有限条件图上的值与一阶导数。旧 recursive_profile.py 是 Fraction 参数/预算/风险时钟的准入与分类器；这里没有修改它，也没有把其 PASS 借作新数值后端的资格。
 
@@ -119,7 +119,7 @@ g^{kernel}_e=g_e-K_e\sum_{j\in a}g_j .
 \bar\kappa_s=b_s\gamma_s\,\partial_{\kappa_s}C_s .
 \]
 
-代码按反拓扑顺序处理，每个 child 的所有父贡献先收进列表，处理该节点时用 fsum 相加；不会把共享 child 展开成多份参数或丢掉第二条父路径。连续生成器若有实际 forward trace，应另把这些 cotangent 接入其 VJP；本模块没有执行这种接线。
+代码按反拓扑顺序处理，每个 child 的所有父贡献先收进列表，处理该节点时用 fsum 相加；不会把共享 child 展开成多份参数或丢掉第二条父路径。后端返回的cotangent由独立Torch桥接入持续生成状态的实际VJP。两步连接已经完成首次检查，见 [TORCH_RESULTS_ZH.md](TORCH_RESULTS_ZH.md)；后端自身仍不负责自然模型生成或优化器更新。
 
 ## 5. 训练分工：κ 不应由同一最大化目标自由选择
 

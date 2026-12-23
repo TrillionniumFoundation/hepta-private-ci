@@ -1,0 +1,78 @@
+{
+  "schema": "stateful-phase-media-independent-source-peer-v1",
+  "conclusion": "GO for source-only candidate; no blocking functional source finding.",
+  "source_manifest_sha256": "c782581f1f0962243ea9d4f7c593395638be2039e899222a854ac3841073df3a",
+  "files": [
+    {
+      "name": "stateful_phase_media.py",
+      "bytes": 13022,
+      "sha256": "d51fc56bf1a751773903d93e705996236e54276707ea9c4bfc6c43e784fbf4c8"
+    },
+    {
+      "name": "stateful_recursive.py",
+      "bytes": 12657,
+      "sha256": "ae0f4946df5082d0635de014abbf7216a1cfd6713086fa4f8b783540a9754c42"
+    },
+    {
+      "name": "README_ZH.md",
+      "bytes": 11705,
+      "sha256": "db538dea8f2639cbdfb8e3cbd2d39f1cc8a759b8443920c38e25427aa9861316"
+    },
+    {
+      "name": "PROTOCOL.json",
+      "bytes": 5349,
+      "sha256": "d847799ff57c14b2a2ab868a9233f30e7f8f8c2c66d35984ec6589d674bf3b1c"
+    },
+    {
+      "name": "SOURCE_BINDINGS.json",
+      "bytes": 4967,
+      "sha256": "07e3acbbfee50c2111cd4df768e828490e2325c6f6b335e466db54c9e689afbf"
+    },
+    {
+      "name": "SOURCE_MANIFEST.json",
+      "bytes": 1150,
+      "sha256": "c782581f1f0962243ea9d4f7c593395638be2039e899222a854ac3841073df3a"
+    }
+  ],
+  "method": {
+    "complete_python_protocol_bindings_and_final_README_read": true,
+    "all_six_remote_bytes_and_manifest_entries_checked": true,
+    "original_model_and_ndu_torch_calling_contracts_read": true,
+    "candidate_imported": false,
+    "candidate_executed": false,
+    "AST_or_test_execution_by_this_review": false,
+    "scientific_rerun": false
+  },
+  "findings": [
+    "All 16 physical coordinates remain explicit CPU F64. Only begin maps the original F32 adapter output to initial state. Subsequent carry consumes previous physical directly; F32 head/policy readout is never written back.",
+    "Remaining2 to remaining1 advances four macro steps; last output and STOP have no unused carry. The actual consumer must preserve this timing, complete cache and public observation history.",
+    "Original adapter/head/policy tensors are reused; unused old flow parameters are excluded. All body28 and projection45 tensors are external shared operands. F64 readout and soft feedback preserve direct and indirect Torch chain paths; carry retains actual forward traces.",
+    "Explicit zero-drive initialization preserves supplied body24 object identities, adds U0=1/16 and zero projection. It permits a projection derivative in principle, without promising nonzero or identifiable gradients for every coordinate.",
+    "Generation has no targets, quality callback or context ID. It completes 9 states, 76 heads, 73 terminal caches, 81 edges and 8 feedback continuations before private scoring. Innovation labels do not enter actor/projection inputs.",
+    "FixedPathPrices charges initial plus each emission, one transition for depth1/2, and stop only for explicit STOP at depth0/1. It is a terminal-equivalent research price, not measured MAC/time. It is subtracted once; intermediate rewards remain zero.",
+    "Native fixed c/gamma/kappa/beta are constants, terminal beta=0, innovations each1/2. F64 softmax of F32 effective logits and floor1/16+11p/16 is a declared continuous relaxation, not actual integer16 generation or differentiation through rounding.",
+    "Published README correctly adds c0=c1=0 to its sufficient constant-kappa gamma=beta=1 terminal-CE reduction, and distinguishes recursively scaled terminal penalties from running fees at their physical occurrence times.",
+    "Dataclass freezing does not make tensors immutable. Source-admitted instances/callbacks and no in-place mutation are trusted contracts. Existing component checks do not qualify this new composition, state/history schema, codec binding, or training."
+  ],
+  "counts": {
+    "states": 9,
+    "heads": 76,
+    "terminals": 73,
+    "edges": 81,
+    "continuations": 8,
+    "initial_calls": 1,
+    "active_base": 825155,
+    "unused_flow": 1968,
+    "body": 28,
+    "projection": 45,
+    "total_listed": 825228
+  },
+  "scope_remaining": [
+    "Composed interface qualification",
+    "Actual codec versus surrogate feedback/quality",
+    "Complete F64 public grouping and independent reader",
+    "Measured cost profile",
+    "Cross-context global aggregation and training evidence"
+  ],
+  "nonblocking_note": "The stop price is for an explicit STOP; depth2 budget exhaustion has no additional stop charge."
+}
