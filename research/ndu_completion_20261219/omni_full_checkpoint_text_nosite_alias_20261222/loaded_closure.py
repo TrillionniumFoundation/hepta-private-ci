@@ -8,9 +8,19 @@ import re
 import stat
 import sys
 import time
+import types
 import zipfile
 from official_wheels import normalized, parse_record, require, top_level_dist_info
 from torch_overlay import identity, snapshot, write_new
+
+TORCH_ENTRY_IDENTITY = {"bytes": 130530, "sha256":
+    "bd4a10ff16357ed78f45aaf4b46ce5b771fdc0e8549402206e324d0eb792c672"}
+TORCH_VIRTUAL_MODULES = {
+    "torch.ops": ("torch._ops", "ops", "_Ops", "_ops.py",
+        {"bytes": 67363, "sha256": "55e4d9a86949d4960649283a43d2a09e20340f7d5fd8e83621646be5806cd72a"}),
+    "torch.classes": ("torch._classes", "classes", "_Classes", "_classes.py",
+        {"bytes": 1786, "sha256": "0db3dc302e28fd085065ea2883ce33fa4af406b9fd1439f2a431f053e9a764b9"})}
+
 
 CORE = {
     "nvidia-cublas": "13.1.1.3", "nvidia-cuda-runtime": "13.0.96",
@@ -93,6 +103,7 @@ class LoadedClosure:
         self.wheels, self.deadline, self.emit, self.output = wheels, deadline, emit, output
         self.output.mkdir(exist_ok=False)
         self.known, self.checked, self.distributions, self.observations = {}, {}, {}, []
+        self.virtual_modules, self.virtual_module_objects = {}, {}
         self.trusted = {str(Path(p).resolve(strict=True)): row for p, row in trusted.items()}
         self.provider_system, self.provider_devices, self.owner_index = {}, {}, None
         self.observation_bytes = 0
@@ -277,6 +288,48 @@ class LoadedClosure:
             self._provider_system(path)
             self.checked[key] = self.provider_system[key]["identity"]
 
+    def _virtual_torch_source(self, name, module, filename, fetch, context):
+        # Only the two official ModuleType instances; never resolve their sentinels.
+        owner_name, attr, class_name, sentinel, expected = TORCH_VIRTUAL_MODULES[name]
+        torch, owner = sys.modules.get("torch"), sys.modules.get(owner_name)
+        require(type(torch) is types.ModuleType and type(owner) is types.ModuleType,
+                "virtual_torch_real_module_owners")
+        owner_vars, torch_vars = vars(owner), vars(torch)
+        kind = owner_vars.get(class_name)
+        require(type(kind) is type and kind.__bases__ == (types.ModuleType,) and
+                vars(kind).get("__module__") == owner_name and
+                kind.__qualname__ == class_name,
+                "virtual_torch_exact_owner_class")
+        require(type(module) is kind and module is sys.modules.get(name) and
+                module is owner_vars.get(attr) and module is torch_vars.get(attr),
+                "virtual_torch_same_registered_object")
+        require(vars(module).get("__name__") == name and filename == sentinel and
+                vars(kind).get("__file__") == sentinel and
+                vars(module).get("__file__", sentinel) == sentinel,
+                "virtual_torch_exact_name_and_sentinel")
+        sources = []
+        for obj, leaf, expected_identity in ((torch, "__init__.py", TORCH_ENTRY_IDENTITY),
+                                             (owner, sentinel, expected)):
+            source = vars(obj).get("__file__")
+            require(type(source) is str and Path(source).is_absolute() and
+                    Path(source).name == leaf, "virtual_torch_absolute_owner_source")
+            self._loaded(source, fetch, context)
+            resolved = str(Path(source).resolve(strict=True))
+            known = self.known.get(resolved)
+            require(known is not None and known["owner"] == "torch" and
+                    known["identity"] == expected_identity,
+                    "virtual_torch_official_owner_identity")
+            sources.append({"path": resolved, "identity": dict(expected_identity)})
+        row = {"module": name, "sentinel": sentinel, "owner_module": owner_name,
+               "class": class_name, "source_files": sources,
+               "scope": "official virtual module; no sentinel file is opened"}
+        if name in self.virtual_modules:
+            require(self.virtual_modules[name] == row and
+                    self.virtual_module_objects[name] is module,
+                    "virtual_torch_identity_unchanged")
+        self.virtual_modules[name] = row
+        self.virtual_module_objects[name] = module
+
     def _write_diagnostic(self, name, raw):
         # Share the existing 8 MiB per observation / 32 MiB total cap.
         require(len(raw) <= 8 << 20 and self.observation_bytes + len(raw) <= 32 << 20,
@@ -323,7 +376,8 @@ class LoadedClosure:
                 "scope": "observation only; no new allowed path or ownership rule"}
 
     def observe(self, label, fetch):
-        modules = {name: getattr(module, "__file__", None) for name, module in list(sys.modules.items())}
+        module_objects = dict(sys.modules)
+        modules = {name: getattr(module, "__file__", None) for name, module in module_objects.items()}
         require(len(modules) <= 16384, "loaded_module_count_bound")
         context = {"label": label, "stage": "modules_snapshot", "module_name": None,
                    "original_filename": None, "resolved_path": None}
@@ -332,6 +386,9 @@ class LoadedClosure:
             for name, filename in modules.items():
                 context.update(stage="module_loop", module_name=name,
                                original_filename=filename, resolved_path=None)
+                if name in TORCH_VIRTUAL_MODULES:
+                    self._virtual_torch_source(name, module_objects[name], filename, fetch, context)
+                    continue
                 if not filename or filename.startswith("<"):
                     continue
                 require(not filename.endswith((".pyc", ".pyo")), "no_unbound_loaded_bytecode")
@@ -354,6 +411,7 @@ class LoadedClosure:
             else:
                 self._loaded(filename, fetch)
         row = {"label": label, "modules": modules, "mapped_files": sorted(mapped),
+               "virtual_modules": dict(self.virtual_modules),
                "checked_files": dict(self.checked), "official_distributions": self.distributions,
                "provider_system_trust_boundary": self.provider_system,
                "provider_device_observations": device_rows,
@@ -379,6 +437,7 @@ class LoadedClosure:
         return {"native_versions": self.native_versions, "official_distributions": self.distributions,
                 "verified_potential_code_files": len(self.known),
                 "actually_observed_files": len(self.checked), "observations": self.observations,
+                "virtual_modules": dict(self.virtual_modules),
                 "provider_system_files": len(self.provider_system), "wire_bytes": self.wheels.wire_bytes,
                 "http_requests": self.wheels.requests, "all_known_files_unchanged": True,
                 "provider_devices": self.provider_devices, "device_contents_verified": False,

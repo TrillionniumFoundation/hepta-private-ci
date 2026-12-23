@@ -68,5 +68,5 @@ V1的29件源码/冻结与原失败资料完整保留。V2恢复原十包，不�
 
 相对R7的科学启动改变为-I/-S/-B/-X新空pycache；只显式追加已声明provider搜索目录，不执行.pth，不放行/etc。默认site、usercustomize及指定包预载会拒绝；父bootstrap/launcher/pip仍沿原边界。R7末段“不改变site启动行为”仅描述R7，不描述本新版本。
 preimport_native的setuptools完整official wheel/全部非self RECORD门不变；新worker在该门后正常import实际provider setuptools，再核入口及_distutils_hack/distutils/core文件归属。无需private setuptools，不卸载预载包，不降低Requires-Dist。R7保存84.2.1只属旧观察，不当新环境白名单或兼容证明。
-loaded_closure精确采用f16e86955fd1c8f355ce3796a2f23cfd3638a774的R8原字节。modules snapshot与拒绝记录共用原每记录8MiB/总32MiB；保留module名、原filename、resolve路径、stage、snapshot身份，不改变_load admission。dict/getattr或模块数量检查等snapshot前置异常不在完整诊断承诺内；拒绝记录失败不替换原异常，诊断IO错误永久保留。
+父 no-site 版本的 loaded_closure 来自 f16e86955fd1c8f355ce3796a2f23cfd3638a774；本 alias-aware 版本仅加入主协议所列两个官方虚拟模块 owner 映射，普通 _loaded、distribution、native maps 与 device 门保持原字节。modules snapshot与拒绝记录共用原每记录8MiB/总32MiB；保留module名、原filename、resolve路径、stage、snapshot身份，原普通路径 admission 不变；虚拟对象须经真实绝对 owner 路径与固定官方字节，不能凭 sentinel 直接放行。dict/getattr或模块数量检查等snapshot前置异常不在完整诊断承诺内；拒绝记录失败不替换原异常，诊断IO错误永久保留。
 原R7四有限ABI、8216 Linear MAC、RapidFuzz三调用及真实资源/时间收口不变。新no-site导入兼容、ABI和完整backbone尚未运行；必须实际逐阶段通过，不能用静态AST或搜索路径存在代替。

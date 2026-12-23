@@ -109,7 +109,7 @@ def main():
     started = time.monotonic()
     os.umask(0o077)
     cwd, code = Path.cwd().resolve(), 1
-    root = cwd / "ndu_full_checkpoint_text_nosite_v1"
+    root = cwd / "ndu_full_checkpoint_text_nosite_alias_v1"
     bootstrap, summary, archive = [cwd / n for n in ARTIFACTS]
     need(not root.exists() and not any(p.exists() for p in (bootstrap, summary, archive)),
          "fresh_owned_full_checkpoint_request")

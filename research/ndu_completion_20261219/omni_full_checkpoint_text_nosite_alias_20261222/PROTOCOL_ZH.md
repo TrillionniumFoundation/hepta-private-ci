@@ -1,6 +1,6 @@
-# Omni 完整 checkpoint 真实文本闭环：science-worker-nosite-v1
+# Omni 完整 checkpoint 真实文本闭环：no-site alias-aware v1
 
-本轮以固定 R7 V2 为父，保持 lijiang/Omni-Diffusion@2233ee1ae2aa2b63e00466197afdeea0ca9e0901、原四请求、模型输入和计算预算。只为科学 worker 建立新的 -I -S -B 启动合同，并精确复用 R8 的拒绝诊断 loader；不扩大原文件、包、设备或网络准入。R7 的顶层 owner 修复、provider 自身 setuptools、原 Torch active setuptools>=77.0.3 及完整 official wheel/RECORD/native 门保留。新环境实际版本必须按原合同重新取得和验证；不重发独立 UNKNOWN 元数据任务。
+本轮以已发布完整 no-site 源码 3f9500c32c5a3d5fa0a1924280291450c562d122 为父，保持 lijiang/Omni-Diffusion@2233ee1ae2aa2b63e00466197afdeea0ca9e0901、原四请求、模型输入和计算预算。沿用科学 worker 的 -I -S -B 启动合同，只修复两个官方虚拟模块的 owner 映射；普通文件、包、设备、网络及官方完整 wheel/RECORD 准入保持。R7 的顶层 owner 修复、provider 自身 setuptools、原 Torch active setuptools>=77.0.3 及完整 official wheel/RECORD/native 门保留。新环境实际版本必须按原合同重新取得和验证；不重发独立 UNKNOWN 元数据任务。
 原 4 shard 合计 16,075,690,238 B、1,260 参数键；逐张量暂存安装仍不可使用，全部原 shard SHA 通过才 READY，之后才运行原生成器。不得整 shard 落盘、重试、分片规避上限或重复下载模型第二份。
 
 ## 同一进程的明确顺序
@@ -30,4 +30,11 @@ NoSiteEntry先保存NO_SITE_ENTRY_BEFORE，要求CPython3.13.18、isolated/no_si
 只追加原/usr/local/lib/python3.13/dist-packages：该目录须普通、root-owned、不可组/世界写并保存首末节点身份。此操作不处理.pth，不调用site.main/addsitedir；包可搜索不等于获来源许可。NoSiteEntry hook仅拒绝sitecustomize/usercustomize正常import并永久锁存，不是任意Python执行的沙箱，也不证明父进程未留下OS或环境效应。
 closure.preimport_native完整官方验证之后、Torch之前才显式正常import setuptools；要求SETUPTOOLS_USE_DISTUTILS缺省或为local，不改写环境。调用前setuptools/_distutils_hack/distutils/backports均不能预载，候选不删除它们。实际入口及_distutils_hack、distutils、distutils.core必须属于已核setuptools RECORD；官方import自身的vendor路径/导入副作用另行观察，不能称与R7完整导入时序等同。
 NO_SITE_ENTRY_READY及进入原run收尾后NO_SITE_FINAL进入原归档；正常import被上游catch也不解除拒绝锁存。前置失败由main保留原异常，不保证一定产出final启动文件；写入/关闭/原Owner失败照常拒绝。
-R7实际imports closure失败但路径未捕获，R8只定位自己的sitecustomize拒绝，R9只到/usr/bin/python3→/etc/alternatives/python3；均不由本轮倒填。R8已资格的诊断loader原字节沿用，原所有admission保持。V3元数据观察候选独立，不作为本轮通过证据。当前只有完整源码与身份准备，没有新科学、ABI或checkpoint执行。
+R7实际imports closure失败但路径未捕获，R8只定位自己的sitecustomize拒绝，R9只到/usr/bin/python3→/etc/alternatives/python3；均不由本轮倒填。父版本的诊断与普通 _loaded 文件门沿用；仅对 torch.ops 与 torch.classes 增加严格虚拟对象映射，见下节。V3元数据观察候选独立，不作为本轮通过证据。当前只有完整源码与身份准备，没有新科学、ABI或checkpoint执行。
+
+## 两个官方虚拟模块与执行前依据
+
+仅 torch.ops / torch.classes 两个精确 sys.modules 键适用。每次观察同时核 sys.modules 对象、torch 属性与真实 torch._ops / torch._classes owner 属性是同一实例；核精确 ModuleType 子类、类所属模块/qualname、实例 name 和类 file sentinel。真实 torch/__init__.py 与 owner 必须是绝对普通来源文件，继续经过原 _loaded、官方 RECORD 与固定三份字节 SHA；两 alias 不产生额外文件路径许可。重复观察不得替换实例。其他相对 filename、torch.ops.* 或未知 native 映射仍走原拒绝门，不创建 _ops.py 占位文件，不改 sys.modules 或 __file__。
+18 项有限 guard fixture 已于 source publication 4b237c460ff943f1f0031ba7212bb396682cd915 单次实际通过，3 接受 / 15 拒绝，H1a2a2c10efc-d253-12c58 实际 0、双 EOF；公开结果 a6d9e140ff16a1bca18e60a4daa5c40cb1ae652a。SUMMARY SHA4236ec4286b5c1fb27664d87f0e20f23c33f59172a534ce6776335433254c0e2 与候选 559b801895818c3fbca25ec7da925753e31dad23580d04a9bec14852392eb793 绑定。该测试只提取 guard 方法并使用合成对象与披露的普通来源 fixture，不证明完整 LoadedClosure、真实 Torch、ABI 或模型已通过。
+原 no-site provider 9d0cf1fa-4af5-44e0-bb90-1bd826a1db6c failed/1 与正常 release/0 保留。其首次 imports closure 把官方相对 sentinel _ops.py 当磁盘路径；原 actual_requests / actual_backbone_forwards=null 不补填。本轮须以新目录、完整正式 source freeze、真实 Git 回读及同一候选有限结果为执行前依据，首次失败保留，不自动重试。
+worker 的既有结果 schema / scientific_startup_profile 字段字面 science-worker-nosite-v1 保持兼容；本轮身份由新 source publication、freeze、owned 工作根和本协议联合识别，不据旧字段字面混同两次执行。

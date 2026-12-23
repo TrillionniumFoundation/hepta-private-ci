@@ -1,0 +1,37 @@
+# Torch 两虚拟别名：有限单元资格独立静态审阅
+
+## 结论与范围
+
+未发现本次声明的18项有限guard测试与RUNNER v2中的确定逻辑错误。此结论只来自全文只读、身份和AST核对；本审阅没有导入或执行测试、候选、Torch、native、模型。
+不证明完整LoadedClosure观察、实际Torch对象关系、ABI或checkpoint就绪；后继完整profile的独立差分审阅另报。根已另行执行有限测试，其实际结果不作为本静态审阅的替代，也未在此重新运行。
+
+## 固定身份
+
+- ROG unit_qualification_v2/RUNNER.py：4020B，SHA6f64f666ff664209b59c1db36bc74a2adb50473617fbdb9ab9b10bf67160d3d0。
+- SOURCE_FREEZE.json：2240B，SHAcdafd8cea6c0aefba1bd44f0adc72ee1a98369241df89a0411069604fa115433。
+- ROOT_REVIEW_ZH.md：934B，SHAce35fb5b1335be6bb7c42bd6a2568a4015a5b804e41b761e8fcd9e5c49c4aaa1。
+- test_virtual_modules.py：8598B，SHA560393763f7b9b7f2f4090ba0d4e3e190415f1ba57941de9b77eac08e4cd4d8a。
+- 候选loaded_closure.py：25443B，SHA559b801895818c3fbca25ec7da925753e31dad23580d04a9bec14852392eb793；父3f9500c中的原件SHA33d5a85050ffc0f99b3bda2752d976d2fe2a26a9f05b6a78da824d82f16831d9。
+- 协议3744B/df027b8b…；三个官方文件与已独立取得的PyTorch固定commit5c488690…及原wheel投影一致。完整SHA见绑定。
+
+## Runner 与来源门
+
+RUNNER先要求-I/-S/-B、非-O、无sitecustomize/usercustomize；核freeze内容SHA、解释器resolved path与完整字节、七项固定源/参考身份，然后才runpy执行固定测试。普通单链接限制不把链接或目录当输入。
+候选、测试和三份官方原文皆由freeze直接定址；v2最终passed同时包含七输入首末不变和解释器最终身份相同。测试异常不写通过；后置身份/日志异常也使进程失败。
+publication仅检查40位格式，源码已明确如此；真正Git内容与ref核对属于根的外部前置，不能由字符串本身推出已发布来源。
+30秒/256MiB/CPU100/nice10属于实际父监督请求，RUNNER自身没有硬超时或OS资源限制；最终通过还须真实工具退出与完整双流。它不构成完整stdlib/native运行时字节闭包证明。
+
+## 18例的真实覆盖
+
+3个接受为ops、classes、同对象再次观察；15个拒绝覆盖三方注册碰撞、类型/class module/name/sentinel、错误观察filename、相对owner、owner/parent改字节、非torch归属、两次观察间替换、owner缺失、未知缺失文件。
+每例先核三份官方参考真实文件字节，再复制到新临时目录；合成ModuleType及fake sys并非实际Torch。只提取_virtual_torch_source与原_loaded两个方法，不import候选模块或官方Torch原文。
+普通_loaded在虚拟来源测试中被显式fixture stub替换，stub真实重新hash文件但不覆盖完整distribution/stat/网络/maps门；最后unknown_missing_file例直接调用原_loaded并要求FileNotFoundError。
+各正例要求两份真实来源均检查，重复例为四次。负例须发生ValueError/FileNotFoundError，异常信息保存；没有把所有15例绑定到逐项唯一error string，因此结论是这些输入被拒绝，不是完整分支覆盖证明。
+18个case字面量唯一；每例完成后记录并推进；非预期异常写FIRST_FAILURE再抛出，不重试。writer失败同样不能产生最终通过，但不能保证I/O损坏时所有失败文件已落盘。
+
+## 原门保留与解释边界
+
+仅允许torch.ops/torch.classes，要求sys.modules、torch属性及owner导出三方同实例；类来自相应owner，且精确基类、module、qualname、name与sentinel相符。
+torch入口和真实owner文件仍调用原_loaded，再要求known归属torch及三个固定官方身份；没有打开sentinel、创建占位文件、修补sys.modules或放行其他relative文件。
+普通文件、distribution、preimport、device、maps、最终close和原时限规则未因两个别名扩大。重复对象稳定性限于实际观察点，不宣称对抗任意进程内内存篡改。
+新完整worker/profile的freeze、bootstrap和真实来源检查仍须单独核对；18例执行通过不能替代这一步。
