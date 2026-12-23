@@ -728,6 +728,9 @@ impl AgentdState {
             .await?;
         self.require_current_run_start(record)?;
         invocation.validate(&self.identity, record)?;
+        if self.objective_memory_turn_route.get().is_some() {
+            invocation.require_memory_turn_plan(objective)?;
+        }
         let (request, inputs, intuition_product) = invocation.into_parts();
         let episode_id = request.run_id.clone();
         let run_snapshot_digest = request.snapshot.digest();

@@ -35,6 +35,7 @@ use final_use::CanonicalSourceFactory;
 /// Explicit host-produced request material, not an authority or serialized
 /// request API. A registered invocation producer must derive this from its real
 /// request composition. No query, target, text or numerical utility is guessed.
+#[derive(Clone, Eq, PartialEq)]
 pub struct AgentdObjectiveMemoryTurnInputV1 {
     pub thread_id: ThreadId,
     pub user_text: String,
@@ -44,7 +45,8 @@ pub struct AgentdObjectiveMemoryTurnInputV1 {
 
 trait SourceBuilder: Send + Sync {
     fn build(&self, source: &AgentdInitialMemorySourceV1, cwd: PathBuf,
-        input: &AgentdObjectiveMemoryTurnInputV1)
+        input: &AgentdObjectiveMemoryTurnInputV1,
+        prompt: crate::prompt_runtime::PromptContextObservation)
         -> Result<Arc<dyn ObjectiveMemoryInputSourceFactoryV1>, AgentdError>;
 }
 
@@ -52,10 +54,13 @@ struct PhysicalBuilder<A>(Arc<A>);
 
 impl<A: AgentdMemoryPhysicalAdaptersV1 + 'static> SourceBuilder for PhysicalBuilder<A> {
     fn build(&self, source: &AgentdInitialMemorySourceV1, cwd: PathBuf,
-        input: &AgentdObjectiveMemoryTurnInputV1)
+        input: &AgentdObjectiveMemoryTurnInputV1,
+        prompt: crate::prompt_runtime::PromptContextObservation)
         -> Result<Arc<dyn ObjectiveMemoryInputSourceFactoryV1>, AgentdError>
     {
-        source.physical_source_factory(cwd, input.memory_query.clone(), input.memory_limit, self.0.clone())
+        source.physical_source_factory_for_canonical(
+            cwd, input.memory_query.clone(), input.memory_limit, self.0.clone(), prompt,
+        )
     }
 }
 
@@ -147,6 +152,9 @@ impl AgentdState {
         let runner = self.intelligence_product.get().ok_or_else(|| invalid("original canonical runner is unavailable"))?;
         let provider = self.intelligence_invocation.get().ok_or_else(|| invalid("original invocation producer is unavailable"))?;
         let input = runner.build_admitted_memory_turn_input(self.identity(), objective, prepared, provider.clone(), deadline).await?;
+        let prompt = prepared.original_prompt_observation()?;
+        prompt.require_memory_turn_input(objective.record(), objective.publication(), &input)
+            .map_err(invalid)?;
         if input.user_text.is_empty() || input.user_text.len() > 32 * 1024
             || input.memory_query.is_empty() || input.memory_query.len() > 2048
             || !(1..=4).contains(&input.memory_limit)
@@ -160,7 +168,7 @@ impl AgentdState {
             .map_err(policy_error)?;
         route.require_host(host)?;
         use_owner.require_current()?;
-        let original_source = route.source.build(&source, scope.cwd().to_path_buf(), &input)?;
+        let original_source = route.source.build(&source, scope.cwd().to_path_buf(), &input, prompt)?;
         let source = Arc::new(CanonicalSourceFactory::new(use_owner.clone(), original_source));
         let memory = route.memory.upgrade().ok_or_else(|| invalid("original Memory routing owner retired"))?;
         let request = TurnInputRequest::new(TurnInput::UserInput {

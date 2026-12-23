@@ -102,6 +102,19 @@ impl From<AgentdIntelligenceInvocationV1> for AgentdIntelligenceInvocationV2 {
 }
 
 impl AgentdIntelligenceInvocationV2 {
+    pub(crate) fn require_memory_turn_plan(
+        &self,
+        objective: &crate::AgentdPublishedObjectiveInputV1<'_>,
+    ) -> Result<(), AgentdError> {
+        let Self::CurrentMemoryContext(value) = self else {
+            return Err(AgentdError::Protocol(
+                "canonical Memory turn requires its original current Prompt/Context source".to_owned(),
+            ));
+        };
+        objective.require_memory_turn_prompt(&value.inputs.prompt_source)
+            .map_err(|error| AgentdError::Protocol(format!("canonical turn request plan: {error}")))
+    }
+
     pub(crate) fn validate(
         &self,
         identity: &AgentdIdentity,
@@ -259,13 +272,15 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
             .map(AgentdIntelligenceInvocationV2::from)
     }
 
-    /// Explicit host translation after the original final canonical admission.
+    /// Confirm the host's retained request after the original final admission.
     /// Target thread, user input and retrieval query must come from this host's
     /// real request composition. The daemon derives none of them from a run ID,
     /// a Bellman target or a Context digest. This runs in the original bounded
     /// owner worker and grants no provider/content authority. The caller still
     /// resolves the actual App Server thread and constructs its original weak
-    /// Memory source independently of this returned plan.
+    /// Memory source independently. The returned values must exactly equal the
+    /// immutable plan bound to the original Prompt owner before preparation;
+    /// this callback cannot introduce or replace a request after admission.
     fn memory_turn_input_from_admitted(
         &self,
         _identity: &AgentdIdentity,

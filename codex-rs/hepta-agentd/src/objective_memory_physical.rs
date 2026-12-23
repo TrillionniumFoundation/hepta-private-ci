@@ -134,6 +134,7 @@ pub struct AgentdMemoryPhysicalInputV1<A: AgentdMemoryPhysicalAdaptersV1> {
     query: String,
     limit: u16,
     adapters: Arc<A>,
+    canonical_prompt: Option<crate::prompt_runtime::PromptContextObservation>,
 }
 
 /// Retain this optional, attempt-specific readback if the host needs evidence.
@@ -198,7 +199,7 @@ impl AgentdInitialMemorySourceV1 {
         }
         source_now(self)?;
         Ok(AgentdMemoryPhysicalInputV1 {
-            source: self.clone(), scope, query, limit, adapters,
+            source: self.clone(), scope, query, limit, adapters, canonical_prompt: None,
         })
     }
 }
@@ -258,7 +259,24 @@ impl<A: AgentdMemoryPhysicalAdaptersV1 + 'static> AgentdMemoryPhysicalInputV1<A>
         let memory = self.source.read_candidates(&self.query, self.limit).await?;
         let predictions = memory.observe_rank_predictions().await?;
         let materials = adapters.compilation_materials(&memory, &predictions, &input)?;
-        let compilation = compile_memory(memory, predictions, materials, adapters.as_ref(), &input)?;
+        let canonical_request_budget = if let Some(original) = &self.canonical_prompt {
+            original.require_provider(input.provider_id, input.model).map_err(invalid)?;
+            if &materials.request.model_profile != original.model_profile()
+                || materials.request.prompt_portfolio_digest != original.compiled().portfolio_receipt_digest
+            {
+                return Err(invalid("Memory material differs from the prepared canonical profile or Prompt portfolio"));
+            }
+            Some(original.compiled().compiled.receipt().token_upper_bound())
+        } else {
+            None
+        };
+        let mut compilation = compile_memory(memory, predictions, materials, adapters.as_ref(), &input)?;
+        if let Some(budget) = canonical_request_budget {
+            // The actual complete provider body must fit both original Context
+            // owners' budgets. A later Memory material cannot widen the original
+            // canonical Prompt preparation's request limit.
+            compilation.maximum_final_request_tokens = compilation.maximum_final_request_tokens.min(budget);
+        }
         let payload = MemoryPayload::from_memory(&compilation.context)?;
         let byte_count = u32::try_from(payload.content.len()).map_err(|_| invalid("Memory byte bounds"))?;
         if byte_count == 0 || byte_count > input.max_content_bytes {

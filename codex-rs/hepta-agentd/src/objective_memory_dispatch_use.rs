@@ -32,12 +32,16 @@ use crate::state::run_error;
 use super::invalid;
 use super::model_error;
 
+#[path = "objective_memory_dispatch_body.rs"]
+mod body;
+
 type ObserverFuture<'a> = Pin<Box<dyn Future<Output = Result<(), String>> + Send + 'a>>;
 
 pub(super) struct CanonicalUse {
     owner: Weak<AgentdState>,
     record: RunStartRecordV1,
     prepared: PreparedAgentdIntelligenceRunV1,
+    prompt: crate::prompt_runtime::PromptContextObservation,
     expected: Mutex<RunReceipt>,
     deadline: tokio::time::Instant,
     live: Arc<AtomicBool>,
@@ -67,7 +71,9 @@ impl CanonicalUse {
         {
             return Err(invalid("final canonical admission and original ContextAttached owner differ"));
         }
-        let result = Self { owner, record, prepared, expected: Mutex::new(expected), deadline, live };
+        let prompt = prepared.original_prompt_observation()?;
+        prompt.memory_turn_input().map_err(invalid)?;
+        let result = Self { owner, record, prepared, prompt, expected: Mutex::new(expected), deadline, live };
         result.require_current()?;
         Ok(result)
     }
@@ -79,6 +85,7 @@ impl CanonicalUse {
             return Err(invalid("original canonical caller was withdrawn, changed or expired"));
         }
         let owner = self.owner.upgrade().ok_or_else(|| invalid("original canonical Agentd retired"))?;
+        self.prompt.revalidate().map_err(invalid)?;
         let now = owner.require_current_run_start(&self.record)?;
         if now >= self.prepared.run_snapshot().deadline_ms {
             return Err(invalid("original canonical preparation deadline elapsed"));
@@ -160,9 +167,11 @@ impl ObjectiveMemoryInputSourceFactoryV1 for CanonicalSourceFactory {
     {
         self.current.require_current().map_err(model_error)?;
         let source = self.source.source_for_turn(thread, turn)?;
+        let stage = self.current.prompt.stage_memory_turn(&self.current.prepared, thread, turn)
+            .map_err(|error| model_error(invalid(error)))?;
         self.current.require_current().map_err(model_error)?;
         Ok(Arc::new(CanonicalSource { current: self.current.clone(), source,
-            thread: thread.to_owned(), turn: turn.to_owned() }))
+            thread: thread.to_owned(), turn: turn.to_owned(), _stage: stage }))
     }
 }
 
@@ -171,6 +180,7 @@ struct CanonicalSource {
     source: Arc<dyn EphemeralModelInputContributor>,
     thread: String,
     turn: String,
+    _stage: Arc<dyn Send + Sync>,
 }
 
 impl EphemeralModelInputContributor for CanonicalSource {
@@ -188,6 +198,8 @@ impl EphemeralModelInputContributor for CanonicalSource {
             if input.thread_id != self.thread || input.turn_id != self.turn {
                 return Err(model_error(invalid("canonical source received another Core scope")));
             }
+            self.current.prompt.require_provider(input.provider_id, input.model)
+                .map_err(|error| model_error(invalid(error)))?;
             let attempt = Arc::new(Attempt { id: input.attempt_id.to_owned(), thread: self.thread.clone(),
                 turn: self.turn.clone(), binding: Mutex::new(None), encoded: AtomicBool::new(false) });
             let proposal = tokio::time::timeout_at(self.current.deadline, self.source.contribute(input)).await
@@ -230,9 +242,13 @@ impl EphemeralModelInputFinalUseGuard for CanonicalGuard {
             if binding.attempt_id != self.attempt.id || binding.thread_id != self.attempt.thread
                 || binding.turn_id != self.attempt.turn
             { return Err(model_error(invalid("canonical final guard received another physical attempt"))); }
+            self.current.prompt.require_runtime_dispatch(&binding)
+                .map_err(|error| model_error(invalid(error)))?;
             tokio::time::timeout_at(self.current.deadline, self.guard.revalidate_for_provider_attempt(binding.clone())).await
                 .map_err(|_| model_error(invalid("physical final guard exceeded the original canonical deadline")))??;
             self.current.require_current().map_err(model_error)?;
+            self.current.prompt.require_runtime_dispatch(&binding)
+                .map_err(|error| model_error(invalid(error)))?;
             let mut slot = self.attempt.binding.lock().map_err(|_| model_error(invalid("canonical attempt binding poisoned")))?;
             if slot.is_some() { return Err(model_error(invalid("canonical physical attempt already bound"))); }
             *slot = Some(binding);
@@ -257,11 +273,13 @@ impl EncodedRequestBodyObserver for CanonicalObserver {
     fn observe_encoded_body<'a>(&'a self, body: &'a [u8]) -> ObserverFuture<'a> {
         Box::pin(async move {
             self.current.require_current().map_err(|error| error.to_string())?;
-            if self.attempt.binding.lock().map_err(|_| "canonical attempt binding poisoned".to_owned())?.is_none() {
-                return Err("canonical physical attempt has no original finalized binding".to_owned());
-            }
+            let binding = self.attempt.binding.lock().map_err(|_| "canonical attempt binding poisoned".to_owned())?
+                .clone().ok_or_else(|| "canonical physical attempt has no original finalized binding".to_owned())?;
+            body::require_original_request(&self.current.prompt, &binding, body)
+                .map_err(|error| error.to_string())?;
             tokio::time::timeout_at(self.current.deadline, self.observer.observe_encoded_body(body)).await
                 .map_err(|_| "full byte proof exceeded the original canonical deadline".to_owned())??;
+            self.current.prompt.require_runtime_dispatch(&binding).map_err(|error| error.to_string())?;
             // The actual Memory owner has now proved these complete bytes and
             // refreshed its original sources. No await follows this transition.
             self.current.enter_transport_boundary().map_err(|error| error.to_string())?;

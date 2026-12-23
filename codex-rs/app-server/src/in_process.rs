@@ -366,7 +366,7 @@ impl InProcessClientHandle {
 /// the handle, so callers receive a ready-to-use runtime. If initialize fails,
 /// the runtime is shut down and an `InvalidData` error is returned.
 pub async fn start(args: InProcessStartArgs) -> IoResult<InProcessClientHandle> {
-    start_with_objective_route(args, None).await
+    start_with_objective_route(args, None, None).await
 }
 
 /// Start the existing embedded runtime with an explicitly owned Objective
@@ -377,12 +377,25 @@ pub async fn start_with_objective_memory_turn(
     args: InProcessStartArgs,
     host: crate::AppServerObjectiveTurnHostV1,
 ) -> IoResult<InProcessClientHandle> {
-    start_with_objective_route(args, Some(host)).await
+    start_with_objective_route(args, Some(host), None).await
+}
+
+/// Install the embedding's original Prompt runtime alongside the original
+/// Objective Memory route. Both retain their existing policy/terminal owners;
+/// the canonical caller separately verifies that the actual attempt was
+/// admitted by its retained Prompt writer and proves the complete final body.
+pub async fn start_with_canonical_objective_memory_turn(
+    args: InProcessStartArgs,
+    host: crate::AppServerObjectiveTurnHostV1,
+    prompt: codex_hepta_prompt_extension::PromptRuntimeHost,
+) -> IoResult<InProcessClientHandle> {
+    start_with_objective_route(args, Some(host), Some(prompt)).await
 }
 
 async fn start_with_objective_route(
     mut args: InProcessStartArgs,
     host: Option<crate::AppServerObjectiveTurnHostV1>,
+    prompt: Option<codex_hepta_prompt_extension::PromptRuntimeHost>,
 ) -> IoResult<InProcessClientHandle> {
     if let Ok(Some(err)) = check_execpolicy_for_warnings(&args.config.config_layer_stack).await {
         let (path, range) = crate::exec_policy_warning_location(&err);
@@ -395,7 +408,7 @@ async fn start_with_objective_route(
     }
     let initialize = args.initialize.clone();
     let client = match host {
-        Some(host) => start_uninitialized_with_objective_route(args, Some(host)).await?,
+        Some(host) => start_uninitialized_with_objective_route(args, Some(host), prompt).await?,
         None => start_uninitialized(args).await?,
     };
 
@@ -437,15 +450,17 @@ async fn run_outbound_router(
 }
 
 async fn start_uninitialized(args: InProcessStartArgs) -> IoResult<InProcessClientHandle> {
-    start_uninitialized_with_objective_route(args, None).await
+    start_uninitialized_with_objective_route(args, None, None).await
 }
 
 async fn start_uninitialized_with_objective_route(
     args: InProcessStartArgs,
     objective_host: Option<crate::AppServerObjectiveTurnHostV1>,
+    prompt: Option<codex_hepta_prompt_extension::PromptRuntimeHost>,
 ) -> IoResult<InProcessClientHandle> {
     args.config.auth_config().validate()?;
     let mut hepta = HeptaExtensionBindings::absent();
+    hepta.prompt_runtime_host = prompt;
     let (objective_ready_tx, objective_ready_rx) = if let Some(host) = &objective_host {
         if args.state_db.is_none() || !args.config.features.enabled(codex_features::Feature::HeptaGovernance) {
             return Err(IoError::other("Objective Memory runtime requires original SQLite and enforcing governance"));

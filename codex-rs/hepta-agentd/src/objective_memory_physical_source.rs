@@ -19,6 +19,7 @@ struct PhysicalSourceFactory<A: AgentdMemoryPhysicalAdaptersV1> {
     query: String,
     limit: u16,
     adapters: Arc<A>,
+    canonical_prompt: Option<crate::prompt_runtime::PromptContextObservation>,
 }
 
 impl AgentdInitialMemorySourceV1 {
@@ -36,7 +37,23 @@ impl AgentdInitialMemorySourceV1 {
             return Err(invalid("physical Memory source factory bounds"));
         }
         source_now(self)?;
-        Ok(Arc::new(PhysicalSourceFactory { source: self.clone(), cwd, query, limit, adapters }))
+        Ok(Arc::new(PhysicalSourceFactory {
+            source: self.clone(), cwd, query, limit, adapters, canonical_prompt: None,
+        }))
+    }
+
+    pub(crate) fn physical_source_factory_for_canonical<A: AgentdMemoryPhysicalAdaptersV1 + 'static>(
+        &self, cwd: PathBuf, query: String, limit: u16, adapters: Arc<A>,
+        original: crate::prompt_runtime::PromptContextObservation,
+    ) -> Result<Arc<dyn ObjectiveMemoryInputSourceFactoryV1>, AgentdError> {
+        if !cwd.is_absolute() || query.is_empty() || query.len() > 2048 || !(1..=4).contains(&limit) {
+            return Err(invalid("canonical physical Memory source factory bounds"));
+        }
+        original.revalidate().map_err(invalid)?;
+        source_now(self)?;
+        Ok(Arc::new(PhysicalSourceFactory {
+            source: self.clone(), cwd, query, limit, adapters, canonical_prompt: Some(original),
+        }))
     }
 }
 
@@ -45,7 +62,8 @@ impl<A: AgentdMemoryPhysicalAdaptersV1 + 'static> ObjectiveMemoryInputSourceFact
         -> Result<Arc<dyn EphemeralModelInputContributor>, ModelProviderPolicyError>
     {
         let scope = AgentdMemoryPhysicalScopeV1 { thread_id: thread_id.to_owned(), turn_id: turn_id.to_owned(), cwd: self.cwd.clone() };
-        let input = self.source.physical_input(scope, self.query.clone(), self.limit, self.adapters.clone()).map_err(model_error)?;
+        let mut input = self.source.physical_input(scope, self.query.clone(), self.limit, self.adapters.clone()).map_err(model_error)?;
+        input.canonical_prompt = self.canonical_prompt.clone();
         Ok(Arc::new(input))
     }
 }
