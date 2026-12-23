@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.learn.baselines.dependencies.v1",
+  "status": "STATIC_LOCK_NO_PACKAGE_IMPORT",
+  "python": {
+    "bytes": 7477160,
+    "path": "/usr/bin/python3.14",
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+    "version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]"
+  },
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "installed_packages": [
+    {
+      "name": "numpy",
+      "version": "2.3.5",
+      "root": "/usr/lib/python3/dist-packages/numpy",
+      "manifest_path": "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/installed-lock-v2/NUMPY_FILES.json",
+      "manifest_bytes": 236179,
+      "manifest_sha256": "235b75190b362d21cd1beddd4c5dec3a5f933e2fa2147a06c547f53fa9012977"
+    },
+    {
+      "name": "scipy",
+      "version": "1.16.3",
+      "root": "/usr/lib/python3/dist-packages/scipy",
+      "manifest_path": "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/installed-lock-v2/SCIPY_FILES.json",
+      "manifest_bytes": 438544,
+      "manifest_sha256": "a8cc7d826ac41be99702f184b157936003c815397e953a51b82fb40d409704e4"
+    }
+  ],
+  "installed_lock_result_sha256": "f1b6af243ec5b342c227aa637671ac4dddfdf28a823afb69ca59c1a2eaf8508f",
+  "autograd_wheel": {
+    "name": "autograd",
+    "version": "1.9.1",
+    "path": "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/dependency-admission-v1/autograd-1.9.1-py3-none-any.whl",
+    "bytes": 54387,
+    "sha256": "b788bae3fa010cbffb4cfb7b8ba2a3f0daa6072a8506da6164c779fe9cf3e05a",
+    "official_url": "https://files.pythonhosted.org/packages/6e/ce/8c98e6604bb1ec9d03c8493c328185b69bb7533fe08f3640f0f3641bd9d1/autograd-1.9.1-py3-none-any.whl",
+    "official_version_json": "https://pypi.org/pypi/autograd/1.9.1/json",
+    "official_version_json_sha256": "e1e493d032729c0eee891983d8c6e88da47732fb6816930caa7c8c594c435c13",
+    "members": 41,
+    "members_manifest_sha256": "63e1962cec644a363e85e45fc54b28b3f801f0c1a55fcf7d9e882c355a02a530"
+  },
+  "thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "activation": "Isolated Python -I -B. Reviewed runner adds only its pinned source directory, then dependency_guard.activate before any NumPy/SciPy/Autograd or fixed_schedule import. Wheel is added to this process only; no global install.",
+  "runtime_native_scope": "Installed package files and exact directory-link targets are pinned. External OS/BLAS shared object identities are observed after the first explicitly authorized synthetic import/solve and must be retained/frozen before any HAR execution. No current claim of complete pre-import transitive ELF closure.",
+  "prior_metadata_lock_failure_retained": {
+    "path": "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/installed-lock-v1/LOCK_RESULT.json",
+    "sha256": "863d2188d1da32e3ab6adc12c7cf1bd6910fef2f8bfbe1e72958adc9e8f0e9a1"
+  },
+  "actual_package_imports": 0,
+  "synthetic_solver_calls": 0,
+  "task_data_reads": 0,
+  "training_runs": 0,
+  "reader_calls": 0,
+  "hia_f0_calls": 0
+}
