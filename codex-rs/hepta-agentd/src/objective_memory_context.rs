@@ -31,6 +31,14 @@ use crate::ObjectiveMemoryCandidatesV1;
 use super::AgentdOwnedMemoryCandidatesV1;
 use super::unavailable;
 
+#[path = "objective_memory_physical.rs"]
+mod physical;
+pub use physical::AgentdMemoryPhysicalAdaptersV1;
+pub use physical::AgentdMemoryPhysicalEvidenceV1;
+pub use physical::AgentdMemoryPhysicalInputV1;
+pub use physical::AgentdMemoryPhysicalMaterialsV1;
+pub use physical::AgentdMemoryPhysicalScopeV1;
+
 /// The host's existing Context admission and value for one exact owner record.
 /// The adapter does not choose defaults or infer utility from retrieval rank.
 pub struct AgentdMemoryContextAdmissionV1 {

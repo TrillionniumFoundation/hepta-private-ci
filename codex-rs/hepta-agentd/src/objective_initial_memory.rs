@@ -20,6 +20,11 @@ use super::AgentdState;
 #[path = "objective_memory_context.rs"]
 mod context;
 pub use context::AgentdCompiledMemoryContextV1;
+pub use context::AgentdMemoryPhysicalAdaptersV1;
+pub use context::AgentdMemoryPhysicalEvidenceV1;
+pub use context::AgentdMemoryPhysicalInputV1;
+pub use context::AgentdMemoryPhysicalMaterialsV1;
+pub use context::AgentdMemoryPhysicalScopeV1;
 pub use context::AgentdMemoryContextAdmissionV1;
 pub use context::AgentdMemoryContextRevalidationV1;
 pub use context::AgentdSerializedMemoryContextV1;
