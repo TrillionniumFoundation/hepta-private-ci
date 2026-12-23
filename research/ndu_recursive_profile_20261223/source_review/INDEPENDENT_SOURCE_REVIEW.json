@@ -1,0 +1,78 @@
+{
+  "schema": "recursive-NDU-profile-independent-source-review-v1",
+  "source_manifest_sha256": "8067c40a1bf180d9a1403c0ca4fd13e7be21441e3d902416d508d680b98e1d3b",
+  "source_manifest_bytes": 863,
+  "scope": "Read-only complete four-file source review. No import, candidate call, synthetic qualification, CE backend, LP, model, bank or actual outcome read.",
+  "files": {
+    "recursive_profile.py": {
+      "bytes": 8473,
+      "sha256": "0c303af8e214d1f71133cb8b18c20bb1187251f4edf04a6c5c06f4fbd726c874"
+    },
+    "qualify_recursive_profile.py": {
+      "bytes": 10196,
+      "sha256": "4e57f0581ee68e97d9581ee917f2d524470b00cdf40ac8067b5d51a4734663b5"
+    },
+    "PROTOCOL.json": {
+      "bytes": 4436,
+      "sha256": "21ce3d49a2b3ff1dde120c260425e02e868fde2de04ac6adcab4febbed16f188"
+    },
+    "DESIGN_ZH.md": {
+      "bytes": 20357,
+      "sha256": "6634aca7085bf04ad01663291ebcdb0aa2bced3b3f39f898e9e2d9a6b6bde084"
+    }
+  },
+  "decision": "GO_source_only_no_blocking_finding",
+  "checks": [
+    {
+      "name": "affine_implicit_profile",
+      "finding": "gamma=1/(1+h*delta)>0 and c=gamma*h*f solve the declared affine implicit equation without requiring h*delta<1; the code validates h>0, delta>=0 and bounded exact Fraction inputs."
+    },
+    {
+      "name": "effective_risk_transform",
+      "finding": "lambda=kappa/gamma gives M_s=exp(-lambda_s*c_s) sum_e p_e exp(-kappa_s*r_e) M_child^(kappa_s*beta_e/lambda_child). Root equality lambda_s=lambda_0 and every continuing-edge exponent one are checked exactly, not inferred from one global risk field."
+    },
+    {
+      "name": "physical_terminal_scope",
+      "finding": "The same unaugmented physical terminal graph is claimed only when clock-compatible and every continuing c+gamma*r is zero. Nonzero running values require a separately qualified accumulated-reward/information-state treatment. Current eta1 scope additionally fixes all kappa=gamma=1, cash=0, continuing reward=0/discount=1 and terminal reward in [-1,1]."
+    },
+    {
+      "name": "nonaffine_count16_example",
+      "finding": "For the two equally likely roots, M(p)=1-p/2+p^2/8 at p=1/16,2/16,3/16 gives 1985/2048,1924/2048,1865/2048 and midpoint defect 1/2048. Full physical occupancy is affine across these three policies, so the declared recursive moment cannot have fixed linear terminal coefficients there. This does not prove an optimizer reversal or impossibility of other transforms."
+    },
+    {
+      "name": "information_resolution",
+      "finding": "Revealed and unresolved conditional information trees give moments 5/8 and 9/16 while sharing the same marginal terminal reward. The document correctly treats this as an information-tree distinction, separate from the fixed-occupancy midpoint argument."
+    },
+    {
+      "name": "positive_floor_bellman_scope",
+      "finding": "With fixed future values and no global coupled constraints, the local positive-floor linear objective attains an extreme count16 table (12,1,1,1,1). No shared-neural optimum or constrained greedy optimality is claimed."
+    },
+    {
+      "name": "gradient_formula",
+      "finding": "The differential, continuation multiplier gamma*w*beta, probability term, kappa derivative (E_w X-CE)/kappa and normalized-logit derivative (p-w)/kappa have the stated signs. Soft surrogate and actual serialized objective are explicitly separated."
+    },
+    {
+      "name": "exact_integer_embedding",
+      "finding": "LCM of 16 and every reduced denominator preserves all rows exactly; counts sum to M and satisfy 16*n>=M. Bound M<=2^32-16 is explicit. The A/B rows map to M48 counts (29,3,3,3,10) and (3,3,3,3,36), yielding aggregate first-action mass 1/3. No rounding, RNG, hardware execution or neural realizability is claimed."
+    },
+    {
+      "name": "immutable_profile_validation",
+      "finding": "Entrypoints validate exact frozen dataclass types, tuple containers, Fraction parameters, exact int budget/rank/cost excluding bool, complete normalized conditional menus, strict descending rank, reachable coverage, known successors and positive continuing discount. Symbolic public keys and law-SHA spelling are not treated as actual public-observation/provenance certification."
+    },
+    {
+      "name": "prospective_qualification_scope",
+      "finding": "All 11 planned groups and 11 expected rejections are accounted for in code and protocol, including the exact M48/ABI case and ten malformed-profile cases. Symbolic log(2) examples evaluate rational moment identities only; zero-reward clock fixtures are not represented as a CE solver test. The qualifier retains source/case/exception prefixes but correctly requires a separate complete native/archival outer gate."
+    }
+  ],
+  "excluded_claims": [
+    "Qualification passed",
+    "Actual source/bank admission",
+    "General recursive CE backend implemented",
+    "General continuous Duffie-Epstein or BSDE convergence",
+    "LP applicable to arbitrary recursive NDU",
+    "HIA or random-source qualification",
+    "Unseen-input generalization",
+    "Shared neural policy can implement every public table"
+  ],
+  "review_method": "Manual mathematical and full-source review; exact file sizes and SHA256 values returned by full H reads were matched to the frozen manifest. No source AST was executed or imported in this review."
+}
