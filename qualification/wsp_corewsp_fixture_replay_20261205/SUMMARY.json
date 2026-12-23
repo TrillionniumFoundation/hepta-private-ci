@@ -1,0 +1,182 @@
+{
+  "author_build_calls": 18,
+  "author_commit": "996acb066e45753a0e597afefd0709a8b194ee98",
+  "author_pinned_environment": false,
+  "author_versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "pyarrow": "26.0.1",
+    "python": "3.13.12",
+    "scipy": "1.18.1"
+  },
+  "build_row_instances": 22495,
+  "forward_batches": 21,
+  "fresh_blind_evaluation": false,
+  "gradient_steps": 0,
+  "independent_check_count": 406,
+  "independent_result_sha256": "a229c8baa028fb4d6f839568914715297c51940f447dc3eacf31819485c5a11e",
+  "independent_wall_seconds": 0.09815618401626125,
+  "journal_records": 78,
+  "network_weight_bias_values": 290,
+  "new_agent_calls": 0,
+  "numerical_optimizer_calls": 0,
+  "observed_versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "pyarrow": "26.0.1",
+    "python": "3.14.4",
+    "scipy": "1.16.3"
+  },
+  "outer_test_rows": 0,
+  "plan_sha256": "cafb9f2bcaa11d5278929247f28457051704c68e279b51a4040dde1c193b607b",
+  "prediction_independently_recomputed_from_features": false,
+  "preprocessing_values": 179,
+  "primary_result_sha256": "0291b072ac1fd134a72308df92b4a331b60abcb8597451562847527049d7d276",
+  "replay_cpu_seconds": 1.1812527240000001,
+  "replay_peak_rss_kib": 200980,
+  "replay_wall_seconds": 2.7616402420098893,
+  "schema": "corewsp.publication.summary.v1",
+  "scored_row_instances": 13497,
+  "status": "COMPLETE_FIXED_MENU",
+  "tasks": [
+    {
+      "cv_auc": 0.750309877955759,
+      "cv_auc_exact_mean": "31477/41952",
+      "development_rows": 499,
+      "fold_auc": [
+        0.78125,
+        0.7453399122807017,
+        0.7214912280701754,
+        0.7754934210526315,
+        0.727974828375286
+      ],
+      "full_development_logit_comparison": {
+        "count": 499,
+        "dtype": "float64",
+        "max_abs": 0.0,
+        "max_rel_at_nonzero_reference": 0.0,
+        "portable_allclose": true,
+        "shape": [
+          499
+        ],
+        "shape_equal": true,
+        "unequal_words": 0,
+        "word_equal": true,
+        "zero_reference_max_abs": 0.0
+      },
+      "name": "blood-transfusion-service-center_split4",
+      "network": {
+        "depth": 2,
+        "hidden_widths": [
+          19
+        ],
+        "input_width": 9,
+        "nonzero": 106,
+        "params": 210,
+        "pre_values": 55
+      },
+      "original_round": 3,
+      "parameter_words_unequal": 0,
+      "pooled_auc_exact": "67527/90440",
+      "pooled_oof_auc": 0.7466497125165856,
+      "portable_author_checks_passed": true,
+      "positive_count": 119,
+      "preprocessing_canonical_equal": true,
+      "preprocessing_equal": true,
+      "strict_checks_passed": true
+    },
+    {
+      "cv_auc": 0.9267693756411562,
+      "cv_auc_exact_mean": "47339009/51079600",
+      "development_rows": 3333,
+      "fold_auc": [
+        0.9105263157894737,
+        0.9574468085106383,
+        0.8723404255319149,
+        0.9414893617021277,
+        0.9520439666716263
+      ],
+      "full_development_logit_comparison": {
+        "count": 3333,
+        "dtype": "float64",
+        "max_abs": 0.0,
+        "max_rel_at_nonzero_reference": 0.0,
+        "portable_allclose": true,
+        "shape": [
+          3333
+        ],
+        "shape_equal": true,
+        "unequal_words": 0,
+        "word_equal": true,
+        "zero_reference_max_abs": 0.0
+      },
+      "name": "churn_split4",
+      "network": {
+        "depth": 2,
+        "hidden_widths": [
+          3
+        ],
+        "input_width": 9,
+        "nonzero": 19,
+        "params": 34,
+        "pre_values": 34
+      },
+      "original_round": 2,
+      "parameter_words_unequal": 0,
+      "pooled_auc_exact": "1226341/1348002",
+      "pooled_oof_auc": 0.9097471665472306,
+      "portable_author_checks_passed": true,
+      "positive_count": 471,
+      "preprocessing_canonical_equal": true,
+      "preprocessing_equal": true,
+      "strict_checks_passed": true
+    },
+    {
+      "cv_auc": 0.7711130176161062,
+      "cv_auc_exact_mean": "674107/874200",
+      "development_rows": 667,
+      "fold_auc": [
+        0.8297872340425532,
+        0.7276595744680852,
+        0.7553763440860215,
+        0.7760752688172043,
+        0.7666666666666667
+      ],
+      "full_development_logit_comparison": {
+        "count": 667,
+        "dtype": "float64",
+        "max_abs": 0.0,
+        "max_rel_at_nonzero_reference": 0.0,
+        "portable_allclose": true,
+        "shape": [
+          667
+        ],
+        "shape_equal": true,
+        "unequal_words": 0,
+        "word_equal": true,
+        "zero_reference_max_abs": 0.0
+      },
+      "name": "credit-g_split4",
+      "network": {
+        "depth": 2,
+        "hidden_widths": [
+          1
+        ],
+        "input_width": 43,
+        "nonzero": 46,
+        "params": 46,
+        "pre_values": 90
+      },
+      "original_round": 1,
+      "parameter_words_unequal": 0,
+      "pooled_auc_exact": "17979/23350",
+      "pooled_oof_auc": 0.7699785867237687,
+      "portable_author_checks_passed": true,
+      "positive_count": 467,
+      "preprocessing_canonical_equal": true,
+      "preprocessing_equal": true,
+      "strict_checks_passed": true
+    }
+  ],
+  "unique_development_rows": 4499
+}

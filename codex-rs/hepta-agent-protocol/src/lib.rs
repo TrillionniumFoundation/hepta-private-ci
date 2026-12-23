@@ -6,6 +6,8 @@ mod authbus;
 mod capabilities;
 mod evidence;
 pub mod frozen_credit;
+mod memory_cell;
+mod objective_history;
 pub use authbus::AuthBusObjectiveBody;
 pub use authbus::AuthBusObjectiveIngress;
 pub use authbus::AuthBusTextBody;
@@ -16,6 +18,7 @@ pub use authbus::ObjectiveRunAdmission;
 pub use authbus::ObjectiveStartOutcome;
 pub use capabilities::AGENTD_CAPABILITY_AUTOMATION_CALENDAR_V2;
 pub use capabilities::AGENTD_CAPABILITY_AUTOMATION_EXTERNAL_EFFECT;
+pub use capabilities::AGENTD_CAPABILITY_AUTOMATION_LIST_PAGE_V1;
 pub use capabilities::AGENTD_CAPABILITY_CANONICAL_INTELLIGENCE_V1;
 pub use capabilities::AGENTD_CAPABILITY_SCHEMA_VERSION;
 pub use capabilities::AgentdCapability;
@@ -29,6 +32,16 @@ pub use evidence::KernelEvidenceResult;
 pub use evidence::KernelEvidenceVerifyV1;
 pub use evidence::MAX_KERNEL_EVIDENCE_ENVELOPE_BYTES;
 pub use evidence::MAX_KERNEL_EVIDENCE_REQUIRED_ROLES;
+pub use memory_cell::MemoryCellReadIngress;
+pub use memory_cell::MemoryCellReadSnapshot;
+pub use memory_cell::MemoryCellReadState;
+pub use memory_cell::MemoryCellRole;
+pub use objective_history::ObjectiveAdmissionOutcome;
+pub use objective_history::ObjectiveAdmissionPublication;
+pub use objective_history::ObjectiveAdmissionQuery;
+pub use objective_history::ObjectiveAdmissionUnknownReason;
+pub use objective_history::ObjectiveJournalAnchor;
+pub use objective_history::ObjectivePublicationOutcome;
 
 use std::path::PathBuf;
 
@@ -37,8 +50,10 @@ use codex_hepta_automation::AutomationCalendarScheduleV2;
 use codex_hepta_automation::AutomationMissedRunPolicy;
 use codex_hepta_automation::AutomationOverlapPolicy;
 use codex_hepta_automation::AutomationTask;
+use codex_hepta_automation::AutomationTaskCursorV1;
 use codex_hepta_automation::AutomationTaskDraft;
 use codex_hepta_automation::AutomationTaskId;
+use codex_hepta_automation::AutomationTaskPageV1;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_contracts::SignedFinalUseGrant;
@@ -52,6 +67,10 @@ pub const AGENTD_CONTROL_SCHEMA_VERSION: u32 = 2;
 /// runtime yet; it gives a future host/supervisor seam one strict wire shape.
 pub const HOST_TURN_AUTHORITY_BINDING_SCHEMA_VERSION: u32 = 1;
 pub const MAX_CONTROL_FRAME_BYTES: u64 = 65_536;
+pub const MAX_AUTOMATION_LIST_PAGE_BYTES: usize = 60 * 1024;
+/// Maximum JSON-encoded String length, including quotes, for a dev native
+/// record. Reserves 8KiB for the complete receipt/envelope and final newline.
+pub const MAX_DEV_NATIVE_RECORD_JSON_STRING_BYTES: usize = 57_344;
 pub const MAX_AUTOMATION_EFFECT_WIRE_BYTES: usize = 24 * 1024;
 /// Maximum serialized cognitive context accepted by both Agentd and the final model consumer.
 pub const MAX_COGNITIVE_CONTEXT_BYTES: usize = 8 * 1024;
@@ -339,7 +358,7 @@ impl AgentdRequest {
             method: AgentdMethod::AutomationExecuteEffect {
                 intent,
                 wire_payload_hex,
-                signed_grant,
+                signed_grant: Box::new(signed_grant),
                 command_id,
             },
         }
@@ -370,6 +389,20 @@ impl AgentdRequest {
             request_id,
             spawn_generation,
             method: AgentdMethod::AutomationList { limit },
+        }
+    }
+
+    pub fn automation_list_page_v1(
+        request_id: u64,
+        spawn_generation: u64,
+        limit: u16,
+        after: Option<AutomationTaskCursorV1>,
+    ) -> Self {
+        Self {
+            schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+            request_id,
+            spawn_generation,
+            method: AgentdMethod::AutomationListPageV1 { limit, after },
         }
     }
 
@@ -572,6 +605,16 @@ impl AgentdRequest {
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
 pub enum AgentdMethod {
+    MemoryCellReadStart {
+        request: crate::MemoryCellReadIngress,
+    },
+    MemoryCellReadStatus {
+        invocation_id: String,
+    },
+    /// Explicit development owner record path. The bytes are not a live witness.
+    DevNativeRecordRemember {
+        record_json: String,
+    },
     Capabilities,
     Health,
     Lifecycle,
@@ -581,10 +624,16 @@ pub enum AgentdMethod {
     ObjectiveStart {
         request: AuthBusObjectiveIngress,
     },
+    ObjectiveAdmission {
+        query: ObjectiveAdmissionQuery,
+    },
     AuthBusText {
         request: AuthBusTextIngress,
     },
     AuthBusTextStatus {
+        delivery_id: String,
+    },
+    AuthBusTextLookup {
         delivery_id: String,
     },
     KernelEvidenceAppend {
@@ -652,13 +701,17 @@ pub enum AgentdMethod {
     AutomationExecuteEffect {
         intent: AuthorizedEffectIntent,
         wire_payload_hex: String,
-        signed_grant: SignedFinalUseGrant,
+        signed_grant: Box<SignedFinalUseGrant>,
         command_id: String,
     },
     AutomationReconcileEffect {
         run_id: String,
         step_id: String,
         attempt: u32,
+    },
+    AutomationListPageV1 {
+        limit: u16,
+        after: Option<AutomationTaskCursorV1>,
     },
     AutomationList {
         limit: u16,
@@ -714,11 +767,56 @@ pub enum AutomationEffectReconcileState {
     ProvenAbsent,
 }
 
+/// Current read-only Chain observation attached to an already-owned effect.
+///
+/// This is not a provider acknowledgement, final-use token, confirmation/finality
+/// certificate, or proof that another peer did not receive the packet.  It exists
+/// so callers can distinguish an irreversible local submit fact from current
+/// active-chain state after a reorganization.
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct AutomationEffectChainObservation {
+    pub schema_version: u32,
+    pub block_id: String,
+    pub stored_exact: bool,
+    pub block_height: Option<u64>,
+    pub block_chainwork_hex: Option<String>,
+    pub active_tip: String,
+    pub active_tip_height: u64,
+    pub active_tip_chainwork_hex: String,
+    pub active_chain_member: bool,
+    pub active_depth: Option<u64>,
+    pub active_work_depth_hex: Option<String>,
+    pub active_membership_sql_lookups: Option<u64>,
+    pub active_membership_sql_budget: u64,
+    /// Signed local confirmation policy result. This never represents
+    /// consensus finality, execution authority, or model-install authority.
+    pub confirmation_policy_min_depth: u64,
+    pub confirmation_policy_min_work_depth_hex: String,
+    pub confirmation_policy_satisfied: bool,
+    /// Exact durable provider-effect occurrence whose original wire bytes were
+    /// used for this observation. Older responses may omit this binding.
+    #[serde(default)]
+    pub provider_effect_key: Option<String>,
+    /// SHA-256 of the exact durable provider wire bytes used by packet-status.
+    /// This is an effect binding only; it grants no selection or final-use authority.
+    #[serde(default)]
+    pub payload_sha256: Option<String>,
+    pub owner_generation: u64,
+    pub local_target_only: bool,
+    pub global_absence_authority: bool,
+    pub confirmation_authority: bool,
+    pub finality_authority: bool,
+    pub execution_authority: bool,
+}
+
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct AutomationEffectReconcileSnapshot {
     pub state: AutomationEffectReconcileState,
     pub effect: Option<AutomationEffectSnapshot>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub chain: Option<AutomationEffectChainObservation>,
 }
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -735,6 +833,11 @@ pub struct AgentdResponse {
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
 pub enum AgentdPayload {
+    MemoryCellRead(crate::MemoryCellReadSnapshot),
+    /// Plain serialized owner-approved record and receipt; never a mutation cap.
+    DevNativeRecordStored {
+        record: serde_json::Value,
+    },
     Capabilities(AgentdCapabilitySet),
     Health(HealthSnapshot),
     Lifecycle(LifecycleSnapshot),
@@ -742,6 +845,9 @@ pub enum AgentdPayload {
     Drain(DrainSnapshot),
     SessionIngress(SessionIngress),
     ObjectiveRun(ObjectiveRunAdmission),
+    ObjectiveAdmission {
+        outcome: ObjectiveAdmissionOutcome,
+    },
     ObjectiveConflict {
         run_id: String,
         conflict_digest: String,
@@ -749,6 +855,10 @@ pub enum AgentdPayload {
     CognitiveContext(CognitiveContextSnapshot),
     CognitiveContextRevalidated(CognitiveContextRevalidation),
     AuthBusTextStatus(AuthBusTextStatus),
+    AuthBusTextLookup {
+        delivery_id: String,
+        status: Option<AuthBusTextStatus>,
+    },
     KernelEvidenceResult(KernelEvidenceResult),
     Events(EventBatch),
     RunReceipt(AgentRunReceipt),
@@ -759,6 +869,7 @@ pub enum AgentdPayload {
     AutomationTask(AutomationTask),
     AutomationEffect(AutomationEffectSnapshot),
     AutomationEffectReconcile(AutomationEffectReconcileSnapshot),
+    AutomationTasksPageV1(AutomationTaskPageV1),
     AutomationTasks {
         tasks: Vec<AutomationTask>,
     },
@@ -1030,7 +1141,8 @@ mod tests {
 
     #[test]
     fn capabilities_endpoint_is_additive_and_bounded() {
-        let request = AgentdRequest::capabilities(1, 1);
+        let request =
+            AgentdRequest::capabilities(/*request_id*/ 1, /*spawn_generation*/ 1);
         let bytes = serde_json::to_vec(&request).expect("serialize capabilities request");
         assert!(bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
@@ -1073,7 +1185,7 @@ mod tests {
                 read_digest: snapshot.read_digest.clone(),
                 omitted_records: snapshot.omitted_records,
                 items: snapshot.items.clone(),
-                plan: snapshot.plan.clone(),
+                plan: snapshot.plan,
             },
         };
         let bytes = serde_json::to_vec(&request).expect("serialize revalidation request");
@@ -1086,7 +1198,7 @@ mod tests {
 
     #[test]
     fn health_wire_round_trip_is_strict_and_bounded() {
-        let request = AgentdRequest::health(7, 11);
+        let request = AgentdRequest::health(/*request_id*/ 7, /*spawn_generation*/ 11);
         let request_bytes = serde_json::to_vec(&request).expect("serialize request");
         assert!(request_bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
@@ -1125,12 +1237,14 @@ mod tests {
             "019153a4-3088-7e03-a56a-9b1964f75ddd",
             "x".repeat(32 * 1024),
             codex_hepta_automation::AutomationSchedule::Once,
-            123,
-            100,
+            /*first_run_at_ms*/ 123,
+            /*created_at_ms*/ 100,
         );
         draft.task_id =
             AutomationTaskId::parse("019153a4-3088-7000-a56a-9b1964f75001").expect("task id");
-        let request = AgentdRequest::automation_create(9, 3, draft);
+        let request = AgentdRequest::automation_create(
+            /*request_id*/ 9, /*spawn_generation*/ 3, draft,
+        );
         let bytes = serde_json::to_vec(&request).expect("serialize request");
         assert!(bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
@@ -1157,14 +1271,14 @@ mod tests {
             },
         };
         let calendar = AgentdRequest::automation_create_calendar_v2(
-            10,
-            3,
+            /*request_id*/ 10,
+            /*spawn_generation*/ 3,
             AutomationTaskDraft::new(
                 "019153a4-3088-7e03-a56a-9b1964f75ddd",
                 "calendar task",
                 codex_hepta_automation::AutomationSchedule::Once,
-                123,
-                100,
+                /*first_run_at_ms*/ 123,
+                /*created_at_ms*/ 100,
             ),
             schedule,
             codex_hepta_automation::AutomationMissedRunPolicy::Coalesce,
@@ -1215,25 +1329,76 @@ mod tests {
             .iter()
             .flat_map(|byte| format!("{byte:02x}").chars().collect::<Vec<_>>())
             .collect::<String>();
+        // Retain the original by-value wire layout independently of enum storage.
+        #[derive(Serialize)]
+        struct UnboxedEffectMethod {
+            #[serde(rename = "type")]
+            kind: &'static str,
+            intent: AuthorizedEffectIntent,
+            wire_payload_hex: String,
+            signed_grant: SignedFinalUseGrant,
+            command_id: String,
+        }
+        #[derive(Serialize)]
+        struct UnboxedEffectRequest {
+            schema_version: u32,
+            request_id: u64,
+            spawn_generation: u64,
+            method: UnboxedEffectMethod,
+        }
+        let original_bytes = serde_json::to_vec(&UnboxedEffectRequest {
+            schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+            request_id: 11,
+            spawn_generation: 3,
+            method: UnboxedEffectMethod {
+                kind: "automation_execute_effect",
+                intent: intent.clone(),
+                wire_payload_hex: wire_payload_hex.clone(),
+                signed_grant: signed_grant.clone(),
+                command_id: "effect-command".to_string(),
+            },
+        })
+        .expect("serialize original by-value effect layout");
+        let signed_grant_wire =
+            serde_json::to_value(&signed_grant).expect("serialize effect grant");
         let request = AgentdRequest::automation_execute_effect(
-            11,
-            3,
+            /*request_id*/ 11,
+            /*spawn_generation*/ 3,
             intent,
             wire_payload_hex,
             signed_grant,
             "effect-command".to_string(),
         );
         let bytes = serde_json::to_vec(&request).expect("serialize effect request");
+        assert_eq!(
+            bytes, original_bytes,
+            "heap placement must preserve wire bytes"
+        );
+        assert!(
+            std::mem::size_of::<AgentdMethod>() < 512,
+            "control envelope variant must not inline giant signed grants"
+        );
+        let method_wire = serde_json::to_value(&request.method).expect("serialize effect method");
+        assert_eq!(method_wire["type"], "automation_execute_effect");
+        assert_eq!(method_wire["signed_grant"], signed_grant_wire);
         assert!(bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
             serde_json::from_slice::<AgentdRequest>(&bytes).expect("parse effect request"),
             request
         );
 
+        let mut unknown = serde_json::to_value(&request).expect("effect JSON");
+        unknown["method"]["unexpected"] = serde_json::json!(true);
+        assert!(serde_json::from_value::<AgentdRequest>(unknown).is_err());
+        let mut missing_grant = serde_json::to_value(&request).expect("effect JSON");
+        missing_grant["method"]["signed_grant"] = serde_json::Value::Null;
+        assert!(serde_json::from_value::<AgentdRequest>(missing_grant).is_err());
+
         let response =
             AgentdPayload::AutomationEffectReconcile(AutomationEffectReconcileSnapshot {
                 state: AutomationEffectReconcileState::Indeterminate,
                 effect: None,
+                chain: None,
             });
         let response_bytes = serde_json::to_vec(&response).expect("serialize effect response");
         assert_eq!(
@@ -1249,6 +1414,7 @@ mod tests {
         let expected = AutomationEffectReconcileSnapshot {
             state: AutomationEffectReconcileState::Indeterminate,
             effect: None,
+            chain: None,
         };
         assert_eq!(
             serde_json::from_str::<AutomationEffectReconcileSnapshot>(wire)
@@ -1256,24 +1422,63 @@ mod tests {
             expected,
         );
 
-        let with_chain = r#"{"state":"indeterminate","effect":null,"chain":null}"#;
+        let with_chain = r#"{"state":"indeterminate","effect":null,"unsupported_chain":null}"#;
         let error = serde_json::from_str::<AutomationEffectReconcileSnapshot>(with_chain)
             .expect_err("an unsupported chain field must not be silently ignored");
         assert!(
-            error.to_string().contains("unknown field `chain`"),
+            error
+                .to_string()
+                .contains("unknown field `unsupported_chain`"),
             "{error}"
         );
+    }
+
+    #[test]
+    fn effect_reconcile_supports_typed_optional_chain_and_rejects_unknown_fields() {
+        let wire = r#"{"state":"indeterminate","effect":null}"#;
+        let expected = AutomationEffectReconcileSnapshot {
+            state: AutomationEffectReconcileState::Indeterminate,
+            effect: None,
+            chain: None,
+        };
+        assert_eq!(
+            serde_json::from_str::<AutomationEffectReconcileSnapshot>(wire)
+                .expect("parse the current reconcile snapshot"),
+            expected,
+        );
+        assert_eq!(
+            serde_json::to_string(&expected).expect("serialize legacy shape"),
+            wire
+        );
+
+        let with_chain = r#"{"state":"indeterminate","effect":null,"chain":null}"#;
+        assert_eq!(
+            serde_json::from_str::<AutomationEffectReconcileSnapshot>(with_chain)
+                .expect("parse an explicitly absent optional observation"),
+            expected,
+        );
+        let unknown = r#"{"state":"indeterminate","effect":null,"unsupported_chain":null}"#;
+        let error = serde_json::from_str::<AutomationEffectReconcileSnapshot>(unknown)
+            .expect_err("unknown fields must not be silently ignored");
+        assert!(
+            error
+                .to_string()
+                .contains("unknown field `unsupported_chain`"),
+            "{error}"
+        );
+        let malformed = r#"{"state":"indeterminate","effect":null,"chain":{}}"#;
+        assert!(serde_json::from_str::<AutomationEffectReconcileSnapshot>(malformed).is_err());
     }
 
     #[test]
     fn memory_federation_control_is_typed_strict_and_bounded() {
         let consumer = AgentId::parse("019153a4-3088-7e03-a56a-9b1964f75dd3").expect("consumer id");
         let grant = AgentdRequest::memory_federation_grant(
-            10,
-            3,
+            /*request_id*/ 10,
+            /*spawn_generation*/ 3,
             consumer,
             MemoryFederationScopeKind::WorkspacePrivate,
-            3_600,
+            /*lifetime_seconds*/ 3_600,
         );
         let grant_bytes = serde_json::to_vec(&grant).expect("serialize grant");
         assert!(grant_bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
@@ -1285,7 +1490,11 @@ mod tests {
         let capability_id =
             MemoryFederationCapabilityId::parse(format!("federation:v1:{}", "a".repeat(64)))
                 .expect("capability id");
-        let revoke = AgentdRequest::memory_federation_revoke(11, 3, capability_id);
+        let revoke = AgentdRequest::memory_federation_revoke(
+            /*request_id*/ 11,
+            /*spawn_generation*/ 3,
+            capability_id,
+        );
         let revoke_bytes = serde_json::to_vec(&revoke).expect("serialize revoke");
         assert!(revoke_bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
@@ -1312,7 +1521,11 @@ mod tests {
             fence_digest: "7".repeat(64),
             deadline_ms: 9_999,
         };
-        let start = AgentdRequest::run_start(12, 3, snapshot.clone());
+        let start = AgentdRequest::run_start(
+            /*request_id*/ 12,
+            /*spawn_generation*/ 3,
+            snapshot.clone(),
+        );
         let start_bytes = serde_json::to_vec(&start).expect("serialize run start");
         assert!(start_bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
@@ -1333,7 +1546,10 @@ mod tests {
             context_digest: "5".repeat(64),
             compilation_receipt_digest: "6".repeat(64),
         };
-        let attach = AgentdRequest::run_attach_context(13, 3, 1, attachment);
+        let attach = AgentdRequest::run_attach_context(
+            /*request_id*/ 13, /*spawn_generation*/ 3, /*expected_revision*/ 1,
+            attachment,
+        );
         let attach_bytes = serde_json::to_vec(&attach).expect("serialize attachment");
         assert!(attach_bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
@@ -1342,10 +1558,10 @@ mod tests {
         );
 
         let cancel = AgentdRequest::run_cancel(
-            14,
-            3,
-            snapshot.run_id.clone(),
-            2,
+            /*request_id*/ 14,
+            /*spawn_generation*/ 3,
+            snapshot.run_id,
+            /*expected_revision*/ 2,
             "operator_request".to_string(),
         );
         let cancel_bytes = serde_json::to_vec(&cancel).expect("serialize cancellation");
@@ -1355,7 +1571,12 @@ mod tests {
             cancel
         );
 
-        let release = AgentdRequest::run_release_closed(16, 4, "run.1".to_string(), 10);
+        let release = AgentdRequest::run_release_closed(
+            /*request_id*/ 16,
+            /*spawn_generation*/ 4,
+            "run.1".to_string(),
+            /*expected_revision*/ 10,
+        );
         let release_bytes = serde_json::to_vec(&release).expect("serialize release");
         assert!(release_bytes.len() as u64 <= MAX_CONTROL_FRAME_BYTES);
         assert_eq!(
@@ -1370,11 +1591,11 @@ mod tests {
         let binding = HostTurnAuthorityBinding::new(
             owner,
             "lease:transport-witness",
-            7,
-            11,
-            3,
+            /*authority_epoch*/ 7,
+            /*owner_epoch*/ 11,
+            /*generation*/ 3,
             "fence:transport-witness",
-            1_900_000_000,
+            /*lease_expires_at_unix_seconds*/ 1_900_000_000,
             Sha256Digest::for_bytes(b"transport-head"),
         )
         .expect("valid host authority binding");
@@ -1413,3 +1634,7 @@ mod tests {
 #[cfg(test)]
 #[path = "objective_tests.rs"]
 mod objective_tests;
+
+#[cfg(test)]
+#[path = "automation_effect_chain_tests.rs"]
+mod automation_effect_chain_tests;

@@ -1,4 +1,6 @@
 load("//:defs.bzl", "codex_rust_crate")
+load("//bazel/rules/testing:qualification_lease_clock.bzl", "qualification_lease_clock_library")
+load(":joint_generation.bzl", "joint_generation_binary")
 
 codex_rust_crate(
     name = "hepta-infer-worker-host",
@@ -11,10 +13,36 @@ codex_rust_crate(
         "src/sequence_reader_runtime_v1.rs",
     ],
     crate_name = "codex_hepta_infer_worker_host",
+    extra_binaries = ["//codex-rs/cli:codex"],
     integration_compile_data_extra = ["src/final_use_issuer_test_support.rs"],
-    test_data_extra = ["//codex-rs/cli:codex"],
     unit_test_dependency_replacements = {
         "//codex-rs/app-server-client": "//codex-rs/app-server-client:app-server-client-test-lib",
         "//codex-rs/hepta-codex-adapter": "//codex-rs/hepta-codex-adapter:hepta-codex-adapter-test-lib",
     },
+    unit_test_extra_binaries = [
+        "//codex-rs/bwrap:bwrap",
+        "//codex-rs/cli:codex",
+        "//codex-rs/linux-sandbox:codex-linux-sandbox",
+    ],
+)
+
+joint_generation_binary()
+
+# Shared signed protocol fixture for the explicit cross-process Agentd test.
+exports_files(
+    ["src/final_use_issuer_test_support.rs"],
+    visibility = ["//codex-rs/hepta-agentd:__pkg__"],
+)
+
+qualification_lease_clock_library(
+    name = "hepta-infer-worker-host",
+    compile_data = [
+        "src/cell_sequence_input_v1.rs",
+        "src/cell_sequence_reader_v1.rs",
+        "src/model_worker_sequence_v3.rs",
+        "src/sequence_reader_artifact_v1.rs",
+        "src/sequence_reader_provider_v1.rs",
+        "src/sequence_reader_runtime_v1.rs",
+    ],
+    crate_name = "codex_hepta_infer_worker_host",
 )

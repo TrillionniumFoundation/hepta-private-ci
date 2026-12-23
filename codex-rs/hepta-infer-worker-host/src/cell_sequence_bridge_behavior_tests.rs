@@ -131,7 +131,7 @@ async fn cell_deadline_and_queue_are_checked_after_durable_intents_before_arithm
         server.await??;
         assert!(
             control
-                .neuron_feature_record(plan.request())?
+                .neuron_feature_request_record(plan.request())?
                 .expect("original intent")
                 .receipt
                 .is_none()
@@ -303,7 +303,7 @@ async fn cold_pending_recovers_original_two_wal_result_without_reexecution() -> 
     );
     server.await??;
     let original = control
-        .neuron_feature_record(plan.request())?
+        .neuron_feature_request_record(plan.request())?
         .expect("full record")
         .receipt
         .clone()

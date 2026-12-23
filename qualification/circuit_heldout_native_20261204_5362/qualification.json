@@ -1,0 +1,221 @@
+{
+  "profile": "circuit-heldout-recovery-v2-test-v3-native-qualification",
+  "base_commit": "61361a05ab7e5f57e301d2472ac258a83ff66c62",
+  "base_tree": "56200b8084bbf7c3db77c147102a39553fc69ccb",
+  "qualified_input_tree": "e435c690cc14169deb15b4b8956d033a0297625a",
+  "complete_git_inventory_entries": 11786,
+  "source_files": 4,
+  "frozen_documents": 4,
+  "prepare": {
+    "base_commit": "61361a05ab7e5f57e301d2472ac258a83ff66c62",
+    "base_tree": "56200b8084bbf7c3db77c147102a39553fc69ccb",
+    "cache": {
+      "copy_wall_seconds": 0.9357888018712401,
+      "limit_logical_bytes": 536870912,
+      "limit_seconds": 55,
+      "logical_bytes": 129642720,
+      "method": "single independent ordinary file copy under previous own Cargo lock; each regular destination atomically published; no hard links",
+      "source": "/home/qian-qi/hepta-source-set-durable-5362-v1/target"
+    },
+    "elapsed_seconds": 2.9490156930405647,
+    "input_packet_sha256": "c90c226134b8cdc6cc96c29488e6401470504fcc88c710ed409e32942806d704",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)"
+  },
+  "stages": [
+    {
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "command_wall_seconds": 0.37656462704762816,
+      "child_user_cpu_seconds": 0.244842,
+      "child_system_cpu_seconds": 0.11645899999999998,
+      "source_unchanged": false,
+      "changed": [
+        "codex-rs/hepta-neuron/src/cell_edge_heldout.rs",
+        "codex-rs/hepta-neuron/src/cell_edge_heldout_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_edge_heldout_types.rs"
+      ],
+      "job_id": "1a243b34227-e37d-c824",
+      "receipt": "evidence/initial-format.json",
+      "receipt_sha256": "5286c7e6a061f9a9a6910a446166390531f460f7618e60ebc37b666d00256a5f"
+    },
+    {
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "command_wall_seconds": 24.110010626958683,
+      "child_user_cpu_seconds": 21.720896999999997,
+      "child_system_cpu_seconds": 1.579283,
+      "source_unchanged": true,
+      "changed": [],
+      "job_id": "1a243b5b08e-e37d-c846",
+      "receipt": "evidence/initial-fix.json",
+      "receipt_sha256": "9ce7d8b690c6382d025edca878048f2abc2ded8eafcb9f71041524dc00a90744"
+    },
+    {
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "command_wall_seconds": 0.7767510949634016,
+      "child_user_cpu_seconds": 0.24206200000000067,
+      "child_system_cpu_seconds": 0.14003600000000005,
+      "source_unchanged": true,
+      "changed": [],
+      "job_id": "1a243b5b08e-e37d-c846",
+      "receipt": "evidence/pretest-format.json",
+      "receipt_sha256": "c2ba170e1fb2061439d000e5fce9db9662964643ebe1653c1c3dcd94457f544c"
+    },
+    {
+      "command": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked",
+        "--offline",
+        "--lib",
+        "-E",
+        "test(cell_edge::) | test(cell_edge_objective::) | test(cell_edge_selection::) | test(cell_edge_heldout::)",
+        "--test-threads",
+        "2",
+        "--retries",
+        "0"
+      ],
+      "exit_code": 0,
+      "command_wall_seconds": 28.047299899859354,
+      "child_user_cpu_seconds": 21.641219,
+      "child_system_cpu_seconds": 2.0831690000000003,
+      "source_unchanged": true,
+      "changed": [],
+      "job_id": "1a243b6566b-e37d-c853",
+      "receipt": "evidence/test.json",
+      "receipt_sha256": "a4ab04ce88008525cbe2933b3b6e3ee605cf5e8327cdb5599b236f4a2396ceca"
+    },
+    {
+      "command": [
+        "just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "command_wall_seconds": 17.067887007026002,
+      "child_user_cpu_seconds": 13.875111,
+      "child_system_cpu_seconds": 1.191465,
+      "source_unchanged": true,
+      "changed": [],
+      "job_id": "1a243b87768-e37d-c874",
+      "receipt": "evidence/fix.json",
+      "receipt_sha256": "7664a37ac055a0395860d6a2b0093b81ce5d832296440bb3ab9bcfe810a175ae"
+    },
+    {
+      "command": [
+        "just",
+        "fmt",
+        "--base",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "command_wall_seconds": 2.2295729820616543,
+      "child_user_cpu_seconds": 0.27938499999999955,
+      "child_system_cpu_seconds": 0.14579600000000004,
+      "source_unchanged": true,
+      "changed": [],
+      "job_id": "1a243b87768-e37d-c874",
+      "receipt": "evidence/final-format.json",
+      "receipt_sha256": "e4dc77bb31a4cffcda38951d2f984ef935c6ffe865d8f21710075f3aaec61104"
+    }
+  ],
+  "test_summary": {
+    "actual_test_names": [
+      "cell_edge::tests::absent_mismatched_and_oversized_sources_refuse_before_encoding",
+      "cell_edge::tests::direct_path_does_not_call_the_upstream_that_would_refuse",
+      "cell_edge::tests::real_cold_upstream_relu_feeds_the_original_downstream_head",
+      "cell_edge::tests::selection::an_unused_real_edge_is_removed_by_the_declared_exact_tie_rule",
+      "cell_edge::tests::selection::invalid_late_rows_are_rejected_before_any_factory_or_encoder_work",
+      "cell_edge::tests::selection::missing_source_and_failed_fits_keep_all_attempts_and_never_select_partial_success",
+      "cell_edge::tests::selection::original_ridge_and_integer_heads_choose_both_structures_under_declared_prices",
+      "cell_edge::tests::selection::original_row_budget_and_exact_ridge_coefficient_are_checked_before_factory_work",
+      "cell_edge::tests::selection::oversized_upstream_artifact_is_refused_before_factory_and_copy",
+      "cell_edge::tests::wrong_base_width_and_abstaining_upstream_retain_failed_call_costs",
+      "cell_edge_heldout::tests::actual_abstentions_retain_full_outputs_but_never_complete_metrics",
+      "cell_edge_heldout::tests::actual_driver_request_ids_bind_path_row_and_scope_without_changing_predictions",
+      "cell_edge_heldout::tests::cold_three_path_execution_matches_independent_ridge_predictions_and_costs",
+      "cell_edge_heldout::tests::complete_preflight_rejects_late_invalid_rows_overlap_and_frozen_identity_before_factory",
+      "cell_edge_heldout::tests::complete_scope_order_targets_sources_and_exclusions_change_input_binding",
+      "cell_edge_heldout::tests::late_real_backend_failures_keep_every_path_row_and_failed_cost_without_partial_metrics",
+      "cell_edge_heldout::tests::replaced_upstream_and_failed_factory_keep_other_real_attempts_and_not_run_slots",
+      "cell_edge_heldout::tests::same_declared_encoder_with_actual_base_prefix_drift_cannot_form_a_comparison",
+      "cell_edge_objective::tests::exact_objective_uses_declared_sum_units_without_hidden_normalization",
+      "cell_edge_objective::tests::unrepresentable_objective_and_out_of_budget_rows_are_refused",
+      "cell_edge_objective::tests::zero_extra_work_and_declared_coefficient_boundaries_are_exact"
+    ],
+    "expected_test_names": [
+      "cell_edge::tests::absent_mismatched_and_oversized_sources_refuse_before_encoding",
+      "cell_edge::tests::direct_path_does_not_call_the_upstream_that_would_refuse",
+      "cell_edge::tests::real_cold_upstream_relu_feeds_the_original_downstream_head",
+      "cell_edge::tests::selection::an_unused_real_edge_is_removed_by_the_declared_exact_tie_rule",
+      "cell_edge::tests::selection::invalid_late_rows_are_rejected_before_any_factory_or_encoder_work",
+      "cell_edge::tests::selection::missing_source_and_failed_fits_keep_all_attempts_and_never_select_partial_success",
+      "cell_edge::tests::selection::original_ridge_and_integer_heads_choose_both_structures_under_declared_prices",
+      "cell_edge::tests::selection::original_row_budget_and_exact_ridge_coefficient_are_checked_before_factory_work",
+      "cell_edge::tests::selection::oversized_upstream_artifact_is_refused_before_factory_and_copy",
+      "cell_edge::tests::wrong_base_width_and_abstaining_upstream_retain_failed_call_costs",
+      "cell_edge_heldout::tests::actual_abstentions_retain_full_outputs_but_never_complete_metrics",
+      "cell_edge_heldout::tests::actual_driver_request_ids_bind_path_row_and_scope_without_changing_predictions",
+      "cell_edge_heldout::tests::cold_three_path_execution_matches_independent_ridge_predictions_and_costs",
+      "cell_edge_heldout::tests::complete_preflight_rejects_late_invalid_rows_overlap_and_frozen_identity_before_factory",
+      "cell_edge_heldout::tests::complete_scope_order_targets_sources_and_exclusions_change_input_binding",
+      "cell_edge_heldout::tests::late_real_backend_failures_keep_every_path_row_and_failed_cost_without_partial_metrics",
+      "cell_edge_heldout::tests::replaced_upstream_and_failed_factory_keep_other_real_attempts_and_not_run_slots",
+      "cell_edge_heldout::tests::same_declared_encoder_with_actual_base_prefix_drift_cannot_form_a_comparison",
+      "cell_edge_objective::tests::exact_objective_uses_declared_sum_units_without_hidden_normalization",
+      "cell_edge_objective::tests::unrepresentable_objective_and_out_of_budget_rows_are_refused",
+      "cell_edge_objective::tests::zero_extra_work_and_declared_coefficient_boundaries_are_exact"
+    ],
+    "expected_testcases": 21,
+    "failures": 0,
+    "junit_sha256": "73a8338d6200857b2d3855986e80c4be89283c6f19baa4f632e73129dd8dd0bd",
+    "junit_source": "/home/qian-qi/hepta-circuit-heldout-native-5362-v1/source/codex-rs/target/nextest/local/junit.xml",
+    "note": "4 original edge + 6 nested selection + 3 objective + 8 new heldout; all exact names required; no full unrelated package run",
+    "retries": 0,
+    "skipped": 0,
+    "testcases": 21
+  },
+  "final_source_identical_to_tested": true,
+  "tests_rerun_after_fix_fmt": false,
+  "resources": {
+    "cpu_percent": 100,
+    "memory_max_gib": 4,
+    "tasks_max": 128,
+    "stage_timeout_seconds": 300,
+    "gpu": false
+  },
+  "independent_review_sha256": "016335718ad7856e2e4c0871f153bdd4122ef71f9e936a961af08200886a0c42",
+  "review_attachment_in_native_input": false,
+  "archive_collection_job": "1a243c030d8-e37d-c8e1",
+  "notes": [
+    "Original selected suite executed once, all 21 exact testcase names match and retries=0.",
+    "No functional Rust repairs were required after the reviewed source-test-v3 snapshot; only initial format changed the three new modules.",
+    "This is an independent 61361-based Circuit slice, not a combined qualification of later SourceSet/Agentd code.",
+    "The unit control uses authored numerical data, not independently authorized external-user heldout data."
+  ],
+  "presentation_review_sha256": "b364f8aaf7cfc165a49ab7e947bccde65969653485792d0bfe7a0908b274d6bd",
+  "presentation_review_normalization": "Only remove one terminal blank line for original git diff --check. Original 016335... bytes retained inside sealed native archive."
+}

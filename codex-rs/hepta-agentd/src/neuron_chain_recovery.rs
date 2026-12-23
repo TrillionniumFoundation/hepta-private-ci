@@ -138,10 +138,31 @@ mod tests {
             max_records: 4,
         };
         let chain = vec![segment; SparseJournal::MAX_CHAIN_SEGMENTS + 1];
-        assert!(select_neuron_segments_v1(Some(legacy), Some(4), None).is_ok());
-        assert!(select_neuron_segments_v1(None, None, Some(&chain[..2])).is_ok());
-        assert!(select_neuron_segments_v1(None, None, Some(&chain[..1])).is_err());
-        assert!(select_neuron_segments_v1(None, None, Some(&chain)).is_err());
+        assert!(select_neuron_segments_v1(Some(legacy), Some(4), /*segment_chain*/ None).is_ok());
+        assert!(
+            select_neuron_segments_v1(
+                /*journal_path*/ None,
+                /*max_records*/ None,
+                Some(&chain[..2])
+            )
+            .is_ok()
+        );
+        assert!(
+            select_neuron_segments_v1(
+                /*journal_path*/ None,
+                /*max_records*/ None,
+                Some(&chain[..1])
+            )
+            .is_err()
+        );
+        assert!(
+            select_neuron_segments_v1(
+                /*journal_path*/ None,
+                /*max_records*/ None,
+                Some(&chain)
+            )
+            .is_err()
+        );
         assert!(select_neuron_segments_v1(Some(legacy), Some(4), Some(&[])).is_err());
     }
 

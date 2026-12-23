@@ -1,0 +1,746 @@
+//! Durable cross-daemon witness for one exact main-process owner.
+//!
+//! The process lease is the normal ownership publication.  This independent
+//! journal closes the crash cut after a child handle is acquired but before
+//! lease publication, and preserves an exact exit observation until lease and
+//! lifecycle cleanup have both completed.  An unresolved record is never
+//! evidence that the process did not start.
+
+use std::fs::Metadata;
+use std::fs::OpenOptions;
+use std::io::ErrorKind;
+use std::io::Read;
+use std::io::Write;
+use std::path::Path;
+use std::sync::atomic::AtomicU64;
+use std::sync::atomic::Ordering;
+use std::time::SystemTime;
+
+use codex_hepta_contracts::AgentId;
+use codex_hepta_contracts::Sha256Digest;
+use codex_hepta_fleet::AgentLifecycle;
+use codex_hepta_fleet::ReleaseId;
+use serde::Deserialize;
+use serde::Serialize;
+use sha2::Digest;
+use sha2::Sha256;
+use thiserror::Error;
+
+use crate::ProcessExit;
+use crate::ProcessIdentity;
+use crate::lease::PROCESS_LEASE_SCHEMA_VERSION;
+use crate::lease::ProcessLease;
+
+pub(crate) const PROCESS_EXIT_WITNESS_FILE: &str = "supervisor-process-exit-witness.json";
+const PROCESS_EXIT_WITNESS_SCHEMA_VERSION: u32 = 1;
+const OPERATION_DOMAIN: &[u8] = b"hepta-supervisor:process-exit-operation:v1";
+const RECORD_DOMAIN: &[u8] = b"hepta-supervisor:process-exit-record:v1";
+const MAX_PROCESS_EXIT_WITNESS_BYTES: usize = 16_384;
+static TEMP_SEQUENCE: AtomicU64 = AtomicU64::new(1);
+
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub(crate) enum ProcessExitWitnessPhase {
+    LaunchPrepared,
+    OwnerBound,
+    LeasePublished,
+    ExitObserved,
+    Completed,
+    AbortedBeforeOwner,
+}
+
+impl ProcessExitWitnessPhase {
+    pub(crate) fn terminal(self) -> bool {
+        matches!(self, Self::Completed | Self::AbortedBeforeOwner)
+    }
+}
+
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub(crate) enum ProcessExitObservationKind {
+    PolledExit,
+    ExactIdentityMissing,
+}
+
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct DurableProcessExitWitness {
+    schema_version: u32,
+    agent_id: AgentId,
+    spawn_generation: u64,
+    release_id: ReleaseId,
+    process_identity: Option<ProcessIdentity>,
+    phase: ProcessExitWitnessPhase,
+    observation_kind: Option<ProcessExitObservationKind>,
+    exit_success: Option<bool>,
+    exit_code: Option<i32>,
+    terminal_lifecycle: Option<AgentLifecycle>,
+    operation_sha256: Sha256Digest,
+    record_sha256: Sha256Digest,
+}
+
+#[derive(Debug, Error)]
+pub(crate) enum ProcessExitWitnessError {
+    #[error("process exit witness is invalid: {0}")]
+    Invalid(String),
+    #[error("process exit witness digest mismatch")]
+    DigestMismatch,
+    #[error("another process exit witness remains unresolved")]
+    Unresolved,
+    #[error(transparent)]
+    Io(#[from] std::io::Error),
+    #[error(transparent)]
+    Serialization(#[from] serde_json::Error),
+}
+
+impl DurableProcessExitWitness {
+    fn prepared(
+        agent_id: AgentId,
+        spawn_generation: u64,
+        release_id: ReleaseId,
+    ) -> Result<Self, ProcessExitWitnessError> {
+        let mut value = Self {
+            schema_version: PROCESS_EXIT_WITNESS_SCHEMA_VERSION,
+            agent_id,
+            spawn_generation,
+            release_id,
+            process_identity: None,
+            phase: ProcessExitWitnessPhase::LaunchPrepared,
+            observation_kind: None,
+            exit_success: None,
+            exit_code: None,
+            terminal_lifecycle: None,
+            operation_sha256: Sha256Digest::for_bytes(b"pending"),
+            record_sha256: Sha256Digest::for_bytes(b"pending"),
+        };
+        value.operation_sha256 = value.compute_operation_digest()?;
+        value.record_sha256 = value.compute_record_digest()?;
+        value.validate()?;
+        Ok(value)
+    }
+
+    fn with_state(
+        &self,
+        process_identity: Option<ProcessIdentity>,
+        phase: ProcessExitWitnessPhase,
+        observation_kind: Option<ProcessExitObservationKind>,
+        exit: Option<ProcessExit>,
+        terminal_lifecycle: Option<AgentLifecycle>,
+    ) -> Result<Self, ProcessExitWitnessError> {
+        let mut value = Self {
+            process_identity,
+            phase,
+            observation_kind,
+            exit_success: exit.map(|value| value.success),
+            exit_code: exit.and_then(|value| value.code),
+            terminal_lifecycle,
+            ..self.clone()
+        };
+        value.record_sha256 = value.compute_record_digest()?;
+        value.validate()?;
+        Ok(value)
+    }
+
+    fn validate(&self) -> Result<(), ProcessExitWitnessError> {
+        let state_valid = match self.phase {
+            ProcessExitWitnessPhase::LaunchPrepared => {
+                self.process_identity.is_none()
+                    && self.observation_kind.is_none()
+                    && self.exit_success.is_none()
+                    && self.exit_code.is_none()
+                    && self.terminal_lifecycle.is_none()
+            }
+            ProcessExitWitnessPhase::OwnerBound | ProcessExitWitnessPhase::LeasePublished => {
+                self.process_identity.is_some()
+                    && self.observation_kind.is_none()
+                    && self.exit_success.is_none()
+                    && self.exit_code.is_none()
+                    && self.terminal_lifecycle.is_none()
+            }
+            ProcessExitWitnessPhase::ExitObserved | ProcessExitWitnessPhase::Completed => {
+                self.process_identity.is_some()
+                    && self.observation_kind.is_some()
+                    && self.exit_success.is_some()
+                    && self.terminal_lifecycle.is_some()
+            }
+            ProcessExitWitnessPhase::AbortedBeforeOwner => {
+                self.process_identity.is_none()
+                    && self.observation_kind.is_none()
+                    && self.exit_success.is_none()
+                    && self.exit_code.is_none()
+                    && self.terminal_lifecycle.is_none()
+            }
+        };
+        if self.schema_version != PROCESS_EXIT_WITNESS_SCHEMA_VERSION
+            || self.spawn_generation == 0
+            || !state_valid
+        {
+            return Err(ProcessExitWitnessError::Invalid(
+                "process identity, generation, observation, or phase is outside its bounds"
+                    .to_string(),
+            ));
+        }
+        if self.operation_sha256 != self.compute_operation_digest()?
+            || self.record_sha256 != self.compute_record_digest()?
+        {
+            return Err(ProcessExitWitnessError::DigestMismatch);
+        }
+        Ok(())
+    }
+
+    fn compute_operation_digest(&self) -> Result<Sha256Digest, ProcessExitWitnessError> {
+        let payload = serde_json::to_vec(&(
+            self.schema_version,
+            &self.agent_id,
+            self.spawn_generation,
+            &self.release_id,
+        ))?;
+        Ok(Sha256Digest::from_sha256_output(Sha256::digest(
+            [OPERATION_DOMAIN, payload.as_slice()].concat(),
+        )))
+    }
+
+    fn compute_record_digest(&self) -> Result<Sha256Digest, ProcessExitWitnessError> {
+        let payload = serde_json::to_vec(&(
+            &self.operation_sha256,
+            &self.process_identity,
+            self.phase,
+            self.observation_kind,
+            self.exit_success,
+            self.exit_code,
+            self.terminal_lifecycle,
+        ))?;
+        Ok(Sha256Digest::from_sha256_output(Sha256::digest(
+            [RECORD_DOMAIN, payload.as_slice()].concat(),
+        )))
+    }
+
+    fn same_operation(
+        &self,
+        agent_id: &AgentId,
+        spawn_generation: u64,
+        release_id: &ReleaseId,
+    ) -> bool {
+        self.agent_id == *agent_id
+            && self.spawn_generation == spawn_generation
+            && self.release_id == *release_id
+    }
+
+    pub(crate) fn phase(&self) -> ProcessExitWitnessPhase {
+        self.phase
+    }
+
+    pub(crate) fn operation_sha256(&self) -> &Sha256Digest {
+        &self.operation_sha256
+    }
+
+    pub(crate) fn record_sha256(&self) -> &Sha256Digest {
+        &self.record_sha256
+    }
+
+    pub(crate) fn lease(&self) -> Result<ProcessLease, ProcessExitWitnessError> {
+        let identity = self.process_identity.clone().ok_or_else(|| {
+            ProcessExitWitnessError::Invalid(
+                "process exit witness has no bound process identity".to_string(),
+            )
+        })?;
+        Ok(ProcessLease {
+            schema_version: PROCESS_LEASE_SCHEMA_VERSION,
+            agent_id: self.agent_id.clone(),
+            spawn_generation: self.spawn_generation,
+            release_id: self.release_id.clone(),
+            identity,
+        })
+    }
+
+    pub(crate) fn exit(&self) -> Option<ProcessExit> {
+        self.exit_success.map(|success| ProcessExit {
+            success,
+            code: self.exit_code,
+        })
+    }
+
+    pub(crate) fn terminal_lifecycle(&self) -> Option<AgentLifecycle> {
+        self.terminal_lifecycle
+    }
+
+    pub(crate) fn matches_lease(&self, lease: &ProcessLease) -> bool {
+        self.lease().is_ok_and(|expected| expected == *lease)
+    }
+}
+
+pub(crate) fn ensure_startable(run_root: &Path) -> Result<(), ProcessExitWitnessError> {
+    if read(run_root)?.is_some_and(|value| !value.phase.terminal()) {
+        return Err(ProcessExitWitnessError::Unresolved);
+    }
+    Ok(())
+}
+
+pub(crate) fn prepare(
+    run_root: &Path,
+    agent_id: &AgentId,
+    spawn_generation: u64,
+    release_id: &ReleaseId,
+) -> Result<(), ProcessExitWitnessError> {
+    let next = DurableProcessExitWitness::prepared(
+        agent_id.clone(),
+        spawn_generation,
+        release_id.clone(),
+    )?;
+    if let Some(current) = read(run_root)? {
+        if !current.phase.terminal() {
+            if current.same_operation(agent_id, spawn_generation, release_id)
+                && current.phase == ProcessExitWitnessPhase::LaunchPrepared
+            {
+                return Ok(());
+            }
+            return Err(ProcessExitWitnessError::Unresolved);
+        }
+    }
+    write_record(run_root, &next)
+}
+
+pub(crate) fn abort_before_owner(
+    run_root: &Path,
+    agent_id: &AgentId,
+    spawn_generation: u64,
+    release_id: &ReleaseId,
+) -> Result<(), ProcessExitWitnessError> {
+    let current = required(run_root)?;
+    if !current.same_operation(agent_id, spawn_generation, release_id) {
+        return Err(ProcessExitWitnessError::Invalid(
+            "launch abort does not match the prepared operation".to_string(),
+        ));
+    }
+    if current.phase == ProcessExitWitnessPhase::AbortedBeforeOwner {
+        return Ok(());
+    }
+    if current.phase != ProcessExitWitnessPhase::LaunchPrepared {
+        return Err(ProcessExitWitnessError::Invalid(
+            "launch may be aborted only before a process owner is bound".to_string(),
+        ));
+    }
+    write_record(
+        run_root,
+        &current.with_state(
+            None,
+            ProcessExitWitnessPhase::AbortedBeforeOwner,
+            None,
+            None,
+            None,
+        )?,
+    )
+}
+
+pub(crate) fn bind_owner(
+    run_root: &Path,
+    lease: &ProcessLease,
+) -> Result<(), ProcessExitWitnessError> {
+    let current = required(run_root)?;
+    if !current.same_operation(&lease.agent_id, lease.spawn_generation, &lease.release_id) {
+        return Err(ProcessExitWitnessError::Invalid(
+            "bound owner does not match the prepared launch".to_string(),
+        ));
+    }
+    if matches!(
+        current.phase,
+        ProcessExitWitnessPhase::OwnerBound | ProcessExitWitnessPhase::LeasePublished
+    ) && current.process_identity.as_ref() == Some(&lease.identity)
+    {
+        return Ok(());
+    }
+    if current.phase != ProcessExitWitnessPhase::LaunchPrepared {
+        return Err(ProcessExitWitnessError::Invalid(
+            "process owner cannot be rebound after the launch boundary".to_string(),
+        ));
+    }
+    write_record(
+        run_root,
+        &current.with_state(
+            Some(lease.identity.clone()),
+            ProcessExitWitnessPhase::OwnerBound,
+            None,
+            None,
+            None,
+        )?,
+    )
+}
+
+pub(crate) fn mark_lease_published(
+    run_root: &Path,
+    lease: &ProcessLease,
+) -> Result<(), ProcessExitWitnessError> {
+    let current = required(run_root)?;
+    if !current.matches_lease(lease) {
+        return Err(ProcessExitWitnessError::Invalid(
+            "published lease does not match the bound process owner".to_string(),
+        ));
+    }
+    if current.phase == ProcessExitWitnessPhase::LeasePublished {
+        return Ok(());
+    }
+    if current.phase != ProcessExitWitnessPhase::OwnerBound {
+        return Err(ProcessExitWitnessError::Invalid(
+            "lease publication crossed an invalid process-exit phase".to_string(),
+        ));
+    }
+    write_record(
+        run_root,
+        &current.with_state(
+            current.process_identity.clone(),
+            ProcessExitWitnessPhase::LeasePublished,
+            None,
+            None,
+            None,
+        )?,
+    )
+}
+
+/// Materialize a witness for an exact owner acquired by an older binary or a
+/// test fixture.  The caller must retain the exact process handle while this
+/// fallible operation runs.
+pub(crate) fn ensure_bound_owner(
+    run_root: &Path,
+    lease: &ProcessLease,
+    lease_published: bool,
+) -> Result<(), ProcessExitWitnessError> {
+    match read(run_root)? {
+        Some(current) if !current.phase.terminal() => {
+            if !current.same_operation(
+                &lease.agent_id,
+                lease.spawn_generation,
+                &lease.release_id,
+            ) {
+                return Err(ProcessExitWitnessError::Unresolved);
+            }
+        }
+        _ => prepare(
+            run_root,
+            &lease.agent_id,
+            lease.spawn_generation,
+            &lease.release_id,
+        )?,
+    }
+    bind_owner(run_root, lease)?;
+    if lease_published {
+        mark_lease_published(run_root, lease)?;
+    }
+    Ok(())
+}
+
+pub(crate) fn observe_exit(
+    run_root: &Path,
+    lease: &ProcessLease,
+    exit: ProcessExit,
+    terminal_lifecycle: AgentLifecycle,
+) -> Result<(), ProcessExitWitnessError> {
+    observe(
+        run_root,
+        lease,
+        ProcessExitObservationKind::PolledExit,
+        exit,
+        terminal_lifecycle,
+    )
+}
+
+pub(crate) fn observe_missing(
+    run_root: &Path,
+    lease: &ProcessLease,
+    terminal_lifecycle: AgentLifecycle,
+) -> Result<(), ProcessExitWitnessError> {
+    observe(
+        run_root,
+        lease,
+        ProcessExitObservationKind::ExactIdentityMissing,
+        ProcessExit {
+            success: false,
+            code: None,
+        },
+        terminal_lifecycle,
+    )
+}
+
+fn observe(
+    run_root: &Path,
+    lease: &ProcessLease,
+    kind: ProcessExitObservationKind,
+    exit: ProcessExit,
+    terminal_lifecycle: AgentLifecycle,
+) -> Result<(), ProcessExitWitnessError> {
+    let current = required(run_root)?;
+    if !current.matches_lease(lease) {
+        return Err(ProcessExitWitnessError::Invalid(
+            "exit observation does not match the exact process owner".to_string(),
+        ));
+    }
+    if matches!(
+        current.phase,
+        ProcessExitWitnessPhase::ExitObserved | ProcessExitWitnessPhase::Completed
+    ) {
+        if current.observation_kind == Some(kind)
+            && current.exit() == Some(exit)
+            && current.terminal_lifecycle == Some(terminal_lifecycle)
+        {
+            return Ok(());
+        }
+        return Err(ProcessExitWitnessError::Invalid(
+            "terminal process observation changed during replay".to_string(),
+        ));
+    }
+    if !matches!(
+        current.phase,
+        ProcessExitWitnessPhase::OwnerBound | ProcessExitWitnessPhase::LeasePublished
+    ) {
+        return Err(ProcessExitWitnessError::Invalid(
+            "process exit was observed before exact ownership was durable".to_string(),
+        ));
+    }
+    write_record(
+        run_root,
+        &current.with_state(
+            current.process_identity.clone(),
+            ProcessExitWitnessPhase::ExitObserved,
+            Some(kind),
+            Some(exit),
+            Some(terminal_lifecycle),
+        )?,
+    )
+}
+
+pub(crate) fn complete(
+    run_root: &Path,
+    lease: &ProcessLease,
+) -> Result<(), ProcessExitWitnessError> {
+    let current = required(run_root)?;
+    if !current.matches_lease(lease) {
+        return Err(ProcessExitWitnessError::Invalid(
+            "process-exit completion does not match the exact owner".to_string(),
+        ));
+    }
+    if current.phase == ProcessExitWitnessPhase::Completed {
+        return Ok(());
+    }
+    if current.phase != ProcessExitWitnessPhase::ExitObserved {
+        return Err(ProcessExitWitnessError::Invalid(
+            "process-exit completion has no durable exit observation".to_string(),
+        ));
+    }
+    write_record(
+        run_root,
+        &current.with_state(
+            current.process_identity.clone(),
+            ProcessExitWitnessPhase::Completed,
+            current.observation_kind,
+            current.exit(),
+            current.terminal_lifecycle,
+        )?,
+    )
+}
+
+pub(crate) fn read(
+    run_root: &Path,
+) -> Result<Option<DurableProcessExitWitness>, ProcessExitWitnessError> {
+    let path = run_root.join(PROCESS_EXIT_WITNESS_FILE);
+    let mut options = OpenOptions::new();
+    options.read(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        options.custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC);
+    }
+    let mut file = match options.open(&path) {
+        Ok(file) => file,
+        Err(error) if error.kind() == ErrorKind::NotFound => return Ok(None),
+        Err(error) => return Err(error.into()),
+    };
+    let opened = file.metadata()?;
+    validate_metadata(&opened)?;
+    let named = std::fs::symlink_metadata(&path)?;
+    validate_metadata(&named)?;
+    same_file(&opened, &named)?;
+    let mut bytes = Vec::new();
+    (&mut file)
+        .take((MAX_PROCESS_EXIT_WITNESS_BYTES + 1) as u64)
+        .read_to_end(&mut bytes)?;
+    if bytes.len() > MAX_PROCESS_EXIT_WITNESS_BYTES {
+        return Err(ProcessExitWitnessError::Invalid(
+            "process exit witness exceeds its file bound".to_string(),
+        ));
+    }
+    let after = file.metadata()?;
+    let named_after = std::fs::symlink_metadata(&path)?;
+    validate_metadata(&after)?;
+    validate_metadata(&named_after)?;
+    same_file(&opened, &after)?;
+    same_file(&opened, &named_after)?;
+    if bytes.len() as u64 != after.len() {
+        return Err(ProcessExitWitnessError::Invalid(
+            "process exit witness changed while being read".to_string(),
+        ));
+    }
+    let value: DurableProcessExitWitness = serde_json::from_slice(&bytes)?;
+    value.validate()?;
+    Ok(Some(value))
+}
+
+fn required(run_root: &Path) -> Result<DurableProcessExitWitness, ProcessExitWitnessError> {
+    read(run_root)?.ok_or_else(|| {
+        ProcessExitWitnessError::Invalid("process exit witness is absent".to_string())
+    })
+}
+
+fn write_record(
+    run_root: &Path,
+    value: &DurableProcessExitWitness,
+) -> Result<(), ProcessExitWitnessError> {
+    value.validate()?;
+    std::fs::create_dir_all(run_root)?;
+    let destination = run_root.join(PROCESS_EXIT_WITNESS_FILE);
+    let sequence = TEMP_SEQUENCE.fetch_add(1, Ordering::Relaxed);
+    let nanos = SystemTime::now()
+        .duration_since(SystemTime::UNIX_EPOCH)
+        .map_err(|_| ProcessExitWitnessError::Invalid("system clock before epoch".to_string()))?
+        .as_nanos();
+    let staging = run_root.join(format!(
+        ".{PROCESS_EXIT_WITNESS_FILE}.{nanos}.{sequence}.tmp"
+    ));
+    let mut options = OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        options.mode(0o600).custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC);
+    }
+    let mut file = options.open(&staging)?;
+    let bytes = serde_json::to_vec(value)?;
+    if bytes.len() > MAX_PROCESS_EXIT_WITNESS_BYTES {
+        let _ = std::fs::remove_file(&staging);
+        return Err(ProcessExitWitnessError::Invalid(
+            "process exit witness exceeds its file bound".to_string(),
+        ));
+    }
+    if let Err(error) = (|| -> std::io::Result<()> {
+        file.write_all(&bytes)?;
+        file.sync_all()?;
+        crate::durable_publish::publish(&staging, &destination)
+    })() {
+        let _ = std::fs::remove_file(&staging);
+        return Err(error.into());
+    }
+    Ok(())
+}
+
+fn validate_metadata(metadata: &Metadata) -> Result<(), ProcessExitWitnessError> {
+    if !metadata.file_type().is_file()
+        || metadata.file_type().is_symlink()
+        || metadata.len() > MAX_PROCESS_EXIT_WITNESS_BYTES as u64
+    {
+        return Err(ProcessExitWitnessError::Invalid(
+            "process exit witness is not a bounded regular file".to_string(),
+        ));
+    }
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        // SAFETY: geteuid has no arguments and no memory-safety preconditions.
+        let owner = unsafe { libc::geteuid() };
+        if metadata.uid() != owner || metadata.nlink() != 1 || metadata.mode() & 0o022 != 0 {
+            return Err(ProcessExitWitnessError::Invalid(
+                "process exit witness ownership, links, or permissions are unsafe".to_string(),
+            ));
+        }
+    }
+    Ok(())
+}
+
+fn same_file(before: &Metadata, after: &Metadata) -> Result<(), ProcessExitWitnessError> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        if before.dev() != after.dev()
+            || before.ino() != after.ino()
+            || before.mtime() != after.mtime()
+            || before.mtime_nsec() != after.mtime_nsec()
+            || before.ctime() != after.ctime()
+            || before.ctime_nsec() != after.ctime_nsec()
+        {
+            return Err(ProcessExitWitnessError::Invalid(
+                "process exit witness identity changed during open/read".to_string(),
+            ));
+        }
+    }
+    if before.len() != after.len() || before.modified()? != after.modified()? {
+        return Err(ProcessExitWitnessError::Invalid(
+            "process exit witness changed during open/read".to_string(),
+        ));
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn agent() -> AgentId {
+        AgentId::parse("00000000-0000-4000-8000-000000000001").expect("agent")
+    }
+
+    fn release() -> ReleaseId {
+        ReleaseId::parse("release-a").expect("release")
+    }
+
+    fn lease(system_id: u64) -> ProcessLease {
+        ProcessLease {
+            schema_version: PROCESS_LEASE_SCHEMA_VERSION,
+            agent_id: agent(),
+            spawn_generation: 7,
+            release_id: release(),
+            identity: ProcessIdentity::new(system_id, format!("owner-{system_id}"))
+                .expect("identity"),
+        }
+    }
+
+    #[test]
+    fn exact_owner_and_exit_replay_idempotently() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let expected = lease(41);
+        prepare(dir.path(), &agent(), 7, &release()).expect("prepare");
+        bind_owner(dir.path(), &expected).expect("owner");
+        bind_owner(dir.path(), &expected).expect("owner replay");
+        mark_lease_published(dir.path(), &expected).expect("lease");
+        observe_exit(
+            dir.path(),
+            &expected,
+            ProcessExit {
+                success: false,
+                code: Some(9),
+            },
+            AgentLifecycle::Failed,
+        )
+        .expect("exit");
+        complete(dir.path(), &expected).expect("complete");
+        complete(dir.path(), &expected).expect("complete replay");
+        ensure_startable(dir.path()).expect("terminal witness permits next launch");
+    }
+
+    #[test]
+    fn prepared_launch_is_not_false_absence() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        prepare(dir.path(), &agent(), 7, &release()).expect("prepare");
+        assert!(matches!(
+            ensure_startable(dir.path()),
+            Err(ProcessExitWitnessError::Unresolved)
+        ));
+        abort_before_owner(dir.path(), &agent(), 7, &release()).expect("abort");
+        ensure_startable(dir.path()).expect("definite pre-owner failure is terminal");
+    }
+
+    #[test]
+    fn foreign_owner_cannot_replace_the_bound_identity() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let expected = lease(41);
+        prepare(dir.path(), &agent(), 7, &release()).expect("prepare");
+        bind_owner(dir.path(), &expected).expect("owner");
+        assert!(bind_owner(dir.path(), &lease(42)).is_err());
+    }
+}

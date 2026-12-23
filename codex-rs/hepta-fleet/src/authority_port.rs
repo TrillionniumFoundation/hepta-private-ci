@@ -122,7 +122,8 @@ fn parse_sha256(value: &str) -> Result<[u8; 32], FleetAuthorityError> {
         return Err(FleetAuthorityError::InvalidSemanticDigest);
     }
     let mut digest = [0_u8; 32];
-    for (index, pair) in value.as_bytes().chunks_exact(2).enumerate() {
+    let (pairs, _) = value.as_bytes().as_chunks::<2>();
+    for (index, pair) in pairs.iter().enumerate() {
         digest[index] = (hex(pair[0])? << 4) | hex(pair[1])?;
     }
     Ok(digest)
@@ -224,7 +225,7 @@ mod tests {
         let registry = AuthorityLeaseRegistry::open_state_dir_with_clock(
             directory,
             "security-authority".into(),
-            AuthorityLeaseFrontier::for_empty_epoch(7)?,
+            AuthorityLeaseFrontier::for_empty_epoch(/*authority_epoch*/ 7)?,
             Arc::new(FixedClock(2_000)),
         )?;
         registry.put_lease(
@@ -237,7 +238,7 @@ mod tests {
                 issued_at_unix_ms: 1_000,
                 expires_at_unix_ms: 8_000,
             },
-            0,
+            /*expected_revision*/ 0,
         )?;
         Ok(registry)
     }
@@ -282,10 +283,16 @@ mod tests {
             other => panic!("unexpected authority witness: {other:?}"),
         }
 
-        registry.revoke("fleet-issue-one", 1, [9; 32])?;
+        registry.revoke("fleet-issue-one", /*expected_revision*/ 1, [9; 32])?;
         assert_eq!(
-            port.issue(&mut ledger, "fleet-issue-one", 2, 2_001, grant)
-                .err(),
+            port.issue(
+                &mut ledger,
+                "fleet-issue-one",
+                /*expected_lease_revision*/ 2,
+                /*now_ms*/ 2_001,
+                grant
+            )
+            .err(),
             Some(FleetAuthorityError::Authority(AuthorityLeaseError::Revoked))
         );
         Ok(())

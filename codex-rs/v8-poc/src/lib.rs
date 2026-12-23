@@ -68,7 +68,24 @@ mod tests {
 
     #[test]
     fn sandbox_feature_matches_linked_v8() {
-        assert_eq!(super::linked_v8_has_sandbox(), cfg!(feature = "sandbox"));
+        let linked_has_sandbox = super::linked_v8_has_sandbox();
+        // Other workspace members can enable the shared dependency feature
+        // without enabling this crate's forwarding feature.
+        if cfg!(feature = "sandbox") {
+            assert!(
+                linked_has_sandbox,
+                "the sandbox feature requires sandbox-enabled V8"
+            );
+        }
+        // Artifact canaries provide an explicit expectation for both variants.
+        if let Some(expected) = std::env::var_os("SANDBOX") {
+            let expected = expected
+                .into_string()
+                .expect("SANDBOX must be valid Unicode")
+                .parse::<bool>()
+                .expect("SANDBOX must be exactly true or false");
+            assert_eq!(linked_has_sandbox, expected);
+        }
     }
 
     #[test]
@@ -79,6 +96,35 @@ mod tests {
     #[test]
     fn evaluates_string_concatenation() {
         assert_eq!(evaluate_expression("'hello ' + 'world'"), "hello world");
+    }
+
+    #[test]
+    fn parallel_first_isolates_keep_array_buffers_independent() {
+        const WORKERS: usize = 16;
+        initialize_v8();
+        let start = std::sync::Barrier::new(WORKERS);
+        let results = std::thread::scope(|scope| {
+            let workers = (0..WORKERS)
+                .map(|index| {
+                    let start = &start;
+                    scope.spawn(move || {
+                        start.wait();
+                        evaluate_expression(&format!(
+                            "const bytes = new Uint8Array(4096); bytes.fill({index}); \
+                             bytes.every(value => value === {index}) ? bytes[0] : -1"
+                        ))
+                    })
+                })
+                .collect::<Vec<_>>();
+            workers
+                .into_iter()
+                .map(|worker| worker.join().expect("parallel isolate should finish"))
+                .collect::<Vec<_>>()
+        });
+        let expected = (0..WORKERS)
+            .map(|index| index.to_string())
+            .collect::<Vec<_>>();
+        assert_eq!(results, expected);
     }
 
     #[test]

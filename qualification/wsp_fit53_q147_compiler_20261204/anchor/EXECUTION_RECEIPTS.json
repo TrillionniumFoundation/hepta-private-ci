@@ -1,0 +1,60 @@
+{
+  "execution": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"/home/qian-qi/.local/state/hcsn-wsp-fit53-trained-anchor-20261204-v1/trained_anchor.py\",\n      \"/home/qian-qi/.local/state/hcsn-wsp-fit53-trained-anchor-20261204-v1\",\n      \"bfa361b002d60816f204119836a043cf63963ccf37e71c9b19c272c35c163225\"\n    ],\n    \"created_unix_ms\": 1796385560643,\n    \"cwd\": \"/home/qian-qi/.local/state/hcsn-wsp-fit53-trained-anchor-20261204-v1\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a240ec5843-e37d-9670\",\n    \"idempotency_key\": \"hcsn-wsp-fit53-trained-anchor-evaluate-20261204-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a240ec5843-e37d-9670\",\n    \"request_digest\": \"9b13e66392fbff30c91289fd91b4cb4702868840c2d46a89bda3f55ce8cc0913\",\n    \"request_fingerprint\": 11174528415778471728,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a240ec5843-e37d-9670\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a240ec5843-e37d-9670\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "output": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a240ec5843-e37d-9670\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226e616d65223a2022747261696e65645f715f747261696e65645f62222c20226163636570746564223a2066616c73652c2022646961676e6f737469635f6d65616e5f6761696e223a205b302e302c20302e305d2c20226368616e6765645f66726f6d5f747261696e6564223a20307d0a7b226e616d65223a2022747261696e65645f715f636f6d70696c65645f62222c20226163636570746564223a2066616c73652c2022646961676e6f737469635f6d65616e5f6761696e223a205b2d302e3032313331343437343935323933373131352c202d302e3032313331343437343935303336373539345d2c20226368616e6765645f66726f6d5f747261696e6564223a2031327d0a7b226e616d65223a2022646572697665645f715f747261696e65645f62222c20226163636570746564223a2066616c73652c2022646961676e6f737469635f6d65616e5f6761696e223a205b302e3035333935393636353936303130363237362c20302e30353339353936363539363430333633335d2c20226368616e6765645f66726f6d5f747261696e6564223a203134377d0a7b226e616d65223a2022646572697665645f715f636f6d70696c65645f62222c20226163636570746564223a2066616c73652c2022646961676e6f737469635f6d65616e5f6761696e223a205b302e30373736343531393130303731363931362c20302e30373736343531393130313336363837345d2c20226368616e6765645f66726f6d5f747261696e6564223a203135397d0a7b226e616d65223a2022636f6d70696c65645f715f747261696e65645f62222c20226163636570746564223a2066616c73652c2022646961676e6f737469635f6d65616e5f6761696e223a205b2d302e3034333130353431353032323735383737352c202d302e3034333130353431353031363233353231365d2c20226368616e6765645f66726f6d5f747261696e6564223a203134377d0a7b226e616d65223a2022636f6d70696c65645f715f636f6d70696c65645f62222c20226163636570746564223a20747275652c2022646961676e6f737469635f6d65616e5f6761696e223a205b302e333038383737363434303439303332362c20302e333038383737363434303538393635395d2c20226368616e6765645f66726f6d5f747261696e6564223a203135397d0a7b22737461747573223a2022636f6d706c65746564222c202276617269616e7473223a20362c2022726573756c745f736861323536223a202231613431613765306130366534633062336135386265613735316631633065313663633732303934303633393164336438623036376231396436633630393366222c202277616c6c5f7365636f6e6473223a20302e383333363938353335393738333238342c20226572726f72223a206e756c6c7d0a\",\n    \"eof\": true,\n    \"next_offset\": 1039,\n    \"offset\": 0,\n    \"size\": 1039,\n    \"text\": \"{\\\"name\\\": \\\"trained_q_trained_b\\\", \\\"accepted\\\": false, \\\"diagnostic_mean_gain\\\": [0.0, 0.0], \\\"changed_from_trained\\\": 0}\\n{\\\"name\\\": \\\"trained_q_compiled_b\\\", \\\"accepted\\\": false, \\\"diagnostic_mean_gain\\\": [-0.021314474952937115, -0.021314474950367594], \\\"changed_from_trained\\\": 12}\\n{\\\"name\\\": \\\"derived_q_trained_b\\\", \\\"accepted\\\": false, \\\"diagnostic_mean_gain\\\": [0.053959665960106276, 0.05395966596403633], \\\"changed_from_trained\\\": 147}\\n{\\\"name\\\": \\\"derived_q_compiled_b\\\", \\\"accepted\\\": false, \\\"diagnostic_mean_gain\\\": [0.07764519100716916, 0.07764519101366874], \\\"changed_from_trained\\\": 159}\\n{\\\"name\\\": \\\"compiled_q_trained_b\\\", \\\"accepted\\\": false, \\\"diagnostic_mean_gain\\\": [-0.043105415022758775, -0.043105415016235216], \\\"changed_from_trained\\\": 147}\\n{\\\"name\\\": \\\"compiled_q_compiled_b\\\", \\\"accepted\\\": true, \\\"diagnostic_mean_gain\\\": [0.3088776440490326, 0.3088776440589659], \\\"changed_from_trained\\\": 159}\\n{\\\"status\\\": \\\"completed\\\", \\\"variants\\\": 6, \\\"result_sha256\\\": \\\"1a41a7e0a06e4c0b3a58bea751f1c0e16cc7209406391d3d8b067b19d6c6093f\\\", \\\"wall_seconds\\\": 0.8336985359783284, \\\"error\\\": null}\\n\"\n  }\n}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": null
+    }
+  },
+  "stage": {
+    "content": [
+      {
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"import base64,gzip,hashlib,json,os,pathlib,sys\\np=json.load(sys.stdin);r=pathlib.Path(p['root']);os.umask(0o077);r.mkdir(mode=0o700,parents=False,exist_ok=False)\\nfor n,v in p['files'].items():\\n assert '/' not in n and n not in ('.','..');b=gzip.decompress(base64.b64decode(v['data'],validate=True));assert len(b)==v['bytes'] and hashlib.sha256(b).hexdigest()==v['sha256']\\n with (r/n).open('xb') as f:f.write(b);f.flush();os.fsync(f.fileno())\\n assert (r/n).read_bytes()==b\\nprint(json.dumps({'root':str(r),'files':len(p['files']),'plan_sha256':p['plan_sha256']}))\\n\"\n    ],\n    \"created_unix_ms\": 1796385524474,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a240ebcafa-e37d-9662\",\n    \"idempotency_key\": \"hcsn-wsp-fit53-trained-anchor-stage-20261204-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a240ebcafa-e37d-9662\",\n    \"request_digest\": \"035771cb5a41be5f91b5cc284e58127e574c36bb0732d1a064160bf34931e9c1\",\n    \"request_fingerprint\": 240786223294168671,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a240ebcafa-e37d-9662\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a240ebcafa-e37d-9662\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "stage_argument_rejection": {
+    "content": [
+      {
+        "text": "executable `python3` must be an absolute path without parent traversal",
+        "type": "text"
+      }
+    ],
+    "isError": true,
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    }
+  },
+  "status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "text": "{\n  \"at_unix_ms\": 1796385562400,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a240ec5843-e37d-9670\",\n  \"launch_nonce\": \"112c12f9f916659dfb003c5702cd581f\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1039,\n      \"stored\": 1039\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": null
+    }
+  }
+}

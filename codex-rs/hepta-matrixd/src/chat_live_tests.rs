@@ -23,7 +23,7 @@ fn streams_scoped_text_without_cross_room_projection() {
     live.observe(delta("a", "m", " world"));
     live.observe(delta("b", "n", "private"));
     let mut rows = vec![];
-    live.merge("a", &mut rows, 10, "turn", &window());
+    live.merge("a", &mut rows, /*limit*/ 10, "turn", &window());
     assert_eq!(
         rows,
         vec![ChatMessage {
@@ -43,7 +43,7 @@ fn cache_and_unicode_delta_growth_remain_bounded() {
     assert_eq!(live.messages.len(), MAX_CHAT_PAGE as usize);
     live.observe(delta("a", "m99", &"你".repeat(MAX_CHAT_TEXT_BYTES)));
     let mut rows = vec![];
-    live.merge("a", &mut rows, 1, "turn", &window());
+    live.merge("a", &mut rows, /*limit*/ 1, "turn", &window());
     assert_eq!(rows.len(), 1);
     assert!(rows[0].body.len() <= MAX_CHAT_TEXT_BYTES);
     assert!(rows[0].body.ends_with(super::super::TRUNCATION_MARKER));
@@ -67,7 +67,7 @@ fn persisted_rows_and_new_active_turn_cannot_regress_to_stale_cache() {
         body: "new authoritative completed text".into(),
     };
     let mut rows = vec![authoritative.clone()];
-    live.merge("a", &mut rows, 10, "new-turn", &window());
+    live.merge("a", &mut rows, /*limit*/ 10, "new-turn", &window());
     assert_eq!(rows, vec![authoritative]);
 }
 
@@ -79,7 +79,7 @@ fn completed_message_replaces_marked_streaming_prefix() {
     live.observe(delta("a", "m", &"🙂".repeat(MAX_CHAT_TEXT_BYTES)));
     live.observe(delta("a", "m", "must not erase the truncation marker"));
     let mut rows = vec![];
-    live.merge("a", &mut rows, 10, "turn", &window());
+    live.merge("a", &mut rows, /*limit*/ 10, "turn", &window());
     assert!(rows[0].body.ends_with(super::super::TRUNCATION_MARKER));
     assert!(rows[0].body.len() <= MAX_CHAT_TEXT_BYTES);
     live.observe(ServerNotification::ItemCompleted(
@@ -97,7 +97,7 @@ fn completed_message_replaces_marked_streaming_prefix() {
         },
     ));
     rows.clear(); // A new RPC page, not the previous UI projection.
-    live.merge("a", &mut rows, 10, "turn", &window());
+    live.merge("a", &mut rows, /*limit*/ 10, "turn", &window());
     assert_eq!(rows[0].body, "complete authoritative text");
 }
 
@@ -140,7 +140,7 @@ fn complete_raw_item_membership_and_partial_pages_block_old_cache_insertion() {
         ActiveItemWindow::from_response(make(None), "other-turn"),
     ] {
         let mut rows = vec![];
-        live.merge("a", &mut rows, 10, "turn", &proof);
+        live.merge("a", &mut rows, /*limit*/ 10, "turn", &proof);
         assert!(rows.is_empty());
     }
     let oversized = ThreadItemsListResponse {
@@ -165,6 +165,6 @@ fn persisted_final_row_wins_even_when_matching_turn_proof_omits_its_id() {
         body: "authoritative final row".into(),
     };
     let mut rows = vec![final_row.clone()];
-    live.merge("a", &mut rows, 10, "turn", &window());
+    live.merge("a", &mut rows, /*limit*/ 10, "turn", &window());
     assert_eq!(rows, vec![final_row]);
 }

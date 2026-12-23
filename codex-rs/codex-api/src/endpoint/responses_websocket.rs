@@ -1054,7 +1054,7 @@ mod tests {
 
     #[test]
     fn connection_exposes_final_handshake_routing_hint() {
-        let mut connection = connection_with_stream(None);
+        let mut connection = connection_with_stream(/*stream*/ None);
         connection.routing_hint = Some(HeaderValue::from_static("auth-overridden-hint"));
 
         assert_eq!(
@@ -1065,7 +1065,7 @@ mod tests {
 
     #[tokio::test]
     async fn claimed_websocket_closed_before_send_is_not_dispatched() {
-        let connection = connection_with_stream(None);
+        let connection = connection_with_stream(/*stream*/ None);
         let dispatch_metadata = RequestDispatchMetadata::new();
 
         let result = connection

@@ -1135,14 +1135,18 @@ async fn file_system_bounded_authorized_read_enforces_limit_without_prefix(
     let sandbox = read_only_sandbox(root);
 
     let exact = file_system
-        .read_file_bounded_authorized(&PathUri::from_host_native_path(&exact_path)?, &sandbox, 8)
+        .read_file_bounded_authorized(
+            &PathUri::from_host_native_path(&exact_path)?,
+            &sandbox,
+            /*max_bytes*/ 8,
+        )
         .await;
 
     let error = file_system
         .read_file_bounded_authorized(
             &PathUri::from_host_native_path(&oversized_path)?,
             &sandbox,
-            8,
+            /*max_bytes*/ 8,
         )
         .await
         .expect_err("a file larger than the bound must fail closed");
@@ -1186,7 +1190,7 @@ async fn file_system_bounded_authorized_read_rejects_symlink_and_parent_escape(
         .read_file_bounded_authorized(
             &PathUri::from_host_native_path(&symlink_escape)?,
             &sandbox,
-            128,
+            /*max_bytes*/ 128,
         )
         .await
         .expect_err("a symlink escaping the readable root must fail closed");
@@ -1209,7 +1213,7 @@ async fn file_system_bounded_authorized_read_rejects_symlink_and_parent_escape(
         .read_file_bounded_authorized(
             &PathUri::from_host_native_path(&parent_escape)?,
             &sandbox,
-            128,
+            /*max_bytes*/ 128,
         )
         .await
         .expect_err("a parent traversal escaping the readable root must fail closed");

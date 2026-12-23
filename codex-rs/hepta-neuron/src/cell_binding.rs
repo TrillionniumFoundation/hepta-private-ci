@@ -170,10 +170,16 @@ pub fn canonical_cell_step_request_digest_v1(
     definition: &CellDefinitionV1,
     input: &CellStepInputV1,
 ) -> Result<Digest32, CellExecutionError> {
-    Ok(semantic_request_digest(
-        definition.semantic_digest()?,
-        input,
-    ))
+    let definition_digest = definition.semantic_digest()?;
+    // Bound caller-owned buffers before hashing observation bytes or copying
+    // candidate IDs. Replay still precedes time, source and owner-state checks.
+    if input.observation.len() > definition.max_input_bytes {
+        return Err(CellExecutionError::CapacityExceeded);
+    }
+    if input.candidates.len() > definition.candidates.len() {
+        return Err(CellExecutionError::IncompleteCandidates);
+    }
+    Ok(semantic_request_digest(definition_digest, input))
 }
 
 /// Independent of the owner revision: retries cannot acquire new execution
@@ -222,3 +228,7 @@ fn push_id(bytes: &mut Vec<u8>, id: &StableId) {
     bytes.extend_from_slice(&(id.as_str().len() as u32).to_be_bytes());
     bytes.extend_from_slice(id.as_str().as_bytes());
 }
+
+#[cfg(test)]
+#[path = "cell_request_bounds_tests.rs"]
+mod tests;

@@ -53,8 +53,8 @@ async fn concurrent_enforced_claims_for_one_request_binding_have_one_owner() {
     let second = HeptaEvidenceStore::open(&sqlite)
         .await
         .expect("second pool");
-    let left_intent = intent(31);
-    let right_intent = intent(32);
+    let left_intent = intent(/*nonce*/ 31);
+    let right_intent = intent(/*nonce*/ 32);
 
     let (left, right) = tokio::join!(
         first.claim_provider_intent(&left_intent),
@@ -95,7 +95,7 @@ async fn enforced_claim_blocks_transport_changes_until_not_dispatched_is_proven(
     let store = HeptaEvidenceStore::open(&sqlite_config(&temp))
         .await
         .expect("open evidence");
-    let first = intent(41);
+    let first = intent(/*nonce*/ 41);
     let mut retry_binding = binding(b"incremental-wire");
     retry_binding.transport = ProviderTransport::WebSocket;
     retry_binding.previous_response_id_sha256 = Some(Sha256Digest::for_bytes(b"previous-response"));

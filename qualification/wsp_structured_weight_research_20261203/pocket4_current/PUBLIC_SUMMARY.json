@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.pocket4.current-summary.v1",
+  "snapshot_at_ms": 1796259048375,
+  "state": "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE",
+  "job_counts": {
+    "ADMITTED": 0,
+    "COMPLETED": 114,
+    "FAILED": 2,
+    "RUNNING": 0
+  },
+  "current_blockers": [
+    "HOST_AVAILABLE_MEMORY_BELOW_8GIB",
+    "HOST_FULL_MEMORY_PSI_PRESSURE",
+    "HOLD_NEW_TRAINING_RESOURCE_OR_SOURCE"
+  ],
+  "resource": {
+    "at_ms": 1796259048189,
+    "admit_new_worker": false,
+    "MemAvailable": 3540144128,
+    "minimum_available_bytes": 8589934592,
+    "full_memory_psi": {
+      "avg10": 0.6,
+      "avg60": 0.4
+    },
+    "source_evidence": {
+      "broker_queries_sent": 0,
+      "fresh_original_live_source_proven": false,
+      "source_ttl_ms": 5000,
+      "status": "NOT_REQUESTED_FOR_HISTORICAL_TRAINING"
+    },
+    "snapshot_atomic": false,
+    "workload_causality_established": false
+  },
+  "training_lineage": {
+    "mode": "BOUNDED_CONTINUOUS_EPISODE_FROM_CONFIGURED_PARENT",
+    "completed_jobs_are_cumulative_updates": false,
+    "optimizer_reset_each_job": true,
+    "optimizer_reset_between_epochs": false,
+    "price_steps_exclude_auxiliary_action_steps": true
+  },
+  "latest_registration": {
+    "training_state": "COMPLETED",
+    "state": "NO_FORWARD_TRIAL",
+    "future_observations": 0,
+    "reason": "NO_CONTINUOUS_OPEN_WINDOW_FITS",
+    "registration_is_performance_result": false,
+    "trial_allocated": false,
+    "registration_retryable": false
+  },
+  "pending_evaluations": 0,
+  "completed_candidates_without_forward_trial": 44,
+  "actual_adapter_bytes": 9988,
+  "actual_adapter_sha256": "94a8a2275e92fa6343b5c2b662c3a440c3cc870f067d73e86bb1c0069b880ee0",
+  "actual_adapter_matches_prior_studied_model": true,
+  "base_full_sha_rehashed_this_interval": false,
+  "automatic_trading": false,
+  "broker_orders_sent": 0,
+  "research_mutations_performed": 0,
+  "evidence": {
+    "control_status.json": {
+      "bytes": 25058,
+      "sha256": "05cc6c1517e8bc0f76f5ab41f9af77724b17a4172e630c768c0ce68c3db39f0f"
+    },
+    "control_rewards-status.json": {
+      "bytes": 26029,
+      "sha256": "8895b059ecace9f5c50c5fd79f4dc1b14e3dfb196837eeeb26d6e39a02f795d3"
+    },
+    "evaluation_status.json": {
+      "bytes": 2893,
+      "sha256": "4308bbb0513744bad4c78629799370fdc89c88b382cec44c601462c2585bf2b0"
+    }
+  },
+  "complete_archive": {
+    "bytes": 74500,
+    "sha256": "3a2aa96e11ff066062949715288e33e2e01e000aab0286a87e33595fef265f80",
+    "library_file_id": "libfile_fde3_f-dc9008b723e48191a848ed694995a2bf_2a707b49f4e88191b36ca8a6f555e3a2"
+  }
+}

@@ -164,8 +164,14 @@ fn text_input(text: &str) -> Vec<UserInput> {
 async fn cognitive_fixture() -> CognitiveFixture {
     let temp = tempfile::tempdir().expect("tempdir");
     let fleet_root = temp.path().join("fleet");
+    #[cfg(windows)]
+    drop(
+        codex_utils_path::open_private_state_directory(&fleet_root)
+            .expect("private fixture fleet root"),
+    );
     std::fs::create_dir_all(&fleet_root).expect("fleet root");
     let agent_id = AgentId::parse("00000000-0000-4000-8000-000000000311").expect("agent id");
+    let fleet_root = fleet_root.canonicalize().expect("canonical fleet root");
     let layout = HeptaFleetRoot::parse(fleet_root)
         .expect("fleet")
         .layout()
@@ -224,7 +230,9 @@ async fn cognitive_fixture() -> CognitiveFixture {
 
 fn cognitive_thread_store() -> ExtensionData {
     let store = ExtensionData::new(THREAD_ID);
-    store.insert(HeptaMemoryThreadState::for_cognitive_test(true));
+    store.insert(HeptaMemoryThreadState::for_cognitive_test(
+        /*attachment_proposal_enabled*/ true,
+    ));
     store
 }
 
@@ -263,7 +271,7 @@ async fn prepare(
                 is_primary: true,
             }],
         },
-        None,
+        /*extension_metrics*/ None,
         &session_store,
         thread_store,
         turn_store,
@@ -336,7 +344,7 @@ fn secret_detector_covers_common_key_shapes() {
         "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.signature",
         "-----BEGIN PRIVATE KEY----- payload",
     ] {
-        assert!(secret_like(secret.as_bytes()), "missed {secret}");
+        assert!(secret_like(secret.as_bytes()), "missed synthetic key shape");
     }
     assert!(!secret_like(b"remember that API keys must never be stored"));
 }
@@ -348,7 +356,7 @@ async fn mutation_tools_require_explicit_write_runtime_and_host_capability() {
 
     let read_only = ExtensionData::new(THREAD_ID);
     read_only.insert(HeptaMemoryThreadState::for_cognitive_test_with_write(
-        true, false,
+        /*attachment_proposal_enabled*/ true, /*write_enabled*/ false,
     ));
     assert_eq!(
         tool_names(&available, &read_only),
@@ -360,7 +368,7 @@ async fn mutation_tools_require_explicit_write_runtime_and_host_capability() {
 
     let writable = ExtensionData::new(THREAD_ID);
     writable.insert(HeptaMemoryThreadState::for_cognitive_test_with_write(
-        true, true,
+        /*attachment_proposal_enabled*/ true, /*write_enabled*/ true,
     ));
     // A thread preference is not a host-issued mutation capability.
     assert_eq!(
@@ -369,8 +377,8 @@ async fn mutation_tools_require_explicit_write_runtime_and_host_capability() {
     );
     let qualified = CognitiveExtension::new_with_mutation(
         CognitiveRuntime::Available(fixture.store),
-        None,
-        true,
+        /*production_mutation*/ None,
+        /*qualification_write_enabled*/ true,
     );
     assert_eq!(tool_names(&qualified, &writable).len(), 5);
     assert_eq!(
@@ -841,7 +849,7 @@ async fn prepared_revision_is_dropped_after_correction_and_after_tombstone() {
         .correct_memory(
             &fixture.access,
             &fixture.memory.id.memory_id,
-            1,
+            /*expected_revision*/ 1,
             &MemoryRevisionDraft {
                 scope: fixture.scope.clone(),
                 content: "rust durability is still required".to_string(),
@@ -894,7 +902,7 @@ async fn prepared_revision_is_dropped_after_correction_and_after_tombstone() {
         .forget_memory(
             &fixture.access,
             &fixture.memory.id.memory_id,
-            2,
+            /*expected_revision*/ 2,
             &ForgetMemoryDraft {
                 scope: fixture.scope,
                 reason: "explicitly withdrawn".to_string(),

@@ -41,7 +41,9 @@ use codex_protocol::protocol::SandboxPolicy;
 use codex_protocol::protocol::ThreadSettingsOverrides;
 use codex_protocol::protocol::ThreadSource;
 use codex_protocol::protocol::TurnAbortReason;
+use codex_protocol::protocol::TurnEnvironmentSelections;
 use codex_protocol::user_input::UserInput;
+use core_test_support::PathExt;
 use core_test_support::fs_wait;
 use core_test_support::responses::assert_parent_turn;
 use core_test_support::responses::assert_root_turn;
@@ -113,8 +115,11 @@ impl TimeProvider for RecordingTimeProvider {
             .push(thread_id);
         Box::pin(async {
             Ok(
-                codex_utils_time::Timestamp::from_timestamp(CURRENT_TIME_AT, 0)
-                    .expect("test timestamp should be valid"),
+                codex_utils_time::Timestamp::from_timestamp(
+                    CURRENT_TIME_AT,
+                    /*nanoseconds*/ 0,
+                )
+                .expect("test timestamp should be valid"),
             )
         })
     }
@@ -416,9 +421,10 @@ async fn guardian_session_prewarms_and_is_reused_for_first_review(
     assert!(guardian_review_text.contains("tokens truncated"));
     assert!(guardian_review_text.contains("policy-justification-end"));
     assert!(!guardian_review_text.contains(&"x".repeat(4_096)));
-    let current_date = codex_utils_time::Timestamp::from_timestamp(CURRENT_TIME_AT, 0)
-        .expect("test timestamp should be valid")
-        .format_local(codex_utils_time::LocalFormat::Date);
+    let current_date =
+        codex_utils_time::Timestamp::from_timestamp(CURRENT_TIME_AT, /*nanoseconds*/ 0)
+            .expect("test timestamp should be valid")
+            .format_local(codex_utils_time::LocalFormat::Date);
     assert!(
         guardian_review
             .to_string()
@@ -667,9 +673,9 @@ async fn guardian_session_is_reused_for_consecutive_tool_reviews_without_prewarm
     let test = builder.build_with_auto_env(&server).await?;
 
     let secret_file = test.config.cwd.join("guardian-secret.txt");
-    let guardian_output_file = test.cwd.path().join("guardian-write.txt");
-    let first_output_file = test.cwd.path().join("guardian-first.txt");
-    let second_output_file = test.cwd.path().join("guardian-second.txt");
+    let guardian_output_file = test.config.cwd.join("guardian-write.txt");
+    let first_output_file = test.config.cwd.join("guardian-first.txt");
+    let second_output_file = test.config.cwd.join("guardian-second.txt");
     let first_command = format!("printf first > {}", first_output_file.display());
     let second_command = format!("printf second > {}", second_output_file.display());
     let first_tool_args = json!({
@@ -758,7 +764,10 @@ async fn guardian_session_is_reused_for_consecutive_tool_reviews_without_prewarm
         ],
     )
     .await;
-    let mut parent_environments = local_selections(test.config.cwd.clone());
+    let mut parent_environments = TurnEnvironmentSelections::new(
+        test.config.cwd.clone(),
+        vec![test.executor_environment().selection().clone()],
+    );
     let parent_environment_config = EnvironmentConfig {
         allow_login_shell: test.config.permissions.allow_login_shell,
         permission_profile: PermissionProfileSnapshot::legacy(
@@ -773,7 +782,7 @@ async fn guardian_session_is_reused_for_consecutive_tool_reviews_without_prewarm
     parent_environments
         .environments
         .first_mut()
-        .expect("local environment selection")
+        .expect("selected executor environment")
         .config = EnvironmentConfigState::Ready(parent_environment_config);
 
     test.codex
@@ -817,12 +826,54 @@ async fn guardian_session_is_reused_for_consecutive_tool_reviews_without_prewarm
         .as_str()
         .expect("second Guardian review should have a thread id");
     assert_eq!(first_guardian_thread_id, second_guardian_thread_id);
-    assert!(
-        !guardian_output_file.exists(),
-        "Guardian wrote a local file"
+    assert_eq!(
+        test.fs()
+            .get_metadata(
+                &test.workspace_path_uri("guardian-write.txt")?,
+                Default::default(),
+                /*sandbox*/ None,
+            )
+            .await
+            .expect_err("Guardian wrote an executor file")
+            .kind(),
+        std::io::ErrorKind::NotFound
     );
-    assert_eq!(fs::read_to_string(first_output_file)?, "first");
-    assert_eq!(fs::read_to_string(second_output_file)?, "second");
+    assert_eq!(
+        test.fs()
+            .read_file_text(
+                &test.workspace_path_uri("guardian-first.txt")?,
+                Default::default(),
+                /*sandbox*/ None,
+            )
+            .await
+            .with_context(|| {
+                format!(
+                    "read first parent marker in {:?} (command path {:?}); approved tool output: {:?}",
+                    test.executor_environment().selection().cwd,
+                    first_output_file,
+                    responses.function_call_output_text("exec-call-first"),
+                )
+            })?,
+        "first"
+    );
+    assert_eq!(
+        test.fs()
+            .read_file_text(
+                &test.workspace_path_uri("guardian-second.txt")?,
+                Default::default(),
+                /*sandbox*/ None,
+            )
+            .await
+            .with_context(|| {
+                format!(
+                    "read second parent marker in {:?} (command path {:?}); approved tool output: {:?}",
+                    test.executor_environment().selection().cwd,
+                    second_output_file,
+                    responses.function_call_output_text("exec-call-second"),
+                )
+            })?,
+        "second"
+    );
     assert_eq!(
         *lifecycle_recorder
             .call_ids
@@ -838,6 +889,10 @@ async fn guardian_session_is_reused_for_consecutive_tool_reviews_without_prewarm
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+#[expect(
+    clippy::print_stderr,
+    reason = "observe fixed counters and already-ready errors only after the original test timeout"
+)]
 async fn interrupted_guardian_tool_review_aborts_without_executing_the_command() -> Result<()> {
     skip_if_no_network!(Ok(()));
     skip_if_sandbox!(Ok(()));
@@ -846,7 +901,17 @@ async fn interrupted_guardian_tool_review_aborts_without_executing_the_command()
         "Guardian approval actions require host-native paths"
     );
 
+    let diagnostic_started = std::time::Instant::now();
+    let phase = |phase: &'static str| {
+        trace_remote15_fixture_phase(
+            diagnostic_started,
+            "interrupted_guardian_tool_review_aborts_without_executing_the_command",
+            phase,
+        );
+    };
+    phase("setup.begin");
     let server = start_mock_server().await;
+    phase("mock.ready");
     let approval_policy = AskForApproval::OnRequest;
     let sandbox_policy = SandboxPolicy::WorkspaceWrite {
         writable_roots: vec![],
@@ -863,7 +928,8 @@ async fn interrupted_guardian_tool_review_aborts_without_executing_the_command()
             .set_legacy_sandbox_policy(sandbox_policy_for_config)
             .expect("set sandbox policy");
     });
-    let test = builder.build_with_auto_env(&server).await?;
+    let test = builder.build_with_remote_and_local_env(&server).await?;
+    phase("setup.complete");
 
     let output_file = test.cwd.path().join("guardian-interrupted.txt");
     let command = format!("printf should-not-run > {}", output_file.display());
@@ -873,7 +939,7 @@ async fn interrupted_guardian_tool_review_aborts_without_executing_the_command()
         "sandbox_permissions": SandboxPermissions::RequireEscalated,
         "justification": "Exercise interrupted Guardian approval.",
     });
-    mount_sse_once(
+    let parent_response = mount_sse_once(
         &server,
         sse(vec![
             ev_response_created("resp-parent-interrupted-tool"),
@@ -917,6 +983,7 @@ async fn interrupted_guardian_tool_review_aborts_without_executing_the_command()
     )
     .await;
 
+    phase("turn.submit");
     test.codex
         .start_or_steer_turn(
             TurnInputRequest::user_input(vec![UserInput::Text {
@@ -924,7 +991,7 @@ async fn interrupted_guardian_tool_review_aborts_without_executing_the_command()
                 text_elements: Vec::new(),
             }])
             .with_thread_settings(ThreadSettingsOverrides {
-                environments: Some(local_selections(test.config.cwd.clone())),
+                environments: Some(local_selections(test.cwd.path().abs())),
                 approval_policy: Some(approval_policy),
                 approvals_reviewer: Some(ApprovalsReviewer::AutoReview),
                 sandbox_policy: Some(sandbox_policy),
@@ -933,19 +1000,56 @@ async fn interrupted_guardian_tool_review_aborts_without_executing_the_command()
         )
         .await?;
 
-    tokio::time::timeout(Duration::from_secs(5), async {
+    phase("guardian.request.await");
+    let guardian_request = tokio::time::timeout(Duration::from_secs(5), async {
         while pending_guardian.requests().is_empty() {
             tokio::task::yield_now().await;
         }
     })
-    .await
-    .context("timed out waiting for Guardian review request")?;
+    .await;
+    if guardian_request.is_err() {
+        // Observe only events already ready after the original timeout has failed.
+        // The successful path and the original interruption sequence are unchanged.
+        let mut ready_events = Vec::new();
+        for _ in 0..16 {
+            match futures::FutureExt::now_or_never(test.codex.next_event()) {
+                Some(Ok(event)) => {
+                    let observation = match event.msg {
+                        EventMsg::Error(error) => format!("error: {}", error.message),
+                        EventMsg::TurnStarted(_) => "turn_started".to_string(),
+                        EventMsg::TurnComplete(_) => "turn_complete".to_string(),
+                        EventMsg::TurnAborted(_) => "turn_aborted".to_string(),
+                        other => format!("other_kind: {:?}", std::mem::discriminant(&other)),
+                    };
+                    ready_events.push(observation);
+                }
+                Some(Err(error)) => {
+                    ready_events.push(format!("event_read_error: {error}"));
+                    break;
+                }
+                None => break,
+            }
+        }
+        let parent_recorder_count = parent_response.requests().len();
+        let guardian_recorder_count = pending_guardian.requests().len();
+        let marker_exists = output_file.exists();
+        eprintln!(
+            "[remote15 guardian timeout] parent_recorder_count={parent_recorder_count} guardian_recorder_count={guardian_recorder_count} marker_exists={marker_exists} ready_events={ready_events:?}"
+        );
+    }
+    guardian_request.context("timed out waiting for Guardian review request")?;
+    phase("guardian.request.observed");
 
     test.codex.submit(Op::Interrupt).await?;
+    phase("interrupt.submitted");
     wait_for_event(&test.codex, |event| {
+        if matches!(event, EventMsg::Error(_)) {
+            phase("event.error");
+        }
         matches!(event, EventMsg::TurnAborted(_))
     })
     .await;
+    phase("turn.aborted");
     tokio::time::sleep(Duration::from_millis(350)).await;
     assert!(
         !output_file.exists(),
@@ -961,6 +1065,7 @@ async fn interrupted_guardian_tool_review_aborts_without_executing_the_command()
         ]),
     )
     .await;
+    phase("followup.submit");
     test.codex
         .start_or_steer_turn(TurnInputRequest::user_input(vec![UserInput::Text {
             text: "verify Guardian cancellation left the next turn clean".into(),
@@ -968,9 +1073,13 @@ async fn interrupted_guardian_tool_review_aborts_without_executing_the_command()
         }]))
         .await?;
     wait_for_event(&test.codex, |event| {
+        if matches!(event, EventMsg::Error(_)) {
+            phase("event.error");
+        }
         matches!(event, EventMsg::TurnComplete(_))
     })
     .await;
+    phase("followup.complete");
     let follow_up_request = follow_up.single_request();
     assert!(
         follow_up_request
@@ -985,6 +1094,7 @@ async fn interrupted_guardian_tool_review_aborts_without_executing_the_command()
         "unexpected interrupted tool output: {interrupted_output}"
     );
 
+    phase("assertions.verified");
     Ok(())
 }
 
@@ -1503,4 +1613,19 @@ printf '%s\n' "${@: -1}" >> "${payload_path}""#,
     assert_eq!(fs::read_to_string(&output_file)?, "guardian-approved");
 
     Ok(())
+}
+
+#[expect(
+    clippy::print_stderr,
+    reason = "fixed test phases locate original remote fixture timeouts without logging payloads"
+)]
+fn trace_remote15_fixture_phase(
+    started: std::time::Instant,
+    case: &'static str,
+    phase: &'static str,
+) {
+    eprintln!(
+        "[remote15 fixture] case={case} phase={phase} elapsed={:.3}s",
+        started.elapsed().as_secs_f64()
+    );
 }

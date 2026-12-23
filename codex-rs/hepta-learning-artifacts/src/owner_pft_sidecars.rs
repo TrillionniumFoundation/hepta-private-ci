@@ -140,6 +140,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<(), ArtifactOwnerHostError> {
         let writer = self.require_current_writer(now)?;
+        self.require_unretired_operation(&transaction.intent().operation_id)?;
         let intent = transaction.intent();
         if intent.admission.validated_manifest.manifest.producer_id != writer.producer_id
             || intent.admission.withdrawal_scope_digest
@@ -176,6 +177,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<PftSidecarDurabilityV1, ArtifactOwnerHostError> {
         let writer = self.require_current_writer(now)?;
+        self.require_unretired_operation(&transaction.intent().operation_id)?;
         let intent = transaction.intent();
         let recovery = self
             .recover_publication(&intent.operation_id)?
@@ -282,6 +284,7 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<(), ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.require_unretired_operation(&transaction.intent().operation_id)?;
         if is_pft_parameter_shards_v1(&self.payload_for_ack(&transaction.intent().admission)?) {
             return Err(ArtifactOwnerHostError::ShardedPayloadRequired);
         }
@@ -293,6 +296,7 @@ impl LearningArtifactOwnerHost {
         transaction: &ArtifactPublicationTransactionV1,
         guard: &PftSidecarDurabilityV1,
     ) -> Result<(), ArtifactOwnerHostError> {
+        self.require_unretired_operation(&transaction.intent().operation_id)?;
         if guard.root != self.root
             || guard.lease_digest != self.writer_lease_digest()
             || guard.intent_digest != transaction.intent().intent_digest

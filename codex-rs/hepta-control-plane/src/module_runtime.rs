@@ -340,6 +340,8 @@ impl RuntimeModuleRegistryV1 {
         Ok(())
     }
 
+    /// A replacement retains the predecessor's handoff requirements even
+    /// when its own ABI is stateless.
     pub fn promote_after_handoff(
         &mut self,
         module_id: &StableId,
@@ -372,6 +374,7 @@ impl RuntimeModuleRegistryV1 {
             if predecessor.lifecycle != RuntimeModuleLifecycleV1::Active {
                 return Err(RuntimeModuleRegistryError::InvalidLifecycleTransition);
             }
+            witness.validate_for(&predecessor.abi)?;
             predecessor.lifecycle = RuntimeModuleLifecycleV1::Retired;
         } else if self.active.contains_key(module_id) {
             return Err(RuntimeModuleRegistryError::ActiveGenerationConflict);
@@ -769,18 +772,23 @@ mod tests {
     #[test]
     fn replacement_is_shadow_canary_promote_with_single_writer() {
         let mut registry = RuntimeModuleRegistryV1::new();
-        registry.register_candidate(abi(1, "v1", None)).expect("v1");
-        promote(&mut registry, 1);
+        registry
+            .register_candidate(abi(/*generation*/ 1, "v1", /*predecessor*/ None))
+            .expect("v1");
+        promote(&mut registry, /*generation*/ 1);
 
         registry
-            .register_candidate(abi(2, "v2", Some((1, "v1"))))
+            .register_candidate(abi(/*generation*/ 2, "v2", Some((1, "v1"))))
             .expect("v2");
-        let snapshot = promote(&mut registry, 2);
+        let snapshot = promote(&mut registry, /*generation*/ 2);
         assert_eq!(snapshot.active.len(), 1);
         assert_eq!(snapshot.active[0].generation.get(), 2);
         assert_eq!(
             registry
-                .record(&id("memory.retrieval"), Generation::new(1).unwrap())
+                .record(
+                    &id("memory.retrieval"),
+                    Generation::new(/*value*/ 1).unwrap()
+                )
                 .unwrap()
                 .lifecycle,
             RuntimeModuleLifecycleV1::Retired
@@ -790,16 +798,16 @@ mod tests {
     #[test]
     fn rollback_uses_fresh_generation_instead_of_resurrection() {
         let mut registry = RuntimeModuleRegistryV1::new();
-        let mut first = abi(1, "v1", None);
+        let mut first = abi(/*generation*/ 1, "v1", /*predecessor*/ None);
         first.state_class = RuntimeModuleStateClassV1::Stateless;
         first.authoritative_domains.clear();
-        let mut second = abi(2, "v2", Some((1, "v1")));
+        let mut second = abi(/*generation*/ 2, "v2", Some((1, "v1")));
         second.state_class = RuntimeModuleStateClassV1::Stateless;
         second.authoritative_domains.clear();
         registry.register_candidate(first).expect("v1");
-        promote(&mut registry, 1);
+        promote(&mut registry, /*generation*/ 1);
         registry.register_candidate(second).expect("v2");
-        promote(&mut registry, 2);
+        promote(&mut registry, /*generation*/ 2);
 
         let snapshot = registry
             .rollback_active_to_predecessor_content(
@@ -823,10 +831,12 @@ mod tests {
     #[test]
     fn second_active_writer_for_same_domain_is_rejected() {
         let mut registry = RuntimeModuleRegistryV1::new();
-        registry.register_candidate(abi(1, "v1", None)).expect("v1");
-        promote(&mut registry, 1);
+        registry
+            .register_candidate(abi(/*generation*/ 1, "v1", /*predecessor*/ None))
+            .expect("v1");
+        promote(&mut registry, /*generation*/ 1);
 
-        let mut other = abi(1, "other", None);
+        let mut other = abi(/*generation*/ 1, "other", /*predecessor*/ None);
         other.module_id = id("other.module");
         registry.register_candidate(other).expect("other");
         let other_id = id("other.module");
@@ -839,7 +849,7 @@ mod tests {
         assert!(matches!(
             registry.promote_after_handoff(
                 &other_id,
-                Generation::new(1).unwrap(),
+                Generation::new(/*value*/ 1).unwrap(),
                 RuntimeModulePromotionWitnessV1 {
                     selection_digest: digest("selection"),
                     canary_digest: digest("canary"),
@@ -854,6 +864,10 @@ mod tests {
 #[cfg(test)]
 #[path = "module_runtime_safety_tests.rs"]
 mod safety_tests;
+
+#[cfg(test)]
+#[path = "module_runtime_predecessor_tests.rs"]
+mod predecessor_tests;
 
 #[cfg(test)]
 #[path = "module_runtime_retention_tests.rs"]

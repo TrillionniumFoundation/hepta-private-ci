@@ -46,7 +46,7 @@ async fn host_skill_catalog_refreshes_once_when_skills_change() -> Result<()> {
     )
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let extra_root = TempDir::new()?;
     let extra_skills_root = extra_root.path().join("skills");
     write_skill(

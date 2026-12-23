@@ -61,6 +61,121 @@ class CallerProofTests(unittest.TestCase):
         )
         return root
 
+    def make_provider_recovery_fixture(self):
+        data = MODULE._load_manifest(ROOT / "CALLERS.toml")
+        identifiers = {
+            "automation_taskflow_provider_effect_bridge",
+            "automation_provider_recovery_key",
+        }
+        boundaries = tuple(
+            boundary
+            for boundary in MODULE._boundary_rows(data)
+            if boundary.identifier in identifiers
+        )
+        self.assertEqual(
+            {boundary.identifier for boundary in boundaries}, identifiers
+        )
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name).resolve()
+        paths = {
+            path
+            for boundary in boundaries
+            for path in (boundary.definition_path, *boundary.product_callers)
+        }
+        for relative in paths:
+            destination = root / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_text(
+                (ROOT / relative).read_text(encoding="utf-8"), encoding="utf-8"
+            )
+        return root, boundaries, tuple(data["ignored_path_fragments"])
+
+    def verify_provider_recovery_fixture(self, root, boundaries, ignored):
+        source_index = {
+            path.relative_to(root).as_posix(): MODULE._strip_cfg_test_items(
+                MODULE._strip_rust_non_code(path.read_text(encoding="utf-8"))
+            )
+            for path in MODULE._source_files(root, ("codex-rs",))
+        }
+        return [
+            MODULE._verify_boundary(root, boundary, source_index, ignored)
+            for boundary in boundaries
+        ]
+
+    def test_provider_recovery_actual_helper_chain_passes(self) -> None:
+        root, boundaries, ignored = self.make_provider_recovery_fixture()
+        receipts = self.verify_provider_recovery_fixture(root, boundaries, ignored)
+        self.assertEqual(len(receipts), 2)
+        for receipt in receipts:
+            self.assertEqual(
+                receipt["productCallers"],
+                ["codex-rs/hepta-automation/src/action_skill_driver.rs"],
+            )
+
+    def test_provider_recovery_comment_cannot_replace_call(self) -> None:
+        root, boundaries, ignored = self.make_provider_recovery_fixture()
+        caller = root / "codex-rs/hepta-automation/src/action_skill_driver.rs"
+        code = caller.read_text(encoding="utf-8")
+        invocation = (
+            "let key = provider_recovery_key(pending)"
+            ".map_err(|_| ActionSkillError::Invocation)?;"
+        )
+        self.assertEqual(code.count(invocation), 1)
+        caller.write_text(code.replace(invocation, "// " + invocation), encoding="utf-8")
+        with self.assertRaisesRegex(
+            MODULE.VerificationFailure,
+            "automation_provider_recovery_key: caller set mismatch; missing=",
+        ):
+            self.verify_provider_recovery_fixture(root, boundaries, ignored)
+
+    def test_provider_recovery_canonical_branches_are_required(self) -> None:
+        mutations = {
+            "v2": (
+                "let current = ProviderEffectKey::for_taskflow_step(",
+                "let current = ProviderEffectKey::for_logical_effect(",
+            ),
+            "v1": (
+                "let legacy = ProviderEffectKey::for_logical_effect(",
+                "let legacy = ProviderEffectKey::for_taskflow_step(",
+            ),
+            "persisted": (
+                "Some(durable) if durable == &current || durable == &legacy => Ok(durable.clone()),",
+                "Some(durable) if durable == &current || durable == &legacy => Ok(current),",
+            ),
+            "foreign": (
+                "Some(_) => Err(AuthorizedEffectError::BindingMismatch),",
+                "Some(_) => Ok(current),",
+            ),
+            "keyless": ("None => Ok(legacy),", "None => Ok(current),"),
+        }
+        for branch, (before, after) in mutations.items():
+            with self.subTest(branch=branch):
+                root, boundaries, ignored = self.make_provider_recovery_fixture()
+                definition = root / "codex-rs/hepta-automation/src/authorized_effect.rs"
+                code = definition.read_text(encoding="utf-8")
+                self.assertEqual(code.count(before), 1)
+                definition.write_text(code.replace(before, after), encoding="utf-8")
+                with self.assertRaisesRegex(
+                    MODULE.VerificationFailure,
+                    "automation_provider_recovery_key: missing definition marker",
+                ):
+                    self.verify_provider_recovery_fixture(root, boundaries, ignored)
+
+    def test_provider_recovery_unregistered_caller_is_rejected(self) -> None:
+        root, boundaries, ignored = self.make_provider_recovery_fixture()
+        extra = root / "codex-rs/extra/src/lib.rs"
+        extra.parent.mkdir(parents=True)
+        extra.write_text(
+            "fn bypass(pending: &AuthorizedEffectPending) { provider_recovery_key(pending); }\n",
+            encoding="utf-8",
+        )
+        with self.assertRaisesRegex(
+            MODULE.VerificationFailure,
+            "automation_provider_recovery_key: caller set mismatch; .*unexpected=",
+        ):
+            self.verify_provider_recovery_fixture(root, boundaries, ignored)
+
     def test_exact_caller_set_passes(self) -> None:
         root = self.make_fixture()
         receipt = MODULE.verify(root, root / "CALLERS.toml")
@@ -116,6 +231,40 @@ class CallerProofTests(unittest.TestCase):
         )
         receipt = MODULE.verify(root, root / "CALLERS.toml")
         self.assertEqual(receipt["boundaries"][0]["productCallers"], ["codex-rs/caller/src/lib.rs"])
+
+
+    def test_file_cfg_test_helper_does_not_grant_a_product_callsite(self) -> None:
+        root = self.make_fixture()
+        extra = root / "codex-rs/extra/src"
+        extra.mkdir(parents=True)
+        (extra / "fixture_owner.rs").write_text(
+            "#![allow(dead_code)]\n#![cfg(all(test, unix))]\n"
+            "fn fixture() { Gate::enter(); }\n",
+            encoding="utf-8",
+        )
+        receipt = MODULE.verify(root, root / "CALLERS.toml")
+        self.assertEqual(
+            receipt["boundaries"][0]["productCallers"],
+            ["codex-rs/caller/src/lib.rs"],
+        )
+
+    def test_file_cfg_production_alternative_still_requires_registration(self) -> None:
+        root = self.make_fixture()
+        extra = root / "codex-rs/extra/src"
+        extra.mkdir(parents=True)
+        (extra / "fixture_owner.rs").write_text(
+            "#![cfg(any(test, unix))]\nfn bypass() { Gate::enter(); }\n",
+            encoding="utf-8",
+        )
+        with self.assertRaisesRegex(MODULE.VerificationFailure, "unexpected"):
+            MODULE.verify(root, root / "CALLERS.toml")
+
+    def test_file_cfg_test_cannot_satisfy_the_declared_product_caller(self) -> None:
+        root = self.make_fixture()
+        caller = root / "codex-rs/caller/src/lib.rs"
+        caller.write_text("#![cfg(test)]\n" + caller.read_text(), encoding="utf-8")
+        with self.assertRaisesRegex(MODULE.VerificationFailure, "missing"):
+            MODULE.verify(root, root / "CALLERS.toml")
 
     def test_cfg_test_fields_preserve_the_production_suffix(self) -> None:
         root = self.make_fixture()
@@ -191,6 +340,29 @@ class CallerProofTests(unittest.TestCase):
         )
         with self.assertRaises(MODULE.VerificationFailure):
             MODULE.verify(root, manifest)
+
+
+    def test_file_cfg_preserves_newlines_after_leading_comments(self) -> None:
+        source = "// leading comment\n#![allow(dead_code)]\n#![cfg(test)]\nfn fixture() { Gate::enter(); }\n"
+        stripped = MODULE._strip_cfg_test_items(MODULE._strip_rust_non_code(source))
+        self.assertEqual(stripped.count("\n"), source.count("\n"))
+        self.assertFalse(stripped.strip())
+
+    def test_nested_inner_cfg_cannot_erase_a_product_suffix(self) -> None:
+        source = "mod nested { #![cfg(test)] fn fixture() {} }\nfn product() { Gate::enter(); }\n"
+        stripped = MODULE._strip_cfg_test_items(source)
+        self.assertIn("fn product() { Gate::enter(); }", stripped)
+
+    def test_unknown_file_cfg_conditions_remain_visible(self) -> None:
+        for attribute in ("cfg(not(test))", "cfg(feature = \"enabled\")", "cfg_attr(test, cfg(unix))"):
+            with self.subTest(attribute=attribute):
+                source = f"#![{attribute}]\nfn product() {{ Gate::enter(); }}\n"
+                stripped = MODULE._strip_cfg_test_items(MODULE._strip_rust_non_code(source))
+                self.assertIn("Gate::enter", stripped)
+
+    def test_unbalanced_file_cfg_is_rejected(self) -> None:
+        with self.assertRaisesRegex(MODULE.VerificationFailure, "unbalanced Rust file attribute"):
+            MODULE._strip_cfg_test_items("#![cfg(test)\nfn fixture() { Gate::enter(); }")
 
 
 if __name__ == "__main__":

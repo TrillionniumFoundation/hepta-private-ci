@@ -2,7 +2,11 @@ load("//:defs.bzl", "codex_rust_crate")
 
 codex_rust_crate(
     name = "hepta-learning-artifacts",
+    compile_data = [
+        "profiles/smollm2-initial-positive-zero-v1.profile",
+        "profiles/smollm2-initial-positive-zero-v1.safetensors.header",
+        "profiles/smollm2-public-initial-v2.profile",
+    ],
     crate_name = "codex_hepta_learning_artifacts",
     deps_extra = ["@crates//:pretty_assertions"],
-    unit_test_deps_extra = ["@crates//:tempfile"],
 )

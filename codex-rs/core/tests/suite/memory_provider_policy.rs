@@ -85,11 +85,11 @@ struct MemoryPolicyState {
 
 impl MemoryPolicyState {
     fn new(decision: MemoryDecision) -> Arc<Self> {
-        Self::with_active(decision, true)
+        Self::with_active(decision, /*active*/ true)
     }
 
     fn inactive() -> Arc<Self> {
-        Self::with_active(MemoryDecision::AllowWithTerminalGate, false)
+        Self::with_active(MemoryDecision::AllowWithTerminalGate, /*active*/ false)
     }
 
     fn with_active(decision: MemoryDecision, active: bool) -> Arc<Self> {
@@ -476,7 +476,7 @@ async fn memory_retry_and_result_wait_for_each_terminal() -> Result<()> {
 
     tokio::select! {
         result = &mut request => panic!("Memory result returned before terminal entered: {result:?}"),
-        result = timeout(Duration::from_secs(5), state.wait_for_memory_terminal_count(1)) => {
+        result = timeout(Duration::from_secs(5), state.wait_for_memory_terminal_count(/*expected*/ 1)) => {
             result?;
         }
     }
@@ -502,7 +502,7 @@ async fn memory_retry_and_result_wait_for_each_terminal() -> Result<()> {
     state.memory_terminal_release.add_permits(1);
     tokio::select! {
         result = &mut request => panic!("Memory result returned before retry terminal entered: {result:?}"),
-        result = timeout(Duration::from_secs(5), state.wait_for_memory_terminal_count(2)) => {
+        result = timeout(Duration::from_secs(5), state.wait_for_memory_terminal_count(/*expected*/ 2)) => {
             result?;
         }
     }

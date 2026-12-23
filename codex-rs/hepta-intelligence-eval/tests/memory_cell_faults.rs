@@ -167,7 +167,7 @@ fn revocation_between_prepare_and_commit_blocks_update_and_stale_restore() {
     let backup = fs::read(f.0.join("snapshot"))
         .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}"));
     f.node()
-        .revoke(1, "r1")
+        .revoke(/*expected_epoch*/ 1, "r1")
         .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}"));
     assert!(!run(&f.0, "commit-split~op3~1~2~-~-~-", "never").success());
     assert!(f.node().read().is_err());
@@ -193,7 +193,7 @@ fn descendant_union_prevents_distillation_from_severing_revocation() {
         3
     );
     f.node()
-        .revoke(1, "r1")
+        .revoke(/*expected_epoch*/ 1, "r1")
         .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}"));
     assert!(f.node().read().is_err());
 }
@@ -205,14 +205,14 @@ fn migration_fences_offline_writer_and_interrupted_handoff_fails_closed() {
     let backup = fs::read(f.0.join("snapshot"))
         .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}"));
     f.node()
-        .migrate(1)
+        .migrate(/*expected_epoch*/ 1)
         .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}"));
     assert!(!run(&f.0, "publish~op2~1~1~b~r2~-", "never").success());
     fs::write(f.0.join("snapshot"), backup)
         .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}"));
     assert!(f.node().read().is_err());
     f.node()
-        .reconcile_migration(2)
+        .reconcile_migration(/*expected_epoch*/ 2)
         .unwrap_or_else(|error| panic!("memory-cell fixture failed: {error}"));
     assert!(run(&f.0, "publish~op2~2~1~b~r2~-", "never").success());
     assert_eq!(

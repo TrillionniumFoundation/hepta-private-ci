@@ -28,6 +28,12 @@ use crate::FleetRegistryError;
 #[path = "release_publication_macos.rs"]
 mod macos_publication;
 
+#[path = "release_launch_catalog.rs"]
+mod launch_catalog;
+
+#[path = "release_launch_read.rs"]
+mod launch_read;
+
 pub const RELEASE_METADATA_SCHEMA_VERSION: u32 = 2;
 pub const AGENT_RELEASE_STATE_SCHEMA_VERSION: u32 = 1;
 const RELEASE_MANIFEST_FILE: &str = "release.json";
@@ -343,23 +349,12 @@ impl FleetRegistry {
             release_id: release_id.clone(),
             manifest_sha256: sha256_file(&manifest)?,
         };
-        let path = allowance_path(record.layout.releases_root(), release_id);
-        if path.exists() {
-            let actual: ReleaseAllowance = read_bounded_json(&path, MAX_RELEASE_MANIFEST_BYTES)?;
-            if matches!(actual.schema_version, 1 | RELEASE_METADATA_SCHEMA_VERSION)
-                && actual.agent_id == allowance.agent_id
-                && actual.release_id == allowance.release_id
-                && actual.manifest_sha256 == allowance.manifest_sha256
-            {
-                return Ok(());
-            }
-            return Err(FleetRegistryError::Corrupt(format!(
-                "release allowance changed for agent {agent_id} release {release_id}"
-            )));
-        }
-        write_new_json(&path, &allowance)?;
-        set_mode(&path, /*mode*/ 0o444)?;
-        sync_directory(record.layout.releases_root())
+        publish_release_allowance(
+            record.layout.releases_root(),
+            agent_id,
+            release_id,
+            &allowance,
+        )
     }
 
     pub fn revoke_release(
@@ -441,6 +436,20 @@ impl FleetRegistry {
         agent_id: &AgentId,
         release_id: &ReleaseId,
     ) -> Result<RegisteredRelease, FleetRegistryError> {
+        self.resolve_release_with_catalog(agent_id, release_id, |registry, release_id| {
+            resolve_catalog_release(registry.layout().releases_root(), release_id)
+        })
+    }
+
+    fn resolve_release_with_catalog(
+        &self,
+        agent_id: &AgentId,
+        release_id: &ReleaseId,
+        resolve_catalog: impl FnOnce(
+            &FleetRegistry,
+            &ReleaseId,
+        ) -> Result<RegisteredRelease, FleetRegistryError>,
+    ) -> Result<RegisteredRelease, FleetRegistryError> {
         let record = self.load()?.agent(agent_id).cloned().ok_or_else(|| {
             FleetRegistryError::Invalid(format!("unknown fleet agent {agent_id}"))
         })?;
@@ -479,7 +488,7 @@ impl FleetRegistry {
                 "allowed release manifest changed for agent {agent_id} release {release_id}"
             )));
         }
-        resolve_catalog_release(self.layout().releases_root(), release_id)
+        resolve_catalog(self, release_id)
     }
 
     pub fn allowed_releases(
@@ -610,6 +619,31 @@ pub(crate) fn load_release_state(
         .ok_or_else(|| FleetRegistryError::Corrupt("agent release state is missing".to_string()))
 }
 
+fn publish_release_allowance(
+    releases_root: &Path,
+    agent_id: &AgentId,
+    release_id: &ReleaseId,
+    allowance: &ReleaseAllowance,
+) -> Result<(), FleetRegistryError> {
+    let path = allowance_path(releases_root, release_id);
+    if path.exists() {
+        let actual: ReleaseAllowance = read_bounded_json(&path, MAX_RELEASE_MANIFEST_BYTES)?;
+        if matches!(actual.schema_version, 1 | RELEASE_METADATA_SCHEMA_VERSION)
+            && actual.agent_id == allowance.agent_id
+            && actual.release_id == allowance.release_id
+            && actual.manifest_sha256 == allowance.manifest_sha256
+        {
+            return Ok(());
+        }
+        return Err(FleetRegistryError::Corrupt(format!(
+            "release allowance changed for agent {agent_id} release {release_id}"
+        )));
+    }
+    write_new_json(&path, allowance)?;
+    set_mode(&path, /*mode*/ 0o444)?;
+    sync_directory(releases_root)
+}
+
 fn resolve_catalog_release(
     catalog_root: &Path,
     release_id: &ReleaseId,
@@ -625,6 +659,31 @@ fn resolve_release_contents(
     release_id: &ReleaseId,
     allow_legacy: bool,
 ) -> Result<RegisteredRelease, FleetRegistryError> {
+    resolve_release_contents_with_context(
+        release_root,
+        release_id,
+        allow_legacy,
+        |manifest_path| {
+            let metadata = read_bounded_json(manifest_path, MAX_RELEASE_MANIFEST_BYTES)?;
+            Ok((metadata, ()))
+        },
+        |root, metadata, id, &()| resolve_program(root, metadata, id),
+    )
+    .map(|(release, ())| release)
+}
+
+fn resolve_release_contents_with_context<C>(
+    release_root: &Path,
+    release_id: &ReleaseId,
+    allow_legacy: bool,
+    read_manifest: impl FnOnce(&Path) -> Result<(CatalogReleaseMetadata, C), FleetRegistryError>,
+    mut verify_program: impl FnMut(
+        &Path,
+        &ReleaseProgramMetadata,
+        &ReleaseId,
+        &C,
+    ) -> Result<PathBuf, FleetRegistryError>,
+) -> Result<(RegisteredRelease, C), FleetRegistryError> {
     let bin_root = release_root.join("bin");
     validate_physical_directory(&bin_root, /*immutable*/ true)?;
     let actual_root_entries = directory_names(release_root)?;
@@ -636,8 +695,7 @@ fn resolve_release_contents(
     }
     let manifest_path = release_root.join(RELEASE_MANIFEST_FILE);
     validate_immutable_regular_file(&manifest_path, /*executable*/ false)?;
-    let metadata: CatalogReleaseMetadata =
-        read_bounded_json(&manifest_path, MAX_RELEASE_MANIFEST_BYTES)?;
+    let (metadata, context) = read_manifest(&manifest_path)?;
     let (release_id_from_manifest, agentd, matrixd) = match metadata {
         CatalogReleaseMetadata::V2(metadata) => {
             validate_metadata(&metadata, release_id)?;
@@ -671,20 +729,23 @@ fn resolve_release_contents(
             "release {release_id} contains an unexpected closed-world entry"
         )));
     }
-    let program = resolve_program(release_root, &agentd, release_id)?;
+    let program = verify_program(release_root, &agentd, release_id, &context)?;
     let matrixd = match matrixd {
         Some(metadata) => Some(RegisteredProgram {
-            program: resolve_program(release_root, &metadata, release_id)?,
+            program: verify_program(release_root, &metadata, release_id, &context)?,
             args: metadata.args,
         }),
         None => None,
     };
-    Ok(RegisteredRelease {
-        release_id: release_id_from_manifest,
-        program,
-        args: agentd.args,
-        matrixd,
-    })
+    Ok((
+        RegisteredRelease {
+            release_id: release_id_from_manifest,
+            program,
+            args: agentd.args,
+            matrixd,
+        },
+        context,
+    ))
 }
 
 fn resolve_program(
@@ -694,6 +755,8 @@ fn resolve_program(
 ) -> Result<PathBuf, FleetRegistryError> {
     let program = release_root.join(&metadata.program_relative_path);
     validate_immutable_regular_file(&program, /*executable*/ true)?;
+    #[cfg(test)]
+    let _program_read_scope = crate::registry::trace_default_program_read();
     if std::fs::metadata(&program)?.len() != metadata.program_size_bytes
         || sha256_file(&program)? != metadata.program_sha256
     {
@@ -971,6 +1034,8 @@ fn sha256_file(path: &Path) -> Result<String, FleetRegistryError> {
             break;
         }
         hasher.update(&buffer[..count]);
+        #[cfg(test)]
+        crate::registry::observe_default_program_read(count as u64);
     }
     Ok(hasher
         .finalize()
@@ -1117,7 +1182,10 @@ mod tests {
 
     impl Fixture {
         fn new() -> Result<Self, FleetRegistryError> {
-            let temp = tempfile::tempdir()?;
+            Self::with_directory(tempfile::tempdir()?)
+        }
+
+        fn with_directory(temp: TempDir) -> Result<Self, FleetRegistryError> {
             let root = HeptaFleetRoot::parse(temp.path().join("fleet"))
                 .map_err(|error| FleetRegistryError::Invalid(error.to_string()))?;
             let registry = FleetRegistry::initialize(root.clone())?;
@@ -1140,6 +1208,65 @@ mod tests {
                 source,
             })
         }
+    }
+
+    #[cfg(unix)]
+    #[test]
+    #[ignore = "requires root and protected native filesystem"]
+    fn read_prevalidation_cannot_allow_agents_or_hide_replacement_and_revocation()
+    -> Result<(), FleetRegistryError> {
+        use std::os::unix::fs::MetadataExt;
+
+        let temp = tempfile::Builder::new()
+            .prefix("h7-pre-")
+            .tempdir_in("/var/lib")?;
+        assert_eq!(std::fs::metadata(temp.path())?.uid(), 0);
+        let fixture = Fixture::with_directory(temp)?;
+        let release_id = ReleaseId::parse("warm-before-allow")?;
+        let installed =
+            fixture
+                .registry
+                .install_release(release_id.clone(), &fixture.source, vec![])?;
+        // An actual fresh registry represents startup with no volatile facts.
+        let registry = FleetRegistry::open_existing(fixture.root.clone())?;
+        assert!(matches!(
+            registry.allow_prevalidated_release(&fixture.first, &release_id),
+            Err(FleetRegistryError::ReleasePrevalidationRequired)
+        ));
+        registry.prevalidate_release(&release_id)?;
+        assert!(matches!(
+            registry.resolve_release(&fixture.first, &release_id),
+            Err(FleetRegistryError::ReleaseNotAllowed { .. })
+        ));
+        registry.allow_prevalidated_release(&fixture.first, &release_id)?;
+        let original = std::fs::read(&installed.program)?;
+        let parent = installed
+            .program
+            .parent()
+            .ok_or_else(|| FleetRegistryError::Invalid("program parent".into()))?;
+        set_mode(parent, /*mode*/ 0o755)?;
+        let replacement = parent.join("replacement");
+        std::fs::write(&replacement, &original)?;
+        set_mode(&replacement, /*mode*/ 0o555)?;
+        std::fs::rename(&replacement, &installed.program)?;
+        set_mode(parent, /*mode*/ 0o555)?;
+        assert!(matches!(
+            registry.allow_prevalidated_release(&fixture.second, &release_id),
+            Err(FleetRegistryError::ReleasePrevalidationRequired)
+        ));
+        assert!(matches!(
+            registry.resolve_release(&fixture.second, &release_id),
+            Err(FleetRegistryError::ReleaseNotAllowed { .. })
+        ));
+        registry.prevalidate_release(&release_id)?;
+        registry.allow_prevalidated_release(&fixture.second, &release_id)?;
+        registry.revoke_release(&fixture.first, &release_id)?;
+        registry.prevalidate_release(&release_id)?;
+        assert!(matches!(
+            registry.resolve_release(&fixture.first, &release_id),
+            Err(FleetRegistryError::ReleaseRevoked { .. })
+        ));
+        Ok(())
     }
 
     #[test]
@@ -1218,9 +1345,9 @@ mod tests {
             .layout()
             .releases_root()
             .join(release_id.as_str());
-        set_mode(&release_root, 0o755)?;
+        set_mode(&release_root, /*mode*/ 0o755)?;
         std::fs::write(release_root.join("unexpected"), b"not allowed")?;
-        set_mode(&release_root, 0o555)?;
+        set_mode(&release_root, /*mode*/ 0o555)?;
         assert!(matches!(
             fixture
                 .registry
@@ -1245,7 +1372,7 @@ mod tests {
         std::fs::create_dir(&bin_root)?;
         let program = release_root.join(AGENTD_RELEASE_PROGRAM);
         std::fs::copy(&fixture.source, &program)?;
-        set_mode(&program, 0o555)?;
+        set_mode(&program, /*mode*/ 0o555)?;
         let metadata = LegacyReleaseMetadataV1 {
             schema_version: 1,
             release_id: release_id.clone(),
@@ -1258,7 +1385,7 @@ mod tests {
         write_new_json(&manifest, &metadata)?;
         set_mode(&manifest, /*mode*/ 0o444)?;
         set_mode(&bin_root, /*mode*/ 0o555)?;
-        set_mode(&release_root, 0o555)?;
+        set_mode(&release_root, /*mode*/ 0o555)?;
 
         let manifest_sha256 = sha256_file(&manifest)?;
         let allowance = ReleaseAllowance {
@@ -1275,7 +1402,7 @@ mod tests {
             .clone();
         let allowance_path = allowance_path(agent.layout.releases_root(), &release_id);
         write_new_json(&allowance_path, &allowance)?;
-        set_mode(&allowance_path, 0o444)?;
+        set_mode(&allowance_path, /*mode*/ 0o444)?;
 
         let resolved = fixture
             .registry
@@ -1304,9 +1431,9 @@ mod tests {
         fixture.registry.allow_release(&fixture.first, &v2)?;
         let first = fixture.registry.compare_and_set_release_state(
             &fixture.first,
-            0,
+            /*expected_generation*/ 0,
             Some(v1.clone()),
-            None,
+            /*previous*/ None,
         )?;
         let second = fixture.registry.compare_and_set_release_state(
             &fixture.first,
@@ -1330,9 +1457,9 @@ mod tests {
             .releases_root()
             .join(v2.as_str())
             .join(AGENTD_RELEASE_PROGRAM);
-        set_mode(&program, 0o755)?;
+        set_mode(&program, /*mode*/ 0o755)?;
         std::fs::write(&program, b"changed")?;
-        set_mode(&program, 0o555)?;
+        set_mode(&program, /*mode*/ 0o555)?;
         assert!(matches!(
             fixture.registry.resolve_release(&fixture.first, &v2),
             Err(FleetRegistryError::Corrupt(_))

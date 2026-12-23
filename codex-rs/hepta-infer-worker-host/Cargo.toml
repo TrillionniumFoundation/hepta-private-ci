@@ -9,6 +9,8 @@ publish = false
 # Normal workers retain the Agentd product profile. Agentd's own development
 # dependency disables this forwarding to preserve its explicit read-only build.
 default = ["codex-hepta-agentd/default"]
+# This driver boundary is not part of the default product runtime.
+experimental-local-model = []
 
 [lib]
 name = "codex_hepta_infer_worker_host"
@@ -19,17 +21,24 @@ doctest = false
 name = "test_final_use_issuer"
 path = "src/bin/test_final_use_issuer.rs"
 
+[[bin]]
+name = "hepta-granite-v3-shadow"
+path = "src/bin/hepta-granite-v3-shadow.rs"
+
 [lints]
 workspace = true
 
 [dependencies]
+codex-hepta-learning-artifacts = { path = "../hepta-learning-artifacts" }
 codex-hepta-types = { path = "../hepta-types" }
 codex-app-server-client = { workspace = true }
 codex-app-server-protocol = { workspace = true }
 codex-hepta-agentd = { path = "../hepta-agentd", default-features = false }
 codex-hepta-codex-adapter = { path = "../hepta-codex-adapter" }
 codex-hepta-contracts = { workspace = true }
+codex-hepta-memory = { workspace = true }
 codex-hepta-neuron = { path = "../hepta-neuron" }
+codex-hepta-ndu = { path = "../hepta-ndu" }
 codex-utils-absolute-path = { workspace = true }
 ed25519-dalek = { workspace = true }
 libc = { workspace = true }
@@ -43,8 +52,16 @@ codex-hepta-infer-core = { path = "../hepta-infer-core" }
 sha2 = { workspace = true }
 
 [dev-dependencies]
+codex-arg0 = { workspace = true }
+codex-utils-home-dir = { workspace = true }
+codex-hepta-fleet = { workspace = true }
+pretty_assertions = { workspace = true }
+codex-hepta-paths = { path = "../hepta-paths" }
 codex-utils-cargo-bin = { workspace = true }
 core_test_support = { workspace = true }
 tokio = { workspace = true, features = ["process"] }
 
 codex-app-server-client = { workspace = true, features = ["test-support"] }
+
+[target.'cfg(windows)'.dev-dependencies]
+codex-utils-path = { workspace = true }

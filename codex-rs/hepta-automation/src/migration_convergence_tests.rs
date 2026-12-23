@@ -146,7 +146,7 @@ async fn unknown_or_dirty_history_is_not_relabelled() {
         "UPDATE _sqlx_migrations SET checksum = x'00' WHERE version=4",
         "UPDATE _sqlx_migrations SET success=0 WHERE version=5",
     ] {
-        let (pool, _history_home) = historical_pool(true).await;
+        let (pool, _history_home) = historical_pool(/*displaced*/ true).await;
         sqlx::query(mutation)
             .execute(&pool)
             .await
@@ -212,22 +212,22 @@ async fn reopen_persisted_history(displaced: bool, after_rebind: bool) {
 // checksum/restart assertions; one case cannot consume another case's budget.
 #[tokio::test]
 async fn canonical_cut_before_rebind_reopens() {
-    reopen_persisted_history(false, false).await;
+    reopen_persisted_history(/*displaced*/ false, /*after_rebind*/ false).await;
 }
 
 #[tokio::test]
 async fn canonical_cut_after_rebind_reopens() {
-    reopen_persisted_history(false, true).await;
+    reopen_persisted_history(/*displaced*/ false, /*after_rebind*/ true).await;
 }
 
 #[tokio::test]
 async fn displaced_cut_before_rebind_reopens() {
-    reopen_persisted_history(true, false).await;
+    reopen_persisted_history(/*displaced*/ true, /*after_rebind*/ false).await;
 }
 
 #[tokio::test]
 async fn displaced_cut_after_rebind_reopens() {
-    reopen_persisted_history(true, true).await;
+    reopen_persisted_history(/*displaced*/ true, /*after_rebind*/ true).await;
 }
 
 #[tokio::test]
@@ -252,7 +252,7 @@ async fn occupied_relocation_rolls_back_all_history_rebinding() {
 
 #[tokio::test]
 async fn circuit_v20_owner_reopens_without_rewriting_either_checksum() {
-    let (pool, _history_home) = historical_pool(false).await;
+    let (pool, _history_home) = historical_pool(/*displaced*/ false).await;
     let mut connection = pool.acquire().await.expect("legacy connection");
     for migration in MIGRATOR
         .iter()
@@ -334,5 +334,249 @@ async fn circuit_v20_owner_reopens_without_rewriting_either_checksum() {
         .expect("canonical provider identity column");
         assert_eq!(provider_columns, 1);
         store.close().await;
+    }
+}
+
+async fn historical_listing_pool(original_v20: bool) -> (SqlitePool, TempDir) {
+    let (pool, home) = historical_pool(/*displaced*/ false).await;
+    let mut connection = pool.acquire().await.expect("original listing connection");
+    for migration in MIGRATOR
+        .iter()
+        .filter(|migration| (6..=19).contains(&migration.version))
+    {
+        connection
+            .apply("_sqlx_migrations", migration)
+            .await
+            .expect("common original listing migration");
+    }
+    if original_v20 {
+        let mut listing = MIGRATOR
+            .iter()
+            .find(|migration| migration.version == 24)
+            .expect("unchanged original listing SQL")
+            .clone();
+        listing.version = 20;
+        connection
+            .apply("_sqlx_migrations", &listing)
+            .await
+            .expect("original listing version 20");
+    } else {
+        for migration in MIGRATOR
+            .iter()
+            .filter(|migration| (20..=23).contains(&migration.version))
+        {
+            connection
+                .apply("_sqlx_migrations", migration)
+                .await
+                .expect("current canonical version 23");
+        }
+    }
+    sqlx::query("INSERT INTO automation_tasks(task_id, owner_agent_id, thread_id, prompt, schedule_kind, state, next_occurrence, created_at_ms, updated_at_ms) VALUES ('018f4f72-5f8f-7cc1-8f55-df9fb3aa2c30', '018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12', 'retained-listing-thread', 'retained listing task', 'once', 'cancelled', 1, 10, 20)")
+        .execute(&mut *connection)
+        .await
+        .expect("original listing task");
+    sqlx::query("UPDATE automation_timer_lifecycle SET phase = 'draining' WHERE singleton = 1")
+        .execute(&mut *connection)
+        .await
+        .expect("original draining owner");
+    drop(connection);
+    (pool, home)
+}
+
+#[tokio::test]
+async fn listing_v20_owner_reopens_with_exact_original_history_and_tasks() {
+    assert_listing_history_reopens(/*original_v20*/ true).await;
+}
+
+#[tokio::test]
+async fn canonical_v23_owner_reopens_with_retained_history_and_tasks() {
+    assert_listing_history_reopens(/*original_v20*/ false).await;
+}
+
+async fn assert_listing_history_reopens(original_v20: bool) {
+    let (pool, _history_home) = historical_listing_pool(original_v20).await;
+    let before: Vec<Vec<u8>> =
+        sqlx::query_scalar("SELECT checksum FROM _sqlx_migrations ORDER BY version")
+            .fetch_all(&pool)
+            .await
+            .expect("original listing checksums");
+    let root = tempfile::tempdir().expect("listing destination root");
+    let destination = root.path().canonicalize().expect("canonical listing path");
+    sqlx::query("VACUUM INTO ?")
+        .bind(
+            destination
+                .join(AUTOMATION_DB_FILENAME)
+                .to_str()
+                .expect("path"),
+        )
+        .execute(&pool)
+        .await
+        .expect("persist original listing history");
+    pool.close().await;
+    let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("owner");
+    let provider = MIGRATOR
+        .iter()
+        .find(|migration| migration.version == 20)
+        .expect("provider SQL");
+    let listing = MIGRATOR
+        .iter()
+        .find(|migration| migration.version == 24)
+        .expect("listing SQL");
+    for _ in 0..2 {
+        let store = AutomationStore::open_root(destination.clone(), owner.clone())
+            .await
+            .expect("matching original listing owner reopens");
+        let adopted: Vec<(i64, Vec<u8>)> = sqlx::query_as(
+            "SELECT version, checksum FROM _sqlx_migrations WHERE version IN (20, 24) ORDER BY version",
+        )
+        .fetch_all(&store.pool)
+        .await
+        .expect("distinct provider and original listing identities");
+        assert_eq!(
+            adopted,
+            [
+                (20, provider.checksum.to_vec()),
+                (24, listing.checksum.to_vec())
+            ]
+        );
+        let checksums: Vec<Vec<u8>> =
+            sqlx::query_scalar("SELECT checksum FROM _sqlx_migrations ORDER BY version")
+                .fetch_all(&store.pool)
+                .await
+                .expect("complete canonical history");
+        assert!(before.iter().all(|checksum| checksums.contains(checksum)));
+        assert_eq!(checksums.len(), MIGRATOR.iter().count());
+        let task: (String, String, String, i64, i64) = sqlx::query_as(
+            "SELECT thread_id,prompt,state,created_at_ms,updated_at_ms FROM automation_tasks",
+        )
+        .fetch_one(&store.pool)
+        .await
+        .expect("retained original listing task");
+        assert_eq!(
+            task,
+            (
+                "retained-listing-thread".to_owned(),
+                "retained listing task".to_owned(),
+                "cancelled".to_owned(),
+                10,
+                20,
+            )
+        );
+        let timer: (i64, String) = sqlx::query_as(
+            "SELECT writer_epoch,phase FROM automation_timer_lifecycle WHERE singleton = 1",
+        )
+        .fetch_one(&store.pool)
+        .await
+        .expect("retained original timer lifecycle");
+        assert_eq!(timer, (1, "draining".to_owned()));
+        let schema: i64 =
+            sqlx::query_scalar("SELECT schema_version FROM automation_meta WHERE singleton = 1")
+                .fetch_one(&store.pool)
+                .await
+                .expect("final owner schema");
+        assert_eq!(schema, i64::from(AUTOMATION_SCHEMA_VERSION));
+        store.close().await;
+    }
+}
+
+#[tokio::test]
+async fn unknown_dirty_or_occupied_listing_history_is_not_relabelled() {
+    for mutation in [
+        "UPDATE _sqlx_migrations SET checksum = x'00' WHERE version = 20",
+        "UPDATE _sqlx_migrations SET success = 0 WHERE version = 20",
+        "INSERT INTO _sqlx_migrations(version,description,installed_on,success,checksum,execution_time) SELECT 24,description,installed_on,success,checksum,execution_time FROM _sqlx_migrations WHERE version = 20",
+    ] {
+        let (pool, _history_home) = historical_listing_pool(/*original_v20*/ true).await;
+        sqlx::query(mutation)
+            .execute(&pool)
+            .await
+            .expect("invalid original listing history");
+        let before: Vec<(i64, Vec<u8>, bool)> = sqlx::query_as(
+            "SELECT version,checksum,success FROM _sqlx_migrations ORDER BY version",
+        )
+        .fetch_all(&pool)
+        .await
+        .expect("before rejected listing remap");
+        assert!(matches!(
+            reconcile_legacy_migration_ids(&pool).await,
+            Err(AutomationError::Corrupt)
+        ));
+        let after: Vec<(i64, Vec<u8>, bool)> = sqlx::query_as(
+            "SELECT version,checksum,success FROM _sqlx_migrations ORDER BY version",
+        )
+        .fetch_all(&pool)
+        .await
+        .expect("after rejected listing remap");
+        assert_eq!(after, before);
+        let schema: i64 =
+            sqlx::query_scalar("SELECT schema_version FROM automation_meta WHERE singleton = 1")
+                .fetch_one(&pool)
+                .await
+                .expect("unmodified listing metadata");
+        assert_eq!(schema, 20);
+        pool.close().await;
+    }
+}
+
+#[tokio::test]
+async fn matching_metadata_does_not_migrate_foreign_task_owner() {
+    use pretty_assertions::assert_eq;
+
+    for displaced in [false, true] {
+        let (pool, _history_home) = historical_pool(displaced).await;
+        sqlx::query(
+            "INSERT INTO automation_tasks
+             (task_id, owner_agent_id, thread_id, prompt, schedule_kind, state,
+              next_occurrence, created_at_ms, updated_at_ms)
+             VALUES
+             ('018f4f72-5f8f-7cc1-8f55-df9fb3aa2c30',
+              '018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13',
+              'retained-thread', 'retained foreign task', 'once', 'cancelled', 1, 10, 20)",
+        )
+        .execute(&pool)
+        .await
+        .expect("foreign task in an otherwise matching historical owner");
+        let read_history = || {
+            sqlx::query_as::<_, (i64, String, String, Vec<u8>, bool, i64)>(
+                "SELECT version, description, CAST(installed_on AS TEXT), checksum,
+                        success, execution_time
+                 FROM _sqlx_migrations ORDER BY version",
+            )
+            .fetch_all(&pool)
+        };
+        let before = read_history().await.expect("original migration history");
+        let metadata_before: (i64, i64, String) =
+            sqlx::query_as("SELECT singleton, schema_version, owner_agent_id FROM automation_meta")
+                .fetch_one(&pool)
+                .await
+                .expect("original metadata");
+        let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").expect("metadata owner");
+        assert!(matches!(
+            open::migrate_owner(&pool, &owner).await,
+            Err(AutomationError::AccessDenied)
+        ));
+        assert_eq!(
+            read_history().await.expect("unchanged migration history"),
+            before
+        );
+        let metadata: (i64, i64, String) =
+            sqlx::query_as("SELECT singleton, schema_version, owner_agent_id FROM automation_meta")
+                .fetch_one(&pool)
+                .await
+                .expect("unchanged metadata");
+        assert_eq!(metadata, metadata_before);
+        let tasks: Vec<(String, String)> =
+            sqlx::query_as("SELECT owner_agent_id, prompt FROM automation_tasks")
+                .fetch_all(&pool)
+                .await
+                .expect("unchanged task records");
+        assert_eq!(
+            tasks,
+            vec![(
+                "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c13".to_owned(),
+                "retained foreign task".to_owned()
+            )]
+        );
+        pool.close().await;
     }
 }

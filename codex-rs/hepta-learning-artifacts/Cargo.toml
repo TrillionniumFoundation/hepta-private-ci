@@ -14,9 +14,24 @@ doctest = false
 workspace = true
 
 [dependencies]
+codex-hepta-cell-roles = { path = "../hepta-cell-roles" }
+codex-hepta-intuition = { path = "../hepta-intuition" }
+codex-hepta-memory-retrieval = { path = "../hepta-memory-retrieval" }
 codex-hepta-types = { path = "../hepta-types" }
 ed25519-dalek = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+tempfile = { workspace = true }
+
+[target.'cfg(unix)'.dependencies]
+libc = { workspace = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+codex-hepta-contracts = { path = "../hepta-contracts" }
+rustix = { workspace = true, features = ["event", "net"] }
+
+[target.'cfg(windows)'.dependencies]
+codex-utils-path = { workspace = true }
 
 [dev-dependencies]
 pretty_assertions = { workspace = true }
-tempfile = { workspace = true }

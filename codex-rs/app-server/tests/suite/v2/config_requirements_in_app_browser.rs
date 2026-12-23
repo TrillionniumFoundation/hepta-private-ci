@@ -50,7 +50,7 @@ async fn config_requirements_read_preserves_import_policy() -> Result<()> {
         (ALLOW, Some(Some(true))),
         (DENY, Some(Some(false))),
     ] {
-        let codex_home = TempDir::new()?;
+        let codex_home = app_test_support::create_codex_home()?;
         std::fs::write(codex_home.path().join("requirements.toml"), contents)?;
         // An unrecognized ordinary user setting cannot override managed policy.
         std::fs::write(codex_home.path().join("config.toml"), ALLOW)?;
@@ -81,7 +81,7 @@ async fn config_requirements_read_preserves_import_policy() -> Result<()> {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn import_policy_is_separate_from_browser_feature_and_agent_policy() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     std::fs::write(
         codex_home.path().join("requirements.toml"),
         format!(
@@ -123,7 +123,7 @@ async fn import_policy_is_separate_from_browser_feature_and_agent_policy() -> Re
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_requirements_read_rejects_invalid_import_policy() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut server = start_stable_server(&codex_home).await?;
     std::fs::write(
         codex_home.path().join("requirements.toml"),

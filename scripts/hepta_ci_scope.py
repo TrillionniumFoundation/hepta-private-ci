@@ -95,6 +95,16 @@ WINDOWS_WAL_INPUTS = frozenset(
 )
 
 
+# Preserve the former memory qualification's declarative-input triggers without
+# widening every prose edit to the shared native or full-repository jobs.
+MEMORY_FEDERATION_STATIC_INPUTS = frozenset(
+    {
+        "docs/modules/knowledge.graph/IMPLEMENTATION_MAP.json",
+        "qualification/module-execution-dossiers/detail/memory.federation.md",
+        "scripts/hepta-implementation-maps.py",
+    }
+)
+
 CANONICAL_DOC_GROUPS = {
     "docs/modules/MODULES.json": {"lifecycle"},
     "docs/architecture/ARCHITECTURE.json": set(GROUPS),
@@ -108,6 +118,7 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
     derived = force_full
     full_repo = force_full
     windows_wal = force_full
+    memory_federation = force_full
 
     for path in paths:
         parts = PurePosixPath(path).parts
@@ -120,7 +131,13 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
         ):
             raise ValueError(f"invalid repository path: {path!r}")
 
-        if path in WINDOWS_WAL_INPUTS:
+        if path in MEMORY_FEDERATION_STATIC_INPUTS or path.startswith(
+            "docs/modules/memory.federation/"
+        ):
+            memory_federation = True
+
+        # The Role control WAL and its owner dependencies require native Windows.
+        if path in WINDOWS_WAL_INPUTS or path.startswith("codex-rs/hepta-cell-roles/"):
             windows_wal = True
 
         if path in DERIVED_ONLY_DOCS:
@@ -199,6 +216,13 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
             selected.update(GROUPS)
             continue
 
+        # The retired NDU native lane included its own policy regression.
+        # Keep that explicit even when no opaque Cargo consumer widens scope.
+        if path == "scripts/test_hepta_ndu_portfolio_ci.py":
+            selected.update(PACKAGE_GROUPS["hepta-ndu"])
+            derived = True
+            continue
+
         if path.startswith("scripts/hepta_ci_") or path.startswith(
             ".github/workflows/"
         ):
@@ -234,6 +258,7 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
         "derived": derived,
         "full_repo": full_repo,
         "windows_wal": windows_wal or full_repo,
+        "memory_federation": memory_federation or bool(selected),
     }
 
 

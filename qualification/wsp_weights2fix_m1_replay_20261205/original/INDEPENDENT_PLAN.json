@@ -1,0 +1,37 @@
+{
+  "additional_evidence_budget_bytes": 1048576,
+  "cpu_quota_percent": 100,
+  "cpu_seconds": 60,
+  "data_source_evidence_cap_bytes": 134217728,
+  "expected_forward_tuples": 5888,
+  "expected_image_mask_pairs": 1472,
+  "expected_journal_records": 11776,
+  "expected_metric_groups": 12,
+  "expected_paired_contrasts": 8,
+  "failure_rule": "Retain failed result, do not change quality data or automatically rerun.",
+  "inputs": [
+    {
+      "bytes": 6661,
+      "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/QUALITY_PLAN.json",
+      "sha256": "958827fd5dc28ff45af566574230a7f5ae33a724fa23b00990a4d65b0124e9a5"
+    },
+    {
+      "bytes": 187307,
+      "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/quality/RESULT.json",
+      "sha256": "2471b66a0367f640294adfea0482e0a66338d0bd15e0198a2a0bd662b49fe7f6"
+    }
+  ],
+  "mask_pixels_independently_decoded": false,
+  "maximum_json_bytes": 8388608,
+  "memory_max_bytes": 536870912,
+  "nice": 19,
+  "outer_seconds": 120,
+  "prediction_pixels_independently_recomputed": false,
+  "quality_job": "1a2443cb91a-e37d-d21e",
+  "schema": "hepta.weights2fix.m1.independent-counts.v1",
+  "scope": "Independent standard-library exact-count, paired-statistic, complete-tuple, journal and source identity audit. No producer imports, no pixel/model replay, no new inference, sampling, training, threshold or edit selection. Quality scores already observed at plan seal.",
+  "source_sha256": "4499ad9158e414598dbec3c9dc9a642ef7878cc0a82b6b08bb2d663d40be5b13",
+  "status": "SEALED_BEFORE_INDEPENDENT_COUNT_AUDIT_AFTER_FIXED_QUALITY_COMPLETION",
+  "total_retained_cap_bytes": 402653184,
+  "wall_seconds": 90
+}

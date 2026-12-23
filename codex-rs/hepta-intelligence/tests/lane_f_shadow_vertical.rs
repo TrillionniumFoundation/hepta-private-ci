@@ -182,7 +182,7 @@ fn lane_f_native_shadow_vertical_closes_without_effect_authority() {
     let neuron_config = SparseConfig {
         model_digest,
         normalization_digest: digest("normalization"),
-        generation: generation(7),
+        generation: generation(/*value*/ 7),
         width: 5,
         top_k: 1,
         temporal_decay_q24: Q24 / 2,
@@ -206,8 +206,9 @@ fn lane_f_native_shadow_vertical_closes_without_effect_authority() {
         drive_q24: vec![Q24, Q24 / 2, 0, 0, 0],
         prediction_q24: vec![0; 5],
     };
-    let (neuron_checkpoint, neuron_receipt) = sparse_tick(&neuron_config, &neuron_tick, None)
-        .unwrap_or_else(|error| panic!("neuron tick must pass: {error:?}"));
+    let (neuron_checkpoint, neuron_receipt) =
+        sparse_tick(&neuron_config, &neuron_tick, /*previous*/ None)
+            .unwrap_or_else(|error| panic!("neuron tick must pass: {error:?}"));
     assert!(neuron_receipt.requires_calibration);
     assert!(!neuron_receipt.authority.grants_any());
 
@@ -218,7 +219,7 @@ fn lane_f_native_shadow_vertical_closes_without_effect_authority() {
         realization_id: id("realization:1"),
         admitted: true,
         legal: true,
-        expected_gain: FixedQ32::from_raw(100),
+        expected_gain: FixedQ32::from_raw(/*raw*/ 100),
         cost: 8,
         registry_digest,
         support_digest: digest("prompt-support"),
@@ -247,7 +248,7 @@ fn lane_f_native_shadow_vertical_closes_without_effect_authority() {
         candidate_id: id("action:read-only-report"),
         legal: true,
         hard_veto: false,
-        utility: FixedQ32::from_raw(100),
+        utility: FixedQ32::from_raw(/*raw*/ 100),
         calibrated_confidence: ProbabilityQ32::ONE,
         ood_score: ProbabilityQ32::ZERO,
         assignment_probability: ProbabilityQ32::ZERO,
@@ -330,8 +331,8 @@ fn lane_f_native_shadow_vertical_closes_without_effect_authority() {
             window_id: id("window:1"),
             window_digest: digest("window-digest"),
         },
-        baseline_generation: generation(7),
-        candidate_generation: generation(8),
+        baseline_generation: generation(/*value*/ 7),
+        candidate_generation: generation(/*value*/ 8),
         dataset_digest: digest("dataset"),
         update_rule_digest: digest("three-factor-update"),
         modulator_digest: digest("modulator"),
@@ -355,9 +356,9 @@ fn lane_f_native_shadow_vertical_closes_without_effect_authority() {
                 parameter_deltas: vec![ParameterDeltaV2 {
                     layer_id: id("layer:local-head"),
                     parameter_id: id("parameter:0"),
-                    delta: FixedQ32::from_raw(2),
-                    lower_bound: FixedQ32::from_raw(-10),
-                    upper_bound: FixedQ32::from_raw(10),
+                    delta: FixedQ32::from_raw(/*raw*/ 2),
+                    lower_bound: FixedQ32::from_raw(/*raw*/ -10),
+                    upper_bound: FixedQ32::from_raw(/*raw*/ 10),
                     evidence_digest: neuron_receipt.checkpoint_after,
                 }],
             },

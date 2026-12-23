@@ -2,6 +2,25 @@
 # .git/sl/origbackups (which can be populated by Sapling SCM).
 .git
 codex-rs/target
-# Cargo patch dependencies are materialized by @crates, not workspace targets.
-# Vendored BUILD files cannot consume the workspace DEP_DATA table.
-codex-rs/third_party
+# Non-workspace Cargo patches are materialized by @crates.
+# Keep the i18n-config workspace member discoverable with its generated DEP_DATA.
+codex-rs/third_party/age-0.11.5-i18n
+codex-rs/third_party/anymap2-compat
+codex-rs/third_party/aws-config-1.12.0
+codex-rs/third_party/crypto_box-0.9.1-curve5
+codex-rs/third_party/getrandom-0.2.17
+codex-rs/third_party/imbl-6.1.0
+codex-rs/third_party/matrix-sdk-sqlite-0.18.0
+codex-rs/third_party/matrix-sdk-sqlite-0.19.1
+codex-rs/third_party/native-tls-0.2.14-source-chain
+codex-rs/third_party/oauth2-5.0.0-time
+codex-rs/third_party/pagable-0.4.2-postcard-std
+codex-rs/third_party/rama-crypto-0.3.0-time-backport
+codex-rs/third_party/rmcp-3.9.0-time
+codex-rs/third_party/secret-service-6.0.0
+codex-rs/third_party/serde-saphyr-2.0.0
+codex-rs/third_party/sqlx-sqlite-0.9.0
+codex-rs/third_party/starlark-0.14.2-blake3-backport
+codex-rs/third_party/x25519-dalek-2.0.1-curve5
+codex-rs/third_party/zbus-secret-service-keyring-store-1.0.1
+codex-rs/third_party/zip-9.1.3

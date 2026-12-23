@@ -295,7 +295,7 @@ impl DurableWriterHandoffJournalV1 {
     /// entry point cannot detect restoration to an older, valid prefix. A
     /// product handoff with acknowledged progress must use `recover_at_least`.
     pub fn recover(file: File) -> Result<Self, WriterHandoffErrorV1> {
-        Self::recover_with_minimum(file, None)
+        Self::recover_with_minimum(file, /*minimum*/ None)
     }
 
     /// Recover only if the exact independently retained checkpoint occurs in
@@ -742,8 +742,8 @@ mod tests {
             domain_id: id("memory.cognitive"),
             source_writer: id("memory.writer"),
             target_writer: id("memory.writer"),
-            old_generation: Generation::new(7).expect("generation"),
-            new_generation: Generation::new(8).expect("generation"),
+            old_generation: Generation::new(/*value*/ 7).expect("generation"),
+            new_generation: Generation::new(/*value*/ 8).expect("generation"),
             authority_epoch: 11,
             migration_plan_digest: digest("migration-plan"),
             schema_digest: digest("schema"),
@@ -848,8 +848,8 @@ mod tests {
     fn handoff_allows_monotone_generation_gap_without_resurrection() {
         let temp = tempfile::tempdir().expect("temp");
         let mut plan = plan();
-        plan.old_generation = Generation::new(2).expect("old generation");
-        plan.new_generation = Generation::new(8).expect("new generation");
+        plan.old_generation = Generation::new(/*value*/ 2).expect("old generation");
+        plan.new_generation = Generation::new(/*value*/ 8).expect("new generation");
         let mut journal =
             DurableWriterHandoffJournalV1::create(file(&temp), plan).expect("journal");
         assert!(!journal.checkpoint().new_writer_admission_open());

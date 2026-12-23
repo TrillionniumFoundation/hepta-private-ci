@@ -277,7 +277,13 @@ mod tests {
     use super::*;
 
     fn fence() -> CompactFence {
-        CompactFence::new(3, 4, 1, "e16-extension-fence").expect("fence")
+        CompactFence::new(
+            /*authority_epoch*/ 3,
+            /*owner_epoch*/ 4,
+            /*generation*/ 1,
+            "e16-extension-fence",
+        )
+        .expect("fence")
     }
 
     fn checkpoint(fence: CompactFence) -> CompactCheckpoint {
@@ -286,9 +292,9 @@ mod tests {
             CompactLease::from_snapshot(
                 CompactParentSnapshot::new(
                     "ctx:e16-extension",
-                    1,
-                    2,
-                    3,
+                    /*parent_event_start*/ 1,
+                    /*parent_event_end*/ 2,
+                    /*expected_parent_revision*/ 3,
                     Sha256Digest::for_bytes(b"state:e16-extension"),
                     fence,
                 )
@@ -300,15 +306,27 @@ mod tests {
                 Sha256Digest::for_bytes(b"model:e16-extension"),
                 Sha256Digest::for_bytes(b"policy:e16-extension"),
             ),
-            CompactLossReport::new(Vec::new(), 0, Vec::new(), 0).expect("loss report"),
-            0,
+            CompactLossReport::new(
+                Vec::new(),
+                /*omitted_span_count*/ 0,
+                Vec::new(),
+                /*semantic_loss_score_ppm*/ 0,
+            )
+            .expect("loss report"),
+            /*checkpoint_revision*/ 0,
         )
         .expect("checkpoint")
     }
 
     async fn opened_store(temp: &TempDir) -> CognitiveStore {
         let fleet_root = temp.path().join("fleet");
+        #[cfg(windows)]
+        drop(
+            codex_utils_path::open_private_state_directory(&fleet_root)
+                .expect("private fixture fleet root"),
+        );
         fs::create_dir_all(&fleet_root).expect("fleet root");
+        let fleet_root = fs::canonicalize(&fleet_root).expect("canonical fleet root");
         let fleet = HeptaFleetRoot::parse(fleet_root).expect("fleet");
         let owner = AgentId::parse("00000000-0000-4000-8000-000000000916").expect("owner");
         CognitiveStore::open(&fleet.layout().agent(&owner))
@@ -337,7 +355,7 @@ mod tests {
                 "lease:e16-extension",
                 current_fence.authority_epoch,
                 current_fence.owner_epoch,
-                1,
+                /*generation*/ 1,
                 "e16-extension-fence",
                 lease_expires_at,
             )
@@ -385,7 +403,7 @@ mod tests {
                 "turn:e16-extension",
                 &turn_store,
                 "operation:e16-extension",
-                0,
+                /*expected_revision*/ 0,
                 &checkpoint,
                 &lease,
                 &executor,
@@ -427,7 +445,7 @@ mod tests {
                 &executor,
                 "operation:e16-extension",
                 &checkpoint,
-                0,
+                /*expected_revision*/ 0,
             )
             .await
             .expect("third replay"),
@@ -443,7 +461,7 @@ mod tests {
                 "auto-compact-e16",
                 &turn_store,
                 "operation:e16-extension",
-                0,
+                /*expected_revision*/ 0,
                 &checkpoint,
                 &lease,
                 &executor,
@@ -475,7 +493,7 @@ mod tests {
                 "turn:e16-extension-policy",
                 &turn_store,
                 "operation:e16-extension",
-                0,
+                /*expected_revision*/ 0,
                 &checkpoint,
                 &lease,
                 &executor,

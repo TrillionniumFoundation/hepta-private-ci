@@ -15,7 +15,7 @@ permissions:
 jobs:
   scope:
     name: Select blocking CI scope
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
       inference: ${{ steps.scope.outputs.inference }}
@@ -27,6 +27,7 @@ jobs:
       derived: ${{ steps.scope.outputs.derived }}
       full_repo: ${{ steps.scope.outputs.full_repo }}
       windows_wal: ${{ steps.scope.outputs.windows_wal }}
+      memory_federation: ${{ steps.scope.outputs.memory_federation }}
     steps:
       - name: Checkout exact candidate
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -51,8 +52,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies
+          python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies scripts.tests.test_hepta_ci_v8_selection scripts.test_hepta_ci_history
+          python3 -m unittest -v scripts.test_hepta_ndu_portfolio_ci
           python3 -m unittest -v scripts.test_hepta_readiness_semantics
+          python3 scripts/hepta-ndu-source-policy.py
           python3 .github/scripts/test_hepta_blocking_ci_fanin.py
           python3 .github/scripts/test_hepta_runner_disk.py
           python3 -m unittest discover -s qa/hepta-p0-p7-readiness -p 'test_*.py' -v
@@ -86,6 +89,12 @@ jobs:
       profile: development
     secrets: inherit
 
+  memory-federation:
+    name: Memory federation qualification
+    needs: scope
+    if: needs.scope.outputs.memory_federation == 'true'
+    uses: ./.github/workflows/memory-federation-v2-final-verify.yml
+
   bazel:
     name: Bazel
     needs: scope
@@ -117,6 +126,18 @@ jobs:
     uses: ./.github/workflows/repo-checks.yml
     secrets: inherit
 
+  granite-v3-export:
+    name: Granite V3 export source checks
+    needs: scope
+    if: needs.scope.outputs.full_repo == 'true'
+    uses: ./.github/workflows/hepta-granite-v3-export.yml
+
+  granite-v3-independent-review:
+    name: Granite V3 independent review source checks
+    needs: scope
+    if: needs.scope.outputs.full_repo == 'true'
+    uses: ./.github/workflows/hepta-granite-v3-independent-review.yml
+
   rust-ci:
     name: rust-ci
     needs: scope
@@ -140,9 +161,9 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3]
     runs-on: ubuntu-24.04
-    # The full-workspace fallback retains one feature-unified test run on shard 0.
-    # Allow its cold helper and test compilation without changing per-test limits.
-    timeout-minutes: ${{ matrix.shard == 0 && 120 || 40 }}
+    # Preserve main's full-workspace shard and private cold-build allowances.
+    # All commands, shard selection and per-test limits remain unchanged.
+    timeout-minutes: ${{ (github.repository == 'TrillionniumFoundation/hepta-private-ci' || matrix.shard == 0) && 120 || 40 }}
     env:
       CARGO_BUILD_JOBS: "2"
       CARGO_INCREMENTAL: "0"
@@ -194,10 +215,70 @@ jobs:
           HEPTA_CI_LANE: source-head
           SHARD_INDEX: ${{ matrix.shard }}
         run: >-
-          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/impact-test.json" --
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/impact-test.json"
+          --timeout-seconds ${{ (github.repository == 'TrillionniumFoundation/hepta-private-ci' || matrix.shard == 0) && 6600 || 3600 }} --
           python3 scripts/hepta_ci_dependencies.py --base "$BASE_SHA" --tested "$TESTED_SHA"
           --shard-count 4 --shard-index "$SHARD_INDEX"
           --output "$RUNNER_TEMP/cargo-impact.json" --run
+
+      - name: Verify Supervisor authority distribution and production caller
+        if: matrix.shard == 0
+        working-directory: codex-rs
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo build --locked -p codex-hepta-supervisor --features qualification,production-authority --bin hepta-supervisor-production-caller
+          just test --locked -p codex-hepta-supervisor --features qualification,production-authority --lib --test authority_distribution --test production_caller --test qualification_256 --retries 0
+          git diff --exit-code
+
+      - name: Preserve the selected NDU native contract
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEPTA_CI_LANE: source-head
+          SHARD_INDEX: ${{ matrix.shard }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          import tomllib
+
+          records = Path(os.environ["RUNNER_TEMP"])
+          plan = json.loads((records / "cargo-impact.json").read_text())
+          if plan["tested_sha"] != os.environ["TESTED_SHA"]:
+              raise SystemExit("NDU impact plan differs from the exact candidate")
+          shard = plan["execution_shard"]
+          if shard["index"] != int(os.environ["SHARD_INDEX"]) or shard["count"] != 4:
+              raise SystemExit("NDU impact plan differs from this native shard")
+          if "codex-hepta-ndu" not in shard["packages"]:
+              print("NDU is not assigned to this exact native shard")
+              raise SystemExit(0)
+
+          workspace = Path("codex-rs").resolve()
+          pin = tomllib.loads((workspace / "rust-toolchain.toml").read_text())["toolchain"]["channel"]
+          compiler = subprocess.check_output(["rustc", "--version"], cwd=workspace, text=True)
+          if compiler.split()[1] != pin:
+              raise SystemExit("NDU compiler differs from the exact repository pin")
+          runner = Path("scripts/hepta_ci_exec.py").resolve()
+          commands = (
+              ("fmt", 0, ["cargo", "fmt", "-p", "codex-hepta-ndu", "--", "--check"]),
+              ("test", 1, ["just", "test", "--locked", "-p", "codex-hepta-ndu", "--lib", "--no-tests=fail", "--retries", "0"]),
+              ("clippy", 0, ["cargo", "clippy", "--locked", "-p", "codex-hepta-ndu", "--all-targets", "--", "-D", "clippy::correctness"]),
+          )
+          for action, minimum, command in commands:
+              subprocess.run(
+                  [sys.executable, str(runner), "--output", str(records / f"impact-ndu-{action}.json"),
+                   "--minimum-tests", str(minimum), "--", *command],
+                  cwd=workspace,
+                  check=True,
+              )
+          PY
 
       - name: Record disk and target usage after native checks
         if: always()
@@ -213,6 +294,7 @@ jobs:
           path: |
             ${{ runner.temp }}/cargo-impact.json
             ${{ runner.temp }}/impact-test.json*
+            ${{ runner.temp }}/impact-ndu-*.json*
             ${{ runner.temp }}/scoped-disk-*.json
           if-no-files-found: error
           retention-days: 14
@@ -220,6 +302,137 @@ jobs:
       - name: Verify generated projections when applicable
         if: matrix.shard == 0 && needs.scope.outputs.derived == 'true'
         run: python3 scripts/hepta-module-docs.py refresh-derived --check
+
+  cognitive-schema:
+    name: Required Cognitive Schema / ${{ matrix.target }}
+    needs: scope
+    # All of the retired lane's native input paths select native scope here.
+    # This gate is independent of the narrower Windows WAL selector.
+    if: needs.scope.outputs.native == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            timeout: 45
+          - runner: windows-latest
+            target: x86_64-pc-windows-msvc
+            timeout: 55
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: ${{ matrix.timeout }}
+    defaults:
+      run:
+        working-directory: codex-rs
+    env:
+      CARGO_BUILD_JOBS: "2"
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      EXPECTED_HOST: ${{ matrix.target }}
+    steps:
+      - name: Enable Git long paths before native Windows checkout
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: git config --global core.longpaths true
+
+      - name: Checkout exact candidate
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Install pinned native Rust toolchain
+        uses: dtolnay/rust-toolchain@c45f46d541e3dc26a86abfd256b18729ac90892f # 1.99.0
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Bind the exact native host and immutable source
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/cognitive-schema-target
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          rustc --version --verbose | tee "$RUNNER_TEMP/cognitive-schema-host.txt"
+          grep -Fx "host: $EXPECTED_HOST" "$RUNNER_TEMP/cognitive-schema-host.txt"
+          git diff --check
+          git diff --exit-code HEAD --
+          git diff --cached --exit-code HEAD --
+          test -z "$(git status --porcelain --untracked-files=normal)"
+          cargo metadata --locked --no-deps --format-version 1 > "$RUNNER_TEMP/cognitive-schema-metadata.json"
+
+      - name: Discover and execute the exact Linux Cognitive Schema control
+        if: runner.os == 'Linux'
+        shell: bash
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/cognitive-schema-target
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          TESTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEPTA_CI_LANE: source-head
+        run: |
+          set -euo pipefail
+          schema_test="cognitive_store::schema_tests::compiled_migrations_match_schema_oracle_and_weakened_trigger_is_rejected"
+          cargo test --locked --target "$EXPECTED_HOST" -p codex-hepta-memory --lib -- --list \
+            2>&1 | tee "$RUNNER_TEMP/cognitive-schema-list.txt"
+          grep -Fx "$schema_test: test" "$RUNNER_TEMP/cognitive-schema-list.txt"
+          python3 ../scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/cognitive-schema-result.json" \
+            --minimum-tests 1 --timeout-seconds 2400 -- \
+            cargo test --locked --target "$EXPECTED_HOST" -p codex-hepta-memory --lib \
+            "$schema_test" -- --exact --test-threads=1
+
+      - name: Discover and execute the exact native Windows Cognitive Schema control
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/cognitive-schema-target
+        run: |
+          $ErrorActionPreference = "Stop"
+          $schemaTest = "cognitive_store::schema_tests::compiled_migrations_match_schema_oracle_and_weakened_trigger_is_rejected"
+          $schemaList = @(cargo test --locked --target $env:EXPECTED_HOST -p codex-hepta-memory --lib -- --list 2>&1 |
+            Tee-Object -FilePath (Join-Path $env:RUNNER_TEMP "cognitive-schema-list.txt"))
+          $listExit = $LASTEXITCODE
+          if ($listExit -ne 0) { exit $listExit }
+          if (-not ($schemaList -contains "$($schemaTest): test")) {
+            throw "Required Windows Cognitive Schema Rust test is not discoverable"
+          }
+          $schemaRun = @(cargo test --locked --target $env:EXPECTED_HOST -p codex-hepta-memory --lib $schemaTest -- --exact --test-threads=1 2>&1 |
+            Tee-Object -FilePath (Join-Path $env:RUNNER_TEMP "cognitive-schema-run.txt"))
+          $runExit = $LASTEXITCODE
+          if ($runExit -ne 0) { exit $runExit }
+          if (-not ($schemaRun -match '^test result: ok\. 1 passed; 0 failed; 0 ignored;')) {
+            throw "The exact Windows Cognitive Schema control must execute and pass, not be filtered or ignored"
+          }
+
+      - name: Confirm the tested source remained unchanged
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          git diff --check
+          git diff --exit-code HEAD --
+          git diff --cached --exit-code HEAD --
+          test -z "$(git status --porcelain --untracked-files=normal)"
+
+      - name: Preserve schema discovery and original native command evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cognitive-schema-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/cognitive-schema-host.txt
+            ${{ runner.temp }}/cognitive-schema-metadata.json
+            ${{ runner.temp }}/cognitive-schema-list.txt
+            ${{ runner.temp }}/cognitive-schema-result.json*
+            ${{ runner.temp }}/cognitive-schema-run.txt
+          if-no-files-found: error
+          retention-days: 14
 
   windows-scope-wal:
     name: Native Windows scope-lane WAL
@@ -269,17 +482,21 @@ jobs:
     needs:
       - scope
       - hepta-contract-gate
+      - memory-federation
       - bazel
       - blob-size-policy
       - cargo-deny
       - codespell
       - repo-checks
+      - granite-v3-export
+      - granite-v3-independent-review
       - rust-ci
       - sdk
       - hepta-scoped
+      - cognitive-schema
       - windows-scope-wal
       - lightweight
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -291,6 +508,7 @@ jobs:
           NATIVE: ${{ needs.scope.outputs.native }}
           FULL_REPO: ${{ needs.scope.outputs.full_repo }}
           WINDOWS_WAL: ${{ needs.scope.outputs.windows_wal }}
+          MEMORY_FEDERATION: ${{ needs.scope.outputs.memory_federation }}
         shell: bash
         run: |
           set -euo pipefail

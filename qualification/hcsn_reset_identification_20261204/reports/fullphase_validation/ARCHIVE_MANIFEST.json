@@ -1,0 +1,113 @@
+{
+  "schema": "hcsn-fullphase-initial-blind-validation-archive-v1",
+  "created_utc": "2026-12-05T03:19:15.456117+00:00",
+  "actual_new_fullphase_scientific_results_read_before_archiving": false,
+  "training_performed": false,
+  "purpose": "Initial frozen reviewer sources, plans, seals, and non-scientific self checks; append actual cloud results separately without modifying these bytes or this manifest",
+  "seeds": [
+    65003,
+    65017,
+    65029
+  ],
+  "copied_file_count": 18,
+  "all_copied_bytes_equal_source": true,
+  "files": [
+    {
+      "path": "validate_fullphase.py",
+      "bytes": 35451,
+      "sha256": "2ff3a96c73f3f082bdd110866415d6e75f23174f79d2aa76e969b6b1b71605f3"
+    },
+    {
+      "path": "independent_forward.py",
+      "bytes": 6671,
+      "sha256": "5e1f0c505e4fdcf9cb0f78795836644a48fbd9d3cafcbc6c94bebf429197271f"
+    },
+    {
+      "path": "VALIDATION_PLAN.md",
+      "bytes": 8241,
+      "sha256": "56cfe880f27de257bb74d02cb898365f072dcdcbb71534236dbd963e6f51840f"
+    },
+    {
+      "path": "VALIDATOR_SEAL.json",
+      "bytes": 958,
+      "sha256": "d3161c9f2a09cd18e57fbd550a2757efd66bf8bf56e96b6e840b0760e05de4b3"
+    },
+    {
+      "path": "SELF_TEST.json",
+      "bytes": 8460,
+      "sha256": "2b2469255aa068e6cafb84297544305d762b7cdb6961ed9a396c720b0388804a"
+    },
+    {
+      "path": "ADVERSARIAL_SELF_TEST.json",
+      "bytes": 3082,
+      "sha256": "b024d40147370d3813be87be290ff9f130230994dbf253f3070d72e34c43fc23"
+    },
+    {
+      "path": "THREE_SEED_AGGREGATION_PLAN.md",
+      "bytes": 4376,
+      "sha256": "97fd7db2027bd887da84e0fdc79f4cacc741e28fa5e56f39e5b3ac7032576dae"
+    },
+    {
+      "path": "THREE_SEED_AGGREGATION_SEAL.json",
+      "bytes": 387,
+      "sha256": "fb27ae4ffe7fc48ba36adb117ac2bfd0b1a765434cecd086f4ff23b6ef6e81d8"
+    },
+    {
+      "path": "seed65017/validate_fullphase.py",
+      "bytes": 35451,
+      "sha256": "e33457b0a23485d5108cec1d2122c4445ac639e04f97248f5de37b74e3f8f871"
+    },
+    {
+      "path": "seed65017/independent_forward.py",
+      "bytes": 6671,
+      "sha256": "5e1f0c505e4fdcf9cb0f78795836644a48fbd9d3cafcbc6c94bebf429197271f"
+    },
+    {
+      "path": "seed65017/VALIDATION_PLAN.md",
+      "bytes": 9090,
+      "sha256": "208ab2698e2ea1384f4cf138029ba90a5fe6ac65d555e3dce57e838c05fdd12b"
+    },
+    {
+      "path": "seed65017/BINDING_VERIFICATION.json",
+      "bytes": 4736,
+      "sha256": "a218be328492f2653ba5e3acb5ada14c6cbca5b32e896c77e57118b0b649747a"
+    },
+    {
+      "path": "seed65017/VALIDATOR_SEAL.json",
+      "bytes": 1278,
+      "sha256": "48f64464df0a90f583cadd55c2ea0d8e1186edbbcc7f599f7f0074f3c1a15408"
+    },
+    {
+      "path": "seed65029/validate_fullphase.py",
+      "bytes": 35451,
+      "sha256": "df1b7b6dab4c9e52585d63d877194cd7d2569fdd26625f2040f25bd71d923bfa"
+    },
+    {
+      "path": "seed65029/independent_forward.py",
+      "bytes": 6671,
+      "sha256": "5e1f0c505e4fdcf9cb0f78795836644a48fbd9d3cafcbc6c94bebf429197271f"
+    },
+    {
+      "path": "seed65029/VALIDATION_PLAN.md",
+      "bytes": 9090,
+      "sha256": "925b3619e8a4ebee4d6558cc4313b1e324f81c16969537fbe28bbf99d6f41a9c"
+    },
+    {
+      "path": "seed65029/BINDING_VERIFICATION.json",
+      "bytes": 4736,
+      "sha256": "6d136f1d4e843f2c6d01aafaac94818e2bd26ef03744e9bd2b67a4407d03143d"
+    },
+    {
+      "path": "seed65029/VALIDATOR_SEAL.json",
+      "bytes": 1278,
+      "sha256": "55d909155582b07a8ad193b4cbde0217958407ec5533bfd46b8479df7395c806"
+    }
+  ],
+  "excluded": [
+    "__pycache__",
+    "future cloud validation results",
+    "temporary fixtures",
+    "pre-existing destination README outside this copy manifest"
+  ],
+  "producer_sources_not_in_this_manifest": "Owned and archived separately by cloud collector; source SHA bindings are in each validator seal"
+}

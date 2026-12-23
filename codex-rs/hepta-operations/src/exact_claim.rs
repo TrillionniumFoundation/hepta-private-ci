@@ -7,13 +7,13 @@ use sqlx::Row;
 use crate::DispatchClaim;
 use crate::DurableOperationError;
 use crate::DurableOperationState;
-use crate::DurableOperationStore;
 use crate::MAX_DURABLE_OUTBOX_ATTEMPTS;
+use crate::StandaloneSqliteOperationStore;
 use crate::durable_store::ensure_clock_not_behind;
 use crate::durable_store::now_millis;
 use crate::durable_store::validate_lease;
 
-impl DurableOperationStore {
+impl StandaloneSqliteOperationStore {
     /// Claim one exact prepared operation rather than whichever destination row
     /// sorts first. Interactive product callers use this after `prepare_intent`
     /// so a final-use grant can never be accidentally consumed for an older

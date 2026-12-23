@@ -55,7 +55,14 @@ impl CuratedMcpSyncFixture {
         let git_config = fixture_root.path().join("gitconfig");
         let sync_barrier = fixture_root.path().join("allow-curated-sync");
         let malicious_git_helper_marker = fixture_root.path().join("malicious-git-helper-ran");
-        std::fs::create_dir_all(&codex_home)?;
+        let mut home_builder = std::fs::DirBuilder::new();
+        home_builder.recursive(/*recursive*/ true);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::DirBuilderExt;
+            home_builder.mode(/*mode*/ 0o700);
+        }
+        home_builder.create(&codex_home)?;
         std::fs::create_dir_all(&curated_repo)?;
         std::fs::create_dir_all(&git_wrapper_dir)?;
 

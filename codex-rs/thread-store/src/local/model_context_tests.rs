@@ -56,7 +56,10 @@ async fn loads_latest_checkpoint_with_required_turn_metadata() {
             turn_complete("turn-2"),
         ],
     );
-    let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+    let store = LocalThreadStore::new(
+        test_config(home.path()).expect("canonical test SQLite home"),
+        /*state_db*/ None,
+    );
 
     let context = store
         .load_latest_model_context(LoadThreadHistoryParams {
@@ -95,7 +98,10 @@ async fn fork_context_excludes_items_after_frozen_cutoff() {
     let history_base =
         history_position(path.as_path(), thread_id, /*end_ordinal_exclusive*/ 3);
     append_items(path.as_path(), [user_message("later message")]);
-    let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+    let store = LocalThreadStore::new(
+        test_config(home.path()).expect("canonical test SQLite home"),
+        /*state_db*/ None,
+    );
     let lineage = store
         .resolve_rollout_lineage(thread_id)
         .await
@@ -145,7 +151,10 @@ async fn loads_turn_metadata_across_an_older_checkpoint() {
             turn_complete("turn-2"),
         ],
     );
-    let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+    let store = LocalThreadStore::new(
+        test_config(home.path()).expect("canonical test SQLite home"),
+        /*state_db*/ None,
+    );
 
     let context = store
         .load_latest_model_context(LoadThreadHistoryParams {
@@ -185,7 +194,9 @@ async fn returns_scanned_full_history_for_unsupported_compaction() {
         ],
     );
 
-    assert_reverse_scan_matches_full_history(home.path(), path.as_path()).await;
+    assert_reverse_scan_matches_full_history(home.path(), path.as_path())
+        .await
+        .expect("canonical test SQLite home");
 }
 
 #[tokio::test]
@@ -205,7 +216,9 @@ async fn returns_scanned_full_history_at_bof_without_checkpoint() {
         ],
     );
 
-    assert_reverse_scan_matches_full_history(home.path(), path.as_path()).await;
+    assert_reverse_scan_matches_full_history(home.path(), path.as_path())
+        .await
+        .expect("canonical test SQLite home");
 }
 
 #[tokio::test]
@@ -230,7 +243,10 @@ async fn uses_agent_message_turn_context_without_scanning_older_turn() {
             turn_complete("turn-2"),
         ],
     );
-    let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+    let store = LocalThreadStore::new(
+        test_config(home.path()).expect("canonical test SQLite home"),
+        /*state_db*/ None,
+    );
 
     let context = store
         .load_latest_model_context(LoadThreadHistoryParams {
@@ -270,7 +286,10 @@ async fn ignores_contextual_user_messages_when_selecting_turn_context() {
             turn_complete("turn-2"),
         ],
     );
-    let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+    let store = LocalThreadStore::new(
+        test_config(home.path()).expect("canonical test SQLite home"),
+        /*state_db*/ None,
+    );
 
     let context = store
         .load_latest_model_context(LoadThreadHistoryParams {
@@ -354,7 +373,10 @@ async fn replays_nested_archived_lineage_from_frozen_prefix() {
             /*end_ordinal_exclusive*/ 6,
         ),
     );
-    let store = LocalThreadStore::new(test_config(home.path()), /*state_db*/ None);
+    let store = LocalThreadStore::new(
+        test_config(home.path()).expect("canonical test SQLite home"),
+        /*state_db*/ None,
+    );
 
     let context = store
         .load_latest_model_context(LoadThreadHistoryParams {
@@ -475,11 +497,11 @@ fn rollout_end_byte_offset(path: &Path, end_ordinal_exclusive: u64) -> u64 {
     byte_offset
 }
 
-async fn assert_reverse_scan_matches_full_history(home: &Path, path: &Path) {
+async fn assert_reverse_scan_matches_full_history(home: &Path, path: &Path) -> std::io::Result<()> {
     let session_meta = codex_rollout::read_session_meta_line(path)
         .await
         .expect("read session metadata");
-    let store = LocalThreadStore::new(test_config(home), /*state_db*/ None);
+    let store = LocalThreadStore::new(test_config(home)?, /*state_db*/ None);
     let items = store
         .load_latest_model_context(LoadThreadHistoryParams {
             thread_id: session_meta.meta.id,
@@ -496,6 +518,7 @@ async fn assert_reverse_scan_matches_full_history(home: &Path, path: &Path) {
         serde_json::to_value(items).expect("serialize scanned items"),
         serde_json::to_value(full_items).expect("serialize full items")
     );
+    Ok(())
 }
 
 fn append_items<const N: usize>(path: &Path, items: [RolloutItem; N]) {

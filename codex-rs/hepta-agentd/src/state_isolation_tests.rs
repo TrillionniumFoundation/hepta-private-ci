@@ -37,12 +37,13 @@ use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 #[cfg(unix)]
 use ed25519_dalek::SigningKey;
+use pretty_assertions::assert_eq;
 
 use crate::AgentdPayload;
 use crate::LifecycleSnapshot;
 use crate::RunPhase;
 
-fn fixture() -> anyhow::Result<(tempfile::TempDir, FleetRegistry, AgentdState)> {
+fn starting_fixture() -> anyhow::Result<(tempfile::TempDir, FleetRegistry, AgentdState)> {
     let temp = tempfile::tempdir()?;
     let root = temp.path().canonicalize()?;
     #[cfg(unix)]
@@ -77,6 +78,11 @@ fn fixture() -> anyhow::Result<(tempfile::TempDir, FleetRegistry, AgentdState)> 
         app_server_socket: record.layout.app_server_socket().to_path_buf(),
     };
     let state = AgentdState::new(identity, registry.clone(), /*event_capacity*/ 16)?;
+    Ok((temp, registry, state))
+}
+
+pub(crate) fn fixture() -> anyhow::Result<(tempfile::TempDir, FleetRegistry, AgentdState)> {
+    let (temp, registry, state) = starting_fixture()?;
     registry.compare_and_transition(
         &state.identity.agent_id,
         /*expected_generation*/ 1,
@@ -122,15 +128,20 @@ async fn serving_agent_survives_unrelated_registry_corruption() {
 async fn configured_intelligence_runner_is_not_advertised_without_daemon_ingress() {
     let (temp, _registry, state) = fixture().expect("runtime fixture");
     let before = state
-        .response(1, 1, crate::AgentdMethod::Capabilities)
+        .response(
+            /*request_id*/ 1,
+            /*spawn_generation*/ 1,
+            crate::AgentdMethod::Capabilities,
+        )
         .await
         .expect("initial capabilities");
     let signer = ed25519_dalek::SigningKey::from_bytes(&[41; 32]);
-    let runner = crate::AgentdIntelligenceProductRunnerV1::new(
+    let runner = crate::intelligence_authority_test_support::fixture_runner(
         temp.path().join("intelligence-authority.json"),
         crate::IntelligenceAuthorityVerifierV1 {
             signer_id: "authority.owner".to_string(),
             verifying_key: signer.verifying_key().to_bytes(),
+            signer_key_epoch: 1,
         },
     )
     .expect("valid runner");
@@ -244,7 +255,7 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
         artifact_set_digest: digest('4'),
         authority_epoch: 7,
         generation: 2,
-        fence_digest: run_fence(&state, 2),
+        fence_digest: run_fence(&state, /*current_generation*/ 2),
         deadline_ms: u64::MAX - 1,
     };
     let mut stale_generation = snapshot.clone();
@@ -253,8 +264,8 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
     assert!(
         state
             .response(
-                11,
-                1,
+                /*request_id*/ 11,
+                /*spawn_generation*/ 1,
                 crate::AgentdMethod::RunStart {
                     snapshot: stale_generation,
                 },
@@ -269,8 +280,8 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
     assert!(
         state
             .response(
-                11,
-                1,
+                /*request_id*/ 11,
+                /*spawn_generation*/ 1,
                 crate::AgentdMethod::RunStart {
                     snapshot: stale_fence,
                 },
@@ -281,8 +292,8 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
 
     let started = state
         .response(
-            11,
-            1,
+            /*request_id*/ 11,
+            /*spawn_generation*/ 1,
             crate::AgentdMethod::RunStart {
                 snapshot: snapshot.clone(),
             },
@@ -297,8 +308,8 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
 
     let attached = state
         .response(
-            12,
-            1,
+            /*request_id*/ 12,
+            /*spawn_generation*/ 1,
             crate::AgentdMethod::RunAttachContext {
                 expected_revision: started.revision,
                 attachment: crate::AgentContextAttachment {
@@ -326,8 +337,8 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
 
     let dispatched = state
         .response(
-            13,
-            1,
+            /*request_id*/ 13,
+            /*spawn_generation*/ 1,
             crate::AgentdMethod::RunMarkDispatched {
                 run_id: snapshot.run_id.clone(),
                 expected_revision: attached.revision,
@@ -345,8 +356,8 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
     assert!(
         state
             .response(
-                14,
-                1,
+                /*request_id*/ 14,
+                /*spawn_generation*/ 1,
                 crate::AgentdMethod::RunStart {
                     snapshot: crate::AgentRunSnapshot {
                         run_id: "run.control.2".to_string(),
@@ -360,8 +371,8 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
 
     let status = state
         .response(
-            15,
-            1,
+            /*request_id*/ 15,
+            /*spawn_generation*/ 1,
             crate::AgentdMethod::RunStatus {
                 run_id: snapshot.run_id.clone(),
             },
@@ -379,8 +390,8 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
 
     let terminal = state
         .response(
-            16,
-            1,
+            /*request_id*/ 16,
+            /*spawn_generation*/ 1,
             crate::AgentdMethod::RunObserveTerminal {
                 run_id: snapshot.run_id,
                 expected_revision: draining.revision,
@@ -399,8 +410,8 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
 
     let released = state
         .response(
-            17,
-            1,
+            /*request_id*/ 17,
+            /*spawn_generation*/ 1,
             crate::AgentdMethod::RunReleaseClosed {
                 run_id: terminal.run_id.clone(),
                 expected_revision: terminal.revision,
@@ -415,8 +426,8 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
 
     let status = state
         .response(
-            18,
-            1,
+            /*request_id*/ 18,
+            /*spawn_generation*/ 1,
             crate::AgentdMethod::RunStatus {
                 run_id: released.run_id,
             },
@@ -431,11 +442,12 @@ async fn daemon_control_owns_the_run_lifecycle_and_advertises_it() {
 
 #[cfg(unix)]
 #[tokio::test]
-async fn current_durable_run_start_requires_live_owner_trust() {
+async fn current_durable_run_start_requires_live_owner_trust() -> anyhow::Result<()> {
     let (temp, registry, previous) = fixture().expect("runtime fixture");
     let identity = previous.identity.clone();
     drop(previous);
-    let state = AgentdState::new(identity, registry, 16).expect("restarted owner");
+    let state =
+        AgentdState::new(identity, registry, /*event_capacity*/ 16).expect("restarted owner");
     state.refresh_generation().expect("current generation");
     fs::set_permissions(&state.identity.home_root, fs::Permissions::from_mode(0o700))
         .expect("private home");
@@ -530,7 +542,7 @@ async fn current_durable_run_start_requires_live_owner_trust() {
     let signed_body_digest = Digest32::of_bytes(b"signed objective body");
     let claims = SignedMessageClaims {
         issuer_id: StableId::new("issuer:run-start").expect("issuer"),
-        key_epoch: Generation::new(1).expect("key epoch"),
+        key_epoch: Generation::new(/*value*/ 1).expect("key epoch"),
         message_id: StableId::new("message:run-start:1").expect("message"),
         subject_id: StableId::new(state.identity.agent_id.as_str()).expect("subject"),
         scope_digest: scope,
@@ -574,7 +586,7 @@ async fn current_durable_run_start_requires_live_owner_trust() {
             artifact_set_digest: Digest32::of_bytes(b"artifacts"),
             authority_epoch: 7,
             generation: 2,
-            fence_digest: objective_run_fence(state.identity(), 2)
+            fence_digest: objective_run_fence(state.identity(), /*current_generation*/ 2)
                 .parse()
                 .expect("fence digest"),
         },
@@ -590,9 +602,12 @@ async fn current_durable_run_start_requires_live_owner_trust() {
         .write(true)
         .open(&journal_path)
         .expect("journal file");
-    let mut journal =
-        DurableRunStartJournal::create(file, Digest32::of_bytes(b"agentd run-start owner"), 4)
-            .expect("create journal");
+    let mut journal = DurableRunStartJournal::create(
+        file,
+        Digest32::of_bytes(b"agentd run-start owner"),
+        /*max_records*/ 4,
+    )
+    .expect("create journal");
     journal
         .append(Digest32::ZERO, record)
         .expect("append run start");
@@ -602,8 +617,21 @@ async fn current_durable_run_start_requires_live_owner_trust() {
         .expect("current signed durable admission");
     assert_eq!(admitted.phase, RunPhase::Admitted);
     assert_eq!(admitted.generation, 2);
+    let retained = journal
+        .get(&run_id)?
+        .ok_or_else(|| anyhow::anyhow!("original run start"))?;
+    assert!(state.require_current_policy_run_start(retained).is_ok());
+    let mut elapsed = retained.clone();
+    elapsed.admission.deadline_unix_micros = now_ms
+        .checked_mul(1_000)
+        .ok_or_else(|| anyhow::anyhow!("fixture deadline overflow"))?;
+    assert!(matches!(
+        state.require_current_policy_run_start(&elapsed),
+        Err(AgentdError::Protocol(message)) if message.contains("InvalidDeadline")
+    ));
 
     write_trust(true);
+    assert!(state.require_current_policy_run_start(retained).is_err());
     let second_id = StableId::new("run.durable.revoked").expect("run id");
     let mut second = journal
         .get(&run_id)
@@ -637,6 +665,7 @@ async fn current_durable_run_start_requires_live_owner_trust() {
             .run(second_id.as_str())
             .is_none()
     );
+    Ok(())
 }
 
 #[tokio::test]
@@ -645,7 +674,7 @@ async fn final_use_revalidation_rejects_stale_spawn_generation_before_store_acce
     let result = state
         .response(
             /*request_id*/ 9,
-            /*stale spawn_generation*/ 0,
+            /*stale spawn_generation*/ /*spawn_generation*/ 0,
             crate::AgentdMethod::CognitiveContextRevalidate {
                 snapshot_digest: "11".repeat(32),
                 read_digest: "22".repeat(32),
@@ -672,4 +701,304 @@ fn private_owner_trust_refuses_unsupported_platform_ownership() {
         message,
         "AuthBus text: private owner configuration currently requires Unix ownership checks"
     );
+}
+
+#[tokio::test]
+async fn async_generation_observation_retains_fresh_lifecycle_and_local_fences()
+-> anyhow::Result<()> {
+    let (_temp, registry, state) = fixture()?;
+    state.refresh_generation_async().await?;
+    registry.compare_and_transition(
+        &state.identity.agent_id,
+        /*expected_generation*/ 2,
+        AgentLifecycle::Draining,
+    )?;
+    state.refresh_generation_async().await?;
+    let observed = {
+        let runtime = state.runtime.lock().map_err(poisoned_state)?;
+        (
+            runtime.current_generation,
+            runtime.lifecycle,
+            runtime.admission_open,
+        )
+    };
+    assert_eq!(observed, (3, AgentLifecycle::Draining, false));
+    fs::remove_file(state.identity.layout.agent_config())?;
+    assert!(matches!(
+        state.refresh_generation_async().await,
+        Err(AgentdError::GenerationFenced(_))
+    ));
+    assert!(state.is_fenced()?);
+    Ok(())
+}
+
+#[tokio::test]
+async fn delayed_generation_observation_cannot_undo_a_newer_drain() -> anyhow::Result<()> {
+    let (_temp, registry, state) = fixture()?;
+    let prior = registry.load_agent(&state.identity.agent_id)?;
+    registry.compare_and_transition(
+        &state.identity.agent_id,
+        /*expected_generation*/ 2,
+        AgentLifecycle::Draining,
+    )?;
+    state.refresh_generation_async().await?;
+    let before = {
+        let runtime = state.runtime.lock().map_err(poisoned_state)?;
+        (
+            runtime.current_generation,
+            runtime.lifecycle,
+            runtime.admission_open,
+        )
+    };
+    assert!(matches!(
+        state.apply_generation_observation(before.0, Ok(prior)),
+        Err(AgentdError::GenerationFenced(_))
+    ));
+    let after = {
+        let runtime = state.runtime.lock().map_err(poisoned_state)?;
+        (
+            runtime.current_generation,
+            runtime.lifecycle,
+            runtime.admission_open,
+        )
+    };
+    assert_eq!(after, before);
+    assert_eq!(after, (3, AgentLifecycle::Draining, false));
+    Ok(())
+}
+
+#[tokio::test]
+async fn overlapping_generation_observations_preserve_newer_readiness_and_drain()
+-> anyhow::Result<()> {
+    let (_temp, registry, state) = starting_fixture()?;
+    let cognitive = CognitiveStore::open(&state.identity.layout).await?;
+    state.attach_cognitive_store(Arc::new(cognitive))?;
+    state.mark_runtime_prerequisites_ready()?;
+    state.mark_app_server_ready()?;
+
+    for (next_lifecycle, expected_generation, expected_ready) in [
+        (AgentLifecycle::Running, 2, true),
+        (AgentLifecycle::Draining, 3, false),
+    ] {
+        // Stop the first refresh at the exact read/apply boundary. A second
+        // refresh observes and applies the real durable successor first.
+        let generation_before_read = state
+            .runtime
+            .lock()
+            .map_err(poisoned_state)?
+            .current_generation;
+        let prior = registry.load_agent(&state.identity.agent_id)?;
+        registry.compare_and_transition(
+            &state.identity.agent_id,
+            generation_before_read,
+            next_lifecycle,
+        )?;
+        state.refresh_generation_async().await?;
+        let before = {
+            let runtime = state.runtime.lock().map_err(poisoned_state)?;
+            (
+                runtime.current_generation,
+                runtime.lifecycle,
+                runtime.app_server_ready,
+                runtime.required_ports_ready,
+                runtime.admission_open,
+                runtime.fenced,
+            )
+        };
+        assert_eq!(
+            before,
+            (
+                expected_generation,
+                next_lifecycle,
+                expected_ready,
+                expected_ready,
+                expected_ready,
+                false,
+            )
+        );
+
+        // Overlap does not excuse an identity/resource mismatch. These checks
+        // must precede the no-mutation branch for an older valid generation.
+        let mut invalid = prior.clone();
+        invalid.manifest.resources.turn_queue_capacity += 1;
+        assert!(matches!(
+            state.apply_generation_observation(generation_before_read, Ok(invalid)),
+            Err(AgentdError::GenerationFenced(_))
+        ));
+        assert_eq!(
+            state.apply_generation_observation(generation_before_read, Ok(prior))?,
+            GenerationObservationOutcome::Superseded
+        );
+        // The actual refresh must complete a fresh owner read before success.
+        state.refresh_generation_async().await?;
+        let after = {
+            let runtime = state.runtime.lock().map_err(poisoned_state)?;
+            (
+                runtime.current_generation,
+                runtime.lifecycle,
+                runtime.app_server_ready,
+                runtime.required_ports_ready,
+                runtime.admission_open,
+                runtime.fenced,
+            )
+        };
+        assert_eq!(after, before);
+    }
+    Ok(())
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn queued_generation_observation_does_not_hide_a_durable_regression() -> anyhow::Result<()> {
+    let (_temp, registry, state) = starting_fixture()?;
+    let held = Arc::clone(&state.generation_reads)
+        .acquire_many_owned(u32::try_from(generation_read::CAPACITY)?)
+        .await?;
+    let observation = state.refresh_generation_async();
+    tokio::pin!(observation);
+    // Poll the actual public refresh through its watermark capture. All read
+    // permits are held, so it must stop before starting its owner observation.
+    std::future::poll_fn(|context| {
+        assert!(matches!(
+            std::future::Future::poll(observation.as_mut(), context),
+            std::task::Poll::Pending
+        ));
+        std::task::Poll::Ready(())
+    })
+    .await;
+
+    let running = registry.compare_and_transition(
+        &state.identity.agent_id,
+        /*expected_generation*/ 1,
+        AgentLifecycle::Running,
+    )?;
+    // The synchronous observer applies the successor while the original async
+    // refresh remains queued. It does not use the async read permits.
+    state.refresh_generation()?;
+    let generation = running.generation;
+    fs::remove_file(
+        state
+            .identity
+            .run_root
+            .join(format!("lifecycle-{generation:020}.json")),
+    )?;
+    let regressed = registry.load_agent(&state.identity.agent_id)?;
+    assert_eq!(
+        (
+            regressed.lifecycle.generation,
+            regressed.lifecycle.lifecycle
+        ),
+        (1, AgentLifecycle::Starting)
+    );
+
+    drop(held);
+    // This SAME future first reads Starting with its old watermark, receives
+    // Superseded, then must read again with Running as its watermark and fail.
+    // Treating Superseded as success would make this assertion fail.
+    assert!(matches!(
+        observation.await,
+        Err(AgentdError::GenerationFenced(message))
+            if message == "agent lifecycle observation predates the applied generation"
+    ));
+    assert!(matches!(
+        state.refresh_generation(),
+        Err(AgentdError::GenerationFenced(message))
+            if message == "agent lifecycle observation predates the applied generation"
+    ));
+    let runtime = state.runtime.lock().map_err(poisoned_state)?;
+    assert_eq!(
+        (runtime.current_generation, runtime.lifecycle),
+        (generation, AgentLifecycle::Running)
+    );
+    Ok(())
+}
+
+#[tokio::test]
+async fn late_readiness_cannot_reopen_a_draining_agent() -> anyhow::Result<()> {
+    for trigger in ["local_running", "local_starting", "supervisor"] {
+        let (_temp, registry, previous) = fixture()?;
+        let identity = previous.identity.clone();
+        drop(previous);
+        let state = AgentdState::new(identity, registry.clone(), /*event_capacity*/ 16)?;
+        let cognitive =
+            codex_hepta_cognitive_store::DurableCognitiveStore::open(&state.identity.layout)
+                .await?;
+        state.attach_cognitive_store(Arc::new(cognitive))?;
+        state.mark_runtime_prerequisites_ready()?;
+        if trigger != "local_starting" {
+            state.refresh_generation_async().await?;
+        }
+        state.mark_app_server_ready()?;
+        {
+            let runtime = state.runtime.lock().map_err(poisoned_state)?;
+            assert!(runtime.app_server_ready);
+            assert!(runtime.required_ports_ready);
+            assert!(runtime.critical_stores_ready);
+            assert!(runtime.revocation_ready);
+            assert_eq!(runtime.admission_open, trigger != "local_starting");
+        }
+
+        if trigger == "supervisor" {
+            registry.compare_and_transition(
+                &state.identity.agent_id,
+                /*expected_generation*/ 2,
+                AgentLifecycle::Draining,
+            )?;
+            state.refresh_generation_async().await?;
+        } else {
+            state.mark_draining()?;
+        }
+        // An already queued readiness callback may arrive after drain starts.
+        state.mark_app_server_ready()?;
+        // In the starting case, this is also a late, valid Running observation.
+        state.refresh_generation_async().await?;
+        let generation = {
+            let runtime = state.runtime.lock().map_err(poisoned_state)?;
+            assert_eq!(
+                (
+                    runtime.app_server_ready,
+                    runtime.required_ports_ready,
+                    runtime.admission_open,
+                ),
+                (false, false, false),
+                "{trigger}",
+            );
+            runtime.current_generation
+        };
+
+        let response = state
+            .response(
+                /*request_id*/ 30,
+                /*spawn_generation*/ 1,
+                crate::AgentdMethod::Lifecycle,
+            )
+            .await?;
+        let AgentdPayload::Lifecycle(lifecycle) = response.payload else {
+            anyhow::bail!("lifecycle response expected");
+        };
+        assert!(!lifecycle.app_server_ready, "{trigger}");
+        assert!(
+            state
+                .response(
+                    /*request_id*/ 31,
+                    /*spawn_generation*/ 1,
+                    crate::AgentdMethod::RunStart {
+                        snapshot: crate::AgentRunSnapshot {
+                            run_id: format!("run.late-ready.{trigger}"),
+                            request_digest: digest('1'),
+                            objective_digest: digest('2'),
+                            body_digest: digest('3'),
+                            artifact_set_digest: digest('4'),
+                            authority_epoch: 7,
+                            generation,
+                            fence_digest: run_fence(&state, generation),
+                            deadline_ms: u64::MAX - 1,
+                        },
+                    },
+                )
+                .await
+                .is_err(),
+            "{trigger}",
+        );
+    }
+    Ok(())
 }

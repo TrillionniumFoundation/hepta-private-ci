@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.main-consolidation.source-retention.v1",
+  "status": "ORIGINAL_TEMPORARY_EXPORT_RETAINED_INACTIVE",
+  "original_tip": "cce56916b86909f689a65ea86c721ebe9f7d5d01",
+  "original_branch": "tmp/cognitive-types-source-export-20260927",
+  "original_workflow": ".github/workflows/cognitive-types-source-export.yml",
+  "original_nodes": [
+    {
+      "commit": "3f1dc9c82cb0ee0cec9a3e3c3f3005a854db05e5",
+      "parents": [
+        "c3df46f02395365e7efbc286f4615e1056868781"
+      ],
+      "tree": "9feb5f5cf9ae9596269fab1c860fc0d2ee777b23",
+      "raw_commit_sha256": "0b4946461eb8e3c40b41dc8c4fd4ba539ec1885a4f73bb2185a9f063d0b63b2e",
+      "complete_parent_patch_sha256": "e8f4eedea351609f3d440bdf4dd1d5dc4053afb6453681489f92372f4b553881"
+    },
+    {
+      "commit": "cce56916b86909f689a65ea86c721ebe9f7d5d01",
+      "parents": [
+        "3f1dc9c82cb0ee0cec9a3e3c3f3005a854db05e5"
+      ],
+      "tree": "cf74fa881d5d3b20a7a0fa06f33293877df83cca",
+      "raw_commit_sha256": "12204f10ffb53edbce795305514748ed8b0762c5d655fe70ee9e70a9ce8c8d00",
+      "complete_parent_patch_sha256": "f93ed696058c918403a00706f07fa0142c901a378ff3c5629f345df97f13c43b"
+    }
+  ],
+  "already_contained_boundary": "c3df46f02395365e7efbc286f4615e1056868781",
+  "retained_source": {
+    "path": "qualification/main-consolidation/cognitive-types-source-export-cce/original/cognitive-types-source-export.yml.txt",
+    "git_blob": "4b9d72f563b28a061676d5d44923473d253bd295",
+    "bytes": 1524,
+    "sha256": "579efbedad1d466f2ab581374756363378c4aefe493521163316d11a408c136a"
+  },
+  "reviewed_scope": [
+    "The first original commit changes only the push branch filter to the isolated temporary source-export branch.",
+    "The second original commit changes only the runner from macos-15 to windows-latest.",
+    "The complete workflow only records its exact checked-out commit/tree and uploads the named cognitive source slices as a one-day artifact.",
+    "The checkout and upload actions remain pinned. Contents permission is read-only; there is no source compilation, model execution, test assertion, required gate, deployment or writeback step.",
+    "The workflow is absent from the current source, and the current tree contains no textual consumer of its name or exact tip. Retain that current absence while preserving the complete original workflow and both Git parents.",
+    "The historical push selector is specific to the temporary branch being consolidated. No active workflow is added or changed by this resolution."
+  ],
+  "current_resolution": {
+    "source_parent": "5691c5ee1f6fa5c0afdc74d320fc1a17e38f0e8b",
+    "source_tree": "ec20925fafc97c7bde8f814e0cc4ec0ffd3e0b50",
+    "active_workflow": "remains absent",
+    "runtime_source_changes": 0,
+    "inactive_retained_paths": 2
+  },
+  "limits": [
+    "No original workflow was executed or dispatched.",
+    "This history preservation is not proof of a completed original source-export run or current cognitive runtime coverage.",
+    "Branch retirement still requires actual main containment and a current exact-tip consumer/protection check."
+  ]
+}

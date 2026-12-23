@@ -1,0 +1,206 @@
+name: Synapse Linux ARM64 qualification
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: synapse-linux-arm64::${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  native:
+    name: Original Synapse case on native Linux ARM64
+    runs-on: ubuntu-24.04-arm
+    # The two cold targets run sequentially. Original case deadlines stay in the runner.
+    timeout-minutes: 360
+    env:
+      EXPECTED_SOURCE: ${{ github.sha }}
+      PYTHONDONTWRITEBYTECODE: "1"
+      GIT_NO_LAZY_FETCH: "1"
+      GIT_TERMINAL_PROMPT: "0"
+    steps:
+      - name: Bind the run-owned evidence path
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'EVIDENCE_ROOT=%s/hepta-synapse-%s-%s\n' \
+            "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+
+      - name: Check out the workflow source commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Install the source producer toolchain
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        with:
+          toolchain: "1.96.0"
+
+      - name: Bind physical tools and record actual ARM64 resources
+        id: inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 -I - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import platform
+          import shutil
+          import subprocess
+          import sys
+
+          def run(arguments):
+              return subprocess.run(
+                  arguments, check=True, capture_output=True, text=True, timeout=60
+              ).stdout.strip()
+
+          if sys.version_info[:2] != (3, 12):
+              raise RuntimeError("The controller requires actual system Python 3.12")
+          python = Path(sys.executable).resolve(strict=True)
+          if (platform.system(), platform.machine()) != ("Linux", "aarch64"):
+              raise RuntimeError("The controller requires native Linux ARM64")
+          if os.getuid() == 0:
+              raise RuntimeError("The qualification controller must be non-root")
+          for key in ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"):
+              if not os.environ[key].isdigit() or int(os.environ[key]) < 1:
+                  raise RuntimeError("An actual workflow run and attempt are required")
+          source = Path(os.environ["GITHUB_WORKSPACE"])
+          evidence = Path(os.environ["EVIDENCE_ROOT"])
+          for path in (source, evidence):
+              if not path.is_absolute() or path.resolve() != path:
+                  raise RuntimeError("Source and evidence paths must be physical")
+          if evidence.is_relative_to(source):
+              raise RuntimeError("Evidence must be outside the checkout")
+          git = Path(shutil.which("git") or "").resolve(strict=True)
+          rustup = Path(shutil.which("rustup") or "").resolve(strict=True)
+          docker = Path(shutil.which("docker") or "").resolve(strict=True)
+          tools = {
+              "python": python,
+              "git": git,
+              "cargo": Path(run([str(rustup), "which", "--toolchain", "1.96.0", "cargo"])).resolve(strict=True),
+              "rustc": Path(run([str(rustup), "which", "--toolchain", "1.96.0", "rustc"])).resolve(strict=True),
+          }
+          if run([str(git), "rev-parse", "HEAD"]) != os.environ["EXPECTED_SOURCE"]:
+              raise RuntimeError("Checkout differs from the workflow source commit")
+          info = json.loads(run([str(docker), "info", "--format", "{{json .}}"]))
+          if info["OSType"] != "linux" or info["Architecture"] not in ("arm64", "aarch64"):
+              raise RuntimeError("The actual Docker daemon is not Linux ARM64")
+          os.umask(0o077)
+          evidence.mkdir(mode=0o700, exist_ok=False)
+          record = {
+              "scope": "resource_and_tool_observation_only",
+              "source_commit": os.environ["EXPECTED_SOURCE"],
+              "github_run_id": os.environ["GITHUB_RUN_ID"],
+              "github_run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "kernel": platform.uname()._asdict(),
+              "uid": os.getuid(),
+              "gid": os.getgid(),
+              "memory": Path("/proc/meminfo").read_text(),
+              "disk": shutil.disk_usage(evidence)._asdict(),
+              "docker_info": info,
+              "docker_version": json.loads(run([str(docker), "version", "--format", "{{json .}}"])),
+              "tools": {
+                  key: {"path": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+                  for key, path in {**tools, "docker": docker}.items()
+              },
+              "native_qualification": False,
+          }
+          with (evidence / "HOST_INPUTS.json").open("x") as stream:
+              json.dump(record, stream, indent=2, sort_keys=True)
+              stream.write("\n")
+              stream.flush()
+              os.fsync(stream.fileno())
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a") as stream:
+              for name, path in tools.items():
+                  if "\n" in str(path) or "\r" in str(path):
+                      raise RuntimeError("Tool path cannot contain a line separator")
+                  stream.write(f"{name}={path}\n")
+          PY
+
+      - name: Produce the exact committed source and locked dependency graph
+        id: producer
+        env:
+          BOUND_PYTHON: ${{ steps.inputs.outputs.python }}
+          BOUND_GIT: ${{ steps.inputs.outputs.git }}
+          BOUND_CARGO: ${{ steps.inputs.outputs.cargo }}
+          BOUND_RUSTC: ${{ steps.inputs.outputs.rustc }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$BOUND_PYTHON" -I scripts/hepta_synapse_source_candidate.py \
+            --repository "$GITHUB_WORKSPACE" \
+            --output "$EVIDENCE_ROOT/producer" \
+            --expected-source "$EXPECTED_SOURCE" \
+            --git "$BOUND_GIT" --cargo "$BOUND_CARGO" --rustc "$BOUND_RUSTC"
+          "$BOUND_PYTHON" -I - <<'PY'
+          import hashlib
+          import os
+          from pathlib import Path
+          result = Path(os.environ["EVIDENCE_ROOT"]) / "producer/RESULT.json"
+          digest = hashlib.sha256(result.read_bytes()).hexdigest()
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a") as stream:
+              stream.write(f"result_sha256={digest}\n")
+          PY
+
+      - name: Run online preparation and the original offline Synapse qualification
+        env:
+          BOUND_PYTHON: ${{ steps.inputs.outputs.python }}
+          EXPECTED_RESULT_SHA256: ${{ steps.producer.outputs.result_sha256 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          env -u CARGO_PROFILE_DEV_DEBUG -u CARGO_PROFILE_TEST_DEBUG \
+            "$BOUND_PYTHON" -I codex-rs/hepta-matrixd/tests/fixtures/run-hermetic-synapse-linux.py ci \
+              --restored-root "$GITHUB_WORKSPACE" \
+              --producer "$EVIDENCE_ROOT/producer" \
+              --producer-result-sha256 "$EXPECTED_RESULT_SHA256" \
+              --source-commit "$EXPECTED_SOURCE" \
+              --output "$EVIDENCE_ROOT/native" \
+              --docker-socket /var/run/docker.sock
+
+      - name: Finish bounded cleanup for this run's owned resources
+        if: always()
+        env:
+          BOUND_PYTHON: ${{ steps.inputs.outputs.python }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -f "$EVIDENCE_ROOT/native/BOOTSTRAP_AUTHORITY.json" ]]; then
+            "$BOUND_PYTHON" -I codex-rs/hepta-matrixd/tests/fixtures/run-hermetic-synapse-linux.py cleanup-ci \
+              --restored-root "$GITHUB_WORKSPACE" \
+              --source-commit "$EXPECTED_SOURCE" \
+              --output "$EVIDENCE_ROOT/native" \
+              --docker-socket /var/run/docker.sock
+          fi
+
+      - name: Summarize native Synapse phase without raw evidence
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          BOUND_PYTHON: ${{ steps.inputs.outputs.python }}
+        shell: bash
+        run: |
+          if [[ -n "$BOUND_PYTHON" && -f scripts/hepta_synapse_phase_summary.py ]]; then
+            "$BOUND_PYTHON" -I scripts/hepta_synapse_phase_summary.py >> "$GITHUB_STEP_SUMMARY"
+          else
+            printf '%s\n' '### Synapse runtime diagnostic (not qualification)' \
+              '- Runtime status: `unknown`' '- Last observed allowlisted stage: `unknown`' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload the complete producer, failed attempts and native evidence
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: synapse-linux-arm64-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.EVIDENCE_ROOT }}
+          include-hidden-files: true
+          if-no-files-found: warn
+          compression-level: 0

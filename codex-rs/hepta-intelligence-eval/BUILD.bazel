@@ -1,10 +1,113 @@
+load("@crates//:data.bzl", "DEP_DATA")
+load("@crates//:defs.bzl", "RESOLVED_PLATFORMS")
+load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test")
 load("//:defs.bzl", "codex_rust_crate")
+load("//bazel/rules:crate_aliases.bzl", "crate_aliases")
+load("//bazel/rules/testing:rust_test_dependencies.bzl", "rust_test_dependencies")
+
+_CALIBRATION_HOST_DEPS = [
+    "//codex-rs/hepta-plasticity",
+    "@crates//:ed25519-dalek",
+    "@crates//:rustix",
+    "@crates//:serde",
+]
 
 codex_rust_crate(
     name = "hepta-intelligence-eval",
     crate_name = "codex_hepta_intelligence_eval",
     integration_compile_data_extra = glob(["examples/memory_cell_lab/**/*.rs"]),
+    opt_in_binary_features = {
+        "fixed-calibration-host": [
+            "hepta-fixed-calibration-profile",
+            "hepta-fixed-product-evaluation",
+        ],
+    },
+    opt_in_feature_dependency_replacements = {
+        "fixed-calibration-host": {
+            "//codex-rs/hepta-cell-roles": "//codex-rs/hepta-cell-roles:hepta-cell-roles-eval-host-lib",
+            "//codex-rs/hepta-learning-ledger": "//codex-rs/hepta-learning-ledger:hepta-learning-ledger-review-host",
+        },
+    },
+    opt_in_feature_deps = {
+        "fixed-calibration-host": _CALIBRATION_HOST_DEPS,
+    },
     unit_test_dependency_replacements = {
         "//codex-rs/hepta-learning-ledger": "//codex-rs/hepta-learning-ledger:hepta-learning-ledger-qualification-lib",
     },
+    unit_test_features = ["qualification-file-observation"],
+)
+
+# The dedicated command and explicit production alias share the macro's one
+# feature-enabled instance and its explicit review-host Ledger closure.
+alias(
+    name = "hepta-intelligence-eval-fixed-calibration-host",
+    actual = ":hepta-intelligence-eval-fixed-calibration-host-lib",
+    tags = ["manual"],
+    target_compatible_with = ["@platforms//os:linux"],
+    visibility = ["//codex-rs:__subpackages__"],
+)
+
+# Use the same review-host qualification closure in the library and harness.
+# CellRoles and Bellman retain this exact Ledger identity on their own edges.
+_CALIBRATION_TEST_REPLACEMENTS = {
+    "//codex-rs/hepta-cell-roles": "//codex-rs/hepta-cell-roles:hepta-cell-roles-eval-host-qualification-lib",
+    "//codex-rs/hepta-learning-ledger": "//codex-rs/hepta-learning-ledger:hepta-learning-ledger-review-host-qualification-lib",
+}
+
+rust_library(
+    name = "hepta-intelligence-eval-fixed-calibration-host-test-lib",
+    testonly = True,
+    srcs = glob(
+        ["src/**/*.rs"],
+        exclude = ["src/bin/**/*.rs"],
+    ),
+    aliases = crate_aliases(
+        DEP_DATA[package_name()],
+        RESOLVED_PLATFORMS,
+        replacements = _CALIBRATION_TEST_REPLACEMENTS,
+    ),
+    crate_features = [
+        "fixed-calibration-host",
+        "qualification-file-observation",
+    ],
+    crate_name = "codex_hepta_intelligence_eval",
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    tags = ["manual"],
+    target_compatible_with = ["@platforms//os:linux"],
+    visibility = ["//visibility:private"],
+    deps = rust_test_dependencies(_CALIBRATION_TEST_REPLACEMENTS) + _CALIBRATION_HOST_DEPS,
+)
+
+rust_test(
+    name = "hepta-intelligence-eval-fixed-calibration-host-unit-tests",
+    aliases = crate_aliases(
+        DEP_DATA[package_name()],
+        RESOLVED_PLATFORMS,
+        normal = True,
+        normal_dev = True,
+        replacements = _CALIBRATION_TEST_REPLACEMENTS,
+    ),
+    crate = ":hepta-intelligence-eval-fixed-calibration-host-test-lib",
+    crate_features = [
+        "fixed-calibration-host",
+        "qualification-file-observation",
+    ],
+    data = ["//:tools/hepta_encode_paired_plan_inputs.py"],
+    rustc_flags = [
+        "--remap-path-prefix=../codex-rs=",
+        "--remap-path-prefix=codex-rs=",
+    ],
+    tags = ["manual"],
+    target_compatible_with = ["@platforms//os:linux"],
+    # Dalek is already the actual dev dependency of this harness.
+    # Serde, rustix and Plasticity are optional-normal and need host edges.
+    deps = rust_test_dependencies(
+        _CALIBRATION_TEST_REPLACEMENTS,
+        normal_dev = True,
+    ) + [
+        "//codex-rs/hepta-plasticity",
+        "@crates//:rustix",
+        "@crates//:serde",
+    ],
 )

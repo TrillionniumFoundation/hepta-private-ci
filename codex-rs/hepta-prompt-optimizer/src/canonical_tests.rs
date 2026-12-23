@@ -87,7 +87,7 @@ fn dummy_snapshot(
     generation_vector: Digest32,
 ) -> PromptRegistrySnapshotV2 {
     PromptRegistrySnapshotV2 {
-        revision: Revision::new(1).unwrap_or_else(|error| panic!("revision: {error}")),
+        revision: Revision::new(/*value*/ 1).unwrap_or_else(|error| panic!("revision: {error}")),
         registry_digest: digest("registry"),
         lifecycle_frontier: 1,
         revocation_frontier: 0,
@@ -169,7 +169,8 @@ fn priced(rows: Vec<(&str, &str, u32, i64)>) -> PricedPromptCandidatesV1 {
 fn support(label: &str) -> KnowledgeSupportV2 {
     KnowledgeSupportV2 {
         source_id: id(&format!("support:{label}")),
-        source_revision: Revision::new(1).unwrap_or_else(|error| panic!("revision: {error}")),
+        source_revision: Revision::new(/*value*/ 1)
+            .unwrap_or_else(|error| panic!("revision: {error}")),
         source_fact_digest: digest(&format!("fact:{label}")),
         validity_digest: digest(&format!("validity:{label}")),
         valid_from_unix_seconds: None,
@@ -205,7 +206,7 @@ fn graph(
         })
         .collect();
     build_complete_generation(
-        Generation::new(1).unwrap_or_else(|error| panic!("generation: {error}")),
+        Generation::new(/*value*/ 1).unwrap_or_else(|error| panic!("generation: {error}")),
         KnowledgeProjectionInputV2 {
             source_snapshot_digest: digest("kg-source"),
             generation_vector_digest: digest("generation-vector"),
@@ -270,7 +271,7 @@ fn prerequisite_bundle_can_select_negative_prerequisite_for_positive_bundle() {
             maximum_selected_factors: 2,
             requested_valid_until_unix_ms: 5_000,
         },
-        100,
+        /*now_unix_ms*/ 100,
     )
     .unwrap_or_else(|error| panic!("select bundle: {error}"));
 
@@ -280,7 +281,7 @@ fn prerequisite_bundle_can_select_negative_prerequisite_for_positive_bundle() {
     );
     assert_eq!(
         selected.receipt.expected_utility_q32,
-        FixedQ32::from_raw(99)
+        FixedQ32::from_raw(/*raw*/ 99)
     );
     assert_eq!(
         selected.optimality,
@@ -314,7 +315,7 @@ fn hard_conflict_cannot_be_outweighed_by_positive_numeric_utility() {
             maximum_selected_factors: 2,
             requested_valid_until_unix_ms: 5_000,
         },
-        100,
+        /*now_unix_ms*/ 100,
     )
     .unwrap_or_else(|error| panic!("select conflict: {error}"));
     assert_eq!(selected.receipt.factor_ids, vec![id("factor:a")]);
@@ -381,9 +382,9 @@ fn revocation_after_selection_rejects_exercise_at_delivery_boundary() {
             &snapshot,
             digest("generation-vector"),
             &model_tuple(),
-            100,
+            /*now_unix_ms*/ 100,
             vec![id("factor:a")],
-            8,
+            /*maximum_results*/ 8,
         )
         .expect("bindings")
         .bindings[0]
@@ -394,7 +395,7 @@ fn revocation_after_selection_rejects_exercise_at_delivery_boundary() {
             candidate_set_digest: digest("candidate-set"),
             factor_ids: vec![id("factor:a")],
             interaction_digest: digest("interaction"),
-            expected_utility_q32: FixedQ32::from_raw(10),
+            expected_utility_q32: FixedQ32::from_raw(/*raw*/ 10),
             total_token_upper_bound: 1,
             valid_until_unix_ms: 5_000,
             receipt_digest: digest("portfolio-receipt"),
@@ -460,8 +461,8 @@ fn registry_fixture(
     u64,
 ) {
     let payload = b"payload";
-    let mut registry =
-        DurablePromptRegistry::open_state_dir(root, 64).expect("open durable registry");
+    let mut registry = DurablePromptRegistry::open_state_dir(root, /*maximum_records*/ 64)
+        .expect("open durable registry");
     let factor = PromptFactor {
         factor_id: id("factor:a"),
         proposer_id: id("proposer:1"),
@@ -561,7 +562,7 @@ fn registry_fixture(
             &realization_actor,
             realization_scope,
             &realization,
-            None,
+            /*supersedes_realization_id*/ None,
         )
         .expect("realization authority binding");
         let realization_grant = FinalUseGrant {
@@ -593,7 +594,7 @@ fn registry_fixture(
                 realization_scope,
                 realization,
                 payload.to_vec(),
-                None,
+                /*supersedes_realization_id*/ None,
             )
             .expect("register actual payload through final-use authority");
     }

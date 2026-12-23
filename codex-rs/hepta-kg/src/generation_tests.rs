@@ -23,7 +23,7 @@ fn probability(raw: u64) -> ProbabilityQ32 {
 fn support(label: &str, tombstoned: bool) -> KnowledgeSupportV2 {
     KnowledgeSupportV2 {
         source_id: id(&format!("source:{label}")),
-        source_revision: revision(1),
+        source_revision: revision(/*value*/ 1),
         source_fact_digest: digest(&format!("fact:{label}")),
         validity_digest: digest(&format!("validity:{label}")),
         valid_from_unix_seconds: None,
@@ -37,7 +37,7 @@ fn node(label: &str, payload: &str) -> KnowledgeNodeV2 {
         node_id: id(&format!("node:{label}")),
         node_kind_id: id("kind:entity"),
         payload_digest: digest(payload),
-        supports: vec![support(label, false)],
+        supports: vec![support(label, /*tombstoned*/ false)],
     }
 }
 
@@ -55,7 +55,7 @@ fn edge(
         },
         confidence: probability(1_u64 << 31),
         validity_digest: digest("edge-validity"),
-        supports: vec![support(support_label, false)],
+        supports: vec![support(support_label, /*tombstoned*/ false)],
     }
 }
 
@@ -73,7 +73,7 @@ fn input(nodes: Vec<KnowledgeNodeV2>, edges: Vec<KnowledgeEdgeV2>) -> KnowledgeP
 #[test]
 fn incremental_and_full_rebuilds_are_semantically_equal() {
     let first = build_complete_generation(
-        generation(1),
+        generation(/*value*/ 1),
         input(
             vec![node("a", "a-v1"), node("b", "b-v1")],
             vec![edge(
@@ -98,11 +98,11 @@ fn incremental_and_full_rebuilds_are_semantically_equal() {
         remove_edge_identities: Vec::new(),
         upsert_edges: vec![updated_edge.clone()],
     };
-    let incremental = apply_incremental_delta(&first, generation(2), delta)
+    let incremental = apply_incremental_delta(&first, generation(/*value*/ 2), delta)
         .unwrap_or_else(|error| panic!("valid incremental generation: {error}"));
 
     let full = build_complete_generation(
-        generation(2),
+        generation(/*value*/ 2),
         KnowledgeProjectionInputV2 {
             source_snapshot_digest: digest("snapshot:2"),
             generation_vector_digest: digest("vector:2"),
@@ -122,7 +122,7 @@ fn tombstoning_last_edge_support_removes_relation() {
     let mut removed = edge("a", "b", KnowledgeRelationKindV2::Contradicts, "edge-ab");
     removed.supports[0].tombstoned = true;
     let generation = build_complete_generation(
-        generation(1),
+        generation(/*value*/ 1),
         input(vec![node("a", "a"), node("b", "b")], vec![removed]),
     )
     .unwrap_or_else(|error| panic!("valid deletion projection: {error}"));
@@ -134,15 +134,17 @@ fn incomplete_generation_and_wrong_predecessor_cannot_publish() {
     let mut incomplete = input(vec![node("a", "a")], Vec::new());
     incomplete.complete_source_cut = false;
     assert_eq!(
-        build_complete_generation(generation(1), incomplete),
+        build_complete_generation(generation(/*value*/ 1), incomplete),
         Err(KnowledgeGenerationErrorV2::IncompleteSourceCut)
     );
 
-    let candidate =
-        build_complete_generation(generation(2), input(vec![node("a", "a")], Vec::new()))
-            .unwrap_or_else(|error| panic!("valid candidate: {error}"));
+    let candidate = build_complete_generation(
+        generation(/*value*/ 2),
+        input(vec![node("a", "a")], Vec::new()),
+    )
+    .unwrap_or_else(|error| panic!("valid candidate: {error}"));
     assert_eq!(
-        publish_generation(None, &candidate),
+        publish_generation(/*predecessor*/ None, &candidate),
         Err(KnowledgeGenerationErrorV2::InvalidPredecessor)
     );
 }
@@ -150,7 +152,7 @@ fn incomplete_generation_and_wrong_predecessor_cannot_publish() {
 #[test]
 fn publication_is_predecessor_bound_and_query_is_generation_bound() {
     let first = build_complete_generation(
-        generation(1),
+        generation(/*value*/ 1),
         input(
             vec![node("a", "a"), node("b", "b")],
             vec![edge("a", "b", KnowledgeRelationKindV2::Causes, "edge-ab")],
@@ -158,7 +160,7 @@ fn publication_is_predecessor_bound_and_query_is_generation_bound() {
     )
     .unwrap_or_else(|error| panic!("valid first: {error}"));
     let second = build_complete_generation(
-        generation(2),
+        generation(/*value*/ 2),
         KnowledgeProjectionInputV2 {
             source_snapshot_digest: digest("snapshot:2"),
             generation_vector_digest: digest("vector:2"),
@@ -211,7 +213,7 @@ fn publication_is_predecessor_bound_and_query_is_generation_bound() {
 #[test]
 fn supports_and_contradicts_remain_distinct_edges() {
     let generation = build_complete_generation(
-        generation(1),
+        generation(/*value*/ 1),
         input(
             vec![node("a", "a"), node("b", "b")],
             vec![
@@ -235,7 +237,7 @@ fn custom_relation_identities_are_lossless_and_queryable() {
     let studies = KnowledgeRelationKindV2::Custom(id("relation-kind:studies"));
     let teaches = KnowledgeRelationKindV2::Custom(id("relation-kind:teaches"));
     let generation = build_complete_generation(
-        generation(1),
+        generation(/*value*/ 1),
         input(
             vec![node("a", "a"), node("b", "b")],
             vec![
@@ -271,10 +273,13 @@ fn custom_relation_identities_are_lossless_and_queryable() {
 fn composed_owner_can_retain_more_than_sixty_four_supports() {
     let mut canonical = node("shared", "shared");
     canonical.supports = (1..=65)
-        .map(|index| support(&format!("shared-{index}"), false))
+        .map(|index| support(&format!("shared-{index}"), /*tombstoned*/ false))
         .collect();
-    let generation = build_complete_generation(generation(1), input(vec![canonical], Vec::new()))
-        .unwrap_or_else(|error| panic!("65 explicit supports remain within owner bounds: {error}"));
+    let generation =
+        build_complete_generation(generation(/*value*/ 1), input(vec![canonical], Vec::new()))
+            .unwrap_or_else(|error| {
+                panic!("65 explicit supports remain within owner bounds: {error}")
+            });
     assert_eq!(generation.nodes[0].supports.len(), 65);
 }
 
@@ -284,7 +289,7 @@ fn temporal_visibility_matches_inclusive_start_and_exclusive_end() {
     timed.supports[0].valid_from_unix_seconds = Some(100);
     timed.supports[0].valid_to_unix_seconds = Some(200);
     let generation = build_complete_generation(
-        generation(1),
+        generation(/*value*/ 1),
         input(vec![node("a", "a"), node("b", "b")], vec![timed]),
     )
     .unwrap_or_else(|error| panic!("valid timed graph: {error}"));
@@ -329,7 +334,7 @@ fn invalid_temporal_support_window_is_rejected() {
     invalid.supports[0].valid_from_unix_seconds = Some(200);
     invalid.supports[0].valid_to_unix_seconds = Some(200);
     assert_eq!(
-        build_complete_generation(generation(1), input(vec![invalid], Vec::new())),
+        build_complete_generation(generation(/*value*/ 1), input(vec![invalid], Vec::new())),
         Err(KnowledgeGenerationErrorV2::InvalidValidityWindow)
     );
 }
@@ -337,7 +342,7 @@ fn invalid_temporal_support_window_is_rejected() {
 #[test]
 fn duplicate_incremental_upserts_are_rejected_before_last_write_wins() {
     let first = build_complete_generation(
-        generation(1),
+        generation(/*value*/ 1),
         input(
             vec![node("a", "a-v1"), node("b", "b-v1")],
             vec![edge("a", "b", KnowledgeRelationKindV2::Supports, "edge-ab")],
@@ -356,7 +361,7 @@ fn duplicate_incremental_upserts_are_rejected_before_last_write_wins() {
         upsert_edges: Vec::new(),
     };
     assert_eq!(
-        apply_incremental_delta(&first, generation(2), duplicate_node),
+        apply_incremental_delta(&first, generation(/*value*/ 2), duplicate_node),
         Err(KnowledgeGenerationErrorV2::DuplicateDeltaIdentity)
     );
 
@@ -372,7 +377,7 @@ fn duplicate_incremental_upserts_are_rejected_before_last_write_wins() {
         upsert_edges: vec![duplicate_edge_value.clone(), duplicate_edge_value],
     };
     assert_eq!(
-        apply_incremental_delta(&first, generation(2), duplicate_edge),
+        apply_incremental_delta(&first, generation(/*value*/ 2), duplicate_edge),
         Err(KnowledgeGenerationErrorV2::DuplicateDeltaIdentity)
     );
 }
@@ -380,7 +385,7 @@ fn duplicate_incremental_upserts_are_rejected_before_last_write_wins() {
 #[test]
 fn adversarial_mixed_delta_matches_full_rebuild_canonically() {
     let first = build_complete_generation(
-        generation(1),
+        generation(/*value*/ 1),
         input(
             vec![node("c", "c-v1"), node("a", "a-v1"), node("b", "b-v1")],
             vec![
@@ -412,7 +417,7 @@ fn adversarial_mixed_delta_matches_full_rebuild_canonically() {
 
     let incremental = apply_incremental_delta(
         &first,
-        generation(2),
+        generation(/*value*/ 2),
         KnowledgeProjectionDeltaV2 {
             expected_predecessor_digest: first.generation_digest,
             source_snapshot_digest: digest("snapshot:adversarial:2"),
@@ -427,7 +432,7 @@ fn adversarial_mixed_delta_matches_full_rebuild_canonically() {
     .unwrap_or_else(|error| panic!("valid mixed delta: {error}"));
 
     let full = build_complete_generation(
-        generation(2),
+        generation(/*value*/ 2),
         KnowledgeProjectionInputV2 {
             source_snapshot_digest: digest("snapshot:adversarial:2"),
             generation_vector_digest: digest("vector:adversarial:2"),
@@ -446,7 +451,7 @@ fn adversarial_mixed_delta_matches_full_rebuild_canonically() {
 #[test]
 fn bounded_query_clones_only_selected_edges_and_counts_every_omission() {
     let graph = build_complete_generation(
-        generation(1),
+        generation(/*value*/ 1),
         input(
             vec![
                 node("a", "a"),
@@ -494,7 +499,7 @@ fn bounded_temporal_query_counts_only_visible_omissions() {
     let mut ended = edge("a", "c", KnowledgeRelationKindV2::Causes, "ended");
     ended.supports[0].valid_to_unix_seconds = Some(200);
     let graph = build_complete_generation(
-        generation(1),
+        generation(/*value*/ 1),
         input(
             vec![
                 node("a", "a"),
@@ -537,7 +542,7 @@ fn bounded_temporal_query_counts_only_visible_omissions() {
 #[test]
 fn query_result_digest_binds_complete_request_even_when_edges_match() {
     let graph = build_complete_generation(
-        generation(1),
+        generation(/*value*/ 1),
         input(
             vec![node("a", "a"), node("b", "b")],
             vec![edge("a", "b", KnowledgeRelationKindV2::Causes, "edge-ab")],
@@ -581,7 +586,7 @@ fn query_result_digest_binds_complete_request_even_when_edges_match() {
 fn generation_validation_rejects_conflicting_support_identity_with_valid_digest() {
     for on_edge in [false, true] {
         let mut graph = build_complete_generation(
-            generation(1),
+            generation(/*value*/ 1),
             input(
                 vec![node("a", "a"), node("b", "b")],
                 vec![edge("a", "b", KnowledgeRelationKindV2::Supports, "ab")],
@@ -602,13 +607,17 @@ fn generation_validation_rejects_conflicting_support_identity_with_valid_digest(
             graph.validate(),
             Err(KnowledgeGenerationErrorV2::DuplicateSupport),
         );
+        assert_eq!(
+            build_complete_generation(generation(1), input(graph.nodes, graph.edges)),
+            Err(KnowledgeGenerationErrorV2::DuplicateSupport),
+        );
     }
 }
 
 #[test]
 fn generation_validation_rejects_reordered_nodes_and_edges_with_valid_digest() {
     let canonical = build_complete_generation(
-        generation(1),
+        generation(/*value*/ 1),
         input(
             vec![node("a", "a"), node("b", "b")],
             vec![
@@ -643,7 +652,7 @@ fn complete_source_cut_can_revoke_an_endpoint_and_its_last_edge_support_together
     let active_node = node("a", "a");
     assert_eq!(
         build_complete_generation(
-            generation(1),
+            generation(/*value*/ 1),
             input(
                 vec![active_node.clone(), revoked_node.clone()],
                 vec![revoked_edge.clone()]
@@ -652,12 +661,14 @@ fn complete_source_cut_can_revoke_an_endpoint_and_its_last_edge_support_together
         Err(KnowledgeGenerationErrorV2::UnknownEdgeNode),
     );
     revoked_edge.supports[0].tombstoned = true;
-    let expected =
-        build_complete_generation(generation(1), input(vec![active_node.clone()], Vec::new()))
-            .expect("graph after the two removals");
+    let expected = build_complete_generation(
+        generation(/*value*/ 1),
+        input(vec![active_node.clone()], Vec::new()),
+    )
+    .expect("graph after the two removals");
     assert_eq!(
         build_complete_generation(
-            generation(1),
+            generation(/*value*/ 1),
             input(vec![active_node, revoked_node], vec![revoked_edge]),
         ),
         Ok(expected),
@@ -677,7 +688,7 @@ fn indexed_relation_queries_preserve_full_scan_receipts_and_request_errors() {
     later_support.valid_to_unix_seconds = Some(25);
     support_edge.supports.push(later_support);
     let graph = build_complete_generation(
-        generation(1),
+        generation(/*value*/ 1),
         input(
             vec![node("a", "a"), time_scoped, node("c", "c")],
             vec![
@@ -692,10 +703,12 @@ fn indexed_relation_queries_preserve_full_scan_receipts_and_request_errors() {
 
     for at in [
         None,
+        Some(0),
         Some(9),
         Some(10),
         Some(14),
         Some(15),
+        Some(19),
         Some(20),
         Some(25),
     ] {
@@ -709,6 +722,7 @@ fn indexed_relation_queries_preserve_full_scan_receipts_and_request_errors() {
             for kinds in [
                 vec![],
                 vec![KnowledgeRelationKindV2::Supports],
+                vec![KnowledgeRelationKindV2::Causes],
                 vec![KnowledgeRelationKindV2::Causes; 2],
             ] {
                 for maximum_edges in [0, 1, 2, 8] {
@@ -720,14 +734,46 @@ fn indexed_relation_queries_preserve_full_scan_receipts_and_request_errors() {
                         valid_at_unix_seconds: at,
                         maximum_edges,
                     };
-                    assert_eq!(
-                        indexed.query_relations(query.clone()),
-                        query_relations(&graph, query)
-                    );
+                    let expected = query_relations(&graph, query.clone());
+                    assert_eq!(indexed.query_relations(query.clone()), expected);
+                    let invalid_request = maximum_edges == 0
+                        || (seeds.len() == 2 && seeds[0] == seeds[1])
+                        || (kinds.len() == 2 && kinds[0] == kinds[1]);
+                    if invalid_request {
+                        assert!(expected.is_err());
+                    } else {
+                        let (observed, work) = indexed
+                            .query_relations_with_work(query)
+                            .expect("indexed receipt for a valid request");
+                        assert_eq!(Ok(observed), expected);
+                        assert_eq!(
+                            (
+                                work.validated_nodes,
+                                work.validated_edges,
+                                work.validated_supports
+                            ),
+                            (0, 0, 0)
+                        );
+                    }
                 }
             }
         }
     }
+
+    let stale_query = KnowledgeRelationQueryV2 {
+        query_id: id("query:stale-indexed"),
+        generation_digest: digest("another-scope-or-generation"),
+        seed_node_ids: vec![id("node:a")],
+        relation_kinds: vec![],
+        valid_at_unix_seconds: None,
+        maximum_edges: 1,
+    };
+    assert_eq!(
+        indexed.query_relations(stale_query),
+        Err(KnowledgeGenerationErrorV2::DigestMismatch(
+            "query_generation"
+        ))
+    );
 
     let mut tampered = graph;
     tampered.nodes[0].payload_digest = digest("different-payload");
@@ -752,7 +798,7 @@ fn sparse_indexed_queries_only_inspect_incident_edges_and_their_endpoints() {
             )
         })
         .collect();
-    let graph = build_complete_generation(generation(1), input(nodes, edges))
+    let graph = build_complete_generation(generation(/*value*/ 1), input(nodes, edges))
         .expect("chain with two incident edges at the selected seed");
     let indexed = VerifiedKnowledgeGenerationV2::new(graph.clone()).expect("verified index");
     let query = KnowledgeRelationQueryV2 {
@@ -763,33 +809,36 @@ fn sparse_indexed_queries_only_inspect_incident_edges_and_their_endpoints() {
         valid_at_unix_seconds: Some(10),
         maximum_edges: 1,
     };
-    let reference = query_relations(&graph, query.clone()).expect("full-scan receipt");
-    let (observed, work) = indexed
-        .query_relations_with_work(query)
-        .expect("indexed receipt");
-    assert_eq!(observed, reference);
-    assert_eq!(
-        (
-            work.validated_nodes,
-            work.validated_edges,
-            work.validated_supports
-        ),
-        (0, 0, 0)
-    );
-    assert_eq!(
-        (
-            work.relation_edges_scanned,
-            work.visibility_nodes_scanned,
-            work.omitted_edges
-        ),
-        (2, 3, 1)
-    );
+    for _ in 0..8 {
+        let reference = query_relations(&graph, query.clone()).expect("full-scan receipt");
+        let (observed, work) = indexed
+            .query_relations_with_work(query.clone())
+            .expect("indexed receipt");
+        assert_eq!(observed, reference);
+        assert_eq!(
+            (
+                work.validated_nodes,
+                work.validated_edges,
+                work.validated_supports
+            ),
+            (0, 0, 0)
+        );
+        assert_eq!(
+            (
+                work.relation_edges_scanned,
+                work.visibility_nodes_scanned,
+                work.omitted_edges
+            ),
+            (2, 3, 1)
+        );
+        assert_eq!(work.selected_edges_cloned, 1);
+    }
 }
 
 #[test]
 fn external_support_budget_preserves_exact_results_and_distinguishes_exhaustion() {
     let graph = build_complete_generation(
-        generation(1),
+        generation(/*value*/ 1),
         input(
             vec![
                 node("a", "origin"),
@@ -840,7 +889,7 @@ fn external_support_budget_preserves_exact_results_and_distinguishes_exhaustion(
         }),
     );
     assert_eq!(
-        verified.query_relations_external(query.clone(), Some(0)),
+        verified.query_relations_external(query.clone(), /*maximum_support_work*/ Some(0)),
         Err(KnowledgeQueryAdmissionErrorV2::InvalidBudget {
             requested_support_work: 0,
             maximum_support_work: MAX_QUERY_SUPPORT_WORK_V2,
@@ -859,14 +908,14 @@ fn generation_query_and_publication_keep_v2_digest_bytes() {
     a.supports[0].valid_from_unix_seconds = Some(-2);
     a.supports[0].valid_to_unix_seconds = Some(3);
     let graph = build_complete_generation(
-        generation(1),
+        generation(/*value*/ 1),
         input(
             vec![node("b", "b-v1"), a],
             vec![edge("a", "b", relation.clone(), "edge-ab-v1")],
         ),
     )
     .expect("valid generation");
-    let publication = publish_generation(None, &graph).expect("valid publication");
+    let publication = publish_generation(/*predecessor*/ None, &graph).expect("valid publication");
     let result = query_relations(
         &graph,
         KnowledgeRelationQueryV2 {

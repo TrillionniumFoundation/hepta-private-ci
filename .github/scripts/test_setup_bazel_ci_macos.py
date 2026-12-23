@@ -164,5 +164,122 @@ class MacosBazeliskInstallerTest(unittest.TestCase):
         self.assertIn(ASSET_SHA256, installer_script())
 
 
+class HostedMacosNativeCacheTest(unittest.TestCase):
+    def setUp(self) -> None:
+        temporary = TemporaryDirectory(prefix="native cache policy ")
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.env_file = self.root / "github env"
+        self.output_file = self.root / "github output"
+        self.build_root = self.root / "build root"
+        self.build_root.mkdir()
+        self.existing_cache = self.build_root / "existing cache"
+        self.existing_cache.mkdir()
+        self.sentinel = self.existing_cache / "retained output"
+        self.sentinel.write_bytes(b"existing cache is not removed\n")
+        self.bash = shutil.which("bash")
+        if os.name == "nt":
+            git_bash = (
+                Path(os.environ.get("ProgramFiles", "C:/Program Files"))
+                / "Git/bin/bash.exe"
+            )
+            if git_bash.is_file():
+                self.bash = str(git_bash)
+        self.assertIsNotNone(self.bash, "Bash is required for the cache policy")
+        action = ACTION.parent.parent / "prepare-bazel-ci/action.yml"
+        content = action.read_text(encoding="utf-8")
+        step = content.split("    - name: Configure private native action cache\n", 1)[
+            1
+        ].split("\n    - ", 1)[0]
+        self.script = textwrap.dedent(step.split("      run: |\n", 1)[1])
+
+    def configure(
+        self, runner: str, environment: str | None, architecture: str = "ARM64"
+    ) -> tuple[subprocess.CompletedProcess[str], dict[str, str]]:
+        self.env_file.write_text("KEEP=retained\n", encoding="utf-8")
+        self.output_file.write_text("existing=value\n", encoding="utf-8")
+        env = dict(
+            os.environ,
+            RUNNER_OS=runner,
+            RUNNER_ARCH=architecture,
+            CI_BUILD_ROOT=self.build_root.as_posix(),
+            GITHUB_ENV=self.env_file.as_posix(),
+            GITHUB_OUTPUT=self.output_file.as_posix(),
+            BAZEL_NATIVE_DISK_CACHE=self.existing_cache.as_posix(),
+            CACHE_SCOPE="bazel-verify-release-build",
+            CACHE_CONFIG="fixture-config",
+            TARGET="fixture-native-target",
+            GITHUB_RUN_ID="101",
+            GITHUB_RUN_ATTEMPT="2",
+            ImageOS="fixture-image",
+            ImageVersion="fixture-version",
+        )
+        if environment is None:
+            env.pop("RUNNER_ENVIRONMENT", None)
+        else:
+            env["RUNNER_ENVIRONMENT"] = environment
+        completed = subprocess.run(
+            [self.bash, "-c", self.script],
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=15,
+            check=False,
+        )
+        output = dict(
+            line.split("=", 1)
+            for line in self.output_file.read_text(encoding="utf-8").splitlines()
+        )
+        return completed, output
+
+    def test_hosted_macos_avoids_second_cas_without_removing_existing_outputs(
+        self,
+    ) -> None:
+        for architecture in ("ARM64", "X64"):
+            with self.subTest(architecture=architecture):
+                result, output = self.configure("macOS", "github-hosted", architecture)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(
+                    self.env_file.read_text(encoding="utf-8"),
+                    "KEEP=retained\nBAZEL_NATIVE_DISK_CACHE=\n",
+                )
+                self.assertEqual(output, {"existing": "value"})
+                self.assertFalse(
+                    (self.build_root / "bazel-native-action-cache").exists()
+                )
+                self.assertEqual(
+                    self.sentinel.read_bytes(), b"existing cache is not removed\n"
+                )
+
+    def test_linux_and_nonhosted_macos_preserve_existing_cache_contract(self) -> None:
+        for runner, environment in (
+            ("Linux", "github-hosted"),
+            ("Linux", "self-hosted"),
+            ("macOS", "self-hosted"),
+            ("macOS", None),
+        ):
+            with self.subTest(runner=runner, environment=environment):
+                result, output = self.configure(runner, environment)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                cache = (
+                    self.build_root
+                    / "bazel-native-action-cache"
+                    / f"{runner}-ARM64"
+                    / "fixture-native-target"
+                    / "bazel-verify-release-build"
+                )
+                self.assertTrue(cache.is_dir())
+                self.assertEqual(output["path"], cache.as_posix())
+                self.assertEqual(output["key"], output["restore-prefix"] + "101-2")
+                self.assertIn(f"-{runner}-ARM64-", output["restore-prefix"])
+                self.assertEqual(
+                    self.env_file.read_text(encoding="utf-8"),
+                    f"KEEP=retained\nBAZEL_NATIVE_DISK_CACHE={cache.as_posix()}\n",
+                )
+                self.assertEqual(
+                    self.sentinel.read_bytes(), b"existing cache is not removed\n"
+                )
+
+
 if __name__ == "__main__":
     unittest.main()

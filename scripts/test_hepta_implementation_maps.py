@@ -344,6 +344,35 @@ const TEXT: &str = r##"} pub fn raw_decoy() {}"##;
         )
         self.assertFalse(result["claimBoundary"]["productExecutionProved"])
 
+    def test_path_only_rebind_refreshes_existing_operation_blob(self):
+        row = self.rows["alpha"]
+        historical_blob = self.git("rev-parse", "HEAD:src/alpha/lib.rs")
+        row["operations"][0]["sourceBlob"] = historical_blob
+        self.change_maps()
+        self.write("src/alpha/lib.rs", "pub fn calculate() { let _revision = 2; }\n")
+        current = self.commit("evolve source with optional operation blob")
+        self.migrate(["alpha"])
+        migrated = maps.load("docs/modules/alpha/IMPLEMENTATION_MAP.json")
+        self.assertEqual(migrated["sourceBase"], current)
+        self.assertEqual(
+            migrated["operations"][0]["sourceBlob"],
+            self.git("rev-parse", "HEAD:src/alpha/lib.rs"),
+        )
+        self.assertNotEqual(migrated["operations"][0]["sourceBlob"], historical_blob)
+        self.assertFalse(migrated["claimBoundary"]["productExecutionProved"])
+        self.assertEqual(
+            self.git("rev-parse", f"{self.anchor['commit']}:src/alpha/lib.rs"),
+            historical_blob,
+        )
+        self.commit("bind current navigation without changing source history")
+        self.verify()
+
+    def test_path_only_explicit_operation_blob_cannot_disagree_with_head(self):
+        self.rows["alpha"]["operations"][0]["sourceBlob"] = "0" * 40
+        self.change_maps()
+        with self.assertRaisesRegex(SystemExit, "source blob drift"):
+            self.verify()
+
     def test_exact_blob_verify_requires_explicit_current_observation(self):
         row = self.rows["alpha"]
         row["sourceIdentityPolicy"] = "candidate_or_exact_observation_v1"
@@ -1052,6 +1081,43 @@ const TEXT: &str = r##"} pub fn raw_decoy() {}"##;
                 self.assertEqual(path.read_bytes(), before)
                 self.rows["alpha"]["claimBoundary"][claim] = False
                 self.change_maps()
+
+    def test_explicit_verification_scope_keeps_global_failures_visible(self):
+        self.rows["beta"]["schemaVersion"] = 0
+        self.change_maps()
+        before = self.map_bytes()
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            maps.verify(selected_modules=["alpha"])
+        report = json.loads(output.getvalue())
+        self.assertEqual(report["modules"], 1)
+        self.assertEqual(report["moduleSelection"], "explicit")
+        self.assertEqual(report["selectedModules"], ["alpha"])
+        self.assertTrue(report["currentSourceIdentityRequired"])
+        self.assertFalse(report["productionImplementationProved"])
+        self.assertEqual(self.map_bytes(), before)
+        self.reject()
+
+    def test_invalid_verification_selection_cannot_pass_an_empty_scope(self):
+        before = self.map_bytes()
+        for selection in ([], ["unknown"], ["alpha", "alpha"], [""], ["alpha", 7]):
+            with self.subTest(selection=selection):
+                with self.assertRaises(SystemExit):
+                    maps.verify(selected_modules=selection)
+                self.assertEqual(self.map_bytes(), before)
+
+    def test_explicit_scope_retains_source_identity_and_checkout_checks(self):
+        self.write("src/alpha/lib.rs", "pub fn calculate() { let _revision = 1; }\n")
+        self.commit("selected module source drift")
+        with self.assertRaisesRegex(SystemExit, "FAIL_HEPTA_IMPLEMENTATION_MAPS"):
+            maps.verify(selected_modules=["alpha"])
+        self.migrate(["alpha"])
+        self.commit("rebind selected current source")
+        with contextlib.redirect_stdout(io.StringIO()):
+            maps.verify(selected_modules=["alpha"])
+        self.git("update-index", "--assume-unchanged", "README.md")
+        with self.assertRaisesRegex(SystemExit, "FAIL_HEPTA_IMPLEMENTATION_MAPS"):
+            maps.verify(selected_modules=["alpha"])
 
 
 class PublicReexportInventoryTests(unittest.TestCase):

@@ -18,6 +18,7 @@ use std::time::Duration;
 
 use codex_hepta_automation::AuthorizedEffectDriver;
 use codex_hepta_automation::AuthorizedEffectDriverError;
+use codex_hepta_automation::AuthorizedEffectExecutionRequest;
 use codex_hepta_automation::AuthorizedEffectIntent;
 use codex_hepta_automation::AuthorizedEffectOutcome;
 use codex_hepta_automation::AuthorizedEffectPending;
@@ -51,6 +52,50 @@ use serde::Deserialize;
 use crate::AgentdError;
 use crate::AgentdIdentity;
 
+#[path = "automation_effect_host_pon_adapter.rs"]
+mod pon_adapter;
+#[path = "automation_effect_host_pon_config.rs"]
+mod pon_config;
+#[path = "automation_effect_host_pon_executable.rs"]
+mod pon_executable;
+#[path = "automation_effect_host_pon_observation.rs"]
+mod pon_observation;
+#[path = "automation_effect_host_pon_process.rs"]
+mod pon_process;
+#[path = "automation_effect_host_provider_adapter.rs"]
+mod provider_adapter;
+use pon_config::AUTOMATION_EFFECT_HOST_PON_SCHEMA_VERSION;
+use pon_config::AutomationEffectHostFileV3;
+use provider_adapter::AgentdProviderEffectAdapter;
+
+#[cfg(all(test, unix))]
+use pon_adapter::MAX_PON_PROCESS_OUTPUT_BYTES;
+#[cfg(all(test, unix))]
+use pon_adapter::PonInvocation;
+#[cfg(all(test, unix))]
+use pon_adapter::PonLocalProviderEffectAdapter;
+#[cfg(all(test, unix))]
+use pon_observation::parse_pon_chain_observation;
+#[cfg(all(test, unix))]
+use serde_json::Value;
+#[cfg(all(test, unix))]
+use std::time::Instant;
+
+#[cfg(all(test, unix))]
+#[path = "automation_effect_host_config_tests.rs"]
+mod config_tests;
+#[cfg(all(test, unix))]
+#[path = "automation_effect_host_pon_tests.rs"]
+mod pon_lifecycle_tests;
+#[cfg(test)]
+#[path = "automation_effect_host_pon_observation_tests.rs"]
+mod pon_observation_tests;
+
+enum AutomationEffectHostFile {
+    Http(AutomationEffectHostFileV1),
+    Pon(AutomationEffectHostFileV3),
+}
+
 const AUTOMATION_EFFECT_HOST_SCHEMA_VERSION: u32 = 1;
 const MAX_AUTOMATION_EFFECT_HOST_FILE_BYTES: u64 = 64 * 1024;
 const MAX_AUTOMATION_EFFECT_REVOCATIONS_FILE_BYTES: u64 = 4 * 1024 * 1024;
@@ -59,8 +104,30 @@ const MAX_PROVIDER_HEADERS: usize = 64;
 #[derive(Clone, Debug)]
 pub(crate) enum AgentdAutomationEffectReconcileOutcome {
     Observed(Box<TaskFlowStepReceipt>),
+    ObservedWithChain(Box<AgentdAutomationEffectObservedChain>),
     Indeterminate,
     ProvenAbsent,
+}
+
+#[derive(Clone, Debug)]
+pub(crate) struct AgentdAutomationEffectObservedChain {
+    pub(crate) receipt: TaskFlowStepReceipt,
+    pub(crate) chain: crate::AutomationEffectChainObservation,
+}
+
+impl AgentdAutomationEffectReconcileOutcome {
+    fn observed(
+        receipt: Box<TaskFlowStepReceipt>,
+        chain: Option<crate::AutomationEffectChainObservation>,
+    ) -> Self {
+        match chain {
+            Some(chain) => Self::ObservedWithChain(Box::new(AgentdAutomationEffectObservedChain {
+                receipt: *receipt,
+                chain,
+            })),
+            None => Self::Observed(receipt),
+        }
+    }
 }
 
 #[cfg(test)]
@@ -80,7 +147,7 @@ pub(crate) struct AgentdAutomationEffectHost {
     revocations_file: PathBuf,
     // Serialize refreshes; the durable authority owns the trusted head.
     revocation_refresh: Arc<Mutex<()>>,
-    adapter: HttpProviderEffectAdapter,
+    adapter: AgentdProviderEffectAdapter,
 }
 
 impl std::fmt::Debug for AgentdAutomationEffectHost {
@@ -120,7 +187,10 @@ struct AutomationEffectHostFileV1 {
 
 impl AgentdAutomationEffectHost {
     pub(crate) fn open(identity: &AgentdIdentity, path: &Path) -> Result<Self, AgentdError> {
-        let config = read_host_file(path)?;
+        let config = match read_host_file(path)? {
+            AutomationEffectHostFile::Http(config) => config,
+            AutomationEffectHostFile::Pon(config) => return Self::open_pon(identity, config),
+        };
         if config.schema_version != AUTOMATION_EFFECT_HOST_SCHEMA_VERSION {
             return Err(AgentdError::Invalid(
                 "unsupported automation effect host schema".to_string(),
@@ -221,7 +291,7 @@ impl AgentdAutomationEffectHost {
             authority,
             revocations_file: config.final_use_revocations_file,
             revocation_refresh: Arc::new(Mutex::new(())),
-            adapter,
+            adapter: AgentdProviderEffectAdapter::Http(adapter),
         })
     }
 
@@ -256,27 +326,45 @@ impl AgentdAutomationEffectHost {
         let binding = intent
             .final_use_binding()
             .map_err(|error| AgentdError::Invalid(error.to_string()))?;
-        let mut driver = HttpAuthorizedEffectDriver {
+        let mut driver = AgentdAuthorizedEffectDriver {
             adapter: self.adapter.clone(),
             provider_scope: self.provider_scope.clone(),
             destination_id: self.destination_id.clone(),
         };
-        store
-            .execute_authorized_taskflow_effect(
-                &self.authority,
-                &mut driver,
-                intent,
-                wire_payload,
-                &fence,
-                signed_grant,
-                &binding,
-                command_id,
-                now_ms,
-            )
-            .await
-            .map_err(|error| {
-                AgentdError::Protocol(format!("automation authorized effect dispatch: {error}"))
-            })
+        let request = AuthorizedEffectExecutionRequest {
+            intent,
+            wire_payload,
+            fence: &fence,
+            command_id,
+            now_ms,
+        };
+        let result = match &self.adapter {
+            AgentdProviderEffectAdapter::Http(_) => {
+                store
+                    .execute_authorized_taskflow_effect_request(
+                        &self.authority,
+                        &mut driver,
+                        request,
+                        signed_grant,
+                        &binding,
+                    )
+                    .await
+            }
+            AgentdProviderEffectAdapter::Pon(_) => {
+                store
+                    .execute_authorized_taskflow_effect_retaining_wire(
+                        &self.authority,
+                        &mut driver,
+                        request,
+                        signed_grant,
+                        &binding,
+                    )
+                    .await
+            }
+        };
+        result.map_err(|error| {
+            AgentdError::Protocol(format!("automation authorized effect dispatch: {error}"))
+        })
     }
 
     pub(crate) async fn reconcile(
@@ -322,6 +410,15 @@ impl AgentdAutomationEffectHost {
             return Ok(AgentdAutomationEffectReconcileOutcome::ProvenAbsent);
         }
         let fence = self.current_fence(&run, now_ms)?;
+        let retained_wire = match &self.adapter {
+            AgentdProviderEffectAdapter::Http(_) => None,
+            AgentdProviderEffectAdapter::Pon(_) => store
+                .authorized_taskflow_effect_wire_payload(&pending)
+                .await
+                .map_err(|error| {
+                    AgentdError::Protocol(format!("read exact effect recovery payload: {error}"))
+                })?,
+        };
         if let Some(local) = store
             .settle_authorized_taskflow_effect_observation(run_id, step_id, attempt, &fence)
             .await
@@ -335,7 +432,17 @@ impl AgentdAutomationEffectHost {
                 AuthorizedEffectRecoveryResult::Observed(receipt)
                     if receipt.observation != Some(TaskFlowStepObservation::Indeterminate) =>
                 {
-                    return Ok(AgentdAutomationEffectReconcileOutcome::Observed(receipt));
+                    let chain = if matches!(&self.adapter, AgentdProviderEffectAdapter::Pon(_)) {
+                        let intent = self.provider_intent(&pending)?;
+                        self.adapter
+                            .current_chain_observation(&intent, retained_wire.as_deref())
+                            .await
+                    } else {
+                        None
+                    };
+                    return Ok(AgentdAutomationEffectReconcileOutcome::observed(
+                        receipt, chain,
+                    ));
                 }
                 AuthorizedEffectRecoveryResult::ProvenAbsent => {
                     return Ok(AgentdAutomationEffectReconcileOutcome::ProvenAbsent);
@@ -344,7 +451,11 @@ impl AgentdAutomationEffectHost {
             }
         }
         let provider_intent = self.provider_intent(&pending)?;
-        match self.adapter.lookup_for_intent(&provider_intent).await {
+        match self
+            .adapter
+            .lookup_for_reconciliation(&provider_intent, retained_wire.as_deref())
+            .await
+        {
             ProviderEffectLookup::Ack(ack) => {
                 let Some(receipt) = terminal_receipt_from_ack(&ack) else {
                     return Ok(AgentdAutomationEffectReconcileOutcome::Indeterminate);
@@ -365,7 +476,13 @@ impl AgentdAutomationEffectHost {
                         ))
                     })? {
                     AuthorizedEffectRecoveryResult::Observed(receipt) => {
-                        Ok(AgentdAutomationEffectReconcileOutcome::Observed(receipt))
+                        let chain = self
+                            .adapter
+                            .current_chain_observation(&provider_intent, retained_wire.as_deref())
+                            .await;
+                        Ok(AgentdAutomationEffectReconcileOutcome::observed(
+                            receipt, chain,
+                        ))
                     }
                     AuthorizedEffectRecoveryResult::ProvenAbsent => Err(AgentdError::Protocol(
                         "status lookup cannot manufacture provider absence".to_string(),
@@ -433,6 +550,11 @@ impl AgentdAutomationEffectHost {
                 "automation effect wire payload digest mismatch".to_string(),
             ));
         }
+        if crate::automation_effect_payload::requires_action_skill_host(wire_payload) {
+            return Err(AgentdError::Invalid(
+                "action skill invocation requires a registered goal-checking host".to_string(),
+            ));
+        }
         Ok(())
     }
 
@@ -498,13 +620,13 @@ impl AgentdAutomationEffectHost {
     }
 }
 
-struct HttpAuthorizedEffectDriver {
-    adapter: HttpProviderEffectAdapter,
+struct AgentdAuthorizedEffectDriver {
+    adapter: AgentdProviderEffectAdapter,
     provider_scope: String,
     destination_id: String,
 }
 
-impl AuthorizedEffectDriver for HttpAuthorizedEffectDriver {
+impl AuthorizedEffectDriver for AgentdAuthorizedEffectDriver {
     fn provider_effect_key(
         &self,
         intent: &AuthorizedEffectIntent,
@@ -614,13 +736,27 @@ fn serialized_observation_digest(domain: &[u8], value: &impl serde::Serialize) -
     Sha256Digest::for_bytes(&bytes)
 }
 
-fn read_host_file(path: &Path) -> Result<AutomationEffectHostFileV1, AgentdError> {
+fn read_host_file(path: &Path) -> Result<AutomationEffectHostFile, AgentdError> {
     let bytes = read_protected_file(
         path,
         MAX_AUTOMATION_EFFECT_HOST_FILE_BYTES,
         "automation effect host file",
     )?;
-    Ok(serde_json::from_slice(&bytes)?)
+    let value: serde_json::Value = serde_json::from_slice(&bytes)?;
+    match value
+        .get("schema_version")
+        .and_then(serde_json::Value::as_u64)
+    {
+        Some(version) if version == AUTOMATION_EFFECT_HOST_SCHEMA_VERSION as u64 => Ok(
+            AutomationEffectHostFile::Http(serde_json::from_slice(&bytes)?),
+        ),
+        Some(version) if version == AUTOMATION_EFFECT_HOST_PON_SCHEMA_VERSION as u64 => Ok(
+            AutomationEffectHostFile::Pon(serde_json::from_slice(&bytes)?),
+        ),
+        _ => Err(AgentdError::Invalid(
+            "unsupported automation effect host schema".to_string(),
+        )),
+    }
 }
 
 fn read_revocations_file(path: &Path) -> Result<FinalUseRevocations, AgentdError> {
@@ -884,7 +1020,7 @@ mod tests {
     fn definition() -> anyhow::Result<TaskFlowDefinition> {
         TaskFlowDefinition::new(
             "agentd-product-effect",
-            1,
+            /*version*/ 1,
             "effect",
             vec![
                 TaskFlowNodeSpec::effect("effect", "provider.deliver", "provider-key-v1"),
@@ -927,8 +1063,8 @@ mod tests {
         let fence = TaskFlowFence::new(
             fixture.identity.agent_id.clone(),
             "agentd-product-effect-owner",
-            1,
-            1,
+            /*owner_epoch*/ 1,
+            /*generation*/ 1,
             "agentd-product-effect-fence",
         )
         .context("fence")?;
@@ -951,7 +1087,12 @@ mod tests {
             .context("create run")?;
         let claimed = fixture
             .store
-            .claim_taskflow_run(&intent.run_id, &fence, now_ms + 1, 60_000)
+            .claim_taskflow_run(
+                &intent.run_id,
+                &fence,
+                now_ms + 1,
+                /*lease_duration_ms*/ 60_000,
+            )
             .await
             .context("claim run")?;
         fixture
@@ -1056,14 +1197,17 @@ mod tests {
         let file = root.join("config.json");
         fs::write(&file, b"data")?;
         fs::set_permissions(&file, fs::Permissions::from_mode(0o600))?;
-        assert_eq!(super::read_protected_file(&file, 4, "config")?, b"data");
-        assert!(super::read_protected_file(&file, 3, "config").is_err());
-        assert!(super::read_protected_file(&root, 4, "config").is_err());
+        assert_eq!(
+            super::read_protected_file(&file, /*max_bytes*/ 4, "config")?,
+            b"data"
+        );
+        assert!(super::read_protected_file(&file, /*max_bytes*/ 3, "config").is_err());
+        assert!(super::read_protected_file(&root, /*max_bytes*/ 4, "config").is_err());
         let link = root.join("link.json");
         std::os::unix::fs::symlink(&file, &link)?;
-        assert!(super::read_protected_file(&link, 4, "config").is_err());
+        assert!(super::read_protected_file(&link, /*max_bytes*/ 4, "config").is_err());
         fs::set_permissions(&file, fs::Permissions::from_mode(0o640))?;
-        assert!(super::read_protected_file(&file, 4, "config").is_err());
+        assert!(super::read_protected_file(&file, /*max_bytes*/ 4, "config").is_err());
         Ok(())
     }
 
@@ -1123,7 +1267,7 @@ mod tests {
         let statement = HttpProviderEffectContractAttestation::statement_for(
             "agentd-product-effect-contract",
             &contract_digest,
-            1,
+            /*authority_epoch*/ 1,
         );
         let contract_signature = contract_signer.sign(&statement).to_bytes();
         let revocations_file = fixture
@@ -1414,16 +1558,18 @@ mod tests {
         assert!(matches!(
             fixture
                 .store
-                .execute_authorized_taskflow_effect(
+                .execute_authorized_taskflow_effect_request(
                     &host.authority,
                     &mut NoProviderContact,
-                    &absent,
-                    WIRE,
-                    &fence,
+                    AuthorizedEffectExecutionRequest {
+                        intent: &absent,
+                        wire_payload: WIRE,
+                        fence: &fence,
+                        command_id: "settled-absent-dispatch",
+                        now_ms: now_ms + 25,
+                    },
                     &absent_grant,
                     &binding,
-                    "settled-absent-dispatch",
-                    now_ms + 25,
                 )
                 .await,
             Err(AuthorizedEffectError::Driver(

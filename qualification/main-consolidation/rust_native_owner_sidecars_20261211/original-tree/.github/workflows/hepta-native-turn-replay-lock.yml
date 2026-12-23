@@ -1,0 +1,51 @@
+name: Native turn Replay exact Bazel lock preparation
+
+on:
+  pull_request:
+    paths:
+      - "codex-rs/hepta-infer-worker-host/**"
+      - "codex-rs/Cargo.lock"
+      - "qualification/native-turn-replay-20261201-fadf/generate_lock.py"
+      - ".github/workflows/hepta-native-turn-replay-lock.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hepta-native-turn-replay-lock-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  exact-lock:
+    if: github.head_ref == 'qualify/native-turn-replay-lock-20261201-fadf'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      EXPECTED_SOURCE: ${{ github.event.pull_request.head.sha }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bazel-ci
+        with:
+          target: x86_64-unknown-linux-gnu
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.59.0
+      - name: Generate and check exact dependency lock without native tests
+        shell: bash
+        run: >-
+          python3 qualification/native-turn-replay-20261201-fadf/generate_lock.py
+          --output "$RUNNER_TEMP/native-turn-replay-lock"
+      - name: Preserve original lock, generated lock and complete failure evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-turn-replay-lock-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/native-turn-replay-lock/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30

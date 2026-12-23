@@ -22,7 +22,9 @@ jobs:
       - uses: ./.github/actions/setup-ci-build
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        uses: dtolnay/rust-toolchain@7e38f4b43b4db5c8dd498af069a4f6196df1d067 # Explicit toolchain input
+        with:
+          toolchain: "1.99.0"
 
       - name: Check tracked RustSec advisory policy
         working-directory: .
@@ -31,10 +33,29 @@ jobs:
           python3 -B -m unittest scripts.tests.test_hepta_rustsec_guard
 
       - name: Run cargo-deny
+        id: cargo_deny
         uses: EmbarkStudios/cargo-deny-action@82eb9f621fbc699dd0918f3ea06864c14cc84246 # v2
         with:
-          rust-version: 1.96.0
+          rust-version: 1.99.0
           manifest-path: ./codex-rs/Cargo.toml
+
+      - name: Preserve a same-version host diagnostic after failure
+        if: failure() && steps.cargo_deny.outcome == 'failure'
+        timeout-minutes: 8
+        run: >-
+          python3 "$GITHUB_WORKSPACE/scripts/cargo_deny_diagnostics.py"
+          --repository "$GITHUB_WORKSPACE"
+          --output "$RUNNER_TEMP/cargo-deny-diagnostic"
+
+      - name: Retain cargo-deny diagnostic evidence
+        if: always() && !cancelled() && steps.cargo_deny.outcome == 'failure'
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: cargo-deny-host-diagnostic
+          path: |
+            ${{ runner.temp }}/cargo-deny-diagnostic/*.json
+            ${{ runner.temp }}/cargo-deny-diagnostic/*.log
+          if-no-files-found: warn
 
       - name: Check for a clean worktree
         if: always() && !cancelled()

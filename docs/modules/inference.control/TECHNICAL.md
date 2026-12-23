@@ -2,7 +2,7 @@
 
 Current executable behavior, component owners and implementation gaps: [Lane B native host](../../readiness/LANE_B_NATIVE_HOST.md).
 
-The native App Server worker now calls the same durable control owner for explicit local-slot admission, persisted dispatch identity, cancellation intent and actual observed settlement. Optional observed tokens remain unknown when absent; restarting a possibly dispatched request never replays it. This does not close economic quota, local weights/device or trusted post-crash provider-reconciliation gaps. The [native host guide](../../readiness/LANE_B_NATIVE_HOST.md#durable-inference-journal) specifies journal limits, CLI requirements and recovery semantics.
+The native App Server worker reaches one durable control owner through the bounded journal writer actor. Admission, dispatch identity, cancellation intent, protected output and observed settlement remain owned by that journal. Optional observed tokens remain unknown when absent; restarting a possibly dispatched request never replays it. Signed reconciliation and dual-control retirement are implemented source paths with their own current authorization windows. Provider, output-vault, billing and selected-host execution require separate qualification. The [writer boundaries](WRITER_BOUNDARIES.md) and [operations guide](OPERATIONS.md) describe the implemented maintenance and recovery interfaces.
 
 **Plan:** `HEPTA-GLOBAL-MODULAR-DEVELOPMENT-PLAN` v8.0.0
 
@@ -203,24 +203,74 @@ The [module-specific implementation design](../../../qualification/module-execut
 
 ## 11. Observability and operations
 
-The native worker opens DurableInferenceControl with an absolute private journal, stable request ID and explicit in-flight budget. The current owner holds the journal file lock until it is dropped; a concurrent owner is rejected. Appends synchronize the journal and recovery replays its complete retained history. The explicit bounded history test measures append/update latency, recovery, resident memory on Linux and disk growth while checking exact state recovery, identity conflict and capacity rejection. Short mutation locks, concurrent handles, checkpoints and archival compaction remain implementation blockers; no current test or measurement establishes those behaviors. A possibly dispatched record remains held/indeterminate after restart. Deleting the journal is never recovery.
+One NativeJournalWriterActor owns the DurableInferenceControl file lock until its
+writer exits. Ordinary and completion commands share one FIFO with separate
+bounded admission quotas and one reserved shutdown barrier. Provider and vault
+awaits stay outside that owner. An accepted response timeout leaves the durable
+outcome unknown to the caller and does not cancel an operation or release a slot.
+
+Native-only journals support content-addressed archive/checkpoint compaction and
+bounded reopen. Mixed capture/material journals are rejected before compaction
+writes, preserving their existing format and pending-record headroom. Maintenance
+does not erase unresolved dispatches or authorize replay. Signed reconciliation
+and retirement check their own fresh evidence windows at the durable mutation
+boundary, including after the original execution lease has expired.
+
+Serialized record/metrics reads remain the authoritative observation path.
+Published metrics and bounded record snapshots are immutable, potentially stale
+monitoring views; they cannot grant admission, authorization or release. The
+explicit history and multi-generation measurements report their observed runner
+and workload, not a universal performance bound.
 
 Current operating and state-format references:
 
-- [docs/readiness/LANE_B_NATIVE_HOST.md](../../readiness/LANE_B_NATIVE_HOST.md).
+- [Writer admission, response and observation boundaries](WRITER_BOUNDARIES.md).
+- [Maintenance, signed recovery and incident procedures](OPERATIONS.md).
+- [Proposed SLO and alert policy](SLO_ALERTS.json).
+- [Native host integration](../../readiness/LANE_B_NATIVE_HOST.md).
 
-[Shared observability and operations requirements](../README.md#shared-observability-and-operations) specify safe events and alert classes; concrete deployment thresholds require the selected host profile.
+The alert catalogue is a proposed operator policy. Runtime telemetry export,
+alert delivery, vault deletion confirmation and selected-host pressure/failure
+qualification still require execution evidence. [Shared observability and
+operations requirements](../README.md#shared-observability-and-operations)
+define the common event and ownership rules.
 
 ## 12. Verification and qualification
 
-Current focused test sources (source references, not pass receipts):
+Current test sources are source references; they are not pass receipts:
 
-- [codex-rs/hepta-infer-core/src/durable_control_tests.rs](../../../codex-rs/hepta-infer-core/src/durable_control_tests.rs); named case: `reopens_exact_committed_state`.
-- [codex-rs/hepta-infer-core/src/lib_tests.rs](../../../codex-rs/hepta-infer-core/src/lib_tests.rs); named case: `request_lifecycle_is_fenced_and_authority_free`.
+- Core durable lifecycle, backward compatibility and journal capacity:
+  `durable_control_tests.rs`, `native_control_tests.rs`,
+  `native_control_v2_compatibility_tests.rs`.
+- Core signed control, checkpoint tamper/private-file boundaries and maintenance:
+  `native_control_v2_tests.rs`, `native_control_v2_boundary_tests.rs`.
+- Real crash-helper and expired-lease recovery integrations:
+  `hepta-infer-core/tests/process_crash_recovery.rs` and
+  `hepta-infer-core/tests/recovery_after_expiry.rs`.
+- Host actor, FIFO, accepted-reply loss, observation cache, output policy and
+  vault boundaries in `codex-rs/hepta-infer-worker-host/src`.
 
-In `codex-rs`, run `just test -p codex-hepta-infer-core -p codex-hepta-inferd`. The command is a test invocation, not a stored result. Inspect the exact-candidate output for passes, failures and skips. The [module-specific implementation design](../../../qualification/module-execution-dossiers/detail/inference.control.md) separately labels target acceptance designs.
+From the repository root, the maintained default-feature package checks are:
 
-[Shared verification and qualification requirements](../README.md#shared-verification-and-qualification) retain the source/merge, failure, compilation and independent-evidence obligations.
+```sh
+just test --locked -p codex-hepta-infer-core -p codex-hepta-infer-worker-host -p codex-hepta-types --test-threads 1
+just clippy --locked -p codex-hepta-infer-core -p codex-hepta-infer-worker-host -p codex-hepta-types --all-targets -- -D warnings
+cargo fmt --manifest-path codex-rs/Cargo.toml --package codex-hepta-infer-core --package codex-hepta-infer-worker-host --package codex-hepta-types -- --check
+python3 scripts/hepta-implementation-maps.py verify --module inference.control --module inference.worker
+```
+
+The existing `codex-hepta-inferd` package and its separate product gates remain
+part of module qualification. The reusable maintenance workflow covers the
+core, actual worker-host package and shared types for both source-head and
+prospective-merge lanes. Its optional scale run selects both shipped ignored
+history measurements; ignored tests do not count as executed in the default run.
+
+Retain exact source, tree, base, native test identities, counts, failures, skips
+and command logs. A generated diagnostic manifest, metadata-only validation or
+a passing source map cannot replace full product compilation and native tests.
+The [module-specific design](../../../qualification/module-execution-dossiers/detail/inference.control.md)
+and [shared verification requirements](../README.md#shared-verification-and-qualification)
+retain the remaining composition and independent-evidence obligations.
 
 ## 13. Implementation sequence and work packages
 

@@ -61,7 +61,7 @@ fn pin(artifact: &TabularOperatorArtifactV1, bytes: &[u8]) -> TabularPayloadPinV
 
 #[test]
 fn actual_fit_serializes_and_predicts_with_no_mutable_loaded_surface() {
-    let artifact = fitted(2, 7);
+    let artifact = fitted(/*generation*/ 2, /*target*/ 7);
     let bytes = encode_tabular_payload_v1(&artifact).expect("encode");
     let loaded = LoadedTabularOperatorV1::from_pinned_payload(&bytes, &pin(&artifact, &bytes))
         .expect("admit");
@@ -78,7 +78,7 @@ fn actual_fit_serializes_and_predicts_with_no_mutable_loaded_surface() {
 
 #[test]
 fn independent_pin_and_all_truncations_are_checked() {
-    let artifact = fitted(2, 7);
+    let artifact = fitted(/*generation*/ 2, /*target*/ 7);
     let bytes = encode_tabular_payload_v1(&artifact).expect("encode");
     let original = pin(&artifact, &bytes);
     for index in 0..bytes.len() {
@@ -117,7 +117,7 @@ fn independent_pin_and_all_truncations_are_checked() {
 
 #[test]
 fn invalid_statistics_grid_and_authority_cannot_be_encoded() {
-    let artifact = fitted(2, 7);
+    let artifact = fitted(/*generation*/ 2, /*target*/ 7);
     for operation in 0..4 {
         let mut invalid = artifact.clone();
         match operation {
@@ -139,7 +139,7 @@ fn invalid_statistics_grid_and_authority_cannot_be_encoded() {
 
 #[test]
 fn host_pinning_cannot_admit_impossible_sample_statistics() {
-    let artifact = fitted(2, 7);
+    let artifact = fitted(/*generation*/ 2, /*target*/ 7);
     let bytes = encode_tabular_payload_v1(&artifact).expect("encode");
     // This one-cell fixture ends with count, mean, min, max, evidence digest.
     let statistics = bytes.len() - (4 + 3 * 8 + 32);
@@ -203,8 +203,8 @@ fn distinct_process_load_changes_prediction_and_rolls_back_without_retraining() 
     ));
     fs::create_dir(&root).expect("private fixture directory");
     let mut pids = BTreeSet::new();
-    let baseline = fitted(1, 1);
-    let candidate = fitted(2, 7);
+    let baseline = fitted(/*generation*/ 1, /*target*/ 1);
+    let candidate = fitted(/*generation*/ 2, /*target*/ 7);
     let mut persisted = Vec::new();
     for artifact in [&baseline, &candidate] {
         let bytes = encode_tabular_payload_v1(artifact).expect("encode");

@@ -83,6 +83,16 @@ pub(crate) use creation_security::with_private_security;
 
 #[path = "private_state_windows_directory.rs"]
 mod directory;
+pub use directory::canonical_existing_path_without_reparse;
+
+#[path = "private_state_windows_recovery.rs"]
+mod recovery;
+pub use recovery::PrivateStateSnapshot;
+pub use recovery::create_new_private_state_child;
+pub use recovery::open_existing_private_state_directory_for_sync;
+pub use recovery::open_frozen_private_state_child;
+pub use recovery::private_state_directory_snapshot;
+pub use recovery::private_state_file_snapshot;
 
 const ACCESS_ALLOWED_ACE_TYPE: u8 = 0;
 const ACCESS_DENIED_ACE_TYPE: u8 = 1;
@@ -620,11 +630,26 @@ mod tests {
     #[test]
     fn malformed_ace_sid_bounds_fail_closed() {
         let offset = std::mem::offset_of!(ACCESS_ALLOWED_ACE, SidStart);
-        assert!(!sid_length_fits_ace(offset - 1, 0));
-        assert!(!sid_length_fits_ace(offset + 7, 0));
-        assert!(sid_length_fits_ace(offset + 8, 0));
-        assert!(!sid_length_fits_ace(offset + 8, 1));
-        assert!(sid_length_fits_ace(offset + 12, 1));
+        assert!(!sid_length_fits_ace(
+            offset - 1,
+            /*sub_authority_count*/ 0
+        ));
+        assert!(!sid_length_fits_ace(
+            offset + 7,
+            /*sub_authority_count*/ 0
+        ));
+        assert!(sid_length_fits_ace(
+            offset + 8,
+            /*sub_authority_count*/ 0
+        ));
+        assert!(!sid_length_fits_ace(
+            offset + 8,
+            /*sub_authority_count*/ 1
+        ));
+        assert!(sid_length_fits_ace(
+            offset + 12,
+            /*sub_authority_count*/ 1
+        ));
         assert!(!sid_length_fits_ace(offset + 12, u8::MAX));
     }
 
@@ -638,7 +663,9 @@ mod tests {
         assert!(ace_span_fits_acl(
             acl_start, allocated, first_ace, ace_header
         ));
-        assert!(ace_span_fits_acl(acl_start, allocated, first_ace, 32));
+        assert!(ace_span_fits_acl(
+            acl_start, allocated, first_ace, /*span*/ 32
+        ));
         assert!(!ace_span_fits_acl(
             acl_start, allocated, acl_start, ace_header
         ));
@@ -654,7 +681,12 @@ mod tests {
             first_ace,
             ace_header - 1
         ));
-        assert!(!ace_span_fits_acl(acl_start, allocated, first_ace + 1, 32));
+        assert!(!ace_span_fits_acl(
+            acl_start,
+            allocated,
+            first_ace + 1,
+            /*span*/ 32
+        ));
         assert!(!ace_span_fits_acl(
             acl_start,
             acl_header - 1,
@@ -663,11 +695,16 @@ mod tests {
         ));
         assert!(!ace_span_fits_acl(
             usize::MAX - 1,
-            32,
+            /*acl_bytes_in_use*/ 32,
             usize::MAX - 1,
             ace_header
         ));
-        assert!(!ace_span_fits_acl(acl_start, allocated, usize::MAX - 1, 32));
+        assert!(!ace_span_fits_acl(
+            acl_start,
+            allocated,
+            usize::MAX - 1,
+            /*span*/ 32
+        ));
     }
 
     #[test]

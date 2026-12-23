@@ -20,7 +20,6 @@ use std::iter;
 use std::ops::Deref;
 
 use async_trait::async_trait;
-use base64::Engine as _;
 use deadpool_sync::InteractError;
 use itertools::Itertools;
 use matrix_sdk_store_encryption::EncryptableValue;
@@ -40,8 +39,6 @@ use serde::de::DeserializeOwned;
 use tracing::error;
 use tracing::trace;
 use tracing::warn;
-use vodozemac::base64_encode;
-use zeroize::Zeroize;
 
 use crate::OpenStoreError;
 use crate::RuntimeConfig;
@@ -49,6 +46,7 @@ use crate::Secret;
 use crate::connection::Connection as SqliteAsyncConn;
 use crate::error::Error;
 use crate::error::Result;
+use crate::store_cipher::prepare_store_cipher;
 
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) enum Key {
@@ -638,82 +636,15 @@ pub(crate) trait SqliteKeyValueStoreAsyncConnExt: SqliteAsyncConnExt {
             .await
             .map_err(OpenStoreError::LoadCipher)?;
 
-        let cipher = if let Some(encrypted) = encrypted_cipher {
-            match &secret {
-                Secret::PassPhrase(passphrase) => StoreCipher::import(passphrase, &encrypted)?,
-                Secret::Key(key) => StoreCipher::import_with_key(key.as_slice(), &encrypted)?,
-                Secret::HighEntropyPassPhrase {
-                    key,
-                    base64_variant,
-                } => {
-                    // Element X apps used the passphrase-based secret variant even though the
-                    // underlying secret was a randomly generated key.
-                    //
-                    // The `HighEntropyPassPhrase` variant was introduced to migrate these cipher
-                    // exports from a passphrase-based setup to a key-based setup.
-                    //
-                    // We first attempt to decrypt the cipher using the provided high-entropy
-                    // passphrase as a key. If this results in a KDF mismatch, it indicates that
-                    // the export was originally encrypted with the high-entropy passphrase being
-                    // used as a passphrase instead.
-                    //
-                    // In that case, we re-encrypt the cipher using the key-based setup. On the next
-                    // import attempt, `import_with_key()` can then decrypt it successfully.
-                    match StoreCipher::import_with_key(key.as_slice(), &encrypted) {
-                        Ok(cipher) => cipher,
-                        Err(matrix_sdk_store_encryption::Error::KdfMismatch) => {
-                            // EX generated a byte array for a key but converted it into a string by
-                            // base64 encoding it to use it as a passphrase. So let's do that as
-                            // well.
-                            //
-                            // Funnily enough, iOS used padded base64, while Android used unpadded.
-                            let mut base64_passphrase = match base64_variant {
-                                crate::Base64Variant::Unpadded => base64_encode(key),
-                                crate::Base64Variant::Padded => {
-                                    base64::prelude::BASE64_STANDARD.encode(key)
-                                }
-                            };
+        // Password key derivation is CPU-bound. Keep database publication in this
+        // async owner so a cancelled initialization cannot publish from the worker.
+        let (cipher, export_to_save) = prepare_store_cipher(secret, encrypted_cipher).await?;
 
-                            let cipher = StoreCipher::import(&base64_passphrase, &encrypted);
-                            base64_passphrase.zeroize();
-
-                            let cipher = cipher?;
-                            let export = cipher.export_with_key(key.as_slice())?;
-
-                            self.set_kv(STORAGE_KEY, export)
-                                .await
-                                .map_err(OpenStoreError::SaveCipher)?;
-
-                            cipher
-                        }
-                        Err(e) => return Err(e.into()),
-                    }
-                }
-            }
-        } else {
-            let cipher = StoreCipher::new()?;
-
-            let export = match &secret {
-                Secret::PassPhrase(passphrase) => {
-                    #[cfg(not(test))]
-                    {
-                        cipher.export(passphrase)
-                    }
-                    #[cfg(test)]
-                    {
-                        cipher._insecure_export_fast_for_testing(passphrase)
-                    }
-                }
-                Secret::Key(key) => cipher.export_with_key(key.as_slice()),
-                Secret::HighEntropyPassPhrase { key, .. } => cipher.export_with_key(key.as_slice()),
-            }?;
-
+        if let Some(export) = export_to_save {
             self.set_kv(STORAGE_KEY, export)
                 .await
                 .map_err(OpenStoreError::SaveCipher)?;
-
-            cipher
-        };
+        }
 
         Ok(cipher)
     }

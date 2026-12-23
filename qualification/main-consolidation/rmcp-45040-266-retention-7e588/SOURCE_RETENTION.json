@@ -1,0 +1,304 @@
+{
+  "schema": "ordinary-rmcp-request-arrival-two-source-retention/v1",
+  "scope": "Static source selection and original-history retention snapshot; not a runtime PASS or final publication receipt.",
+  "review_base": {
+    "commit": "c1bc287fc0ac118ebaf5c6e66aee8fd56b6e620c",
+    "tree": "c6c694fdf9a8a30a41c9760428752736edbffb1a"
+  },
+  "staged_nine_dependency": {
+    "tree": "b475d41cda4e1542925b3d2c7028f5ec3e4bdbfe",
+    "index_path": "qualification/main-consolidation/core-queue-4c365-a32-retention-7e588/SOURCE_RETENTION.json",
+    "index_blob": "2d35e53ffb77869f315845cccd43dce4cd8b085d",
+    "index_sha256": "c44b24d93724046dba9890fc162eb583eba2db0d1b2905068377257af779d79d",
+    "source_review_scope": "The separate Core/Queue index and review retain their own historical scope and limits; all four staged paths remain exact."
+  },
+  "original_family": [
+    {
+      "commit": "45040d5a8e314cd7f47ad46082208a10b9fe9eec",
+      "parents": [
+        "a32d73f00cfc292ff1ed4ac5cef958ca9f238020"
+      ],
+      "tree": "4c9000afa2f0bb21b92ed6bce9582b7154db0e31",
+      "raw_commit_bytes": 333,
+      "raw_commit_sha256": "f60001e592c9b0bb80ba5880ecff26202eb189fbbdaa6f42d26a650aed77f2f4",
+      "message": "test(rmcp): prove stalled HTTP request reaches remote executor before timeout"
+    },
+    {
+      "commit": "266ff14cc10f794b1cbffeb51bd813b7fabe9328",
+      "parents": [
+        "45040d5a8e314cd7f47ad46082208a10b9fe9eec"
+      ],
+      "tree": "c3f35984e962072c6fff06b80fbc879773d28875",
+      "raw_commit_bytes": 311,
+      "raw_commit_sha256": "2d6be93e1b9e87153c3080e5eba41ca4cdaa13e574bc40fad62676674626acad",
+      "message": "style(rmcp): format request-arrival failure diagnostics"
+    }
+  ],
+  "required_original_nine_nodes": [
+    "4c3650e65d54ee81476ee5851018a9fb472413cf",
+    "de3ffd2135bca314926b773659bee8c0d1c7d3f5",
+    "0152f3ec8d7ff1ac4262f4131b5f4d33f920bed4",
+    "d95b8cfd9d077c0cae9dae8a63229a6ecb5a2af4",
+    "b0af21a9136d70593ca613ea876bda5e42018455",
+    "91e28a537ad328629d94bd42ae87eaf601a6c9e9",
+    "ac60e1c1e0ce35ebe799e2ea3cf6c656eb50f9c2",
+    "9c03a32bbd4a2c0bb2cdcb7214bdc1774117d1cd",
+    "a32d73f00cfc292ff1ed4ac5cef958ca9f238020"
+  ],
+  "counts": {
+    "own_original_nodes": 2,
+    "prerequisite_original_nodes": 9,
+    "new_originals_against_c1": 11,
+    "original_tip_ancestors": 33939,
+    "combined_parent_ancestors": 59461,
+    "combined_reachable_objects": 645164,
+    "missing_objects": 0
+  },
+  "selected_path": {
+    "path": "codex-rs/rmcp-client/tests/streamable_http_remote.rs",
+    "current_c1_preimage": {
+      "mode": "100644",
+      "blob": "7df871976bc3ae13d99122a8cbb2128fd7244dae",
+      "bytes": 5082,
+      "sha256": "3325410aa8954733633954aedf12c93d4bdc9b2fdbfcf7791ca5055b3c00d4f5"
+    },
+    "selected_exact_original": {
+      "revision": "266ff14cc10f794b1cbffeb51bd813b7fabe9328",
+      "mode": "100644",
+      "blob": "ef60e19ece52a6d09932c4845aaa53e81569543a",
+      "bytes": 6442,
+      "sha256": "5d5a4bd8a648e268d2f8fec11877c991d538821eb99f10290236f2bcb2291476"
+    },
+    "disposition": "Exact formatted 266 donor. Complete 450 functional delta and 266 formatting delta reviewed; no other runtime/support source is replaced."
+  },
+  "timing_disposition": [
+    {
+      "control": "MCP initialization budget",
+      "current_c1": "500 ms",
+      "selected": "8 s",
+      "disposition": "Adopt original 450 change; wider test budget, not preservation of the old 500 ms timing."
+    },
+    {
+      "control": "Matched POST arrival gate",
+      "current_c1": "No separate gate",
+      "selected": "6 s",
+      "disposition": "New outer bound while polling the same initialization future. Initialization finishing before observation fails."
+    },
+    {
+      "control": "Mock response delay",
+      "current_c1": "10 s",
+      "selected": "30 s",
+      "disposition": "Adopt original 450 delay. It exceeds initialization and subsequent status bounds."
+    },
+    {
+      "control": "Subsequent environment/status outer bound",
+      "current_c1": "2 s",
+      "selected": "2 s",
+      "disposition": "Unchanged same-connection liveness check."
+    },
+    {
+      "control": "Protocol cases",
+      "current_c1": [
+        "Legacy / initialize",
+        "V20260728 / server/discover"
+      ],
+      "selected": [
+        "Legacy / initialize",
+        "V20260728 / server/discover"
+      ],
+      "disposition": "Both existing callers remain exact."
+    }
+  ],
+  "retained_controls": [
+    "The normal real-exec-server round-trip test and expected echo response remain unchanged.",
+    "The POST matcher still requires the chosen JSON-RPC method and expect(1). Each helper call uses its own MockServer.",
+    "Channel closure, early initialization success and early initialization error each fail.",
+    "After arrival, the already-pinned initialization is awaited without restart. It must fail and the error string must contain timed out.",
+    "The existing environment_status call must satisfy its outer Tokio timeout and inner Result success. Its 2 second bound is unchanged."
+  ],
+  "caller_semantics": [
+    {
+      "paths": [
+        "codex-rs/rmcp-client/tests/streamable_http_test_support.rs"
+      ],
+      "review": "Both complete original/current files and their full difference inspected. spawn_exec_server uses the real codex exec-server binary, private CODEX_HOME, ws://127.0.0.1:0, owned child lifetime and real ExecServerClient. Current echo-server readiness improvements are preserved. Process startup and exec-server connection initialization precede the MCP initialization future; donor Windows comments are historical rationale, not measured Windows results."
+    },
+    {
+      "paths": [
+        "codex-rs/rmcp-client/src/rmcp_client.rs",
+        "codex-rs/rmcp-client/src/streamable_http_retry.rs",
+        "codex-rs/rmcp-client/src/protocol_mode.rs"
+      ],
+      "review": "The supplied Arc<dyn HttpClient> remains the transport capability. Explicit mode selects Initialize versus modern Auto lifecycle. Retries share an overall deadline; each connect attempt records the remaining initialize deadline and wraps the transport future. InitializeDeadlineGuard clears it. Test bearer credentials bypass OAuth token discovery in this helper."
+    },
+    {
+      "paths": [
+        "codex-rs/rmcp-client/src/http_client_adapter.rs",
+        "codex-rs/rmcp-client/src/http_client_redirect.rs"
+      ],
+      "review": "For initialize, notifications/initialized and discover, the adapter forwards remaining initialize deadline as POST timeout_ms. SameOriginRedirectHttpClient retains the injected remote capability; redirects share the remaining budget. This delayed-200 fixture does not exercise redirects."
+    },
+    {
+      "paths": [
+        "codex-rs/exec-server/src/client/rpc_http_client.rs",
+        "codex-rs/exec-server/src/client.rs",
+        "codex-rs/exec-server/src/rpc.rs"
+      ],
+      "review": "The injected ExecServerClient forwards HTTP_REQUEST_METHOD over its existing RPC connection. Relevant transport methods are unchanged original-to-c1. environment_status uses rpc_client_without_recovery and cannot succeed by opening a recovered connection. RpcClient::call_inner sends JSON-RPC and waits for the response. General remote call cancellation is not established."
+    },
+    {
+      "paths": [
+        "codex-rs/cli/src/main_impl.rs",
+        "codex-rs/exec-server/src/server/transport.rs",
+        "codex-rs/exec-server/src/server/processor.rs",
+        "codex-rs/exec-server/src/server/request_dispatcher.rs",
+        "codex-rs/exec-server/src/server/registry.rs"
+      ],
+      "review": "Actual CLI declaration and complete run_exec_server_command inspected. The helper supplies no concurrency override; --concurrent-requests defaults to 1 and parses as Inline. That mode reaches ConnectionProcessor and RequestDispatcher, where inline dispatch awaits each task. HTTP_REQUEST_METHOD and ENVIRONMENT_STATUS_METHOD route to the inspected handlers."
+    },
+    {
+      "paths": [
+        "codex-rs/exec-server/src/server/handler.rs",
+        "codex-rs/exec-server/src/client/route_aware_http_client.rs"
+      ],
+      "review": "The HTTP route requires initialization, awaits the remote runner and releases the reserved stream ID on request failure. The runner applies timeout_ms using request.timeout(Duration::from_millis(...)). Status requires initialization and returns Ready. Observation plus later status is limited to this bounded request/serial-connection behavior."
+    },
+    {
+      "paths": [
+        "codex-rs/rmcp-client/Cargo.toml",
+        "codex-rs/rmcp-client/BUILD.bazel",
+        "codex-rs/rmcp-client/src/lib.rs",
+        "codex-rs/exec-server/src/lib.rs"
+      ],
+      "review": "Full small configuration/export files and lib.rs difference inspected. Tokio sync/time/macros and wiremock already exist. Required exports remain valid. Current exec-server lib adds authorized_read_error and remains unchanged. No Cargo dependency, lock or Bazel registration changes proposed."
+    }
+  ],
+  "current_support_dispositions": [
+    {
+      "path": "codex-rs/rmcp-client/tests/streamable_http_test_support.rs",
+      "disposition": "Retain c1 41efa6610b929a700446000343d570474a46af30, including private readiness-address file, loopback/nonzero validation, child checks and successful metadata readiness GET."
+    },
+    {
+      "path": "codex-rs/exec-server/src/client.rs",
+      "disposition": "Retain c1 8a8b6fffb3a7680cd2fa27556ec3eed38298e7ab. Full delta inspected: authorized reads, Windows stdio fixture improvements and replacement-connection discovery control preserved. Relevant HTTP/status methods unchanged."
+    },
+    {
+      "path": "codex-rs/exec-server/src/lib.rs",
+      "disposition": "Retain c1 096f712446110133d3b77fe7179c18434de04ff2, including authorized_read_error declaration."
+    },
+    {
+      "path": "codex-rs/exec-server/src/server/request_dispatcher_tests.rs",
+      "disposition": "Full original/current identities collected for inherited preservation. No new control adopted, executed or asserted equivalent by this RMCP review."
+    },
+    {
+      "path": "codex-rs/exec-server/src/server/transport_tests.rs",
+      "disposition": "Complete identical blob collected as locator byproduct. Inherited fixture preserved; not executed or used as runtime evidence."
+    }
+  ],
+  "source_locks": {
+    "codex-rs/Cargo.lock": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "27e7df9bda3aaa3f666e436e3272c20b7a17af50",
+      "bytes": 420478,
+      "sha256": "b641ee8c0ff7ca85557dba433396a330c2404ef24a554e9b213e24f911df74d8"
+    },
+    "MODULE.bazel.lock": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a3fb0647966cda4847a25e70a62feef84635d2dc",
+      "bytes": 1756010,
+      "sha256": "c34e768e9fe0202df6001a0eef7705eca63481f75dcc408f801de86f726bd3be"
+    }
+  },
+  "normal_merge": {
+    "exit_code": 1,
+    "normal_tree": "721e473f2633811cb23859fc37137f5a77885c79",
+    "conflict_paths": [
+      "codex-rs/core/src/environment_selection.rs",
+      "codex-rs/core/src/guardian/review_session.rs",
+      "codex-rs/core/src/session/session.rs",
+      "codex-rs/core/src/session/tests.rs",
+      "codex-rs/core/src/session/turn.rs",
+      "codex-rs/core/src/tasks/mod.rs",
+      "codex-rs/core/tests/suite/client_websockets.rs",
+      "codex-rs/ext/queue/src/service.rs",
+      "codex-rs/ext/queue/tests/queue_service.rs",
+      "codex-rs/tui/src/app/tests/background_exit_tests.rs"
+    ],
+    "rmcp_path_normal_exact_donor": true,
+    "dispositions_sha256": "91efe1e00dc783611d5d6713b014fcda656ff18fe010551fc294eaf5d931a449",
+    "dispositions_bytes": 18876,
+    "nine_dispositions_retained": true
+  },
+  "protection": {
+    "frozen_guard_sha256": "100bdc5bcd546f45e150485b1debd6fdaa60b3bf1bc13ff18c26aa16daf9e221",
+    "original_tip_hits": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "new_original_hits": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "c1_inherited_hits": [
+      5,
+      7,
+      4,
+      15
+    ],
+    "guard_set_membership_modified": false,
+    "fresh_ref_census": false,
+    "protected_refs_modified": false
+  },
+  "excluded_boundary": {
+    "commit": "592b46f937d18f96ed04e48aa0da67ea9bd46077",
+    "parents": [
+      "c0850a67b98bc80aa93969e90fef83ac04135d34",
+      "266ff14cc10f794b1cbffeb51bd813b7fabe9328"
+    ],
+    "disposition": "Frozen discovery boundary only; excluded from this source and history admission."
+  },
+  "evidence": {
+    "complete_static_review": {
+      "bytes": 28969,
+      "sha256": "f034435f14c408fc03f69c0ffb96adef66c22dd603d135782a08e1740b3f7d1a"
+    },
+    "complete_native_history": {
+      "bytes": 17989,
+      "sha256": "08b9d4cd46086b265f55124e89bfe511d2249b55caef6b5e1166e963021669f2"
+    },
+    "original_source_and_parents": {
+      "bytes": 35757,
+      "sha256": "4735865cc7361686b23694a1f512a139ddcb7024091bbbc58bedc7f90a92abc2"
+    },
+    "original_450_patch": {
+      "bytes": 3323,
+      "sha256": "78d1a4e67f0e2c6ca2f96f1eb37d4343525adbf2c3b9166506f82bdfec27446a"
+    },
+    "original_266_patch": {
+      "bytes": 1171,
+      "sha256": "eeb866d9750909de872fcb616d061d0a06901641264b15b99f849fa159600a32"
+    }
+  },
+  "reconstruction": [
+    "Original commit objects and their real parents retain both source revisions; git show <commit>:<path> reconstructs complete original bytes.",
+    "The selected path mode/blob/size/SHA fixes the intended current source. The separate full review contains complete caller version bindings.",
+    "A future canonical commit must retain the actual c1 and 266 histories, or demonstrate a later reviewed descendant parent cover. No future commit identity is recorded here."
+  ],
+  "limits": [
+    "The donor changes test budgets and observation ordering, with no production timeout or runtime implementation change.",
+    "No timeout fixture, race/fault fixture, security fixture, model call, Windows run or other repository executable was run by this review.",
+    "A matching POST and successful later status do not establish that every remote/background task is canceled or drained.",
+    "The 8/6 second relation provides observation headroom, without a measured scheduling bound. Select scheduling can produce a failing race if both branches become ready; absence of flakiness is not established.",
+    "Existing/current CI and later root compile receipts remain separate. Historical results do not become a final-head PASS.",
+    "The original nine-node Core/Queue dependency is retained through real ancestry and its separate reviewed staged source/index. This review does not replace that source review.",
+    "Frozen guards are not a fresh ref census, branch-retirement proof or authority to touch HIA refs.",
+    "Frozen child 592b46f937d18f96ed04e48aa0da67ea9bd46077 has an additional unreviewed parent boundary and is excluded; commit-message claims confer no approval."
+  ],
+  "repository_programs_or_fixtures_executed_by_review": false
+}

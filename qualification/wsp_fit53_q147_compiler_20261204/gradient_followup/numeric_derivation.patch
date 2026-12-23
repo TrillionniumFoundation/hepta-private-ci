@@ -1,0 +1,97 @@
+--- accepted_b49/gradient_train.py
++++ q147/gradient_train.py
+@@ -64,15 +64,15 @@
+     b = data['b'].copy()
+     original = data['original_head'].copy()
+     final_rhs = [F(str(x)) for x in data['final_rhs']]
+-    assert A.shape == (1018, 49) and b.shape == (1018,) and original.shape == (49,)
++    assert A.shape == (651, 147) and b.shape == (651,) and original.shape == (147,)
+     assert A.dtype == b.dtype == original.dtype == np.dtype('float64')
+     assert len(final_rhs) == len(b)
+     assert np.all(np.isfinite(A)) and np.all(np.isfinite(b)) and np.all(np.isfinite(original))
+     n = len(b)
+-    result = {'schema':'hepta.fit53-b49-fixed-gradient.v1','status':'running',
++    result = {'schema':'hepta.fit53-q147-fixed-gradient.v1','status':'running',
+         'plan_sha256':plan_sha256,'input_sha256':expected_input_sha256,
+         'python':sys.version,'numpy':np.__version__,'platform':platform.platform(),
+-        'algorithm':'fixed projected FISTA; no restart; step 1/8',
++        'algorithm':'fixed projected FISTA; no restart; step 1/L from exact Frobenius power-of-two bound',
+         'initialization':'original checkpoint, zero displacement',
+         'lp_candidate_used_in_training':False,'encoder_or_native_quality_calls':0,
+         'max_iterations':MAXIMUM_ITERATIONS,'max_training_seconds':MAXIMUM_TRAIN_SECONDS,
+@@ -85,32 +85,41 @@
+         aq = [[F(float(x)) for x in row] for row in A]
+         bq = [F(float(x)) for x in b]
+         frob = sum((x*x for row in aq for x in row), F(0))
+-        assert frob <= F(8*n)
++        bound = frob/n
++        assert bound > 0
++        lipschitz_q = F(1)
++        while lipschitz_q < bound:
++            lipschitz_q *= 2
++        while lipschitz_q/2 >= bound:
++            lipschitz_q /= 2
++        lipschitz = float(lipschitz_q)
++        assert F(lipschitz) == lipschitz_q >= bound
+         result['exact_frobenius_over_n'] = qr(frob/n)
+-        result['safe_L_exact'] = 8
++        result['safe_L_exact'] = qr(lipschitz_q)
++        result['safe_L'] = lipschitz
+         def objective(x):
+             r = np.maximum(A @ x - b, 0.)
+             return float(np.dot(r,r)/(2*n))
+         analytic = A.T @ np.maximum(-b, 0.) / n
+         eps = 2. ** -24
+         finite_difference = []
+-        for j in range(49):
+-            v = np.zeros(49); v[j] = eps
++        for j in range(147):
++            v = np.zeros(147); v[j] = eps
+             finite_difference.append((objective(v)-objective(-v))/(2*eps))
+         gradient_error = float(np.max(np.abs(np.array(finite_difference)-analytic)))
+-        assert gradient_error <= 8*eps + 1e-9
+-        identity = np.linspace(-1.,1.,49)
++        assert gradient_error <= lipschitz*eps + 1e-9
++        identity = np.linspace(-1.,1.,147)
+         assert np.array_equal(project(identity), identity)
+-        all_equal = project(np.full(49,20.))
+-        assert np.max(np.abs(all_equal - 128./49.)) <= 1e-12
+-        corner = np.zeros(49); corner[:2] = [32.,-32.]
+-        wanted = np.zeros(49); wanted[:2] = [16.,-16.]
++        all_equal = project(np.full(147,20.))
++        assert np.max(np.abs(all_equal - 128./147.)) <= 1e-12
++        corner = np.zeros(147); corner[:2] = [32.,-32.]
++        wanted = np.zeros(147); wanted[:2] = [16.,-16.]
+         assert np.array_equal(project(corner), wanted)
+         result['arithmetic_controls'] = {'gradient_max_error':gradient_error,
+-            'gradient_bound':8*eps + 1e-9,'projection_cases':3,'passed':True}
++            'gradient_bound':lipschitz*eps + 1e-9,'projection_cases':3,'passed':True}
+         result['preparation_and_controls_seconds'] = time.perf_counter()-prep_start
+-        x = np.zeros(49)
+-        y = np.zeros(49)
++        x = np.zeros(147)
++        y = np.zeros(147)
+         t = 1.
+         train_start = time.perf_counter()
+         cpu_start = time.process_time()
+@@ -131,7 +140,7 @@
+         record(0)
+         for k in range(1,MAXIMUM_ITERATIONS+1):
+             gradient = A.T @ np.maximum(A @ y - b, 0.) / n
+-            nxt = project(y - gradient/8.)
++            nxt = project(y - gradient/lipschitz)
+             tnext = (1. + math.sqrt(1. + 4.*t*t))/2.
+             y = nxt + ((t-1.)/tnext)*(nxt-x)
+             x = nxt
+@@ -152,9 +161,9 @@
+         result['iterations'] = k
+         result['stopping_reason'] = reason
+         check_start = time.perf_counter()
+-        raw = struct.pack('<49d', *[float(a+d) for a,d in zip(original,x)])
++        raw = struct.pack('<147d', *[float(a+d) for a,d in zip(original,x)])
+         (output/'gradient-head.f64le').write_bytes(raw)
+-        reloaded = struct.unpack('<49d',(output/'gradient-head.f64le').read_bytes())
++        reloaded = struct.unpack('<147d',(output/'gradient-head.f64le').read_bytes())
+         effective = [F(v)-F(float(o)) for v,o in zip(reloaded,original)]
+         l1 = sum(map(abs,effective),F(0));linf = max(map(abs,effective))
+         loss_sum = F(0);maximum = F(0);final_violations=[]

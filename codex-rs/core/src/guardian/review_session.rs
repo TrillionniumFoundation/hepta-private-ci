@@ -947,13 +947,13 @@ async fn run_review_on_session(
     {
         return (outcome, false, analytics_result);
     }
-    if send_followup_reminder {
-        append_guardian_followup_reminder(review_session).await;
-    }
     let prompt_items = run_before_review_deadline(
         deadline,
         params.external_cancel.as_ref(),
         Box::pin(async {
+            if send_followup_reminder {
+                append_guardian_followup_reminder(review_session).await?;
+            }
             params
                 .parent_session
                 .services
@@ -1256,12 +1256,16 @@ async fn run_review_on_session(
     (outcome.0, outcome.1, analytics_result)
 }
 
-async fn append_guardian_followup_reminder(review_session: &GuardianReviewSession) {
+async fn append_guardian_followup_reminder(
+    review_session: &GuardianReviewSession,
+) -> anyhow::Result<()> {
     let reminder: ResponseItem = ContextualUserFragment::into(GuardianFollowupReviewReminder);
+    let turn_context = review_session.session.new_default_turn().await;
     review_session
         .session
-        .inject_no_new_turn(vec![reminder], /*current_turn_context*/ None)
-        .await;
+        .inject_internal_response_items(vec![reminder], turn_context.as_ref())
+        .await?;
+    Ok(())
 }
 
 async fn load_rollout_items_for_fork(
@@ -1324,6 +1328,22 @@ async fn wait_for_guardian_review(
                             analytics_result.time_to_first_token_ms = turn_complete
                                 .time_to_first_token_ms
                                 .and_then(|ms| u64::try_from(ms).ok());
+                            // The terminal event precedes normal finish-owner cleanup. Reuse and
+                            // fork publication must wait for that exact owner's completion.
+                            if let Some(completion) = review_session
+                                .session
+                                .pending_normal_turn_finish_completion(expected_turn_id)
+                                && let Err(outcome) = run_before_review_deadline(
+                                    deadline,
+                                    external_cancel,
+                                    completion,
+                                )
+                                .await
+                            {
+                                // This turn's terminal event is already consumed. Do not wait for
+                                // another one or reuse a trunk whose finish owner is still pending.
+                                return (outcome, false, false);
+                            }
                             if turn_complete.last_agent_message.is_none()
                                 && let Some(error) = last_error
                             {
@@ -1476,6 +1496,15 @@ async fn run_before_review_deadline<T>(
     external_cancel: Option<&CancellationToken>,
     future: impl Future<Output = T>,
 ) -> Result<T, GuardianReviewSessionOutcome> {
+    // Admission is bounded by the review deadline even if this task was not
+    // scheduled until several branches were ready.
+    if tokio::time::Instant::now() >= deadline {
+        return Err(GuardianReviewSessionOutcome::TimedOut);
+    }
+    if external_cancel.is_some_and(CancellationToken::is_cancelled) {
+        return Err(GuardianReviewSessionOutcome::Aborted);
+    }
+
     tokio::select! {
         biased;
         _ = tokio::time::sleep_until(deadline) => Err(GuardianReviewSessionOutcome::TimedOut),
@@ -1516,6 +1545,18 @@ async fn interrupt_and_drain_turn(
     review_session: &GuardianReviewSession,
     expected_turn_id: &str,
 ) -> anyhow::Result<()> {
+    // Public event delivery may retain TurnComplete while this exact owner
+    // finishes cleanup. Cancellation cannot interrupt or drain that owner.
+    if review_session
+        .session
+        .pending_normal_turn_finish_completion(expected_turn_id)
+        .is_some()
+    {
+        return Err(anyhow!(
+            "guardian review normal finish owner is still pending"
+        ));
+    }
+
     let _ = review_session.io.submit(Op::Interrupt).await;
 
     tokio::time::timeout(GUARDIAN_INTERRUPT_DRAIN_TIMEOUT, async {
@@ -1538,6 +1579,10 @@ async fn interrupt_and_drain_turn(
 
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "review_session_completion_tests.rs"]
+mod completion_tests;
 
 #[cfg(test)]
 mod tests {
@@ -1570,6 +1615,8 @@ mod tests {
             GuardianReviewSession {
                 session,
                 io: SessionIo {
+                    terminal_publications: Default::default(),
+                    event_delivery: Default::default(),
                     tx_sub,
                     rx_event,
                     agent_status,
@@ -1623,7 +1670,7 @@ mod tests {
         }
     }
 
-    async fn test_review_params() -> GuardianReviewSessionParams {
+    pub(super) async fn test_review_params() -> GuardianReviewSessionParams {
         let (session, turn) = crate::session::tests::make_session_and_context().await;
         let model = turn.model_info.slug.clone();
         let reasoning_effort = turn.reasoning_effort.clone();
@@ -2047,6 +2094,46 @@ mod tests {
                 BUNDLED_GUARDIAN_POLICY_TEMPLATE,
             ))
         );
+    }
+
+    #[tokio::test(flavor = "current_thread")]
+    async fn run_before_review_deadline_rejects_ready_result_after_deadline() {
+        let mut polled = false;
+        let outcome = run_before_review_deadline(
+            tokio::time::Instant::now() - Duration::from_secs(1),
+            /*external_cancel*/ None,
+            async {
+                polled = true;
+            },
+        )
+        .await;
+
+        assert!(matches!(
+            outcome,
+            Err(GuardianReviewSessionOutcome::TimedOut)
+        ));
+        assert!(!polled, "expired review work must not be polled");
+    }
+
+    #[tokio::test(flavor = "current_thread")]
+    async fn run_before_review_deadline_aborts_before_polling_ready_result() {
+        let cancel_token = CancellationToken::new();
+        cancel_token.cancel();
+        let mut polled = false;
+        let outcome = run_before_review_deadline(
+            tokio::time::Instant::now() + Duration::from_secs(60),
+            Some(&cancel_token),
+            async {
+                polled = true;
+            },
+        )
+        .await;
+
+        assert!(matches!(
+            outcome,
+            Err(GuardianReviewSessionOutcome::Aborted)
+        ));
+        assert!(!polled, "cancelled review work must not be polled");
     }
 
     #[tokio::test(flavor = "current_thread")]
@@ -2540,3 +2627,7 @@ mod tests {
         assert!(review_session.io.rx_event.try_recv().is_err());
     }
 }
+
+#[cfg(test)]
+#[path = "review_deadline_tests.rs"]
+mod review_deadline_tests;

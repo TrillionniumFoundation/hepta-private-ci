@@ -66,9 +66,9 @@ fn snapshot_key() -> CognitiveSnapshotKeyV1 {
         knowledge_fact_frontier: 14,
         tombstone_frontier: 6,
         source_ledger_frontier: 21,
-        knowledge_graph_generation: generation(3),
-        compact_checkpoint_generation: generation(1),
-        prompt_registry_revision: revision(4),
+        knowledge_graph_generation: generation(/*value*/ 3),
+        compact_checkpoint_generation: generation(/*value*/ 1),
+        prompt_registry_revision: revision(/*value*/ 4),
         retrieval_profile_digest: digest("retrieval"),
         encoder_preprocessor_digest: digest("encoder"),
         authority_epoch: 8,
@@ -83,7 +83,7 @@ fn snapshot_key() -> CognitiveSnapshotKeyV1 {
 fn record(record_id: &str, state: RecordState) -> MemoryRecord {
     MemoryRecord {
         record_id: id(record_id),
-        revision: revision(1),
+        revision: revision(/*value*/ 1),
         kind: MemoryKind::Fact,
         content_digest: digest(&format!("{record_id}:{state:?}")),
         predecessor_digest: None,
@@ -123,8 +123,8 @@ fn input(
             tokenizer,
             signing_key,
             record.record_digest(),
-            64,
-            8,
+            /*encoded_bytes*/ 64,
+            /*token_count*/ 8,
         ),
         retention_reason_digest: digest(&format!("reason:{record_id}")),
         record,
@@ -139,7 +139,7 @@ fn source_memory_snapshot(inputs: &[CompactionInputRecordV2]) -> CognitiveSnapsh
     for input in inputs {
         heads.insert(input.record.record_id.clone(), input.record.clone());
     }
-    build_snapshot(generation(21), heads.into_values().collect())
+    build_snapshot(generation(/*value*/ 21), heads.into_values().collect())
         .unwrap_or_else(|error| panic!("valid memory snapshot: {error}"))
 }
 
@@ -168,7 +168,7 @@ fn fixture() -> Fixture {
         enrollment: enrollment(
             CompactionTrustRoleV1::RetentionSelector,
             "selector:key:1",
-            1,
+            /*epoch*/ 1,
             &selector_signing_key,
         ),
     };
@@ -176,7 +176,7 @@ fn fixture() -> Fixture {
         enrollment: enrollment(
             CompactionTrustRoleV1::SemanticGenerator,
             "generator:key:1",
-            1,
+            /*epoch*/ 1,
             &generator_signing_key,
         ),
     };
@@ -184,7 +184,7 @@ fn fixture() -> Fixture {
         enrollment: enrollment(
             CompactionTrustRoleV1::Tokenizer,
             "tokenizer:key:1",
-            1,
+            /*epoch*/ 1,
             &tokenizer_signing_key,
         ),
         tokenizer_digest: digest("tokenizer"),
@@ -193,7 +193,7 @@ fn fixture() -> Fixture {
         enrollment: enrollment(
             CompactionTrustRoleV1::Evaluator,
             "evaluator:key:1",
-            1,
+            /*epoch*/ 1,
             &evaluator_signing_key,
         ),
         evaluator_id: id("evaluator:independent"),
@@ -201,9 +201,24 @@ fn fixture() -> Fixture {
 
     let source_snapshot = snapshot_key();
     let inputs = vec![
-        input(&tokenizer, &tokenizer_signing_key, "memory:a", 3),
-        input(&tokenizer, &tokenizer_signing_key, "memory:b", 2),
-        input(&tokenizer, &tokenizer_signing_key, "memory:c", 1),
+        input(
+            &tokenizer,
+            &tokenizer_signing_key,
+            "memory:a",
+            /*priority*/ 3,
+        ),
+        input(
+            &tokenizer,
+            &tokenizer_signing_key,
+            "memory:b",
+            /*priority*/ 2,
+        ),
+        input(
+            &tokenizer,
+            &tokenizer_signing_key,
+            "memory:c",
+            /*priority*/ 1,
+        ),
     ];
     let source_memory_snapshot = source_memory_snapshot(&inputs);
     let policy = CompactionPolicyV2 {
@@ -242,8 +257,13 @@ fn fixture() -> Fixture {
 
     let payload = vec![0x5a; 256];
     let payload_digest = Digest32::of_bytes(&payload);
-    let payload_tokenization_receipt =
-        tokenization_receipt(&tokenizer, &tokenizer_signing_key, payload_digest, 256, 32);
+    let payload_tokenization_receipt = tokenization_receipt(
+        &tokenizer,
+        &tokenizer_signing_key,
+        payload_digest,
+        /*encoded_bytes*/ 256,
+        /*token_count*/ 32,
+    );
     let mut semantic_payload = CompactionSemanticPayloadV2 {
         source_snapshot_digest: source_snapshot.vector_digest,
         source_memory_snapshot_digest: source_memory_snapshot.snapshot_digest,
@@ -299,7 +319,7 @@ fn build(fixture: &Fixture) -> Result<QualifiedCompactionCandidateV2, TrustedCom
     build_qualified_candidate(QualifiedCandidateBuildRequestV1 {
         source_snapshot: fixture.source_snapshot.clone(),
         source_memory_snapshot: &fixture.source_memory_snapshot,
-        generation: generation(2),
+        generation: generation(/*value*/ 2),
         predecessor_checkpoint_digest: Some(digest("predecessor")),
         policy: &fixture.policy,
         semantic_payload: &fixture.semantic_payload,
@@ -474,13 +494,13 @@ fn rotation_requires_monotonic_epoch_and_predecessor_key_digest() {
     let old = enrollment(
         CompactionTrustRoleV1::SemanticGenerator,
         "generator:key:old",
-        4,
+        /*epoch*/ 4,
         &old_key,
     );
     let mut new = enrollment(
         CompactionTrustRoleV1::SemanticGenerator,
         "generator:key:new",
-        5,
+        /*epoch*/ 5,
         &new_key,
     );
     new.predecessor_key_digest = Some(old.key_digest());
@@ -503,7 +523,7 @@ fn trusted_selection_is_order_independent() {
     let right = build_qualified_candidate(QualifiedCandidateBuildRequestV1 {
         source_snapshot: fixture.source_snapshot.clone(),
         source_memory_snapshot: &fixture.source_memory_snapshot,
-        generation: generation(2),
+        generation: generation(/*value*/ 2),
         predecessor_checkpoint_digest: Some(digest("predecessor")),
         policy: &fixture.policy,
         semantic_payload: &fixture.semantic_payload,

@@ -38,17 +38,17 @@ fn evidence() -> NduWellPosednessEvidenceV1 {
         artifact_manifest_digest: digest("artifact-manifest"),
         objective_class_digest: digest("objective-class"),
         operating_domain_digest: digest("operating-domain"),
-        square_integrability: assumption("square-integrability", true),
+        square_integrability: assumption("square-integrability", /*satisfied*/ true),
         conditional_mean: NduConditionalMeanEvidenceV1 {
             evidence_digest: digest("conditional-mean"),
             standardized_absolute_mean_q32: (1_i64 << 32) / 100,
         },
-        coefficient_bounds: assumption("coefficient-bounds", true),
-        lipschitz: assumption("lipschitz", true),
-        generator_monotonicity: assumption("generator-monotonicity", true),
-        terminal_lipschitz: assumption("terminal-lipschitz", true),
+        coefficient_bounds: assumption("coefficient-bounds", /*satisfied*/ true),
+        lipschitz: assumption("lipschitz", /*satisfied*/ true),
+        generator_monotonicity: assumption("generator-monotonicity", /*satisfied*/ true),
+        terminal_lipschitz: assumption("terminal-lipschitz", /*satisfied*/ true),
         continuity_scope: NduContinuityScopeV1::DeclaredOperatingDomain,
-        solver_stability: assumption("solver-stability", true),
+        solver_stability: assumption("solver-stability", /*satisfied*/ true),
         expires_unix_ms: 90,
     }
 }
@@ -149,7 +149,7 @@ fn complete_signed_independent_evidence_is_accepted_without_authority() {
     let evidence = evidence();
     let (verifier, producer, evaluator) = signed_pair(&evidence);
     let certificate = must(
-        decide_ndu_well_posedness_v1(evidence, &producer, &evaluator, &verifier, 50),
+        decide_ndu_well_posedness_v1(evidence, &producer, &evaluator, &verifier, /*now*/ 50),
         "decision",
     );
     assert_eq!(certificate.decision(), NduWellPosednessDecisionV1::Accepted);
@@ -166,7 +166,9 @@ fn missing_support_is_unavailable_and_failed_assumption_rejects() {
     let (verifier, producer, evaluator) = signed_pair(&missing);
     assert_eq!(
         must(
-            decide_ndu_well_posedness_v1(missing, &producer, &evaluator, &verifier, 50),
+            decide_ndu_well_posedness_v1(
+                missing, &producer, &evaluator, &verifier, /*now*/ 50
+            ),
             "decision"
         )
         .decision(),
@@ -178,7 +180,7 @@ fn missing_support_is_unavailable_and_failed_assumption_rejects() {
     let (verifier, producer, evaluator) = signed_pair(&failed);
     assert_eq!(
         must(
-            decide_ndu_well_posedness_v1(failed, &producer, &evaluator, &verifier, 50),
+            decide_ndu_well_posedness_v1(failed, &producer, &evaluator, &verifier, /*now*/ 50),
             "decision"
         )
         .decision(),
@@ -193,7 +195,9 @@ fn conditional_mean_threshold_and_expiry_fail_closed() {
     let (verifier, producer, evaluator) = signed_pair(&threshold);
     assert_eq!(
         must(
-            decide_ndu_well_posedness_v1(threshold, &producer, &evaluator, &verifier, 50),
+            decide_ndu_well_posedness_v1(
+                threshold, &producer, &evaluator, &verifier, /*now*/ 50
+            ),
             "decision"
         )
         .decision(),
@@ -203,7 +207,9 @@ fn conditional_mean_threshold_and_expiry_fail_closed() {
     let expired = evidence();
     let (verifier, producer, evaluator) = signed_pair(&expired);
     assert_eq!(
-        match decide_ndu_well_posedness_v1(expired, &producer, &evaluator, &verifier, 90) {
+        match decide_ndu_well_posedness_v1(
+            expired, &producer, &evaluator, &verifier, /*now*/ 90
+        ) {
             Ok(value) => panic!("expired: {value:?}"),
             Err(error) => error,
         },

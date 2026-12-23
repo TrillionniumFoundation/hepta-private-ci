@@ -1,0 +1,71 @@
+{
+  "no_native_tests_or_models_executed": true,
+  "records": [
+    {
+      "argv": [
+        "node",
+        "/tmp/hepta-cleanup-format-fadf/tools/prettier/package/bin/prettier.cjs",
+        "--version"
+      ],
+      "cwd": "/tmp/hepta-343-blob-policy-fadf/checkout",
+      "exit_code": 0,
+      "name": "prettier-version",
+      "output": "3.5.3\n",
+      "wall_seconds": 0.13549259799947322
+    },
+    {
+      "argv": [
+        "node",
+        "/tmp/hepta-cleanup-format-fadf/tools/prettier/package/bin/prettier.cjs",
+        "--write",
+        "qualification/native-cell-archive-allowlist-20261201-fadf/READBACK.json",
+        "qualification/native-cell-archive-allowlist-20261201-fadf/REVIEW.md",
+        "qualification/native-cell-archive-allowlist-20261201-fadf/after.json",
+        "qualification/native-cell-archive-allowlist-20261201-fadf/before.json"
+      ],
+      "cwd": "/tmp/hepta-343-blob-policy-fadf/checkout",
+      "exit_code": 0,
+      "name": "prettier-write",
+      "output": "qualification/native-cell-archive-allowlist-20261201-fadf/READBACK.json 54ms\nqualification/native-cell-archive-allowlist-20261201-fadf/REVIEW.md 30ms (unchanged)\nqualification/native-cell-archive-allowlist-20261201-fadf/after.json 1ms (unchanged)\nqualification/native-cell-archive-allowlist-20261201-fadf/before.json 0ms (unchanged)\n",
+      "wall_seconds": 0.25471395600015967
+    },
+    {
+      "argv": [
+        "node",
+        "/tmp/hepta-cleanup-format-fadf/tools/prettier/package/bin/prettier.cjs",
+        "--check",
+        "qualification/native-cell-archive-allowlist-20261201-fadf/READBACK.json",
+        "qualification/native-cell-archive-allowlist-20261201-fadf/REVIEW.md",
+        "qualification/native-cell-archive-allowlist-20261201-fadf/after.json",
+        "qualification/native-cell-archive-allowlist-20261201-fadf/before.json"
+      ],
+      "cwd": "/tmp/hepta-343-blob-policy-fadf/checkout",
+      "exit_code": 0,
+      "name": "prettier-check",
+      "output": "Checking formatting...\nAll matched files use Prettier code style!\n",
+      "wall_seconds": 0.2518104669998138
+    },
+    {
+      "argv": [
+        "/workspace/scratch/fadf42de35d0/task-tools/bin/just",
+        "fmt",
+        "--base",
+        "343cbf11238db2a320bbbe7f34df92bd3614bf98"
+      ],
+      "cwd": "/tmp/hepta-343-blob-policy-fadf/checkout",
+      "exit_code": 0,
+      "name": "repository-format",
+      "output": "No changed files need formatting. Use --all for a full repository check.\n",
+      "wall_seconds": 0.11380888900021091
+    },
+    {
+      "argv": ["git", "diff", "--check"],
+      "cwd": "/tmp/hepta-343-blob-policy-fadf/checkout",
+      "exit_code": 0,
+      "name": "diff-check",
+      "output": "",
+      "wall_seconds": 0.008948401999987254
+    }
+  ],
+  "tests_after_format": false
+}

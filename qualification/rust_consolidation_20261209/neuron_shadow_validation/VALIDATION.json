@@ -1,0 +1,99 @@
+{
+  "base": "93508b1a3681c97b6213fd0236f164b428e72e56",
+  "head": "430df1c39be0d824336dde99bfaacc689d656476",
+  "tree": "49fa11410b47a5d4118a5912937fd021086c0475",
+  "host": "mac",
+  "toolchain": "1.96.0",
+  "source_donor": "0bb26140ed20a9e4193dec96dd4bf92c94c91ef3",
+  "source_port": {
+    "preserved": "Current V2 length-framed.v1 digest domain, projection/inhibition/population length prefixes and original public V2 path",
+    "excluded_donor_regression": "Old donor population_v2 digest removed all three framing lengths and changed the domain; that file was not copied",
+    "functional_commits": [
+      "22c13fc3e9b4b690689c87ff1470ba5dcb05b09a",
+      "34da45d9f0f2d6229a01f43a63cb6c0c01390eaf",
+      "4902ad50d6ce87e11a330feade9406851b9e893f",
+      "95d0c0af7a7d8a4fc6308e44d11ccb48c606a189"
+    ],
+    "additional_new_tests": 3,
+    "restored_algorithm_tests": 26,
+    "new_group_counts": {
+      "temporal_override": 3,
+      "gated_v3": 10,
+      "low_rank_min_gru": 7,
+      "diagonal_ssm": 9
+    },
+    "authority": "All three shadow receipts retain DENY_ALL and requires_calibration"
+  },
+  "jobs": [
+    {
+      "phase": "strict_import_format_full_package",
+      "job_id": "1a25ae26152-e37d-2303f",
+      "idempotency_key": "60d150e3-mac-neuron-shadow-port-full-package-v1"
+    },
+    {
+      "phase": "scoped_fix",
+      "job_id": "1a25ae3d306-e37d-2305c",
+      "idempotency_key": "60d150e3-mac-neuron-shadow-port-scoped-fix-v1"
+    }
+  ],
+  "full_package": {
+    "head": "430df1c39be0d824336dde99bfaacc689d656476",
+    "tree": "49fa11410b47a5d4118a5912937fd021086c0475",
+    "base": "93508b1a3681c97b6213fd0236f164b428e72e56",
+    "command": [
+      "just",
+      "test",
+      "--locked",
+      "-p",
+      "codex-hepta-neuron"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 24.31,
+    "log": "/Users/qianqi/hepta-rust-audit-20261209-60d150e3/_audit/neuron-shadow-port-full-package.log",
+    "summary": [
+      "     Summary [  10.161s] 233 tests run: 233 passed, 0 skipped"
+    ],
+    "restored_groups": [
+      "borrowed temporal override with current V2 framing",
+      "input-gated V3",
+      "low-rank minGRU",
+      "diagonal SSM"
+    ],
+    "scope": "crate package, all default test targets"
+  },
+  "scoped_fix": {
+    "head": "430df1c39be0d824336dde99bfaacc689d656476",
+    "command": [
+      "just",
+      "fix",
+      "-p",
+      "codex-hepta-neuron"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 3.65,
+    "log": "/Users/qianqi/hepta-rust-audit-20261209-60d150e3/_audit/neuron-shadow-port-scoped-fix.log",
+    "changed_files": []
+  },
+  "final_blobs": {
+    "codex-rs/hepta-neuron/src/diagonal_ssm_shadow.rs": "1c0f8b947afa3b1d4f40d74e6823f5f9454a05f8",
+    "codex-rs/hepta-neuron/src/diagonal_ssm_shadow_tests.rs": "81edea7ec0e98152fb9339b33f229e1f09d27186",
+    "codex-rs/hepta-neuron/src/gated_sparse_v3.rs": "565de97942ac811ff053b2a58e49fa09b7b29a5d",
+    "codex-rs/hepta-neuron/src/gated_sparse_v3_tests.rs": "7a7c2766b41fbd66439b6dd58c74928c9c2eb3bf",
+    "codex-rs/hepta-neuron/src/lib.rs": "f55dd6a0821f60e6b0f55ebed53d84398d7736b5",
+    "codex-rs/hepta-neuron/src/low_rank_min_gru_shadow.rs": "85b0b4c43b5a4b88bf267aeda93c8f9556c76cce",
+    "codex-rs/hepta-neuron/src/low_rank_min_gru_shadow_tests.rs": "2f2aa14281608bc849f329ba718f93a40c2d64a1",
+    "codex-rs/hepta-neuron/src/population_temporal_override_tests.rs": "498e8ffcb6f780a96d3d7d4a2293910e27382f87",
+    "codex-rs/hepta-neuron/src/population_v2.rs": "db07b94793131a9b56ae87c876c4606d4e41cc0e",
+    "codex-rs/hepta-neuron/src/population_v2_tests.rs": "bb750288b15800334b1776058d02db55ed243af8"
+  },
+  "pack": {
+    "path": "/Users/qianqi/hepta-rust-audit-20261209-60d150e3/_audit/neuron-shadow-port-audited-history.pack",
+    "size": 49143,
+    "sha256": "be3e729e1333d2124520cbed4f28a159dadfde50af5b267f5add9a9dc8f5b06f"
+  },
+  "clean": true,
+  "limitations": [
+    "These are deterministic shadow algorithms; no production model, hardware, efficacy or calibration claim",
+    "This patch does not restore the separate donor research binaries or other remaining Wine source groups"
+  ]
+}

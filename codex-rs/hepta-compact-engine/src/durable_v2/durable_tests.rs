@@ -36,13 +36,100 @@ async fn claimed_outbox_is_reconciled_after_restart_and_completed_once() {
     let owner = StableId::new("agent-owner").expect("owner");
     let trust = crate::durable_v2::product_e2e_tests::ProductTrustFixture::new(&owner);
     let now = 1_800_000_000;
+    // Seed the exact pre-upgrade schema and original unleased claim state in a
+    // real FULL-durability transaction. New claims have a 300-second lease;
+    // this original immediate-reset regression specifically remains legacy.
+    let legacy_pool = codex_state::SqliteConfig::open_durable_evidence_url(&url)
+        .await
+        .expect("pre-upgrade private pool");
+    let mut legacy = legacy_pool
+        .begin_with("BEGIN IMMEDIATE")
+        .await
+        .expect("legacy transaction");
+    sqlx::raw_sql(include_str!("compaction_schema.sql"))
+        .execute(&mut *legacy)
+        .await
+        .expect("exact pre-upgrade schema without a protocol marker or worker lease");
+    let publication = digest("publication");
+    insert_outbox_raw(
+        &mut legacy,
+        owner.as_str(),
+        &publication.to_string(),
+        "checkpoint-published",
+        b"event".to_vec(),
+        now + 10,
+    )
+    .await
+    .expect("legacy event");
+    let event_id = outbox_event_id(publication, "checkpoint-published");
+    let updated = sqlx::query(
+        "UPDATE compaction_outbox SET state = 'claimed', claim_token = ?,
+                attempt_count = attempt_count + 1
+         WHERE owner_id = ? AND event_id = ? AND state = 'pending'",
+    )
+    .bind("claim-1")
+    .bind(owner.as_str())
+    .bind(event_id.to_string())
+    .execute(&mut *legacy)
+    .await
+    .expect("original unleased claim transition");
+    assert_eq!(updated.rows_affected(), 1);
+    let row = sqlx::query(
+        "SELECT event_id, publication_digest, event_kind, payload, attempt_count, claim_token
+         FROM compaction_outbox WHERE owner_id = ? AND event_id = ?",
+    )
+    .bind(owner.as_str())
+    .bind(event_id.to_string())
+    .fetch_one(&mut *legacy)
+    .await
+    .expect("actual stored legacy claim");
+    let claimed = DurableCompactionOutboxEventV1 {
+        event_id: parse_digest(&row.get::<String, _>("event_id"), "event").expect("event"),
+        publication_digest: parse_digest(
+            &row.get::<String, _>("publication_digest"),
+            "publication",
+        )
+        .expect("publication"),
+        event_kind: row.get("event_kind"),
+        payload: row.get("payload"),
+        attempt_count: u32::try_from(row.get::<i64, _>("attempt_count")).expect("attempt"),
+        claim_token: row.get("claim_token"),
+    };
+    type LegacyImage = (
+        String,
+        String,
+        String,
+        String,
+        Vec<u8>,
+        String,
+        String,
+        i64,
+        Option<String>,
+        i64,
+        i64,
+        Option<i64>,
+        Option<String>,
+    );
+    let original_image: LegacyImage = sqlx::query_as(
+        "SELECT owner_id, event_id, publication_digest, event_kind, payload, payload_digest,
+                    state, attempt_count, claim_token, next_attempt_at_unix_seconds,
+                    created_at_unix_seconds, delivered_at_unix_seconds, terminal_error_digest
+             FROM compaction_outbox WHERE owner_id = ? AND event_id = ?",
+    )
+    .bind(owner.as_str())
+    .bind(event_id.to_string())
+    .fetch_one(&mut *legacy)
+    .await
+    .expect("all historical outbox columns");
+    legacy.commit().await.expect("durable pre-upgrade claim");
+    legacy_pool.close().await;
     crate::durable_v2::MemoryCheckpointCoordinatorV2::open_with_manifest_chain(
         &url,
         owner.as_str(),
         trust.root.verifying_key().to_bytes(),
         std::slice::from_ref(&trust.manifest_bytes),
         "outbox-test-lease",
-        1,
+        /*lease_epoch*/ 1,
         now + 100,
         now,
     )
@@ -53,43 +140,50 @@ async fn claimed_outbox_is_reconciled_after_restart_and_completed_once() {
         manifest_digest: trust.registry.manifest_digest(),
         lease_token_digest: Digest32::of_bytes(b"outbox-test-lease"),
         lease_epoch: 1,
+        minimum_expiry_unix_seconds: now + 100,
         now_unix_seconds: time,
     };
-    let store = DurableCompactionStoreV1::open(&url, "agent-owner")
-        .await
-        .expect("open store");
-    let publication = digest("publication");
-    let mut connection = store.pool.acquire().await.expect("connection");
-    sqlx::query("BEGIN IMMEDIATE")
-        .execute(&mut *connection)
-        .await
-        .expect("begin");
-    insert_outbox_raw(
-        &mut connection,
-        store.owner_id(),
-        &publication.to_string(),
-        "checkpoint-published",
-        b"event".to_vec(),
-        now + 10,
-    )
-    .await
-    .expect("insert outbox");
-    sqlx::query("COMMIT")
-        .execute(&mut *connection)
-        .await
-        .expect("commit");
-    drop(connection);
-
-    let claimed = store
-        .claim_next_outbox(now + 10, "claim-1", &fence(now + 10))
-        .await
-        .expect("claim")
-        .expect("event");
-    drop(store);
-
     let reopened = DurableCompactionStoreV1::open(&url, "agent-owner")
         .await
         .expect("reopen");
+    let migrated_image: LegacyImage = sqlx::query_as(
+        "SELECT owner_id, event_id, publication_digest, event_kind, payload, payload_digest,
+                    state, attempt_count, claim_token, next_attempt_at_unix_seconds,
+                    created_at_unix_seconds, delivered_at_unix_seconds, terminal_error_digest
+             FROM compaction_outbox WHERE owner_id = ? AND event_id = ?",
+    )
+    .bind(owner.as_str())
+    .bind(event_id.to_string())
+    .fetch_one(&reopened.pool)
+    .await
+    .expect("unchanged historical outbox columns");
+    // Rust tuple equality/debug implementations stop at 12 fields.
+    // Keep all 13 historical columns in the unchanged-image assertion.
+    assert_eq!(migrated_image.0, original_image.0, "owner_id");
+    assert_eq!(migrated_image.1, original_image.1, "event_id");
+    assert_eq!(migrated_image.2, original_image.2, "publication_digest");
+    assert_eq!(migrated_image.3, original_image.3, "event_kind");
+    assert_eq!(migrated_image.4, original_image.4, "payload");
+    assert_eq!(migrated_image.5, original_image.5, "payload_digest");
+    assert_eq!(migrated_image.6, original_image.6, "state");
+    assert_eq!(migrated_image.7, original_image.7, "attempt_count");
+    assert_eq!(migrated_image.8, original_image.8, "claim_token");
+    assert_eq!(
+        migrated_image.9, original_image.9,
+        "next_attempt_at_unix_seconds"
+    );
+    assert_eq!(
+        migrated_image.10, original_image.10,
+        "created_at_unix_seconds"
+    );
+    assert_eq!(
+        migrated_image.11, original_image.11,
+        "delivered_at_unix_seconds"
+    );
+    assert_eq!(
+        migrated_image.12, original_image.12,
+        "terminal_error_digest"
+    );
     assert_eq!(
         reopened
             .reconcile_claims(now + 11, &fence(now + 11))
@@ -142,12 +236,22 @@ async fn trust_revocation_is_one_way_and_epoch_scoped() {
     .expect("insert trust");
     let key_id = StableId::new("eval-key".to_string()).expect("key id");
     store
-        .revoke_trust(CompactionTrustRoleV1::Evaluator, &key_id, 7, 50)
+        .revoke_trust(
+            CompactionTrustRoleV1::Evaluator,
+            &key_id,
+            /*trust_epoch*/ 7,
+            /*revoked_at_unix_seconds*/ 50,
+        )
         .await
         .expect("revoke");
     assert!(matches!(
         store
-            .revoke_trust(CompactionTrustRoleV1::Evaluator, &key_id, 7, 51)
+            .revoke_trust(
+                CompactionTrustRoleV1::Evaluator,
+                &key_id,
+                /*trust_epoch*/ 7,
+                /*revoked_at_unix_seconds*/ 51
+            )
             .await,
         Err(DurableCompactionError::Conflict(_))
     ));
@@ -231,4 +335,72 @@ fn artifact_limits_cover_the_production_ceiling() {
         checkpoint_image: vec![3],
     };
     assert!(oversized.validate().is_err());
+}
+
+#[cfg(target_os = "linux")]
+async fn seed_payload_history(url: &str, owner: &str, rows: u64, payload_bytes: usize) {
+    let store = DurableCompactionStoreV1::open(url, owner)
+        .await
+        .expect("seed store");
+    let mut transaction = store.pool.begin().await.expect("seed transaction");
+    let mut payload = vec![0x5a; payload_bytes];
+    for index in 0..rows {
+        payload[..8].copy_from_slice(&index.to_be_bytes());
+        let digest = Digest32::of_bytes(&payload).to_string();
+        sqlx::query(
+            "INSERT INTO compaction_payloads
+             (owner_id, payload_digest, payload_bytes, payload_bytes_digest,
+              encoded_bytes, token_count, generator_key_id, generator_trust_epoch,
+              tokenizer_key_id, tokenizer_trust_epoch, created_at_unix_seconds)
+             VALUES (?, ?, ?, ?, ?, 1, 'generator', 1, 'tokenizer', 1, 1)",
+        )
+        .bind(owner)
+        .bind(&digest)
+        .bind(&payload)
+        .bind(&digest)
+        .bind(i64::try_from(payload.len()).expect("bounded fixture length"))
+        .execute(&mut *transaction)
+        .await
+        .expect("persist independent payload");
+    }
+    transaction.commit().await.expect("seed commit");
+    store.pool.close().await;
+}
+
+#[cfg(target_os = "linux")]
+fn peak_rss_kib() -> u64 {
+    std::fs::read_to_string("/proc/self/status")
+        .expect("Linux process status")
+        .lines()
+        .find_map(|line| line.strip_prefix("VmHWM:"))
+        .and_then(|line| line.split_whitespace().next())
+        .expect("Linux peak RSS")
+        .parse()
+        .expect("peak RSS in KiB")
+}
+
+#[cfg(target_os = "linux")]
+#[tokio::test]
+async fn cold_reopen_does_not_materialize_retained_payload_history() {
+    const HISTORY_ROWS: u64 = 64;
+    const PAYLOAD_BYTES: usize = 1024 * 1024;
+    const MAX_REOPEN_GROWTH_KIB: u64 = 24 * 1024;
+    let temp = TempDir::new().expect("tempdir");
+    let url = database_url(&temp);
+    let owner = "payload-memory-owner";
+    seed_payload_history(&url, owner, HISTORY_ROWS, PAYLOAD_BYTES).await;
+    let before = peak_rss_kib();
+    let reopened = DurableCompactionStoreV1::open(&url, owner)
+        .await
+        .expect("cold reopen verifies complete retained history");
+    let after = peak_rss_kib();
+    let growth = after.saturating_sub(before);
+    reopened.pool.close().await;
+    println!(
+        "COMPACTION_PAYLOAD_REOPEN rows={HISTORY_ROWS} bytes_per_row={PAYLOAD_BYTES} peak_before_kib={before} peak_after_kib={after} growth_kib={growth}"
+    );
+    assert!(
+        growth <= MAX_REOPEN_GROWTH_KIB,
+        "cold reopen retained {growth} KiB; fixture budget is {MAX_REOPEN_GROWTH_KIB} KiB"
+    );
 }

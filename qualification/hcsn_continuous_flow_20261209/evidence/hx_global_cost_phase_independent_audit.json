@@ -1,0 +1,170 @@
+{
+  "schema": "hepta.hcsn.global-cost-phase.independent-saved-audit.v1",
+  "passed": true,
+  "result_sha256": "5f6c31718ac382b143dd2ac76b57c070cb6246324f462fbb77ccd348e656dbbf",
+  "manifest_sha256": "07f834b42d252a5b9204dc90962532b1b647e20c9b8c8b400c1643d5071331b4",
+  "audited_source_count": 25,
+  "configurations": 3,
+  "cases": 60,
+  "numeric_gates": 1797,
+  "representation_gates": 955,
+  "semantic_gates": 368,
+  "reconstructed_saved_central_difference_values": 384,
+  "max_saved_difference_reconstruction_relative": "4.05268480871865606829464715734817511754653377335190641181488080518572421913206675539162254886807572781572681716133699129E-56",
+  "saved_flow_generation_geometry_terms": 528,
+  "representation_classifications": {
+    "nonzero_representable": 625,
+    "natural_underflow": 143,
+    "exact_zero": 187
+  },
+  "refusals": 13,
+  "negative_control_counts": {
+    "naive_distance": 3,
+    "raw_boundary_derivative": 3,
+    "raw_risk_derivative": 2,
+    "missing_reset_gap": 6
+  },
+  "wrong_reset_controls_separated": 5,
+  "maxima_by_gate": {
+    "constant": {
+      "normalized": 1.5167551076937562e-13,
+      "absolute": 4.227948995083361e-12,
+      "relative_including_below_floor": 1.5731925882889096e-13,
+      "gated_relative": 1.5731925882889096e-13
+    },
+    "threshold": {
+      "normalized": 9.253005484241082e-14,
+      "absolute": 1.0086559750987191e-13,
+      "relative_including_below_floor": 1.0,
+      "gated_relative": 0
+    },
+    "state": {
+      "normalized": 9.232372985991257e-12,
+      "absolute": 1.7273834073706155e-06,
+      "relative_including_below_floor": 1.0,
+      "gated_relative": 9.2324223306626e-12
+    },
+    "log_state": {
+      "normalized": 4.647696776261067e-12,
+      "absolute": 1.619391603351794e-11,
+      "relative_including_below_floor": 1.4209190060204573e-11,
+      "gated_relative": 0
+    },
+    "derivative": {
+      "normalized": 5.549237700751674e-12,
+      "absolute": 1.8499055990440028e+86,
+      "relative_including_below_floor": 1.0,
+      "gated_relative": 1.61940048749421e-11
+    },
+    "flow": {
+      "normalized": 2.039495917596993e-12,
+      "absolute": 9.209518025895428e-12,
+      "relative_including_below_floor": 1.0,
+      "gated_relative": 7.532971678714476e-12
+    },
+    "log_flow": {
+      "normalized": 3.213501905452944e-12,
+      "absolute": 2.1393949899044942e-08,
+      "relative_including_below_floor": 7.0631310731933315e-12,
+      "gated_relative": 0
+    }
+  },
+  "worst_relative_inverse_residual": {
+    "configuration": "gamma_half",
+    "case_id": "small_0",
+    "ell": -36.0,
+    "phase": "finite_threshold",
+    "root_status": "positive_full_HX",
+    "threshold": 0.0900847047120722,
+    "dc_dell": -4.040676238883818e-15,
+    "log_abs_dc_dell": -33.142364331082746,
+    "displayed_cost": 3.370439714355869e-13,
+    "log_cost": -28.718562994032624,
+    "delta": 1453.0746024180946,
+    "log_delta": 7.281437005967377,
+    "rho": 0.01638443834510086,
+    "q_over_y": 2326.203289003418,
+    "root_residual_normalized": 1.7839260948077112e-12,
+    "root_cost_relative_residual": 5.292858635655032,
+    "iterations": 17,
+    "function_calls": 18,
+    "matched_root_tolerance": 2.6306948863435708e-12
+  },
+  "underflowed_values_with_nonzero_derivatives": [
+    {
+      "configuration": "gamma_half",
+      "case_id": "active_8",
+      "ell": -1e-200,
+      "field": "boundary_squared",
+      "value": 0.0,
+      "derivative": -4.692057333761041e-195,
+      "log_abs_derivative": -447.4582219836507
+    },
+    {
+      "configuration": "gamma_one",
+      "case_id": "active_7",
+      "ell": -1e-120,
+      "field": "risk_cubed",
+      "value": 0.0,
+      "derivative": -1.0808944187270199e-239,
+      "log_abs_derivative": -550.2400483616926
+    },
+    {
+      "configuration": "gamma_one",
+      "case_id": "active_8",
+      "ell": -1e-200,
+      "field": "boundary_squared",
+      "value": 0.0,
+      "derivative": -1.8642025799136395e-195,
+      "log_abs_derivative": -448.3812597432696
+    },
+    {
+      "configuration": "gamma_one",
+      "case_id": "active_8",
+      "ell": -1e-200,
+      "field": "value_excess",
+      "value": 0.0,
+      "derivative": -9.360855833055322e-198,
+      "log_abs_derivative": -453.675311691356
+    },
+    {
+      "configuration": "gamma_two",
+      "case_id": "active_7",
+      "ell": -1e-120,
+      "field": "value_excess",
+      "value": 0.0,
+      "derivative": -8.69662319980146e-239,
+      "log_abs_derivative": -548.1549024132153
+    },
+    {
+      "configuration": "gamma_two",
+      "case_id": "active_8",
+      "ell": -1e-200,
+      "field": "boundary_squared",
+      "value": 0.0,
+      "derivative": -9.425624298744685e-197,
+      "log_abs_derivative": -451.365831350093
+    },
+    {
+      "configuration": "gamma_two",
+      "case_id": "active_8",
+      "ell": -1e-200,
+      "field": "risk",
+      "value": 0.0,
+      "derivative": -1.689076523404919e-200,
+      "log_abs_derivative": -459.9928366550797
+    }
+  ],
+  "model_or_oracle_imports": 0,
+  "new_forward_evaluations": 0,
+  "new_fits": 0,
+  "original_qualification_wall_seconds": 2.544567291999556,
+  "audit_wall_seconds": 0.1418548629990255,
+  "limitations": [
+    "The saved 80-digit oracle is audited, not regenerated or interval bounded.",
+    "Tiny K passes normalized residual gates; worst relative inverse residual exceeds 5.",
+    "Natural underflow is kept; representable derivatives are not forced to zero.",
+    "Scalar ell-coordinate qualification does not extend the prior Torch network across the phase."
+  ],
+  "auditor_sha256": "d85224992ef23bd70bb5fff8ac5d974f32f7b075892bddecb9273551dd6e7cf1"
+}

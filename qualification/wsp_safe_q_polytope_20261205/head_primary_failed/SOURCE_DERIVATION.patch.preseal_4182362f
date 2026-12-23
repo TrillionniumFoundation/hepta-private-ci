@@ -1,0 +1,219 @@
+--- qualified_gradient_native
++++ six_head_ablation
+@@ -1,5 +1,7 @@
+-"""One full read-only comparison of both predeclared gradient candidates."""
++"""Six frozen head masks of the existing safe Q edit; no optimization."""
+ from fractions import Fraction as F
++from datetime import datetime, timezone
++import copy
+ import gzip
+ import hashlib
+ import json
+@@ -17,7 +19,8 @@
+ import independent_graph as algebra
+ 
+ HERE=Path(__file__).resolve().parent
+-TRAIN=Path('/home/qian-qi/.local/state/wsp-safe-q-gradient-20261204-v1')
++COMPILED=Path('/home/qian-qi/.local/state/wsp-train64-safe-action-q-20261204-v1')
++FULL_NATIVE=Path('/home/qian-qi/.local/state/wsp-train64-safe-action-native-20261204-v1')
+ FEATURE=Path('/home/qian-qi/.local/state/wsp-train64-features-20261204-v3')
+ READER=Path('/home/qian-qi/work/wsp-fit53-fixed-reference-20261204-v1')
+ BINARY=READER/'target/release/fit53-fixed-reference-native-reader'
+@@ -25,9 +28,11 @@
+ IMPLEMENTATION='67213cb881d05ba45abe67b4384d359c095f91f305aed69e54e414d873dba24b'
+ MODEL='608e4f54ebf89d85f9778a26034144c6c7cc3f5f8e0b988cbcd9a5ac57dcb937'
+ REFERENCE='776d8403bf00e8ed36c9b9d64a4826818e8f37c455b6f364b40ecdc87edcb6b7'
+-TRAIN_RESULT='3bc9b4be1273412e0aa722ddfbb9c1efa0b892c9d7eb762cd24c6b0e64f8274e'
+-METHODS=('fista','adam')
+-CAP=256*1024**2
++FULL_MODEL='325a1392ac45edc45319a6640c38d3257ecba695388550850fb529d6a618d747'
++METHODS=('wait_only','read_only','repair_only','without_wait','without_read','without_repair')
++HEADS=((0,),(1,),(2,),(1,2),(0,2),(0,1))
++EXPECTED_CHANGED=(40,29,10,39,50,69)
++CAP=768*1024**2
+ PINS={}
+ 
+ 
+@@ -105,46 +110,71 @@
+     resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+ 
+ 
++def word_list(model):
++    n=model['network']; values=[x for row in n['w1'] for x in row]+n['b1']+[x for row in n['w2'] for x in row]+n['b2']
++    assert len(values)==4324
++    return [struct.pack('<d',x) for x in values]
++
++
+ def prepare():
+-    result_path=TRAIN/'output/RESULT.json';assert pin(result_path)['sha256']==TRAIN_RESULT
+-    training=json.loads(result_path.read_bytes());assert training['status']=='COMPLETED_REQUIRES_NATIVE_COMPARISON'
+-    assert training['inputs_unchanged'] and not training['fresh64_accessed']
+-    inputs=[pin(result_path),pin(TRAIN/'PLAN.json'),pin(FEATURE/'artifacts/TRAINED_MODEL.json'),
+-        pin(FEATURE/'artifacts/ENVIRONMENT_REFERENCE.json'),pin(FEATURE/'extraction/RESULT.json'),pin(BINARY),
+-        pin(READER/'COMPILED_SOURCE_MANIFEST_V1.json')]
+-    assert inputs[2]['sha256']==MODEL and inputs[3]['sha256']==REFERENCE and inputs[5]['sha256']==BINARY_SHA
+-    manifest=json.loads((READER/'COMPILED_SOURCE_MANIFEST_V1.json').read_bytes())
+-    for e in manifest['files']:
+-        q=pin(READER/e['path']);assert q['bytes']==e['bytes'] and q['sha256']==e['sha256'];inputs.append(q)
+-    for method in METHODS:
+-        checked=training['methods'][method]['serialized_exact_check']
+-        assert checked['eligible_for_readonly_native_comparison'] and checked['budget_exact']
+-        e=checked['candidate'];assert pin(Path(e['path']))==e;inputs.append(e)
+-    extraction=json.loads((FEATURE/'extraction/RESULT.json').read_bytes())
+-    for c in extraction['calls']:
+-        e=c['response'];assert pin(Path(e['path']))==e;inputs.append(e)
+-    for i in range(64):inputs.append(pin(FEATURE/f'artifacts/TRAIN64_PUBLIC/train_fit53_{i:04d}_PUBLIC.json'))
+-    sources=[pin(HERE/name) for name in ('native_compare.py','independent_graph.py','NATIVE_PLAN.md')]
+-    plan={'schema':'hepta.safe-q.gradient-native-plan.v1','status':'SEALED_BEFORE_ANY_NATIVE_CALL',
+-        'inputs':inputs,'sources':sources,'methods':list(METHODS),'native_calls':64,
++    os.umask(0o077)
++    source_raw=(HERE/'SOURCE_PLAN.json').read_bytes(); source_plan=json.loads(source_raw)
++    PINS.update({p['path']:p for p in source_plan['inputs']+source_plan['sources']})
++    assert len(PINS)==len(source_plan['inputs'])+len(source_plan['sources'])
++    for path in PINS:read(Path(path))
++    original_raw=read(FEATURE/'artifacts/TRAINED_MODEL.json')
++    full_raw=read(COMPILED/'output/PROPOSAL_MODEL.json')
++    assert sha(original_raw)==MODEL and sha(full_raw)==FULL_MODEL
++    original=json.loads(original_raw);full=json.loads(full_raw)
++    old_words=word_list(original);full_words=word_list(full)
++    changed=[i for i in range(4324) if old_words[i]!=full_words[i]]
++    allowed=set(range(4128,4272))|{4320,4321,4322}
++    assert len(changed)==79 and set(changed)<=allowed
++    old_result=json.loads(read(FULL_NATIVE/'output/RESULT.json'))
++    assert old_result['native_quality_qualified'] and old_result['candidate_sha256']==FULL_MODEL
++    model_dir=HERE/'models';model_dir.mkdir(mode=0o700,exist_ok=False)
++    inputs=list(source_plan['inputs']); candidates=[];mask_rows=[]
++    for name,heads,expected in zip(METHODS,HEADS,EXPECTED_CHANGED,strict=True):
++        candidate=copy.deepcopy(original)
++        for h in heads:
++            candidate['network']['w2'][h]=list(full['network']['w2'][h])
++            candidate['network']['b2'][h]=full['network']['b2'][h]
++        cpin=save(model_dir/(name+'.json'),candidate)
++        actual=json.loads((model_dir/(name+'.json')).read_bytes());words=word_list(actual)
++        selected={i for h in heads for i in list(range(4128+48*h,4176+48*h))+[4320+h]}
++        assert all(words[i]==(full_words[i] if i in selected else old_words[i]) for i in range(4324))
++        actual_changed=[i for i in range(4324) if words[i]!=old_words[i]]
++        assert len(actual_changed)==expected and set(actual_changed)==set(changed)&selected
++        delta=[F(struct.unpack('<d',words[i])[0])-F(struct.unpack('<d',old_words[i])[0]) for i in sorted(allowed)]
++        l1=sum(abs(x) for x in delta);linf=max(abs(x) for x in delta);l2sq=sum(x*x for x in delta)
++        assert l1<=128 and linf<=16
++        candidates.append(cpin);inputs.append(cpin)
++        mask_rows.append({'name':name,'heads':list(heads),'changed_words':expected,'changed_indices':actual_changed,
++                         'delta_l1_exact':str(l1),'delta_linf_exact':str(linf),'delta_l2_squared_exact':str(l2sq)})
++    sources=list(source_plan['sources'])+[pin(HERE/'SOURCE_PLAN.json')]
++    plan={'schema':'hepta.safe-q.six-head-native-plan.v1','status':'SEALED_BEFORE_ANY_NATIVE_CALL',
++        'frozen_utc':datetime.now(timezone.utc).isoformat(),'source_plan_sha256':sha(source_raw),
++        'inputs':inputs,'sources':sources,'methods':list(METHODS),'head_masks':mask_rows,'native_calls':192,
+         'worlds_per_candidate':64,'ordered_pairs':[[i,i+1] for i in range(0,64,2)],
+-        'all_candidates_retained_even_if_margin_failed':True,'new_draws':0,'optimizer_calls':0,
+-        'fresh64_accessed':False,'evidence_cap_bytes':CAP,'minimum_free_bytes':512*1024**2,
+-        'overall_wall_seconds':240,'parent_cpu_seconds':180,'memory_bytes':2147483648,
+-        'candidate_pins':[training['methods'][method]['serialized_exact_check']['candidate'] for method in METHODS]}
+-    print(json.dumps({'status':plan['status'],'plan':save(HERE/'PLAN.json',plan),'new_native_calls':0}))
++        'all_six_candidates_retained':True,'new_draws':0,'optimizer_calls':0,
++        'fresh64_accessed':False,'evidence_cap_bytes':CAP,'minimum_free_bytes':1024**3,
++        'overall_wall_seconds':420,'parent_cpu_seconds':300,'memory_bytes':2147483648,
++        'candidate_pins':candidates}
++    for path in PINS:read(Path(path))
++    print(json.dumps({'status':plan['status'],'plan':save(HERE/'PLAN.json',plan),
++                      'candidate_pins':candidates,'new_native_calls':0}))
+ 
+ 
+ def run():
+-    os.umask(0o077);resource.setrlimit(resource.RLIMIT_CPU,(180,182));resource.setrlimit(resource.RLIMIT_AS,(2*1024**3,)*2)
++    os.umask(0o077);resource.setrlimit(resource.RLIMIT_CPU,(300,302));resource.setrlimit(resource.RLIMIT_AS,(2*1024**3,)*2)
+     cpus=sorted(os.sched_getaffinity(0));os.sched_setaffinity(0,{cpus[min(1,len(cpus)-1)]})
+     start,cpu=time.perf_counter(),time.process_time();child_start=resource.getrusage(resource.RUSAGE_CHILDREN)
+     out=HERE/'output';out.mkdir(mode=0o700,exist_ok=False)
+     raw_plan=(HERE/'PLAN.json').read_bytes();plan=json.loads(raw_plan)
+     PINS.update({e['path']:e for e in plan['inputs']+plan['sources']})
+     assert len(PINS)==len(plan['inputs'])+len(plan['sources'])
+-    result={'schema':'hepta.safe-q.matched-native-comparison.v1','status':'RUNNING','plan_sha256':sha(raw_plan),
+-        'native_calls':0,'new_optimizer_calls':0,'new_draws':0,'fresh64_accessed':False,'methods':{}}
++    result={'schema':'hepta.safe-q.six-head-native-comparison.v1','status':'RUNNING','plan_sha256':sha(raw_plan),
++        'started_utc':datetime.now(timezone.utc).isoformat(),'native_calls':0,'new_optimizer_calls':0,'new_draws':0,'fresh64_accessed':False,'methods':{}}
+     try:
+         for p in PINS:read(Path(p))
+         assert shutil.disk_usage(HERE).free>=plan['minimum_free_bytes']
+@@ -155,8 +185,8 @@
+             calls=[];worlds=[]
+             result['methods'][method]={'calls':calls,'worlds':worlds}
+             for first in range(0,64,2):
+-                assert time.perf_counter()-start<240
+-                assert evidence_bytes+32*1024**2<CAP and shutil.disk_usage(HERE).free>32*1024**2
++                assert time.perf_counter()-start<420
++                assert evidence_bytes+64*1024**2<CAP and shutil.disk_usage(HERE).free>64*1024**2
+                 public=[]
+                 for i in (first,first+1):
+                     b=read(FEATURE/f'artifacts/TRAIN64_PUBLIC/train_fit53_{i:04d}_PUBLIC.json');public.append({'public_json':b.decode(),'expected_public_sha256':sha(b)})
+@@ -171,7 +201,7 @@
+                 with req.open('rb') as stdin,res.open('xb') as stdout,err.open('xb') as stderr:
+                     proc=subprocess.Popen([str(BINARY)],stdin=stdin,stdout=stdout,stderr=stderr,start_new_session=True,preexec_fn=child_limits)
+                     result['native_calls']+=1
+-                    try:code=proc.wait(timeout=min(40.,max(.1,240.-(time.perf_counter()-start))))
++                    try:code=proc.wait(timeout=min(40.,max(.1,420.-(time.perf_counter()-start))))
+                     except BaseException:
+                         os.killpg(proc.pid,signal.SIGKILL);proc.wait();raise
+                 qr,_=compress(req);rr,response_raw=compress(res)
+@@ -183,6 +213,8 @@
+                 assert response['original_sha256']==MODEL and response['candidate_sha256']==cpin['sha256'] and response['environment_reference_sha256']==REFERENCE
+                 assert response['quality']['complete_requested_cohort_evaluated'] and len(response['worlds'])==len(response['quality']['worlds'])==2
+                 old=json.loads(gzip.decompress(read(FEATURE/f'extraction/{first:02d}.response.json.gz')))
++                full_response=json.loads(read(FULL_NATIVE/f'output/{first:02d}.response.json'))
++                assert full_response['candidate_sha256']==FULL_MODEL and full_response['original_sha256']==MODEL and full_response['environment_reference_sha256']==REFERENCE
+                 for pos,(world,prior,quality) in enumerate(zip(response['worlds'],old['worlds'],response['quality']['worlds'])):
+                     assert world['public_sha256']==public[pos]['expected_public_sha256']==quality['public_sha256']
+                     assert world['environment_graph_sha256']==prior['environment_graph_sha256']==quality['environment_graph_sha256']
+@@ -203,6 +235,17 @@
+                         chosen=max((a for a in range(6) if row['legal'][a]),key=lambda a:(scores[a],-a))
+                         assert chosen==row['candidate_action'];selected.append(chosen)
+                     baseline=baseline_dp(nodes);after,delta,outside=pair_dp(nodes,selected,baseline)
++                    full_world=full_response['worlds'][pos]
++                    assert full_world['public_sha256']==world['public_sha256'] and full_world['environment_graph_sha256']==world['environment_graph_sha256']
++                    assert len(full_world['rows'])==len(nodes)
++                    full_nodes=[]
++                    for node,old_row,full_row in zip(nodes,prior['rows'],full_world['rows'],strict=True):
++                        assert full_row['state']==old_row['state'] and full_row['legal']==old_row['legal']
++                        assert full_row['baseline_scores_f64_le_hex']==old_row['baseline_scores_f64_le_hex']
++                        assert full_row['branches']==old_row['branches']
++                        full_action=full_row['candidate_action'];assert full_row['legal'][full_action]
++                        full_nodes.append({**node,'baseline':full_action})
++                    full_value=baseline_dp(full_nodes);_,delta_full,_=pair_dp(full_nodes,selected,full_value)
+                     native=band(quality['root_gross_gain']);independent=delta[0]
+                     assert native[0]<=independent[0]<=independent[1]<=native[1]
+                     negative=sum(hi<0 for lo,hi in delta);unresolved=sum(lo<0<=hi for lo,hi in delta)
+@@ -212,7 +255,10 @@
+                     worlds.append({'ordinal':first+pos,'states':len(nodes),'changed_actions':changed_actions,
+                         'native':quality,'independent_root_gain':display(independent),'independent_negative_states':negative,
+                         'independent_unresolved_states':unresolved,'actions_outside_baseline_certified_safe_set':outside,
+-                        'baseline_root_value':display(baseline[0]),'candidate_root_value':display(after[0])})
++                        'baseline_root_value':display(baseline[0]),'candidate_root_value':display(after[0]),
++                        'versus_full_edit_root_gain':display(delta_full[0]),
++                        'versus_full_edit_negative_states':sum(hi<0 for lo,hi in delta_full),
++                        'versus_full_edit_unresolved_states':sum(lo<0<=hi for lo,hi in delta_full)})
+                 print(json.dumps({'method':method,'worlds':len(worlds),'native_calls':result['native_calls']}),flush=True)
+             assert len(worlds)==64 and sum(w['states'] for w in worlds)==29215
+             native_mean=tuple(sum((F(w['native']['root_gross_gain'][key]) for w in worlds),F())/64 for key in ('lo','hi'))
+@@ -226,8 +272,11 @@
+                 'actions_outside_baseline_certified_safe_set':sum(w['actions_outside_baseline_certified_safe_set'] for w in worlds),
+                 'all_state_retention':all(w['native']['accepted'] and w['independent_negative_states']==w['independent_unresolved_states']==0 for w in worlds),
+                 'positive_roots':sum(F(w['independent_root_gain']['lo'])>0 for w in worlds),
+-                'negative_roots':sum(F(w['independent_root_gain']['hi'])<0 for w in worlds)}
+-        assert result['native_calls']==64;result['status']='COMPLETE_BOTH_CANDIDATES_RETAINED'
++                'negative_roots':sum(F(w['independent_root_gain']['hi'])<0 for w in worlds),
++                'versus_full_edit_mean_root_gain':display(tuple(sum((F(w['versus_full_edit_root_gain'][key]) for w in worlds),F())/64 for key in ('lo','hi'))),
++                'versus_full_edit_negative_states':sum(w['versus_full_edit_negative_states'] for w in worlds),
++                'versus_full_edit_unresolved_states':sum(w['versus_full_edit_unresolved_states'] for w in worlds)}
++        assert result['native_calls']==192;result['status']='COMPLETE_ALL_SIX_FIXED_ABLATIONS'
+     except BaseException as error:result.update(status='FAIL',error=repr(error),traceback=traceback.format_exc())
+     finally:
+         try:
+@@ -235,7 +284,7 @@
+             result['inputs_unchanged']=True
+         except BaseException as error:result.update(status='FAIL_INPUT_RECHECK',inputs_unchanged=False,input_error=repr(error))
+         child=resource.getrusage(resource.RUSAGE_CHILDREN)
+-        result.update(wall_seconds=time.perf_counter()-start,parent_cpu_seconds=time.process_time()-cpu,
++        result.update(finished_utc=datetime.now(timezone.utc).isoformat(),wall_seconds=time.perf_counter()-start,parent_cpu_seconds=time.process_time()-cpu,
+             child_cpu_seconds=child.ru_utime+child.ru_stime-child_start.ru_utime-child_start.ru_stime,
+             independent_graph_checks=sum(algebra.COUNTS.values()),peak_parent_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+         receipt=save(out/'RESULT.json',result)

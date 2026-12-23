@@ -57,9 +57,17 @@ impl Arg0PathEntryGuard {
     }
 }
 
-pub fn arg0_dispatch() -> Option<Arg0PathEntryGuard> {
+/// Dispatch helper re-execs before product-specific configuration is loaded.
+///
+/// Recognized helpers exit through their own entry points. A regular invocation
+/// returns without loading dotenv, creating aliases, or starting runtime threads,
+/// so the product can bind its private home before calling `arg0_dispatch`.
+pub fn dispatch_helper_mode() {
+    dispatch_helper_mode_with_args(std::env::args_os());
+}
+
+fn dispatch_helper_mode_with_args(mut args: impl Iterator<Item = OsString>) {
     // Determine if we were invoked via the special alias.
-    let mut args = std::env::args_os();
     let argv0 = args.next().unwrap_or_default();
     let exe_name = Path::new(&argv0)
         .file_name()
@@ -153,7 +161,14 @@ pub fn arg0_dispatch() -> Option<Arg0PathEntryGuard> {
         };
         std::process::exit(exit_code);
     }
+}
 
+pub fn arg0_dispatch() -> Option<Arg0PathEntryGuard> {
+    dispatch_helper_mode();
+    prepare_regular_invocation()
+}
+
+fn prepare_regular_invocation() -> Option<Arg0PathEntryGuard> {
     // This modifies the environment, which is not thread-safe, so do this
     // before creating any threads/the Tokio runtime.
     load_dotenv();
@@ -221,10 +236,31 @@ where
     F: FnOnce(Arg0DispatchPaths) -> Fut + Send + 'static,
     Fut: Future<Output = anyhow::Result<()>>,
 {
+    arg0_dispatch_or_else_with_preflight(|| Ok(main_fn))
+}
+
+/// Run a synchronous owner preflight only after helper dispatch and before
+/// creating any threads. The preflight returns the ordinary async entry point.
+/// Alias files and dotenv loading happen afterwards under the final owner, so
+/// an embedding can drop privileges without leaving Root-owned helper aliases.
+/// This does not authorize a privilege transition; the embedding must verify
+/// its original inherited ownership and capabilities itself.
+///
+/// The caller must enter during single-threaded process startup. The preflight
+/// must not spawn threads or create an async runtime: subsequent dotenv and
+/// PATH writes retain the original single-threaded startup requirement.
+pub fn arg0_dispatch_or_else_with_preflight<P, F, Fut>(preflight: P) -> anyhow::Result<()>
+where
+    P: FnOnce() -> anyhow::Result<F>,
+    F: FnOnce(Arg0DispatchPaths) -> Fut + Send + 'static,
+    Fut: Future<Output = anyhow::Result<()>>,
+{
+    dispatch_helper_mode();
+    let main_fn = preflight()?;
     // Retain the TempDir so it exists for the lifetime of the invocation of
     // this executable. Admittedly, we could invoke `keep()` on it, but it
     // would be nice to avoid leaving temporary directories behind, if possible.
-    let path_entry_guard = arg0_dispatch();
+    let path_entry_guard = prepare_regular_invocation();
     let current_exe = std::env::current_exe().ok();
 
     // Regular invocation. Run the async entry point on a thread with the same
@@ -593,6 +629,54 @@ mod tests {
         })
     }
 
+    #[cfg(unix)]
+    #[test]
+    fn fs_helper_dispatch_runs_without_product_environment() -> anyhow::Result<()> {
+        use std::ffi::OsString;
+        use std::io::Seek;
+        use std::io::Write;
+
+        const CHILD_MODE: &str = "CODEX_ARG0_FS_HELPER_TEST_CHILD";
+        if std::env::var_os(CHILD_MODE).is_some() {
+            super::dispatch_helper_mode_with_args(
+                [
+                    OsString::from("codex-hepta-agentd"),
+                    OsString::from(codex_exec_server::CODEX_FS_HELPER_ARG1),
+                ]
+                .into_iter(),
+            );
+            anyhow::bail!("filesystem helper returned to the product entry point");
+        }
+
+        let mut request = tempfile::tempfile()?;
+        writeln!(
+            request,
+            "{{\"operation\":\"fs/canonicalize\",\"params\":{{\"path\":\"file:///\",\"sandbox\":null}}}}"
+        )?;
+        request.rewind()?;
+        let output = std::process::Command::new(std::env::current_exe()?)
+            .args([
+                "--exact",
+                "tests::fs_helper_dispatch_runs_without_product_environment",
+                "--nocapture",
+            ])
+            .env_clear()
+            .env(CHILD_MODE, "1")
+            .stdin(request)
+            .output()?;
+        ensure!(
+            output.status.success(),
+            "filesystem helper failed: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        let stdout = String::from_utf8(output.stdout)?;
+        ensure!(
+            stdout.lines().any(|line| line == r#"{"status":"ok","payload":{"operation":"fs/canonicalize","response":{"path":"file:///"}}}"#),
+            "filesystem helper did not return its canonicalized path: {stdout}"
+        );
+        Ok(())
+    }
+
     #[test]
     fn linux_sandbox_exe_path_prefers_codex_linux_sandbox_alias() -> std::io::Result<()> {
         let temp_dir = TempDir::new()?;
@@ -754,3 +838,7 @@ mod tests {
         Ok(())
     }
 }
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "preflight_tests.rs"]
+mod preflight_tests;

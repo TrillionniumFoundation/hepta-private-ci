@@ -1,0 +1,159 @@
+{
+  "schema": "hepta.weights2fix.m1.fixed-public-quality.v1",
+  "status": "SEALED_BEFORE_FIRST_REAL_IMAGE_FORWARD",
+  "scope": "Complete fixed author10-edit public m1 replay on348val+1124test, clean and lowlight. Fixed unedited thresholds0.5/0.95 and edited0.5. No training/agent discovery/candidate or condition selection.",
+  "inputs": [
+    {
+      "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/probe.py",
+      "bytes": 8452,
+      "sha256": "b9163fce4a41f74896797502675e39b269a74a8021ee1b542c763d38b864183c"
+    },
+    {
+      "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/replay_common.py",
+      "bytes": 9008,
+      "sha256": "49f9d0a0b76da48c9a663701eb79c764a63a6c4e9ebfe107f120befd1fb1f3cc"
+    },
+    {
+      "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/PROTOCOL.md",
+      "bytes": 6147,
+      "sha256": "21fc75ee5d7d13d9cfa7d75603d896dd4b8f05668cdaab482ad0c45d4a06b703"
+    },
+    {
+      "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/capture_v3/RESULT.json",
+      "bytes": 783694,
+      "sha256": "185924e2593c83beef89f5cda28c2cf43124d438b7afc1bf77819974828bca4a"
+    },
+    {
+      "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/dependency/RESULT.json",
+      "bytes": 13420,
+      "sha256": "95acf967ccd05b2d47fd32a93f06253b3cca1083b0cb3e5dc6b2ebdcc970b1d4"
+    },
+    {
+      "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/CAPTURE_V3_PLAN.json",
+      "bytes": 15499,
+      "sha256": "e5b140420071adc2c12dd8f0ca9ea5eb5a581964989e05cf86d32db0bdfa02f2"
+    },
+    {
+      "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/DEPENDENCY_PLAN.json",
+      "bytes": 6674,
+      "sha256": "d4bfa0f4714dd8793be99e27f8a4bea2e2a682ce4b426cb0d93be3769325c03e"
+    },
+    {
+      "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/PROBE_PLAN.json",
+      "bytes": 4739,
+      "sha256": "be1ebb6449c6d1c0ffdd9b840c136ed91adfe659d8f20ca7322039e73e133ac4"
+    },
+    {
+      "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/probe/RESULT.json",
+      "bytes": 86183,
+      "sha256": "64b3919c42ac7c3d4aa8d4d1bc49f62dce82cc8694c4c6010837042af0ac3796"
+    },
+    {
+      "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/evaluate.py",
+      "bytes": 19900,
+      "sha256": "9ae54b0e49ccff936b05d123aa5528d5d64769b64d4e652cf6122b4049772a05"
+    }
+  ],
+  "capture_result": {
+    "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/capture_v3/RESULT.json",
+    "bytes": 783694,
+    "sha256": "185924e2593c83beef89f5cda28c2cf43124d438b7afc1bf77819974828bca4a"
+  },
+  "dependency_result": {
+    "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/dependency/RESULT.json",
+    "bytes": 13420,
+    "sha256": "95acf967ccd05b2d47fd32a93f06253b3cca1083b0cb3e5dc6b2ebdcc970b1d4"
+  },
+  "probe_result": {
+    "path": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2/probe/RESULT.json",
+    "bytes": 86183,
+    "sha256": "64b3919c42ac7c3d4aa8d4d1bc49f62dce82cc8694c4c6010837042af0ac3796"
+  },
+  "versions": {
+    "torch": "2.13.0+rocm7.14.0",
+    "numpy": "2.4.1",
+    "opencv": "5.1.0",
+    "pyyaml": "6.0.3"
+  },
+  "remote_root": "/home/alex/.local/state/hepta-wsp-public/weights2fix-m1-20261205-v2",
+  "executable": "/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/bin/python",
+  "splits": [
+    "val",
+    "test"
+  ],
+  "expected_split_pairs": {
+    "val": 348,
+    "test": 1124
+  },
+  "conditions": [
+    "clean",
+    "lowlight"
+  ],
+  "models": [
+    "original",
+    "fixed_author_edited"
+  ],
+  "thresholds": {
+    "original": [
+      0.5,
+      0.95
+    ],
+    "fixed_author_edited": [
+      0.5
+    ]
+  },
+  "real_image_forward_budget": 5888,
+  "metric_groups": 12,
+  "paired_contrasts": 8,
+  "full_list_seed": {
+    "val": 0,
+    "test": 2
+  },
+  "image_size": 448,
+  "batch_size": 1,
+  "torch_threads": 1,
+  "amp": false,
+  "train_steps": 0,
+  "author_edits_per_run": 10,
+  "preprocessing": "Pinned author imread+resize and streamed imdecode+resize checked bytewise on every1472image and1472mask. Pinned streaming lowlight branch had16unlabelled author-batch parity checks before this quality plan; preserves full-list RNG seed/index.",
+  "metric": "Author SegMetrics per-image Dice/IoU and global counts; mean image metrics independently reconstructed by Fraction within producer, all counts retained for a separate checker. Both-empty=1, threshold>=.",
+  "metric_display_tolerance": 2e-10,
+  "population_confidence_claimed": false,
+  "quality_threshold_for_completion": null,
+  "timing_safety_multiplier": 4,
+  "preprocessing_cpu_allowance_seconds": 200,
+  "cpu_seconds": 600,
+  "wall_seconds": 900,
+  "outer_seconds": 930,
+  "memory_max_bytes": 2147483648,
+  "nice": 19,
+  "cpu_quota_percent": 100,
+  "minimum_available_memory_bytes": 4294967296,
+  "minimum_free_disk_bytes": 268435456,
+  "maximum_full_psi_avg10": 2,
+  "total_retained_cap_bytes": 402653184,
+  "data_source_evidence_cap_bytes": 134217728,
+  "final_result_reserve_bytes": 8388608,
+  "temporary_pair_cap_bytes": 2097152,
+  "evidence": [
+    "start/return journal before/after everyforward",
+    "one ledger row per forward withactual output/prediction hashes and eachthreshold TP/predicted/target counts",
+    "per-image source/mask/preprocessing hashes",
+    "full fixed edited F32 state_dict serialized and exact loaded words checked",
+    "all12metric groups and8paired contrasts regardlesssign",
+    "entire source/data/dependency/checkpoint manifests rechecked"
+  ],
+  "source_integrity": [
+    "capture+dependency receipts and allfiles pinned",
+    "original two known transport failures preserved",
+    "baseline and edited state manifests must equal preregistered unlabelled probe and remain unchanged",
+    "existingvenv unchanged; no new network request inside qualityrun"
+  ],
+  "limits": [
+    "Public exposed author-selected task/program, not new blind testing or GPT/Claude agentrediscovery",
+    "Authordependency binaries unpinned; exactoursversions recorded",
+    "Edit sequence adds6newstem biasparameters; source inference F32 CPUsameprotocol but not claimed bit-identicalunreleased authorbinary",
+    "0optimizer andno training comparator withinthisfixedreplay; source-original trained byAdam; priorHepta/SCAN comparisons separate",
+    "Failed/incomplete or input-drift run gives no complete benchmarkclaim, no automaticrerun or quality-based replacements"
+  ]
+}

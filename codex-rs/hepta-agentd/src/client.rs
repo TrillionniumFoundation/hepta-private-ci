@@ -12,7 +12,10 @@ use codex_hepta_automation::AutomationTaskDraft;
 use codex_hepta_automation::AutomationTaskId;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_contracts::SignedFinalUseGrant;
-use codex_uds::UnixStream;
+#[cfg(windows)]
+use codex_uds::OwnerLocalStream as ControlStream;
+#[cfg(not(windows))]
+use codex_uds::UnixStream as ControlStream;
 use tokio::io::AsyncBufReadExt;
 use tokio::io::AsyncReadExt;
 use tokio::io::AsyncWriteExt;
@@ -45,6 +48,9 @@ use crate::MemoryFederationScopeKind;
 use crate::ObjectiveStartOutcome;
 use crate::SessionIngress;
 
+#[path = "client_dev_memory.rs"]
+mod dev_memory;
+
 pub struct AgentdClient {
     socket_path: PathBuf,
     expected_agent_id: AgentId,
@@ -52,6 +58,9 @@ pub struct AgentdClient {
     next_request_id: AtomicU64,
     timeout: Duration,
 }
+
+#[path = "client_automation_listing.rs"]
+mod automation_listing;
 
 impl AgentdClient {
     pub fn new(
@@ -158,6 +167,27 @@ impl AgentdClient {
         }
     }
 
+    /// Read one exact request's historical publication. This never retries the
+    /// request and cannot prove non-admission or an external-effect outcome.
+    pub async fn objective_admission(
+        &self,
+        query: crate::ObjectiveAdmissionQuery,
+    ) -> Result<crate::ObjectiveAdmissionOutcome, AgentdError> {
+        match self
+            .send(AgentdRequest {
+                schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+                request_id: self.request_id(),
+                spawn_generation: self.spawn_generation,
+                method: crate::AgentdMethod::ObjectiveAdmission { query },
+            })
+            .await?
+            .payload
+        {
+            AgentdPayload::ObjectiveAdmission { outcome } => Ok(outcome),
+            payload => unexpected(payload),
+        }
+    }
+
     /// Read verified context through this exact generation's canonical owner.
     pub async fn cognitive_context(
         &self,
@@ -206,6 +236,46 @@ impl AgentdClient {
         }
     }
 
+    /// Start an explicitly requested memory-cell read on the current Agentd owner.
+    pub async fn memory_cell_read_start(
+        &self,
+        request: codex_hepta_agent_protocol::MemoryCellReadIngress,
+    ) -> Result<codex_hepta_agent_protocol::MemoryCellReadSnapshot, AgentdError> {
+        match self
+            .send(AgentdRequest {
+                schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+                request_id: self.request_id(),
+                spawn_generation: self.spawn_generation,
+                method: crate::AgentdMethod::MemoryCellReadStart { request },
+            })
+            .await?
+            .payload
+        {
+            AgentdPayload::MemoryCellRead(snapshot) => Ok(snapshot),
+            payload => unexpected(payload),
+        }
+    }
+
+    /// Observe an existing memory-cell read without starting another operation.
+    pub async fn memory_cell_read_status(
+        &self,
+        invocation_id: String,
+    ) -> Result<codex_hepta_agent_protocol::MemoryCellReadSnapshot, AgentdError> {
+        match self
+            .send(AgentdRequest {
+                schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+                request_id: self.request_id(),
+                spawn_generation: self.spawn_generation,
+                method: crate::AgentdMethod::MemoryCellReadStatus { invocation_id },
+            })
+            .await?
+            .payload
+        {
+            AgentdPayload::MemoryCellRead(snapshot) => Ok(snapshot),
+            payload => unexpected(payload),
+        }
+    }
+
     /// Submit text signed by a separately trusted owner-configured issuer.
     pub async fn submit_authbus_text(
         &self,
@@ -242,6 +312,32 @@ impl AgentdClient {
             .payload
         {
             AgentdPayload::AuthBusTextStatus(status) => Ok(status),
+            payload => unexpected(payload),
+        }
+    }
+
+    /// Typed absence is observation only. The original daemon verifies its
+    /// independent replay checkpoint; absence never authorizes a new send.
+    pub async fn authbus_text_lookup(
+        &self,
+        delivery_id: String,
+    ) -> Result<Option<crate::AuthBusTextStatus>, AgentdError> {
+        match self
+            .send(AgentdRequest {
+                schema_version: AGENTD_CONTROL_SCHEMA_VERSION,
+                request_id: self.request_id(),
+                spawn_generation: self.spawn_generation,
+                method: crate::AgentdMethod::AuthBusTextLookup {
+                    delivery_id: delivery_id.clone(),
+                },
+            })
+            .await?
+            .payload
+        {
+            AgentdPayload::AuthBusTextLookup {
+                delivery_id: observed,
+                status,
+            } if observed == delivery_id => Ok(status),
             payload => unexpected(payload),
         }
     }
@@ -584,21 +680,6 @@ impl AgentdClient {
         }
     }
 
-    pub async fn automation_list(&self, limit: u16) -> Result<Vec<AutomationTask>, AgentdError> {
-        match self
-            .send(AgentdRequest::automation_list(
-                self.request_id(),
-                self.spawn_generation,
-                limit,
-            ))
-            .await?
-            .payload
-        {
-            AgentdPayload::AutomationTasks { tasks } => Ok(tasks),
-            payload => unexpected(payload),
-        }
-    }
-
     pub async fn automation_cancel(
         &self,
         task_id: AutomationTaskId,
@@ -717,7 +798,7 @@ impl AgentdClient {
 
     async fn send(&self, request: AgentdRequest) -> Result<AgentdResponse, AgentdError> {
         let expected_request_id = request.request_id;
-        let stream = timeout(self.timeout, UnixStream::connect(&self.socket_path))
+        let stream = timeout(self.timeout, ControlStream::connect(&self.socket_path))
             .await
             .map_err(|_| AgentdError::Protocol("agentd control connect timed out".to_string()))??;
         let (reader, mut writer) = tokio::io::split(stream);
@@ -785,3 +866,19 @@ fn unexpected<T>(payload: AgentdPayload) -> Result<T, AgentdError> {
         ))),
     }
 }
+
+#[cfg(target_os = "linux")]
+#[path = "objective_client.rs"]
+mod objective;
+#[cfg(target_os = "linux")]
+pub use objective::AgentdObjectiveClient;
+#[cfg(target_os = "linux")]
+pub use objective::AgentdObjectiveClientError;
+#[cfg(target_os = "linux")]
+pub use objective::AgentdObjectiveHistory;
+#[cfg(target_os = "linux")]
+pub use objective::AgentdObjectivePeer;
+#[cfg(target_os = "linux")]
+pub use objective::AgentdObjectiveWindow;
+#[cfg(target_os = "linux")]
+pub use objective::ObjectiveClientMode;

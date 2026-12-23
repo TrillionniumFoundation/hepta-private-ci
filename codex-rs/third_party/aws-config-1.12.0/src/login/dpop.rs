@@ -260,6 +260,10 @@ impl Sign for DPoPSigner {
 struct DPoPPrivateKey(Arc<SecretKey>);
 
 #[cfg(test)]
+#[path = "dpop_port_tests.rs"]
+mod port_tests;
+
+#[cfg(test)]
 mod tests {
     use super::*;
     use std::time::Duration;

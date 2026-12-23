@@ -1,0 +1,41 @@
+{
+  "validator_sha256": "a751d3c7b696351221bdb9785e1a45f9a99334b943b620bd3795dcaaf68ea3e9",
+  "plan_sha256": "f02a7c99a68294b3fb21c4694adef281be21008879b9f895f2350e6142f8fc43",
+  "validation_started_utc": "2026-12-05T02:44:53.697102+00:00",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "no_optimization_performed": true,
+  "production_module_imported": false,
+  "limitations": [
+    "The two support-misspecification controls lack original observed arrays and full traces; their numerical claims cannot be independently replayed from this archive.",
+    "Elapsed times and GPU identity are runtime records, not independent hardware attestation or repeated timing measurements.",
+    "Intermediate threshold times are checked against sparse traces; all per-iteration weights are not archived, so intermediate first crossings cannot be independently reconstructed.",
+    "Only paired independently qualified CUDA candidates enter speed ratios; failures have no invented time-to-quality. CPU SLSQP is a separate CPU reference.",
+    "Kernel construction, transfers, startup, warmup, export, CPU reference and remote lifecycle costs are not silently included in an inner-solver speed ratio.",
+    "The independent floating-point gap replay is not an outward-rounded certificate. This is a known-kernel three-weight synthetic identification study, not hidden-encoder or entire-network training."
+  ],
+  "checks": [
+    {
+      "name": "validation_completed_without_exception",
+      "pass": false
+    }
+  ],
+  "candidate_replays": [],
+  "cpu_reference_replays": [],
+  "paired_cuda_timing": {},
+  "exception": {
+    "type": "FileNotFoundError",
+    "message": "[Errno 2] No such file or directory: '/tmp/hcsn_20261204/editing_literature/gpu_validation/intentionally_absent_fixture.json'"
+  },
+  "failed_checks": [
+    {
+      "name": "validation_completed_without_exception",
+      "pass": false
+    }
+  ],
+  "artifact_validation_pass": false,
+  "status": "rejected_or_incomplete"
+}

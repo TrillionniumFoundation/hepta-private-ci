@@ -1,0 +1,149 @@
+{
+  "all_execution_and_numeric_failures_retained": true,
+  "allowed_post_review_changes": [
+    "status",
+    "producer_qualification_authorized",
+    "parent_review_receipt"
+  ],
+  "anchor_sha256": "cce6d9e9a1b9a2f17c2fbe3668fedccdaba6de3499d32bb3bd737c656efd9c1b",
+  "budgets": {
+    "scientific_phase_CPU": 10,
+    "scientific_wall": 20,
+    "watchdog_wall": 35,
+    "whole_owner_CPU": 15,
+    "whole_owner_wall": 30
+  },
+  "fixed_original_counts": {
+    "X85_words": 48705,
+    "edges": 596,
+    "model_constructions": 3,
+    "physical_cache_keys": 142,
+    "probability_oracles": 2,
+    "states": 573
+  },
+  "fresh_entropy_draw_authorized_here": false,
+  "inputs_manifest": {
+    "bytes": 9266,
+    "path": "inputs/INPUTS_MANIFEST.private.json",
+    "sha256": "87917da1232d9df71fec71faa9745da03d3bca5371bc5b47e6755dbb45fe699d"
+  },
+  "installed_metadata": {
+    "bytes": 3165,
+    "path": "metadata_only_v1/RESULT.json",
+    "sha256": "b7f42b93c6fec78669e2cd72ae2eb83fc800fcff4b2566d8a2af5595877115f3"
+  },
+  "known_preparation_costs_separate": [
+    "PREPARATION_COST.json",
+    "metadata_only_v1/RESULT.json"
+  ],
+  "method": {
+    "all_other_AST_and_return_expressions_unchanged": true,
+    "automatic_retries": 0,
+    "complete_X85_word_comparison": true,
+    "complete_all_word_and_type_graph_comparison": true,
+    "forbidden_method_tripwires": [
+      "Oracle.q",
+      "Oracle._uncached_value",
+      "NumpyPolicy.predict",
+      "NumpyPolicy.linear",
+      "NumpyPolicy.sigmoid"
+    ],
+    "full_two_cases_retained_on_numeric_difference": true,
+    "original_AST_build_prefix_statements": 15,
+    "original_value_caches_must_be_empty": true,
+    "removed_DP_suffix_statements": 3,
+    "removed_return_fields": [
+      "qstar",
+      "optimal_values"
+    ],
+    "tolerance_upgrade_or_backend_reselection": false
+  },
+  "new_DP": 0,
+  "new_NN": 0,
+  "new_seeds": 0,
+  "numeric_profile": {
+    "RNE64": true,
+    "actual_CPU_affinity_and_dispatch_recorded": true,
+    "full_pinned_RECORD_files_checked_before_and_after": true,
+    "machine": "x86_64",
+    "new_nonexistent_pycache_prefix_with_B": true,
+    "numpy": "2.3.5",
+    "python": "3.14.4",
+    "qualification_is_not_all_input_binary_equivalence": true,
+    "threads": 1
+  },
+  "old_world_order": [
+    "IID_003",
+    "OOD_006"
+  ],
+  "optimizer_steps": 0,
+  "original_unknown_cloud_and_recovery_costs_not_zero": true,
+  "owner_python": {
+    "bytes": 7477160,
+    "path": "/usr/bin/python3.14",
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "parameter_candidates": 0,
+  "parent_review_receipt": {
+    "bytes": 848,
+    "path": "PARENT_AUTHORIZATION.json",
+    "sha256": "fb42d3fd26424ffc67cae22e6609c7b166d1896fbd6a8ca32c83f83b57fb28c2"
+  },
+  "population_CI_enabled": false,
+  "pre_execution_history": [
+    {
+      "prior_protocol_sha256": "fad6f5204443a344be07628a21f8c2da5fca69e2f4d8f6d8609ba570d5461d37",
+      "reason": "independent peer: preserve output ownership on mkdir/existing-output failure; probe wording one halfway tie plus one above-half without changing arithmetic",
+      "scientific_executions": 0,
+      "source_methods_data_budgets_unchanged": true
+    }
+  ],
+  "prior_original_replay": {
+    "bytes": 22965,
+    "old_Python": "3.12.16",
+    "old_result_not_reclassified": true,
+    "path": "qualification/wsp_structured_weight_research_20261203/producer_probability/replay.py",
+    "ref": "f683b192bd38d668db4708242b77985dc750fc2a",
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "sha256": "bd76697ea9b0c2b6fa328a8da3beda2e6cd6052e0dfa3810f25c6fb3265e64c1"
+  },
+  "producer_qualification_authorized": true,
+  "remote_study_root": "/home/qq/.local/state/hepta-compute/wsp-20a6-original-producer-profile-v1",
+  "schema": "hepta.original-graph-prefix-profile-protocol.v1",
+  "science_python": "/home/qq/.local/state/hepta-compute/wsp-20a6-fit11-fresh128/venv/bin/python",
+  "scientific_executions_so_far": 0,
+  "sources": {
+    "METHOD_ZH.md": {
+      "bytes": 9583,
+      "path": "METHOD_ZH.md",
+      "sha256": "d28f5974868c7ab07239c292ae3e20383704b0908b772d5b1db0842c9dfb276a"
+    },
+    "owner_helpers.py": {
+      "bytes": 23156,
+      "path": "owner_helpers.py",
+      "sha256": "99bb1bd5ca652830da3c80c44a04cdc148cd70f8c3acd518ce6fa81708929326"
+    },
+    "producer.py": {
+      "bytes": 13898,
+      "path": "producer.py",
+      "sha256": "ab5bce80323ae7e88cdc9906f685bc781467d0b2c0c4f9f6d1effb8488c6d1bd"
+    },
+    "qualify.py": {
+      "bytes": 17840,
+      "path": "qualify.py",
+      "sha256": "0db6a03acf0ed1381ecc718cb065e23ca7f93fa328b32829f873c8ca5a53aadf"
+    },
+    "run_once.py": {
+      "bytes": 14310,
+      "path": "run_once.py",
+      "sha256": "6dff7e9a0f4183855105a75267fca6e32a2e40c63a76fff407ee823aad4bb763"
+    }
+  },
+  "status": "FROZEN_AFTER_PARENT_REVIEW",
+  "storage": {
+    "allocated_fsynced_reserve_bytes": 1048576,
+    "minimum_actual_free_bytes": 2147483648,
+    "new_output_only": true,
+    "st_dev": 66306
+  }
+}

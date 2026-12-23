@@ -1,0 +1,65 @@
+{
+  "recommended_archive_files": [
+    {
+      "file": "DIAGNOSIS.zh.md",
+      "bytes": 3884,
+      "sha256": "4bfa475d8e0a5f6c5f2c081baabd3c16ecf0b1f6c16670ed9347fa04ca9df3f6"
+    },
+    {
+      "file": "BASELINE_COMPARISON.json",
+      "bytes": 3291,
+      "sha256": "3fd5918e42eeb976273d9ae6046111abda7739bf044cc9af83ac98dbe9aa44f3"
+    },
+    {
+      "file": "LOG_MANIFEST.json",
+      "bytes": 1780,
+      "sha256": "545ec016f985542e68ee321504b48e8a820635c587c276d8a04e4ab8956f990e"
+    },
+    {
+      "file": "job_145511306754.steps.json",
+      "bytes": 2496,
+      "sha256": "408def0f5bd4f492230635867d415c797e39ed90812427158626c249b9a2668d"
+    },
+    {
+      "file": "job_145511307052.steps.json",
+      "bytes": 1419,
+      "sha256": "91312530ec925923d5e60afc861aa2f5a7de589abcb619d5d7d56b439fe1109d"
+    },
+    {
+      "file": "job_145511306754.redacted.log.gz",
+      "bytes": 65715,
+      "sha256": "9c84a2b3eccbd62a8177d5fe39f1c84212b944429bf4dde20e1cddc0d67e062a"
+    },
+    {
+      "file": "job_145511307052.redacted.log.gz",
+      "bytes": 19847,
+      "sha256": "e11528f01203fe79248727fe596ab5ed4cbcc9791dca376d1889be36d300cb2e"
+    }
+  ],
+  "also_include_this_manifest": "ARCHIVE_MANIFEST.json",
+  "exclude_uncompressed_working_logs": true,
+  "largest_recommended_file_bytes": 65715,
+  "redaction_scan": [
+    {
+      "file": "job_145511306754.redacted.log",
+      "url_with_query_count": 0,
+      "github_token_count": 0,
+      "aws_access_key_count": 0,
+      "private_key_header_count": 0,
+      "url_credential_count": 0,
+      "auth_values_all_masked_or_symbolic": true,
+      "auth_value_mentions": 3
+    },
+    {
+      "file": "job_145511307052.redacted.log",
+      "url_with_query_count": 0,
+      "github_token_count": 0,
+      "aws_access_key_count": 0,
+      "private_key_header_count": 0,
+      "url_credential_count": 0,
+      "auth_values_all_masked_or_symbolic": true,
+      "auth_value_mentions": 3
+    }
+  ],
+  "limits": "Pattern scan plus inspection of all detected auth mentions. No query-bearing URLs remain in the retained full log text; no active credentials or signed download URLs are retained."
+}

@@ -1,0 +1,386 @@
+{
+  "schema": "weightcode.equal_storage_radius.frozen_plan.v1",
+  "status": "FOR_PARENT_REVIEW_NOT_EXECUTED",
+  "scientific_runs_started": 0,
+  "study_identity": "post-hoc public SCAN ablation; no Hepta model, graph, H or fresh128",
+  "source_pins": [
+    {
+      "path": "projection.py",
+      "bytes": 6164,
+      "sha256": "541653859429180b7f49b4fa0d46b571ee9abd055303fb00c7513f041a910e0f"
+    },
+    {
+      "path": "compare.py",
+      "bytes": 29817,
+      "sha256": "8edd93bfd9c3553a27bf00cd77676309de1c5aa0760cdd1fc0aac1d519ed5f5a"
+    },
+    {
+      "path": "run_once.py",
+      "bytes": 7332,
+      "sha256": "5b173f6b2b1f65bcbca74268f92d778af08388caecf6a08998c6aa16106c330c"
+    },
+    {
+      "path": "prepare_public_bundle.py",
+      "bytes": 13706,
+      "sha256": "db98967666b37fd7721c13cd5e3824c7e3f380d9f64b05d1cbf3de64839f4763"
+    },
+    {
+      "path": "MATHEMATICAL_SPEC_ZH.md",
+      "bytes": 11495,
+      "sha256": "a227771dfae808c6e599fc7f936f2818b53f94fc3c04c491cea41d16186b25b7"
+    }
+  ],
+  "input_pins": [
+    {
+      "path": "inputs/model.npz",
+      "bytes": 3234154,
+      "sha256": "f19aa83484a31a61c13843ef736b9f2451a233e1ee6c53e7c7955d19099b25bf",
+      "phase": "fit"
+    },
+    {
+      "path": "inputs/evidence.npz",
+      "bytes": 97430,
+      "sha256": "decf54ed4c76def059ae5c8482383476a34d86937a7e69db1fe74445f305e0eb",
+      "phase": "fit"
+    },
+    {
+      "path": "inputs/forward.py",
+      "bytes": 5919,
+      "sha256": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0",
+      "phase": "fit"
+    },
+    {
+      "path": "inputs/model_spec.json",
+      "bytes": 15796,
+      "sha256": "817c54f5c87ad2fa362c900eb9c8dc4b578e73fd3997ee0655858e478b72b559",
+      "phase": "fit"
+    },
+    {
+      "path": "inputs/train65.npz",
+      "bytes": 61850,
+      "sha256": "47025cfe1a1833d0770fe7225d2c5e2939610d18da2abbe1d73de9fa9de79c65",
+      "phase": "fit"
+    },
+    {
+      "path": "inputs/TRAIN65_LITERAL.json",
+      "bytes": 77548,
+      "sha256": "46582780a999d3d2adb460d6dd368777f62da2a78a6ff1a2cfa729c267b4874f",
+      "phase": "fit"
+    },
+    {
+      "path": "inputs/test_inputs.npz",
+      "bytes": 3483820,
+      "sha256": "fd9277ff50533d3a7496707874649aeb3abb80395996f2689d6b7f44045ce0a4",
+      "phase": "evaluate"
+    },
+    {
+      "path": "inputs/PRIOR_CANDIDATE_HEADS.npz",
+      "bytes": 21886,
+      "sha256": "8ad4eec1bd4ec5d566c1e0a35d0f47bbb505be7efe260b063a573154c4694305",
+      "phase": "fit"
+    },
+    {
+      "path": "inputs/PRIOR_CANDIDATE_COMMIT.json",
+      "bytes": 10702,
+      "sha256": "1758c9981396ae0c652becb0f2cae42613c715dded7a98eadad3b6bdf55f6689",
+      "phase": "fit"
+    },
+    {
+      "path": "inputs/PRIOR_PREDICTIONS.npz",
+      "bytes": 644665,
+      "sha256": "1c5baad5bdf7b4473343bb715967bbd0ed1ed3663e4cd0c06d5976655881490c",
+      "phase": "evaluate"
+    },
+    {
+      "path": "provenance/official_centroid_meanrow_floor.py",
+      "bytes": 6851,
+      "sha256": "b003c6b9e7a03a3d367633b600cb2ca8cac11cde428ea12b55bdc60362fc5320",
+      "phase": "fit"
+    },
+    {
+      "path": "provenance/official_scanrefs.py",
+      "bytes": 42017,
+      "sha256": "19e2f853584bdd97fba671d64165d9f367a6a81f5c0ee628c5578e8f133340e8",
+      "phase": "fit"
+    },
+    {
+      "path": "provenance/prior_recovery_source.py",
+      "bytes": 21568,
+      "sha256": "b5b5957c1723dfac5ad85ae7cbafea4f9c66ba036fbabcd821648015b5066148",
+      "phase": "fit"
+    },
+    {
+      "path": "provenance/prior_recovery_protocol.json",
+      "bytes": 7005,
+      "sha256": "b5bf0e731d69d208fd8171f138711b499e988d0ee48a6ed60243a015971fc9df",
+      "phase": "fit"
+    }
+  ],
+  "data": {
+    "rows": 65,
+    "valid_label_tokens": 3120,
+    "old_train_rows": 64,
+    "train_x_raw_sha256": "e722ee3c6d5611decef79f0729e500b5d00a3b2d5f1ee79ca12b8095d5b1a6da",
+    "train_y_raw_sha256": "cb464d39c7922e4b1cdac9ff27efb56e5315063387aa7079552afb2f1a4742fc",
+    "test_new_rows": 2568,
+    "test_old_rows": 1000,
+    "test_canonical_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+    "test_previously_consumed": true,
+    "fresh_generalization_claimed": false,
+    "all_train_data_literal": "inputs/TRAIN65_LITERAL.json",
+    "new_rule_generated_commands": 0,
+    "test_decoded_before_candidate_commit": false
+  },
+  "model": {
+    "base_canonical_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+    "base_parameters": 803975,
+    "official_forward_f64_then_logits_f32": true,
+    "shared_embedding": "jump := F32(mean_F64(walk,look,run)), supplied to both methods",
+    "editable_head_support": 129,
+    "editable_head": "I_JUMP weight[128],bias[1]",
+    "protected_after_common_embedding": "all other parameter words",
+    "common_embedding_not_discovered_by_Adam": true,
+    "all_radii_center": "original stored I_JUMP head of base checkpoint"
+  },
+  "radii": {
+    "R_ADAM": {
+      "source_head": "E1_ADAM_LR0.01_S300",
+      "source_head_raw_sha256": "0222a1c88611e1b96b6a50710c6f1262bc513dbaf0ac3b88602b3a641583f0a6",
+      "squared_units_2pow_minus298": "1485291627449710481251837605640336871515461347556895264914945801975618123017226043533557760",
+      "exact_radius_squared": {
+        "numerator": "3362581079163205665",
+        "denominator": "1152921504606846976"
+      },
+      "radius_display_only": 1.7077980468866685
+    },
+    "R_DIRECT": {
+      "source_head": "E1_DIRECT64",
+      "source_head_raw_sha256": "e26ed442ff0be63745bb454f6b8290cb13aa5239401f11fb39827525c04e7151",
+      "squared_units_2pow_minus298": "62696327341480379088248485830731360437420137363308417413192918275379964873995385899975704576",
+      "exact_radius_squared": {
+        "numerator": "9084125117208240954681",
+        "denominator": "73786976294838206464"
+      },
+      "radius_display_only": 11.095623116350492
+    }
+  },
+  "projection": {
+    "name": "inward-rounded radial storage contraction",
+    "dyadic_scale_bits": 30,
+    "integer_value_unit": "2^-149",
+    "integer_norm_unit": "2^-298",
+    "zero_unsafe_tolerance": true,
+    "same_function_for_both_methods": true,
+    "claim_exact_lattice_nearest_point": false,
+    "provisional_first_stored_F32": true,
+    "nonfinite_proposal": "fail and preserve available artifacts; no clipping repair"
+  },
+  "direct": {
+    "formula": "base primitive head row mean; bias mean + .9*minimum old64 predicted primitive margin",
+    "extra_full_input_author_bias_used": false,
+    "proposals_per_radius": 1,
+    "same_maximum_budget_different_actual_norm_allowed": true
+  },
+  "optimization": {
+    "rates": [
+      0.001,
+      0.01
+    ],
+    "steps": [
+      10,
+      30,
+      100,
+      300
+    ],
+    "steps_per_trajectory": 300,
+    "trajectories": 4,
+    "maximum_optimizer_steps": 1200,
+    "batch": "all3120labeltokens",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "weight_decay": 0,
+    "initial_head": "original q0; not the direct recipe",
+    "initial_moments": "all zero",
+    "projection": "after each F32 proposal; retain Adam moments",
+    "loss": "smooth seven-way F64 CE; six other logits fixed",
+    "gradient": "H^T(sigmoid(Hq-lse_other)-is_jump)/3120",
+    "gradient_checks": {
+      "coordinates": [
+        0,
+        31,
+        127,
+        128
+      ],
+      "extra_direction": "alternating +/-1/sqrt129",
+      "epsilon": 0.0001,
+      "tolerance": "1e-7*max(1,abs(analytic))"
+    },
+    "neural_backprop_calls": 0,
+    "official_full_model_Adam_replication_claimed": false
+  },
+  "selection": {
+    "common_gate": "no originally correct old training sequence becomes wrong",
+    "direct": "unique proposal passes common gate else E1_KEEP; never choose by test",
+    "adam": "min(trainCE,steps,lr) among gate-passing fixed8 checkpoints in that radius; else E1_KEEP",
+    "across_method_winner_selected": false,
+    "all_checkpoints_and_rejections_reported": true
+  },
+  "expected_complete_counts": {
+    "primary_heads": 19,
+    "optimizer_steps": 1200,
+    "official_forward_rows": 3633,
+    "new_Hepta_data": 0,
+    "new_cloud_submissions_by_this_code": 0
+  },
+  "budgets": {
+    "all_optimizer_cpu_seconds": 20,
+    "child_cpu_seconds": 60,
+    "child_wall_seconds": 120,
+    "watchdog_wall_seconds": 125,
+    "cpu_threads": 1,
+    "owner_cost": "full RUSAGE_SELF separately, final receipt serialization after explicit snapshot",
+    "acceptance": "exit0,RESULT complete,noFAILURE,waited full child CPU<=60,wall<=120,optimizer<=20",
+    "over_budget_result": "retain as over budget; never call within-budget success"
+  },
+  "reuse": {
+    "old_unconstrained_Adam_trajectories_retrained": false,
+    "old_unconstrained_endpoints_equated_with_projected_training": false,
+    "old_eight_full_factorial_rerun": false,
+    "author_full_grammar_replay_rerun": false,
+    "old_H_saved": false,
+    "new_train_H_saved": true,
+    "new_test_H_saved": false,
+    "same_new_head_labels_deduplicate_test_readout": true,
+    "historical_predictions_reused_as_historical_controls": true,
+    "matching_head_byte_hash_alone_claims_cross_backend_prediction_identity": false
+  },
+  "output_policy": [
+    "complete65trainliteral+inputpins",
+    "sharedembeddingrow",
+    "projectioncontrols",
+    "all19headwords+rawtrainmetadata",
+    "all1200theta+m+vsteps",
+    "allprojectionreceipts",
+    "candidatecommitbeforetestdecode",
+    "all3568predictionsforall19heads",
+    "historicalcontrolswithidentityparity",
+    "allphasecosts+fullwaitedownerreceipt",
+    "failureavailablepartialartifacts_without_retry"
+  ],
+  "prior_identity": {
+    "prior_result": {
+      "sha256": "5142844b89cd9373e2ea66012e593de19042da171d0955bc71cfc4679dcec5e5",
+      "bytes": 29172
+    },
+    "prior_source_sha256": "b5b5957c1723dfac5ad85ae7cbafea4f9c66ba036fbabcd821648015b5066148",
+    "prior_is_recovery_run_not_original_lost_physical_run": true,
+    "E1_H_raw_sha256": "836edfff0b7621d205463d141e40b96b8e9e11ae37fbe17528b0a597006661b5",
+    "prior_recovery_reported_cost": {
+      "cpu_seconds": 32.920421741,
+      "wall_seconds": 32.998464101999616
+    },
+    "prior_recovery_phase_costs": {
+      "shared_embedding_construction": {
+        "cpu_seconds": 0.00010010900000001488,
+        "wall_seconds": 0.00010001100008594221
+      },
+      "E0_fit_features": {
+        "cpu_seconds": 0.42016305099999995,
+        "wall_seconds": 0.420196168000075
+      },
+      "E0_DIRECT64": {
+        "cpu_seconds": 0.0006436579999999914,
+        "wall_seconds": 0.0006438880000132485
+      },
+      "E0_gradient_check": {
+        "cpu_seconds": 0.0015742020000000245,
+        "wall_seconds": 0.0015754380001453683
+      },
+      "E0_Adam_family": {
+        "cpu_seconds": 0.09916154299999991,
+        "wall_seconds": 0.0991860290000659
+      },
+      "E1_fit_features": {
+        "cpu_seconds": 0.272834963,
+        "wall_seconds": 0.2729556029999003
+      },
+      "E1_DIRECT64": {
+        "cpu_seconds": 0.0004866839999999595,
+        "wall_seconds": 0.000486842000100296
+      },
+      "E1_gradient_check": {
+        "cpu_seconds": 0.0015128110000000028,
+        "wall_seconds": 0.0015130050001062045
+      },
+      "E1_Adam_family": {
+        "cpu_seconds": 0.10089038400000006,
+        "wall_seconds": 0.10091252499978509
+      },
+      "test_input_load_and_overlap_check": {
+        "cpu_seconds": 0.005433974000000008,
+        "wall_seconds": 0.005434669000351278
+      },
+      "shared_final_evaluation": {
+        "cpu_seconds": 30.818587230000002,
+        "wall_seconds": 30.889071477000016
+      }
+    },
+    "prior_recovery_external_cost": {
+      "phase": "RECOVERY_ONLY",
+      "exit_code": 0,
+      "cpu_seconds": 33.068826,
+      "wall_seconds": 33.15516845399998,
+      "stdout_bytes": 760,
+      "stderr_bytes": 0,
+      "source_sha256": "b5b5957c1723dfac5ad85ae7cbafea4f9c66ba036fbabcd821648015b5066148",
+      "protocol_sha256": "b5bf0e731d69d208fd8171f138711b499e988d0ee48a6ed60243a015971fc9df"
+    },
+    "official_source_commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+    "official_HF_revision": "4c27541829737b8a4c438634d12792043409706d",
+    "SCAN_revision": "c4b756cbc010d75c912f16c42c8f15dc6b7e6c8f"
+  },
+  "limitations": [
+    "same maximum parameter ball, not same attained norm or equal actual compute",
+    "shared structural embedding repair is provided, not learned by Adam here",
+    "different direct structural objective versus CE; no general first-order impossibility inference",
+    "post-hoc fixed public split; no fresh holdout claim",
+    "training-sequence retention is not held-out or global retention theorem",
+    "analytic head gradient is not full-network traditional-training benchmark"
+  ],
+  "execution": {
+    "priority": "root-coordinated independent Kaggle CPU when staged and reviewed",
+    "automatic_provider_calls": false,
+    "automatic_retry": false,
+    "command": "python run_once.py --root <bundle> --out <new_result_directory>",
+    "no_private_Hepta_artifacts_in_whitelist": true,
+    "freeze_requires_parent_source_review": true
+  },
+  "history": [
+    "Original comparison had no norm constraints for either method.",
+    "This new draft defines two equal maximum balls prospectively within the new experiment; it does not relabel old results.",
+    "Source review and protocol persistence precede any new model evaluation or projected trajectory.",
+    "Before parent review and with zero scientific runs: preserved initial draft ed479ae5...; added CPU/NumPy/threadpool runtime identity and owner handling of a truncated RESULT as an incomplete failure. Algorithm, data, budgets, radii and selection unchanged.",
+    "Parent requested pre-execution mechanical corrections: remove future annotations in own Python per private-ci AGENTS; clarify fixed-grid rather than no-search wording; require complete child-cost receipt, current source/protocol pins and all predeclared counts. No algorithm/data/radius/budget changes and no scientific execution. Predecessor draft 19b739... retained in draft_history_v1_before_parent_corrections."
+  ],
+  "runtime_audit": {
+    "record_cpu_model": true,
+    "record_numpy_configuration": true,
+    "thread_environment_fixed_one": true,
+    "optional_threadpoolctl_known_pools_must_be_one": true,
+    "optional_module_absence_recorded_without_installation": true
+  },
+  "owner_completion_gates": [
+    "child exit0 and no FAILURE",
+    "parseable RESULT and CHILD_COMPLETE_COST bound by RESULT SHA",
+    "current protocol and compare source exact pins",
+    "all 19 primary heads in metadata",
+    "all 1200 optimizer steps",
+    "all 3633 official forward rows",
+    "0 test decodes before candidate commit in both RESULT and commit",
+    "parseable candidate commit bound by SHA",
+    "all full waited budgets"
+  ]
+}

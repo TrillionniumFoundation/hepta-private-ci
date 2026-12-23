@@ -2,6 +2,9 @@ mod firewall;
 mod no_reparse_dir;
 mod read_acl_mutex;
 
+#[path = "../../setup_mutex.rs"]
+mod setup_mutex;
+
 use anyhow::Context;
 use anyhow::Result;
 use base64::Engine;
@@ -209,7 +212,9 @@ struct ReadAclSubjects<'a> {
     rx_psids: &'a [*mut c_void],
 }
 
-fn apply_read_acls(
+/// # Safety
+/// All SIDs in `subjects` must remain valid and allocated for this operation.
+unsafe fn apply_read_acls(
     read_roots: &[PathBuf],
     subjects: &ReadAclSubjects<'_>,
     log: &mut dyn Write,
@@ -226,27 +231,33 @@ fn apply_read_acls(
             )?;
             continue;
         }
-        let builtin_has = read_mask_allows_or_log(
-            root,
-            subjects.rx_psids,
-            /*label*/ None,
-            access_mask,
-            access_label,
-            refresh_errors,
-            log,
-        )?;
+        let builtin_has = unsafe {
+            // SAFETY: apply_read_acls requires the caller to retain the SIDs throughout this operation.
+            read_mask_allows_or_log(
+                root,
+                subjects.rx_psids,
+                /*label*/ None,
+                access_mask,
+                access_label,
+                refresh_errors,
+                log,
+            )
+        }?;
         if builtin_has {
             continue;
         }
-        let sandbox_has = read_mask_allows_or_log(
-            root,
-            &[subjects.sandbox_group_psid],
-            Some("sandbox_group"),
-            access_mask,
-            access_label,
-            refresh_errors,
-            log,
-        )?;
+        let sandbox_has = unsafe {
+            // SAFETY: apply_read_acls requires the caller to retain the SIDs throughout this operation.
+            read_mask_allows_or_log(
+                root,
+                &[subjects.sandbox_group_psid],
+                Some("sandbox_group"),
+                access_mask,
+                access_label,
+                refresh_errors,
+                log,
+            )
+        }?;
         if sandbox_has {
             continue;
         }
@@ -282,7 +293,9 @@ fn apply_read_acls(
     Ok(())
 }
 
-fn read_mask_allows_or_log(
+/// # Safety
+/// The caller must retain valid, initialized SIDs for every pointer in `psids`.
+unsafe fn read_mask_allows_or_log(
     root: &Path,
     psids: &[*mut c_void],
     label: Option<&str>,
@@ -291,7 +304,10 @@ fn read_mask_allows_or_log(
     refresh_errors: &mut Vec<String>,
     log: &mut dyn Write,
 ) -> Result<bool> {
-    match path_mask_allows(root, psids, read_mask, /*require_all_bits*/ true) {
+    match unsafe {
+        // SAFETY: the initialized SIDs remain allocated until this synchronous query completes.
+        path_mask_allows(root, psids, read_mask, /*require_all_bits*/ true)
+    } {
         Ok(has) => Ok(has),
         Err(e) => {
             let label_suffix = label
@@ -484,6 +500,15 @@ fn real_main() -> Result<()> {
             ),
         )));
     }
+    // This distinct writer lock lives in the process that actually mutates setup state.
+    // It also covers direct helper invocations and survives an orchestrator's exit.
+    // Background read grants keep their existing separate read-ACL coordination.
+    let _setup_writer = match payload.mode {
+        SetupMode::ReadAclsOnly => None,
+        SetupMode::ProvisionOnly | SetupMode::Full => Some(setup_mutex::acquire_named_mutex(
+            "Global\\CodexSandboxSetupWriter",
+        )?),
+    };
     let sbx_dir = sandbox_dir(&payload.codex_home);
     std::fs::create_dir_all(&sbx_dir).map_err(|err| {
         anyhow::Error::new(SetupFailure::new(
@@ -501,15 +526,7 @@ fn real_main() -> Result<()> {
     if let Err(err) = &result {
         let _ = log_line(&mut log, &format!("setup error: {err:?}"));
         log_note(&format!("setup error: {err:?}"), Some(sbx_dir.as_path()));
-        let failure = extract_setup_failure(err)
-            .map(|f| SetupFailure::new(f.code, f.message.clone()))
-            .unwrap_or_else(|| {
-                SetupFailure::new(SetupErrorCode::HelperUnknownError, err.to_string())
-            });
-        let report = SetupErrorReport {
-            code: failure.code,
-            message: failure.message,
-        };
+        let report = SetupErrorReport::from_error(err);
         if let Err(write_err) = write_setup_error_report(&payload.codex_home, &report) {
             let _ = log_line(
                 &mut log,
@@ -570,15 +587,18 @@ fn run_read_acl_only(payload: &Payload, log: &mut dyn Write) -> Result<()> {
             sandbox_group_psid,
             rx_psids: &rx_psids,
         };
-        apply_read_acls(
-            &payload.read_roots,
-            &subjects,
-            log,
-            &mut refresh_errors,
-            FILE_GENERIC_READ | FILE_GENERIC_EXECUTE,
-            "read",
-            OBJECT_INHERIT_ACE | CONTAINER_INHERIT_ACE,
-        )?;
+        unsafe {
+            // SAFETY: run_read_acl_only retains all Windows-allocated SIDs until after this operation.
+            apply_read_acls(
+                &payload.read_roots,
+                &subjects,
+                log,
+                &mut refresh_errors,
+                FILE_GENERIC_READ | FILE_GENERIC_EXECUTE,
+                "read",
+                OBJECT_INHERIT_ACE | CONTAINER_INHERIT_ACE,
+            )
+        }?;
         unsafe {
             if !users_psid.is_null() {
                 LocalFree(users_psid as HLOCAL);
@@ -859,11 +879,14 @@ fn run_setup_full(payload: &Payload, log: &mut dyn Write, sbx_dir: &Path) -> Res
     }
 
     if refresh_only {
-        setup_runtime_bin::ensure_codex_app_runtime_paths_readable(
-            sandbox_group_psid,
-            &mut refresh_errors,
-            log,
-        )?;
+        unsafe {
+            // SAFETY: the Windows-allocated sandbox group SID is retained until after this operation.
+            setup_runtime_bin::ensure_codex_app_runtime_paths_readable(
+                sandbox_group_psid,
+                &mut refresh_errors,
+                log,
+            )
+        }?;
     }
 
     let mut grant_tasks: Vec<(PathBuf, String)> = Vec::new();
@@ -887,26 +910,28 @@ fn run_setup_full(payload: &Payload, log: &mut dyn Write, sbx_dir: &Path) -> Res
             convert_string_sid_to_sid(&root_cap_sid_str)
                 .ok_or_else(|| anyhow::anyhow!("convert write root capability SID failed"))?
         };
-        let need_grant =
-            match path_write_aces_need_refresh(root, &[sandbox_group_psid, root_cap_psid]) {
-                Ok(needs_refresh) => needs_refresh,
-                Err(e) => {
-                    refresh_errors.push(format!(
-                        "write ACE check failed on {}: {}",
+        let need_grant = match unsafe {
+            // SAFETY: these Windows-allocated SIDs are freed only after this query completes.
+            path_write_aces_need_refresh(root, &[sandbox_group_psid, root_cap_psid])
+        } {
+            Ok(needs_refresh) => needs_refresh,
+            Err(e) => {
+                refresh_errors.push(format!(
+                    "write ACE check failed on {}: {}",
+                    root.display(),
+                    e
+                ));
+                log_line(
+                    log,
+                    &format!(
+                        "write ACE check failed on {}: {}; continuing",
                         root.display(),
                         e
-                    ));
-                    log_line(
-                        log,
-                        &format!(
-                            "write ACE check failed on {}: {}; continuing",
-                            root.display(),
-                            e
-                        ),
-                    )?;
-                    true
-                }
-            };
+                    ),
+                )?;
+                true
+            }
+        };
         unsafe {
             LocalFree(root_cap_psid as HLOCAL);
         }
@@ -1138,12 +1163,18 @@ mod tests {
         let stale_write_mask = WRITE_ROOT_ALLOW_MASK | FILE_DELETE_CHILD;
         let seeded = unsafe { ensure_allow_mask_aces(&workspace, &[psid], stale_write_mask) }
             .expect("seed stale write ACE");
-        let needs_refresh_before =
-            path_write_aces_need_refresh(&workspace, &[psid]).expect("check stale write ACE");
+        let needs_refresh_before = unsafe {
+            // SAFETY: these Windows-allocated SIDs are freed only after this query completes.
+            path_write_aces_need_refresh(&workspace, &[psid])
+        }
+        .expect("check stale write ACE");
         let replaced = unsafe { ensure_allow_write_aces(&workspace, &[psid]) }
             .expect("replace stale write ACE");
-        let needs_refresh_after =
-            path_write_aces_need_refresh(&workspace, &[psid]).expect("check refreshed write ACE");
+        let needs_refresh_after = unsafe {
+            // SAFETY: these Windows-allocated SIDs are freed only after this query completes.
+            path_write_aces_need_refresh(&workspace, &[psid])
+        }
+        .expect("check refreshed write ACE");
         unsafe {
             LocalFree(psid as HLOCAL);
         }
@@ -1175,15 +1206,19 @@ mod tests {
 
         let seeded = unsafe { ensure_allow_write_aces(&workspace, &[workspace_psid]) }
             .expect("seed workspace SID");
-        let needs_refresh_before =
+        let needs_refresh_before = unsafe {
+            // SAFETY: these Windows-allocated SIDs are freed only after this query completes.
             path_write_aces_need_refresh(&workspace, &[workspace_psid, other_psid])
-                .expect("check both SIDs");
+        }
+        .expect("check both SIDs");
         let refreshed =
             unsafe { ensure_allow_write_aces(&workspace, &[workspace_psid, other_psid]) }
                 .expect("refresh both SIDs");
-        let needs_refresh_after =
+        let needs_refresh_after = unsafe {
+            // SAFETY: these Windows-allocated SIDs are freed only after this query completes.
             path_write_aces_need_refresh(&workspace, &[workspace_psid, other_psid])
-                .expect("recheck both SIDs");
+        }
+        .expect("recheck both SIDs");
         unsafe {
             LocalFree(workspace_psid as HLOCAL);
             LocalFree(other_psid as HLOCAL);
@@ -1214,15 +1249,21 @@ mod tests {
             ensure_allow_mask_aces(&parent, &[psid], WRITE_ROOT_ALLOW_MASK | FILE_DELETE_CHILD)
         }
         .expect("seed inherited stale write ACE");
-        let has_inherited_delete_child = path_mask_allows(
-            &workspace,
-            &[psid],
-            FILE_DELETE_CHILD,
-            /*require_all_bits*/ false,
-        )
+        let has_inherited_delete_child = unsafe {
+            // SAFETY: the initialized SIDs remain allocated until this synchronous query completes.
+            path_mask_allows(
+                &workspace,
+                &[psid],
+                FILE_DELETE_CHILD,
+                /*require_all_bits*/ false,
+            )
+        }
         .expect("check inherited stale write ACE");
-        let needs_refresh = path_write_aces_need_refresh(&workspace, &[psid])
-            .expect("check inherited stale write ACE");
+        let needs_refresh = unsafe {
+            // SAFETY: these Windows-allocated SIDs are freed only after this query completes.
+            path_write_aces_need_refresh(&workspace, &[psid])
+        }
+        .expect("check inherited stale write ACE");
         let first_refresh = unsafe { ensure_allow_write_aces(&workspace, &[psid]) }
             .expect("first inherited write ACE refresh");
         let second_refresh = unsafe { ensure_allow_write_aces(&workspace, &[psid]) }

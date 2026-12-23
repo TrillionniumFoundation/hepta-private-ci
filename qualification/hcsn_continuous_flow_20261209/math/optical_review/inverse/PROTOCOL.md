@@ -1,0 +1,8 @@
+# Independent audit plan
+
+Reconstruct R18 solely from the public bundled dataset and the mathematical specification. Use 3 seeds by 5 contiguous out-of-fold blocks, 4 solver combinations, 20 rounds per combination and all five positive candidate steps including the option to retain the previous point. Use double precision, one CPU core, one BLAS thread, unmodified train and test indices, and the signed class target. Store held decisions and convergence trajectories for a post-training audit. Do not select checkpoints or methods using held scores.
+
+Check input, initial dictionaries, numbers correct and held prediction hashes against R17's real direct arm at all 15 starts. Verify every checkpoint against R18 GPU records once supplied, including prediction hashes, objective values and all 1200 selected step indices. Set comparison tolerance for absolute objective differences to 1e-8, require exact choices, counts and prediction hashes. Keep discrepancies in output rather than delete a record or loosen the tolerance.
+
+Independent diagnostics use augmented QR readout, singular value decomposition of the hidden correction, explicit weighted centering and post-choice gradients. Verify the readout normal equations, radial log-response identity, finite-difference center derivative and nonincreasing training loss. Differentiate solely to audit proposed directions after decisions. Report paired correct/wrong changes against the initial direct solution and all budgets. A shared dataset is reused at all three seeds. No independent-sample significance test across the 5391 repeated decisions.
+

@@ -1,0 +1,105 @@
+{
+  "schema": "rust-consolidation-historical-ci-source/v1",
+  "source_commit": "5a162bb3be94e4cce224e8fd70ea1135773cb84a",
+  "source_tree": "bb1edfad0818c42595ce73a1b780830fa82e393c",
+  "source_refs": [
+    "test/pon-blocking-log-readback-20261009"
+  ],
+  "original_execution_binding": {
+    "sha": "5a162bb3be94e4cce224e8fd70ea1135773cb84a",
+    "kind": "fixed-run failure log readback",
+    "pins": {
+      "expected_source": "650536d4446531c2c0aebff626d7bb5a4b833747"
+    },
+    "run_pins": [
+      37942810656,
+      37942810246
+    ],
+    "workflow_dispatch": true,
+    "write_scope": "Local bounded log archives and Actions artifact upload",
+    "summary": "Reads failed or selected cancelled jobs from two exact old runs, preserving their original statuses and digests. It does not operate on current workflow runs."
+  },
+  "preserved_files": [
+    {
+      "original_path": ".github/workflows/pon-blocking-log-readback.yml",
+      "archive_path": "qualification/rust-consolidation/historical-diagnostics/5a162bb3be94e4cce224e8fd70ea1135773cb84a/.github/workflows/pon-blocking-log-readback.yml",
+      "mode": "100644",
+      "blob_oid": "64c8701a6ee7eb07600bedd3daf8b86f5a0c03fd",
+      "bytes": 6861,
+      "sha256": "4ca490f466d7ede4f657ef01b2262c18be9d64f7c36d8884b6c996b4a65a45b8"
+    }
+  ],
+  "original_commits": [
+    {
+      "sha": "5a162bb3be94e4cce224e8fd70ea1135773cb84a",
+      "parents": [
+        "86d8c0b53ead781d5151a1678b3639bd56e7f3c2"
+      ],
+      "raw_bytes": 806,
+      "raw_sha256": "ef570e8bc8309b4b7c80f26f997c018d5c22d70c6ac88c120aaf3e5de714effc",
+      "raw_utf8": "tree bb1edfad0818c42595ce73a1b780830fa82e393c\nparent 86d8c0b53ead781d5151a1678b3639bd56e7f3c2\nauthor Franksudoman <sunfocapital@gmail.com> 1791561353 +0800\ncommitter Franksudoman <sunfocapital@gmail.com> 1791561353 +0800\n\nci(pon): isolate read-only exact baseline failure diagnostics\n\nTemporary diagnostics branch only, parent86d8c0b5. Read exact650536d4 baseline37942810656 and cancelled V8 run37942810246, verify source and job/run binding, retrieve bounded failed or SDK/V8 cancelled job logs with Actions read permission, strip authentication on signed-storage redirects, and retain original statuses and byte digests. No source runtime or delivery branch mutation, rerun, secret/permission administration, acceptance promotion or protection bypass. This helper is excluded from final delivery lineage.",
+      "parent_deltas": [
+        {
+          "parent": "86d8c0b53ead781d5151a1678b3639bd56e7f3c2",
+          "paths": [
+            ".github/workflows/pon-blocking-log-readback.yml"
+          ],
+          "patch_bytes": 7303,
+          "patch_sha256": "d915db00f2aa103faf8f7f80cc1bd573f6dfa5f6a2eb4804e61fbbe86c566a22"
+        }
+      ]
+    }
+  ],
+  "review_base": {
+    "commit": "07241ccd86d4b7bd8960ddcf8ab8df0decaa4b26",
+    "tree": "f4c6afaa8f4c4a340cb4ce91d906295bcb95d6a9",
+    "original_source_audit_commit": "8d32185e7422832ab46be638109ba8de7e8d46e6"
+  },
+  "guard": {
+    "tips": 1650,
+    "guard_sha256": "1dc6918ae1c6a22fd1a6c632c4b10ce22c345d13f39f01c52ac22ff64e7c48f6",
+    "main_exclusion": "45f4d808197b04a6a68ba4b2ac3d6f0c80944573",
+    "combined_source_ancestry_intersection": []
+  },
+  "disposition": {
+    "historical_source_preservation": true,
+    "active_workflow_installed": false,
+    "original_workflow_executed": false,
+    "remote_writes_performed_by_review": false,
+    "current_qualification_granted": false,
+    "active_gate_states_preserved": [
+      {
+        "path": ".github/workflows/Dockerfile.bazel",
+        "state": [
+          "100644",
+          "blob",
+          "51c199dcc3d8928d742e6b9a75ed55c7cee7aa25"
+        ]
+      },
+      {
+        "path": ".github/workflows/bazel.yml",
+        "state": [
+          "100644",
+          "blob",
+          "f5def0a018571fe53f7db2b2a71510a81943f1e8"
+        ]
+      },
+      {
+        "path": ".github/workflows/blocking-ci.yml",
+        "state": [
+          "100644",
+          "blob",
+          "9c5b43d5e906e1be601a1f4bb8ea26fe5fbe57ce"
+        ]
+      },
+      {
+        "path": ".github/workflows/hepta-architecture-convergence.yml",
+        "state": [
+          "100644",
+          "blob",
+          "aadb637de4d5e402213eba45815bfab08d771449"
+        ]
+      }
+    ]
+  }
+}

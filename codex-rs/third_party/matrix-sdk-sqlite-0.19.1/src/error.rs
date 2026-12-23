@@ -65,6 +65,14 @@ pub enum OpenStoreError {
     #[error("Failed to initialize the store cipher: {0}")]
     InitCipher(#[from] matrix_sdk_store_encryption::Error),
 
+    /// Failed to acquire capacity for store cipher initialization.
+    #[error("Failed to acquire store cipher initialization capacity: {0}")]
+    InitCipherPermit(#[source] tokio::sync::AcquireError),
+
+    /// The blocking store cipher initialization task failed.
+    #[error("Store cipher initialization task failed: {0}")]
+    InitCipherTask(#[source] tokio::task::JoinError),
+
     /// Failed to load the store cipher from the DB.
     #[error("Failed to load the store cipher from the DB: {0}")]
     LoadCipher(#[source] rusqlite::Error),

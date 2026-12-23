@@ -20,7 +20,6 @@ use codex_features::Feature;
 use pretty_assertions::assert_eq;
 use serde_json::Value;
 use serde_json::json;
-use tempfile::TempDir;
 use tokio::time::timeout;
 
 const READ_TIMEOUT: Duration = Duration::from_secs(20);
@@ -37,7 +36,7 @@ async fn delete_runs_session_end_before_removing_transcript() -> Result<()> {
 
 async fn run_removal_session_end_test(operation: &str) -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("persisted answer").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let log_path = write_config_and_hook(codex_home.path(), &server.uri())?;
     let mut app_server = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -97,7 +96,7 @@ async fn run_removal_session_end_test(operation: &str) -> Result<()> {
 #[tokio::test]
 async fn app_server_shutdown_runs_session_end_for_all_loaded_threads() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let log_path = write_config_and_hook(codex_home.path(), &server.uri())?;
     let mut app_server = TestAppServer::builder()
         .with_codex_home(codex_home.path())

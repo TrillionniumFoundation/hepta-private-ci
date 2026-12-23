@@ -126,6 +126,9 @@ pub fn canonical_ndu_stochastic_solver_digest_v1(
         return Err(NduStochasticAdmissionError::ProjectionMismatch);
     }
 
+    codex_hepta_ndu::validate_ndu_coefficient_projection_v1(coefficient_profile, projection)
+        .map_err(|_| NduStochasticAdmissionError::ProjectionMismatch)?;
+
     let mut bytes = b"hepta.intelligence.ndu-stochastic-solver.v2\0".to_vec();
     for digest in [
         coefficient_profile.digest(),

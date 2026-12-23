@@ -16,7 +16,6 @@ use codex_app_server_protocol::UserInput as V2UserInput;
 use core_test_support::responses;
 use pretty_assertions::assert_eq;
 use std::time::Duration;
-use tempfile::TempDir;
 use tokio::time::timeout;
 
 #[cfg(windows)]
@@ -52,7 +51,7 @@ async fn external_sleep_polls_current_time_and_emits_items() -> Result<()> {
     )
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .with_root_config("include_environment_context = false")
         .with_extra_config(

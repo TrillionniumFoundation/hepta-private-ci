@@ -35,7 +35,6 @@ use codex_protocol::config_types::ModeKind;
 use codex_protocol::config_types::Settings;
 use codex_protocol::openai_models::ReasoningEffort;
 use pretty_assertions::assert_eq;
-use tempfile::TempDir;
 use tokio::time::timeout;
 
 const DEFAULT_READ_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(10);
@@ -43,7 +42,7 @@ const DEFAULT_READ_TIMEOUT: std::time::Duration = std::time::Duration::from_secs
 #[tokio::test]
 async fn thread_revert_replaces_paginated_history_before_turn() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -219,7 +218,7 @@ async fn thread_revert_replaces_paginated_history_before_turn() -> Result<()> {
 
 #[tokio::test]
 async fn thread_revert_interrupts_active_turn_and_keeps_thread_loaded() -> Result<()> {
-    let home = TempDir::new()?;
+    let home = app_test_support::create_codex_home()?;
     let server = create_mock_responses_server_sequence(vec![
         create_final_assistant_message_sse_response("first")?,
         create_request_user_input_sse_response("call_blocked")?,
@@ -365,6 +364,7 @@ async fn initialize_experimental(mcp: &mut TestAppServer) -> Result<()> {
                 version: "0.1.0".to_string(),
             },
             Some(InitializeCapabilities {
+                process_indeterminate: false,
                 experimental_api: true,
                 request_attestation: false,
                 opt_out_notification_methods: None,

@@ -1,0 +1,3111 @@
+{
+  "schema": "hepta.hcsn.geometry_review.v1",
+  "passed": true,
+  "script_sha256": "fdca84564faca7536cd2cb16702f790f35903d9855bd602938b3dd84e5ae7d94",
+  "protocol_sha256": "e09126493b8822bff9c7117144e86a2e11974193f0bcbe35fbebefd975ffa253",
+  "input_pins": {
+    "label_geometry/RESULT.json": "565211b8dd5ebc648fcbb63914d0d91f1e310d0313e81fd6bae1ae3eb9008be4",
+    "label_geometry/SOURCE_MANIFEST.json": "335734627a9dd2a3e0fa7c6a3d4856ac41ff70471175e8762221914ef3465bf8",
+    "label_geometry/geometry.npz": "a33bf976b9b7e354805cbb005084a09c7d6b473ea207f6da7a6922c20d597e17"
+  },
+  "data_pins": {
+    "training/inputs.bin": "d4866dc8681193e065c25e065059455cf07fa7c78d6165668d9b2602acb23bc8",
+    "training/labels.u8": "05ba508605b9900deff899fc2589107537449f7f4c091cbdf868cf77725603b7",
+    "public_test/inputs.bin": "6d1a47dcee9ee65376e3b46b621250de4ea71ae548405531311ab67ee82eca81",
+    "public_test/labels.u8": "d7e93d40cd885e86e38e52c18499fb2395f5eb870f49e91b56ab48a0e73c6bb1"
+  },
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "prototypes": {
+    "counts": [
+      620,
+      623,
+      621,
+      575,
+      630,
+      586,
+      577,
+      627,
+      562,
+      574
+    ],
+    "raw_sums": [
+      [
+        21555,
+        53480,
+        6642,
+        35387,
+        9557,
+        10744,
+        33160,
+        3900,
+        54642,
+        20478,
+        55188,
+        44088,
+        35160,
+        56281,
+        11496,
+        45869
+      ],
+      [
+        7275,
+        36711,
+        26432,
+        46793,
+        44938,
+        55925,
+        50905,
+        51943,
+        44887,
+        36027,
+        33030,
+        22250,
+        29271,
+        10854,
+        36906,
+        841
+      ],
+      [
+        12584,
+        48167,
+        27231,
+        61766,
+        43321,
+        49213,
+        33274,
+        28387,
+        13102,
+        12136,
+        6225,
+        5982,
+        32543,
+        3674,
+        61235,
+        1925
+      ],
+      [
+        14245,
+        48456,
+        32269,
+        57343,
+        49747,
+        48695,
+        36840,
+        34826,
+        45995,
+        24664,
+        52496,
+        9777,
+        28834,
+        1225,
+        1775,
+        3431
+      ],
+      [
+        25233,
+        62663,
+        13315,
+        49748,
+        3583,
+        31661,
+        26114,
+        24751,
+        53978,
+        30262,
+        55414,
+        37743,
+        45120,
+        20225,
+        39483,
+        0
+      ],
+      [
+        22830,
+        52913,
+        23226,
+        43371,
+        33501,
+        33255,
+        21424,
+        15909,
+        13810,
+        18552,
+        20451,
+        30518,
+        25070,
+        36450,
+        37636,
+        37841
+      ],
+      [
+        49361,
+        57097,
+        28776,
+        49890,
+        11429,
+        33237,
+        4274,
+        14840,
+        20448,
+        1471,
+        48476,
+        6786,
+        34694,
+        17396,
+        5936,
+        12240
+      ],
+      [
+        1975,
+        57609,
+        29355,
+        62056,
+        51366,
+        50759,
+        45030,
+        29441,
+        32686,
+        8456,
+        21212,
+        10319,
+        23340,
+        21218,
+        50784,
+        22018
+      ],
+      [
+        30018,
+        45034,
+        22846,
+        44337,
+        30465,
+        30336,
+        27204,
+        15274,
+        19807,
+        10804,
+        24865,
+        20119,
+        37756,
+        37420,
+        24173,
+        44417
+      ],
+      [
+        38968,
+        46071,
+        30215,
+        46476,
+        27142,
+        46715,
+        30088,
+        48387,
+        42813,
+        41214,
+        50463,
+        26465,
+        35710,
+        9618,
+        12171,
+        2693
+      ]
+    ],
+    "min_rounding_distance": 5.79093748384607e-07,
+    "minimum_code": 7,
+    "maximum_code": 99
+  },
+  "matching_codes": 109920,
+  "matching_fit_centers": 192,
+  "physics": {
+    "gamma": 1.5,
+    "eta": 2.0,
+    "boundary": 124.78092455642872,
+    "D": 157.11811694818348,
+    "lo": 23.08899199271646,
+    "width": 3.073292719238683,
+    "alpha_E": 0.1373860599048997,
+    "alpha_N": 0.3366584110285872,
+    "Q_floor": 1367.3246693132928,
+    "rho_floor": 0.2682929133837546,
+    "R_cap": 0.056019504927876634,
+    "second_derivative_cap": 0.1036585342139156,
+    "table_error_cap": 7.723162637197644e-10,
+    "min_adjacent_E": 0.04086758845747174,
+    "H_span": 0.13316282377708144,
+    "tau_components_at_0_half_1": [
+      [
+        0.5138464207304586,
+        1.2769064689924012,
+        2.0155731957219696
+      ],
+      [
+        1.237202889207609,
+        1.1969389561805395,
+        1.1593526753266423
+      ]
+    ]
+  },
+  "design_errors": {
+    "raw": {
+      "mean_error": 2.55351295663786e-15,
+      "sd_error": 1.1546319456101628e-14
+    },
+    "rbf": {
+      "mean_error": 2.609024107869118e-15,
+      "sd_error": 1.1546319456101628e-14
+    },
+    "hit": {
+      "mean_error": 2.55351295663786e-15,
+      "sd_error": 1.1546319456101628e-14
+    },
+    "renewal": {
+      "mean_error": 2.55351295663786e-15,
+      "sd_error": 1.1546319456101628e-14
+    }
+  },
+  "prior": {
+    "raw_RIDGE": {
+      "max_error": 7.771561172376096e-15,
+      "top_diff": 0
+    },
+    "raw_BCE": {
+      "max_error": 5.6621374255882984e-14,
+      "top_diff": 0
+    },
+    "rbf_RIDGE": {
+      "max_error": 1.3655743202889425e-14,
+      "top_diff": 0
+    },
+    "rbf_BCE": {
+      "max_error": 2.5368596112684827e-14,
+      "top_diff": 0
+    },
+    "hit_RIDGE": {
+      "max_error": 1.354472090042691e-14,
+      "top_diff": 0
+    },
+    "hit_BCE": {
+      "max_error": 2.1538326677728037e-14,
+      "top_diff": 0
+    },
+    "renewal_RIDGE": {
+      "max_error": 9.769962616701378e-15,
+      "top_diff": 0
+    },
+    "renewal_BCE": {
+      "max_error": 1.7430501486614958e-14,
+      "top_diff": 0
+    }
+  },
+  "models": {
+    "raw_STATIC": {
+      "gains": [
+        [
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375
+        ],
+        [
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375
+        ]
+      ],
+      "stationarity": {
+        "weight_max": 5.170613524146939e-09,
+        "gain_diagnostic": 0.0
+      },
+      "max_response_error": 6.894484982922222e-14,
+      "top1_mismatches": 0,
+      "splits": {
+        "training": {
+          "n": 5995,
+          "correct": 5604,
+          "macro_f1": 0.9336733363608692,
+          "raw_brier": 0.1453386095240482,
+          "pairs": {
+            "RIDGE": {
+              "differ": 457,
+              "won": 351,
+              "lost": 32
+            },
+            "BCE": {
+              "differ": 7,
+              "won": 4,
+              "lost": 1
+            },
+            "affine": {
+              "differ": 42,
+              "won": 8,
+              "lost": 29
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "validation": {
+          "n": 1499,
+          "correct": 1391,
+          "macro_f1": 0.9270278060612345,
+          "raw_brier": 0.15532750862242278,
+          "pairs": {
+            "RIDGE": {
+              "differ": 118,
+              "won": 93,
+              "lost": 10
+            },
+            "BCE": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            },
+            "affine": {
+              "differ": 6,
+              "won": 0,
+              "lost": 5
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "public": {
+          "n": 3498,
+          "correct": 3070,
+          "macro_f1": 0.8773639941300946,
+          "raw_brier": 0.21596772428816116,
+          "pairs": {
+            "RIDGE": {
+              "differ": 321,
+              "won": 221,
+              "lost": 28
+            },
+            "BCE": {
+              "differ": 6,
+              "won": 4,
+              "lost": 1
+            },
+            "affine": {
+              "differ": 30,
+              "won": 6,
+              "lost": 19
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    "raw_FREE": {
+      "gains": [
+        [
+          2.0041419705831514,
+          2.555402766963283,
+          2.270144729204612,
+          3.3875700944585474,
+          3.2890238905542613,
+          0.7666202166221633,
+          2.664060585298195,
+          3.010125657215305,
+          2.231274849466158,
+          2.5950032230306768
+        ],
+        [
+          2.5034527788725516,
+          2.2885344358320685,
+          2.6377897083159065,
+          2.463067691405147,
+          2.0411108331309404,
+          1.763222963141062,
+          2.4302888496433703,
+          2.2208455698165426,
+          2.0678953030478207,
+          2.569025665439348
+        ]
+      ],
+      "stationarity": {
+        "weight_max": 4.390916804632161e-09,
+        "gain_diagnostic": 5.919190277682562e-09
+      },
+      "max_response_error": 1.9062529332813938e-13,
+      "top1_mismatches": 0,
+      "splits": {
+        "training": {
+          "n": 5995,
+          "correct": 5625,
+          "macro_f1": 0.9372760296281237,
+          "raw_brier": 0.1342498876527014,
+          "pairs": {
+            "RIDGE": {
+              "differ": 482,
+              "won": 372,
+              "lost": 32
+            },
+            "BCE": {
+              "differ": 47,
+              "won": 32,
+              "lost": 8
+            },
+            "STATIC": {
+              "differ": 40,
+              "won": 28,
+              "lost": 7
+            },
+            "affine": {
+              "differ": 175,
+              "won": 79,
+              "lost": 72
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "validation": {
+          "n": 1499,
+          "correct": 1394,
+          "macro_f1": 0.9291485852243282,
+          "raw_brier": 0.14386898949838925,
+          "pairs": {
+            "RIDGE": {
+              "differ": 122,
+              "won": 96,
+              "lost": 10
+            },
+            "BCE": {
+              "differ": 12,
+              "won": 6,
+              "lost": 3
+            },
+            "STATIC": {
+              "differ": 12,
+              "won": 6,
+              "lost": 3
+            },
+            "affine": {
+              "differ": 46,
+              "won": 13,
+              "lost": 24
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "public": {
+          "n": 3498,
+          "correct": 3074,
+          "macro_f1": 0.8786043246803594,
+          "raw_brier": 0.20498538105119965,
+          "pairs": {
+            "RIDGE": {
+              "differ": 330,
+              "won": 226,
+              "lost": 29
+            },
+            "BCE": {
+              "differ": 36,
+              "won": 16,
+              "lost": 9
+            },
+            "STATIC": {
+              "differ": 30,
+              "won": 12,
+              "lost": 8
+            },
+            "affine": {
+              "differ": 133,
+              "won": 51,
+              "lost": 57
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    "raw_DYNAMIC": {
+      "gains": [
+        [
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625
+        ],
+        [
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375
+        ]
+      ],
+      "max_threshold_error": 1.0278236595162582e-15,
+      "max_cost_residual": 1.502270530195915e-13,
+      "comparison": {
+        "shared_gain": [
+          0.0625,
+          0.4375
+        ],
+        "tau_at_0_half_1": [
+          0.5733916653239827,
+          0.6034674476410111,
+          0.6331901201880291
+        ],
+        "max_midpoint_logit_error_bound": 0.004004976100640322,
+        "splits": {
+          "training": {
+            "rows": 5995,
+            "tournament_pairs": 53955,
+            "table_lookups": 2,
+            "tournament_min_margin": 9.265967995341143e-05,
+            "winner_mismatches": 0,
+            "saved_winner_mismatches": 0,
+            "full_pairs": 269775,
+            "pair_mismatches": 0,
+            "pair_ties": 0,
+            "midpoint_pair_disagreements": 11,
+            "interior_queries": 26,
+            "min_margin": 4.48226751510435e-06,
+            "midpoint_top1_cases": [
+              {
+                "row": 6149,
+                "truth": 1,
+                "true_then_mid": [
+                  5,
+                  1
+                ],
+                "root": [
+                  0.27180604986125434,
+                  0.2717880708421627
+                ],
+                "midpoint": [
+                  -0.9977804841047504,
+                  -0.9973662777711038
+                ],
+                "codes": [
+                  41,
+                  69
+                ],
+                "adjusted": [
+                  -0.45527830629793703,
+                  -0.47717733357738956
+                ]
+              }
+            ],
+            "pass": true
+          },
+          "validation": {
+            "rows": 1499,
+            "tournament_pairs": 13491,
+            "table_lookups": 0,
+            "tournament_min_margin": 0.0026115699244141366,
+            "winner_mismatches": 0,
+            "saved_winner_mismatches": 0,
+            "full_pairs": 67455,
+            "pair_mismatches": 0,
+            "pair_ties": 0,
+            "midpoint_pair_disagreements": 0,
+            "interior_queries": 3,
+            "min_margin": 0.00011149499014271582,
+            "midpoint_top1_cases": [],
+            "pass": true
+          },
+          "public": {
+            "rows": 3498,
+            "tournament_pairs": 31482,
+            "table_lookups": 0,
+            "tournament_min_margin": 0.00027931817883819834,
+            "winner_mismatches": 0,
+            "saved_winner_mismatches": 0,
+            "full_pairs": 157410,
+            "pair_mismatches": 0,
+            "pair_ties": 0,
+            "midpoint_pair_disagreements": 6,
+            "interior_queries": 9,
+            "min_margin": 0.00017638953450049497,
+            "midpoint_top1_cases": [],
+            "pass": true
+          }
+        },
+        "passed": true
+      },
+      "stationarity": {
+        "weight_max": 4.854216587718563e-09,
+        "gain_diagnostic": 0.0
+      },
+      "max_response_error": 5.495603971894525e-14,
+      "top1_mismatches": 0,
+      "splits": {
+        "training": {
+          "n": 5995,
+          "correct": 5603,
+          "macro_f1": 0.9334947586632106,
+          "raw_brier": 0.14714517809781144,
+          "pairs": {
+            "RIDGE": {
+              "differ": 456,
+              "won": 351,
+              "lost": 33
+            },
+            "BCE": {
+              "differ": 4,
+              "won": 3,
+              "lost": 1
+            },
+            "STATIC": {
+              "differ": 3,
+              "won": 0,
+              "lost": 1
+            },
+            "FREE": {
+              "differ": 43,
+              "won": 7,
+              "lost": 29
+            },
+            "affine": {
+              "differ": 7,
+              "won": 0,
+              "lost": 7
+            },
+            "middle": {
+              "differ": 1,
+              "won": 0,
+              "lost": 1
+            }
+          },
+          "passed": true
+        },
+        "validation": {
+          "n": 1499,
+          "correct": 1391,
+          "macro_f1": 0.9270278060612345,
+          "raw_brier": 0.15725439792674495,
+          "pairs": {
+            "RIDGE": {
+              "differ": 118,
+              "won": 93,
+              "lost": 10
+            },
+            "BCE": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            },
+            "STATIC": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            },
+            "FREE": {
+              "differ": 12,
+              "won": 3,
+              "lost": 6
+            },
+            "affine": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "public": {
+          "n": 3498,
+          "correct": 3069,
+          "macro_f1": 0.8770650021055827,
+          "raw_brier": 0.21777481617260944,
+          "pairs": {
+            "RIDGE": {
+              "differ": 320,
+              "won": 220,
+              "lost": 28
+            },
+            "BCE": {
+              "differ": 3,
+              "won": 2,
+              "lost": 0
+            },
+            "STATIC": {
+              "differ": 3,
+              "won": 1,
+              "lost": 2
+            },
+            "FREE": {
+              "differ": 33,
+              "won": 9,
+              "lost": 14
+            },
+            "affine": {
+              "differ": 9,
+              "won": 2,
+              "lost": 6
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    "raw_DIRECT": {
+      "gains": [
+        [
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625
+        ],
+        [
+          0.875,
+          0.875,
+          0.875,
+          0.875,
+          0.875,
+          0.875,
+          0.875,
+          0.875,
+          0.875,
+          0.875
+        ]
+      ],
+      "max_threshold_error": 5.776629175002768e-16,
+      "max_cost_residual": 1.4999113062685865e-13,
+      "comparison": {
+        "shared_gain": [
+          0.0625,
+          0.875
+        ],
+        "tau_at_0_half_1": [
+          1.1146679293523116,
+          1.1271282409699972,
+          1.140406915643435
+        ],
+        "max_midpoint_logit_error_bound": 0.0017682258155322064,
+        "splits": {
+          "training": {
+            "rows": 5995,
+            "tournament_pairs": 53955,
+            "table_lookups": 8,
+            "tournament_min_margin": 2.396983035871103e-05,
+            "winner_mismatches": 0,
+            "saved_winner_mismatches": 0,
+            "full_pairs": 269775,
+            "pair_mismatches": 0,
+            "pair_ties": 0,
+            "midpoint_pair_disagreements": 16,
+            "interior_queries": 101,
+            "min_margin": 4.547401341755547e-06,
+            "midpoint_top1_cases": [],
+            "pass": true
+          },
+          "validation": {
+            "rows": 1499,
+            "tournament_pairs": 13491,
+            "table_lookups": 1,
+            "tournament_min_margin": 8.054572753771888e-06,
+            "winner_mismatches": 0,
+            "saved_winner_mismatches": 0,
+            "full_pairs": 67455,
+            "pair_mismatches": 0,
+            "pair_ties": 0,
+            "midpoint_pair_disagreements": 6,
+            "interior_queries": 23,
+            "min_margin": 8.054572753771888e-06,
+            "midpoint_top1_cases": [
+              {
+                "row": 4955,
+                "truth": 8,
+                "true_then_mid": [
+                  0,
+                  8
+                ],
+                "root": [
+                  0.4214463462749119,
+                  0.42144440330865135
+                ],
+                "midpoint": [
+                  -0.3185975936834198,
+                  -0.31857422989085504
+                ],
+                "codes": [
+                  61,
+                  73
+                ],
+                "adjusted": [
+                  0.664716207481916,
+                  0.647198268193856
+                ]
+              }
+            ],
+            "pass": true
+          },
+          "public": {
+            "rows": 3498,
+            "tournament_pairs": 31482,
+            "table_lookups": 7,
+            "tournament_min_margin": 6.095873180982786e-05,
+            "winner_mismatches": 0,
+            "saved_winner_mismatches": 0,
+            "full_pairs": 157410,
+            "pair_mismatches": 0,
+            "pair_ties": 0,
+            "midpoint_pair_disagreements": 10,
+            "interior_queries": 44,
+            "min_margin": 2.4943677861628735e-06,
+            "midpoint_top1_cases": [],
+            "pass": true
+          }
+        },
+        "passed": true
+      },
+      "stationarity": {
+        "weight_max": 1.8038955745813823e-14,
+        "gain_diagnostic": 0.0
+      },
+      "max_response_error": 1.0158540675320182e-14,
+      "top1_mismatches": 0,
+      "splits": {
+        "training": {
+          "n": 5995,
+          "correct": 5294,
+          "macro_f1": 0.8799005911999188,
+          "raw_brier": 1.027070760548541,
+          "pairs": {
+            "RIDGE": {
+              "differ": 24,
+              "won": 14,
+              "lost": 5
+            },
+            "BCE": {
+              "differ": 446,
+              "won": 35,
+              "lost": 342
+            },
+            "STATIC": {
+              "differ": 449,
+              "won": 34,
+              "lost": 344
+            },
+            "FREE": {
+              "differ": 475,
+              "won": 35,
+              "lost": 366
+            },
+            "DYNAMIC": {
+              "differ": 448,
+              "won": 35,
+              "lost": 344
+            },
+            "affine": {
+              "differ": 83,
+              "won": 27,
+              "lost": 35
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "validation": {
+          "n": 1499,
+          "correct": 1308,
+          "macro_f1": 0.8703786419731934,
+          "raw_brier": 1.0301471008268677,
+          "pairs": {
+            "RIDGE": {
+              "differ": 7,
+              "won": 3,
+              "lost": 3
+            },
+            "BCE": {
+              "differ": 115,
+              "won": 9,
+              "lost": 92
+            },
+            "STATIC": {
+              "differ": 115,
+              "won": 9,
+              "lost": 92
+            },
+            "FREE": {
+              "differ": 119,
+              "won": 9,
+              "lost": 95
+            },
+            "DYNAMIC": {
+              "differ": 115,
+              "won": 9,
+              "lost": 92
+            },
+            "affine": {
+              "differ": 20,
+              "won": 7,
+              "lost": 9
+            },
+            "middle": {
+              "differ": 1,
+              "won": 0,
+              "lost": 1
+            }
+          },
+          "passed": true
+        },
+        "public": {
+          "n": 3498,
+          "correct": 2882,
+          "macro_f1": 0.8190361280759335,
+          "raw_brier": 1.052039269407663,
+          "pairs": {
+            "RIDGE": {
+              "differ": 16,
+              "won": 9,
+              "lost": 4
+            },
+            "BCE": {
+              "differ": 307,
+              "won": 26,
+              "lost": 211
+            },
+            "STATIC": {
+              "differ": 310,
+              "won": 26,
+              "lost": 214
+            },
+            "FREE": {
+              "differ": 319,
+              "won": 27,
+              "lost": 219
+            },
+            "DYNAMIC": {
+              "differ": 309,
+              "won": 26,
+              "lost": 213
+            },
+            "affine": {
+              "differ": 63,
+              "won": 25,
+              "lost": 28
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    "rbf_STATIC": {
+      "gains": [
+        [
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375
+        ],
+        [
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375
+        ]
+      ],
+      "stationarity": {
+        "weight_max": 5.737125273279613e-09,
+        "gain_diagnostic": 0.0
+      },
+      "max_response_error": 3.630429290524262e-14,
+      "top1_mismatches": 0,
+      "splits": {
+        "training": {
+          "n": 5995,
+          "correct": 5900,
+          "macro_f1": 0.9842251004893026,
+          "raw_brier": 0.04496681879904769,
+          "pairs": {
+            "RIDGE": {
+              "differ": 67,
+              "won": 50,
+              "lost": 14
+            },
+            "BCE": {
+              "differ": 1,
+              "won": 1,
+              "lost": 0
+            },
+            "affine": {
+              "differ": 13,
+              "won": 1,
+              "lost": 12
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "validation": {
+          "n": 1499,
+          "correct": 1462,
+          "macro_f1": 0.9752454622585083,
+          "raw_brier": 0.05730108673597612,
+          "pairs": {
+            "RIDGE": {
+              "differ": 15,
+              "won": 10,
+              "lost": 3
+            },
+            "BCE": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            },
+            "affine": {
+              "differ": 2,
+              "won": 0,
+              "lost": 1
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "public": {
+          "n": 3498,
+          "correct": 3335,
+          "macro_f1": 0.9539737192925205,
+          "raw_brier": 0.08609410113010393,
+          "pairs": {
+            "RIDGE": {
+              "differ": 75,
+              "won": 37,
+              "lost": 34
+            },
+            "BCE": {
+              "differ": 2,
+              "won": 2,
+              "lost": 0
+            },
+            "affine": {
+              "differ": 11,
+              "won": 4,
+              "lost": 6
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    "rbf_FREE": {
+      "gains": [
+        [
+          1.478316189096703,
+          1.4284318191089995,
+          1.5106241754299177,
+          1.6093060498611418,
+          1.4797292239010678,
+          1.2739738667254443,
+          1.556822756395168,
+          1.5249086798528826,
+          1.4218056801981567,
+          1.6040337925878636
+        ],
+        [
+          2.074612507210818,
+          2.510421268623218,
+          2.4921733962817396,
+          2.5338377428757433,
+          2.441535271887679,
+          2.5969841969912406,
+          2.2827802898194096,
+          2.4764943126939767,
+          2.3401917302987725,
+          2.512530981862204
+        ]
+      ],
+      "stationarity": {
+        "weight_max": 4.719989574980912e-09,
+        "gain_diagnostic": 7.246796667956246e-09
+      },
+      "max_response_error": 7.960299086562372e-14,
+      "top1_mismatches": 0,
+      "splits": {
+        "training": {
+          "n": 5995,
+          "correct": 5906,
+          "macro_f1": 0.9852123690675771,
+          "raw_brier": 0.04233275558157335,
+          "pairs": {
+            "RIDGE": {
+              "differ": 75,
+              "won": 57,
+              "lost": 15
+            },
+            "BCE": {
+              "differ": 9,
+              "won": 8,
+              "lost": 1
+            },
+            "STATIC": {
+              "differ": 8,
+              "won": 7,
+              "lost": 1
+            },
+            "affine": {
+              "differ": 43,
+              "won": 14,
+              "lost": 28
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "validation": {
+          "n": 1499,
+          "correct": 1462,
+          "macro_f1": 0.9752243805689075,
+          "raw_brier": 0.054983174577086825,
+          "pairs": {
+            "RIDGE": {
+              "differ": 17,
+              "won": 11,
+              "lost": 4
+            },
+            "BCE": {
+              "differ": 2,
+              "won": 1,
+              "lost": 1
+            },
+            "STATIC": {
+              "differ": 2,
+              "won": 1,
+              "lost": 1
+            },
+            "affine": {
+              "differ": 10,
+              "won": 1,
+              "lost": 8
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "public": {
+          "n": 3498,
+          "correct": 3341,
+          "macro_f1": 0.9556937087546157,
+          "raw_brier": 0.08374019374409465,
+          "pairs": {
+            "RIDGE": {
+              "differ": 78,
+              "won": 41,
+              "lost": 32
+            },
+            "BCE": {
+              "differ": 11,
+              "won": 9,
+              "lost": 1
+            },
+            "STATIC": {
+              "differ": 9,
+              "won": 7,
+              "lost": 1
+            },
+            "affine": {
+              "differ": 32,
+              "won": 10,
+              "lost": 19
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    "rbf_DYNAMIC": {
+      "gains": [
+        [
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625
+        ],
+        [
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375
+        ]
+      ],
+      "max_threshold_error": 6.843484112728504e-16,
+      "max_cost_residual": 1.5087930904655877e-13,
+      "comparison": {
+        "shared_gain": [
+          0.0625,
+          0.4375
+        ],
+        "tau_at_0_half_1": [
+          0.5733916653239827,
+          0.6034674476410111,
+          0.6331901201880291
+        ],
+        "max_midpoint_logit_error_bound": 0.004004976100640322,
+        "splits": {
+          "training": {
+            "rows": 5995,
+            "tournament_pairs": 53955,
+            "table_lookups": 4,
+            "tournament_min_margin": 0.00016225176625836273,
+            "winner_mismatches": 0,
+            "saved_winner_mismatches": 0,
+            "full_pairs": 269775,
+            "pair_mismatches": 0,
+            "pair_ties": 0,
+            "midpoint_pair_disagreements": 22,
+            "interior_queries": 51,
+            "min_margin": 1.1236319651169654e-05,
+            "midpoint_top1_cases": [],
+            "pass": true
+          },
+          "validation": {
+            "rows": 1499,
+            "tournament_pairs": 13491,
+            "table_lookups": 1,
+            "tournament_min_margin": 5.034299165764672e-05,
+            "winner_mismatches": 0,
+            "saved_winner_mismatches": 0,
+            "full_pairs": 67455,
+            "pair_mismatches": 0,
+            "pair_ties": 0,
+            "midpoint_pair_disagreements": 8,
+            "interior_queries": 17,
+            "min_margin": 5.034299165764672e-05,
+            "midpoint_top1_cases": [],
+            "pass": true
+          },
+          "public": {
+            "rows": 3498,
+            "tournament_pairs": 31482,
+            "table_lookups": 2,
+            "tournament_min_margin": 0.0012446012722738026,
+            "winner_mismatches": 0,
+            "saved_winner_mismatches": 0,
+            "full_pairs": 157410,
+            "pair_mismatches": 0,
+            "pair_ties": 0,
+            "midpoint_pair_disagreements": 12,
+            "interior_queries": 26,
+            "min_margin": 7.022766937772595e-07,
+            "midpoint_top1_cases": [],
+            "pass": true
+          }
+        },
+        "passed": true
+      },
+      "stationarity": {
+        "weight_max": 4.20570292562197e-08,
+        "gain_diagnostic": 0.0
+      },
+      "max_response_error": 2.3037127760971998e-14,
+      "top1_mismatches": 0,
+      "splits": {
+        "training": {
+          "n": 5995,
+          "correct": 5899,
+          "macro_f1": 0.9840529945556691,
+          "raw_brier": 0.0453839679971447,
+          "pairs": {
+            "RIDGE": {
+              "differ": 66,
+              "won": 49,
+              "lost": 14
+            },
+            "BCE": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            },
+            "STATIC": {
+              "differ": 1,
+              "won": 0,
+              "lost": 1
+            },
+            "FREE": {
+              "differ": 9,
+              "won": 1,
+              "lost": 8
+            },
+            "affine": {
+              "differ": 3,
+              "won": 0,
+              "lost": 3
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "validation": {
+          "n": 1499,
+          "correct": 1462,
+          "macro_f1": 0.9752454622585083,
+          "raw_brier": 0.05768797491213735,
+          "pairs": {
+            "RIDGE": {
+              "differ": 15,
+              "won": 10,
+              "lost": 3
+            },
+            "BCE": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            },
+            "STATIC": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            },
+            "FREE": {
+              "differ": 2,
+              "won": 1,
+              "lost": 1
+            },
+            "affine": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "public": {
+          "n": 3498,
+          "correct": 3335,
+          "macro_f1": 0.9539737192925205,
+          "raw_brier": 0.08648496821540717,
+          "pairs": {
+            "RIDGE": {
+              "differ": 75,
+              "won": 37,
+              "lost": 34
+            },
+            "BCE": {
+              "differ": 2,
+              "won": 2,
+              "lost": 0
+            },
+            "STATIC": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            },
+            "FREE": {
+              "differ": 9,
+              "won": 1,
+              "lost": 7
+            },
+            "affine": {
+              "differ": 4,
+              "won": 1,
+              "lost": 3
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    "rbf_DIRECT": {
+      "gains": [
+        [
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625
+        ],
+        [
+          0.5277923122642253,
+          0.875,
+          0.7374830733177018,
+          0.7740206184536553,
+          0.6135665183819761,
+          0.8132260653087122,
+          0.5467109019188539,
+          0.7779988477554092,
+          0.6943307141959504,
+          0.7979906626119508
+        ]
+      ],
+      "max_threshold_error": 5.741934705483231e-16,
+      "max_cost_residual": 1.5143442055887135e-13,
+      "stationarity": {
+        "weight_max": 2.2246961217664563e-14,
+        "gain_diagnostic": 6.374277251496354e-15
+      },
+      "max_response_error": 1.6486811915683575e-14,
+      "top1_mismatches": 0,
+      "splits": {
+        "training": {
+          "n": 5995,
+          "correct": 5864,
+          "macro_f1": 0.9782807652320387,
+          "raw_brier": 0.8001719131026847,
+          "pairs": {
+            "RIDGE": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            },
+            "BCE": {
+              "differ": 66,
+              "won": 14,
+              "lost": 49
+            },
+            "STATIC": {
+              "differ": 67,
+              "won": 14,
+              "lost": 50
+            },
+            "FREE": {
+              "differ": 75,
+              "won": 15,
+              "lost": 57
+            },
+            "DYNAMIC": {
+              "differ": 66,
+              "won": 14,
+              "lost": 49
+            },
+            "affine": {
+              "differ": 51,
+              "won": 16,
+              "lost": 34
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "validation": {
+          "n": 1499,
+          "correct": 1455,
+          "macro_f1": 0.9706977226109913,
+          "raw_brier": 0.8075944145940982,
+          "pairs": {
+            "RIDGE": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            },
+            "BCE": {
+              "differ": 15,
+              "won": 3,
+              "lost": 10
+            },
+            "STATIC": {
+              "differ": 15,
+              "won": 3,
+              "lost": 10
+            },
+            "FREE": {
+              "differ": 17,
+              "won": 4,
+              "lost": 11
+            },
+            "DYNAMIC": {
+              "differ": 15,
+              "won": 3,
+              "lost": 10
+            },
+            "affine": {
+              "differ": 7,
+              "won": 1,
+              "lost": 6
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "public": {
+          "n": 3498,
+          "correct": 3333,
+          "macro_f1": 0.9533028680095674,
+          "raw_brier": 0.8269437046337361,
+          "pairs": {
+            "RIDGE": {
+              "differ": 1,
+              "won": 1,
+              "lost": 0
+            },
+            "BCE": {
+              "differ": 76,
+              "won": 36,
+              "lost": 36
+            },
+            "STATIC": {
+              "differ": 76,
+              "won": 35,
+              "lost": 37
+            },
+            "FREE": {
+              "differ": 79,
+              "won": 33,
+              "lost": 41
+            },
+            "DYNAMIC": {
+              "differ": 76,
+              "won": 35,
+              "lost": 37
+            },
+            "affine": {
+              "differ": 50,
+              "won": 12,
+              "lost": 38
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    "hit_STATIC": {
+      "gains": [
+        [
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375
+        ],
+        [
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375
+        ]
+      ],
+      "stationarity": {
+        "weight_max": 1.4117144832737506e-08,
+        "gain_diagnostic": 0.0
+      },
+      "max_response_error": 3.497202527569243e-14,
+      "top1_mismatches": 0,
+      "splits": {
+        "training": {
+          "n": 5995,
+          "correct": 5898,
+          "macro_f1": 0.983872808910891,
+          "raw_brier": 0.04770871789233762,
+          "pairs": {
+            "RIDGE": {
+              "differ": 92,
+              "won": 78,
+              "lost": 10
+            },
+            "BCE": {
+              "differ": 1,
+              "won": 1,
+              "lost": 0
+            },
+            "affine": {
+              "differ": 11,
+              "won": 0,
+              "lost": 11
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "validation": {
+          "n": 1499,
+          "correct": 1459,
+          "macro_f1": 0.9732189322215913,
+          "raw_brier": 0.06029509546414568,
+          "pairs": {
+            "RIDGE": {
+              "differ": 23,
+              "won": 16,
+              "lost": 2
+            },
+            "BCE": {
+              "differ": 1,
+              "won": 1,
+              "lost": 0
+            },
+            "affine": {
+              "differ": 2,
+              "won": 0,
+              "lost": 2
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "public": {
+          "n": 3498,
+          "correct": 3331,
+          "macro_f1": 0.9529053694894903,
+          "raw_brier": 0.08931997852020665,
+          "pairs": {
+            "RIDGE": {
+              "differ": 100,
+              "won": 75,
+              "lost": 17
+            },
+            "BCE": {
+              "differ": 6,
+              "won": 3,
+              "lost": 3
+            },
+            "affine": {
+              "differ": 12,
+              "won": 3,
+              "lost": 9
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    "hit_FREE": {
+      "gains": [
+        [
+          1.5361351238504983,
+          1.4276963482463894,
+          1.5636041886278922,
+          1.7559954724590177,
+          1.5754541526010704,
+          1.327856252427941,
+          1.6443856675064763,
+          1.6270061224973695,
+          1.4577067631309675,
+          1.6548304537846816
+        ],
+        [
+          2.1195811682354475,
+          2.475568908186877,
+          2.5441152551698907,
+          2.6092870312024883,
+          2.5413078999872316,
+          2.6988178716516362,
+          2.3386986422458467,
+          2.6139919210536213,
+          2.407519035476535,
+          2.555237237406412
+        ]
+      ],
+      "stationarity": {
+        "weight_max": 5.345631053370499e-09,
+        "gain_diagnostic": 1.356858623353073e-08
+      },
+      "max_response_error": 8.404388296412435e-14,
+      "top1_mismatches": 0,
+      "splits": {
+        "training": {
+          "n": 5995,
+          "correct": 5906,
+          "macro_f1": 0.9851962683847922,
+          "raw_brier": 0.044611514170329825,
+          "pairs": {
+            "RIDGE": {
+              "differ": 96,
+              "won": 84,
+              "lost": 8
+            },
+            "BCE": {
+              "differ": 13,
+              "won": 11,
+              "lost": 2
+            },
+            "STATIC": {
+              "differ": 12,
+              "won": 10,
+              "lost": 2
+            },
+            "affine": {
+              "differ": 42,
+              "won": 16,
+              "lost": 25
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "validation": {
+          "n": 1499,
+          "correct": 1459,
+          "macro_f1": 0.9732397021141223,
+          "raw_brier": 0.057517453116062496,
+          "pairs": {
+            "RIDGE": {
+              "differ": 26,
+              "won": 18,
+              "lost": 4
+            },
+            "BCE": {
+              "differ": 5,
+              "won": 3,
+              "lost": 2
+            },
+            "STATIC": {
+              "differ": 4,
+              "won": 2,
+              "lost": 2
+            },
+            "affine": {
+              "differ": 11,
+              "won": 1,
+              "lost": 9
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "public": {
+          "n": 3498,
+          "correct": 3334,
+          "macro_f1": 0.9537053518366714,
+          "raw_brier": 0.0861616296436622,
+          "pairs": {
+            "RIDGE": {
+              "differ": 104,
+              "won": 79,
+              "lost": 18
+            },
+            "BCE": {
+              "differ": 13,
+              "won": 8,
+              "lost": 5
+            },
+            "STATIC": {
+              "differ": 7,
+              "won": 5,
+              "lost": 2
+            },
+            "affine": {
+              "differ": 38,
+              "won": 10,
+              "lost": 27
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    "hit_DYNAMIC": {
+      "gains": [
+        [
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625
+        ],
+        [
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375
+        ]
+      ],
+      "max_threshold_error": 6.722053469410127e-16,
+      "max_cost_residual": 1.5056489041653798e-13,
+      "comparison": {
+        "shared_gain": [
+          0.0625,
+          0.4375
+        ],
+        "tau_at_0_half_1": [
+          0.5733916653239827,
+          0.6034674476410111,
+          0.6331901201880291
+        ],
+        "max_midpoint_logit_error_bound": 0.004004976100640322,
+        "splits": {
+          "training": {
+            "rows": 5995,
+            "tournament_pairs": 53955,
+            "table_lookups": 4,
+            "tournament_min_margin": 9.434815973496241e-05,
+            "winner_mismatches": 0,
+            "saved_winner_mismatches": 0,
+            "full_pairs": 269775,
+            "pair_mismatches": 0,
+            "pair_ties": 0,
+            "midpoint_pair_disagreements": 21,
+            "interior_queries": 43,
+            "min_margin": 4.680479895361259e-06,
+            "midpoint_top1_cases": [],
+            "pass": true
+          },
+          "validation": {
+            "rows": 1499,
+            "tournament_pairs": 13491,
+            "table_lookups": 1,
+            "tournament_min_margin": 0.00019160691396547663,
+            "winner_mismatches": 0,
+            "saved_winner_mismatches": 0,
+            "full_pairs": 67455,
+            "pair_mismatches": 0,
+            "pair_ties": 0,
+            "midpoint_pair_disagreements": 5,
+            "interior_queries": 10,
+            "min_margin": 2.1396190101566565e-05,
+            "midpoint_top1_cases": [],
+            "pass": true
+          },
+          "public": {
+            "rows": 3498,
+            "tournament_pairs": 31482,
+            "table_lookups": 1,
+            "tournament_min_margin": 0.0004126017442296101,
+            "winner_mismatches": 0,
+            "saved_winner_mismatches": 0,
+            "full_pairs": 157410,
+            "pair_mismatches": 0,
+            "pair_ties": 0,
+            "midpoint_pair_disagreements": 15,
+            "interior_queries": 22,
+            "min_margin": 4.271517685208639e-05,
+            "midpoint_top1_cases": [],
+            "pass": true
+          }
+        },
+        "passed": true
+      },
+      "stationarity": {
+        "weight_max": 7.413212108547474e-09,
+        "gain_diagnostic": 0.0
+      },
+      "max_response_error": 1.9095836023552692e-14,
+      "top1_mismatches": 0,
+      "splits": {
+        "training": {
+          "n": 5995,
+          "correct": 5898,
+          "macro_f1": 0.983872808910891,
+          "raw_brier": 0.04818524692834008,
+          "pairs": {
+            "RIDGE": {
+              "differ": 92,
+              "won": 78,
+              "lost": 10
+            },
+            "BCE": {
+              "differ": 1,
+              "won": 1,
+              "lost": 0
+            },
+            "STATIC": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            },
+            "FREE": {
+              "differ": 12,
+              "won": 2,
+              "lost": 10
+            },
+            "affine": {
+              "differ": 2,
+              "won": 0,
+              "lost": 2
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "validation": {
+          "n": 1499,
+          "correct": 1459,
+          "macro_f1": 0.9732189322215913,
+          "raw_brier": 0.06075440238479899,
+          "pairs": {
+            "RIDGE": {
+              "differ": 23,
+              "won": 16,
+              "lost": 2
+            },
+            "BCE": {
+              "differ": 1,
+              "won": 1,
+              "lost": 0
+            },
+            "STATIC": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            },
+            "FREE": {
+              "differ": 4,
+              "won": 2,
+              "lost": 2
+            },
+            "affine": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "public": {
+          "n": 3498,
+          "correct": 3332,
+          "macro_f1": 0.9531758289945182,
+          "raw_brier": 0.08980462922416321,
+          "pairs": {
+            "RIDGE": {
+              "differ": 97,
+              "won": 74,
+              "lost": 15
+            },
+            "BCE": {
+              "differ": 3,
+              "won": 2,
+              "lost": 1
+            },
+            "STATIC": {
+              "differ": 3,
+              "won": 2,
+              "lost": 1
+            },
+            "FREE": {
+              "differ": 10,
+              "won": 4,
+              "lost": 6
+            },
+            "affine": {
+              "differ": 3,
+              "won": 2,
+              "lost": 1
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    "hit_DIRECT": {
+      "gains": [
+        [
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625
+        ],
+        [
+          0.5761887878071292,
+          0.875,
+          0.8556937059351907,
+          0.875,
+          0.6732073863034528,
+          0.875,
+          0.6466601782633805,
+          0.875,
+          0.7634976064789709,
+          0.875
+        ]
+      ],
+      "max_threshold_error": 6.704706234650359e-16,
+      "max_cost_residual": 1.4799272918253337e-13,
+      "stationarity": {
+        "weight_max": 2.3561746087183422e-14,
+        "gain_diagnostic": 5.552033732752195e-15
+      },
+      "max_response_error": 1.4488410471358293e-14,
+      "top1_mismatches": 0,
+      "splits": {
+        "training": {
+          "n": 5995,
+          "correct": 5830,
+          "macro_f1": 0.9725061403339724,
+          "raw_brier": 0.8234413665564275,
+          "pairs": {
+            "RIDGE": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            },
+            "BCE": {
+              "differ": 91,
+              "won": 10,
+              "lost": 77
+            },
+            "STATIC": {
+              "differ": 92,
+              "won": 10,
+              "lost": 78
+            },
+            "FREE": {
+              "differ": 96,
+              "won": 8,
+              "lost": 84
+            },
+            "DYNAMIC": {
+              "differ": 92,
+              "won": 10,
+              "lost": 78
+            },
+            "affine": {
+              "differ": 28,
+              "won": 9,
+              "lost": 17
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "validation": {
+          "n": 1499,
+          "correct": 1445,
+          "macro_f1": 0.9637378785200506,
+          "raw_brier": 0.830438221326789,
+          "pairs": {
+            "RIDGE": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            },
+            "BCE": {
+              "differ": 24,
+              "won": 3,
+              "lost": 16
+            },
+            "STATIC": {
+              "differ": 23,
+              "won": 2,
+              "lost": 16
+            },
+            "FREE": {
+              "differ": 26,
+              "won": 4,
+              "lost": 18
+            },
+            "DYNAMIC": {
+              "differ": 23,
+              "won": 2,
+              "lost": 16
+            },
+            "affine": {
+              "differ": 11,
+              "won": 5,
+              "lost": 4
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "public": {
+          "n": 3498,
+          "correct": 3273,
+          "macro_f1": 0.9359690585219189,
+          "raw_brier": 0.8519824419662722,
+          "pairs": {
+            "RIDGE": {
+              "differ": 2,
+              "won": 1,
+              "lost": 1
+            },
+            "BCE": {
+              "differ": 96,
+              "won": 15,
+              "lost": 73
+            },
+            "STATIC": {
+              "differ": 98,
+              "won": 16,
+              "lost": 74
+            },
+            "FREE": {
+              "differ": 102,
+              "won": 17,
+              "lost": 78
+            },
+            "DYNAMIC": {
+              "differ": 97,
+              "won": 15,
+              "lost": 74
+            },
+            "affine": {
+              "differ": 45,
+              "won": 13,
+              "lost": 30
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    "renewal_STATIC": {
+      "gains": [
+        [
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375
+        ],
+        [
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375
+        ]
+      ],
+      "stationarity": {
+        "weight_max": 3.539351916738854e-09,
+        "gain_diagnostic": 0.0
+      },
+      "max_response_error": 3.4638958368304884e-14,
+      "top1_mismatches": 0,
+      "splits": {
+        "training": {
+          "n": 5995,
+          "correct": 5901,
+          "macro_f1": 0.9843757658425595,
+          "raw_brier": 0.04385846979482625,
+          "pairs": {
+            "RIDGE": {
+              "differ": 69,
+              "won": 54,
+              "lost": 11
+            },
+            "BCE": {
+              "differ": 2,
+              "won": 2,
+              "lost": 0
+            },
+            "affine": {
+              "differ": 10,
+              "won": 0,
+              "lost": 10
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "validation": {
+          "n": 1499,
+          "correct": 1461,
+          "macro_f1": 0.9745609304882455,
+          "raw_brier": 0.056414168310046045,
+          "pairs": {
+            "RIDGE": {
+              "differ": 20,
+              "won": 14,
+              "lost": 3
+            },
+            "BCE": {
+              "differ": 1,
+              "won": 0,
+              "lost": 1
+            },
+            "affine": {
+              "differ": 3,
+              "won": 0,
+              "lost": 3
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "public": {
+          "n": 3498,
+          "correct": 3338,
+          "macro_f1": 0.9548436995945607,
+          "raw_brier": 0.08423831580736149,
+          "pairs": {
+            "RIDGE": {
+              "differ": 70,
+              "won": 42,
+              "lost": 21
+            },
+            "BCE": {
+              "differ": 4,
+              "won": 3,
+              "lost": 1
+            },
+            "affine": {
+              "differ": 9,
+              "won": 4,
+              "lost": 5
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    "renewal_FREE": {
+      "gains": [
+        [
+          1.501135164337469,
+          1.364382046974537,
+          1.521100640630509,
+          1.648630077127389,
+          1.502087412217855,
+          1.3096373224629392,
+          1.5757745800979912,
+          1.5555273760377006,
+          1.4344527430847853,
+          1.598299611586184
+        ],
+        [
+          2.110171901660584,
+          2.408021477392669,
+          2.512458285951875,
+          2.5783307559503212,
+          2.474126003643043,
+          2.6623077555280656,
+          2.3128672429792254,
+          2.535335879948165,
+          2.3670569288312024,
+          2.539250391992781
+        ]
+      ],
+      "stationarity": {
+        "weight_max": 6.344179643593111e-09,
+        "gain_diagnostic": 1.5654874994854712e-08
+      },
+      "max_response_error": 7.860379014346108e-14,
+      "top1_mismatches": 0,
+      "splits": {
+        "training": {
+          "n": 5995,
+          "correct": 5908,
+          "macro_f1": 0.9855419211868599,
+          "raw_brier": 0.04112198879182059,
+          "pairs": {
+            "RIDGE": {
+              "differ": 76,
+              "won": 61,
+              "lost": 11
+            },
+            "BCE": {
+              "differ": 9,
+              "won": 9,
+              "lost": 0
+            },
+            "STATIC": {
+              "differ": 7,
+              "won": 7,
+              "lost": 0
+            },
+            "affine": {
+              "differ": 41,
+              "won": 14,
+              "lost": 26
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "validation": {
+          "n": 1499,
+          "correct": 1461,
+          "macro_f1": 0.9746004739154571,
+          "raw_brier": 0.05400583271967453,
+          "pairs": {
+            "RIDGE": {
+              "differ": 21,
+              "won": 15,
+              "lost": 4
+            },
+            "BCE": {
+              "differ": 3,
+              "won": 1,
+              "lost": 2
+            },
+            "STATIC": {
+              "differ": 2,
+              "won": 1,
+              "lost": 1
+            },
+            "affine": {
+              "differ": 8,
+              "won": 1,
+              "lost": 7
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "public": {
+          "n": 3498,
+          "correct": 3342,
+          "macro_f1": 0.9560262027775333,
+          "raw_brier": 0.08153546009303496,
+          "pairs": {
+            "RIDGE": {
+              "differ": 72,
+              "won": 45,
+              "lost": 20
+            },
+            "BCE": {
+              "differ": 12,
+              "won": 9,
+              "lost": 3
+            },
+            "STATIC": {
+              "differ": 8,
+              "won": 6,
+              "lost": 2
+            },
+            "affine": {
+              "differ": 42,
+              "won": 12,
+              "lost": 25
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    "renewal_DYNAMIC": {
+      "gains": [
+        [
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625
+        ],
+        [
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375,
+          0.4375
+        ]
+      ],
+      "max_threshold_error": 7.086345399365257e-16,
+      "max_cost_residual": 1.497120840927152e-13,
+      "comparison": {
+        "shared_gain": [
+          0.0625,
+          0.4375
+        ],
+        "tau_at_0_half_1": [
+          0.5733916653239827,
+          0.6034674476410111,
+          0.6331901201880291
+        ],
+        "max_midpoint_logit_error_bound": 0.004004976100640322,
+        "splits": {
+          "training": {
+            "rows": 5995,
+            "tournament_pairs": 53955,
+            "table_lookups": 5,
+            "tournament_min_margin": 2.7041309984903632e-05,
+            "winner_mismatches": 0,
+            "saved_winner_mismatches": 0,
+            "full_pairs": 269775,
+            "pair_mismatches": 0,
+            "pair_ties": 0,
+            "midpoint_pair_disagreements": 28,
+            "interior_queries": 51,
+            "min_margin": 2.777339512594068e-06,
+            "midpoint_top1_cases": [],
+            "pass": true
+          },
+          "validation": {
+            "rows": 1499,
+            "tournament_pairs": 13491,
+            "table_lookups": 0,
+            "tournament_min_margin": 0.00015006730329378444,
+            "winner_mismatches": 0,
+            "saved_winner_mismatches": 0,
+            "full_pairs": 67455,
+            "pair_mismatches": 0,
+            "pair_ties": 0,
+            "midpoint_pair_disagreements": 4,
+            "interior_queries": 8,
+            "min_margin": 5.1239765215919074e-05,
+            "midpoint_top1_cases": [],
+            "pass": true
+          },
+          "public": {
+            "rows": 3498,
+            "tournament_pairs": 31482,
+            "table_lookups": 3,
+            "tournament_min_margin": 2.8543768424547748e-05,
+            "winner_mismatches": 0,
+            "saved_winner_mismatches": 0,
+            "full_pairs": 157410,
+            "pair_mismatches": 0,
+            "pair_ties": 0,
+            "midpoint_pair_disagreements": 13,
+            "interior_queries": 29,
+            "min_margin": 4.071479404288425e-06,
+            "midpoint_top1_cases": [],
+            "pass": true
+          }
+        },
+        "passed": true
+      },
+      "stationarity": {
+        "weight_max": 6.933045100667541e-09,
+        "gain_diagnostic": 0.0
+      },
+      "max_response_error": 1.587618925213974e-14,
+      "top1_mismatches": 0,
+      "splits": {
+        "training": {
+          "n": 5995,
+          "correct": 5899,
+          "macro_f1": 0.9840405769414273,
+          "raw_brier": 0.0442860498588129,
+          "pairs": {
+            "RIDGE": {
+              "differ": 67,
+              "won": 52,
+              "lost": 11
+            },
+            "BCE": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            },
+            "STATIC": {
+              "differ": 2,
+              "won": 0,
+              "lost": 2
+            },
+            "FREE": {
+              "differ": 9,
+              "won": 0,
+              "lost": 9
+            },
+            "affine": {
+              "differ": 3,
+              "won": 0,
+              "lost": 3
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "validation": {
+          "n": 1499,
+          "correct": 1461,
+          "macro_f1": 0.9745609304882455,
+          "raw_brier": 0.05681914823878302,
+          "pairs": {
+            "RIDGE": {
+              "differ": 20,
+              "won": 14,
+              "lost": 3
+            },
+            "BCE": {
+              "differ": 1,
+              "won": 0,
+              "lost": 1
+            },
+            "STATIC": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            },
+            "FREE": {
+              "differ": 2,
+              "won": 1,
+              "lost": 1
+            },
+            "affine": {
+              "differ": 1,
+              "won": 0,
+              "lost": 1
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "public": {
+          "n": 3498,
+          "correct": 3337,
+          "macro_f1": 0.9545656703002864,
+          "raw_brier": 0.08465531358238265,
+          "pairs": {
+            "RIDGE": {
+              "differ": 69,
+              "won": 41,
+              "lost": 21
+            },
+            "BCE": {
+              "differ": 3,
+              "won": 2,
+              "lost": 1
+            },
+            "STATIC": {
+              "differ": 1,
+              "won": 0,
+              "lost": 1
+            },
+            "FREE": {
+              "differ": 9,
+              "won": 2,
+              "lost": 7
+            },
+            "affine": {
+              "differ": 4,
+              "won": 1,
+              "lost": 3
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    "renewal_DIRECT": {
+      "gains": [
+        [
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625,
+          0.0625
+        ],
+        [
+          0.5454831850480507,
+          0.875,
+          0.779403649586636,
+          0.8558116503306297,
+          0.6362719530170884,
+          0.8590502277550001,
+          0.5834071379748408,
+          0.8103659377033443,
+          0.7139428592512476,
+          0.8426148609549594
+        ]
+      ],
+      "max_threshold_error": 5.828670879282072e-16,
+      "max_cost_residual": 1.5365486660812167e-13,
+      "stationarity": {
+        "weight_max": 1.897291460224715e-14,
+        "gain_diagnostic": 3.183395382643023e-15
+      },
+      "max_response_error": 1.326716514427062e-14,
+      "top1_mismatches": 0,
+      "splits": {
+        "training": {
+          "n": 5995,
+          "correct": 5858,
+          "macro_f1": 0.9772725983939988,
+          "raw_brier": 0.8089026693364574,
+          "pairs": {
+            "RIDGE": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            },
+            "BCE": {
+              "differ": 67,
+              "won": 11,
+              "lost": 52
+            },
+            "STATIC": {
+              "differ": 69,
+              "won": 11,
+              "lost": 54
+            },
+            "FREE": {
+              "differ": 76,
+              "won": 11,
+              "lost": 61
+            },
+            "DYNAMIC": {
+              "differ": 67,
+              "won": 11,
+              "lost": 52
+            },
+            "affine": {
+              "differ": 36,
+              "won": 15,
+              "lost": 20
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "validation": {
+          "n": 1499,
+          "correct": 1450,
+          "macro_f1": 0.967244161783797,
+          "raw_brier": 0.8160598654214323,
+          "pairs": {
+            "RIDGE": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            },
+            "BCE": {
+              "differ": 19,
+              "won": 2,
+              "lost": 14
+            },
+            "STATIC": {
+              "differ": 20,
+              "won": 3,
+              "lost": 14
+            },
+            "FREE": {
+              "differ": 21,
+              "won": 4,
+              "lost": 15
+            },
+            "DYNAMIC": {
+              "differ": 20,
+              "won": 3,
+              "lost": 14
+            },
+            "affine": {
+              "differ": 14,
+              "won": 4,
+              "lost": 6
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        },
+        "public": {
+          "n": 3498,
+          "correct": 3316,
+          "macro_f1": 0.948434660093108,
+          "raw_brier": 0.8364336133814271,
+          "pairs": {
+            "RIDGE": {
+              "differ": 1,
+              "won": 0,
+              "lost": 1
+            },
+            "BCE": {
+              "differ": 71,
+              "won": 22,
+              "lost": 42
+            },
+            "STATIC": {
+              "differ": 71,
+              "won": 21,
+              "lost": 43
+            },
+            "FREE": {
+              "differ": 73,
+              "won": 20,
+              "lost": 46
+            },
+            "DYNAMIC": {
+              "differ": 70,
+              "won": 21,
+              "lost": 42
+            },
+            "affine": {
+              "differ": 40,
+              "won": 17,
+              "lost": 18
+            },
+            "middle": {
+              "differ": 0,
+              "won": 0,
+              "lost": 0
+            }
+          },
+          "passed": true
+        }
+      },
+      "passed": true
+    }
+  },
+  "counterexamples": [
+    {
+      "shift": -2.0,
+      "codes": [
+        0,
+        100
+      ],
+      "raw_logit": [
+        -1.3996918264662086,
+        -1.8172521328078124
+      ],
+      "root": [
+        0.1364856998820464,
+        0.13404256266430628
+      ],
+      "midpoint": [
+        -1.9698491360359016,
+        -1.9740489108899935
+      ],
+      "max_residual": 5.417888360170764e-14,
+      "shortcut_winner": 0,
+      "passed": true
+    },
+    {
+      "shift": 2.0,
+      "codes": [
+        0,
+        100
+      ],
+      "raw_logit": [
+        2.6003081735337914,
+        2.182747867192188
+      ],
+      "root": [
+        0.8705134218303241,
+        0.8719441147278375
+      ],
+      "midpoint": [
+        2.0301508639640984,
+        2.0259510891100065
+      ],
+      "max_residual": 4.8405723873656825e-14,
+      "shortcut_winner": 1,
+      "passed": true
+    },
+    {
+      "case": "calibrated",
+      "codes": [
+        0,
+        100,
+        47,
+        76
+      ],
+      "p": [
+        0.301,
+        0.3,
+        0.2,
+        0.199
+      ],
+      "raw_logit": [
+        -0.3404965621643958,
+        -0.7494232420676599,
+        -1.0628469312064466,
+        -1.198134284228
+      ],
+      "root": [
+        0.301,
+        0.3,
+        0.2,
+        0.199
+      ],
+      "midpoint": [
+        -0.9106538717340887,
+        -0.906220020149841,
+        -1.4822871910006359,
+        -1.48477199655341
+      ],
+      "max_residual": 6.983302824892235e-14,
+      "shortcut_winner": 0,
+      "passed": true
+    }
+  ]
+}

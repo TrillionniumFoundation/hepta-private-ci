@@ -634,6 +634,11 @@ impl SparseJournal {
         Ok(())
     }
 
+    /// Return this locked journal's established scope, without accepting a caller override.
+    pub(crate) const fn registered_scope(&self) -> JournalScope {
+        self.scope
+    }
+
     /// Return the current durable checkpoint frontier. This is an observation,
     /// not an external acknowledgement; hosts still retain JournalAnchor in an
     /// independent rollback domain before treating the frontier as acknowledged.

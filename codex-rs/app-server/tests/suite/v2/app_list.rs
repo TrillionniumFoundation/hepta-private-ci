@@ -43,14 +43,13 @@ use rmcp::model::JsonObject;
 use rmcp::model::ListToolsResult;
 use rmcp::model::MetaObject;
 use rmcp::model::ServerCapabilities;
-use rmcp::model::ServerInfo;
+use rmcp::model::ServerConfig;
 use rmcp::model::Tool;
 use rmcp::model::ToolAnnotations;
 use rmcp::transport::StreamableHttpServerConfig;
 use rmcp::transport::StreamableHttpService;
 use rmcp::transport::streamable_http_server::session::local::LocalSessionManager;
 use serde_json::json;
-use tempfile::TempDir;
 use tokio::net::TcpListener;
 use tokio::task::JoinHandle;
 use tokio::time::timeout;
@@ -61,7 +60,7 @@ const DEFAULT_TIMEOUT: Duration = Duration::from_secs(60);
 
 #[tokio::test]
 async fn list_apps_returns_empty_when_connectors_disabled() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
         .without_auto_env()
@@ -108,7 +107,7 @@ async fn list_apps_returns_empty_with_api_key_auth() -> Result<()> {
     let (server_url, server_handle) =
         start_apps_server_with_delays(connectors, tools, Duration::ZERO, Duration::ZERO).await?;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_connectors_config(codex_home.path(), &server_url)?;
     save_auth(
         codex_home.path(),
@@ -187,7 +186,7 @@ async fn list_apps_uses_external_chatgpt_auth() -> Result<()> {
     )
     .await?;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_connectors_config(codex_home.path(), &server_url)?;
 
     let mut mcp = TestAppServer::builder()
@@ -233,7 +232,7 @@ async fn list_apps_includes_plugin_apps_for_chatgpt_auth() -> Result<()> {
         start_apps_server_with_delays(Vec::new(), Vec::new(), Duration::ZERO, Duration::ZERO)
             .await?;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_connectors_and_plugins_config(codex_home.path(), &server_url)?;
     write_plugin_app_fixture(codex_home.path(), "sample", "connector_sample")?;
     write_chatgpt_auth(
@@ -293,7 +292,7 @@ async fn list_apps_uses_thread_feature_flag_when_thread_id_is_provided() -> Resu
     let (server_url, server_handle) =
         start_apps_server_with_delays(connectors, tools, Duration::ZERO, Duration::ZERO).await?;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_connectors_config(codex_home.path(), &server_url)?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -394,7 +393,7 @@ async fn list_apps_keeps_apps_with_app_only_tools_accessible() -> Result<()> {
     let (server_url, server_handle) =
         start_apps_server_with_delays(connectors, tools, Duration::ZERO, Duration::ZERO).await?;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_connectors_config(codex_home.path(), &server_url)?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -455,7 +454,7 @@ async fn list_apps_reports_is_enabled_from_config() -> Result<()> {
     let (server_url, server_handle) =
         start_apps_server_with_delays(connectors, tools, Duration::ZERO, Duration::ZERO).await?;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     std::fs::write(
         codex_home.path().join("config.toml"),
         format!(
@@ -591,7 +590,7 @@ async fn list_apps_emits_updates_and_returns_after_both_lists_load() -> Result<(
     )
     .await?;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_connectors_config(codex_home.path(), &server_url)?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -740,7 +739,7 @@ async fn list_apps_waits_for_accessible_data_before_emitting_directory_updates()
     )
     .await?;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_connectors_config(codex_home.path(), &server_url)?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -851,7 +850,7 @@ async fn list_apps_does_not_emit_empty_interim_updates() -> Result<()> {
     )
     .await?;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_connectors_config(codex_home.path(), &server_url)?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -965,7 +964,7 @@ async fn list_apps_paginates_results() -> Result<()> {
     )
     .await?;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_connectors_config(codex_home.path(), &server_url)?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -1095,7 +1094,7 @@ async fn list_apps_force_refetch_preserves_previous_cache_on_failure() -> Result
     let (server_url, server_handle) =
         start_apps_server_with_delays(connectors, tools, Duration::ZERO, Duration::ZERO).await?;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_connectors_config(codex_home.path(), &server_url)?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -1222,7 +1221,7 @@ async fn list_apps_force_refetch_patches_updates_from_cached_snapshots() -> Resu
         )
         .await?;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_connectors_config(codex_home.path(), &server_url)?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -1510,8 +1509,8 @@ impl AppsServerControl {
 }
 
 impl ServerHandler for AppListMcpServer {
-    fn get_info(&self) -> ServerInfo {
-        ServerInfo::new(ServerCapabilities::builder().enable_tools().build())
+    fn get_info(&self) -> ServerConfig {
+        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
     }
 
     fn list_tools(

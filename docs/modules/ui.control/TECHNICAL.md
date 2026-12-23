@@ -143,7 +143,12 @@ The [module-specific implementation design](../../../qualification/module-execut
 
 ## 11. Observability and operations
 
-JavaScript presentation/client boundary, not a server or authority issuer. Connect an authenticated versioned backend, preserve request IDs over reconnect and visibly distinguish stale/pending/indeterminate states. Browser packaging, real backend integration and accessibility acceptance must match the selected host deployment.
+The presentation/client boundary includes the retained JavaScript contracts,
+the authenticated Rust/web application and the Robrix-derived Rust/Makepad
+renderer. It does not issue authority. Connect an authenticated versioned owner,
+preserve request IDs over reconnect and visibly distinguish stale, pending and
+indeterminate states. Browser packaging, real owner integration and accessibility
+acceptance must match the selected host deployment.
 
 Current operating and state-format references:
 
@@ -241,3 +246,79 @@ The bootstrap source-location obligation for `ui.control` is implemented by work
 - `apps/hepta-control-ui`
 
 The source candidate is checked by `.github/workflows/hepta-consolidated-source.yml`, including closed-world inventory, package tests, all-target compilation, strict Clippy and clean tracked state. This receipt is source implementation evidence only. It grants no runtime, production-writer, model-provider, external-effect, independent-acceptance, selection, promotion, merge or release authority.
+
+## 18. Reviewed Robrix source restoration boundary
+
+The original UI source commit
+`85c03628f108290a02ae1ee48a6b5711352cbc38` is a source-retention input. Its
+212 changed paths and original parent edge are reviewed separately from any
+new qualification run. The current compatibility core, authenticated-session
+ticket, shared chat transport, DOM application and canonical registry identities
+remain authoritative for their existing routes.
+
+The additional `rust/robrix-ui` renderer uses a separate `robrix_chat`
+presentation namespace. Optional gateway asset serving and owner-status reads
+do not implement the DOM application's authenticated session or mutation APIs,
+nor provide a production owner, signer or FinalUse proof. The existing
+no-bundle read-only root response is retained for current release consumers.
+
+Old workflow triggers and old browser/SDK results are not current qualification.
+Dependency resolution on current pins, generated-source closure, explicit CI
+selection, compilation and current source/merge acceptance remain pending.
+The source-reading and native path/blob proofs do not change the module's
+activation, authority, promotion or release status.
+
+## 19. Additive Rust presentation and gateway composition
+
+The standalone `apps/hepta-control-ui/rust` workspace retains all three members:
+`core`, `web` and `robrix-ui`. The current core/web controller, authenticated
+transport, recovery, tests and dependency versions remain in place. The
+JavaScript module-port adapter still accepts only injected `readRuntime` and
+`submitProposal` methods; it is not a physical-effect executor or an attached
+production owner.
+
+The Robrix renderer and exact SDK packaging are described in
+[MAIN_INTEGRATION.md](../../../apps/hepta-control-ui/MAIN_INTEGRATION.md).
+Stable host tooling uses Rust 1.99.0. WASM packaging independently retains the
+pinned `nightly-2026-10-02` compiler, reviewed SDK transformations, lock and
+resource hashes. `PORT_SOURCE.json` records a historical source import and does
+not identify the current baseline or qualify this composition.
+
+From `apps/hepta-control-ui`, `npm test` runs all existing JavaScript contract
+tests. `npm run test:rust` uses the repository `just test` entry with the explicit
+UI manifest and configuration, the current 60-second case budget and zero
+retries. `npm run build` creates the source-bound WASM artifact;
+`npm run test:tooling` and `npm run test:python` check the associated tools.
+The old dedicated UI workflow remains archived. Any explicitly selected new
+source/merge execution and actual browser suite must retain the original network,
+font, input, cancellation, screenshot and artifact identity checks. These commands and source references are not pass receipts.
+
+Gateway integration preserves the legacy no-bundle HTML shell when compatible
+runtime state exists. An explicitly selected verified bundle takes precedence;
+missing or invalid selected artifacts fail closed. With a valid bundle and
+missing legacy state, the runtime endpoints return their actual unavailable
+response instead of creating SQL databases, keys or an owner.
+
+The separate `hepta.owner-lease-observation.v1` endpoint returns token-free
+generation/disposition observations and fixed sanitized failures. A weak async
+adapter must be supplied by an already-owning layer. A timed-out inspection
+retains its single-flight permit until the underlying scan finishes; the response
+deadline does not cancel SQL or prove owner shutdown. Host/Origin checks form a
+loopback browser boundary and do not authenticate a user.
+
+The Console reads only on explicit refresh and clears observations across
+navigation, background and epoch changes. Unsigned generations remain lossless
+through raw HTTP bytes and Rust serde. Local drafts, fixture transcripts and
+NotAttached observations never establish live chat or current authority.
+Production principal/signing/Agentd dispatch, actual attached-owner composition,
+physical IME/accessibility and installed/native product qualification remain
+distinct work. The default unattached bundle keeps send and mutation controls disabled. An
+optional host-installed Objective port can forward only its already-authorized,
+exactly bound original request; it does not grant authority in the renderer.
+
+The qualified shared-chat public types retain their identity, and the existing
+`robrix_chat` namespace remains an alias for the same renderer model. Owned
+browser and desktop staging preserve both shared source inputs and their
+relative paths. `npm run test:robrix:rust` remains available for the original
+graphics-free package selection; the all-target entry is additive. None of these
+source changes or historical section 18 observations is a new pass receipt.

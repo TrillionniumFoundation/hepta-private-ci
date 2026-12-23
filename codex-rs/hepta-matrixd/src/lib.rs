@@ -16,6 +16,7 @@ pub mod send_observer;
 
 mod config;
 mod control;
+mod durable_turn;
 mod final_use;
 mod runner;
 
@@ -27,6 +28,7 @@ use std::pin::Pin;
 use std::sync::Arc;
 use std::sync::atomic::AtomicI64;
 use std::sync::atomic::Ordering;
+use std::time::Duration;
 
 use codex_app_server_client::AppServerEvent;
 use codex_app_server_client::RemoteAppServerClient;
@@ -46,6 +48,8 @@ use codex_app_server_protocol::QueuedSubmission;
 use codex_app_server_protocol::RequestId;
 use codex_app_server_protocol::SortDirection;
 use codex_app_server_protocol::ThreadHistoryMode;
+use codex_app_server_protocol::ThreadItemsListParams;
+use codex_app_server_protocol::ThreadItemsListResponse;
 use codex_app_server_protocol::ThreadListCwdFilter;
 use codex_app_server_protocol::ThreadListParams;
 use codex_app_server_protocol::ThreadListResponse;
@@ -53,14 +57,20 @@ use codex_app_server_protocol::ThreadQueueReconcileMode;
 use codex_app_server_protocol::ThreadQueueReconcileOutcome;
 use codex_app_server_protocol::ThreadQueueReconcileParams;
 use codex_app_server_protocol::ThreadQueueReconcileResponse;
+use codex_app_server_protocol::ThreadReadParams;
+use codex_app_server_protocol::ThreadReadResponse;
 use codex_app_server_protocol::ThreadResumeParams;
 use codex_app_server_protocol::ThreadResumeResponse;
 use codex_app_server_protocol::ThreadSortKey;
 use codex_app_server_protocol::ThreadSource;
 use codex_app_server_protocol::ThreadStartParams;
 use codex_app_server_protocol::ThreadStartResponse;
+use codex_app_server_protocol::ThreadTurnsListParams;
+use codex_app_server_protocol::ThreadTurnsListResponse;
+use codex_app_server_protocol::Turn;
 use codex_app_server_protocol::TurnInterruptParams;
 use codex_app_server_protocol::TurnInterruptResponse;
+use codex_app_server_protocol::TurnItemsView;
 use codex_app_server_protocol::UserInput;
 use codex_hepta_agentd::AgentdClient;
 use codex_hepta_agentd::SessionTransport;
@@ -115,6 +125,7 @@ const DEFAULT_PAGE_SIZE: u32 = 100;
 const DEFAULT_COMMAND_CAPACITY: usize = 64;
 const DEFAULT_EVENT_CAPACITY: usize = 512;
 const MAX_RECONCILIATION_PAGES: usize = 1_024;
+const PERSISTED_TURN_PAGE_SIZE: u32 = 100;
 const JSON_RPC_INVALID_REQUEST_CODE: i64 = -32_600;
 
 /// The strongest admission guarantee this bridge and Core queue jointly make.
@@ -156,6 +167,56 @@ pub trait MatrixAppServerTransport: Send + Sync {
         &self,
         request: BridgeQueueReconcile,
     ) -> BridgeFuture<'_, BridgeQueueReconcileResponse>;
+
+    /// Read one bounded page of persisted turns for terminal recovery. This
+    /// must load full items; admission is always reconciled separately first.
+    fn list_persisted_turns<'a>(
+        &'a self,
+        thread_id: &'a str,
+        cursor: Option<&'a str>,
+    ) -> BridgeFuture<'a, BridgePage<Turn>> {
+        let _ = (thread_id, cursor);
+        Box::pin(async {
+            Err(MatrixBridgeError::Protocol(
+                "transport does not support persisted Matrix turn recovery".to_string(),
+            ))
+        })
+    }
+    /// Select the canonical thread/item API explicitly. Existing paged
+    /// transports retain their bounded, checkpointed recovery contract.
+    fn uses_canonical_persisted_turns(&self) -> bool {
+        false
+    }
+
+    fn read_thread(&self, _thread_id: String) -> BridgeFuture<'_, BridgeHistoryThread> {
+        Box::pin(async {
+            Err(MatrixBridgeError::Protocol(
+                "canonical thread reads are unavailable".to_string(),
+            ))
+        })
+    }
+
+    fn list_turns(
+        &self,
+        _request: ThreadTurnsListParams,
+    ) -> BridgeFuture<'_, ThreadTurnsListResponse> {
+        Box::pin(async {
+            Err(MatrixBridgeError::Protocol(
+                "canonical turn reads are unavailable".to_string(),
+            ))
+        })
+    }
+
+    fn list_items(
+        &self,
+        _request: ThreadItemsListParams,
+    ) -> BridgeFuture<'_, ThreadItemsListResponse> {
+        Box::pin(async {
+            Err(MatrixBridgeError::Protocol(
+                "canonical item reads are unavailable".to_string(),
+            ))
+        })
+    }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -194,6 +255,12 @@ pub struct BridgeThread {
     pub cwd: AbsolutePathBuf,
     pub ephemeral: bool,
     pub thread_source: Option<String>,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct BridgeHistoryThread {
+    pub thread: BridgeThread,
+    pub history_mode: ThreadHistoryMode,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -927,6 +994,86 @@ impl RemoteMatrixAppServerEvents {
 }
 
 impl MatrixAppServerTransport for RemoteMatrixAppServerTransport {
+    fn uses_canonical_persisted_turns(&self) -> bool {
+        true
+    }
+
+    fn read_thread(&self, thread_id: String) -> BridgeFuture<'_, BridgeHistoryThread> {
+        Box::pin(async move {
+            let response: ThreadReadResponse = self
+                .request(ClientRequest::ThreadRead {
+                    request_id: self.request_id(),
+                    params: ThreadReadParams {
+                        thread_id,
+                        include_turns: false,
+                    },
+                })
+                .await?;
+            Ok(BridgeHistoryThread {
+                history_mode: response.thread.history_mode,
+                thread: bridge_thread(response.thread),
+            })
+        })
+    }
+
+    fn list_turns(
+        &self,
+        request: ThreadTurnsListParams,
+    ) -> BridgeFuture<'_, ThreadTurnsListResponse> {
+        Box::pin(async move {
+            self.request(ClientRequest::ThreadTurnsList {
+                request_id: self.request_id(),
+                params: request,
+            })
+            .await
+        })
+    }
+
+    fn list_items(
+        &self,
+        request: ThreadItemsListParams,
+    ) -> BridgeFuture<'_, ThreadItemsListResponse> {
+        Box::pin(async move {
+            self.request(ClientRequest::ThreadItemsList {
+                request_id: self.request_id(),
+                params: request,
+            })
+            .await
+        })
+    }
+
+    fn list_persisted_turns<'a>(
+        &'a self,
+        thread_id: &'a str,
+        cursor: Option<&'a str>,
+    ) -> BridgeFuture<'a, BridgePage<Turn>> {
+        Box::pin(async move {
+            let response: ThreadTurnsListResponse = tokio::time::timeout(
+                Duration::from_secs(/*secs*/ 5),
+                self.request(ClientRequest::ThreadTurnsList {
+                    request_id: self.request_id(),
+                    params: ThreadTurnsListParams {
+                        thread_id: thread_id.to_string(),
+                        cursor: cursor.map(str::to_owned),
+                        limit: Some(PERSISTED_TURN_PAGE_SIZE),
+                        sort_direction: Some(SortDirection::Desc),
+                        items_view: Some(TurnItemsView::Full),
+                    },
+                }),
+            )
+            .await
+            .map_err(|_| {
+                MatrixBridgeError::AppServer(
+                    "persisted Matrix turn observation timed out".to_string(),
+                )
+            })??;
+            Ok(BridgePage {
+                data: response.data,
+                next_cursor: response.next_cursor,
+            })
+        })
+    }
+
     fn create_project(&self, request: BridgeProjectCreate) -> BridgeFuture<'_, BridgeProject> {
         Box::pin(async move {
             let response: ProjectCreateResponse = self
@@ -1133,6 +1280,8 @@ pub enum MatrixBridgeError {
     Protocol(String),
     #[error("Matrix App Server request failed: {0}")]
     AppServer(String),
+    #[error("Matrix persisted turn evidence is incomplete: {0}")]
+    IncompleteHistory(String),
     #[error(transparent)]
     Agentd(#[from] codex_hepta_agentd::AgentdError),
     #[error(transparent)]

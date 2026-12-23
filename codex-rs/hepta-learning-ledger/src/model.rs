@@ -282,6 +282,7 @@ pub struct UnlearningLineageEventV1 {
 pub enum LedgerEvent {
     Decision(EpisodeDecision),
     RetrievalAssignment(RetrievalAssignmentFact),
+    RetrievalPrepared(crate::RetrievalPreparationFactV1),
     Outcome(OutcomeObservation),
     Credit(CreditAssignment),
     PromptDelivery(PromptDeliveryObservation),
@@ -290,6 +291,8 @@ pub enum LedgerEvent {
     AuthenticatedOutcomeV2(AuthenticatedOutcomeRecordV2),
     CreditBatchV2(CreditAllocationBatchRecordV2),
     UnlearningLineageV1(UnlearningLineageEventV1),
+    AuthenticatedInputReservationV1(crate::AuthenticatedInputReservationRecordV1),
+    AuthenticatedDecisionV3(crate::AuthenticatedDecisionRecordV3),
 }
 
 impl LedgerEvent {
@@ -297,6 +300,7 @@ impl LedgerEvent {
         match self {
             Self::Decision(value) => &value.record_id,
             Self::RetrievalAssignment(value) => &value.record_id,
+            Self::RetrievalPrepared(value) => &value.assignment.record_id,
             Self::Outcome(value) => &value.record_id,
             Self::Credit(value) => &value.record_id,
             Self::PromptDelivery(value) => &value.record_id,
@@ -305,6 +309,8 @@ impl LedgerEvent {
             Self::AuthenticatedOutcomeV2(value) => &value.record_id,
             Self::CreditBatchV2(value) => &value.record_id,
             Self::UnlearningLineageV1(value) => &value.record_id,
+            Self::AuthenticatedInputReservationV1(value) => &value.record_id,
+            Self::AuthenticatedDecisionV3(value) => &value.decision.record_id,
         }
     }
 }

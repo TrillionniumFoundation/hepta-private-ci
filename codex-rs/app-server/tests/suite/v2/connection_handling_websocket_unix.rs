@@ -178,7 +178,7 @@ async fn start_ctrl_c_restart_fixture(turn_delay: Duration) -> Result<GracefulCt
         .mount(&server)
         .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
 
     let (process, bind_addr) = spawn_websocket_server(codex_home.path()).await?;

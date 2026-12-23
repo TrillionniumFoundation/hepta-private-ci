@@ -265,6 +265,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
             {
                 return Err(CellExecutionError::CommitUncertain);
             }
+            self.require_current()?;
             Ok(())
         })();
         if let Err(error) = current {

@@ -84,7 +84,7 @@ impl LiveGoal {
             &mut builder,
             state,
             AnalyticsEventsClient::disabled(),
-            None,
+            /*metrics_client*/ None,
             Arc::downgrade(&test.thread_manager),
             Arc::clone(&service),
             |_| GoalExtensionConfig {
@@ -409,7 +409,7 @@ async fn deferred_goal_does_not_submit_after_loaded_thread_replacement() -> anyh
                 test.config.clone(),
                 test.codex.rollout_path().context("rollout path missing")?,
                 test.thread_manager.auth_manager(),
-                None,
+                /*parent_trace*/ None,
                 Default::default(),
             )
             .await?;

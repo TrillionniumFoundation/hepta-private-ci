@@ -61,7 +61,7 @@ const DEFAULT_TIMEOUT: Duration = Duration::from_secs(10);
 
 #[tokio::test]
 async fn plugin_read_rejects_missing_read_source() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
         .without_auto_env()
@@ -93,7 +93,7 @@ async fn plugin_read_rejects_missing_read_source() -> Result<()> {
 
 #[tokio::test]
 async fn plugin_read_rejects_multiple_read_sources() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
         .without_auto_env()
@@ -127,7 +127,7 @@ async fn plugin_read_rejects_multiple_read_sources() -> Result<()> {
 
 #[tokio::test]
 async fn plugin_read_returns_remote_mcp_servers_when_uninstalled() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     std::fs::write(
         codex_home.path().join("config.toml"),
@@ -358,7 +358,7 @@ apps = true
 
 #[tokio::test]
 async fn plugin_read_returns_share_context_for_shared_remote_plugin() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     write_remote_plugin_catalog_config(
         codex_home.path(),
@@ -510,7 +510,7 @@ async fn plugin_read_returns_share_context_for_shared_remote_plugin() -> Result<
 
 #[tokio::test]
 async fn plugin_read_includes_share_url_for_admin_disabled_remote_plugin() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     write_remote_plugin_catalog_config(
         codex_home.path(),
@@ -752,7 +752,7 @@ async fn plugin_read_includes_share_url_for_admin_disabled_remote_plugin() -> Re
 
 #[tokio::test]
 async fn plugin_skill_read_reads_remote_skill_contents_when_remote_plugin_enabled() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     write_remote_plugin_catalog_config(
         codex_home.path(),
@@ -815,7 +815,7 @@ async fn plugin_skill_read_reads_remote_skill_contents_when_remote_plugin_enable
 
 #[tokio::test]
 async fn plugin_read_maps_missing_remote_plugin_to_invalid_request() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     write_remote_plugin_catalog_config(
         codex_home.path(),
@@ -869,7 +869,7 @@ async fn plugin_read_maps_missing_remote_plugin_to_invalid_request() -> Result<(
 
 #[tokio::test]
 async fn plugin_read_rejects_remote_marketplace_when_plugins_are_disabled() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let server = MockServer::start().await;
     std::fs::write(
         codex_home.path().join("config.toml"),
@@ -924,7 +924,7 @@ remote_plugin = true
 
 #[tokio::test]
 async fn plugin_read_rejects_invalid_remote_plugin_name() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_remote_plugin_catalog_config(codex_home.path(), "https://example.invalid/backend-api/")?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -958,7 +958,7 @@ async fn plugin_read_rejects_invalid_remote_plugin_name() -> Result<()> {
 
 #[tokio::test]
 async fn plugin_read_returns_canonical_openai_curated_marketplace_name() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let repo_root = codex_home.path().join(".tmp/plugins");
     write_plugin_marketplace(&repo_root, "openai-curated", "demo-plugin", "./demo-plugin")?;
     std::fs::create_dir_all(repo_root.join("demo-plugin/.codex-plugin"))?;
@@ -1013,7 +1013,7 @@ enabled = true
 
 #[tokio::test]
 async fn plugin_read_returns_share_context_for_shared_local_plugin() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let repo_root = TempDir::new()?;
     let server = MockServer::start().await;
     write_remote_plugin_catalog_config(
@@ -1155,7 +1155,7 @@ async fn plugin_read_returns_share_context_for_shared_local_plugin() -> Result<(
 
 #[tokio::test]
 async fn plugin_read_keeps_remote_version_when_share_principals_are_missing() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let repo_root = TempDir::new()?;
     let server = MockServer::start().await;
     write_remote_plugin_catalog_config(
@@ -1259,7 +1259,7 @@ async fn plugin_read_keeps_remote_version_when_share_principals_are_missing() ->
 
 #[tokio::test]
 async fn plugin_read_falls_back_to_local_share_context_without_remote_auth() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let repo_root = TempDir::new()?;
     write_plugins_enabled_config(&codex_home)?;
     write_plugin_marketplace(
@@ -1311,7 +1311,7 @@ async fn plugin_read_falls_back_to_local_share_context_without_remote_auth() -> 
 
 #[tokio::test]
 async fn plugin_read_fails_on_malformed_share_mapping() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let repo_root = TempDir::new()?;
     write_plugins_enabled_config(&codex_home)?;
     write_plugin_marketplace(
@@ -1363,7 +1363,7 @@ async fn plugin_read_fails_on_malformed_share_mapping() -> Result<()> {
 
 #[tokio::test]
 async fn plugin_read_agent_plugin_excludes_nested_skills() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let repo_root = TempDir::new()?;
     let plugin_root = repo_root.path().join("plugins/demo-plugin");
     write_plugins_enabled_config(&codex_home)?;
@@ -1424,7 +1424,7 @@ async fn plugin_read_agent_plugin_excludes_nested_skills() -> Result<()> {
 
 #[tokio::test]
 async fn plugin_read_returns_plugin_details_with_bundle_contents() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let repo_root = TempDir::new()?;
     let plugin_root = repo_root.path().join("plugins/demo-plugin");
     std::fs::create_dir_all(repo_root.path().join(".git"))?;
@@ -1740,7 +1740,7 @@ async fn plugin_read_batches_large_app_metadata_requests() -> Result<()> {
         .collect::<Vec<_>>();
     let (server_url, server_handle) = start_apps_server(connectors).await?;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_connectors_config(codex_home.path(), &server_url)?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -1835,7 +1835,7 @@ async fn plugin_read_stops_batching_after_app_metadata_failure() -> Result<()> {
         .mount(&server)
         .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_connectors_config(codex_home.path(), &server.uri())?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -1950,7 +1950,7 @@ async fn plugin_read_hides_apps_for_api_key_auth() -> Result<()> {
     }];
     let (server_url, server_handle) = start_apps_server(connectors).await?;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_connectors_config(codex_home.path(), &server_url)?;
     std::fs::write(
         codex_home.path().join("auth.json"),
@@ -2004,7 +2004,7 @@ async fn plugin_read_hides_apps_for_api_key_auth() -> Result<()> {
 
 #[tokio::test]
 async fn plugin_read_accepts_legacy_string_default_prompt() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let repo_root = TempDir::new()?;
     let plugin_root = repo_root.path().join("plugins/demo-plugin");
     std::fs::create_dir_all(repo_root.path().join(".git"))?;
@@ -2069,7 +2069,7 @@ async fn plugin_read_accepts_legacy_string_default_prompt() -> Result<()> {
 
 #[tokio::test]
 async fn plugin_read_describes_uninstalled_git_source_without_cloning() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let repo_root = TempDir::new()?;
     let missing_remote_repo = repo_root.path().join("missing-remote-plugin-repo");
     let missing_remote_repo_url = url::Url::from_directory_path(&missing_remote_repo)
@@ -2138,7 +2138,7 @@ async fn plugin_read_describes_uninstalled_git_source_without_cloning() -> Resul
 
 #[tokio::test]
 async fn plugin_read_returns_invalid_request_when_plugin_is_missing() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let repo_root = TempDir::new()?;
     std::fs::create_dir_all(repo_root.path().join(".git"))?;
     std::fs::create_dir_all(repo_root.path().join(".agents/plugins"))?;
@@ -2192,7 +2192,7 @@ async fn plugin_read_returns_invalid_request_when_plugin_is_missing() -> Result<
 
 #[tokio::test]
 async fn plugin_read_returns_invalid_request_when_plugin_manifest_is_missing() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let repo_root = TempDir::new()?;
     let plugin_root = repo_root.path().join("plugins/demo-plugin");
     std::fs::create_dir_all(repo_root.path().join(".git"))?;

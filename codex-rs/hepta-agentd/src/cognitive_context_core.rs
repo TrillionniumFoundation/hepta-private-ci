@@ -1,5 +1,10 @@
 //! Connect the canonical SQLite owner to the newer bounded cognitive read port.
 
+use crate::config::CognitiveRetrievalApplication;
+use crate::retrieval_executor::RetrievalBlockingKind;
+use crate::retrieval_executor::RetrievalExecutor;
+use crate::retrieval_executor::RetrievalRequestWork;
+use crate::retrieval_executor::RetrievalWorkClass;
 use std::collections::BTreeMap;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
@@ -53,6 +58,26 @@ impl From<CognitiveStoreError> for CognitiveContextError {
     }
 }
 
+pub(super) struct ContextReadExecution<'a> {
+    pub(super) neural: &'a crate::NeuralCognitiveExecutionV1,
+    pub(super) executor: &'a RetrievalExecutor,
+    pub(super) request: &'a RetrievalRequestWork,
+}
+
+pub(super) struct ContextRevalidationRequest<'a> {
+    pub(super) store: &'a CognitiveStore,
+    pub(super) owner: &'a AgentId,
+    pub(super) snapshot_digest: &'a str,
+    pub(super) read_digest: &'a str,
+    pub(super) omitted_records: u64,
+    pub(super) items: &'a [CognitiveContextItem],
+    pub(super) plan: Option<&'a CognitiveContextPlan>,
+    pub(super) ranker: Option<&'a std::sync::Arc<crate::PinnedCognitiveRanker>>,
+    pub(super) body_generation: u64,
+    pub(super) current_retrieval:
+        Option<&'a std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
+}
+
 /// `body_generation` is the process launch identity, not the separately fenced
 /// fleet lifecycle epoch (Starting -> Running advances that epoch).
 #[cfg(test)]
@@ -71,9 +96,10 @@ pub(crate) async fn read(
         query,
         limit,
         ranker,
-        None,
-        None,
-        None,
+        /*current_retrieval*/ None,
+        /*learning_sink*/ None,
+        /*request_id*/ None,
+        &crate::NeuralCognitiveExecutionV1::bounded_read(),
     )
     .await
     .map(|(response, _cut)| response)
@@ -97,8 +123,9 @@ pub(crate) async fn read_with_retrieval_context(
         limit,
         ranker,
         current_retrieval,
-        None,
-        None,
+        /*learning_sink*/ None,
+        /*request_id*/ None,
+        &crate::NeuralCognitiveExecutionV1::bounded_read(),
     )
     .await
     .map(|(response, _cut)| response)
@@ -114,18 +141,77 @@ pub(super) async fn read_with_retrieval_context_and_learning(
     current_retrieval: Option<&std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
     learning_sink: Option<&std::sync::Arc<crate::CognitiveRetrievalLearningSink>>,
     request_id: Option<u64>,
+    execution: &crate::NeuralCognitiveExecutionV1,
 ) -> Result<(CognitiveContextSnapshot, DurableCognitiveSnapshot), CognitiveContextError> {
+    let executor = RetrievalExecutor::new();
+    let request = executor.begin(RetrievalWorkClass::Delivery);
+    let work = ContextReadExecution {
+        neural: execution,
+        executor: &executor,
+        request: &request,
+    };
+    read_with_application_and_learning(
+        store,
+        owner,
+        body_generation,
+        query,
+        limit,
+        ranker,
+        if current_retrieval.is_some() {
+            CognitiveRetrievalApplication::Apply
+        } else {
+            CognitiveRetrievalApplication::Compatibility
+        },
+        current_retrieval,
+        learning_sink,
+        request_id,
+        &work,
+    )
+    .await
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(super) async fn read_with_application_and_learning(
+    store: &CognitiveStore,
+    owner: &AgentId,
+    body_generation: u64,
+    query: &str,
+    limit: u16,
+    ranker: Option<&std::sync::Arc<crate::PinnedCognitiveRanker>>,
+    retrieval_application: CognitiveRetrievalApplication,
+    current_retrieval: Option<&std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
+    learning_sink: Option<&std::sync::Arc<crate::CognitiveRetrievalLearningSink>>,
+    request_id: Option<u64>,
+    scheduling: &ContextReadExecution<'_>,
+) -> Result<(CognitiveContextSnapshot, DurableCognitiveSnapshot), CognitiveContextError> {
+    let execution = scheduling.neural;
+    let executor = scheduling.executor;
+    let request_work = scheduling.request;
     if query.is_empty() || query.len() > 2048 || !(1..=4).contains(&limit) {
         return Err(CognitiveStoreError::Invalid(
             "context requires a 1..2048 byte query and a 1..4 result limit".to_string(),
         )
         .into());
     }
+    match (retrieval_application, current_retrieval) {
+        (CognitiveRetrievalApplication::Compatibility, None)
+        | (
+            CognitiveRetrievalApplication::ObserveOnly | CognitiveRetrievalApplication::Apply,
+            Some(_),
+        ) => {}
+        (CognitiveRetrievalApplication::Compatibility, Some(_))
+        | (
+            CognitiveRetrievalApplication::ObserveOnly | CognitiveRetrievalApplication::Apply,
+            None,
+        ) => return Err(CognitiveContextError::RetrievalContextUnavailable),
+    }
     let now = now_seconds()?;
     let access = CognitiveAccess::agent_private(owner.clone());
     let scope = CognitiveScope::AgentPrivate;
     let retrieval_context = match current_retrieval {
-        Some(current) => Some(load_retrieval_context(current, owner, body_generation).await?),
+        Some(current) => Some(
+            load_retrieval_context(current, owner, body_generation, executor, request_work).await?,
+        ),
         None => None,
     };
     let expected_retrieval_context_digest = retrieval_context
@@ -136,10 +222,28 @@ pub(super) async fn read_with_retrieval_context_and_learning(
     }
     let mut pending_assignment = None;
 
-    let cut = store.lane_c_snapshot(&access, &scope, now).await?;
-    let observation = store
-        .observe_memory_retrieval(&access, &RetrievalRequest::new(query, now))
-        .await?;
+    let cut = executor
+        .run_async(request_work, {
+            let store = store.clone();
+            let access = access.clone();
+            let scope = scope.clone();
+            async move { store.lane_c_snapshot(&access, &scope, now).await }
+        })
+        .await
+        .map_err(CognitiveContextError::ReadUnavailable)??;
+    let observation = executor
+        .run_async(request_work, {
+            let store = store.clone();
+            let access = access.clone();
+            let query = query.to_string();
+            async move {
+                store
+                    .observe_memory_retrieval(&access, &RetrievalRequest::new(&query, now))
+                    .await
+            }
+        })
+        .await
+        .map_err(CognitiveContextError::ReadUnavailable)??;
     let mut record_ids = observation
         .candidates()
         .iter()
@@ -172,47 +276,72 @@ pub(super) async fn read_with_retrieval_context_and_learning(
         let lease_expires_unix_ms = acquired_at_unix_ms.checked_add(5_000).ok_or_else(|| {
             CognitiveStoreError::Unavailable("retrieval context lease overflow".to_string())
         })?;
-        let execution = execute_owner_observation(
-            &observation,
-            &cut,
-            context,
-            Digest32::of_bytes(query.as_bytes()),
-            acquired_at_unix_ms,
-            lease_expires_unix_ms,
-        )?;
-        let selection_order = execution
-            .recall
-            .packet
-            .selections
-            .iter()
-            .enumerate()
-            .map(|(index, selection)| {
-                (
-                    (
-                        selection.record_id.as_str().to_string(),
-                        selection.record_revision.get(),
-                    ),
-                    index,
-                )
+        // ObserveOnly retains its current strict error policy. Its observation
+        // computation has independent capacity and a parent-bounded budget;
+        // the serving read's provider/SQL/final-use checks keep one delivery
+        // deadline and never silently fall back after an observation failure.
+        let shadow_work = executor.begin_shadow(request_work);
+        let recall_work = if matches!(
+            retrieval_application,
+            CognitiveRetrievalApplication::ObserveOnly
+        ) {
+            &shadow_work
+        } else {
+            request_work
+        };
+        let recall_observation = observation.clone();
+        let recall_cut = cut.clone();
+        let context = context.clone();
+        let query_digest = Digest32::of_bytes(query.as_bytes());
+        let execution = executor
+            .run(recall_work, RetrievalBlockingKind::Core, move |_| {
+                Ok(execute_owner_observation(
+                    &recall_observation,
+                    &recall_cut,
+                    &context,
+                    query_digest,
+                    acquired_at_unix_ms,
+                    lease_expires_unix_ms,
+                ))
             })
-            .collect::<BTreeMap<_, _>>();
+            .await
+            .map_err(CognitiveContextError::ReadUnavailable)??;
         pending_assignment = Some(execution.assignment);
-        observed.retain(|candidate| {
-            selection_order.contains_key(&(
-                candidate.revalidation.memory.memory_id.as_str().to_string(),
-                candidate.revalidation.memory.revision,
-            ))
-        });
-        observed.sort_by_key(|candidate| {
-            selection_order
-                .get(&(
+        if retrieval_application.applies_selection() {
+            let selection_order = execution
+                .recall
+                .packet
+                .selections
+                .iter()
+                .enumerate()
+                .map(|(index, selection)| {
+                    (
+                        (
+                            selection.record_id.as_str().to_string(),
+                            selection.record_revision.get(),
+                        ),
+                        index,
+                    )
+                })
+                .collect::<BTreeMap<_, _>>();
+            observed.retain(|candidate| {
+                selection_order.contains_key(&(
                     candidate.revalidation.memory.memory_id.as_str().to_string(),
                     candidate.revalidation.memory.revision,
                 ))
-                .copied()
-                .unwrap_or(usize::MAX)
-        });
-    } else {
+            });
+            observed.sort_by_key(|candidate| {
+                selection_order
+                    .get(&(
+                        candidate.revalidation.memory.memory_id.as_str().to_string(),
+                        candidate.revalidation.memory.revision,
+                    ))
+                    .copied()
+                    .unwrap_or(usize::MAX)
+            });
+        }
+    }
+    if !retrieval_application.applies_selection() {
         observed.sort_by(|left, right| {
             right
                 .reciprocal_rank_score
@@ -240,9 +369,9 @@ pub(super) async fn read_with_retrieval_context_and_learning(
         plan: None,
     };
     // Admit the entire bounded owner observation before any final result
-    // truncation. With a current HNMF context, the set has already passed
-    // generation-bound recall. The optional learned ranker may only permute
-    // that admitted set; it cannot add records.
+    // truncation. Apply narrows this set by generation-bound recall; ObserveOnly
+    // keeps compatibility candidates. The optional learned ranker may only
+    // permute that admitted set; it cannot add records.
     let mut admitted_items = Vec::new();
     let mut bindings = BTreeMap::new();
     for candidate in observed {
@@ -280,18 +409,21 @@ pub(super) async fn read_with_retrieval_context_and_learning(
         let ranker = std::sync::Arc::clone(ranker);
         let rank_owner = owner.clone();
         let rank_query = query.to_string();
-        let (ranked_items, rank_observation) = tokio::task::spawn_blocking(move || {
-            let observation = ranker.rank(
-                &rank_owner,
-                body_generation,
-                &rank_query,
-                &mut admitted_items,
-            )?;
-            Ok::<_, String>((admitted_items, observation))
-        })
-        .await
-        .map_err(|_| CognitiveContextError::RankerUnavailable)?
-        .map_err(|_| CognitiveContextError::RankerUnavailable)?;
+        let rank_execution = execution.clone();
+        let (ranked_items, rank_observation) = executor
+            .run(request_work, RetrievalBlockingKind::Ranker, move |_| {
+                rank_execution.check()?;
+                let observation = ranker.rank_with_execution(
+                    &rank_owner,
+                    body_generation,
+                    &rank_query,
+                    &mut admitted_items,
+                    &rank_execution,
+                )?;
+                Ok::<_, String>((admitted_items, observation))
+            })
+            .await
+            .map_err(|_| CognitiveContextError::RankerUnavailable)?;
         admitted_items = ranked_items;
         if rank_observation.applied {
             downstream_policy_digest = Some(rank_observation.policy_digest);
@@ -312,9 +444,19 @@ pub(super) async fn read_with_retrieval_context_and_learning(
                 })
         })
         .collect::<Result<Vec<_>, _>>()?;
-    let statuses = store
-        .revalidate_memory_candidates(&access, &ordered_bindings, now_seconds()?)
-        .await?;
+    let revalidation_now = now_seconds()?;
+    let statuses = executor
+        .run_async(request_work, {
+            let store = store.clone();
+            let access = access.clone();
+            async move {
+                store
+                    .revalidate_memory_candidates(&access, &ordered_bindings, revalidation_now)
+                    .await
+            }
+        })
+        .await
+        .map_err(CognitiveContextError::ReadUnavailable)??;
 
     // Materialize raw text only after final ordering and revalidation. The
     // complete JSON budget is still enforced before response publication.
@@ -404,76 +546,100 @@ pub(super) async fn read_with_retrieval_context_and_learning(
 
     if let Some(ranker) = ranker {
         let ranker = std::sync::Arc::clone(ranker);
-        tokio::task::spawn_blocking(move || ranker.revalidate())
+        executor
+            .run(request_work, RetrievalBlockingKind::Ranker, move |_| {
+                ranker.revalidate()
+            })
             .await
-            .map_err(|_| CognitiveContextError::RankerUnavailable)?
             .map_err(|_| CognitiveContextError::RankerUnavailable)?;
     }
     if let (Some(current), Some(expected)) = (current_retrieval, expected_retrieval_context_digest)
     {
-        let actual = load_retrieval_context(current, owner, body_generation)
-            .await?
-            .binding_digest();
+        let actual =
+            load_retrieval_context(current, owner, body_generation, executor, request_work)
+                .await?
+                .binding_digest();
         if actual != expected {
             return Err(CognitiveContextError::RetrievalContextUnavailable);
         }
     }
-    // Recheck after the awaited providers, before recording a learning delivery.
-    revalidate_owner_cut(store, owner, &cut).await?;
+    // Recheck after the awaited providers, before recording a retrieval preparation.
+    revalidate_owner_cut(store, owner, &cut, scheduling).await?;
+    // An append may outlive a cancelled waiter. It records preparation only;
+    // the outer context wrapper still checks its owner cut and plan lease.
     if let Some(sink) = learning_sink {
         let assignment =
             pending_assignment.ok_or(CognitiveContextError::RetrievalLearningUnavailable)?;
         let request_id = request_id.ok_or(CognitiveContextError::RetrievalLearningUnavailable)?;
-        let selected = assignment
-            .selected_candidates
-            .iter()
-            .map(|candidate| {
-                (
+        let (
+            prepared_candidates,
+            prepared_context_digest,
+            effective_downstream_policy_digest,
+            effective_delivery_propensity,
+        ) = if retrieval_application.applies_selection() {
+            let selected = assignment
+                .selected_candidates
+                .iter()
+                .map(|candidate| {
                     (
-                        candidate.record_id.as_str().to_string(),
-                        candidate.record_revision.get(),
-                    ),
-                    candidate.clone(),
-                )
-            })
-            .collect::<BTreeMap<_, _>>();
-        let delivered_candidates = response
-            .items
-            .iter()
-            .map(|item| {
-                selected
-                    .get(&(item.memory_id.clone(), item.revision))
-                    .cloned()
-                    .ok_or(CognitiveContextError::RetrievalLearningUnavailable)
-            })
-            .collect::<Result<Vec<RetrievalCandidateIdentityV1>, _>>()?;
-        let context_exposed = !delivered_candidates.is_empty();
-        let published_context_digest = if context_exposed {
-            Some(Digest32::of_bytes(&serde_json::to_vec(&response).map_err(
-                |error| CognitiveStoreError::Invalid(error.to_string()),
-            )?))
-        } else {
-            None
-        };
-        let sink = std::sync::Arc::clone(sink);
-        let owner = owner.clone();
-        tokio::task::spawn_blocking(move || {
-            sink.append_with_delivery_policy(
-                &owner,
-                body_generation,
-                request_id,
-                &assignment,
-                &delivered_candidates,
-                context_exposed,
-                published_context_digest,
+                        (
+                            candidate.record_id.as_str().to_string(),
+                            candidate.record_revision.get(),
+                        ),
+                        candidate.clone(),
+                    )
+                })
+                .collect::<BTreeMap<_, _>>();
+            let prepared_candidates = response
+                .items
+                .iter()
+                .map(|item| {
+                    selected
+                        .get(&(item.memory_id.clone(), item.revision))
+                        .cloned()
+                        .ok_or(CognitiveContextError::RetrievalLearningUnavailable)
+                })
+                .collect::<Result<Vec<RetrievalCandidateIdentityV1>, _>>()?;
+            let has_prepared_context = !prepared_candidates.is_empty();
+            let prepared_context_digest = if has_prepared_context {
+                Some(Digest32::of_bytes(&serde_json::to_vec(&response).map_err(
+                    |error| CognitiveStoreError::Invalid(error.to_string()),
+                )?))
+            } else {
+                None
+            };
+            (
+                prepared_candidates,
+                prepared_context_digest,
                 downstream_policy_digest,
                 delivery_propensity,
             )
-        })
-        .await
-        .map_err(|_| CognitiveContextError::RetrievalLearningUnavailable)?
-        .map_err(|_| CognitiveContextError::RetrievalLearningUnavailable)?;
+        } else {
+            (Vec::new(), None, None, ProbabilityQ32::ONE)
+        };
+        let sink = std::sync::Arc::clone(sink);
+        let owner = owner.clone();
+        executor
+            .run(request_work, RetrievalBlockingKind::Ledger, move |_| {
+                sink.append_preparation(
+                    crate::cognitive_retrieval_learning::RetrievalPreparationRequestV1 {
+                        owner: &owner,
+                        body_generation,
+                        request_id,
+                        observation: &assignment,
+                        prepared_candidates: &prepared_candidates,
+                        prepared_context_digest,
+                        downstream_policy_digest: effective_downstream_policy_digest,
+                        delivery_propensity: effective_delivery_propensity,
+                    },
+                )
+            })
+            .await
+            .map_err(|_| CognitiveContextError::RetrievalLearningUnavailable)?;
     }
+    request_work
+        .checkpoint()
+        .map_err(CognitiveContextError::ReadUnavailable)?;
     Ok((response, cut))
 }
 
@@ -488,7 +654,37 @@ pub(crate) async fn revalidate(
     plan: Option<&CognitiveContextPlan>,
     ranker: Option<&std::sync::Arc<crate::PinnedCognitiveRanker>>,
 ) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
+    let executor = RetrievalExecutor::new();
+    let request = executor.begin(RetrievalWorkClass::Delivery);
+    let neural = crate::NeuralCognitiveExecutionV1::bounded_read();
+    let work = ContextReadExecution {
+        neural: &neural,
+        executor: &executor,
+        request: &request,
+    };
     revalidate_with_retrieval_context(
+        ContextRevalidationRequest {
+            store,
+            owner,
+            snapshot_digest,
+            read_digest,
+            omitted_records,
+            items,
+            plan,
+            ranker,
+            body_generation: 1,
+            current_retrieval: None,
+        },
+        &work,
+    )
+    .await
+}
+
+pub(super) async fn revalidate_with_retrieval_context(
+    input: ContextRevalidationRequest<'_>,
+    scheduling: &ContextReadExecution<'_>,
+) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
+    let ContextRevalidationRequest {
         store,
         owner,
         snapshot_digest,
@@ -497,24 +693,11 @@ pub(crate) async fn revalidate(
         items,
         plan,
         ranker,
-        1,
-        None,
-    )
-    .await
-}
-
-pub(crate) async fn revalidate_with_retrieval_context(
-    store: &CognitiveStore,
-    owner: &AgentId,
-    snapshot_digest: &str,
-    read_digest: &str,
-    omitted_records: u64,
-    items: &[CognitiveContextItem],
-    plan: Option<&CognitiveContextPlan>,
-    ranker: Option<&std::sync::Arc<crate::PinnedCognitiveRanker>>,
-    body_generation: u64,
-    current_retrieval: Option<&std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
-) -> Result<CognitiveContextRevalidation, CognitiveContextError> {
+        body_generation,
+        current_retrieval,
+    } = input;
+    let executor = scheduling.executor;
+    let request_work = scheduling.request;
     if items.len() > 4 {
         return Err(CognitiveStoreError::Invalid(
             "context revalidation accepts at most four items".to_string(),
@@ -555,9 +738,16 @@ pub(crate) async fn revalidate_with_retrieval_context(
     }
     let access = CognitiveAccess::agent_private(owner.clone());
     let scope = CognitiveScope::AgentPrivate;
-    let cut = store
-        .lane_c_snapshot(&access, &scope, now_seconds()?)
-        .await?;
+    let snapshot_now = now_seconds()?;
+    let cut = executor
+        .run_async(request_work, {
+            let store = store.clone();
+            let access = access.clone();
+            let scope = scope.clone();
+            async move { store.lane_c_snapshot(&access, &scope, snapshot_now).await }
+        })
+        .await
+        .map_err(CognitiveContextError::ReadUnavailable)??;
     if cut.snapshot().snapshot_digest != expected_snapshot {
         return Err(CognitiveStoreError::Conflict(
             "cognitive context snapshot is stale".to_string(),
@@ -568,7 +758,7 @@ pub(crate) async fn revalidate_with_retrieval_context(
     let read = read_selected_items(&cut, items)?;
     let retrieval_context_digest = match current_retrieval {
         Some(current) => Some(
-            load_retrieval_context(current, owner, body_generation)
+            load_retrieval_context(current, owner, body_generation, executor, request_work)
                 .await?
                 .binding_digest(),
         ),
@@ -622,13 +812,18 @@ pub(crate) async fn revalidate_with_retrieval_context(
     // underlying memory rows remain unchanged.
     if let Some(ranker) = ranker {
         let ranker = std::sync::Arc::clone(ranker);
-        tokio::task::spawn_blocking(move || ranker.revalidate())
+        executor
+            .run(request_work, RetrievalBlockingKind::Ranker, move |_| {
+                ranker.revalidate()
+            })
             .await
-            .map_err(|_| CognitiveContextError::RankerUnavailable)?
             .map_err(|_| CognitiveContextError::RankerUnavailable)?;
     }
 
-    revalidate_owner_cut(store, owner, &cut).await?;
+    revalidate_owner_cut(store, owner, &cut, scheduling).await?;
+    request_work
+        .checkpoint()
+        .map_err(CognitiveContextError::ReadUnavailable)?;
 
     Ok(CognitiveContextRevalidation {
         snapshot_digest: expected_snapshot.to_string(),
@@ -643,11 +838,28 @@ pub(super) async fn revalidate_owner_cut(
     store: &CognitiveStore,
     owner: &AgentId,
     cut: &DurableCognitiveSnapshot,
+    scheduling: &ContextReadExecution<'_>,
 ) -> Result<(), CognitiveContextError> {
     let access = CognitiveAccess::agent_private(owner.clone());
-    store
-        .revalidate_lane_c_snapshot(&access, &CognitiveScope::AgentPrivate, cut, now_seconds()?)
-        .await?;
+    let final_now = now_seconds()?;
+    scheduling
+        .executor
+        .run_async(scheduling.request, {
+            let store = store.clone();
+            let cut = cut.clone();
+            async move {
+                store
+                    .revalidate_lane_c_snapshot(
+                        &access,
+                        &CognitiveScope::AgentPrivate,
+                        &cut,
+                        final_now,
+                    )
+                    .await
+            }
+        })
+        .await
+        .map_err(CognitiveContextError::ReadUnavailable)??;
     Ok(())
 }
 
@@ -711,16 +923,23 @@ fn map_read_ids_error(error: ReadIdsError) -> CognitiveContextError {
     }
 }
 
-async fn load_retrieval_context(
+pub(super) async fn load_retrieval_context(
     current: &std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>,
     owner: &AgentId,
     body_generation: u64,
+    executor: &RetrievalExecutor,
+    request_work: &RetrievalRequestWork,
 ) -> Result<RetrievalExecutionContextV1, CognitiveContextError> {
     let current = std::sync::Arc::clone(current);
     let owner = owner.clone();
-    let context = tokio::task::spawn_blocking(move || current.current(&owner, body_generation))
+    let deadline = request_work.deadline();
+    // This compatibility read still commits to the existing context payload.
+    // Publication binding/lease metadata are not treated as delivery admission.
+    let (context, _publication_binding, _lease_expiry) = executor
+        .run(request_work, RetrievalBlockingKind::Core, move |_| {
+            current.acquire_context_before(&owner, body_generation, deadline)
+        })
         .await
-        .map_err(|_| CognitiveContextError::RetrievalContextUnavailable)?
         .map_err(|_| CognitiveContextError::RetrievalContextUnavailable)?;
     context
         .validate()

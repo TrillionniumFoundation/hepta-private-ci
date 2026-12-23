@@ -37,7 +37,7 @@ const NATIVE_ASSISTANT: &str = "native Codex answer";
 
 fn source_record(cwd: &Path, role: &str, text: &str) -> Value {
     json!({
-        "timestamp": codex_utils_time::Timestamp::now().to_rfc3339_opts(codex_utils_time::SecondsFormat::Secs, true),
+        "timestamp": codex_utils_time::Timestamp::now().to_rfc3339_opts(codex_utils_time::SecondsFormat::Secs, /*use_z*/ true),
         "type": role,
         "cwd": cwd,
         "message": { "content": text },
@@ -53,7 +53,7 @@ struct ImportFixture {
 
 impl ImportFixture {
     async fn new() -> Result<Self> {
-        let codex_home = TempDir::new()?;
+        let codex_home = app_test_support::create_codex_home()?;
         let project_root = codex_home.path().join("repo");
         std::fs::create_dir_all(&project_root)?;
         let session_path = codex_home

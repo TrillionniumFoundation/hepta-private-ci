@@ -124,6 +124,7 @@ fn request_permissions_tool_event(
 fn exec_command_event(call_id: &str, command: &str) -> Result<Value> {
     let args = json!({
         "cmd": command,
+        "login": false,
         "yield_time_ms": 10_000_u64,
     });
     let args_str = serde_json::to_string(&args)?;
@@ -137,6 +138,7 @@ fn exec_command_event_with_request_permissions<S: serde::Serialize>(
 ) -> Result<Value> {
     let args = json!({
         "cmd": command,
+        "login": false,
         "yield_time_ms": 10_000_u64,
         "sandbox_permissions": SandboxPermissions::WithAdditionalPermissions,
         "additional_permissions": additional_permissions,
@@ -1279,6 +1281,7 @@ async fn request_permissions_grants_apply_to_later_exec_command_calls() -> Resul
     let permission_profile_for_config = workspace_write_excluding_tmp();
 
     let mut builder = test_codex().with_config(move |config| {
+        config.permissions.allow_login_shell = false;
         config.permissions.approval_policy = Constrained::allow_any(approval_policy);
         config
             .permissions
@@ -1406,6 +1409,7 @@ async fn request_permissions_preapprove_explicit_exec_permissions_outside_on_req
     let permission_profile_for_config = workspace_write_excluding_tmp();
 
     let mut builder = test_codex().with_config(move |config| {
+        config.permissions.allow_login_shell = false;
         config.permissions.approval_policy = Constrained::allow_any(approval_policy);
         config
             .permissions
@@ -1528,6 +1532,7 @@ async fn request_permissions_grants_apply_to_later_exec_command_calls_without_in
     let permission_profile_for_config = workspace_write_excluding_tmp();
 
     let mut builder = test_codex().with_config(move |config| {
+        config.permissions.allow_login_shell = false;
         config.permissions.approval_policy = Constrained::allow_any(approval_policy);
         config
             .permissions
@@ -1643,6 +1648,7 @@ async fn partial_request_permissions_grants_do_not_preapprove_new_permissions() 
     let permission_profile_for_config = workspace_write_excluding_tmp();
 
     let mut builder = test_codex().with_config(move |config| {
+        config.permissions.allow_login_shell = false;
         config.permissions.approval_policy = Constrained::allow_any(approval_policy);
         config
             .permissions

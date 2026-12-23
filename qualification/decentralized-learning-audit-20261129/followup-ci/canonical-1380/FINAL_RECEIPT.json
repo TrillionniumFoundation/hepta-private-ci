@@ -1,0 +1,126 @@
+{
+  "schema": "chain1037-canonical-readonly-completion-v1",
+  "completed_utc": "2026-11-29T19:22:43.355645+00:00",
+  "published_head": "1380c06d25f35f1fe6e6d7ceda4b13ecfe378cfd",
+  "published_tree": "ee246e35de896f8388b55ed13d26228fdbab5430",
+  "original_parent": "9c1d9e310caf7ce859b374965f4debcd83d78938",
+  "command": [
+    "bash",
+    "scripts/ci/check_canonical_development_plan.sh"
+  ],
+  "checkout": "/tmp/c157b0961ca8-chain1037-canonical/repo",
+  "canonical_succeeded": true,
+  "original_repository_tests": {
+    "passed": 58,
+    "failed": 0,
+    "skipped": 0
+  },
+  "original_reference_tests": {
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0
+  },
+  "repository_check_report": {
+    "activation": false,
+    "head": "1380c06d25f35f1fe6e6d7ceda4b13ecfe378cfd",
+    "local_links": 6196,
+    "normal_dependency_edges": 27,
+    "result": "PASS",
+    "runtime_implemented": false,
+    "rust_files": 1642,
+    "source_state": "committed-clean",
+    "tree": "ee246e35de896f8388b55ed13d26228fdbab5430",
+    "workspace_packages": 26
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "receipt": "canonical-exact1380-attempt1.json",
+      "receipt_sha256": "0887d5a6a7c3e02f1805116a5fa74c8b8dd194b4973d1162f150462bae1b5a89",
+      "log": "canonical-exact1380-attempt1.log",
+      "log_sha256": "3827fa192a04484b8fcc392a21a7288bdbd30730ad6438f106b39b74b8e6bbb9",
+      "exit_code": 2,
+      "started_utc": "2026-11-29T19:02:01.078319+00:00",
+      "ended_utc": "2026-11-29T19:02:01.604741+00:00",
+      "first_log_line": "Repository check failed: broken link docs/architecture/CI_EXECUTION_CONTRACT.md -> ../protocol/pon-nakamoto-v1/details/PUBLIC_V3_SERVICE_CAMPAIGN.md"
+    },
+    {
+      "attempt": 2,
+      "receipt": "canonical-exact1380-attempt2.json",
+      "receipt_sha256": "8ef9e024aec7ea8b011e438ab053234baab0df707737b82605668863820892d5",
+      "log": "canonical-exact1380-attempt2.log",
+      "log_sha256": "a3e68c4496d903f75dacb4bc8d4808beb9b301aec5c3d4d196ef270637a9ab0e",
+      "exit_code": 2,
+      "started_utc": "2026-11-29T19:15:00.721125+00:00",
+      "ended_utc": "2026-11-29T19:15:01.736624+00:00",
+      "first_log_line": "Repository check failed: broken link docs/protocol/pon-nakamoto-v1/details/TIME_CREDIT_CONTINUATION_V1.md -> ../../../../formal/pon-nakamoto-v1/QUANTUM_BERNOULLI_SOURCE_AUDIT_V1.md"
+    },
+    {
+      "attempt": 3,
+      "receipt": "canonical-exact1380-attempt3.json",
+      "receipt_sha256": "471eef8fd0514741a2daf4771fb8a1b2af5c8bff961185e990333fb8f0007d76",
+      "log": "canonical-exact1380-attempt3.log",
+      "log_sha256": "8124577d569e05ef6553a7190a7ac856782d106923016464eb641ad7bbb0d5a3",
+      "exit_code": 2,
+      "started_utc": "2026-11-29T19:16:46.874707+00:00",
+      "ended_utc": "2026-11-29T19:16:48.677964+00:00",
+      "first_log_line": "Repository check failed: CI contract: required useful Cell test source is missing: test_four_propositions_v1.py"
+    },
+    {
+      "attempt": 4,
+      "receipt": "canonical-exact1380-attempt4.json",
+      "receipt_sha256": "c6058c8bdaca2e1926a59f0adcb0f29c9525abd67ffb98b60ac62c882c3e1f6d",
+      "log": "canonical-exact1380-attempt4.log",
+      "log_sha256": "a74633ae595cac9446ca0763724255673e3bb26e58ab1fec5e94e7079e5769cf",
+      "exit_code": 2,
+      "started_utc": "2026-11-29T19:18:29.309979+00:00",
+      "ended_utc": "2026-11-29T19:18:31.447726+00:00",
+      "first_log_line": "Repository check failed: missing/escaping contract dependency formal/pon-nakamoto-v1/vectors/tx-01.bin"
+    },
+    {
+      "attempt": 5,
+      "receipt": "canonical-exact1380-attempt5.json",
+      "receipt_sha256": "8424966c9381f3135066d268fb0f5865eb4e22af682561b093a38b6455efc5ed",
+      "log": "canonical-exact1380-attempt5.log",
+      "log_sha256": "9596f3bc08f9fdaf464e98db42d43c1fd6d051812c0c0d559958153b0fa6d20e",
+      "exit_code": 2,
+      "started_utc": "2026-11-29T19:19:24.560164+00:00",
+      "ended_utc": "2026-11-29T19:19:26.812159+00:00",
+      "first_log_line": "Repository check failed: missing evidence qualification.json"
+    },
+    {
+      "attempt": 6,
+      "receipt": "canonical-exact1380-attempt6.json",
+      "receipt_sha256": "b0f872ef0d5761108bb14ebb547ef535b3a0a7b799416e16f2275085aaa274c4",
+      "log": "canonical-exact1380-attempt6.log",
+      "log_sha256": "69a75de49693da2898452695951e1dfec33630d967bb8785b0df75ca63be3179",
+      "exit_code": 0,
+      "started_utc": "2026-11-29T19:20:21.225682+00:00",
+      "ended_utc": "2026-11-29T19:21:21.739824+00:00",
+      "first_log_line": "{\"activation\": false, \"head\": \"1380c06d25f35f1fe6e6d7ceda4b13ecfe378cfd\", \"local_links\": 6196, \"normal_dependency_edges\": 27, \"result\": \"PASS\", \"runtime_implemented\": false, \"rust_files\": 1642, \"source_state\": \"committed-clean\", \"tree\": \"ee246e35de896f8388b55ed13d26228fdbab5430\", \"workspace_packages\": 26}"
+    }
+  ],
+  "prepublication_missing_input_failure_preserved": {
+    "path": "/workspace/scratch/c157b0961ca8/chain1035-legacy-successor/binding-after-readers/canonical-plan.log",
+    "sha256": "f228c0cb008927a139a64dcea6395d7bffc48af79bfe8032b20d60e9d66fe6f1",
+    "first_log_line": "Repository check failed: missing/escaping file docs/modules/M00_FOUNDATION_PROTOCOL_TECHNICAL_SPEC_V1.md"
+  },
+  "physical_manifest": {
+    "path": "FINAL_PHYSICAL_INPUT_MANIFEST.json",
+    "sha256": "8be1b5d424f1789070256ecdfcff862329e0d2e8bbda0587b9c6be4cc2b6a127",
+    "files": 6142,
+    "bytes": 358949205,
+    "index_entries": 42217
+  },
+  "published_40_leaf_bytes_preserved": true,
+  "all_other_inputs_original_9c_bytes": true,
+  "checkers_or_assertions_modified": false,
+  "native_build_or_pressure_executed": false,
+  "remote_mutation_performed": false,
+  "remaining_scope_limits": [
+    "This exact committed-clean checkout is sparse: check_repository scans its 6142 physical inputs, not all indexed repository files.",
+    "Official whole-checkout CI and original four-second pressure/native qualification gates remain separate.",
+    "Local component evidence retains its previously reported UNQUALIFIED boundary; this Python gate does not supersede it."
+  ],
+  "final_worktree_clean": true
+}

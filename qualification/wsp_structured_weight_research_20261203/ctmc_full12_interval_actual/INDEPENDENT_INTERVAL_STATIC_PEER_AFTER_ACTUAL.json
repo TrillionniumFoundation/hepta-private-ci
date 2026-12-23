@@ -1,0 +1,60 @@
+{
+  "checks": [
+    {
+      "component": "I integer interval arithmetic",
+      "finding": "Signed floor/ceil ratio and multiplication corners, negative denominator reduction, square crossing zero, integer-isqrt endpoints and precision conversion all preserve closed outward intervals. Constructor rejects empty probability intersections rather than silently clamping an empty set."
+    },
+    {
+      "component": "exp_interval",
+      "finding": "Finite |x|<=4, included indices0..512, omitted index513 and subsequent absolute ratio<=4/514<1/2 justify two times omitted absolute endpoint bound. This remains sound for negative x and interval dependency; positivity is required before downstream use."
+    },
+    {
+      "component": "Machin pi",
+      "finding": "atan_inverse uses indices0..1023 and omitted x^2049/2049. Alternating remainder bound and 16atan(1/5)-4atan(1/239), followed by positive sqrt and division, give an enclosure for1/sqrt(2pi). No numerical pi constant is trusted."
+    },
+    {
+      "component": "normal_cdf_interval",
+      "finding": "Recurrence power=z^(2k+1)/(2^k*k!), divisions2k+1 and alternating signs match the CDF series. For |z|<=32 the tail after index2047 is decreasing, since its absolute ratio<=512/(k+1); the stored omitted index2048 bounds the alternating remainder, including negative z. Initial growing terms and cancellation do not invalidate interval inclusion. Fixed width gates are checked separately and not assumed from precision alone."
+    },
+    {
+      "component": "probability and reset domains",
+      "finding": "The true CDF and ordered Voronoi endpoints with positive reset_sd establish intersection-with[0,1] premises. The same exact CDF edge differences telescope to the shared positive denominator, establishing exact ideal reset normalization; endpoint interval sums are not asserted to equal one."
+    },
+    {
+      "component": "matrix_exp_tables",
+      "finding": "The actual stored Q is only assumed Metzler and bounded on the diagonal, not exactly Markov. True B=I+Qs/512 is independently checked nonnegative and row norm<=2 at2048bits. The interval polynomial through index32 encloses the corresponding true-B terms; tail2*(1/2)^33/33! bounds the true remainder for h=1/2048 even if rounded interval endpoint matrix norms slightly exceed2. Adding this row-infinity upper bound separately to every entry is conservative. Nonnegative interval multiplication,9base squares and the fixed semigroup products preserve inclusion."
+    },
+    {
+      "component": "Duhamel bridge",
+      "finding": "epsilon is the exact max row sum of interval entry-distance upper bounds. eta=max(0,mu_inf(Qs)) is computed from original stored words and not replaced by zero. The ideal Qstar is exactly Markov by construction, so t*epsilon/(1-t*eta) for t*eta<1 bounds exp(tQs)-exp(tQstar). Adding the stored-table-to-exp(Qs) error is a valid triangle bound."
+    },
+    {
+      "component": "complete fixed domains and outputs",
+      "finding": "All three drives and all four durations are bound; width/domain gates precede the relevant stages, all12 table classifications remain in the final complete result, and fixed counts are asserted. Decimal approximations are presentation only; every decision compares exact Fraction endpoints."
+    }
+  ],
+  "reviewer": "wsp_literature",
+  "schema": "hepta.ctmc.integer-interval-independent-static-peer.v1",
+  "scientific_calls": {
+    "DP": 0,
+    "NN": 0,
+    "entropy": 0,
+    "interval_functions": 0,
+    "model_edits": 0,
+    "new_graphs": 0,
+    "optimizer": 0
+  },
+  "scope_limits": [
+    "No independent rerun of the physical/interval/matrix functions, no NN, DP, entropy, optimization or model modification.",
+    "This peer checks the interval implementation and stated ideal target algebra; the historical constructor-source/complete-model chain is separately bound and reviewed by the producer/parent. It is not a new historical Torch binary-profile reproduction.",
+    "The external owner and complete process-cost measurement were not reviewed by this peer.",
+    "No continuum Brownian first-passage accuracy, arbitrary age-dependent reset law, market validity, action preservation or policy improvement is inferred.",
+    "Approximate float displays can underflow to zero; exact fraction endpoints remain the evidence."
+  ],
+  "source": {
+    "bytes": 32115,
+    "sha256": "63c871dd7d90e07d9086d5ae3962625ecff79034b9536186df48ed620012efb7"
+  },
+  "timing": "This static source review occurred after the producer completed its one recorded actual run. No producer/scientific function was imported or called here; no output number independently recomputed.",
+  "verdict": "PASS_KEY_INTERVAL_ARITHMETIC_AND_BOUND_COMPOSITION_STATIC_REVIEW"
+}

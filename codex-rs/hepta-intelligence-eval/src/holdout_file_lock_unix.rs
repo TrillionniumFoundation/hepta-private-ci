@@ -23,12 +23,7 @@ impl Lease {
         let process_id = std::process::id();
         // An inherited process must not try to lock a mutex held by a thread
         // that did not survive the fork. A fresh exec initializes its own state.
-        if let Err(origin) =
-            ORIGIN.compare_exchange(0, process_id, Ordering::Relaxed, Ordering::Relaxed)
-            && origin != process_id
-        {
-            return Err(TryLockError::Error(inherited_owner()));
-        }
+        check_origin(&ORIGIN, process_id).map_err(TryLockError::Error)?;
         let metadata = file.metadata().map_err(TryLockError::Error)?;
         let identity = (metadata.dev(), metadata.ino());
         let mut held = HELD
@@ -47,8 +42,12 @@ impl Lease {
         })
     }
 
+    pub(super) fn belongs_to_current_process(&self) -> bool {
+        self.process_id == std::process::id()
+    }
+
     pub(super) fn check_process(&self) -> io::Result<()> {
-        if self.process_id != std::process::id() {
+        if !self.belongs_to_current_process() {
             return Err(inherited_owner());
         }
         Ok(())
@@ -57,13 +56,35 @@ impl Lease {
     pub(super) fn release(&self, file: &File) {
         // Keep the reservation when ownership cannot be confirmed or the OS
         // lock cannot be released. A new owner must not assume it is free.
-        if self.check_process().is_ok()
-            && let Ok(mut held) = HELD.lock()
-            && held.contains(&self.identity)
-            && file.unlock().is_ok()
-        {
-            held.remove(&self.identity);
-        }
+        release_registered(&HELD, file, self);
+    }
+}
+
+fn check_origin(origin: &AtomicU32, process_id: u32) -> io::Result<()> {
+    if let Err(owner) = origin.compare_exchange(0, process_id, Ordering::Relaxed, Ordering::Relaxed)
+        && owner != process_id
+    {
+        return Err(inherited_owner());
+    }
+    Ok(())
+}
+
+fn release_registered(held: &Mutex<BTreeSet<FileIdentity>>, file: &File, lease: &Lease) {
+    // Reject an inherited lease before touching a possibly inherited mutex.
+    if lease.check_process().is_ok()
+        && let Ok(mut held) = held.lock()
+    {
+        release_reservation(&mut held, lease.identity, || file.unlock());
+    }
+}
+
+fn release_reservation(
+    held: &mut BTreeSet<FileIdentity>,
+    identity: FileIdentity,
+    unlock: impl FnOnce() -> io::Result<()>,
+) {
+    if held.contains(&identity) && unlock().is_ok() {
+        held.remove(&identity);
     }
 }
 

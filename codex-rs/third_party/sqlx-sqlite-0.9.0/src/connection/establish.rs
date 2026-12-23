@@ -36,6 +36,7 @@ pub struct EstablishParams {
     busy_timeout: Duration,
     statement_cache_capacity: usize,
     log_settings: LogSettings,
+    lifetime_guards: Vec<crate::options::ConnectionLifetimeGuard>,
     #[cfg(feature = "load-extension")]
     extensions: IndexMap<CString, Option<CString>>,
     pub(crate) thread_name: String,
@@ -154,6 +155,7 @@ impl EstablishParams {
             busy_timeout: options.busy_timeout,
             statement_cache_capacity: options.statement_cache_capacity,
             log_settings: options.log_settings.clone(),
+            lifetime_guards: options.lifetime_guards.clone(),
             #[cfg(feature = "load-extension")]
             extensions,
             thread_name: (options.thread_name)(thread_id as u64),
@@ -164,7 +166,11 @@ impl EstablishParams {
     }
 
     pub(crate) fn establish(&self) -> Result<ConnectionState, Error> {
-        let mut handle = ConnectionHandle::open(&self.filename, self.open_flags)?;
+        let mut handle = ConnectionHandle::open(
+            &self.filename,
+            self.open_flags,
+            self.lifetime_guards.clone(),
+        )?;
 
         #[cfg(feature = "load-extension")]
         unsafe {

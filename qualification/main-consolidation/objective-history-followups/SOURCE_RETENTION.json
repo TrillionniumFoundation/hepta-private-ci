@@ -1,0 +1,1446 @@
+{
+  "schema": "objective-four-original-followup-retention/v1",
+  "integration_base": "058550509f9cfd467b41770a251cbac54438b76e",
+  "original_tip": "7a1bb2bcd1fbee7cb2db063a2bab42c177636d1e",
+  "original_nodes": [
+    {
+      "commit": "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+      "tree": "a3e718280a7e17b8c4a226a0232bf18c23fd3586",
+      "parents": [
+        "2be5fc052ae7b2e9fb08c68a3ae7e5a218ad37d5"
+      ],
+      "message": "fix(ci): preserve scoped native timeout diagnostics\n\nSet the scoped job budget to 75 minutes while explicitly retaining the executor's 3600-second bound. Keep dependency selection, locked tests, scope policy, always-upload handling and terminal gate unchanged. Retain the original failure and local validation evidence.\n\nThis workflow change intentionally receives full-repository CI under the existing policy.",
+      "raw": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/cohort-56883-objective-six-node-extension-static-v1/commits/d32e795f0d24df89fc57745f6fae70fbd0642eba.commit",
+        "bytes": 666,
+        "sha256": "142a41d4d64dbe1b712547fcd521932c4e2d812ade1b9edf8945a30173e236bb"
+      }
+    },
+    {
+      "commit": "93507b6847586016a68f8aa2db737e76790c95af",
+      "tree": "bc7c1d659b1c639fb243391cf500f4af513561c9",
+      "parents": [
+        "d32e795f0d24df89fc57745f6fae70fbd0642eba"
+      ],
+      "message": "fix(fleet): preserve release sealing across Darwin rename\n\nDarwin requires write access to a directory being renamed. Publish the staged name before sealing the root on Apple, then sync that root and its parent. Catalog resolution still rejects writable roots, including an interrupted installation; existing names are never overwritten.\n\nCanonicalize workspace fixtures on all platforms and assert the exact host admission result without a Clippy exemption. Extend the existing copy test to reject an unsealed final root and accept the identical release after sealing.\n\nCandidate validation before cloud CI: source and platform-owner review, git diff --check. Original macOS/Windows/Bazel gates must validate the new commit; no runtime success is claimed here.",
+      "raw": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/cohort-56883-objective-six-node-extension-static-v1/commits/93507b6847586016a68f8aa2db737e76790c95af.commit",
+        "bytes": 1017,
+        "sha256": "576cfe6b10551afc39b8468b7d34c5ec64a7c763f5a952617aab77b66bd71e1b"
+      }
+    },
+    {
+      "commit": "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1",
+      "tree": "18217334e9ef703f67b5cb96e851675033ea51eb",
+      "parents": [
+        "93507b6847586016a68f8aa2db737e76790c95af"
+      ],
+      "message": "test(hepta): align persistent fixtures with canonical owners\n\nCanonicalize reopened automation roots and bind memory grants to the\nsame PathUri identity that the admitted turn uses. Preserve all migration,\nrevocation and persisted-history assertions.\n\nUpdate supervisor integration tests and recovery documentation to the\nexisting durable main restart owner: exact attempt/pending state,\n250/500/1000 ms backoff, recovery preservation, and the complete budget\nexhaustion fault. No production API or restart policy changes.\n\nRetain Windows Git process-tree deadlines and assertions, and collect\nbounded wrapper output after readiness failure so the original cloud\nfailure can be diagnosed instead of losing PowerShell stderr.\n\nSource/dependency review and git diff --check passed. Real Rust format,\nowning tests and the original full platform/security CI remain required.",
+      "raw": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/cohort-56883-objective-six-node-extension-static-v1/commits/995b6fb9ef73ada7c3348b01deb28940a2c4a2d1.commit",
+        "bytes": 1126,
+        "sha256": "2b767ef836228bee8a7908c0fe99d6070475bd0e57ba8c0a601fd19a03c8376e"
+      }
+    },
+    {
+      "commit": "7a1bb2bcd1fbee7cb2db063a2bab42c177636d1e",
+      "tree": "28656daf41b8840bd0ad8d55acd0a1a551dfaae7",
+      "parents": [
+        "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1"
+      ],
+      "message": "Fix historical migration fixtures to use canonical SQLite config",
+      "raw": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/cohort-56883-objective-six-node-extension-static-v1/commits/7a1bb2bcd1fbee7cb2db063a2bab42c177636d1e.commit",
+        "bytes": 320,
+        "sha256": "142918fd87867b8e785946b4b2322ef4dcbaa1272a5fa0d1a1a042e160d52d5b"
+      }
+    }
+  ],
+  "original_path_versions": [
+    {
+      "path": ".github/workflows/blocking-ci.yml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "950849763e6cc2c3a0459af3fd746f68bce9e086",
+      "bytes": 8755,
+      "sha256": "948571f133ca44df83f97aa81045458ca5dbb74bd10bb675d557283fefda302f"
+    },
+    {
+      "path": ".github/workflows/blocking-ci.yml",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "bca6efff49c25a440bdada758c21504d034cff4c",
+      "bytes": 8778,
+      "sha256": "96eb7f9ea698ea353c757c3ba9f4a82a3ea448b45f676a208e09187748f4b9e3"
+    },
+    {
+      "path": "qualification/ci/scoped-native-timeout-2026-10-19.md",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "7ee7447d7386a8fe0ba3d87ed7121ab5cf130829",
+      "bytes": 4124,
+      "sha256": "01bee729542f83742b1d746c6351d5e957aeaa2ac57b50bef0c0551546c52c82"
+    },
+    {
+      "path": "qualification/ci/scoped-native-timeout-2026-10-19/ci-required-117680130373.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4918106715836bcef4d69fcf09253468f517d3cd",
+      "bytes": 18421,
+      "sha256": "a5c5366d87810ff93c2f8e6ce60339063fbcebde0e3bcd17608301868bd81191"
+    },
+    {
+      "path": "qualification/ci/scoped-native-timeout-2026-10-19/diagnosis.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "89b2858d652af0d7fe1a5a721d06343262c29a5f",
+      "bytes": 7277,
+      "sha256": "83066e5d44181bc3ffb480bd592eee17d4c5ab36545a37942720c3df7099374d"
+    },
+    {
+      "path": "qualification/ci/scoped-native-timeout-2026-10-19/fmt-receipt-02.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a0729d799fc89dcb6b65bdc55605fd8f61a100b8",
+      "bytes": 811,
+      "sha256": "ddb00e671979198592b4490e5b6eb3feb6f3de7fa48892f1a01fb0a8225b20d7"
+    },
+    {
+      "path": "qualification/ci/scoped-native-timeout-2026-10-19/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "869c54a0ad69e51e358e076ff754c968dbe458a7",
+      "bytes": 2074,
+      "sha256": "12d96ef93bc5eeed4057883082879862c5942d1d6885c6459c50b4e38f14ba1e"
+    },
+    {
+      "path": "qualification/ci/scoped-native-timeout-2026-10-19/source-and-fallback-observations.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "5b8739ab45585cb5477c42aa67d4c34e11a28577",
+      "bytes": 4225,
+      "sha256": "c48d5e23dd1dd50149026e4ed03fa7a1e498a16d5e9a773dbb8b3485d3b99a4c"
+    },
+    {
+      "path": "qualification/ci/scoped-native-timeout-2026-10-19/validation-01/actionlint-version.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4f689b41e26bf40b7f6b5493e046df51a33d92f2",
+      "bytes": 95,
+      "sha256": "9d34cdaec053c6005199c08f2bac628bd8c087303faa26fd8ab58c3e22216ff5"
+    },
+    {
+      "path": "qualification/ci/scoped-native-timeout-2026-10-19/validation-01/actionlint.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "qualification/ci/scoped-native-timeout-2026-10-19/validation-01/python-tests.log",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c700618ff1b17dabce1716ba970d5b0e433d9292",
+      "bytes": 11451,
+      "sha256": "3eb98c93ef57321f451d1d385c12093f638cffdea2fd659b856570aba7f06498"
+    },
+    {
+      "path": "qualification/ci/scoped-native-timeout-2026-10-19/validation-01/receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "6062eb606aa657d3007360fda51940cd2de91ac4",
+      "bytes": 5717,
+      "sha256": "5ce3f40c980f5c055401306e5306bda407c0a5216f22dc10946790e2075cbcbf"
+    },
+    {
+      "path": "qualification/ci/scoped-native-timeout-2026-10-19/validation-01/static-workflow-validation.json",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "8a2b29ca74bb27fcd92628017c45c197f280bb38",
+      "bytes": 830,
+      "sha256": "633bf1f21434ccf83473f48df39d970827f519943917dcee0fa1baa3be5a7fb6"
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/authority_port.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "55e117dafe84709451a638bb8f6bafa41c38bd5a",
+      "bytes": 10225,
+      "sha256": "72b4e86e8adfcdff4edc62507458e64da8489dd7be4dd476c91638777ef4eb83"
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/authority_port.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9d3fd10ef3e1a41b5fdc38a73d59461670b8fb3a",
+      "bytes": 10244,
+      "sha256": "4284ad49a1ebbc2ae30231901e4843d0ec61c4e944fd47a550ce653c9a6644c8"
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/registry_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "d462cc845a448c802d32e56ab2de00ee3249ee11",
+      "bytes": 11736,
+      "sha256": "46365d1b8f403c6171814040a73cdff8aed5aeae22d65fad2165d89b3b84a7d9"
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/registry_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "4d5377c086c63f41d68535d9b6130fa330b3672b",
+      "bytes": 11751,
+      "sha256": "461c2479e3cdc4bc16164bbbab334599195f371ffff2eca291b586fe169e3e57"
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/release.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "47d2d1304e6b9ab774dc82f01664a9e4982fa8bd",
+      "bytes": 48554,
+      "sha256": "5cc3c0e86b1e5d9bd1c3e76a6b35a9c3649fb7b01ef544cd32e9fd26dbac2d49"
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/release.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "35a471e44779a38fad10790ebf49a563e917ea00",
+      "bytes": 48933,
+      "sha256": "b6ead6e48aee25e45f9fe8a79a9617b07967562a6a9d23008bdcc3bd941d4a0a"
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/release_copy_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b3346a70a496bd0de9b41e95fcddb29468fbd89d",
+      "bytes": 1628,
+      "sha256": "65a7b7756c6f9c9abf51f0f49f796632f5fafdf0812990635a72248ddb273f49"
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/release_copy_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "ee819ce87cab8ec9559cbae9a9abace90beb1a8a",
+      "bytes": 2227,
+      "sha256": "267abb28e623b4570609d07fe5b952745768bcf2ed51b4d828f4346395164b0d"
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "61b143142015b17924d9f2804714fb9968b2e9a6",
+      "bytes": 54709,
+      "sha256": "9d1fab18becbfbbcbca8f02b6bab72b58b41c55f5822a9a77560c2ae5c7d3c68"
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "0745c95248d58672fb6bdc0056daab7edf63b8ac",
+      "bytes": 54890,
+      "sha256": "90eb065504818a868ba2e928d9e70557f51e6dfb2655cc2a1e1e730bc0889789"
+    },
+    {
+      "path": "codex-rs/git-utils/src/git_process_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "1640d626680ed7e2eab9e97f2115f7f27dabdf2f",
+      "bytes": 5790,
+      "sha256": "eae41fae1cd9a4811fbef35f74b49d33c256efb46b814e4e56889da24d541297"
+    },
+    {
+      "path": "codex-rs/git-utils/src/git_process_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "9579337e73bdc6843b988627ac3a9a171c07fb63",
+      "bytes": 7193,
+      "sha256": "6c66af9c12a1df39912e3b5cfb79739a1835efd1a33495ccc66662707c0f91f9"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/migration_convergence_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "b2a68028afd8cc636b7b6a5a324f17ebf92d6bcc",
+      "bytes": 7697,
+      "sha256": "4897cf6645ec4cb49f383c4f3d577ccb3db7d67f5f410387294b012822af067a"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/migration_convergence_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "c0cc00878dbd70806da20b8106e8228c1696d5a9",
+      "bytes": 7856,
+      "sha256": "000b4e877113e86cd10363a23c4ee4d4b2f52519c02933c2376bcae0671d3f71"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/restart_budget.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "eefe955d392c6a2e0d0ecabfdd4c9a67df0502ab",
+      "bytes": 8935,
+      "sha256": "79a1801d82edc8179022347e0c52340dff09912e6fabb22f17e0978b5978a288"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/restart_budget.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a9c0d98eecfcdc24166b2e3ebd9c7f7438daa28d",
+      "bytes": 10606,
+      "sha256": "ed450b9eca326a213ff4c4dd1d7a73de6ea608f978a2def070143a5e181b9fe7"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/restart_budget_recovery.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "e9e079316e42b20a09c259217ec9ff68e03d6ae4",
+      "bytes": 10613,
+      "sha256": "7f98a1d45e5d0dabf53dd58f65e05f412f7702c42a3348c4134da65d4f41676a"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/restart_budget_recovery.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "76225720fcf02b8219fcac494b77d4d63f3d3812",
+      "bytes": 13804,
+      "sha256": "8452475fea90ba05eff45e23a2a60390aa6185e33b78c3a22de1470f9361a6b0"
+    },
+    {
+      "path": "docs/modules/runtime.supervisor/RECOVERY_AND_QUALIFICATION.md",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a880558016f4b937b9db3dadf98124339dc05e59",
+      "bytes": 12043,
+      "sha256": "36ea7b56165d93275388987f70e564dc196e29a54a77a6ff2bc10d7e745e5205"
+    },
+    {
+      "path": "docs/modules/runtime.supervisor/RECOVERY_AND_QUALIFICATION.md",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "63ecbbd15eb92b3574e362d8dcbbe3a94eb0eaaf",
+      "bytes": 14223,
+      "sha256": "592c709729b47044bcb6c628b7d121a74842d93360cdedee32d0b2f92d591a36"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/migration_convergence_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "01cd749c76505d140267aba79cf7eaff3e222ab0",
+      "bytes": 8236,
+      "sha256": "208221dba762571639e28fbb6ede94788b2c2d6b971c01728929158968f2bfa1"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_schema_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "a4fc6bb49263bd7b03f4d92810ed182ec32355f9",
+      "bytes": 2055,
+      "sha256": "8ec9da5ef03e57e3625016b8057269acd51dc92295fe28e784f467cde49d293f"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_schema_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "oid": "93fb8b86ba6570ef64f0f545cc77cb4e45a7e128",
+      "bytes": 2310,
+      "sha256": "451bf175f2d3904629d70c88f2ecb3aabc469fc32faeb169c0e29afbba883181"
+    }
+  ],
+  "path_dispositions": [
+    {
+      "path": ".github/workflows/blocking-ci.yml",
+      "current": {
+        "mode": "100644",
+        "oid": "add2351a15a507748aa64915249e8eeb691125b0"
+      },
+      "terminal": {
+        "mode": "100644",
+        "oid": "bca6efff49c25a440bdada758c21504d034cff4c"
+      },
+      "original_versions": [
+        {
+          "mode": "100644",
+          "oid": "950849763e6cc2c3a0459af3fd746f68bce9e086",
+          "bytes": 8755,
+          "sha256": "948571f133ca44df83f97aa81045458ca5dbb74bd10bb675d557283fefda302f",
+          "occurrences": [
+            [
+              "2be5fc052ae7b2e9fb08c68a3ae7e5a218ad37d5",
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "before"
+            ]
+          ]
+        },
+        {
+          "mode": "100644",
+          "oid": "bca6efff49c25a440bdada758c21504d034cff4c",
+          "bytes": 8778,
+          "sha256": "96eb7f9ea698ea353c757c3ba9f4a82a3ea448b45f676a208e09187748f4b9e3",
+          "occurrences": [
+            [
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "after"
+            ]
+          ]
+        }
+      ],
+      "disposition": "KEEP_CURRENT_WORKFLOW; retain original workflow versions only in history",
+      "reason": "The original 75-minute outer / 3600-second inner override repaired the old single-lane mismatch. Current sharded lanes deliberately use 120/6600 seconds on the private/full shard and 40/1800 on other lanes, retain failed-command evidence, and keep required fan-in strict. Replacing current with the old workflow would remove subsequent CI/Windows/sharding behavior.",
+      "limitation": "No equivalence of platform coverage or hosted outcome is claimed. The old cancellation remains failure/unknown native phase."
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+      "current": {
+        "mode": "100644",
+        "oid": "b9739d4bd42bbe819c53904dfde6482a32bd6eb7"
+      },
+      "terminal": {
+        "mode": "100644",
+        "oid": "0745c95248d58672fb6bdc0056daab7edf63b8ac"
+      },
+      "original_versions": [
+        {
+          "mode": "100644",
+          "oid": "61b143142015b17924d9f2804714fb9968b2e9a6",
+          "bytes": 54709,
+          "sha256": "9d1fab18becbfbbcbca8f02b6bab72b58b41c55f5822a9a77560c2ae5c7d3c68",
+          "occurrences": [
+            [
+              "93507b6847586016a68f8aa2db737e76790c95af",
+              "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1",
+              "before"
+            ]
+          ]
+        },
+        {
+          "mode": "100644",
+          "oid": "0745c95248d58672fb6bdc0056daab7edf63b8ac",
+          "bytes": 54890,
+          "sha256": "90eb065504818a868ba2e928d9e70557f51e6dfb2655cc2a1e1e730bc0889789",
+          "occurrences": [
+            [
+              "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1",
+              "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1",
+              "after"
+            ]
+          ]
+        }
+      ],
+      "disposition": "KEEP_CURRENT; canonical fixture semantics retained",
+      "reason": "Original 995 only changed fixture source identity. Current fixture canonicalizes the fleet root, obtains the native form of the validated PathUri workspace, asserts it is absolute, and grants against the same workspace identity. Original revocation/physical-send assertions remain; current V4 partial coverage and final-use checks remain.",
+      "limitation": "The path is a large live module, not a historical fixture to overwrite. No network or revocation scenario was run."
+    },
+    {
+      "path": "codex-rs/git-utils/src/git_process_tests.rs",
+      "current": {
+        "mode": "100644",
+        "oid": "845293509d5fe580355064ec0aa1c11f7b70258b"
+      },
+      "terminal": {
+        "mode": "100644",
+        "oid": "9579337e73bdc6843b988627ac3a9a171c07fb63"
+      },
+      "original_versions": [
+        {
+          "mode": "100644",
+          "oid": "1640d626680ed7e2eab9e97f2115f7f27dabdf2f",
+          "bytes": 5790,
+          "sha256": "eae41fae1cd9a4811fbef35f74b49d33c256efb46b814e4e56889da24d541297",
+          "occurrences": [
+            [
+              "93507b6847586016a68f8aa2db737e76790c95af",
+              "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1",
+              "before"
+            ]
+          ]
+        },
+        {
+          "mode": "100644",
+          "oid": "9579337e73bdc6843b988627ac3a9a171c07fb63",
+          "bytes": 7193,
+          "sha256": "6c66af9c12a1df39912e3b5cfb79739a1835efd1a33495ccc66662707c0f91f9",
+          "occurrences": [
+            [
+              "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1",
+              "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1",
+              "after"
+            ]
+          ]
+        }
+      ],
+      "disposition": "KEEP_CURRENT; explicitly non-equivalent historical diagnostics",
+      "reason": "Current uses native ignored-test-binary parent/child roles instead of shell/PowerShell quoting. It preserves timeout/process containment assertions, bounded readiness wait, early wrapper-exit observation and drops the containment guard on failed readiness. Original 995 bounded post-cleanup stdout/stderr collection is absent.",
+      "limitation": "Keep original verbose diagnostic branch in native history. This is not an exact preservation of diagnostic output or proof of Windows containment; no subprocess fixture was executed."
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/migration_convergence_tests.rs",
+      "current": {
+        "mode": "100644",
+        "oid": "38e6848a1db05baf7a5c92e82a19b5dff3a13852"
+      },
+      "terminal": {
+        "mode": "100644",
+        "oid": "01cd749c76505d140267aba79cf7eaff3e222ab0"
+      },
+      "original_versions": [
+        {
+          "mode": "100644",
+          "oid": "b2a68028afd8cc636b7b6a5a324f17ebf92d6bcc",
+          "bytes": 7697,
+          "sha256": "4897cf6645ec4cb49f383c4f3d577ccb3db7d67f5f410387294b012822af067a",
+          "occurrences": [
+            [
+              "93507b6847586016a68f8aa2db737e76790c95af",
+              "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1",
+              "before"
+            ]
+          ]
+        },
+        {
+          "mode": "100644",
+          "oid": "c0cc00878dbd70806da20b8106e8228c1696d5a9",
+          "bytes": 7856,
+          "sha256": "000b4e877113e86cd10363a23c4ee4d4b2f52519c02933c2376bcae0671d3f71",
+          "occurrences": [
+            [
+              "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1",
+              "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1",
+              "after"
+            ],
+            [
+              "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1",
+              "7a1bb2bcd1fbee7cb2db063a2bab42c177636d1e",
+              "before"
+            ]
+          ]
+        },
+        {
+          "mode": "100644",
+          "oid": "01cd749c76505d140267aba79cf7eaff3e222ab0",
+          "bytes": 8236,
+          "sha256": "208221dba762571639e28fbb6ede94788b2c2d6b971c01728929158968f2bfa1",
+          "occurrences": [
+            [
+              "7a1bb2bcd1fbee7cb2db063a2bab42c177636d1e",
+              "7a1bb2bcd1fbee7cb2db063a2bab42c177636d1e",
+              "after"
+            ]
+          ]
+        }
+      ],
+      "disposition": "KEEP_CURRENT; canonical durable SQLite setup retained",
+      "reason": "Canonical TempDir lifetime is retained; SqliteConfig::new_for_testing with AbsolutePathBuf opens the durable evidence pool. Tuple order is now (pool, TempDir), and all original callers are adapted consistently. Original migration/checksum/rebind/reopen assertions remain, with additional current isolation and Circuit V2 controls.",
+      "limitation": "Do not revert to the donor raw in-memory/URL pool or overwrite additional current tests. No SQLite test executed."
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/authority_port.rs",
+      "current": {
+        "mode": "100644",
+        "oid": "73990a4ddee7762c811a5b6681b2b150be24b408"
+      },
+      "terminal": {
+        "mode": "100644",
+        "oid": "9d3fd10ef3e1a41b5fdc38a73d59461670b8fb3a"
+      },
+      "original_versions": [
+        {
+          "mode": "100644",
+          "oid": "55e117dafe84709451a638bb8f6bafa41c38bd5a",
+          "bytes": 10225,
+          "sha256": "72b4e86e8adfcdff4edc62507458e64da8489dd7be4dd476c91638777ef4eb83",
+          "occurrences": [
+            [
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "93507b6847586016a68f8aa2db737e76790c95af",
+              "before"
+            ]
+          ]
+        },
+        {
+          "mode": "100644",
+          "oid": "9d3fd10ef3e1a41b5fdc38a73d59461670b8fb3a",
+          "bytes": 10244,
+          "sha256": "4284ad49a1ebbc2ae30231901e4843d0ec61c4e944fd47a550ce653c9a6644c8",
+          "occurrences": [
+            [
+              "93507b6847586016a68f8aa2db737e76790c95af",
+              "93507b6847586016a68f8aa2db737e76790c95af",
+              "after"
+            ]
+          ]
+        }
+      ],
+      "disposition": "KEEP_CURRENT; canonical workspace fixture retained",
+      "reason": "Current tests preserve canonical workspace binding and propagate fixture errors through Result. Current production authorization uses the trusted witness verification time, rejects future requested times and prevents an earlier supplied time from extending authority.",
+      "limitation": "The donor fixture panic style is not the current owner contract. Preserve current production authorization checks; no authorization/denial control executed."
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/registry_tests.rs",
+      "current": {
+        "mode": "100644",
+        "oid": "e00f8da44f59d977fbe8c534497d3760b58c2712"
+      },
+      "terminal": {
+        "mode": "100644",
+        "oid": "4d5377c086c63f41d68535d9b6130fa330b3672b"
+      },
+      "original_versions": [
+        {
+          "mode": "100644",
+          "oid": "d462cc845a448c802d32e56ab2de00ee3249ee11",
+          "bytes": 11736,
+          "sha256": "46365d1b8f403c6171814040a73cdff8aed5aeae22d65fad2165d89b3b84a7d9",
+          "occurrences": [
+            [
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "93507b6847586016a68f8aa2db737e76790c95af",
+              "before"
+            ]
+          ]
+        },
+        {
+          "mode": "100644",
+          "oid": "4d5377c086c63f41d68535d9b6130fa330b3672b",
+          "bytes": 11751,
+          "sha256": "461c2479e3cdc4bc16164bbbab334599195f371ffff2eca291b586fe169e3e57",
+          "occurrences": [
+            [
+              "93507b6847586016a68f8aa2db737e76790c95af",
+              "93507b6847586016a68f8aa2db737e76790c95af",
+              "after"
+            ]
+          ]
+        }
+      ],
+      "disposition": "KEEP_CURRENT; canonical workspace assertions retained",
+      "reason": "Current registry fixture canonicalizes once and checks the exact admitted host binding. The original pairwise conflict oracle remains, with current additional private-owner/platform controls.",
+      "limitation": "No claim that source availability proves platform execution."
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/release.rs",
+      "current": {
+        "mode": "100644",
+        "oid": "1bd64c901003538f3530022b485d1512dbe9818c"
+      },
+      "terminal": {
+        "mode": "100644",
+        "oid": "35a471e44779a38fad10790ebf49a563e917ea00"
+      },
+      "original_versions": [
+        {
+          "mode": "100644",
+          "oid": "47d2d1304e6b9ab774dc82f01664a9e4982fa8bd",
+          "bytes": 48554,
+          "sha256": "5cc3c0e86b1e5d9bd1c3e76a6b35a9c3649fb7b01ef544cd32e9fd26dbac2d49",
+          "occurrences": [
+            [
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "93507b6847586016a68f8aa2db737e76790c95af",
+              "before"
+            ]
+          ]
+        },
+        {
+          "mode": "100644",
+          "oid": "35a471e44779a38fad10790ebf49a563e917ea00",
+          "bytes": 48933,
+          "sha256": "b6ead6e48aee25e45f9fe8a79a9617b07967562a6a9d23008bdcc3bd941d4a0a",
+          "occurrences": [
+            [
+              "93507b6847586016a68f8aa2db737e76790c95af",
+              "93507b6847586016a68f8aa2db737e76790c95af",
+              "after"
+            ]
+          ]
+        }
+      ],
+      "disposition": "KEEP_CURRENT; Darwin publish-before-seal retained and strengthened",
+      "reason": "Current Apple path delegates to descriptor-held Publication: private stage handle plus catalog handle, exact device/inode/owner checks, exclusive rename, exact final identity, full content revalidation, seal via retained handle and stage/catalog synchronization. Resolver rejects writable/unsealed roots; no overwrite fallback is introduced.",
+      "limitation": "The current non-Unix directory synchronization helper remains a platform limitation. Source review of the Apple/Linux test seam is not a macOS runtime receipt."
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/release_copy_tests.rs",
+      "current": {
+        "mode": "100644",
+        "oid": "0b3d3a2054fe4d29e6bd4dbd2105db566ada00f3"
+      },
+      "terminal": {
+        "mode": "100644",
+        "oid": "ee819ce87cab8ec9559cbae9a9abace90beb1a8a"
+      },
+      "original_versions": [
+        {
+          "mode": "100644",
+          "oid": "b3346a70a496bd0de9b41e95fcddb29468fbd89d",
+          "bytes": 1628,
+          "sha256": "65a7b7756c6f9c9abf51f0f49f796632f5fafdf0812990635a72248ddb273f49",
+          "occurrences": [
+            [
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "93507b6847586016a68f8aa2db737e76790c95af",
+              "before"
+            ]
+          ]
+        },
+        {
+          "mode": "100644",
+          "oid": "ee819ce87cab8ec9559cbae9a9abace90beb1a8a",
+          "bytes": 2227,
+          "sha256": "267abb28e623b4570609d07fe5b952745768bcf2ed51b4d828f4346395164b0d",
+          "occurrences": [
+            [
+              "93507b6847586016a68f8aa2db737e76790c95af",
+              "93507b6847586016a68f8aa2db737e76790c95af",
+              "after"
+            ]
+          ]
+        }
+      ],
+      "disposition": "KEEP_CURRENT; original intent covered by current split controls",
+      "reason": "Current normal copy retains source bytes and publishes an immutable release. The unsealed-root scenario now has a dedicated test checking admission rejection, nonreplacement across reopen and unchanged registry/source bytes, with read-only-source positive coverage retained.",
+      "limitation": "Original negative/mixed test source is preserved in its native versions; no control was run and not every control body is byte-identical."
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_schema_tests.rs",
+      "current": {
+        "mode": "100644",
+        "oid": "48f7c2f044958768620bfb5fea988445f9bfbb57"
+      },
+      "terminal": {
+        "mode": "100644",
+        "oid": "93fb8b86ba6570ef64f0f545cc77cb4e45a7e128"
+      },
+      "original_versions": [
+        {
+          "mode": "100644",
+          "oid": "a4fc6bb49263bd7b03f4d92810ed182ec32355f9",
+          "bytes": 2055,
+          "sha256": "8ec9da5ef03e57e3625016b8057269acd51dc92295fe28e784f467cde49d293f",
+          "occurrences": [
+            [
+              "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1",
+              "7a1bb2bcd1fbee7cb2db063a2bab42c177636d1e",
+              "before"
+            ]
+          ]
+        },
+        {
+          "mode": "100644",
+          "oid": "93fb8b86ba6570ef64f0f545cc77cb4e45a7e128",
+          "bytes": 2310,
+          "sha256": "451bf175f2d3904629d70c88f2ecb3aabc469fc32faeb169c0e29afbba883181",
+          "occurrences": [
+            [
+              "7a1bb2bcd1fbee7cb2db063a2bab42c177636d1e",
+              "7a1bb2bcd1fbee7cb2db063a2bab42c177636d1e",
+              "after"
+            ]
+          ]
+        }
+      ],
+      "disposition": "KEEP_CURRENT; canonical SQLite fixture retained",
+      "reason": "The original schema fixture now uses canonical SqliteConfig durable evidence configuration. Original compiled-schema comparison and weak-trigger oracle remain; additional current batched lookup controls remain.",
+      "limitation": "Do not remove current tests or change the canonical owner configuration; no schema/negative fixture run."
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/restart_budget.rs",
+      "current": {
+        "mode": "100644",
+        "oid": "c90d009b7bbdb9ba6d754ac55f12489c5b7c288b"
+      },
+      "terminal": {
+        "mode": "100644",
+        "oid": "a9c0d98eecfcdc24166b2e3ebd9c7f7438daa28d"
+      },
+      "original_versions": [
+        {
+          "mode": "100644",
+          "oid": "eefe955d392c6a2e0d0ecabfdd4c9a67df0502ab",
+          "bytes": 8935,
+          "sha256": "79a1801d82edc8179022347e0c52340dff09912e6fabb22f17e0978b5978a288",
+          "occurrences": [
+            [
+              "93507b6847586016a68f8aa2db737e76790c95af",
+              "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1",
+              "before"
+            ]
+          ]
+        },
+        {
+          "mode": "100644",
+          "oid": "a9c0d98eecfcdc24166b2e3ebd9c7f7438daa28d",
+          "bytes": 10606,
+          "sha256": "ed450b9eca326a213ff4c4dd1d7a73de6ea608f978a2def070143a5e181b9fe7",
+          "occurrences": [
+            [
+              "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1",
+              "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1",
+              "after"
+            ]
+          ]
+        }
+      ],
+      "disposition": "KEEP_CURRENT; historical intermediate observations explicitly partial",
+      "reason": "Current controlled driver still checks 250/500/1000 ms backoff, four total spawns, exhaustion and no subsequent automatic restart. It now checks exact AutomaticRestartQueued event cardinality and current AutomaticRestartBudgetExhausted. Original 995 per-step disk JSON attempts/pending projections and queued inactive observation are not all present.",
+      "limitation": "Do not call the original control fully equivalent. Preserve original source/version in history. The current complete typed fault content is checked via fields rather than the donor whole TickReport equality. Do not reintroduce the donor obsolete claim that automatic events are not emitted."
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/restart_budget_recovery.rs",
+      "current": {
+        "mode": "100644",
+        "oid": "e8e468b6198fb575abaea1519d0b9c9c38eb058b"
+      },
+      "terminal": {
+        "mode": "100644",
+        "oid": "76225720fcf02b8219fcac494b77d4d63f3d3812"
+      },
+      "original_versions": [
+        {
+          "mode": "100644",
+          "oid": "e9e079316e42b20a09c259217ec9ff68e03d6ae4",
+          "bytes": 10613,
+          "sha256": "7f98a1d45e5d0dabf53dd58f65e05f412f7702c42a3348c4134da65d4f41676a",
+          "occurrences": [
+            [
+              "93507b6847586016a68f8aa2db737e76790c95af",
+              "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1",
+              "before"
+            ]
+          ]
+        },
+        {
+          "mode": "100644",
+          "oid": "76225720fcf02b8219fcac494b77d4d63f3d3812",
+          "bytes": 13804,
+          "sha256": "8452475fea90ba05eff45e23a2a60390aa6185e33b78c3a22de1470f9361a6b0",
+          "occurrences": [
+            [
+              "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1",
+              "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1",
+              "after"
+            ]
+          ]
+        }
+      ],
+      "disposition": "KEEP_CURRENT; historical intermediate observations explicitly partial",
+      "reason": "Current retains controlled adoption/repeated recovery/backoff/exhaustion and adds two further exhausted recoveries, unchanged exact journal bytes and refusal to create an additional restart. It directly checks schema 2 / main.attempts 3 / main.pending false at exhaustion. Original intermediate disk projections, first 249 ms boundary observation and some intermediate active snapshots are absent.",
+      "limitation": "Keep the original detailed observations as native source history and disclose their absence. Existing stronger final-state controls do not prove those intermediate assertions, and these are fake-driver scenarios rather than physical daemon-crash receipts."
+    },
+    {
+      "path": "docs/modules/runtime.supervisor/RECOVERY_AND_QUALIFICATION.md",
+      "current": {
+        "mode": "100644",
+        "oid": "a880558016f4b937b9db3dadf98124339dc05e59"
+      },
+      "terminal": {
+        "mode": "100644",
+        "oid": "63ecbbd15eb92b3574e362d8dcbbe3a94eb0eaaf"
+      },
+      "original_versions": [
+        {
+          "mode": "100644",
+          "oid": "a880558016f4b937b9db3dadf98124339dc05e59",
+          "bytes": 12043,
+          "sha256": "36ea7b56165d93275388987f70e564dc196e29a54a77a6ff2bc10d7e745e5205",
+          "occurrences": [
+            [
+              "93507b6847586016a68f8aa2db737e76790c95af",
+              "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1",
+              "before"
+            ]
+          ]
+        },
+        {
+          "mode": "100644",
+          "oid": "63ecbbd15eb92b3574e362d8dcbbe3a94eb0eaaf",
+          "bytes": 14223,
+          "sha256": "592c709729b47044bcb6c628b7d121a74842d93360cdedee32d0b2f92d591a36",
+          "occurrences": [
+            [
+              "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1",
+              "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1",
+              "after"
+            ]
+          ]
+        }
+      ],
+      "disposition": "DOC_ONLY_CURRENT_ADAPTATION_PROPOSED",
+      "reason": "Current first section incorrectly says an explicit restart/new release resets the main budget, startup/missing-child recovery always creates a new automatic claim, the pending deadline is not durable, and both domains use one fixed policy. Donor 995 corrected several of these but incorrectly for current code says AutomaticRestart* events are not emitted. Proposed three exact text edits describe current main/companion contracts and both current fixture identities without changing code.",
+      "limitation": "Root review/application and current source gates remain pending. Sections 2/3/5/6/8 and all unrelated text are unchanged; their existing operational statements are not newly certified by this limited doc correction."
+    },
+    {
+      "path": "qualification/ci/scoped-native-timeout-2026-10-19.md",
+      "current": null,
+      "terminal": {
+        "mode": "100644",
+        "oid": "7ee7447d7386a8fe0ba3d87ed7121ab5cf130829"
+      },
+      "original_versions": [
+        {
+          "mode": "100644",
+          "oid": "7ee7447d7386a8fe0ba3d87ed7121ab5cf130829",
+          "bytes": 4124,
+          "sha256": "01bee729542f83742b1d746c6351d5e957aeaa2ac57b50bef0c0551546c52c82",
+          "occurrences": [
+            [
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "after"
+            ]
+          ]
+        }
+      ],
+      "disposition": "RETAIN_EXACT_NATIVE_HISTORY; HEAD restoration not applied",
+      "reason": "Selected diagnosis narrative: cancelled old scoped run, missing raw job log/artifacts, bounded timeout interpretation, local Python checks and no hosted rerun.",
+      "limitation": "Current HEAD path is absent. Prefer native original parent + bounded exact retention index; any HEAD placement needs explicit root path disposition. Generic CI may still run for a newly added index, but does not execute this old evidence. Old failure/unknown/test timing remain unchanged."
+    },
+    {
+      "path": "qualification/ci/scoped-native-timeout-2026-10-19/ci-required-117680130373.log",
+      "current": null,
+      "terminal": {
+        "mode": "100644",
+        "oid": "4918106715836bcef4d69fcf09253468f517d3cd"
+      },
+      "original_versions": [
+        {
+          "mode": "100644",
+          "oid": "4918106715836bcef4d69fcf09253468f517d3cd",
+          "bytes": 18421,
+          "sha256": "a5c5366d87810ff93c2f8e6ce60339063fbcebde0e3bcd17608301868bd81191",
+          "occurrences": [
+            [
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "after"
+            ]
+          ]
+        }
+      ],
+      "disposition": "RETAIN_EXACT_NATIVE_HISTORY; HEAD restoration not applied",
+      "reason": "Original required fan-in log records merge/source identities and rejection of cancelled hepta-scoped with exit 1, not native compiler/test success.",
+      "limitation": "Current HEAD path is absent. Prefer native original parent + bounded exact retention index; any HEAD placement needs explicit root path disposition. Generic CI may still run for a newly added index, but does not execute this old evidence. Old failure/unknown/test timing remain unchanged."
+    },
+    {
+      "path": "qualification/ci/scoped-native-timeout-2026-10-19/diagnosis.json",
+      "current": null,
+      "terminal": {
+        "mode": "100644",
+        "oid": "89b2858d652af0d7fe1a5a721d06343262c29a5f"
+      },
+      "original_versions": [
+        {
+          "mode": "100644",
+          "oid": "89b2858d652af0d7fe1a5a721d06343262c29a5f",
+          "bytes": 7277,
+          "sha256": "83066e5d44181bc3ffb480bd592eee17d4c5ab36545a37942720c3df7099374d",
+          "occurrences": [
+            [
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "after"
+            ]
+          ]
+        }
+      ],
+      "disposition": "RETAIN_EXACT_NATIVE_HISTORY; HEAD restoration not applied",
+      "reason": "Structured original run/job IDs, 2700-second cancellation, terminal native phase UNKNOWN, zero artifact records, 404 BlobNotFound and annotation retrieval limits; old local-only validation.",
+      "limitation": "Current HEAD path is absent. Prefer native original parent + bounded exact retention index; any HEAD placement needs explicit root path disposition. Generic CI may still run for a newly added index, but does not execute this old evidence. Old failure/unknown/test timing remain unchanged."
+    },
+    {
+      "path": "qualification/ci/scoped-native-timeout-2026-10-19/fmt-receipt-02.json",
+      "current": null,
+      "terminal": {
+        "mode": "100644",
+        "oid": "a0729d799fc89dcb6b65bdc55605fd8f61a100b8"
+      },
+      "original_versions": [
+        {
+          "mode": "100644",
+          "oid": "a0729d799fc89dcb6b65bdc55605fd8f61a100b8",
+          "bytes": 811,
+          "sha256": "ddb00e671979198592b4490e5b6eb3feb6f3de7fa48892f1a01fb0a8225b20d7",
+          "occurrences": [
+            [
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "after"
+            ]
+          ]
+        }
+      ],
+      "disposition": "RETAIN_EXACT_NATIVE_HISTORY; HEAD restoration not applied",
+      "reason": "Second formatter after an EOF whitespace correction records no owned formatting and tests_rerun_after_fmt=false; not a Rust formatter qualification.",
+      "limitation": "Current HEAD path is absent. Prefer native original parent + bounded exact retention index; any HEAD placement needs explicit root path disposition. Generic CI may still run for a newly added index, but does not execute this old evidence. Old failure/unknown/test timing remain unchanged."
+    },
+    {
+      "path": "qualification/ci/scoped-native-timeout-2026-10-19/manifest.json",
+      "current": null,
+      "terminal": {
+        "mode": "100644",
+        "oid": "869c54a0ad69e51e358e076ff754c968dbe458a7"
+      },
+      "original_versions": [
+        {
+          "mode": "100644",
+          "oid": "869c54a0ad69e51e358e076ff754c968dbe458a7",
+          "bytes": 2074,
+          "sha256": "12d96ef93bc5eeed4057883082879862c5942d1d6885c6459c50b4e38f14ba1e",
+          "occurrences": [
+            [
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "after"
+            ]
+          ]
+        }
+      ],
+      "disposition": "RETAIN_EXACT_NATIVE_HISTORY; HEAD restoration not applied",
+      "reason": "Selected retained set of nine exact file/hash/byte rows; all nine independently match original Git bytes. This is not the entire transient work directory.",
+      "limitation": "Current HEAD path is absent. Prefer native original parent + bounded exact retention index; any HEAD placement needs explicit root path disposition. Generic CI may still run for a newly added index, but does not execute this old evidence. Old failure/unknown/test timing remain unchanged."
+    },
+    {
+      "path": "qualification/ci/scoped-native-timeout-2026-10-19/source-and-fallback-observations.json",
+      "current": null,
+      "terminal": {
+        "mode": "100644",
+        "oid": "5b8739ab45585cb5477c42aa67d4c34e11a28577"
+      },
+      "original_versions": [
+        {
+          "mode": "100644",
+          "oid": "5b8739ab45585cb5477c42aa67d4c34e11a28577",
+          "bytes": 4225,
+          "sha256": "c48d5e23dd1dd50149026e4ed03fa7a1e498a16d5e9a773dbb8b3485d3b99a4c",
+          "occurrences": [
+            [
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "after"
+            ]
+          ]
+        }
+      ],
+      "disposition": "RETAIN_EXACT_NATIVE_HISTORY; HEAD restoration not applied",
+      "reason": "Original fixed-source URLs/timestamps and blocked connector read; optional cancellation explanation is a documented inference, not direct job evidence or a current availability assertion.",
+      "limitation": "Current HEAD path is absent. Prefer native original parent + bounded exact retention index; any HEAD placement needs explicit root path disposition. Generic CI may still run for a newly added index, but does not execute this old evidence. Old failure/unknown/test timing remain unchanged."
+    },
+    {
+      "path": "qualification/ci/scoped-native-timeout-2026-10-19/validation-01/actionlint-version.log",
+      "current": null,
+      "terminal": {
+        "mode": "100644",
+        "oid": "4f689b41e26bf40b7f6b5493e046df51a33d92f2"
+      },
+      "original_versions": [
+        {
+          "mode": "100644",
+          "oid": "4f689b41e26bf40b7f6b5493e046df51a33d92f2",
+          "bytes": 95,
+          "sha256": "9d34cdaec053c6005199c08f2bac628bd8c087303faa26fd8ab58c3e22216ff5",
+          "occurrences": [
+            [
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "after"
+            ]
+          ]
+        }
+      ],
+      "disposition": "RETAIN_EXACT_NATIVE_HISTORY; HEAD restoration not applied",
+      "reason": "Original actionlint 1.7.12 version text only.",
+      "limitation": "Current HEAD path is absent. Prefer native original parent + bounded exact retention index; any HEAD placement needs explicit root path disposition. Generic CI may still run for a newly added index, but does not execute this old evidence. Old failure/unknown/test timing remain unchanged."
+    },
+    {
+      "path": "qualification/ci/scoped-native-timeout-2026-10-19/validation-01/actionlint.log",
+      "current": null,
+      "terminal": {
+        "mode": "100644",
+        "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "original_versions": [
+        {
+          "mode": "100644",
+          "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "occurrences": [
+            [
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "after"
+            ]
+          ]
+        }
+      ],
+      "disposition": "RETAIN_EXACT_NATIVE_HISTORY; HEAD restoration not applied",
+      "reason": "Original zero-byte log plus receipt exit 0; empty bytes alone are not a pass.",
+      "limitation": "Current HEAD path is absent. Prefer native original parent + bounded exact retention index; any HEAD placement needs explicit root path disposition. Generic CI may still run for a newly added index, but does not execute this old evidence. Old failure/unknown/test timing remain unchanged."
+    },
+    {
+      "path": "qualification/ci/scoped-native-timeout-2026-10-19/validation-01/python-tests.log",
+      "current": null,
+      "terminal": {
+        "mode": "100644",
+        "oid": "c700618ff1b17dabce1716ba970d5b0e433d9292"
+      },
+      "original_versions": [
+        {
+          "mode": "100644",
+          "oid": "c700618ff1b17dabce1716ba970d5b0e433d9292",
+          "bytes": 11451,
+          "sha256": "3eb98c93ef57321f451d1d385c12093f638cffdea2fd659b856570aba7f06498",
+          "occurrences": [
+            [
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "after"
+            ]
+          ]
+        }
+      ],
+      "disposition": "RETAIN_EXACT_NATIVE_HISTORY; HEAD restoration not applied",
+      "reason": "Exact old 71 individually named ok lines and Ran 71/OK summary. Includes old fixture classifications; not reexecuted and not current Rust coverage.",
+      "limitation": "Current HEAD path is absent. Prefer native original parent + bounded exact retention index; any HEAD placement needs explicit root path disposition. Generic CI may still run for a newly added index, but does not execute this old evidence. Old failure/unknown/test timing remain unchanged."
+    },
+    {
+      "path": "qualification/ci/scoped-native-timeout-2026-10-19/validation-01/receipt.json",
+      "current": null,
+      "terminal": {
+        "mode": "100644",
+        "oid": "6062eb606aa657d3007360fda51940cd2de91ac4"
+      },
+      "original_versions": [
+        {
+          "mode": "100644",
+          "oid": "6062eb606aa657d3007360fda51940cd2de91ac4",
+          "bytes": 5717,
+          "sha256": "5ce3f40c980f5c055401306e5306bda407c0a5216f22dc10946790e2075cbcbf",
+          "occurrences": [
+            [
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "after"
+            ]
+          ]
+        }
+      ],
+      "disposition": "RETAIN_EXACT_NATIVE_HISTORY; HEAD restoration not applied",
+      "reason": "Original local commands and ten tested input digests; all ten match d32, only three match current9286. Before/after source hashes unchanged at that historical time.",
+      "limitation": "Current HEAD path is absent. Prefer native original parent + bounded exact retention index; any HEAD placement needs explicit root path disposition. Generic CI may still run for a newly added index, but does not execute this old evidence. Old failure/unknown/test timing remain unchanged."
+    },
+    {
+      "path": "qualification/ci/scoped-native-timeout-2026-10-19/validation-01/static-workflow-validation.json",
+      "current": null,
+      "terminal": {
+        "mode": "100644",
+        "oid": "8a2b29ca74bb27fcd92628017c45c197f280bb38"
+      },
+      "original_versions": [
+        {
+          "mode": "100644",
+          "oid": "8a2b29ca74bb27fcd92628017c45c197f280bb38",
+          "bytes": 830,
+          "sha256": "633bf1f21434ccf83473f48df39d970827f519943917dcee0fa1baa3be5a7fb6",
+          "occurrences": [
+            [
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+              "after"
+            ]
+          ]
+        }
+      ],
+      "disposition": "RETAIN_EXACT_NATIVE_HISTORY; HEAD restoration not applied",
+      "reason": "Old two-field workflow comparison and nine bash-block syntax checks; no current workflow/platform execution.",
+      "limitation": "Current HEAD path is absent. Prefer native original parent + bounded exact retention index; any HEAD placement needs explicit root path disposition. Generic CI may still run for a newly added index, but does not execute this old evidence. Old failure/unknown/test timing remain unchanged."
+    }
+  ],
+  "node_decisions": [
+    {
+      "commit": "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+      "kind": "CI intent superseded by current sharded bounded workflow; preserve all 11 original evidence paths via native history/index; no downgrade to old workflow.",
+      "current_required_gate_behavior": "Cancellation remains a failure; current invalid fan-in input fails closed; no acceptance of skipped/unavailable required native execution."
+    },
+    {
+      "commit": "93507b6847586016a68f8aa2db737e76790c95af",
+      "kind": "Darwin release publication semantics retained and strengthened by current descriptor-held exclusive publication; keep current production and tests."
+    },
+    {
+      "commit": "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1",
+      "kind": "Canonical fixtures retained; supervisor production contract retained but documentation needs current-specific correction. Three test-file observability/diagnostic differences require explicit non-equivalence disclosure."
+    },
+    {
+      "commit": "7a1bb2bcd1fbee7cb2db063a2bab42c177636d1e",
+      "kind": "Canonical durable SQLite fixture setup retained in current implementations; preserve all current added assertions."
+    }
+  ],
+  "historical_evidence": {
+    "native_binding_proof": {
+      "path": "/Users/qianqi/hepta-private-ci-audit-7e588/cohort-56883-objective-six-node-extension-static-v1/historical-ci-and-current-consumer-proof-v1/complete-proof.json",
+      "bytes": 50646,
+      "sha256": "bfdc3a497aed9bee545938e5abfbccadcd42da668b754d33f1111a1a37c9161e"
+    },
+    "manifest9_exact": true,
+    "source10_exact_at_d32": true,
+    "source_current_exact_count": 3,
+    "old_python_log": {
+      "individual_ok": 71,
+      "summary": "Ran 71 tests in 11.765s; OK",
+      "scope": "Historical recorded Python suite only. No new invocation."
+    },
+    "failure_and_limits": [
+      "Run39114831266 / scopedjob117665655613 at2be5 cancelled after2700seconds; the native compiler/test phase was not obtained.",
+      "Requiredjob117680130373 rejected the cancelled dependency with exit1; original run/native failure evidence is preserved.",
+      "Cancelled job log endpoint404 BlobNotFound, run artifact count0, annotation/branch-workflow connector errors remain observations of missing retrieval, not successful qualification.",
+      "40-minute configured old outer limit versus one3600-second whole-child bound is a source finding. The observed45minutes plus cancellation grace explanation remains inference.",
+      "Local71 Python tests/actionlint1.7.12/nine bash-block checks happened before the second formatter. The formatter reported no owned changed source, and tests_rerun_after_fmt is explicitly false.",
+      "No native Rust compilation, original platform/security CI rerun or remote qualification was recorded by that local validation. The seven changed current inputs prevent inheriting the historical result.",
+      "Absolute original paths and URLs identify old source/execution locations; present availability and independent provenance are not inferred.",
+      "Selected manifest does not contain the entire original transient work directory; referenced patch/fullmanifest objects are not claimed recovered solely from their hashes."
+    ]
+  },
+  "current_ci_boundary": {
+    "complete_read_sources": [
+      {
+        "path": "scripts/hepta_ci_scope.py",
+        "oid": "97936f8f8f8c90f699eefd33f17e3f1c11d0b831",
+        "bytes": 12933,
+        "sha256": "e5a17620dea03a65a7210e1c3f3fa6e55cfbc745186f9d44313b9680226d0f3c"
+      },
+      {
+        "path": "scripts/hepta_ci_dependencies.py",
+        "oid": "8ebc74760c48015fe00978a2d642c40c7b5d2284",
+        "bytes": 33945,
+        "sha256": "6bd043a3c3c1cb2bca1a5800e0fcac5204e949b568f211e7900b1a63591420ab"
+      },
+      {
+        "path": ".github/scripts/hepta_blocking_ci_fanin.py",
+        "oid": "99c80fa07bca3b87f4900c196d3fa80922206162",
+        "bytes": 2690,
+        "sha256": "baa9117abe262d573f3fb866ba0a6fc5d8286778226cdb581ff7ea12cff9797a"
+      },
+      {
+        "path": ".github/scripts/check_ci_results.py",
+        "oid": "b28dabba7d2002cab6bfb623779bad9bdf4431f3",
+        "bytes": 2629,
+        "sha256": "7989503b359fbe3850a8bcc1f9abb00bcd55315e816df22835b6cf1b93f024f4"
+      },
+      {
+        "path": ".github/workflows/hepta-contract-gate.yml",
+        "oid": "66b433f7f006aa164c6725baf16c2ec201616399",
+        "bytes": 3359,
+        "sha256": "32b87adbda935eff649df175db205918dd8adf943cef9faec90f329f908148c9"
+      },
+      {
+        "path": ".github/workflows/repo-checks.yml",
+        "oid": "9d077d0a285109c4705121e5f3006d150273c841",
+        "bytes": 4721,
+        "sha256": "2afaceb26965b0c64e18e02e2a2be77160eb2d6872c1a23ee7a35e9f69dafe98"
+      },
+      {
+        "path": "scripts/hepta_ci_exec.py",
+        "oid": "c9434b3a4afb31f80e323d543936386a2fa738de",
+        "bytes": 12863,
+        "sha256": "9b2bfaa563fff018df4e4f10944f6fbc63d307fa4c4a7e167c392288edb5a5c1"
+      }
+    ],
+    "workflow": {
+      "path": ".github/workflows/blocking-ci.yml",
+      "oid": "add2351a15a507748aa64915249e8eeb691125b0",
+      "pin": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/cohort-56883-objective-six-node-extension-static-v1/blobs/add2351a15a507748aa64915249e8eeb691125b0.txt",
+        "bytes": 10920,
+        "sha256": "0cdf7a53263f0b6d37fd4581c5b77cb2aa27f16cf00c7cf9126770d21a452cb2"
+      }
+    },
+    "literal_namespace_scan": {
+      "argv": [
+        "grep",
+        "-n",
+        "-I",
+        "-F",
+        "-e",
+        "scoped-native-timeout-2026-10-19",
+        "-e",
+        "qualification/ci/scoped-native-timeout-2026-10-19",
+        "-e",
+        "117665655613",
+        "-e",
+        "117680130373",
+        "-e",
+        "39114831266",
+        "-e",
+        "1c06c2cf9b6d2b4a95e10be11f720e70ec52e17f",
+        "9286ef9e054fab0de51a5f8b57ad359914f8f44b",
+        "--",
+        ".",
+        ":(exclude)qualification/**"
+      ],
+      "patterns": [
+        "scoped-native-timeout-2026-10-19",
+        "qualification/ci/scoped-native-timeout-2026-10-19",
+        "117665655613",
+        "117680130373",
+        "39114831266",
+        "1c06c2cf9b6d2b4a95e10be11f720e70ec52e17f"
+      ],
+      "exit_code": 1,
+      "stdout": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/cohort-56883-objective-six-node-extension-static-v1/historical-ci-and-current-consumer-proof-v1/current-exact-namespace-consumers.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/cohort-56883-objective-six-node-extension-static-v1/historical-ci-and-current-consumer-proof-v1/current-exact-namespace-consumers.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "excluded": "qualification/**",
+      "limitation": "Exact literal absence does not mean generic CI ignores new HEAD paths. Current unknown-path policy selects full repository; current formatter and linter may read HEAD materials. No historical evidence command is executed by this audit."
+    },
+    "routing": [
+      "Unknown changed HEAD paths, including this old qualification namespace or a new retention index, select full_repo under the current policy. It is incorrect to call them invisible to CI.",
+      "Current scope/dependency planners compute current Cargo/BUILD/include ownership and reverse dependency selection. The current executor executes its caller-supplied current command; it does not interpret commands from the old JSON/log/Markdown evidence.",
+      "Current source-head/base-merge identity validation and required fan-in remain unchanged. Scope selectivity does not transform old evidence into current execution.",
+      "Repository generic formatting/spelling/source guards may read new HEAD material. Original-parent-only material is not the checked-out program tree, though history/blob guards may inspect history or deltas. No scanner exception/allowlist change is proposed."
+    ]
+  },
+  "source_decision": "Root reviewed the complete four-node report, all 23 original path dispositions and full three-edit documentation patch. Preserve all 11 current code/workflow/test paths unchanged and all 11 absent qualification paths through their genuine parent lineage plus this exact retention index. Apply only the current-owner restart documentation correction. Explicitly retain non-equivalence of historical intermediate test observations; no historical outcome becomes a current pass. This scope adds four genuine original nodes, not the remaining large cohort.",
+  "source_review": {
+    "path": "/Users/qianqi/hepta-private-ci-audit-7e588/cohort-56883-objective-six-node-extension-static-v1/final-review-and-doc-proposal-v1/complete-static-retention-and-adaptation-review.compact.json",
+    "bytes": 53896,
+    "sha256": "e816e9f8317fb5cb15ec7ae156972d46df1dd9664021635f469811cb2b2c80af"
+  },
+  "document_proof": {
+    "path": "/Users/qianqi/hepta-private-ci-audit-7e588/cohort-56883-objective-six-node-extension-static-v1/final-review-and-doc-proposal-v1/document-source-and-inverse-proof.json",
+    "bytes": 11067,
+    "sha256": "e1251ce4929a2ef055fe442837096d451f02b1c369de882714789fc32d9e2de9"
+  },
+  "original_parent_edges": [
+    {
+      "commit": "d32e795f0d24df89fc57745f6fae70fbd0642eba",
+      "parents": [
+        "2be5fc052ae7b2e9fb08c68a3ae7e5a218ad37d5"
+      ],
+      "tree": "a3e718280a7e17b8c4a226a0232bf18c23fd3586",
+      "changed_paths": [
+        ".github/workflows/blocking-ci.yml",
+        "qualification/ci/scoped-native-timeout-2026-10-19.md",
+        "qualification/ci/scoped-native-timeout-2026-10-19/ci-required-117680130373.log",
+        "qualification/ci/scoped-native-timeout-2026-10-19/diagnosis.json",
+        "qualification/ci/scoped-native-timeout-2026-10-19/fmt-receipt-02.json",
+        "qualification/ci/scoped-native-timeout-2026-10-19/manifest.json",
+        "qualification/ci/scoped-native-timeout-2026-10-19/source-and-fallback-observations.json",
+        "qualification/ci/scoped-native-timeout-2026-10-19/validation-01/actionlint-version.log",
+        "qualification/ci/scoped-native-timeout-2026-10-19/validation-01/actionlint.log",
+        "qualification/ci/scoped-native-timeout-2026-10-19/validation-01/python-tests.log",
+        "qualification/ci/scoped-native-timeout-2026-10-19/validation-01/receipt.json",
+        "qualification/ci/scoped-native-timeout-2026-10-19/validation-01/static-workflow-validation.json"
+      ],
+      "raw_diff": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/root-objective-four-extension-normal-merge-v1947/original-edges/d32e795f0d24df89fc57745f6fae70fbd0642eba.raw",
+        "bytes": 2061,
+        "sha256": "d32f423b08109d81a3b9b455a98d986aa183c2aa5c95058b722e357d18383ce1"
+      },
+      "native_parent_index_rebuild_exact": true
+    },
+    {
+      "commit": "93507b6847586016a68f8aa2db737e76790c95af",
+      "parents": [
+        "d32e795f0d24df89fc57745f6fae70fbd0642eba"
+      ],
+      "tree": "bc7c1d659b1c639fb243391cf500f4af513561c9",
+      "changed_paths": [
+        "codex-rs/hepta-fleet/src/authority_port.rs",
+        "codex-rs/hepta-fleet/src/registry_tests.rs",
+        "codex-rs/hepta-fleet/src/release.rs",
+        "codex-rs/hepta-fleet/src/release_copy_tests.rs"
+      ],
+      "raw_diff": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/root-objective-four-extension-normal-merge-v1947/original-edges/93507b6847586016a68f8aa2db737e76790c95af.raw",
+        "bytes": 565,
+        "sha256": "a861097096317b7c5770a710c60a43f5603eb25ffec536775beb46aaa304d13d"
+      },
+      "native_parent_index_rebuild_exact": true
+    },
+    {
+      "commit": "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1",
+      "parents": [
+        "93507b6847586016a68f8aa2db737e76790c95af"
+      ],
+      "tree": "18217334e9ef703f67b5cb96e851675033ea51eb",
+      "changed_paths": [
+        "codex-rs/ext/hepta-memory/src/cognitive/federation.rs",
+        "codex-rs/git-utils/src/git_process_tests.rs",
+        "codex-rs/hepta-automation/src/migration_convergence_tests.rs",
+        "codex-rs/hepta-supervisor/tests/restart_budget.rs",
+        "codex-rs/hepta-supervisor/tests/restart_budget_recovery.rs",
+        "docs/modules/runtime.supervisor/RECOVERY_AND_QUALIFICATION.md"
+      ],
+      "raw_diff": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/root-objective-four-extension-normal-merge-v1947/original-edges/995b6fb9ef73ada7c3348b01deb28940a2c4a2d1.raw",
+        "bytes": 924,
+        "sha256": "117a111368eb737ee7420dc7e5e7a9501b7dfff6ea83f295ab130ef3312abb9b"
+      },
+      "native_parent_index_rebuild_exact": true
+    },
+    {
+      "commit": "7a1bb2bcd1fbee7cb2db063a2bab42c177636d1e",
+      "parents": [
+        "995b6fb9ef73ada7c3348b01deb28940a2c4a2d1"
+      ],
+      "tree": "28656daf41b8840bd0ad8d55acd0a1a551dfaae7",
+      "changed_paths": [
+        "codex-rs/hepta-automation/src/migration_convergence_tests.rs",
+        "codex-rs/hepta-memory/src/cognitive_schema_tests.rs"
+      ],
+      "raw_diff": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/root-objective-four-extension-normal-merge-v1947/original-edges/7a1bb2bcd1fbee7cb2db063a2bab42c177636d1e.raw",
+        "bytes": 311,
+        "sha256": "67123b1b534ada6d4b21a74bc8df9d0aa59da090f101fe8ac45cd13a47ae637b"
+      },
+      "native_parent_index_rebuild_exact": true
+    }
+  ],
+  "four_guard_counts": {
+    "actual": 784,
+    "pending": 101,
+    "preserved": 1213,
+    "conservative": 1825
+  },
+  "new_node_guard_hits": {
+    "actual": [],
+    "pending": [],
+    "preserved": [],
+    "conservative": []
+  },
+  "active_source_changes": [
+    {
+      "path": "docs/modules/runtime.supervisor/RECOVERY_AND_QUALIFICATION.md",
+      "before": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a880558016f4b937b9db3dadf98124339dc05e59"
+      },
+      "after_blob": "a49ff846dd44715a7478b40e1564a4b9d1039612",
+      "sha256": "3b0c6d741495492d3f935ece77bf1446c0349ad04b4addb5bba0cdb8e140df71",
+      "bytes": 13698
+    }
+  ],
+  "historical_source_only_paths": [
+    "qualification/ci/scoped-native-timeout-2026-10-19.md",
+    "qualification/ci/scoped-native-timeout-2026-10-19/ci-required-117680130373.log",
+    "qualification/ci/scoped-native-timeout-2026-10-19/diagnosis.json",
+    "qualification/ci/scoped-native-timeout-2026-10-19/fmt-receipt-02.json",
+    "qualification/ci/scoped-native-timeout-2026-10-19/manifest.json",
+    "qualification/ci/scoped-native-timeout-2026-10-19/source-and-fallback-observations.json",
+    "qualification/ci/scoped-native-timeout-2026-10-19/validation-01/actionlint-version.log",
+    "qualification/ci/scoped-native-timeout-2026-10-19/validation-01/actionlint.log",
+    "qualification/ci/scoped-native-timeout-2026-10-19/validation-01/python-tests.log",
+    "qualification/ci/scoped-native-timeout-2026-10-19/validation-01/receipt.json",
+    "qualification/ci/scoped-native-timeout-2026-10-19/validation-01/static-workflow-validation.json"
+  ],
+  "non_equivalent_observations": "The two supervisor historical fixtures contain intermediate disk/progress assertions absent from current tests, and the former Git process fixture has additional bounded diagnostic collection. Their original source remains in actual parent history. Current final-state controls do not prove these omitted intermediate observations.",
+  "qualification": "Source review and exact native reconstruction only. No old test, model, workflow or recorded command was executed. All current Rust, tests, CI policy and workflow bytes remain unchanged. New-head source gates and required hosted checks remain pending."
+}

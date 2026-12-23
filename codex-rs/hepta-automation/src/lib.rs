@@ -12,15 +12,41 @@
 #[cfg(test)]
 mod effect_executor;
 
+mod action_check;
+mod action_runtime;
+mod action_skill;
+mod action_skill_driver;
+#[cfg(test)]
+#[path = "action_skill_tests.rs"]
+mod action_skill_tests;
 mod authorized_effect;
 mod automation_taskflow;
+pub mod bounded_circuit_v2;
+mod circuit_admission;
+mod circuit_budget;
+mod circuit_compute;
+mod circuit_drain;
+mod circuit_history;
+mod circuit_join;
+mod circuit_journal;
+mod circuit_learning_outbox;
+mod circuit_profile;
+mod circuit_progress;
+mod circuit_runtime;
+mod circuit_state;
+mod circuit_store;
+mod circuit_task_readback;
 mod circuit_v2;
 mod dispatch_recovery;
 mod effect_dispatch_ledger;
+mod effect_dispatch_wire;
+mod effect_projection;
 mod hcsn_job;
 mod hcsn_taskflow;
 mod lifecycle;
 mod model;
+#[cfg(target_os = "linux")]
+mod native_process_wait;
 mod neural_circuit;
 mod operation_destination;
 mod runtime_policy;
@@ -34,12 +60,39 @@ mod taskflow_kernel;
 mod taskflow_recovery;
 mod taskflow_step;
 mod timer_lifecycle;
+mod timer_retirement;
 
+pub use action_check::ActionCheckAssessmentV1;
+pub use action_check::ActionCheckClockV1;
+pub use action_check::ActionCheckEstimateV1;
+pub use action_check::ActionCheckPlanV1;
+pub use action_check::ActionCheckReadbackV1;
+pub use action_check::ActionCheckRecommendationV1;
+pub use action_check::ActionCheckTimeV1;
+pub use action_runtime::ActionRuntimeObservationV1;
+pub use action_runtime::ActionRuntimeStateV1;
+pub use action_runtime::ActionTerminalOutcomeV1;
+pub use action_skill::ACTION_SKILL_SCHEMA_VERSION;
+pub use action_skill::ActionCancellationStateV1;
+pub use action_skill::ActionConditionV1;
+pub use action_skill::ActionExecutionStateV1;
+pub use action_skill::ActionGoalStateV1;
+pub use action_skill::ActionInitiationObservationV1;
+pub use action_skill::ActionSkillBindingV1;
+pub use action_skill::ActionSkillBudgetV1;
+pub use action_skill::ActionSkillContractV1;
+pub use action_skill::ActionSkillError;
+pub use action_skill::ActionSkillInvocationV1;
+pub use action_skill::ActionSkillObservationV1;
+pub use action_skill::ActionSkillObserver;
+pub use action_skill::ActionSkillRecoveryV1;
+pub use action_skill_driver::GoalCheckedActionSkillDriver;
 pub use authorized_effect::AsyncAuthorizedEffectDriver;
 pub use authorized_effect::AuthorizedEffectDependency;
 pub use authorized_effect::AuthorizedEffectDriver;
 pub use authorized_effect::AuthorizedEffectDriverError;
 pub use authorized_effect::AuthorizedEffectError;
+pub use authorized_effect::AuthorizedEffectExecutionRequest;
 pub use authorized_effect::AuthorizedEffectFuture;
 pub use authorized_effect::AuthorizedEffectIntent;
 pub use authorized_effect::AuthorizedEffectOutcome;
@@ -53,6 +106,34 @@ pub use authorized_effect::AuthorizedProviderEffectRequest;
 pub use authorized_effect::ProviderEffectTaskFlowDriver;
 pub use automation_taskflow::AutomationTaskFlowDispatch;
 pub use automation_taskflow::admission_receipt_digest;
+pub use circuit_admission::CircuitComputationAdmissionV2;
+pub use circuit_admission::CircuitComputationClaimV2;
+pub use circuit_budget::CircuitBudgetV2;
+pub use circuit_history::CircuitLeaseClaimV2;
+pub use circuit_history::CircuitRecoverySettlementV2;
+pub use circuit_join::CircuitJoinEnvelopeV2;
+pub use circuit_join::circuit_join_output_schema_v2;
+pub use circuit_learning_outbox::CircuitLearningDeliveryV1;
+pub use circuit_learning_outbox::CircuitLearningIntentV1;
+pub use circuit_learning_outbox::CircuitLearningOutboxErrorV1;
+pub use circuit_profile::BoundedCircuitDefinitionV2;
+pub use circuit_profile::CircuitExitV2;
+pub use circuit_profile::CircuitJoinV2;
+pub use circuit_profile::CircuitLimitsV2;
+pub use circuit_profile::CircuitNodeKindV2;
+pub use circuit_profile::CircuitProfileV2;
+pub use circuit_profile::CircuitProgramV2;
+pub use circuit_state::CircuitActivationStatusV2;
+pub use circuit_state::CircuitCommandReceiptV2;
+pub use circuit_state::CircuitCommandStatusV2;
+pub use circuit_state::CircuitCommandV2;
+pub use circuit_state::CircuitCommittedTraceV2;
+pub use circuit_state::CircuitCompletionV2;
+pub use circuit_state::CircuitComputationTimesV2;
+pub use circuit_state::CircuitDispatchV2;
+pub use circuit_state::CircuitEventV2;
+pub use circuit_state::CircuitStartV2;
+pub use circuit_state::CircuitStopReasonV2;
 pub use circuit_v2::CIRCUIT_V2_SCHEMA_VERSION;
 pub use circuit_v2::CircuitActivationCompletionV2;
 pub use circuit_v2::CircuitActivationStateV2;
@@ -99,21 +180,32 @@ pub use model::AutomationLease;
 pub use model::AutomationQueueReceipt;
 pub use model::AutomationSchedule;
 pub use model::AutomationTask;
+pub use model::AutomationTaskCursorV1;
 pub use model::AutomationTaskDraft;
 pub use model::AutomationTaskId;
+pub use model::AutomationTaskPageV1;
 pub use model::AutomationTaskState;
 pub use model::AutomationTick;
+#[cfg(target_os = "linux")]
+pub use native_process_wait::NativeProcessInputWaitEvidenceV1;
+#[cfg(target_os = "linux")]
+pub use native_process_wait::NativeProcessInputWaitObservationV1;
+#[cfg(target_os = "linux")]
+pub use native_process_wait::NativeProcessInputWaitObserver;
+#[cfg(target_os = "linux")]
+pub use native_process_wait::NativeProcessWaitError;
 pub use neural_circuit::CircuitCompilationReceiptV1;
 pub use neural_circuit::CircuitEdgeV1;
+pub use neural_circuit::CircuitExecutionRequirementsV1;
 pub use neural_circuit::CircuitNodeRoleV1;
 pub use neural_circuit::CircuitNodeV1;
 pub use neural_circuit::NEURAL_CIRCUIT_SCHEMA_VERSION;
 pub use neural_circuit::NeuralCircuitCandidateV1;
 pub use neural_circuit::validate_circuit_successor_v1;
-pub use operation_destination::AUTOMATION_OPERATION_DESTINATION;
-pub use operation_destination::AutomationOperationReceipt;
-pub use operation_destination::automation_task_operation_intent;
-pub use operation_destination::automation_task_payload_digest;
+pub use operation_destination::STANDALONE_AUTOMATION_OPERATION_DESTINATION;
+pub use operation_destination::StandaloneAutomationOperationReceipt;
+pub use operation_destination::standalone_automation_task_operation_intent;
+pub use operation_destination::standalone_automation_task_payload_digest;
 pub use runtime_policy::AUTOMATION_RUNTIME_POLICY_SCHEMA_VERSION;
 pub use runtime_policy::AutomationFailureDisposition;
 pub use runtime_policy::AutomationRuntimePolicyV1;
@@ -196,4 +288,12 @@ pub use taskflow_step::TaskFlowStepState;
 pub use timer_lifecycle::TimerDrainStatus;
 pub use timer_lifecycle::TimerPhase;
 
-pub const AUTOMATION_SCHEMA_VERSION: u32 = 22;
+pub const AUTOMATION_SCHEMA_VERSION: u32 = 27;
+
+#[cfg(test)]
+#[path = "circuit_runtime_tests.rs"]
+mod circuit_runtime_tests;
+
+#[cfg(test)]
+#[path = "circuit_store_tests.rs"]
+mod circuit_store_tests;

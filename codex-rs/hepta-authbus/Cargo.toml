@@ -13,15 +13,26 @@ doctest = false
 [lints]
 workspace = true
 
+[features]
+default = []
+qualification-issuer-retirement = ["dep:tempfile"]
+
 [dependencies]
+codex-hepta-contracts = { workspace = true }
 codex-hepta-types = { path = "../hepta-types" }
 codex-state = { workspace = true }
 codex-utils-absolute-path = { workspace = true }
 ed25519-dalek = { workspace = true }
+rand = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 sqlx = { workspace = true }
+tempfile = { workspace = true, optional = true }
 thiserror = { workspace = true }
+tokio = { workspace = true, features = ["rt", "sync"] }
+
+[target.'cfg(windows)'.dependencies]
+codex-utils-path = { workspace = true }
 
 [dev-dependencies]
 pretty_assertions = { workspace = true }

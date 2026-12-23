@@ -9,6 +9,7 @@ use codex_hepta_contracts::Sha256Digest;
 use codex_hepta_learning_artifacts::ArtifactPublicationReceiptV1;
 use codex_hepta_learning_artifacts::LearningArtifactManifestV2;
 use codex_hepta_learning_artifacts::LearningArtifactPublishRequestV1;
+use codex_hepta_learning_artifacts::SignedArtifactSelectionV1;
 use codex_hepta_learning_ledger::AppendReceipt;
 use codex_hepta_learning_ledger::AuthenticatedOutcomeV1;
 use codex_hepta_learning_ledger::DatasetFreezePlanV2;
@@ -25,6 +26,9 @@ use tokio::sync::oneshot;
 
 use crate::AgentdError;
 use crate::AgentdIntuitionPolicyError;
+use crate::HcsnNative24LoadV1;
+use crate::HcsnNative24ModelErrorV1;
+use crate::HcsnNative24ModelPredictionV1;
 use crate::HcsnPenModelErrorV1;
 use crate::HcsnPenModelPredictionV1;
 use crate::PublishedSharedTerminalCandidateV1;
@@ -105,6 +109,12 @@ pub enum SharedTerminalRuntimeRequestV1 {
         model: SharedTerminalRuntimeModelV1,
         points: [u8; 16],
     },
+    /// Exact pre-published bytes and an external selection; no caller trust root.
+    LoadNative24(Box<HcsnNative24LoadV1>),
+    PredictNative24 {
+        model: SharedTerminalRuntimeModelV1,
+        selection: Box<SignedArtifactSelectionV1>,
+    },
 }
 
 pub enum SharedTerminalRuntimeReplyV1 {
@@ -118,6 +128,7 @@ pub enum SharedTerminalRuntimeReplyV1 {
     Loaded(SharedTerminalRuntimeModelV1),
     Prediction(TabularOperatorPredictionV1),
     PenPhasePrediction(HcsnPenModelPredictionV1),
+    Native24Prediction(Box<HcsnNative24ModelPredictionV1>),
 }
 
 /// A ledger commit whose independent witness failed is distinct from a complete
@@ -154,6 +165,8 @@ pub enum SharedTerminalRuntimeErrorV1 {
     Cell(#[from] SharedTerminalCellError),
     #[error("terminal HCSN Pen model: {0}")]
     PenPhase(#[from] HcsnPenModelErrorV1),
+    #[error("terminal native24 model: {0}")]
+    Native24(#[from] HcsnNative24ModelErrorV1),
     #[error("agentd admission changed after terminal operation")]
     AdmissionChanged {
         recovery: Option<Box<SharedTerminalRuntimeRecoveryV1>>,
@@ -185,7 +198,7 @@ impl SharedTerminalRuntimeErrorV1 {
             | Self::Agentd(_)
             | Self::LearningOwner(_)
             | Self::Ledger(_) => None,
-            Self::PenPhase(_) => None,
+            Self::PenPhase(_) | Self::Native24(_) => None,
         }
     }
 }
@@ -238,6 +251,15 @@ impl SharedTerminalRuntimeHandleV1 {
                 || manifest.predecessor_ids.len() > 64)
         {
             return Err(SharedTerminalRuntimeErrorV1::Binding("Pen manifest bounds"));
+        }
+        if let SharedTerminalRuntimeRequestV1::LoadNative24(proposal) = &request
+            && (proposal.manifest.source_dataset_digests.len() > 64
+                || !(1..=1024).contains(&proposal.manifest.lineage_digests.len())
+                || proposal.manifest.predecessor_ids.len() > 1)
+        {
+            return Err(SharedTerminalRuntimeErrorV1::Binding(
+                "native24 manifest bounds",
+            ));
         }
         if let SharedTerminalRuntimeRequestV1::TrainBound {
             source_bindings, ..

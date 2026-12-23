@@ -1,0 +1,218 @@
+{
+  "challenge": "Two prospective public schedules after frozen v2; no claims of complete historical novelty or population generalization",
+  "challenge_namespace": "hepta-v2-prospective-20261204-v1",
+  "collision": "Record and stop; no replacement world or nonce",
+  "diagnostic_comparisons": [
+    "joint-belief_only"
+  ],
+  "entropy_rule": "After this plan and all source pins are frozen, one os.urandom(32). Seed base=int(SHA256(b\"hepta-v2-prospective-v1\\0\" + nonce + plan_sha_bytes),16). Original cohort offsets and independent split RNG retained.",
+  "explicit_entropy_draws": 1,
+  "failure_analysis": "Retain all negatives; minimum-upper witness, per-policy root-context/state support, native action drift list. Optional explanatory trace stops if no certified negative child; it does not change the numerical verdict.",
+  "fit": 53,
+  "generator_commit": "36e9ddd099e09688593bccf2c32d1dfabc39ac99",
+  "independence": "Weights immutable before once-only fresh schedule draw; observed source lineage and process receipts, not cryptographically authenticated randomness or native origin",
+  "independent_source_review": {
+    "code_changes_after_review": false,
+    "decision": "PASS_FOR_FREEZE",
+    "preseed_source_provenance_sha256": "3381c70db9e9edd890ddf7dd148dc5922a12c7c8e1a2eb8c5fb6dc121bf2e4ac",
+    "reviewed_draft_sha256": "74049509cb8bbd91195b3b6adb18a9923aa98b19426e75ea7e60cbc462017c2f",
+    "reviewer": "/root/chain_audit",
+    "scope": "Static full new-source/pin review. Final post-preseed guards/diagnostics were not re-executed on the old fixture; exact earlier source and diff retained."
+  },
+  "input_files": {
+    "common.py": {
+      "bytes": 1141,
+      "sha256": "54e29fd72fc610243220b6eafd6d706f1643f41078f299bd9c3cf5db3d438417"
+    },
+    "evaluate.py": {
+      "bytes": 16226,
+      "sha256": "dedcbde9700ded1f578cc7dbf7ff61011e773e781d935828b085b91fef48bc6d"
+    },
+    "generate.py": {
+      "bytes": 3716,
+      "sha256": "0f5bd09afd5d092f0b65edb913250c6f9b4d0e79444e403c79bc2a449ea4ff8b"
+    },
+    "native_run.py": {
+      "bytes": 4662,
+      "sha256": "520578125597617ae3a78a54368c456998a37b2a3b6081fc75b909215e39e5a3"
+    },
+    "owner_models/belief_only.json": {
+      "bytes": 641536,
+      "sha256": "be7bdcc10f14e755ec68b3223bdd78fe5774c375ae2d1cc9f38f96075fc42fae"
+    },
+    "owner_models/joint.json": {
+      "bytes": 641488,
+      "sha256": "1ef287f2a0bbe286116d85167541371377b3e17a6e18846c4447d5e9d9d109f7"
+    },
+    "owner_models/original.json": {
+      "bytes": 384444,
+      "sha256": "d64fe724e54a73aed5ae4bb638e8b2f0ffd2168668016b038cfd57d5b72b8f0c"
+    },
+    "owner_models/v2.json": {
+      "bytes": 641476,
+      "sha256": "ea8b040ff293ed1894f569ceb7f272c3771c2506782d19ece91e35f7027516fd"
+    },
+    "remote_bootstrap.py": {
+      "bytes": 6564,
+      "sha256": "c3731b566e670035fb6ea9f11459d31930d4a2895b2d8ec6b6af00bd0339e2a4"
+    },
+    "run_local.py": {
+      "bytes": 2209,
+      "sha256": "96dbd5214a1b68c33bb8990a29c383b436394485c81f2a4fe9c8258f35085ee2"
+    },
+    "sources/ENVIRONMENT_REFERENCE.json": {
+      "bytes": 435016,
+      "sha256": "776d8403bf00e8ed36c9b9d64a4826818e8f37c455b6f364b40ecdc87edcb6b7"
+    },
+    "sources/KNOWN_SCHEDULE13_UNION.json": {
+      "bytes": 1144094,
+      "sha256": "69afe89f4e2106ef4418d7dfbb8ecadcdcdf412fb99e514947e753d4965b1ecc"
+    },
+    "sources/LOST_512_EVIDENCE_AVAILABILITY.json": {
+      "bytes": 1737,
+      "sha256": "e09800259aa3426a7a704ed543f1cecfc7642ed1b128c409b764c121f5bdfc6f"
+    },
+    "sources/NATIVE_LAUNCH_SPEC.json": {
+      "bytes": 418,
+      "sha256": "3e7650c4f5ec0d5e8bf4d1469dc8595c91cc95807325c1000927fee93d79b608"
+    },
+    "sources/NATIVE_SOURCE_IDENTITY.json": {
+      "bytes": 4642,
+      "sha256": "eaec5fcd0e267a218cbef2d3c0a11c621a20c608c3935288a8ed14f1cb49f1fd"
+    },
+    "sources/environment_math.py": {
+      "bytes": 17749,
+      "sha256": "e335e732a449d3d685e849813f1d8fc38e3faf0f8ba2a4a7e1155dbcbe94d341"
+    },
+    "sources/hcsn/digital_joint_20261102/joint_data.py": {
+      "bytes": 7199,
+      "sha256": "53292842debef33b6c54992b7b0dba80262ba2ee836bfc6fba14ca5c9b5e6e68"
+    },
+    "sources/hcsn/digital_joint_20261102/joint_law.py": {
+      "bytes": 4396,
+      "sha256": "2e7f19a2534567e31370eea24dec096a309e4db4aa42770efbf544bed84bcf65"
+    },
+    "sources/hcsn/digital_joint_20261102/joint_protocol.json": {
+      "bytes": 12063,
+      "sha256": "1c6ffc51d8d9df8f57bb350dd9d80a264b889a14882da553c63e60c547a18606"
+    },
+    "sources/hcsn/digital_joint_20261102/joint_task.py": {
+      "bytes": 12845,
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    "sources/hcsn/digital_read_before_20261031/task.py": {
+      "bytes": 12163,
+      "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+    },
+    "sources/hcsn/task_value_factorial_20261030/task.py": {
+      "bytes": 17537,
+      "sha256": "24534f0460c4e02faa21e47fc31d2c8afbe97c9725e3e2f335b7976444404cfc"
+    },
+    "sources/utility_math.py": {
+      "bytes": 13105,
+      "sha256": "d5655698ecfda6687a2e869bf5d0c3a92bbd8c432b04b30351ced4ee9265212e"
+    }
+  },
+  "known_history_count": 17076,
+  "known_missing_original_schedules": 512,
+  "limits": {
+    "maximum_cost_contexts_per_world": 100000,
+    "maximum_native_states_per_world": 8192
+  },
+  "model_request_order": [
+    "belief_only",
+    "joint",
+    "v2"
+  ],
+  "models": {
+    "belief_only": "be7bdcc10f14e755ec68b3223bdd78fe5774c375ae2d1cc9f38f96075fc42fae",
+    "joint": "1ef287f2a0bbe286116d85167541371377b3e17a6e18846c4447d5e9d9d109f7",
+    "original": "d64fe724e54a73aed5ae4bb638e8b2f0ffd2168668016b038cfd57d5b72b8f0c",
+    "v2": "ea8b040ff293ed1894f569ceb7f272c3771c2506782d19ece91e35f7027516fd"
+  },
+  "native_binary_path": "/home/qian-qi/work/decentralized-audit-764c-ndu-retention-20261204-v1/native-v2/target/release/fit53-b49-native-reader",
+  "native_binary_sha256": "449a86b3614b6222f75219370a46efe484af1134a1ec22516a10ca333eb1e751",
+  "native_requests_max": 3,
+  "preseed_validation": {
+    "result_sha256": "8310ce2f2941a9c6579592a65c2e0fceaa9e8468de7ec6fb8a0fc79959ab4c4e",
+    "run_receipt_sha256": "f1654d6e65ab5dfb9c63a654993542db76e66ad20a5bf2c9995a74e2cf749175",
+    "setup_failure_retained": "PRESEED_LAUNCH_FAILURE.json",
+    "source_validation_outcome": "PASS on old exposed two-world data, no native/solver/model execution"
+  },
+  "primary_comparisons": [
+    "v2-original",
+    "v2-belief_only",
+    "v2-joint"
+  ],
+  "protocol_mutation_only": [
+    "confirmation_seed_base"
+  ],
+  "public_derived_mutation_only": [
+    "id"
+  ],
+  "reference_laws": [
+    "retained native normalized checkpoint law",
+    "exact-row-normalized historical CTMC tables plus TRAIN-fitted decoder"
+  ],
+  "resource_plan": {
+    "costs": "Full stage parent and waited-child rusage; final receipt overhead bounded by included hard limits. Source engineering setup separately retained.",
+    "cpu_affinity": 1,
+    "evaluation_child_hard_cpu": 26,
+    "generation_child_hard_cpu": 4,
+    "gpu": 0,
+    "local_wall_timeout": 45,
+    "maximum_retries_after_entropy": 0,
+    "memory_bytes": 4294967296,
+    "native_each_wall_timeout": 8,
+    "native_parent_plus_three_child_hard_cpu": 12,
+    "native_threads": 1,
+    "preseed_existing_fixture_child_hard_cpu": 7,
+    "sum_hard_cpu_bounds_including_preseed": 55,
+    "three_local_supervisor_hard_cpu_each": 2
+  },
+  "schedule_fields": [
+    "schema",
+    "deadline",
+    "initial_budget",
+    "target_tick",
+    "duration",
+    "drive",
+    "reliability",
+    "read_price",
+    "read_delay",
+    "prior_distance",
+    "latency_price",
+    "repair_price",
+    "failure_probability"
+  ],
+  "schema": "hepta.prospective-v2-plan.v1",
+  "solver_calls": 0,
+  "status": "FROZEN_FOR_ONCE_PROSPECTIVE_DRAW",
+  "training_steps": 0,
+  "utility": {
+    "discount": 1,
+    "domain": "Every native state at cost zero; closure under all legal continuation edges",
+    "fee": "F64 source word -> exact Fraction; nearest ties-to-even Q32",
+    "payoff": [
+      -1,
+      0,
+      1
+    ],
+    "terminal": "max(-1,payoff-cumulative_fee)"
+  },
+  "verdict": {
+    "FAIL": "At least one primary difference upper bound<0",
+    "INCOMPLETE": "Missing phase, resource/identity/domain failure, or any unresolved primary retention interval; no rerun",
+    "PASS": "Every primary difference lower bound>=0 in all four law/world domains"
+  },
+  "worlds": [
+    {
+      "count": 1,
+      "split": "iid"
+    },
+    {
+      "count": 1,
+      "split": "ood"
+    }
+  ]
+}

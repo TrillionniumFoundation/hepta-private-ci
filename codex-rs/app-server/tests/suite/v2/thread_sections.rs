@@ -32,7 +32,6 @@ use codex_state::PINNED_THREAD_SECTION_NAME;
 use pretty_assertions::assert_eq;
 use serde_json::Value;
 use serde_json::json;
-use tempfile::TempDir;
 use tokio::time::timeout;
 use uuid::Uuid;
 
@@ -54,7 +53,7 @@ async fn section_request_error(
 #[tokio::test]
 async fn custom_sections_remain_discoverable_across_ordered_updates_and_restart() -> Result<()> {
     let responses = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&responses.uri())
         .enable_feature(Feature::Sqlite)
         .write(codex_home.path())?;
@@ -186,7 +185,7 @@ async fn custom_sections_remain_discoverable_across_ordered_updates_and_restart(
 #[tokio::test]
 async fn deleting_custom_sections_unassigns_active_and_archived_members() -> Result<()> {
     let responses = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&responses.uri())
         .enable_feature(Feature::Sqlite)
         .write(codex_home.path())?;
@@ -336,7 +335,7 @@ async fn deleting_custom_sections_unassigns_active_and_archived_members() -> Res
 async fn custom_section_management_rejects_empty_names_missing_ids_and_pinned_mutations()
 -> Result<()> {
     let responses = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&responses.uri())
         .enable_feature(Feature::Sqlite)
         .write(codex_home.path())?;

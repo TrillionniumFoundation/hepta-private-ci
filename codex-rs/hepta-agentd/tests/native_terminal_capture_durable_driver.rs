@@ -41,9 +41,11 @@ async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmit
 async fn run_fixture() -> TestResult<()> {
     let server = responses::start_mock_server().await;
     let first = response::mount_response(&server, "durable-first").await;
-    let mut host = host::DriverHost::start(&server.uri()).await?;
+    let mut host = host::DriverHost::start(&server.uri())
+        .await
+        .map_err(|error| format!("durable capture fixture startup: {error}"))?;
     let journal = host.root.path().join("durable-native.journal");
-    let mut control = DurableInferenceControl::open(&journal, 8)?;
+    let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 8)?;
     let observer =
         observer::Observer::new(Arc::clone(&host.signing), observer::ObserverMode::Censored);
     let endpoint = endpoint::Endpoint::start(
@@ -69,7 +71,8 @@ async fn run_fixture() -> TestResult<()> {
             Some(&learning),
             &CancellationToken::new(),
         )
-        .await?;
+        .await
+        .map_err(|error| format!("first durable physical capture: {error}"))?;
     assert!(result.output.succeeded());
     let NativeDurableCaptureV1::KnownCommit {
         attempt_id,
@@ -108,7 +111,7 @@ async fn run_fixture() -> TestResult<()> {
     drop(learning);
     drop(control);
     endpoint.stop().await?;
-    let mut control = DurableInferenceControl::open(&journal, 8)?;
+    let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 8)?;
     assert_eq!(control.native_capture_record(&first_id)?, Some(&saved));
     let recovered = NativeDurableTerminalLearningV1::new(
         host.handle.clone(),
@@ -172,8 +175,8 @@ async fn run_fixture() -> TestResult<()> {
     );
     let persisted = tokio::time::timeout(Duration::from_secs(10), endpoint.saved.notified());
     let (result, persisted) = tokio::join!(call, persisted);
-    persisted?;
-    let result = result?;
+    persisted.map_err(|error| format!("second durable observer persistence wait: {error}"))?;
+    let result = result.map_err(|error| format!("second durable physical capture: {error}"))?;
     assert!(result.output.succeeded());
     assert!(matches!(
         result.capture,
@@ -212,7 +215,7 @@ async fn run_fixture() -> TestResult<()> {
         client,
         Duration::from_secs(5),
     )?;
-    let mut control = DurableInferenceControl::open(&journal, 8)?;
+    let mut control = DurableInferenceControl::open(&journal, /*capacity*/ 8)?;
     let status = learning
         .reconcile_capture(&mut control, &second_id, &CancellationToken::new())
         .await;
@@ -240,7 +243,8 @@ async fn run_fixture() -> TestResult<()> {
             Some(&learning),
             &CancellationToken::new(),
         )
-        .await?;
+        .await
+        .map_err(|error| format!("durable capture exact replay: {error}"))?;
     assert_eq!(repeated.output, result.output);
     assert!(matches!(
         repeated.capture,

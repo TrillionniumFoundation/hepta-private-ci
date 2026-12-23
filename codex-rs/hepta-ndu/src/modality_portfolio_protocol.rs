@@ -117,7 +117,9 @@ fn command(current: &mut Option<SessionV1>, fields: &[&str]) -> Result<String, P
     match (fields[1], fields.len()) {
         ("CHOOSE", 20) => {
             let entries = fields[5..]
-                .chunks_exact(3)
+                .as_chunks::<3>()
+                .0
+                .iter()
                 .map(|row| {
                     Ok(ActionValueV1 {
                         action: action(row[0])?,

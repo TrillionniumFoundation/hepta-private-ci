@@ -1,9 +1,11 @@
 load("@crates//:defs.bzl", "all_crate_deps")
 load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
 load("//:defs.bzl", "WINDOWS_RUSTC_LINK_FLAGS", "codex_rust_crate", "workspace_root_test")
+load("//bazel/rules/testing:qualification_lease_clock.bzl", "LEASE_CLOCK_TEST_DEPENDENCIES", "qualification_lease_clock_library")
 load("//bazel/rules/testing:rust_test_dependencies.bzl", "rust_test_dependencies")
 
 _UNIT_TEST_DEPENDENCIES = {
+    "//codex-rs/hepta-agent-components": "//codex-rs/hepta-agent-components:hepta-agent-components-test-lib",
     "//codex-rs/hepta-bellman-operator": "//codex-rs/hepta-bellman-operator:hepta-bellman-operator-test-lib",
     "//codex-rs/hepta-intelligence": "//codex-rs/hepta-intelligence:hepta-intelligence-test-lib",
     "//codex-rs/hepta-intelligence-eval": "//codex-rs/hepta-intelligence-eval:hepta-intelligence-eval-test-lib",
@@ -11,21 +13,67 @@ _UNIT_TEST_DEPENDENCIES = {
     "//codex-rs/hepta-prompt-optimizer": "//codex-rs/hepta-prompt-optimizer:hepta-prompt-optimizer-test-lib",
 }
 
+_QUALIFICATION_CLOCK_DEPENDENCIES = _UNIT_TEST_DEPENDENCIES | LEASE_CLOCK_TEST_DEPENDENCIES
+
 _HCSN_PEN_FIXTURES = [
     "//codex-rs/hepta-neuron:fixtures/hcsn-pen-phase-v1.bin",
     "//codex-rs/hepta-neuron:fixtures/hcsn-pen-phase-v1-rows.bin",
 ]
 
+_HOS2_NOTES_FIXTURES = [
+    "tests/fixtures/hos2_production_owner.json",
+    "tests/fixtures/notes-bootstrap-v1.json",
+    "tests/fixtures/notes-bootstrap-v2.json",
+    "tests/fixtures/notes-target-v1.json",
+    "tests/fixtures/notes-objective-literal-v1.json",
+    "tests/fixtures/notes-model-v1.json",
+    "tests/fixtures/notes-document-observation-v1.json",
+]
+
+_ORIGINAL_TEST_COMPILE_INPUTS = [
+    "src/cognitive_three_generation_support.rs",
+    "tests/support/intuition_policy_v3_fixture.rs",
+    "tests/fixtures/android-bound-text-v1.json",
+    "tests/support/neuron_generation.rs",
+    "//codex-rs/hepta-neuron:tests/support/joint_synthetic.rs",
+    "//codex-rs/hepta-neuron:tests/fixtures/joint-synthetic-v1.json",
+]
+
+_NATIVE_MEMORY_TEST_DATA = [
+    "//scripts/memory_cell_native:native_tick_interop",
+    "//scripts/memory_cell_network:model_child",
+]
+
 codex_rust_crate(
     name = "hepta-agentd",
-    compile_data = _HCSN_PEN_FIXTURES,
+    compile_data = _HCSN_PEN_FIXTURES + _HOS2_NOTES_FIXTURES + _ORIGINAL_TEST_COMPILE_INPUTS,
     crate_name = "codex_hepta_agentd",
-    extra_binaries_non_windows = ["//codex-rs/cli:codex"],
-    integration_compile_data_extra = ["src/native_terminal_owners_test_support.rs"],
+    extra_binaries_non_windows = [
+        "//codex-rs/cli:codex",
+        "//codex-rs/hepta-infer-worker-host:hepta-infer-worker",
+        "//codex-rs/hepta-infer-worker-host:hepta-joint-propose",
+    ],
+    integration_compile_data_extra = [
+        "src/dev_memory_owner_protocol.rs",
+        "src/native_terminal_owners_test_support.rs",
+        "//codex-rs/hepta-infer-worker-host:src/final_use_issuer_test_support.rs",
+    ],
     integration_test_timeout = "long",
     # Real Agentd tests bind Unix sockets under the launcher's short macOS temp root.
     integration_test_use_workspace_launcher = True,
+    test_data_extra = [
+        "//scripts/memory_cell_native:native_tick_contract.py",
+        "//scripts/memory_cell_native:native_tick_interop.py",
+    ] + _NATIVE_MEMORY_TEST_DATA,
     unit_test_dependency_replacements = _UNIT_TEST_DEPENDENCIES,
+    unit_test_extra_binaries = [
+        "//codex-rs/cli:codex",
+        "//codex-rs/hepta-infer-worker-host:hepta-joint-propose",
+    ],
+    windows_unit_test_namespaces = [
+        "prompt_runtime::product::tests::",
+        "prompt_runtime::tests::",
+    ],
 )
 
 # Compile the local writer qualification separately from the default product
@@ -41,19 +89,46 @@ rust_library(
     name = "hepta-agentd-cognitive-write-qualification-lib",
     testonly = True,
     srcs = glob(["src/**/*.rs"]),
-    compile_data = _HCSN_PEN_FIXTURES,
+    compile_data = _HCSN_PEN_FIXTURES + _HOS2_NOTES_FIXTURES + _ORIGINAL_TEST_COMPILE_INPUTS,
     crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
     crate_name = "codex_hepta_agentd",
     crate_root = "src/lib.rs",
     edition = "2024",
     visibility = ["//visibility:private"],
-    deps = rust_test_dependencies(_UNIT_TEST_DEPENDENCIES),
+    deps = rust_test_dependencies(_QUALIFICATION_CLOCK_DEPENDENCIES),
+)
+
+# Explicitly compile the retained, opt-in native Memory example. This target
+# does not add a test launcher or execute the example.
+rust_binary(
+    name = "native-memory-daemon-example",
+    testonly = True,
+    srcs = [
+        "examples/native_memory_daemon.rs",
+        "examples/native_memory_support/mod.rs",
+    ],
+    crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
+    crate_name = "native_memory_daemon",
+    crate_root = "examples/native_memory_daemon.rs",
+    edition = "2024",
+    rustc_flags = WINDOWS_RUSTC_LINK_FLAGS + [
+        "--remap-path-prefix=../codex-rs=",
+        "--remap-path-prefix=codex-rs=",
+    ],
+    visibility = ["//visibility:private"],
+    deps = [":hepta-agentd-cognitive-write-qualification-lib"] + rust_test_dependencies(_QUALIFICATION_CLOCK_DEPENDENCIES),
 )
 
 rust_test(
     name = "hepta-agentd-cognitive-write-qualification-test-bin",
+    compile_data = _HOS2_NOTES_FIXTURES + _ORIGINAL_TEST_COMPILE_INPUTS,
     crate = ":hepta-agentd-cognitive-write-qualification-lib",
     crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
+    data = [
+        "//codex-rs/cli:codex",
+        "//scripts/memory_cell_native:native_tick_contract.py",
+        "//scripts/memory_cell_native:native_tick_interop.py",
+    ] + _NATIVE_MEMORY_TEST_DATA,
     rustc_flags = WINDOWS_RUSTC_LINK_FLAGS + [
         "--remap-path-prefix=../codex-rs=",
         "--remap-path-prefix=codex-rs=",
@@ -61,7 +136,7 @@ rust_test(
     tags = ["manual"],
     visibility = ["//visibility:private"],
     deps = rust_test_dependencies(
-        _UNIT_TEST_DEPENDENCIES,
+        _QUALIFICATION_CLOCK_DEPENDENCIES,
         normal_dev = True,
     ),
 )
@@ -69,6 +144,9 @@ rust_test(
 workspace_root_test(
     name = "hepta-agentd-cognitive-write-qualification-test",
     args = ["runtime::tests::qualification_"],
+    runfile_env = {
+        "//codex-rs/cli:codex": "CARGO_BIN_EXE_codex",
+    },
     test_bin = ":hepta-agentd-cognitive-write-qualification-test-bin",
     workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
 )
@@ -99,7 +177,7 @@ rust_binary(
     tags = ["manual"],
     target_compatible_with = _COGNITIVE_E2E_COMPATIBILITY,
     visibility = ["//visibility:private"],
-    deps = [":hepta-agentd-cognitive-write-qualification-lib"] + all_crate_deps(),
+    deps = [":hepta-agentd-cognitive-write-qualification-lib"] + rust_test_dependencies(_QUALIFICATION_CLOCK_DEPENDENCIES),
 )
 
 rust_test(
@@ -117,8 +195,8 @@ rust_test(
     tags = ["manual"],
     target_compatible_with = _COGNITIVE_E2E_COMPATIBILITY,
     visibility = ["//visibility:private"],
-    deps = [":hepta-agentd-cognitive-write-qualification-lib"] + all_crate_deps(
-        normal = True,
+    deps = [":hepta-agentd-cognitive-write-qualification-lib"] + rust_test_dependencies(
+        _QUALIFICATION_CLOCK_DEPENDENCIES,
         normal_dev = True,
     ),
 )
@@ -148,4 +226,163 @@ exports_files(
         "tests/supervisord_product_e2e.rs",
     ],
     visibility = ["//codex-rs/hepta-contracts:__pkg__"],
+)
+
+# Exercise required-owner startup rejection with a matching read-only
+# no-default-features product. The public wrapper is an ordinary //... test;
+# only its private implementation binary follows the existing manual convention.
+rust_library(
+    name = "hepta-agentd-cognitive-readonly-product-lib",
+    testonly = True,
+    srcs = glob(["src/**/*.rs"]),
+    compile_data = _HCSN_PEN_FIXTURES + _HOS2_NOTES_FIXTURES + _ORIGINAL_TEST_COMPILE_INPUTS,
+    crate_features = [],
+    crate_name = "codex_hepta_agentd",
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    target_compatible_with = _COGNITIVE_E2E_COMPATIBILITY,
+    visibility = ["//visibility:private"],
+    deps = all_crate_deps(),
+)
+
+rust_binary(
+    name = "hepta-agentd-cognitive-readonly-product-bin",
+    testonly = True,
+    srcs = glob(["src/**/*.rs"]),
+    crate_features = [],
+    crate_name = "codex_hepta_agentd",
+    crate_root = "src/main.rs",
+    edition = "2024",
+    rustc_env = {
+        "CARGO_BIN_NAME": "codex-hepta-agentd",
+    },
+    rustc_flags = WINDOWS_RUSTC_LINK_FLAGS + [
+        "--remap-path-prefix=../codex-rs=",
+        "--remap-path-prefix=codex-rs=",
+    ],
+    tags = ["manual"],
+    target_compatible_with = _COGNITIVE_E2E_COMPATIBILITY,
+    visibility = ["//visibility:private"],
+    deps = [":hepta-agentd-cognitive-readonly-product-lib"] + all_crate_deps(),
+)
+
+rust_test(
+    name = "hepta-agentd-cognitive-readonly-product-test-bin",
+    srcs = ["tests/cognitive_product_e2e.rs"] + glob(["tests/support/**/*.rs"]),
+    compile_data = _HCSN_PEN_FIXTURES + _HOS2_NOTES_FIXTURES + _ORIGINAL_TEST_COMPILE_INPUTS + [
+        "src/native_terminal_owners_test_support.rs",
+    ],
+    crate_features = [],
+    crate_name = "cognitive_product_e2e",
+    crate_root = "tests/cognitive_product_e2e.rs",
+    data = glob(["tests/support/**"]),
+    edition = "2024",
+    rustc_flags = WINDOWS_RUSTC_LINK_FLAGS + [
+        "--remap-path-prefix=../codex-rs=",
+        "--remap-path-prefix=codex-rs=",
+    ],
+    tags = ["manual"],
+    target_compatible_with = _COGNITIVE_E2E_COMPATIBILITY,
+    visibility = ["//visibility:private"],
+    deps = [":hepta-agentd-cognitive-readonly-product-lib"] + all_crate_deps(
+        normal = True,
+        normal_dev = True,
+    ),
+)
+
+workspace_root_test(
+    name = "hepta-agentd-cognitive-readonly-product-test",
+    timeout = "long",
+    args = [
+        "--exact",
+        "cognitive_store_unavailable_fails_closed_before_provider",
+    ],
+    runfile_env = {
+        ":hepta-agentd-cognitive-readonly-product-bin": "CARGO_BIN_EXE_codex-hepta-agentd",
+    },
+    target_compatible_with = _COGNITIVE_E2E_COMPATIBILITY,
+    test_bin = ":hepta-agentd-cognitive-readonly-product-test-bin",
+    test_threads = 1,
+    visibility = ["//visibility:public"],
+    workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
+)
+
+# The trusted Linux embedding explicitly supplies the original production owner.
+# Keep this explicitly injected UI variant separate from the default library.
+_DESKTOP_OBJECTIVE_FEATURES = [
+    "desktop-objective-ui",
+    "production-cognitive-write",
+]
+
+_DESKTOP_OBJECTIVE_COMPATIBILITY = select({
+    "@platforms//os:linux": [],
+    "//conditions:default": ["@platforms//:incompatible"],
+})
+
+rust_library(
+    name = "hepta-agentd-desktop-objective",
+    srcs = glob(["src/**/*.rs"]),
+    compile_data = _HCSN_PEN_FIXTURES + _HOS2_NOTES_FIXTURES + _ORIGINAL_TEST_COMPILE_INPUTS,
+    crate_features = _DESKTOP_OBJECTIVE_FEATURES,
+    crate_name = "codex_hepta_agentd",
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    target_compatible_with = _DESKTOP_OBJECTIVE_COMPATIBILITY,
+    visibility = ["//visibility:public"],
+    deps = all_crate_deps(),
+)
+
+rust_library(
+    name = "hepta-agentd-desktop-objective-test-lib",
+    testonly = True,
+    srcs = glob(["src/**/*.rs"]),
+    compile_data = _HCSN_PEN_FIXTURES + _HOS2_NOTES_FIXTURES + _ORIGINAL_TEST_COMPILE_INPUTS,
+    crate_features = _DESKTOP_OBJECTIVE_FEATURES,
+    crate_name = "codex_hepta_agentd",
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    target_compatible_with = _DESKTOP_OBJECTIVE_COMPATIBILITY,
+    visibility = ["//visibility:private"],
+    deps = rust_test_dependencies(_UNIT_TEST_DEPENDENCIES),
+)
+
+rust_test(
+    name = "hepta-agentd-desktop-objective-test-bin",
+    compile_data = _HCSN_PEN_FIXTURES + _HOS2_NOTES_FIXTURES + _ORIGINAL_TEST_COMPILE_INPUTS,
+    crate = ":hepta-agentd-desktop-objective-test-lib",
+    crate_features = _DESKTOP_OBJECTIVE_FEATURES,
+    data = _NATIVE_MEMORY_TEST_DATA,
+    rustc_flags = [
+        "--remap-path-prefix=../codex-rs=",
+        "--remap-path-prefix=codex-rs=",
+    ],
+    tags = ["manual"],
+    target_compatible_with = _DESKTOP_OBJECTIVE_COMPATIBILITY,
+    visibility = ["//visibility:private"],
+    deps = rust_test_dependencies(
+        _UNIT_TEST_DEPENDENCIES,
+        normal_dev = True,
+    ),
+)
+
+workspace_root_test(
+    name = "hepta-agentd-desktop-objective-test",
+    timeout = "long",
+    args = ["production_composition::"],
+    env = {
+        "INSTA_SNAPSHOT_PATH": "src",
+        "INSTA_WORKSPACE_ROOT": ".",
+    },
+    target_compatible_with = _DESKTOP_OBJECTIVE_COMPATIBILITY,
+    test_bin = ":hepta-agentd-desktop-objective-test-bin",
+    test_threads = 1,
+    workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
+)
+
+qualification_lease_clock_library(
+    name = "hepta-agentd",
+    base_replacements = _UNIT_TEST_DEPENDENCIES,
+    compile_data = _HCSN_PEN_FIXTURES + _HOS2_NOTES_FIXTURES + _ORIGINAL_TEST_COMPILE_INPUTS,
+    crate_features = ["production-cognitive-write"],
+    crate_name = "codex_hepta_agentd",
 )

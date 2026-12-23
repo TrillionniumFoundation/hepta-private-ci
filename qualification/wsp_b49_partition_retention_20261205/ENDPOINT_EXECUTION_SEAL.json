@@ -1,0 +1,268 @@
+{
+  "schema": "hepta-belief-partition-endpoint-execution-v1",
+  "remote_root": "/home/qian-qi/work/wsp-belief-partition-20261204-root30796",
+  "source_seal": {
+    "path": "ENDPOINT_SOURCE_SEAL.json",
+    "bytes": 2364,
+    "sha256": "b8e9576cec9dc77a319e0aa0784dfaf05d53051e0d31ee96c8f3eda3207821b8"
+  },
+  "fit_seal": {
+    "path": "/home/qian-qi/work/wsp-belief-partition-20261204-root30796/fit-recovery-v1/FIT_SEAL.json",
+    "bytes": 9463,
+    "sha256": "473079953ef765fd4de615b459ff650e7595eafe582af56f3340abd774d348c9"
+  },
+  "output_relative": "endpoint-results-recovery-v1",
+  "source_frozen_before_fit_outputs_observed": true,
+  "baseline_sha256": "608e4f54ebf89d85f9778a26034144c6c7cc3f5f8e0b988cbcd9a5ac57dcb937",
+  "maximum_native_calls": 8,
+  "planned_native_calls": 8,
+  "attempt_accounting": {
+    "original_fit_attempts": "four dispatched outcomes lost; none observed before recovery",
+    "recovery_fit_attempts": 4,
+    "optimizer_attempts_upper_bound": 8,
+    "completed_feature_native_calls_reused": 6,
+    "feature_native_calls_repeated": 0
+  },
+  "arms": [
+    {
+      "id": "original_direct",
+      "encoder": "original",
+      "method": "direct",
+      "fit_result": {
+        "path": "/home/qian-qi/work/wsp-belief-partition-20261204-root30796/fit-recovery-v1/results/original/direct/RESULT.json",
+        "bytes": 4068,
+        "sha256": "372d6d19b3fb702077d681a7c85b0e5590dfa94525e6334a1fe996264e9c7f07"
+      },
+      "candidate": {
+        "path": "/home/qian-qi/work/wsp-belief-partition-20261204-root30796/fit-recovery-v1/results/original/direct/candidate.json",
+        "bytes": 384443,
+        "sha256": "3fc1990c042244f893013e9e5f6ab212af5ea511c51dc96153f26cdb8c487317"
+      },
+      "evaluate": true,
+      "observed_fit_budget": {
+        "B_delta_L1_exact": "153743355363901057/144115188075855872",
+        "B_delta_Linfinity_exact": "41238462357127309/144115188075855872"
+      },
+      "observed_planning_pass": true,
+      "supervisor_receipt": {
+        "at_unix_ms": 1796430778347,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2439e4668-e37d-c680",
+        "launch_nonce": "5f502c4013861f99f0fc8a224742d21c",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 853,
+            "stored": 853
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    {
+      "id": "original_gradient",
+      "encoder": "original",
+      "method": "gradient",
+      "fit_result": {
+        "path": "/home/qian-qi/work/wsp-belief-partition-20261204-root30796/fit-recovery-v1/results/original/gradient/RESULT.json",
+        "bytes": 1626,
+        "sha256": "ac333bd209d63af57724f9910f0f18a8c1591c89bfc986db50199db230729fc6"
+      },
+      "candidate": {
+        "path": "/home/qian-qi/work/wsp-belief-partition-20261204-root30796/fit-recovery-v1/results/original/gradient/candidate.json",
+        "bytes": 384428,
+        "sha256": "26b7fb606208b9b14088d47b321463f85a27d77aac16af3dabc75b94e32ea6e0"
+      },
+      "evaluate": true,
+      "observed_fit_budget": {
+        "B_delta_L1_exact": "56312159737698220293/36893488147419103232",
+        "B_delta_Linfinity_exact": "6648547920751625/72057594037927936"
+      },
+      "observed_planning_pass": true,
+      "supervisor_receipt": {
+        "at_unix_ms": 1796430775054,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2439e354a-e37d-c67c",
+        "launch_nonce": "ca26049ef70641ca103df48eb2f6cd45",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 855,
+            "stored": 855
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    {
+      "id": "wire_only_direct",
+      "encoder": "wire_only",
+      "method": "direct",
+      "fit_result": {
+        "path": "/home/qian-qi/work/wsp-belief-partition-20261204-root30796/fit-recovery-v1/results/wire_only/direct/RESULT.json",
+        "bytes": 4112,
+        "sha256": "5f06197c0a0167a522d4be966574cdb0b6c6a5de2f8c1f47b7f05e4d2a7e2d19"
+      },
+      "candidate": {
+        "path": "/home/qian-qi/work/wsp-belief-partition-20261204-root30796/fit-recovery-v1/results/wire_only/direct/candidate.json",
+        "bytes": 383019,
+        "sha256": "821e60dfa3383d5b504883ae8e563c17d36a4b5f8b71ae0451b7d0de7148ace5"
+      },
+      "evaluate": true,
+      "observed_fit_budget": {
+        "B_delta_L1_exact": "38186222030534457/36028797018963968",
+        "B_delta_Linfinity_exact": "75689130233850173/144115188075855872"
+      },
+      "observed_planning_pass": true,
+      "supervisor_receipt": {
+        "at_unix_ms": 1796430776738,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2439e3e04-e37d-c67d",
+        "launch_nonce": "2eea4d3612a934a3460fb35697d8c74c",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 854,
+            "stored": 854
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    {
+      "id": "wire_only_gradient",
+      "encoder": "wire_only",
+      "method": "gradient",
+      "fit_result": {
+        "path": "/home/qian-qi/work/wsp-belief-partition-20261204-root30796/fit-recovery-v1/results/wire_only/gradient/RESULT.json",
+        "bytes": 3804,
+        "sha256": "6db7ab4cd1c5f6416ae8eafc37e15fd2c5bbdde9831d70d9c9f450b5672fb42a"
+      },
+      "candidate": {
+        "path": "/home/qian-qi/work/wsp-belief-partition-20261204-root30796/fit-recovery-v1/results/wire_only/gradient/candidate.json",
+        "bytes": 383027,
+        "sha256": "eb201a3945aad35a768b9c46997ccd35e5fcc7c177127ce00a0e918589a133e7"
+      },
+      "evaluate": true,
+      "observed_fit_budget": {
+        "B_delta_L1_exact": "62395873889211792069/36893488147419103232",
+        "B_delta_Linfinity_exact": "1803305776637315/18014398509481984"
+      },
+      "observed_planning_pass": true,
+      "supervisor_receipt": {
+        "at_unix_ms": 1796430780317,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2439e4da0-e37d-c682",
+        "launch_nonce": "2e59889800a8c0f25cedc71adb0ff125",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 856,
+            "stored": 856
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    }
+  ],
+  "sealed_at_utc": "2026-12-05 00:40:44 UTC",
+  "execution_idempotency_key": "wsp-b49-endpoint-recovery-native-30796-v1",
+  "independent_checker": {
+    "runs_in_parallel": true,
+    "failure_blocks_qualification": true,
+    "qualification_not_inferred_from_native_alone": true,
+    "binding": "Exact checker and checker seal are bound by recovery FIT_SEAL.json; abbreviated hashes are not identity claims."
+  }
+}

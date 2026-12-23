@@ -1,0 +1,47 @@
+{
+  "schema": "artifact-witness-preflight-independent-source-review-v1",
+  "reviewer": "cell_audit",
+  "status": "SOURCE_REVIEW_NO_NEW_STATIC_BLOCKER_NOT_FORMATTED_NOT_COMPILED_NOT_EXECUTED",
+  "base_commit": "e3b801afa2f6d8db3bdef847a99c1c5fa012a3cb",
+  "source_manifest_sha256": "8589bf29d6552d7d6fec086bca4f0ee924cb5d30455a3f92b631a27978a08870",
+  "source_patch_sha256": "042a9fe34cc5fc8437dbe01aaf1c56522f4ae3c6f2b756c47b16ba14028addbf",
+  "files": [
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+      "size": 85147,
+      "sha256": "7afeb3b5b02cb6482703229543a6a21ac35203695e679ccd4422c87a718f0953",
+      "git_blob": "870021eb8edf82fd425df3298506fb08dee10f07"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_host_witness_preflight_tests.rs",
+      "size": 9431,
+      "sha256": "3ea959a0529373659f5827a8e59dbb40927daf612b9be7ef207768f8faf59225",
+      "git_blob": "0308342b6c62fefa245ac580c01d583e39830dae"
+    }
+  ],
+  "reviewed_context": [
+    "owner_host.rs:ensure_witness_durable_inner",
+    "owner_host.rs:open_internal/open_with_required_current_head/Drop",
+    "owner_host.rs:recover_publication/resume_publication/persist_checkpoint",
+    "owner_host.rs:test helpers visibility",
+    "publication.rs:record_witness_durable/acknowledge",
+    "storage.rs:RegistryHeadWitnessReceipt"
+  ],
+  "findings": [
+    "The full cloned transaction transition is validated before witness or CURRENT publication; the original transaction remains unchanged on this preflight rejection.",
+    "The real writer receipt is checked for exact equality (binding, witness_digest, file_digest, encoded_bytes) before CURRENT publication.",
+    "The transaction is replaced only after CURRENT is read back exactly; a subsequent checkpoint failure may leave a committed CURRENT and WitnessDurable in-memory transaction, which is explicitly tested rather than described as no execution.",
+    "The cold recovery fixture explicitly drops the original host, whose Drop releases the OS writer fence. RegistryReady has no Drop implementation, so its remaining fields may be used after this partial move.",
+    "The recovery fixture removes only its deliberately introduced checkpoint-directory obstruction, retains the independently pinned signed CURRENT, recovers the original RegistryDurable checkpoint, and resumes the exact earlier transaction snapshot; the retry validates existing witness bytes and CURRENT instead of creating a different logical publication.",
+    "The four new test definitions exercise actual filesystem and registry paths. Resigned mismatch fixtures retain structurally valid signatures and reject the binding/head relation at the transaction preflight.",
+    "Sibling test helpers are pub(super); the transaction is Clone, the receipt is Copy/Eq, and the explicit pretty_assertions::assert_eq import avoids the prior glob macro ambiguity."
+  ],
+  "limitations": [
+    "This is static source review only, not a Rust compilation or test result.",
+    "No process crash or exhaustive filesystem failure schedule was executed.",
+    "Pending-withdrawal retirement (B) is outside this change.",
+    "Existing read-only/cold authority and current owner requirements remain in force."
+  ],
+  "source_modified": false,
+  "native_commands_executed": false
+}

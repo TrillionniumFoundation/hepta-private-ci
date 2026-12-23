@@ -38,12 +38,28 @@ fn item(name: &str) -> CognitiveContextItem {
     }
 }
 
-struct View(Mutex<Option<(PathBuf, RegistrySnapshotReceipt, Digest32)>>);
+struct View(
+    Mutex<Option<(PathBuf, RegistrySnapshotReceipt, Digest32)>>,
+    std::sync::atomic::AtomicBool,
+    std::sync::atomic::AtomicU64,
+);
 impl CurrentCognitiveRegistry for View {
     fn current(&self) -> Result<VerifiedCurrentRegistryViewV1, String> {
+        let delay = self.2.load(std::sync::atomic::Ordering::SeqCst);
+        if delay != 0 {
+            std::thread::sleep(std::time::Duration::from_micros(delay));
+        }
         let view = self.0.lock().unwrap();
         let (path, receipt, predecessor_head) =
             view.as_ref().ok_or("independent witness unavailable")?;
+        if self.1.load(std::sync::atomic::Ordering::SeqCst) {
+            return verified_fixture_current_view_with_signer(
+                File::open(path).map_err(|error| error.to_string())?,
+                *receipt,
+                *predecessor_head,
+                ed25519_dalek::SigningKey::from_bytes(&[24_u8; 32]),
+            );
+        }
         verified_fixture_current_view(
             File::open(path).map_err(|error| error.to_string())?,
             *receipt,
@@ -57,9 +73,36 @@ struct Fixture {
     registry: ArtifactRegistry,
     view: Arc<View>,
     ranker: Arc<PinnedCognitiveRanker>,
+    selected: PinnedCandidateSpec,
+    model_pin: TabularPayloadPinV1,
 }
 
 fn fixture(items: &[CognitiveContextItem], scores: &[i64]) -> Fixture {
+    fixture_with_lineage(items, scores, FixtureLineage::Root)
+}
+
+enum FixtureLineage {
+    Root,
+    Candidate {
+        parent: Box<ArtifactManifest>,
+        dataset: Digest32,
+        generation: Generation,
+    },
+}
+
+fn fixture_with_lineage(
+    items: &[CognitiveContextItem],
+    scores: &[i64],
+    lineage: FixtureLineage,
+) -> Fixture {
+    let (generation, dataset_digest, parent) = match lineage {
+        FixtureLineage::Root => (Generation::new(1).unwrap(), hash("fixture-dataset"), None),
+        FixtureLineage::Candidate {
+            parent,
+            dataset,
+            generation,
+        } => (generation, dataset, Some(*parent)),
+    };
     let directory = tempfile::tempdir().unwrap();
     let sensor = cognitive_sensor_id("lemon").unwrap();
     let actions: Vec<_> = items
@@ -71,9 +114,9 @@ fn fixture(items: &[CognitiveContextItem], scores: &[i64]) -> Fixture {
     let model = fit_tabular_operator_strict_v2(TabularOperatorPlanV1 {
         artifact_id: id("read-ranker"),
         producer_id: id("fixture-trainer"),
-        generation: Generation::new(1).unwrap(),
+        generation,
         objective_digest: hash("read-ranking-task"),
-        dataset_digest: hash("fixture-dataset"),
+        dataset_digest,
         sensor_core_digest: hash("exact-query-revision-v1"),
         training_profile_digest: hash("strict-table-v1"),
         minimum_samples_per_cell: 2,
@@ -110,7 +153,7 @@ fn fixture(items: &[CognitiveContextItem], scores: &[i64]) -> Fixture {
         artifact_id: model.artifact_id,
         kind: ArtifactKind::Policy,
         generation: model.generation,
-        predecessor_id: None,
+        predecessor_id: parent.as_ref().map(|value| value.artifact_id.clone()),
         content_digest: model_pin.payload_digest,
         objective_digest: model_pin.objective_digest,
         support_digest: model_pin.dataset_digest,
@@ -119,6 +162,14 @@ fn fixture(items: &[CognitiveContextItem], scores: &[i64]) -> Fixture {
         encoded_size_bytes: bytes.len() as u64,
     };
     let mut registry = ArtifactRegistry::new();
+    if let Some(parent) = parent {
+        registry
+            .append(ArtifactEvent::Register {
+                event_id: id("register-parent"),
+                manifest: parent,
+            })
+            .unwrap();
+    }
     registry
         .append(ArtifactEvent::Register {
             event_id: id("register"),
@@ -140,22 +191,23 @@ fn fixture(items: &[CognitiveContextItem], scores: &[i64]) -> Fixture {
         hash("fixture-host-binding"),
     )
     .unwrap();
-    let view = Arc::new(View(Mutex::new(Some((
-        snapshot.clone(),
+    let view = Arc::new(View(
+        Mutex::new(Some((snapshot.clone(), registry_receipt, Digest32::ZERO))),
+        std::sync::atomic::AtomicBool::new(false),
+        std::sync::atomic::AtomicU64::new(0),
+    ));
+    let selected = PinnedCandidateSpec {
         registry_receipt,
-        Digest32::ZERO,
-    )))));
+        manifest,
+    };
     let ranker = Arc::new(
         PinnedCognitiveRanker::load(
             owner(),
             1,
             File::open(snapshot).unwrap(),
             File::open(payload).unwrap(),
-            PinnedCandidateSpec {
-                registry_receipt,
-                manifest,
-            },
-            model_pin,
+            selected.clone(),
+            model_pin.clone(),
             view.clone(),
         )
         .unwrap(),
@@ -165,7 +217,147 @@ fn fixture(items: &[CognitiveContextItem], scores: &[i64]) -> Fixture {
         registry,
         view,
         ranker,
+        selected,
+        model_pin,
     }
+}
+
+#[path = "cognitive_ranker_selection_tests.rs"]
+mod evaluated_selection;
+
+#[path = "cognitive_three_generation_tests.rs"]
+mod three_generation_learning;
+
+#[test]
+fn current_revoked_during_read_rejects_before_permutation_is_visible() {
+    struct InterleavedCurrent {
+        normal: Arc<View>,
+        revoked: (PathBuf, RegistrySnapshotReceipt, Digest32),
+        calls: std::sync::atomic::AtomicU64,
+        restore: std::sync::atomic::AtomicBool,
+    }
+    impl CurrentCognitiveRegistry for InterleavedCurrent {
+        fn current(&self) -> Result<VerifiedCurrentRegistryViewV1, String> {
+            let call = self.calls.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+            if call < 2 || self.restore.load(std::sync::atomic::Ordering::SeqCst) {
+                return self.normal.current();
+            }
+            verified_fixture_current_view(
+                File::open(&self.revoked.0).map_err(|error| error.to_string())?,
+                self.revoked.1,
+                self.revoked.2,
+            )
+        }
+    }
+    let original = [item("one"), item("two")];
+    let mut fixture = fixture(&original, &[0, 10]);
+    let predecessor = fixture.registry.snapshot().head_digest;
+    fixture
+        .registry
+        .append(ArtifactEvent::Revoke(StateChange {
+            event_id: id("during-read-revoke"),
+            artifact_id: id("read-ranker"),
+            evaluator_id: id("independent-evaluator"),
+            reason_digest: hash("read-withdrawn"),
+        }))
+        .unwrap();
+    let revoked_path = fixture.directory.path().join("during-read-revoked");
+    let receipt = write_registry_snapshot(
+        CreateOnlyArtifactFile::create(&revoked_path).unwrap(),
+        &fixture.registry,
+        hash("fixture-host-binding"),
+    )
+    .unwrap();
+    let current = Arc::new(InterleavedCurrent {
+        normal: fixture.view.clone(),
+        revoked: (revoked_path, receipt, predecessor),
+        calls: std::sync::atomic::AtomicU64::new(0),
+        restore: std::sync::atomic::AtomicBool::new(false),
+    });
+    let ranker = PinnedCognitiveRanker::load(
+        owner(),
+        /*body_generation*/ 1,
+        File::open(fixture.directory.path().join("snapshot")).unwrap(),
+        File::open(fixture.directory.path().join("payload")).unwrap(),
+        fixture.selected.clone(),
+        fixture.model_pin.clone(),
+        current.clone(),
+    )
+    .unwrap();
+    let mut records = original.clone();
+    let error = ranker.rank(&owner(), 1, "lemon", &mut records).unwrap_err();
+    assert!(
+        error.contains("not eligible"),
+        "actual CURRENT lineage must refuse: {error}"
+    );
+    assert_eq!(records, original);
+    current
+        .restore
+        .store(true, std::sync::atomic::Ordering::SeqCst);
+    assert!(ranker.rank(&owner(), 1, "lemon", &mut records).is_err());
+    assert_eq!(records, original);
+}
+
+#[test]
+fn a_past_authenticated_current_cannot_load_at_the_consumer_wall_clock() {
+    struct PastCurrent(Arc<View>);
+    impl CurrentCognitiveRegistry for PastCurrent {
+        fn current(&self) -> Result<VerifiedCurrentRegistryViewV1, String> {
+            let (path, receipt, predecessor) = self.0.0.lock().unwrap().clone().unwrap();
+            let now = current_unix_micros()? / 1_000_000;
+            verified_fixture_current_view_with_window(
+                File::open(path).map_err(|error| error.to_string())?,
+                receipt,
+                predecessor,
+                ed25519_dalek::SigningKey::from_bytes(&[23_u8; 32]),
+                now - 10,
+                now - 1,
+            )
+        }
+    }
+    let original = [item("one"), item("two")];
+    let fixture = fixture(&original, &[0, 10]);
+    let result = PinnedCognitiveRanker::load(
+        owner(),
+        /*body_generation*/ 1,
+        File::open(fixture.directory.path().join("snapshot")).unwrap(),
+        File::open(fixture.directory.path().join("payload")).unwrap(),
+        fixture.selected.clone(),
+        fixture.model_pin.clone(),
+        Arc::new(PastCurrent(fixture.view.clone())),
+    );
+    assert!(matches!(result, Err(error) if error.contains("CURRENT validity ended")));
+}
+
+#[test]
+fn a_different_signed_current_owner_cannot_reopen_the_loaded_consumer() {
+    let original = vec![item("one"), item("two")];
+    let fixture = fixture(&original, &[0, 10]);
+    let mut ranked = original.clone();
+    // The snapshot, registry namespace and manifest remain byte-for-byte equal;
+    // only the independently authenticated owner trust snapshot changes.
+    fixture
+        .view
+        .1
+        .store(true, std::sync::atomic::Ordering::SeqCst);
+    assert!(
+        fixture
+            .ranker
+            .rank(&owner(), 1, "lemon", &mut ranked)
+            .is_err()
+    );
+    assert_eq!(ranked, original);
+    fixture
+        .view
+        .1
+        .store(false, std::sync::atomic::Ordering::SeqCst);
+    assert!(
+        fixture
+            .ranker
+            .rank(&owner(), 1, "lemon", &mut ranked)
+            .is_err()
+    );
+    assert_eq!(ranked, original);
 }
 
 #[test]
@@ -175,7 +367,7 @@ fn current_loaded_model_changes_read_order_and_abstains_on_unseen_or_corrected_r
     let mut ranked = original.clone();
     fixture
         .ranker
-        .rank(&owner(), 1, "lemon", &mut ranked)
+        .rank(&owner(), /*generation*/ 1, "lemon", &mut ranked)
         .unwrap();
     assert_eq!(ranked, vec![original[1].clone(), original[0].clone()]);
     for query in ["unseen", "lemon"] {
@@ -186,21 +378,21 @@ fn current_loaded_model_changes_read_order_and_abstains_on_unseen_or_corrected_r
         let before = unknown.clone();
         fixture
             .ranker
-            .rank(&owner(), 1, query, &mut unknown)
+            .rank(&owner(), /*generation*/ 1, query, &mut unknown)
             .unwrap();
         assert_eq!(unknown, before);
     }
     assert!(
         fixture
             .ranker
-            .rank(&owner(), 2, "lemon", &mut ranked)
+            .rank(&owner(), /*generation*/ 2, "lemon", &mut ranked)
             .is_err()
     );
     let foreign = AgentId::parse("00000000-0000-4000-8000-000000000120").unwrap();
     assert!(
         fixture
             .ranker
-            .rank(&foreign, 1, "lemon", &mut ranked)
+            .rank(&foreign, /*generation*/ 1, "lemon", &mut ranked)
             .is_err()
     );
 }
@@ -237,7 +429,7 @@ fn missing_or_revoked_current_witness_closes_ranker_without_baseline_fallback() 
         assert!(
             fixture
                 .ranker
-                .rank(&owner(), 1, "lemon", &mut items)
+                .rank(&owner(), /*generation*/ 1, "lemon", &mut items)
                 .is_err()
         );
         assert_eq!(items, original);
@@ -245,7 +437,7 @@ fn missing_or_revoked_current_witness_closes_ranker_without_baseline_fallback() 
         assert!(
             fixture
                 .ranker
-                .rank(&owner(), 1, "lemon", &mut items)
+                .rank(&owner(), /*generation*/ 1, "lemon", &mut items)
                 .is_err()
         );
     }
@@ -259,7 +451,7 @@ fn new_generation_candidate_changes_behavior_and_explicit_predecessor_reload_res
     let mut ranked = original.clone();
     candidate
         .ranker
-        .rank(&owner(), 1, "lemon", &mut ranked)
+        .rank(&owner(), /*generation*/ 1, "lemon", &mut ranked)
         .unwrap();
     assert_eq!(ranked, vec![original[1].clone(), original[0].clone()]);
 
@@ -285,7 +477,7 @@ fn new_generation_candidate_changes_behavior_and_explicit_predecessor_reload_res
     assert!(
         candidate
             .ranker
-            .rank(&owner(), 1, "lemon", &mut ranked)
+            .rank(&owner(), /*generation*/ 1, "lemon", &mut ranked)
             .is_err(),
         "a revoked candidate must close rather than silently remain current"
     );
@@ -296,7 +488,7 @@ fn new_generation_candidate_changes_behavior_and_explicit_predecessor_reload_res
     let mut restored = original.clone();
     predecessor
         .ranker
-        .rank(&owner(), 1, "lemon", &mut restored)
+        .rank(&owner(), /*generation*/ 1, "lemon", &mut restored)
         .unwrap();
     assert_eq!(restored, original);
 }
@@ -317,6 +509,10 @@ async fn sqlite_read_consumer_uses_fitted_order_before_limit_and_rechecks_deleti
 
     let directory = tempfile::tempdir().unwrap();
     let fleet = directory.path().join("fleet");
+    #[cfg(windows)]
+    let _fleet_directory =
+        codex_utils_path::open_private_state_directory(&fleet).expect("private fixture fleet root");
+    #[cfg(not(windows))]
     std::fs::create_dir(&fleet).unwrap();
     let fleet = std::fs::canonicalize(&fleet).unwrap();
     let layout = HeptaFleetRoot::parse(fleet)
@@ -361,15 +557,28 @@ async fn sqlite_read_consumer_uses_fitted_order_before_limit_and_rechecks_deleti
             .unwrap();
         memory_ids.push(memory.id.memory_id);
     }
-    let baseline = crate::cognitive_context::read(&store, &owner(), 1, "lemon", 4, None)
-        .await
-        .unwrap();
+    let baseline = crate::cognitive_context::read(
+        &store,
+        &owner(),
+        /*body_generation*/ 1,
+        "lemon",
+        /*limit*/ 4,
+        /*ranker*/ None,
+    )
+    .await
+    .unwrap();
     assert_eq!(baseline.items.len(), 2);
     let fixture = fixture(&baseline.items, &[0, 10]);
-    let ranked =
-        crate::cognitive_context::read(&store, &owner(), 1, "lemon", 1, Some(&fixture.ranker))
-            .await
-            .unwrap();
+    let ranked = crate::cognitive_context::read(
+        &store,
+        &owner(),
+        /*body_generation*/ 1,
+        "lemon",
+        /*limit*/ 1,
+        Some(&fixture.ranker),
+    )
+    .await
+    .unwrap();
     assert_eq!(ranked.items, vec![baseline.items[1].clone()]);
     assert!(ranked.plan.as_ref().unwrap().read_allowed);
     // The read owner, not the learned ranker, remains authoritative on deletion.
@@ -381,7 +590,7 @@ async fn sqlite_read_consumer_uses_fitted_order_before_limit_and_rechecks_deleti
         .forget_memory(
             &access,
             &selected_id,
-            1,
+            /*expected_revision*/ 1,
             &ForgetMemoryDraft {
                 scope,
                 reason: "withdrawn".to_string(),
@@ -391,10 +600,16 @@ async fn sqlite_read_consumer_uses_fitted_order_before_limit_and_rechecks_deleti
         )
         .await
         .unwrap();
-    let after =
-        crate::cognitive_context::read(&store, &owner(), 1, "lemon", 1, Some(&fixture.ranker))
-            .await
-            .unwrap();
+    let after = crate::cognitive_context::read(
+        &store,
+        &owner(),
+        /*body_generation*/ 1,
+        "lemon",
+        /*limit*/ 1,
+        Some(&fixture.ranker),
+    )
+    .await
+    .unwrap();
     assert_eq!(after.items, vec![baseline.items[0].clone()]);
 }
 
@@ -430,6 +645,14 @@ async fn running_socket_uses_launch_bound_model_and_isolates_ranker_revocation()
     #[cfg(not(target_os = "macos"))]
     let directory = tempfile::tempdir().unwrap();
     let root = directory.path().canonicalize().unwrap();
+    #[cfg(windows)]
+    let (root, _private_root) = {
+        // Keep this positive owner fixture independent of the runner's inherited ACL.
+        let private = root.join("private-fixture");
+        let guard = codex_utils_path::open_private_state_directory(&private)
+            .expect("new private fixture root");
+        (private, guard)
+    };
     let fleet_path = root.join("fleet");
     let fleet_root = HeptaFleetRoot::parse(fleet_path.clone()).unwrap();
     let lifecycle = FleetRegistry::initialize(fleet_root.clone()).unwrap();
@@ -446,12 +669,16 @@ async fn running_socket_uses_launch_bound_model_and_isolates_ranker_revocation()
         )
         .unwrap();
     lifecycle
-        .compare_and_transition(&owner(), 0, AgentLifecycle::Starting)
+        .compare_and_transition(
+            &owner(),
+            /*expected_generation*/ 0,
+            AgentLifecycle::Starting,
+        )
         .unwrap();
     let config = crate::AgentdConfig::load(
         fleet_path,
         owner(),
-        1,
+        /*spawn_generation*/ 1,
         record.layout.home_root().to_path_buf(),
         record.layout.run_root().to_path_buf(),
         record.layout.home_root().to_path_buf(),
@@ -497,13 +724,27 @@ async fn running_socket_uses_launch_bound_model_and_isolates_ranker_revocation()
                 .unwrap(),
         );
     }
-    let baseline = crate::cognitive_context::read(&store, &owner(), 1, "lemon", 4, None)
-        .await
-        .unwrap();
+    let baseline = crate::cognitive_context::read(
+        &store,
+        &owner(),
+        /*body_generation*/ 1,
+        "lemon",
+        /*limit*/ 4,
+        /*ranker*/ None,
+    )
+    .await
+    .unwrap();
     assert_eq!(baseline.items.len(), 2);
-    let retained = crate::cognitive_context::read(&store, &owner(), 1, "orchard", 4, None)
-        .await
-        .unwrap();
+    let retained = crate::cognitive_context::read(
+        &store,
+        &owner(),
+        /*body_generation*/ 1,
+        "orchard",
+        /*limit*/ 4,
+        /*ranker*/ None,
+    )
+    .await
+    .unwrap();
     let mut fixture = fixture(&baseline.items, &[0, 10]);
     let config = config
         .with_cognitive_ranker(Arc::clone(&fixture.ranker))
@@ -511,13 +752,18 @@ async fn running_socket_uses_launch_bound_model_and_isolates_ranker_revocation()
     let attached_ranker = config.cognitive_ranker().unwrap();
     let (identity, registry, _writer_lock) = config.into_parts();
     let socket = identity.control_socket.clone();
-    let state = Arc::new(crate::AgentdState::new(identity, registry, 16).unwrap());
+    let state =
+        Arc::new(crate::AgentdState::new(identity, registry, /*event_capacity*/ 16).unwrap());
     state.attach_cognitive_store(Arc::clone(&store)).unwrap();
     state.mark_runtime_prerequisites_ready().unwrap();
     assert!(state.cognitive_ranker.set(attached_ranker).is_ok());
     // Running is lifecycle generation 2, while this body's identity is still 1.
     lifecycle
-        .compare_and_transition(&owner(), 1, AgentLifecycle::Running)
+        .compare_and_transition(
+            &owner(),
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )
         .unwrap();
     state.mark_app_server_ready().unwrap();
     let cancellation = CancellationToken::new();
@@ -527,11 +773,11 @@ async fn running_socket_uses_launch_bound_model_and_isolates_ranker_revocation()
             .await
             .unwrap();
     let task = tokio::spawn(server.run());
-    let client = crate::AgentdClient::new(socket.clone(), owner(), 1).unwrap();
+    let client = crate::AgentdClient::new(socket.clone(), owner(), /*spawn_generation*/ 1).unwrap();
     assert!(
-        crate::AgentdClient::new(socket, owner(), 2)
+        crate::AgentdClient::new(socket, owner(), /*spawn_generation*/ 2)
             .unwrap()
-            .cognitive_context("lemon".to_string(), 1)
+            .cognitive_context("lemon".to_string(), /*limit*/ 1)
             .await
             .is_err(),
         "lifecycle epoch must not become a substitute launch identity"
@@ -542,14 +788,14 @@ async fn running_socket_uses_launch_bound_model_and_isolates_ranker_revocation()
         capability.id == crate::COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY && capability.major == 1
     }));
     let ranked = client
-        .cognitive_context("lemon".to_string(), 1)
+        .cognitive_context("lemon".to_string(), /*limit*/ 1)
         .await
         .unwrap();
     assert_eq!(ranked.items, vec![baseline.items[1].clone()]);
     assert!(ranked.plan.as_ref().unwrap().read_allowed);
     assert_eq!(
         client
-            .cognitive_context("orchard".to_string(), 4)
+            .cognitive_context("orchard".to_string(), /*limit*/ 4)
             .await
             .unwrap()
             .items,
@@ -564,7 +810,7 @@ async fn running_socket_uses_launch_bound_model_and_isolates_ranker_revocation()
         .forget_memory(
             &access,
             &selected.id.memory_id,
-            1,
+            /*expected_revision*/ 1,
             &ForgetMemoryDraft {
                 scope,
                 reason: "withdrawn".to_string(),
@@ -579,7 +825,7 @@ async fn running_socket_uses_launch_bound_model_and_isolates_ranker_revocation()
         "a committed tombstone must invalidate final-use context bindings"
     );
     let after_tombstone = client
-        .cognitive_context("lemon".to_string(), 1)
+        .cognitive_context("lemon".to_string(), /*limit*/ 1)
         .await
         .unwrap();
     assert_eq!(after_tombstone.items, vec![baseline.items[0].clone()]);
@@ -611,7 +857,7 @@ async fn running_socket_uses_launch_bound_model_and_isolates_ranker_revocation()
     for _ in 0..2 {
         assert!(
             client
-                .cognitive_context("lemon".to_string(), 1)
+                .cognitive_context("lemon".to_string(), /*limit*/ 1)
                 .await
                 .is_err(),
             "revocation closes the ranked read without baseline fallback"
@@ -619,8 +865,8 @@ async fn running_socket_uses_launch_bound_model_and_isolates_ranker_revocation()
     }
     let other_port = state
         .response(
-            100,
-            1,
+            /*request_id*/ 100,
+            /*spawn_generation*/ 1,
             crate::AgentdMethod::MemoryFederationList { limit: 4 },
         )
         .await

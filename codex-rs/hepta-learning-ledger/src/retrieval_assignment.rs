@@ -177,6 +177,30 @@ fn indices_for(
     Ok(values)
 }
 
+pub(super) fn ordered_indices_for(
+    candidates: &[RetrievalCandidateIdentityV1],
+    index: &BTreeMap<Digest32, u32>,
+) -> Result<Vec<u32>, RetrievalAssignmentBridgeError> {
+    let values = candidates
+        .iter()
+        .map(candidate_identity_digest)
+        .map(|digest| {
+            index
+                .get(&digest)
+                .copied()
+                .ok_or(RetrievalAssignmentBridgeError::CandidateOutsideEnumeration)
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    let unique = values
+        .iter()
+        .copied()
+        .collect::<std::collections::BTreeSet<_>>();
+    if unique.len() != values.len() {
+        return Err(RetrievalAssignmentBridgeError::DuplicateCandidate);
+    }
+    Ok(values)
+}
+
 fn candidate_identity_digest(candidate: &RetrievalCandidateIdentityV1) -> Digest32 {
     let mut bytes = Vec::new();
     bytes.extend_from_slice(CANDIDATE_IDENTITY_DOMAIN);

@@ -1,6 +1,7 @@
 use super::*;
 use codex_hepta_prompt_optimizer::canonical::*;
 use codex_hepta_types::AuthorityPosture;
+use pretty_assertions::assert_eq;
 
 use std::collections::BTreeSet;
 use std::time::SystemTime;
@@ -54,7 +55,7 @@ fn attachment() -> PromptRuntimeAttachmentV1 {
         digest("attachment"),
         digest("payload"),
         "gpt-test",
-        10_000,
+        /*deadline_ms*/ 10_000,
         vec![
             PromptRuntimeDeveloperFragmentV1::new("Verify before mutation.")
                 .unwrap_or_else(|error| panic!("fragment: {error}")),
@@ -139,6 +140,41 @@ fn delivered_terminal(
         delivery_observation: Some(observation),
         observed_unix_ms,
     }
+}
+
+#[test]
+fn owner_drop_releases_retained_descriptor_without_releasing_successor_lock() {
+    let temporary = tempfile::tempdir().expect("private owner directory");
+    let root = temporary
+        .path()
+        .canonicalize()
+        .expect("canonical owner directory")
+        .join("prompt-runtime-lock");
+    let first = AgentdPromptRuntimeOwner::open_state_dir(&root).expect("first owner");
+    stage_raw(&first, "thread:one", "turn:one", attachment());
+    // A duplicate retains the same open file description as a forked child.
+    let retained = first
+        .store
+        .as_ref()
+        .expect("durable owner")
+        ._lock
+        .try_clone()
+        .expect("retain inherited descriptor");
+    assert!(matches!(
+        AgentdPromptRuntimeOwner::open_state_dir(&root),
+        Err(AgentdPromptRuntimeError::StateLocked)
+    ));
+    drop(first);
+    let successor = AgentdPromptRuntimeOwner::open_state_dir(&root).expect("successor owner");
+    assert_eq!(successor.staged_count().expect("retained prompt"), 1);
+    drop(retained);
+    assert!(matches!(
+        AgentdPromptRuntimeOwner::open_state_dir(&root),
+        Err(AgentdPromptRuntimeError::StateLocked)
+    ));
+    drop(successor);
+    let reopened = AgentdPromptRuntimeOwner::open_state_dir(&root).expect("successor exit");
+    assert_eq!(reopened.staged_count().expect("retained prompt"), 1);
 }
 
 #[test]
@@ -249,7 +285,7 @@ fn final_delivered_terminal_releases_staged_turn() {
             "attempt:final",
             "request:final",
             provider_request_digest,
-            11,
+            /*observed_unix_ms*/ 11,
         ))
         .unwrap_or_else(|error| panic!("record: {error}"));
     assert_eq!(
@@ -315,7 +351,7 @@ fn not_dispatched_retry_then_final_delivery_reopens_without_stale_stage_requirem
                 "attempt:second",
                 "request:second",
                 second_digest,
-                11,
+                /*observed_unix_ms*/ 11,
             ))
             .unwrap_or_else(|error| panic!("delivered record: {error}"));
         assert_eq!(
@@ -453,7 +489,7 @@ fn indeterminate_terminal_reopens_blocked_and_reconciles_monotonically() {
             "attempt:indeterminate",
             "request:indeterminate",
             provider_request_digest,
-            11,
+            /*observed_unix_ms*/ 11,
         ))
         .unwrap_or_else(|error| panic!("reconcile delivered: {error}"));
     assert_eq!(
@@ -521,8 +557,12 @@ fn named_agentd_pipeline_stages_exact_registry_bytes_for_app_server_host() {
     let registry_root = temporary.path().join("prompt-registry");
     let runtime_root = temporary.path().join("prompt-runtime");
     let authority_root = temporary.path().join("prompt-authority");
-    let pipeline = AgentdPromptPipelineOwner::open_state_dirs(&registry_root, &runtime_root, 64)
-        .unwrap_or_else(|error| panic!("pipeline owner: {error}"));
+    let pipeline = AgentdPromptPipelineOwner::open_state_dirs(
+        &registry_root,
+        &runtime_root,
+        /*maximum_registry_records*/ 64,
+    )
+    .unwrap_or_else(|error| panic!("pipeline owner: {error}"));
     let payload = b"Inspect evidence before mutation.";
     let factor = PromptFactor {
         factor_id: id("factor:agentd-product"),
@@ -636,7 +676,7 @@ fn named_agentd_pipeline_stages_exact_registry_bytes_for_app_server_host() {
             &publisher,
             realization_scope,
             &realization,
-            None,
+            /*supersedes_realization_id*/ None,
         )
         .unwrap_or_else(|error| panic!("realization binding: {error}"));
         let realization_grant = FinalUseGrant {
@@ -668,7 +708,7 @@ fn named_agentd_pipeline_stages_exact_registry_bytes_for_app_server_host() {
                 realization_scope,
                 realization.clone(),
                 payload.to_vec(),
-                None,
+                /*supersedes_realization_id*/ None,
             )
             .unwrap_or_else(|error| panic!("register realization: {error}"));
     }

@@ -33,7 +33,7 @@ async fn native_capture_preserves_censored_usefulness_and_distinct_generations()
     );
     let signed = capture.signed(
         prepared.binding(),
-        true,
+        /*censored*/ true,
         capture.fixture.signing.now + 30_000,
     );
     let support = signed.outcome.support_digest;
@@ -69,7 +69,7 @@ async fn native_capture_rejects_changed_support_outcome_and_signer_without_write
     let prepared = capture.prepare().await;
     let valid = capture.signed(
         prepared.binding(),
-        false,
+        /*censored*/ false,
         capture.fixture.signing.now + 30_000,
     );
     let before = capture.records();
@@ -118,7 +118,7 @@ async fn native_capture_rechecks_source_revision_and_revocation_after_prepare() 
         let prepared = capture.prepare().await;
         let signed = capture.signed(
             prepared.binding(),
-            false,
+            /*censored*/ false,
             capture.fixture.signing.now + 30_000,
         );
         let before = capture.records();
@@ -168,7 +168,7 @@ async fn native_capture_prepared_handles_cannot_cross_runtime_owners() {
     let prepared = first.prepare().await;
     let signed = first.signed(
         prepared.binding(),
-        false,
+        /*censored*/ false,
         first.fixture.signing.now + 30_000,
     );
     let before = second.records();
@@ -196,7 +196,7 @@ async fn native_capture_dropped_reply_recovers_exact_ack_after_expiry_and_revoke
     let task = capture.fixture.start();
     let prepared = capture.prepare().await;
     let expires = crate::authbus_ingress::now_ms().expect("clock") + 2_000;
-    let signed = capture.signed(prepared.binding(), false, expires);
+    let signed = capture.signed(prepared.binding(), /*censored*/ false, expires);
     let intent = crate::NativeTerminalAppendIntentV1 {
         predecessor: prepared.expected_predecessor(),
         outcome: signed.outcome.clone(),
@@ -267,7 +267,7 @@ async fn native_capture_cancellation_leaves_no_current_use_from_preparation() {
     let prepared = capture.prepare().await;
     let signed = capture.signed(
         prepared.binding(),
-        false,
+        /*censored*/ false,
         capture.fixture.signing.now + 30_000,
     );
     let before = capture.records();
@@ -323,7 +323,7 @@ async fn native_capture_wire_preserves_exact_claims_and_rejects_malformed_shapes
     );
     let signed = capture.signed(
         prepared.binding(),
-        true,
+        /*censored*/ true,
         capture.fixture.signing.now + 30_000,
     );
     let wire = crate::NativeTerminalSignedOutcomeWireV1::from_signed(&signed);

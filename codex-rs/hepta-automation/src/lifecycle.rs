@@ -385,9 +385,9 @@ impl AutomationStore {
                     AutomationOccurrenceState::Claimed,
                     lease.lease_generation,
                     &lease.lease_token,
-                    None,
-                    None,
-                    None,
+                    /*queued_submission_id*/ None,
+                    /*turn_id*/ None,
+                    /*receipt_digest*/ None,
                     &format!(
                         "occurrence:reclaim:{}:{}",
                         lease.occurrence, lease.lease_token
@@ -448,9 +448,9 @@ impl AutomationStore {
             AutomationOccurrenceState::Claimed,
             lease.lease_generation,
             &lease.lease_token,
-            None,
-            None,
-            None,
+            /*queued_submission_id*/ None,
+            /*turn_id*/ None,
+            /*receipt_digest*/ None,
             &format!(
                 "occurrence:claim:{}:{}",
                 lease.occurrence, lease.lease_generation
@@ -562,8 +562,8 @@ impl AutomationStore {
             lease.lease_generation,
             &lease.lease_token,
             Some(&receipt.queued_submission_id),
-            None,
-            None,
+            /*turn_id*/ None,
+            /*receipt_digest*/ None,
             &format!("occurrence:admitted:{}", lease.occurrence),
             admitted_at_ms,
         )
@@ -662,7 +662,7 @@ impl AutomationStore {
             &current.claim_token,
             current.queued_submission_id.as_deref(),
             Some(turn_id),
-            None,
+            /*receipt_digest*/ None,
             &format!("occurrence:turn:{occurrence}:{turn_id}"),
             observed_at_ms,
         )
@@ -1535,8 +1535,15 @@ async fn advance_schedule(
                         reset_catch_up(tx, store, task_id, observed_at_ms).await?;
                         first_after(baseline, interval, observed_at_ms)?
                     } else {
-                        set_catch_up_state(tx, store, task_id, true, remaining - 1, observed_at_ms)
-                            .await?;
+                        set_catch_up_state(
+                            tx,
+                            store,
+                            task_id,
+                            /*active*/ true,
+                            remaining - 1,
+                            observed_at_ms,
+                        )
+                        .await?;
                         baseline
                     }
                 } else {
@@ -1550,7 +1557,15 @@ async fn advance_schedule(
                     let allowed = overdue_count.min(u64::from(max_occurrences));
                     let remaining = u16::try_from(allowed.saturating_sub(1))
                         .map_err(|_| AutomationError::Invalid)?;
-                    set_catch_up_state(tx, store, task_id, true, remaining, observed_at_ms).await?;
+                    set_catch_up_state(
+                        tx,
+                        store,
+                        task_id,
+                        /*active*/ true,
+                        remaining,
+                        observed_at_ms,
+                    )
+                    .await?;
                     baseline
                 }
             }
@@ -1667,7 +1682,10 @@ async fn reset_catch_up(
     task_id: AutomationTaskId,
     now_ms: u64,
 ) -> Result<(), AutomationError> {
-    set_catch_up_state(tx, store, task_id, false, 0, now_ms).await
+    set_catch_up_state(
+        tx, store, task_id, /*active*/ false, /*remaining*/ 0, now_ms,
+    )
+    .await
 }
 
 fn digest_suffix(value: &str) -> String {
@@ -1726,15 +1744,44 @@ mod tests {
     fn deterministic_occurrence_identity_binds_revision_and_instant() {
         let task =
             AutomationTaskId::parse("019153a4-3088-7000-a56a-9b1964f75007").expect("task id");
-        let first = deterministic_occurrence_id("agent-1", task, 1, 1000);
-        assert_eq!(first, deterministic_occurrence_id("agent-1", task, 1, 1000));
-        assert_ne!(first, deterministic_occurrence_id("agent-1", task, 2, 1000));
-        assert_ne!(first, deterministic_occurrence_id("agent-1", task, 1, 1001));
+        let first = deterministic_occurrence_id(
+            "agent-1", task, /*schedule_revision*/ 1, /*scheduled_for_ms*/ 1000,
+        );
+        assert_eq!(
+            first,
+            deterministic_occurrence_id(
+                "agent-1", task, /*schedule_revision*/ 1, /*scheduled_for_ms*/ 1000
+            )
+        );
+        assert_ne!(
+            first,
+            deterministic_occurrence_id(
+                "agent-1", task, /*schedule_revision*/ 2, /*scheduled_for_ms*/ 1000
+            )
+        );
+        assert_ne!(
+            first,
+            deterministic_occurrence_id(
+                "agent-1", task, /*schedule_revision*/ 1, /*scheduled_for_ms*/ 1001
+            )
+        );
     }
 
     #[test]
     fn missed_run_math_is_bounded_and_deterministic() {
-        assert_eq!(first_after(1100, 100, 1450).expect("first future"), 1500);
-        assert_eq!(latest_not_after(1100, 100, 1450).expect("coalesce"), 1400);
+        assert_eq!(
+            first_after(
+                /*baseline*/ 1100, /*interval*/ 100, /*now_ms*/ 1450
+            )
+            .expect("first future"),
+            1500
+        );
+        assert_eq!(
+            latest_not_after(
+                /*baseline*/ 1100, /*interval*/ 100, /*now_ms*/ 1450
+            )
+            .expect("coalesce"),
+            1400
+        );
     }
 }

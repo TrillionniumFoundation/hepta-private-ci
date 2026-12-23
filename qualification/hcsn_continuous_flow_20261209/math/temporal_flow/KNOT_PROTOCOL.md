@@ -1,0 +1,8 @@
+# Removing the deterministic release kink in the moment controller
+
+Keep the history study and add a separate implementation that explicitly integrates (exp(r u)-1)_+/r at positive u=t-d-s against each linear J interpolant. The remaining kernel has a smooth zero-time extension when the reset has positive distance from the reflecting wall. Keep the earlier off-knot derivative restriction in history.py. The new implementation accepts grid ties for the delayed reset. This does not smooth arbitrary atoms in the initial waiting law with respect to their own release times, which remain fixed.
+
+Use T=.8, n=40, original feedback and waiting setup, changing d to .16=8 dt. Reuse the all-56 coordinate finite difference and tangent/adjoint tests with the corrected simulator in a separate process. The two feedback and prescribed checks must meet the same gates. Test left and right slope estimates for every trajectory signal at step sizes 1e-5,1e-6,1e-7, with old uncorrected primal as a control. Require maximum absolute left-right discrepancy at the finest step below 2e-5 for the correction and a gap above 1e-5 somewhere in the original. Check the correction itself and its d derivative against independent adaptive quadrature at d=.16 and .166 on a nontrivial synthetic flux. Require absolute errors below 1e-9.
+
+Repeat the all-active prescribed comparison at 40,80,160,320 time steps with d=.16 and the same eight source and shape coordinates as the prior experiment. Both the moment method and the independent truncated Gaussian method use the same discretized event equation. Require finest scaled signal error below 3e-4 and derivative error below 4e-3. Report outcomes without discarding earlier studies.
+

@@ -103,6 +103,9 @@ use wiremock::ResponseTemplate;
 use wiremock::matchers::method;
 use wiremock::matchers::path;
 
+#[path = "client_websocket_auth_snapshot_tests.rs"]
+mod websocket_auth_snapshot;
+
 const TEST_CHATGPT_ID_TOKEN: &str = "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiaHR0cHM6Ly9hcGkub3BlbmFpLmNvbS9hdXRoIjp7ImNoYXRncHRfdXNlcl9pZCI6InVzZXItMTIzNDUiLCJ1c2VyX2lkIjoidXNlci0xMjM0NSIsImNoYXRncHRfcGxhbl90eXBlIjoicHJvIiwiY2hhdGdwdF9hY2NvdW50X2lkIjoiYWNjb3VudC0xMjMifX0.c2ln";
 const TEST_INSTALLATION_ID: &str = "11111111-1111-4111-8111-111111111111";
 
@@ -135,7 +138,7 @@ fn test_model_client_with_thread_id(
 
 #[test]
 fn chatgpt_codex_wire_strips_local_content_metadata_but_openai_wire_keeps_it() {
-    let client = test_model_client(SessionSource::Exec);
+    let mut client = test_model_client(SessionSource::Exec);
     let chatgpt_provider =
         ModelProviderInfo::create_openai_provider(Some(CHATGPT_CODEX_BASE_URL.to_string()))
             .to_api_provider(Some(AuthMode::Chatgpt))
@@ -153,6 +156,8 @@ fn chatgpt_codex_wire_strips_local_content_metadata_but_openai_wire_keeps_it() {
         }],
         phase: None,
         internal_chat_message_metadata_passthrough: Some(InternalChatMessageMetadataPassthrough {
+            turn_id: Some("metadata-turn".to_string()),
+            create_time: serde_json::Number::from_f64(1.0),
             content_item_kinds: Some(vec![ContentItemKind("user.text".to_string())]),
             ..Default::default()
         }),
@@ -224,6 +229,89 @@ fn chatgpt_codex_wire_strips_local_content_metadata_but_openai_wire_keeps_it() {
             .get("internal_chat_message_metadata_passthrough")
             .is_none()
     );
+
+    // Exercise complete request serialization for both formats and feature states.
+    // No first-party network request is made.
+    let prompt = Prompt {
+        input: vec![item_with_metadata()],
+        base_instructions: codex_protocol::models::BaseInstructions {
+            text: "test instructions".to_string(),
+            ..Default::default()
+        },
+        ..Default::default()
+    };
+    let original_input = serde_json::to_value(&prompt.input).expect("serialize original prompt");
+    let metadata = test_responses_metadata_for_client(
+        &client,
+        Some("metadata-turn"),
+        format!("{}:0", client.state.thread_id),
+        None,
+        TestCodexResponsesRequestKind::Turn,
+    );
+    for content_item_kinds_enabled in [true, false] {
+        Arc::get_mut(&mut client.state)
+            .expect("test owns the model client")
+            .content_item_kinds_enabled = content_item_kinds_enabled;
+        for use_responses_lite in [true, false] {
+            let mut model_info = test_model_info();
+            model_info.use_responses_lite = use_responses_lite;
+            for (provider, keeps_metadata) in [
+                (&chatgpt_provider, false),
+                (&openai_provider, true),
+                (&custom_name_provider, true),
+                (&nonstandard_provider, false),
+            ] {
+                let mut request = client
+                    .build_responses_request(
+                        &prompt,
+                        &model_info,
+                        None,
+                        codex_protocol::config_types::ReasoningSummary::None,
+                        None,
+                        &metadata,
+                        provider,
+                    )
+                    .expect("build actual provider request");
+                client.prepare_response_items_for_request(&mut request.input, provider);
+                let wire = serde_json::to_value(request).expect("serialize actual request");
+                let input = wire["input"].as_array().expect("actual request input");
+                let user_item = input.last().expect("user message remains in request");
+                assert_eq!(
+                    user_item
+                        .get("internal_chat_message_metadata_passthrough")
+                        .is_some(),
+                    keeps_metadata,
+                    "resolved endpoint {}",
+                    provider.base_url
+                );
+                let item_metadata = &user_item["internal_chat_message_metadata_passthrough"];
+                assert_eq!(
+                    item_metadata.get("content_item_kinds").is_some(),
+                    keeps_metadata && content_item_kinds_enabled
+                );
+                if keeps_metadata {
+                    assert_eq!(item_metadata["turn_id"], "metadata-turn");
+                    assert_eq!(item_metadata["create_time"], 1.0);
+                }
+                if use_responses_lite {
+                    assert_eq!(input[0]["type"], "additional_tools");
+                    assert_eq!(input[1]["content"][0]["text"], "test instructions");
+                    let kinds = input[1]
+                        .pointer("/internal_chat_message_metadata_passthrough/content_item_kinds");
+                    if keeps_metadata && content_item_kinds_enabled {
+                        assert_eq!(kinds, Some(&serde_json::json!(["model.base_instructions"])));
+                    } else {
+                        assert!(kinds.is_none());
+                    }
+                }
+                assert_eq!(
+                    serde_json::to_value(&prompt.input).expect("serialize retained prompt"),
+                    original_input,
+                    "provider serialization must not alter local annotations"
+                );
+            }
+        }
+    }
 }
 
 struct TransportSelectionEphemeralContributor {
@@ -272,7 +360,7 @@ fn websocket_transport_gate_uses_exact_active_turn_contributors() {
     );
     let active = transport_selection_registry(Some(true));
     let inactive = transport_selection_registry(Some(false));
-    let empty = transport_selection_registry(None);
+    let empty = transport_selection_registry(/*active*/ None);
 
     assert!(has_active_ephemeral_model_input_contributor(
         &transport_selection_context(
@@ -331,9 +419,13 @@ fn websocket_connection_identity_binds_provider_and_stable_handshake_semantics()
     );
     metadata_a.sandbox_mode = Some("workspace-write".to_string());
     metadata_a.turn_started_at_unix_ms = Some(1);
-    let identity_a =
-        WebsocketConnectionIdentity::from_provider(&provider, Some("feature-a"), &metadata_a)
-            .expect("identity a");
+    let identity_a = WebsocketConnectionIdentity::from_provider(
+        &provider,
+        Some("feature-a"),
+        &metadata_a,
+        &http::HeaderMap::new(),
+    )
+    .expect("identity a");
 
     let mut volatile_metadata = metadata_a.clone();
     volatile_metadata.session_id = "session-after-restart".to_string();
@@ -345,6 +437,7 @@ fn websocket_connection_identity_binds_provider_and_stable_handshake_semantics()
             &provider,
             Some("feature-a"),
             &volatile_metadata,
+            &http::HeaderMap::new()
         )
         .expect("volatile identity")
     );
@@ -357,13 +450,19 @@ fn websocket_connection_identity_binds_provider_and_stable_handshake_semantics()
             &provider,
             Some("feature-a"),
             &changed_metadata,
+            &http::HeaderMap::new()
         )
         .expect("changed compatibility identity")
     );
     assert_ne!(
         identity_a,
-        WebsocketConnectionIdentity::from_provider(&provider, Some("feature-b"), &metadata_a,)
-            .expect("changed beta identity")
+        WebsocketConnectionIdentity::from_provider(
+            &provider,
+            Some("feature-b"),
+            &metadata_a,
+            &http::HeaderMap::new()
+        )
+        .expect("changed beta identity")
     );
 
     let mut changed_provider = provider;
@@ -374,6 +473,7 @@ fn websocket_connection_identity_binds_provider_and_stable_handshake_semantics()
             &changed_provider,
             Some("feature-a"),
             &metadata_a,
+            &http::HeaderMap::new()
         )
         .expect("changed provider identity")
     );
@@ -1012,18 +1112,23 @@ fn ephemeral_provider_errors_remove_untrusted_diagnostics() {
     ];
 
     for error in errors {
-        let redacted = super::redact_ephemeral_provider_error(error, true);
+        let redacted = super::redact_ephemeral_provider_error(error, /*redact*/ true);
         assert!(!redacted.to_string().contains(SENTINEL));
         assert!(!format!("{redacted:?}").contains(SENTINEL));
         assert!(!format!("{redacted:?}").contains("safe-request"));
         assert!(!format!("{redacted:?}").contains("safe-ray"));
-        assert!(!redacted.to_error_event(None).message.contains(SENTINEL));
+        assert!(
+            !redacted
+                .to_error_event(/*message_prefix*/ None)
+                .message
+                .contains(SENTINEL)
+        );
     }
 
     let redacted = super::redact_ephemeral_provider_error(
         codex_protocol::error::CodexErr::Stream(SENTINEL.to_string())
             .with_retry_delay(Duration::from_secs(3)),
-        true,
+        /*redact*/ true,
     );
     assert_eq!(redacted.retry_delay(), Some(Duration::from_secs(3)));
 }
@@ -1456,3 +1561,6 @@ async fn non_chatgpt_codex_endpoints_omit_attestation_generation() {
     );
     assert_eq!(attestation_calls.load(Ordering::Relaxed), 0);
 }
+
+#[path = "client_websocket_request_metadata_tests.rs"]
+mod websocket_request_metadata;

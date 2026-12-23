@@ -1,0 +1,168 @@
+{
+  "schema": "hepta.weightcode.recovery.frozen.v1",
+  "status": "FROZEN_BEFORE_OPTIMIZATION",
+  "frozen_utc": "2026-12-02T15:17:40.473150+00:00",
+  "recovery_only": true,
+  "new_source_not_lost_original": true,
+  "original_compare_source_sha256": "5c368b3f2e8b57c10dab1a26f9897466993eb14eb0db8a5a665318a529de15fc",
+  "source_sha256": "b5b5957c1723dfac5ad85ae7cbafea4f9c66ba036fbabcd821648015b5066148",
+  "input_pins": [
+    {
+      "path": "/tmp/wsp-20a6-literature-recovery/recovery_inputs/PREPARATION.json",
+      "bytes": 2665,
+      "sha256": "381d516b794a79978be081a4b933f88641c9bdcd7abbdc0abb236c18657978b2"
+    },
+    {
+      "path": "/tmp/wsp-20a6-literature-recovery/recovery_inputs/TRAIN65_LITERAL.json",
+      "bytes": 77548,
+      "sha256": "46582780a999d3d2adb460d6dd368777f62da2a78a6ff1a2cfa729c267b4874f"
+    },
+    {
+      "path": "/tmp/wsp-20a6-literature-recovery/recovery_inputs/deltas.npz",
+      "bytes": 25418,
+      "sha256": "8057047b4015f31fd76ebc03411d0e5f8e0bac37ed747bdfe63354329fc3c005"
+    },
+    {
+      "path": "/tmp/wsp-20a6-literature-recovery/recovery_inputs/earlier_owner_official_result.json",
+      "bytes": 1829,
+      "sha256": "5a36fe53901fa9d41a9bea6a182ba0ae33a2bfc2c8f9110fe959167ba7ab4df7"
+    },
+    {
+      "path": "/tmp/wsp-20a6-literature-recovery/recovery_inputs/identity.py",
+      "bytes": 3213,
+      "sha256": "716543727e7f9b3ebc1390d1f281a592f624a698da59cbf259a1dfec68df8471"
+    },
+    {
+      "path": "/tmp/wsp-20a6-literature-recovery/recovery_inputs/official_patch.json",
+      "bytes": 2053,
+      "sha256": "94f927f856464dbaa93d57fb73ad5e8ef1c58a2e53db17c99ac759291d64b44b"
+    },
+    {
+      "path": "/tmp/wsp-20a6-literature-recovery/recovery_inputs/official_program_run.json",
+      "bytes": 3824,
+      "sha256": "7b4d62f2b4162767b447df16cbe515bffddcafbd45002c6c59fab15c75e9bafb"
+    },
+    {
+      "path": "/tmp/wsp-20a6-literature-recovery/recovery_inputs/test_inputs.npz",
+      "bytes": 3483820,
+      "sha256": "fd9277ff50533d3a7496707874649aeb3abb80395996f2689d6b7f44045ce0a4"
+    },
+    {
+      "path": "/tmp/wsp-20a6-literature-recovery/recovery_inputs/train65.npz",
+      "bytes": 61850,
+      "sha256": "47025cfe1a1833d0770fe7225d2c5e2939610d18da2abbe1d73de9fa9de79c65"
+    },
+    {
+      "path": "/tmp/wsp-20a6-literature-recovery/official_source_snapshot/downloads/hf/weights/instances/ncc5c260f/model.npz",
+      "bytes": 3234154,
+      "sha256": "f19aa83484a31a61c13843ef736b9f2451a233e1ee6c53e7c7955d19099b25bf"
+    },
+    {
+      "path": "/tmp/wsp-20a6-literature-recovery/official_source_snapshot/downloads/hf/weights/instances/ncc5c260f/evidence.npz",
+      "bytes": 97430,
+      "sha256": "decf54ed4c76def059ae5c8482383476a34d86937a7e69db1fe74445f305e0eb"
+    },
+    {
+      "path": "/tmp/wsp-20a6-literature-recovery/official_source_snapshot/downloads/hf/weights/instances/ncc5c260f/forward.py",
+      "bytes": 5919,
+      "sha256": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0"
+    },
+    {
+      "path": "/tmp/wsp-20a6-literature-recovery/official_source_snapshot/downloads/hf/weights/instances/ncc5c260f/model_spec.json",
+      "bytes": 15796,
+      "sha256": "817c54f5c87ad2fa362c900eb9c8dc4b578e73fd3997ee0655858e478b72b559"
+    },
+    {
+      "path": "/tmp/wsp-20a6-literature-recovery/official_source_snapshot/downloads/hf/weights/instances/ncc5c260f/task.json",
+      "bytes": 5769,
+      "sha256": "53fca4e143b055b506ad704c49b288ce7d0c4720363faa79fafa4179b677814c"
+    }
+  ],
+  "training_x_raw_sha256": "e722ee3c6d5611decef79f0729e500b5d00a3b2d5f1ee79ca12b8095d5b1a6da",
+  "training_y_raw_sha256": "cb464d39c7922e4b1cdac9ff27efb56e5315063387aa7079552afb2f1a4742fc",
+  "training_rows": 65,
+  "training_output_labels": 3120,
+  "test_canonical_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a",
+  "test_status": "previously seen published fixed test, not fresh; exact same canonical arrays as durable official replay",
+  "frozen_support": "129 coefficients of I_JUMP output head; E1 uses one identical shared128-word embedding edit",
+  "norm_constraints": "NONE for DIRECT64 and Adam, not an equal-norm comparison",
+  "direct64": "same row mean and floor recipe over64 original old evidence inputs; no generated training labels",
+  "adam": {
+    "lr": [
+      0.001,
+      0.01
+    ],
+    "checkpoints": [
+      10,
+      30,
+      100,
+      300
+    ],
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "eps": 1e-08,
+    "decay": 0,
+    "gradient": "analytic CE of fixed six other logits",
+    "dtype": "F64 moments and gradients, F32 stored theta each step",
+    "family_cpu_ceiling_seconds": 10
+  },
+  "selection": "train CE only, tie fewersteps thenlowerlr; all8 configs perembedding retained regardlessoftest",
+  "whole_cpu_ceiling_seconds": 100,
+  "whole_wall_ceiling_seconds": 150,
+  "threads": 1,
+  "full_factorial": "8 fixed original author delta support combinations; separate from matched65 because original full edit probed many more inputs",
+  "shared_forward": "65 training rows and3568 fixedtest rows perembedding; unchanged official forward with observational head-input hook, original head primitive for every candidate",
+  "official_child_recovery": "apply durable author-identical deltas from earlier owner replay; verify 6c9bc3bd...; do not rerun full update discovery",
+  "gradient_check": {
+    "coordinate_indices": [
+      0,
+      31,
+      127,
+      128
+    ],
+    "additional_direction": "alternating unit129vector",
+    "epsilon": 0.0001,
+    "tolerance": 1e-07
+  },
+  "output_policy": "all28 candidates/metrics, allcandidateheads, allpredictions, 3 prespecified full logits arrays; commitallheadsbefore testopen inrun",
+  "recorded_old_metrics": {
+    "E0_KEEP": 0,
+    "E0_DIRECT64": 637,
+    "E1_KEEP": 0,
+    "E1_DIRECT64": 2563,
+    "E0_ADAM_LR0.001_S10": 0,
+    "E0_ADAM_LR0.001_S30": 0,
+    "E0_ADAM_LR0.001_S100": 0,
+    "E0_ADAM_LR0.001_S300": 0,
+    "E0_ADAM_LR0.01_S10": 0,
+    "E0_ADAM_LR0.01_S30": 0,
+    "E0_ADAM_LR0.01_S100": 0,
+    "E0_ADAM_LR0.01_S300": 0,
+    "E1_ADAM_LR0.001_S10": 0,
+    "E1_ADAM_LR0.001_S30": 1111,
+    "E1_ADAM_LR0.001_S100": 2160,
+    "E1_ADAM_LR0.001_S300": 2055,
+    "E1_ADAM_LR0.01_S10": 2023,
+    "E1_ADAM_LR0.01_S30": 2404,
+    "E1_ADAM_LR0.01_S100": 1411,
+    "E1_ADAM_LR0.01_S300": 351,
+    "FULL_FACTOR_000": 0,
+    "FULL_FACTOR_001": 600,
+    "FULL_FACTOR_010": 0,
+    "FULL_FACTOR_011": 683,
+    "FULL_FACTOR_100": 0,
+    "FULL_FACTOR_101": 2044,
+    "FULL_FACTOR_110": 0,
+    "FULL_FACTOR_111": 2563
+  },
+  "discrepancy_policy": "Record mismatch; no hyperparameter/input/rule change or retry to match desired numbers. New source and recovery cost remain separate even if allcounts agree.",
+  "old_physical_run_costs_reference": "LOSS_RECOVERY_TRANSCRIPT_LEDGER_v1.json",
+  "scientific_claims_excluded": [
+    "fresh validation",
+    "equal actual compute",
+    "equal norm",
+    "full-network training",
+    "restoration of lost original selfwritten source",
+    "new research discovery"
+  ]
+}

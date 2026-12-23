@@ -1,0 +1,12 @@
+{
+  "schema": "source-mode-recovery-v1",
+  "changes": [
+    {
+      "path": "scripts/check_blob_size.py",
+      "before_mode": "0o644",
+      "restored_git_mode": "100755"
+    }
+  ],
+  "first_format_failure": "The first proper-cwd original formatter selected the restored blob checker because its executable bit had not been restored. uv could not spawn Ruff. Exact original modes restored; source bytes were unchanged.",
+  "first_wrong_cwd_attempt": "A preceding invocation could not open scripts/format.py outside the new repository; no formatter ran in that attempt."
+}

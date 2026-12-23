@@ -5,6 +5,12 @@
 slow-timeout = { period = "30s", terminate-after = 2 }
 retries = 1
 
+[[profile.default.overrides]]
+# Every delta in this correctness case commits with FULL synchronous durability.
+# Reserve the nextest pool while 10,000 commits use the shared test filesystem.
+filter = 'package(=codex-hepta-matrix-store) & binary(=durable_core) & test(=ten_thousand_deltas_are_bounded_and_final_is_exact)'
+threads-required = "num-test-threads"
+
 [profile.default.junit]
 path = "junit.xml"
 
@@ -13,6 +19,15 @@ inherits = "default"
 
 [profile.local.junit]
 path = "junit.xml"
+
+# Explicit real-model campaign only: three sequential five-arm rounds plus
+# original ordinary Agentd reads. Each original worker/phase deadline remains
+# unchanged. Never retry a failed campaign with partially written evidence.
+[profile.hepta-public-initial-v2]
+inherits = "local"
+slow-timeout = { period = "60s", terminate-after = 180 }
+retries = 0
+test-threads = 1
 
 [test-groups.app_server_protocol_codegen]
 max-threads = 1
@@ -35,6 +50,12 @@ max-threads = 1
 max-threads = 2
 
 [[profile.default.overrides]]
+# Production keeps its encrypted-store startup deadline. Run the real
+# passphrase migration without competing with unrelated workspace tests.
+filter = 'package(codex-hepta-matrix-sdk) & test(=sdk::store_version_migration_tests::encrypted_state_identity_session_and_queues_survive_restart)'
+threads-required = 'num-test-threads'
+
+[[profile.default.overrides]]
 # Do not add new tests here
 filter = 'test(rmcp_client) | test(humanlike_typing_1000_chars_appears_live_no_placeholder)'
 slow-timeout = { period = "1m", terminate-after = 4 }
@@ -48,9 +69,19 @@ filter = 'package(codex-app-server-protocol) & (test(typescript_schema_fixtures_
 test-group = 'app_server_protocol_codegen'
 
 [[profile.default.overrides]]
+# This login test shares the fixed callback ports with app-server login tests.
+filter = 'package(=codex-login) & kind(test) & test(=suite::login_server_e2e::falls_back_to_registered_fallback_port_when_default_port_is_in_use)'
+test-group = 'app_server_integration'
+
+[[profile.default.overrides]]
 # These integration tests spawn a fresh app-server subprocess per case.
 # Keep the library unit tests parallel.
 filter = 'package(codex-app-server) & kind(test)'
+test-group = 'app_server_integration'
+
+[[profile.local.overrides]]
+# Fixed callback ports must be serialized across nextest's separate processes.
+filter = 'kind(test) & ((package(=codex-app-server) & (test(=suite::v2::account::login_account_chatgpt_start_can_be_cancelled) | test(=suite::v2::account::login_account_chatgpt_uses_debug_oauth_overrides) | test(=suite::v2::account::login_account_chatgpt_redirects_to_hosted_success_page) | test(=suite::v2::account::set_auth_token_cancels_active_chatgpt_login) | test(=suite::v2::account::login_account_chatgpt_includes_forced_workspace_query_param) | test(=suite::v2::account::login_account_chatgpt_includes_forced_workspace_allowlist_query_param))) | (package(=codex-login) & test(=suite::login_server_e2e::falls_back_to_registered_fallback_port_when_default_port_is_in_use)))'
 test-group = 'app_server_integration'
 
 [[profile.local.overrides]]
@@ -127,3 +158,12 @@ retries = 0
 filter = 'package(codex-hepta-supervisor) & binary(paired_process_product)'
 test-group = 'hepta_durable_capacity'
 slow-timeout = { period = "30s", terminate-after = 6 }
+
+# The rolling-upgrade fixture serializes these two real fleets in-process.
+# Nextest gives each case its own process, so carry the same exclusion here.
+[test-groups.hepta_agentd_rolling_fleet]
+max-threads = 1
+
+[[profile.default.overrides]]
+filter = 'binary_id(=codex-hepta-agentd::five_agent_rolling_upgrade) & (test(=five_real_agentd_processes_roll_one_agent_without_stopping_peers) | test(=six_agent_fleet_lifecycle_keeps_peers_fair_and_isolated))'
+test-group = 'hepta_agentd_rolling_fleet'

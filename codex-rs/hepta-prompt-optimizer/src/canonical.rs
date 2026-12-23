@@ -11,10 +11,16 @@ use std::collections::BTreeSet;
 use std::error::Error as StdError;
 use std::fmt;
 
-use codex_hepta_kg::KnowledgeGenerationV2;
-use codex_hepta_kg::KnowledgeRelationKindV2;
+pub use codex_hepta_kg::KnowledgeEdgeIdentityV2;
+pub use codex_hepta_kg::KnowledgeEdgeV2;
+pub use codex_hepta_kg::KnowledgeGenerationV2;
+pub use codex_hepta_kg::KnowledgeNodeV2;
+pub use codex_hepta_kg::KnowledgeProjectionInputV2;
+pub use codex_hepta_kg::KnowledgeRelationKindV2;
 use codex_hepta_kg::KnowledgeRelationQueryV2;
-use codex_hepta_kg::query_relations;
+pub use codex_hepta_kg::KnowledgeSupportV2;
+pub use codex_hepta_kg::build_complete_generation;
+use codex_hepta_kg::query_relations_external;
 use codex_hepta_learning_ledger::CandidateSetCompletenessReceiptV1;
 use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
 use codex_hepta_learning_ledger::LearningEvidenceVerifierV1;
@@ -28,6 +34,22 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::StableId;
+
+#[path = "canonical_codec.rs"]
+mod codec;
+pub use codec::PromptCandidateSetProtocolV1;
+pub use codec::PromptConfidenceIntervalProtocolV1;
+pub use codec::PromptExerciseProtocolV1;
+pub use codec::PromptPortfolioProtocolV1;
+pub use codec::PromptPricingProtocolV1;
+pub use codec::decode_candidate_set_v1;
+pub use codec::decode_exercise_decision_v1;
+pub use codec::decode_portfolio_receipt_v1;
+pub use codec::decode_pricing_receipt_v1;
+pub use codec::encode_candidate_set_v1;
+pub use codec::encode_exercise_decision_v1;
+pub use codec::encode_portfolio_receipt_v1;
+pub use codec::encode_pricing_receipt_v1;
 
 pub const MAX_CANONICAL_PROMPT_FACTORS: usize = 128;
 pub const MAX_CANONICAL_SELECTED_FACTORS: usize = 16;
@@ -506,11 +528,15 @@ pub fn pair_utility_evidence_signing_payload_v1(evidence: &PromptPairUtilityEvid
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum PromptSelectionMethodV1 {
     GreedyPrerequisiteBundleV1,
+    /// The opt-in source policy; its executed method is sealed in the V3 audit.
+    AuditedSourcePolicyV3,
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum PromptOptimalityDisclosureV1 {
     HeuristicNoCertificate,
+    /// Consult the sealed V3 audit for termination and bounds, not a V1 claim.
+    AuditedSourcePolicyV3,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -581,7 +607,7 @@ pub fn select_portfolio_v1(
         .iter()
         .map(|row| row.binding.factor_id.clone())
         .collect::<Vec<_>>();
-    let relation_result = query_relations(
+    let (relation_result, _) = query_relations_external(
         graph,
         KnowledgeRelationQueryV2 {
             query_id: request.graph_query_id,
@@ -601,6 +627,7 @@ pub fn select_portfolio_v1(
             ],
             maximum_edges: MAX_CANONICAL_INTERACTION_EDGES,
         },
+        /*maximum_support_work*/ None,
     )
     .map_err(|e| CanonicalPromptError::KnowledgeGraph(format!("{e:?}")))?;
     if relation_result.omitted_count != 0 {
@@ -1278,7 +1305,7 @@ pub(super) fn digest_portfolio_receipt(
     Digest32::of_bytes(&bytes)
 }
 
-fn digest_exercise_receipt(
+pub(super) fn digest_exercise_receipt(
     portfolio_id: &StableId,
     boundary: PromptDecisionBoundaryV1,
     exercise_now: FixedQ32,
@@ -1376,6 +1403,7 @@ pub enum CanonicalPromptError {
     PrerequisiteCycle(String),
     PortfolioExpired,
     Arithmetic,
+    Codec(String),
 }
 
 impl fmt::Display for CanonicalPromptError {
@@ -1389,3 +1417,7 @@ impl StdError for CanonicalPromptError {}
 #[cfg(test)]
 #[path = "canonical_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "canonical_codec_tests.rs"]
+mod codec_tests;

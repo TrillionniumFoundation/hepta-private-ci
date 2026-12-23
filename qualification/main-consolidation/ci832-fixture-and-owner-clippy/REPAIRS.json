@@ -1,0 +1,118 @@
+{
+  "schema": "reviewed-ci832-five-source-repairs/v1",
+  "base": "05a153a290750b42e641dcfc0af6145528233f8d",
+  "base_tree": "eec1ef4966c70413b987b9991d629596edafdbb0",
+  "basis": {
+    "frozen_failed_commit": "832984f25f6d0b02364236222b4c89aca1f69f1c",
+    "native_test_job": 151430463755,
+    "clippy_job": 151430464364,
+    "permissions_proposal_sha256": "b5c228fa033f496131f0456a1482852b4a3140ff5ead042a8d759f4b97ade214",
+    "gateway_proposal_sha256": "0f6957b975a40ac39c2be234776fe0f7155382386ab7fad67d9b028566391c5d",
+    "clippy_proposal_sha256": "7eb491c108148fcf2bfda43b6c1702b0885d344383da37041cd629d48143e34c",
+    "fixture_failures_addressed": 16,
+    "owner_cleanup_clippy_diagnostics": 1,
+    "production_source_unchanged": true,
+    "all_original_assertions_retained": true,
+    "gateway_added_assertions": 3,
+    "operator_helper_returns_Result": true,
+    "incoming_Agentd_repairs_separate": true,
+    "qualification": "Source repair only; original formatter and current-source native/CI gates still pending."
+  },
+  "files": [
+    {
+      "path": "codex-rs/hepta-native-journal/src/test_support.rs",
+      "before": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/ci-832-native-shard0-failure-artifact-v1/private-directory-fixture-source-proposals-v2/preimages/codex-rs/hepta-native-journal/src/test_support.rs",
+        "bytes": 786,
+        "sha256": "3e9a3c9d805d473d043961e77dd609360fb5adc1be5e5f3333db55c49771a311",
+        "blob": "cfdeff3287ee2b1c215416e7c839cd3abc06a1d0"
+      },
+      "after": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/ci-832-native-shard0-failure-artifact-v1/private-directory-fixture-source-proposals-v2/postimages/codex-rs/hepta-native-journal/src/test_support.rs",
+        "bytes": 1040,
+        "sha256": "066c6bdafa9cfc7c51b1d0dcb17bf2a0bb7b5f930c48fa5584298bc432565db8",
+        "blob": "52e31ad0cc6a485ff7a9bd6323c301c3348389b3"
+      },
+      "role": "native-journal"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/durable_definition_positive_tests.rs",
+      "before": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/ci-832-native-shard0-failure-artifact-v1/private-directory-fixture-source-proposals-v2/preimages/codex-rs/hepta-learning-artifacts/src/durable_definition_positive_tests.rs",
+        "bytes": 5432,
+        "sha256": "1154c216d45029e4d5ea4c1e8f5f3706e91503d891b93c5cf1d2b2f490beb493",
+        "blob": "22dace94a67c57bb20329999e55bc9f8db695cf4"
+      },
+      "after": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/ci-832-native-shard0-failure-artifact-v1/private-directory-fixture-source-proposals-v2/postimages/codex-rs/hepta-learning-artifacts/src/durable_definition_positive_tests.rs",
+        "bytes": 5530,
+        "sha256": "0dc47ba3ecea8f9c8434a239d0d2d5c786887d5a76a231a362b1d073b7e8fe4d",
+        "blob": "31bec224c461e3446336e12f9cc54427f7bf39ca"
+      },
+      "role": "learning-artifacts"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/cell_split_target_host_tests.rs",
+      "before": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/ci-832-native-shard0-failure-artifact-v1/private-directory-fixture-source-proposals-v2/preimages/codex-rs/hepta-operator-acceptance/src/cell_split_target_host_tests.rs",
+        "bytes": 4548,
+        "sha256": "1e97143edc564779c13e2685782d729ff5af37fb379d83cfc0a53143cd038037",
+        "blob": "2394daf8f8e6477d88637fcea6ab6f62368c4828"
+      },
+      "after": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/ci-832-native-shard0-failure-artifact-v1/private-directory-fixture-source-proposals-v2/postimages/codex-rs/hepta-operator-acceptance/src/cell_split_target_host_tests.rs",
+        "bytes": 4920,
+        "sha256": "e8b1bf48d00952ecaa5faba90b18383009de351a83d36366305a29c6f4d310e8",
+        "blob": "77b661a2e7a490f1075ffac13b12fa18b7360b28"
+      },
+      "role": "operator"
+    },
+    {
+      "path": "codex-rs/hepta-native-gateway/src/ui_bundle_tests.rs",
+      "before": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/cohort-gateway832-missing-ui-source-fix-v1/minimal-current551-source-proposal-v1/preimages/codex-rs/hepta-native-gateway/src/ui_bundle_tests.rs",
+        "bytes": 19843,
+        "sha256": "3178a860dd9db46e231307e4e21dbb4ddac8c49bf7dd06c452a242e31632a0a6",
+        "blob": "d38cf1fc9a85a95ac7717aa0cbfe5a25240b9a1f"
+      },
+      "after": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/cohort-gateway832-missing-ui-source-fix-v1/minimal-current551-source-proposal-v1/postimages/codex-rs/hepta-native-gateway/src/ui_bundle_tests.rs",
+        "bytes": 20479,
+        "sha256": "59922ca76a2d9892cd7df98f26e71fb71b04fdd0e4e7459ff9ec9f947914bb1f",
+        "blob": "7fe05b06ac861c35605711cd4c55b1e1c6857f00"
+      },
+      "role": "gateway-runtime-fixture"
+    },
+    {
+      "path": "codex-rs/utils/windows-private-state/tests/native_owner_lock.rs",
+      "before": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/ci-832-windows-clippy-three-source-diagnostics-v1/minimal-current551-source-proposal-v1/preimages/codex-rs/utils/windows-private-state/tests/native_owner_lock.rs",
+        "bytes": 11586,
+        "sha256": "1dcd9af6489e491262fd446b14b60f1135ff7baf96a2f198f6f3671477aa5caa",
+        "blob": "63d548e7dd1d93fcd46d587662656d1a78b42d14"
+      },
+      "after": {
+        "path": "/Users/qianqi/hepta-private-ci-audit-7e588/ci-832-windows-clippy-three-source-diagnostics-v1/minimal-current551-source-proposal-v1/postimages/codex-rs/utils/windows-private-state/tests/native_owner_lock.rs",
+        "bytes": 11460,
+        "sha256": "7e997eb35c668d5657765adb532be6c8586462232481093abd1a0bdd4ba7cf7d",
+        "blob": "4377cdc584c2806f82c5e9316d5655bb32f8da94"
+      },
+      "role": "owner-cleanup-clippy"
+    }
+  ],
+  "formatter_pending": false,
+  "native_tests_pending": true,
+  "full_CI_pending": true,
+  "root_format_validation": {
+    "command": [
+      "just",
+      "fmt"
+    ],
+    "job": "1a273e4a668-10ced-17c2e",
+    "actual_exit": 0,
+    "source_unchanged": true,
+    "inspection_sha256": "ac9d448e9760985395b05da57495b00e2f11ff0de0cd946bc3060bb10c7f9eb9",
+    "output_complete": true,
+    "output_durable": true
+  }
+}

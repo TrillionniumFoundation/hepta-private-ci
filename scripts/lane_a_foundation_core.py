@@ -19,6 +19,14 @@ from native_source_bindings import BindingError, observe_native_bindings
 LANE = ROOT / "docs/lane-a-foundation"
 MATRIX_PATH = LANE / "MODULE_TRUTH_MATRIX.json"
 CAPABILITY_MAP_PATH = LANE / "CAPABILITY_EVIDENCE_MAP.json"
+OPS_CAPABILITY_MAP_PATH = LANE / "kernel.operations/CAPABILITY_EVIDENCE_V2.json"
+OPS_CAPABILITY_IDS = [
+    "kernel.operations.atomic-durable-ledger-outbox.v1",
+    "kernel.operations.leased-fenced-outbox.v1",
+    "kernel.operations.final-use-reconciliation.v1",
+    "kernel.operations.destination-transaction-dedupe.v1",
+    "kernel.operations.retention-observability.v1",
+]
 BOUNDARY_POLICY_PATH = LANE / "BOUNDARY_POLICY.md"
 NATIVE_BINDINGS_PATH = (
     ROOT / "qualification/module-execution-dossiers/NATIVE_BINDINGS_LANE_A.json"
@@ -62,6 +70,11 @@ MIGRATIONS = [
     "0010_authbus_outbox.sql",
     "0011_qualification_evidence.sql",
     "0012_authbus_recovery.sql",
+    "0013_authbus_pq_profile.sql",
+    "0014_authbus_issuer_floor.sql",
+    "0015_authbus_owner_policy.sql",
+    "0018_authbus_time_floor.sql",
+    "0019_seed_authbus_time_floor.sql",
 ]
 PACKAGES = [
     "codex-hepta-types",
@@ -113,6 +126,34 @@ def validate_anchor(owner: str, item: Any, root: Path = ROOT) -> None:
                 )
 
 
+def validate_operations_capability_map(value: dict[str, Any]) -> dict[str, Any]:
+    """Validate the fixed standalone-owner declarations, not native execution."""
+    entries = value.get("entries")
+    if (
+        value.get("schemaVersion") != 1
+        or value.get("module") != "kernel.operations"
+        or value.get("role") != "durable_current_capability_extension"
+        or value.get("entryCount") != len(OPS_CAPABILITY_IDS)
+        or not isinstance(entries, list)
+        or [row.get("capabilityId") for row in entries if isinstance(row, dict)]
+        != OPS_CAPABILITY_IDS
+        or len(entries) != len(OPS_CAPABILITY_IDS)
+    ):
+        raise VerificationError("standalone operations capability header/set mismatch")
+    for row in entries:
+        if (
+            "module" in row
+            or row.get("durability") != "sqlite_wal_full_transactional"
+            or row.get("activation") != "host_composition_required"
+            or row.get("productionCaller") is not None
+            or row.get("receiptStatus") != "native_workflow_required"
+        ):
+            raise VerificationError(
+                "standalone operations capability state/caller mismatch"
+            )
+    return {row["capabilityId"]: row for row in entries}
+
+
 def validate_capability_map(
     matrix: dict[str, Any], value: dict[str, Any], root: Path = ROOT
 ) -> None:
@@ -131,6 +172,12 @@ def validate_capability_map(
         for capability in module["currentCapabilities"]
     ]
     by_module = {row["module"]: row for row in matrix["modules"]}
+    standalone = validate_operations_capability_map(
+        read_json(
+            root
+            / "docs/lane-a-foundation/kernel.operations/CAPABILITY_EVIDENCE_V2.json"
+        )
+    )
     observed: list[tuple[str, str]] = []
     ids: set[str] = set()
     for row in entries:
@@ -152,7 +199,15 @@ def validate_capability_map(
             raise VerificationError(f"{capability_id}: invalid module or summary")
         observed.append((module, summary))
         state = by_module[module]["states"]
-        if (
+        if capability_id in standalone:
+            if module != "kernel.operations" or row != {
+                "module": "kernel.operations",
+                **standalone[capability_id],
+            }:
+                raise VerificationError(
+                    f"{capability_id}: standalone owner declaration mismatch"
+                )
+        elif (
             row.get("durability") != state["durability"]
             or row.get("activation") != state["activation"]
         ):
@@ -189,6 +244,8 @@ def validate_capability_map(
                 raise VerificationError(f"{capability_id}: {field} required")
             for anchor in anchors:
                 validate_anchor(f"{capability_id}/{field}", anchor, root)
+    if set(standalone) - ids:
+        raise VerificationError("standalone operations capability set mismatch")
     if observed != expected:
         raise VerificationError(
             "capability map does not exactly cover ordered current capabilities"
@@ -309,8 +366,22 @@ def validate_source_specific(root: Path = ROOT) -> None:
         "codex-rs/hepta-types/src/lib.rs": ["pub use identity::IdentityError;"],
         "codex-rs/hepta-wire/src/envelope.rs": ["const WIRE_VERSION: u16 = 1;"],
         "codex-rs/hepta-operations/src/lib.rs": [
-            "In-memory reference model",
-            "does not provide durable storage",
+            "in-memory reference models",
+            "do not provide durable storage",
+            "standalone durable qualification owner",
+            "Agentd product owner and must never dual-write",
+            "must never dual-write one logical operation",
+            "The Agentd product owner is CognitiveStore",
+            "pub mod standalone_sqlite_qualification",
+            "pub use crate::durable_store::StandaloneSqliteOperationStore;",
+            "pub use crate::durable_model::StandaloneSqliteOperationIntentV1;",
+            "pub use model::OperationIntentV1;",
+        ],
+        "codex-rs/hepta-operations/src/durable_store.rs": [
+            'begin_with("BEGIN IMMEDIATE")',
+            "recover_expired_leases_tx",
+            "authority.claim(signed, &binding)?",
+            ".with_verified_effect(token, &self.binding",
         ],
         "codex-rs/hepta-operations/src/model.rs": [
             "pub struct ReferenceAuthorityWitness",
@@ -335,7 +406,9 @@ def validate_source_specific(root: Path = ROOT) -> None:
         ],
         "codex-rs/hepta-authbus/src/signed.rs": [
             "pub fn authenticate(",
-            ".verify_strict(",
+            ".verifying_key",
+            ".verify(",
+            ".signing_bytes_for(issuer.verifying_key.algorithm())",
             "pub struct AuthenticatedMessage",
         ],
         "codex-rs/hepta-evidence/src/authbus_store.rs": [

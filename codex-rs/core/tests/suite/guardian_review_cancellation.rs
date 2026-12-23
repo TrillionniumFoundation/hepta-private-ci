@@ -9,7 +9,6 @@ use codex_protocol::protocol::EventMsg;
 use codex_protocol::protocol::GuardianAssessmentStatus;
 use codex_protocol::protocol::Op;
 use codex_protocol::protocol::SandboxPolicy;
-use codex_protocol::protocol::ThreadSettingsOverrides;
 use codex_protocol::user_input::UserInput;
 use core_test_support::responses;
 use core_test_support::responses::ev_assistant_message;
@@ -21,9 +20,9 @@ use core_test_support::responses::sse;
 use core_test_support::skip_if_no_network;
 use core_test_support::skip_if_sandbox;
 use core_test_support::skip_if_wine_exec;
-use core_test_support::test_codex::local_selections;
 use core_test_support::test_codex::test_codex;
 use core_test_support::wait_for_event;
+use pretty_assertions::assert_eq;
 use serde_json::Value;
 use serde_json::json;
 use std::time::Duration;
@@ -67,7 +66,7 @@ async fn cancelling_tool_aborts_its_guardian_review(cancellation: Cancellation) 
             .with_code_mode_host_program(codex_utils_cargo_bin::cargo_bin("codex-code-mode-host")?);
     }
     let test = builder.build_with_auto_env(&server).await?;
-    let output_file = test.cwd.path().join("cancelled-guardian-command.txt");
+    let output_file = test.config.cwd.join("cancelled-guardian-command.txt");
     let output_path = shlex::try_join([output_file.to_string_lossy().as_ref()])?;
     let tool_args = json!({
         "cmd": format!("printf should-not-run > {output_path}"),
@@ -153,16 +152,10 @@ async fn cancelling_tool_aborts_its_guardian_review(cancellation: Cancellation) 
     .await;
 
     test.codex
-        .start_or_steer_turn(
-            TurnInputRequest::user_input(vec![UserInput::Text {
-                text: "start a Guardian-reviewed command".into(),
-                text_elements: Vec::new(),
-            }])
-            .with_thread_settings(ThreadSettingsOverrides {
-                environments: Some(local_selections(test.config.cwd.clone())),
-                ..Default::default()
-            }),
-        )
+        .start_or_steer_turn(TurnInputRequest::user_input(vec![UserInput::Text {
+            text: "start a Guardian-reviewed command".into(),
+            text_elements: Vec::new(),
+        }]))
         .await?;
     tokio::time::timeout(Duration::from_secs(10), async {
         while pending_guardian.requests().is_empty() {
@@ -245,7 +238,18 @@ async fn cancelling_tool_aborts_its_guardian_review(cancellation: Cancellation) 
     })
     .await
     .context("tool cancellation did not abort Guardian")??;
-    assert!(!output_file.exists(), "cancelled command executed");
+    assert_eq!(
+        test.fs()
+            .get_metadata(
+                &test.workspace_path_uri("cancelled-guardian-command.txt")?,
+                Default::default(),
+                /*sandbox*/ None,
+            )
+            .await
+            .expect_err("cancelled command executed")
+            .kind(),
+        std::io::ErrorKind::NotFound
+    );
     test.codex.shutdown_and_wait().await?;
     Ok(())
 }

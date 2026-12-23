@@ -42,7 +42,6 @@ use serde_json::Value;
 use std::fs;
 use std::path::Path;
 use std::sync::Arc;
-use tempfile::TempDir;
 use tokio::time::timeout;
 
 const DEFAULT_READ_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(10);
@@ -51,7 +50,7 @@ const INVALID_REQUEST_ERROR_CODE: i64 = -32600;
 #[tokio::test]
 async fn thread_section_move_pins_before_first_turn() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     mock_responses_config(&server.uri()).write(codex_home.path())?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -139,7 +138,7 @@ async fn thread_section_move_pins_before_first_turn() -> Result<()> {
 #[tokio::test]
 async fn thread_section_move_pins_and_unpins_with_filtered_recency_pagination() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     mock_responses_config(&server.uri()).write(codex_home.path())?;
     let state_db = init_state_db(codex_home.path()).await?;
 
@@ -377,7 +376,7 @@ async fn thread_section_move_pins_and_unpins_with_filtered_recency_pagination() 
 async fn thread_sections_preserve_server_owned_manual_order_across_moves_and_restarts() -> Result<()>
 {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     mock_responses_config(&server.uri()).write(codex_home.path())?;
     let state_db = init_state_db(codex_home.path()).await?;
 
@@ -555,7 +554,7 @@ async fn thread_sections_preserve_server_owned_manual_order_across_moves_and_res
 #[tokio::test]
 async fn thread_metadata_update_patches_git_branch_and_returns_updated_thread() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     mock_responses_config(&server.uri()).write(codex_home.path())?;
 
     let mut mcp = TestAppServer::builder()
@@ -654,7 +653,7 @@ async fn thread_metadata_update_patches_git_branch_and_returns_updated_thread() 
 #[tokio::test]
 async fn thread_metadata_update_rejects_empty_git_info_patch() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     mock_responses_config(&server.uri()).write(codex_home.path())?;
 
     let mut mcp = TestAppServer::builder()
@@ -704,7 +703,7 @@ async fn thread_metadata_update_rejects_empty_git_info_patch() -> Result<()> {
 #[tokio::test]
 async fn thread_metadata_update_rejects_ephemeral_thread() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     mock_responses_config(&server.uri()).write(codex_home.path())?;
 
     let mut mcp = TestAppServer::builder()
@@ -781,7 +780,7 @@ async fn thread_metadata_update_rejects_ephemeral_thread() -> Result<()> {
 #[tokio::test]
 async fn thread_metadata_update_repairs_missing_sqlite_row_for_stored_thread() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     mock_responses_config(&server.uri()).write(codex_home.path())?;
     let _state_db = init_state_db(codex_home.path()).await?;
 
@@ -839,7 +838,7 @@ async fn thread_metadata_update_repairs_missing_sqlite_row_for_stored_thread() -
 #[tokio::test]
 async fn thread_metadata_update_repairs_loaded_thread_without_resetting_summary() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     mock_responses_config(&server.uri()).write(codex_home.path())?;
     let state_db = init_state_db(codex_home.path()).await?;
 
@@ -924,7 +923,7 @@ async fn thread_metadata_update_repairs_loaded_thread_without_resetting_summary(
 #[tokio::test]
 async fn thread_metadata_update_repairs_missing_sqlite_row_for_archived_thread() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     mock_responses_config(&server.uri()).write(codex_home.path())?;
     let _state_db = init_state_db(codex_home.path()).await?;
 
@@ -992,7 +991,7 @@ async fn thread_metadata_update_repairs_missing_sqlite_row_for_archived_thread()
 #[tokio::test]
 async fn thread_metadata_update_can_clear_stored_git_fields() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     mock_responses_config(&server.uri()).write(codex_home.path())?;
 
     let thread_id = create_fake_rollout(

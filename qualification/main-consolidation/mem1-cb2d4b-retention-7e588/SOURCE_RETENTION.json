@@ -1,0 +1,240 @@
+{
+  "schema": "ordinary-mem1-source-retention/v1",
+  "original": {
+    "tip": "cb2d4b47976634f287d5a5369fbd4305064138d3",
+    "parents": [
+      "a84821227ba9ac933fac7d6612367e89d0cc10bf"
+    ],
+    "tree": "63b3a1922b456b0bfe99889b38a737251d8392da",
+    "changed_paths": 7,
+    "novel_commit_count": 1
+  },
+  "reviewed_current": {
+    "commit": "b19a3cbca0eba6374c89c1e8c1691688abe78800",
+    "tree": "fa20758aebb550831dd400d6cea45a61be077d91"
+  },
+  "intent": "Retain the original seven-file package through its genuine Git parent; preserve current production/library/test/CI bytes. This JSON is an index, not an executable or authority receipt.",
+  "original_versions": [
+    {
+      "path": "qualification/memory-cell-mem1/OWNER_INTEGRATION.md",
+      "mode": "100644",
+      "blob": "468140be9879b7183df7fb4488f8bb919e29f391",
+      "bytes": 5317,
+      "sha256": "8e28a68311275d194e9db95e673fc9a44c1a30314faac50d7999ccbeccfc0271",
+      "head_disposition": "genuine-parent-history-only"
+    },
+    {
+      "path": "qualification/memory-cell-mem1/PROTOCOL.md",
+      "mode": "100644",
+      "blob": "0459032e2b6d432bc5dae08e20d928874e03a0df",
+      "bytes": 20125,
+      "sha256": "06397bd596508b656fda805704cc608b12b0d00d181a5edeb31e53a76693eee7",
+      "head_disposition": "genuine-parent-history-only"
+    },
+    {
+      "path": "qualification/memory-cell-mem1/RESULTS.md",
+      "mode": "100644",
+      "blob": "244051b423fdccc118ce55b9d414caca8f0da34e",
+      "bytes": 13019,
+      "sha256": "0d195e61978db5b1189a8db98a9323e6e00620d7006cc7250e4147f39d2628c9",
+      "head_disposition": "genuine-parent-history-only"
+    },
+    {
+      "path": "qualification/memory-cell-mem1/evidence.json",
+      "mode": "100644",
+      "blob": "9f3b856d041d294810a649cd2a1fabfa2b494bdb",
+      "bytes": 3498,
+      "sha256": "fbafcdace801af8f0bb40de4ae84ece81a44210c47c1dc6ef0f11bef16701749",
+      "head_disposition": "genuine-parent-history-only"
+    },
+    {
+      "path": "qualification/memory-cell-mem1/raw-evidence-v1.tar.xz",
+      "mode": "100644",
+      "blob": "6f312b46ecae7f0d314b55504b0d7a5c75e3524b",
+      "bytes": 1765660,
+      "sha256": "df21f41c562a695cf76419521a6c73a99539571ee40b1b7b4315323ce38c6d15",
+      "head_disposition": "genuine-parent-history-only"
+    },
+    {
+      "path": "scripts/memory_cell_mem1/test_environment.py",
+      "mode": "100644",
+      "blob": "259856b9b09ecda8546ce67926ed567319f608ee",
+      "bytes": 3409,
+      "sha256": "a03b14babce1b5c281e30e50329f4d6ff40c8619a2ba30fb0f0be6e537f31cd9",
+      "head_disposition": "genuine-parent-history-only"
+    },
+    {
+      "path": "scripts/memory_cell_mem1/verify_results.py",
+      "mode": "100644",
+      "blob": "5b4ba4898b22cd0e26ccab623f383310d11a369a",
+      "bytes": 5495,
+      "sha256": "30e2daeeb133e211f41cd1a98d8ea1598221904c86d90096dbaa3284e34527a2",
+      "head_disposition": "genuine-parent-history-only"
+    }
+  ],
+  "reconstruct": "git show cb2d4b47976634f287d5a5369fbd4305064138d3:<path>; the raw archive is one original blob, never split or rewritten.",
+  "head_storage_reason": "Original archive is 1765660 bytes and exceeds the unchanged 512000-byte HEAD blob bound. Keep all seven coupled historical files in real parent history, without reactivating the old tests, checker or archive.",
+  "current_retained": [
+    {
+      "path": "codex-rs/hepta-memory-retrieval/BUILD.bazel",
+      "blob": "aa73ae3e4ae7416ee372caee1f0b8ddd014a4114",
+      "sha256": "3d451b209878738a8c2bca21b0bc08f2d5b316af1e93d72268980b7c69171ee8",
+      "bytes": 147
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "blob": "913ad075e730da2b3bbff7fcfa153c457141a944",
+      "sha256": "6c5ccf623d2abb5c57fd677b7b90a2e4b55b8471d4d5d1d9133c87773924debe",
+      "bytes": 378
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/examples/mem1_fast_memory.rs",
+      "blob": "d8d31b33ae29b4250d7877c4fc4824319dd9fba3",
+      "sha256": "17f13eb54d25f2b5ffc083b9151bab5132fabf6084e80184d139c6e1a41d6acc",
+      "bytes": 7833
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/fast_memory.rs",
+      "blob": "3d11de6aa90f3b78d0afeb6f8632a640ecd6846c",
+      "sha256": "bc77da0ebde6c00b200115b3baad7445ad7d3edfd4a1557f6cfc22a1d5c391b7",
+      "bytes": 16413
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/fast_memory_tests.rs",
+      "blob": "65fef692fa6f986a3d5e59f2d612231eff1da83d",
+      "sha256": "ce5a1e8f423591ae937a98d9bed9d132a595cce23f6fe12fa4df4896b862a765",
+      "bytes": 13930
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/lib.rs",
+      "blob": "b0acc2e43ddfac3b090b132f504cb14a3ef578c6",
+      "sha256": "84981b64ae23fea85bb07e628ffb3d4a6e36cf62b1e4488fe4b1a535a7117f23",
+      "bytes": 9106
+    },
+    {
+      "path": "scripts/memory_cell_mem1/environment.py",
+      "blob": "411a7f5cece0d9b58b9d19fcd788a0de61d8dc40",
+      "sha256": "6d0460e0c7ea83a49d5ab260b12d2125675f5b441273b928a4b3ece14474f394",
+      "bytes": 5054
+    },
+    {
+      "path": "scripts/memory_cell_mem1/native.py",
+      "blob": "fe58e9d8ffb27ead999e2555ed2e684ef19acf27",
+      "sha256": "0a07d51e5b1fbb25e8f5c9acec3c8e7bc6b1818de1b07ada7f93f902b78164c3",
+      "bytes": 5391
+    },
+    {
+      "path": "scripts/memory_cell_mem1/run.py",
+      "blob": "5496ac8c66cf75673417e0c32d4db1e60262856a",
+      "sha256": "56fe3f7cfb195acf688079222d31f282f65df390020e05efa969774fd16c8445",
+      "bytes": 22748
+    }
+  ],
+  "source_dispositions": {
+    "rust_kernel_and_example": "Exact final archived bytes already present in current source.",
+    "rust_controls": "Seven tests and all 30 assertion macro expressions retained. Keep current typed ContradictionEvidenceV1 proposition/Supports/Opposes fixture and current module/exports.",
+    "python_reference": "Current environment.py/native.py/run.py have equivalent complete Python ASTs; keep current bytes. The two donor-only test/checker scripts remain explicitly absent from HEAD.",
+    "live_owner": "No new production caller is implemented or claimed. Digests and numeric receipts remain bindings and DENY_ALL, not credentials. Live owner integration stays HOLD."
+  },
+  "evidence_binding": {
+    "archive_regular_members": 994,
+    "archive_index_exact_entries": 993,
+    "decoded_tar_bytes": 19691520,
+    "source_document_streams": 16,
+    "source_document_bytes": 209118,
+    "json_files": 388,
+    "jsonl_files": 71,
+    "campaigns": 70,
+    "conditions": 2,
+    "synthetic_seeds_per_condition": 5,
+    "arms": 7,
+    "manifest_source_references_exact": 40,
+    "top_level_final_source_hashes_exact": 10,
+    "campaign_event_counts": {
+      "prequential": 16800,
+      "probe": 4200,
+      "recovery": 210,
+      "update": 19760,
+      "private_candidates": 80
+    },
+    "checkpoint_literal_hash_matches": 213,
+    "extra_smoke_trial": "One separate smoke trial accounts for the other 3 checkpoint pairs. Do not count it as a new independent campaign or proof.",
+    "method": "Full static source reads, exact original/current version and native-byte bindings, container/schema/hash/count checks. No experiment, worker, model, numerical recomputation or fixture execution."
+  },
+  "preserved_historical_results": {
+    "scientific": "HOLD",
+    "production": "HOLD",
+    "shared_model": "NoUpdate",
+    "negative_findings": "Strong exact-key RAG wins this synthetic task; structured replay loses to uniform in all paired seeds in both conditions. Stabilization trades current learning for retention.",
+    "old_test_log": "UUID 6bd99144-a8f5-4ccf-81d3-f09e246934e4 reports 53 pass and 2 skipped BEFORE clippy/fmt; wrapper could not find fresh JUnit and ended in error. No post-format test rerun is evidenced.",
+    "external_binary": "Separate native archive and final ELF hashes are recorded only; not fetched or newly verified.",
+    "owner_boundary": "The same Python orchestrator writes checkpoint and witness and stays alive during worker restart. This does not establish independent authentication, full owner crash durability or live CognitiveStore integration.",
+    "measurement_boundary": "Five paired synthetic seeds; common limits are not equal measured work. Kernel counters exclude substantial validation/IPC/host cost. Old numerical review statistics are not new computations.",
+    "source_phase_gap": "Earlier Python run/verify digests differ from final archived bytes; their old full bodies are not reconstructed or promoted to current qualification."
+  },
+  "ci_boundary": "No workflow/recipe/source registration changes. Original seven paths stay absent in proposed HEAD. Current scope selector conservatively treats this qualification JSON as unknown and may run full current CI; this does not invoke historical Git blobs.",
+  "guard_scope": {
+    "input_sha256": "100bdc5bcd546f45e150485b1debd6fdaa60b3bf1bc13ff18c26aa16daf9e221",
+    "actual": 784,
+    "pending": 101,
+    "preserved": 1213,
+    "conservative": 1825,
+    "original_ancestors": 33797,
+    "original_intersections": {
+      "actual": [],
+      "pending": [],
+      "preserved": [],
+      "conservative": []
+    },
+    "protected_refs_modified": false
+  },
+  "full_audit": {
+    "name": "complete-static-retention-review.json",
+    "bytes": 65414,
+    "sha256": "e198c8233021ee9a568c7334f2ba5fb5f7662bb3bff4fa7577811a7c5e57cc85",
+    "scope": "The compact index is not a substitute for the full static audit and native merge/disposition proof."
+  },
+  "evidence_reports": [
+    {
+      "name": "complete-source-inventory.json",
+      "bytes": 9196,
+      "sha256": "261af68b178c5196158bd6f22be975f833aa0958f66b5868e07147a854542a95"
+    },
+    {
+      "name": "all-member-bindings.json",
+      "bytes": 631630,
+      "sha256": "f7d7df593588f4803ea04c41857b1d4e90e83967925676f6cf99a4caa6220e54"
+    },
+    {
+      "name": "exact-maintenance-inverse-bindings.json",
+      "bytes": 3420,
+      "sha256": "8807172e364758c8a8c70abb8a019de885de8fd899dadc4e6bface3caa3cecfa"
+    },
+    {
+      "name": "complete-campaign-source-native-bindings.json",
+      "bytes": 20299,
+      "sha256": "25c48568cbca9cd32cab8d54c238276f657977e30d29b032002c8b88a6d2abaf"
+    },
+    {
+      "name": "complete-two-campaign-identity-and-record-bindings.json",
+      "bytes": 67726,
+      "sha256": "4dbe16664d9909c5a6ea70df13a035ce4723d7209e640cabc3dce556a690a1ae"
+    },
+    {
+      "name": "large-analysis-record-structure.json",
+      "bytes": 5296,
+      "sha256": "5c89696ded8f1cc9987a91506f1fa32b0639ba4cf8cfe97f3edb66b443e32fc2"
+    },
+    {
+      "name": "complete-seven-controls-and-assertion-preservation.json",
+      "bytes": 16941,
+      "sha256": "f5cbbbe9305ce82b01217bd5ff151cb54ab420a592bc2058ac3d5ae3409a996b"
+    },
+    {
+      "name": "complete-maintenance-addition-payload-bindings.json",
+      "bytes": 675,
+      "sha256": "1d659694650755a342d163e9560d3b213de3a0528b69139c7836511cc4f3f66a"
+    }
+  ],
+  "execution_and_publication": "Static review only. No old program/test run and no new runtime/scientific qualification. Canonical parent addition, current gates and publication are separate root-controlled phases."
+}

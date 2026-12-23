@@ -15,6 +15,7 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::StableId;
 
 pub mod canonical;
+pub mod compat;
 mod graph;
 pub mod local_shadow;
 pub mod resource_portfolio;
@@ -42,6 +43,7 @@ pub use resource_portfolio::validate_action_risk_profile_v1;
 const MAX_CANDIDATES: usize = 4_096;
 const MAX_SELECTED: usize = 128;
 const MAX_BUDGET: u64 = 1_000_000;
+const DEFAULT_PORTFOLIO_RECEIPT_DOMAIN: &[u8] = b"hepta.prompt-optimizer.portfolio.v1";
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct PromptCandidate {
@@ -123,9 +125,23 @@ pub fn optimize(request: OptimizationRequest) -> Result<PromptPortfolioReceipt, 
 }
 
 pub(crate) fn optimize_with_factor_graph_constraints(
+    request: OptimizationRequest,
+    conflicts: &BTreeSet<(StableId, StableId)>,
+    substitutes: &BTreeSet<(StableId, StableId)>,
+) -> Result<PromptPortfolioReceipt, Error> {
+    optimize_with_factor_graph_constraints_profile(
+        request,
+        conflicts,
+        substitutes,
+        DEFAULT_PORTFOLIO_RECEIPT_DOMAIN,
+    )
+}
+
+fn optimize_with_factor_graph_constraints_profile(
     mut request: OptimizationRequest,
     conflicts: &BTreeSet<(StableId, StableId)>,
     substitutes: &BTreeSet<(StableId, StableId)>,
+    receipt_domain: &'static [u8],
 ) -> Result<PromptPortfolioReceipt, Error> {
     validate_request(&request)?;
     request.candidates.sort_by(|left, right| {
@@ -208,6 +224,7 @@ pub(crate) fn optimize_with_factor_graph_constraints(
         .checked_sub(remaining)
         .ok_or(Error::Arithmetic)?;
     let receipt_digest = digest_receipt(
+        receipt_domain,
         &request,
         &selected,
         &decisions,
@@ -249,6 +266,7 @@ fn validate_request(request: &OptimizationRequest) -> Result<(), Error> {
 }
 
 fn digest_receipt(
+    receipt_domain: &[u8],
     request: &OptimizationRequest,
     selected: &[StableId],
     decisions: &[CandidateDecision],
@@ -257,7 +275,7 @@ fn digest_receipt(
     marginal_excluded_gain: FixedQ32,
 ) -> Digest32 {
     let mut bytes = Vec::new();
-    bytes.extend_from_slice(b"hepta.prompt-optimizer.portfolio.v1");
+    bytes.extend_from_slice(receipt_domain);
     push_id(&mut bytes, &request.decision_id);
     bytes.extend_from_slice(request.objective_digest.as_array());
     bytes.extend_from_slice(request.registry_snapshot_digest.as_array());

@@ -84,12 +84,18 @@ async fn signed_text_crosses_real_queue_once_and_current_trust_rejects_invalid_i
     )?;
     let checkpoint_file = checkpoint_root
         .path()
+        .canonicalize()?
         .join("authbus-replay-checkpoint.json");
     let home = AbsolutePathBuf::from_absolute_path(agent.layout.home_root())?;
     let evidence = HeptaEvidenceStore::open(&SqliteConfig::from_sqlite_home(home)).await?;
     let frontier = evidence.authbus_replay_frontier_digest().await?;
     drop(evidence);
-    write_checkpoint(&checkpoint_file, &agent.agent_id, 1, frontier)?;
+    write_checkpoint(
+        &checkpoint_file,
+        &agent.agent_id,
+        /*generation*/ 1,
+        frontier,
+    )?;
     fleet.start_with_authbus_trust_file(&agent, &trust_file, &checkpoint_file)?;
     let (control, _) = fleet.wait_ready(&agent, /*generation*/ 1).await?;
     let ingress = control.session_ingress().await?;
@@ -114,6 +120,12 @@ async fn signed_text_crosses_real_queue_once_and_current_trust_rejects_invalid_i
         std::slice::from_ref(&thread),
         /*revoked*/ false,
     )?;
+    let absent_id =
+        codex_hepta_types::Digest32::of_bytes(b"unused-authbus-text-lookup").to_string();
+    ensure!(
+        control.authbus_text_lookup(absent_id).await?.is_none(),
+        "lookup of an unsubmitted delivery did not report typed absence"
+    );
     let request = signed_text(&agent.agent_id, &key, &thread, /*sequence*/ 1)?;
     let admitted = control.submit_authbus_text(request.clone()).await?;
     let accepted = wait_queue_accepted(&control, &admitted.delivery_id).await?;
@@ -147,6 +159,13 @@ async fn signed_text_crosses_real_queue_once_and_current_trust_rejects_invalid_i
             .await?
             == accepted,
         "status RPC disagrees with the durable accepted delivery"
+    );
+    ensure!(
+        control
+            .authbus_text_lookup(accepted.delivery_id.clone())
+            .await?
+            == Some(accepted.clone()),
+        "lookup RPC disagrees with the retained accepted delivery"
     );
     let mut invalid_signature = signed_text(&agent.agent_id, &key, &thread, /*sequence*/ 2)?;
     invalid_signature.signature_hex = "00".repeat(64);

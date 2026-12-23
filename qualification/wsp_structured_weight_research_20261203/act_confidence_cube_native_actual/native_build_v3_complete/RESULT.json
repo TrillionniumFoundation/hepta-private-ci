@@ -1,0 +1,191 @@
+{
+  "actual_head_capture_calls": 0,
+  "actual_model_proof_calls": 0,
+  "aggregate_child_cpu_seconds": 22.332359,
+  "aggregate_wall_seconds": 22.99634221382439,
+  "binary": {
+    "bytes": 998240,
+    "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-act-confidence-cube-native-build-v1/act_confidence_cube_native_v3",
+    "sha256": "e007461d989402e2deeb77738616aba21143efc0f19cef23f5a9954890eada82"
+  },
+  "commands": [
+    {
+      "command": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "fmt",
+        "--package",
+        "hepta-laya-act-reachability-native",
+        "--",
+        "--check"
+      ],
+      "cpu_seconds": 0.06247,
+      "exit_code": 0,
+      "index": 0,
+      "stderr": {
+        "bytes": 0,
+        "path": "00.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "00.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_seconds": 0.2657062318176031
+    },
+    {
+      "command": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "test",
+        "--offline",
+        "--locked",
+        "--all-features"
+      ],
+      "cpu_seconds": 0.80792,
+      "exact_27_test_summary_verified": true,
+      "exit_code": 0,
+      "index": 1,
+      "stderr": {
+        "bytes": 419,
+        "path": "01.stderr",
+        "sha256": "4a6acf58ee7139c2e4ca043ec7341387538d20afea7aedd8a2c6589122a912eb"
+      },
+      "stdout": {
+        "bytes": 2491,
+        "path": "01.stdout",
+        "sha256": "a310f21ef34f85233ac6ec866d05a2cbf1da0ce1cf33688fd909919bf72ca4c2"
+      },
+      "timed_out": false,
+      "wall_seconds": 1.116799654904753
+    },
+    {
+      "command": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "test",
+        "--offline",
+        "--locked",
+        "--no-default-features"
+      ],
+      "cpu_seconds": 0.31495699999999993,
+      "exact_27_test_summary_verified": true,
+      "exit_code": 0,
+      "index": 2,
+      "stderr": {
+        "bytes": 238,
+        "path": "02.stderr",
+        "sha256": "4b21664eb73027f20ae03c2da59bdef7ccc3a4f5e7063f855e52f5fb2f1f6208"
+      },
+      "stdout": {
+        "bytes": 2491,
+        "path": "02.stdout",
+        "sha256": "a310f21ef34f85233ac6ec866d05a2cbf1da0ce1cf33688fd909919bf72ca4c2"
+      },
+      "timed_out": false,
+      "wall_seconds": 0.31534879840910435
+    },
+    {
+      "command": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "clippy",
+        "--offline",
+        "--locked",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cpu_seconds": 0.8234809999999999,
+      "exit_code": 0,
+      "index": 3,
+      "stderr": {
+        "bytes": 253,
+        "path": "03.stderr",
+        "sha256": "bf4cd131f66bd49aa1e985876e23185c1e3557957b7752ab113e8fb42d48433a"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "03.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_seconds": 0.9660799577832222
+    },
+    {
+      "command": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "clippy",
+        "--offline",
+        "--locked",
+        "--all-targets",
+        "--no-default-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cpu_seconds": 0.03119200000000033,
+      "exit_code": 0,
+      "index": 4,
+      "stderr": {
+        "bytes": 72,
+        "path": "04.stderr",
+        "sha256": "6d77f64dfc8c5325b90fdbe05d8be367bdd578bcccec24f275c5ffee7d03dd6e"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "04.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_seconds": 0.03275655070319772
+    },
+    {
+      "command": [
+        "/home/qq/.cargo/bin/cargo",
+        "+1.95.0",
+        "build",
+        "--offline",
+        "--locked",
+        "--release",
+        "--all-features"
+      ],
+      "cpu_seconds": 20.292339,
+      "exit_code": 0,
+      "index": 5,
+      "stderr": {
+        "bytes": 1926,
+        "path": "05.stderr",
+        "sha256": "048ca82999ea6277e56556a8e878e3c2eb176437a7550fddf0943d07bad4a338"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "05.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "wall_seconds": 20.290819766931236
+    }
+  ],
+  "dependency_pins_verified": true,
+  "expected_unit_tests": 27,
+  "failed_attempts_preserved": true,
+  "final_aggregate_cost_gate_passed": true,
+  "full_runtime_build_claimed": false,
+  "measurement_scope": "Wall begins at main entry, includes source checks, all complete commands and binary copy. Full owner CPU includes startup/imports. Final result serialization/output excluded; child totals are waited complete processes, including compiler descendants.",
+  "named_source_binding_sha256": "03cb8f884d69812fefa54b9f5af5e8667a47f698e4a3698922bed884273f5c97",
+  "neural_forward_calls": 0,
+  "owner_cpu_seconds": 0.055166999999999994,
+  "per_process_rlimit_is_not_a_tree_cpu_meter": true,
+  "plan_sha256": "5f54ba79a97d87f05293984e7ed172ba40e174aac242c5d4701932ecb2d049e1",
+  "prior_formatting_and_other_profile_costs_excluded_and_retained_separately": true,
+  "schema": "hepta.act.confidence-cube.offline-build-result.v3",
+  "source_parent_commit": "e2fd68d325ceb783010cfc66ba0e7e74c3c185d7",
+  "status": "PASS_OFFLINE_BUILD_AND_SYNTHETIC_UNIT_GATES",
+  "toolchain": "1.95.0"
+}

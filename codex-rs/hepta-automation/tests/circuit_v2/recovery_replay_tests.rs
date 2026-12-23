@@ -18,7 +18,7 @@ async fn recovered_fence_replays_terminal_completion_after_both_leases_expire() 
         let mut fleet = fleet_lease(&definition);
         fleet.expires_at_ms = 120;
         store
-            .register_circuit_definition_v2(&definition, /*now_ms*/ 100)
+            .register_circuit_definition_v2(&definition, /*registered_at_ms*/ 100)
             .await?;
         store
             .start_circuit_run_v2(
@@ -57,7 +57,7 @@ async fn recovered_fence_replays_terminal_completion_after_both_leases_expire() 
         assert_eq!(recovered.run.lease_expires_at_ms, Some(118));
         let evidence = completion(
             "recovered-terminal-readback",
-            None,
+            /*selected*/ None,
             role,
             &definition.route_policy_digest,
         );

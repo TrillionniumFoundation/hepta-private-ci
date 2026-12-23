@@ -44,6 +44,7 @@ use crate::TaskFlowTransition;
 use crate::effect_dispatch_ledger::EffectDispatchAttempt;
 use crate::effect_dispatch_ledger::EffectDispatchObservationKind;
 use crate::effect_dispatch_ledger::EffectDispatchStart;
+use crate::effect_dispatch_wire::EffectWireRetention;
 
 const MAX_AUTHORIZED_EFFECT_DEPENDENCIES: usize = 128;
 const MAX_EFFECT_ID_BYTES: usize = 256;
@@ -277,6 +278,18 @@ pub struct AuthorizedEffectProviderReceipt {
     pub receipt_digest: Sha256Digest,
 }
 
+/// Caller-owned inputs for one authorized TaskFlow execution attempt.
+///
+/// Grouping these inputs grants no authority. Dispatch still validates the
+/// intent, payload, fence, signed grant and expected binding together.
+pub struct AuthorizedEffectExecutionRequest<'a> {
+    pub intent: &'a AuthorizedEffectIntent,
+    pub wire_payload: &'a [u8],
+    pub fence: &'a TaskFlowFence,
+    pub command_id: &'a str,
+    pub now_ms: u64,
+}
+
 pub struct AuthorizedEffectRequest<'a> {
     /// The provider occurrence already recorded in the durable dispatch barrier.
     pub provider_effect_key: Option<&'a ProviderEffectKey>,
@@ -383,19 +396,9 @@ where
         {
             return AuthorizedProviderEffectLookup::Unresolved;
         }
-        let logical_effect_id = format!("taskflow:{}:{}", pending.run_id, pending.step_id);
-        let Ok(key) =
-            ProviderEffectKey::for_logical_effect(&pending.destination_id, &logical_effect_id)
-        else {
+        let Ok(key) = provider_recovery_key(pending) else {
             return AuthorizedProviderEffectLookup::Unresolved;
         };
-        if pending
-            .provider_effect_key
-            .as_ref()
-            .is_some_and(|durable| durable != &key)
-        {
-            return AuthorizedProviderEffectLookup::Unresolved;
-        }
         let provider_intent = ProviderEffectIntent::new(key, pending.payload_digest.clone());
         match self.adapter.lookup_for_intent(&provider_intent).await {
             ProviderEffectLookup::Ack(ack) => {
@@ -407,12 +410,11 @@ where
                     None => AuthorizedProviderEffectLookup::Unresolved,
                 }
             }
-            ProviderEffectLookup::NotFound => AuthorizedProviderEffectLookup::ProvenAbsent {
-                proof_digest: provider_lookup_digest(&provider_intent, b"not_found"),
-            },
-            ProviderEffectLookup::Conflict { .. } | ProviderEffectLookup::Unknown => {
-                AuthorizedProviderEffectLookup::Unresolved
-            }
+            // Key/status support does not fence an in-flight or late commit.
+            // An empty query cannot grant a new physical dispatch attempt.
+            ProviderEffectLookup::NotFound
+            | ProviderEffectLookup::Conflict { .. }
+            | ProviderEffectLookup::Unknown => AuthorizedProviderEffectLookup::Unresolved,
         }
     }
 }
@@ -443,6 +445,28 @@ where
     }
 }
 
+pub(crate) fn provider_recovery_key(
+    pending: &AuthorizedEffectPending,
+) -> Result<ProviderEffectKey, AuthorizedEffectError> {
+    let current = ProviderEffectKey::for_taskflow_step(
+        &pending.destination_id,
+        &pending.run_id,
+        &pending.step_id,
+    )
+    .map_err(|_| AuthorizedEffectError::BindingMismatch)?;
+    let legacy_id = format!("taskflow:{}:{}", pending.run_id, pending.step_id);
+    let legacy = ProviderEffectKey::for_logical_effect(&pending.destination_id, &legacy_id)
+        .map_err(|_| AuthorizedEffectError::BindingMismatch)?;
+    // Existing attempts keep their original provider occurrence identity.
+    // Rows predating persisted keys used v1; looking them up with a v2 key
+    // could misreport absence and permit a duplicate physical effect.
+    match &pending.provider_effect_key {
+        Some(durable) if durable == &current || durable == &legacy => Ok(durable.clone()),
+        Some(_) => Err(AuthorizedEffectError::BindingMismatch),
+        None => Ok(legacy),
+    }
+}
+
 fn provider_effect_intent(
     intent: &AuthorizedEffectIntent,
     wire_payload: &[u8],
@@ -451,9 +475,12 @@ fn provider_effect_intent(
     if payload_digest != intent.payload_digest {
         return Err(AuthorizedEffectError::BindingMismatch);
     }
-    let logical_effect_id = format!("taskflow:{}:{}", intent.run_id, intent.step_id);
-    let key = ProviderEffectKey::for_logical_effect(&intent.destination_id, &logical_effect_id)
-        .map_err(|_| AuthorizedEffectError::BindingMismatch)?;
+    let key = ProviderEffectKey::for_taskflow_step(
+        &intent.destination_id,
+        &intent.run_id,
+        &intent.step_id,
+    )
+    .map_err(|_| AuthorizedEffectError::BindingMismatch)?;
     Ok(ProviderEffectIntent::new(key, payload_digest))
 }
 
@@ -587,6 +614,23 @@ pub enum AuthorizedEffectError {
 }
 
 impl AutomationStore {
+    pub(crate) async fn taskflow_provider_effect_intent(
+        &self,
+        intent: &AuthorizedEffectIntent,
+        wire_payload: &[u8],
+    ) -> Result<ProviderEffectIntent, AuthorizedEffectError> {
+        let mut provider = provider_effect_intent(intent, wire_payload)?;
+        if let Some(first) = self
+            .first_effect_dispatch_attempt(&intent.run_id, &intent.step_id, &intent.destination_id)
+            .await?
+        {
+            // A retry after proven absence must still use the original key.
+            // Only a logical step with no dispatch history adopts v2.
+            provider.key = provider_recovery_key(&first.into())?;
+        }
+        Ok(provider)
+    }
+
     /// Observe an already settled effect under the automation owner's read
     /// boundary. Exact intent, payload, binding, command and terminal evidence
     /// must match. No lease is renewed, grant consumed or provider contacted.
@@ -728,6 +772,10 @@ impl AutomationStore {
     ///
     /// If a process dies after step 3, a subsequent call returns
     /// `RecoveryRequired` and cannot re-dispatch even with a fresh grant.
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "Retain the original public signature; grouped request APIs own the implementation."
+    )]
     pub async fn execute_authorized_taskflow_effect<D: AuthorizedEffectDriver>(
         &self,
         authority: &FinalUseAuthority,
@@ -740,10 +788,73 @@ impl AutomationStore {
         command_id: &str,
         now_ms: u64,
     ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
+        self.execute_authorized_taskflow_effect_request(
+            authority,
+            driver,
+            AuthorizedEffectExecutionRequest {
+                intent,
+                wire_payload,
+                fence,
+                command_id,
+                now_ms,
+            },
+            signed_grant,
+            expected_binding,
+        )
+        .await
+    }
+
+    pub async fn execute_authorized_taskflow_effect_request<D: AuthorizedEffectDriver>(
+        &self,
+        authority: &FinalUseAuthority,
+        driver: &mut D,
+        request: AuthorizedEffectExecutionRequest<'_>,
+        signed_grant: &SignedFinalUseGrant,
+        expected_binding: &FinalUseBinding,
+    ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
+        self.execute_authorized_taskflow_effect_with_retention(
+            authority,
+            driver,
+            request,
+            signed_grant,
+            expected_binding,
+            EffectWireRetention::DigestOnly,
+        )
+        .await
+    }
+
+    pub(crate) async fn execute_authorized_taskflow_effect_with_retention<
+        D: AuthorizedEffectDriver,
+    >(
+        &self,
+        authority: &FinalUseAuthority,
+        driver: &mut D,
+        request: AuthorizedEffectExecutionRequest<'_>,
+        signed_grant: &SignedFinalUseGrant,
+        expected_binding: &FinalUseBinding,
+        retention: EffectWireRetention,
+    ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
+        let AuthorizedEffectExecutionRequest {
+            intent,
+            wire_payload,
+            fence,
+            command_id,
+            now_ms,
+        } = request;
         let operation_intent = intent.operation_intent_v1()?;
         if Sha256Digest::for_bytes(wire_payload) != intent.payload_digest {
             return Err(AuthorizedEffectError::BindingMismatch);
         }
+        let retained_wire_payload = match retention {
+            EffectWireRetention::DigestOnly => None,
+            EffectWireRetention::RetainExact => {
+                crate::effect_dispatch_wire::validate_retained_wire(
+                    &intent.payload_digest,
+                    wire_payload,
+                )?;
+                Some(wire_payload)
+            }
+        };
         let intent_digest = intent.digest()?;
         let payload_digest = &intent.payload_digest;
         let current = self
@@ -800,12 +911,22 @@ impl AutomationStore {
         }
 
         let provider_effect_key = driver.provider_effect_key(intent)?;
+        // Historical reads and recovery stay available after lease expiry.
+        // Fresh contact requires a live run before consuming its final-use grant.
+        self.verify_taskflow_effect_dispatch(
+            &intent.run_id,
+            &intent.step_id,
+            intent.attempt,
+            fence,
+            now_ms,
+        )
+        .await?;
         let token = authority
             .claim(signed_grant, expected_binding)
             .map_err(AuthorizedEffectError::FinalUse)?;
         let nonce_digest = Sha256Digest::for_bytes(&signed_grant.grant.nonce);
         let start = self
-            .begin_effect_dispatch_attempt(
+            .begin_effect_dispatch_attempt_with_retained_wire(
                 &intent.run_id,
                 &intent.step_id,
                 intent.attempt,
@@ -818,7 +939,9 @@ impl AutomationStore {
                 &signed_grant.grant.grant_id,
                 &nonce_digest,
                 command_id,
+                fence,
                 now_ms,
+                retained_wire_payload,
             )
             .await?;
         let durable = match start {
@@ -946,26 +1069,27 @@ impl AutomationStore {
         ))
     }
 
-    /// Async provider variant for exact caller-supplied wire bytes.
-    ///
-    /// The wire payload is hashed inside automation and must equal the durable
-    /// TaskFlow payload digest before a final-use nonce is consumed.  A
-    /// provider-stable logical key is then derived from destination + run +
-    /// step, deliberately excluding the local attempt so a safely retried
-    /// attempt reuses the same provider occurrence identity.
-    pub async fn execute_authorized_taskflow_effect_async<D: AsyncAuthorizedEffectDriver>(
+    /// Dispatch grouped inputs through the existing async final-use boundary.
+    pub async fn execute_authorized_taskflow_effect_request_async<
+        D: AsyncAuthorizedEffectDriver,
+    >(
         &self,
         authority: &FinalUseAuthority,
         driver: &mut D,
-        intent: &AuthorizedEffectIntent,
-        wire_payload: &[u8],
-        fence: &TaskFlowFence,
+        request: AuthorizedEffectExecutionRequest<'_>,
         signed_grant: &SignedFinalUseGrant,
         expected_binding: &FinalUseBinding,
-        command_id: &str,
-        now_ms: u64,
     ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
-        let provider_intent = provider_effect_intent(intent, wire_payload)?;
+        let AuthorizedEffectExecutionRequest {
+            intent,
+            wire_payload,
+            fence,
+            command_id,
+            now_ms,
+        } = request;
+        let provider_intent = self
+            .taskflow_provider_effect_intent(intent, wire_payload)
+            .await?;
         let operation_intent = intent.operation_intent_v1()?;
         let intent_digest = intent.digest()?;
         let payload_digest = &intent.payload_digest;
@@ -1019,6 +1143,16 @@ impl AutomationStore {
             };
         }
 
+        // Historical reads and recovery stay available after lease expiry.
+        // Fresh contact requires a live run before consuming its final-use grant.
+        self.verify_taskflow_effect_dispatch(
+            &intent.run_id,
+            &intent.step_id,
+            intent.attempt,
+            fence,
+            now_ms,
+        )
+        .await?;
         let token = authority
             .claim(signed_grant, expected_binding)
             .map_err(AuthorizedEffectError::FinalUse)?;
@@ -1037,6 +1171,7 @@ impl AutomationStore {
                 &signed_grant.grant.grant_id,
                 &nonce_digest,
                 command_id,
+                fence,
                 now_ms,
             )
             .await?;
@@ -1123,8 +1258,48 @@ impl AutomationStore {
         }
     }
 
-    /// Return bounded provider-contact attempts that have no durable provider
-    /// observation yet. A restart reconciler must hand these immutable
+    /// Async provider variant for exact caller-supplied wire bytes.
+    ///
+    /// The wire payload is hashed inside automation and must equal the durable
+    /// TaskFlow payload digest before a final-use nonce is consumed.  A
+    /// provider-stable logical key is then derived from destination + run +
+    /// step, deliberately excluding the local attempt so a safely retried
+    /// attempt reuses the same provider occurrence identity.
+    #[expect(
+        clippy::too_many_arguments,
+        reason = "Retain the original public signature; grouped request APIs own the implementation."
+    )]
+    pub async fn execute_authorized_taskflow_effect_async<D: AsyncAuthorizedEffectDriver>(
+        &self,
+        authority: &FinalUseAuthority,
+        driver: &mut D,
+        intent: &AuthorizedEffectIntent,
+        wire_payload: &[u8],
+        fence: &TaskFlowFence,
+        signed_grant: &SignedFinalUseGrant,
+        expected_binding: &FinalUseBinding,
+        command_id: &str,
+        now_ms: u64,
+    ) -> Result<TaskFlowStepReceipt, AuthorizedEffectError> {
+        self.execute_authorized_taskflow_effect_request_async(
+            authority,
+            driver,
+            AuthorizedEffectExecutionRequest {
+                intent,
+                wire_payload,
+                fence,
+                command_id,
+                now_ms,
+            },
+            signed_grant,
+            expected_binding,
+        )
+        .await
+    }
+
+    /// Return bounded provider-contact attempts whose terminal observation has
+    /// not yet reached both durable TaskFlow projections. A restart reconciler
+    /// must hand these immutable
     /// identities to the registered downstream effect owner; this scan never
     /// redispatches and never interprets absence of a local row as provider
     /// absence.
@@ -1152,9 +1327,37 @@ impl AutomationStore {
         recovery: AuthorizedEffectRecovery,
         observed_at_ms: u64,
     ) -> Result<AuthorizedEffectRecoveryResult, AuthorizedEffectError> {
-        self.effect_dispatch_attempt(run_id, step_id, attempt)
+        let durable = self
+            .effect_dispatch_attempt(run_id, step_id, attempt)
             .await?
             .ok_or(AuthorizedEffectError::RecoveryRequired)?;
+        // Recovery may outlive the run lease, but the immutable step fence
+        // must match before any provider fact is appended. A rejected caller
+        // must not poison the append-only observation with different evidence.
+        let mut transaction = self
+            .taskflow_pool()
+            .begin()
+            .await
+            .map_err(|_| TaskFlowError::Unavailable)?;
+        let step = self
+            .read_taskflow_step_for_projection_tx(&mut transaction, run_id, step_id, attempt)
+            .await?
+            .ok_or_else(|| TaskFlowError::Corrupt("effect TaskFlow step vanished".to_string()))?;
+        if step.fence != *fence {
+            return Err(TaskFlowError::StaleFence.into());
+        }
+        if step.intent_digest != durable.intent_digest
+            || step.payload_digest != durable.payload_digest
+        {
+            return Err(TaskFlowError::Corrupt(
+                "effect attempt differs from immutable step bytes".to_string(),
+            )
+            .into());
+        }
+        transaction
+            .commit()
+            .await
+            .map_err(|_| TaskFlowError::Unavailable)?;
         let (kind, evidence) = match recovery {
             AuthorizedEffectRecovery::ProvenAbsent { proof_digest } => {
                 validate_receipt_digest(&proof_digest)?;
@@ -1187,6 +1390,42 @@ impl AutomationStore {
             return Err(AuthorizedEffectError::RecoveryRequired);
         };
 
+        if let Some(step) = self.completed_effect_projection(durable, fence).await? {
+            return Ok(
+                if observation.kind == EffectDispatchObservationKind::ProvenAbsent {
+                    AuthorizedEffectRecoveryResult::ProvenAbsent
+                } else {
+                    AuthorizedEffectRecoveryResult::Observed(Box::new(step))
+                },
+            );
+        }
+        let mut transaction = self
+            .taskflow_pool()
+            .begin()
+            .await
+            .map_err(|_| TaskFlowError::Unavailable)?;
+        let other_pending = self
+            .has_pending_effect_projection_tx(
+                &mut transaction,
+                &durable.run_id,
+                Some((durable.step_id.as_str(), durable.attempt)),
+            )
+            .await?;
+        transaction
+            .commit()
+            .await
+            .map_err(|_| TaskFlowError::Unavailable)?;
+        if other_pending {
+            // Older stores could admit several effects even though a single
+            // outcome settles the run. Preserve every fact and the shared
+            // recovery fence; do not invent an aggregate terminal outcome.
+            self.quarantine_effect_run(durable, fence, observation)
+                .await?;
+            return Err(TaskFlowError::Conflict(
+                "multiple unfinished effects require explicit run reconciliation".to_string(),
+            )
+            .into());
+        }
         if observation.kind == EffectDispatchObservationKind::ProvenAbsent {
             self.requeue_effect_after_proven_absence(durable, fence, observation)
                 .await?;
@@ -1452,12 +1691,22 @@ impl AutomationStore {
             effect_command_id("requeue-absent", durable),
             fence.clone(),
             run.revision,
-            TaskFlowTransition::RequeueProvenAbsent {
-                proof_digest: observation.evidence_digest.clone(),
+            if run.cancel_requested {
+                TaskFlowTransition::CancelProvenAbsent {
+                    proof_digest: observation.evidence_digest.clone(),
+                }
+            } else {
+                TaskFlowTransition::RequeueProvenAbsent {
+                    proof_digest: observation.evidence_digest.clone(),
+                }
             },
             observation.observed_at_ms,
         )?;
-        self.apply_taskflow_requeue_proven_absent(&command).await?;
+        if run.cancel_requested {
+            self.apply_taskflow_cancel_proven_absent(&command).await?;
+        } else {
+            self.apply_taskflow_requeue_proven_absent(&command).await?;
+        }
         Ok(())
     }
 }
@@ -1530,7 +1779,7 @@ fn final_use_binding_digest(
     Ok(Sha256Digest::for_bytes(&bytes))
 }
 
-fn effect_command_id(phase: &str, durable: &EffectDispatchAttempt) -> String {
+pub(crate) fn effect_command_id(phase: &str, durable: &EffectDispatchAttempt) -> String {
     let mut bytes = b"hepta.automation.effect.command.v1\0".to_vec();
     bytes.extend_from_slice(phase.as_bytes());
     bytes.push(0);
@@ -1582,7 +1831,7 @@ fn digest_bytes(digest: &Sha256Digest) -> Result<[u8; 32], AuthorizedEffectError
         return Err(AuthorizedEffectError::BindingMismatch);
     }
     let mut output = [0_u8; 32];
-    for (index, pair) in value.chunks_exact(2).enumerate() {
+    for (index, pair) in value.as_chunks::<2>().0.iter().enumerate() {
         output[index] = (hex(pair[0])? << 4) | hex(pair[1])?;
     }
     if output == [0; 32] {
@@ -1611,6 +1860,10 @@ fn validate_receipt_digest(digest: &Sha256Digest) -> Result<(), AuthorizedEffect
     }
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "authorized_effect_key_tests.rs"]
+mod provider_key_tests;
 
 #[cfg(test)]
 mod intent_tests {

@@ -4,6 +4,7 @@ use std::pin::Pin;
 use codex_app_server_client::AppServerEvent;
 use codex_app_server_protocol::ServerNotification;
 use codex_app_server_protocol::ThreadItem;
+use codex_app_server_protocol::Turn;
 use codex_app_server_protocol::TurnStatus;
 use codex_app_server_protocol::UserInput;
 use codex_hepta_matrix_protocol::MatrixEventId;
@@ -26,6 +27,7 @@ use codex_hepta_matrix_store::OutboxKind;
 use codex_hepta_matrix_store::RoomThreadBindingDraft;
 use tokio::sync::Semaphore;
 
+use crate::BridgePage;
 use crate::MatrixAdmissionMode;
 use crate::MatrixAppServerBridge;
 use crate::MatrixAppServerTransport;
@@ -34,7 +36,9 @@ use crate::MatrixSubmission;
 use crate::MatrixSubmissionState;
 use crate::RoomThreadBinding;
 
+mod catch_up;
 mod input;
+mod persisted_recovery;
 mod recovery;
 mod telemetry;
 
@@ -44,11 +48,31 @@ pub use recovery::MatrixRecoveryPolicy;
 use telemetry::GateKind;
 use telemetry::RuntimeTelemetry;
 
+const TURN_PAGE_BUDGET: usize = 16;
+
 pub type MatrixRuntimeFuture<'a, T> =
     Pin<Box<dyn Future<Output = Result<T, MatrixBridgeError>> + Send + 'a>>;
 
 /// Narrow seam between the durable runtime and Codex App Server admission.
 pub trait MatrixRuntimeBridge: Send + Sync {
+    /// Bounded read-only history for an already reconciled admitted turn.
+    fn list_persisted_turns<'a>(
+        &'a self,
+        thread_id: &'a str,
+        cursor: Option<&'a str>,
+    ) -> MatrixRuntimeFuture<'a, BridgePage<Turn>> {
+        let _ = (thread_id, cursor);
+        Box::pin(async {
+            Err(MatrixBridgeError::Protocol(
+                "runtime bridge does not support persisted Matrix turn recovery".to_string(),
+            ))
+        })
+    }
+
+    fn uses_canonical_persisted_turns(&self) -> bool {
+        false
+    }
+
     fn ensure_room_thread<'a>(
         &'a self,
         room_id: &'a MatrixRoomId,
@@ -63,12 +87,58 @@ pub trait MatrixRuntimeBridge: Send + Sync {
         binding: &'a RoomThreadBinding,
         admission_mode: MatrixAdmissionMode,
     ) -> MatrixRuntimeFuture<'a, MatrixSubmission>;
+
+    /// Return only a complete, stable Paginated observation for this exact
+    /// concrete binding and turn. This is persisted evidence, not a live event.
+    fn read_persisted_turn<'a>(
+        &'a self,
+        binding: &'a RoomThreadBinding,
+        turn_id: &'a str,
+    ) -> MatrixRuntimeFuture<'a, Option<Turn>> {
+        let _ = (binding, turn_id);
+        Box::pin(async {
+            Err(MatrixBridgeError::Protocol(
+                "canonical persisted turn reads are unavailable".to_string(),
+            ))
+        })
+    }
 }
 
 impl<T> MatrixRuntimeBridge for MatrixAppServerBridge<T>
 where
     T: MatrixAppServerTransport,
 {
+    fn uses_canonical_persisted_turns(&self) -> bool {
+        self.transport.uses_canonical_persisted_turns()
+    }
+
+    fn list_persisted_turns<'a>(
+        &'a self,
+        thread_id: &'a str,
+        cursor: Option<&'a str>,
+    ) -> MatrixRuntimeFuture<'a, BridgePage<Turn>> {
+        self.transport.list_persisted_turns(thread_id, cursor)
+    }
+
+    fn read_persisted_turn<'a>(
+        &'a self,
+        binding: &'a RoomThreadBinding,
+        turn_id: &'a str,
+    ) -> MatrixRuntimeFuture<'a, Option<Turn>> {
+        Box::pin(async move {
+            tokio::time::timeout(
+                std::time::Duration::from_secs(5),
+                self.read_persisted_turn(binding, turn_id),
+            )
+            .await
+            .map_err(|_| {
+                MatrixBridgeError::AppServer(
+                    "canonical persisted Matrix observation timed out".to_string(),
+                )
+            })?
+        })
+    }
+
     fn ensure_room_thread<'a>(
         &'a self,
         room_id: &'a MatrixRoomId,
@@ -100,6 +170,7 @@ where
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum MatrixDispatchOutcome {
     IgnoredUnsupported { event_id: MatrixEventId },
+    Quarantined { event_id: MatrixEventId },
     Queued { dispatch: InboxDispatchRecord },
     Admitted { dispatch: InboxDispatchRecord },
     Completed { dispatch: InboxDispatchRecord },
@@ -133,8 +204,30 @@ pub struct MatrixRuntime<B> {
     bridge: B,
     operation: Semaphore,
     projection: Semaphore,
+    recovery_attempt: Semaphore,
     recovery_policy: MatrixRecoveryPolicy,
     telemetry: RuntimeTelemetry,
+}
+
+struct ProcessedInbox {
+    outcome: MatrixDispatchOutcome,
+    catch_up: Option<RecoveredTurnContext>,
+}
+
+impl From<MatrixDispatchOutcome> for ProcessedInbox {
+    fn from(outcome: MatrixDispatchOutcome) -> Self {
+        Self {
+            outcome,
+            catch_up: None,
+        }
+    }
+}
+
+struct RecoveredTurnContext {
+    inbox: InboxRecord,
+    dispatch: InboxDispatchRecord,
+    binding: RoomThreadBinding,
+    input: Vec<UserInput>,
 }
 
 impl<B> MatrixRuntime<B>
@@ -147,6 +240,7 @@ where
             bridge,
             operation: Semaphore::new(1),
             projection: Semaphore::new(1),
+            recovery_attempt: Semaphore::new(1),
             recovery_policy: MatrixRecoveryPolicy::default(),
             telemetry: RuntimeTelemetry::default(),
         }
@@ -165,24 +259,34 @@ where
         event_id: &MatrixEventId,
         now_ms: u64,
     ) -> Result<MatrixDispatchOutcome, MatrixRuntimeError> {
-        let _operation = self
+        let _recovery_attempt = self.acquire_recovery_attempt().await?;
+        let operation = self
             .telemetry
             .acquire(&self.operation, GateKind::Admission)
             .await?;
-        let inbox = self
+        let Some(inbox) = self
             .store
             .inbox(event_id)
             .await
             .store_operation("load inbox event")?
-            .ok_or(MatrixRuntimeError::MissingInbox)?;
+        else {
+            return self
+                .quarantined_dispatch_outcome(event_id)
+                .await?
+                .ok_or(MatrixRuntimeError::MissingInbox);
+        };
         if inbox.state == InboxState::Processed {
             return self
                 .process_inbox_locked(&inbox, MatrixRecoveryPurpose::Scheduled, now_ms)
                 .await;
         }
-        self.recover_one_locked(event_id, MatrixRecoveryPurpose::Scheduled, now_ms)
+        let attempt = self
+            .begin_recovery_attempt_locked(event_id, MatrixRecoveryPurpose::Scheduled, now_ms)
             .await?
-            .ok_or(MatrixRuntimeError::RecoveryDeferred)
+            .ok_or(MatrixRuntimeError::RecoveryDeferred)?;
+        let mut remaining_pages = TURN_PAGE_BUDGET;
+        self.finish_scheduled_recovery(attempt, now_ms, &mut remaining_pages, operation)
+            .await
     }
 
     /// A cooperative budget bounds a pass, not an in-flight external effect.
@@ -225,32 +329,93 @@ where
             return Ok(MatrixEventProjection::Ignored);
         };
 
-        let disposition = self
-            .enqueue_projection(&dispatch, &projectable, now_ms)
-            .await?;
-        if !projectable.is_terminal() {
-            return Ok(MatrixEventProjection::Stored {
-                kind: projectable.kind(),
-                disposition,
-            });
+        if self
+            .store
+            .is_scope_quarantined(
+                &dispatch.room_id,
+                dispatch.binding_revision,
+                dispatch.generation,
+            )
+            .await?
+        {
+            return Ok(MatrixEventProjection::Ignored);
         }
 
-        let admission = admission_from_dispatch(&dispatch, projectable.turn_id(), now_ms)?;
-        let admitted = self
+        if dispatch.state == InboxDispatchState::Completed
+            && matches!(projectable, ProjectableEvent::Delta { .. })
+        {
+            return Ok(MatrixEventProjection::Ignored);
+        }
+
+        let result: Result<MatrixEventProjection, MatrixRuntimeError> = async {
+            let disposition = self
+                .enqueue_projection(&dispatch, &projectable, now_ms)
+                .await?;
+            if !projectable.is_terminal() {
+                return Ok(MatrixEventProjection::Stored {
+                    kind: projectable.kind(),
+                    disposition,
+                });
+            }
+
+            let admission = admission_from_dispatch(&dispatch, projectable.turn_id(), now_ms)?;
+            let admitted = self
+                .store
+                .record_inbox_admitted(&admission)
+                .await
+                .store_operation("record projected turn admission")?;
+            let completed_at_ms = now_ms.max(admitted.updated_at_ms);
+            let completed = self
+                .store
+                .complete_inbox_dispatch(&admission, completed_at_ms)
+                .await
+                .store_operation("complete projected inbox dispatch")?;
+            Ok(MatrixEventProjection::TurnCompleted {
+                dispatch: Box::new(completed),
+                disposition,
+            })
+        }
+        .await;
+        match result {
+            Err(error)
+                if error.is_scope_fence_error()
+                    && self
+                        .store
+                        .is_scope_quarantined(
+                            &dispatch.room_id,
+                            dispatch.binding_revision,
+                            dispatch.generation,
+                        )
+                        .await? =>
+            {
+                Ok(MatrixEventProjection::Ignored)
+            }
+            other => other,
+        }
+    }
+
+    async fn quarantined_dispatch_outcome(
+        &self,
+        event_id: &MatrixEventId,
+    ) -> Result<Option<MatrixDispatchOutcome>, MatrixRuntimeError> {
+        let Some(dispatch) = self.store.inbox_dispatch(event_id).await? else {
+            return Ok(None);
+        };
+        if self
             .store
-            .record_inbox_admitted(&admission)
-            .await
-            .store_operation("record projected turn admission")?;
-        let completed_at_ms = now_ms.max(admitted.updated_at_ms);
-        let completed = self
-            .store
-            .complete_inbox_dispatch(&admission, completed_at_ms)
-            .await
-            .store_operation("complete projected inbox dispatch")?;
-        Ok(MatrixEventProjection::TurnCompleted {
-            dispatch: Box::new(completed),
-            disposition,
-        })
+            .is_scope_quarantined(
+                &dispatch.room_id,
+                dispatch.binding_revision,
+                dispatch.generation,
+            )
+            .await?
+        {
+            Ok(Some(MatrixDispatchOutcome::Quarantined {
+                event_id: event_id.clone(),
+            }))
+        } else {
+            Ok(None)
+        }
     }
 
     async fn process_inbox_locked(
@@ -259,6 +424,27 @@ where
         purpose: MatrixRecoveryPurpose,
         now_ms: u64,
     ) -> Result<MatrixDispatchOutcome, MatrixRuntimeError> {
+        self.process_inbox_with_context_locked(inbox, purpose, now_ms)
+            .await
+            .map(|processed| processed.outcome)
+    }
+
+    async fn process_inbox_with_context_locked(
+        &self,
+        inbox: &InboxRecord,
+        purpose: MatrixRecoveryPurpose,
+        now_ms: u64,
+    ) -> Result<ProcessedInbox, MatrixRuntimeError> {
+        if self
+            .store
+            .is_scope_quarantined(&inbox.room_id, inbox.binding_revision, inbox.generation)
+            .await?
+        {
+            return Ok(MatrixDispatchOutcome::Quarantined {
+                event_id: inbox.event_id.clone(),
+            }
+            .into());
+        }
         if inbox.state == InboxState::Processed {
             return match self
                 .store
@@ -267,14 +453,15 @@ where
                 .store_operation("load processed inbox dispatch")?
             {
                 Some(dispatch) if dispatch.state == InboxDispatchState::Completed => {
-                    Ok(MatrixDispatchOutcome::Completed { dispatch })
+                    Ok(MatrixDispatchOutcome::Completed { dispatch }.into())
                 }
                 Some(_) => Err(MatrixRuntimeError::Protocol(
                     "processed Matrix inbox has a non-completed dispatch".to_string(),
                 )),
                 None => Ok(MatrixDispatchOutcome::IgnoredUnsupported {
                     event_id: inbox.event_id.clone(),
-                }),
+                }
+                .into()),
             };
         }
 
@@ -288,7 +475,8 @@ where
                     .store_operation("mark unsupported inbox event processed")?;
                 return Ok(MatrixDispatchOutcome::IgnoredUnsupported {
                     event_id: inbox.event_id.clone(),
-                });
+                }
+                .into());
             }
         };
 
@@ -353,7 +541,7 @@ where
             .submit_matrix_event_on_binding(
                 &inbox.room_id,
                 &inbox.event_id,
-                input,
+                input.clone(),
                 &binding,
                 admission_mode,
             )
@@ -384,7 +572,7 @@ where
                     })
                     .await
                     .store_operation("record queued Core submission")?;
-                Ok(MatrixDispatchOutcome::Queued { dispatch: queued })
+                Ok(MatrixDispatchOutcome::Queued { dispatch: queued }.into())
             }
             MatrixSubmissionState::ReconciledTurn { turn_id } => {
                 let admitted = self
@@ -393,14 +581,27 @@ where
                         event_id: inbox.event_id.clone(),
                         client_user_message_id: dispatch.client_user_message_id,
                         project_id: dispatch.project_id,
-                        thread_id: binding.thread_id,
+                        thread_id: binding.thread_id.clone(),
                         queued_submission_id: dispatch.queued_submission_id,
                         turn_id,
                         admitted_at_ms: transition_at_ms,
                     })
                     .await
                     .store_operation("record reconciled Core turn")?;
-                Ok(MatrixDispatchOutcome::Admitted { dispatch: admitted })
+                if admitted.state == InboxDispatchState::Completed {
+                    return Ok(MatrixDispatchOutcome::Completed { dispatch: admitted }.into());
+                }
+                Ok(ProcessedInbox {
+                    outcome: MatrixDispatchOutcome::Admitted {
+                        dispatch: admitted.clone(),
+                    },
+                    catch_up: Some(RecoveredTurnContext {
+                        inbox: inbox.clone(),
+                        dispatch: admitted,
+                        binding,
+                        input,
+                    }),
+                })
             }
         }
     }
@@ -410,6 +611,17 @@ where
         dispatch: &InboxDispatchRecord,
         projectable: &ProjectableEvent,
         now_ms: u64,
+    ) -> Result<OutboxDisposition, MatrixRuntimeError> {
+        self.enqueue_projection_inner(dispatch, projectable, now_ms, /*recovery*/ None)
+            .await
+    }
+
+    async fn enqueue_projection_inner(
+        &self,
+        dispatch: &InboxDispatchRecord,
+        projectable: &ProjectableEvent,
+        now_ms: u64,
+        recovery: Option<(&InboxRecord, u64)>,
     ) -> Result<OutboxDisposition, MatrixRuntimeError> {
         let logical_outbox_id = outbox_id(
             self.store.owner_agent_id(),
@@ -450,20 +662,26 @@ where
             _ => 1,
         };
         let txn_id = transaction_id(&logical_outbox_id, revision)?;
-        self.store
-            .enqueue_outbox(&OutboxDraft {
-                logical_outbox_id,
-                revision,
-                txn_id,
-                room_id: dispatch.room_id.clone(),
-                kind,
-                payload: payload.to_vec(),
-                binding_revision: dispatch.binding_revision,
-                generation: dispatch.generation,
-                created_at_ms: now_ms,
-            })
-            .await
-            .store_operation("enqueue projected Matrix outbox message")
+        let draft = OutboxDraft {
+            logical_outbox_id,
+            revision,
+            txn_id,
+            room_id: dispatch.room_id.clone(),
+            kind,
+            payload: payload.to_vec(),
+            binding_revision: dispatch.binding_revision,
+            generation: dispatch.generation,
+            created_at_ms: now_ms,
+        };
+        match recovery {
+            Some((inbox, attempt)) => {
+                self.store
+                    .enqueue_recovered_outbox(inbox, dispatch, attempt, &draft)
+                    .await
+            }
+            None => self.store.enqueue_outbox(&draft).await,
+        }
+        .store_operation("enqueue projected Matrix outbox message")
     }
 }
 
@@ -595,6 +813,20 @@ impl ProjectableEvent {
 
     fn is_terminal(&self) -> bool {
         matches!(self, Self::Terminal { .. })
+    }
+}
+
+impl MatrixRuntimeError {
+    fn is_scope_fence_error(&self) -> bool {
+        matches!(
+            self,
+            Self::MissingInbox
+                | Self::Store(MatrixDurableError::AccessDenied)
+                | Self::StoreOperation {
+                    source: MatrixDurableError::AccessDenied,
+                    ..
+                }
+        )
     }
 }
 

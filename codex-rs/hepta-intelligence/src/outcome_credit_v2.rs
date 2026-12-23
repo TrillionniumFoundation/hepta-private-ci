@@ -12,11 +12,13 @@ use std::fmt;
 
 use codex_hepta_learning_ledger::AppendReceipt;
 use codex_hepta_learning_ledger::AuthenticatedOutcomeV1;
+use codex_hepta_learning_ledger::CausalV2Error;
 use codex_hepta_learning_ledger::CreditAllocationBatchV1;
 use codex_hepta_learning_ledger::LedgerWriter;
 use codex_hepta_learning_ledger::OutcomeTerminalityV1;
 use codex_hepta_learning_ledger::ProductionLedgerError;
 use codex_hepta_learning_ledger::SignedLearningEvidenceV1;
+use codex_hepta_learning_ledger::finalize_credit_batch;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
@@ -49,6 +51,7 @@ pub struct OutcomeCreditClosureReceiptV2 {
 #[derive(Debug)]
 pub enum OutcomeCreditClosureErrorV2 {
     Binding(&'static str),
+    InvalidCredit(CausalV2Error),
     Outcome(ProductionLedgerError),
     Credit {
         outcome: AppendReceipt,
@@ -66,6 +69,7 @@ impl StdError for OutcomeCreditClosureErrorV2 {
     fn source(&self) -> Option<&(dyn StdError + 'static)> {
         match self {
             Self::Binding(_) => None,
+            Self::InvalidCredit(error) => Some(error),
             Self::Outcome(error) => Some(error),
             Self::Credit { error, .. } => Some(error),
         }
@@ -109,17 +113,17 @@ pub fn append_outcome_credit_v2(
     now: u64,
 ) -> Result<OutcomeCreditClosureReceiptV2, OutcomeCreditClosureErrorV2> {
     validate_terminal_request(&request)?;
+    // Reject malformed or nonconserved allocations before committing an Outcome.
+    // This is structural validation only; the ledger still authenticates the
+    // allocator and checks its independence against the actual durable facts.
+    finalize_credit_batch(request.credit.clone(), now)
+        .map_err(OutcomeCreditClosureErrorV2::InvalidCredit)?;
     let run_id = request.outcome.run_id.clone();
     let episode_id = request.outcome.outcome.episode_id.clone();
 
     let outcome_receipt = append_observed_outcome_v2(ledger, request.outcome, now)?;
     let credit_receipt = ledger
-        .append_credit_batch(
-            outcome_receipt.chain_digest,
-            request.credit,
-            &request.credit_evidence,
-            now,
-        )
+        .append_credit_batch_current(request.credit, &request.credit_evidence, now)
         .map_err(|error| OutcomeCreditClosureErrorV2::Credit {
             outcome: outcome_receipt.clone(),
             error,
@@ -142,6 +146,10 @@ pub fn append_outcome_credit_v2(
         authority: AuthorityPosture::DENY_ALL,
     })
 }
+
+#[cfg(test)]
+#[path = "outcome_credit_preflight_tests.rs"]
+mod preflight_tests;
 
 fn validate_terminal_request(
     request: &OutcomeCreditClosureRequestV2,
@@ -182,7 +190,7 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) -> Result<(), OutcomeCreditClo
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use codex_hepta_learning_ledger::ActivatedLearningTrustV1;
     use codex_hepta_learning_ledger::AppendDisposition;
@@ -215,11 +223,11 @@ mod tests {
     use std::fs::OpenOptions;
     use std::path::PathBuf;
 
-    fn id(value: &str) -> StableId {
+    pub(crate) fn id(value: &str) -> StableId {
         StableId::new(value.to_owned()).expect("fixture id")
     }
 
-    fn digest(value: &str) -> Digest32 {
+    pub(crate) fn digest(value: &str) -> Digest32 {
         Digest32::of_bytes(value.as_bytes())
     }
 
@@ -256,26 +264,26 @@ mod tests {
                 trusted(
                     "generator",
                     "generator-controller",
-                    1,
+                    /*seed*/ 1,
                     LearningEvidenceRoleV1::Generator,
                 ),
                 trusted(
                     "observer",
                     "observer-controller",
-                    2,
+                    /*seed*/ 2,
                     LearningEvidenceRoleV1::Observer,
                 ),
                 trusted(
                     "allocator",
                     "allocator-controller",
-                    3,
+                    /*seed*/ 3,
                     LearningEvidenceRoleV1::CreditAllocator,
                 ),
             ],
         }
     }
 
-    fn principal(name: &str) -> AuthenticatedPrincipalV1 {
+    pub(crate) fn principal(name: &str) -> AuthenticatedPrincipalV1 {
         trust()
             .signers
             .into_iter()
@@ -309,7 +317,8 @@ mod tests {
         signed.signature = root_key
             .sign(&signed.signing_bytes().expect("trust payload"))
             .to_bytes();
-        activate_learning_trust(&root, signed, None, 50).expect("activated trust")
+        activate_learning_trust(&root, signed, /*previous*/ None, /*now*/ 50)
+            .expect("activated trust")
     }
 
     fn seed(name: &str) -> u8 {
@@ -321,7 +330,7 @@ mod tests {
         }
     }
 
-    fn sign(
+    pub(crate) fn sign(
         verifier: &LearningEvidenceVerifierV1,
         name: &str,
         role: LearningEvidenceRoleV1,
@@ -346,14 +355,14 @@ mod tests {
         evidence
     }
 
-    struct Fixture {
+    pub(crate) struct Fixture {
         _temp: tempfile::TempDir,
         ledger_path: PathBuf,
         witness_path: PathBuf,
     }
 
     impl Fixture {
-        fn new() -> Self {
+        pub(crate) fn new() -> Self {
             let temp = tempfile::tempdir().expect("tempdir");
             let ledger_path = temp.path().join("ledger");
             let witness_path = temp.path().join("witness");
@@ -378,10 +387,14 @@ mod tests {
             #[cfg(windows)]
             {
                 use std::os::windows::fs::OpenOptionsExt;
+
+                const FILE_FLAG_BACKUP_SEMANTICS: u32 = 0x0200_0000;
+                const FILE_FLAG_OPEN_REPARSE_POINT: u32 = 0x0020_0000;
+                // The real LedgerWriter directory flush remains mandatory.
                 OpenOptions::new()
                     .read(true)
                     .write(true)
-                    .custom_flags(0x0200_0000) // FILE_FLAG_BACKUP_SEMANTICS
+                    .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT)
                     .open(self._temp.path())
                     .unwrap_or_else(|err| panic!("open outcome credit directory: {err}"))
             }
@@ -392,10 +405,14 @@ mod tests {
             }
         }
 
-        fn writer(&self) -> LedgerWriter {
+        pub(crate) fn writer(&self) -> LedgerWriter {
             let binding = digest("production-ledger-binding");
-            let ledger =
-                DurableLedger::create(Self::open(&self.ledger_path), binding, 32).expect("ledger");
+            let ledger = DurableLedger::create(
+                Self::open(&self.ledger_path),
+                binding,
+                /*max_records*/ 32,
+            )
+            .expect("ledger");
             let witness = LedgerWitnessStore::create(Self::open(&self.witness_path), binding)
                 .expect("witness");
             let ledger_directory = self.directory();
@@ -411,7 +428,7 @@ mod tests {
         }
     }
 
-    fn decision() -> ProductionDecisionV2 {
+    pub(crate) fn decision() -> ProductionDecisionV2 {
         let candidates = vec![id("action"), id("abstain")];
         ProductionDecisionV2 {
             record_id: id("run-v2"),
@@ -440,7 +457,7 @@ mod tests {
         }
     }
 
-    fn append_decision(writer: &mut LedgerWriter) -> AppendReceipt {
+    pub(super) fn append_decision(writer: &mut LedgerWriter) -> AppendReceipt {
         let request = decision();
         let payload = decision_signing_payload_v2(&request).expect("decision payload");
         let evidence = sign(
@@ -450,11 +467,11 @@ mod tests {
             &payload,
         );
         writer
-            .append_decision(Digest32::ZERO, request, &evidence, 50)
+            .append_decision(Digest32::ZERO, request, &evidence, /*now*/ 50)
             .expect("decision")
     }
 
-    fn outcome(
+    pub(crate) fn outcome(
         record_id: &str,
         outcome_id: &str,
         predecessor: Option<&str>,
@@ -480,7 +497,7 @@ mod tests {
         }
     }
 
-    fn observed_request(
+    pub(crate) fn observed_request(
         writer: &LedgerWriter,
         expected: Digest32,
         value: AuthenticatedOutcomeV1,
@@ -500,7 +517,7 @@ mod tests {
         }
     }
 
-    fn credit(outcome_id: &str, value: i64) -> CreditAllocationBatchV1 {
+    pub(super) fn credit(outcome_id: &str, value: i64) -> CreditAllocationBatchV1 {
         CreditAllocationBatchV1 {
             batch_id: id(&format!("credit-{outcome_id}")),
             episode_id: id("episode-v2"),
@@ -517,14 +534,14 @@ mod tests {
         }
     }
 
-    fn closure_request(
+    pub(super) fn closure_request(
         writer: &LedgerWriter,
         expected: Digest32,
         outcome: AuthenticatedOutcomeV1,
         credit: CreditAllocationBatchV1,
     ) -> OutcomeCreditClosureRequestV2 {
         let observed = observed_request(writer, expected, outcome);
-        let batch_digest = finalize_credit_batch(credit.clone(), 50)
+        let batch_digest = finalize_credit_batch(credit.clone(), /*now*/ 50)
             .expect("credit finalize")
             .batch_digest;
         let payload = credit_batch_signing_payload_v2(&credit, batch_digest);
@@ -547,19 +564,29 @@ mod tests {
         let mut writer = fixture.writer();
         let decision = append_decision(&mut writer);
 
-        let initial = outcome("outcome-record-1", "outcome-1", None, 100);
+        let initial = outcome(
+            "outcome-record-1",
+            "outcome-1",
+            /*predecessor*/ None,
+            /*value*/ 100,
+        );
         let initial_request = observed_request(&writer, decision.chain_digest, initial);
-        let first =
-            append_observed_outcome_v2(&mut writer, initial_request, 50).expect("initial outcome");
+        let first = append_observed_outcome_v2(&mut writer, initial_request, /*now*/ 50)
+            .expect("initial outcome");
 
-        let corrected = outcome("outcome-record-2", "outcome-2", Some("outcome-1"), 120);
+        let corrected = outcome(
+            "outcome-record-2",
+            "outcome-2",
+            Some("outcome-1"),
+            /*value*/ 120,
+        );
         let request = closure_request(
             &writer,
             first.chain_digest,
             corrected,
-            credit("outcome-2", 120),
+            credit("outcome-2", /*value*/ 120),
         );
-        let receipt = append_outcome_credit_v2(&mut writer, request.clone(), 50)
+        let receipt = append_outcome_credit_v2(&mut writer, request.clone(), /*now*/ 50)
             .expect("corrected terminal closure");
         assert_eq!(receipt.outcome.disposition, AppendDisposition::Appended);
         assert_eq!(receipt.credit.disposition, AppendDisposition::Appended);
@@ -569,7 +596,7 @@ mod tests {
             4
         );
 
-        let replay = append_outcome_credit_v2(&mut writer, request, 50).expect("replay");
+        let replay = append_outcome_credit_v2(&mut writer, request, /*now*/ 50).expect("replay");
         assert_eq!(
             replay.outcome.disposition,
             AppendDisposition::IdempotentReplay
@@ -586,15 +613,20 @@ mod tests {
         let fixture = Fixture::new();
         let mut writer = fixture.writer();
         let decision = append_decision(&mut writer);
-        let terminal = outcome("outcome-record-1", "outcome-1", None, 100);
+        let terminal = outcome(
+            "outcome-record-1",
+            "outcome-1",
+            /*predecessor*/ None,
+            /*value*/ 100,
+        );
         let mut request = closure_request(
             &writer,
             decision.chain_digest,
             terminal,
-            credit("outcome-1", 100),
+            credit("outcome-1", /*value*/ 100),
         );
         request.credit_evidence.signature[0] ^= 0x80;
-        let error = append_outcome_credit_v2(&mut writer, request.clone(), 50)
+        let error = append_outcome_credit_v2(&mut writer, request.clone(), /*now*/ 50)
             .expect_err("credit signature must fail");
         let committed = match error {
             OutcomeCreditClosureErrorV2::Credit { outcome, .. } => outcome,
@@ -606,7 +638,7 @@ mod tests {
             2
         );
 
-        let batch_digest = finalize_credit_batch(request.credit.clone(), 50)
+        let batch_digest = finalize_credit_batch(request.credit.clone(), /*now*/ 50)
             .expect("credit finalize")
             .batch_digest;
         let payload = credit_batch_signing_payload_v2(&request.credit, batch_digest);
@@ -616,7 +648,7 @@ mod tests {
             LearningEvidenceRoleV1::CreditAllocator,
             &payload,
         );
-        let reconciled = append_outcome_credit_v2(&mut writer, request, 50)
+        let reconciled = append_outcome_credit_v2(&mut writer, request, /*now*/ 50)
             .expect("reconcile exact outcome then credit");
         assert_eq!(
             reconciled.outcome.disposition,
@@ -634,12 +666,17 @@ mod tests {
         let fixture = Fixture::new();
         let mut writer = fixture.writer();
         let decision = append_decision(&mut writer);
-        let terminal = outcome("outcome-record-1", "outcome-1", None, 100);
+        let terminal = outcome(
+            "outcome-record-1",
+            "outcome-1",
+            /*predecessor*/ None,
+            /*value*/ 100,
+        );
         let mut observed = observed_request(&writer, decision.chain_digest, terminal);
         observed.run_id = id("different-run");
 
         assert!(matches!(
-            append_observed_outcome_v2(&mut writer, observed, 50),
+            append_observed_outcome_v2(&mut writer, observed, /*now*/ 50),
             Err(OutcomeCreditClosureErrorV2::Outcome(
                 ProductionLedgerError::Binding("active decision run/episode binding")
             ))

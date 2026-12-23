@@ -102,7 +102,11 @@ impl CognitiveTestHost {
         let manifest =
             AgentManifest::new(agent_id.clone(), binding, ResourceBudget::local_default())?;
         let record = registry.register(manifest)?;
-        registry.compare_and_transition(&agent_id, 0, AgentLifecycle::Starting)?;
+        registry.compare_and_transition(
+            &agent_id,
+            /*expected_generation*/ 0,
+            AgentLifecycle::Starting,
+        )?;
         std::fs::create_dir_all(record.layout.home_root())?;
         std::fs::create_dir_all(record.layout.run_root())?;
         write_model_config(record.layout.home_root(), model, provider_base_url)?;
@@ -126,7 +130,11 @@ impl CognitiveTestHost {
         )?);
         let store = Arc::new(CognitiveStore::open(&identity.layout).await?);
         state.attach_cognitive_store(Arc::clone(&store))?;
-        registry.compare_and_transition(&agent_id, 1, AgentLifecycle::Running)?;
+        registry.compare_and_transition(
+            &agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )?;
         state.refresh_generation()?;
         // Match the production runtime startup contract: the control server
         // must not open admission before the cognitive owner is attached and
@@ -155,6 +163,8 @@ impl CognitiveTestHost {
             CognitiveRuntime::Available(Arc::clone(&store)),
             Arc::clone(&state),
             /*production_writer_host*/ None,
+            crate::app_runtime::AppServerSocket::Bind,
+            /*model_tools*/ crate::app_runtime::AppServerModelToolProfile::Standard,
         ));
 
         let deadline = Instant::now() + READY_TIMEOUT;
@@ -172,7 +182,11 @@ impl CognitiveTestHost {
         }
         state.mark_app_server_ready()?;
 
-        let client = AgentdClient::new(identity.control_socket.clone(), agent_id.clone(), 1)?;
+        let client = AgentdClient::new(
+            identity.control_socket.clone(),
+            agent_id.clone(),
+            /*spawn_generation*/ 1,
+        )?;
         let deadline = Instant::now() + READY_TIMEOUT;
         loop {
             match client.health().await {
@@ -348,4 +362,23 @@ stream_max_retries = 0
 fn now_seconds() -> TestResult<i64> {
     let seconds = SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs();
     Ok(i64::try_from(seconds)?)
+}
+
+/// Observe an idle test owner's original file without reopening its locked path.
+#[cfg(test)]
+pub(crate) fn read_file_bytes(file: &std::fs::File) -> std::io::Result<Vec<u8>> {
+    use std::io::Read;
+    use std::io::Seek;
+    use std::io::SeekFrom;
+
+    let mut observer = file.try_clone()?;
+    let position = observer.stream_position()?;
+    let mut bytes = Vec::new();
+    let read = observer
+        .seek(SeekFrom::Start(0))
+        .and_then(|_| observer.read_to_end(&mut bytes));
+    let restore = observer.seek(SeekFrom::Start(position));
+    read?;
+    restore?;
+    Ok(bytes)
 }
