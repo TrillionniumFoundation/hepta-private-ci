@@ -1,8 +1,8 @@
 # Hepta：以 NDU 控制联合输出过程的全仓审计与研究交付
 
-**本轮审计起始标识：2026-12-20；整合版本：V5.8。** 当前进展以[研究状态V5.8](CURRENT_RESEARCH_STATUS_20261220_ZH.md)和第十七节为准。第一至十六节逐字保留历史协议、负结果和当时状态；各运行以原收据为准。
+**本轮审计起始标识：2026-12-20；整合版本：V5.9。** 当前进展以[研究状态V5.9](CURRENT_RESEARCH_STATUS_20261220_ZH.md)第9节和本文第十八节为准。第一至十七节逐字保留历史协议、负结果和当时状态；各运行以原收据为准。
 
-**当前判断：固定提案与实际路径继续闭合，原四模态目标仍有实质缺口。** MP1原包208项通过；V3三个预先固定连续提案各8/8接受，但质量均略降。另一个旧整数编辑的selected资格222路径完成，96自然配对全零，两定向见证与旧树同cell选择不同。critic与流式有限资格通过；Omni新分配仍unknown、kernel0，旧metadataUNKNOWN保持。
+**当前判断：同一共享参数的三步改善已实际成立，生成器质量约束与完整骨干继续推进。** 三固定输入共享theta的三次连续提案均接受，独立原NDU终点增益下界0.001278465188749285；真实rowwise q+桥接1536行条件净CE均严格改善，但三个seed平均质量仍下降。真实64维生成器bias提案和完整双端点评价源码已发布，尚未执行。Omni最新正常替换分配已实际运行并在nx-cugraph-cu13官方wheel选择处失败；未到checkpoint/READY/文本。有限结果与明确剩余出口见第十八节。
 
 ## 一、主要结论与本轮实质结果
 
@@ -1625,3 +1625,49 @@ outer4.417921218s、driver3.262140975s、worker0.820309693s为重叠窗口，非
 本轮不再把三个连续提案的接受、selected小模型路径和critic有限资格写成待执行。后继关键是：将条件化导数／曲率界落到真实共享encoder与生成核；在未曝光输入和有意义质量／资源冲突下验证可行多步策略；把实际即时q+核、外部owner/费用收据、采用与恢复接上生产。MP1原包208项支持包内合同，selected96自然对全零不支持收益，流式局部测量不支持端到端提速。
 
 原六fit/共享训练负项、MNIST平均质量下降、9301严格负CE、旧q52缺96行和c_accept=0保持。Omni当前allocation_unknown、kernel0；旧metadataUNKNOWN独立保留。required CI尚未全部取得成功终态，cargo-deny原根因仍未知，PR8660未合并。
+
+## 十八、V5.9：共享输入多步训练、生成器质量门和真实骨干来源闭合
+
+本节对应上述原协议的后继实际证据，不重写第一至十七节的历史结论。
+
+### 18.1 同一个共享参数的三输入、三步结果
+
+本次使用同一七维theta、固定输入xi=-1、1/2、1、等权1/3、预算3和固定lambda=1/32。三项偏好参数逐位不变；只有前四项模型参数更新。真实H1a2a43f2518-d253-15029与科学child均实际退出0，双流EOF、完整且持久，wait后ECHILD且无残留。3次尝试、3次接受，45件科学原件全部保存并已发布；不是三个互不相干初值的一步实验。[完整23件公开交付](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/0692ae59b929119f068e37dc54d2118aea7d8b93/research/ndu_completion_20261219/shared_input_joint_step_20261222/v1/results)
+
+三步保守累计margin为0.001062336125869095464223350364252504315321217411949；独立初末评价给出增益区间[0.001278465188749285063269674305740020241513320153837, 0.001278465188749285063269674305794881894772182667977]，区间宽约5.48617e-32，不能舍入成零。xi=-1、1/2、1的终点增益下界依次为0.00101108044804281785、0.00135989637804405016、0.00146441874016098718；9个step×input的实际增益下界也均为正。[总表与精确原件](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0692ae59b929119f068e37dc54d2118aea7d8b93/research/ndu_completion_20261219/shared_input_joint_step_20261222/v1/results/SUMMARY.json)
+
+同一个stored step s下，每输入保守界为m_j=g_j·s-epsilon_j·|s|-L_j||s||²/2-delta0_j-delta1_j；梯度、误差、曲率须经过A_j转置、|A_j|转置、||A_j||²回拉，其中A_j=diag(xi,1,…,1)，本例三个输入的算子范数均为1。精确sum(w_j m_j)等于原批次接受margin；实际接受步望远镜相加。均值接受本身不推出每个输入改善，本次逐输入为正是另行保存和核验的结果。[逐输入解释](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0692ae59b929119f068e37dc54d2118aea7d8b93/research/ndu_completion_20261219/shared_input_joint_step_20261222/v1/results/MATHEMATICAL_INTERPRETATION_ZH.md)
+
+实际工作为18次Float求解、9次解析reverse、18个point图、9个domain图、3个共享提案和3次transfer；科学wall3.196465204s、CPU3.051360078s。旧默认输入保存结果的1682个值、547个Float.hex逐项相同，0额外求解或reverse。此处为有限原型的三点确定性证据；连续xi域、任意新分布、真实大模型联合训练仍须各自推导和执行。解析reverse仍是梯度方法。[费用](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0692ae59b929119f068e37dc54d2118aea7d8b93/research/ndu_completion_20261219/shared_input_joint_step_20261222/v1/results/COST.json) · [回归](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/0692ae59b929119f068e37dc54d2118aea7d8b93/research/ndu_completion_20261219/shared_input_joint_step_20261222/v1/results/DEFAULT_REGRESSION.json)
+
+### 18.2 真实生成器与路由桥接：净效用改善仍伴随质量下降
+
+完整rowwise桥接已对7103、8207、9301各512行执行新旧两个实际参数端点，分别重建320历史的物理输出和q+概率律。1536行条件净CE严格增益全部通过；三个seed平均增益下界约0.0007696941、0.0006449125、0.0007432004。平均quality差分别约-9.5060e-8、-1.38058e-7、-1.60066e-7；pixel error增加，MAC略降。完整119件原件、科学退出、逐行负项均保留。不能以净CE通过替代质量不降。[完整实际结果提交](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/0ac2f4da54fe1bbdc8b9dbf2cd4cb8751ec7b312)
+
+保存结果的精确分解使用实际F64费用lambda：Delta E[R]=Delta E[G]-lambda Delta E[M]+Delta E[rho]。quality损失约为费用节省的0.4402%、0.7684%、0.7178%，说明均值回报改善主要来自计算费用减少；这不是CE的线性分解，也不证明所有actor方向无效。新的零质量容差门会拒绝上述三个旧scalar-c候选。[精确有理分解](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/0485fb1915a3a1f7f3bb1d43fedbfe67c39231b2)
+
+### 18.3 新实验：固定偏好，编辑生成器64维bias
+
+已发布Stage A至D2的真实实现。每seed仅对原512训练输入×10上下文拟合一次logit空间二次代理，修改theta.image_refiner__2__bias的64个F64坐标；原actor、其余权重/缓冲、偏好与成本固定。ridge=1、坐标box=±1/16、target clip=2^-10均预先指定。代理下降不被当作真实质量或NDU改善。[源码及合同](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/36b961d70310773df5061aabbb51d8b6c9c82164/research/ndu_completion_20261219/image_refiner_bias_proposal_20261222/v1)
+
+双端点各自完整重算physical、actor、q+、320叶和严格CE区间。图像改变会影响后续actor及IT文本概率，因此不复用旧概率律。每seed独立要求平均quality差>=0、平均pixel error差<=0、平均conditional净CE增益区间下界>0，并通过完成/预算/身份门；任何逐行负项都保存，不以跨seed均值掩盖拒绝。计划合计1,216,758 Dense、2,070,765,312注册MAC，属于执行前工作合同，当前尚未运行fit或模型实验。执行入口和冻结是下一步。
+
+### 18.4 新USPS评价源：原件已取得，候选固定后才解码
+
+官方usps.t.bz2已通过单次GET实际取得：1,831,726B，SHA256 a9c0164e797d60142a50604917f0baa604f326e9a689698763793fa5d12ffc4e；与TorchVision公布的历史MD5一致。H1a2a44efa93-d253-151a4实际退出0，475/0B双EOF，原件前后独立身份核对一致。当前rows_decoded=0、model_calls=0，候选参数身份尚未绑定。[原协议及实际获取收据](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/17fc5b3907ece978471e4ec79432ec72a2493708/research/ndu_completion_20261219/image_bias_usps_evaluation_20261222/v1)
+
+转换规则在取数前已发布：全2007行，16×16灰度无重叠2×2精确平均后一次F64舍入，固定32像素棋盘掩码，target与label仅用于离线评分。必须先锁定三个真实bias候选和完整模型身份，再首次解码/评分；不以USPS拟合、选seed或挑选第二候选。计划12,042端点、4,624,128 Dense、7,784,334,144注册MAC尚未执行。完整样本跨域结果也不能替代总体保证。
+
+### 18.5 完整Omni：正常替换分配已运行，首错现为官方wheel选择
+
+最新正常替换runtime已绑定，provider 17a00658-82b6-4da5-8026-fe33a81af239实际attempt1并启动执行，最终failed/exit1且execution_stopped=true。对应H1a2a43469ad-d253-14f20实际控制退出0、2494/0B双EOF；控制成功不是科学成功。google namespace固定官方774B来源及两个Torch虚拟别名已在此运行通过；首错为_nx_cugraph._version的nx-cugraph-cu13==26.6.0官方wheel选择，one_exact_official_wheel_no_trial_fallback。[实际状态与原件身份投影](V59_CONTROL_OBSERVATIONS.json)
+
+完整科学RESULT198590B与234成员archive均已取回核验。weight_files_written、frontend_calls、neural_calls_before_ready、optimizer_updates均0；actual_requests与actual_backbone_forwards仍为null。没有checkpoint→READY→文本完成。官方NVIDIA候选wheel、剩余实际import owners及官方PyTorch-only入口仍须完成严格来源审查，原128发行包/5GiB来源上限保持。此前旧allocation、metadata和HIA UNKNOWN保持各自身份，未据新运行回填。
+
+模态接口审计已核实：冻结模型有音频和图像token区间，但token头不等于媒体codec；当前四个文本请求的audios全部None，接口与实际费用仍缺真实声学输入、图像输出和视频闭合。官方codec版本及真实音频文件在推进，尚不能报告四模态端到端完成。[完整接口审计](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/faaece484d26a546304d6c82537e1e7476f2d5eb/research/ndu_completion_20261219/omni_modality_interface_20261222/v1)
+
+### 18.6 当前工程身份与下一验收
+
+本次直接main ref仍为8ff72549f6972c29fa4466e1b77be918ad353b83；PR8660读取时head36b961d70310773df5061aabbb51d8b6c9c82164、5306文件、850commits、open未合并。该head的architecture与v8-canary为in_progress、blocking-ci为queued；这是该次观察，后继提交不能继承。旧208项Rust包测试仅绑定其原源与原命令；当前required CI尚无全绿证据。metadata读取不等于最新main全量语义审计。[观察投影](V59_CONTROL_OBSERVATIONS.json)
+
+当前可执行顺序是：完成bias执行冻结并运行三个唯一提案；绑定真实候选后跑全部USPS独立评价；把共享参数保证推进到连续输入域；修复完整Omni的精确官方依赖并推进真实checkpoint与音频路径；补最新main差量语义审查及生产HIA owner/费用/恢复接线。每项保持独立验收，负结果保留后再设计新协议。
