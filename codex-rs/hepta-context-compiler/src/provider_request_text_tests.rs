@@ -40,12 +40,45 @@ fn compile_for_text_test(
     let mut candidates = Vec::new();
     let mut realizations = Vec::new();
     for &(item_id, role, content) in items {
-        let (mut item, realized) = candidate(item_id, role, content, &snapshot);
-        item.tokenization =
-            TokenizationReceiptV2::from_exact_bytes(id(item_id), content, tokenizer)
+        let item_id = id(item_id);
+        let tokenization =
+            TokenizationReceiptV2::from_exact_bytes(item_id.clone(), content, tokenizer)
                 .expect("strict fixture item tokenization");
-        candidates.push(item);
-        realizations.push(realized);
+        // Keep the complete item ID while giving its admission an independent,
+        // bounded ID; prefixing a maximum-length item ID would exceed the bound.
+        let admission = ContextAdmissionRecordV2::new(
+            id(&format!("admission:text:{}", digest(item_id.as_str()))),
+            ContextAdmissionBindingV2 {
+                item_id: item_id.clone(),
+                role,
+                content_digest: Digest32::of_bytes(content),
+                source_digest: digest(&format!("source:{}", item_id.as_str())),
+                generation_vector_digest: digest("generation-vector"),
+                scope_digest: digest("scope"),
+                authority_domain_digest: digest("authority-domain"),
+                contains_secret: false,
+            },
+            1,
+            10_000,
+        )
+        .expect("bounded text fixture admission");
+        let admission = verify_admission_v2(admission, &snapshot, &AdmissionVerifier)
+            .expect("verified text fixture admission");
+        candidates.push(ContextCandidateV2 {
+            item_id: item_id.clone(),
+            role,
+            content_digest: Digest32::of_bytes(content),
+            source_digest: digest(&format!("source:{}", item_id.as_str())),
+            generation_vector_digest: digest("generation-vector"),
+            tokenization,
+            expected_value: FixedQ32::ONE,
+            admission,
+        });
+        realizations.push(ContextRealizedItemV2 {
+            item_id,
+            role,
+            content: content.to_vec(),
+        });
     }
     let compiled = compile_v2(ContextCompilationRequestV2 {
         compilation_id: id("compilation:text-test"),
