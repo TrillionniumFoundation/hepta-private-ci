@@ -1,0 +1,161 @@
+{
+  "actual_execution_environment": {
+    "available_cpu_affinity": [
+      0,
+      1
+    ],
+    "cpu_models": [
+      "Intel(R) Xeon(R) CPU @ 2.20GHz"
+    ],
+    "dependencies": {
+      "mpmath": "1.3.0",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "threadpoolctl": "3.8.0"
+    },
+    "gc_enabled": true,
+    "logical_cpu_count": 2,
+    "observed_threadpools": [
+      {
+        "architecture": "Haswell",
+        "internal_api": "openblas",
+        "library_filename": "libscipy_openblas64_-32a4b2a6.so",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.31.188.0"
+      },
+      {
+        "architecture": "Haswell",
+        "internal_api": "openblas",
+        "library_filename": "libscipy_openblas-b75cc656.so",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.29.dev"
+      }
+    ],
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "requested_threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "all_recorded_pairs_included": true,
+  "artifacts": {
+    "forward_timing.png": {
+      "bytes": 288171,
+      "sha256": "a065415147b7331f6e888993f47d72ce29cef48ca0c49dd5e071f1a63c498e88"
+    },
+    "forward_timing.svg": {
+      "bytes": 238089,
+      "sha256": "7f51c7e3b2c22f994bf3eff92635dbccd1ab9d9c6941f8b5e503f6aa35f84377"
+    },
+    "timing_pairs.csv": {
+      "bytes": 9075,
+      "sha256": "1b02c0ae4767d4cd690bbd3c668b5c700044b4f624d4a33db5e05f3b53af8162"
+    }
+  },
+  "benchmark_record_sha256": "dcb01fc7915bd6a3fd3d6fb66e5db08d69166c3bff19803726ee743168436546",
+  "independent_audit_sha256": "a37d84eead75f4b29aaf8af6940ce46d171272c78704e032d8853d30722ad55f",
+  "independent_checker_sha256": "f10a959c21b80f52913218fbbbcb768996cbc1d46a948040910d081e4871c1a2",
+  "independent_confidence_intervals": false,
+  "model_or_timing_reexecuted": false,
+  "original_outer_archive_sha256": "22feae5ebd8cb1261bc9f41ad879b202f36d04954b8780b0e8ec03c5d7dfbcdf",
+  "original_scientific_archive_sha256": "4af9f351de20ee836dd0f3d943e9aaaf04108c5633285f5903319adedd341a1d",
+  "plot_environment": {
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5"
+  },
+  "schema": "hepta.ndu.hcsn-vectorized.recorded-timing-plot.v1",
+  "scope": "Only full-trace forward on the frozen rows/checkpoints and observed CPU process; no VJP or training speed claim.",
+  "setup_seconds": {
+    "archive_source_and_input_decoding": 0.06938522799998736,
+    "candidate_import_and_construction": 0.006495742000026894,
+    "checkpoint_decode_and_validation": 0.025424048999980187,
+    "parent_reference_import": 0.7409113100000013,
+    "scalar_construction": 0.0004703910000216638,
+    "total_setup": 0.8857219799999712
+  },
+  "source_sha256": "8e82bc89e2e253835833adf636cdb3763a30cc31c1b8dc83781608759bce4c57",
+  "summaries": [
+    {
+      "batch_size": 1,
+      "candidate_wall_change_fraction": 0.9011920007782395,
+      "first_in_pair_counts": {
+        "candidate": 9,
+        "reference": 9
+      },
+      "mean_ms_per_row": {
+        "candidate": 11.607763777777778,
+        "reference": 6.105518944444444
+      },
+      "paired_calls": 18,
+      "reference_over_candidate_factor": 0.5259858023759079,
+      "row_executions_per_implementation": 18,
+      "total_cpu_seconds": {
+        "candidate": 0.208253642,
+        "reference": 0.107645511
+      },
+      "total_wall_seconds": {
+        "candidate": 0.208939748,
+        "reference": 0.109899341
+      }
+    },
+    {
+      "batch_size": 32,
+      "candidate_wall_change_fraction": -0.9150018864961067,
+      "first_in_pair_counts": {
+        "candidate": 9,
+        "reference": 9
+      },
+      "mean_ms_per_row": {
+        "candidate": 0.46681224479166666,
+        "reference": 5.492030652777777
+      },
+      "paired_calls": 18,
+      "reference_over_candidate_factor": 11.764966994875664,
+      "row_executions_per_implementation": 576,
+      "total_cpu_seconds": {
+        "candidate": 0.265844398,
+        "reference": 3.140954243
+      },
+      "total_wall_seconds": {
+        "candidate": 0.268883853,
+        "reference": 3.163409656
+      }
+    },
+    {
+      "batch_size": 128,
+      "candidate_wall_change_fraction": -0.9679443596720168,
+      "first_in_pair_counts": {
+        "candidate": 9,
+        "reference": 9
+      },
+      "mean_ms_per_row": {
+        "candidate": 0.17756766883680555,
+        "reference": 5.539358035590278
+      },
+      "paired_calls": 18,
+      "reference_over_candidate_factor": 31.195758055940086,
+      "row_executions_per_implementation": 2304,
+      "total_cpu_seconds": {
+        "candidate": 0.401943629,
+        "reference": 12.612651126
+      },
+      "total_wall_seconds": {
+        "candidate": 0.409115909,
+        "reference": 12.762680914
+      }
+    }
+  ],
+  "warmup_pairs": 6,
+  "warmup_total_wall_seconds": {
+    "candidate": 0.069354426,
+    "reference": 0.132298088
+  }
+}
