@@ -491,6 +491,58 @@ $$
 
 **证明。** 对有限和逐项使用乘积法则。这也说明只传播连续像素梯度、却固定 token 或路由概率，会遗漏真实依赖。原数字实验已实施这一有限求导，不是本轮重新建立的成果。[R5]
 
+对本轮已固定的熵终端特例，设有限路径的概率 $p_{\eta,l}>0$，风险系数 $\kappa>0$ 固定，净终端效用为 $R_{\eta,l}=G_{\eta,l}-C_{\eta,l}$。在所用代理可微的点，
+
+$
+V_\eta=-\kappa^{-1}\log Z_\eta,\qquad
+Z_\eta=\sum_l p_{\eta,l}e^{-\kappa R_{\eta,l}},\qquad
+w_{\eta,l}=\frac{p_{\eta,l}e^{-\kappa R_{\eta,l}}}{Z_\eta},
+$
+
+因此
+
+$
+\nabla_\eta V_\eta
+=\sum_l w_{\eta,l}
+\left(\nabla_\eta R_{\eta,l}
+-\kappa^{-1}\nabla_\eta\log p_{\eta,l}\right).
+$
+
+**证明。** 对有限和中的概率与指数同时求导，再乘以 $-1/(\kappa Z_\eta)$。这同时覆盖状态、readout、质量与路由概率的依赖；路径费用依赖参数时也保留其导数。零概率或变化的支持需要另行处理，当前连续 floor 策略保持正支持。逐叶最小模态项在并列点不光滑；实现采用明确的并列次梯度约定，不能因此宣称处处可微。这个公式对应可微生成代理，不能把整数动作取整或实际 codec 的离散字节映射当成同一个导数。
+
+还必须固定跨输入的聚合方式。若输入权重 $\alpha_i>0$、$\sum_i\alpha_i=1$ 与参数无关，目标 $\sum_i\alpha_iV_i$ 的梯度为 $\sum_i\alpha_i\nabla V_i$；把输入也放进同一个指数得到的 pooled 值则为
+
+$
+V_{\rm pooled}=-\kappa^{-1}\log\sum_i\alpha_i e^{-\kappa V_i}
+\le \sum_i\alpha_iV_i.
+$
+
+Jensen 不等式给出上述关系；$\kappa>0$ 时等号要求所有正权输入的 $V_i$ 相同。pooled 梯度使用额外的输入权重 $\alpha_i e^{-\kappa V_i}/\sum_j\alpha_j e^{-\kappa V_j}$，会改变训练偏好。本轮联合更新明确优化八个条件 CE 的算术平均，pooled CE 单独列作诊断。终端折叠仍要求本文件前文的递归时钟兼容条件；这个聚合区别不消除该条件。
+
+从有限枚举扩展到采样时，还需处理对数偏差。对独立样本 $R_1,\ldots,R_n$，令 $W_j=e^{-\kappa R_j}$、$\widehat Z=n^{-1}\sum_jW_j$。虽然 $E[\widehat Z]=Z$，通常却有
+
+$
+E[-\kappa^{-1}\log\widehat Z]\ge-\kappa^{-1}\log Z.
+$
+
+这是 $-\log$ 的凸性导致的上偏；归一化风险权重所得的有限样本比值梯度也不能自动称为无偏。若已知 $R\in[L,U]$，则 $W\in[a,b]=[e^{-\kappa U},e^{-\kappa L}]$。在事件 $|\widehat Z-Z|\le\varepsilon$ 上，两者至少为 $a>0$，所以由对数的均值定理，
+
+$
+|\widehat V-V|\le \varepsilon/(\kappa a).
+$
+
+独立、有界抽样时可令 $\varepsilon=(b-a)\sqrt{\log(2/\delta)/(2n)}$，得到至少 $1-\delta$ 的有限样本界；这里使用 Hoeffding 对独立有界和的双侧界。[P11]相关 rollout、适应性选取样本、未有界效用或按结果停止都不直接满足这个固定样本证明。当前实验完整枚举固定小树，不把该采样界冒充大模型结果。
+
+递归近似还会沿时间传播。在相同概率、即时项和非负系数 $\gamma,\beta$ 下，熵 CE 的单调性与平移等变性给出
+$|\operatorname{CE}(X)-\operatorname{CE}(Y)|\le\|X-Y\|_\infty$。
+因此节点自身估计误差至多 $e_t$、后继值误差至多 $\delta_{t+1}$ 时，有
+
+$
+\delta_t\le e_t+\gamma_t\beta_t\delta_{t+1}.
+$
+
+逐层展开即可得到带 $\gamma\beta$ 乘积的误差预算。这只约束同一已定转移模型中的值近似；错误状态表示、未覆盖动作、模型漂移和 codec/代理差异需要各自核验，不能并入一个未经估计的小 $e_t$。
+
 大模型无法枚举全部叶子。可对连续部分使用合法重参数化或伴随，对离散动作和事件使用相应概率梯度；重复计入同一依赖会造成偏差。一般递归 NDU 还需对逐层递归算子的敏感度传播；不能把期望奖励的普通 return 直接替换为一个任意 NDU 标签。对于光滑单调有限递归，后继信用权重为相应偏导，可能因状态与效用不同而改变。
 
 局部 eligibility 更新可以作为这种信用传播的近似或结构化 estimator。要宣称代替完整反向传播，需要与正确参数导数比较偏差、方差、资源和任务质量，特别覆盖 first-passage、reset 和 shared encoder 的依赖。全局 Z 是效用鞅的坐标系数，一般不是参数梯度，也不等于每个细胞的信用信号。[R6]
@@ -607,6 +659,8 @@ encoder 初值、Hepta 局部动力学、全局递归 NDU 和动态 output portf
 - [P9]：Yinbin Han、Meisam Razaviyayn、Renyuan Xu，2025，*Stochastic Control for Fine-tuning Diffusion Models: Optimality, Regularity, and Convergence*，ICML。其具体控制与正则化假设不能自动扩展为任意全模态 NDU。
 - [P10]：Tong Yang 等，2026，*Diffusion Controller: Framework, Algorithms and Parameterization*，ICML。冻结生成骨干和轻量控制修正的已有研究；不把该基本想法重复登记为本轮首创。
 
+- [P11]：Wassily Hoeffding，1963，*Probability Inequalities for Sums of Bounded Random Variables*，Journal of the American Statistical Association，58(301):13–30。仅用于独立有界抽样的有限样本概率界。
+
 [R1]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c11481263abbf48c01b4b5ae5c928df5b2810f0b/research/ndu_completion_20261219/continuation_theory/NDU_SEMANTIC_BRIDGE_ZH.md
 [R2]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c11481263abbf48c01b4b5ae5c928df5b2810f0b/research/ndu_completion_20261219/continuation_theory/MERTON_RESOURCE_CONTROL_ZH.md
 [R3]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c11481263abbf48c01b4b5ae5c928df5b2810f0b/research/ndu_completion_20261219/continuation_theory/REFINEMENT_IDENTIFIABILITY_ZH.md
@@ -631,3 +685,5 @@ encoder 初值、Hepta 局部动力学、全局递归 NDU 和动态 output portf
 [P10]: https://proceedings.mlr.press/v306/yang26bk.html
 
 [R13]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c11481263abbf48c01b4b5ae5c928df5b2810f0b/research/ndu_completion_20261219/THEORY_ZH.md
+
+[P11]: https://doi.org/10.1080/01621459.1963.10500830
