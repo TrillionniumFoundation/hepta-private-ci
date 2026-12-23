@@ -4,7 +4,7 @@
 
 ## 固定问题
 
-只接受原始 capability-train 科学 ZIP e59ad0d05752501e9519f7cc1b23d8dc2a38e290ae55384a6bc1372bca22100f，以及原 a16 独立审计的完整 65 件保全包 6e77ee8af066140b2a2dfb6d9b3183473dbd8c64ca6798ae8dedd1dbfcf6e6f2。按原始顺序保留 initial、supervised_08、supervised_32、joint_01、joint_02，包括未选候选。通用 adapter 的 1/3/5 schedule 已由单独资格覆盖；本次实际控制严格要求五图，不把一图或三图改名充数。
+固定来源是原始 capability-train 科学 ZIP e59ad0d05752501e9519f7cc1b23d8dc2a38e290ae55384a6bc1372bca22100f，以及已在输入准备中核验并逐字复制全部65成员的原 a16 独立审计保全包 6e77ee8af066140b2a2dfb6d9b3183473dbd8c64ca6798ae8dedd1dbfcf6e6f2。本外控重新绑定的是固定准备回执、全部51个audit_root副本和10个外部输入原件；不重新hash这个65成员ZIP本体。按原始顺序保留 initial、supervised_08、supervised_32、joint_01、joint_02，包括未选候选。通用 adapter 的 1/3/5 schedule 已由单独资格覆盖；本次实际控制严格要求五图，不把一图或三图改名充数。
 
 每个 checkpoint 重新由原八棵完整树构建 typed law、公开历史条件后验及 finite model。每图都保留原 actor baseline、FREE 和 hard failure=0 两个固定请求。FREE 表示没有新增完成/模态约束，原完整终端 fee 仍在 reward=G-fee 内扣一次。返回状态、区间、策略或不可行/未决原件全部保留；不按结果删除 checkpoint 或另选参数。
 
@@ -32,7 +32,7 @@ once_inputs.py 是已公开 dbe306 外控的原字节 f1ec98b81e5560b24e6b87d292
 
 driver 与 gate 各有一次 300 秒初始等待。每个异常或残留进程组共用一次 10 秒 monotonic cleanup deadline，最多一次 killpg 与一次 wait；实际 OS 延迟单独记录。leader 或进程组仍存在或无法确认时，保留 raw 前缀和完整日志，标记 HOLD，不对仍变动的目录制作完整 ZIP，也不重新派发。正常退出也检查进程组消失。
 
-原 driver 的192文件/128MiB总门和176次/120MiB正常前缀门完全不变。其固定五图成功 namespace 为139件；outer 的源码暂存、原请求/元数据、两组完整日志和封包另限512件/160MiB。原 science ZIP、原完整审计包和资格 ZIP 保留在既有耐久位置并逐字前后绑定，不在最终 ZIP 内复制它们来冒充自包含原始科学归档。拟 native outer 为1CPU、1GiB、900秒；资源上限不保证成功，更不保证任意长度异常都可封包。
+原 driver 的192文件/128MiB总门和176次/120MiB正常前缀门完全不变。其固定五图成功 namespace 为139件；outer 的源码暂存、原请求/元数据、两组完整日志和封包另限512件/160MiB。原 science ZIP 与资格 ZIP 在本次运行前后逐字绑定；原完整65成员审计ZIP的核验发生在既有输入准备阶段，本次经固定6a99准备回执、51个audit_root副本和10个外部输入原件绑定其来源。三个完整ZIP保留在既有耐久位置，最终ZIP不把它们重复复制为自包含科学归档。拟 native outer 为1CPU、1GiB、900秒；资源上限不保证成功，更不保证任意长度异常都可封包。
 
 CONTROL_CONTENT 始终 passed=false，直到全部真实退出、原件/源后核、独立 gate、完整ZIP fd fsync、CRC、逐成员 SHA 与整个 raw 命名空间复核之后才写最终 terminal。任何最终化失败另留覆盖成功的失败终态。旧成功字节、已写前缀及原日志均不删除。native outer 自身完整 stdout/stderr/status 必须在原运行时另外保全。
 
