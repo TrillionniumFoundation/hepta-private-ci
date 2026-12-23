@@ -1,0 +1,157 @@
+{
+  "schema": "pft.task_tail_fresh_validation.v1",
+  "purpose": "After frozen cached tail fitting and selection, measure the raw candidate and selected field on one previously unused validation cohort.",
+  "model": {
+    "name": "EleutherAI/pythia-14m",
+    "revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+    "base_url": "https://huggingface.co/EleutherAI/pythia-14m/resolve/cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+    "files": {
+      "config.json": "f97f966a66c444890ed461fff2a51eefb15d74303df05b948124719f199b0b17",
+      "generation_config.json": "494cbba887cc299273f0c54d7612596918e74c7881a27cbd95e4e7e2464ea090",
+      "model.safetensors": "116a02532db461f91386a5b20f942ff2c8d4de7341e21b55caafc3d7b25f49a1",
+      "special_tokens_map.json": "10b8c8852c1e1f70b54d9aff61728408c28971c0e97a6c5a7b2debbd1d3e9c0c",
+      "tokenizer.json": "870f4e2baa6b683221fa52004d5d6f40ab8c9d31961617304b78c910c2c3caf2",
+      "tokenizer_config.json": "eee017c5bd133137f45907bd0a6e781e2ccd1a533734b7ed2a2f2f4446659809"
+    },
+    "device": "cpu",
+    "dtype": "float32",
+    "attention": "eager",
+    "parent_parameter_writes": "No parent parameter writes. Only evaluate frozen additive fields on cached parent logits.",
+    "backbone_backward_calls": 0
+  },
+  "parent_state_sha256": "2e6695dc5cc6a952cab29389ecaf714e6faa175af1356976562517c1f05701d6",
+  "dataset": {
+    "name": "Salesforce/wikitext",
+    "config": "wikitext-2-raw-v1",
+    "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "base_url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1",
+    "files": {
+      "train": {
+        "bytes": 6357543,
+        "sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7"
+      },
+      "validation": {
+        "bytes": 657209,
+        "sha256": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c"
+      },
+      "test": {
+        "bytes": 732610,
+        "sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91"
+      }
+    },
+    "task": "One top-level article, preserving section rows; qualification at least129 tokenizer tokens; no target/loss filtering.",
+    "pretraining_overlap_unknown": true
+  },
+  "fresh_cohort": {
+    "split": "validation",
+    "count": 16,
+    "seed": 2026122213,
+    "positions": [
+      63,
+      127
+    ],
+    "exclude_prior_development": {
+      "count": 16,
+      "seed": 2026122202
+    },
+    "qualification_tokens": 129,
+    "selection_rule": "Fixed permutation after index exclusion; no loss-based filtering; fail without resampling on prior or within-cohort article-SHA and64-token-prefix duplication.",
+    "pretraining_overlap_unknown": true
+  },
+  "input_bindings": {
+    "old_coefficients": {
+      "bytes": 7357562,
+      "sha256": "fccc1d0e147c6c1e86436705d3bcf10b175c004fa49fa3b2561e8949e743b39a",
+      "mean_key": "matrix__shared_mu_0.1",
+      "basis_key": "basis"
+    },
+    "tail_coefficients": "A separate post-fit binding must pin the committed Stage A coefficient archive and selection SHA before this process starts.",
+    "fields": [
+      "raw_candidate",
+      "selected",
+      "bias_raw",
+      "bias_selected"
+    ],
+    "mutation_allowed": false,
+    "binding_identity": "Require --binding-sha256 supplied from the committed Stage B binding; hash raw bytes before parsing; copy original raw PROTOCOL/BINDING bytes into outputs."
+  },
+  "selection_rule": "No selection or model update in Stage B; use Stage A's precommitted choice and retain raw-candidate outcomes even if the chosen field is parent.",
+  "evaluation": {
+    "variants": [
+      "parent",
+      "old_mean",
+      "new_raw",
+      "new_selected",
+      "bias_raw",
+      "bias_selected"
+    ],
+    "deduplicate_equal_matrices": true,
+    "deployment": "Frozen F64 phi and B, F32 cached parent logits; exact F64 addition followed by F32 store and full-vocabulary softmax as in the earlier study.",
+    "feature": {
+      "rank": 8,
+      "add_constant_feature": true,
+      "formula": "Q=QR(fixed normal128x8), u=clip_norm_1(hQ), phi=(1,u)/sqrt(2)",
+      "norm_bound": 1,
+      "basis_learning": false,
+      "optimized_coefficients": 452736
+    },
+    "independent_check": "Rowwise NumPy matrix-vector score reconstruction plus separately implemented scalar math.fsum normalizers/NLL/KL; compare full vocabulary stored logits and every task metric.",
+    "absolute_metric_tolerance": 0.000005,
+    "score_atol": 0.000002,
+    "score_rtol": 2e-7,
+    "cost_accounting": {
+      "per_unique_field": {
+        "regular_gemms": 2,
+        "regular_rows": 32,
+        "independent_reference_gemms": 1,
+        "independent_reference_rows": 32,
+        "independent_row_matvecs": 32,
+        "full_vocabulary_normalization_rows": 128
+      },
+      "feature_projection_gemms": 1,
+      "feature_projection_rows": 32,
+      "torch_module_counts": "Separate backbone/head hooks; attach counters before observations and retain partial timings and incomplete-operation markers on failure."
+    }
+  },
+  "gates": {
+    "selected_mean_delta_nll_max": 0,
+    "selected_worst_quarter_delta_nll_max": 0,
+    "selected_kl_max": 0.02,
+    "raw_tail_gain_over_old_mean_required": 0.001,
+    "protection_and_optimization_gates": "Preserved from Stage A; no test-based override.",
+    "selected_nonparent_required": true,
+    "full_tail_gain_over_selected_bias_required": 0.001,
+    "both_families_computed_gradient_l2_max": 0.000001,
+    "primary_gate_definition": "Nonzero selected full update, selected mean/tail/KL thresholds, raw-candidate worst-quarter improvement over archived old-mean field of at least0.001, selected full worst-quarter improvement over selected bias of at least0.001, and both Stage A families solver-qualified. Parent fallback cannot count as a learning success."
+  },
+  "execution": {
+    "scientific_runs": 1,
+    "automatic_reruns": 0,
+    "backbone_backward_calls": 0,
+    "optimizer_steps": 0,
+    "parameter_writes": 0,
+    "threads": 2,
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 4294967296,
+    "timeout_seconds": 600,
+    "retain_all_failures": true,
+    "model_calls_expected": 4,
+    "head_calls_expected": 4,
+    "head_rows_expected": 32,
+    "input_tokens_expected": 2048
+  },
+  "artifacts": {
+    "maximum_total_bytes": 16777216,
+    "required": [
+      "PROTOCOL.json",
+      "SOURCE_MANIFEST.json",
+      "BINDING.json",
+      "OBSERVATIONS.npz",
+      "COMPARISON.json",
+      "COMPLETION.json"
+    ],
+    "retain_full_base_logits": true,
+    "retain_all_fresh_article_and_prefix_identities": true
+  },
+  "scope": "One fresh fixed 16-article cohort; descriptive paired generalization evidence. This task-tail proxy is not a time-consistent dynamic NDU objective, a whole-model solver, proof of population safety, or proof of training speedup."
+}
