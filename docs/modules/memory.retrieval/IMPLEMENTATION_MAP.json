@@ -94,7 +94,10 @@
       "tests": [
         "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
         "hia/tests/test_memory_engram_sparse_select_abi.py",
-        "codex-rs/hepta-memory-retrieval/src/engram_coverage_tests.rs"
+        "codex-rs/hepta-memory-retrieval/src/engram_coverage_tests.rs",
+        "codex-rs/hepta-memory-retrieval/src/engram_confidence_tests.rs",
+        "hia/tests/test_memory_engram_confidence_abi.py",
+        "hia/tests/fixtures/memory_engram_confidence/reference.rs"
       ],
       "sourcePathExists": true,
       "designOperation": "engram_settle",
@@ -119,9 +122,21 @@
         {
           "path": "codex-rs/hepta-types/src/fixed.rs",
           "symbol": "FixedQ32::checked_div_toward_zero"
+        },
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/engram_confidence.rs",
+          "symbol": "probability"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/engram_confidence.rs",
+          "symbol": "memory_engram_confidence"
+        },
+        {
+          "path": "hia/memory_engram_confidence.hepta",
+          "symbol": "f0"
         }
       ],
-      "sourceSemantics": "The original snapshot, policy, cue, union and index validation, recurrence, resource receipts, weighted confidence and digest construction remain in the Rust owner. With hia-native selected, sparse_select delegates to memory_engram_sparse_select. The kernel retains the positive-only per-population cutoff before inhibition and clamping, then the global cutoff after inhibition; equal scores retain canonical node ordinal order. The default branch preserves the complete original sparse_select body. The borrowed-buffer adapter validates the entire returned activation frame before changing caller-owned activations and propagates Arithmetic on native refusal or malformed replies without fallback. This pure computation owns no state or external effects and does not establish product execution or activation. Both coverage call sites follow the unchanged 512-candidate validation. The explicit bounded adapter reuses existing FixedQ32 checked division: treating the two counts as raw values computes floor(numerator*2^32/denominator), and the complete bounded intermediate/result fits i64. Zero denominators retain the original zero result. The existing hepta-types/hia-native route performs this division in types_fixed operation 3; no HIA source, ABI, role, link feature or module is added. The complete general usize/u128 ratio remains byte-identical for default/reference use; weighted active_confidence and every state owner remain unchanged. Malformed public counts still fail the original earlier owner guards, and an internal bound violation returns Arithmetic without truncation or Rust fallback."
+      "sourceSemantics": "The original snapshot, policy, cue, union and index validation, recurrence, resource receipts and digest construction remain in the Rust owner. With hia-native selected, sparse_select delegates to memory_engram_sparse_select. The kernel retains the positive-only per-population cutoff before inhibition and clamping, then the global cutoff after inhibition; equal scores retain canonical node ordinal order. The default branch preserves the complete original sparse_select body. The borrowed-buffer adapter validates the entire returned activation frame before changing caller-owned activations and propagates Arithmetic on native refusal or malformed replies without fallback. This pure computation owns no state or external effects and does not establish product execution or activation. Both coverage call sites follow the unchanged 512-candidate validation. The explicit bounded adapter reuses existing FixedQ32 checked division: treating the two counts as raw values computes floor(numerator*2^32/denominator), and the complete bounded intermediate/result fits i64. Zero denominators retain the original zero result. The existing hepta-types/hia-native route performs this division in types_fixed operation 3; no HIA source, ABI, role, link feature or module is added. The complete general usize/u128 ratio remains byte-identical for default/reference use; the complete default/reference active_confidence body and every state owner remain unchanged. Malformed public counts still fail the original earlier owner guards, and an internal bound violation returns Arithmetic without truncation or Rust fallback. After the original owner validation, the opt-in hia-native route delegates weighted active confidence to memory_engram_confidence. Its two actual callers are settle_engram and EngramRecallReceiptV1::validate. At most 448 activation/confidence pairs in [0, 2^32] retain every full product, sum the complete wide numerator, and apply one final unsigned floor division. Empty input remains zero; nonempty zero total activation remains Arithmetic. The default path retains the complete original u128 function. The typed adapter checks exact reply extent, protocol version, semantic tag and probability range, and maps transport refusal or malformed replies to Arithmetic without fallback. Candidate identities, earlier error precedence, full receipt construction and validation, digests, and every state writer retain their original owners."
     },
     {
       "operation": "recall_generated_with_engram",
@@ -133,7 +148,10 @@
         "codex-rs/hepta-memory-retrieval/src/generator_tests.rs",
         "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
         "codex-rs/hepta-memory-retrieval/src/candidate_admission_native_tests.rs",
-        "hia/tests/test_memory_candidate_admission_abi.py"
+        "hia/tests/test_memory_candidate_admission_abi.py",
+        "codex-rs/hepta-memory-retrieval/src/engram_confidence_tests.rs",
+        "hia/tests/test_memory_engram_confidence_abi.py",
+        "hia/tests/fixtures/memory_engram_confidence/reference.rs"
       ],
       "sourcePathExists": true,
       "designOperation": "recall",
@@ -158,9 +176,21 @@
         {
           "path": "hia/memory_candidate_admission.hepta",
           "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/engram_confidence.rs",
+          "symbol": "probability"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/engram_confidence.rs",
+          "symbol": "memory_engram_confidence"
+        },
+        {
+          "path": "hia/memory_engram_confidence.hepta",
+          "symbol": "f0"
         }
       ],
-      "sourceSemantics": "The existing generated-input checks and generator receipts remain in place. recall_with_engram uses the two admitted populations before the original Rust engram settling and competition; the generated adapter preserves NativeBoundary as the typed Recall error. After the original candidate-union validation, the opt-in hia-native-admission path delegates only the inclusive signed-Q32 score floor and inclusive unsigned-Q32 OOD limit to memory_candidate_admission. Both score-admitted and fully admitted populations retain original candidate order and the 512-candidate bound, preserving the distinction between ScoreBelowFloor and OutOfDistribution. The Rust owner retains candidate identities, generation and completeness checks, channel and contradiction gates, selection, abstention priority, receipt construction and digests. Native transport or malformed replies propagate NativeBoundary without recomputing the predicates in Rust. The default feature retains the original Rust predicates. CognitiveStore, authorization, learning and every authoritative writer remain with their existing owners; this source mapping does not establish product execution or activation."
+      "sourceSemantics": "The existing generated-input checks and generator receipts remain in place. recall_with_engram uses the two admitted populations before the original Rust engram settling and competition; the generated adapter preserves NativeBoundary as the typed Recall error. After the original candidate-union validation, the opt-in hia-native-admission path delegates only the inclusive signed-Q32 score floor and inclusive unsigned-Q32 OOD limit to memory_candidate_admission. Both score-admitted and fully admitted populations retain original candidate order and the 512-candidate bound, preserving the distinction between ScoreBelowFloor and OutOfDistribution. The Rust owner retains candidate identities, generation and completeness checks, channel and contradiction gates, selection, abstention priority, receipt construction and digests. Native transport or malformed replies propagate NativeBoundary without recomputing the predicates in Rust. The default feature retains the original Rust predicates. CognitiveStore, authorization, learning and every authoritative writer remain with their existing owners; this source mapping does not establish product execution or activation. After the original owner validation, the opt-in hia-native route delegates weighted active confidence to memory_engram_confidence. Its two actual callers are settle_engram and EngramRecallReceiptV1::validate. At most 448 activation/confidence pairs in [0, 2^32] retain every full product, sum the complete wide numerator, and apply one final unsigned floor division. Empty input remains zero; nonempty zero total activation remains Arithmetic. The default path retains the complete original u128 function. The typed adapter checks exact reply extent, protocol version, semantic tag and probability range, and maps transport refusal or malformed replies to Arithmetic without fallback. Candidate identities, earlier error precedence, full receipt construction and validation, digests, and every state writer retain their original owners."
     },
     {
       "operation": "observe_retrieval_assignment",
@@ -694,6 +724,46 @@
     {
       "path": "qualification/memory-retrieval/TARGET_HOST.md",
       "object": "91713f7cf1be82f54c79eab5715d0860b8475eac"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_confidence.rs",
+      "object": "0e820988765c7594a926e7bc7d0eee16d84daa33"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_confidence_tests.rs",
+      "object": "3169dcf532e26cd0ee97831e5b7693dcf5a2feeb"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/engram_confidence.rs",
+      "object": "07516a67a7d6378fc735c66be8a7917e41a77afb"
+    },
+    {
+      "path": "hia/memory_engram_confidence.buffer_contract.json",
+      "object": "75c1b62a9c8ab932c4de8b5e5cacc49939f645f5"
+    },
+    {
+      "path": "hia/memory_engram_confidence.hepta",
+      "object": "bbcae66e77c80bbe67a931704b1ddd57a4c313f6"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_engram_confidence/active_confidence.rs",
+      "object": "4510f3bf6852263012c0c7dd3840dd0bbfe51c2d"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_engram_confidence/fixed.rs",
+      "object": "b5cf0de5e013e4f6d4416609de0f293d7865203e"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_engram_confidence/reference.rs",
+      "object": "1bac959d2c16b303106aa72c8abfe29bdb3fc7eb"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_engram_confidence/source.json",
+      "object": "9659e17cd2d7db872d08ebc26310592dca6e2c36"
+    },
+    {
+      "path": "hia/tests/test_memory_engram_confidence_abi.py",
+      "object": "a077e99e2c5b2f614fe919ed441737b41ea4ebcb"
     }
   ]
 }

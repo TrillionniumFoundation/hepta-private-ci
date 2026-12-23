@@ -3291,6 +3291,55 @@
       "source_revision": "f6e480ec49c401a296e4bd40cb764785b5892659",
       "source_git_blob": "9de63551a0dee906eec69e845c496c9cfae22aec",
       "source_sha256": "0125ac6ee032cc52f2b9c9202b672c03d14656a371bffca81e88910674c4b1e1"
+    },
+    {
+      "module": "memory_engram_confidence",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_engram_confidence.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "After the original owner validation, the opt-in hia-native route delegates weighted active confidence to memory_engram_confidence. Its two actual callers are settle_engram and EngramRecallReceiptV1::validate. At most 448 activation/confidence pairs in [0, 2^32] retain every full product, sum the complete wide numerator, and apply one final unsigned floor division. Empty input remains zero; nonempty zero total activation remains Arithmetic. The default path retains the complete original u128 function. The typed adapter checks exact reply extent, protocol version, semantic tag and probability range, and maps transport refusal or malformed replies to Arithmetic without fallback. Candidate identities, earlier error precedence, full receipt construction and validation, digests, and every state writer retain their original owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory-retrieval",
+          "path": "codex-rs/hepta-memory-retrieval"
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            },
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_engram_confidence_abi.py",
+      "source_revision": "507986827261eff31cd70a52bd899d18b3022698",
+      "source_origin": "New candidate authored from the exact original 20b6b702 active_confidence Rust function and composed on immutable published source 8c1456bad6b6169c68591fece26f2da111d82b06. Existing diagnostic evidence does not establish current product qualification.",
+      "source_git_blob": "bbcae66e77c80bbe67a931704b1ddd57a4c313f6",
+      "source_sha256": "6ffe6490feb2068b433de7752187da67e4203f55cd81bfb8bb7003a8a593c426",
+      "authored_from_revision": "20b6b7023f0c3308001e6ac40769129c9ee5b4c1",
+      "abi_contract": "hia/memory_engram_confidence.buffer_contract.json"
     }
   ],
   "platform_components": [

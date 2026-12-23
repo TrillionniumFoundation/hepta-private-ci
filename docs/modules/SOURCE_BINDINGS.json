@@ -793,12 +793,22 @@
         "codex-rs/hepta-memory-retrieval/src/engram_coverage.rs",
         "codex-rs/hepta-memory-retrieval/src/engram_coverage_tests.rs",
         "codex-rs/hepta-types/src/fixed.rs",
-        "codex-rs/hepta-types/src/hia_native_fixed.rs"
+        "codex-rs/hepta-types/src/hia_native_fixed.rs",
+        "codex-rs/hepta-memory-retrieval/src/engram_confidence.rs",
+        "codex-rs/hepta-memory-retrieval/src/engram_confidence_tests.rs",
+        "codex-rs/utils/hia-native/src/engram_confidence.rs",
+        "hia/memory_engram_confidence.buffer_contract.json",
+        "hia/memory_engram_confidence.hepta",
+        "hia/tests/fixtures/memory_engram_confidence/active_confidence.rs",
+        "hia/tests/fixtures/memory_engram_confidence/fixed.rs",
+        "hia/tests/fixtures/memory_engram_confidence/reference.rs",
+        "hia/tests/fixtures/memory_engram_confidence/source.json",
+        "hia/tests/test_memory_engram_confidence_abi.py"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "MEM-2-RETRIEVAL",
       "technicalDocument": "docs/modules/memory.retrieval/TECHNICAL.md",
-      "interpretation": "declared_root_is_materialized_but_activation_acceptance_promotion_and_release_remain_separate;_execute_owner_observation_consumes_cognitive.store_owned_candidate_ranks_through_the_existing_Rust_adapter;_upstream_HIA_RRF_and_fixed_point_arithmetic_are_opt_in_partial_computation_not_a_migration_of_the_retrieval_engine_or_any_state_owner;_coverage_counts_after_original_512_candidate_validation_reuse_existing_FixedQ32_division;_general_u128_reference_and_weighted_confidence_remain_Rust;_no_new_HIA_protocol_or_writer"
+      "interpretation": "declared_root_is_materialized_but_activation_acceptance_promotion_and_release_remain_separate;_execute_owner_observation_consumes_cognitive.store_owned_candidate_ranks_through_the_existing_Rust_adapter;_upstream_HIA_RRF_and_fixed_point_arithmetic_are_opt_in_partial_computation_not_a_migration_of_the_retrieval_engine_or_any_state_owner;_coverage_counts_after_original_512_candidate_validation_reuse_existing_FixedQ32_division;_general_u128_ratio_reference_remains_Rust;_validated_active_confidence_uses_opt_in_HIA_full_products_then_one_floor_division;_the_original_u128_confidence_body_remains_the_default_reference;_no_state_writer_migrates"
     },
     {
       "module": "memory.federation",

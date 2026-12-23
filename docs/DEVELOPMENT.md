@@ -714,6 +714,16 @@ input values, exact buffer bounds, workspace reuse and concurrent calls.
 Full component, owner and real consumer execution qualify each exact source;
 state ownership and product activation continue to require their own gates.
 
+The Engram confidence kernel preserves full activation-by-confidence products
+and their wide sum before one final unsigned floor division. Its validated
+boundary contains at most 448 active nodes; it adds no floating-point profile.
+The default path retains the original u128 Rust function. Both `settle_engram`
+and `EngramRecallReceiptV1::validate` use the same typed adapter, retaining the
+original earlier validation and the zero/Arithmetic results for empty and
+nonempty zero-weight inputs. Native refusal or an invalid reply returns the
+existing typed error. Complete current component, raw ABI and owner gates
+qualify each integrated source independently of the isolated diagnostics.
+
 The Intuition calibrated decision routes request admission and numeric
 reduction through the same opt-in HIA feature. Admission retains the original
 error precedence, generation and artifact bindings, inclusive validity windows,
