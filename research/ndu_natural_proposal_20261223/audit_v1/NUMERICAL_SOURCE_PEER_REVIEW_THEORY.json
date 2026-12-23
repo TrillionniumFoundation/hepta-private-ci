@@ -1,0 +1,71 @@
+{
+  "ML_or_real_bank_read": false,
+  "candidate_imported": false,
+  "decision": "GO_source_only_no_blocking_finding",
+  "findings": [
+    {
+      "conclusion": "All eight original arrays have fixed raw byte lengths, little-endian dtype/shape and complete finite-word parsing. Metadata is compared by exact Python types to the externally verified bundle descriptors, including each scalar head row hash. The first 38 of the separately authenticated 152 sites and the first two separately bound training labels retain original order.",
+      "topic": "complete_arrays"
+    },
+    {
+      "conclusion": "sign0 is copied from public F32 words; nonzero signs use the same separately rounded F32 delta/add/tanh or F64 expression. Prospective 4*2^-24 F32 and 8*epsilon64 scalar-libm reconstruction allowances are explicit; they do not replace the frozen scalar/batched 2e-5+2e-5|reference| check. All 38 argmax/EOS byte decisions are independently reconstructed.",
+      "topic": "inputs_and_scalar"
+    },
+    {
+      "conclusion": "Full 279616 gradients and saved loss scalars are compared under the unchanged 2e-5+2e-4|reference| profile. Exact comparison-record arithmetic is recomputed. Four zero-logit analytic scalars use the declared mean-over-sites/true-bytes-plus-EOS and softplus formula at tolerance2e-14. The unretained full analytic tensor and padded-zero runtime observation are correctly labelled recorded-only.",
+      "topic": "dtype_and_analytic"
+    },
+    {
+      "conclusion": "All eight fixed coordinate/periodic directions and 32 represented perturbed head parameter arrays are independently reconstructed and hashed. Every stored objective, sign, h, direction recipe and metadata relation is checked. Original central h/h2, Richardson, error and 5e-7*(1+|FD|+|AD|) thresholds are unchanged. Saved F64 gradient/direction dot uses a prospective conservative reduction allowance; unretained logits, objective execution and softplus branch observations are explicitly not replayed.",
+      "topic": "finite_differences"
+    },
+    {
+      "conclusion": "Six synthetic two-active-coordinate Adam steps independently reproduce all separated F32 mul/add/div/sqrt/sub and clipping/projection words, exact-rational bias-correction constants, and full zero-padded parameter/m/v hashes. Source metadata rejects fused optimizer/no-reset substitutions. Full real model optimizer updates are not claimed by this fixture.",
+      "topic": "Adam"
+    },
+    {
+      "conclusion": "Bundle original identity checks, initial checkpoint full layout/seal, sites/labels provenance and context membership are supplied by the enclosing source/schedule/state auditor. These four helpers neither independently establish those runtime observations nor reproduce autograd. Their result schema preserves those limitations and does not call MSE/FD residuals a uniform policy or NDU bound.",
+      "topic": "scope_and_prerequisites"
+    }
+  ],
+  "fixture_generated": false,
+  "original_producer_references": {
+    "NUMERICAL_QUALIFICATION_PROTOCOL.json": {
+      "bytes": 3719,
+      "sha256": "f1ffb139ea489aafa42a0266be13f43e03b80afd25a1d31906c2d1c29d806136"
+    },
+    "proposal_adam_reference.py": {
+      "bytes": 1885,
+      "sha256": "9d5203ff379df1ab9c9f56dbd422726e60fc0af8c068a361c195efc1231bb4cd"
+    },
+    "proposal_numerics.py": {
+      "bytes": 8622,
+      "sha256": "0d67355e10cc9e9303f873ccb7b4c206554273ca2d6b58e5df0e7ea1c30986e3"
+    },
+    "proposal_qualify_loss.py": {
+      "bytes": 14643,
+      "sha256": "d9fea8fb1354502a8482137500270922ee04883033852a0ab361c6ac3c9e020d"
+    }
+  },
+  "reader_executed": false,
+  "reviewed_files": {
+    "audit_proposal_numeric.py": {
+      "bytes": 9178,
+      "sha256": "37db5073e6cd98dc836983b6ade6d7cda74d865189554d093e84cd1da154056f"
+    },
+    "audit_proposal_qual_arrays.py": {
+      "bytes": 9104,
+      "sha256": "c44dc12cbac493bfa51c3d71c180a7c1bd9a2ece6f61fc5f9e987f584ad05edf"
+    },
+    "audit_proposal_qual_fd.py": {
+      "bytes": 5859,
+      "sha256": "fd4743dfd95a27c0bc2a4f6553d6ef4258795e2ece2644a5f7d5a4dbb09ca26e"
+    },
+    "audit_proposal_qualification.py": {
+      "bytes": 6045,
+      "sha256": "83f3c46f70f9b7d8e4434d14ccf027ed6a567e7aef6f34f4f03bfbbfc09a80a1"
+    }
+  },
+  "reviewer": "ndu_portfolio_theory",
+  "schema": "natural-proposal-loss-reader-numeric-source-peer-v1"
+}
