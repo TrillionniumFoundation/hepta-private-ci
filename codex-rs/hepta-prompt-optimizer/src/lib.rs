@@ -16,9 +16,9 @@ use codex_hepta_types::StableId;
 
 pub mod canonical;
 mod graph;
+pub mod local_shadow;
 #[cfg(feature = "hia-native")]
 mod portfolio_step_native;
-pub mod local_shadow;
 pub mod resource_portfolio;
 pub mod verified;
 
@@ -204,9 +204,8 @@ pub(crate) fn optimize_with_factor_graph_constraints(
         };
         #[cfg(feature = "hia-native")]
         let disposition = {
-            let eligible = candidate.admitted
-                && candidate.legal
-                && candidate.expected_gain > FixedQ32::ZERO;
+            let eligible =
+                candidate.admitted && candidate.legal && candidate.expected_gain > FixedQ32::ZERO;
             let conflict = eligible
                 && selected_factor_ids.iter().any(|selected_factor| {
                     let pair = canonical_factor_pair(&candidate.factor_id, selected_factor);

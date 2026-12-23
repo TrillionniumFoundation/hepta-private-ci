@@ -63,7 +63,10 @@ fn decide_with(request: Request<'_>, invoke: NativeInvoker) -> Result<Decision, 
         return Err(Error::NativeBoundary);
     }
     let mut reply = [0_u64; 6];
-    for (word, bytes) in reply.iter_mut().zip(output[..48].chunks_exact(/*chunk_size*/ 8)) {
+    for (word, bytes) in reply
+        .iter_mut()
+        .zip(output[..48].chunks_exact(/*chunk_size*/ 8))
+    {
         *word = u64::from_le_bytes(bytes.try_into().map_err(|_| Error::NativeBoundary)?);
     }
     let next = State {

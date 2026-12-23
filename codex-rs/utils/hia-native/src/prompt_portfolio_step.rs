@@ -17,10 +17,5 @@ pub fn prompt_portfolio_step(
     output: &mut [u8],
     workspace: &mut [u8],
 ) -> Result<u32, NativeAbiError> {
-    crate::borrowed::invoke(
-        codex_hia_prompt_portfolio_step,
-        source,
-        output,
-        workspace,
-    )
+    crate::borrowed::invoke(codex_hia_prompt_portfolio_step, source, output, workspace)
 }

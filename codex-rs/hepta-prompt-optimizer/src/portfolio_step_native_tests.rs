@@ -7,7 +7,8 @@ fn candidate(name: &str, gain: i64, cost: u64) -> PromptCandidate {
     PromptCandidate {
         candidate_id: StableId::new(name).expect("candidate identity"),
         factor_id: StableId::new(&format!("factor:{name}")).expect("factor identity"),
-        realization_id: StableId::new(&format!("realization:{name}")).expect("realization identity"),
+        realization_id: StableId::new(&format!("realization:{name}"))
+            .expect("realization identity"),
         admitted: true,
         legal: true,
         expected_gain: FixedQ32::from_raw(gain),
@@ -17,7 +18,11 @@ fn candidate(name: &str, gain: i64, cost: u64) -> PromptCandidate {
     }
 }
 
-fn request(candidates: Vec<PromptCandidate>, budget: u64, maximum_selected: usize) -> OptimizationRequest {
+fn request(
+    candidates: Vec<PromptCandidate>,
+    budget: u64,
+    maximum_selected: usize,
+) -> OptimizationRequest {
     OptimizationRequest {
         decision_id: StableId::new("decision:native-portfolio").expect("decision identity"),
         objective_digest: Digest32::of_bytes(b"native-portfolio-objective"),
@@ -53,7 +58,11 @@ fn native_graph_constraints_match_complete_reference_receipts() {
                         let mut value = request(vec![probe, anchor], budget, maximum_selected);
                         let expected = reference_optimize(value.clone(), &conflicts, &substitutes);
                         assert_eq!(
-                            optimize_with_factor_graph_constraints(value.clone(), &conflicts, &substitutes),
+                            optimize_with_factor_graph_constraints(
+                                value.clone(),
+                                &conflicts,
+                                &substitutes
+                            ),
                             expected,
                             "budget {budget}, limit {maximum_selected}, gain {gain}, cost {cost}, flags {flags}"
                         );
@@ -73,15 +82,59 @@ fn native_graph_constraints_match_complete_reference_receipts() {
 fn native_optimizer_matches_original_at_capacity_and_integer_bounds() {
     let mut cases = vec![
         request(Vec::new(), /*budget*/ 0, MAX_SELECTED),
-        request(vec![candidate("z", /*gain*/ 7, /*cost*/ 1), candidate("a", /*gain*/ 7, /*cost*/ 1)], /*budget*/ 1, /*maximum_selected*/ 1),
-        request(vec![candidate("maximum", i64::MAX, /*cost*/ 1), candidate("one", /*gain*/ 1, /*cost*/ 1)], /*budget*/ 2, /*maximum_selected*/ 2),
-        request(vec![candidate("maximum-less-one", i64::MAX - 1, /*cost*/ 1), candidate("one", /*gain*/ 1, /*cost*/ 1)], /*budget*/ 2, /*maximum_selected*/ 2),
-        request(vec![candidate("minimum", i64::MIN, /*cost*/ 1), candidate("zero", /*gain*/ 0, /*cost*/ 1), candidate("maximum", i64::MAX, /*cost*/ 1)], /*budget*/ 1, /*maximum_selected*/ 1),
-        request(vec![candidate("expensive", /*gain*/ 20, u64::MAX), candidate("affordable", /*gain*/ 10, /*cost*/ 1)], MAX_BUDGET, MAX_SELECTED),
+        request(
+            vec![
+                candidate("z", /*gain*/ 7, /*cost*/ 1),
+                candidate("a", /*gain*/ 7, /*cost*/ 1),
+            ],
+            /*budget*/ 1,
+            /*maximum_selected*/ 1,
+        ),
+        request(
+            vec![
+                candidate("maximum", i64::MAX, /*cost*/ 1),
+                candidate("one", /*gain*/ 1, /*cost*/ 1),
+            ],
+            /*budget*/ 2,
+            /*maximum_selected*/ 2,
+        ),
+        request(
+            vec![
+                candidate("maximum-less-one", i64::MAX - 1, /*cost*/ 1),
+                candidate("one", /*gain*/ 1, /*cost*/ 1),
+            ],
+            /*budget*/ 2,
+            /*maximum_selected*/ 2,
+        ),
+        request(
+            vec![
+                candidate("minimum", i64::MIN, /*cost*/ 1),
+                candidate("zero", /*gain*/ 0, /*cost*/ 1),
+                candidate("maximum", i64::MAX, /*cost*/ 1),
+            ],
+            /*budget*/ 1,
+            /*maximum_selected*/ 1,
+        ),
+        request(
+            vec![
+                candidate("expensive", /*gain*/ 20, u64::MAX),
+                candidate("affordable", /*gain*/ 10, /*cost*/ 1),
+            ],
+            MAX_BUDGET,
+            MAX_SELECTED,
+        ),
     ];
     for count in [128, 129, MAX_CANDIDATES] {
         cases.push(request(
-            (0..count).map(|index| candidate(&format!("candidate:{index:04}"), /*gain*/ 1, /*cost*/ 1)).collect(),
+            (0..count)
+                .map(|index| {
+                    candidate(
+                        &format!("candidate:{index:04}"),
+                        /*gain*/ 1,
+                        /*cost*/ 1,
+                    )
+                })
+                .collect(),
             MAX_BUDGET,
             MAX_SELECTED,
         ));
@@ -96,10 +149,17 @@ fn native_optimizer_matches_original_at_capacity_and_integer_bounds() {
 
 #[test]
 fn native_keeps_complete_validation_before_numeric_decisions() {
-    let overflowing = vec![candidate("maximum", i64::MAX, /*cost*/ 1), candidate("one", /*gain*/ 1, /*cost*/ 1)];
+    let overflowing = vec![
+        candidate("maximum", i64::MAX, /*cost*/ 1),
+        candidate("one", /*gain*/ 1, /*cost*/ 1),
+    ];
     let mut cases = Vec::new();
     for kind in 0..4 {
-        let mut value = request(overflowing.clone(), /*budget*/ 2, /*maximum_selected*/ 2);
+        let mut value = request(
+            overflowing.clone(),
+            /*budget*/ 2,
+            /*maximum_selected*/ 2,
+        );
         let mut invalid = candidate("late", /*gain*/ -1, /*cost*/ 1);
         match kind {
             0 => invalid.registry_digest = Digest32::of_bytes(b"other-registry"),
@@ -112,7 +172,11 @@ fn native_keeps_complete_validation_before_numeric_decisions() {
         cases.push(value);
     }
     for maximum_selected in [0, MAX_SELECTED + 1] {
-        cases.push(request(overflowing.clone(), MAX_BUDGET + 1, maximum_selected));
+        cases.push(request(
+            overflowing.clone(),
+            MAX_BUDGET + 1,
+            maximum_selected,
+        ));
     }
     cases.push(request(overflowing.clone(), MAX_BUDGET + 1, MAX_SELECTED));
     let mut zero_digest = request(overflowing, /*budget*/ 2, /*maximum_selected*/ 2);
@@ -120,7 +184,15 @@ fn native_keeps_complete_validation_before_numeric_decisions() {
     zero_digest.registry_snapshot_digest = Digest32::ZERO;
     cases.push(zero_digest);
     cases.push(request(
-        (0..=MAX_CANDIDATES).map(|index| candidate(&format!("candidate:{index:04}"), /*gain*/ 1, /*cost*/ 1)).collect(),
+        (0..=MAX_CANDIDATES)
+            .map(|index| {
+                candidate(
+                    &format!("candidate:{index:04}"),
+                    /*gain*/ 1,
+                    /*cost*/ 1,
+                )
+            })
+            .collect(),
         MAX_BUDGET + 1,
         /*maximum_selected*/ 0,
     ));
@@ -132,10 +204,24 @@ fn native_keeps_complete_validation_before_numeric_decisions() {
     }
 }
 
-fn forged_reply<const CASE: u8>(source: &[u8], output: &mut [u8], workspace: &mut [u8]) -> Result<u32, NativeAbiError> {
+fn forged_reply<const CASE: u8>(
+    source: &[u8],
+    output: &mut [u8],
+    workspace: &mut [u8],
+) -> Result<u32, NativeAbiError> {
     assert!(workspace.is_empty());
-    let words = source.chunks_exact(/*chunk_size*/ 8).map(|bytes| u64::from_le_bytes(bytes.try_into().expect("word"))).collect::<Vec<_>>();
-    let mut reply = [0, 0, words[1] - 1, words[2] + 1, words[4] + words[6], words[5]];
+    let words = source
+        .chunks_exact(/*chunk_size*/ 8)
+        .map(|bytes| u64::from_le_bytes(bytes.try_into().expect("word")))
+        .collect::<Vec<_>>();
+    let mut reply = [
+        0,
+        0,
+        words[1] - 1,
+        words[2] + 1,
+        words[4] + words[6],
+        words[5],
+    ];
     match CASE {
         0 | 1 => {}
         2 => reply[3] = words[2],
@@ -161,11 +247,36 @@ fn forged_reply<const CASE: u8>(source: &[u8], output: &mut [u8], workspace: &mu
 fn native_boundary_rejects_transport_and_reply_corruption() {
     let value = candidate("probe", /*gain*/ 5, /*cost*/ 1);
     let original_candidate = value.clone();
-    let state = State { remaining: 5, count: 1, total_gain: FixedQ32::from_raw(/*raw*/ 7), marginal_excluded_gain: FixedQ32::from_raw(/*raw*/ 3) };
-    let invokers: [NativeInvoker; 9] = [forged_reply::<0>, forged_reply::<1>, forged_reply::<2>, forged_reply::<3>, forged_reply::<4>, forged_reply::<5>, forged_reply::<6>, forged_reply::<7>, forged_reply::<8>];
+    let state = State {
+        remaining: 5,
+        count: 1,
+        total_gain: FixedQ32::from_raw(/*raw*/ 7),
+        marginal_excluded_gain: FixedQ32::from_raw(/*raw*/ 3),
+    };
+    let invokers: [NativeInvoker; 9] = [
+        forged_reply::<0>,
+        forged_reply::<1>,
+        forged_reply::<2>,
+        forged_reply::<3>,
+        forged_reply::<4>,
+        forged_reply::<5>,
+        forged_reply::<6>,
+        forged_reply::<7>,
+        forged_reply::<8>,
+    ];
     for invoke in invokers {
         assert_eq!(
-            decide_with(Request { state, candidate: &value, maximum_selected: 3, budget: 10, conflict: false, substitute: false }, invoke),
+            decide_with(
+                Request {
+                    state,
+                    candidate: &value,
+                    maximum_selected: 3,
+                    budget: 10,
+                    conflict: false,
+                    substitute: false
+                },
+                invoke
+            ),
             Err(Error::NativeBoundary)
         );
         assert_eq!(value, original_candidate);
@@ -176,9 +287,21 @@ fn native_boundary_rejects_transport_and_reply_corruption() {
 fn native_domain_overflow_preserves_input_and_original_error() {
     let value = candidate("overflow", i64::MAX, /*cost*/ 1);
     let original_candidate = value.clone();
-    let state = State { remaining: 1, count: 1, total_gain: FixedQ32::from_raw(/*raw*/ 1), marginal_excluded_gain: FixedQ32::ZERO };
+    let state = State {
+        remaining: 1,
+        count: 1,
+        total_gain: FixedQ32::from_raw(/*raw*/ 1),
+        marginal_excluded_gain: FixedQ32::ZERO,
+    };
     assert_eq!(
-        decide(Request { state, candidate: &value, maximum_selected: 2, budget: 2, conflict: false, substitute: false }),
+        decide(Request {
+            state,
+            candidate: &value,
+            maximum_selected: 2,
+            budget: 2,
+            conflict: false,
+            substitute: false
+        }),
         Err(Error::Arithmetic)
     );
     assert_eq!(value, original_candidate);
