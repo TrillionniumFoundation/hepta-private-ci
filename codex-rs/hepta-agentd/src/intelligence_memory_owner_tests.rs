@@ -31,7 +31,9 @@ async fn canonical_memory_readback_uses_real_model_and_preserves_committed_files
         .expect("actual original model, journal and witness");
     assert!(!output.tick.abstain);
     assert_eq!(output.signal.authority, AuthorityPosture::DENY_ALL);
-    assert_eq!(output.signal.signals_q24, vec![0, 0]);
+    // HMCELL3 reserves at least five output channels even with two output bits.
+    // The stored zero weights must produce an exact zero in every channel.
+    assert_eq!(output.signal.signals_q24, vec![0; 5]);
     let source = owner.canonical_source();
     let anchor = owner.current_anchor().expect("committed anchor");
     let before = files.snapshot();
@@ -79,6 +81,8 @@ async fn canonical_memory_readback_preserves_original_runtime_abstention() {
         .expect("real model tick");
     assert!(output.tick.abstain);
     assert!(output.signal.abstain);
+    assert_eq!(output.signal.authority, AuthorityPosture::DENY_ALL);
+    let anchor = owner.current_anchor().expect("committed abstaining tick");
     let before = files.snapshot();
     let temp = tempfile::tempdir().expect("authority directory");
     let authority = temp.path().join("authority.json");
@@ -95,13 +99,17 @@ async fn canonical_memory_readback_preserves_original_runtime_abstention() {
         output.tick.checkpoint_after,
     );
     let coordinator = product_test_coordinator();
-    assert_eq!(
+    // Only Intuition may emit a canonical advisory decision. Preserve the
+    // original Neural-stage rejection instead of fabricating that terminal.
+    assert!(matches!(
         runner
             .prepare_memory_for_composition(coordinator.composition(), value.request, inputs)
-            .await
-            .expect("actual abstention"),
-        AgentdIntelligenceProductOutcomeV1::Abstained
-    );
+            .await,
+        Err(AgentdIntelligenceProductError::Canonical(
+            CanonicalIntelligenceError::UnexpectedDecision
+        ))
+    ));
+    assert_eq!(owner.current_anchor().expect("same abstaining anchor"), anchor);
     assert_eq!(files.snapshot(), before);
     files.close_probes();
     drop(owner);
