@@ -251,6 +251,24 @@ impl AgentdNativeMemoryCell {
         .await
     }
 
+    pub(crate) async fn open_legacy_shadow<C: crate::NativeMemoryContextAuthorityV1 + 'static>(
+        &self,
+        files: crate::NativeMemoryShadowFilesV1,
+        profile: crate::NativeMemoryShadowProfileV1,
+        context: C,
+        query: &MemoryCellQueryV1,
+    ) -> Result<Arc<crate::AgentdNativeMemoryShadowOwner<C>>, NativeMemoryError> {
+        crate::AgentdNativeMemoryShadowOwner::open_for_query_with_format(
+            self.shadow_binding(),
+            files,
+            profile,
+            context,
+            query,
+            crate::native_memory_tick_owner::NativeMemoryShadowFormat::LegacyNativeV1,
+        )
+        .await
+    }
+
     fn shadow_binding(&self) -> crate::native_memory_tick_owner::NativeShadowHostBinding {
         crate::native_memory_tick_owner::NativeShadowHostBinding {
             writer: Arc::clone(&self.writer),

@@ -257,7 +257,6 @@ async fn managed_notes_retirement_cannot_turn_legacy_unit_ok_into_a_typed_ack() 
         observer,
         unit_calls: std::sync::atomic::AtomicUsize::new(/*v*/ 0),
     };
-    target.legacy_unit_ack().unwrap();
     assert_eq!(
         fixture
             .writer
@@ -265,6 +264,32 @@ async fn managed_notes_retirement_cannot_turn_legacy_unit_ok_into_a_typed_ack() 
             .await
             .unwrap(),
         1
+    );
+    assert_eq!(target.unit_calls.load(Ordering::SeqCst), 0);
+    assert_eq!(target.observer.retirements.load(Ordering::SeqCst), 0);
+    assert_eq!(
+        fixture.writer.status(&operation).await.unwrap(),
+        LocalOutcomeState::Committed
+    );
+    assert!(
+        !fixture
+            .writer
+            .retained_notes_retirement_ack(&operation)
+            .await
+            .unwrap()
+    );
+    assert!(!fixture.writer.checkpoint_fenced());
+
+    // The dispatcher never invokes the legacy unit-return method above. A
+    // caller invoking it separately still cannot produce a typed target ACK.
+    target.legacy_unit_ack().unwrap();
+    assert_eq!(target.unit_calls.load(Ordering::SeqCst), 1);
+    assert!(
+        fixture
+            .writer
+            .retire_notes_receipt(&target, &operation)
+            .await
+            .is_err()
     );
     assert_eq!(target.unit_calls.load(Ordering::SeqCst), 1);
     assert_eq!(target.observer.retirements.load(Ordering::SeqCst), 0);

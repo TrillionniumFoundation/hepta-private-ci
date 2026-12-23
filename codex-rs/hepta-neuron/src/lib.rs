@@ -82,6 +82,8 @@ mod journal;
 mod journal_lock;
 mod learned_cell_features;
 mod learned_cell_head;
+#[path = "runtime_legacy_shadow_v1.rs"]
+pub mod legacy_native_shadow_v1;
 mod local_checkpoint_binding;
 mod low_rank_min_gru_shadow;
 mod memory_model;

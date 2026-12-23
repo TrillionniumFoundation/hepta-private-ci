@@ -46,6 +46,30 @@ This surface exists for recovery, migration and fault qualification. Product Age
 
 ## Durability and activation
 
+### Standalone SQLite qualification profile
+
+`standalone_sqlite_qualification::StandaloneSqliteOperationStore::prepare_intent` co-commits intent and source outbox in
+one `BEGIN IMMEDIATE` transaction. Claims are leased and generation-fenced.
+`execute_authorized` uses `with_verified_effect` to retain an active effect
+fence across the bounded synchronous effect. An unknown outcome remains
+indeterminate; only proof of no dispatch permits requeue. Terminal reconciliation
+uses independent destination evidence. Pruning creates immutable tombstones so
+an operation identity cannot be resurrected.
+
+`DestinationDedupeStore::from_migrated_pool` accepts a destination-owned pool
+whose schema the caller has already migrated. `begin_apply` retains one
+transaction in which the destination writes its own domain mutation;
+`commit_applied` commits that mutation and the immutable dedupe receipt together.
+Missing terminal evidence is not evidence that no effect occurred.
+
+These five standalone qualification capabilities retain `host_composition_required` and no
+named product caller in `CAPABILITY_EVIDENCE_V2.json`. The closed-world flat map
+includes the same five declarations exactly once, alongside the seven existing
+reference/integrated-owner capabilities. Both durable protocols remain in the
+protocol registry.
+
+### Integrated CognitiveStore profile
+
 `ProductionDurableWriter::prepare_operation` commits the durable operation identity together with its local event/outbox identity under the CognitiveStore owner transaction. Migration `0011_kernel_operations.sql` installs the immutable operation ledger and migration `0012_kernel_operation_dispatch_claims.sql` installs durable per-operation dispatch claims.
 
 The durable claim path has bounded attempts, lease expiry, renewal, retry eligibility/backoff and higher-generation takeover. A one-shot effect-entry transition is persisted before an external target is entered; once an effect may have crossed the boundary, restart/reopen uses reconciliation instead of blind redispatch.

@@ -121,6 +121,9 @@ document, are the candidate receipts.
 ## Integration prerequisites
 
 A product caller must supply an authenticated, current registry generation and
-retain the exact profile/normalization identities consumed at final use. Any
-future target-only manifest protocol requires a native bounded contract,
-negative conformance vectors and a named caller before activation.
+retain the exact profile/normalization identities consumed at final use, along
+with source-bound compatibility and target-host receipts. Any future target-only
+manifest protocol requires a native bounded contract, negative conformance
+vectors and a named caller before activation. Separately governed acceptance
+remains required; neither a runtime binding nor a conformance fixture supplies
+those product-owner decisions.

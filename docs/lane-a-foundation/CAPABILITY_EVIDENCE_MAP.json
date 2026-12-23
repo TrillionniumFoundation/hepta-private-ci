@@ -578,8 +578,16 @@
           "path": "codex-rs/hepta-contracts/src/final_use_store.rs",
           "mustContain": [
             "file.sync_all()",
-            "renameat",
-            "used_nonces"
+            "replace_state(&self.root, &file)?",
+            "used_nonces",
+            "#[path = \"final_use_store_io.rs\"]"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-contracts/src/final_use_store_io.rs",
+          "mustContain": [
+            "pub(super) fn replace_state(",
+            "rustix::fs::renameat(directory, \"authority.next\", directory, \"authority.json\")"
           ]
         }
       ],
@@ -1164,8 +1172,8 @@
         {
           "path": "codex-rs/hepta-memory/src/production_cognitive_source_target.rs",
           "mustContain": [
-            "BEGIN IMMEDIATE",
-            "ProductionTargetOutcome::NotApplied",
+            "#[path = \"production_cognitive_source_write.rs\"]",
+            "CognitiveSourceWriteTransaction::begin(&self.store)",
             "observe_terminal"
           ]
         },
@@ -1183,6 +1191,25 @@
             "attach_production_operations",
             "\"production-operation-reconciler\"",
             "tasks.spawn_required("
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/production_cognitive_source_write.rs",
+          "mustContain": [
+            "store.begin_write_transaction()",
+            "expected_predecessor.is_some()",
+            "Self::insert_terminal_proof_tx(transaction, request, \"not_applied\", &reason)",
+            "ProductionTargetOutcome::NotApplied",
+            "transaction.commit().await",
+            "transaction.rollback().await"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_store_barrier.rs",
+          "mustContain": [
+            "pub(crate) async fn begin_write_transaction(",
+            ".begin_with(\"BEGIN IMMEDIATE\")",
+            "self.commit_gate.require_open()?"
           ]
         }
       ],
@@ -2253,7 +2280,7 @@
           "mustContain": [
             "consume_kv_v2_with_authbus",
             "authbus_effect_digest",
-            "mark_dispatch_attempted",
+            "claim_dispatch_attempt",
             "settle_observed"
           ]
         }

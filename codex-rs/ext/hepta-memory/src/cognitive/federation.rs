@@ -1160,6 +1160,72 @@ mod tests {
     }
 
     #[test]
+    fn combined_proposal_distinguishes_legacy_and_v4_partial_peer_coverage() {
+        let temp = tempfile::tempdir().expect("tempdir");
+        let workspace = temp.path().canonicalize().expect("workspace");
+        let session_store = ExtensionData::new("combined-v4-session");
+        let thread_store = ExtensionData::new(THREAD_ID);
+        thread_store.insert(HeptaMemoryThreadState::for_cognitive_test(true));
+        let turn_store = ExtensionData::new("combined-v4-turn");
+        let base_logical_request_sha256 =
+            ModelProviderSha256Digest::parse("11".repeat(32)).expect("base digest");
+        let input = EphemeralModelInputContext {
+            schema_version: EPHEMERAL_MODEL_INPUT_SCHEMA_VERSION,
+            session_store: &session_store,
+            thread_store: &thread_store,
+            turn_store: &turn_store,
+            attempt_id: "combined-v4-attempt",
+            base_logical_request_sha256: &base_logical_request_sha256,
+            thread_id: thread_store.level_id(),
+            turn_id: turn_store.level_id(),
+            cwd: &workspace,
+            request_kind: ModelProviderRequestKind::Turn,
+            provider_id: "provider",
+            model: "model",
+            transport: ModelProviderTransport::Http,
+            generate: true,
+            model_context_window: Some(100_000),
+            max_content_bytes: EPHEMERAL_MODEL_INPUT_MAX_CONTENT_BYTES,
+            max_content_tokens: EPHEMERAL_MODEL_INPUT_MAX_CONTENT_TOKENS,
+        };
+
+        let combined = combine_cognitive_materials(
+            &input,
+            local_material(0),
+            compact_federated_material_v4(1),
+        )
+        .expect("V4 federated material must remain combinable");
+        assert_eq!(combined.source, COMBINED_COGNITIVE_SOURCE);
+        let payload =
+            serde_json::from_str::<serde_json::Value>(&combined.content).expect("combined payload");
+        assert_eq!(payload["f"]["p"], serde_json::json!(1));
+
+        let mut material = compact_federated_material_v4(1);
+        let mut legacy_payload = serde_json::from_str::<serde_json::Value>(&material.content)
+            .expect("federated attachment");
+        legacy_payload["coverage"]
+            .as_object_mut()
+            .expect("coverage object")
+            .remove("partial_peers");
+        material.content = serde_json::to_string(&legacy_payload).expect("V4 without coverage");
+        material.content_sha256 = Sha256Digest::for_bytes(material.content.as_bytes());
+        material.claimed_token_count = u32::try_from(material.content.len()).expect("V4 length");
+        assert!(combine_cognitive_materials(&input, local_material(0), material).is_none());
+
+        let mut legacy = compact_federated_material_v4(1);
+        legacy_payload["schema_version"] = serde_json::json!(3);
+        legacy.content = serde_json::to_string(&legacy_payload).expect("original V3 attachment");
+        legacy.content_sha256 = Sha256Digest::for_bytes(legacy.content.as_bytes());
+        legacy.claimed_token_count = u32::try_from(legacy.content.len()).expect("V3 length");
+        let combined = combine_cognitive_materials(&input, local_material(0), legacy)
+            .expect("V3 attachment never had partial peer coverage");
+        assert_eq!(combined.source, COMBINED_COGNITIVE_SOURCE);
+        let payload =
+            serde_json::from_str::<serde_json::Value>(&combined.content).expect("combined payload");
+        assert!(payload["f"].get("p").is_none());
+    }
+
+    #[test]
     fn combined_proposal_accepts_v4_and_preserves_partial_peer_coverage() {
         let temp = tempfile::tempdir().expect("tempdir");
         let workspace = temp.path().canonicalize().expect("workspace");

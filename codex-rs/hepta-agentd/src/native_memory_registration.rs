@@ -28,6 +28,7 @@ use crate::NativeMemoryShadowFilesV1;
 use crate::NativeMemoryShadowProfileV1;
 use crate::NativeMemoryTickClockV1;
 use crate::native_memory_shadow_namespace::reject;
+use crate::native_memory_tick_owner::NativeMemoryShadowFormat;
 use crate::state::AgentdState;
 
 /// External owners to install once in one Agentd runtime. Construction grants
@@ -149,6 +150,54 @@ impl AgentdNativeMemoryHostV1 {
         Arc<AgentdNativeMemoryShadowOwner<AgentdNativeMemoryCurrentContextV1>>,
         NativeMemoryError,
     > {
+        self.open_shadow_profile(
+            prepared,
+            signed_grant,
+            source,
+            files,
+            profile,
+            NativeMemoryShadowFormat::TypedInference,
+        )
+        .await
+    }
+
+    /// Explicitly enroll or recover the original native-shadow V1/V2 namespace.
+    /// This keeps original native receipt identifiers. It does not convert a
+    /// typed-inference journal or bypass the factory's live authorization checks.
+    pub async fn open_legacy_shadow(
+        &self,
+        prepared: AgentdNativeMemoryPreparedReadV1,
+        signed_grant: &SignedFinalUseGrant,
+        source: NativeMemorySourceConfigV1,
+        files: NativeMemoryShadowFilesV1,
+        profile: NativeMemoryShadowProfileV1,
+    ) -> Result<
+        Arc<AgentdNativeMemoryShadowOwner<AgentdNativeMemoryCurrentContextV1>>,
+        NativeMemoryError,
+    > {
+        self.open_shadow_profile(
+            prepared,
+            signed_grant,
+            source,
+            files,
+            profile,
+            NativeMemoryShadowFormat::LegacyNativeV1,
+        )
+        .await
+    }
+
+    async fn open_shadow_profile(
+        &self,
+        prepared: AgentdNativeMemoryPreparedReadV1,
+        signed_grant: &SignedFinalUseGrant,
+        source: NativeMemorySourceConfigV1,
+        files: NativeMemoryShadowFilesV1,
+        profile: NativeMemoryShadowProfileV1,
+        format: NativeMemoryShadowFormat,
+    ) -> Result<
+        Arc<AgentdNativeMemoryShadowOwner<AgentdNativeMemoryCurrentContextV1>>,
+        NativeMemoryError,
+    > {
         if self.context.cancellation.is_cancelled()
             || !prepared.belongs_to(&self.context)
             || prepared.query().key != source.key
@@ -177,7 +226,15 @@ impl AgentdNativeMemoryHostV1 {
                     cancellation,
                 )
                 .await?;
-                let owner = cell.open_shadow(files, profile, context, &query).await?;
+                let owner = match format {
+                    NativeMemoryShadowFormat::TypedInference => {
+                        cell.open_shadow(files, profile, context, &query).await?
+                    }
+                    NativeMemoryShadowFormat::LegacyNativeV1 => {
+                        cell.open_legacy_shadow(files, profile, context, &query)
+                            .await?
+                    }
+                };
                 if host_context.cancellation.is_cancelled() {
                     return Err(reject("native memory runtime closed during enrollment"));
                 }
@@ -226,3 +283,7 @@ mod pretrained_tests;
 #[cfg(all(test, unix))]
 #[path = "native_memory_registration_startup_tests.rs"]
 mod startup_tests;
+
+#[cfg(all(test, unix))]
+#[path = "native_memory_legacy_registration_tests.rs"]
+mod legacy_tests;

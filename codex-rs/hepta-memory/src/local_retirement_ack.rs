@@ -17,16 +17,31 @@ fn checked_terminal_destination(
         Sha256Digest::parse(&operation.semantic_sha256).map_err(LocalLeaseOutboxError::Invalid)?;
     let payload_sha256 =
         Sha256Digest::parse(&operation.payload_sha256).map_err(LocalLeaseOutboxError::Invalid)?;
-    let retained = crate::production_writer::committed_terminal_observation_for_binding(
+    let receipt = match crate::production_writer::committed_terminal_observation_for_binding(
         lease_id,
         &operation.operation_id,
         &operation.destination_id,
         &semantic,
         &payload_sha256,
         terminal,
-    )
-    .map_err(|error| corrupt(error.to_string()))?;
-    let terminal = retained.receipt.as_str();
+    ) {
+        Ok(retained) => retained.receipt,
+        Err(_) if topic == crate::NOTES_REPLACE_TOPIC_V1 => {
+            crate::production_notes::legacy_terminal_receipt(
+                topic,
+                &semantic,
+                &operation.subject_id,
+                operation.policy_generation,
+                payload,
+                terminal,
+            )
+            .map_err(LocalLeaseOutboxError::Invalid)?
+            .as_str()
+            .to_string()
+        }
+        Err(error) => return Err(corrupt(error.to_string())),
+    };
+    let terminal = receipt.as_str();
     let value: serde_json::Value = serde_json::from_str(payload)
         .map_err(|_| corrupt("retirement original payload is invalid"))?;
     let target = value

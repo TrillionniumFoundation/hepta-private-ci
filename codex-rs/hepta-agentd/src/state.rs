@@ -344,8 +344,9 @@ impl AgentdState {
             .await
     }
 
-    /// Named Agentd-owned producer boundary for governed parameter plasticity.
+    /// Qualification-only Agentd-owned producer boundary for parameter plasticity.
     /// Callers never receive the mutable writer or a second owner handle.
+    #[cfg(test)]
     pub(crate) async fn submit_parameter_plasticity_v1(
         &self,
         request: codex_hepta_intelligence::ParameterPlasticityProductRequestV1,
@@ -361,8 +362,9 @@ impl AgentdState {
         producer.submit_parameter(request, now).await
     }
 
-    /// Named Agentd-owned producer boundary for governed topology plasticity.
+    /// Qualification-only Agentd-owned producer boundary for topology plasticity.
     /// The long-lived owner performs final artifact/ledger/trust/anchor checks.
+    #[cfg(test)]
     pub(crate) async fn submit_topology_plasticity_v1(
         &self,
         request: codex_hepta_intelligence::TopologyPlasticityProductRequestV1,

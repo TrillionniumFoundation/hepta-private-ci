@@ -212,3 +212,45 @@ their response-completion, cancellation, identity and rendered-state assertions.
 The shared Linux Chromium selector accepts `HEPTA_CHROMIUM_EXECUTABLE` or the
 existing `HEPTA_PRODUCT_BROWSER` alias, rejects conflicting paths and checks the
 same fixed bytes. Neither selection restores the archived automatic workflow.
+
+## Earlier R3 selection record
+
+The incoming source `0f95d3bfce3ff98a6b70fd4854f0fee9b4180cc2` retained the
+following earlier selection record. Its baseline and branch identities describe
+that source checkpoint; they do not replace the earlier frozen source record above or the
+new candidate's exact source/merge receipts.
+
+This source composition starts from `585d9d04aaf5b4a7aad92af0269df3a0c4704a83`.
+The incoming source is the ordinary Rust branch
+`integration/r3-repairs-and-locks-20261106` at
+`17c6b903a5d5d470b72035f95bb6e087291d7e04`.
+
+The current core/web implementation, JavaScript contracts, dependency versions,
+browser journal durability and worker graphics setup are retained. Source
+selection does not prove that the complete original R3 branch is an ancestor of
+main. Original-history consolidation and branch retirement require separate
+exact-tip checks. HIA branches are outside this integration.
+
+
+### Retained compatibility provenance
+
+The same earlier source recorded these compatibility choices. Current code
+integration still requires per-path review and exact-tip ancestry checks:
+
+`PORT_SOURCE.json` is an unchanged historical import record. Its old main,
+toolchain and source-tree identities are not the current integration baseline or
+a current pass receipt. Historical screenshots keep their exact bytes and
+provenance for regression tests; they are not new rendering evidence.
+
+The historical `rust/core/tests/generate-differential.mjs` imports JavaScript
+reference modules absent from the current application. It remains part of the
+original R3 history; it is not installed as a broken current generator and its
+dependencies are not restored over the current contracts. The existing checked
+differential fixture and Rust tests remain unchanged.
+
+The original R3 versions of `apps/hepta-browser/src/journal.js` and
+`worker-driver.js` would remove current journal snapshot/terminal fencing,
+directory durability, recovery handling and the headless EGL vendor path.
+Their reviewed current implementations are retained. Per-path identities and
+dispositions are recorded in the consolidation ledger; no blanket conflict side
+selection is used.

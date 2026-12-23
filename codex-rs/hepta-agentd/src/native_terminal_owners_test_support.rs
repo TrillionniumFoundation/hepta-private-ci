@@ -104,6 +104,25 @@ pub(crate) fn learning(
     mode: WitnessMode,
     now: u64,
 ) -> TestResult<(LedgerWriter, Signing)> {
+    learning_with_witness(
+        path,
+        |writable, binding| match mode {
+            WitnessMode::Writable => Ok(writable),
+            WitnessMode::ReadOnly => {
+                drop(writable);
+                LedgerWitnessStore::recover(File::open(path.join("witness"))?, binding)
+                    .map_err(Into::into)
+            }
+        },
+        now,
+    )
+}
+
+pub(crate) fn learning_with_witness(
+    path: &Path,
+    configure_witness: impl FnOnce(LedgerWitnessStore, Digest32) -> TestResult<LedgerWitnessStore>,
+    now: u64,
+) -> TestResult<(LedgerWriter, Signing)> {
     std::fs::create_dir(path)?;
     let keys = [
         SigningKey::from_bytes(&[11; 32]),
@@ -184,13 +203,7 @@ pub(crate) fn learning(
     let binding = digest("native-ledger-binding");
     let ledger = DurableLedger::create(create("ledger")?, binding, /*max_records*/ 64)?;
     let writable = LedgerWitnessStore::create(create("witness")?, binding)?;
-    let witness = match mode {
-        WitnessMode::Writable => writable,
-        WitnessMode::ReadOnly => {
-            drop(writable);
-            LedgerWitnessStore::recover(File::open(path.join("witness"))?, binding)?
-        }
-    };
+    let witness = configure_witness(writable, binding)?;
     let parent = open_directory(path)?;
     let writer = LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent)?;
     Ok((

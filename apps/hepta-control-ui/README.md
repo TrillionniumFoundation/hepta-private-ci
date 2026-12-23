@@ -172,6 +172,82 @@ callbacks drain before detachment, and cleanup errors propagate. The runtime
 request remains unintercepted and must finish fully. The old Page.Route helper
 and its original contract test remain available separately.
 
+## Explicit Robrix bundle behavior
+
+An explicitly selected verified bundle serves the Robrix application at gateway
+`GET /`. The gateway snapshots and hashes its selected assets before serving
+them; the manifest digest selects bytes and is not signing authority. The
+existing no-bundle shell and read-only runtime API remain compatibility paths.
+
+With an explicit bundle, the gateway can serve the UI even when legacy runtime
+state is missing. `/healthz` and `/api/hepta/runtime` then return 503, while the
+additive `/api/hepta/owner-status` returns actual `not_attached` until an existing
+production host is explicitly wired. The no-bundle startup path still requires
+compatible existing runtime state and preserves the legacy `GET /` HTML shell.
+An invalid or stale explicitly selected bundle fails instead of falling back.
+
+The default Robrix bundle has no attached principal, signer or Agentd dispatch
+composition. Drafts and owner-fixture messages are not live chat. Send remains disabled without the separately described exact
+host-owned Objective composition. Console mutation controls remain unavailable. The retained JavaScript Agentd adapter is a separate contract boundary.
+The optional Robrix native-host/native-presentation adapters remain in the shared
+package; they do not supply an installed product native application or a signed
+gateway-v2 backend. Shared native resource catalogs and notices are font contract
+inputs, not an installed native application.
+
+See [MAIN_INTEGRATION.md](MAIN_INTEGRATION.md) for historical selection and current composition, and
+[PORT_SOURCE.json](PORT_SOURCE.json) for historical imported source identities,
+[CHAT_DESIGN.md](CHAT_DESIGN.md) for the visual design, and
+[UPSTREAM.json](rust/robrix-ui/UPSTREAM.json) with the retained licenses for
+Makepad/Robrix provenance. Historical source descriptions in the imported
+workspace describe that earlier branch, not qualification of this product tree.
+
+
+## Robrix build and resource preparation
+
+From this application directory:
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm run build
+npm start
+```
+
+The static developer preview listens on localhost:4175. It does not authenticate
+users or dispatch business operations. `npm run dev` rebuilds first. The stable
+host entries select Rust 1.99.0; the exact independent WASM nightly and original
+SDK/resource pins remain as described above. After a matching build,
+`npm run test:tooling` discovers the complete `test/*.test.mjs` suite, including
+its actual SDK probes. `npm run test:python` discovers every `test_*.py` tool
+regression. These complete entries retain the original source coverage.
+
+Latin is followed by unmodified Noto Sans SC Regular/Bold, complete WenKai
+tertiary fallback and emoji. Rare/out-of-subset characters can retain the prior
+face; this is not uniform pan-CJK sans. The new pair is 16,874,504 bytes under a
+17,000,000-byte cap. Immutable hashes, provenance, copyright and OFL1.1 are in
+`rust/robrix-ui/resources/fonts/`.
+
+`npm run build` and `npm run desktop` prepare the same verified cache. Set
+`HEPTA_CJK_FONT_CACHE` for a shared cache; use `HEPTA_FONTS_OFFLINE=1 npm run build`
+or `python3 tools/run-desktop.py --offline` after preparation. Missing/corrupt
+resources fail explicitly. There is no runtime HTTP font fetch. Downloads are
+byte-bounded with atomic writes; the 60-second timeout is per socket operation,
+not a whole-transfer deadline. Each desktop invocation retains its own staged
+resource tree for the child lifetime. Direct unprepared native Cargo builds
+fail a missing/length diagnostic; the supported wrapper verifies full hashes.
+
+
+### Historical fixture provenance
+
+The incoming source document records three-theme wide/compact fixtures and
+disabled-click/draft-retention evidence at
+`97c0631364cd6e731d0fdf89fbceaa9b34e4d258`. That is a historical observation,
+not qualification of this candidate. Any explicitly selected source/merge
+validation must rebuild and recapture its exact tree; SDK tests do not replace
+pixels. The original six owner-status cases retain real completion,
+cancellation, screenshot and console/network assertions through the retained
+original-response helper. Physical IME, touch, accessibility and native packaging
+require separate host qualification.
+
 ## Build and preview lifetime
 
 The owned browser build/preview wrappers currently require POSIX `flock` and

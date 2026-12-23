@@ -129,11 +129,11 @@ impl Fixture {
         // creates its ordinary directory layout.
         #[cfg(windows)]
         let _fleet_directory =
-            codex_utils_path::open_private_state_directory(fleet.layout().fleet_root().as_path())
+            codex_utils_path::create_private_state_directory(fleet.layout().fleet_root().as_path())
                 .expect("private fixture fleet root");
         #[cfg(windows)]
         let _agents_directory =
-            codex_utils_path::open_private_state_directory(fleet.layout().agents_root())
+            codex_utils_path::create_private_state_directory(fleet.layout().agents_root())
                 .expect("private fixture agents root");
         let registry = FleetRegistry::initialize(fleet.clone()).expect("fleet");
         let workspace = canonical.join("workspace");

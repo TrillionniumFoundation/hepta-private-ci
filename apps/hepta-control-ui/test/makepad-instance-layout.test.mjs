@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const generated = join(root, 'rust/target/robrix-build');
-const target = process.env.HEPTA_MAKEPAD_TARGET_PATH ?? join(generated, 'workspace/target');
+const target = process.env.HEPTA_MAKEPAD_TARGET_PATH ?? join(generated, 'source/apps/hepta-control-ui/rust/target');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 async function filesBelow(path) {

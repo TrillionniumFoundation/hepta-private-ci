@@ -3,12 +3,19 @@
 #[path = "native_memory_current_model.rs"]
 mod current_model;
 
+#[path = "native_memory_shadow_runtime.rs"]
+mod shadow_runtime;
+pub(crate) use shadow_runtime::NativeMemoryShadowFormat;
+use shadow_runtime::NativeShadowRuntime;
+
 use current_model::NativeCurrentModel;
 
+use crate::native_memory_legacy_shadow_namespace::source_namespace as legacy_source_namespace;
 use crate::native_memory_model::NativeMemoryModelPort;
 use crate::native_memory_shadow_namespace::NativeMemoryJournalContext;
 use crate::native_memory_shadow_namespace::NativeMemoryShadowFilesV1;
 use crate::native_memory_shadow_namespace::NativeMemoryShadowProfileV1;
+#[cfg(all(test, feature = "qualification-cognitive-write"))]
 use crate::native_memory_shadow_namespace::open_runtime;
 use crate::native_memory_shadow_namespace::reject;
 use crate::native_memory_shadow_namespace::source_namespace;
@@ -23,11 +30,8 @@ use codex_hepta_memory::MemoryCellQueryV1;
 use codex_hepta_memory::MemoryCellSourceClaimV1;
 use codex_hepta_memory::MemoryCellUseReceiptV1;
 use codex_hepta_memory::ProductionDurableWriter;
-use codex_hepta_neuron::FileAnchorWitnessStore;
-use codex_hepta_neuron::InferenceControlModelPort;
 use codex_hepta_neuron::NeuronRuntimeError;
 use codex_hepta_neuron::NeuronShadowOutputV1;
-use codex_hepta_neuron::NeuronShadowRuntime;
 use codex_hepta_neuron::NeuronTickInputV1;
 use codex_hepta_neuron::canonical_feature_vector_digest_v1;
 use codex_hepta_types::Digest32;
@@ -94,7 +98,7 @@ struct PendingRead {
 }
 
 struct ShadowState<C> {
-    runtime: NeuronShadowRuntime<FileAnchorWitnessStore>,
+    runtime: NativeShadowRuntime,
     context: C,
     pending: Option<PendingRead>,
     failed: bool,
@@ -104,6 +108,7 @@ pub struct AgentdNativeMemoryShadowOwner<C> {
     host: NativeShadowHostBinding,
     state: Mutex<ShadowState<C>>,
     namespace: Digest32,
+    format: NativeMemoryShadowFormat,
     cell_id: StableId,
     subject: StableId,
     objective: Digest32,
@@ -162,8 +167,27 @@ impl<C: NativeMemoryContextAuthorityV1 + 'static> AgentdNativeMemoryShadowOwner<
         host: NativeShadowHostBinding,
         files: NativeMemoryShadowFilesV1,
         profile: NativeMemoryShadowProfileV1,
+        context: C,
+        query: &MemoryCellQueryV1,
+    ) -> Result<Arc<Self>, NativeMemoryError> {
+        Self::open_for_query_with_format(
+            host,
+            files,
+            profile,
+            context,
+            query,
+            NativeMemoryShadowFormat::TypedInference,
+        )
+        .await
+    }
+
+    pub(crate) async fn open_for_query_with_format(
+        host: NativeShadowHostBinding,
+        files: NativeMemoryShadowFilesV1,
+        profile: NativeMemoryShadowProfileV1,
         mut context: C,
         query: &MemoryCellQueryV1,
+        format: NativeMemoryShadowFormat,
     ) -> Result<Arc<Self>, NativeMemoryError> {
         if query.key != host.key || host.cancellation.is_cancelled() {
             return Err(reject("closed owner or unknown typed key"));
@@ -199,7 +223,7 @@ impl<C: NativeMemoryContextAuthorityV1 + 'static> AgentdNativeMemoryShadowOwner<
             ));
         }
         let cell_id = profile.cell_id.clone();
-        let (runtime, namespace) = open_runtime(
+        let (runtime, namespace) = format.open_runtime(
             files,
             profile,
             &host.model,
@@ -211,7 +235,11 @@ impl<C: NativeMemoryContextAuthorityV1 + 'static> AgentdNativeMemoryShadowOwner<
                 binding: context_binding.as_ref(),
             },
         )?;
-        let profile_digest = runtime.shadow_profile().semantic_digest().map_err(reject)?;
+        let profile_digest = runtime
+            .shadow_profile()
+            .map_err(reject)?
+            .semantic_digest()
+            .map_err(reject)?;
         Ok(Arc::new(Self {
             host,
             state: Mutex::new(ShadowState {
@@ -221,6 +249,7 @@ impl<C: NativeMemoryContextAuthorityV1 + 'static> AgentdNativeMemoryShadowOwner<
                 failed: false,
             }),
             namespace,
+            format,
             cell_id,
             subject: current.subject_id,
             objective: current.objective_digest,
@@ -324,7 +353,11 @@ impl<C: NativeMemoryContextAuthorityV1 + 'static> AgentdNativeMemoryShadowOwner<
                     &query,
                     &owner.host.claim,
                 ))?);
-                let actual_namespace = source_namespace(
+                let namespace_for_format = match owner.format {
+                    NativeMemoryShadowFormat::TypedInference => source_namespace,
+                    NativeMemoryShadowFormat::LegacyNativeV1 => legacy_source_namespace,
+                };
+                let actual_namespace = namespace_for_format(
                     admission.binding(),
                     owner.host.writer.owner_agent_id().as_str(),
                     &owner.subject,
@@ -386,8 +419,7 @@ impl<C: NativeMemoryContextAuthorityV1 + 'static> AgentdNativeMemoryShadowOwner<
                 input: &job.input,
                 binding: owner.context_binding.as_ref(),
             };
-            let mut control = InferenceControlModelPort::new(&mut model);
-            runtime.tick_shadow_with_inference_control(&mut control, job.input.clone())
+            runtime.tick_shadow(&mut model, job.input.clone())
         };
         let observation = match tick {
             Ok(output) => output,
@@ -443,7 +475,11 @@ impl<C: NativeMemoryContextAuthorityV1 + 'static> AgentdNativeMemoryShadowOwner<
             {
                 return Err(reject("result belongs to another enrolled owner namespace"));
             }
-            let namespace = source_namespace(
+            let namespace_for_format = match self.format {
+                NativeMemoryShadowFormat::TypedInference => source_namespace,
+                NativeMemoryShadowFormat::LegacyNativeV1 => legacy_source_namespace,
+            };
+            let namespace = namespace_for_format(
                 result.admission.binding(),
                 self.host.writer.owner_agent_id().as_str(),
                 &self.subject,
@@ -516,3 +552,7 @@ mod tests;
 #[cfg(all(test, feature = "qualification-cognitive-write"))]
 #[path = "native_memory_context_binding_tests.rs"]
 mod context_binding_tests;
+
+#[cfg(all(test, feature = "qualification-cognitive-write"))]
+#[path = "native_memory_legacy_context_binding_tests.rs"]
+mod legacy_context_binding_tests;

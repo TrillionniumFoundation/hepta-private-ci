@@ -305,11 +305,31 @@ against oracle
 `2b8f272f51d99825f6a2e87ec015215017851bb1c1199b54bbc6d44301ca64b1`.
 The Evidence migration chain is independent.
 
-The alternative ARM lineage with Objective at version 18 is not installed as
-duplicate active migrations. Existing databases on that lineage require an
-explicit, separately implemented and tested authorized transition from their
-exact version/checksum/schema identity. That compatibility requirement remains
-open. Renumbering files or rewriting `_sqlx_migrations` is not a transition.
+The historical integrated source
+`3115ed9925eecf9556f9933e95e13d63c4e3c83c` used the original ARM lineage:
+Objective retention at version 18 and the pre-boundary proof at version 19,
+with 19 migrations, 146 required schema objects and oracle
+`671f11ffb2885d55c549a33a7aeead91f5ba0daf0301026d9ee7790825e314cb`.
+That commit remains source provenance, not the current candidate identity.
+
+The alternative ARM lineage is not installed as duplicate active migrations.
+The explicit `CognitiveStore::open_with_legacy_transition` implementation in
+`src/cognitive_legacy_transition.rs` already accepts only the finite original
+prefixes 18 through 21 or the approved completed `Reconciled22` lineage. It
+requires an independently authenticated original Current, the retained live
+authority verifier, exact process/lease bindings and the original ledger and
+schema identity. It copies through retained descriptors, preserves the old
+migration records and data, and publishes the completed image through the
+existing Dirty -> Publishing -> Current protocol. A missing or mismatched cut,
+unknown lineage, or uncertain acknowledgement does not open the write gate.
+
+`src/cognitive_legacy_lineage.rs` lets ordinary opening recognize only a completed
+legacy transition; it rejects an unfinished original prefix. Reconciled22 has
+the required current schema while retaining its approved legacy ledger. This
+implementation is not automatic schema repair, and renumbering files or
+rewriting `_sqlx_migrations` is not a transition. Qualification still requires
+receipts for the exact selected implementation and host composition; source
+existence and historical receipts do not establish a new native pass.
 
 The original state capture includes all columns and exact TEXT/BLOB bytes of
 both sender tables, and `verify_store` invokes the domain semantic audit. The

@@ -47,13 +47,15 @@ async fn cancelled_or_expired_runs_cannot_dispatch_but_keep_historical_step_read
                 .execute_authorized_taskflow_effect(
                     &authority,
                     &mut sync_driver,
-                    &effect,
-                    EFFECT_PAYLOAD,
-                    &owner,
+                    AuthorizedEffectExecutionRequest {
+                        intent: &effect,
+                        wire_payload: EFFECT_PAYLOAD,
+                        fence: &owner,
+                        command_id: "dispatch-rejected",
+                        now_ms,
+                    },
                     &signed,
                     &expected,
-                    "dispatch-rejected",
-                    now_ms,
                 )
                 .await
                 .is_err()
@@ -71,13 +73,15 @@ async fn cancelled_or_expired_runs_cannot_dispatch_but_keep_historical_step_read
                 .execute_authorized_taskflow_effect_async(
                     &authority,
                     &mut async_driver,
-                    &effect,
-                    EFFECT_PAYLOAD,
-                    &owner,
+                    AuthorizedEffectExecutionRequest {
+                        intent: &effect,
+                        wire_payload: EFFECT_PAYLOAD,
+                        fence: &owner,
+                        command_id: "dispatch-rejected",
+                        now_ms,
+                    },
                     &signed,
                     &expected,
-                    "dispatch-rejected",
-                    now_ms,
                 )
                 .await
                 .is_err()
@@ -118,13 +122,15 @@ async fn cancel_after_provider_barrier_survives_restart_and_reconciles_without_r
                 .execute_authorized_taskflow_effect(
                     &authority,
                     &mut CrashAfterProviderContactDriver,
-                    &crash_effect,
-                    EFFECT_PAYLOAD,
-                    &crash_owner,
+                    AuthorizedEffectExecutionRequest {
+intent: &crash_effect,
+wire_payload: EFFECT_PAYLOAD,
+fence: &crash_owner,
+command_id: "cancel-pending-dispatch",
+now_ms: /*now_ms*/ 30,
+},
                     &signed,
                     &crash_expected,
-                    "cancel-pending-dispatch",
-                    /*now_ms*/ 30,
                 )
                 .await
         })

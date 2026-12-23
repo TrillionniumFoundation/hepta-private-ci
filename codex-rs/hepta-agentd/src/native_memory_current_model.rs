@@ -11,6 +11,9 @@ use codex_hepta_infer_core::NeuronModelRuntimeTupleV1;
 use codex_hepta_infer_core::build_neuron_feature_receipt_view_v1;
 use codex_hepta_neuron::NeuronInferenceControlPort;
 use codex_hepta_neuron::NeuronModelError;
+use codex_hepta_neuron::NeuronModelOutputV1;
+use codex_hepta_neuron::NeuronModelPort;
+use codex_hepta_neuron::NeuronModelRequestV1;
 use codex_hepta_neuron::NeuronTickInputV1;
 
 use super::NativeMemoryContextAuthorityV1;
@@ -22,6 +25,27 @@ pub(super) struct NativeCurrentModel<'a, C> {
     pub(super) context: &'a mut C,
     pub(super) input: &'a NeuronTickInputV1,
     pub(super) binding: Option<&'a NativeMemoryContextBindingV1>,
+}
+
+impl<C: NativeMemoryContextAuthorityV1> NeuronModelPort for NativeCurrentModel<'_, C> {
+    fn execute(
+        &mut self,
+        request: &NeuronModelRequestV1,
+    ) -> Result<NeuronModelOutputV1, NeuronModelError> {
+        let context = &mut *self.context;
+        let input = self.input;
+        let binding = self.binding;
+        self.inner.execute_with_current_guard(request, |query| {
+            context
+                .validate_query(query)
+                .map_err(|error| error.to_string())?;
+            let current = context.current().map_err(|error| error.to_string())?;
+            if !current.matches(input) || context.binding() != binding {
+                return Err("current owners changed before decoder entry".to_string());
+            }
+            Ok(())
+        })
+    }
 }
 
 impl<C: NativeMemoryContextAuthorityV1> NeuronInferenceControlPort for NativeCurrentModel<'_, C> {
@@ -49,19 +73,7 @@ impl<C: NativeMemoryContextAuthorityV1> NeuronInferenceControlPort for NativeCur
         {
             return Err(NeuronModelError::Rejected);
         }
-        let context = &mut *self.context;
-        let input = self.input;
-        let binding = self.binding;
-        let output = self.inner.execute_with_current_guard(&expected, |query| {
-            context
-                .validate_query(query)
-                .map_err(|error| error.to_string())?;
-            let current = context.current().map_err(|error| error.to_string())?;
-            if !current.matches(input) || context.binding() != binding {
-                return Err("current owners changed before decoder entry".to_string());
-            }
-            Ok(())
-        })?;
+        let output = NeuronModelPort::execute(self, &expected)?;
         let runtime = output.runtime_receipt;
         build_neuron_feature_receipt_view_v1(
             request,
@@ -94,3 +106,7 @@ impl<C: NativeMemoryContextAuthorityV1> NeuronInferenceControlPort for NativeCur
 #[cfg(all(test, unix))]
 #[path = "native_memory_current_model_tests.rs"]
 mod tests;
+
+#[cfg(all(test, unix))]
+#[path = "native_memory_legacy_current_model_tests.rs"]
+mod legacy_tests;

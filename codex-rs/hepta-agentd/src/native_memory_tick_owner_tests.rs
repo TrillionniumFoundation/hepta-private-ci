@@ -53,6 +53,23 @@ pub(super) async fn open_managed<C: NativeMemoryContextAuthorityV1 + 'static>(
     profile: NativeMemoryShadowProfileV1,
     context: C,
 ) -> Result<ManagedTestOwner<C>, NativeMemoryError> {
+    open_managed_with_format(
+        host,
+        files,
+        profile,
+        context,
+        NativeMemoryShadowFormat::TypedInference,
+    )
+    .await
+}
+
+pub(super) async fn open_managed_with_format<C: NativeMemoryContextAuthorityV1 + 'static>(
+    host: NativeShadowHostBinding,
+    files: NativeMemoryShadowFilesV1,
+    profile: NativeMemoryShadowProfileV1,
+    context: C,
+    format: NativeMemoryShadowFormat,
+) -> Result<ManagedTestOwner<C>, NativeMemoryError> {
     let cancellation = tokio_util::sync::CancellationToken::new();
     let factory = crate::native_memory_factory_lifecycle::NativeMemoryFactoryLifecycle::new(
         cancellation.child_token(),
@@ -68,7 +85,26 @@ pub(super) async fn open_managed<C: NativeMemoryContextAuthorityV1 + 'static>(
             factory.prepare_worker(cancellation).map_err(reject)?,
         )
         .map_err(reject)?;
-    let owner = AgentdNativeMemoryShadowOwner::open(host, files, profile, context).await?;
+    let owner = match format {
+        NativeMemoryShadowFormat::TypedInference => {
+            AgentdNativeMemoryShadowOwner::open(host, files, profile, context).await?
+        }
+        NativeMemoryShadowFormat::LegacyNativeV1 => {
+            let now = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map_err(reject)?
+                .as_millis();
+            let query = MemoryCellQueryV1 {
+                request_id: StableId::new("memory-cell-shadow-install").map_err(reject)?,
+                key: host.key.clone(),
+                deadline_unix_ms: u64::try_from(now).map_err(reject)? + 300_000,
+            };
+            AgentdNativeMemoryShadowOwner::open_for_query_with_format(
+                host, files, profile, context, &query, format,
+            )
+            .await?
+        }
+    };
     factory.register_owner(owner.clone())?;
     Ok(ManagedTestOwner {
         owner,
@@ -82,7 +118,24 @@ async fn shadow_delivery_is_immutable_owner_bound_and_late_withdrawal_closes_own
         Authority,
         SourceTombstone,
     }
-    for withdrawal in [Withdrawal::Authority, Withdrawal::SourceTombstone] {
+    for (format, withdrawal) in [
+        (
+            NativeMemoryShadowFormat::TypedInference,
+            Withdrawal::Authority,
+        ),
+        (
+            NativeMemoryShadowFormat::TypedInference,
+            Withdrawal::SourceTombstone,
+        ),
+        (
+            NativeMemoryShadowFormat::LegacyNativeV1,
+            Withdrawal::Authority,
+        ),
+        (
+            NativeMemoryShadowFormat::LegacyNativeV1,
+            Withdrawal::SourceTombstone,
+        ),
+    ] {
         let mut f = fixture().await;
         f.config.output_width = 5;
         let a = tempfile::tempdir().unwrap();
@@ -95,21 +148,23 @@ async fn shadow_delivery_is_immutable_owner_bound_and_late_withdrawal_closes_own
             body_generation: None,
             modulator_digest: None,
         });
-        let owner_a = open_managed(
+        let owner_a = open_managed_with_format(
             binding(&f),
             files(a.path(), NativeMemoryShadowStartV1::Bootstrap),
             profile(&f.config),
             context.clone(),
+            format,
         )
         .await
         .unwrap();
         let mut other_profile = profile(&f.config);
         other_profile.cell_id = StableId::new("memory:other-cell").unwrap();
-        let owner_b = open_managed(
+        let owner_b = open_managed_with_format(
             binding(&f),
             files(b.path(), NativeMemoryShadowStartV1::Bootstrap),
             other_profile,
             context.clone(),
+            format,
         )
         .await
         .unwrap();
@@ -132,12 +187,7 @@ async fn shadow_delivery_is_immutable_owner_bound_and_late_withdrawal_closes_own
             .lock()
             .unwrap()
             .runtime
-            .tick_shadow_with_inference_control(
-                &mut codex_hepta_neuron::InferenceControlModelPort::new(&mut FixtureModel(
-                    f.config.clone(),
-                )),
-                input.clone(),
-            )
+            .tick_shadow(&mut FixtureModel(f.config.clone()), input.clone())
             .unwrap();
         let execution = execution(&f);
         let source = f

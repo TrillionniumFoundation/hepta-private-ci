@@ -311,6 +311,7 @@ pub(crate) enum MatrixFinalUseBrokerError {
     UnsafePath,
     #[error("Matrix final-use broker is unavailable")]
     BrokerUnavailable,
+    #[cfg(not(unix))]
     #[error("Matrix final-use authority is unsupported on this platform")]
     UnsupportedPlatform,
     #[error("Matrix final-use authority clock is unavailable")]

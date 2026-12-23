@@ -229,6 +229,12 @@ fn queue_python_hook_command(script_path: &Path) -> String {
 }
 
 #[cfg(windows)]
+fn powershell_path(path: &Path) -> String {
+    format!("'{}'", path.to_string_lossy().replace('\'', "''"))
+}
+
+
+#[cfg(windows)]
 fn queue_python_default_shell_hook_command(script_path: &Path) -> String {
     let python = queue_python_executable();
     // Keep the resolved interpreter even when the session PATH differs.
@@ -236,9 +242,9 @@ fn queue_python_default_shell_hook_command(script_path: &Path) -> String {
     // on Windows; a quoted executable needs its call operator there.
     if codex_core::shell::default_user_shell().name() == "powershell" {
         format!(
-            "& '{}' '{}'",
-            python.to_string_lossy().replace('\'', "''"),
-            script_path.to_string_lossy().replace('\'', "''"),
+            "& {} {}",
+            powershell_path(&python),
+            powershell_path(script_path),
         )
     } else {
         // The command runner supplies cmd.exe's outer /C quoting.

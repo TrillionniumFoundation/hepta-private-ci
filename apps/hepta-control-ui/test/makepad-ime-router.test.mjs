@@ -21,7 +21,7 @@ async function filesBelow(path){
  return files;
 }
 test('real TextInput preedit routing, negative controls and owner invalidation',async t=>{
- const target=join(root,'rust/target/robrix-build/workspace/target');
+ const target=join(root,'rust/target/robrix-build/source/apps/hepta-control-ui/rust/target');
  const files=await filesBelow(target);
  const dirs=[...new Set(files.filter(f=>/\.(rmeta|so|dylib|dll)$/.test(f)).map(dirname))];
  const manifestBytes=await readFile(join(root,'dist/build-manifest.json'));

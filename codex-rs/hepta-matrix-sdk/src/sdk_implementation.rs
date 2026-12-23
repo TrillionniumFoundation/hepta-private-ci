@@ -716,8 +716,6 @@ fn classify_http_error(error: &HttpError) -> MatrixTransportError {
         // Serialization and refresh-token failures occur before the Matrix PUT
         // can enter the physical adapter.
         HttpError::IntoHttp(_) | HttpError::RefreshToken(_) => MatrixTransportError::Permanent,
-        #[cfg(target_os = "android")]
-        HttpError::VerifierBuilder(_) => MatrixTransportError::Tls,
     }
 }
 

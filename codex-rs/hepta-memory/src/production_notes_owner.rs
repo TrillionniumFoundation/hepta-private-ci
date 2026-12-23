@@ -49,9 +49,10 @@ impl NotesRetirementPermit {
 }
 
 impl ProductionDurableWriter {
-    /// Return the original application receipt from the current typed journal.
+    /// Return the original receipt from a typed terminal journal or a source-era
+    /// raw Notes replace record verified against its immutable operation.
     /// No permit, event, dispatch or retirement is created. A nonterminal
-    /// operation is None; a malformed or untyped terminal observation is an error.
+    /// operation is None; malformed or foreign terminal evidence is an error.
     pub async fn retained_notes_terminal_receipt(
         &self,
         operation_id: &str,

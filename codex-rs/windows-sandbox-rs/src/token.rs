@@ -552,3 +552,7 @@ mod tests;
 #[cfg(test)]
 #[path = "token_filesystem_tests.rs"]
 mod filesystem_tests;
+
+#[cfg(test)]
+#[path = "token_delete_authorization_tests.rs"]
+mod delete_authorization_tests;

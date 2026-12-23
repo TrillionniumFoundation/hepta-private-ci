@@ -311,9 +311,9 @@
         {
           "path": "codex-rs/hepta-memory/src/production_cognitive_source_target.rs",
           "mustContain": [
-            "BEGIN IMMEDIATE",
+            "#[path = \"production_cognitive_source_write.rs\"]",
+            "CognitiveSourceWriteTransaction::begin(&self.store)",
             "expected_predecessor",
-            "ProductionTargetOutcome::NotApplied",
             "observe_terminal"
           ]
         },
@@ -363,6 +363,25 @@
             "pub use crate::durable_store::StandaloneSqliteOperationStore;",
             "pub use crate::durable_model::StandaloneSqliteOperationIntentV1;",
             "pub use model::OperationIntentV1;"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/production_cognitive_source_write.rs",
+          "mustContain": [
+            "store.begin_write_transaction()",
+            "expected_predecessor.is_some()",
+            "Self::insert_terminal_proof_tx(transaction, request, \"not_applied\", &reason)",
+            "ProductionTargetOutcome::NotApplied",
+            "transaction.commit().await",
+            "transaction.rollback().await"
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-memory/src/cognitive_store_barrier.rs",
+          "mustContain": [
+            "pub(crate) async fn begin_write_transaction(",
+            ".begin_with(\"BEGIN IMMEDIATE\")",
+            "self.commit_gate.require_open()?"
           ]
         }
       ]
@@ -593,7 +612,7 @@
           "path": "codex-rs/hepta-bao-adapter/src/https_consumer.rs",
           "mustContain": [
             "consume_kv_v2_with_authbus",
-            "mark_dispatch_attempted",
+            "claim_dispatch_attempt",
             "FinalUseAuthority",
             "settle_observed"
           ]

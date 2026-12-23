@@ -4,6 +4,10 @@
 > description and the later current-source adaptations. Test descriptions identify
 > coverage in source; current execution results belong to exact-revision gate receipts.
 
+The recovered interface was recorded against Rust source
+`17c6b903a5d5d470b72035f95bb6e087291d7e04`. This is historical source provenance;
+it does not identify the current integrated candidate or a new execution receipt.
+
 `AgentdUnixFinalUseGrantProvider` implements the existing
 `AgentdFinalUseGrantProvider` seam for the original production writer. It
 transports an original `FinalUseBinding` to an independent issuer and returns

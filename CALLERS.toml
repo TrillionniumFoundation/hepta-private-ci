@@ -617,7 +617,7 @@ receiver_type = "FinalUseAuthority"
 definition_path = "codex-rs/hepta-contracts/src/final_use.rs"
 definition_markers = ["pub async fn with_verified_use_async", "DispatchInProgress", "active_dispatches"]
 product_callers = ["codex-rs/hepta-automation/src/authorized_effect.rs", "codex-rs/hepta-memory/src/production_writer.rs", "codex-rs/hepta-memory/src/production_cognitive_entry.rs"]
-caller_markers = ["with_verified_use_async"]
+caller_markers = ["FinalUseAuthority", "with_verified_use_async", "binding"]
 
 
 [[boundary]]
@@ -911,3 +911,11 @@ forbidden = ["AllowVerifier", "permit_all"]
 path = "codex-rs/hepta-agentd/src/root_production_inputs.rs"
 required = ["crate::authority_host_bootstrap_seal::validate_sealed(&file, length)?", "crate::root_writer_proof::VerifiedRootWriterProof::verify(bundle.writer_proof.clone(), &trust)", "session.revocations().map_err(protocol)? != bundle.revocations", ".verify_sender_process_binding(", "RootFinalUseFrontierClient::from_stream(", "frontier.load(&consumer.owner_id).map_err(protocol)? != consumer.frontier", "FinalUseIssuerTrustKey::from(bundle.issuer_key.clone())", "FinalUseAuthority::open_state_dir_with_issuer_keys("]
 forbidden = ["AllowVerifier", "permit_all", "FinalUseAuthority::open_state_dir("]
+
+
+# The original HOS2 dispatcher checks now protect the active writer implementation.
+# The asynchronous entry guard remains held while the consumer future executes.
+[[protected_file]]
+path = "codex-rs/hepta-memory/src/production_writer.rs"
+required = ["verify_authority", "verify_operation_dispatch_binding", "verify_final_use_dispatch_binding", "verify_queued_receipt_binding", "claim_dispatch_lease", "mark_entered", "final_use.claim(signed, expected)", "with_verified_use_async(token, expected", "PreBoundaryRejected::at_rejected_entry"]
+forbidden = ["AllowVerifier", "permit_all", "SigningKey::from_bytes"]

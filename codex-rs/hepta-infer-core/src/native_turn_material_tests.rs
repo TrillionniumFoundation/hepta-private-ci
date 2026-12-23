@@ -714,3 +714,234 @@ fn typed_digest_material_round_trips_real_journal_and_rejects_noncanonical_wire(
     }
     std::fs::remove_file(path).unwrap();
 }
+
+// Recovery fixture only: original valid records plus physical empty lines.
+// The former admission policy is modelled by the resulting unfunded cut. This
+// is not evidence that the old writer produced these exact bytes. Reopening
+// must derive every byte count and liability from the real bounded parser.
+fn reopen_with_recovery_fixture_padding(
+    control: DurableInferenceControl,
+    target_bytes: u64,
+) -> DurableInferenceControl {
+    use std::io::Write;
+
+    let path = control.path.clone();
+    let capacity = control.capacity;
+    let before_bytes = control.file.metadata().unwrap().len();
+    assert_eq!(before_bytes, control.journal_bytes);
+    assert!(target_bytes >= before_bytes && target_bytes <= MAX_JOURNAL_BYTES);
+    let native = control.native.records.clone();
+    let capture = control.native_capture_record("r1").unwrap().cloned();
+    let material = control.native_turn_material("r1").unwrap().cloned();
+    let native_reserved = control.reserved_headroom_bytes;
+    let capture_reserved = control.capture.pending_response_bytes();
+    let material_reserved = control.material.pending_completion_bytes();
+    drop(control);
+
+    let mut file = std::fs::OpenOptions::new()
+        .append(true)
+        .open(&path)
+        .unwrap();
+    let mut remaining = target_bytes - before_bytes;
+    if remaining % 2 == 1 {
+        file.write_all(b"\n").unwrap();
+        remaining -= 1;
+    }
+    let padding = b"\r\n".repeat(4096);
+    while remaining > 0 {
+        let amount = usize::try_from(remaining.min(padding.len() as u64)).unwrap();
+        file.write_all(&padding[..amount]).unwrap();
+        remaining -= amount as u64;
+    }
+    file.flush().unwrap();
+    file.sync_all().unwrap();
+    assert_eq!(file.metadata().unwrap().len(), target_bytes);
+    drop(file);
+
+    let reopened = DurableInferenceControl::open(&path, capacity).unwrap();
+    assert_eq!(reopened.file.metadata().unwrap().len(), target_bytes);
+    assert_eq!(reopened.journal_bytes, target_bytes);
+    assert_eq!(reopened.native.records, native);
+    assert_eq!(
+        reopened.native_capture_record("r1").unwrap(),
+        capture.as_ref()
+    );
+    assert_eq!(
+        reopened.native_turn_material("r1").unwrap(),
+        material.as_ref()
+    );
+    assert_eq!(reopened.reserved_headroom_bytes, native_reserved);
+    assert_eq!(reopened.capture.pending_response_bytes(), capture_reserved);
+    assert_eq!(
+        reopened.material.pending_completion_bytes(),
+        material_reserved
+    );
+    reopened
+}
+
+#[test]
+fn unfunded_recovery_preserves_original_optional_reservation_refusals() {
+    use crate::durable_control::MAX_JOURNAL_BYTES;
+    use crate::durable_control::MAX_JOURNAL_LINE_BYTES;
+    use crate::durable_control::capture::MAX_CAPTURE_RESPONSE_BYTES_V1;
+    use crate::durable_control::capture::native_capture_request_v1;
+
+    let path = path("material-unfunded-recovery");
+    let mut control = DurableInferenceControl::open(&path, /*capacity*/ 6).unwrap();
+    let (input, _permit) = material_input_with_slots(&mut control, /*maximum_in_flight*/ 4);
+    control
+        .begin_native_turn_material("r1", input.clone(), /*teacher_profile_digest*/ None)
+        .unwrap();
+    material_terminal(&mut control);
+    let capture = native_capture_request_v1(
+        control.native_record("r1").unwrap(),
+        Digest32::of_bytes(b"ledger"),
+        Digest32::of_bytes(b"observer"),
+        Digest32::of_bytes(b"predecessor"),
+        "{}".to_string(),
+    )
+    .unwrap();
+    control.begin_native_capture(capture.clone()).unwrap();
+    control
+        .reserve_native(request("filler"), /*maximum_in_flight*/ 4)
+        .unwrap();
+    control.dispatch_native("filler", dispatch()).unwrap();
+    control
+        .native_started("filler", "turn-1".to_string())
+        .unwrap();
+    control
+        .settle_native("filler", output(NativeRunStatus::Indeterminate, Some(0)))
+        .unwrap();
+    let mut next_input: serde_json::Value = serde_json::from_str(&input).unwrap();
+    next_input["clientUserMessageId"] = serde_json::json!("r3");
+    let next_input = next_input.to_string();
+    control
+        .reserve_native(request("r3"), /*maximum_in_flight*/ 4)
+        .unwrap();
+    let mut next_dispatch = dispatch();
+    next_dispatch.codex_payload_digest =
+        Some(Digest32::of_bytes(next_input.as_bytes()).to_string());
+    control.dispatch_native("r3", next_dispatch).unwrap();
+    let reserved = control
+        .reserve_native(request("r4"), /*maximum_in_flight*/ 4)
+        .unwrap();
+
+    let response_space = control.capture.pending_response_bytes();
+    let material_space = control.material.pending_completion_bytes();
+    assert!(response_space > material_space && material_space > 0);
+    // The recovery fixture retains the original records and adds legal empty
+    // lines on disk before reopening. It is not an archive produced by the
+    // historical writer. All original capacity refusals remain asserted.
+    let admission_boundary =
+        MAX_JOURNAL_BYTES - 2 * MAX_JOURNAL_LINE_BYTES as u64 - response_space - 2 * material_space
+            + material_space / 2;
+    control = reopen_with_recovery_fixture_padding(control, admission_boundary);
+    let before = control.file.metadata().unwrap().len();
+    assert_eq!(
+        control.begin_native_turn_material("r3", next_input, /*teacher_profile_digest*/ None),
+        Err(Error::CapacityExceeded)
+    );
+    assert_eq!(control.native_turn_material("r3").unwrap(), None);
+    assert_eq!(
+        control.complete_native_turn_material("r3", /*observed*/ None),
+        Err(Error::RequestNotFound)
+    );
+    assert_eq!(control.file.metadata().unwrap().len(), before);
+
+    let dispatch_boundary = MAX_JOURNAL_BYTES
+        - 2 * MAX_JOURNAL_LINE_BYTES as u64
+        - (response_space + material_space) / 2;
+    control = reopen_with_recovery_fixture_padding(control, dispatch_boundary);
+    let before = control.file.metadata().unwrap().len();
+    assert!(before <= MAX_JOURNAL_BYTES - 2 * MAX_JOURNAL_LINE_BYTES as u64);
+    assert_eq!(
+        control.reserve_native(request("r5"), /*maximum_in_flight*/ 4),
+        Err(Error::CapacityExceeded)
+    );
+    assert_eq!(
+        control.dispatch_native("r4", dispatch()),
+        Err(Error::CapacityExceeded)
+    );
+    assert_eq!(control.native_record("r5"), None);
+    assert_eq!(control.native_record("r4"), Some(&reserved));
+    assert_eq!(control.file.metadata().unwrap().len(), before);
+
+    control = reopen_with_recovery_fixture_padding(
+        control,
+        MAX_JOURNAL_BYTES - response_space - material_space,
+    );
+    assert_native_append_keeps_optional_reservations(&mut control);
+    let response_json =
+        serde_json::json!({"response": "x".repeat(MAX_CAPTURE_RESPONSE_BYTES_V1 - 32)}).to_string();
+    let response = control
+        .record_native_capture_response(
+            "r1",
+            &capture.attempt_id,
+            &capture.request_digest,
+            response_json,
+        )
+        .unwrap();
+    assert!(response.response.is_some());
+    assert_eq!(control.capture.pending_response_bytes(), 0);
+    assert_eq!(control.material.pending_completion_bytes(), material_space);
+    control = reopen_with_recovery_fixture_padding(control, MAX_JOURNAL_BYTES - material_space);
+    assert_native_append_keeps_optional_reservations(&mut control);
+    let completed = control
+        .complete_native_turn_material("r1", /*observed*/ None)
+        .unwrap();
+    assert_eq!(control.material.pending_completion_bytes(), 0);
+    assert!(control.file.metadata().unwrap().len() <= MAX_JOURNAL_BYTES);
+    drop(control);
+    let control = DurableInferenceControl::open(&path, /*capacity*/ 6).unwrap();
+    assert_eq!(
+        control.native_capture_record("r1").unwrap(),
+        Some(&response)
+    );
+    assert_eq!(
+        control.native_turn_material("r1").unwrap(),
+        Some(&completed)
+    );
+    assert_eq!(completed.authority(), AuthorityPosture::DENY_ALL);
+    drop(control);
+    std::fs::remove_file(path).unwrap();
+}
+
+#[test]
+fn unfunded_dispatch_requires_explicit_maintenance_before_retry() {
+    let path = path("unfunded-explicit-maintenance");
+    let mut control = DurableInferenceControl::open(&path, 4).unwrap();
+    let reserved = control.reserve_native(request("deferred"), 1).unwrap();
+    let unfunded_boundary = MAX_JOURNAL_BYTES - control.all_reserved_bytes().unwrap() + 1;
+    control = reopen_with_recovery_fixture_padding(control, unfunded_boundary);
+    assert!(control.journal_bytes + control.all_reserved_bytes().unwrap() > MAX_JOURNAL_BYTES);
+    let before = read_locked_journal(&control.file);
+    let absolute_journal = std::fs::canonicalize(&path).unwrap();
+    let archive = sibling_directory(&absolute_journal, "archive");
+    let checkpoints = sibling_directory(&absolute_journal, "checkpoints");
+
+    assert_eq!(
+        control.dispatch_native("deferred", dispatch()),
+        Err(Error::CapacityExceeded)
+    );
+    assert_eq!(control.native_record("deferred"), Some(&reserved));
+    assert_eq!(read_locked_journal(&control.file), before);
+    assert_eq!(control.native.checkpoint_generation, 0);
+    assert!(!archive.exists());
+    assert!(!checkpoints.exists());
+
+    control.compact_native_journal().unwrap();
+    assert_eq!(control.native.checkpoint_generation, 1);
+    assert!(control.file.metadata().unwrap().len() < unfunded_boundary);
+    assert_eq!(control.native_record("deferred"), Some(&reserved));
+    let dispatched = control.dispatch_native("deferred", dispatch()).unwrap();
+    assert_eq!(dispatched.state, NativeReservationState::Dispatching);
+    drop(control);
+
+    let control = DurableInferenceControl::open(&path, 4).unwrap();
+    assert_eq!(control.native_record("deferred"), Some(&dispatched));
+    assert_eq!(control.native.active_reservations, 1);
+    drop(control);
+    std::fs::remove_file(path).unwrap();
+    std::fs::remove_dir_all(archive).unwrap();
+    std::fs::remove_dir_all(checkpoints).unwrap();
+}

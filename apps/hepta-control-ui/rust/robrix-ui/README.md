@@ -6,6 +6,13 @@ Makepad `337566c8b25d47f7e4fff6a202157b65bf183330`. See `UPSTREAM.json` for exac
 source regions, hashes and modifications, and `licenses/ROBRIX-MIT.txt` for the
 copyright/permission notice. No Matrix protocol or SDK implementation is included.
 
+The earlier R3 import source is
+`integration/r3-repairs-and-locks-20261106` at
+`17c6b903a5d5d470b72035f95bb6e087291d7e04`, retained in
+[DISPOSITION.json](DISPOSITION.json). The existing core/web packages,
+authenticated DOM controller and compatibility contracts remain available.
+This provenance does not transfer source qualification or close branch ancestry.
+
 The same Rust widget modules build for native and WASM. Conversation navigation,
 virtual message timeline and composer are primary; Console is an internal tab.
 The Console currently reports its unported operational controls. It does not
@@ -28,6 +35,19 @@ a committed exact tool lock. Cargo cache contents are never patched. It rejects 
 unqualified nightly instead of silently claiming reproducible output. Current
 recorded compile input is nightly `1.101.0-nightly (c36f14571 2026-10-01)`;
 this is a build input record, not host qualification.
+
+Prepare the pinned licensed fonts through the original supported entry:
+
+```sh
+python3 tools/prepare-fonts.py
+python3 tools/run-desktop.py --offline
+```
+
+The original graphics-free package selection is also available directly:
+
+```sh
+rustup run 1.99.0 just --justfile ../../justfile test --locked --manifest-path ../apps/hepta-control-ui/rust/Cargo.toml --config-file ../apps/hepta-control-ui/rust/.config/nextest.toml -p hepta-robrix-ui --no-default-features --lib --retries 0
+```
 
 Native development: `python3 tools/run-desktop.py --offline` from the application
 directory uses Rust 1.99.0 and a per-invocation source/resource tree after font

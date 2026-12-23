@@ -12,7 +12,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const generated = join(root, 'rust/target/robrix-build');
-const target = join(generated, 'workspace/target');
+const target = join(generated, 'source/apps/hepta-control-ui/rust/target');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
 async function filesBelow(path) {
@@ -43,7 +43,7 @@ test('actual parent redraw releases child guards and defers draw-generated actio
   const manifest = JSON.parse(manifestBytes);
   assert.equal(manifest.packagerSource, provenance.makepad.revision);
   assert.equal(manifest.upstream.makepad.revision, provenance.makepad.revision);
-  const lock = await readFile(join(generated, 'workspace/Cargo.lock'));
+  const lock = await readFile(join(generated, 'source/apps/hepta-control-ui/rust/Cargo.lock'));
   assert.equal(sha(lock), manifest.generatedLockSha256, 'SDK build lock changed');
   const widgetPackage = lock.toString().split('[[package]]').filter(block => /name = "makepad-widgets"/.test(block));
   assert.equal(widgetPackage.length, 1);

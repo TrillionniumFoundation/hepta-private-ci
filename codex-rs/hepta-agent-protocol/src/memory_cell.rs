@@ -1,4 +1,6 @@
-//! Closed ingress and snapshot types for opt-in memory decoder jobs.
+//! Closed ingress and snapshot types for explicit opt-in memory decoder jobs.
+//!
+//! These jobs use the existing Agentd control socket.
 
 use serde::Deserialize;
 use serde::Serialize;

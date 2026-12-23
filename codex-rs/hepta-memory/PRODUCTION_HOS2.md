@@ -48,9 +48,25 @@ the insertion guard is 0019, Objective retention is 0020, retirement ACK is 0021
 and Notes fence exclusion is 0022. All 147 required schema objects are checked
 against oracle
 `2b8f272f51d99825f6a2e87ec015215017851bb1c1199b54bbc6d44301ca64b1`.
-The alternative ARM numbering is not a second active chain. Existing databases
-on that lineage require a separately implemented and qualified authorized
-transition; rewriting migration checksums cannot supply one.
+The historical integrated source
+`3115ed9925eecf9556f9933e95e13d63c4e3c83c` used Objective retention at version 18
+and this pre-boundary proof at version 19: 19 migrations and 146 required schema
+objects, with oracle
+`671f11ffb2885d55c549a33a7aeead91f5ba0daf0301026d9ee7790825e314cb`.
+This is retained source provenance, not a current candidate or execution pin.
+
+The alternative ARM numbering is not a second active canonical chain. The
+explicit `CognitiveStore::open_with_legacy_transition` source implementation
+already verifies the independently authenticated Current, retained live
+authority and separate process/lease bindings, and the exact approved original
+18-through-21 ledger/schema identity. It uses descriptor-bound copies, keeps
+the original migration records and data, and retains the completed image before
+its Dirty -> Publishing -> Current acknowledgement. The approved completed
+`Reconciled22` lineage is recognized separately by `cognitive_legacy_lineage.rs`;
+ordinary opening rejects unfinished original prefixes. Unknown or mismatched
+Current, missing images and uncertain acknowledgement remain closed. This
+implementation requires exact-candidate native and host qualification; its
+presence is not a new pass receipt, and rewriting checksums cannot replace it.
 This does not create an automatic production upgrade bypass: the original
 exact-cut recovery entry refuses a store whose schema/migration lineage differs
 from its authenticated current cut. Existing deployments must use their

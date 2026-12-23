@@ -675,3 +675,6 @@ mod previous_recovery_tests;
 mod cancellation_tests;
 #[path = "production_notes_read_fence_tests.rs"]
 mod read_fence_tests;
+
+#[path = "production_notes_legacy_tests.rs"]
+mod legacy_tests;

@@ -19,7 +19,7 @@ pub struct FederationReplayKeyV1<'a> {
 
 /// Typed admission input for an already-authenticated frame. Supplying this raw
 /// value does not itself authenticate a peer or grant host authority.
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Debug)]
 pub struct ReplayAdmissionV1<'a> {
     pub sender_peer_id: &'a StableId,
     pub receiver_peer_id: &'a StableId,

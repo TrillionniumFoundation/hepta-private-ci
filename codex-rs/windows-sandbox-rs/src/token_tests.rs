@@ -97,3 +97,6 @@ fn legacy_workspace_factory_refuses_before_token_creation() -> Result<()> {
     });
     Ok(())
 }
+
+#[path = "token_acl_repair_tests.rs"]
+mod token_acl_repair_tests;

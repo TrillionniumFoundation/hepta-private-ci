@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = process.env.HEPTA_CONTROL_UI_ROOT ?? fileURLToPath(new URL('..', import.meta.url));
-const target = process.env.HEPTA_MAKEPAD_TARGET_PATH ?? join(root, 'rust/target/robrix-build/workspace/target');
+const target = process.env.HEPTA_MAKEPAD_TARGET_PATH ?? join(root, 'rust/target/robrix-build/source/apps/hepta-control-ui/rust/target');
 const { patchMessageMemoryRefresh } = await import(pathToFileURL(join(root, 'tools/emit-static-makepad-bridge.mjs')));
 async function filesBelow(path) {
   const files = [];

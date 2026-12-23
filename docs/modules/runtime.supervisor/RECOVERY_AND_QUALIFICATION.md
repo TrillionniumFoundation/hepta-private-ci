@@ -33,6 +33,10 @@ The agent run root stores `supervisor-restart-budget.json` through the canonical
 
 The main pending deadline is durable data, but recovery derives a new monotonic deadline from wall time. It does not promise identical elapsed delay across clock changes. Controlled process-driver tests and source review do not prove target-host behavior under daemon SIGKILL, filesystem faults or OS process adoption; those execution claims still require their own receipts.
 
+Historical source commits [`de9a048d87d2`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/de9a048d87d2252ae2230784c75a79549d9e1653) and [`f73a1e308dbd`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/f73a1e308dbd00a410d5be6edc30db3a5769f194) introduced the durable main restart behavior tests and tightened crash-boundary ordering. The shared main/companion record and preservation rules were consolidated in [`ba97f175566c`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/ba97f175566cdb0d31b0b5fe034ca0e98d8ba969). These pins identify source provenance, not a new execution receipt.
+
+The controlled-driver qualification observes the durable attempt count, pending state, process count and complete error outcome together with the exact typed notification count. At the default budget and delays it checks four total spawns, one `AutomaticRestartQueued` per admitted automatic attempt, and one `AutomaticRestartBudgetExhausted` at exhaustion. The exhaustion outcome includes an `AgentFault` and a `DriverFault` carrying the same `RestartBudgetExhausted` message. An event alone does not establish a durable claim or healthy recovery.
+
 ## 2. Signed production mutation effect boundary
 
 `apply_production_grant()` has a strict semantic boundary:
@@ -178,8 +182,8 @@ Repository-controlled verification for this change includes at least:
 
 - `restart_policy` unit tests for exponential delay, fixed budget and window reset;
 - `restart_journal` unit tests for durable round-trip and conservative clock rollback handling;
-- `tests/restart_budget.rs` for scheduling, automatic events, backoff and exhaustion with a controlled process driver inside one daemon lifetime;
-- `tests/restart_budget_recovery.rs` for adopted controlled children, consumed attempts across recovery, and the current durable exhausted-state assertions;
+- `tests/restart_budget.rs` for exact durable attempts and pending state, automatic event counts, 250/500/1000 ms backoff, four total spawns and the complete exhaustion fault with a controlled process driver inside one daemon lifetime;
+- `tests/restart_budget_recovery.rs` for the same budget and timing invariants across three daemon recoveries with an admitted release and adopted controlled children, plus the current durable exhausted-state assertions;
 - `tests/signed_intent_recovery.rs` for fail-closed unresolved intent and exact-digest abort terminalization;
 - the existing release-transition, Matrix companion, lease/adoption, daemon protocol and production-authority tests.
 

@@ -40,6 +40,10 @@ pub(crate) use fence::fence_settlement_reference;
 pub(crate) use fence::is_notes_topic;
 pub(crate) use fence::verify_fence_settlement;
 
+#[path = "production_notes_legacy.rs"]
+mod legacy;
+pub(crate) use legacy::legacy_terminal_receipt;
+
 pub const NOTES_REPLACE_TOPIC_V1: &str = "trill.notes.replace.v1";
 pub const NOTES_REQUEST_MAX_BYTES: usize = 8192;
 pub const NOTES_RESPONSE_MAX_BYTES: usize = 2048;

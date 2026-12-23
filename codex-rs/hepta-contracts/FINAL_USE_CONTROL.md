@@ -165,10 +165,8 @@ perform live verification but cannot mutate authority state.
 
 A verified token is rechecked against the **exact current lease record**.
 Replacing a lease invalidates an outstanding token from an older revision.
-After shape, epoch and revocation checks, putting an exactly retained lease
-is a no-op that returns the existing store revision. The expected predecessor
-revision is checked for insertion or replacement. Revocation retry is idempotent
-only for the same lease id, original
+An identical lease put is idempotent only with the original predecessor
+revision. Revocation retry is idempotent only for the same lease id, original
 expected revision and reason digest. The caller never supplies the revocation
 timestamp; the authority clock creates it once and an exact retry returns the
 original receipt.

@@ -445,7 +445,7 @@ fn host_failure_or_substituted_intuition_never_reaches_the_durable_stage() {
 }
 
 #[test]
-fn ledger_conflict_capacity_and_io_uncertainty_cannot_report_learning_recorded() {
+fn ledger_conflict_and_capacity_cannot_report_learning_recorded() {
     let fixture = Fixture::new();
     let temp = tempfile::tempdir().unwrap();
     let path = temp.path().join("ledger");

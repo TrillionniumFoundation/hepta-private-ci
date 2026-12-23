@@ -577,6 +577,8 @@ The existing authenticated wrapper, complete owner cut, final-use revalidation, 
 
 The supervisor supplies the owner identity/generation and existing memory store. Stop new admissions before owner drain; an App Server interruption acknowledgement alone is not terminal task completion.
 
+The local control capability endpoint advertises the additive run lifecycle surface. On Unix, SIGINT and SIGTERM begin the same drain sequence; a supervisor Draining observation also closes run admission before teardown. Terminal observation remains available to an unfenced Running or Draining generation during the bounded drain/reconciliation window.
+
 Current operating and state-format references:
 
 - [codex-rs/hepta-agentd/src/main.rs](../../../codex-rs/hepta-agentd/src/main.rs).
