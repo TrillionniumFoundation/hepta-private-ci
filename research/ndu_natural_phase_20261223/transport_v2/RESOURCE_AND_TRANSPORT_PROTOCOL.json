@@ -1,0 +1,128 @@
+{
+  "schema": "natural-private600-transport-protocol-v2",
+  "status": "prospective_source_and_synthetic_checks_only",
+  "execution_authorized": false,
+  "science": {
+    "frozen_core_files": 21,
+    "frozen_core_bytes": 182756,
+    "source_snapshot_sha256": "cae065951c9e915448a5077bee0fd6491c6d45ccbf73d6da6e1ddb9327d55a64",
+    "unchanged_function": "run_worker.run",
+    "original_desktop_main_and_4GiB_cgroup_guard_unchanged": true,
+    "original_generator_codec_policy_advance_gradient_gate_and_four_rounds_unchanged": true,
+    "pilot_train_contexts": 8,
+    "pilot_updates": 0,
+    "pilot_eval_semantic_reads": 0,
+    "pilot_actual_trees": 8,
+    "pilot_full_active_gradient_coordinates": 827147
+  },
+  "resource": {
+    "profile": "private-ml-cpu600-as16g-art96m-v1",
+    "contract_sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625",
+    "protocol_source_sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
+    "remote_runner_sha256": "80b94654b31fb659a1468f4ffa634ce31f99f13308275684da6c0ed74fa37171",
+    "wall_seconds": 600,
+    "cooperative_science_seconds": 576,
+    "RLIMIT_CPU": [
+      550,
+      560
+    ],
+    "RLIMIT_AS": [
+      17179869184,
+      17179869184
+    ],
+    "RLIMIT_FSIZE": [
+      4194304,
+      4194304
+    ],
+    "RLIMIT_NOFILE": [
+      64,
+      64
+    ],
+    "RLIMIT_CORE": [
+      0,
+      0
+    ],
+    "affinity_count": 1,
+    "nice_min": 15,
+    "cgroup_enforced": false,
+    "aggregate_physical_RAM_or_CPU_quota_claimed": false,
+    "lower_existing_limits_allowed": true,
+    "actual_rlimits_must_equal_native_receipt": true,
+    "observed_storage_min_bytes": 1073741824,
+    "storage_reservation_claimed": false
+  },
+  "environment": {
+    "actual_qualification_required": true,
+    "qualified_artifact_sha256": null,
+    "qualified_audit_sha256": null,
+    "expected_profile_python": "3.13.18",
+    "expected_profile_torch": "2.14.1+cpu",
+    "four_actual_versions_and_module_entry_sha_must_match_qualification": true,
+    "whole_package_or_native_library_identity_claimed": false
+  },
+  "bank": {
+    "files": 295,
+    "bytes": 2766359,
+    "manifest_sha256": "c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc",
+    "original_result_sha256": "bc52939f7ee6257b274f58c6ac0300210ba2883e06c85ce6b6a440b7c610b7c3",
+    "new_transport_name": "natural-bank.zip",
+    "new_transport_sha256": null,
+    "max_transport_bytes": 4194304,
+    "license_label_must_be_source_grounded": true,
+    "hash_only_all_files_before_semantic_split_selection": true,
+    "original_durable_bank_and_receipts_retained": true,
+    "private_input_root": "native environment plus before attestation; sibling of work",
+    "raw_media_and_embeddings_publication_authorized": false
+  },
+  "output": {
+    "raw_cap_bytes": 95944704,
+    "raw_finalization_reserve_bytes": 3145728,
+    "zip_cap_bytes": 98041856,
+    "zip_header_reserve_bytes": 2097152,
+    "max_files": 4500,
+    "max_ascii_name_bytes": 128,
+    "max_nonseek_header_bytes": 1566022,
+    "volume_count": 24,
+    "volume_file_cap_bytes": 4194304,
+    "streamed_from_first_byte": true,
+    "oversize_intermediate_zip_forbidden": true,
+    "unused_volumes_zero_bytes_with_explicit_empty_sha": true,
+    "declared_artifacts": 28,
+    "native_attestation_slots": 2,
+    "small_receipt_cap_bytes": 65536,
+    "provider_logs_retained_separately": true,
+    "planned_log_reserve_bytes": 2097152,
+    "native_per_log_cap_bytes": 8388608,
+    "aggregate_including_actual_provider_logs_cap_bytes": 100663296,
+    "collect_max_bytes": 100663296,
+    "complete_stopped_native_attestations_and_archive_gate_before_collect": true,
+    "missing_or_oversize_prefix_keeps_same_owned_runtime": true,
+    "automatic_reexecution_forbidden": true,
+    "hard_kill_before_finalization_does_not_imply_complete_collection": true,
+    "static_budget_details": "STATIC_RESOURCE_ESTIMATE_V2.json"
+  },
+  "next_gate": [
+    "complete real Colab Torch execution and independent artifact audit",
+    "bind exact actual imported environment",
+    "build and verify one new private bank transport preserving all 295 originals",
+    "freeze generated entry/config/private manifest/declared names",
+    "single explicitly authorized pilot",
+    "retain all originals and logs, pass full precollect gate, then collect/release",
+    "evaluate measured train-only cost before any three-arm training authorization"
+  ],
+  "retention": {
+    "default_hold_runtime": true,
+    "full_original_exception_stderr_required": true,
+    "exception_groups_unabridged": true,
+    "full_before_and_after_source_bank_entry_environment_identities": true,
+    "failed_science_also_runs_complete_postcheck": true,
+    "partial_observations_preserved": true,
+    "bank_complete_identity_sha256": "ae5eff9d3f0be8ec807b51943249938aaedfa6fce66a9c6dd457efb808bfdc3b",
+    "identity_before_file": "identity_before.json",
+    "final_identity_proof_file": "identity_checks.json",
+    "identity_proof_cap_bytes": 262144,
+    "changed_unreadable_or_incomplete_postcheck_blocks_ordinary_collect": true,
+    "after_environment_location": "identity_checks.json: after.environment",
+    "exception_capture_failure_blocks_ordinary_collect": true
+  }
+}
