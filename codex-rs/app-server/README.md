@@ -2739,3 +2739,19 @@ background behavior after a connection closes; connection IDs do not establish a
 lease. The owner remains responsible for current consent and revocation. Fixed errors
 protect the import progress/analytics path; this interface does not change the process's
 panic hook or claim to suppress its stderr.
+
+### Graceful shutdown for Rust embedders
+
+Rust embedders can supply an `AppServerDrainHandle` through
+`AppServerRuntimeOptions.graceful_drain`. `request_drain()` requests shutdown;
+zero running turns and a cancellation request do not acknowledge owner release.
+The original server future sets `drained()` and then `completed()` only after
+successful processor cleanup and successful joins of its outbound, telemetry and
+transport tasks. Forced shutdown, failed cleanup and failed joins leave both
+acknowledgements false.
+
+Dropping or aborting the server future requests cancellation of the tasks it owns.
+That request is asynchronous and does not report successful drain or completion.
+An embedder reclaiming resources after cancellation must independently observe
+their owner release. Cloned drain handles retain the same lifetime identity; a
+separate handle with equal counters represents a different owner.
