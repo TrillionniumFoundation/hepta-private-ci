@@ -1,6 +1,6 @@
 {
-  "schema": "ndu-five-action-hia-integer-prospective-v1",
-  "status": "SOURCE_ONLY_NO_HIA_IMPORT_BUILD_OR_EXECUTION",
+  "schema": "ndu-five-action-hia-integer-prospective-v2",
+  "status": "SOURCE_ONLY_CORRECTION_AFTER_RETAINED_FIRST_UNKNOWN",
   "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
   "source_quantization_manifest_sha256": "b5f856430ffbe253da5530ea499ddad1820463833792ce02b33fd38b86ca94f2",
   "original_integer_kernel_sha256": "090c0cc804cf423e6b55f9022e46814a0807093b316bc63c6f8a4331ff3b0f98",
@@ -27,8 +27,8 @@
   "functions_per_program": 1,
   "blocks_per_program": 1,
   "allocation_or_foreign_memory": false,
-  "prescribed_contexts": 2,
-  "prescribed_imports": 2,
+  "prescribed_contexts": 1,
+  "prescribed_imports": 1,
   "prescribed_builds": 2,
   "prescribed_pair_evaluations": 1,
   "global_slot_adoptions": 0,
@@ -98,5 +98,14 @@
     "Global slot deployment",
     "Neural training or multimodal generalization",
     "Complete language or hardware ISA soundness"
-  ]
+  ],
+  "reused_baseline_program": {
+    "id": "a-cd308f8a407a4534868882f893c3dbd8",
+    "sha256": "402ac5e8b7584a52ffa258742b4afb0b058bd6cf01cc69d18155098d733b1690",
+    "uri": "hia://artifacts/aa5c12a2912f42dc909ff89e017809b4"
+  },
+  "source_change": "Only candidate module header aligned to the frozen baseline module; operation words, signatures, types, guards, workload and objective unchanged.",
+  "original_v1_manifest_sha256": "fe98c185a879e8bc8cea2a6851d6aac04dab4c4edde31ca62fbf0d827e1204a7",
+  "original_first_equivalence": "unknown; structural skeleton retained different module names; no SMT obligations issued.",
+  "new_profile_is_not_a_relabelled_first_attempt": true
 }
