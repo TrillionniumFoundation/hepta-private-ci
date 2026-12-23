@@ -181,6 +181,15 @@ class ValidationTests(unittest.TestCase):
         log.write_text("Summary: 1 test run, 1 passed, 2 skipped\n")
         with self.assertRaises(ValueError):
             validate.junit_result(report, log)
+        for count in (0, 2):
+            with self.subTest(colored_skip_count=count):
+                log.write_text("Summary: 1 test run, 1 passed, "
+                               f"\x1b[1m{count}\x1b[0m \x1b[33;1mskipped\x1b[0m\n")
+                if count:
+                    with self.assertRaisesRegex(ValueError, "reported skipped tests"):
+                        validate.junit_result(report, log)
+                else:
+                    self.assertEqual(validate.junit_result(report, log)["tests"], 1)
 
     def make_manifest(self):
         repo = self.root / "repo"
