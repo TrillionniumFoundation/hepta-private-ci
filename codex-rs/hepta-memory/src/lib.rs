@@ -48,8 +48,10 @@ mod shadow_advisory;
 mod shadow_model_runtime;
 mod shared_experience;
 
+pub use shared_experience::MAX_SHARED_EXPERIENCE_READBACK_BYTES_V1;
 pub use shared_experience::SharedExperienceGrantV1;
 pub use shared_experience::SharedExperiencePurposeV1;
+pub use shared_experience::SharedExperienceReadbackV1;
 pub use shared_experience::SharedExperienceUseV1;
 
 pub use lane_c_snapshot::CognitiveOwnerFrontiers;
