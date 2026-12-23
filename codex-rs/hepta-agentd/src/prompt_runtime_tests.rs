@@ -575,11 +575,16 @@ fn with_retained_prompt_pipeline_fixture<T>(
         &Path,
     ) -> T,
 ) -> (T, tempfile::TempDir) {
-    with_retained_prompt_pipeline_fixture_for_objective(digest("objective:agentd-product"), case)
+    with_retained_prompt_pipeline_fixture_for_objective(
+        digest("objective:agentd-product"),
+        /*use_wall_clock*/ false,
+        case,
+    )
 }
 
 fn with_retained_prompt_pipeline_fixture_for_objective<T>(
     objective_digest: Digest32,
+    use_wall_clock: bool,
     case: impl FnOnce(
         &AgentdPromptPipelineOwner,
         &SelectedPromptPortfolioV1,
@@ -746,7 +751,9 @@ fn with_retained_prompt_pipeline_fixture_for_objective<T>(
             .unwrap_or_else(|error| panic!("register realization: {error}"));
     }
 
-    let logical_now = 100_u64;
+    // The canonical runner revalidates against SystemTime. Its fixture must
+    // enumerate, expire, exercise, and compile on that same clock.
+    let logical_now = if use_wall_clock { wall_now } else { 100 };
     let candidates = pipeline
         .enumerate_candidates(PromptEnumerationRequestV1 {
             set_id: id("enumeration:agentd-product"),
@@ -923,6 +930,7 @@ pub(crate) fn canonical_prompt_fixture(
     let ((portfolio, exercise, request), directory) =
         with_retained_prompt_pipeline_fixture_for_objective(
             objective_digest,
+            /*use_wall_clock*/ true,
             |_, portfolio, exercise, request, _, _, _| {
                 (portfolio.clone(), exercise.clone(), request)
             },
