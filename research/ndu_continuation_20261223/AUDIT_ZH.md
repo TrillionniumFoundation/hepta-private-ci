@@ -19,7 +19,7 @@
 | 当前 main | `17568f4011b1947a3731dbc764689244b6ef0ac5` | Hepta 原生运行时、Neuron、NDU 有界接口、表格学习与资格设施；少量 v6 continuation 参考 |
 | 主要研究分支 `research/ndu-portfolio-native-20261219-1786` | `0da0c244afc878464e9e68d2667eeb763213cf32` | `experiments/multimodal_output_portfolio` 下 6,495 个路径，包含 physical portfolio、有限风险过滤与控制论证 |
 | 原本地整合研究快照 | `c11481263abbf48c01b4b5ae5c928df5b2810f0b` | `research/ndu_completion_20261219` 下 1,985 个路径，包含一般递归、资源控制、真实文本实验、joint digits、原生/HIA 验证与未决问题 |
-| 自然媒体与 PyAV 后继 | `27025a1e2a3e6f0f7211a5a7e870290792e5ee85` | 完整16视频 V10 assembly 证据、P4真实解码错误及 side-data 修复；新 P16 仍按独立运行验收 |
+| 自然媒体与 PyAV 后继 | `27025a1e2a3e6f0f7211a5a7e870290792e5ee85` | 完整16视频 V10 assembly 证据、P4真实解码错误及 side-data 修复；本轮新 P16 已完成并独立检查，E64另行执行 |
 
 上述两个大型研究目录包不以相同包体出现在当前 main。这一事实来自 Git 树比较，不能自动推出每一个研究分支 Rust 修改都未合入；逐提交祖先关系和发布合并应由独立整合审阅判断。当前独立 clone 为稀疏/按需取 blob 的工作树，因此不存在于当前磁盘目录不等于不存在于 Git 树；本审计主要用 `git show <commit>:<path>` 读取精确版本。
 
@@ -83,7 +83,9 @@
 
 后续精确分支表明16个原视频已完成 V10 assembly，共1,956,384,776字节，不能再把它们写成尚未下载。本轮重新核对16份完整文件 SHA，以及445份依赖元数据共5,728,332字节；39个包的 METADATA/WHEEL/RECORD 和 av、NumPy、Pillow 的84份原生文件也已核对。该核验是当前安装与保留记录的身份一致性，不是独立 publisher wheel 证明，也没有替代真实 ABI 导入与解码。[当前准入](../ndu_natural_p16_20261223/evidence/current_admission.json)、[独立复核](../ndu_natural_p16_20261223/evidence/root_current_admission_review.json)。
 
-旧 P4 在第一份 context 中因 PyAV19 的 side_data 迭代返回 Type 而失败，实际完成 context 为零、encoder forward 为零。新候选只将相关遍历改为原序的 `side_data[:]`，并恢复与 V10 assembly 相容的原 prepare；旧失败和原件完整保留。11份新源已上传并全 SHA 读回，P16 的执行绑定另行公开，必须收齐16 contexts与全部128份 clean/damaged 四媒体输出才能关闭准备子项。它本身不执行 encoder，也不代表自然四模态学习已完成。[候选与执行前审阅](../ndu_natural_p16_20261223/evidence/PREEXECUTION_REVIEW.json)。
+旧 P4 在第一份 context 中因 PyAV19 的 side_data 迭代返回 Type 而失败，实际完成 context 为零、encoder forward 为零。新候选仅把该遍历改为保留原序的 `side_data[:]`，并恢复与 V10 assembly 相容的原 prepare；旧失败完整保留。11份新源及执行绑定在运行前公开核准，本轮单次 P16 已 succeeded、exit 0，收齐16 contexts、128份 clean/damaged 四媒体、16份轨迹及全部152原件，共2,115,973字节。实际墙钟61.397237秒、CPU58.702226秒、RSS高水位117,899,264字节。独立标准库核验首次通过128媒体格式、64损坏关系、80视频查询和256,000音频插值坐标；未重新解码原视频，也未重算未保存的原PCM值。[公开数值汇总](../ndu_natural_p16_20261223/evidence/P16_STATUS_SUMMARY.json)。
+
+P16准备子项已经完成，encoder forward仍为零，E64用原五科学源、当前P manifest/result和冻结资产另行执行。[E64源码与资源协议](../ndu_natural_p16_20261223/E64_PROTOCOL.json)、[最终执行前读回](../ndu_natural_p16_20261223/evidence/e64_readiness/final_preexecution_readback.json)。仓库经连接器确认是public；媒体包及逐context来源记录尚待具体公开授权，完整私有原件保留。公开的数值摘要不把文件披露或四模态学习记为已完成。
 
 ## 5. 已恢复的真实 joint digits 证据
 
@@ -229,7 +231,7 @@ HIA 适合先承接有明确输入/输出/成本的控制核：dot product、预
 | 主线整合与回归 | 研究包和 main 边界明确；历史报告还保留超时及后继验证未决 | 对准备合入的精确提交跑必要 gate；不能以部分 fixture 修复重分类旧 suite 失败/超时 |
 | 远端旧请求历史状态 | c114 记录过 v4 原 T4 请求历史效果、checkpoint、费用、释放未知 | 由原请求权威回执闭合历史；新实验成功不能替旧请求补造终态 |
 | HIA 全模型接入 | 新整数核已真实编译、独立验证、V1/V2 回放；已在 1080 条 V2 真实生成中逐步选择动作，浮点头和模型仍为 NumPy | 明确需要移植的算子、张量/自动微分能力和一致性；不能以已闭合控制接入推断整模型原生 |
-| Encoder 初值与细胞联合学习 | 全坐标/VJP与离散界通过；三seed×三臂真实训练及独立分析完成，可训练phase比固定phase的G均值高0.001695574，但低于MLP 0.001288884 | 改进表示/训练与实际成本，带反馈的长期状态、可变预算控制及新任务确认；[全部训练结果](../ndu_hcsn_bridge_20261223/TRAINING_RESULTS_ZH.md) |
+| Encoder 初值与细胞联合学习 | 全坐标/VJP与离散界通过；九组真实训练的可训练phase比固定phase的G均值高0.001695574，但低于MLP 0.001288884；批量forward本地48实际/16边界用例及独立数组核验通过 | 分别验证批量forward性能与批量VJP/训练成本；带反馈长期状态、可变预算和新任务确认；[全部训练结果](../ndu_hcsn_bridge_20261223/TRAINING_RESULTS_ZH.md) |
 | 泛化与性能 | 未用官方分区确认完成；五组匹配性能已核：预备动态比 raw 快 7.40 倍，仍慢于静态，HIA 有额外开销 | writer 聚类及重新训练/跨任务统计，完整内存/能耗/经济费用及新设备的端到端收益 |
 
 这张表定义剩余工作的证据要求。理论成立、代码存在、测试通过、效果获益、主线发布与产品运行是不同层级，不能用其中一项替代另一项。

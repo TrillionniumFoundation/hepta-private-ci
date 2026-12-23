@@ -1,6 +1,6 @@
 # 从当前初值桥接到真实四模态生成的接线位置
 
-本稿区分可复用的实际模块、仍缺的执行证据与需要新资格的接口。当前 digits 初值桥接及其梯度资格已经执行；本稿没有启动旧媒体恢复作业，没有生成新的 64-bank，也没有把四模态训练记为完成。
+本稿区分可复用的实际模块、仍缺的执行证据与需要新资格的接口。当前 digits 初值桥接、梯度资格及九组真实三臂训练已经完成；新的自然 P16 已实际成功并完整收件。E64 与四模态联合训练仍未完成，没有启动或重放旧的未知媒体作业。
 
 ## 受审来源
 
@@ -69,15 +69,17 @@ z_T=(\operatorname{flatten}(s_T)+0.2)/0.1.
 
 ## 下一项可运行工作及前置缺口
 
-当前 digits 三臂联合训练使用 1078 个真实训练输入，比较直接 MLP、冻结 phase body、训练 phase body。实际 Colab train-only 成本 pilot 已完成，正式四 epoch／32 batch／三 seed × 三臂协议已冻结，单次完整训练获得派发 GO；此处尚未记录其结果。这一步直接检查全局终端 G 对 encoder 初值和合法动力学参数的联合训练及该真实任务上的效果。
+当前 digits 三臂联合训练使用 1078 个真实训练输入，比较直接 MLP、冻结 phase body、训练 phase body。Colab 已按冻结的四 epoch／32 batch／三 seed × 三臂完成九组训练和 45 个检查点，独立分析核对逐行 G／MSE／正确数字概率误差为零。可训练 phase 相对冻结 phase 的平均 G 增量为 **+0.001695574262**，相对直接 MLP 为 **−0.001288883536**；三个 seed 对 MLP 的符号并不一致。实际 workload 304.847 秒，没有将 phase 实现的 Python 逐样本成本排除。完整结果见 [TRAINING_RESULTS_ZH.md](TRAINING_RESULTS_ZH.md)。这证明真实联合目标可回传并更新 encoder、合法 body 参数和两个输出头；本实验没有证明相对 MLP 的净收益，也没有把开发集结果当新独立确认。
 
 要把同一问题放到现成四模态头，下一项数据前置工作是完成原 P/E bank 合同。受审快照中已接收 15 个模型资产共 `1,525,810,627` 字节和 first12 前向结果；完整 64-bank、实际四模态训练及生成策略收益仍标为开放。P 要求 16 份原视频完整身份共 `1,956,384,776` 字节，按固定参与者划分 8 train／8 eval，并保留原媒体窗口与损坏规则。P 的输出上限是 4 MiB／152 文件，E 的上限是 8 MiB／295 文件；不能用假字幕、替换缺音轨或重复一份 embedding 补齐 bank。
 
 当完整 bank 的原件、来源和 64 次实际 encoder 输出被接收后，才冻结新的四模态初值桥接资格与联合训练协议。先做真实 adapter→phase→四头的有限差分／VJP、实际 codec 输出与梯度范围检查，再运行固定预算的原网络、冻结 phase、训练 phase 对照。此前已存在的有限树、first12 重复前向或 generic Bellman 验证都不能代替这项自然媒体实验。
 
+原 E64 worker 使用 `torch.inference_mode()`，保存冻结预训练模型的 4×768 输出。因此基于该 bank 的 adapter→phase→四头训练，只会把梯度传到 adapter 和后续合法参数；它不会更新产生 bank 的预训练 encoder 权重。若要联合训练那个 encoder，必须另行接通在线实际 forward／autograd，保存其计算图并计入模型与激活内存，不能将离线向量当作仍连接原神经网的张量。
+
 这条接线保持了原始目标的主要结构：encoder 给出神经动态初值，全局终端目标回传至初值和合法动态参数；后续动态 portfolio 决策还需依可观察状态、真实动作动力学和完整费用另行接入。自然数据规模、完整递归 NDU、可变预算控制及全模态泛化仍分别保留其尚未完成的验收。
 
-## 较新分支的真实进度：原件已齐，新的 P/E 尚未完成
+## 较新分支的真实进度：新的 P16 已收齐，E64 仍待独立执行
 
 上文的四模态模块审计固定于 `0da0c244`，不能把其旧 blocker 快照当作当前全部分支的状态。本轮继续按明确叶路径检查了 main 与六个相关研究分支的树，发现 `fix/ndu-pyav19-side-data-20261219-1786` 的 **`27025a1e2a3e6f0f7211a5a7e870290792e5ee85`** 已保存更完整的原视频组装和 P4 失败证据；这不是 main 已合并能力，也不是所有数千分支内容都已逐文件审阅。
 
@@ -85,15 +87,15 @@ z_T=(\operatorname{flatten}(s_T)+0.2)/0.1.
 |---|---|---|
 | EPIC16 完整原视频 | `fixed_input_extents_v1/assembly_epic16_v10/actual/files/receipt.json`：16 份、1,956,384,776 字节，正常终态成功，完整 SHA256／Git／发布者 MD5；receipt SHA256 `43d9947105d0be86be980422ed2582a0ef265a4e873912575b562d774ac51093` | 当前文件不可变租约、媒体解码与 P/E 成功 |
 | V10 独立元数据审阅 | 同目录 `actual/independent/DELIVERY.json` 与 `V10_ASSEMBLY_ACTUAL_INDEPENDENT_PEER_ZH.md`，5,004 项有效检查 | 独审自己重新读取 1.96 GB 视频、P 准入 |
-| 当前原视频缓存 | 本轮对回执的 16 个确切文件使用正常只读 `file_info` 重新计算全文件 SHA256；全部大小／SHA 与 V10 一致 | 未来文件不变、当前完整 decoder 环境和 445 路径元数据图已重核 |
+| 当前原视频缓存与环境 | 16 份全 SHA256、445 路径 metadata、39 包版本与完整 RECORD，以及 84 份相关原生库已重核；新的 P 又在实际解码前后核原视频身份 | 未来不可变租约、全部包所有代码或 wheel 发布者独立认证 |
 | 原 P4 | 已只读收取权威失败终态与原 `result.json`，exit 1、0 context；16 份完整哈希之后在首个 `chosen.side_data` 遍历报 `AttributeError` | 已完成自然 P16、旧失败能被改记成功 |
-| PyAV 19 修正 | 27025 的 `natural_encoder_bank_assembly_v2/epic_media_windows.py` 改用完整位置切片，SHA256 `abab7d58aace1dd9906735620c7b22a5beecb873766bf6f6fbfcc325b359e6e0` | 同目录的旧 `prepare_epic16.py` 自动兼容 V10 原件；native 修正已完整跑过 |
+| PyAV 19 修正 | 27025 的 `epic_media_windows.py` 使用完整位置切片，SHA256 `abab7d58aace1dd9906735620c7b22a5beecb873766bf6f6fbfcc325b359e6e0`；本轮与真实 V10 入口接合后，16 个上下文 native 解码已完成 | 旧同名 V2 prepare 自动兼容 V10；E64 或训练已经完成 |
 | first12 小包 | 本轮取得 211,272 字节 `encoder_bundle.zip`（SHA256 `dd872a5759bff4989e279e5ed537f09f3323d175596ce77f19b34bbd90ed9e3a`），逐 13 个 manifest 成员核大小、SHA 和 Git blob | 两个固定资格样例的 12 次实际前向可以代替 16 个自然上下文的 64 次编码 |
 
 原 P4 实际使用的是 `epic16_P_v10_prepared/STAGING_CREATE_BUNDLE.json` 内的 **V10** 入口，SHA256 `e7127660ebcacf0269cb15bfc654613e4bfc4dab8bcf4348613bb1373bb036e3`；修正目录同名入口仍只接受旧 V2。把这两份目录直接混用会在原件身份检查处失败，不能通过删掉 guard 解决。
 
-本轮已经在独立目录 [ndu_natural_p16_20261223](../ndu_natural_p16_20261223/README_ZH.md) 实施可复建接合：恢复并逐字节核全 11 份 V10 staging，保留 V10 prepare 与其他四份原科学源码，仅在 windows 中加入已经发布的 `[:]`；新 manifest 为 `2f83386a2f486018be1b793da901604d87f682502c4fbd418cab38556ebd1b4b`。新 launcher 限 P、绑定新目录／新请求，保留原 4 GiB／单 CPU／600 秒及 8 MiB metadata、4 MiB／152 文件输出限制。
+本轮已经在独立目录 [ndu_natural_p16_20261223](../ndu_natural_p16_20261223/README_ZH.md) 实施可复建接合：恢复并逐字节核全 11 份 V10 staging，保留 V10 prepare 等四份科学源码的原字节，只在第五份 windows 中加入已经发布的 `[:]`；新 manifest 为 `2f83386a2f486018be1b793da901604d87f682502c4fbd418cab38556ebd1b4b`。新 launcher 限 P、绑定新目录／新请求，保留原 4 GiB／单 CPU／600 秒及 8 MiB metadata、4 MiB／152 文件输出限制。
 
-45 项本地源码资格已通过，包括完整闭包、原 bootstrap、拒绝未登记源码改动及重复 SideData 次序。该资格没有执行 native PyAV、解码原视频或启动 E。完整发布 URL／16 份当前内容身份见其 `NATURAL_INPUTS.json` 与脱敏 cache receipt；当前环境／原生二进制和完整 metadata 图仍待正常复核后，执行一次新的 P16 并完整收取原件。这将关闭真实的数据准备缺口，而不是重建有限 toy 或再次验证已有 generic Bellman。
+45 项本地源码资格通过之后，本轮完成独立来源／资源审阅，并单次实际执行新的 P16：succeeded、exit 0、16 个上下文、128 份媒体与 16 份轨迹，encoder forward 为零。全部 152 原件共 2,115,973 字节已收齐并核传输、目录集合及逐文件 SHA；实际总墙钟 61.397237 秒，CPU 58.702226 秒，进程 RSS 高水位 117,899,264 字节。独立标准库检查首次通过 canonical 媒体、64 个损坏关系、80 视频查询及 256,000 音频插值坐标，范围不包括重新解码原视频／重算未保存 PCM。完整私有原 ZIP 与 149 原字节拟公开子集的身份明确区分。该媒体／逐上下文来源候选尚未取得公开授权，仍只保留在工作区与原主机；目前已发布的只有 [P16 数值状态汇总](../ndu_natural_p16_20261223/evidence/P16_STATUS_SUMMARY.json)，没有发布媒体原件。真实 P 数据准备已完成；E64 需要按本次 P 的 manifest／result 绑定，再独立核模型资产、真实 Transformer 源和内存／时间准入。
 
-另一个较新分支 `research/ndu-completion-control-20261219-ec2b` 的 `430ce8d8f1b483be1fb35d45d4b8e94b3d5e6c50` 也没有提供可直接替换这一步的已训全模态 backbone：`four_modal_backbone_20261222/STATUS_ZH.md` 是来源审阅，`omni_checkpoint_assets_results_20261221` 的通过指小资产／header 获取、完整 tensor 下载仍为零，而 `omni_fulltext_r7_model_results_20261222` 保存的是未到 ready 的实际 native 文件归属失败。不能把这些 metadata／资源资格的成功字样写成权重加载、四模态 forward 或联合训练成功。
+另一个较新分支 `research/ndu-completion-control-20261219-ec2b` 的 `430ce8d8f1b483be1fb35d45d4b8e94b3d5e6c50` 也没有提供可直接替换这一步的已训全模态 backbone。该分支 `research/ndu_completion_20261219/` 下的 `four_modal_backbone_20261222/STATUS_ZH.md` 是来源审阅，`omni_checkpoint_assets_results_20261221` 的通过指小资产／header 获取、完整 tensor 下载仍为零，而 `omni_fulltext_r7_model_results_20261222` 保存的是未到 ready 的实际 native 文件归属失败。不能把这些 metadata／资源资格的成功字样写成权重加载、四模态 forward 或联合训练成功。

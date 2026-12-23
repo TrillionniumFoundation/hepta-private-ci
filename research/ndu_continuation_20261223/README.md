@@ -11,6 +11,7 @@ values that improve generated content enough to pay for the controller.
 | [FRAMEWORK_ZH.md](FRAMEWORK_ZH.md) | Encoder initial conditions, neuron dynamics, recursive NDU, physical portfolio actions, conditional Merton solutions, training and inference |
 | [NDU_POLICY_REGULARIZATION_ZH.md](NDU_POLICY_REGULARIZATION_ZH.md) | Finite-action risk recursion, pathwise log-policy costs, exact softmax/Rényi identity, and the distinct external-KL objective |
 | [NDU_CRITIC_PROPAGATION_ZH.md](NDU_CRITIC_PROPAGATION_ZH.md) | Action-span critic errors, a quadratic softmax loss bound, finite-budget paths and the exact risk-distorted weighting |
+| [NDU_GENERATOR_GRADIENT_ZH.md](NDU_GENERATOR_GRADIENT_ZH.md) | Risk-recursive credit to encoder states, generator dynamics and token probabilities; exact and nonoptimal actor derivatives, prior dependence and the risk-neutral limit |
 | [AUDIT_ZH.md](AUDIT_ZH.md) | Full main-tree inventory and focused implementation/evidence audit, with exact main/research snapshots |
 | [RESULTS_ZH.md](RESULTS_ZH.md) | Original and new negative/positive results, sample-versus-expectation distinction, HIA execution and remaining acceptance conditions |
 | [METHOD.md](METHOD.md) | Frozen-generator continuation fitting, split discipline, single-path execution and cost accounting |
@@ -21,6 +22,8 @@ values that improve generated content enough to pay for the controller.
 | [Initial-state bridge](../ndu_hcsn_bridge_20261223/DESIGN_ZH.md) | Encoder-to-phase-to-head gradients, fixed-step state bound and three-arm training protocol |
 | [Nine-run training results](../ndu_hcsn_bridge_20261223/TRAINING_RESULTS_ZH.md) | Complete encoder/phase/head training: positive trainable-versus-fixed result, negative mean versus MLP, actual costs and independent checks |
 | [Phase state representation](../ndu_hcsn_bridge_20261223/INVERTIBILITY_AND_REPRESENTATION_ZH.md) | A real-arithmetic discrete inverse bound and its implications for encoder information, parameter identifiability and training comparisons |
+| [Batched phase forward](../ndu_hcsn_vectorized_20261223/README_ZH.md) | Complete-trace local numerical qualification, independent byte/array audit and separately frozen paired Colab benchmark |
+| [Natural-media preparation status](../ndu_natural_p16_20261223/evidence/P16_STATUS_SUMMARY.json) | Aggregate P16 completion and audit counts; original media and per-context provenance remain private pending specific publication authorization |
 
 ## Evidence and version boundaries
 
