@@ -1,0 +1,65 @@
+{
+  "additional_verification_computation": {
+    "bigint_checks": 2304,
+    "exact_quantization_checks": 4608,
+    "independent_f64_gradient_calls": 24,
+    "independent_f64_rows": 9216,
+    "independent_owner_gradient_calls": 48,
+    "independent_owner_rows": 9216,
+    "model_backward_calls": 0,
+    "model_forward_calls": 0,
+    "native_execution_calls": 0,
+    "terminal_gradient_calls": 2,
+    "terminal_gradient_rows": 768,
+    "torch_module_calls": 0
+  },
+  "argv": [
+    "/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/source/verify_closedloop.py",
+    "--inputs",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/inputs",
+    "--owner-source",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/owner_source",
+    "--native",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-q32-c365e1a1-native-v1/merge_q32.native.so",
+    "--freeze",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/FROZEN.json",
+    "--go-commit",
+    "09d01ad6464d1ea65aadff68b95440113851c487",
+    "--run",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/results_v1/run",
+    "--out",
+    "/home/qian-qi/HeptaRuntimeTasks/pft-hia-closed-loop-q32-0bf8-v1/serialization_recovery_v1/results_v1/INDEPENDENT_RECOVERED.json"
+  ],
+  "bool_conversions": [
+    {
+      "from_type": "numpy.bool",
+      "python_bool": true
+    }
+  ],
+  "cost_scope": "This is a real additional saved-data gradient verification; charge it in addition to the failed verification. Process startup/final receipt write/control-plane/transfer costs need outer receipts.",
+  "failure": null,
+  "new_native_calls": 0,
+  "new_optimization_trajectories": 0,
+  "new_owner_processes": 0,
+  "original_failed_report_preserved_sha256": "59466fa1c483074c20ff4e991d7b7c07c88224f8c49949b243eeeaf589f4510c",
+  "original_file_digest_count": 28,
+  "original_files_unchanged": true,
+  "original_frozen_verifier_invocations": 1,
+  "original_science_commit": "09d01ad6464d1ea65aadff68b95440113851c487",
+  "original_wrapper_exit_code": 1,
+  "original_wrapper_state": "failed",
+  "recovered_all_gates_passed": true,
+  "recovery_attempts": 1,
+  "recovery_commit": "d2b374833ceb6bf6149ef6e2465d8e7ecf8dacfd",
+  "recovery_exit_code": 0,
+  "recovery_source_sha256": {
+    "RECOVERY_PROTOCOL.json": "cfbce1524affb6f12af0c2a0ba927397a096f0d9d8ff362682396a6e2c51b5ec",
+    "recover_verification.py": "70f8964f624ef4f5e054190a64ca359751c2730301bcc45ed8f5d2172eafed7a"
+  },
+  "schema": "pft.hia.closed-loop-q32.serialization-recovery-result.v1",
+  "serialization_change_only": "numpy.bool_ -> Python bool in module-local json.dump default; all other unsupported values rejected",
+  "verification_replay_cpu_including_import_and_serialization": 0.408261953,
+  "verification_replay_wall_including_import_and_serialization": 0.4200186359230429,
+  "wrapper_cpu_through_original_integrity_recheck": 0.413606108,
+  "wrapper_wall_through_original_integrity_recheck": 0.42870884481817484
+}
