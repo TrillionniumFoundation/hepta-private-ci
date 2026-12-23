@@ -195,7 +195,7 @@
       "nativeSymbol": "crate::AgentdMethod::RunStart",
       "sourcePath": "codex-rs/hepta-agentd/src/state_control.rs",
       "sourcePathExists": true,
-      "sourceBlob": "8bd64b93d0cb16eb80c0e8207699a9d353d61854"
+      "sourceBlob": "9d87f8b8c211d64c77305893e18a378af3187fb5"
     },
     {
       "designOperation": "agentd_neuron_owner",
@@ -255,7 +255,7 @@
       "sourcePathExists": true,
       "buildTarget": "codex-hepta-agentd",
       "sourceSemantics": "Purpose-scoped same-host candidate table consumer; revalidates exact Memory owner/revision, frozen ledger and artifact eligibility before use; no production selection authority.",
-      "sourceBlob": "3928e0539087f9e958ffcd1b9bbc51fbeac48d35"
+      "sourceBlob": "158b432447a042f8fdf7aeaf03749092da829cd4"
     },
     {
       "operation": "shared_terminal_cell_load",
@@ -276,7 +276,7 @@
       "sourcePathExists": true,
       "buildTarget": "codex-hepta-agentd",
       "sourceSemantics": "Purpose-scoped same-host candidate table consumer; revalidates exact Memory owner/revision, frozen ledger and artifact eligibility before use; no production selection authority.",
-      "sourceBlob": "3928e0539087f9e958ffcd1b9bbc51fbeac48d35"
+      "sourceBlob": "158b432447a042f8fdf7aeaf03749092da829cd4"
     },
     {
       "operation": "shared_terminal_cell_predict",
@@ -297,7 +297,7 @@
       "sourcePathExists": true,
       "buildTarget": "codex-hepta-agentd",
       "sourceSemantics": "Purpose-scoped same-host candidate table consumer; revalidates exact Memory owner/revision, frozen ledger and artifact eligibility before use; no production selection authority.",
-      "sourceBlob": "3928e0539087f9e958ffcd1b9bbc51fbeac48d35"
+      "sourceBlob": "158b432447a042f8fdf7aeaf03749092da829cd4"
     },
     {
       "operation": "record_configured_policy_decision",
@@ -330,7 +330,7 @@
       ],
       "sourceSemantics": "Locks outbox then the sole existing writer; full prepared proof and fresh admission are checked under that writer. Known committed and physically unknown facts remain distinct. Observation-only recovery cannot append without the missing proof.",
       "sourcePathExists": true,
-      "sourceBlob": "ba0d43772b435e01ad9f86e5cbd942c8a9fd3d9b",
+      "sourceBlob": "4b7b487da07a8571ba3c2f30d7e4245529ef23b7",
       "ownerEntrypoint": {
         "role": "owner_entrypoint",
         "path": "codex-rs/hepta-agentd/src/intelligence_policy_recording.rs",
@@ -357,7 +357,7 @@
       ],
       "sourceSemantics": "The actual response requires the runner/provider pair and the existing serving-profile host predicate. Missing or legacy Production host does not advertise; explicit Development/Test compatibility remains. This is configuration readiness, not current request admission.",
       "sourcePathExists": true,
-      "sourceBlob": "f4d7dbb6ce129a39391bfb637c9d0f153e033da8",
+      "sourceBlob": "ae0a15614ae646572a9fbdccea288137c1d5a565",
       "ownerEntrypoint": {
         "role": "owner_entrypoint",
         "path": "codex-rs/hepta-agentd/src/state.rs",
@@ -419,7 +419,7 @@
       "sourcePathExists": true,
       "buildTarget": "codex-hepta-agentd",
       "sourceSemantics": "Write-once compatibility, shadow, deterministic canary, and required profiles preserve existing authentication and owner final-use checks. Observation-only delivery keeps compatibility ordering and optional ranker, while the sole LedgerWriter records empty HNMF delivered candidates, false exposure, and no HNMF publication/downstream-policy digest. This source mapping is not a platform-execution, rollout, or efficacy claim.",
-      "sourceBlob": "6ad0da75532e9e96c49753452e6674247bbdd851"
+      "sourceBlob": "b1b104bd3d235ada54acfc6c3fdd0ead0d867815"
     }
   ],
   "repositoryControlledGaps": [
@@ -491,11 +491,11 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agentd",
-      "object": "5818505936ef0689a479bc2ce0cc47ea456ca47b"
+      "object": "7732204321deaf32f9f7e7326a4fd576e3916565"
     },
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_context_core.rs",
-      "object": "8f7f7b49be704930fa07e31fcf151c20e305d4ef"
+      "object": "f3c8d58e35af4e378022311ae2b3a0301ee9b6a8"
     },
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_context_modes_tests.rs",
@@ -511,7 +511,7 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/config.rs",
-      "object": "6ad0da75532e9e96c49753452e6674247bbdd851"
+      "object": "b1b104bd3d235ada54acfc6c3fdd0ead0d867815"
     },
     {
       "path": "codex-rs/hepta-agentd/src/config_tests.rs",
@@ -519,11 +519,11 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_learning_host_tests.rs",
-      "object": "f90e8dac677f81d2a0f9d9b891f76452a560b65b"
+      "object": "ca45e0e9f5923be6d7e1e140ae716c26c3b5af06"
     },
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_policy_recording.rs",
-      "object": "ba0d43772b435e01ad9f86e5cbd942c8a9fd3d9b"
+      "object": "4b7b487da07a8571ba3c2f30d7e4245529ef23b7"
     },
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_product_deadline_tests.rs",
@@ -547,11 +547,11 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/lane_b_runtime_tests.rs",
-      "object": "67e8b7cca5b3dad8353646ae52b5163d798e3f93"
+      "object": "dc034f1503a9b6c6b1cf02b0d99cce78b7e6f9af"
     },
     {
       "path": "codex-rs/hepta-agentd/src/main.rs",
-      "object": "9e13021ceb87def9b04ba2d3406a9596b394efe0"
+      "object": "732ec3b4200f5e1cde702a5318042e351b95ebd8"
     },
     {
       "path": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
@@ -563,39 +563,39 @@
     },
     {
       "path": "codex-rs/hepta-agentd/src/runtime_tests.rs",
-      "object": "d6dda656a877bdb16bca714f94996c8803a415ee"
+      "object": "d60f54d8d0f9548a52a3549ab24d8279a72f50f9"
     },
     {
       "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
-      "object": "3928e0539087f9e958ffcd1b9bbc51fbeac48d35"
+      "object": "158b432447a042f8fdf7aeaf03749092da829cd4"
     },
     {
       "path": "codex-rs/hepta-agentd/src/state.rs",
-      "object": "f4d7dbb6ce129a39391bfb637c9d0f153e033da8"
+      "object": "ae0a15614ae646572a9fbdccea288137c1d5a565"
     },
     {
       "path": "codex-rs/hepta-agentd/src/state_control.rs",
-      "object": "8bd64b93d0cb16eb80c0e8207699a9d353d61854"
+      "object": "9d87f8b8c211d64c77305893e18a378af3187fb5"
     },
     {
       "path": "codex-rs/hepta-agentd/src/state_isolation_tests.rs",
-      "object": "ea86601c26df7a7f6c7246e5f106a1924254be16"
+      "object": "4b650ce42f32344c7573c7e0369231ee0cf78aac"
     },
     {
       "path": "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
-      "object": "6a578b19181c35527cc738fb5d22049e69de0016"
+      "object": "2259fa977ae4786cf6a873a7050f994a33b390fd"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/production.rs",
-      "object": "a0c1a27488c22109c89a6d2dd67021cc0983d97e"
+      "object": "1c3f30522ba46c3f4cf0d7fae6df7d20c6e0f71b"
     },
     {
       "path": "codex-rs/hepta-learning-ledger/src/run_start.rs",
-      "object": "c5b6cee6c460b0097c1bda6b341f213af340ba54"
+      "object": "d3efe534f1585cbd812da7659fa18e205af8ab87"
     },
     {
       "path": "codex-rs/hepta-neuron/src/inference_control.rs",
-      "object": "4a18bed8ebb8299de2e23001f89924a14a6ecf03"
+      "object": "671a21e7c2c0e99f3302d0c7e8fc8cbc1397546d"
     },
     {
       "path": "codex-rs/hepta-neuron/src/runtime.rs",
@@ -609,8 +609,8 @@
   "mappingSourceIdentityMode": "exact_blob",
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "5e1883fdf909d2e13f4083b274d8c33b8dd88a0c",
-    "tree": "e6073eeebb0d8dc903f57dcfcaa88036f25b6406"
+    "commit": "052bad7d0577df8199ca3f601a34952f2ac7ee77",
+    "tree": "4de1a0064042faff595543b11900b7ae349aa79c"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
