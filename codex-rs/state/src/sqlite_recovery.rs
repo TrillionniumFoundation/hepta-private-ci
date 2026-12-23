@@ -27,17 +27,17 @@ mod image;
 mod content;
 
 #[cfg(windows)]
+#[path = "sqlite_bootstrap_windows.rs"]
+mod windows_bootstrap;
+#[cfg(windows)]
 #[path = "sqlite_windows_handles.rs"]
 mod windows_handles;
-#[cfg(windows)]
-#[path = "sqlite_windows_security.rs"]
-mod windows_security;
 #[cfg(windows)]
 #[path = "sqlite_recovery_windows.rs"]
 mod windows_recovery;
 #[cfg(windows)]
-#[path = "sqlite_bootstrap_windows.rs"]
-mod windows_bootstrap;
+#[path = "sqlite_windows_security.rs"]
+mod windows_security;
 #[cfg(all(test, windows))]
 #[path = "sqlite_recovery_windows_tests.rs"]
 mod windows_tests;

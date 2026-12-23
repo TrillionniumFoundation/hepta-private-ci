@@ -138,7 +138,7 @@ impl AgentdIntelligenceInvocationProviderV1 for Provider {
             1,
         )?;
         let actual = tokio::runtime::Handle::current()
-            .block_on(client.run_status(prepared.run_snapshot().run_id.clone()))?
+            .block_on(client.run_status(prepared.run_snapshot().run_id))?
             .expect("the original canonical owner attached Context before this callback");
         assert_eq!(actual.phase, AgentRunPhase::ContextAttached);
         assert!(!actual.idempotent);

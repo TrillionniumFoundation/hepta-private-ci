@@ -25,7 +25,7 @@ pub(super) fn retain_memory_fixture_for_canonical_request(
     inputs: AgentdIntelligenceOwnerInputsV1,
 ) -> (AgentdIntelligenceMemoryInputsV1, Box<dyn Send>) {
     let ndu = inputs.neural_tick.ndu_digest;
-    let (mut files, mut owner) = ModelFixture::create(request, CalibrationFixture::InDomain);
+    let (files, mut owner) = ModelFixture::create(request, CalibrationFixture::InDomain);
     let tick = files.input(request, ndu, /*sequence*/ 1, Digest32::ZERO);
     let output = owner
         .tick_for_canonical(request, tick)

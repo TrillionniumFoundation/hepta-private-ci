@@ -154,7 +154,8 @@ impl SqliteConfig {
                 }
                 #[cfg(unix)]
                 {
-                    let directory = std::fs::File::open(self.home()).map_err(super::indeterminate)?;
+                    let directory =
+                        std::fs::File::open(self.home()).map_err(super::indeterminate)?;
                     directory.sync_all().map_err(super::indeterminate)?;
                 }
                 #[cfg(windows)]

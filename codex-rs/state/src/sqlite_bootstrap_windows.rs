@@ -24,7 +24,8 @@ fn name(path: &Path) -> Result<&std::ffi::OsStr, SqliteRecoveryError> {
 
 fn parent_after_children(parent: &RetainedObject) -> Result<(), SqliteRecoveryError> {
     canonical_parent(&parent.path)?;
-    let named = handles::open_parent(&parent.path, handles::ParentAccess::Retain).map_err(super::indeterminate)?;
+    let named = handles::open_parent(&parent.path, handles::ParentAccess::Retain)
+        .map_err(super::indeterminate)?;
     for file in [&parent.descriptor, &named] {
         let current = FileSnapshot::validated(file, ObjectKind::PrivateDirectory)?;
         if !parent.snapshot.same_directory_identity(&current) {
@@ -34,9 +35,14 @@ fn parent_after_children(parent: &RetainedObject) -> Result<(), SqliteRecoveryEr
     Ok(())
 }
 
-fn validate_named_file(parent: &RetainedObject, path: &Path, file: &File) -> Result<(), SqliteRecoveryError> {
+fn validate_named_file(
+    parent: &RetainedObject,
+    path: &Path,
+    file: &File,
+) -> Result<(), SqliteRecoveryError> {
     parent_after_children(parent)?;
-    let named = handles::inspect_child(&parent.descriptor, name(path)?).map_err(super::indeterminate)?;
+    let named =
+        handles::inspect_child(&parent.descriptor, name(path)?).map_err(super::indeterminate)?;
     if FileSnapshot::validated(file, ObjectKind::PrivateFile)?
         != FileSnapshot::validated(&named, ObjectKind::PrivateFile)?
     {
@@ -99,15 +105,24 @@ impl SqliteConfig {
     /// Prepare the main file privately before the ordinary SQLite pool opens.
     /// A metadata-only check of an existing file can coexist with other ordinary
     /// pools; it does not grant content/recovery authority or close their handles.
-    pub fn prepare_private_bootstrap_database(&self, path: &Path) -> Result<(), SqliteRecoveryError> {
-        let _creation = BOOTSTRAP_CREATION.lock().map_err(|_| SqliteRecoveryError::Indeterminate)?;
-        if path.parent() != Some(self.home()) { return Err(SqliteRecoveryError::Indeterminate); }
+    pub fn prepare_private_bootstrap_database(
+        &self,
+        path: &Path,
+    ) -> Result<(), SqliteRecoveryError> {
+        let _creation = BOOTSTRAP_CREATION
+            .lock()
+            .map_err(|_| SqliteRecoveryError::Indeterminate)?;
+        if path.parent() != Some(self.home()) {
+            return Err(SqliteRecoveryError::Indeterminate);
+        }
         let parent = RetainedObject::bind_parent(self.home())?;
         let security = PrivateSecurity::new(ObjectKind::PrivateFile)?;
         match handles::create_child(&parent.descriptor, name(path)?, &security.descriptor) {
             Ok(file) => {
                 let opened = FileSnapshot::validated(&file, ObjectKind::PrivateFile)?;
-                if opened.length != 0 { return Err(SqliteRecoveryError::Indeterminate); }
+                if opened.length != 0 {
+                    return Err(SqliteRecoveryError::Indeterminate);
+                }
                 validate_named_file(&parent, path, &file)?;
                 file.sync_all().map_err(super::indeterminate)?;
                 sync_directory(self.home())?;
@@ -115,7 +130,8 @@ impl SqliteConfig {
                 drop(file);
             }
             Err(error) if error.kind() == io::ErrorKind::AlreadyExists => {
-                let file = handles::inspect_child(&parent.descriptor, name(path)?).map_err(super::indeterminate)?;
+                let file = handles::inspect_child(&parent.descriptor, name(path)?)
+                    .map_err(super::indeterminate)?;
                 validate_named_file(&parent, path, &file)?;
             }
             Err(error) => return Err(super::indeterminate(error)),
@@ -125,8 +141,10 @@ impl SqliteConfig {
 
     /// Check a private file without changing its DACL or taking a writer role.
     pub fn validate_private_recovery_file(path: &Path) -> Result<(), SqliteRecoveryError> {
-        let parent = RetainedObject::bind_parent(path.parent().ok_or(SqliteRecoveryError::Indeterminate)?)?;
-        let file = handles::inspect_child(&parent.descriptor, name(path)?).map_err(super::indeterminate)?;
+        let parent =
+            RetainedObject::bind_parent(path.parent().ok_or(SqliteRecoveryError::Indeterminate)?)?;
+        let file = handles::inspect_child(&parent.descriptor, name(path)?)
+            .map_err(super::indeterminate)?;
         validate_named_file(&parent, path, &file)
     }
 
@@ -134,9 +152,12 @@ impl SqliteConfig {
     /// Windows FlushFileBuffers rejects read-only handles. No create/truncate,
     /// path fallback, authority transition or ignored error is permitted here.
     pub fn sync_private_recovery_file(&self, path: &Path) -> Result<(), SqliteRecoveryError> {
-        if path.parent() != Some(self.home()) { return Err(SqliteRecoveryError::Indeterminate); }
+        if path.parent() != Some(self.home()) {
+            return Err(SqliteRecoveryError::Indeterminate);
+        }
         let parent = RetainedObject::bind_parent(self.home())?;
-        let file = handles::open_writable_child(&parent.descriptor, name(path)?).map_err(super::indeterminate)?;
+        let file = handles::open_writable_child(&parent.descriptor, name(path)?)
+            .map_err(super::indeterminate)?;
         validate_named_file(&parent, path, &file)?;
         file.sync_all().map_err(super::indeterminate)?;
         validate_named_file(&parent, path, &file)
@@ -148,7 +169,8 @@ impl SqliteConfig {
 }
 
 pub(super) fn write_private(path: &Path, bytes: &[u8]) -> Result<(), SqliteRecoveryError> {
-    let parent = RetainedObject::bind_parent(path.parent().ok_or(SqliteRecoveryError::Indeterminate)?)?;
+    let parent =
+        RetainedObject::bind_parent(path.parent().ok_or(SqliteRecoveryError::Indeterminate)?)?;
     let security = PrivateSecurity::new(ObjectKind::PrivateFile)?;
     let mut file = handles::create_child(&parent.descriptor, name(path)?, &security.descriptor)
         .map_err(super::indeterminate)?;
@@ -164,7 +186,8 @@ pub(super) fn write_private(path: &Path, bytes: &[u8]) -> Result<(), SqliteRecov
 
 pub(super) fn sync_directory(path: &Path) -> Result<(), SqliteRecoveryError> {
     let parent = RetainedObject::bind_parent(path)?;
-    let writable = handles::open_parent(path, handles::ParentAccess::Flush).map_err(super::indeterminate)?;
+    let writable =
+        handles::open_parent(path, handles::ParentAccess::Flush).map_err(super::indeterminate)?;
     if FileSnapshot::validated(&writable, ObjectKind::PrivateDirectory)? != parent.snapshot {
         return Err(SqliteRecoveryError::Indeterminate);
     }

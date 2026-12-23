@@ -227,8 +227,11 @@ impl CognitiveStore {
             }
             #[cfg(windows)]
             {
-                config.sync_private_recovery_file(&candidate).map_err(recovery_error)?;
-                SqliteConfig::sync_private_recovery_directory(&canonical_root).map_err(recovery_error)?;
+                config
+                    .sync_private_recovery_file(&candidate)
+                    .map_err(recovery_error)?;
+                SqliteConfig::sync_private_recovery_directory(&canonical_root)
+                    .map_err(recovery_error)?;
             }
 
             let pool = config

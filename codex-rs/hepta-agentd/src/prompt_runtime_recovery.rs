@@ -280,7 +280,8 @@ impl CanonicalRunCheckpoint {
                 self.prompt_attachment_digest,
                 self.prompt_payload_digest,
                 self.prompt_source_binding_digest,
-            ].contains(&[0; 32])
+            ]
+            .contains(&[0; 32])
         {
             return Err(AgentdPromptRuntimeError::CorruptState);
         }

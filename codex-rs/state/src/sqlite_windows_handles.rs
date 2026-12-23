@@ -32,12 +32,12 @@ use windows_sys::Win32::Storage::FileSystem::FILE_ATTRIBUTE_NORMAL;
 use windows_sys::Win32::Storage::FileSystem::FILE_ATTRIBUTE_REPARSE_POINT;
 use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_READ;
 use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_WRITE;
-use windows_sys::Win32::Storage::FileSystem::FILE_READ_ATTRIBUTES;
 use windows_sys::Win32::Storage::FileSystem::FILE_LIST_DIRECTORY;
-use windows_sys::Win32::Storage::FileSystem::FILE_TRAVERSE;
+use windows_sys::Win32::Storage::FileSystem::FILE_READ_ATTRIBUTES;
 use windows_sys::Win32::Storage::FileSystem::FILE_SHARE_DELETE;
 use windows_sys::Win32::Storage::FileSystem::FILE_SHARE_READ;
 use windows_sys::Win32::Storage::FileSystem::FILE_SHARE_WRITE;
+use windows_sys::Win32::Storage::FileSystem::FILE_TRAVERSE;
 use windows_sys::Win32::Storage::FileSystem::FILE_TYPE_DISK;
 use windows_sys::Win32::Storage::FileSystem::GetFileType;
 use windows_sys::Win32::Storage::FileSystem::READ_CONTROL;
@@ -63,7 +63,10 @@ pub(super) fn raw(file: &File) -> HANDLE {
 }
 
 fn invalid() -> io::Error {
-    io::Error::new(io::ErrorKind::InvalidInput, "invalid retained Windows filename")
+    io::Error::new(
+        io::ErrorKind::InvalidInput,
+        "invalid retained Windows filename",
+    )
 }
 
 fn child_name(name: &OsStr) -> io::Result<Vec<u16>> {
@@ -81,7 +84,8 @@ fn child_name(name: &OsStr) -> io::Result<Vec<u16>> {
 fn absolute_name(path: &Path) -> io::Result<Vec<u16>> {
     use std::path::Component;
     use std::path::Prefix;
-    if !matches!(path.components().next(), Some(Component::Prefix(prefix)) if matches!(prefix.kind(), Prefix::VerbatimDisk(_) | Prefix::VerbatimUNC(_, _))) {
+    if !matches!(path.components().next(), Some(Component::Prefix(prefix)) if matches!(prefix.kind(), Prefix::VerbatimDisk(_) | Prefix::VerbatimUNC(_, _)))
+    {
         return Err(invalid());
     }
     let path: Vec<u16> = path.as_os_str().encode_wide().collect();
@@ -107,7 +111,11 @@ fn open_native(
 ) -> io::Result<File> {
     let byte_length = name.len().checked_mul(2).ok_or_else(invalid)?;
     let byte_length = u16::try_from(byte_length).map_err(|_| invalid())?;
-    let byte_length = if byte_length == 0 { return Err(invalid()); } else { byte_length };
+    let byte_length = if byte_length == 0 {
+        return Err(invalid());
+    } else {
+        byte_length
+    };
     let unicode_name = UNICODE_STRING {
         Length: byte_length,
         MaximumLength: byte_length,
@@ -154,7 +162,10 @@ fn open_native(
             STATUS_OBJECT_NAME_NOT_FOUND | STATUS_OBJECT_PATH_NOT_FOUND => io::ErrorKind::NotFound,
             _ => io::ErrorKind::Other,
         };
-        return Err(io::Error::new(kind, format!("NtCreateFile returned {status:#x}")));
+        return Err(io::Error::new(
+            kind,
+            format!("NtCreateFile returned {status:#x}"),
+        ));
     }
     file.ok_or_else(|| io::Error::other("NtCreateFile returned no owned handle"))
 }
@@ -162,7 +173,9 @@ fn open_native(
 pub(super) fn open_parent(path: &Path, access: ParentAccess) -> io::Result<File> {
     let access = match access {
         ParentAccess::Flush => FILE_GENERIC_READ | FILE_GENERIC_WRITE,
-        ParentAccess::Retain => FILE_READ_ATTRIBUTES | FILE_LIST_DIRECTORY | FILE_TRAVERSE | READ_CONTROL | SYNCHRONIZE,
+        ParentAccess::Retain => {
+            FILE_READ_ATTRIBUTES | FILE_LIST_DIRECTORY | FILE_TRAVERSE | READ_CONTROL | SYNCHRONIZE
+        }
     };
     // Type-neutral open avoids combining FILE_DIRECTORY_FILE with reparse
     // options. The returned object must subsequently pass directory admission.
@@ -219,19 +232,35 @@ pub(super) fn create_child(
     )
 }
 
-pub(super) fn create_directory(parent: &File, name: &OsStr, security: &SECURITY_DESCRIPTOR) -> io::Result<File> {
+pub(super) fn create_directory(
+    parent: &File,
+    name: &OsStr,
+    security: &SECURITY_DESCRIPTOR,
+) -> io::Result<File> {
     // FILE_CREATE refuses every existing final component. The documented
     // directory option set does not include FILE_OPEN_REPARSE_POINT; no
     // existing directory or reparse point is opened by this creation call.
-    open_native(Some(parent), child_name(name)?, FILE_GENERIC_READ | FILE_GENERIC_WRITE,
-        FILE_SHARE_READ | FILE_SHARE_WRITE, FILE_CREATE,
-        FILE_DIRECTORY_FILE | FILE_SYNCHRONOUS_IO_NONALERT, Some(security))
+    open_native(
+        Some(parent),
+        child_name(name)?,
+        FILE_GENERIC_READ | FILE_GENERIC_WRITE,
+        FILE_SHARE_READ | FILE_SHARE_WRITE,
+        FILE_CREATE,
+        FILE_DIRECTORY_FILE | FILE_SYNCHRONOUS_IO_NONALERT,
+        Some(security),
+    )
 }
 
 pub(super) fn open_writable_child(parent: &File, name: &OsStr) -> io::Result<File> {
-    open_native(Some(parent), child_name(name)?, FILE_GENERIC_READ | FILE_GENERIC_WRITE,
-        FILE_SHARE_READ, FILE_OPEN,
-        FILE_NON_DIRECTORY_FILE | FILE_SYNCHRONOUS_IO_NONALERT | FILE_OPEN_REPARSE_POINT, /*security*/ None)
+    open_native(
+        Some(parent),
+        child_name(name)?,
+        FILE_GENERIC_READ | FILE_GENERIC_WRITE,
+        FILE_SHARE_READ,
+        FILE_OPEN,
+        FILE_NON_DIRECTORY_FILE | FILE_SYNCHRONOUS_IO_NONALERT | FILE_OPEN_REPARSE_POINT,
+        /*security*/ None,
+    )
 }
 
 pub(super) fn validate_kind(file: &File, kind: ObjectKind) -> Result<(), SqliteRecoveryError> {
@@ -256,7 +285,14 @@ pub(super) fn read_exact_at(file: &File, mut bytes: &mut [u8], mut offset: u64) 
         let count = bytes.len().min(64 * 1024) as u32;
         // SAFETY: CreateEventW receives no borrowed security/name buffers and
         // returns a new non-inheritable manual-reset event.
-        let event = unsafe { CreateEventW(std::ptr::null(), /*bmanualreset*/ 1, /*binitialstate*/ 0, std::ptr::null()) };
+        let event = unsafe {
+            CreateEventW(
+                std::ptr::null(),
+                /*bmanualreset*/ 1,
+                /*binitialstate*/ 0,
+                std::ptr::null(),
+            )
+        };
         if event.is_null() {
             return Err(io::Error::last_os_error());
         }
@@ -272,7 +308,13 @@ pub(super) fn read_exact_at(file: &File, mut bytes: &mut [u8], mut offset: u64) 
         // SAFETY: the private asynchronous file handle, event, OVERLAPPED and
         // exact output slice remain valid until GetOverlappedResult completes.
         let started = unsafe {
-            ReadFile(raw(file), bytes.as_mut_ptr(), count, std::ptr::null_mut(), &mut overlapped)
+            ReadFile(
+                raw(file),
+                bytes.as_mut_ptr(),
+                count,
+                std::ptr::null_mut(),
+                &mut overlapped,
+            )
         };
         if started == 0 {
             // SAFETY: this reads the immediately preceding call's thread error.
@@ -284,11 +326,17 @@ pub(super) fn read_exact_at(file: &File, mut bytes: &mut [u8], mut offset: u64) 
         let mut read = 0;
         // SAFETY: wait=true waits for this exact operation before any buffer or
         // event is released. No other call uses this OVERLAPPED or event.
-        if unsafe { GetOverlappedResult(raw(file), &overlapped, &mut read, /*bwait*/ 1) } == 0 {
+        if unsafe {
+            GetOverlappedResult(raw(file), &overlapped, &mut read, /*bwait*/ 1)
+        } == 0
+        {
             return Err(io::Error::last_os_error());
         }
         if read == 0 || read > count {
-            return Err(io::Error::new(io::ErrorKind::UnexpectedEof, "retained recovery read was short"));
+            return Err(io::Error::new(
+                io::ErrorKind::UnexpectedEof,
+                "retained recovery read was short",
+            ));
         }
         offset = offset.checked_add(u64::from(read)).ok_or_else(invalid)?;
         bytes = &mut bytes[read as usize..];

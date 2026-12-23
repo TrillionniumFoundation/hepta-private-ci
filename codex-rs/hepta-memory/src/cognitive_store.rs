@@ -1710,14 +1710,21 @@ fn create_private_directory(path: &Path) -> Result<PathBuf, CognitiveStoreError>
     #[cfg(windows)]
     {
         let requested = match fs::symlink_metadata(path) {
-            Ok(_) => canonical_path_without_redirection(path).map_err(unavailable)?
-                .ok_or_else(|| CognitiveStoreError::Invalid("cognitive root is redirected".to_string()))?,
+            Ok(_) => canonical_path_without_redirection(path)
+                .map_err(unavailable)?
+                .ok_or_else(|| {
+                    CognitiveStoreError::Invalid("cognitive root is redirected".to_string())
+                })?,
             Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
-                let parent = path.parent().ok_or_else(|| CognitiveStoreError::Invalid("cognitive root has no parent".to_string()))?;
+                let parent = path.parent().ok_or_else(|| {
+                    CognitiveStoreError::Invalid("cognitive root has no parent".to_string())
+                })?;
                 // Prepare missing ancestors one direct child at a time. Existing
                 // ancestors are validated before any new directory is created.
                 let parent = create_private_directory(parent)?;
-                let name = path.file_name().ok_or_else(|| CognitiveStoreError::Invalid("cognitive root has no direct name".to_string()))?;
+                let name = path.file_name().ok_or_else(|| {
+                    CognitiveStoreError::Invalid("cognitive root has no direct name".to_string())
+                })?;
                 parent.join(name)
             }
             Err(error) => return Err(unavailable(error)),

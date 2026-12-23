@@ -163,7 +163,9 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         step = workflow.split("      - name: bazel test shard\n", 1)[1]
         body = step.split("\n      - name:", 1)[0].split("        run: |\n", 1)[1]
         lines = body.splitlines()
-        self.assertTrue(all(not line or line.startswith("          ") for line in lines))
+        self.assertTrue(
+            all(not line or line.startswith("          ") for line in lines)
+        )
         script = "\n".join(line[10:] if line else "" for line in lines) + "\n"
         workspace = self.root / "shard source"
         wrappers = workspace / ".github/scripts"
@@ -194,9 +196,15 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
             (0, []),
             (0, labels),
         ):
-            roster.write_text("".join(label + "\n" for label in query_targets), encoding="utf-8", newline="\n")
+            roster.write_text(
+                "".join(label + "\n" for label in query_targets),
+                encoding="utf-8",
+                newline="\n",
+            )
             for shard in range(1, 5):
-                with self.subTest(query_status=query_status, targets=len(query_targets), shard=shard):
+                with self.subTest(
+                    query_status=query_status, targets=len(query_targets), shard=shard
+                ):
                     arguments.unlink(missing_ok=True)
                     result = subprocess.run(
                         [self.bash, "-c", script],
@@ -218,19 +226,36 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
                         timeout=30,
                     )
                     if query_status or not query_targets:
-                        self.assertEqual(result.returncode, query_status or 1, result.stdout + result.stderr)
-                        self.assertFalse(arguments.exists(), "An incomplete query must never start a test shard")
+                        self.assertEqual(
+                            result.returncode,
+                            query_status or 1,
+                            result.stdout + result.stderr,
+                        )
+                        self.assertFalse(
+                            arguments.exists(),
+                            "An incomplete query must never start a test shard",
+                        )
                     else:
-                        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-                        args = arguments.read_bytes().decode("utf-8").rstrip("\0").split("\0")
+                        self.assertEqual(
+                            result.returncode, 0, result.stdout + result.stderr
+                        )
+                        args = (
+                            arguments.read_bytes()
+                            .decode("utf-8")
+                            .rstrip("\0")
+                            .split("\0")
+                        )
                         separator = len(args) - 1 - args[::-1].index("--")
                         targets = args[separator + 1 :]
                         self.assertTrue(targets)
                         self.assertEqual(targets, sorted(targets))
                         successful_targets.extend(targets)
-                    self.assertEqual(list(temporary.iterdir()), [], "Query temporary files must be released")
+                    self.assertEqual(
+                        list(temporary.iterdir()),
+                        [],
+                        "Query temporary files must be released",
+                    )
         self.assertEqual(sorted(successful_targets), sorted(labels))
-
 
     def run_wrapper(
         self, *args: str

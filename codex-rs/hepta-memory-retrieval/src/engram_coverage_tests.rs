@@ -17,22 +17,32 @@ fn coverage_fixed_division_matches_original_for_every_bounded_count_pair() {
 #[test]
 fn coverage_counts_keep_original_owner_errors_before_arithmetic() {
     for count in [MAX_GENERATION_BOUND_CANDIDATES + 1, usize::MAX] {
-        assert_eq!(coverage::probability(count, 0), Err(EngramErrorV1::Arithmetic));
-        assert_eq!(coverage::probability(0, count), Err(EngramErrorV1::Arithmetic));
+        assert_eq!(
+            coverage::probability(count, 0),
+            Err(EngramErrorV1::Arithmetic)
+        );
+        assert_eq!(
+            coverage::probability(0, count),
+            Err(EngramErrorV1::Arithmetic)
+        );
         assert_eq!(ratio_probability(count, 0), Ok(ProbabilityQ32::ZERO));
     }
     let cue = cue();
     let policy = retrieval_policy(1);
-    let mut union = build_candidate_union(
-        &cue, &policy, vec![candidate(1, FixedQ32::ONE.raw())],
-    ).expect("union");
+    let mut union = build_candidate_union(&cue, &policy, vec![candidate(1, FixedQ32::ONE.raw())])
+        .expect("union");
     let snapshot = EngramSnapshotV1::new(
         cue.snapshot_key.vector_digest,
         digest("coverage-guard"),
-        vec![node("node:guard", EngramPopulationV1::SemanticConcept,
-                  vec![support(1)], FixedQ32::ZERO)],
+        vec![node(
+            "node:guard",
+            EngramPopulationV1::SemanticConcept,
+            vec![support(1)],
+            FixedQ32::ZERO,
+        )],
         Vec::new(),
-    ).expect("snapshot");
+    )
+    .expect("snapshot");
     let dynamics = EngramDynamicsPolicyV1::product_default().expect("dynamics");
     let receipt = settle_engram(&cue, &union, &snapshot, &dynamics).expect("receipt");
     union.entries = vec![union.entries[0].clone(); MAX_GENERATION_BOUND_CANDIDATES + 1];
@@ -46,11 +56,17 @@ fn coverage_counts_keep_original_owner_errors_before_arithmetic() {
         u32::try_from(MAX_GENERATION_BOUND_CANDIDATES + 1).expect("bounded count");
     wrong_denominator.resources.receipt_digest = wrong_denominator.resources.compute_digest();
     wrong_denominator.receipt_digest = wrong_denominator.compute_receipt_digest();
-    assert_eq!(wrong_denominator.validate(), Err(EngramErrorV1::PolicyBoundExceeded));
+    assert_eq!(
+        wrong_denominator.validate(),
+        Err(EngramErrorV1::PolicyBoundExceeded)
+    );
     let mut wrong_numerator = receipt;
     wrong_numerator.selected_support = vec![support(1); MAX_GENERATION_BOUND_CANDIDATES + 1];
     wrong_numerator.receipt_digest = wrong_numerator.compute_receipt_digest();
-    assert_eq!(wrong_numerator.validate(), Err(EngramErrorV1::PolicyBoundExceeded));
+    assert_eq!(
+        wrong_numerator.validate(),
+        Err(EngramErrorV1::PolicyBoundExceeded)
+    );
 }
 
 #[test]
@@ -103,12 +119,15 @@ fn coverage_ratio_preserves_real_settling_and_complete_recall_packets() {
             assert_eq!(actual.validate(), Ok(()));
             assert_eq!(actual.authority, AuthorityPosture::DENY_ALL);
 
-            let packet = recall_with_engram(
-                &cue, &policy, candidates.clone(), &snapshot, &dynamics,
-            )
-            .expect("real recall");
+            let packet =
+                recall_with_engram(&cue, &policy, candidates.clone(), &snapshot, &dynamics)
+                    .expect("real recall");
             let mut expected_packet = reference::recall_with_engram(
-                &cue, &policy, candidates.clone(), &snapshot, &dynamics,
+                &cue,
+                &policy,
+                candidates.clone(),
+                &snapshot,
+                &dynamics,
             )
             .expect("reference recall");
             let expected_engram = expected_packet.engram.as_mut().expect("engram");
