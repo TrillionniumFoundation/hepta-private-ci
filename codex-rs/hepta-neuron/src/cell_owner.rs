@@ -9,7 +9,12 @@ use codex_hepta_types::StableId;
 
 use crate::cell_types::*;
 
+#[path = "cell_owner_split.rs"]
+mod split;
+pub(crate) use split::SplitOwnerDelta;
+
 struct Partition {
+    lifecycle: split::Lifecycle,
     snapshot: CellOwnerSnapshotV1,
     receipts: Vec<CellDecisionReceiptV1>,
     pending: Option<CellInferenceAdmissionV1>,
@@ -60,6 +65,7 @@ impl CellPartitionOwnerV1 {
             return Err(CellExecutionError::CapacityExceeded);
         }
         self.partitions.push(Partition {
+            lifecycle: split::Lifecycle::Active,
             snapshot: CellOwnerSnapshotV1 {
                 scope,
                 definition_digest,
@@ -95,6 +101,7 @@ impl CellPartitionOwnerV1 {
             .iter()
             .find(|partition| &partition.snapshot.scope == scope)
             .ok_or(CellExecutionError::ScopeMismatch)?;
+        partition.lifecycle.require_active()?;
         if partition.pending.is_some() {
             return Err(CellExecutionError::InferencePending);
         }
@@ -121,6 +128,7 @@ impl CellPartitionOwnerV1 {
             .iter()
             .find(|p| &p.snapshot.scope == scope)
             .ok_or(CellExecutionError::ScopeMismatch)?;
+        partition.lifecycle.require_active()?;
         let pending = partition
             .pending
             .as_ref()
@@ -147,6 +155,7 @@ impl CellPartitionOwnerV1 {
             .iter()
             .find(|p| p.snapshot.scope == admission.snapshot.scope)
             .ok_or(CellExecutionError::ScopeMismatch)?;
+        partition.lifecycle.require_active()?;
         if let Some(receipt) = partition
             .receipts
             .iter()
@@ -198,6 +207,7 @@ impl CellPartitionOwnerV1 {
             .iter()
             .find(|p| p.snapshot.scope == proposal.snapshot.scope)
             .ok_or(CellExecutionError::ScopeMismatch)?;
+        partition.lifecycle.require_active()?;
         if let Some(receipt) = partition
             .receipts
             .iter()
@@ -257,6 +267,7 @@ impl CellPartitionOwnerV1 {
             .iter()
             .find(|p| &p.snapshot.scope == scope)
             .ok_or(CellExecutionError::ScopeMismatch)?;
+        partition.lifecycle.require_active()?;
         if partition.pending.is_some() {
             return Err(CellExecutionError::InferencePending);
         }
@@ -311,11 +322,13 @@ impl CellStateOwnerV1 for CellPartitionOwnerV1 {
         &self,
         scope: &CellScopeV1,
     ) -> Result<Option<CellInferenceAdmissionV1>, CellExecutionError> {
-        self.partitions
+        let partition = self
+            .partitions
             .iter()
             .find(|p| &p.snapshot.scope == scope)
-            .map(|p| p.pending.clone())
-            .ok_or(CellExecutionError::ScopeMismatch)
+            .ok_or(CellExecutionError::ScopeMismatch)?;
+        partition.lifecycle.require_active()?;
+        Ok(partition.pending.clone())
     }
 
     fn record_host_queue_age(
@@ -347,6 +360,7 @@ impl CellStateOwnerV1 for CellPartitionOwnerV1 {
             .iter()
             .find(|p| &p.snapshot.scope == scope)
             .ok_or(CellExecutionError::ScopeMismatch)?;
+        partition.lifecycle.require_active()?;
         match partition
             .receipts
             .iter()
@@ -370,11 +384,13 @@ impl CellStateOwnerV1 for CellPartitionOwnerV1 {
     }
 
     fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1, CellExecutionError> {
-        self.partitions
+        let partition = self
+            .partitions
             .iter()
             .find(|p| &p.snapshot.scope == scope)
-            .map(|p| p.snapshot.clone())
-            .ok_or(CellExecutionError::ScopeMismatch)
+            .ok_or(CellExecutionError::ScopeMismatch)?;
+        partition.lifecycle.require_active()?;
+        Ok(partition.snapshot.clone())
     }
 
     fn commit(
@@ -412,6 +428,7 @@ impl CellStateOwnerV1 for CellPartitionOwnerV1 {
             .iter()
             .find(|p| &p.snapshot.scope == scope)
             .ok_or(CellExecutionError::ScopeMismatch)?;
+        partition.lifecycle.require_active()?;
         match partition
             .receipts
             .iter()
