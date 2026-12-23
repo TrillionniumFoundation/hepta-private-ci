@@ -199,7 +199,7 @@
     "body_bp_calls": 0
   },
   "cloud": {
-    "request_id_template": "hcsn-c0011f66-fixedh-history-probe-20261222-s{seed}-v1",
+    "request_id_template": "hcsn-c0011f66-fixedh-history-probe-20261222-s{seed}-v2",
     "artifact_template": "HISTORY_SEED_{seed}.zip"
   },
   "interpretation": [
@@ -211,5 +211,21 @@
     "All bodies are fixed and no BP is performed; this does not establish a replacement for end-to-end representation learning.",
     "Fixed endpoints and descriptive five-seed differences do not establish time-to-quality, energy or large-model superiority.",
     "The raw input40 representation and zero-prior solver are deterministic across seeds; its repeated result is a common baseline, not five independent data replications."
-  ]
+  ],
+  "execution_amendment": {
+    "previous_sealed_commit": "17393c34600d922a62b3bb2b55916eb45b22b9ce",
+    "previous_protocol_sha256": "0a56ba2ec5db516b118ffdd275ea7f838908415cb298a17bb4f2793062e19784",
+    "scope": "Transport request generation only, before the first scientific dispatch or fit; Colab CPU route, algorithm, data, seeds, arms, objective and budgets unchanged.",
+    "retired_request": "hcsn-c0011f66-fixedh-history-probe-20261222-s11-v1",
+    "reason": "Original execute returned ACCOUNT_OR_REQUEST_BUSY; subsequent same-request inspect returned PLANNED with empty effects/receipts and no adapter job or allocation.",
+    "retired_execute_job": "1a2a0f12912-d253-ef81",
+    "zero_effects_inspection_job": "1a2a0f3de1f-d253-eff3",
+    "zero_effects_inspection_stdout_sha256": "2c590a0ac1ba1791cb7a979438c48ed20aeae13aaa1dc246410827bd5535ba7e",
+    "old_request_will_not_be_executed_again": true,
+    "new_request_policy": "Use a freshly evaluated ready task-owned Colab CPU account; preserve original rejected request and all five new outcomes.",
+    "scientific_runs_before_amendment": 0,
+    "history_outcome_metrics_observed_before_amendment": false,
+    "prior_pilot_all_five_results_available": true,
+    "post_pilot_outcome_scientific_settings_changes": 0
+  }
 }

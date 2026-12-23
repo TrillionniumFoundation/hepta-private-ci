@@ -88,7 +88,7 @@ After root review, protocol sealing and publication, one seed is run as:
       --frozen-commit <published-40-character-commit>
 
 The request ID template is
-hcsn-c0011f66-fixedh-history-probe-20261222-s{seed}-v1.
+hcsn-c0011f66-fixedh-history-probe-20261222-s{seed}-v2.
 It is distinct from every original pilot request.
 The output artifact is HISTORY_SEED_{seed}.zip.
 
@@ -159,3 +159,16 @@ Root inspected the complete protocol and runner, including the source/data
 checks, initialization, five arm layouts, endpoint lock, trace encoding,
 failure retention and packaging limit. The unchanged frozen pilot solver
 is reused; the subsequent auditor independently recomputes head algebra.
+
+## Transport generation amendment before first fitting
+
+The original Colab request for seed 11 returned ACCOUNT_OR_REQUEST_BUSY.
+Inspection of that same request confirmed PLANNED with empty effects and
+receipts, no adapter job, no allocation and no scientific submit. That
+request is retained and will not be executed again. New request IDs use v2.
+This amendment changes only transport identity and its record; the Colab CPU
+route, all algorithms, data, seeds, arms, objectives and budgets stay fixed.
+All five original pilot outcomes were available by this transport amendment,
+but none changed the history probe's scientific design. No history result
+had been produced. The new protocol identity must again be published before
+its first fit, and the package must match that publication.
