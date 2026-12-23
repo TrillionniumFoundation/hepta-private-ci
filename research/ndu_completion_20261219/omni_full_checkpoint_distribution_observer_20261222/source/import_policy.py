@@ -12,7 +12,9 @@ class InferencePolicy:
     PHASES = ("provenance_before_import", "dependencies", "provenance_imported", "abi",
               "provenance_abi", "meta", "load", "ready", "generate", "done")
     PROVENANCE = {"provenance_before_import", "provenance_imported", "provenance_abi"}
-    OFFICIAL_HOSTS = {"pypi.org", "files.pythonhosted.org", "download.pytorch.org", "download-r2.pytorch.org"}
+    # OfficialWheels separately binds the sole NVIDIA URL, full wheel SHA and RECORD.
+    OFFICIAL_HOSTS = {"pypi.org", "files.pythonhosted.org", "download.pytorch.org",
+                      "download-r2.pytorch.org", "pypi.nvidia.com"}
     PROCESS_CAPS = {"ldconfig": 8, "ffmpeg": 1}
 
     def __init__(self, output, record):
