@@ -1,0 +1,56 @@
+{
+  "historical_single_file_sha256": "977aa565cb36e369df69bbb1fd794bb2a1ab7a05f334f3e1facef83e20d43a0a",
+  "historical_source_sha256": {
+    "README_ZH.md": "349a684c270ebbcca470db1a1626ad829e22cbaa27c528ac207ffb8d562857dc",
+    "confirmation.py": "977aa565cb36e369df69bbb1fd794bb2a1ab7a05f334f3e1facef83e20d43a0a",
+    "test_confirmation.py": "c847db1e20d0829bf17a8f81ee7177cc3a905e54c4261198a52705f0d29319c2"
+  },
+  "mechanical_split": {
+    "changes": "Record and preserve both implementation modules; no mathematical or source-alignment rule changed.",
+    "formatting_after_review": {
+      "after_sha256": "6df949dd3924cccebd80a063e5fe0150c8e1c3f426de6441f364439c7873755c",
+      "before_sha256": "830bec7facce4747ad1bea80b17ddcae1340f1e4098ea59d1376a8881adec801",
+      "change": "Remove empty trailing lines only; function AST and frozen protocol unchanged",
+      "file": "confirmation_data.py"
+    },
+    "module_lines": {
+      "confirmation.py": 306,
+      "confirmation_data.py": 264
+    },
+    "only_changed_function_bodies": [
+      "verify_sources_and_bundle",
+      "preserve_inputs"
+    ],
+    "original_lines": 551,
+    "protocol_bytes_unchanged": true,
+    "unchanged_function_bodies_verified_by_ast": 23
+  },
+  "next_step": "Parent publishes the mechanically split source; runtime wrapper pins V2 ZIP, then executes after frozen-source review. No new data were downloaded or V2 results read by this implementer.",
+  "official_tra_downloaded_or_read": false,
+  "prior_parent_review": "Parent independently reviewed the original single-file implementation and reported no blocking math, leakage or array-dimension issue.",
+  "protocol_sha256": "d2cde87cfedbc1f6449d4c45fb995cd669f5077b3595a6fe4793c54644f6f611",
+  "review_focus": [
+    "tes exact row-ID/pixel/label gate precedes tra parsing",
+    "sealed V2 policy source identities and no fitting",
+    "same generator/cost/G with real selected-path execution",
+    "seed-paired row bootstrap and absence of writer cluster claim",
+    "all-row duplicate-preserving evaluation and compact artifacts"
+  ],
+  "schema": "hepta.ndu.confirmation.preexecution.v1",
+  "source_sha256": {
+    "README_ZH.md": "bd669b404218084bf11ae4729f159c8184d229e2a42035aa936838e96e8745be",
+    "confirmation.py": "0aff52fa90e03f27e231fc26df4bd65d1a81c90b131aa7def27006085c08a1ef",
+    "confirmation_data.py": "6df949dd3924cccebd80a063e5fe0150c8e1c3f426de6441f364439c7873755c",
+    "test_confirmation.py": "3ba7918bd52ecc0a69c5e41718b743d569c9fcc7b4b847f87dba46ff6f777044"
+  },
+  "status": "mechanically_split_and_retested",
+  "tests": {
+    "command": "OPENBLAS_NUM_THREADS=1 python -m unittest test_confirmation -v",
+    "data": "synthetic arrays only; no new official tra samples",
+    "failed": 0,
+    "passed": 7,
+    "source_scope": "Both implementation modules included in no-training-entrypoint check; all seven synthetic mechanism tests rerun successfully."
+  },
+  "v2_results_read_by_implementer": false,
+  "wrapper_expected_v2_zip_sha256": "3db4507fb59dd7a48503292bdcaac281e757a93df0773073defab259a190acef"
+}
