@@ -1,0 +1,101 @@
+{
+  "schema": "a16-constrained-portfolio-source-bindings-v1",
+  "status": "SOURCE_ONLY_NO_NEW_RUNTIME_ADMISSION",
+  "original": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "1e93d148da543359a26f706548eb7f2d866e8043",
+    "path": "research/ndu_natural_portfolio_solver_20261223/solver_lp.py",
+    "bytes": 9802,
+    "sha256": "8ba153309841771157b2d9711fbee965d8beb6d89360aca918efa756f7ed5720",
+    "git_blob_sha1": "a210043056b6f14df63ed349517728ab74beb97a"
+  },
+  "parent_manifests": [
+    {
+      "path": "parent_manifests/a16_SOURCE_MANIFEST.json",
+      "bytes": 4487,
+      "sha256": "bb557c6ff97394998647c44324e3f22f744a858cfcba8a8869d33d46ba778b6a",
+      "original_repository_path": "research/ndu_natural_proposal_portfolio_20261223/SOURCE_MANIFEST.json"
+    },
+    {
+      "path": "parent_manifests/SIMPLEX_SOURCE_MANIFEST.json",
+      "bytes": 1765,
+      "sha256": "535294e87ee814252c3c6ad76074cb521de6e68a20dac0b017beef31d8b3e0c0",
+      "original_repository_path": "research/ndu_natural_portfolio_lp_20261223/SIMPLEX_SOURCE_MANIFEST.json"
+    }
+  ],
+  "direct_imports": [
+    {
+      "name": "a16_solver.py",
+      "bytes": 14060,
+      "sha256": "4755da181ab47bd4ab33adc6fbafa6fc67d540e467c731a2eaaf04152f4bc791",
+      "parent_manifest_sha256": "bb557c6ff97394998647c44324e3f22f744a858cfcba8a8869d33d46ba778b6a"
+    },
+    {
+      "name": "a16_model_types.py",
+      "bytes": 12140,
+      "sha256": "1c108a12b9cf032a947b88b740d838a58cdd0f4f821bcd0ec5353699d2429927",
+      "parent_manifest_sha256": "bb557c6ff97394998647c44324e3f22f744a858cfcba8a8869d33d46ba778b6a"
+    }
+  ],
+  "prospective_generic_components": [
+    {
+      "name": "exact_simplex.py",
+      "bytes": 10440,
+      "sha256": "c7ccbf4020d668cf1330e404ca49386f0eef9cd2bbe2d5e5844922a7c3bccb40",
+      "parent_manifest_sha256": "535294e87ee814252c3c6ad76074cb521de6e68a20dac0b017beef31d8b3e0c0"
+    },
+    {
+      "name": "floor_elimination.py",
+      "bytes": 10242,
+      "sha256": "be250964c66b866c0d59dd14bbfa8fb986f4aec95bfa6aeb487c5eab33d89fe3",
+      "parent_manifest_sha256": "535294e87ee814252c3c6ad76074cb521de6e68a20dac0b017beef31d8b3e0c0"
+    },
+    {
+      "name": "verify_standard.py",
+      "bytes": 3049,
+      "sha256": "1b7e3b9547242eb16f99305ad5e35035ef50fc62436b7b8699b4fd984c5f3854",
+      "parent_manifest_sha256": "535294e87ee814252c3c6ad76074cb521de6e68a20dac0b017beef31d8b3e0c0"
+    }
+  ],
+  "new_type": "ProposalOccupationLP",
+  "inherited_types": [
+    "ProposalFiniteModel",
+    "Constraints",
+    "CountPolicy"
+  ],
+  "unchanged_function_names": [
+    "occupation_lp",
+    "export_occupation_lp",
+    "vector",
+    "dot",
+    "verify_primal",
+    "transpose_product",
+    "verify_dual_lower",
+    "verify_farkas",
+    "policy_primal",
+    "count_policy_from_primal"
+  ],
+  "permitted_textual_changes": [
+    "first module docstring only",
+    "from solver import -> from a16_solver import",
+    "from solver_types import -> from a16_model_types import",
+    "all five OccupationLP tokens -> ProposalOccupationLP"
+  ],
+  "equations_changed": false,
+  "frozen_parent_sources_changed": false,
+  "old_a16_postcheck_covers_new_module": false,
+  "parent_manifests_are_complete_runtime_source_copies": false,
+  "new_runtime_dependency_closure_complete": false,
+  "future_admission_requirements": [
+    "Pin and verify every new and inherited source byte before imports, including the actual exp/log interval implementation and original artifact readers.",
+    "Use one fixed instance for each a16 and generic Problem type; do not bypass class identity.",
+    "Reconstruct and compare every state/action column, flow/floor/global row, RHS, objective coefficient, and terminal source from the bound model.",
+    "Densify sparse rows losslessly; lift and independently verify primal/dual/Farkas on the complete original matrix.",
+    "Do not transfer an old qualifier or postcheck PASS to this new module, and do not equate resource_limit with optimality."
+  ],
+  "imports_performed": 0,
+  "new_qualification_executions": 0,
+  "lp_solves": 0,
+  "model_forwards": 0,
+  "training_updates": 0
+}

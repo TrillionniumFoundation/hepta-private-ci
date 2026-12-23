@@ -1,0 +1,50 @@
+{
+  "candidate_imports": 0,
+  "complete_text_transformation_equal": true,
+  "diff": {
+    "bytes": 2349,
+    "git_blob_sha1": "d7d5a363357ba8c248c3e753e3375095d1f9aa27",
+    "sha256": "559e2d2bf49bcd78b44eda05a20007fdf6caabd431dc128ba560f464029e2672"
+  },
+  "equations_changed": false,
+  "functions_unchanged": [
+    "occupation_lp",
+    "export_occupation_lp",
+    "vector",
+    "dot",
+    "verify_primal",
+    "transpose_product",
+    "verify_dual_lower",
+    "verify_farkas",
+    "policy_primal",
+    "count_policy_from_primal"
+  ],
+  "lp_solves": 0,
+  "model_forwards": 0,
+  "new": {
+    "bytes": 9853,
+    "git_blob_sha1": "46e8f410d14507ad18f4a57f1f5fee7d7d141351",
+    "sha256": "417535edfe27e1e2442dfc24abf9eb4244292e6a984b48ee39c02c5dd37b1a9f"
+  },
+  "old_a16_postcheck_covers_new_module": false,
+  "old_sources_modified": false,
+  "original": {
+    "bytes": 9802,
+    "git_blob_sha1": "a210043056b6f14df63ed349517728ab74beb97a",
+    "sha256": "8ba153309841771157b2d9711fbee965d8beb6d89360aca918efa756f7ed5720"
+  },
+  "qualification_executions": 0,
+  "renamed_class_token_count": 5,
+  "schema": "a16-occupancy-lp-explicit-text-port-v1",
+  "source_parent_manifests": {
+    "a16": "bb557c6ff97394998647c44324e3f22f744a858cfcba8a8869d33d46ba778b6a",
+    "simplex": "535294e87ee814252c3c6ad76074cb521de6e68a20dac0b017beef31d8b3e0c0"
+  },
+  "status": "SOURCE_ONLY",
+  "textual_changes": [
+    "first module docstring only",
+    "from solver import -> from a16_solver import",
+    "from solver_types import -> from a16_model_types import",
+    "all five OccupationLP tokens -> ProposalOccupationLP"
+  ]
+}

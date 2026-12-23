@@ -1,0 +1,56 @@
+--- originals/solver_lp.py
++++ a16_occupation_lp.py
+@@ -1,13 +1,13 @@
+-"""Exact occupancy LP export and certificate checks; no LP optimizer is included."""
++"""a16 proposal occupancy LP typed port; equations unchanged; no optimizer execution."""
+ from dataclasses import dataclass
+ from fractions import Fraction as F
+ 
+-from solver import coefficient_intervals, project, tables
+-from solver_types import ACTIONS, Constraints, CountPolicy, digest, need
++from a16_solver import coefficient_intervals, project, tables
++from a16_model_types import ACTIONS, Constraints, CountPolicy, digest, need
+ 
+ 
+ @dataclass(frozen=True)
+-class OccupationLP:
++class ProposalOccupationLP:
+     model_identity: str
+     constraints: Constraints
+     variables: tuple
+@@ -102,7 +102,7 @@
+         if lower is not None:
+             add('modal_lower:'+ACTIONS[mode],
+                 expectation({key: value.quality[mode] for key, value in terminal.items()}), lower, -1)
+-    return OccupationLP(model.identity, constraints, tuple(variables), tuple(names), tuple(rows), tuple(rhs),
++    return ProposalOccupationLP(model.identity, constraints, tuple(variables), tuple(names), tuple(rows), tuple(rhs),
+                         tuple(low), tuple(high), coefficients)
+ 
+ 
+@@ -121,7 +121,7 @@
+ 
+ 
+ def verify_primal(lp, values):
+-    need(type(lp) is OccupationLP, 'Typed LP required')
++    need(type(lp) is ProposalOccupationLP, 'Typed LP required')
+     vector(values, len(lp.variables), True)
+     need(all(dot(row, values) == target for row, target in zip(lp.matrix, lp.rhs)),
+          'Every exact flow/floor/global constraint equation holds')
+@@ -141,7 +141,7 @@
+ 
+ 
+ def verify_dual_lower(lp, dual):
+-    need(type(lp) is OccupationLP, 'Typed LP required')
++    need(type(lp) is ProposalOccupationLP, 'Typed LP required')
+     product = transpose_product(lp, dual)
+     need(all(lhs <= rhs for lhs, rhs in zip(product, lp.objective_lower)),
+          'Exact lower-objective dual B^T y <= c_lower')
+@@ -150,7 +150,7 @@
+ 
+ 
+ def verify_farkas(lp, dual):
+-    need(type(lp) is OccupationLP, 'Typed LP required')
++    need(type(lp) is ProposalOccupationLP, 'Typed LP required')
+     product = transpose_product(lp, dual)
+     value = sum((b*y for b, y in zip(lp.rhs, dual)), F(0))
+     need(all(v >= 0 for v in product) and value < 0, 'Exact Farkas B^T y>=0, b^T y<0')
