@@ -1,0 +1,92 @@
+{
+  "schema": "recursive-ndu-dag-six-tests-first-result-v1",
+  "source_commit": "6afe18a573d9441f52302c67b4af50aa99ddd4d6",
+  "source_files_before": {
+    "README_ZH.md": {
+      "bytes": 9940,
+      "git_blob_sha1": "bbc073cf4454a576314524f1708adf2878ff5196",
+      "sha256": "e814282f663bf33c4f3ac33e115545d13b17da18e2bfef8969a8f656c1f96dd4"
+    },
+    "recursive_ndu.py": {
+      "bytes": 10204,
+      "git_blob_sha1": "75080843a6f5ad1d3b67b12442441a670254910f",
+      "sha256": "2a1e2512fa221dee16bd86cd5643b5dd76685830f62dfbc1a0437edc054e5606"
+    },
+    "test_recursive_ndu.py": {
+      "bytes": 8867,
+      "git_blob_sha1": "ea9d8d0c8ded2e55f0c7d9efebb621a5c8e23370",
+      "sha256": "19e18831357176c92a6a392fd3af4ad6784f009c08c1f1c888d8bd38b1bc6e94"
+    }
+  },
+  "source_files_after": {
+    "README_ZH.md": {
+      "bytes": 9940,
+      "git_blob_sha1": "bbc073cf4454a576314524f1708adf2878ff5196",
+      "sha256": "e814282f663bf33c4f3ac33e115545d13b17da18e2bfef8969a8f656c1f96dd4"
+    },
+    "recursive_ndu.py": {
+      "bytes": 10204,
+      "git_blob_sha1": "75080843a6f5ad1d3b67b12442441a670254910f",
+      "sha256": "2a1e2512fa221dee16bd86cd5643b5dd76685830f62dfbc1a0437edc054e5606"
+    },
+    "test_recursive_ndu.py": {
+      "bytes": 8867,
+      "git_blob_sha1": "ea9d8d0c8ded2e55f0c7d9efebb621a5c8e23370",
+      "sha256": "19e18831357176c92a6a392fd3af4ad6784f009c08c1f1c888d8bd38b1bc6e94"
+    }
+  },
+  "source_bytes_and_versions_unchanged": true,
+  "execution_ordinal": 1,
+  "candidate_runs": 1,
+  "entry": "python3 -I -B test_recursive_ndu.py",
+  "native": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "timed_out": false,
+    "automatic_retry": false,
+    "output_complete": true,
+    "output_durable": true,
+    "stdout_bytes": 0,
+    "stderr_bytes": 818,
+    "streams_untruncated": true,
+    "timeout_seconds": 120,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "nice": 15
+  },
+  "unittest": {
+    "passed": true,
+    "tests": 6,
+    "reported_seconds": 0.002,
+    "cases": [
+      "test_admission_and_ordinary_immutability",
+      "test_constant_kappa_terminal_tower",
+      "test_directional_derivative_all_parameter_families",
+      "test_mismatched_kappa_is_not_terminal_ce",
+      "test_shared_child_cotangents_are_added",
+      "test_zero_risk_limit_and_numerical_endpoints"
+    ]
+  },
+  "retained": {
+    "native_originals": {
+      "bytes": 9855,
+      "sha256": "b57764f4c3d6fddfe7ab9af501a4f20dcb5b45c47faf7efdfaeb048c32e3f433"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 818,
+      "sha256": "a4888a6709ac34aebe79553c32050ac9363406e8515e93fe59ff9d1636f64a7b"
+    }
+  },
+  "scope": {
+    "finite_float64_domain_as_documented": true,
+    "first_order_real_CE_derivatives": true,
+    "all_float_inputs_proved": false,
+    "interval_or_formal_numerical_proof": false,
+    "model_or_training_run": false,
+    "terminal_CE_or_LP_replacement": false
+  }
+}

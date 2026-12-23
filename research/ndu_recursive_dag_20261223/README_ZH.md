@@ -1,6 +1,6 @@
 # 有限 DAG 的递归 NDU 数值后端与 pullback
 
-状态：**源码候选；尚未 import、运行测试、执行模型或读取新的实验结果。**
+状态：**源码提交 `6afe18a573d9441f52302c67b4af50aa99ddd4d6` 的首次六项功能检查已全部通过。** 实际记录见 [RESULTS_ZH.md](RESULTS_ZH.md)。这里的文档更新不改写原冻结提交或原测试时点的来源身份。
 
 本模块落实[既有 DESIGN](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/da6be95fbbc1c9fa34d8ddb6625ab358c20ade9b/research/ndu_recursive_profile_20261223/DESIGN_ZH.md)式(5)、(11)，只实现固定有限条件图上的值与一阶导数。旧 recursive_profile.py 是 Fraction 参数/预算/风险时钟的准入与分类器；这里没有修改它，也没有把其 PASS 借作新数值后端的资格。
 
@@ -146,7 +146,7 @@ g^{kernel}_e=g_e-K_e\sum_{j\in a}g_j .
 
 ## 7. 首次验证计划：仅六个有意义的 unittest
 
-test_recursive_ndu.py 预先固定以下内容，当前未运行：
+test_recursive_ndu.py 在首次执行前固定以下六项；现已由唯一一次原脚本运行全部通过：
 
 1. 一致 κ、gamma=beta=1 的 terminal tower，手算矩7/8。
 2. root κ=2、child κ=1，递归矩25/32与同 terminal law 的13/16不同。
@@ -157,7 +157,7 @@ test_recursive_ndu.py 预先固定以下内容，当前未运行：
 
 手算标量门通常2e-14，共享 child 有限差分门2e-9；κ0右差分与最小正κ导数门1e-5。它们是这些小案例的功能检查，不是全域误差证明或实际大模型能力验证。
 
-经 root/peer 源审后，只需直接运行一次：
+首次运行在完整源码审查和冻结发布后，直接执行：
 
 ~~~text
 python -I -B test_recursive_ndu.py
