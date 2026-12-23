@@ -50,6 +50,19 @@ def tags(filename):
             for a in parts[-2].split(".") for t in parts[-1].split(".")}
 
 
+# One reviewed source, not a fallback or a general NVIDIA-host allowance.
+NVIDIA_FIXED_WHEEL = {
+    "name": "nx-cugraph-cu13", "version": "26.6.0",
+    "filename": "nx_cugraph_cu13-26.6.0-py3-none-any.whl",
+    "url": "https://pypi.nvidia.com/nx-cugraph-cu13/nx_cugraph_cu13-26.6.0-py3-none-any.whl",
+    "sha256": "9c54b70dc34ed4c75a9cf9565c64e227d18aa69a28c32334e13524b8d7e108ef",
+    "size": 153298,
+    "metadata_url": "https://pypi.nvidia.com/nx-cugraph-cu13/",
+    "metadata_sha256": "db6612b6996e77d452fa2008a27d24e6ea8e18509b910b1d08273c1feb2bb39f",
+    "metadata_scope": "frozen_reviewed_index_snapshot_not_runtime_fetch",
+}
+
+
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         raise ValueError("official_wheel_redirect_rejected")
@@ -65,7 +78,8 @@ class OfficialWheels:
 
     def _open(self, url, maximum):
         parsed = urllib.parse.urlsplit(url)
-        require(parsed.scheme == "https" and parsed.hostname in HOSTS and
+        require(parsed.scheme == "https" and
+                (parsed.hostname in HOSTS or url == NVIDIA_FIXED_WHEEL["url"]) and
                 parsed.port in (None, 443) and not parsed.username and not parsed.password and
                 not parsed.fragment, "fixed_official_https_authority")
         require(time.monotonic() < self.deadline and len(self.requests) < 256,
@@ -123,6 +137,12 @@ class OfficialWheels:
         wheel = Parser().parsestr(dist.read_text("WHEEL") or "")
         installed_tags = set(wheel.get_all("Tag", []))
         require(installed_tags and wheel.get("Wheel-Version") == "1.0", "installed_wheel_tag_metadata")
+        if (name, version) == (NVIDIA_FIXED_WHEEL["name"], NVIDIA_FIXED_WHEEL["version"]):
+            require(installed_tags == tags(NVIDIA_FIXED_WHEEL["filename"]),
+                    "fixed_nvidia_exact_installed_tags")
+            selected = dict(NVIDIA_FIXED_WHEEL)
+            selected["installed_tags"] = sorted(installed_tags)
+            return selected
         if name in {"torchaudio", "torchvision"}:
             url = "https://download.pytorch.org/whl/cu130/" + name + "/"
             raw = self._small(url, 4 << 20)

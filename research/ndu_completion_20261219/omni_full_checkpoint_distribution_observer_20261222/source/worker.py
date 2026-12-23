@@ -93,6 +93,54 @@ class Journal:
             self.errors.append({"type": type(exc).__name__, "message": str(exc)[:4096]})
 
 
+class PyTorchOnlyBackend:
+    """Official Transformers selectors, with independent observed-module checks."""
+    SETTINGS = {"USE_TORCH": "1", "USE_TF": "0", "USE_FLAX": "0",
+                "FORCE_TF_AVAILABLE": "0", "USE_TORCH_XLA": "0"}
+    OTHER = frozenset(("tensorflow", "tensorflow_probability", "keras", "tf_keras",
+                       "jax", "jaxlib", "jax_plugins", "jax_cuda13_plugin", "flax", "torch_xla"))
+    FLAGS = {"_torch_available": True, "_tf_available": False,
+             "_flax_available": False, "_torch_xla_available": False}
+
+    def __init__(self, output, emit):
+        from full_common import require, write_json
+        self.output = output
+        before = {key: {"present": key in os.environ,
+                        "bytes": len(os.environ.get(key, "").encode()),
+                        "sha256": hashlib.sha256(os.environ.get(key, "").encode()).hexdigest()}
+                  for key in self.SETTINGS}
+        loaded = sorted(name for name in sys.modules
+                        if name.split(".")[0] in self.OTHER | {"transformers"})
+        write_json(output / "PYTORCH_ONLY_BEFORE.json", {"schema": "hepta.omni.pytorch-startup.v1",
+            "settings": self.SETTINGS, "inherited": before, "preloaded_backend_modules": loaded})
+        require(not loaded, "pytorch_selection_before_backend_imports")
+        require(all(key not in os.environ or os.environ[key] == value
+                    for key, value in self.SETTINGS.items()), "pytorch_selector_conflicting_inheritance")
+        os.environ.update(self.SETTINGS)
+        emit({"event": "official_pytorch_backend_selected", "settings": self.SETTINGS,
+              "profile": "science-worker-nosite-pytorch-only-v2",
+              "parent_and_installer_environment_not_rewritten": True})
+
+    def check(self, label, require_transformers=True):
+        from full_common import require, write_json
+        modules = sorted(name for name in sys.modules if name.split(".")[0] in self.OTHER)
+        module = sys.modules.get("transformers.utils.import_utils")
+        flags = None if module is None else {name: vars(module).get(name) for name in self.FLAGS}
+        stable = all(os.environ.get(key) == value for key, value in self.SETTINGS.items())
+        row = {"schema": "hepta.omni.pytorch-observation.v1", "label": label,
+               "settings_unchanged": stable, "other_backend_modules": modules,
+               "transformers_flag_values": flags, "transformers_required": require_transformers,
+               "actual_loaded_closure_still_required": True}
+        write_json(self.output / ("PYTORCH_ONLY_" + label + ".json"), row)
+        require(stable, "pytorch_selector_values_unchanged")
+        require(not modules, "pytorch_only_unexpected_loaded_backend")
+        require(not require_transformers or module is not None, "pytorch_transformers_required")
+        if module is not None:
+            require(all(type(flags[key]) is bool and flags[key] is value
+                        for key, value in self.FLAGS.items()), "official_transformers_backend_flags")
+        return row
+
+
 class NoSiteEntry:
     """A new scientific-worker startup contract; not a provider-wide purity claim."""
     BASE = Path("/usr/local/lib/python3.13/dist-packages")
@@ -176,6 +224,7 @@ def alarm_at(deadline):
 def run(args, result, journal):
     from full_common import environment, identity, read_json, require, verify, write_json
     startup = NoSiteEntry(HERE, args.output, journal)
+    backend = PyTorchOnlyBackend(args.output, journal)
     from import_policy import InferencePolicy
     from checkpoint_http import FullShardHTTP, SHARDS
     from text_loop import resources, run_text_loop
@@ -241,6 +290,7 @@ def run(args, result, journal):
         requests, request_identity = module_identity("requests")
         dependency_report["required_module_identities"]["requests"] = request_identity
         result["dependencies"] = dependency_report
+        result["backend_after_required_imports"] = backend.check("REQUIRED")
         result["required_additions"] = qualify_required_additions(
             module_identity, journal, args.started_monotonic + 1200)
         dependency_report["required_module_identities"].update(result["required_additions"]["modules"])
@@ -264,6 +314,7 @@ def run(args, result, journal):
         meta = load_file("ndu_full_meta", args.inputs / "loader/meta_candidate.py")
         reader = load_file("ndu_full_reader", args.inputs / "loader/stream_reader.py")
         install = load_file("ndu_full_install", args.inputs / "loader/install_candidate.py")
+        result["backend_after_model_imports"] = backend.check("MODEL")
         policy.transition("provenance_imported")
         result["imports_closure"] = closure.observe("imports", fetch=True)
         policy.transition("abi")
@@ -347,7 +398,7 @@ def run(args, result, journal):
         signal.setitimer(signal.ITIMER_REAL, 0)
         result["pre_ready_calls"] = counts
         cleanup = []
-        for action in ("hook", "http", "imports", "closure", "overlay", "policy", "startup", "environment"):
+        for action in ("hook", "http", "imports", "closure", "overlay", "policy", "startup", "backend", "environment"):
             try:
                 if action == "hook" and hook is not None:
                     hook.remove()
@@ -370,6 +421,8 @@ def run(args, result, journal):
                     result["official_torch_overlay"] = verify_reuse(overlay, args.started_monotonic + 3470)
                 if action == "startup":
                     result["no_site_final"] = startup.finish()
+                if action == "backend":
+                    result["pytorch_backend_final"] = backend.check("FINAL", require_transformers=False)
                 if action == "environment":
                     result["environment_after"] = environment(capacity=False)
             except BaseException:
@@ -398,7 +451,7 @@ def main():
               "checkpoint_goal": "complete frozen NF4/F16 checkpoint then real text", "optimizer_updates": 0,
               "weight_files_written": 0, "four_modality_completion_claimed": False,
               "dependency_repair": "official_entry_overlay_and_verified_readonly_reuse",
-              "scientific_startup_profile": "science-worker-nosite-v1",
+              "scientific_startup_profile": "science-worker-nosite-pytorch-only-v2",
               "pristine_environment_claimed": False, "native_abi_counted_separately": True}
     started = time.monotonic()
     old_handler = signal.getsignal(signal.SIGALRM)
