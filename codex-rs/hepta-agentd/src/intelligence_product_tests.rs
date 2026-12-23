@@ -1121,8 +1121,10 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
         .expect("registered seven-owner runner")
         .with_evaluation_trust(evaluation_trust)
         .expect("activated independent evaluator trust");
+    let deadline = AgentdInvocationDeadlineV1::for_budget(invocation.request.budget.total_micros)
+        .expect("fixture preparation deadline");
     let outcome = runner
-        .prepare_for_run_start(&record, invocation.request, invocation.inputs)
+        .prepare_for_run_start(&record, invocation.request, invocation.inputs, deadline)
         .await
         .expect("owner preparation");
     let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = outcome else {

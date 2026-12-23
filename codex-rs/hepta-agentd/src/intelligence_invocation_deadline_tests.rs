@@ -1,5 +1,6 @@
 //! Actual signed ingress exercises blocking-provider admission and late refusal.
 use super::*;
+use pretty_assertions::assert_eq;
 use std::sync::mpsc;
 use std::time::Instant;
 use tokio::sync::mpsc::UnboundedSender;
