@@ -131,4 +131,17 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
         identity: &AgentdIdentity,
         record: &RunStartRecordV1,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
+
+    /// Open the original run's Cell journal/witness and authenticated control,
+    /// readback and scoring owners. Missing deployment bindings cannot fall back
+    /// to caller drive vectors or precomputed policy scores.
+    fn cell_stage(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<Box<dyn crate::AgentdCellStageV1>, AgentdError> {
+        Err(AgentdError::Invalid(
+            "agentd.intelligence.committed_cell_owner_required".to_string(),
+        ))
+    }
 }

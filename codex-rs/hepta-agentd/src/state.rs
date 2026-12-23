@@ -682,29 +682,39 @@ impl AgentdState {
         let crate::AgentdIntelligenceInvocationV1 {
             request,
             inputs,
-            intuition_product,
+            intuition_product: _,
         } = invocation;
         let episode_id = request.run_id.clone();
         let run_snapshot_digest = request.snapshot.digest();
-        let intuition_request = inputs.intuition_request.clone();
+        let cell = provider.cell_stage(&self.identity, record)?;
+        let cell_scope = cell.scope().clone();
+        if cell_scope.agent_id.as_str() != self.identity.agent_id.to_string()
+            || cell_scope.run_id != record.snapshot.run_id
+            || cell_scope.principal_digest != inputs.objective_profile.principal_scope_digest
+        {
+            return Err(AgentdError::Invalid(
+                "agentd.intelligence.cell_scope_mismatch".to_string(),
+            ));
+        }
 
         // Carry the current, authenticated durable generation and fence into both
         // the prepared run snapshot and its context attachment.
-        let outcome = runner
-            .prepare_for_run_start(record, request, inputs)
+        let completed = runner
+            .prepare_cell_for_run_start(record, request, inputs, cell_scope, cell)
             .await
             .map_err(|error| {
                 AgentdError::Protocol(format!(
                     "canonical intelligence preparation failed: {error}"
                 ))
             })?;
+        let outcome = completed.outcome;
 
         let policy_now = self.require_current_run_start(record)?;
         let authenticated_intuition =
             crate::intuition_policy_serving::authenticate_canonical_intuition(
                 self,
-                intuition_product,
-                intuition_request,
+                Some(completed.policy.product),
+                completed.policy.request,
                 episode_id,
                 run_snapshot_digest,
                 &outcome,

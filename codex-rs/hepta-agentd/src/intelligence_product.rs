@@ -6,8 +6,10 @@
 //! fact. Only the Agentd caller, after a final currentness fence, may publish the
 //! proposal digest or append the exact Decision/Outcome event.
 //!
-//! A timed-out worker may finish pure computation later, but its result is
-//! dropped and it has no effect/ledger capability. Durable ledger uncertainty is
+//! A timed-out worker may still finish a Cell journal write; timeout does not
+//! prove unchanged state. Its dispatch result is dropped, its permit remains
+//! held, and only original-request readback may recover the Cell. It has no
+//! external effect/learning-ledger capability. Durable ledger uncertainty is
 //! represented explicitly and reconciled only by replaying the exact event with
 //! its original predecessor through a freshly recovered journal.
 
@@ -231,6 +233,11 @@ pub struct AgentdIntelligenceOwnerInputsV1 {
 }
 
 struct AgentdOwnerPortsV1 {
+    cell_stage: Option<(
+        codex_hepta_neuron::CellScopeV1,
+        Box<dyn crate::AgentdCellStageV1>,
+    )>,
+    cell_policy: Option<crate::AgentdCellScoredPolicyV1>,
     objective_envelope: Option<ObjectiveSourceEnvelopeV1>,
     objective_profile: Option<ObjectiveAdmissionProfileV1>,
     objective_context: Option<ObjectiveAdmissionContextV1>,
@@ -255,6 +262,8 @@ impl AgentdOwnerPortsV1 {
         evaluation_session: Option<AgentdEvaluationSessionV1>,
     ) -> Self {
         Self {
+            cell_stage: None,
+            cell_policy: None,
             objective_envelope: Some(value.objective_envelope),
             objective_profile: Some(value.objective_profile),
             objective_context: Some(value.objective_context),
@@ -414,6 +423,26 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
         &mut self,
         input: &CanonicalPortInputV1,
     ) -> Result<CanonicalPortReceiptV1, CanonicalPortFailureV1> {
+        if let Some((scope, mut stage)) = self.cell_stage.take() {
+            let template = Self::take(&mut self.intuition_request, input.stage, "policy template")?;
+            let started = Instant::now();
+            let completed = stage.complete(input, template.clone())?;
+            if completed.features.checkpoint().partition_snapshot.scope != scope
+                || !completed.binds(input, &template)
+            {
+                return Err(Self::reject(input.stage, "committed Cell input changed"));
+            }
+            Self::within_budget(input, started)?;
+            let output = completed.features.feature_snapshot_digest();
+            self.intuition_request = Some(completed.policy.request.clone());
+            self.cell_policy = Some(completed.policy);
+            return Self::receipt(
+                input,
+                "neuron.runtime",
+                output,
+                CanonicalPortDecisionV1::Continue,
+            );
+        }
         let config = Self::take(&mut self.neural_config, input.stage, "neural config")?;
         let tick = Self::take(&mut self.neural_tick, input.stage, "neural tick")?;
         let previous = Self::take(&mut self.neural_previous, input.stage, "neural previous")?;
@@ -469,10 +498,25 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
             input.stage,
             "intuition request",
         )?;
+        if self
+            .cell_policy
+            .as_ref()
+            .is_some_and(|policy| policy.request != request)
+        {
+            return Err(Self::reject(input.stage, "consumed Cell policy changed"));
+        }
         if request.objective_digest != input.objective_digest {
             return Err(Self::reject(input.stage, "intuition objective"));
         }
         let started = Instant::now();
+        if let Some(policy) = &self.cell_policy {
+            let (output, decision) = policy.decide(request)?;
+            Self::within_budget(input, started)?;
+            if let CanonicalPortDecisionV1::Selected { candidate_id, .. } = &decision {
+                self.selected_candidate = Some(candidate_id.clone());
+            }
+            return Self::receipt(input, "intuition.policy", output, decision);
+        }
         let receipt = decide_calibrated_v2(request)
             .map_err(|_| Self::reject(input.stage, "intuition decision"))?;
         Self::within_budget(input, started)?;
@@ -608,6 +652,7 @@ pub enum AgentdIntelligenceProductError {
     CandidateSetMismatch,
     Clock,
     InvalidAuthorityVerifier,
+    MissingCellPolicy,
     Run(crate::AgentRunError),
 }
 
