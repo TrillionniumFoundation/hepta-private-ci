@@ -186,6 +186,23 @@ print_bazel_test_log_tails() {
     echo "::group::Bazel test log tail for ${target}"
     if [[ -f "$test_log" ]]; then
       tail -n 200 "$test_log"
+      if [[ -n "${CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR:-}" ]]; then
+        # Retain the full diagnostic in the existing execution-log artifact.
+        # Job-log downloads can fail independently of the failed test itself.
+        case "/${rel_path}/" in
+          *"/../"* | *"/./"* | *"//"* | *\\*)
+            echo "Cannot retain a test log with an invalid target path: ${target}" >&2
+            ;;
+          *)
+            local retained_log_dir="${CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR}/failed-test-logs/${rel_path}"
+            if mkdir -p "$retained_log_dir" && cp "$test_log" "${retained_log_dir}/test.log"; then
+              echo "Retained full test log for ${target} in the execution-log artifact."
+            else
+              echo "Could not retain the test log for ${target}; preserving the Bazel failure." >&2
+            fi
+            ;;
+        esac
+      fi
     else
       echo "Missing test log: $test_log"
     fi
