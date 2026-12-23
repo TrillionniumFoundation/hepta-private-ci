@@ -137,7 +137,24 @@
     "cloud_wrapper_review_commit": "565af4fae86c489a3a97b79017c70c25c9b85c61",
     "cloud_payload_preexecution_commit": "6723b1bc3a0d0a2c5d08ca3fce77b5132b440b8c",
     "cloud_payload_sha256": "31ec561c03ef6b4c40f0539492db8348c2562142579fe0318d9a7f2094a58d0e",
-    "scope": "Frozen default-profile complete-trace forward; paired cloud benchmark outcome pending. No batched VJP, training speed or quality gain claimed."
+    "scope": "Complete-trace batched forward, all 54 fixed paired CPU calls retained. Batch 1 is 90.1192% slower; batches 32 and 128 improve throughput. No optimizer/training or VJP throughput conclusion.",
+    "cloud_archive_commit": "a010249a27c561e4bf1950e79f467a35f57c5678",
+    "cloud_metadata_commit": "25b3051492b5490afcd1874d230afe60a186e38d",
+    "cloud_report_and_figures_commit": "5f52dcdbcd5df8912c5d5021bb985078d17b90ca",
+    "cloud_outer_archive_bytes": 15611819,
+    "cloud_outer_archive_sha256": "22feae5ebd8cb1261bc9f41ad879b202f36d04954b8780b0e8ec03c5d7dfbcdf",
+    "cloud_scientific_archive_sha256": "4af9f351de20ee836dd0f3d943e9aaaf04108c5633285f5903319adedd341a1d",
+    "cloud_terminal_status": "COLLECTED",
+    "cloud_submit_count": 1,
+    "cloud_release_count": 1,
+    "cloud_independent_array_audit_passed": true,
+    "timed_pairs": 54,
+    "warmup_pairs": 6,
+    "reference_to_candidate_wall_ratio_by_batch": {
+      "1": 0.5259858023759079,
+      "32": 11.764966994875664,
+      "128": 31.195758055940086
+    }
   },
   "natural_p16_execution": {
     "aggregate_status_commit": "157312eb05882bb6dffe8a09523a33ad561e9ddb",
@@ -159,7 +176,44 @@
     "worker_sha256": "02cdcda3b556226ef3778584cc4be1a8af8ec90a4e58f048469c538555c68a79",
     "source_manifest_sha256": "2f83386a2f486018be1b793da901604d87f682502c4fbd418cab38556ebd1b4b",
     "expected_forwards": 64,
-    "actual_outcome_pending": true,
+    "actual_outcome_pending": false,
     "scope": "Unchanged frozen encoder, 16 contexts and four actual damaged input modes; no encoder training or media publication implied."
+  },
+  "natural_e64_execution": {
+    "aggregate_and_independent_report_commit": "e0f82339e2147df5bbaeaa47908a8617ac3c4593",
+    "independent_checker_source_commit": "9fa57bd4874cde26336a7f34c10089407e6a1ef1",
+    "terminal_status": "succeeded",
+    "exit_code": 0,
+    "execution_count": 1,
+    "contexts": 16,
+    "actual_encoder_forwards": 64,
+    "language_calls": 64,
+    "vision_calls": 32,
+    "audio_calls": 16,
+    "original_output_files": 295,
+    "original_output_bytes": 2766359,
+    "private_archive_bytes": 1747280,
+    "private_archive_sha256": "bf8aec643d9de8058c22e4c51fc26481d1ee0b33ffd6eb31c756e5aa2797b3fd",
+    "independent_audit_sha256": "9845d06f5d5038572f64bb1e58a305f72a1cbc823882f391913ed2f07f525690",
+    "independent_audit_passed": true,
+    "actual_worker_wall_seconds": 501.2745171226561,
+    "actual_worker_cpu_seconds": 467.640044,
+    "process_lifetime_peak_rss_bytes": 4990132224,
+    "finite_F32_words": 98304,
+    "raw_to_unit_direction_checks": 64,
+    "four_modal_concat_checks": 16,
+    "media_and_embeddings_published": false,
+    "scope": "Original private bank is retained on the owned host. Independent array/direction/norm/concatenation and recorded source/model identities; no independent transformer internal replay, generator training or quality claim.",
+    "checker_chronology": "Final checker source/bounds fixed locally before numerical output collection. Public source followed known successful terminal/metadata and preceded vector-byte reads."
+  },
+  "batched_phase_vjp": {
+    "scientific_source_commit": "4c5e6a019a6f7e28876f9e12126da1a70f34e5ed",
+    "source_manifest_sha256": "77edeaf235a9b55945ba211c856de9d51f74cc8cb16c05f6e19c5f9ae98e109e",
+    "first_execution_witness_commit": "7d005e3801343c6b154477c6ffb9909d0a495109",
+    "independent_reader_commit": "a7b8ef9934aac1054c0301cc76790e9cd4c5b6f2",
+    "first_execution_original_available": false,
+    "first_execution_producer_pass_observed": true,
+    "independent_scientific_array_qualification_complete": false,
+    "scope": "Local first-run original archive was lost in environment replacement. The published tool-log transcription is not raw scientific evidence. A separate durable qualification is pending; no automatic replacement or performance claim."
   }
 }

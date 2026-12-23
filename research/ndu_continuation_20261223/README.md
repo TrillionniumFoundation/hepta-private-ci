@@ -22,8 +22,14 @@ values that improve generated content enough to pay for the controller.
 | [Initial-state bridge](../ndu_hcsn_bridge_20261223/DESIGN_ZH.md) | Encoder-to-phase-to-head gradients, fixed-step state bound and three-arm training protocol |
 | [Nine-run training results](../ndu_hcsn_bridge_20261223/TRAINING_RESULTS_ZH.md) | Complete encoder/phase/head training: positive trainable-versus-fixed result, negative mean versus MLP, actual costs and independent checks |
 | [Phase state representation](../ndu_hcsn_bridge_20261223/INVERTIBILITY_AND_REPRESENTATION_ZH.md) | A real-arithmetic discrete inverse bound and its implications for encoder information, parameter identifiability and training comparisons |
-| [Batched phase forward](../ndu_hcsn_vectorized_20261223/README_ZH.md) | Complete-trace local numerical qualification, independent byte/array audit and separately frozen paired Colab benchmark |
+| [Batched phase forward](../ndu_hcsn_vectorized_20261223/RESULTS_ZH.md) | Complete-trace independent audit and 54 Colab pairs: batch-32/128 throughput gains and retained batch-1 slowdown |
 | [Natural-media preparation status](../ndu_natural_p16_20261223/evidence/P16_STATUS_SUMMARY.json) | Aggregate P16 completion and audit counts; original media and per-context provenance remain private pending specific publication authorization |
+
+## Current natural-input and derivative progress
+
+All 64 real encoder forwards on 16 natural contexts are complete, with independent F32/direction/concatenation checks and full originals on the owned host. See [E64 results](../ndu_natural_p16_20261223/e64_verification/README_ZH.md). Media and embeddings remain private. Existing typed text/image/audio/video heads and feedback advance provide the next three-arm initial-phase training target; that experiment remains unexecuted.
+
+The [batched VJP source](../ndu_hcsn_vectorized_20261223/VJP_DESIGN_ZH.md) and [Torch boundary qualification protocol](../ndu_hcsn_torch_20261223/TORCH_QUALIFICATION_PROTOCOL.json) are published. A local VJP producer PASS was observed, but its original archive was lost during execution-environment replacement before independent array review. The [explicit loss witness](../ndu_hcsn_vectorized_20261223/evidence/first_run_lost/FIRST_RUN_TOOL_WITNESS.json) preserves the distinction; a separately retained qualification is required.
 
 ## Evidence and version boundaries
 
@@ -50,7 +56,7 @@ fixed, trained generators. The separate initial-state study now trains an
 encoder, an actual two-layer Hepta phase process and both output heads. Its
 trainable phase improves mean joint quality by 0.001695574 over fixed phase,
 but remains 0.001288884 below direct MLP; the current scalar phase is much
-slower. The full proposed model still requires meaningful natural
+slower. A separate full-forward benchmark now measures 11.765x and 31.196x throughput at batches 32 and 128, while batch 1 is 90.1192% slower. These forward timings do not measure optimizer or training throughput. The full proposed model still requires meaningful natural
 text/audio/image/video generation, feedback-controlled neuron dynamics,
 general recursive NDU training, quality constraints and measured device costs.
 

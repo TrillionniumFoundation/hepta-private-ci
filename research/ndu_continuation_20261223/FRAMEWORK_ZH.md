@@ -529,7 +529,7 @@ $$
 
 三臂训练的 [正式协议](../ndu_hcsn_bridge_20261223/TRAINING_PROTOCOL.json) 在实际 Colab train-only 成本测量后冻结：直接 MLP、固定 phase body、可训练 phase body 共享数据曝光与更新次数。九组真实训练和预先固定的独立分析已经完成：可训练 phase 相对固定 phase 的 G 平均差为 +0.001695574，三个初始化均为正；相对直接 MLP 的平均差为 −0.001288884，保留两负一正。全部九组选择最后一个预定 epoch，不能据此宣布收敛或全局最优。[完整结果与原件](../ndu_hcsn_bridge_20261223/TRAINING_RESULTS_ZH.md)。
 
-这个实际增量是合法动力学参数参与全局终端 G 的优化。当前逐样本 phase 的执行费用很高。新的批量forward已按固定协议通过48组实际权重、16组边界状态、276个channel点和16个非法输入检查，完整轨迹／无损归档也经独立reader复核；实际状态最大绝对差1.78e−15，64步边界用例最大2.84e−14，均在事前容差内。匹配的54对Colab计时另按冻结payload执行，不能先由本地数值资格宣称训练或VJP提速。[批量forward资格](../ndu_hcsn_vectorized_20261223/README_ZH.md)。固定步数和固定偏好仍不能代替一般递归 NDU 或动态 portfolio 的联合训练。四模态原网络还带有 28 维动作/反馈/预算/mask 上下文，后续接入应保留该输入及其 VJP。[实际四模态接口](../ndu_hcsn_bridge_20261223/FOUR_MODAL_CONNECTION_ZH.md)。
+这个实际增量是合法动力学参数参与全局终端 G 的优化。当前逐样本 phase 的执行费用很高。新的批量forward已按固定协议通过48组实际权重、16组边界状态、276个channel点和16个非法输入检查，完整轨迹／无损归档也经独立reader复核；实际状态最大绝对差1.78e−15，64步边界用例最大2.84e−14，均在事前容差内。匹配的54对Colab计时现已完成并独立复核：batch32/128每行吞吐分别为原标量的11.765/31.196倍；batch1慢90.1192%。全部18对/批量、6组预热、完整轨迹及环境均保留；API内校验、复制、RK4和读出计入计时，不能推断VJP、优化器或完整训练同比提速。[批量forward实测](../ndu_hcsn_vectorized_20261223/RESULTS_ZH.md)。固定步数和固定偏好仍不能代替一般递归 NDU 或动态 portfolio 的联合训练。四模态原网络还带有 28 维动作/反馈/预算/mask 上下文，后续接入应保留该输入及其 VJP。[实际四模态接口](../ndu_hcsn_bridge_20261223/FOUR_MODAL_CONNECTION_ZH.md)。
 
 对本固定物理 profile，另有 [实数 RK4 可逆性界](../ndu_hcsn_bridge_20261223/INVERTIBILITY_AND_REPRESENTATION_ZH.md)：小步长下每个保持驱动的子步可由压缩映射逆解，逐层顺序允许反向解出所有16个保留状态。它说明理想状态变换本身不必丢失额外信息，但没有保证既定有限 encoder 家族能表示该逆映射、训练易于优化或浮点实现全域单射。
 
