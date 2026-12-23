@@ -33,6 +33,17 @@ interpreted as the Hölder/operator qualification profile.
 | fit action-conditioned tabular dynamics | `fit_transition_model` | `src/world_model.rs` | implemented; evidence uniqueness canonical |
 | bind frozen dataset to world-model training | `verify_world_model_dataset_v2` / `fit_transition_model_verified_v2` | `src/dataset_bound.rs` | implemented |
 | predict supported transition distribution | `predict_transition` | `src/world_model.rs` | implemented |
+| fit paired outcome/next-state atoms | `fit_joint_transition_model` / `fit_joint_transition_model_controlled_v1` | `src/joint_world_model.rs` | implemented; bounded empirical law |
+| inspect the immutable paired law | `predict_joint_transition` | `src/joint_world_model.rs` | implemented; detached synthetic prediction |
+
+The joint-law profile preserves outcome/next-state pairing rather than replacing
+it with a mean outcome and a next-state marginal. Exact mass is `count/sample_count`;
+the separately exported Q32 mass is a largest-remainder approximation. Distinct
+sample identities cannot reuse the same evidence identity. Public predictions
+are detached from the immutable fitted model. These primitives originate in
+research commit `0da0c244afc878464e9e68d2667eeb763213cf32`; integration does not
+authenticate the underlying observations, infer missing clock/reset variables,
+establish a population model, or activate an online policy.
 
 ## Applicability and sensor core
 
