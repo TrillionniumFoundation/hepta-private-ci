@@ -1,0 +1,141 @@
+{
+  "schema": "hepta.hcsn.reflected-comparison.execution-protocol.v1.20261221",
+  "status": "prepared-before-first-matched-comparison-execution",
+  "purpose": "Compare upper32 direction construction under shared search, with separate capped BP without search. This follow-up was selected after exposed earlier results; it is not an independent preregistered architecture benchmark.",
+  "profile": "hepta.hcsn.reflected-network.fixed-physics.8cell-166parameter.research.v1",
+  "scope_source": "../reflected_network_20261221/COMPARISON_SCOPE.md",
+  "native_api": "API.md",
+  "parent": {
+    "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/cd981842febc806f6476a5677068ee63e95d2afa/tools/hcsn/reflected_network_20261221/RAW_RESULTS.zip",
+    "commit": "cd981842febc806f6476a5677068ee63e95d2afa",
+    "archive_bytes": 1541073,
+    "archive_sha256": "94472892e6683380c82bc417c800b60b46fc2dcfd6655386feb2acaa89803dcd",
+    "inherited_evidence": "750 whole-network and134 local derivative comparisons plus parent reflected-law qualification; reused, not rerun",
+    "initializer_interpretation": "Exact numeric warm start from the already trained absorbing model, imported into the reflected profile; never use the parent's24-update final checkpoint",
+    "allowed_input_members": {
+      "fit": {"member": "inputs/fit_inputs.bin", "destination": "fit_inputs.bin", "bytes": 965859, "sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b"},
+      "development": {"member": "inputs/development_inputs.bin", "destination": "development_inputs.bin", "bytes": 240715, "sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6"},
+      "initializer": {"member": "tools/hcsn/reflected_network_20261221/fixtures/initializer.f64le", "destination": "initializer.f64le", "bytes": 1328, "sha256": "a009c7ad20d62c2f179f429fa87ac59add1a40bd5bfb8432aa4a48a2d186e0e9"}
+    }
+  },
+  "data": {
+    "fit_examples": 5999, "development_examples": 1495,
+    "input_encoding": "HCSNI01 header; eight5-feature points repeated10 times; T=80",
+    "rounds": 24, "batch_size": 32,
+    "training_index": "(37*(32*round+j)+17)%1000; round=0..23,j=0..31",
+    "training_example_count": 768, "training_examples_unique": 768,
+    "fit_evaluation_index": "(37*i+17)%1000; i=0..255",
+    "fit_evaluation_scope": "256 examples contained in the training sequence; not a holdout",
+    "development_status": "Already exposed by earlier work; never call it independent test",
+    "development_use": "One common initial evaluation and one final evaluation per arm; no development inputs, labels or metrics enter proposals, search, acceptance, hyperparameters or endpoint selection",
+    "official_test": "Not opened"
+  },
+  "coordinates": {
+    "effective_shape": [4, 8], "upper_cells": [4, 5, 6, 7],
+    "column_order": ["bias", "self_boundary", "cross_lower0", "cross_lower1", "cross_lower2", "cross_lower3", "positive_call_gain", "positive_risk_gain"],
+    "raw_index_formula": ["24+u", "48+u", "52+4*u", "53+4*u", "54+4*u", "55+4*u", "36+2*u", "37+2*u"],
+    "mutable_raw_indices": [24,25,26,27,36,37,38,39,40,41,42,43,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67],
+    "frozen_raw_parameters": 134,
+    "frozen_reference": "Every candidate and checkpoint equals shared INIT on all other134 raw binary64 coordinates, including all90 head parameters",
+    "gain_floor": 1e-8,
+    "gain_map": "gain=softplus(raw); stable inverse only for changed gains; illegal gain rejects the whole candidate without clipping",
+    "gradient_map": "Gain columns: grad_effective=grad_raw/sigmoid(raw); all other mutable columns use identity coordinates",
+    "zero_edit": "Installing current effective coordinates or applying zero direction preserves all166 raw bits; never inverse-softplus-roundtrip unchanged gains",
+    "physical_parameters": "Fixed; no learned physics or variable grid"
+  },
+  "preflight": {
+    "fit_sample_index": 17, "label": 2,
+    "objective": "CE of this real input; one retained forward and one raw VJP mapped to effective32",
+    "effective_coordinates": 32, "absolute_fd_steps": [1e-5, 1e-6], "comparisons": 64,
+    "scaled_error": "abs(analytic-fd)/(1+abs(analytic)+abs(fd))", "error_limit": 5e-6,
+    "expected_perturbed_forwards": 128,
+    "required_raw_fields": ["upper", "column", "raw_parameter_index", "step", "analytic_effective_gradient", "plus_CE", "minus_CE", "central_difference", "scaled_error", "passed", "plus_frozen134", "minus_frozen134"],
+    "additional_gates": ["initializer gain floor", "zero-direction full166 raw identity", "install-extracted-coordinates identity", "frozen134 in every perturbation", "finite outputs and legal probability laws"],
+    "development_access": "None",
+    "gate": "SUMMARY.complete and passed true, WORK has no unfinished operation, PASSED exists, and saved initializer bytes match pinned INIT before every later stage"
+  },
+  "bp_direction": {
+    "objective": "Current32-example batch mean CE",
+    "gradient": "Native reflected full166 VJP, restricted and transformed to effective32",
+    "uncapped_direction": "D=-0.01*mean_gradient_effective",
+    "cost_scope": "Reference VJP also computes frozen-coordinate and input cotangents; measured time is not a lower bound for optimized upper32-only BP"
+  },
+  "direct_direction": {
+    "base_primals": "Reuse driver's32 retained current-batch free forwards; do not recompute base forwards",
+    "output_error": "e_y-softmax(current logits); analytic output CE information, not globally derivative-free",
+    "head_target": "d=(W W^T+I8)^-1 W error with fixed8x10 head; lambda_f=1",
+    "head_solve_relative_residual_limit": 1e-9,
+    "head_residual_scale": "1+max(abs(W*output_error))",
+    "feature_infinity_cap": 0.02, "feature_cap_rule": "Uniform scaling of each full8-vector; no coordinatewise clipping",
+    "trajectory_basis": "u=n/80,n=1..80; phi=u*(1-u)/mean(u*(1-u)); psi=u-mean(u)*phi; initial perturbation zero",
+    "physical_shift": "SPAN/2*(delta_mean*phi+delta_final*psi) per upper cell",
+    "reachable_beta": "Common per-example beta=min(1,half of all positive strict-q slack ratios); no positive floor; save zero/underflow and actual q margins; multiply its entire8-vector",
+    "forced_law": "New reflected law/phase; old-state observations, current forced upper state, unchanged lower trajectory; no boundary,velocity or q clipping",
+    "forced_lower_state_error_limit": 1e-12,
+    "forced_mean_final_feature_error_limit": 1e-12,
+    "regression_rows_per_upper_cell": 2560,
+    "regression_design": "[1,normalized_self,normalized_lower0..3,-Call,+Risk] from forced pre-step state; target inverse-sigmoid drive",
+    "column_scales": "RMS with floor1e-8; intercept1; no centering",
+    "regression": "Mean standardized squared drive residual + ||standardized_coefficients-standardized_current_coefficients||^2; lambda_drive=1",
+    "anchor": "Current arm coefficients each round; not historical raw anchor",
+    "solver": "Native8D SPD Cholesky; all four active sets of two gain lower bounds; retain all solve/KKT records",
+    "kkt_relative_limit": 1e-8, "kkt_scale": "1+max(abs(normal-equation RHS including anchor))",
+    "proposal": "One uncapped D=fitted_effective-current_effective",
+    "forbidden": ["body BP", "body JVP", "body VJP", "BP gradient used for Direct selection"],
+    "failure": "Failure::Infeasible (target/reachability or solver infeasibility) yields unusable proposal and explicit rejection records, then continues fixed batch schedule. Failure::Invariant (API mismatch, failed reflected law/phase, nonfinite collocation, lower-state or feature mismatch) saves partial diagnostics then aborts. Unexpected I/O/execution failure also aborts; missing work remains unknown."
+  },
+  "common_direction_shell": {
+    "infinity_cap": 0.01,
+    "rule": "Uniformly scale full32 direction by min(1,.01/max(abs(D))); retain uncapped/capped values and factor; also applies to plain_bp",
+    "taus_in_tie_order": [-1.0, -0.5, -0.25, -0.125, 1.0, 0.5, 0.25, 0.125],
+    "candidate": "Install current_effective+tau*capped_D; all candidates use the same current round state",
+    "queries": "Every legal search candidate gets fresh free forwards on all32 batch examples, including later rejections; illegal candidates have rejection records without fabricated predictions",
+    "acceptance": "Candidate mean CE<current mean CE-1e-10 and candidate correct>=current correct",
+    "minimum_CE_decrease": 1e-10,
+    "selection": "Lowest actual free-batch CE among passing candidates; exact ties preserve tau order",
+    "no_candidate": "Keep current parameters, save checkpoint and continue all24 rounds",
+    "search_arms": ["bp_search", "direct_search"],
+    "plain_bp": "Apply capped BP direction at tau=+1 if legal; no search, improvement gate or artificial candidate forward; illegal step is rejected and current parameters retained. This is capped gain-constrained effective SGD, not unrestricted raw SGD."
+  },
+  "workflow": {
+    "phase_order": ["preflight", "initial", "bp_search", "direct_search", "plain_bp"],
+    "processes": "Five sequential subprocesses of the same verified native binary, inheriting the owner/runner user process group; no detached native session",
+    "initial": "Shared initial fit256/development1495 evaluation once",
+    "arms": "Each is a new process from exact pinned INIT; no state/checkpoint transfer between arms",
+    "endpoint": "Each saves24 checkpoints and evaluates only its fixed24-round endpoint on fit256/development1495",
+    "posthoc_diagnostic": "After directions/results freeze, offline round0 BP effective gradient dot Direct direction may be computed from saved records, never fed back to Direct; later trajectories cannot share gradients",
+    "timing_scope": "One fixed execution order, not a randomized or repeated timing experiment"
+  },
+  "evidence": {
+    "every_stage": ["started outer receipt before launch", "stdout", "stderr", "WORK.json", "SUMMARY.json", "source,data,binary,preflight identities"],
+    "every_arm": ["INITIAL", "UPDATE_00..23", "FINAL raw parameter arrays", "final fit CSV", "final development CSV"],
+    "every_round": ["all32 indices and labels", "baseline features,logits,CE,predictions", "raw/effective BP gradient where applicable", "uncapped/capped direction", "current/requested/installed effective coefficients", "all eight search candidate status/parameter/prediction/metric records", "selection,frozen134,time and work"],
+    "direct_extra": ["head target/output error", "cap,beta and forced feasibility", "Q_ROWS.f64le: two little-endian f64 values(q0,delta_q) per row in example,time,upper order; all320 rows per completed example", "COLLOCATION_ROWS.f64le: nine little-endian f64 values(design8,inverse_drive) per row in the same example,time,upper order", "EVIDENCE_ROWS.json: binary widths,row counts,range and valid-prefix semantics; incomplete rows never padded; all files bound by outer artifact manifest", "regression moments/scales/current anchor", "all active-set/KKT records", "internal attempted/successful work including failed solves"],
+    "prediction_invariants": {"maximum_mass_error": 1e-10, "minimum_probability": -1e-14, "escape": "exactly zero"},
+    "plain_scope": "No per-candidate predictions claimed when no candidate forward was performed; retain actual update/direction",
+    "failure_preservation": "Keep rejected candidates and all prior attempts; partial counters are lower-bound prefixes, unknown unfinished work remains explicit"
+  },
+  "accounting": {
+    "search_training_forward_cap_per_arm": 6912, "search_current_retained_per_arm": 768,
+    "search_candidate_forward_cap_per_arm": 6144, "plain_training_retained": 768,
+    "shared_initial_and_three_final_evaluation_forwards": 7004,
+    "query_scope": "Training caps exclude preflight/final evaluation; report actual invalid,unused,failed budget without fabricating consumed calls",
+    "separate": ["retained/omitted forward attempts,successes,steps", "VJP attempts,successes,reverse steps", "forced law/phase", "all factorization/solve attempts", "candidates/rejects", "serialization", "compilation", "downloads", "shared stages", "final evaluations", "archive"],
+    "timing": "Same host,binary,single CPU affinity; nested direction/search/write intervals are not added to arm process time again",
+    "quality": "Report quality,actual queries,full cost jointly; faster worse endpoints are not matched time-to-quality wins; no-search BP has a separate query budget"
+  },
+  "deployment_separation": {
+    "science_host_independent": true,
+    "host_authority": "Separate sealed RUN_PLAN.json binds public commit URLs,source/binary/data hashes,sizes and limits without source/archive self-reference",
+    "preferred_route": "Task-owned hepta-runtime Colab CPU; root owns plan/execute/inspect/collect and original request identities",
+    "binary": "Root generic x86_64 Linux -O build without target-cpu=native; cloud verifies/downloads/executes, installs no compiler",
+    "envelope": "One CPU affinity,at most2GiB RLIMIT_AS per process inherited by children(not a cgroup total),600-second outer job,final artifact<=32MiB; requested limits are maxima, not guarantees; lower inherited hard limits are preserved",
+    "inherited_limits": "AS,CPU,FSIZE,NOFILE each use min(requested maximum,finite inherited hard limit), recording before,requested,applied,after. Never increase an inherited hard limit. A resource failure preserves incomplete evidence without automatic science retry.",
+    "runner_contract": "Pinned hepta-runtime runner launches user source as its child; bootstrap execv preserves that child PID/process group and parent finalization. Native workers inherit the same group for outer cleanup; see HOST_CONTRACT_REVIEW.md for reviewed source and installed-observation scope.",
+    "privacy": "Pinned public files only; no credentials or account configuration"
+  },
+  "changes_and_limits": {
+    "before_execution": ["Follow-up after negative direct and positive full166 exposed results", "current ridge anchor", "shared signed eight-point search", "separate capped no-search BP", "64 effective-coordinate preflight plus full raw evidence"],
+    "not_established": ["from-scratch training", "independent generalization", "full166 learning without BP", "globally derivative-free learning", "multimodal superiority", "optimized BP time lower bound", "HIA acceleration", "quality-matched training advantage"]
+  }
+}

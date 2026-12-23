@@ -1,0 +1,133 @@
+{
+  "schema": "wsp.head147.numeric-contract.toy-protocol.v1",
+  "status": "DRAFT_REQUIRES_ROOT_REVIEW",
+  "event_id": "wsp0b80-head147-numeric-contract-toy-v1",
+  "source_file": "run_once.py",
+  "source_bytes": 17582,
+  "source_sha256": "04b37a357a5c693c9a47c269f1e5d60b924389fb3631c83752032907bf3bf3af",
+  "inputs": [
+    {
+      "path": "fixtures.json",
+      "bytes": 2888,
+      "sha256": "85ca4e09b2397ad68787050205682eb772d3769f6302ad1d04d94cc01c960cc7"
+    },
+    {
+      "path": "NUMERIC_CONTRACT_SUPPLEMENT_ZH.md",
+      "bytes": 9660,
+      "sha256": "e4a3be3a7a8a47cabfacccb07f57f36737f6c3525e9b9537b814fcded42ec177"
+    },
+    {
+      "path": "PREPARATION_NUMERIC_PROFILE.json",
+      "bytes": 706,
+      "sha256": "44c1f89e3c51cb314afaa3ebccee1f5f477874f6f1341c0281db03290c43cc0a"
+    },
+    {
+      "path": "PRIOR_INPUT_MANIFEST.json",
+      "bytes": 566,
+      "sha256": "b6f5ff89b77682198675afe3e87cf85abd6fd7548b8fd238e94f95202c0b52c7"
+    },
+    {
+      "path": "inputs/ROOT_ACTION_PROOF.original.md",
+      "bytes": 9725,
+      "sha256": "8816647564038ac6e491e640b98c2a358cabb343679f27b673850681134074e9"
+    },
+    {
+      "path": "inputs/OPERATIONAL_PROPOSAL_V2.original.md",
+      "bytes": 11369,
+      "sha256": "b18b938c020b0b7f22b8132ddb25eb258309fb69aa135979eb9a7b0cc4398c31"
+    },
+    {
+      "path": "ROUTE.json",
+      "bytes": 790,
+      "sha256": "3df048f3b18cc22315fffcce038b3ffc6af44b977ff64359990733f58e6208ba"
+    }
+  ],
+  "input_files": 7,
+  "input_bytes": 35704,
+  "output_directory": "/tmp/wsp0b80-head147-numeric-contract-run-v1",
+  "execution_once_only": true,
+  "unknown_policy": "inspect the original local invocation and output identity only; do not start a new invocation or key",
+  "resource_contract": {
+    "cpus": 1,
+    "cpu_affinity": 0,
+    "process_RLIMIT_CPU_soft_hard_seconds": [
+      5,
+      5
+    ],
+    "RLIMIT_AS_bytes": 268435456,
+    "Python_guard_seconds": 9,
+    "external_total_timeout_seconds": 10,
+    "external_timeout_signal": "KILL",
+    "RLIMIT_NOFILE_soft_hard": [
+      64,
+      64
+    ],
+    "RLIMIT_FSIZE_each_file_bytes": 65536,
+    "aggregate_output_bytes_prewrite": 196608,
+    "supervisor_cgroup_claim": false,
+    "timing_scope": "full process CPU constrained by RLIMIT; reported snapshots end after fsync and before terminal flush/teardown; overall exit and timeout receipt additionally required"
+  },
+  "expected_cost_on_complete": {
+    "check_cases": 12,
+    "explicit_builtin_float_additions": 5,
+    "explicit_Fraction_to_float_conversions": 2,
+    "QP_point_checks": 7,
+    "maximum_QP_dimension": 2,
+    "maximum_QP_constraints": 3,
+    "toy_saved_F64_words": 5,
+    "toy_saved_F64_bytes": 40,
+    "optimizer_iterations": 0,
+    "model_forward": 0,
+    "encoder": 0,
+    "DP": 0,
+    "new_worlds": 0,
+    "random_draws": 0,
+    "native_hia_calls": 0,
+    "new_actual_147_parameters": 0
+  },
+  "negative_controls": [
+    "primal infeasible even with algebra gap",
+    "negative dual multiplier even with positive algebra gap",
+    "empty feasible set with zero algebra gap",
+    "strict half-gap underflow would weaken tie guard",
+    "continuous ball point whose F64 stored candidate exceeds radius"
+  ],
+  "qualification_requires": [
+    "source/profile/all input hashes unchanged",
+    "one CPU affinity and all resource guards applied",
+    "exact 12 ordered checks completed",
+    "all exact rational expected P/D/algebra_gap values match",
+    "primal and dual feasibility independently checked before a gap bound is exposed",
+    "toy F64 word artifact complete readback matches declared words",
+    "partial checks and failure preserved; final result success flag alone insufficient",
+    "all output hashes and caps valid",
+    "terminal success=true and original durable local exit code 0 before external timeout"
+  ],
+  "scope": [
+    "synthetic mechanics and exact arithmetic only",
+    "no solver search or optimization and no new actual candidate",
+    "two explicit toy summation producers are not a claim about NumPy/BLAS",
+    "prior 305 and safe-anchor protocols/inputs unchanged",
+    "actual producer all-domain margin or winner gate still required",
+    "continuous proxy distance bound is not a quality or NDU guarantee"
+  ],
+  "planned_argv": [
+    "/usr/bin/timeout",
+    "-s",
+    "KILL",
+    "10s",
+    "/usr/bin/python3",
+    "-I",
+    "/tmp/wsp0b80-head147-numeric-contract-preparation-v1/run_once.py",
+    "--protocol",
+    "/tmp/wsp0b80-head147-numeric-contract-preparation-v1/PROTOCOL_FROZEN.json",
+    "--protocol-sha256",
+    "FINAL_PROTOCOL_SHA256_REQUIRED"
+  ],
+  "post_run": [
+    "preserve complete stdout/stderr/exit plus all failure outputs",
+    "static original-byte readback only; no repeat arithmetic or solver execution",
+    "publish bounded report/source/fixtures/protocol/results to private-ci on live main CAS",
+    "retain full archive and report in Library"
+  ]
+}

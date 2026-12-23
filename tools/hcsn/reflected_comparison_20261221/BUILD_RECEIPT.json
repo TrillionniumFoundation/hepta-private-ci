@@ -1,0 +1,227 @@
+{
+  "schema": "hepta.hcsn.reflected-comparison.build.v1",
+  "status": "compiled_and_abi_checked",
+  "source_commit": "9ea7e0641c721818e683bd2eaa4535f0f1f848e5",
+  "source_identity_scope": "enumerated files; local Git checkout HEAD is not asserted",
+  "scientific_model_calls": 0,
+  "training_updates": 0,
+  "host": {
+    "machine": "x86_64",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "libc": [
+      "glibc",
+      "2.41"
+    ],
+    "affinity_before": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "affinity_after": [
+      0
+    ]
+  },
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/da8d4b2df479/.tools/rust-1.95.0/bin/rustc",
+        "--edition=2024",
+        "-O",
+        "tools/hcsn/reflected_comparison_20261221/comparison.rs",
+        "-o",
+        "/workspace/scratch/da8d4b2df479/audit/reflected_comparison_build_v1/comparison"
+      ],
+      "cwd": "/workspace/scratch/da8d4b2df479/audit/reflected_comparison_build_v1/source",
+      "kind": "compile_only",
+      "status": "returned",
+      "started": true,
+      "timeout_seconds": 180,
+      "exit_code": 0,
+      "exit_code_known": true,
+      "termination": null,
+      "cpu_scope": "RUSAGE_CHILDREN delta for reaped children; unreported descendant CPU is not imputed",
+      "pid": 8,
+      "process_group_id": 8,
+      "wall_seconds": 7.503311972001029,
+      "cpu_seconds": 7.320311
+    }
+  ],
+  "source_files": [
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/comparison.rs",
+      "bytes": 4391,
+      "sha256": "d65b79ca6691353e3d82863f51d293109acb2ba271743a8e80ca558a286039e8"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/coordinates.rs",
+      "bytes": 4787,
+      "sha256": "1411219527ac31c24d6b63ea5d843e360eb1263990eef014392456027fa635df"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/records.rs",
+      "bytes": 11046,
+      "sha256": "68f2c93cc5a2b21b1c0d50ae87dd0ecaaba8c049cdc4492faf6fee95d09418ba"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/batch.rs",
+      "bytes": 5350,
+      "sha256": "4b0cc104e51227b342ab29c694c0e7d1dbe99674e44508ddd4d7ad8cdda4831d"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/preflight.rs",
+      "bytes": 6809,
+      "sha256": "933591dc928970ad913bd85ee8c0cc48a227bf4ae2a585f0ba2af480621516a0"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/candidates.rs",
+      "bytes": 9002,
+      "sha256": "3bb44ddd9f59554152009758a9b36d31535e9f02d11a77a3fd9a07147cdc67cf"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/training.rs",
+      "bytes": 8945,
+      "sha256": "f9df9915d7ab71dc476d66c9edeebbca9435f69f325205b675e27c024c2eb143"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/direct.rs",
+      "bytes": 15875,
+      "sha256": "091bd113cd087a0b788e1bcc3713f202f7f8431a8c88b0606306f3705ec72be0"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/direct_targets.rs",
+      "bytes": 15184,
+      "sha256": "874e037c1f4b4e15ca56be9eedb27a0b54fb160f27ce4247bc9aef6e93d033dd"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/direct_solver.rs",
+      "bytes": 11241,
+      "sha256": "bdcbe4891749ec46183725a437b7c48d37557e2f823413ed436c36a39cf3a40e"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+      "bytes": 18313,
+      "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28"
+    },
+    {
+      "path": "tools/hcsn/reflected_boundary_20261221/reflected_ops.rs",
+      "bytes": 10425,
+      "sha256": "8359cf5ee4edd65c6a9a2a56dfe85be061be1f75a1f47c2d2737f29f5e91f9cc"
+    },
+    {
+      "path": "tools/hcsn/reflected_network_20261221/data.rs",
+      "bytes": 3086,
+      "sha256": "5bf6d63c5fad8f6947a42e0f68f51d45c954eb4e2326d409f8d1440578855aed"
+    },
+    {
+      "path": "tools/hcsn/reflected_network_20261221/network.rs",
+      "bytes": 8906,
+      "sha256": "249e799bd92716d00b1717f381a1773a24f57e8a137894bb54f991a8acbf4d93"
+    },
+    {
+      "path": "tools/hcsn/reflected_network_20261221/reverse.rs",
+      "bytes": 6663,
+      "sha256": "e538cec23cc2b3089c25af5b225c186661c477ae82dc9928a0ec505d55ec1a0f"
+    },
+    {
+      "path": "tools/hcsn/reflected_network_20261221/reverse_law.rs",
+      "bytes": 4893,
+      "sha256": "6673c2afbdce386b1460c2aadfb2d1ef08aabe1af242bc2b155bc97e03eea30b"
+    },
+    {
+      "path": "tools/hcsn/reflected_network_20261221/reverse_phase.rs",
+      "bytes": 2554,
+      "sha256": "92db7a2965e58998db0013b5b50d5deacc46dffc684e56f4e1944fe2990ff537"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/EXECUTION_PROTOCOL.json",
+      "bytes": 14487,
+      "sha256": "b51758c59a0676362db6d4043dd1ca2e923437194ee040e8b47d5579d9410d5a"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/API.md",
+      "bytes": 3672,
+      "sha256": "c134a5e1589899783252a6ab78988e0c359010d089153670051cbd49c9ac054c"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/README.md",
+      "bytes": 7244,
+      "sha256": "d64244e884cfe0663863ba18b61feffc221a674820609e08f33b6145bbfc0f4c"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/DIRECT_METHOD.md",
+      "bytes": 8933,
+      "sha256": "b73deb693bd1c2553cbd0e51565c73f7f1a5aa61e59845260621fc3d7ee8ed98"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/PACKAGE_FORMAT.md",
+      "bytes": 6823,
+      "sha256": "2112479874de867cd76c4af55ae3054209deffaeb818269d48bebc19d00a93b0"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/HOST_CONTRACT_REVIEW.md",
+      "bytes": 5976,
+      "sha256": "d5ee684107b05340ff53144b4f71c160aadc04331d822178d3b4838c8c2d48a0"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/RUN_PLAN.template.json",
+      "bytes": 1381,
+      "sha256": "b7ebe2e0e072fe0b305c77beb00d50079c05007183dbbf821c57c2247dacc6c6"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/run_comparison.py",
+      "bytes": 20674,
+      "sha256": "a85f75748f51574a3ef7b78652acd4947e90edd876181f8c4fe53fbc75d2190a"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/cloud_bootstrap.py",
+      "bytes": 12430,
+      "sha256": "5959a11e9e9fa18942b2d50bf5ef1f5b50d8bf910cba3c4625bdde3c487a4c8f"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/build_package.py",
+      "bytes": 13229,
+      "sha256": "141c3e7ea902eda70a101c20d77db7677d7b3cc9e21ecb303d3edb2b4fd94dba"
+    }
+  ],
+  "compiler": {
+    "path": "/workspace/scratch/da8d4b2df479/.tools/rust-1.95.0/bin/rustc",
+    "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6",
+    "version": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+    "scope": "compiler executable and declared version; not a complete toolchain hash"
+  },
+  "binary": {
+    "path": "comparison",
+    "bytes": 4723856,
+    "sha256": "b59c347c1d5afcf71732f693f0e2d063de6a8ea2f673476ad099aec15ced3867"
+  },
+  "abi": {
+    "required_glibc_versions": [
+      "2.2.5",
+      "2.3",
+      "2.3.4",
+      "2.5",
+      "2.14",
+      "2.16",
+      "2.17",
+      "2.18",
+      "2.27",
+      "2.28",
+      "2.29",
+      "2.30",
+      "2.32",
+      "2.33",
+      "2.34"
+    ],
+    "observed_metadata_glibc": "2.39",
+    "version_requirement_within_observation": true,
+    "target_cpu_native": false,
+    "scope": "ELF version requirement check; scientific executable has not been run"
+  },
+  "wall_seconds_before_packaging": 7.738291276000382
+}

@@ -1,0 +1,38 @@
+hia-asm.v1 hepta.hia.program.v8 wsp_risk_atom_odd_v1
+exports(wsp_risk_atom_odd_v1)
+fn wsp_risk_atom_odd_v1(loss_code:u32,fee:u32,eta_code:u32) -> (u64) effects() entry(entry)
+block entry(loss_code:u32,fee:u32,eta_code:u32)
+  v1:u32 = const() {"value":1048576}
+  v2:u32 = const() {"value":2097152}
+  v3:bool = compare.gt(loss_code,v2)
+  v4:bool = compare.gt(fee,v1)
+  v5:bool = compare.gt(eta_code,v2)
+  v6:bool = bool.or(v3,v4)
+  v7:bool = bool.or(v6,v5)
+  branch v7 invalid() valid(loss_code,fee,eta_code)
+block invalid()
+  v31:u64 = const() {"value":9007199254740991}
+  ret(v31)
+block valid(loss_valid:u32,fee_valid:u32,eta_valid:u32)
+  v11:u32 = int.add.wrap(fee_valid,loss_valid)
+  v12:bool = compare.gt(v11,eta_valid)
+  v13:u32 = select(v12,v11,eta_valid)
+  v14:u32 = int.sub.wrap(v13,eta_valid)
+  v15:u32 = int.add.wrap(loss_valid,loss_valid)
+  v16:u32 = int.add.wrap(v15,loss_valid)
+  v17:u32 = int.add.wrap(v16,v16)
+  v18:u32 = int.add.wrap(v17,loss_valid)
+  v19:u32 = int.add.wrap(v14,v14)
+  v20:u32 = int.add.wrap(v19,v19)
+  v21:u32 = int.add.wrap(v20,v14)
+  v22:u32 = int.add.wrap(v21,v21)
+  v23:u32 = int.add.wrap(v22,v14)
+  v24:u32 = int.add.wrap(v18,v23)
+  v25:u32 = int.add.wrap(v24,v24)
+  v26:u32 = int.add.wrap(v25,v25)
+  v27:u32 = int.add.wrap(v26,v24)
+  v28:u64 = int.cast(v27) {"mode":"wrap"}
+  v29:u64 = const() {"value":4503599664070656}
+  v30:u64 = int.sub.wrap(v29,v28)
+  ret(v30)
+end
