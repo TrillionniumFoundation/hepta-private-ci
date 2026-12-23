@@ -1,0 +1,117 @@
+{
+  "schema": "stateful-fixed-head8-train-input-preparation-first-summary-v1",
+  "source_publication_commit": "fee5a436f662e8192a8b4844009f2fffe235393e",
+  "source_manifest_sha256": "eaee251fbe2136bff6a6f4cdc553118543c32dc23841962c0b11faaa59015ded",
+  "extractor_sha256": "c0555f2193e53483fb1b4d1616f5cd72bc58e4d79b5e95351e2467dda6e57d32",
+  "protocol_sha256": "851cfcb8fa7a0ad4fd5850831f9d8f51f9016b87bf87d9f542f2bd989959ec5d",
+  "codec_sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f",
+  "completed": true,
+  "execution_count": 1,
+  "automatic_retry": false,
+  "native": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "stdout_bytes": 339,
+    "stderr_bytes": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "timed_out": false
+  },
+  "requested_native_limits": {
+    "timeout_seconds": 120,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "interpreter": "/usr/bin/python3",
+    "isolation_flags": [
+      "-I",
+      "-B"
+    ],
+    "observed_peak_memory_or_CPU_time": null
+  },
+  "original_science_archive": {
+    "bytes": 47396463,
+    "sha256": "e59ad0d05752501e9519f7cc1b23d8dc2a38e290ae55384a6bc1372bca22100f"
+  },
+  "original_bank_archive": {
+    "bytes": 2803293,
+    "sha256": "173987dba2cc71f5bde849dc07b06d7b3b6d14143f4cb4737c02d4672d6d63e5"
+  },
+  "context_order": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "modality_order": [
+    "text",
+    "image",
+    "audio",
+    "video"
+  ],
+  "output_files": {
+    "head8.f32le": {
+      "bytes": 3308588,
+      "sha256": "90fab334794c9dbfae2b1eaf8d64fd97497cd14ca6c615a53686ac18d24b6654"
+    },
+    "stateful_train_inputs.private.zip": {
+      "bytes": 580684,
+      "sha256": "6689b628aed6014f15ddccbf28e14f233549e1dda772d32f721fb1db87f7046d"
+    }
+  },
+  "bundle_members": 37,
+  "bundle_member_raw_bytes": 575860,
+  "input_manifest": {
+    "bytes": 27439,
+    "sha256": "c9a1bdfe47e36d8add5b5e1afbde6572e41de4000b9b585c9f8892b2485e026e"
+  },
+  "private_declared_files": 2,
+  "private_declared_bytes": 3889272,
+  "installed_contract_limits": {
+    "each_file_bytes": 4194304,
+    "declared_files_total_bytes": 8388608,
+    "native_input_transport_archive_bytes": 9437184,
+    "input_manifest_bytes": 131072,
+    "future_entry_size_is_separate": true
+  },
+  "source_and_input_identity": {
+    "entries": 5,
+    "before_after_equal": true,
+    "atime_excluded": true,
+    "post_retention_streamed_hash_recheck": true
+  },
+  "access_log_entries": 43,
+  "failures": [],
+  "scope": {
+    "ML_imports": 0,
+    "checkpoint_numeric_words_decoded": 0,
+    "checkpoint_selection": 0,
+    "embedding_payloads_read": 8,
+    "evaluation_payloads_read": 0,
+    "full_295_file_revalidation_claimed": false,
+    "model_encoder_optimizer_calls": 0,
+    "original_archive_opaque_bytes_hashed": true,
+    "original_input_media_payloads_read": 0,
+    "original_manifest_all_split_metadata_parsed": true,
+    "quality_or_loss_or_reward_calls": 0,
+    "target_payloads_read": 32
+  },
+  "archive": {
+    "bytes": 3845571,
+    "sha256": "c0796321ccf250a9e1f9a8b60c56a801de5c4817167cacaa3a6ce01feb35d698",
+    "members": 67,
+    "raw_bytes": 4744902,
+    "manifest": {
+      "bytes": 11271,
+      "sha256": "ee68d37df0cf3e1dbdf3b12822bfcb6bbc9b8aba3e7adcfaaea0c8c9bf356eab"
+    },
+    "two_complete_copies_verified": true,
+    "same_host_distinct_directories": true,
+    "independent_failure_domains": false
+  },
+  "no_joint_update_or_new_provider_execution": true
+}

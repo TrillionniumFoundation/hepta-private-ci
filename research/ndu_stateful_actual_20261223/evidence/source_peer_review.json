@@ -1,0 +1,58 @@
+{
+  "schema": "stateful-actual-source-peer-review-v1",
+  "reviewer": "ndu_portfolio_theory",
+  "status": "source_only_GO_no_blocking_finding",
+  "candidate_manifest_sha256": "6ff0e711709c3c384a416237fa0b55e093b72b26635897a502876ca03d4999f3",
+  "complete_source_text_pack": {
+    "bytes": 46044,
+    "sha256": "a64d7441b4955bd69400b31803deb7027be85912f019530ca98c8a59907c149a"
+  },
+  "source_files": {
+    "PROTOCOL.json": {
+      "bytes": 5111,
+      "git_blob_sha1": "11c347edb9cbf18921925cfcab49ea9cb22ad2c9",
+      "sha256": "8dbe535aed3cbe7f67866c30b8e8921488a881dedf184d00d81c680ef7bd0e86"
+    },
+    "README_ZH.md": {
+      "bytes": 7710,
+      "git_blob_sha1": "9412e7686e023cea7a70a5a1af9c159cbd48ebca",
+      "sha256": "5b1b6381b4bfc35a04346fc3fef2e2c5d2e459f5390ccf4827c8c9f4a5bf1fca"
+    },
+    "SOURCE_BINDINGS.json": {
+      "bytes": 3064,
+      "git_blob_sha1": "0c56849784e911031c209bfceb8e4307ef778ebd",
+      "sha256": "64555a4197876926fa8264bb6878a49ccd99dcd9eae3a6a35087e197d210fbb4"
+    },
+    "stateful_actual.py": {
+      "bytes": 14196,
+      "git_blob_sha1": "15b9f6822f37096aa4ed135e956b8cf5d958e5c5",
+      "sha256": "deebac6a0d652a843f4f5daa3e365fe67d32a0a264d9603b248d3393278f0632"
+    },
+    "stateful_actual_records.py": {
+      "bytes": 12590,
+      "git_blob_sha1": "5faeba03e7b0e8badb443eb0387a7625bb4bcec3",
+      "sha256": "855c9435980a3bdbbf78f2e508d6697f19a82eba480f37e6e4b0da8e229fbd3a"
+    }
+  },
+  "original_integer_policy_source_sha256": "ebd7b5d8df3e2daac3e181d63a7bb745ea4aa40d35597388a81890daf4025179",
+  "reviewed": [
+    "Both Python modules in full, complete protocol/README/bindings/manifest and original integer_policy.",
+    "Exact F32 represented probabilities normalized as Fractions, then unchanged 1+largest_remainder(11p), original tie order.",
+    "Root STOP64*k4, child STOP2*ka*l4, depth2 ka*lb over1024; nine conditional edges/node and total73 leaves.",
+    "Complete persistent F64 state, no last unused carry, actual codec-derived F64 feedback, source-bound shared parameters before/after.",
+    "Length-delimited public key binds source/model/root/current physical words, mask, actual initial/current caches and ordered action/payload bytes; IDs and signs are provenance only.",
+    "Post-generation quality reuses original exact Fraction codecs; one whole binary64 FixedPathPrices.charge then Fraction.from_float, no duplicate fee.",
+    "Full exact expected modal/G/fee/reward/validity/nonempty/STOP/depth with no automatic Q32, CE, optimizer or action selection.",
+    "Manual record serializers contain no undecoded dataclass or Fraction objects at JSON boundary."
+  ],
+  "scope_limits": [
+    "No new candidate/Torch import, model/codec/target execution, qualification or actual output read.",
+    "Source review does not authenticate manually forged dataclasses or replace outer source/checkpoint/native completion gates.",
+    "Raw neural head arrays are not retained by this actual consumer; hashes do not independently replay head inference or raw-to-codec quantization.",
+    "Generation returns a complete in-memory tree. The stated prefix-retention promise is for bytes already written by put; a future runner must not claim all intermediate RAM output from a failed generation was persisted.",
+    "Actual score function currently reports exact expectations only; new-price CE/paired cross-target evaluation still needs the separately fixed caller/reader.",
+    "Whole unused-flow checkpoint preservation remains external, despite active model seal covering825228 coordinates."
+  ],
+  "source_modified": false,
+  "execution_performed": false
+}
