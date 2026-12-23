@@ -231,6 +231,72 @@ lose long-horizon information; preserve registered memory paths and test retenti
 Stop on no-progress/budget/freshness failure without treating unknown effects as
 pure repeatable computation. No general efficacy follows from increased depth.
 
+### Heterogeneous state and delayed circuit updates
+
+Choose a kernel independently of the functional lineage. The common stem is the
+lifecycle and typed computation contract; a shared encoder is a separately
+measured implementation choice. A memory register, temporal predictor and
+deterministic verifier need different state semantics under the same contract.
+Keep the Laya candidate, frozen shared encoders and small numerical heads in the
+same measured backend comparison.
+
+For fixed inputs and parameters, assume component gain bounds
+`||F_i(x)-F_i(y)|| <= sum_j A_ij ||x_j-y_j||`, with `A >= 0`.
+If `w > 0` and `q < 1` satisfy `A*w <= q*w`, the weighted maximum norm
+`max_i ||x_i-y_i||/w_i` contracts at a synchronous update. The bound must cover
+the operating tube and admitted routing modes, not just a sampled Jacobian.
+Switched modes need a common bound or a separate switched-system argument.
+
+Asynchronous comparisons must fix the update schedule and read timestamps,
+bound read age, and require every component to update within a finite window.
+Contraction then applies over complete epochs that flush stale history and update
+every component, not to each individual cell call. Independent schedule or branch
+changes need additional timing/routing error terms. Quantization, message
+compression and kernel approximation enter as per-update disturbances.
+
+Precisely, index completed updates by `k -> k+1`, with initial history `[-D,0]`.
+Let every sliding window of `M` steps update each dynamic component, and each read
+have age at most `D`. Legal mixed snapshots must remain inside the gain-bound
+domain. Define `E(k)=max_i ||h_i(k)-g_i(k)||/w_i`,
+`V(k)=max_{k-D <= s <= k} E(s)`, and `L=M+D`. For the same inputs, kernel/profile,
+schedule and read versions, `V(k+L)<=q*V(k)` and
+`E(k)<=q^floor((k+D)/L)*V(0)`. Each updated component first falls below `q*V(k)`;
+within `M` steps all have updated, and another `D` steps remove stale history.
+This proves the epoch inequality; induction gives the stated rate. No completed
+update or uniform wall-time bound follows from a queued or pending call.
+
+If the total residual difference between the compared updates is bounded by
+`epsilon_i`, put `epsilon=max_i epsilon_i/w_i` and `R=epsilon/(1-q)`. Then
+`E(k)<=R+q^floor((k+D)/L)*max(V(0)-R,0)`: the positive excess over `R` satisfies
+the same homogeneous comparison. Residuals include all arithmetic and coding
+errors; two independently perturbed trajectories generally require both bounds.
+Do not replace this with `V(k+L)<=q*V(k)+epsilon`: repeated updates inside an
+epoch can add disturbances repeatedly. For two independent scalar cells with
+gain `1/2`, disturbance `1`, schedule `(1,1,2)` and zero initial state, `M=3,D=0`
+but `V(3)=1.5`, exceeding that incorrect formula's value `1`.
+
+A persistent MEM hold has self-gain one. Treat its committed output as an
+explicit bounded input to the contracting subgraph, or use a hybrid invariant
+preserving its state. Do not introduce decay merely to satisfy contraction.
+Zero elapsed-time temporal dynamics preserve the numerical hidden state exactly;
+discrete memory commands and counters follow their own operation contracts.
+Positive-time steps declare rounding and overflow semantics.
+
+Wrap the existing Sparse V1 path in a compatibility adapter that preserves its
+persisted encoding, then add one HIA
+persistent or temporal state layout. The common envelope binds owner/run/cell,
+epoch/revision, predecessor, kernel/state ABI, parameter version, event and
+availability times, and state/message limits. Kernel-specific codecs validate
+payloads. Prepare/step proposes; the existing owner checks and commits. Migration
+uses a versioned mapping, never reinterpretation of old bytes. Both kernels must
+reach the real consumer and cold recovery before the heterogeneous path passes.
+
+Begin composition with a serial macro-step whose consumed read set is frozen.
+Record consumed output versions and availability times. Independent cell CAS
+operations do not make a seven-cell step atomic. An unknown native call retains
+its original intent and reservation. Matching headers or digests do not replace
+validation of the operation's complete state-transition semantics.
+
 ## 4. Deterministic reference algorithm
 
 ```text
@@ -605,6 +671,85 @@ function/history class plus actual owner-path evidence, not universal/meta-RL/sc
 branding. No new global plan, model server, database or per-cell gate is required.
 
 ## 13. Implementation sequence and completion rule
+
+### Seven functional lineages and HIA delivery
+
+PERC, MEM, PRED, CTRL, VERIFY, ACT and LEARN are an initial research division of
+responsibilities, distinct from biological taxonomies and the eleven-value
+`CellRoleV1` enum. Keep lineage, kernel, continuous profile, logical instance and
+serving process separate. Communication is a typed cross-lineage function.
+Deterministic VERIFY and ACT adapters need not acquire trainable weights.
+A functional lineage may compose DecisionCells and fixed services; the
+seven-lineage partition does not create seven trainable cell kinds.
+
+The following are implementation targets, not exported HIA instructions. Every
+kernel first declares shapes, fixed-point format, rounding, overflow, time units,
+state codec and complete input/output mutation rules. Independent reference
+semantics check both normal and failing executions. Native execution, owner
+integration and task improvement have separate acceptance results.
+
+| Lineage / role mapping | Next implementation slice | Acceptance and causal comparison |
+| --- | --- | --- |
+| PERC / Representation | Shared encoder ABI, private projection, masks, calibration | Frozen shared representation, private learned head and controlled unfreezing; unseen quality and full encoder cost |
+| MEM / MemoryRead | Complete WRITE/HOLD/READ/RESET frame validation; persistent pair/ring; bounded retrieval/replay | Exact values and read provenance, cold recovery, unknown-call retention; no/random/relevant/order-shuffled replay at equal reads |
+| PRED / Predictor | Real-time temporal kernel and calibrated multi-horizon head | GRU, diagonal SSM and frozen temporal baselines; irregular time, missing inputs, future error and retention |
+| CTRL / Value, Decision, Planner, Router | State-aware belief and memory-risk control through the common owner | Strong stateful control at equal total budget; belief/state/risk interventions and tail cost |
+| VERIFY / Evaluator | Independent transition/evidence checks connected to admission | Reject bad state and accept legal boundaries; diagnostics versus blocking, including false-positive cost |
+| ACT / ActionProposal | Typed intent through the existing effect owner and observed outcome | Retry, pending, unknown, restart; correct versus shuffled action/outcome attribution |
+| LEARN / Plasticity | Bounded eligibility and group-specific credit; compatible next-generation adoption | Small-system exact-gradient reference; scalar/vector/shuffled credit; retention and full search/feedback cost |
+
+Differentiate profiles within these boundaries: state/eligibility time scales,
+sparsity, private head rank, replay ratio, routing fan-out and update cadence.
+State-layout or port changes require a new ABI and migration. Split, maintain,
+merge and retire are all candidates. Select by marginal task benefit after
+training, inference, communication, evaluation, migration, failed candidates and
+recovery costs. Count cells, trainable parameters, state bytes and processes
+separately; seven responsibilities do not establish an optimal population size.
+
+### Mechanism experiments and recursive improvement
+
+Vectorized dendritic teaching motivates routed local credit; one broadcast NDU
+scalar does not by itself determine every parameter direction. GLE is an online
+approximation to temporal backpropagation, to compare with truncated BPTT at equal
+state and total compute. The E/I model's analytic feedback and separately learned
+offline feedback are distinct arms; charge the latter's controller, noise,
+filters, optimizer and normalization. Replay, unit refresh and critical-dynamics
+regulation each receive a separate intervention and retained negative outcomes.
+
+Compare four differentiation arms: one computational body serving seven typed
+ports; fixed seven lineages; continuous profiles; profiles with split/merge.
+Keep deterministic checks, effect ownership, parameter/state limits, bandwidth
+and external-call budgets in every arm. The one-body control needs a separate
+experimental adapter where the production schema requires seven instances.
+
+To test recursive improvement, clone the same target `M_b` for each future task
+batch. Give evolved improver `I_g`, frozen initial improver `I_0`, and a strong
+archive/external baseline the same data, tools and total budget `B`. Define
+`G(I,M_b,B)` as independently evaluated offspring quality minus common-parent
+quality. Add a standard retraining control with the initial architecture and
+update rule fixed, using the same cumulative development data and meta-compute.
+The paired contrast `D_(g,b)=G(I_g,M_b,B)-G(I_0,M_b,B)` measures improvement
+of the improver. Rising scores of successive targets alone cannot identify it.
+
+Separate training, calibration, selection and future evaluation. Any score fed
+back to a candidate becomes selection information. Confirmation uses new tasks,
+paired task-batch sampling units, and a frozen effect-threshold, multiplicity and
+stopping plan. Pilot variance estimation is not confirmation. Charge failures,
+rejected proposals, evaluation, feedback fitting, migration and rollback. Report
+retention, adaptation time, failure rate and fixed-cost quality with the paired
+contrast. Separate deployment-time improvement cost from total meta-development
+cost. Multiple targets within one improver lineage are clustered observations;
+general claims about the recursive development process require independent
+complete meta-runs. An unevaluated future split remains unevaluated.
+
+Primary references: [vectorized teaching](https://doi.org/10.1038/s41586-026-10190-7),
+[GLE](https://doi.org/10.1038/s41467-025-66666-z),
+[E/I local errors](https://doi.org/10.1038/s41467-026-79423-7),
+[hippocampal replay](https://doi.org/10.1038/s41593-026-02291-3),
+[plasticity loss](https://doi.org/10.1038/s41586-024-07711-7),
+[critical dynamics](https://doi.org/10.1038/s41467-026-79645-9), and
+[DGM](https://openreview.net/forum?id=pUpzQZTvGY). None establishes Hepta-specific
+efficacy or a universal advantage over other agent architectures.
 
 Implementation order is exact local-model manifest → deterministic temporal cell and checkpoint → sparse competition/inhibition → calibration and OOD → eligibility/homeostasis → independent modulator → bounded proposal artifact → replay consolidation → prediction-error world model → ablation/lesion qualification → future-time retention → optional topology proposal and canary.
 
