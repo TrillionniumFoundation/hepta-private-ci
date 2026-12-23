@@ -360,15 +360,16 @@ impl ObjectiveRuntimeHost {
 
         let disposition = match record.disposition {
             RunStartObjectiveDispositionV1::Compiled => {
-                let handoff = AgentdAuthenticatedObjectiveHandoffV1::from_authenticated_publication(
-                    agentd.identity(),
-                    &record,
-                    &published,
-                    &source,
-                    &self.profile,
-                    &context,
-                    signed_body_digest,
-                )?;
+                let handoff =
+                    AgentdAuthenticatedObjectiveHandoffV1::from_authenticated_publication(
+                        agentd.identity(),
+                        &record,
+                        &published,
+                        &source,
+                        &self.profile,
+                        &context,
+                        signed_body_digest,
+                    )?;
                 match agentd.start_canonical_intelligence(&handoff).await? {
                     Some(admission) => {
                         // This terminal event is observational, not a durable
