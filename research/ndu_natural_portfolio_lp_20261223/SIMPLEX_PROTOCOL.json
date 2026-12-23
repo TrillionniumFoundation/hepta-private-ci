@@ -1,0 +1,170 @@
+{
+  "schema": "exact-positive-floor-LP-first-synthetic-prospective-v1",
+  "scope": "First synthetic qualification of a new exact rational continuous constrained occupation solver. No neural graphs, original scientific reruns or heldout optimization.",
+  "case_order": [
+    "bounded_unique_optimum",
+    "negative_rhs",
+    "negative_rhs_inconsistent",
+    "basis_index_ratio_tie",
+    "redundant_equality",
+    "inconsistent_equalities",
+    "negative_zero_artificial_pivot",
+    "zero_equalities",
+    "unbounded_ray",
+    "degenerate_Bland_case",
+    "rational_optimum",
+    "alternate_optima",
+    "pivot_limit_is_not_proof",
+    "fraction_limit_is_not_proof",
+    "fraction_limit_after_pivot",
+    "bool_input_rejected",
+    "changed_primal_rejected",
+    "changed_dual_rejected",
+    "changed_farkas_rejected",
+    "changed_ray_rejected",
+    "floor_only_STOP",
+    "continuous_count16_gap",
+    "hard_failure_infeasible",
+    "reversed_public_state_order",
+    "changed_floor_equation_rejected",
+    "cyclic_flow_rejected",
+    "changed_global_slack_rejected"
+  ],
+  "hand_expectations": {
+    "bounded_unique_optimum": [
+      "-9",
+      "1"
+    ],
+    "negative_rhs": [
+      "2",
+      "1"
+    ],
+    "basis_index_ratio_tie": {
+      "objective": [
+        "0",
+        "1"
+      ],
+      "second_pivot": {
+        "entering": 1,
+        "leaving": 0,
+        "basis_after": [
+          2,
+          1
+        ]
+      }
+    },
+    "negative_zero_artificial_pivot": {
+      "objective": [
+        "0",
+        "1"
+      ],
+      "negative_cleanup_pivot_required": true
+    },
+    "degenerate_Bland_case": [
+      "-1",
+      "1"
+    ],
+    "rational_optimum": [
+      "1",
+      "21"
+    ],
+    "floor_only_STOP": {
+      "objective": [
+        "3",
+        "16"
+      ],
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        12
+      ]
+    },
+    "continuous_count16_gap": {
+      "continuous": [
+        "9",
+        "20"
+      ],
+      "count16": [
+        "15",
+        "32"
+      ],
+      "gap": [
+        "3",
+        "160"
+      ],
+      "quality_floor": [
+        "2",
+        "5"
+      ],
+      "all_feasible_one_state_count_vectors_retained": true
+    },
+    "hard_failure_infeasible": true,
+    "reversed_public_state_order": {
+      "objective": [
+        "1",
+        "4"
+      ],
+      "horizon": 2
+    },
+    "fraction_limit_after_pivot": {
+      "completed_pivots": 1,
+      "basis": [
+        0,
+        4,
+        5
+      ],
+      "no_mathematical_claim": true
+    }
+  },
+  "resources": {
+    "native_operator_process_timeout_seconds": 120,
+    "automatic_retry": false,
+    "input_rows_max_default": 96,
+    "input_columns_max_default": 512,
+    "phase_I_extra_artificial_columns": "one per input equality row, up to 96 under defaults",
+    "completed_pivots_max_default": 4096,
+    "stored_reduced_fraction_bits_default": 8192,
+    "per_arithmetic_intermediate_integer_bit_bound_claimed": false,
+    "wall_or_memory_guarantee_from_fraction_limit_claimed": false,
+    "native_job_memory_max_bytes": 536870912,
+    "output_total_bytes_max": 16777216,
+    "output_files_max": 256,
+    "original_cases_and_every_complete_solver_result_preserved": true,
+    "each_committed_pivot_trace_and_final_tableau_preserved": true,
+    "failed_pivot_does_not_overwrite_previous_tableau": true,
+    "unexpected_failures_stop_fixed_case_sequence_and_retain_written_prefix": true
+  },
+  "legacy_verifier": {
+    "source_manifest_sha256": "6f921f0f1d170624c78c9ea7a31f205c6b83332aa85b06aafd08ac52b4ef020b",
+    "exact_modules": [
+      "solver_types.py",
+      "solver_sources.py",
+      "solver.py",
+      "solver_lp.py"
+    ],
+    "functions_used": [
+      "OccupationLP",
+      "verify_primal",
+      "verify_dual_lower",
+      "verify_farkas"
+    ],
+    "old_solver_optimizer_or_exponential_evaluator_called": false,
+    "old_manifest_full_eleven_file_execution_claimed": false
+  },
+  "claims": {
+    "continuous_positive_floor_problem": true,
+    "all_global_constraints_retained": true,
+    "physical_not_risk_tilted_occupancy": true,
+    "original_variable_row_lifts_independently_checked": true,
+    "automatic_count16_rounding": false,
+    "count16_general_optimality": false,
+    "exact_transcendental_objective_from_rational_LP": false,
+    "original_generator_or_neural_model_admitted": false,
+    "full_recursive_NDU": false,
+    "shared_neural_actor_realizability": false,
+    "real_multimodal_gain": false
+  },
+  "preexecution": "Publish the complete source closure and case order before the first native qualification job. Root and peer source reviews precede execution. Success requires the complete terminal and inventory, unchanged source bytes/stats, and actual native exit0. No automatic restart."
+}
