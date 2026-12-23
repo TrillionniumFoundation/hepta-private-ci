@@ -1,0 +1,154 @@
+{
+  "schema": "hepta.ndu.hcsn-bridge.posthoc-algebra-and-plots.v1",
+  "independent_summary_sha256": "626a7ecf6968422598cde7ac373f02fcbc4733d9cb28f1d653e579a7a70088d4",
+  "source_sha256": "7071e322c698531744fb43f2d291c79589d342ec760e6f9dce98f5a91ffbfbd2",
+  "posthoc_after_all_training_results": true,
+  "model_or_policy_changed": false,
+  "new_training": false,
+  "distinct_test_images": 360,
+  "fixed_generator_initializations": 3,
+  "symmetric_identity": "delta G = delta p * (1 - (mA+mB)/2) - delta m * (pA+pB)/2",
+  "causal_attribution_claim": false,
+  "new_hypothesis_test_or_interval": false,
+  "decompositions": [
+    {
+      "left": "phase_trainable",
+      "right": "phase_fixed",
+      "seed": 1103,
+      "distinct_images": 360,
+      "delta_quality": 0.0020109417382432326,
+      "correct_probability_component": 0.001352794974148165,
+      "reconstruction_component": 0.0006581467640950666,
+      "maximum_row_identity_residual": 1.752612811822818e-16
+    },
+    {
+      "left": "phase_trainable",
+      "right": "phase_fixed",
+      "seed": 2207,
+      "distinct_images": 360,
+      "delta_quality": 0.0015748080902438502,
+      "correct_probability_component": 0.0008547275583334932,
+      "reconstruction_component": 0.0007200805319103581,
+      "maximum_row_identity_residual": 1.752612811822818e-16
+    },
+    {
+      "left": "phase_trainable",
+      "right": "phase_fixed",
+      "seed": 3301,
+      "distinct_images": 360,
+      "delta_quality": 0.0015009729571102695,
+      "correct_probability_component": 0.0011386855029732934,
+      "reconstruction_component": 0.0003622874541369754,
+      "maximum_row_identity_residual": 1.752612811822818e-16
+    },
+    {
+      "left": "phase_trainable",
+      "right": "phase_fixed",
+      "seed": "pooled",
+      "distinct_images": 360,
+      "delta_quality": 0.001695574261865784,
+      "correct_probability_component": 0.0011154026784849838,
+      "reconstruction_component": 0.0005801715833808,
+      "maximum_row_identity_residual": 1.752612811822818e-16
+    },
+    {
+      "left": "phase_trainable",
+      "right": "plain_mlp",
+      "seed": 1103,
+      "distinct_images": 360,
+      "delta_quality": -0.005470611549621562,
+      "correct_probability_component": -0.005625732706018799,
+      "reconstruction_component": 0.0001551211563972324,
+      "maximum_row_identity_residual": 1.8041124150158794e-16
+    },
+    {
+      "left": "phase_trainable",
+      "right": "plain_mlp",
+      "seed": 2207,
+      "distinct_images": 360,
+      "delta_quality": 0.003517576826517196,
+      "correct_probability_component": 0.002900775243265011,
+      "reconstruction_component": 0.0006168015832521848,
+      "maximum_row_identity_residual": 1.8041124150158794e-16
+    },
+    {
+      "left": "phase_trainable",
+      "right": "plain_mlp",
+      "seed": 3301,
+      "distinct_images": 360,
+      "delta_quality": -0.0019136158854765309,
+      "correct_probability_component": -0.001716613684133548,
+      "reconstruction_component": -0.000197002201342983,
+      "maximum_row_identity_residual": 1.8041124150158794e-16
+    },
+    {
+      "left": "phase_trainable",
+      "right": "plain_mlp",
+      "seed": "pooled",
+      "distinct_images": 360,
+      "delta_quality": -0.0012888835361936318,
+      "correct_probability_component": -0.0014805237156291118,
+      "reconstruction_component": 0.00019164017943547806,
+      "maximum_row_identity_residual": 1.8041124150158794e-16
+    },
+    {
+      "left": "phase_fixed",
+      "right": "plain_mlp",
+      "seed": 1103,
+      "distinct_images": 360,
+      "delta_quality": -0.007481553287864795,
+      "correct_probability_component": -0.006972226557359275,
+      "reconstruction_component": -0.0005093267305055239,
+      "maximum_row_identity_residual": 1.7585759237714882e-16
+    },
+    {
+      "left": "phase_fixed",
+      "right": "plain_mlp",
+      "seed": 2207,
+      "distinct_images": 360,
+      "delta_quality": 0.0019427687362733462,
+      "correct_probability_component": 0.0020455223886832,
+      "reconstruction_component": -0.000102753652409855,
+      "maximum_row_identity_residual": 1.7585759237714882e-16
+    },
+    {
+      "left": "phase_fixed",
+      "right": "plain_mlp",
+      "seed": 3301,
+      "distinct_images": 360,
+      "delta_quality": -0.0034145888425867995,
+      "correct_probability_component": -0.00285458985719915,
+      "reconstruction_component": -0.0005599989853876503,
+      "maximum_row_identity_residual": 1.7585759237714882e-16
+    },
+    {
+      "left": "phase_fixed",
+      "right": "plain_mlp",
+      "seed": "pooled",
+      "distinct_images": 360,
+      "delta_quality": -0.0029844577980594157,
+      "correct_probability_component": -0.0025937646752917415,
+      "reconstruction_component": -0.0003906931227676764,
+      "maximum_row_identity_residual": 1.7585759237714882e-16
+    }
+  ],
+  "current_implementation_cost": [
+    {
+      "arm": "plain_mlp",
+      "mean_training_seconds": 0.1530738526666937,
+      "mean_test_forward_ms_per_row": 0.004902087037016322
+    },
+    {
+      "arm": "phase_fixed",
+      "mean_training_seconds": 31.99755236300003,
+      "mean_test_forward_ms_per_row": 5.4096293398147735
+    },
+    {
+      "arm": "phase_trainable",
+      "mean_training_seconds": 31.67096851633327,
+      "mean_test_forward_ms_per_row": 5.433802748148271
+    }
+  ],
+  "validation_curve_bands": "Minimum and maximum across three fixed initializations, not confidence intervals",
+  "test_timing": "One retained selected-test evaluation per seed; not a repeated matched-kernel benchmark"
+}
