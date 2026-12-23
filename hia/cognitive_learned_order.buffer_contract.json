@@ -222,8 +222,8 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
-      "bytes": 64790,
-      "sha256": "37ccda1cc5403042ad81aa32c6c3e5347410c7ef9f87c022770da139b935a80e"
+      "bytes": 66316,
+      "sha256": "7142c7b45902cfbd4c91f10ca80c64cae8138a7b1a3395327c71f2a260048f8e"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_fixed.rs",
@@ -262,8 +262,8 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_active_order_tests.rs",
-      "bytes": 7513,
-      "sha256": "ed32a8734ad5eb0409b4ed7a44f4a76f8497bf6a09a7ac767e16ac49c0647ab6"
+      "bytes": 12077,
+      "sha256": "8f6b325b002fc11dd73b8f5cd196b10301a4f36620e5cc008ce45a1448a748f5"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_sparse_order.rs",
@@ -454,9 +454,9 @@
     "maximum_workspace_bytes": 3584,
     "original_order": "activation descending, complete StableId node_id ascending",
     "native_reply_acceptance": "Exact extent/version/count, complete in-range unique permutation and adjacent signed-score/input-rank order are all checked before the first object swap.",
-    "error_order": "Only the original final active_nodes comparator location changes. Cue, union, snapshot, policy, generation checks and all original checked settling arithmetic retain their order before it. A native/codec refusal maps to EngramErrorV1::Arithmetic at this location, without fallback or a successful empty receipt.",
+    "error_order": "Only the original final active_nodes comparator location changes. Cue, union, snapshot, policy, generation checks and all original checked settling arithmetic retain their order before it. Native invocation or malformed-reply refusal preserves EngramErrorV1::Recall(RecallErrorV1::NativeBoundary); host-domain failures retain Arithmetic. The error returns through the real settling and recall bodies before later path ordering, receipt or packet construction, without fallback or a successful empty result.",
     "retained_after_call": "Original path filtering, select_nth partition and cutoff remain byte-identical; final activation-path order is described separately. Contradiction calculation, resource receipt, full receipt fields and digest logic retain their original positions and bytes.",
-    "default_feature": "The original Rust sort_by comparator is retained byte-for-byte under not(hia-native). No feature, dependency, kernel, ABI or capacity changes.",
+    "default_feature": "The original Rust sort_by comparator and ordering semantics are retained under not(hia-native) in the production callback. No feature, dependency, kernel, ABI or capacity changes.",
     "semantic_reference": {
       "revision": "a85b1415a6a93d122c90d7605520e5d4707c5b0a",
       "path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
@@ -468,7 +468,7 @@
       "function_sha256": "e35d2b62072da4c7ff98646f47c3a13507c3eb96c911312310065fa5098d0b8b",
       "function_and_original_test_prefix_preserved": true
     },
-    "ordinary_host_tests": "Actual default settle and unchanged original full receipts for empty/no-active/one/448-node cases, exact single-bit activations and full 128-byte IDs; explicit replies exercise the real shared host codec, including a last-pair tie refusal with every complete object unchanged. These replies are protocol fixtures, not native qualification.",
+    "ordinary_host_tests": "Actual default settle and unchanged original full receipts for empty/no-active/one/448-node cases, exact single-bit activations and full 128-byte IDs; explicit replies exercise the real shared host codec, including a last-pair tie refusal with every complete object unchanged. These replies are protocol fixtures, not native qualification. A 448-node real settling-to-recall regression injects invocation failure, a last-pair malformed reply and a host Arithmetic control, requires every active payload and source input to remain unchanged, and proves path ordering and packet construction are not reached after refusal.",
     "current_owner_qualification": "NOT_RUN",
     "current_native_qualification": "NOT_RUN",
     "historical_pass_transferred": false
