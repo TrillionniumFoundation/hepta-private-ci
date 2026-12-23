@@ -1,0 +1,55 @@
+{
+  "schema": "pft.covariance-protected-head-theory-review.v1",
+  "date": "2026-12-22",
+  "scope": "Pure algebra and primary-source review; zero scientific execution or new validation reads.",
+  "core_checks": [
+    "Whitened equality solution and pseudoinverse compatibility derived independently.",
+    "Actual empirical C risk identity and regularized risk identity distinguished.",
+    "Risk identity uses the same fixed D,H,P and the exact Euclidean minimum, not an arbitrary margin-feasible baseline.",
+    "Counterexample follows the specified trace(C)/d ridge and worsens unseen-label CE despite lower empirical logit risk.",
+    "Weighted integrator Hamiltonian uses u=-YQ^{-1}; no optimizer covariance identification claimed.",
+    "Joint-margin s-dimensional master still requires full-vocabulary row QPs."
+  ],
+  "peer_review": {
+    "agent": "runtime_continuation",
+    "scope": "Signs, Danskin derivative, strong-convexity argument and exact-inner residual bound for the margin master.",
+    "result": "Passed algebraically; K positive definite and all target-label rows retained are required.",
+    "scientific_execution": false
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2202.05262v5",
+      "sections": "ROME3.1,AppendixA,E.5",
+      "relationship": "Existing covariance-weighted rank-one equality update; classical constrained LS explicitly acknowledged."
+    },
+    {
+      "url": "https://arxiv.org/html/2210.07229v2",
+      "sections": "MEMIT4.2 equations9,14,15 and4.3",
+      "relationship": "Existing multi-target covariance editing with a different soft least-squares objective and multi-layer updating."
+    },
+    {
+      "url": "https://memit.baulab.info/",
+      "sections": "Author project conference citation",
+      "relationship": "ICLR2023 attribution verified."
+    },
+    {
+      "url": "https://arxiv.org/html/2410.02355v4",
+      "sections": "AlphaEdit3 andAppendixB",
+      "relationship": "Existing null-space preservation mechanism."
+    },
+    {
+      "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxslides.pdf",
+      "sections": "Chapter10",
+      "relationship": "Classical equality-constrained QP/KKT/nullspace elimination."
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "b4289a7a16c664519d00f005fd2f8836020f1f94",
+      "blob": "be9a2ae657250db6755048c8d2f54df91583e4cf",
+      "relationship": "Existing protected SVD/readout and matched-cost comparison."
+    }
+  ],
+  "novelty_claim": false,
+  "empirical_performance_claim": false,
+  "previous_failed_experiment_reclassified": false
+}

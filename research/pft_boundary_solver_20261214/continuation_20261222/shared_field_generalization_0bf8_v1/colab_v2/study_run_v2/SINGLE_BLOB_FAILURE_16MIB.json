@@ -1,0 +1,17 @@
+{
+  "tool": "github.create_blob",
+  "encoding": "base64",
+  "raw_bytes": 17810025,
+  "base64_chars": 23746700,
+  "caller_wall_ms": 1053,
+  "response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/github.create_blob`\n\nCaused by:\n    0: Transport send error: Transport [codex_rmcp_client::tool_list_changes::ToolListChanges<codex_rmcp_client::rmcp_client::session_expiry_transport::SessionExpiryTransport<codex_rmcp_client::event_notification_transport::EventNotificationTransport<rmcp::transport::worker::WorkerTransport<rmcp::transport::streamable_http_client::StreamableHttpClientWorker<codex_rmcp_client::http_client_adapter::StreamableHttpClientAdapter>>>>>] error: Client error: unexpected server response: HTTP 400: {\"detail\":\"MCP request body is invalid or exceeds the 16 MiB limit\"}\n    1: Transport [codex_rmcp_client::tool_list_changes::ToolListChanges<codex_rmcp_client::rmcp_client::session_expiry_transport::SessionExpiryTransport<codex_rmcp_client::event_notification_transport::EventNotificationTransport<rmcp::transport::worker::WorkerTransport<rmcp::transport::streamable_http_client::StreamableHttpClientWorker<codex_rmcp_client::http_client_adapter::StreamableHttpClientAdapter>>>>>] error: Client error: unexpected server response: HTTP 400: {\"detail\":\"MCP request body is invalid or exceeds the 16 MiB limit\"}\n    2: Client error: unexpected server response: HTTP 400: {\"detail\":\"MCP request body is invalid or exceeds the 16 MiB limit\"}"
+      }
+    ],
+    "isError": true
+  },
+  "rerun": false
+}
