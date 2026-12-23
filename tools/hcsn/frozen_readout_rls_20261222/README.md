@@ -12,7 +12,7 @@ metrics were already known; this follow-up is not an original preregistered arm.
 Its sealed SHA256 is
 `d518346d6e335761bb87b5b7ba698856eaba731d202540745743b71e49bfc034`.
 
-The input is the preserved [original archive](../reflected_comparison_20261221/RAW_RESULTS.zip),
+The input is the preserved [original archive manifest](../../../qualification/hcsn-reflected-comparison/EVIDENCE.json),
 SHA256 `68004d36837b091dd4c0f6cf22163d8ba66438f7d8488cb4d6b1048f90b0725f`.
 Only `initial/INITIAL_FIT.csv` is used for fitting: its 256 sample IDs are
 `(37*i+17)%1000` in retained order. All eight historical features are used,
@@ -118,7 +118,8 @@ original source identities and output artifacts.
 Reproduce once into a fresh directory:
 
 ```sh
-python tools/hcsn/frozen_readout_rls_20261222/run.py --out /tmp/hcsn-readout-rls-reproduction
+python qualification/hcsn-reflected-comparison/restore_evidence.py --output /tmp/hcsn-reflected-evidence
+python tools/hcsn/frozen_readout_rls_20261222/run.py --archive /tmp/hcsn-reflected-evidence/RAW_RESULTS.zip --out /tmp/hcsn-readout-rls-reproduction
 ```
 
 The runner refuses to overwrite retained outputs. Readout fitting avoids body
