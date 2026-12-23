@@ -1,0 +1,111 @@
+{
+  "schema": "a16-constrained-LP-once-prospective-control-v1",
+  "status": "source_only_no_candidate_import_no_qualification_or_actual_LP_execution",
+  "candidate": {
+    "research_directory": "ndu_a16_constrained_runtime_20261223",
+    "manifest_sha256": "b987f3119531de3bd367c521a052a15241ef7a47f3a80f96c777aecf843b2ba5",
+    "first_published_commit": "40176c4a265a48374c1c59acd15684d1ace57e34"
+  },
+  "publication_argument": {
+    "required": "--preexecution-commit",
+    "format": "40 lowercase hexadecimal characters",
+    "meaning": "An already published root-approved commit containing the frozen candidate; final outer-containing commit may be supplied by the operator. The controller does not infer or invent a commit."
+  },
+  "inherited_source_bindings": {
+    "a16": "bb557c6ff97394998647c44324e3f22f744a858cfcba8a8869d33d46ba778b6a",
+    "simplex": "535294e87ee814252c3c6ad76074cb521de6e68a20dac0b017beef31d8b3e0c0",
+    "typed_port": "da008411f2c5c41e954a8566be897cc1186d096d6c219878d833850b04613a0c",
+    "physical_files": 114,
+    "physical_bytes": 978865,
+    "logical_child_source_records": 117,
+    "shared_aliases": 3
+  },
+  "process": {
+    "native_executable": "/usr/bin/python3",
+    "python_flags": [
+      "-I",
+      "-B"
+    ],
+    "native_timeout_seconds": 120,
+    "native_memory_max_bytes": 1073741824,
+    "native_cpu_quota_percent": 100,
+    "child_launches_max": 1,
+    "child_timeout_seconds": 90,
+    "cleanup_attempts_max": 1,
+    "cleanup_kill_attempts_max": 1,
+    "cleanup_wait_attempts_max": 1,
+    "cleanup_total_seconds": 10,
+    "automatic_retry": false,
+    "child_and_process_group_absence_required_before_archive": true,
+    "live_or_unknown_group": "HOLD; retain raw prefix and same durable native job. Do not archive changing files, relaunch, or use a new key."
+  },
+  "task_scope": {
+    "qualifier_only": true,
+    "actual_graphs": false,
+    "ML": false,
+    "bank": false,
+    "training": false,
+    "media_codec": false,
+    "RNG": false,
+    "case_order": [
+      "shared_public_child_path_mass",
+      "globally_coupled_noncount16_optimum",
+      "conflicting_globals_farkas",
+      "positive_stop_hard_completion_infeasible",
+      "unconstrained_floor_vertex_count16",
+      "resource_limit_is_not_proof",
+      "seal_actor_and_type_rejections",
+      "complete_matrix_binding_rejections",
+      "witness_and_flow_mutation_rejections",
+      "positive_lower_and_epsilon_width"
+    ],
+    "expected_rejections": 18,
+    "solve_model_requests": 5,
+    "endpoint_solver_results": 10,
+    "resource_limit_is_successful_case_not_optimality": true,
+    "all_original_cases_and_tableaux_retained": true
+  },
+  "output": {
+    "create_only": true,
+    "canonical_no_symlink_parents": true,
+    "disjoint_from_both_source_roots": true,
+    "child_max_raw_bytes": 67108864,
+    "child_max_files": 512,
+    "expected_success_child_files": 230,
+    "outer_max_raw_bytes": 134217728,
+    "outer_max_files": 768,
+    "archive": "QUALIFICATION_ORIGINALS.private.zip",
+    "archive_codec": "ZIP_DEFLATED",
+    "compresslevel": 9,
+    "archive_fsync_required": true,
+    "archive_CRC_every_member_SHA_and_full_final_namespace_required": true,
+    "original_raw_prefix_retained": true,
+    "final_terminal_and_native_receipts_outside_archive": "CONTROL_TERMINAL.json and complete native status/stdout/stderr must be retained separately. A later finalization failure is never claimed to have been included in an earlier ZIP."
+  },
+  "completion": {
+    "requires": [
+      "One real child exit0 and no timeout or process-control exception",
+      "Leader and whole process group absent",
+      "Full10 groups and18 original rejection traces",
+      "Exact230-file child namespace and every complete source/tableau/result",
+      "114 original and staged physical sources and7 controller source words unchanged",
+      "Complete archive fsync, CRC, every member SHA, raw readback and final namespace",
+      "CONTROL_TERMINAL.json passed=true and finalization_complete=true",
+      "No FINALIZATION_FAILURE.private.json; actual native outer exit0 and complete original logs"
+    ],
+    "outer_is_independent_mathematical_reproof": false,
+    "outer_reexecutes_optimizer": false
+  },
+  "budget_limitations": [
+    "Source admission/staging, postcheck, packaging and native startup are outside the child90-second limit.",
+    "The native120-second cap is authoritative. Full64MiB worst-case failure retention is not guaranteed to finish before it.",
+    "If terminated or incomplete, preserve the same native job and all available raw prefixes as HOLD/FAIL; no replacement result or automatic retry."
+  ],
+  "revisions_from_previously_reviewed_actual_control": [
+    "Static source plan extends81 to114 fixed physical files with117 child logical source records.",
+    "Only one synthetic qualification child; no actual driver/gate or bank inputs.",
+    "Child budget90 seconds and native120 seconds; inherited one cleanup10-second process-group structure.",
+    "New complete230-file synthetic success namespace; ordinary JSON control metadata rejects floating fields.",
+    "All LP dataclasses/Fractions remain serialized by the already pinned a16 canonical serializer, never by the outer ordinary JSON serializer."
+  ]
+}
