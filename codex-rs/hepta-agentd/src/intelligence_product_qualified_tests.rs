@@ -5,6 +5,7 @@
 //! Memory CAS and publication sink are fixtures, not host durability evidence.
 
 use super::*;
+use pretty_assertions::assert_eq;
 
 use std::sync::Arc;
 use std::sync::Mutex;

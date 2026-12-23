@@ -2,6 +2,7 @@
 #![cfg(test)]
 use super::*;
 use crate::CellSplitEvaluationErrorV1;
+use pretty_assertions::assert_eq;
 
 #[test]
 fn product_resource_rejects_a_resigned_window_with_original_resource_observations() {

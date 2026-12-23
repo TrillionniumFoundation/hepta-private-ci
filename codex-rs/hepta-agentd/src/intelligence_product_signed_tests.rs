@@ -1,6 +1,7 @@
 use super::*;
 use crate::intelligence_product::evaluation_tests::evidence_fixture;
 use codex_hepta_intelligence::build_legal_candidates;
+use pretty_assertions::assert_eq;
 
 pub(super) fn signed_fixture() -> (
     Fixture,

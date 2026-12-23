@@ -2,6 +2,7 @@
 
 use super::*;
 use crate::intelligence_ingress::canonical_intelligence_request_digest_v1;
+use pretty_assertions::assert_eq;
 
 #[test]
 fn request_commitment_is_permutation_stable_and_binds_all_budgets() {

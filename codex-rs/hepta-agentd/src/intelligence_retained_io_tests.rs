@@ -1,5 +1,6 @@
 //! Real same-File and late-result tests on the existing four-worker pool.
 use super::*;
+use pretty_assertions::assert_eq;
 use std::fs::File;
 use std::fs::OpenOptions;
 use std::io::Write;

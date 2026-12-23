@@ -23,6 +23,7 @@ mod cognitive_retrieval;
 mod cognitive_retrieval_adapter;
 mod cognitive_runtime;
 mod cognitive_store;
+mod compact_capacity;
 mod compact_persistence;
 mod episodic_source;
 #[cfg(test)]

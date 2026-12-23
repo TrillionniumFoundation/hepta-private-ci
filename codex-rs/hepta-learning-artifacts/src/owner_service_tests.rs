@@ -200,10 +200,10 @@ fn named_owner_service_publishes_retries_and_reopens_from_current_head() {
     assert!(!current_view.witness_digest().is_zero());
     assert!(!current_view.trust_digest().is_zero());
     assert_eq!(service.status(20).terminal_replays, 1);
-    config.required_current_head = Some(request.signed_current_head);
+    config.required_current_head = Some(request.signed_current_head.clone());
     config.now = 21;
     drop(service);
-    let reopened = LearningArtifactOwnerService::open(config).fixture("reopen service");
+    let mut reopened = LearningArtifactOwnerService::open(config).fixture("reopen service");
     assert_eq!(
         reopened.registry().snapshot().head_digest,
         receipt.registry_head_digest
@@ -217,6 +217,31 @@ fn named_owner_service_publishes_retries_and_reopens_from_current_head() {
             .head_digest,
         receipt.registry_head_digest
     );
+    // The reopened service starts at 21; retain its monotonic-time contract
+    // while exercising the historical payload and durable-file checks.
+    let mut request = request;
+    request.now = 21;
+    let mut changed_retry = request.clone();
+    changed_retry.payload = b"different-payload".to_vec();
+    assert!(matches!(
+        reopened.publish(changed_retry),
+        Err(LearningArtifactOwnerServiceError::RequestMismatch)
+    ));
+
+    // A durable ACK alone is not sufficient evidence for a successful
+    // idempotent retry. Reject it when the committed payload has been
+    // removed after the first successful publication.
+    let payload = directory.path().join("payloads").join(format!(
+        "{}-{}.bin",
+        id("candidate"),
+        digest("payload")
+    ));
+    fs::remove_file(payload).fixture("remove committed payload");
+    assert!(
+        reopened.publish(request).is_err(),
+        "terminal retry must revalidate the committed bytes"
+    );
+    assert!(reopened.recovery_required().is_none());
 }
 
 #[test]

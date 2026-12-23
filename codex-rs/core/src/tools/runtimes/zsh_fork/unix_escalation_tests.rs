@@ -1017,6 +1017,10 @@ async fn parent_approved_denied_read_escalation_keeps_unmatched_exec_sandboxed()
     let provider = CoreShellActionProvider {
         policy: Arc::new(RwLock::new(PolicyParser::new().build())),
         session: Arc::new(session),
+        approval_terminal: Arc::new(ExecApprovalTerminal::new(
+            turn_context.sub_id.clone(),
+            "deny-read-approved-parent".to_string(),
+        )),
         review_context: GuardianReviewContext::from(Arc::new(turn_context)),
         call_id: "deny-read-approved-parent".to_string(),
         environment_id: "local".to_string(),

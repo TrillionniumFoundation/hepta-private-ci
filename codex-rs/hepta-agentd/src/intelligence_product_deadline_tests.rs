@@ -1,4 +1,5 @@
 use super::*;
+use pretty_assertions::assert_eq;
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn prepared_run_preserves_the_shorter_budget_until_actual_admission() -> anyhow::Result<()> {

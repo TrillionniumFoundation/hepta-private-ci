@@ -35,6 +35,7 @@ use codex_hepta_types::CellStateSplitPlanV1;
 use codex_hepta_types::CellStateTransformKindV1;
 use codex_hepta_types::CellStateTransformV1;
 use codex_hepta_types::Generation;
+use pretty_assertions::assert_eq;
 
 fn split_digest(seed: u8) -> Digest32 {
     Digest32::of_bytes(&[seed])

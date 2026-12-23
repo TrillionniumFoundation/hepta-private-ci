@@ -2924,20 +2924,53 @@ async fn lease_history_read_accepts_limit_and_rejects_overflow() {
     let generation = u64::try_from(MAX_LEASE_ROWS / 2 + 1).expect("overflow generation");
     for state in [LocalLeaseState::Active, LocalLeaseState::Released] {
         let mut transaction = store.pool.begin().await.expect("begin overflow fixture");
-        previous = Some(
-            append_lease(
-                &mut transaction,
-                lease_id,
-                store.owner_agent_id(),
-                generation,
-                &format!("fence:{generation}"),
-                state,
-                previous.as_ref(),
-                None,
-            )
-            .await
-            .expect("append valid overflow rows"),
-        );
+        // The reader must still reject legacy oversized histories. Construct
+        // these two fixture rows with the original v1 framing instead of asking
+        // the capacity-limited writer to publish an inadmissible append.
+        let mut row = previous.clone().expect("at-limit fixture head");
+        row.lease_sequence += 1;
+        row.generation = generation;
+        row.fencing_token = format!("fence:{generation}");
+        row.state = state;
+        row.previous_sha256 = row.lease_sha256.clone();
+        let state_name = match state {
+            LocalLeaseState::Active => "active",
+            LocalLeaseState::Released => "released",
+            LocalLeaseState::RolledBack => unreachable!("fixture transitions only"),
+        };
+        let mut hasher = Sha256::new();
+        for part in [
+            b"hepta-memory:local-lease:v1".as_slice(),
+            row.lease_id.as_bytes(),
+            &row.lease_sequence.to_be_bytes(),
+            row.owner_agent_id.as_str().as_bytes(),
+            &row.generation.to_be_bytes(),
+            row.fencing_token.as_bytes(),
+            state_name.as_bytes(),
+            row.previous_sha256.as_str().as_bytes(),
+        ] {
+            frame_test_part(&mut hasher, part);
+        }
+        row.lease_sha256 = Sha256Digest::from_sha256_output(hasher.finalize());
+        sqlx::query(
+            "INSERT INTO cognitive_local_leases (
+                lease_id, lease_sequence, owner_agent_id, generation, fencing_token,
+                state, previous_sha256, lease_sha256, recorded_at_unix_seconds
+             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        )
+        .bind(&row.lease_id)
+        .bind(i64::try_from(row.lease_sequence).expect("fixture lease sequence"))
+        .bind(row.owner_agent_id.as_str())
+        .bind(i64::try_from(row.generation).expect("fixture generation"))
+        .bind(&row.fencing_token)
+        .bind(state_name)
+        .bind(row.previous_sha256.as_str())
+        .bind(row.lease_sha256.as_str())
+        .bind(/*value*/ 0_i64)
+        .execute(&mut *transaction)
+        .await
+        .expect("insert authentic legacy overflow fixture");
+        previous = Some(row);
         transaction.commit().await.expect("commit overflow");
         let error = store
             .inspect_local_lease_head(lease_id)

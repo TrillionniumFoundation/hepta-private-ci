@@ -238,3 +238,15 @@ fn durable_publication_distinguishes_create_from_replace() {
     assert_eq!(secure_read(&artifact, 16).unwrap(), b"second");
     assert_eq!(std::fs::read_dir(directory.path()).unwrap().count(), 1);
 }
+
+#[test]
+fn durable_sidecar_directory_flush_requires_real_directory() {
+    let temporary = private_tempdir("temporary state directory");
+    let artifact = temporary.path().join("sidecar");
+    write_private_new(&artifact, b"durable").expect("write private state fixture");
+    let directory = super::DirectoryGuard::open(temporary.path(), /*writable*/ true)
+        .expect("open retained directory");
+    directory.sync_all().expect("flush directory handle");
+    assert_eq!(std::fs::read(&artifact).expect("read state"), b"durable");
+    assert!(super::DirectoryGuard::open(&artifact, /*writable*/ true).is_err());
+}

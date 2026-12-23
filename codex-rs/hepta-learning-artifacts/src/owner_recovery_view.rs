@@ -37,7 +37,7 @@ pub(super) fn read_publication_checkpoints(
 ) -> Result<Vec<ArtifactOwnerPublicationCheckpointV1>, ArtifactOwnerHostError> {
     let mut checkpoints = Vec::new();
     let mut missing_seen = false;
-    let mut invariant: Option<(Digest32, Digest32, Digest32, Digest32)> = None;
+    let mut invariant: Option<(Digest32, Digest32, Digest32, Digest32, Digest32)> = None;
     for phase in ordered_phases() {
         let path = checkpoint_path(root, operation_id, phase);
         if phase == ArtifactPublicationPhaseV1::PayloadDurable
@@ -69,6 +69,7 @@ pub(super) fn read_publication_checkpoints(
             checkpoint.intent_digest,
             checkpoint.admission_digest,
             checkpoint.withdrawal_scope_digest,
+            checkpoint.withdrawal_head_digest,
             checkpoint.expected_registry_predecessor_head,
         );
         if invariant.is_some_and(|value| value != key) {

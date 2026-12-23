@@ -2,6 +2,7 @@ use super::*;
 use crate::intelligence_product::evaluation_tests::product::product_fixture;
 use codex_hepta_intelligence::build_legal_candidates;
 use codex_hepta_learning_ledger::ActivatedLearningTrustV1;
+use pretty_assertions::assert_eq;
 
 pub(super) fn qualified_fixture(
     mut value: Fixture,

@@ -756,6 +756,11 @@ impl LearningArtifactOwnerService {
         {
             return Err(LearningArtifactOwnerServiceError::RequestMismatch);
         }
+        self.host.revalidate_acknowledged_artifacts(
+            &request.admission,
+            checkpoint,
+            &request.signed_current_head,
+        )?;
         receipt_from_checkpoint(checkpoint)
     }
 
@@ -870,6 +875,12 @@ fn rebuild_transaction(
     if transaction.state_digest() != checkpoint.state_digest {
         return Err(LearningArtifactOwnerServiceError::CheckpointMismatch);
     }
+    host.revalidate_recovered_artifacts(
+        &transaction,
+        staged,
+        &request.signed_current_head,
+        request.now,
+    )?;
     Ok(transaction)
 }
 
