@@ -1,0 +1,94 @@
+{
+  "boundary": "This verifies only isolated terminal admission using a retained success schema and fixed synthetic terminal mutations. No driver import, provider access, actual failed/cancelled artifact transfer, model execution, or science replay occurred. Missing, nonterminal, ambiguous exit or incomplete manifest still rejects and must be held.",
+  "candidate_source": {
+    "bytes": 13864,
+    "sha256": "0545e18c574a8e2314e5a171fdc119c2f30f275ba99c8a7e7046e7b45dfe817d"
+  },
+  "complete_private_originals": {
+    "all_crc_namespace_and_bytes_verified": true,
+    "archive": {
+      "bytes": 1017773,
+      "sha256": "f681314bf5366b693534b945e49f32047fea600dc11fe299420757e4aa545b7d"
+    },
+    "regular_files": 26
+  },
+  "first_pure_function_qualification": {
+    "accepted": [
+      "observed_success",
+      "failed_nonzero",
+      "cancelled_negative"
+    ],
+    "case_count": 12,
+    "original_process_exit_code": 0,
+    "original_stderr_identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "original_stdout_identity": {
+      "bytes": 1855,
+      "sha256": "5381a03613217165b8c7c9d0a07835b2d6d2d29d3ef386bc8971afdea4073e79"
+    },
+    "passed": true,
+    "qualification_identity": {
+      "bytes": 4083,
+      "sha256": "578b1e49f2314adec2e4ec3c450ea2a7eb925266ad281029d3f8466f80de22d7"
+    },
+    "qualification_source_identity": {
+      "bytes": 8797,
+      "sha256": "b22f655f5b7848d75a5fc3ba379ec48dc8a7a07d0cb371947557d55e96dc50d0"
+    },
+    "rejected": [
+      "success_bool_false",
+      "failed_bool_true",
+      "native_state_disagrees",
+      "receipt_state_disagrees",
+      "failed_zero",
+      "success_nonzero",
+      "still_alive",
+      "not_stopped",
+      "second_submit"
+    ]
+  },
+  "only_changed_top_level_AST_node": [
+    "validate_job"
+  ],
+  "parent_source": {
+    "bytes": 13481,
+    "sha256": "6de9380d72a46f62f9a5f285086f00196036ac65d0c6ebed54819f225c171cca"
+  },
+  "passed": true,
+  "retained_success_schema": {
+    "cloud_execution_stopped": true,
+    "cloud_process_group_alive": false,
+    "code_restoration_note": "The immutable retained job projection excludes code; exact retained original entry bytes were SHA-bound and restored only in the in-memory fixture.",
+    "exit_code": 0,
+    "job_state": "succeeded",
+    "manifest_entries": 30,
+    "matching_entry_identity": {
+      "bytes": 94463,
+      "sha256": "c0fd2d00f50916ead07019458d619923a2d630d4ccddf09f9f1762c177dd4c23"
+    },
+    "native_state": "succeeded",
+    "original_job_projection": {
+      "bytes": 13539,
+      "sha256": "964f6d24d45483e545321ba3621a338e67020927ceee3d07779a7c6687843daf"
+    },
+    "original_native_status": {
+      "bytes": 11152,
+      "sha256": "9df48f9325c6067b8ce191a74b76e173b6c79058dccfef570ad2e8c11e7f5874"
+    },
+    "receipt_state": "succeeded",
+    "submit_attempts": 1
+  },
+  "schema": "native-terminal-original-reader-peer-qualification-v1",
+  "source_and_original_inputs_unchanged": true,
+  "unchanged_guards": [
+    "same task, source and runner identities",
+    "original scoped ownership and official routing",
+    "one submit, stopped process group and unchanged native receipt",
+    "complete matching 30-file manifest and resource contract",
+    "100663296-byte aggregate bound",
+    "all before/after identity checks and no ordinary collect/release"
+  ],
+  "unresolved_source_findings": []
+}
