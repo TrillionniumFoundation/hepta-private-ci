@@ -1,0 +1,86 @@
+{
+  "archive_sha256": "74ab71402d70a001af6b91dd2c504df4ce5f79f4c6c44045cc76baad7cc5e9c6",
+  "canonical_dynamic_paths": 45876,
+  "canonical_hia_decisions": 18660,
+  "canonical_paths": 57345,
+  "canonical_static_paths": 11469,
+  "canonical_trace_decisions": 97578,
+  "checker_development": {
+    "correction": "First parser assumed a bare manifest; corrected to the sealed archive's files member. The failure preceded path evaluation. No experiment, artifact, or numerical tolerance changed.",
+    "first_failure_receipt_sha256": "047445f4b58092f022c55635d42a11243c7bd8b53d4939655180dbfb3d43d64c"
+  },
+  "checker_sha256": "24a57ccc7e707b0d6bdb83da16be3c60157c10f6b8dead10fcd3c6f0148e529e",
+  "confirmation_archive_sha256": "fb65bafe5905fddebe487cb5bf810bef3347a7f9381cd57ebefc4b0bec7f6264",
+  "full_timed_path_digests_checked": 172035,
+  "generator_replayed": false,
+  "hard_budget": 18000,
+  "independent_integer_action_mismatches": 0,
+  "independent_native_abi_argument_mismatches": 0,
+  "independent_quantized_float_action_changes": 0,
+  "maximum_quantization_absolute_error": 2.980217939096974e-08,
+  "maximum_quantization_error_exact": {
+    "denominator": "1125899906842624",
+    "numerator": "33554271"
+  },
+  "maximum_registered_macs": 14220,
+  "minimum_root_t_i_score_distance": 2.3300228022549163e-06,
+  "minimum_score_threshold_distance": 4.025597405216824e-06,
+  "native_binary_reexecuted": false,
+  "optimizer_updates": 0,
+  "passed": true,
+  "path_ledger_or_token_invariant_failures": 0,
+  "policy_sha256": "a1ccf6576e3d567011dc6e548fb4a6363bbba66de840072103fa2c5b12416b8b",
+  "proof_checker_rerun": false,
+  "proof_metadata_subject_and_hashes_checked": true,
+  "q24_error_bound": 2.9802322387695312e-08,
+  "repeated_hia_decisions_bound_to_same_canonical_paths": 55980,
+  "routes": {
+    "prepared_arrays_frozen": {
+      "I": 698,
+      "IT": 1472,
+      "STOP": 4278,
+      "T": 5012,
+      "TI": 9
+    },
+    "prepared_hia": {
+      "I": 698,
+      "IT": 1472,
+      "STOP": 4278,
+      "T": 5012,
+      "TI": 9
+    },
+    "prepared_numpy": {
+      "I": 698,
+      "IT": 1472,
+      "STOP": 4278,
+      "T": 5012,
+      "TI": 9
+    },
+    "raw_json_frozen": {
+      "I": 698,
+      "IT": 1472,
+      "STOP": 4278,
+      "T": 5012,
+      "TI": 9
+    },
+    "static_t": {
+      "I": 0,
+      "IT": 0,
+      "STOP": 0,
+      "T": 11469,
+      "TI": 0
+    }
+  },
+  "schema": "hepta.ndu.inference-benchmark.hia-path-audit.v1",
+  "scope": [
+    "Independent integer maximization, exact-rational Q24 rounding, every canonical path ledger and allowed token invariants.",
+    "All 172035 timed identities reconstruct from the first-round canonical records; no later path changed.",
+    "The 480 warmup integer claims have no full archived step traces; their source and producer summary are reviewed, not independently replayed here.",
+    "Token resampling probabilities and neural score correctness are outside this arithmetic audit; preserved identity and separate generation/source audits cover different questions.",
+    "Formal HIA proof metadata is bound to the fixed binary; this checker does not rerun the formal proof checker or native binary.",
+    "No speed conclusion follows from this semantic GO; wall-clock audit is separate."
+  ],
+  "target_arrays_read": false,
+  "timing_measurements": 0,
+  "verified_manifest_payload_files": 23
+}
