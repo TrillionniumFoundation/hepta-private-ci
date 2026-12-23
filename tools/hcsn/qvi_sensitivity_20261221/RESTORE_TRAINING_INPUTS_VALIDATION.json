@@ -1,0 +1,143 @@
+{
+  "schema": "hcsn.training-input-restoration-validation.v1",
+  "script_path": "tools/hcsn/qvi_sensitivity_20261221/restore_training_inputs.py",
+  "script_sha256": "cb3e81836f46d05cf4a361e65dcfb8d7827356691594c4863a63efb28bb24e50",
+  "source_lines": 265,
+  "default_git_show": {
+    "mode": "default_git_show",
+    "exit_code": 0,
+    "wall_seconds": 6.203811188000145,
+    "cpu_seconds": 1.516785,
+    "fit_byte_identical_to_prior_restore": true,
+    "validation_byte_identical_to_current_fixture": true,
+    "fit_sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b",
+    "validation_sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6",
+    "restoration_receipt_sha256": "2fc07dd5ec28a087283aeeb73cca575745912b5e1623aebfa1ee689bec13c368",
+    "retrievals": {
+      "archive": {
+        "commit": "c3a090dc05ece8a6c821cd9fc39fd489ec33d38b",
+        "path": "research/hcsn_continuous_boundary/experiments/primary_training/archives/training_seed271_initial.tar.gz",
+        "blob": "dbdd66350c6dedaabffefd7b6e2fbe941eccba26",
+        "sha256": "1ab993099dd0be33c78316837a4edd29f5377957fa7f7ae4f188a9eae40f4fd6",
+        "bytes": 287343,
+        "mode": "git_show",
+        "explicit_commit_fetch_attempted": false
+      },
+      "normalization_source": {
+        "commit": "7a7083b305e4a3d5cf2d31b98e7e90b82a065752",
+        "path": "research/wsp_causal_scope_hcsn_20261220/study/study.py",
+        "blob": "3a1f600c34f4d514629b0dde6050b1e2bcf82396",
+        "sha256": "00398958374dca631066d596e82b8d4ec112580b90ee9ccc3bb69a687898b085",
+        "bytes": 17898,
+        "mode": "git_show",
+        "explicit_commit_fetch_attempted": false
+      }
+    },
+    "original_receipts_unchanged": true,
+    "model_inference_or_training_executed": false
+  },
+  "verified_offline_caches": {
+    "exit_code": 0,
+    "wall_seconds": 0.33585298200023317,
+    "cpu_seconds": 1.10889,
+    "fit_byte_identical": true,
+    "validation_byte_identical": true,
+    "git_access_modes": {
+      "archive": "verified_offline_cache",
+      "normalization_source": "verified_offline_cache"
+    }
+  },
+  "differing_output_refusal": {
+    "exit_code": 1,
+    "wall_seconds": 0.23972288999993907,
+    "cpu_seconds": 1.078962,
+    "refusal_message": "Restoration refused: Refusing to overwrite differing bytes: fit_inputs.bin",
+    "existing_bytes_preserved": true,
+    "no_other_outputs_written": true
+  },
+  "primary_restoration_receipt": {
+    "schema": "hepta.hcsn.pinned-training-input-restoration.v1",
+    "archive": {
+      "commit": "c3a090dc05ece8a6c821cd9fc39fd489ec33d38b",
+      "path": "research/hcsn_continuous_boundary/experiments/primary_training/archives/training_seed271_initial.tar.gz",
+      "blob": "dbdd66350c6dedaabffefd7b6e2fbe941eccba26",
+      "sha256": "1ab993099dd0be33c78316837a4edd29f5377957fa7f7ae4f188a9eae40f4fd6",
+      "bytes": 287343,
+      "mode": "git_show",
+      "explicit_commit_fetch_attempted": false
+    },
+    "normalization_source": {
+      "commit": "7a7083b305e4a3d5cf2d31b98e7e90b82a065752",
+      "path": "research/wsp_causal_scope_hcsn_20261220/study/study.py",
+      "blob": "3a1f600c34f4d514629b0dde6050b1e2bcf82396",
+      "sha256": "00398958374dca631066d596e82b8d4ec112580b90ee9ccc3bb69a687898b085",
+      "bytes": 17898,
+      "mode": "git_show",
+      "explicit_commit_fetch_attempted": false
+    },
+    "normalizer_ast_sha256": "f9292be8dbf17c4f0b9cd739b4dcdc7c71e8cf42e8bda53363c76fb76105062b",
+    "normalizer_ast_equal_to_pinned_source": true,
+    "old_study_imported_or_executed": false,
+    "archive_members_extracted": {
+      "training/data/pendigits_train_only.npz": {
+        "output": "train.npz",
+        "bytes": 98647,
+        "sha256": "f2fa113df27bcb7b79f8131e0477b7560b5d44c6788aeccd9bbe92bcb9e47160"
+      },
+      "training/results/split.npz": {
+        "output": "split.npz",
+        "bytes": 11905,
+        "sha256": "ebfc06efe1a440a93699e851fe9a31801e87290337905a02ad7781ef06732e20"
+      }
+    },
+    "train_rows": 7494,
+    "fit_rows": 5999,
+    "validation_rows": 1495,
+    "split_seed": 20261208851,
+    "split_seed_algorithm_verified": true,
+    "original_split_index_order_preserved": true,
+    "binary_schema": "HCSNI01 NUL; BE u32 N,unique8,repeats10; LE f32[N,8,5]; u8[N] labels",
+    "feature_order": [
+      "x",
+      "y",
+      "delta_x",
+      "delta_y",
+      "position"
+    ],
+    "normalization": "Pinned float32 /50-1, first delta zero, diff, linspace(-1,1,8); repeats occur at model input loading",
+    "development_fixture_path": "codex-rs/hepta-neuron/fixtures/hcsn_qvi/development_inputs.bin",
+    "development_fixture_git_blob": "27baaaf87cda2505631d42faf71584f9e1807346",
+    "validation_exact_byte_match": true,
+    "development_is_independent_test": false,
+    "official_test_extracted_or_opened": false,
+    "model_inference_or_training_executed": false,
+    "numpy_version": "2.3.5",
+    "outputs": {
+      "train.npz": {
+        "bytes": 98647,
+        "sha256": "f2fa113df27bcb7b79f8131e0477b7560b5d44c6788aeccd9bbe92bcb9e47160",
+        "git_blob": "d6b490ea77a53d4ffbbf0267e06dbf4ebe83cfdb"
+      },
+      "split.npz": {
+        "bytes": 11905,
+        "sha256": "ebfc06efe1a440a93699e851fe9a31801e87290337905a02ad7781ef06732e20",
+        "git_blob": "44852974eadd25939b027c882b2a7cfc7109e3a0"
+      },
+      "fit_inputs.bin": {
+        "bytes": 965859,
+        "sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b",
+        "git_blob": "7df6e1bc8c680914497e94ce2d74d9b530d2a44c"
+      },
+      "validation_inputs.bin": {
+        "bytes": 240715,
+        "sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6",
+        "git_blob": "27baaaf87cda2505631d42faf71584f9e1807346"
+      }
+    },
+    "wall_seconds_before_output_writes": 5.706704051000088,
+    "python_cpu_seconds_before_output_writes": 0.11513820399999997,
+    "cpu_scope": "Python process only; Git child CPU is not included"
+  },
+  "model_inference_or_training_executed": false,
+  "validation_passed": true
+}

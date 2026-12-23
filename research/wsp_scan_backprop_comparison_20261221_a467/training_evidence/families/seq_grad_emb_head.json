@@ -1,0 +1,41 @@
+{
+  "base_candidate_training_ce": 5.234509714568958e-09,
+  "candidates": [
+    {
+      "changed_coordinates": 2951,
+      "child_params_sha256": "9815e4b54f86a38951e01b5a382038ee4fccb462d1f274fce651d164eca04fd8",
+      "family": "seq_grad_emb_head",
+      "grid_index": 0,
+      "lr": 0.001,
+      "name": "seq_grad_emb_head_lr0_step10",
+      "official_support": true,
+      "permitted_coordinates": 3079,
+      "steps": 10,
+      "training_ce": 7.832660742224107e-09
+    },
+    {
+      "changed_coordinates": 2951,
+      "child_params_sha256": "586dfab8df9e0dc39f69016cdfd152ccace729be8e3719cb36f637f3987ce782",
+      "family": "seq_grad_emb_head",
+      "grid_index": 1,
+      "lr": 0.01,
+      "name": "seq_grad_emb_head_lr1_step10",
+      "official_support": true,
+      "permitted_coordinates": 3079,
+      "steps": 10,
+      "training_ce": 0.06507460027933121
+    }
+  ],
+  "selected": {
+    "changed_coordinates": 0,
+    "child_params_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+    "grid_index": -1,
+    "lr": null,
+    "name": "base",
+    "steps": 0,
+    "training_ce": 5.234509714568958e-09
+  },
+  "selector": "Within each family include unchanged base and two grid snapshots; minimize tuple(training CE, bitwise changed coordinate count, grid index); base index -1",
+  "test_arrays_constructed": false,
+  "wall_seconds": 86.6729737099995
+}

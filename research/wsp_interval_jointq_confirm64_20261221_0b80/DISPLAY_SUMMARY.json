@@ -1,0 +1,5199 @@
+{
+  "cold_costs": {
+    "C_OPTIMAL.json.gz_bytes": 1257125,
+    "C_RAW_OWN_GRAPH.json.gz_bytes": 344352,
+    "candidate_readout_cpu_seconds": 0.839609780999999,
+    "case_cpu_seconds": 4.6654929019999996,
+    "joint_C_ACTIONS.u8_bytes": 28811,
+    "max_dp_cpu_seconds": 0.25387585599999873,
+    "own_graph_cpu_seconds": 2.360306054000003
+  },
+  "counts": {
+    "A_identities": 256,
+    "C_Bellman_witness_legal_Q": 108023,
+    "C_Bellman_witness_states": 28811,
+    "C_graph_identities": 64,
+    "complete_pmf": 768,
+    "legacy_new_dp": 768,
+    "legacy_reused": 0,
+    "posterior_canonical_dp": 768
+  },
+  "extra_price_scope": "hypothetical extra price per inclusive decision; one-time compile/graph/DP and hardware prices excluded",
+  "formal_run": {
+    "child_CPU_seconds": 28.95074,
+    "completed": true,
+    "no_retry": true,
+    "protocol": {
+      "bytes": 7367,
+      "sha256": "a714c7bbd11135c36fcad90563dea62dd31924fabb58b5aac2b9ebd34a31b203"
+    },
+    "steps": [
+      {
+        "exit_code": 0,
+        "module": "fresh_generate"
+      },
+      {
+        "exit_code": 0,
+        "module": "fresh_actor"
+      },
+      {
+        "exit_code": 0,
+        "module": "construct"
+      },
+      {
+        "exit_code": 0,
+        "module": "evaluate"
+      }
+    ],
+    "wall_seconds": 29.14059416181408
+  },
+  "gates": {
+    "joint_C": {
+      "risk_nonregression": false,
+      "strict_split_mean": true,
+      "value_nonregression": false,
+      "zero_extra_price_finite_law_gate": false
+    },
+    "point_A": {
+      "risk_nonregression": false,
+      "strict_split_mean": true,
+      "value_nonregression": false,
+      "zero_extra_price_finite_law_gate": false
+    },
+    "robust_A": {
+      "risk_nonregression": false,
+      "strict_split_mean": false,
+      "value_nonregression": false,
+      "zero_extra_price_finite_law_gate": false
+    },
+    "terminal_B": {
+      "risk_nonregression": false,
+      "strict_split_mean": true,
+      "value_nonregression": false,
+      "zero_extra_price_finite_law_gate": false
+    }
+  },
+  "groups": {
+    "all": {
+      "arms": {
+        "e6": {
+          "changed_actions": 0,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.0,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 0,
+                "zero_ceiling_roots": 64
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 64
+                },
+                "r3": {
+                  "mean_gain": 0.00036850802367636553,
+                  "negative_roots": 10,
+                  "negative_states": 238,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 47
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.34284848459534,
+              "mean_continuation": 3.34284848459534,
+              "mean_cvar95": 1.1049224477396684,
+              "mean_first_hit": 0.0,
+              "mean_legacy_root": 0.20721634253011578,
+              "mean_posterior_canonical_root": 0.20721634253011575,
+              "mean_task_fees": 0.09463484187827244,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 64
+                },
+                "r3": {
+                  "mean_gain": 0.00036850802367636477,
+                  "negative_roots": 10,
+                  "negative_states": 238,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 47
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 64,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 6,
+                  "equal": 47,
+                  "mean_difference": 0.002370419171527887,
+                  "worse": 11
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.0,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 0,
+                "zero_ceiling_roots": 64
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 64
+                },
+                "r3": {
+                  "mean_gain": -0.0007057112250840526,
+                  "negative_roots": 10,
+                  "negative_states": 239,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 47
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.342782443227701,
+              "mean_continuation": 3.342782443227702,
+              "mean_cvar95": 1.1049687175819651,
+              "mean_first_hit": 0.0,
+              "mean_legacy_root": 0.19312906210513053,
+              "mean_posterior_canonical_root": 0.19312906210513053,
+              "mean_task_fees": 0.09463058237264256,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 64
+                },
+                "r3": {
+                  "mean_gain": -0.0007057112250840532,
+                  "negative_roots": 10,
+                  "negative_states": 239,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 47
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 64,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 6,
+                  "equal": 47,
+                  "mean_difference": 0.0023661162060123167,
+                  "worse": 11
+                }
+              }
+            }
+          }
+        },
+        "joint_C": {
+          "changed_actions": 6486,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.0056044564986939315,
+                "mixture_break_even": 0.025610010035953066,
+                "negative_ceiling_roots": 2,
+                "positive_ceiling_roots": 46,
+                "zero_ceiling_roots": 16
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.1265231483342075,
+                  "negative_roots": 2,
+                  "negative_states": 300,
+                  "positive_roots": 46,
+                  "worst_root_gain": -0.039231195490857525,
+                  "zero_roots": 16
+                },
+                "r3": {
+                  "mean_gain": 0.12689165635788385,
+                  "negative_roots": 2,
+                  "negative_states": 302,
+                  "positive_roots": 45,
+                  "worst_root_gain": -0.039231195490857525,
+                  "zero_roots": 17
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.94037870959776,
+              "mean_continuation": 3.94037870959776,
+              "mean_cvar95": 1.1344973316241287,
+              "mean_first_hit": 0.7225,
+              "mean_legacy_root": 0.33373949086432325,
+              "mean_posterior_canonical_root": 0.33373949086432325,
+              "mean_task_fees": 0.12956297056061503,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.1265231483342075,
+                  "negative_roots": 2,
+                  "negative_states": 300,
+                  "positive_roots": 46,
+                  "worst_root_gain": -0.039231195490857525,
+                  "zero_roots": 16
+                },
+                "r3": {
+                  "mean_gain": 0.12689165635788385,
+                  "negative_roots": 2,
+                  "negative_states": 302,
+                  "positive_roots": 45,
+                  "worst_root_gain": -0.039231195490857525,
+                  "zero_roots": 17
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 25,
+                  "equal": 18,
+                  "mean_difference": 0.029574883884460276,
+                  "worse": 21
+                },
+                "r3": {
+                  "better": 21,
+                  "equal": 20,
+                  "mean_difference": 0.03194530305598816,
+                  "worse": 23
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.02568453784955121,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 48,
+                "zero_ceiling_roots": 16
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.1269054025577909,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 48,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 16
+                },
+                "r3": {
+                  "mean_gain": 0.12619969133270684,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 47,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 17
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.940926066147159,
+              "mean_continuation": 3.9409260661471595,
+              "mean_cvar95": 1.1345463899963006,
+              "mean_first_hit": 0.7225,
+              "mean_legacy_root": 0.3200344646629214,
+              "mean_posterior_canonical_root": 0.3200344646629214,
+              "mean_task_fees": 0.1296014591702078,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.1269054025577909,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 48,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 16
+                },
+                "r3": {
+                  "mean_gain": 0.12619969133270684,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 47,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 17
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 25,
+                  "equal": 18,
+                  "mean_difference": 0.02957767241433561,
+                  "worse": 21
+                },
+                "r3": {
+                  "better": 21,
+                  "equal": 20,
+                  "mean_difference": 0.03194378862034793,
+                  "worse": 23
+                }
+              }
+            }
+          }
+        },
+        "point_A": {
+          "changed_actions": 1393,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": -6.822798256146325e-05,
+                "mixture_break_even": 0.0026568033886323417,
+                "negative_ceiling_roots": 1,
+                "positive_ceiling_roots": 6,
+                "zero_ceiling_roots": 57
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.01153809457018973,
+                  "negative_roots": 1,
+                  "negative_states": 265,
+                  "positive_roots": 6,
+                  "worst_root_gain": -0.00047759587793024265,
+                  "zero_roots": 57
+                },
+                "r3": {
+                  "mean_gain": 0.011906602593866094,
+                  "negative_roots": 11,
+                  "negative_states": 468,
+                  "positive_roots": 10,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 43
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.34284848459534,
+              "mean_continuation": 3.34284848459534,
+              "mean_cvar95": 1.1049133503834359,
+              "mean_first_hit": 0.0668294908012599,
+              "mean_legacy_root": 0.2187544371003055,
+              "mean_posterior_canonical_root": 0.2187544371003055,
+              "mean_task_fees": 0.09463484187827244,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.01153809457018973,
+                  "negative_roots": 1,
+                  "negative_states": 265,
+                  "positive_roots": 6,
+                  "worst_root_gain": -0.00047759587793024265,
+                  "zero_roots": 57
+                },
+                "r3": {
+                  "mean_gain": 0.011906602593866094,
+                  "negative_roots": 11,
+                  "negative_states": 468,
+                  "positive_roots": 10,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 43
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 1,
+                  "equal": 63,
+                  "mean_difference": -9.09735623264525e-06,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 6,
+                  "equal": 47,
+                  "mean_difference": 0.0023613218152952415,
+                  "worse": 11
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.0024674346671192033,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 7,
+                "zero_ceiling_roots": 57
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.010715531952176664,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 7,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 57
+                },
+                "r3": {
+                  "mean_gain": 0.010009820727092611,
+                  "negative_roots": 10,
+                  "negative_states": 215,
+                  "positive_roots": 11,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 43
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.342782443227701,
+              "mean_continuation": 3.342782443227702,
+              "mean_cvar95": 1.104964914968481,
+              "mean_first_hit": 0.06696289724709725,
+              "mean_legacy_root": 0.2038445940573072,
+              "mean_posterior_canonical_root": 0.20384459405730718,
+              "mean_task_fees": 0.09463058237264256,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.010715531952176664,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 7,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 57
+                },
+                "r3": {
+                  "mean_gain": 0.010009820727092611,
+                  "negative_roots": 10,
+                  "negative_states": 215,
+                  "positive_roots": 11,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 43
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 1,
+                  "equal": 63,
+                  "mean_difference": -3.802613484059102e-06,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 6,
+                  "equal": 47,
+                  "mean_difference": 0.002362313592528258,
+                  "worse": 11
+                }
+              }
+            }
+          }
+        },
+        "r3": {
+          "changed_actions": 500,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.09852961370184521,
+                "mixture_break_even": -8.46264905223551e-05,
+                "negative_ceiling_roots": 7,
+                "positive_ceiling_roots": 10,
+                "zero_ceiling_roots": 47
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": -0.00036850802367636553,
+                  "negative_roots": 7,
+                  "negative_states": 721,
+                  "positive_roots": 10,
+                  "worst_root_gain": -0.41013575115752776,
+                  "zero_roots": 47
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 64
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.354523286996283,
+              "mean_continuation": 3.354523286996283,
+              "mean_cvar95": 1.1025520285681405,
+              "mean_first_hit": 0.22965921629118788,
+              "mean_legacy_root": 0.2068478345064394,
+              "mean_posterior_canonical_root": 0.2068478345064394,
+              "mean_task_fees": 0.09198328551244714,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": -0.00036850802367636477,
+                  "negative_roots": 7,
+                  "negative_states": 721,
+                  "positive_roots": 10,
+                  "worst_root_gain": -0.41013575115752776,
+                  "zero_roots": 47
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 64
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 11,
+                  "equal": 47,
+                  "mean_difference": -0.002370419171527887,
+                  "worse": 6
+                },
+                "r3": {
+                  "better": 0,
+                  "equal": 64,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.0843716079352087,
+                "mixture_break_even": 0.0001620600058999389,
+                "negative_ceiling_roots": 7,
+                "positive_ceiling_roots": 10,
+                "zero_ceiling_roots": 47
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.0007057112250840526,
+                  "negative_roots": 7,
+                  "negative_states": 720,
+                  "positive_roots": 10,
+                  "worst_root_gain": -0.40456343996636634,
+                  "zero_roots": 47
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 64
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.354629145945987,
+              "mean_continuation": 3.354629145945987,
+              "mean_cvar95": 1.1026026013759527,
+              "mean_first_hit": 0.22966730586453427,
+              "mean_legacy_root": 0.1938347733302146,
+              "mean_posterior_canonical_root": 0.19383477333021457,
+              "mean_task_fees": 0.09198541402207736,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0007057112250840532,
+                  "negative_roots": 7,
+                  "negative_states": 720,
+                  "positive_roots": 10,
+                  "worst_root_gain": -0.40456343996636634,
+                  "zero_roots": 47
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 64
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 11,
+                  "equal": 47,
+                  "mean_difference": -0.0023661162060123167,
+                  "worse": 6
+                },
+                "r3": {
+                  "better": 0,
+                  "equal": 64,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                }
+              }
+            }
+          }
+        },
+        "robust_A": {
+          "changed_actions": 169,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.0024367328343272952,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 3,
+                "zero_ceiling_roots": 61
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.010582361496922002,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 3,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 61
+                },
+                "r3": {
+                  "mean_gain": 0.010950869520598367,
+                  "negative_roots": 10,
+                  "negative_states": 238,
+                  "positive_roots": 10,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 44
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.34284848459534,
+              "mean_continuation": 3.34284848459534,
+              "mean_cvar95": 1.1049224477396684,
+              "mean_first_hit": 0.046875,
+              "mean_legacy_root": 0.21779870402703777,
+              "mean_posterior_canonical_root": 0.21779870402703777,
+              "mean_task_fees": 0.09463484187827244,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.010582361496922002,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 3,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 61
+                },
+                "r3": {
+                  "mean_gain": 0.010950869520598367,
+                  "negative_roots": 10,
+                  "negative_states": 238,
+                  "positive_roots": 10,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 44
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 64,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 6,
+                  "equal": 47,
+                  "mean_difference": 0.002370419171527887,
+                  "worse": 11
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.00209810951674232,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 3,
+                "zero_ceiling_roots": 61
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.009111633173277504,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 3,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 61
+                },
+                "r3": {
+                  "mean_gain": 0.008405921948193451,
+                  "negative_roots": 10,
+                  "negative_states": 239,
+                  "positive_roots": 10,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 44
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.342782443227701,
+              "mean_continuation": 3.342782443227702,
+              "mean_cvar95": 1.1049687175819651,
+              "mean_first_hit": 0.046875,
+              "mean_legacy_root": 0.20224069527840804,
+              "mean_posterior_canonical_root": 0.20224069527840802,
+              "mean_task_fees": 0.09463058237264256,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.009111633173277504,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 3,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 61
+                },
+                "r3": {
+                  "mean_gain": 0.008405921948193451,
+                  "negative_roots": 10,
+                  "negative_states": 239,
+                  "positive_roots": 10,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 44
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 64,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 6,
+                  "equal": 47,
+                  "mean_difference": 0.0023661162060123167,
+                  "worse": 11
+                }
+              }
+            }
+          }
+        },
+        "terminal_B": {
+          "changed_actions": 2925,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.09852961370184521,
+                "mixture_break_even": 0.003031154934691689,
+                "negative_ceiling_roots": 10,
+                "positive_ceiling_roots": 12,
+                "zero_ceiling_roots": 42
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.013186259569146395,
+                  "negative_roots": 10,
+                  "negative_states": 1640,
+                  "positive_roots": 12,
+                  "worst_root_gain": -0.21384693474245534,
+                  "zero_roots": 42
+                },
+                "r3": {
+                  "mean_gain": 0.013554767592822762,
+                  "negative_roots": 14,
+                  "negative_states": 1573,
+                  "positive_roots": 12,
+                  "worst_root_gain": -0.21384693474245534,
+                  "zero_roots": 38
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.350242680843903,
+              "mean_continuation": 3.3502426808439023,
+              "mean_cvar95": 1.0995235063708033,
+              "mean_first_hit": 0.2190657485069263,
+              "mean_legacy_root": 0.22040260209926216,
+              "mean_posterior_canonical_root": 0.22040260209926216,
+              "mean_task_fees": 0.09115491320263144,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.013186259569146395,
+                  "negative_roots": 10,
+                  "negative_states": 1640,
+                  "positive_roots": 12,
+                  "worst_root_gain": -0.21384693474245534,
+                  "zero_roots": 42
+                },
+                "r3": {
+                  "mean_gain": 0.01355476759282276,
+                  "negative_roots": 14,
+                  "negative_states": 1573,
+                  "positive_roots": 12,
+                  "worst_root_gain": -0.21384693474245534,
+                  "zero_roots": 38
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 6,
+                  "equal": 52,
+                  "mean_difference": -0.005398941368865166,
+                  "worse": 6
+                },
+                "r3": {
+                  "better": 7,
+                  "equal": 42,
+                  "mean_difference": -0.003028522197337279,
+                  "worse": 15
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.0843716079352087,
+                "mixture_break_even": 0.0031075938899987666,
+                "negative_ceiling_roots": 8,
+                "positive_ceiling_roots": 14,
+                "zero_ceiling_roots": 42
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.013517060386264533,
+                  "negative_roots": 8,
+                  "negative_states": 1371,
+                  "positive_roots": 14,
+                  "worst_root_gain": -0.21383651058132844,
+                  "zero_roots": 42
+                },
+                "r3": {
+                  "mean_gain": 0.01281134916118048,
+                  "negative_roots": 13,
+                  "negative_states": 1314,
+                  "positive_roots": 13,
+                  "worst_root_gain": -0.21383651058132844,
+                  "zero_roots": 38
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.349686884688108,
+              "mean_continuation": 3.3496868846881074,
+              "mean_cvar95": 1.0995398774990206,
+              "mean_first_hit": 0.21920388568183818,
+              "mean_legacy_root": 0.20664612249139505,
+              "mean_posterior_canonical_root": 0.20664612249139505,
+              "mean_task_fees": 0.0911478773637669,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.013517060386264533,
+                  "negative_roots": 8,
+                  "negative_states": 1371,
+                  "positive_roots": 14,
+                  "worst_root_gain": -0.21383651058132844,
+                  "zero_roots": 42
+                },
+                "r3": {
+                  "mean_gain": 0.01281134916118048,
+                  "negative_roots": 13,
+                  "negative_states": 1314,
+                  "positive_roots": 13,
+                  "worst_root_gain": -0.21383651058132844,
+                  "zero_roots": 38
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 6,
+                  "equal": 52,
+                  "mean_difference": -0.005428840082944415,
+                  "worse": 6
+                },
+                "r3": {
+                  "better": 7,
+                  "equal": 42,
+                  "mean_difference": -0.0030627238769320984,
+                  "worse": 15
+                }
+              }
+            }
+          }
+        }
+      },
+      "states": 28811,
+      "worlds": 64
+    },
+    "iid": {
+      "arms": {
+        "e6": {
+          "changed_actions": 0,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.0,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 0,
+                "zero_ceiling_roots": 32
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": -0.01703073796732025,
+                  "negative_roots": 8,
+                  "negative_states": 179,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 21
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 6.487139811956849,
+              "mean_continuation": 5.487139811956849,
+              "mean_cvar95": 1.1562870088913024,
+              "mean_first_hit": 0.0,
+              "mean_legacy_root": 0.24588535615520585,
+              "mean_posterior_canonical_root": 0.24588535615520582,
+              "mean_task_fees": 0.14469688209592313,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": -0.01703073796732025,
+                  "negative_roots": 8,
+                  "negative_states": 179,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 21
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 21,
+                  "mean_difference": 0.005803026499323518,
+                  "worse": 8
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.0,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 0,
+                "zero_ceiling_roots": 32
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": -0.016904565748806985,
+                  "negative_roots": 8,
+                  "negative_states": 176,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 21
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 6.487167176058079,
+              "mean_continuation": 5.487167176058079,
+              "mean_cvar95": 1.1563099860995725,
+              "mean_first_hit": 0.0,
+              "mean_legacy_root": 0.2355412811910015,
+              "mean_posterior_canonical_root": 0.2355412811910015,
+              "mean_task_fees": 0.14470092113811184,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": -0.016904565748806985,
+                  "negative_roots": 8,
+                  "negative_states": 176,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 21
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 21,
+                  "mean_difference": 0.005776973055146974,
+                  "worse": 8
+                }
+              }
+            }
+          }
+        },
+        "joint_C": {
+          "changed_actions": 3227,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.01986792732044631,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 27,
+                "zero_ceiling_roots": 5
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.11745933372251594,
+                  "negative_roots": 0,
+                  "negative_states": 201,
+                  "positive_roots": 27,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 5
+                },
+                "r3": {
+                  "mean_gain": 0.1004285957551957,
+                  "negative_roots": 0,
+                  "negative_states": 205,
+                  "positive_roots": 26,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 6
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 5.91200741919552,
+              "mean_continuation": 4.91200741919552,
+              "mean_cvar95": 1.1200754300064026,
+              "mean_first_hit": 0.84125,
+              "mean_legacy_root": 0.3633446898777218,
+              "mean_posterior_canonical_root": 0.3633446898777218,
+              "mean_task_fees": 0.11106344112123004,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.11745933372251595,
+                  "negative_roots": 0,
+                  "negative_states": 201,
+                  "positive_roots": 27,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 5
+                },
+                "r3": {
+                  "mean_gain": 0.1004285957551957,
+                  "negative_roots": 0,
+                  "negative_states": 205,
+                  "positive_roots": 26,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 6
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 19,
+                  "equal": 5,
+                  "mean_difference": -0.03621157888489982,
+                  "worse": 8
+                },
+                "r3": {
+                  "better": 16,
+                  "equal": 7,
+                  "mean_difference": -0.030408552385576302,
+                  "worse": 9
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.01971159869147511,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 27,
+                "zero_ceiling_roots": 5
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.11655669625349137,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 27,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 5
+                },
+                "r3": {
+                  "mean_gain": 0.09965213050468438,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 26,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 6
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 5.913102132294319,
+              "mean_continuation": 4.913102132294319,
+              "mean_cvar95": 1.1201141773203918,
+              "mean_first_hit": 0.8412499999999999,
+              "mean_legacy_root": 0.3520979774444929,
+              "mean_posterior_canonical_root": 0.3520979774444929,
+              "mean_task_fees": 0.1111404183404156,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.11655669625349137,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 27,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 5
+                },
+                "r3": {
+                  "mean_gain": 0.09965213050468438,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 26,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 6
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 19,
+                  "equal": 5,
+                  "mean_difference": -0.036195808779180716,
+                  "worse": 8
+                },
+                "r3": {
+                  "better": 16,
+                  "equal": 7,
+                  "mean_difference": -0.03041883572403374,
+                  "worse": 9
+                }
+              }
+            }
+          }
+        },
+        "point_A": {
+          "changed_actions": 213,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": -6.822798256146325e-05,
+                "mixture_break_even": 7.048433006079381e-06,
+                "negative_ceiling_roots": 1,
+                "positive_ceiling_roots": 1,
+                "zero_ceiling_roots": 30
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 4.572417036564825e-05,
+                  "negative_roots": 1,
+                  "negative_states": 171,
+                  "positive_roots": 1,
+                  "worst_root_gain": -0.00047759587793024265,
+                  "zero_roots": 30
+                },
+                "r3": {
+                  "mean_gain": -0.0169850137969546,
+                  "negative_roots": 9,
+                  "negative_states": 333,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 20
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 6.487139811956849,
+              "mean_continuation": 5.487139811956849,
+              "mean_cvar95": 1.1562688141788373,
+              "mean_first_hit": 0.01429083944086494,
+              "mean_legacy_root": 0.24593108032557148,
+              "mean_posterior_canonical_root": 0.24593108032557148,
+              "mean_task_fees": 0.14469688209592313,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 4.572417036564825e-05,
+                  "negative_roots": 1,
+                  "negative_states": 171,
+                  "positive_roots": 1,
+                  "worst_root_gain": -0.00047759587793024265,
+                  "zero_roots": 30
+                },
+                "r3": {
+                  "mean_gain": -0.016985013796954603,
+                  "negative_roots": 9,
+                  "negative_states": 333,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 20
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 1,
+                  "equal": 31,
+                  "mean_difference": -1.81947124652905e-05,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 21,
+                  "mean_difference": 0.005784831786858227,
+                  "worse": 8
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 9.677877044456198e-05,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 2,
+                "zero_ceiling_roots": 30
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.0006278200629672221,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 2,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 30
+                },
+                "r3": {
+                  "mean_gain": -0.016276745685839762,
+                  "negative_roots": 8,
+                  "negative_states": 165,
+                  "positive_roots": 4,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 20
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 6.487167176058079,
+              "mean_continuation": 5.487167176058079,
+              "mean_cvar95": 1.1563023808726043,
+              "mean_first_hit": 0.014378764991228345,
+              "mean_legacy_root": 0.23616910125396876,
+              "mean_posterior_canonical_root": 0.23616910125396873,
+              "mean_task_fees": 0.14470092113811184,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0006278200629672221,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 2,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 30
+                },
+                "r3": {
+                  "mean_gain": -0.016276745685839762,
+                  "negative_roots": 8,
+                  "negative_states": 165,
+                  "positive_roots": 4,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 20
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 1,
+                  "equal": 31,
+                  "mean_difference": -7.605226968118204e-06,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 21,
+                  "mean_difference": 0.005769367828178856,
+                  "worse": 8
+                }
+              }
+            }
+          }
+        },
+        "r3": {
+          "changed_actions": 360,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.023538819565288638,
+                "mixture_break_even": 0.002615467427560427,
+                "negative_ceiling_roots": 3,
+                "positive_ceiling_roots": 8,
+                "zero_ceiling_roots": 21
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.01703073796732025,
+                  "negative_roots": 3,
+                  "negative_states": 554,
+                  "positive_roots": 8,
+                  "worst_root_gain": -0.16477173695702046,
+                  "zero_roots": 21
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 6.511546573992566,
+              "mean_continuation": 5.511546573992566,
+              "mean_cvar95": 1.150483982391979,
+              "mean_first_hit": 0.2980684325823757,
+              "mean_legacy_root": 0.2629160941225261,
+              "mean_posterior_canonical_root": 0.2629160941225261,
+              "mean_task_fees": 0.13531657102489425,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.01703073796732025,
+                  "negative_roots": 3,
+                  "negative_states": 554,
+                  "positive_roots": 8,
+                  "worst_root_gain": -0.16477173695702046,
+                  "zero_roots": 21
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 8,
+                  "equal": 21,
+                  "mean_difference": -0.005803026499323518,
+                  "worse": 3
+                },
+                "r3": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.02174264810645118,
+                "mixture_break_even": 0.002596006330556752,
+                "negative_ceiling_roots": 3,
+                "positive_ceiling_roots": 8,
+                "zero_ceiling_roots": 21
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.016904565748806985,
+                  "negative_roots": 3,
+                  "negative_states": 557,
+                  "positive_roots": 8,
+                  "worst_root_gain": -0.15219853674515826,
+                  "zero_roots": 21
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 6.511758291891973,
+              "mean_continuation": 5.511758291891973,
+              "mean_cvar95": 1.1505330130444256,
+              "mean_first_hit": 0.2980846117290683,
+              "mean_legacy_root": 0.2524458469398085,
+              "mean_posterior_canonical_root": 0.2524458469398085,
+              "mean_task_fees": 0.1353208280441547,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.016904565748806985,
+                  "negative_roots": 3,
+                  "negative_states": 557,
+                  "positive_roots": 8,
+                  "worst_root_gain": -0.15219853674515826,
+                  "zero_roots": 21
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 8,
+                  "equal": 21,
+                  "mean_difference": -0.005776973055146974,
+                  "worse": 3
+                },
+                "r3": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                }
+              }
+            }
+          }
+        },
+        "robust_A": {
+          "changed_actions": 7,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.0,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 0,
+                "zero_ceiling_roots": 32
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": -0.01703073796732025,
+                  "negative_roots": 8,
+                  "negative_states": 179,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 21
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 6.487139811956849,
+              "mean_continuation": 5.487139811956849,
+              "mean_cvar95": 1.1562870088913024,
+              "mean_first_hit": 0.0,
+              "mean_legacy_root": 0.24588535615520585,
+              "mean_posterior_canonical_root": 0.24588535615520582,
+              "mean_task_fees": 0.14469688209592313,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": -0.01703073796732025,
+                  "negative_roots": 8,
+                  "negative_states": 179,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 21
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 21,
+                  "mean_difference": 0.005803026499323518,
+                  "worse": 8
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.0,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 0,
+                "zero_ceiling_roots": 32
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": -0.016904565748806985,
+                  "negative_roots": 8,
+                  "negative_states": 176,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 21
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 6.487167176058079,
+              "mean_continuation": 5.487167176058079,
+              "mean_cvar95": 1.1563099860995725,
+              "mean_first_hit": 0.0,
+              "mean_legacy_root": 0.2355412811910015,
+              "mean_posterior_canonical_root": 0.2355412811910015,
+              "mean_task_fees": 0.14470092113811184,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": -0.016904565748806985,
+                  "negative_roots": 8,
+                  "negative_states": 176,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 21
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 21,
+                  "mean_difference": 0.005776973055146974,
+                  "worse": 8
+                }
+              }
+            }
+          }
+        },
+        "terminal_B": {
+          "changed_actions": 871,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.003125,
+                "mixture_break_even": 0.0003932204995707533,
+                "negative_ceiling_roots": 7,
+                "positive_ceiling_roots": 3,
+                "zero_ceiling_roots": 22
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.002544297461349244,
+                  "negative_roots": 7,
+                  "negative_states": 887,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.018749999999999996,
+                  "zero_roots": 22
+                },
+                "r3": {
+                  "mean_gain": -0.014486440505971004,
+                  "negative_roots": 12,
+                  "negative_states": 873,
+                  "positive_roots": 4,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 16
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 6.470409004939076,
+              "mean_continuation": 5.470409004939076,
+              "mean_cvar95": 1.1518595127416067,
+              "mean_first_hit": 0.1538100324230914,
+              "mean_legacy_root": 0.24842965361655509,
+              "mean_posterior_canonical_root": 0.24842965361655509,
+              "mean_task_fees": 0.14185628940938255,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0025442974613492444,
+                  "negative_roots": 7,
+                  "negative_states": 887,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.018749999999999996,
+                  "zero_roots": 22
+                },
+                "r3": {
+                  "mean_gain": -0.014486440505971006,
+                  "negative_roots": 12,
+                  "negative_states": 873,
+                  "positive_roots": 4,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 16
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 2,
+                  "equal": 27,
+                  "mean_difference": -0.0044274961496958655,
+                  "worse": 3
+                },
+                "r3": {
+                  "better": 4,
+                  "equal": 17,
+                  "mean_difference": 0.0013755303496276524,
+                  "worse": 11
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.003125,
+                "mixture_break_even": 0.0005503721314475546,
+                "negative_ceiling_roots": 5,
+                "positive_ceiling_roots": 5,
+                "zero_ceiling_roots": 22
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.0035611402507144596,
+                  "negative_roots": 5,
+                  "negative_states": 691,
+                  "positive_roots": 5,
+                  "worst_root_gain": -0.018749999999999996,
+                  "zero_roots": 22
+                },
+                "r3": {
+                  "mean_gain": -0.013343425498092526,
+                  "negative_roots": 11,
+                  "negative_states": 683,
+                  "positive_roots": 5,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 16
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 6.470422550916903,
+              "mean_continuation": 5.470422550916903,
+              "mean_cvar95": 1.1518922549980413,
+              "mean_first_hit": 0.15388413985005284,
+              "mean_legacy_root": 0.23910242144171598,
+              "mean_posterior_canonical_root": 0.23910242144171598,
+              "mean_task_fees": 0.14185893192847626,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0035611402507144596,
+                  "negative_roots": 5,
+                  "negative_states": 691,
+                  "positive_roots": 5,
+                  "worst_root_gain": -0.018749999999999996,
+                  "zero_roots": 22
+                },
+                "r3": {
+                  "mean_gain": -0.013343425498092526,
+                  "negative_roots": 11,
+                  "negative_states": 683,
+                  "positive_roots": 5,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 16
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 2,
+                  "equal": 27,
+                  "mean_difference": -0.0044177311015311995,
+                  "worse": 3
+                },
+                "r3": {
+                  "better": 4,
+                  "equal": 17,
+                  "mean_difference": 0.0013592419536157753,
+                  "worse": 11
+                }
+              }
+            }
+          }
+        }
+      },
+      "states": 14246,
+      "worlds": 32
+    },
+    "new_confirmation64": {
+      "arms": {
+        "e6": {
+          "changed_actions": 0,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.0,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 0,
+                "zero_ceiling_roots": 64
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 64
+                },
+                "r3": {
+                  "mean_gain": 0.00036850802367636553,
+                  "negative_roots": 10,
+                  "negative_states": 238,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 47
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.34284848459534,
+              "mean_continuation": 3.34284848459534,
+              "mean_cvar95": 1.1049224477396684,
+              "mean_first_hit": 0.0,
+              "mean_legacy_root": 0.20721634253011578,
+              "mean_posterior_canonical_root": 0.20721634253011575,
+              "mean_task_fees": 0.09463484187827244,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 64
+                },
+                "r3": {
+                  "mean_gain": 0.00036850802367636477,
+                  "negative_roots": 10,
+                  "negative_states": 238,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 47
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 64,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 6,
+                  "equal": 47,
+                  "mean_difference": 0.002370419171527887,
+                  "worse": 11
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.0,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 0,
+                "zero_ceiling_roots": 64
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 64
+                },
+                "r3": {
+                  "mean_gain": -0.0007057112250840526,
+                  "negative_roots": 10,
+                  "negative_states": 239,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 47
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.342782443227701,
+              "mean_continuation": 3.342782443227702,
+              "mean_cvar95": 1.1049687175819651,
+              "mean_first_hit": 0.0,
+              "mean_legacy_root": 0.19312906210513053,
+              "mean_posterior_canonical_root": 0.19312906210513053,
+              "mean_task_fees": 0.09463058237264256,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 64
+                },
+                "r3": {
+                  "mean_gain": -0.0007057112250840532,
+                  "negative_roots": 10,
+                  "negative_states": 239,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 47
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 64,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 6,
+                  "equal": 47,
+                  "mean_difference": 0.0023661162060123167,
+                  "worse": 11
+                }
+              }
+            }
+          }
+        },
+        "joint_C": {
+          "changed_actions": 6486,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.0056044564986939315,
+                "mixture_break_even": 0.025610010035953066,
+                "negative_ceiling_roots": 2,
+                "positive_ceiling_roots": 46,
+                "zero_ceiling_roots": 16
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.1265231483342075,
+                  "negative_roots": 2,
+                  "negative_states": 300,
+                  "positive_roots": 46,
+                  "worst_root_gain": -0.039231195490857525,
+                  "zero_roots": 16
+                },
+                "r3": {
+                  "mean_gain": 0.12689165635788385,
+                  "negative_roots": 2,
+                  "negative_states": 302,
+                  "positive_roots": 45,
+                  "worst_root_gain": -0.039231195490857525,
+                  "zero_roots": 17
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.94037870959776,
+              "mean_continuation": 3.94037870959776,
+              "mean_cvar95": 1.1344973316241287,
+              "mean_first_hit": 0.7225,
+              "mean_legacy_root": 0.33373949086432325,
+              "mean_posterior_canonical_root": 0.33373949086432325,
+              "mean_task_fees": 0.12956297056061503,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.1265231483342075,
+                  "negative_roots": 2,
+                  "negative_states": 300,
+                  "positive_roots": 46,
+                  "worst_root_gain": -0.039231195490857525,
+                  "zero_roots": 16
+                },
+                "r3": {
+                  "mean_gain": 0.12689165635788385,
+                  "negative_roots": 2,
+                  "negative_states": 302,
+                  "positive_roots": 45,
+                  "worst_root_gain": -0.039231195490857525,
+                  "zero_roots": 17
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 25,
+                  "equal": 18,
+                  "mean_difference": 0.029574883884460276,
+                  "worse": 21
+                },
+                "r3": {
+                  "better": 21,
+                  "equal": 20,
+                  "mean_difference": 0.03194530305598816,
+                  "worse": 23
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.02568453784955121,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 48,
+                "zero_ceiling_roots": 16
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.1269054025577909,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 48,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 16
+                },
+                "r3": {
+                  "mean_gain": 0.12619969133270684,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 47,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 17
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.940926066147159,
+              "mean_continuation": 3.9409260661471595,
+              "mean_cvar95": 1.1345463899963006,
+              "mean_first_hit": 0.7225,
+              "mean_legacy_root": 0.3200344646629214,
+              "mean_posterior_canonical_root": 0.3200344646629214,
+              "mean_task_fees": 0.1296014591702078,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.1269054025577909,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 48,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 16
+                },
+                "r3": {
+                  "mean_gain": 0.12619969133270684,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 47,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 17
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 25,
+                  "equal": 18,
+                  "mean_difference": 0.02957767241433561,
+                  "worse": 21
+                },
+                "r3": {
+                  "better": 21,
+                  "equal": 20,
+                  "mean_difference": 0.03194378862034793,
+                  "worse": 23
+                }
+              }
+            }
+          }
+        },
+        "point_A": {
+          "changed_actions": 1393,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": -6.822798256146325e-05,
+                "mixture_break_even": 0.0026568033886323417,
+                "negative_ceiling_roots": 1,
+                "positive_ceiling_roots": 6,
+                "zero_ceiling_roots": 57
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.01153809457018973,
+                  "negative_roots": 1,
+                  "negative_states": 265,
+                  "positive_roots": 6,
+                  "worst_root_gain": -0.00047759587793024265,
+                  "zero_roots": 57
+                },
+                "r3": {
+                  "mean_gain": 0.011906602593866094,
+                  "negative_roots": 11,
+                  "negative_states": 468,
+                  "positive_roots": 10,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 43
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.34284848459534,
+              "mean_continuation": 3.34284848459534,
+              "mean_cvar95": 1.1049133503834359,
+              "mean_first_hit": 0.0668294908012599,
+              "mean_legacy_root": 0.2187544371003055,
+              "mean_posterior_canonical_root": 0.2187544371003055,
+              "mean_task_fees": 0.09463484187827244,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.01153809457018973,
+                  "negative_roots": 1,
+                  "negative_states": 265,
+                  "positive_roots": 6,
+                  "worst_root_gain": -0.00047759587793024265,
+                  "zero_roots": 57
+                },
+                "r3": {
+                  "mean_gain": 0.011906602593866094,
+                  "negative_roots": 11,
+                  "negative_states": 468,
+                  "positive_roots": 10,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 43
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 1,
+                  "equal": 63,
+                  "mean_difference": -9.09735623264525e-06,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 6,
+                  "equal": 47,
+                  "mean_difference": 0.0023613218152952415,
+                  "worse": 11
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.0024674346671192033,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 7,
+                "zero_ceiling_roots": 57
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.010715531952176664,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 7,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 57
+                },
+                "r3": {
+                  "mean_gain": 0.010009820727092611,
+                  "negative_roots": 10,
+                  "negative_states": 215,
+                  "positive_roots": 11,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 43
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.342782443227701,
+              "mean_continuation": 3.342782443227702,
+              "mean_cvar95": 1.104964914968481,
+              "mean_first_hit": 0.06696289724709725,
+              "mean_legacy_root": 0.2038445940573072,
+              "mean_posterior_canonical_root": 0.20384459405730718,
+              "mean_task_fees": 0.09463058237264256,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.010715531952176664,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 7,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 57
+                },
+                "r3": {
+                  "mean_gain": 0.010009820727092611,
+                  "negative_roots": 10,
+                  "negative_states": 215,
+                  "positive_roots": 11,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 43
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 1,
+                  "equal": 63,
+                  "mean_difference": -3.802613484059102e-06,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 6,
+                  "equal": 47,
+                  "mean_difference": 0.002362313592528258,
+                  "worse": 11
+                }
+              }
+            }
+          }
+        },
+        "r3": {
+          "changed_actions": 500,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.09852961370184521,
+                "mixture_break_even": -8.46264905223551e-05,
+                "negative_ceiling_roots": 7,
+                "positive_ceiling_roots": 10,
+                "zero_ceiling_roots": 47
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": -0.00036850802367636553,
+                  "negative_roots": 7,
+                  "negative_states": 721,
+                  "positive_roots": 10,
+                  "worst_root_gain": -0.41013575115752776,
+                  "zero_roots": 47
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 64
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.354523286996283,
+              "mean_continuation": 3.354523286996283,
+              "mean_cvar95": 1.1025520285681405,
+              "mean_first_hit": 0.22965921629118788,
+              "mean_legacy_root": 0.2068478345064394,
+              "mean_posterior_canonical_root": 0.2068478345064394,
+              "mean_task_fees": 0.09198328551244714,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": -0.00036850802367636477,
+                  "negative_roots": 7,
+                  "negative_states": 721,
+                  "positive_roots": 10,
+                  "worst_root_gain": -0.41013575115752776,
+                  "zero_roots": 47
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 64
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 11,
+                  "equal": 47,
+                  "mean_difference": -0.002370419171527887,
+                  "worse": 6
+                },
+                "r3": {
+                  "better": 0,
+                  "equal": 64,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.0843716079352087,
+                "mixture_break_even": 0.0001620600058999389,
+                "negative_ceiling_roots": 7,
+                "positive_ceiling_roots": 10,
+                "zero_ceiling_roots": 47
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.0007057112250840526,
+                  "negative_roots": 7,
+                  "negative_states": 720,
+                  "positive_roots": 10,
+                  "worst_root_gain": -0.40456343996636634,
+                  "zero_roots": 47
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 64
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.354629145945987,
+              "mean_continuation": 3.354629145945987,
+              "mean_cvar95": 1.1026026013759527,
+              "mean_first_hit": 0.22966730586453427,
+              "mean_legacy_root": 0.1938347733302146,
+              "mean_posterior_canonical_root": 0.19383477333021457,
+              "mean_task_fees": 0.09198541402207736,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0007057112250840532,
+                  "negative_roots": 7,
+                  "negative_states": 720,
+                  "positive_roots": 10,
+                  "worst_root_gain": -0.40456343996636634,
+                  "zero_roots": 47
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 64
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 11,
+                  "equal": 47,
+                  "mean_difference": -0.0023661162060123167,
+                  "worse": 6
+                },
+                "r3": {
+                  "better": 0,
+                  "equal": 64,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                }
+              }
+            }
+          }
+        },
+        "robust_A": {
+          "changed_actions": 169,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.0024367328343272952,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 3,
+                "zero_ceiling_roots": 61
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.010582361496922002,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 3,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 61
+                },
+                "r3": {
+                  "mean_gain": 0.010950869520598367,
+                  "negative_roots": 10,
+                  "negative_states": 238,
+                  "positive_roots": 10,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 44
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.34284848459534,
+              "mean_continuation": 3.34284848459534,
+              "mean_cvar95": 1.1049224477396684,
+              "mean_first_hit": 0.046875,
+              "mean_legacy_root": 0.21779870402703777,
+              "mean_posterior_canonical_root": 0.21779870402703777,
+              "mean_task_fees": 0.09463484187827244,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.010582361496922002,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 3,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 61
+                },
+                "r3": {
+                  "mean_gain": 0.010950869520598367,
+                  "negative_roots": 10,
+                  "negative_states": 238,
+                  "positive_roots": 10,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 44
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 64,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 6,
+                  "equal": 47,
+                  "mean_difference": 0.002370419171527887,
+                  "worse": 11
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.00209810951674232,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 3,
+                "zero_ceiling_roots": 61
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.009111633173277504,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 3,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 61
+                },
+                "r3": {
+                  "mean_gain": 0.008405921948193451,
+                  "negative_roots": 10,
+                  "negative_states": 239,
+                  "positive_roots": 10,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 44
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.342782443227701,
+              "mean_continuation": 3.342782443227702,
+              "mean_cvar95": 1.1049687175819651,
+              "mean_first_hit": 0.046875,
+              "mean_legacy_root": 0.20224069527840804,
+              "mean_posterior_canonical_root": 0.20224069527840802,
+              "mean_task_fees": 0.09463058237264256,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.009111633173277504,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 3,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 61
+                },
+                "r3": {
+                  "mean_gain": 0.008405921948193451,
+                  "negative_roots": 10,
+                  "negative_states": 239,
+                  "positive_roots": 10,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 44
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 64,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 6,
+                  "equal": 47,
+                  "mean_difference": 0.0023661162060123167,
+                  "worse": 11
+                }
+              }
+            }
+          }
+        },
+        "terminal_B": {
+          "changed_actions": 2925,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.09852961370184521,
+                "mixture_break_even": 0.003031154934691689,
+                "negative_ceiling_roots": 10,
+                "positive_ceiling_roots": 12,
+                "zero_ceiling_roots": 42
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.013186259569146395,
+                  "negative_roots": 10,
+                  "negative_states": 1640,
+                  "positive_roots": 12,
+                  "worst_root_gain": -0.21384693474245534,
+                  "zero_roots": 42
+                },
+                "r3": {
+                  "mean_gain": 0.013554767592822762,
+                  "negative_roots": 14,
+                  "negative_states": 1573,
+                  "positive_roots": 12,
+                  "worst_root_gain": -0.21384693474245534,
+                  "zero_roots": 38
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.350242680843903,
+              "mean_continuation": 3.3502426808439023,
+              "mean_cvar95": 1.0995235063708033,
+              "mean_first_hit": 0.2190657485069263,
+              "mean_legacy_root": 0.22040260209926216,
+              "mean_posterior_canonical_root": 0.22040260209926216,
+              "mean_task_fees": 0.09115491320263144,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.013186259569146395,
+                  "negative_roots": 10,
+                  "negative_states": 1640,
+                  "positive_roots": 12,
+                  "worst_root_gain": -0.21384693474245534,
+                  "zero_roots": 42
+                },
+                "r3": {
+                  "mean_gain": 0.01355476759282276,
+                  "negative_roots": 14,
+                  "negative_states": 1573,
+                  "positive_roots": 12,
+                  "worst_root_gain": -0.21384693474245534,
+                  "zero_roots": 38
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 6,
+                  "equal": 52,
+                  "mean_difference": -0.005398941368865166,
+                  "worse": 6
+                },
+                "r3": {
+                  "better": 7,
+                  "equal": 42,
+                  "mean_difference": -0.003028522197337279,
+                  "worse": 15
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.0843716079352087,
+                "mixture_break_even": 0.0031075938899987666,
+                "negative_ceiling_roots": 8,
+                "positive_ceiling_roots": 14,
+                "zero_ceiling_roots": 42
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.013517060386264533,
+                  "negative_roots": 8,
+                  "negative_states": 1371,
+                  "positive_roots": 14,
+                  "worst_root_gain": -0.21383651058132844,
+                  "zero_roots": 42
+                },
+                "r3": {
+                  "mean_gain": 0.01281134916118048,
+                  "negative_roots": 13,
+                  "negative_states": 1314,
+                  "positive_roots": 13,
+                  "worst_root_gain": -0.21383651058132844,
+                  "zero_roots": 38
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 4.349686884688108,
+              "mean_continuation": 3.3496868846881074,
+              "mean_cvar95": 1.0995398774990206,
+              "mean_first_hit": 0.21920388568183818,
+              "mean_legacy_root": 0.20664612249139505,
+              "mean_posterior_canonical_root": 0.20664612249139505,
+              "mean_task_fees": 0.0911478773637669,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.013517060386264533,
+                  "negative_roots": 8,
+                  "negative_states": 1371,
+                  "positive_roots": 14,
+                  "worst_root_gain": -0.21383651058132844,
+                  "zero_roots": 42
+                },
+                "r3": {
+                  "mean_gain": 0.01281134916118048,
+                  "negative_roots": 13,
+                  "negative_states": 1314,
+                  "positive_roots": 13,
+                  "worst_root_gain": -0.21383651058132844,
+                  "zero_roots": 38
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 6,
+                  "equal": 52,
+                  "mean_difference": -0.005428840082944415,
+                  "worse": 6
+                },
+                "r3": {
+                  "better": 7,
+                  "equal": 42,
+                  "mean_difference": -0.0030627238769320984,
+                  "worse": 15
+                }
+              }
+            }
+          }
+        }
+      },
+      "states": 28811,
+      "worlds": 64
+    },
+    "new_confirmation64/iid": {
+      "arms": {
+        "e6": {
+          "changed_actions": 0,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.0,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 0,
+                "zero_ceiling_roots": 32
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": -0.01703073796732025,
+                  "negative_roots": 8,
+                  "negative_states": 179,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 21
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 6.487139811956849,
+              "mean_continuation": 5.487139811956849,
+              "mean_cvar95": 1.1562870088913024,
+              "mean_first_hit": 0.0,
+              "mean_legacy_root": 0.24588535615520585,
+              "mean_posterior_canonical_root": 0.24588535615520582,
+              "mean_task_fees": 0.14469688209592313,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": -0.01703073796732025,
+                  "negative_roots": 8,
+                  "negative_states": 179,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 21
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 21,
+                  "mean_difference": 0.005803026499323518,
+                  "worse": 8
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.0,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 0,
+                "zero_ceiling_roots": 32
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": -0.016904565748806985,
+                  "negative_roots": 8,
+                  "negative_states": 176,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 21
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 6.487167176058079,
+              "mean_continuation": 5.487167176058079,
+              "mean_cvar95": 1.1563099860995725,
+              "mean_first_hit": 0.0,
+              "mean_legacy_root": 0.2355412811910015,
+              "mean_posterior_canonical_root": 0.2355412811910015,
+              "mean_task_fees": 0.14470092113811184,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": -0.016904565748806985,
+                  "negative_roots": 8,
+                  "negative_states": 176,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 21
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 21,
+                  "mean_difference": 0.005776973055146974,
+                  "worse": 8
+                }
+              }
+            }
+          }
+        },
+        "joint_C": {
+          "changed_actions": 3227,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.01986792732044631,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 27,
+                "zero_ceiling_roots": 5
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.11745933372251594,
+                  "negative_roots": 0,
+                  "negative_states": 201,
+                  "positive_roots": 27,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 5
+                },
+                "r3": {
+                  "mean_gain": 0.1004285957551957,
+                  "negative_roots": 0,
+                  "negative_states": 205,
+                  "positive_roots": 26,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 6
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 5.91200741919552,
+              "mean_continuation": 4.91200741919552,
+              "mean_cvar95": 1.1200754300064026,
+              "mean_first_hit": 0.84125,
+              "mean_legacy_root": 0.3633446898777218,
+              "mean_posterior_canonical_root": 0.3633446898777218,
+              "mean_task_fees": 0.11106344112123004,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.11745933372251595,
+                  "negative_roots": 0,
+                  "negative_states": 201,
+                  "positive_roots": 27,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 5
+                },
+                "r3": {
+                  "mean_gain": 0.1004285957551957,
+                  "negative_roots": 0,
+                  "negative_states": 205,
+                  "positive_roots": 26,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 6
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 19,
+                  "equal": 5,
+                  "mean_difference": -0.03621157888489982,
+                  "worse": 8
+                },
+                "r3": {
+                  "better": 16,
+                  "equal": 7,
+                  "mean_difference": -0.030408552385576302,
+                  "worse": 9
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.01971159869147511,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 27,
+                "zero_ceiling_roots": 5
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.11655669625349137,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 27,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 5
+                },
+                "r3": {
+                  "mean_gain": 0.09965213050468438,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 26,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 6
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 5.913102132294319,
+              "mean_continuation": 4.913102132294319,
+              "mean_cvar95": 1.1201141773203918,
+              "mean_first_hit": 0.8412499999999999,
+              "mean_legacy_root": 0.3520979774444929,
+              "mean_posterior_canonical_root": 0.3520979774444929,
+              "mean_task_fees": 0.1111404183404156,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.11655669625349137,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 27,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 5
+                },
+                "r3": {
+                  "mean_gain": 0.09965213050468438,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 26,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 6
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 19,
+                  "equal": 5,
+                  "mean_difference": -0.036195808779180716,
+                  "worse": 8
+                },
+                "r3": {
+                  "better": 16,
+                  "equal": 7,
+                  "mean_difference": -0.03041883572403374,
+                  "worse": 9
+                }
+              }
+            }
+          }
+        },
+        "point_A": {
+          "changed_actions": 213,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": -6.822798256146325e-05,
+                "mixture_break_even": 7.048433006079381e-06,
+                "negative_ceiling_roots": 1,
+                "positive_ceiling_roots": 1,
+                "zero_ceiling_roots": 30
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 4.572417036564825e-05,
+                  "negative_roots": 1,
+                  "negative_states": 171,
+                  "positive_roots": 1,
+                  "worst_root_gain": -0.00047759587793024265,
+                  "zero_roots": 30
+                },
+                "r3": {
+                  "mean_gain": -0.0169850137969546,
+                  "negative_roots": 9,
+                  "negative_states": 333,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 20
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 6.487139811956849,
+              "mean_continuation": 5.487139811956849,
+              "mean_cvar95": 1.1562688141788373,
+              "mean_first_hit": 0.01429083944086494,
+              "mean_legacy_root": 0.24593108032557148,
+              "mean_posterior_canonical_root": 0.24593108032557148,
+              "mean_task_fees": 0.14469688209592313,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 4.572417036564825e-05,
+                  "negative_roots": 1,
+                  "negative_states": 171,
+                  "positive_roots": 1,
+                  "worst_root_gain": -0.00047759587793024265,
+                  "zero_roots": 30
+                },
+                "r3": {
+                  "mean_gain": -0.016985013796954603,
+                  "negative_roots": 9,
+                  "negative_states": 333,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 20
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 1,
+                  "equal": 31,
+                  "mean_difference": -1.81947124652905e-05,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 21,
+                  "mean_difference": 0.005784831786858227,
+                  "worse": 8
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 9.677877044456198e-05,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 2,
+                "zero_ceiling_roots": 30
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.0006278200629672221,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 2,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 30
+                },
+                "r3": {
+                  "mean_gain": -0.016276745685839762,
+                  "negative_roots": 8,
+                  "negative_states": 165,
+                  "positive_roots": 4,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 20
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 6.487167176058079,
+              "mean_continuation": 5.487167176058079,
+              "mean_cvar95": 1.1563023808726043,
+              "mean_first_hit": 0.014378764991228345,
+              "mean_legacy_root": 0.23616910125396876,
+              "mean_posterior_canonical_root": 0.23616910125396873,
+              "mean_task_fees": 0.14470092113811184,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0006278200629672221,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 2,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 30
+                },
+                "r3": {
+                  "mean_gain": -0.016276745685839762,
+                  "negative_roots": 8,
+                  "negative_states": 165,
+                  "positive_roots": 4,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 20
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 1,
+                  "equal": 31,
+                  "mean_difference": -7.605226968118204e-06,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 21,
+                  "mean_difference": 0.005769367828178856,
+                  "worse": 8
+                }
+              }
+            }
+          }
+        },
+        "r3": {
+          "changed_actions": 360,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.023538819565288638,
+                "mixture_break_even": 0.002615467427560427,
+                "negative_ceiling_roots": 3,
+                "positive_ceiling_roots": 8,
+                "zero_ceiling_roots": 21
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.01703073796732025,
+                  "negative_roots": 3,
+                  "negative_states": 554,
+                  "positive_roots": 8,
+                  "worst_root_gain": -0.16477173695702046,
+                  "zero_roots": 21
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 6.511546573992566,
+              "mean_continuation": 5.511546573992566,
+              "mean_cvar95": 1.150483982391979,
+              "mean_first_hit": 0.2980684325823757,
+              "mean_legacy_root": 0.2629160941225261,
+              "mean_posterior_canonical_root": 0.2629160941225261,
+              "mean_task_fees": 0.13531657102489425,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.01703073796732025,
+                  "negative_roots": 3,
+                  "negative_states": 554,
+                  "positive_roots": 8,
+                  "worst_root_gain": -0.16477173695702046,
+                  "zero_roots": 21
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 8,
+                  "equal": 21,
+                  "mean_difference": -0.005803026499323518,
+                  "worse": 3
+                },
+                "r3": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.02174264810645118,
+                "mixture_break_even": 0.002596006330556752,
+                "negative_ceiling_roots": 3,
+                "positive_ceiling_roots": 8,
+                "zero_ceiling_roots": 21
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.016904565748806985,
+                  "negative_roots": 3,
+                  "negative_states": 557,
+                  "positive_roots": 8,
+                  "worst_root_gain": -0.15219853674515826,
+                  "zero_roots": 21
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 6.511758291891973,
+              "mean_continuation": 5.511758291891973,
+              "mean_cvar95": 1.1505330130444256,
+              "mean_first_hit": 0.2980846117290683,
+              "mean_legacy_root": 0.2524458469398085,
+              "mean_posterior_canonical_root": 0.2524458469398085,
+              "mean_task_fees": 0.1353208280441547,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.016904565748806985,
+                  "negative_roots": 3,
+                  "negative_states": 557,
+                  "positive_roots": 8,
+                  "worst_root_gain": -0.15219853674515826,
+                  "zero_roots": 21
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 8,
+                  "equal": 21,
+                  "mean_difference": -0.005776973055146974,
+                  "worse": 3
+                },
+                "r3": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                }
+              }
+            }
+          }
+        },
+        "robust_A": {
+          "changed_actions": 7,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.0,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 0,
+                "zero_ceiling_roots": 32
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": -0.01703073796732025,
+                  "negative_roots": 8,
+                  "negative_states": 179,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 21
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 6.487139811956849,
+              "mean_continuation": 5.487139811956849,
+              "mean_cvar95": 1.1562870088913024,
+              "mean_first_hit": 0.0,
+              "mean_legacy_root": 0.24588535615520585,
+              "mean_posterior_canonical_root": 0.24588535615520582,
+              "mean_task_fees": 0.14469688209592313,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": -0.01703073796732025,
+                  "negative_roots": 8,
+                  "negative_states": 179,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 21
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 21,
+                  "mean_difference": 0.005803026499323518,
+                  "worse": 8
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.0,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 0,
+                "zero_ceiling_roots": 32
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": -0.016904565748806985,
+                  "negative_roots": 8,
+                  "negative_states": 176,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 21
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 6.487167176058079,
+              "mean_continuation": 5.487167176058079,
+              "mean_cvar95": 1.1563099860995725,
+              "mean_first_hit": 0.0,
+              "mean_legacy_root": 0.2355412811910015,
+              "mean_posterior_canonical_root": 0.2355412811910015,
+              "mean_task_fees": 0.14470092113811184,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": -0.016904565748806985,
+                  "negative_roots": 8,
+                  "negative_states": 176,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 21
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 21,
+                  "mean_difference": 0.005776973055146974,
+                  "worse": 8
+                }
+              }
+            }
+          }
+        },
+        "terminal_B": {
+          "changed_actions": 871,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.003125,
+                "mixture_break_even": 0.0003932204995707533,
+                "negative_ceiling_roots": 7,
+                "positive_ceiling_roots": 3,
+                "zero_ceiling_roots": 22
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.002544297461349244,
+                  "negative_roots": 7,
+                  "negative_states": 887,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.018749999999999996,
+                  "zero_roots": 22
+                },
+                "r3": {
+                  "mean_gain": -0.014486440505971004,
+                  "negative_roots": 12,
+                  "negative_states": 873,
+                  "positive_roots": 4,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 16
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 6.470409004939076,
+              "mean_continuation": 5.470409004939076,
+              "mean_cvar95": 1.1518595127416067,
+              "mean_first_hit": 0.1538100324230914,
+              "mean_legacy_root": 0.24842965361655509,
+              "mean_posterior_canonical_root": 0.24842965361655509,
+              "mean_task_fees": 0.14185628940938255,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0025442974613492444,
+                  "negative_roots": 7,
+                  "negative_states": 887,
+                  "positive_roots": 3,
+                  "worst_root_gain": -0.018749999999999996,
+                  "zero_roots": 22
+                },
+                "r3": {
+                  "mean_gain": -0.014486440505971006,
+                  "negative_roots": 12,
+                  "negative_states": 873,
+                  "positive_roots": 4,
+                  "worst_root_gain": -0.14714410108402706,
+                  "zero_roots": 16
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 2,
+                  "equal": 27,
+                  "mean_difference": -0.0044274961496958655,
+                  "worse": 3
+                },
+                "r3": {
+                  "better": 4,
+                  "equal": 17,
+                  "mean_difference": 0.0013755303496276524,
+                  "worse": 11
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.003125,
+                "mixture_break_even": 0.0005503721314475546,
+                "negative_ceiling_roots": 5,
+                "positive_ceiling_roots": 5,
+                "zero_ceiling_roots": 22
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.0035611402507144596,
+                  "negative_roots": 5,
+                  "negative_states": 691,
+                  "positive_roots": 5,
+                  "worst_root_gain": -0.018749999999999996,
+                  "zero_roots": 22
+                },
+                "r3": {
+                  "mean_gain": -0.013343425498092526,
+                  "negative_roots": 11,
+                  "negative_states": 683,
+                  "positive_roots": 5,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 16
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 6.470422550916903,
+              "mean_continuation": 5.470422550916903,
+              "mean_cvar95": 1.1518922549980413,
+              "mean_first_hit": 0.15388413985005284,
+              "mean_legacy_root": 0.23910242144171598,
+              "mean_posterior_canonical_root": 0.23910242144171598,
+              "mean_task_fees": 0.14185893192847626,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0035611402507144596,
+                  "negative_roots": 5,
+                  "negative_states": 691,
+                  "positive_roots": 5,
+                  "worst_root_gain": -0.018749999999999996,
+                  "zero_roots": 22
+                },
+                "r3": {
+                  "mean_gain": -0.013343425498092526,
+                  "negative_roots": 11,
+                  "negative_states": 683,
+                  "positive_roots": 5,
+                  "worst_root_gain": -0.14774011645140336,
+                  "zero_roots": 16
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 2,
+                  "equal": 27,
+                  "mean_difference": -0.0044177311015311995,
+                  "worse": 3
+                },
+                "r3": {
+                  "better": 4,
+                  "equal": 17,
+                  "mean_difference": 0.0013592419536157753,
+                  "worse": 11
+                }
+              }
+            }
+          }
+        }
+      },
+      "states": 14246,
+      "worlds": 32
+    },
+    "new_confirmation64/ood": {
+      "arms": {
+        "e6": {
+          "changed_actions": 0,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.0,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 0,
+                "zero_ceiling_roots": 32
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": 0.01776775401467298,
+                  "negative_roots": 2,
+                  "negative_states": 59,
+                  "positive_roots": 4,
+                  "worst_root_gain": -0.041588613743171306,
+                  "zero_roots": 26
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 2.1985571572338305,
+              "mean_continuation": 1.1985571572338305,
+              "mean_cvar95": 1.0535578865880344,
+              "mean_first_hit": 0.0,
+              "mean_legacy_root": 0.16854732890502572,
+              "mean_posterior_canonical_root": 0.16854732890502572,
+              "mean_task_fees": 0.04457280166062177,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": 0.01776775401467298,
+                  "negative_roots": 2,
+                  "negative_states": 59,
+                  "positive_roots": 4,
+                  "worst_root_gain": -0.041588613743171306,
+                  "zero_roots": 26
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 26,
+                  "mean_difference": -0.0010621881562677443,
+                  "worse": 3
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.0,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 0,
+                "zero_ceiling_roots": 32
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": 0.01549314329863888,
+                  "negative_roots": 2,
+                  "negative_states": 63,
+                  "positive_roots": 4,
+                  "worst_root_gain": -0.07549313825313213,
+                  "zero_roots": 26
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 2.1983977103973245,
+              "mean_continuation": 1.1983977103973245,
+              "mean_cvar95": 1.0536274490643576,
+              "mean_first_hit": 0.0,
+              "mean_legacy_root": 0.15071684301925953,
+              "mean_posterior_canonical_root": 0.15071684301925953,
+              "mean_task_fees": 0.04456024360717328,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": 0.01549314329863888,
+                  "negative_roots": 2,
+                  "negative_states": 63,
+                  "positive_roots": 4,
+                  "worst_root_gain": -0.07549313825313213,
+                  "zero_roots": 26
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 26,
+                  "mean_difference": -0.0010447406431223411,
+                  "worse": 3
+                }
+              }
+            }
+          }
+        },
+        "joint_C": {
+          "changed_actions": 3259,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.0056044564986939315,
+                "mixture_break_even": 0.034163644206840704,
+                "negative_ceiling_roots": 2,
+                "positive_ceiling_roots": 19,
+                "zero_ceiling_roots": 11
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.13558696294589903,
+                  "negative_roots": 2,
+                  "negative_states": 99,
+                  "positive_roots": 19,
+                  "worst_root_gain": -0.039231195490857525,
+                  "zero_roots": 11
+                },
+                "r3": {
+                  "mean_gain": 0.153354716960572,
+                  "negative_roots": 2,
+                  "negative_states": 97,
+                  "positive_roots": 19,
+                  "worst_root_gain": -0.039231195490857525,
+                  "zero_roots": 11
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 3.96875,
+              "mean_continuation": 2.96875,
+              "mean_cvar95": 1.1489192332418547,
+              "mean_first_hit": 0.6037500000000001,
+              "mean_legacy_root": 0.3041342918509248,
+              "mean_posterior_canonical_root": 0.3041342918509248,
+              "mean_task_fees": 0.14806249999999999,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.13558696294589906,
+                  "negative_roots": 2,
+                  "negative_states": 99,
+                  "positive_roots": 19,
+                  "worst_root_gain": -0.039231195490857525,
+                  "zero_roots": 11
+                },
+                "r3": {
+                  "mean_gain": 0.153354716960572,
+                  "negative_roots": 2,
+                  "negative_states": 97,
+                  "positive_roots": 19,
+                  "worst_root_gain": -0.039231195490857525,
+                  "zero_roots": 11
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 6,
+                  "equal": 13,
+                  "mean_difference": 0.09536134665382037,
+                  "worse": 13
+                },
+                "r3": {
+                  "better": 5,
+                  "equal": 13,
+                  "mean_difference": 0.09429915849755263,
+                  "worse": 14
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.034583712469188135,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 21,
+                "zero_ceiling_roots": 11
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.1372541088620904,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 21,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 11
+                },
+                "r3": {
+                  "mean_gain": 0.1527472521607293,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 21,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 11
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 3.96875,
+              "mean_continuation": 2.96875,
+              "mean_cvar95": 1.1489786026722095,
+              "mean_first_hit": 0.6037500000000001,
+              "mean_legacy_root": 0.28797095188134997,
+              "mean_posterior_canonical_root": 0.28797095188134997,
+              "mean_task_fees": 0.1480625,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.1372541088620904,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 21,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 11
+                },
+                "r3": {
+                  "mean_gain": 0.1527472521607293,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 21,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 11
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 6,
+                  "equal": 13,
+                  "mean_difference": 0.09535115360785193,
+                  "worse": 13
+                },
+                "r3": {
+                  "better": 5,
+                  "equal": 13,
+                  "mean_difference": 0.0943064129647296,
+                  "worse": 14
+                }
+              }
+            }
+          }
+        },
+        "point_A": {
+          "changed_actions": 1180,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.010475263239910562,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 5,
+                "zero_ceiling_roots": 27
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.02303046497001381,
+                  "negative_roots": 0,
+                  "negative_states": 94,
+                  "positive_roots": 5,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 27
+                },
+                "r3": {
+                  "mean_gain": 0.04079821898468679,
+                  "negative_roots": 2,
+                  "negative_states": 135,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.009999999999991693,
+                  "zero_roots": 23
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 2.1985571572338305,
+              "mean_continuation": 1.1985571572338305,
+              "mean_cvar95": 1.0535578865880344,
+              "mean_first_hit": 0.11936814216165484,
+              "mean_legacy_root": 0.1915777938750395,
+              "mean_posterior_canonical_root": 0.1915777938750395,
+              "mean_task_fees": 0.04457280166062177,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.02303046497001381,
+                  "negative_roots": 0,
+                  "negative_states": 94,
+                  "positive_roots": 5,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 27
+                },
+                "r3": {
+                  "mean_gain": 0.04079821898468679,
+                  "negative_roots": 2,
+                  "negative_states": 135,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.009999999999991693,
+                  "zero_roots": 23
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 26,
+                  "mean_difference": -0.0010621881562677443,
+                  "worse": 3
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.009462911893965838,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 5,
+                "zero_ceiling_roots": 27
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.020803243841386106,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 5,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 27
+                },
+                "r3": {
+                  "mean_gain": 0.036296387140024984,
+                  "negative_roots": 2,
+                  "negative_states": 50,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.015008305805720512,
+                  "zero_roots": 23
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 2.1983977103973245,
+              "mean_continuation": 1.1983977103973245,
+              "mean_cvar95": 1.0536274490643576,
+              "mean_first_hit": 0.11954702950296617,
+              "mean_legacy_root": 0.17152008686064565,
+              "mean_posterior_canonical_root": 0.17152008686064565,
+              "mean_task_fees": 0.04456024360717328,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.020803243841386106,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 5,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 27
+                },
+                "r3": {
+                  "mean_gain": 0.036296387140024984,
+                  "negative_roots": 2,
+                  "negative_states": 50,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.015008305805720512,
+                  "zero_roots": 23
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 26,
+                  "mean_difference": -0.0010447406431223411,
+                  "worse": 3
+                }
+              }
+            }
+          }
+        },
+        "r3": {
+          "changed_actions": 140,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.09852961370184521,
+                "mixture_break_even": -0.008085439824652095,
+                "negative_ceiling_roots": 4,
+                "positive_ceiling_roots": 2,
+                "zero_ceiling_roots": 26
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": -0.01776775401467298,
+                  "negative_roots": 4,
+                  "negative_states": 167,
+                  "positive_roots": 2,
+                  "worst_root_gain": -0.41013575115752776,
+                  "zero_roots": 26
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 2.1975000000000002,
+              "mean_continuation": 1.1975,
+              "mean_cvar95": 1.0546200747443022,
+              "mean_first_hit": 0.16125000000000003,
+              "mean_legacy_root": 0.15077957489035274,
+              "mean_posterior_canonical_root": 0.15077957489035274,
+              "mean_task_fees": 0.04865000000000001,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": -0.01776775401467298,
+                  "negative_roots": 4,
+                  "negative_states": 167,
+                  "positive_roots": 2,
+                  "worst_root_gain": -0.41013575115752776,
+                  "zero_roots": 26
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 3,
+                  "equal": 26,
+                  "mean_difference": 0.0010621881562677443,
+                  "worse": 3
+                },
+                "r3": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.0843716079352087,
+                "mixture_break_even": -0.007050349623953983,
+                "negative_ceiling_roots": 4,
+                "positive_ceiling_roots": 2,
+                "zero_ceiling_roots": 26
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": -0.01549314329863888,
+                  "negative_roots": 4,
+                  "negative_states": 163,
+                  "positive_roots": 2,
+                  "worst_root_gain": -0.40456343996636634,
+                  "zero_roots": 26
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 2.1975000000000007,
+              "mean_continuation": 1.1975000000000005,
+              "mean_cvar95": 1.05467218970748,
+              "mean_first_hit": 0.16125000000000023,
+              "mean_legacy_root": 0.13522369972062065,
+              "mean_posterior_canonical_root": 0.13522369972062065,
+              "mean_task_fees": 0.04865,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": -0.01549314329863888,
+                  "negative_roots": 4,
+                  "negative_states": 163,
+                  "positive_roots": 2,
+                  "worst_root_gain": -0.40456343996636634,
+                  "zero_roots": 26
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 3,
+                  "equal": 26,
+                  "mean_difference": 0.0010447406431223411,
+                  "worse": 3
+                },
+                "r3": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                }
+              }
+            }
+          }
+        },
+        "robust_A": {
+          "changed_actions": 162,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.009626642147649656,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 3,
+                "zero_ceiling_roots": 29
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.021164722993844004,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 3,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 29
+                },
+                "r3": {
+                  "mean_gain": 0.038932477008516986,
+                  "negative_roots": 2,
+                  "negative_states": 59,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.041588613743171306,
+                  "zero_roots": 23
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 2.1985571572338305,
+              "mean_continuation": 1.1985571572338305,
+              "mean_cvar95": 1.0535578865880344,
+              "mean_first_hit": 0.09375,
+              "mean_legacy_root": 0.18971205189886972,
+              "mean_posterior_canonical_root": 0.18971205189886972,
+              "mean_task_fees": 0.04457280166062177,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.021164722993844004,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 3,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 29
+                },
+                "r3": {
+                  "mean_gain": 0.038932477008516986,
+                  "negative_roots": 2,
+                  "negative_states": 59,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.041588613743171306,
+                  "zero_roots": 23
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 26,
+                  "mean_difference": -0.0010621881562677443,
+                  "worse": 3
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.008289340122748514,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 3,
+                "zero_ceiling_roots": 29
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.01822326634655501,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 3,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 29
+                },
+                "r3": {
+                  "mean_gain": 0.03371640964519389,
+                  "negative_roots": 2,
+                  "negative_states": 63,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.07549313825313213,
+                  "zero_roots": 23
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 2.1983977103973245,
+              "mean_continuation": 1.1983977103973245,
+              "mean_cvar95": 1.0536274490643576,
+              "mean_first_hit": 0.09375,
+              "mean_legacy_root": 0.16894010936581455,
+              "mean_posterior_canonical_root": 0.16894010936581455,
+              "mean_task_fees": 0.04456024360717328,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.01822326634655501,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 3,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 29
+                },
+                "r3": {
+                  "mean_gain": 0.03371640964519389,
+                  "negative_roots": 2,
+                  "negative_states": 63,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.07549313825313213,
+                  "zero_roots": 23
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 26,
+                  "mean_difference": -0.0010447406431223411,
+                  "worse": 3
+                }
+              }
+            }
+          }
+        },
+        "terminal_B": {
+          "changed_actions": 2054,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.09852961370184521,
+                "mixture_break_even": 0.010684935340816389,
+                "negative_ceiling_roots": 3,
+                "positive_ceiling_roots": 9,
+                "zero_ceiling_roots": 20
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.023828221676943546,
+                  "negative_roots": 3,
+                  "negative_states": 753,
+                  "positive_roots": 9,
+                  "worst_root_gain": -0.21384693474245534,
+                  "zero_roots": 20
+                },
+                "r3": {
+                  "mean_gain": 0.04159597569161653,
+                  "negative_roots": 2,
+                  "negative_states": 700,
+                  "positive_roots": 8,
+                  "worst_root_gain": -0.21384693474245534,
+                  "zero_roots": 22
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 2.2300763567487287,
+              "mean_continuation": 1.2300763567487287,
+              "mean_cvar95": 1.0471875,
+              "mean_first_hit": 0.2843214645907612,
+              "mean_legacy_root": 0.19237555058196926,
+              "mean_posterior_canonical_root": 0.19237555058196926,
+              "mean_task_fees": 0.04045353699588035,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.023828221676943546,
+                  "negative_roots": 3,
+                  "negative_states": 753,
+                  "positive_roots": 9,
+                  "worst_root_gain": -0.21384693474245534,
+                  "zero_roots": 20
+                },
+                "r3": {
+                  "mean_gain": 0.04159597569161653,
+                  "negative_roots": 2,
+                  "negative_states": 700,
+                  "positive_roots": 8,
+                  "worst_root_gain": -0.21384693474245534,
+                  "zero_roots": 22
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 4,
+                  "equal": 25,
+                  "mean_difference": -0.006370386588034466,
+                  "worse": 3
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 25,
+                  "mean_difference": -0.007432574744302211,
+                  "worse": 4
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.0843716079352087,
+                "mixture_break_even": 0.01053095300041583,
+                "negative_ceiling_roots": 3,
+                "positive_ceiling_roots": 9,
+                "zero_ceiling_roots": 20
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.023472980521814606,
+                  "negative_roots": 3,
+                  "negative_states": 680,
+                  "positive_roots": 9,
+                  "worst_root_gain": -0.21383651058132844,
+                  "zero_roots": 20
+                },
+                "r3": {
+                  "mean_gain": 0.03896612382045349,
+                  "negative_roots": 2,
+                  "negative_states": 631,
+                  "positive_roots": 8,
+                  "worst_root_gain": -0.21383651058132844,
+                  "zero_roots": 22
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 2.2289512184593114,
+              "mean_continuation": 1.2289512184593114,
+              "mean_cvar95": 1.0471875,
+              "mean_first_hit": 0.2845236315136235,
+              "mean_legacy_root": 0.17418982354107415,
+              "mean_posterior_canonical_root": 0.17418982354107415,
+              "mean_task_fees": 0.04043682279905753,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.023472980521814606,
+                  "negative_roots": 3,
+                  "negative_states": 680,
+                  "positive_roots": 9,
+                  "worst_root_gain": -0.21383651058132844,
+                  "zero_roots": 20
+                },
+                "r3": {
+                  "mean_gain": 0.03896612382045349,
+                  "negative_roots": 2,
+                  "negative_states": 631,
+                  "positive_roots": 8,
+                  "worst_root_gain": -0.21383651058132844,
+                  "zero_roots": 22
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 4,
+                  "equal": 25,
+                  "mean_difference": -0.006439949064357632,
+                  "worse": 3
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 25,
+                  "mean_difference": -0.007484689707479972,
+                  "worse": 4
+                }
+              }
+            }
+          }
+        }
+      },
+      "states": 14565,
+      "worlds": 32
+    },
+    "ood": {
+      "arms": {
+        "e6": {
+          "changed_actions": 0,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.0,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 0,
+                "zero_ceiling_roots": 32
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": 0.01776775401467298,
+                  "negative_roots": 2,
+                  "negative_states": 59,
+                  "positive_roots": 4,
+                  "worst_root_gain": -0.041588613743171306,
+                  "zero_roots": 26
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 2.1985571572338305,
+              "mean_continuation": 1.1985571572338305,
+              "mean_cvar95": 1.0535578865880344,
+              "mean_first_hit": 0.0,
+              "mean_legacy_root": 0.16854732890502572,
+              "mean_posterior_canonical_root": 0.16854732890502572,
+              "mean_task_fees": 0.04457280166062177,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": 0.01776775401467298,
+                  "negative_roots": 2,
+                  "negative_states": 59,
+                  "positive_roots": 4,
+                  "worst_root_gain": -0.041588613743171306,
+                  "zero_roots": 26
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 26,
+                  "mean_difference": -0.0010621881562677443,
+                  "worse": 3
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.0,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 0,
+                "zero_ceiling_roots": 32
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": 0.01549314329863888,
+                  "negative_roots": 2,
+                  "negative_states": 63,
+                  "positive_roots": 4,
+                  "worst_root_gain": -0.07549313825313213,
+                  "zero_roots": 26
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 2.1983977103973245,
+              "mean_continuation": 1.1983977103973245,
+              "mean_cvar95": 1.0536274490643576,
+              "mean_first_hit": 0.0,
+              "mean_legacy_root": 0.15071684301925953,
+              "mean_posterior_canonical_root": 0.15071684301925953,
+              "mean_task_fees": 0.04456024360717328,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                },
+                "r3": {
+                  "mean_gain": 0.01549314329863888,
+                  "negative_roots": 2,
+                  "negative_states": 63,
+                  "positive_roots": 4,
+                  "worst_root_gain": -0.07549313825313213,
+                  "zero_roots": 26
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 26,
+                  "mean_difference": -0.0010447406431223411,
+                  "worse": 3
+                }
+              }
+            }
+          }
+        },
+        "joint_C": {
+          "changed_actions": 3259,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.0056044564986939315,
+                "mixture_break_even": 0.034163644206840704,
+                "negative_ceiling_roots": 2,
+                "positive_ceiling_roots": 19,
+                "zero_ceiling_roots": 11
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.13558696294589903,
+                  "negative_roots": 2,
+                  "negative_states": 99,
+                  "positive_roots": 19,
+                  "worst_root_gain": -0.039231195490857525,
+                  "zero_roots": 11
+                },
+                "r3": {
+                  "mean_gain": 0.153354716960572,
+                  "negative_roots": 2,
+                  "negative_states": 97,
+                  "positive_roots": 19,
+                  "worst_root_gain": -0.039231195490857525,
+                  "zero_roots": 11
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 3.96875,
+              "mean_continuation": 2.96875,
+              "mean_cvar95": 1.1489192332418547,
+              "mean_first_hit": 0.6037500000000001,
+              "mean_legacy_root": 0.3041342918509248,
+              "mean_posterior_canonical_root": 0.3041342918509248,
+              "mean_task_fees": 0.14806249999999999,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.13558696294589906,
+                  "negative_roots": 2,
+                  "negative_states": 99,
+                  "positive_roots": 19,
+                  "worst_root_gain": -0.039231195490857525,
+                  "zero_roots": 11
+                },
+                "r3": {
+                  "mean_gain": 0.153354716960572,
+                  "negative_roots": 2,
+                  "negative_states": 97,
+                  "positive_roots": 19,
+                  "worst_root_gain": -0.039231195490857525,
+                  "zero_roots": 11
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 6,
+                  "equal": 13,
+                  "mean_difference": 0.09536134665382037,
+                  "worse": 13
+                },
+                "r3": {
+                  "better": 5,
+                  "equal": 13,
+                  "mean_difference": 0.09429915849755263,
+                  "worse": 14
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.034583712469188135,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 21,
+                "zero_ceiling_roots": 11
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.1372541088620904,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 21,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 11
+                },
+                "r3": {
+                  "mean_gain": 0.1527472521607293,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 21,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 11
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 3.96875,
+              "mean_continuation": 2.96875,
+              "mean_cvar95": 1.1489786026722095,
+              "mean_first_hit": 0.6037500000000001,
+              "mean_legacy_root": 0.28797095188134997,
+              "mean_posterior_canonical_root": 0.28797095188134997,
+              "mean_task_fees": 0.1480625,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.1372541088620904,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 21,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 11
+                },
+                "r3": {
+                  "mean_gain": 0.1527472521607293,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 21,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 11
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 6,
+                  "equal": 13,
+                  "mean_difference": 0.09535115360785193,
+                  "worse": 13
+                },
+                "r3": {
+                  "better": 5,
+                  "equal": 13,
+                  "mean_difference": 0.0943064129647296,
+                  "worse": 14
+                }
+              }
+            }
+          }
+        },
+        "point_A": {
+          "changed_actions": 1180,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.010475263239910562,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 5,
+                "zero_ceiling_roots": 27
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.02303046497001381,
+                  "negative_roots": 0,
+                  "negative_states": 94,
+                  "positive_roots": 5,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 27
+                },
+                "r3": {
+                  "mean_gain": 0.04079821898468679,
+                  "negative_roots": 2,
+                  "negative_states": 135,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.009999999999991693,
+                  "zero_roots": 23
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 2.1985571572338305,
+              "mean_continuation": 1.1985571572338305,
+              "mean_cvar95": 1.0535578865880344,
+              "mean_first_hit": 0.11936814216165484,
+              "mean_legacy_root": 0.1915777938750395,
+              "mean_posterior_canonical_root": 0.1915777938750395,
+              "mean_task_fees": 0.04457280166062177,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.02303046497001381,
+                  "negative_roots": 0,
+                  "negative_states": 94,
+                  "positive_roots": 5,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 27
+                },
+                "r3": {
+                  "mean_gain": 0.04079821898468679,
+                  "negative_roots": 2,
+                  "negative_states": 135,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.009999999999991693,
+                  "zero_roots": 23
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 26,
+                  "mean_difference": -0.0010621881562677443,
+                  "worse": 3
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.009462911893965838,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 5,
+                "zero_ceiling_roots": 27
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.020803243841386106,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 5,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 27
+                },
+                "r3": {
+                  "mean_gain": 0.036296387140024984,
+                  "negative_roots": 2,
+                  "negative_states": 50,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.015008305805720512,
+                  "zero_roots": 23
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 2.1983977103973245,
+              "mean_continuation": 1.1983977103973245,
+              "mean_cvar95": 1.0536274490643576,
+              "mean_first_hit": 0.11954702950296617,
+              "mean_legacy_root": 0.17152008686064565,
+              "mean_posterior_canonical_root": 0.17152008686064565,
+              "mean_task_fees": 0.04456024360717328,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.020803243841386106,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 5,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 27
+                },
+                "r3": {
+                  "mean_gain": 0.036296387140024984,
+                  "negative_roots": 2,
+                  "negative_states": 50,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.015008305805720512,
+                  "zero_roots": 23
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 26,
+                  "mean_difference": -0.0010447406431223411,
+                  "worse": 3
+                }
+              }
+            }
+          }
+        },
+        "r3": {
+          "changed_actions": 140,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.09852961370184521,
+                "mixture_break_even": -0.008085439824652095,
+                "negative_ceiling_roots": 4,
+                "positive_ceiling_roots": 2,
+                "zero_ceiling_roots": 26
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": -0.01776775401467298,
+                  "negative_roots": 4,
+                  "negative_states": 167,
+                  "positive_roots": 2,
+                  "worst_root_gain": -0.41013575115752776,
+                  "zero_roots": 26
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 2.1975000000000002,
+              "mean_continuation": 1.1975,
+              "mean_cvar95": 1.0546200747443022,
+              "mean_first_hit": 0.16125000000000003,
+              "mean_legacy_root": 0.15077957489035274,
+              "mean_posterior_canonical_root": 0.15077957489035274,
+              "mean_task_fees": 0.04865000000000001,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": -0.01776775401467298,
+                  "negative_roots": 4,
+                  "negative_states": 167,
+                  "positive_roots": 2,
+                  "worst_root_gain": -0.41013575115752776,
+                  "zero_roots": 26
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 3,
+                  "equal": 26,
+                  "mean_difference": 0.0010621881562677443,
+                  "worse": 3
+                },
+                "r3": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.0843716079352087,
+                "mixture_break_even": -0.007050349623953983,
+                "negative_ceiling_roots": 4,
+                "positive_ceiling_roots": 2,
+                "zero_ceiling_roots": 26
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": -0.01549314329863888,
+                  "negative_roots": 4,
+                  "negative_states": 163,
+                  "positive_roots": 2,
+                  "worst_root_gain": -0.40456343996636634,
+                  "zero_roots": 26
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 2.1975000000000007,
+              "mean_continuation": 1.1975000000000005,
+              "mean_cvar95": 1.05467218970748,
+              "mean_first_hit": 0.16125000000000023,
+              "mean_legacy_root": 0.13522369972062065,
+              "mean_posterior_canonical_root": 0.13522369972062065,
+              "mean_task_fees": 0.04865,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": -0.01549314329863888,
+                  "negative_roots": 4,
+                  "negative_states": 163,
+                  "positive_roots": 2,
+                  "worst_root_gain": -0.40456343996636634,
+                  "zero_roots": 26
+                },
+                "r3": {
+                  "mean_gain": 0.0,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 0,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 32
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 3,
+                  "equal": 26,
+                  "mean_difference": 0.0010447406431223411,
+                  "worse": 3
+                },
+                "r3": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                }
+              }
+            }
+          }
+        },
+        "robust_A": {
+          "changed_actions": 162,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.009626642147649656,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 3,
+                "zero_ceiling_roots": 29
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.021164722993844004,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 3,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 29
+                },
+                "r3": {
+                  "mean_gain": 0.038932477008516986,
+                  "negative_roots": 2,
+                  "negative_states": 59,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.041588613743171306,
+                  "zero_roots": 23
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 2.1985571572338305,
+              "mean_continuation": 1.1985571572338305,
+              "mean_cvar95": 1.0535578865880344,
+              "mean_first_hit": 0.09375,
+              "mean_legacy_root": 0.18971205189886972,
+              "mean_posterior_canonical_root": 0.18971205189886972,
+              "mean_task_fees": 0.04457280166062177,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.021164722993844004,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 3,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 29
+                },
+                "r3": {
+                  "mean_gain": 0.038932477008516986,
+                  "negative_roots": 2,
+                  "negative_states": 59,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.041588613743171306,
+                  "zero_roots": 23
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 26,
+                  "mean_difference": -0.0010621881562677443,
+                  "worse": 3
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": 0.0,
+                "mixture_break_even": 0.008289340122748514,
+                "negative_ceiling_roots": 0,
+                "positive_ceiling_roots": 3,
+                "zero_ceiling_roots": 29
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.01822326634655501,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 3,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 29
+                },
+                "r3": {
+                  "mean_gain": 0.03371640964519389,
+                  "negative_roots": 2,
+                  "negative_states": 63,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.07549313825313213,
+                  "zero_roots": 23
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 2.1983977103973245,
+              "mean_continuation": 1.1983977103973245,
+              "mean_cvar95": 1.0536274490643576,
+              "mean_first_hit": 0.09375,
+              "mean_legacy_root": 0.16894010936581455,
+              "mean_posterior_canonical_root": 0.16894010936581455,
+              "mean_task_fees": 0.04456024360717328,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.01822326634655501,
+                  "negative_roots": 0,
+                  "negative_states": 0,
+                  "positive_roots": 3,
+                  "worst_root_gain": 0.0,
+                  "zero_roots": 29
+                },
+                "r3": {
+                  "mean_gain": 0.03371640964519389,
+                  "negative_roots": 2,
+                  "negative_states": 63,
+                  "positive_roots": 7,
+                  "worst_root_gain": -0.07549313825313213,
+                  "zero_roots": 23
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 0,
+                  "equal": 32,
+                  "mean_difference": 0.0,
+                  "worse": 0
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 26,
+                  "mean_difference": -0.0010447406431223411,
+                  "worse": 3
+                }
+              }
+            }
+          }
+        },
+        "terminal_B": {
+          "changed_actions": 2054,
+          "laws": {
+            "independent": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.09852961370184521,
+                "mixture_break_even": 0.010684935340816389,
+                "negative_ceiling_roots": 3,
+                "positive_ceiling_roots": 9,
+                "zero_ceiling_roots": 20
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.023828221676943546,
+                  "negative_roots": 3,
+                  "negative_states": 753,
+                  "positive_roots": 9,
+                  "worst_root_gain": -0.21384693474245534,
+                  "zero_roots": 20
+                },
+                "r3": {
+                  "mean_gain": 0.04159597569161653,
+                  "negative_roots": 2,
+                  "negative_states": 700,
+                  "positive_roots": 8,
+                  "worst_root_gain": -0.21384693474245534,
+                  "zero_roots": 22
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 2.2300763567487287,
+              "mean_continuation": 1.2300763567487287,
+              "mean_cvar95": 1.0471875,
+              "mean_first_hit": 0.2843214645907612,
+              "mean_legacy_root": 0.19237555058196926,
+              "mean_posterior_canonical_root": 0.19237555058196926,
+              "mean_task_fees": 0.04045353699588035,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.023828221676943546,
+                  "negative_roots": 3,
+                  "negative_states": 753,
+                  "positive_roots": 9,
+                  "worst_root_gain": -0.21384693474245534,
+                  "zero_roots": 20
+                },
+                "r3": {
+                  "mean_gain": 0.04159597569161653,
+                  "negative_roots": 2,
+                  "negative_states": 700,
+                  "positive_roots": 8,
+                  "worst_root_gain": -0.21384693474245534,
+                  "zero_roots": 22
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 4,
+                  "equal": 25,
+                  "mean_difference": -0.006370386588034466,
+                  "worse": 3
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 25,
+                  "mean_difference": -0.007432574744302211,
+                  "worse": 4
+                }
+              }
+            },
+            "learned": {
+              "extra_price": {
+                "all_root_common_ceiling": -0.0843716079352087,
+                "mixture_break_even": 0.01053095300041583,
+                "negative_ceiling_roots": 3,
+                "positive_ceiling_roots": 9,
+                "zero_ceiling_roots": 20
+              },
+              "legacy": {
+                "e6": {
+                  "mean_gain": 0.023472980521814606,
+                  "negative_roots": 3,
+                  "negative_states": 680,
+                  "positive_roots": 9,
+                  "worst_root_gain": -0.21383651058132844,
+                  "zero_roots": 20
+                },
+                "r3": {
+                  "mean_gain": 0.03896612382045349,
+                  "negative_roots": 2,
+                  "negative_states": 631,
+                  "positive_roots": 8,
+                  "worst_root_gain": -0.21383651058132844,
+                  "zero_roots": 22
+                }
+              },
+              "max_all_state_canonical_minus_legacy": 5.551115123125783e-17,
+              "mean_calls": 2.2289512184593114,
+              "mean_continuation": 1.2289512184593114,
+              "mean_cvar95": 1.0471875,
+              "mean_first_hit": 0.2845236315136235,
+              "mean_legacy_root": 0.17418982354107415,
+              "mean_posterior_canonical_root": 0.17418982354107415,
+              "mean_task_fees": 0.04043682279905753,
+              "mean_terminal_certificate_calls": 1.0,
+              "posterior_canonical": {
+                "e6": {
+                  "mean_gain": 0.023472980521814606,
+                  "negative_roots": 3,
+                  "negative_states": 680,
+                  "positive_roots": 9,
+                  "worst_root_gain": -0.21383651058132844,
+                  "zero_roots": 20
+                },
+                "r3": {
+                  "mean_gain": 0.03896612382045349,
+                  "negative_roots": 2,
+                  "negative_states": 631,
+                  "positive_roots": 8,
+                  "worst_root_gain": -0.21383651058132844,
+                  "zero_roots": 22
+                }
+              },
+              "risk": {
+                "e6": {
+                  "better": 4,
+                  "equal": 25,
+                  "mean_difference": -0.006439949064357632,
+                  "worse": 3
+                },
+                "r3": {
+                  "better": 3,
+                  "equal": 25,
+                  "mean_difference": -0.007484689707479972,
+                  "worse": 4
+                }
+              }
+            }
+          }
+        }
+      },
+      "states": 14565,
+      "worlds": 32
+    }
+  },
+  "input": {
+    "bytes": 1675158,
+    "sha256": "8b57d011d8fc65c28f2cdffeb1b715dd250c4fdc1be74d946b491e894da1bae3"
+  },
+  "new_Actor": 0,
+  "new_DP": 0,
+  "new_randomness": 0,
+  "readout_timing_scope": "point-A+robust-A+terminal-B together, not individually timed",
+  "schema": "saved-six-arm-cost-risk-aggregation-v1"
+}
