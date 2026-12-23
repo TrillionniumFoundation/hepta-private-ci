@@ -1,0 +1,49 @@
+{
+  "schema": "natural-private600-candidate-qualification-history-v1",
+  "no_natural_bank_or_ML_execution": true,
+  "events": [
+    {
+      "stage": "initial_streamer",
+      "result": "passed",
+      "checks": 7,
+      "zip_source_sha256": "da975820f1f4ffd99785107df7f6133bdebe3e9ddac8b458de45238f729a5946",
+      "qualifier_sha256": "2f85361a35905b18c3e8cf28e077bb4ea2352f67c725afb0c8a3592fa8e2955f",
+      "original_stdout_retained_in_tool_log": true,
+      "summary_reconstructed_from_tool_log": true
+    },
+    {
+      "stage": "first_v2_integration",
+      "result": "failed",
+      "exception": "FileNotFoundError",
+      "cause": "Builder used snapshot root instead of existing source/ directory; failed before first core source read and before generated entry execution",
+      "builder_sha256": "ff9c5aaa8f3a9d7f20ec754589760201fd982c764fe8ef6746339b9ae3bc3579",
+      "qualifier_sha256": "a2cee1736905c7058b82cd313c28df21f2ebb7e90ac61733d152eea758d8d24d",
+      "full_traceback_retained_in_tool_log": true,
+      "summary_reconstructed_from_tool_log": true
+    },
+    {
+      "stage": "source_layout_corrected",
+      "result": "passed",
+      "checks": 11,
+      "original_stdout": "OFFLINE_INTEGRATION_AFTER_LAYOUT_FIX.json"
+    },
+    {
+      "stage": "independent_helper_source_review",
+      "result": "required_fix",
+      "finding": "os.walk without onerror can silently omit output subdirectories on permission or I/O failure",
+      "fix": "Both inventories now propagate enumeration errors; synthetic failing scan preserves raw originals and empty part prefix"
+    },
+    {
+      "stage": "current_streamer",
+      "result": "passed",
+      "checks": 8,
+      "original_stdout": "TRANSPORT_QUALIFICATION.json"
+    },
+    {
+      "stage": "current_offline_integration",
+      "result": "passed",
+      "checks": 11,
+      "original_stdout": "OFFLINE_INTEGRATION_CURRENT.json"
+    }
+  ]
+}

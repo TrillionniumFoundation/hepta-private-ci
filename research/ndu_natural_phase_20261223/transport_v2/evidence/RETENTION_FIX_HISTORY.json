@@ -1,0 +1,29 @@
+{
+  "schema": "natural-private600-retention-fix-history-v2",
+  "prior_history_sha256": "67cdc00df231e22ff8be2136ae843f29b89408501302510c46444f412e7eab39",
+  "prior_history_and_raw_8_and_11_check_logs_unchanged": true,
+  "findings": [
+    "Original exceptions had bounded summaries but no complete original stderr capture",
+    "A complete failed output prefix could be collected despite changed or incomplete extracted-bank/source post-identities"
+  ],
+  "fixes": [
+    "Unabridged TracebackException frames/messages/notes/causes/groups to provider stderr; capture failure keeps hold",
+    "Default hold; complete source/bank/entry/actual-environment identities captured before and after successful or failed science",
+    "Changed/unreadable/incomplete identity retains same runtime and partial observations",
+    "Gate requires hold false, complete original error capture, sealed identical proof and original source copies"
+  ],
+  "latest_original_stdout_files": [
+    "TRANSPORT_QUALIFICATION_RETENTION_V2.json",
+    "OFFLINE_INTEGRATION_RETENTION_V2.json",
+    "RETENTION_QUALIFICATION_V2.json"
+  ],
+  "latest_checks": {
+    "archive": 8,
+    "offline_integration": 14,
+    "retention": 8
+  },
+  "natural_bank_read": false,
+  "ML_imported": false,
+  "entry_or_remote_execution": false,
+  "real_runtime_qualification_asserted": false
+}

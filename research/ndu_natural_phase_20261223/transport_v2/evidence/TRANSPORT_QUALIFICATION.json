@@ -1,0 +1,34 @@
+{
+  "archive_size_for_synthetic_case": 1305,
+  "check_count": 8,
+  "checks": [
+    "actual_stored_zip_crc_and_original_bytes_across_small_volumes",
+    "unindexed_interrupted_original_included_and_directory_unchanged",
+    "all_predeclared_placeholders_exist_with_explicit_empty_sha",
+    "create_only_volume_names_refuse_overwrite",
+    "exact_file_and_aggregate_cap_allowed_one_byte_over_rejected",
+    "unsafe_paths_and_symlink_original_rejected",
+    "enumeration_IO_failure_raises_and_retains_raw_and_empty_part_prefix",
+    "full_directory_sha_inventory_reconstructed_from_originals"
+  ],
+  "natural_bank_read": false,
+  "passed": true,
+  "remote_execution": false,
+  "schema": "natural-private600-transport-synthetic-qualification-v1",
+  "scientific_model_imported": false,
+  "source": {
+    "bank_archive.py": {
+      "bytes": 8807,
+      "sha256": "d89b92c210f9fa25ba41dbe782d56adb2e841f4d778a9b1a1de127991ad1a0aa"
+    },
+    "qualify_transport.py": {
+      "bytes": 6585,
+      "sha256": "2991055abe618fe65a1c95c01cad91f067fb0a8d3cc2682c8a8413216eed8588"
+    },
+    "zip_volumes.py": {
+      "bytes": 9144,
+      "sha256": "0e4f2d9ed88ebe7882de0ace51929a3152ed50fb21c0cc4ff9b25f94aa71adad"
+    }
+  },
+  "standard_library_only": true
+}
