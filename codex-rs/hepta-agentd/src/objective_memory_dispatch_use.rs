@@ -257,10 +257,12 @@ impl ObjectiveMemoryInputSourceFactoryV1 for CanonicalSourceFactory {
     ) -> Result<Arc<dyn EphemeralModelInputContributor>, ModelProviderPolicyError> {
         self.current.require_current().map_err(model_error)?;
         let source = self.source.source_for_turn(thread, turn)?;
+        let attached = self.current.expected.lock()
+            .map_err(|_| model_error(invalid("canonical use observation poisoned")))?.clone();
         let stage = self
             .current
             .prompt
-            .stage_memory_turn(&self.current.prepared, thread, turn)
+            .stage_memory_turn(&self.current.prepared, &attached, thread, turn)
             .map_err(|error| model_error(invalid(error)))?;
         self.current.require_current().map_err(model_error)?;
         Ok(Arc::new(CanonicalSource {

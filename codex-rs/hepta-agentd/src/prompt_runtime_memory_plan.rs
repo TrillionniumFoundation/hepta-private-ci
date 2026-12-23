@@ -254,6 +254,10 @@ impl PromptContextObservation {
             .ok_or_else(|| {
                 rejected("original Prompt runtime did not admit this physical attempt")
             })?;
+        let checkpoint = runtime.canonical_runs.get(&key)
+            .ok_or_else(|| rejected("original canonical dispatch has no durable run linkage"))?;
+        let plan = self.source.memory_turn.as_deref()
+            .ok_or_else(|| rejected("original canonical request plan is absent"))?;
         // Match the existing runtime's exclusive wall-clock deadline after
         // every asynchronous physical proof. A selected realization may shorten
         // this stage below the original canonical preparation's deadline.
@@ -263,7 +267,12 @@ impl PromptContextObservation {
             .and_then(|elapsed| u64::try_from(elapsed.as_millis()).ok())
             .ok_or_else(|| rejected("original Prompt runtime clock unavailable"))?;
         let compiled = self.compiled();
-        if !dispatch_matches_attachment(dispatch, staged)
+        if !checkpoint.matches_original_binding(
+            &plan.record,
+            &plan.publication,
+            self.source.bound.snapshot_digest,
+            compiled.delivery_set_digest,
+        ) || !dispatch_matches_attachment(dispatch, staged)
             || dispatch.thread_id != binding.thread_id
             || dispatch.turn_id != binding.turn_id
             || dispatch.attempt_id != binding.attempt_id
@@ -353,6 +362,7 @@ impl PromptContextObservation {
     pub(crate) fn stage_memory_turn(
         &self,
         prepared: &PreparedAgentdIntelligenceRunV1,
+        attached: &crate::RunReceipt,
         thread: &str,
         turn: &str,
     ) -> Result<Arc<dyn Send + Sync>, AgentdPromptPipelineError> {
@@ -370,9 +380,11 @@ impl PromptContextObservation {
             .owner
             .upgrade()
             .ok_or_else(|| rejected("original Prompt owner retired"))?;
-        let disposition = self
-            .source
-            .stage_for_prepared(prepared, thread, turn, &plan.model)?;
+        let recovery = CanonicalRecoveryDraft::new(&plan.record, &plan.publication, prepared, attached)
+            .map_err(AgentdPromptPipelineError::Stage)?;
+        let disposition = self.source.stage_for_prepared_with_recovery(
+            prepared, thread, turn, &plan.model, Some(recovery),
+        )?;
         if disposition != PromptRuntimeStageDisposition::Inserted {
             return Err(rejected(
                 "Core's new request must own a new original Prompt stage",

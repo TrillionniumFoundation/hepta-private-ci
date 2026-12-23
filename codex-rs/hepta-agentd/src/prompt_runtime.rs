@@ -56,6 +56,10 @@ use serde::Serialize;
 mod compilation;
 #[path = "prompt_runtime_current.rs"]
 mod current;
+#[path = "prompt_runtime_recovery.rs"]
+mod recovery;
+use recovery::CanonicalRecoveryDraft;
+use recovery::CanonicalRunCheckpoint;
 
 pub use compilation::AgentdCurrentPromptCompilationV1;
 pub use compilation::AgentdCurrentPromptContextV1;
@@ -127,6 +131,9 @@ struct PromptRuntimeState {
     dispatch_order: VecDeque<String>,
     terminal_records: BTreeMap<String, PromptRuntimeTerminalRecordV1>,
     terminal_order: VecDeque<String>,
+    canonical_runs: BTreeMap<PromptRuntimeKey, CanonicalRunCheckpoint>,
+    // Monotone format upgrade: clearing a stage must not downgrade schema 2.
+    canonical_schema: bool,
 }
 
 /// Long-lived Agentd owner shared with the embedded App Server.
@@ -191,6 +198,23 @@ impl AgentdPromptRuntimeOwner {
         requested_deadline_ms: u64,
         compiled: &PromptRegistryCompiledContextV2,
     ) -> Result<PromptRuntimeStageDisposition, AgentdPromptRuntimeError> {
+        self.stage_compiled_prompt_context_with_recovery(
+            thread_id, turn_id, model, requested_deadline_ms, compiled, None,
+        )
+    }
+
+    fn stage_compiled_prompt_context_with_recovery(
+        &self,
+        thread_id: &str,
+        turn_id: &str,
+        model: &str,
+        requested_deadline_ms: u64,
+        compiled: &PromptRegistryCompiledContextV2,
+        recovery: Option<CanonicalRecoveryDraft>,
+    ) -> Result<PromptRuntimeStageDisposition, AgentdPromptRuntimeError> {
+        if recovery.is_some() && self.store.is_none() {
+            return Err(AgentdPromptRuntimeError::Unavailable);
+        }
         validate_thread_id(thread_id)?;
         validate_turn_id(turn_id)?;
         validate_model(model)?;
@@ -244,9 +268,10 @@ impl AgentdPromptRuntimeOwner {
             thread_id: thread_id.to_owned(),
             turn_id: turn_id.to_owned(),
         };
+        let checkpoint = recovery.map(|draft| draft.finish(&key, &attachment)).transpose()?;
         self.commit_state(|state| {
             if let Some(existing) = state.staged.get(&key) {
-                return if existing == &attachment {
+                return if existing == &attachment && state.canonical_runs.get(&key) == checkpoint.as_ref() {
                     Ok(PromptRuntimeStageDisposition::Unchanged)
                 } else {
                     Err(AgentdPromptRuntimeError::StageConflict)
@@ -261,6 +286,13 @@ impl AgentdPromptRuntimeOwner {
             }
             if state.staged.len() >= MAX_STAGED_TURNS {
                 return Err(AgentdPromptRuntimeError::CapacityExceeded);
+            }
+            if let Some(checkpoint) = checkpoint {
+                if state.canonical_runs.len() >= recovery::MAX_CANONICAL_CHECKPOINTS {
+                    return Err(AgentdPromptRuntimeError::CapacityExceeded);
+                }
+                state.canonical_runs.insert(key.clone(), checkpoint);
+                state.canonical_schema = true;
             }
             state.staged.insert(key, attachment);
             Ok(PromptRuntimeStageDisposition::Inserted)
@@ -283,6 +315,9 @@ impl AgentdPromptRuntimeOwner {
         self.commit_state(|state| {
             if has_unresolved_dispatch(state, &key) {
                 return Err(AgentdPromptRuntimeError::IndeterminatePending);
+            }
+            if !state.dispatch_records.values().any(|dispatch| dispatch_key(dispatch) == key) {
+                state.canonical_runs.remove(&key);
             }
             Ok(state.staged.remove(&key).is_some())
         })
@@ -674,6 +709,7 @@ fn has_unresolved_dispatch(state: &PromptRuntimeState, key: &PromptRuntimeKey) -
 }
 
 fn validate_state(state: &PromptRuntimeState) -> Result<(), AgentdPromptRuntimeError> {
+    recovery::validate_canonical_state(state)?;
     if state.staged.len() > MAX_STAGED_TURNS
         || state.dispatch_records.len() > MAX_DISPATCH_RECORDS
         || state.terminal_records.len() > MAX_TERMINAL_RECORDS
@@ -778,6 +814,8 @@ struct StoredPromptRuntimeState {
     staged: Vec<StoredStage>,
     dispatches: Vec<StoredDispatch>,
     terminals: Vec<StoredTerminal>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    canonical_runs: Vec<CanonicalRunCheckpoint>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -998,7 +1036,7 @@ impl PromptRuntimeStore {
 
 fn stored_state(state: &PromptRuntimeState) -> StoredPromptRuntimeState {
     StoredPromptRuntimeState {
-        schema: PROMPT_RUNTIME_SCHEMA,
+        schema: if state.canonical_schema { recovery::CANONICAL_RUNTIME_SCHEMA } else { PROMPT_RUNTIME_SCHEMA },
         staged: state
             .staged
             .iter()
@@ -1020,13 +1058,16 @@ fn stored_state(state: &PromptRuntimeState) -> StoredPromptRuntimeState {
             .filter_map(|attempt| state.terminal_records.get(attempt))
             .map(stored_terminal)
             .collect(),
+        canonical_runs: state.canonical_runs.values().cloned().collect(),
     }
 }
 
 fn restore_state(
     stored: StoredPromptRuntimeState,
 ) -> Result<PromptRuntimeState, AgentdPromptRuntimeError> {
-    if stored.schema != PROMPT_RUNTIME_SCHEMA
+    if !matches!(stored.schema, PROMPT_RUNTIME_SCHEMA | recovery::CANONICAL_RUNTIME_SCHEMA)
+        || (stored.schema == PROMPT_RUNTIME_SCHEMA && !stored.canonical_runs.is_empty())
+        || stored.canonical_runs.len() > recovery::MAX_CANONICAL_CHECKPOINTS
         || stored.staged.len() > MAX_STAGED_TURNS
         || stored.dispatches.len() > MAX_DISPATCH_RECORDS
         || stored.terminals.len() > MAX_TERMINAL_RECORDS
@@ -1034,6 +1075,12 @@ fn restore_state(
         return Err(AgentdPromptRuntimeError::CorruptState);
     }
     let mut state = PromptRuntimeState::default();
+    state.canonical_schema = stored.schema == recovery::CANONICAL_RUNTIME_SCHEMA;
+    for checkpoint in stored.canonical_runs {
+        if state.canonical_runs.insert(checkpoint.key(), checkpoint).is_some() {
+            return Err(AgentdPromptRuntimeError::CorruptState);
+        }
+    }
     for stored_stage in stored.staged {
         let key = PromptRuntimeKey {
             thread_id: stored_stage.thread_id,

@@ -126,6 +126,17 @@ impl AgentdCurrentPromptContextV1 {
         turn_id: &str,
         model: &str,
     ) -> Result<PromptRuntimeStageDisposition, AgentdPromptPipelineError> {
+        self.stage_for_prepared_with_recovery(prepared, thread_id, turn_id, model, None)
+    }
+
+    fn stage_for_prepared_with_recovery(
+        &self,
+        prepared: &crate::PreparedAgentdIntelligenceRunV1,
+        thread_id: &str,
+        turn_id: &str,
+        model: &str,
+        recovery: Option<CanonicalRecoveryDraft>,
+    ) -> Result<PromptRuntimeStageDisposition, AgentdPromptPipelineError> {
         let (envelope, deadline_ms) = prepared
             .original_context_binding()
             .ok_or_else(|| rejected("prepared run envelope or private context binding changed"))?;
@@ -156,7 +167,9 @@ impl AgentdCurrentPromptContextV1 {
             .require_exercisable(&registry, &exercise)?;
         owner
             .runtime
-            .stage_compiled_prompt_context(thread_id, turn_id, model, deadline_ms, compiled)
+            .stage_compiled_prompt_context_with_recovery(
+                thread_id, turn_id, model, deadline_ms, compiled, recovery,
+            )
             .map_err(AgentdPromptPipelineError::Stage)
     }
 }
