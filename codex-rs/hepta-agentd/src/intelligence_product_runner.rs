@@ -125,14 +125,21 @@ impl AgentdIntelligenceProductRunnerV1 {
         .await
     }
 
-    async fn prepare_with_run_fence(
+    // The factory is private to this module and its tests. Production always
+    // constructs the same file-backed verifier, inside an owned worker.
+    pub(super) async fn prepare_with_oracles<F, O>(
         &self,
         request: CanonicalIntelligenceRunRequestV1,
         mut inputs: AgentdIntelligenceOwnerInputsV1,
         generation: u64,
         fence_digest: String,
         deadline: AgentdInvocationDeadlineV1,
-    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        oracle_factory: F,
+    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError>
+    where
+        F: Fn() -> O + Clone + Send + 'static,
+        O: CanonicalFreshnessOracleV1 + Send + 'static,
+    {
         let candidate_ids = request
             .legal_candidates
             .candidates
@@ -171,8 +178,6 @@ impl AgentdIntelligenceProductRunnerV1 {
         deadline.require_current()?;
         let overall_deadline = deadline.monotonic;
         let deadline_ms = deadline.wall_deadline_ms()?;
-        let authority_file = self.authority_file.clone();
-        let authority_verifier = self.authority_verifier.clone();
         let material = match (
             inputs.signed_evaluation.take(),
             self.evaluation_provider.as_ref(),
@@ -186,56 +191,57 @@ impl AgentdIntelligenceProductRunnerV1 {
                 return Err(AgentdIntelligenceProductError::EvaluationSourceConflict);
             }
         };
-        let evaluation_session = match material {
+        let evaluation = match material {
             None => None,
-            Some(material) => {
-                let trust = self
-                    .evaluation_trust
-                    .as_ref()
-                    .ok_or(AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
-                let mut oracle = FileBackedFreshnessOracleV1::new(
-                    authority_file.clone(),
-                    authority_verifier.clone(),
-                );
-                let owner_id = StableId::new("learning.eval")
-                    .map_err(|_| AgentdIntelligenceProductError::InvalidAuthorityVerifier)?;
-                let current_owner = oracle
-                    .current(&owner_id)
-                    .map_err(AgentdIntelligenceProductError::Canonical)?;
-                Some(AgentdEvaluationSourceV1 {
-                    run_id: request.run_id.clone(),
-                    current_owner,
-                    trust: std::sync::Arc::clone(trust),
-                    material,
-                    overall_deadline,
-                })
-            }
+            Some(material) => Some((
+                material,
+                std::sync::Arc::clone(
+                    self.evaluation_trust
+                        .as_ref()
+                        .ok_or(AgentdIntelligenceProductError::InvalidAuthorityVerifier)?,
+                ),
+            )),
         };
-        let mut worker = self.spawn_owner_work(move || {
-            deadline.require_current()?;
-            let mut ports = AgentdOwnerPortsV1::new(inputs, evaluation_session);
-            let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
-            prepare_intelligence_run(request, &mut ports, &mut oracle)
-                .map_err(AgentdIntelligenceProductError::Canonical)
-        })?;
-        let outcome = tokio::time::timeout_at(overall_deadline.into(), &mut worker)
-            .await
-            .map_err(|_| {
-                worker.abort();
-                AgentdIntelligenceProductError::TimedOut
-            })?
-            .map_err(|_| AgentdIntelligenceProductError::WorkerCrashed)??;
-        deadline.require_current()?;
+        let prepare_oracle = oracle_factory.clone();
+        let outcome = self
+            .owner_work_before(deadline, move || {
+                let mut oracle = prepare_oracle();
+                let evaluation_session = match evaluation {
+                    None => None,
+                    Some((material, trust)) => {
+                        let owner_id = StableId::new("learning.eval").map_err(|_| {
+                            AgentdIntelligenceProductError::InvalidAuthorityVerifier
+                        })?;
+                        let current_owner = oracle
+                            .current(&owner_id)
+                            .map_err(AgentdIntelligenceProductError::Canonical)?;
+                        deadline.require_current()?;
+                        Some(AgentdEvaluationSourceV1 {
+                            run_id: request.run_id.clone(),
+                            current_owner,
+                            trust,
+                            material,
+                            overall_deadline,
+                        })
+                    }
+                };
+                let mut ports = AgentdOwnerPortsV1::new(inputs, evaluation_session);
+                prepare_intelligence_run(request, &mut ports, &mut oracle)
+                    .map_err(AgentdIntelligenceProductError::Canonical)
+            })
+            .await?;
 
         match outcome {
             CanonicalRunOutcomeV1::Ready(envelope) => {
-                let mut oracle = FileBackedFreshnessOracleV1::new(
-                    self.authority_file.clone(),
-                    self.authority_verifier.clone(),
-                );
-                validate_current_snapshot(&snapshot, &mut oracle)
-                    .map_err(AgentdIntelligenceProductError::Canonical)?;
-                deadline.require_current()?;
+                // Preserve the final currentness fence after the preparation
+                // await. A full pool returns Busy; never fall back to async I/O.
+                let final_snapshot = snapshot.clone();
+                self.owner_work_before(deadline, move || {
+                    let mut oracle = oracle_factory();
+                    validate_current_snapshot(&final_snapshot, &mut oracle)
+                        .map_err(AgentdIntelligenceProductError::Canonical)
+                })
+                .await?;
                 let mut bytes = b"hepta.agentd.intelligence-dispatch-proposal.v1\0".to_vec();
                 bytes.extend_from_slice(envelope.envelope_digest.as_array());
                 bytes.extend_from_slice(snapshot.revocation_frontier_digest().as_array());

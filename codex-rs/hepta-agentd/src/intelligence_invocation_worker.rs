@@ -121,6 +121,56 @@ impl AgentdIntelligenceProductRunnerV1 {
         deadline.require_current().map_err(invocation_error)?;
         result
     }
+    pub(super) async fn prepare_with_run_fence(
+        &self,
+        request: CanonicalIntelligenceRunRequestV1,
+        inputs: AgentdIntelligenceOwnerInputsV1,
+        generation: u64,
+        fence_digest: String,
+        deadline: AgentdInvocationDeadlineV1,
+    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        let authority_file = self.authority_file.clone();
+        let authority_verifier = self.authority_verifier.clone();
+        self.prepare_with_oracles(
+            request,
+            inputs,
+            generation,
+            fence_digest,
+            deadline,
+            move || {
+                FileBackedFreshnessOracleV1::new(authority_file.clone(), authority_verifier.clone())
+            },
+        )
+        .await
+    }
+
+    pub(super) async fn owner_work_before<F, T>(
+        &self,
+        deadline: AgentdInvocationDeadlineV1,
+        work: F,
+    ) -> Result<T, AgentdIntelligenceProductError>
+    where
+        F: FnOnce() -> Result<T, AgentdIntelligenceProductError> + Send + 'static,
+        T: Send + 'static,
+    {
+        deadline.require_current()?;
+        let mut worker = self.spawn_owner_work(move || {
+            deadline.require_current()?;
+            let result = work();
+            deadline.require_current()?;
+            result
+        })?;
+        let result = tokio::time::timeout_at(deadline.monotonic.into(), &mut worker)
+            .await
+            .map_err(|_| {
+                // A running blocking worker retains its permit until it exits.
+                worker.abort();
+                AgentdIntelligenceProductError::TimedOut
+            })?
+            .map_err(|_| AgentdIntelligenceProductError::WorkerCrashed)?;
+        deadline.require_current()?;
+        result
+    }
 }
 
 pub(crate) fn invocation_error(error: AgentdIntelligenceProductError) -> crate::AgentdError {
