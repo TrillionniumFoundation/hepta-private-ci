@@ -1,0 +1,49 @@
+{
+  "checks": {
+    "actual_launcher_assignment_changes_only": [
+      "SELF",
+      "STAGES"
+    ],
+    "actual_media_or_model_executed_by_qualification": false,
+    "all_protocol_candidate_lengths_and_SHA256": true,
+    "clean_targets_enter_processor": false,
+    "cooperative_seconds": 576,
+    "cpu_quota_percent": 100,
+    "exact_private_request_binding_matches": true,
+    "memory_max_bytes": 12884901888,
+    "outer_timeout_seconds": 600,
+    "output_byte_cap": 8388608,
+    "output_file_cap": 295,
+    "required_forwards": 64,
+    "synthetic_admission_cases_passed": 12,
+    "unchanged_scientific_source_files": 5
+  },
+  "cross_review": "independent theory agent reviewed original worker, builder, qualifier, actual launcher and five-source closure; no blocking source error found",
+  "disclosure_scope": "code and aggregate identity/resource metadata only; no media, captions, per-context provenance or private path bindings included",
+  "limitations": [
+    "source review and synthetic admission do not establish native execution success",
+    "historical timing is not a worst-case runtime guarantee",
+    "host MemAvailable is an observation, not a reservation",
+    "full processor tensors and all hidden-state raw bytes are not retained by the original worker"
+  ],
+  "protocol_sha256": "deba42113b35777cf80608778cdb15e8773764251e9001643d686b0cd12c3d00",
+  "remaining_before_dispatch": [
+    "current staged-launcher full-byte readback identity",
+    "current source and prepared-media identities",
+    "current host MemAvailable observation",
+    "explicit single-job dispatch GO"
+  ],
+  "root_full_reads": [
+    "original encode_epic64.py",
+    "build_e64_candidate.py",
+    "qualify_e64_candidate.py",
+    "actual E-only launcher",
+    "private E binding and exact process request",
+    "E64_PROTOCOL.json",
+    "historical cost basis and current cloud resource preflight"
+  ],
+  "schema": "hepta.ndu.e64-root-source-review.v1",
+  "scientific_worker_sha256": "02cdcda3b556226ef3778584cc4be1a8af8ec90a4e58f048469c538555c68a79",
+  "source_closure_sha256": "2f83386a2f486018be1b793da901604d87f682502c4fbd418cab38556ebd1b4b",
+  "status": "source_and_binding_review_passed_not_execution"
+}

@@ -1,0 +1,117 @@
+{
+  "E_worker_sha256": "02cdcda3b556226ef3778584cc4be1a8af8ec90a4e58f048469c538555c68a79",
+  "acceptance": [
+    "succeeded terminal and exit 0 with complete durable logs",
+    "64 completed actual forwards and 16 packets",
+    "exact tower calls and finite raw/unit vectors with original byte hashes",
+    "model assets and derived media unchanged before and after",
+    "complete original output bytes, records, BANK_MANIFEST and result collected and independently checked"
+  ],
+  "allowed_stages": [
+    "E"
+  ],
+  "build_receipt": {
+    "bytes": 1529,
+    "sha256": "e05aa838c0d6ae28de6a572cb83e737be6efb65817ccaa8f0347a6892dd4257f"
+  },
+  "builder": {
+    "bytes": 6437,
+    "sha256": "a8e3d07dbeb7f1714fcb08183875f7c6437e0024a051894d15570205b1f2039a"
+  },
+  "failure_handling": "Preserve actual failure and every written prefix; do not replace samples, silently change environment, or automatically rerun E.",
+  "fixed_inputs": {
+    "cohort_contexts": 16,
+    "input_modes": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "media_manifest_sha256": "6f812964bc86b880df96ba05a385d37f49e076e9a6de898f9b8fd33e3682d7c3",
+    "media_result_sha256": "69faf07aa92955feab6fa31543c538dd0b5e4ce7ec19568611ef70358a7b7c16",
+    "model_API_sha256": "b3b4a48986789f62fd96c7318e324c26409473c512776d7c19dc0624a2c5378b",
+    "model_asset_bytes": 1525810627,
+    "model_asset_count": 15,
+    "model_revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+    "runtime_lock_sha256": "d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623",
+    "split": {
+      "eval": 8,
+      "train": 8
+    }
+  },
+  "forward_contract": {
+    "attention": "eager",
+    "clean_targets_enter_processor": false,
+    "device": "CPU",
+    "dtype": "float32",
+    "exact_model_calls": 64,
+    "inference_mode": true,
+    "inter_op_threads": 1,
+    "intra_op_threads": 1,
+    "packet_id_split_reward_enter_forward": false,
+    "per_packet_unit_embedding_shape": [
+      4,
+      768
+    ],
+    "saved_word_encoding": "F32 little endian",
+    "saved_words_per_forward": 1536,
+    "tower_calls": {
+      "audio": 16,
+      "language": 64,
+      "vision": 32
+    },
+    "training": false
+  },
+  "launcher_changes": [
+    "SELF",
+    "STAGES"
+  ],
+  "launcher_identity": {
+    "bytes": 8230,
+    "name": "e64_affinity_exec.py",
+    "sha256": "83b15971a73d74a5d541ddc934d5edb754060aa6f80aa0489dffce3cce65a3fc"
+  },
+  "parent_P_source_or_outputs_modified": false,
+  "private_binding_identity": {
+    "bytes": 995,
+    "name": "E64_BINDING.private.json",
+    "sha256": "c70b7508decce47fa96c8e4e3c33f7dda6a60c3e5f90cb6312c8cb98210d0a15"
+  },
+  "private_request_identity": {
+    "bytes": 1770,
+    "name": "E64_PROCESS.private.json",
+    "sha256": "3ba69acb1554b06e2a38398508b4d6d7f0ee4bf75cf577ac89d361a85dc288a4"
+  },
+  "public_source_includes_media": false,
+  "publication_scope": "This candidate includes code and identity/resource metadata only; original media/provenance remain on the already authorized host and local private audit storage.",
+  "qualifier": {
+    "bytes": 9403,
+    "sha256": "54168e0b8ebdf9c3064b7b8ac5e97d1fda8c43a2d6d83073e6da207685325463"
+  },
+  "resource_candidate": {
+    "affinity_cpu_count": 1,
+    "cloud_profiles_or_allowlists_modified": false,
+    "cloud_readonly_preflight": {
+      "bytes": 5591,
+      "sha256": "895d6807c3b78064d5c13a77b8bb4ec9c35b7ba497289e85cdadabbe411ff079"
+    },
+    "completion_guaranteed": false,
+    "cooperative_seconds": 576,
+    "cpu_quota_percent": 100,
+    "fallback": "existing owned host with exact cached model and environment",
+    "host_MemAvailable_min_bytes": 8589934592,
+    "memory_max_bytes": 12884901888,
+    "outer_timeout_seconds": 600,
+    "output_byte_cap": 8388608,
+    "output_file_count_cap": 295,
+    "physical_core_reserved": false
+  },
+  "schema": "hepta.ndu.natural-e64-fixed-source-protocol.v1",
+  "scientific_worker_modified": false,
+  "source_manifest_sha256": "2f83386a2f486018be1b793da901604d87f682502c4fbd418cab38556ebd1b4b",
+  "source_qualification": {
+    "bytes": 2686,
+    "sha256": "317f76059f84d3bdf0e87ff418a2d13f5440e1a04d5e76f0676132766696f1f4"
+  },
+  "status": "candidate_frozen_not_dispatched"
+}

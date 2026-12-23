@@ -1,0 +1,85 @@
+{
+  "actual_OS_or_cgroup_admission_tested": false,
+  "actual_encoder_forwards": 0,
+  "actual_execve_calls": 0,
+  "binding_sha256": "c70b7508decce47fa96c8e4e3c33f7dda6a60c3e5f90cb6312c8cb98210d0a15",
+  "builder_sha256": "a8e3d07dbeb7f1714fcb08183875f7c6437e0024a051894d15570205b1f2039a",
+  "case_count": 12,
+  "cases": [
+    {
+      "exact_worker_arguments_preserved": true,
+      "intercepted_exec_calls": 1,
+      "name": "accepted_E_contract",
+      "single_cpu_narrowing": true
+    },
+    {
+      "name": "P_stage",
+      "reason": "binding schema",
+      "rejected_before_exec": true
+    },
+    {
+      "name": "other_output",
+      "reason": "fixed independent task input/output roots",
+      "rejected_before_exec": true
+    },
+    {
+      "name": "wrong_memory",
+      "reason": "actual leaf memory and at most one CPU quota",
+      "rejected_before_exec": true
+    },
+    {
+      "name": "excess_cpu",
+      "reason": "actual leaf memory and at most one CPU quota",
+      "rejected_before_exec": true
+    },
+    {
+      "name": "changed_worker",
+      "reason": "frozen original worker and closure",
+      "rejected_before_exec": true
+    },
+    {
+      "name": "changed_closure",
+      "reason": "frozen original worker and closure",
+      "rejected_before_exec": true
+    },
+    {
+      "name": "wrong_python",
+      "reason": "observed V6 interpreter",
+      "rejected_before_exec": true
+    },
+    {
+      "name": "wrong_binding_digest",
+      "reason": "binding SHA and size",
+      "rejected_before_exec": true
+    },
+    {
+      "name": "expired",
+      "reason": "shim consumed phase duration",
+      "rejected_before_exec": true
+    },
+    {
+      "name": "original_E_bootstrap_accepts_same_P_closure",
+      "passed": true
+    },
+    {
+      "name": "original_E_bootstrap_rejects_modified_helper",
+      "passed": true
+    }
+  ],
+  "host_requests": 0,
+  "launcher_sha256": "83b15971a73d74a5d541ddc934d5edb754060aa6f80aa0489dffce3cce65a3fc",
+  "media_or_targets_read": false,
+  "native_model_imports": 0,
+  "passed": true,
+  "qualifier_sha256": "54168e0b8ebdf9c3064b7b8ac5e97d1fda8c43a2d6d83073e6da207685325463",
+  "request_sha256": "3ba69acb1554b06e2a38398508b4d6d7f0ee4bf75cf577ac89d361a85dc288a4",
+  "schema": "hepta.ndu.e64-launcher-source-qualification.v1",
+  "scientific_execution": false,
+  "scope": "Synthetic OS admission paths and original E source bootstrap only; not native model or resource execution.",
+  "source_assignment_changes_only": [
+    "SELF",
+    "STAGES"
+  ],
+  "source_manifest_sha256": "2f83386a2f486018be1b793da901604d87f682502c4fbd418cab38556ebd1b4b",
+  "worker_sha256": "02cdcda3b556226ef3778584cc4be1a8af8ec90a4e58f048469c538555c68a79"
+}
