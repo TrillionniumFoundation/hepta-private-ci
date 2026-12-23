@@ -310,15 +310,11 @@ fn ledger_binding_rejects_a_truncated_frontier_and_matching_prefix() -> TestResu
 type DatasetOwnerState = (Vec<u8>, Vec<u8>, LedgerSnapshot, LedgerWitnessFrontier);
 
 fn dataset_owner_state(
-    fixture: &Fixture,
+    _fixture: &Fixture,
     writer: &LedgerWriter,
 ) -> Result<DatasetOwnerState, Box<dyn std::error::Error>> {
-    Ok((
-        fs::read(fixture.root.join("ledger"))?,
-        fs::read(fixture.root.join("witness"))?,
-        writer.snapshot()?,
-        writer.witness_frontier()?,
-    ))
+    let (ledger, witness) = writer.durable_bytes_for_test()?;
+    Ok((ledger, witness, writer.snapshot()?, writer.witness_frontier()?))
 }
 
 #[test]

@@ -96,6 +96,19 @@ impl DurableStateOwnerV1 {
             .filter(|parent| !parent.as_os_str().is_empty())
             .unwrap_or_else(|| Path::new("."));
         // The external owner retains the already durable parent directory.
+        #[cfg(windows)]
+        let directory = {
+            use std::os::windows::fs::OpenOptionsExt;
+
+            // Directory handles need backup semantics; flushing also needs write access.
+            // Keep the real sync error: opening this handle is not a durability receipt.
+            fs::OpenOptions::new()
+                .read(true)
+                .write(true)
+                .custom_flags(0x0200_0000) // FILE_FLAG_BACKUP_SEMANTICS
+                .open(parent)?
+        };
+        #[cfg(not(windows))]
         let directory = File::open(parent)?;
         if !directory.metadata()?.is_dir() {
             return Err(DurableStateError::Corrupt);

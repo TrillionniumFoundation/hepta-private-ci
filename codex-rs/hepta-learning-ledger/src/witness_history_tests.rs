@@ -24,7 +24,7 @@ fn historical_membership_preserves_same_sequence_sealing_after_reopen() {
     must(store.advance(LedgerWitnessFrontier::empty(), first));
     must(store.advance(first, sealed));
     must(store.advance(sealed, next_segment));
-    let bytes = must(fs::read(fixture.root.join("witness")));
+    let bytes = must(store.bytes_for_test());
     for frontier in [first, sealed, next_segment] {
         assert!(must(store.has_acknowledged_frontier(frontier)));
     }
@@ -39,7 +39,7 @@ fn historical_membership_preserves_same_sequence_sealing_after_reopen() {
     for frontier in [first, sealed, next_segment] {
         assert!(must(recovered.has_acknowledged_frontier(frontier)));
     }
-    assert_eq!(must(fs::read(fixture.root.join("witness"))), bytes);
+    assert_eq!(must(recovered.bytes_for_test()), bytes);
 }
 
 #[test]
@@ -56,10 +56,9 @@ fn failed_witness_append_is_not_historical_acknowledgment_after_reopen() {
     };
     must(store.advance(LedgerWitnessFrontier::empty(), first));
     drop(store);
-    let mut readonly = must(LedgerWitnessStore::recover(
-        must(File::open(fixture.root.join("witness"))),
-        binding(),
-    ));
+    let mut readonly = must(LedgerWitnessStore::recover(fixture.file(), binding()));
+    // Keep recovery durable, then inject the original real read-only append failure.
+    readonly.use_append_file_for_test(must(File::open(fixture.root.join("witness"))));
     let second = LedgerWitnessFrontier {
         anchor: LedgerAnchor {
             sequence: 2,
@@ -67,7 +66,7 @@ fn failed_witness_append_is_not_historical_acknowledgment_after_reopen() {
         },
         ..first
     };
-    let bytes = must(fs::read(fixture.root.join("witness")));
+    let bytes = must(readonly.bytes_for_test());
     assert_eq!(
         readonly.advance(first, second),
         Err(DurableLedgerError::Indeterminate)
@@ -84,7 +83,7 @@ fn failed_witness_append_is_not_historical_acknowledgment_after_reopen() {
     let recovered = must(LedgerWitnessStore::recover(fixture.file(), binding()));
     assert!(must(recovered.has_acknowledged_frontier(first)));
     assert!(!must(recovered.has_acknowledged_frontier(second)));
-    assert_eq!(must(fs::read(fixture.root.join("witness"))), bytes);
+    assert_eq!(must(recovered.bytes_for_test()), bytes);
 }
 
 #[test]

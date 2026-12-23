@@ -133,7 +133,11 @@ impl DurableCellDefinitionOwnerV1 {
             // A replay after an indeterminate replacement must confirm both
             // the file and its directory before returning the receipt.
             let directory = open_parent_directory(&self.path)?;
-            File::open(&self.path)?
+            fs::OpenOptions::new()
+                .read(true)
+                // FlushFileBuffers requires a writable handle on Windows.
+                .write(cfg!(windows))
+                .open(&self.path)?
                 .sync_all()
                 .map_err(DurableDefinitionOwnerError::Indeterminate)?;
             directory
@@ -202,6 +206,19 @@ fn open_parent_directory(path: &Path) -> Result<File, DurableDefinitionOwnerErro
         .parent()
         .filter(|parent| !parent.as_os_str().is_empty())
         .unwrap_or_else(|| Path::new("."));
+    #[cfg(windows)]
+    let directory = {
+        use std::os::windows::fs::OpenOptionsExt;
+
+        // Directory handles need backup semantics; flushing also needs write access.
+        // Keep the real sync error: opening this handle is not a durability receipt.
+        fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .custom_flags(0x0200_0000) // FILE_FLAG_BACKUP_SEMANTICS
+            .open(parent)?
+    };
+    #[cfg(not(windows))]
     let directory = File::open(parent)?;
     if !directory.metadata()?.is_dir() {
         return Err(DurableDefinitionOwnerError::InvalidSnapshot(

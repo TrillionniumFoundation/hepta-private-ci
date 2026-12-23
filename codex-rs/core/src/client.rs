@@ -588,6 +588,18 @@ fn has_active_ephemeral_model_input_contributor(context: &ModelProviderPolicyCon
             .any(|contributor| contributor.is_active(context.thread_store, context.turn_store))
 }
 
+fn should_defer_websocket_prewarm(context: &ModelProviderPolicyContext<'_>) -> bool {
+    // A startup context precedes the real Objective turn and has no source to
+    // resolve. Check the installed weak host before asking about active inputs:
+    // that query can itself claim a turn-local slot in the routing owner.
+    context
+        .registry
+        .ephemeral_model_input_contributors()
+        .iter()
+        .any(|contributor| contributor.objective_memory_input_host().is_some())
+        || has_active_ephemeral_model_input_contributor(context)
+}
+
 /// Result of opening a WebRTC Realtime call.
 ///
 /// The SDP answer goes back to the client. The call id and auth headers stay on the server so the
@@ -2856,12 +2868,11 @@ impl ModelClientSession {
         if self.encoded_request_body_observer.is_some() {
             return Ok(());
         }
-        // Turn-input contributors finish preparing their turn-local state before this
-        // context is handed to the provider client. Freeze the same active-contributor
-        // predicate used by the physical-send resolver: an active ephemeral input may
-        // only travel through the HTTP path that resolves and binds it. A WebSocket
-        // prewarm would otherwise establish transport state that bypasses that path.
-        if provider_policy_context.is_some_and(has_active_ephemeral_model_input_contributor) {
+        // An installed Objective route must reach its real turn admission before
+        // opening provider transport. Startup prewarm has request kind Prewarm,
+        // so the Turn-only active-input predicate cannot enforce that boundary.
+        // Active inputs on an admitted turn still use their original HTTP path.
+        if provider_policy_context.is_some_and(should_defer_websocket_prewarm) {
             return Ok(());
         }
         if self.websocket_session.last_request.is_some() {

@@ -276,12 +276,9 @@ impl RelationFixture {
     }
 
     pub fn bytes(&self) -> [Vec<u8>; 4] {
-        [
-            must(fs::read(self.retrieval_files.root.join("ledger"))),
-            must(fs::read(self.retrieval_files.root.join("witness"))),
-            must(fs::read(self.learning_files.root.join("ledger"))),
-            must(fs::read(self.learning_files.root.join("witness"))),
-        ]
+        let (retrieval, retrieval_witness) = must(self.retrieval.durable_bytes_for_test());
+        let (learning, learning_witness) = must(self.learning.durable_bytes_for_test());
+        [retrieval, retrieval_witness, learning, learning_witness]
     }
 
     pub fn reopen(self) -> Self {
