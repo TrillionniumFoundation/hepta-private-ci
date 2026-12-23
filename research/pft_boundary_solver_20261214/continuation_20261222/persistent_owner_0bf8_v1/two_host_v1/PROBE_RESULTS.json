@@ -1,0 +1,61 @@
+{
+  "schema": "pft.two-host.read-only-probes.v1",
+  "date": "2026-12-22",
+  "scientific_iterations_executed": 0,
+  "transport": "Authenticated Runtime H PTY on configured aliases; separate hostname fingerprints are evidence of distinct reported hosts, not proof of independent physical network fault domains.",
+  "probes": [
+    {
+      "host": "rog",
+      "session_id": "dpty-28b96b7bafcb358a1f1d9c02f8ce9fce0e95e34196ddc42cf964cba1ebd7bfe1",
+      "launch_idempotency_key": "pft-0bf8-twohost-pty-readonly-probe-rog-20261222-v1",
+      "write_request_id": "pft-0bf8-pty-probe-echo-rog-v1",
+      "sentinel": "PFT_ASCII_LINE_20261222_0bf8\n",
+      "offset": 0,
+      "next_offset": 350,
+      "chunk_sha256": "0fe4428a566124aa7a2b360a7685df1570f053c1334a067858f195018546afb2",
+      "raw_ascii": "PFTPTY1 eyJleGVjdXRhYmxlIjogIi91c3IvYmluL3B5dGhvbjMiLCAiaG9zdG5hbWVfc2hhMjU2IjogIjJhNDU4YjE3ZjFmZDM3M2Y5MzJhNTExN2ViYWM5NjI0ODhiZTQxMjFhNWQ0ZjU1Yjg0OGI2Mjg0MmMxYzhmZWUiLCAiaXNhdHR5IjogdHJ1ZSwgImtpbmQiOiAicmVhZHkiLCAibnVtcHkiOiAiMi4zLjUiLCAicHl0aG9uIjogIjMuMTQuNCJ9\nPFTPTY1 eyJraW5kIjogImVjaG8iLCAidGV4dCI6ICJQRlRfQVNDSUlfTElORV8yMDI2MTIyMl8wYmY4In0=\n",
+      "exit_code": 0,
+      "state": "exited",
+      "output_complete": true,
+      "truncated_before_offset": false,
+      "capture_error": null,
+      "child_pid": 277598,
+      "close_acknowledgement": {
+        "result": "already_exited",
+        "outcome": "unknown",
+        "termination_confirmed": false
+      },
+      "terminal_evidence": "A complete read observed exited/0 before the uncertain close acknowledgement."
+    },
+    {
+      "host": "ai395",
+      "session_id": "dpty-c09c7623bc5dc3450a7b92be241b16127f3175c3c58b97df321c153b5e79e4fa",
+      "launch_idempotency_key": "pft-0bf8-twohost-pty-readonly-probe-ai395-20261222-v1",
+      "write_request_id": "pft-0bf8-pty-probe-echo-ai395-v1",
+      "sentinel": "PFT_ASCII_LINE_20261222_0bf8\n",
+      "offset": 0,
+      "next_offset": 346,
+      "chunk_sha256": "4c2d01183002ce97abff6eb275088f2d55e50daf86fe59aa78809f229be3e8d5",
+      "raw_ascii": "PFTPTY1 eyJleGVjdXRhYmxlIjogIi91c3IvYmluL3B5dGhvbjMiLCAiaG9zdG5hbWVfc2hhMjU2IjogImJhM2IyYzNiMDZkZTQ1MTEyYzhiNWM4NDExZWM1MzQ5ZTcwMjM3ZmM2YjQ3MDVkZGVlN2NlMTA2YTQzODAyYWIiLCAiaXNhdHR5IjogdHJ1ZSwgImtpbmQiOiAicmVhZHkiLCAibnVtcHkiOiBudWxsLCAicHl0aG9uIjogIjMuMTQuNCJ9\nPFTPTY1 eyJraW5kIjogImVjaG8iLCAidGV4dCI6ICJQRlRfQVNDSUlfTElORV8yMDI2MTIyMl8wYmY4In0=\n",
+      "exit_code": 0,
+      "state": "exited",
+      "output_complete": true,
+      "truncated_before_offset": false,
+      "capture_error": null,
+      "child_pid": 1318083,
+      "close_acknowledgement": {
+        "outcome": "tool_timeout"
+      },
+      "terminal_evidence": "A complete read observed exited/0 before the uncertain close acknowledgement."
+    }
+  ],
+  "ai395_numpy_environment_probe": {
+    "job_id": "1a2a06bc37c-d253-df79",
+    "idempotency_key": "pft-0bf8-twohost-ai395-runtime-python-discovery-20261222-v1",
+    "status": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "stdout": "{\"read_only\": true, \"candidate_python_executables\": []}\n",
+    "scope": "Only immediate task/runtime release candidates; no installation or broad filesystem scan."
+  }
+}
