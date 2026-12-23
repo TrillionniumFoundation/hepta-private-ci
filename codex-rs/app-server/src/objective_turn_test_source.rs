@@ -34,6 +34,8 @@ pub(super) struct Source {
     pub(super) terminal: Mutex<Option<EncodedRequestTerminal>>,
     pub(super) guard_entered: Semaphore,
     pub(super) guard_release: Semaphore,
+    pub(super) body_entered: Semaphore,
+    pub(super) body_release: Semaphore,
 }
 
 impl std::fmt::Debug for Source {
@@ -46,7 +48,8 @@ impl Source {
     pub(super) fn new(evidence: Arc<HeptaEvidenceStore>, pause_guard: bool) -> Arc<Self> {
         Arc::new(Self { evidence, scopes: Mutex::new(Vec::new()), binding: Mutex::new(None),
             body: Mutex::new(None), terminal: Mutex::new(None), guard_entered: Semaphore::new(0),
-            guard_release: Semaphore::new(usize::from(!pause_guard)) })
+            guard_release: Semaphore::new(usize::from(!pause_guard)),
+            body_entered: Semaphore::new(0), body_release: Semaphore::new(1) })
     }
 }
 
@@ -107,6 +110,8 @@ impl EncodedRequestBodyObserver for Source {
         Box::pin(async move {
             assert!(self.binding.lock().expect("actual binding").is_some());
             assert!(self.body.lock().expect("one complete body").replace(body.to_vec()).is_none());
+            self.body_entered.add_permits(1);
+            self.body_release.acquire().await.expect("test body release").forget();
             Ok(())
         })
     }

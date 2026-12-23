@@ -164,3 +164,60 @@ fn retained_thread_handle_cannot_bypass_actual_manager_removal() -> Result<()> {
         Ok(())
     })
 }
+
+async fn removed_during_inner_gate(pause_body: bool) -> Result<()> {
+    let server = start_mock_server().await;
+    let mut runtime = Runtime::new(&server, true).await?;
+    let owner = policy(AppServerObjectiveTurnOwnerV1::new(runtime.memory.host()))?;
+    let lease = policy(runtime.processor.bind_objective_turn_host(&owner.host()))?;
+    let thread_id = runtime.thread().await?;
+    let scope = policy(owner.thread(thread_id).await)?;
+    let manager = scope.scope.runtime.upgrade().expect("actual runtime")
+        .manager.upgrade().expect("actual manager");
+    let source = Source::new(runtime.evidence.clone(), /*pause_guard*/ !pause_body);
+    if pause_body {
+        source.body_release.acquire().await.expect("pause original body observer").forget();
+    }
+    let StartIfIdleSubmission::Started { turn_id } = policy(scope.start_memory_turn_if_idle(
+        request("remove runtime during an awaited final-use gate"),
+        &runtime.memory, Arc::new(Factory(source.clone())),
+    ).await)? else { anyhow::bail!("actual idle thread refused admission"); };
+    if pause_body {
+        timeout(Duration::from_secs(10), source.body_entered.acquire()).await?
+            .expect("inner body observer entered").forget();
+    } else {
+        timeout(Duration::from_secs(10), source.guard_entered.acquire()).await?
+            .expect("inner final-use guard entered").forget();
+    }
+    // Keep the removed Arc alive. A weak-reference/ID check alone would pass.
+    // The original map removal happens while the outer scope is suspended in
+    // its inner gate, after its asynchronous current_thread check succeeded.
+    let retained = manager.remove_thread(&thread_id).await.expect("remove actual registered runtime");
+    assert_eq!(retained.thread_extension_data().level_id(), thread_id.to_string());
+    if pause_body { source.body_release.add_permits(1); }
+    else { source.guard_release.add_permits(1); }
+    runtime.completed(thread_id, &turn_id).await?;
+    assert_eq!(source.body.lock().expect("inner body observation").is_some(), pause_body);
+    assert!(!server.received_requests().await.expect("actual HTTP observations").iter()
+        .any(|request| request.method == Method::POST && request.url.path().ends_with("/responses")));
+    let original = runtime.evidence.read_provider_turn_snapshot(&thread_id.to_string(), &turn_id, 4).await?;
+    assert_eq!(original.attempts.len(), 1);
+    assert!(original.attempts[0].receipt.is_some(), "original governance must close its actual attempt");
+    assert!(source.terminal.lock().expect("same-attempt observer terminal").is_some());
+    assert!(scope.scope.require_live().is_err());
+    retained.shutdown_and_wait().await?;
+    drop(retained);
+    drop(lease);
+    runtime.shutdown().await;
+    Ok(())
+}
+
+#[test]
+fn actual_manager_removal_during_inner_final_guard_prevents_http_with_retained_arc() -> Result<()> {
+    run(removed_during_inner_gate(/*pause_body*/ false))
+}
+
+#[test]
+fn actual_manager_removal_during_inner_body_observer_prevents_http_with_retained_arc() -> Result<()> {
+    run(removed_during_inner_gate(/*pause_body*/ true))
+}

@@ -142,12 +142,17 @@ struct Scope {
 
 impl Scope {
     fn require_live(&self) -> Result<(), ModelProviderPolicyError> {
-        self.runtime.upgrade().ok_or_else(|| unavailable("original App Server runtime retired"))?.require_live()?;
+        let runtime = self.runtime.upgrade().ok_or_else(|| unavailable("original App Server runtime retired"))?;
+        runtime.require_live()?;
         let thread = self.thread.upgrade().ok_or_else(|| unavailable("original Core thread retired"))?;
         if thread.thread_extension_data().level_id() != self.thread_id.to_string() {
             return Err(unavailable("original Core thread identity changed"));
         }
-        Ok(())
+        let manager = runtime.manager.upgrade().ok_or_else(|| unavailable("actual ThreadManager retired"))?;
+        // The inner Memory gate may await while the manager removes this
+        // runtime. Check its real registry again without introducing another
+        // await after Memory's final source/CURRENT observation.
+        manager.require_current_thread(self.thread_id, &thread).map_err(core_error)
     }
 
     async fn current_thread(&self) -> Result<Arc<CodexThread>, ModelProviderPolicyError> {
