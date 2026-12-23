@@ -377,14 +377,24 @@ fn historical_digest_identity_replays_the_original_chain_without_owner_calls() {
     let snapshot = request.snapshot.clone();
     let mut oracle = Oracle::new(&snapshot);
     let mut ports = Ports::new();
-    let CanonicalRunOutcomeV1::Ready(envelope) = prepare_intelligence_run(request, &mut ports, &mut oracle)
-        .expect("actual original seven-stage fixture") else { panic!("ready"); };
+    let CanonicalRunOutcomeV1::Ready(envelope) =
+        prepare_intelligence_run(request, &mut ports, &mut oracle)
+            .expect("actual original seven-stage fixture")
+    else {
+        panic!("ready");
+    };
     let calls = ports.calls.clone();
     let freshness_calls = oracle.calls.clone();
     let objective_output = digest("objective.compiler:ObjectiveValidated");
-    envelope.verify_historical_identity(&snapshot, objective_output).expect("original identity");
-    assert!(envelope.verify_historical_identity(&snapshot, snapshot.objective_digest()).is_err(),
-        "the fixture port output differs from the Objective subject digest");
+    envelope
+        .verify_historical_identity(&snapshot, objective_output)
+        .expect("original identity");
+    assert!(
+        envelope
+            .verify_historical_identity(&snapshot, snapshot.objective_digest())
+            .is_err(),
+        "the fixture port output differs from the Objective subject digest"
+    );
     for field in 0..8 {
         let mut changed = envelope.clone();
         match field {
@@ -397,7 +407,12 @@ fn historical_digest_identity_replays_the_original_chain_without_owner_calls() {
             6 => changed.utility_receipt_digest = digest("wrong actual utility output"),
             _ => changed.decision.run_id = id("another-run"),
         }
-        assert!(changed.verify_historical_identity(&snapshot, objective_output).is_err(), "field {field}");
+        assert!(
+            changed
+                .verify_historical_identity(&snapshot, objective_output)
+                .is_err(),
+            "field {field}"
+        );
     }
     assert_eq!(ports.calls, calls);
     assert_eq!(oracle.calls, freshness_calls);

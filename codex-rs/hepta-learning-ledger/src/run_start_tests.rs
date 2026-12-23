@@ -449,19 +449,34 @@ fn publication_receipt_reads_the_original_record_after_later_appends_and_reopen(
         record_digest: first.record_digest,
         chain_digest: first.chain_digest,
     };
-    assert_eq!(must(journal.publication_receipt(&first_record.snapshot.run_id)), Some(expected.clone()));
+    assert_eq!(
+        must(journal.publication_receipt(&first_record.snapshot.run_id)),
+        Some(expected.clone())
+    );
     assert_eq!(journal.head_digest(), second.chain_digest);
     assert_eq!(locked_bytes(&journal.file.0), before);
     drop(journal);
 
-    let reopened = must(fixture.recover(RunStartRecovery::Acknowledged(RunStartAnchor {
-        sequence: second.sequence,
-        chain_digest: second.chain_digest,
-    })));
-    assert_eq!(must(reopened.publication_receipt(&first_record.snapshot.run_id)), Some(expected));
-    assert_eq!(must(reopened.get(&first_record.snapshot.run_id)), Some(&first_record));
+    let reopened = must(
+        fixture.recover(RunStartRecovery::Acknowledged(RunStartAnchor {
+            sequence: second.sequence,
+            chain_digest: second.chain_digest,
+        })),
+    );
+    assert_eq!(
+        must(reopened.publication_receipt(&first_record.snapshot.run_id)),
+        Some(expected)
+    );
+    assert_eq!(
+        must(reopened.get(&first_record.snapshot.run_id)),
+        Some(&first_record)
+    );
     assert_eq!(reopened.head_digest(), second.chain_digest);
-    assert_eq!(locked_bytes(&reopened.file.0), before, "observation never republishes or truncates");
+    assert_eq!(
+        locked_bytes(&reopened.file.0),
+        before,
+        "observation never republishes or truncates"
+    );
 }
 
 #[test]
@@ -473,10 +488,19 @@ fn publication_receipt_never_mints_a_run_for_missing_conflict_or_poisoned_state(
     let before = locked_bytes(&journal.file.0);
     assert_eq!(must(journal.publication_receipt(&id("run-missing"))), None);
     assert_eq!(must(journal.publication_receipt(&conflict.run_id)), None);
-    assert_eq!(must(journal.get_conflict(&conflict.run_id)), Some(&conflict));
+    assert_eq!(
+        must(journal.get_conflict(&conflict.run_id)),
+        Some(&conflict)
+    );
     assert_eq!(journal.head_digest(), receipt.chain_digest);
     journal.poisoned = true;
-    assert_eq!(journal.publication_receipt(&conflict.run_id), Err(RunStartStoreError::Poisoned));
-    assert_eq!(journal.publication_receipt(&id("run-missing")), Err(RunStartStoreError::Poisoned));
+    assert_eq!(
+        journal.publication_receipt(&conflict.run_id),
+        Err(RunStartStoreError::Poisoned)
+    );
+    assert_eq!(
+        journal.publication_receipt(&id("run-missing")),
+        Err(RunStartStoreError::Poisoned)
+    );
     assert_eq!(locked_bytes(&journal.file.0), before);
 }

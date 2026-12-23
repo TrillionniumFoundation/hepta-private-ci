@@ -51,7 +51,9 @@ fn original_union(
         authority: AuthorityPosture::DENY_ALL,
     };
     result.union_digest = result.compute_union_digest();
-    result.validate().expect("independent original union is valid");
+    result
+        .validate()
+        .expect("independent original union is valid");
     result
 }
 
@@ -67,9 +69,8 @@ fn union_order_matches_original_at_empty_singleton_and_full_candidate_bound() {
                     RetrievalChannelV1::Lexical,
                     (index + 1) as u32,
                 );
-                value.normalized_score = FixedQ32::from_raw(
-                    [0, 1, 1_i64 << 31, FixedQ32::ONE.raw()][index % 4],
-                );
+                value.normalized_score =
+                    FixedQ32::from_raw([0, 1, 1_i64 << 31, FixedQ32::ONE.raw()][index % 4]);
                 value
             })
             .collect::<Vec<_>>();
@@ -80,10 +81,7 @@ fn union_order_matches_original_at_empty_singleton_and_full_candidate_bound() {
         );
         let mut reversed = candidates;
         reversed.reverse();
-        assert_eq!(
-            build_candidate_union(&cue, &policy, reversed),
-            Ok(expected)
-        );
+        assert_eq!(build_candidate_union(&cue, &policy, reversed), Ok(expected));
     }
 }
 

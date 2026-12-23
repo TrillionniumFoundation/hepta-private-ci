@@ -47,7 +47,8 @@ fn metric_bytes(writer: &NeuronMetricsGroupCommitWriterV1) -> Vec<u8> {
     file.seek(SeekFrom::Start(0)).expect("owner start");
     let mut bytes = Vec::new();
     let result = file.read_to_end(&mut bytes);
-    file.seek(SeekFrom::Start(position)).expect("restore owner cursor");
+    file.seek(SeekFrom::Start(position))
+        .expect("restore owner cursor");
     result.expect("owner bytes");
     bytes
 }

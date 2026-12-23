@@ -116,16 +116,27 @@ fn replay_resynchronizes_current_definition_without_appending_or_changing_bytes(
     let mut owner = DurableCellDefinitionOwnerV1::open(&path).expect("open");
     let value = definition(/*generation*/ 1);
     let appended = owner.publish(value.clone()).expect("first publication");
-    assert_eq!(appended.disposition, DefinitionPublicationDispositionV1::Appended);
+    assert_eq!(
+        appended.disposition,
+        DefinitionPublicationDispositionV1::Appended
+    );
     let before = fs::read(&path).expect("complete snapshot bytes");
     let snapshot = owner.snapshot();
     let replay = owner.publish(value).expect("durable replay");
-    assert_ne!(replay.disposition, DefinitionPublicationDispositionV1::Appended);
+    assert_ne!(
+        replay.disposition,
+        DefinitionPublicationDispositionV1::Appended
+    );
     assert_eq!(replay.sequence, appended.sequence);
     assert_eq!(owner.snapshot(), snapshot);
-    assert_eq!(fs::read(&path).expect("unchanged complete snapshot"), before);
     assert_eq!(
-        DurableCellDefinitionOwnerV1::open(&path).expect("reopen").snapshot(),
+        fs::read(&path).expect("unchanged complete snapshot"),
+        before
+    );
+    assert_eq!(
+        DurableCellDefinitionOwnerV1::open(&path)
+            .expect("reopen")
+            .snapshot(),
         snapshot
     );
 }

@@ -442,7 +442,10 @@ impl DurableRunStartJournal {
         if self.poisoned {
             return Err(RunStartStoreError::Poisoned);
         }
-        Ok(self.by_run.get(run_id).and_then(|index| self.records.get(*index))
+        Ok(self
+            .by_run
+            .get(run_id)
+            .and_then(|index| self.records.get(*index))
             .and_then(|value| match &value.record {
                 StoredRunStartRecord::Run(_) => Some(RunStartAppendReceipt {
                     disposition: RunStartAppendDisposition::IdempotentReplay,

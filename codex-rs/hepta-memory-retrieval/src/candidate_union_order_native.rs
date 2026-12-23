@@ -60,7 +60,8 @@ fn order_scores(scores: impl ExactSizeIterator<Item = i64>) -> Result<Vec<usize>
 }
 
 fn decode_order(output: &[u8], count: usize) -> Result<Vec<usize>, RecallErrorV1> {
-    if count > MAX_GENERATION_BOUND_CANDIDATES || output.len() != HEADER_BYTES + count * WORD_BYTES {
+    if count > MAX_GENERATION_BOUND_CANDIDATES || output.len() != HEADER_BYTES + count * WORD_BYTES
+    {
         return Err(RecallErrorV1::NativeBoundary);
     }
     let word = |offset: usize| {

@@ -314,7 +314,12 @@ fn dataset_owner_state(
     writer: &LedgerWriter,
 ) -> Result<DatasetOwnerState, Box<dyn std::error::Error>> {
     let (ledger, witness) = writer.durable_bytes_for_test()?;
-    Ok((ledger, witness, writer.snapshot()?, writer.witness_frontier()?))
+    Ok((
+        ledger,
+        witness,
+        writer.snapshot()?,
+        writer.witness_frontier()?,
+    ))
 }
 
 #[test]

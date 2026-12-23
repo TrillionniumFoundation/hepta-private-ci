@@ -113,7 +113,10 @@ mod tests {
         let before = UNIX_EPOCH
             .checked_sub(Duration::from_micros(1))
             .unwrap_or_else(|| panic!("system time capacity"));
-        assert!(before < UNIX_EPOCH, "pre-epoch fixture must precede the epoch");
+        assert!(
+            before < UNIX_EPOCH,
+            "pre-epoch fixture must precede the epoch"
+        );
         assert_eq!(
             SelfEvolutionSelectionClockV1::from_system_time(before),
             Err(SelfEvolutionSelectionClockErrorV1::BeforeUnixEpoch)
