@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.ndu.torch-independent-artifact-audit-protocol.v1",
+  "status": "prospective_source_only_before_any_torch_qualification_result",
+  "scope": "Independent standard-library parsing, archive/source/input identity, complete saved-array arithmetic and logged-semantic classification. Never import Torch, NumPy, the candidate, physics, or differentiation implementations; never rerun trajectories, gradients, training or model selection.",
+  "scientific_closure_sha256": "16cbaa844f3f0e5dbcca39dd37b18a9a4be598e2a7703fa8813b9ef6d86eafb5",
+  "scientific_protocol_sha256": "8da19fd650166623fd74f9fd8b9c6252894d462c34be46836be282391a246ffd",
+  "inputs": {
+    "training": {
+      "bytes": 4002316,
+      "sha256": "f369c7e1c82fbb8168579fc35c79149ca24704c7b5c7a4d6997004027957f87f"
+    },
+    "original": {
+      "bytes": 9221712,
+      "sha256": "fb65bafe5905fddebe487cb5bf810bef3347a7f9381cd57ebefc4b0bec7f6264"
+    },
+    "torch_original": "Exact complete scientific ZIP and externally supplied SHA256; raw file is never rewritten or extracted over an input.",
+    "vjp_prerequisite": "Externally supplied exact approved independent-audit SHA, plus the saved passed receipt and fixed VJP closure identity. No prerequisite rerun.",
+    "output": "New directory only. Input ZIPs and source snapshots remain unchanged."
+  },
+  "coverage": {
+    "logical_npz_cases": 493,
+    "numerical": 96,
+    "finite_difference_baselines": 6,
+    "finite_difference_coordinates": 336,
+    "finite_difference_objectives": 1344,
+    "structure": 20,
+    "invalid": 35
+  },
+  "array_format": {
+    "parser": "Parse ZIP CRC/member sets and every NPY header with bounded ast.literal_eval, then primitive words with struct. Reject objects/structured dtypes, duplicate or unsafe names and byte-length mismatch.",
+    "identity": "Preserve exact dtype and shape including scalar shape(). Canonical C-order raw-word SHA must equal the EVIDENCE_INDEX record, in addition to complete NPZ file SHA. Retain signed zeros and NaN payload bytes in identity checks.",
+    "all_fields": "Every field of all 493 NPZ files is parsed and checked, including nonfinite operands in invalid-input cases. No unused or extra indexed case is accepted.",
+    "fortran_order": "If a supported primitive NPY is Fortran-contiguous, canonicalize its storage order for the producer's C-order raw-word hash without altering shape or values.",
+    "dataset": "Decode only old training x/id and frozen checkpoint arrays from the original two ZIPs. Targets, labels and held-out arrays are not decoded."
+  },
+  "numerical": {
+    "cases": "All six epoch-4 models x F64/F32 x batch 1/8 x steps 0/1/4/8.",
+    "tolerances": {
+      "float64": {
+        "atol": 2e-10,
+        "rtol": 2e-10
+      },
+      "float32": {
+        "atol": 2e-8,
+        "rtol": 9.5367431640625e-7
+      }
+    },
+    "rule": "Exact field shape/dtype and finite values first. Recompute each element of abs(candidate-reference)<=atol+rtol*abs(reference), using Python binary64 values for F32 comparison arithmetic.",
+    "bindings": "Every retained x/id prefix must match original input words after the loader's explicit F64 conversion. Body words must match the exact checkpoint after the stated storage cast. Cotangents follow the fixed dyadic rule. Saved hidden values are checked against the retained preactivation's tanh with the same storage profile.",
+    "encoder_limit": "Encoder matrix products that produced the saved preactivation are not rerun. Their frozen source, complete checkpoint bytes, input words and saved values are bound, with this limitation explicit.",
+    "zeros": "All saved reference external-input/U0 cotangents are exactly zero; all active body gradients at steps=0 are exactly zero."
+  },
+  "finite_difference": {
+    "models": "All six epoch-4 snapshots, first two rows, steps=4, F64.",
+    "coordinates": "Exactly 32 preactivation coordinates followed by bias_0(4), U_1(16), bias_1(4). No substitute coordinate or step.",
+    "steps": [
+      0.00002,
+      0.00001
+    ],
+    "objective": "Independently recompute each saved original-scalar readout/cotangent dot product from primitive words; the numerical objective itself never calls physics or backward.",
+    "objective_roundoff_check": "Compare math.fsum of binary64 products with saved scalar using 128*2^-52*max(1,sum(abs(products))). This is a prespecified arithmetic-reconstruction allowance for the at-most-32-term dot, not a change to derivative tolerances.",
+    "stencil": "After the objective scalar is independently checked, recompute both centered differences and Richardson from the original saved F64 scalars and the saved baseline analytic coordinate; this avoids magnifying harmless summation differences by 1/h.",
+    "limits": {
+      "centered": 0.000002,
+      "richardson": 5e-7
+    },
+    "perturbations": "Check exact one-coordinate +/-h changes, unchanged other preactivation/body words, legal body boxes, fixed seeds and the stored tanh relation.",
+    "branches": "Check all retained endpoint/stage branch masks are unchanged from the corresponding baseline, with exact shape and integer labels. Check lower/upper geometry b=-0.5/H=1.75. The physical small-series cutoff classification itself is not independently replayed."
+  },
+  "structure": {
+    "array_recomputable": [
+      "row1 hidden-gradient isolation",
+      "saved scalar/candidate comparisons",
+      "retained-graph cotangent linearity including F32 rounded addition",
+      "frozen-body hidden-gradient agreement",
+      "before/after numerical identity for add_(0)",
+      "projection clipping arithmetic",
+      "contiguous/noncontiguous saved-result agreement"
+    ],
+    "logged_only": [
+      "actual graph reuse and no accumulation",
+      "requires_grad and absent body gradients",
+      "autograd version increment/rejection",
+      "once_differentiable second-order rejection",
+      "device/engine identity rejection",
+      "object identity after projection",
+      "physical configuration restoration",
+      "actual timing and runtime state"
+    ],
+    "policy": "Check exact 20-case names and consistent recorded predicates/exception classes; label these as producer assertions wherever arrays cannot replay the operation."
+  },
+  "invalid": {
+    "cases": "17 predeclared invalid inputs in each dtype plus one finite-F64 to F32 overflow guard.",
+    "array_recomputable": "Check saved invalid shape/dtype/nonfinite/out-of-box preconditions and exact legal baseline/checkpoint bindings where present.",
+    "logged_only": "Meta-device, engine binding, live-physics restoration and actual exception semantics are recorded evidence; this reader does not execute or independently reproduce them."
+  },
+  "provenance": "Verify whole scientific ZIP and every bare FILE_MANIFEST entry, archived exact 22-file closure, original input hashes/manifests/checkpoints, source/input execution receipts, VJP prerequisite and any exact dependency receipt. Record independent arithmetic separately from recorded runtime predicates.",
+  "failure": "Preserve original artifacts and write explicit audit failures/partial findings. Never alter scientific thresholds, drop negative cases or convert missing evidence into PASS.",
+  "execution": "Only source writing, static AST/JSON checks and review until root freezes this audit closure. No Torch result, scientific NPZ or candidate is accessed while preparing the reader."
+}

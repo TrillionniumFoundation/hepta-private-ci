@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.ndu.torch-artifact-reader-source-peer-review.v1",
+  "status": "GO_for_source_logic_and_bindings_only",
+  "reviewer": "repo_audit",
+  "pre_execution": true,
+  "reviewed_source_manifest_sha256": "8782f890bfe93f414b9845d8d58a88784bf98d71acd3f7c33e35bf2de7fb8c3f",
+  "reviewed_sources": {
+    "TORCH_ARTIFACT_AUDIT_PROTOCOL.json": {
+      "bytes": 7431,
+      "sha256": "f6a703b6ca3e657a357725c15f46156e44cc6ce3b4e9842fdf4a442317d69da2"
+    },
+    "audit_torch_artifact.py": {
+      "bytes": 12712,
+      "sha256": "24c2ce66abf60d47ddd734e4af305ac89b21d3ff1b4719b1e47287b8edff8c14"
+    },
+    "torch_audit_bindings.py": {
+      "bytes": 10027,
+      "sha256": "693afa897e24305e19c01a8978f0f45e689d997d540996ebbce04365b98cb6ff"
+    },
+    "torch_audit_io.py": {
+      "bytes": 11703,
+      "sha256": "045c196beabd42bf0f4303ef58ad87dc2c8b00cc3f670c5fdb149b951eb47243"
+    },
+    "torch_audit_numerical.py": {
+      "bytes": 12239,
+      "sha256": "4f8f87d0641651dab79d069c43d9e65dd97c6a9748ecbee71ca1454f4bdd0398"
+    },
+    "torch_audit_structure.py": {
+      "bytes": 15225,
+      "sha256": "44312b1e1e7f8033aeeef416d8361d7f9a205c01a9738f21ef42adbf09f224fc"
+    }
+  },
+  "initially_reviewed_manifest_sha256": "72e624e5c2f6c7f0b8f881b4f3ff0044226e085480fc05f72ccff591a2200510",
+  "final_diff_reviewed": true,
+  "scope": {
+    "reader_executed": false,
+    "scientific_artifact_or_NPZ_read": false,
+    "Torch_NumPy_or_physics_imported": false,
+    "new_numerical_thresholds": false,
+    "scientific_qualification_pass_claimed": false
+  },
+  "reviewed_contracts": [
+    "Scalar shape () retains one primitive word; C-order raw identity preserves dtype, signed zero and NaN payload bytes.",
+    "F32 comparisons use exact represented F32 words promoted to binary64; cotangent/gradient addition repacks to F32 before comparison.",
+    "Whole original archives, all source/checkpoint identities and nested body fields match the frozen producer loader; body storage is F64 -> actual dtype -> F64.",
+    "Training x/id only: 1078 rows, the original 128-row fingerprint, and exact 8/4/2/1 prefixes; no target or held-out array decoding by this reader.",
+    "All 96 numeric cases, six FD baselines, 336 coordinate cases, 1344 scalar objectives, 20 structural cases and 35 rejection cases are explicitly consumed.",
+    "FD independently checks <=32-product scalar dot with its predeclared roundoff allowance, then uses saved original F64 objective values for centered differences and Richardson; no 1/h magnification of reconstruction roundoff.",
+    "FD coordinate/delta/body/seed and baseline-to-stencil branch labels are bound without replaying physics or claiming an independent small-series cutoff classification.",
+    "Structural raw arithmetic is separated from producer-recorded graph reuse, requires_grad, version counters, errors, layout and runtime state.",
+    "Final patch binds saved_version saved_before to the corresponding baseline tensor, checks retained latent layout, and checks original logged version-error predicates.",
+    "Final patch checks invalid-input recorded dtype/meta shape and absence of a successful unexpected_output."
+  ],
+  "limits": [
+    "Encoder matrix products, physical trajectories, scalar/VJP/Torch derivatives and runtime/ABI state are not rerun by the reader.",
+    "FD baseline candidate_latent has raw identity/layout/finite checks; no additional comparison with its scalar reference latent is claimed for that FD group.",
+    "Saved runtime predicates remain recorded evidence, even when their metadata and consistency are checked.",
+    "GO does not authorize or report a completed Torch qualification, natural-bank pilot, training or evaluation."
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "approved_vjp_prerequisite_sha256": "176eeb5a892130a5627bf5fa2c76774df68fff2a0ef005cfefce344726d7205c",
+  "completed": [
+    "Full manual source/protocol review; final six-file identities checked",
+    "Five Python modules parsed without imports or execution; each under 500 lines",
+    "Original input/checkpoint/qualified VJP prerequisite bindings and bounded non-extracting ZIP/NPY reader reviewed",
+    "All 493 cases consumed; dtype/shape/0-D/raw words preserved",
+    "Fixed comparison profiles; FD objective roundoff separated from derivative limits and original scalars used for stencil arithmetic",
+    "Source-only peer review and final change scope checked"
+  ],
+  "limitations": [
+    "Actual graph, version, device, engine, runtime and exception operations remain identified producer evidence",
+    "Saved version-test values must agree; saved_words_identical reports raw equality without assuming add_(0) preserves signed zero",
+    "FD baseline candidate latent is checked for identity/layout/finiteness; the separate 96 numerical cases supply reference/candidate comparisons"
+  ],
+  "not_executed": [
+    "Reader against scientific arrays",
+    "Torch/NumPy imports or any physical model",
+    "Torch qualification",
+    "Natural-media pilot/training/evaluation"
+  ],
+  "peer_review_sha256": "8561103e7930c3e24a923593cca212ae206f8f0c3001f7f459c33ab2b850051b",
+  "pre_execution": true,
+  "reviewed_files": {
+    "TORCH_ARTIFACT_AUDIT_PROTOCOL.json": {
+      "bytes": 7431,
+      "sha256": "f6a703b6ca3e657a357725c15f46156e44cc6ce3b4e9842fdf4a442317d69da2"
+    },
+    "audit_torch_artifact.py": {
+      "bytes": 12712,
+      "sha256": "24c2ce66abf60d47ddd734e4af305ac89b21d3ff1b4719b1e47287b8edff8c14"
+    },
+    "torch_audit_bindings.py": {
+      "bytes": 10027,
+      "sha256": "693afa897e24305e19c01a8978f0f45e689d997d540996ebbce04365b98cb6ff"
+    },
+    "torch_audit_io.py": {
+      "bytes": 11703,
+      "sha256": "045c196beabd42bf0f4303ef58ad87dc2c8b00cc3f670c5fdb149b951eb47243"
+    },
+    "torch_audit_numerical.py": {
+      "bytes": 12239,
+      "sha256": "4f8f87d0641651dab79d069c43d9e65dd97c6a9748ecbee71ca1454f4bdd0398"
+    },
+    "torch_audit_structure.py": {
+      "bytes": 15225,
+      "sha256": "44312b1e1e7f8033aeeef416d8361d7f9a205c01a9738f21ef42adbf09f224fc"
+    }
+  },
+  "reviewer": "root",
+  "schema": "hepta.ndu.torch-artifact-reader-root-source-review.v1",
+  "source_manifest_sha256": "8782f890bfe93f414b9845d8d58a88784bf98d71acd3f7c33e35bf2de7fb8c3f",
+  "status": "GO_for_frozen_source_only"
+}
