@@ -267,6 +267,7 @@ jobs:
           python3 hia/tests/test_artifact_fixture_policy.py
           python3 hia/tests/test_memory_fixture_policy.py
           python3 hia/tests/test_memory_owner_runtime.py
+          python3 hia/tests/test_memory_sqlite_owner_ci.py
           python3 hia/tests/test_cognitive_revision_cli.py
           python3 hia/tests/test_cognitive_revision_dependencies.py
           python3 hia/tests/test_validation_paths.py
@@ -386,6 +387,7 @@ jobs:
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-prerequisites-${{ github.run_id }}-${{ github.run_attempt }}.json
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/summary.json
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/sqlite-owned-resource-v7-evidence.tar.gz
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/sqlite-durable-session-v6.tar.gz
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/native-sqlite-owned-resource-v7-runtime-pretest.tar.gz
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/native-sqlite-owned-resource-v7-runtime-files.tar.gz
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/qualification-evidence.tar.gz
@@ -418,6 +420,7 @@ jobs:
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-prerequisites-${{ github.run_id }}-${{ github.run_attempt }}.json
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/summary.json
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/sqlite-owned-resource-v7-evidence.tar.gz
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/sqlite-durable-session-v6.tar.gz
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/native-sqlite-owned-resource-v7-runtime-pretest.tar.gz
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/native-sqlite-owned-resource-v7-runtime-files.tar.gz
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/runtime-fsync/probe.json

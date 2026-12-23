@@ -27,6 +27,36 @@ async fn closed_pool_before_begin_keeps_the_original_error_without_an_unknown_fe
 }
 
 #[tokio::test]
+async fn unpolled_close_retains_recovery_fence_without_shutdown_acknowledgement()
+-> Result<(), Box<dyn std::error::Error>> {
+    let temp = TempDir::new()?;
+    let owner = agent_id(/*suffix*/ 175);
+    let owner_layout = layout(&temp, &owner);
+    let store = CognitiveStore::open(&owner_layout).await?;
+    let pool = store.pool.clone();
+    let mut connection = pool.acquire().await?;
+
+    // Construct and cancel the close operation before its first poll.
+    drop(store.close());
+    sqlx::query("SELECT 1").execute(&mut *connection).await?;
+    let remained_fenced =
+        super::CognitiveStoreOpenGuard::acquire_exclusive(&owner_layout.cognitive_root()).is_err();
+
+    // Always finish the real SQLite worker, including on the old failing path.
+    connection.close().await?;
+    pool.close().await;
+    assert!(
+        remained_fenced,
+        "an unpolled close must not admit a recovered generation"
+    );
+    assert!(
+        super::CognitiveStoreOpenGuard::acquire_exclusive(&owner_layout.cognitive_root()).is_err(),
+        "separate pool cleanup cannot acknowledge the cancelled close owner"
+    );
+    Ok(())
+}
+
+#[tokio::test]
 async fn cancelled_close_retains_recovery_fence_until_checked_out_connection_closes()
 -> Result<(), Box<dyn std::error::Error>> {
     let temp = TempDir::new()?;
