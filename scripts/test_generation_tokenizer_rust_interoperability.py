@@ -3,6 +3,7 @@
 The test-only causal BPE vocabulary has an independent merge oracle. A missing
 built Rust executable is a failure. This does not qualify a production model.
 """
+
 import argparse
 import importlib.util
 import json
@@ -15,8 +16,10 @@ import sys
 import tempfile
 import time
 
-SPEC = importlib.util.spec_from_file_location("generation_rust_fixture",
-    Path(__file__).with_name("test_generation_tokenizer_artifact.py"))
+SPEC = importlib.util.spec_from_file_location(
+    "generation_rust_fixture",
+    Path(__file__).with_name("test_generation_tokenizer_artifact.py"),
+)
 FIXTURE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(FIXTURE)
 OWNER = FIXTURE.OWNER
@@ -28,30 +31,54 @@ def one_case(args, directory, mutation):
     manifest, _, vocabulary = FIXTURE.fixture(artifact)
     scripts = directory / "scripts"
     scripts.mkdir()
-    for name in ("generation_tokenizer_artifact.py", "exact_tokenizer_artifact.py", "exact_tokenizer_pins.json"):
+    for name in (
+        "generation_tokenizer_artifact.py",
+        "exact_tokenizer_artifact.py",
+        "exact_tokenizer_pins.json",
+    ):
         shutil.copyfile(Path(__file__).with_name(name), scripts / name)
     runtime = args.runtime_root
     if mutation == "runtime":
         runtime = directory / "runtime"
         shutil.copytree(args.runtime_root, runtime)
-    payloads = ["ab", "a", "b", "é你好", 'a\0b\n\\"', "ab" * 602,
-                OWNER.canonical({"model": "synthetic-causal-bpe", "input": "ab 你好"}).decode()]
-    cases = [{"payload": text, "expected_tokens": len(FIXTURE.oracle_ids(text, vocabulary))}
-             for text in payloads]
+    payloads = [
+        "ab",
+        "a",
+        "b",
+        "é你好",
+        'a\0b\n\\"',
+        "ab" * 602,
+        OWNER.canonical({"model": "synthetic-causal-bpe", "input": "ab 你好"}).decode(),
+    ]
+    cases = [
+        {"payload": text, "expected_tokens": len(FIXTURE.oracle_ids(text, vocabulary))}
+        for text in payloads
+    ]
     python = Path(sys.executable).resolve()
-    config = {"python": str(python), "python_sha256": OWNER.digest(python.read_bytes()),
-        "producer": str(scripts / "generation_tokenizer_artifact.py"), "runtime_root": str(runtime),
-        "artifact_root": str(artifact), "manifest": str(manifest),
+    config = {
+        "python": str(python),
+        "python_sha256": OWNER.digest(python.read_bytes()),
+        "producer": str(scripts / "generation_tokenizer_artifact.py"),
+        "runtime_root": str(runtime),
+        "artifact_root": str(artifact),
+        "manifest": str(manifest),
         "manifest_sha256": OWNER.digest(manifest.read_bytes()),
         "profile_sha256": OWNER.digest(OWNER.canonical(OWNER.PROFILE)),
-        "attempt_id": "actual-private-qualification-attempt", "mode": "mutation" if mutation else "positive",
-        "cases": cases}
+        "attempt_id": "actual-private-qualification-attempt",
+        "mode": "mutation" if mutation else "positive",
+        "cases": cases,
+    }
     path = directory / "rust-input.json"
     path.write_bytes(OWNER.canonical(config))
     command = [str(args.rust_probe), str(path)]
-    process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE, start_new_session=True,
-        env={"TOKENIZERS_PARALLELISM": "false", "HF_HUB_OFFLINE": "1"})
+    process = subprocess.Popen(
+        command,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        start_new_session=True,
+        env={"TOKENIZERS_PARALLELISM": "false", "HF_HUB_OFFLINE": "1"},
+    )
     for pipe in (process.stdin, process.stdout, process.stderr):
         os.set_blocking(pipe.fileno(), False)
     deadline = time.monotonic() + 40
@@ -67,25 +94,38 @@ def one_case(args, directory, mutation):
                 except BlockingIOError:
                     continue
                 if len(buffer) + len(block) > 16 * 1024:
-                    raise ValueError("Rust adapter qualification output exceeded its bound")
+                    raise ValueError(
+                        "Rust adapter qualification output exceeded its bound"
+                    )
                 buffer.extend(block)
                 progress |= bool(block)
             if errors:
                 raise ValueError(errors.decode("utf-8", errors="replace"))
             if mutation and not changed and b"\n" in output:
                 first, remainder = output.split(b"\n", 1)
-                assert json.loads(first) == {"phase": "prepared", "qualified_production_model": False}
+                assert json.loads(first) == {
+                    "phase": "prepared",
+                    "qualified_production_model": False,
+                }
                 output = bytearray(remainder)
-                target = {"asset": artifact / "tokenizer.json", "manifest": manifest,
-                          "producer": scripts / "generation_tokenizer_artifact.py",
-                          "runtime": runtime / "tokenizers" / "__init__.py"}[mutation]
+                target = {
+                    "asset": artifact / "tokenizer.json",
+                    "manifest": manifest,
+                    "producer": scripts / "generation_tokenizer_artifact.py",
+                    "runtime": runtime / "tokenizers" / "__init__.py",
+                }[mutation]
                 target.write_bytes(target.read_bytes() + b" ")
                 assert os.write(process.stdin.fileno(), b"1") == 1
                 changed = True
-            ended = os.waitid(os.P_PID, process.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT)
+            ended = os.waitid(
+                os.P_PID, process.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT
+            )
             if ended is not None:
                 # All output is tiny, but still drain after observing exit.
-                for pipe, buffer in ((process.stdout, output), (process.stderr, errors)):
+                for pipe, buffer in (
+                    (process.stdout, output),
+                    (process.stderr, errors),
+                ):
                     while True:
                         try:
                             block = os.read(pipe.fileno(), 4096)
@@ -94,7 +134,9 @@ def one_case(args, directory, mutation):
                         if not block:
                             break
                         if len(buffer) + len(block) > 16 * 1024:
-                            raise ValueError("Rust adapter terminal output exceeded its bound")
+                            raise ValueError(
+                                "Rust adapter terminal output exceeded its bound"
+                            )
                         buffer.extend(block)
                 break
             if not progress:
@@ -126,11 +168,20 @@ def one_case(args, directory, mutation):
     else:
         assert len(result["cases"]) == len(cases)
         for actual, expected in zip(result["cases"], cases, strict=True):
-            assert actual == {"payload_sha256": OWNER.digest(expected["payload"].encode()),
+            assert actual == {
+                "payload_sha256": OWNER.digest(expected["payload"].encode()),
                 "payload_bytes": len(expected["payload"].encode()),
-                "context_tokens": expected["expected_tokens"], "provider_tokens": expected["expected_tokens"]}
-    return {"mutation": mutation, "actual_argv": command, "result": result,
-            "rust_leader_reaped": True, "rust_group_absent": absent, "returncode": status}
+                "context_tokens": expected["expected_tokens"],
+                "provider_tokens": expected["expected_tokens"],
+            }
+    return {
+        "mutation": mutation,
+        "actual_argv": command,
+        "result": result,
+        "rust_leader_reaped": True,
+        "rust_group_absent": absent,
+        "returncode": status,
+    }
 
 
 def main():
@@ -138,20 +189,38 @@ def main():
     parser.add_argument("--runtime-root", type=Path, required=True)
     parser.add_argument("--rust-probe", type=Path, required=True)
     args = parser.parse_args()
-    if not all(path.is_absolute() and path.exists() for path in (args.runtime_root, args.rust_probe)):
-        raise ValueError("actual absolute pinned runtime and built Rust executable required")
+    if not all(
+        path.is_absolute() and path.exists()
+        for path in (args.runtime_root, args.rust_probe)
+    ):
+        raise ValueError(
+            "actual absolute pinned runtime and built Rust executable required"
+        )
     observations = []
-    with tempfile.TemporaryDirectory(prefix="hepta-generation-rust-interoperation-") as temporary:
+    with tempfile.TemporaryDirectory(
+        prefix="hepta-generation-rust-interoperation-"
+    ) as temporary:
         for mutation in (None, "asset", "manifest", "producer", "runtime"):
             directory = Path(temporary).resolve() / (mutation or "positive")
             directory.mkdir()
             observations.append(one_case(args, directory, mutation))
-    print(json.dumps({"schema": "hepta.generation-tokenizer-rust-real-engine-qualification.v1",
-        "passed_functional": True, "case_count": len(observations), "observations": observations,
-        "rust_probe_sha256": OWNER.digest(args.rust_probe.read_bytes()),
-        "host": {"uname": list(os.uname()), "python": sys.version}, "skip_count": 0,
-        "production_model_binding_qualified": False, "actual_memory_consumer_qualified": False},
-        indent=2, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "schema": "hepta.generation-tokenizer-rust-real-engine-qualification.v1",
+                "passed_functional": True,
+                "case_count": len(observations),
+                "observations": observations,
+                "rust_probe_sha256": OWNER.digest(args.rust_probe.read_bytes()),
+                "host": {"uname": list(os.uname()), "python": sys.version},
+                "skip_count": 0,
+                "production_model_binding_qualified": False,
+                "actual_memory_consumer_qualified": False,
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

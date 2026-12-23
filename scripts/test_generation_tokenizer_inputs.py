@@ -1,4 +1,5 @@
 """Actual physical-input checks, including the regular-to-FIFO open window."""
+
 import importlib.util
 import os
 from pathlib import Path
@@ -7,8 +8,10 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-SPEC = importlib.util.spec_from_file_location("generation_descriptor_target",
-    Path(__file__).with_name("generation_tokenizer_artifact.py"))
+SPEC = importlib.util.spec_from_file_location(
+    "generation_descriptor_target",
+    Path(__file__).with_name("generation_tokenizer_artifact.py"),
+)
 OWNER = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(OWNER)
 
@@ -38,7 +41,9 @@ class PhysicalInputTests(unittest.TestCase):
         self.assertEqual(original, self.bytes)
         self.assertEqual(identity, OWNER.physical_identity(self.path.lstat()))
         custody = OWNER.PhysicalInputs()
-        self.assertEqual(custody.read(self.path, len(self.bytes), self.expected), self.bytes)
+        self.assertEqual(
+            custody.read(self.path, len(self.bytes), self.expected), self.bytes
+        )
         custody.verify()
 
     def test_existing_fifo_directory_and_symlink_refuse(self):
@@ -59,7 +64,10 @@ class PhysicalInputTests(unittest.TestCase):
             return original_open(path, flags, *args, **kwargs)
 
         signal.alarm(3)
-        with patch.object(OWNER.os, "open", side_effect=raced), self.assertRaisesRegex(ValueError, "descriptor changed"):
+        with (
+            patch.object(OWNER.os, "open", side_effect=raced),
+            self.assertRaisesRegex(ValueError, "descriptor changed"),
+        ):
             self.read()
 
     def test_symlink_replacement_between_observation_and_open_is_not_followed(self):
@@ -72,7 +80,10 @@ class PhysicalInputTests(unittest.TestCase):
             return original_open(path, flags, *args, **kwargs)
 
         signal.alarm(3)
-        with patch.object(OWNER.os, "open", side_effect=raced), self.assertRaises(OSError):
+        with (
+            patch.object(OWNER.os, "open", side_effect=raced),
+            self.assertRaises(OSError),
+        ):
             self.read()
 
     def test_same_bytes_do_not_replace_original_inode(self):
