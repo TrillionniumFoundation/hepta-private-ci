@@ -1,0 +1,114 @@
+{
+  "actual_kernels": [
+    "schedule initialization/phase binding",
+    "retained proposal and decision chain",
+    "exact original CE improvement gate",
+    "serialized batch API"
+  ],
+  "checks": 15,
+  "elapsed_seconds": 1.005221243000051,
+  "error": null,
+  "mocked_kernels": [
+    "checkpoint/gradient numerical validators",
+    "media/interval batch validator",
+    "bank loader/access validator"
+  ],
+  "natural_bank_or_outputs_read": false,
+  "passed": true,
+  "producer_or_ML_imported": false,
+  "python": "3.12.16",
+  "results": [
+    {
+      "case": "all_three_arms_four_round_retained_chain_and_first_eval_after_round_four",
+      "passed": true
+    },
+    {
+      "case": "train_only_zero_update_pilot_exact_interface_and_no_eval_load",
+      "passed": true
+    },
+    {
+      "case": "pilot_cannot_retain_a_posttraining_eval_oracle",
+      "passed": true
+    },
+    {
+      "case": "formal_initial_checkpoint_must_match_external_pilot_seal",
+      "passed": true
+    },
+    {
+      "case": "base_parameter_prefix_hash_independently_bound",
+      "passed": true
+    },
+    {
+      "case": "rejected_second_proposal_cannot_become_third_round_start",
+      "passed": true
+    },
+    {
+      "case": "third_round_gate_compares_last_retained_interval_not_last_rejected_proposal",
+      "passed": true
+    },
+    {
+      "case": "evaluation_selection_claim_cannot_enter_training_decision",
+      "passed": true
+    },
+    {
+      "case": "final_checkpoint_cannot_name_a_rejected_candidate",
+      "passed": true
+    },
+    {
+      "case": "all_24_saved_fixed_body_words_remain_identical",
+      "passed": true
+    },
+    {
+      "case": "actual_phase_row_count_matches_architecture_arm",
+      "passed": true
+    },
+    {
+      "case": "proposal_metadata_cannot_rewrite_saved_full_gradient_metadata",
+      "passed": true
+    },
+    {
+      "case": "projection_count_cannot_exceed_full_recorded_block",
+      "passed": true
+    },
+    {
+      "case": "top_level_round_order_must_match_all_four_original_decision_files",
+      "passed": true
+    },
+    {
+      "case": "no_scientific_or_producer_import_and_no_natural_input_access",
+      "passed": true
+    }
+  ],
+  "schema": "natural-phase-independent-schedule-interface-qualification-v1",
+  "scope": "Synthetic reader orchestration only; no neural model, numerical checkpoint qualification, media audit or training.",
+  "sources": {
+    "audit_batches.py": {
+      "bytes": 10418,
+      "sha256": "722451d75eb0a1e588307a54b521b995b9cfa7fa57caafafcd8a93a0db01cd9c"
+    },
+    "audit_bundle.py": {
+      "bytes": 10748,
+      "sha256": "3972d948775e5362c1c4af2ffd3320eb5a91a154f378f1454e0f6eb5532b5c3b"
+    },
+    "audit_codec.py": {
+      "bytes": 9973,
+      "sha256": "f6c0107008610a3a7bfd5292869ca421ee90c88770f0926dd031502fcf6feedb"
+    },
+    "audit_interval.py": {
+      "bytes": 4566,
+      "sha256": "404eb90c9949297d47d3002fbdfea126726c963258cc60a30a1915127d11f651"
+    },
+    "audit_schedule.py": {
+      "bytes": 12047,
+      "sha256": "22f2c980231f3d124debf4eb6c34ae95d82c6a5b331b7235426429d11ed0368f"
+    },
+    "audit_tree.py": {
+      "bytes": 12398,
+      "sha256": "187981c9bf12e500707d1db6eadb134ea1e73f59c6ab280569934894b2bae6da"
+    },
+    "qualify_schedule_interfaces.py": {
+      "bytes": 14991,
+      "sha256": "76e4d0f21c29598371ff3a97fad829a9ac1396ede73d5b8d226db2ec0259ded1"
+    }
+  }
+}
