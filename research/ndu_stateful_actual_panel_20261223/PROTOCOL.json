@@ -1,0 +1,68 @@
+{
+  "schema": "stateful-actual-fixed-panel-protocol-v1",
+  "source_only": true,
+  "actual_parent_commit": "cd166db8a1c78668a035a2f52241d38a07f0a806",
+  "actual_parent_manifest_sha256": "6ff0e711709c3c384a416237fa0b55e093b72b26635897a502876ca03d4999f3",
+  "contexts": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "stages": [
+    "before",
+    "after"
+  ],
+  "call": "run_actual_panel(stage,model,body,projection,embeddings,masks,target_payloads,prices,store,progress=optional_dict)",
+  "stage_order": "All eight complete actual trees and their original files precede any target scoring within this call.",
+  "prices": {
+    "initial": 0.125,
+    "transition": 0.03125,
+    "emission": [
+      0.015625,
+      0.03125,
+      0.03125,
+      0.0625
+    ],
+    "stop": 0.00390625,
+    "scope": "Explicit fixed terminal-equivalent research prices, not measured running cost."
+  },
+  "per_stage": {
+    "trees": 8,
+    "original_payloads": 608,
+    "generation_metadata": 8,
+    "diagonal_scores": 8,
+    "whole_leaf_pairing_records": 64,
+    "panel_summary": 1,
+    "files": 689,
+    "raw_cap_bytes": 33554432,
+    "pairing_record_cap_bytes": 131072,
+    "content_matrix_cells": 320,
+    "leaf_target_pairs": 4672,
+    "payload_quality_calls": 4864,
+    "joint_quality_calls": 4672,
+    "target_decode_calls": 256
+  },
+  "whole_two_stage": {
+    "files": 1378,
+    "cells": 640,
+    "leaf_target_pairs": 9344
+  },
+  "retention": "Each supplied create-only write is checked before acceptance; writer/transport owns durable prefix, complete exceptions, source/input before-after identity and terminal completion. This caller does not suppress failures.",
+  "scope": {
+    "raw_original_codec_quality": true,
+    "normalized_training_proxy": false,
+    "CE_here": false,
+    "evaluation_inputs": false,
+    "model_selection": false,
+    "optimization_calls": 0,
+    "source_parent_unchanged": true,
+    "old_qualification_inherited": false,
+    "prior_input_independent_quality_baseline_reused_as_training_score": false
+  },
+  "qualification_status": "No import, execution, new data read or model call performed by materializing this candidate."
+}

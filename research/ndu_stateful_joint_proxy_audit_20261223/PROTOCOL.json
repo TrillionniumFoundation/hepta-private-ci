@@ -1,0 +1,51 @@
+{
+  "schema": "stateful-normalized-proxy-saved-reader-protocol-v2",
+  "status": "source_only_not_executed",
+  "producer_commit": "185d1384ab4e639d5d942301bb061aecc5fab003",
+  "producer_manifest_sha256": "35bbe799e3b18880dbd6516020cae1395a812e5bc31e656b97aef1f7e41f092c",
+  "api": "audit_proxy(bundle, decoded_targets)",
+  "inputs": {
+    "bundle": "Admitted bundle.read(relative_name) returns complete original bytes",
+    "decoded_targets": "Eight ordered train8..15 rows of four independently decoded (True, integer values, ok) triples; caller binds the input originals and codec hashes.",
+    "prefixes": [
+      "train",
+      "train_after"
+    ],
+    "calibration": "train/targets only, same original panel after"
+  },
+  "checks": {
+    "complete_raw_heads": 1216,
+    "all_target_loss_q_cells": 9728,
+    "terminal_values": 1168,
+    "recursive_slots_per_tree": 315,
+    "conditional_nodes_per_tree": 9,
+    "summary_objective_and_after_differences": true,
+    "scores": "exp(-loss/b); corrected1/4+3*q_correct/4-mean_wrong/4; G=sum/8+min/2",
+    "prices": "initial1/8, transition1/32, emissions(1/64,1/32,1/32,1/16), STOP1/256",
+    "risk": "kappa=gamma=beta=1,c=0"
+  },
+  "numeric_gate": {
+    "absolute": 2e-11,
+    "relative": 2e-10,
+    "scope": "Frozen stdlib versus saved F64 consistency, not total rounding enclosure",
+    "exact": "Full file/array identity, dtype/shape/namespace, finite words, topology, slot binding and new dyadic prices",
+    "reduction": "math.fsum and stable logsumexp, category maximum differences retained"
+  },
+  "exclusions": [
+    "No Torch/NumPy/model/backend imports or new forward/VJP",
+    "No actual codec emission or raw-codec quality/count16 claim",
+    "No nonlinear phase/head/projection replay",
+    "Parameter and saved-gradient checks belong to the separate reader"
+  ],
+  "privacy": "Target values and complete pairing matrices remain private; public results select aggregates.",
+  "source_history": {
+    "v1_sha256": "113b701f41913e6eceae360dd04df8ef1404b1720f9587670da208e21ee22e11",
+    "v1_executed": false,
+    "v2_changes": [
+      "Reject nonfinite decimal JSON via parse_float",
+      "Bind final SUMMARY and independently recompute every after difference",
+      "Clarify saved-record-only report flag"
+    ],
+    "mathematical_gate_unchanged": true
+  }
+}
