@@ -1,0 +1,180 @@
+{
+  "schema": "stateful-saved-audit-protocol-v1",
+  "status": "source-frozen-before-actual-readback",
+  "inputs": {
+    "request_schema": "stateful-saved-audit-request-v1",
+    "fields": [
+      "schema",
+      "reader_source_manifest_sha256",
+      "archive",
+      "configuration",
+      "build",
+      "execution_source_manifest",
+      "native_collection",
+      "output"
+    ],
+    "source_manifest_supplied_with_cli": true,
+    "complete_archive_external_SHA_required": true,
+    "config_build_execution_source_native_collection_each_external_size_SHA": true,
+    "head8": {
+      "bytes": 3308588,
+      "sha256": "90fab334794c9dbfae2b1eaf8d64fd97497cd14ca6c615a53686ac18d24b6654"
+    },
+    "train_input_zip": {
+      "bytes": 580684,
+      "sha256": "6689b628aed6014f15ddccbf28e14f233549e1dda772d32f721fb1db87f7046d"
+    },
+    "contexts": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "evaluation_payload_reads": 0
+  },
+  "exact_layout": {
+    "science_files": 1585,
+    "soft_files": 201,
+    "actual_files": 1378,
+    "integration_files": 6,
+    "binary_files": 78,
+    "binary_bytes": 103043248,
+    "full_parameter_blocks": 22,
+    "active_gradient_blocks_each": 18,
+    "gradient_coordinates_each": 825228,
+    "unused_flow_coordinates": 1968,
+    "actual_stages": [
+      "before",
+      "after"
+    ],
+    "trees": 16,
+    "payload_occurrences": 1216,
+    "terminal_leaves": 1168,
+    "all_pairing_cells": 640,
+    "leaf_target_pairs": 9344,
+    "matched_policy_occurrences": 72
+  },
+  "audit_order": [
+    "complete archive namespace/CRC/SHA",
+    "all source/config/native-before/environment provenance",
+    "fixed37 input members hash before target decoding",
+    "complete parameters/gradients/one update words",
+    "all78 arrays including intermediate/feedback gradients",
+    "independent normalized proxy before/after",
+    "integration records",
+    "all actual before and after raw codec laws",
+    "paired content and count/policy differences",
+    "complete source/input post-identities",
+    "pending result then complete manifest and terminal"
+  ],
+  "numeric_profiles": {
+    "exact": [
+      "bytes/hashes/layout/offset/finite",
+      "F32 and F64 full word identities",
+      "positive count16 largest-remainder law",
+      "all path masses with denominator1024",
+      "original independent decoded codec quality and per-leaf joint mean/min",
+      "whole fixed dyadic research path charges",
+      "8x8 matrices and D-U=7*(D-B)/8",
+      "F64 multiply then add then clamp then original-dtype cast of the saved gradient"
+    ],
+    "same_graph_gradient": {
+      "component": "1e-10 + 2e-6 * max(abs(a),abs(b))",
+      "block_l2": "1e-11 + 2e-6 * max(norm(a),norm(b))",
+      "original_thresholds_unchanged": true
+    },
+    "saved_reduction_metadata": {
+      "absolute_bound": "16*(n+16)*2^-52*max(1,abs(original),abs(reference))",
+      "scope": "Record consistency only; no VJP reconstruction or scientific threshold relaxation."
+    },
+    "held_projection": {
+      "bound": "512*2^-52*max(1,sum(abs(exact Fraction products))+abs(bias))",
+      "reference": "exact rational dot converted once to F64, then stdlib tanh",
+      "scope": "Fixed engineering saved-word consistency; not a certified libm envelope."
+    },
+    "normalized_proxy": {
+      "absolute": 2e-11,
+      "relative": 2e-10,
+      "source_sha256": "32bab652cf973379fba8b04e56249bd9392bae357f0518431f0bd1c0fcb88613",
+      "unchanged": true
+    },
+    "actual_CE": {
+      "kappa": 1,
+      "c0": 0,
+      "c1": 0,
+      "gamma": 1,
+      "beta": 1,
+      "formula": "-log(sum(p_l*exp(-R_l)))",
+      "method": "unquantized exact Fraction rewards converted once to F64; centered exp/log plus math.fsum",
+      "conditional_and_pooled_reported_separately": true,
+      "Q32": false,
+      "strict_outward_interval": false
+    },
+    "JSON": "Reject duplicate keys, NaN/Infinity constants and finite-token overflow such as 1e999."
+  },
+  "prices": {
+    "initial": 0.125,
+    "transition": 0.03125,
+    "emission": [
+      0.015625,
+      0.03125,
+      0.03125,
+      0.0625
+    ],
+    "stop": 0.00390625,
+    "scope": "Fixed whole-path terminal-equivalent research units, not measured compute."
+  },
+  "policy_diagnostics": {
+    "histograms": [
+      "five-action count delta vector",
+      "number of changed action counts",
+      "count L1"
+    ],
+    "continuous": "F32 represented probability differences and exact normalized represented TV",
+    "tie_scope": "A uniform count16 residual tie reassignment does not by itself prove learned conditional control.",
+    "matching": "Fixed context and occurrence path; physical state/history need not remain identical."
+  },
+  "retention": {
+    "create_only": true,
+    "whole_archive_max_bytes": 100663296,
+    "whole_original_raw_max_bytes": 251658240,
+    "whole_original_files_max": 4096,
+    "original_single_file_max_bytes": 4194304,
+    "audit_output_max_bytes": 16777216,
+    "audit_output_files_max": 96,
+    "audit_output_single_file_max_bytes": 4194304,
+    "full_trace_and_prefix_retained": true,
+    "finalization_failure_override": true,
+    "actual_native_exit_zero_required_separately": true
+  },
+  "execution": {
+    "source_only_until_root_review": true,
+    "planned_once_saved_only_seconds": 600,
+    "memory_max_bytes": 2147483648,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "completion_byte_gate_seconds": 120,
+    "completion_byte_gate_memory_max_bytes": 536870912,
+    "retry": false,
+    "ML_imports": false,
+    "producer_imports": false,
+    "new_model_calls": 0,
+    "new_gradient_calls": 0,
+    "new_optimizer_calls": 0,
+    "new_qualifications": 0,
+    "old_qualification_repeated": false
+  },
+  "claim_limits": [
+    "No neural/ODE/head/policy/VJP replay.",
+    "Actual raw-head tensors are unsaved: their metadata is bound, not independently inferred.",
+    "Full intermediate cotangent words/layout/finite are checked, but not their derivatives.",
+    "Saved live alias/requires_grad and generation-before-score claims remain source/record evidence.",
+    "Native30, stopped exit, after-attestation and two-copy transport gate are linked, not independently recollected.",
+    "Actual original codec q/G and normalized raw-head proxy are different metrics.",
+    "No semantic/generalization/global-optimality or improvement guarantee."
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "stateful-saved-reader-v2-delta-source-peer-v1",
+  "reviewer": "ndu_portfolio_theory",
+  "decision": "GO: no blocking mathematical or API issue found.",
+  "manifest": {
+    "bytes": 3473,
+    "sha256": "1b4ffd1c4e11f69d17d39608153b6fd1be62c12837f37c310fc17cd9f4a1ff70"
+  },
+  "reviewed": [
+    {
+      "path": "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/stateful_saved_reader_source_v2/research/ndu_stateful_saved_audit_20261223/audit_soft_structure.py",
+      "bytes": 12333,
+      "sha256": "82f20927377717f028bb73b6a6257e00617c648b23a462e58cec7a9aeef3edaf"
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/stateful_saved_reader_source_v2/research/ndu_stateful_saved_audit_20261223/audit_integration.py",
+      "bytes": 6718,
+      "sha256": "93df1320e9d893fd83a42e372c3d9414bf6f9f41786421a66c067411bb360d23"
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/stateful_saved_reader_source_v2/research/ndu_stateful_saved_audit_20261223/audit_words.py",
+      "bytes": 9930,
+      "sha256": "a765c0ba57445bdc88cb0700be992ece3d582eeef8a12a2de8f4cc9c6f241d04"
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/stateful_saved_reader_source_v2/research/ndu_stateful_saved_audit_20261223/audit_parameters.py",
+      "bytes": 14758,
+      "sha256": "59f1efd282239e50f09a4132f825811ffbe3b6264d4dfbfa40ed0695170ea982"
+    }
+  ],
+  "prior_review": {
+    "path": "STATEFUL_SAVED_READER_SEVEN_SOURCE_PEER_NDU.v1.private.json",
+    "sha256": "0db24f72eb4f138a6501f99ea299c5f4d033edfe1e077b6a5ea99f6e2947cf6e"
+  },
+  "delta_findings": [
+    "audit_words adds only finite parse_float; decimal overflow is now rejected, with original parse_constant and duplicate-key guards retained.",
+    "audit_parameters adds only the full22-block before/after identity maps to its returned summary. Gradient gates, norm handling and exact update arithmetic are unchanged.",
+    "audit_soft_structure matches all201 prescribed names and all78 complete binary files/103043248 bytes, including scalar shape[] and actual raw-head gradient dtypes.",
+    "The410 intermediate-array order and dimensions match frozen tracked_tensors/save_intermediate_gradients. Each16-word feedback partial equals features cotangent slice[21:37] exactly.",
+    "All8-target calibration words and target identities are reused, and all22 after parameters bind the retained single proposal.",
+    "Soft physical readouts, all44 feature words, held-input consistency and complete graph/calibration/summary links match the frozen producer; no physics or feedback decoder replay is claimed.",
+    "audit_integration exactly matches the six runtime_adapter records, full22 construction/restore/postcheck, seven one-time phase records and four original summary identities.",
+    "Chronology, live tensor storage and requires_grad claims remain clearly labeled as saved/source evidence rather than runtime re-enactment."
+  ],
+  "bindings": {
+    "joint_manifest": "35bbe799e3b18880dbd6516020cae1395a812e5bc31e656b97aef1f7e41f092c",
+    "runtime_adapter": "3190f51705226acb6797def695310e4a02a97bfddb1b4fa760f48d48ac6c4405",
+    "proxy_reader": "32bab652cf973379fba8b04e56249bd9392bae357f0518431f0bd1c0fcb88613"
+  },
+  "execution": {
+    "candidate_imports": 0,
+    "tests": 0,
+    "qualifications": 0,
+    "model_or_gradient_runs": 0,
+    "numerical_results_read": 0
+  },
+  "scope": "Focused final source delta/API review. Root separately reviews main/archive/execution and complete output gates; this is not a numerical run or independent VJP."
+}
