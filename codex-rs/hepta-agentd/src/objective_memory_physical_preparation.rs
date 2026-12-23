@@ -26,7 +26,9 @@ struct CancelPreparationOnDrop {
 
 impl Drop for CancelPreparationOnDrop {
     fn drop(&mut self) {
-        if self.armed { self.cancelled.store(true, Ordering::SeqCst); }
+        if self.armed {
+            self.cancelled.store(true, Ordering::SeqCst);
+        }
     }
 }
 
@@ -39,34 +41,57 @@ pub(super) async fn prepare<A: AgentdMemoryPhysicalAdaptersV1 + 'static>(
     StableId::new(request.attempt_id).map_err(invalid)?;
     let started = Instant::now();
     let now = source_now(source)?;
-    let deadline_unix_ms = source.expected.record().admission.deadline_unix_micros
-        .checked_add(999).map(|deadline| deadline / 1_000)
+    let deadline_unix_ms = source
+        .expected
+        .record()
+        .admission
+        .deadline_unix_micros
+        .checked_add(999)
+        .map(|deadline| deadline / 1_000)
         .ok_or_else(|| invalid("original signed Objective preparation deadline overflowed"))?;
-    let remaining = deadline_unix_ms.checked_sub(now).filter(|remaining| *remaining > 0)
+    let remaining = deadline_unix_ms
+        .checked_sub(now)
+        .filter(|remaining| *remaining > 0)
         .ok_or_else(|| invalid("original signed Objective expired before attempt preparation"))?;
-    let deadline = started.checked_add(Duration::from_millis(remaining))
+    let deadline = started
+        .checked_add(Duration::from_millis(remaining))
         .ok_or_else(|| invalid("original monotonic preparation deadline overflowed"))?;
     let mut cancellation = CancelPreparationOnDrop {
-        cancelled: Arc::new(AtomicBool::new(false)), armed: true,
+        cancelled: Arc::new(AtomicBool::new(false)),
+        armed: true,
     };
     // A blocking worker must receive these actual bounds in spawn_blocking;
     // timeout_at alone cannot preempt synchronous code or stop that worker.
     // Its own CPU/memory/process bounds remain the worker owner's obligation.
     let future = template.prepare_for_physical_attempt(
-        request, deadline.into_std(), Arc::clone(&cancellation.cancelled),
+        request,
+        deadline.into_std(),
+        Arc::clone(&cancellation.cancelled),
     );
-    let prepared = tokio::time::timeout_at(deadline, future).await
-        .map_err(|_| invalid("attempt preparation exceeded the original signed Objective deadline"))?
+    let prepared = tokio::time::timeout_at(deadline, future)
+        .await
+        .map_err(|_| {
+            invalid("attempt preparation exceeded the original signed Objective deadline")
+        })?
         .map_err(policy_error)?;
     if Instant::now() >= deadline {
-        return Err(invalid("attempt preparation finished after the original monotonic deadline"));
+        return Err(invalid(
+            "attempt preparation finished after the original monotonic deadline",
+        ));
     }
     prepared.require_ready_for_physical_attempt(request.attempt_id, configuration)?;
-    configuration.revalidate_for_request(request.provider_id, request.model, Some(request.request_kind))
+    configuration
+        .revalidate_for_request(
+            request.provider_id,
+            request.model,
+            Some(request.request_kind),
+        )
         .map_err(policy_error)?;
     source_now(source)?;
     if Instant::now() >= deadline {
-        return Err(invalid("attempt preparation owner checks exceeded the original monotonic deadline"));
+        return Err(invalid(
+            "attempt preparation owner checks exceeded the original monotonic deadline",
+        ));
     }
     cancellation.armed = false;
     Ok(prepared)

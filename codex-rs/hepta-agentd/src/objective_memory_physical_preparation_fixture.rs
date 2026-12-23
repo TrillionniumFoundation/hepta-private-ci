@@ -64,100 +64,163 @@ impl WarmAdapter {
         Arc::new(Self {
             inner: Arc::new(Adapters::new()),
             state: Arc::new(PreparationState {
-                calls: AtomicUsize::new(0), ready_checks: AtomicUsize::new(0),
-                prepared_counts: AtomicUsize::new(0), live: AtomicBool::new(true),
-                fail: AtomicBool::new(false), wrong_attempt: AtomicBool::new(false),
-                finished_unix_ms: AtomicU64::new(0), hang: AtomicBool::new(false),
-                entered: tokio::sync::Notify::new(), cancelled: Mutex::new(None),
+                calls: AtomicUsize::new(0),
+                ready_checks: AtomicUsize::new(0),
+                prepared_counts: AtomicUsize::new(0),
+                live: AtomicBool::new(true),
+                fail: AtomicBool::new(false),
+                wrong_attempt: AtomicBool::new(false),
+                finished_unix_ms: AtomicU64::new(0),
+                hang: AtomicBool::new(false),
+                entered: tokio::sync::Notify::new(),
+                cancelled: Mutex::new(None),
                 after_preparation: Mutex::new(None),
             }),
-            delay, bound: None,
+            delay,
+            bound: None,
         })
     }
 
     fn require_prepared(&self) -> Result<&PreparedIdentity, AgentdError> {
         if !self.state.live.load(Ordering::SeqCst) {
-            return Err(AgentdError::Invalid("qualification prepared owner expired".to_owned()));
+            return Err(AgentdError::Invalid(
+                "qualification prepared owner expired".to_owned(),
+            ));
         }
-        self.bound.as_ref().ok_or_else(|| AgentdError::Invalid("unprepared template cannot tokenize".to_owned()))
+        self.bound
+            .as_ref()
+            .ok_or_else(|| AgentdError::Invalid("unprepared template cannot tokenize".to_owned()))
     }
 }
 
 impl AgentdMemoryPhysicalAdaptersV1 for WarmAdapter {
     fn prepare_for_physical_attempt(
-        self: Arc<Self>, request: &EphemeralModelInputContext<'_>,
-        original_deadline: std::time::Instant, cancelled: Arc<AtomicBool>,
+        self: Arc<Self>,
+        request: &EphemeralModelInputContext<'_>,
+        original_deadline: std::time::Instant,
+        cancelled: Arc<AtomicBool>,
     ) -> ModelProviderPolicyFuture<'static, Arc<Self>> {
         let attempt_id = request.attempt_id.to_owned();
-        let configuration = request.turn_store.get::<HostedModelConfigurationObservationV1>()
-            .expect("actual fixture host observation").as_ref().clone();
+        let configuration = request
+            .turn_store
+            .get::<HostedModelConfigurationObservationV1>()
+            .expect("actual fixture host observation")
+            .as_ref()
+            .clone();
         Box::pin(async move {
             self.state.calls.fetch_add(1, Ordering::SeqCst);
             assert!(original_deadline > std::time::Instant::now());
-            *self.state.cancelled.lock().expect("actual preparation cancellation") = Some(Arc::clone(&cancelled));
+            *self
+                .state
+                .cancelled
+                .lock()
+                .expect("actual preparation cancellation") = Some(Arc::clone(&cancelled));
             self.state.entered.notify_one();
-            if self.state.hang.load(Ordering::SeqCst) { std::future::pending::<()>().await; }
+            if self.state.hang.load(Ordering::SeqCst) {
+                std::future::pending::<()>().await;
+            }
             tokio::time::sleep(self.delay).await;
             if cancelled.load(Ordering::SeqCst) || std::time::Instant::now() >= original_deadline {
-                return Err(ModelProviderPolicyError::new("qualification_preparation_cancelled", "original preparation bounds expired"));
+                return Err(ModelProviderPolicyError::new(
+                    "qualification_preparation_cancelled",
+                    "original preparation bounds expired",
+                ));
             }
-            if let Some(callback) = self.state.after_preparation.lock().expect("fixture preparation callback").take() {
+            if let Some(callback) = self
+                .state
+                .after_preparation
+                .lock()
+                .expect("fixture preparation callback")
+                .take()
+            {
                 callback();
             }
             if self.state.fail.load(Ordering::SeqCst) {
-                return Err(ModelProviderPolicyError::new("qualification_preparation_failed", "explicit preparation failure"));
+                return Err(ModelProviderPolicyError::new(
+                    "qualification_preparation_failed",
+                    "explicit preparation failure",
+                ));
             }
-            self.state.finished_unix_ms.store(now_ms().expect("actual clock"), Ordering::SeqCst);
+            self.state
+                .finished_unix_ms
+                .store(now_ms().expect("actual clock"), Ordering::SeqCst);
             let attempt_id = if self.state.wrong_attempt.load(Ordering::SeqCst) {
                 "qualification.other-attempt".to_owned()
-            } else { attempt_id };
+            } else {
+                attempt_id
+            };
             Ok(Arc::new(Self {
-                inner: Arc::clone(&self.inner), state: Arc::clone(&self.state), delay: self.delay,
-                bound: Some(PreparedIdentity { attempt_id, configuration }),
+                inner: Arc::clone(&self.inner),
+                state: Arc::clone(&self.state),
+                delay: self.delay,
+                bound: Some(PreparedIdentity {
+                    attempt_id,
+                    configuration,
+                }),
             }))
         })
     }
 
     fn require_ready_for_physical_attempt(
-        &self, attempt_id: &str, configuration: &HostedModelConfigurationObservationV1,
+        &self,
+        attempt_id: &str,
+        configuration: &HostedModelConfigurationObservationV1,
     ) -> Result<(), AgentdError> {
         self.state.ready_checks.fetch_add(1, Ordering::SeqCst);
         let prepared = self.require_prepared()?;
         if prepared.attempt_id != attempt_id {
-            return Err(AgentdError::Invalid("qualification prepared attempt differs".to_owned()));
+            return Err(AgentdError::Invalid(
+                "qualification prepared attempt differs".to_owned(),
+            ));
         }
-        prepared.configuration.require_same_observation(configuration)
+        prepared
+            .configuration
+            .require_same_observation(configuration)
             .map_err(|error| AgentdError::Invalid(error.detail().to_owned()))
     }
 
     fn compilation_materials(
-        &self, memory: &AgentdOwnedMemoryCandidatesV1, predictions: &AgentdMemoryRankPredictionsV1,
+        &self,
+        memory: &AgentdOwnedMemoryCandidatesV1,
+        predictions: &AgentdMemoryRankPredictionsV1,
         input: &EphemeralModelInputContext<'_>,
     ) -> Result<AgentdMemoryPhysicalMaterialsV1, AgentdError> {
-        let configuration = input.turn_store.get::<HostedModelConfigurationObservationV1>()
+        let configuration = input
+            .turn_store
+            .get::<HostedModelConfigurationObservationV1>()
             .expect("actual fixture host observation");
         self.require_ready_for_physical_attempt(input.attempt_id, &configuration)?;
         self.inner.compilation_materials(memory, predictions, input)
     }
 
-    fn current_admission_successor(&self, predecessor: &VerifiedAdmissionSnapshotV2)
-        -> Result<ContextAdmissionSnapshotV2, AgentdError>
-    {
+    fn current_admission_successor(
+        &self,
+        predecessor: &VerifiedAdmissionSnapshotV2,
+    ) -> Result<ContextAdmissionSnapshotV2, AgentdError> {
         self.require_prepared()?;
         self.inner.current_admission_successor(predecessor)
     }
 }
 
 impl ContextAdmissionVerifierV2 for WarmAdapter {
-    fn verifier_digest(&self) -> Digest32 { self.inner.verifier_digest() }
-    fn verify_record(&self, record: &ContextAdmissionRecordV2) -> bool { self.inner.verify_record(record) }
-    fn verify_snapshot(&self, snapshot: &ContextAdmissionSnapshotV2) -> bool { self.inner.verify_snapshot(snapshot) }
+    fn verifier_digest(&self) -> Digest32 {
+        self.inner.verifier_digest()
+    }
+    fn verify_record(&self, record: &ContextAdmissionRecordV2) -> bool {
+        self.inner.verify_record(record)
+    }
+    fn verify_snapshot(&self, snapshot: &ContextAdmissionSnapshotV2) -> bool {
+        self.inner.verify_snapshot(snapshot)
+    }
 }
 
 impl ExactTokenizerV2 for WarmAdapter {
-    fn tokenizer_digest(&self) -> Digest32 { self.inner.tokenizer_digest() }
+    fn tokenizer_digest(&self) -> Digest32 {
+        self.inner.tokenizer_digest()
+    }
     fn count_tokens(&self, bytes: &[u8]) -> Result<u64, ContextCompilerV2Error> {
-        self.require_prepared().map_err(|error| ContextCompilerV2Error::TokenizerMismatch(error.to_string()))?;
+        self.require_prepared()
+            .map_err(|error| ContextCompilerV2Error::TokenizerMismatch(error.to_string()))?;
         self.state.prepared_counts.fetch_add(1, Ordering::SeqCst);
         self.inner.count_tokens(bytes)
     }
@@ -165,11 +228,13 @@ impl ExactTokenizerV2 for WarmAdapter {
 
 impl ExactProviderRequestTokenizerV2 for WarmAdapter {
     fn identity(&self) -> Result<ExactTokenizerIdentityV2, ProviderRequestProofErrorV2> {
-        self.require_prepared().map_err(|_| ProviderRequestProofErrorV2::FinalRequestMismatch)?;
+        self.require_prepared()
+            .map_err(|_| ProviderRequestProofErrorV2::FinalRequestMismatch)?;
         self.inner.identity()
     }
     fn count_final_request_tokens(&self, bytes: &[u8]) -> Result<u64, ProviderRequestProofErrorV2> {
-        self.require_prepared().map_err(|_| ProviderRequestProofErrorV2::FinalRequestMismatch)?;
+        self.require_prepared()
+            .map_err(|_| ProviderRequestProofErrorV2::FinalRequestMismatch)?;
         self.state.prepared_counts.fetch_add(1, Ordering::SeqCst);
         self.inner.count_final_request_tokens(bytes)
     }

@@ -25,10 +25,19 @@ struct QualificationScopeStager {
 impl TurnLifecycleContributor for QualificationScopeStager {
     fn on_turn_start<'a>(&'a self, input: TurnStartInput<'a>) -> ExtensionFuture<'a, ()> {
         Box::pin(async move {
-            assert!(self.source.source.get().is_some(), "original signed Objective must precede the actual turn");
+            assert!(
+                self.source.source.get().is_some(),
+                "original signed Objective must precede the actual turn"
+            );
             assert_eq!(input.turn_id, input.turn_store.level_id());
-            self.owner.upgrade().expect("original host owner is alive")
-                .stage(input.thread_store.level_id(), input.turn_id, self.source.clone())
+            self.owner
+                .upgrade()
+                .expect("original host owner is alive")
+                .stage(
+                    input.thread_store.level_id(),
+                    input.turn_id,
+                    self.source.clone(),
+                )
                 .expect("stage real IDs before the Memory lifecycle callback and turn task");
         })
     }
@@ -40,11 +49,20 @@ pub(super) fn install(
 ) -> Arc<ObjectiveMemoryInputOwnerV1> {
     let owner = Arc::new(ObjectiveMemoryInputOwnerV1::new(1).expect("one actual turn"));
     builder.turn_lifecycle_contributor(Arc::new(QualificationScopeStager {
-        owner: Arc::downgrade(&owner), source,
+        owner: Arc::downgrade(&owner),
+        source,
     }));
     codex_hepta_memory_extension::install_with_objective_memory_input(
-        builder, None, CognitiveRuntime::Absent, None, false, None, false, None,
-        Some(owner.host()), |_| Some(HeptaMemoryThreadConfig::conservative_read_only_proposal()),
+        builder,
+        None,
+        CognitiveRuntime::Absent,
+        None,
+        false,
+        None,
+        false,
+        None,
+        Some(owner.host()),
+        |_| Some(HeptaMemoryThreadConfig::conservative_read_only_proposal()),
     );
     owner
 }
