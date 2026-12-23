@@ -1,0 +1,64 @@
+{
+  "schema": "natural-phase-single-pilot-owner-bound-root-admission-v2",
+  "status": "ROOT_REVIEW_PASSED_SINGLE_CONDITIONAL_DISPATCH_AUTHORIZED",
+  "request_id": "hcsn-natural-phase-pilot-54bd-c9fd2571-v1",
+  "owning_task": "hcsn-natural-phase-pilot-54bd-c9fd2571-v1",
+  "mode": "pilot",
+  "arm": "phase_trainable",
+  "scientific_submissions_authorized": 1,
+  "automatic_retry": false,
+  "entry_bytes": 94355,
+  "entry_sha256": "dd4464dce0e23934253f836b6c440f0c72b354977d8f86b9b0424b3c9c155891",
+  "config_sha256": "6dd668c22b4d105528c983201bea96e6b860884289432c1c4a5ba266840fb5fc",
+  "build_receipt_sha256": "b5bd49ef136451bf12ff0cdcba9b42bde3fcfe081583bce3644651aa80fe2d07",
+  "private_manifest_sha256": "0eec44697cf6b571a3c6cd751e93788affe9bceb1f4323e793a4f09494a0f705",
+  "bank_bytes": 2803293,
+  "bank_sha256": "173987dba2cc71f5bde849dc07b06d7b3b6d14143f4cb4737c02d4672d6d63e5",
+  "reader_manifest_sha256": "b86afcde5c42a76e519301ecbeb2fc80dcb0b43551a4390d65de9bd967e75665",
+  "reader_public_commit": "0a2bae444bd73fe6a9f128db12e07f86e7d8de47",
+  "resource_profile": "private-ml-cpu600-as16g-art96m-v1",
+  "resource_contract_sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625",
+  "review": {
+    "entry_reconstructed_byte_identically": true,
+    "source_files": 29,
+    "source_bytes": 238527,
+    "exact_21_core_and_six_adapter_files": true,
+    "actual_qualified_environment_exact": true,
+    "bank_payload_read": false,
+    "candidate_executed": false,
+    "owner_binding_only_config_change": true
+  },
+  "operation": {
+    "train_contexts": 8,
+    "complete_forward_vjp": 1,
+    "actual_trees": 8,
+    "updates": 0,
+    "eval_semantic_reads": 0,
+    "oracle": 0
+  },
+  "before_submit": [
+    "Remote source/config/build/private declaration/input exact full-byte identities; native planned intent matches all bytes",
+    "Explicit task-owned runtime and kernel, native exact private600 limits",
+    "26 explicit artifact names plus two reserved native attestations produce the same frozen final 28; complete provider logs retained"
+  ],
+  "before_collect": [
+    "Stopped exact task and complete native after-input attestation",
+    "Frozen artifact gate passes all 28 originals and two full provider logs, proof and archive",
+    "Two fsynced full-SHA-verified durable original copies",
+    "Hold same owned runtime for unknown, incomplete, oversized, changed or failed-retention evidence"
+  ],
+  "training_authorized": false,
+  "private_media_publication_authorized": false,
+  "natural_outputs_seen_at_review": false,
+  "supersedes_unexecuted_candidate": "PILOT_ROOT_ADMISSION_V2.json",
+  "owner_binding_review_sha256": "116513caaa92468769be2dfc56d7315999c1c00b3e0729d6434ee1f53f75b766",
+  "cli_binding": {
+    "request_id_equals_private_input_owning_task": true,
+    "user_artifact_names": 26,
+    "native_reserved_attestation_names_appended": 2,
+    "final_artifact_names": 28,
+    "execute_json_flag": false,
+    "earlier_plan_refused_before_allocation_or_science": true,
+    "same_request_key_retained": true
+  }
+}
