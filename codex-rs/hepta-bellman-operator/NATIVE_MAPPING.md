@@ -111,6 +111,40 @@ exactly to one. `predict_transition` rejects unsupported pairs rather than
 extrapolating and marks every prediction synthetic with deny-all authority.
 Synthetic predictions cannot become independent factual outcomes.
 
+## Paired empirical recursive backup
+
+`fit_joint_transition_model_verified_v1` reuses the existing immutable
+`VerifiedWorldModelDatasetV2` admission for the paired model. It checks frozen
+evidence membership through that admission; it does not independently authenticate
+the caller-supplied numerical outcomes or state meanings.
+
+`FrozenJointEntropicTargetV1` freezes a strictly positive finite risk coefficient,
+a declared reward-contract identity, and every supplied continuation value.
+`evaluate_joint_entropic` reads the immutable joint model and computes the fixed
+profile `-ln(E[exp(-eta * (net_reward + continuation))]) / eta`. Empirical mass
+is `count / sample_count`, not the rounded Q32 inspection probability. Every
+supported successor requires an explicit continuation value. Public detached
+predictions cannot be passed back as trusted model inputs.
+
+The stable F64 point calculation reports tilted weights for frozen-law payoff
+sensitivities. Weights of atoms sharing a successor must be summed to differentiate
+that successor's continuation. The controlled variant uses the shared work budget,
+deadline and cancellation mechanism. Nonfinite arithmetic and loss of positive
+exponential mass to underflow reject instead of silently changing the law.
+
+This profile has no implicit discount, additional fee, STOP action, decoder cost,
+clock or reset dynamics. Fees belong in the already net reward exactly once.
+Numerical and population error bounds remain `None`; returned authority is
+`DENY_ALL`. This is one empirical recursive backup, not a general NDU solver,
+learned policy, production dispatcher or encoder/decoder trainer. The original
+mean-outcome model remains valid for its separate additive baseline.
+
+`src/joint_entropic_tests.rs` covers pairing-sensitive action ordering,
+finite-difference continuation gradients with shared successors, exact-count mass,
+target identity, invalid/missing values, numerical rejection and work limits.
+The theoretical assumptions and error propagation are documented in
+`../../experiments/multimodal_output_portfolio/native_joint_20261223/THEORY_ZH.md`.
+
 ## Authenticated qualification admission
 
 The V1 applicability and regularity functions are deterministic structural validators. They do not authenticate the caller merely because an evaluator ID or credential digest is non-zero. Qualification uses `validate_applicability_with_signed_evidence_v2` and `admit_operator_regularity_with_signed_evidence_v2`, which reuse the ledger-owned `LearningEvidenceVerifierV1`. The host supplies immutable trust state; both generator and evaluator sign the exact structural digest; principal/credential identity and controller separation are checked. The signature proves who attested exact bytes, not that the mathematical or empirical conclusion is scientifically correct.
