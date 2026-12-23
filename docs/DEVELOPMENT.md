@@ -590,6 +590,14 @@ The HIA migration follows the existing forty domain owners and execution
 boundaries. It preserves the product's public behavior while replacing complete
 called implementations. Component count is independent of domain completion.
 
+The opt-in Prompt portfolio step preserves the original ordered dispositions,
+checked Q32 gain addition and budget state. The existing Rust optimizer retains
+complete validation, graph and candidate identities, receipt digests and all
+publication ownership. Its borrowed-buffer adapter validates the full reply and
+request echo before changing caller state. Original arithmetic refusal remains
+distinct from a malformed native boundary; neither path falls back to a second
+implementation. Default behavior and activation authority remain unchanged.
+
 | Phase  | Work                                                                                                                                                            | Exit condition                                                                                                                      |
 | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | HIA P0 | Freeze refs and PRs; select sources by domain; restore full backups; establish original behavior; repair ownership and CI failures; remove proven unused inputs | Each domain has one original behavior baseline, exact source identities, retained tests and independently restorable source objects |

@@ -2376,7 +2376,7 @@ fn sparse_selection_preserves_pre_clamp_rank_and_post_inhibition_global_order() 
 #[test]
 fn sparse_selection_flows_through_complete_settling_receipt_and_recall() {
     let cue = cue();
-    let retrieval = retrieval_policy(/*maximum_results*/ 512);
+    let retrieval = retrieval_policy(/*maximum_results*/ 16);
     let candidates = (1..=455)
         .map(|number| candidate(number, FixedQ32::ONE.raw()))
         .collect::<Vec<_>>();
