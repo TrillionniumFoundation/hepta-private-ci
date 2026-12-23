@@ -2,6 +2,14 @@
 
 2026-12-23，America/New_York。研究依据为仓库快照 `c11481263abbf48c01b4b5ae5c928df5b2810f0b`、本目录冻结控制实验源码、已读取的 Hepta Neuron 运行机制，以及文末列出的原始研究来源。
 
+## 当前实现进度与适用范围
+
+本文件保留统一模型及其条件推导；当前可执行进度以 [总审计](AUDIT_ZH.md) 和 [源码/结果索引](PUBLICATION.json) 为准。已完成的真实结果包括固定数字任务的条件控制收益、自然多模态编码、文字头训练与固定评价，以及完整F64状态、Torch接线和有限DAG递归效用的数值实现。
+
+新 [持续状态模块](../ndu_continuous_carry_20261223/DESIGN_ZH.md) 保留两层四个双状态cell的全部16个坐标，支持公开反馈驱动与完整VJP。实际核是按层sample-and-hold的RK4离散演化，通道端点采用原常数延拓；第5节中的first-passage/reset是拟议模型族中的独立机制，不是该核已经实现的事件语义。新 [递归后端](../ndu_recursive_dag_20261223/README_ZH.md) 实现固定有限DAG上的 V=c+gamma CE_kappa(r+beta V_child)，区别于任意连续时间SDU/FBSDE。
+
+当前关键经验问题已经具体化：[原MLP推进明显压缩context分离尺度](../ndu_natural_proposal_20261223/head_geometry/HEAD_GEOMETRY_ZH.md)，[常量灰图/静音具有很高的现有SSE质量分数](../ndu_natural_proposal_20261223/zero_raw_baseline/RESULTS_ZH.md)，[固定文字评价的正确配对优势较小](../ndu_heldout_eval_audit_20261223/RESULTS_ZH.md)。后续训练应同时验证输入内容对应、各模态相对基线改进、联合效用和实际成本；完整状态或更低内部loss单独成立均不足以代替这些任务证据。
+
 ## 1. 结论：可以形成训练与推理的统一范式
 
 该思想可以组织为一个统一问题：encoder 将可见输入映射到共享语义与 Hepta Neuron 初始状态；细胞群的连续演化、首次到达和 reset 构成微观生成动力学；模态细胞与 decoder 形成具体输出；全局 NDU 对联合产物和继续生成的后果递归估值，并为宏观资源分配与微观参数更新提供共同的信用信号。
