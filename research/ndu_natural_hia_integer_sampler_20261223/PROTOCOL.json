@@ -1,0 +1,102 @@
+{
+  "schema": "ndu-five-action-hia-integer-prospective-v1",
+  "status": "SOURCE_ONLY_NO_HIA_IMPORT_BUILD_OR_EXECUTION",
+  "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+  "source_quantization_manifest_sha256": "b5f856430ffbe253da5530ea499ddad1820463833792ce02b33fd38b86ca94f2",
+  "original_integer_kernel_sha256": "090c0cc804cf423e6b55f9022e46814a0807093b316bc63c6f8a4331ff3b0f98",
+  "entry": "choose_output",
+  "arguments": [
+    "n0:u32",
+    "n1:u32",
+    "n2:u32",
+    "n3:u32",
+    "n4:u32",
+    "rank:u32"
+  ],
+  "returns": "u32: action 0..4; invalid admitted-ABI data returns 5",
+  "validity": {
+    "mass": "sum of five counts in u64",
+    "range": "16 <= mass <= 2^32-16",
+    "divisibility": "mass % 16 == 0",
+    "floor": "16*n_i >= mass for every i",
+    "rank": "0 <= rank < mass"
+  },
+  "baseline": "Nested cumulative-threshold selection",
+  "candidate": "Sum of four cumulative-threshold crossing indicators",
+  "operation_count_per_program": 64,
+  "functions_per_program": 1,
+  "blocks_per_program": 1,
+  "allocation_or_foreign_memory": false,
+  "prescribed_contexts": 2,
+  "prescribed_imports": 2,
+  "prescribed_builds": 2,
+  "prescribed_pair_evaluations": 1,
+  "global_slot_adoptions": 0,
+  "automatic_relaunch_or_budget_extension": false,
+  "unknown_operation_rule": "Retain and observe the exact original key; do not create a replacement unknown execution.",
+  "workload": {
+    "case_count": 473,
+    "repetitions": 1,
+    "warmup_iterations": 0,
+    "groups": [
+      {
+        "name": "all_ranks_six_M16_laws",
+        "start": 0,
+        "count": 96,
+        "expected_invalid": false
+      },
+      {
+        "name": "all_256_ranks_STOP_heavy_M256",
+        "start": 96,
+        "count": 256,
+        "expected_invalid": false
+      },
+      {
+        "name": "all_four_cuts_and_extremes_M4096",
+        "start": 352,
+        "count": 50,
+        "expected_invalid": false
+      },
+      {
+        "name": "all_four_cuts_and_extremes_M4294967280",
+        "start": 402,
+        "count": 50,
+        "expected_invalid": false
+      },
+      {
+        "name": "fixed_invalid_mass_floor_and_rank",
+        "start": 452,
+        "count": 21,
+        "expected_invalid": true
+      }
+    ],
+    "data_source": "Deterministic synthetic integer inputs; no model, bank, raw media or PRNG."
+  },
+  "context_budget": {
+    "max_candidates": 1,
+    "max_model_tokens": 100000000,
+    "max_total_wall_ms": 1800000,
+    "max_native_wall_ms": 60000,
+    "max_memory_bytes": "536870912"
+  },
+  "proofs_requested": [
+    "Core admission",
+    "Candidate-to-baseline all-input behavioral equivalence in the admitted scalar checker",
+    "Exact retained object/final ELF encoding identity",
+    "Independent all-input native refinement for both exact shared images"
+  ],
+  "proof_required_before_pair_evaluation": true,
+  "proof_unknown_or_unsupported": "Retain full result and open obligations; do not replace a requested proof with a finite test.",
+  "evaluation_cost_scope": "One paired functional run, artifact-byte metric; timing is not an end-to-end speed benchmark.",
+  "unchanged_or_slower_attempts_retained": true,
+  "source_and_all_original_tool_responses_retained": true,
+  "claims_not_made": [
+    "Uniformity of the external rank source",
+    "RNG implementation or cryptographic properties",
+    "Generation of integer counts from arbitrary continuous policies inside HIA",
+    "LP solution inside HIA",
+    "Global slot deployment",
+    "Neural training or multimodal generalization",
+    "Complete language or hardware ISA soundness"
+  ]
+}
