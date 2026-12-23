@@ -16,14 +16,14 @@ def leaf_indices(path):
     return offsets[route] + torch.where(refined, initial * 10 + path["token"], initial)
 
 
-def selected_batch(model, inputs, target, label, samples, generator):
+def selected_batch(model, inputs, target, label, samples, generator, choice_times=None):
     if type(samples) is not int or samples < 1:
         raise ValueError("Positive integer sample count required")
     work = Work(model)
     shared = draft(model, inputs, work)
     rewards, log_probabilities, leaves, routes, costs = [], [], [], [], []
     for _ in range(samples):
-        path = rollout(model, shared, work, generator=generator)
+        path = rollout(model, shared, work, generator=generator, choice_times=choice_times)
         rewards.append(score(path, target, label)["value"])
         log_probabilities.append(path["pi_logp"])
         leaves.append(leaf_indices(path))
