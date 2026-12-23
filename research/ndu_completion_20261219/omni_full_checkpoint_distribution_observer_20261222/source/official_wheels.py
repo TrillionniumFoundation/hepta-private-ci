@@ -63,6 +63,99 @@ NVIDIA_FIXED_WHEEL = {
 }
 
 
+# One fixed source release; this is not an sdist fallback or an official wheel.
+JIEBA_SOURCE = {
+    "name": "jieba", "version": "0.42.1", "filename": "jieba-0.42.1.tar.gz",
+    "url": "https://files.pythonhosted.org/packages/c6/cb/18eeb235f833b726522d7ebed54f2278ce28ba9438e3135ab0278d9792a2/jieba-0.42.1.tar.gz",
+    "size": 19214172,
+    "sha256": "055ca12f62674fafed09427f176506079bc135638a14e23e25be909131928db2",
+    "metadata_url": "https://pypi.org/pypi/jieba/0.42.1/json",
+    "metadata_sha256": "32148cdec080a495a3dc986626f042897691a3297443949a99a425a0c4842005",
+    "metadata_scope": "frozen_official_release_snapshot_not_runtime_fetch",
+    "pkg_info_sha256": "c76b730d7e1b86c474d48d7333bec1a11c6ddd42bec57dbe0b7c0acda2053cd9",
+}
+JIEBA_SOURCE_KIND = "fixed_official_jieba_sdist_members_v1"
+
+
+def jieba_tar_members(raw, deadline):
+    """Parse a bounded regular-file/directory tar in memory; never extract it."""
+    require(type(raw) is bytes and 1024 <= len(raw) <= 48 << 20 and len(raw) % 512 == 0,
+            "jieba_tar_extent")
+    entries, package, pkg_info, position, ended = {}, {}, None, 0, False
+    def octal(field):
+        value = field.rstrip(b"\0 ").lstrip(b" ")
+        require(bool(value) and all(48 <= c <= 55 for c in value), "jieba_tar_octal")
+        return int(value, 8)
+    while position + 512 <= len(raw):
+        require(time.monotonic() < deadline, "jieba_tar_deadline")
+        header = raw[position:position + 512]
+        if header == bytes(512):
+            require(len(raw) - position >= 1024 and not any(raw[position:]), "jieba_tar_zero_tail")
+            ended = True
+            break
+        require(len(entries) < 128, "jieba_tar_member_count")
+        require(header[257:265] == b"ustar  \0" and not any(header[345:512]) and
+                not any(header[157:257]), "jieba_tar_no_extensions_or_links")
+        require(octal(header[148:156]) == sum(header[:148]) + 256 + sum(header[156:]),
+                "jieba_tar_checksum")
+        kind = header[156:157]
+        require(kind in (b"0", b"\0", b"5"), "jieba_tar_regular_or_directory")
+        field = header[:100]
+        nul = field.find(b"\0")
+        require(nul > 0 and not any(field[nul:]), "jieba_tar_canonical_name_field")
+        name = field[:nul].decode("utf-8", "strict")
+        directory = kind == b"5"
+        require(name.endswith("/") == directory, "jieba_tar_directory_spelling")
+        name = name[:-1] if directory else name
+        parts = name.split("/")
+        require(parts[0] == "jieba-0.42.1" and all(p not in ("", ".", "..") for p in parts) and
+                "\\" not in name and all(ord(c) >= 32 and ord(c) != 127 for c in name),
+                "jieba_tar_safe_member_name")
+        require(name not in entries and
+                not any("/".join(parts[:i]) in entries and
+                        entries["/".join(parts[:i])]["type"] == "regular" for i in range(1, len(parts))) and
+                (directory or not any(p.startswith(name + "/") for p in entries)),
+                "jieba_tar_unique_nonconflicting_path")
+        size = octal(header[124:136])
+        require(0 <= size <= 12 << 20 and (not directory or size == 0), "jieba_tar_file_bound")
+        begin = position + 512
+        end = begin + size
+        padded = begin + ((size + 511) // 512) * 512
+        require(padded <= len(raw) and not any(raw[end:padded]), "jieba_tar_body_extent_and_padding")
+        row = {"type": "directory" if directory else "regular", "bytes": size}
+        if not directory:
+            data = memoryview(raw)[begin:end]
+            row["sha256"] = hashlib.sha256(data).hexdigest()
+            if name.startswith("jieba-0.42.1/jieba/"):
+                package[name[len("jieba-0.42.1/"):]] = {k: row[k] for k in ("bytes", "sha256")}
+            if name == "jieba-0.42.1/PKG-INFO":
+                require(size <= 16384, "jieba_pkg_info_bound")
+                pkg_info = bytes(data)
+        entries[name] = row
+        position = padded
+    require(ended and pkg_info is not None and package, "jieba_tar_complete_source_layout")
+    return entries, package, pkg_info
+
+
+def verified_jieba_source(raw, deadline):
+    require(type(raw) is bytes and len(raw) == JIEBA_SOURCE["size"], "jieba_complete_archive_length")
+    require(hashlib.sha256(raw).hexdigest() == JIEBA_SOURCE["sha256"], "jieba_complete_archive_sha256")
+    decoder = zlib.decompressobj(31)
+    tar = decoder.decompress(raw, (48 << 20) + 1)
+    require(decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail and
+            len(tar) == 38400000, "jieba_one_complete_bounded_gzip")
+    entries, package, info = jieba_tar_members(tar, deadline)
+    require(len(entries) == 84 and len(package) == 54 and
+            sum(r["bytes"] for r in package.values()) == 38261173 and
+            sum(n.endswith(".py") for n in package) == 23, "jieba_fixed_member_inventory")
+    require(hashlib.sha256(info).hexdigest() == JIEBA_SOURCE["pkg_info_sha256"],
+            "jieba_official_pkg_info_identity")
+    metadata = Parser().parsestr(info.decode("utf-8"))
+    require(metadata.get_all("Name") == ["jieba"] and metadata.get_all("Version") == ["0.42.1"] and
+            not metadata.get_all("Requires-Dist"), "jieba_source_name_version_requirements")
+    require(time.monotonic() < deadline, "jieba_source_return_before_deadline")
+    return package, entries
+
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         raise ValueError("official_wheel_redirect_rejected")
@@ -203,11 +296,52 @@ class OfficialWheels:
         finally:
             response.close()
 
+    def _jieba_source_record(self, dist):
+        key = (normalized(dist.metadata["Name"]), dist.version)
+        require(key == ("jieba", "0.42.1"), "jieba_fixed_source_version")
+        response, size, row = self._open(JIEBA_SOURCE["url"], JIEBA_SOURCE["size"])
+        digest, body = hashlib.sha256(), bytearray()
+        try:
+            require(size == JIEBA_SOURCE["size"], "jieba_http_exact_source_length")
+            self.emit({"event": "official_source_verification_start", **JIEBA_SOURCE})
+            for block in self._body(response, size, row):
+                digest.update(block)
+                body.extend(block)
+            package, entries = verified_jieba_source(bytes(body), self.deadline)
+            document = {"source_kind": JIEBA_SOURCE_KIND, "source": dict(JIEBA_SOURCE),
+                        "official_archive_members": entries, "package_members": package,
+                        "installed_wheel_record_is_official": False}
+            raw = (json.dumps(document, sort_keys=True, separators=(",", ":")) + "\n").encode()
+            require(len(raw) <= 65536 and self.retained_record_bytes + len(raw) <= 32 << 20,
+                    "all_retained_official_records_bound")
+            self.retained_record_bytes += len(raw)
+            with (self.output / "jieba.SOURCE_MEMBERS.json").open("xb") as f:
+                f.write(raw)
+            receipt = {**JIEBA_SOURCE, "origin": JIEBA_SOURCE_KIND, "bytes": size,
+                       "full_sha_verified": True, "official_wheel_claimed": False,
+                       "whole_installed_distribution_attested": False,
+                       "source_members": len(package), "source_member_bytes": 38261173,
+                       "source_manifest_bytes": len(raw), "source_manifest_sha256": hashlib.sha256(raw).hexdigest()}
+            with (self.output / "jieba.json").open("x") as f:
+                json.dump(receipt, f, sort_keys=True, separators=(",", ":"))
+            self.cache[key] = {"receipt": receipt, "rows": package}
+            self.emit({"event": "official_source_verification_complete", **receipt})
+            require(time.monotonic() < self.deadline, "official_record_return_before_deadline")
+            return self.cache[key]
+        except BaseException:
+            self.emit({"event": "official_source_verification_failed", "name": key[0], "version": key[1],
+                       "received_bytes": row["body_bytes"], "partial_sha256": digest.hexdigest()})
+            raise
+        finally:
+            response.close()
+
     def record(self, dist):
         key = (normalized(dist.metadata["Name"]), dist.version)
         if key in self.cache:
             return self.cache[key]
         require(len(self.cache) < 128, "official_distribution_count_bound")
+        if key[0] == "jieba":
+            return self._jieba_source_record(dist)
         selected = self.select(dist)
         response, size, row = self._open(selected["url"], WHEEL_CAP)
         digest, tail = hashlib.sha256(), bytearray()

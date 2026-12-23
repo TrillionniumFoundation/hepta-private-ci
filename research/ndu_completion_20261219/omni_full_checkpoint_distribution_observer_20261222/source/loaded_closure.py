@@ -1,5 +1,8 @@
 """SOURCE ONLY: official third-party records and observed loaded-file closure."""
+import csv
+from email.parser import Parser
 import importlib.metadata
+import io
 import hashlib
 import json
 import os
@@ -10,7 +13,7 @@ import sys
 import time
 import types
 import zipfile
-from official_wheels import normalized, parse_record, require, top_level_dist_info
+from official_wheels import JIEBA_SOURCE_KIND, normalized, parse_record, require, top_level_dist_info
 from torch_overlay import identity, snapshot, write_new
 
 TORCH_ENTRY_IDENTITY = {"bytes": 130530, "sha256":
@@ -154,6 +157,65 @@ class LoadedClosure:
         self.known[key] = {"identity": actual, "stat": before, "owner": owner}
         return key
 
+    def _jieba_local_metadata(self, dist, base, official):
+        """Observe local build records; never label them official source bytes."""
+        require((normalized(dist.metadata["Name"]), dist.version) == ("jieba", "0.42.1") and
+                official["receipt"].get("origin") == JIEBA_SOURCE_KIND, "jieba_source_scope")
+        names = [str(n) for n in (dist.files or [])]
+        require(0 < len(names) <= 512 and len(set(names)) == len(names), "jieba_local_record_count")
+        meta = top_level_dist_info(names, "jieba", "0.42.1", "METADATA")
+        record = top_level_dist_info(names, "jieba", "0.42.1", "RECORD")
+        wheel = meta.rsplit("/", 1)[0] + "/WHEEL"
+        require(wheel in names and record.rsplit("/", 1)[0] == meta.rsplit("/", 1)[0],
+                "jieba_same_local_metadata_owner")
+        observed, bodies = {}, {}
+        for member in (meta, wheel, record):
+            path = base / member
+            require(not path.is_symlink() and path.resolve(strict=True) == path and
+                    not path.parent.is_symlink(), "jieba_local_metadata_regular_origin")
+            actual, before = identity(path, self.deadline)
+            require(actual["bytes"] <= 131072, "jieba_local_metadata_bound")
+            with path.open("rb") as f:
+                body = f.read(131073)
+            require({"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()} == actual and
+                    identity(path, self.deadline) == (actual, before), "jieba_local_metadata_stable")
+            observed[str(path)] = {"identity": actual, "stat": before,
+                                  "scope": "local_build_metadata_not_official_wheel"}
+            bodies[member] = body
+        metadata = Parser().parsestr(bodies[meta].decode("utf-8"))
+        tags = Parser().parsestr(bodies[wheel].decode("utf-8"))
+        require(metadata.get_all("Name") == ["jieba"] and metadata.get_all("Version") == ["0.42.1"] and
+                not metadata.get_all("Requires-Dist") and not metadata.get_all("Provides-Extra"),
+                "jieba_local_name_version_no_new_requirements")
+        installed_tags = set(tags.get_all("Tag", []))
+        require(tags.get_all("Wheel-Version") == ["1.0"] and
+                tags.get_all("Root-Is-Purelib") == ["true"] and "py3-none-any" in installed_tags and
+                installed_tags <= {"py2-none-any", "py3-none-any"}, "jieba_local_pure_python_layout")
+        rows, seen = [], set()
+        for row in csv.reader(io.StringIO(bodies[record].decode("utf-8"), newline="")):
+            require(len(row) == 3 and row[0] not in seen, "jieba_local_record_unique_rows")
+            name = row[0]
+            path = PurePosixPath(name)
+            require(not path.is_absolute() and str(path) == name and "\\" not in name and
+                    ".." not in path.parts, "jieba_local_record_safe_path")
+            seen.add(name)
+            if row[1] == row[2] == "" and name != record:
+                require(name.startswith("jieba/") and "/__pycache__/" in name and name.endswith(".pyc"),
+                        "jieba_only_unattested_bytecode_record_rows")
+                continue
+            require(not code_member(name) or name in official["rows"] or name in (meta, wheel),
+                    "jieba_no_extra_declared_executable_member")
+            rows.append(row)
+        require(seen == set(names), "jieba_local_file_listing_agrees_with_record")
+        encoded = io.StringIO(newline="")
+        csv.writer(encoded).writerows(rows)
+        parsed = parse_record(encoded.getvalue().encode())
+        require(parsed.get(record, False) is None and
+                all(parsed.get(n) == row for n, row in official["rows"].items()) and
+                all(parsed.get(n) == observed[str(base / n)]["identity"] for n in (meta, wheel)),
+                "jieba_local_record_self_consistency_with_official_source")
+        return observed
+
     def distribution(self, dist, fetch=True):
         name, version = normalized(dist.metadata["Name"]), dist.version
         if name in self.distributions:
@@ -167,21 +229,32 @@ class LoadedClosure:
         base = Path(dist.locate_file("")).resolve(strict=True)
         require(base == Path("/usr/local/lib/python3.13/dist-packages") or
                 base in {Path(p) for p in sys.path[:2]}, "bounded_distribution_origin")
+        source_members = official["receipt"].get("origin") == JIEBA_SOURCE_KIND
+        local_metadata = self._jieba_local_metadata(dist, base, official) if source_members else {}
         count, record_count = 0, 0
         for member, row in official["rows"].items():
-            if row is None or (not code_member(member) and name != "setuptools"):
+            if row is None or (not code_member(member) and name != "setuptools" and not source_members):
                 continue
             path = wheel_destination(base, member)
             if path is None:
                 continue
+            if source_members:
+                require(member.startswith("jieba/") and path.resolve(strict=True) == path and
+                        not any(p.is_symlink() for p in path.parents if p.is_relative_to(base)),
+                        "jieba_source_member_regular_origin")
             self._remember(path, row, name, allow_link=name == "torch")
             record_count += 1
             count += int(code_member(member))
         if name == "setuptools":
             require(record_count == len(official["rows"]) - 1, "complete_setuptools_loaded_record")
+        if source_members:
+            require(record_count == 54 and count == 23, "jieba_complete_official_package_members")
         require(count > 0 and len(self.known) <= 100000, "official_code_closure_bound")
         self.distributions[name] = {"version": version, "base": str(base), "verified_code_files": count,
                                     "verified_record_files": record_count, "official": official["receipt"]}
+        if source_members:
+            self.distributions[name].update(verification_kind=JIEBA_SOURCE_KIND,
+                local_build_metadata=local_metadata, official_wheel_claimed=False)
 
     def preimport_native(self):
         require(not any(n == "torch" or n.startswith("torch.") for n in sys.modules),
@@ -484,6 +557,11 @@ class LoadedClosure:
                 "checked_files": len(self.checked), "distributions": len(self.distributions)}
 
     def close(self):
+        for item in self.distributions.values():
+            for path, row in item.get("local_build_metadata", {}).items():
+                actual, before = identity(Path(path), self.deadline)
+                require(actual == row["identity"] and before == row["stat"],
+                        "jieba_local_build_metadata_changed_at_close")
         for filename in list(self.provider_devices):
             self._device(filename)
         for path, item in {**self.known, **self.provider_system}.items():
