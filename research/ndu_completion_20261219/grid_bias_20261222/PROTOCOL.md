@@ -1,0 +1,11 @@
+# Fixed exact-grid qualification
+
+This source group evaluates a finite arithmetic assertion, not a model or training run. It uses only the Python standard library and does not import the coupled sampler. Before execution, publish these three files, read their full fixed content back, and materialize a `SOURCE_FREEZE.json` with schema `hepta.ndu.grid-bias-freeze.v1` and a `sources` map to byte counts and SHA-256. The checker verifies the source bytes and Python module closure before and after enumeration.
+
+The fixed Cartesian design has 702 cases: category sizes 2,3,4; each positive integer weight in 1,2,3; grids 4,8,16; exact versus alternating internal CDF displacement of ±1/64. There are 2,538 source-score coordinates and 7,455 named checks including the two rare-event checks and the final declared-inventory check. Every grid cell is enumerated and assigned by interval membership; the ceil formula is a separate computation. The finite design uses exact Fractions, no numerical tolerance and no random seed selection.
+
+Each case is written before moving to the next. The first exception stops the run and writes FAILED.txt plus the actual RESULT. The full case table, negative examples, source identities and per-file manifest remain. Success requires the actual outer process exit 0 as well as the internal passed field. No automatic retry or threshold adjustment is performed.
+
+Use the existing local Python3.12.16 standard-library runtime for this small exact calculation; the full-checkpoint task retains Colab priority. The wrapper has a 60s child limit, 5s owned termination grace and preserves both streams and actual child wait. The fixed interpreter is `/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12`, SHA-256 `ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796`.
+
+This finite check does not execute the adaptive-path coupling proof, the general vector-gradient bound or the terminal-CE bound as model experiments. Their assumptions and deductions are in THEORY_ZH.md. The tiny grid-component bound for the selected model does not include its CDF, softmax, AD or learned-critic errors. All failed support and unbounded-reward conclusions are retained.
