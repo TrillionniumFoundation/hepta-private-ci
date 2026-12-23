@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.ndu.continuation.cloud-execution.v1",
+  "provider": "colab",
+  "request_id": "ndu-continuation-54bd-daeb8622-v1",
+  "adapter_job_id": "d79af37a-478a-4849-88ed-68871d9ef029",
+  "source_sha256": "daeb8622d57d6fc5134dbab2e2695e48f847f478e7c108df9ca02162a9d88407",
+  "payload_sha256": "c65744c4c8f27e3707c5171dd0ba5d4f850bdecd2bfe3e4c6818b939a5949f41",
+  "resource_profile": "public-ml-600s-work1g-art32m-v1",
+  "requested_wall_cap_seconds": 600,
+  "scientific_wall_seconds": 11.359388815000102,
+  "state": "COLLECTED",
+  "compute_succeeded": true,
+  "cloud_execution_stopped": true,
+  "submit_attempts": 1,
+  "release_phase": "released",
+  "release_submit_attempts": 1,
+  "artifacts": [
+    {
+      "name": "continuation_results.zip",
+      "bytes": 2074958,
+      "sha256": "fdf2765d1f6acf744dff1968a3144ffaf390a34b2f740986bf9c048e6dbb66a7"
+    },
+    {
+      "name": "execution_status.json",
+      "bytes": 220,
+      "sha256": "a9c39a333ad23890a988b7f5160a67741694220d39bba49fd8feec464056fb49"
+    }
+  ],
+  "captured_at": "2026-12-23T06:32:19.630025+00:00",
+  "primary_mean_gap": -0.0015196657815279562,
+  "paired_image_bootstrap_95": [
+    -0.001591711000691246,
+    -0.001459399827137787
+  ],
+  "measurement_scope": "frozen three generator checkpoints; fitted float64 NumPy heads; 360 reused test images; no new independent corpus; dynamic method did not beat validation-selected static",
+  "source_protocol_freeze": "Root froze local source commit before execution; publication chronology must be established separately from GitHub push receipt"
+}
