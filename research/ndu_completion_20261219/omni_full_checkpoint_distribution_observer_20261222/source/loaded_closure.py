@@ -123,6 +123,7 @@ class LoadedClosure:
         self.provider_system, self.provider_devices, self.owner_index = {}, {}, None
         self.observation_bytes = 0
         self.module_snapshots, self.module_rejections, self.diagnostic_errors = [], [], []
+        self.maps_snapshots, self.maps_rejections = [], []
         self.diagnostic_reserved_bytes = 0
         self.native_versions = native_versions
         self.expected_base = {normalized(k): v for k, v in expected_base.items()}
@@ -493,9 +494,81 @@ class LoadedClosure:
             self.diagnostic_errors.append({"label": context["label"],
                 "failure_type": type(logging_error).__name__, "message": str(logging_error)})
 
+    def _snapshot_maps(self, label):
+        row = {"label": label, "file": label + ".maps.raw", "identity": None,
+               "persisted": False, "read_complete": False, "observed_bytes": None}
+        self.maps_snapshots.append(row)
+        with Path("/proc/self/maps").open("rb") as source:
+            raw = source.read((8 << 20) + 1)
+        row["observed_bytes"] = len(raw)
+        require(len(raw) <= 8 << 20, "native_maps_raw_byte_bound")
+        row["read_complete"] = True
+        row["identity"] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+        self._write_diagnostic(row["file"], raw)
+        row["persisted"] = True
+        return raw
+
+    def _record_maps_rejection(self, context, error):
+        row = {**context, "failure_type": type(error).__name__, "failure_rule": str(error),
+               "module_snapshot": (dict(self.module_snapshots[-1]) if self.module_snapshots else None),
+               "maps_snapshot": (dict(self.maps_snapshots[-1]) if self.maps_snapshots else None),
+               "rejection_record_persisted": False, "rejection_record_identity": None}
+        self.maps_rejections.append(row)
+        try:
+            body = {key: value for key, value in row.items() if key not in
+                    {"rejection_record_persisted", "rejection_record_identity"}}
+            raw = (json.dumps(body, sort_keys=True, allow_nan=False,
+                              separators=(",", ":")) + "\n").encode()
+            self._write_diagnostic(context["label"] + ".maps.rejection.json", raw)
+            row["rejection_record_identity"] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+            row["rejection_record_persisted"] = True
+        except BaseException as logging_error:
+            self.diagnostic_errors.append({"label": context["label"], "stage": "maps_rejection",
+                "failure_type": type(logging_error).__name__, "message": str(logging_error)})
+
+    def _observe_maps(self, label, fetch):
+        context = {"label": label, "stage": "maps_snapshot", "module_loop_completed": True,
+                   "line_number": None, "line_text": None, "parsed_fields": None,
+                   "module_name": None, "original_filename": None, "resolved_path": None}
+        try:
+            raw = self._snapshot_maps(label)
+            context["stage"] = "maps_decode"
+            text = raw.decode("utf-8")
+            mapped, first_lines = {}, {}
+            for number, line in enumerate(text.splitlines(), 1):
+                parts = line.split(maxsplit=5)
+                context.update(stage="maps_parse", line_number=number, line_text=line,
+                               parsed_fields=list(parts), original_filename=None, resolved_path=None)
+                if len(parts) != 6 or not parts[5].startswith("/"):
+                    continue
+                context["original_filename"] = parts[5]
+                require(not parts[5].endswith(" (deleted)"), "no_deleted_loaded_native_file")
+                first_lines.setdefault(parts[5], (number, line, list(parts)))
+                mapped.setdefault(parts[5], []).append(parts[:5])
+            context.update(stage="maps_count", line_number=None, line_text=None,
+                           parsed_fields=None, original_filename=None, mapped_files=len(mapped))
+            require(len(mapped) <= 1024, "native_mapping_count_bound")
+            device_rows = {}
+            for filename, regions in mapped.items():
+                number, line, parts = first_lines[filename]
+                context.update(stage="mapped_file", line_number=number, line_text=line,
+                               parsed_fields=parts, original_filename=filename, resolved_path=None,
+                               distribution_owners=[], active_distribution_owner=None)
+                if Path(filename).is_relative_to("/dev"):
+                    context["stage"] = "mapped_device"
+                    device_rows[filename] = {"node": self._device(filename), "mapped_regions": regions}
+                else:
+                    self._loaded(filename, fetch, context)
+            return mapped, device_rows
+        except BaseException as error:
+            self._record_maps_rejection(context, error)
+            raise
+
     def diagnostics(self):
         return {"module_snapshots": list(self.module_snapshots),
                 "module_rejections": list(self.module_rejections),
+                "maps_snapshots": list(self.maps_snapshots),
+                "maps_rejections": list(self.maps_rejections),
                 "io_or_budget_errors": list(self.diagnostic_errors),
                 "diagnostic_reserved_bytes": self.diagnostic_reserved_bytes,
                 "observation_and_diagnostic_reserved_bytes": self.observation_bytes,
@@ -523,20 +596,7 @@ class LoadedClosure:
         except BaseException as error:
             self._record_module_rejection(context, error)
             raise
-        mapped = {}
-        for line in Path("/proc/self/maps").read_text().splitlines():
-            parts = line.split(maxsplit=5)
-            if len(parts) != 6 or not parts[5].startswith("/"):
-                continue
-            require(not parts[5].endswith(" (deleted)"), "no_deleted_loaded_native_file")
-            mapped.setdefault(parts[5], []).append(parts[:5])
-        require(len(mapped) <= 1024, "native_mapping_count_bound")
-        device_rows = {}
-        for filename, regions in mapped.items():
-            if Path(filename).is_relative_to("/dev"):
-                device_rows[filename] = {"node": self._device(filename), "mapped_regions": regions}
-            else:
-                self._loaded(filename, fetch)
+        mapped, device_rows = self._observe_maps(label, fetch)
         row = {"label": label, "modules": modules, "mapped_files": sorted(mapped),
                "virtual_modules": dict(self.virtual_modules),
                "official_source_members": dict(self.official_source_members),
