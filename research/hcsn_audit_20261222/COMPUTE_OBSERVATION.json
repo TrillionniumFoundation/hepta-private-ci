@@ -139,7 +139,28 @@
       }
     ],
     "runtime_configuration_changed": false,
-    "hcsn_native_kernel_verified": false
+    "hcsn_native_kernel_verified": false,
+    "latest_readback": {
+      "receipt": "HIA_READBACK.json",
+      "backend": "HIA_BACKEND_PROFILE.json",
+      "backend_complete": true,
+      "core_coverage": "first 4096-byte page; remainder not read in this refresh",
+      "reads": [
+        {
+          "kind": "backend",
+          "job_id": "1a2a08f21a6-d253-e259",
+          "read_status": "completed",
+          "exit_code": 0
+        },
+        {
+          "kind": "core_first_page",
+          "job_id": "1a2a08f21a6-d253-e25a",
+          "read_status": "completed",
+          "exit_code": 0
+        }
+      ],
+      "numeric_interface_gap": "Observed direct-linux-x86_64.v1 profile declares integer/bool scalar ABI and no f64 arithmetic or exp/expm1/log1p/sqrt interfaces; no HCSN native kernel executed"
+    }
   },
   "scope": "Observed discovery, build and request states only. No claimed cloud scientific run, HIA training, hardware advantage or continuous 20-hour research completion."
 }

@@ -12,6 +12,7 @@
 | --- | --- | --- |
 | 固定物理上壁 `H` 的兼容成本逆解与特征导数 | 9 组数学／数值资格检查通过，含独立原公式与 ODE 对照；交叉审阅发现的消去、实际边界舍入、曲率接口与极端尺度问题均已修复 | [实现与复现](../../tools/hcsn/fixed_upper_cost_20261222/README.md) |
 | 独立归一化 BP 对照入口 | `just fmt` 成功；Rust 1.95.0 编译原始、归一化、测试三种程序；8 项测试通过，其中 6 项新增 | [实现与构建证据](../../tools/hcsn/reflected_normalized_bp_20261222/README.md) |
+| 固定特征的读出 ridge／RLS | 实际执行后两种解相符；平方目标下降但分类 CE 与准确率退化，负结果完整保留 | [实验、推导与原始结果](../../tools/hcsn/frozen_readout_rls_20261222/README.md) |
 | 完整主树与远端 heads 清单 | 17,829 个文件路径、17,174 个唯一 blob、5,863 个 heads；深读聚焦本任务依赖 | [结构审计](REPOSITORY_REVIEW_ZH.md)、[机器清单](REPOSITORY_INVENTORY.json) |
 | 最新训练／编辑文献与数学适用域 | 核验正式来源与作者代码；区分预训练、局部编辑和固定特征读出拟合 | [训练与对照](TRAINING_AND_COMPARATORS_ZH.md) |
 | 旧断链定位 | 155 个相对链接中 3 个目标缺失，均指向旧 normalized 目录；当前比较 README 已改指本次独立实现 | [审计记录](REPOSITORY_REVIEW.json) |
@@ -192,6 +193,20 @@ ROME、MEMIT 的官方代码会用 Adam 和 `loss.backward()` 求目标向量；
 
 最值得验证的组合是：解析动态／边界块负责可解释的状态演化，稳定读出或低秩记忆支持快速编辑，表示主干保留精确 BP。若要编辑 recurrent coupling，必须同时满足可达性与稳定域；候选目标下降不能保证自由运行网络的任务损失下降，现有 [目标实现误差界](../../tools/hcsn/reflected_comparison_20261221/DIRECT_REALIZATION_BOUND.md) 和 [残差传播界](../../tools/hcsn/reflected_comparison_20261221/DRIVE_RESIDUAL_PROPAGATION.md) 正是在补这一环。
 
+### 本轮真实执行的读出实验
+
+进一步用原始初值保留的 256 行 fit 特征执行了一个独立子问题：冻结全部 76 个 body 坐标，编辑 90 个读出坐标；保留原八维特征和 intercept，固定 `lambda=1`、one-hot 标签及原 head 先验，求解平方损失。协议在新拟合前封存，开发集只在两个解固定后评价。这与旧 upper32 内部编辑的参数空间不同。
+
+| 读出方法 | Fit CE | Fit 正确／256 | 开发集 CE | 开发集正确／1495 |
+| --- | ---: | ---: | ---: | ---: |
+| 原始 head | 0.8309671710 | 195 | 0.8831609066 | 1135 |
+| 批量 ridge | 1.8241077713 | 181 | 1.8462851005 | 1019 |
+| 流式 RLS | 1.8241077713 | 181 | 1.8462851005 | 1019 |
+
+两个解的最大参数差为 `3.55e-15`，正规方程缩放残差分别为 `3.88e-15`、`5.59e-15`，原 body 的 608 字节保持不变。fit 正则平方目标从 `34976.63818` 降至 `741.85569`，但 CE 和准确率同时退化。这给出了直接的反例：局部线性问题的解析最优权重不自动等于分类任务改进。
+
+批量求解和 RLS 一遍的单次窗口分别为 `0.002307599 s`、`0.006399056 s`；它们排除了历史特征提取和 body 前反向，不能与第 6 节的整网训练窗口作速度胜负比较。完整 source、输入身份、全部负结果和独立保存数据复核见 [固定特征读出实验](../../tools/hcsn/frozen_readout_rls_20261222/README.md) 与 [INDEPENDENT_REVIEW.json](../../tools/hcsn/frozen_readout_rls_20261222/INDEPENDENT_REVIEW.json)。
+
 ## 8. 与 SNN、Transformer 和多模态 encoder 的比较
 
 | 方向 | 可检验的潜在收益 | 实际需要比较的代价 |
@@ -221,7 +236,9 @@ HCSN 可以成为这个架构的连续状态块。全局 NDU 的 continuation es
 
 HIA 最适合承载稳定解析场、融合前向／伴随、批量小矩阵解、显式 state／reset 生命周期以及可回滚的权重写入。编译时可共享特征根和归一化常数，融合通道计算，减少解释器与调度开销。数值合同应保留 `expm1/log1p`、定义域检查、精度／后备策略和导数规则。
 
-本轮 pinned main 的 13 个 `.hia` 文件位于 WSP 研究路径，不能据此证明 HCSN 前向、反向、重置和训练链已经 HIA 原生化。当前产品 PEN 加载／消费路径也不能作为 QVI/reflected 集成的替代证据。本轮后续刷新已成功读取能力 manifest，得到 `hepta.hia.program.v8` 与具体 catalog 身份。backend／Core 内容读取关联到的原作业终态均为 exit 127，原作业配置的解释器不存在；这些是被工具返回的原作业状态，不能当作本轮原生算子成功执行或任意当前主机的健康结论。详情见 [计算观察](COMPUTE_OBSERVATION.json)。
+本轮 pinned main 的 13 个 `.hia` 文件位于 WSP 研究路径，当前产品 PEN 加载／消费路径与 QVI/reflected 研究路径也仍分开。后续刷新已成功读取能力 manifest。新的分页读取进一步完成了整个 backend profile 及 Core 文档第一页，两个读取作业均 exit 0；完整 backend 原字节已按服务给出的 SHA256 核验并保存在 [HIA_BACKEND_PROFILE.json](HIA_BACKEND_PROFILE.json)，读取身份见 [HIA_READBACK.json](HIA_READBACK.json)。先前关联到旧作业的 exit 127 历史记录仍保留在 [计算观察](COMPUTE_OBSERVATION.json)，不再作为当前读取状态。
+
+实际发现的 `hepta.hia.program.direct-linux-x86_64.v1` profile 声明整数／布尔标量 ABI、50 个整数／布尔／所有权／缓冲等 opcode，以及分配与内存操作的 runtime imports；这个 profile 没有声明本次 f64 HCSN 所需的浮点算术和 `exp/expm1/log1p/sqrt` 数值接口。当前可先承载受支持的状态与资源管理部分；数学内核要先补齐并资格化对应数值 profile、批量接口和伴随规则，再接入原生前向／反向。此结论限定于本次实际读取的 profile，不能推为所有 HIA 实现的永久能力边界。
 
 HIA 的性能主张应在同一数值精度与任务质量下比较编译器后端、向量化、批量吞吐、内存和实际设备能耗。用 HIA 包装 Python／Rust 调用的路线与原生算子 lowering 应分别记录。
 
@@ -235,7 +252,7 @@ HIA 的性能主张应在同一数值精度与任务质量下比较编译器后�
 | 同机 Direct／BP 时间比较 | 未完成本轮重跑 | 同一硬件、编译器、输入和计时范围，保留完整成本 |
 | 固定 `H` 整网接入 | 标量接口完成，整网未接入 | 几何／归一化／概率律一致的 forward+reverse 与差分验证 |
 | QVI／reflected 产品集成 | 研究实现与 PEN 产品路径分离 | 明确模型格式、生产消费路径、状态恢复与实际工具调用闭环 |
-| HIA 原生 HCSN | 未验证 | backend／Core 契约可用，原生算子、导数和端到端一致性通过 |
+| HIA 原生 HCSN | 已读到 backend，发现具体数值接口缺口 | 资格化 f64／稳定超越函数／批量与伴随接口，再通过原生前向反向及端到端一致性 |
 | 全模态主干优势 | 研究假设 | 匹配现代基线的多种子质量、time-to-quality、显存与实测能耗 |
 
 运行时优先观察了 Colab／Kaggle 的现有资源；6 个候选均未 ready，包含 transport、bootstrap 和 busy 情况。独立编译改用已配置 desktop CPU，标量数值验证在当前执行环境完成。没有把历史云端成功当成本轮资源可用，也没有设置定时续研任务或以固定时长的空跑替代研究。
