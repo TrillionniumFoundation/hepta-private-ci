@@ -83,6 +83,7 @@ pub async fn run(
     let objective_input_owner = config.objective_input_owner();
     let objective_memory_input_host = config.objective_memory_input_host();
     let objective_turn_owner = config.objective_turn_owner();
+    let objective_memory_turn_route = config.objective_memory_turn_route();
     let (identity, registry, writer_lock) = config.into_parts();
     let _writer_lock = writer_lock;
     let federation_owner_layouts = registry
@@ -141,6 +142,15 @@ pub async fn run(
         state.objective_turn_owner.set(owner).map_err(|_| {
             AgentdError::Invalid("Objective turn route already attached".to_string())
         })?;
+    }
+    if let Some(route) = objective_memory_turn_route {
+        let owner = state.objective_turn_owner.get().ok_or_else(|| AgentdError::Invalid(
+            "canonical Memory turn requires the original App Server owner".to_owned(),
+        ))?;
+        route.require_host(owner)?;
+        state.objective_memory_turn_route.set(route).map_err(|_| AgentdError::Invalid(
+            "canonical Memory turn route already attached".to_owned(),
+        ))?;
     }
     if let Some(current) = retrieval_context {
         state

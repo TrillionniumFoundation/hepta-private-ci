@@ -36,6 +36,14 @@ pub struct AgentdPublishedObjectiveInputV1<'a> {
 }
 
 impl AgentdPublishedObjectiveInputV1<'_> {
+    pub(crate) fn original_memory_owner(
+        &self,
+    ) -> Result<std::sync::Weak<crate::AgentdState>, crate::AgentdError> {
+        self.memory_owner.cloned().ok_or_else(|| crate::AgentdError::Protocol(
+            "original Objective control owner is unavailable".to_owned(),
+        ))
+    }
+
     pub(crate) fn to_owned_work(&self) -> super::AgentdPublishedObjectiveWorkV1 {
         AgentdPublishedObjectiveWorkV1 {
             record: self.record.clone(),

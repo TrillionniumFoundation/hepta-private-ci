@@ -84,6 +84,7 @@ pub struct AgentdConfig {
     objective_input_owner: Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>>,
     objective_memory_input_host: Option<codex_extension_api::ObjectiveMemoryInputHostV1>,
     objective_turn_owner: Option<std::sync::Arc<codex_app_server::AppServerObjectiveTurnOwnerV1>>,
+    objective_memory_turn_route: Option<std::sync::Arc<crate::AgentdObjectiveMemoryTurnRouteV1>>,
     authbus_checkpoint_file: Option<PathBuf>,
     cognitive_ranker: Option<std::sync::Arc<crate::PinnedCognitiveRanker>>,
     production_operations: Option<crate::AgentdProductionOperationRuntimeConfig>,
@@ -211,6 +212,7 @@ impl AgentdConfig {
             objective_input_owner: None,
             objective_memory_input_host: None,
             objective_turn_owner: None,
+            objective_memory_turn_route: None,
             authbus_checkpoint_file: None,
             cognitive_ranker: None,
             production_operations: None,
@@ -746,6 +748,27 @@ impl AgentdConfig {
 
     pub(crate) fn objective_turn_owner(&self) -> Option<std::sync::Arc<codex_app_server::AppServerObjectiveTurnOwnerV1>> {
         self.objective_turn_owner.clone()
+    }
+
+    /// Opt in to the first-publication canonical Memory caller with explicit
+    /// shared tokenizer, content-admission and value owners. This selects no
+    /// target thread or user text and creates no provider permission.
+    pub fn with_objective_memory_turn_route(
+        mut self, route: std::sync::Arc<crate::AgentdObjectiveMemoryTurnRouteV1>,
+    ) -> Result<Self, AgentdError> {
+        let owner = self.objective_turn_owner.as_ref().ok_or_else(|| AgentdError::Invalid(
+            "canonical Memory turn requires its actual App Server route".to_owned(),
+        ))?;
+        route.require_host(owner)?;
+        if self.objective_memory_turn_route.is_some() {
+            return Err(AgentdError::Invalid("canonical Memory turn route already configured".to_owned()));
+        }
+        self.objective_memory_turn_route = Some(route);
+        Ok(self)
+    }
+
+    pub(crate) fn objective_memory_turn_route(&self) -> Option<std::sync::Arc<crate::AgentdObjectiveMemoryTurnRouteV1>> {
+        self.objective_memory_turn_route.clone()
     }
 
     pub(crate) fn into_parts(self) -> (AgentdIdentity, FleetRegistry, File) {

@@ -170,6 +170,19 @@ impl ObjectiveRuntimeHost {
             }
         };
 
+        // The durable RunStart writer is the sole first-publication boundary.
+        // Replaying it cannot prove that an earlier Core turn was never queued
+        // or sent. Refuse a second physical turn before repeating any canonical
+        // policy work; preserve the real immutable publication in the response.
+        if agentd.objective_memory_turn_route.get().is_some()
+            && publication.record.disposition == RunStartObjectiveDispositionV1::Compiled
+            && publication.published.publication.disposition != RunStartAppendDisposition::Inserted
+        {
+            return Ok(ObjectiveStartResult::Admitted(
+                publication.into_admission("canonical_memory_replay_refused"),
+            ));
+        }
+
         let disposition = match publication.record.disposition {
             RunStartObjectiveDispositionV1::Compiled => {
                 match agentd
@@ -196,6 +209,14 @@ impl ObjectiveRuntimeHost {
                                 "canonical intuition admission bound"
                             );
                         }
+                        if let Some(turn) = admission.memory_turn_admission() {
+                            tracing::info!(
+                                thread_id = %turn.thread_id,
+                                turn_id = %turn.turn_id,
+                                publication_digest = %turn.publication_digest,
+                                "canonical Objective input admitted by original Core queue; delivery remains separately observed"
+                            );
+                        }
                         admission.disposition()
                     }
                     None => {
@@ -215,7 +236,7 @@ impl ObjectiveRuntimeHost {
 
 /// The final canonical decision can abstain or defer an already compiled objective.
 fn permits_frozen_credit_preview(disposition: &str) -> bool {
-    matches!(disposition, "compiled" | "canonical_ready")
+    matches!(disposition, "compiled" | "canonical_ready" | "canonical_memory_turn_admitted")
 }
 
 fn objective_payload(

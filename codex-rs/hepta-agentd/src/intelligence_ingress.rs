@@ -258,4 +258,22 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
         self.build_from_published_objective(identity, objective)
             .map(AgentdIntelligenceInvocationV2::from)
     }
+
+    /// Explicit host translation after the original final canonical admission.
+    /// Target thread, user input and retrieval query must come from this host's
+    /// real request composition. The daemon derives none of them from a run ID,
+    /// a Bellman target or a Context digest. This runs in the original bounded
+    /// owner worker and grants no provider/content authority. The caller still
+    /// resolves the actual App Server thread and constructs its original weak
+    /// Memory source independently of this returned plan.
+    fn memory_turn_input_from_admitted(
+        &self,
+        _identity: &AgentdIdentity,
+        _objective: &crate::AgentdPublishedObjectiveInputV1<'_>,
+        _prepared: &crate::PreparedAgentdIntelligenceRunV1,
+    ) -> Result<crate::AgentdObjectiveMemoryTurnInputV1, AgentdError> {
+        Err(AgentdError::Protocol(
+            "canonical Objective Memory turn input producer is unavailable".to_owned(),
+        ))
+    }
 }

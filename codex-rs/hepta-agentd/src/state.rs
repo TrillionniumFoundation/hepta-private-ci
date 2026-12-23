@@ -50,6 +50,11 @@ pub use initial_memory::AgentdSerializedMemoryContextV1;
 pub use initial_memory::AgentdMemoryRankPredictionsV1;
 #[path = "state_objective_submit.rs"]
 mod objective_submit;
+#[path = "objective_memory_dispatch.rs"]
+mod memory_dispatch;
+pub use memory_dispatch::AgentdObjectiveMemoryTurnInputV1;
+pub use memory_dispatch::AgentdObjectiveMemoryTurnRouteV1;
+pub(crate) use memory_dispatch::MemoryTurnAdmission;
 
 pub(crate) struct AgentdState {
     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
@@ -73,6 +78,7 @@ pub(crate) struct AgentdState {
     pub(crate) objective_input_owner: std::sync::OnceLock<Arc<crate::AgentdObjectiveInputOwnerV1>>,
     pub(crate) objective_memory_input_host: std::sync::OnceLock<codex_extension_api::ObjectiveMemoryInputHostV1>,
     pub(crate) objective_turn_owner: std::sync::OnceLock<Arc<codex_app_server::AppServerObjectiveTurnOwnerV1>>,
+    pub(crate) objective_memory_turn_route: std::sync::OnceLock<Arc<AgentdObjectiveMemoryTurnRouteV1>>,
     pub(crate) objective_candidate_state: std::sync::OnceLock<std::sync::Weak<Self>>,
     #[cfg(test)]
     pub(crate) objective_candidates_after_observation: Mutex<Option<Box<dyn FnOnce() + Send>>>,
@@ -230,6 +236,7 @@ impl AgentdState {
             objective_input_owner: std::sync::OnceLock::new(),
             objective_memory_input_host: std::sync::OnceLock::new(),
             objective_turn_owner: std::sync::OnceLock::new(),
+            objective_memory_turn_route: std::sync::OnceLock::new(),
             objective_candidate_state: std::sync::OnceLock::new(),
             #[cfg(test)]
             objective_candidates_after_observation: Mutex::new(None),
@@ -703,6 +710,7 @@ impl AgentdState {
             if self.intuition_policy.get().is_some()
                 || self.intelligence_product.get().is_some()
                 || self.intelligence_invocation.get().is_some()
+                || self.objective_memory_turn_route.get().is_some()
             {
                 return Err(AgentdError::Protocol(
                     "agentd.intuition.service.canonical_composition_required".to_string(),
@@ -813,11 +821,15 @@ impl AgentdState {
                 Ok(crate::AgentdIntelligenceAdmittedOutcomeV1::SlowPath)
             }
         })();
-        crate::intuition_policy_service::finish_canonical_admission(
+        let mut admission = crate::intuition_policy_service::finish_canonical_admission(
             admission,
             authenticated_intuition,
-        )
-        .map(Some)
+        )?;
+        match self.submit_canonical_memory_turn(objective, &admission).await {
+            Ok(turn) => admission.retain_memory_turn_admission(turn),
+            Err(error) => return Err(admission.retain_post_policy_failure(error)),
+        }
+        Ok(Some(admission))
     }
 
     /// Revalidate a durable run-start record against the current owner trust,
