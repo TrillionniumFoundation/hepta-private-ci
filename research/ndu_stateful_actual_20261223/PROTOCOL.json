@@ -1,0 +1,123 @@
+{
+  "schema": "stateful-f64-count16-actual-source-only-profile-v1",
+  "status": "source_only_no_import_model_codec_target_scoring_or_tests_run",
+  "generation_API": "generate_actual_two_step(model,embedding,mask,body,projection,source_profile_sha256=external_frozen_new_manifest,shared_public=None)",
+  "scoring_API": "score_actual_tree(tree,target_payloads_tuple4,prices)",
+  "persistence_API": [
+    "write_generation(tree,put)",
+    "write_evaluation(tree,evaluation,put)"
+  ],
+  "model": {
+    "exact_class": "StatefulPhaseMedia",
+    "physical": "CPU F64[1,2,4,2]",
+    "readout": "CPU F32[16]",
+    "embedding": "CPU F32[4,768]",
+    "mask": "CPU F32[4], nonempty binary, nondifferentiated",
+    "active_base_blocks": 12,
+    "active_base_coordinates": 825155,
+    "body_blocks": 4,
+    "body_coordinates": 28,
+    "projection_blocks": 2,
+    "projection_coordinates": 45,
+    "active_identity_coordinates": 825228,
+    "active_identity_raw_bytes": 3301204,
+    "before_after": "All active parameter word identities, shapes/dtypes/gradient flags plus physical signature/source profile; input words hashed before/after.",
+    "old_flow": "Unused and excluded from active seal. All original whole-checkpoint and updated tensor words remain external retention obligations.",
+    "trust": "Admitted source objects and no concurrent in-place mutation. A hash is not a substitute for a checkpoint/source gate."
+  },
+  "exact_policy": {
+    "source": "Unchanged neural_media_tree.integer_policy",
+    "input": "Original model.policy F32 words",
+    "normalized": "Exact represented-word Fractions divided by exact total",
+    "counts": "1+largest_remainder(11*p), ties by lower action index",
+    "count_total": 16,
+    "floor_count": 1,
+    "innovations": "Each nonSTOP has two equiprobable atoms, STOP one",
+    "RNG_calls": 0,
+    "continuous_floor_relaxation_used": false
+  },
+  "tree": {
+    "nodes": 9,
+    "heads": 76,
+    "payload_decodes": 76,
+    "leaves": 73,
+    "edges": 81,
+    "initial_carry_calls": 1,
+    "live_carry_calls": 8,
+    "last_output_observations_without_carry": 64,
+    "policy_calls": 9,
+    "denominator": 1024,
+    "STOP0": "64*k[4]",
+    "STOP1": "2*k[a]*ell[4]",
+    "last": "k[a]*ell[b]",
+    "each_conditional_mass": 1,
+    "total_terminal_mass": 1,
+    "state_reset": false,
+    "unused_final_phase": false,
+    "target_arguments": false,
+    "quality_calls": 0,
+    "prices_read": false
+  },
+  "public_identity": {
+    "key": "Model seal, complete F64 initial/current state, mask, initial/current actual caches and ordered action/actual-payload history.",
+    "excluded": [
+      "context ID",
+      "occurrence indices",
+      "private innovation labels",
+      "targets",
+      "quality",
+      "price"
+    ],
+    "lineage": "Local IDs and sign paths exist only in provenance. Public keys bind actual bytes.",
+    "old_F32_quotient": false
+  },
+  "retained_generation": {
+    "metadata": "GENERATION.json",
+    "payload_files": 76,
+    "pattern": "payloads/000.txt etc, deterministic mode extension",
+    "metadata_max_bytes": 1048576,
+    "payload_max_bytes_each": 32768,
+    "raw_head_words_retained": false,
+    "raw_head_identity": "Full shape/byte count/SHA only. No independent head inference or raw-head serialization replay is claimed.",
+    "state_words": "Complete F64 root/live/terminal state, F32 readout/mask, observed F64 feedback, projection features/held input.",
+    "required_external": "Full sources, whole original checkpoint and every updated tensor, native process/environment and failure originals.",
+    "target_bytes_read": false
+  },
+  "scoring": {
+    "target_decodes": 4,
+    "payload_quality_calls": 76,
+    "joint_quality_calls": 73,
+    "quality": "Unchanged codec.quality and codec.joint_quality exact Fractions.",
+    "fee": "Unchanged FixedPathPrices.charge binary64 additions, followed by exact Fraction.from_float of that resulting whole charge.",
+    "timing": "Terminal-equivalent research price, not running-cost timing under general gamma/beta.",
+    "old_fee_automatic": false,
+    "measured_cost": false,
+    "record": "SCORES.json <=1MiB, generation hash, target byte identities, full payload and leaf scores plus exact fixed-law expectations.",
+    "completion_fields": [
+      "all_payloads_valid",
+      "text_valid_nonempty"
+    ],
+    "new_completion_constraint_selected": false,
+    "clipping": false,
+    "Q32": false,
+    "CE_or_recursive_value": false,
+    "optimizer": false,
+    "selection": false
+  },
+  "scope": {
+    "independent_reader_implemented": false,
+    "full_composed_qualification": false,
+    "actual_run": false,
+    "new_targets_read": false,
+    "training": false,
+    "large_encoder_forward": false,
+    "HIA_deployment": false,
+    "semantic_or_generalization_claim": false
+  },
+  "next_before_execution": [
+    "Source review and externally pinned single-instance imports",
+    "Independent complete-F64/count16/codec reader",
+    "Frozen prices/global objective/update/acceptance and full checkpoint retention",
+    "Bounded prospective composition checks and exact private runtime request"
+  ]
+}
