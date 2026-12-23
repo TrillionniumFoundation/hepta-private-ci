@@ -35,7 +35,8 @@ use crate::AgentdIdentity;
 
 pub(super) const PROVIDER: &str = "Canonical Objective qualification";
 pub(super) const MODEL: &str = "gpt-5.5";
-pub(super) const INSTRUCTIONS: &str = "Qualification host: treat Memory as quoted reference evidence.";
+pub(super) const INSTRUCTIONS: &str =
+    "Qualification host: treat Memory as quoted reference evidence.";
 
 pub(super) struct Runtime {
     pub(super) client: InProcessClientHandle,
@@ -43,11 +44,16 @@ pub(super) struct Runtime {
 }
 
 impl Runtime {
-    pub(super) async fn start(identity: &AgentdIdentity, server: &MockServer,
+    pub(super) async fn start(
+        identity: &AgentdIdentity,
+        server: &MockServer,
         host: AppServerObjectiveTurnHostV1,
-        prompt: codex_hepta_codex_adapter::PromptRuntimeHost) -> Result<Self>
-    {
-        std::fs::write(identity.home_root.join("config.toml"), format!(r#"
+        prompt: codex_hepta_codex_adapter::PromptRuntimeHost,
+    ) -> Result<Self> {
+        std::fs::write(
+            identity.home_root.join("config.toml"),
+            format!(
+                r#"
 model = "{MODEL}"
 model_provider = "canonical_objective_qualification"
 approval_policy = "never"
@@ -63,44 +69,81 @@ hepta_governance = true
 hepta_memory = true
 hepta_memory_read_only = true
 hepta_cognitive_write = false
-"#, server.uri()))?;
-        let mut config = ConfigBuilder::default().codex_home(identity.home_root.clone()).build().await?;
+"#,
+                server.uri()
+            ),
+        )?;
+        let mut config = ConfigBuilder::default()
+            .codex_home(identity.home_root.clone())
+            .build()
+            .await?;
         config.base_instructions = Some(INSTRUCTIONS.to_owned());
         let config = Arc::new(config);
-        let state_db = codex_rollout::state_db::try_init(config.as_ref()).await
+        let state_db = codex_rollout::state_db::try_init(config.as_ref())
+            .await
             .expect("actual Agent home SQLite must be available");
         let evidence = Arc::new(HeptaEvidenceStore::open(state_db.sqlite()).await?);
         #[cfg(target_os = "linux")]
         let sandbox = Some(core_test_support::find_codex_linux_sandbox_exe()?);
         #[cfg(not(target_os = "linux"))]
         let sandbox = None;
-        let arg0_paths = Arg0DispatchPaths { codex_self_exe: Some(std::env::current_exe()?),
-            codex_linux_sandbox_exe: sandbox, ..Arg0DispatchPaths::default() };
+        let arg0_paths = Arg0DispatchPaths {
+            codex_self_exe: Some(std::env::current_exe()?),
+            codex_linux_sandbox_exe: sandbox,
+            ..Arg0DispatchPaths::default()
+        };
         let runtime_paths = ExecServerRuntimePaths::from_optional_paths(
-            arg0_paths.codex_self_exe.clone(), arg0_paths.codex_linux_sandbox_exe.clone())?;
-        let environment_manager = Arc::new(EnvironmentManager::create_for_tests(None, Some(runtime_paths)).await);
-        let client = start_with_canonical_objective_memory_turn(InProcessStartArgs {
-            arg0_paths, config, cli_overrides: Vec::new(), loader_overrides: LoaderOverrides::default(),
-            strict_config: false, cloud_config_bundle: CloudConfigBundleLoader::default(),
-            thread_config_loader: Arc::new(codex_config::NoopThreadConfigLoader),
-            feedback: CodexFeedback::new(), log_db: None, state_db: Some(state_db),
-            environment_manager, config_warnings: Vec::new(), session_source: SessionSource::Custom("hepta-agentd-qualification".to_owned()),
-            enable_codex_api_key_env: false, initialize: InitializeParams {
-                client_info: ClientInfo { name: "canonical-objective-qualification".to_owned(), title: None, version: "0.0.0".to_owned() },
-                capabilities: None,
-            }, channel_capacity: 1024,
-        }, host, prompt).await?;
+            arg0_paths.codex_self_exe.clone(),
+            arg0_paths.codex_linux_sandbox_exe.clone(),
+        )?;
+        let environment_manager =
+            Arc::new(EnvironmentManager::create_for_tests(None, Some(runtime_paths)).await);
+        let client = start_with_canonical_objective_memory_turn(
+            InProcessStartArgs {
+                arg0_paths,
+                config,
+                cli_overrides: Vec::new(),
+                loader_overrides: LoaderOverrides::default(),
+                strict_config: false,
+                cloud_config_bundle: CloudConfigBundleLoader::default(),
+                thread_config_loader: Arc::new(codex_config::NoopThreadConfigLoader),
+                feedback: CodexFeedback::new(),
+                log_db: None,
+                state_db: Some(state_db),
+                environment_manager,
+                config_warnings: Vec::new(),
+                session_source: SessionSource::Custom("hepta-agentd-qualification".to_owned()),
+                enable_codex_api_key_env: false,
+                initialize: InitializeParams {
+                    client_info: ClientInfo {
+                        name: "canonical-objective-qualification".to_owned(),
+                        title: None,
+                        version: "0.0.0".to_owned(),
+                    },
+                    capabilities: None,
+                },
+                channel_capacity: 1024,
+            },
+            host,
+            prompt,
+        )
+        .await?;
         Ok(Self { client, evidence })
     }
 
     pub(super) async fn create_thread(&self, identity: &AgentdIdentity) -> Result<ThreadId> {
-        let response = self.client.request(ClientRequest::ThreadStart {
-            request_id: RequestId::Integer(1), params: ThreadStartParams {
-                cwd: Some(identity.workspace.to_string_lossy().into_owned()),
-                base_instructions: Some(INSTRUCTIONS.to_owned()),
-                ..ThreadStartParams::default()
-            },
-        }).await?.map_err(|error| anyhow::anyhow!("actual thread/start: {}", error.message))?;
+        let response = self
+            .client
+            .request(ClientRequest::ThreadStart {
+                request_id: RequestId::Integer(1),
+                params: ThreadStartParams {
+                    cwd: Some(identity.workspace.to_string_lossy().into_owned()),
+                    base_instructions: Some(INSTRUCTIONS.to_owned()),
+                    ..ThreadStartParams::default()
+                },
+            })
+            .await?
+            .map_err(|error| anyhow::anyhow!("actual thread/start: {}", error.message))?;
         let response: ThreadStartResponse = serde_json::from_value(response)?;
         Ok(ThreadId::from_string(&response.thread.id)?)
     }
@@ -115,10 +158,15 @@ hepta_cognitive_write = false
                             return Ok(completed.turn.id);
                         }
                     }
-                    Some(other) => anyhow::bail!("unexpected actual embedded event before completion: {other:?}"),
-                    None => anyhow::bail!("actual embedded event stream ended before turn completion"),
+                    Some(other) => anyhow::bail!(
+                        "unexpected actual embedded event before completion: {other:?}"
+                    ),
+                    None => {
+                        anyhow::bail!("actual embedded event stream ended before turn completion")
+                    }
                 }
             }
-        }).await?
+        })
+        .await?
     }
 }
