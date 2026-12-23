@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.ndu.confirmation.cloud-build.v1",
+  "payload_name": "cloud_entry.py",
+  "payload_bytes": 59049,
+  "payload_sha256": "17d4238fb70182d05b3766cfe9828d270f75cf583316ac3cbdbd0d60c3b65603",
+  "runtime_template_sha256": "fc4a03b1fb9995b1e40e6a91d58c234f60ea2a6cd4155e3c61a5f19bfbb1f955",
+  "source_bundle_bytes": 34909,
+  "configuration": {
+    "parent_source_ref": "d215b4eb4595fc53379b8e3577704c262d8c8871",
+    "confirmation_protocol_sha256": "d2cde87cfedbc1f6449d4c45fb995cd669f5077b3595a6fe4793c54644f6f611",
+    "source_sha256": {
+      "PROTOCOL.json": "f75d0606345bacc6623f48092bcd41cb862a324b9ac468c23e79f1849181590c",
+      "confirmation/PREEXECUTION_RECEIPT.json": "4443e2d905d2240455119e9d68a506ca1a230d4dddef2b5ace0e441e3efda3f7",
+      "confirmation/PROTOCOL.json": "d2cde87cfedbc1f6449d4c45fb995cd669f5077b3595a6fe4793c54644f6f611",
+      "confirmation/README_ZH.md": "bd669b404218084bf11ae4729f159c8184d229e2a42035aa936838e96e8745be",
+      "confirmation/confirmation.py": "0aff52fa90e03f27e231fc26df4bd65d1a81c90b131aa7def27006085c08a1ef",
+      "confirmation/confirmation_data.py": "6df949dd3924cccebd80a063e5fe0150c8e1c3f426de6441f364439c7873755c",
+      "confirmation/test_confirmation.py": "3ba7918bd52ecc0a69c5e41718b743d569c9fcc7b4b847f87dba46ff6f777044",
+      "fit_policy.py": "4bbbabf3e97983bdae624cbda18b99cb8aa8200c5aed49ef767a649340d26905",
+      "numpy_model.py": "fa688d20e359122d236275f44f74b67e4ad4d9846a65c66287c9fcda5ce4c921",
+      "runner.py": "6bfe88ba076812385fb4f0b9c8777aae19614fc8e122f59e26ae8baf5dba1730"
+    },
+    "source_bundle_sha256": "9f39062386975ddcfa36dc260006612c23474cfd9b8f136c97d4a649ee0c794a",
+    "v2_artifact_ref": "0eecc565edfaec2532f54b2418de8d63f732dd13",
+    "old_archive_url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/c11481263abbf48c01b4b5ae5c928df5b2810f0b/research/ndu_completion_20261219/joint_control_digits_20261220/evidence/hepta-ndu-joint-20261220.tar.xz",
+    "old_archive_sha256": "fcf44c688d7127e9b4605a51db3761663e6fc169346b2e89103823b06008c11b",
+    "old_archive_bytes": 9199020,
+    "v2_archive_url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/0eecc565edfaec2532f54b2418de8d63f732dd13/research/ndu_continuation_20261223/evidence/v2/continuation_results.zip",
+    "v2_archive_sha256": "3db4507fb59dd7a48503292bdcaac281e757a93df0773073defab259a190acef",
+    "v2_archive_bytes": 2587128,
+    "official_zip_url": "https://archive.ics.uci.edu/static/public/80/optical+recognition+of+handwritten+digits.zip",
+    "artifact_byte_limit": 33554432
+  },
+  "declared_outputs": [
+    "confirmation_results.zip",
+    "execution_status.json"
+  ],
+  "data_downloaded_by_builder": false,
+  "official_data_read_by_builder": false,
+  "runtime_profile": "public-ml-600s-work1g-art32m-v1",
+  "wall_cap_seconds": 600,
+  "failure_contract": "Continuous status and an initial diagnostic ZIP survive interruption. Completed failures retain explicit diagnostics; complete scientific output is never pruned."
+}
