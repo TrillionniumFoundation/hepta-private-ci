@@ -1,0 +1,94 @@
+{
+  "schema": "continuous-carry-torch-first-order-wiring-v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "parent_manifest": {
+    "name": "SOURCE_MANIFEST.json",
+    "bytes": 1551,
+    "sha256": "9a302b0e61e9a2687befdc751c6304051c3daae72b3350a7a694a31044b16a97"
+  },
+  "prior_sources_changed": false,
+  "production": {
+    "entry": "carry_torch.carry(engine,state,held_input,parameters,steps=4)",
+    "state": "CPU torch.float64 [N,2,4,2], 1<=N<=128",
+    "held_input": "CPU torch.float64 [N,1], each absolute value <=1",
+    "shared_body": {
+      "U_0": [
+        4,
+        1
+      ],
+      "bias_0": [
+        4
+      ],
+      "U_1": [
+        4,
+        4
+      ],
+      "bias_1": [
+        4
+      ]
+    },
+    "body_coordinates": 28,
+    "steps": "exact int 0..64",
+    "forward": "CarryReference.step with copied immutable F64 operands",
+    "backward": "CarryReference.pullback of the actual saved transition, all state/input/body VJPs; shared body sum over batch",
+    "input_casts": false,
+    "state_reset": false,
+    "autograd_order": 1,
+    "once_differentiable": true,
+    "saved_tensor_version_guard": true,
+    "projection_and_output_cast": "native Torch outside this bridge"
+  },
+  "checks": {
+    "entry": "check_carry_torch.run_checks(engine,emit)",
+    "fixed_groups": 3,
+    "records_if_complete": 4,
+    "group_names": [
+      "torch_single_feedback_full_vjp",
+      "torch_two_feedback_shared_parameter_chain",
+      "torch_zero_steps_and_native_readout_cast"
+    ],
+    "batch": 2,
+    "macrosteps": [
+      0,
+      2
+    ],
+    "body_coordinates_checked": 28,
+    "public_projection_coordinates_checked": 45,
+    "finite_difference_directions_added": 0,
+    "old_sixteen_check_suite_called": false,
+    "absolute_allowance": 2e-12,
+    "relative_allowance": 2e-11,
+    "comparison": "all finite, same shapes, abs(a-b)<=atol+rtol*max(abs(a),abs(b))",
+    "exact_comparisons": [
+      "zero-step entire F64 state bytes",
+      "zero-step native F32 readout bytes",
+      "second reference initial equals first full endpoint"
+    ],
+    "no_RNG": true,
+    "no_actual_model_dataset_optimizer": true,
+    "zero_step_cast_scope": "native autograd cast convention, not a finite difference of F32 rounding"
+  },
+  "retention": {
+    "sink": "required callable emit(name,JSON-safe record); existing check_carry.pack",
+    "saved": "complete NumPy baseline physical/projection traces and VJPs; actual Torch operands, public intermediates, endpoint and all gradients; original F32 readout/cotangent words",
+    "arrays": "dtype/shape/raw C-order hex/SHA256",
+    "torch_ctx_internal_trace_serialized_separately": false,
+    "summary_not_a_substitute_for_records": true,
+    "failure": "write comparison record before raising; caller retains actual process stdout/stderr/exit; no automatic retry"
+  },
+  "integration": {
+    "single_reference_instance": true,
+    "load_order": "admit and load unchanged parent sources, instantiate one CarryReference, then load two new modules; ordinary caller may invoke the parent 16 checks and these 3 groups once each",
+    "outer_runner_added": false,
+    "execution_authorized_by_this_source": false
+  },
+  "non_claims": [
+    "No old zero-U0 or fixed-initial Torch qualification transfer",
+    "No independent reimplementation of the physical VJP",
+    "No second-order, CUDA, F32 physics, vmap/JVP or compiled-kernel support",
+    "No derivatives through discrete codecs, argmax, EOS or sampling",
+    "No separate serialization/authentication of every internal Torch ctx object",
+    "No performance or full-model learning/recursive NDU claim",
+    "Version-mutation rejection and higher-order rejection are source contracts, not extra executed cases"
+  ]
+}
