@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.ndu.hcsn-bridge.real-rk4-inverse-profile.v1",
+  "passed": true,
+  "mathematical_object": "Exact analytic channels and real-arithmetic RK4; not IEEE map injectivity",
+  "source_ref": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+  "reference_sha256": {
+    "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+    "fixed_upper_phase_20261222/phase.py": "7d275ca50c91f4e42291e4e054ec260c218c1afb223a1efe756faf95c3e0dc00",
+    "fixed_upper_phase_network_20261222/network.py": "bf34cde28e1350e6a30cc4b24cfa3ba1f8d418f29ec6be223c89bb87260b0b0f"
+  },
+  "local_source_sha256": {
+    "bridge.py": "83af33e9b6bab95ea561d251c76ac47d0a5553f47ee8a477f52550df657c0e60",
+    "check_invertible_profile.py": "772ffaf90a1e7fc4f27e81e559a1c50e216135fd94f42c057eb6c629033d191f"
+  },
+  "exact_inequalities": {
+    "call_normalizer_lower": {
+      "numerator": 155,
+      "denominator": 72
+    },
+    "call_slope_upper": {
+      "numerator": 144,
+      "denominator": 155
+    },
+    "risk_slope_upper": {
+      "numerator": 1,
+      "denominator": 2
+    },
+    "field_lipschitz_upper": {
+      "numerator": 40849,
+      "denominator": 9300
+    },
+    "alpha_upper": {
+      "numerator": 561,
+      "denominator": 2500
+    },
+    "rk4_residual_lipschitz_upper": {
+      "numerator": 5167467,
+      "denominator": 20480000
+    },
+    "simple_residual_upper": {
+      "numerator": 13,
+      "denominator": 50
+    }
+  },
+  "analytic_premises": "Endpoint-positive exponential decomposition and C1 constant extension proved in the note",
+  "trajectories_sampled": 0,
+  "training_or_evaluation_rows_read": 0,
+  "full_machine_rounding_claim": false,
+  "uniform_network_condition_number_claim": false
+}

@@ -10,6 +10,7 @@ values that improve generated content enough to pay for the controller.
 | --- | --- |
 | [FRAMEWORK_ZH.md](FRAMEWORK_ZH.md) | Encoder initial conditions, neuron dynamics, recursive NDU, physical portfolio actions, conditional Merton solutions, training and inference |
 | [NDU_POLICY_REGULARIZATION_ZH.md](NDU_POLICY_REGULARIZATION_ZH.md) | Finite-action risk recursion, pathwise log-policy costs, exact softmax/Rényi identity, and the distinct external-KL objective |
+| [NDU_CRITIC_PROPAGATION_ZH.md](NDU_CRITIC_PROPAGATION_ZH.md) | Action-span critic errors, a quadratic softmax loss bound, finite-budget paths and the exact risk-distorted weighting |
 | [AUDIT_ZH.md](AUDIT_ZH.md) | Full main-tree inventory and focused implementation/evidence audit, with exact main/research snapshots |
 | [RESULTS_ZH.md](RESULTS_ZH.md) | Original and new negative/positive results, sample-versus-expectation distinction, HIA execution and remaining acceptance conditions |
 | [METHOD.md](METHOD.md) | Frozen-generator continuation fitting, split discipline, single-path execution and cost accounting |
@@ -18,6 +19,7 @@ values that improve generated content enough to pay for the controller.
 | [hia_gate/README.md](hia_gate/README.md) | Direct HIA build, scoped machine verification and native-controlled generation |
 | [inference_benchmark/RESULTS_ZH.md](inference_benchmark/RESULTS_ZH.md) | Five-arm matched runtime experiment, complete archive and independent checks |
 | [Initial-state bridge](../ndu_hcsn_bridge_20261223/DESIGN_ZH.md) | Encoder-to-phase-to-head gradients, fixed-step state bound and three-arm training protocol |
+| [Phase state representation](../ndu_hcsn_bridge_20261223/INVERTIBILITY_AND_REPRESENTATION_ZH.md) | A real-arithmetic discrete inverse bound and its implications for encoder information, parameter identifiability and training comparisons |
 
 ## Evidence and version boundaries
 
