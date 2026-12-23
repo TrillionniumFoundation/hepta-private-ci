@@ -17,6 +17,9 @@ use crate::admit_manifest_at_withdrawal_head_v3;
 use crate::test_support::FixtureValue;
 use crate::test_support::artifact_test_dir;
 
+#[path = "cell_parameter_closure_tests.rs"]
+mod parameter_closure;
+
 fn id(value: &str) -> StableId {
     StableId::new(value.to_owned()).fixture("stable id")
 }
