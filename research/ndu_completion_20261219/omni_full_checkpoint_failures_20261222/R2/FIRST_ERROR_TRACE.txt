@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/content/hepta_jobs/f00adb6e-8f81-49d0-b2db-5cf413dac40b/work/ndu_full_checkpoint_text_v1/source/worker.py", line 268, in main
+    run(args, result, journal)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/hepta_jobs/f00adb6e-8f81-49d0-b2db-5cf413dac40b/work/ndu_full_checkpoint_text_v1/source/worker.py", line 122, in run
+    modules, dependency_report = required_imports(args.target, read_json(HERE / "WHEELS.json"),
+                                 ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        read_json(HERE / "BASE_RUNTIME.json")["base_versions"], journal)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/hepta_jobs/f00adb6e-8f81-49d0-b2db-5cf413dac40b/work/ndu_full_checkpoint_text_v1/inputs/bootstrap/dependency_gate.py", line 68, in required_imports
+    module, item = module_identity(name)
+                   ~~~~~~~~~~~~~~~^^^^^^
+  File "/content/hepta_jobs/f00adb6e-8f81-49d0-b2db-5cf413dac40b/work/ndu_full_checkpoint_text_v1/inputs/bootstrap/dependency_gate.py", line 58, in module_identity
+    require(encoded == expected.value, "module_record_bytes_" + name)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/hepta_jobs/f00adb6e-8f81-49d0-b2db-5cf413dac40b/work/ndu_full_checkpoint_text_v1/inputs/bootstrap/dependency_gate.py", line 25, in require
+    raise ValueError(code)
+ValueError: module_record_bytes_torch

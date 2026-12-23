@@ -1,0 +1,97 @@
+Traceback (most recent call last):
+  File "/content/hepta_jobs/411a4a29-ebfa-4959-870d-3800fb23ea73/work/ndu_full_checkpoint_text_v1/source/worker.py", line 122, in run
+    modules, dependency_report = required_imports(args.target, read_json(HERE / "WHEELS.json"),
+                                 ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        read_json(HERE / "BASE_RUNTIME.json")["base_versions"], journal)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/hepta_jobs/411a4a29-ebfa-4959-870d-3800fb23ea73/work/ndu_full_checkpoint_text_v1/inputs/bootstrap/dependency_gate.py", line 68, in required_imports
+    module, item = module_identity(name)
+                   ~~~~~~~~~~~~~~~^^^^^^
+  File "/content/hepta_jobs/411a4a29-ebfa-4959-870d-3800fb23ea73/work/ndu_full_checkpoint_text_v1/inputs/bootstrap/dependency_gate.py", line 47, in module_identity
+    module = importlib.import_module(name)  # A required import exception propagates.
+  File "/usr/lib/python3.13/importlib/__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1404, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1369, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1340, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1027, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/usr/local/lib/python3.13/dist-packages/torch/__init__.py", line 2586, in <module>
+    _C._initExtension(_manager_path())  # pyrefly: ignore[bad-argument-type]
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py", line 32, in <module>
+    from ._utils import _get_device_index
+  File "/usr/local/lib/python3.13/dist-packages/torch/cuda/_utils.py", line 9, in <module>
+    from cuda.bindings import (  # pyrefly: ignore[missing-import]
+    ...<2 lines>...
+    )
+  File "cuda/bindings/runtime.pyx", line 1, in init cuda.bindings.runtime
+  File "cuda/bindings/cyruntime.pyx", line 948, in init cuda.bindings.cyruntime
+  File "/usr/local/lib/python3.13/dist-packages/cuda/pathfinder/__init__.py", line 22, in <module>
+    from cuda.pathfinder._dynamic_libs.load_nvidia_dynamic_lib import load_nvidia_dynamic_lib as load_nvidia_dynamic_lib
+  File "/usr/local/lib/python3.13/dist-packages/cuda/pathfinder/_dynamic_libs/load_nvidia_dynamic_lib.py", line 20, in <module>
+    from cuda.pathfinder._dynamic_libs.platform_loader import LOADER
+  File "/usr/local/lib/python3.13/dist-packages/cuda/pathfinder/_dynamic_libs/platform_loader.py", line 37, in <module>
+    from cuda.pathfinder._dynamic_libs import load_dl_linux as _impl
+  File "/usr/local/lib/python3.13/dist-packages/cuda/pathfinder/_dynamic_libs/load_dl_linux.py", line 42, in <module>
+    LIBDL = _load_libdl()
+  File "/usr/local/lib/python3.13/dist-packages/cuda/pathfinder/_dynamic_libs/load_dl_linux.py", line 35, in _load_libdl
+    name = ctypes.util.find_library("dl") or "libdl.so.2"
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/ctypes/util.py", line 351, in find_library
+    return _findSoname_ldconfig(name) or \
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/ctypes/util.py", line 312, in _findSoname_ldconfig
+    with subprocess.Popen(['/sbin/ldconfig', '-p'],
+         ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          stdin=subprocess.DEVNULL,
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+                          stderr=subprocess.DEVNULL,
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          stdout=subprocess.PIPE,
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+                          env={'LC_ALL': 'C', 'LANG': 'C'}) as p:
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 1040, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 1877, in _execute_child
+    self._posix_spawn(args, executable, env, restore_signals, close_fds,
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      p2cread, p2cwrite,
+                      ^^^^^^^^^^^^^^^^^^
+                      c2pread, c2pwrite,
+                      ^^^^^^^^^^^^^^^^^^
+                      errread, errwrite)
+                      ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 1821, in _posix_spawn
+    self.pid = os.posix_spawn(executable, args, env, **kwargs)
+               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/hepta_jobs/411a4a29-ebfa-4959-870d-3800fb23ea73/work/ndu_full_checkpoint_text_v1/source/import_policy.py", line 71, in audit
+    return self._checked_audit(event, args)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/content/hepta_jobs/411a4a29-ebfa-4959-870d-3800fb23ea73/work/ndu_full_checkpoint_text_v1/source/import_policy.py", line 111, in _checked_audit
+    raise RuntimeError("undeclared_full_inference_operation:" + event)
+RuntimeError: undeclared_full_inference_operation:os.posix_spawn
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/content/hepta_jobs/411a4a29-ebfa-4959-870d-3800fb23ea73/work/ndu_full_checkpoint_text_v1/source/worker.py", line 268, in main
+    run(args, result, journal)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/hepta_jobs/411a4a29-ebfa-4959-870d-3800fb23ea73/work/ndu_full_checkpoint_text_v1/source/worker.py", line 240, in run
+    require(not cleanup, "worker_cleanup_or_identity_failure")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/hepta_jobs/411a4a29-ebfa-4959-870d-3800fb23ea73/work/ndu_full_checkpoint_text_v1/source/full_common.py", line 20, in require
+    raise ValueError(code)
+ValueError: worker_cleanup_or_identity_failure
