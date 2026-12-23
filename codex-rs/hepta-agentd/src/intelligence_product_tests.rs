@@ -1002,6 +1002,9 @@ async fn aborted_owner_work_retains_its_budget_until_computation_finishes() {
 #[path = "intelligence_product_signed_tests.rs"]
 mod signed;
 
+#[path = "intelligence_cell_tests.rs"]
+mod cell;
+
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     use codex_hepta_contracts::AgentId;
@@ -1062,12 +1065,21 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     record.snapshot.generation = running;
     let fence = crate::state::objective_run_fence(&identity, running);
     record.snapshot.fence_digest = Digest32::from_str(&fence).expect("durable fence");
+    record.admission.deadline_unix_micros = (wall_clock_ms().expect("clock") + 60_000) * 1000;
+    record.authentication.expires_at_ms = record.admission.deadline_unix_micros / 1000;
 
     let authority = root.join("authority.json");
     write_authority_file(
         &authority,
         &fixture.owners,
         fixture.request.snapshot.revocation_frontier_digest(),
+    );
+    let cell = cell::support::stage(
+        &root,
+        &fixture,
+        /*observation*/ 3,
+        std::sync::Arc::new(std::sync::Mutex::new(cell::support::ControlState::default())),
+        std::sync::Arc::new(std::sync::Mutex::new(Vec::new())),
     );
     let invocation = crate::AgentdIntelligenceInvocationV1 {
         request: fixture.request,
@@ -1087,11 +1099,17 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
         .expect("registered seven-owner runner")
         .with_evaluation_trust(evaluation_trust)
         .expect("activated independent evaluator trust");
-    let outcome = runner
-        .prepare_for_run_start(&record, invocation.request, invocation.inputs)
+    let completed = runner
+        .prepare_cell_for_run_start(
+            &record,
+            invocation.request,
+            invocation.inputs,
+            cell.scope().clone(),
+            cell,
+        )
         .await
         .expect("owner preparation");
-    let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = outcome else {
+    let AgentdIntelligenceProductOutcomeV1::Ready(prepared) = completed.outcome else {
         panic!("expected ready fixture");
     };
     assert_eq!(prepared.run_snapshot().generation, running);
