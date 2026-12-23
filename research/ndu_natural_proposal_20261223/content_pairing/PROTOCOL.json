@@ -1,0 +1,226 @@
+{
+  "schema": "saved-training-content-pairing-prospective-v1",
+  "status": "source_only_no_qualification_diagnostic_or_heldout_execution",
+  "original_archive": {
+    "bytes": 47396463,
+    "sha256": "e59ad0d05752501e9519f7cc1b23d8dc2a38e290ae55384a6bc1372bca22100f"
+  },
+  "prerequisite_audit": {
+    "source_manifest_sha256": "a16b06ca0ba67cc910f9ecce53900856752560775a28b5c2a59d0fa63b5a1550",
+    "terminal": {
+      "bytes": 529687,
+      "sha256": "2be3c7a013aa98a526beb3d7755bc8576e6365bfeedbdd9583511cd3afa22984"
+    },
+    "control": {
+      "bytes": 642,
+      "sha256": "b8f1e87929a40768e60fe07c5a76ac6885d81b7bd9bddfd0ae7689294ef22075"
+    },
+    "reexecute": false
+  },
+  "original_bank": {
+    "manifest": {
+      "bytes": 61803,
+      "sha256": "c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc"
+    },
+    "result": {
+      "bytes": 51949,
+      "sha256": "bc52939f7ee6257b274f58c6ac0300210ba2883e06c85ce6b6a440b7c610b7c3"
+    },
+    "whole_identity_sha256": "ae5eff9d3f0be8ec807b51943249938aaedfa6fce66a9c6dd457efb808bfdc3b",
+    "original_files": 295,
+    "original_bytes": 2766359,
+    "new_full_bank_rehash": false,
+    "whole_bank_validation_inherited_from_fixed_a16_audit": true
+  },
+  "checkpoints": [
+    {
+      "label": "initial",
+      "prefix": "actual/initial",
+      "checkpoint_stem": "initial"
+    },
+    {
+      "label": "head8",
+      "prefix": "actual/supervised_08",
+      "checkpoint_stem": "supervised_08"
+    },
+    {
+      "label": "head32",
+      "prefix": "actual/supervised_32",
+      "checkpoint_stem": "supervised_32"
+    },
+    {
+      "label": "joint1",
+      "prefix": "actual/joint_01",
+      "checkpoint_stem": "joint_01"
+    },
+    {
+      "label": "joint2",
+      "prefix": "actual/joint_02",
+      "checkpoint_stem": "joint_02"
+    }
+  ],
+  "split": "train",
+  "context_indices": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "target_modalities": [
+    "text",
+    "image",
+    "audio",
+    "video"
+  ],
+  "new_bank_reads": {
+    "metadata": [
+      "result.json",
+      "BANK_MANIFEST.json"
+    ],
+    "train_target_files": 32,
+    "evaluation_files_opened": 0,
+    "evaluation_semantic_reads": 0,
+    "damaged_input_files_opened": 0,
+    "embedding_files_opened": 0,
+    "all_opened_bytes_and_stats_checked_before_after": true,
+    "instantiate_BankAudit": false
+  },
+  "per_tree": {
+    "payload_occurrences": 76,
+    "policy_records": 9,
+    "terminal_sources": 73,
+    "integer_total": 1024
+  },
+  "complete_work": {
+    "checkpoints": 5,
+    "trees": 40,
+    "payload_occurrences": 3040,
+    "terminal_sources": 2920,
+    "targets_per_input": 8,
+    "metrics": 5,
+    "matrices": 25,
+    "matrix_cells": 1600
+  },
+  "arithmetic": {
+    "representation": "fractions.Fraction with reduced decimal numerator/denominator string pairs",
+    "modal_quality": "Unchanged pinned independent audit_codec.decode/quality",
+    "joint_quality": "Each original leaf: sum of four q divided by8 plus min(q) divided by2, then weighted by original count/1024.",
+    "cache_key": [
+      "modality",
+      "complete_output_bytes_identity",
+      "complete_target_bytes_identity"
+    ],
+    "all_occurrences_and_leaf_counts_preserved": true,
+    "cost_or_CE_in_pairing": false,
+    "D": "sum_i A_ii /8",
+    "B": "sum_i!=j A_ij /56",
+    "Delta": "D-B",
+    "zero_and_sign_decisions_exact": true,
+    "target_decode_scope": "Clean target bytes are decoded separately by codec.decode for offline quality; output payload decode receives only modality and output bytes."
+  },
+  "required_outputs": [
+    "all25exact8x8matrices",
+    "all25D_B_Delta",
+    "all25per-input diagonal-minus-other7mean contributions",
+    "all25all_rows_identical_across_inputs",
+    "all25each_row_constant_across_targets",
+    "all25per-target max-input-minus-min-input ranges",
+    "complete referenced-object by8target exact score cache",
+    "all2920leaf source/count/payload references and8joint-content scores",
+    "all40original tree bytes and checkpoint identities",
+    "all3040occurrence diagonal checks",
+    "all2920leaf joint diagonal checks",
+    "all5batch original exact modal/joint summary checks",
+    "complete source/input before-after records",
+    "full stdout/stderr real exit and private output manifest"
+  ],
+  "source_helpers": {
+    "inherited_manifest_sha256": "b86afcde5c42a76e519301ecbeb2fc80dcb0b43551a4390d65de9bd967e75665",
+    "audit_codec_sha256": "f6c0107008610a3a7bfd5292869ca421ee90c88770f0926dd031502fcf6feedb",
+    "audit_bank_sha256": "0e7b298c9dc9076b262f726fd99f38461dde1f03af478a5bfe10268e699c50f2",
+    "immutable_unmodified_copies": true,
+    "audit_bundle_sha256": "3972d948775e5362c1c4af2ffd3320eb5a91a154f378f1454e0f6eb5532b5c3b"
+  },
+  "resources": {
+    "outer_wall_seconds": 600,
+    "timeout_cleanup_wait_seconds_total_max": 10,
+    "automatic_retry": false,
+    "raw_output_bytes_max": 33554432,
+    "raw_output_files_max": 512,
+    "oversize_preserves_prefix_and_cannot_pass": true,
+    "full_original_media_not_duplicated_in_new_output": true,
+    "external_original_inputs_required_for_reproduction": true,
+    "timeout_seconds_same_for_synthetic_and_actual": 600,
+    "wall_scope": "600 seconds from controller start through launch/child wait; at most one10-second cleanup wait; bounded source capture and archive finalization additionally measured"
+  },
+  "synthetic_cases": [
+    "hand_positive_pairing_gap",
+    "identical_rows_zero_gap_with_nonconstant_targets",
+    "different_rows_zero_gap_counterexample",
+    "negative_pairing_gap_retained",
+    "leaf_min_before_expectation",
+    "nonuniform_integer_mass_preserved",
+    "invalid_mass_bool_and_payload_indices_rejected",
+    "train_only_target_selection_rejects_eval",
+    "output_overlap_rejected_before_mkdir",
+    "cache_exact_identity_and_text_quality",
+    "complete_output_namespace_and_late_failure_cannot_pass",
+    "partial_cache_and_checkpoint_failure_prefix_preserved"
+  ],
+  "claims": {
+    "finite_fixed_training_cohort_only": true,
+    "targets_never_enter_generator_or_actor": true,
+    "feedback_under_changed_targets_reexecuted": false,
+    "unsaved_head_or_neural_tensor_reconstructed": false,
+    "model_encoder_optimizer_solver_called": false,
+    "tree_or_terminal_IID_claim": false,
+    "population_CI_or_pvalue": false,
+    "semantic_generalization_claim": false,
+    "new_checkpoint_selection": false,
+    "heldout_execution": false,
+    "output_payload_decoder_received_target_as_conditioning": false,
+    "target_decoding_for_offline_quality": true
+  },
+  "preexecution_gate": "Full source/protocol/helper identities and synthetic qualification control require root/peer review and source freeze before any execution.",
+  "synthetic_expected_rejections": [
+    "invalid_total",
+    "bool_mass",
+    "bool_payload_index",
+    "wrong_payload_modes",
+    "train_slot_is_eval",
+    "eval_slot_is_train",
+    "output_inside_original",
+    "output_inside_source",
+    "cached_identity_mutation",
+    "untracked_file_finalize",
+    "fsync_failure_write",
+    "unconfirmed_finalize",
+    "quality_failure_prefix",
+    "incomplete_cache_success_gate",
+    "checkpoint_failure_prefix"
+  ],
+  "failure_retention": {
+    "cache_completed_rows_and_partial_target_scores": true,
+    "all_attempt_counters_and_error_traces": true,
+    "checkpoint_partial_matrices_and_current_tree_prefix": true,
+    "complete_accounting_required_only_for_success": true,
+    "write_or_capacity_failure_is_retained_and_never_reported_as_complete": true
+  },
+  "isolated_entry": {
+    "interpreter_flags": [
+      "-I",
+      "-B"
+    ],
+    "full_source_manifest_verified_before_candidate_import": true,
+    "sibling_path_added_only_after_all_source_hashes_pass": true,
+    "source_files": 11,
+    "source_bytes_max": 524288,
+    "full_staged_namespace_exact": true,
+    "outer_stages_only_declared_sources_in_new_private_directory": true
+  },
+  "synthetic_actual_diagnostic_CLI_integration_qualified": false
+}
