@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.ndu.torch-plan-resource-blocker.v1",
+  "request_id": "hcsn-torch-qualification-54bd-498d0244-v1",
+  "authorization_commit": "da5962e946072f3eb81ddeb8e0af0d51099a21bc",
+  "source": {
+    "bytes": 101853,
+    "sha256": "498d02449ea38b8e1b4c8ff87fefb7119cfdccffc5f8263570065b255072dec7",
+    "public_commit": "cdef575543c1cf43e2350836e6092f7094de58e7"
+  },
+  "resource_profile": "public-ml-600s-work1g-art32m-v1",
+  "plan_control_job_id": "1a2a2b07f97-d253-12a63",
+  "plan_exit_code": 2,
+  "error_code": "NO_READY_ACCOUNT",
+  "observed_at": "2026-12-23T11:37:01.267986+00:00",
+  "evaluation": {
+    "authenticated": true,
+    "ready": false,
+    "active_runtime_count": 1,
+    "blockers": [
+      "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+    ],
+    "allocation_blockers": [],
+    "profile_binding_ready": true,
+    "resource": {
+      "accelerator": "cpu",
+      "eligibility_evidence": "public_runtime_specs_eligible_true",
+      "eligible": true
+    }
+  },
+  "scientific_submit_attempts": 0,
+  "provider_job_id_returned": false,
+  "unknown_runtime_takeover": false,
+  "unknown_runtime_release": false,
+  "scope": "Resource admission failure before scientific submission; preserve original source/request and recover only this same request.",
+  "prior_observations": [
+    "TORCH_PROSPECTIVE_REQUEST.json",
+    "TORCH_READY_GATE.json"
+  ],
+  "private_original_logs": "Retained in configured ROG durable control job; account identity omitted here."
+}
