@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.ndu.torch-phase.scipy-overlay-candidate.v1",
+  "status": "read_only_dependency_evidence_and_unexecuted_deployment_plan",
+  "purpose": "Retain the unchanged scalar reference imports in a new task-local SciPy overlay; no Torch science or installation has occurred.",
+  "existing_base": {
+    "python": "3.12.3",
+    "torch": "2.14.1+cpu",
+    "numpy": "2.4.6",
+    "mpmath_metadata": "1.3.0",
+    "package_lock_count": 39,
+    "evidence_scope": "Previous V6 metadata and completed E64 CPU eager execution; runtime versions must be observed again for qualification.",
+    "python_executable_sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+    "e64_archive_sha256": "bf8aec643d9de8058c22e4c51fc26481d1ee0b33ffd6eb31c756e5aa2797b3fd",
+    "runtime_lock_sha256": "d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623"
+  },
+  "cached_wheel": {
+    "name": "scipy-1.16.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "bytes": 35676692,
+    "sha256": "72d1717fd3b5e6ec747327ce9bda32d5463f472c9dce9f54499e81fbd50245a1",
+    "crc_passed": true,
+    "members": 1535,
+    "record_hashed_members_verified": 1417,
+    "record_hashed_bytes_verified": 118255605,
+    "metadata_sha256": "a54602d0aa61fb25ac030b1d7b0faf0c8cfec508290d4d824198d6b43647ec1b",
+    "wheel_metadata_sha256": "dea2037170a4e7bec05e22b7a4389f3be804f54fcc61660682d0fbf202dadbf5",
+    "record_sha256": "e6e74610133d496cc99c194fa995b0a440c79171f0d3f12f8e15222a8d0b6f49",
+    "requires_python": ">=3.11",
+    "requires_numpy": ">=1.25.2,<2.6",
+    "wheel_tags": [
+      "Root-Is-Purelib: false",
+      "Tag: cp312-cp312-manylinux_2_17_x86_64",
+      "Tag: cp312-cp312-manylinux2014_x86_64"
+    ],
+    "observed_inspection_python": "3.12.3",
+    "observed_machine": "x86_64",
+    "observed_libc": [
+      "glibc",
+      "2.39"
+    ],
+    "torch_or_scipy_imported": false
+  },
+  "compatibility": {
+    "cp312_tag_matches_prior_base": true,
+    "x86_64_and_glibc_2_17_tag_match_read_only_host_evidence": true,
+    "numpy_2_4_6_satisfies_declared_requirement": true,
+    "scipy_abi_import_test_performed": false,
+    "colab_torch_availability": "unknown; no runtime was started just to probe it"
+  },
+  "deployment": {
+    "script": "prepare_scipy_overlay.py",
+    "root_source_and_resource_go_required": true,
+    "installation_target": "A new task directory, outside the existing V6 environment",
+    "source": "The exact already cached wheel, resolved by the operator without public private-path disclosure",
+    "pip_flags": [
+      "--isolated",
+      "--no-index",
+      "--no-deps",
+      "--no-cache-dir",
+      "--disable-pip-version-check",
+      "--no-compile",
+      "--target"
+    ],
+    "includes": "The complete scipy package, scipy.libs and dist-info; every hashed wheel RECORD member is checked after installation",
+    "untouched": "No original V6 dependency upgrades, base writes, allowlist changes, runtime adoption or encoder downloads",
+    "base_guards": "Exact Python binary SHA; all existing base pyvenv.cfg and dist-info METADATA/WHEEL/RECORD identities before/after",
+    "limitations": "Metadata identity plus an isolated --target install is not a full rehash of every existing V6 library byte",
+    "logs": "Complete installation logs remain private on the durable owned host; public receipt contains only their size/SHA",
+    "activation": "Explicit PYTHONPATH for this new process only; qualification records actual imports and versions",
+    "installed_scipy_import": "Deferred until the separately approved qualification environment starts"
+  },
+  "scope": "Dependency plan only. The prerequisite independent retained VJP audit and final reviewed Torch closure are still required."
+}

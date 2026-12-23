@@ -1,0 +1,55 @@
+{
+  "candidate_imported_or_executed": false,
+  "checked_semantics": [
+    "Actual hidden/body storage dtype cast precedes scalar reference; output/gradient cast follows it",
+    "All 16 state/output and hidden cotangents, 24 active body coordinates, U_0 and inputs held zero",
+    "Chained encoder preactivation tanh finite differences use unmodified scalar forward objectives",
+    "Both centered step sizes and Richardson use fixed thresholds and complete branch labels",
+    "Real Torch retained-graph linearity, saved tensor version mutation, fixed-body hidden gradient and second-order rejection",
+    "Every attempted comparison retains available numerical arrays, failed cases and source snapshots",
+    "Task-only cached-wheel overlay leaves the base environment unchanged and records import qualification separately"
+  ],
+  "created_utc": "2026-12-23T10:42:51.228227+00:00",
+  "files_size_sha_verified": 22,
+  "fixed_before_execution": {
+    "file": "qualification_records.py",
+    "issue": "ascontiguousarray coerced zero-dimensional array identity shape to [1]; np.asarray now preserves the true scalar shape and C-order bytes. No scientific computation, rows, finite-difference steps or tolerance changed.",
+    "sha256": "79151cdc83f0ed03fe05b3373a3c4c655ffaaaba63fe6d01bb0a7bb2401eddfa"
+  },
+  "passed": true,
+  "pending_execution_gates": [
+    "Independent audit of durably retained original second VJP scientific archive",
+    "Fresh bounded request with environment, dependency, source and input archive readback",
+    "Complete declared outputs and logs retained on durable owned storage before release",
+    "Single approved qualification only; no training, tuning or automatic retry"
+  ],
+  "prospective_coverage": {
+    "finite_difference_baselines": 6,
+    "finite_difference_directions": 336,
+    "finite_difference_stencils": 1344,
+    "invalid_cases": 35,
+    "lossless_npz_cases": 493,
+    "numerical_cases": 96,
+    "structure_cases": 20
+  },
+  "python_ast_verified": 18,
+  "schema": "hepta.ndu.torch-qualification-root-source-review.v1",
+  "scope": "Static source review only; not numerical or execution approval",
+  "source_manifest_sha256": "16cbaa844f3f0e5dbcca39dd37b18a9a4be598e2a7703fa8813b9ef6d86eafb5",
+  "source_reviewed": [
+    "phase_initial.py",
+    "TORCH_QUALIFICATION_PROTOCOL.json",
+    "qualify_torch.py",
+    "qualification_sources.py",
+    "qualification_context.py",
+    "qualification_records.py",
+    "qualification_reference.py",
+    "qualification_candidate.py",
+    "qualification_numerical.py",
+    "qualification_finite_difference.py",
+    "qualification_structure.py",
+    "qualification_invalid.py",
+    "prepare_scipy_overlay.py",
+    "DEPENDENCY_OVERLAY_CANDIDATE.json"
+  ]
+}
