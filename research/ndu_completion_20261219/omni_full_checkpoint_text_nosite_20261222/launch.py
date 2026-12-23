@@ -164,7 +164,7 @@ def main():
                 (evidence / "pip_report.json").is_file(), "install_cache_and_report")
         before_target = inventory(target)
         write_json(evidence / "TARGET_FILES_BEFORE.json", before_target)
-        command = [sys.executable, "-I", "-B", "-X", "pycache_prefix=" + str(args.work / "pycache_worker"),
+        command = [sys.executable, "-I", "-S", "-B", "-X", "pycache_prefix=" + str(args.work / "pycache_worker"),
                    str(HERE / "worker.py"), "--inputs", str(args.inputs), "--target", str(target),
                    "--output", str(evidence / "science"), "--freeze-sha256", args.freeze_sha256,
                    "--publication", args.publication, "--publication-receipt", str(args.publication_receipt),

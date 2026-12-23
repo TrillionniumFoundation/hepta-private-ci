@@ -1,6 +1,6 @@
-# R7 V2 B：官方依赖、实际加载闭包与有限 ABI 门
+# no-site v1 B：官方依赖、实际加载闭包与有限 ABI 门
 
-本组是 SOURCE ONLY 候选。具体冻结源码发布并核对后才运行；当前未下载完整 wheel、import 候选、调用 CUDA、执行模型或安装新环境。
+本组是 SOURCE ONLY 候选；以下R5/R6/R7修订节保留各父版本历史，新科学启动差异只由末节及主协议定义。具体冻结源码发布并核对后才运行；当前未下载完整 wheel、import 候选、调用 CUDA、执行模型或安装新环境。
 
 ## 版本与独立来源
 
@@ -63,3 +63,10 @@ R6保存的359176字节DEPENDENCY_REQUIREMENTS_PLAN.json（SHA256 3eb71d0ee26960
 已保存setuptools77.0.3官方wheel仅用作16例有限回归的固定fixture，不是provider版本断言或部署安装。其1255678字节SHA67122e78221da5cf550ddd04cf8742c8fe12094483749a792d56cd669d6cf58c；514普通成员与外层RECORD集合相等，513 hashed+自身空项，17组METADATA/RECORD中16组在vendor。其Requires-Python>=3.9及51条Requires-Dist在无extra上下文下均inactive，只说明该固定fixture。METADATA原6599字节SHA54342aa45b0922c745d1da3ede6f1b02a9a453bb95594b25aa5b44c7eb4ba757；外层RECORD原50977字节SHA348acf7de9f44ad8f6215922f7893bff07502847d3b47c5e568131466b2f7d18。
 
 V1的29件源码/冻结与原失败资料完整保留。V2恢复原十包，不引入第二个setuptools版本，不删除或热替换任何预载模块，也不改变worker原-I/-B与provider site启动行为。新增SETUPTOOLS_PRELOAD_OBSERVATION只记录已存在的setuptools/pkg_resources/_distutils_hack/distutils模块路径，official_sources_verified=false；它不反向证明启动前已执行.pth或模块的来源。实际77.0.3入口具有vendor路径及distutils修改等副作用，不能视作无效应版本查询。预检不主动import setuptools；后续所有实际加载路径仍须官方字节与闭包门，close首末复核，不写provider包或放宽政策。原R1至R6失败、正常/未知release边界不变。
+
+## no-site v1：新科学进程与原来源门
+
+相对R7的科学启动改变为-I/-S/-B/-X新空pycache；只显式追加已声明provider搜索目录，不执行.pth，不放行/etc。默认site、usercustomize及指定包预载会拒绝；父bootstrap/launcher/pip仍沿原边界。R7末段“不改变site启动行为”仅描述R7，不描述本新版本。
+preimport_native的setuptools完整official wheel/全部非self RECORD门不变；新worker在该门后正常import实际provider setuptools，再核入口及_distutils_hack/distutils/core文件归属。无需private setuptools，不卸载预载包，不降低Requires-Dist。R7保存84.2.1只属旧观察，不当新环境白名单或兼容证明。
+loaded_closure精确采用f16e86955fd1c8f355ce3796a2f23cfd3638a774的R8原字节。modules snapshot与拒绝记录共用原每记录8MiB/总32MiB；保留module名、原filename、resolve路径、stage、snapshot身份，不改变_load admission。dict/getattr或模块数量检查等snapshot前置异常不在完整诊断承诺内；拒绝记录失败不替换原异常，诊断IO错误永久保留。
+原R7四有限ABI、8216 Linear MAC、RapidFuzz三调用及真实资源/时间收口不变。新no-site导入兼容、ABI和完整backbone尚未运行；必须实际逐阶段通过，不能用静态AST或搜索路径存在代替。

@@ -93,6 +93,79 @@ class Journal:
             self.errors.append({"type": type(exc).__name__, "message": str(exc)[:4096]})
 
 
+class NoSiteEntry:
+    """A new scientific-worker startup contract; not a provider-wide purity claim."""
+    BASE = Path("/usr/local/lib/python3.13/dist-packages")
+    STDLIB = ("/usr/lib/python313.zip", "/usr/lib/python3.13", "/usr/lib/python3.13/lib-dynload")
+    CUSTOM = frozenset(("sitecustomize", "usercustomize"))
+
+    def __init__(self, source, output, emit):
+        import stat
+        from full_common import require, write_json
+        self.output, self.emit = output, emit
+        self.denied_count, self.denied = 0, []
+        preload = {name: getattr(module, "__file__", None) for name, module in tuple(sys.modules.items())
+                   if name.split(".")[0] in self.CUSTOM | {"torch", "numpy", "setuptools",
+                                                          "_distutils_hack", "pkg_resources", "distutils"}}
+        row = {"schema": "hepta.omni.worker-nosite-entry.v1", "profile": "science-worker-nosite-v1",
+               "flags": {key: getattr(sys.flags, key) for key in
+                         ("isolated", "no_site", "no_user_site", "dont_write_bytecode", "optimize")},
+               "path_before": list(sys.path), "preloaded_selected_modules": preload,
+               "executable": sys.executable, "pycache_prefix": sys.pycache_prefix,
+               "environment_observation": {}, "provider_parent_startup_not_retroactively_verified": True,
+               "installer_site_enabled_boundary_retained": True, "search_path_is_not_provenance": True}
+        for name in ("LD_PRELOAD", "LD_LIBRARY_PATH", "SETUPTOOLS_USE_DISTUTILS", "BNB_CUDA_VERSION"):
+            raw = os.environ.get(name, "").encode()
+            require(len(raw) <= 65536, "bounded_startup_environment_value")
+            row["environment_observation"][name] = {"present": name in os.environ,
+                "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+        write_json(output / "NO_SITE_ENTRY_BEFORE.json", row)
+        require(sys.implementation.name == "cpython" and sys.version_info[:3] == (3, 13, 18) and
+                sys.flags.isolated and sys.flags.no_site and sys.flags.no_user_site and
+                sys.flags.dont_write_bytecode and not sys.flags.optimize, "fixed_scientific_no_site_flags")
+        require(not preload and "site" not in sys.modules, "fresh_worker_without_site_or_selected_packages")
+        require(os.environ.get("SETUPTOOLS_USE_DISTUTILS", "local") == "local",
+                "provider_setuptools_local_distutils_without_environment_rewrite")
+        require(sys.path == [str(source), *self.STDLIB], "explicit_no_site_initial_path")
+        cache = Path(sys.pycache_prefix) if sys.pycache_prefix else None
+        require(cache is not None and cache.is_dir() and not cache.is_symlink() and
+                not any(cache.rglob("*")), "fresh_no_site_worker_pycache")
+        st = self.BASE.lstat()
+        require(stat.S_ISDIR(st.st_mode) and not self.BASE.is_symlink() and st.st_uid == 0 and
+                not st.st_mode & 0o022, "original_root_owned_provider_search_directory")
+        self.base_node = [st.st_dev, st.st_ino, st.st_mode, st.st_uid, st.st_gid]
+        sys.addaudithook(self.audit)
+        sys.path.append(str(self.BASE))  # No site.main/addsitedir or .pth execution.
+        row.update(path_after=list(sys.path), provider_search_directory_node=self.base_node,
+                   automatic_site_disabled_in_this_worker=True, candidate_pth_execution=False)
+        write_json(output / "NO_SITE_ENTRY_READY.json", row)
+        emit({"event": "scientific_worker_no_site_entry", "profile": row["profile"],
+              "provider_search_root": str(self.BASE), "search_path_is_not_provenance": True})
+
+    def audit(self, event, args):
+        if event == "import" and args and isinstance(args[0], str) and args[0].split(".")[0] in self.CUSTOM:
+            self.denied_count += 1
+            if len(self.denied) < 16:
+                self.denied.append({"event": event, "name": args[0]})
+            raise RuntimeError("startup_customization_import_forbidden_in_scientific_worker")
+
+    def finish(self):
+        from full_common import require, write_json
+        row = {"schema": "hepta.omni.worker-nosite-final.v1", "no_site": bool(sys.flags.no_site),
+               "custom_modules_present": sorted(name for name in sys.modules
+                                                if name.split(".")[0] in self.CUSTOM),
+               "denied_import_count": self.denied_count, "first_denied_imports": self.denied,
+               "sys_path_after_imports": list(sys.path), "candidate_pth_execution": False,
+               "provider_parent_and_installer_site_effects_not_measured": True}
+        write_json(self.output / "NO_SITE_FINAL.json", row)
+        st = self.BASE.lstat()
+        require([st.st_dev, st.st_ino, st.st_mode, st.st_uid, st.st_gid] == self.base_node,
+                "provider_search_directory_identity_stable")
+        require(row["no_site"] and not row["custom_modules_present"] and not self.denied_count,
+                "scientific_no_site_failure_latched")
+        return row
+
+
 def alarm_at(deadline):
     remaining = deadline - time.monotonic()
     if remaining <= 0:
@@ -102,6 +175,7 @@ def alarm_at(deadline):
 
 def run(args, result, journal):
     from full_common import environment, identity, read_json, require, verify, write_json
+    startup = NoSiteEntry(HERE, args.output, journal)
     from import_policy import InferencePolicy
     from checkpoint_http import FullShardHTTP, SHARDS
     from text_loop import resources, run_text_loop
@@ -151,8 +225,19 @@ def run(args, result, journal):
             args.output / "DEPENDENCY_REQUIREMENTS_PLAN.json",
             result["selected_dependency_preflight"]["plan_identity"], args.started_monotonic + 1200)
         policy.transition("dependencies")
+        require(not any(n.split(".")[0] in {"setuptools", "_distutils_hack", "distutils", "backports"}
+                        for n in sys.modules), "no_preloaded_setuptools_or_distutils_to_replace")
+        _, setuptools_identity = module_identity("setuptools")
+        require(setuptools_identity["version"] == closure.distributions["setuptools"]["version"] and
+                setuptools_identity["path"] in closure.known, "official_setuptools_entry_after_full_record")
+        result["explicit_setuptools_entry"] = setuptools_identity
+        for name in ("_distutils_hack", "distutils", "distutils.core"):
+            path = str(Path(sys.modules[name].__file__).resolve(strict=True))
+            require(path in closure.known and closure.known[path]["owner"] == "setuptools",
+                    "official_setuptools_owned_runtime_module:" + name)
         modules, dependency_report = required_imports(args.target, read_json(HERE / "WHEELS.json"),
             read_json(HERE / "BASE_RUNTIME.json")["base_versions"], journal)
+        dependency_report["required_module_identities"]["setuptools"] = setuptools_identity
         requests, request_identity = module_identity("requests")
         dependency_report["required_module_identities"]["requests"] = request_identity
         result["dependencies"] = dependency_report
@@ -262,7 +347,7 @@ def run(args, result, journal):
         signal.setitimer(signal.ITIMER_REAL, 0)
         result["pre_ready_calls"] = counts
         cleanup = []
-        for action in ("hook", "http", "imports", "closure", "overlay", "policy", "environment"):
+        for action in ("hook", "http", "imports", "closure", "overlay", "policy", "startup", "environment"):
             try:
                 if action == "hook" and hook is not None:
                     hook.remove()
@@ -278,9 +363,12 @@ def run(args, result, journal):
                 if action == "imports" and dependency_report is not None:
                     verify_imported_files(dependency_report)
                 if action == "closure" and closure is not None:
+                    result["module_rejection_diagnostics"] = closure.diagnostics()
                     result["loaded_closure"] = closure.close()
                 if action == "overlay" and overlay is not None:
                     result["official_torch_overlay"] = verify_reuse(overlay, args.started_monotonic + 3470)
+                if action == "startup":
+                    result["no_site_final"] = startup.finish()
                 if action == "environment":
                     result["environment_after"] = environment(capacity=False)
             except BaseException:
@@ -309,6 +397,7 @@ def main():
               "checkpoint_goal": "complete frozen NF4/F16 checkpoint then real text", "optimizer_updates": 0,
               "weight_files_written": 0, "four_modality_completion_claimed": False,
               "dependency_repair": "official_entry_overlay_and_verified_readonly_reuse",
+              "scientific_startup_profile": "science-worker-nosite-v1",
               "pristine_environment_claimed": False, "native_abi_counted_separately": True}
     started = time.monotonic()
     old_handler = signal.getsignal(signal.SIGALRM)
