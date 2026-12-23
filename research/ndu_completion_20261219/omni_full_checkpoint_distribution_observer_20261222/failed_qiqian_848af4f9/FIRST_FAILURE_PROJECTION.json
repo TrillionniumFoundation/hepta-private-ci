@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.omni.qiqian.failure-observation.v1",
+  "source_publication": "3411366bf55db53ee5e4e7bcaff05eec9a18be63",
+  "source_freeze_sha256": "7bb27eb2030950ae3135bc8bf91f9e78bc7b8f34c499d372df0e4bc74baab7a8",
+  "source_and_input_identities_unchanged": true,
+  "passed": false,
+  "failure": "HTTP Error 404: Not Found",
+  "failure_type": "HTTPError",
+  "traceback": "Traceback (most recent call last):\n  File \"/content/hepta_jobs/848af4f9-e6a5-4ea3-83c9-0a8dda3db332/work/ndu_full_checkpoint_text_distribution_observer_v1/source/worker.py\", line 409, in main\n    run(args, result, journal)\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/hepta_jobs/848af4f9-e6a5-4ea3-83c9-0a8dda3db332/work/ndu_full_checkpoint_text_distribution_observer_v1/source/worker.py\", line 268, in run\n    result[\"imports_closure\"] = closure.observe(\"imports\", fetch=True)\n                                ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/hepta_jobs/848af4f9-e6a5-4ea3-83c9-0a8dda3db332/work/ndu_full_checkpoint_text_distribution_observer_v1/source/loaded_closure.py\", line 404, in observe\n    self._loaded(filename, fetch, context)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/content/hepta_jobs/848af4f9-e6a5-4ea3-83c9-0a8dda3db332/work/ndu_full_checkpoint_text_distribution_observer_v1/source/loaded_closure.py\", line 292, in _loaded\n    self.distribution(dist, fetch=fetch)\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/content/hepta_jobs/848af4f9-e6a5-4ea3-83c9-0a8dda3db332/work/ndu_full_checkpoint_text_distribution_observer_v1/source/loaded_closure.py\", line 154, in distribution\n    official = self.wheels.record(dist) if fetch else self.wheels.cache[key]\n               ~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/content/hepta_jobs/848af4f9-e6a5-4ea3-83c9-0a8dda3db332/work/ndu_full_checkpoint_text_distribution_observer_v1/source/official_wheels.py\", line 163, in record\n    selected = self.select(dist)\n  File \"/content/hepta_jobs/848af4f9-e6a5-4ea3-83c9-0a8dda3db332/work/ndu_full_checkpoint_text_distribution_observer_v1/source/official_wheels.py\", line 143, in select\n    raw = self._small(url, 4 << 20)\n  File \"/content/hepta_jobs/848af4f9-e6a5-4ea3-83c9-0a8dda3db332/work/ndu_full_checkpoint_text_distribution_observer_v1/source/official_wheels.py\", line 118, in _small\n    response, size, row = self._open(url, maximum)\n                          ~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/content/hepta_jobs/848af4f9-e6a5-4ea3-83c9-0a8dda3db332/work/ndu_full_checkpoint_text_distribution_observer_v1/source/official_wheels.py\", line 78, in _open\n    response = self.opener.open(req, timeout=min(30, self.deadline - time.monotonic()))\n  File \"/usr/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/usr/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/usr/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/usr/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/usr/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 404: Not Found\n",
+  "module_rejection_diagnostics": {
+    "diagnostic_reserved_bytes": 1296254,
+    "io_or_budget_errors": [],
+    "module_rejections": [
+      {
+        "active_distribution_owner": {
+          "name": "google-colab",
+          "version": "1.0.0"
+        },
+        "distribution_owners": [
+          {
+            "name": "google-colab",
+            "version": "1.0.0"
+          }
+        ],
+        "failure_rule": "HTTP Error 404: Not Found",
+        "failure_type": "HTTPError",
+        "label": "imports",
+        "module_name": "google",
+        "module_snapshot": {
+          "file": "imports.modules.json",
+          "identity": {
+            "bytes": 1295635,
+            "sha256": "ee5f5ee1a9bfddf8543503db7b34651eb5d50a856632acd5d1de9a7058bfad9c"
+          },
+          "label": "imports",
+          "persisted": true
+        },
+        "original_filename": "/usr/local/lib/python3.13/dist-packages/google/__init__.py",
+        "rejection_record_identity": {
+          "bytes": 619,
+          "sha256": "b4488bd73e5bf90f71d00b7dd26ca0f54e278e09e597969aad7916b75004ca02"
+        },
+        "rejection_record_persisted": true,
+        "resolved_path": "/usr/local/lib/python3.13/dist-packages/google/__init__.py",
+        "stage": "module_loop"
+      }
+    ],
+    "module_snapshots": [
+      {
+        "file": "imports.modules.json",
+        "identity": {
+          "bytes": 1295635,
+          "sha256": "ee5f5ee1a9bfddf8543503db7b34651eb5d50a856632acd5d1de9a7058bfad9c"
+        },
+        "label": "imports",
+        "persisted": true
+      }
+    ],
+    "observation_and_diagnostic_reserved_bytes": 1296254,
+    "scope": "observation only; no new allowed path or ownership rule"
+  },
+  "first_failed_http": {
+    "body_bytes": 0,
+    "content_length": null,
+    "error_message": "HTTP Error 404: Not Found",
+    "error_type": "HTTPError",
+    "http_status": 404,
+    "state": "open_failed",
+    "url": "https://pypi.org/pypi/google-colab/1.0.0/json"
+  },
+  "http_attempts": 117,
+  "closure_verified_potential_files": 10241,
+  "closure_observed_files": 2653,
+  "closure_completed_observations": [],
+  "wire_bytes": 2554082265,
+  "pre_ready_calls": {
+    "frontend_calls": 0,
+    "neural_calls_before_ready": 0
+  },
+  "optimizer_updates": 0,
+  "weight_files_written": 0,
+  "worker_cleanup_errors": [],
+  "worker_elapsed_seconds": 158.301539279,
+  "actual_request_counts_filled": false,
+  "scope": "saved failed-run observation, not new execution, no overall source admission or model completion"
+}
