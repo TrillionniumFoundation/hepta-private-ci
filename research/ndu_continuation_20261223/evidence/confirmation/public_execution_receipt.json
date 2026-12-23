@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.ndu.confirmation.cloud-execution.v1",
+  "provider": "colab",
+  "request_id": "ndu-confirmation-54bd-17d4238f-v1",
+  "adapter_job_id": "75b5f71b-7ddf-4ed8-afed-5777e853a945",
+  "source_ref": "3de1a0a869b6bd33c0764e4bb5235728eaee7a37",
+  "source_sha256": "17d4238fb70182d05b3766cfe9828d270f75cf583316ac3cbdbd0d60c3b65603",
+  "runtime_payload_sha256": "43467c202a19b5759b652180a4c6763df6cbda64f58deb05f25b1336f64b3e7a",
+  "parent_source_ref": "d215b4eb4595fc53379b8e3577704c262d8c8871",
+  "v2_artifact_ref": "0eecc565edfaec2532f54b2418de8d63f732dd13",
+  "confirmation_protocol_sha256": "d2cde87cfedbc1f6449d4c45fb995cd669f5077b3595a6fe4793c54644f6f611",
+  "resource_profile": "public-ml-600s-work1g-art32m-v1",
+  "requested_wall_cap_seconds": 600,
+  "evaluation_wall_seconds": 20.36446838400002,
+  "payload_wall_seconds": 22.806017968000106,
+  "state": "COLLECTED",
+  "compute_succeeded": true,
+  "cloud_execution_stopped": true,
+  "submit_attempts": 1,
+  "release_phase": "released",
+  "release_submit_attempts": 1,
+  "captured_at": "2026-12-23T07:09:21.125828+00:00",
+  "archive_sha256": "fb65bafe5905fddebe487cb5bf810bef3347a7f9381cd57ebefc4b0bec7f6264",
+  "artifacts": [
+    {
+      "name": "confirmation_results.zip",
+      "bytes": 9221712,
+      "sha256": "fb65bafe5905fddebe487cb5bf810bef3347a7f9381cd57ebefc4b0bec7f6264"
+    },
+    {
+      "name": "execution_status.json",
+      "bytes": 3824,
+      "sha256": "459540409f32630bd99fc5d9d63b5e48a5abdc81ee742da034862bd987ec7831"
+    }
+  ],
+  "archive_crc_and_internal_manifest_verified": true,
+  "source_relation_passed": true,
+  "all_row_count": 3823,
+  "actual_path_count": 22938,
+  "primary_mean_gap": 0.007130631456798342,
+  "primary_per_seed_gap": [
+    0.009682284050342188,
+    0.0058852706792923105,
+    0.0058243396407605275
+  ],
+  "paired_image_bootstrap_95": [
+    0.006478274156124233,
+    0.007825992985250024
+  ],
+  "download_identities": {
+    "old_archive": {
+      "requested_url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/c11481263abbf48c01b4b5ae5c928df5b2810f0b/research/ndu_completion_20261219/joint_control_digits_20261220/evidence/hepta-ndu-joint-20261220.tar.xz",
+      "received_url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/c11481263abbf48c01b4b5ae5c928df5b2810f0b/research/ndu_completion_20261219/joint_control_digits_20261220/evidence/hepta-ndu-joint-20261220.tar.xz",
+      "bytes": 9199020,
+      "sha256": "fcf44c688d7127e9b4605a51db3761663e6fc169346b2e89103823b06008c11b"
+    },
+    "v2_archive": {
+      "requested_url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/0eecc565edfaec2532f54b2418de8d63f732dd13/research/ndu_continuation_20261223/evidence/v2/continuation_results.zip",
+      "received_url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/0eecc565edfaec2532f54b2418de8d63f732dd13/research/ndu_continuation_20261223/evidence/v2/continuation_results.zip",
+      "bytes": 2587128,
+      "sha256": "3db4507fb59dd7a48503292bdcaac281e757a93df0773073defab259a190acef"
+    },
+    "official_zip": {
+      "requested_url": "https://archive.ics.uci.edu/static/public/80/optical+recognition+of+handwritten+digits.zip",
+      "received_url": "https://archive.ics.uci.edu/static/public/80/optical+recognition+of+handwritten+digits.zip",
+      "bytes": 591292,
+      "sha256": "0d7b054fea010270e9b3f06411c654c5e59547732ad626381980baffe0a23fb0"
+    }
+  },
+  "measurement_scope": "Previously unused official tra partition of the same UCI Optdigits benchmark, after exact alignment of all 1797 old tes rows; fixed V2 policies and generators; all 3823 rows retained; image-row bootstrap is not a writer-cluster interval or a new-benchmark claim."
+}
