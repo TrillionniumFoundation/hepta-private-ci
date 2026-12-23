@@ -57,12 +57,33 @@
       "authority": "none",
       "tests": [
         "codex-rs/hepta-memory-retrieval/src/generator_tests.rs",
-        "codex-rs/hepta-memory-retrieval/src/generation_bound_tests.rs"
+        "codex-rs/hepta-memory-retrieval/src/generation_bound_tests.rs",
+        "codex-rs/hepta-memory-retrieval/src/candidate_union_order_native.rs",
+        "codex-rs/hepta-memory-retrieval/src/generation_bound_order_tests.rs",
+        "hia/tests/test_cognitive_learned_order_abi.py"
       ],
       "sourcePathExists": true,
       "designOperation": "retrieve",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+          "symbol": "build_candidate_union"
+        },
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/candidate_union_order_native.rs",
+          "symbol": "order"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/learned_order.rs",
+          "symbol": "cognitive_learned_order"
+        },
+        {
+          "path": "hia/cognitive_learned_order.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceSemantics": "The original generated-input checks, cue/policy/candidate validation, generation binding, per-channel truncation, duplicate/conflict rejection and Q32 arithmetic run before ordering. Under hia-native the final candidate-union permutation delegates to the existing cognitive_learned_order HIA kernel. BTreeMap values already have strictly ascending record ID/revision order; stable original-index ties exactly preserve the original descending-score/ascending-ID/ascending-revision comparator. The typed adapter enforces the original 512 bound, exact response frame and complete permutation before moving whole entries. Transport or malformed replies return NativeBoundary without a Rust fallback. The default branch retains the original comparator. Evidence, full record bytes, canonical digests, admission, recall abstention and DENY_ALL authority remain with the existing owner. This pure computation changes no state writer or external effect and does not establish product qualification."
     },
     {
       "operation": "settle_engram",

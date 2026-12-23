@@ -883,3 +883,6 @@ fn channel_score_clamp_preserves_coverage_and_omitted_input_validation() {
         Err(RecallErrorV1::ScoreOutOfRange("candidate_score"))
     );
 }
+
+#[path = "generation_bound_order_tests.rs"]
+mod order_tests;

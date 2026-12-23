@@ -33,6 +33,10 @@ use codex_hepta_types::StableId;
 
 use crate::engram::EngramRecallReceiptV1;
 
+#[cfg(feature = "hia-native")]
+#[path = "candidate_union_order_native.rs"]
+mod candidate_union_order_native;
+
 pub const MAX_GENERATION_BOUND_CANDIDATES: usize = 512;
 pub const MAX_GENERATION_BOUND_RESULTS: usize = 16;
 const CUE_DOMAIN: &[u8] = b"hepta.memory-cue.v1";
@@ -900,6 +904,12 @@ pub fn build_candidate_union(
         .into_values()
         .map(UnionBuilder::finish)
         .collect::<Vec<_>>();
+    // BTreeMap iteration already establishes the original ID/revision tie order.
+    #[cfg(feature = "hia-native")]
+    {
+        entries = candidate_union_order_native::order(entries)?;
+    }
+    #[cfg(not(feature = "hia-native"))]
     entries.sort_by(|left, right| {
         right
             .weighted_score
