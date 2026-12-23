@@ -222,7 +222,7 @@ impl EphemeralModelInputProposal {
     }
 
     /// Preserve the proposal's own gates while adding a host-owned scope fence.
-    pub(super) fn map_required_attempt_gates(
+    pub fn map_required_attempt_gates(
         mut self,
         guard: impl FnOnce(
             Box<dyn EphemeralModelInputFinalUseGuard>,
