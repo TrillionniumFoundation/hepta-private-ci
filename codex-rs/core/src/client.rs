@@ -145,6 +145,7 @@ use crate::model_provider_policy::prepare_model_provider_attempt;
 use crate::model_provider_policy::prepare_model_provider_policy;
 use crate::model_provider_policy::provider_websocket_wire_payload;
 use crate::model_provider_policy::resolve_ephemeral_model_input;
+use crate::model_provider_policy::has_required_objective_memory_input;
 use crate::model_provider_policy::compose_ephemeral_body_observer;
 use crate::model_provider_policy::responses_lite_from_http_header;
 use crate::model_provider_policy::responses_lite_from_ws_metadata;
@@ -1917,6 +1918,14 @@ impl ModelClientSession {
             let active_provider_policies = provider_policy_context.map(|context| {
                 active_model_provider_policies(context.registry, context.thread_store)
             });
+            if provider_policy_context.is_some_and(has_required_objective_memory_input)
+                && !active_provider_policies.as_ref().is_some_and(|active| !active.is_empty())
+            {
+                return Err(model_provider_policy_error(ModelProviderPolicyError::new(
+                    "objective_memory_provider_policy_unavailable",
+                    "a required Objective Memory turn cannot send after its original provider policy becomes inactive",
+                )));
+            }
             let exact_physical_endpoint_required = turn_recovery_checkpoint.is_some()
                 || active_provider_policies
                     .as_ref()

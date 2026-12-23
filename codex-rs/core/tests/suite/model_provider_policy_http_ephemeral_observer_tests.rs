@@ -14,6 +14,9 @@ use pretty_assertions::assert_eq;
 
 use super::*;
 
+#[path = "model_provider_policy_objective_submission_tests.rs"]
+mod submission_tests;
+
 struct AttemptProbe {
     expected_attempt: String,
     expected_thread: String,

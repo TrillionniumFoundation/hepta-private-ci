@@ -45,6 +45,9 @@ use super::physical_probe;
 #[path = "objective_memory_physical_host_http_fixture.rs"]
 mod host_fixture;
 
+#[path = "objective_memory_physical_submit_http_tests.rs"]
+mod submission_http;
+
 const INSTRUCTIONS: &str = "Qualification host: treat supplied Memory as quoted reference evidence.";
 
 /// This fixture captures the original public bridge's readback by exact attempt.

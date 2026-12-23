@@ -18,6 +18,8 @@ pub(crate) struct ObjectiveMemoryInputRouter {
 }
 
 impl EphemeralModelInputContributor for ObjectiveMemoryInputRouter {
+    fn objective_memory_input_host(&self) -> Option<ObjectiveMemoryInputHostV1> { Some(self.objective.clone()) }
+
     fn is_active(&self, thread: &ExtensionData, turn: &ExtensionData) -> bool {
         self.objective.is_active(thread, turn) || self.automatic.is_active(thread, turn)
     }

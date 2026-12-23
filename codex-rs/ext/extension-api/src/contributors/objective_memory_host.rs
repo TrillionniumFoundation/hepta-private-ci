@@ -27,11 +27,17 @@ use super::TurnStopInput;
 #[path = "objective_memory_host_guards.rs"]
 mod guards;
 
+#[path = "objective_memory_submission.rs"]
+mod submission;
+pub use submission::ObjectiveMemoryInputReservationV1;
+pub use submission::ObjectiveMemoryInputSourceFactoryV1;
+
 type Scope = (String, String);
 
 struct ScopeBinding {
     source: Option<Arc<dyn EphemeralModelInputContributor>>,
     live: AtomicBool,
+    claimed: AtomicBool,
 }
 
 struct OwnerState {
@@ -65,13 +71,23 @@ impl ObjectiveMemoryInputOwnerV1 {
         turn_id: &str,
         source: Arc<dyn EphemeralModelInputContributor>,
     ) -> Result<(), ModelProviderPolicyError> {
+        self.reserve_source(thread_id, turn_id, source).map(|_| ())
+    }
+
+    fn reserve_source(
+        &self,
+        thread_id: &str,
+        turn_id: &str,
+        source: Arc<dyn EphemeralModelInputContributor>,
+    ) -> Result<(Scope, Arc<ScopeBinding>), ModelProviderPolicyError> {
         let scope = checked_scope(thread_id, turn_id)?;
         let mut scopes = self.0.scopes.lock().map_err(|_| scope_error("routing owner poisoned"))?;
         if scopes.contains_key(&scope) || scopes.len() >= self.0.capacity {
             return Err(scope_error("scope already reserved or routing capacity exhausted"));
         }
-        scopes.insert(scope, Arc::new(ScopeBinding { source: Some(source), live: AtomicBool::new(true) }));
-        Ok(())
+        let binding = Arc::new(ScopeBinding { source: Some(source), live: AtomicBool::new(true), claimed: AtomicBool::new(false) });
+        scopes.insert(scope.clone(), binding.clone());
+        Ok((scope, binding))
     }
 
     /// Withdrawal leaves a refusal in place until the actual turn stops or
@@ -155,9 +171,12 @@ impl ObjectiveMemoryInputHostV1 {
         let claim = turn.get_or_init(|| {
             let binding = self.owner.upgrade().and_then(|owner| {
                 let mut scopes = owner.scopes.lock().ok()?;
-                if let Some(binding) = scopes.get(&scope) { return Some(binding.clone()); }
+                if let Some(binding) = scopes.get(&scope) {
+                    binding.claimed.store(true, Ordering::SeqCst);
+                    return Some(binding.clone());
+                }
                 if scopes.len() >= owner.capacity { return None; }
-                let binding = Arc::new(ScopeBinding { source: None, live: AtomicBool::new(true) });
+                let binding = Arc::new(ScopeBinding { source: None, live: AtomicBool::new(true), claimed: AtomicBool::new(true) });
                 scopes.insert(scope.clone(), binding.clone());
                 Some(binding)
             });
@@ -171,6 +190,8 @@ impl ObjectiveMemoryInputHostV1 {
 }
 
 impl EphemeralModelInputContributor for ObjectiveMemoryInputHostV1 {
+    fn objective_memory_input_host(&self) -> Option<ObjectiveMemoryInputHostV1> { Some(self.clone()) }
+
     fn is_active(&self, thread: &ExtensionData, turn: &ExtensionData) -> bool {
         match self.claim(thread, turn).and_then(|claim| claim.current_source()) {
             Ok(source) => source.is_some(),

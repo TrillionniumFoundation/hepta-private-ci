@@ -48,6 +48,9 @@ mod attempt;
 #[path = "objective_memory_physical_encoding.rs"]
 mod encoding;
 
+#[path = "objective_memory_physical_source.rs"]
+mod submission_source;
+
 use attempt::MemoryAttempt;
 use attempt::MemoryGuard;
 use encoding::MemoryPayload;

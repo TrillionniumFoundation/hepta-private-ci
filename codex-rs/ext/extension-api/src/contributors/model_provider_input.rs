@@ -11,6 +11,7 @@ use super::ModelProviderPolicyFuture;
 use super::ModelProviderRequestKind;
 use super::ModelProviderSha256Digest;
 use super::ModelProviderTransport;
+use super::ObjectiveMemoryInputHostV1;
 
 /// Schema shared by one physical-send input context and its proposal.
 pub const EPHEMERAL_MODEL_INPUT_SCHEMA_VERSION: u32 = 1;
@@ -268,6 +269,11 @@ impl EphemeralModelInputProposal {
 /// proposal does not authorize dispatch; Core must bind the finalized request
 /// and obtain a real model-provider policy lease separately.
 pub trait EphemeralModelInputContributor: Send + Sync {
+    /// Explicit identity of an installed Objective Memory route. This weak
+    /// capability lets Core bind an owner-backed submission to the same host;
+    /// it grants no source or provider authority and defaults to absent.
+    fn objective_memory_input_host(&self) -> Option<ObjectiveMemoryInputHostV1> { None }
+
     fn is_active(&self, _thread_store: &ExtensionData, _turn_store: &ExtensionData) -> bool {
         true
     }

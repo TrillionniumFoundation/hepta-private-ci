@@ -60,6 +60,8 @@ pub use model_provider_policy::ModelProviderTransport;
 use model_provider_policy::NoopModelProviderAttemptLease;
 pub use objective_memory_host::ObjectiveMemoryInputHostV1;
 pub use objective_memory_host::ObjectiveMemoryInputOwnerV1;
+pub use objective_memory_host::ObjectiveMemoryInputReservationV1;
+pub use objective_memory_host::ObjectiveMemoryInputSourceFactoryV1;
 pub use prompt::PromptFragment;
 pub use prompt::PromptSlot;
 pub use skill_invocation::SkillInvocationInput;

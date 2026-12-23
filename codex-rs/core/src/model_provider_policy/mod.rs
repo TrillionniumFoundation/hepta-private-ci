@@ -9,6 +9,7 @@ mod memory;
 
 mod ephemeral_input;
 mod ephemeral_observer;
+mod objective_memory_submission;
 
 #[cfg(test)]
 mod objective_memory_host_tests;
@@ -42,6 +43,9 @@ pub(crate) use lifecycle::active_model_provider_policies;
 pub(crate) use lifecycle::begin_active_model_provider_policy;
 pub(crate) use lifecycle::begin_model_provider_policy;
 pub(crate) use lifecycle::has_active_model_provider_policy;
+pub(crate) use objective_memory_submission::ObjectiveMemorySubmission;
+pub(crate) use objective_memory_submission::has_required_objective_memory_input;
+pub(crate) use objective_memory_submission::submission_error as objective_memory_submission_error;
 pub use memory::MemoryModelProviderPolicyHandle;
 pub use memory::MemoryTurnInputSubmission;
 pub(crate) use response_terminal::ProviderResponseTerminal;
