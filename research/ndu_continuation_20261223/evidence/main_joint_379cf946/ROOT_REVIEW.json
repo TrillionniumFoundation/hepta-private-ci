@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.ndu.main-joint-root-receipt-review.v1",
+  "main_commit": "379cf946f195d3a46fca7a08138da6b699d47deb",
+  "root_read_producer_and_published_checker_source": true,
+  "source_and_checker_equal_main_bytes": true,
+  "root_independent_checker_execution_attempts": 1,
+  "root_independent_checker_exit_code": 0,
+  "original_bundle": {
+    "bytes": 3323615,
+    "sha256": "31eb8d369a3d6ae4f976e7c8401ce341ca46260b9e7f3e18a0e96e74da3f21d3"
+  },
+  "original_manifest_members_checked": 8,
+  "zip_member_count": 9,
+  "zip_crc_passed": true,
+  "checker_source_sha256": "9b4b87972be2007fe943ebdaf67249b9549db65e0061fff1d87d6df51c12bc16",
+  "checker_freeze_sha256": "60bfaed23c9f3c050dce47992ad9d42b75eedd44fe82d2754328a5b73cd4cde9",
+  "root_audit_original": {
+    "bytes": 11752,
+    "sha256": "68e060a6c739821194bf82964351c64ffed2c36d230cff2dd063d0508db0bdb0"
+  },
+  "public_audit": {
+    "bytes": 12124,
+    "sha256": "b83e0e380dae07399f13b6b52a128d410aaf6e9fb628d151aea0ea2395921023"
+  },
+  "counts_rows_verified": 335872,
+  "samples_accounted_for": 57098240,
+  "policy_bits_verified": 1343488,
+  "numerics": {
+    "absolute_tolerance": 1e-11,
+    "relative_tolerance": 0.0,
+    "discrete_fields": "exact",
+    "calculation": "direct bounded exponential moments; no producer import or execution",
+    "numeric_comparisons": 171712,
+    "maximum_absolute_difference": 1.7763568394002505e-15,
+    "maximum_difference_location": "contexts[84].continue_ce_estimator_rmse"
+  },
+  "scope": "Root independently executed the already-published standard-library checker on the exact original counts after source review. No new samples, fitting, physical generation or cloud execution. Reuse of the same published checker is not an additional independently implemented checker.",
+  "prior_outcome_knowledge": "Root read source, existing reports and aggregate results before this audit; no blind preregistration claim.",
+  "archive_publication": "Exact pre-existing synthetic local-fallback ZIP copied without repacking. It contains no natural media, embeddings, weights, account identities or credentials.",
+  "producer_cloud_status": "Latest inspected main report leaves its separate Colab scientific terminal and release unconfirmed; this root audit does not change that state."
+}
