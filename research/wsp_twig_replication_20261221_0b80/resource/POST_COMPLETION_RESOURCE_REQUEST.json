@@ -1,0 +1,16 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/systemctl",
+  "args": [
+    "--user",
+    "show",
+    "hepta-runtime-job-1a29bd0974b-d253-78e4",
+    "--property=CPUQuotaPerSecUSec,MemoryMax,Nice,ActiveState,SubState,MainPID,ControlGroup"
+  ],
+  "cwd": "/home/qian-qi",
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 67108864,
+  "nice": 15,
+  "timeout_seconds": 10,
+  "idempotency_key": "wsp0b80-twig-rog-actual-resource-observation-v1"
+}

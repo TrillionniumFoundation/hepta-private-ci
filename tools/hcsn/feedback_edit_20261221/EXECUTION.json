@@ -1,0 +1,154 @@
+{
+  "schema": "hcsn.forward-feedback.full-execution.v4",
+  "host": "current workspace CPU",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "input_archive": {
+    "bytes": 3418940,
+    "sha256": "44a44accad365e8afa0b9e6776ccc315ab697c06fbef54a98f1db837afba90dd",
+    "entries": 22,
+    "protocol_sha256": "cca9b1638d145d24ce8662fb6303526a1f61a60967dc3de1b40c3d64b04b53bd",
+    "frozen_before_v4_execution": true,
+    "worker_reused": true
+  },
+  "input_manifest": [
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn_qvi/development_inputs.bin",
+      "size": 240715,
+      "sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/fixtures/hcsn_qvi/trained_raw.hcsnq",
+      "size": 1526,
+      "sha256": "143327a76405958b17ccf3ea6f7c3db50b5f4f9efca4c7f339104562a7b39299"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+      "size": 18313,
+      "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28"
+    },
+    {
+      "path": "data/PARENT_RESULTS.zip",
+      "size": 1769490,
+      "sha256": "f603c43fc9ba102dba7add4e27a7cb80ec8ec4b3a2574c4235fee5ecaeaaff73"
+    },
+    {
+      "path": "data/fit_inputs.bin",
+      "size": 965859,
+      "sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b"
+    },
+    {
+      "path": "provenance/V3_EXECUTION.json",
+      "size": 9057,
+      "sha256": "9d0070b591b312fab9c52ec0a3a93777cd4c8e8dc504943c79e348120594e968"
+    },
+    {
+      "path": "provenance/V3_INPUT_RECEIPT.json",
+      "size": 6045,
+      "sha256": "880ae6670b48943c90ce2fbeff76fe31e51a6ef1cc3b4789c24fee49936f48a2"
+    },
+    {
+      "path": "provenance/V4_STATIC_REVIEW.json",
+      "size": 4805,
+      "sha256": "51bbbdb41f2522b9c065ef9242ba3a441feffef3f6dcd9a154d24b861ccee44a"
+    },
+    {
+      "path": "tools/hcsn/feedback_edit_20261221/HISTORY.md",
+      "size": 1083,
+      "sha256": "d9d74aae881f2a51acdfea7b25027fbf09a8c4fa5c1d8577dab06cb33b1828eb"
+    },
+    {
+      "path": "tools/hcsn/feedback_edit_20261221/METHOD.md",
+      "size": 12629,
+      "sha256": "f5d7baaf533a0bebb319b469318bea7c54c806878c71ca834d097b5608060627"
+    },
+    {
+      "path": "tools/hcsn/feedback_edit_20261221/PROTOCOL.json",
+      "size": 8515,
+      "sha256": "cca9b1638d145d24ce8662fb6303526a1f61a60967dc3de1b40c3d64b04b53bd"
+    },
+    {
+      "path": "tools/hcsn/feedback_edit_20261221/README.md",
+      "size": 7146,
+      "sha256": "a6f9d4c5e4c6f3f53d1642dc2222149582d484e32054cb185ac00a5b20ee55d4"
+    },
+    {
+      "path": "tools/hcsn/feedback_edit_20261221/feedback_parent.py",
+      "size": 20392,
+      "sha256": "4ea0886017372e3ab78385e1f9dc92b21fcbf4a8009413136ba16eb9ae722f23"
+    },
+    {
+      "path": "tools/hcsn/feedback_edit_20261221/run_feedback_edit.py",
+      "size": 14107,
+      "sha256": "cfc51e4868a2346fbb2b00f597bbf9742fc8ac96810b10adc43bf1d2796b197b"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/force_collocation.rs",
+      "size": 10029,
+      "sha256": "ca2a0402c0bc5b0e457e611b00ff07ee885d062a7fd971c9b2888f3f6ab0aa8b"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/force_solver.py",
+      "size": 9279,
+      "sha256": "cb1d6ba33ebe6a10fb88ed4a991d3b4b7612faa98a4525a8d41d69d7045cae29"
+    },
+    {
+      "path": "tools/hcsn/inverse_force_20261221/inverse_force.rs",
+      "size": 6494,
+      "sha256": "8a60a28875d9759e32a4382e1fb73878c518daecf7a8d7b6732113d2ef124422"
+    },
+    {
+      "path": "tools/hcsn/qvi_sensitivity_20261221/training_common.rs",
+      "size": 5014,
+      "sha256": "701577d4b2c9bed77c6112132d1ddfbe99dfe38ed78d47bf601230af495671d8"
+    },
+    {
+      "path": "tools/hcsn/reachable_inverse_20261221/reachable_targets.py",
+      "size": 6865,
+      "sha256": "10c602dc48b22cd7e776a7484c55ca8cea07562790b11f073803756c4b4a42a1"
+    },
+    {
+      "path": "tools/hcsn/reachable_inverse_20261221/run_reachable_inverse.py",
+      "size": 21769,
+      "sha256": "e869d471fb4ef8eb5e42d035e40a487fcf227f04e2c06e728a2403a6c40375ca"
+    },
+    {
+      "path": "workers/inverse_force",
+      "size": 4507664,
+      "sha256": "0da3cf15ee72baf9d3dbc1d620ea530c30fa2dc72a3288dce1d35f2c00a14675"
+    }
+  ],
+  "worker_reused": true,
+  "new_compilation": false,
+  "remote_training_launched": false,
+  "worker_binding": "verified worker plus original v3 compile and input receipts in provenance/",
+  "baseline_reexecuted": false,
+  "adaptive_continuation": true,
+  "phase": {
+    "name": "feedback_edit_v4",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "tools/hcsn/feedback_edit_20261221/run_feedback_edit.py",
+      "--worker",
+      "/workspace/scratch/da8d4b2df479/audit/feedback_edit_v4/execution/workers/inverse_force",
+      "--fixtures",
+      "codex-rs/hepta-neuron/fixtures/hcsn_qvi",
+      "--fit-inputs",
+      "data/fit_inputs.bin",
+      "--parent-results",
+      "data/PARENT_RESULTS.zip",
+      "--protocol",
+      "tools/hcsn/feedback_edit_20261221/PROTOCOL.json",
+      "--output",
+      "feedback_output"
+    ],
+    "status": "completed",
+    "exit_code": 0,
+    "wall_seconds": 16.409220389999973,
+    "cpu_seconds": 8.345582,
+    "children_max_rss_kib": 31564
+  },
+  "all_phases_succeeded": true,
+  "wall_seconds_before_final_receipt_and_archive": 16.7327497160004
+}

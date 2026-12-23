@@ -1,0 +1,56 @@
+--- original/numeric_profile.py
++++ bounded/numeric_profile.py
+@@ -4,25 +4,46 @@
+ import hashlib
+ import os
+ import platform
++import stat
+ import sys
+ from export_inputs import need
+ 
+ THREADS = ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS',
+            'NUMEXPR_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS', 'BLIS_NUM_THREADS')
++HASH_BYTES_CHARGED = HASH_BYTES_COMPLETED = MAP_BYTES_COMPLETED = 0
+ 
+ 
+ def file_pin(path):
+-    digest, size = hashlib.sha256(), 0
+-    with Path(path).open('rb') as stream:
+-        for raw in iter(lambda: stream.read(1048576), b''):
+-            digest.update(raw)
+-            size += len(raw)
+-    return dict(bytes=size, sha256=digest.hexdigest())
++    global HASH_BYTES_CHARGED,HASH_BYTES_COMPLETED
++    path=Path(path).resolve();fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_CLOEXEC)
++    digest=hashlib.sha256()
++    try:
++        before=os.fstat(fd);size=before.st_size
++        need(stat.S_ISREG(before.st_mode) and 0<=size<=64<<20 and
++             HASH_BYTES_CHARGED+size+1<=256<<20,'fixed runtime hash byte cap including EOF probe')
++        HASH_BYTES_CHARGED+=size+1;left=size
++        while left:
++            raw=os.read(fd,min(left,1048576));HASH_BYTES_COMPLETED+=len(raw)
++            need(bool(raw),'complete runtime bytes');digest.update(raw);left-=len(raw)
++        probe=os.read(fd,1);HASH_BYTES_COMPLETED+=len(probe);need(not probe,'runtime extent grew')
++        after=os.fstat(fd)
++        need(all(getattr(before,k)==getattr(after,k) for k in
++             ('st_dev','st_ino','st_size','st_mtime_ns','st_ctime_ns')),'stable runtime hash fd')
++    finally:os.close(fd)
++    return dict(bytes=size,sha256=digest.hexdigest())
++
++
++def maps_text():
++    global MAP_BYTES_COMPLETED
++    with Path('/proc/self/maps').open('rb') as stream:raw=stream.read((1<<20)+1)
++    MAP_BYTES_COMPLETED+=len(raw)
++    need(len(raw)<=1<<20,'one bounded maps read plus overlimit probe')
++    return raw.decode('utf-8')
+ 
+ 
+ def profile(np):
+     need(all(os.environ.get(k) == '1' for k in THREADS), 'all numerical thread variables fixed1')
+-    libraries = sorted({line.split()[-1] for line in Path('/proc/self/maps').read_text().splitlines()
++    libraries = sorted({line.split()[-1] for line in maps_text().splitlines()
+         if '/' in line and any(t in line for t in ('libblas', 'liblapack', 'openblas', 'libm.so',
+                                                   'libgomp', 'libgfortran', 'libquadmath'))})
+     providers = []

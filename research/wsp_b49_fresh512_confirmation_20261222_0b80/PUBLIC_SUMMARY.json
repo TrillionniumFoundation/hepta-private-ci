@@ -1,0 +1,5078 @@
+{
+  "contrasts": [
+    {
+      "baseline": "parent",
+      "candidate": "exact_active",
+      "family": "primary",
+      "group": "all",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "learned",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "25779507862251875066611814765105265041695289631960957/3064991081731777716716694054300618367237478244367204352",
+          "51559015724503750133223629530210742108357436239577309/6129982163463555433433388108601236734474956488734408704"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "884287042166865418081483493659048158736108064790220251/98079714615416886934934209737619787751599303819750539264",
+          "884287042166865418081483493659049028105215524867793691/98079714615416886934934209737619787751599303819750539264"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 453,
+          "interval_1_96": [
+            -0.05330276239007624,
+            0.0716381122337761
+          ],
+          "mean": 0.009167674921849932,
+          "negative": 34,
+          "positive": 25
+        },
+        "completion": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 453,
+          "interval_1_96": [
+            -0.05330276239007624,
+            0.0716381122337761
+          ],
+          "mean": 0.009167674921849932,
+          "negative": 34,
+          "positive": 25
+        },
+        "cvar95": {
+          "equal": 457,
+          "interval_1_96": [
+            -0.0007632454289852636,
+            0.00674384297372458
+          ],
+          "mean": 0.0029902987723696584,
+          "negative": 32,
+          "positive": 23
+        },
+        "fees": {
+          "equal": 453,
+          "interval_1_96": [
+            -0.0008000619832095757,
+            0.005309462138242705
+          ],
+          "mean": 0.0022547000775165645,
+          "negative": 34,
+          "positive": 25
+        },
+        "first_hit_vs_parent": {
+          "equal": 419,
+          "interval_1_96": [
+            0.08410729866097066,
+            0.13378411022873743
+          ],
+          "mean": 0.10894570444485405,
+          "negative": 0,
+          "positive": 93
+        },
+        "mean": {
+          "equal": 419,
+          "interval_1_96": [
+            0.0036126951034208482,
+            0.014419311731718672
+          ],
+          "mean": 0.00901600341756976,
+          "negative": 30,
+          "positive": 63
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            -0.0013532082835104001,
+            -0.0009358248037265838
+          ],
+          "mean": -0.001144516543618492,
+          "negative": 327,
+          "positive": 185
+        }
+      }
+    },
+    {
+      "baseline": "gradient_original",
+      "candidate": "exact_active",
+      "family": "primary",
+      "group": "all",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_positive"
+        }
+      ],
+      "law": "learned",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "-17948874010384530208177917220104087522107430249775285/24519928653854221733733552434404946937899825954937634816",
+          "-17948874010384530208177917220103235329368660992857705/24519928653854221733733552434404946937899825954937634816"
+        ],
+        "joint_nonregression_proved": true,
+        "mean_delta_interval": [
+          "5680480519244344600229614915227002684281375072062917/24519928653854221733733552434404946937899825954937634816",
+          "5680480519244344600229614915227221588766878833734037/24519928653854221733733552434404946937899825954937634816"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_nonregression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 506,
+          "interval_1_96": [
+            -0.03540393407466194,
+            0.012745340318752947
+          ],
+          "mean": -0.011329296877954498,
+          "negative": 3,
+          "positive": 3
+        },
+        "completion": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 506,
+          "interval_1_96": [
+            -0.03540393407466194,
+            0.012745340318752947
+          ],
+          "mean": -0.011329296877954498,
+          "negative": 3,
+          "positive": 3
+        },
+        "cvar95": {
+          "equal": 506,
+          "interval_1_96": [
+            -0.002447654709321186,
+            0.0013500778427604503
+          ],
+          "mean": -0.000548788433280368,
+          "negative": 3,
+          "positive": 3
+        },
+        "fees": {
+          "equal": 506,
+          "interval_1_96": [
+            -0.001996627959004957,
+            0.0008217652725552681
+          ],
+          "mean": -0.0005874313432248445,
+          "negative": 3,
+          "positive": 3
+        },
+        "first_hit_vs_parent": {
+          "equal": 503,
+          "interval_1_96": [
+            -0.006489325178598722,
+            0.002788194039197279
+          ],
+          "mean": -0.001850565569700722,
+          "negative": 4,
+          "positive": 5
+        },
+        "mean": {
+          "equal": 501,
+          "interval_1_96": [
+            -0.0008037466289296425,
+            0.0012670824403371887
+          ],
+          "mean": 0.00023166790570377315,
+          "negative": 7,
+          "positive": 4
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            8.45146533987762e-05,
+            0.00012022428090306869
+          ],
+          "mean": 0.00010236946715092245,
+          "negative": 155,
+          "positive": 357
+        }
+      }
+    },
+    {
+      "baseline": "gradient_guard",
+      "candidate": "exact_active",
+      "family": "primary",
+      "group": "all",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_positive"
+        }
+      ],
+      "law": "learned",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "-17948874010384530208177917220104087522107430249775285/24519928653854221733733552434404946937899825954937634816",
+          "-17948874010384530208177917220103235329368660992857705/24519928653854221733733552434404946937899825954937634816"
+        ],
+        "joint_nonregression_proved": true,
+        "mean_delta_interval": [
+          "5680480519244344600229614915227002684281375072062917/24519928653854221733733552434404946937899825954937634816",
+          "5680480519244344600229614915227221588766878833734037/24519928653854221733733552434404946937899825954937634816"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_nonregression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 506,
+          "interval_1_96": [
+            -0.03540393407466194,
+            0.012745340318752947
+          ],
+          "mean": -0.011329296877954498,
+          "negative": 3,
+          "positive": 3
+        },
+        "completion": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 506,
+          "interval_1_96": [
+            -0.03540393407466194,
+            0.012745340318752947
+          ],
+          "mean": -0.011329296877954498,
+          "negative": 3,
+          "positive": 3
+        },
+        "cvar95": {
+          "equal": 506,
+          "interval_1_96": [
+            -0.002447654709321186,
+            0.0013500778427604503
+          ],
+          "mean": -0.000548788433280368,
+          "negative": 3,
+          "positive": 3
+        },
+        "fees": {
+          "equal": 506,
+          "interval_1_96": [
+            -0.001996627959004957,
+            0.0008217652725552681
+          ],
+          "mean": -0.0005874313432248445,
+          "negative": 3,
+          "positive": 3
+        },
+        "first_hit_vs_parent": {
+          "equal": 503,
+          "interval_1_96": [
+            -0.006489325178598722,
+            0.002788194039197279
+          ],
+          "mean": -0.001850565569700722,
+          "negative": 4,
+          "positive": 5
+        },
+        "mean": {
+          "equal": 501,
+          "interval_1_96": [
+            -0.0008037466289296425,
+            0.0012670824403371887
+          ],
+          "mean": 0.00023166790570377315,
+          "negative": 7,
+          "positive": 4
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            8.451465340086913e-05,
+            0.00012022428090564046
+          ],
+          "mean": 0.0001023694671532548,
+          "negative": 155,
+          "positive": 357
+        }
+      }
+    },
+    {
+      "baseline": "parent",
+      "candidate": "rejected_qp",
+      "family": "secondary",
+      "group": "all",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "learned",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "25779507862251875066611814765105265041695289631960957/3064991081731777716716694054300618367237478244367204352",
+          "51559015724503750133223629530210742108357436239577309/6129982163463555433433388108601236734474956488734408704"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "884287042166865418081483493659048158736108064790220251/98079714615416886934934209737619787751599303819750539264",
+          "884287042166865418081483493659049028105215524867793691/98079714615416886934934209737619787751599303819750539264"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 453,
+          "interval_1_96": [
+            -0.05330276239007624,
+            0.0716381122337761
+          ],
+          "mean": 0.009167674921849932,
+          "negative": 34,
+          "positive": 25
+        },
+        "completion": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 453,
+          "interval_1_96": [
+            -0.05330276239007624,
+            0.0716381122337761
+          ],
+          "mean": 0.009167674921849932,
+          "negative": 34,
+          "positive": 25
+        },
+        "cvar95": {
+          "equal": 457,
+          "interval_1_96": [
+            -0.0007632454289852636,
+            0.00674384297372458
+          ],
+          "mean": 0.0029902987723696584,
+          "negative": 32,
+          "positive": 23
+        },
+        "fees": {
+          "equal": 453,
+          "interval_1_96": [
+            -0.0008000619832095757,
+            0.005309462138242705
+          ],
+          "mean": 0.0022547000775165645,
+          "negative": 34,
+          "positive": 25
+        },
+        "first_hit_vs_parent": {
+          "equal": 419,
+          "interval_1_96": [
+            0.08410729866097066,
+            0.13378411022873743
+          ],
+          "mean": 0.10894570444485405,
+          "negative": 0,
+          "positive": 93
+        },
+        "mean": {
+          "equal": 419,
+          "interval_1_96": [
+            0.0036126951034208482,
+            0.014419311731718672
+          ],
+          "mean": 0.00901600341756976,
+          "negative": 30,
+          "positive": 63
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            -0.0013532082835102798,
+            -0.0009358248037265113
+          ],
+          "mean": -0.0011445165436183955,
+          "negative": 327,
+          "positive": 185
+        }
+      }
+    },
+    {
+      "baseline": "parent",
+      "candidate": "gradient_original",
+      "family": "secondary",
+      "group": "all",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "learned",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "224184936908399530741072435340945782139404171227074141/24519928653854221733733552434404946937899825954937634816",
+          "224184936908399530741072435340946629479063982029555741/24519928653854221733733552434404946937899825954937634816"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "861565120089888039680565033998139710580563716664195783/98079714615416886934934209737619787751599303819750539264",
+          "861565120089888039680565033998140579168566857370630343/98079714615416886934934209737619787751599303819750539264"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 450,
+          "interval_1_96": [
+            -0.0415850123474381,
+            0.08257895594704695
+          ],
+          "mean": 0.02049697179980443,
+          "negative": 35,
+          "positive": 27
+        },
+        "completion": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 450,
+          "interval_1_96": [
+            -0.0415850123474381,
+            0.08257895594704695
+          ],
+          "mean": 0.02049697179980443,
+          "negative": 35,
+          "positive": 27
+        },
+        "cvar95": {
+          "equal": 459,
+          "interval_1_96": [
+            -0.00042004175597976003,
+            0.007498216167279813
+          ],
+          "mean": 0.0035390872056500263,
+          "negative": 31,
+          "positive": 22
+        },
+        "fees": {
+          "equal": 450,
+          "interval_1_96": [
+            -0.0004047498895805297,
+            0.0060890127310633466
+          ],
+          "mean": 0.0028421314207414086,
+          "negative": 35,
+          "positive": 27
+        },
+        "first_hit_vs_parent": {
+          "equal": 419,
+          "interval_1_96": [
+            0.08573348615963589,
+            0.13585905386947364
+          ],
+          "mean": 0.11079627001455476,
+          "negative": 0,
+          "positive": 93
+        },
+        "mean": {
+          "equal": 419,
+          "interval_1_96": [
+            0.0033664918634639844,
+            0.014202179160267992
+          ],
+          "mean": 0.008784335511865988,
+          "negative": 30,
+          "positive": 63
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            -0.0014654838707142985,
+            -0.0010282881508245304
+          ],
+          "mean": -0.0012468860107694144,
+          "negative": 333,
+          "positive": 179
+        }
+      }
+    },
+    {
+      "baseline": "parent",
+      "candidate": "gradient_guard",
+      "family": "secondary",
+      "group": "all",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "learned",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "224184936908399530741072435340945782139404171227074141/24519928653854221733733552434404946937899825954937634816",
+          "224184936908399530741072435340946629479063982029555741/24519928653854221733733552434404946937899825954937634816"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "861565120089888039680565033998139710580563716664195783/98079714615416886934934209737619787751599303819750539264",
+          "861565120089888039680565033998140579168566857370630343/98079714615416886934934209737619787751599303819750539264"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 450,
+          "interval_1_96": [
+            -0.0415850123474381,
+            0.08257895594704695
+          ],
+          "mean": 0.02049697179980443,
+          "negative": 35,
+          "positive": 27
+        },
+        "completion": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 450,
+          "interval_1_96": [
+            -0.0415850123474381,
+            0.08257895594704695
+          ],
+          "mean": 0.02049697179980443,
+          "negative": 35,
+          "positive": 27
+        },
+        "cvar95": {
+          "equal": 459,
+          "interval_1_96": [
+            -0.00042004175597976003,
+            0.007498216167279813
+          ],
+          "mean": 0.0035390872056500263,
+          "negative": 31,
+          "positive": 22
+        },
+        "fees": {
+          "equal": 450,
+          "interval_1_96": [
+            -0.0004047498895805297,
+            0.0060890127310633466
+          ],
+          "mean": 0.0028421314207414086,
+          "negative": 35,
+          "positive": 27
+        },
+        "first_hit_vs_parent": {
+          "equal": 419,
+          "interval_1_96": [
+            0.08573348615963589,
+            0.13585905386947364
+          ],
+          "mean": 0.11079627001455476,
+          "negative": 0,
+          "positive": 93
+        },
+        "mean": {
+          "equal": 419,
+          "interval_1_96": [
+            0.0033664918634639844,
+            0.014202179160267992
+          ],
+          "mean": 0.008784335511865988,
+          "negative": 30,
+          "positive": 63
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            -0.0014654838707170424,
+            -0.0010282881508264512
+          ],
+          "mean": -0.0012468860107717468,
+          "negative": 333,
+          "positive": 179
+        }
+      }
+    },
+    {
+      "baseline": "rejected_qp",
+      "candidate": "exact_active",
+      "family": "secondary",
+      "group": "all",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "unresolved_or_equal"
+        },
+        {
+          "kappa": "1/4",
+          "status": "unresolved_or_equal"
+        },
+        {
+          "kappa": "1",
+          "status": "unresolved_or_equal"
+        },
+        {
+          "kappa": "4",
+          "status": "unresolved_or_equal"
+        }
+      ],
+      "law": "learned",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "-106619118298294632195/6129982163463555433433388108601236734474956488734408704",
+          "106619118298294632195/6129982163463555433433388108601236734474956488734408704"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "-6846867549487639245/1532495540865888858358347027150309183618739122183602176",
+          "6846867549487639245/1532495540865888858358347027150309183618739122183602176"
+        ],
+        "mean_status": "unresolved",
+        "risk_status": "unresolved"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "completion": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "cvar95": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "fees": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "first_hit_vs_parent": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "mean": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "root_brier": {
+          "equal": 2,
+          "interval_1_96": [
+            -1.534540333067978e-16,
+            -3.960068833549797e-17
+          ],
+          "mean": -9.652736082114789e-17,
+          "negative": 271,
+          "positive": 239
+        }
+      }
+    },
+    {
+      "baseline": "parent",
+      "candidate": "exact_active",
+      "family": "primary",
+      "group": "all",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "independent",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "24345063937119248456967444623590940095198049412194089/3064991081731777716716694054300618367237478244367204352",
+          "389521022993907975311479113977456732599608710303697759/49039857307708443467467104868809893875799651909875269632"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "2043169973319052969116595571592766301557514176788585429/196159429230833773869868419475239575503198607639501078528",
+          "2043169973319052969116595571592768030922477264490065749/196159429230833773869868419475239575503198607639501078528"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 453,
+          "interval_1_96": [
+            -0.05338883494136998,
+            0.07144016476690412
+          ],
+          "mean": 0.009025664912767073,
+          "negative": 34,
+          "positive": 25
+        },
+        "completion": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 453,
+          "interval_1_96": [
+            -0.05338883494136998,
+            0.07144016476690412
+          ],
+          "mean": 0.009025664912767073,
+          "negative": 34,
+          "positive": 25
+        },
+        "cvar95": {
+          "equal": 457,
+          "interval_1_96": [
+            -0.0007747568132373218,
+            0.006715492577902306
+          ],
+          "mean": 0.002970367882332492,
+          "negative": 33,
+          "positive": 22
+        },
+        "fees": {
+          "equal": 453,
+          "interval_1_96": [
+            -0.0008039444574372166,
+            0.005294198168600044
+          ],
+          "mean": 0.0022451268555814135,
+          "negative": 34,
+          "positive": 25
+        },
+        "first_hit_vs_parent": {
+          "equal": 419,
+          "interval_1_96": [
+            0.08413715986949959,
+            0.1338255312245907
+          ],
+          "mean": 0.10898134554704514,
+          "negative": 0,
+          "positive": 93
+        },
+        "mean": {
+          "equal": 419,
+          "interval_1_96": [
+            0.0043794410608085765,
+            0.016452287307596493
+          ],
+          "mean": 0.010415864184202534,
+          "negative": 29,
+          "positive": 64
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            -0.0014678967300088596,
+            -0.0010102631589415838
+          ],
+          "mean": -0.0012390799444752217,
+          "negative": 337,
+          "positive": 175
+        }
+      }
+    },
+    {
+      "baseline": "gradient_original",
+      "candidate": "exact_active",
+      "family": "primary",
+      "group": "all",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_positive"
+        }
+      ],
+      "law": "independent",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "-17740686470566996753888020422775906998721467704574745/24519928653854221733733552434404946937899825954937634816",
+          "-17740686470566996753888020422775053058586043027879545/24519928653854221733733552434404946937899825954937634816"
+        ],
+        "joint_nonregression_proved": true,
+        "mean_delta_interval": [
+          "4101745021995292472983261077553416490216842455718011/24519928653854221733733552434404946937899825954937634816",
+          "4101745021995292472983261077553634808874106689034971/24519928653854221733733552434404946937899825954937634816"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_nonregression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 506,
+          "interval_1_96": [
+            -0.03535667682920311,
+            0.012634626989343735
+          ],
+          "mean": -0.011361024919929689,
+          "negative": 3,
+          "positive": 3
+        },
+        "completion": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 506,
+          "interval_1_96": [
+            -0.03535667682920311,
+            0.012634626989343735
+          ],
+          "mean": -0.011361024919929689,
+          "negative": 3,
+          "positive": 3
+        },
+        "cvar95": {
+          "equal": 506,
+          "interval_1_96": [
+            -0.002459349245472856,
+            0.0013254611067585165
+          ],
+          "mean": -0.0005669440693571699,
+          "negative": 4,
+          "positive": 2
+        },
+        "fees": {
+          "equal": 506,
+          "interval_1_96": [
+            -0.001995346604873007,
+            0.0008115369423870243
+          ],
+          "mean": -0.0005919048312429913,
+          "negative": 3,
+          "positive": 3
+        },
+        "first_hit_vs_parent": {
+          "equal": 503,
+          "interval_1_96": [
+            -0.0064863273885081875,
+            0.0028000907458730372
+          ],
+          "mean": -0.001843118321317575,
+          "negative": 4,
+          "positive": 5
+        },
+        "mean": {
+          "equal": 501,
+          "interval_1_96": [
+            -0.0009122082218300778,
+            0.0012467724108127852
+          ],
+          "mean": 0.00016728209449135364,
+          "negative": 6,
+          "positive": 5
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            9.106905905083615e-05,
+            0.00012842608785712225
+          ],
+          "mean": 0.0001097475734539792,
+          "negative": 155,
+          "positive": 357
+        }
+      }
+    },
+    {
+      "baseline": "gradient_guard",
+      "candidate": "exact_active",
+      "family": "primary",
+      "group": "all",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_positive"
+        }
+      ],
+      "law": "independent",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "-17740686470566996753888020422775906998721467704574745/24519928653854221733733552434404946937899825954937634816",
+          "-17740686470566996753888020422775053058586043027879545/24519928653854221733733552434404946937899825954937634816"
+        ],
+        "joint_nonregression_proved": true,
+        "mean_delta_interval": [
+          "4101745021995292472983261077553416490216842455718011/24519928653854221733733552434404946937899825954937634816",
+          "4101745021995292472983261077553634808874106689034971/24519928653854221733733552434404946937899825954937634816"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_nonregression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 506,
+          "interval_1_96": [
+            -0.03535667682920311,
+            0.012634626989343735
+          ],
+          "mean": -0.011361024919929689,
+          "negative": 3,
+          "positive": 3
+        },
+        "completion": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 506,
+          "interval_1_96": [
+            -0.03535667682920311,
+            0.012634626989343735
+          ],
+          "mean": -0.011361024919929689,
+          "negative": 3,
+          "positive": 3
+        },
+        "cvar95": {
+          "equal": 506,
+          "interval_1_96": [
+            -0.002459349245472856,
+            0.0013254611067585165
+          ],
+          "mean": -0.0005669440693571699,
+          "negative": 4,
+          "positive": 2
+        },
+        "fees": {
+          "equal": 506,
+          "interval_1_96": [
+            -0.001995346604873007,
+            0.0008115369423870243
+          ],
+          "mean": -0.0005919048312429913,
+          "negative": 3,
+          "positive": 3
+        },
+        "first_hit_vs_parent": {
+          "equal": 503,
+          "interval_1_96": [
+            -0.0064863273885081875,
+            0.0028000907458730372
+          ],
+          "mean": -0.001843118321317575,
+          "negative": 4,
+          "positive": 5
+        },
+        "mean": {
+          "equal": 501,
+          "interval_1_96": [
+            -0.0009122082218300778,
+            0.0012467724108127852
+          ],
+          "mean": 0.00016728209449135364,
+          "negative": 6,
+          "positive": 5
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            9.106905905328344e-05,
+            0.0001284260878600392
+          ],
+          "mean": 0.00010974757345666133,
+          "negative": 155,
+          "positive": 357
+        }
+      }
+    },
+    {
+      "baseline": "parent",
+      "candidate": "rejected_qp",
+      "family": "secondary",
+      "group": "all",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "independent",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "24345063937119248456967444623590940095198049412194089/3064991081731777716716694054300618367237478244367204352",
+          "389521022993907975311479113977456732599608710303697759/49039857307708443467467104868809893875799651909875269632"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "2043169973319052969116595571592766301557514176788585429/196159429230833773869868419475239575503198607639501078528",
+          "2043169973319052969116595571592768030922477264490065749/196159429230833773869868419475239575503198607639501078528"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 453,
+          "interval_1_96": [
+            -0.05338883494136998,
+            0.07144016476690412
+          ],
+          "mean": 0.009025664912767073,
+          "negative": 34,
+          "positive": 25
+        },
+        "completion": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 453,
+          "interval_1_96": [
+            -0.05338883494136998,
+            0.07144016476690412
+          ],
+          "mean": 0.009025664912767073,
+          "negative": 34,
+          "positive": 25
+        },
+        "cvar95": {
+          "equal": 457,
+          "interval_1_96": [
+            -0.0007747568132373218,
+            0.006715492577902306
+          ],
+          "mean": 0.002970367882332492,
+          "negative": 33,
+          "positive": 22
+        },
+        "fees": {
+          "equal": 453,
+          "interval_1_96": [
+            -0.0008039444574372166,
+            0.005294198168600044
+          ],
+          "mean": 0.0022451268555814135,
+          "negative": 34,
+          "positive": 25
+        },
+        "first_hit_vs_parent": {
+          "equal": 419,
+          "interval_1_96": [
+            0.08413715986949959,
+            0.1338255312245907
+          ],
+          "mean": 0.10898134554704514,
+          "negative": 0,
+          "positive": 93
+        },
+        "mean": {
+          "equal": 419,
+          "interval_1_96": [
+            0.0043794410608085765,
+            0.016452287307596493
+          ],
+          "mean": 0.010415864184202534,
+          "negative": 29,
+          "positive": 64
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            -0.0014678967300087505,
+            -0.0010102631589415255
+          ],
+          "mean": -0.001239079944475138,
+          "negative": 337,
+          "positive": 175
+        }
+      }
+    },
+    {
+      "baseline": "parent",
+      "candidate": "gradient_original",
+      "family": "secondary",
+      "group": "all",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "independent",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "212501197967520984409627577411503001554048647465816257/24519928653854221733733552434404946937899825954937634816",
+          "425002395935041968819255154823007691129295227432079249/49039857307708443467467104868809893875799651909875269632"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "2010356013143090629332729482972338097923359018951851261/196159429230833773869868419475239575503198607639501078528",
+          "2010356013143090629332729482972339824163904829168776061/196159429230833773869868419475239575503198607639501078528"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 450,
+          "interval_1_96": [
+            -0.041647839424611005,
+            0.08242121909000452
+          ],
+          "mean": 0.020386689832696762,
+          "negative": 35,
+          "positive": 27
+        },
+        "completion": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 450,
+          "interval_1_96": [
+            -0.041647839424611005,
+            0.08242121909000452
+          ],
+          "mean": 0.020386689832696762,
+          "negative": 35,
+          "positive": 27
+        },
+        "cvar95": {
+          "equal": 459,
+          "interval_1_96": [
+            -0.00042303435809211637,
+            0.007497658261471441
+          ],
+          "mean": 0.003537311951689662,
+          "negative": 31,
+          "positive": 22
+        },
+        "fees": {
+          "equal": 450,
+          "interval_1_96": [
+            -0.00040606766659839104,
+            0.0060801310402472004
+          ],
+          "mean": 0.002837031686824405,
+          "negative": 35,
+          "positive": 27
+        },
+        "first_hit_vs_parent": {
+          "equal": 419,
+          "interval_1_96": [
+            0.08575713337332544,
+            0.1358917943634
+          ],
+          "mean": 0.11082446386836271,
+          "negative": 0,
+          "positive": 93
+        },
+        "mean": {
+          "equal": 419,
+          "interval_1_96": [
+            0.004191539651764306,
+            0.016305624527658054
+          ],
+          "mean": 0.01024858208971118,
+          "negative": 30,
+          "positive": 63
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            -0.0015881643065009062,
+            -0.0011094907293574957
+          ],
+          "mean": -0.001348827517929201,
+          "negative": 339,
+          "positive": 173
+        }
+      }
+    },
+    {
+      "baseline": "parent",
+      "candidate": "gradient_guard",
+      "family": "secondary",
+      "group": "all",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "independent",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "212501197967520984409627577411503001554048647465816257/24519928653854221733733552434404946937899825954937634816",
+          "425002395935041968819255154823007691129295227432079249/49039857307708443467467104868809893875799651909875269632"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "2010356013143090629332729482972338097923359018951851261/196159429230833773869868419475239575503198607639501078528",
+          "2010356013143090629332729482972339824163904829168776061/196159429230833773869868419475239575503198607639501078528"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 450,
+          "interval_1_96": [
+            -0.041647839424611005,
+            0.08242121909000452
+          ],
+          "mean": 0.020386689832696762,
+          "negative": 35,
+          "positive": 27
+        },
+        "completion": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 450,
+          "interval_1_96": [
+            -0.041647839424611005,
+            0.08242121909000452
+          ],
+          "mean": 0.020386689832696762,
+          "negative": 35,
+          "positive": 27
+        },
+        "cvar95": {
+          "equal": 459,
+          "interval_1_96": [
+            -0.00042303435809211637,
+            0.007497658261471441
+          ],
+          "mean": 0.003537311951689662,
+          "negative": 31,
+          "positive": 22
+        },
+        "fees": {
+          "equal": 450,
+          "interval_1_96": [
+            -0.00040606766659839104,
+            0.0060801310402472004
+          ],
+          "mean": 0.002837031686824405,
+          "negative": 35,
+          "positive": 27
+        },
+        "first_hit_vs_parent": {
+          "equal": 419,
+          "interval_1_96": [
+            0.08575713337332544,
+            0.1358917943634
+          ],
+          "mean": 0.11082446386836271,
+          "negative": 0,
+          "positive": 93
+        },
+        "mean": {
+          "equal": 419,
+          "interval_1_96": [
+            0.004191539651764306,
+            0.016305624527658054
+          ],
+          "mean": 0.01024858208971118,
+          "negative": 30,
+          "positive": 63
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            -0.0015881643065040253,
+            -0.0011094907293597409
+          ],
+          "mean": -0.001348827517931883,
+          "negative": 339,
+          "positive": 173
+        }
+      }
+    },
+    {
+      "baseline": "rejected_qp",
+      "candidate": "exact_active",
+      "family": "secondary",
+      "group": "all",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "unresolved_or_equal"
+        },
+        {
+          "kappa": "1/4",
+          "status": "unresolved_or_equal"
+        },
+        {
+          "kappa": "1",
+          "status": "unresolved_or_equal"
+        },
+        {
+          "kappa": "4",
+          "status": "unresolved_or_equal"
+        }
+      ],
+      "law": "independent",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "-1670835461754454625/95780971304118053647396689196894323976171195136475136",
+          "1670835461754454625/95780971304118053647396689196894323976171195136475136"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "-427166424656091575/95780971304118053647396689196894323976171195136475136",
+          "427166424656091575/95780971304118053647396689196894323976171195136475136"
+        ],
+        "mean_status": "unresolved",
+        "risk_status": "unresolved"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "completion": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "cvar95": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "fees": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "first_hit_vs_parent": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "mean": {
+          "equal": 512,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "root_brier": {
+          "equal": 2,
+          "interval_1_96": [
+            -1.4495367075221486e-16,
+            -2.250286642010417e-17
+          ],
+          "mean": -8.372826858615952e-17,
+          "negative": 267,
+          "positive": 243
+        }
+      }
+    },
+    {
+      "baseline": "parent",
+      "candidate": "exact_active",
+      "family": "primary",
+      "group": "iid",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "learned",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "73561618852156080193769915082414559439707521885015105/49039857307708443467467104868809893875799651909875269632",
+          "73561618852156080193769915082415156422462607310305405/49039857307708443467467104868809893875799651909875269632"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "15497501339142886744811308062136352938368986878172933/49039857307708443467467104868809893875799651909875269632",
+          "15497501339142886744811308062136654228103194053784757/49039857307708443467467104868809893875799651909875269632"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 227,
+          "interval_1_96": [
+            -0.11947541928079522,
+            -0.0019519304412002475
+          ],
+          "mean": -0.060713674860997734,
+          "negative": 20,
+          "positive": 9
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 227,
+          "interval_1_96": [
+            -0.11947541928079522,
+            -0.0019519304412002475
+          ],
+          "mean": -0.060713674860997734,
+          "negative": 20,
+          "positive": 9
+        },
+        "cvar95": {
+          "equal": 229,
+          "interval_1_96": [
+            -0.0029912172718134372,
+            0.0024579787230706194
+          ],
+          "mean": -0.0002666192743714087,
+          "negative": 19,
+          "positive": 8
+        },
+        "fees": {
+          "equal": 227,
+          "interval_1_96": [
+            -0.0029442014026043154,
+            0.0014909439266952286
+          ],
+          "mean": -0.0007266287379545435,
+          "negative": 20,
+          "positive": 9
+        },
+        "first_hit_vs_parent": {
+          "equal": 212,
+          "interval_1_96": [
+            0.047032909547142815,
+            0.10182046714231549
+          ],
+          "mean": 0.07442668834472915,
+          "negative": 0,
+          "positive": 44
+        },
+        "mean": {
+          "equal": 212,
+          "interval_1_96": [
+            -0.0019322049781967904,
+            0.002564241945266304
+          ],
+          "mean": 0.0003160184835347568,
+          "negative": 20,
+          "positive": 24
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            2.6179361392875262e-05,
+            0.00012546638078681662
+          ],
+          "mean": 7.582287108984595e-05,
+          "negative": 107,
+          "positive": 149
+        }
+      }
+    },
+    {
+      "baseline": "gradient_original",
+      "candidate": "exact_active",
+      "family": "primary",
+      "group": "iid",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "learned",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "1240405454323872572543690156058563701527539449780885/6129982163463555433433388108601236734474956488734408704",
+          "1240405454323872572543690156058638410841037973455685/6129982163463555433433388108601236734474956488734408704"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "-2357646006177011094636659270680608404391037190923203/24519928653854221733733552434404946937899825954937634816",
+          "-2357646006177011094636659270680457584964412046236867/24519928653854221733733552434404946937899825954937634816"
+        ],
+        "mean_status": "proved_regression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.03519743071018781,
+            0.013795806662935757
+          ],
+          "mean": -0.010700812023626027,
+          "negative": 2,
+          "positive": 1
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.03519743071018781,
+            0.013795806662935757
+          ],
+          "mean": -0.010700812023626027,
+          "negative": 2,
+          "positive": 1
+        },
+        "cvar95": {
+          "equal": 252,
+          "interval_1_96": [
+            -0.0003581483877159265,
+            0.00012333983698059787
+          ],
+          "mean": -0.00011740427536766432,
+          "negative": 2,
+          "positive": 2
+        },
+        "fees": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.0006598825367382894,
+            0.000259497805604093
+          ],
+          "mean": -0.00020019236556709824,
+          "negative": 2,
+          "positive": 1
+        },
+        "first_hit_vs_parent": {
+          "equal": 249,
+          "interval_1_96": [
+            -0.004150328970142469,
+            0.005965276458516042
+          ],
+          "mean": 0.0009074737441867865,
+          "negative": 2,
+          "positive": 5
+        },
+        "mean": {
+          "equal": 248,
+          "interval_1_96": [
+            -0.0006692637923323033,
+            0.00047695931710648175
+          ],
+          "mean": -9.61522376129108e-05,
+          "negative": 5,
+          "positive": 3
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            -1.7290805223376578e-06,
+            9.249704352400436e-06
+          ],
+          "mean": 3.7603119150313893e-06,
+          "negative": 113,
+          "positive": 143
+        }
+      }
+    },
+    {
+      "baseline": "gradient_guard",
+      "candidate": "exact_active",
+      "family": "primary",
+      "group": "iid",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "learned",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "1240405454323872572543690156058563701527539449780885/6129982163463555433433388108601236734474956488734408704",
+          "1240405454323872572543690156058638410841037973455685/6129982163463555433433388108601236734474956488734408704"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "-2357646006177011094636659270680608404391037190923203/24519928653854221733733552434404946937899825954937634816",
+          "-2357646006177011094636659270680457584964412046236867/24519928653854221733733552434404946937899825954937634816"
+        ],
+        "mean_status": "proved_regression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.03519743071018781,
+            0.013795806662935757
+          ],
+          "mean": -0.010700812023626027,
+          "negative": 2,
+          "positive": 1
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.03519743071018781,
+            0.013795806662935757
+          ],
+          "mean": -0.010700812023626027,
+          "negative": 2,
+          "positive": 1
+        },
+        "cvar95": {
+          "equal": 252,
+          "interval_1_96": [
+            -0.0003581483877159265,
+            0.00012333983698059787
+          ],
+          "mean": -0.00011740427536766432,
+          "negative": 2,
+          "positive": 2
+        },
+        "fees": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.0006598825367382894,
+            0.000259497805604093
+          ],
+          "mean": -0.00020019236556709824,
+          "negative": 2,
+          "positive": 1
+        },
+        "first_hit_vs_parent": {
+          "equal": 249,
+          "interval_1_96": [
+            -0.004150328970142469,
+            0.005965276458516042
+          ],
+          "mean": 0.0009074737441867865,
+          "negative": 2,
+          "positive": 5
+        },
+        "mean": {
+          "equal": 248,
+          "interval_1_96": [
+            -0.0006692637923323033,
+            0.00047695931710648175
+          ],
+          "mean": -9.61522376129108e-05,
+          "negative": 5,
+          "positive": 3
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            -1.7290805233265704e-06,
+            9.249704351331558e-06
+          ],
+          "mean": 3.760311914002494e-06,
+          "negative": 113,
+          "positive": 143
+        }
+      }
+    },
+    {
+      "baseline": "parent",
+      "candidate": "rejected_qp",
+      "family": "secondary",
+      "group": "iid",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "learned",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "73561618852156080193769915082414559439707521885015105/49039857307708443467467104868809893875799651909875269632",
+          "73561618852156080193769915082415156422462607310305405/49039857307708443467467104868809893875799651909875269632"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "15497501339142886744811308062136352938368986878172933/49039857307708443467467104868809893875799651909875269632",
+          "15497501339142886744811308062136654228103194053784757/49039857307708443467467104868809893875799651909875269632"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 227,
+          "interval_1_96": [
+            -0.11947541928079522,
+            -0.0019519304412002475
+          ],
+          "mean": -0.060713674860997734,
+          "negative": 20,
+          "positive": 9
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 227,
+          "interval_1_96": [
+            -0.11947541928079522,
+            -0.0019519304412002475
+          ],
+          "mean": -0.060713674860997734,
+          "negative": 20,
+          "positive": 9
+        },
+        "cvar95": {
+          "equal": 229,
+          "interval_1_96": [
+            -0.0029912172718134372,
+            0.0024579787230706194
+          ],
+          "mean": -0.0002666192743714087,
+          "negative": 19,
+          "positive": 8
+        },
+        "fees": {
+          "equal": 227,
+          "interval_1_96": [
+            -0.0029442014026043154,
+            0.0014909439266952286
+          ],
+          "mean": -0.0007266287379545435,
+          "negative": 20,
+          "positive": 9
+        },
+        "first_hit_vs_parent": {
+          "equal": 212,
+          "interval_1_96": [
+            0.047032909547142815,
+            0.10182046714231549
+          ],
+          "mean": 0.07442668834472915,
+          "negative": 0,
+          "positive": 44
+        },
+        "mean": {
+          "equal": 212,
+          "interval_1_96": [
+            -0.0019322049781967904,
+            0.002564241945266304
+          ],
+          "mean": 0.0003160184835347568,
+          "negative": 20,
+          "positive": 24
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            2.617936139298543e-05,
+            0.00012546638078693976
+          ],
+          "mean": 7.582287108996259e-05,
+          "negative": 107,
+          "positive": 149
+        }
+      }
+    },
+    {
+      "baseline": "parent",
+      "candidate": "gradient_original",
+      "family": "secondary",
+      "group": "iid",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "learned",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "63638375217565099613420393833945750990233212192068825/49039857307708443467467104868809893875799651909875269632",
+          "63638375217565099613420393833946347972988297617359125/49039857307708443467467104868809893875799651909875269632"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "20212793351496908934084626603497418927724436115333003/49039857307708443467467104868809893875799651909875269632",
+          "20212793351496908934084626603497720217458643290944827/49039857307708443467467104868809893875799651909875269632"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.10114616048712469,
+            0.00112043481238127
+          ],
+          "mean": -0.05001286283737171,
+          "negative": 20,
+          "positive": 10
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.10114616048712469,
+            0.00112043481238127
+          ],
+          "mean": -0.05001286283737171,
+          "negative": 20,
+          "positive": 10
+        },
+        "cvar95": {
+          "equal": 232,
+          "interval_1_96": [
+            -0.00285477027003402,
+            0.0025563402720265313
+          ],
+          "mean": -0.0001492149990037444,
+          "negative": 18,
+          "positive": 6
+        },
+        "fees": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.0027046215686963382,
+            0.0016517488239214473
+          ],
+          "mean": -0.0005264363723874453,
+          "negative": 20,
+          "positive": 10
+        },
+        "first_hit_vs_parent": {
+          "equal": 213,
+          "interval_1_96": [
+            0.0461810523105962,
+            0.10085737689048853
+          ],
+          "mean": 0.07351921460054237,
+          "negative": 0,
+          "positive": 43
+        },
+        "mean": {
+          "equal": 213,
+          "interval_1_96": [
+            -0.0017662160839238697,
+            0.0025905575262192048
+          ],
+          "mean": 0.0004121707211476676,
+          "negative": 19,
+          "positive": 24
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            2.392745257779981e-05,
+            0.0001201976657718293
+          ],
+          "mean": 7.206255917481455e-05,
+          "negative": 107,
+          "positive": 149
+        }
+      }
+    },
+    {
+      "baseline": "parent",
+      "candidate": "gradient_guard",
+      "family": "secondary",
+      "group": "iid",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "learned",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "63638375217565099613420393833945750990233212192068825/49039857307708443467467104868809893875799651909875269632",
+          "63638375217565099613420393833946347972988297617359125/49039857307708443467467104868809893875799651909875269632"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "20212793351496908934084626603497418927724436115333003/49039857307708443467467104868809893875799651909875269632",
+          "20212793351496908934084626603497720217458643290944827/49039857307708443467467104868809893875799651909875269632"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.10114616048712469,
+            0.00112043481238127
+          ],
+          "mean": -0.05001286283737171,
+          "negative": 20,
+          "positive": 10
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.10114616048712469,
+            0.00112043481238127
+          ],
+          "mean": -0.05001286283737171,
+          "negative": 20,
+          "positive": 10
+        },
+        "cvar95": {
+          "equal": 232,
+          "interval_1_96": [
+            -0.00285477027003402,
+            0.0025563402720265313
+          ],
+          "mean": -0.0001492149990037444,
+          "negative": 18,
+          "positive": 6
+        },
+        "fees": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.0027046215686963382,
+            0.0016517488239214473
+          ],
+          "mean": -0.0005264363723874453,
+          "negative": 20,
+          "positive": 10
+        },
+        "first_hit_vs_parent": {
+          "equal": 213,
+          "interval_1_96": [
+            0.0461810523105962,
+            0.10085737689048853
+          ],
+          "mean": 0.07351921460054237,
+          "negative": 0,
+          "positive": 43
+        },
+        "mean": {
+          "equal": 213,
+          "interval_1_96": [
+            -0.0017662160839238697,
+            0.0025905575262192048
+          ],
+          "mean": 0.0004121707211476676,
+          "negative": 19,
+          "positive": 24
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            2.3927452578701983e-05,
+            0.00012019766577298492
+          ],
+          "mean": 7.206255917584345e-05,
+          "negative": 107,
+          "positive": 149
+        }
+      }
+    },
+    {
+      "baseline": "rejected_qp",
+      "candidate": "exact_active",
+      "family": "secondary",
+      "group": "iid",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "unresolved_or_equal"
+        },
+        {
+          "kappa": "1/4",
+          "status": "unresolved_or_equal"
+        },
+        {
+          "kappa": "1",
+          "status": "unresolved_or_equal"
+        },
+        {
+          "kappa": "4",
+          "status": "unresolved_or_equal"
+        }
+      ],
+      "law": "learned",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "-4669332093657729675/766247770432944429179173513575154591809369561091801088",
+          "4669332093657729675/766247770432944429179173513575154591809369561091801088"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "-589138385254471431/191561942608236107294793378393788647952342390272950272",
+          "589138385254471431/191561942608236107294793378393788647952342390272950272"
+        ],
+        "mean_status": "unresolved",
+        "risk_status": "unresolved"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "cvar95": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "fees": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "first_hit_vs_parent": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "mean": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            -1.5745854699516037e-16,
+            -7.58306708123768e-17
+          ],
+          "mean": -1.1664460890376858e-16,
+          "negative": 148,
+          "positive": 108
+        }
+      }
+    },
+    {
+      "baseline": "parent",
+      "candidate": "exact_active",
+      "family": "primary",
+      "group": "iid",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "independent",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "68447504393629043465261049154956513627758275659216405/49039857307708443467467104868809893875799651909875269632",
+          "68447504393629043465261049154957099542466916858777105/49039857307708443467467104868809893875799651909875269632"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "100905387279726668552027356460060622983636297243992829/196159429230833773869868419475239575503198607639501078528",
+          "100905387279726668552027356460061805798954366665745853/196159429230833773869868419475239575503198607639501078528"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 227,
+          "interval_1_96": [
+            -0.11945433790687915,
+            -0.0019186498715153336
+          ],
+          "mean": -0.06068649388919724,
+          "negative": 20,
+          "positive": 9
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 227,
+          "interval_1_96": [
+            -0.11945433790687915,
+            -0.0019186498715153336
+          ],
+          "mean": -0.06068649388919724,
+          "negative": 20,
+          "positive": 9
+        },
+        "cvar95": {
+          "equal": 229,
+          "interval_1_96": [
+            -0.003011191812298621,
+            0.0024378880574292146
+          ],
+          "mean": -0.0002866518774347031,
+          "negative": 20,
+          "positive": 7
+        },
+        "fees": {
+          "equal": 227,
+          "interval_1_96": [
+            -0.0029425262163156217,
+            0.0014975166382664145
+          ],
+          "mean": -0.0007225047890246037,
+          "negative": 20,
+          "positive": 9
+        },
+        "first_hit_vs_parent": {
+          "equal": 212,
+          "interval_1_96": [
+            0.04708764087026042,
+            0.10192459622047283
+          ],
+          "mean": 0.07450611854536662,
+          "negative": 0,
+          "positive": 44
+        },
+        "mean": {
+          "equal": 212,
+          "interval_1_96": [
+            -0.0018363773806182567,
+            0.0028651873407143846
+          ],
+          "mean": 0.000514404980048064,
+          "negative": 20,
+          "positive": 24
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            4.7259985691773276e-05,
+            0.00015650273860626517
+          ],
+          "mean": 0.00010188136214901922,
+          "negative": 113,
+          "positive": 143
+        }
+      }
+    },
+    {
+      "baseline": "gradient_original",
+      "candidate": "exact_active",
+      "family": "primary",
+      "group": "iid",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "independent",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "5147318550125685409635224777204941147163595074221325/24519928653854221733733552434404946937899825954937634816",
+          "5147318550125685409635224777205234450394367056055725/24519928653854221733733552434404946937899825954937634816"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "-2792953088014802078326500451044393187048822061589187/24519928653854221733733552434404946937899825954937634816",
+          "-2792953088014802078326500451044245160574541826989635/24519928653854221733733552434404946937899825954937634816"
+        ],
+        "mean_status": "proved_regression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.03522751879456139,
+            0.01376367472321623
+          ],
+          "mean": -0.010731922035672577,
+          "negative": 2,
+          "positive": 1
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.03522751879456139,
+            0.01376367472321623
+          ],
+          "mean": -0.010731922035672577,
+          "negative": 2,
+          "positive": 1
+        },
+        "cvar95": {
+          "equal": 252,
+          "interval_1_96": [
+            -0.0003664877254673584,
+            0.00011601481711631846
+          ],
+          "mean": -0.00012523645417551998,
+          "negative": 3,
+          "positive": 1
+        },
+        "fees": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.0006616716631343135,
+            0.00025913028931108284
+          ],
+          "mean": -0.0002012706869116153,
+          "negative": 2,
+          "positive": 1
+        },
+        "first_hit_vs_parent": {
+          "equal": 249,
+          "interval_1_96": [
+            -0.004143412932928868,
+            0.005998854182384991
+          ],
+          "mean": 0.000927720624728062,
+          "negative": 2,
+          "positive": 5
+        },
+        "mean": {
+          "equal": 248,
+          "interval_1_96": [
+            -0.0006368831661343702,
+            0.00040907230033270447
+          ],
+          "mean": -0.00011390543290083291,
+          "negative": 4,
+          "positive": 4
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            4.858262255364448e-06,
+            1.737471188626391e-05
+          ],
+          "mean": 1.111648707081418e-05,
+          "negative": 111,
+          "positive": 145
+        }
+      }
+    },
+    {
+      "baseline": "gradient_guard",
+      "candidate": "exact_active",
+      "family": "primary",
+      "group": "iid",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "independent",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "5147318550125685409635224777204941147163595074221325/24519928653854221733733552434404946937899825954937634816",
+          "5147318550125685409635224777205234450394367056055725/24519928653854221733733552434404946937899825954937634816"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "-2792953088014802078326500451044393187048822061589187/24519928653854221733733552434404946937899825954937634816",
+          "-2792953088014802078326500451044245160574541826989635/24519928653854221733733552434404946937899825954937634816"
+        ],
+        "mean_status": "proved_regression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.03522751879456139,
+            0.01376367472321623
+          ],
+          "mean": -0.010731922035672577,
+          "negative": 2,
+          "positive": 1
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.03522751879456139,
+            0.01376367472321623
+          ],
+          "mean": -0.010731922035672577,
+          "negative": 2,
+          "positive": 1
+        },
+        "cvar95": {
+          "equal": 252,
+          "interval_1_96": [
+            -0.0003664877254673584,
+            0.00011601481711631846
+          ],
+          "mean": -0.00012523645417551998,
+          "negative": 3,
+          "positive": 1
+        },
+        "fees": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.0006616716631343135,
+            0.00025913028931108284
+          ],
+          "mean": -0.0002012706869116153,
+          "negative": 2,
+          "positive": 1
+        },
+        "first_hit_vs_parent": {
+          "equal": 249,
+          "interval_1_96": [
+            -0.004143412932928868,
+            0.005998854182384991
+          ],
+          "mean": 0.000927720624728062,
+          "negative": 2,
+          "positive": 5
+        },
+        "mean": {
+          "equal": 248,
+          "interval_1_96": [
+            -0.0006368831661343702,
+            0.00040907230033270447
+          ],
+          "mean": -0.00011390543290083291,
+          "negative": 4,
+          "positive": 4
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            4.858262254604169e-06,
+            1.7374711885423182e-05
+          ],
+          "mean": 1.1116487070013675e-05,
+          "negative": 111,
+          "positive": 145
+        }
+      }
+    },
+    {
+      "baseline": "parent",
+      "candidate": "rejected_qp",
+      "family": "secondary",
+      "group": "iid",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "independent",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "68447504393629043465261049154956513627758275659216405/49039857307708443467467104868809893875799651909875269632",
+          "68447504393629043465261049154957099542466916858777105/49039857307708443467467104868809893875799651909875269632"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "100905387279726668552027356460060622983636297243992829/196159429230833773869868419475239575503198607639501078528",
+          "100905387279726668552027356460061805798954366665745853/196159429230833773869868419475239575503198607639501078528"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 227,
+          "interval_1_96": [
+            -0.11945433790687915,
+            -0.0019186498715153336
+          ],
+          "mean": -0.06068649388919724,
+          "negative": 20,
+          "positive": 9
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 227,
+          "interval_1_96": [
+            -0.11945433790687915,
+            -0.0019186498715153336
+          ],
+          "mean": -0.06068649388919724,
+          "negative": 20,
+          "positive": 9
+        },
+        "cvar95": {
+          "equal": 229,
+          "interval_1_96": [
+            -0.003011191812298621,
+            0.0024378880574292146
+          ],
+          "mean": -0.0002866518774347031,
+          "negative": 20,
+          "positive": 7
+        },
+        "fees": {
+          "equal": 227,
+          "interval_1_96": [
+            -0.0029425262163156217,
+            0.0014975166382664145
+          ],
+          "mean": -0.0007225047890246037,
+          "negative": 20,
+          "positive": 9
+        },
+        "first_hit_vs_parent": {
+          "equal": 212,
+          "interval_1_96": [
+            0.04708764087026042,
+            0.10192459622047283
+          ],
+          "mean": 0.07450611854536662,
+          "negative": 0,
+          "positive": 44
+        },
+        "mean": {
+          "equal": 212,
+          "interval_1_96": [
+            -0.0018363773806182567,
+            0.0028651873407143846
+          ],
+          "mean": 0.000514404980048064,
+          "negative": 20,
+          "positive": 24
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            4.725998569185573e-05,
+            0.00015650273860635518
+          ],
+          "mean": 0.00010188136214910546,
+          "negative": 113,
+          "positive": 143
+        }
+      }
+    },
+    {
+      "baseline": "parent",
+      "candidate": "gradient_original",
+      "family": "secondary",
+      "group": "iid",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "independent",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "58152867293377672645990599600546338721953216293047455/49039857307708443467467104868809893875799651909875269632",
+          "58152867293377672645990599600546923253156051964391955/49039857307708443467467104868809893875799651909875269632"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "123249011983845085178639360068415177770605925253351509/196159429230833773869868419475239575503198607639501078528",
+          "123249011983845085178639360068416357792971649765017749/196159429230833773869868419475239575503198607639501078528"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.10108822565339377,
+            0.0011790819463444596
+          ],
+          "mean": -0.04995457185352466,
+          "negative": 20,
+          "positive": 10
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.10108822565339377,
+            0.0011790819463444596
+          ],
+          "mean": -0.04995457185352466,
+          "negative": 20,
+          "positive": 10
+        },
+        "cvar95": {
+          "equal": 232,
+          "interval_1_96": [
+            -0.002866882062291158,
+            0.002544051215772792
+          ],
+          "mean": -0.00016141542325918309,
+          "negative": 18,
+          "positive": 6
+        },
+        "fees": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.0027016178979209528,
+            0.001659149693694976
+          ],
+          "mean": -0.0005212341021129884,
+          "negative": 20,
+          "positive": 10
+        },
+        "first_hit_vs_parent": {
+          "equal": 213,
+          "interval_1_96": [
+            0.04622064036911542,
+            0.1009361554721617
+          ],
+          "mean": 0.07357839792063856,
+          "negative": 0,
+          "positive": 43
+        },
+        "mean": {
+          "equal": 213,
+          "interval_1_96": [
+            -0.0016592370252247837,
+            0.0029158578511225774
+          ],
+          "mean": 0.000628310412948897,
+          "negative": 20,
+          "positive": 23
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            3.818195874542908e-05,
+            0.00014334779141098101
+          ],
+          "mean": 9.076487507820505e-05,
+          "negative": 111,
+          "positive": 145
+        }
+      }
+    },
+    {
+      "baseline": "parent",
+      "candidate": "gradient_guard",
+      "family": "secondary",
+      "group": "iid",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "independent",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "58152867293377672645990599600546338721953216293047455/49039857307708443467467104868809893875799651909875269632",
+          "58152867293377672645990599600546923253156051964391955/49039857307708443467467104868809893875799651909875269632"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "123249011983845085178639360068415177770605925253351509/196159429230833773869868419475239575503198607639501078528",
+          "123249011983845085178639360068416357792971649765017749/196159429230833773869868419475239575503198607639501078528"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.10108822565339377,
+            0.0011790819463444596
+          ],
+          "mean": -0.04995457185352466,
+          "negative": 20,
+          "positive": 10
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.10108822565339377,
+            0.0011790819463444596
+          ],
+          "mean": -0.04995457185352466,
+          "negative": 20,
+          "positive": 10
+        },
+        "cvar95": {
+          "equal": 232,
+          "interval_1_96": [
+            -0.002866882062291158,
+            0.002544051215772792
+          ],
+          "mean": -0.00016141542325918309,
+          "negative": 18,
+          "positive": 6
+        },
+        "fees": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.0027016178979209528,
+            0.001659149693694976
+          ],
+          "mean": -0.0005212341021129884,
+          "negative": 20,
+          "positive": 10
+        },
+        "first_hit_vs_parent": {
+          "equal": 213,
+          "interval_1_96": [
+            0.04622064036911542,
+            0.1009361554721617
+          ],
+          "mean": 0.07357839792063856,
+          "negative": 0,
+          "positive": 43
+        },
+        "mean": {
+          "equal": 213,
+          "interval_1_96": [
+            -0.0016592370252247837,
+            0.0029158578511225774
+          ],
+          "mean": 0.000628310412948897,
+          "negative": 20,
+          "positive": 23
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            3.8181958746103686e-05,
+            0.0001433477914119074
+          ],
+          "mean": 9.076487507900556e-05,
+          "negative": 111,
+          "positive": 145
+        }
+      }
+    },
+    {
+      "baseline": "rejected_qp",
+      "candidate": "exact_active",
+      "family": "secondary",
+      "group": "iid",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "unresolved_or_equal"
+        },
+        {
+          "kappa": "1/4",
+          "status": "unresolved_or_equal"
+        },
+        {
+          "kappa": "1",
+          "status": "unresolved_or_equal"
+        },
+        {
+          "kappa": "4",
+          "status": "unresolved_or_equal"
+        }
+      ],
+      "law": "independent",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "-73498745918686485625/12259964326927110866866776217202473468949912977468817408",
+          "73498745918686485625/12259964326927110866866776217202473468949912977468817408"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "-9273474582709272525/3064991081731777716716694054300618367237478244367204352",
+          "9273474582709272525/3064991081731777716716694054300618367237478244367204352"
+        ],
+        "mean_status": "unresolved",
+        "risk_status": "unresolved"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "cvar95": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "fees": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "first_hit_vs_parent": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "mean": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            -1.3075575702406558e-16,
+            -4.1702680835766485e-17
+          ],
+          "mean": -8.622921892991603e-17,
+          "negative": 143,
+          "positive": 113
+        }
+      }
+    },
+    {
+      "baseline": "parent",
+      "candidate": "exact_active",
+      "family": "primary",
+      "group": "ood",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "learned",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "194653927298260929267966963462431302868342127442289263/12259964326927110866866776217202473468949912977468817408",
+          "194653927298260929267966963462431399310225987805070063/12259964326927110866866776217202473468949912977468817408"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "3475158163310890125346688742387648166501243317805185201/196159429230833773869868419475239575503198607639501078528",
+          "3475158163310890125346688742387648553928985725890069681/196159429230833773869868419475239575503198607639501078528"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.03068132630127611,
+            0.18877937571067133
+          ],
+          "mean": 0.0790490247046976,
+          "negative": 14,
+          "positive": 16
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.03068132630127611,
+            0.18877937571067133
+          ],
+          "mean": 0.0790490247046976,
+          "negative": 14,
+          "positive": 16
+        },
+        "cvar95": {
+          "equal": 228,
+          "interval_1_96": [
+            -0.0007330294677522211,
+            0.013227463105973673
+          ],
+          "mean": 0.006247216819110725,
+          "negative": 13,
+          "positive": 15
+        },
+        "fees": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.00043971232661721253,
+            0.010911770112592556
+          ],
+          "mean": 0.005236028892987672,
+          "negative": 14,
+          "positive": 16
+        },
+        "first_hit_vs_parent": {
+          "equal": 207,
+          "interval_1_96": [
+            0.10240009738707737,
+            0.18452934370288052
+          ],
+          "mean": 0.14346472054497894,
+          "negative": 0,
+          "positive": 49
+        },
+        "mean": {
+          "equal": 207,
+          "interval_1_96": [
+            0.0072433146826523815,
+            0.02818866202055715
+          ],
+          "mean": 0.017715988351604765,
+          "negative": 10,
+          "positive": 39
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            -0.0027215285491716213,
+            -0.002008183367482039
+          ],
+          "mean": -0.00236485595832683,
+          "negative": 220,
+          "positive": 36
+        }
+      }
+    },
+    {
+      "baseline": "gradient_original",
+      "candidate": "exact_active",
+      "family": "primary",
+      "group": "ood",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_positive"
+        }
+      ],
+      "law": "learned",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "-5199892696200789379171510053295000617467254124475595/3064991081731777716716694054300618367237478244367204352",
+          "-5199892696200789379171510053294976366483980659819895/3064991081731777716716694054300618367237478244367204352"
+        ],
+        "joint_nonregression_proved": true,
+        "mean_delta_interval": [
+          "6859303522332850147547944550567366167043536771454319/12259964326927110866866776217202473468949912977468817408",
+          "6859303522332850147547944550567390967105676805113759/12259964326927110866866776217202473468949912977468817408"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_nonregression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.05346443403977031,
+            0.029548870575204368
+          ],
+          "mean": -0.01195778173228297,
+          "negative": 1,
+          "positive": 2
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.05346443403977031,
+            0.029548870575204368
+          ],
+          "mean": -0.01195778173228297,
+          "negative": 1,
+          "positive": 2
+        },
+        "cvar95": {
+          "equal": 254,
+          "interval_1_96": [
+            -0.004773256792528952,
+            0.0028129116101428086
+          ],
+          "mean": -0.0009801725911930716,
+          "negative": 1,
+          "positive": 1
+        },
+        "fees": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.0037573097850069803,
+            0.0018079691432417986
+          ],
+          "mean": -0.0009746703208825909,
+          "negative": 1,
+          "positive": 2
+        },
+        "first_hit_vs_parent": {
+          "equal": 254,
+          "interval_1_96": [
+            -0.012382315071114354,
+            0.0031651053039378936
+          ],
+          "mean": -0.00460860488358823,
+          "negative": 2,
+          "positive": 0
+        },
+        "mean": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.0014317544533042242,
+            0.002550730551345138
+          ],
+          "mean": 0.0005594880490204571,
+          "negative": 2,
+          "positive": 1
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            0.0001700825796924662,
+            0.00023187466508116077
+          ],
+          "mean": 0.00020097862238681349,
+          "negative": 42,
+          "positive": 214
+        }
+      }
+    },
+    {
+      "baseline": "gradient_guard",
+      "candidate": "exact_active",
+      "family": "primary",
+      "group": "ood",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_positive"
+        }
+      ],
+      "law": "learned",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "-5199892696200789379171510053295000617467254124475595/3064991081731777716716694054300618367237478244367204352",
+          "-5199892696200789379171510053294976366483980659819895/3064991081731777716716694054300618367237478244367204352"
+        ],
+        "joint_nonregression_proved": true,
+        "mean_delta_interval": [
+          "6859303522332850147547944550567366167043536771454319/12259964326927110866866776217202473468949912977468817408",
+          "6859303522332850147547944550567390967105676805113759/12259964326927110866866776217202473468949912977468817408"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_nonregression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.05346443403977031,
+            0.029548870575204368
+          ],
+          "mean": -0.01195778173228297,
+          "negative": 1,
+          "positive": 2
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.05346443403977031,
+            0.029548870575204368
+          ],
+          "mean": -0.01195778173228297,
+          "negative": 1,
+          "positive": 2
+        },
+        "cvar95": {
+          "equal": 254,
+          "interval_1_96": [
+            -0.004773256792528952,
+            0.0028129116101428086
+          ],
+          "mean": -0.0009801725911930716,
+          "negative": 1,
+          "positive": 1
+        },
+        "fees": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.0037573097850069803,
+            0.0018079691432417986
+          ],
+          "mean": -0.0009746703208825909,
+          "negative": 1,
+          "positive": 2
+        },
+        "first_hit_vs_parent": {
+          "equal": 254,
+          "interval_1_96": [
+            -0.012382315071114354,
+            0.0031651053039378936
+          ],
+          "mean": -0.00460860488358823,
+          "negative": 2,
+          "positive": 0
+        },
+        "mean": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.0014317544533042242,
+            0.002550730551345138
+          ],
+          "mean": 0.0005594880490204571,
+          "negative": 2,
+          "positive": 1
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            0.0001700825796979214,
+            0.0002318746650870928
+          ],
+          "mean": 0.0002009786223925071,
+          "negative": 42,
+          "positive": 214
+        }
+      }
+    },
+    {
+      "baseline": "parent",
+      "candidate": "rejected_qp",
+      "family": "secondary",
+      "group": "ood",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "learned",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "194653927298260929267966963462431302868342127442289263/12259964326927110866866776217202473468949912977468817408",
+          "194653927298260929267966963462431399310225987805070063/12259964326927110866866776217202473468949912977468817408"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "3475158163310890125346688742387648166501243317805185201/196159429230833773869868419475239575503198607639501078528",
+          "3475158163310890125346688742387648553928985725890069681/196159429230833773869868419475239575503198607639501078528"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.03068132630127611,
+            0.18877937571067133
+          ],
+          "mean": 0.0790490247046976,
+          "negative": 14,
+          "positive": 16
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.03068132630127611,
+            0.18877937571067133
+          ],
+          "mean": 0.0790490247046976,
+          "negative": 14,
+          "positive": 16
+        },
+        "cvar95": {
+          "equal": 228,
+          "interval_1_96": [
+            -0.0007330294677522211,
+            0.013227463105973673
+          ],
+          "mean": 0.006247216819110725,
+          "negative": 13,
+          "positive": 15
+        },
+        "fees": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.00043971232661721253,
+            0.010911770112592556
+          ],
+          "mean": 0.005236028892987672,
+          "negative": 14,
+          "positive": 16
+        },
+        "first_hit_vs_parent": {
+          "equal": 207,
+          "interval_1_96": [
+            0.10240009738707737,
+            0.18452934370288052
+          ],
+          "mean": 0.14346472054497894,
+          "negative": 0,
+          "positive": 49
+        },
+        "mean": {
+          "equal": 207,
+          "interval_1_96": [
+            0.0072433146826523815,
+            0.02818866202055715
+          ],
+          "mean": 0.017715988351604765,
+          "negative": 10,
+          "positive": 39
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            -0.002721528549171486,
+            -0.0020081833674820216
+          ],
+          "mean": -0.002364855958326754,
+          "negative": 220,
+          "positive": 36
+        }
+      }
+    },
+    {
+      "baseline": "parent",
+      "candidate": "gradient_original",
+      "family": "secondary",
+      "group": "ood",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "learned",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "215453498083064086784653003675611257218149845411898443/12259964326927110866866776217202473468949912977468817408",
+          "215453498083064086784653003675611352896223208972642843/12259964326927110866866776217202473468949912977468817408"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "3365409306953564522985921629578570110990258247934918337/196159429230833773869868419475239575503198607639501078528",
+          "3365409306953564522985921629578570495293583378535247297/196159429230833773869868419475239575503198607639501078528"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 224,
+          "interval_1_96": [
+            -0.021609841128969104,
+            0.20362345400293025
+          ],
+          "mean": 0.09100680643698057,
+          "negative": 15,
+          "positive": 17
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 224,
+          "interval_1_96": [
+            -0.021609841128969104,
+            0.20362345400293025
+          ],
+          "mean": 0.09100680643698057,
+          "negative": 15,
+          "positive": 17
+        },
+        "cvar95": {
+          "equal": 227,
+          "interval_1_96": [
+            -0.00019499832737695458,
+            0.014649777147984547
+          ],
+          "mean": 0.007227389410303797,
+          "negative": 13,
+          "positive": 16
+        },
+        "fees": {
+          "equal": 224,
+          "interval_1_96": [
+            0.0001143682182021535,
+            0.012307030209538373
+          ],
+          "mean": 0.006210699213870263,
+          "negative": 15,
+          "positive": 17
+        },
+        "first_hit_vs_parent": {
+          "equal": 206,
+          "interval_1_96": [
+            0.10650102996471655,
+            0.18964562089241777
+          ],
+          "mean": 0.14807332542856716,
+          "negative": 0,
+          "positive": 50
+        },
+        "mean": {
+          "equal": 206,
+          "interval_1_96": [
+            0.006631052577556246,
+            0.02768194802761237
+          ],
+          "mean": 0.017156500302584306,
+          "negative": 11,
+          "positive": 39
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            -0.0029356759537467916,
+            -0.002195993207680495
+          ],
+          "mean": -0.0025658345807136433,
+          "negative": 226,
+          "positive": 30
+        }
+      }
+    },
+    {
+      "baseline": "parent",
+      "candidate": "gradient_guard",
+      "family": "secondary",
+      "group": "ood",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_negative"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "learned",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "215453498083064086784653003675611257218149845411898443/12259964326927110866866776217202473468949912977468817408",
+          "215453498083064086784653003675611352896223208972642843/12259964326927110866866776217202473468949912977468817408"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "3365409306953564522985921629578570110990258247934918337/196159429230833773869868419475239575503198607639501078528",
+          "3365409306953564522985921629578570495293583378535247297/196159429230833773869868419475239575503198607639501078528"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 224,
+          "interval_1_96": [
+            -0.021609841128969104,
+            0.20362345400293025
+          ],
+          "mean": 0.09100680643698057,
+          "negative": 15,
+          "positive": 17
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 224,
+          "interval_1_96": [
+            -0.021609841128969104,
+            0.20362345400293025
+          ],
+          "mean": 0.09100680643698057,
+          "negative": 15,
+          "positive": 17
+        },
+        "cvar95": {
+          "equal": 227,
+          "interval_1_96": [
+            -0.00019499832737695458,
+            0.014649777147984547
+          ],
+          "mean": 0.007227389410303797,
+          "negative": 13,
+          "positive": 16
+        },
+        "fees": {
+          "equal": 224,
+          "interval_1_96": [
+            0.0001143682182021535,
+            0.012307030209538373
+          ],
+          "mean": 0.006210699213870263,
+          "negative": 15,
+          "positive": 17
+        },
+        "first_hit_vs_parent": {
+          "equal": 206,
+          "interval_1_96": [
+            0.10650102996471655,
+            0.18964562089241777
+          ],
+          "mean": 0.14807332542856716,
+          "negative": 0,
+          "positive": 50
+        },
+        "mean": {
+          "equal": 206,
+          "interval_1_96": [
+            0.006631052577556246,
+            0.02768194802761237
+          ],
+          "mean": 0.017156500302584306,
+          "negative": 11,
+          "positive": 39
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            -0.002935675953753083,
+            -0.002195993207685591
+          ],
+          "mean": -0.002565834580719337,
+          "negative": 226,
+          "positive": 30
+        }
+      }
+    },
+    {
+      "baseline": "rejected_qp",
+      "candidate": "exact_active",
+      "family": "secondary",
+      "group": "ood",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "unresolved_or_equal"
+        },
+        {
+          "kappa": "1/4",
+          "status": "unresolved_or_equal"
+        },
+        {
+          "kappa": "1",
+          "status": "unresolved_or_equal"
+        },
+        {
+          "kappa": "4",
+          "status": "unresolved_or_equal"
+        }
+      ],
+      "law": "learned",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "-47738156050127275/11972621413014756705924586149611790497021399392059392",
+          "47738156050127275/11972621413014756705924586149611790497021399392059392"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "-12204754990174045/11972621413014756705924586149611790497021399392059392",
+          "12204754990174045/11972621413014756705924586149611790497021399392059392"
+        ],
+        "mean_status": "unresolved",
+        "risk_status": "unresolved"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "cvar95": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "fees": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "first_hit_vs_parent": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "mean": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "root_brier": {
+          "equal": 2,
+          "interval_1_96": [
+            -1.82758735904843e-16,
+            2.993851042778858e-17
+          ],
+          "mean": -7.64101127385272e-17,
+          "negative": 123,
+          "positive": 131
+        }
+      }
+    },
+    {
+      "baseline": "parent",
+      "candidate": "exact_active",
+      "family": "primary",
+      "group": "ood",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "independent",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "372035075627097836509123678793849702020121933875973611/24519928653854221733733552434404946937899825954937634816",
+          "372035075627097836509123678793849879497976049292538331/24519928653854221733733552434404946937899825954937634816"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "3985434559358379269681163786725472934372095502103463801/196159429230833773869868419475239575503198607639501078528",
+          "3985434559358379269681163786725473287431247857858237561/196159429230833773869868419475239575503198607639501078528"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.03086485366470934,
+            0.1883405010941721
+          ],
+          "mean": 0.07873782371473138,
+          "negative": 14,
+          "positive": 16
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.03086485366470934,
+            0.1883405010941721
+          ],
+          "mean": 0.07873782371473138,
+          "negative": 14,
+          "positive": 16
+        },
+        "cvar95": {
+          "equal": 228,
+          "interval_1_96": [
+            -0.0007347312258635611,
+            0.013189506510062936
+          ],
+          "mean": 0.006227387642099688,
+          "negative": 13,
+          "positive": 15
+        },
+        "fees": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.0004499628391142572,
+            0.01087547983948912
+          ],
+          "mean": 0.005212758500187431,
+          "negative": 14,
+          "positive": 16
+        },
+        "first_hit_vs_parent": {
+          "equal": 207,
+          "interval_1_96": [
+            0.10239331164888436,
+            0.184519833448563
+          ],
+          "mean": 0.14345657254872368,
+          "negative": 0,
+          "positive": 49
+        },
+        "mean": {
+          "equal": 207,
+          "interval_1_96": [
+            0.008588755739853059,
+            0.032045891036860945
+          ],
+          "mean": 0.020317323388357,
+          "negative": 9,
+          "positive": 40
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            -0.0029707792736818907,
+            -0.002189303228517035
+          ],
+          "mean": -0.0025800412510994628,
+          "negative": 224,
+          "positive": 32
+        }
+      }
+    },
+    {
+      "baseline": "gradient_original",
+      "candidate": "exact_active",
+      "family": "primary",
+      "group": "ood",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_positive"
+        }
+      ],
+      "law": "independent",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "-5524126508125946090996622427447973598702598950950885/3064991081731777716716694054300618367237478244367204352",
+          "-690515813515743261374577803430993890942737277889545/383123885216472214589586756787577295904684780545900544"
+        ],
+        "joint_nonregression_proved": true,
+        "mean_delta_interval": [
+          "10996443132005387024293022606151347364752799065931077/24519928653854221733733552434404946937899825954937634816",
+          "10996443132005387024293022606151392473527242749201397/24519928653854221733733552434404946937899825954937634816"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_nonregression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.053313669124696705,
+            0.0293334135163231
+          ],
+          "mean": -0.0119901278041868,
+          "negative": 1,
+          "positive": 2
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.053313669124696705,
+            0.0293334135163231
+          ],
+          "mean": -0.0119901278041868,
+          "negative": 1,
+          "positive": 2
+        },
+        "cvar95": {
+          "equal": 254,
+          "interval_1_96": [
+            -0.004788704128395898,
+            0.0027714007593182574
+          ],
+          "mean": -0.0010086516845388199,
+          "negative": 1,
+          "positive": 1
+        },
+        "fees": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.003753364970946838,
+            0.001788287019798103
+          ],
+          "mean": -0.0009825389755743674,
+          "negative": 1,
+          "positive": 2
+        },
+        "first_hit_vs_parent": {
+          "equal": 254,
+          "interval_1_96": [
+            -0.012389491552843936,
+            0.0031615770181175123
+          ],
+          "mean": -0.0046139572673632116,
+          "negative": 2,
+          "positive": 0
+        },
+        "mean": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.0016478244840219172,
+            0.0025447637277889977
+          ],
+          "mean": 0.0004484696218835402,
+          "negative": 2,
+          "positive": 1
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            0.00017572886204481747,
+            0.000241028457629471
+          ],
+          "mean": 0.00020837865983714424,
+          "negative": 44,
+          "positive": 212
+        }
+      }
+    },
+    {
+      "baseline": "gradient_guard",
+      "candidate": "exact_active",
+      "family": "primary",
+      "group": "ood",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_positive"
+        }
+      ],
+      "law": "independent",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "-5524126508125946090996622427447973598702598950950885/3064991081731777716716694054300618367237478244367204352",
+          "-690515813515743261374577803430993890942737277889545/383123885216472214589586756787577295904684780545900544"
+        ],
+        "joint_nonregression_proved": true,
+        "mean_delta_interval": [
+          "10996443132005387024293022606151347364752799065931077/24519928653854221733733552434404946937899825954937634816",
+          "10996443132005387024293022606151392473527242749201397/24519928653854221733733552434404946937899825954937634816"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_nonregression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.053313669124696705,
+            0.0293334135163231
+          ],
+          "mean": -0.0119901278041868,
+          "negative": 1,
+          "positive": 2
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.053313669124696705,
+            0.0293334135163231
+          ],
+          "mean": -0.0119901278041868,
+          "negative": 1,
+          "positive": 2
+        },
+        "cvar95": {
+          "equal": 254,
+          "interval_1_96": [
+            -0.004788704128395898,
+            0.0027714007593182574
+          ],
+          "mean": -0.0010086516845388199,
+          "negative": 1,
+          "positive": 1
+        },
+        "fees": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.003753364970946838,
+            0.001788287019798103
+          ],
+          "mean": -0.0009825389755743674,
+          "negative": 1,
+          "positive": 2
+        },
+        "first_hit_vs_parent": {
+          "equal": 254,
+          "interval_1_96": [
+            -0.012389491552843936,
+            0.0031615770181175123
+          ],
+          "mean": -0.0046139572673632116,
+          "negative": 2,
+          "positive": 0
+        },
+        "mean": {
+          "equal": 253,
+          "interval_1_96": [
+            -0.0016478244840219172,
+            0.0025447637277889977
+          ],
+          "mean": 0.0004484696218835402,
+          "negative": 2,
+          "positive": 1
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            0.00017572886205075307,
+            0.0002410284576358649
+          ],
+          "mean": 0.00020837865984330898,
+          "negative": 44,
+          "positive": 212
+        }
+      }
+    },
+    {
+      "baseline": "parent",
+      "candidate": "rejected_qp",
+      "family": "secondary",
+      "group": "ood",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "independent",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "372035075627097836509123678793849702020121933875973611/24519928653854221733733552434404946937899825954937634816",
+          "372035075627097836509123678793849879497976049292538331/24519928653854221733733552434404946937899825954937634816"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "3985434559358379269681163786725472934372095502103463801/196159429230833773869868419475239575503198607639501078528",
+          "3985434559358379269681163786725473287431247857858237561/196159429230833773869868419475239575503198607639501078528"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.03086485366470934,
+            0.1883405010941721
+          ],
+          "mean": 0.07873782371473138,
+          "negative": 14,
+          "positive": 16
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.03086485366470934,
+            0.1883405010941721
+          ],
+          "mean": 0.07873782371473138,
+          "negative": 14,
+          "positive": 16
+        },
+        "cvar95": {
+          "equal": 228,
+          "interval_1_96": [
+            -0.0007347312258635611,
+            0.013189506510062936
+          ],
+          "mean": 0.006227387642099688,
+          "negative": 13,
+          "positive": 15
+        },
+        "fees": {
+          "equal": 226,
+          "interval_1_96": [
+            -0.0004499628391142572,
+            0.01087547983948912
+          ],
+          "mean": 0.005212758500187431,
+          "negative": 14,
+          "positive": 16
+        },
+        "first_hit_vs_parent": {
+          "equal": 207,
+          "interval_1_96": [
+            0.10239331164888436,
+            0.184519833448563
+          ],
+          "mean": 0.14345657254872368,
+          "negative": 0,
+          "positive": 49
+        },
+        "mean": {
+          "equal": 207,
+          "interval_1_96": [
+            0.008588755739853059,
+            0.032045891036860945
+          ],
+          "mean": 0.020317323388357,
+          "negative": 9,
+          "positive": 40
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            -0.002970779273681749,
+            -0.0021893032285170136
+          ],
+          "mean": -0.0025800412510993812,
+          "negative": 224,
+          "positive": 32
+        }
+      }
+    },
+    {
+      "baseline": "parent",
+      "candidate": "gradient_original",
+      "family": "secondary",
+      "group": "ood",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "independent",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "416228087692105405237096658213433400535988914767434491/24519928653854221733733552434404946937899825954937634816",
+          "416228087692105405237096658213433578792065045793615411/24519928653854221733733552434404946937899825954937634816"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "3897463014302336173486819605876261974237871015471795025/196159429230833773869868419475239575503198607639501078528",
+          "3897463014302336173486819605876262328859232009968846545/196159429230833773869868419475239575503198607639501078528"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 224,
+          "interval_1_96": [
+            -0.021786857955153754,
+            0.20324276099299013
+          ],
+          "mean": 0.09072795151891819,
+          "negative": 15,
+          "positive": 17
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 224,
+          "interval_1_96": [
+            -0.021786857955153754,
+            0.20324276099299013
+          ],
+          "mean": 0.09072795151891819,
+          "negative": 15,
+          "positive": 17
+        },
+        "cvar95": {
+          "equal": 227,
+          "interval_1_96": [
+            -0.00018882684107932556,
+            0.01466090549435634
+          ],
+          "mean": 0.007236039326638508,
+          "negative": 13,
+          "positive": 16
+        },
+        "fees": {
+          "equal": 224,
+          "interval_1_96": [
+            0.00010765548048067685,
+            0.01228293947104292
+          ],
+          "mean": 0.006195297475761799,
+          "negative": 15,
+          "positive": 17
+        },
+        "first_hit_vs_parent": {
+          "equal": 206,
+          "interval_1_96": [
+            0.10649930136537777,
+            0.18964175826679597
+          ],
+          "mean": 0.14807052981608687,
+          "negative": 0,
+          "positive": 50
+        },
+        "mean": {
+          "equal": 206,
+          "interval_1_96": [
+            0.008078290257996095,
+            0.031659417274950835
+          ],
+          "mean": 0.019868853766473463,
+          "negative": 10,
+          "positive": 40
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            -0.003193845726855069,
+            -0.0023829940950181447
+          ],
+          "mean": -0.002788419910936607,
+          "negative": 228,
+          "positive": 28
+        }
+      }
+    },
+    {
+      "baseline": "parent",
+      "candidate": "gradient_guard",
+      "family": "secondary",
+      "group": "ood",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1/4",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "1",
+          "status": "proved_positive"
+        },
+        {
+          "kappa": "4",
+          "status": "proved_negative"
+        }
+      ],
+      "law": "independent",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "416228087692105405237096658213433400535988914767434491/24519928653854221733733552434404946937899825954937634816",
+          "416228087692105405237096658213433578792065045793615411/24519928653854221733733552434404946937899825954937634816"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "3897463014302336173486819605876261974237871015471795025/196159429230833773869868419475239575503198607639501078528",
+          "3897463014302336173486819605876262328859232009968846545/196159429230833773869868419475239575503198607639501078528"
+        ],
+        "mean_status": "proved_nonregression",
+        "risk_status": "proved_regression"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 224,
+          "interval_1_96": [
+            -0.021786857955153754,
+            0.20324276099299013
+          ],
+          "mean": 0.09072795151891819,
+          "negative": 15,
+          "positive": 17
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 224,
+          "interval_1_96": [
+            -0.021786857955153754,
+            0.20324276099299013
+          ],
+          "mean": 0.09072795151891819,
+          "negative": 15,
+          "positive": 17
+        },
+        "cvar95": {
+          "equal": 227,
+          "interval_1_96": [
+            -0.00018882684107932556,
+            0.01466090549435634
+          ],
+          "mean": 0.007236039326638508,
+          "negative": 13,
+          "positive": 16
+        },
+        "fees": {
+          "equal": 224,
+          "interval_1_96": [
+            0.00010765548048067685,
+            0.01228293947104292
+          ],
+          "mean": 0.006195297475761799,
+          "negative": 15,
+          "positive": 17
+        },
+        "first_hit_vs_parent": {
+          "equal": 206,
+          "interval_1_96": [
+            0.10649930136537777,
+            0.18964175826679597
+          ],
+          "mean": 0.14807052981608687,
+          "negative": 0,
+          "positive": 50
+        },
+        "mean": {
+          "equal": 206,
+          "interval_1_96": [
+            0.008078290257996095,
+            0.031659417274950835
+          ],
+          "mean": 0.019868853766473463,
+          "negative": 10,
+          "positive": 40
+        },
+        "root_brier": {
+          "equal": 0,
+          "interval_1_96": [
+            -0.0031938457268618787,
+            -0.0023829940950236645
+          ],
+          "mean": -0.0027884199109427716,
+          "negative": 228,
+          "positive": 28
+        }
+      }
+    },
+    {
+      "baseline": "rejected_qp",
+      "candidate": "exact_active",
+      "family": "secondary",
+      "group": "ood",
+      "kappa_grid_statuses": [
+        {
+          "kappa": "0",
+          "status": "unresolved_or_equal"
+        },
+        {
+          "kappa": "1/4",
+          "status": "unresolved_or_equal"
+        },
+        {
+          "kappa": "1",
+          "status": "unresolved_or_equal"
+        },
+        {
+          "kappa": "4",
+          "status": "unresolved_or_equal"
+        }
+      ],
+      "law": "independent",
+      "pooled": {
+        "cvar95_delta_interval": [
+          "-5593470737194158125/1532495540865888858358347027150309183618739122183602176",
+          "5593470737194158125/1532495540865888858358347027150309183618739122183602176"
+        ],
+        "joint_nonregression_proved": false,
+        "mean_delta_interval": [
+          "-1403546823870015175/1532495540865888858358347027150309183618739122183602176",
+          "1403546823870015175/1532495540865888858358347027150309183618739122183602176"
+        ],
+        "mean_status": "unresolved",
+        "risk_status": "unresolved"
+      },
+      "scalar": {
+        "calls": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "completion": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "continuation": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "cvar95": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "fees": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "first_hit_vs_parent": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "mean": {
+          "equal": 256,
+          "interval_1_96": [
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "negative": 0,
+          "positive": 0
+        },
+        "root_brier": {
+          "equal": 2,
+          "interval_1_96": [
+            -1.954236352633496e-16,
+            3.296899877854357e-17
+          ],
+          "mean": -8.1227318242403e-17,
+          "negative": 124,
+          "positive": 130
+        }
+      }
+    }
+  ],
+  "counts": {
+    "contrasts": 42,
+    "iid": 256,
+    "mixtures": 30,
+    "new_graph_solves": 0,
+    "new_model_calls": 0,
+    "new_root_PMFs": 0,
+    "ood": 256,
+    "primary_contrasts": 18,
+    "random_draws": 0,
+    "root_brier_scalars": 5120,
+    "secondary_contrasts": 24,
+    "worlds": 512
+  },
+  "interpretation": {
+    "Brier": "q*(1-p)^2+(1-q)*p^2 for one binary probability; law-conditional expected score",
+    "arm_selection_or_additional_training": false,
+    "bad_world_mapping": "negative_ordinals for mean/completion; positive_ordinals for loss CVaR/calls/fees/root_brier; recover all IDs from world_axis",
+    "continuation_and_first_hit_ordering": "descriptive only",
+    "iid_is_domain_label_not_independence_proof": true,
+    "interval": "1.96 sample standard error is a descriptive normal approximation only",
+    "multiple_comparison_adjustment": "none; no simultaneous/significance claim",
+    "paired_CVaR_scalar_interval": "mean of per-world loss CVaR differences, not pooled CVaR",
+    "pooled_CVaR": "directed128-bit envelope of the actual uniform PMF mixture",
+    "primary_mean_interval_family": 18,
+    "real_world_calibration_or_production_NDU_claimed": false,
+    "sampling": "prospective within-domain draws without replacement; known history excluded",
+    "total_reported_paired_scalar_intervals": 336
+  },
+  "metric_recomputation": false,
+  "presentation_only": true,
+  "schema": "hepta.fresh512.public-saved-summary.v1",
+  "source_sha256": "d4ddfd591955179b1bb8002f9d88464ae9cdd1aba1e970ebe2855e04d5b231b6",
+  "world_axis_sha256": "884bd3bf42b8dad01ba8c663ff1c1f2588a79f9f97f8a83891c1be06e274c283"
+}

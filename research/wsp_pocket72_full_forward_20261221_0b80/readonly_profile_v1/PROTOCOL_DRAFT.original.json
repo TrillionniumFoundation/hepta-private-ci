@@ -1,0 +1,73 @@
+{
+  "event": "wsp0b80-pocket72-readonly-profile-v1",
+  "executable": "/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/bin/python",
+  "failure_policy": "retain exact original terminal, no automatic repeat or new key",
+  "host": "pocket4",
+  "idempotency_key": "wsp0b80-pocket72-readonly-profile-v1",
+  "later_full_forward_requires_separate_frozen_controller_review": true,
+  "limits": {
+    "AS_bytes": 134217728,
+    "CORE": 0,
+    "CPU_affinity_count": 1,
+    "CPU_soft_hard": [
+      3,
+      4
+    ],
+    "H_requested_CPU_percent": 100,
+    "H_requested_memory_bytes": 268435456,
+    "H_timeout_seconds": 8,
+    "NOFILE": 32,
+    "Python_main_wall_alarm_s": 5,
+    "nice": 15
+  },
+  "not_claimed": [
+    "admission grant",
+    "live active PID source binding",
+    "GPU architecture or loaded HIP runtime",
+    "shared lease reservation",
+    "atomic cross-file snapshot",
+    "library metadata alone proves actual numeric imports"
+  ],
+  "prohibited": [
+    "model import",
+    "model or encoder forward",
+    "training",
+    "fitting",
+    "new weights",
+    "broker socket",
+    "service writes",
+    "HOLD modification",
+    "lease acquisition",
+    "journal/HFX/OMS body reads"
+  ],
+  "python_flags": [
+    "-I",
+    "-B",
+    "-S",
+    "-c"
+  ],
+  "read_budget": {
+    "accepted_total_bytes": 2097152,
+    "oversize_detection_may_read_one_extra_byte": true,
+    "package_directory_entries_max": 4096,
+    "regular_single_file_max": 524288,
+    "stdout_bytes_max": 32768
+  },
+  "reads": [
+    "fixed guard config and its five source files",
+    "optional fixed guard package __init__.py only if present",
+    "five installed distribution METADATA files",
+    "three pinned Laya package source files",
+    "fixed original runtime config and five chosen runtime source files",
+    "bounded /proc/meminfo and /proc/pressure/memory",
+    "manual hold existence only",
+    "existing heavy-worker lock O_PATH/fstat only; no flock",
+    "bounded /proc/locks filtered to that inode, no PID export",
+    "fixed pinned priority plan; no producer journal body"
+  ],
+  "scope": "metadata only; zero Torch/numpy/model imports or provider/model/GPU actions",
+  "source_bytes": 11794,
+  "source_sha256": "26d0568645867e7bf0a7fc9ddc10c798e5c786421e28c808b81b9dd8e0fbfa7d",
+  "status": "DRAFT_PENDING_ROOT_REVIEW",
+  "uid": 1000
+}

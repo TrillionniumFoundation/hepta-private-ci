@@ -1,0 +1,129 @@
+{
+  "adam": {
+    "batch": 256,
+    "checkpoints": [
+      1000,
+      5000
+    ],
+    "learning_rates": [
+      0.001,
+      0.01
+    ],
+    "ridges": [
+      0.0001,
+      0.01
+    ],
+    "seed": 20261222,
+    "steps": 5000
+  },
+  "alphas": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "archive_path": "/workspace/scratch/a46751672209/neuron_audit/materialized/Hepta_OwnC_Head196_Complete_Comparison_20261221_0b80.private.zip",
+  "baseline_always_available": true,
+  "dependency_sources": {
+    "/workspace/scratch/a46751672209/neuron_audit/margin_repair/margin_common.py": {
+      "bytes": 4511,
+      "sha256": "f2abac56c3eea5ff417096ed6cfbb9d1dc83b0db41999626a9975f84297469fd"
+    },
+    "/workspace/scratch/a46751672209/neuron_audit/margin_repair/pinned_source/event_io.py": {
+      "bytes": 2146,
+      "sha256": "c7fd188c0a0edd5a860d3a82b6909e92d4bf9e2bc16e14ab528c150af23b00b0"
+    },
+    "/workspace/scratch/a46751672209/neuron_audit/margin_repair/pinned_source/exact_graph.py": {
+      "bytes": 4131,
+      "sha256": "9f94551099b699562c22769e67b5433daed2c62de7ebdf66d7b1bfa077786e7a"
+    },
+    "/workspace/scratch/a46751672209/neuron_audit/margin_repair/pinned_source/head_programs.py": {
+      "bytes": 5738,
+      "sha256": "92a8254887b0b32799e9f90aa650387a061b34cafb2b7b4f433abc3c519c18e5"
+    },
+    "/workspace/scratch/a46751672209/neuron_audit/margin_repair/pinned_source/numeric_profile.py": {
+      "bytes": 2172,
+      "sha256": "2a010176d2cac5250e9f16cb212cc43141696a9152454e6e791a607f290dce99"
+    },
+    "/workspace/scratch/a46751672209/neuron_audit/margin_repair/pinned_source/pinned/checked_replay.py": {
+      "bytes": 2614,
+      "sha256": "d0922ab0c458d9d382e1f9c851c52731c4a71256870000862dbebf5d38366b24"
+    },
+    "/workspace/scratch/a46751672209/neuron_audit/margin_repair/pinned_source/pinned/joint_deploy.py": {
+      "bytes": 4445,
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    "/workspace/scratch/a46751672209/neuron_audit/margin_repair/pinned_source/pinned/joint_task.py": {
+      "bytes": 12845,
+      "sha256": "51139ba57004f2a5d69381af2f781b3717404318f122d8b6bec8416004efffa5"
+    },
+    "/workspace/scratch/a46751672209/neuron_audit/margin_repair/pinned_source/pinned/legacy_task.py": {
+      "bytes": 12163,
+      "sha256": "d8e88364932bb344e4df811f40163550e9c198b8e34778b5664c72367f4bde06"
+    },
+    "/workspace/scratch/a46751672209/neuron_audit/margin_repair/pinned_source/value_core.py": {
+      "bytes": 14774,
+      "sha256": "2f0127f8c9207a15047ec1a46fb6ecefcede8eab64f24c9f616bb2d701c0e82f"
+    },
+    "/workspace/scratch/a46751672209/neuron_audit/src/bounded_arithmetic.py": {
+      "bytes": 3965,
+      "sha256": "350b4d17c1e756081bb225ca470dd7f82d91b29870e5b18c0bf0e0bf19189e49"
+    },
+    "/workspace/scratch/a46751672209/neuron_audit/src/pinned_io.py": {
+      "bytes": 3899,
+      "sha256": "b539c7edabff24014e1573721795768efb3e4b77f18c008b23804cfb4673dcc1"
+    }
+  },
+  "fit_CPU_seconds": 600,
+  "fit_wall_seconds": 1200,
+  "forbidden_inputs": [
+    "independent numerical arrays",
+    "historical confirmation cohorts",
+    "Pocket4 future226"
+  ],
+  "fresh_worlds_before_root_review": 0,
+  "input_manifest": {
+    "bytes": 512932,
+    "sha256": "c348bfd2e89027d430472f737245e28d4110f9a7bdfc0d4cc7c00e70b907108e"
+  },
+  "law": "own/learned only for construction and selection",
+  "memory_bytes": 2147483648,
+  "method": {
+    "bytes": 5862,
+    "sha256": "7933003e3cb6d5839c5c8a13d1c655c2b52af54f1bbc170c6abe7dc4e3c5101a"
+  },
+  "new_output_bytes": 33554432,
+  "primary": "anchor_occupancy",
+  "prior_root": "/workspace/scratch/a46751672209/neuron_audit",
+  "production_adoption": false,
+  "radius": 0.6290078693833516,
+  "ridges": [
+    0.0001,
+    0.01
+  ],
+  "schema": "hepta.root-policy-edit.development.v1",
+  "source_files": {
+    "common.py": {
+      "bytes": 5334,
+      "sha256": "f24dd6d50a17d648f376b4b277dbb04122105ada78e35721a1397bd13e4d3554"
+    },
+    "fit.py": {
+      "bytes": 9032,
+      "sha256": "3faccdc68bd15370c1c0cfa85145abfac311982aa0c4e33d77a520a5bc7a5d0a"
+    },
+    "freeze_inputs.py": {
+      "bytes": 4144,
+      "sha256": "6cbd2240c284dc0e4fe72bce48d2229173eb456afb9e4b560e9e22a3c667b111"
+    }
+  },
+  "states": 76984,
+  "targets": [
+    "anchor",
+    "absolute"
+  ],
+  "threads": 1,
+  "weights": [
+    "occupancy",
+    "uniform"
+  ],
+  "worlds": 177
+}

@@ -1,0 +1,238 @@
+{
+  "schema": "hepta.wsp.semantics-addendum-independent-review.v1",
+  "reviewer": "/root/wsp_research",
+  "status": "PASS_NO_OPEN_FINDINGS",
+  "report": {
+    "path": "wsp_delivery_20261221_a467/Hepta_Weight_Space_Programming_20261221_a467_ZH.md",
+    "bytes": 55418,
+    "sha256": "61c12ed59cf648f52ce35278ecf9ae6cc6adc97aedc8ee3bc1f3921508fdda51"
+  },
+  "previous_report": {
+    "path": "wsp_delivery_20261221_a467/github_report/REPORT.zh.md",
+    "bytes": 52763,
+    "sha256": "2a192195c319fa05b63128426a6873a9f2aaa680edf79d29c87c1abdbc87c074"
+  },
+  "allowed_change_regions": [
+    "new section 8.4",
+    "section11.1 GPT planning billing not measured",
+    "remaining-work pocket4 row"
+  ],
+  "actual_change_regions": 3,
+  "report_diff_verified": true,
+  "change_manifest": "wsp_delivery_20261221_a467/SEMANTICS_ADDENDUM_CHANGE.json",
+  "checks": {
+    "shared_scalar_scorer_not_seven_fixed_class_rows": true,
+    "native_reconstruction_not_original_or_HF_wrapper_trace": true,
+    "cls_metadata_difference_not_claimed_proven_error": true,
+    "scope226_not706": true,
+    "label_units_percent_then_bp": true,
+    "bisect_right_option_order_marker_order_consistent": true,
+    "raw_result_matches_sanitized_summary": true,
+    "failed_attempts_preserved": true,
+    "evaluation_only_role_preserved": true,
+    "successful_v3_CPU_wall_rounding_correct": true,
+    "unknown_LLM_billing_not_zero": true,
+    "remaining_work_restricted_to_development_data": true
+  },
+  "numerics": {
+    "rows": 226,
+    "horizons": {
+      "300": 131,
+      "900": 95
+    },
+    "maximum_delay_ms": 4986,
+    "allowed_delay_ms": 5000,
+    "minimum_boundary_distance_bps": {
+      "numerator": 793,
+      "denominator": 106931,
+      "value": 0.0074159972318597975
+    },
+    "markers": [
+      49,
+      60,
+      76,
+      91,
+      106,
+      121,
+      137
+    ],
+    "mask_token_id": 4,
+    "sequence_length": [
+      403,
+      845
+    ],
+    "max_length": 1024,
+    "successful_v3_CPU_seconds": 1.079654164,
+    "successful_v3_wall_seconds": 1.1033941288478673,
+    "encoder_cls_token_id": 1,
+    "tokenizer_cls_token_id": 2
+  },
+  "independent_deployed_source_readback": {
+    "host": "pocket4",
+    "operation": "read_multiple_files",
+    "read_only": true,
+    "model_weights_read": 0,
+    "atomic_snapshot": false,
+    "all_six_file_hashes_equal_original_audit_pins": true,
+    "files": [
+      {
+        "role": "laya/common.py",
+        "bytes": 49542,
+        "sha256": "09367ede4c900fba2116e3dfdfe857dce63aa717e773b63f91051a1bc1191e7f",
+        "complete": true,
+        "matches_original_audit_pin": true
+      },
+      {
+        "role": "data.py",
+        "bytes": 18082,
+        "sha256": "4872d45df535f787fbc92dfb6af0df5e5bb7570dd2bc636a6ed9dae7da172f9e",
+        "complete": true,
+        "matches_original_audit_pin": true
+      },
+      {
+        "role": "laya_cell/dataset.py",
+        "bytes": 8109,
+        "sha256": "bdc75bbfbe2b6d6ff674d36b86ddc5502f263cb5cca7ba3f01fb9cb878fea22b",
+        "complete": true,
+        "matches_original_audit_pin": true
+      },
+      {
+        "role": "encoder/config.json",
+        "bytes": 1938,
+        "sha256": "83f6916d13ef0f556ac461f28308dc2bffa7ebeadee8ec9e2db5812020ea5bb4",
+        "complete": true,
+        "matches_original_audit_pin": true
+      },
+      {
+        "role": "tokenizer/tokenizer_config.json",
+        "bytes": 502,
+        "sha256": "424b69444bf7b5809dc2cd2e36d0bd71b8055124dd24274d6db3c655d38205e7",
+        "complete": true,
+        "matches_original_audit_pin": true
+      },
+      {
+        "role": "rl_agent_config.json",
+        "bytes": 472,
+        "sha256": "25061739243b617ad88d1219ba6f8a9c86c5881ca28df024fa2d9b3b2fcc30c6",
+        "complete": true,
+        "matches_original_audit_pin": true
+      }
+    ]
+  },
+  "checkout_source_limitation": "Current local research checkout data.py/dataset.py differ from deployed release pins. They were not accepted as execution identity; exact deployment files were read separately and matched original audit pins.",
+  "failure_v2_to_v3_changes": [
+    "create-only output directory v2 to v3",
+    "source key event to kind",
+    "additional prior failure record"
+  ],
+  "semantic_limitations": [
+    "Static consistency is not proof of learned numerical finance semantics.",
+    "No alternate option ordering, CLS intervention or new policy edit was tested.",
+    "Original HF token IDs and marker positions were not retained; native reconstruction cannot be substituted for original trace.",
+    "Old480 labels were not rederived; market windows do not become independent trials.",
+    "The successful-v3 timing is not total timing of all failed and successful audit attempts.",
+    "No NDU improvement, production adoption or trading-profit claim follows."
+  ],
+  "protected_old_reviews": [
+    {
+      "path": "REPORT_DELIVERY_REVIEW.md",
+      "bytes": 20482,
+      "sha256": "e1a1141e104819fbfd9b5e6b373673f28bcefa026e6b1621c9f6ce84d49bb86c"
+    },
+    {
+      "path": "FINAL_REPORT_REVIEW_RECEIPT.json",
+      "bytes": 26597,
+      "sha256": "d2912da1ba0f83dbb9780167a0b644fe5c9067c895537827cfee2b4d304eaf35"
+    }
+  ],
+  "new_execution_counts": {
+    "model_forward": 0,
+    "readout_forward": 0,
+    "native_numerical_kernel_runs": 0,
+    "backpropagation": 0,
+    "fit": 0,
+    "tokenizer_reconstruction_runs": 0,
+    "candidate_generation": 0,
+    "world_generation": 0,
+    "experiment_tests": 0,
+    "read_only_remote_file_batch": 1,
+    "read_only_remote_files": 6
+  },
+  "main_report_or_old_reviews_edited": false,
+  "production_or_git_mutations": 0,
+  "library_retention_receipt": "SEMANTICS_ADDENDUM_LIBRARY_RECEIPT.json",
+  "reviewed_at_New_York": "2026-12-21T22:02:53.321778-05:00",
+  "source_pins": [
+    {
+      "path": "wsp_delivery_20261221_a467/SEMANTICS_ADDENDUM_CHANGE.json",
+      "bytes": 606,
+      "sha256": "61664d1359292355b8350febe0d2f625c520db67c062cffdb0a802d01e9dbbb9"
+    },
+    {
+      "path": "pocket4_recovery_review/docs/research/wsp_checkpoint_20261221_a467/PRICE_SEMANTICS_ZH.md",
+      "bytes": 7216,
+      "sha256": "f6bd3a4809a75d6eab6437d1ccc24d09642eff5620af7c77e44d982b69f3ed47"
+    },
+    {
+      "path": "pocket4_recovery_review/docs/research/wsp_checkpoint_20261221_a467/price_semantics_summary.json",
+      "bytes": 6895,
+      "sha256": "3a7b542205d0c69926ea7389b5f116c54c19c74bf827bd8b8f8be33eb28957bd"
+    },
+    {
+      "path": "pocket4_price_semantics_v3_RESULT.private.json",
+      "bytes": 6312,
+      "sha256": "3a6b50c4294d1ddbadccc7f4339f294d8cdbe034a8b41ffebf2fb499971746fd"
+    },
+    {
+      "path": "pocket4_price_semantics_v1_failure.private.json",
+      "bytes": 6439,
+      "sha256": "a0e38e01acb7a303478633b6e14cfd7351ce02724405db6ecbde49c2f19dc8ea"
+    },
+    {
+      "path": "pocket4_price_semantics_v2_failure.private.json",
+      "bytes": 1540,
+      "sha256": "e8450938c4fd97e176c49604fb58642fe40a8247d3422b1c6cb1dd05b4ec7869"
+    },
+    {
+      "path": "pocket4_recovery_review/docs/research/wsp_checkpoint_20261221_a467/semantics/pocket4_price_semantics_audit_a467_v2.py",
+      "bytes": 15528,
+      "sha256": "dc6fd236a8bfe84c01afda28e06f1e42fe4ea371c3886d8af8e17e1add8fbd0e"
+    },
+    {
+      "path": "pocket4_recovery_review/docs/research/wsp_checkpoint_20261221_a467/semantics/pocket4_price_semantics_audit_a467_v3.py",
+      "bytes": 15700,
+      "sha256": "fc59e99e653c83ac6fee712ad3a5d48afe20e316e7b67bf14ee9b8b18d71c470"
+    },
+    {
+      "path": "pocket4_recovery_review/docs/research/wsp_checkpoint_20261221_a467/evaluation/pocket4_future_eval_worker_v3.py",
+      "bytes": 13225,
+      "sha256": "63bef70289332f00db9be6a966898572c41b54bfddb28da9f12dc4bb62b1b8a6"
+    }
+  ],
+  "review_md": {
+    "path": "SEMANTICS_ADDENDUM_REVIEW.md",
+    "bytes": 6726,
+    "sha256": "badd74c47d26c9c7f63e3878455e98ee845fda47d5e5e072972576f4a013e2b3"
+  },
+  "protected_old_reviews_unchanged": true,
+  "main_report_stable_during_review": true,
+  "raw_summary_field_matches": {
+    "rows": true,
+    "row_horizons": true,
+    "maximum_outcome_delay_ms": true,
+    "minimum_exact_bps_distance_to_any_edge": true,
+    "marker_positions_by_horizon": true,
+    "sequence_length_min_max": true,
+    "actual_HF_wrapper_executed": true,
+    "native_backend_reconstruction": true,
+    "resources": true,
+    "new_encoder_forwards": true,
+    "new_readout_forwards": true,
+    "fitting_or_permutation_search": true,
+    "weights_opened": true,
+    "config": true,
+    "tokenizer": true,
+    "limitations": true,
+    "logit_semantics": true
+  }
+}
