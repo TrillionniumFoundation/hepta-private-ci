@@ -113,7 +113,6 @@ mod dynamic_tools;
 mod effective_plugin_change;
 mod error_code;
 mod extensions;
-mod objective_turn;
 mod external_agent_migration;
 mod external_auth;
 mod filters;
@@ -127,6 +126,7 @@ mod mcp_refresh;
 mod message_processor;
 mod models;
 mod models_refresh_worker;
+mod objective_turn;
 mod otel_reloader;
 mod outgoing_message;
 mod request_processors;
@@ -142,9 +142,6 @@ pub use crate::code_mode_host::AppServerCodeModeHostArgs;
 pub use crate::code_mode_host::CodeModeHostTransport;
 pub use crate::error_code::INPUT_TOO_LARGE_ERROR_CODE;
 pub use crate::error_code::INVALID_PARAMS_ERROR_CODE;
-pub use crate::objective_turn::AppServerObjectiveThreadV1;
-pub use crate::objective_turn::AppServerObjectiveTurnHostV1;
-pub use crate::objective_turn::AppServerObjectiveTurnOwnerV1;
 pub use crate::external_agent_migration::ExternalSessionObservationBinding;
 pub use crate::external_agent_migration::ExternalSessionObservationDisposition;
 pub use crate::external_agent_migration::ExternalSessionObservationHost;
@@ -157,6 +154,9 @@ pub use crate::hepta_local_lifecycle::HEPTA_LOCAL_LIFECYCLE_OWNER_PRODUCTION_CAL
 pub use crate::hepta_local_lifecycle::HEPTA_LOCAL_LIFECYCLE_OWNER_RUNTIME_REGISTERED;
 pub use crate::hepta_local_lifecycle::HeptaLocalDevelopmentLifecycleOwner;
 pub use crate::hepta_local_lifecycle::HeptaLocalDevelopmentLifecycleOwnerError;
+pub use crate::objective_turn::AppServerObjectiveThreadV1;
+pub use crate::objective_turn::AppServerObjectiveTurnHostV1;
+pub use crate::objective_turn::AppServerObjectiveTurnOwnerV1;
 pub use crate::transport::AppServerTransport;
 pub use crate::transport::RemoteControlStartupMode;
 pub use crate::transport::app_server_control_socket_path;
@@ -640,7 +640,10 @@ impl std::fmt::Debug for AppServerRuntimeOptions {
                 &self.hepta_qualification_turn_writer,
             )
             .field("hepta_prompt_runtime_host", &self.hepta_prompt_runtime_host)
-            .field("hepta_objective_memory_input_host", &self.hepta_objective_memory_input_host)
+            .field(
+                "hepta_objective_memory_input_host",
+                &self.hepta_objective_memory_input_host,
+            )
             .field("hepta_objective_turn_host", &self.hepta_objective_turn_host)
             .field("required_feature_states", &self.required_feature_states)
             .finish()
@@ -1220,11 +1223,13 @@ pub async fn run_main_with_transport_options(
                 objective_turn_required: objective_turn_host.is_some(),
             },
         }));
-        let objective_turn_runtime = objective_turn_host.as_ref()
+        let objective_turn_runtime = objective_turn_host
+            .as_ref()
             .map(|host| processor.bind_objective_turn_host(host))
-            .transpose().map_err(|error| std::io::Error::other(format!(
-                "{}: {}", error.reason_code(), error.detail(),
-            )))?;
+            .transpose()
+            .map_err(|error| {
+                std::io::Error::other(format!("{}: {}", error.reason_code(), error.detail(),))
+            })?;
         let mut thread_created_rx = processor.thread_created_receiver();
         let mut running_turn_count_rx = processor.subscribe_running_assistant_turn_count();
         let mut connections = HashMap::<ConnectionId, ConnectionState>::new();
@@ -1855,7 +1860,8 @@ mod tests {
     #[test]
     fn objective_memory_runtime_binding_is_explicit_and_weak() {
         let original = codex_extension_api::ObjectiveMemoryInputOwnerV1::new(1).expect("owner");
-        let replacement = codex_extension_api::ObjectiveMemoryInputOwnerV1::new(1).expect("replacement");
+        let replacement =
+            codex_extension_api::ObjectiveMemoryInputOwnerV1::new(1).expect("replacement");
         let mut options = AppServerRuntimeOptions::default();
         assert!(options.hepta_objective_memory_input_host.is_none());
         options.hepta_objective_memory_input_host = Some(original.host());
@@ -1864,7 +1870,14 @@ mod tests {
         different.hepta_objective_memory_input_host = Some(replacement.host());
         assert_ne!(options, different);
         drop(original);
-        assert!(options.hepta_objective_memory_input_host.as_ref().expect("retained weak host").require_available().is_err());
+        assert!(
+            options
+                .hepta_objective_memory_input_host
+                .as_ref()
+                .expect("retained weak host")
+                .require_available()
+                .is_err()
+        );
     }
 
     #[test]

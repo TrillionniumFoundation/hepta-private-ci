@@ -180,11 +180,16 @@ where
     } else {
         codex_hepta_governance::GovernanceMode::Shadow
     };
-    codex_hepta_governance::install_with_mode(&mut builder, state_db.clone(), governance_mode, |config: &Config| {
-        config
-            .features
-            .enabled(codex_features::Feature::HeptaGovernance)
-    });
+    codex_hepta_governance::install_with_mode(
+        &mut builder,
+        state_db.clone(),
+        governance_mode,
+        |config: &Config| {
+            config
+                .features
+                .enabled(codex_features::Feature::HeptaGovernance)
+        },
+    );
     if let Some(host) = hepta_prompt_runtime_host {
         codex_hepta_prompt_extension::install_prompt_runtime(&mut builder, host);
     }

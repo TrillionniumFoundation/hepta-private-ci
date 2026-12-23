@@ -462,15 +462,26 @@ async fn start_uninitialized_with_objective_route(
     let mut hepta = HeptaExtensionBindings::absent();
     hepta.prompt_runtime_host = prompt;
     let (objective_ready_tx, objective_ready_rx) = if let Some(host) = &objective_host {
-        if args.state_db.is_none() || !args.config.features.enabled(codex_features::Feature::HeptaGovernance) {
-            return Err(IoError::other("Objective Memory runtime requires original SQLite and enforcing governance"));
+        if args.state_db.is_none()
+            || !args
+                .config
+                .features
+                .enabled(codex_features::Feature::HeptaGovernance)
+        {
+            return Err(IoError::other(
+                "Objective Memory runtime requires original SQLite and enforcing governance",
+            ));
         }
-        hepta.objective_memory_input_host = Some(host.original_memory_input_host()
-            .map_err(|error| IoError::other(format!("{}: {}", error.reason_code(), error.detail())))?);
+        hepta.objective_memory_input_host =
+            Some(host.original_memory_input_host().map_err(|error| {
+                IoError::other(format!("{}: {}", error.reason_code(), error.detail()))
+            })?);
         hepta.objective_turn_required = true;
         let (tx, rx) = oneshot::channel::<std::result::Result<(), String>>();
         (Some(tx), Some(rx))
-    } else { (None, None) };
+    } else {
+        (None, None)
+    };
     let channel_capacity = args.channel_capacity.max(1);
     let installation_id = resolve_installation_id(&args.config.codex_home).await?;
     let auth_manager =
@@ -547,16 +558,21 @@ async fn start_uninitialized_with_objective_route(
                 external_session_observation: None,
                 hepta,
             }));
-            let _objective_runtime_lease = match objective_host.as_ref()
-                .map(|host| processor.bind_objective_turn_host(host)).transpose()
+            let _objective_runtime_lease = match objective_host
+                .as_ref()
+                .map(|host| processor.bind_objective_turn_host(host))
+                .transpose()
             {
                 Ok(lease) => {
-                    if let Some(ready) = objective_ready_tx { let _ = ready.send(Ok(())); }
+                    if let Some(ready) = objective_ready_tx {
+                        let _ = ready.send(Ok(()));
+                    }
                     lease
                 }
                 Err(error) => {
                     if let Some(ready) = objective_ready_tx {
-                        let _ = ready.send(Err(format!("{}: {}", error.reason_code(), error.detail())));
+                        let _ =
+                            ready.send(Err(format!("{}: {}", error.reason_code(), error.detail())));
                     }
                     processor.clear_runtime_references();
                     processor.drain_background_tasks().await;

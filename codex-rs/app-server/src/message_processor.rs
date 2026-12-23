@@ -325,7 +325,9 @@ impl MessageProcessor {
         let objective_memory_input_host = hepta.objective_memory_input_host.clone();
         let objective_turn_enforcing = hepta.objective_turn_required
             && state_db.is_some()
-            && config.features.enabled(codex_features::Feature::HeptaGovernance);
+            && config
+                .features
+                .enabled(codex_features::Feature::HeptaGovernance);
         let thread_state_manager = ThreadStateManager::new();
         // The thread store is intentionally process-scoped. Config reloads can
         // affect per-thread behavior, but they must not move newly started,
@@ -650,10 +652,15 @@ impl MessageProcessor {
     }
 
     pub(crate) fn bind_objective_turn_host(
-        &self, host: &crate::AppServerObjectiveTurnHostV1,
-    ) -> Result<crate::objective_turn::RuntimeLease, codex_extension_api::ModelProviderPolicyError> {
-        host.bind(self.objective_thread_manager.clone(), self.objective_memory_input_host.as_ref(),
-            self.objective_turn_enforcing)
+        &self,
+        host: &crate::AppServerObjectiveTurnHostV1,
+    ) -> Result<crate::objective_turn::RuntimeLease, codex_extension_api::ModelProviderPolicyError>
+    {
+        host.bind(
+            self.objective_thread_manager.clone(),
+            self.objective_memory_input_host.as_ref(),
+            self.objective_turn_enforcing,
+        )
     }
 
     pub(crate) fn clear_runtime_references(&self) {
