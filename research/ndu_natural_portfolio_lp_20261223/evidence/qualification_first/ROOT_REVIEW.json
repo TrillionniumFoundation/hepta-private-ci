@@ -1,0 +1,87 @@
+{
+  "schema": "exact-constrained-occupancy-lp-root-review-v1",
+  "passed": true,
+  "preexecution_commit": "162390b97568e1eea8c32552aa65fbbe423ca736",
+  "source_manifest": {
+    "bytes": 1765,
+    "sha256": "535294e87ee814252c3c6ad76074cb521de6e68a20dac0b017beef31d8b3e0c0"
+  },
+  "first_qualification": {
+    "native_job": "1a2a40aafc9-d253-14bbd",
+    "native_exit_code": 0,
+    "cases": 27,
+    "original_files": 120,
+    "original_bytes": 341029,
+    "stdout_bytes": 468,
+    "stderr_bytes": 0,
+    "terminal_sha256": "b168fbb371ffff3b5cca48c7a4866c8294e144c80666860f436e181be6c2ec6b",
+    "original_manifest_sha256": "508553705f144a8c9a868765818015397b0e5108fc647ebb800c224b3c0caa10"
+  },
+  "independent_audit": {
+    "native_job": "1a2a41c43e9-d253-14d31",
+    "native_exit_code": 0,
+    "stdout_bytes": 496,
+    "stderr_bytes": 0,
+    "source": {
+      "bytes": 28393,
+      "sha256": "ea254fefc903540345a1824bdd490ed9bf1413f6e48190019dac7059ebb8eb83"
+    },
+    "summary": {
+      "bytes": 8393,
+      "sha256": "3ea9415d97f4cea11e66b9e397af6eb736ec36da49ba482432767302daa9e83a"
+    },
+    "saved_tableaux_with_exact_EA_Eb_checks": 23,
+    "standard_or_lifted_mathematical_witnesses": 24,
+    "changed_witnesses_independently_rejected": 4,
+    "resource_limit_results_without_feasibility_or_optimality_claim": 3,
+    "optimizer_qualifier_or_generator_reexecuted": false,
+    "checker_written_after_original_execution": true,
+    "pivot_selection_not_replayed": true,
+    "structural_guard_rejections_not_reexecuted": true
+  },
+  "complete_private_archive": {
+    "bytes": 174474,
+    "sha256": "1885a98b4653c389b22a9bc914b007ec6aaa9d04d39c456236da5dce0b55085c",
+    "members": 128,
+    "uncompressed_bytes": 481528,
+    "includes_all_120_qualification_originals_and_independent_audit_source_records": true,
+    "original_native_tool_transcript_included": true,
+    "independent_audit_native_tool_transcript_retained_separately": {
+      "bytes": 21415,
+      "sha256": "acb56ecb77427150f855b5ba0f763f56094e7489c01c97558bc70576dd9d2fce"
+    }
+  },
+  "root_review": {
+    "independent_checker_read_in_full": true,
+    "all_27_case_reports_read": true,
+    "whole_archive_CRC_each_member_SHA_and_namespace_verified": true,
+    "actual_independent_native_exit_and_complete_stdout_stderr_read": true,
+    "qualification_reruns": 0,
+    "optimizer_reruns": 0
+  },
+  "scope": {
+    "exact_rational_standard_LP_and_physical_floor_reduction": true,
+    "global_quality_or_failure_rows_preserved": true,
+    "continuous_policy_not_implicitly_rounded_to_count16": true,
+    "transcendental_exponential_coefficients_not_claimed_exact_rational": true,
+    "actual_new_a16_multimodal_training_graph_not_solved_by_this_qualification": true,
+    "new_neural_training_benchmark_or_generalization_result": false
+  },
+  "illustrative_exact_gap": {
+    "continuous_minimum": [
+      "9",
+      "20"
+    ],
+    "count16_minimum": [
+      "15",
+      "32"
+    ],
+    "count16_minus_continuous": [
+      "3",
+      "160"
+    ],
+    "all_feasible_count16_vectors": 126,
+    "active_quality_lower_bound_example": true
+  },
+  "automatic_retry": false
+}
