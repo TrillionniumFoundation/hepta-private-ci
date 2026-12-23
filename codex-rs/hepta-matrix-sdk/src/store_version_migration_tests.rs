@@ -192,6 +192,7 @@ async fn prepare_fixture(root: &Path) -> TestResult {
             .homeserver_url(config.binding.homeserver.as_str())
             .sqlite_store_with_cache_path(paths.state(), paths.cache(), Some(PASSPHRASE))
             .handle_refresh_tokens()
+            .with_event_cache(/*enable*/ true)
             .build(),
     )
     .await??;
@@ -205,7 +206,7 @@ async fn prepare_fixture(root: &Path) -> TestResult {
         serde_json::to_value(client.matrix_auth().session())?,
         serde_json::to_value(&session)?,
     );
-    client.event_cache().subscribe()?;
+    assert!(client.event_cache().is_some());
     // A fresh owner-only authentication file accompanies the real SDK stores.
     // The candidate must reopen it through production login_or_restore;
     // the deliberately invalid password cannot create a replacement login.
@@ -284,7 +285,7 @@ async fn reopen_fixture(root: &Path) -> TestResult {
         stored_values(client.inner.client(), &store).await?,
         expected
     );
-    assert!(client.inner.client().event_cache().has_subscribed());
+    assert!(client.inner.client().event_cache().is_some());
     // The SDK may rebuild its event cache. The authoritative Hepta cursor and
     // inbox must still accept a continuation and deduplicate the old event.
     let continuation = store
@@ -323,7 +324,7 @@ fn external_fixture_directory() -> TestResult<PathBuf> {
 
 // Invoke these phases in separate processes. The producer retains the 0.18
 // product version graph with a separately audited test-only direct crypto edge;
-// the consumer uses the 0.19 candidate. Ordinary tests only prove same-version
+// the consumer uses the 0.20.1 candidate. Ordinary tests only prove same-version
 // restart; they are not evidence that an old store migrated.
 #[tokio::test]
 #[ignore = "requires the source-bound old-version fixture producer"]

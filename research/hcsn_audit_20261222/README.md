@@ -11,13 +11,15 @@
 | 本轮交付 | 已观察结果 | 入口 |
 | --- | --- | --- |
 | 固定物理上壁 `H` 的兼容成本逆解与特征导数 | 9 组数学／数值资格检查通过，含独立原公式与 ODE 对照；交叉审阅发现的消去、实际边界舍入、曲率接口与极端尺度问题均已修复 | [实现与复现](../../tools/hcsn/fixed_upper_cost_20261222/README.md) |
+| 固定 `H` 的耦合边界层 | 新增唯一性／稳定性证明与三单元隐式 VJP 参考；活动区、停止区与接触点检查通过 | [耦合推导与实现](../../tools/hcsn/fixed_upper_cost_20261222/COUPLED_BOUNDARY.md) |
 | 独立归一化 BP 对照入口 | `just fmt` 成功；Rust 1.95.0 编译原始、归一化、测试三种程序；8 项测试通过，其中 6 项新增 | [实现与构建证据](../../tools/hcsn/reflected_normalized_bp_20261222/README.md) |
 | 固定特征的读出 ridge／RLS | 实际执行后两种解相符；平方目标下降但分类 CE 与准确率退化，负结果完整保留 | [实验、推导与原始结果](../../tools/hcsn/frozen_readout_rls_20261222/README.md) |
+| 固定特征的 CE／Newton 读出 | 4 次更新达到固定驻点要求；fit/dev CE 下降，但 dev 正确数减少 8 个 | [目标一致的跟进实验](../../tools/hcsn/frozen_readout_ce_20261222/README.md) |
 | 完整主树与远端 heads 清单 | 17,829 个文件路径、17,174 个唯一 blob、5,863 个 heads；深读聚焦本任务依赖 | [结构审计](REPOSITORY_REVIEW_ZH.md)、[机器清单](REPOSITORY_INVENTORY.json) |
 | 最新训练／编辑文献与数学适用域 | 核验正式来源与作者代码；区分预训练、局部编辑和固定特征读出拟合 | [训练与对照](TRAINING_AND_COMPARATORS_ZH.md) |
 | 旧断链定位 | 155 个相对链接中 3 个目标缺失，均指向旧 normalized 目录；当前比较 README 已改指本次独立实现 | [审计记录](REPOSITORY_REVIEW.json) |
 
-实现提交：[`a1535f1`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a1535f113aea8049e3235af9848b01a7ab51ed64)；归一化入口及构建记录：[`5d65818`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/5d658182fc331a27af187bde178cf8b519526b89)；数值细化及科学图：[`da672f6`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/da672f63fda2628b231c56b5f31b9d044018c827)。三次发布均使用预期旧 head 约束并核对完整 Git tree。
+首批实现提交：[`a1535f1`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/a1535f113aea8049e3235af9848b01a7ab51ed64)、[`5d65818`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/5d658182fc331a27af187bde178cf8b519526b89)、[`da672f6`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/da672f63fda2628b231c56b5f31b9d044018c827)。后续审计、RLS 与 HIA、耦合层、CE 实验分别发布于 [`07135ec`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/07135ec9870afe25c07ef4feae23e9a41618f385)、[`3e55820`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/3e5582080276697f985a8d139a272de43ffa3e0a)、[`b2de9dd`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/b2de9dd4e3987b37acce8831f859a0009c34713e)、[`f723203`](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/f72320394c0dcda5e2ebb7db84ec74ce03bc9246)。发布均使用预期旧 head 约束，并核对 Git tree 或逐文件 blob 身份；工作区重连后，完整本地 index 与最后实验 tree 再次一致。
 
 ## 2. 金融原模型提供了什么
 
@@ -146,6 +148,18 @@ $$
 
 [EventProp](https://www.nature.com/articles/s41598-021-91786-z) 已给出特定连续时间 SNN 的精确事件反传。因此优势应比较梯度代价、状态成本、优化条件和任务表现，而不能建立在“普通 SNN 都不能 BP”的前提上。
 
+### 已实现的固定 `H` 耦合扩展
+
+新 [COUPLED_BOUNDARY.md](../../tools/hcsn/fixed_upper_cost_20261222/COUPLED_BOUNDARY.md) 从两个端点标量场推导整个有限正成本盒上的导数界，构造输入依赖的方程 `K=T(K;s,u)`。`T` 用 sigmoid 保持成本位于盒内；Call、Risk 和可选有符号 margin 参与非对称耦合。显式增益界 `rho<1` 保证唯一平衡，并给出可在训练期间保持该条件的平滑权重参数化。
+
+对 `G=T_K`，反向先汇总边界和特征对成本的 cotangent `q_K`，再解 `(I-G)^T v=q_K`；随后计算实际耦合权重、输入、状态及编码器的 VJP。这样不必保存固定点迭代图，但前向仍需迭代，反向仍支付小矩阵求解成本。
+
+[coupled.py](../../tools/hcsn/fixed_upper_cost_20261222/coupled.py) 和 [qualify_coupled.py](../../tools/hcsn/fixed_upper_cost_20261222/qualify_coupled.py) 已完成三单元参考：`K` 固定在 `[0.05,0.8]`，每个有限差分的正负侧从不同成本盒角点独立收敛。329 次检查用前向共涉及 7,923 次标量逆解（包括端点、接触配置与拒绝检查）；这不是训练样本数。输入、状态和耦合 `W` 逐坐标检查，其余参数矩阵按固定方向检查。
+
+最大固定点残差为 `3.33e-16`，全部伴随调用的最大残差为 `1.39e-16`；停止区和活动区混合损失梯度最大缩放误差分别为 `4.37e-12`、`1.90e-11`。接触点误差随步长减半由 `7.36e-7` 降到 `3.68e-7`；boundary-only 与 margin-only 损失检查也通过。未收敛、超耦合预算、非有限输入及盒外初值均拒绝。详见 [COUPLED_QUALIFICATION.json](../../tools/hcsn/fixed_upper_cost_20261222/COUPLED_QUALIFICATION.json)。
+
+这些导数针对数学平衡映射，不针对浮点迭代、ULP 或精度回退分支。数值导数界使用 1% 余量及额外 `rho<0.8` 准入，并非区间算术证明。文中的泄漏递归流另有定量稳定性定理；本次没有执行该流或移动概率网格。全局收缩域在恒定输入下有唯一吸引平衡点，不能用它同时证明自主持续放电。
+
 ## 6. 已有真实比较与本轮方法学修复
 
 下表来自已保留的原 Colab CPU 三臂运行，本轮未把这些历史计时重标为新测量。完整输入、源码、失败候选、查询成本和独立保存数据审计见 [原比较报告](../../tools/hcsn/reflected_comparison_20261221/RESULTS_REVIEW_ZH.md)。
@@ -207,6 +221,22 @@ ROME、MEMIT 的官方代码会用 Adam 和 `loss.backward()` 求目标向量；
 
 批量求解和 RLS 一遍的单次窗口分别为 `0.002307599 s`、`0.006399056 s`；它们排除了历史特征提取和 body 前反向，不能与第 6 节的整网训练窗口作速度胜负比较。完整 source、输入身份、全部负结果和独立保存数据复核见 [固定特征读出实验](../../tools/hcsn/frozen_readout_rls_20261222/README.md) 与 [INDEPENDENT_REVIEW.json](../../tools/hcsn/frozen_readout_rls_20261222/INDEPENDENT_REVIEW.json)。
 
+### 目标一致的 CE 跟进
+
+在保留上述负结果后，另行封存协议，从原始 head 而非 ridge 结果出发，优化同一 256 行上的 `sum CE + (1/2)||W-W0||_F^2`。这采用精确头部梯度、Hessian、Cholesky 求解与固定 Armijo 规则，属于有导数的读出优化；没有 body BP，也没有开发集调参。
+
+| 指标 | 原始 head | 固定 Newton 终点 |
+| --- | ---: | ---: |
+| Fit CE | 0.8309671710 | 0.7716253177 |
+| Fit 正确／256 | 195 | 200 |
+| 开发集 CE | 0.8831609066 | 0.8665090093 |
+| 开发集正确／1495 | 1135 | 1127 |
+| Fit 正则 CE 目标 | 212.7275958 | 202.5128891 |
+
+实际 4 次更新与 4 个候选均采用 `alpha=1`；终点梯度无穷范数 `2.60e-11` 低于固定阈值 `5.23e-10`。单次头部优化窗口为 wall `0.054201575 s`、process CPU `0.191210358 s`，后者可包含数值库线程，且排除历史特征提取和 body 工作。完整五个状态、四个方向、候选和计数均已独立复核，没有重拟合；原 76 个 body 坐标保持逐字节不变。
+
+正则 CE 强凸，因此读出子问题有唯一解；在实数域，梯度范数给出参数误差与目标差上界。从零先验惩罚的 `W0` 单调降低正则目标还能保证 fit CE 不增。但开发集准确率仍下降，不能把 CE 改善写成所有任务指标胜出。此结果支持目标一致的局部优化研究，尚未支持无需梯度的整网预训练或端到端加速。见 [CE 实验与证明](../../tools/hcsn/frozen_readout_ce_20261222/README.md)、[原始结果](../../tools/hcsn/frozen_readout_ce_20261222/RESULTS.json) 和 [独立复核](../../tools/hcsn/frozen_readout_ce_20261222/INDEPENDENT_REVIEW.json)。
+
 ## 8. 与 SNN、Transformer 和多模态 encoder 的比较
 
 | 方向 | 可检验的潜在收益 | 实际需要比较的代价 |
@@ -250,7 +280,9 @@ HIA 的性能主张应在同一数值精度与任务质量下比较编译器后�
 | 归一化对照构建 | 本轮完成 | `just fmt`、三种程序编译、8 测试、身份记录 |
 | 原科学执行状态与新增对照 | 请求状态恢复中 | 原请求得到确定状态；训练产物、预检、冻结坐标与候选选择可复算 |
 | 同机 Direct／BP 时间比较 | 未完成本轮重跑 | 同一硬件、编译器、输入和计时范围，保留完整成本 |
-| 固定 `H` 整网接入 | 标量接口完成，整网未接入 | 几何／归一化／概率律一致的 forward+reverse 与差分验证 |
+| 固定 `H` 耦合边界层 | 三单元隐式层已实现并通过限定梯度资格 | 已有唯一性／稳定性推导、前向和 VJP；实际递归流另需验证 |
+| 固定特征读出子问题 | Ridge／RLS 和 CE／Newton 均已执行并复核 | 完整目标、指标取舍和成本保留；尚无独立测试或整网提速结论 |
+| 固定 `H` 概率网络接入 | 移动概率网格／不应期链未接入 | 几何／归一化／概率律一致的时序 forward+reverse 与差分验证 |
 | QVI／reflected 产品集成 | 研究实现与 PEN 产品路径分离 | 明确模型格式、生产消费路径、状态恢复与实际工具调用闭环 |
 | HIA 原生 HCSN | 已读到 backend，发现具体数值接口缺口 | 资格化 f64／稳定超越函数／批量与伴随接口，再通过原生前向反向及端到端一致性 |
 | 全模态主干优势 | 研究假设 | 匹配现代基线的多种子质量、time-to-quality、显存与实测能耗 |
@@ -263,6 +295,12 @@ HIA 的性能主张应在同一数值精度与任务质量下比较编译器后�
 
 ```bash
 python tools/hcsn/fixed_upper_cost_20261222/qualify.py --output /tmp/hcsn-fixed-upper-check.json
+```
+
+固定 `H` 耦合平衡及隐式梯度资格：
+
+```bash
+python tools/hcsn/fixed_upper_cost_20261222/qualify_coupled.py --output /tmp/hcsn-coupled-check.json
 ```
 
 归一化入口的构建／逻辑测试：

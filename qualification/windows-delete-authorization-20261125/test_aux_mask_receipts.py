@@ -463,5 +463,57 @@ class ReceiptTests(unittest.TestCase):
                           git("status", "--porcelain", "--untracked-files=all"))
 
 
+
+class ProgressPrefixTests(unittest.TestCase):
+    def test_auxiliary_accepts_legacy_and_numeric_progress_formats(self):
+        original = complete_log()
+        for counter in ("", "(1/1) "):
+            candidate = original.replace("] " + audit.BINARY, "] " + counter + audit.BINARY)
+            with self.subTest(counter=counter):
+                self.assertEqual(audit.verify_log(candidate), audit.verify_log(original))
+
+    def test_auxiliary_rejects_extra_failed_and_malformed_progress_cases(self):
+        output = complete_log().replace("] " + audit.BINARY, "] (1/1) " + audit.BINARY)
+        for changed in (
+            output + f"PASS [ 0.1s] (2/2) {audit.BINARY} aux_mask::extra\n",
+            output.replace("PASS [", "FAIL ["),
+            output.replace(audit.CASE, "aux_mask::another_test"),
+            output.replace("(1/1)", "(one/1)"),
+            output.replace("(1/1)", "(1/one)"),
+            output.replace("(1/1)", "(1/1 extra)"),
+        ):
+            with self.subTest(output=changed), self.assertRaises(RuntimeError):
+                audit.verify_log(changed)
+
+    def test_original_matrix_accepts_both_formats_without_relaxing_cells(self):
+        cells = (
+            [f"HEPTA_DELETE_MATRIX mode=synthetic_{i}" for i in range(12)]
+            + [f"HEPTA_DELETE_MATRIX full_restriction_null_dacl synthetic_{i}" for i in range(4)]
+            + [f"HEPTA_DELETE_MATRIX full_restriction_low_null_dacl synthetic_{i}" for i in range(2)]
+        )
+        expected = None
+        for progress in (False, True):
+            statuses = [
+                f"PASS [ 0.1s] " + (f"({i}/4) " if progress else "") + f"{audit.base.PACKAGE} {case}"
+                for i, case in enumerate(sorted(audit.base.CASES), 1)
+            ]
+            output = "\n".join(statuses + ["Summary [ 0.4s] 4 tests run: 4 passed, 0 skipped"] + cells) + "\n"
+            result = audit.base.verify_native(output)
+            if expected is None:
+                expected = result
+            self.assertEqual(result, expected)
+            for changed in (
+                output + f"PASS [ 0.1s] (5/5) {audit.base.PACKAGE} matrix::extra\n",
+                output.replace("PASS [", "FAIL [", 1),
+                output.replace("4 passed, 0 skipped", "3 passed, 1 skipped"),
+                output.replace(cells[0] + "\n", ""),
+                output + cells[0] + "\n",
+                output.replace("(1/4)", "(one/4)") if progress else "",
+            ):
+                with self.subTest(progress=progress, output=changed), self.assertRaises(RuntimeError):
+                    audit.base.verify_native(changed)
+
+
+
 if __name__ == "__main__":
     unittest.main()

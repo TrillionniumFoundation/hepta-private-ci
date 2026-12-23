@@ -39,17 +39,19 @@ fn directory_sharing_failure_is_not_reported_as_success() -> Result<(), crate::Q
     use std::os::windows::fs::OpenOptionsExt;
 
     let temporary = tempfile::tempdir()?;
+    let root = temporary.path().join("private");
+    super::durable::create_private_directory(&root)?;
     let blocker = std::fs::OpenOptions::new()
         .read(true)
         .share_mode(/*share_mode*/ 0)
         .custom_flags(/*flags*/ 0x0200_0000)
-        .open(temporary.path())?;
+        .open(&root)?;
     assert!(matches!(
-        super::durable::sync_directory(temporary.path()),
+        super::durable::sync_directory(&root),
         Err(crate::QualificationError::Io(_))
     ));
     drop(blocker);
-    super::durable::sync_directory(temporary.path())?;
+    super::durable::sync_directory(&root)?;
     Ok(())
 }
 
@@ -79,9 +81,11 @@ mod windows_directory_sync_tests {
 
     #[test]
     fn directory_flush_persists_a_private_artifact() -> Result<(), QualificationError> {
-        let root = tempfile::tempdir()?;
-        sync_directory(root.path())?;
-        let artifact = root.path().join("evidence.json");
+        let temporary = tempfile::tempdir()?;
+        let root = temporary.path().join("private");
+        crate::durable::create_private_directory(&root)?;
+        sync_directory(&root)?;
+        let artifact = root.join("evidence.json");
         write_private_new(&artifact, b"{}")?;
         assert_eq!(read_private_bounded(&artifact, /*max_bytes*/ 2)?, b"{}");
         Ok(())
