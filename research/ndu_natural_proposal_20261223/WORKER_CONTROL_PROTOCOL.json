@@ -1,0 +1,47 @@
+{
+  "schema": "natural-proposal-worker-control-qualification-protocol-v1",
+  "status": "fixed_before_first_stdlib_execution",
+  "scope": {
+    "real_functions": ["proposal_store.Store", "run_worker.save_checkpoint", "run_worker.restored", "proposal_worker.train_candidates", "proposal_constraints.select_first"],
+    "mocked": ["scientific model", "numerical trajectories", "gradients and updates", "actual output generation and law", "target quality", "CE enclosure"],
+    "fake_checkpoint_bytes": 8,
+    "fake_checkpoint_schema": "mock-control-checkpoint-not-scientific",
+    "scientific_parameter_layout_qualification_claimed": false,
+    "real_bank_or_outcomes_read": false,
+    "Torch_or_NumPy_or_producer_import": false,
+    "actual_optimizer_or_phase_work": false,
+    "source_closure": "six candidate Python files plus three unchanged base files and unchanged transport zip_volumes, ten source files total"
+  },
+  "cases": [
+    {"name":"combined_sites_exact_boundary_duplicates_and_unknown_binary", "checks":["canonical JSON without newline of60000+5536bytes exactly fills65536site partition", "labels5537 rejects before write", "same duplicate is idempotent with no count or byte charge", "changed duplicate rejects and preserves original", "unallocated binary rejects"]},
+    {"name":"independent_metadata_256_and_source_128_caps", "checks":["256 metadata records accepted and257th rejects", "128 source files still accepted after metadata cap and129th rejects", "finalization can use its separate reserve"]},
+    {"name":"first_both", "head_selected":8, "joint_selected":1, "batches":5, "trees":40},
+    {"name":"second_both", "head_selected":32, "joint_selected":2, "batches":5, "trees":40},
+    {"name":"head_none", "head_selected":null, "joint_called":false, "retained":"baseline", "batches":3, "trees":24},
+    {"name":"joint_none", "head_selected":8, "joint_selected":null, "retained":"selected warmup", "batches":5, "trees":40},
+    {"name":"nonhead_error", "error":"FixedSiteInvariantError before any endpoint actual call", "both_head_milestones_preserved":true, "batches":1, "trees":8},
+    {"name":"node_error", "error":"FixedSiteInvariantError after both endpoint actual records are preserved", "both_head_milestones_preserved":true, "batches":3, "trees":24},
+    {"name":"missing_milestone", "error":"ValueError before any endpoint actual call", "first_existing_milestone_preserved":true, "batches":1, "trees":8}
+  ],
+  "schedule_assertions": [
+    "Explicit complete-trajectory return events precede both corresponding actual evaluation events",
+    "Real first-pass selector is wrapped only to assert both fixed ordered actual evaluations already completed",
+    "All seven cases start with an explicitly mocked baseline counter of1batch/8trees",
+    "Scoped proposal_training sys.modules replacement is removed after every case",
+    "Every actual saved fake checkpoint is read and SHA-verified by real restored before the fixture restore callback",
+    "Failure cases retain all already completed fake checkpoints, actual summaries and full original tracebacks"
+  ],
+  "retention": {
+    "create_only_output_directory": true,
+    "all_ten_source_bytes_and_protocol_snapshotted": true,
+    "all_source_bytes_checked_before_and_after": true,
+    "full_expected_and_unexpected_tracebacks": true,
+    "full_actual_output_directory_inventoried": true,
+    "max_original_files": 1024,
+    "max_original_bytes": 16777216,
+    "first_success_or_failure_and_original_stdout_stderr_preserved": true
+  },
+  "frozen_52b_implementation_modified": false,
+  "old_scientific_source_modified": false,
+  "new_scientific_execution_authorized_by_this_test": false
+}
