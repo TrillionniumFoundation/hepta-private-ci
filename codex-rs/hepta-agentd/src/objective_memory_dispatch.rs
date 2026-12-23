@@ -124,7 +124,7 @@ impl AgentdState {
     ) -> Result<Option<MemoryTurnAdmission>, AgentdError> {
         let Some(route) = self.objective_memory_turn_route.get() else { return Ok(None); };
         let Some((prepared, receipt)) = admission.ready() else { return Ok(None); };
-        if objective.publication().disposition != RunStartAppendDisposition::Inserted {
+        if objective.publication().disposition != RunStartAppendDisposition::Appended {
             return Err(invalid("canonical Memory replay cannot create another physical turn"));
         }
         let original = objective.original_memory_owner()?;
