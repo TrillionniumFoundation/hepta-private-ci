@@ -1,0 +1,1206 @@
+{
+  "schema": "pft.covariance_head.preexecution-receipts.v1",
+  "scientific_evaluations": 0,
+  "new_validation_reads": 0,
+  "source_directory": "/home/qian-qi/HeptaRuntimeTasks/pft-covariance-head-0bf8-20261222-v1/source_v2",
+  "protocol_sha256": "ce019afef9e29cdff468394a04ad4eac379c2e829e23fdee49c0857f98857b50",
+  "static_job": {
+    "start": {
+      "operation": "ten_source_AST_compile_and_fixed_protocol_hash_only_no_math",
+      "started_unix_ms": 1797998932745,
+      "finished_unix_ms": 1797998949076,
+      "elapsed_ms": 16331,
+      "clock_domain": "functions.Date.now.UTC_wall",
+      "monotonic_elapsed_unavailable": true,
+      "result": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-I",
+            "-B",
+            "-c",
+            "import ast,hashlib,json,pathlib,sys\npayload=json.load(sys.stdin);root=pathlib.Path(payload['root'])/'preflight_v1';root.mkdir(parents=True,exist_ok=False)\nfiles={}\nfor name,source in payload['sources'].items():\n ast.parse(source,filename=name);compile(source,name,'exec')\n data=source.encode('utf-8')\n files[name]={'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'lines':len(source.splitlines())}\nprotocol=payload['protocol'];protocol['source_sha256']={name:item['sha256'] for name,item in files.items()}\nassert len(files)==10\nassert protocol['algebra']['training_rows']==64 and protocol['algebra']['target_count']==8\nassert protocol['fresh']['seed']==2026122214 and protocol['fresh']['count']==8\nassert protocol['fresh']['prior_development']['seed']==2026122202\nassert protocol['fresh']['prior_stage_b']['seed']==2026122213\nassert 2*protocol['execution']['stage_native_timeout_seconds']==protocol['execution']['total_two_stage_supervised_seconds']==600\nassert protocol['execution']['stage_child_timeout_seconds']+10<=protocol['execution']['stage_wrapper_timeout_seconds']\nraw=(json.dumps(protocol,sort_keys=True,indent=2)+'\\n').encode()\n(root/'PROTOCOL.json').write_bytes(raw)\nreport={'schema':'pft.covariance_head.static-preflight.v1','scientific_evaluations':0,'model_imports':0,'new_validation_reads':0,'python':sys.version,'validation':'AST parse, compile and fixed registration integer guards only; no source module imported','files':files,'protocol':{'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}}\n(root/'STATIC_VALIDATION.json').write_text(json.dumps(report,sort_keys=True,indent=2)+'\\n')\nprint(json.dumps({'directory':str(root),'files':files,'protocol':report['protocol'],'scientific_evaluations':0},sort_keys=True),flush=True)\n"
+          ],
+          "created_unix_ms": 1797998948208,
+          "cwd": null,
+          "env_keys": [],
+          "executable": "/home/qian-qi/HeptaRuntimeTasks/pft-direct-sequence-0bf8-20261222-v1/venv/bin/python",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a2a116af70-d253-f526",
+          "idempotency_key": "pft-covariance-0bf8-20261222-static-source-preflight-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a116af70-d253-f526",
+          "request_digest": "c2e1b0cc64b8dbff8766aabca2352375248e3e8f0d1f0346c64193afb08ef3be",
+          "request_fingerprint": 14042699505027570000,
+          "ssh_target": "rog-ts",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2a116af70-d253-f526"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2a116af70-d253-f526"
+        },
+        "local_record_pending": false,
+        "reused": false
+      }
+    },
+    "status": {
+      "operation": "covariance_static_status",
+      "started_unix_ms": 1797998995293,
+      "finished_unix_ms": 1797998996928,
+      "elapsed_ms": 1635,
+      "clock_domain": "functions.Date.now.UTC_wall",
+      "monotonic_elapsed_unavailable": true,
+      "result": {
+        "at_unix_ms": 1797998948850,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a116af70-d253-f526",
+        "launch_nonce": "7d84297d8e193ccd94482706d1bfa1ca",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1547,
+            "stored": 1547
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "read": {
+      "operation": "covariance_static_read",
+      "started_unix_ms": 1797998995293,
+      "finished_unix_ms": 1797998996932,
+      "elapsed_ms": 1639,
+      "clock_domain": "functions.Date.now.UTC_wall",
+      "monotonic_elapsed_unavailable": true,
+      "result": {
+        "audit_recorded": true,
+        "job_id": "1a2a116af70-d253-f526",
+        "stderr": {
+          "bytes_hex": "",
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "size": 0,
+          "text": ""
+        },
+        "stdout": {
+          "bytes_hex": "7b226469726563746f7279223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f7066742d636f76617269616e63652d686561642d306266382d32303236313232322d76312f707265666c696768745f7631222c202266696c6573223a207b22626f756e646172795f636f72652e7079223a207b226279746573223a20353730322c20226c696e6573223a203131332c2022736861323536223a202239633233333334613936353931376432363231373765386330383863336336336536336662356238393430656332303435623238326562643866363864343164227d2c20226275696c645f63616e6469646174652e7079223a207b226279746573223a2032303132342c20226c696e6573223a203330362c2022736861323536223a202263373764643233613531613037356233353561326531666439633030666331356336626162396335373331386138643937333739653033666266633936643435227d2c2022646174615f6d6f64656c2e7079223a207b226279746573223a20353834332c20226c696e6573223a203133382c2022736861323536223a202235323361336237316661663632336339313730663732396432333231626139613933323166303465393434316433323635336233646431373038623032633931227d2c20226576616c756174655f66726573682e7079223a207b226279746573223a2031333137372c20226c696e6573223a203139382c2022736861323536223a202233613232643965393837393238336339383232336637333263313833613936613931626434393561316239323832353939643430633862653530666435643134227d2c2022657865637574696f6e5f737570706f72742e7079223a207b226279746573223a2031313734302c20226c696e6573223a203235342c2022736861323536223a202265346239633265363163633065373333613266383030663638646134353330656466313662333237376339363366383730343863363839373932613839393639227d2c2022696e646570656e64656e745f636865636b732e7079223a207b226279746573223a20353137332c20226c696e6573223a2039342c2022736861323536223a202237303065366334313964643037653037373536363662313436616238346362353532646464653336346133643335626434386238643233393631356435346566227d2c20226c61756e63685f73746167652e7079223a207b226279746573223a20363138342c20226c696e6573223a203132312c2022736861323536223a202230333131653733653239663262346538393065393335633562393564613036306634333362373161646437666365633232646530356362326338663337323337227d2c20226d65747269635f636f72652e7079223a207b226279746573223a20363839372c20226c696e6573223a203132322c2022736861323536223a202263633763646333396536643638303233363033613835643735626439333037633466343265376231343863656137323364383939386263633338303231313337227d2c20227072696f725f72756e5f626f756e646172792e7079223a207b226279746573223a2031383537372c20226c696e6573223a203238322c2022736861323536223a202261633037303862386531343264356631636631643161336337376139353038373366343233623130383635363132666630323031643164666132393431313164227d2c202272756e5f73746167652e7079223a207b226279746573223a20353232302c20226c696e6573223a203130342c2022736861323536223a202236623633366162666437343335623964623666333462613837656337386264646139343762633732343338646232613862623366633933393261656135353337227d7d2c202270726f746f636f6c223a207b226279746573223a2031303637322c2022736861323536223a202233366631646537393235393662343630666431393239373938373138363935343264373934333862373364626430623765356139386163333336653639626361227d2c2022736369656e74696669635f6576616c756174696f6e73223a20307d0a",
+          "eof": true,
+          "next_offset": 1547,
+          "offset": 0,
+          "size": 1547,
+          "text": "{\"directory\": \"/home/qian-qi/HeptaRuntimeTasks/pft-covariance-head-0bf8-20261222-v1/preflight_v1\", \"files\": {\"boundary_core.py\": {\"bytes\": 5702, \"lines\": 113, \"sha256\": \"9c23334a965917d262177e8c088c3c63e63fb5b8940ec2045b282ebd8f68d41d\"}, \"build_candidate.py\": {\"bytes\": 20124, \"lines\": 306, \"sha256\": \"c77dd23a51a075b355a2e1fd9c00fc15c6bab9c57318a8d97379e03fbfc96d45\"}, \"data_model.py\": {\"bytes\": 5843, \"lines\": 138, \"sha256\": \"523a3b71faf623c9170f729d2321ba9a9321f04e9441d32653b3dd1708b02c91\"}, \"evaluate_fresh.py\": {\"bytes\": 13177, \"lines\": 198, \"sha256\": \"3a22d9e9879283c98223f732c183a96a91bd495a1b9282599d40c8be50fd5d14\"}, \"execution_support.py\": {\"bytes\": 11740, \"lines\": 254, \"sha256\": \"e4b9c2e61cc0e733a2f800f68da4530edf16b3277c963f87048c689792a89969\"}, \"independent_checks.py\": {\"bytes\": 5173, \"lines\": 94, \"sha256\": \"700e6c419dd07e0775666b146ab84cb552ddde364a3d35bd48b8d239615d54ef\"}, \"launch_stage.py\": {\"bytes\": 6184, \"lines\": 121, \"sha256\": \"0311e73e29f2b4e890e935c5b95da060f433b71add7fcec22de05cb2c8f37237\"}, \"metric_core.py\": {\"bytes\": 6897, \"lines\": 122, \"sha256\": \"cc7cdc39e6d68023603a85d75bd9307c4f42e7b148cea723d8998bcc38021137\"}, \"prior_run_boundary.py\": {\"bytes\": 18577, \"lines\": 282, \"sha256\": \"ac0708b8e142d5f1cf1d1a3c77a950873f423b10865612ff0201d1dfa294111d\"}, \"run_stage.py\": {\"bytes\": 5220, \"lines\": 104, \"sha256\": \"6b636abfd7435b9db6f34ba87ec78bdda947bc72438db2a8bb3fc9392aea5537\"}}, \"protocol\": {\"bytes\": 10672, \"sha256\": \"36f1de792596b460fd192979871869542d79438b73dbd0b7e5a98ac336e69bca\"}, \"scientific_evaluations\": 0}\n"
+        }
+      }
+    }
+  },
+  "stage_job": {
+    "start": {
+      "operation": "stage_exact_reviewed_C_sources_without_scientific_execution",
+      "started_unix_ms": 1797999142532,
+      "finished_unix_ms": 1797999146015,
+      "elapsed_ms": 3483,
+      "clock_domain": "functions.Date.now.UTC_wall",
+      "monotonic_elapsed_unavailable": true,
+      "result": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-I",
+            "-B",
+            "-c",
+            "import hashlib,json,pathlib,sys\npayload=json.load(sys.stdin);root=pathlib.Path(payload['root'])/'source_v1';root.mkdir(parents=True,exist_ok=False)\nmanifest={}\nfor name,text in payload['files'].items():\n data=text.encode('utf-8')\n actual=hashlib.sha1(('blob '+str(len(data))+'\\0').encode()+data).hexdigest()\n if actual!=payload['git_blobs'][name]:raise ValueError('source Git object mismatch: '+name)\n with (root/name).open('xb') as out:out.write(data)\n reread=(root/name).read_bytes()\n if reread!=data:raise ValueError('source byte readback mismatch')\n manifest[name]={'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'git_blob':actual}\nif manifest['PROTOCOL.json']['sha256']!=payload['protocol_sha256']:raise ValueError('protocol SHA mismatch')\nprint(json.dumps({'source_directory':str(root),'scientific_evaluations':0,'source_modules_imported':0,'all_files_readback_equal':True,'files':manifest},sort_keys=True),flush=True)\n"
+          ],
+          "created_unix_ms": 1797999145149,
+          "cwd": null,
+          "env_keys": [],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a2a119b0bd-d253-f5e0",
+          "idempotency_key": "pft-covariance-0bf8-20261222-final-source-stage-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a119b0bd-d253-f5e0",
+          "request_digest": "98d5edff0045099078c584062536c468e9173668bec40b60b8d39de91c47e5ba",
+          "request_fingerprint": 11012970143281383000,
+          "ssh_target": "rog-ts",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2a119b0bd-d253-f5e0"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2a119b0bd-d253-f5e0"
+        },
+        "local_record_pending": false,
+        "reused": false
+      }
+    },
+    "status": {
+      "operation": "covariance_stage_status",
+      "started_unix_ms": 1797999186195,
+      "finished_unix_ms": 1797999187413,
+      "elapsed_ms": 1218,
+      "clock_domain": "functions.Date.now.UTC_wall",
+      "monotonic_elapsed_unavailable": true,
+      "result": {
+        "at_unix_ms": 1797999145744,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a119b0bd-d253-f5e0",
+        "launch_nonce": "291c8608a35b53e5cb546600ce570af7",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 2441,
+            "stored": 2441
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "read": {
+      "operation": "covariance_stage_read",
+      "started_unix_ms": 1797999186194,
+      "finished_unix_ms": 1797999191057,
+      "elapsed_ms": 4863,
+      "clock_domain": "functions.Date.now.UTC_wall",
+      "monotonic_elapsed_unavailable": true,
+      "result": {
+        "audit_recorded": true,
+        "job_id": "1a2a119b0bd-d253-f5e0",
+        "stderr": {
+          "bytes_hex": "",
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "size": 0,
+          "text": ""
+        },
+        "stdout": {
+          "bytes_hex": "7b22616c6c5f66696c65735f726561646261636b5f657175616c223a20747275652c202266696c6573223a207b2250524f544f434f4c2e6a736f6e223a207b226279746573223a2031303637322c20226769745f626c6f62223a202237366330646565336439333633393330623634643465303766306233656331303662653830343366222c2022736861323536223a202233366631646537393235393662343630666431393239373938373138363935343264373934333862373364626430623765356139386163333336653639626361227d2c2022524541444d455f5a482e6d64223a207b226279746573223a20343837362c20226769745f626c6f62223a202230616535393564623132353538396566323337303162353539666438623434616661383835303138222c2022736861323536223a202266363036646130306530393134653537376262383966663033663932646135663630356438313531656134393739336239346336383734376634643834643734227d2c20225354415449435f56414c49444154494f4e2e6a736f6e223a207b226279746573223a20323033322c20226769745f626c6f62223a202236666533346633363136363365613162323230663664643133303234346535663666626633316333222c2022736861323536223a202265383261393465646562336464303063323736666338393838636531653535386433303130653237663632343437393463313461643832636230326136376437227d2c2022626f756e646172795f636f72652e7079223a207b226279746573223a20353730322c20226769745f626c6f62223a202233656632653865373939376436323936616562386234373430356565336534643561366665663034222c2022736861323536223a202239633233333334613936353931376432363231373765386330383863336336336536336662356238393430656332303435623238326562643866363864343164227d2c20226275696c645f63616e6469646174652e7079223a207b226279746573223a2032303132342c20226769745f626c6f62223a202235363530643565333836633838643330393736393766313461343731366564313239346364646265222c2022736861323536223a202263373764643233613531613037356233353561326531666439633030666331356336626162396335373331386138643937333739653033666266633936643435227d2c2022646174615f6d6f64656c2e7079223a207b226279746573223a20353834332c20226769745f626c6f62223a202263616237646537306231636461663065363430373031323733316433656564626634633032653738222c2022736861323536223a202235323361336237316661663632336339313730663732396432333231626139613933323166303465393434316433323635336233646431373038623032633931227d2c20226576616c756174655f66726573682e7079223a207b226279746573223a2031333137372c20226769745f626c6f62223a202231313166316339363761326265616531653335326166333834396331303366643633626266353035222c2022736861323536223a202233613232643965393837393238336339383232336637333263313833613936613931626434393561316239323832353939643430633862653530666435643134227d2c2022657865637574696f6e5f737570706f72742e7079223a207b226279746573223a2031313734302c20226769745f626c6f62223a202266386430343836343663633365333536636236666162666439616535653638376264356533316531222c2022736861323536223a202265346239633265363163633065373333613266383030663638646134353330656466313662333237376339363366383730343863363839373932613839393639227d2c2022696e646570656e64656e745f636865636b732e7079223a207b226279746573223a20353137332c20226769745f626c6f62223a202266396661653938656566306463306532613263346165616439333933393938326263623132313062222c2022736861323536223a202237303065366334313964643037653037373536363662313436616238346362353532646464653336346133643335626434386238643233393631356435346566227d2c20226c61756e63685f73746167652e7079223a207b226279746573223a20363138342c20226769745f626c6f62223a202264333834323039643665363863646537303065613238613730303933363566396636313939333536222c2022736861323536223a202230333131653733653239663262346538393065393335633562393564613036306634333362373161646437666365633232646530356362326338663337323337227d2c20226d65747269635f636f72652e7079223a207b226279746573223a20363839372c20226769745f626c6f62223a202237346562376635376238343831613830303134323234323539323835323634323366326466643562222c2022736861323536223a202263633763646333396536643638303233363033613835643735626439333037633466343265376231343863656137323364383939386263633338303231313337227d2c20227072696f725f72756e5f626f756e646172792e7079223a207b226279746573223a2031383537372c20226769745f626c6f62223a202261346636343130303838656638396135666630343063383034653137653336313861343561656361222c2022736861323536223a202261633037303862386531343264356631636631643161336337376139353038373366343233623130383635363132666630323031643164666132393431313164227d2c202272756e5f73746167652e7079223a207b226279746573223a20353232302c20226769745f626c6f62223a202233373232633239656432626337386435663764356135383233396330613866383530303164393339222c2022736861323536223a202236623633366162666437343335623964623666333462613837656337386264646139343762633732343338646232613862623366633933393261656135353337227d7d2c2022736369656e74696669635f6576616c756174696f6e73223a20302c2022736f757263655f6469726563746f7279223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f7066742d636f76617269616e63652d686561642d306266382d32303236313232322d76312f736f757263655f7631222c2022736f757263655f6d6f64756c65735f696d706f72746564223a20307d0a",
+          "eof": true,
+          "next_offset": 2441,
+          "offset": 0,
+          "size": 2441,
+          "text": "{\"all_files_readback_equal\": true, \"files\": {\"PROTOCOL.json\": {\"bytes\": 10672, \"git_blob\": \"76c0dee3d9363930b64d4e07f0b3ec106be8043f\", \"sha256\": \"36f1de792596b460fd192979871869542d79438b73dbd0b7e5a98ac336e69bca\"}, \"README_ZH.md\": {\"bytes\": 4876, \"git_blob\": \"0ae595db125589ef23701b559fd8b44afa885018\", \"sha256\": \"f606da00e0914e577bb89ff03f92da5f605d8151ea49793b94c68747f4d84d74\"}, \"STATIC_VALIDATION.json\": {\"bytes\": 2032, \"git_blob\": \"6fe34f361663ea1b220f6dd130244e5f6fbf31c3\", \"sha256\": \"e82a94edeb3dd00c276fc8988ce1e558d3010e27f6244794c14ad82cb02a67d7\"}, \"boundary_core.py\": {\"bytes\": 5702, \"git_blob\": \"3ef2e8e7997d6296aeb8b47405ee3e4d5a6fef04\", \"sha256\": \"9c23334a965917d262177e8c088c3c63e63fb5b8940ec2045b282ebd8f68d41d\"}, \"build_candidate.py\": {\"bytes\": 20124, \"git_blob\": \"5650d5e386c88d3097697f14a4716ed1294cddbe\", \"sha256\": \"c77dd23a51a075b355a2e1fd9c00fc15c6bab9c57318a8d97379e03fbfc96d45\"}, \"data_model.py\": {\"bytes\": 5843, \"git_blob\": \"cab7de70b1cdaf0e6407012731d3eedbf4c02e78\", \"sha256\": \"523a3b71faf623c9170f729d2321ba9a9321f04e9441d32653b3dd1708b02c91\"}, \"evaluate_fresh.py\": {\"bytes\": 13177, \"git_blob\": \"111f1c967a2beae1e352af3849c103fd63bbf505\", \"sha256\": \"3a22d9e9879283c98223f732c183a96a91bd495a1b9282599d40c8be50fd5d14\"}, \"execution_support.py\": {\"bytes\": 11740, \"git_blob\": \"f8d048646cc3e356cb6fabfd9ae5e687bd5e31e1\", \"sha256\": \"e4b9c2e61cc0e733a2f800f68da4530edf16b3277c963f87048c689792a89969\"}, \"independent_checks.py\": {\"bytes\": 5173, \"git_blob\": \"f9fae98eef0dc0e2a2c4aead93939982bcb1210b\", \"sha256\": \"700e6c419dd07e0775666b146ab84cb552ddde364a3d35bd48b8d239615d54ef\"}, \"launch_stage.py\": {\"bytes\": 6184, \"git_blob\": \"d384209d6e68cde700ea28a7009365f9f6199356\", \"sha256\": \"0311e73e29f2b4e890e935c5b95da060f433b71add7fcec22de05cb2c8f37237\"}, \"metric_core.py\": {\"bytes\": 6897, \"git_blob\": \"74eb7f57b8481a8001422425928526423f2dfd5b\", \"sha256\": \"cc7cdc39e6d68023603a85d75bd9307c4f42e7b148cea723d8998bcc38021137\"}, \"prior_run_boundary.py\": {\"bytes\": 18577, \"git_blob\": \"a4f6410088ef89a5ff040c804e17e3618a45aeca\", \"sha256\": \"ac0708b8e142d5f1cf1d1a3c77a950873f423b10865612ff0201d1dfa294111d\"}, \"run_stage.py\": {\"bytes\": 5220, \"git_blob\": \"3722c29ed2bc78d5f7d5a58239c0a8f85001d939\", \"sha256\": \"6b636abfd7435b9db6f34ba87ec78bdda947bc72438db2a8bb3fc9392aea5537\"}}, \"scientific_evaluations\": 0, \"source_directory\": \"/home/qian-qi/HeptaRuntimeTasks/pft-covariance-head-0bf8-20261222-v1/source_v1\", \"source_modules_imported\": 0}\n"
+        }
+      }
+    }
+  },
+  "input_metadata_job": {
+    "start": {
+      "operation": "covariance_fixed_input_hash_header_inspection_no_science",
+      "started_unix_ms": 1797997445226,
+      "finished_unix_ms": 1797997448047,
+      "elapsed_ms": 2821,
+      "clock_domain": "functions.Date.now.UTC_wall",
+      "monotonic_elapsed_unavailable": true,
+      "result": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-I",
+            "-B",
+            "-c",
+            "import ast,hashlib,json,pathlib,struct,sys,zipfile\nstudy=pathlib.Path(sys.argv[1]);direct=pathlib.Path(sys.argv[2]);task=direct.parent.parent\ndef file_sha(p):\n h=hashlib.sha256()\n with p.open('rb') as f:\n  for b in iter(lambda:f.read(1048576),b''):h.update(b)\n return h.hexdigest()\ndef header(stream):\n if stream.read(6)!=b'\\x93NUMPY':raise ValueError('not npy')\n version=tuple(stream.read(2));size=struct.unpack('<H' if version==(1,0) else '<I',stream.read(2 if version==(1,0) else 4))[0]\n return {'version':version,**ast.literal_eval(stream.read(size).decode('latin1'))}\ndef inspect(p,expected):\n actual=file_sha(p)\n if actual!=expected:raise ValueError('SHA mismatch: '+str(p))\n meta={'path':str(p),'bytes':p.stat().st_size,'sha256':actual}\n if p.suffix=='.npz':\n  with zipfile.ZipFile(p) as z:\n   meta['arrays']={}\n   for item in z.infolist():\n    with z.open(item) as f:meta['arrays'][item.filename]={'stored_bytes':item.compress_size,'raw_bytes':item.file_size,**header(f)}\n elif p.suffix=='.npy':\n  with p.open('rb') as f:meta['array']=header(f)\n return meta\ndef find_file(root,prefix):\n found=[p for p in root.iterdir() if p.is_file() and p.name.startswith(prefix)]\n if len(found)!=1:raise ValueError('ambiguous expected input: '+prefix+' candidates '+str([p.name for p in found]))\n return found[0]\ninputs={\n 'observations':inspect(find_file(study,'OBSERVATIONS.'),'0c2b7e96aacb5cbfe86f14ef83a3b7dc10420d62548c69669a511c44ca9120ed'),\n 'prepatch_inputs':inspect(find_file(direct,'PREPATCH_INPUTS.'),'d3fe4231cb4315b691fd2c6e2faa66ee55e3cbf2ff54658fd696055da2a7968d'),\n 'patch_factors':inspect(find_file(direct,'PATCH_FACTORS.'),'c81abf9fdd856bda9fb644aae10e202ff5c8e909baafc774bc3cf5a84585e160')}\nout={'scientific_evaluations':0,'new_validation_reads':0,'numpy_imported':False,'inputs':inputs,'direct_files':[{'name':p.name,'bytes':p.stat().st_size} for p in sorted(direct.iterdir()) if p.is_file()],'task_entries':[{'name':p.name,'directory':p.is_dir()} for p in sorted(task.iterdir())]}\nprint(json.dumps(out,sort_keys=True),flush=True)\n",
+            "/home/qian-qi/.local/state/hepta-compute/jobs/70d5d60759d9173b9218f0fe3ebeb5653163df881d10ffe77eca6209a8f4f60a/outputs/artifacts/study_run_v2/",
+            "/home/qian-qi/HeptaRuntimeTasks/pft-direct-sequence-0bf8-20261222-v1/artifacts/direct_boundary_v1/"
+          ],
+          "created_unix_ms": 1797997447310,
+          "cwd": null,
+          "env_keys": [],
+          "executable": "/usr/bin/python3",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a2a0ffc88e-d253-f1e3",
+          "idempotency_key": "pft-covariance-0bf8-20261222-fixed-input-header-preflight-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a0ffc88e-d253-f1e3",
+          "request_digest": "12e88426f4ceab164523f6a40fb19ab91c6038f966b98ccb8503de25c20261cd",
+          "request_fingerprint": 1362484190130383600,
+          "ssh_target": "rog-ts",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2a0ffc88e-d253-f1e3"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2a0ffc88e-d253-f1e3"
+        },
+        "local_record_pending": false,
+        "reused": false
+      }
+    },
+    "status": {
+      "operation": "covariance_preflight_status",
+      "started_unix_ms": 1797997613542,
+      "finished_unix_ms": 1797997615525,
+      "elapsed_ms": 1983,
+      "clock_domain": "functions.Date.now.UTC_wall",
+      "monotonic_elapsed_unavailable": true,
+      "result": {
+        "at_unix_ms": 1797997447830,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a0ffc88e-d253-f1e3",
+        "launch_nonce": "b10b24e664e830dcebd7cec2a4e1dd32",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 6086,
+            "stored": 6086
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "metadata": {
+      "direct_files": [
+        {
+          "bytes": 1424,
+          "name": "COMPLETION.json"
+        },
+        {
+          "bytes": 15214928,
+          "name": "EDITED_HEAD.npz"
+        },
+        {
+          "bytes": 37180,
+          "name": "INPUTS.npz"
+        },
+        {
+          "bytes": 216,
+          "name": "PATCH_COMMIT.json"
+        },
+        {
+          "bytes": 51433,
+          "name": "PATCH_FACTORS.npz"
+        },
+        {
+          "bytes": 21150,
+          "name": "PREPATCH_INPUTS.npz"
+        },
+        {
+          "bytes": 6393,
+          "name": "PROTOCOL.json"
+        },
+        {
+          "bytes": 89186,
+          "name": "RESULTS.json"
+        },
+        {
+          "bytes": 513,
+          "name": "SOURCE_MANIFEST.json"
+        }
+      ],
+      "inputs": {
+        "observations": {
+          "arrays": {
+            "development_hidden.npy": {
+              "descr": "<f4",
+              "fortran_order": false,
+              "raw_bytes": 16512,
+              "shape": [
+                32,
+                128
+              ],
+              "stored_bytes": 15327,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "development_phi.npy": {
+              "descr": "<f8",
+              "fortran_order": false,
+              "raw_bytes": 2432,
+              "shape": [
+                32,
+                9
+              ],
+              "stored_bytes": 2142,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "development_prefix_tokens.npy": {
+              "descr": "<i8",
+              "fortran_order": false,
+              "raw_bytes": 32896,
+              "shape": [
+                32,
+                128
+              ],
+              "stored_bytes": 4501,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "development_task.npy": {
+              "descr": "<i8",
+              "fortran_order": false,
+              "raw_bytes": 384,
+              "shape": [
+                32
+              ],
+              "stored_bytes": 116,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "development_y.npy": {
+              "descr": "<i8",
+              "fortran_order": false,
+              "raw_bytes": 384,
+              "shape": [
+                32
+              ],
+              "stored_bytes": 168,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "protection_hidden.npy": {
+              "descr": "<f4",
+              "fortran_order": false,
+              "raw_bytes": 16512,
+              "shape": [
+                32,
+                128
+              ],
+              "stored_bytes": 15338,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "protection_phi.npy": {
+              "descr": "<f8",
+              "fortran_order": false,
+              "raw_bytes": 2432,
+              "shape": [
+                32,
+                9
+              ],
+              "stored_bytes": 2136,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "protection_prefix_tokens.npy": {
+              "descr": "<i8",
+              "fortran_order": false,
+              "raw_bytes": 32896,
+              "shape": [
+                32,
+                128
+              ],
+              "stored_bytes": 4674,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "protection_task.npy": {
+              "descr": "<i8",
+              "fortran_order": false,
+              "raw_bytes": 384,
+              "shape": [
+                32
+              ],
+              "stored_bytes": 116,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "protection_y.npy": {
+              "descr": "<i8",
+              "fortran_order": false,
+              "raw_bytes": 384,
+              "shape": [
+                32
+              ],
+              "stored_bytes": 176,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "test_hidden.npy": {
+              "descr": "<f4",
+              "fortran_order": false,
+              "raw_bytes": 32896,
+              "shape": [
+                64,
+                128
+              ],
+              "stored_bytes": 30579,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "test_phi.npy": {
+              "descr": "<f8",
+              "fortran_order": false,
+              "raw_bytes": 4736,
+              "shape": [
+                64,
+                9
+              ],
+              "stored_bytes": 4136,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "test_prefix_tokens.npy": {
+              "descr": "<i8",
+              "fortran_order": false,
+              "raw_bytes": 65664,
+              "shape": [
+                64,
+                128
+              ],
+              "stored_bytes": 8950,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "test_task.npy": {
+              "descr": "<i8",
+              "fortran_order": false,
+              "raw_bytes": 640,
+              "shape": [
+                64
+              ],
+              "stored_bytes": 148,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "test_y.npy": {
+              "descr": "<i8",
+              "fortran_order": false,
+              "raw_bytes": 640,
+              "shape": [
+                64
+              ],
+              "stored_bytes": 263,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "train_hidden.npy": {
+              "descr": "<f4",
+              "fortran_order": false,
+              "raw_bytes": 32896,
+              "shape": [
+                64,
+                128
+              ],
+              "stored_bytes": 30581,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "train_phi.npy": {
+              "descr": "<f8",
+              "fortran_order": false,
+              "raw_bytes": 4736,
+              "shape": [
+                64,
+                9
+              ],
+              "stored_bytes": 4136,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "train_prefix_tokens.npy": {
+              "descr": "<i8",
+              "fortran_order": false,
+              "raw_bytes": 65664,
+              "shape": [
+                64,
+                128
+              ],
+              "stored_bytes": 8951,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "train_task.npy": {
+              "descr": "<i8",
+              "fortran_order": false,
+              "raw_bytes": 640,
+              "shape": [
+                64
+              ],
+              "stored_bytes": 145,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "train_y.npy": {
+              "descr": "<i8",
+              "fortran_order": false,
+              "raw_bytes": 640,
+              "shape": [
+                64
+              ],
+              "stored_bytes": 262,
+              "version": [
+                1,
+                0
+              ]
+            }
+          },
+          "bytes": 135503,
+          "path": "/home/qian-qi/.local/state/hepta-compute/jobs/70d5d60759d9173b9218f0fe3ebeb5653163df881d10ffe77eca6209a8f4f60a/outputs/artifacts/study_run_v2/OBSERVATIONS.npz",
+          "sha256": "0c2b7e96aacb5cbfe86f14ef83a3b7dc10420d62548c69669a511c44ca9120ed"
+        },
+        "patch_factors": {
+          "arrays": {
+            "D.npy": {
+              "descr": "<f8",
+              "fortran_order": false,
+              "raw_bytes": 3219584,
+              "shape": [
+                50304,
+                8
+              ],
+              "stored_bytes": 3471,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "U_plus.npy": {
+              "descr": "<f8",
+              "fortran_order": false,
+              "raw_bytes": 8320,
+              "shape": [
+                8,
+                128
+              ],
+              "stored_bytes": 7950,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "projected_hidden.npy": {
+              "descr": "<f8",
+              "fortran_order": false,
+              "raw_bytes": 8320,
+              "shape": [
+                128,
+                8
+              ],
+              "stored_bytes": 8033,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "protection_basis.npy": {
+              "descr": "<f8",
+              "fortran_order": false,
+              "raw_bytes": 32896,
+              "shape": [
+                128,
+                32
+              ],
+              "stored_bytes": 31463,
+              "version": [
+                1,
+                0
+              ]
+            }
+          },
+          "bytes": 51433,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-direct-sequence-0bf8-20261222-v1/artifacts/direct_boundary_v1/PATCH_FACTORS.npz",
+          "sha256": "c81abf9fdd856bda9fb644aae10e202ff5c8e909baafc774bc3cf5a84585e160"
+        },
+        "prepatch_inputs": {
+          "arrays": {
+            "prefix_tokens.npy": {
+              "descr": "<i8",
+              "fortran_order": false,
+              "raw_bytes": 640,
+              "shape": [
+                64
+              ],
+              "stored_bytes": 236,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "protection_hidden.npy": {
+              "descr": "<f4",
+              "fortran_order": false,
+              "raw_bytes": 16512,
+              "shape": [
+                32,
+                128
+              ],
+              "stored_bytes": 15355,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "protection_labels.npy": {
+              "descr": "<i8",
+              "fortran_order": false,
+              "raw_bytes": 384,
+              "shape": [
+                32
+              ],
+              "stored_bytes": 176,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "protection_tasks.npy": {
+              "descr": "<i8",
+              "fortran_order": false,
+              "raw_bytes": 384,
+              "shape": [
+                32
+              ],
+              "stored_bytes": 113,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "solution_tokens.npy": {
+              "descr": "<i8",
+              "fortran_order": false,
+              "raw_bytes": 192,
+              "shape": [
+                8
+              ],
+              "stored_bytes": 95,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "target_hidden.npy": {
+              "descr": "<f4",
+              "fortran_order": false,
+              "raw_bytes": 4224,
+              "shape": [
+                8,
+                128
+              ],
+              "stored_bytes": 3923,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "target_labels.npy": {
+              "descr": "<i8",
+              "fortran_order": false,
+              "raw_bytes": 192,
+              "shape": [
+                8
+              ],
+              "stored_bytes": 95,
+              "version": [
+                1,
+                0
+              ]
+            },
+            "target_tasks.npy": {
+              "descr": "<i8",
+              "fortran_order": false,
+              "raw_bytes": 192,
+              "shape": [
+                8
+              ],
+              "stored_bytes": 71,
+              "version": [
+                1,
+                0
+              ]
+            }
+          },
+          "bytes": 21150,
+          "path": "/home/qian-qi/HeptaRuntimeTasks/pft-direct-sequence-0bf8-20261222-v1/artifacts/direct_boundary_v1/PREPATCH_INPUTS.npz",
+          "sha256": "d3fe4231cb4315b691fd2c6e2faa66ee55e3cbf2ff54658fd696055da2a7968d"
+        }
+      },
+      "new_validation_reads": 0,
+      "numpy_imported": false,
+      "scientific_evaluations": 0,
+      "task_entries": [
+        {
+          "directory": true,
+          "name": "artifacts"
+        },
+        {
+          "directory": false,
+          "name": "direct_boundary_entry_f6cf899b.py"
+        },
+        {
+          "directory": true,
+          "name": "direct_boundary_sources_v1"
+        },
+        {
+          "directory": true,
+          "name": "pyarrow_deps"
+        },
+        {
+          "directory": true,
+          "name": "venv"
+        }
+      ]
+    }
+  },
+  "dependency_metadata_job": {
+    "start": {
+      "operation": "existing_runtime_versions_and_cached_source_cost_only",
+      "started_unix_ms": 1797998039572,
+      "finished_unix_ms": 1797998040839,
+      "elapsed_ms": 1267,
+      "clock_domain": "functions.Date.now.UTC_wall",
+      "monotonic_elapsed_unavailable": true,
+      "result": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-B",
+            "-c",
+            "import hashlib,importlib.metadata,json,pathlib,sys\nroot=pathlib.Path('/home/qian-qi/HeptaRuntimeTasks/pft-direct-sequence-0bf8-20261222-v1')\nold=pathlib.Path(sys.argv[1]);result_file=old/'RESULTS.json';r=json.loads(result_file.read_text())\ndef sha(p):\n h=hashlib.sha256()\n with p.open('rb') as f:\n  for b in iter(lambda:f.read(1048576),b''):h.update(b)\n return h.hexdigest()\nversions={}\nfor name in ['numpy','scipy','torch','transformers','tokenizers','safetensors','pyarrow']:\n try:versions[name]=importlib.metadata.version(name)\n except importlib.metadata.PackageNotFoundError:versions[name]=None\nout={'scientific_evaluations':0,'model_imported':False,'new_validation_reads':0,'python':sys.version,'executable':sys.executable,'packages':versions,'study_result_sha256':sha(result_file),'study_result_keys':list(r),'study_top_level_costs':{k:v for k,v in r.items() if k in ['cost','costs','runtime','counts','observation','observation_cost','observation_counts','model_cost','wall_seconds','cpu_seconds','environment']},'direct_model_cache':str(root/'artifacts/direct_boundary_v1/model_cache'),'direct_dataset_cache':str(root/'artifacts/direct_boundary_v1/dataset_cache'),'prior_study_cache_entries':[p.name for p in old.iterdir() if p.is_dir()]}\nprint(json.dumps(out,sort_keys=True),flush=True)\n",
+            "/home/qian-qi/.local/state/hepta-compute/jobs/70d5d60759d9173b9218f0fe3ebeb5653163df881d10ffe77eca6209a8f4f60a/outputs/artifacts/study_run_v2/"
+          ],
+          "created_unix_ms": 1797998040086,
+          "cwd": null,
+          "env_keys": [
+            "PYTHONPATH"
+          ],
+          "executable": "/home/qian-qi/HeptaRuntimeTasks/pft-direct-sequence-0bf8-20261222-v1/venv/bin/python",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a2a108d416-d253-f346",
+          "idempotency_key": "pft-covariance-0bf8-20261222-existing-venv-cost-preflight-v1",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a108d416-d253-f346",
+          "request_digest": "9704588239cca7481739da48863a83547a5fe6a5bf96b63a68a48d1a80072fd7",
+          "request_fingerprint": 10881919915972667000,
+          "ssh_target": "rog-ts",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2a108d416-d253-f346"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2a108d416-d253-f346"
+        },
+        "local_record_pending": false,
+        "reused": false
+      }
+    },
+    "status": {
+      "operation": "covariance_env_preflight_status",
+      "started_unix_ms": 1797998134026,
+      "finished_unix_ms": 1797998135922,
+      "elapsed_ms": 1896,
+      "clock_domain": "functions.Date.now.UTC_wall",
+      "monotonic_elapsed_unavailable": true,
+      "result": {
+        "at_unix_ms": 1797998040840,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a108d416-d253-f346",
+        "launch_nonce": "0528873a140ff1eaad076d8ea2e49c37",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1577,
+            "stored": 1577
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "metadata": {
+      "direct_dataset_cache": "/home/qian-qi/HeptaRuntimeTasks/pft-direct-sequence-0bf8-20261222-v1/artifacts/direct_boundary_v1/dataset_cache",
+      "direct_model_cache": "/home/qian-qi/HeptaRuntimeTasks/pft-direct-sequence-0bf8-20261222-v1/artifacts/direct_boundary_v1/model_cache",
+      "executable": "/home/qian-qi/HeptaRuntimeTasks/pft-direct-sequence-0bf8-20261222-v1/venv/bin/python",
+      "model_imported": false,
+      "new_validation_reads": 0,
+      "packages": {
+        "numpy": "2.4.6",
+        "pyarrow": "23.0.1",
+        "safetensors": "0.8.0",
+        "scipy": "1.16.3",
+        "tokenizers": "0.23.3",
+        "torch": "2.14.1+cpu",
+        "transformers": "5.24.1"
+      },
+      "prior_study_cache_entries": [],
+      "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+      "scientific_evaluations": 0,
+      "study_result_keys": [
+        "active_stage",
+        "artifact_identities_before_results",
+        "candidates",
+        "causal_probe",
+        "data_files",
+        "delivery_status",
+        "empirical_gates",
+        "environment",
+        "evaluations",
+        "events",
+        "exact_selected_article_and_prefix_overlap",
+        "model",
+        "numeric_diagnostics",
+        "partitions",
+        "same_objective_comparison",
+        "schema",
+        "scientific_execution_status",
+        "scope",
+        "selection",
+        "selection_sha256",
+        "source_manifest",
+        "status",
+        "timing"
+      ],
+      "study_result_sha256": "00b63c0d7287791910ae597f0410a4c35a7c70662cf87a2df5843aee76a8e8fc",
+      "study_top_level_costs": {
+        "environment": {
+          "packages": {
+            "numpy": "2.4.6",
+            "pyarrow": "23.0.1",
+            "safetensors": "0.8.0",
+            "scipy": "1.16.3",
+            "tokenizers": "0.23.3",
+            "torch": "2.14.1+cpu",
+            "transformers": "5.24.1"
+          },
+          "platform": "linux",
+          "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+          "requested_threads": 2
+        }
+      }
+    }
+  },
+  "notes": [
+    "Source modules were AST-parsed and compiled, never imported by the static jobs.",
+    "Original cached NPY headers and complete file hashes were inspected without numeric objective execution.",
+    "This receipt only covers C preparation; unrelated previous experiments are not represented as zero work."
+  ],
+  "requested_single_revision": {
+    "diff": {
+      "before": "old_reconstruction_equal = np.array_equal(\n                np.asarray(w0 + delta_e, dtype=np.float32), stored_e)",
+      "after": "reconstructed_e = np.asarray(w0 + delta_e, dtype=np.float32)\n            old_reconstruction_equal = (\n                array_identity(reconstructed_e) == array_identity(stored_e))",
+      "numerical_construction_or_thresholds_changed": false,
+      "scientific_evaluations": 0
+    },
+    "start": {
+      "operation": "requested_single_bitwise_guard_change_AST_and_exact_source_v2_stage_only",
+      "started_unix_ms": 1797999377631,
+      "finished_unix_ms": 1797999383842,
+      "elapsed_ms": 6211,
+      "clock_domain": "functions.Date.now.UTC_wall",
+      "monotonic_elapsed_unavailable": true,
+      "result": {
+        "audit_recorded": true,
+        "job": {
+          "args": [
+            "-I",
+            "-B",
+            "-c",
+            "import ast,hashlib,json,pathlib,shutil,sys\npayload=json.load(sys.stdin);old=pathlib.Path(payload['old']);new=old.parent/'source_v2'\ncode=payload['build_source'];ast.parse(code,filename='build_candidate.py');compile(code,'build_candidate.py','exec')\nnew.mkdir(exist_ok=False)\ndef ident(data):\n return {'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'git_blob':hashlib.sha1(('blob '+str(len(data))+'\\0').encode()+data).hexdigest()}\nfor name,spec in payload['old_files'].items():\n raw=(old/name).read_bytes()\n if ident(raw)!=spec:raise ValueError('original staged source changed: '+name)\n if name not in ['build_candidate.py','PROTOCOL.json','STATIC_VALIDATION.json']:\n  shutil.copyfile(old/name,new/name)\n(new/'build_candidate.py').write_text(code)\nprotocol=payload['protocol'];protocol['source_sha256']['build_candidate.py']=ident(code.encode())['sha256']\n(new/'PROTOCOL.json').write_text(json.dumps(protocol,sort_keys=True,indent=2)+'\\n')\nprior=json.loads((old/'STATIC_VALIDATION.json').read_text())\nprior['files']['build_candidate.py']={'bytes':len(code.encode()),'lines':len(code.splitlines()),'sha256':ident(code.encode())['sha256']}\nprior['protocol']={key:value for key,value in ident((new/'PROTOCOL.json').read_bytes()).items() if key!='git_blob'}\nprior['revision']='Only old AE reconstruction equality now compares shape/dtype/bytes/SHA instead of numpy.array_equal.'\nprior['validation']='Original ten-module AST/compile preserved; this revision AST/compiles only changed build_candidate.py and verifies all unchanged staged bytes. No numeric source imported.'\nprior['prior_static_job']='1a2a116af70-d253-f526'\n(new/'STATIC_VALIDATION.json').write_text(json.dumps(prior,sort_keys=True,indent=2)+'\\n')\nfiles={path.name:ident(path.read_bytes()) for path in sorted(new.iterdir()) if path.is_file()}\nprint(json.dumps({'source_directory':str(new),'files':files,'all_files_readback_equal':True,'scientific_evaluations':0,'source_modules_imported':0},sort_keys=True),flush=True)\n"
+          ],
+          "created_unix_ms": 1797999380673,
+          "cwd": null,
+          "env_keys": [],
+          "executable": "/home/qian-qi/HeptaRuntimeTasks/pft-direct-sequence-0bf8-20261222-v1/venv/bin/python",
+          "execution_mode": "operator",
+          "host": "rog",
+          "id": "1a2a11d48c1-d253-f691",
+          "idempotency_key": "pft-covariance-0bf8-20261222-bitwise-source-revision-v2",
+          "launch_error": null,
+          "launch_state": "launched",
+          "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a11d48c1-d253-f691",
+          "request_digest": "060a86bc3810cba237c1a2dbaa76ab68d9dda90a742618698b622c55fe13ae07",
+          "request_fingerprint": 435308456947272640,
+          "ssh_target": "rog-ts",
+          "system_jobctl": false,
+          "unit": "hepta-runtime-job-1a2a11d48c1-d253-f691"
+        },
+        "launch": {
+          "backend": "systemd",
+          "launcher_pid": null,
+          "ok": true,
+          "unit": "hepta-runtime-job-1a2a11d48c1-d253-f691"
+        },
+        "local_record_pending": false,
+        "reused": false
+      }
+    },
+    "status": {
+      "operation": "covariance_revision_static_status",
+      "started_unix_ms": 1797999402032,
+      "finished_unix_ms": 1797999404190,
+      "elapsed_ms": 2158,
+      "clock_domain": "functions.Date.now.UTC_wall",
+      "monotonic_elapsed_unavailable": true,
+      "result": {
+        "at_unix_ms": 1797999381326,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a11d48c1-d253-f691",
+        "launch_nonce": "dc8e344976ec432d6adac8824a956c1a",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 2441,
+            "stored": 2441
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "read": {
+      "operation": "covariance_revision_static_read",
+      "started_unix_ms": 1797999402033,
+      "finished_unix_ms": 1797999403995,
+      "elapsed_ms": 1962,
+      "clock_domain": "functions.Date.now.UTC_wall",
+      "monotonic_elapsed_unavailable": true,
+      "result": {
+        "audit_recorded": true,
+        "job_id": "1a2a11d48c1-d253-f691",
+        "stderr": {
+          "bytes_hex": "",
+          "eof": true,
+          "next_offset": 0,
+          "offset": 0,
+          "size": 0,
+          "text": ""
+        },
+        "stdout": {
+          "bytes_hex": "7b22616c6c5f66696c65735f726561646261636b5f657175616c223a20747275652c202266696c6573223a207b2250524f544f434f4c2e6a736f6e223a207b226279746573223a2031303637322c20226769745f626c6f62223a202234373364616430623664313834353165376666313133353463363535393661653938356163376539222c2022736861323536223a202263653031396166656639653239636466663436383339346130346164346561633337396332653832396532336664656534396330383537663938383537623530227d2c2022524541444d455f5a482e6d64223a207b226279746573223a20343837362c20226769745f626c6f62223a202230616535393564623132353538396566323337303162353539666438623434616661383835303138222c2022736861323536223a202266363036646130306530393134653537376262383966663033663932646135663630356438313531656134393739336239346336383734376634643834643734227d2c20225354415449435f56414c49444154494f4e2e6a736f6e223a207b226279746573223a20323237392c20226769745f626c6f62223a202262653636656165353861396662656133636535333533663563303532346361646561393330353132222c2022736861323536223a202263393063386234623137666665376662316663316165363065346230356463333065303364336135663131366632336336333736336431663431306237353361227d2c2022626f756e646172795f636f72652e7079223a207b226279746573223a20353730322c20226769745f626c6f62223a202233656632653865373939376436323936616562386234373430356565336534643561366665663034222c2022736861323536223a202239633233333334613936353931376432363231373765386330383863336336336536336662356238393430656332303435623238326562643866363864343164227d2c20226275696c645f63616e6469646174652e7079223a207b226279746573223a2032303139302c20226769745f626c6f62223a202231373130366664623236636164646231626364383039306137336539316163616634363866316632222c2022736861323536223a202238303534343165333538656162613331343639653065613030663234393833383933393962303134656633316439653365363366373461393663303532666137227d2c2022646174615f6d6f64656c2e7079223a207b226279746573223a20353834332c20226769745f626c6f62223a202263616237646537306231636461663065363430373031323733316433656564626634633032653738222c2022736861323536223a202235323361336237316661663632336339313730663732396432333231626139613933323166303465393434316433323635336233646431373038623032633931227d2c20226576616c756174655f66726573682e7079223a207b226279746573223a2031333137372c20226769745f626c6f62223a202231313166316339363761326265616531653335326166333834396331303366643633626266353035222c2022736861323536223a202233613232643965393837393238336339383232336637333263313833613936613931626434393561316239323832353939643430633862653530666435643134227d2c2022657865637574696f6e5f737570706f72742e7079223a207b226279746573223a2031313734302c20226769745f626c6f62223a202266386430343836343663633365333536636236666162666439616535653638376264356533316531222c2022736861323536223a202265346239633265363163633065373333613266383030663638646134353330656466313662333237376339363366383730343863363839373932613839393639227d2c2022696e646570656e64656e745f636865636b732e7079223a207b226279746573223a20353137332c20226769745f626c6f62223a202266396661653938656566306463306532613263346165616439333933393938326263623132313062222c2022736861323536223a202237303065366334313964643037653037373536363662313436616238346362353532646464653336346133643335626434386238643233393631356435346566227d2c20226c61756e63685f73746167652e7079223a207b226279746573223a20363138342c20226769745f626c6f62223a202264333834323039643665363863646537303065613238613730303933363566396636313939333536222c2022736861323536223a202230333131653733653239663262346538393065393335633562393564613036306634333362373161646437666365633232646530356362326338663337323337227d2c20226d65747269635f636f72652e7079223a207b226279746573223a20363839372c20226769745f626c6f62223a202237346562376635376238343831613830303134323234323539323835323634323366326466643562222c2022736861323536223a202263633763646333396536643638303233363033613835643735626439333037633466343265376231343863656137323364383939386263633338303231313337227d2c20227072696f725f72756e5f626f756e646172792e7079223a207b226279746573223a2031383537372c20226769745f626c6f62223a202261346636343130303838656638396135666630343063383034653137653336313861343561656361222c2022736861323536223a202261633037303862386531343264356631636631643161336337376139353038373366343233623130383635363132666630323031643164666132393431313164227d2c202272756e5f73746167652e7079223a207b226279746573223a20353232302c20226769745f626c6f62223a202233373232633239656432626337386435663764356135383233396330613866383530303164393339222c2022736861323536223a202236623633366162666437343335623964623666333462613837656337386264646139343762633732343338646232613862623366633933393261656135353337227d7d2c2022736369656e74696669635f6576616c756174696f6e73223a20302c2022736f757263655f6469726563746f7279223a20222f686f6d652f7169616e2d71692f486570746152756e74696d655461736b732f7066742d636f76617269616e63652d686561642d306266382d32303236313232322d76312f736f757263655f7632222c2022736f757263655f6d6f64756c65735f696d706f72746564223a20307d0a",
+          "eof": true,
+          "next_offset": 2441,
+          "offset": 0,
+          "size": 2441,
+          "text": "{\"all_files_readback_equal\": true, \"files\": {\"PROTOCOL.json\": {\"bytes\": 10672, \"git_blob\": \"473dad0b6d18451e7ff11354c65596ae985ac7e9\", \"sha256\": \"ce019afef9e29cdff468394a04ad4eac379c2e829e23fdee49c0857f98857b50\"}, \"README_ZH.md\": {\"bytes\": 4876, \"git_blob\": \"0ae595db125589ef23701b559fd8b44afa885018\", \"sha256\": \"f606da00e0914e577bb89ff03f92da5f605d8151ea49793b94c68747f4d84d74\"}, \"STATIC_VALIDATION.json\": {\"bytes\": 2279, \"git_blob\": \"be66eae58a9fbea3ce5353f5c0524cadea930512\", \"sha256\": \"c90c8b4b17ffe7fb1fc1ae60e4b05dc30e03d3a5f116f23c63763d1f410b753a\"}, \"boundary_core.py\": {\"bytes\": 5702, \"git_blob\": \"3ef2e8e7997d6296aeb8b47405ee3e4d5a6fef04\", \"sha256\": \"9c23334a965917d262177e8c088c3c63e63fb5b8940ec2045b282ebd8f68d41d\"}, \"build_candidate.py\": {\"bytes\": 20190, \"git_blob\": \"17106fdb26caddb1bcd8090a73e91acaf468f1f2\", \"sha256\": \"805441e358eaba31469e0ea00f2498389399b014ef31d9e3e63f74a96c052fa7\"}, \"data_model.py\": {\"bytes\": 5843, \"git_blob\": \"cab7de70b1cdaf0e6407012731d3eedbf4c02e78\", \"sha256\": \"523a3b71faf623c9170f729d2321ba9a9321f04e9441d32653b3dd1708b02c91\"}, \"evaluate_fresh.py\": {\"bytes\": 13177, \"git_blob\": \"111f1c967a2beae1e352af3849c103fd63bbf505\", \"sha256\": \"3a22d9e9879283c98223f732c183a96a91bd495a1b9282599d40c8be50fd5d14\"}, \"execution_support.py\": {\"bytes\": 11740, \"git_blob\": \"f8d048646cc3e356cb6fabfd9ae5e687bd5e31e1\", \"sha256\": \"e4b9c2e61cc0e733a2f800f68da4530edf16b3277c963f87048c689792a89969\"}, \"independent_checks.py\": {\"bytes\": 5173, \"git_blob\": \"f9fae98eef0dc0e2a2c4aead93939982bcb1210b\", \"sha256\": \"700e6c419dd07e0775666b146ab84cb552ddde364a3d35bd48b8d239615d54ef\"}, \"launch_stage.py\": {\"bytes\": 6184, \"git_blob\": \"d384209d6e68cde700ea28a7009365f9f6199356\", \"sha256\": \"0311e73e29f2b4e890e935c5b95da060f433b71add7fcec22de05cb2c8f37237\"}, \"metric_core.py\": {\"bytes\": 6897, \"git_blob\": \"74eb7f57b8481a8001422425928526423f2dfd5b\", \"sha256\": \"cc7cdc39e6d68023603a85d75bd9307c4f42e7b148cea723d8998bcc38021137\"}, \"prior_run_boundary.py\": {\"bytes\": 18577, \"git_blob\": \"a4f6410088ef89a5ff040c804e17e3618a45aeca\", \"sha256\": \"ac0708b8e142d5f1cf1d1a3c77a950873f423b10865612ff0201d1dfa294111d\"}, \"run_stage.py\": {\"bytes\": 5220, \"git_blob\": \"3722c29ed2bc78d5f7d5a58239c0a8f85001d939\", \"sha256\": \"6b636abfd7435b9db6f34ba87ec78bdda947bc72438db2a8bb3fc9392aea5537\"}}, \"scientific_evaluations\": 0, \"source_directory\": \"/home/qian-qi/HeptaRuntimeTasks/pft-covariance-head-0bf8-20261222-v1/source_v2\", \"source_modules_imported\": 0}\n"
+        }
+      }
+    },
+    "exact_files": {
+      "PROTOCOL.json": {
+        "bytes": 10672,
+        "git_blob": "473dad0b6d18451e7ff11354c65596ae985ac7e9",
+        "sha256": "ce019afef9e29cdff468394a04ad4eac379c2e829e23fdee49c0857f98857b50"
+      },
+      "README_ZH.md": {
+        "bytes": 4876,
+        "git_blob": "0ae595db125589ef23701b559fd8b44afa885018",
+        "sha256": "f606da00e0914e577bb89ff03f92da5f605d8151ea49793b94c68747f4d84d74"
+      },
+      "STATIC_VALIDATION.json": {
+        "bytes": 2279,
+        "git_blob": "be66eae58a9fbea3ce5353f5c0524cadea930512",
+        "sha256": "c90c8b4b17ffe7fb1fc1ae60e4b05dc30e03d3a5f116f23c63763d1f410b753a"
+      },
+      "boundary_core.py": {
+        "bytes": 5702,
+        "git_blob": "3ef2e8e7997d6296aeb8b47405ee3e4d5a6fef04",
+        "sha256": "9c23334a965917d262177e8c088c3c63e63fb5b8940ec2045b282ebd8f68d41d"
+      },
+      "build_candidate.py": {
+        "bytes": 20190,
+        "git_blob": "17106fdb26caddb1bcd8090a73e91acaf468f1f2",
+        "sha256": "805441e358eaba31469e0ea00f2498389399b014ef31d9e3e63f74a96c052fa7"
+      },
+      "data_model.py": {
+        "bytes": 5843,
+        "git_blob": "cab7de70b1cdaf0e6407012731d3eedbf4c02e78",
+        "sha256": "523a3b71faf623c9170f729d2321ba9a9321f04e9441d32653b3dd1708b02c91"
+      },
+      "evaluate_fresh.py": {
+        "bytes": 13177,
+        "git_blob": "111f1c967a2beae1e352af3849c103fd63bbf505",
+        "sha256": "3a22d9e9879283c98223f732c183a96a91bd495a1b9282599d40c8be50fd5d14"
+      },
+      "execution_support.py": {
+        "bytes": 11740,
+        "git_blob": "f8d048646cc3e356cb6fabfd9ae5e687bd5e31e1",
+        "sha256": "e4b9c2e61cc0e733a2f800f68da4530edf16b3277c963f87048c689792a89969"
+      },
+      "independent_checks.py": {
+        "bytes": 5173,
+        "git_blob": "f9fae98eef0dc0e2a2c4aead93939982bcb1210b",
+        "sha256": "700e6c419dd07e0775666b146ab84cb552ddde364a3d35bd48b8d239615d54ef"
+      },
+      "launch_stage.py": {
+        "bytes": 6184,
+        "git_blob": "d384209d6e68cde700ea28a7009365f9f6199356",
+        "sha256": "0311e73e29f2b4e890e935c5b95da060f433b71add7fcec22de05cb2c8f37237"
+      },
+      "metric_core.py": {
+        "bytes": 6897,
+        "git_blob": "74eb7f57b8481a8001422425928526423f2dfd5b",
+        "sha256": "cc7cdc39e6d68023603a85d75bd9307c4f42e7b148cea723d8998bcc38021137"
+      },
+      "prior_run_boundary.py": {
+        "bytes": 18577,
+        "git_blob": "a4f6410088ef89a5ff040c804e17e3618a45aeca",
+        "sha256": "ac0708b8e142d5f1cf1d1a3c77a950873f423b10865612ff0201d1dfa294111d"
+      },
+      "run_stage.py": {
+        "bytes": 5220,
+        "git_blob": "3722c29ed2bc78d5f7d5a58239c0a8f85001d939",
+        "sha256": "6b636abfd7435b9db6f34ba87ec78bdda947bc72438db2a8bb3fc9392aea5537"
+      }
+    }
+  }
+}

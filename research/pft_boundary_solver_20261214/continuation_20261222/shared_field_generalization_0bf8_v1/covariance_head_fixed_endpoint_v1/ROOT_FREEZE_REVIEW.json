@@ -1,0 +1,16 @@
+{
+  "schema": "pft.fixed_endpoint_covariance_head.root-freeze-review.v1",
+  "reviewed": "Full numerical core and independent KKT; construction runner; evaluation driver; supervision/exception paths; data selection and public head helper; final protocol; preparation receipts.",
+  "independent_review_blob": "050216c52bb8b1d5af007439c55d73da8d54130e",
+  "last_revision": {
+    "old_build": "5650d5e386c88d3097697f14a4716ed1294cddbe",
+    "new_build": "17106fdb26caddb1bcd8090a73e91acaf468f1f2",
+    "change": "Only original AE reconstructed F32 consistency changes from np.array_equal to array_identity (dtype, shape, byte count and raw-byte SHA) equality. Numerical construction and thresholds unchanged.",
+    "protocol_only_changed_key": "source_sha256.build_candidate.py"
+  },
+  "protocol_sha256": "ce019afef9e29cdff468394a04ad4eac379c2e829e23fdee49c0857f98857b50",
+  "authorized_first_stage": "One construct stage only; no validation file read. Actual AQ head, factors, provenance and results must be committed before a separate evaluation binding.",
+  "conditional_counts": "Expected counts in independent static review are predictions, not observations.",
+  "resources": "2 CPU cgroup, 4 GiB, native timeout300s, one construction attempt; frozen supervisor child270s.",
+  "claims_not_established_by_source": "No unseen CE improvement, training acceleration, original full-model identification or interval proof."
+}
