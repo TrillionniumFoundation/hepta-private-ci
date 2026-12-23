@@ -1,0 +1,49 @@
+{
+  "disposition": "mathematical review passes with the explicit ideal-real, threshold-branch-real and F32 distinctions",
+  "document": {
+    "bytes": 22683,
+    "sha256": "93812a7ed11873deaa0ba927f29a42c50e7739a42a655d83eedeb48f5156064d"
+  },
+  "official_API_source": "https://docs.pytorch.org/docs/2.14/generated/torch.nn.functional.softplus.html",
+  "review": {
+    "17_by17_Gram_smoothness_and_gauge_rank_padding": true,
+    "F32_Adam_and_global_NDU_not_covered": true,
+    "fixed_site_margin_feasibility_not_assumed_solved": true,
+    "full_337_lines_and_21_equations_read": true,
+    "new_model_execution_or_new_result_read_by_this_theory": false,
+    "projected_gradient_and_variable_clipped_gradient_bounds_checked": true,
+    "ridge_distinct_objective_and_box_projection_counterexample_checked": true,
+    "same_fixed_ideal_objective_matrix_gradient_and_Hessian_PSD": true,
+    "scientific_sources_or_32_step_protocol_changed": false,
+    "softmax_covariance_spectral_half_bound": true,
+    "threshold20_downward_jump_and_feature_box_reachability_checked": true,
+    "uniform_single_margin_delta20_and_bidirectional_infimum_bridge_checked": true
+  },
+  "schema": "fixed-head-convexity-root-math-review-v1",
+  "source_pins": {
+    "IMPLEMENTATION_SOURCE_MANIFEST.json": {
+      "bytes": 2176,
+      "sha256": "52b121eb7d8b556dbd6a6c9a1af296f8376caedaddc53f0d7ad2cb534fc36f0e"
+    },
+    "IMPLEMENTATION_SPEC.json": {
+      "bytes": 3967,
+      "sha256": "2a57301a430bea579746555765323a69ecc9a7f0b7e5703d9c16d6b60d9be6c7"
+    },
+    "proposal_constraints.py": {
+      "bytes": 14239,
+      "sha256": "2fe4f0a2eb755be4d1591d56d63f90a305eb76883f210ca4e6dcc94dd6d59c82"
+    },
+    "proposal_numerics.py": {
+      "bytes": 8622,
+      "sha256": "0d67355e10cc9e9303f873ccb7b4c206554273ca2d6b58e5df0e7ea1c30986e3"
+    },
+    "proposal_sites.py": {
+      "bytes": 6063,
+      "sha256": "106d42de7407dc49d6206911833384184bb2d2c22ff9ead3f3da160da9134a54"
+    },
+    "proposal_training.py": {
+      "bytes": 7514,
+      "sha256": "0ac42e85c12271e3893a758d4e5227ad93832c283f1f3f2f01df9754a7f03e77"
+    }
+  }
+}
