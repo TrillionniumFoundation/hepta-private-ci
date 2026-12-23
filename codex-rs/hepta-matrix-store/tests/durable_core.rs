@@ -51,6 +51,22 @@ fn layout(temp: &TempDir, agent_id: &AgentId) -> TestResult<HeptaAgentLayout> {
     Ok(HeptaFleetRoot::parse(canonical)?.layout().agent(agent_id))
 }
 
+#[tokio::test]
+async fn open_rejects_non_regular_path_in_database_family_without_initializing() -> TestResult {
+    let temp = TempDir::new()?;
+    let layout = layout(&temp, &agent(FIRST_AGENT)?)?;
+    fs::create_dir_all(layout.matrix_root())?;
+    let journal = layout.matrix_root().join("matrix_1.sqlite3-journal");
+    fs::create_dir(&journal)?;
+    assert!(matches!(
+        MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await,
+        Err(MatrixDurableError::AccessDenied)
+    ));
+    assert!(journal.is_dir());
+    assert_eq!(fs::read_dir(layout.matrix_root())?.count(), 1);
+    Ok(())
+}
+
 fn room(value: &str) -> TestResult<MatrixRoomId> {
     Ok(MatrixRoomId::parse(value)?)
 }
