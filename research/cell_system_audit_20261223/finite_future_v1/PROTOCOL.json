@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.finite-future.reference.protocol.v1",
+  "status": "fixed_before_exact_qualification",
+  "purpose": "Exact bounded reference for finite closed-loop information planning; no scale-observer adaptation or new development",
+  "future_steps": [0, 1, 2],
+  "immediate_cost": "memory_error + (167772/16777216)*projected_mem_calls/5",
+  "memory": "paired first/latest; WRITE preserves valid first and updates latest; RESET clears; calls HOLD=2, WRITE=4 or 5 when empty, RESET=4",
+  "belief": "Full finite distribution over hidden tag and ideal memory, exact Fraction; not a seven-moment sufficiency claim",
+  "world": "Declared passive finite kernel; action does not affect future world observations or payloads",
+  "information": "Future policies receive visible observation/payload histories only. Same visible branches merge before minimum. No actual future trace or hidden event is supplied",
+  "tie_order": ["HOLD", "WRITE", "RESET"],
+  "default_discount": "1",
+  "limits": {"hidden_tags": 8, "model_edges": 64, "posterior_atoms": 128, "observation_symbols": 16, "payload_scale_max": 2048, "decision_nodes": 100000, "work_units": 1000000, "exact_scalar_bits": 4096},
+  "qualification": "Independent literal MEM loss/transitions; enumerate exogenous latent paths and all deterministic visible-history policy trees, compare every root action with exact fractions at h=0,1,2; h=0 moment-risk and zero-discount reduction",
+  "fixtures": ["observable preservation option", "same model without distinguishing information", "shared hidden mode with HOLD/WRITE/RESET"],
+  "held_out_world_runs": 0,
+  "training_reads": 0,
+  "new_D_runs": 0,
+  "scientific_E_runs": 0,
+  "native_calls": 0,
+  "next_D": "Blocked until a separate scale-observer adapter/protocol and independent review are frozen; do not tune this reference on observed D losses"
+}
