@@ -266,8 +266,7 @@ fn evaluate(
     for tilted_weight in &tilted_weights {
         bytes.extend_from_slice(&tilted_weight.to_bits().to_be_bytes());
     }
-    checkpoint(control, 3 * atom_count)?;
-    Ok(JointEntropicEstimateV1 {
+    finish_estimate(control, 3 * atom_count, || JointEntropicEstimateV1 {
         scheme: SCHEME,
         source: prediction,
         target_id: target.id.clone(),
@@ -282,6 +281,18 @@ fn evaluate(
         output_digest: Digest32::of_bytes(&bytes),
         authority: AuthorityPosture::DENY_ALL,
     })
+}
+
+fn finish_estimate(
+    control: Option<&WorkControlV1>,
+    completed: usize,
+    finish: impl FnOnce() -> JointEntropicEstimateV1,
+) -> Result<JointEntropicEstimateV1, JointEntropicError> {
+    // Include output allocation and digest construction in the final host check.
+    // This remains cooperative: it does not preempt a blocking operation.
+    let estimate = finish();
+    checkpoint(control, completed)?;
+    Ok(estimate)
 }
 
 fn finite(value: f64, stage: &'static str) -> Result<f64, JointEntropicError> {
