@@ -1,0 +1,52 @@
+hia-asm.v1 hepta.hia.program.v1 pft_q32_merge_0bf8_v1
+fn merge_q32(b:i64,g0:i64,g1:i64) -> (i64) effects(trap) entry(entry)
+block entry(b:i64,g0:i64,g1:i64)
+  bmin:i64 = const() {"value":-8589934592}
+  bmax:i64 = const() {"value":8589934592}
+  gmin:i64 = const() {"value":-4294967296}
+  gmax:i64 = const() {"value":4294967296}
+  badblo:bool = compare.lt(b,bmin)
+  badbhi:bool = compare.gt(b,bmax)
+  badg0lo:bool = compare.lt(g0,gmin)
+  badg0hi:bool = compare.gt(g0,gmax)
+  badg1lo:bool = compare.lt(g1,gmin)
+  badg1hi:bool = compare.gt(g1,gmax)
+  badb:bool = bool.or(badblo,badbhi)
+  badg0:bool = bool.or(badg0lo,badg0hi)
+  badg1:bool = bool.or(badg1lo,badg1hi)
+  badg:bool = bool.or(badg0,badg1)
+  invalid:bool = bool.or(badb,badg)
+  branch invalid invalid_input() gradient_check(b,g0,g1)
+block gradient_check(bc:i64,gc0:i64,gc1:i64)
+  lower:i64 = const() {"value":-5368709122}
+  upper:i64 = const() {"value":5368709122}
+  total_data:i64 = int.add.checked(gc0,gc1)
+  low:bool = compare.lt(total_data,lower)
+  high:bool = compare.gt(total_data,upper)
+  badtotal:bool = bool.or(low,high)
+  branch badtotal invalid_input() merge(bc,gc0,gc1)
+block merge(bv:i64,v0:i64,v1:i64)
+  zero:i64 = const() {"value":0}
+  first:i64 = int.add.checked(bv,v0)
+  total:i64 = int.add.checked(first,v1)
+  negative:bool = compare.lt(total,zero)
+  negated:i64 = int.neg.checked(total)
+  magnitude:i64 = select(negative,negated,total)
+  unsigned:u64 = int.cast(magnitude) {"mode":"checked"}
+  scale:u64 = const() {"value":4294967296}
+  step:u64 = const() {"value":2643056798}
+  whole:u64 = int.div.checked(unsigned,scale)
+  residue:u64 = int.rem.checked(unsigned,scale)
+  whole_product:u64 = int.mul.checked(whole,step)
+  residue_product:u64 = int.mul.checked(residue,step)
+  fractional:u64 = int.div.checked(residue_product,scale)
+  absolute_delta:u64 = int.add.checked(whole_product,fractional)
+  delta:i64 = int.cast(absolute_delta) {"mode":"checked"}
+  negative_delta:i64 = int.neg.checked(delta)
+  signed_delta:i64 = select(negative,negative_delta,delta)
+  next:i64 = int.sub.checked(bv,signed_delta)
+  ret(next)
+block invalid_input()
+  invalid_code:i64 = const() {"value":-9223372036854775808}
+  ret(invalid_code)
+end
