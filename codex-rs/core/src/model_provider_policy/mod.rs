@@ -8,6 +8,7 @@ mod lifecycle;
 mod memory;
 
 mod ephemeral_input;
+mod ephemeral_observer;
 
 // Registered before the HTTP/WS callsites so cancellation ownership can be
 // reviewed and tested independently.
@@ -32,6 +33,7 @@ pub(crate) use binding::canonical_sha256;
 pub(crate) use binding::prepare_model_provider_attempt;
 pub(crate) use binding::prepare_model_provider_policy;
 pub(crate) use ephemeral_input::resolve_ephemeral_model_input;
+pub(crate) use ephemeral_observer::compose_ephemeral_body_observer;
 pub(crate) use lifecycle::ModelProviderPolicyBegin;
 pub(crate) use lifecycle::active_model_provider_policies;
 pub(crate) use lifecycle::begin_active_model_provider_policy;

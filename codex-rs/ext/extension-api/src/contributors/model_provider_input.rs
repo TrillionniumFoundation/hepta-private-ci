@@ -1,7 +1,11 @@
 use std::path::Path;
+use std::sync::Arc;
+
+use codex_api::EncodedRequestBodyObserver;
 
 use crate::ExtensionData;
 
+use super::EphemeralModelInputFinalUseBinding;
 use super::ModelProviderPolicyError;
 use super::ModelProviderPolicyFuture;
 use super::ModelProviderRequestKind;
@@ -16,6 +20,9 @@ pub const EPHEMERAL_MODEL_INPUT_MAX_CONTENT_BYTES: u32 = 999;
 
 /// Absolute host ceiling for the proposal's conservative token claim.
 pub const EPHEMERAL_MODEL_INPUT_MAX_CONTENT_TOKENS: u32 = 999;
+
+/// Signed-Objective Memory context requires both a source guard and exact-byte observer.
+pub const EPHEMERAL_OBJECTIVE_MEMORY_CONTEXT_SOURCE: &str = "hepta_objective_memory_context_v1";
 
 const MAX_SOURCE_BYTES: usize = 64;
 
@@ -83,6 +90,15 @@ pub struct EphemeralModelInputContext<'a> {
 /// the finalized provider-policy lease is acquired and before transport entry.
 pub trait EphemeralModelInputFinalUseGuard: Send {
     fn revalidate(self: Box<Self>) -> ModelProviderPolicyFuture<'static, ()>;
+
+    /// Finalized host facts for the same admitted attempt. Existing guards keep
+    /// their original behavior; sources requiring a typed proof override this.
+    fn revalidate_for_provider_attempt(
+        self: Box<Self>,
+        _binding: EphemeralModelInputFinalUseBinding,
+    ) -> ModelProviderPolicyFuture<'static, ()> {
+        self.revalidate()
+    }
 }
 
 /// Bounded raw domain content proposed for exactly one physical send.
@@ -102,6 +118,7 @@ pub struct EphemeralModelInputProposal {
     content: String,
     claimed_token_count: u32,
     final_use_guard: Option<Box<dyn EphemeralModelInputFinalUseGuard>>,
+    encoded_body_observer: Option<Arc<dyn EncodedRequestBodyObserver>>,
 }
 
 impl EphemeralModelInputProposal {
@@ -143,6 +160,7 @@ impl EphemeralModelInputProposal {
             content,
             claimed_token_count,
             final_use_guard: None,
+            encoded_body_observer: None,
         })
     }
 
@@ -189,6 +207,28 @@ impl EphemeralModelInputProposal {
     ) -> Self {
         self.final_use_guard = Some(guard);
         self
+    }
+
+    /// Bind the exact observer belonging to this proposal. Core carries it into
+    /// this physical request's encoding and terminal callbacks, alongside any
+    /// independently installed session observer. It cannot authorize a send.
+    pub fn with_encoded_body_observer(
+        mut self,
+        observer: Arc<dyn EncodedRequestBodyObserver>,
+    ) -> Self {
+        self.encoded_body_observer = Some(observer);
+        self
+    }
+
+    /// Core consumes the source's raw bytes and both mandatory final-use gates.
+    pub fn into_attempt_parts(
+        self,
+    ) -> (
+        String,
+        Option<Box<dyn EphemeralModelInputFinalUseGuard>>,
+        Option<Arc<dyn EncodedRequestBodyObserver>>,
+    ) {
+        (self.content, self.final_use_guard, self.encoded_body_observer)
     }
 
     /// Consumes the one-shot proposal and releases raw content plus its final-use fence to Core.

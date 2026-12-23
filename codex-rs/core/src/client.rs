@@ -145,6 +145,7 @@ use crate::model_provider_policy::prepare_model_provider_attempt;
 use crate::model_provider_policy::prepare_model_provider_policy;
 use crate::model_provider_policy::provider_websocket_wire_payload;
 use crate::model_provider_policy::resolve_ephemeral_model_input;
+use crate::model_provider_policy::compose_ephemeral_body_observer;
 use crate::model_provider_policy::responses_lite_from_http_header;
 use crate::model_provider_policy::responses_lite_from_ws_metadata;
 use crate::responses_metadata::CodexResponsesMetadata;
@@ -1982,6 +1983,7 @@ impl ModelClientSession {
             let mut effective_request = None;
             let mut has_ephemeral_input = false;
             let mut ephemeral_final_use_guard = None;
+            let mut ephemeral_final_use_binding = None;
             let mut recovery_checkpoint_authorized = false;
             let mut admitted_provider_attempt = if let Some((context, active_policies)) =
                 provider_policy_context
@@ -2038,8 +2040,13 @@ impl ModelClientSession {
                     .require_same_observation(&attached_configuration)
                     .map_err(model_provider_policy_error)?;
                 let ephemeral_binding = ephemeral_input.map(|prepared| {
-                    let (item, binding, final_use_guard) = prepared.into_parts();
+                    let (item, binding, final_use_guard, observer) = prepared.into_parts();
                     ephemeral_final_use_guard = final_use_guard;
+                    if let Some(observer) = observer {
+                        options.encoded_body_observer = Some(compose_ephemeral_body_observer(
+                            options.encoded_body_observer.take(), observer,
+                        ));
+                    }
                     let request = effective_request.get_or_insert_with(|| request.clone());
                     request.prompt_cache_key = None;
                     request.store = false;
@@ -2084,6 +2091,13 @@ impl ModelClientSession {
                         }
                     }
                     recovery_checkpoint_authorized = true;
+                }
+                if ephemeral_final_use_guard.is_some() {
+                    ephemeral_final_use_binding = Some(
+                        codex_extension_api::EphemeralModelInputFinalUseBinding::from(
+                            &prepared.invocation_input(context),
+                        ),
+                    );
                 }
                 match begin_active_model_provider_policy(
                     active_policies,
@@ -2157,12 +2171,13 @@ impl ModelClientSession {
                     }
                 }
             }
-            if self.encoded_request_body_observer.is_some() && admitted_provider_attempt.is_none() {
+            if options.encoded_body_observer.is_some() && admitted_provider_attempt.is_none() {
                 return Err(CodexErr::Fatal(
                     "exact encoded request observation requires an admitted provider-policy attempt"
                         .to_string(),
                 ));
             }
+            let attempt_encoded_body_observer = options.encoded_body_observer.clone();
             let inference_trace_attempt = inference_trace.start_attempt();
             inference_trace_attempt.add_request_headers(&mut options.extra_headers);
             inference_trace_attempt.record_started(&request);
@@ -2187,7 +2202,13 @@ impl ModelClientSession {
                 client
             };
             if let Some(guard) = ephemeral_final_use_guard.take()
-                && let Err(error) = guard.revalidate().await
+                && let Err(error) = match ephemeral_final_use_binding.take() {
+                    Some(binding) => guard.revalidate_for_provider_attempt(binding).await,
+                    None => Err(ModelProviderPolicyError::new(
+                        "ephemeral_final_use_binding_missing",
+                        "final-use guard lost its admitted physical invocation",
+                    )),
+                }
             {
                 if let Some(attempt) = admitted_provider_attempt.take()
                     && let Err(terminal_error) = attempt
@@ -2242,7 +2263,7 @@ impl ModelClientSession {
                             .take()
                             .map(AdmittedProviderAttempt::into_owner),
                         has_ephemeral_input,
-                        self.encoded_request_body_observer.clone(),
+                        attempt_encoded_body_observer,
                     );
                     return Ok(stream);
                 }
