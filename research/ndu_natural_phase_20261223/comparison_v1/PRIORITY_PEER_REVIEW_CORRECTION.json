@@ -1,0 +1,56 @@
+{
+  "schema": "natural-comparison-priority-peer-correction-v1",
+  "reviewer": "repo_audit",
+  "status": "GO_SOURCE_ONLY_AFTER_ORIGINAL_PRIORITY_RESTORATION",
+  "governing_training_protocol": {
+    "path": "../TRAINING_PROTOCOL_DRAFT.json",
+    "bytes": 8861,
+    "sha256": "f06f51c9e1951b0966ce07bf1d4f5cf0a72a4cb1f7dcdad4e5ede47e760a92d5",
+    "original_sole_primary": "final held-out serialized CE: phase_trainable minus phase_fixed",
+    "original_trainable_minus_plain_role": "secondary"
+  },
+  "prior_peer": {
+    "path": "SOURCE_PEER_REVIEW_REPO_AUDIT.json",
+    "sha256": "20c76adfc5b72c4df99719561c30b78dc3631706431d9e1f7ab4a6ee09c2b32e",
+    "historical_source_manifest_sha256": "82e45dde3bcb80d6b791a4d910c3501f8c42a7eb8d34137335b67d33c173ac7e",
+    "original_bytes_unchanged": true
+  },
+  "acknowledged_review_omission": {
+    "detected_by": "root",
+    "error": "The earlier peer review checked role consistency within the new comparison protocol but missed inheritance from the original training draft. The new protocol incorrectly promoted trainable-minus-plain from secondary to primary.",
+    "consequence": "The earlier GO and its statement about role consistency did not justify or validate this priority upgrade.",
+    "correction": "Restore the original sole primary trainable-minus-fixed. Retain trainable-minus-plain as secondary and retain all six fixed comparisons."
+  },
+  "corrected_identity": {
+    "source_manifest_sha256": "4272cb91d28b1b8f84d853fa0c6d8833d9d01c23e9a8218059ca39fbafe33758",
+    "protocol_sha256": "7dd4392ef89a822d9197bf47f611100c292e29f65833fe327259f541480007d8",
+    "root_restoration_receipt_sha256": "8d17b70ec6c0429df9a85ac39cafbbf76a42ae086aea4e0618d09da6f1a66751"
+  },
+  "independently_checked_static_diff": {
+    "four_old_complete_files_retained_and_SHA_verified": true,
+    "protocol_change": "Only the first fixed comparison role changes from primary to secondary.",
+    "qualifier_change": "Only the first expected role label changes to secondary.",
+    "document_change": "Only the corresponding first table row changes from primary to secondary.",
+    "three_comparison_implementation_sources_unchanged": true,
+    "original_draft_analysis_matches_restoration_record": true,
+    "unique_primary": "final_phase_trainable_minus_phase_fixed",
+    "six_directions_order_and_inclusion_unchanged": true,
+    "numerical_formulas_Q32_bounds_and_thresholds_unchanged": true,
+    "within_arm_role": "A descriptive subcategory of the secondary within-arm analyses in the original draft."
+  },
+  "qualification_history": {
+    "original_receipt_sha256": "19aa69507be66dc47884207cb88b8739de387a63f8a6af21f4667aac12487f9b",
+    "original_19_case_receipt_unchanged": true,
+    "tests_rerun": false,
+    "corrected_version_has_new_execution_receipt": false
+  },
+  "scope": {
+    "source_and_static_byte_comparison_only": true,
+    "candidate_or_producer_imported": false,
+    "actual_or_synthetic_experiments_executed": false,
+    "real_bank_or_natural_results_read": false,
+    "reader_core_transport_or_old_peer_modified": false,
+    "operational_status": "Root reports only a zero-update train-only pilot and no evaluation at correction time; this review did not independently read runtime or outcome artifacts."
+  },
+  "conclusion": "The restored role metadata now agrees with the original analysis. Read the historical peer receipt together with this correction; source-level approval does not claim new test execution or authorize formal science."
+}
