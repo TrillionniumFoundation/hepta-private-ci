@@ -60,6 +60,7 @@ mod current;
 mod recovery;
 use recovery::CanonicalRecoveryDraft;
 use recovery::CanonicalRunCheckpoint;
+pub(crate) use recovery::CanonicalProviderRecovery;
 
 pub use compilation::AgentdCurrentPromptCompilationV1;
 pub use compilation::AgentdCurrentPromptContextV1;
@@ -1065,7 +1066,7 @@ fn stored_state(state: &PromptRuntimeState) -> StoredPromptRuntimeState {
 fn restore_state(
     stored: StoredPromptRuntimeState,
 ) -> Result<PromptRuntimeState, AgentdPromptRuntimeError> {
-    if !matches!(stored.schema, PROMPT_RUNTIME_SCHEMA | recovery::CANONICAL_RUNTIME_SCHEMA)
+    if !matches!(stored.schema, PROMPT_RUNTIME_SCHEMA | recovery::LEGACY_CANONICAL_RUNTIME_SCHEMA | recovery::CANONICAL_RUNTIME_SCHEMA)
         || (stored.schema == PROMPT_RUNTIME_SCHEMA && !stored.canonical_runs.is_empty())
         || stored.canonical_runs.len() > recovery::MAX_CANONICAL_CHECKPOINTS
         || stored.staged.len() > MAX_STAGED_TURNS
@@ -1075,7 +1076,7 @@ fn restore_state(
         return Err(AgentdPromptRuntimeError::CorruptState);
     }
     let mut state = PromptRuntimeState::default();
-    state.canonical_schema = stored.schema == recovery::CANONICAL_RUNTIME_SCHEMA;
+    state.canonical_schema = stored.schema != PROMPT_RUNTIME_SCHEMA;
     for checkpoint in stored.canonical_runs {
         if state.canonical_runs.insert(checkpoint.key(), checkpoint).is_some() {
             return Err(AgentdPromptRuntimeError::CorruptState);

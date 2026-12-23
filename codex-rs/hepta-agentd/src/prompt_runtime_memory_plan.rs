@@ -380,7 +380,7 @@ impl PromptContextObservation {
             .owner
             .upgrade()
             .ok_or_else(|| rejected("original Prompt owner retired"))?;
-        let recovery = CanonicalRecoveryDraft::new(&plan.record, &plan.publication, prepared, attached)
+        let recovery = CanonicalRecoveryDraft::new(&plan.record, &plan.publication, prepared, attached, &plan.provider_id)
             .map_err(AgentdPromptPipelineError::Stage)?;
         let disposition = self.source.stage_for_prepared_with_recovery(
             prepared, thread, turn, &plan.model, Some(recovery),
