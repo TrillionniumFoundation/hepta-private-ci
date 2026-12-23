@@ -1,5 +1,8 @@
 //! Bounded MP1 TSV transport for the separately versioned research owner.
 
+#[path = "modality_portfolio_cost_protocol.rs"]
+mod cost_protocol;
+
 use std::io;
 use std::io::BufRead;
 use std::io::Read;
@@ -114,6 +117,9 @@ fn command(current: &mut Option<SessionV1>, fields: &[&str]) -> Result<String, P
         return Ok(result);
     }
     let owner = current.as_mut().ok_or(PortfolioError::InvalidProtocol)?;
+    if ["COSTS", "UNKNOWN", "CHECKPOINT", "RESTORE"].contains(&fields[1]) {
+        return cost_protocol::command(owner, fields);
+    }
     match (fields[1], fields.len()) {
         ("CHOOSE", 20) => {
             let entries = fields[5..]
