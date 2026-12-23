@@ -4,6 +4,8 @@
 
 use std::fs::File;
 
+use codex_hepta_agentd::AgentdCellParameterErrorV1;
+use codex_hepta_agentd::AgentdCellParameterReaderV1;
 use codex_hepta_agentd::AgentdCellScoringPortV1;
 use codex_hepta_agentd::AgentdCellStageCompletionV1;
 use codex_hepta_agentd::AgentdCellStageExecutionV1;
@@ -66,6 +68,7 @@ pub struct AgentdSequenceCellStageV1<W: AnchorWitnessStore, K, S> {
     step: CellStepInputV1,
     clock_micros: K,
     scorer: S,
+    parameters: Option<AgentdCellParameterReaderV1>,
 }
 
 impl<W: AnchorWitnessStore, K, S> AgentdSequenceCellStageV1<W, K, S> {
@@ -132,7 +135,23 @@ impl<W: AnchorWitnessStore, K, S> AgentdSequenceCellStageV1<W, K, S> {
             step,
             clock_micros,
             scorer,
+            parameters: None,
         })
+    }
+
+    pub(crate) fn new_with_parameters(
+        owners: AgentdSequenceCellOwnersV1<W, K, S>,
+        parameters: AgentdCellParameterReaderV1,
+    ) -> Result<Self, CellSequenceBridgeErrorV1> {
+        if parameters.definition() != &owners.definition || parameters.scope() != &owners.step.scope
+        {
+            return Err(CellSequenceBridgeErrorV1::Cell(
+                CellExecutionError::ScopeMismatch,
+            ));
+        }
+        let mut stage = Self::new(owners)?;
+        stage.parameters = Some(parameters);
+        Ok(stage)
     }
 }
 
@@ -180,6 +199,7 @@ where
         let clock = &mut self.clock_micros;
         let attempt = &mut self.attempt_file;
         let resources = self.resources;
+        let parameters = &mut self.parameters;
         let receipt = execution.drive(async {
             let expired = now >= step.deadline_micros;
             let result = if expired {
@@ -188,6 +208,11 @@ where
                 match run.prepare_deferred_step(&reader, step.clone(), now) {
                     Ok(CellDeferredPreparationV1::Replayed(receipt)) => Ok(*receipt),
                     Ok(CellDeferredPreparationV1::Ready(prepared)) => {
+                        // Preparation is read-only. A failed original-owner
+                        // refresh consumes neither admission nor the attempt.
+                        if let Some(parameters) = parameters {
+                            parameters.require_current().map_err(parameter_failure)?;
+                        }
                         let attempt_file = attempt.take().ok_or_else(|| {
                             failure(
                                 "original Cell attempt already moved",
@@ -246,8 +271,20 @@ where
                 result => result.map_err(owner_failure),
             }
         })?;
+        // Pending/replayed work above uses the original readback even after a
+        // withdrawal. Preserve that receipt, but do not score stale parameters.
+        if let Some(parameters) = self.parameters.as_mut() {
+            parameters.require_current().map_err(parameter_failure)?;
+        }
         binding.finish(receipt, (self.clock_micros)(), &mut self.scorer)
     }
+}
+
+fn parameter_failure(error: AgentdCellParameterErrorV1) -> CanonicalPortFailureV1 {
+    failure(
+        &format!("original parameter owner: {error}"),
+        CanonicalPortFailureClassV1::Rejected,
+    )
 }
 
 fn owner_failure(error: CellSequenceBridgeErrorV1) -> CanonicalPortFailureV1 {

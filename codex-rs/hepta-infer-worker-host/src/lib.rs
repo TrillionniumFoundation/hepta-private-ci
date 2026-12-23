@@ -33,8 +33,11 @@ pub use agentd_sequence_cell_v1::AgentdSequenceCellOwnersV1;
 pub use agentd_sequence_cell_v1::AgentdSequenceCellStageV1;
 
 mod sequence_reader_provider_v1;
+pub use sequence_reader_provider_v1::AgentdSequenceParameterStageOwnersV1;
 pub use sequence_reader_provider_v1::CellSequenceReaderV1;
 pub use sequence_reader_provider_v1::CellSequenceReadoutV1;
+pub use sequence_reader_provider_v1::PreparedSequenceParameterCellV1;
+pub use sequence_reader_provider_v1::SequenceParameterErrorV1;
 pub use sequence_reader_provider_v1::SequenceProviderErrorV1;
 pub use sequence_reader_provider_v1::SequenceReaderDispatchV1;
 pub use sequence_reader_provider_v1::SequenceReaderHostConfigV1;

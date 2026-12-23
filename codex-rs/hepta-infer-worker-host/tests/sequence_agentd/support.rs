@@ -28,7 +28,7 @@ pub(super) type Owners = AgentdSequenceCellOwnersV1<
     support::Scorer,
 >;
 
-fn runtime() -> SequenceReaderRuntimeV1 {
+pub(super) fn runtime() -> SequenceReaderRuntimeV1 {
     static PROFILE: OnceLock<SequenceReaderRuntimeV1> = OnceLock::new();
     PROFILE
         .get_or_init(|| {
@@ -138,9 +138,13 @@ pub(super) fn owners(
     capture: Arc<Mutex<Vec<CellWitnessedCheckpointV1>>>,
 ) -> (Owners, SequenceReaderPlanContextV1) {
     let provider = provider(expiry);
+    let definition = definition(value, &provider);
+    owners_with_provider(path, value, expiry, previous, capture, provider, definition)
+}
+
+pub(super) fn definition(value: &Fixture, provider: &SequenceReaderProviderV1) -> CellDefinitionV1 {
     let readout = CellSequenceReadoutV1::new(5, 0).expect("scalar-axis profile");
-    let reader =
-        CellSequenceReaderV1::bind(&provider, readout.clone(), digest("source")).expect("reader");
+    let reader = CellSequenceReaderV1::bind(provider, readout, digest("source")).expect("reader");
     let mut definition = support::definition(value);
     let runtime = reader.runtime();
     definition.native.model_digest = reader.head_digest();
@@ -160,6 +164,21 @@ pub(super) fn owners(
     definition.max_input_bytes = 8192;
     definition.max_queue_age_micros = 1_000_000;
     definition.max_resident_bytes = 16 * 1024 * 1024 * 1024;
+    definition
+}
+
+pub(super) fn owners_with_provider(
+    path: &Path,
+    value: &Fixture,
+    expiry: u64,
+    previous: Option<&SequenceReaderPlanContextV1>,
+    capture: Arc<Mutex<Vec<CellWitnessedCheckpointV1>>>,
+    provider: SequenceReaderProviderV1,
+    definition: CellDefinitionV1,
+) -> (Owners, SequenceReaderPlanContextV1) {
+    let readout = CellSequenceReadoutV1::new(5, 0).expect("scalar-axis profile");
+    let reader =
+        CellSequenceReaderV1::bind(&provider, readout.clone(), digest("source")).expect("reader");
     let scope = CellScopeV1 {
         agent_id: id("agent.product"),
         cell_id: definition.cell_id.clone(),

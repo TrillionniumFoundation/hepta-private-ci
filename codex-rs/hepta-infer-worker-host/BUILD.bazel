@@ -1,5 +1,13 @@
 load("//:defs.bzl", "codex_rust_crate")
 
+exports_files(
+    [
+        "tests/sequence_agentd/support.rs",
+        "tests/sequence_agentd/issuer.rs",
+    ],
+    visibility = ["//codex-rs/hepta-agentd:__pkg__"],
+)
+
 codex_rust_crate(
     name = "hepta-infer-worker-host",
     compile_data = [
