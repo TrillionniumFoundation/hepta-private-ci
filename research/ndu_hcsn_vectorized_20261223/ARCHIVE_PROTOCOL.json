@@ -1,0 +1,13 @@
+{
+  "schema": "hepta.ndu.hcsn-vectorized.lossless-array-archive.v1",
+  "qualification_protocol_sha256": "73bbb0fb306533f41611148dbf82ec0bf87f4a529bcfc67f7aff7c3281c05976",
+  "logical_retention": "Every paired qualification field and every named case is indexed, including duplicate initial checkpoints, zero-step traces and failed comparisons. All timed final outputs and complete failed timed traces are retained; all timed trace field hashes and residual statistics are retained.",
+  "array_identity": "SHA256 of canonical sorted compact JSON {dtype: NumPy dtype.str, shape: integer list}, a newline, and C-order raw bytes. Object dtype is forbidden.",
+  "deduplication": "Identical complete array identities share one immutable object. Logical case/field references are never removed.",
+  "pair_encoding": "Reference objects are stored as raw bytes unless already present. A new candidate object of the same dtype and shape may be stored as bytewise XOR against its reference object. No floating subtraction, rounding, quantization, truncation, or tolerance-based deduplication is used.",
+  "index": "Each object records dtype, shape, encoding, base object when applicable, payload member, payload SHA256 and reconstructed raw SHA256. A candidate may only reference an object already stored, so dependency cycles cannot arise.",
+  "compression": "ZIP DEFLATE level 6 for each raw or XOR payload. The complete object index and every logical case mapping are included.",
+  "verification": "After writing, reconstruct every object and verify payload SHA256, raw SHA256, shape byte length and complete array identity before claiming successful retention.",
+  "resource_gate": "Measure the full archive after all frozen local qualification cases and complete retention. If it exceeds the chosen cloud output limit, report a resource blocker and choose sufficient resources before cloud dispatch. Never drop fields, cases, slow arms, failed arrays, or precision to fit a limit.",
+  "scope": "This storage supplement does not change the public qualification samples, tolerances, forward system, or benchmark design."
+}
