@@ -1,0 +1,1133 @@
+{
+  "schema": "hepta.hia.program.v6",
+  "module": "ndu_portfolio_integer_cfg",
+  "exports": [
+    "choose_output"
+  ],
+  "functions": [
+    {
+      "name": "choose_output",
+      "params": [
+        {
+          "name": "n0",
+          "type": "u32"
+        },
+        {
+          "name": "n1",
+          "type": "u32"
+        },
+        {
+          "name": "n2",
+          "type": "u32"
+        },
+        {
+          "name": "n3",
+          "type": "u32"
+        },
+        {
+          "name": "n4",
+          "type": "u32"
+        },
+        {
+          "name": "rank",
+          "type": "u32"
+        }
+      ],
+      "returns": [
+        "u32"
+      ],
+      "effects": [],
+      "entry": "entry",
+      "blocks": [
+        {
+          "id": "entry",
+          "params": [
+            {
+              "name": "n0",
+              "type": "u32"
+            },
+            {
+              "name": "n1",
+              "type": "u32"
+            },
+            {
+              "name": "n2",
+              "type": "u32"
+            },
+            {
+              "name": "n3",
+              "type": "u32"
+            },
+            {
+              "name": "n4",
+              "type": "u32"
+            },
+            {
+              "name": "rank",
+              "type": "u32"
+            }
+          ],
+          "ops": [
+            {
+              "op": "int.cast",
+              "args": [
+                "n0"
+              ],
+              "out": [
+                {
+                  "name": "w0",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "n1"
+              ],
+              "out": [
+                {
+                  "name": "w1",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "n2"
+              ],
+              "out": [
+                {
+                  "name": "w2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "n3"
+              ],
+              "out": [
+                {
+                  "name": "w3",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "n4"
+              ],
+              "out": [
+                {
+                  "name": "w4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "int.cast",
+              "args": [
+                "rank"
+              ],
+              "out": [
+                {
+                  "name": "r",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "mode": "wrap"
+              }
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "w0",
+                "w1"
+              ],
+              "out": [
+                {
+                  "name": "s1",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "s1",
+                "w2"
+              ],
+              "out": [
+                {
+                  "name": "s2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "s2",
+                "w3"
+              ],
+              "out": [
+                {
+                  "name": "s3",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "s3",
+                "w4"
+              ],
+              "out": [
+                {
+                  "name": "mass",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "w0",
+                "w0"
+              ],
+              "out": [
+                {
+                  "name": "n0x2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "n0x2",
+                "n0x2"
+              ],
+              "out": [
+                {
+                  "name": "n0x4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "n0x4",
+                "n0x4"
+              ],
+              "out": [
+                {
+                  "name": "n0x8",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "n0x8",
+                "n0x8"
+              ],
+              "out": [
+                {
+                  "name": "n0x16",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "n0x16",
+                "mass"
+              ],
+              "out": [
+                {
+                  "name": "floor0",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "w1",
+                "w1"
+              ],
+              "out": [
+                {
+                  "name": "n1x2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "n1x2",
+                "n1x2"
+              ],
+              "out": [
+                {
+                  "name": "n1x4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "n1x4",
+                "n1x4"
+              ],
+              "out": [
+                {
+                  "name": "n1x8",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "n1x8",
+                "n1x8"
+              ],
+              "out": [
+                {
+                  "name": "n1x16",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "n1x16",
+                "mass"
+              ],
+              "out": [
+                {
+                  "name": "floor1",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "w2",
+                "w2"
+              ],
+              "out": [
+                {
+                  "name": "n2x2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "n2x2",
+                "n2x2"
+              ],
+              "out": [
+                {
+                  "name": "n2x4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "n2x4",
+                "n2x4"
+              ],
+              "out": [
+                {
+                  "name": "n2x8",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "n2x8",
+                "n2x8"
+              ],
+              "out": [
+                {
+                  "name": "n2x16",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "n2x16",
+                "mass"
+              ],
+              "out": [
+                {
+                  "name": "floor2",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "w3",
+                "w3"
+              ],
+              "out": [
+                {
+                  "name": "n3x2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "n3x2",
+                "n3x2"
+              ],
+              "out": [
+                {
+                  "name": "n3x4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "n3x4",
+                "n3x4"
+              ],
+              "out": [
+                {
+                  "name": "n3x8",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "n3x8",
+                "n3x8"
+              ],
+              "out": [
+                {
+                  "name": "n3x16",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "n3x16",
+                "mass"
+              ],
+              "out": [
+                {
+                  "name": "floor3",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "w4",
+                "w4"
+              ],
+              "out": [
+                {
+                  "name": "n4x2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "n4x2",
+                "n4x2"
+              ],
+              "out": [
+                {
+                  "name": "n4x4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "n4x4",
+                "n4x4"
+              ],
+              "out": [
+                {
+                  "name": "n4x8",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "n4x8",
+                "n4x8"
+              ],
+              "out": [
+                {
+                  "name": "n4x16",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "n4x16",
+                "mass"
+              ],
+              "out": [
+                {
+                  "name": "floor4",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "z64",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "mask",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 15
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "maxmass",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 4294967281
+              }
+            },
+            {
+              "op": "bit.and",
+              "args": [
+                "mass",
+                "mask"
+              ],
+              "out": [
+                {
+                  "name": "lowbits",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "lowbits",
+                "z64"
+              ],
+              "out": [
+                {
+                  "name": "divisible",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "mass",
+                "maxmass"
+              ],
+              "out": [
+                {
+                  "name": "bounded",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "r",
+                "mass"
+              ],
+              "out": [
+                {
+                  "name": "ranked",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "floor0",
+                "floor1"
+              ],
+              "out": [
+                {
+                  "name": "valid1",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "valid1",
+                "floor2"
+              ],
+              "out": [
+                {
+                  "name": "valid2",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "valid2",
+                "floor3"
+              ],
+              "out": [
+                {
+                  "name": "valid3",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "valid3",
+                "floor4"
+              ],
+              "out": [
+                {
+                  "name": "valid4",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "valid4",
+                "divisible"
+              ],
+              "out": [
+                {
+                  "name": "valid5",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "valid5",
+                "bounded"
+              ],
+              "out": [
+                {
+                  "name": "valid6",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "valid6",
+                "ranked"
+              ],
+              "out": [
+                {
+                  "name": "valid7",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "valid7",
+            "then": {
+              "target": "check0",
+              "args": [
+                "r",
+                "w0",
+                "s1",
+                "s2",
+                "s3"
+              ]
+            },
+            "else": {
+              "target": "return5",
+              "args": []
+            }
+          }
+        },
+        {
+          "id": "check0",
+          "params": [
+            {
+              "name": "r0",
+              "type": "u64"
+            },
+            {
+              "name": "t0_at_0",
+              "type": "u64"
+            },
+            {
+              "name": "t1_at_0",
+              "type": "u64"
+            },
+            {
+              "name": "t2_at_0",
+              "type": "u64"
+            },
+            {
+              "name": "t3_at_0",
+              "type": "u64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "compare.lt",
+              "args": [
+                "r0",
+                "t0_at_0"
+              ],
+              "out": [
+                {
+                  "name": "before0",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "before0",
+            "then": {
+              "target": "return0",
+              "args": []
+            },
+            "else": {
+              "target": "check1",
+              "args": [
+                "r0",
+                "t1_at_0",
+                "t2_at_0",
+                "t3_at_0"
+              ]
+            }
+          }
+        },
+        {
+          "id": "check1",
+          "params": [
+            {
+              "name": "r1",
+              "type": "u64"
+            },
+            {
+              "name": "t1_at_1",
+              "type": "u64"
+            },
+            {
+              "name": "t2_at_1",
+              "type": "u64"
+            },
+            {
+              "name": "t3_at_1",
+              "type": "u64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "compare.lt",
+              "args": [
+                "r1",
+                "t1_at_1"
+              ],
+              "out": [
+                {
+                  "name": "before1",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "before1",
+            "then": {
+              "target": "return1",
+              "args": []
+            },
+            "else": {
+              "target": "check2",
+              "args": [
+                "r1",
+                "t2_at_1",
+                "t3_at_1"
+              ]
+            }
+          }
+        },
+        {
+          "id": "check2",
+          "params": [
+            {
+              "name": "r2",
+              "type": "u64"
+            },
+            {
+              "name": "t2_at_2",
+              "type": "u64"
+            },
+            {
+              "name": "t3_at_2",
+              "type": "u64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "compare.lt",
+              "args": [
+                "r2",
+                "t2_at_2"
+              ],
+              "out": [
+                {
+                  "name": "before2",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "before2",
+            "then": {
+              "target": "return2",
+              "args": []
+            },
+            "else": {
+              "target": "check3",
+              "args": [
+                "r2",
+                "t3_at_2"
+              ]
+            }
+          }
+        },
+        {
+          "id": "check3",
+          "params": [
+            {
+              "name": "r3",
+              "type": "u64"
+            },
+            {
+              "name": "t3_at_3",
+              "type": "u64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "compare.lt",
+              "args": [
+                "r3",
+                "t3_at_3"
+              ],
+              "out": [
+                {
+                  "name": "before3",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "before3",
+            "then": {
+              "target": "return3",
+              "args": []
+            },
+            "else": {
+              "target": "return4",
+              "args": []
+            }
+          }
+        },
+        {
+          "id": "return0",
+          "params": [],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "action0",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "action0"
+            ]
+          }
+        },
+        {
+          "id": "return1",
+          "params": [],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "action1",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "action1"
+            ]
+          }
+        },
+        {
+          "id": "return2",
+          "params": [],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "action2",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "action2"
+            ]
+          }
+        },
+        {
+          "id": "return3",
+          "params": [],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "action3",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 3
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "action3"
+            ]
+          }
+        },
+        {
+          "id": "return4",
+          "params": [],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "action4",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 4
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "action4"
+            ]
+          }
+        },
+        {
+          "id": "return5",
+          "params": [],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "action5",
+                  "type": "u32"
+                }
+              ],
+              "attrs": {
+                "value": 5
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "action5"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

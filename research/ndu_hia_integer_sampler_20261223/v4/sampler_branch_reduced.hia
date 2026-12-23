@@ -1,0 +1,85 @@
+hia-asm.v1 hepta.hia.program.v6 ndu_portfolio_integer_cfg
+exports(choose_output)
+fn choose_output(n0:u32,n1:u32,n2:u32,n3:u32,n4:u32,rank:u32) -> (u32) effects() entry(entry)
+block entry(n0:u32,n1:u32,n2:u32,n3:u32,n4:u32,rank:u32)
+  w0:u64 = int.cast(n0) {"mode":"wrap"}
+  w1:u64 = int.cast(n1) {"mode":"wrap"}
+  w2:u64 = int.cast(n2) {"mode":"wrap"}
+  w3:u64 = int.cast(n3) {"mode":"wrap"}
+  w4:u64 = int.cast(n4) {"mode":"wrap"}
+  r:u64 = int.cast(rank) {"mode":"wrap"}
+  s1:u64 = int.add.wrap(w0,w1)
+  s2:u64 = int.add.wrap(s1,w2)
+  s3:u64 = int.add.wrap(s2,w3)
+  mass:u64 = int.add.wrap(s3,w4)
+  n0x2:u64 = int.add.wrap(w0,w0)
+  n0x4:u64 = int.add.wrap(n0x2,n0x2)
+  n0x8:u64 = int.add.wrap(n0x4,n0x4)
+  n0x16:u64 = int.add.wrap(n0x8,n0x8)
+  floor0:bool = compare.ge(n0x16,mass)
+  n1x2:u64 = int.add.wrap(w1,w1)
+  n1x4:u64 = int.add.wrap(n1x2,n1x2)
+  n1x8:u64 = int.add.wrap(n1x4,n1x4)
+  n1x16:u64 = int.add.wrap(n1x8,n1x8)
+  floor1:bool = compare.ge(n1x16,mass)
+  n2x2:u64 = int.add.wrap(w2,w2)
+  n2x4:u64 = int.add.wrap(n2x2,n2x2)
+  n2x8:u64 = int.add.wrap(n2x4,n2x4)
+  n2x16:u64 = int.add.wrap(n2x8,n2x8)
+  floor2:bool = compare.ge(n2x16,mass)
+  n3x2:u64 = int.add.wrap(w3,w3)
+  n3x4:u64 = int.add.wrap(n3x2,n3x2)
+  n3x8:u64 = int.add.wrap(n3x4,n3x4)
+  n3x16:u64 = int.add.wrap(n3x8,n3x8)
+  floor3:bool = compare.ge(n3x16,mass)
+  n4x2:u64 = int.add.wrap(w4,w4)
+  n4x4:u64 = int.add.wrap(n4x2,n4x2)
+  n4x8:u64 = int.add.wrap(n4x4,n4x4)
+  n4x16:u64 = int.add.wrap(n4x8,n4x8)
+  floor4:bool = compare.ge(n4x16,mass)
+  z64:u64 = const() {"value":0}
+  mask:u64 = const() {"value":15}
+  maxmass:u64 = const() {"value":4294967281}
+  lowbits:u64 = bit.and(mass,mask)
+  divisible:bool = compare.eq(lowbits,z64)
+  bounded:bool = compare.lt(mass,maxmass)
+  ranked:bool = compare.lt(r,mass)
+  valid1:bool = bool.and(floor0,floor1)
+  valid2:bool = bool.and(valid1,floor2)
+  valid3:bool = bool.and(valid2,floor3)
+  valid4:bool = bool.and(valid3,floor4)
+  valid5:bool = bool.and(valid4,divisible)
+  valid6:bool = bool.and(valid5,bounded)
+  valid7:bool = bool.and(valid6,ranked)
+  branch valid7 check0(r,w0,s1,s2,s3) return5()
+block check0(r0:u64,t0_at_0:u64,t1_at_0:u64,t2_at_0:u64,t3_at_0:u64)
+  before0:bool = compare.lt(r0,t0_at_0)
+  branch before0 return0() check1(r0,t1_at_0,t2_at_0,t3_at_0)
+block check1(r1:u64,t1_at_1:u64,t2_at_1:u64,t3_at_1:u64)
+  before1:bool = compare.lt(r1,t1_at_1)
+  branch before1 return1() check2(r1,t2_at_1,t3_at_1)
+block check2(r2:u64,t2_at_2:u64,t3_at_2:u64)
+  before2:bool = compare.lt(r2,t2_at_2)
+  branch before2 return2() check3(r2,t3_at_2)
+block check3(r3:u64,t3_at_3:u64)
+  before3:bool = compare.lt(r3,t3_at_3)
+  branch before3 return3() return4()
+block return0()
+  action0:u32 = const() {"value":0}
+  ret(action0)
+block return1()
+  action1:u32 = const() {"value":1}
+  ret(action1)
+block return2()
+  action2:u32 = const() {"value":2}
+  ret(action2)
+block return3()
+  action3:u32 = const() {"value":3}
+  ret(action3)
+block return4()
+  action4:u32 = const() {"value":4}
+  ret(action4)
+block return5()
+  action5:u32 = const() {"value":5}
+  ret(action5)
+end
