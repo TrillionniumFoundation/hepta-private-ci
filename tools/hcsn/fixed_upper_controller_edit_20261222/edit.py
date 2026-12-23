@@ -113,3 +113,32 @@ def verify_realization(network, edit):
         gbar=gbar.tolist(), inverse=np.asarray(resolvent).tolist(),
         scalar_inverse_calls=layer.scalar_solves_total-start, neural_vjp_calls=0,
         scope='specified state/input anchors; not a free-running task-improvement guarantee')
+
+def costs_for_next_boundaries(network, current_boundaries, desired_next_boundaries):
+    """Convert strictly reachable next physical boundaries to target costs.
+
+    The returned costs are anchors for realize(), with summaries computed from
+    the same old population states. No clipping or instantaneous reset of b is
+    performed. Finite controller drives require strictly interior targets.
+    """
+    current, desired = frozen(current_boundaries), frozen(desired_next_boundaries)
+    if current.ndim != 2 or len(current) < 1 or current.shape[1] != network.n or desired.shape != current.shape:
+        raise ValueError('matching nonempty boundary-anchor matrices required')
+    layer = network.controller
+    low = np.array([layer.inverse(m, k).boundary for m, k in zip(layer.models, layer.upper)])
+    high = np.array([layer.inverse(m, k).boundary for m, k in zip(layer.models, layer.lower)])
+    if np.any(current < low) or np.any(current > high):
+        raise ValueError('current boundaries are outside the invariant box')
+    alpha = np.array([cell.alpha for cell in network.cells])
+    reachable_low = (1-alpha)*current+alpha*low
+    reachable_high = (1-alpha)*current+alpha*high
+    if np.any(desired <= reachable_low) or np.any(desired >= reachable_high):
+        raise ValueError('desired next boundary is outside the strictly reachable interval')
+    target = (desired-(1-alpha)*current)/alpha
+    if np.any(target <= low) or np.any(target >= high):
+        raise ValueError('desired next boundary is outside the strictly reachable interval')
+    costs = np.array([[model.fields(float(boundary)).cost for model, boundary in zip(layer.models, row)]
+                      for row in target])
+    if np.any(costs <= layer.lower) or np.any(costs >= layer.upper):
+        raise ArithmeticError('target cost is unresolved inside its strict numerical box')
+    return frozen(costs)
