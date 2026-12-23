@@ -1,0 +1,90 @@
+{
+  "current_action": "Read existing authoritative terminal and durable log plus exact result.json; no dispatch or retry.",
+  "decoder_runtime": {
+    "av": "19.1.0",
+    "ffmpeg_libraries": {
+      "libavcodec": [
+        63,
+        24,
+        100
+      ],
+      "libavdevice": [
+        63,
+        5,
+        100
+      ],
+      "libavfilter": [
+        12,
+        8,
+        100
+      ],
+      "libavformat": [
+        63,
+        16,
+        100
+      ],
+      "libavutil": [
+        61,
+        19,
+        100
+      ],
+      "libswresample": [
+        7,
+        6,
+        100
+      ],
+      "libswscale": [
+        10,
+        5,
+        100
+      ]
+    },
+    "numpy": "2.4.6",
+    "pillow": "13.0.0"
+  },
+  "failure_location": {
+    "expression": "[str(s.type) for s in chosen.side_data]",
+    "file": "epic_media_windows.py",
+    "function": "video_pixels",
+    "line": 107
+  },
+  "historical_job_id": "1a28cab7734-774e-765c",
+  "original_prepare_sha256": "e7127660ebcacf0269cb15bfc654613e4bfc4dab8bcf4348613bb1373bb036e3",
+  "original_result_bytes": 6328,
+  "original_result_sha256": "0e0c71c17b91a6c0884c8f2c52e0bd0f8ecbd3a33dad82ad05ed97a3e1e58cc2",
+  "original_video_full_hashes_before_failure": 16,
+  "original_windows_sha256": "91c54659e75a8d8ecc4e5bd2c54dcf44202b2ab4a06ffe34fe6f05b7cafc7c35",
+  "raw_private_path_and_account_fields_omitted": true,
+  "schema": "hepta.ndu.p16-historical-failure-readback.v1",
+  "summary": {
+    "complete": false,
+    "cpu_seconds": 18.0253,
+    "decoded_contexts": 0,
+    "encoder_forwards": 0,
+    "error": "'Type' object has no attribute 'type'",
+    "error_type": "AttributeError",
+    "exit_code": 1,
+    "reported_process_peak_rss_bytes": 87011328,
+    "wall_seconds": 18.42781300516799,
+    "whole_process_wall_seconds": 18.530837152153254
+  },
+  "terminal": {
+    "cancelled": false,
+    "exit_code": 1,
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1555,
+        "stored": 1555
+      }
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "timed_out": false
+  }
+}
