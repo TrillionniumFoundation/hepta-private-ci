@@ -1,0 +1,66 @@
+{
+  "schema": "natural-phase-independent-fixed-generator-oracle-audit-v1",
+  "stage": "source-and-synthetic-reader-qualification-before-natural-results",
+  "producer": {
+    "commit": "0da0c244afc878464e9e68d2667eeb763213cf32",
+    "path": "neural_media_tree.py",
+    "sha256": "ebd7b5d8df3e2daac3e181d63a7bb745ea4aa40d35597388a81890daf4025179",
+    "function": "oracle",
+    "record_path": "fixed_generator_oracle.json"
+  },
+  "api": "verify_oracle(read_file, validated_batch, prefix='eval_final')",
+  "preconditions": [
+    "Root archive/source driver binds the unchanged original producer sources and all input identities.",
+    "validated_batch is the in-process verify_batch result for independently bank-bound eight eval contexts.",
+    "Original tree JSON bytes are rebound to those exact prior SHA256 and byte sizes.",
+    "Prior tree/bank checks established all-one four-present F32 masks and complete actual media/quality/topology."
+  ],
+  "fixed_law": {
+    "contexts": 8,
+    "leaves_per_context": 73,
+    "total_count": 8192,
+    "reward_representation": "nearest-even Q32, exact rational inputs",
+    "eta": "1",
+    "scaled_exponent": "exp(-(1+reward))",
+    "public_initial_key": "length-prefixed actual sixteen F32 initial-state words and four F32 mask words",
+    "public_continuation_key": "initial key, one-byte first action, actual first emitted bytes",
+    "excluded_group_coordinates": ["hidden context ID", "first innovation sign"],
+    "per_node_actions": 5,
+    "legal_counts": "positive integer counts sum to 16",
+    "minimum_operator": "(sum of five values + 11 times their minimum) / 16"
+  },
+  "independent_arithmetic": {
+    "floating_point_tolerances": null,
+    "exponential": "existing independent exact Fraction odd/even Taylor79/80, outward Q256",
+    "logarithm": "existing independent Q256 outward 512-term atanh enclosure",
+    "extended_log_domain": "1/16384 <= ratio <= 1",
+    "log_extension": "exactly scale ratio by 2^k to [1/2,1], k<=13; add k times an outward enclosure of log(2)",
+    "original_value_operator": "exact rational equality to t16(original action endpoints)",
+    "original_root_aggregation": "exact conditional-member weighted child values and uniform context-weighted L",
+    "original_moment_intervals": "each original action/value interval must contain its independent enclosure",
+    "original_L_U": "L <= independent relaxed lower; U >= independent candidate upper",
+    "original_regret": "saved bound >= independent upper enclosure of -log(L/U)",
+    "unquantized_margin": ["1", "4294967296"]
+  },
+  "planned_synthetic_checks": [
+    "Heterogeneous eight-context fixture with two target qualities, shared root/history, and hand-derived depth law",
+    "Exact t16 minimization against exhaustive positive integer compositions of 16 into five parts",
+    "Original public group order/membership and complete action menu tamper rejection",
+    "Original action/value/root aggregation/L/U/regret/Q32-margin inconsistency rejection",
+    "Prior tree and first-emission byte identity mismatch rejection",
+    "Binary logarithm extension at 1, 1/2, non-dyadic ratios and 1/16384 against 120-digit Decimal",
+    "Explicit scope flags and no model, producer, NumPy or Torch imports"
+  ],
+  "recorded_only": [
+    "Original oracle operation counts and instruction execution",
+    "Neural state/head provenance and actual target-free generation ordering",
+    "Attainability of the best relaxed integer-count policy by the shared neural actor"
+  ],
+  "claims_excluded": [
+    "Shared-neural-policy optimum",
+    "Global generator or model optimum",
+    "Population or multimodal foundation-model generalization",
+    "Independent re-execution of a neural forward, gradient or training update"
+  ],
+  "failure_handling": "Create-only synthetic receipt; retain failures; no result-driven tolerance changes. Real natural inputs/results are not read by this qualification."
+}
