@@ -1,0 +1,155 @@
+{
+  "aggregate_cap_bytes": 100663296,
+  "arm": "phase_trainable",
+  "failure_policy": {
+    "automatic_scientific_retry": false,
+    "complete_failed_scientific_prefix_may_be_collected_after_all_same_integrity_checks": true,
+    "full_provider_stdout_stderr_required": true,
+    "hold_on_missing_volume_unknown_native_state_identity_or_budget_failure": true,
+    "ordinary_collect_before_complete_gate_and_two_full_durable_copies": false,
+    "truncate_or_discard_completed_originals": false
+  },
+  "full_original_file_count": 30,
+  "identity_snapshot_fields": [
+    "source_files",
+    "bank_files",
+    "entry_source",
+    "core_manifest_sha256",
+    "environment",
+    "private_inputs",
+    "proposal_source_manifest_sha256"
+  ],
+  "inputs": {
+    "bank_bytes": 2803293,
+    "bank_sha256": "173987dba2cc71f5bde849dc07b06d7b3b6d14143f4cb4737c02d4672d6d63e5",
+    "capability-train": [
+      "loss-qualification.json",
+      "natural-bank.zip"
+    ],
+    "input_names_sorted": true,
+    "inputs_fully_hashed_before_and_after_worker": true,
+    "loss_admission_generated_by_root_only_after_full_qualification_collect_and_new_independent_audit": true,
+    "loss_admission_max_bytes": 16384,
+    "loss_admission_original_retained_name": "evidence/loss_qualification.original.json",
+    "loss_admission_schema": "natural-proposal-loss-admission-v1",
+    "qualify-only": [
+      "natural-bank.zip"
+    ]
+  },
+  "manual_declarations": 26,
+  "modes": [
+    "qualify-only",
+    "capability-train"
+  ],
+  "native_artifact_names": [
+    "natural-result-00.zip.part",
+    "natural-result-01.zip.part",
+    "natural-result-02.zip.part",
+    "natural-result-03.zip.part",
+    "natural-result-04.zip.part",
+    "natural-result-05.zip.part",
+    "natural-result-06.zip.part",
+    "natural-result-07.zip.part",
+    "natural-result-08.zip.part",
+    "natural-result-09.zip.part",
+    "natural-result-10.zip.part",
+    "natural-result-11.zip.part",
+    "natural-result-12.zip.part",
+    "natural-result-13.zip.part",
+    "natural-result-14.zip.part",
+    "natural-result-15.zip.part",
+    "natural-result-16.zip.part",
+    "natural-result-17.zip.part",
+    "natural-result-18.zip.part",
+    "natural-result-19.zip.part",
+    "natural-result-20.zip.part",
+    "natural-result-21.zip.part",
+    "natural-result-22.zip.part",
+    "natural-result-23.zip.part",
+    "natural-volume-index.json",
+    "natural-transport-status.json",
+    "hepta-input-attestation.json",
+    "hepta-process-resources.json"
+  ],
+  "native_automatic_attestations": 2,
+  "native_limits": {
+    "address_space_bytes": 17179869184,
+    "affinity_count": 1,
+    "aggregate_quota_claimed": false,
+    "cgroup_enforced": false,
+    "cooperative_seconds": 576,
+    "core_bytes": 0,
+    "cpu_hard_seconds": 560,
+    "cpu_soft_seconds": 550,
+    "file_bytes": 4194304,
+    "nice_minimum": 15,
+    "nofile": 64,
+    "wall_seconds": 600
+  },
+  "original_actual_generator_source_unchanged": true,
+  "original_scientific_worker_unchanged": false,
+  "provider_logs": [
+    "stdout",
+    "stderr"
+  ],
+  "qualification_training_partition_claimed": false,
+  "qualified_case_counts": {
+    "adam_active_coordinates": 2,
+    "adam_steps": 6,
+    "f32_f64_gradient_blocks": 2,
+    "finite_difference_directions": 8,
+    "finite_difference_objectives": 32,
+    "loss_formula_gradient_coordinates": 3,
+    "loss_formula_sites": 38,
+    "scalar_batched_rows": 38
+  },
+  "raw_cap_bytes": 95944704,
+  "resource_contract_sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625",
+  "resource_profile": "private-ml-cpu600-as16g-art96m-v1",
+  "schema": "natural-proposal-private600-transport-contract-v1",
+  "schemas": {
+    "build": "natural-proposal-private600-source-build-v1",
+    "configuration": "natural-proposal-private600-execution-v1",
+    "generic_file_listing_unchanged": "natural-phase-artifact-manifest-v1",
+    "identity": "natural-proposal-private600-identity-proof-v1",
+    "precollect": "natural-proposal-private600-precollect-integrity-v1",
+    "run_call": "natural-proposal-private600-run-call-v1",
+    "source_envelope": "natural-proposal-private600-source-payload-v1",
+    "transport_status": "natural-proposal-private600-transport-status-v1",
+    "verification": "natural-proposal-private-worker-v1",
+    "volume_index": "natural-proposal-private600-volume-index-v1"
+  },
+  "scientific_entry": "proposal_worker.run(binding,modules,engine,store,report,progress)",
+  "source_budget": {
+    "breakdown": {
+      "adapter": 6,
+      "complete_producer_manifest": 1,
+      "core_manifest": 1,
+      "implementation_manifest": 1,
+      "implementation_original_files": 13,
+      "original_core": 21,
+      "original_core_snapshot": 1,
+      "parent_protocol": 1,
+      "root_worker_store": 2
+    },
+    "builder_and_gate_embedded": false,
+    "entry_bytes": 262144,
+    "expected_embedded_count": 47,
+    "maximum_files": 48,
+    "serialized_envelope_bytes": 524288,
+    "source_bytes": 524288
+  },
+  "source_manifest": {
+    "complete_filename": "PROPOSAL_SOURCE_MANIFEST.json",
+    "complete_schema": "natural-proposal-source-closure-v1",
+    "component_manifest_does_not_bind_worker_store_or_parent_draft": true,
+    "implementation_file_count": 13,
+    "implementation_filename": "IMPLEMENTATION_SOURCE_MANIFEST.json",
+    "implementation_sha256": "52b121eb7d8b556dbd6a6c9a1af296f8376caedaddc53f0d7ad2cb534fc36f0e"
+  },
+  "status": "source_candidate_before_new_scientific_execution",
+  "training_raw_partition_plan_bytes": 81361524,
+  "validation_scope": "stdlib synthetic contracts/resource-body AST equivalence only; no new qualification/science/model/provider execution",
+  "zip_method": "ZIP_STORED nonseekable streaming; all 24 predeclared parts retained including real empty placeholders",
+  "zip_stream_cap_bytes": 98041856
+}
