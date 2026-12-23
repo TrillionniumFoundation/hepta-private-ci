@@ -32,6 +32,7 @@ pub struct AgentdPublishedObjectiveInputV1<'a> {
     pub(super) publication: &'a RunStartAppendReceipt,
     pub(super) compiled: &'a ObjectiveCompileReceipt,
     pub(super) prompt_owner: &'a Arc<AgentdPromptPipelineOwner>,
+    pub(super) memory_owner: Option<&'a std::sync::Weak<crate::AgentdState>>,
 }
 
 impl AgentdPublishedObjectiveInputV1<'_> {
@@ -44,7 +45,19 @@ impl AgentdPublishedObjectiveInputV1<'_> {
             publication: self.publication.clone(),
             compiled: self.compiled.clone(),
             prompt_owner: Arc::clone(self.prompt_owner),
+            memory_owner: self.memory_owner.cloned(),
         }
+    }
+
+    /// Read candidates before a run or Context exists, through this signed
+    /// submission's original daemon. No future approved-context value is used.
+    pub fn initial_memory_source(
+        &self,
+    ) -> Result<crate::AgentdInitialMemorySourceV1, crate::AgentdError> {
+        let owner = self.memory_owner.cloned().ok_or_else(|| {
+            crate::AgentdError::Protocol("original Objective control owner is unavailable".to_string())
+        })?;
+        crate::AgentdInitialMemorySourceV1::from_publication(owner, self.record, self.publication)
     }
 
     pub fn record(&self) -> &RunStartRecordV1 {
@@ -145,6 +158,7 @@ pub(crate) struct AgentdPublishedObjectiveWorkV1 {
     publication: RunStartAppendReceipt,
     compiled: ObjectiveCompileReceipt,
     prompt_owner: Arc<AgentdPromptPipelineOwner>,
+    memory_owner: Option<std::sync::Weak<crate::AgentdState>>,
 }
 
 impl AgentdPublishedObjectiveWorkV1 {
@@ -157,6 +171,7 @@ impl AgentdPublishedObjectiveWorkV1 {
             publication: &self.publication,
             compiled: &self.compiled,
             prompt_owner: &self.prompt_owner,
+            memory_owner: self.memory_owner.as_ref(),
         }
     }
 }

@@ -181,6 +181,7 @@ impl ObjectiveRuntimeHost {
                         publication: &publication.published.publication,
                         compiled: &publication.published.objective,
                         prompt_owner: &agentd.prompt_pipeline,
+                        memory_owner: agentd.objective_candidate_state.get(),
                     })
                     .await?
                 {

@@ -381,6 +381,8 @@ pub use topology_plasticity_host::rollover_agentd_topology_writer_v1;
 use control::AgentdControlServer;
 use event_buffer::EventBuffer;
 use state::AgentdState;
+pub use state::AgentdInitialMemorySourceV1;
+pub use state::AgentdOwnedMemoryCandidatesV1;
 
 pub use shared_terminal_source_binding::DecisionReplayBindingErrorV1;
 pub use shared_terminal_source_binding::DecisionReplayBindingV1;

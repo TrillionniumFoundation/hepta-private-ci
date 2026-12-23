@@ -34,6 +34,10 @@ mod control;
 mod memory_request;
 #[path = "state_objective_candidates.rs"]
 mod objective_candidates;
+#[path = "objective_initial_memory.rs"]
+mod initial_memory;
+pub use initial_memory::AgentdInitialMemorySourceV1;
+pub use initial_memory::AgentdOwnedMemoryCandidatesV1;
 #[path = "state_objective_submit.rs"]
 mod objective_submit;
 
@@ -57,6 +61,7 @@ pub(crate) struct AgentdState {
     pub(crate) automation_effect:
         std::sync::OnceLock<Arc<crate::automation_effect_host::AgentdAutomationEffectHost>>,
     pub(crate) objective_input_owner: std::sync::OnceLock<Arc<crate::AgentdObjectiveInputOwnerV1>>,
+    pub(crate) objective_candidate_state: std::sync::OnceLock<std::sync::Weak<Self>>,
     #[cfg(test)]
     pub(crate) objective_candidates_after_observation: Mutex<Option<Box<dyn FnOnce() + Send>>>,
     #[cfg(test)]
@@ -211,6 +216,7 @@ impl AgentdState {
             automation_effect: std::sync::OnceLock::new(),
             objective_runtime: std::sync::OnceLock::new(),
             objective_input_owner: std::sync::OnceLock::new(),
+            objective_candidate_state: std::sync::OnceLock::new(),
             #[cfg(test)]
             objective_candidates_after_observation: Mutex::new(None),
             #[cfg(test)]

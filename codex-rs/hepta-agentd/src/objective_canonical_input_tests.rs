@@ -296,3 +296,6 @@ mod provider_budget;
 
 #[path = "objective_prompt_registry_tests.rs"]
 mod prompt_registry;
+
+#[path = "objective_initial_memory_tests.rs"]
+mod initial_memory;
