@@ -529,10 +529,26 @@ impl EngramRecallReceiptV1 {
 
     fn validate_with_path_comparison(
         &self,
+        before: impl FnMut(
+            &EngramActivationPathV1,
+            &EngramActivationPathV1,
+        ) -> Result<bool, EngramErrorV1>,
+    ) -> Result<(), EngramErrorV1> {
+        self.validate_with_computations(
+            before,
+            EngramResourceReceiptV1::validate,
+            confidence::probability,
+        )
+    }
+
+    fn validate_with_computations(
+        &self,
         mut before: impl FnMut(
             &EngramActivationPathV1,
             &EngramActivationPathV1,
         ) -> Result<bool, EngramErrorV1>,
+        validate_resources: impl FnOnce(&EngramResourceReceiptV1) -> Result<(), EngramErrorV1>,
+        confidence: impl FnOnce(&[ActiveEngramNodeV1]) -> Result<ProbabilityQ32, EngramErrorV1>,
     ) -> Result<(), EngramErrorV1> {
         if self.generation_vector_digest.is_zero() {
             return Err(EngramErrorV1::EmptyDigest("engram_generation_vector"));
@@ -651,7 +667,7 @@ impl EngramRecallReceiptV1 {
         if self.authority.grants_any() {
             return Err(EngramErrorV1::AuthorityGranted);
         }
-        self.resources.validate()?;
+        validate_resources(&self.resources)?;
         if usize::try_from(self.resources.traversed_synapses).unwrap_or(0)
             < self.activation_paths.len().max(self.contradictions.len())
             || self.resources.settling_steps != self.settling_steps
@@ -671,7 +687,7 @@ impl EngramRecallReceiptV1 {
         if self.coverage != expected_coverage {
             return Err(EngramErrorV1::NonCanonical("engram_coverage"));
         }
-        if self.confidence != confidence::probability(&self.active_nodes)? {
+        if self.confidence != confidence(&self.active_nodes)? {
             return Err(EngramErrorV1::NonCanonical("engram_confidence"));
         }
         if self.receipt_digest != self.compute_receipt_digest() {
@@ -1682,10 +1698,6 @@ mod rank_inhibition;
 
 #[path = "engram_fixed.rs"]
 mod fixed;
-
-#[cfg(test)]
-#[path = "engram_native_boundary_tests.rs"]
-mod native_boundary_tests;
 
 #[cfg(any(feature = "hia-native", test))]
 #[path = "engram_sparse_order.rs"]

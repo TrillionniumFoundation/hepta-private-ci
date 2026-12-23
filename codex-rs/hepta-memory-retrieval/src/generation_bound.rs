@@ -439,16 +439,36 @@ pub struct RecallPacketV1 {
 
 impl RecallPacketV1 {
     pub fn validate(&self) -> Result<(), RecallErrorV1> {
-        self.validate_with_support_lookup(support_lookup::maximum)
+        self.validate_with_engram(EngramRecallReceiptV1::validate)
     }
 
+    pub(crate) fn validate_with_engram(
+        &self,
+        validate_engram: impl FnOnce(&EngramRecallReceiptV1) -> Result<(), crate::EngramErrorV1>,
+    ) -> Result<(), RecallErrorV1> {
+        self.validate_with_dependencies(support_lookup::maximum, validate_engram)
+    }
+
+    #[cfg(test)]
     fn validate_with_support_lookup(
+        &self,
+        lookup: impl FnMut(
+            &EngramRecallReceiptV1,
+            &StableId,
+            Revision,
+        ) -> Result<Option<FixedQ32>, RecallErrorV1>,
+    ) -> Result<(), RecallErrorV1> {
+        self.validate_with_dependencies(lookup, EngramRecallReceiptV1::validate)
+    }
+
+    fn validate_with_dependencies(
         &self,
         mut lookup: impl FnMut(
             &EngramRecallReceiptV1,
             &StableId,
             Revision,
         ) -> Result<Option<FixedQ32>, RecallErrorV1>,
+        validate_engram: impl FnOnce(&EngramRecallReceiptV1) -> Result<(), crate::EngramErrorV1>,
     ) -> Result<(), RecallErrorV1> {
         for (name, digest) in [
             ("cue", self.cue_digest),
@@ -504,7 +524,7 @@ impl RecallPacketV1 {
             return Err(RecallErrorV1::AuthorityGranted);
         }
         if let Some(engram) = &self.engram {
-            engram.validate().map_err(|error| match error {
+            validate_engram(engram).map_err(|error| match error {
                 crate::EngramErrorV1::Recall(RecallErrorV1::NativeBoundary) => {
                     RecallErrorV1::NativeBoundary
                 }
