@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.ndu.hcsn-bridge.cloud-cost-pilot.v1",
+  "purpose": "Measure fixed training-only forward and backward costs on Colab before choosing a separately frozen training schedule.",
+  "pilot_source_ref": "924333c3fa61ca145b0576de8f79b7ada7e3b674",
+  "pilot_source_sha256": {
+    "pilot_train_cost.py": "ebb0dcb56c544a3f755b0960c250b8a08ce2037ad79f2e76bf662f79eaecfb13",
+    "bridge.py": "83af33e9b6bab95ea561d251c76ac47d0a5553f47ee8a477f52550df657c0e60",
+    "source_loader.py": "45596f5fd6f026bc526d81472cdf2b42a51ffc75196f773030be8e6857a09be8",
+    "SOURCE_MANIFEST.json": "edfb67fc7b4cf6bda9b4e30ed5688f732ddafd87e7d12c00e021329431a2ac98",
+    "QUALIFICATION_PROTOCOL.json": "92d99a9dfdfe254b6fecdc7b28347960b85ecff4fc506b7f6bc3c6adf3f87996"
+  },
+  "phase_reference_ref": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+  "phase_references": "The exact three files, byte lengths and SHA256 values in SOURCE_MANIFEST.json; no latest-version fallback.",
+  "archive": {
+    "ref": "e7a0edcd6ad6e490d33ee7dd6bb002fe669b4f94",
+    "git_path": "research/ndu_continuation_20261223/evidence/confirmation/confirmation_results.zip",
+    "bytes": 9221712,
+    "sha256": "fb65bafe5905fddebe487cb5bf810bef3347a7f9381cd57ebefc4b0bec7f6264"
+  },
+  "decoded_members": ["old_bundle/data/train.npz", "old_bundle/run/training/seed_1103/joint.npz"],
+  "measurement": {
+    "rows": "first 16 original train rows, no outcome-dependent choice",
+    "generator_seed": 1103,
+    "fixed_phase_steps": 4,
+    "repetitions": 3,
+    "modes": ["forward", "forward_and_backward"],
+    "untimed_warmup_forward_backward_rows": 2,
+    "untimed_deterministic_reference_forward_rows": 16,
+    "parameter_updates": 0,
+    "validation_or_test_members_decoded": false,
+    "outcome_selection": false
+  },
+  "environment": {
+    "required_dependencies": ["numpy", "scipy", "mpmath"],
+    "requested_threads": {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"},
+    "observed": "Record dependency versions, CPU model/affinity, and installed threadpoolctl observations before and after the pilot in its actual Python process.",
+    "new_dependency_installation": false
+  },
+  "execution": {
+    "provider": "colab",
+    "accelerator": "cpu",
+    "resource_profile": "public-ml-600s-work1g-art32m-v1",
+    "wall_cap_seconds": 600,
+    "declared_outputs": ["hcsn_train_cost_pilot.zip", "execution_status.json"],
+    "timestamps": "UTC start/end and monotonic wall duration for wrapper and actual pilot; retain raw wall/CPU measurements.",
+    "artifact": "Complete small report, raw pilot stdout/stderr, environment, run receipt, frozen source and reference files with manifest; explicit failure status if incomplete.",
+    "builder_executes_pilot": false
+  },
+  "interpretation": "Per-row measurements are host-specific. Four-epoch totals remain projections excluding optimizer, plain arm and I/O costs; they do not prove a future 540-second task will fit. Formal training is a separate protocol and authorization."
+}
