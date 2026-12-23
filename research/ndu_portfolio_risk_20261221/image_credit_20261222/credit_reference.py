@@ -83,32 +83,73 @@ def forced_batch(model, x):
                 sampled_forward_macs=work.macs, sampled_call_count=len(work.calls))
 
 
-def original_grid_measure(path, grid_size=1 << 52):
-    """Reference applies Fraction to the saved rounded CDF and counts each selected bin."""
-    probability = [Fraction(1)]*len(path['token'])
-    zero_selected = 0
+def original_grid_measure(path, grid_size=1 << 52, audit_sink=None):
+    """Declared common-prefix finite reference tree; not an arbitrary batched program law."""
+    count_rows = len(path['token'])
+    require(count_rows == 320, 'Reference requires the fixed complete forced-history menu')
+    history = [()] * count_rows
+    individual, common = [Fraction(1)] * count_rows, [Fraction(1)] * count_rows
+    nodes, coherent, zero_selected = {}, True, 0
+    def pair(value):
+        return dict(numerator=value.numerator, denominator=value.denominator)
+    def count(bound):
+        value = grid_size*Fraction.from_float(bound)-Fraction(1, 2)
+        return min(grid_size, max(0, -((-value.numerator)//value.denominator)))
     for draw in path['draws']:
-        cdf = draw['probabilities'].detach().cumsum(-1)
-        cdf = cdf/cdf[:, -1:]
+        p = draw['probabilities'].detach()
+        cdf = p.cumsum(-1); cdf = cdf/cdf[:, -1:]
         lower_cdf = torch.cat((torch.zeros_like(cdf[:, :1]), cdf[:, :-1]), -1)
-        positive = draw['probabilities'].detach() > 0
+        positive = p > 0
         require(((cdf-lower_cdf)[positive] > 0).all()
                 and ((cdf-lower_cdf)[~positive] == 0).all(), 'Reference CDF support vanished')
-        for row, chosen, boundaries in zip(draw['rows'].tolist(), draw['index'].tolist(), cdf.tolist()):
-            lower = Fraction(0) if chosen == 0 else Fraction.from_float(boundaries[chosen-1])
-            upper = Fraction.from_float(boundaries[chosen])
-            def count(bound):
-                v = grid_size*bound-Fraction(1, 2)
-                return min(grid_size, max(0, (v.numerator+v.denominator-1)//v.denominator))
-            mass = Fraction(count(upper)-count(lower), grid_size)
-            zero_selected += int(mass == 0)
-            probability[row] *= mass
-    require(sum(probability) == 1, 'Exact finite-grid full-law mass')
-    return dict(mass=torch.tensor([float(v) for v in probability], dtype=torch.float64),
-                exact=probability, zero_selected_factors=zero_selected)
+        for row, chosen, probabilities, logp, bounds in zip(
+                draw['rows'].tolist(), draw['index'].tolist(), p.tolist(),
+                draw['log_probabilities'].detach().tolist(), cdf.tolist()):
+            key = (history[row], draw['kind'])
+            endpoints = [0]+[count(v) for v in bounds]
+            local = [Fraction(b-a, grid_size) for a, b in zip(endpoints, endpoints[1:])]
+            require(sum(local) == 1 and min(local) >= 0, 'Local midpoint partition')
+            bits = dict(probabilities=[v.hex() for v in probabilities],
+                        log_probabilities=[v.hex() for v in logp], cdf=[v.hex() for v in bounds])
+            if key not in nodes:
+                nodes[key] = dict(prefix=[list(v) for v in history[row]], kind=draw['kind'],
+                    first_row=row, first_bits=bits, first_cells=endpoints, rows=[],
+                    differences=[], max_cdf_difference=Fraction(0))
+            node = nodes[key]; node['rows'].append(row)
+            reference = [float.fromhex(v) for v in node['first_bits']['cdf']]
+            require(len(reference) == len(bounds), 'Same-prefix categorical dimension')
+            delta = max(abs(Fraction.from_float(a)-Fraction.from_float(b))
+                        for a, b in zip(bounds, reference))
+            node['max_cdf_difference'] = max(node['max_cdf_difference'], delta)
+            coherent &= all(abs(a-b) <= 2e-13+2e-11*abs(b) for a, b in zip(bounds, reference))
+            coherent &= [v > 0 for v in probabilities] == [
+                float.fromhex(v) > 0 for v in node['first_bits']['probabilities']]
+            if bits != node['first_bits']:
+                node['differences'].append(dict(row=row, bits=bits, cells=endpoints,
+                    max_cdf_difference=pair(delta)))
+            individual[row] *= local[chosen]
+            prefix_cells = node['first_cells']
+            factor = Fraction(prefix_cells[chosen+1]-prefix_cells[chosen], grid_size)
+            zero_selected += int(factor == 0)
+            common[row] *= factor
+            history[row] += ((draw['kind'], chosen),)
+    maximum = max(node['max_cdf_difference'] for node in nodes.values())
+    for node in nodes.values():
+        node['max_cdf_difference'] = pair(node['max_cdf_difference'])
+    audit = dict(scope='declared common-prefix finite reference tree', representative='first row in frozen forced order',
+        zero_leaf_renormalization=True, kernel_nodes=len(nodes), coherent_with_existing_law_tolerance=coherent,
+        law_atol=2e-13, law_rtol=2e-11, exact_common_mass=pair(sum(common)),
+        original_leafwise_mass=pair(sum(individual)), original_leafwise_residual=pair(sum(individual)-1),
+        original_leafwise_vector=[pair(v) for v in individual], common_vector=[pair(v) for v in common],
+        maximum_cdf_difference=pair(maximum), nodes=list(nodes.values()))
+    if audit_sink is not None:
+        audit_sink(audit)
+    require(coherent, 'Repeated mathematical prefix exceeds unchanged law tolerance')
+    require(len(nodes) == 141 and sum(common) == 1, 'Exact common-prefix finite-tree mass')
+    return dict(mass=torch.tensor([float(v) for v in common], dtype=torch.float64),
+                exact=common, zero_selected_factors=zero_selected, audit=audit)
 
-
-def original_integrand(model, critic, batch, target, label, gamma):
+def original_integrand(model, critic, batch, target, label, gamma, audit_sink=None):
     path = batch['paths'][0]
     reward = score(path, target.repeat(320, 1), label.repeat(320))['value']
     v = critic(batch['input'].repeat(320, 1))
@@ -116,7 +157,7 @@ def original_integrand(model, critic, batch, target, label, gamma):
     weight = torch.ones_like(reward) if gamma == 0 else (-gamma*(reward.detach()-v.detach())).exp()
     model_row = weight*reward+coefficient*path['pi_logp']
     critic_row = v+reference_psi(reward.detach(), v, gamma)
-    measure = original_grid_measure(path)
+    measure = original_grid_measure(path, audit_sink=audit_sink)
     return dict(value=(measure['mass']*(model_row+critic_row)).sum(), measure=measure,
                 forward_macs=batch['sampled_forward_macs'], critic_forward_macs=320*4128)
 

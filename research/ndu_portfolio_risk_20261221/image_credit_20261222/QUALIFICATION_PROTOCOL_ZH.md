@@ -5,7 +5,7 @@
 ## 1. 两个不同的参照对象
 
 - `ideal_p`：在理想分类 law 下，条件估计均值对照旧 `JointLowCost.tree` 的完整 320 叶目标梯度，模型与 critic 参数分开停止梯度。旧 softmax 与新 exp(log_softmax) 只按下述数值容差比较，不称逐位同一 law。
-- `midpoint_q_integrand`：对实际 F64 归一化 CDF 的 Q=2^52 中点格点逐区间计算 q；用 q 加权旧的 direct + p-score 积分项。q 全部 detach，故不是 q 目标的解析导数，也不消除原积分项相对理想 P 的格点偏差。
+- `midpoint_q_integrand`：对声明的共享 prefix 有限参考树逐节点使用首个代表行的 F64 归一 CDF，并在 Q=2^52 中点格点逐区间计算 q；用其完整参考树质量加权旧 direct + p-score 积分项。q 全部 detach，不是 q 目标的解析导数，也不消除相对理想 P 的格点偏差。不能把它称为任意有限 batch 程序的字面 Q law。
 - 同核条件期望的精确均值恒等式是数学结论；反事实 batch/GEMM 可能改变 F64 舍入。本次两个 profile 均只由固定参数/输入与下述固定容差资格支持，不宣称程序任意 batch 的字面 F64 精确均值保持。
 - 资格分别保存两种均值与全部 22 参数张量。不能以两者接近把它们合并为一个无偏结论。训练注册接口仅接受 `iid_grid + midpoint_q_integrand`；其他四种组合拒绝。
 - 生成仍是 target-blind 的旧 selected path。正确标签只在原路径完成后用于条件信用计算；没有用标签改抽样概率、路线或已付路径费用。
@@ -51,8 +51,20 @@ Fraction 使用直接中点枚举与端点计数两个算法；共享 theta 的�
 
 ## 6. 产物、失败与身份
 
-成功内层保存 FRACTION.json、BOUNDARIES.json、MEANS.json、SAMPLING.json、gradient_checks.jsonl、24 梯度 NPZ、4 随机回放 NPZ、RESULT.json、MANIFEST.json（34 payload，manifest 排除自身）。每个梯度比较先保存原数组；发生首失败停止、不调容差补跑；保留 traceback、当前 case/已有 Fraction 记录/最后矩、可取得的 partial Work，以及已落盘原件。若 forward 在返回 Work 前失败，不虚构缺失的部分轨迹。
+成功内层保存 FRACTION.json、BOUNDARIES.json、MEANS.json、SAMPLING.json、gradient_checks.jsonl、common_kernel_checks.jsonl、24 梯度 NPZ、4 随机回放 NPZ、RESULT.json、MANIFEST.json（35 payload，manifest 排除自身）。每个梯度比较先保存原数组；发生首失败停止、不调容差补跑；保留 traceback、当前 case/已有 Fraction 记录/最后矩、可取得的 partial Work，以及已落盘原件。若 forward 在返回 Work 前失败，不虚构缺失的部分轨迹。
 
 科学目录是普通非链接文件的精确闭包：15 Python、四文稿、五 NPZ 和 SOURCE_FREEZE.json。入口在导入任何候选/数组之前验证源、输入及 PLAN，首末再次核对。固定 Python3.14.4 / Torch2.14.0+cpu / NumPy2.3.5，单线程、确定性算法；旧科学文件不改。
 
 本协议仅限定科学合同。独立 owned 外层须在导入前核实际 runtime/执行源与科学 freeze，取得真实 child wait、ECHILD 和上游终态/完整流，才可称这次资格完成。实际部署 NDU、learned uniform 风险覆盖、自然多模态效果和新 fit 结果均不由本资格推出。
+
+## V2：声明的共享 prefix 有限参考树
+
+V1 的完整资格真实失败，原件与阈值保留。随后唯一有界诊断在 initial / 原训练行 357 上观察到：141 个完整公开离散前缀中，7 个前缀的重复 forced rows 有不同的 F64 CDF，最大差为 2^-53；其中一个跨过 Q=2^52 的中点整数边界。逐叶各取该行局部条件核时，总质量残差为 −3361122892909627064386863449249960905887 / 411376139330301510538742295639337626245683966408394965837152256，约 −8.17e−24。诊断另计 4,029,760 实际 forward MAC、0 backward/optimizer，不是资格成功。
+
+最小反例是一层两叶：第一叶使用 (1/2,1/2)，第二叶使用 (1/2+1/Q,1/2−1/Q)。两局部分布各自归一，但选中叶权重的和为 1−1/Q。错误在把依赖叶评估位置的多个核当作同一个条件核，并非 Fraction 算术精度不足。
+
+V2 将完整的离散抽样历史（draft token、已选 actor 动作、已生成 refinement token）与下一 draw 类型作为节点键；固定参数和输入，使用冻结 forced 顺序中该节点第一行的归一化 F64 CDF，构造一个声明的共享 prefix 有限参考树。每个节点的中点区间计数非负且总和精确为 Q；完整 320 历史按节点乘积得到的总质量必须精确为 1。没有除以旧叶权重之和、没有修改任何旧 rollout 或训练参数，也不按目标标签选择核。
+
+所有重复节点的 p/logp/CDF 位差、整数界、首次代表行、原逐叶质量/残差与新的精确参考质量均保存；24 次参照/候选测度调用写入 common_kernel_checks.jsonl。重复 CDF 使用原有 law 容差 2e−13+2e−11·|reference| 核对，528 个梯度的 2e−9/2e−7 阈值完全不变。参考 direct+p-score 积分项仍由原 forced 路径求导，q 权重 detach；候选另批计算的条件后缀仅按既定梯度资格进行数值比较。
+
+这是对参考对象的明确修正，不是任意有限 batch 程序的精确 Q law 证明：实际批内矩阵舍入可能依赖其他行和活动子批大小。数学条件均值等式要求相同条件核；V2 验证的是声明参考树上的积分项与当前实现之间的固定案例数值一致性。不能从中推出任意 batch、任意新参数上的逐位均值保持，也不能把 q 加权的 p-score 误称为 q 目标的解析梯度。

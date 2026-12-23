@@ -137,4 +137,16 @@ matched-cost 首先报告 \(\mathrm{Var}\times E[\text{actual forward cost}]\) �
 - 原质量、费用和公开状态：冻结 path_math.py SHA20cb52cf…，selected_paths.py SHA757fd3cf…；仅只读回收。
 - 原 OCE 部分梯度：selected_risk.py SHA82151f2c…；格点合同 coupled_uniforms.py SHA51d88c34…。
 - 九 fit 公共结果：hepta-private-ci b6ac20123565dd519523d95cd93793d40286453e。
-- 保存记录诊断 RESULT SHAa8941d5f3eef664a84b2c187aeeddae9af7de7f4db5562a99cc54b4b5c6b479a；actual job1a2a0c43f4e-d253-e941，exit0。本稿没有新增科学调用。
+- 保存记录诊断 RESULT SHAa8941d5f3eef664a84b2c187aeeddae9af7de7f4db5562a99cc54b4b5c6b479a；actual job1a2a0c43f4e-d253-e941，exit0。本节初稿没有新增科学调用；V2 额外诊断另列于下。
+
+## V2：声明的共享 prefix 有限参考树
+
+V1 的完整资格真实失败，原件与阈值保留。随后唯一有界诊断在 initial / 原训练行 357 上观察到：141 个完整公开离散前缀中，7 个前缀的重复 forced rows 有不同的 F64 CDF，最大差为 2^-53；其中一个跨过 Q=2^52 的中点整数边界。逐叶各取该行局部条件核时，总质量残差为 −3361122892909627064386863449249960905887 / 411376139330301510538742295639337626245683966408394965837152256，约 −8.17e−24。诊断另计 4,029,760 实际 forward MAC、0 backward/optimizer，不是资格成功。
+
+最小反例是一层两叶：第一叶使用 (1/2,1/2)，第二叶使用 (1/2+1/Q,1/2−1/Q)。两局部分布各自归一，但选中叶权重的和为 1−1/Q。错误在把依赖叶评估位置的多个核当作同一个条件核，并非 Fraction 算术精度不足。
+
+V2 将完整的离散抽样历史（draft token、已选 actor 动作、已生成 refinement token）与下一 draw 类型作为节点键；固定参数和输入，使用冻结 forced 顺序中该节点第一行的归一化 F64 CDF，构造一个声明的共享 prefix 有限参考树。每个节点的中点区间计数非负且总和精确为 Q；完整 320 历史按节点乘积得到的总质量必须精确为 1。没有除以旧叶权重之和、没有修改任何旧 rollout 或训练参数，也不按目标标签选择核。
+
+所有重复节点的 p/logp/CDF 位差、整数界、首次代表行、原逐叶质量/残差与新的精确参考质量均保存；24 次参照/候选测度调用写入 common_kernel_checks.jsonl。重复 CDF 使用原有 law 容差 2e−13+2e−11·|reference| 核对，528 个梯度的 2e−9/2e−7 阈值完全不变。参考 direct+p-score 积分项仍由原 forced 路径求导，q 权重 detach；候选另批计算的条件后缀仅按既定梯度资格进行数值比较。
+
+这是对参考对象的明确修正，不是任意有限 batch 程序的精确 Q law 证明：实际批内矩阵舍入可能依赖其他行和活动子批大小。数学条件均值等式要求相同条件核；V2 验证的是声明参考树上的积分项与当前实现之间的固定案例数值一致性。不能从中推出任意 batch、任意新参数上的逐位均值保持，也不能把 q 加权的 p-score 误称为 q 目标的解析梯度。

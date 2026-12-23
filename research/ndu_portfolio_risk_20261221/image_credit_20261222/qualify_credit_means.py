@@ -30,7 +30,11 @@ def compare(saved, expected, output, stem, journal):
 
 def run_means(data, generator, actor, snapshots, output, state):
     rows, work = [], []
-    with (output/'gradient_checks.jsonl').open('x') as journal:
+    with (output/'gradient_checks.jsonl').open('x') as journal, (output/'common_kernel_checks.jsonl').open('x') as kernels:
+        def record_kernel(side, audit):
+            row = dict(checkpoint=checkpoint, input_index=position, gamma=gamma, side=side, **audit)
+            kernels.write(json.dumps(row, sort_keys=True)+'\n'); kernels.flush()
+            state['last_kernel_audit'] = row
         for checkpoint, snapshot in snapshots.items():
             for position in (357, 8):
                 x, target, label = (data[k][position:position+1] for k in ('x', 'target', 'label'))
@@ -53,7 +57,8 @@ def run_means(data, generator, actor, snapshots, output, state):
                             original = forced_batch(model, x)
                             state['active_work'] = original['work']
                             original['input'] = x
-                            ref_q = original_integrand(model, critic, original, target, label, gamma)
+                            ref_q = original_integrand(model, critic, original, target, label, gamma,
+                                audit_sink=lambda audit: record_kernel('reference', audit))
                             forward_ns = time.perf_counter_ns()-start
                             start = time.perf_counter_ns()
                             expected = gradients(ref_q['value'], model, critic)
@@ -68,7 +73,7 @@ def run_means(data, generator, actor, snapshots, output, state):
                         state['active_work'] = batch['work']
                         path = batch['paths'][0]
                         mass = (path['pi_probability'].detach() if profile == 'ideal_p' else
-                                original_grid_measure(path)['mass'])
+                                original_grid_measure(path, audit_sink=lambda audit: record_kernel('candidate', audit))['mass'])
                         v = critic(x.repeat(320, 1))
                         rng = torch.get_rng_state().clone()
                         out = credit_losses(model, batch, target.repeat(320, 1), label.repeat(320), v, profile, gamma)
@@ -121,4 +126,4 @@ def run_means(data, generator, actor, snapshots, output, state):
     state.pop('active_work', None)
     return dict(cases=rows, work=work, gradient_tensor_comparisons=528,
                 full_tree_calls=12, forced_selected_histories=11520,
-                moment_gradient_calls=24, optimizer_updates=0, atol=ATOL, rtol=RTOL)
+                moment_gradient_calls=24, optimizer_updates=0, common_kernel_records=24, atol=ATOL, rtol=RTOL)

@@ -15,3 +15,5 @@
 - 资格可独立用 `draft`/`rollout(mode='forced')` 组装同形 batch，调用本实现；使用不同实例构造 full-law 参照，不混接参数图。资格将分别核 P 目标与 Q 被积项，不把 CE 梯度替代当前未最优 critic 的 OCE 部分梯度。
 
 固定数学依据为 THEORY_ZH.md 修订 2。以上两个模块不会从文件读取检查点或训练/验证数据，也不会在 import 时生成案例或运行模型。后续资格/训练通过独立入口、预注册范围和完整冻结接入。
+
+V2 仅修资格中的离散参考测度：完整公开 prefix 固定首行条件核，形成声明的共享 prefix 有限参考树；原 rollout、credit_losses、p-score、损失视图与数值阈值不改。该树不是任意 batch 程序的逐位 Q law；所有重复 p/logp/CDF 位差与原叶质量残差另存，详见资格协议。

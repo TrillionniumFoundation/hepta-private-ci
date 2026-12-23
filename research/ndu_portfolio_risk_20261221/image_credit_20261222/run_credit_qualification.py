@@ -15,7 +15,7 @@ PLAN = dict(snapshots=['initial', 'step600'], input_indices=[357, 8], risks=[0, 
             full_tree_calls=12, forced_selected_histories=11520, moment_gradient_calls=24,
             full_gradient_calls=48, sampling_replay_paths=64, sampling_replay_cases=4,
             numeric_grid_cases=20, numeric_rejections=8, training_pair_rejections=4,
-            fraction_records=52, fraction_checks=147, optimizer_updates=0)
+            fraction_records=52, fraction_checks=147, common_kernel_records=24, optimizer_updates=0)
 
 
 def identity(path):
