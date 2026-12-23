@@ -1,0 +1,132 @@
+{
+  "archive_sha256": "fb65bafe5905fddebe487cb5bf810bef3347a7f9381cd57ebefc4b0bec7f6264",
+  "arms": [
+    "plain_mlp",
+    "phase_fixed",
+    "phase_trainable"
+  ],
+  "comparisons": {
+    "diagnostics": "all seed differences, expected digit accuracy, weighted image MSE, selected epoch, actual parameter changes and resource work",
+    "interpretation": "Report negative outcomes unchanged. A gain over fixed phase alone does not establish a gain over the plain MLP, or a benefit after full resource cost.",
+    "primary": "phase_trainable minus phase_fixed: equal-seed mean selected-checkpoint test expected joint quality",
+    "secondary": "phase_trainable minus plain_mlp: equal-seed mean selected-checkpoint test expected joint quality",
+    "test_adaptation": "No changes to this frozen run in response to test scores. Reused data remain a development cohort."
+  },
+  "draft_source_sha256": "1621495a679638c0377a4cca26d0b8580078f3ff97e4bf67ab464c3c527b7336",
+  "generator_seeds": [
+    1103,
+    2207,
+    3301
+  ],
+  "objective": {
+    "fixed_k": true,
+    "global_ndu_profile": "affine terminal case E[G], r=0 and delta=0; no running utility",
+    "loss": "-mean(p_digit(label) * (1 - foreground-weighted image MSE))",
+    "pixel_weight": "1 + 3 * target_pixel",
+    "resource_fee_in_loss": 0
+  },
+  "qualification": {
+    "no_model_update_in_qualification": true,
+    "plain_vectorized_identity_and_all_eight_weight_block_directions": true,
+    "repeat_bridge_on_actual_runtime": true
+  },
+  "qualification_sha256": "f13c4f850db1dbc95ae8e720c5da76d4e4816b4bbde790d107806e76e6a4ecf0",
+  "resource_calibration": {
+    "basis": "Completed Colab train-only fixed-source cost pilot; no training outcome or held-out score selected the schedule.",
+    "cap_failure": "Keep an explicit incomplete run; do not shorten epochs or accept a partial study.",
+    "decision": "Retain four epochs, batch 32, all three seeds and all three arms from the draft. The roughly 273-second phase projection leaves roughly 267 seconds before the unchanged 540-second workload cap.",
+    "exclusions": [
+      "Optimizer updates and clipping/projection overhead",
+      "All three direct plain-MLP runs",
+      "Cold imports and runtime qualifications",
+      "Checkpoint serialization, report packaging and I/O",
+      "Evaluation scoring and phase-range diagnostics beyond the pure forward calls",
+      "Future host load variation"
+    ],
+    "guarantee": false,
+    "median_seconds_per_row": {
+      "forward": 0.004896629062500324,
+      "forward_and_backward": 0.006882262749996926
+    },
+    "nominal_unallocated_seconds": 266.95728757769825,
+    "observed_dependency_versions": {
+      "mpmath": "1.3.0",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3"
+    },
+    "observed_openblas_thread_counts": [
+      1,
+      1
+    ],
+    "phase_projection_total_seconds": 273.04271242230175,
+    "pilot_archive_bytes": 26640,
+    "pilot_archive_name": "hcsn_train_cost_pilot.zip",
+    "pilot_archive_sha256": "5bf2d02881e1d9f922df5278a2d4a41b774826c9203cee3febb64ca1447c2e53",
+    "pilot_parameter_updates": 0,
+    "pilot_repetitions": 3,
+    "pilot_report_name": "train_cost_pilot.json",
+    "pilot_report_sha256": "f0d2a2bacee7e9d20e640177fe9a30d9cd45052c8b030a4c452c47f5926e344e",
+    "pilot_rows": 16,
+    "six_phase_arm_seed_projections_seconds": {
+      "five_full_validation_passes_seconds": 52.73669500312849,
+      "one_full_train_and_test_evaluation_seconds": 42.248115551252795,
+      "training_forward_backward_seconds": 178.05790186792046
+    },
+    "workload_cap_seconds": 540
+  },
+  "rows": {
+    "test": 360,
+    "train": 1078,
+    "validation": 359
+  },
+  "schema": "hepta.ndu.hcsn-bridge.three-arm-protocol.v1",
+  "scope": [
+    "Development experiment on previously used digits partitions, not a fresh confirmation cohort.",
+    "Actual digit-token and 8x8 image heads; no natural text, audio, video, or large-model quality claim.",
+    "All arms warm-start only the original encoder and two draft heads. The original T/I refiners and actor are unused in every arm; these comparisons do not test superiority over the complete previous T or V2 inference system.",
+    "The same encoder state initializes all 16 coordinates of a two-layer fixed-H sample-and-hold RK4 phase network.",
+    "Physics, boundary, upper level, risk weights, dt, substeps and zero external-input weights remain fixed.",
+    "Only 24 affine drive/coupling parameters can train in the phase_trainable arm; body boxes are not stability or bifurcation guarantees.",
+    "Initial-body center compensation holds only at initialization; training can move the equilibrium and any Hopf property.",
+    "Plain MLP uses direct batched encoder/readout and analytic gradients, with no PhaseNetwork trace calls.",
+    "The phase_fixed arm still computes the source body adjoint; this real cost is included even though those parameters are not updated.",
+    "All arms receive equal data/update exposure, not equal compute; phase arms have additional scalar RK4 work and the trainable arm has 24 extra parameters.",
+    "Forward dense MACs are 5792 for plain and 5872 for fixed K=4 phase. Phase additionally uses 256 RHS evaluations, 288 channel calls and 64 RK4 cell substeps per row.",
+    "RHS/channel counts and training/inference wall time are reported separately; the old dense-MAC price is not a full-cost HCSN objective.",
+    "Model-forward timing excludes target scoring and phase-range diagnostics; full evaluation timing includes both. Training timing includes the actual objective, reverse pass and optimizer updates.",
+    "No dynamic stopping, output portfolio decision, reset/age/renewal process, or full recursive NDU training is claimed.",
+    "A wall-cap failure leaves a failed partial receipt and does not silently shorten epochs or accept incomplete results."
+  ],
+  "selection": {
+    "arm_order": "rotate plain/fixed/trainable by seed index",
+    "candidate_epochs": "0 through frozen epoch count inclusive",
+    "metric": "validation expected joint quality",
+    "original_train_final": "one full evaluation of the selected checkpoint per arm and seed",
+    "test": "one full evaluation of the selected checkpoint per arm and seed",
+    "ties": "earlier epoch",
+    "training_order": "seed-specific deterministic epoch permutation shared across arms",
+    "update_exposure": "all arms complete the same full epochs before selection"
+  },
+  "source_ref": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+  "status": "frozen",
+  "trainer_sha256": "94ee4b2b25e81097a5e1ab69edc9a2a23ba4f1b0eb6dcbd8bbd5f20946d1009f",
+  "trainer_source_ref": "3d6f20b6ecc670ea9d4f5ca429d853ee38499fd2",
+  "training": {
+    "batch_size": 32,
+    "epochs": 4,
+    "evaluation_batch_size": 128,
+    "optimizer": {
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "epsilon": 1e-08,
+      "gradient_clip_l2": 1.0,
+      "learning_rate": 0.001,
+      "name": "Adam with clipping before moment updates and body-box projection after parameter updates",
+      "optimizer_state": "reset to zero separately for each arm",
+      "weight_decay": 0.0
+    },
+    "phase_steps": 4,
+    "shuffle_seed_offset": 2026122341
+  },
+  "workload_wall_cap_seconds": 540
+}
