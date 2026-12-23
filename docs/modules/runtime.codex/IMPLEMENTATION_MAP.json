@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "af866068a8d2620062c700459c9797de0dc81a01",
-    "tree": "20d95adf268b94264f551115adb98a823dec88de"
+    "commit": "a10c50128bf69cb6f814017ae785aa951eb82ef7",
+    "tree": "eeecab51b8a6a7f11ba7a9e548e79c7287eccbd9"
   },
   "laneId": "LANE-B-RUNTIME",
   "module": "runtime.codex",
@@ -51,15 +51,44 @@
         "symbol": "pub(crate) async fn turn_start(",
         "buildTarget": "codex-app-server"
       },
-      "delegatedCallees": [],
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/core/src/client.rs",
+          "symbol": "fn build_responses_request(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/core/src/client_hosted_configuration.rs",
+          "symbol": "pub(super) fn hosted_configuration_for_attempt(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/ext/extension-api/src/hosted_model_configuration.rs",
+          "symbol": "pub fn revalidate_for_request(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/codex-api/src/endpoint/session.rs",
+          "symbol": "async fn stream_encoded_json_with_retry_mode<C>(",
+          "role": "supporting_algorithm"
+        },
+        {
+          "path": "codex-rs/codex-api/src/endpoint/responses_websocket.rs",
+          "symbol": "async fn send_websocket_request(",
+          "role": "supporting_algorithm"
+        }
+      ],
       "tests": [
         {
           "path": "codex-rs/app-server/tests/suite/v2/turn_start.rs",
           "kind": "product_protocol_integration",
           "command": "just test -p codex-app-server --test all turn_start"
-        }
+        },
+        "codex-rs/core/src/client_hosted_configuration_tests.rs",
+        "codex-rs/codex-api/src/endpoint/responses_dispatch_guard_tests.rs",
+        "codex-rs/codex-api/src/endpoint/responses_websocket_dispatch_tests.rs"
       ],
-      "sourceSemantics": "Admits a turn through the single App Server execution path.",
+      "sourceSemantics": "Admits a turn through the single App Server execution path. The actual ModelClient builds an observation from the selected model and provider configuration, base instructions, tools and request purpose. Owner incarnation distinguishes replacement and ABA changes. The original observation is retained through Memory contribution and asynchronous request preparation. The HTTP retry path and WebSocket physical send path revalidate it at final use, including the actual queued WebSocket pump. This is a hosted configuration observation; the exact tokenizer, model-role match, final serializer profile and full Context CURRENT projection remain separate required inputs.",
       "operation": "submit_turn",
       "nativeSymbol": "pub(crate) async fn turn_start(",
       "sourcePath": "codex-rs/app-server/src/request_processors/turn_processor.rs",
@@ -129,7 +158,11 @@
     }
   ],
   "repositoryControlledGaps": [
-    "current runtime.codex exact-head, deterministic synthetic-merge, focused product fault-matrix, and product E2E evidence are pending for this composed candidate"
+    "current runtime.codex exact-head, deterministic synthetic-merge, focused product fault-matrix, and product E2E evidence are pending for this composed candidate",
+    "Qualify the actual Core, API, extension API and Memory extension owners at the combined source. The thirteen new source-defined regressions are required members of the complete compiled inventories, not replacements for those inventories.",
+    "Supply the selected model role with a verified exact tokenizer artifact and matching final-payload serializer/profile. The current byte-count estimator cannot provide ExactTokenizerV2, and the hosted configuration observation alone is not a complete ContextModelProfileV2.",
+    "The concrete exact-tokenizer artifact adapter admits the pinned MiniLM retrieval-encoder role on Linux x86_64. The selected hosted generation model requires its own matching qualified tokenizer and final serializer before composing a hosted Context model profile.",
+    "Execute the complete Core inventory in default and hia-native modes and the extension-api inventory in its existing default mode on the final combined tree. The repository validator retains these additional owners, requires native arithmetic-policy admission, and compares every executed JUnit identity against the freshly compiled inventory. Its Python controller regressions do not replace actual Rust consumer execution."
   ],
   "externalEvidenceGates": [
     "independently operated final-use authority endpoint, signer-key custody, pathname plus connected-peer socket identity, trusted time/revocation distribution, and external anti-rollback recovery for replay/epoch state",
@@ -309,11 +342,11 @@
   "sourceObjects": [
     {
       "path": "codex-rs/app-server",
-      "object": "5479b16608a1db866fc1e07704560e2e03be8214"
+      "object": "f3ef51e3a01fc4c4fcffa3e4b4751556282b81fd"
     },
     {
       "path": "codex-rs/app-server/src/request_processors/thread_processor.rs",
-      "object": "33342dade87180bcbd5e71a678330bd6a5041c5d"
+      "object": "5d5f5167f74069236a40de2ff535d577361f034e"
     },
     {
       "path": "codex-rs/app-server/src/request_processors/turn_processor.rs",
@@ -328,12 +361,40 @@
       "object": "7cf967f0670c8d5b5e258e839e7a1f7a85833c00"
     },
     {
+      "path": "codex-rs/codex-api/src/endpoint/responses_dispatch_guard_tests.rs",
+      "object": "a2b4e96a19c7fbeb5f1dc1d87af1f4ebdc55d0f2"
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/responses_websocket.rs",
+      "object": "cffc6ef886092912942eb825e03fc5763029d9ad"
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/responses_websocket_dispatch_tests.rs",
+      "object": "394c5d0995b3f07fb2a4fa544a09edd71212b691"
+    },
+    {
+      "path": "codex-rs/codex-api/src/endpoint/session.rs",
+      "object": "d6b5c4479fcd020fcf75a124361c37c6c5bf3c48"
+    },
+    {
       "path": "codex-rs/codex-app-server/BINDING.json",
       "object": "f3dec1f92ed39c2eeed2b7a97b34babb01800197"
     },
     {
+      "path": "codex-rs/core/src/client.rs",
+      "object": "9451a70d891d5db9ed97230f44e01f2f8eb143d3"
+    },
+    {
+      "path": "codex-rs/core/src/client_hosted_configuration.rs",
+      "object": "09c8bb0da63e3b49f8b97d93e98ffdd94d2ae439"
+    },
+    {
+      "path": "codex-rs/core/src/client_hosted_configuration_tests.rs",
+      "object": "95d4394d29ca24fac4789896e81ca2e7759d4956"
+    },
+    {
       "path": "codex-rs/core/src/codex_thread.rs",
-      "object": "017d71c84dc6d880864811b46eb7e095f11563e7"
+      "object": "a9b22f7e80210dbb873d31b93bab310b31775c58"
     },
     {
       "path": "codex-rs/core/src/tools/executed_tool_calls_tests.rs",
@@ -344,8 +405,12 @@
       "object": "f8ff2cfcb8dc0daad9e88077de63a53bc18daa49"
     },
     {
+      "path": "codex-rs/ext/extension-api/src/hosted_model_configuration.rs",
+      "object": "08107f2793b09fa012e49ec4e6bfb18b504d3b42"
+    },
+    {
       "path": "codex-rs/hepta-agentd/src/app_runtime.rs",
-      "object": "b25375be9219be18baba2ab4d3488658d0040897"
+      "object": "c8c1eb33cbcb42d870ee7a616bf3057d2b6ca0f8"
     },
     {
       "path": "codex-rs/hepta-codex-adapter",

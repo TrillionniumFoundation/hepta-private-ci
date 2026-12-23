@@ -12,6 +12,9 @@ default = ["codex-hepta-agentd/default"]
 # Legacy execute admission and the native journal Reserve validation prefix.
 # The existing Rust owner, dispatch and journal writes retain their original route.
 hia-native = [
+    "codex-hepta-agentd/hia-native",
+    "codex-hepta-neuron/hia-native",
+    "codex-hepta-types/hia-native",
     "dep:codex-utils-hia-native",
     "codex-utils-hia-native/inference-admission",
     "codex-hepta-infer-core/hia-native",
@@ -51,6 +54,11 @@ codex-hepta-infer-core = { path = "../hepta-infer-core" }
 sha2 = { workspace = true }
 
 [dev-dependencies]
+codex-hepta-cognitive-types = { path = "../hepta-cognitive-types" }
+codex-hepta-learning-ledger = { path = "../hepta-learning-ledger" }
+codex-hepta-memory = { workspace = true }
+codex-hepta-memory-retrieval = { path = "../hepta-memory-retrieval" }
+wiremock = { workspace = true }
 pretty_assertions = { workspace = true }
 codex-utils-cargo-bin = { workspace = true }
 core_test_support = { workspace = true }

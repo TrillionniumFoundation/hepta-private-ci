@@ -1,0 +1,936 @@
+{
+  "schema": "hepta.artifacts-current-union.required-identities.recovered.v1",
+  "source_commit": "d9c6f824a5121dcd8bc4b2b13585cdf46edb4684",
+  "source_tree": "29402e8be96d4188c330dc298d9566b0482e0d17",
+  "original_handoff": {
+    "path": "/home/alex/hepta-hia-a27d-retrieval-artifact-history-r2/qualified-handoff-r1/receipt.json",
+    "bytes": 63330,
+    "sha256": "3976ecd7c425e84d87ac022b8a85ba6c98958d01fc16b306f8edbcee8aa9d276"
+  },
+  "extracted_from_complete_original_receipt": true,
+  "original_obligations_file_not_claimed_recovered": true,
+  "independent_artifacts_ids": [
+    [
+      "codex-hepta-learning-artifacts",
+      "admin::tests::owner_status_is_bounded_read_only_and_scope_specific"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "admission_v3::tests::art_05_admission_binds_exact_withdrawal_head"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "admission_v3::tests::art_05_admission_is_domain_registry_and_scope_bound"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "admission_v3::tests::art_05_admission_rejects_unscoped_withdrawal_registry"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "admission_v3::tests::art_05_withdrawal_race_invalidates_admission"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "cell_bundle::tests::bundle_binds_every_component_and_rejects_missing_lineage"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "cell_bundle::tests::changed_computation_requires_explicit_reset_or_qualified_migration"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "cell_bundle::tests::readback_rejects_other_partition_owner_operation_version_or_checkpoint"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "cell_bundle::tests::rollback_is_a_new_generation_bound_to_the_actual_current_bundle"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "cell_parameter_bundle::tests::digest_mismatch_and_missing_predecessor_fail_closed"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "cell_parameter_bundle::tests::malformed_inheritance_fails_closed"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "cell_parameter_bundle::tests::manifest_references_must_match_the_entire_artifact"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "cell_parameter_bundle::tests::owner_cas_append_receipt_replay_and_predecessor_check"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "cell_parameter_bundle::tests::rollback_cannot_claim_restoration_while_replacing_components_or_state"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "cell_parameter_bundle::tests::rollback_is_a_new_generation_and_conflicts_fail_closed"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "cell_parameter_bundle::tests::rollback_request_replay_survives_lost_acknowledgement_and_later_successor"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "cell_parameter_bundle::tests::schema_and_owner_are_static_and_authority_free"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "cell_parameter_bundle::tests::sealed_bundle_round_trip_binds_lineage_manifest_and_bundle_digest"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "closure_v2::tests::art_01_manifest_v2_normalizes_complete_lineage"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "closure_v2::tests::art_02_persistent_withdrawal_blocks_future_admission_and_replays"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "closure_v2::tests::art_03_registry_head_witness_rejects_rollback"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "closure_v2::tests::art_04_lifecycle_forbids_self_selection_and_state_skips"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "closure_v2::tests::artifact_manifest_rejects_duplicate_lineage_and_missing_rollback_parent"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "dataset_revocation::tests::batch_revokes_direct_targets_and_blocks_descendants_without_mutating_input"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "dataset_revocation::tests::changed_notice_or_evaluator_under_same_operation_conflicts"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "dataset_revocation::tests::identical_retry_reuses_existing_events_and_history"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "dataset_revocation::tests::later_target_role_collision_discards_entire_preparation"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "dataset_revocation::tests::persisted_batch_reopens_and_blocks_candidate_but_keeps_clean_rollback"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "dataset_revocation::tests::quarantined_targets_revoke_and_previously_revoked_targets_are_reported"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "dataset_revocation::tests::stale_snapshot_missing_dataset_and_empty_notice_reject"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "dataset_revocation::tests::target_quota_rejects_without_partial_registry_mutation"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "durable_snapshots::tests::art_08_lifecycle_snapshot_recovers_after_historical_actor_expiry"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "durable_snapshots::tests::art_08_scoped_withdrawal_snapshot_round_trips_and_rejects_cross_scope_receipt"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "hcsn_candidate::tests::credit_and_local_plasticity_are_not_task_gradients"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "hcsn_candidate::tests::handoff_rejects_unknown_schema_trailing_data_and_operation_rebinding"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "hcsn_candidate::tests::partial_steps_or_disconnected_cells_cannot_be_published_as_complete"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "hcsn_candidate::tests::payload_receipt_or_model_identity_changes_are_rejected_before_writing"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "hcsn_candidate::tests::publication_still_revalidates_owner_authority"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "hcsn_candidate::tests::task_bp_candidate_uses_fenced_owner_retries_and_reopens"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "hcsn_candidate::tests::withdrawal_after_preparation_blocks_publication"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "invariant_tests::property_exact_duplicate_has_one_successful_mutation"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "invariant_tests::property_identity_drift_is_never_idempotent"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "invariant_tests::property_revoked_dependency_never_reactivates"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "iteration::invariant_tests::direct_transition_rejects_missing_rollback_without_mutation"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "iteration::invariant_tests::direct_transition_rejects_self_rollback_without_mutation"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "iteration::invariant_tests::ledger_rejection_preserves_snapshot_and_does_not_consume_evidence"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "iteration::invariant_tests::recovered_history_cannot_promote_a_candidate_without_rollback"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "iteration::invariant_tests::valid_candidate_and_ledger_share_every_transition_and_recover_exactly"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "iteration::tests::candidate_requires_predecessor_after_draft"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "iteration::tests::transitions_are_monotonic_and_terminal"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "iteration_ledger::tests::records_bounded_external_transitions"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "iteration_ledger::tests::snapshot_replay_is_exact_and_duplicate_receipts_fail"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "learning_iteration::profile_tests::frozen_profile_is_required_and_committed_before_any_owner_work"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "learning_iteration::profile_tests::frozen_scope_preserves_the_owner_profile_across_request_and_snapshot_readback"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "learning_iteration::profile_tests::trainer_and_evaluator_cannot_replace_the_frozen_profile"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "learning_iteration::retained_tests::existing_cutover_signing_bytes_are_preserved_and_retained_use_has_its_own_tag"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "learning_iteration::retained_tests::retained_task_and_model_cutover_are_not_interchangeable"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "learning_iteration::retained_tests::retained_use_rejects_wrong_partition_selection_and_missing_owner_receipts"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "learning_iteration::tests::completes_only_after_next_task_and_replays_every_durable_boundary"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "learning_iteration::tests::failed_validation_never_advances_checkpoint"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "learning_iteration::tests::no_update_cannot_skip_selection_or_substitute_a_no_admissible_proposal"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "learning_iteration::tests::no_update_keeps_baseline_and_replays_selection_and_actual_next_use"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "learning_iteration::tests::over_budget_dataset_and_cross_dataset_training_are_rejected"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "learning_iteration::tests::owner_independence_is_checked_before_any_stage"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "learning_iteration::tests::replay_rejects_missing_receipts_changed_budget_and_false_next_use"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "learning_iteration_scope::tests::cell_scope_rejects_every_frozen_component_before_evaluation"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "learning_iteration_scope::tests::organ_scope_preserves_cell_and_both_scopes_freeze_original_training_rule"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "learning_iteration_scope::tests::scope_is_exactly_bound_and_base_release_requires_a_different_owner"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "lifecycle_journal::producer_binding_tests::changing_declared_producer_cannot_authorize_self_evaluation"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "lifecycle_journal::producer_binding_tests::producer_binding_is_per_artifact_and_survives_credential_rotation"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "lifecycle_journal::producer_binding_tests::snapshot_recovery_rejects_changed_historical_producer"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "lifecycle_journal::tests::art_06_lifecycle_journal_enforces_head_state_and_role"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "lifecycle_journal::tests::art_06_lifecycle_journal_replays_exact_snapshot"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "lifecycle_journal::tests::art_06_lifecycle_snapshot_replay_survives_actor_expiry"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_host::current_reader_tests::current_reader_does_not_initialize_a_missing_owner"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_host::current_reader_tests::current_reader_follows_head_advance_and_keeps_independent_floor"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_host::current_reader_tests::current_reader_reads_while_owner_retains_exclusive_writer_fence"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_host::current_reader_tests::current_reader_rejects_revoked_expired_or_unbacked_current"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_host::tests::authenticated_current_head_is_discovered_and_signature_drift_rejects"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_host::tests::current_head_rotation_preserves_history_and_requires_current_key_epoch"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_host::tests::independent_current_head_anchor_rejects_restored_old_backup"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_host::tests::owner_host_checkpoint_recovery_requires_exact_snapshot"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_host::tests::owner_host_exclusively_fences_writer_lease"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_host::tests::owner_host_process_kill_reopen_matrix"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_service::tests::current_view::current_view_is_bound_to_live_storage_trust_key_and_epoch"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_service::tests::current_view::current_view_rechecks_original_head_expiry_and_scheduled_signer_revocation"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_service::tests::current_view::current_view_rejects_advanced_head_and_real_reopened_recovery_fence"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_service::tests::named_owner_service_publishes_retries_and_reopens_from_current_head"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_service::tests::owner_service_bad_signature_has_no_durable_side_effect"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_service::tests::owner_service_durable_drain_survives_reopen_and_exact_retry"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_service::tests::owner_service_fences_current_view_until_interrupted_publication_is_reconciled"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_service::tests::owner_service_invalid_durable_drain_does_not_acknowledge_or_reopen"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_service::tests::owner_service_payload_drift_has_no_durable_side_effect"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_service::tests::owner_service_proposed_head_mismatch_is_rejected_before_prepare"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_service::tests::owner_service_readiness_requires_a_live_writer_lease"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_service::tests::owner_service_readonly_ack_survives_expiry_and_shutdown_without_mutation"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_service::tests::owner_service_refuses_new_id_after_corrupt_checkpoint"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_service::tests::owner_service_reopens_registry_before_resuming_publication"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_service::tests::owner_service_rotation_resumes_without_recreating_prepared"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_service::tests::owner_service_shutdown_closes_admission_without_losing_fence"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_service::tests::owner_service_terminal_retry_rejects_payload_and_head_drift"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "owner_service::tests::owner_service_time_cannot_regress"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_boundary_candidate::tests::all_four_evidence_records_and_candidate_bytes_are_bound"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_boundary_candidate::tests::boundary_candidate_uses_fenced_owner_retries_and_reopens"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_boundary_candidate::tests::failed_or_incomplete_coupled_solves_are_not_complete_candidates"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_boundary_candidate::tests::handoff_rejects_bp_schema_trailing_data_unknown_status_and_wrong_operation"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_boundary_candidate::tests::metric_layout_measure_and_boundary_cannot_be_rebound"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_boundary_candidate::tests::publication_still_requires_owner_authority_and_current_dataset_frontier"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_boundary_candidate::tests::shard_publication_tests::complete_shards_publish_through_the_same_fenced_owner"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_boundary_candidate::tests::shard_publication_tests::every_recovery_phase_requires_original_contract_and_complete_sidecars"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_boundary_candidate::tests::shard_publication_tests::historical_sharded_ack_rechecks_disk_and_never_repairs_or_rebinds_it"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_boundary_candidate::tests::shard_publication_tests::historical_sharded_ack_requires_stored_manifest_and_never_repairs_it"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_boundary_candidate::tests::shard_publication_tests::owner_sharded_ack_is_rechecked_in_a_fresh_process"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_boundary_candidate::tests::shard_publication_tests::owner_sharded_preflight_rejects_bad_signature_lease_bytes_and_generic_route_without_writes"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_boundary_candidate::tests::shard_publication_tests::partial_sidecar_io_retains_prepared_and_fences_unrelated_operations"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_boundary_candidate::tests::shard_publication_tests::public_host_payload_and_ack_cannot_bypass_typed_guard_or_expired_lease"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_boundary_candidate::tests::shard_publication_tests::public_host_rejects_memory_only_phases_before_registry_witness_or_ack_writes"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_parameter_shard_storage::tests::complete_real_files_reopen_with_exact_external_receipt"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_parameter_shard_storage::tests::invalid_owner_limit_cannot_write_admitted_files"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_parameter_shard_storage::tests::last_payload_corruption_prevents_every_file_write"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_parameter_shard_storage::tests::partial_write_interference_returns_no_complete_receipt"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_parameter_shard_storage::tests::rejects_external_receipt_job_generation_and_layout_rebinding"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_parameter_shard_storage::tests::rejects_real_file_mutation_truncation_and_growth"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_parameter_shard_storage::tests::total_owned_byte_budget_and_owner_coverage_are_enforced"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_parameter_shards::tests::manifest_binds_mixed_encodings_and_independently_admitted_layouts"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_parameter_shards::tests::preserves_io_failure_without_returning_partial_proof"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_parameter_shards::tests::rejects_noncanonical_metadata_overflow_and_rebinding"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_parameter_shards::tests::rejects_owner_coverage_before_consuming_any_stream"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_parameter_shards::tests::rejects_truncated_changed_and_oversized_actual_streams"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pft_parameter_shards::tests::verifies_full_pythia_shard_sizes_with_bounded_streaming_space"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pinned::tests::cached_consumer_observes_revocation_before_use_and_cannot_revive_from_backup"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pinned::tests::cached_consumer_rejects_longer_fork_and_backwards_frontier"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pinned::tests::cached_consumer_rejects_new_scope_and_corrupt_current_file_without_calling_consumer"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pinned::tests::current_view_acquisition_failure_permanently_closes_cached_consumer"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pinned::tests::loads_exact_pinned_manifest_and_payload"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pinned::tests::objective_and_compatibility_drift_are_pin_mismatches"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pinned::tests::quarantined_candidate_blocks_loading"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pinned::tests::revoked_ancestor_blocks_loading"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pinned::tests::tampered_payload_is_rejected"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "pinned::tests::wrong_epoch_binding_is_rejected"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "publication::tests::art_07_crash_snapshots_never_promote_partial_publication"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "publication::tests::art_07_publication_requires_ordered_durable_phases_before_ack"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "publication::tests::art_07_registry_projection_cannot_swap_payload_or_identity"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "publication::tests::art_07_withdrawal_advance_blocks_recovered_publication"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "registry::tests::ancestor_revocation_makes_derived_artifacts_ineligible"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "registry::tests::artifact_producer_cannot_self_evaluate"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "registry::tests::derived_artifact_requires_monotonic_matching_lineage"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "registry::tests::event_identity_reuse_with_drift_fails"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "registry::tests::quarantine_and_revoke_remove_candidate_eligibility"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "registry::tests::registration_is_immutable_and_idempotent"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "registry::tests::snapshot_replay_preserves_lineage_and_state"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "selection::tests::art_12_independent_selector_binds_exact_current_and_manifest"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "selection::tests::art_12_selection_rejects_self_selection_and_revoked_selector"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "selection::tests::art_12_verified_selection_records_only_selected_transition"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "sensor_core_registry::tests::operator_sensor_core_projection_has_one_physical_owner"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "sensor_core_registry::tests::operator_sensor_core_projection_tracks_revocation_without_second_write"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::budget_tests::empty_snapshot_keeps_corrupt_semantics"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::budget_tests::exact_file_is_read_from_start_even_with_a_nonzero_cursor"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::budget_tests::global_ceiling_and_empty_payload_keep_capacity_semantics"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::budget_tests::pre_read_and_post_read_metadata_use_the_same_error_priority"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::budget_tests::short_nonempty_file_is_also_rejected_without_reading"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::budget_tests::wrong_exact_length_is_rejected_before_any_seek_or_read"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::lock_tests::created_target_held_by_another_writer_fails_busy_without_writing"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::lock_tests::failed_read_releases_own_lock_with_transient_duplicate_retained"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::lock_tests::readonly_handles_load_registry_and_payload"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::lock_tests::shared_readers_coexist_and_existing_path_cannot_be_recreated"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::lock_tests::write_guard_releases_lock_with_transient_duplicate_retained"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::tests::bytes_appearing_after_atomic_creation_are_indeterminate"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::tests::concurrent_creation_has_exactly_one_winner"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::tests::contained_write_rejects_escape_and_validates_before_create"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::tests::contained_write_rejects_symlink_ancestor"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::tests::create_only_capability_debug_is_opaque"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::tests::created_target_permissions_are_never_wider_than_owner_read_write"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::tests::current_head_witness_rejects_stale_or_tampered_receipts"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::tests::current_head_witness_round_trips_only_with_current_requirement"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::tests::every_truncation_and_wrong_external_witness_rejects_without_repair"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::tests::existing_empty_and_truncated_files_are_never_adopted"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::tests::existing_nonempty_file_is_never_reopened_for_writing"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::tests::existing_symlinks_are_never_followed_for_creation"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::tests::noncanonical_encoding_rejects_even_with_rehashed_file_receipt"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::tests::payload_corruption_and_invalid_receipt_reject"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::tests::payload_rejects_wrong_bytes_without_reusing_its_created_target"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::tests::revoked_payload_cannot_be_loaded_from_current_registry"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::tests::sensor_core_kind_survives_durable_registry_roundtrip"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::tests::snapshot_reopens_exact_history_and_revoked_ancestors"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage::tests::zero_binding_leaves_created_file_empty_for_host_reconciliation"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage_hygiene::tests::orphan_cleanup_never_follows_final_symlink"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage_hygiene::tests::orphan_cleanup_preserves_a_target_held_by_an_active_writer_or_reader"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage_hygiene::tests::orphan_cleanup_rejects_path_escape"
+    ],
+    [
+      "codex-hepta-learning-artifacts",
+      "storage_hygiene::tests::orphan_cleanup_removes_only_zero_length_regular_file"
+    ]
+  ],
+  "original_parent_protocols": [
+    {
+      "child": [
+        "codex-hepta-learning-artifacts",
+        "owner_host::tests::owner_host_process_fault_worker"
+      ],
+      "parent": [
+        "codex-hepta-learning-artifacts",
+        "owner_host::tests::owner_host_process_kill_reopen_matrix"
+      ],
+      "source_path": "codex-rs/hepta-learning-artifacts/src/owner_host.rs",
+      "standalone_child_qualified": false,
+      "parent_junit_attributes": {
+        "name": "owner_host::tests::owner_host_process_kill_reopen_matrix",
+        "classname": "codex-hepta-learning-artifacts",
+        "timestamp": "2026-12-17T21:47:41.879-08:00",
+        "time": "0.726"
+      },
+      "original_parent_success_observed": true,
+      "worker_executed_by_original_parent_protocol": true
+    },
+    {
+      "child": [
+        "codex-hepta-learning-artifacts",
+        "pft_boundary_candidate::tests::shard_publication_tests::owner_sharded_cold_worker"
+      ],
+      "parent": [
+        "codex-hepta-learning-artifacts",
+        "pft_boundary_candidate::tests::shard_publication_tests::owner_sharded_ack_is_rechecked_in_a_fresh_process"
+      ],
+      "source_path": "codex-rs/hepta-learning-artifacts/src/pft_parameter_shards_publication_tests.rs",
+      "standalone_child_qualified": false,
+      "parent_junit_attributes": {
+        "name": "pft_boundary_candidate::tests::shard_publication_tests::owner_sharded_ack_is_rechecked_in_a_fresh_process",
+        "classname": "codex-hepta-learning-artifacts",
+        "timestamp": "2026-12-17T21:47:48.577-08:00",
+        "time": "0.198"
+      },
+      "original_parent_success_observed": true,
+      "worker_executed_by_original_parent_protocol": true
+    }
+  ],
+  "required_agentd_in_both_modes": [
+    [
+      "codex-hepta-agentd",
+      "intuition_policy::shared_terminal_runtime_tests::capture::retrieval::candidate::restore::publication::cold_historical_ack_does_not_replace_corrupt_or_missing_actual_payload"
+    ],
+    [
+      "codex-hepta-agentd",
+      "intuition_policy::shared_terminal_runtime_tests::capture::retrieval::candidate::restore::publication::cold_publication_checks_original_signed_material_after_a_valid_history_checksum"
+    ],
+    [
+      "codex-hepta-agentd",
+      "intuition_policy::shared_terminal_runtime_tests::capture::retrieval::candidate::restore::publication::cold_publication_keeps_original_ack_under_a_later_legitimate_current_head"
+    ],
+    [
+      "codex-hepta-agentd",
+      "intuition_policy::shared_terminal_runtime_tests::capture::retrieval::candidate::restore::publication::cold_publication_refuses_a_missing_or_substituted_original_ack_without_writing"
+    ],
+    [
+      "codex-hepta-agentd",
+      "intuition_policy::shared_terminal_runtime_tests::capture::retrieval::candidate::restore::publication::cold_publication_refuses_current_learning_trust_revocation_and_retains_the_real_ack"
+    ],
+    [
+      "codex-hepta-agentd",
+      "intuition_policy::shared_terminal_runtime_tests::capture::retrieval::candidate::restore::publication::cold_publication_refuses_current_memory_withdrawal_and_retains_the_real_ack"
+    ],
+    [
+      "codex-hepta-agentd",
+      "intuition_policy::shared_terminal_runtime_tests::capture::retrieval::candidate::restore::publication::cold_publication_refuses_poisoned_original_retrieval_owner_without_repair"
+    ],
+    [
+      "codex-hepta-agentd",
+      "intuition_policy::shared_terminal_runtime_tests::capture::retrieval::candidate::restore::publication::cold_publication_requires_an_independent_configured_floor_even_for_self_consistent_files"
+    ],
+    [
+      "codex-hepta-agentd",
+      "intuition_policy::shared_terminal_runtime_tests::capture::retrieval::candidate::restore::publication::cold_publication_restores_actual_original_artifacts_and_new_model_without_republishing"
+    ],
+    [
+      "codex-hepta-agentd",
+      "intuition_policy::shared_terminal_runtime_tests::capture::retrieval::candidate::restore::publication::corrupt_or_oversize_publication_history_cannot_inject_a_floor_or_current_authority"
+    ]
+  ],
+  "original_terminals": {
+    "completion_terminal": {
+      "at_unix_ms": 1797572874695,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a287b0fddf-774e-465b",
+      "launch_nonce": "424bde2cbf73584668bb14a0f55478c4",
+      "log_bytes": {
+        "stderr": {
+          "seen": 127,
+          "stored": 127
+        },
+        "stdout": {
+          "seen": 1266,
+          "stored": 1266
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "prior_terminal": {
+      "at_unix_ms": 1797572355762,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a2879e5fa5-774e-4548",
+      "launch_nonce": "13fc6f6a8afd98ad40dfafc99b5d98be",
+      "log_bytes": {
+        "stderr": {
+          "seen": 127,
+          "stored": 127
+        },
+        "stdout": {
+          "seen": 1674,
+          "stored": 1674
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "future_merged_source_qualified": false,
+  "standalone_child_success_claimed": false
+}

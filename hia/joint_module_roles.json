@@ -532,12 +532,25 @@
       "entry_profile": "borrowed-buffers-u32-v1",
       "hia_source": "hia/utf8_stream.hepta",
       "production_link_sites": [
-        "codex-rs/utils/stream-parser/build.rs"
+        "codex-rs/utils/stream-parser/build.rs",
+        "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "Public Utf8StreamParser<P> byte validation through hia-native; original generic inner parser and container effects remain in Rust.",
+      "production_entry": "Public Utf8StreamParser<P> byte validation through hia-native; original generic inner parser and container effects remain in Rust. The explicit Context V3 text serializer validates each complete admitted item through the same bounded module; the Context host retains aggregate allocation and token budgets.",
       "source_revision": "c51d6b43e34fcad84dede68f4824ed89780e31b4",
       "source_git_blob": "1ca698b92767507ff68de4b7fad120079a044c83",
-      "source_sha256": "00e8aa9e262d0cff4685c6755671495eaf60111401dd5e477c864a19a3388e63"
+      "source_sha256": "00e8aa9e262d0cff4685c6755671495eaf60111401dd5e477c864a19a3388e63",
+      "consumer_packages": [
+        {
+          "package": "codex-utils-stream-parser",
+          "path": "codex-rs/utils/stream-parser"
+        },
+        {
+          "package": "codex-hepta-context-compiler",
+          "path": "codex-rs/hepta-context-compiler",
+          "link_site": "codex-rs/utils/hia-native/build.rs",
+          "link_feature": "context-text-framing"
+        }
+      ]
     },
     {
       "module": "inline_hidden_tag",
@@ -743,7 +756,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "FixedQ32 checked add/sub/mul/div/clamp and ProbabilityQ32::from_raw; NDU mul_q32_ties_even through separate nearest-even operation 6",
+      "production_entry": "FixedQ32 checked add/sub/mul/div/clamp and ProbabilityQ32::from_raw; NDU mul_q32_ties_even through separate nearest-even operation 6; MemoryRetrieval forwards its standalone hia-native feature to the existing checked score accumulation, channel weighting and engram Q32 arithmetic. Existing owners retain ordering, u128 aggregate ratios, floating-point updates, snapshot validation and durable state",
       "consumer_packages": [
         {
           "package": "codex-hepta-types",
@@ -792,6 +805,26 @@
         {
           "package": "codex-hepta-ndu",
           "path": "codex-rs/hepta-ndu"
+        },
+        {
+          "package": "codex-hepta-memory-retrieval",
+          "path": "codex-rs/hepta-memory-retrieval",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-learning-artifacts",
+          "path": "codex-rs/hepta-learning-artifacts",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
         }
       ],
       "raw_abi_gate": "test_types_fixed_abi.py",
@@ -809,7 +842,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "validate_id_profile_raw and existing StableId/namespace public callers for eight profile grammars; profile-name lookup, monotonic counters and authority postures remain outside this migration",
+      "production_entry": "validate_id_profile_raw and existing StableId/namespace public callers for eight profile grammars; profile-name lookup, monotonic counters and authority postures remain outside this migration; MemoryRetrieval forwards its standalone hia-native feature to existing StableId consumers through codex-hepta-types. Existing owners retain digest hashing, snapshot validation and durable state",
       "consumer_packages": [
         {
           "package": "codex-hepta-types",
@@ -878,6 +911,26 @@
         {
           "package": "codex-hepta-agentd",
           "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-memory-retrieval",
+          "path": "codex-rs/hepta-memory-retrieval",
+          "via": [
+            {
+              "package": "codex-hepta-types",
+              "path": "codex-rs/hepta-types"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-cell-roles",
+          "path": "codex-rs/hepta-cell-roles",
           "via": [
             {
               "package": "codex-hepta-types",
@@ -1270,9 +1323,9 @@
         }
       ],
       "raw_abi_gate": "test_supervisor_restart_abi.py",
-      "source_revision": "7b813cdf8b8e587b9444424d71fbdf42514a391f",
-      "source_git_blob": "ef426c41afdd322b580f28515c31499421ae3b78",
-      "source_sha256": "c21eeef5ee49befc21188b9753a5efccc20b818d74ea9c53e36910a0acbabfa0"
+      "source_revision": "862fbed072646cc83dde32471166ee1f1377913a",
+      "source_git_blob": "81393eefb51f9218a3ea233589af1d04a1f6ea19",
+      "source_sha256": "697b147b36328078355a74703d5a949a3613c41e06e68c4cbc31cf74bbb9b79e"
     },
     {
       "module": "ndu_fixed",
@@ -2120,8 +2173,8 @@
       ],
       "raw_abi_gate": "test_neuron_output_plan_abi.py",
       "source_revision": null,
-      "source_git_blob": "3a3b045923fc113a40b85c9a21292b7dbdf11897",
-      "source_sha256": "6a049161c9ede66e4e85881a3cfb1a655106e00dcdac630b3fde249d3fe0f72f",
+      "source_git_blob": "b2e6b9c07f8b369ea0fe4bdd65dfa8285101f705",
+      "source_sha256": "defcf2dff71c7147863fcda9fe200563951c55799600aa11fff8098a5f8b7f82",
       "authored_from_revision": "00f93527219d52e2454b4d477b09a8e72c233ad9",
       "abi_contract": "hia/neuron_output_plan.buffer_contract.json"
     },
@@ -2245,6 +2298,44 @@
       "abi_contract": "hia/inference_admission.buffer_contract.json"
     },
     {
+      "module": "inference_journal_budget",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/inference_journal_budget.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "DurableInferenceControl begin_native_capture preflight, append_with_reserved_bytes admission and final replay budget validation. The existing Rust owner retains response-reserve counters, append byte accounting, write/flush/sync, poisoning and file ownership. No second writer or Rust semantic fallback when the HIA feature is enabled.",
+      "raw_abi_gate": "test_inference_journal_budget_abi.py",
+      "source_revision": null,
+      "source_git_blob": "4a6f5c10970a56c1a13b02c69d2677bf99bdaaa2",
+      "source_sha256": "4da109625497d88ec3d17f2c429ab79543a722130c79376a0a337bb632dba956",
+      "authored_from_revision": "fa398d463920751aa34b047ad62700586f7c3b95",
+      "abi_contract": "hia/inference_journal_budget.buffer_contract.json",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-infer-core",
+          "path": "codex-rs/hepta-infer-core",
+          "link_feature": "inference-journal-budget"
+        },
+        {
+          "package": "codex-hepta-infer-worker-host",
+          "path": "codex-rs/hepta-infer-worker-host",
+          "via": [
+            {
+              "package": "codex-hepta-infer-core",
+              "path": "codex-rs/hepta-infer-core"
+            }
+          ],
+          "link_feature": "inference-journal-budget"
+        }
+      ],
+      "integration_parent": "c52607ae54df7dca6b0666562d41eb168f448a7a",
+      "prerequisite_source_packet_sha256": "009f8ead7e71acf6448244b342fa26dddb3168e6c43b34f3365e9fa99275aafc"
+    },
+    {
       "module": "native_reserve_admission",
       "role": "current_opt_in_production",
       "production_protocol_superseded": false,
@@ -2279,6 +2370,927 @@
       "source_sha256": "00ab96388027f57096458bfa6f612a80d7941c05da97ae4a7957bc2555503682",
       "authored_from_revision": "900844e7d4873149ca658c6e90bf9ebdf608511e",
       "abi_contract": "hia/native_reserve_admission.buffer_contract.json"
+    },
+    {
+      "abi_contract": "hia/native_dispatch_admission.buffer_contract.json",
+      "authored_from_revision": "a33deef4920516731fd06d3256148daf31046211",
+      "consumer_packages": [
+        {
+          "link_feature": "native-dispatch-admission",
+          "package": "codex-hepta-infer-core",
+          "path": "codex-rs/hepta-infer-core"
+        },
+        {
+          "link_feature": "native-dispatch-admission",
+          "package": "codex-hepta-infer-worker-host",
+          "path": "codex-rs/hepta-infer-worker-host",
+          "via": [
+            {
+              "package": "codex-hepta-infer-core",
+              "path": "codex-rs/hepta-infer-core"
+            }
+          ]
+        }
+      ],
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/native_dispatch_admission.hepta",
+      "module": "native_dispatch_admission",
+      "production_entry": "Original pure Dispatch input validation prefix in NativeJournal::apply(Event::Dispatch), reached by DurableInferenceControl::dispatch_native, its pre-effect-abort wrapper and existing native journal replay. HIA evaluates actual identity/digest/version bytes, optional-group completeness and unsigned numeric predicates in original error order. Earlier record/state checks and all later record mutation, revision checks, append and existing sole Rust writer remain unchanged. This adds no new writer, grant mechanism, external effect or daemon activation.",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_protocol_superseded": false,
+      "raw_abi_gate": "test_native_dispatch_admission_abi.py",
+      "replacement": null,
+      "role": "current_opt_in_production",
+      "source_git_blob": "1f3915b7b96023ee05c52ab8038e98d6bf8b5962",
+      "source_revision": null,
+      "source_sha256": "07ef450d9806189ad685eb73b8c1705d06d0ce15e562dd972cddfc1b01c9ac24"
+    },
+    {
+      "abi_contract": "hia/native_event_admission.buffer_contract.json",
+      "authored_from_revision": "a33deef4920516731fd06d3256148daf31046211",
+      "consumer_packages": [
+        {
+          "link_feature": "native-event-admission",
+          "package": "codex-hepta-infer-core",
+          "path": "codex-rs/hepta-infer-core"
+        },
+        {
+          "link_feature": "native-event-admission",
+          "package": "codex-hepta-infer-worker-host",
+          "path": "codex-rs/hepta-infer-worker-host",
+          "via": [
+            {
+              "package": "codex-hepta-infer-core",
+              "path": "codex-rs/hepta-infer-core"
+            }
+          ]
+        }
+      ],
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/native_event_admission.hepta",
+      "module": "native_event_admission",
+      "production_entry": "Original read-only admission predicates for NativeJournal::apply Started, RejectBeforeStart, Cancel, Stop and AbortBeforeEffect. HIA receives state and option-presence tags, full UTF-8 byte lengths and the exact bounded identity/digest bytes needed by the original predicates. It preserves state and error priority, reason byte bounds and retry-safe rejection status semantics. Existing record lookup, revision checks, mutation, append, lock ownership and replay remain with the current Rust writer.",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_protocol_superseded": false,
+      "raw_abi_gate": "test_native_event_admission_abi.py",
+      "replacement": null,
+      "role": "current_opt_in_production",
+      "source_git_blob": "b8d24e88a4b7408631003efd0d175bdabefab467",
+      "source_revision": null,
+      "source_sha256": "fe95f7c94f785fe86929a2d54ceefe42de124c6ddc756d479dc9cdc784f34597"
+    },
+    {
+      "abi_contract": "hia/native_observation_admission.buffer_contract.json",
+      "authored_from_revision": "b58586d0a0902236ce92f7ef057b3f4f15a2dd63",
+      "consumer_packages": [
+        {
+          "link_feature": "native-observation-admission",
+          "package": "codex-hepta-infer-core",
+          "path": "codex-rs/hepta-infer-core"
+        },
+        {
+          "link_feature": "native-observation-admission",
+          "package": "codex-hepta-infer-worker-host",
+          "path": "codex-rs/hepta-infer-worker-host",
+          "via": [
+            {
+              "package": "codex-hepta-infer-core",
+              "path": "codex-rs/hepta-infer-core"
+            }
+          ]
+        }
+      ],
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/native_observation_admission.hepta",
+      "module": "native_observation_admission",
+      "production_entry": "Original apply_observation validation and normalization inside NativeJournal::apply(Event::Observe), reached by DurableInferenceControl::settle_native and the same journal replay. HIA evaluates assignment and prior-output byte equality, UTF-8 byte capacities, digest/authority/terminal predicates, token monotonicity and the final turn identity in original order. One immutable snapshot advances through at most three ordered bounded windows; each reply echoes the complete request and success requires full coverage. The Rust adapter applies only the final explicit quarantine/cancel action. Record mutation, revision arithmetic, append, lock ownership, replay and token lifecycle remain with the existing sole Rust writer. A raw continuation frame is not a durable permission or proof of previous calls.",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_protocol_superseded": false,
+      "raw_abi_gate": "test_native_observation_admission_abi.py",
+      "replacement": null,
+      "role": "current_opt_in_production",
+      "source_git_blob": "2a402ddff53fd2cc4e36ca699b78e137e3280825",
+      "source_revision": null,
+      "source_sha256": "de697a9144d04c28e2648a604f9994207668d1c42813ebbfaf829fd98968f655"
+    },
+    {
+      "module": "knowledge_query_rules",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/knowledge_query_rules.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Original KnowledgeSupportV2 validation and temporal visibility, SupportWorkBudget external admission and charge, and external query shape. Existing generation validation and both indexed/full-scan queries use these five functions at their original call sites. The existing Agentd CognitiveContext request reaches indexed KG queries through Memory retrieval, subject to its existing runtime and graph-data conditions. Prompt Optimizer factor-graph consumption is an existing library/test caller of external queries; current Agentd and Intelligence requests do not invoke that graph entry. Digest/error order, signed interval boundaries, saturating work and failed-charge state are preserved. Graph traversal, indexing, optimization, persistence and transaction ownership remain with their existing Rust code.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-kg",
+          "path": "codex-rs/hepta-kg",
+          "link_feature": "knowledge-query-rules"
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-kg",
+              "path": "codex-rs/hepta-kg"
+            }
+          ],
+          "link_feature": "knowledge-query-rules"
+        },
+        {
+          "package": "codex-hepta-prompt-optimizer",
+          "path": "codex-rs/hepta-prompt-optimizer",
+          "via": [
+            {
+              "package": "codex-hepta-kg",
+              "path": "codex-rs/hepta-kg"
+            }
+          ],
+          "link_feature": "knowledge-query-rules"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            },
+            {
+              "package": "codex-hepta-kg",
+              "path": "codex-rs/hepta-kg"
+            }
+          ],
+          "link_feature": "knowledge-query-rules"
+        }
+      ],
+      "raw_abi_gate": "test_knowledge_query_rules_abi.py",
+      "source_revision": null,
+      "source_git_blob": "34001d42654fb8c5c6532accbb5efc07a92249df",
+      "source_sha256": "1aa69a49710d99135329531ab0c984500afdb50ab9fd3acba5f3f8227958defd",
+      "authored_from_revision": "b58586d0a0902236ce92f7ef057b3f4f15a2dd63",
+      "abi_contract": "hia/knowledge_query_rules.buffer_contract.json"
+    },
+    {
+      "module": "ndu_recursive",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/ndu_recursive.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing evaluate_recursive_utility backward numeric loop after every original validation and event framing step. Complete signed Q32 ties-to-even continuation, i128-equivalent clamp and projection count. The same typed entry builds the original complete receipt digest and deny-all authority. Direct current callers are the bounded research ndu-group-control and offline ndu-group-replay binaries, plus library consumers and tests; this module does not integrate a production Agentd recurrence, create an effect owner, or solve a general FBSDE.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-ndu",
+          "path": "codex-rs/hepta-ndu",
+          "link_feature": "ndu-recursive"
+        }
+      ],
+      "raw_abi_gate": "test_ndu_recursive_abi.py",
+      "source_revision": null,
+      "source_git_blob": "3f197b990c28e45f9477bd5bdccdb4e8a63e0083",
+      "source_sha256": "34b158a890276972a1479af7d060ff2e14705cabcb81a9ddc19bf4d42e1d21b7",
+      "authored_from_revision": "b58586d0a0902236ce92f7ef057b3f4f15a2dd63",
+      "abi_contract": "hia/ndu_recursive.buffer_contract.json"
+    },
+    {
+      "module": "memory_recall_decision",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_recall_decision.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing read-only legacy Stage-1 shadow_recall after unchanged request validation, Unicode tokenization, authorization/lifecycle/binding filtering and unique MemoryId ordering. HIA decides bounded lexical score, signed recency, source quotas and token selection. Native failure produces explicit NativeBoundary and never a Rust selection fallback. Cognitive Plane ownership, legacy_attachment_enabled and every production activation default retain their existing gates; modern cognitive retrieval/RRF and authoritative writers are unchanged.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-memory-extension",
+          "path": "codex-rs/ext/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_recall_decision_abi.py",
+      "source_revision": "04e8a1878ea148fa7cfaed5ab46f8e9ec9a047b3",
+      "source_git_blob": "c4ec4873402ff29e2c8cf4154bbf0942832c818f",
+      "source_sha256": "34a9ca9aeca317e2f3abe33d2b5f0c5de504a0ee1256d8350ac988a80768c2fc"
+    },
+    {
+      "module": "objective_timestamp",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/objective_timestamp.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing admit_objective_v1 UTC-to-microsecond parsing at its two original observedAt/deadline call sites. HIA owns the complete Gregorian date, clock and 1..6 fraction parser. Source authentication, trusted time, future/stale/deadline error ordering, canonical digests, Objective compilation and every journal/write remain with their existing owners. Native boundary errors are OBJ-E010 and never select a Rust parser fallback.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-objective",
+          "path": "codex-rs/hepta-objective"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-objective",
+              "path": "codex-rs/hepta-objective"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-objective",
+              "path": "codex-rs/hepta-objective"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_objective_timestamp_abi.py",
+      "source_revision": "31d32695553618741ab7bd41a1f056197cfd057c",
+      "source_git_blob": "fca41eb88bc2f0be566b20e8f115d6225187b5da",
+      "source_sha256": "252888b2e0918e071998f7c9327cceedcc354ed7bdbb9ad936551fc2b7f2b787"
+    },
+    {
+      "module": "cognitive_revalidation",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/cognitive_revalidation.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing revalidate_memory_candidate_tx after unchanged scope authorization, same-transaction head revision lookup and complete explanation decoding. HIA compares the full ordered original scope, content hash, verification, lifecycle reason, signed validity, citation IDs and source hashes, KG generation and digest; eligibility remains last. Bounded borrowed frames stream all original lengths without truncation or a new String/Vec bound. NativeBoundary is propagated without Rust decision fallback. SQL, one read snapshot, authoritative writers and recovery remain with their original owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_cognitive_revalidation_abi.py",
+      "source_git_blob": "9e6f1f6dd6ce155728a9734021dd67f8ef694516",
+      "source_sha256": "07484cb081df108a0ecbe07d9a27e7ceb7f480c9f10978cd8509fd5d1e9953a6",
+      "source_revision": "bb920e148b33670571a0e23ef7e5e7ea2166d4e8"
+    },
+    {
+      "module": "cognitive_learned_order",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/cognitive_learned_order.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing PinnedCognitiveRanker::rank under hia-native: descending full signed FixedQ32 prediction values with stable original candidate index ties, after original model support checks. The typed adapter validates the exact frame and complete permutation before updating context items. Signed CURRENT revalidation, artifact/model admission, authority, original whole-ranking abstention, learning and all writers remain with their existing owners. Generation-bound Memory candidate-union ordering also delegates its final permutation under hia-native: existing BTreeMap iteration establishes ascending record ID/revision order, so equal-score original-index ties reproduce the original three-key comparator exactly. The 512-candidate owner bound, complete typed records, generation/channel checks, score arithmetic, evidence, digest construction and DENY_ALL authority stay with Memory; malformed native replies fail with NativeBoundary without fallback.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd"
+        },
+        {
+          "package": "codex-hepta-memory-retrieval",
+          "path": "codex-rs/hepta-memory-retrieval"
+        }
+      ],
+      "raw_abi_gate": "test_cognitive_learned_order_abi.py",
+      "source_revision": "d65199b84afc029d5ea0b7646e29734e929a82d7",
+      "source_git_blob": "62ddb785cae214647aeaa5d850bfe3dcb1ccb619",
+      "source_sha256": "ea941d12e63d13a2a0a44c9bd6e082fdfdde30b15a601a07b4ce6fea962cd4d1"
+    },
+    {
+      "module": "tabular_statistics",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/tabular_statistics.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing fit_tabular_operator_inner under hia-native delegates only per-cell count, full signed i128 sum, signed FixedQ32 extrema and ties-to-even mean. The typed boundary checks exact unrounded state bounds and validates a complete reply before updating the caller-owned accumulator. Original sample limits, grid and evidence admission, operation checkpoints, evidence ordering, artifact digests and all authoritative writers remain with their existing owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-bellman-operator",
+          "path": "codex-rs/hepta-bellman-operator"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-bellman-operator",
+              "path": "codex-rs/hepta-bellman-operator"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_tabular_statistics_abi.py",
+      "source_revision": "0da3f75585093d10f07d6ecefb2d0ae927c30a9f",
+      "source_git_blob": "2b5ee5dc064fa4b72a19e5e994b6951526795c15",
+      "source_sha256": "52b9d76ac23002d1b066880f12746e6bf59ce401b6e726097eea18d63d5b7484"
+    },
+    {
+      "module": "tabular_cell_bounds",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/tabular_cell_bounds.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing validate_tabular_artifact under hia-native delegates only per-cell count/extrema/attainable ties-to-even mean admission. Direct prediction, encoding and pinned loading retain their original authority, digest, grid, evidence, budget and writer owners. False or malformed native replies return the existing Grid error.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-bellman-operator",
+          "path": "codex-rs/hepta-bellman-operator"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-bellman-operator",
+              "path": "codex-rs/hepta-bellman-operator"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_tabular_cell_bounds_abi.py",
+      "source_revision": "ffa06901b836856162e6631c74bd83ff8db4bf6f",
+      "source_git_blob": "f3a9739186d54ae40602c5eb4291075974225ca0",
+      "source_sha256": "72be10896e1d32691e576ef91cb765c0787eec76533a38f916aa10996b07ba3b"
+    },
+    {
+      "module": "ndu_preference",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/ndu_preference.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing solve_preference_target after original normalization, uniqueness, binding and damping checks. HIA performs the complete bounded preference loop including Q32 nearest-even damping, projection, residuals, revision overflow ordering, convergence and exhaustion. Typed Rust preserves normalized axis identities, state/revision/digest/receipt construction and original error authority.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-ndu",
+          "path": "codex-rs/hepta-ndu"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_ndu_preference_abi.py",
+      "source_revision": "dc5baeecd63e8c27ad42884dcb512b5836d6f381",
+      "source_git_blob": "834ddeb92d3e70066f4b9871b60ea16dc70c950a",
+      "source_sha256": "fb937c63f0f0c08b437e1fc2a9a3078cd371b95d6b16e5a376ca0e83fb0292e5"
+    },
+    {
+      "module": "ndu_aggregation",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/ndu_aggregation.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Complete bounded numerical Sum/Maximum/Minimum/RequireEqual request aggregation in evaluate_candidates_with_policy; original typed validation and global first-error ordering retained.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-ndu",
+          "path": "codex-rs/hepta-ndu"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_ndu_aggregation_abi.py",
+      "source_revision": "5e6dadd80e7140594179f30ba11a3cedb34c734d",
+      "source_git_blob": "515e89a47cd324e1af5b6f7561206764d13bf54f",
+      "source_sha256": "787a46bf0ed80d12879da9a3ec5c4ce3adeb4af45bd46d9ff6ce968e4947cfec"
+    },
+    {
+      "module": "artifact_lifecycle",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/artifact_lifecycle.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Original lifecycle and bounded iteration state-validation predicates only; existing typed owners retain metadata, authority, error ordering and single-writer persistence. Registry production decisions remain in the separate artifact_registry_decision module and its original typed owner. The retained artifact_lifecycle raw oracle still covers the historical registry predicate without selecting it for the current production registry path.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-learning-artifacts",
+          "path": "codex-rs/hepta-learning-artifacts"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-learning-artifacts",
+              "path": "codex-rs/hepta-learning-artifacts"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-learning-artifacts",
+              "path": "codex-rs/hepta-learning-artifacts"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_artifact_lifecycle_abi.py",
+      "source_revision": "c2de36a0ab2b2a8dee9e5c3ec30654cf59a8f60c",
+      "source_git_blob": "5bb74236cce8f9cfc306cacbad0042aad5fdd200",
+      "source_sha256": "06df5e211c678da4823f5a99711a3b5477eb4b5dc70c9ca5c07037035e779b9b"
+    },
+    {
+      "module": "ledger_validation",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/ledger_validation.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Pure outcome-state and exact credit-conservation predicates only; the existing Ledger remains the sole authoritative writer and durable recovery owner. Current retrieval-assignment validation remains in the separate learning_ledger_retrieval module and its typed owner. The retained ledger_validation raw oracle still covers historical retrieval-assignment cases without routing current production retrieval through that domain.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-learning-ledger",
+          "path": "codex-rs/hepta-learning-ledger"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-learning-ledger",
+              "path": "codex-rs/hepta-learning-ledger"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-learning-ledger",
+              "path": "codex-rs/hepta-learning-ledger"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_ledger_validation_abi.py",
+      "source_revision": "91bd22c250ff257b72eb1dbd87ccac79a9233d1d",
+      "source_git_blob": "ffd81d1d0523591cfd39c56ce1c1b51dfd85c350",
+      "source_sha256": "b3b2d6d79242be90eb08c6580d0927dbaf7da6498ef0b51d5fc7ecc365be0d1b"
+    },
+    {
+      "module": "memory_engram_resource_budget",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_engram_resource_budget.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "EngramResourceReceiptV1::validate delegates only its original budget prefix to the private resource_budget::validate adapter when hia-native is selected. The default branch retains all original usize conversions, comparisons and checked multiplication. On the existing Linux x86-64 GNU 64-bit little-endian native target, every u32 counter fits usize and the checked traversal product is at most 131072. HIA preserves the original order: settling steps, candidate count, expanded nodes, active count and active-versus-expanded bound, then traversed synapses. The original real digest comparison follows success unchanged. Native refusal and malformed replies become Arithmetic without fallback. No receipt field, serialization, persistent writer, resource policy or other-platform native support is changed.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory-retrieval",
+          "path": "codex-rs/hepta-memory-retrieval"
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            },
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_engram_resource_budget_abi.py",
+      "source_revision": null,
+      "source_origin": "New HIA source for the exact frozen budget prefix and six original constants. No historical execution qualification is transferred.",
+      "source_git_blob": "165b8b60934d9dbc896129c9c1dea5cc668ea968",
+      "source_sha256": "e83ab7d4bac758f5b8576234a9ecaafb603e891fd1cd4f7be7ab9f7d618a2ca7",
+      "authored_from_revision": "9139986e187d767b541c1bd58835a32dd6950afe",
+      "integration_parent": "c52607ae54df7dca6b0666562d41eb168f448a7a",
+      "abi_contract": "hia/memory_engram_resource_budget.buffer_contract.json"
+    },
+    {
+      "module": "memory_engram_sparse_select",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_engram_sparse_select.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The original snapshot, policy, cue, union and index validation, recurrence, resource receipts, coverage, confidence and digest construction remain in the Rust owner. With hia-native selected, only sparse_select delegates to memory_engram_sparse_select. The kernel retains the positive-only per-population cutoff before inhibition and clamping, then the global cutoff after inhibition; equal scores retain canonical node ordinal order. The default branch preserves the complete original sparse_select body. The borrowed-buffer adapter validates the entire returned activation frame before changing caller-owned activations and propagates Arithmetic on native refusal or malformed replies without fallback. This pure computation owns no state or external effects and does not establish product execution or activation.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory-retrieval",
+          "path": "codex-rs/hepta-memory-retrieval"
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            },
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_engram_sparse_select_abi.py",
+      "source_revision": null,
+      "source_origin": "New HIA sparse competition source authored from the exact 02c4229 original Rust function. Historical execution qualification is not transferred.",
+      "source_git_blob": "6cc40b856e55736f123065754dd179e9faa8ead4",
+      "source_sha256": "03070e3f9aaba72b92fe5f1822e75c3e8915eb82e1d0ab3da8c03159fadf6a9b",
+      "authored_from_revision": "02c4229b2576a31a620a2945aac659fc43acb4ae",
+      "abi_contract": "hia/memory_engram_sparse_select.buffer_contract.json"
+    },
+    {
+      "module": "memory_candidate_admission",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_candidate_admission.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Original generation-bound and Engram retrieval score/OOD inclusion over the validated ordered Q32 candidate union. HIA preserves both admitted populations and the 512-candidate budget. Existing owners retain score creation, identity, ordering, graph settling, observations, assignment publication and the sole authoritative writer; native failures propagate before publication.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory-retrieval",
+          "path": "codex-rs/hepta-memory-retrieval"
+        },
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory",
+          "via": [
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            },
+            {
+              "package": "codex-hepta-memory-retrieval",
+              "path": "codex-rs/hepta-memory-retrieval"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_candidate_admission_abi.py",
+      "source_revision": "abd41c24efa2268c095023c6808a3e59a67f9a5e",
+      "source_git_blob": "e04482fcd066ff632deae41050cd954a48c0c6b8",
+      "source_sha256": "a1d32fee739e585e6b0741872fc4a07a9933adf69b5e36409861dadfed5f67b7"
+    },
+    {
+      "module": "tabular_grid_lookup",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/tabular_grid_lookup.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The original loaded rectangular table under hia-native delegates complete sensor/action binary search and row-major cell-index selection to HIA. CURRENT-fenced Agentd ranking uses ordered windows of at most 512 within its original 1024-candidate limit. The existing owners retain full admission, authoritative Q32 values/evidence, original UnsupportedCell abstention and CURRENT recovery, metrics, final stable ordering and all writers. Native failures propagate without a Rust search fallback.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-bellman-operator",
+          "path": "codex-rs/hepta-bellman-operator"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-bellman-operator",
+              "path": "codex-rs/hepta-bellman-operator"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_tabular_grid_lookup_abi.py",
+      "source_revision": "8802ad12424e9f388365d06720add00b8db88036",
+      "source_git_blob": "79e1b66db3405489d91b54731693c0dd1d21e3d0",
+      "source_sha256": "8300f41bd0045ea6d808ff9241c0f6c92812aefd8b8d669b88788f79e26bb335"
+    },
+    {
+      "module": "intuition_calibrated",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/intuition_calibrated.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing calibrated Intuition numeric reduction after separately qualified ordered request admission: legal/veto, OOD and confidence screening; exact signed Q32 utility/confidence/canonical tie order; counter probability and draw admission; original risk/disposition precedence; complete candidate, abstain and slow-path propensities. Intelligence and Agentd forward their opt-in feature to the existing Intuition call chain. Identity, artifact verification, canonical receipt bytes, random stream source and DENY_ALL authority stay in the host. No persistent owner or new external effect is claimed.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-intuition",
+          "path": "codex-rs/hepta-intuition",
+          "link_feature": "intuition-calibrated"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-calibrated"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-calibrated"
+        }
+      ],
+      "raw_abi_gate": "test_intuition_calibrated_abi.py",
+      "source_revision": null,
+      "source_git_blob": "6ac683dcf4ce4c9db24eb8b0d971b95301f9253d",
+      "source_sha256": "2d4a39094fd4932ba769f77e4b7e6ae4861788c2dc75806da09b10f7a77edc39",
+      "authored_from_revision": "c9aecced79779485e57883d3e967137e7a887612",
+      "abi_contract": "hia/intuition_calibrated.buffer_contract.json"
+    },
+    {
+      "module": "intuition_admission",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/intuition_admission.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing calibrated Intuition ordered request admission: candidate count, required digests, exact unchanged candidate encodings, completeness count, artifact bindings/generation/windows/quality, byte-lexicographic candidate order and support. Reuses the existing intuition-calibrated opt-in feature. Rust retains canonical encodings and Digest32 hashing, typed identity construction, outer V2/V3/V4 checks, artifact authentication, receipts and DENY_ALL authority; no writer or new external effect.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-intuition",
+          "path": "codex-rs/hepta-intuition",
+          "link_feature": "intuition-calibrated"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-calibrated"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-calibrated"
+        }
+      ],
+      "raw_abi_gate": "test_intuition_admission_abi.py",
+      "source_revision": null,
+      "source_git_blob": "e508948ec3898b19ac080ca41961149d65deb8e7",
+      "source_sha256": "a73901a9c85f4b70ace7d6a0c783d3d8bc4dbb9db0833c799abf87921e088adb",
+      "authored_from_revision": "c9aecced79779485e57883d3e967137e7a887612",
+      "abi_contract": "hia/intuition_admission.buffer_contract.json"
+    },
+    {
+      "module": "prompt_portfolio_step",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/prompt_portfolio_step.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "With hia-native selected, the existing optimize owner delegates only each bounded numeric portfolio step through the private typed adapter and borrowed-buffer HIA bridge. The original Rust owner retains complete request validation, candidate and factor identities, BTreeSet graph membership, decision ordering, receipt construction and real digests. The HIA step preserves admission, legality, nonpositive gain, graph conflict, graph substitute, selection limit and budget priority, exact Q32 checked gain addition and marginal excluded gain. The typed adapter checks the complete 152-byte reply, all 104 echoed input bytes, status and state postconditions before caller-owned state changes. Original arithmetic overflow remains Arithmetic; transport or malformed replies become NativeBoundary without fallback. The default branch retains the original selection loop. This pure computation adds no writer, authority, default activation or product qualification.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-prompt-optimizer",
+          "path": "codex-rs/hepta-prompt-optimizer",
+          "link_feature": "prompt-portfolio-step"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-prompt-optimizer",
+              "path": "codex-rs/hepta-prompt-optimizer"
+            }
+          ],
+          "link_feature": "prompt-portfolio-step"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-prompt-optimizer",
+              "path": "codex-rs/hepta-prompt-optimizer"
+            }
+          ],
+          "link_feature": "prompt-portfolio-step"
+        }
+      ],
+      "raw_abi_gate": "test_prompt_portfolio_step_abi.py",
+      "source_revision": null,
+      "source_origin": "New numeric HIA step derived from the complete frozen original Rust loop. Development observations do not transfer qualification to this integrated source.",
+      "source_git_blob": "8cb988466800ea480ddd9b7dbc77f0bc87ff86b0",
+      "source_sha256": "1f30b50b73a88e79bcbde46286c6cb4eee1bc207c12d7995a4793e23acca2925",
+      "authored_from_revision": "9e8de9afcedf22bb1007bb6a8d541fbcb2c0a987",
+      "abi_contract": "hia/prompt_portfolio_step.buffer_contract.json"
+    },
+    {
+      "module": "context_text_framing",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/context_text_framing.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Explicit record_canonical_text_serialization_v3 after compiled profile and selected-set admission: exact ASCII decimal header formatting and role spellings. The host retains per-item/aggregate caps, typed segments, receipt digests, full-payload tokenization and provider effects. Native refusal has no Rust fallback.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-context-compiler",
+          "path": "codex-rs/hepta-context-compiler",
+          "link_feature": "context-text-framing"
+        }
+      ],
+      "raw_abi_gate": "test_context_text_framing_abi.py",
+      "source_revision": "f6e480ec49c401a296e4bd40cb764785b5892659",
+      "source_git_blob": "9de63551a0dee906eec69e845c496c9cfae22aec",
+      "source_sha256": "0125ac6ee032cc52f2b9c9202b672c03d14656a371bffca81e88910674c4b1e1"
     }
   ],
   "platform_components": [

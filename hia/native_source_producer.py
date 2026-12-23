@@ -99,12 +99,12 @@ def select(config_path, compiler):
     return values, captured
 
 
-def compile_components(config_path, compiler, sources, output, *, text_builder=None):
+def compile_components(config_path, compiler, sources, output, *, text_builder=None, source_framer=None):
     """Compile a closed batch under the original limits, with no fallback."""
     values, captured = select(config_path, compiler)
     root = Path(__file__).resolve().parent
     captured.update({root / name: (root / name).read_bytes() for name in SOURCES.values()})
-    wire = package(sources)
+    wire = package(sources) if source_framer is None else source_framer.package(sources)
     directory = output / "native-producer"
     directory.mkdir(mode=0o700)
     for key, name in (("config", "selection.json"), ("producer", "producer.elf"),
@@ -129,16 +129,36 @@ def compile_components(config_path, compiler, sources, output, *, text_builder=N
             image, commands = budget.wrap(values["producer"], directory)
         else:
             receipt.update(
-                schema="codex.hia.native-source-producer.v4",
+                schema="codex.hia.native-source-producer.v5",
                 entry_packing_backend="native-hia-producer-entry-window-v1",
                 startup_text_backend="native-hia-elf-remainders-v1",
-                host_owner="Python selection, Core precheck, packing transport, custody and receipts; GNU as for fixed startup adapter",
-                native_owner="HIA launcher .text extraction, producer entry packing, source package admission and object compilation")
+                startup_object_backend="native-hia-elf-remainders-v1",
+                runtime_startup_assembler=False,
+                startup_adapter_owner="HIA fixed Linux startup-budget object emitter",
+                host_owner="Python selection, Core precheck, packing transport, custody and receipts",
+                native_owner="HIA startup-budget object emission, launcher .text extraction, producer entry packing, source package admission and object compilation")
             image, commands = budget.wrap(values["producer"], directory, text_builder=text_builder,
                                           entry_packer=text_builder)
+            receipt["budget_object_recipe_sha256"] = text_builder.rows["budget_object"]
+            receipt["budget_object_sha256"] = sha((directory / "budget.o").read_bytes())
             receipt["launcher_text_recipe_sha256"] = text_builder.rows["launcher_text"]
+            if commands:
+                raise ValueError("selected native startup object used a host assembler")
             receipt["entry_packing_recipe_sha256"] = text_builder.rows["producer_entry_packing"]
             captured.update(text_builder.inputs)
+        if source_framer is not None:
+            if text_builder is None:
+                raise ValueError("native source layout requires the explicit native startup backend")
+            receipt.update(
+                schema="codex.hia.native-source-producer.v6",
+                source_package_framing="native-hia-source-package-layout-v1",
+                source_layout_recipe_sha256=source_framer.recipe_sha256,
+                source_layout_kernel_receipt_sha256=source_framer.kernel_sha256,
+                source_layout_image_sha256=source_framer.config["kernel_image_sha256"],
+                legacy_package_called=False,
+                host_owner="Python selection, Core precheck, opaque-byte transport, custody and receipts",
+                native_owner="HIA source-package validation and layout, startup-budget object emission, launcher .text extraction, producer entry packing, package admission and object compilation")
+            captured.update(source_framer.inputs)
         (directory / "execution.elf").write_bytes(image)
         (directory / "sources.hiapack").write_bytes(wire)
         fd = os.memfd_create("codex-hia-native-producer", os.MFD_ALLOW_SEALING)

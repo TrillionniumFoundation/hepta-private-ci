@@ -9,6 +9,7 @@ import sys
 import tomllib
 
 from learning_ledger_dependencies import freeze
+import frozen_oracle_workspace as frozen_dependencies
 from learning_ledger_support import copy_frozen, execute, read_json, record, recheck, require, save
 
 HERE = Path(__file__).resolve().parent
@@ -22,15 +23,15 @@ def original_inputs():
     require(manifest["schema"] == "codex.hia.learning-ledger.original-source-manifest.v1"
             and manifest["revision"] == REVISION and manifest["original_types_features"] == []
             and len(manifest["types_sources"]) == 23, "original Types source manifest differs")
-    proofs = [proof]
+    frozen, frozen_inputs = frozen_dependencies.frozen_sources("ledger")
+    proofs = [proof, *(record(Path(path), expected) for path, expected in frozen_inputs.items())]
     for name, expected in manifest["types_sources"].items():
         require(name.startswith("codex-rs/hepta-types/") and ".." not in Path(name).parts,
                 "original Types path differs")
-        actual, raw = record(ROOT / name, expected["sha256"], raw=True)
-        require(actual["bytes"] == expected["bytes"]
+        raw = frozen[name]
+        require(hashlib.sha256(raw).hexdigest() == expected["sha256"] and len(raw) == expected["bytes"]
                 and hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
-                    == expected["git_blob"], "current Types bytes differ from the original fixed source")
-        proofs.append(actual)
+                    == expected["git_blob"], "frozen Types bytes differ from the original fixed source")
     require(sum(name.endswith(".rs") for name in manifest["types_sources"]) == 22,
             "all 22 original production Types modules are required")
     for name, expected in manifest["fixtures"].items():
@@ -43,8 +44,8 @@ def original_inputs():
     require(actual["bytes"] == toolchain["bytes"]
             and tomllib.loads((ROOT / toolchain["path"]).read_text())["toolchain"]["channel"] == "1.96.0",
             "original Rust toolchain channel differs")
-    proofs.extend((actual, record(ROOT / "codex-rs/Cargo.toml"), record(ROOT / "codex-rs/Cargo.lock")))
-    require(tomllib.loads((ROOT / "codex-rs/Cargo.toml").read_text())["workspace"]["dependencies"]["sha2"] == "0.10",
+    proofs.append(actual)
+    require(tomllib.loads(frozen["codex-rs/Cargo.toml"].decode())["workspace"]["dependencies"]["sha2"] == "0.10",
             "original workspace SHA2 dependency declaration differs")
     return manifest, proofs
 
@@ -54,9 +55,13 @@ def build_original(work, rustc, report):
     work = Path(work)
     work.mkdir()
     manifest, proofs = original_inputs()
+    original_root, dependency_state = frozen_dependencies.prepare(
+        "ledger", {}, work / "original-workspace")
+    proofs.extend(record(Path(path), expected) for path, expected in dependency_state["files"].items()
+                  if path != str(original_root / "codex-rs/Cargo.lock"))
     report["original_input_proofs"] = proofs
     report["original_source_scope"] = {
-        "revision": REVISION, "source_root": str(ROOT),
+        "revision": REVISION, "source_root": str(original_root),
         "types_production_modules": 22, "types_features": [],
         "retained_codec_fixture_count": len(manifest["fixtures"]),
         "whole_original_crate_qualification": False,
@@ -114,13 +119,20 @@ def build_original(work, rustc, report):
     require(not target.exists() and not target.is_relative_to(ROOT), "fresh original dependency target")
     target.mkdir()
     env["CARGO_TARGET_DIR"] = str(target)
-    metadata = execute("original-metadata", [str(cargo), "metadata", "--locked", "--format-version=1"],
-                       work, report, env, cwd=ROOT / "codex-rs", timeout=180)
+    # Metadata must select the same Types package and optional dependency graph
+    # as the original build whose emitted units are frozen below.
+    metadata = execute("original-metadata",
+                       [str(cargo), "metadata", "--format-version=1",
+                        "--manifest-path", str(original_root / "codex-rs/hepta-types/Cargo.toml"),
+                        "--no-default-features", "--features", "sha2/asm"],
+                       work, report, env, cwd=original_root / "codex-rs", timeout=180)
+    frozen_dependencies.seal_lock(dependency_state)
+    proofs.append(record(original_root / "codex-rs/Cargo.lock"))
     built = execute("original-types-build", [str(cargo), "build", "--locked", "--lib",
                     "-p", "codex-hepta-types", "--no-default-features", "--features", "sha2/asm",
                     "--jobs=1", "--message-format=json", "--target-dir", str(target)],
-                    work, report, env, cwd=ROOT / "codex-rs", timeout=1200)
-    closure = freeze(built["stdout"]["path"], metadata["stdout"]["path"], ROOT, target,
+                    work, report, env, cwd=original_root / "codex-rs", timeout=1200)
+    closure = freeze(built["stdout"]["path"], metadata["stdout"]["path"], original_root, target,
                      work / "frozen-dependencies")
     for row in closure["files"]:
         proofs.extend((row["source_identity"], row["frozen_identity"]))
@@ -145,10 +157,13 @@ def build_original(work, rustc, report):
     report["original_compilation"] = {
         "source_revision": REVISION, "types_features": [], "rustc": str(rustc),
         "rustc_version": version, "cargo": str(cargo),
-        "cargo_lock": record(ROOT / "codex-rs/Cargo.lock"),
+        "cargo_lock": record(original_root / "codex-rs/Cargo.lock"),
         "dependency_freeze": record(work / "frozen-dependencies/report.json"),
         "binary": copied["frozen_identity"], "actual_original_rust_compiled": True,
         "candidate_decoder_used_as_expected_oracle": False, "whole_original_crate_qualification": False}
+    frozen_dependencies.recheck(dependency_state)
+    report["original_dependency_workspace"] = {
+        key: value for key, value in dependency_state.items() if key != "original_lock"}
     recheck(proofs)
     report["original_input_proofs"] = proofs
     return copied["frozen_identity"], proofs, env

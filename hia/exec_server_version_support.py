@@ -397,7 +397,7 @@ def admit_junit(path, stderr, selection):
             "listed_binary_ids": selection["listed_binary_ids"], "empty_binary_ids": selection["empty_binary_ids"]}
 
 
-def run_owner(run, repo, native, config, environment, dependencies, owner_command):
+def run_owner(run, repo, native, config, environment, dependencies, owner_command, qualification=None):
     mode = "native" if native else "default"
     prefix = mode + "-" + PACKAGE
     env = dict(environment)
@@ -418,6 +418,9 @@ def run_owner(run, repo, native, config, environment, dependencies, owner_comman
     pair = run.stage(prefix + "-skew-inventory", inventory_command(native, config, True),
                      cwd=repo / "codex-rs", env=env, depends=(full,),
                      check=lambda item: inventory(Path(item["stdout"]), full["result"]))
+    retained = (qualification.capture_existing_stage(
+        run, repo, PACKAGE, native, config, full, (*deps, current), prefix)
+        if qualification is not None else None)
     releases = {}
     # These cached stage objects are actual attempts from this Run, never a
     # silent retry or a mutable global download cache shared with another run.
@@ -450,6 +453,8 @@ def run_owner(run, repo, native, config, environment, dependencies, owner_comman
         release = current if layer == "current-smoke" else releases[layer]
         name = prefix if layer == "minimum" else prefix + "-" + layer
         layer_deps = (*deps, current, selected, release)
+        if qualification is not None:
+            layer_deps += (retained,)
         records = []
         layer_env = dict(env)
         if all(item["status"] == "passed" for item in layer_deps):
@@ -478,6 +483,9 @@ def run_owner(run, repo, native, config, environment, dependencies, owner_comman
             saved = run.output / "reports" / (stage_name + ".xml")
             shutil.copyfile(junit, saved)
             value = admit_junit(saved, Path(item["stderr"]), chosen["result"])
+            if qualification is not None:
+                value["exact_execution"] = qualification.verify_execution(
+                    retained, saved, chosen["result"]["selected"])
             return {**value, "layer": label, "released_compatibility": label != "current-smoke"}
         tested = run.stage(name, command, cwd=repo / "codex-rs", env=layer_env,
                            depends=(*layer_deps, admitted), check=result)

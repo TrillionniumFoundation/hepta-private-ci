@@ -159,6 +159,11 @@ pub fn authorize_parameter_mutation_v1(
             parameter_id.to_string(),
         ));
     }
+    if lower_bound > upper_bound {
+        return Err(ParameterMutationPolicyErrorV1::InvertedBounds(
+            parameter_id.to_string(),
+        ));
+    }
     if lower_bound < rule.minimum_delta || upper_bound > rule.maximum_delta {
         return Err(ParameterMutationPolicyErrorV1::BoundsEscape(
             parameter_id.to_string(),
@@ -338,5 +343,73 @@ mod tests {
             ),
             Err(ParameterMutationPolicyErrorV1::ProtectedSurface(_))
         ));
+    }
+
+    #[test]
+    fn inverted_request_inside_policy_is_rejected() {
+        let artifact = digest(b"artifact");
+        let policy = build_parameter_mutation_policy_v1(
+            id("policy:1"),
+            digest(b"mutation-grammar"),
+            artifact,
+            window(),
+            vec![rule(ParameterMutationSurfaceV1::LearnableParameter)],
+        )
+        .expect("policy");
+        for (lower, upper) in [(-100, 100), (0, 0)] {
+            authorize_parameter_mutation_v1(
+                &policy,
+                artifact,
+                &window(),
+                &id("layer:1"),
+                &id("parameter:1"),
+                FixedQ32::from_raw(lower),
+                FixedQ32::from_raw(upper),
+            )
+            .expect("ordered interval remains authorized");
+        }
+        assert_eq!(
+            authorize_parameter_mutation_v1(
+                &policy,
+                artifact,
+                &window(),
+                &id("layer:1"),
+                &id("parameter:1"),
+                FixedQ32::from_raw(10),
+                FixedQ32::from_raw(-10),
+            ),
+            Err(ParameterMutationPolicyErrorV1::InvertedBounds(
+                "parameter:1".to_string()
+            ))
+        );
+    }
+
+    #[test]
+    fn inverted_request_outside_policy_is_rejected() {
+        let artifact = digest(b"artifact");
+        let policy = build_parameter_mutation_policy_v1(
+            id("policy:1"),
+            digest(b"mutation-grammar"),
+            artifact,
+            window(),
+            vec![rule(ParameterMutationSurfaceV1::LearnableParameter)],
+        )
+        .expect("policy");
+        for (lower, upper) in [(101, -101), (i64::MAX, i64::MIN)] {
+            assert_eq!(
+                authorize_parameter_mutation_v1(
+                    &policy,
+                    artifact,
+                    &window(),
+                    &id("layer:1"),
+                    &id("parameter:1"),
+                    FixedQ32::from_raw(lower),
+                    FixedQ32::from_raw(upper),
+                ),
+                Err(ParameterMutationPolicyErrorV1::InvertedBounds(
+                    "parameter:1".to_string()
+                ))
+            );
+        }
     }
 }

@@ -1050,6 +1050,29 @@ impl ThreadManager {
         self.state.get_thread(thread_id).await
     }
 
+    /// Recheck this exact registered runtime without yielding after a final-use
+    /// gate. Retaining an Arc does not prove membership: removal, replacement
+    /// and closing fences are owned by the original registry. Contention is a
+    /// refusal, never permission to use an earlier asynchronous observation.
+    pub fn require_current_thread(
+        &self,
+        thread_id: ThreadId,
+        expected: &Arc<CodexThread>,
+    ) -> CodexResult<()> {
+        let registry = self.state.thread_registry.try_read().map_err(|_| {
+            CodexErr::InvalidRequest("thread registry unavailable at final use".to_owned())
+        })?;
+        if registry.hard_delete_closing.contains(&thread_id)
+            || registry.startup_cleanup_closing.contains(&thread_id)
+            || !registry.threads.get(&thread_id).is_some_and(|thread| {
+                Arc::ptr_eq(thread, expected) && !thread.session_source.is_internal()
+            })
+        {
+            return Err(CodexErr::ThreadNotFound(thread_id));
+        }
+        Ok(())
+    }
+
     /// Updates metadata for loaded and cold threads through one entrypoint.
     ///
     /// Loaded threads route through `CodexThread`/`LiveThread`, so metadata changes stay ordered

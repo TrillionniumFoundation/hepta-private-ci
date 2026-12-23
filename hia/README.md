@@ -85,14 +85,16 @@ Its constants follow the pinned native observer; a pre-exec dumpability setting
 alone would not survive an ordinary exec. The driver accepts only the qualified
 producer's closed static ELF layout, retains its original bytes, records the
 changed execution image separately, and runs sealed captured bytes with an
-empty PATH. This adapter is a **transitional host boundary**, not an HIA module.
+empty PATH. With native ELF naming selected, the HIA object emitter and
+launcher extractor described below provide these exact startup bytes. The
+unselected route retains the original GNU assembly path.
 
 Remaining boundaries and the next concrete code work are:
 
 | Boundary still in use | Next implementation and acceptance condition |
 | --- | --- |
-| Python config capture, source framing and ELF entry wrapping; GNU as/objcopy for the fixed startup adapter | Add a bounded HIA entry packer with the same post-exec limit checks; compare the complete executable and retained-stack entry behavior against the current adapter. |
-| GNU as for the FD syscall adapter and GNU ld for shared ABI fixtures | Add a bounded HIA object emitter for the fixed FD adapter and compare its complete text, symbol and relocation tables. General native linking remains separately qualified work. The separately selected HIA archive backend below already owns the admitted archive emission. |
+| Python config capture, opaque source transport and the unselected ELF wrapping path | Native ELF naming selects the HIA startup-object emitter, launcher extractor and producer entry packer described below. The explicit source-layout selector also moves package validation, headers and offsets into HIA. Migrate config capture and transport while retaining the existing post-exec limits and complete executable comparison. |
+| GNU as on unselected adapter routes; GNU ld for FD libraries and unselected pure shared fixtures | Selected native naming emits the fixed FD and startup-budget objects and compares their complete bytes with independent GNU oracles. The selected HIA archive and pure-object shared linker own their admitted emission paths; general linking remains separate work. |
 | Python JSON receipts, source/cold custody and Cargo admission parsing | Emit and verify one bounded, canonical HIA receipt format with the same source/object/archive bindings and mutation refusals; keep actual process supervision and durable publication explicitly owned until separately migrated. |
 | CPython B0 and official cold replay; Rust Agentd runtime I/O | These remain real dependencies. Producer success does not establish a Python-free cold installer or an HIA-owned Agentd event loop, clock, readiness, UDS listener or durable database. |
 
@@ -157,9 +159,10 @@ claims.
 Python still performs Core checking, selection, framing, file I/O, process
 supervision, source custody and JSON receipts. The original Python observer
 loads the sealed HIA image and owns the syscall/FFI boundary; its use is recorded
-as `runtime_python=true`. GNU as/objcopy still prepare the source producer's
-budget adapter, GNU objcopy still names product ELF symbols, and GNU ld still
-links images. This change does not establish a Python-free cold installation or
+as `runtime_python=true`. With only the archive backend selected, GNU
+as/objcopy prepare the source producer's budget adapter, GNU objcopy names
+product ELF symbols, and GNU ld links images. The naming and shared-link
+selections below migrate their own bounded operations independently. This change does not establish a Python-free cold installation or
 an HIA-owned Agentd main loop.
 
 ## Explicit HIA ELF naming backend
@@ -187,17 +190,22 @@ unchanged official observer must match the explicit selection. The primary
 naming and archive auxiliaries stay outside the product manifest; a selected
 source CLI batch includes each of those selected auxiliaries exactly once.
 
-Before that component producer starts, the actual B3 compiles two additional
+Before that component producer starts, the actual B3 compiles five additional
 auxiliaries through the ordinary native observer:
-`experimental/native_elf_remainders/fd_rename.hepta` and
-`experimental/native_elf_remainders/launcher_text.hepta`. This explicit
-`ordinary-native-auxiliary-bootstrap` phase resolves the launcher's dependency
-on its extractor. It is required whenever native ELF naming is selected and
-never serves as fallback. These two auxiliaries are outside both the product
-manifest and the source CLI batch.
+`experimental/native_elf_remainders/fd_rename.hepta`,
+`experimental/native_elf_remainders/launcher_text.hepta`,
+`experimental/native_producer_entry_packing/pack_entry_window.hepta`,
+`experimental/native_fd_adapter/emit_adapter.hepta`, and
+`experimental/native_budget_adapter/emit_adapter.hepta`.
+This explicit `ordinary-native-auxiliary-bootstrap` phase prepares the launcher
+extractor and entry packer before they can launch the source compiler. It is
+required whenever native ELF naming is selected. These auxiliaries are outside
+both the product manifest and the source CLI batch.
 
-All four selected auxiliary kernels execute the exact .text bytes from their
-fresh pinned objects as flat-x86-64 through the unchanged official observer.
+Each selected auxiliary executes the exact .text bytes from its freshly pinned
+object as flat-x86-64. The naming, archive, FD and launcher calls use the
+unchanged official observer; entry packing uses its separately pinned cumulative
+observer and driver so all windows share one process and one deadline.
 The independent object inspection requires f0 at the start of .text, no
 undefined symbols and no external relocations. Python copies the section
 unchanged; each selection pins its image hash as well as its original object.
@@ -207,9 +215,10 @@ They reject the old shared-kernel records instead of falling back. No GNU ld
 output is a selected auxiliary identity, and no shared-linker selector is
 required. The source, contract, compiler and object pins remain unchanged.
 
-Archive selection/backend records are v2, naming selection/backend records are
-v3, and remainder selection/backend records are v2. All auxiliary kernel and
-emission records are v2. These versions describe the execution transport;
+Archive selection/backend records are v2 and naming selection/backend records
+are v3. Remainder selection, backend, kernel and emission records are v5;
+the archive and primary naming kernel/emission records remain v2.
+These versions describe the execution transport;
 algorithm modes and top-level build/static-link schemas above stay unchanged.
 The Python observer still owns loading, borrowed-buffer transport and FFI.
 The original ABI and CPU/memory/stack/file/descriptor/core/wall limits remain
@@ -231,9 +240,13 @@ limit; capacity is the request length and workspace is empty.
 `native-elf-naming-budget` remains a common stage in every consumer mode,
 including maximum-input and actual scalar GNU oracle comparisons.
 
-The FD auxiliary admits the exact nine-section GNU as object, renames both
+The FD object emitter constructs the original nine-section object; the FD
+naming auxiliary admits that exact object and renames both
 declared symbols and preserves every instruction and the real PC-relative
-relocation target, type and addend. The launcher auxiliary admits its exact
+relocation target, type and addend. The startup-budget emitter constructs the
+original 960-byte object, preserving all 244 startup instruction bytes and its
+zero entry placeholder. Both object emitters accept only the 16-byte version-1
+request with a zero reserved word. The launcher auxiliary admits its exact
 eight-section object and copies its 244-byte `.text`. Both check all fixed
 metadata before writing, preserve unused output bytes and require empty
 workspace. Their production capacity is the expected output size plus a
@@ -249,13 +262,13 @@ buffers and guards. Operation evidence binds the complete input/output roles,
 actual observer results and original CPU, memory, stack, file, descriptor,
 core and wall limits. Cargo and Python admission also prove that the admitted
 launcher bytes are the startup code in the actual execution ELF. Source CLI
-receipts use v3 for that selected extraction; unselected source CLI receipts
-remain v2. Existing v1/v2/v3 build rejection controls remain active.
+receipts use v5 for selected object emission, extraction and entry packing; unselected source
+CLI receipts remain v2. Existing build rejection controls remain active.
 
 `native-elf-remainders-budget` is an additional common validation stage in
-all/default/native modes when naming is selected. It compares both kernels
-with fresh independent GNU oracles, witnesses the actual live observer's six
-soft/hard resource limits, and rejects short, invalid and over-budget inputs.
+all/default/native modes when naming is selected. It compares the FD and
+launcher kernels with fresh independent GNU oracles, witnesses the actual live
+observer's six soft/hard resource limits, and rejects short, invalid and over-budget inputs.
 For source CLI builds it runs the actual sealed execution image again with
 empty PATH, queries its live limits while it awaits stdin and compares the
 complete resulting package. The official observer and fixed assembly adapter
@@ -266,19 +279,39 @@ as decoded resource values.
 All three admitted objcopy transformations have left this selected production
 path, including scalar normalization, FD dual-symbol naming and launcher text
 extraction. The source producer and archive choices remain independently
-selectable. Python still owns Core checking, package framing, file I/O,
-process supervision, ELF entry wrapping and JSON custody receipts. The
-unchanged Python observer owns loading and the FFI boundary. GNU as assembles
-the fixed syscall/budget adapters and GNU ld links product images. The
-budget adapter remains explicitly transitional Linux assembly.
+selectable. Python owns Core checking, file I/O, process supervision and JSON
+custody receipts. Package framing uses the explicit HIA source-layout selector
+below or the retained Python path when that selector is omitted. Python observers
+own loading and the FFI boundary. HIA emits both fixed adapter objects on the
+selected path. The retained
+assembly sources remain independent reference inputs; their full object bytes
+are checked with fresh GNU oracles. The separately selected shared linker
+determines whether pure product images use HIA or GNU ld. Unselected routes
+and the unchanged upstream bootstrap keep their declared GNU dependencies.
 
-The next isolated boundary is source-producer ELF entry wrapping: validate
-the original closed two-program-header image, align the launcher, insert its
-original-entry continuation and update exactly the entry/filesize fields in
-HIA, then prove whole-image equality and actual cold execution. Package
-framing, canonical receipt emission, general linking and the default CLI/
-installer remain separately owned work. No HIA-owned Agentd event loop or
-complete host exit is claimed.
+With native source compilation and native ELF naming both selected, HIA entry
+packing is already connected through `NativeElfRemainders.pack` and
+`native_producer_budget.wrap`. The kernel admits the original closed
+176-byte, two-program-header ELF profile, aligns the launcher to 16 bytes,
+inserts the original-entry continuation and updates the entry and load-segment
+file/memory sizes. It emits bounded ordered windows with unchanged output tails.
+The complete operation uses one child, a 10-second CPU limit and one cumulative
+20-second deadline; the limits are not restarted for individual windows.
+
+The host retains the original early header check, immutable source and launcher
+capture, complete ordered coverage checks, file I/O, evidence and memfd sealing.
+The unselected path retains its Python packing implementation. Current build
+admission binds the selected kernel, original and emitted images, window records,
+observer identities and complete output before execution. The remainder budget
+gate also replays the actual sealed producer with its original live resource
+limits. These checks accompany the independent component and original wrapping
+oracles; component fixtures alone do not qualify an integrated product.
+
+The remaining migrations include config capture, opaque source transport,
+canonical receipt emission, upstream bootstrap assembly, general linking and
+the default CLI/cold installer. The source-layout selector below owns the
+selected package framing. Agentd's event loop and durable writers retain their
+existing owners.
 
 ## Explicit HIA pure-object shared linker
 
@@ -360,9 +393,55 @@ selection/custody,
 bounded input/output transport, process supervision and JSON receipts. It also
 copies the already admitted auxiliary object's text unchanged into a flat
 image; it does not emit shared ELF bytes. The restricted observer still uses
-Python/ctypes for loading and calling that flat HIA image. GNU as, the native
-source startup adapter and the default CLI/cold installer remain independent
-host boundaries.
+Python/ctypes for loading and calling that flat HIA image. The upstream bootstrap, the unselected assembler routes and the default
+CLI/cold installer remain independent host boundaries.
+
+## Explicit HIA source-package layout
+
+Build and validation accept
+`--native-source-layout /absolute/native_source_layout.selection.json`.
+The selected file must equal `hia/native_source_layout.selection.json` exactly.
+This option requires both the explicit native source producer and native ELF
+naming. Archive and pure shared-link selection remain independent.
+
+```sh
+python3 -B hia/build.py \
+  --hepta-root /absolute/locked-hepta \
+  --output /absolute/new-build \
+  --native-source-producer /absolute/source-selection.json \
+  --native-elf-naming hia/native_elf_naming.selection.json \
+  --native-source-layout hia/native_source_layout.selection.json
+```
+
+The auxiliary `experimental/native_source_package_layout/layout.hepta` owns
+metadata validation, original error precedence, ordered member names, wire
+headers and source offsets. It admits 1 to 128 members, at most 1 MiB per source
+and at most 64 MiB for the complete package. These package bounds do not enlarge
+the 1 MiB borrowed input/output buffers. Python captures the original object
+types and opaque source bytes, allocates the bounded package, and copies those
+bytes into the admitted ranges.
+
+Each build first compiles the layout kernel with its actual locked B3 and checks
+the exact object and flat image. The complete source-CLI batch then compiles that
+same auxiliary and must reproduce the bootstrap object byte for byte. The
+auxiliary remains separate from the product module inventory.
+
+The selected kernel uses the unchanged pinned observer and its original limits:
+10 seconds CPU, 256 MiB address space, 8 MiB stack, 16 MiB file writes, 32
+descriptors, no core dumps, nondumpability and a 20-second wall deadline. The
+layout call uses no workspace. Selection, observer, extent or source-custody
+failure rejects the build.
+
+The unified validator includes `native-source-layout-abi` when this path is
+selected. Its 563 raw ABI cases retain the independent original package oracle,
+including error ordering and complete ordered package bytes. Python and Cargo
+admission also reject coherently rehashed invalid source-layout records. Each
+consumer mode binds the actual selector, build, image and ABI result.
+
+The unselected route keeps its original package implementation. Python still
+owns configuration capture, opaque-byte transport, process supervision and JSON
+receipts; source layout alone does not replace the cold installer or the product
+state owners.
 
 ## Validation and migration
 
@@ -505,6 +584,11 @@ revalidation suite in both feature modes. Complete build and consumer admission
 remain required for the current tree.
 
 ## Supervisor restart calculations
+
+The restart claim follows the retained `0fc06cae1e521eb71c55a3556e6d2ccfa4b9721a`
+owner: a pending restart keeps its original window and attempt after expiry.
+The canonical journal already rejects a pending zero attempt or eligibility before
+its window; the native calculator now enforces the same state bounds.
 
 The `supervisor_restart` module computes the pure claim decision at the existing
 journal observation point and the exact exponential backoff. The supervisor

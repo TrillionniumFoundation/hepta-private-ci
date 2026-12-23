@@ -953,3 +953,120 @@ async fn reopen_rejects_tampered_canonical_occurrence_identity_after_first_page(
         Err(AutomationError::Corrupt)
     ));
 }
+
+#[tokio::test]
+async fn expired_encoded_generation_recovers_after_cold_open() {
+    for (next_generation, expected_generation) in [(3, 2_000_002), (2, 1_000_002)] {
+        let fixture = Fixture::new();
+        let store = AutomationStore::open(&fixture.layout).await.expect("store");
+        let task = draft(
+            "019153a4-3088-7000-a56a-9b1964f75110",
+            AutomationSchedule::Once,
+            /*due*/ 100,
+        );
+        store.create_task(&task).await.expect("create task");
+        let first_lease = store
+            .claim_due(
+                /*now_ms*/ 100, /*generation*/ 2, /*lease_duration_ms*/ 30_000,
+            )
+            .await
+            .expect("claim initial lease")
+            .expect("initial lease");
+        let first_occurrence = store
+            .materialize_occurrence(&first_lease, /*now_ms*/ 100)
+            .await
+            .expect("first occurrence");
+        let first_dispatch = store
+            .prepare_occurrence_taskflow(
+                &first_occurrence,
+                &first_lease,
+                /*now_ms*/ 100,
+                /*lease_duration_ms*/ 30_000,
+            )
+            .await
+            .expect("persist the first intent before queue contact");
+        assert_eq!(first_dispatch.fence.generation, 1_000_001);
+        assert_eq!(first_dispatch.step_attempt, 1);
+        assert!(
+            store
+                .uncertain_dispatches(/*limit*/ 1)
+                .await
+                .expect("no dispatch boundary crossed")
+                .is_empty()
+        );
+        store.close().await;
+
+        let reopened = AutomationStore::open(&fixture.layout)
+            .await
+            .expect("cold open after the first lease expires");
+        let next_lease = reopened
+            .claim_due(
+                /*now_ms*/ 30_101,
+                next_generation,
+                /*lease_duration_ms*/ 30_000,
+            )
+            .await
+            .expect("claim expired scheduler lease")
+            .expect("replacement lease");
+        let next_occurrence = reopened
+            .materialize_occurrence(&next_lease, /*now_ms*/ 30_101)
+            .await
+            .expect("rematerialize the same occurrence");
+        assert_eq!(
+            next_occurrence.occurrence_id,
+            first_occurrence.occurrence_id
+        );
+        assert_eq!(
+            next_occurrence.client_user_message_id,
+            first_occurrence.client_user_message_id
+        );
+        assert_eq!(
+            next_occurrence.taskflow_run_id,
+            first_occurrence.taskflow_run_id
+        );
+        assert_eq!(next_occurrence.claim_generation, next_generation);
+        assert_eq!(next_occurrence.step_attempt, 2);
+        let next_dispatch = reopened
+            .prepare_occurrence_taskflow(
+                &next_occurrence,
+                &next_lease,
+                /*now_ms*/ 30_101,
+                /*lease_duration_ms*/ 30_000,
+            )
+            .await
+            .expect("compare two encoded generations for takeover");
+        assert_eq!(next_dispatch.fence.generation, expected_generation);
+        assert_eq!(next_dispatch.fence.owner_epoch, next_generation);
+        assert_eq!(next_dispatch.run.generation, Some(expected_generation));
+        assert_eq!(next_dispatch.run.state, TaskFlowRunState::Running);
+        assert!(next_dispatch.fence.generation > first_dispatch.fence.generation);
+        assert!(matches!(
+            reopened
+                .claim_taskflow_run(
+                    &next_occurrence.taskflow_run_id,
+                    &first_dispatch.fence,
+                    /*now_ms*/ 30_102,
+                    /*lease_duration_ms*/ 30_000,
+                )
+                .await,
+            Err(codex_hepta_automation::TaskFlowError::StaleFence)
+        ));
+        let saved = reopened
+            .taskflow_run(&next_occurrence.taskflow_run_id)
+            .await
+            .expect("read current run")
+            .expect("current run");
+        reopened.close().await;
+
+        let cold = AutomationStore::open(&fixture.layout)
+            .await
+            .expect("cold open preserves the new fence");
+        assert_eq!(
+            cold.taskflow_run(&next_occurrence.taskflow_run_id)
+                .await
+                .expect("read the cold projection"),
+            Some(saved)
+        );
+        cold.close().await;
+    }
+}

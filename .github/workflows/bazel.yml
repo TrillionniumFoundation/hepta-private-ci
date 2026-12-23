@@ -24,11 +24,10 @@ jobs:
     # Code-mode unit tests run on every Bazel target. When authenticated RBE
     # is available, the Windows-cross shards exercise the source-built V8 path.
     # Hosted macOS runs the full suite with bounded native test parallelism.
-    # Intel can exceed 90 minutes while running the unchanged full suite.
-    # Allow the job to finish and upload its Bazel diagnostics.
-    # Linux and xcode exhausted the old job budget while building cold toolchains.
-    # Keep every test deadline and target; Intel retains its existing limit.
-    timeout-minutes: ${{ (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || matrix.os == 'macos-15-intel' && 150 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
+    # Intel exhausted 150 minutes while still compiling the cold V8 graph.
+    # Allow the unchanged full suite to finish and retain its diagnostics.
+    # Linux and xcode retain their existing cold-toolchain job budgets.
+    timeout-minutes: ${{ (matrix.os == 'ubuntu-24.04' || matrix.os == 'xcode-27') && 180 || matrix.os == 'macos-15-intel' && 240 || startsWith(matrix.os, 'macos-') && 90 || 60 }}
     strategy:
       fail-fast: false
       matrix:
@@ -95,6 +94,8 @@ jobs:
 
       - name: bazel test //...
         id: bazel_execution
+        # End an exhausted Intel build before the job deadline so logs can upload.
+        timeout-minutes: ${{ matrix.os == 'macos-15-intel' && 225 || 360 }}
         env:
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
         shell: bash
@@ -237,9 +238,9 @@ jobs:
     # Split the native Windows Bazel test leg across separate Windows hosts.
     # Build actions and host-loaded proc macros use the same MSVC ABI as the
     # test binaries, avoiding cross-ABI native archive linkage.
-    # Only shards 3 and 4 exhausted their budgets while compiling test binaries.
-    # Shards 1 and 2 keep 60 minutes; their actual test/evidence failures stay failures.
-    timeout-minutes: ${{ (matrix.shard == 3 || matrix.shard == 4) && 90 || 60 }}
+    # Cold Windows shards can still be compiling Core at the 60-minute boundary.
+    # Use the existing 90-minute budget for every shard.
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -290,10 +291,13 @@ jobs:
           set -euo pipefail
 
           bazel_test_query='tests(//...) except tests(//third_party/v8:all) except attr(tags, "manual", tests(//...))'
-          mapfile -t bazel_targets < <(
-            ./.github/scripts/run-bazel-query-ci.sh --output=label -- "${bazel_test_query}" \
-              | LC_ALL=C sort
-          )
+          # Wait for the complete query before starting any shard. Process
+          # substitution would hide a failed query after partial label output.
+          query_targets="$(mktemp)"
+          trap 'rm -f "$query_targets"' EXIT
+          ./.github/scripts/run-bazel-query-ci.sh --output=label -- "${bazel_test_query}" \
+            | LC_ALL=C sort > "$query_targets"
+          mapfile -t bazel_targets < "$query_targets"
 
           selected_targets=()
           for bazel_target in "${bazel_targets[@]}"; do

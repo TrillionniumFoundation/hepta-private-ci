@@ -1,0 +1,83 @@
+{
+  "evidence": {
+    "theta_core_lookup_3.json": {
+      "bytes": 12119,
+      "sha256": "3123c92c77ad52cb8ef1ec1096da90e772a7b29e4b9ad4b2d0cb68b53ca5c3e4"
+    },
+    "theta_hf_files.json": {
+      "bytes": 22449,
+      "sha256": "dcaa802491c14e059167ca2975c1694c4c88d77e6f8566af292484d82a5abe67"
+    },
+    "theta_hf_tree.json": {
+      "bytes": 8311,
+      "sha256": "226a67807ceb8d5ff40716408552db2be9cd8592ddae089b9d98c84c620c15e5"
+    }
+  },
+  "expected_SHA_origin": "Official LFS pointer observed with fixed repository-head identity; full bytes not yet verified",
+  "prior_full_index_download": false,
+  "public_index": {
+    "bytes": 117610114,
+    "path": "preprocessing/lape_index.json",
+    "repository": "weightspacelabs/theta-200M",
+    "revision": "f7e7f518f777035b8cb0dedf835603145c3caedf",
+    "sha256": "b654ac413a57ae8324119bc1677ed066efb83c6dc8bc9f43325d25a91784d535",
+    "url": "https://huggingface.co/weightspacelabs/theta-200M/resolve/f7e7f518f777035b8cb0dedf835603145c3caedf/preprocessing/lape_index.json"
+  },
+  "queries": [
+    {
+      "key": "w1",
+      "lookup": "name: w1, shape: (48, 85)",
+      "shape": [
+        48,
+        85
+      ]
+    },
+    {
+      "key": "b1",
+      "lookup": "name: b1, shape: (48,)",
+      "shape": [
+        48
+      ]
+    },
+    {
+      "key": "w2",
+      "lookup": "name: w2, shape: (4, 48)",
+      "shape": [
+        4,
+        48
+      ]
+    },
+    {
+      "key": "b2",
+      "lookup": "name: b2, shape: (4,)",
+      "shape": [
+        4
+      ]
+    }
+  ],
+  "schema": "hepta.theta.lape-index-input-binding.v1",
+  "source_binding": {
+    "official_lape": {
+      "bytes": 3595,
+      "observations": [
+        "exact key and tuple shape",
+        "decoded JSON-array strings; dict last-row-wins",
+        "missing rejects; no zero/random fallback"
+      ],
+      "path": "/workspace/scratch/0b80cd98f64f/theta_primary_source_audit_v1/official_source/src/theta/lape.py",
+      "sha256": "46190bc89de48f5652969455ed5576fb031ead733664bc0e9166223e9c2a51d0"
+    },
+    "official_theta_git_commit": "e389fc60f3961e72bec04a58a647c07d8971f879",
+    "original_neuron": {
+      "bytes": 4445,
+      "observations": [
+        "head_dimensions [85,48,4]",
+        "predict keys lowercase w1,b1,w2,b2",
+        "no checkpoint values read"
+      ],
+      "path": "/workspace/scratch/0b80cd98f64f/stop_decoder_geometry/source/joint_deploy.py",
+      "sha256": "c91ef40c484000e2a2b923425467c03fbbfb4e15a1f54856f6c850f9242c8e26"
+    },
+    "scope": "Only the four existing network keys; no aliases or full renewal-policy coverage claimed"
+  }
+}

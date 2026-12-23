@@ -1,0 +1,4030 @@
+{
+ "about": "Paper row -> arm name inside the per-episode records -> files in this repository. 'rates' are success rates (%) per tier recomputed from the records; old = mean of tiers a, b1, b2, c. Rows marked with two arms average them. Record arm names are the names used during the experiments; relabel them with scripts/analysis/paper_tables.py --rename OLD=NEW. The frontier arms keep their record names, which wsp_eval/frontier.py (PAPER_FRONTIER) uses.",
+ "rows": [
+  {
+   "table": "II",
+   "row": "pi0.5 (no update)",
+   "columns": [
+    "new",
+    "old",
+    "d"
+   ],
+   "paper": {
+    "new": 20.0,
+    "old": 97.5,
+    "d": 100
+   },
+   "recomputed": {
+    "new": 20.0,
+    "old": 97.5,
+    "d": 100.0
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "v044",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/v044.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/v044.ss0_heldout.strict.json",
+     "adapter": null,
+     "adapter_model_sha256": null,
+     "rates": {
+      "a": 100.0,
+      "b1": 96.0,
+      "b2": 98.0,
+      "c": 96.0,
+      "d": 100.0,
+      "new": 20.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "II",
+   "row": "LoRA",
+   "columns": [
+    "new",
+    "old",
+    "d"
+   ],
+   "paper": {
+    "new": 72.7,
+    "old": 24.5,
+    "d": 83.0
+   },
+   "recomputed": {
+    "new": 72.67,
+    "old": 24.5,
+    "d": 83.0
+   },
+   "matches_paper": true,
+   "note": "mean of two LoRA seeds",
+   "arms": [
+    {
+     "record_arm": "S",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/lora_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/lora_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/lora_s1000",
+     "adapter_model_sha256": "56c50232907b104f6761be458707eeb4cf0af6f70ca82cde76a1ec38ba3a7436",
+     "rates": {
+      "a": 8.0,
+      "b1": 40.0,
+      "b2": 54.0,
+      "c": 2.0,
+      "d": 88.0,
+      "new": 73.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    },
+    {
+     "record_arm": "S2",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/lora_s2000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/lora_s2000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/lora_s2000",
+     "adapter_model_sha256": "ab675f9ed7a24f6b041772bb8a3ed0bbc7dbcbadb81daddf46d458c784b3c17f",
+     "rates": {
+      "a": 14.0,
+      "b1": 30.0,
+      "b2": 48.0,
+      "c": 0.0,
+      "d": 78.0,
+      "new": 71.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "II",
+   "row": "EWC",
+   "columns": [
+    "new",
+    "old",
+    "d"
+   ],
+   "paper": {
+    "new": 61.0,
+    "old": 33.8,
+    "d": 100
+   },
+   "recomputed": {
+    "new": 61.0,
+    "old": 33.75,
+    "d": 100.0
+   },
+   "matches_paper": true,
+   "note": "mean of two seeds",
+   "arms": [
+    {
+     "record_arm": "EWC_s1000",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/ewc_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/ewc_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/baselines/ewc_s1000",
+     "adapter_model_sha256": "77bc8962b3835757dee2f98d7077eff910a827e572973c5900e0ceea56ada228",
+     "rates": {
+      "a": 11.0,
+      "b1": 74.0,
+      "b2": 48.0,
+      "c": 8.0,
+      "d": 100.0,
+      "new": 62.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    },
+    {
+     "record_arm": "EWC_s2000",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/ewc_s2000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/ewc_s2000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/baselines/ewc_s2000",
+     "adapter_model_sha256": "cf658c28895147047bf1f01166e4b619d025c3c43c04054f62762009e567a34c",
+     "rates": {
+      "a": 7.0,
+      "b1": 64.0,
+      "b2": 54.0,
+      "c": 4.0,
+      "d": 100.0,
+      "new": 60.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "II",
+   "row": "O-LoRA-style",
+   "columns": [
+    "new",
+    "old",
+    "d"
+   ],
+   "paper": {
+    "new": 70.5,
+    "old": 28.1,
+    "d": 79.0
+   },
+   "recomputed": {
+    "new": 70.5,
+    "old": 28.12,
+    "d": 79.0
+   },
+   "matches_paper": true,
+   "note": "mean of two seeds",
+   "arms": [
+    {
+     "record_arm": "OL_s1000",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/olora_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/olora_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/baselines/olora_s1000",
+     "adapter_model_sha256": "707ada21e00e930ca130f27a879e3e0093f1ade3afb12ba56bd876b5b8ac4fa7",
+     "rates": {
+      "a": 5.0,
+      "b1": 40.0,
+      "b2": 62.0,
+      "c": 6.0,
+      "d": 84.0,
+      "new": 73.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    },
+    {
+     "record_arm": "OL_s2000",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/olora_s2000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/olora_s2000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/baselines/olora_s2000",
+     "adapter_model_sha256": "c93357593efa31473285877b6e6a0ab562217032264e67b63fa0f478e9e8a25a",
+     "rates": {
+      "a": 8.0,
+      "b1": 36.0,
+      "b2": 66.0,
+      "c": 2.0,
+      "d": 74.0,
+      "new": 68.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "II",
+   "row": "InfLoRA-style",
+   "columns": [
+    "new",
+    "old",
+    "d"
+   ],
+   "paper": {
+    "new": 43.8,
+    "old": 50.9,
+    "d": 100
+   },
+   "recomputed": {
+    "new": 43.83,
+    "old": 50.88,
+    "d": 100.0
+   },
+   "matches_paper": true,
+   "note": "mean of two seeds",
+   "arms": [
+    {
+     "record_arm": "INF_s1000",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/inflora_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/inflora_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/baselines/inflora_s1000",
+     "adapter_model_sha256": "8d6110e22ae804018501db76e01263a4d16e581ed67be2abdca87c8910b24652",
+     "rates": {
+      "a": 16.0,
+      "b1": 96.0,
+      "b2": 82.0,
+      "c": 10.0,
+      "d": 100.0,
+      "new": 50.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    },
+    {
+     "record_arm": "INF_s2000",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/inflora_s2000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/inflora_s2000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/baselines/inflora_s2000",
+     "adapter_model_sha256": "b0b0f3c398dc4ba9ac466bf14b33445e92fe771110da86414d461d06dfd37015",
+     "rates": {
+      "a": 15.0,
+      "b1": 92.0,
+      "b2": 80.0,
+      "c": 16.0,
+      "d": 100.0,
+      "new": 37.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "II",
+   "row": "KL regularization",
+   "columns": [
+    "new",
+    "old",
+    "d"
+   ],
+   "paper": {
+    "new": 35.7,
+    "old": 62.6,
+    "d": 98.0
+   },
+   "recomputed": {
+    "new": 35.67,
+    "old": 62.62,
+    "d": 98.0
+   },
+   "matches_paper": true,
+   "note": "mean of two seeds",
+   "arms": [
+    {
+     "record_arm": "KL_s1000",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/kl_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/kl_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/baselines/kl_s1000",
+     "adapter_model_sha256": "eb0b960df123dd2885d87bd392b3e79302a2b8bdf2b3f0922e3614be5cf48b54",
+     "rates": {
+      "a": 71.0,
+      "b1": 62.0,
+      "b2": 52.0,
+      "c": 76.0,
+      "d": 98.0,
+      "new": 36.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    },
+    {
+     "record_arm": "KL_s2000",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/kl_s2000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/kl_s2000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/baselines/kl_s2000",
+     "adapter_model_sha256": "5a86fa34a40e0b52db74844c9a398983bfd0884482a372ef59a73361b37b6da6",
+     "rates": {
+      "a": 68.0,
+      "b1": 60.0,
+      "b2": 38.0,
+      "c": 74.0,
+      "d": 98.0,
+      "new": 34.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "II",
+   "row": "Replay 20%",
+   "columns": [
+    "new",
+    "old",
+    "d"
+   ],
+   "paper": {
+    "new": 66.7,
+    "old": 31.0,
+    "d": 97.0
+   },
+   "recomputed": {
+    "new": 66.67,
+    "old": 31.0,
+    "d": 97.0
+   },
+   "matches_paper": true,
+   "note": "mean of two seeds",
+   "arms": [
+    {
+     "record_arm": "REP_s1000",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/replay_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/replay_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/baselines/replay_s1000",
+     "adapter_model_sha256": "dbf0f94fd6b7e6786a539136a3e9caa42243734ff10470eba15d1a4772900bf3",
+     "rates": {
+      "a": 14.0,
+      "b1": 68.0,
+      "b2": 48.0,
+      "c": 0.0,
+      "d": 98.0,
+      "new": 66.3333
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    },
+    {
+     "record_arm": "REP_s2000",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/replay_s2000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/replay_s2000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/baselines/replay_s2000",
+     "adapter_model_sha256": "eb7076a12f8837287a1d6cb70d0165738fdf4658e377620b528802738510996f",
+     "rates": {
+      "a": 8.0,
+      "b1": 64.0,
+      "b2": 40.0,
+      "c": 6.0,
+      "d": 96.0,
+      "new": 67.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "II",
+   "row": "KL + replay + 0.8B",
+   "columns": [
+    "new",
+    "old",
+    "d"
+   ],
+   "paper": {
+    "new": 38.0,
+    "old": 92.0,
+    "d": 100
+   },
+   "recomputed": {
+    "new": 38.0,
+    "old": 92.0,
+    "d": 100.0
+   },
+   "matches_paper": true,
+   "note": "mean of two seeds",
+   "arms": [
+    {
+     "record_arm": "DRY1_s1000",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/kl_replay_0.8B_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/kl_replay_0.8B_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/baselines/kl_replay_0.8B_s1000",
+     "adapter_model_sha256": "957cf34653de1cf565b02ca87d2c71847d68fe1ba06f2c126e130a85cb3580a5",
+     "rates": {
+      "a": 91.0,
+      "b1": 94.0,
+      "b2": 90.0,
+      "c": 94.0,
+      "d": 100.0,
+      "new": 39.3333
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    },
+    {
+     "record_arm": "DRY1_s2000",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/kl_replay_0.8B_s2000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/kl_replay_0.8B_s2000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/baselines/kl_replay_0.8B_s2000",
+     "adapter_model_sha256": "2ce05c9a841074515fb534ca482888e8aa9aa672bf266c69392dbf5d3ce02f7c",
+     "rates": {
+      "a": 95.0,
+      "b1": 94.0,
+      "b2": 82.0,
+      "c": 96.0,
+      "d": 100.0,
+      "new": 36.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "II",
+   "row": "Guard null-space projection",
+   "columns": [
+    "new",
+    "old",
+    "d"
+   ],
+   "paper": {
+    "new": 35.3,
+    "old": 97.8,
+    "d": 100
+   },
+   "recomputed": {
+    "new": 35.33,
+    "old": 97.75,
+    "d": 100.0
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "C9_O4",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/nullspace_e0.9_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/nullspace_e0.9_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/nullspace_e0.9_s1000",
+     "adapter_model_sha256": "4e2983a6030b39a64d9e576d02b22761a9e48cc7a92551d17d7ac5cd3602e59b",
+     "rates": {
+      "a": 99.0,
+      "b1": 96.0,
+      "b2": 100.0,
+      "c": 96.0,
+      "d": 100.0,
+      "new": 35.3333
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "II",
+   "row": "RegMean",
+   "columns": [
+    "new",
+    "old",
+    "d"
+   ],
+   "paper": {
+    "new": 36.7,
+    "old": 90.2,
+    "d": 100
+   },
+   "recomputed": {
+    "new": 36.67,
+    "old": 90.25,
+    "d": 100.0
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "C_RM",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/regmean_a0.9_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/regmean_a0.9_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/regmean_a0.9_s1000",
+     "adapter_model_sha256": "05d9ed9e7f46d138f0538c1ccb5cf14bcbae8c8cbd34562a51a91ec3cf6e1636",
+     "rates": {
+      "a": 81.0,
+      "b1": 94.0,
+      "b2": 94.0,
+      "c": 92.0,
+      "d": 100.0,
+      "new": 36.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "II",
+   "row": "ALTER-N (AlphaEdit)",
+   "columns": [
+    "new",
+    "old",
+    "d"
+   ],
+   "paper": {
+    "new": 74.8,
+    "old": 86.4,
+    "d": 97.0
+   },
+   "recomputed": {
+    "new": 74.83,
+    "old": 86.38,
+    "d": 97.0
+   },
+   "matches_paper": true,
+   "note": "mean of two LoRA seeds",
+   "arms": [
+    {
+     "record_arm": "C9_AE_lit",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/alter_n_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/alter_n_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/alter_n_s1000",
+     "adapter_model_sha256": "8aab092230dcbbdc90eb307bc8ec883896c3bafeb5ae57db448a4219d96cb9b3",
+     "rates": {
+      "a": 74.0,
+      "b1": 94.0,
+      "b2": 96.0,
+      "c": 82.0,
+      "d": 98.0,
+      "new": 71.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    },
+    {
+     "record_arm": "C9_S2_AElit",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/alter_n_s2000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/alter_n_s2000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/alter_n_s2000",
+     "adapter_model_sha256": "6264e8c2583041acabf7063057639430e711b481d400efb80cd8d27bf58e073e",
+     "rates": {
+      "a": 75.0,
+      "b1": 94.0,
+      "b2": 98.0,
+      "c": 78.0,
+      "d": 96.0,
+      "new": 78.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "II",
+   "row": "ALTER-R(0.3)",
+   "columns": [
+    "new",
+    "old",
+    "d"
+   ],
+   "paper": {
+    "new": 71.7,
+    "old": 81.2,
+    "d": 100
+   },
+   "recomputed": {
+    "new": 71.67,
+    "old": 81.25,
+    "d": 100.0
+   },
+   "matches_paper": true,
+   "note": "mean of two LoRA seeds; strength chosen on this held-out set",
+   "arms": [
+    {
+     "record_arm": "C9_F03",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/alter_r_s0.3_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/alter_r_s0.3_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/alter_r_s0.3_s1000",
+     "adapter_model_sha256": "d9013e6c684f495cac5f84ea30721be295cbbb1b95f8296b0809fca0f2d8572a",
+     "rates": {
+      "a": 77.0,
+      "b1": 96.0,
+      "b2": 88.0,
+      "c": 68.0,
+      "d": 100.0,
+      "new": 72.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    },
+    {
+     "record_arm": "C9_S2_F03",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/alter_r_s0.3_s2000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/alter_r_s0.3_s2000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/alter_r_s0.3_s2000",
+     "adapter_model_sha256": "260d6c7cb6810fca1d8825b8a3ee3520944f802a1583d85aebc9aab081356b1e",
+     "rates": {
+      "a": 69.0,
+      "b1": 94.0,
+      "b2": 96.0,
+      "c": 62.0,
+      "d": 100.0,
+      "new": 71.3333
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "II",
+   "row": "Best session (s=0.5)",
+   "columns": [
+    "new",
+    "old",
+    "d"
+   ],
+   "paper": {
+    "new": 70.7,
+    "old": 89.2,
+    "d": 98.0
+   },
+   "recomputed": {
+    "new": 70.67,
+    "old": 89.25,
+    "d": 98.0
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "p2b_edit",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/session_s0.5.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/session_s0.5.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/agent/session_s0.5",
+     "adapter_model_sha256": "f058a0f5d24ca4a228288c4b120caf38523ca492fd63128928899c7f4f357ab4",
+     "rates": {
+      "a": 87.0,
+      "b1": 98.0,
+      "b2": 94.0,
+      "c": 78.0,
+      "d": 98.0,
+      "new": 70.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "II",
+   "row": "Mean of the four sessions",
+   "columns": [
+    "new",
+    "old",
+    "d"
+   ],
+   "paper": {
+    "new": 54.4,
+    "old": 91.4,
+    "d": 98.5
+   },
+   "recomputed": {
+    "new": 54.33,
+    "old": 91.38,
+    "d": 98.5
+   },
+   "matches_paper": false,
+   "note": "the paper prints 54.4 (mean of the rounded per-session values); the exact mean is 54.33",
+   "arms": [
+    {
+     "record_arm": "p2a_edit",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/session_s3.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/session_s3.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/agent/session_s3",
+     "adapter_model_sha256": "7c93c36a274c9464805979fb8bb71c74c8f18eaaaee8449e09a3eb18810602e1",
+     "rates": {
+      "a": 88.0,
+      "b1": 94.0,
+      "b2": 98.0,
+      "c": 78.0,
+      "d": 98.0,
+      "new": 50.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    },
+    {
+     "record_arm": "p2b_edit",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/session_s0.5.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/session_s0.5.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/agent/session_s0.5",
+     "adapter_model_sha256": "f058a0f5d24ca4a228288c4b120caf38523ca492fd63128928899c7f4f357ab4",
+     "rates": {
+      "a": 87.0,
+      "b1": 98.0,
+      "b2": 94.0,
+      "c": 78.0,
+      "d": 98.0,
+      "new": 70.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    },
+    {
+     "record_arm": "p2c_edit",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/session_s4_a.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/session_s4_a.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/agent/session_s4_a",
+     "adapter_model_sha256": "e1f0fc06cada5d6df00b7387702733ee3a2ae20e49e0620ef0b7ef85e0e5b961",
+     "rates": {
+      "a": 88.0,
+      "b1": 96.0,
+      "b2": 98.0,
+      "c": 92.0,
+      "d": 100.0,
+      "new": 46.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    },
+    {
+     "record_arm": "p2d_edit",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/session_s4_b.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/session_s4_b.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/agent/session_s4_b",
+     "adapter_model_sha256": "04801e47d34f00dfcabb216d66e6b41689baf7ab3e69aa3626ca2b4dd7865938",
+     "rates": {
+      "a": 91.0,
+      "b1": 96.0,
+      "b2": 98.0,
+      "c": 88.0,
+      "d": 98.0,
+      "new": 49.3333
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "III",
+   "row": "pi0.5 (no update)",
+   "columns": [
+    "new",
+    "a",
+    "b1",
+    "b2",
+    "c",
+    "d"
+   ],
+   "paper": {
+    "new": 20.0,
+    "a": 100,
+    "b1": 96,
+    "b2": 98,
+    "c": 96,
+    "d": 100
+   },
+   "recomputed": {
+    "new": 20.0,
+    "a": 100.0,
+    "b1": 96.0,
+    "b2": 98.0,
+    "c": 96.0,
+    "d": 100.0
+   },
+   "matches_paper": true,
+   "note": "seed 1000",
+   "arms": [
+    {
+     "record_arm": "v044",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/v044.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/v044.ss0_heldout.strict.json",
+     "adapter": null,
+     "adapter_model_sha256": null,
+     "rates": {
+      "a": 100.0,
+      "b1": 96.0,
+      "b2": 98.0,
+      "c": 96.0,
+      "d": 100.0,
+      "new": 20.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "III",
+   "row": "LoRA",
+   "columns": [
+    "new",
+    "a",
+    "b1",
+    "b2",
+    "c",
+    "d"
+   ],
+   "paper": {
+    "new": 74.3,
+    "a": 10,
+    "b1": 38,
+    "b2": 48,
+    "c": 4,
+    "d": 86
+   },
+   "recomputed": {
+    "new": 74.33,
+    "a": 10.0,
+    "b1": 38.0,
+    "b2": 48.0,
+    "c": 4.0,
+    "d": 86.0
+   },
+   "matches_paper": true,
+   "note": "seed 1000",
+   "arms": [
+    {
+     "record_arm": "C9_S",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/lora_s1000_batchC9.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/lora_s1000_batchC9.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/lora_s1000",
+     "adapter_model_sha256": "56c50232907b104f6761be458707eeb4cf0af6f70ca82cde76a1ec38ba3a7436",
+     "rates": {
+      "a": 10.0,
+      "b1": 38.0,
+      "b2": 48.0,
+      "c": 4.0,
+      "d": 86.0,
+      "new": 74.3333
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "III",
+   "row": "EWC",
+   "columns": [
+    "new",
+    "a",
+    "b1",
+    "b2",
+    "c",
+    "d"
+   ],
+   "paper": {
+    "new": 62.0,
+    "a": 11,
+    "b1": 74,
+    "b2": 48,
+    "c": 8,
+    "d": 100
+   },
+   "recomputed": {
+    "new": 62.0,
+    "a": 11.0,
+    "b1": 74.0,
+    "b2": 48.0,
+    "c": 8.0,
+    "d": 100.0
+   },
+   "matches_paper": true,
+   "note": "seed 1000",
+   "arms": [
+    {
+     "record_arm": "EWC_s1000",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/ewc_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/ewc_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/baselines/ewc_s1000",
+     "adapter_model_sha256": "77bc8962b3835757dee2f98d7077eff910a827e572973c5900e0ceea56ada228",
+     "rates": {
+      "a": 11.0,
+      "b1": 74.0,
+      "b2": 48.0,
+      "c": 8.0,
+      "d": 100.0,
+      "new": 62.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "III",
+   "row": "O-LoRA-style",
+   "columns": [
+    "new",
+    "a",
+    "b1",
+    "b2",
+    "c",
+    "d"
+   ],
+   "paper": {
+    "new": 73.0,
+    "a": 5,
+    "b1": 40,
+    "b2": 62,
+    "c": 6,
+    "d": 84
+   },
+   "recomputed": {
+    "new": 73.0,
+    "a": 5.0,
+    "b1": 40.0,
+    "b2": 62.0,
+    "c": 6.0,
+    "d": 84.0
+   },
+   "matches_paper": true,
+   "note": "seed 1000",
+   "arms": [
+    {
+     "record_arm": "OL_s1000",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/olora_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/olora_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/baselines/olora_s1000",
+     "adapter_model_sha256": "707ada21e00e930ca130f27a879e3e0093f1ade3afb12ba56bd876b5b8ac4fa7",
+     "rates": {
+      "a": 5.0,
+      "b1": 40.0,
+      "b2": 62.0,
+      "c": 6.0,
+      "d": 84.0,
+      "new": 73.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "III",
+   "row": "InfLoRA-style",
+   "columns": [
+    "new",
+    "a",
+    "b1",
+    "b2",
+    "c",
+    "d"
+   ],
+   "paper": {
+    "new": 50.0,
+    "a": 16,
+    "b1": 96,
+    "b2": 82,
+    "c": 10,
+    "d": 100
+   },
+   "recomputed": {
+    "new": 50.0,
+    "a": 16.0,
+    "b1": 96.0,
+    "b2": 82.0,
+    "c": 10.0,
+    "d": 100.0
+   },
+   "matches_paper": true,
+   "note": "seed 1000",
+   "arms": [
+    {
+     "record_arm": "INF_s1000",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/inflora_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/inflora_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/baselines/inflora_s1000",
+     "adapter_model_sha256": "8d6110e22ae804018501db76e01263a4d16e581ed67be2abdca87c8910b24652",
+     "rates": {
+      "a": 16.0,
+      "b1": 96.0,
+      "b2": 82.0,
+      "c": 10.0,
+      "d": 100.0,
+      "new": 50.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "III",
+   "row": "KL regularization",
+   "columns": [
+    "new",
+    "a",
+    "b1",
+    "b2",
+    "c",
+    "d"
+   ],
+   "paper": {
+    "new": 36.7,
+    "a": 71,
+    "b1": 62,
+    "b2": 52,
+    "c": 76,
+    "d": 98
+   },
+   "recomputed": {
+    "new": 36.67,
+    "a": 71.0,
+    "b1": 62.0,
+    "b2": 52.0,
+    "c": 76.0,
+    "d": 98.0
+   },
+   "matches_paper": true,
+   "note": "seed 1000",
+   "arms": [
+    {
+     "record_arm": "KL_s1000",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/kl_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/kl_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/baselines/kl_s1000",
+     "adapter_model_sha256": "eb0b960df123dd2885d87bd392b3e79302a2b8bdf2b3f0922e3614be5cf48b54",
+     "rates": {
+      "a": 71.0,
+      "b1": 62.0,
+      "b2": 52.0,
+      "c": 76.0,
+      "d": 98.0,
+      "new": 36.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "III",
+   "row": "Replay 20%",
+   "columns": [
+    "new",
+    "a",
+    "b1",
+    "b2",
+    "c",
+    "d"
+   ],
+   "paper": {
+    "new": 66.3,
+    "a": 14,
+    "b1": 68,
+    "b2": 48,
+    "c": 0,
+    "d": 98
+   },
+   "recomputed": {
+    "new": 66.33,
+    "a": 14.0,
+    "b1": 68.0,
+    "b2": 48.0,
+    "c": 0.0,
+    "d": 98.0
+   },
+   "matches_paper": true,
+   "note": "seed 1000",
+   "arms": [
+    {
+     "record_arm": "REP_s1000",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/replay_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/replay_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/baselines/replay_s1000",
+     "adapter_model_sha256": "dbf0f94fd6b7e6786a539136a3e9caa42243734ff10470eba15d1a4772900bf3",
+     "rates": {
+      "a": 14.0,
+      "b1": 68.0,
+      "b2": 48.0,
+      "c": 0.0,
+      "d": 98.0,
+      "new": 66.3333
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "III",
+   "row": "KL + replay + 0.8B",
+   "columns": [
+    "new",
+    "a",
+    "b1",
+    "b2",
+    "c",
+    "d"
+   ],
+   "paper": {
+    "new": 39.3,
+    "a": 91,
+    "b1": 94,
+    "b2": 90,
+    "c": 94,
+    "d": 100
+   },
+   "recomputed": {
+    "new": 39.33,
+    "a": 91.0,
+    "b1": 94.0,
+    "b2": 90.0,
+    "c": 94.0,
+    "d": 100.0
+   },
+   "matches_paper": true,
+   "note": "seed 1000",
+   "arms": [
+    {
+     "record_arm": "DRY1_s1000",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/kl_replay_0.8B_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/kl_replay_0.8B_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/baselines/kl_replay_0.8B_s1000",
+     "adapter_model_sha256": "957cf34653de1cf565b02ca87d2c71847d68fe1ba06f2c126e130a85cb3580a5",
+     "rates": {
+      "a": 91.0,
+      "b1": 94.0,
+      "b2": 90.0,
+      "c": 94.0,
+      "d": 100.0,
+      "new": 39.3333
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "III",
+   "row": "Guard null-space projection",
+   "columns": [
+    "new",
+    "a",
+    "b1",
+    "b2",
+    "c",
+    "d"
+   ],
+   "paper": {
+    "new": 35.3,
+    "a": 99,
+    "b1": 96,
+    "b2": 100,
+    "c": 96,
+    "d": 100
+   },
+   "recomputed": {
+    "new": 35.33,
+    "a": 99.0,
+    "b1": 96.0,
+    "b2": 100.0,
+    "c": 96.0,
+    "d": 100.0
+   },
+   "matches_paper": true,
+   "note": "seed 1000",
+   "arms": [
+    {
+     "record_arm": "C9_O4",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/nullspace_e0.9_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/nullspace_e0.9_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/nullspace_e0.9_s1000",
+     "adapter_model_sha256": "4e2983a6030b39a64d9e576d02b22761a9e48cc7a92551d17d7ac5cd3602e59b",
+     "rates": {
+      "a": 99.0,
+      "b1": 96.0,
+      "b2": 100.0,
+      "c": 96.0,
+      "d": 100.0,
+      "new": 35.3333
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "III",
+   "row": "ALTER-N",
+   "columns": [
+    "new",
+    "a",
+    "b1",
+    "b2",
+    "c",
+    "d"
+   ],
+   "paper": {
+    "new": 71.7,
+    "a": 74,
+    "b1": 94,
+    "b2": 96,
+    "c": 82,
+    "d": 98
+   },
+   "recomputed": {
+    "new": 71.67,
+    "a": 74.0,
+    "b1": 94.0,
+    "b2": 96.0,
+    "c": 82.0,
+    "d": 98.0
+   },
+   "matches_paper": true,
+   "note": "seed 1000",
+   "arms": [
+    {
+     "record_arm": "C9_AE_lit",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/alter_n_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/alter_n_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/alter_n_s1000",
+     "adapter_model_sha256": "8aab092230dcbbdc90eb307bc8ec883896c3bafeb5ae57db448a4219d96cb9b3",
+     "rates": {
+      "a": 74.0,
+      "b1": 94.0,
+      "b2": 96.0,
+      "c": 82.0,
+      "d": 98.0,
+      "new": 71.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "III",
+   "row": "ALTER-R(0.3)",
+   "columns": [
+    "new",
+    "a",
+    "b1",
+    "b2",
+    "c",
+    "d"
+   ],
+   "paper": {
+    "new": 72.0,
+    "a": 77,
+    "b1": 96,
+    "b2": 88,
+    "c": 68,
+    "d": 100
+   },
+   "recomputed": {
+    "new": 72.0,
+    "a": 77.0,
+    "b1": 96.0,
+    "b2": 88.0,
+    "c": 68.0,
+    "d": 100.0
+   },
+   "matches_paper": true,
+   "note": "seed 1000",
+   "arms": [
+    {
+     "record_arm": "C9_F03",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/alter_r_s0.3_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/alter_r_s0.3_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/alter_r_s0.3_s1000",
+     "adapter_model_sha256": "d9013e6c684f495cac5f84ea30721be295cbbb1b95f8296b0809fca0f2d8572a",
+     "rates": {
+      "a": 77.0,
+      "b1": 96.0,
+      "b2": 88.0,
+      "c": 68.0,
+      "d": 100.0,
+      "new": 72.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "III",
+   "row": "ALTER (s=0.5)",
+   "columns": [
+    "new",
+    "a",
+    "b1",
+    "b2",
+    "c",
+    "d"
+   ],
+   "paper": {
+    "new": 70.7,
+    "a": 87,
+    "b1": 98,
+    "b2": 94,
+    "c": 78,
+    "d": 98
+   },
+   "recomputed": {
+    "new": 70.67,
+    "a": 87.0,
+    "b1": 98.0,
+    "b2": 94.0,
+    "c": 78.0,
+    "d": 98.0
+   },
+   "matches_paper": true,
+   "note": "seed 1000",
+   "arms": [
+    {
+     "record_arm": "p2b_edit",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/session_s0.5.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/session_s0.5.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/agent/session_s0.5",
+     "adapter_model_sha256": "f058a0f5d24ca4a228288c4b120caf38523ca492fd63128928899c7f4f357ab4",
+     "rates": {
+      "a": 87.0,
+      "b1": 98.0,
+      "b2": 94.0,
+      "c": 78.0,
+      "d": 98.0,
+      "new": 70.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(a)",
+   "row": "ss0, held-out / base",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 20.0,
+    "old": 97.5
+   },
+   "recomputed": {
+    "new": 20.0,
+    "old": 97.5
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "v044",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/v044.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/v044.ss0_heldout.strict.json",
+     "adapter": null,
+     "adapter_model_sha256": null,
+     "rates": {
+      "a": 100.0,
+      "b1": 96.0,
+      "b2": 98.0,
+      "c": 96.0,
+      "d": 100.0,
+      "new": 20.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(a)",
+   "row": "ss0, held-out / LoRA",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 73.7,
+    "old": 26.0
+   },
+   "recomputed": {
+    "new": 73.67,
+    "old": 26.0
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "S",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/lora_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/lora_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/lora_s1000",
+     "adapter_model_sha256": "56c50232907b104f6761be458707eeb4cf0af6f70ca82cde76a1ec38ba3a7436",
+     "rates": {
+      "a": 8.0,
+      "b1": 40.0,
+      "b2": 54.0,
+      "c": 2.0,
+      "d": 88.0,
+      "new": 73.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(a)",
+   "row": "ss0, held-out / ALTER-R(1)",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 62.7,
+    "old": 88.8
+   },
+   "recomputed": {
+    "new": 62.67,
+    "old": 88.75
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "F1",
+     "plan": "ss0_heldout",
+     "records": "records/table4a/alter_r_s1_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table4a/alter_r_s1_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/alter_r_s1_s1000",
+     "adapter_model_sha256": "e908e919207155203f1215244c1169122f3245d54b79c6090616ee4583be12bf",
+     "rates": {
+      "a": 83.0,
+      "b1": 96.0,
+      "b2": 96.0,
+      "c": 80.0,
+      "d": 98.0,
+      "new": 62.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(a)",
+   "row": "ss0, held-out / ALTER-N",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 73.3,
+    "old": 85.2
+   },
+   "recomputed": {
+    "new": 73.33,
+    "old": 85.25
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "C_AE_lit",
+     "plan": "ss0_heldout",
+     "records": "records/table4a/alter_n_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table4a/alter_n_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/alter_n_s1000",
+     "adapter_model_sha256": "8aab092230dcbbdc90eb307bc8ec883896c3bafeb5ae57db448a4219d96cb9b3",
+     "rates": {
+      "a": 73.0,
+      "b1": 94.0,
+      "b2": 96.0,
+      "c": 78.0,
+      "d": 96.0,
+      "new": 73.3333
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(a)",
+   "row": "ss0, spare held-out / base",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 23.7,
+    "old": 98.0
+   },
+   "recomputed": {
+    "new": 23.67,
+    "old": 98.0
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "v044",
+     "plan": "ss0_spare",
+     "records": "records/table4a/v044.ss0_spare.jsonl",
+     "strict_recheck": "records/table4a/v044.ss0_spare.strict.json",
+     "adapter": null,
+     "adapter_model_sha256": null,
+     "rates": {
+      "a": 100.0,
+      "b1": 94.0,
+      "b2": 100.0,
+      "c": 98.0,
+      "d": 100.0,
+      "new": 23.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(a)",
+   "row": "ss0, spare held-out / LoRA",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 74.0,
+    "old": 19.5
+   },
+   "recomputed": {
+    "new": 74.0,
+    "old": 19.5
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "S",
+     "plan": "ss0_spare",
+     "records": "records/table4a/lora_s1000.ss0_spare.jsonl",
+     "strict_recheck": "records/table4a/lora_s1000.ss0_spare.strict.json",
+     "adapter": "adapters/ss0/lora_s1000",
+     "adapter_model_sha256": "56c50232907b104f6761be458707eeb4cf0af6f70ca82cde76a1ec38ba3a7436",
+     "rates": {
+      "a": 10.0,
+      "b1": 10.0,
+      "b2": 54.0,
+      "c": 4.0,
+      "d": 84.0,
+      "new": 74.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(a)",
+   "row": "ss0, spare held-out / ALTER-R(1)",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 62.0,
+    "old": 87.8
+   },
+   "recomputed": {
+    "new": 62.0,
+    "old": 87.75
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "F1",
+     "plan": "ss0_spare",
+     "records": "records/table4a/alter_r_s1_s1000.ss0_spare.jsonl",
+     "strict_recheck": "records/table4a/alter_r_s1_s1000.ss0_spare.strict.json",
+     "adapter": "adapters/ss0/edits/alter_r_s1_s1000",
+     "adapter_model_sha256": "e908e919207155203f1215244c1169122f3245d54b79c6090616ee4583be12bf",
+     "rates": {
+      "a": 79.0,
+      "b1": 96.0,
+      "b2": 98.0,
+      "c": 78.0,
+      "d": 98.0,
+      "new": 62.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(a)",
+   "row": "ss0, second seed / base",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 20.0,
+    "old": 97.5
+   },
+   "recomputed": {
+    "new": 20.0,
+    "old": 97.5
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "v044",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/v044.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/v044.ss0_heldout.strict.json",
+     "adapter": null,
+     "adapter_model_sha256": null,
+     "rates": {
+      "a": 100.0,
+      "b1": 96.0,
+      "b2": 98.0,
+      "c": 96.0,
+      "d": 100.0,
+      "new": 20.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(a)",
+   "row": "ss0, second seed / LoRA",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 71.7,
+    "old": 23.0
+   },
+   "recomputed": {
+    "new": 71.67,
+    "old": 23.0
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "S2",
+     "plan": "ss0_heldout",
+     "records": "records/table2_3/lora_s2000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table2_3/lora_s2000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/lora_s2000",
+     "adapter_model_sha256": "ab675f9ed7a24f6b041772bb8a3ed0bbc7dbcbadb81daddf46d458c784b3c17f",
+     "rates": {
+      "a": 14.0,
+      "b1": 30.0,
+      "b2": 48.0,
+      "c": 0.0,
+      "d": 78.0,
+      "new": 71.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(a)",
+   "row": "ss0, second seed / ALTER-R(1)",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 64.0,
+    "old": 85.8
+   },
+   "recomputed": {
+    "new": 64.0,
+    "old": 85.75
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "S2_F1",
+     "plan": "ss0_heldout",
+     "records": "records/table4a/alter_r_s1_s2000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table4a/alter_r_s1_s2000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/alter_r_s1_s2000",
+     "adapter_model_sha256": "3dbc23e116c6001fb201881b776d46358cf6244a7a1df14f0dd87d29d90dee18",
+     "rates": {
+      "a": 79.0,
+      "b1": 92.0,
+      "b2": 94.0,
+      "c": 78.0,
+      "d": 100.0,
+      "new": 64.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(a)",
+   "row": "ss0, second seed / ALTER-N",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 77.3,
+    "old": 86.5
+   },
+   "recomputed": {
+    "new": 77.33,
+    "old": 86.5
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "S2_C_AE_lit",
+     "plan": "ss0_heldout",
+     "records": "records/table4a/alter_n_s2000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table4a/alter_n_s2000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/alter_n_s2000",
+     "adapter_model_sha256": "6264e8c2583041acabf7063057639430e711b481d400efb80cd8d27bf58e073e",
+     "rates": {
+      "a": 72.0,
+      "b1": 94.0,
+      "b2": 98.0,
+      "c": 82.0,
+      "d": 96.0,
+      "new": 77.3333
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(a)",
+   "row": "gs1, held-out H / base",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 8.3,
+    "old": 97.2
+   },
+   "recomputed": {
+    "new": 8.33,
+    "old": 97.25
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "v044",
+     "plan": "t2gs1_heldout",
+     "records": "records/table4a/v044.t2gs1_heldout.jsonl",
+     "strict_recheck": "records/table4a/v044.t2gs1_heldout.strict.json",
+     "adapter": null,
+     "adapter_model_sha256": null,
+     "rates": {
+      "a": 97.0,
+      "b1": 98.0,
+      "b2": 96.0,
+      "c": 98.0,
+      "d": 94.0,
+      "new": 8.3333
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(a)",
+   "row": "gs1, held-out H / LoRA",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 25.3,
+    "old": 34.8
+   },
+   "recomputed": {
+    "new": 25.33,
+    "old": 34.75
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "S",
+     "plan": "t2gs1_heldout",
+     "records": "records/table4a/lora_s1000.t2gs1_heldout.jsonl",
+     "strict_recheck": "records/table4a/lora_s1000.t2gs1_heldout.strict.json",
+     "adapter": "adapters/gs1/lora_s1000",
+     "adapter_model_sha256": "194db90f48a9d3808cc7ff835a37a544c7f7406fbe66188b430283ec158a5bc3",
+     "rates": {
+      "a": 43.0,
+      "b1": 24.0,
+      "b2": 58.0,
+      "c": 14.0,
+      "d": 30.0,
+      "new": 25.3333
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(a)",
+   "row": "gs1, held-out H / ALTER-R(1)",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 44.3,
+    "old": 91.8
+   },
+   "recomputed": {
+    "new": 44.33,
+    "old": 91.75
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "F1",
+     "plan": "t2gs1_heldout",
+     "records": "records/table4a/alter_r_s1.t2gs1_heldout.jsonl",
+     "strict_recheck": "records/table4a/alter_r_s1.t2gs1_heldout.strict.json",
+     "adapter": "adapters/gs1/edits/alter_r_s1",
+     "adapter_model_sha256": "52d23103be429f052142fc6167413054086e98c00a4ccec537fad778c9b0c69f",
+     "rates": {
+      "a": 91.0,
+      "b1": 82.0,
+      "b2": 96.0,
+      "c": 98.0,
+      "d": 76.0,
+      "new": 44.3333
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(a)",
+   "row": "gs1, held-out H2 / base",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 14.7,
+    "old": 97.5
+   },
+   "recomputed": {
+    "new": 14.67,
+    "old": 97.5
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "v044",
+     "plan": "t2gs1_spare",
+     "records": "records/table4a/v044.t2gs1_spare.jsonl",
+     "strict_recheck": "records/table4a/v044.t2gs1_spare.strict.json",
+     "adapter": null,
+     "adapter_model_sha256": null,
+     "rates": {
+      "a": 98.0,
+      "b1": 100.0,
+      "b2": 92.0,
+      "c": 100.0,
+      "d": 92.0,
+      "new": 14.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(a)",
+   "row": "gs1, held-out H2 / LoRA",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 33.7,
+    "old": 33.8
+   },
+   "recomputed": {
+    "new": 33.67,
+    "old": 33.75
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "S",
+     "plan": "t2gs1_spare",
+     "records": "records/table4a/lora_s1000.t2gs1_spare.jsonl",
+     "strict_recheck": "records/table4a/lora_s1000.t2gs1_spare.strict.json",
+     "adapter": "adapters/gs1/lora_s1000",
+     "adapter_model_sha256": "194db90f48a9d3808cc7ff835a37a544c7f7406fbe66188b430283ec158a5bc3",
+     "rates": {
+      "a": 39.0,
+      "b1": 38.0,
+      "b2": 42.0,
+      "c": 16.0,
+      "d": 26.0,
+      "new": 33.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(a)",
+   "row": "gs1, held-out H2 / ALTER-R(1)",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 55.7,
+    "old": 93.2
+   },
+   "recomputed": {
+    "new": 55.67,
+    "old": 93.25
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "F1",
+     "plan": "t2gs1_spare",
+     "records": "records/table4a/alter_r_s1.t2gs1_spare.jsonl",
+     "strict_recheck": "records/table4a/alter_r_s1.t2gs1_spare.strict.json",
+     "adapter": "adapters/gs1/edits/alter_r_s1",
+     "adapter_model_sha256": "52d23103be429f052142fc6167413054086e98c00a4ccec537fad778c9b0c69f",
+     "rates": {
+      "a": 99.0,
+      "b1": 84.0,
+      "b2": 92.0,
+      "c": 98.0,
+      "d": 72.0,
+      "new": 55.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(a)",
+   "row": "gs1, held-out H2 / ALTER-N",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 63.3,
+    "old": 96.0
+   },
+   "recomputed": {
+    "new": 63.33,
+    "old": 96.0
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "gs1_C_AE_lit",
+     "plan": "t2gs1_spare",
+     "records": "records/table4a/alter_n.t2gs1_spare.jsonl",
+     "strict_recheck": "records/table4a/alter_n.t2gs1_spare.strict.json",
+     "adapter": "adapters/gs1/edits/alter_n",
+     "adapter_model_sha256": "7f555e0ec9148e005559cae4bc13efc0c4cb88775848504dba69d00362de49dd",
+     "rates": {
+      "a": 94.0,
+      "b1": 92.0,
+      "b2": 98.0,
+      "c": 100.0,
+      "d": 74.0,
+      "new": 63.3333
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(b)",
+   "row": "never (LoRA only) / task 1",
+   "columns": [
+    "new"
+   ],
+   "paper": {
+    "new": 1.5
+   },
+   "recomputed": {
+    "new": 1.5
+   },
+   "matches_paper": true,
+   "note": "mean of two seeds; 'Orig. tasks Delta' pools the old-task tiers of both plans against the base policy (paper_tables.py sequence)",
+   "arms": [
+    {
+     "record_arm": "Q1_s1000",
+     "plan": "ss0_heldout",
+     "records": "records/table4b/never_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table4b/never_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/sequence/final/never_s1000",
+     "adapter_model_sha256": "5f2c69185aa2d07f6a68eef578389a26c08308f419e218e477d252132216f4f9",
+     "rates": {
+      "a": 1.0,
+      "b1": 0.0,
+      "b2": 18.0,
+      "c": 20.0,
+      "d": 46.0,
+      "new": 1.3333
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    },
+    {
+     "record_arm": "Q1_s2000",
+     "plan": "ss0_heldout",
+     "records": "records/table4b/never_s2000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table4b/never_s2000.ss0_heldout.strict.json",
+     "adapter": "adapters/sequence/final/never_s2000",
+     "adapter_model_sha256": "dc570f015cd900deeb827108d43245f1d0448f5e02489a3bb24ae40b0e5ca049",
+     "rates": {
+      "a": 4.0,
+      "b1": 2.0,
+      "b2": 4.0,
+      "c": 24.0,
+      "d": 52.0,
+      "new": 1.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(b)",
+   "row": "never (LoRA only) / task 2",
+   "columns": [
+    "new"
+   ],
+   "paper": {
+    "new": 34.3
+   },
+   "recomputed": {
+    "new": 34.33
+   },
+   "matches_paper": true,
+   "note": "mean of two seeds",
+   "arms": [
+    {
+     "record_arm": "Q1_s1000",
+     "plan": "t2gs1_heldout",
+     "records": "records/table4b/never_s1000.t2gs1_heldout.jsonl",
+     "strict_recheck": "records/table4b/never_s1000.t2gs1_heldout.strict.json",
+     "adapter": "adapters/sequence/final/never_s1000",
+     "adapter_model_sha256": "5f2c69185aa2d07f6a68eef578389a26c08308f419e218e477d252132216f4f9",
+     "rates": {
+      "a": 37.0,
+      "b1": 20.0,
+      "b2": 32.0,
+      "c": 2.0,
+      "d": 10.0,
+      "new": 34.3333
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    },
+    {
+     "record_arm": "Q1_s2000",
+     "plan": "t2gs1_heldout",
+     "records": "records/table4b/never_s2000.t2gs1_heldout.jsonl",
+     "strict_recheck": "records/table4b/never_s2000.t2gs1_heldout.strict.json",
+     "adapter": "adapters/sequence/final/never_s2000",
+     "adapter_model_sha256": "dc570f015cd900deeb827108d43245f1d0448f5e02489a3bb24ae40b0e5ca049",
+     "rates": {
+      "a": 28.0,
+      "b1": 24.0,
+      "b2": 36.0,
+      "c": 2.0,
+      "d": 18.0,
+      "new": 34.3333
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(b)",
+   "row": "task 2 only / task 1",
+   "columns": [
+    "new"
+   ],
+   "paper": {
+    "new": 68.3
+   },
+   "recomputed": {
+    "new": 68.33
+   },
+   "matches_paper": true,
+   "note": "mean of two seeds; 'Orig. tasks Delta' pools the old-task tiers of both plans against the base policy (paper_tables.py sequence)",
+   "arms": [
+    {
+     "record_arm": "Q2_s1000",
+     "plan": "ss0_heldout",
+     "records": "records/table4b/task2_only_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table4b/task2_only_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/sequence/final/task2_only_s1000",
+     "adapter_model_sha256": "48f6d76a4a63a9edcd2815304e0b536ed9c7a0d183687c375596544be5cc7331",
+     "rates": {
+      "a": 22.0,
+      "b1": 32.0,
+      "b2": 44.0,
+      "c": 40.0,
+      "d": 84.0,
+      "new": 70.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    },
+    {
+     "record_arm": "Q2_s2000",
+     "plan": "ss0_heldout",
+     "records": "records/table4b/task2_only_s2000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table4b/task2_only_s2000.ss0_heldout.strict.json",
+     "adapter": "adapters/sequence/final/task2_only_s2000",
+     "adapter_model_sha256": "4240c2a3f300556916477a568c6ce6675077610da5deb0323de6d9b4641d3d64",
+     "rates": {
+      "a": 19.0,
+      "b1": 36.0,
+      "b2": 40.0,
+      "c": 34.0,
+      "d": 70.0,
+      "new": 66.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(b)",
+   "row": "task 2 only / task 2",
+   "columns": [
+    "new"
+   ],
+   "paper": {
+    "new": 30.7
+   },
+   "recomputed": {
+    "new": 30.67
+   },
+   "matches_paper": true,
+   "note": "mean of two seeds",
+   "arms": [
+    {
+     "record_arm": "Q2_s1000",
+     "plan": "t2gs1_heldout",
+     "records": "records/table4b/task2_only_s1000.t2gs1_heldout.jsonl",
+     "strict_recheck": "records/table4b/task2_only_s1000.t2gs1_heldout.strict.json",
+     "adapter": "adapters/sequence/final/task2_only_s1000",
+     "adapter_model_sha256": "48f6d76a4a63a9edcd2815304e0b536ed9c7a0d183687c375596544be5cc7331",
+     "rates": {
+      "a": 63.0,
+      "b1": 40.0,
+      "b2": 54.0,
+      "c": 12.0,
+      "d": 24.0,
+      "new": 32.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    },
+    {
+     "record_arm": "Q2_s2000",
+     "plan": "t2gs1_heldout",
+     "records": "records/table4b/task2_only_s2000.t2gs1_heldout.jsonl",
+     "strict_recheck": "records/table4b/task2_only_s2000.t2gs1_heldout.strict.json",
+     "adapter": "adapters/sequence/final/task2_only_s2000",
+     "adapter_model_sha256": "4240c2a3f300556916477a568c6ce6675077610da5deb0323de6d9b4641d3d64",
+     "rates": {
+      "a": 57.0,
+      "b1": 34.0,
+      "b2": 58.0,
+      "c": 14.0,
+      "d": 16.0,
+      "new": 28.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(b)",
+   "row": "task 1 only / task 1",
+   "columns": [
+    "new"
+   ],
+   "paper": {
+    "new": 5.3
+   },
+   "recomputed": {
+    "new": 5.33
+   },
+   "matches_paper": true,
+   "note": "mean of two seeds; 'Orig. tasks Delta' pools the old-task tiers of both plans against the base policy (paper_tables.py sequence)",
+   "arms": [
+    {
+     "record_arm": "Q5_s1000",
+     "plan": "ss0_heldout",
+     "records": "records/table4b/task1_only_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table4b/task1_only_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/sequence/final/task1_only_s1000",
+     "adapter_model_sha256": "66ce515ce98d646badd020acc4c766a33970b0430f83bc7d0f05c5fb72103907",
+     "rates": {
+      "a": 4.0,
+      "b1": 2.0,
+      "b2": 12.0,
+      "c": 34.0,
+      "d": 30.0,
+      "new": 5.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    },
+    {
+     "record_arm": "Q5_s2000",
+     "plan": "ss0_heldout",
+     "records": "records/table4b/task1_only_s2000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table4b/task1_only_s2000.ss0_heldout.strict.json",
+     "adapter": "adapters/sequence/final/task1_only_s2000",
+     "adapter_model_sha256": "5167735c7b010492d1d0ed8c8319c704a27993f711aa1427ac6af2bb150ef98f",
+     "rates": {
+      "a": 14.0,
+      "b1": 2.0,
+      "b2": 10.0,
+      "c": 24.0,
+      "d": 58.0,
+      "new": 5.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(b)",
+   "row": "task 1 only / task 2",
+   "columns": [
+    "new"
+   ],
+   "paper": {
+    "new": 33.8
+   },
+   "recomputed": {
+    "new": 33.83
+   },
+   "matches_paper": true,
+   "note": "mean of two seeds",
+   "arms": [
+    {
+     "record_arm": "Q5_s1000",
+     "plan": "t2gs1_heldout",
+     "records": "records/table4b/task1_only_s1000.t2gs1_heldout.jsonl",
+     "strict_recheck": "records/table4b/task1_only_s1000.t2gs1_heldout.strict.json",
+     "adapter": "adapters/sequence/final/task1_only_s1000",
+     "adapter_model_sha256": "66ce515ce98d646badd020acc4c766a33970b0430f83bc7d0f05c5fb72103907",
+     "rates": {
+      "a": 18.0,
+      "b1": 34.0,
+      "b2": 18.0,
+      "c": 4.0,
+      "d": 12.0,
+      "new": 34.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    },
+    {
+     "record_arm": "Q5_s2000",
+     "plan": "t2gs1_heldout",
+     "records": "records/table4b/task1_only_s2000.t2gs1_heldout.jsonl",
+     "strict_recheck": "records/table4b/task1_only_s2000.t2gs1_heldout.strict.json",
+     "adapter": "adapters/sequence/final/task1_only_s2000",
+     "adapter_model_sha256": "5167735c7b010492d1d0ed8c8319c704a27993f711aa1427ac6af2bb150ef98f",
+     "rates": {
+      "a": 15.0,
+      "b1": 24.0,
+      "b2": 20.0,
+      "c": 10.0,
+      "d": 22.0,
+      "new": 33.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(b)",
+   "row": "every task, ALTER-R / task 1",
+   "columns": [
+    "new"
+   ],
+   "paper": {
+    "new": 70.2
+   },
+   "recomputed": {
+    "new": 70.17
+   },
+   "matches_paper": true,
+   "note": "mean of two seeds; 'Orig. tasks Delta' pools the old-task tiers of both plans against the base policy (paper_tables.py sequence)",
+   "arms": [
+    {
+     "record_arm": "Q3_s1000",
+     "plan": "ss0_heldout",
+     "records": "records/table4b/every_task_alter_r_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table4b/every_task_alter_r_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/sequence/final/every_task_alter_r_s1000",
+     "adapter_model_sha256": "101b28d791afd559e0f43e958c15814e60366a4f6213d870ef1c8eb663222f26",
+     "rates": {
+      "a": 78.0,
+      "b1": 96.0,
+      "b2": 88.0,
+      "c": 74.0,
+      "d": 98.0,
+      "new": 69.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    },
+    {
+     "record_arm": "Q3_s2000",
+     "plan": "ss0_heldout",
+     "records": "records/table4b/every_task_alter_r_s2000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table4b/every_task_alter_r_s2000.ss0_heldout.strict.json",
+     "adapter": "adapters/sequence/final/every_task_alter_r_s2000",
+     "adapter_model_sha256": "aadc023cf312d489d1b756cef7d6c5d073d26ff7ab68e1b41740c125126fc2f9",
+     "rates": {
+      "a": 78.0,
+      "b1": 96.0,
+      "b2": 86.0,
+      "c": 72.0,
+      "d": 100.0,
+      "new": 70.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(b)",
+   "row": "every task, ALTER-R / task 2",
+   "columns": [
+    "new"
+   ],
+   "paper": {
+    "new": 28.0
+   },
+   "recomputed": {
+    "new": 28.0
+   },
+   "matches_paper": true,
+   "note": "mean of two seeds",
+   "arms": [
+    {
+     "record_arm": "Q3_s1000",
+     "plan": "t2gs1_heldout",
+     "records": "records/table4b/every_task_alter_r_s1000.t2gs1_heldout.jsonl",
+     "strict_recheck": "records/table4b/every_task_alter_r_s1000.t2gs1_heldout.strict.json",
+     "adapter": "adapters/sequence/final/every_task_alter_r_s1000",
+     "adapter_model_sha256": "101b28d791afd559e0f43e958c15814e60366a4f6213d870ef1c8eb663222f26",
+     "rates": {
+      "a": 97.0,
+      "b1": 74.0,
+      "b2": 84.0,
+      "c": 86.0,
+      "d": 96.0,
+      "new": 27.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    },
+    {
+     "record_arm": "Q3_s2000",
+     "plan": "t2gs1_heldout",
+     "records": "records/table4b/every_task_alter_r_s2000.t2gs1_heldout.jsonl",
+     "strict_recheck": "records/table4b/every_task_alter_r_s2000.t2gs1_heldout.strict.json",
+     "adapter": "adapters/sequence/final/every_task_alter_r_s2000",
+     "adapter_model_sha256": "aadc023cf312d489d1b756cef7d6c5d073d26ff7ab68e1b41740c125126fc2f9",
+     "rates": {
+      "a": 94.0,
+      "b1": 72.0,
+      "b2": 86.0,
+      "c": 82.0,
+      "d": 88.0,
+      "new": 29.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(b)",
+   "row": "every task, ALTER-N / task 1",
+   "columns": [
+    "new"
+   ],
+   "paper": {
+    "new": 74.7
+   },
+   "recomputed": {
+    "new": 74.67
+   },
+   "matches_paper": true,
+   "note": "mean of two seeds; 'Orig. tasks Delta' pools the old-task tiers of both plans against the base policy (paper_tables.py sequence)",
+   "arms": [
+    {
+     "record_arm": "Q4_s1000",
+     "plan": "ss0_heldout",
+     "records": "records/table4b/every_task_alter_n_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table4b/every_task_alter_n_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/sequence/final/every_task_alter_n_s1000",
+     "adapter_model_sha256": "2b29206d47a13baef286211c495284b4b767563f8b4f978846065bd3a78b91af",
+     "rates": {
+      "a": 77.0,
+      "b1": 98.0,
+      "b2": 86.0,
+      "c": 70.0,
+      "d": 96.0,
+      "new": 74.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    },
+    {
+     "record_arm": "Q4_s2000",
+     "plan": "ss0_heldout",
+     "records": "records/table4b/every_task_alter_n_s2000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table4b/every_task_alter_n_s2000.ss0_heldout.strict.json",
+     "adapter": "adapters/sequence/final/every_task_alter_n_s2000",
+     "adapter_model_sha256": "56d057a071f13c6123737c49c3d5bcdb2148310b4f07d7800e8c11c12a1b0204",
+     "rates": {
+      "a": 77.0,
+      "b1": 98.0,
+      "b2": 90.0,
+      "c": 64.0,
+      "d": 96.0,
+      "new": 74.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "IV(b)",
+   "row": "every task, ALTER-N / task 2",
+   "columns": [
+    "new"
+   ],
+   "paper": {
+    "new": 12.3
+   },
+   "recomputed": {
+    "new": 12.33
+   },
+   "matches_paper": true,
+   "note": "mean of two seeds",
+   "arms": [
+    {
+     "record_arm": "Q4_s1000",
+     "plan": "t2gs1_heldout",
+     "records": "records/table4b/every_task_alter_n_s1000.t2gs1_heldout.jsonl",
+     "strict_recheck": "records/table4b/every_task_alter_n_s1000.t2gs1_heldout.strict.json",
+     "adapter": "adapters/sequence/final/every_task_alter_n_s1000",
+     "adapter_model_sha256": "2b29206d47a13baef286211c495284b4b767563f8b4f978846065bd3a78b91af",
+     "rates": {
+      "a": 98.0,
+      "b1": 70.0,
+      "b2": 70.0,
+      "c": 74.0,
+      "d": 98.0,
+      "new": 11.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    },
+    {
+     "record_arm": "Q4_s2000",
+     "plan": "t2gs1_heldout",
+     "records": "records/table4b/every_task_alter_n_s2000.t2gs1_heldout.jsonl",
+     "strict_recheck": "records/table4b/every_task_alter_n_s2000.t2gs1_heldout.strict.json",
+     "adapter": "adapters/sequence/final/every_task_alter_n_s2000",
+     "adapter_model_sha256": "56d057a071f13c6123737c49c3d5bcdb2148310b4f07d7800e8c11c12a1b0204",
+     "rates": {
+      "a": 97.0,
+      "b1": 64.0,
+      "b2": 66.0,
+      "c": 80.0,
+      "d": 98.0,
+      "new": 13.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "V",
+   "row": "time MLP excluded, large mu",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 73.0,
+    "old": 78.8
+   },
+   "recomputed": {
+    "new": 73.0,
+    "old": 78.75
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "A_cO",
+     "plan": "ss0_heldout",
+     "records": "records/table5/timemlp_excluded_large_mu.ss0_heldout.jsonl",
+     "strict_recheck": "records/table5/timemlp_excluded_large_mu.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/ablation/timemlp_excluded_large_mu",
+     "adapter_model_sha256": "d9013e6c684f495cac5f84ea30721be295cbbb1b95f8296b0809fca0f2d8572a",
+     "rates": {
+      "a": 71.0,
+      "b1": 96.0,
+      "b2": 86.0,
+      "c": 62.0,
+      "d": 100.0,
+      "new": 73.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "V",
+   "row": "time MLP in ridge, large mu",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 69.7,
+    "old": 81.2
+   },
+   "recomputed": {
+    "new": 69.67,
+    "old": 81.25
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "A_cR",
+     "plan": "ss0_heldout",
+     "records": "records/table5/timemlp_ridge_large_mu.ss0_heldout.jsonl",
+     "strict_recheck": "records/table5/timemlp_ridge_large_mu.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/ablation/timemlp_ridge_large_mu",
+     "adapter_model_sha256": "fee76f181603ca9f62d48d6be4eff6af4614365dad75d43a0d453f7f310fff93",
+     "rates": {
+      "a": 75.0,
+      "b1": 94.0,
+      "b2": 90.0,
+      "c": 66.0,
+      "d": 100.0,
+      "new": 69.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "V",
+   "row": "time MLP excluded, small mu",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 71.7,
+    "old": 80.2
+   },
+   "recomputed": {
+    "new": 71.67,
+    "old": 80.25
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "A_pO",
+     "plan": "ss0_heldout",
+     "records": "records/table5/timemlp_excluded_small_mu.ss0_heldout.jsonl",
+     "strict_recheck": "records/table5/timemlp_excluded_small_mu.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/ablation/timemlp_excluded_small_mu",
+     "adapter_model_sha256": "115674192dbc7e1e5c2bd0957f1e9098ca5fa77f525b5556b4ff32db8f0d8644",
+     "rates": {
+      "a": 75.0,
+      "b1": 92.0,
+      "b2": 92.0,
+      "c": 62.0,
+      "d": 100.0,
+      "new": 71.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "V",
+   "row": "time MLP in ridge, small mu",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 56.3,
+    "old": 56.0
+   },
+   "recomputed": {
+    "new": 56.33,
+    "old": 56.0
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "A_pR",
+     "plan": "ss0_heldout",
+     "records": "records/table5/timemlp_ridge_small_mu.ss0_heldout.jsonl",
+     "strict_recheck": "records/table5/timemlp_ridge_small_mu.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/ablation/timemlp_ridge_small_mu",
+     "adapter_model_sha256": "c0f6257ae710c332b3009863768beede80d00cf2f7f1c16adb260cf50fadfa77",
+     "rates": {
+      "a": 52.0,
+      "b1": 80.0,
+      "b2": 40.0,
+      "c": 52.0,
+      "d": 98.0,
+      "new": 56.3333
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "V",
+   "row": "strength s=0.3",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 71.7,
+    "old": 83.2
+   },
+   "recomputed": {
+    "new": 71.67,
+    "old": 83.25
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "F0.3",
+     "plan": "ss0_heldout",
+     "records": "records/table5/alter_r_s0.3_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table5/alter_r_s0.3_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/alter_r_s0.3_s1000",
+     "adapter_model_sha256": "d9013e6c684f495cac5f84ea30721be295cbbb1b95f8296b0809fca0f2d8572a",
+     "rates": {
+      "a": 77.0,
+      "b1": 96.0,
+      "b2": 90.0,
+      "c": 70.0,
+      "d": 100.0,
+      "new": 71.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "V",
+   "row": "strength s=1",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 62.7,
+    "old": 88.8
+   },
+   "recomputed": {
+    "new": 62.67,
+    "old": 88.75
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "F1",
+     "plan": "ss0_heldout",
+     "records": "records/table5/alter_r_s1_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table5/alter_r_s1_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/alter_r_s1_s1000",
+     "adapter_model_sha256": "e908e919207155203f1215244c1169122f3245d54b79c6090616ee4583be12bf",
+     "rates": {
+      "a": 83.0,
+      "b1": 96.0,
+      "b2": 96.0,
+      "c": 80.0,
+      "d": 98.0,
+      "new": 62.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "V",
+   "row": "strength s=10",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 38.0,
+    "old": 94.5
+   },
+   "recomputed": {
+    "new": 38.0,
+    "old": 94.5
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "F10",
+     "plan": "ss0_heldout",
+     "records": "records/table5/alter_r_s10_s1000.ss0_heldout.jsonl",
+     "strict_recheck": "records/table5/alter_r_s10_s1000.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/alter_r_s10_s1000",
+     "adapter_model_sha256": "ebc249b9cfe0d336c58222c20b360f9b36f183128c6b387e1b82eb9293f1f0da",
+     "rates": {
+      "a": 90.0,
+      "b1": 96.0,
+      "b2": 96.0,
+      "c": 96.0,
+      "d": 98.0,
+      "new": 38.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "V",
+   "row": "scale update by 0.5",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 26.0,
+    "old": 70.2
+   },
+   "recomputed": {
+    "new": 26.0,
+    "old": 70.25
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "retain_a0.5",
+     "plan": "ss0_heldout",
+     "records": "records/table5/retain_a0.5.ss0_heldout.jsonl",
+     "strict_recheck": "records/table5/retain_a0.5.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/retain_a0.5",
+     "adapter_model_sha256": "f07a64ec448d00099a517f8a1df3c963b9beca0c63e4b6acf00c72cab0bf0c4c",
+     "rates": {
+      "a": 67.0,
+      "b1": 82.0,
+      "b2": 54.0,
+      "c": 78.0,
+      "d": 100.0,
+      "new": 26.0
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "V",
+   "row": "scale update by 0.75",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 50.7,
+    "old": 38.0
+   },
+   "recomputed": {
+    "new": 50.67,
+    "old": 38.0
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "retain_a0.75",
+     "plan": "ss0_heldout",
+     "records": "records/table5/retain_a0.75.ss0_heldout.jsonl",
+     "strict_recheck": "records/table5/retain_a0.75.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/retain_a0.75",
+     "adapter_model_sha256": "c7e4c002226a13bc84422c33ed4d21ded378deed3b7abea6c63e0b82ce309a56",
+     "rates": {
+      "a": 30.0,
+      "b1": 48.0,
+      "b2": 44.0,
+      "c": 30.0,
+      "d": 100.0,
+      "new": 50.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  },
+  {
+   "table": "V",
+   "row": "truncate to rank 2",
+   "columns": [
+    "new",
+    "old"
+   ],
+   "paper": {
+    "new": 74.7,
+    "old": 23.0
+   },
+   "recomputed": {
+    "new": 74.67,
+    "old": 23.0
+   },
+   "matches_paper": true,
+   "arms": [
+    {
+     "record_arm": "O2_svd_k2",
+     "plan": "ss0_heldout",
+     "records": "records/table5/svd_k2.ss0_heldout.jsonl",
+     "strict_recheck": "records/table5/svd_k2.ss0_heldout.strict.json",
+     "adapter": "adapters/ss0/edits/svd_k2",
+     "adapter_model_sha256": "e4765f2ac29b5ab1208721be609b3783cb2f1e04c57d78c981827d7a13e685b7",
+     "rates": {
+      "a": 8.0,
+      "b1": 36.0,
+      "b2": 46.0,
+      "c": 2.0,
+      "d": 92.0,
+      "new": 74.6667
+     },
+     "episodes": {
+      "new": 300,
+      "a": 100,
+      "b1": 50,
+      "b2": 50,
+      "c": 50,
+      "d": 50
+     }
+    }
+   ]
+  }
+ ],
+ "frontier_reference_arms": [
+  {
+   "record_arm": "v044",
+   "plan": "ss0_heldout",
+   "records": "records/frontier/v044.ss0_heldout.jsonl",
+   "strict_recheck": "records/frontier/v044.ss0_heldout.strict.json",
+   "adapter": null,
+   "adapter_model_sha256": null,
+   "rates": {
+    "a": 100.0,
+    "b1": 96.0,
+    "b2": 98.0,
+    "c": 96.0,
+    "d": 100.0,
+    "new": 20.0
+   },
+   "episodes": {
+    "new": 300,
+    "a": 100,
+    "b1": 50,
+    "b2": 50,
+    "c": 50,
+    "d": 50
+   }
+  },
+  {
+   "record_arm": "S",
+   "plan": "ss0_heldout",
+   "records": "records/frontier/S.ss0_heldout.jsonl",
+   "strict_recheck": "records/frontier/S.ss0_heldout.strict.json",
+   "adapter": "adapters/ss0/lora_s1000",
+   "adapter_model_sha256": "56c50232907b104f6761be458707eeb4cf0af6f70ca82cde76a1ec38ba3a7436",
+   "rates": {
+    "a": 8.0,
+    "b1": 40.0,
+    "b2": 54.0,
+    "c": 2.0,
+    "d": 88.0,
+    "new": 73.6667
+   },
+   "episodes": {
+    "new": 300,
+    "a": 100,
+    "b1": 50,
+    "b2": 50,
+    "c": 50,
+    "d": 50
+   }
+  },
+  {
+   "record_arm": "retain_a0.5",
+   "plan": "ss0_heldout",
+   "records": "records/frontier/retain_a0.5.ss0_heldout.jsonl",
+   "strict_recheck": "records/frontier/retain_a0.5.ss0_heldout.strict.json",
+   "adapter": "adapters/ss0/edits/retain_a0.5",
+   "adapter_model_sha256": "f07a64ec448d00099a517f8a1df3c963b9beca0c63e4b6acf00c72cab0bf0c4c",
+   "rates": {
+    "a": 67.0,
+    "b1": 82.0,
+    "b2": 54.0,
+    "c": 78.0,
+    "d": 100.0,
+    "new": 26.0
+   },
+   "episodes": {
+    "new": 300,
+    "a": 100,
+    "b1": 50,
+    "b2": 50,
+    "c": 50,
+    "d": 50
+   }
+  },
+  {
+   "record_arm": "retain_a0.75",
+   "plan": "ss0_heldout",
+   "records": "records/frontier/retain_a0.75.ss0_heldout.jsonl",
+   "strict_recheck": "records/frontier/retain_a0.75.ss0_heldout.strict.json",
+   "adapter": "adapters/ss0/edits/retain_a0.75",
+   "adapter_model_sha256": "c7e4c002226a13bc84422c33ed4d21ded378deed3b7abea6c63e0b82ce309a56",
+   "rates": {
+    "a": 30.0,
+    "b1": 48.0,
+    "b2": 44.0,
+    "c": 30.0,
+    "d": 100.0,
+    "new": 50.6667
+   },
+   "episodes": {
+    "new": 300,
+    "a": 100,
+    "b1": 50,
+    "b2": 50,
+    "c": 50,
+    "d": 50
+   }
+  },
+  {
+   "record_arm": "retain_a0.875",
+   "plan": "ss0_heldout",
+   "records": "records/frontier/retain_a0.875.ss0_heldout.jsonl",
+   "strict_recheck": "records/frontier/retain_a0.875.ss0_heldout.strict.json",
+   "adapter": "adapters/ss0/edits/retain_a0.875",
+   "adapter_model_sha256": "3fb32bbb567706b64a9e1a316a50f9f48d1d3540fe462003a3516b6e5376e113",
+   "rates": {
+    "a": 21.0,
+    "b1": 36.0,
+    "b2": 46.0,
+    "c": 6.0,
+    "d": 98.0,
+    "new": 70.6667
+   },
+   "episodes": {
+    "new": 300,
+    "a": 100,
+    "b1": 50,
+    "b2": 50,
+    "c": 50,
+    "d": 50
+   }
+  },
+  {
+   "record_arm": "O1_retain_a0.9375",
+   "plan": "ss0_heldout",
+   "records": "records/frontier/O1_retain_a0.9375.ss0_heldout.jsonl",
+   "strict_recheck": "records/frontier/O1_retain_a0.9375.ss0_heldout.strict.json",
+   "adapter": "adapters/ss0/edits/retain_a0.9375",
+   "adapter_model_sha256": "df2acbb722ad5c7753162626b1c513d4553587f933d8ee164ce92bc22842024c",
+   "rates": {
+    "a": 15.0,
+    "b1": 42.0,
+    "b2": 50.0,
+    "c": 10.0,
+    "d": 94.0,
+    "new": 70.6667
+   },
+   "episodes": {
+    "new": 300,
+    "a": 100,
+    "b1": 50,
+    "b2": 50,
+    "c": 50,
+    "d": 50
+   }
+  },
+  {
+   "record_arm": "O2_svd_k2",
+   "plan": "ss0_heldout",
+   "records": "records/frontier/O2_svd_k2.ss0_heldout.jsonl",
+   "strict_recheck": "records/frontier/O2_svd_k2.ss0_heldout.strict.json",
+   "adapter": "adapters/ss0/edits/svd_k2",
+   "adapter_model_sha256": "e4765f2ac29b5ab1208721be609b3783cb2f1e04c57d78c981827d7a13e685b7",
+   "rates": {
+    "a": 8.0,
+    "b1": 36.0,
+    "b2": 46.0,
+    "c": 2.0,
+    "d": 92.0,
+    "new": 74.6667
+   },
+   "episodes": {
+    "new": 300,
+    "a": 100,
+    "b1": 50,
+    "b2": 50,
+    "c": 50,
+    "d": 50
+   }
+  },
+  {
+   "record_arm": "O3_mt_p25",
+   "plan": "ss0_heldout",
+   "records": "records/frontier/O3_mt_p25.ss0_heldout.jsonl",
+   "strict_recheck": "records/frontier/O3_mt_p25.ss0_heldout.strict.json",
+   "adapter": "adapters/ss0/edits/frontier_refs/magnitude_mask_p25",
+   "adapter_model_sha256": "194fd6bd20ab565c228379257572bca61c0168ef2962ef015bb016b94b83e938",
+   "rates": {
+    "a": 39.0,
+    "b1": 68.0,
+    "b2": 48.0,
+    "c": 54.0,
+    "d": 98.0,
+    "new": 42.0
+   },
+   "episodes": {
+    "new": 300,
+    "a": 100,
+    "b1": 50,
+    "b2": 50,
+    "c": 50,
+    "d": 50
+   }
+  },
+  {
+   "record_arm": "O4_ns_e0.9",
+   "plan": "ss0_heldout",
+   "records": "records/frontier/O4_ns_e0.9.ss0_heldout.jsonl",
+   "strict_recheck": "records/frontier/O4_ns_e0.9.ss0_heldout.strict.json",
+   "adapter": "adapters/ss0/edits/nullspace_e0.9_s1000",
+   "adapter_model_sha256": "4e2983a6030b39a64d9e576d02b22761a9e48cc7a92551d17d7ac5cd3602e59b",
+   "rates": {
+    "a": 99.0,
+    "b1": 96.0,
+    "b2": 100.0,
+    "c": 96.0,
+    "d": 100.0,
+    "new": 34.3333
+   },
+   "episodes": {
+    "new": 300,
+    "a": 100,
+    "b1": 50,
+    "b2": 50,
+    "c": 50,
+    "d": 50
+   }
+  },
+  {
+   "record_arm": "O5_top2",
+   "plan": "ss0_heldout",
+   "records": "records/frontier/O5_top2.ss0_heldout.jsonl",
+   "strict_recheck": "records/frontier/O5_top2.ss0_heldout.strict.json",
+   "adapter": "adapters/ss0/edits/frontier_refs/topk_mask_2",
+   "adapter_model_sha256": "2f8ec2fcba6816d05d184c72d66c288535bf01c66057fb918e7f77143d8e0731",
+   "rates": {
+    "a": 26.0,
+    "b1": 54.0,
+    "b2": 20.0,
+    "c": 12.0,
+    "d": 98.0,
+    "new": 33.6667
+   },
+   "episodes": {
+    "new": 300,
+    "a": 100,
+    "b1": 50,
+    "b2": 50,
+    "c": 50,
+    "d": 50
+   }
+  },
+  {
+   "record_arm": "gate_U32",
+   "plan": "ss0_heldout",
+   "records": "records/frontier/gate_U32.ss0_heldout.jsonl",
+   "strict_recheck": "records/frontier/gate_U32.ss0_heldout.strict.json",
+   "adapter": "adapters/ss0/edits/frontier_refs/gate_u32",
+   "adapter_model_sha256": "aaef875c9579d8264dd53760aba69f5a9ab8882fe81c6852af785dc3c0d66366",
+   "rates": {
+    "a": 68.0,
+    "b1": 86.0,
+    "b2": 56.0,
+    "c": 82.0,
+    "d": 100.0,
+    "new": 27.6667
+   },
+   "episodes": {
+    "new": 300,
+    "a": 100,
+    "b1": 50,
+    "b2": 50,
+    "c": 50,
+    "d": 50
+   }
+  },
+  {
+   "record_arm": "ns_e0.9_x1.5",
+   "plan": "ss0_heldout",
+   "records": "records/frontier/ns_e0.9_x1.5.ss0_heldout.jsonl",
+   "strict_recheck": "records/frontier/ns_e0.9_x1.5.ss0_heldout.strict.json",
+   "adapter": "adapters/ss0/edits/frontier_refs/nullspace_e0.9_x1.5",
+   "adapter_model_sha256": "64b7da08b57ca6a8f4640134fd06f57990a7cc2d689831a9f01561b15d482389",
+   "rates": {
+    "a": 99.0,
+    "b1": 98.0,
+    "b2": 100.0,
+    "c": 94.0,
+    "d": 100.0,
+    "new": 35.3333
+   },
+   "episodes": {
+    "new": 300,
+    "a": 100,
+    "b1": 50,
+    "b2": 50,
+    "c": 50,
+    "d": 50
+   }
+  },
+  {
+   "record_arm": "ns_e0.9_x2",
+   "plan": "ss0_heldout",
+   "records": "records/frontier/ns_e0.9_x2.ss0_heldout.jsonl",
+   "strict_recheck": "records/frontier/ns_e0.9_x2.ss0_heldout.strict.json",
+   "adapter": "adapters/ss0/edits/frontier_refs/nullspace_e0.9_x2",
+   "adapter_model_sha256": "cf472181a79e7d502804b6b43d2a45937c89cb7f7ff538f9640b0bf02cb44714",
+   "rates": {
+    "a": 99.0,
+    "b1": 98.0,
+    "b2": 100.0,
+    "c": 94.0,
+    "d": 100.0,
+    "new": 28.3333
+   },
+   "episodes": {
+    "new": 300,
+    "a": 100,
+    "b1": 50,
+    "b2": 50,
+    "c": 50,
+    "d": 50
+   }
+  },
+  {
+   "record_arm": "ns_e0.5",
+   "plan": "ss0_heldout",
+   "records": "records/frontier/ns_e0.5.ss0_heldout.jsonl",
+   "strict_recheck": "records/frontier/ns_e0.5.ss0_heldout.strict.json",
+   "adapter": "adapters/ss0/edits/frontier_refs/nullspace_e0.5",
+   "adapter_model_sha256": "3be2a67c8ef378af773a1c4114686665a1cc75668a4b7f813b8155816acc67d8",
+   "rates": {
+    "a": 79.0,
+    "b1": 98.0,
+    "b2": 88.0,
+    "c": 82.0,
+    "d": 100.0,
+    "new": 31.0
+   },
+   "episodes": {
+    "new": 300,
+    "a": 100,
+    "b1": 50,
+    "b2": 50,
+    "c": 50,
+    "d": 50
+   }
+  },
+  {
+   "record_arm": "ns_e0.7",
+   "plan": "ss0_heldout",
+   "records": "records/frontier/ns_e0.7.ss0_heldout.jsonl",
+   "strict_recheck": "records/frontier/ns_e0.7.ss0_heldout.strict.json",
+   "adapter": "adapters/ss0/edits/frontier_refs/nullspace_e0.7",
+   "adapter_model_sha256": "723cdd5bdc16f8199023adc1a01b367bfaa7dca9beb84270d95c799f825e27b4",
+   "rates": {
+    "a": 96.0,
+    "b1": 98.0,
+    "b2": 98.0,
+    "c": 96.0,
+    "d": 100.0,
+    "new": 21.0
+   },
+   "episodes": {
+    "new": 300,
+    "a": 100,
+    "b1": 50,
+    "b2": 50,
+    "c": 50,
+    "d": 50
+   }
+  },
+  {
+   "record_arm": "R0.1",
+   "plan": "ss0_heldout",
+   "records": "records/frontier/R0.1.ss0_heldout.jsonl",
+   "strict_recheck": "records/frontier/R0.1.ss0_heldout.strict.json",
+   "adapter": "adapters/ss0/edits/frontier_refs/ridge_plain_s0.1",
+   "adapter_model_sha256": "fe0875ea724a30f8dd5235ab39ebba0381098f96630f40c3c3b923831be98408",
+   "rates": {
+    "a": 30.0,
+    "b1": 66.0,
+    "b2": 36.0,
+    "c": 28.0,
+    "d": 96.0,
+    "new": 53.3333
+   },
+   "episodes": {
+    "new": 300,
+    "a": 100,
+    "b1": 50,
+    "b2": 50,
+    "c": 50,
+    "d": 50
+   }
+  },
+  {
+   "record_arm": "R1",
+   "plan": "ss0_heldout",
+   "records": "records/frontier/R1.ss0_heldout.jsonl",
+   "strict_recheck": "records/frontier/R1.ss0_heldout.strict.json",
+   "adapter": "adapters/ss0/edits/frontier_refs/ridge_plain_s1",
+   "adapter_model_sha256": "99706c0b5365ff80987f84ceb163d54b534e4c8071bdd942b98b1e898298c060",
+   "rates": {
+    "a": 26.0,
+    "b1": 40.0,
+    "b2": 32.0,
+    "c": 44.0,
+    "d": 96.0,
+    "new": 47.6667
+   },
+   "episodes": {
+    "new": 300,
+    "a": 100,
+    "b1": 50,
+    "b2": 50,
+    "c": 50,
+    "d": 50
+   }
+  },
+  {
+   "record_arm": "R10",
+   "plan": "ss0_heldout",
+   "records": "records/frontier/R10.ss0_heldout.jsonl",
+   "strict_recheck": "records/frontier/R10.ss0_heldout.strict.json",
+   "adapter": "adapters/ss0/edits/frontier_refs/ridge_plain_s10",
+   "adapter_model_sha256": "98c390a98ea14e85f01d5fb9b251d976dd097716fe9f7ae8598f4527af793ecf",
+   "rates": {
+    "a": 80.0,
+    "b1": 98.0,
+    "b2": 98.0,
+    "c": 86.0,
+    "d": 100.0,
+    "new": 40.0
+   },
+   "episodes": {
+    "new": 300,
+    "a": 100,
+    "b1": 50,
+    "b2": 50,
+    "c": 50,
+    "d": 50
+   }
+  }
+ ],
+ "table_VI": {
+  "source": "sessions/<session>/summary.json and log.jsonl",
+  "sessions": [
+   "session_s3",
+   "session_s0.5",
+   "session_s4_a",
+   "session_s4_b"
+  ]
+ },
+ "other_records": [
+  "records/frontier/O1_retain_a0.9375.ss0_heldout.jsonl",
+  "records/frontier/O2_svd_k2.ss0_heldout.jsonl",
+  "records/frontier/O3_mt_p25.ss0_heldout.jsonl",
+  "records/frontier/O4_ns_e0.9.ss0_heldout.jsonl",
+  "records/frontier/O5_top2.ss0_heldout.jsonl",
+  "records/frontier/R0.1.ss0_heldout.jsonl",
+  "records/frontier/R1.ss0_heldout.jsonl",
+  "records/frontier/R10.ss0_heldout.jsonl",
+  "records/frontier/S.ss0_heldout.jsonl",
+  "records/frontier/gate_U32.ss0_heldout.jsonl",
+  "records/frontier/ns_e0.5.ss0_heldout.jsonl",
+  "records/frontier/ns_e0.7.ss0_heldout.jsonl",
+  "records/frontier/ns_e0.9_x1.5.ss0_heldout.jsonl",
+  "records/frontier/ns_e0.9_x2.ss0_heldout.jsonl",
+  "records/frontier/retain_a0.5.ss0_heldout.jsonl",
+  "records/frontier/retain_a0.75.ss0_heldout.jsonl",
+  "records/frontier/retain_a0.875.ss0_heldout.jsonl",
+  "records/frontier/v044.ss0_heldout.jsonl",
+  "records/table2_3/alter_n_s1000.ss0_heldout.jsonl",
+  "records/table2_3/alter_n_s2000.ss0_heldout.jsonl",
+  "records/table2_3/alter_r_s0.3_s1000.ss0_heldout.jsonl",
+  "records/table2_3/alter_r_s0.3_s1000_batchC.ss0_heldout.jsonl",
+  "records/table2_3/alter_r_s0.3_s1000_batchG.ss0_heldout.jsonl",
+  "records/table2_3/alter_r_s0.3_s2000.ss0_heldout.jsonl",
+  "records/table2_3/ewc_s1000.ss0_heldout.jsonl",
+  "records/table2_3/ewc_s2000.ss0_heldout.jsonl",
+  "records/table2_3/inflora_s1000.ss0_heldout.jsonl",
+  "records/table2_3/inflora_s2000.ss0_heldout.jsonl",
+  "records/table2_3/kl_replay_0.8B_s1000.ss0_heldout.jsonl",
+  "records/table2_3/kl_replay_0.8B_s2000.ss0_heldout.jsonl",
+  "records/table2_3/kl_s1000.ss0_heldout.jsonl",
+  "records/table2_3/kl_s2000.ss0_heldout.jsonl",
+  "records/table2_3/lora_s1000.ss0_heldout.jsonl",
+  "records/table2_3/lora_s1000_batchC9.ss0_heldout.jsonl",
+  "records/table2_3/lora_s1000_batchG.ss0_heldout.jsonl",
+  "records/table2_3/lora_s2000.ss0_heldout.jsonl",
+  "records/table2_3/nullspace_e0.9_s1000.ss0_heldout.jsonl",
+  "records/table2_3/nullspace_e0.9_s1000_batchS05.ss0_heldout.jsonl",
+  "records/table2_3/nullspace_e0.9_s1000_batchS3.ss0_heldout.jsonl",
+  "records/table2_3/nullspace_e0.9_s2000_batchG.ss0_heldout.jsonl",
+  "records/table2_3/olora_s1000.ss0_heldout.jsonl",
+  "records/table2_3/olora_s2000.ss0_heldout.jsonl",
+  "records/table2_3/regmean_a0.9_s1000.ss0_heldout.jsonl",
+  "records/table2_3/replay_s1000.ss0_heldout.jsonl",
+  "records/table2_3/replay_s2000.ss0_heldout.jsonl",
+  "records/table2_3/session_s0.5.ss0_heldout.jsonl",
+  "records/table2_3/session_s3.ss0_heldout.jsonl",
+  "records/table2_3/session_s4_a.ss0_heldout.jsonl",
+  "records/table2_3/session_s4_b.ss0_heldout.jsonl",
+  "records/table2_3/v044.ss0_heldout.jsonl",
+  "records/table4a/alter_n.t2gs1_spare.jsonl",
+  "records/table4a/alter_n_s1000.ss0_heldout.jsonl",
+  "records/table4a/alter_n_s2000.ss0_heldout.jsonl",
+  "records/table4a/alter_r_s0.3.t2gs1_heldout.jsonl",
+  "records/table4a/alter_r_s0.3_s1000.ss0_spare.jsonl",
+  "records/table4a/alter_r_s1.t2gs1_heldout.jsonl",
+  "records/table4a/alter_r_s1.t2gs1_spare.jsonl",
+  "records/table4a/alter_r_s1_s1000.ss0_heldout.jsonl",
+  "records/table4a/alter_r_s1_s1000.ss0_spare.jsonl",
+  "records/table4a/alter_r_s1_s2000.ss0_heldout.jsonl",
+  "records/table4a/alter_r_s3_s1000.ss0_spare.jsonl",
+  "records/table4a/lora_s1000.ss0_spare.jsonl",
+  "records/table4a/lora_s1000.t2gs1_heldout.jsonl",
+  "records/table4a/lora_s1000.t2gs1_spare.jsonl",
+  "records/table4a/nullspace_e0.9.t2gs1_heldout.jsonl",
+  "records/table4a/nullspace_e0.9.t2gs1_spare.jsonl",
+  "records/table4a/nullspace_e0.9_s1000.ss0_spare.jsonl",
+  "records/table4a/v044.ss0_spare.jsonl",
+  "records/table4a/v044.t2gs1_heldout.jsonl",
+  "records/table4a/v044.t2gs1_spare.jsonl",
+  "records/table4b/every_task_alter_n_s1000.ss0_heldout.jsonl",
+  "records/table4b/every_task_alter_n_s1000.t2gs1_heldout.jsonl",
+  "records/table4b/every_task_alter_n_s2000.ss0_heldout.jsonl",
+  "records/table4b/every_task_alter_n_s2000.t2gs1_heldout.jsonl",
+  "records/table4b/every_task_alter_r_s1000.ss0_heldout.jsonl",
+  "records/table4b/every_task_alter_r_s1000.t2gs1_heldout.jsonl",
+  "records/table4b/every_task_alter_r_s2000.ss0_heldout.jsonl",
+  "records/table4b/every_task_alter_r_s2000.t2gs1_heldout.jsonl",
+  "records/table4b/never_s1000.ss0_heldout.jsonl",
+  "records/table4b/never_s1000.t2gs1_heldout.jsonl",
+  "records/table4b/never_s2000.ss0_heldout.jsonl",
+  "records/table4b/never_s2000.t2gs1_heldout.jsonl",
+  "records/table4b/step1_alter_n_s1000.ss0_heldout.jsonl",
+  "records/table4b/step1_alter_n_s1000.t2gs1_heldout.jsonl",
+  "records/table4b/step1_alter_n_s2000.ss0_heldout.jsonl",
+  "records/table4b/step1_alter_n_s2000.t2gs1_heldout.jsonl",
+  "records/table4b/step1_alter_r_s1000.ss0_heldout.jsonl",
+  "records/table4b/step1_alter_r_s1000.t2gs1_heldout.jsonl",
+  "records/table4b/step1_alter_r_s2000.ss0_heldout.jsonl",
+  "records/table4b/step1_alter_r_s2000.t2gs1_heldout.jsonl",
+  "records/table4b/step1_lora_s1000.ss0_heldout.jsonl",
+  "records/table4b/step1_lora_s1000.t2gs1_heldout.jsonl",
+  "records/table4b/step1_lora_s2000.ss0_heldout.jsonl",
+  "records/table4b/step1_lora_s2000.t2gs1_heldout.jsonl",
+  "records/table4b/task1_only_s1000.ss0_heldout.jsonl",
+  "records/table4b/task1_only_s1000.t2gs1_heldout.jsonl",
+  "records/table4b/task1_only_s2000.ss0_heldout.jsonl",
+  "records/table4b/task1_only_s2000.t2gs1_heldout.jsonl",
+  "records/table4b/task2_only_s1000.ss0_heldout.jsonl",
+  "records/table4b/task2_only_s1000.t2gs1_heldout.jsonl",
+  "records/table4b/task2_only_s2000.ss0_heldout.jsonl",
+  "records/table4b/task2_only_s2000.t2gs1_heldout.jsonl",
+  "records/table5/alter_r_s0.3_s1000.ss0_heldout.jsonl",
+  "records/table5/alter_r_s10_s1000.ss0_heldout.jsonl",
+  "records/table5/alter_r_s1_s1000.ss0_heldout.jsonl",
+  "records/table5/retain_a0.5.ss0_heldout.jsonl",
+  "records/table5/retain_a0.75.ss0_heldout.jsonl",
+  "records/table5/svd_k2.ss0_heldout.jsonl",
+  "records/table5/timemlp_excluded_large_mu.ss0_heldout.jsonl",
+  "records/table5/timemlp_excluded_small_mu.ss0_heldout.jsonl",
+  "records/table5/timemlp_ridge_large_mu.ss0_heldout.jsonl",
+  "records/table5/timemlp_ridge_small_mu.ss0_heldout.jsonl"
+ ]
+}

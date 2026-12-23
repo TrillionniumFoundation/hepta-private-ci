@@ -21,30 +21,74 @@ pub(super) struct LeaseSnapshot {
     expires: Instant,
 }
 
-pub(super) fn snapshot(leases: &BTreeMap<String, ContextPlanLeaseV1>) -> Vec<LeaseSnapshot> {
+pub(super) trait LeaseView {
+    fn lease(&self) -> &ContextPlanLeaseV1;
+}
+
+impl LeaseView for ContextPlanLeaseV1 {
+    fn lease(&self) -> &ContextPlanLeaseV1 {
+        self
+    }
+}
+
+impl LeaseView for super::publication::RegisteredContextPlanLease {
+    fn lease(&self) -> &ContextPlanLeaseV1 {
+        &self.lease
+    }
+}
+
+pub(super) fn snapshot<T: LeaseView>(leases: &BTreeMap<String, T>) -> Vec<LeaseSnapshot> {
     leases
         .iter()
-        .map(|(key, lease)| LeaseSnapshot {
-            key: key.clone(),
-            wire: lease.wire_receipt_digest.clone(),
-            authenticated: lease.authenticated_receipt_digest,
-            request: lease.request_binding_digest,
-            retrieval: lease.retrieval_context_digest,
-            ranker: lease.ranker_policy_digest,
-            expires: lease.expires_at,
+        .map(|(key, registered)| {
+            let lease = registered.lease();
+            LeaseSnapshot {
+                key: key.clone(),
+                wire: lease.wire_receipt_digest.clone(),
+                authenticated: lease.authenticated_receipt_digest,
+                request: lease.request_binding_digest,
+                retrieval: lease.retrieval_context_digest,
+                ranker: lease.ranker_policy_digest,
+                expires: lease.expires_at,
+            }
         })
         .collect()
 }
 
 pub(super) fn lease(expires_at: Instant) -> ContextPlanLeaseV1 {
     ContextPlanLeaseV1 {
+        publication_id: Digest32::of_bytes(b"publication"),
         wire_receipt_digest: "wire".to_string(),
         authenticated_receipt_digest: Digest32::of_bytes(b"authenticated"),
         request_binding_digest: Digest32::of_bytes(b"request"),
         retrieval_context_digest: Some(Digest32::of_bytes(b"retrieval")),
+        owner_engram_binding: None,
         ranker_policy_digest: Some(Digest32::of_bytes(b"ranker")),
         expires_at,
     }
+}
+
+fn registered(lease: ContextPlanLeaseV1) -> super::publication::RegisteredContextPlanLease {
+    super::publication::RegisteredContextPlanLease {
+        lease,
+        publication: Arc::new(ContextPublication {
+            published: std::sync::atomic::AtomicBool::new(true),
+            learning: None,
+        }),
+    }
+}
+
+// Invoke the real non-learning publication path and finish its normal publish
+// transition. The original97 tests retain all inputs, expectations and IDs.
+fn register_plan_lease(
+    host: &ContextPlanningHostV1,
+    owner: &AgentId,
+    generation: u64,
+    response: &CognitiveContextSnapshot,
+    lease: ContextPlanLeaseV1,
+) -> Result<(), CognitiveContextError> {
+    super::register_plan_lease(host, owner, generation, response, lease, None)?.publish();
+    Ok(())
 }
 
 fn owner() -> AgentId {
@@ -100,7 +144,10 @@ fn full_table_same_key_replacement_still_evicts_first_minimum_before_insert() {
     let mut expected = before.clone();
     expected.remove(&oldest);
     expected.insert(key.clone(), replacement.clone());
-    *host.leases.lock().unwrap() = before;
+    *host.leases.lock().unwrap() = before
+        .into_iter()
+        .map(|(key, value)| (key, registered(value)))
+        .collect();
     register_plan_lease(&host, &owner(), 1, &response, replacement).unwrap();
     assert_eq!(snapshot(&host.leases.lock().unwrap()), snapshot(&expected));
     assert_eq!(expected.len(), CONTEXT_PLAN_LEASE_CAPACITY - 1);
@@ -109,9 +156,12 @@ fn full_table_same_key_replacement_still_evicts_first_minimum_before_insert() {
     // same-key update must not evict another still-live plan.
     let mut leases = host.leases.lock().unwrap();
     for value in leases.values_mut().take(3) {
-        value.expires_at = host.started;
+        value.lease.expires_at = host.started;
     }
-    let mut expected = leases.clone();
+    let mut expected: BTreeMap<_, _> = leases
+        .iter()
+        .map(|(key, value)| (key.clone(), value.lease.clone()))
+        .collect();
     expected.retain(|_, value| value.expires_at > host.started);
     expected.insert(key, lease(expiry));
     drop(leases);
@@ -157,7 +207,7 @@ fn final_use_preserves_every_original_error_priority_and_does_not_mutate() {
         let mut leases = host.leases.lock().unwrap();
         leases.clear();
         if first_failure != 0 {
-            leases.insert(key.clone(), value);
+            leases.insert(key.clone(), registered(value));
         }
         let before = snapshot(&leases);
         drop(leases);
@@ -353,7 +403,7 @@ async fn canonical_context_wrapper_uses_real_owner_then_rejects_substitution_and
         "context plan is unknown to this Agent generation"
     );
     for lease in host.leases.lock().unwrap().values_mut() {
-        lease.expires_at = host.started;
+        lease.lease.expires_at = host.started;
     }
     let error = revalidate_with_retrieval_context(
         &host,

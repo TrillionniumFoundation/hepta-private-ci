@@ -11,6 +11,10 @@ mod deadline_native;
 #[path = "lane_b_transition_native.rs"]
 mod transition_native;
 
+#[path = "lane_b_memory_input.rs"]
+mod memory_input;
+pub(crate) use memory_input::CurrentRunMemoryInputV1;
+
 const MAX_SUPPORTED_ACTIVE_RUNS: usize = 256;
 const MAX_RETAINED_RUNS: usize = 1_024;
 const MAX_CANCEL_REASON_BYTES: usize = 512;
@@ -141,6 +145,7 @@ pub enum AgentRunError {
 
 #[derive(Clone, Debug)]
 struct RunRecord {
+    approved_memory_input: Option<memory_input::ApprovedMemoryInputV1>,
     snapshot: RunSnapshot,
     revision: u64,
     phase: RunPhase,
@@ -162,6 +167,7 @@ pub struct AgentRunCoordinator {
     runs: BTreeMap<String, RunRecord>,
     accepting_runs: bool,
     max_active_runs: usize,
+    next_memory_input_incarnation: u64,
 }
 
 impl AgentRunCoordinator {
@@ -181,6 +187,7 @@ impl AgentRunCoordinator {
             runs: BTreeMap::new(),
             accepting_runs: true,
             max_active_runs,
+            next_memory_input_incarnation: 1,
         })
     }
 
@@ -215,6 +222,7 @@ impl AgentRunCoordinator {
             return Err(AgentRunError::CapacityExceeded);
         }
         let record = RunRecord {
+            approved_memory_input: None,
             snapshot: snapshot.clone(),
             revision: 1,
             phase: RunPhase::Admitted,
@@ -457,6 +465,33 @@ impl AgentRunCoordinator {
         }
     }
 
+    /// Rehydrate the last durable canonical ContextAttached checkpoint after
+    /// a possible dispatch. The new revision is a recovery transition from
+    /// that checkpoint, not a claim about revisions lost with the old process.
+    /// Repeated reconciliation never overwrites a still-live matching run.
+    pub(crate) fn recover_canonical_checkpoint(
+        &mut self,
+        mut checkpoint: RunRecovery,
+    ) -> Result<RunReceipt, AgentRunError> {
+        validate_recovery(&checkpoint)?;
+        if let Some(current) = self.runs.get(&checkpoint.snapshot.run_id) {
+            if current.snapshot != checkpoint.snapshot
+                || current.revision < checkpoint.revision
+                || current.context_digest.as_deref() != Some(checkpoint.context_digest.as_str())
+                || current.compilation_receipt_digest.as_deref()
+                    != Some(checkpoint.compilation_receipt_digest.as_str())
+            {
+                return Err(AgentRunError::Conflict);
+            }
+            return Ok(receipt(current, /*idempotent*/ true));
+        }
+        checkpoint.revision = checkpoint
+            .revision
+            .checked_add(1)
+            .ok_or(AgentRunError::ArithmeticOverflow)?;
+        self.recover_indeterminate(checkpoint)
+    }
+
     pub fn recover_indeterminate(
         &mut self,
         recovery: RunRecovery,
@@ -480,6 +515,7 @@ impl AgentRunCoordinator {
             return Err(AgentRunError::CapacityExceeded);
         }
         let record = RunRecord {
+            approved_memory_input: None,
             snapshot: recovery.snapshot,
             revision: recovery.revision,
             phase: RunPhase::Indeterminate,
@@ -640,7 +676,7 @@ fn validate_attachment(value: &ContextAttachment) -> Result<(), AgentRunError> {
     Ok(())
 }
 
-fn validate_recovery(value: &RunRecovery) -> Result<(), AgentRunError> {
+pub(crate) fn validate_recovery(value: &RunRecovery) -> Result<(), AgentRunError> {
     validate_snapshot_fields(&value.snapshot)?;
     if value.revision == 0 {
         return Err(AgentRunError::StaleRevision);

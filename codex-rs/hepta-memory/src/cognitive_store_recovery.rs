@@ -216,12 +216,23 @@ impl CognitiveStore {
             cleanup_candidate_sidecars(&candidate)?;
             protect_database_file(&candidate)
                 .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
-            std::fs::File::open(&candidate)
-                .and_then(|file| file.sync_all())
-                .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
-            std::fs::File::open(&canonical_root)
-                .and_then(|directory| directory.sync_all())
-                .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
+            #[cfg(not(windows))]
+            {
+                std::fs::File::open(&candidate)
+                    .and_then(|file| file.sync_all())
+                    .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
+                std::fs::File::open(&canonical_root)
+                    .and_then(|directory| directory.sync_all())
+                    .map_err(|error| CognitiveRecoveryError::Unavailable(error.to_string()))?;
+            }
+            #[cfg(windows)]
+            {
+                config
+                    .sync_private_recovery_file(&candidate)
+                    .map_err(recovery_error)?;
+                SqliteConfig::sync_private_recovery_directory(&canonical_root)
+                    .map_err(recovery_error)?;
+            }
 
             let pool = config
                 .open_durable_evidence_pool(&candidate)

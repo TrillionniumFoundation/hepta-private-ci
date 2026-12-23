@@ -558,24 +558,27 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     } else {
         codex_utils_cargo_bin::cargo_bin("codex")?
     };
-    let host = CognitiveTestHost::start(
+    let mut host = CognitiveTestHost::start(
         root,
         agent_id,
         MODEL,
         &format!("{}/v1", server.uri()),
         &codex_executable,
     )
-    .await?;
+    .await
+    .map_err(|error| format!("physical worker host startup: {error}"))?;
     let _accepted_memory = host
         .seed_verified_memory("worker-final-use-accept", ACCEPT_MEMORY)
-        .await?;
+        .await
+        .map_err(|error| format!("physical worker accepted memory seed: {error}"))?;
 
     let authority_directory = tempfile::tempdir()?;
     let (authorizer, issuer) = crate::final_use_authorizer::tests::independent_test_authorizer(
         authority_directory.path(),
         4,
     )
-    .await?;
+    .await
+    .map_err(|error| format!("physical worker original authority issuer startup: {error}"))?;
     let capture = Arc::new(NativeTurnObservationOwnerV1::new(
         host.agent_id().clone(),
         1,
@@ -609,7 +612,8 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
             Some("lemon".to_string()),
             &CancellationToken::new(),
         )
-        .await?;
+        .await
+        .map_err(|error| format!("physical worker accepted native turn: {error}"))?;
     assert!(
         accepted.succeeded(),
         "fresh context must reach a successful real TurnStart"
@@ -684,7 +688,8 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
 
     let race_memory = host
         .seed_verified_memory("worker-final-use-race", RACE_MEMORY)
-        .await?;
+        .await
+        .map_err(|error| format!("physical worker tombstone race memory seed: {error}"))?;
     let hook = Arc::new(FinalRevalidationTestHook {
         reached: tokio::sync::Notify::new(),
         release: tokio::sync::Notify::new(),
@@ -711,7 +716,7 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     };
     let coordinated = async {
         let (worker_result, mutation_result) = tokio::join!(worker, mutation);
-        mutation_result?;
+        mutation_result.map_err(|error| format!("physical worker tombstone mutation: {error}"))?;
         Ok::<_, Box<dyn std::error::Error + Send + Sync>>(worker_result)
     };
     let worker_result = match tokio::time::timeout(Duration::from_secs(30), coordinated).await {
@@ -740,7 +745,8 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
 
     let correction_memory = host
         .seed_verified_memory("worker-final-use-correction-race", CORRECTION_MEMORY)
-        .await?;
+        .await
+        .map_err(|error| format!("physical worker correction race memory seed: {error}"))?;
     let correction_hook = Arc::new(FinalRevalidationTestHook {
         reached: tokio::sync::Notify::new(),
         release: tokio::sync::Notify::new(),
@@ -765,7 +771,8 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     };
     let coordinated_correction = async {
         let (worker_result, correction_result) = tokio::join!(correction_worker, correction);
-        correction_result?;
+        correction_result
+            .map_err(|error| format!("physical worker correction mutation: {error}"))?;
         Ok::<_, Box<dyn std::error::Error + Send + Sync>>(worker_result)
     };
     let correction_result =
@@ -841,7 +848,8 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
             None,
             &CancellationToken::new(),
         )
-        .await?;
+        .await
+        .map_err(|error| format!("physical worker observation capacity native turn: {error}"))?;
     assert!(
         second.succeeded(),
         "full observation cache must not stop the real ordinary turn"
@@ -864,7 +872,8 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
             None,
             &CancellationToken::new(),
         )
-        .await?;
+        .await
+        .map_err(|error| format!("physical worker existing journal replay: {error}"))?;
     assert_eq!(replay, second);
     assert_eq!(second_mock.requests().len(), 1);
     assert!(
@@ -874,8 +883,19 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     assert_eq!(capture.capacity_refusals()?, 1);
     drop(reopened);
     let _ = std::fs::remove_file(&journal);
-    issuer.await??;
+    issuer
+        .await
+        .map_err(|error| format!("physical worker authority issuer task join: {error}"))?
+        .map_err(|error| format!("physical worker authority issuer completion: {error}"))?;
+    // Reuse this real host: the process-wide Codex home cannot be rebound to a
+    // second temporary host. Original legacy-context checks above stay intact.
+    let retrieval = super::retrieval_learning_tests::exercise(&mut host, &server)
+        .await
+        .map_err(|error| format!("physical worker retrieval ACK exercise: {error}"))?;
     host.shutdown().await;
+    retrieval
+        .verify_closed()
+        .map_err(|error| format!("physical worker cold retrieval owner verification: {error}"))?;
     Ok(())
 }
 

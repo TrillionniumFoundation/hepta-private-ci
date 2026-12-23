@@ -33,6 +33,12 @@ use crate::state::AgentdState;
 
 const WAIT_BOUND: Duration = Duration::from_secs(30);
 
+#[path = "production_writer_retrieval_context_tests.rs"]
+mod retrieval_context_tests;
+
+#[path = "objective_memory_configuration_tests.rs"]
+mod objective_memory_configuration;
+
 struct SnapshotFixture {
     state: Arc<AgentdState>,
     host: Arc<AgentdProductionWriterHost>,

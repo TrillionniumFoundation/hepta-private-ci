@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "af866068a8d2620062c700459c9797de0dc81a01",
-    "tree": "20d95adf268b94264f551115adb98a823dec88de"
+    "commit": "a10c50128bf69cb6f814017ae785aa951eb82ef7",
+    "tree": "eeecab51b8a6a7f11ba7a9e548e79c7287eccbd9"
   },
   "laneId": "LANE-B-RUNTIME",
   "module": "inference.control",
@@ -109,6 +109,118 @@
       "operation": "settle",
       "nativeSymbol": "pub fn settle_native(",
       "sourcePath": "codex-rs/hepta-infer-core/src/native_control.rs",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "retain_native_retrieval_selector",
+      "designOperation": "retain_native_retrieval_selector",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-core/src/native_retrieval_selector.rs",
+        "symbol": "pub fn retain_native_retrieval_selector(",
+        "buildTarget": "codex-hepta-infer-core"
+      },
+      "nativeSymbol": "pub fn retain_native_retrieval_selector(",
+      "sourcePath": "codex-rs/hepta-infer-core/src/native_retrieval_selector.rs",
+      "state": "source_composed_original_owner_protocol_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-infer-core/src/native_retrieval_selector_tests.rs",
+        "codex-rs/hepta-infer-core/src/native_retrieval_terminal_tests.rs"
+      ],
+      "sourceSemantics": "The same exclusive DurableInferenceControl journal validates the live pre-effect owner token, exact dispatch revision and complete negotiated ACK selector before appending its versioned binding. An identical retained binding is read-only; a different selector cannot replace it. The append preserves the original abort authority, creates no Started event, changes no native revision and grants no physical-send permission. Append failure keeps the original writer poison rule.",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "current_native_retrieval_assignment_terminal",
+      "designOperation": "current_native_retrieval_assignment_terminal",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-core/src/native_retrieval_selector.rs",
+        "symbol": "pub fn current_native_retrieval_assignment_terminal(",
+        "buildTarget": "codex-hepta-infer-core"
+      },
+      "nativeSymbol": "pub fn current_native_retrieval_assignment_terminal(",
+      "sourcePath": "codex-rs/hepta-infer-core/src/native_retrieval_selector.rs",
+      "state": "source_composed_original_owner_protocol_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-infer-core/src/native_retrieval_terminal.rs",
+          "symbol": "pub fn current_native_retrieval_terminal("
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-infer-core/src/native_retrieval_selector_tests.rs",
+        "codex-rs/hepta-infer-core/src/native_retrieval_terminal_tests.rs"
+      ],
+      "sourceSemantics": "Read through the existing borrowed native journal owner, requiring its unchanged private file, exact retained binding and physical-record/context digests, an independent earlier Started revision and a matching observed released terminal. Missing, uncertain or quarantined observations are rejected. The immutable view does not append, open another writer, contact a provider or establish current eligibility in the separately owned retrieval Ledger.",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "begin_neuron_feature",
+      "designOperation": "begin_neuron_feature",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+        "symbol": "pub fn begin_neuron_feature(",
+        "buildTarget": "codex-hepta-infer-core"
+      },
+      "nativeSymbol": "pub fn begin_neuron_feature(",
+      "sourcePath": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+      "state": "source_implemented_opt_in_original_owner_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs"
+      ],
+      "sourceSemantics": "The existing exclusive DurableInferenceControl writer checks the live Assigned request, complete payload, model/runtime, principal, generation, reservation and deadline binding before syncing a feature intent. It reserves space for the complete result within the original bounded journal alongside existing capture reservations. A duplicate pending intent cannot dispatch again. This is a feature fact in the original owner, not a new reservation, signed grant, current source authorization or token settlement.",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "record_neuron_feature_observation",
+      "designOperation": "record_neuron_feature_observation",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+        "symbol": "pub fn record_neuron_feature_observation(",
+        "buildTarget": "codex-hepta-infer-core"
+      },
+      "nativeSymbol": "pub fn record_neuron_feature_observation(",
+      "sourcePath": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+      "state": "source_implemented_opt_in_original_owner_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs"
+      ],
+      "sourceSemantics": "The same writer requires the exact begun request and selected runtime, rejects indeterminate observations, and constructs the original full numerical receipt from actual drive/prediction arrays and resource observations before append. An identical completed result is read-only; a conflicting result is rejected. Failed writes retain the original poison rule. Persisting the result neither fabricates a matching worker completion nor releases the ordinary reservation.",
+      "sourcePathExists": true
+    },
+    {
+      "operation": "read_neuron_feature_record",
+      "designOperation": "read_neuron_feature_record",
+      "mappingClass": "owner_native",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+        "symbol": "pub fn neuron_feature_record(",
+        "buildTarget": "codex-hepta-infer-core"
+      },
+      "nativeSymbol": "pub fn neuron_feature_record(",
+      "sourcePath": "codex-rs/hepta-infer-core/src/neuron_feature_journal.rs",
+      "state": "source_implemented_read_only_original_owner_not_product_qualified",
+      "authority": "none",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs"
+      ],
+      "sourceSemantics": "Read the original journal feature record only after exact request binding and writer-health checks. Replay preserves complete intent/result order, runtime identity and numerical receipt. Absence or an intent without a result remains unresolved and does not authorize another execution; the separate worker execution WAL must also qualify recovery.",
       "sourcePathExists": true
     }
   ],

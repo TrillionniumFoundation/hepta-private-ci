@@ -68,6 +68,10 @@ def run(artifacts, report_path, dependency_target=None, development_build=None,
         report["native_library_sha256"] = bound_files[str(library)]
         oracle, receipt = build_original(work / "original", dependency_target, fixtures, root)
         report["oracle"] = receipt
+        workspace = receipt.get("dependency_workspace")
+        if workspace is not None:
+            bound_files.update(workspace["fixture_inputs"])
+            bound_files.update(workspace["files"])
         inputs = work / "inputs.jsonl"
         labels = []
         input_hash = hashlib.sha256()

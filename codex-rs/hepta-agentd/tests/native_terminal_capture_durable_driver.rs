@@ -24,6 +24,18 @@ mod effect;
 mod endpoint;
 #[path = "support/native_capture_driver_host.rs"]
 mod host;
+#[path = "support/native_objective_product_evaluation.rs"]
+mod objective_evaluation;
+#[path = "support/native_objective_product_inputs.rs"]
+mod objective_inputs;
+#[path = "support/native_objective_product_memory.rs"]
+mod objective_memory;
+#[path = "support/native_objective_product_owner.rs"]
+mod objective_owner;
+#[path = "support/native_objective_product_policy.rs"]
+mod objective_policy;
+#[path = "support/native_objective_product_source.rs"]
+mod objective_source;
 #[path = "support/native_capture_observer.rs"]
 mod observer;
 #[path = "../src/native_terminal_owners_test_support.rs"]
@@ -35,6 +47,10 @@ mod response;
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends()
 -> TestResult<()> {
+    tokio::task::LocalSet::new().run_until(run_fixture()).await
+}
+
+async fn run_fixture() -> TestResult<()> {
     let server = responses::start_mock_server().await;
     let first = response::mount_response(&server, "durable-first").await;
     let mut host = host::DriverHost::start(&server.uri()).await?;

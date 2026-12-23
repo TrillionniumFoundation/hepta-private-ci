@@ -52,6 +52,23 @@ use codex_hepta_types::StableId;
 use serde::Deserialize;
 use serde::Serialize;
 
+#[path = "prompt_runtime_compilation.rs"]
+mod compilation;
+#[path = "prompt_runtime_current.rs"]
+mod current;
+#[path = "prompt_runtime_recovery.rs"]
+mod recovery;
+pub(crate) use recovery::CanonicalProviderRecovery;
+use recovery::CanonicalRecoveryDraft;
+use recovery::CanonicalRunCheckpoint;
+
+pub use compilation::AgentdCurrentPromptCompilationV1;
+pub use compilation::AgentdCurrentPromptContextV1;
+pub(crate) use compilation::PromptContextObservation;
+
+pub use current::PromptBoundRetrievalContext;
+pub use current::PromptRegistryCurrentV1;
+
 pub const AGENTD_PROMPT_REGISTRY_MAX_RECORDS: usize = 16_384;
 const MAX_STAGED_TURNS: usize = 256;
 const MAX_DISPATCH_RECORDS: usize = 1024;
@@ -115,6 +132,9 @@ struct PromptRuntimeState {
     dispatch_order: VecDeque<String>,
     terminal_records: BTreeMap<String, PromptRuntimeTerminalRecordV1>,
     terminal_order: VecDeque<String>,
+    canonical_runs: BTreeMap<PromptRuntimeKey, CanonicalRunCheckpoint>,
+    // Monotone format upgrade: clearing a stage must not downgrade schema 2.
+    canonical_schema: bool,
 }
 
 /// Long-lived Agentd owner shared with the embedded App Server.
@@ -179,6 +199,28 @@ impl AgentdPromptRuntimeOwner {
         requested_deadline_ms: u64,
         compiled: &PromptRegistryCompiledContextV2,
     ) -> Result<PromptRuntimeStageDisposition, AgentdPromptRuntimeError> {
+        self.stage_compiled_prompt_context_with_recovery(
+            thread_id,
+            turn_id,
+            model,
+            requested_deadline_ms,
+            compiled,
+            None,
+        )
+    }
+
+    fn stage_compiled_prompt_context_with_recovery(
+        &self,
+        thread_id: &str,
+        turn_id: &str,
+        model: &str,
+        requested_deadline_ms: u64,
+        compiled: &PromptRegistryCompiledContextV2,
+        recovery: Option<CanonicalRecoveryDraft>,
+    ) -> Result<PromptRuntimeStageDisposition, AgentdPromptRuntimeError> {
+        if recovery.is_some() && self.store.is_none() {
+            return Err(AgentdPromptRuntimeError::Unavailable);
+        }
         validate_thread_id(thread_id)?;
         validate_turn_id(turn_id)?;
         validate_model(model)?;
@@ -222,13 +264,24 @@ impl AgentdPromptRuntimeOwner {
         )
         .map_err(|error| AgentdPromptRuntimeError::Adapter(error.to_string()))?;
 
+        // The profile already binds these exact serialized bytes. A different
+        // provider model cannot acquire them through a new runtime label.
+        if Digest32::of_bytes(model.as_bytes()) != compiled.model_profile.provider_model_digest {
+            return Err(AgentdPromptRuntimeError::SourceValidationFailed);
+        }
+
         let key = PromptRuntimeKey {
             thread_id: thread_id.to_owned(),
             turn_id: turn_id.to_owned(),
         };
+        let checkpoint = recovery
+            .map(|draft| draft.finish(&key, &attachment))
+            .transpose()?;
         self.commit_state(|state| {
             if let Some(existing) = state.staged.get(&key) {
-                return if existing == &attachment {
+                return if existing == &attachment
+                    && state.canonical_runs.get(&key) == checkpoint.as_ref()
+                {
                     Ok(PromptRuntimeStageDisposition::Unchanged)
                 } else {
                     Err(AgentdPromptRuntimeError::StageConflict)
@@ -243,6 +296,13 @@ impl AgentdPromptRuntimeOwner {
             }
             if state.staged.len() >= MAX_STAGED_TURNS {
                 return Err(AgentdPromptRuntimeError::CapacityExceeded);
+            }
+            if let Some(checkpoint) = checkpoint {
+                if state.canonical_runs.len() >= recovery::MAX_CANONICAL_CHECKPOINTS {
+                    return Err(AgentdPromptRuntimeError::CapacityExceeded);
+                }
+                state.canonical_runs.insert(key.clone(), checkpoint);
+                state.canonical_schema = true;
             }
             state.staged.insert(key, attachment);
             Ok(PromptRuntimeStageDisposition::Inserted)
@@ -265,6 +325,13 @@ impl AgentdPromptRuntimeOwner {
         self.commit_state(|state| {
             if has_unresolved_dispatch(state, &key) {
                 return Err(AgentdPromptRuntimeError::IndeterminatePending);
+            }
+            if !state
+                .dispatch_records
+                .values()
+                .any(|dispatch| dispatch_key(dispatch) == key)
+            {
+                state.canonical_runs.remove(&key);
             }
             Ok(state.staged.remove(&key).is_some())
         })
@@ -515,6 +582,8 @@ impl std::error::Error for AgentdPromptPipelineError {}
 /// \`compile_prompt_registry_v2\`, and stages the resulting exact realization
 /// bytes into the same PromptRuntimeHost consumed by the embedded App Server.
 pub struct AgentdPromptPipelineOwner {
+    // Retire observations before releasing the registry and runtime owners.
+    incarnation: Arc<()>,
     registry: Mutex<DurablePromptRegistry>,
     runtime: Arc<AgentdPromptRuntimeOwner>,
 }
@@ -540,6 +609,7 @@ impl AgentdPromptPipelineOwner {
         let runtime = AgentdPromptRuntimeOwner::open_state_dir(runtime_directory)
             .map_err(AgentdPromptPipelineError::RuntimeOpen)?;
         Ok(Self {
+            incarnation: Arc::new(()),
             registry: Mutex::new(registry),
             runtime: Arc::new(runtime),
         })
@@ -578,29 +648,20 @@ impl AgentdPromptPipelineOwner {
         compilation_request: PromptRegistryCompilationRequestV2,
         tokenizer: &impl codex_hepta_context_compiler::ExactTokenizerV2,
     ) -> Result<PromptRuntimeStageDisposition, AgentdPromptPipelineError> {
-        let compiled = {
-            let registry = self
-                .registry
-                .lock()
-                .map_err(|_| AgentdPromptPipelineError::StatePoisoned)?;
-            compile_prompt_registry_v2(
-                &registry,
-                portfolio,
-                exercise_request,
-                compilation_request,
-                tokenizer,
-            )
-            .map_err(|error| AgentdPromptPipelineError::Compilation(error.to_string()))?
-        };
-        self.runtime
-            .stage_compiled_prompt_context(
-                thread_id,
-                turn_id,
-                model,
-                requested_deadline_ms,
-                &compiled,
-            )
-            .map_err(AgentdPromptPipelineError::Stage)
+        let compiled = self.compile_current_context(
+            portfolio,
+            exercise_request,
+            compilation_request,
+            tokenizer,
+        )?;
+        self.stage_current_context(
+            thread_id,
+            turn_id,
+            model,
+            requested_deadline_ms,
+            &compiled,
+            exercise_request,
+        )
     }
 }
 
@@ -662,6 +723,7 @@ fn has_unresolved_dispatch(state: &PromptRuntimeState, key: &PromptRuntimeKey) -
 }
 
 fn validate_state(state: &PromptRuntimeState) -> Result<(), AgentdPromptRuntimeError> {
+    recovery::validate_canonical_state(state)?;
     if state.staged.len() > MAX_STAGED_TURNS
         || state.dispatch_records.len() > MAX_DISPATCH_RECORDS
         || state.terminal_records.len() > MAX_TERMINAL_RECORDS
@@ -766,6 +828,8 @@ struct StoredPromptRuntimeState {
     staged: Vec<StoredStage>,
     dispatches: Vec<StoredDispatch>,
     terminals: Vec<StoredTerminal>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    canonical_runs: Vec<CanonicalRunCheckpoint>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -843,6 +907,14 @@ struct PromptRuntimeStore {
     secure_root: File,
     #[cfg(test)]
     fail_directory_sync_after_rename_once: AtomicBool,
+}
+
+impl Drop for PromptRuntimeStore {
+    fn drop(&mut self) {
+        // A concurrent fork may retain this file description until exec.
+        // The lock belongs to this owner, not to the inherited descriptor.
+        let _ = self._lock.unlock();
+    }
 }
 
 impl PromptRuntimeStore {
@@ -978,7 +1050,11 @@ impl PromptRuntimeStore {
 
 fn stored_state(state: &PromptRuntimeState) -> StoredPromptRuntimeState {
     StoredPromptRuntimeState {
-        schema: PROMPT_RUNTIME_SCHEMA,
+        schema: if state.canonical_schema {
+            recovery::CANONICAL_RUNTIME_SCHEMA
+        } else {
+            PROMPT_RUNTIME_SCHEMA
+        },
         staged: state
             .staged
             .iter()
@@ -1000,13 +1076,20 @@ fn stored_state(state: &PromptRuntimeState) -> StoredPromptRuntimeState {
             .filter_map(|attempt| state.terminal_records.get(attempt))
             .map(stored_terminal)
             .collect(),
+        canonical_runs: state.canonical_runs.values().cloned().collect(),
     }
 }
 
 fn restore_state(
     stored: StoredPromptRuntimeState,
 ) -> Result<PromptRuntimeState, AgentdPromptRuntimeError> {
-    if stored.schema != PROMPT_RUNTIME_SCHEMA
+    if !matches!(
+        stored.schema,
+        PROMPT_RUNTIME_SCHEMA
+            | recovery::LEGACY_CANONICAL_RUNTIME_SCHEMA
+            | recovery::CANONICAL_RUNTIME_SCHEMA
+    ) || (stored.schema == PROMPT_RUNTIME_SCHEMA && !stored.canonical_runs.is_empty())
+        || stored.canonical_runs.len() > recovery::MAX_CANONICAL_CHECKPOINTS
         || stored.staged.len() > MAX_STAGED_TURNS
         || stored.dispatches.len() > MAX_DISPATCH_RECORDS
         || stored.terminals.len() > MAX_TERMINAL_RECORDS
@@ -1014,6 +1097,16 @@ fn restore_state(
         return Err(AgentdPromptRuntimeError::CorruptState);
     }
     let mut state = PromptRuntimeState::default();
+    state.canonical_schema = stored.schema != PROMPT_RUNTIME_SCHEMA;
+    for checkpoint in stored.canonical_runs {
+        if state
+            .canonical_runs
+            .insert(checkpoint.key(), checkpoint)
+            .is_some()
+        {
+            return Err(AgentdPromptRuntimeError::CorruptState);
+        }
+    }
     for stored_stage in stored.staged {
         let key = PromptRuntimeKey {
             thread_id: stored_stage.thread_id,
@@ -1319,3 +1412,14 @@ fn host_error(error: AgentdPromptRuntimeError) -> PromptRuntimeHostError {
 #[cfg(test)]
 #[path = "prompt_runtime_tests.rs"]
 mod tests;
+#[cfg(test)]
+pub(crate) use tests::canonical_prompt_fixture;
+#[cfg(test)]
+#[path = "prompt_runtime_memory_fixture.rs"]
+mod canonical_memory_fixture;
+#[cfg(test)]
+pub(crate) use canonical_memory_fixture::CANONICAL_PROMPT_TEXT;
+#[cfg(test)]
+pub(crate) use canonical_memory_fixture::advance_canonical_prompt_fixture;
+#[cfg(test)]
+pub(crate) use canonical_memory_fixture::canonical_memory_prompt_fixture;

@@ -51,11 +51,32 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "intuition-calibrated",
+    feature = "objective-timestamp",
+    feature = "artifact-lifecycle",
+    feature = "ledger-validation",
+    feature = "ndu-preference",
+    feature = "ndu-aggregation",
+    feature = "cognitive-revalidation",
+    feature = "memory-recall-decision",
+    feature = "tabular-cell-bounds",
+    feature = "tabular-statistics",
+    feature = "cognitive-learned-order",
+    feature = "tabular-grid-lookup",
+    feature = "memory-candidate-admission",
+    feature = "memory-engram-resource-budget",
+    feature = "memory-engram-sparse-select",
+    feature = "knowledge-query-rules",
     feature = "neuron-output-plan",
     feature = "inference-admission",
+    feature = "inference-journal-budget",
     feature = "native-reserve-admission",
+    feature = "native-dispatch-admission",
+    feature = "native-event-admission",
+    feature = "native-observation-admission",
     feature = "artifact-registry-decision",
     feature = "prompt-lifecycle-revision",
+    feature = "prompt-portfolio-step",
     feature = "agent-run-deadline",
     feature = "agent-run-transition",
     feature = "wire-negotiation",
@@ -72,11 +93,13 @@ impl Error for NativeAbiError {}
     feature = "cognitive-revision",
     feature = "cognitive-retrieval-rank",
     feature = "context-selection",
+    feature = "context-text-framing",
     feature = "context-v1-selection",
     feature = "cognitive-context-delivery",
     feature = "cognitive-context-lease",
     feature = "ndu-pareto",
     feature = "ndu-scalarization",
+    feature = "ndu-recursive",
     feature = "numeric-rescale",
     feature = "neuron-sparse",
     feature = "neuron-plasticity",
@@ -167,6 +190,13 @@ pub use retrieval_rank::cognitive_retrieval_rank;
 mod context_selection;
 #[cfg(feature = "context-selection")]
 pub use context_selection::context_selection;
+
+#[cfg(feature = "context-text-framing")]
+mod context_text;
+#[cfg(feature = "context-text-framing")]
+pub use context_text::context_text_framing;
+#[cfg(feature = "context-text-framing")]
+pub use context_text::context_text_utf8;
 
 #[cfg(feature = "context-v1-selection")]
 mod context_v1_selection;
@@ -260,6 +290,11 @@ mod prompt_lifecycle_revision;
 #[cfg(feature = "prompt-lifecycle-revision")]
 pub use prompt_lifecycle_revision::prompt_lifecycle_revision;
 
+#[cfg(feature = "prompt-portfolio-step")]
+mod prompt_portfolio_step;
+#[cfg(feature = "prompt-portfolio-step")]
+pub use prompt_portfolio_step::prompt_portfolio_step;
+
 #[cfg(feature = "agent-run-transition")]
 mod agent_run_transition;
 #[cfg(feature = "agent-run-transition")]
@@ -320,7 +355,117 @@ mod inference_admission;
 #[cfg(feature = "inference-admission")]
 pub use inference_admission::inference_admission;
 
+#[cfg(feature = "inference-journal-budget")]
+mod inference_journal_budget;
+#[cfg(feature = "inference-journal-budget")]
+pub use inference_journal_budget::inference_journal_budget;
+
 #[cfg(feature = "native-reserve-admission")]
 mod native_reserve_admission;
 #[cfg(feature = "native-reserve-admission")]
 pub use native_reserve_admission::native_reserve_admission;
+
+#[cfg(feature = "native-dispatch-admission")]
+mod native_dispatch_admission;
+#[cfg(feature = "native-dispatch-admission")]
+pub use native_dispatch_admission::native_dispatch_admission;
+
+#[cfg(feature = "native-event-admission")]
+mod native_event_admission;
+#[cfg(feature = "native-event-admission")]
+pub use native_event_admission::native_event_admission;
+
+#[cfg(feature = "native-observation-admission")]
+mod native_observation_admission;
+#[cfg(feature = "native-observation-admission")]
+pub use native_observation_admission::native_observation_admission;
+
+#[cfg(feature = "knowledge-query-rules")]
+mod knowledge_query_rules;
+#[cfg(feature = "knowledge-query-rules")]
+pub use knowledge_query_rules::knowledge_query_rules;
+
+#[cfg(feature = "ndu-recursive")]
+mod ndu_recursive;
+#[cfg(feature = "ndu-recursive")]
+pub use ndu_recursive::ndu_recursive;
+
+#[cfg(feature = "memory-candidate-admission")]
+mod memory_candidate_admission;
+#[cfg(feature = "memory-candidate-admission")]
+pub use memory_candidate_admission::memory_candidate_admission;
+
+#[cfg(feature = "memory-engram-resource-budget")]
+mod engram_resource_budget;
+#[cfg(feature = "memory-engram-resource-budget")]
+pub use engram_resource_budget::memory_engram_resource_budget;
+
+#[cfg(feature = "memory-engram-sparse-select")]
+mod engram_sparse_selection;
+#[cfg(feature = "memory-engram-sparse-select")]
+pub use engram_sparse_selection::memory_engram_sparse_select;
+
+#[cfg(feature = "tabular-grid-lookup")]
+mod tabular_grid_lookup;
+#[cfg(feature = "tabular-grid-lookup")]
+pub use tabular_grid_lookup::tabular_grid_lookup;
+
+#[cfg(feature = "cognitive-learned-order")]
+mod learned_order;
+#[cfg(feature = "cognitive-learned-order")]
+pub use learned_order::cognitive_learned_order;
+
+#[cfg(feature = "tabular-statistics")]
+mod tabular_statistics;
+#[cfg(feature = "tabular-statistics")]
+pub use tabular_statistics::tabular_statistics;
+
+#[cfg(feature = "tabular-cell-bounds")]
+mod tabular_cell_bounds;
+#[cfg(feature = "tabular-cell-bounds")]
+pub use tabular_cell_bounds::tabular_cell_bounds;
+
+#[cfg(feature = "ndu-preference")]
+mod ndu_preference;
+#[cfg(feature = "ndu-preference")]
+pub use ndu_preference::ndu_preference;
+
+#[cfg(feature = "ndu-aggregation")]
+mod ndu_aggregation;
+#[cfg(feature = "ndu-aggregation")]
+pub use ndu_aggregation::ndu_aggregation;
+
+#[cfg(feature = "ledger-validation")]
+mod ledger_validation;
+#[cfg(feature = "ledger-validation")]
+pub use ledger_validation::ledger_validation;
+
+#[cfg(feature = "memory-recall-decision")]
+mod memory_recall_decision;
+#[cfg(feature = "memory-recall-decision")]
+pub use memory_recall_decision::memory_recall_decision;
+
+#[cfg(feature = "cognitive-revalidation")]
+mod revalidation;
+#[cfg(feature = "cognitive-revalidation")]
+pub use revalidation::cognitive_revalidation;
+
+#[cfg(feature = "artifact-lifecycle")]
+mod artifact_lifecycle;
+#[cfg(feature = "artifact-lifecycle")]
+pub use artifact_lifecycle::artifact_lifecycle;
+
+#[cfg(feature = "objective-timestamp")]
+mod objective_timestamp;
+#[cfg(feature = "objective-timestamp")]
+pub use objective_timestamp::objective_timestamp;
+
+#[cfg(feature = "intuition-calibrated")]
+mod intuition_calibrated;
+#[cfg(feature = "intuition-calibrated")]
+pub use intuition_calibrated::intuition_calibrated;
+
+#[cfg(feature = "intuition-calibrated")]
+mod intuition_admission;
+#[cfg(feature = "intuition-calibrated")]
+pub use intuition_admission::intuition_admission;

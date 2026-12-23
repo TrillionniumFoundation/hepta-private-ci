@@ -1,5 +1,6 @@
 """Run the real Cargo helper against native builds and isolated input mutations."""
 import argparse
+from collections import Counter
 import hashlib
 import importlib.util
 import json
@@ -17,6 +18,7 @@ from native_elf_naming_admission import selected as naming_selected
 from native_elf_naming_mutations import rejected_cases as rejected_naming_cases
 from native_elf_shared_admission import selected as shared_selected
 from native_elf_shared_mutations import rejected_cases as rejected_shared_cases
+from native_source_layout_mutations import selected as layout_selected, rejected_cases as rejected_layout_cases
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -121,14 +123,20 @@ def main():
                 raise AssertionError("Cargo staging changed archive bytes")
         module = mutation_module
         receipt = native / f"{module}.link"
-        for path in [fixture_hia / "build.py", helper, fixture_hia / "toolchain.json",
+        primary_paths = [fixture_hia / "build.py", helper, fixture_hia / "toolchain.json",
                      *(fixture_hia / f"{m}.hepta" for m in modules), native / "build.json",
                      native / f"{module}.namespaced.o", native / f"libcodex_hia_{module}.a",
-                     *(native / "bootstrap" / f"B{i}.image.bin" for i in (1, 2, 3)), *mutation_paths(extra, module)]:
+                     *(native / "bootstrap" / f"B{i}.image.bin" for i in (1, 2, 3))]
+        mutations = [("primary", path) for path in primary_paths]
+        mutations += [("producer", path) for path in mutation_paths(extra, module)]
+        names = Counter(path.name for _, path in mutations)
+        for scope, path in mutations:
             original = path.read_bytes()
             path.write_bytes(original + b"\n")
             selected = path.stem if path.suffix == ".hepta" and path.stem in modules else module
-            run(f"changed-bytes-{path.name}", selected, False)
+            case = (path.name if names[path.name] == 1
+                    else f"{scope}-{path.relative_to(base).as_posix()}")
+            run(f"changed-bytes-{case}", selected, False)
             path.write_bytes(original)
         for key, value in [("mode", "seed-only"), ("symbol", "f0"), ("object", "../other.o"),
                            ("archive", "../other.a"), ("revision", "0" * 40)]:
@@ -166,6 +174,9 @@ def main():
             rejected_naming_cases(native, module, lambda label: run(label, module, False))
         if shared_selected(json.loads(inputs[native / "build.json"])):
             rejected_shared_cases(native, module, lambda label: run(label, module, False))
+        if layout_selected(json.loads(inputs[native / "build.json"])):
+            run("source-layout-unchanged", module, True)
+            rejected_layout_cases(native, module, lambda label: run(label, module, False))
         for raw in [inputs[receipt] + b"extra=value\n", inputs[receipt].replace(b"\n", b"\r\n"),
                     inputs[receipt].replace(b"module=" + module.encode(), b"other=" + module.encode())]:
             receipt.write_bytes(raw)

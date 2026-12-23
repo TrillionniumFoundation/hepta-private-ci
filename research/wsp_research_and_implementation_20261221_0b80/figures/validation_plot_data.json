@@ -1,0 +1,105 @@
+{
+  "input_pins": [
+    {
+      "name": "root_aware_edit/EVALUATION_RESULT.json",
+      "sha256": "21dbce7c3a6cfe831b7a2c0e8e42fb4bfc3868cb1d1df4b9873b87d5f2e558c0"
+    },
+    {
+      "name": "root_aware_fresh64/RESULT.json",
+      "sha256": "b6f5aa976550408e7a7dc6c45ba658f601f6c717a754405a3fca7cfefbaf2d0e"
+    },
+    {
+      "name": "semantic_endpoint_rewire/RESULT.json",
+      "sha256": "462d6c7662d2fa134baca767bb4c6042dbd075b7d5b5eb506b205a7d01cf7d00"
+    }
+  ],
+  "law_order": [
+    "independent",
+    "learned"
+  ],
+  "same_epoch_result_sha256": "8df7beaab92be0444e1f1decf67750aa28e3097e6f577401d8ddf29f0b0584f2",
+  "semantic": {
+    "independent_A_submit_label": {
+      "mean": 0.01886245769733803,
+      "negative_roots": 4,
+      "positive_roots": 26,
+      "zero_roots": 147
+    },
+    "independent_B_terminal_Q": {
+      "mean": 0.021233472100300597,
+      "negative_roots": 18,
+      "positive_roots": 34,
+      "zero_roots": 125
+    },
+    "learned_A_submit_label": {
+      "mean": 0.014905561175093934,
+      "negative_roots": 0,
+      "positive_roots": 30,
+      "zero_roots": 147
+    },
+    "learned_B_terminal_Q": {
+      "mean": 0.01593885981758014,
+      "negative_roots": 15,
+      "positive_roots": 37,
+      "zero_roots": 125
+    }
+  },
+  "validation": {
+    "independent_bp_relu": {
+      "development177": {
+        "mean": 0.002615204094547419,
+        "negative_roots": 0,
+        "positive_roots": 1,
+        "zero_roots": 176
+      },
+      "fresh64": {
+        "mean": 0.0,
+        "negative_roots": 0,
+        "positive_roots": 0,
+        "zero_roots": 64
+      }
+    },
+    "independent_lp_linf": {
+      "development177": {
+        "mean": 0.005988804115758133,
+        "negative_roots": 0,
+        "positive_roots": 4,
+        "zero_roots": 173
+      },
+      "fresh64": {
+        "mean": -0.013586737930098028,
+        "negative_roots": 2,
+        "positive_roots": 0,
+        "zero_roots": 62
+      }
+    },
+    "learned_bp_relu": {
+      "development177": {
+        "mean": 0.002673959142633076,
+        "negative_roots": 0,
+        "positive_roots": 1,
+        "zero_roots": 176
+      },
+      "fresh64": {
+        "mean": 0.0,
+        "negative_roots": 0,
+        "positive_roots": 0,
+        "zero_roots": 64
+      }
+    },
+    "learned_lp_linf": {
+      "development177": {
+        "mean": 0.006210268324476795,
+        "negative_roots": 0,
+        "positive_roots": 4,
+        "zero_roots": 173
+      },
+      "fresh64": {
+        "mean": -0.013523387432700557,
+        "negative_roots": 2,
+        "positive_roots": 0,
+        "zero_roots": 62
+      }
+    }
+  }
+}

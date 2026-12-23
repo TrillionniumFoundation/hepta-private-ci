@@ -78,6 +78,7 @@ use codex_otel::SessionTelemetry;
 use codex_otel::current_span_w3c_trace_context;
 use codex_protocol::auth::AuthMode;
 
+use codex_extension_api::HostedModelConfigurationOwnerV1;
 use codex_extension_api::ModelProviderPolicyError;
 use codex_extension_api::ModelProviderRequestKind;
 use codex_extension_api::ModelProviderTerminal;
@@ -137,7 +138,9 @@ use crate::model_provider_policy::ProviderWireSemantic;
 use crate::model_provider_policy::active_model_provider_policies;
 use crate::model_provider_policy::begin_active_model_provider_policy;
 use crate::model_provider_policy::begin_model_provider_policy;
+use crate::model_provider_policy::compose_ephemeral_body_observer;
 use crate::model_provider_policy::has_active_model_provider_policy;
+use crate::model_provider_policy::has_required_objective_memory_input;
 use crate::model_provider_policy::logical_compaction_request;
 use crate::model_provider_policy::logical_responses_request;
 use crate::model_provider_policy::prepare_model_provider_attempt;
@@ -248,6 +251,9 @@ fn session_telemetry_for_request(
     )
 }
 
+#[path = "client_hosted_configuration.rs"]
+mod hosted_configuration;
+
 /// Session-scoped state shared by all [`ModelClient`] clones.
 ///
 /// This is intentionally kept minimal so `ModelClient` does not need to hold a full `Config`. Most
@@ -270,6 +276,7 @@ struct ModelClientState {
     disable_websockets: AtomicBool,
     agent_identity_session_fallback: AgentIdentitySessionFallback,
     cached_websocket_session: StdMutex<WebsocketSession>,
+    hosted_configuration: HostedModelConfigurationOwnerV1,
 }
 
 /// Resolved API client setup for a single request attempt.
@@ -581,6 +588,18 @@ fn has_active_ephemeral_model_input_contributor(context: &ModelProviderPolicyCon
             .any(|contributor| contributor.is_active(context.thread_store, context.turn_store))
 }
 
+fn should_defer_websocket_prewarm(context: &ModelProviderPolicyContext<'_>) -> bool {
+    // A startup context precedes the real Objective turn and has no source to
+    // resolve. Check the installed weak host before asking about active inputs:
+    // that query can itself claim a turn-local slot in the routing owner.
+    context
+        .registry
+        .ephemeral_model_input_contributors()
+        .iter()
+        .any(|contributor| contributor.objective_memory_input_host().is_some())
+        || has_active_ephemeral_model_input_contributor(context)
+}
+
 /// Result of opening a WebRTC Realtime call.
 ///
 /// The SDP answer goes back to the client. The call id and auth headers stay on the server so the
@@ -653,6 +672,7 @@ impl ModelClient {
                 disable_websockets: AtomicBool::new(false),
                 agent_identity_session_fallback: AgentIdentitySessionFallback::default(),
                 cached_websocket_session: StdMutex::new(WebsocketSession::default()),
+                hosted_configuration: HostedModelConfigurationOwnerV1::default(),
             }),
             agent_identity_policy,
             prompt_cache_key_override: None,
@@ -1903,12 +1923,23 @@ impl ModelClientSession {
         let mut provider_auth_recovery_attempted = false;
         let mut pending_retry = PendingUnauthorizedRetry::default();
         let mut memory_retry_index = 0;
+        let mut hosted_configuration = None;
         loop {
             let client_setup = self.client.current_client_setup().await?;
             let retry_config = client_setup.api_provider.retry.clone();
             let active_provider_policies = provider_policy_context.map(|context| {
                 active_model_provider_policies(context.registry, context.thread_store)
             });
+            if provider_policy_context.is_some_and(has_required_objective_memory_input)
+                && active_provider_policies
+                    .as_ref()
+                    .is_none_or(|active| active.is_empty())
+            {
+                return Err(model_provider_policy_error(ModelProviderPolicyError::new(
+                    "objective_memory_provider_policy_unavailable",
+                    "a required Objective Memory turn cannot send after its original provider policy becomes inactive",
+                )));
+            }
             let exact_physical_endpoint_required = turn_recovery_checkpoint.is_some()
                 || active_provider_policies
                     .as_ref()
@@ -1961,9 +1992,21 @@ impl ModelClientSession {
                 .prepare_response_items_for_request(&mut request.input, &client_setup.api_provider);
             let request_session_telemetry =
                 session_telemetry_for_request(session_telemetry, &request);
+            let configuration = self
+                .client
+                .hosted_configuration_for_attempt(
+                    &mut hosted_configuration,
+                    &client_setup.api_provider.name,
+                    provider_policy_context.map(|context| context.request_kind),
+                    prompt,
+                    model_info,
+                    &request,
+                )
+                .map_err(model_provider_policy_error)?;
             let mut effective_request = None;
             let mut has_ephemeral_input = false;
             let mut ephemeral_final_use_guard = None;
+            let mut ephemeral_final_use_binding = None;
             let mut recovery_checkpoint_authorized = false;
             let mut admitted_provider_attempt = if let Some((context, active_policies)) =
                 provider_policy_context
@@ -1996,6 +2039,9 @@ impl ModelClientSession {
                 let model_context_window = model_info.resolved_context_window().map(|window| {
                     window.saturating_mul(model_info.effective_context_window_percent) / 100
                 });
+                // Only the actual host can bind this private owner to this send.
+                // Contributors receive a read-only observation, not a writer.
+                context.turn_store.insert(configuration.clone());
                 let ephemeral_input = resolve_ephemeral_model_input(
                     context,
                     &attempt,
@@ -2004,9 +2050,27 @@ impl ModelClientSession {
                 )
                 .await
                 .map_err(model_provider_policy_error)?;
+                let attached_configuration = context
+                    .turn_store
+                    .get::<codex_extension_api::HostedModelConfigurationObservationV1>()
+                    .ok_or_else(|| {
+                        model_provider_policy_error(ModelProviderPolicyError::new(
+                            "hosted_model_configuration_binding_lost",
+                            "the host configuration observation was removed during contribution",
+                        ))
+                    })?;
+                configuration
+                    .require_same_observation(&attached_configuration)
+                    .map_err(model_provider_policy_error)?;
                 let ephemeral_binding = ephemeral_input.map(|prepared| {
-                    let (item, binding, final_use_guard) = prepared.into_parts();
+                    let (item, binding, final_use_guard, observer) = prepared.into_parts();
                     ephemeral_final_use_guard = final_use_guard;
+                    if let Some(observer) = observer {
+                        options.encoded_body_observer = Some(compose_ephemeral_body_observer(
+                            options.encoded_body_observer.take(),
+                            observer,
+                        ));
+                    }
                     let request = effective_request.get_or_insert_with(|| request.clone());
                     request.prompt_cache_key = None;
                     request.store = false;
@@ -2051,6 +2115,13 @@ impl ModelClientSession {
                         }
                     }
                     recovery_checkpoint_authorized = true;
+                }
+                if ephemeral_final_use_guard.is_some() {
+                    ephemeral_final_use_binding = Some(
+                        codex_extension_api::EphemeralModelInputFinalUseBinding::from(
+                            &prepared.invocation_input(context),
+                        ),
+                    );
                 }
                 match begin_active_model_provider_policy(
                     active_policies,
@@ -2124,12 +2195,13 @@ impl ModelClientSession {
                     }
                 }
             }
-            if self.encoded_request_body_observer.is_some() && admitted_provider_attempt.is_none() {
+            if options.encoded_body_observer.is_some() && admitted_provider_attempt.is_none() {
                 return Err(CodexErr::Fatal(
                     "exact encoded request observation requires an admitted provider-policy attempt"
                         .to_string(),
                 ));
             }
+            let attempt_encoded_body_observer = options.encoded_body_observer.clone();
             let inference_trace_attempt = inference_trace.start_attempt();
             inference_trace_attempt.add_request_headers(&mut options.extra_headers);
             inference_trace_attempt.record_started(&request);
@@ -2146,14 +2218,21 @@ impl ModelClientSession {
                 client_setup.api_provider,
                 client_setup.api_auth,
             )
-            .with_telemetry(Some(request_telemetry), Some(sse_telemetry));
+            .with_telemetry(Some(request_telemetry), Some(sse_telemetry))
+            .with_dispatch_guard(hosted_configuration::dispatch_guard(&configuration));
             let client = if has_ephemeral_input {
                 client.with_redacted_response_diagnostics()
             } else {
                 client
             };
             if let Some(guard) = ephemeral_final_use_guard.take()
-                && let Err(error) = guard.revalidate().await
+                && let Err(error) = match ephemeral_final_use_binding.take() {
+                    Some(binding) => guard.revalidate_for_provider_attempt(binding).await,
+                    None => Err(ModelProviderPolicyError::new(
+                        "ephemeral_final_use_binding_missing",
+                        "final-use guard lost its admitted physical invocation",
+                    )),
+                }
             {
                 if let Some(attempt) = admitted_provider_attempt.take()
                     && let Err(terminal_error) = attempt
@@ -2164,6 +2243,18 @@ impl ModelClientSession {
                         .await
                 {
                     return Err(terminal_error);
+                }
+                return Err(model_provider_policy_error(error));
+            }
+
+            if let Err(error) = configuration.revalidate() {
+                if let Some(attempt) = admitted_provider_attempt.take() {
+                    attempt
+                        .finish_immediate(
+                            /*http_status*/ None,
+                            "hosted_model_configuration_revalidation",
+                        )
+                        .await?;
                 }
                 return Err(model_provider_policy_error(error));
             }
@@ -2196,7 +2287,7 @@ impl ModelClientSession {
                             .take()
                             .map(AdmittedProviderAttempt::into_owner),
                         has_ephemeral_input,
-                        self.encoded_request_body_observer.clone(),
+                        attempt_encoded_body_observer,
                     );
                     return Ok(stream);
                 }
@@ -2375,6 +2466,7 @@ impl ModelClientSession {
             .map(AuthManager::unauthorized_recovery);
         let mut provider_auth_recovery_attempted = false;
         let mut pending_retry = PendingUnauthorizedRetry::default();
+        let mut hosted_configuration = None;
         loop {
             let client_setup = self.client.current_client_setup().await?;
             let active_provider_policies = provider_policy_context.map(|context| {
@@ -2395,6 +2487,21 @@ impl ModelClientSession {
                 responses_metadata,
                 &client_setup.api_provider,
             )?;
+            let configuration = self
+                .client
+                .hosted_configuration_for_attempt(
+                    &mut hosted_configuration,
+                    &client_setup.api_provider.name,
+                    if warmup {
+                        Some(ModelProviderRequestKind::Prewarm)
+                    } else {
+                        provider_policy_context.map(|context| context.request_kind)
+                    },
+                    prompt,
+                    model_info,
+                    &request,
+                )
+                .map_err(model_provider_policy_error)?;
             let mut websocket_metadata = responses_metadata.clone();
             websocket_metadata.routing_hint = self.client.build_routing_hint_header(
                 client_setup.auth.as_ref(),
@@ -2451,6 +2558,12 @@ impl ModelClientSession {
                 Err(err) => return Err(provider.map_api_error(err)),
             }
 
+            configuration
+                .revalidate()
+                .map_err(model_provider_policy_error)?;
+            if let Some(context) = provider_policy_context {
+                context.turn_store.insert(configuration.clone());
+            }
             let provider_policy_active = active_provider_policies
                 .as_ref()
                 .is_some_and(|active| !active.is_empty());
@@ -2622,29 +2735,18 @@ impl ModelClientSession {
                     "websocket connection is unavailable".to_string(),
                 )));
             };
-            let stream_result = match admitted_provider_attempt.as_ref() {
-                Some(attempt) => {
-                    websocket_connection
-                        .connection
-                        .stream_request_single_attempt(
-                            ws_request,
-                            self.websocket_session.connection_reused(),
-                            Some(Arc::clone(&self.turn_state)),
-                            attempt.dispatch_metadata(),
-                        )
-                        .await
-                }
-                None => {
-                    websocket_connection
-                        .connection
-                        .stream_request(
-                            ws_request,
-                            self.websocket_session.connection_reused(),
-                            Some(Arc::clone(&self.turn_state)),
-                        )
-                        .await
-                }
-            };
+            let stream_result = websocket_connection
+                .connection
+                .stream_request_with_dispatch_guard(
+                    ws_request,
+                    self.websocket_session.connection_reused(),
+                    Some(Arc::clone(&self.turn_state)),
+                    admitted_provider_attempt
+                        .as_ref()
+                        .map(AdmittedProviderAttempt::dispatch_metadata),
+                    hosted_configuration::dispatch_guard(&configuration),
+                )
+                .await;
             if let Some(original_item_ids) = original_item_ids {
                 for (item, original_item_id) in request.input.iter_mut().zip(original_item_ids) {
                     item.set_id(original_item_id);
@@ -2767,12 +2869,11 @@ impl ModelClientSession {
         if self.encoded_request_body_observer.is_some() {
             return Ok(());
         }
-        // Turn-input contributors finish preparing their turn-local state before this
-        // context is handed to the provider client. Freeze the same active-contributor
-        // predicate used by the physical-send resolver: an active ephemeral input may
-        // only travel through the HTTP path that resolves and binds it. A WebSocket
-        // prewarm would otherwise establish transport state that bypasses that path.
-        if provider_policy_context.is_some_and(has_active_ephemeral_model_input_contributor) {
+        // An installed Objective route must reach its real turn admission before
+        // opening provider transport. Startup prewarm has request kind Prewarm,
+        // so the Turn-only active-input predicate cannot enforce that boundary.
+        // Active inputs on an admitted turn still use their original HTTP path.
+        if provider_policy_context.is_some_and(should_defer_websocket_prewarm) {
             return Ok(());
         }
         if self.websocket_session.last_request.is_some() {

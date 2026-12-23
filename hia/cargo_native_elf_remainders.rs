@@ -1,6 +1,22 @@
 // Admission for the explicitly bootstrapped FD/launcher ELF auxiliaries.
 // These records bind captured bytes and checked repository source. They do not
 // authenticate receipts against an owner who can replace the entire build.
+fn hia_remainder_producer_schema(report: &str) -> &'static str {
+    if report
+        .lines()
+        .any(|line| line.starts_with("  \"source_package_framing\":"))
+    {
+        hia_archive_expect(
+            report,
+            "source_package_framing",
+            "\"native-hia-source-package-layout-v1\"",
+        );
+        "\"codex.hia.native-source-producer.v6\""
+    } else {
+        "\"codex.hia.native-source-producer.v5\""
+    }
+}
+
 fn hia_admit_elf_remainders(
     root: &std::path::Path,
     dir: &std::path::Path,
@@ -16,17 +32,19 @@ fn hia_admit_elf_remainders(
     );
     let cli = link.mode == HIA_PRODUCER_MODE;
     for (key, expected) in [
-        ("schema", "\"codex.hia.native-elf-remainders-backend.v3\""),
+        ("schema", "\"codex.hia.native-elf-remainders-backend.v5\""),
         ("status", "\"built\""),
         ("backend", "\"native-hia-elf-remainders-v1\""),
         ("phase", "\"ordinary-native-auxiliary-bootstrap\""),
         ("compile_mode", "\"native-selfhost\""),
-        ("kernel_count", "3"),
+        ("kernel_count", "5"),
         ("source_cli_selected", if cli { "true" } else { "false" }),
-        ("operation_count", if cli { "3" } else { "1" }),
+        ("operation_count", if cli { "5" } else { "2" }),
         ("inputs_unchanged", "true"),
         ("runtime_python", "true"),
         ("runtime_objcopy", "false"),
+        ("runtime_fd_assembler", "false"),
+        ("runtime_budget_assembler", "false"),
         ("whole_native_delivery_qualified", "false"),
         ("budget_cpu_seconds", "10"),
         ("budget_address_bytes", "268435456"),
@@ -53,12 +71,24 @@ fn hia_admit_elf_remainders(
     );
     assert_eq!(
         hia_naming_names(&backend, "kernels"),
-        ["fd_rename", "launcher_text", "producer_entry_packing"]
+        [
+            "fd_rename",
+            "launcher_text",
+            "producer_entry_packing",
+            "fd_object",
+            "budget_object"
+        ]
     );
     let operations = if cli {
-        vec!["launcher_text", "producer_entry_packing", "fd_adapter"]
+        vec![
+            "budget_object",
+            "launcher_text",
+            "producer_entry_packing",
+            "fd_object",
+            "fd_adapter",
+        ]
     } else {
-        vec!["fd_adapter"]
+        vec!["fd_object", "fd_adapter"]
     };
     assert_eq!(hia_naming_names(&backend, "operations"), operations);
     assert_eq!(
@@ -73,7 +103,7 @@ fn hia_admit_elf_remainders(
             .lines()
             .filter(|line| line.starts_with("  \"kernel_") && line.contains("_sha256\""))
             .count(),
-        3
+        5
     );
     for (key, path) in [
         (
@@ -88,6 +118,24 @@ fn hia_admit_elf_remainders(
             "remainder_selection_sha256",
             "native_elf_remainders.selection.json",
         ),
+        (
+            "fd_object_source_sha256",
+            "experimental/native_fd_adapter/emit_adapter.hepta",
+        ),
+        (
+            "fd_object_contract_sha256",
+            "experimental/native_fd_adapter/adapter.contract.json",
+        ),
+        ("fd_adapter_assembly_sha256", "fd_transfer_syscalls.S"),
+        (
+            "budget_object_source_sha256",
+            "experimental/native_budget_adapter/emit_adapter.hepta",
+        ),
+        (
+            "budget_object_contract_sha256",
+            "experimental/native_budget_adapter/adapter.contract.json",
+        ),
+        ("budget_adapter_assembly_sha256", "native_producer_budget.S"),
         (
             "fd_rename_source_sha256",
             "experimental/native_elf_remainders/fd_rename.hepta",
@@ -140,11 +188,11 @@ fn hia_admit_elf_remainders(
     hia_archive_expect(
         selection,
         "schema",
-        "\"codex.hia.native-elf-remainders-selection.v3\"",
+        "\"codex.hia.native-elf-remainders-selection.v5\"",
     );
     assert_eq!(
         hia_shared_fields(selection),
-        21,
+        29,
         "ELF remainder selection fields"
     );
     hia_archive_expect(selection, "backend", "\"native-hia-elf-remainders-v1\"");
@@ -172,13 +220,33 @@ fn hia_admit_elf_remainders(
         &dir.join("bootstrap/B3.image.bin"),
         link.value("compiler_sha256"),
     );
+    let fd_contract = hia_archive_json(
+        &root.join("experimental/native_fd_adapter/adapter.contract.json"),
+        &hia_json_hash(selection, "fd_object_contract_sha256"),
+    );
+    hia_checked(
+        &root.join("fd_transfer_syscalls.S"),
+        &hia_json_hash(&fd_contract, "adapter_source_sha256"),
+    );
+    let budget_contract = hia_archive_json(
+        &root.join("experimental/native_budget_adapter/adapter.contract.json"),
+        &hia_json_hash(selection, "budget_object_contract_sha256"),
+    );
+    hia_archive_expect(&budget_contract, "input_bytes", "16");
+    hia_archive_expect(&budget_contract, "output_bytes", "960");
+    hia_checked(
+        &root.join("native_producer_budget.S"),
+        &hia_json_hash(&budget_contract, "adapter_source_sha256"),
+    );
     for (name, module) in [
         ("fd_rename", "codex_native_fd_elf_naming"),
+        ("fd_object", "codex_native_fd_adapter_object"),
         ("launcher_text", "codex_native_launcher_text"),
         (
             "producer_entry_packing",
             "codex_native_producer_entry_packing",
         ),
+        ("budget_object", "codex_native_budget_adapter_object"),
     ] {
         hia_remainder_kernel(root, dir, link, &backend, selection, name, module);
     }
@@ -186,7 +254,7 @@ fn hia_admit_elf_remainders(
         if operation == "producer_entry_packing" {
             hia_remainder_entry_packing(root, dir, report, &backend, selection);
         } else {
-            hia_remainder_operation(dir, report, link, &backend, selection, operation);
+            hia_remainder_operation(root, dir, report, link, &backend, selection, operation);
         }
     }
 }
@@ -207,7 +275,7 @@ fn hia_remainder_kernel(
         &hia_json_hash(backend, &format!("kernel_{name}_sha256")),
     );
     for (key, expected) in [
-        ("schema", "\"codex.hia.native-elf-remainder-kernel.v3\""),
+        ("schema", "\"codex.hia.native-elf-remainder-kernel.v5\""),
         ("image_format", "\"flat-x86-64\""),
         ("ld_invoked", "false"),
         ("status", "\"built\""),
@@ -245,6 +313,10 @@ fn hia_remainder_kernel(
     assert_eq!(hia_json_hash(&kernel, "source_sha256"), source_hash);
     let source_path = if name == "producer_entry_packing" {
         root.join("experimental/native_producer_entry_packing/pack_entry_window.hepta")
+    } else if name == "fd_object" {
+        root.join("experimental/native_fd_adapter/emit_adapter.hepta")
+    } else if name == "budget_object" {
+        root.join("experimental/native_budget_adapter/emit_adapter.hepta")
     } else {
         root.join(format!("experimental/native_elf_remainders/{name}.hepta"))
     };
@@ -347,6 +419,7 @@ fn hia_remainder_kernel(
 }
 
 fn hia_remainder_operation(
+    root: &std::path::Path,
     dir: &std::path::Path,
     report: &str,
     link: &HiaLink<'_>,
@@ -355,6 +428,20 @@ fn hia_remainder_operation(
     operation: &str,
 ) {
     let (name, input_file, output_file, input_bytes, output_bytes) = match operation {
+        "budget_object" => (
+            "budget_object",
+            "native-producer/budget.request.bin",
+            "native-producer/budget.o",
+            16usize,
+            960usize,
+        ),
+        "fd_object" => (
+            "fd_object",
+            "fd_transfer.adapter.request.bin",
+            "fd_transfer.adapter.raw.o",
+            16usize,
+            1168usize,
+        ),
         "fd_adapter" => (
             "fd_rename",
             "fd_transfer.adapter.raw.o",
@@ -375,7 +462,7 @@ fn hia_remainder_operation(
     let digest = hia_json_hash(backend, &format!("recipe_{operation}_sha256"));
     let recipe = hia_archive_json(&parent.join(format!("{operation}.json")), &digest);
     for (key, expected) in [
-        ("schema", "\"codex.hia.native-elf-remainder-emission.v3\""),
+        ("schema", "\"codex.hia.native-elf-remainder-emission.v5\""),
         ("status", "\"built\""),
         ("backend", "\"native-hia-elf-remainders-v1\""),
         ("workspace_bytes", "0"),
@@ -478,7 +565,61 @@ fn hia_remainder_operation(
         hia_sha256(&buffer)
     );
     hia_archive_limits(&invocation, capacity, 0);
-    if operation == "fd_adapter" {
+    if operation == "budget_object" {
+        let contract = hia_archive_json(
+            &root.join("experimental/native_budget_adapter/adapter.contract.json"),
+            &hia_json_hash(selection, "budget_object_contract_sha256"),
+        );
+        assert_eq!(original.as_slice(), b"\x01\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0");
+        assert_eq!(
+            hia_sha256(&product),
+            hia_json_hash(&contract, "original_object_sha256")
+        );
+        hia_archive_expect(&recipe, "assembler_invoked", "false");
+        let producer = hia_archive_json(
+            &dir.join("native-producer/producer-receipt.json"),
+            &hia_json_hash(report, "native_producer_receipt_sha256"),
+        );
+        for (key, expected) in [
+            ("schema", hia_remainder_producer_schema(report)),
+            ("startup_object_backend", "\"native-hia-elf-remainders-v1\""),
+            ("runtime_startup_assembler", "false"),
+            ("startup_commands", "[]"),
+        ] {
+            hia_archive_expect(&producer, key, expected);
+        }
+        assert_eq!(
+            hia_json_hash(&producer, "budget_object_recipe_sha256"),
+            digest
+        );
+        assert_eq!(
+            hia_json_hash(&producer, "budget_object_sha256"),
+            hia_sha256(&product)
+        );
+    } else if operation == "fd_object" {
+        let contract = hia_archive_json(
+            &root.join("experimental/native_fd_adapter/adapter.contract.json"),
+            &hia_json_hash(selection, "fd_object_contract_sha256"),
+        );
+        assert_eq!(original.as_slice(), b"\x01\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0");
+        assert_eq!(
+            hia_sha256(&product),
+            hia_json_hash(&contract, "original_object_sha256")
+        );
+        let platform = hia_shared_nested(report, "platform_components", "{", "}");
+        let fd = hia_shared_nested(&platform, "fd_transfer", "{", "}");
+        assert_eq!(hia_json_hash(&fd, "adapter_object_recipe_sha256"), digest);
+        let abi = hia_shared_nested(&fd, "fd_link_abi", "{", "}");
+        let commands = hia_shared_nested(&abi, "platform_commands", "[", "]");
+        let lines: Vec<_> = commands.lines().collect();
+        let starts: Vec<_> = lines.windows(2).filter(|pair| pair[0] == "  [").collect();
+        assert_eq!(starts.len(), 2, "fixed FD link command inventory");
+        assert!(
+            starts.iter().all(|pair| pair[1] == "    \"ld\","),
+            "FD object used an assembler"
+        );
+        hia_archive_expect(&recipe, "assembler_invoked", "false");
+    } else if operation == "fd_adapter" {
         assert_eq!(
             product.get(64..371),
             original.get(64..371),
@@ -513,11 +654,7 @@ fn hia_remainder_operation(
             &dir.join("native-producer/producer-receipt.json"),
             &hia_json_hash(report, "native_producer_receipt_sha256"),
         );
-        hia_archive_expect(
-            &producer,
-            "schema",
-            "\"codex.hia.native-source-producer.v4\"",
-        );
+        hia_archive_expect(&producer, "schema", hia_remainder_producer_schema(report));
         hia_archive_expect(
             &producer,
             "startup_text_backend",
@@ -587,10 +724,16 @@ fn hia_remainder_wrapper(image: &[u8], stub: &[u8], execution: &[u8]) {
             "closed producer ELF field"
         );
     }
-    let start = image.len().checked_add(15).unwrap() & !15;
+    let start = image
+        .len()
+        .checked_add(15)
+        .unwrap_or_else(|| panic!("execution wrapper alignment overflow"))
+        & !15;
     assert_eq!(
         execution.len(),
-        start.checked_add(stub.len()).unwrap(),
+        start
+            .checked_add(stub.len())
+            .unwrap_or_else(|| panic!("execution wrapper extent overflow")),
         "wrapped execution extent"
     );
     assert_eq!(execution.get(..24), image.get(..24));
@@ -607,7 +750,9 @@ fn hia_remainder_wrapper(image: &[u8], stub: &[u8], execution: &[u8]) {
     );
     assert_eq!(
         hia_word(execution, 24, 8),
-        0x400000usize.checked_add(start).unwrap()
+        0x400000usize
+            .checked_add(start)
+            .unwrap_or_else(|| panic!("execution wrapper entry overflow"))
     );
     assert_eq!(hia_word(execution, 96, 8), execution.len());
     assert_eq!(hia_word(execution, 104, 8), execution.len());
@@ -656,7 +801,7 @@ fn hia_remainder_entry_packing(
     let output_hash = hia_sha256(&product);
     let observer_hash = hia_json_hash(selection, "packing_observer_sha256");
     for (key, value) in [
-        ("schema", "\"codex.hia.native-elf-remainder-emission.v3\""),
+        ("schema", "\"codex.hia.native-elf-remainder-emission.v5\""),
         ("status", "\"built\""),
         ("backend", "\"native-hia-elf-remainders-v1\""),
         ("operation", "\"producer_entry_packing\""),
@@ -871,8 +1016,10 @@ fn hia_remainder_entry_packing(
         );
         native_elapsed = native_elapsed
             .checked_add(hia_shared_uint(&window, "native_elapsed_ns"))
-            .unwrap();
-        offset = offset.checked_add(written).unwrap();
+            .unwrap_or_else(|| panic!("entry packing duration overflow"));
+        offset = offset
+            .checked_add(written)
+            .unwrap_or_else(|| panic!("entry packing offset overflow"));
     }
     assert_eq!(offset, total, "entry packing complete coverage");
     assert!(
@@ -953,9 +1100,9 @@ fn hia_remainder_entry_packing(
     let interpreter = arguments[1]
         .rsplit('/')
         .next()
-        .unwrap()
+        .unwrap_or_else(|| panic!("entry packing interpreter basename"))
         .strip_suffix("\",")
-        .unwrap();
+        .unwrap_or_else(|| panic!("entry packing interpreter argument suffix"));
     assert!(
         interpreter.starts_with("python3")
             && interpreter[7..]
@@ -989,7 +1136,7 @@ fn hia_remainder_entry_packing(
             let name = line
                 .strip_prefix("  \"")
                 .and_then(|v| v.strip_suffix("\",").or_else(|| v.strip_suffix('"')))
-                .unwrap();
+                .unwrap_or_else(|| panic!("entry packing removed selector format"));
             assert!(
                 name.starts_with("HEPTA_") && name != "HEPTA_RUNTIME_JOB_ID" && name > last,
                 "entry packing removed selector inventory"
@@ -1006,11 +1153,7 @@ fn hia_remainder_entry_packing(
         &dir.join("native-producer/producer-receipt.json"),
         &hia_json_hash(report, "native_producer_receipt_sha256"),
     );
-    hia_archive_expect(
-        &producer,
-        "schema",
-        "\"codex.hia.native-source-producer.v4\"",
-    );
+    hia_archive_expect(&producer, "schema", hia_remainder_producer_schema(report));
     hia_archive_expect(
         &producer,
         "entry_packing_backend",
@@ -1039,19 +1182,37 @@ fn hia_entry_packing_frame(image: &[u8], stub: &[u8], offset: usize, count: usiz
         stub[stub.len() - 8..].iter().all(|byte| *byte == 0),
         "entry packing placeholder"
     );
-    let aligned = image.len().checked_add(15).unwrap() & !15;
-    let total = aligned.checked_add(stub.len()).unwrap();
-    let _entry = aligned.checked_add(0x400000).unwrap();
+    let aligned = image
+        .len()
+        .checked_add(15)
+        .unwrap_or_else(|| panic!("entry packing alignment overflow"))
+        & !15;
+    let total = aligned
+        .checked_add(stub.len())
+        .unwrap_or_else(|| panic!("entry packing total extent overflow"));
+    let _entry = aligned
+        .checked_add(0x400000)
+        .unwrap_or_else(|| panic!("entry packing entry address overflow"));
     assert!(
         offset < total && (1..=HIA_ENTRY_PACKING_WINDOW).contains(&count),
         "entry packing window"
     );
     assert!(count <= total - offset, "entry packing window extent");
     let payload_start = image.len().min(offset.max(176));
-    let payload_end = payload_start.max(image.len().min(offset.checked_add(count).unwrap()));
+    let payload_end = payload_start.max(
+        image.len().min(
+            offset
+                .checked_add(count)
+                .unwrap_or_else(|| panic!("entry packing payload extent overflow")),
+        ),
+    );
     let mut frame = Vec::with_capacity(240 + stub.len() + payload_end - payload_start);
     for word in [1usize, image.len(), stub.len(), offset, count, 0, 0, 0] {
-        frame.extend_from_slice(&u64::try_from(word).unwrap().to_le_bytes());
+        frame.extend_from_slice(
+            &u64::try_from(word)
+                .unwrap_or_else(|_| panic!("entry packing frame word range"))
+                .to_le_bytes(),
+        );
     }
     frame.extend_from_slice(&image[..176]);
     frame.extend_from_slice(stub);
@@ -1086,7 +1247,11 @@ fn hia_entry_packing_windows(text: &str, count: usize, fields: usize) -> Vec<Str
             .join("\n");
         windows.push(format!("{{\n{body}\n}}\n"));
         assert_eq!(
-            hia_shared_fields(windows.last().unwrap()),
+            hia_shared_fields(
+                windows
+                    .last()
+                    .unwrap_or_else(|| panic!("entry packing window present"))
+            ),
             fields,
             "entry packing window fields"
         );

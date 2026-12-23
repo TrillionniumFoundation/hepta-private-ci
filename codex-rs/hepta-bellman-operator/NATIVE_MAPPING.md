@@ -33,6 +33,17 @@ interpreted as the Hölder/operator qualification profile.
 | fit action-conditioned tabular dynamics | `fit_transition_model` | `src/world_model.rs` | implemented; evidence uniqueness canonical |
 | bind frozen dataset to world-model training | `verify_world_model_dataset_v2` / `fit_transition_model_verified_v2` | `src/dataset_bound.rs` | implemented |
 | predict supported transition distribution | `predict_transition` | `src/world_model.rs` | implemented |
+| fit paired outcome/next-state atoms | `fit_joint_transition_model` / `fit_joint_transition_model_controlled_v1` | `src/joint_world_model.rs` | implemented; bounded empirical law |
+| inspect the immutable paired law | `predict_joint_transition` | `src/joint_world_model.rs` | implemented; detached synthetic prediction |
+
+The joint-law profile preserves outcome/next-state pairing rather than replacing
+it with a mean outcome and a next-state marginal. Exact mass is `count/sample_count`;
+the separately exported Q32 mass is a largest-remainder approximation. Distinct
+sample identities cannot reuse the same evidence identity. Public predictions
+are detached from the immutable fitted model. These primitives originate in
+research commit `0da0c244afc878464e9e68d2667eeb763213cf32`; integration does not
+authenticate the underlying observations, infer missing clock/reset variables,
+establish a population model, or activate an online policy.
 
 ## Applicability and sensor core
 
@@ -99,6 +110,40 @@ mean bounded outcome and a branch distribution whose Q32 probabilities sum
 exactly to one. `predict_transition` rejects unsupported pairs rather than
 extrapolating and marks every prediction synthetic with deny-all authority.
 Synthetic predictions cannot become independent factual outcomes.
+
+## Paired empirical recursive backup
+
+`fit_joint_transition_model_verified_v1` reuses the existing immutable
+`VerifiedWorldModelDatasetV2` admission for the paired model. It checks frozen
+evidence membership through that admission; it does not independently authenticate
+the caller-supplied numerical outcomes or state meanings.
+
+`FrozenJointEntropicTargetV1` freezes a strictly positive finite risk coefficient,
+a declared reward-contract identity, and every supplied continuation value.
+`evaluate_joint_entropic` reads the immutable joint model and computes the fixed
+profile `-ln(E[exp(-eta * (net_reward + continuation))]) / eta`. Empirical mass
+is `count / sample_count`, not the rounded Q32 inspection probability. Every
+supported successor requires an explicit continuation value. Public detached
+predictions cannot be passed back as trusted model inputs.
+
+The stable F64 point calculation reports tilted weights for frozen-law payoff
+sensitivities. Weights of atoms sharing a successor must be summed to differentiate
+that successor's continuation. The controlled variant uses the shared work budget,
+deadline and cancellation mechanism. Nonfinite arithmetic and loss of positive
+exponential mass to underflow reject instead of silently changing the law.
+
+This profile has no implicit discount, additional fee, STOP action, decoder cost,
+clock or reset dynamics. Fees belong in the already net reward exactly once.
+Numerical and population error bounds remain `None`; returned authority is
+`DENY_ALL`. This is one empirical recursive backup, not a general NDU solver,
+learned policy, production dispatcher or encoder/decoder trainer. The original
+mean-outcome model remains valid for its separate additive baseline.
+
+`src/joint_entropic_tests.rs` covers pairing-sensitive action ordering,
+finite-difference continuation gradients with shared successors, exact-count mass,
+target identity, invalid/missing values, numerical rejection and work limits.
+The theoretical assumptions and error propagation are documented in
+`../../experiments/multimodal_output_portfolio/native_joint_20261223/THEORY_ZH.md`.
 
 ## Authenticated qualification admission
 

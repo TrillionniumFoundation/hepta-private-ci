@@ -3,12 +3,12 @@
   "schemaVersion": 3,
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "sourceBase": {
-    "commit": "b353eea38e70698cfbe4db276d5f3c1d6121b347",
-    "tree": "e33903b15a38f802ce647a297a115fffbb330f1a"
+    "commit": "a10c50128bf69cb6f814017ae785aa951eb82ef7",
+    "tree": "eeecab51b8a6a7f11ba7a9e548e79c7287eccbd9"
   },
   "observedAtHead": {
-    "commit": "b353eea38e70698cfbe4db276d5f3c1d6121b347",
-    "tree": "e33903b15a38f802ce647a297a115fffbb330f1a"
+    "commit": "a10c50128bf69cb6f814017ae785aa951eb82ef7",
+    "tree": "eeecab51b8a6a7f11ba7a9e548e79c7287eccbd9"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
@@ -302,6 +302,18 @@
       "designOperation": "compile_prompt_registry_v2",
       "nativeSymbol": "compile_prompt_registry_v2",
       "sourcePath": "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_navigation_only_product_binding_not_proved",
+      "delegatedCallees": [],
+      "tests": [],
+      "authority": "none"
+    },
+    {
+      "operation": "compile_prompt_registry_text_v3",
+      "designOperation": "compile_prompt_registry_text_v3",
+      "nativeSymbol": "compile_prompt_registry_text_v3",
+      "sourcePath": "codex-rs/hepta-intelligence/src/prompt_delivery_text.rs",
       "sourcePathExists": true,
       "mappingClass": "owner_native",
       "state": "source_navigation_only_product_binding_not_proved",
@@ -634,23 +646,23 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
-      "object": "1781996175ec7f16f44b9f58ac3e2c2bd41358af"
+      "object": "51acf096f3d3f7569b389c01e9c03944424102c4"
     },
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
-      "object": "d287cb7a77a06cf906252e1311bfd3f53fb74114"
+      "object": "4fa2716fcb70e7f63b97641d32428c5919805836"
     },
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
-      "object": "2406d2e71efaabded835b0a0bcda1ec7b51c8b2d"
+      "object": "df4a3229b56c3195655a8978095263a7e4705de4"
     },
     {
       "path": "codex-rs/hepta-agentd/src/state.rs",
-      "object": "3f95e32841ce326f80be77dac9e0279d1602351b"
+      "object": "08a5bef60e1d23e58a01ae435890d316982717a0"
     },
     {
       "path": "codex-rs/hepta-context-compiler",
-      "object": "af8a275004727459f9691661d2996ae25216c07a"
+      "object": "378c5be7ec150df2d95f69dbe3698a2ce09f2203"
     },
     {
       "path": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
@@ -658,15 +670,15 @@
     },
     {
       "path": "codex-rs/hepta-intelligence",
-      "object": "b8ce735cbdc9455fb19d9ad8bcd81d77780c894d"
+      "object": "ed647b19c8c1b7bf7cbe7d2a1a797833525958dc"
     },
     {
       "path": "codex-rs/hepta-intelligence-eval",
-      "object": "0d665bf43999743ecae4af370a30114cbd3acadc"
+      "object": "ed49a996fb84e7e6f09f08f2c4cd4abb4b2387a6"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/canonical.rs",
-      "object": "c2c55e42fd4045bba7727f4546349aaf8ddc4238"
+      "object": "1e6120041f523abe85ff99297c3ae648e7565002"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/canonical_continuation.rs",
@@ -677,8 +689,12 @@
       "object": "7e50d914aa43eb3e366276166f30375a8aa37e5b"
     },
     {
+      "path": "codex-rs/hepta-intelligence/src/canonical_identity.rs",
+      "object": "fb1336463f235200b67506543e74e87d45b09d29"
+    },
+    {
       "path": "codex-rs/hepta-intelligence/src/canonical_tests.rs",
-      "object": "932472a3e8b1de936280c788134917f4104d2d8b"
+      "object": "1656ed9d8997f7b211d3ff3eb0852edb23111ece"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/evaluated_shadow.rs",
@@ -698,7 +714,7 @@
     },
     {
       "path": "codex-rs/hepta-intelligence/src/lib.rs",
-      "object": "6015026bfd07cb98a3cb62f9da044921f9e73065"
+      "object": "b14e7cdf7b4bc1c229bcf66b08de15d79e3e4a6d"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/lib_tests.rs",
@@ -754,11 +770,15 @@
     },
     {
       "path": "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
-      "object": "1a19ce51253e5f3a7bdfe0b4573d6b1f7d4d54a8"
+      "object": "6669282f4122ae9cffdf23262f28ea3126dfe52e"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/prompt_delivery_text.rs",
+      "object": "f3bc1125bc3092a9f769e21190d0f3abc3f90986"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
-      "object": "f1c0ef930d9b95c16ee0c17d54df18e53b414c41"
+      "object": "ea15c55a6f7dc299f520fe2763f6e43e976ddc30"
     },
     {
       "path": "codex-rs/hepta-intelligence/src/topology_canary_product.rs",
@@ -782,23 +802,23 @@
     },
     {
       "path": "codex-rs/hepta-intuition",
-      "object": "e591d1b1d255f562b7f89751cdb966cce62c9bf5"
+      "object": "7873d389c2e382d1f849b32536360bea7b25e9be"
     },
     {
       "path": "codex-rs/hepta-ndu",
-      "object": "027cd619d85568cb9eb6d5ea690b0f19529ce6dc"
+      "object": "9c07862a24513278e8908d973d26e0d353ff5e6c"
     },
     {
       "path": "codex-rs/hepta-neuron",
-      "object": "2c4a2df6e15aad837cbf4ee4d55a85d4fb24be58"
+      "object": "634ff73a928a747f89c0980c7af560967886a065"
     },
     {
       "path": "codex-rs/hepta-objective",
-      "object": "d5e51cc6fb599d8778746ca3e53cbc97880cb4fb"
+      "object": "8e8dabce9c905e41a9146577b7aae66ab8885235"
     },
     {
       "path": "codex-rs/hepta-prompt-optimizer",
-      "object": "f9dbe1b8793c30a7e21bc98d4afda0c69406d9d3"
+      "object": "bd95009a20da3586bdc8e9da37bd9d8547d8b01d"
     },
     {
       "path": "docs/modules/intelligence.control/TECHNICAL.md",

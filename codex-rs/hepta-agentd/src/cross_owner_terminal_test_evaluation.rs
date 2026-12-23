@@ -125,6 +125,7 @@ fn temporal_plan(name: &str, objective: Digest32) -> TemporalEvaluationPlan {
 fn fixture(
     artifact: &codex_hepta_bellman_operator::TabularOperatorArtifactV1,
     dataset: Digest32,
+    evaluation_model_digest: Digest32,
 ) -> Fixture {
     let objective = artifact.objective_digest;
     let manifest = digest("final-holdout");
@@ -154,7 +155,7 @@ fn fixture(
                 holdout_principals: vec![id("holdout-principal-a")],
                 holdout_episodes: vec![id("holdout-episode-a")],
                 holdout_windows: vec![id("final-window")],
-                model_digest: artifact.artifact_digest,
+                model_digest: evaluation_model_digest,
                 predictions_digest: digest("predictions-a"),
             },
             CrossFoldPartitionV1 {
@@ -165,7 +166,7 @@ fn fixture(
                 holdout_principals: vec![id("holdout-principal-b")],
                 holdout_episodes: vec![id("holdout-episode-b")],
                 holdout_windows: vec![id("other-window")],
-                model_digest: artifact.artifact_digest,
+                model_digest: evaluation_model_digest,
                 predictions_digest: digest("predictions-b"),
             },
         ],
@@ -321,8 +322,9 @@ fn additional_observation(
     root: &Path,
     artifact: &codex_hepta_bellman_operator::TabularOperatorArtifactV1,
     dataset: Digest32,
+    evaluation_model_digest: Digest32,
 ) -> Digest32 {
-    let mut data = fixture(artifact, dataset);
+    let mut data = fixture(artifact, dataset, evaluation_model_digest);
     data.cross_fold.plan_id = id("additional-observation-plan");
     data.cross_fold.final_holdout_window_id = id("other-window");
     data.cross_fold.final_holdout_digest = digest("additional-holdout");
@@ -403,9 +405,66 @@ pub(super) fn qualify(
     ProductQualificationReceiptV1,
     VerifiedSelfEvolutionSelectionV1,
 ) {
-    let additional =
-        additional_observation(root, candidate.artifact(), dataset.snapshot.dataset_digest);
-    let mut fixture = fixture(candidate.artifact(), dataset.snapshot.dataset_digest);
+    qualify_artifact(
+        root,
+        candidate.artifact(),
+        candidate.artifact().artifact_digest,
+        codex_hepta_types::Generation::new(1).expect("generation"),
+        dataset,
+        snapshot,
+        signing,
+    )
+}
+
+/// The public read ranker binds the exact encoded payload digest. Preserve the
+/// original cross-owner artifact-digest convention in `qualify` above.
+pub(super) fn qualify_published_payload(
+    root: &Path,
+    artifact: &codex_hepta_bellman_operator::TabularOperatorArtifactV1,
+    dataset: &codex_hepta_learning_ledger::DatasetSnapshotReceiptV3,
+    snapshot: &codex_hepta_learning_ledger::LedgerSnapshot,
+    signing: &super::owners::Signing,
+) -> (
+    ProductQualificationReceiptV1,
+    VerifiedSelfEvolutionSelectionV1,
+) {
+    let payload = codex_hepta_bellman_operator::encode_tabular_payload_v1(artifact)
+        .expect("actual candidate payload");
+    let predecessor = artifact
+        .generation
+        .get()
+        .checked_sub(1)
+        .expect("predecessor");
+    qualify_artifact(
+        root,
+        artifact,
+        Digest32::of_bytes(&payload),
+        codex_hepta_types::Generation::new(predecessor).expect("nonzero predecessor"),
+        dataset,
+        snapshot,
+        signing,
+    )
+}
+
+fn qualify_artifact(
+    root: &Path,
+    artifact: &codex_hepta_bellman_operator::TabularOperatorArtifactV1,
+    selected_digest: Digest32,
+    predecessor_generation: codex_hepta_types::Generation,
+    dataset: &codex_hepta_learning_ledger::DatasetSnapshotReceiptV3,
+    snapshot: &codex_hepta_learning_ledger::LedgerSnapshot,
+    signing: &super::owners::Signing,
+) -> (
+    ProductQualificationReceiptV1,
+    VerifiedSelfEvolutionSelectionV1,
+) {
+    let additional = additional_observation(
+        root,
+        artifact,
+        dataset.snapshot.dataset_digest,
+        selected_digest,
+    );
+    let mut fixture = fixture(artifact, dataset.snapshot.dataset_digest, selected_digest);
     fixture
         .provider
         .inputs
@@ -540,11 +599,11 @@ pub(super) fn qualify(
     let selected_request = SelfEvolutionSelectionRequestV1 {
         selection_id: id("recipient-independent-selection"),
         predecessor_id: id("baseline"),
-        predecessor_generation: codex_hepta_types::Generation::new(1).expect("generation"),
+        predecessor_generation,
         predecessor_artifact_digest: digest("baseline-model"),
-        candidate_id: candidate.artifact().artifact_id.clone(),
-        candidate_generation: candidate.artifact().generation,
-        candidate_artifact_digest: candidate.artifact().artifact_digest,
+        candidate_id: artifact.artifact_id.clone(),
+        candidate_generation: artifact.generation,
+        candidate_artifact_digest: selected_digest,
     };
     let prepared = prepare_self_evolution_selection_v1(
         &policy,

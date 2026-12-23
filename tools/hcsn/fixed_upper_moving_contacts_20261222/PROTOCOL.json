@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.hcsn.fixed-H.moving-contact-study.protocol.v1",
+  "purpose": "deterministic value/gradient refinement through each C1 extension contact",
+  "frozen_dependencies": {
+    "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+    "fixed_upper_moving_phase_20261222/moving.py": "c172b95e96346827f44881cec76cf5843fe1cc38fc8da1c8f68525ead60fe095"
+  },
+  "initial_boundary_cost": 0.4,
+  "macro_duration": 0.8,
+  "substeps": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "fixtures": [
+    {
+      "name": "lower",
+      "x": "initial_boundary - 0.03",
+      "v": 0,
+      "drive": 1.6,
+      "target_cost": 0.57,
+      "required_contact": "x-b"
+    },
+    {
+      "name": "upper",
+      "x": "H - 0.03",
+      "v": 0,
+      "drive": 2,
+      "target_cost": 0.57,
+      "required_contact": "x-H"
+    }
+  ],
+  "reference": [
+    {
+      "rtol": 3e-12,
+      "atol": 1e-13,
+      "max_step_divisor": 128
+    },
+    {
+      "rtol": 3e-13,
+      "atol": 1e-14,
+      "max_step_divisor": 256
+    }
+  ],
+  "finite_difference": {
+    "substeps": [
+      8,
+      64
+    ],
+    "width": 0.000002,
+    "coordinates": [
+      "old_x",
+      "old_v",
+      "old_b",
+      "u",
+      "K"
+    ],
+    "scaled_error_gate": 0.000002
+  },
+  "gates": {
+    "required_contact_count": 1,
+    "minimum_crossing_speed": 0.05,
+    "reference_value_disagreement": 2e-9,
+    "reference_jacobian_disagreement": 2e-8,
+    "finest_to_coarsest_value_ratio_max": 0.05,
+    "finest_to_coarsest_jacobian_ratio_max": 0.1
+  },
+  "non_gates": [
+    "no required monotonicity of consecutive errors",
+    "no enforced observed convergence order",
+    "all levels and error ratios are retained"
+  ],
+  "scope": "no dataset fitting, no parameter updates, no existing science source modification"
+}

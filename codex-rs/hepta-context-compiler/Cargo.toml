@@ -20,6 +20,7 @@ hia-native = [
     "codex-hepta-wire/hia-native",
     "dep:codex-utils-hia-native",
     "codex-utils-hia-native/context-selection",
+    "codex-utils-hia-native/context-text-framing",
     "codex-utils-hia-native/context-v1-selection",
 ]
 
@@ -30,6 +31,9 @@ codex-hepta-wire = { path = "../hepta-wire" }
 codex-utils-hia-native = { workspace = true, optional = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = { workspace = true, features = ["fs", "process"] }
 
 [dev-dependencies]
 pretty_assertions = { workspace = true }

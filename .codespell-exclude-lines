@@ -1,0 +1,144 @@
+# Exact source/evidence lines containing valid domain terms or multilingual data.
+# Codespell matches the complete line, including indentation; source bytes stay unchanged.
+# Other lines in the same files remain checked. Do not add broad directory exclusions.
+
+# tools/hcsn/reflected_network_20261221/STATIONARY_VERIFICATION.md
+# comparative statics is the intended technical term
+insufficient for fixed-H comparative statics.
+
+# tools/hcsn/qvi_sensitivity_20261221/tangent.rs
+# mathematical or module variable identifier
+                    let dout =
+                    next.active[cell][j] += dm * (1.0 - DT * outgoing) - mass * DT * dout;
+
+# research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py
+# valid multilingual words and examples
+        r"^\s*(atenciosamente|att|abraços?|abs|um abraço|cordialmente|grat[oa]|(muito )?obrigad[oa]s?"
+# Mobile and mail-app footers. Only a line that is nothing *but* the footer matches -- "Enviado do meu
+# Samsung's default ("Enviado do meu smartphone Samsung Galaxy.") is longer than a sign-off's 40.
+    r"^\s*((enviad[oa] (do|pelo|pela|via|desde|a partir do)( meu| minha| mi)?|sent from( my)?|"
+    # Portuguese/Spanish: tied to "this message/e-mail" rather than the bare word `confidencial`,
+    # which a sender's own request ("preciso do contrato confidencial") uses just as often
+    r"\b(recebeu|recebido|receber) (esta|este) (mensagem|e-?mail)\b[^.]{0,20} por (engano|erro)|"
+
+# research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py
+# valid multilingual words and examples
+    "de": {"der", "die", "das", "und", "ist", "ein", "eine", "den", "dem", "nicht", "mit", "für",
+           "auf", "von", "zu", "sich", "auch", "werden", "wurde", "haben", "sind", "oder", "aber",
+           "tem", "tenho", "pode", "podem", "quero", "preciso", "eu", "meu", "minha", "seu",
+           "gostaria", "obrigada", "também", "tambem", "estou", "estamos", "meus", "minhas",
+           # the words a ticket keeps once the jargon is English ("Deu erro 500 no endpoint de login
+           "delle", "dello", "degli", "agli", "alle", "col"},
+           "vill", "måste", "också", "dessa", "detta", "säger", "upp", "utan", "mitt", "min", "om",
+           "oppnar", "paket", "skicka", "sparningen", "tva", "uppdaterats", "blivit", "debiterade",
+           "appen"},
+    # `are` (is there), `to` (so), `take` (to him), `age` (before), `pore` (later), `mane`
+    # ordinary words of a neighbouring language (`ora`, `nei`, `vai`), and words another list
+    "az": {"və", "ve", "bir", "bu", "üçün", "ucun", "ilə", "ile", "olan", "olub", "olmasa",
+           "var", "yox", "yoxdur", "mən", "sən", "biz", "siz", "onlar", "daha", "çox", "cox",
+# identify Swedish in that narrow case; generic words such as `fel`, `hjälp`, `paket` and `appen`
+# are dropped from the rest. Prose keeps "Deu erro (500)": the parenthesis follows a space.
+
+# research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/router.py
+# upstream alternative spelling in preserved docstring
+    that checkpoint unverified. Unset, empty or unparseable input names nothing:
+
+# research/wsp_full_mlp_bp_20261221_a467/network.py
+# mathematical or module variable identifier
+    dout = np.empty((len(x), 4), dtype=np.float64)
+    dout[:, :3] = dq[:, 1:4]
+    dout[:, 3] = (dq[:, 5]-dq[:, 4])*2*probability*(1-probability)*clip_derivative
+    grad = {"w2": dout.T @ hidden, "b2": dout.sum(axis=0)}
+    dhidden = (dout @ net["w2"])*(1-hidden*hidden)
+
+# research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/CHUNK_TRANSFER_LEDGER.json
+# verbatim truncated original transport error
+      "error": "SyntaxError: Unexpected token 'r', \"remote hel\"... is not valid JSON",
+
+# research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/run.py
+# mathematical or module variable identifier
+    au=a.view('<u8');bu=b.view('<u8');mask=au!=bu
+
+# research/hepta-wsp-fixed241-representation-alias-audit-20261221-0b80-r1/audit.py
+# mathematical or module variable identifier
+ wit=defaultdict(list);derived=0
+       if len(wit[key])<3:wit[key].append(witness(s,part,t))
+  "derived_classes":derived,"immutable_saved_legal_Q_equalities":nqall,"scopes":dict(stats),"witnesses":dict(wit),
+
+# research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py
+# mathematical or module variable identifier
+        nb, ne, nd = (float(np.sqrt(np.sum(s**2))) for s in (s_b, s_e, s_d))
+            "norm_diff": nd,
+            "rel_change": nd / nb if nb > 0 else (0.0 if nd == 0 else math.inf),
+            "changed": bool(nd > CHANGE_RTOL * ref),
+        tot["base2"], tot["edit2"], tot["diff2"] = tot["base2"] + nb**2, tot["edit2"] + ne**2, tot["diff2"] + nd**2
+    nb, ne, nd = (math.sqrt(tot[k]) for k in ("base2", "edit2", "diff2"))
+        "norm_diff": nd,
+        "rel_change": nd / nb if nb > 0 else (0.0 if nd == 0 else math.inf),
+
+# research/wsp_alter_replication_20261221_0b80/upstream/wsp_eval/evalrun.py
+# mathematical or module variable identifier
+    import robosuite.utils.binding_utils as bu
+    cls = bu.MjRenderContext
+
+# research/hepta-wsp-pocket552-parent-current-tail-20261221-0b80-r1/PROTOCOL_DRAFT.json
+# retuned means adjusted again; frozen tolerance protocol
+    "failure_handling": "Finish the fixed552 pairs and retain all raw data. Report failed compatibility; no retuned tolerance or numerical rerun."
+
+# research/hepta-wsp-pocket552-parent-current-tail-20261221-0b80-r1/replay_tail.py
+# mathematical or module variable identifier
+  nd={"scorer.1":w1,"scorer.3":w3,"act_head.2":types.SimpleNamespace(full_effective_weight=lambda b=plain:b.weight) if arm=="parent" else act}
+  norm_report=ns["norm_report"](types.SimpleNamespace(adapters=nd,parent_effective=parent_refs))
+  for name,layer in nd.items():
+
+# research/wsp_global_hinge_action_gate_20261221_0b80/MATHEMATICS_ZH.md
+# Mannor is the cited author surname
+CVaR 的阈值表达及风险敏感 MDP 的状态扩充已有经典基础。相关原始文献包括 Rockafellar–Uryasev (2000), Journal of Risk, DOI 10.21314/jor.2000.038；Kakade–Langford (2002), ICML；Chow–Tamar–Mannor–Pavone (2015), NeurIPS。本节给出将这些结构接到当前精确支付图和权重编辑门的具体推导，不主张这些一般理论为新发明。
+
+# research/wsp_head196_producer_identity_20261221_0b80/source/diagnose.py
+# mathematical or module variable identifier
+ need(a.shape==b.shape,'same comparison axes');au=np.asarray(a,dtype='<f8').view('<u8');bu=np.asarray(b,dtype='<f8').view('<u8');where=np.argwhere(au!=bu)
+ return dict(rows=len(a),words=int(a.size),bit_unequal_words=int(np.count_nonzero(au!=bu)),numeric_unequal_words=int(np.count_nonzero(a!=b)),
+  rows_with_word_difference=int(np.count_nonzero(np.any(au!=bu,axis=1))),maximum_absolute_difference=float(np.max(np.abs(a-b))) if a.size else None,
+
+# research/hcsn_audit_20261221/evidence/source_scripts/audit_branch_trees.py
+# sensitiv is an intentional regex prefix
+                   re.search(r"hcsn|qvi|weight_edit|tangent|adjoint|sensitiv", p)}
+
+# Additional exact lines from the complete merged-source scan at 501ea0899866d58e2fe2241d04f9501886a911a1.
+
+# research/wsp_theta_primary_source_audit_20261222_0b80/evidence/theta_hf_tree.json:5
+# verbatim captured external page evidence retains the original typo
+      "text": "model/ · weightspacelabs/theta-200M at main (https://huggingface.co/weightspacelabs/theta-200M/tree/main/model)\n【turn784135995view0】 [wordlim: 200] Crawled: today; Content type: text/html; Source: click({\"ref_id\":\"turn767024736view3\",\"id\":47}); Total lines: 87\nL0: Search models, datasets, users... `Ctrl K`\nL1: \nL2:   * 【0†Models】\nL3:   * 【1†Datasets】\nL4:   * 【2†Spaces】\nL5:   * 【3†Buckets】\nL6:   * 【4†Docs】\nL7:   * 【5†Enterprise】\nL8:   * 【6†Pricing】\nL9:   * More\nL10:     * Website\nL11: \nL12:       * 【7†Tasks】\nL13:       * 【8†HuggingChat】\nL14:       * 【9†Container Repos】\nL15:       * 【10†Kernels】\nL16:       * 【11†Collections】\nL17:       * 【12†Organizations】\nL18:     * Community\nL19:       * 【13†Blog】\nL20:       * 【14†Posts】\nL21:       * 【15†Daily Papers】\nL22:       * 【16†Hardware】\nL23:       * 【17†Learn】\nL24:       * 【18†Discord】\nL25:       * 【19†Forum†discuss.huggingface.co】\nL26:       * 【20†GitHub†github.com】\nL27:     * Solutions\nL28: \nL29:       * 【5†Team & Enterprise】\nL30:       * 【21†Hugging Face PRO】\nL31:       * 【22†Enterprise Support】\nL32:       * 【23†Inference Providers】\nL33:       * 【24†Inference Endpoints】\nL34:       * 【3†Storage Buckets】\nL35: \nL36:   * * * *\nL37: \nL38:   * 【25†Log In】\nL39:   * 【26†Sign Up】\nL40: #\nL41: \nL42: 【27†weightspacelabs】\nL43: \nL44: /\nL45: \nL46: 【28†theta-200M】\nL47: \nL48: Like [Button: 37]\nL49: \nL50: Follow\nL51: \nL52: 【29†Image†cdn-avatars.huggingface.co】 Weight Space Labs [Button: 517]\nL53: \nL54: 【30†Other】 【31†PyTorch】 【32†Safetensors】 【33†theta】 【34†foundation-model】 【35†model-embedding】 【36†weight-space-learning】 【37†weight-space】 【38†weight-space-programming】 【39†weight-reconstruction】 【40†autoencoder】 【41†wsl-theta】\nL55: \nL56: arxiv: 8 papers\nL57: \nL58: License: mit\nL59: \nL60: 【28†Model card】 【42†Files Xet】\nL61: \nL62: More actions\nL63: \nL64: Copy to bucket\nL65: \nL66: main\nL67: \nL68: 【42†theta-200M】 / model\nL69: \nL70: 865 MB\nL71: 【43†3 contributors】 【43†History: 1 commit】\nL72: \nL73: 【44†Image: wsl-ul's picture†cdn-avatars.huggingface.co】\nL74: \nL75: 【45†wsl-ul】\nL76: \nL77: initial commit\nL78: \nL79: 【46†0c0c5ff】\nL80: \nL81:   * 【47†config.json】\nL82: \nL83: 【48†41 Bytes】\nL84:   * 【49†model.safetensors】\nL85: \nL86: 【50†865 MB Xet】\n\n--------------------------------------------------------------------------------\npreprocessing/ · weightspacelabs/theta-200M at main (https://huggingface.co/weightspacelabs/theta-200M/tree/main/preprocessing)\n【turn784135995view1】 [wordlim: 200] Crawled: today; Content type: text/html; Source: click({\"ref_id\":\"turn767024736view3\",\"id\":48}); Total lines: 90\nL0: Search models, datasets, users... `Ctrl K`\nL1: \nL2:   * 【0†Models】\nL3:   * 【1†Datasets】\nL4:   * 【2†Spaces】\nL5:   * 【3†Buckets】\nL6:   * 【4†Docs】\nL7:   * 【5†Enterprise】\nL8:   * 【6†Pricing】\nL9:   * More\nL10:     * Website\nL11: \nL12:       * 【7†Tasks】\nL13:       * 【8†HuggingChat】\nL14:       * 【9†Container Repos】\nL15:       * 【10†Kernels】\nL16:       * 【11†Collections】\nL17:       * 【12†Organizations】\nL18:     * Community\nL19:       * 【13†Blog】\nL20:       * 【14†Posts】\nL21:       * 【15†Daily Papers】\nL22:       * 【16†Hardware】\nL23:       * 【17†Learn】\nL24:       * 【18†Discord】\nL25:       * 【19†Forum†discuss.huggingface.co】\nL26:       * 【20†GitHub†github.com】\nL27:     * Solutions\nL28: \nL29:       * 【5†Team & Enterprise】\nL30:       * 【21†Hugging Face PRO】\nL31:       * 【22†Enterprise Support】\nL32:       * 【23†Inference Providers】\nL33:       * 【24†Inference Endpoints】\nL34:       * 【3†Storage Buckets】\nL35: \nL36:   * * * *\nL37: \nL38:   * 【25†Log In】\nL39:   * 【26†Sign Up】\nL40: #\nL41: \nL42: 【27†weightspacelabs】\nL43: \nL44: /\nL45: \nL46: 【28†theta-200M】\nL47: \nL48: Like [Button: 37]\nL49: \nL50: Follow\nL51: \nL52: 【29†Image†cdn-avatars.huggingface.co】 Weight Space Labs [Button: 517]\nL53: \nL54: 【30†Other】 【31†PyTorch】 【32†Safetensors】 【33†theta】 【34†foundation-model】 【35†model-embedding】 【36†weight-space-learning】 【37†weight-space】 【38†weight-space-programming】 【39†weight-reconstruction】 【40†autoencoder】 【41†wsl-theta】\nL55: \nL56: arxiv: 8 papers\nL57: \nL58: License: mit\nL59: \nL60: 【28†Model card】 【42†Files Xet】\nL61: \nL62: More actions\nL63: \nL64: Copy to bucket\nL65: \nL66: main\nL67: \nL68: 【42†theta-200M】 / preprocessing\nL69: 1.75 GB\nL70: \nL71: 【43†3 contributors】 【43†History: 1 commit】\nL72: \nL73: 【44†Image: wsl-ul's picture†cdn-avatars.huggingface.co】\nL74: \nL75: 【45†wsl-ul】\nL76: \nL77: initial commit\nL78: \nL79: 【46†0c0c5ff】\nL80: \nL81:   * 【47†lape.safetensors】\nL82: \nL83: 【48†1.63 GB Xet】\nL84:   * 【49†lape_config.json】\nL85: \nL86: 【50†440 Bytes】\nL87:   * 【51†lape_index.json】\nL88: \nL89: 【52†118 MB Xet】\n\n--------------------------------------------------------------------------------\nupd bibtex · weightspacelabs/theta-200M at f7e7f51 (https://huggingface.co/weightspacelabs/theta-200M/commit/f7e7f518f777035b8cb0dedf835603145c3caedf)\n【turn784135995view2】 [wordlim: 200] Crawled: 4 days ago; Content type: text/html; Source: click({\"ref_id\":\"turn767024736view3\",\"id\":46}); Total lines: 87\nL0: Search models, datasets, users... `Ctrl K`\nL1: \nL2:   * 【0†Models】\nL3:   * 【1†Datasets】\nL4:   * 【2†Spaces】\nL5:   * 【3†Buckets】\nL6:   * 【4†Docs】\nL7:   * 【5†Enterprise】\nL8:   * 【6†Pricing】\nL9:   * More\nL10:     * Website\nL11: \nL12:       * 【7†Tasks】\nL13:       * 【8†HuggingChat】\nL14:       * 【9†Container Repos】\nL15:       * 【10†Kernels】\nL16:       * 【11†Collections】\nL17:       * 【12†Organizations】\nL18:     * Community\nL19:       * 【13†Blog】\nL20:       * 【14†Posts】\nL21:       * 【15†Daily Papers】\nL22:       * 【16†Hardware】\nL23:       * 【17†Learn】\nL24:       * 【18†Discord】\nL25:       * 【19†Forum†discuss.huggingface.co】\nL26:       * 【20†GitHub†github.com】\nL27:     * Solutions\nL28: \nL29:       * 【5†Team & Enterprise】\nL30:       * 【21†Hugging Face PRO】\nL31:       * 【22†Enterprise Support】\nL32:       * 【23†Inference Providers】\nL33:       * 【24†Inference Endpoints】\nL34:       * 【3†Storage Buckets】\nL35: \nL36:   * * * *\nL37: \nL38:   * 【25†Log In】\nL39:   * 【26†Sign Up】\nL40: #\nL41: \nL42: 【27†weightspacelabs】\nL43: \nL44: /\nL45: \nL46: 【28†theta-200M】\nL47: \nL48: Like [Button: 37]\nL49: \nL50: Follow\nL51: \nL52: 【29†Image†cdn-avatars.huggingface.co】 Weight Space Labs [Button: 511]\nL53: \nL54: 【30†Other】 【31†PyTorch】 【32†Safetensors】 【33†theta】 【34†foundation-model】 【35†model-embedding】 【36†weight-space-learning】 【37†weight-space】 【38†weight-space-programming】 【39†weight-reconstruction】 【40†autoencoder】 【41†wsl-theta】\nL55: \nL56: arxiv: 8 papers\nL57: \nL58: License: mit\nL59: \nL60: 【28†Model card】 【42†Files Xet】\nL61: \nL62: More actions\nL63: \nL64: Copy to bucket\nL65: 【43†Image】 【44†bknyaz】 commited on 2 days ago\nL66: \nL67: Commit\nL68: \nL69: f7e7f51\nL70: \nL71: ·\nL72: \nL73: verified ·\nL74: \nL75: 1 Parent(s): 【45†1302962】\nL76: # upd bibtex\nL77: \nL78: 【46†Browse files】\nL79: \nL80: 1 file changed +3 -2\nL81: \nL82: 【47†split】【48†unified】\nL83: \nL84: [Button: Collapse all]\nL85: \nL86: 【49†README.md】+3-2\n"
+
+# tools/hcsn/fixed_upper_stability_20261222/INDEPENDENT_REVIEW.md:22
+# matrix product E-transpose J E in the preserved formula
+- The right basis change from \(JT\) to \(E^TJE\) with \(T=E(E^TT)\).
+
+# tools/hcsn/fixed_upper_stability_20261222/README.md:100
+# matrix product E-transpose J E in the preserved formula
+ E^TE=I,\qquad CE=0,\qquad J_T=E^TJE.
+
+# tools/hcsn/fixed_upper_capacity_20261222/CONSTRUCTIVE.md:62
+# n times d in the preserved scalar-operation expression
+For a supplied separating direction, sorting and weight construction require O(nd+n log n) scalar operations plus output-head construction. Exact rational arithmetic has bit costs not represented by that count. Width grows linearly with the number of distinct anchors; evaluating this one-layer network therefore retains an O(n) cell cost per new input. A small projected gap may require large weights. The supplied projection can discard task-relevant geometry on unseen inputs.
+
+# tools/hcsn/fixed_upper_capacity_20261222/INDEPENDENT_REVIEW.md:164
+# n times d in the preserved scalar-operation expression
+by \(O(nd+n\log n+nq)\) scalar operations, where \(q\) is output dimension.
+
+# tools/hcsn/fixed_upper_capacity_20261222/QUALIFICATION_CORRECTION.md:8
+# n times d in the preserved scalar-operation expression
+2. Sorting and raw weight generation cost O(nd+n log n+nq) scalar operations, but the implemented all-pair separation validation performs n(n-1) exact dot products. The complete current constructor costs O(n^2 d+nq+n log n), excluding rational bit complexity and physics setup. The old report's lower complexity metadata is superseded by this accounting. Subsequent head edits cost O(nq).
+
+# tools/hcsn/fixed_upper_capacity_20261222/original_qualification_v1/CONSTRUCTIVE_QUALIFICATION.json:91
+# n times d in the preserved scalar-operation expression
+    "scalar_arithmetic_cost": "O(nd+n log n+nq), excluding exact-rational bit complexity and physics setup"
+
+# tools/hcsn/fixed_upper_capacity_20261222/original_qualification_v1/constructive.py.txt:114
+# n times d in the preserved scalar-operation expression
+        scalar_arithmetic_cost='O(nd+n log n+nq), excluding exact-rational bit complexity and physics setup')
+
+# tools/hcsn/fixed_upper_stack_20261222/THEORY.md:227
+# matrix product E-transpose J E in the preserved formula
+Jacobian \(J_T=E^TJE\) is also block lower triangular, with diagonal

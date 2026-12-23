@@ -1,0 +1,73 @@
+{
+  "all_selected_blobs_and_bytes_verified": true,
+  "commit": "996acb066e45753a0e597afefd0709a8b194ee98",
+  "executions": {
+    "external_LLM_agent_runs": 0,
+    "fitting_steps": 0,
+    "forward_calls": 0,
+    "native_calls": 0,
+    "network_builds": 0,
+    "new_data_samples": 0,
+    "paper_statistics_reaggregations": 0,
+    "production_changes": 0,
+    "upstream_tests": 0
+  },
+  "full_paper_bundle_downloaded": false,
+  "key_findings": [
+    "Strict contract excludes closed-form multi-parameter fitting as well as gradients; descriptive label statistics and adaptive agent rounds remain allowed.",
+    "Development formula cross-fitting does not make adaptively selected code or literals unseen data.",
+    "600s build duration is checked after return, not an interrupt in run_build.",
+    "Interrupted incomplete rounds are removed by ledger before a summary, so completed rounds are not all-started attempts.",
+    "nonzero counts W and b separately from pre_values; deployment accounting must include preprocessing.",
+    "Official current release exists despite stale pending/private wording; secondary gradient controls are not ported.",
+    "near_tie_range allows transitive adjacent groups and is a diagnostic envelope, not a full floating point proof.",
+    "Finite fee strata plus allowed one-hot state admit a small exact real terminal-risk constructor; continuous bilinear dependence does not in general.",
+    "Changing candidate family does not reverse prior W1/W3 reachability results or prove quality."
+  ],
+  "paper_refs": [
+    "turn651629403view2",
+    "turn656581266view0"
+  ],
+  "paper_url": "https://arxiv.org/html/2612.01168v1",
+  "peer_math_note_sha256": "812cc048f2316f6b9656f4e9cea2fee1c0347a47ce79b7168393efb22d4f1935",
+  "release": {
+    "assets": [
+      {
+        "digest": "sha256:026fb57d71f2e830c6887c8ab362c448e42e0b5c76da7477083ab6238c5e2357",
+        "name": "check.md",
+        "size": 28456,
+        "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/releases/download/v1.0.0/check.md"
+      },
+      {
+        "digest": "sha256:c88f7d470a47888b3d4f318b7a09fdca36116efccf12e814ddac956fdadb9d67",
+        "name": "corewsp-paper-v1.tar.zst",
+        "size": 353270127,
+        "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/releases/download/v1.0.0/corewsp-paper-v1.tar.zst"
+      },
+      {
+        "digest": "sha256:dc4c6e7640b90475f5f30d24083e090c75252c53d76781ac1dbe0fbab1e52d8a",
+        "name": "corewsp-paper-v1.tar.zst.sha256",
+        "size": 96,
+        "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/releases/download/v1.0.0/corewsp-paper-v1.tar.zst.sha256"
+      },
+      {
+        "digest": "sha256:2517f7035e06ee6b42f914e48fb37c38ccfe469e51699c1bd7f47e5ead531e2a",
+        "name": "test-fixtures-v1.tar.gz",
+        "size": 102006,
+        "url": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp/releases/download/v1.0.0/test-fixtures-v1.tar.gz"
+      }
+    ],
+    "draft": false,
+    "prerelease": false,
+    "tag": "v1.0.0"
+  },
+  "report_sha256": "934121fc3380aca37f2d1e3e9ad7920d9b9ce2d8dd528d69dadec8a1e4a59632",
+  "repository": "CORE-COgnitive-softwaRE-Labs/corewsp",
+  "review_scope": "Core contract, round evaluator, ledger, network and example reviewed; selected sections of runner, queue, reproducer, adapters and release documents audited. Saving a file does not imply exhaustive audit of every line.",
+  "schema": "hepta.research.coretab.source-audit.v1",
+  "selected_source_bytes": 242411,
+  "selected_source_files": 39,
+  "test_fixture_downloaded": false,
+  "tree_entries": 142,
+  "tree_truncated": false
+}

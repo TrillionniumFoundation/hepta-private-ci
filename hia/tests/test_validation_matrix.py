@@ -31,7 +31,8 @@ class MatrixTests(unittest.TestCase):
                          "hia/validation_matrix.py", "hia/consumer_manifest.py",
                          "codex-rs/Cargo.lock", "codex-rs/rust-toolchain.toml",
                          "hia/native_elf_naming.selection.json", "hia/native_archive.selection.json",
-                         "hia/native_source_preparation.py", "hia/native_elf_shared.selection.json"):
+                         "hia/native_source_preparation.py", "hia/native_elf_shared.selection.json",
+                         "hia/native_source_layout.selection.json"):
             path = self.repo / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("fixture\n")
@@ -223,6 +224,20 @@ class MatrixTests(unittest.TestCase):
             with self.subTest(mutation=mutation), self.assertRaises(ValueError):
                 self.admit()
 
+    def test_missing_cli_refresh_fails_native_owner_stage_coverage(self):
+        self.data["owners"] = [{"package": package, "modules": []} for package in
+                               (matrix.agentd.PACKAGE, "codex-hepta-infer-worker-host")]
+        self.write_pair()
+        for summary in self.summaries:
+            matrix.coverage(summary, summary["plan"])
+        native = self.summaries[1]
+        for consumer in ("agentd", "worker"):
+            broken = copy.deepcopy(native)
+            stage = "native-" + consumer + "-codex-policy-defining-crate-refresh"
+            broken["stages"] = [row for row in broken["stages"] if row["name"] != stage]
+            with self.subTest(consumer=consumer), self.assertRaisesRegex(ValueError, "missing"):
+                matrix.coverage(broken, native["plan"])
+
     def test_commit_tree_lock_and_source_receipt_mismatches_fail(self):
         original = copy.deepcopy(self.summaries)
         for field in ("revision", "tree", "lock", "source", "manifest"):
@@ -296,6 +311,73 @@ class MatrixTests(unittest.TestCase):
         (self.paths[0].parent / "reports/default-codex-utils-string.xml").unlink()
         with self.assertRaises(FileNotFoundError):
             self.admit()
+
+    def test_complete_gate_adds_original_protocols_without_removing_current_owners(self):
+        data = {"lock": {"modules": ["objective_timestamp"]}, "domain_abi_modules": [],
+                "platform_components": [], "owners": [
+                    {"package": package, "modules": []} for package in (
+                        matrix.agentd.PACKAGE, matrix.exec_support.PACKAGE,
+                        matrix.fixtures.artifact_fixture_policy.PACKAGE,
+                        matrix.fixtures.memory_fixture_policy.PACKAGE,
+                        "codex-hepta-infer-worker-host", "codex-hepta-learning-ledger")]}
+        for mode in ("all", *matrix.MODES):
+            with self.subTest(mode=mode):
+                old = matrix.plan(data, mode, True)
+                complete = matrix.plan(data, mode, True, complete_consumers=True)
+                self.assertLessEqual(set(old["stages"]), set(complete["stages"]))
+                self.assertLessEqual(set(old["junit"]), set(complete["junit"]))
+                self.assertTrue(complete["complete_consumer_gate_enabled"])
+                self.assertIn("current-source-native-and-retained-ELFs-final", complete["stages"])
+                self.assertIn(matrix.transport.STAGE, complete["stages"])
+                self.assertIn("objective-timestamp-receipt", complete["reports"])
+                supports = [row["package"] for row in complete["junit"].values()
+                            if row.get("complete_support")]
+                self.assertNotIn("codex-hepta-learning-ledger", supports)
+                if mode != "native":
+                    self.assertIn(matrix.qualification.E.PACKAGE, supports)
+                    self.assertIn(matrix.qualification.I.PACKAGE, supports)
+                for selected in matrix.consumer_modes(mode):
+                    prefix = selected + "-" + matrix.agentd.PACKAGE
+                    self.assertIn(prefix + "-original-and-required-identities", complete["stages"])
+                    for profile in matrix.agentd.PROFILES:
+                        self.assertIn(prefix + "-" + profile + "-compiled-custody", complete["stages"])
+                    self.assertIn(selected + "-" + matrix.exec_support.PACKAGE + "-compiled-custody",
+                                  complete["stages"])
+        summaries = copy.deepcopy(self.summaries)
+        with patch.object(validate, "manifest", return_value=data), self.assertRaises(ValueError):
+            matrix.admit_pair(self.repo, self.paths, self.source["revision"], "success",
+                              complete_consumers=True)
+        self.assertEqual(self.summaries, summaries)
+
+    def test_current_complete_matrix_covers_core_both_modes_and_sdk_default(self):
+        data = validate.manifest(REPO)
+        owners = {row["package"] for row in data["owners"]}
+        self.assertTrue({"codex-api", "codex-hepta-context-compiler"} <= owners)
+        plans = {mode: matrix.plan(data, mode, True, complete_consumers=True)
+                 for mode in ("all", *matrix.MODES)}
+        expected = {("codex-core", "default"), ("codex-core", "native"),
+                    ("codex-extension-api", "default")}
+        for mode, plan in plans.items():
+            with self.subTest(mode=mode):
+                covered = {(row["package"], row["mode"]) for row in plan["junit"].values()}
+                self.assertLessEqual({row for row in expected if row[1] in plan["consumer_modes"]}, covered)
+                self.assertNotIn(("codex-extension-api", "native"), covered)
+                for name, row in plan["junit"].items():
+                    if row.get("complete_support"):
+                        self.assertIn(name + "-compiled-custody", plan["stages"])
+                    if row["package"] == "codex-core":
+                        for suffix in (*matrix.core_support.STAGE_SUFFIXES, *matrix.CORE_RUNTIME_SUFFIXES):
+                            self.assertIn(name + suffix, plan["stages"])
+                self.assertEqual(len(plan["stages"]), len(set(plan["stages"])))
+        self.assertEqual(set(plans["all"]["stages"]),
+                         set(plans["default"]["stages"]) | set(plans["native"]["stages"]))
+        future = [*data["owners"], {"package": "codex-core", "modules": []}]
+        self.assertNotIn("codex-core", matrix.qualification.supporting_packages(future))
+        self.assertNotIn("codex-core", matrix.qualification.supporting_native_packages(future))
+        import tomllib
+        sdk = tomllib.loads((REPO / "codex-rs/ext/extension-api/Cargo.toml").read_text())
+        self.assertNotIn("hia-native", sdk.get("features", {}))
+        self.assertTrue((REPO / "codex-rs/ext/extension-api/tests").is_dir())
 
     def test_current_manifest_modes_cover_the_same_union_and_archive_is_explicit(self):
         data = validate.manifest(REPO)
@@ -445,7 +527,14 @@ class MatrixTests(unittest.TestCase):
         (support / "receipt.json").write_text('{"scope":"physical process records"}')
         arguments = ["validation_matrix.py", "--repo", str(self.repo), "--reports", str(self.root),
                      "--expected-revision", self.source["revision"], "--job-result", "success"]
-        with patch.object(sys, "argv", arguments), \
+        original_admit = matrix.admit_pair
+        def orchestration_fixture(*args, **kwargs):
+            # The CLI must request the complete gate. This existing
+            # tiny fixture tests transport routing, not Rust custody.
+            self.assertIs(kwargs.pop("complete_consumers"), True)
+            return original_admit(*args, **kwargs)
+        with patch.object(matrix, "admit_pair", side_effect=orchestration_fixture), \
+             patch.object(sys, "argv", arguments), \
              patch.object(validate, "manifest", return_value=self.data), \
              patch("builtins.print") as printed:
             matrix.main()
@@ -541,11 +630,13 @@ class MatrixTests(unittest.TestCase):
         self.assertIn("--native-archive source/hia/native_archive.selection.json", source)
         self.assertIn("--native-elf-naming source/hia/native_elf_naming.selection.json", source)
         self.assertIn("--native-elf-shared source/hia/native_elf_shared.selection.json", source)
+        self.assertIn("--native-source-layout source/hia/native_source_layout.selection.json", source)
         aggregate = source.split("  native:\n", 1)[1]
         self.assertIn("--native-source-producer", aggregate)
         self.assertIn("--native-archive", aggregate)
         self.assertIn("--native-elf-naming", aggregate)
         self.assertIn("--native-elf-shared", aggregate)
+        self.assertIn("--native-source-layout", aggregate)
         self.assertIn('--job-result "$MATRIX_RESULT"', aggregate)
         self.assertIn('MATRIX_RESULT: "${{ needs.consumers.result }}"', aggregate)
         self.assertNotIn("/home/alex/", source)
@@ -668,6 +759,278 @@ class MatrixTests(unittest.TestCase):
             summary = json.loads((output / "summary.json").read_text())
             self.assertEqual(summary["plan"]["reports"]["native-elf-shared-budget"], "native_calls")
             self.assertEqual(summary["native_elf_shared_selection"]["sha256"], matrix.digest(selection))
+
+
+
+    def test_source_layout_adds_abi_gate_and_preserves_every_existing_stage(self):
+        for mode in ("all", *matrix.MODES):
+            before = matrix.plan(self.data, mode, True, native_elf_naming=True)
+            after = matrix.plan(self.data, mode, True, native_elf_naming=True, native_source_layout=True)
+            self.assertEqual(set(after["stages"]) - set(before["stages"]), {"native-source-layout-abi"})
+            self.assertEqual(after["junit"], before["junit"])
+            self.assertEqual(after["reports"]["native-source-layout-abi"], "native_calls")
+            self.assertFalse(before["native_source_layout"])
+        for value in (1, "true", True):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                matrix.plan(self.data, "all", True, native_source_layout=value)
+
+    def test_source_layout_requires_dependencies_before_any_run(self):
+        selection = self.repo / "hia/native_source_layout.selection.json"
+        for extra in ({}, {"native_source_producer": selection}, {"native_elf_naming": selection}):
+            with self.subTest(extra=extra), patch.object(validate, "Run") as run, self.assertRaises(ValueError):
+                validate.validate(self.repo, self.root / "unused", None, None,
+                                  native_source_layout=selection, **extra)
+            run.assert_not_called()
+
+    def test_source_layout_routes_builder_and_original_gate_in_every_mode(self):
+        for mode in ("all", *matrix.MODES):
+            output = self.root / ("layout-route-" + mode)
+            output.mkdir()
+            commands = {}
+            def stage(run, name, command=None, **options):
+                commands[name] = command
+                result = {"temporary-directory": {"path": str(self.root)}, "manifest": self.data,
+                          "rustc": {"path": sys.executable},
+                          "nextest-configuration": {"sha256": "fixture"}}.get(name, {})
+                item = {"name": name, "status": "passed", "result": result}
+                run.summary["stages"].append(item)
+                return item
+            selection = self.repo / "hia/native_source_layout.selection.json"
+            naming = self.repo / "hia/native_elf_naming.selection.json"
+            producer = self.repo / "hia/native_archive.selection.json"
+            with patch.object(validate.Run, "stage", stage), \
+                 patch.object(validate, "prepare_runtime_support", return_value=None), \
+                 patch.object(validate, "owner_tests"):
+                self.assertEqual(validate.validate(self.repo, output, self.root / "compiler", None,
+                    consumer_mode=mode, native_source_producer=producer, native_elf_naming=naming,
+                    native_source_layout=selection), 0)
+            builder = commands["native-build"]
+            self.assertEqual(builder[builder.index("--native-source-layout") + 1], selection)
+            self.assertEqual(builder[builder.index("--native-source-producer") + 1], producer)
+            self.assertEqual(builder[builder.index("--native-elf-naming") + 1], naming)
+            self.assertEqual(commands["native-source-layout-abi"][1].name, "test_native_source_layout_abi.py")
+            summary = json.loads((output / "summary.json").read_text())
+            self.assertTrue(summary["plan"]["native_source_layout"])
+            self.assertEqual(summary["native_source_layout_selection"]["sha256"], matrix.digest(selection))
+            self.assertEqual(summary["external_configuration_hashes"][str(selection)], matrix.digest(selection))
+
+
+class CoreWorkspaceMatrixRouteTests(unittest.TestCase):
+    def test_core_replay_receives_complete_stage_and_inventory_bindings(self):
+        for mode in matrix.MODES:
+            for supporting in (False, True):
+                with self.subTest(mode=mode, supporting=supporting), tempfile.TemporaryDirectory() as temporary:
+                    root = Path(temporary)
+                    (root / "reports").mkdir()
+                    (root / "logs").mkdir()
+                    name = mode + "-codex-core" + ("-complete-support" if supporting else "")
+                    ids = [["codex-core::all", "first"], ["codex-core::all", "second"]]
+                    xml = root / "reports" / (name + ".xml")
+                    xml.write_text('<testsuites><testsuite tests="2">' + ''.join(
+                        '<testcase classname="codex-core::all" name="' + case + '"/>'
+                        for _, case in ids) + '</testsuite></testsuites>')
+                    (root / "logs" / (name + ".stderr")).write_text("2 passed, 0 skipped\n")
+                    inventory = {"path": "/bound/logs/" + name + "-runtime-compiled-custody.stdout",
+                                 "sha256": "e" * 64}
+                    current = {"name": name + "-runtime-compiled-custody", "status": "passed",
+                               "result": {"inventory": inventory, "compiled_test_ids": ids}}
+                    post = {"name": name + "-runtime-posthash", "status": "passed", "result": {}}
+                    stages = [{"name": name, "result": {"tests": 2, "sha256": matrix.digest(xml)}},
+                              {"name": name + "-compiled-custody", "result": {}}, current, post,
+                              {"name": name + "-support-build", "result": {"fixture_only": True}},
+                              {"name": name + "-support-posthash", "result": {"fixture_only": True}}]
+                    summary = {"stages": stages, "plan": {"complete_consumer_gate_enabled": True,
+                        "consumer_modes": [mode], "reports": {}, "junit": {name: {
+                            "package": "codex-core", "mode": mode, "complete_support": supporting}}}}
+                    def replay_workspace(actual_root, actual_name, actual_current, actual_post):
+                        self.assertEqual((actual_root, actual_name), (root, name))
+                        self.assertIs(actual_current, current)
+                        self.assertIs(actual_post, post)
+                        matrix.require(actual_current.get("status") == actual_post.get("status") == "passed",
+                                       "runtime stage status is not bound")
+                        self.assertEqual(actual_current["result"]["compiled_test_ids"], ids)
+                        return {"fixture_only": True}
+                    with patch.object(matrix.transport, "replay", return_value={}), \
+                         patch.object(matrix.transport, "replay_bundle", return_value=({}, ids)), \
+                         patch.object(matrix, "replay_supporting_owner", return_value={"tests": 2}), \
+                         patch.object(matrix.core_workspace, "replay_runtime", side_effect=replay_workspace), \
+                         patch.object(matrix.core_support, "replay_runtime", return_value={}) as helper:
+                        matrix.check_evidence(root, root, summary)
+                        selected = helper.call_args.args[2]
+                        self.assertEqual(selected, {"inventory": inventory["path"],
+                            "inventory_sha256": inventory["sha256"], "selected_test_ids": ids})
+                        post["status"] = "failed"
+                        with self.assertRaisesRegex(ValueError, "runtime stage status is not bound"):
+                            matrix.check_evidence(root, root, summary)
+
+
+
+
+class CoreOrdinaryCustodyTests(unittest.TestCase):
+    """Real retained-file/JUnit replay; synthetic ELFs are never executed."""
+    def fixture(self, native=False):
+        from types import SimpleNamespace
+        temporary = tempfile.TemporaryDirectory(prefix="ordinary-core-custody-")
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name)
+        output, target = root / "output", root / "target"
+        (output / "logs").mkdir(parents=True)
+        (output / "reports").mkdir()
+        target.mkdir()
+        for name in ("core-test", "core-helper"):
+            artifact = target / name
+            artifact.write_bytes(b"\x7fELFsynthetic custody fixture, never executed: " + name.encode())
+            artifact.chmod(0o700)
+        mode = "native" if native else "default"
+        name = mode + "-codex-core"
+        inventory = output / "logs" / (name + "-compiled-custody.stdout")
+        data = {"test-count": 2, "rust-build-meta": {
+            "target-directory": str(target), "build-directory": str(target),
+            "non-test-binaries": {"core-fixture": [{"name": "core-helper", "kind": "bin", "path": "core-helper"}]}},
+            "rust-suites": {"codex-core": {"binary-id": "codex-core", "package-name": "codex-core",
+                "status": "listed", "binary-path": str(target / "core-test"), "cwd": str(root / "source"),
+                "testcases": {case: {"kind": "test", "ignored": ignored,
+                    "filter-match": {"status": "matches"}} for case, ignored in (("first", False), ("ignored", True))}}}}
+        inventory.write_text(json.dumps(data))
+        configuration = output / "nextest.toml"
+        configuration.write_text('[profile.local]\nretries=0\n')
+        run = SimpleNamespace(output=output, summary={"output_root": str(output),
+                              "cargo_targets": {"default": str(target), "native": str(target)}})
+        C = matrix.qualification.C
+        bundle = C.capture(run, inventory, "codex-core", name)
+        original = {"name": name + "-compiled-custody", "status": "passed", "result": {
+            "inventory": C.identity(inventory), "configuration": C.identity(configuration),
+            "compiled_test_ids": bundle["compiled_test_ids"], "preserved": bundle}}
+        relocated = output / "logs" / (name + "-runtime-compiled-custody.stdout")
+        data["rust-suites"]["codex-core"]["cwd"] = str(root / "runtime")
+        relocated.write_text(json.dumps(data))
+        current = {"name": name + "-runtime-compiled-custody", "status": "passed",
+                   "result": {**original["result"], "inventory": C.identity(relocated)}}
+        xml = output / "reports" / (name + ".xml")
+        xml.write_text('<testsuites><testsuite tests="2"><testcase classname="codex-core" name="first"/>'
+                       '<testcase classname="codex-core" name="ignored"/></testsuite></testsuites>')
+        (output / "logs" / (name + ".stderr")).write_text("2 passed, 0 skipped\n")
+        return root, run, name, original, current, xml
+
+    def test_actual_execution_keeps_original_capture_replayable(self):
+        for native in (False, True):
+            with self.subTest(native=native):
+                root, run, name, original, current, xml = self.fixture(native)
+                self.assertNotIn("actual_ELFs_after_execution", original["result"])
+                with self.assertRaisesRegex(ValueError, "actual tested ELFs"):
+                    matrix.replay_core_custody(run.output, run.summary, original)
+                matrix.qualification.verify_execution(current, xml, original_stage=original)
+                self.assertEqual(original["result"]["actual_ELFs_after_execution"],
+                                 current["result"]["actual_ELFs_after_execution"])
+                raw, ids = matrix.replay_core_custody(run.output, run.summary, original)
+                self.assertEqual(ids, [["codex-core", "first"], ["codex-core", "ignored"]])
+                self.assertEqual(raw["rust-suites"]["codex-core"]["cwd"], str(root / "source"))
+                entry = next(row for row in run.summary["preserved_bundles"][0]["executables"])
+                preserved = Path(entry["preserved"]["path"])
+                preserved.write_bytes(preserved.read_bytes() + b"changed")
+                with self.assertRaisesRegex(ValueError, "bytes or mode changed"):
+                    matrix.replay_core_custody(run.output, run.summary, original)
+
+    def test_another_capture_cannot_receive_execution_proof(self):
+        root, run, name, original, current, xml = self.fixture()
+        foreign = copy.deepcopy(original)
+        foreign["result"]["compiled_test_ids"].append(["codex-core", "foreign"])
+        with self.assertRaisesRegex(ValueError, "original captured bundle"):
+            matrix.qualification.verify_execution(current, xml, original_stage=foreign)
+        self.assertNotIn("actual_ELFs_after_execution", foreign["result"])
+
+    def test_noncomplete_matrix_replays_full_custody_and_rejects_duplicate_junit(self):
+        root, run, name, original, current, xml = self.fixture()
+        matrix.qualification.verify_execution(current, xml, original_stage=original)
+        post = {"name": name + "-runtime-posthash", "status": "passed", "result": {}}
+        product = {"name": name, "status": "passed", "result": {"tests": 2, "sha256": matrix.digest(xml)}}
+        run.summary.update({"stages": [original, current, post, product,
+            {"name": name + "-support-build", "result": {}},
+            {"name": name + "-support-posthash", "result": {}}], "plan": {
+                "complete_consumer_gate_enabled": False, "consumer_modes": ["default"],
+                "reports": {}, "junit": {name: {"package": "codex-core", "mode": "default"}}}})
+        with patch.object(matrix.core_workspace, "replay_runtime", return_value={}), \
+             patch.object(matrix.core_support, "replay_runtime", return_value={}):
+            matrix.check_evidence(root, run.output, run.summary)
+            xml.write_text(xml.read_text().replace('name="ignored"', 'name="first"'))
+            product["result"]["sha256"] = matrix.digest(xml)
+            with self.assertRaisesRegex(ValueError, "JUnit differs from exact"):
+                matrix.check_evidence(root, run.output, run.summary)
+
+    def test_direct_core_plan_requires_custody_in_both_completeness_modes(self):
+        data = {"lock": {"modules": []}, "domain_abi_modules": [], "platform_components": [],
+                "owners": [{"package": package, "modules": []} for package in
+                           ("codex-core", matrix.fixtures.artifact_fixture_policy.PACKAGE)]}
+        for complete in (False, True):
+            for mode in matrix.MODES:
+                with self.subTest(complete=complete, mode=mode):
+                    plan = matrix.plan(data, mode, True, complete_consumers=complete)
+                    label = mode + "-codex-core"
+                    self.assertEqual(plan["stages"].count(label + "-compiled-custody"), 1)
+                    for suffix in (*matrix.core_support.STAGE_SUFFIXES, *matrix.CORE_RUNTIME_SUFFIXES):
+                        self.assertIn(label + suffix, plan["stages"])
+
+
+
+class SourceLayoutAdmissionTests(unittest.TestCase):
+    """File-based admission fixtures; these never claim native execution."""
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.repo, self.run = self.root / "repo", self.root / "run"
+        for name in (self.repo / "hia", self.run / "native/native-producer", self.run / "reports"):
+            name.mkdir(parents=True)
+        self.selection = self.repo / "hia/native_source_layout.selection.json"
+        self.selection.write_text(json.dumps({"kernel_image_sha256": "a" * 64}))
+        self.producer = self.run / "native/native-producer/producer-receipt.json"
+        self.build = self.run / "native/build.json"
+        self.report = self.run / "reports/native-source-layout-abi.json"
+
+    def positive(self):
+        self.producer.write_text(json.dumps({"schema": "codex.hia.native-source-producer.v6"}))
+        self.build.write_text(json.dumps({"status": "built", "source_package_framing": matrix.layout.MODE,
+            "native_producer_receipt_sha256": matrix.digest(self.producer)}))
+        value = {"schema": "codex.hia.native-source-layout-abi.v1", "passed": True, "skipped": 0,
+                 "native_calls": 563, "case_count": 563, "inputs_unchanged": True,
+                 "original_limits_preserved": True, "product_qualified": False, "production_selected": False,
+                 "build_report_sha256": matrix.digest(self.build),
+                 "selection_sha256": matrix.digest(self.selection), "library_sha256": "a" * 64}
+        self.report.write_text(json.dumps(value))
+        return value, {"native_source_layout_selection": {"path": str(self.selection),
+                       "sha256": matrix.digest(self.selection)}}
+
+    def test_selection_build_and_full_count_bindings_are_required(self):
+        value, summary = self.positive()
+        matrix.admit_source_layout(self.repo, self.run, summary, True)
+        for key, bad in (("native_calls", 562), ("case_count", 562), ("skipped", 1), ("passed", False),
+                         ("inputs_unchanged", False), ("original_limits_preserved", False),
+                         ("product_qualified", True), ("production_selected", True),
+                         ("build_report_sha256", "0" * 64), ("selection_sha256", "0" * 64),
+                         ("library_sha256", "0" * 64)):
+            value, summary = self.positive()
+            value[key] = bad
+            self.report.write_text(json.dumps(value))
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                matrix.admit_source_layout(self.repo, self.run, summary, True)
+
+    def test_unselected_missing_and_rehashed_legacy_claims_are_rejected(self):
+        value, summary = self.positive()
+        with self.assertRaises(ValueError):
+            matrix.admit_source_layout(self.repo, self.run, summary, False)
+        with self.assertRaises(ValueError):
+            matrix.admit_source_layout(self.repo, self.run, {}, False)
+        with self.assertRaises(ValueError):
+            matrix.admit_source_layout(self.repo, self.run, {}, True)
+        self.producer.write_text(json.dumps({"schema": "codex.hia.native-source-producer.v5"}))
+        build = json.loads(self.build.read_bytes())
+        build["native_producer_receipt_sha256"] = matrix.digest(self.producer)
+        self.build.write_text(json.dumps(build))
+        value["build_report_sha256"] = matrix.digest(self.build)
+        self.report.write_text(json.dumps(value))
+        with self.assertRaises(ValueError):
+            matrix.admit_source_layout(self.repo, self.run, summary, True)
+
 
 if __name__ == "__main__":
     unittest.main()

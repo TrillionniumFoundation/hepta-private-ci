@@ -7,6 +7,7 @@ import shutil
 import sys
 
 from learning_ledger_dependencies import freeze
+import frozen_oracle_workspace as frozen_dependencies
 from learning_ledger_oracle import original_inputs as original_types_inputs
 from learning_ledger_support import copy_frozen, execute, read_json, record, recheck, require
 
@@ -65,9 +66,13 @@ def build_original(work, rustc, report):
     work = Path(work)
     work.mkdir()
     manifest, proofs = original_inputs()
+    original_root, dependency_state = frozen_dependencies.prepare(
+        "ledger", {}, work / "original-workspace")
+    proofs.extend(record(Path(path), expected) for path, expected in dependency_state["files"].items()
+                  if path != str(original_root / "codex-rs/Cargo.lock"))
     report["original_input_proofs"] = proofs
     report["original_source_scope"] = {
-        "revision": REVISION, "types_source_revision": TYPES_REVISION, "source_root": str(ROOT),
+        "revision": REVISION, "types_source_revision": TYPES_REVISION, "source_root": str(original_root),
         "types_production_modules": 22, "types_features": [],
         "retained_append_fixture_count": len(manifest["fixtures"]),
         "whole_original_crate_qualification": False,
@@ -125,13 +130,20 @@ def build_original(work, rustc, report):
     require(not target.exists() and not target.is_relative_to(ROOT), "fresh original dependency target")
     target.mkdir()
     env["CARGO_TARGET_DIR"] = str(target)
-    metadata = execute("original-metadata", [str(cargo), "metadata", "--locked", "--format-version=1"],
-                       work, report, env, cwd=ROOT / "codex-rs", timeout=180)
+    # Metadata must select the same Types package and optional dependency graph
+    # as the original build whose emitted units are frozen below.
+    metadata = execute("original-metadata",
+                       [str(cargo), "metadata", "--format-version=1",
+                        "--manifest-path", str(original_root / "codex-rs/hepta-types/Cargo.toml"),
+                        "--no-default-features", "--features", "sha2/asm"],
+                       work, report, env, cwd=original_root / "codex-rs", timeout=180)
+    frozen_dependencies.seal_lock(dependency_state)
+    proofs.append(record(original_root / "codex-rs/Cargo.lock"))
     built = execute("original-types-build", [str(cargo), "build", "--locked", "--lib",
                     "-p", "codex-hepta-types", "--no-default-features", "--features", "sha2/asm",
                     "--jobs=1", "--message-format=json", "--target-dir", str(target)],
-                    work, report, env, cwd=ROOT / "codex-rs", timeout=1200)
-    closure = freeze(built["stdout"]["path"], metadata["stdout"]["path"], ROOT, target,
+                    work, report, env, cwd=original_root / "codex-rs", timeout=1200)
+    closure = freeze(built["stdout"]["path"], metadata["stdout"]["path"], original_root, target,
                      work / "frozen-dependencies")
     for row in closure["files"]:
         proofs.extend((row["source_identity"], row["frozen_identity"]))
@@ -156,13 +168,16 @@ def build_original(work, rustc, report):
     report["original_compilation"] = {
         "source_revision": REVISION, "types_source_revision": TYPES_REVISION, "types_features": [], "rustc": str(rustc),
         "rustc_version": version, "cargo": str(cargo),
-        "cargo_lock": record(ROOT / "codex-rs/Cargo.lock"),
+        "cargo_lock": record(original_root / "codex-rs/Cargo.lock"),
         "dependency_freeze": record(work / "frozen-dependencies/report.json"),
         "binary": copied["frozen_identity"], "actual_original_rust_compiled": True,
         "candidate_decision_used_as_expected_oracle": False, "whole_original_crate_qualification": False}
     report["original_compilation"]["dependency_producer_Cargo_commands"] = 2
     report["original_compilation"]["direct_rustc_Cargo_commands"] = 0
     report["original_compilation"]["direct_rustc_command"] = report["commands"][-1]
+    frozen_dependencies.recheck(dependency_state)
+    report["original_dependency_workspace"] = {
+        key: value for key, value in dependency_state.items() if key != "original_lock"}
     recheck(proofs)
     report["original_input_proofs"] = proofs
     return copied["frozen_identity"], proofs, env

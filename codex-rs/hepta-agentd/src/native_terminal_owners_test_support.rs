@@ -39,11 +39,35 @@ pub(crate) enum WitnessMode {
 pub(crate) struct Signing {
     pub now: u64,
     pub verifier: Arc<LearningEvidenceVerifierV1>,
+    pub activated_trust: ActivatedLearningTrustV1,
+    root: LearningTrustRootV1,
+    distribution: SignedLearningTrustDistributionV1,
     pub principals: Vec<AuthenticatedPrincipalV1>,
     keys: [SigningKey; 3],
 }
 
 impl Signing {
+    /// A real root-authenticated successor for the cold-recovery regression.
+    /// This changes the original writer's trust, never its physical records.
+    pub fn revoke_observer(&self, writer: &mut LedgerWriter, now: u64) -> TestResult<()> {
+        let mut distribution = self.distribution.clone();
+        distribution.distribution.generation += 1;
+        distribution.distribution.effective_at = now;
+        distribution.issued_at = now;
+        let observer = distribution
+            .distribution
+            .trust
+            .signers
+            .iter_mut()
+            .find(|signer| signer.roles.contains(&LearningEvidenceRoleV1::Observer))
+            .ok_or("fixture Observer missing")?;
+        observer.revoked_at = Some(now);
+        distribution.signature = SigningKey::from_bytes(&[99; 32])
+            .sign(&distribution.signing_bytes()?)
+            .to_bytes();
+        writer.rotate_trust(&self.root, distribution, now)?;
+        Ok(())
+    }
     pub fn sign(
         &self,
         role: LearningEvidenceRoleV1,
@@ -104,6 +128,26 @@ pub(crate) fn learning(
     mode: WitnessMode,
     now: u64,
 ) -> TestResult<(LedgerWriter, Signing)> {
+    learning_with_binding(path, mode, now, digest("native-ledger-binding"))
+}
+
+pub(crate) fn learning_with_binding(
+    path: &Path,
+    mode: WitnessMode,
+    now: u64,
+    binding: Digest32,
+) -> TestResult<(LedgerWriter, Signing)> {
+    learning_with_objective(path, mode, now, binding, digest("native-objective"))
+}
+
+/// Use the same original durable owner with the actually compiled objective.
+pub(crate) fn learning_with_objective(
+    path: &Path,
+    mode: WitnessMode,
+    now: u64,
+    binding: Digest32,
+    objective_digest: Digest32,
+) -> TestResult<(LedgerWriter, Signing)> {
     std::fs::create_dir(path)?;
     let keys = [
         SigningKey::from_bytes(&[11; 32]),
@@ -133,7 +177,7 @@ pub(crate) fn learning(
         .collect::<TestResult<Vec<_>>>()?;
     let trust = LearningEvidenceTrustV1 {
         scope_digest: digest("native-scope"),
-        objective_digest: digest("native-objective"),
+        objective_digest,
         authority_epoch: 7,
         signers: principals
             .iter()
@@ -172,7 +216,7 @@ pub(crate) fn learning(
         signature: [0; 64],
     };
     distribution.signature = root_key.sign(&distribution.signing_bytes()?).to_bytes();
-    let activated = activate_learning_trust(&root, distribution, None, now)?;
+    let activated = activate_learning_trust(&root, distribution.clone(), None, now)?;
     let verifier = Arc::new(activated.verifier().clone());
     let create = |name: &str| {
         OpenOptions::new()
@@ -181,7 +225,6 @@ pub(crate) fn learning(
             .write(true)
             .open(path.join(name))
     };
-    let binding = digest("native-ledger-binding");
     let ledger = DurableLedger::create(create("ledger")?, binding, 64)?;
     let writable = LedgerWitnessStore::create(create("witness")?, binding)?;
     let witness = match mode {
@@ -198,20 +241,25 @@ pub(crate) fn learning(
         }
     };
     let parent = open_directory(path)?;
-    let writer = LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent)?;
+    let writer = LedgerWriter::from_durable(ledger, witness, activated.clone(), &parent, &parent)?;
     Ok((
         writer,
         Signing {
             now,
             verifier,
+            activated_trust: activated,
+            root,
+            distribution,
             principals,
             keys,
         },
     ))
 }
 
-pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifactOwnerService> {
-    std::fs::create_dir(path)?;
+pub(crate) fn artifact_owner_config(
+    path: &Path,
+    now: u64,
+) -> TestResult<LearningArtifactOwnerServiceConfigV1> {
     let key = SigningKey::from_bytes(&[9; 32]);
     let withdrawals = DatasetWithdrawalRegistry::new_scoped(DatasetWithdrawalScopeV1 {
         authority_domain_id: id("native-dataset-authority")?,
@@ -251,17 +299,39 @@ pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifa
         signature: [0; 64],
     };
     writer_lease.signature = key.sign(&writer_lease.signing_bytes()).to_bytes();
-    Ok(LearningArtifactOwnerService::open(
-        LearningArtifactOwnerServiceConfigV1 {
-            root: path.to_path_buf(),
-            trust,
-            writer_lease,
-            required_current_head: None,
-            withdrawal_registry: withdrawals,
-            storage_binding: digest("native-artifact-binding"),
-            now,
-        },
-    )?)
+    Ok(LearningArtifactOwnerServiceConfigV1 {
+        root: path.to_path_buf(),
+        trust,
+        writer_lease,
+        required_current_head: None,
+        withdrawal_registry: withdrawals,
+        storage_binding: digest("native-artifact-binding"),
+        now,
+    })
+}
+
+pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifactOwnerService> {
+    std::fs::create_dir(path)?;
+    Ok(LearningArtifactOwnerService::open(artifact_owner_config(
+        path, now,
+    )?)?)
+}
+
+/// Reopen only an existing physical store after its original sole writer was
+/// closed. The floor is separate trusted fixture configuration, not history.
+pub(crate) fn reopen_artifact_owner(
+    path: &Path,
+    configuration_time: u64,
+    now: u64,
+    required_current_head: Option<SignedCurrentArtifactHeadV1>,
+) -> TestResult<LearningArtifactOwnerService> {
+    if !path.is_dir() {
+        return Err("original artifact directory absent".into());
+    }
+    let mut configuration = artifact_owner_config(path, configuration_time)?;
+    configuration.now = now;
+    configuration.required_current_head = required_current_head;
+    Ok(LearningArtifactOwnerService::open(configuration)?)
 }
 
 pub(crate) fn decision(name: &str) -> TestResult<ProductionDecisionV2> {

@@ -29,6 +29,7 @@ use crate::authbus_ingress::submit;
 struct Fixture {
     _temp: tempfile::TempDir,
     state: Arc<AgentdState>,
+    cognitive: Arc<codex_hepta_cognitive_store::DurableCognitiveStore>,
     registry: FleetRegistry,
     key: SigningKey,
     trust_file: PathBuf,
@@ -126,12 +127,16 @@ impl Fixture {
             codex_hepta_cognitive_store::DurableCognitiveStore::open(&state.identity().layout)
                 .await
                 .unwrap();
-        state.attach_cognitive_store(Arc::new(cognitive)).unwrap();
+        let cognitive = Arc::new(cognitive);
+        state
+            .attach_cognitive_store(Arc::clone(&cognitive))
+            .unwrap();
         state.mark_runtime_prerequisites_ready().unwrap();
         state.mark_app_server_ready().unwrap();
         let fixture = Self {
             _temp: temp,
             state,
+            cognitive,
             registry,
             key: SigningKey::from_bytes(&[55; 32]),
             trust_file,

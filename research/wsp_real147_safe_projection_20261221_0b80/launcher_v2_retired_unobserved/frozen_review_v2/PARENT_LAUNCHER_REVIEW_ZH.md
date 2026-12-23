@@ -1,0 +1,7 @@
+# 根代理对真实147投影启动器v2的审阅
+
+完整读取RUNNER_V1_TO_V2.diff、PROTOCOL_V1_TO_V2.diff、REVIEW_INDEX及完整PROPOSED_ORIGINAL_REQUEST，并与已读原runner/协议核对。固定协议9107B / SHA256 77a5701b995c3b7c1aeb26e1d2ddb003096c73b28a18687327854d6e97916c91；新runner8101B / e1d2893ca1f4303e0ee4c832d351ce8d454bb2c6767e85c4cbaacd65a9d7aa50。
+
+原v1已durable exit1，未开始任何实际head或投影。v2仅在Python3.14的closed-open scope之前预加载_ast_unparse，并明确绑定原/新runner身份；其它18源、数值profile、177世界输入、所有预算及实际科学阶段原字不变。资格名称集合完全相等、原runner身份明确；不是将新runner冒称为旧synthetic已执行对象。原synthetic只复用到未变科学核心。读域没有扩大。
+
+批准该独立v2封套逐字stage/readback后按其唯一key执行一次；本文件为协议所要求的根代理批准。无需再次确认。保留原v1失败、所有原始请求与状态，不重跑synthetic、不修改任何科学参数。实际完整baseline若失败必须按原pipeline停止，不派发候选。取得原同一H的完整终态与stdout/stderr，不换key重试科学。

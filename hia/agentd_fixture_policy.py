@@ -33,13 +33,30 @@ QUALIFICATION = (
 )
 PRODUCTION = ((PRODUCT_BINARY,
                "production::real_agentd_production_memory_mutations_survive_process_restart"),)
+RETRIEVAL_CAPTURE = (
+    PACKAGE + "::native_retrieval_terminal_capture_durable",
+    "retrieval_v2_uses_real_started_owner_and_cold_query_without_replaying_v1",
+)
+SAME_DOMAIN_CHILD = (
+    PACKAGE + "::native_retrieval_terminal_capture_durable",
+    "same_domain_candidate_loop::cold_child_reopens_admitted_host_and_revalidates_original_selection",
+)
+SAME_DOMAIN_PARENT = (
+    PACKAGE + "::native_retrieval_terminal_capture_durable",
+    "same_domain_candidate_loop::same_query_memory_choices_reach_physical_learning_actual_evaluation_and_cold_selected_rank",
+)
 REQUIRED = (
-    PARENT, HISTORY,
+    SAME_DOMAIN_PARENT,
+    PARENT, HISTORY, RETRIEVAL_CAPTURE,
     (PACKAGE, "cognitive_context::core::tests::context_reads_real_owner_content_and_removes_committed_tombstones"),
     (PACKAGE, "cognitive_context::core::tests::final_use_binds_complete_owner_cut_not_only_memory_snapshot"),
     (PACKAGE, "cognitive_retrieval_learning::tests::same_rpc_and_observation_replays_idempotently"),
 )
 SOURCES = {
+    "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop.rs":
+        "9ab6ce866176716af60648812f291ea673703a5883b57cd2fc4d91882a02c91b",
+    "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop_cold.rs":
+        "e69dee4a8cb014f01540bf17d948156b7d64022337e15733ee5327d922bb4cf2",
     "codex-rs/hepta-agentd/tests/optional_module_restart.rs":
         "e73173a477410aede2ef598272a404302e81106a16b294fd834fe06a2fc141ef",
     "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs":
@@ -63,7 +80,7 @@ def ids(values):
 
 
 def excluded_ids():
-    return ids((CHILD, *EXTERNAL))
+    return ids((CHILD, SAME_DOMAIN_CHILD, *EXTERNAL))
 
 
 def provider_obligations():
@@ -167,7 +184,7 @@ def admit_inventory(repo, path, profile):
     data = json.loads(path.read_text())
     suites = data.get("rust-suites")
     require(isinstance(suites, dict) and suites, "missing compiled Agentd inventory")
-    ignored = {CHILD, *EXTERNAL, HISTORY,
+    ignored = {CHILD, SAME_DOMAIN_CHILD, *EXTERNAL, HISTORY,
                *(READ_ONLY if profile == "qualification" else QUALIFICATION)}
     compiled = []
     for binary, suite in suites.items():
@@ -186,7 +203,7 @@ def admit_inventory(repo, path, profile):
             compiled.append(key)
     require(type(data.get("test-count")) is int and data["test-count"] == len(compiled),
             "compiled Agentd inventory count differs")
-    require(set((*REQUIRED, *READ_ONLY, *QUALIFICATION, CHILD, *EXTERNAL)) <= set(compiled),
+    require(set((*REQUIRED, *READ_ONLY, *QUALIFICATION, CHILD, SAME_DOMAIN_CHILD, *EXTERNAL)) <= set(compiled),
             "required Agentd context, learning, history, product or restart test is missing")
     if profile == "production":
         require(set(PRODUCTION) <= set(compiled),
@@ -221,7 +238,7 @@ def plan_selections(inventories):
                 and {key[0] for key in values} <= set(row["compiled_binary_ids"]),
                 "Agentd inventory IDs differ")
         compiled[profile] = {tuple(key) for key in values}
-    excluded = {CHILD, *EXTERNAL}
+    excluded = {CHILD, SAME_DOMAIN_CHILD, *EXTERNAL}
     reserved = excluded | set(READ_ONLY) | set(QUALIFICATION)
     selected = {"production": compiled["production"] - reserved}
     # Preserve cfg-only cases as well as the four profile-specific product cases.
@@ -249,11 +266,13 @@ def plan_selections(inventories):
             "reported_test_skip_count": sum(key[0] in listed_binaries for key in filtered),
             "skipped_binary_ids": sorted(set(row["compiled_binary_ids"]) - listed_binaries),
             "excluded_test_ids": excluded_ids(),
+            "same_domain_child_parent_ids": [list(SAME_DOMAIN_CHILD), list(SAME_DOMAIN_PARENT)],
             "provider_obligations": provider_obligations(), "whole_product_qualified": False,
         }
     return {"schema": PLAN_SCHEMA, "profiles": selections,
             "offline_test_ids": ids(offline), "offline_test_count": len(offline),
             "excluded_test_ids": excluded_ids(), "child_parent_ids": [list(CHILD), list(PARENT)],
+            "same_domain_child_parent_ids": [list(SAME_DOMAIN_CHILD), list(SAME_DOMAIN_PARENT)],
             "provider_obligations": provider_obligations(), "whole_product_qualified": False}
 
 
@@ -264,6 +283,8 @@ def admit_result(selection, cases, skipped, log):
             and selection.get("feature_arguments") == feature_arguments(profile),
             "unbound Agentd selection")
     require(selection.get("excluded_test_ids") == excluded_ids()
+            and selection.get("same_domain_child_parent_ids")
+                == [list(SAME_DOMAIN_CHILD), list(SAME_DOMAIN_PARENT)]
             and selection.get("provider_obligations") == provider_obligations()
             and selection.get("whole_product_qualified") is False,
             "Agentd provider scope differs")
@@ -300,6 +321,7 @@ def admit_result(selection, cases, skipped, log):
             "skipped_binary_ids": expected_binary_skips,
             "selection_inventory": selection["inventory"],
             "selection_sha256": selection["inventory_sha256"], "fixture_source_hashes": SOURCES,
+            "same_domain_child_parent_ids": [list(SAME_DOMAIN_CHILD), list(SAME_DOMAIN_PARENT)],
             "provider_obligations": provider_obligations(), "whole_product_qualified": False}
 
 
@@ -316,10 +338,13 @@ def admit_coverage(repo, plan, results):
         row = results[profile]
         require(row.get("profile") == profile
                 and row.get("executed_test_ids") == plan["profiles"][profile]["selected_test_ids"]
+                and row.get("same_domain_child_parent_ids")
+                    == [list(SAME_DOMAIN_CHILD), list(SAME_DOMAIN_PARENT)]
                 and row.get("whole_product_qualified") is False,
                 "Agentd profile execution differs")
         executed.extend(row["executed_test_ids"])
     require(sorted(executed) == plan["offline_test_ids"], "Agentd offline result union differs")
     return {"profile_count": len(PROFILES), "executed_test_count": len(executed),
             "excluded_test_ids": excluded_ids(), "child_parent_ids": [list(CHILD), list(PARENT)],
+            "same_domain_child_parent_ids": [list(SAME_DOMAIN_CHILD), list(SAME_DOMAIN_PARENT)],
             "provider_obligations": provider_obligations(), "whole_product_qualified": False}

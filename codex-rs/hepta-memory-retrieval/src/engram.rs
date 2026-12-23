@@ -29,6 +29,7 @@ use crate::RecallSelectionV1;
 use crate::RetrievalChannelCandidateV1;
 use crate::RetrievalPolicyV1;
 use crate::build_candidate_union;
+use crate::generation_bound::admit_entries;
 use crate::generation_bound::admitted_distinct_channel_count;
 use crate::generation_bound::contradiction_population_count;
 use crate::generation_bound::risk_admitted_entries;
@@ -58,6 +59,7 @@ pub enum EngramPopulationV1 {
     MetaMemory,
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 impl EngramPopulationV1 {
     const ALL: [Self; 7] = [
         Self::SensoryTrace,
@@ -466,31 +468,36 @@ impl EngramResourceReceiptV1 {
     }
 
     pub fn validate(&self) -> Result<(), EngramErrorV1> {
-        if self.settling_steps == 0 || self.settling_steps > MAX_ENGRAM_SETTLING_STEPS {
-            return Err(EngramErrorV1::SettlingStepLimitExceeded);
-        }
-        let candidate_records =
-            usize::try_from(self.candidate_records).map_err(|_| EngramErrorV1::Arithmetic)?;
-        let expanded_nodes =
-            usize::try_from(self.expanded_nodes).map_err(|_| EngramErrorV1::Arithmetic)?;
-        let traversed_synapses =
-            usize::try_from(self.traversed_synapses).map_err(|_| EngramErrorV1::Arithmetic)?;
-        let active_nodes =
-            usize::try_from(self.active_nodes).map_err(|_| EngramErrorV1::Arithmetic)?;
-        if candidate_records > MAX_GENERATION_BOUND_CANDIDATES {
-            return Err(EngramErrorV1::PolicyBoundExceeded);
-        }
-        if expanded_nodes > MAX_ENGRAM_NODES {
-            return Err(EngramErrorV1::NodeLimitExceeded);
-        }
-        if active_nodes > MAX_ACTIVE_NODES || active_nodes > expanded_nodes {
-            return Err(EngramErrorV1::ActiveNodeLimitExceeded);
-        }
-        let maximum_traversals = MAX_ENGRAM_SYNAPSES
-            .checked_mul(usize::from(self.settling_steps))
-            .ok_or(EngramErrorV1::Arithmetic)?;
-        if traversed_synapses > maximum_traversals {
-            return Err(EngramErrorV1::SynapseLimitExceeded);
+        #[cfg(feature = "hia-native")]
+        resource_budget::validate(self)?;
+        #[cfg(not(feature = "hia-native"))]
+        {
+            if self.settling_steps == 0 || self.settling_steps > MAX_ENGRAM_SETTLING_STEPS {
+                return Err(EngramErrorV1::SettlingStepLimitExceeded);
+            }
+            let candidate_records =
+                usize::try_from(self.candidate_records).map_err(|_| EngramErrorV1::Arithmetic)?;
+            let expanded_nodes =
+                usize::try_from(self.expanded_nodes).map_err(|_| EngramErrorV1::Arithmetic)?;
+            let traversed_synapses =
+                usize::try_from(self.traversed_synapses).map_err(|_| EngramErrorV1::Arithmetic)?;
+            let active_nodes =
+                usize::try_from(self.active_nodes).map_err(|_| EngramErrorV1::Arithmetic)?;
+            if candidate_records > MAX_GENERATION_BOUND_CANDIDATES {
+                return Err(EngramErrorV1::PolicyBoundExceeded);
+            }
+            if expanded_nodes > MAX_ENGRAM_NODES {
+                return Err(EngramErrorV1::NodeLimitExceeded);
+            }
+            if active_nodes > MAX_ACTIVE_NODES || active_nodes > expanded_nodes {
+                return Err(EngramErrorV1::ActiveNodeLimitExceeded);
+            }
+            let maximum_traversals = MAX_ENGRAM_SYNAPSES
+                .checked_mul(usize::from(self.settling_steps))
+                .ok_or(EngramErrorV1::Arithmetic)?;
+            if traversed_synapses > maximum_traversals {
+                return Err(EngramErrorV1::SynapseLimitExceeded);
+            }
         }
         if self.receipt_digest != self.compute_digest() {
             return Err(EngramErrorV1::DigestMismatch("engram_resource"));
@@ -647,7 +654,7 @@ impl EngramRecallReceiptV1 {
         {
             return Err(EngramErrorV1::NonCanonical("engram_resources"));
         }
-        let expected_coverage = ratio_probability(
+        let expected_coverage = coverage::probability(
             self.selected_support.len(),
             usize::try_from(self.resources.candidate_records)
                 .map_err(|_| EngramErrorV1::Arithmetic)?,
@@ -951,7 +958,7 @@ pub fn settle_engram(
         .collect::<BTreeSet<_>>()
         .into_iter()
         .collect::<Vec<_>>();
-    let coverage = ratio_probability(selected_support.len(), candidate_scores.len())?;
+    let coverage = coverage::probability(selected_support.len(), candidate_scores.len())?;
     let confidence = active_confidence(&active_nodes)?;
     let mut resources = EngramResourceReceiptV1 {
         candidate_records: u32::try_from(union.entries.len()).unwrap_or(u32::MAX),
@@ -1021,8 +1028,8 @@ pub fn recall_with_engram(
     retrieval_policy.validate().map_err(EngramErrorV1::Recall)?;
     let union =
         build_candidate_union(cue, retrieval_policy, candidates).map_err(EngramErrorV1::Recall)?;
-    let score_admitted = score_admitted_entries(&union.entries, retrieval_policy);
-    let admitted = risk_admitted_entries(&score_admitted, retrieval_policy);
+    let (score_admitted, admitted) =
+        admit_entries(&union.entries, retrieval_policy).map_err(EngramErrorV1::Recall)?;
     let admitted_union = build_admitted_union(&union, &admitted).map_err(EngramErrorV1::Recall)?;
     let engram = settle_engram(cue, &admitted_union, engram_snapshot, dynamics_policy)?;
 
@@ -1032,12 +1039,14 @@ pub fn recall_with_engram(
     } else {
         EngramContradictionPolicy::DeferToRetrieval
     };
-    let disposition = engram_disposition(
+    let disposition = engram_disposition_for_admitted(
         &union,
         retrieval_policy,
         &engram,
         &selections,
         contradiction_policy,
+        &score_admitted,
+        &admitted,
     );
     let omitted_count = if disposition == RecallDispositionV1::Recalled {
         u32::try_from(union.entries.len().saturating_sub(selections.len())).unwrap_or(u32::MAX)
@@ -1081,8 +1090,28 @@ pub(crate) fn engram_disposition(
 ) -> RecallDispositionV1 {
     let score_admitted = score_admitted_entries(&union.entries, retrieval_policy);
     let admitted = risk_admitted_entries(&score_admitted, retrieval_policy);
+    engram_disposition_for_admitted(
+        union,
+        retrieval_policy,
+        engram,
+        selections,
+        contradiction_policy,
+        &score_admitted,
+        &admitted,
+    )
+}
+
+fn engram_disposition_for_admitted(
+    union: &CandidateUnionV1,
+    retrieval_policy: &RetrievalPolicyV1,
+    engram: &EngramRecallReceiptV1,
+    selections: &[RecallSelectionV1],
+    contradiction_policy: EngramContradictionPolicy,
+    score_admitted: &[&CandidateUnionEntryV1],
+    admitted: &[&CandidateUnionEntryV1],
+) -> RecallDispositionV1 {
     let contradiction =
-        !engram.contradictions.is_empty() || contradiction_population_count(&admitted) > 0;
+        !engram.contradictions.is_empty() || contradiction_population_count(admitted) > 0;
     let reason = if union.entries.is_empty() {
         Some(RecallAbstentionReasonV1::NoCandidate)
     } else if score_admitted.is_empty() {
@@ -1091,7 +1120,7 @@ pub(crate) fn engram_disposition(
         Some(RecallAbstentionReasonV1::OutOfDistribution)
     } else if engram.selected_support.is_empty() {
         Some(RecallAbstentionReasonV1::NoCandidate)
-    } else if admitted_distinct_channel_count(&admitted)
+    } else if admitted_distinct_channel_count(admitted)
         < usize::try_from(retrieval_policy.minimum_distinct_channels).unwrap_or(usize::MAX)
     {
         Some(RecallAbstentionReasonV1::InsufficientChannelCoverage)
@@ -1255,6 +1284,7 @@ fn contribution(edge: &SynapseV1, source: FixedQ32) -> Result<FixedQ32, EngramEr
     }
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn sparse_select(
     nodes: &[EngramNodeV1],
     raw: &[FixedQ32],
@@ -1360,6 +1390,7 @@ fn active_confidence(active_nodes: &[ActiveEngramNodeV1]) -> Result<ProbabilityQ
         .map_err(|_| EngramErrorV1::Arithmetic)
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn ratio_probability(
     numerator: usize,
     denominator: usize,
@@ -1391,6 +1422,7 @@ fn abs_fixed(value: FixedQ32) -> Result<FixedQ32, EngramErrorV1> {
     Ok(FixedQ32::from_raw(value.raw().abs()))
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn scalar_mul(value: FixedQ32, scalar: usize) -> Result<FixedQ32, EngramErrorV1> {
     let raw = i128::from(value.raw())
         .checked_mul(i128::try_from(scalar).map_err(|_| EngramErrorV1::Arithmetic)?)
@@ -1510,6 +1542,19 @@ const fn relation_code(value: SynapseRelationV1) -> u8 {
     }
 }
 
+#[cfg(feature = "hia-native")]
+#[path = "engram_sparse_selection.rs"]
+mod sparse_selection;
+#[cfg(feature = "hia-native")]
+use sparse_selection::select as sparse_select;
+
+#[cfg(any(feature = "hia-native", test))]
+#[path = "engram_resource_budget.rs"]
+mod resource_budget;
+
 #[cfg(test)]
 #[path = "engram_tests.rs"]
 mod tests;
+
+#[path = "engram_coverage.rs"]
+mod coverage;

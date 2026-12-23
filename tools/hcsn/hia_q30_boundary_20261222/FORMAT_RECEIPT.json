@@ -1,0 +1,106 @@
+{
+  "schema": "hepta.hcsn.q30.format-receipt.v1",
+  "actual_receipt": {
+    "schema": "hepta.hcsn.fixed-H.cloud-helper-format.v1",
+    "source_directory": "/home/qian-qi/work/hcsn-c0011f66a271-buildqual-20261222/source",
+    "source_baseline": "48e46d169f1d56a6cdc156c520e10c9cc927bdb4",
+    "command": [
+      "/home/qian-qi/.cargo/bin/just",
+      "fmt"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.8996915351599455,
+    "stdout": "",
+    "stderr": "",
+    "files_checked": 24,
+    "before_matches": true,
+    "after_unchanged": true,
+    "scope": "Task-owned isolated source snapshot; tools/hcsn Python is outside repository formatter Python groups."
+  },
+  "durable_job": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-c",
+        "import sys,json,hashlib,subprocess,os,time\nfrom pathlib import Path\nexpected=json.load(sys.stdin)\nroot=Path('/home/qian-qi/work/hcsn-c0011f66a271-buildqual-20261222/source')\ndef inventory():\n out={}\n for name in expected:\n  p=root/name\n  assert p.is_file() and not p.is_symlink()\n  raw=p.read_bytes();out[name]={'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}\n return out\nbefore=inventory();assert before==expected\nenv=os.environ.copy();env['PATH']='/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin'\nt=time.monotonic()\np=subprocess.run(['/home/qian-qi/.cargo/bin/just','fmt'],cwd=root/'codex-rs',env=env,capture_output=True,text=True,timeout=90)\nafter=inventory()\nprint(json.dumps({'schema':'hepta.hcsn.fixed-H.cloud-helper-format.v1','source_directory':str(root),'source_baseline':'48e46d169f1d56a6cdc156c520e10c9cc927bdb4','command':['/home/qian-qi/.cargo/bin/just','fmt'],'exit_code':p.returncode,'wall_seconds':time.monotonic()-t,'stdout':p.stdout,'stderr':p.stderr,'files_checked':len(expected),'before_matches':before==expected,'after_unchanged':after==before,'scope':'Task-owned isolated source snapshot; tools/hcsn Python is outside repository formatter Python groups.'}))\nsys.exit(p.returncode)\n"
+      ],
+      "created_unix_ms": 1798002428476,
+      "cwd": null,
+      "env_keys": [
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "desktop",
+      "id": "1a2a14bca3c-d253-fe5c",
+      "idempotency_key": "hcsn-c0011f66-q30-hia-isolated-source-just-fmt-20261222-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a14bca3c-d253-fe5c",
+      "request_digest": "3f52630dcb5a5179409bb0dd1948c49de4d5e22f30e036bbf0aed8a31c97e5a7",
+      "request_fingerprint": 4562818283377152500,
+      "ssh_target": "desktop-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2a14bca3c-d253-fe5c"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2a14bca3c-d253-fe5c"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "durable_status": {
+    "at_unix_ms": 1798002430564,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2a14bca3c-d253-fe5c",
+    "launch_nonce": "398841247bf3b16a211a9f076456d065",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 522,
+        "stored": 522
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "source_bindings": {
+    "kernel.hiaasm": "90c62e77382f2fda3630566ee237cc23eee2c1807c2983b726804761d6a7ebe2",
+    "prepare.py": "ecb2afbee52b1689f8b5b593ff97d47fbf68841e3e5c0ec8f55f7b30ffaa4a9d",
+    "qualify_native.py": "fe99c78ff4b6a18f0df1b1ebfdaf314ef494134a47e11312917b31e55d92854b",
+    "frozen/PROTOCOL.json": "37d5311f18c4f5a605c011e0f43b1af38bf24afe4f812b5b8d115c8aea2d4db2",
+    "frozen/WORKLOAD.json": "5af232c7e0e2ded9e5cc12f20f38f12e70397c6b41835c7f840f7b82b536b055",
+    "frozen/COEFFICIENTS.json": "02dcf2a6f5926e34a4613d7eff9e4a7e9d4dad6f0bcc3b3853ce34c99a57214c",
+    "canonical_program.json": "c0d47bb2d862296aef1527668cd4970ea14f48c98938f31fc24181c1b3f18255",
+    "native/program.so": "14363bc98a7c2ed344eb53f109b9b5ceb39cba5b2ac866dbfc370b6bd221135c",
+    "receipts/BUILD_RECEIPT.json": "353323656be844c693c418013bf8c93fc9b8fab3c229702d9c1323c2c6dfb640",
+    "receipts/REFINEMENT_EVIDENCE.json": "e7065038cf1e11bd616ec5b51beee067ea912ef46734278745583eabdd4e71d7",
+    "native/program.o": "6dd7204e097f0011312f808e88b95728308e02adf68e4b8339efdaa984b06f1e"
+  },
+  "scope": "Actual just fmt on identity-checked task-owned desktop source; tools/hcsn Python remains outside repository formatter groups."
+}

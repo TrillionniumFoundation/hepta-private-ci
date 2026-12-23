@@ -12,6 +12,9 @@ doctest = false
 
 [features]
 hia-native = [
+    "codex-hepta-intuition/hia-native",
+    "codex-hepta-bellman-operator/hia-native",
+    "codex-utils-hia-native/cognitive-learned-order",
     "codex-app-server/hia-native",
     "codex-hepta-automation/hia-native",
     "codex-hepta-context-compiler/hia-native",
@@ -26,6 +29,7 @@ hia-native = [
     "codex-utils-hia-native/cognitive-context-delivery",
     "codex-utils-hia-native/cognitive-context-lease",
     "codex-hepta-prompt-registry/hia-native",
+    "codex-hepta-prompt-optimizer/hia-native",
     "codex-utils-hia-native/agent-run-deadline",
     "codex-utils-hia-native/agent-run-transition",
 ]
@@ -59,6 +63,9 @@ required-features = ["qualification-cognitive-write"]
 workspace = true
 
 [dependencies]
+codex-api = { workspace = true }
+codex-extension-api = { workspace = true }
+codex-hepta-cognitive-types = { path = "../hepta-cognitive-types" }
 anyhow = { workspace = true }
 codex-app-server = { workspace = true }
 codex-app-server-client = { workspace = true }
@@ -106,6 +113,7 @@ codex-utils-home-dir = { workspace = true }
 codex-state = { workspace = true }
 ed25519-dalek = { workspace = true }
 http = { workspace = true }
+rand = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 sha2 = { workspace = true }
@@ -130,6 +138,10 @@ codex-utils-path = { workspace = true }
 winapi-util = { workspace = true }
 
 [dev-dependencies]
+codex-core = { workspace = true }
+codex-exec-server = { workspace = true }
+codex-feedback = { workspace = true }
+codex-rollout = { workspace = true }
 pretty_assertions = { workspace = true }
 codex-hepta-learning-ledger = { path = "../hepta-learning-ledger", features = ["qualification-legacy-write"] }
 codex-hepta-operations = { workspace = true }

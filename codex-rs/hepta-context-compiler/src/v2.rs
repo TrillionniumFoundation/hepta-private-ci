@@ -2383,6 +2383,7 @@ pub enum ContextCompilerV2Error {
     TokenizationItemMismatch(String),
     TokenizerMismatch(String),
     TokenizerProfileMismatch,
+    Tokenizer(String),
     ValueOutOfRange(String),
     SecretRejected(String),
     InvalidAdmissionTime(String),

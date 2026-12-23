@@ -165,6 +165,7 @@ mod ndu_snapshot;
 mod pipeline_v2;
 mod pipeline_v3;
 mod prompt_delivery;
+mod prompt_delivery_text;
 
 pub use ndu_snapshot::NduSnapshotRefError;
 pub use ndu_snapshot::NduSnapshotRefV1;
@@ -180,6 +181,7 @@ pub use prompt_delivery::PromptRegistryCompilationErrorV2;
 pub use prompt_delivery::PromptRegistryCompilationRequestV2;
 pub use prompt_delivery::PromptRegistryCompiledContextV2;
 pub use prompt_delivery::compile_prompt_registry_v2;
+pub use prompt_delivery_text::compile_prompt_registry_text_v3;
 
 mod pipeline;
 

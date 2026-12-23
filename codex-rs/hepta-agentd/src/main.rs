@@ -1,3 +1,4 @@
+use std::io::Write;
 use std::path::PathBuf;
 
 use codex_hepta_agentd::AgentdConfig;
@@ -10,6 +11,25 @@ use std::ffi::OsString;
 use std::sync::Arc;
 
 fn main() -> anyhow::Result<()> {
+    if std::env::args_os()
+        .nth(1)
+        .is_some_and(|arg| arg == "objective-memory")
+    {
+        return codex_arg0::arg0_dispatch_or_else(|_| async {
+            let mut args = std::env::args_os().skip(2);
+            let path = args.next().ok_or_else(|| {
+                anyhow::anyhow!("usage: codex-hepta-agentd objective-memory REQUEST.json")
+            })?;
+            anyhow::ensure!(
+                args.next().is_none(),
+                "objective-memory accepts one request file"
+            );
+            let output =
+                codex_hepta_agentd::run_objective_memory_command_v1(&PathBuf::from(path)).await?;
+            std::io::stdout().lock().write_all(&output)?;
+            Ok(())
+        });
+    }
     let mut config = AgentdConfig::from_process_environment()?;
     let codex_home = AbsolutePathBuf::from_absolute_path(&config.identity().home_root)?;
     codex_utils_home_dir::set_process_codex_home_override(codex_home)?;
@@ -26,6 +46,8 @@ fn main() -> anyhow::Result<()> {
         let mut plasticity_bootstrap_descriptor: Option<PathBuf> = None;
         let mut plasticity_bootstrap_descriptor_digest: Option<Digest32> = None;
         let mut objective_profile = None;
+        let mut objective_input_max_records = None;
+        let mut objective_input_max_bytes = None;
         let mut authbus_checkpoint = None;
         let mut evidence_trust = None;
         let mut automation_effect_host = None;
@@ -106,6 +128,30 @@ fn main() -> anyhow::Result<()> {
                     "duplicate --objective-profile-file"
                 );
                 objective_profile = Some(path);
+            } else if flag == "--objective-input-max-records" {
+                anyhow::ensure!(
+                    objective_input_max_records.is_none(),
+                    "duplicate --objective-input-max-records"
+                );
+                objective_input_max_records = Some(
+                    path.into_string()
+                        .map_err(|_| {
+                            anyhow::anyhow!("objective input record capacity must be UTF-8")
+                        })?
+                        .parse::<usize>()?,
+                );
+            } else if flag == "--objective-input-max-bytes" {
+                anyhow::ensure!(
+                    objective_input_max_bytes.is_none(),
+                    "duplicate --objective-input-max-bytes"
+                );
+                objective_input_max_bytes = Some(
+                    path.into_string()
+                        .map_err(|_| {
+                            anyhow::anyhow!("objective input byte capacity must be UTF-8")
+                        })?
+                        .parse::<usize>()?,
+                );
             } else if flag == "--automation-effect-host-file" {
                 anyhow::ensure!(
                     automation_effect_host.is_none(),
@@ -195,6 +241,20 @@ fn main() -> anyhow::Result<()> {
         }
         if let Some(path) = objective_profile {
             config = config.with_objective_profile_file(path.into());
+        }
+        match (objective_input_max_records, objective_input_max_bytes) {
+            (None, None) => {}
+            (Some(maximum_records), Some(maximum_objective_bytes)) => {
+                config = config.with_bounded_objective_input_owner(
+                    codex_hepta_agentd::ObjectiveInputCapacityV1 {
+                        maximum_records,
+                        maximum_objective_bytes,
+                    },
+                )?;
+            }
+            _ => anyhow::bail!(
+                "--objective-input-max-records and --objective-input-max-bytes must be supplied together"
+            ),
         }
         if let Some(path) = evidence_trust {
             config = config.with_evidence_trust_file(path.into());

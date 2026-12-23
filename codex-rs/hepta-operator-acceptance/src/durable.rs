@@ -1,5 +1,6 @@
 use std::fs::File;
 use std::fs::OpenOptions;
+use std::fs::TryLockError;
 use std::io::Read;
 use std::io::Seek;
 use std::io::SeekFrom;
@@ -18,6 +19,7 @@ use crate::AcceptanceError;
 #[path = "durable_windows.rs"]
 mod windows;
 
+pub(crate) const SIDECAR_LOCK_FILE: &str = ".operator-acceptance.lock";
 pub(crate) const MAX_SMALL_FILE_BYTES: usize = 1024 * 1024;
 pub(crate) const MAX_ARTIFACT_BYTES: u64 = 2 * 1024 * 1024 * 1024;
 
@@ -273,6 +275,35 @@ pub(crate) struct SidecarLock {
     _file: File,
 }
 
+impl SidecarLock {
+    /// A held OS file lock is not proof that the directory still names the
+    /// same inode: an uncooperative writer can unlink/recreate the lock path.
+    /// Keep the single-writer assumption fail-closed across long readbacks
+    /// and asynchronous effect callbacks, not only during initial open.
+    pub(crate) fn verify_current(&self, root: &Path) -> Result<(), AcceptanceError> {
+        verify_secure_directory(root, "sidecar directory")?;
+        let path = root.join(SIDECAR_LOCK_FILE);
+        let held = self._file.metadata()?;
+        let at_path = std::fs::metadata(&path)?;
+        let link = std::fs::symlink_metadata(&path)?;
+        verify_regular_metadata(&held, "sidecar lock")?;
+        if link.file_type().is_symlink()
+            || !same_file_snapshot(&held, &at_path)
+            || !same_file_snapshot(&held, &link)
+        {
+            return Err(invalid(
+                "held sidecar lock no longer names the live lock path",
+            ));
+        }
+        #[cfg(windows)]
+        {
+            let snapshot = windows::FileSnapshot::capture(&self._file, "sidecar lock")?;
+            windows::verify_unchanged(&self._file, &path, &snapshot, "sidecar lock")?;
+        }
+        Ok(())
+    }
+}
+
 pub(crate) fn lock_sidecar(root: &Path) -> Result<SidecarLock, AcceptanceError> {
     open_sidecar_lock(root, /*create*/ true)
 }
@@ -283,7 +314,7 @@ pub(crate) fn lock_existing_sidecar(root: &Path) -> Result<SidecarLock, Acceptan
 
 fn open_sidecar_lock(root: &Path, create: bool) -> Result<SidecarLock, AcceptanceError> {
     verify_secure_directory(root, "sidecar directory")?;
-    let path = root.join(".operator-acceptance.lock");
+    let path = root.join(SIDECAR_LOCK_FILE);
     let mut options = OpenOptions::new();
     options.create(create).read(true).write(true);
     #[cfg(unix)]
@@ -316,29 +347,23 @@ fn open_sidecar_lock(root: &Path, create: bool) -> Result<SidecarLock, Acceptanc
     }
     #[cfg(windows)]
     windows::verify_unchanged(&file, &path, &windows_before, "sidecar lock")?;
-    #[cfg(unix)]
-    {
-        use std::os::fd::AsRawFd;
-        // SAFETY: `flock` receives a live file descriptor and integer flags;
-        // it does not dereference application memory.
-        if unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
+    match file.try_lock() {
+        Ok(()) => {}
+        Err(TryLockError::WouldBlock) => {
             return Err(invalid(
                 "another operator-acceptance process holds the sidecar lock",
             ));
         }
+        Err(TryLockError::Error(error)) => return Err(error.into()),
     }
-    Ok(SidecarLock { _file: file })
+    let lock = SidecarLock { _file: file };
+    lock.verify_current(root)?;
+    Ok(lock)
 }
 
 impl Drop for SidecarLock {
     fn drop(&mut self) {
-        #[cfg(unix)]
-        {
-            use std::os::fd::AsRawFd;
-            // SAFETY: `flock` receives the still-live descriptor owned by this
-            // guard and does not dereference application memory.
-            let _ = unsafe { libc::flock(self._file.as_raw_fd(), libc::LOCK_UN) };
-        }
+        let _ = self._file.unlock();
     }
 }
 
@@ -452,3 +477,7 @@ fn sort_value(value: &mut Value) {
 fn invalid(message: impl Into<String>) -> AcceptanceError {
     AcceptanceError::Invalid(message.into())
 }
+
+#[cfg(test)]
+#[path = "durable_lock_tests.rs"]
+mod lock_tests;

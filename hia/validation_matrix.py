@@ -6,15 +6,22 @@ from pathlib import Path
 import re
 
 import target_provenance
+import consumer_qualification as qualification
+import qualification_transport as transport
 
 import app_server_test_support as app_support
+import core_test_support as core_support
+import core_runtime_workspace as core_workspace
 import agentd_fixture_policy as agentd
 import agentd_test_support
 import crash_fixture_policy as fixtures
 import exec_server_version_support as exec_support
 import native_elf_shared_backend as shared
+import native_source_layout_backend as layout
 
 MODES = ("default", "native")
+CORE_RUNTIME_SUFFIXES = ("-runtime-source-copy", "-runtime-binaries-metadata",
+                        "-runtime-cargo-metadata", "-runtime-compiled-custody", "-runtime-posthash")
 BASE_ABI = ("responses_dispatch", "responses_stream_state", "responses_websocket_state", "request_retry")
 
 
@@ -46,18 +53,23 @@ def identity(repo, data, source):
 
 
 def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=False,
-         native_source_preparation=False, native_elf_shared=False):
+         native_source_preparation=False, native_elf_shared=False, complete_consumers=False,
+         native_source_layout=False):
     """Generate every applicable stage from current consumers and their existing policies."""
     require(type(native_elf_naming) is bool, "ELF naming selection must be explicit")
     require(type(native_elf_shared) is bool, "ELF shared selection must be explicit")
     require(type(native_source_preparation) is bool, "source preparation selection must be explicit")
+    require(type(native_source_layout) is bool and (not native_source_layout or native_elf_naming),
+            "source layout selection requires explicit ELF naming")
     modes = consumer_modes(mode)
+    require(type(complete_consumers) is bool, "complete consumer selection must be explicit")
     names = ["temporary-directory", "source", "manifest", "input-identity", "dispatch-original",
              "hepta-source", "rustc", "native-build", "nextest-configuration",
              "inputs-unchanged", "plan-coverage"]
     if not compiler_prepared:
         names += ["hepta-init", "hepta-fetch", "hepta-checkout"]
-    reports = {"build-receipt": "checks", "current-admission": "checks",
+    reports = {"bridge-feature-routes": "checks",
+               "build-receipt": "checks", "current-admission": "checks",
                "token-admission": "checks", "prefix-admission": "checks",
                "seek-abi": "boundary_calls", "token-abi": "native_calls"}
     if native_source_preparation:
@@ -69,6 +81,8 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
         reports["native-elf-remainders-budget"] = "checks"
     if native_elf_shared:
         reports["native-elf-shared-budget"] = "native_calls"
+    if native_source_layout:
+        reports["native-source-layout-abi"] = "native_calls"
     if "fd_transfer" in data["platform_components"]:
         reports["fd-build-receipt"] = "checks"
     for module in (*BASE_ABI, *data["domain_abi_modules"]):
@@ -118,6 +132,55 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
                                "-support-admission", "-support-posthash")]
                 if package == fixtures.app_server_fixture_policy.PACKAGE:
                     names.append(prefix + "-zsh-fixture")
+                if package == core_support.PACKAGE:
+                    if not complete_consumers:
+                        names.append(prefix + "-compiled-custody")
+                    names += [prefix + suffix for suffix in (*core_support.STAGE_SUFFIXES, *CORE_RUNTIME_SUFFIXES)]
+    if "native" in modes and agentd.PACKAGE in packages:
+        names += ["native-agentd-codex" + suffix for suffix in
+                  ("-rustc-sysroot", "-policy-configuration", "-policy-defining-crate-refresh",
+                   "-policy-admission")]
+    if "codex-hepta-infer-worker-host" in packages:
+        for selected in modes:
+            prefix = selected + "-codex-hepta-infer-worker-host"
+            names += [selected + "-worker-codex-build", prefix + "-cli-admission"]
+            if selected == "native":
+                names += [selected + "-worker-codex" + suffix for suffix in
+                          ("-rustc-sysroot", "-policy-configuration", "-policy-defining-crate-refresh",
+                           "-policy-admission")]
+    if complete_consumers:
+        names += ["current-source-retention", "original-full-crate-obligations",
+                  "native-artifacts-before-consumers",
+                  "current-source-native-and-retained-ELFs-final", transport.STAGE]
+        if "objective_timestamp" in data["lock"].get("modules", []):
+            reports["objective-timestamp-receipt"] = "checks"
+        if "default" in modes:
+            for package in qualification.supporting_packages(data["owners"]):
+                name = "default-" + package + "-complete-support"
+                names.append(name + "-compiled-custody")
+                if package == core_support.PACKAGE:
+                    names += [name + suffix for suffix in (*core_support.STAGE_SUFFIXES, *CORE_RUNTIME_SUFFIXES)]
+                cases[name] = {"package": package, "mode": "default", "complete_support": True}
+        if "native" in modes:
+            for package in qualification.supporting_native_packages(data["owners"]):
+                name = "native-" + package + "-complete-support"
+                names.append(name + "-compiled-custody")
+                if package == core_support.PACKAGE:
+                    names += [name + suffix for suffix in (*core_support.STAGE_SUFFIXES, *CORE_RUNTIME_SUFFIXES)]
+                cases[name] = {"package": package, "mode": "native", "complete_support": True}
+        for selected in modes:
+            for package in packages:
+                prefix = selected + "-" + package
+                if package == agentd.PACKAGE:
+                    names += [prefix + "-original-and-required-identities"]
+                    names += [prefix + "-" + profile + "-compiled-custody"
+                              for profile in agentd.PROFILES]
+                else:
+                    names.append(prefix + "-compiled-custody")
+                    if fixtures.has_fixture(package):
+                        names.append(prefix + "-current-selection-custody")
+                    if package == fixtures.artifact_fixture_policy.PACKAGE:
+                        names.append(prefix + "-original-parent-protocols")
     if "native" in modes:
         names += ["policy-prepare", "policy-defining-crate-refresh", "policy-consumer-build",
                   "policy-admission"]
@@ -127,7 +190,9 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
             "consumer_modes": list(modes), "compiler_prepared": compiler_prepared,
             "native_archive": native_archive, "native_elf_naming": native_elf_naming,
             "native_source_preparation": native_source_preparation,
-            "native_elf_shared": native_elf_shared, "owner_packages": packages,
+            "native_elf_shared": native_elf_shared, "native_source_layout": native_source_layout,
+            "owner_packages": packages,
+            "complete_consumer_gate_enabled": complete_consumers,
             "stages": sorted(names), "junit": cases, "reports": reports}
 
 
@@ -163,11 +228,36 @@ def replay_exec_inventory(path, receipt, original=None):
     return {**selected, "record": receipt["record"]}
 
 
+def replay_core_custody(root, summary, stage):
+    """Recheck ordinary-mode retained files before the original bundle replay."""
+    result = stage["result"]
+    bundle = result["preserved"]
+    records = [result["configuration"],
+               *[item["preserved"] for item in
+                 (*bundle["executables"], *bundle["non_test_binaries"])]]
+    entries = {}
+    for original in records:
+        relative = transport.relative(summary, original["path"])
+        path = root / relative
+        require(path.is_file() and not path.is_symlink()
+                and path.resolve(strict=True).is_relative_to(root.resolve(strict=True)),
+                "ordinary Core retained file is missing or outside its evidence root")
+        actual = qualification.C.identity(path)
+        require({**actual, "path": original["path"]} == original,
+                "ordinary Core retained file bytes or mode changed: " + relative)
+        require(relative not in entries or entries[relative] == original,
+                "ordinary Core retained identities disagree")
+        entries[relative] = original
+    return transport.replay_bundle(root, summary, entries, stage)
+
+
 def check_evidence(repo, root, summary):
     """Re-admit downloaded XML, compiled selections and positive ABI reports."""
     import validate
     stages = {row["name"]: row for row in summary["stages"]}
     expected = summary["plan"]
+    complete = expected.get("complete_consumer_gate_enabled", False)
+    transported = transport.replay(repo, root, summary) if complete else None
     agentd_plans, agentd_results = {}, {}
     for mode in expected["consumer_modes"]:
         prefix = mode + "-" + agentd.PACKAGE
@@ -186,7 +276,9 @@ def check_evidence(repo, root, summary):
         expected_hash = (recorded["junit"]["sha256"] if isinstance(recorded.get("junit"), dict)
                          else recorded["sha256"])
         require(digest(xml) == expected_hash, "JUnit bytes changed: " + name)
-        if package == exec_support.PACKAGE:
+        if owner.get("complete_support"):
+            result = replay_supporting_owner(repo, root, summary, transported, stages, name, owner, xml, log)
+        elif package == exec_support.PACKAGE:
             full = replay_exec_inventory(root / "logs" / (prefix + "-inventory.stdout"),
                                          stages[prefix + "-inventory"]["result"])
             selected = full if owner["layer"] == "minimum" else replay_exec_inventory(
@@ -217,11 +309,38 @@ def check_evidence(repo, root, summary):
                     stages[name + "-support-posthash"]["result"],
                     root / "logs" / (name + "-support-build.stdout"))
                 agentd_results[mode][owner["profile"]] = result
+        if (complete or package == core_support.PACKAGE) and not owner.get("complete_support"):
+            custody_name = (prefix if package == exec_support.PACKAGE else name) + "-compiled-custody"
+            raw, ids = (transport.replay_bundle(root, summary, transported, stages[custody_name])
+                        if complete else replay_core_custody(root, summary, stages[custody_name]))
+            chosen = (selected["selected"] if package == exec_support.PACKAGE else
+                      selected["selected_test_ids"] if selected is not None else ids)
+            qualification.C.exact_junit(xml, chosen)
+            if selected is not None and package != exec_support.PACKAGE:
+                qualification.check_selection(stages[custody_name], selected)
+            if package == fixtures.artifact_fixture_policy.PACKAGE:
+                original = qualification.delegated_admission(repo, raw, package)
+                require(original["selection"]["selected_test_ids"] == chosen,
+                        "original Artifact parent selection differs")
+                qualification.A.admit_execution(raw, original["selection"],
+                    list(qualification.ET.parse(xml).getroot().iter("testcase")),
+                    log.read_text(errors="replace"))
         require(result["tests"] == recorded["tests"], "JUnit count differs from stage receipt: " + name)
         if package == fixtures.app_server_fixture_policy.PACKAGE:
             app_support.replay_runtime(root, prefix, selected,
                                        stages[prefix + "-support-build"]["result"],
                                        stages[prefix + "-support-posthash"]["result"])
+        if package == core_support.PACKAGE:
+            current_stage = stages[name + "-runtime-compiled-custody"]
+            core_workspace.replay_runtime(root, name, current_stage,
+                                          stages[name + "-runtime-posthash"])
+            current = current_stage["result"]
+            selected_core = {"inventory": current["inventory"]["path"],
+                             "inventory_sha256": current["inventory"]["sha256"],
+                             "selected_test_ids": current["compiled_test_ids"]}
+            core_support.replay_runtime(root, name, selected_core,
+                                        stages[name + "-support-build"]["result"],
+                                        stages[name + "-support-posthash"]["result"])
         if package == fixtures.artifact_fixture_policy.PACKAGE:
             current = {key: (row["bytes"], row["sha256"])
                        for key, row in result["fixture_reports"].items()}
@@ -230,6 +349,8 @@ def check_evidence(repo, root, summary):
             require(current == admitted, "artifact child completion bytes changed: " + name)
     for mode, selected in agentd_plans.items():
         agentd.admit_coverage(repo, selected, agentd_results[mode])
+        if complete:
+            qualification.admit_agentd_plan(repo, selected, mode == "native")
     for name, key in expected["reports"].items():
         recorded = stages[name]["result"]
         report = (root / "runtime-fsync/probe.json" if name == "runtime-fsync-probe"
@@ -243,8 +364,42 @@ def check_evidence(repo, root, summary):
         require(result[key] == recorded[key], "ABI report count differs: " + name)
 
 
+
+def admit_source_layout(repo, root, summary, selected):
+    """Bind the selected matrix lane to its actual build and full ABI population."""
+    require(type(selected) is bool, "explicit matrix source layout selection required")
+    build_path = root / "native/build.json"
+    build = json.loads(build_path.read_bytes())
+    if not selected:
+        require("native_source_layout_selection" not in summary and "source_package_framing" not in build,
+                "unselected matrix claims native source layout")
+        return
+    selection = summary.get("native_source_layout_selection", {})
+    canonical = repo / "hia/native_source_layout.selection.json"
+    require(set(selection) == {"path", "sha256"} and isinstance(selection["path"], str) and
+            Path(selection["path"]).is_absolute() and selection["sha256"] == digest(canonical),
+            "matrix source layout selection differs from checked canonical bytes")
+    require(build.get("status") == "built" and build.get("source_package_framing") == layout.MODE,
+            "matrix did not execute the selected source layout build")
+    producer = root / "native/native-producer/producer-receipt.json"
+    require(digest(producer) == build["native_producer_receipt_sha256"] and
+            json.loads(producer.read_bytes()).get("schema") == "codex.hia.native-source-producer.v6",
+            "matrix selected source layout producer differs")
+    value = json.loads((root / "reports/native-source-layout-abi.json").read_bytes())
+    require(value.get("schema") == "codex.hia.native-source-layout-abi.v1" and value.get("passed") is True and
+            value.get("skipped") == 0 and value.get("native_calls") == value.get("case_count") == 563 and
+            value.get("inputs_unchanged") is True and value.get("original_limits_preserved") is True and
+            value.get("product_qualified") is False and value.get("production_selected") is False,
+            "matrix source layout did not retain its original complete ABI gate")
+    require(value.get("build_report_sha256") == digest(build_path) and
+            value.get("selection_sha256") == selection["sha256"] and
+            value.get("library_sha256") == json.loads(canonical.read_bytes())["kernel_image_sha256"],
+            "source layout ABI evidence belongs to another build, selection or image")
+
+
 def admit_pair(repo, paths, revision, job_result, native_archive=False, native_elf_naming=False,
-               native_source_producer=False, hepta_root=None, native_elf_shared=False):
+               native_source_producer=False, hepta_root=None, native_elf_shared=False,
+               complete_consumers=False, native_source_layout=False):
     import validate
     require(job_result == "success", "one or more matrix jobs did not succeed")
     require(len(paths) == 2, "exactly two matrix summaries are required")
@@ -254,6 +409,9 @@ def admit_pair(repo, paths, revision, job_result, native_archive=False, native_e
     bound = identity(repo, data, source)
     require(type(native_source_producer) is bool and (not native_source_producer or hepta_root is not None),
             "prepared source producer admission requires the exact compiler checkout")
+    require(type(native_source_layout) is bool and (not native_source_layout or
+            (native_source_producer and native_elf_naming)),
+            "matrix source layout requires the explicit prepared producer and ELF naming")
     seen, compiler, rust, producer_identity = set(), None, None, None
     for path in paths:
         summary = json.loads(path.read_text())
@@ -264,8 +422,10 @@ def admit_pair(repo, paths, revision, job_result, native_archive=False, native_e
                 summary.get("status") == "passed" and summary.get("whole_product_qualified") is False,
                 "unsuccessful or overclaimed validation summary")
         expected = plan(data, mode, True, native_archive, native_elf_naming,
-                        native_source_preparation=native_source_producer, native_elf_shared=native_elf_shared)
+                        native_source_preparation=native_source_producer, native_elf_shared=native_elf_shared,
+                        complete_consumers=complete_consumers, native_source_layout=native_source_layout)
         admitted = coverage(summary, expected)
+        admit_source_layout(repo, path.parent, summary, native_source_layout)
         if native_archive:
             selection = summary.get("native_archive_selection", {})
             require(set(selection) == {"path", "sha256"} and isinstance(selection["path"], str) and
@@ -364,8 +524,30 @@ def admit_pair(repo, paths, revision, job_result, native_archive=False, native_e
             "input_identity": bound, "consumer_modes": list(MODES),
             "owner_packages": [owner["package"] for owner in data["owners"]],
             "native_source_identity": producer_identity,
-            "native_elf_shared": native_elf_shared,
+            "native_elf_shared": native_elf_shared, "native_source_layout": native_source_layout,
             "whole_product_qualified": False}
+
+
+
+def replay_supporting_owner(repo, root, summary, entries, stages, name, owner, xml, log):
+    current = stages[name + "-compiled-custody"]
+    data, ids = transport.replay_bundle(root, summary, entries, current)
+    package = owner["package"]
+    selected_policy = {qualification.E.PACKAGE: qualification.E,
+                       qualification.I.PACKAGE: qualification.I}.get(package)
+    if selected_policy is None:
+        qualification.C.exact_junit(xml, ids)
+        import validate
+        return validate.junit_result(xml, log)
+    admitted = qualification.delegated_admission(repo, data, package)
+    selection = admitted["selection"]
+    qualification.C.exact_junit(xml, selection["selected_test_ids"])
+    cases = list(qualification.ET.parse(xml).getroot().iter("testcase"))
+    result = selected_policy.admit_execution(
+        data, selection, cases, log.read_text(errors="replace"), repo)
+    require(result.get("historical_pass_transferred", False) is False,
+            "supporting owner transferred a historical result")
+    return {**result, "tests": len(cases)}
 
 
 def main():
@@ -375,6 +557,7 @@ def main():
     parser.add_argument("--expected-revision", required=True)
     parser.add_argument("--job-result", required=True)
     parser.add_argument("--native-source-producer", action="store_true")
+    parser.add_argument("--native-source-layout", action="store_true")
     parser.add_argument("--hepta-root", type=Path)
     parser.add_argument("--native-archive", action="store_true")
     parser.add_argument("--native-elf-naming", action="store_true")
@@ -385,7 +568,8 @@ def main():
                                args.expected_revision, args.job_result, args.native_archive,
                                args.native_elf_naming, args.native_source_producer,
                                args.hepta_root.resolve(strict=True) if args.hepta_root else None,
-                               native_elf_shared=args.native_elf_shared), indent=2))
+                               native_elf_shared=args.native_elf_shared, complete_consumers=True,
+                               native_source_layout=args.native_source_layout), indent=2))
 
 
 if __name__ == "__main__":

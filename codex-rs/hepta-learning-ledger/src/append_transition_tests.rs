@@ -276,7 +276,7 @@ fn durable_retry_at_capacity_preserves_bytes_and_recovers() {
     assert_eq!(must(ledger.snapshot()), snapshot);
     drop(ledger);
 
-    let mut recovered = must(DurableLedger::recover(
+    let recovered = must(DurableLedger::recover(
         fixture.file(),
         binding,
         1,

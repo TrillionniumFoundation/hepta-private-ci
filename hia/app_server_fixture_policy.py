@@ -30,6 +30,16 @@ NATIVE_KERNEL_TESTS = (
 )
 
 
+OBJECTIVE_MEMORY_TURN_TESTS = (
+    "objective_turn::tests::actual_app_server_manager_installer_and_core_admission_reach_one_http_attempt",
+    "objective_turn::tests::actual_runtime_route_rejects_other_memory_owner_shadow_mode_and_duplicate_binding",
+    "objective_turn::tests::runtime_retirement_after_original_provider_claim_blocks_send_without_memory_fallback",
+    "objective_turn::tests::retained_thread_handle_cannot_bypass_actual_manager_removal",
+    "objective_turn::tests::actual_manager_removal_during_inner_final_guard_prevents_http_with_retained_arc",
+    "objective_turn::tests::actual_manager_removal_during_inner_body_observer_prevents_http_with_retained_arc",
+)
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -50,7 +60,8 @@ def command_arguments():
 
 def new_ids(native):
     names = COMMON_KERNEL_TESTS + (NATIVE_KERNEL_TESTS if native else ())
-    return sorted([PACKAGE, "thread_status::kernel::tests::" + name] for name in names)
+    return sorted([[PACKAGE, "thread_status::kernel::tests::" + name] for name in names]
+                  + [[PACKAGE, name] for name in OBJECTIVE_MEMORY_TURN_TESTS])
 
 
 def identities_sha256(identities):
@@ -62,10 +73,10 @@ def validate_selected(selected, native):
     additions = new_ids(native)
     require(selected == sorted(selected) and len({tuple(key) for key in selected}) == len(selected),
             "App selection contains duplicate or unsorted identities")
-    require(all(key in selected for key in additions), "new App reducer regression is missing")
+    require(all(key in selected for key in additions), "new App reducer or Objective Memory regression is missing")
     baseline = [key for key in selected if key not in additions]
     require(len(baseline) == BASELINE_COUNT and identities_sha256(baseline) == BASELINE_IDS_SHA256,
-            "App identities differ from the complete f46 baseline plus reviewed reducer tests")
+            "App identities differ from the complete f46 baseline plus reviewed reducer and Objective Memory tests")
     require([BINARY, PARENT] in selected, "real isolated App parent is missing")
     return additions
 

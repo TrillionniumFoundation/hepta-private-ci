@@ -2,6 +2,21 @@ use super::*;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 
+pub(super) fn journal_bytes(mut file: &File) -> std::io::Result<Vec<u8>> {
+    use std::io::Read;
+    use std::io::Seek;
+    use std::io::SeekFrom;
+
+    // Use the original owner handle so Windows keeps the exclusive lease
+    // throughout byte comparison. Restore the cursor used by the writer.
+    let offset = file.stream_position()?;
+    file.rewind()?;
+    let mut bytes = Vec::new();
+    let result = file.read_to_end(&mut bytes);
+    file.seek(SeekFrom::Start(offset))?;
+    result.map(|_| bytes)
+}
+
 fn path(label: &str) -> PathBuf {
     let nonce = SystemTime::now()
         .duration_since(UNIX_EPOCH)

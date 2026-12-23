@@ -20,6 +20,7 @@ import tempfile
 import native_archive_backend as archive_backend
 import native_elf_naming_backend as naming_backend
 import native_elf_shared_backend as shared_backend
+import native_source_layout_backend as layout_backend
 
 
 ROOT = Path(__file__).resolve().parent
@@ -219,7 +220,11 @@ def main():
                         help="explicit HIA ELF naming selection; independent of producer and archive")
     parser.add_argument("--native-elf-shared", type=Path,
                         help="explicit repository HIA shared linker; independent of producer, archive and naming")
+    parser.add_argument("--native-source-layout", type=Path,
+                        help="explicit HIA source-package layout; requires native producer and ELF naming")
     args = parser.parse_args()
+    if args.native_source_layout and (not args.native_source_producer or not args.native_elf_naming):
+        parser.error("native source layout requires explicit native source producer and ELF naming")
     if args.seed_only and (args.native_archive or args.native_elf_naming or args.native_elf_shared):
         parser.error("native archive/ELF naming/shared linking requires the actual native B1/B2/B3 build")
     lock_path = ROOT / "toolchain.json"
@@ -336,6 +341,13 @@ def main():
             selfhost_object_source, entry_profile, text_section, archive_member) if args.native_elf_shared else None
         if shared_engine is not None:
             source_inputs.update(shared_engine.inputs)
+        layout_engine = layout_backend.NativeSourceLayout(
+            ROOT, args.native_source_layout, hepta, lock, assemble_program,
+            selfhost_object_source, entry_profile, invoke, text_section) if args.native_source_layout else None
+        if layout_engine is not None:
+            layout_engine.bootstrap(output, compiler, compile_stage, inspect_selfhost_object)
+            source_inputs.update(layout_engine.inputs)
+            record["source_package_framing"] = layout_backend.MODE
         component_compile = compile_stage
         if args.native_source_producer:
             import native_source_producer as producer
@@ -357,11 +369,18 @@ def main():
                 prepared[naming_backend.AUXILIARY] = naming_engine.prepared
             if shared_engine is not None:
                 prepared[shared_backend.AUXILIARY] = shared_engine.prepared
+            if layout_engine is not None:
+                prepared[layout_backend.AUXILIARY] = layout_engine.prepared
             component_compile, receipt_sha, producer_inputs = producer.compile_components(
                 args.native_source_producer, compiler, prepared, output,
-                text_builder=naming_engine.remainders if naming_engine is not None else None)
+                text_builder=naming_engine.remainders if naming_engine is not None else None,
+                source_framer=layout_engine)
             record["native_producer_receipt_sha256"] = receipt_sha
             source_inputs.update(producer_inputs)
+            if layout_engine is not None:
+                layout_engine.accept_batch(output, compiler, component_compile, receipt_sha)
+                record["native_source_layout_recipe_sha256"] = layout_engine.recipe_sha256
+                source_inputs.update(layout_engine.inputs)
         if archive_engine is not None:
             archive_engine.build(output, compiler, component_compile, inspect_selfhost_object,
                                  record["build_mode"], record.get("native_producer_receipt_sha256"))
@@ -507,6 +526,9 @@ def main():
             record["native_elf_shared_receipt_sha256"] = shared_engine.finish(lock["modules"])
             record["native_elf_shared_module_count"] = len(shared_engine.rows)
             source_inputs.update(shared_engine.inputs)
+        if layout_engine is not None:
+            record["native_source_layout_receipt_sha256"] = layout_engine.finish()
+            source_inputs.update(layout_engine.inputs)
         if git(hepta, "rev-parse", "HEAD") != lock["revision"] or git(hepta, "status", "--porcelain"):
             raise RuntimeError("Hepta checkout changed during build")
         if (lock_path.read_bytes() != lock_bytes or driver_path.read_bytes() != driver_bytes

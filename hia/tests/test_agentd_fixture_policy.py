@@ -9,10 +9,12 @@ import subprocess
 import tempfile
 import tomllib
 import unittest
+from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
 import test_validate as fixture
 import agentd_fixture_policy as policy
+import runtime_test_support as runtime
 
 
 class AgentdProfileTests(unittest.TestCase):
@@ -28,7 +30,7 @@ class AgentdProfileTests(unittest.TestCase):
         shutil.copyfile(repository / "codex-rs/hepta-agentd/Cargo.toml",
                         self.root / "codex-rs/hepta-agentd/Cargo.toml")
         common = {*policy.REQUIRED, *policy.READ_ONLY, *policy.QUALIFICATION,
-                  policy.CHILD, *policy.EXTERNAL, (policy.PACKAGE, "ordinary_owner_case")}
+                  policy.CHILD, policy.SAME_DOMAIN_CHILD, *policy.EXTERNAL, (policy.PACKAGE, "ordinary_owner_case")}
         self.data, self.paths = {}, {}
         for profile in policy.PROFILES:
             keys = set(common)
@@ -36,7 +38,7 @@ class AgentdProfileTests(unittest.TestCase):
                 keys.update(policy.PRODUCTION)
             else:
                 keys.add((policy.PACKAGE, profile.replace("-", "_") + "_cfg_case"))
-            ignored = {policy.CHILD, *policy.EXTERNAL, policy.HISTORY,
+            ignored = {policy.CHILD, policy.SAME_DOMAIN_CHILD, *policy.EXTERNAL, policy.HISTORY,
                        *(policy.READ_ONLY if profile == "qualification" else policy.QUALIFICATION)}
             suites = {}
             for binary, name in sorted(keys):
@@ -80,14 +82,16 @@ class AgentdProfileTests(unittest.TestCase):
         selected = plan["profiles"]
         self.assertIn(list(policy.HISTORY), selected["production"]["selected_test_ids"])
         self.assertIn(list(policy.PARENT), selected["production"]["selected_test_ids"])
-        self.assertEqual([selected[p]["selected_test_count"] for p in policy.PROFILES], [7, 3, 3])
+        self.assertIn(list(policy.SAME_DOMAIN_PARENT), selected["production"]["selected_test_ids"])
+        self.assertNotIn(list(policy.SAME_DOMAIN_CHILD), plan["offline_test_ids"])
+        self.assertEqual([selected[p]["selected_test_count"] for p in policy.PROFILES], [9, 3, 3])
         for key in policy.READ_ONLY:
             self.assertIn(list(key), selected["read-only"]["selected_test_ids"])
         for key in policy.QUALIFICATION:
             self.assertIn(list(key), selected["qualification"]["selected_test_ids"])
         results = {p: self.result(row) for p, row in selected.items()}
         report = policy.admit_coverage(self.root, plan, results)
-        self.assertEqual(report["executed_test_count"], 13)
+        self.assertEqual(report["executed_test_count"], 15)
         self.assertEqual(report["excluded_test_ids"], policy.excluded_ids())
         self.assertIs(report["whole_product_qualified"], False)
         self.assertTrue(all(row["qualified"] is False for row in report["provider_obligations"]))
@@ -145,7 +149,7 @@ class AgentdProfileTests(unittest.TestCase):
         original = copy.deepcopy(self.data)
         for profile in policy.PROFILES:
             for key in (*policy.REQUIRED, *policy.READ_ONLY, *policy.QUALIFICATION,
-                        policy.CHILD, *policy.EXTERNAL,
+                        policy.CHILD, policy.SAME_DOMAIN_CHILD, *policy.EXTERNAL,
                         *(policy.PRODUCTION if profile == "production" else ())):
                 with self.subTest(profile=profile, key=key):
                     self.data = copy.deepcopy(original)
@@ -196,7 +200,7 @@ class AgentdProfileTests(unittest.TestCase):
     def test_profile_ignore_semantics_cannot_be_substituted(self):
         original = copy.deepcopy(self.data)
         for profile in policy.PROFILES:
-            for key in (policy.CHILD, *policy.EXTERNAL, policy.HISTORY,
+            for key in (policy.CHILD, policy.SAME_DOMAIN_CHILD, *policy.EXTERNAL, policy.HISTORY,
                         *policy.READ_ONLY, *policy.QUALIFICATION):
                 with self.subTest(profile=profile, key=key):
                     self.data = copy.deepcopy(original)
@@ -222,6 +226,7 @@ class AgentdProfileTests(unittest.TestCase):
         for selection in self.plan()["profiles"].values():
             keys = selection["selected_test_ids"]
             for changed in (keys[:-1], keys + [keys[0]], keys + [list(policy.CHILD)],
+                            keys + [list(policy.SAME_DOMAIN_CHILD)],
                             keys + [[policy.PACKAGE, "unlisted_case"]]):
                 with self.assertRaisesRegex(ValueError, "JUnit cases differ"):
                     self.result(selection, changed)
@@ -364,7 +369,8 @@ class AgentdProfileTests(unittest.TestCase):
             if package != policy.PACKAGE:
                 optional = ", optional=true" if package == "codex-utils-hia-native" else ""
                 cargo += f'{package}={{path="../{relative}"{optional}}}\n'
-        for binary in ("optional_module_restart", "cognitive_product_e2e", "terminal_cell_owner", "cfg_empty"):
+        for binary in ("optional_module_restart", "cognitive_product_e2e", "terminal_cell_owner",
+                       "native_retrieval_terminal_capture_durable", "cfg_empty"):
             cargo += f'[[test]]\nname="{binary}"\npath="fixture/{binary}.rs"\n'
         (crate / "Cargo.toml").write_text(cargo)
         (crate / "fixture").mkdir()
@@ -373,6 +379,20 @@ class AgentdProfileTests(unittest.TestCase):
             'cfg!(feature="production-cognitive-write"), '
             'cfg!(feature="qualification-cognitive-write")); }\n')
         (crate / "fixture/cfg_empty.rs").write_text("// A compiled target with no cases.\n")
+        (crate / "fixture/native_retrieval_terminal_capture_durable.rs").write_text(
+            '#[test] fn ' + policy.RETRIEVAL_CAPTURE[1] +
+            '() { assert_eq!(cfg!(feature="hia-native"), '
+            'std::env::var("HIA_FIXTURE_NATIVE").unwrap()=="1"); }\n'
+            'mod same_domain_candidate_loop {\n'
+            '#[test] #[ignore] fn cold_child_reopens_admitted_host_and_revalidates_original_selection() { '
+            'assert_eq!(std::env::var("HIA_FIXTURE_SAME_DOMAIN_CHILD").unwrap(), "1"); '
+            'assert_eq!(cfg!(feature="hia-native"), std::env::var("HIA_FIXTURE_NATIVE").unwrap()=="1"); }\n'
+            '#[test] fn same_query_memory_choices_reach_physical_learning_actual_evaluation_and_cold_selected_rank() { '
+            'assert!(std::process::Command::new(std::env::current_exe().unwrap())'
+            '.args(["--ignored", "--exact", '
+            '"same_domain_candidate_loop::cold_child_reopens_admitted_host_and_revalidates_original_selection"])'
+            '.env("HIA_FIXTURE_SAME_DOMAIN_CHILD", "1").status().unwrap().success()); }\n'
+            '}\n')
         (crate / "fixture/lib.rs").write_text('''
 #[cfg(test)] mod cognitive_context { mod core { mod tests {
 #[test] fn context_reads_real_owner_content_and_removes_committed_tombstones() {}
@@ -453,6 +473,50 @@ fn source_built_cli() {
                        stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         evidence = tempfile.TemporaryDirectory(prefix="hia-agentd-runtime-")
         self.addCleanup(evidence.cleanup)
+        def prepare_harness_cli(run, repo, native, environment, dependencies):
+            # Keep real compilation, feature selection, artifact retention and
+            # CLI input admission without inventing a native policy receipt for
+            # the zero-dependency fixture.
+            environment = dict(environment)
+            for name in (runtime.CLI_ENVIRONMENT, "RUSTC_WRAPPER",
+                         "RUSTC_WORKSPACE_WRAPPER", "CODEX_HIA_SIMILAR_POLICY_CONFIG"):
+                environment.pop(name, None)
+            mode = "native" if native else "default"
+            snapshot = run.output / "agentd-codex" / mode / "codex"
+
+            def admit(item):
+                result = runtime.bind_codex_cli(
+                    repo, Path(item["stdout"]), Path(environment["CARGO_TARGET_DIR"]),
+                    native, snapshot)
+                return {**result, "qualification_scope": "zero-dependency-nextest-harness",
+                        "native_policy_qualified": False}
+
+            built = run.stage(mode + "-agentd-codex-build", runtime.codex_cli_command(native),
+                              cwd=repo / "codex-rs", env=environment,
+                              depends=dependencies, check=admit)
+            if built["status"] == "passed":
+                environment[runtime.CLI_ENVIRONMENT] = built["result"]["executable"]
+                run.summary["external_artifact_hashes"].update(built["result"]["input_hashes"])
+            return environment, built
+
+        support = fixture.validate.agentd_test_support
+        native_cli_cargo_log = support.native_cli_cargo_log
+
+        def harness_native_cli_cargo_log(cli):
+            # This zero-dependency fixture has no native policy qualification.
+            # Production still rejects it; only this test supplies its real log.
+            self.assertEqual(cli["result"]["qualification_scope"],
+                             "zero-dependency-nextest-harness")
+            self.assertIs(cli["result"]["native_policy_qualified"], False)
+            self.assertEqual(cli["result"]["mode"], "native")
+            self.assertIn("hia-native", cli["result"]["features"])
+            with self.assertRaisesRegex(KeyError, "native_policy"):
+                native_cli_cargo_log(cli)
+            cargo_log = Path(cli["stdout"])
+            self.assertEqual(support.file_record(cargo_log)["sha256"],
+                             cli["result"]["input_hashes"][str(cargo_log)])
+            return cargo_log
+
         for native in (False, True):
             output = Path(evidence.name) / ("native" if native else "default")
             output.mkdir()
@@ -462,18 +526,26 @@ fn source_built_cli() {
             environment = {**os.environ, "CARGO_TERM_COLOR": "always",
                            "HIA_FIXTURE_NATIVE": "1" if native else "0",
                            "HEPTA_COGNITIVE_TEST_CODEX_EXE": "/unrecorded/cli-must-not-be-used"}
-            fixture.validate.owner_tests(run, self.root, [{"package": policy.PACKAGE}],
-                                         native, config, environment, ())
+            with (patch.object(fixture.validate, "prepare_codex_cli", prepare_harness_cli),
+                  patch.object(support, "native_cli_cargo_log", side_effect=harness_native_cli_cargo_log)
+                  as harness_log):
+                fixture.validate.owner_tests(run, self.root, [{"package": policy.PACKAGE}],
+                                             native, config, environment, ())
+            self.assertEqual(harness_log.call_count, len(policy.PROFILES) if native else 0)
             failures = [{"name": item["name"], "error": item.get("error"),
                          "stderr": Path(item["stderr"]).read_text()[-4000:] if "stderr" in item else ""}
                         for item in run.summary["stages"] if item["status"] == "failed"]
             self.assertEqual(run.finish(), 0, failures)
             coverage = run.summary["stages"][-1]["result"]
-            self.assertEqual(coverage["executed_test_count"], 13)
+            self.assertEqual(coverage["executed_test_count"], 15)
             self.assertEqual(coverage["excluded_test_ids"], policy.excluded_ids())
             self.assertIs(coverage["whole_product_qualified"], False)
             built = next(row for row in run.summary["stages"] if row["name"].endswith("-agentd-codex-build"))
             self.assertEqual("hia-native" in built["result"]["features"], native)
+            self.assertEqual(built["result"]["qualification_scope"],
+                             "zero-dependency-nextest-harness")
+            self.assertIs(built["result"]["native_policy_qualified"], False)
+            self.assertNotIn("native_policy", built["result"])
             self.assertIn(built["result"]["executable"], run.summary["external_artifact_hashes"])
             production = next(row for row in run.summary["stages"]
                               if row["name"].endswith(policy.PACKAGE + "-production"))

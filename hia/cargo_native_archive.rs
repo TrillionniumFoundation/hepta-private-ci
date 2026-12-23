@@ -36,7 +36,11 @@ fn hia_parse_link<'a>(raw: &'a [u8], prefix: &str, fixed: &[&'static str]) -> Hi
         "canonical link receipt"
     );
     let text = std::str::from_utf8(raw).unwrap_or_else(|_| panic!("link receipt UTF8"));
-    let lines: Vec<_> = text.strip_suffix('\n').unwrap().split('\n').collect();
+    let lines: Vec<_> = text
+        .strip_suffix('\n')
+        .unwrap_or_else(|| panic!("canonical link receipt newline"))
+        .split('\n')
+        .collect();
     let legacy = format!("{prefix}.v1");
     let producer = format!("{prefix}.v2");
     let archive = format!("{prefix}.v3");

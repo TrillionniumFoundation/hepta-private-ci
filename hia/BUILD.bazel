@@ -206,3 +206,74 @@ filegroup(
     ],
     visibility = ["//codex-rs/hepta-infer-core:__pkg__"],
 )
+
+filegroup(
+    name = "native_dispatch_admission_original_fixture",
+    srcs = [
+        "tests/fixtures/native_dispatch_admission/original_helpers.rs.txt",
+        "tests/fixtures/native_dispatch_admission/original_validator.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-infer-core:__pkg__"],
+)
+
+filegroup(
+    name = "native_event_admission_original_fixture",
+    srcs = [
+        "tests/fixtures/native_event_admission/original_helpers.rs.txt",
+        "tests/fixtures/native_event_admission/original_validators.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-infer-core:__pkg__"],
+)
+
+filegroup(
+    name = "native_observation_admission_original_fixture",
+    srcs = [
+        "tests/fixtures/native_observation_admission/original_apply_observation.rs.txt",
+        "tests/fixtures/native_observation_admission/original_helpers.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-infer-core:__pkg__"],
+)
+
+filegroup(
+    name = "knowledge_query_rules_original_fixture",
+    srcs = ["tests/fixtures/knowledge_query_rules/original_functions.rs.txt"],
+    visibility = ["//codex-rs/hepta-kg:__pkg__"],
+)
+
+filegroup(
+    name = "ndu_recursive_original_fixture",
+    srcs = [
+        "tests/fixtures/ndu_recursive/original_evaluate.rs.txt",
+        "tests/fixtures/ndu_recursive/original_mul.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-ndu:__pkg__"],
+)
+
+filegroup(
+    name = "memory_recall_decision_original_fixture",
+    srcs = [
+        "tests/fixtures/memory_recall_decision/memory_contracts.rs.txt",
+        "tests/fixtures/memory_recall_decision/original.json",
+        "tests/fixtures/memory_recall_decision/recall.rs.txt",
+        "tests/fixtures/memory_recall_decision/recall_original.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-memory:__pkg__"],
+)
+
+filegroup(
+    name = "memory_engram_sparse_select_reference_fixture",
+    srcs = ["tests/fixtures/memory_engram_sparse_select/reference.rs"],
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "prompt_portfolio_step_optimizer_original_fixture",
+    srcs = ["tests/fixtures/prompt_portfolio_step/optimizer.rs.txt"],
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "prompt_portfolio_step_fixed_original_fixture",
+    srcs = ["tests/fixtures/prompt_portfolio_step/fixed.rs.txt"],
+    visibility = ["//visibility:public"],
+)

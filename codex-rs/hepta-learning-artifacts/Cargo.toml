@@ -15,9 +15,12 @@ workspace = true
 
 [features]
 default = []
-hia-native = ["dep:codex-utils-hia-native", "codex-utils-hia-native/artifact-registry-decision"]
+hia-native = ["dep:codex-utils-hia-native", "codex-utils-hia-native/artifact-registry-decision", "codex-hepta-types/hia-native", "codex-utils-hia-native/artifact-lifecycle", "codex-hepta-cell-roles/hia-native", "codex-hepta-intuition/hia-native", "codex-hepta-memory-retrieval/hia-native"]
 
 [dependencies]
+codex-hepta-cell-roles = { path = "../hepta-cell-roles" }
+codex-hepta-intuition = { path = "../hepta-intuition" }
+codex-hepta-memory-retrieval = { path = "../hepta-memory-retrieval" }
 codex-utils-hia-native = { workspace = true, optional = true }
 codex-hepta-types = { path = "../hepta-types" }
 ed25519-dalek = { workspace = true }

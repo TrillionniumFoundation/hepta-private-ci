@@ -48,6 +48,22 @@ impl AgentdState {
         spawn_generation: u64,
         method: crate::AgentdMethod,
     ) -> Result<AgentdResponse, AgentdError> {
+        self.response_with_retrieval_context(
+            request_id,
+            spawn_generation,
+            method,
+            self.cognitive_retrieval_context.get(),
+        )
+        .await
+    }
+
+    pub(crate) async fn response_with_retrieval_context(
+        &self,
+        request_id: u64,
+        spawn_generation: u64,
+        method: crate::AgentdMethod,
+        current_retrieval: Option<&std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
+    ) -> Result<AgentdResponse, AgentdError> {
         if spawn_generation != self.identity.spawn_generation {
             return Err(AgentdError::GenerationFenced(format!(
                 "request spawn generation {spawn_generation} does not match {}",
@@ -83,6 +99,10 @@ impl AgentdState {
         // not gate core Agent readiness. The required cognitive owner is
         // represented by critical_stores_ready, which is frozen only after
         // owner-local startup completes under the generation fence.
+        let wants_retrieval_selector = matches!(
+            &method,
+            crate::AgentdMethod::CognitiveContextAcknowledgeV1 { .. }
+        );
         let payload = match method {
             crate::AgentdMethod::Capabilities => {
                 let mut capabilities = vec![
@@ -127,6 +147,26 @@ impl AgentdState {
                         .map_err(AgentdError::Protocol)?,
                     );
                 }
+                if self.objective_input_owner.get().is_some() {
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            crate::OBJECTIVE_MEMORY_CANDIDATES_CAPABILITY_V1,
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                    if self.objective_runtime.get().is_some() && cognitive.is_some() {
+                        capabilities.push(
+                            crate::AgentdCapability::new(
+                                crate::OBJECTIVE_MEMORY_SUBMIT_CAPABILITY_V1,
+                                /*major*/ 1,
+                                /*minor*/ 0,
+                            )
+                            .map_err(AgentdError::Protocol)?,
+                        );
+                    }
+                }
                 capabilities.push(
                     crate::AgentdCapability::new(
                         crate::COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY,
@@ -135,6 +175,16 @@ impl AgentdState {
                     )
                     .map_err(AgentdError::Protocol)?,
                 );
+                if self.cognitive_retrieval_learning.get().is_some() {
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            crate::COGNITIVE_RETRIEVAL_OWNER_SELECTOR_CAPABILITY,
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                }
                 capabilities.push(
                     crate::AgentdCapability::new(
                         crate::AGENTD_RUN_LIFECYCLE_CAPABILITY_ID,
@@ -258,6 +308,44 @@ impl AgentdState {
                     })
                 }
             }
+            crate::AgentdMethod::ObjectiveSubmitWithCandidatesV1 { request, memory } => {
+                require_cognitive_control_ready(
+                    lifecycle,
+                    app_server_ready,
+                    critical_stores_ready,
+                    revocation_ready,
+                    required_ports_ready,
+                    admission_open,
+                    fenced,
+                )?;
+                let Some(store) = cognitive else {
+                    return self.response_with_payload(
+                        request_id,
+                        current_generation,
+                        cognitive_control_unavailable(),
+                    );
+                };
+                let Some(host) = self.objective_runtime.get() else {
+                    return self.response_with_payload(
+                        request_id,
+                        current_generation,
+                        AgentdPayload::Error {
+                            code: "objective_unavailable".to_string(),
+                            message: "no owner objective profile is configured".to_string(),
+                        },
+                    );
+                };
+                return self
+                    .submit_objective_candidates_response(
+                        request_id,
+                        current_generation,
+                        host,
+                        &store,
+                        request,
+                        memory,
+                    )
+                    .await;
+            }
             crate::AgentdMethod::ObjectiveStart { request } => {
                 let Some(host) = self.objective_runtime.get() else {
                     return self.response_with_payload(
@@ -305,6 +393,47 @@ impl AgentdState {
                     crate::evidence_host::verify(self, request).await?,
                 )
             }
+            crate::AgentdMethod::CognitiveCandidatesForObjectiveV1 {
+                objective_id,
+                objective_revision,
+                publication_digest,
+                query,
+                limit,
+            } => {
+                require_cognitive_control_ready(
+                    lifecycle,
+                    app_server_ready,
+                    critical_stores_ready,
+                    revocation_ready,
+                    required_ports_ready,
+                    admission_open,
+                    fenced,
+                )?;
+                let Some(store) = cognitive else {
+                    return self.response_with_payload(
+                        request_id,
+                        current_generation,
+                        cognitive_control_unavailable(),
+                    );
+                };
+                return self
+                    .objective_candidates_response(
+                        request_id,
+                        &store,
+                        &objective_id,
+                        objective_revision,
+                        publication_digest.as_deref(),
+                        &query,
+                        limit,
+                    )
+                    .await;
+            }
+            crate::AgentdMethod::CognitiveContextForRunV1 { .. }
+            | crate::AgentdMethod::CognitiveContextAcknowledgeForRunV1 { .. } => {
+                return Err(AgentdError::Protocol(
+                    "run-bound Memory requests require the original control owner".to_string(),
+                ));
+            }
             crate::AgentdMethod::CognitiveContext { query, limit } => {
                 require_cognitive_control_ready(
                     lifecycle,
@@ -324,7 +453,7 @@ impl AgentdState {
                 };
                 // The model and context plan bind to the body that was launched.
                 // Current lifecycle authority remains fenced before and after I/O.
-                let result = crate::cognitive_context::read_with_retrieval_context_and_learning(
+                let result = crate::cognitive_context::prepare_with_retrieval_context_and_learning(
                     &self.context_plans,
                     &store,
                     &self.identity.agent_id,
@@ -332,9 +461,17 @@ impl AgentdState {
                     &query,
                     limit,
                     self.cognitive_ranker.get(),
-                    self.cognitive_retrieval_context.get(),
+                    current_retrieval,
                     self.cognitive_retrieval_learning.get(),
                     Some(request_id),
+                )
+                .await;
+                let result = crate::cognitive_request_context::revalidate_after(
+                    result,
+                    current_retrieval,
+                    &store,
+                    &self.identity.agent_id,
+                    self.identity.spawn_generation,
                 )
                 .await;
                 self.refresh_generation()?;
@@ -350,6 +487,11 @@ impl AgentdState {
                         runtime.fenced,
                     )?;
                 }
+                // Read preparation has performed no Ledger append. Only this
+                // dispatcher, after its original generation/readiness fences,
+                // admits the response lease that a later consumer may ACK.
+                let result = result
+                    .map(crate::cognitive_context::PreparedCognitiveContextPublication::publish);
                 match result {
                     Ok(snapshot) => AgentdPayload::CognitiveContext(snapshot),
                     Err(CognitiveContextError::Store(error)) => {
@@ -368,6 +510,9 @@ impl AgentdState {
                         message: "selected ranker is unavailable; explicit reload required"
                             .to_string(),
                     },
+                    Err(CognitiveContextError::ProductionAuthority(error)) => {
+                        return Err(error.into());
+                    }
                     Err(CognitiveContextError::RetrievalContextUnavailable) => {
                         AgentdPayload::Error {
                             code: "cognitive_retrieval_context_unavailable".to_string(),
@@ -382,7 +527,64 @@ impl AgentdState {
                     }
                 }
             }
+            crate::AgentdMethod::CognitiveRetrievalAssignmentCurrentV1 { selector } => {
+                require_cognitive_control_ready(
+                    lifecycle,
+                    app_server_ready,
+                    critical_stores_ready,
+                    revocation_ready,
+                    required_ports_ready,
+                    admission_open,
+                    fenced,
+                )?;
+                let Some(sink) = self.cognitive_retrieval_learning.get().cloned() else {
+                    return self.response_with_payload(
+                        request_id,
+                        current_generation,
+                        AgentdPayload::Error {
+                            code: "cognitive_retrieval_selector_unavailable".to_string(),
+                            message: "this Agent has no configured retrieval Ledger owner"
+                                .to_string(),
+                        },
+                    );
+                };
+                let owner = self.identity.agent_id.clone();
+                let observed = tokio::task::spawn_blocking(move || {
+                    sink.current_assignment_selector(&owner, &selector)
+                })
+                .await;
+                self.refresh_generation()?;
+                {
+                    let runtime = self.runtime.lock().map_err(poisoned_state)?;
+                    require_cognitive_control_ready(
+                        runtime.lifecycle,
+                        runtime.app_server_ready,
+                        runtime.critical_stores_ready,
+                        runtime.revocation_ready,
+                        runtime.required_ports_ready,
+                        runtime.admission_open,
+                        runtime.fenced,
+                    )?;
+                }
+                match observed {
+                    Ok(Ok(observed)) => {
+                        AgentdPayload::CognitiveRetrievalAssignmentCurrentV1(observed)
+                    }
+                    _ => AgentdPayload::Error {
+                        code: "cognitive_retrieval_selector_unavailable".to_string(),
+                        message: "the original active witnessed assignment is unavailable"
+                            .to_string(),
+                    },
+                }
+            }
             crate::AgentdMethod::CognitiveContextRevalidate {
+                snapshot_digest,
+                read_digest,
+                omitted_records,
+                items,
+                plan,
+            }
+            | crate::AgentdMethod::CognitiveContextAcknowledgeV1 {
                 snapshot_digest,
                 read_digest,
                 omitted_records,
@@ -405,7 +607,7 @@ impl AgentdState {
                         cognitive_control_unavailable(),
                     );
                 };
-                let result = crate::cognitive_context::revalidate_with_retrieval_context(
+                let result = crate::cognitive_context::prepare_revalidation_with_retrieval_context(
                     &self.context_plans,
                     store.as_ref(),
                     &self.identity.agent_id,
@@ -416,7 +618,44 @@ impl AgentdState {
                     plan.as_ref(),
                     self.cognitive_ranker.get(),
                     self.identity.spawn_generation,
-                    self.cognitive_retrieval_context.get(),
+                    current_retrieval,
+                )
+                .await;
+                let result = crate::cognitive_request_context::revalidate_after(
+                    result,
+                    current_retrieval,
+                    &store,
+                    &self.identity.agent_id,
+                    self.identity.spawn_generation,
+                )
+                .await;
+                self.refresh_generation()?;
+                {
+                    let runtime = self.runtime.lock().map_err(poisoned_state)?;
+                    require_cognitive_control_ready(
+                        runtime.lifecycle,
+                        runtime.app_server_ready,
+                        runtime.critical_stores_ready,
+                        runtime.revocation_ready,
+                        runtime.required_ports_ready,
+                        runtime.admission_open,
+                        runtime.fenced,
+                    )?;
+                }
+                // The exact-response ACK has passed both owner and serving
+                // generation fences. Its durable exposure is historical fact;
+                // final use still needs fresh fences after the Ledger I/O.
+                // Physical model use is proved by the inference journal.
+                let result = match result {
+                    Ok(prepared) => prepared.acknowledge_with_selector().await,
+                    Err(error) => Err(error),
+                };
+                let result = crate::cognitive_request_context::revalidate_after(
+                    result,
+                    current_retrieval,
+                    &store,
+                    &self.identity.agent_id,
+                    self.identity.spawn_generation,
                 )
                 .await;
                 self.refresh_generation()?;
@@ -433,7 +672,13 @@ impl AgentdState {
                     )?;
                 }
                 match result {
-                    Ok(revalidation) => AgentdPayload::CognitiveContextRevalidated(revalidation),
+                    Ok(acknowledgment) => {
+                        if wants_retrieval_selector {
+                            AgentdPayload::CognitiveContextAcknowledgedV1(acknowledgment)
+                        } else {
+                            AgentdPayload::CognitiveContextRevalidated(acknowledgment.revalidation)
+                        }
+                    }
                     Err(CognitiveContextError::Store(error)) => {
                         return self.cognitive_error_response(
                             request_id,
@@ -455,6 +700,9 @@ impl AgentdState {
                                     .to_string(),
                             },
                         );
+                    }
+                    Err(CognitiveContextError::ProductionAuthority(error)) => {
+                        return Err(error.into());
                     }
                     Err(CognitiveContextError::RetrievalContextUnavailable) => {
                         AgentdPayload::Error {
@@ -1073,7 +1321,7 @@ impl AgentdState {
         }
     }
 
-    fn response_with_payload(
+    pub(super) fn response_with_payload(
         &self,
         request_id: u64,
         current_generation: u64,
@@ -1089,7 +1337,7 @@ impl AgentdState {
         })
     }
 
-    fn cognitive_error_response(
+    pub(super) fn cognitive_error_response(
         &self,
         request_id: u64,
         current_generation: u64,
@@ -1202,7 +1450,7 @@ fn cognitive_control_unavailable() -> AgentdPayload {
     }
 }
 
-fn require_cognitive_control_ready(
+pub(super) fn require_cognitive_control_ready(
     lifecycle: AgentLifecycle,
     app_server_ready: bool,
     critical_stores_ready: bool,

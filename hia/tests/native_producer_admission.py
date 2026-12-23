@@ -12,6 +12,7 @@ from native_archive_admission import fixture_inputs as archive_fixture_inputs
 from native_archive_backend import AUXILIARY, MODE as ARCHIVE_MODE, SCHEMA as ARCHIVE_SCHEMA, LEGACY as ARCHIVE_LEGACY
 from native_elf_naming_backend import AUXILIARY as NAMING_AUXILIARY, MODE as NAMING_MODE, SCHEMA as NAMING_SCHEMA, LEGACY as NAMING_LEGACY
 from native_elf_shared_backend import AUXILIARY as SHARED_AUXILIARY, MODE as SHARED_MODE, SCHEMA as SHARED_SCHEMA
+from native_source_layout_backend import AUXILIARY as LAYOUT_AUXILIARY, MODE as LAYOUT_MODE
 
 
 def require(value, message):
@@ -56,7 +57,19 @@ def admit(directory, build, source_root=HIA):
     selected = directory / "native-producer"
     receipt = json.loads(bind(selected / "producer-receipt.json", build["native_producer_receipt_sha256"]))
     native_launcher = build["object_naming"] == NAMING_MODE
-    fixed = {"schema": "codex.hia.native-source-producer.v4" if native_launcher else "codex.hia.native-source-producer.v2", "status": "built",
+    native_layout = "source_package_framing" in build
+    if native_layout:
+        require(build["source_package_framing"] == LAYOUT_MODE and native_launcher and
+                receipt.get("source_package_framing") == LAYOUT_MODE and
+                receipt.get("legacy_package_called") is False,
+                "explicit native source layout selection differs")
+    else:
+        require(not any(k == "source_package_framing" or k.startswith("source_layout_") or
+                        k == "legacy_package_called" for k in receipt),
+                "legacy source producer claims native layout evidence")
+    fixed = {"schema": ("codex.hia.native-source-producer.v6" if native_layout else
+                        "codex.hia.native-source-producer.v5" if native_launcher else
+                        "codex.hia.native-source-producer.v2"), "status": "built",
              "build_mode": MODE, "compiler_sha256": build["compiler_sha256"],
              "budget_profile": PROFILE, "limits": LIMITS, "returncode": 0,
              "stderr_bytes": 0, "seals": 15, "inputs_unchanged": True,
@@ -103,6 +116,8 @@ def admit(directory, build, source_root=HIA):
         names = [*names, NAMING_AUXILIARY]
     if build["schema"] == SHARED_SCHEMA:
         names = [*names, SHARED_AUXILIARY]
+    if native_layout:
+        names = [*names, LAYOUT_AUXILIARY]
     require(set(receipt["sources"]) == set(receipt["objects"]) == set(names) and
             set(requests) == {n + ".hepta" for n in names} and
             set(results) == {n + suffix for n in names for suffix in (".hepta", ".hepta.bin")},
@@ -112,6 +127,7 @@ def admit(directory, build, source_root=HIA):
             AUXILIARY: "experimental/native_archive/archive_emit.hepta",
             NAMING_AUXILIARY: "experimental/native_elf_naming/normalize.hepta",
             SHARED_AUXILIARY: "experimental/native_elf_shared_stream/link_shared_stream.hepta",
+            LAYOUT_AUXILIARY: "experimental/native_source_package_layout/layout.hepta",
         }
         source_path = auxiliary_sources.get(name, name + ".hepta")
         source = (source_root / source_path).read_bytes()
@@ -124,6 +140,10 @@ def admit(directory, build, source_root=HIA):
                 raw == results[name + ".hepta.bin"] and len(raw) == receipt["objects"][name]["bytes"],
                 "actual native batch source/object differs: " + name)
     if native_launcher:
+        require(receipt.get("startup_object_backend") == "native-hia-elf-remainders-v1"
+                and receipt.get("runtime_startup_assembler") is False
+                and receipt.get("startup_commands") == [],
+                "native startup object backend or assembler route differs")
         require(receipt.get("entry_packing_backend") == "native-hia-producer-entry-window-v1" and
                 type(receipt.get("entry_packing_recipe_sha256")) is str and
                 len(receipt["entry_packing_recipe_sha256"]) == 64 and
@@ -134,9 +154,13 @@ def admit(directory, build, source_root=HIA):
         primary = decode(bind(source_root / "native_elf_naming.selection.json", parent["naming_selection_sha256"]))
         inputs.update(admit_remainders(directory, build, parent, primary, source_root))
     else:
-        require(all(key not in receipt for key in ("startup_text_backend", "launcher_text_recipe_sha256",
+        require(all(key not in receipt for key in ("startup_object_backend", "budget_object_recipe_sha256", "budget_object_sha256", "runtime_startup_assembler",
+                                                   "startup_text_backend", "launcher_text_recipe_sha256",
                                                    "entry_packing_backend", "entry_packing_recipe_sha256")),
                 "legacy producer claims native launcher evidence")
+    if native_layout:
+        from native_source_layout_admission import admit as admit_layout
+        inputs.update(admit_layout(directory, build, receipt, source_root))
     return inputs
 
 
@@ -161,4 +185,8 @@ def fixture_inputs(artifacts, source, native):
         paths.update({native / "native-producer" / name: (artifacts / "native-producer" / name).read_bytes()
                       for name in [*EVIDENCE.values(), "producer-receipt.json"]})
     paths.update(archive_fixture_inputs(artifacts, source, native))
+    build = json.loads((artifacts / "build.json").read_bytes())
+    if "source_package_framing" in build:
+        from native_source_layout_admission import fixture_inputs as layout_fixture_inputs
+        paths.update(layout_fixture_inputs(artifacts, source, native))
     return paths

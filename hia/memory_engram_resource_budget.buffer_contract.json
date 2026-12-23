@@ -1,0 +1,368 @@
+{
+  "schema": "codex.hia.memory-engram-resource-budget-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_memory_engram_resource_budget",
+  "source_bytes": 5464,
+  "source_sha256": "e83ab7d4bac758f5b8576234a9ecaafb603e891fd1cd4f7be7ab9f7d618a2ca7",
+  "scope": "Only the original EngramResourceReceiptV1 budget validation prefix. The existing digest check remains in the real caller after a successful semantic reply.",
+  "authority": "Pure resource admissibility decision; borrowed data remains unchanged. No digest computation, persistence, clock, allocation or external side effect occurs inside the HIA kernel.",
+  "integration_parent": "c52607ae54df7dca6b0666562d41eb168f448a7a",
+  "hepta_revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "source_origin": "New source. Parser, VM, formatter/fix, raw ABI, owner, native and real-merge qualifications remain NOT_RUN.",
+  "source_authority": {
+    "revision": "9139986e187d767b541c1bd58835a32dd6950afe",
+    "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+    "bytes": 61521,
+    "sha256": "34fb4490447fbb30cbcc9ae8e2a3b56a8ff70991aed40deec36928e11f1c24a8",
+    "git_blob": "f180119a0e67861cab4498d3584da7362120ad44",
+    "fixture": "hia/tests/fixtures/memory_engram_resource_budget/engram.rs.txt",
+    "prefix": {
+      "bytes": 1337,
+      "sha256": "93d1ffc24634a713649aeff914de61c7ba2a8bfa5663e2cbc09815c523750d2e",
+      "impl_start": "impl EngramResourceReceiptV1 {",
+      "start": "        if self.settling_steps == 0",
+      "end": "        if self.receipt_digest != self.compute_digest() {"
+    },
+    "typed_fields": {
+      "start": "pub struct EngramResourceReceiptV1 {",
+      "end": "    pub receipt_digest:",
+      "bytes": 186,
+      "sha256": "05f2c5dc748ab5e7a4c008af53405b8879701b89d4eda103584ed218c23ea9fc"
+    },
+    "constants": [
+      {
+        "name": "MAX_ENGRAM_NODES",
+        "bytes": 42,
+        "sha256": "59771d591f0b2560553cf830063aedf6a9e86f1dc147cb6ca1116a7896f17332"
+      },
+      {
+        "name": "MAX_ENGRAM_SYNAPSES",
+        "bytes": 47,
+        "sha256": "6e7e1cd1a68ba1576ebf19edafe7304efc7b0741dc40ef13d5310ee150155ceb"
+      },
+      {
+        "name": "MAX_ENGRAM_SETTLING_STEPS",
+        "bytes": 45,
+        "sha256": "5426e7e264ebd3b2f59ab40b958a03fe63d789cc2ca62af5f6a59909fae5b3c6"
+      },
+      {
+        "name": "MAX_ACTIVE_PER_POPULATION",
+        "bytes": 49,
+        "sha256": "6a1b5f4aa3096e237073ecb225b83e5cf9391fef2e6632253aae5e48005a0495"
+      },
+      {
+        "name": "MAX_ACTIVE_NODES",
+        "bytes": 67,
+        "sha256": "3f83fbbc593ebfb2881fc2662ab9fc8102d0fbff751e1ddc6908a35e55bcae2c"
+      }
+    ],
+    "generation_bound": {
+      "revision": "9139986e187d767b541c1bd58835a32dd6950afe",
+      "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+      "bytes": 47860,
+      "sha256": "a30bccf78b6cbddc5bfc5fcf402e106152f936332e5aeeb4e734a78393346408",
+      "git_blob": "043c0f9f51c11d004bad0da3c0d84e3ef0f40aa3",
+      "fixture": "hia/tests/fixtures/memory_engram_resource_budget/generation_bound.rs.txt",
+      "constant": "MAX_GENERATION_BOUND_CANDIDATES",
+      "constant_bytes": 56,
+      "constant_sha256": "89436b12cac22b38d8f1f89e306616f4c5c0d6b9e56ba975291ebf900a8da312"
+    },
+    "error_variants": [
+      "Arithmetic",
+      "SettlingStepLimitExceeded",
+      "PolicyBoundExceeded",
+      "NodeLimitExceeded",
+      "ActiveNodeLimitExceeded",
+      "SynapseLimitExceeded"
+    ]
+  },
+  "input": {
+    "encoding": "Exactly six little-endian u64 words. The four counters retain their entire original u32 domain; settling_steps retains its entire original u8 domain.",
+    "exact_bytes": 48,
+    "header_words": [
+      "version = 1",
+      "candidate_records",
+      "expanded_nodes",
+      "traversed_synapses",
+      "active_nodes",
+      "settling_steps"
+    ],
+    "counter_min": 0,
+    "counter_max": 4294967295,
+    "settling_steps_min": 0,
+    "settling_steps_max": 255,
+    "malformed": "Any extent other than 48, a version other than 1, any counter wider than u32 or steps wider than u8 is structurally invalid.",
+    "trailing_bytes": "Rejected."
+  },
+  "output": {
+    "minimum_bytes": 16,
+    "written_bytes": 16,
+    "words": [
+      "version = 1",
+      "semantic result tag = 0..5"
+    ],
+    "tags": {
+      "0": "success",
+      "1": "SettlingStepLimitExceeded",
+      "2": "PolicyBoundExceeded",
+      "3": "NodeLimitExceeded",
+      "4": "ActiveNodeLimitExceeded",
+      "5": "SynapseLimitExceeded"
+    },
+    "semantic_rejection": "Tags 1..5 are complete successful ABI replies with return count 16; they are not raw framing or capacity sentinels.",
+    "tail": "All bytes at offsets 16 and above remain unchanged."
+  },
+  "workspace": {
+    "minimum_bytes": 0,
+    "reads": false,
+    "writes": false,
+    "extra_capacity": "Accepted and unchanged."
+  },
+  "budget_order": [
+    {
+      "condition": "1 <= settling_steps <= 4",
+      "tag": 1,
+      "error": "SettlingStepLimitExceeded"
+    },
+    {
+      "condition": "candidate_records <= 512",
+      "tag": 2,
+      "error": "PolicyBoundExceeded"
+    },
+    {
+      "condition": "expanded_nodes <= 4096",
+      "tag": 3,
+      "error": "NodeLimitExceeded"
+    },
+    {
+      "condition": "active_nodes <= 448 and active_nodes <= expanded_nodes",
+      "tag": 4,
+      "error": "ActiveNodeLimitExceeded"
+    },
+    {
+      "condition": "traversed_synapses <= 32768 * settling_steps",
+      "tag": 5,
+      "error": "SynapseLimitExceeded"
+    }
+  ],
+  "return_values": {
+    "complete_semantic_reply": 16,
+    "invalid_source": 4294967295,
+    "insufficient_output": 4294967294
+  },
+  "mutation": {
+    "source": "Read-only. Safe Rust borrowing supplies non-overlapping source/output/workspace regions.",
+    "validation_order": [
+      "Exact input extent",
+      "version and all four u32 widths and the u8 width",
+      "output capacity",
+      "original semantic budget order",
+      "complete reply stores"
+    ],
+    "output": "Raw invalid-source and insufficient-output sentinels write no bytes. Semantic replies, including error tags 1..5, write exactly 16 bytes after computation.",
+    "workspace": "Unchanged for all replies and rejections."
+  },
+  "typed_host": {
+    "path": "codex-rs/hepta-memory-retrieval/src/engram_resource_budget.rs",
+    "entry": "resource_budget::validate",
+    "packet": "Stack-allocated 48-byte source and 16-byte output; all original fields are represented without truncation.",
+    "reply_checks": [
+      "written count exactly 16",
+      "version exactly 1",
+      "tag exactly 0..5"
+    ],
+    "backend_failure": "EngramErrorV1::Arithmetic with no fallback.",
+    "default_owner": "The complete original budget prefix remains unchanged except for the indentation required by the non-native cfg block. Reversing the wrapper reproduces the exact original prefix.",
+    "caller_order": [
+      "Original budget prefix or native budget adapter",
+      "Original real resource digest comparison",
+      "Original subsequent outer receipt resource-count/coverage/confidence/digest checks"
+    ],
+    "digest": "The original compute_digest body and equality check are unchanged; no digest mock is used in owner tests.",
+    "target": "Existing native admission remains Linux x86-64 GNU, 64-bit, little-endian. This candidate adds no platform.",
+    "conversion_equivalence": "Original u32-to-usize conversions cannot fail on the admitted target. After 1..=4 steps, 32768*steps fits both usize and u64. Default Rust retains the original checks."
+  },
+  "source_control_bounds": {
+    "functions": 3,
+    "counter_validation_loop_iterations": 4,
+    "maximum_call_depth": 2,
+    "recursion": false,
+    "maximum_traversal_budget": 131072
+  },
+  "qualification_sources": [
+    {
+      "path": "hia/memory_engram_resource_budget.hepta",
+      "bytes": 5464,
+      "sha256": "e83ab7d4bac758f5b8576234a9ecaafb603e891fd1cd4f7be7ab9f7d618a2ca7"
+    },
+    {
+      "path": "hia/tests/test_memory_engram_resource_budget_abi.py",
+      "bytes": 14180,
+      "sha256": "18857b29f2ef2966b632362a8f037b01aed7b7a8ca0facba974ab78c3729bac7"
+    },
+    {
+      "path": "hia/tests/memory_engram_resource_budget_original.py",
+      "bytes": 13596,
+      "sha256": "0e95c0cd3053316967ed286211a964ded6eeb8635b1b9087f7ff3923213f1155"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_engram_resource_budget/engram.rs.txt",
+      "bytes": 61521,
+      "sha256": "34fb4490447fbb30cbcc9ae8e2a3b56a8ff70991aed40deec36928e11f1c24a8"
+    },
+    {
+      "path": "hia/tests/fixtures/memory_engram_resource_budget/generation_bound.rs.txt",
+      "bytes": 47860,
+      "sha256": "a30bccf78b6cbddc5bfc5fcf402e106152f936332e5aeeb4e734a78393346408"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+      "bytes": 59590,
+      "sha256": "0b3035fac229248519008b9d28e8326c9a2936c2f4ab99f5176deb345dfabe9d"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_resource_budget.rs",
+      "bytes": 1690,
+      "sha256": "115adc10501a81e93c6eb065450e1852f0f85cdee61b20ecaef60b8941ac0463"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_resource_budget_tests.rs",
+      "bytes": 13207,
+      "sha256": "ab7dacf8b51f82083dfe23af0c9e2da45fff673b31c8580a8eb8106e42338004"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+      "bytes": 91884,
+      "sha256": "5b4af34ce3b8642f759cf7b33de6e00a365ca3f90f42d31c5261ba1e550d36ff"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generator.rs",
+      "bytes": 30315,
+      "sha256": "bef4b25d472013bcca4e56a1f8cc712b0a10a3fdfaa95951d421f6e8ef3eb1b3"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+      "bytes": 48713,
+      "sha256": "77057ee1b0ce6e52a2c2147a7644e421265c7415e529cccc57dd3058e2bb746d"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "bytes": 845,
+      "sha256": "9440b9d3d64c88c71f1e3295201bf878b3a8b8a23a52a8b3b831a28b80000442"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/engram_resource_budget.rs",
+      "bytes": 637,
+      "sha256": "f24c943bf7fb73156a8dd5d37d4d1099e2d2928a8b0fe77102210682bd76cc2d"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "bytes": 1583,
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 2831,
+      "sha256": "d1a5735df0873ccbd007fc002e1b3dc3eb0390f7e40da043ec52c7386f6cd0e3"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 8787,
+      "sha256": "c80fbcf6f7496465bcf27fea974f9ffb5e72ce1474ff11334e02ec9462fab81b"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 15323,
+      "sha256": "a2cafc3572fd7df5987f22b8821449a2e7275cf269374e26b0ffce0fef1187d6"
+    },
+    {
+      "path": "codex-rs/hepta-memory/Cargo.toml",
+      "bytes": 2002,
+      "sha256": "937dcd2c98514facb045178f217ca6a20158fa8eba193978d6721ffd35f39b27"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_retrieval_adapter.rs",
+      "bytes": 20069,
+      "sha256": "e098738f1b39294c1913d68788e0d9786466b1826843f451d241972350cdb133"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "bytes": 6191,
+      "sha256": "56f7d677b2916749538e07d8d6e51d421894df05aaa9e8b468805707131299f6"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "bytes": 23446,
+      "sha256": "c4e081c949a81a0be0b05c980b94dd006bd401779b1ab89cd536428432b43192"
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "bytes": 423004,
+      "sha256": "5b2c5628e8770d020e552ed0f29117e9c4882a186cde247b6b07794e2cede442"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 3648,
+      "sha256": "e1ccf37ac692ac07dfd4c50e8bbc3a36bc36e4744cf824d6ca832bc971ea0996"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 154780,
+      "sha256": "a95d62926bdfcc42ecc342a60a97778d92f505f7e2e1ceb97cc424a0e3977fb5"
+    },
+    {
+      "path": "hia/cargo_build.rs",
+      "bytes": 17490,
+      "sha256": "1affc665100bd99397d8fee289ff483476a950a38ed91224be9b54cb47f0d6fa"
+    },
+    {
+      "path": "hia/build.py",
+      "bytes": 33456,
+      "sha256": "9ed956ce7fb7d6a10a8e9b00d42a0e3494e32b058f4c62efb86d4b3990d1a2eb"
+    },
+    {
+      "path": "hia/consumer_manifest.py",
+      "bytes": 6850,
+      "sha256": "08d9c6d0bbebfdde21a381ab779b14ab6e1a2eb00df6eec5dfa4234bafbec23c"
+    },
+    {
+      "path": "hia/validate.py",
+      "bytes": 65811,
+      "sha256": "0a31f3012bee93535116ac27dfc9a35012bd97b28eb1e2e9cc6e24cda1b20318"
+    },
+    {
+      "path": "hia/tests/test_network_host_abi.py",
+      "bytes": 30316,
+      "sha256": "cf1964a77e5eb85b5d5b23ee1d5dc9eae4f4ed14a83d0ad27eac8e9810fcc257"
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "bytes": 78,
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"
+    }
+  ],
+  "validation": {
+    "source_state": "SOURCE_ONLY",
+    "hia_parse": "NOT_RUN",
+    "core_vm": "NOT_RUN",
+    "raw_current_locked_abi": "NOT_RUN",
+    "default_owner": "NOT_RUN",
+    "native_owner": "NOT_RUN",
+    "real_merge_ci": "NOT_RUN",
+    "historical_qualification_transferred": false,
+    "raw_gate": "hia/tests/test_memory_engram_resource_budget_abi.py",
+    "raw_oracle": "Exact frozen 1337-byte original budget prefix, all five original primitive fields and six original constants in a limited transport scaffold; Python integer predicates independently check all original replies.",
+    "oracle_limit": "The raw oracle does not execute the complete resource validator or any digest function. Its explicitly scoped result/error transport is not a replacement production type.",
+    "owner_tests": "Four source methods compare complete typed resources, real settled receipts and recall packets for 0/1/2 nodes, real digest bytes, malformed replies and original error priority. Injected codecs are not HIA execution.",
+    "reference_limit": "The full receipt reference shares production components. Raw budget authority is the separate frozen prefix; receipt digest expectations use the established Digest32 implementation.",
+    "planned_raw_calls": {
+      "well_formed_frames_including_semantic_rejections": 4867,
+      "malformed_frames": 73,
+      "malformed_calls": 365,
+      "short_output_calls": 96,
+      "concurrent_calls": 64,
+      "total": 5392
+    },
+    "environment_hold": "The cancelled original Rust 1.96 restoration and all existing STOPPED/UNKNOWN execution boundaries are unchanged."
+  }
+}
