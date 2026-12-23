@@ -1,0 +1,39 @@
+{
+  "schema": "natural-finite-proposal-design-root-review-v1",
+  "passed": true,
+  "files": {
+    "PROTOCOL_DRAFT.json": {
+      "bytes": 8180,
+      "sha256": "f4c1106bf1d0f3bd1393c16093bcaf552cd3cc8d454c9ab85d73c639fe6e1de5"
+    },
+    "INTERFACE_DESIGN_ZH.md": {
+      "bytes": 15397,
+      "sha256": "e4b78ba9e18da828f12979b68187a0844074d8cfa057f064f0d0c3ce06281e5f"
+    },
+    "HEAD_ONLY_GAIN_BOUND_ZH.md": {
+      "bytes": 4934,
+      "sha256": "73a75e031a03a4b28ef604095e6e163637fa94a04b5cc25c98f95dd7a2ebad53"
+    }
+  },
+  "entire_design_read": true,
+  "capacity_integer_arithmetic_checked": true,
+  "head_only_gain_lower_bound_exact_inequality_checked": true,
+  "findings": [
+    "All 19 text emission sites per context cover the original initial, first-text and second-refinement text calls.",
+    "Zero initialized flow1 feedback columns justify a mathematical head-only state-invariance hypothesis; actual F32 node, policy and nontext byte checks remain required.",
+    "Only head0 parameter gradients are requested during supervised warmup despite unchanged full-model requires_grad flags.",
+    "Both fixed supervised milestones are fully retained before first-qualified selection; failed capability restoration skips the joint stage.",
+    "Two joint working updates accumulate even when the first would fail final acceptance; both full candidates are retained before fixed selection.",
+    "Full hidden internal gradients are not reconstructible from hashes and summaries.",
+    "Under the complete stated invariants, any positive actual text-quality mean produces a true CE improvement exceeding the Q32 gate numerical allowance."
+  ],
+  "current_implementation_status": "Design approved for implementation; no new scientific request or training executed by this review",
+  "formal_three_arm_sources_or_decisions_modified": false,
+  "formal_outcomes_used_for_design": false,
+  "remaining_gates": [
+    "Exact numerical implementation and operation order",
+    "Focused synthetic contract qualification and actual Colab loss-gradient/scalar-batched qualification",
+    "New complete schedule and optimizer-record auditor",
+    "Exact source/input/runtime request freeze and bounded complete original artifact collection"
+  ]
+}

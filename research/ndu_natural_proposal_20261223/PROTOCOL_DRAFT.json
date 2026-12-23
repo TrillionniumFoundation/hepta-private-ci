@@ -1,0 +1,118 @@
+{
+  "schema": "natural-finite-proposal-capability-restoration-design-v1",
+  "status": "source_interface_design_only_not_executed",
+  "scope": {
+    "arm": "phase_trainable", "train_only": true, "evaluation_semantic_reads": 0,
+    "formal_three_arm_sources_and_results_unchanged": true,
+    "formal_intermediate_outcomes_used_for_design": false,
+    "objective": "terminal-only entropic CE, eta=1, current NDU specialization",
+    "general_recursive_NDU_or_Duffie_Epstein_completed": false,
+    "phase_location": "initial adapter -> four-step phase -> original MLP feedback advance",
+    "continuous_carried_phase_after_each_action": false, "BP_free_claimed": false
+  },
+  "fixed_inputs": {
+    "typed_v2_commit": "0da0c244afc878464e9e68d2667eeb763213cf32",
+    "source_snapshot_sha256": "cae065951c9e915448a5077bee0fd6491c6d45ccbf73d6da6e1ddb9327d55a64",
+    "bank_manifest_sha256": "c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc",
+    "whole_bank_identity_sha256": "ae5eff9d3f0be8ec807b51943249938aaedfa6fce66a9c6dd457efb808bfdc3b",
+    "initial_checkpoint_sha256": "a20597953b27e4a501612dcc1d159ef64d82b5b0d37b9b352a14ff3d73bc134d",
+    "initial_base_sha256": "d82b85c59d506f2f0005e37623a6cafdbea65ffe3b343338f58f3d9465c9a348",
+    "qualified_environment_identity_sha256": "363983cdb8f71767404cfc86a5d59cfaf5dbe9c68dd19ee2c5e0dd01df7b7821",
+    "training_context_order": [8,9,10,11,12,13,14,15], "prior": "eight exact masses 1/8",
+    "use_formal_trained_checkpoints": false,
+    "semantic_reads": "original training files only; no targets in generator/actor inputs",
+    "all_295_input_hashes_before_after": true
+  },
+  "actual_law": {
+    "original_head_policy_advance_codec_reward_unchanged": true, "refinement_budget": 2,
+    "actions": ["text","image","audio","video","STOP"],
+    "policy_rule": "1+largest_remainder(11*normalized_actual_F32_p), total16",
+    "signs": [-1,1], "sign_probabilities": ["1/2","1/2"],
+    "trees_per_batch": 8, "leaves_per_tree": 73, "model_mass_per_batch": 8192,
+    "payload_calls_per_tree": 76, "G": "sum(q_m)/8 + min(q_m)/2",
+    "fees": ["10/64","15/64","19/64"], "phase_compute_in_fee": false,
+    "strict_CE_gate": "L_new-U_anchor > 2^-32", "gain_lower": "L_new-U_anchor-2^-32"
+  },
+  "constraints": {
+    "required_modalities": ["text","image","audio","video"],
+    "text_completion": "original decode valid AND actual UTF8 byte length>=1",
+    "other_completion": "original valid decode and its original dimensions/duration",
+    "failure_event": "any required modality incomplete", "chance_budget": "0/1",
+    "interpretation": "hard completion on every positive-mass terminal of fixed cohort law",
+    "change_support_or_mask_STOP": false, "auto_relax_if_infeasible": false,
+    "completion_is_semantic_correctness": false,
+    "joint_modal_constraints": "each exact modal mean >= selected warmup anchor"
+  },
+  "head_only_admission": {
+    "initial_text_all_empty_and_zero_quality": true, "target_text": "valid UTF8, 1..63 bytes",
+    "flow1_feedback": "base.flow1_w[:,21:37] exact zero", "nonhead_parameter_words_frozen": true,
+    "sites_per_context": 19, "sites_total": 152,
+    "site_order": "root sign0; root text signs -1,+1; eight original child nodes in order each text signs -1,+1",
+    "site_values": "target-free original public h0/h1 F32 words and hidden innovation for head call only",
+    "target_binding": "assigned afterward by training context; never actor observation",
+    "endpoint_invariants": "all node state/policy words and counts and every nontext payload byte equal initial",
+    "invariant_failure": "abort fixed-site experiment; preserve originals; no silent recomputation fallback"
+  },
+  "supervised_shadow": {
+    "blocks": ["base.head0_w","base.head0_b"], "coordinates": 279616,
+    "module_requires_grad_flags": "unchanged; request gradients only for two selected blocks",
+    "head_compute": "new batched F32 linear head on frozen sites; actual scoring remains original scalar head/codec",
+    "loss": "mean_sites(mean_target_bytes_plus_EOS_token_CE + softplus(1+first_EOS_logit-first_target_byte_logit))",
+    "token_reduction": "per-site mean over true target length plus EOS; padded positions ignored",
+    "optimizer": "Adam, no weight decay, no AMSGrad, no reset", "steps": 32,
+    "lr": "1/32", "beta1": "9/10", "beta2": "999/1000", "epsilon": "1e-8",
+    "moments": "F32; pinned operation order required before implementation freeze",
+    "gradient_clip": "two-block joint L2 cap1, norm accumulated F64",
+    "projection": "head0 parameters [-4,4] after every update; moments retained",
+    "milestones": [8,32], "complete_trajectory_before_selection": true,
+    "full_checkpoint_gradient_moment_retention": "milestones8,32; raw gradient before clip; post-update moments",
+    "other_internal_step_retention": "complete block SHA/finite/count/min/max/L2/Linf for raw+clipped gradients, pre/post parameters, moments; exact loss/scale/step and timing",
+    "full_all_internal_gradient_reconstruction_claimed": false,
+    "acceptance": "endpoint invariants AND failure_mass=0 AND text_mean>initial AND original strict CE gate vs initial",
+    "selection": "first passing milestone in [8,32] after both scored and retained",
+    "none_pass": "baseline retained, capability_not_restored, no joint stage or extra steps"
+  },
+  "joint_shadow": {
+    "start": "selected supervised candidate", "coordinates": 827147,
+    "surrogate": "unchanged original soft_partition factorized=False; no center-policy modification",
+    "gradient_update": "original model_bridge.gradient and update unchanged",
+    "steps": 2, "milestones": [1,2], "scale": "(1/8)/max(1,gradient_L2)",
+    "boxes": "phase.U_1 [-1,1]; all other active parameters [-4,4]",
+    "trajectory": "step2 uses uncommitted step1 even if step1 would fail final gate",
+    "retention": "both complete checkpoint/gradient/law originals",
+    "selection": "first in [1,2] passing completion, every modal mean>=warmup, and strict CE vs warmup after both retained",
+    "none_pass": "retain selected warmup model; retain both rejected candidates"
+  },
+  "max_work": {
+    "actual_batches": 5, "actual_trees": 40, "payload_calls": 3040,
+    "full_checkpoints": 5, "full_joint_gradients": 2,
+    "supervised_site_rows": 4864, "supervised_batches": 32, "accepted_replacements": 2,
+    "evaluation_calls": 0, "cooperative_seconds": 576,
+    "provider_profile_candidate": "private-ml-cpu600-as16g-art96m-v1",
+    "runtime_fit_proved_by_source": false
+  },
+  "capacity_design": {
+    "deduplication_or_compression_needed_for_bound": false,
+    "per_batch_bytes_upper": 8607296,
+    "five_batches": 43036480, "five_checkpoints": 16542940,
+    "two_joint_gradients": 6617176, "two_head_milestone_gradients": 2236928,
+    "four_head_moment_blobs": 4473856, "fixed_sites_reserve": 65536,
+    "source_reserve": 1048576, "other_metadata_reserve": 4194304,
+    "finalization_reserve": 3145728, "total_planned_raw_upper": 81361524,
+    "transport_raw_cap": 95944704, "raw_slack": 14583180,
+    "individual_file_cap": 4194304, "own_file_count_cap": 4096,
+    "source_file_count_cap": 128, "other_metadata_file_count_cap": 256,
+    "ascii_name_bytes_cap": 128, "zip_header_reserve": 2097152,
+    "provider_logs_and_attestations": "account separately under original aggregate collection cap; no truncation to pass",
+    "original_bank": "already preserved separately by exact complete identity, not another in-output copy"
+  },
+  "implementation_gates": [
+    "freeze new modules/optimizer operation order/qualifiers and exact source closure",
+    "stdlib synthetic schedule, gates, summaries, complete retention and capacity qualification",
+    "Colab real frozen-site/full-state invariants and declared loss-gradient qualification",
+    "verify actual imported environment against qualified boundary and preserve all outcomes",
+    "new complete schedule/optimizer auditor; do not call an unchanged b86 full audit passed",
+    "bounded raw and streamed transport, full failed prefixes, durable originals and exact new request before dispatch"
+  ],
+  "current_execution": {"training_code_implemented": false, "scientific_run_started": false}
+}
