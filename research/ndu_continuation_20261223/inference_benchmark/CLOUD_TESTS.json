@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.ndu.inference-benchmark.wrapper-tests.v1",
+  "passed": true,
+  "test_count": 3,
+  "command": "python test_cloud_wrapper.py",
+  "network_requests": 0,
+  "scientific_benchmark_invoked": false,
+  "tests": [
+    "deterministic_embedded_source_hashes_and_compile",
+    "forced_download_failure_explicit_diagnostics",
+    "mocked_success_exact_archive_retention"
+  ],
+  "source_sha256": {
+    "cloud_entry.py": "c150e3422134442fa657a8b2976609a61902cbaf443dd5cc218b874688b0599f",
+    "cloud_runtime.py": "e62d644fb71254ce0c36dd22d64de478c6de33e44884216a49b7e683c6d1d543",
+    "build_cloud.py": "d04769d1f94747e720232230c0ceec06818a4efb2caff2ea60ee7eba37d79f90",
+    "test_cloud_wrapper.py": "76dfd8805bfa8fc6f021d3f63d232b0849bdd8449c7d72518ca3540eeb891d2a"
+  },
+  "stdout": "",
+  "stderr": "test_deterministic_source_package_and_compile (__main__.WrapperTests.test_deterministic_source_package_and_compile) ... ok\ntest_failed_download_preserves_explicit_diagnostics (__main__.WrapperTests.test_failed_download_preserves_explicit_diagnostics) ... ok\ntest_mocked_success_keeps_exact_scientific_archive (__main__.WrapperTests.test_mocked_success_keeps_exact_scientific_archive) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.112s\n\nOK\n"
+}
