@@ -113,6 +113,7 @@ mod dynamic_tools;
 mod effective_plugin_change;
 mod error_code;
 mod extensions;
+mod objective_turn;
 mod external_agent_migration;
 mod external_auth;
 mod filters;
@@ -141,6 +142,9 @@ pub use crate::code_mode_host::AppServerCodeModeHostArgs;
 pub use crate::code_mode_host::CodeModeHostTransport;
 pub use crate::error_code::INPUT_TOO_LARGE_ERROR_CODE;
 pub use crate::error_code::INVALID_PARAMS_ERROR_CODE;
+pub use crate::objective_turn::AppServerObjectiveThreadV1;
+pub use crate::objective_turn::AppServerObjectiveTurnHostV1;
+pub use crate::objective_turn::AppServerObjectiveTurnOwnerV1;
 pub use crate::external_agent_migration::ExternalSessionObservationBinding;
 pub use crate::external_agent_migration::ExternalSessionObservationDisposition;
 pub use crate::external_agent_migration::ExternalSessionObservationHost;
@@ -579,6 +583,10 @@ pub struct AppServerRuntimeOptions {
     /// Optional weak route for an original Objective Memory source staged
     /// against actual thread/turn IDs. It supplies no model-provider authority.
     pub hepta_objective_memory_input_host: Option<codex_extension_api::ObjectiveMemoryInputHostV1>,
+    /// Optional weak route to this runtime's real ThreadManager. An embedding
+    /// must supply the identical original Memory host; this route selects the
+    /// existing enforcing provider governance and grants no new permission.
+    pub hepta_objective_turn_host: Option<AppServerObjectiveTurnHostV1>,
     /// Embedding-owned feature states applied after ordinary config layers
     /// and per-request overrides. Empty for ordinary Codex runtimes; a local
     /// embedding can use this to keep a capability boundary fail-closed.
@@ -633,6 +641,7 @@ impl std::fmt::Debug for AppServerRuntimeOptions {
             )
             .field("hepta_prompt_runtime_host", &self.hepta_prompt_runtime_host)
             .field("hepta_objective_memory_input_host", &self.hepta_objective_memory_input_host)
+            .field("hepta_objective_turn_host", &self.hepta_objective_turn_host)
             .field("required_feature_states", &self.required_feature_states)
             .finish()
     }
@@ -672,6 +681,7 @@ impl PartialEq for AppServerRuntimeOptions {
             && self.hepta_qualification_turn_writer == other.hepta_qualification_turn_writer
             && self.hepta_prompt_runtime_host == other.hepta_prompt_runtime_host
             && self.hepta_objective_memory_input_host == other.hepta_objective_memory_input_host
+            && self.hepta_objective_turn_host == other.hepta_objective_turn_host
             && self.required_feature_states == other.required_feature_states
     }
 }
@@ -698,6 +708,7 @@ impl Default for AppServerRuntimeOptions {
             hepta_qualification_turn_writer: None,
             hepta_prompt_runtime_host: None,
             hepta_objective_memory_input_host: None,
+            hepta_objective_turn_host: None,
             required_feature_states: BTreeMap::new(),
         }
     }
@@ -1173,6 +1184,7 @@ pub async fn run_main_with_transport_options(
         let graceful_drain = runtime_options.graceful_drain.clone();
         let initialize_notification_sender = outgoing_message_sender.clone();
         let outbound_control_tx = outbound_control_tx;
+        let objective_turn_host = runtime_options.hepta_objective_turn_host;
         let processor = Arc::new(MessageProcessor::new(MessageProcessorArgs {
             outgoing: outgoing_message_sender,
             analytics_events_client,
@@ -1205,8 +1217,14 @@ pub async fn run_main_with_transport_options(
                 qualification_turn_writer: runtime_options.hepta_qualification_turn_writer,
                 prompt_runtime_host: runtime_options.hepta_prompt_runtime_host,
                 objective_memory_input_host: runtime_options.hepta_objective_memory_input_host,
+                objective_turn_required: objective_turn_host.is_some(),
             },
         }));
+        let objective_turn_runtime = objective_turn_host.as_ref()
+            .map(|host| processor.bind_objective_turn_host(host))
+            .transpose().map_err(|error| std::io::Error::other(format!(
+                "{}: {}", error.reason_code(), error.detail(),
+            )))?;
         let mut thread_created_rx = processor.thread_created_receiver();
         let mut running_turn_count_rx = processor.subscribe_running_assistant_turn_count();
         let mut connections = HashMap::<ConnectionId, ConnectionState>::new();
@@ -1215,6 +1233,9 @@ pub async fn run_main_with_transport_options(
         let mut remote_control_status = remote_control_status_rx.borrow().clone();
         let transport_shutdown_token = transport_shutdown_token.clone();
         async move {
+            // Retire the weak Objective route when this actual runtime exits
+            // or is cancelled, even if a previously resolved scope survives.
+            let _objective_turn_runtime = objective_turn_runtime;
             let mut listen_for_threads = true;
             let mut shutdown_state = ShutdownState::default();
             let exit_reason = loop {

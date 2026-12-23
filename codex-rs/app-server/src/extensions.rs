@@ -50,6 +50,7 @@ pub(crate) struct HeptaExtensionBindings {
         Option<codex_hepta_memory_extension::QualificationTurnWriterHost>,
     pub(crate) prompt_runtime_host: Option<codex_hepta_prompt_extension::PromptRuntimeHost>,
     pub(crate) objective_memory_input_host: Option<codex_extension_api::ObjectiveMemoryInputHostV1>,
+    pub(crate) objective_turn_required: bool,
 }
 
 impl HeptaExtensionBindings {
@@ -63,6 +64,7 @@ impl HeptaExtensionBindings {
             qualification_turn_writer: None,
             prompt_runtime_host: None,
             objective_memory_input_host: None,
+            objective_turn_required: false,
         }
     }
 
@@ -146,6 +148,7 @@ where
         qualification_turn_writer: hepta_qualification_turn_writer,
         prompt_runtime_host: hepta_prompt_runtime_host,
         objective_memory_input_host: hepta_objective_memory_input_host,
+        objective_turn_required,
     } = hepta.validated();
     let mut builder = ExtensionRegistryBuilder::<Config>::with_event_sink(Arc::clone(&event_sink));
     if let Some(queue_service) = queue_service {
@@ -172,7 +175,12 @@ where
         git_attribution_base_url,
         http_client_factory,
     );
-    codex_hepta_governance::install(&mut builder, state_db.clone(), |config: &Config| {
+    let governance_mode = if objective_turn_required {
+        codex_hepta_governance::GovernanceMode::Enforce
+    } else {
+        codex_hepta_governance::GovernanceMode::Shadow
+    };
+    codex_hepta_governance::install_with_mode(&mut builder, state_db.clone(), governance_mode, |config: &Config| {
         config
             .features
             .enabled(codex_features::Feature::HeptaGovernance)
