@@ -12,7 +12,9 @@ DAG 的两步 carry reward 是可微线性代理；paired 不调用媒体 head�
 
 ## 来源、容量与保全
 
-全部 source/input 在候选 import 前核对并保留原字，两个阶段后及最终分别再次核对。固定模块路径；actual 与 metadata 四包版本/入口 SHA、Python、线程数均记录，不安装依赖。
+native 输入目录仅有声明文件，无 manifest.json。封装通过 HEPTA_PRIVATE_INPUT_ATTESTATION 核 manifest SHA、owner、files/total 与 before-child 标志，再核输入原字；ROG 保留原声明及运输 ZIP，不声称 child 重读原声明。after-child attestation 留给外部 gate。
+
+全部实际 source/input 在候选 import 前核对并保留原字，两个阶段后及最终分别再次核对。固定模块路径；actual 与 metadata 四包版本/入口 SHA、Python、线程数均记录，不安装依赖。
 
 原 private600 FSIZE 为 4 MiB，因此直接用非 seek ZIP 写固定分卷，不先落大 ZIP。DAG 1卷，paired 7卷，provenance 2卷；未用分卷也创建 0-byte 原件。完整串接原字核 CRC、namespace、每成员 SHA。paired 单记录1MiB、全部记录16MiB、含日志的完整目录24MiB；DAG原目录3MiB，provenance6MiB。raw 上限包含归档 manifest。
 

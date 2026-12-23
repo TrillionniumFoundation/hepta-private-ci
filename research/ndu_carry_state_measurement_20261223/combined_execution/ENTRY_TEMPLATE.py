@@ -181,43 +181,46 @@ def unpack_payload():
     return config, paths, expected
 
 def private_inputs(config):
-    text = os.environ.get("HEPTA_PRIVATE_INPUT_ROOT")
-    if not text:
-        raise ValueError("The installed private bootstrap is required")
-    root = Path(text)
+    root = Path(os.environ.get("HEPTA_PRIVATE_INPUT_ROOT", ""))
+    attestation = Path(os.environ.get("HEPTA_PRIVATE_INPUT_ATTESTATION", ""))
     if not root.is_absolute() or root.is_symlink():
-        raise ValueError("Private input root")
-    for parent in root.parents:
-        if parent.is_symlink():
-            raise ValueError("Private input parent symlink")
-    raw = read(root / "manifest.json", cap=128 << 10)
-    manifest = unique_json(raw)
-    if identity(raw) != config["private_manifest"]:
-        raise ValueError("Exact private manifest differs")
-    if (manifest["schema"] != "hepta-private-input-manifest-v1"
-            or manifest["owning_task"] != config["request_id"]
-            or manifest["is_private"] is not True):
-        raise ValueError("Private manifest ownership/schema")
+        raise ValueError("Installed private input root is required")
+    if any(parent.is_symlink() for parent in root.parents):
+        raise ValueError("Private input parent symlink")
+    if attestation != ROOT / "hepta-input-attestation.json":
+        raise ValueError("Installed native input attestation path differs")
+    raw = read(attestation, cap=65536)
+    proof = unique_json(raw)
+    binding = proof["router_binding"]
+    if (proof["schema"] != "hepta-colab-private-input-attestation-cpu600-v1"
+            or proof["manifest_sha256"] != config["private_manifest"]["sha256"]
+            or binding["task_id"] != config["request_id"]
+            or set(binding) != {"task_id", "intent_sha256", "account_identity_sha256"}
+            or any(not re.fullmatch(r"[a-f0-9]{64}", binding[k])
+                   for k in ("intent_sha256", "account_identity_sha256"))
+            or proof["all_file_bytes_verified_before_child"] is not True
+            or proof["all_file_bytes_unchanged_after_child"] is not None
+            or proof["input_root"] != str(root)):
+        raise ValueError("Native private input admission differs")
+    if any(set(row) != {"name", "bytes", "sha256"} for row in proof["files"]):
+        raise ValueError("Native input descriptor fields")
     descriptors = {row["name"]: {"bytes": row["bytes"], "sha256": row["sha256"]}
-                   for row in manifest["files"]}
-    if len(descriptors) != len(manifest["files"]) or descriptors != config["inputs"]:
+                   for row in proof["files"]}
+    if len(descriptors) != len(proof["files"]) or descriptors != config["inputs"]:
         raise ValueError("Exact private input declarations differ")
     if (not 1 <= len(descriptors) <= 16
             or any(type(v["bytes"]) is not int or not 0 < v["bytes"] <= MAX_FILE
                    for v in descriptors.values())
-            or sum(v["bytes"] for v in descriptors.values()) != manifest["total_bytes"]
-            or manifest["total_bytes"] > 8 << 20):
-        raise ValueError("Installed per-file/total private input bounds")
-    if set(p.name for p in root.iterdir()) != set(descriptors) | {"manifest.json"}:
+            or type(proof["total_bytes"]) is not int
+            or sum(v["bytes"] for v in descriptors.values()) != proof["total_bytes"]
+            or proof["total_bytes"] > 8 << 20):
+        raise ValueError("Installed private input bounds")
+    if set(p.name for p in root.iterdir()) != set(descriptors):
         raise ValueError("Private input namespace differs")
-    paths = {}
-    for name in descriptors:
-        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,119}", name):
-            raise ValueError("Private input filename")
-        paths[name] = root / name
-    paths["manifest.json"] = root / "manifest.json"
-    expected = dict(descriptors, **{"manifest.json": identity(raw)})
-    return paths, expected
+    if any(not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,119}", n) for n in descriptors):
+        raise ValueError("Private input filename")
+    create(PROVENANCE / "NATIVE_INPUT_ATTESTATION_BEFORE.original.json", raw)
+    return {name: root / name for name in descriptors}, descriptors
 
 def import_modules(config):
     names = [row["name"] for row in config["modules"]]

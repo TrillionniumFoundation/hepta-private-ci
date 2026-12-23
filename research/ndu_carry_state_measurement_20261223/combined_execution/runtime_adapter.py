@@ -20,7 +20,7 @@ def make_runtime(stage, mode, input_paths):
         return {"carry_engine": carry_engine}
     if mode != "paired-measurement":
         raise ValueError("Only the two frozen combined stages are admitted")
-    if set(input_paths) != {INPUT_NAME, "manifest.json"}:
+    if set(input_paths) != {INPUT_NAME}:
         raise ValueError("Exactly the selected train-only input bundle is required")
     with Path(input_paths[INPUT_NAME]).open("rb") as stream:
         raw = stream.read(INPUT_BYTES + 1)

@@ -65,5 +65,11 @@
     "all17_files_and_two_attestations": true,
     "two_durable_full_SHA_copies_before_collect": true
   },
-  "execution_authorized": false
+  "execution_authorized": false,
+  "native_input_directory": {
+    "contains": "Only declared input files; manifest.json is not extracted there",
+    "admission": "Installed attestation binds manifest SHA, owner, files, total and before-child flags",
+    "original_declaration": "Retained on ROG/native input ZIP; not reread by child",
+    "after_child_attestation": "External native precollect gate only"
+  }
 }
