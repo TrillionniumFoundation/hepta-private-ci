@@ -41,7 +41,7 @@ REA 提供工件发现、结构检查和证据组织思路；检查到模型文�
 
 目前这条闭环的各部件具有不同成熟度。64开发、128确认的正式实验已经完成；新纯49参数候选未满足严格质量门。恢复版r2区间核完成20次真实原生调用，32条实际开发状态与冻结host guard逐位一致；参数owner经19次正式worker API和3次native参数调用完成no-op、真实候选拒绝、196词恢复与冷重放。参数规划与持久owner仍有宿主代码，自主电路解释和生产全局NDU还没有因此完成。
 
-固定teacher分支的共享参数违反量有精确正下界，但完整安全动作union包含父模型。后续规划必须保留分支选择，并对真实F64 producer复核；求解器容差不能替代实际可行性。确认数据已经曝光，新候选只能使用开发数据规划，并须另行安排未参与选择的新确认。
+固定teacher分支的共享参数违反量有精确正下界；后续完整union以136次LP完成当前128个分支组合和数值诊断，仅得到父identity，完整Actor同producer复核466/466通过但无新增改进。另对一致的精确实数固定特征模型，已用严格正依赖与满列秩证明：逐状态Brier不退化的49参数改动只能为0。该结论不证明硬件F64参数唯一，也不意味着全局NDU必须逐点不退化。应改变表示或预先登记全局风险权衡；不能只追加同域训练。确认数据已经曝光，新候选须使用新的独立确认。
 
 资源计划优先提交 HeptaRuntime 的 Colab/Kaggle 可执行合同；记录实际准入、原请求和完成状态，不以定时续研任务替代实验。诊断前向、失败候选、solver、Adam、守卫、打包与 Agent 成本分别入账；未知费用保留未知，不能默认零。
 
@@ -70,3 +70,10 @@ REA 提供工件发现、结构检查和证据组织思路；检查到模型文�
 [5] [planner_ndu.rs](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f3f73e2a24371ddea2d72e50733649bb4c50d298/codex-rs/hepta-control-plane/src/planner_ndu.rs)，Git blob 9ed0897a941bed8b1a688a7733271c9644bf40f9。
 
 [6] [hia_agent_contract.py](https://github.com/TrillionniumFoundation/Hepta/blob/1e72dae6b52f52ff2fe67fdc3dbd02d76e54fcfa/hepta/hia_agent_contract.py)，Git blob c169984efd8d75f1a5026bb06b3afb933b57e8ec。
+
+
+## 六、新增CCF候选算子与真实loader桥接
+
+固定官方CCF源码后，独立NumPy验证完成34项检查、31次小矩阵调用，0模型前向/梯度/生产写入。A'=A(Sc+epsilon I)(mu Sg+Sc+epsilon I)^(-1)是给定二次目标的局部候选生成器，不包含完整NDU或停止风险。父adapter参考必须处理BcAc−BpAp；组合rank可能超过固定槽容量。Hepta `.A/.B`与官方PEFT自动发现接口不同，PRICE两层和ACT前64列都需要各自真实输入统计。完整说明与原始源在Runtime PR558的CCF目录。
+
+本轮实际生成/采用CCF模型候选为0，HIA Cholesky与LoRA布局owner也尚未由这一算术资格完成。全局NDU、激活采集和实际模型质量不能由小矩阵测试代替。
