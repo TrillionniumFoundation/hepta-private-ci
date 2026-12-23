@@ -1,0 +1,74 @@
+{
+  "authority": "DENY_ALL",
+  "candidate_or_test_execution_by_reviewer": false,
+  "existing_qualification_evidence": {
+    "first_fifteen": {
+      "checks": 15,
+      "receipt_sha256": "78c3211486743493bf4123ed18a0308027eee8142b9d3f4e623c053d7cf26c6d",
+      "reported_passed": true,
+      "reported_wall_seconds": 12.409144500001275,
+      "reviewer_rerun": false,
+      "source_manifest_sha256": "3be34934c5aa1a481b2e26a075fad91c24fd6a8e001407808a244beadaef9128"
+    },
+    "focused_six": {
+      "all_584_saved_terminal_values_revalidated_unchanged": true,
+      "checks": 6,
+      "posterior_or_codec_rerun": false,
+      "receipt_sha256": "5a1b50dd179f71159a92f2790cd5ecdf40363af62c15395b6a0b12db4ad09ab4",
+      "reported_passed": true,
+      "reported_wall_seconds": 0.07292206900092424,
+      "reviewer_rerun": false,
+      "source_manifest_sha256": "a237258c11ed076f763fd7d7c4f9337f91e1bc2308d42732b33ab512caffe889"
+    },
+    "synthetic_scope": "Two sets of eight synthetic canonical media/tree records have real standard-library tree checks; archive/checkpoint/runtime provenance is explicitly mocked, not a real scientific artifact audit."
+  },
+  "files_checked": [
+    "PROTOCOL.json",
+    "README_ZH.md",
+    "posterior_constructor.py",
+    "posterior_fixture.py",
+    "posterior_sources.py",
+    "posterior_types.py",
+    "qualification_io.py",
+    "qualify_posterior.py",
+    "qualify_terminal_types.py"
+  ],
+  "final_source_manifest_sha256": "a237258c11ed076f763fd7d7c4f9337f91e1bc2308d42732b33ab512caffe889",
+  "frozen_dependencies": {
+    "independent_reader_manifest": "b86afcde5c42a76e519301ecbeb2fc80dcb0b43551a4390d65de9bd967e75665",
+    "occurrence_core_manifest": "5eb39b93ad50763872155fff4e702c4c944e817891ce225bd6c35644d48323b0"
+  },
+  "identified_and_resolved_defect": {
+    "finding": "ProjectedTerminal originally checked only outer path/payload tuples, allowing mutable nested elements despite the frozen dataclass claim.",
+    "implementation_change_scope": "ProjectedTerminal.__post_init__ only; original constructor, source loader, fixture, IO and fifteen-case qualifier bytes unchanged",
+    "old_manifest": "3be34934c5aa1a481b2e26a075fad91c24fd6a8e001407808a244beadaef9128",
+    "old_tests_relabelled_as_new_source_tests": false,
+    "original_complete_source_history_verified": true,
+    "resolution": "Exact four integer payload slots 0..75; canonical path length/actions/signs/STOP validated against remaining_refines, rejecting bool, float and mutable elements."
+  },
+  "limits": [
+    "Constructor requires the truth of the prior external archive/checkpoint audit. Rebuilding from self-contained tree bytes does not independently authenticate an archive or neural model.",
+    "The target-informed finite-cohort reward model is not a deployed policy, a population model or evidence of shared neural actor realizability.",
+    "No numerical Bellman backup, optimizer, native Rust consumer, real neural forward or model-quality experiment is executed here.",
+    "Qualification persistence uses the current POSIX environment, including O_NOFOLLOW; this review does not claim Windows execution qualification.",
+    "Successful completion also requires the preserved process status/stderr and absence of a finalization-failure override; residual terminal JSON alone does not establish durable writes."
+  ],
+  "mathematical_findings": [
+    "Root physical masses 1/8 and child physical-history masses 1/16 exclude actor factors. Complete public histories permit exact cancellation of the common earlier actor probabilities.",
+    "All eight source bindings and original context order, shared checkpoint/source/reward identity, exact uniform prior and all five action laws are required.",
+    "Public grouping retains root state/mask words and full visible action/emission history; equal current latent alone does not merge states. Current observation, F32 policy words and sixteen actor units must agree.",
+    "ActorInputs contains only PublicHistory and ActorObservation. Cohort/model/source identities bind tables but are not returned as actor feature fields.",
+    "Each conditional atom has exact Fraction posterior times original physical mass, paired with its original reward, successor and private source. The denominator bound 32 is correct for at most sixteen child members and two equal innovations in this profile.",
+    "Bayes successor checks require one public parent/action for each complete child history and reproduce its complete posterior exactly, including 1/3 and 1/6 cases.",
+    "Projection marginalizes first-step atoms to public child arrival probability before applying that child posterior. It does not independently resample the whole posterior for every incoming hidden member.",
+    "All 648 source conditional atoms are covered once; all 584 original tree/leaf identities recover exact count/8192, reward, Q32, path, payload cache and unused budget.",
+    "Only zero intermediate reward and one full terminal G-fee are supported; terminal continuation is zero and original fees exclude phase compute.",
+    "validate_posterior reconstructs the complete model from frozen immutable source laws; conditional_table invokes that reconstruction and rejects action subsets. Unknown/private/terminal queries are rejected."
+  ],
+  "real_natural_bank_or_formal_outcomes_read": false,
+  "review_mode": "complete source reading, source identity/AST checks and existing synthetic receipt inspection; candidate modules and tests not imported or executed",
+  "reviewer": "ndu_portfolio_theory",
+  "schema": "natural-posterior-independent-source-peer-review-v1",
+  "scientific_or_ML_package_import_by_reviewer": false,
+  "verdict": "GO for the declared fixed-profile standard-library constructor; no scientific or deployment approval implied"
+}
