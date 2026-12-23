@@ -1,0 +1,227 @@
+# hepta-private-ci：面向联合输出 NDU 控制的仓库审计
+
+审计日期：2026-12-23（America/New_York）。主线固定在 `17568f4011b1947a3731dbc764689244b6ef0ac5`；研究结果另外按准确提交与实际产物读取，不能把研究分支成果自动算成主线能力。本报告补记本轮 V1/V2、未用官方分区确认的真实 Colab 结果及 HIA 控制核执行，保留原负结果、首次数值检查失败和剩余边界。
+
+## 1. 覆盖范围与结论
+
+本次完成主线全部 **18,322 个 Git 叶路径**的盘点，并沿 encoder、Hepta Neuron、NDU、Bellman 学习、联合生成、执行成本和 HIA 相关链路选读实现与研究证据；没有把路径盘点冒充全仓逐行正确性证明。盘点原件为本目录 `evidence/audit/repo_audit_17568f4_inventory.json`。主要目录：`codex-rs` 10,417，`research` 4,988，`tools` 1,194，`qualification` 689，`docs` 244，`scripts` 191，`.github` 159，`sdk` 118，`apps` 93，`experiments` 37，`qa` 31。
+
+整体判断：目标有可研究、可实现的受控生成定义，仓库也已有真实实现和实验；当前证据没有建立一个达到任务质量、可通过普通产品入口运行的全模态联合模型，更没有证明动态策略在相同生成器、免费静态对照及实际控制费用下普遍获益。最近最明确的科学缺口是**真实生成器的可见状态条件收益是否能学到并覆盖决策费用**。这比再写一个有限 Bellman 求解器更接近剩余距离。
+
+本轮已把这个缺口推进到明确、有限的正结果：冻结三份真实 digits 双输出生成器后，V1 additive 头仍输静态；V2 按当前 token 选择线性系数，使已复用开发 cohort 上的平均净效用差变为 **+0.00717117**。随后保持策略、生成器、质量、费用和静态路线不变，在全部 **3823** 个未用官方图像上完成确认，期望差为 **+0.00713063146**，图像行配对 bootstrap 95% 区间 **[+0.00647827416,+0.00782599299]**，独立算术及有明确数值 profile 的同源回放已核验。两个 cohort 的三个固定种子均为正，期望文字正确率提高、像素误差下降。这关闭了该小任务、冻结模型、固定价格下的未用分区确认子项；跨任务/重新训练、端到端墙钟获益、一般递归 NDU 联合训练及四模态模型仍开放。[确认核验](evidence/confirmation/independent_audit/summary.json)。
+
+主线已包含可训练的表格 Bellman/operator 与动作条件转移模型，不能笼统说“仓库没有 learned continuation”；这些有界资格实现也不能等同于神经联合生成控制器。已有研究分支还包含 Qwen 控制器 critic、一般递归推导和有限风险过滤器，因此这些主题本身不是本轮新颖增量。
+
+## 2. 准确快照与未合主线的区别
+
+| 对象 | 固定提交 | 本次实际读到的主要内容 |
+| --- | --- | --- |
+| 当前 main | `17568f4011b1947a3731dbc764689244b6ef0ac5` | Hepta 原生运行时、Neuron、NDU 有界接口、表格学习与资格设施；少量 v6 continuation 参考 |
+| 主要研究分支 `research/ndu-portfolio-native-20261219-1786` | `0da0c244afc878464e9e68d2667eeb763213cf32` | `experiments/multimodal_output_portfolio` 下 6,495 个路径，包含 physical portfolio、有限风险过滤与控制论证 |
+| 原本地整合研究快照 | `c11481263abbf48c01b4b5ae5c928df5b2810f0b` | `research/ndu_completion_20261219` 下 1,985 个路径，包含一般递归、资源控制、真实文本实验、joint digits、原生/HIA 验证与未决问题 |
+
+上述两个大型研究目录包不以相同包体出现在当前 main。这一事实来自 Git 树比较，不能自动推出每一个研究分支 Rust 修改都未合入；逐提交祖先关系和发布合并应由独立整合审阅判断。当前独立 clone 为稀疏/按需取 blob 的工作树，因此不存在于当前磁盘目录不等于不存在于 Git 树；本审计主要用 `git show <commit>:<path>` 读取精确版本。
+
+主线 `docs/DEVELOPMENT.md`、`docs/STATUS.md`、`docs/CURRENT.json`、`docs/learning/ALGORITHM_STATUS.md` 是状态和资格登记入口。旧基线中的 D0/N0 或设计闭合标记不能替代当前源代码和实际结果；同样，源代码存在也不等于最终模型已验证。
+
+## 3. 主线实际成熟度
+
+| 能力 | 主线证据路径 | 已实现的范围与实际边界 |
+| --- | --- | --- |
+| 多模态输入 stem | `codex-rs/hepta-neuron/src/multimodal_stem.rs` | 有界 Q24 模态投影与 missing mask；是可执行 stem 合同，不是已经训练好的通用文字/语音/图像/视频 encoder |
+| 共享 encoder 接口 | `codex-rs/hepta-neuron/src/shared_encoder.rs` | backend/shared feature batch 接口，显式容量限制；没有由此建立任务质量的通用联合表示 |
+| Hepta 研究数值核 | `codex-rs/hepta-neuron/src/hcsn_qvi.rs`、`continuous_time.rs` | 研究 CPU QVI 推断与时钟规划合同；QVI 固定小模型和时间契约不等于全模态神经生成骨干 |
+| 输出组合 owner | `codex-rs/hepta-ndu/src/modality_portfolio.rs` | MP1 固定成本、预算、最多两次精修、外部 continuation 驱动的动作选择与反馈；不自行计算真实神经 continuation |
+| 通用生成反馈 | `codex-rs/hepta-ndu/src/feedback_generation.rs` | Emit/Refine 有界状态机、预算和反馈语义；模型执行与 continuation 估计由外部提供 |
+| 生成结果接入 NDU | `codex-rs/hepta-ndu/src/generation_rollout.rs` | 将完整联合 rollout 的证据接入已有评价器，避免重复收费；是适配层，不是生成器或求解器 |
+| 有限递归效用 | `codex-rs/hepta-ndu/src/recursive.rs`、`RECURSIVE_UTILITY.md` | 有界 Q32 有限序列递推与独立终值引用；不是对任意高维神经随机过程已求解的 FBSDE |
+| 条件矩与协方差 | `codex-rs/hepta-ndu/src/conditional_moments.rs`、`covariance.rs` | 有界分层条件矩、全秩协方差线性求解、残差/条件限制；前提和统计识别仍须由实际实验支持 |
+| 学习 Bellman/operator | `codex-rs/hepta-bellman-operator/NATIVE_MAPPING.md`、`src/lib.rs`、`src/learned.rs` | `train` 兼容入口仅构造调用者提供 continuation 的目标；另外确有 `fit_tabular_operator`，拟合冻结 sensor×action 网格的均值、范围和计数，未知格点拒绝，不是神经 critic |
+| 学习转移模型 | `codex-rs/hepta-bellman-operator/src/world_model.rs` | 动作条件表格转移计数、精确归一的 Q32 分支概率及平均 outcome；只支持已有 state/action，预测不能冒充独立真实 outcome |
+| 外部目标合同 | `codex-rs/hepta-objective/src/objective_function_v1.rs` | 成功条件、硬约束、软效用维度与资源禀赋的规范投影及绑定；它定义目标接口，不证明奖励对真实任务已经校准 |
+| 持久运行与推断接口 | `codex-rs/hepta-runtime/ORGAN_COMPOSITION.md`、`codex-rs/hepta-infer-core/src/` | owner/执行/恢复/feature binding 等工程设施；需要实际 encoder、模型、预算结算及产品入口装配才能形成端到端应用 |
+
+`modality_portfolio.rs` 的 MP1 固定预算为 351,232 MAC，初始化 3,584，四 decoder 成本为 6,656/69,632/53,248/200,704，各精修 8,704，最多两次。这些数值限定其研究 profile；不能直接用于任意大模型的 GPU 墙钟价格。
+
+`hepta-bellman-operator/NATIVE_MAPPING.md` 明确把目标构造、表格拟合、模型资格、宿主加载和最终生产选择分开：上述 crate 不自行选择/激活在线策略。真实宿主测量、holdout 多步校准、OOD/变化点、未来窗口评价、保留与回退仍是集成义务。
+
+## 4. 已有理论覆盖：本轮不应重复的内容
+
+### 4.1 资源分配、风险暴露、样本数量已经区分
+
+`c114812…:research/ndu_completion_20261219/conditional_bridge_20261219/MERTON_RESOURCE_ALLOCATION_ZH.md` 已明确区分三种物理机制：
+
+- 线性随机输出/风险暴露的方差是二次型 `wᵀΣw`。
+- 独立计算时钟份额的噪声振幅是 `sqrt(a_i)`；独立源下瞬时协方差按份额线性变化，相关源还存在平方根交叉项。
+- 独立样本平均的方差随样本数倒数变化，不能把样本数和上述份额/暴露当成同一变量。
+
+该文件也已有异质成本、离散预算、整数 DP 和贪心反例。重新指出三种方差不同是必要的解释，但不能把它包装成本轮新增理论或实际实验闭合。
+
+`0da0c244…:experiments/multimodal_output_portfolio/control/continuation_20261217/MERTON_PHYSICAL_PORTFOLIO_NDU_ZH.md` 已区分真实物理组合与随机路由；`FINITE_RISK_WEIGHTED_FILTER_CONTROL_ZH.md` 已有有限隐藏状态下的风险加权过滤与控制论证。有限推导不自动提供真实模型的可观测状态估计器。
+
+### 4.2 一般递归和条件状态也已有研究
+
+`c114812…:research/ndu_completion_20261219/conditional_bridge_20261219/GENERAL_RECURSIVE_NDU_ZH.md` 涵盖一般递归、HJB/BSDE 与参数梯度前提；`discrete_recursive_20261220/finite_ndu.py` 是有限隐式递归实现，区分标量求根可解和 Bellman 单调性，包含有限控制与参数导数检查。
+
+`generative_controller/critic.py`、`fit_critic.py` 是真实冻结文本生成控制器的条件矩/期望值拟合。`observation_projection/THEORY_ZH.md` 及 `main_integration_20261220/ENCODER_STATE_SUFFICIENCY_ZH.md` 已分析观察投影和 encoder 充分性。故“再添加 generic learned continuation”必须先说明它填补哪个真实任务缺口。
+
+### 4.3 0da 研究分支也已有执行进展和明确负结果
+
+`0da0c244…:experiments/multimodal_output_portfolio/control/continuation_20261217/{BLOCKER_ACCEPTANCE_ZH.md,NDU_MULTIMODAL_RESEARCH_DECISIONS_ZH.md}` 登记了以下实际执行原件。此次审计读了登记及其范围限定，没有重跑这些历史任务，故以下属于分支中已保存的报告证据：
+
+- 联合 world-model 与 entropic backup 后继已有保留 joint atoms、count/N 和完整 continuation 的实现；修正 harness 后的固定测试快照记录 59/59 通过。旧 V1 的 mean-outcome/next-state 边际用途与新的联合接口并存，不能把“已有表格模型”混同为“全部联合分布消费者已接通”。
+- 正常 Colab 的四媒体、两参数有限训练枚举 262,144 条路径，得到该固定参数类的结果；更大的历史反馈策略类仍存在更好值。它是有限 codec 机制，不是自然语义全模态大模型。
+- 报告登记了 15 个固定模型资产、总计 1,525,810,627 字节的核验，以及 first12 真实四模态前向；完整 64-bank、真实四模态训练、decoder/生成策略获益和普通入口接线仍开放。不能据此说“没有真实多模态前向”，也不能说“全模态模型已训练闭合”。
+- Natural36 是 8 张图、36 个预设计划的图像特征重构，尚无 NDU learner、像素或四模态联合输出。7→25 步的额外计算没有稳定的大幅质量收益；固定同图重构还应保留 identity-copy 对照。
+- 25 步统一网格的共享 cursor 后继已有 12 端点、600 batch trace、36 checkpoint 的固定机制核对。它解决分段执行/恢复的一项语义问题，没有执行在线 NDU actor 或自然中间质量评价。
+- policy90 的有限结构修复和逐态等价已验证特定表示障碍；没有新增训练/rollout/自然任务收益。count-tail v5 虽收紧区间，CE 改善区间仍跨零，登记 `accepted=false`。
+
+这些先行结果进一步说明：真正缺口在真实输入、联合任务质量、可部署条件控制和成本闭环，而非缺少抽象有限例子。
+
+## 5. 已恢复的真实 joint digits 证据
+
+完整原包身份：`hepta-ndu-joint-20261220.tar.xz`，9,199,020 字节，SHA-256 `fcf44c688d7127e9b4605a51db3761663e6fc169346b2e89103823b06008c11b`。本次验证身份并以受控路径解包到独立 scratch，共 584 项，原源码没有修改。包内的 terminal-law 大缓存被原交付省略；保存的 per-input metrics、sampled images、traces、checkpoint、data 均可用于核对。
+
+源证据在 `c114812…:research/ndu_completion_20261219/joint_control_digits_20261220/{model.py,train.py,data.py,REPORT_ZH.md,FIVE_ROUTE_COST_AND_ADAPTIVITY_ZH.md}`。完整归档在独立工作目录受控恢复，未修改旧工作树或原源码。
+
+### 5.1 实际模型和任务
+
+数据是 sklearn digits 的 8×8 重建和数字 token 双输出：1078 个训练图像、359 validation、360 test；同一 360 test 被三个种子复用，不能当作 1080 个独立任务，也不是 writer-independent 划分。观测输入含缺失/噪声像素和 mask，encoder 是 128→32→16，文本 head 16→10，图像 head 16→64。T/I refiners 由共享状态、当前 token 和当前图像驱动。
+
+根节点先抽样 token，再选择 STOP/T/I；最多各执行一次 T 与 I。五路线为 STOP/T/TI/I/IT，叶数分别 10/100/100/10/100，共 320。训练直接枚举完整终端概率律并微分，**没有 critic**。不能把该负结果归咎于 critic 残差。
+
+原静态路线生成成本为 5792/8992/13920/10720/13920 MAC；动态 actor 为每次 1536 MAC，动态终端成本为 7328/12064/16992/13792/16992。费用价格固定为 `5e-6` 每 MAC，硬预算 18000；静态路线不执行控制器。
+
+终端质量为 `1[text correct] × (1 - foreground-weighted pixel MSE)`。文字不正确时，图像改善没有该终端质量收益；净值改善不自动意味着像素质量或所有模态同时改善。
+
+### 5.2 原负结果及新算出的原因分解
+
+原 joint 相比 supervised+controller 的 test 动态净值平均提升约 0.018399，但全部 12 个 seed×arm 动态策略都输各自 validation 选择的静态路线 T。joint 平均动态净值约 0.565405，同 checkpoint 静态 T 约 0.583673，差约 −0.018267；像素重建质量也未建立全面改善。
+
+原文件已证明 `dynamic − static = S − M − actor_fee`。本次读取原保存逐输入分数重新计算实际 S/M，而非仅引用一个上界：
+
+| joint seed，test | 选择收益 S | 静态混合损失 M | actor 费用 | 动态相对静态 T |
+| --- | ---: | ---: | ---: | ---: |
+| 1103 | 0.000012165 | 0.002205876 | 0.015304018 | −0.017497757 |
+| 2207 | 0.000022289 | 0.003686577 | 0.015281078 | −0.018945398 |
+| 3301 | 0.000051854 | 0.003143421 | 0.015267200 | −0.018358796 |
+
+所有 12 个冻结策略即使免去 actor 费用，`S−M` 仍为负。因此仅把原策略加速或把控制费从账本删除不能修复这一结论。原模型基本选 T，偶尔偏离产生的混合损失大于实际条件选择收益。
+
+使用真实目标逐输入选择固定路线的事后诊断在三个 joint seed 上仍有约 0.0170/0.0158/0.0109 净值空间，但这不是可部署策略，且只涉及初始固定路线类；不能把它当作所有使用后续 token 历史的自适应策略类上界。它仅说明应该研究可见状态能预测多少异质收益。
+
+新分解原件：`evidence/audit/joint_digits_failure_decomposition.json`；公开复核脚本为 `analyze_baseline.py`。这是已使用开发评价集上的诊断，不能被说成独立确认。
+
+## 6. 本轮实现的针对性闭环
+
+本轮选择冻结真实 joint generator，训练廉价的可见状态 continuation heads，保持原任务质量、费用和硬预算。子头与根头按原 training 的完整图像 ID 分离训练；根标签评价冻结后续子策略的实际动作，不能按隐藏目标在后续节点直接取最大值。比较同 checkpoint 的五静态路线、旧动态策略与新控制策略，并单独保留质量、成本及真实选中路径。
+
+`research/ndu_continuation_20261223/numpy_model.py` 已实现无 PyTorch 依赖的原冻结生成器回放：90/100 维可见特征、完整 320 叶转移、独立 target scoring 和只执行选中 refiner 的单路径 rollout。100 维是在原 90 维上增加当前 text probability；这是特征消融，不能据此声称原特定两精修模型的 90 维状态必然不满足 Markov 条件。尤其 T 后执行 I 的图像只依赖当前 token j、h、image0，`imageTI[n,i,j]=imageI[n,j]`。
+
+独立数值核对已完成：
+
+- validation/test × 3 seeds × 4 arms 共 24 组；5 静态路线与原 actor 动态指标逐输入最大绝对误差 `7.748603820800781e-7`。
+- 重建旧控制器 320 叶 law 的总质量偏差最大 `4.1600986766532344e-7`；原 trace action probability 最大误差 `2.384185791015625e-7`。
+- 17,256 张原 sampled uint8 图像中 11 张有最多 1 灰度差，其余完全一致。不同 float32 实现及舍入不构成 byte-identical cache 声明。
+- 两个真实输入 × 两个宽度 × 全 320 条 token 终端路径，共 1280 次 selected-path 核对；只调用所选 refiners，路线、token、MAC 正确，图像最大误差 `1.1920928955078125e-7`。
+
+核对原件为 `evidence/audit/numpy_replay_identity.json` 和 `evidence/audit/numpy_rollout_identity.json`。原 terminal-law cache 没有在归档内，不能声称本次与该缺失缓存逐字节比较。
+
+本轮 V1/V2 均已真实完成 Colab 拟合、评价、产物收取和释放。公开证据分别在 `evidence/v1/` 与 `evidence/v2/`；版本发布身份在 `PUBLICATION.json`。下文只报告该固定实验范围，不把同一冻结 digits 上的改进推广成全模态大模型已完成。
+
+### 6.1 当前 runner/fitter 接口审阅
+
+初次 V1 审阅读取 `fit_policy.py`、`runner.py`、`PROTOCOL.json`、`METHOD.md` 与当时的四项行为测试；其 additive heads 为 `[d,k]`/`[k]`。当前 V2 已增加两项行为测试，共六项，token-conditioned bank 为 `[10,d,k]`/`[10,k]`，每次按实际当前 token 选择一份 `[d,k]`/`[k]`。这两个版本均与对应 NumPy core 接口相容，不能把 V1 的四项测试和单组形状写成当前 V2 的完整状态。
+
+两版的 root T/I 顺序与 STOP 平局规则一致；T 后 `q0[:,None,:]` 是正确的新 token 停止质量；I 后 T 期望用 `p_it*q_it`；根标签使用冻结 child 的实际动作；两阶段控制费用与单路径执行一致。概率总和 gate 已从不适用的 `1e-10` 改为符合原 float32 law 的 `2e-6`。测试与独立审阅原件分别见 `evidence/audit/SOURCE_REVIEW_V1.md`、`evidence/audit/SOURCE_REVIEW_V2.md` 和 `test_continuation.py`。
+
+训练 child/root 按图像分离、validation 选择、随后写 selection seal，再读取 test 的调用顺序符合协议；原 test 已复用的限制也已写明。此次静态审阅没有发现新的目标标签进入 core rollout 的路径。实际运行还保存了同一顺序下封存的 `policies.json`，评分强制重新读封存策略并检查 split 摘要。
+
+初审指出的两点可复核性缺口已经修复，并在实际 V1/V2 产物中核到：`fit_head` 保存训练响应加权 MSE/MAE、目标范围、有效权重和正则化系统条件数；validation 保存单独的响应诊断，不再用 normal-equation residual 代替预测误差。`selection_inputs.json` 保存 train/validation inputs/targets 摘要，`scoring_inputs.json` 保存 test inputs/targets 摘要；外层 dispatch 另绑定输入归档和源代码身份。故这两项不应继续列为未关闭的源码 blocker。
+
+V2 的独立审阅见 `evidence/audit/SOURCE_REVIEW_V2.md`：按当前 token 的系数 bank 选择没有使用真实 label；after-T 正确使用重新采样的 j，after-I 仍使用 i。训练与单路径执行分别验证真实状态概率、固定 child 决策和代价。该审阅另执行 300 条强制 token 路径覆盖全部五路线，不重训、不读取 validation/test。
+
+### 6.2 实际 V1/V2 结果与可得结论
+
+V1 发布源码 `9b0495cb42b13068b5ff451d719f952c32cf27d3`，加法特征的 width100 头在三个种子的 validation 都输免费静态 T；test 主差值为 −0.0015196658，按图像配对 bootstrap 95% 区间为 `[−0.0015917110, −0.0014593998]`。所有根路径几乎都 T，主要保留了约 0.0015 的决策费用。不能把这一真实负结果改写成“已经有收益”。
+
+V2 发布源码 `d215b4eb4595fc53379b8e3577704c262d8c8871`，让当前 token 选择一份线性系数，使输入×当前 token 的条件关系可表达。width100 的系数/偏置总数由 404 增为 4040，但只计算被选择的一份，root/child dense MAC 仍为 200/100；索引、访存、系数检查和运行时开销并未因此消失。其三个 validation 均选择动态，test 结果为：
+
+| seed | V2 选择收益 S | 静态混合损失 M | 控制费用 | V2 − 免费静态 T |
+| --- | ---: | ---: | ---: | ---: |
+| 1103 | 0.058739192 | 0.047724279 | 0.001319559 | +0.009695354 |
+| 2207 | 0.053111877 | 0.046834689 | 0.001340711 | +0.004936477 |
+| 3301 | 0.052328441 | 0.044126822 | 0.001319940 | +0.006881679 |
+
+`S−M−fee` 的逐种子残差在数值舍入范围内。平均差 +0.0071711698，按同一图像跨种子配对 bootstrap 的 95% 区间 `[+0.0048749138,+0.0094976293]`。这是完整终端律上的期望结果；一次 sampled rollout 的随机收益不要求每个种子都胜，不能混用两种评价。
+
+三个种子文字正确率从静态的 0.638593/0.664581/0.684507 提高到 0.647139/0.669244/0.689451；像素误差从 0.055458/0.057000/0.053134 降至 0.054633/0.054744/0.052103。平均 MAC 为 8800.96/9253.65/8722.84；其中一个种子高于静态的约 8992，不能声称每个模型都降低计算量。
+
+V2是在看过 V1 后继续开发，并复用了同一组 360 个图像；三个 generator seed 不是三套新数据。上述开发结果本身支持“小任务存在可学习且能覆盖控制 MAC 费用的条件策略”这一窄结论，不能当作独立确认。原 360 图像实际一次抽样的平均动态−静态净效用差仍为 **−0.0005070371**；完整期望为正不允许删除这个负结果。条件噪声诊断的 MCSE 为 0.0105933021、z 为 −0.7248174，只针对固定 law 的随机抽样，不是数据泛化 CI。[结果总报告](RESULTS_ZH.md)、[条件噪声诊断](evidence/v2/sampling_noise_diagnostic.json)。
+
+### 6.3 未用官方分区的完整确认与有限核验
+
+冻结协议 SHA-256 为 `d2cde87cfedbc1f6449d4c45fb995cd669f5077b3595a6fe4793c54644f6f611`。Colab 已完成并收取完整 9,221,712 字节 ZIP，SHA-256 为 `fb65bafe5905fddebe487cb5bf810bef3347a7f9381cd57ebefc4b0bec7f6264`；提交与释放各一次。没有训练、重新选 head、路线、fallback、corruption 或样本子集。[原产物](evidence/confirmation/confirmation_results.zip)、[执行回执](evidence/confirmation/public_execution_receipt.json)。
+
+来源 gate 在读取新 tra 前，将官方 tes 的全部 1797 行按原始 ID 精确对齐旧数据；独立 checker 进一步核对全部 3823 个 tra 行及逐位 corruption。tra 内重复像素组和与 tes 同像素的 tra 行均为 0，全部行保留。22,938 条实际路径的动作、token、路线、整数 MAC 与预算逐项核对；5000 个同图像行配对 bootstrap 值逐值相同。主净效用差 +0.0071306314568；三个 seed 差为 +0.0096822840503、+0.0058852706793、+0.0058243396408。
+
+pooled 期望差为 accuracy +0.00552891882、G +0.00627591037、weighted MSE −0.00119581111、MAC −170.94421790。实际一次抽样均值净效用差为 +0.00351163601，但并非每个 seed 的每项 sampled 质量都改善；seed 2207 的期望 MAC 增加约 50.44574，不能声称每个模型都节省计算。[逐指标核验](evidence/confirmation/independent_audit/metrics.csv)。
+
+首次 checker 的 $2\times10^{-7}$ score 容忍确实失败：18,660 次调用中 10 次超限，最大差 $8.124998585\times10^{-7}$。NumPy 2.4.6 生成端与 2.3.5 核验端的最大图像差为 $1.192092896\times10^{-7}$；全部 score 误差均小于记录决策余量，全部离散字段一致。最终明确采用此前 HIA native 已有的 $2\times10^{-6}$ 跨版本 profile，原更紧阈值失败保留，没有修改实验或结果。首次临时失败文件在环境重连后丢失，现记录注明由工具日志恢复，不能当作该原文件原字节。[首次失败](confirmation/CHECKER_FIRST_FAILURE.json)、[完整诊断](evidence/confirmation/score_replay_diagnostics.json)、[最终核验](evidence/confirmation/independent_audit/summary.json)。
+
+独立积分另写 bank 决策、终值与费用求和，最大效用误差约 $8.23\times10^{-7}$、expected MAC 误差约 0.0039063；生成状态转移仍复用冻结 NumPy core。同源重放是可重现性证据，不是第二套独立神经内核或未来状态统一误差界。官方元数据声明不同 writer 集合，但无逐行 writer ID；区间没有 writer 聚类校正，不含重新训练或新 benchmark 不确定性。
+
+另外完成全部五固定路线的事后强对照，三个 seed 及 pooled 的最佳静态路线仍是 T。该诊断没有改变原 primary/CI 或部署策略；冻结动态相对 T 的 pooled ΔG 为正、ΔMAC 为负，仅支持这个固定对照和线性登记费用的代数比较，不能推广成全成本或全策略最优。[五路线诊断](evidence/confirmation/posthoc_static_routes.json)。原确认 raw 实现的动态/静态实际循环合计为 13.702644/2.164813 秒，动态约慢 6.33 倍；MAC 获益不等于端到端速度获益。新的匹配性能协议另行执行与核验，不预记结论。
+
+## 7. HIA 的实际用途与边界
+
+c114 状态报告引用的 HIA 证据包含 376 个唯一输入的四候选整数核，以及 17 状态有限求解器到 HIA 的精确桥接。joint digits 原包还记录 8628 条路径、17256 次控制调用，greedy actor 全部 T→STOP，对齐并不等同于真实推理加速。
+
+HIA 适合先承接有明确输入/输出/成本的控制核：dot product、预算合法性、threshold/argmax、确定平局规则、精修/停止状态机和恢复。它不能仅凭语言名称解决 encoder 充分性、奖励校准、critic 偏差或端到端梯度。大张量算子、自动微分、GPU/NPU 后端、分布式训练和权重更新必须各有实现与测量。
+
+主线 `.hia/.hepta` 扩展路径共 13 项，此数值只是源码盘点，不是语言功能评测。对新线性 continuation heads，HIA 若要声明落地，必须实际核对同特征的 score、margin 边界、动作、token 随机流、图像、路线和 MAC，并测量匹配硬件上的控制时延；float score 相近不能保证阈值附近动作相同。
+
+### 7.1 本轮已完成的 HIA 控制接入
+
+`hia_gate/gate.hia` 实现六个 u32 输入的预算、阈值和 STOP/T/I 核。已真实导入 Core、HIA direct emit 为 object/ELF，并完成 Core admission、encoding check 和独立 Core→最终 ELF 的全输入模型 refinement；没有依赖 C/Rust/LLVM codegen 或外部汇编器。GNU ld 只链接生成对象。精确 Core/ELF、profile、完整 scoped checks 和脱敏原件均在 `hia_gate/`，不会以报告文字替代真实回执。
+
+控制核保留 root 的未来 child 费用、精修的 3200/4928 MAC、18000 硬预算、严格阈值和 T 优先平局规则。浮点线性头、encoder 与 refiners 仍在 NumPy；HIA 消费已经得到的量化 scores。adapter 只读封存 policy 和实际 trace，不读 targets/labels，逐路径核对状态、行动、路线和成本。
+
+| 实际原生比较 | V1 | V2 |
+| --- | ---: | ---: |
+| 1080 条 rollout 中实际达到的决策 | 2160 | 1798 |
+| 另加同一套边界 case | 252 | 252 |
+| 真实 ELF 调用数 | 2412 | 2050 |
+| float/Q24/native 动作差异 | 0 | 0 |
+| 最小 score−threshold 绝对距离 | 0.000317970 | 0.000024023 |
+
+量化为 Q24 加无符号偏置，舍入误差最多 `2^-25`，非有限或超出范围直接拒绝。上述全部真实路径保持动作，从而保持已记录路径的选择与账本；它没有重新执行完整神经生成器，也没有证明未来任意接近阈值的浮点输入都等价。V2 更丰富的 STOP、T、I、IT、TI 路线仍逐项通过，证明接口不依赖 additive 或 token-bank 的 head family。
+
+独立 Safe Core 模型检查 238 条机器指令、16 条机器终端路径；五项 SMT 义务得到预期 sat/unsat。可信前提包括独立 Python Core/x86/ELF 模型、Z3、合规调用者、loader/libc；未证明完整硬件 ISA、整个 HIA 语言、并发/信号/故障、checker 自身或时间性质。`hia_gate/machine_validation.json` 逐项保留这些边界。
+
+另有真实 HIA evaluate 的 252-case workload 完成回执；该次使用同一 ELF 作 baseline/candidate，结果 unchanged，明确不声称优化获益。本地调用总计 4462，但其中重复了两次同一套 252 边界，不能扩大为更多不同边界。完整 measurement/成本账本的后续只读分页存在原 job 目录缺失，已记录缺页，不补造完整本地账本，也未重提未知执行。当前证明和功能执行闭合了这一标量控制核的特定资格，不关闭完整训练/推理 HIA 化或速度收益 blocker。
+
+### 7.2 HIA 已进一步真正驱动 V2 逐步生成
+
+在分数/路径回放通过之后，本轮新增 `hia_gate/native_rollout.py`，以精确 V2 `d215b4eb…` 的源码与 policy seal 重新执行全部 1080 条动态生成路径。每一步先由冻结 NumPy encoder/head 产生当前 scores，再调用已验证的 HIA `choose`，由其返回值立即决定实际执行 T、I 或停止。原参考 trace 和 clean target 在全部生成完成且 seal 写出之后才读取；没有用保存的 score 或原 float 动作驱动新路径。
+
+真实生成中调用 HIA 1798 次，实际执行 T refiner 639 次、I refiner 245 次。token、route、action、MAC、forced-stop 全部与原 V2 一致，最大实际 MAC 14220，没有越过 18000 预算。跨本地 NumPy 2.3.5 与 Colab 2.4.6，图像最大差 `5.960464477539063e-8`，score 最大差 `2.8758247871962794e-7`；13 个量化分数坐标改变、最多 5 个 Q24 单位，但没有动作变化。以同一独立 float64 评分函数比较，最大逐图净效用差为 `5.939966296608645e-10`。
+
+`hia_gate/live_v2/receipt.json`、generation seal、压缩的完整输出与逐路径比较记录保存了真实执行证据。量化/参数准备共约 0.010963 秒，ctypes 调用共约 0.007627 秒，包含浮点模型的三个生成循环合计约 1.21104 秒；这些是带计时器、Python 和 FFI 开销的单次记录，不是端到端加速对照。此步骤关闭了“新 HIA 核只做事后 trace 比较、尚未实际驱动生成”的接入子项；浮点头、生成器、训练和效用评价仍在 NumPy。
+
+## 8. 仍然开放的 blocker 与最小验收
+
+| Blocker | 当前证据 | 需要什么才能关闭 |
+| --- | --- | --- |
+| 实际条件自适应收益 | 原 joint/V1 负结果保留；V2 开发及 3823 未用官方行确认均为正，独立核验完成 | 已关闭固定小任务、冻结模型及原价格的确认子项；新任务、预算变化及全成本仍需验证 |
+| 联合状态与 encoder 充分性 | 已有有限充分性理论及 stem/feature 合同 | 把内容、跨模态进度、cache、预算、时钟、偏好和模型版本接成真实状态；用实际执行核量化预测/抽象误差 |
+| 任务质量的四模态联合模型 | 小型四模态重建、真实文本、数字双输出分别存在 | 至少先在有意义的双通道任务上同时建立生成质量、动态控制和总成本，再扩展真实音频/视频 |
+| 原始递归 NDU 与偏好形成联合训练 | 已有有限推导、固定偏好/delta=0 训练 | 明确真实动态、外部评价和离散算子，在相同模型上更新参数并验证；不能将固定 reward 的控制实验称为全部 NDU |
+| 质量约束 | 原 G 允许文字收益覆盖像素恶化；本轮 V2 恰在三个期望指标中都改善，但目标本身没有硬质量约束 | 事先声明各模态阈值/联合评价或 Pareto 任务，训练与最终评价一致；不根据已看 test 改目标 |
+| 普通产品入口及结算 | 原生反馈、同候选完成与许多 owner 接口存在 | 相同任务/候选/权限/预算下，将真实 owner 输入、生成执行、资源结算和恢复串成可验证链路 |
+| 主线整合与回归 | 研究包和 main 边界明确；历史报告还保留超时及后继验证未决 | 对准备合入的精确提交跑必要 gate；不能以部分 fixture 修复重分类旧 suite 失败/超时 |
+| 远端旧请求历史状态 | c114 记录过 v4 原 T4 请求历史效果、checkpoint、费用、释放未知 | 由原请求权威回执闭合历史；新实验成功不能替旧请求补造终态 |
+| HIA 全模型接入 | 新整数核已真实编译、独立验证、V1/V2 回放；已在 1080 条 V2 真实生成中逐步选择动作，浮点头和模型仍为 NumPy | 明确需要移植的算子、张量/自动微分能力和一致性；不能以已闭合控制接入推断整模型原生 |
+| 泛化与性能 | V1/V2 开发 cohort 复用；未用官方分区确认完成；原 raw 动态约慢 6.33 倍；HIA 未证明加速 | writer 聚类及重新训练/跨任务统计，匹配硬件的总时延/内存/能耗/费用；新性能实验需另核验 |
+
+这张表定义剩余工作的证据要求。理论成立、代码存在、测试通过、效果获益、主线发布与产品运行是不同层级，不能用其中一项替代另一项。
