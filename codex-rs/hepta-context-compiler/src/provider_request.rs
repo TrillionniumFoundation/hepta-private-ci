@@ -32,6 +32,12 @@ use crate::prepare_delivery_v2;
 use crate::record_serialization;
 use crate::verify_admission_snapshot_successor_v2;
 
+#[path = "canonical_text.rs"]
+mod canonical_text;
+pub use canonical_text::canonical_context_text_serializer_digest_v3;
+pub use canonical_text::canonical_context_text_template_digest_v3;
+pub use canonical_text::record_canonical_text_serialization_v3;
+
 pub const MAX_PROVIDER_FINAL_REQUEST_BYTES_V2: usize = 32 * 1024 * 1024;
 pub const MAX_CANONICAL_CONTEXT_SEGMENTS_V2: usize = 8_193;
 pub const MAX_PROVIDER_REQUEST_SEGMENTS_V2: usize = 16_384;
