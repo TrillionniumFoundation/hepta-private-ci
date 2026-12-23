@@ -383,6 +383,10 @@ use event_buffer::EventBuffer;
 use state::AgentdState;
 pub use state::AgentdInitialMemorySourceV1;
 pub use state::AgentdOwnedMemoryCandidatesV1;
+pub use state::AgentdCompiledMemoryContextV1;
+pub use state::AgentdMemoryContextAdmissionV1;
+pub use state::AgentdMemoryContextRevalidationV1;
+pub use state::AgentdSerializedMemoryContextV1;
 
 pub use shared_terminal_source_binding::DecisionReplayBindingErrorV1;
 pub use shared_terminal_source_binding::DecisionReplayBindingV1;

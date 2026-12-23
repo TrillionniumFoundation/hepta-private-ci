@@ -53,6 +53,10 @@ impl AgentdIntelligenceInvocationProviderV1 for MemoryReaderProvider {
 }
 
 async fn seed_memory(test: &InputFixture) {
+    seed_memory_value(test, "initial-context-lemon", "lemon orchard evidence").await;
+}
+
+async fn seed_memory_value(test: &InputFixture, key: &str, content: &str) {
     let access = CognitiveAccess::agent_private(test._fixture.state.identity().agent_id.clone());
     let now = i64::try_from(now_ms().expect("clock") / 1_000).expect("seconds");
     let cut = test
@@ -70,15 +74,15 @@ async fn seed_memory(test: &InputFixture) {
                 source: &SourceDraft {
                     scope: CognitiveScope::AgentPrivate,
                     kind: LedgerSourceKind::ExplicitMemoryDirective,
-                    event_key: "initial-context-lemon".to_string(),
-                    content: b"lemon orchard evidence".to_vec(),
+                    event_key: key.to_string(),
+                    content: content.as_bytes().to_vec(),
                     observed_at_unix_seconds: now,
                 },
                 draft: &MemoryDraft {
-                    stable_key: "initial-context-lemon".to_string(),
+                    stable_key: key.to_string(),
                     revision: MemoryRevisionDraft {
                         scope: CognitiveScope::AgentPrivate,
-                        content: "lemon orchard evidence".to_string(),
+                        content: content.to_string(),
                         verification: MemoryVerification::Verified,
                         lifecycle: MemoryLifecycleState::Active,
                         valid_from_unix_seconds: 0,
@@ -184,3 +188,6 @@ async fn published_memory_source_rechecks_actual_publication_across_sqlite_await
     assert!(test.client.run_status(test.request.body.run_id.clone()).await.expect("real run owner").is_none());
     test.stop().await;
 }
+
+#[path = "objective_memory_context_tests.rs"]
+mod context_payload;

@@ -17,6 +17,13 @@ use crate::ObjectiveMemoryCandidatesV1;
 
 use super::AgentdState;
 
+#[path = "objective_memory_context.rs"]
+mod context;
+pub use context::AgentdCompiledMemoryContextV1;
+pub use context::AgentdMemoryContextAdmissionV1;
+pub use context::AgentdMemoryContextRevalidationV1;
+pub use context::AgentdSerializedMemoryContextV1;
+
 /// Only the published Objective view constructs this original-owner capability.
 /// Keeping it cannot keep a daemon or writer alive, renew a deadline, choose a
 /// different publication, or resolve an ambient/latest run.

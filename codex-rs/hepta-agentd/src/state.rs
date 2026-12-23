@@ -38,6 +38,10 @@ mod objective_candidates;
 mod initial_memory;
 pub use initial_memory::AgentdInitialMemorySourceV1;
 pub use initial_memory::AgentdOwnedMemoryCandidatesV1;
+pub use initial_memory::AgentdCompiledMemoryContextV1;
+pub use initial_memory::AgentdMemoryContextAdmissionV1;
+pub use initial_memory::AgentdMemoryContextRevalidationV1;
+pub use initial_memory::AgentdSerializedMemoryContextV1;
 #[path = "state_objective_submit.rs"]
 mod objective_submit;
 
