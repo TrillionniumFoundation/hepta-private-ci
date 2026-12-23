@@ -1,0 +1,50 @@
+{
+  "schema": "natural-enumerated-model-law-functional-protocol-v1",
+  "status": "source_and_synthetic_only_before_real_natural_result_access",
+  "reviewed_main_commit": "8ff72549f6972c29fa4466e1b77be918ad353b83",
+  "law_origin": "enumerated_frozen_generator",
+  "empirical_observation_count": null,
+  "statistical_independence_claimed": false,
+  "native_Rust_source_changed_or_consumer_integrated": false,
+  "single_tree_profile": {
+    "decision_occurrences": 9, "terminal_occurrences": 73,
+    "complete_action_laws": 45, "conditional_branches": 81,
+    "terminal_mass_units": 1024, "retained_actor_denominator": 16,
+    "actions": ["refine_text", "refine_image", "refine_audio", "refine_video", "stop"],
+    "refinement_innovations": [-1, 1], "each_innovation_mass": [1, 2],
+    "stop_conditional_mass": [1, 1], "hard_budget": 2,
+    "stop_preserves_unspent_budget": true,
+    "nonterminal_reward": "0", "terminal_continuation": "0",
+    "terminal_reward": "original G minus full original depth fee, once",
+    "eta": "1", "discount": "1"
+  },
+  "mass_contract": {
+    "positive_integer_ratio": true, "non_dyadic_denominators_allowed": true,
+    "single_tree_type_denominator_cap": 1024,
+    "Q32_probability_rounding_or_pseudo_sample_replication": false,
+    "cross_context_observable_posterior_quotient_implemented": false,
+    "future_quotient": "Needs its own exact bounded general ratios; never silently round or cap a new profile to1024."
+  },
+  "information_contract": {
+    "actor_fields": ["original_public_history_sha256", "state_f32", "mask_f32", "remaining_refines", "visible_emissions"],
+    "context_target_innovation_or_occurrence_ID_in_actor_input": false,
+    "group_key": ["model_scope", "original_public_history_sha256"],
+    "group_requires_same_observation_and_retained_actor": true,
+    "free_per_occurrence_argmax_is_only_a_relaxation": true,
+    "shared_neural_global_optimum_claimed": false,
+    "terminal_hidden_state_invented": false
+  },
+  "bindings": ["external original audit SHA", "frozen11reader", "exact tree bytes", "audited selected checkpoint plus caller expected SHA", "entry and core version", "target source hashes outside actor", "quality and full-fee contract"],
+  "hash_binding_is_authentication_or_model_reexecution": false,
+  "Bellman_contract": {
+    "all_five_actions_and_all_needed_successors_required": true,
+    "unknown_state_action_or_continuation_rejected": true,
+    "exact_law_reward_contract_and_target_bound": true,
+    "all_terminal_continuations_zero": true,
+    "additional_utility_fee_allowed": false,
+    "physical_budget_deduction_is_not_a_second_utility_fee": true,
+    "numerical_backup_or_error_bound_claimed": false
+  },
+  "synthetic_functional_checks": ["73leaf/1024 reconstruction", "45laws/81branches", "all slots paths rewards", "same public history with different target/context", "unknown and missing coverage", "double fee rejection", "tuple/bytes immutability", "finite words", "1/3 exact mass"],
+  "synthetic_scope": "Actual stdlib synthetic media/tree audit; archive/checkpoint provenance wrapper is a labelled synthetic mock. No ML or producer import, real bank, natural outcome, solver or training run."
+}
