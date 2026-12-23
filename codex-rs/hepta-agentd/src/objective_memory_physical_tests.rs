@@ -30,6 +30,9 @@ mod canonical_turn;
 #[path = "objective_memory_physical_preparation_tests.rs"]
 mod warm_preparation;
 
+#[path = "objective_memory_current_cut_tests.rs"]
+mod current_cut;
+
 async fn physical_probe(
     extra: Option<&str>,
 ) -> (InputFixture, RankFixture, AgentdInitialMemorySourceV1) {

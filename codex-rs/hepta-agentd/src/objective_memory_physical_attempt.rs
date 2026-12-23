@@ -206,6 +206,11 @@ impl<A: AgentdMemoryPhysicalAdaptersV1> MemoryAttempt<A> {
             .map_err(policy_error)?;
         let read = self.compilation.context.revalidate_memory().await?;
         self.require_final_owners()?;
+        self.compilation
+            .context
+            .observation
+            .revalidate_current_cognitive_cut()
+            .await?;
         let mut state = self
             .state
             .lock()
@@ -383,6 +388,11 @@ impl<A: AgentdMemoryPhysicalAdaptersV1> MemoryAttempt<A> {
             ));
         }
         self.require_final_owners()?;
+        self.compilation
+            .context
+            .observation
+            .revalidate_current_cognitive_cut()
+            .await?;
         let mut state = self
             .state
             .lock()

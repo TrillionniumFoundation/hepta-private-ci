@@ -307,7 +307,7 @@ impl AgentdState {
         }
     }
 
-    fn require_objective_candidate_readiness(&self) -> Result<(), AgentdError> {
+    pub(super) fn require_objective_candidate_readiness(&self) -> Result<(), AgentdError> {
         let runtime = self.runtime.lock().map_err(poisoned_state)?;
         require_cognitive_control_ready(
             runtime.lifecycle,

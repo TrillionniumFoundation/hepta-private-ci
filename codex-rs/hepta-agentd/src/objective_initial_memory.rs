@@ -17,6 +17,9 @@ use crate::ObjectiveMemoryCandidatesV1;
 
 use super::AgentdState;
 
+#[path = "objective_memory_current_cut.rs"]
+mod current_cut;
+
 #[path = "objective_memory_context.rs"]
 mod context;
 pub use context::AgentdCompiledMemoryContextV1;

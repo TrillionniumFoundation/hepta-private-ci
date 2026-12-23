@@ -69,6 +69,7 @@ pub(super) struct Adapters {
     pub(super) context_tokenizer_digest: Digest32,
     pub(super) after_provider_tokenization: Mutex<Option<Box<dyn FnOnce() + Send>>>,
     pub(super) after_successor_read: Mutex<Option<Box<dyn FnMut() + Send>>>,
+    pub(super) after_record_verification: Mutex<Option<Box<dyn FnMut() + Send>>>,
     identity: ExactTokenizerIdentityV2,
     pub(super) canonical_prompt: OnceLock<(ContextModelProfileV2, Digest32)>,
     pub(super) wrong_canonical_profile: AtomicBool,
@@ -98,6 +99,7 @@ impl Adapters {
             context_tokenizer_digest: identity.identity_digest(),
             after_provider_tokenization: Mutex::new(None),
             after_successor_read: Mutex::new(None),
+            after_record_verification: Mutex::new(None),
             identity,
             canonical_prompt: OnceLock::new(),
             wrong_canonical_profile: AtomicBool::new(false),
@@ -124,13 +126,22 @@ impl ContextAdmissionVerifierV2 for Adapters {
         digest("qualification.physical-admission-authority")
     }
     fn verify_record(&self, record: &ContextAdmissionRecordV2) -> bool {
-        !self.revoked.load(Ordering::SeqCst)
+        let current = !self.revoked.load(Ordering::SeqCst)
             && self
                 .state
                 .lock()
                 .expect("fixture authority")
                 .records
-                .contains(record)
+                .contains(record);
+        if let Some(callback) = self
+            .after_record_verification
+            .lock()
+            .expect("record boundary")
+            .as_mut()
+        {
+            callback();
+        }
+        current
     }
     fn verify_snapshot(&self, snapshot: &ContextAdmissionSnapshotV2) -> bool {
         !self.revoked.load(Ordering::SeqCst)
