@@ -278,6 +278,10 @@ def run(args, result, journal):
                 if action == "imports" and dependency_report is not None:
                     verify_imported_files(dependency_report)
                 if action == "closure" and closure is not None:
+                    diagnostics = closure.diagnostics()
+                    result["loaded_closure_diagnostics"] = diagnostics
+                    if diagnostics["module_rejections"] or diagnostics["io_or_budget_errors"]:
+                        result["passed"] = False
                     result["loaded_closure"] = closure.close()
                 if action == "overlay" and overlay is not None:
                     result["official_torch_overlay"] = verify_reuse(overlay, args.started_monotonic + 3470)

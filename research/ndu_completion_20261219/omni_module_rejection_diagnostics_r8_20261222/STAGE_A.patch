@@ -1,0 +1,117 @@
+--- r7/loaded_closure.py
++++ r8/loaded_closure.py
+@@ -1,5 +1,6 @@
+ """SOURCE ONLY: official third-party records and observed loaded-file closure."""
+ import importlib.metadata
++import hashlib
+ import json
+ import os
+ from pathlib import Path, PurePosixPath
+@@ -95,6 +96,8 @@
+         self.trusted = {str(Path(p).resolve(strict=True)): row for p, row in trusted.items()}
+         self.provider_system, self.provider_devices, self.owner_index = {}, {}, None
+         self.observation_bytes = 0
++        self.module_snapshots, self.module_rejections, self.diagnostic_errors = [], [], []
++        self.diagnostic_reserved_bytes = 0
+         self.native_versions = native_versions
+         self.expected_base = {normalized(k): v for k, v in expected_base.items()}
+         record = torch_members["torch-2.14.1+cu130.dist-info/RECORD"]
+@@ -248,8 +251,10 @@
+         self.provider_devices[filename] = row
+         return row
+ 
+-    def _loaded(self, filename, fetch):
++    def _loaded(self, filename, fetch, context=None):
+         path = Path(filename).resolve(strict=True)
++        if context is not None:
++            context["resolved_path"] = str(path)
+         key = str(path)
+         if key in self.known:
+             require(snapshot(path) == self.known[key]["stat"], "known_loaded_file_changed")
+@@ -272,14 +277,68 @@
+             self._provider_system(path)
+             self.checked[key] = self.provider_system[key]["identity"]
+ 
++    def _write_diagnostic(self, name, raw):
++        # Share the existing 8 MiB per observation / 32 MiB total cap.
++        require(len(raw) <= 8 << 20 and self.observation_bytes + len(raw) <= 32 << 20,
++                "complete_loaded_observations_fit_artifact_contract")
++        self.observation_bytes += len(raw)
++        self.diagnostic_reserved_bytes += len(raw)
++        write_new(self.output / name, raw)
++
++    def _snapshot_modules(self, label, modules):
++        row = {"label": label, "file": label + ".modules.json",
++               "identity": None, "persisted": False}
++        self.module_snapshots.append(row)
++        raw = (json.dumps({"label": label, "stage": "modules_precheck", "modules": modules,
++                           "admission_checked": False}, sort_keys=True, allow_nan=False,
++                          separators=(",", ":")) + "\n").encode()
++        row["identity"] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
++        self._write_diagnostic(row["file"], raw)
++        row["persisted"] = True
++
++    def _record_module_rejection(self, context, error):
++        # This record never permits a rejected file and never replaces its exception.
++        row = {**context, "failure_type": type(error).__name__, "failure_rule": str(error),
++               "module_snapshot": (dict(self.module_snapshots[-1]) if self.module_snapshots else None),
++               "rejection_record_persisted": False, "rejection_record_identity": None}
++        self.module_rejections.append(row)
++        try:
++            content = {key: value for key, value in row.items() if key not in
++                       {"rejection_record_persisted", "rejection_record_identity"}}
++            raw = (json.dumps(content, sort_keys=True, allow_nan=False,
++                              separators=(",", ":")) + "\n").encode()
++            self._write_diagnostic(context["label"] + ".rejection.json", raw)
++            row["rejection_record_identity"] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
++            row["rejection_record_persisted"] = True
++        except BaseException as logging_error:
++            self.diagnostic_errors.append({"label": context["label"],
++                "failure_type": type(logging_error).__name__, "message": str(logging_error)})
++
++    def diagnostics(self):
++        return {"module_snapshots": list(self.module_snapshots),
++                "module_rejections": list(self.module_rejections),
++                "io_or_budget_errors": list(self.diagnostic_errors),
++                "diagnostic_reserved_bytes": self.diagnostic_reserved_bytes,
++                "observation_and_diagnostic_reserved_bytes": self.observation_bytes,
++                "scope": "observation only; no new allowed path or ownership rule"}
++
+     def observe(self, label, fetch):
+         modules = {name: getattr(module, "__file__", None) for name, module in list(sys.modules.items())}
+         require(len(modules) <= 16384, "loaded_module_count_bound")
+-        for name, filename in modules.items():
+-            if not filename or filename.startswith("<"):
+-                continue
+-            require(not filename.endswith((".pyc", ".pyo")), "no_unbound_loaded_bytecode")
+-            self._loaded(filename, fetch)
++        context = {"label": label, "stage": "modules_snapshot", "module_name": None,
++                   "original_filename": None, "resolved_path": None}
++        try:
++            self._snapshot_modules(label, modules)
++            for name, filename in modules.items():
++                context.update(stage="module_loop", module_name=name,
++                               original_filename=filename, resolved_path=None)
++                if not filename or filename.startswith("<"):
++                    continue
++                require(not filename.endswith((".pyc", ".pyo")), "no_unbound_loaded_bytecode")
++                self._loaded(filename, fetch, context)
++        except BaseException as error:
++            self._record_module_rejection(context, error)
++            raise
+         mapped = {}
+         for line in Path("/proc/self/maps").read_text().splitlines():
+             parts = line.split(maxsplit=5)
+--- r7/worker.py
++++ r8/worker.py
+@@ -278,6 +278,10 @@
+                 if action == "imports" and dependency_report is not None:
+                     verify_imported_files(dependency_report)
+                 if action == "closure" and closure is not None:
++                    diagnostics = closure.diagnostics()
++                    result["loaded_closure_diagnostics"] = diagnostics
++                    if diagnostics["module_rejections"] or diagnostics["io_or_budget_errors"]:
++                        result["passed"] = False
+                     result["loaded_closure"] = closure.close()
+                 if action == "overlay" and overlay is not None:
+                     result["official_torch_overlay"] = verify_reuse(overlay, args.started_monotonic + 3470)
