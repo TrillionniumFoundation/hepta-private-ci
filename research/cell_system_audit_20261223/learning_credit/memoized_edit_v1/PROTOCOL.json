@@ -1,0 +1,65 @@
+{
+  "schema": "hepta.cell-credit.memoized-edit.protocol.v1",
+  "reference": "../finite_edit_v1/PROTOCOL.json, exact hash in REFERENCE_PINS.json",
+  "key": [
+    "complete immutable kernel reference identity",
+    "complete immutable Episode value including parameter version, initial state, target, A/u sequence and baseline theta",
+    "actual candidate theta"
+  ],
+  "key_equality": "Full Python tuple/dataclass equality, not digest-only equality",
+  "entry": "Immutable actual native trajectory with execution id; returned dictionaries are fresh copies",
+  "capacity": 64,
+  "max_lookups": 128,
+  "core_expected": {
+    "served_evaluations": 71,
+    "actual_native_replays": 32,
+    "cache_hits": 39,
+    "native_calls": 88,
+    "native_calls_by_request_group": {
+      "baseline": 23,
+      "candidate": 63,
+      "witness": 2
+    },
+    "reference_native_calls": 163,
+    "saved_native_calls": 75,
+    "candidate_decisions": 60,
+    "policy_selection_records": 20
+  },
+  "boundary_probes": {
+    "separate_native_calls": 14,
+    "misses": [
+      "new_parameter_version",
+      "new_target",
+      "new_initial_state",
+      "new_input_sequence",
+      "new_matrix_sequence",
+      "new_actual_theta",
+      "fresh_capacity_one_cache_baseline"
+    ],
+    "hits": [
+      "equal_context_clone",
+      "caller_mutation_first_read",
+      "caller_mutation_second_read"
+    ],
+    "zero_native_rejections": [
+      "invalid_parameter_domain",
+      "changed_kernel_reference_identity",
+      "capacity_exhausted"
+    ]
+  },
+  "total_native_budget": 102,
+  "boundary_low_level_phase": "witness; high-level accounting separates 2 original diagnostic calls from 14 cache-boundary calls",
+  "core_cache_expected_entries": 32,
+  "after_boundary_expected_main_cache_entries": 38,
+  "fixed_behavior": "Every baseline, candidate, selection and diagnostic witness value must equal the previously qualified plain replay record. Cached outputs never count as new native replays or additional loss gain.",
+  "scope": {
+    "training_updates": 0,
+    "T_D_E_reads": 0,
+    "production_commits": 0,
+    "new_hia_builds": 0,
+    "cache_lifetime": "one process / one qualification invocation",
+    "cache_durability": false,
+    "independent_production_consumer": false,
+    "timing_claim": "One functional run only; saved native calls are measured, but no causal wall-clock speedup claim against the earlier separate reference run."
+  }
+}
