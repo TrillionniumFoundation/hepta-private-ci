@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.ndu.hcsn-vectorized.vjp-root-source-review.v1",
+  "manifest_sha256": "77edeaf235a9b55945ba211c856de9d51f74cc8cb16c05f6e19c5f9ae98e109e",
+  "review": "Complete source read by root and runtime peer before first new VJP execution. Root also reviewed the already published core and prospective protocol.",
+  "checked_files": [
+    {
+      "file": "ARCHIVE_PROTOCOL.json",
+      "bytes": 2115,
+      "sha256": "ba1feae14058cdf64ce5569a09b07c4917196d7562b222d870cfa31de5d6bfc1"
+    },
+    {
+      "file": "QUALIFICATION_PROTOCOL.json",
+      "bytes": 6999,
+      "sha256": "73bbb0fb306533f41611148dbf82ec0bf87f4a529bcfc67f7aff7c3281c05976"
+    },
+    {
+      "file": "VJP_QUALIFICATION_PROTOCOL.json",
+      "bytes": 12824,
+      "sha256": "a74972e0556986e6eade8e7977b5791b8df554296049fecddd257247282d2900"
+    },
+    {
+      "file": "backward.py",
+      "bytes": 10964,
+      "sha256": "245fa337bdc120ebe2c7811a54f74f947e0ff5e24c1b29248e9c7f493ed2cbe9"
+    },
+    {
+      "file": "benchmark_forward.py",
+      "bytes": 4564,
+      "sha256": "630786a15abfe22456792f8e3886e09613fcb3e816e2963eeb7278267091a877"
+    },
+    {
+      "file": "benchmark_vjp.py",
+      "bytes": 4868,
+      "sha256": "863a5e924123f942c014c86f1f92264d28e37b83b4adcb24b89ec0787f75c31a"
+    },
+    {
+      "file": "inputs.py",
+      "bytes": 7447,
+      "sha256": "d8a5f68342c5538ce817ea7c85d6346084a6e4af4b81263e0f2a26ce0e2ed166"
+    },
+    {
+      "file": "qualify_forward.py",
+      "bytes": 18596,
+      "sha256": "45b26fd56ce26904bd6fe1cd09df468a6f9b8756fb15da8dcb33d7b898d105f3"
+    },
+    {
+      "file": "qualify_vjp.py",
+      "bytes": 8859,
+      "sha256": "23b60458d088d3426c8e7b79e9ca032551414e835e38d25bf7a0569277bc1168"
+    },
+    {
+      "file": "records.py",
+      "bytes": 9371,
+      "sha256": "12691f16d6ae8b6da46b2065d96e81c061cb75ef13c6511802310e73642668c4"
+    },
+    {
+      "file": "vectorized.py",
+      "bytes": 11530,
+      "sha256": "378a9f94a29cb8618bd53f92016384bb102c25018d90bc97297e221d168b95ef"
+    },
+    {
+      "file": "vjp_cases.py",
+      "bytes": 7117,
+      "sha256": "0374ca31e610fa866bcee037ee333bd44b6bc168958cb0ed9d7305c0a64a5a16"
+    },
+    {
+      "file": "vjp_finite_difference.py",
+      "bytes": 11071,
+      "sha256": "e58ff68b5a9b7b53359e4d40fa254b54f8fddd7da3d60a224d1268652754d488"
+    },
+    {
+      "file": "vjp_inputs.py",
+      "bytes": 3200,
+      "sha256": "9f9382cde0607a1bdc36606e69db7338b0c14fa9bfd0926e62f2e665947ecf26"
+    },
+    {
+      "file": "vjp_records.py",
+      "bytes": 7917,
+      "sha256": "cff805a4789258279de58b745f6c7d589466980b4b0f323ece4a34d266edf92f"
+    },
+    {
+      "file": "vjp_structure.py",
+      "bytes": 11971,
+      "sha256": "b05cf5fbffd4c38074b50d5fb2dcfca72a5dda8c7a68fc8642112e010784162d"
+    }
+  ],
+  "static_checks": [
+    "Exact 16-file manifest identities",
+    "AST only; no candidate import or data decoding",
+    "Complex source files below 500 lines",
+    "No trailing whitespace"
+  ],
+  "reviewed_contracts": [
+    "Original scalar pullback on original scalar traces and on reconstructed batched traces are separate comparisons.",
+    "Per-sample and summed parameter gradients are retained; there is no hidden averaging.",
+    "Upper-layer held drive feeds the lower current endpoint before lower reverse propagation.",
+    "Fixed 204 finite-difference directions retain both centered steps, Richardson combination and every branch mask.",
+    "Failed cases and full binary64 arrays remain in the result; no data/tolerance selection.",
+    "First execution is local qualification only, without benchmark."
+  ],
+  "numerical_status": "not_yet_executed",
+  "new_vjp_imported_by_root": false,
+  "source_closure_frozen": true
+}
