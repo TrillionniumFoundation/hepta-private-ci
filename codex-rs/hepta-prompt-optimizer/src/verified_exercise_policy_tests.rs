@@ -104,8 +104,9 @@ fn exercise_policy_preserves_v2_currentness_for_empty_portfolio() {
     let portfolio =
         verify_selected_prompt_portfolio_v2(value, context).expect("verified portfolio");
     let dir = tempfile::tempdir().expect("registry directory");
+    let registry_path = dir.path().join("registry");
     let registry_owner =
-        DurablePromptRegistry::open_state_dir(dir.path(), /*maximum_records*/ 64)
+        DurablePromptRegistry::open_state_dir(&registry_path, /*maximum_records*/ 64)
             .expect("empty registry");
     let registry = registry_owner.registry().expect("read registry");
     let request = PromptExercisePolicyRequestV2 {

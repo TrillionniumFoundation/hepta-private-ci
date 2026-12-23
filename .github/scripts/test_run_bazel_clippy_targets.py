@@ -94,19 +94,21 @@ class ClippyTargetSelectionTests(unittest.TestCase):
         )
         if runner is None:
             env.pop("RUNNER_OS", None)
+        command = [self.bash, str(script), *args]
         if detected_host is not None:
-            bindir = self.root / "host-bin"
-            bindir.mkdir(exist_ok=True)
-            uname = bindir / "uname"
-            uname.write_text(
-                "#!/bin/sh\nprintf '%s\\n' \"$CLIPPY_DETECTED_HOST\"\n",
-                encoding="utf-8",
-            )
-            uname.chmod(0o755)
             env["CLIPPY_DETECTED_HOST"] = detected_host
-            env["PATH"] = str(bindir) + os.pathsep + env["PATH"]
+            # Keep the host fixture inside this shell so native PATH handling
+            # cannot select the real uname before the requested test platform.
+            command = [
+                self.bash,
+                "-c",
+                'uname() { printf "%s\\n" "$CLIPPY_DETECTED_HOST"; }; fixture_script="$1"; shift; source "$fixture_script" "$@"',
+                "clippy-host-fixture",
+                str(script),
+                *args,
+            ]
         return subprocess.run(
-            [self.bash, str(script), *args],
+            command,
             cwd=self.root,
             env=env,
             capture_output=True,
