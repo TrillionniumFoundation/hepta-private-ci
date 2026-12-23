@@ -1,0 +1,156 @@
+{
+  "schema": "stateful-fixed-head8-train-input-protocol-v1",
+  "purpose": "Prepare only the fixed full head8 checkpoint and train8..15 inputs for a separately specified Stateful joint update.",
+  "stateful_source_commit": "ec00560891fe10c209606e0c6a8345ddb9bd3199",
+  "contexts": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "modalities": [
+    "text",
+    "image",
+    "audio",
+    "video"
+  ],
+  "originals": {
+    "science": {
+      "bytes": 47396463,
+      "sha256": "e59ad0d05752501e9519f7cc1b23d8dc2a38e290ae55384a6bc1372bca22100f"
+    },
+    "bank": {
+      "bytes": 2803293,
+      "sha256": "173987dba2cc71f5bde849dc07b06d7b3b6d14143f4cb4737c02d4672d6d63e5"
+    },
+    "head8": {
+      "bytes": 3308588,
+      "sha256": "90fab334794c9dbfae2b1eaf8d64fd97497cd14ca6c615a53686ac18d24b6654"
+    },
+    "head8_layout": {
+      "bytes": 5415,
+      "sha256": "4fc62b34f96f6ebe23bb8e516ec91fd0d2e81177e056a0c987ed1a3e63a3e3d0"
+    },
+    "codec": {
+      "bytes": 7793,
+      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
+    }
+  },
+  "bank_manifest_sha256": "c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc",
+  "checkpoint": {
+    "archive_member": "checkpoints/supervised_08.f32le",
+    "layout_member": "checkpoints/supervised_08.layout.json",
+    "parameters": 827147,
+    "blocks": 19,
+    "phase_train_body": true,
+    "original_phase_steps": 4,
+    "numeric_parameter_decoding": false,
+    "selection": "Previously fixed head8; no candidate comparison or reselection."
+  },
+  "native_private_inputs": {
+    "names": [
+      "head8.f32le",
+      "stateful_train_inputs.private.zip"
+    ],
+    "count": 2,
+    "checkpoint_bytes": 3308588,
+    "bundle_compression": "ZIP_STORED",
+    "bundle_members": 37,
+    "maximum_bundle_member_raw_bytes": 1545639,
+    "maximum_bundle_zip_bytes": 1557945,
+    "maximum_declared_file_bytes_sum": 4866533,
+    "installed_per_file_cap": 4194304,
+    "installed_declared_sum_cap": 8388608,
+    "installed_native_transport_zip_cap": 9437184,
+    "installed_private_manifest_cap": 131072,
+    "accounting": "Actual two declared file sizes must meet caps. The native input manifest and its ZIP overhead are separately bounded; future ENTRY/source/configuration have separate source limits and are not yet assembled."
+  },
+  "bundle_members": {
+    "embeddings.f32le": {
+      "shape": [
+        8,
+        4,
+        768
+      ],
+      "dtype": "F32LE",
+      "bytes": 98304,
+      "encoding": "Exact concatenation of the eight original vector members."
+    },
+    "masks.f32le": {
+      "shape": [
+        8,
+        4
+      ],
+      "dtype": "F32LE",
+      "bytes": 128,
+      "encoding": "Serialize existing integer mask [1,1,1,1] in fixed context order; no imputation."
+    },
+    "targets/context_<08..15>/<text.utf8|image.png|audio.wav|video.avi>": {
+      "count": 32,
+      "per_file_cap": 32768,
+      "encoding": "Exact raw original target bytes; no transcoding or regeneration."
+    },
+    "original/BANK_MANIFEST.json": {
+      "cap": 262144,
+      "scope": "Complete original source metadata, including split descriptors; no evaluation payload is opened or decoded."
+    },
+    "original/head8.layout.json": {
+      "bytes": 5415,
+      "encoding": "Exact original layout bytes."
+    },
+    "INPUT_MANIFEST.json": {
+      "cap": 131072,
+      "scope": "Every member size/SHA; original archive/member/descriptor linkage, eight context rows, mask provenance, codec identity and decoded integer-word identities."
+    }
+  },
+  "consumer_contract": {
+    "checkpoint": "Rehash all 3308588 checkpoint bytes and exact layout before restore; no head-only reconstruction in this transport.",
+    "inputs": "Verify whole bundle/member namespace, original BANK_MANIFEST SHA and train8..15 packet linkage before using arrays.",
+    "actor_visible": [
+      "embedding",
+      "mask"
+    ],
+    "targets": "Targets are separately decoded only for the future supervised/loss computation; they are not actor/encoder conditioning.",
+    "future_execution_protocol": "Not defined by this input-preparation protocol; no optimizer/forward call is authorized by running the extractor."
+  },
+  "allowed_work": {
+    "stdlib_archive_hash_and_selected_reads": true,
+    "exact_original_codec_decode": true,
+    "embedding_word_finiteness_and_norm_admission": true,
+    "train_embedding_members": 8,
+    "train_target_members": 32,
+    "original_input_media_members": 0,
+    "evaluation_payload_members": 0,
+    "model_encoder_optimizer_calls": 0,
+    "ML_dependency_imports": 0,
+    "quality_reward_loss_calls": 0
+  },
+  "retention": {
+    "create_only": true,
+    "private_modes": "umask077; directories0700/files0600",
+    "full_source_and_input_before_after": true,
+    "file_identity_excludes_atime": true,
+    "selected_raw_members_retained": true,
+    "complete_zip_namespace_crc_sha": true,
+    "failure_prefix_and_traceback_retained": true,
+    "failed_inputs_never_admitted": true,
+    "provider_actions": 0
+  },
+  "limits": {
+    "prospective_process_seconds": 120,
+    "prospective_process_memory_bytes": 536870912,
+    "prospective_cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "scope_limitations": [
+    "Whole original archives are hashed as opaque bytes; this is not a fresh semantic audit of all295 bank files.",
+    "Only the selected train targets are codec-decoded. All-split bank metadata is parsed to select and bind train contexts; evaluation payloads and outcomes are not read.",
+    "No original damaged-media files, historical outputs, gradients, sites, feedback or alternative checkpoints are copied.",
+    "The fixed train8..15 contexts and head8 were previously used by this project; this is not an unseen cohort or new model-selection exercise.",
+    "Preparation success is byte/format admission, not proof of the new Stateful update or its gradients."
+  ]
+}
