@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from typing import Any
 
@@ -70,12 +71,15 @@ def build_plan() -> dict[str, Any]:
     }
 
 
-def validate_result(result: dict[str, Any]) -> list[str]:
+def validate_result(result: Any) -> list[str]:
+    if not isinstance(result, dict):
+        return ["result must be an object"]
     errors: list[str] = []
     if result.get("schema") != "hepta.cell-execution-scale-result.v1":
         errors.append("schema must be hepta.cell-execution-scale-result.v1")
-    if result.get("size") not in SIZES:
-        errors.append("size must be one of 1, 8, 64, 256, 1024, 4096")
+    size = result.get("size")
+    if type(size) is not int or size not in SIZES:
+        errors.append("size must be an integer in 1, 8, 64, 256, 1024, 4096")
     if result.get("arm") not in ARMS:
         errors.append("arm is not in the registered comparison arms")
     if result.get("authority") != "qualification_only":
@@ -94,6 +98,17 @@ def validate_result(result: dict[str, Any]) -> list[str]:
         for key in REQUIRED_METRICS:
             if key not in metrics:
                 errors.append(f"metrics.{key} is required")
+                continue
+            value = metrics[key]
+            if key in ("rss_bytes", "starvation_count"):
+                if type(value) is not int or value < 0:
+                    errors.append(f"metrics.{key} must be a non-negative integer")
+            elif type(value) not in (int, float) or (
+                type(value) is float and not math.isfinite(value)
+            ):
+                errors.append(f"metrics.{key} must be a finite number")
+            elif key != "task_utility" and value < 0:
+                errors.append(f"metrics.{key} must be non-negative")
     lifecycle = result.get("topology_lifecycle")
     if lifecycle != list(LIFECYCLE):
         errors.append("topology_lifecycle must contain the complete ordered lifecycle")
