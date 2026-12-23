@@ -6,6 +6,7 @@ from pathlib import Path, PurePosixPath
 import re
 import stat
 import sys
+import time
 import zipfile
 from official_wheels import normalized, parse_record, require
 from torch_overlay import identity, snapshot, write_new
@@ -15,7 +16,7 @@ CORE = {
     "nvidia-cufft": "12.0.0.61", "nvidia-cufile": "1.15.1.6",
     "nvidia-cuda-cupti": "13.0.85", "nvidia-curand": "10.4.0.35",
     "nvidia-cusolver": "12.0.4.66", "nvidia-cusparse": "12.6.3.3",
-    "nvidia-nvjitlink": "13.0.88", "nvidia-cuda-nvrtc": "13.0.88",
+    "nvidia-nvjitlink": ">=13.0.88,<14", "nvidia-cuda-nvrtc": "13.0.88",
     "nvidia-nvtx": "13.0.85", "cuda-pathfinder": "1.10.0",
     "nvidia-cudnn-cu13": "9.24.0.43", "nvidia-cusparselt-cu13": "0.8.1",
     "nvidia-nccl-cu13": "2.30.7", "nvidia-nvshmem-cu13": "3.4.5", "triton": "3.8.0"}
@@ -23,6 +24,52 @@ SYSTEM_ROOTS = (Path("/usr/lib"), Path("/usr/lib64-nvidia"), Path("/lib"),
                 Path("/usr/local/lib/python3.13"))
 DEVICE_RULES = {"/dev/nvidia0": ("nvidia", 0), "/dev/nvidiactl": ("nvidia", 255),
                 "/dev/nvidia-uvm": ("nvidia-uvm", 0), "/dev/nvidia-uvm-tools": ("nvidia-uvm", 1)}
+
+
+# cuda-toolkit 13.0.3.0 official METADATA, full wheel SHA verified offline:
+# metadata SHA256 3e28bf0013ae8db8cf863ae392897248f4a1ff6c946fe966547fd4b6c44c0057.
+def native_version_allowed(name, version):
+    if not isinstance(version, str):
+        return False
+    if name == "cuda-bindings":
+        return bool(re.fullmatch(r"13\.\d+\.\d+", version)) and (
+            tuple(map(int, version.split("."))) >= (13, 0, 3))
+    if name != "nvidia-nvjitlink":
+        return version == CORE[name]
+    if len(version) > 64 or not re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*))*", version):
+        return False
+    release = tuple(map(int, version.split(".")))
+    release += (0,) * max(0, 3 - len(release))
+    return (13, 0, 88) <= release < (14, 0, 0)
+
+
+def snapshot_native_versions(output, deadline, emit):
+    require(not any(n == "torch" or n.startswith("torch.") for n in sys.modules),
+            "native_versions_before_torch_import")
+    rows = {}
+    for name, rule in {**CORE, "cuda-bindings": ">=13.0.3,<14; three-part 13.x release"}.items():
+        row = {"requirement": rule, "version": None, "accepted": False,
+               "distribution_root": None, "metadata_error": None,
+               "official_file_identity_verified": False}
+        try:
+            dist = importlib.metadata.distribution(name)
+            row["version"] = dist.version
+            row["distribution_root"] = str(dist.locate_file(""))
+            require(normalized(dist.metadata["Name"]) == name, "queried_distribution_name")
+            row["accepted"] = native_version_allowed(name, dist.version)
+        except Exception as exc:
+            row["metadata_error"] = {"type": type(exc).__name__, "message": str(exc)[:2048]}
+        rows[name] = row
+    raw = (json.dumps({"schema": "hepta.omni.native-version-observation.v1", "files_attested": False,
+                      "rows": rows}, sort_keys=True, separators=(",", ":")) + "\n").encode()
+    require(len(raw) <= 32768, "native_version_observation_bound")
+    write_new(output / "NATIVE_VERSION_PLAN.json", raw)
+    emit({"event": "native_versions_observed_before_large_downloads", "rows": rows})
+    require(time.monotonic() < deadline, "native_versions_before_setup_deadline")
+    for name, row in rows.items():
+        require(row["metadata_error"] is None, "native_metadata_available:" + name)
+        require(row["accepted"], "fixed_native_version:" + name)
+    return rows
 
 
 def wheel_destination(base, name):
@@ -41,13 +88,14 @@ def code_member(name):
 
 class LoadedClosure:
     def __init__(self, wheels, torch_members, overlay, private_wheels, wheelhouse,
-                 expected_base, trusted, output, deadline, emit):
+                 expected_base, trusted, output, deadline, emit, native_versions):
         self.wheels, self.deadline, self.emit, self.output = wheels, deadline, emit, output
         self.output.mkdir(exist_ok=False)
         self.known, self.checked, self.distributions, self.observations = {}, {}, {}, []
         self.trusted = {str(Path(p).resolve(strict=True)): row for p, row in trusted.items()}
         self.provider_system, self.provider_devices, self.owner_index = {}, {}, None
         self.observation_bytes = 0
+        self.native_versions = native_versions
         self.expected_base = {normalized(k): v for k, v in expected_base.items()}
         record = torch_members["torch-2.14.1+cu130.dist-info/RECORD"]
         self.wheels.cache[("torch", "2.14.1+cu130")] = {
@@ -108,15 +156,18 @@ class LoadedClosure:
     def preimport_native(self):
         require(not any(n == "torch" or n.startswith("torch.") for n in sys.modules),
                 "native_provenance_before_torch_import")
-        for name, version in CORE.items():
+        require(set(self.native_versions) == set(CORE) | {"cuda-bindings"},
+                "complete_native_version_observation")
+        current = {}
+        for name in [*CORE, "cuda-bindings"]:
             dist = importlib.metadata.distribution(name)
-            require(dist.version == version, "fixed_native_version:" + name)
+            row = self.native_versions[name]
+            require(row["metadata_error"] is None and row["accepted"] and
+                    dist.version == row["version"] and native_version_allowed(name, dist.version),
+                    "native_version_unchanged_since_observation:" + name)
+            current[name] = dist
+        for dist in current.values():
             self.distribution(dist)
-        dist = importlib.metadata.distribution("cuda-bindings")
-        require(re.fullmatch(r"13\.\d+\.\d+", dist.version) and
-                tuple(map(int, dist.version.split("."))) >= (13, 0, 3),
-                "declared_cuda_bindings_13_series_requirement")
-        self.distribution(dist)
         required = set(self.expected_base) | {key[0] for key in self.wheels.cache}
         for name in sorted(required):
             self.distribution(importlib.metadata.distribution(name))
@@ -262,7 +313,8 @@ class LoadedClosure:
         for path, item in {**self.known, **self.provider_system}.items():
             actual, before = identity(Path(path), self.deadline)
             require(actual == item["identity"] and before == item["stat"], "loaded_closure_changed_at_close")
-        return {"official_distributions": self.distributions, "verified_potential_code_files": len(self.known),
+        return {"native_versions": self.native_versions, "official_distributions": self.distributions,
+                "verified_potential_code_files": len(self.known),
                 "actually_observed_files": len(self.checked), "observations": self.observations,
                 "provider_system_files": len(self.provider_system), "wire_bytes": self.wheels.wire_bytes,
                 "http_requests": self.wheels.requests, "all_known_files_unchanged": True,

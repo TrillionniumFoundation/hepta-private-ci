@@ -1,7 +1,7 @@
-# R4 唯一有界执行与证据
+# R5 唯一有界执行与证据
 
 使用正常官方 Colab research-3600s-128m-v1；维持一张 T4、私有研究输入、128MiB新单文件、8MiB stdout/stderr 与原输出清单。不得选 public-ml 伪装私有源码，也不把 private-owned-encoder 的专用资源合同套到此模型。
-新 R4 job/key/profile/目录须明确记录；R1/R2已终态且 release 原件保留，R3旧key仍未确认released，独立 metadata UNKNOWN 不重交。新只读inventory资源已经正常release，不复用其job/key。无自动账户轮换、重试或超时扩额。
+新 R5 job/key/profile/目录须明确记录；R1/R2已终态且 release 原件保留，R3旧key仍未确认released，独立 metadata UNKNOWN 不重交。R4已真实失败并正常release，不能把R4未保存的nvjitlink版本补填。新只读inventory资源已经正常release，不复用其job/key。无自动账户轮换、重试或超时扩额。
 正式科学输入为20源+freeze+30输入+1实际发布收据，共52普通文件。8个原公开小资产正常固定URL获取，44个其余成员通过小型代码 capsule；不包含 checkpoint 张量。
 Bootstrap 维持同 PID exec launcher，起点不重置。所有源/输入逐字核验后才launch；完整21个science Git blob和实际ls-remote真实0须一致，不能拿connector fetch冒称ls-remote。
 阶段时限全部相对provider起点：120/180/360/480/1200/2880/3400/3470/3490/3540/3580/3600秒，详见主协议。Owner真实wait、WNOWAIT核码、最终ECHILD与完整streams保持原实现，不隐藏launcher argv。

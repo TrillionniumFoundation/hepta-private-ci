@@ -101,7 +101,7 @@ def main():
               "source_publication": args.publication, "source_freeze_sha256": args.freeze_sha256,
               "install_attempts": 0, "science_attempts": 0, "automatic_retries": 0,
               "old_unknown_provider_job_resubmitted": False,
-              "repair_revision": "R4_exact_official_backup_nonimported",
+              "repair_revision": "R5_official_nvjitlink_range_preobserved",
               "pristine_environment_claimed": False}
     target = args.work / "target"
     before_target = None

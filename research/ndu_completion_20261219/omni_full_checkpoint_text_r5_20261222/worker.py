@@ -109,7 +109,7 @@ def run(args, result, journal):
     from torch_wire import fetch_verified
     from torch_overlay import prepare as prepare_overlay, verify_reuse
     from official_wheels import OfficialWheels
-    from loaded_closure import LoadedClosure
+    from loaded_closure import LoadedClosure, snapshot_native_versions
     from native_abi import qualify_native
     result["publication_receipt"] = publication_gate(HERE, args.publication_receipt,
         args.receipt_sha256, args.publication)
@@ -125,6 +125,8 @@ def run(args, result, journal):
         alarm_at(args.started_monotonic + 1200)
         policy = InferencePolicy(args.output, journal)
         sys.addaudithook(policy.audit)
+        native_versions = snapshot_native_versions(args.output, args.started_monotonic + 1200, journal)
+        result["native_versions_before_large_downloads"] = native_versions
         wire = read_json(HERE / "TORCH_WIRE.json")
         members = fetch_verified(wire, args.started_monotonic + 1200, journal)
         result["official_torch_wire"] = {"bytes": wire["wheel_bytes"], "sha256": wire["wheel_sha256"],
@@ -139,7 +141,7 @@ def run(args, result, journal):
         official = OfficialWheels(args.output / "official_wheels", args.started_monotonic + 1200, journal)
         closure = LoadedClosure(official, members, overlay, read_json(HERE / "WHEELS.json"),
             args.target.parent / "wheelhouse", read_json(HERE / "BASE_RUNTIME.json")["base_versions"],
-            trusted, args.output / "loaded_closure", args.started_monotonic + 3470, journal)
+            trusted, args.output / "loaded_closure", args.started_monotonic + 3470, journal, native_versions)
         closure.preimport_native()
         policy.transition("dependencies")
         modules, dependency_report = required_imports(args.target, read_json(HERE / "WHEELS.json"),
