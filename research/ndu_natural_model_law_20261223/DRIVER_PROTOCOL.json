@@ -1,0 +1,40 @@
+{
+  "schema": "natural-model-law-original-artifact-driver-protocol-v1",
+  "status": "prospective-interface-postprocessing-only",
+  "frozen_model_law_manifest_sha256": "5eb39b93ad50763872155fff4e702c4c944e817891ce225bd6c35644d48323b0",
+  "inherited_passed_reader_manifest_sha256": "b86afcde5c42a76e519301ecbeb2fc80dcb0b43551a4390d65de9bd967e75665",
+  "inputs": {
+    "audit": "Externally SHA256-pinned complete passed private AUDIT_RESULT from the frozen reader; this is a trusted attestation input, not self-authenticating arbitrary JSON.",
+    "science_archive": "The exact original ZIP named by that audit, with an independently supplied whole ZIP SHA256; every member receives the frozen reader Bundle CRC/SHA/complete-manifest pass.",
+    "driver": "Externally supplied DRIVER_SOURCE_MANIFEST SHA256; every driver, core and eleven-reader source byte is checked before and after processing. Only typed_law, natural_tree_adapter and audit_bundle are imported from those closures."
+  },
+  "coverage": {
+    "pilot": ["pilot/train_actual"],
+    "train": ["train_initial", "round_01/actual", "round_02/actual", "round_03/actual", "round_04/actual", "eval_initial", "eval_final"],
+    "trees_per_batch": 8,
+    "initial_or_proposed_checkpoints": "Pilot one; train all five complete original F32 checkpoints and their saved layouts. Final model is bound through the original audited retained-decision chain, including rejected proposals.",
+    "per_tree": {"decision_occurrences": 9, "terminal_occurrences": 73, "conditional_action_laws": 45, "conditional_atoms": 81, "terminal_model_mass_units": 1024},
+    "public_actor_groups": "Exactly one verification domain per batch of eight source trees; model checkpoint/entry/core scope and original public history are retained. No cross-batch or posterior quotient is constructed."
+  },
+  "retention": {
+    "private_directory": "New canonical create-only directory outside the immutable driver/reader source directories. Original inputs are never modified, moved, removed or released.",
+    "files": "All complete typed-law records, including exact original tree JSON bytes; per-batch public groups and source/checkpoint identities; exact original audit bytes; complete source snapshots; before/after original and source identities; final complete output file manifest.",
+    "failure": "Stop conversion, preserve every completed file and full UTF-8 traceback/exception group without truncation, attempt all applicable source/input final checks, and emit a failed result. Existing outputs cannot be resumed or overwritten. Physical storage failure can prevent any program from retaining further bytes.",
+    "bounds": {"audit_bytes": 4194304, "original_zip_bytes": 98041856, "original_raw_bytes": 95944704, "original_members": 4500, "original_member_bytes": 4194304, "tree_json_bytes": 131072, "typed_law_bytes": 1048576, "complete_source_snapshot_bytes": 2097152, "private_output_bytes": 134217728, "private_output_files": 192, "full_traceback_bytes_per_error": 8388608},
+    "transport": "This is a private local directory result, not a new cloud experiment or a promise that its full output fits a provider transport cap. Original ZIPs remain separately preserved."
+  },
+  "scope": {
+    "ML_producer_optimizer_or_science_execution": false,
+    "natural_bank_access": false,
+    "codec_or_interval_reexecution": false,
+    "checkpoint_finite_words_and_parameter_box_audit": "Inherited from the externally pinned passed b86 audit; full original checkpoint bytes and layouts are rebound here without decoding parameter values.",
+    "head_or_hidden_state_provenance_replay": false,
+    "numerical_Bellman_backup": false,
+    "native_Rust_consumer_integration": false,
+    "empirical_or_iid_sample_creation": false,
+    "observable_posterior_quotient_or_executable_optimum": false,
+    "new_quality_experiment_or_result_selection": false,
+    "authority": "DENY_ALL"
+  },
+  "synthetic_qualification": "Real driver/Bundle/adapter calls on complete synthetic archives and 73-leaf trees; audit/runtime provenance is explicitly mocked. Test complete pilot and all seven train batches, rejected-final checkpoint selection, external identities, create-only paths, full failure prefix/trace retention and final identity failure. No real bank/results or ML imports."
+}

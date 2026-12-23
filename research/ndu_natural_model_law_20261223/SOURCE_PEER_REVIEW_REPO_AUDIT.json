@@ -1,0 +1,67 @@
+{
+  "schema": "natural-enumerated-model-law-readonly-peer-review-v1",
+  "reviewer": "repo_audit",
+  "status": "GO_SOURCE_ONLY",
+  "source_manifest_sha256": "5eb39b93ad50763872155fff4e702c4c944e817891ce225bd6c35644d48323b0",
+  "source_files": {
+    "PROTOCOL.json": {
+      "bytes": 3188,
+      "sha256": "3591e86274ff482e4fa54cc0adecb0f747f07cf733363072943d6d7485e828c9"
+    },
+    "natural_tree_adapter.py": {
+      "bytes": 18295,
+      "sha256": "9c2690aba4a2eb7865c315b094f9d5c3a828fbce6c8f8754e9d63794c007b3ab"
+    },
+    "qualify_model_law.py": {
+      "bytes": 12297,
+      "sha256": "cc4506ac5e5daedd78fcf3899333b94d9375fd9bf33462bce233d95412d8e5c4"
+    },
+    "typed_law.py": {
+      "bytes": 12689,
+      "sha256": "71332f042cde09ce9997d6cf1ff45cd414452ad3a083cd89a975fac384747e57"
+    }
+  },
+  "independent_reader_manifest_sha256": "b86afcde5c42a76e519301ecbeb2fc80dcb0b43551a4390d65de9bd967e75665",
+  "complete_candidate_files_read": [
+    "typed_law.py",
+    "natural_tree_adapter.py",
+    "qualify_model_law.py",
+    "PROTOCOL.json"
+  ],
+  "blocking_findings": [],
+  "checked": [
+    "The immutable inner layout uses tuples, bytes, exact Fraction values and positive integer model masses; no empirical sample count or iid claim is introduced.",
+    "Per tree there are 9 decision occurrences plus 73 terminals, 45 complete action laws and 81 conditional branches. Budget transitions preserve unused budget at STOP and reduce it once per refinement.",
+    "Fixed-actor expansion yields root STOP mass 64*k_stop, one-refinement STOP mass 2*k_a*l_stop, and two-refinement mass k_a*l_b, all over 1024. flatten checks every original leaf count, path, output slot, reward and Q32 word and visits all 82 occurrences exactly once.",
+    "Nonterminal rewards are zero. Terminal exact reward equals original joint quality minus the fixed full depth fee and preserves nearest-even Q32. All supplied terminal continuations must be zero; no additional fee input is accepted.",
+    "ActorObservation contains only original public-history identity, visible F32 state/mask, remaining budget and visible emissions. Context, targets and hidden innovation signs remain source or branch provenance, not actor fields.",
+    "Public group keys bind checkpoint/entry/core model scope and original public history. Same-key observations, policy words and retained actor masses must agree, including across context/hidden-sign occurrences.",
+    "from_audited_tree pins original passed audit bytes, frozen reader, tree bytes and caller-expected checkpoint. It maps round actual trees to their proposal checkpoint, initial trees to initial, and eval_final to the audited retained final checkpoint.",
+    "The consumer calls validate_law to rebuild from original bytes before accepting a table. Bare dataclass construction is not treated as complete original-artifact provenance verification.",
+    "bellman_inputs requires all five named actions, all their immediate successor continuations, known states, the exact law and reward contract, finite values and eta=1. It performs no numerical backup or policy selection.",
+    "Exact mass supports non-dyadic ratios such as 1/3 within the explicit single-tree denominator cap. The candidate does not claim a cross-context public posterior quotient or permit free occurrence argmax as a deployable public controller."
+  ],
+  "qualification": {
+    "original_receipt_sha256": "f2d47d4d1192a0200ddb1a5f1bbb7a64fa4ef0c79bbce5b1dcd7a07cc20bddf7",
+    "original_receipt_bytes": 2702,
+    "observed_passed_checks": 12,
+    "observed_original_wall_seconds": 1.9771927860001597,
+    "rerun_by_reviewer": false,
+    "fixture_reader_source_hashes_rechecked": true,
+    "actual_stdlib_synthetic_media_tree_audit_recorded": true,
+    "archive_checkpoint_runtime_provenance_wrapper_mocked": true,
+    "no_real_archive_or_neural_execution_qualification_inferred": true
+  },
+  "scope": {
+    "source_hash_and_AST_checks_only": true,
+    "candidate_producer_or_ML_imported": false,
+    "synthetic_or_scientific_experiments_executed": false,
+    "real_natural_bank_or_outcomes_read": false,
+    "production_Rust_or_frozen_science_reader_transport_modified": false,
+    "actual_artifact_postprocess_driver_reviewed": false,
+    "native_Rust_consumer_integration_qualified": false,
+    "observable_posterior_control_qualified": false,
+    "actual_execution_authorized_by_this_receipt": false
+  },
+  "conclusion": "The four-file candidate faithfully specifies and checks fixed-actor single-tree occurrence-law conversion within its stated provenance preconditions. Its twelve-case receipt is limited to the recorded synthetic scope; actual-artifact binding, public posterior control and production Rust integration remain separate."
+}
