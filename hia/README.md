@@ -93,7 +93,7 @@ Remaining boundaries and the next concrete code work are:
 
 | Boundary still in use | Next implementation and acceptance condition |
 | --- | --- |
-| Python config capture, source framing and the unselected ELF wrapping path | Native ELF naming selects the HIA startup-object emitter, launcher extractor and producer entry packer described below. Migrate config capture and source framing while retaining the existing post-exec limits and complete executable comparison. |
+| Python config capture, opaque source transport and the unselected ELF wrapping path | Native ELF naming selects the HIA startup-object emitter, launcher extractor and producer entry packer described below. The explicit source-layout selector also moves package validation, headers and offsets into HIA. Migrate config capture and transport while retaining the existing post-exec limits and complete executable comparison. |
 | GNU as on unselected adapter routes; GNU ld for FD libraries and unselected pure shared fixtures | Selected native naming emits the fixed FD and startup-budget objects and compares their complete bytes with independent GNU oracles. The selected HIA archive and pure-object shared linker own their admitted emission paths; general linking remains separate work. |
 | Python JSON receipts, source/cold custody and Cargo admission parsing | Emit and verify one bounded, canonical HIA receipt format with the same source/object/archive bindings and mutation refusals; keep actual process supervision and durable publication explicitly owned until separately migrated. |
 | CPython B0 and official cold replay; Rust Agentd runtime I/O | These remain real dependencies. Producer success does not establish a Python-free cold installer or an HIA-owned Agentd event loop, clock, readiness, UDS listener or durable database. |
@@ -279,9 +279,11 @@ as decoded resource values.
 All three admitted objcopy transformations have left this selected production
 path, including scalar normalization, FD dual-symbol naming and launcher text
 extraction. The source producer and archive choices remain independently
-selectable. Python owns Core checking, package framing, file I/O, process
-supervision and JSON custody receipts. Its observers own loading and the FFI
-boundary. HIA emits both fixed adapter objects on the selected path. The retained
+selectable. Python owns Core checking, file I/O, process supervision and JSON
+custody receipts. Package framing uses the explicit HIA source-layout selector
+below or the retained Python path when that selector is omitted. Python observers
+own loading and the FFI boundary. HIA emits both fixed adapter objects on the
+selected path. The retained
 assembly sources remain independent reference inputs; their full object bytes
 are checked with fresh GNU oracles. The separately selected shared linker
 determines whether pure product images use HIA or GNU ld. Unselected routes
@@ -305,9 +307,11 @@ gate also replays the actual sealed producer with its original live resource
 limits. These checks accompany the independent component and original wrapping
 oracles; component fixtures alone do not qualify an integrated product.
 
-The remaining migrations include source-package framing, canonical receipt
-emission, upstream bootstrap assembly, general linking and the default CLI/cold
-installer. Agentd's event loop and durable writers retain their existing owners.
+The remaining migrations include config capture, opaque source transport,
+canonical receipt emission, upstream bootstrap assembly, general linking and
+the default CLI/cold installer. The source-layout selector below owns the
+selected package framing. Agentd's event loop and durable writers retain their
+existing owners.
 
 ## Explicit HIA pure-object shared linker
 
@@ -391,6 +395,53 @@ copies the already admitted auxiliary object's text unchanged into a flat
 image; it does not emit shared ELF bytes. The restricted observer still uses
 Python/ctypes for loading and calling that flat HIA image. The upstream bootstrap, the unselected assembler routes and the default
 CLI/cold installer remain independent host boundaries.
+
+## Explicit HIA source-package layout
+
+Build and validation accept
+`--native-source-layout /absolute/native_source_layout.selection.json`.
+The selected file must equal `hia/native_source_layout.selection.json` exactly.
+This option requires both the explicit native source producer and native ELF
+naming. Archive and pure shared-link selection remain independent.
+
+```sh
+python3 -B hia/build.py \
+  --hepta-root /absolute/locked-hepta \
+  --output /absolute/new-build \
+  --native-source-producer /absolute/source-selection.json \
+  --native-elf-naming hia/native_elf_naming.selection.json \
+  --native-source-layout hia/native_source_layout.selection.json
+```
+
+The auxiliary `experimental/native_source_package_layout/layout.hepta` owns
+metadata validation, original error precedence, ordered member names, wire
+headers and source offsets. It admits 1 to 128 members, at most 1 MiB per source
+and at most 64 MiB for the complete package. These package bounds do not enlarge
+the 1 MiB borrowed input/output buffers. Python captures the original object
+types and opaque source bytes, allocates the bounded package, and copies those
+bytes into the admitted ranges.
+
+Each build first compiles the layout kernel with its actual locked B3 and checks
+the exact object and flat image. The complete source-CLI batch then compiles that
+same auxiliary and must reproduce the bootstrap object byte for byte. The
+auxiliary remains separate from the product module inventory.
+
+The selected kernel uses the unchanged pinned observer and its original limits:
+10 seconds CPU, 256 MiB address space, 8 MiB stack, 16 MiB file writes, 32
+descriptors, no core dumps, nondumpability and a 20-second wall deadline. The
+layout call uses no workspace. Selection, observer, extent or source-custody
+failure rejects the build.
+
+The unified validator includes `native-source-layout-abi` when this path is
+selected. Its 563 raw ABI cases retain the independent original package oracle,
+including error ordering and complete ordered package bytes. Python and Cargo
+admission also reject coherently rehashed invalid source-layout records. Each
+consumer mode binds the actual selector, build, image and ABI result.
+
+The unselected route keeps its original package implementation. Python still
+owns configuration capture, opaque-byte transport, process supervision and JSON
+receipts; source layout alone does not replace the cold installer or the product
+state owners.
 
 ## Validation and migration
 
