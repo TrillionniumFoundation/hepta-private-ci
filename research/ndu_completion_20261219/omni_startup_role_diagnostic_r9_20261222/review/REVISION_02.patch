@@ -1,0 +1,116 @@
+--- v1/observe_startup.py
++++ v2/observe_startup.py
+@@ -2,7 +2,18 @@
+ import sys
+ import time
+ START = time.monotonic()
+-ENTRY = {name: sys.modules.get(name) for name in ("site", "sitecustomize")}
++def module_row(module):
++    if module is None:
++        return {"present": False}
++    d = vars(module)
++    spec = d.get("__spec__")
++    return {"present": True, "file": d.get("__file__"), "cached": d.get("__cached__"),
++            "spec_origin": getattr(spec, "origin", None),
++            "loader_type": type(d.get("__loader__")).__module__ + "." +
++                           type(d.get("__loader__")).__qualname__}
++
++
++ENTRY = {name: module_row(sys.modules.get(name)) for name in ("site", "sitecustomize")}
+ import base64
+ import hashlib
+ import json
+@@ -29,6 +40,10 @@
+ NODE_ROWS = []
+ 
+ 
++class InitiallyMissing(FileNotFoundError):
++    pass
++
++
+ def require(ok, rule):
+     if not ok:
+         raise ValueError(rule)
+@@ -73,7 +88,10 @@
+     tick()
+     fd, leaf, parents = parent_fd(path)
+     try:
+-        before = os.stat(leaf, dir_fd=fd, follow_symlinks=False)
++        try:
++            before = os.stat(leaf, dir_fd=fd, follow_symlinks=False)
++        except FileNotFoundError as exc:
++            raise InitiallyMissing(str(exc)) from exc
+         row = {"path": path, "parents": parents, "stat": stat_row(before)}
+         NODE_ROWS.append(row)
+         require(before.st_uid == 0, "root_owned_node")
+@@ -122,7 +140,13 @@
+         row, raw = inspect_node(current, cap)
+         rows.append(row)
+         if raw is not None:
+-            result = {"origin": origin, "resolved": current, "nodes": rows}
++            rechecked = []
++            for prior in rows[:-1]:
++                after, no_bytes = inspect_node(prior["path"], 0)
++                require(no_bytes is None and after == prior, "link_chain_unchanged_through_target")
++                rechecked.append(after)
++            result = {"origin": origin, "resolved": current, "nodes": rows,
++                      "link_recheck_after_target": rechecked}
+             if retain:
+                 result["content_base64"] = base64.b64encode(raw).decode("ascii")
+             return result
+@@ -137,19 +161,8 @@
+         row, raw = inspect_node(path, cap)
+         require(raw is not None, "metadata_file_no_link")
+         return row, raw
+-    except FileNotFoundError as exc:
++    except InitiallyMissing as exc:
+         return {"path": path, "missing": True, "error": str(exc)[:512]}, None
+-
+-
+-def module_row(module):
+-    if module is None:
+-        return {"present": False}
+-    d = vars(module)
+-    spec = d.get("__spec__")
+-    return {"present": True, "file": d.get("__file__"), "cached": d.get("__cached__"),
+-            "spec_origin": getattr(spec, "origin", None),
+-            "loader_type": type(d.get("__loader__")).__module__ + "." +
+-                           type(d.get("__loader__")).__qualname__}
+ 
+ 
+ def write_new(path, value):
+@@ -169,7 +182,7 @@
+     require(sys.flags.isolated and sys.flags.dont_write_bytecode and not sys.flags.no_site,
+             "same_isolated_site_enabled_startup")
+     require(sys.executable == "/usr/bin/python3", "fixed_interpreter_spelling")
+-    result.update({"entry_modules": {k: module_row(v) for k, v in ENTRY.items()},
++    result.update({"entry_modules": ENTRY,
+               "python": sys.version, "executable": sys.executable, "prefix": sys.prefix,
+               "base_prefix": sys.base_prefix, "sys_path": list(sys.path),
+               "flags": {k: getattr(sys.flags, k) for k in
+--- v1/PROTOCOL_ZH.md
++++ v2/PROTOCOL_ZH.md
+@@ -11,15 +11,15 @@
+ 
+ ## 2. 精确读取范围
+ 先要求 CPython 3.13.18 与 R8 同解释器 SHA，仍采用全局 site 启用的 -I/-B 启动；不加 -S、不删已加载模块。
+-只观察 site、sitecustomize 的脚本入口 module metadata；不显式 import、exec、compile 它们。
++只观察 site、sitecustomize 的脚本入口 module metadata，在后续 stdlib imports 前复制字段；不显式 import、exec、compile 它们。
+ 目标角色的有限节点是 /usr/lib/python3.13/sitecustomize.py 和 /etc/python3.13/sitecustomize.py。
+ 解释器的有限节点是 /usr/bin/python3 和 /usr/bin/python3.13；系统说明只含 /etc/os-release 与 /usr/lib/os-release；另读固定 /usr/lib/python3.13/site.py。
+ 逐层以 dir_fd + O_DIRECTORY/O_NOFOLLOW 打开父目录，拒绝父链接；root owner 且父/普通文件不可 group/other 写；符号链接权限位不作普通文件权限要求。
+-只对声明的有限节点追踪链接，保存原 readlink 字符串；越界/循环/特殊文件/多硬链接/变化立即保留失败。最终普通文件 O_NOFOLLOW，逐字节读并核 fstat 与路径首末身份。
++只对声明的有限节点追踪链接，保存原 readlink 字符串；越界/循环/特殊文件/多硬链接/变化立即保留失败。最终普通文件 O_NOFOLLOW，逐字节读并核 fstat 与路径首末身份；读完普通目标后，再核所经每个链接的 lstat/readlink/父链仍同。
+ sitecustomize 64 KiB、site.py 128 KiB、os-release 16 KiB、解释器 16 MiB；实际全部读取总额不超过 24 MiB。
+ 只读 /var/lib/dpkg/status（8 MiB cap），保留四个包的原 paragraph：libpython3.13-minimal、libpython3.13-stdlib、python3.13-minimal、python3.13。
+ 只尝试以上四名 × 无架构后缀或 :amd64 × list/md5sums/conffiles 共 24 个确切 info 路径，每件 ≤1 MiB；保存其 hash/身份与精确目标相关行，不扫描 dpkg/info、不执行包管理器。
+-缺失 info 文件可记录 missing；这不等于无任何 owner。MD5 字段仅保留原系统包记录，不用它替代受信 SHA 或官方签名/来源校验。
++只有初始 lstat 的 FileNotFound 才可记录 optional info 文件 missing；打开后、读取中或末次 stat 消失均失败，不能被 missing 吞掉。这不等于无任何 owner。MD5 字段仅保留原系统包记录，不用它替代受信 SHA 或官方签名/来源校验。
+ 
+ ## 3. 输出与失败
+ 计划仅 startup_roles.json 与 startup_summary.json 两个结果，单 JSON ≤2 MiB，远小于原 128 MiB 单件 /8 MiB artifact 总额。
+--- v1/SOURCE_BINDINGS.json
++++ v2/SOURCE_BINDINGS.json
+@@ -1 +1 @@
+-{"schema":"hepta.omni.startup-role.source-only.v1","parent_publication":"f16e86955fd1c8f355ce3796a2f23cfd3638a774","parent_loaded_closure_sha256":"33d5a85050ffc0f99b3bda2752d976d2fe2a26a9f05b6a78da824d82f16831d9","parent_archive":{"bytes":3370196,"sha256":"553c5ee2361ec684cde295103cc91785f1fe6a638e3c5f519177c892b0a229d2"},"public_manifest_sha256":"0a9dfafb7a298864e59cfb795b55a747b215641aac8caf8a87eb667883721c49","target_file_bytes_previously_saved":false,"target_file_hash_previously_saved":false,"OS_distribution_previously_saved":false,"symlink_chain_previously_saved":false,"candidate_executed":false,"allocation_created":false}
++{"schema":"hepta.omni.startup-role.source-only.v1","parent_publication":"f16e86955fd1c8f355ce3796a2f23cfd3638a774","parent_loaded_closure_sha256":"33d5a85050ffc0f99b3bda2752d976d2fe2a26a9f05b6a78da824d82f16831d9","parent_archive":{"bytes":3370196,"sha256":"553c5ee2361ec684cde295103cc91785f1fe6a638e3c5f519177c892b0a229d2"},"public_manifest_sha256":"0a9dfafb7a298864e59cfb795b55a747b215641aac8caf8a87eb667883721c49","target_file_bytes_previously_saved":false,"target_file_hash_previously_saved":false,"OS_distribution_previously_saved":false,"symlink_chain_previously_saved":false,"candidate_executed":false,"allocation_created":false,"revision":2,"parent_candidate_manifest_sha256":"35695a95148a4818e710810e42ba7d2bd406055c046ffb50ff28132d48dd565a","revision_scope":["initial_missing_only","copy_entry_fields_immediately","recheck_links_after_target"]}
