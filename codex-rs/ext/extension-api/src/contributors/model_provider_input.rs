@@ -220,6 +220,19 @@ impl EphemeralModelInputProposal {
         self
     }
 
+    /// Preserve the proposal's own gates while adding a host-owned scope fence.
+    pub(super) fn map_required_attempt_gates(
+        mut self,
+        guard: impl FnOnce(Box<dyn EphemeralModelInputFinalUseGuard>) -> Box<dyn EphemeralModelInputFinalUseGuard>,
+        observer: impl FnOnce(Arc<dyn EncodedRequestBodyObserver>) -> Arc<dyn EncodedRequestBodyObserver>,
+    ) -> Result<Self, ModelProviderPolicyError> {
+        let required_guard = self.final_use_guard.take().ok_or_else(invalid_proposal)?;
+        let required_observer = self.encoded_body_observer.take().ok_or_else(invalid_proposal)?;
+        self.final_use_guard = Some(guard(required_guard));
+        self.encoded_body_observer = Some(observer(required_observer));
+        Ok(self)
+    }
+
     /// Core consumes the source's raw bytes and both mandatory final-use gates.
     pub fn into_attempt_parts(
         self,

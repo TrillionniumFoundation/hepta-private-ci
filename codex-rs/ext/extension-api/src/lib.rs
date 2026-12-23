@@ -72,6 +72,8 @@ pub use contributors::ModelProviderRequestKind;
 pub use contributors::ModelProviderSha256Digest;
 pub use contributors::ModelProviderTerminal;
 pub use contributors::ModelProviderTransport;
+pub use contributors::ObjectiveMemoryInputHostV1;
+pub use contributors::ObjectiveMemoryInputOwnerV1;
 pub use contributors::PreviousWorldStateSection;
 pub use contributors::PromptFragment;
 pub use contributors::PromptSlot;

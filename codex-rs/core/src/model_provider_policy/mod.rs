@@ -10,6 +10,9 @@ mod memory;
 mod ephemeral_input;
 mod ephemeral_observer;
 
+#[cfg(test)]
+mod objective_memory_host_tests;
+
 // Registered before the HTTP/WS callsites so cancellation ownership can be
 // reviewed and tested independently.
 #[allow(dead_code)]

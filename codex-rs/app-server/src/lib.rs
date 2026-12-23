@@ -576,6 +576,9 @@ pub struct AppServerRuntimeOptions {
     /// this absent; only an embedding that already owns an exercise-bound
     /// attachment may install the runtime.codex delivery bridge.
     pub hepta_prompt_runtime_host: Option<codex_hepta_prompt_extension::PromptRuntimeHost>,
+    /// Optional weak route for an original Objective Memory source staged
+    /// against actual thread/turn IDs. It supplies no model-provider authority.
+    pub hepta_objective_memory_input_host: Option<codex_extension_api::ObjectiveMemoryInputHostV1>,
     /// Embedding-owned feature states applied after ordinary config layers
     /// and per-request overrides. Empty for ordinary Codex runtimes; a local
     /// embedding can use this to keep a capability boundary fail-closed.
@@ -629,6 +632,7 @@ impl std::fmt::Debug for AppServerRuntimeOptions {
                 &self.hepta_qualification_turn_writer,
             )
             .field("hepta_prompt_runtime_host", &self.hepta_prompt_runtime_host)
+            .field("hepta_objective_memory_input_host", &self.hepta_objective_memory_input_host)
             .field("required_feature_states", &self.required_feature_states)
             .finish()
     }
@@ -667,6 +671,7 @@ impl PartialEq for AppServerRuntimeOptions {
                 == other.hepta_qualification_turn_writer_enabled
             && self.hepta_qualification_turn_writer == other.hepta_qualification_turn_writer
             && self.hepta_prompt_runtime_host == other.hepta_prompt_runtime_host
+            && self.hepta_objective_memory_input_host == other.hepta_objective_memory_input_host
             && self.required_feature_states == other.required_feature_states
     }
 }
@@ -692,6 +697,7 @@ impl Default for AppServerRuntimeOptions {
             hepta_qualification_turn_writer_enabled: false,
             hepta_qualification_turn_writer: None,
             hepta_prompt_runtime_host: None,
+            hepta_objective_memory_input_host: None,
             required_feature_states: BTreeMap::new(),
         }
     }
@@ -1198,6 +1204,7 @@ pub async fn run_main_with_transport_options(
                     .hepta_qualification_turn_writer_enabled,
                 qualification_turn_writer: runtime_options.hepta_qualification_turn_writer,
                 prompt_runtime_host: runtime_options.hepta_prompt_runtime_host,
+                objective_memory_input_host: runtime_options.hepta_objective_memory_input_host,
             },
         }));
         let mut thread_created_rx = processor.thread_created_receiver();
@@ -1771,6 +1778,7 @@ mod tests {
     use codex_core::config::ThreadStoreConfig;
     use codex_utils_absolute_path::AbsolutePathBuf;
     use pretty_assertions::assert_eq;
+    use pretty_assertions::assert_ne;
     use std::io::ErrorKind;
 
     #[test]
@@ -1821,6 +1829,21 @@ mod tests {
         let owner = HeptaLocalDevelopmentLifecycleOwner::qualification_only();
         assert!(!owner.runtime_registered());
         assert!(!owner.production_caller());
+    }
+
+    #[test]
+    fn objective_memory_runtime_binding_is_explicit_and_weak() {
+        let original = codex_extension_api::ObjectiveMemoryInputOwnerV1::new(1).expect("owner");
+        let replacement = codex_extension_api::ObjectiveMemoryInputOwnerV1::new(1).expect("replacement");
+        let mut options = AppServerRuntimeOptions::default();
+        assert!(options.hepta_objective_memory_input_host.is_none());
+        options.hepta_objective_memory_input_host = Some(original.host());
+        assert_eq!(options, options.clone());
+        let mut different = options.clone();
+        different.hepta_objective_memory_input_host = Some(replacement.host());
+        assert_ne!(options, different);
+        drop(original);
+        assert!(options.hepta_objective_memory_input_host.as_ref().expect("retained weak host").require_available().is_err());
     }
 
     #[test]

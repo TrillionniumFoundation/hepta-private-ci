@@ -49,6 +49,7 @@ pub(crate) struct HeptaExtensionBindings {
     pub(crate) qualification_turn_writer:
         Option<codex_hepta_memory_extension::QualificationTurnWriterHost>,
     pub(crate) prompt_runtime_host: Option<codex_hepta_prompt_extension::PromptRuntimeHost>,
+    pub(crate) objective_memory_input_host: Option<codex_extension_api::ObjectiveMemoryInputHostV1>,
 }
 
 impl HeptaExtensionBindings {
@@ -61,6 +62,7 @@ impl HeptaExtensionBindings {
             qualification_turn_writer_enabled: false,
             qualification_turn_writer: None,
             prompt_runtime_host: None,
+            objective_memory_input_host: None,
         }
     }
 
@@ -143,6 +145,7 @@ where
         qualification_turn_writer_enabled: hepta_qualification_turn_writer_enabled,
         qualification_turn_writer: hepta_qualification_turn_writer,
         prompt_runtime_host: hepta_prompt_runtime_host,
+        objective_memory_input_host: hepta_objective_memory_input_host,
     } = hepta.validated();
     let mut builder = ExtensionRegistryBuilder::<Config>::with_event_sink(Arc::clone(&event_sink));
     if let Some(queue_service) = queue_service {
@@ -177,7 +180,7 @@ where
     if let Some(host) = hepta_prompt_runtime_host {
         codex_hepta_prompt_extension::install_prompt_runtime(&mut builder, host);
     }
-    codex_hepta_memory_extension::install_with_turn_writer(
+    codex_hepta_memory_extension::install_with_objective_memory_input(
         &mut builder,
         state_db,
         hepta_cognitive_runtime,
@@ -186,6 +189,7 @@ where
         hepta_local_development_policy,
         hepta_qualification_turn_writer_enabled,
         hepta_qualification_turn_writer,
+        hepta_objective_memory_input_host,
         |config: &Config| {
             codex_hepta_memory_extension::HeptaMemoryThreadConfig::for_features(
                 hepta_memory_feature_flags(&config.features),
