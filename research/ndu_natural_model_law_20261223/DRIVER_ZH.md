@@ -23,7 +23,7 @@ pilot 必须且只处理 `pilot/train_actual` 的八棵树。train 固定处理�
 
 目录还保留原 audit 全字节、全部依赖源码快照、原 checkpoint／layout 身份、输入和源码前后身份、逐文件输出 manifest。所有目录／文件以私有权限新建，不能覆盖已有输出，不能在不可变源目录下写入。原科学 ZIP 保持原处，driver 不移动、删改或释放它。
 
-转换失败时，已经完成的 typed laws 原样保留，输出失败回执和完整异常文本，并继续尝试适用的原件及源码后核。资格中实际覆盖了超过 16 KiB 的异常组和写完两棵树后的中断，也覆盖了转换完八棵树后原 audit 变化：两种情况都不被报告为成功。原件／结果有明确大小及数量上限，完整私有目录上限为 128 MiB。这是本地后处理容量界，**不是**云端传输配额，也不表示已取得新的大产物上传能力。
+转换失败时，已经完成的 typed laws 原样保留，输出失败回执和完整异常文本，并继续尝试适用的原件及源码后核。每个文件在创建前即登记写入意图；创建后发生短写、flush 或 fsync 失败时，不删除其实际前缀。最终目录清单扫描并哈希每一个实际文件，区分完整、写后改变、partial/unconfirmed 与未登记文件，不能只遍历成功写入列表。原件／结果有明确大小及数量上限，完整私有目录上限为 128 MiB。这是本地后处理容量界，**不是**云端传输配额，也不表示已取得新的大产物上传能力。
 
 ## 调用形式
 
@@ -35,15 +35,19 @@ python law_driver.py
   --audit-sha256 <调用者固定的原审计SHA256>
   --archive /private/original/scientific_results.zip
   --archive-sha256 <同一原科学ZIP的SHA256>
-  --source-manifest-sha256 280350d18b4ed22681ea2fec78281c0edcd54584cc5cd321c962072aa28787ff
+  --source-manifest-sha256 3ca1686a56204e658c8b02fb107e9044e23c9510d0926e1ae153de459f163369
   --output /private/derived/new_typed_laws
 ```
 
-唯一成功终态是 `RESULT.private.json` 的 `passed=true`，并且完整 `OUTPUT_MANIFEST.json` 存在。stdout 只打印简短终态；完整记录在私有目录中。执行接口使用原 reader 的 POSIX 单链接、无 symlink 路径和 `O_NOFOLLOW` 文件契约。
+v2 的 `RESULT.private.json` 是不可变的转换内容，固定写 `passed=false`、`finalization_pending=true`，另用 `conversion_passed` 表示转换及输入后核是否通过。先保存这个内容，再建立完整 `OUTPUT_MANIFEST.json`，最后才写 `TERMINAL.private.json`。只有 terminal 的 `passed=true/finalization_complete=true`、其内容与清单描述符的字节／SHA 完全一致、目录除清单及 terminal 外恰被清单覆盖、全部写入完整未变且没有 `FINALIZATION_FAILURE.private.json`，才是成功终态。stdout 也只在这个过程完成后报告最终状态。
+
+`RESULT`、目录清单或 `TERMINAL` 的写入／核验异常，另外保存 passed=false 的 `FINALIZATION_FAILURE.private.json`、完整异常和当前 `FAILED_OUTPUT_INVENTORY.json`。该失败记录覆盖任何看似成功的原 terminal，不能由调用者忽略。例如 terminal 的全部 JSON 字节已写出但 fsync 失败时，原文件保留并标为未确认，不能据其内容中的 true 接受。更多写入也失败时，完整异常发送 stderr，原目录保持原样；任何程序都不能在物理存储不可写时保证新增字节落盘。执行接口继承原 reader 的 POSIX 单链接、无 symlink 路径和 `O_NOFOLLOW` 契约。
 
 ## 源码与合成资格
 
-当前四文件闭包为 `280350d18b4ed22681ea2fec78281c0edcd54584cc5cd321c962072aa28787ff`。八项有界标准库合成资格通过，耗时约 3.11 秒，回执位于 `evidence/driver_synthetic_v2/QUALIFICATION.json`。其中实际运行了 driver、原 Bundle 和转换器，覆盖完整 56 树训练日程、八树 pilot、被拒绝的最后提案、三个外部身份错误、checkpoint 置换、批次遗漏、不可覆盖路径、完整失败前缀及最终身份变化。合成的既有审计、质量与 runtime 声明明确是 mock；没有读真实自然 bank、实际 outcome 或导入 ML／producer。
+旧四文件闭包 `280350d18b4ed22681ea2fec78281c0edcd54584cc5cd321c962072aa28787ff` 的八项资格及约 3.11 秒原回执仍保存在 `evidence/driver_synthetic_v2/QUALIFICATION.json`。它覆盖完整 56 树训练日程、八树 pilot、被拒绝的最后提案、外部身份、checkpoint 置换、批次遗漏、路径、异常组与输入后核。它只资格其当时源码，不重新标成新版本已执行。
+
+在旧版本真实 pilot 已成功转换后，静态 peer 发现上述两个通用异常保留缺口。旧六份源码／协议／说明完整保存在 `history/driver_280350_before_retention/`，真实 pilot 原件保持不变，不为修复重做真实转换或神经科学。新五文件闭包为 `3ca1686a56204e658c8b02fb107e9044e23c9510d0926e1ae153de459f163369`，另执行六项标准库 focused 故障注入资格，首次通过约 1.21 秒；回执位于 `evidence/driver_retention_v2/QUALIFICATION.json`。覆盖正常新 completion 门、创建后短写、全部字节写出后 fsync 失败、finish 检测已变文件、RESULT 半写和 TERMINAL fsync 失败；全部失败原件完整保留。旧八套不重复，科学规则、控制数学、质量选择和原模型／reader 均不变。合成的原审计／runtime 声明明确为 mock，本修复未读真实自然 bank 或 outcome。
 
 第一次资格在构造任何 archive 或 typed law 前因 source-only fixture 路径假设错误而失败，完成检查数为零。旧四源和 manifest、原失败回执及日志均保留；修正只是将 fixture 路径改为显式 `--core-snapshot`，仍按原固定 snapshot SHA 和全部源码字节校验。没有隐藏第一次失败，也没有改变 typed-law 核心、科学定义或容差。
 

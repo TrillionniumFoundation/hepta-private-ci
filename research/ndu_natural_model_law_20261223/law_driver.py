@@ -149,7 +149,7 @@ def run(args):
     started = time.monotonic()
     output = PrivateOutput(args.output,(args.audit,args.archive))
     progress = dict(stage='source-admission',pending=None,laws_written=0,batches_completed=0)
-    result = dict(schema='natural-model-law-original-artifact-postprocessing-v1',passed=False,
+    result = dict(schema='natural-model-law-original-artifact-postprocessing-v2',passed=False,
         driver_source_manifest_sha256=args.source_manifest_sha256,frozen_model_law_source_manifest_sha256=CORE_SHA,
         inherited_complete_reader_manifest_sha256=READER_SHA,original_audit_sha256=args.audit_sha256,
         original_archive_sha256=args.archive_sha256,private_originals_and_outputs=True,
@@ -163,8 +163,16 @@ def run(args):
         full = ''.join(traceback.TracebackException.from_exception(error,capture_locals=False,
             max_group_width=sys.maxsize,max_group_depth=sys.maxsize).format()).encode('utf-8')
         name = 'FAILURE_%02d_TRACEBACK.txt'%len(errors)
-        output.write(name,full,8*1024**2)
-        errors.append(dict(stage=stage,type=type(error).__name__,traceback=name))
+        item = dict(stage=stage,type=type(error).__name__,traceback=name,traceback_write_completed=False)
+        errors.append(item)
+        try:
+            output.write(name,full,8*1024**2)
+            item['traceback_write_completed'] = True
+        except BaseException as retention_error:
+            item['retention_error_type'] = type(retention_error).__name__
+            sys.stderr.write(full.decode('utf-8'))
+            sys.stderr.write(''.join(traceback.TracebackException.from_exception(retention_error,
+                capture_locals=False,max_group_width=sys.maxsize,max_group_depth=sys.maxsize).format()))
     try:
         output.json('REQUEST.json',dict(audit_sha256=args.audit_sha256,archive_sha256=args.archive_sha256,
             source_manifest_sha256=args.source_manifest_sha256,output_mode='create-only-private'))
@@ -223,11 +231,40 @@ def run(args):
                 result['all_source_identities_unchanged'] = True
             except BaseException as error:
                 failed(error,'final-source-identities')
-    progress['stage'] = 'failed' if errors else 'complete'
-    result.update(passed=not errors,failures=errors,progress=dict(progress),wall_seconds=time.monotonic()-started)
-    output.json('RESULT.private.json',result,4*1024**2)
-    output.finish()
-    return result
+    progress['stage'] = 'conversion-failed' if errors else 'conversion-complete'
+    result.update(passed=False,conversion_passed=not errors,finalization_pending=True,
+        failures=errors,progress=dict(progress),wall_seconds=time.monotonic()-started)
+    try:
+        content = output.json('RESULT.private.json',result,4*1024**2)
+        listing = output.finish(require_complete=not errors)
+        terminal = dict(schema='natural-model-law-driver-terminal-v2',passed=not errors,
+            finalization_complete=True,content_record=content,output_manifest=listing,
+            failure_override_must_be_absent='FINALIZATION_FAILURE.private.json',
+            all_current_files_in_manifest_except_manifest_and_this_terminal=True,
+            private_originals_and_outputs=True)
+        marker = output.json('TERMINAL.private.json',terminal)
+        progress['stage'] = 'failed' if errors else 'complete'
+        return dict(result,passed=terminal['passed'],finalization_pending=False,finalization_complete=True,
+                    progress=dict(progress),terminal_record=marker,output_manifest=listing)
+    except BaseException as error:
+        failed(error,'finalization')
+        failure = dict(schema='natural-model-law-driver-finalization-failure-v2',passed=False,
+            finalization_complete=False,overrides_any_RESULT_or_TERMINAL_success=True,
+            complete_directory_preserved=True,failures=errors,full_directory_inventory=None)
+        try:
+            inventory = output.inventory()
+            failure['full_directory_inventory'] = output.json('FAILED_OUTPUT_INVENTORY.json',
+                dict(schema='natural-model-law-driver-failed-directory-inventory-v2',**inventory,
+                     excludes_this_inventory_and_later_failure_terminal=True),4*1024**2)
+        except BaseException as retention_error:
+            failed(retention_error,'failure-directory-inventory')
+        try:
+            output.json('FINALIZATION_FAILURE.private.json',failure,4*1024**2)
+        except BaseException as retention_error:
+            failed(retention_error,'failure-terminal-retention')
+        progress['stage'] = 'failed-finalization'
+        return dict(result,passed=False,finalization_pending=False,finalization_complete=False,
+                    failures=errors,progress=dict(progress),finalization_failure=failure)
 
 
 def main():

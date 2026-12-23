@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parent
 READER = ROOT.parent/'ndu_natural_phase_20261223'/'audit_v1'
 CORE_SHA = '5eb39b93ad50763872155fff4e702c4c944e817891ce225bd6c35644d48323b0'
 READER_SHA = 'b86afcde5c42a76e519301ecbeb2fc80dcb0b43551a4390d65de9bd967e75665'
-DRIVER_FILES = {'law_driver.py','law_driver_io.py','qualify_law_driver.py','DRIVER_PROTOCOL.json'}
+DRIVER_FILES = {'law_driver.py','law_driver_io.py','qualify_law_driver.py',
+                'qualify_driver_finalization.py','DRIVER_PROTOCOL.json'}
 CORE_FILES = {'typed_law.py','natural_tree_adapter.py','qualify_model_law.py','PROTOCOL.json'}
 READER_FILES = {'audit_natural.py','audit_bundle.py','audit_execution.py','audit_schedule.py',
     'audit_bank.py','audit_state.py','audit_batches.py','audit_codec.py','audit_tree.py',
@@ -132,33 +133,68 @@ class PrivateOutput:
         need(all(not Path(value).absolute().is_relative_to(self.root) for value in inputs),
              'Original inputs cannot reside under the new output')
         self.root.mkdir(parents=True,mode=0o700,exist_ok=False)
-        self.files,self.total = {},0
+        self.files,self.attempts,self.total = {},{},0
 
     def write(self, name, raw, cap=1048576):
         need(type(raw) is bytes and len(raw) <= cap and type(name) is str and name.isascii()
              and len(name) <= 160 and not name.startswith('/') and '\\' not in name
              and all(part not in ('','.','..') for part in name.split('/')),
              'Bounded safe private output')
-        need(self.total+len(raw) <= 128*1024**2 and len(self.files) < 192, 'Complete private output cap')
+        need(self.total+len(raw) <= 128*1024**2 and len(self.attempts) < 192, 'Complete private output cap')
+        need(name not in self.attempts, 'No retry or overwrite of any attempted private file')
+        expected = dict(bytes=len(raw),sha256=sha(raw))
+        self.attempts[name] = dict(intended=expected,created=False,durability_confirmed=False)
+        self.total += len(raw)
         path = self.root/name
         path.parent.mkdir(parents=True,mode=0o700,exist_ok=True)
         need(path.parent.resolve() == path.parent, 'Private output parent identity')
         fd = os.open(path,os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,0o600)
+        self.attempts[name]['created'] = True
         with os.fdopen(fd,'wb') as stream:
-            stream.write(raw)
+            need(stream.write(raw) == len(raw), 'Short private output write')
             stream.flush()
             os.fsync(stream.fileno())
-        self.files[name] = dict(bytes=len(raw),sha256=sha(raw))
-        self.total += len(raw)
+        self.files[name] = expected
+        self.attempts[name]['durability_confirmed'] = True
         return dict(name=name,**self.files[name])
 
     def json(self, name, value, cap=1048576):
         return self.write(name,canonical(value),cap)
 
-    def finish(self):
-        for name,item in self.files.items():
-            _raw,observed = read_original(self.root/name,item['bytes'])
-            need({k:observed[k] for k in ('bytes','sha256')} == item, 'Every private result remains complete')
-        self.json('OUTPUT_MANIFEST.json',dict(schema='natural-model-law-driver-output-files-v1',
-            files=dict(self.files),bytes_before_manifest=self.total,
-            create_only=True,private_originals=True))
+    def inventory(self):
+        """Hash every actual directory file, including unregistered write prefixes."""
+        def onerror(error):
+            raise error
+        files,total,directory_count = {},0,0
+        need(self.root.resolve() == self.root, 'Private output root remains canonical')
+        for base,directories,names in os.walk(self.root,followlinks=False,onerror=onerror):
+            directory_count += 1
+            need(directory_count <= 192, 'Bounded complete output directory inventory')
+            for child in directories:
+                info = (Path(base)/child).lstat()
+                need(stat.S_ISDIR(info.st_mode), 'No symlink or non-directory in output inventory')
+            for child in sorted(names):
+                path = Path(base)/child
+                name = path.relative_to(self.root).as_posix()
+                raw,observed = read_original(path,128*1024**2)
+                total += len(raw)
+                need(total <= 128*1024**2 and len(files) < 192, 'Bounded full output inventory bytes/count')
+                actual = {key:observed[key] for key in ('bytes','sha256')}
+                attempt = self.attempts.get(name)
+                status = ('complete' if self.files.get(name) == actual else
+                          'changed_after_write' if name in self.files else
+                          'partial_or_unconfirmed' if attempt is not None else 'untracked')
+                files[name] = dict(**actual,write_status=status,write_attempt=attempt)
+        absent = sorted(set(self.attempts)-set(files))
+        return dict(files=files,actual_files=len(files),actual_bytes=total,absent_write_attempts=absent,
+            all_existing_directory_files_hashed=True,
+            all_attempts_complete_and_unchanged=not absent and all(row['write_status']=='complete' for row in files.values()))
+
+    def finish(self, require_complete):
+        listing = self.inventory()
+        if require_complete:
+            need(listing['all_attempts_complete_and_unchanged'], 'Every attempted private output must be complete and unchanged')
+        return self.json('OUTPUT_MANIFEST.json',dict(schema='natural-model-law-driver-output-files-v2',
+            **listing,create_only=True,private_originals=True,
+            excludes_this_manifest_and_later_completion_marker=True,
+            completion_marker='TERMINAL.private.json',failure_override='FINALIZATION_FAILURE.private.json'))
