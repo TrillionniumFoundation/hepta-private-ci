@@ -1,0 +1,189 @@
+{
+  "schema": "fixed-generator-original-portfolio-driver-protocol-v1",
+  "status": "prospective_before_first_qualification_and_actual_original_read",
+  "source_pins": {
+    "posterior_driver": "59df215de5342c681cb44c3eaf0c04fdc597591b41df1daca12654af87907236",
+    "solver": "6f921f0f1d170624c78c9ea7a31f205c6b83332aa85b06aafd08ac52b4ef020b",
+    "posterior": "a237258c11ed076f763fd7d7c4f9337f91e1bc2308d42732b33ab512caffe889",
+    "binding_driver": "3ca1686a56204e658c8b02fb107e9044e23c9510d0926e1ae153de459f163369",
+    "typed_core": "5eb39b93ad50763872155fff4e702c4c944e817891ce225bd6c35644d48323b0",
+    "reader": "b86afcde5c42a76e519301ecbeb2fc80dcb0b43551a4390d65de9bd967e75665"
+  },
+  "load_order": [
+    "exact old retainer",
+    "all63 source bytes",
+    "59df activate establishes sole a237/core instance",
+    "solver load_math reuses same objects"
+  ],
+  "input_specification": {
+    "schema": "fixed-generator-original-portfolio-inputs-v1",
+    "external_full_sha256_required": true,
+    "arms": [
+      "plain",
+      "phase_fixed",
+      "phase_trainable"
+    ],
+    "whole_original_zip_max_bytes": 134217728,
+    "passed_b86_audit_max_bytes": 4194304,
+    "complete_old_posterior_gate_before_after": true,
+    "original_batches": 7,
+    "original_trees": 56,
+    "external_posterior_pins": [
+      "OUTPUT_MANIFEST.json",
+      "TERMINAL.private.json",
+      "RESULT.private.json"
+    ],
+    "full_original_zip_and_checkpoints_rebound": true
+  },
+  "original_process": {
+    "exact_fields": [
+      "archive_sha256",
+      "audit_sha256",
+      "error",
+      "original_logs",
+      "returncode",
+      "source_manifest_sha256",
+      "wall_seconds"
+    ],
+    "required_returncode": "exact int0; no bool",
+    "required_error": null,
+    "complete_stdout_and_stderr_external_sha256_required": true,
+    "receipt_has_argv": false,
+    "receipt_has_output_path": false,
+    "output_directory_association": "Externally sealed specification and complete59df gate using the same source/archive/audit"
+  },
+  "schedule": {
+    "one_arm_per_process": true,
+    "train_prefixes": [
+      "train_initial",
+      "round_01/actual",
+      "round_02/actual",
+      "round_03/actual",
+      "round_04/actual"
+    ],
+    "checkpoint_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "rejected_proposals_retained": true,
+    "retained_checkpoint_never_substituted": true,
+    "eval_prefixes_gate_only": [
+      "eval_initial",
+      "eval_final"
+    ],
+    "eval_graphs_reconstructed_or_optimized": 0,
+    "graphs_per_arm": 5,
+    "results_per_arm": 10,
+    "three_completed_arms_total_graphs": 15,
+    "three_completed_arms_total_results": 30,
+    "outcome_based_selection": false
+  },
+  "graph": {
+    "original_trees_per_graph": 8,
+    "train_context_indices": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "conditional_atoms": 648,
+    "terminal_sources": 584,
+    "posterior_reconstruction": "Canonical complete a237 record from8 original trees must equal retained posterior bytes",
+    "prior": "exact uniform1/8",
+    "physical_laws": "positive exact Fraction; never risk-tilted weights or empirical iid counts",
+    "baseline": "same original actor count policy and all584 original masses",
+    "contracts": [
+      {
+        "name": "free_CE",
+        "failure_budget": null,
+        "modal_lower": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "name": "hard_failure_zero",
+        "failure_budget": [
+          "0",
+          "1"
+        ],
+        "modal_lower": [
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "objective": "eta1 entropic CE of exact Fraction joint content quality minus full original terminal fee once",
+    "free_still_charges_original_fee": true,
+    "phase_compute_in_fee": false,
+    "required_ce_gap": [
+      "1",
+      "4294967296"
+    ],
+    "positive_action_floor": "5 positive integer counts sum16; minimum1/16",
+    "hard_zero": "Any incomplete positive-support terminal means exact infeasibility; otherwise same optimum request as FREE",
+    "candidate_minus_baseline_ce": "[Lnew-Uold,Unew-Lold]",
+    "native_Q32_endpoints_required_equal": false,
+    "later_native_Q32_comparison": "Existing single-policy2^-33 reward rounding allowance must be included"
+  },
+  "retention": {
+    "create_only": true,
+    "source_files": 63,
+    "source_bytes_max": 3145728,
+    "per_graph_files": 6,
+    "per_graph_max_bytes": {
+      "trees": 3145728,
+      "model": 4194304,
+      "baseline": 2097152,
+      "free": 6291456,
+      "hard0": 6291456,
+      "binding": 65536
+    },
+    "all5_graph_files_max_bytes": 110428160,
+    "nonfinal_max_bytes": 125829120,
+    "nonfinal_max_attempts": 176,
+    "total_max_bytes": 134217728,
+    "total_max_files": 192,
+    "finalization_reserve_bytes": 8388608,
+    "finalization_reserve_entries": 16,
+    "successful_files": 121,
+    "full_exception_stderr": true,
+    "trace_file_cap": 8388608,
+    "arbitrary_exception_guarantee": false,
+    "finite_reserve_scope": "Any exhaustion/write/finalization failure remains nonpassing; preserve directory plus original process logs",
+    "whole_original_zip_copied_again": false,
+    "pending_result_passed": false,
+    "separate_terminal_and_actual_exit0_required": true,
+    "false_failure_override_defeats_true_terminal": true,
+    "all_actual_files_hashed_no_extra_or_missing": true,
+    "outputs_private": true
+  },
+  "gate_scope": {
+    "complete_source_original_input_binding": true,
+    "saved_physical_metric_arithmetic": true,
+    "CE_interval_subtraction": true,
+    "codec_model_graph_solver_reexecution": false,
+    "independent_optimizer_proof": false
+  },
+  "excluded": [
+    "new a16 schedule",
+    "production Rust changes",
+    "generator training",
+    "encoder execution",
+    "public media or embeddings",
+    "actor deployment",
+    "shared neural actor realizability",
+    "general recursive NDU solution"
+  ]
+}
