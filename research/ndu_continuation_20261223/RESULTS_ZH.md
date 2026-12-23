@@ -2,7 +2,7 @@
 
 日期：2026-12-23，America/New_York。
 
-**本轮的有限正结果已得到同一 benchmark 未用官方分区的确认：全部 3823 个新图像、三份冻结生成器、原质量函数、原 MAC 价格和免费静态 T 下，V2 的有限律期望净效用差为 +0.007130631，图像行配对 bootstrap 95% 区间为 [+0.006478274, +0.007825993]。** 没有按新结果重训、选择 head、路线、fallback 或子集；独立算术和明确同源的生成回放核验已通过其记录的数值 profile。开发 cohort 的 V2 差值为 +0.007171170；原 joint、V1 及原实际抽样的 **−0.0005070371** 负差均保留。[确认独立核验](evidence/confirmation/independent_audit/summary.json)。
+**本轮的有限正结果已得到同一 benchmark 未用官方分区的确认：全部 3823 个新图像、三份冻结生成器、原质量函数、原 MAC 价格和免控制器费用的静态 T 下，V2 的有限律期望净效用差为 +0.007130631，图像行配对 bootstrap 95% 区间为 [+0.006478274, +0.007825993]。** 没有按新结果重训、选择 head、路线、fallback 或子集；独立算术和明确同源的生成回放核验已通过其记录的数值 profile。开发 cohort 的 V2 差值为 +0.007171170；原 joint、V1 及原实际抽样的 **−0.0005070371** 负差均保留。[确认独立核验](evidence/confirmation/independent_audit/summary.json)。
 
 HIA 已真实控制 1080 条旧 V2 路径的逐步生成，全部离散结果与原路径一致。原确认实现的动态墙钟总时间反而高于静态，不能把 MAC 减少称为速度提高；新的匹配性能实验与确认效果分别报告。以上均不等于四模态大模型、一般递归 NDU 联合训练或端到端加速已经完成。本文报告结果、诊断和证据边界；完整数学框架见 [FRAMEWORK_ZH.md](FRAMEWORK_ZH.md)，主线与历史研究审计见 [AUDIT_ZH.md](AUDIT_ZH.md)。
 
@@ -27,7 +27,7 @@ J=\mathbb E[G]-\lambda\mathbb E[C],\qquad
 \lambda=5\times10^{-6}\ \text{每 MAC}.
 $$
 
-文字错误时，图像改善不产生这个 $G$ 的收益。因此 $G$ 是明确的联合任务标量，却没有为每个模态分别设硬质量下限。本文同时报告 accuracy、pixel error、联合质量、MAC 和净效用，避免只报一个标量。
+数字 token 错误时，图像改善不产生这个 $G$ 的收益。因此 $G$ 是明确的联合任务标量，却没有为每个模态分别设硬质量下限。本文同时报告 accuracy、pixel error、联合质量、MAC 和净效用，避免只报一个标量。
 
 硬预算为 18000 MAC。这里的 MAC 是已登记 dense Linear 运算量；非线性、采样、索引、访存、合法性检查、FFI、I/O 和硬件执行成本没有被证明为零。固定价格 $\lambda$ 不是 GPU 墙钟价格或完整经济成本，也不是任意偏好形成模型。这个实验属于有限、固定目标的受控生成子问题，并未执行一般递归 NDU 或全参数联合训练。[协议](PROTOCOL.json)、[方法](METHOD.md)。
 
@@ -81,6 +81,8 @@ V1、V2 均已真实在 Colab 完成、收取产物并释放；执行回执分�
 | HIA 真正驱动生成 | [3e6fc3caa935bb6fb42e735860ca7cc4908ae93d](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/3e6fc3caa935bb6fb42e735860ca7cc4908ae93d/research/ndu_continuation_20261223/hia_gate) |
 | 官方分区确认源码与 payload | [3de1a0a869b6bd33c0764e4bb5235728eaee7a37](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/3de1a0a869b6bd33c0764e4bb5235728eaee7a37/research/ndu_continuation_20261223/confirmation) |
 | 官方分区确认完整原始产物 | [e7a0edcd6ad6e490d33ee7dd6bb002fe669b4f94](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/e7a0edcd6ad6e490d33ee7dd6bb002fe669b4f94/research/ndu_continuation_20261223/evidence/confirmation) |
+| 确认独立科学核验 | [3b157ea27a6d409ad4e927c58fa6ba2b6f12dfe5](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/3b157ea27a6d409ad4e927c58fa6ba2b6f12dfe5/research/ndu_continuation_20261223/evidence/confirmation/independent_audit) |
+| 仓库审计及确认边界 | [4210dd90aec0855dc01769f9f34d30d926bea8b6](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/4210dd90aec0855dc01769f9f34d30d926bea8b6/research/ndu_continuation_20261223/AUDIT_ZH.md) |
 
 ## 3. V2 改动了什么：表示、拟合与实际成本
 
@@ -121,12 +123,12 @@ V1 的历史机制测试为四项；V2 增至六项，并有独立 300 条强制
 
 | 方法 | 净效用 $J$ ↑ | 联合质量 $G$ ↑ | token 正确率 ↑ | 加权像素误差 ↓ | MAC ↓ |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 免费静态 T | 0.583672519 | 0.628632517 | 0.662560462 | 0.055197308 | 8992.000 |
+| 免控制器费用的静态 T | 0.583672519 | 0.628632517 | 0.662560462 | 0.055197308 | 8992.000 |
 | V1 width100 | 0.582152853 | 0.628932481 | 0.662560462 | 0.054756860 | 9355.926 |
 | V2 width100，主结果 | **0.590843688** | **0.635472776** | **0.668611201** | **0.053826586** | **8925.818** |
 | V2 width90，预定消融 | 0.588393019 | 0.634042103 | 0.666958984 | 0.053756213 | 9129.817 |
 
-V2 width100 相对静态的净效用改善由约 +0.006840259 的联合质量改善与约 66.182 MAC 的平均节约共同组成。三个 seed 的文字正确率和像素误差均朝有利方向变化；成本并非每个 seed 都降低，seed2207 的期望 MAC 为 9253.65，高于静态。
+V2 width100 相对静态的净效用改善由约 +0.006840259 的联合质量改善与约 66.182 MAC 的平均节约共同组成。三个 seed 的数字 token 正确率和像素误差均朝有利方向变化；成本并非每个 seed 都降低，seed2207 的期望 MAC 为 9253.65，高于静态。
 
 | seed | V1 相对静态差 | V2 相对静态差 | V2 期望 MAC |
 | --- | ---: | ---: | ---: |
