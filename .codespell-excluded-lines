@@ -1,0 +1,124 @@
+# Exact original lines for Codespell; this is not a word allowlist.
+# Preserve quoted evidence, upstream snapshots, scientific identifiers, and
+# multilingual fixture data. Every exception names its source and rationale.
+# A changed line must be reviewed again; other prose remains checked.
+
+# tools/hcsn/reflected_network_20261221/STATIONARY_VERIFICATION.md
+# Technical term for comparing equilibria.
+insufficient for fixed-H comparative statics.
+
+# tools/hcsn/qvi_sensitivity_20261221/tangent.rs
+# Derivative-output variable in the retained source.
+                    let dout =
+                    next.active[cell][j] += dm * (1.0 - DT * outgoing) - mass * DT * dout;
+
+# research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/CHUNK_TRANSFER_LEDGER.json
+# Original truncated transport error message.
+      "error": "SyntaxError: Unexpected token 'r', \"remote hel\"... is not valid JSON",
+
+# research/hepta-wsp-fixed241-same-epoch-replay-20261221-0b80-r1/run.py
+# Unsigned-word variables in a byte comparison.
+    au=a.view('<u8');bu=b.view('<u8');mask=au!=bu
+
+# research/wsp_global_hinge_action_gate_20261221_0b80/MATHEMATICS_ZH.md
+# Author surname in the original bibliography.
+CVaR 的阈值表达及风险敏感 MDP 的状态扩充已有经典基础。相关原始文献包括 Rockafellar–Uryasev (2000), Journal of Risk, DOI 10.21314/jor.2000.038；Kakade–Langford (2002), ICML；Chow–Tamar–Mannor–Pavone (2015), NeurIPS。本节给出将这些结构接到当前精确支付图和权重编辑门的具体推导，不主张这些一般理论为新发明。
+
+# research/wsp_public_method_reproduction_20261221_a467/alter_algebra_check/evidence/source/wsp_cl/lora.py
+# Difference-norm variable in the upstream source snapshot.
+        nb, ne, nd = (float(np.sqrt(np.sum(s**2))) for s in (s_b, s_e, s_d))
+            "norm_diff": nd,
+            "rel_change": nd / nb if nb > 0 else (0.0 if nd == 0 else math.inf),
+            "changed": bool(nd > CHANGE_RTOL * ref),
+        tot["base2"], tot["edit2"], tot["diff2"] = tot["base2"] + nb**2, tot["edit2"] + ne**2, tot["diff2"] + nd**2
+    nb, ne, nd = (math.sqrt(tot[k]) for k in ("base2", "edit2", "diff2"))
+        "norm_diff": nd,
+        "rel_change": nd / nb if nb > 0 else (0.0 if nd == 0 else math.inf),
+
+# research/wsp_head196_producer_identity_20261221_0b80/source/diagnose.py
+# Unsigned-word variables in the producer identity evidence.
+ need(a.shape==b.shape,'same comparison axes');au=np.asarray(a,dtype='<f8').view('<u8');bu=np.asarray(b,dtype='<f8').view('<u8');where=np.argwhere(au!=bu)
+ return dict(rows=len(a),words=int(a.size),bit_unequal_words=int(np.count_nonzero(au!=bu)),numeric_unequal_words=int(np.count_nonzero(a!=b)),
+  rows_with_word_difference=int(np.count_nonzero(np.any(au!=bu,axis=1))),maximum_absolute_difference=float(np.max(np.abs(a-b))) if a.size else None,
+
+# research/wsp_head196_producer_identity_20261221_0b80/provenance/epoch241_run.py
+# Unsigned-word variables in the retained producer snapshot.
+# Identical source lines are already listed above.
+
+# research/wsp_real147_safe_projection_20261221_0b80/launcher_v2_retired_unobserved/python314_ast_unparse.py.txt
+# Original Python AST operator name.
+        "NotIn": "not in",
+
+# research/hcsn_audit_20261221/evidence/source_scripts/audit_branch_trees.py
+# Intentional filename-search prefix in the source snapshot.
+                   re.search(r"hcsn|qvi|weight_edit|tangent|adjoint|sensitiv", p)}
+
+# research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py
+# Portuguese and Spanish patterns and their explanatory quotations.
+        r"^\s*(atenciosamente|att|abraços?|abs|um abraço|cordialmente|grat[oa]|(muito )?obrigad[oa]s?"
+# Mobile and mail-app footers. Only a line that is nothing *but* the footer matches -- "Enviado do meu
+# Samsung's default ("Enviado do meu smartphone Samsung Galaxy.") is longer than a sign-off's 40.
+    r"^\s*((enviad[oa] (do|pelo|pela|via|desde|a partir do)( meu| minha| mi)?|sent from( my)?|"
+    # Portuguese/Spanish: tied to "this message/e-mail" rather than the bare word `confidencial`,
+    # which a sender's own request ("preciso do contrato confidencial") uses just as often
+    r"\b(recebeu|recebido|receber) (esta|este) (mensagem|e-?mail)\b[^.]{0,20} por (engano|erro)|"
+
+# research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py
+# Multilingual words in the retained language-detection fixture.
+    "de": {"der", "die", "das", "und", "ist", "ein", "eine", "den", "dem", "nicht", "mit", "für",
+           "auf", "von", "zu", "sich", "auch", "werden", "wurde", "haben", "sind", "oder", "aber",
+           "tem", "tenho", "pode", "podem", "quero", "preciso", "eu", "meu", "minha", "seu",
+           "gostaria", "obrigada", "também", "tambem", "estou", "estamos", "meus", "minhas",
+           # the words a ticket keeps once the jargon is English ("Deu erro 500 no endpoint de login
+           "delle", "dello", "degli", "agli", "alle", "col"},
+           "vill", "måste", "också", "dessa", "detta", "säger", "upp", "utan", "mitt", "min", "om",
+           "oppnar", "paket", "skicka", "sparningen", "tva", "uppdaterats", "blivit", "debiterade",
+           "appen"},
+    # `are` (is there), `to` (so), `take` (to him), `age` (before), `pore` (later), `mane`
+    # ordinary words of a neighbouring language (`ora`, `nei`, `vai`), and words another list
+    "az": {"və", "ve", "bir", "bu", "üçün", "ucun", "ilə", "ile", "olan", "olub", "olmasa",
+           "var", "yox", "yoxdur", "mən", "sən", "biz", "siz", "onlar", "daha", "çox", "cox",
+# identify Swedish in that narrow case; generic words such as `fel`, `hjälp`, `paket` and `appen`
+# are dropped from the rest. Prose keeps "Deu erro (500)": the parenthesis follows a space.
+
+# research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/router.py
+# Original spelling in the retained upstream quotation.
+    that checkpoint unverified. Unset, empty or unparseable input names nothing:
+
+# research/wsp_alter_replication_20261221_0b80/upstream/wsp_eval/evalrun.py
+# Upstream simulator-module alias.
+    import robosuite.utils.binding_utils as bu
+    cls = bu.MjRenderContext
+
+# research/wsp_alter_replication_20261221_0b80/upstream/wsp_cl/lora.py
+# Difference-norm variable in the upstream source snapshot.
+# Identical source lines are already listed above.
+
+# research/wsp_full_mlp_bp_20261221_a467/network.py
+# Derivative-output variable in the retained source.
+    dout = np.empty((len(x), 4), dtype=np.float64)
+    dout[:, :3] = dq[:, 1:4]
+    dout[:, 3] = (dq[:, 5]-dq[:, 4])*2*probability*(1-probability)*clip_derivative
+    grad = {"w2": dout.T @ hidden, "b2": dout.sum(axis=0)}
+    dhidden = (dout @ net["w2"])*(1-hidden*hidden)
+
+# research/hepta-wsp-pocket552-parent-current-tail-20261221-0b80-r1/PROTOCOL_DRAFT.json
+# Original protocol wording about adjusting a tolerance.
+    "failure_handling": "Finish the fixed552 pairs and retain all raw data. Report failed compatibility; no retuned tolerance or numerical rerun."
+
+# research/hepta-wsp-pocket552-parent-current-tail-20261221-0b80-r1/PROTOCOL_FROZEN.json
+# Original frozen protocol wording about adjusting a tolerance.
+# Identical source lines are already listed above.
+
+# research/hepta-wsp-pocket552-parent-current-tail-20261221-0b80-r1/replay_tail.py
+# Adapter dictionary variable in the retained replay source.
+  nd={"scorer.1":w1,"scorer.3":w3,"act_head.2":types.SimpleNamespace(full_effective_weight=lambda b=plain:b.weight) if arm=="parent" else act}
+  norm_report=ns["norm_report"](types.SimpleNamespace(adapters=nd,parent_effective=parent_refs))
+  for name,layer in nd.items():
+
+# research/hepta-wsp-fixed241-representation-alias-audit-20261221-0b80-r1/audit.py
+# Witness dictionary variable in the retained audit source.
+ wit=defaultdict(list);derived=0
+       if len(wit[key])<3:wit[key].append(witness(s,part,t))
+  "derived_classes":derived,"immutable_saved_legal_Q_equalities":nqall,"scopes":dict(stats),"witnesses":dict(wit),
+

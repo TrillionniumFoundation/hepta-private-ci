@@ -382,7 +382,7 @@ impl CircuitDefinitionV2 {
             source.route_policy_digest.clone(),
             source.parameter_bundle_digest.clone(),
             source.resource_profile_digest.clone(),
-            1,
+            /*max_rounds*/ 1,
             u32::try_from(source.nodes.len())
                 .unwrap_or(u32::MAX)
                 .saturating_mul(32)
