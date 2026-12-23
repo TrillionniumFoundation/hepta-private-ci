@@ -669,6 +669,9 @@ pub use continuation::CanonicalNduPrefixV1;
 pub use continuation::prepare_intelligence_run;
 pub use continuation::suspend_after_ndu;
 
+#[path = "canonical_identity.rs"]
+mod identity;
+
 fn validate_port_receipt(
     input: &CanonicalPortInputV1,
     expected_owner: &str,
