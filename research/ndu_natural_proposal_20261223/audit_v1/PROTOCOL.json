@@ -45,7 +45,12 @@
     "evaluation_payload_reads": 0,
     "all_bank_files_rehashed_after": true,
     "all_source_and_external_files_rehashed_after": true,
-    "every_raw_file_accounted_no_extra": true
+    "every_raw_file_accounted_no_extra": true,
+    "output_admission_before_any_mkdir": {
+      "canonical_fresh_path": true,
+      "not_within_resolved_bank_directory": true,
+      "bank_root_also_in_original_input_ancestor_exclusions": true
+    }
   },
   "qualification": {
     "stored_arrays": 8,
@@ -135,6 +140,18 @@
     "no_model_execution": true,
     "first_execution_original_stdout_stderr_exit_and_complete_directory_retained": true,
     "qualification_fixture_sha256": "e705851e4e7ce4c37a1fd99a0f91fcff35048451db634c3092348b84ee1529c6",
-    "platform": "POSIX only; no cross-platform execution claim"
+    "platform": "POSIX only; no cross-platform execution claim",
+    "full_40_executed_source_manifest_sha256": "f81045a6891db4c139dbc80d5f5d5171252158d2fac6af94cf3303699ccff06d",
+    "full_40_not_reexecuted_for_output_admission_revision": true,
+    "focused_output_admission_checks": 7,
+    "focused_cases": [
+      "inside_bank",
+      "equal_bank",
+      "parent_symlink",
+      "dangling_leaf_symlink",
+      "existing_directory",
+      "existing_regular_file",
+      "fresh_outside"
+    ]
   }
 }

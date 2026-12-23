@@ -13,8 +13,12 @@ def run(args):
     started = time.monotonic()
     io = bootstrap()
     destination = Path(args.output).absolute()
+    need(destination.resolve() == destination and not destination.exists()
+         and not destination.is_symlink(), 'New canonical output before any directory creation')
+    need(not destination.is_relative_to(Path(args.bank_root).resolve()),
+         'Audit output cannot be within the immutable original bank directory')
     need(not destination.is_relative_to(RESEARCH), 'Complete private audit originals stay outside public research tree')
-    output = io.PrivateOutput(destination, (args.archive, args.config, args.build))
+    output = io.PrivateOutput(destination, (args.archive, args.config, args.build, args.bank_root))
     result = dict(schema='natural-proposal-independent-complete-artifact-audit-v1', passed=False,
         source_manifest_sha256=args.source_manifest_sha256, inherited_reader_manifest_sha256=READER_SHA,
         original_archive=dict(sha256=args.archive_sha256), private_originals_and_outputs=True,

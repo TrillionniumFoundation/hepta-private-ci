@@ -122,7 +122,7 @@ def own_sources(expected_manifest_sha256):
     need(identity['sha256'] == expected_manifest_sha256, 'Externally pinned new auditor source closure')
     manifest = json.loads(raw)
     need(manifest['schema'] == 'natural-proposal-independent-auditor-source-v1'
-         and type(manifest['files']) is dict and 5 <= len(manifest['files']) <= 24,
+         and type(manifest['files']) is dict and 5 <= len(manifest['files']) <= 25,
          'New complete auditor manifest; unchanged old audit is never relabelled')
     words = {'auditor/SOURCE_MANIFEST.json':raw}
     identities = {'auditor/SOURCE_MANIFEST.json':identity}
