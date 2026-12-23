@@ -1,5 +1,6 @@
 """SOURCE ONLY: new inference-job initialization contract; never changes old Q."""
 from pathlib import Path
+from threading import current_thread
 import shutil
 import stat
 import sys
@@ -15,6 +16,7 @@ class InferencePolicy:
         self.output, self.record = Path(output), record
         self.phase = "dependencies"
         self.violations, self.process_attempts, self.network_attempts = [], [], []
+        self.pending_spawn, self.spawn_backends = {}, []
         self.sources, self.binaries = {}, {}
         self._capture()
 
@@ -65,6 +67,7 @@ class InferencePolicy:
                 "single_forward_lifecycle_transition")
         self.record({"event": "inference_phase", "from": self.phase, "to": phase})
         self.phase = phase
+        self.pending_spawn.clear()
 
     def audit(self, event, args):
         try:
@@ -75,6 +78,23 @@ class InferencePolicy:
             raise
 
     def _checked_audit(self, event, args):
+        # An observed Popen may be followed immediately by CPython's spawn audit.
+        # Pop before checking: a mismatch, replay, or intervening event cannot reuse it.
+        thread = current_thread()
+        pending = self.pending_spawn.pop(thread, None)
+        if event == "os.posix_spawn":
+            executable, argv, env = args
+            require(self.phase == "dependencies" and pending is not None and
+                    isinstance(executable, str) and Path(executable).is_absolute() and
+                    executable == pending["executable"] and tuple(argv) == pending["argv"] and
+                    isinstance(env, dict) and tuple(sorted(env.items())) == pending["env"],
+                    "posix_spawn_requires_matching_immediate_Popen")
+            row = {"name": pending["name"], "backend": event, "thread_ident": thread.ident,
+                   "executable": executable, "argv": list(argv),
+                   "matched_process_attempt": pending["attempt"], "one_shot": True}
+            self.spawn_backends.append(row)
+            self.record({"event": "declared_Popen_spawn_backend", **row})
+            return
         if event == "subprocess.Popen":
             executable, argv, cwd, env = args
             name = None
@@ -95,6 +115,10 @@ class InferencePolicy:
                        "owner_scope": "same owned process group; upstream performs direct wait"}
                 self.process_attempts.append(row)
                 self.record({"event": "declared_initialization_subprocess", **row})
+                if isinstance(executable, str) and Path(executable).is_absolute() and isinstance(env, dict):
+                    self.pending_spawn[thread] = {"name": name, "executable": executable,
+                        "argv": tuple(argv), "env": tuple(sorted(env.items())),
+                        "attempt": len(self.process_attempts) - 1}
                 return
         if event in ("socket.getaddrinfo", "socket.connect", "socket.connect_ex"):
             if self.phase == "load":
@@ -122,6 +146,7 @@ class InferencePolicy:
         require(not self.violations, "runtime_scope_violation_latched")
         return {"phase": self.phase, "sources_unchanged": True, "binaries_unchanged": True,
                 "process_attempts": self.process_attempts, "network_event_count": len(self.network_attempts),
+                "matched_spawn_backends": self.spawn_backends,
                 "violations": self.violations, "ld_so_cache": self.ld_cache,
                 "predeclared_process_caps": self.PROCESS_CAPS,
                 "unknown_original_job_recovered": False}

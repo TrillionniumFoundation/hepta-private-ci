@@ -18,6 +18,9 @@
 
 真实上游负责这些直接子进程的等待；外层冻结 Owner 仍回收本受管进程组，并以实际 wait、终态与最终 ECHILD 判断闭合。任何审计 hook 拒绝永久锁存，即使依赖包捕获异常后继续，整次执行也不能通过。普通 ctypes 动态库加载仍被允许以执行真正的 ABI 检查，不能把 Python 审计 hook 宣称为 OS/native syscall 沙箱。
 
+R2 最小增量：R1 已实际保存失败。CPython 3.13 的合法 `Popen(['/sbin/ldconfig','-p'])` 随后产生 `os.posix_spawn` 审计事件，R1 错把后者当作额外未声明操作。R2 只为刚通过原 Popen 检查的绝对 executable、argv 和显式 env 保存一次性许可；同一 Python Thread 对象的下一个审计事件必须恰为对应 spawn，三个参数逐项相等，仍仅在 dependencies 阶段。先消费再核验，错误、重复、无 Popen、别的线程、相对/不同路径、参数或环境不符均拒绝。任何中间审计事件或 phase 转移使许可失效；fork 路径的残留许可不延续至后续审计事件。相对 `ffmpeg` 原 Popen 不授予绝对 spawn 许可，原参数/次数上限不变，`os.posix_spawnp` 继续拒绝。
+该对应记录不额外计一次 process_attempt，不放宽任意 spawn，也不关闭 Python 审计或修改 Torch/CPython。Thread 对象作为键并保留引用，避免仅按可能复用的整数线程号授权。日志失败仍永久失败；R1 的完整原件、真实0前向、停止和released回执均保留。另附15个纯审计事件序列回归；它们不启动子进程、不调用Torch，不替代下一次真实3.13依赖初始化和模型闭环。
+
 ## 3. 网络、资源与可观测范围
 
 固定 HTTPS 下载是已审 HTTP 调用路径的合同：仅 load 阶段、逐跳验证 TLS/域、四原完整 GET、无 Range/重试。审计 hook 在该阶段限制 DNS 为官方 HF 域与 443，但 socket.connect 本身不核目的 IP/端口；原生网络 syscall 也不被此 Python hook 完整隔离，不宣称它是网络沙箱。HTTP 交付给 reader 的 body 字节单列；失败底层部分 read/redirect 的全部线速流量没有完整计数，不能填 0。
