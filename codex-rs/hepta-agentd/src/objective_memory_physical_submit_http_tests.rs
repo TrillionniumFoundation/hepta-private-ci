@@ -21,7 +21,8 @@ use pretty_assertions::assert_ne;
 use super::*;
 
 #[test]
-fn signed_objective_source_factory_uses_core_allocated_scope_and_actual_memory_registry_http() -> anyhow::Result<()> {
+fn signed_objective_source_factory_uses_core_allocated_scope_and_actual_memory_registry_http()
+-> anyhow::Result<()> {
     tokio::runtime::Builder::new_multi_thread().worker_threads(2)
         .thread_stack_size(/*val*/ 16 * 1024 * 1024).enable_all().build()?.block_on(async {
         let server = start_mock_server().await;
