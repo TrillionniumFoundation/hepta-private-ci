@@ -1,0 +1,55 @@
+{
+  "schema": "hepta-vjp-ordinal2-dispatch-plan-v1",
+  "source_commit": "35e905834ac0fe01bcfb7f5190f0c66b7b87d00b",
+  "source_bytes": 93059,
+  "source_sha256": "9eb2f578f393ff58169d4e2248bfce6e5bbe86bdeadf5ac45ee22ee352699262",
+  "freeze_sha256": "77513171997653b5b7920a6a9a598c6857cc45011a0d60e7be0f5f2cbcfeba65",
+  "request_id": "hcsn-vjp-revalidation2-54bd-9eb2f578-v1",
+  "provider_request_id": "hc-22161f327fe5887f39e5a74a35e78b3400e387d3",
+  "provision_key": "hc-22161f327fe5887f39e5a74a35e78b3400e387d3",
+  "ordinal": 2,
+  "reason": "Independent new qualification execution after infrastructure loss of ordinal-1 local raw artifact; not restoration or outcome-driven retry.",
+  "scientific_mode": "qualification_only",
+  "benchmark": false,
+  "training": false,
+  "automatic_rerun": false,
+  "provider": "colab",
+  "resource_profile": "public-ml-600s-work1g-art32m-v1",
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "timeout_seconds": 600,
+  "accelerator": "cpu",
+  "artifacts": [
+    "execution_status.json",
+    "runner_stderr.txt",
+    "runner_stdout.txt",
+    "vectorized_vjp_results.zip"
+  ],
+  "plan_created_at": "2026-12-23T10:44:16.965797+00:00",
+  "preflight": {
+    "observed_at": "2026-12-23T10:44:16.960499+00:00",
+    "authenticated": true,
+    "ready": true,
+    "active_runtime_count": 0,
+    "blockers": [],
+    "allocation_is_not_guaranteed": true
+  },
+  "control_job_id": "1a2a282a4e0-d253-124ce",
+  "collection_gate": [
+    "Inspect terminal receipt, stopped process group, declared manifest and exact status before ordinary collect.",
+    "Require all four declared outputs, exact main-ZIP size/SHA and aggregate size <= 33554432.",
+    "Hold owned runtime without collect/release for missing main ZIP, oversize, archive failure, only initial envelope, inconsistent identity or unknown state.",
+    "Direct-fetch and verify full main ZIP to ROG durable precollect cache first.",
+    "Ordinary collect only after completeness gate; verify second durable ROG cache and release confirmation."
+  ],
+  "public_metadata": "Account alias and private host filesystem paths omitted."
+}
