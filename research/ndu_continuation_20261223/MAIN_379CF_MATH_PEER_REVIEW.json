@@ -1,0 +1,105 @@
+{
+  "audited_main": "379cf946f195d3a46fca7a08138da6b699d47deb",
+  "confirmed": [
+    "Empirical joint atoms preserve exact outcome and successor pairing with source membership.",
+    "Count/N is used for CE, separately from Q32 inspection probabilities.",
+    "Frozen-law payoff sensitivity is risk-tilted mass; repeated successor sensitivities aggregate.",
+    "Minimum centering plus exp_m1/ln_1p handles small positive eta; underflow/nonfinite cases explicitly reject. This is a point approximation without a numerical error certificate.",
+    "The whole ordered action table checks 3*sum(atom_count) before CE work and rejects any failed action without returning a partial table.",
+    "Work checks are cooperative structural counters, not MACs, elapsed time bounds or cross-call cumulative reservations.",
+    "Finite-law Lipschitz, TV, action-gap, model-error and fixed-sample concentration arguments have the stated support/continuation/feasibility assumptions."
+  ],
+  "documentation_findings": [
+    {
+      "actual": "FrozenTarget itself binds its id, declared contract, eta and continuation map. The final estimate output_digest also binds model/dataset/state/action. Neither establishes semantic compatibility; INTEGRATION section 3 states this correctly.",
+      "claim": "Target binds continuation plus model/dataset/state/action identities.",
+      "file": "experiments/multimodal_output_portfolio/native_joint_20261223/THEORY_ZH.md",
+      "section": "4",
+      "severity": "nonblocking precision"
+    }
+  ],
+  "executed_experiments": false,
+  "executed_tests": false,
+  "frozen_sources_changed": false,
+  "new_main_experimental_results_reviewed": false,
+  "new_test_bodies_reviewed": 22,
+  "outcome": "SOURCE_ONLY_NO_BLOCKING_MATH_DEFECT_FOUND",
+  "prior_audited_main": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+  "remaining_integration_obligations": [
+    "Define a sufficient reusable state encoding including budgets, output progress, objective/model versions and conditional information; latent digest alone is insufficient.",
+    "Connect the full candidate table to an existing owner with explicit Emit value, supported legal actions, decoder reserve, original modality-name mapping and real successor confirmation.",
+    "Bind observed net reward/transition semantics to source data; admitted evidence membership does not authenticate caller-supplied state or outcome meanings.",
+    "Calibrate physical cost and whole decision/execution latency separately from structural units and prevent double charging net reward.",
+    "Frozen empirical continuation sensitivities do not train encoder/dynamics/decoder or account for parameter-dependent transition probabilities.",
+    "No general NDU driver, duration/discount, reset process, production policy or population optimality follows from this one-step fixed-eta primitive."
+  ],
+  "schema": "hepta.ndu.main-delta-math-peer-review.v1",
+  "scope": "Read-only mathematical and Rust-semantics peer review. This does not certify every F64 result, execute tests, inspect new experiment evidence, or establish multimodal generation quality.",
+  "source_files": {
+    "codex-rs/hepta-bellman-operator/NATIVE_MAPPING.md": {
+      "bytes": 15109,
+      "review": "complete change against prior audited main",
+      "sha256": "c19084364217826befa5505836f7af6c2773b661332fefe2926c24fc955235fd"
+    },
+    "codex-rs/hepta-bellman-operator/src/dataset_bound.rs": {
+      "bytes": 6045,
+      "review": "complete change against prior audited main",
+      "sha256": "1bc6898c1e09befcf099ead8797bbc46af1c6a259cdb1e0259ab7c5f5d0f9c37"
+    },
+    "codex-rs/hepta-bellman-operator/src/dataset_bound_tests.rs": {
+      "bytes": 7638,
+      "review": "complete change against prior audited main",
+      "sha256": "c915394434b784223ff52a0a3744fde05b4611c189055a675ec134365fd4b6cb"
+    },
+    "codex-rs/hepta-bellman-operator/src/joint_action_table.rs": {
+      "bytes": 5404,
+      "review": "full source",
+      "sha256": "d4fb5c7e78c1680adb80bbde307210c19cb9878a4d0025a222d6d4ed53327c16"
+    },
+    "codex-rs/hepta-bellman-operator/src/joint_action_table_tests.rs": {
+      "bytes": 7893,
+      "review": "full source",
+      "sha256": "8bfcd0893316afe6623d199f3518b842707521100c2d9a12ae69d447b7dfb460"
+    },
+    "codex-rs/hepta-bellman-operator/src/joint_entropic.rs": {
+      "bytes": 11877,
+      "review": "full source",
+      "sha256": "0fdad4530183906fb251080e5b1435f301988f108c67946204c04995f8d25d75"
+    },
+    "codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs": {
+      "bytes": 12234,
+      "review": "full source",
+      "sha256": "288d9942ba13f4fb634ce789c3bcd83fe35f69e89202f158552813b750be4637"
+    },
+    "codex-rs/hepta-bellman-operator/src/joint_world_model.rs": {
+      "bytes": 10425,
+      "review": "full source",
+      "sha256": "880360613c7cd3400f8cdb7747b0d55f0ffad828d03157dafb7a6e62967a34b0"
+    },
+    "codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs": {
+      "bytes": 8330,
+      "review": "full source",
+      "sha256": "fbfb8c0ceb5be7d9214383e8afe4341ba6e47986f017785fe6b363d620755e0f"
+    },
+    "codex-rs/hepta-bellman-operator/src/lib.rs": {
+      "bytes": 13096,
+      "review": "complete change against prior audited main",
+      "sha256": "06bdf371c75e0bce3b441a8f19b5d971821a2a708a63dca93f0dd7134540b0e9"
+    },
+    "codex-rs/hepta-bellman-operator/src/work_control.rs": {
+      "bytes": 3472,
+      "review": "full source",
+      "sha256": "d938c2796e21ec0e08718fdac97189cd2b97db255ab345b0689bf5748317288d"
+    },
+    "experiments/multimodal_output_portfolio/native_joint_20261223/INTEGRATION_ZH.md": {
+      "bytes": 6657,
+      "review": "full source",
+      "sha256": "d2704210b3e0edff83ff00df5a2d45077034a6388d5ad6b16cba24b15fa11039"
+    },
+    "experiments/multimodal_output_portfolio/native_joint_20261223/THEORY_ZH.md": {
+      "bytes": 15905,
+      "review": "full source",
+      "sha256": "4bfb59b58c12523c02e8c0bc95a68ddfb481bbce6ecc0c415a6ef7f9893af902"
+    }
+  }
+}

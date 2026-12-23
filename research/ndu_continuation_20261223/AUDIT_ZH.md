@@ -1,6 +1,6 @@
 # hepta-private-ci：面向联合输出 NDU 控制的仓库审计
 
-审计日期：2026-12-23（America/New_York）。主线固定在 `17568f4011b1947a3731dbc764689244b6ef0ac5`；研究结果另外按准确提交与实际产物读取，不能把研究分支成果自动算成主线能力。本报告补记本轮 V1/V2、未用官方分区确认的真实 Colab 结果及 HIA 控制核执行，保留原负结果、首次数值检查失败和剩余边界。
+审计日期：2026-12-23（America/New_York）。初次主线审计固定在 `17568f4011b1947a3731dbc764689244b6ef0ac5`；后续刷新到 `379cf946f195d3a46fca7a08138da6b699d47deb` 的完整 20 路径差分和新增联合律实现另见 [主线增量审计](MAIN_379CF_DELTA_ZH.md)。研究结果按准确提交与实际产物读取，不能把研究分支成果自动算成主线能力。本报告保留初次审计基线，补记本轮 V1/V2、未用官方分区确认的真实 Colab 结果及 HIA 控制核执行，保留原负结果、首次数值检查失败和剩余边界。
 
 ## 1. 覆盖范围与结论
 
@@ -16,7 +16,8 @@
 
 | 对象 | 固定提交 | 本次实际读到的主要内容 |
 | --- | --- | --- |
-| 当前 main | `17568f4011b1947a3731dbc764689244b6ef0ac5` | Hepta 原生运行时、Neuron、NDU 有界接口、表格学习与资格设施；少量 v6 continuation 参考 |
+| 初次 main 基线 | `17568f4011b1947a3731dbc764689244b6ef0ac5` | Hepta 原生运行时、Neuron、NDU 有界接口、表格学习与资格设施；少量 v6 continuation 参考 |
+| 后续 main 刷新 | `379cf946f195d3a46fca7a08138da6b699d47deb` | 18,338 个叶路径；新增精确配对 outcome/successor 计数、固定 eta CE 与完整候选动作表；原合成实验全量数组核查通过，真实模型接线仍需完成 |
 | 主要研究分支 `research/ndu-portfolio-native-20261219-1786` | `0da0c244afc878464e9e68d2667eeb763213cf32` | `experiments/multimodal_output_portfolio` 下 6,495 个路径，包含 physical portfolio、有限风险过滤与控制论证 |
 | 原本地整合研究快照 | `c11481263abbf48c01b4b5ae5c928df5b2810f0b` | `research/ndu_completion_20261219` 下 1,985 个路径，包含一般递归、资源控制、真实文本实验、joint digits、原生/HIA 验证与未决问题 |
 | 自然媒体与 PyAV 后继 | `27025a1e2a3e6f0f7211a5a7e870290792e5ee85` | 完整16视频 V10 assembly 证据、P4真实解码错误及 side-data 修复；本轮新 P16 与 E64 均已完成并独立检查，四模态联合训练另行验收 |

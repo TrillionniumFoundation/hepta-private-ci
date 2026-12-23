@@ -13,6 +13,7 @@ values that improve generated content enough to pay for the controller.
 | [NDU_CRITIC_PROPAGATION_ZH.md](NDU_CRITIC_PROPAGATION_ZH.md) | Action-span critic errors, a quadratic softmax loss bound, finite-budget paths and the exact risk-distorted weighting |
 | [NDU_GENERATOR_GRADIENT_ZH.md](NDU_GENERATOR_GRADIENT_ZH.md) | Risk-recursive credit to encoder states, generator dynamics and token probabilities; exact and nonoptimal actor derivatives, prior dependence and the risk-neutral limit |
 | [AUDIT_ZH.md](AUDIT_ZH.md) | Full main-tree inventory and focused implementation/evidence audit, with exact main/research snapshots |
+| [Main 379cf946 delta](MAIN_379CF_DELTA_ZH.md) | Refreshed 18,338-path main inventory, all 20 changed paths, paired-law Rust review and a complete original synthetic-array recheck |
 | [RESULTS_ZH.md](RESULTS_ZH.md) | Original and new negative/positive results, sample-versus-expectation distinction, HIA execution and remaining acceptance conditions |
 | [METHOD.md](METHOD.md) | Frozen-generator continuation fitting, split discipline, single-path execution and cost accounting |
 | [PUBLICATION.json](PUBLICATION.json) | Immutable source and evidence publication identities |
@@ -36,10 +37,14 @@ The [Torch qualification protocol](../ndu_hcsn_torch_20261223/TORCH_QUALIFICATIO
 
 ## Evidence and version boundaries
 
-The audited main commit is `17568f4011b1947a3731dbc764689244b6ef0ac5`.
-Inventorying all 18,322 Git leaf paths is distinct from proving every file
-correct. The audit follows the relevant encoder, neuron, NDU, Bellman,
-generation, budget and native execution chains.
+The initial main audit is bound to `17568f4011b1947a3731dbc764689244b6ef0ac5`
+and its 18,322 Git leaf paths. A later remote refresh is bound to
+`379cf946f195d3a46fca7a08138da6b699d47deb`: 18,338 paths, 16 added files and
+4 modified files. The [delta review](MAIN_379CF_DELTA_ZH.md) records the full
+change inventory, focused Rust review and actual independent reading of the
+original paired-law synthetic experiment. Path inventory is distinct from
+proving every file correct. The audit follows the relevant encoder, neuron,
+NDU, Bellman, generation, budget and native execution chains.
 
 | Study | Frozen source commit | Retained output |
 | --- | --- | --- |
