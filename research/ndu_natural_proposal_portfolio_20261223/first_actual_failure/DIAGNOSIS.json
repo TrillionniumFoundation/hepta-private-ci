@@ -1,0 +1,128 @@
+{
+  "schema": "a16-first-actual-failure-readonly-diagnosis-v1",
+  "parent_candidate_manifest_sha256": "bb557c6ff97394998647c44324e3f22f744a858cfcba8a8869d33d46ba778b6a",
+  "actual_control_manifest_sha256": "cbea1c9da5c0d1428c007366430cb560e2b667f7bf5ecb8aaff88e344fc0269a",
+  "original_archive": {
+    "bytes": 21075510,
+    "sha256": "562587be666ef46b4afbde410553d29940a74c2fd8dee54c0e6b3345f4d63cee",
+    "members": 251,
+    "raw_bytes": 30509358
+  },
+  "observed_files": {
+    "CONTROL_TERMINAL.json": {
+      "bytes": 1383,
+      "sha256": "cc92f1e2dec6b24cebac8ac68e9ac43fb1cf9bf24f4569c85cdc0e677eb7919b"
+    },
+    "CONTROL_CONTENT.private.json": {
+      "bytes": 3364,
+      "sha256": "dd146a7334a4b22ac36dba4aec787fa80cc2bfbc554f4b8913cccca2a32208b4"
+    },
+    "CONTROL_FAILURE_01.original.txt": {
+      "bytes": 1281,
+      "sha256": "782d54bc1d4488c9f48f1931ce0341edf84c32dc46474c61031373d8d89068fc"
+    },
+    "driver_process/CHILD_STDOUT.original.bin": {
+      "bytes": 274,
+      "sha256": "14079b96fee763f9e238c33780a36ba0b6518ca19439717eefd7814a9db60dbc"
+    },
+    "driver_process/CHILD_STDERR.original.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "driver_output/FAILURE_00_TRACEBACK.txt": {
+      "bytes": 1635,
+      "sha256": "dc4645611afda3704e7b427aa8cbcb64c380bce4baf0f5c7f4c75ccc1a02e997"
+    },
+    "driver_output/FINALIZATION_FAILURE.private.json": {
+      "bytes": 466,
+      "sha256": "da83aa1ae8c9a0cae69564600116ea4142f625c6622d0dea4a166efa597197f4"
+    },
+    "driver_output/FAILED_OUTPUT_INVENTORY.private.json": {
+      "bytes": 44589,
+      "sha256": "c0a81c0c93d477203dd63885e46f19fcc14410a140e723f0204883a630f9e503"
+    },
+    "driver_output/ORIGINAL_A16_GATE_BEFORE.json": {
+      "bytes": 580,
+      "sha256": "9aba73ce2e770ebd9e575ff33f12206161d241841ad7cdc385acc37921ffa963"
+    },
+    "driver_output/ORIGINAL_A16_GATE_AFTER.json": {
+      "bytes": 580,
+      "sha256": "9aba73ce2e770ebd9e575ff33f12206161d241841ad7cdc385acc37921ffa963"
+    }
+  },
+  "observed_exception": {
+    "class": "TypeError",
+    "message": "Object of type Fraction is not JSON serializable",
+    "path": "graphs[0].baseline_ce_interval[0]",
+    "stage": "output-finalization",
+    "driver_line": 122,
+    "call": "output.json('RESULT.private.json', result, 4*1024**2)",
+    "serializer": "inherited law_driver_io.canonical -> ordinary json.dumps"
+  },
+  "chain": [
+    "convert_all returns exact Fraction summaries",
+    "Per-graph BINDING and MATHEMATICS used the exact math canonical serializer and were saved",
+    "Driver result.graphs retains those Fraction objects",
+    "Inherited PrivateOutput.json fails before starting RESULT write",
+    "Full traceback and overriding FINALIZATION_FAILURE remain",
+    "Actual driver exit 1 prevents independent gate launch"
+  ],
+  "numerical_status": {
+    "driver_recorded_graphs_computed": 5,
+    "driver_recorded_original_trees": 40,
+    "driver_recorded_solver_results": 10,
+    "outer_accepted_graphs": 0,
+    "outer_accepted_solver_results": 0,
+    "independent_gate_runs": 0,
+    "mathematical_values_independently_accepted": false,
+    "driver_success": false
+  },
+  "source_and_input_evidence": {
+    "input_specification_sha256": "5407b1f0b333c60cba1c57fc6bbf31594115e9dea2e49006bab4ed25b0344299",
+    "source_before_after_sha256": "83d1b67b61103c4a69c140345f8177c8d73d294ac170d8935b5d90daf1c60c80",
+    "source_count": 81,
+    "original_identity_before_after_sha256": "737671191737b298888a7f751d14eed5b1522fa3d139bb9372d9e49fcb9dc083",
+    "original_a16_complete_gate_before_after_sha256": "9aba73ce2e770ebd9e575ff33f12206161d241841ad7cdc385acc37921ffa963"
+  },
+  "gate_compatibility": {
+    "encoder": "a16_model_types.canonical",
+    "fraction_representation": "[str(numerator),str(denominator)]",
+    "graph_binding_and_math_already_use_same_encoder": true,
+    "gate_exact_summary_and_complete_packet_comparison_unchanged": true
+  },
+  "qualification_gap": {
+    "old_case_count": 18,
+    "synthetic_graph_schedules": [
+      1,
+      3,
+      5
+    ],
+    "returned_summaries_never_used_by_actual_driver_RESULT_writer": true,
+    "old_completion_fixture_omits_graphs": true,
+    "old_full_actual_CLI_was_explicitly_unexecuted": true,
+    "old_pass_not_relabelled": true
+  },
+  "minimal_source_plan": {
+    "new_directory": "a16_adapter_candidate_v4",
+    "preserve_old_sources": true,
+    "production": "shared preserve_result function calls admitted exact math canonical then original output.write",
+    "focused_case": "existing complete five-graph synthetic returned summaries with actual Fraction objects through this production function; exact encoding and saved BINDING comparison; unchanged completion schema with explicitly mock process metadata",
+    "additional_optimizer_invocations": 0,
+    "gate_or_threshold_change": false,
+    "no_execution_authorization_from_this_receipt": true
+  },
+  "independent_bytes_audit": {
+    "receipt_bytes": 46842,
+    "receipt_sha256": "f6b36b30a1b3bdc57a90d0957f15a9f1dd4defbce09ebc028fe3491f1f2ee50c",
+    "checker_sha256": "151afa746033bcaaab632c6ebb04d9585faa53ecbcca2fd924151b593dbb3465",
+    "native_job_id": "1a2a4666fe1-d253-15420",
+    "exit_code": 0,
+    "stdout_bytes": 222,
+    "stderr_bytes": 0
+  },
+  "candidate_imports": 0,
+  "source_mutations": 0,
+  "qualification_runs": 0,
+  "model_forwards": 0,
+  "solver_runs": 0
+}
