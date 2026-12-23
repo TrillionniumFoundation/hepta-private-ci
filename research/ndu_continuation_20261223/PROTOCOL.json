@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.ndu.observable-continuation.v1",
+  "date": "2026-12-23",
+  "source_commit": "c11481263abbf48c01b4b5ae5c928df5b2810f0b",
+  "archive_sha256": "fcf44c688d7127e9b4605a51db3761663e6fc169346b2e89103823b06008c11b",
+  "seeds": [
+    1103,
+    2207,
+    3301
+  ],
+  "checkpoint_arm": "joint",
+  "feature_widths": [
+    100,
+    90
+  ],
+  "ridges": [
+    0.0001,
+    0.01,
+    1.0
+  ],
+  "margins": [
+    0.0,
+    0.005,
+    0.02
+  ],
+  "split_seed": 20261223,
+  "child_train_count": 539,
+  "root_train_count": 539,
+  "child_refit": false,
+  "fee_per_mac": 5e-06,
+  "hard_budget_macs": 18000,
+  "base_macs": 5792,
+  "text_macs": 3200,
+  "image_macs": 4928,
+  "root_head_macs": "2*width",
+  "child_head_macs": "width",
+  "selection": "validation mean exact expected net utility; tie first fixed order",
+  "static_routes": [
+    "",
+    "T",
+    "TI",
+    "I",
+    "IT"
+  ],
+  "fallback": "offline select static unless width100 wins validation; no per-request free gate",
+  "test_reuse": "old development task; not independent new corpus",
+  "bootstrap": "5000 resamples of 360 paired image IDs with all seeds together",
+  "bootstrap_seed": 2026122301,
+  "primary": "mean over seeds of width100 test expected net utility minus validation-selected static",
+  "keep_negative_results": true,
+  "test_read_after_selection_seal": true,
+  "sampled_rollouts": "one per seed/input for primary100 and selected static, independent declared streams",
+  "generator_weights_updated": false
+}
