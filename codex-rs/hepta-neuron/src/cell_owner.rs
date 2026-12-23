@@ -82,6 +82,33 @@ impl CellPartitionOwnerV1 {
             .sum()
     }
 
+    /// Borrow a completed partition without cloning a pending admission or state.
+    /// The caller must still validate current checkpoint, definition and witness.
+    pub(crate) fn current_parts(
+        &self,
+        scope: &CellScopeV1,
+        operation_id: &StableId,
+        request_digest: Digest32,
+    ) -> Result<(&CellOwnerSnapshotV1, &CellDecisionReceiptV1), CellExecutionError> {
+        let partition = self
+            .partitions
+            .iter()
+            .find(|partition| &partition.snapshot.scope == scope)
+            .ok_or(CellExecutionError::ScopeMismatch)?;
+        if partition.pending.is_some() {
+            return Err(CellExecutionError::InferencePending);
+        }
+        let receipt = partition
+            .receipts
+            .iter()
+            .find(|receipt| &receipt.operation_id == operation_id)
+            .ok_or(CellExecutionError::OperationConflict)?;
+        if receipt.semantic_request_digest != request_digest {
+            return Err(CellExecutionError::OperationConflict);
+        }
+        Ok((&partition.snapshot, receipt))
+    }
+
     pub(crate) fn check_host_queue_age(
         &self,
         scope: &CellScopeV1,

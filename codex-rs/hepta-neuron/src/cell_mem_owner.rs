@@ -68,6 +68,29 @@ impl CellMemStoreV1 {
         self.0.iter().filter(|p| p.pending.is_some()).count()
     }
 
+    /// Borrow a completed partition before any result material is cloned.
+    /// Currentness and the shared independent witness remain the caller's checks.
+    pub(crate) fn current_parts(
+        &self,
+        scope: &CellScopeV1,
+        operation_id: &StableId,
+        request_digest: Digest32,
+    ) -> Result<(&CellMemSnapshotV1, &CellMemReceiptV1), CellExecutionError> {
+        let partition = &self.0[self.index(scope)?];
+        if partition.pending.is_some() {
+            return Err(CellExecutionError::InferencePending);
+        }
+        let receipt = partition
+            .receipts
+            .iter()
+            .find(|receipt| &receipt.operation_id == operation_id)
+            .ok_or(CellExecutionError::OperationConflict)?;
+        if receipt.operation_digest != request_digest {
+            return Err(CellExecutionError::OperationConflict);
+        }
+        Ok((&partition.snapshot, receipt))
+    }
+
     pub(crate) fn snapshot(
         &self,
         scope: &CellScopeV1,

@@ -12,6 +12,9 @@ mod results;
 #[path = "cell_mem_export_tests.rs"]
 mod exports;
 
+#[path = "cell_sparse_mem_tests.rs"]
+mod composite;
+
 fn mixed_specs() -> Vec<CellJournalPartitionV2> {
     let mut partitions: Vec<_> = specs()
         .into_iter()

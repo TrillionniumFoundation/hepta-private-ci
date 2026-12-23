@@ -36,6 +36,14 @@ pub use export::CellWitnessedCheckpointV1;
 #[path = "cell_mem_export.rs"]
 mod mem_export;
 pub use mem_export::CellMemWitnessedCheckpointV1;
+#[path = "cell_journal_composite.rs"]
+mod composite;
+pub use composite::CELL_SPARSE_MEM_QUERY_MAX_BYTES_V1;
+pub use composite::CELL_SPARSE_MEM_READSET_MAX_BYTES_V1;
+pub use composite::CellMemCurrentCommitKeyV1;
+pub use composite::CellSparseCurrentCommitKeyV1;
+pub use composite::CellSparseMemReadSetQueryV1;
+pub use composite::CellSparseMemWitnessedReadSetV1;
 #[path = "cell_journal_history.rs"]
 mod history;
 pub use history::CellHistoricalCheckpointQueryV1;
