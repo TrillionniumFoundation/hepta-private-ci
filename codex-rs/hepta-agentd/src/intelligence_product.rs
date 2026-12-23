@@ -114,6 +114,7 @@ use memory_neuron::MemoryNeuronObservation;
 #[path = "intelligence_memory_inputs.rs"]
 mod memory_inputs;
 pub use memory_inputs::AgentdIntelligenceMemoryInputsV1;
+pub use memory_inputs::AgentdIntelligenceMemoryInputsV2;
 pub(crate) use memory_inputs::AgentdIntelligenceOwnerInputsV2;
 pub use memory_inputs::AgentdMemoryUtilityInputsV1;
 use memory_inputs::CurrentMemoryStage;
@@ -260,6 +261,8 @@ struct AgentdOwnerPortsV1 {
     current_memory: Option<CurrentMemoryStage>,
     memory_observation: Option<MemoryNeuronObservation>,
     prompt_request: Option<OptimizationRequest>,
+    current_prompt: Option<(crate::AgentdCurrentPromptContextV1, u64)>,
+    prompt_observation: Option<crate::prompt_runtime::PromptContextObservation>,
     intuition_request: Option<CalibratedDecisionRequestV1>,
     context_request: Option<CompilationRequest>,
     evaluation_request: Option<EvaluationRequest>,
@@ -288,6 +291,8 @@ impl AgentdOwnerPortsV1 {
             current_memory: None,
             memory_observation: None,
             prompt_request: Some(value.prompt_request),
+            current_prompt: None,
+            prompt_observation: None,
             intuition_request: Some(value.intuition_request),
             context_request: Some(value.context_request),
             evaluation_request: Some(value.evaluation_request),
@@ -479,6 +484,15 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
         &mut self,
         input: &CanonicalPortInputV1,
     ) -> Result<CanonicalPortReceiptV1, CanonicalPortFailureV1> {
+        if let Some((source, deadline_ms)) = &self.current_prompt {
+            let started = Instant::now();
+            let observed = source.observe(input, *deadline_ms)
+                .map_err(|_| Self::reject(input.stage, "current prompt owner"))?;
+            Self::within_budget(input, started)?;
+            let receipt = Self::receipt(input, "prompt.optimizer", observed.portfolio_digest(), CanonicalPortDecisionV1::Continue)?;
+            self.prompt_observation = Some(observed);
+            return Ok(receipt);
+        }
         let request = Self::take(&mut self.prompt_request, input.stage, "prompt request")?;
         if request.objective_digest != input.objective_digest {
             return Err(Self::reject(input.stage, "prompt objective"));
@@ -542,6 +556,15 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
         &mut self,
         input: &CanonicalPortInputV1,
     ) -> Result<CanonicalPortReceiptV1, CanonicalPortFailureV1> {
+        if self.current_prompt.is_some() {
+            let started = Instant::now();
+            let observed = self.prompt_observation.as_ref()
+                .ok_or_else(|| Self::reject(input.stage, "missing current prompt observation"))?;
+            let digest = observed.context_digest(input)
+                .map_err(|_| Self::reject(input.stage, "current prompt context"))?;
+            Self::within_budget(input, started)?;
+            return Self::receipt(input, "context.compiler", digest, CanonicalPortDecisionV1::Continue);
+        }
         let request = Self::take(&mut self.context_request, input.stage, "context request")?;
         if request.objective_digest != input.objective_digest
             || request.run_snapshot_digest != input.snapshot_digest
@@ -599,6 +622,7 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct PreparedAgentdIntelligenceRunV1 {
     pub envelope: IntelligenceHostEnvelopeV1,
+    original_envelope: IntelligenceHostEnvelopeV1,
     pub dispatch_proposal_digest: Digest32,
     snapshot: CanonicalIntelligenceSnapshotV1,
     candidate_ids: Vec<StableId>,
@@ -607,6 +631,39 @@ pub struct PreparedAgentdIntelligenceRunV1 {
 }
 
 impl PreparedAgentdIntelligenceRunV1 {
+    /// Check the immutable preparation before pairing its identity with its
+    /// private deadline. Public compatibility fields cannot substitute another
+    /// run's envelope or borrow a later preparation's budget.
+    pub(crate) fn original_context_binding(&self) -> Option<(&IntelligenceHostEnvelopeV1, u64)> {
+        let envelope = &self.original_envelope;
+        let run = &self.run_snapshot;
+        if &self.envelope != envelope
+            || envelope.snapshot_digest != self.snapshot.digest()
+            || envelope.objective_digest != self.snapshot.objective_digest()
+            || envelope.run_id.as_str() != run.run_id
+            || envelope.objective_digest.to_string() != run.objective_digest
+            || envelope.trace_digest.to_string() != run.request_digest
+            || self.snapshot.digest().to_string() != run.artifact_set_digest
+            || self.snapshot.authority_epoch() != run.authority_epoch
+        {
+            return None;
+        }
+        let expected = crate::AgentContextAttachment {
+            run_id: run.run_id.clone(),
+            request_digest: run.request_digest.clone(),
+            objective_digest: run.objective_digest.clone(),
+            body_digest: run.body_digest.clone(),
+            artifact_set_digest: run.artifact_set_digest.clone(),
+            authority_epoch: run.authority_epoch,
+            generation: run.generation,
+            fence_digest: run.fence_digest.clone(),
+            deadline_ms: run.deadline_ms,
+            context_digest: envelope.context_receipt_digest.to_string(),
+            compilation_receipt_digest: envelope.envelope_digest.to_string(),
+        };
+        (self.context_attachment == expected).then_some((envelope, run.deadline_ms))
+    }
+
     #[must_use]
     pub fn run_snapshot(&self) -> crate::AgentRunSnapshot {
         self.run_snapshot.clone()
@@ -648,6 +705,7 @@ pub enum AgentdIntelligenceProductError {
     InvalidAuthorityVerifier,
     CurrentNeuron(AgentdMemoryNeuronErrorV1),
     CurrentUtility(AgentdNduOwnerErrorV1),
+    CurrentContext(crate::AgentdPromptPipelineError),
     Run(crate::AgentRunError),
 }
 

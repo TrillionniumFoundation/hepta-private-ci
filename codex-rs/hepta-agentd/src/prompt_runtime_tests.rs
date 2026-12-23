@@ -575,6 +575,21 @@ fn with_retained_prompt_pipeline_fixture<T>(
         &Path,
     ) -> T,
 ) -> (T, tempfile::TempDir) {
+    with_retained_prompt_pipeline_fixture_for_objective(digest("objective:agentd-product"), case)
+}
+
+fn with_retained_prompt_pipeline_fixture_for_objective<T>(
+    objective_digest: Digest32,
+    case: impl FnOnce(
+        &AgentdPromptPipelineOwner,
+        &SelectedPromptPortfolioV1,
+        &PromptExerciseRequestV1,
+        codex_hepta_intelligence::PromptRegistryCompilationRequestV2,
+        u64,
+        &[u8],
+        &Path,
+    ) -> T,
+) -> (T, tempfile::TempDir) {
     let temporary = tempfile::tempdir().unwrap_or_else(|error| panic!("tempdir: {error}"));
     let registry_root = temporary.path().join("prompt-registry");
     let runtime_root = temporary.path().join("prompt-runtime");
@@ -735,7 +750,7 @@ fn with_retained_prompt_pipeline_fixture<T>(
     let candidates = pipeline
         .enumerate_candidates(PromptEnumerationRequestV1 {
             set_id: id("enumeration:agentd-product"),
-            objective_digest: digest("objective:agentd-product"),
+            objective_digest,
             state_digest: digest("state:agentd-product"),
             generation_vector_digest: digest("generation:agentd-product"),
             model_tuple: tuple.clone(),
@@ -759,7 +774,7 @@ fn with_retained_prompt_pipeline_fixture<T>(
             authority: AuthorityPosture::DENY_ALL,
         },
         selected: candidates.candidates,
-        objective_digest: digest("objective:agentd-product"),
+        objective_digest,
         state_digest: digest("state:agentd-product"),
         model_tuple: tuple.clone(),
         model_tuple_digest: tuple.digest(),
@@ -896,3 +911,22 @@ mod model_binding;
 
 #[path = "prompt_runtime_compilation_tests.rs"]
 mod current_compilation;
+
+
+/// Qualification data only: original durable registry, optimizer and compiler.
+pub(crate) fn canonical_prompt_fixture(
+    objective_digest: Digest32,
+) -> (Arc<AgentdPromptPipelineOwner>, AgentdCurrentPromptCompilationV1, tempfile::TempDir) {
+    let ((portfolio, exercise, request), directory) = with_retained_prompt_pipeline_fixture_for_objective(
+        objective_digest,
+        |_, portfolio, exercise, request, _, _, _| (portfolio.clone(), exercise.clone(), request),
+    );
+    let owner = Arc::new(AgentdPromptPipelineOwner::open_state_dirs(
+        &directory.path().join("prompt-registry"),
+        &directory.path().join("prompt-runtime"),
+        /*maximum_registry_records*/ 64,
+    ).expect("reopened original fixture owner"));
+    let compilation = owner.compile_current_context(&portfolio, &exercise, request, &ByteTokenizer)
+        .expect("real current Context V2 compilation");
+    (owner, compilation, directory)
+}

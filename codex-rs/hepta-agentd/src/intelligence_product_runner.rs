@@ -119,6 +119,21 @@ impl AgentdIntelligenceProductRunnerV1 {
         .await
     }
 
+    /// Use one actual Prompt owner result for both Prompt and Context stages.
+    /// Currentness is rechecked before Ready under the original worker budget.
+    pub async fn prepare_memory_context_for_composition(
+        &self,
+        composition: &crate::RuntimeComposition,
+        request: CanonicalIntelligenceRunRequestV1,
+        inputs: AgentdIntelligenceMemoryInputsV2,
+    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
+        self.prepare_for_composition_inputs(
+            composition,
+            request,
+            AgentdIntelligenceOwnerInputsV2::CurrentMemoryContext(Box::new(inputs)),
+        ).await
+    }
+
     async fn prepare_for_composition_inputs(
         &self,
         composition: &crate::RuntimeComposition,
@@ -220,6 +235,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         let authority_verifier = self.authority_verifier.clone();
         let signed_evaluation = match &mut inputs {
             AgentdIntelligenceOwnerInputsV2::Legacy(inputs) => inputs.signed_evaluation.take(),
+            AgentdIntelligenceOwnerInputsV2::CurrentMemoryContext(inputs) => inputs.signed_evaluation.take(),
             AgentdIntelligenceOwnerInputsV2::CurrentMemory(inputs) => {
                 inputs.signed_evaluation.take()
             }
@@ -232,9 +248,13 @@ impl AgentdIntelligenceProductRunnerV1 {
                     .ok_or(AgentdIntelligenceProductError::InvalidAuthorityVerifier)?,
             )),
         };
-        let memory_route = matches!(&inputs, AgentdIntelligenceOwnerInputsV2::CurrentMemory(_));
-        let current_utility = matches!(&inputs, AgentdIntelligenceOwnerInputsV2::CurrentMemory(inputs)
-            if matches!(&inputs.utility, AgentdMemoryUtilityInputsV1::CurrentOwner(_)));
+        let memory_route = !matches!(&inputs, AgentdIntelligenceOwnerInputsV2::Legacy(_));
+        let current_prompt = matches!(&inputs, AgentdIntelligenceOwnerInputsV2::CurrentMemoryContext(_));
+        let current_utility = match &inputs {
+            AgentdIntelligenceOwnerInputsV2::Legacy(_) => false,
+            AgentdIntelligenceOwnerInputsV2::CurrentMemory(inputs) => matches!(&inputs.utility, AgentdMemoryUtilityInputsV1::CurrentOwner(_)),
+            AgentdIntelligenceOwnerInputsV2::CurrentMemoryContext(inputs) => matches!(&inputs.utility, AgentdMemoryUtilityInputsV1::CurrentOwner(_)),
+        };
         let body_generation = snapshot.body_generation().get();
         let work = move |permit| {
             let evaluation_session = match signed_evaluation {
@@ -263,6 +283,11 @@ impl AgentdIntelligenceProductRunnerV1 {
                 AgentdIntelligenceOwnerInputsV2::Legacy(inputs) => {
                     AgentdOwnerPortsV1::new(*inputs, evaluation_session)
                 }
+                AgentdIntelligenceOwnerInputsV2::CurrentMemoryContext(inputs) => {
+                    AgentdOwnerPortsV1::new_memory_context(
+                        *inputs, evaluation_session, body_generation, deadline_ms,
+                    )
+                }
                 AgentdIntelligenceOwnerInputsV2::CurrentMemory(inputs) => {
                     AgentdOwnerPortsV1::new_memory(
                         *inputs,
@@ -279,6 +304,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                 outcome,
                 ports.memory_observation,
                 ports.utility_observation,
+                ports.prompt_observation,
                 permit,
             ))
         };
@@ -286,7 +312,7 @@ impl AgentdIntelligenceProductRunnerV1 {
             Some(budget) => tokio::task::spawn_blocking(move || work(budget.permit)),
             None => self.spawn_owner_work(work)?,
         };
-        let (outcome, memory_observation, utility_observation, permit) =
+        let (outcome, memory_observation, utility_observation, prompt_observation, permit) =
             Self::await_owner_work(deadline, worker).await??;
 
         match outcome {
@@ -308,6 +334,14 @@ impl AgentdIntelligenceProductRunnerV1 {
                             ))?
                             .revalidate()
                             .map_err(AgentdIntelligenceProductError::CurrentNeuron)?;
+                    }
+                    if current_prompt {
+                        prompt_observation.as_ref()
+                            .ok_or_else(|| AgentdIntelligenceProductError::CurrentContext(
+                                crate::AgentdPromptPipelineError::CandidateSource("missing current prompt observation".to_owned()),
+                            ))?
+                            .revalidate()
+                            .map_err(AgentdIntelligenceProductError::CurrentContext)?;
                     }
                     if current_utility {
                         utility_observation
@@ -358,6 +392,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                 }
                 Ok(AgentdIntelligenceProductOutcomeV1::Ready(
                     PreparedAgentdIntelligenceRunV1 {
+                        original_envelope: envelope.clone(),
                         envelope,
                         dispatch_proposal_digest,
                         snapshot,

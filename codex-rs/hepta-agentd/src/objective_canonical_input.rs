@@ -75,6 +75,47 @@ impl AgentdPublishedObjectiveInputV1<'_> {
         self.compiled
     }
 
+    /// Enumerate through this submission's original registry owner. The host
+    /// still supplies authenticated scope and generation inputs for selection.
+    pub fn enumerate_prompt_candidates(
+        &self,
+        request: codex_hepta_prompt_optimizer::canonical::PromptEnumerationRequestV1,
+    ) -> Result<codex_hepta_prompt_optimizer::canonical::EnumeratedPromptCandidatesV1, AgentdPromptPipelineError> {
+        if request.objective_digest != self.record.snapshot.objective_digest {
+            return Err(AgentdPromptPipelineError::CandidateSource(
+                "prompt enumeration differs from published objective".to_owned(),
+            ));
+        }
+        self.prompt_owner.enumerate_candidates(request)
+    }
+
+    /// Compile through the retained owner, then bind that exact read result to
+    /// the same published run. Profiles, portfolio and tokenizer still belong
+    /// to their authenticated host producers. This operation stages no bytes.
+    pub fn compile_current_prompt_for_canonical(
+        &self,
+        request: &codex_hepta_intelligence::CanonicalIntelligenceRunRequestV1,
+        portfolio: &codex_hepta_prompt_optimizer::canonical::SelectedPromptPortfolioV1,
+        exercise: &codex_hepta_prompt_optimizer::canonical::PromptExerciseRequestV1,
+        compilation: codex_hepta_intelligence::PromptRegistryCompilationRequestV2,
+        tokenizer: &impl codex_hepta_context_compiler::ExactTokenizerV2,
+    ) -> Result<crate::AgentdCurrentPromptContextV1, AgentdPromptPipelineError> {
+        let published = &self.record.snapshot;
+        if request.run_id != published.run_id
+            || request.snapshot.objective_digest() != published.objective_digest
+            || request.snapshot.authority_epoch() != published.authority_epoch
+            || request.snapshot.body_generation().get() != published.generation
+        {
+            return Err(AgentdPromptPipelineError::CandidateSource(
+                "prompt request differs from published RunStart".to_owned(),
+            ));
+        }
+        let observed = self.prompt_owner.compile_current_context(
+            portfolio, exercise, compilation, tokenizer,
+        )?;
+        self.prompt_owner.canonical_context_source(request, observed)
+    }
+
     /// Read the registry retained by this submission's actual Agentd owner.
     /// This observes only its current revision, frontiers and snapshot digest.
     /// It does not select or authorize exposing prompt factors for any scope.

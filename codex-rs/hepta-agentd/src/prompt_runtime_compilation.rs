@@ -13,6 +13,11 @@ use codex_hepta_prompt_optimizer::canonical::exercise_v1;
 
 use super::*;
 
+#[path = "prompt_runtime_canonical.rs"]
+mod canonical;
+pub use canonical::AgentdCurrentPromptContextV1;
+pub(crate) use canonical::PromptContextObservation;
+
 /// An immutable compilation by one incarnation of the existing Prompt owner.
 /// This observation does not keep either authoritative writer alive.
 pub struct AgentdCurrentPromptCompilationV1 {
@@ -21,6 +26,7 @@ pub struct AgentdCurrentPromptCompilationV1 {
     compiled: PromptRegistryCompiledContextV2,
     portfolio: SelectedPromptPortfolioV1,
     observed_unix_ms: u64,
+    exercise: PromptExerciseRequestV1,
 }
 
 impl AgentdCurrentPromptCompilationV1 {
@@ -144,6 +150,7 @@ impl AgentdPromptPipelineOwner {
             compiled,
             portfolio: portfolio.clone(),
             observed_unix_ms: exercise_request.now_unix_ms,
+            exercise: exercise_request.clone(),
         };
         observation.require_registry(registry_view(&registry)?)?;
         Ok(observation)

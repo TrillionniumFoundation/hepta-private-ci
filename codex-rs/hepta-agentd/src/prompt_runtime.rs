@@ -58,6 +58,8 @@ mod compilation;
 mod current;
 
 pub use compilation::AgentdCurrentPromptCompilationV1;
+pub use compilation::AgentdCurrentPromptContextV1;
+pub(crate) use compilation::PromptContextObservation;
 
 pub use current::PromptBoundRetrievalContext;
 pub use current::PromptRegistryCurrentV1;
@@ -1337,3 +1339,5 @@ fn host_error(error: AgentdPromptRuntimeError) -> PromptRuntimeHostError {
 #[cfg(test)]
 #[path = "prompt_runtime_tests.rs"]
 mod tests;
+#[cfg(test)]
+pub(crate) use tests::canonical_prompt_fixture;

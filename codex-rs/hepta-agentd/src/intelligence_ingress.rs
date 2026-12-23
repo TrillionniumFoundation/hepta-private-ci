@@ -19,6 +19,7 @@ use codex_hepta_types::Digest32;
 use crate::AgentdError;
 use crate::AgentdIdentity;
 use crate::AgentdIntelligenceMemoryInputsV1;
+use crate::AgentdIntelligenceMemoryInputsV2;
 use crate::AgentdIntelligenceOwnerInputsV1;
 use crate::intelligence_product::AgentdIntelligenceOwnerInputsV2;
 
@@ -78,11 +79,19 @@ impl AgentdIntelligenceInvocationV1 {
 pub enum AgentdIntelligenceInvocationV2 {
     Legacy(Box<AgentdIntelligenceInvocationV1>),
     CurrentMemory(Box<AgentdIntelligenceMemoryInvocationV1>),
+    CurrentMemoryContext(Box<AgentdIntelligenceMemoryInvocationV2>),
 }
 
 pub struct AgentdIntelligenceMemoryInvocationV1 {
     pub request: CanonicalIntelligenceRunRequestV1,
     pub inputs: AgentdIntelligenceMemoryInputsV1,
+    pub intuition_product: Option<AgentdIntuitionProductInvocationV1>,
+}
+
+/// Host-owned current Memory and Prompt/Context V2 invocation.
+pub struct AgentdIntelligenceMemoryInvocationV2 {
+    pub request: CanonicalIntelligenceRunRequestV1,
+    pub inputs: AgentdIntelligenceMemoryInputsV2,
     pub intuition_product: Option<AgentdIntuitionProductInvocationV1>,
 }
 
@@ -100,6 +109,13 @@ impl AgentdIntelligenceInvocationV2 {
     ) -> Result<(), AgentdError> {
         match self {
             Self::Legacy(value) => value.validate(identity, record),
+            Self::CurrentMemoryContext(value) => validate_invocation(
+                identity,
+                record,
+                &value.request,
+                &value.inputs.intuition_request,
+                value.intuition_product.as_ref(),
+            ),
             Self::CurrentMemory(value) => validate_invocation(
                 identity,
                 record,
@@ -121,6 +137,11 @@ impl AgentdIntelligenceInvocationV2 {
             Self::Legacy(value) => (
                 value.request,
                 AgentdIntelligenceOwnerInputsV2::Legacy(Box::new(value.inputs)),
+                value.intuition_product,
+            ),
+            Self::CurrentMemoryContext(value) => (
+                value.request,
+                AgentdIntelligenceOwnerInputsV2::CurrentMemoryContext(Box::new(value.inputs)),
                 value.intuition_product,
             ),
             Self::CurrentMemory(value) => (

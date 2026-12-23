@@ -327,3 +327,6 @@ mod budget_tests;
 #[cfg(unix)]
 #[path = "intelligence_ndu_owner_tests.rs"]
 mod ndu_owner_tests;
+
+#[path = "intelligence_memory_context_tests.rs"]
+mod prompt_context_tests;
