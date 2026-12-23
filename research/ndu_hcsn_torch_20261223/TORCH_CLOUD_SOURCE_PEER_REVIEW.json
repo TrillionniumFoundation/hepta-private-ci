@@ -1,0 +1,132 @@
+{
+  "blocking_source_findings_remaining": [],
+  "candidate_modules_imported": false,
+  "capacity_scope": {
+    "aggregate_cap_bytes": 33554432,
+    "core_layout_bytes": 21511462,
+    "full_archive_bound_proven": false,
+    "reason": "JSON, exception text, source/index and outer/log overhead are not a static full-artifact bound; exact post-run sum and preservation gates remain mandatory."
+  },
+  "closed_review_findings": [
+    "Contradictory delivery metadata was previously accepted; final validation now rejects it.",
+    "Before/after identity maps and changed-original hold semantics were previously incomplete; final IO/runtime records and guards preserve them.",
+    "Post-run directory enumeration could previously throw before a hold flag was set; final runtime sets hold before scientific dispatch and clears it only after the complete unchanged readback."
+  ],
+  "decision": "GO_FOR_ROOT_CONTROLLED_SINGLE_PUBLIC_QUALIFICATION",
+  "files": {
+    "TORCH_CLOUD_FORMAT_ONLY_UPDATE.json": {
+      "bytes": 2701,
+      "sha256": "adde10b2727f079bf0e6343bfdb9c3296c76c0a7536a1c95f71701845aa5691d"
+    },
+    "TORCH_CLOUD_FREEZE_MANIFEST.json": {
+      "bytes": 6086,
+      "sha256": "88f79521dc87c75af2bbec39640432de91b635cb49b939320d75a5a18a8ffc5e"
+    },
+    "TORCH_CLOUD_HOLD_TEST.stderr.original.txt": {
+      "bytes": 246,
+      "sha256": "5b7c54366059ec56b0931863abeaa1827873da8fa712d12e480f227f0f8b8036"
+    },
+    "TORCH_CLOUD_HOLD_TEST.stdout.original.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "TORCH_CLOUD_OFFLINE_TEST_OUTPUT.original.txt": {
+      "bytes": 1829,
+      "sha256": "e7dc7b6f2316146f13643e114dd973b3908e27469223afd19cb5096a7f208e90"
+    },
+    "TORCH_CLOUD_OFFLINE_TEST_RECEIPT.json": {
+      "bytes": 2536,
+      "sha256": "4423053262bf366257c0be0b58e8a1469aaa5e146fce4191fe55d1faa8d5155e"
+    },
+    "TORCH_CLOUD_PROTOCOL.json": {
+      "bytes": 5632,
+      "sha256": "2b72a20b6158a56380a2c0be9b9097313f197371e54c15d4a77de8fb3c642b50"
+    },
+    "TORCH_CLOUD_README_ZH.md": {
+      "bytes": 4552,
+      "sha256": "17b9dda5fa64181923974c3f35ab8aacb69d6471bda86673cec37545a76a677e"
+    },
+    "build_torch_cloud.py": {
+      "bytes": 4491,
+      "sha256": "f7b554ebde781e8d27a032232457cc3301db8c2ccaff9443c430288a6b7ff373"
+    },
+    "test_torch_cloud_wrapper.py": {
+      "bytes": 15055,
+      "sha256": "466152373b8fd94db31ece043756e592e0714fc0c3153a8c2651b83c317e51d7"
+    },
+    "torch_cloud_entry.py": {
+      "bytes": 101853,
+      "sha256": "498d02449ea38b8e1b4c8ff87fefb7119cfdccffc5f8263570065b255072dec7"
+    },
+    "torch_cloud_io.py": {
+      "bytes": 9722,
+      "sha256": "0260b5f4bbff3711a14dbc3d2c310177b6c159509bd4580ed3caaccaef91b726"
+    },
+    "torch_cloud_runtime.py": {
+      "bytes": 8904,
+      "sha256": "65a73622b29cc2c2a024e01028e1e39dbfb5717e42611bca3415599d0d220dc7"
+    },
+    "torch_cloud_validation.py": {
+      "bytes": 8271,
+      "sha256": "975be319452e28dbb374a38b55fe765945611373c182a98368159bbddbdbac4c"
+    }
+  },
+  "frozen_science": {
+    "files": 22,
+    "manifest_sha256": "16cbaa844f3f0e5dbcca39dd37b18a9a4be598e2a7703fa8813b9ef6d86eafb5",
+    "unchanged": true
+  },
+  "independent_identity_check": {
+    "all_embedded_bytes_checked": true,
+    "all_on_disk_bytes_checked": true,
+    "all_reconstructed_old_hashes_match": true,
+    "embedded_files": 28,
+    "five_python_asts_unchanged": true,
+    "format_only_old_bytes_reconstructed_by_appending_the_recorded_number_of_newlines": true,
+    "freeze_files": 34,
+    "python_ast_parsed": true,
+    "source_bundle_hash_checked": true
+  },
+  "necessary_operational_gates": [
+    "Root must explicitly authorize the unique request; this source review does not dispatch science or authorize a retry.",
+    "Inspect terminal stopped state, exact status and all four output manifest entries before ordinary collect. Any hold flag or hold condition keeps the owned runtime until original bytes are separately retained.",
+    "Copy full original artifacts and authoritative provider logs to durable storage and verify the second complete copy before releasing the owned runtime.",
+    "Run the already frozen independent artifact reader on the complete immutable scientific ZIP and exact original inputs before claiming independently verified Torch numerical qualification."
+  ],
+  "not_claimed": [
+    "A Torch scientific result or successful import in the target environment",
+    "A full 32 MiB static size proof",
+    "End-to-end multimodal training, wall-clock speedup or BP-free learning",
+    "Independent reenactment of exception/version/autograd graph behavior from logs alone"
+  ],
+  "offline_test_evidence": {
+    "additional_directory_enumeration_failure_test": {
+      "log_read": true,
+      "passed": true,
+      "source_freeze": "6d1a9da383977d6e66d4b7396dcb2fe643e12e3d51d28a63f0fcd3d14b4bba4c",
+      "tests": 1
+    },
+    "final_format_only_change": "EOF blank-line trimming only; exact prior hashes and equal Python ASTs independently checked; no test rerun claimed",
+    "original_twelve_tests": {
+      "passed": true,
+      "rerun": false,
+      "source_freeze": "b2b5ef0c0b79977f2dc9f502cc978bb95a1c52f6221a5808b3041f67df0c8d62"
+    }
+  },
+  "reviewed": [
+    "Exact original training/confirmation ZIP identities, the single-member VJP audit container and raw independent-audit JSON are bound separately; the lost first local VJP artifact is not a prerequisite.",
+    "The complete entry embeds IO and runtime original text, aliases its current module as torch_cloud_io, and restores the identical source snapshots and two-level scientific import layout. All 28 embedded files match the final 34-file freeze and on-disk bytes.",
+    "Actual imported package versions and four entry-file identities, CPU-only Torch, runtime settings, and scientific immutability are retained before/after. Distribution metadata alone is explicitly insufficient.",
+    "The completed-science gate requires all 493 indexed byte-exact cases, 96 numerical cases, 336 directions and 1344 stencils, 20 structure cases and 35 invalid cases. The independent numerical reader remains a separate required audit.",
+    "Delivery completed/passed/cap/within-cap/original-preserved fields, member count and CRC are checked consistently against the original scientific archive. Both scientific negative and positive complete results are retained.",
+    "Before/after source and input identities are saved. hold_runtime is set before run_frozen and is cleared only after all post-run identity and directory enumeration operations succeed and show no additions or changes. A per-file error, symlink/missing-file change, enumeration OSError or interrupted return therefore cannot authorize ordinary collection/release.",
+    "An original scientific ZIP is copied byte-for-byte. Missing/corrupt scientific ZIPs preserve the loose prefix as well. The final four-output byte sum includes the status itself via a fixed point; oversize and archive failures preserve originals and require a held runtime.",
+    "The stdout/stderr files are Python-stream mirrors; original provider FD logs are separately required. Initial envelopes, missing outputs, unknown states and incomplete transfers do not authorize release."
+  ],
+  "reviewer": "ndu_portfolio_theory",
+  "schema": "hepta.ndu.torch-cloud-source-peer-review.v1",
+  "scientific_dependencies_imported": false,
+  "scientific_execution": false,
+  "source_only": true,
+  "tests_executed_by_this_review": false
+}
