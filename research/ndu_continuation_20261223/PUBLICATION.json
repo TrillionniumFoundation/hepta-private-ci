@@ -479,8 +479,8 @@
     }
   },
   "latest_main_recheck": {
-    "observed_utc": "2026-12-23T21:16:01Z",
-    "observed_America_New_York": "2026-12-23T16:16:01-05:00",
+    "observed_utc": "2026-12-23T22:16:48Z",
+    "observed_America_New_York": "2026-12-23T17:16:48-05:00",
     "sha": "8ff72549f6972c29fa4466e1b77be918ad353b83",
     "tree": "eb4064795eddcdb421f1ead52548a6c0a87cdc96",
     "unchanged_since_previous_audit": true,
@@ -932,8 +932,74 @@
     "current_actual_model_phase_used_only_in_initial": true,
     "current_advance_is_MLP": true,
     "affine_coordinate_map_itself_is_reset": false,
-    "new_module_status": "source_under_review",
+    "new_module_status": "implemented_first_16_checks_passed",
     "new_actual_training_executed": false,
-    "goal": "Complete F64 physical state across steps; bounded public feedback; nonzero U0 and state/input/body pullbacks; F32 readout never overwrites carry"
+    "goal": "Complete F64 physical state across steps; bounded public feedback; nonzero U0 and state/input/body pullbacks; F32 readout never overwrites carry",
+    "source_commit": "f763ca915632e5e4e088688b610aad8702ed77e8",
+    "results_commit": "f41c1723453461beca60b80853e5ad89bd6b0bb2",
+    "first_checks": 16,
+    "finite_difference_directions": 12,
+    "maximum_FD_error": 4.8143933284450213e-11,
+    "torch_source_commit": "6afe18a573d9441f52302c67b4af50aa99ddd4d6",
+    "torch_results_commit": "00dc264acb0cef1e952b416bf1ee2069f18c52fc",
+    "first_torch_checks": 3,
+    "torch_saved_gradient_coordinates": 443,
+    "torch_saved_maximum_gradient_difference": 0,
+    "torch_resource_state": "COLLECTED_and_owned_runtime_released",
+    "paired_state_measurement": "source_preparation_not_executed"
+  },
+  "recursive_ndu_backend": {
+    "directory": "research/ndu_recursive_dag_20261223",
+    "source_commit": "6afe18a573d9441f52302c67b4af50aa99ddd4d6",
+    "results_commit": "3f4855203a58b5f4779f069e1b66391cd892032d",
+    "first_checks": 6,
+    "actual_backend_executed": true,
+    "family": "V=c+gamma*CE_kappa(r+beta*V_child) on a fixed finite DAG",
+    "shared_child_pullback": true,
+    "torch_source_commit": "715affca6265271f683f0763c01bd2f74bfb24ee",
+    "torch_manifest_sha256": "000dbe79ae556ca23f7122cab28b278ffb72c5ca6d85c9656c1598aa0c09aab9",
+    "torch_two_integration_checks_executed": false,
+    "natural_generator_training_executed": false,
+    "arbitrary_continuous_SDU_FBSDE_implemented": false
+  },
+  "conditional_quality": {
+    "proof_commit": "610d9b56590c0bdb205329de79d78c7a13f68196",
+    "uniform_independent_pair_advantage_exact": [
+      "46046691",
+      "15135211520"
+    ],
+    "off_diagonal_and_uniform_difference_explicit": true,
+    "fixed_finite_law_mutual_information_lower_bound_only": true,
+    "new_model_execution": false
+  },
+  "saved_feature_geometry": {
+    "commit": "7a3f49c08c6347ba9e13399fb98bf84c4b0a07a7",
+    "training_contexts": 8,
+    "sites": 152,
+    "raw_distinct_states": 40,
+    "augmented_exact_column_rank": 17,
+    "within_action_context_RMS_relative_root_approximately": 0.00733,
+    "source_manifest_sha256": "ee515bd0807b45f82785c31affc4c860c30adfb1be3e137efe7480411f9a263d",
+    "original_summary_sha256": "47f0ab09f0e65e267f4a3fcb236634997eff2490a7d6f36fcdde11b1ea9c1eba",
+    "original_full_math_archive_sha256": "bc6a6db030cc7afe665a205b0640ba971c6d8d6e8989dcd45b6845126688f84e",
+    "complete_originals_archive_sha256": "b270f39f049ec39d73a3b16d3b22e1289a9c87cdc1fccf967c9197574b5018c5",
+    "new_model_or_optimizer_or_eval_executed": false,
+    "tanh_derived_inputs_marked_reconstruction": true
+  },
+  "zero_raw_nontext_baseline": {
+    "commit": "cf5dfab2a178eba1b4ac17b3abd22946ead953f2",
+    "training_contexts": 8,
+    "target_nontext_decodes": 24,
+    "constant_encodings": 3,
+    "source_sha256": "6ebc03778a13c83d9650d974f28177ebe2cea0c505235c8447524ac59edce536",
+    "aggregate_sha256": "994b406b471e273434b2d6216079e00dbfa78f04d93d4989c3f22165e7cf91b6",
+    "complete_originals_archive_sha256": "90d6d0e2d38fdc68fb440c0b5bd55aa3fdff546ad8147ac264d95ffeed4556da",
+    "native_exit_code": 0,
+    "constant_quality": {
+      "image": 0.9371582294069588,
+      "audio": 0.9997604393263327,
+      "video": 0.9352043624109417
+    },
+    "scope": "Fixed q-only baseline; no whole-generator fee/NDU, semantic, population or new model claim"
   }
 }
