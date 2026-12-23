@@ -93,19 +93,25 @@ impl AgentdIntelligenceProductRunnerV1 {
         provider: Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>,
         deadline: tokio::time::Instant,
     ) -> Result<crate::AgentdObjectiveMemoryTurnInputV1, crate::AgentdError> {
-        let preparation_error = |error| crate::AgentdError::Protocol(format!(
-            "canonical Objective Memory input preparation failed: {error}",
-        ));
+        let preparation_error = |error| {
+            crate::AgentdError::Protocol(format!(
+                "canonical Objective Memory input preparation failed: {error}",
+            ))
+        };
         if tokio::time::Instant::now() >= deadline {
             return Err(preparation_error(AgentdIntelligenceProductError::TimedOut));
         }
         let identity = identity.clone();
         let published = objective.to_owned_work();
         let prepared = prepared.clone();
-        let worker = self.spawn_owner_work(move |_permit| {
-            provider.memory_turn_input_from_admitted(&identity, &published.view(), &prepared)
-        }).map_err(preparation_error)?;
-        Self::await_owner_work(deadline, worker).await.map_err(preparation_error)?
+        let worker = self
+            .spawn_owner_work(move |_permit| {
+                provider.memory_turn_input_from_admitted(&identity, &published.view(), &prepared)
+            })
+            .map_err(preparation_error)?;
+        Self::await_owner_work(deadline, worker)
+            .await
+            .map_err(preparation_error)?
     }
 
     pub(crate) async fn build_invocation_from_published(

@@ -108,10 +108,12 @@ impl AgentdIntelligenceInvocationV2 {
     ) -> Result<(), AgentdError> {
         let Self::CurrentMemoryContext(value) = self else {
             return Err(AgentdError::Protocol(
-                "canonical Memory turn requires its original current Prompt/Context source".to_owned(),
+                "canonical Memory turn requires its original current Prompt/Context source"
+                    .to_owned(),
             ));
         };
-        objective.require_memory_turn_prompt(&value.inputs.prompt_source)
+        objective
+            .require_memory_turn_prompt(&value.inputs.prompt_source)
             .map_err(|error| AgentdError::Protocol(format!("canonical turn request plan: {error}")))
     }
 

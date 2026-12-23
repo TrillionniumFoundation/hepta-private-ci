@@ -34,7 +34,11 @@ async fn current_memory_and_context_use_one_real_portfolio_and_exact_delivery() 
         .candidate_set_digest,
         selected_candidate_id: value.inputs.evaluation_request.candidate_id.clone(),
     };
-    let legacy = value.inputs.signed_evaluation.as_ref().expect("legacy evaluator evidence");
+    let legacy = value
+        .inputs
+        .signed_evaluation
+        .as_ref()
+        .expect("legacy evaluator evidence");
     let current_payload = intelligence_evaluation_binding_payload_v1(&binding, &legacy.evidence)
         .expect("actual Context evaluation binding");
     assert!(legacy.use_attestation.payload_digest != Digest32::of_bytes(&current_payload));

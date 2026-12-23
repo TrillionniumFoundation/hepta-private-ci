@@ -712,17 +712,21 @@ impl AgentdConfig {
         mut self,
         host: codex_extension_api::ObjectiveMemoryInputHostV1,
     ) -> Result<Self, AgentdError> {
-        host.require_available().map_err(|error| AgentdError::Invalid(format!(
-            "{}: {}", error.reason_code(), error.detail(),
-        )))?;
+        host.require_available().map_err(|error| {
+            AgentdError::Invalid(format!("{}: {}", error.reason_code(), error.detail(),))
+        })?;
         if self.objective_memory_input_host.is_some() {
-            return Err(AgentdError::Invalid("Objective Memory input host already configured".to_string()));
+            return Err(AgentdError::Invalid(
+                "Objective Memory input host already configured".to_string(),
+            ));
         }
         self.objective_memory_input_host = Some(host);
         Ok(self)
     }
 
-    pub(crate) fn objective_memory_input_host(&self) -> Option<codex_extension_api::ObjectiveMemoryInputHostV1> {
+    pub(crate) fn objective_memory_input_host(
+        &self,
+    ) -> Option<codex_extension_api::ObjectiveMemoryInputHostV1> {
         self.objective_memory_input_host.clone()
     }
 
@@ -730,23 +734,30 @@ impl AgentdConfig {
     /// Resolving a target still requires an explicit existing thread and the
     /// original canonical Objective admission; no target or permission is made.
     pub fn with_objective_turn_owner(
-        mut self, owner: std::sync::Arc<codex_app_server::AppServerObjectiveTurnOwnerV1>,
+        mut self,
+        owner: std::sync::Arc<codex_app_server::AppServerObjectiveTurnOwnerV1>,
     ) -> Result<Self, AgentdError> {
         let memory = owner.memory_input_host();
-        memory.require_available().map_err(|error| AgentdError::Invalid(format!(
-            "{}: {}", error.reason_code(), error.detail(),
-        )))?;
+        memory.require_available().map_err(|error| {
+            AgentdError::Invalid(format!("{}: {}", error.reason_code(), error.detail(),))
+        })?;
         if self.objective_memory_input_host.as_ref() != Some(&memory) {
-            return Err(AgentdError::Invalid("Objective turn route requires the same original Memory input host".to_string()));
+            return Err(AgentdError::Invalid(
+                "Objective turn route requires the same original Memory input host".to_string(),
+            ));
         }
         if self.objective_turn_owner.is_some() {
-            return Err(AgentdError::Invalid("Objective turn route already configured".to_string()));
+            return Err(AgentdError::Invalid(
+                "Objective turn route already configured".to_string(),
+            ));
         }
         self.objective_turn_owner = Some(owner);
         Ok(self)
     }
 
-    pub(crate) fn objective_turn_owner(&self) -> Option<std::sync::Arc<codex_app_server::AppServerObjectiveTurnOwnerV1>> {
+    pub(crate) fn objective_turn_owner(
+        &self,
+    ) -> Option<std::sync::Arc<codex_app_server::AppServerObjectiveTurnOwnerV1>> {
         self.objective_turn_owner.clone()
     }
 
@@ -754,20 +765,27 @@ impl AgentdConfig {
     /// shared tokenizer, content-admission and value owners. This selects no
     /// target thread or user text and creates no provider permission.
     pub fn with_objective_memory_turn_route(
-        mut self, route: std::sync::Arc<crate::AgentdObjectiveMemoryTurnRouteV1>,
+        mut self,
+        route: std::sync::Arc<crate::AgentdObjectiveMemoryTurnRouteV1>,
     ) -> Result<Self, AgentdError> {
-        let owner = self.objective_turn_owner.as_ref().ok_or_else(|| AgentdError::Invalid(
-            "canonical Memory turn requires its actual App Server route".to_owned(),
-        ))?;
+        let owner = self.objective_turn_owner.as_ref().ok_or_else(|| {
+            AgentdError::Invalid(
+                "canonical Memory turn requires its actual App Server route".to_owned(),
+            )
+        })?;
         route.require_host(owner)?;
         if self.objective_memory_turn_route.is_some() {
-            return Err(AgentdError::Invalid("canonical Memory turn route already configured".to_owned()));
+            return Err(AgentdError::Invalid(
+                "canonical Memory turn route already configured".to_owned(),
+            ));
         }
         self.objective_memory_turn_route = Some(route);
         Ok(self)
     }
 
-    pub(crate) fn objective_memory_turn_route(&self) -> Option<std::sync::Arc<crate::AgentdObjectiveMemoryTurnRouteV1>> {
+    pub(crate) fn objective_memory_turn_route(
+        &self,
+    ) -> Option<std::sync::Arc<crate::AgentdObjectiveMemoryTurnRouteV1>> {
         self.objective_memory_turn_route.clone()
     }
 

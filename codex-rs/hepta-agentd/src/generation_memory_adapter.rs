@@ -90,19 +90,33 @@ impl<M: AgentdGenerationMemoryMaterialOwnerV1> AgentdGenerationMemoryAdaptersV1<
     ) -> Result<Arc<Self>, AgentdError> {
         profile.validate().map_err(invalid)?;
         let verifier = materials.verifier_digest();
-        if verifier.is_zero() || selection.manifest_sha256.is_zero()
+        if verifier.is_zero()
+            || selection.manifest_sha256.is_zero()
             || selection.counting_profile_sha256.is_zero()
-            || selection.provider_id.is_empty() || selection.model.is_empty()
+            || selection.provider_id.is_empty()
+            || selection.model.is_empty()
             || selection.revision.len() != 40
-            || !selection.revision.bytes().all(|value| value.is_ascii_digit() || (b'a'..=b'f').contains(&value))
+            || !selection
+                .revision
+                .bytes()
+                .all(|value| value.is_ascii_digit() || (b'a'..=b'f').contains(&value))
             || profile.provider_id_digest != Digest32::of_bytes(selection.provider_id.as_bytes())
             || profile.provider_model_digest != Digest32::of_bytes(selection.model.as_bytes())
             || profile.serializer_digest != canonical_context_text_serializer_digest_v3()
             || profile.template_digest != canonical_context_text_template_digest_v3()
         {
-            return Err(invalid("explicit generation selection and canonical text profile differ"));
+            return Err(invalid(
+                "explicit generation selection and canonical text profile differ",
+            ));
         }
-        Ok(Arc::new(Self { runtime, selection, profile, materials, verifier, prepared: None }))
+        Ok(Arc::new(Self {
+            runtime,
+            selection,
+            profile,
+            materials,
+            verifier,
+            prepared: None,
+        }))
     }
 
     fn check_material_owner(
@@ -113,17 +127,24 @@ impl<M: AgentdGenerationMemoryMaterialOwnerV1> AgentdGenerationMemoryAdaptersV1<
         if self.materials.verifier_digest() != self.verifier {
             return Err(invalid("independent admission verifier changed"));
         }
-        self.materials.require_current_generation_selection(configuration, &self.selection, &self.profile)?;
+        self.materials.require_current_generation_selection(
+            configuration,
+            &self.selection,
+            &self.profile,
+        )?;
         configuration.revalidate().map_err(invalid)?;
         if self.materials.verifier_digest() != self.verifier {
-            return Err(invalid("independent admission verifier changed during observation"));
+            return Err(invalid(
+                "independent admission verifier changed during observation",
+            ));
         }
         Ok(())
     }
 
     fn prepared_owner(&self) -> Result<&GenerationAttempt, AgentdError> {
-        let prepared = self.prepared.as_ref()
-            .ok_or_else(|| invalid("generation template has not prepared an actual physical attempt"))?;
+        let prepared = self.prepared.as_ref().ok_or_else(|| {
+            invalid("generation template has not prepared an actual physical attempt")
+        })?;
         self.check_material_owner(&prepared.configuration)?;
         Ok(prepared)
     }
@@ -131,8 +152,12 @@ impl<M: AgentdGenerationMemoryMaterialOwnerV1> AgentdGenerationMemoryAdaptersV1<
     /// Complete the fixed worker lifecycle explicitly when the host retires
     /// this prepared owner. This never creates or renews another worker.
     pub fn close_prepared(&self) -> Result<(), AgentdError> {
-        self.prepared.as_ref().ok_or_else(|| invalid("generation template has no worker"))?
-            .worker.close().map_err(invalid)
+        self.prepared
+            .as_ref()
+            .ok_or_else(|| invalid("generation template has no worker"))?
+            .worker
+            .close()
+            .map_err(invalid)
     }
 }
 
@@ -140,52 +165,80 @@ impl<M: AgentdGenerationMemoryMaterialOwnerV1 + 'static> AgentdMemoryPhysicalAda
     for AgentdGenerationMemoryAdaptersV1<M>
 {
     fn prepare_for_physical_attempt(
-        self: Arc<Self>, request: &EphemeralModelInputContext<'_>,
-        original_deadline: Instant, cancelled: Arc<AtomicBool>,
+        self: Arc<Self>,
+        request: &EphemeralModelInputContext<'_>,
+        original_deadline: Instant,
+        cancelled: Arc<AtomicBool>,
     ) -> ModelProviderPolicyFuture<'static, Arc<Self>> {
         preparation::prepare(self, request, original_deadline, cancelled)
     }
 
     fn require_ready_for_physical_attempt(
-        &self, attempt_id: &str, configuration: &HostedModelConfigurationObservationV1,
+        &self,
+        attempt_id: &str,
+        configuration: &HostedModelConfigurationObservationV1,
     ) -> Result<(), AgentdError> {
         let prepared = self.prepared_owner()?;
         if prepared.attempt_id.as_str() != attempt_id {
-            return Err(invalid("generation worker belongs to another physical attempt"));
+            return Err(invalid(
+                "generation worker belongs to another physical attempt",
+            ));
         }
-        prepared.configuration.require_same_observation(configuration).map_err(invalid)?;
-        let ready = prepared.worker.assert_ready_for_attempt(&prepared.attempt_id).map_err(invalid)?;
+        prepared
+            .configuration
+            .require_same_observation(configuration)
+            .map_err(invalid)?;
+        let ready = prepared
+            .worker
+            .assert_ready_for_attempt(&prepared.attempt_id)
+            .map_err(invalid)?;
         if ready.attempt_id() != &prepared.attempt_id
             || ready.tokenizer_identity_digest() != prepared.identity.identity_digest()
             || ready.counting_profile_sha256() != self.selection.counting_profile_sha256
         {
-            return Err(invalid("generation readiness differs from its original owner"));
+            return Err(invalid(
+                "generation readiness differs from its original owner",
+            ));
         }
         self.check_material_owner(&prepared.configuration)?;
-        prepared.configuration.require_same_observation(configuration).map_err(invalid)
+        prepared
+            .configuration
+            .require_same_observation(configuration)
+            .map_err(invalid)
     }
 
     fn compilation_materials(
-        &self, memory: &AgentdOwnedMemoryCandidatesV1, predictions: &AgentdMemoryRankPredictionsV1,
+        &self,
+        memory: &AgentdOwnedMemoryCandidatesV1,
+        predictions: &AgentdMemoryRankPredictionsV1,
         request: &EphemeralModelInputContext<'_>,
     ) -> Result<AgentdMemoryPhysicalMaterialsV1, AgentdError> {
         let (_, configuration) = preparation::observe_request(self, request)?;
         self.require_ready_for_physical_attempt(request.attempt_id, &configuration)?;
         let prepared = self.prepared_owner()?;
-        let result = self.materials.compilation_materials(memory, predictions, request, &prepared.identity)?;
+        let result = self.materials.compilation_materials(
+            memory,
+            predictions,
+            request,
+            &prepared.identity,
+        )?;
         if result.request.model_profile != self.profile
             || result.provider_tokenizer_identity != prepared.identity
             || result.request.admission_verifier_digest != self.verifier
             || result.snapshot.verifier_digest() != self.verifier
         {
-            return Err(invalid("independent materials do not bind the actual admitted generation owner"));
+            return Err(invalid(
+                "independent materials do not bind the actual admitted generation owner",
+            ));
         }
         self.require_ready_for_physical_attempt(request.attempt_id, &configuration)?;
         Ok(result)
     }
 
-    fn current_admission_successor(&self, predecessor: &VerifiedAdmissionSnapshotV2)
-        -> Result<ContextAdmissionSnapshotV2, AgentdError> {
+    fn current_admission_successor(
+        &self,
+        predecessor: &VerifiedAdmissionSnapshotV2,
+    ) -> Result<ContextAdmissionSnapshotV2, AgentdError> {
         self.prepared_owner()?;
         if predecessor.verifier_digest() != self.verifier {
             return Err(invalid("admission predecessor belongs to another verifier"));
@@ -196,21 +249,33 @@ impl<M: AgentdGenerationMemoryMaterialOwnerV1 + 'static> AgentdMemoryPhysicalAda
     }
 }
 
-impl<M: AgentdGenerationMemoryMaterialOwnerV1> ContextAdmissionVerifierV2 for AgentdGenerationMemoryAdaptersV1<M> {
-    fn verifier_digest(&self) -> Digest32 { self.verifier }
+impl<M: AgentdGenerationMemoryMaterialOwnerV1> ContextAdmissionVerifierV2
+    for AgentdGenerationMemoryAdaptersV1<M>
+{
+    fn verifier_digest(&self) -> Digest32 {
+        self.verifier
+    }
 
     fn verify_record(&self, record: &ContextAdmissionRecordV2) -> bool {
-        self.prepared_owner().is_ok() && self.materials.verify_record(record) && self.prepared_owner().is_ok()
+        self.prepared_owner().is_ok()
+            && self.materials.verify_record(record)
+            && self.prepared_owner().is_ok()
     }
 
     fn verify_snapshot(&self, snapshot: &ContextAdmissionSnapshotV2) -> bool {
-        self.prepared_owner().is_ok() && self.materials.verify_snapshot(snapshot) && self.prepared_owner().is_ok()
+        self.prepared_owner().is_ok()
+            && self.materials.verify_snapshot(snapshot)
+            && self.prepared_owner().is_ok()
     }
 }
 
-impl<M: AgentdGenerationMemoryMaterialOwnerV1> ExactTokenizerV2 for AgentdGenerationMemoryAdaptersV1<M> {
+impl<M: AgentdGenerationMemoryMaterialOwnerV1> ExactTokenizerV2
+    for AgentdGenerationMemoryAdaptersV1<M>
+{
     fn tokenizer_digest(&self) -> Digest32 {
-        self.prepared_owner().map_or(Digest32::ZERO, |prepared| prepared.identity.identity_digest())
+        self.prepared_owner().map_or(Digest32::ZERO, |prepared| {
+            prepared.identity.identity_digest()
+        })
     }
 
     fn count_tokens(&self, payload: &[u8]) -> Result<u64, ContextCompilerV2Error> {
@@ -221,16 +286,27 @@ impl<M: AgentdGenerationMemoryMaterialOwnerV1> ExactTokenizerV2 for AgentdGenera
     }
 }
 
-impl<M: AgentdGenerationMemoryMaterialOwnerV1> ExactProviderRequestTokenizerV2 for AgentdGenerationMemoryAdaptersV1<M> {
+impl<M: AgentdGenerationMemoryMaterialOwnerV1> ExactProviderRequestTokenizerV2
+    for AgentdGenerationMemoryAdaptersV1<M>
+{
     fn identity(&self) -> Result<ExactTokenizerIdentityV2, ProviderRequestProofErrorV2> {
-        Ok(self.prepared_owner().map_err(|error| ProviderRequestProofErrorV2::Context(tokenizer_error(error)))?
-            .identity.clone())
+        Ok(self
+            .prepared_owner()
+            .map_err(|error| ProviderRequestProofErrorV2::Context(tokenizer_error(error)))?
+            .identity
+            .clone())
     }
 
-    fn count_final_request_tokens(&self, payload: &[u8]) -> Result<u64, ProviderRequestProofErrorV2> {
-        let prepared = self.prepared_owner().map_err(|error| ProviderRequestProofErrorV2::Context(tokenizer_error(error)))?;
+    fn count_final_request_tokens(
+        &self,
+        payload: &[u8],
+    ) -> Result<u64, ProviderRequestProofErrorV2> {
+        let prepared = self
+            .prepared_owner()
+            .map_err(|error| ProviderRequestProofErrorV2::Context(tokenizer_error(error)))?;
         let count = prepared.worker.count_final_request_tokens(payload)?;
-        self.prepared_owner().map_err(|error| ProviderRequestProofErrorV2::Context(tokenizer_error(error)))?;
+        self.prepared_owner()
+            .map_err(|error| ProviderRequestProofErrorV2::Context(tokenizer_error(error)))?;
         Ok(count)
     }
 }
