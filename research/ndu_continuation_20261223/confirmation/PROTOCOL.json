@@ -1,0 +1,119 @@
+{
+  "schema": "hepta.ndu.confirmation.official-optdigits-tra.v1",
+  "frozen_date": "2026-12-23",
+  "timezone": "America/New_York",
+  "decision_before_v2_results": true,
+  "decision_before_official_tra_download_or_view": true,
+  "run_regardless_of_v2_outcome": true,
+  "purpose": "Confirm the fixed V2 observable-continuation policy on the previously unused official partition of the same benchmark; no training, reselection or full-modality claim.",
+  "primary_sources": {
+    "uci_metadata": "https://archive.ics.uci.edu/ml/machine-learning-databases/optdigits/optdigits.names",
+    "uci_dataset": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+    "sklearn_description": "https://scikit-learn.org/stable/datasets/toy_dataset.html#optical-recognition-of-handwritten-digits-dataset",
+    "doi": "https://doi.org/10.24432/C50P49"
+  },
+  "official_metadata_claim": {
+    "optdigits.tra_rows": 3823,
+    "optdigits.tes_rows": 1797,
+    "training_writers": 30,
+    "test_writers": 13,
+    "writer_sets_disjoint": true,
+    "sklearn_digits_is_official_test_partition": true,
+    "row_writer_ids_available_in_65_columns": false,
+    "pixel_columns": 64,
+    "pixel_integer_range": [0, 16],
+    "label_integer_range": [0, 9],
+    "training_label_counts": [376, 389, 380, 389, 387, 376, 377, 387, 380, 382],
+    "test_label_counts": [178, 182, 177, 183, 181, 182, 181, 179, 174, 180]
+  },
+  "source_relation_gate": "Before parsing or evaluating tra rows, parse official tes and exactly align all 1797 rows with the complete old bundle using original IDs; require identical labels and float32 clean targets equal to integer pixels divided by 16. Abort this design on any mismatch; do not silently remap or drop rows.",
+  "new_population": "All 3823 rows of optdigits.tra in official file order, IDs 0..3822; main analysis retains all rows, including exact duplicate pixels and any cross-partition pixel matches.",
+  "duplicates": "Report exact clean-pixel groups within tra and tes and cross-partition matches, with labels and row IDs. Do not filter, reweight or choose subsets using outcomes.",
+  "policy": {
+    "family": "token-conditioned",
+    "seeds": [1103, 2207, 3301],
+    "width": 100,
+    "selection": "Load each seed's width100 policy and static_route from the original V2 policies.json fixed by old validation. Verify its selection seal, training split identity, generator hashes and V2 source hashes.",
+    "no_fit_no_train_no_new_validation": true,
+    "no_test_based_candidate_choice": true,
+    "static_baseline": "The same seed's old-validation-selected fixed route; no new-partition route search.",
+    "fallback": "Secondary only: retain the old-validation fallback_dynamic Boolean. Never choose fallback from confirmation scores."
+  },
+  "corruption": {
+    "source": "Original archive src/data.py; preserve distribution and operation order.",
+    "master_seed": 2026122303,
+    "per_row_noise_seed_sequence": "[2026122303, official_tra_row_id]",
+    "noise_levels": [0.05, 0.2, 0.4],
+    "noise_level_choice": "rng.integers(3), once per row",
+    "mask_probability": 0.3,
+    "order": "clean float32 pixels = integer/16; choose sigma; add rng.normal(0,sigma,64); clip to [0,1]; draw rng.random(64)>=0.3; mask pixels; store observed pixels then visibility in float32",
+    "realizations_per_row": 1,
+    "shared_across_all_seeds_and_policies": true,
+    "no_noise_search_or_regeneration": true
+  },
+  "objective": {
+    "quality": "1[generated_token==label] * (1 - weighted_pixel_MSE)",
+    "pixel_weight": "1 + 3*clean_target",
+    "weighted_pixel_MSE": "sum(weight*(generated_image-clean_target)^2)/sum(weight)",
+    "utility": "expected quality - 0.000005 * expected registered dense Linear MACs",
+    "fee_per_mac": 0.000005,
+    "hard_budget_macs": 18000,
+    "base_macs": 5792,
+    "text_macs": 3200,
+    "image_macs": 4928,
+    "root_head_macs": 200,
+    "child_head_macs": 100,
+    "fees_include_stop_heads": true,
+    "nonlinear_index_memory_validation_costs": "Reported in actual selected-path wall time; not falsely counted as zero total cost."
+  },
+  "evaluation": {
+    "primary": "Mean across the three fixed generator seeds of all-row exact finite expected utility(dynamic width100 minus old-validation-selected static).",
+    "expectation": "Enumerate the same finite token/refinement law using frozen float32 generator and float64 policy coefficients; this is conditional on one registered corruption realization per row.",
+    "probability_tolerance": 0.000002,
+    "batch_size": 128,
+    "per_input_metrics": ["utility", "quality", "accuracy", "pixel_error", "macs", "route_probabilities"],
+    "secondary": ["per-seed paired gaps", "each quality and cost difference", "old-validation fallback value", "actual selected-path outputs and quality/cost", "route frequencies"],
+    "actual_paths_per_input_seed_mode": 1,
+    "actual_modes": ["dynamic", "static"],
+    "sampled_seed_sequence": "[2026122303, generator_seed, official_tra_row_id, 0_for_dynamic_or_1_for_static]",
+    "sampled_streams": "Independent declared dynamic/static streams; do not call their sample paths common-random-number pairs.",
+    "timing_order": "Alternate dynamic/static first by official row parity; record individual wall time and total, not a hardware-independent speed claim.",
+    "no_output_or_result_selection": true
+  },
+  "uncertainty": {
+    "bootstrap_replicates": 5000,
+    "bootstrap_seed_sequence": [2026122303, 3823, 5000],
+    "resample_unit": "Official tra row ID; resample the same image indices for all three fixed seeds and both compared modes.",
+    "interval": "Percentile 2.5% and 97.5% of paired all-row mean utility gaps; also preserve bootstrap means.",
+    "writer_cluster_interval": false,
+    "limitations": "Writer IDs are absent, so within-writer dependence is not represented by an image bootstrap. No inference over retrained generator seeds, new benchmark distributions or all modalities. Duplicated rows remain in main analysis."
+  },
+  "provenance": {
+    "old_archive_sha256": "fcf44c688d7127e9b4605a51db3761663e6fc169346b2e89103823b06008c11b",
+    "old_bundle_files_sha256": {
+      "src/data.py": "9c949c117fd3a860b5baef521c9dd9e520acc10b5c2366d4628dcfec7b5d53db",
+      "data/train.npz": "912e9076b874cba4bf28ee19c6642eff317d40956fe85c5ef4f965dd9fd835f5",
+      "data/validation_inputs.npz": "700fe7d274b8edbe973e4877106bc6b26f20476142ce50901d79a06f3da1eeb0",
+      "data/validation_targets.npz": "dbcc2b795b939b1521b0dd7d5d2b6b4d796614d84129873fac6bdeb57fb49942",
+      "data/test_inputs.npz": "ac532a4762e0f831b630e8d38462f7aacdbeed14f907d3724cea6624fbbac3bf",
+      "data/test_targets.npz": "db01b75891df567b4b074e06beff3ca26fae4ac356a47614c26c33d1f66dbf73",
+      "run/training/seed_1103/joint.npz": "f3b15862b52245dc0483b4d1f1ff4cc854903200dc81e76ae24290d84dc814b5",
+      "run/training/seed_2207/joint.npz": "605ff058ed4c02f375e159d3c9ffdd8287ce5e92f067687e07deff76c8a72070",
+      "run/training/seed_3301/joint.npz": "24bf2abf02cf870087282be435ecb0fde70fb9ec972f35e33a315ac66d382e0e"
+    },
+    "v2_source_sha256": {
+      "fit_policy.py": "4bbbabf3e97983bdae624cbda18b99cb8aa8200c5aed49ef767a649340d26905",
+      "numpy_model.py": "fa688d20e359122d236275f44f74b67e4ad4d9846a65c66287c9fcda5ce4c921",
+      "runner.py": "6bfe88ba076812385fb4f0b9c8777aae19614fc8e122f59e26ae8baf5dba1730",
+      "PROTOCOL.json": "f75d0606345bacc6623f48092bcd41cb862a324b9ac468c23e79f1849181590c"
+    },
+    "save": "Official received ZIP and member hashes; source-relation receipt; all corrupted inputs and clean targets/labels in NPZ; original weights; V2 policies, seal, split and environment; source code; per-input exact metrics; compact actual paths, pixels and traces; bootstrap draws' means; summary, file manifest and completion receipt."
+  },
+  "artifact": {
+    "format": "JSON for metadata and NPZ for numeric arrays; no per-leaf giant JSON",
+    "archive_byte_limit": 33554432,
+    "no_payload_pruning_based_on_outcome": true,
+    "outputs_exclusive_create": true
+  },
+  "interpretation": "Previously unused official partition of the same Optdigits benchmark, with metadata-declared disjoint writers from the old sklearn subset. Exact old-source alignment must pass. This is not a new benchmark, writer-cluster confidence interval, a new model-training run, or evidence of natural-language/audio/video generalization."
+}
