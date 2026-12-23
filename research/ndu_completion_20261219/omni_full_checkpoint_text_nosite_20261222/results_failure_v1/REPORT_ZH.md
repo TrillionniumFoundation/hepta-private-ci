@@ -1,0 +1,32 @@
+# 完整 no-site Omni：实际失败与来源定位
+
+## 实际结论
+
+固定科学源码3f9500c32c5a3d5fa0a1924280291450c562d122，原provider 9d0cf1fa-4af5-44e0-bb90-1bd826a1db6c实际failed/1，进程组已停止；正常release另有实际0/完整日志依据。此包仅投影已保存结果，没有新模型或重复执行。
+SUMMARY.json是原649字节摘要。actual_requests与actual_backbone_forwards仍为null，planned_outer_exit仍是计划字段；真实外部退出见ACTUAL_TERMINAL_PROJECTION.json。不得把缺字段或未进入阶段改成已经完成的0次资格。
+
+## 第一失败及已到达阶段
+
+首次明确异常是imports闭包解析torch.ops的__file__="_ops.py"，Path.resolve(strict=True)在当前工作目录找不到此文件，抛FileNotFoundError。IMPORT_REJECTION.json原件保存module_name、original_filename与resolved_path=null。
+固定官方PyTorch 5c4886908584029761b579af026dcfb627c84070将torch.ops与torch.classes注册为ModuleType子类实例；相对__file__是类sentinel。其真实owner分别torch._ops、torch._classes，不是需要补下载的工作目录文件。
+实际官方入口及owner SHA与保存的完整官方wheel成员字节相符；该事实关闭这个路径分类疑点，不自动证明随后完整导入闭包。
+
+原记录已有36项required import通过、3次RapidFuzz native有限调用；imports closure observations为空，在native maps复核/专用Torch ABI之前失败。接下来的ABI、meta模型、checkpoint和四请求没有成功依据。
+收尾all_known_files_unchanged=true只表示此前已登记文件首末同，不能把失败的完整闭包写成通过。原pre_ready_calls的frontend_calls/neural_calls_before_ready均0，weight_files_written=0、optimizer_updates=0原字段保持；它们不证明任何第三方import均无native副作用。
+
+## 启动、费用与真实收口
+
+科学worker真实使用-I-S-B，CPython3.13.18；保存no-site字段和正常import门照原件。父bootstrap、launcher与pip仍是披露的site-enabled边界，不能据科学worker推断全任务从未发生site启动副作用。
+完整官方Torch wheel 554620639B已校验；另一个OfficialWheels费用账为2,525,065,881 HTTP body字节/82请求，均为依赖来源费用，不是checkpoint或模型完成字节。
+worker elapsed为164.97520198100005s；owned science实际等待窗口168.71064108099995s；原摘要含归档189.57942131699997s。不同计时范围分列，不作推理吞吐结论。
+安装子进程真实wait0，科学子进程真实wait1；两者WNOWAIT观察与实际wait一致、最终ECHILD observed=[]，无超时。科学stdout521B/stderr1039B原件完整；stderr提示不替代原RESULT中的首个异常。
+
+## 保存范围
+
+SCIENCE_RESULT.json.gz、OUTER_RESULT.json.gz、SCIENCE_MANIFEST.json.gz、EVIDENCE_MANIFEST.json.gz均无损压缩原字节并实际解压逐字核对；原schema、null、负结果及全部字段保持。ACTUAL_TERMINAL_PROJECTION是另立schema的受限外部终态投影，未公开账户、endpoint、kernel/session标识或控制nonce。
+原198成员完整archive为3362952B/SHA80bbee0dbec119ed243625547babce80d551c9e4755a715314ca781d033a5c9e，仍在ROG原目录。本小包只重新核选定文件及该archive字节身份，没有再次下载、提取或重跑science。
+root早先metadata helper误假设archive根层manifest，以及独立审阅metadata v1首次mkdir失败，均是科学结束后的独立处理错误，保留各自原件，不改写原provider失败原因。
+
+## 后继边界
+
+两个精确alias的严格owner映射和18合成guard fixture另成新源码/结果；有限测试通过不改变此失败。完整后继profile仍须其新source freeze、真实官方来源/ABI/checkpoint/四请求与真实终态，不能预写成功。
