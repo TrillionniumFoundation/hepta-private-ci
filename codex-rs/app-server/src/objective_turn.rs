@@ -83,6 +83,12 @@ impl PartialEq for AppServerObjectiveTurnHostV1 {
 impl Eq for AppServerObjectiveTurnHostV1 {}
 
 impl AppServerObjectiveTurnHostV1 {
+    pub(crate) fn original_memory_input_host(&self) -> Result<ObjectiveMemoryInputHostV1, ModelProviderPolicyError> {
+        let owner = self.0.upgrade().ok_or_else(|| unavailable("original Objective turn route retired"))?;
+        owner.memory.require_available()?;
+        Ok(owner.memory.clone())
+    }
+
     pub(crate) fn bind(
         &self, manager: Weak<ThreadManager>, installed: Option<&ObjectiveMemoryInputHostV1>,
         enforcing_provider_governance: bool,
