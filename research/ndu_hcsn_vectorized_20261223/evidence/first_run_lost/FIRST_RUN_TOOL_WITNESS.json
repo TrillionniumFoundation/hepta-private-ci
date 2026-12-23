@@ -1,0 +1,146 @@
+{
+  "schema": "hepta.ndu.vjp-first-run.tool-log-witness.v1",
+  "reconstructed_from_tool_log": true,
+  "original_scientific_artifact_available": false,
+  "transcription_complete": true,
+  "observed_summary": {
+    "counts": {
+      "bridge": 48,
+      "finite_difference_directions": 204,
+      "invalid_cases": 252,
+      "real": 48,
+      "structural_checks": 84,
+      "structural_models": 12,
+      "synthetic": 16
+    },
+    "errors": {
+      "bridge": {
+        "maximum_absolute": 1.6653345369377348e-16,
+        "maximum_absolute_case": "bridge/real/2207/phase_trainable/epoch_4/steps_8/body/bias_0",
+        "maximum_ratio_case": "bridge/real/2207/phase_trainable/epoch_4/steps_8/body/bias_1",
+        "maximum_tolerance_ratio": 8.163729289889246e-7
+      },
+      "finite_difference": {
+        "all_four_stencil_branches_preserved": true,
+        "maximum_centered_scaled_error": 1.2625333214397915e-10,
+        "maximum_richardson_scaled_error": 3.9147485101078496e-11
+      },
+      "original_forward": {
+        "maximum_absolute": 7.105427357601002e-15,
+        "maximum_absolute_case": "synthetic/U1_checkerboard_pm1_bias_alternating_pm4/steps_64/parameters/U_1",
+        "maximum_ratio_case": "synthetic/initial_seed_1103/steps_64/per_sample/U_1",
+        "maximum_tolerance_ratio": 0.00003206340409719133
+      },
+      "same_trace": {
+        "maximum_absolute": 4.440892098500626e-16,
+        "maximum_absolute_case": "synthetic/initial_seed_1103/steps_64/parameters/bias_0",
+        "maximum_ratio_case": "synthetic/initial_seed_1103/steps_64/per_sample/bias_0",
+        "maximum_tolerance_ratio": 0.00004054378030488498
+      }
+    },
+    "outer_verification": {
+      "archive_bytes": 26059656,
+      "crc_passed": true,
+      "manifest_members": 32,
+      "sha256": "5de87ce8181057cd5ce4cd4c39bfb90ebb64b75f398dba71dc30fe3f6d4a09c2",
+      "zip_members": 33
+    },
+    "run_receipt": {
+      "array_archive_bytes": 26691392,
+      "array_retention_verification": {
+        "logical_case_count": 1901,
+        "object_count": 7962,
+        "passed": true,
+        "reconstructed_unique_bytes": 51195632
+      },
+      "benchmark_passed": null,
+      "benchmark_requested": false,
+      "completed": true,
+      "input_identities_unchanged": true,
+      "input_identities_unchanged_at_exit": true,
+      "passed": true,
+      "physical_configuration_unchanged_at_exit": true,
+      "qualification_passed": true,
+      "schema": "hepta.ndu.hcsn-vectorized.vjp-run.v1",
+      "source_manifest_sha256": "77edeaf235a9b55945ba211c856de9d51f74cc8cb16c05f6e19c5f9ae98e109e",
+      "source_sha256": {
+        "ARCHIVE_PROTOCOL.json": "ba1feae14058cdf64ce5569a09b07c4917196d7562b222d870cfa31de5d6bfc1",
+        "QUALIFICATION_PROTOCOL.json": "73bbb0fb306533f41611148dbf82ec0bf87f4a529bcfc67f7aff7c3281c05976",
+        "VJP_QUALIFICATION_PROTOCOL.json": "a74972e0556986e6eade8e7977b5791b8df554296049fecddd257247282d2900",
+        "VJP_SOURCE_MANIFEST.json": "77edeaf235a9b55945ba211c856de9d51f74cc8cb16c05f6e19c5f9ae98e109e",
+        "backward.py": "245fa337bdc120ebe2c7811a54f74f947e0ff5e24c1b29248e9c7f493ed2cbe9",
+        "benchmark_forward.py": "630786a15abfe22456792f8e3886e09613fcb3e816e2963eeb7278267091a877",
+        "benchmark_vjp.py": "863a5e924123f942c014c86f1f92264d28e37b83b4adcb24b89ec0787f75c31a",
+        "inputs.py": "d8a5f68342c5538ce817ea7c85d6346084a6e4af4b81263e0f2a26ce0e2ed166",
+        "qualify_forward.py": "45b26fd56ce26904bd6fe1cd09df468a6f9b8756fb15da8dcb33d7b898d105f3",
+        "qualify_vjp.py": "23b60458d088d3426c8e7b79e9ca032551414e835e38d25bf7a0569277bc1168",
+        "records.py": "12691f16d6ae8b6da46b2065d96e81c061cb75ef13c6511802310e73642668c4",
+        "vectorized.py": "378a9f94a29cb8618bd53f92016384bb102c25018d90bc97297e221d168b95ef",
+        "vjp_cases.py": "0374ca31e610fa866bcee037ee333bd44b6bc168958cb0ed9d7305c0a64a5a16",
+        "vjp_finite_difference.py": "e58ff68b5a9b7b53359e4d40fa254b54f8fddd7da3d60a224d1268652754d488",
+        "vjp_inputs.py": "9f9382cde0607a1bdc36606e69db7338b0c14fa9bfd0926e62f2e665947ecf26",
+        "vjp_records.py": "cff805a4789258279de58b745f6c7d589466980b4b0f323ece4a34d266edf92f",
+        "vjp_structure.py": "b05cf5fbffd4c38074b50d5fb2dcfca72a5dda8c7a68fc8642112e010784162d"
+      },
+      "source_unchanged": true,
+      "wall_before_outer_packaging_seconds": 26.50864238399663
+    },
+    "stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.log": {
+      "bytes": 2441,
+      "sha256": "6dd5e0c0e7a761594820d2e2af5d5e1539b9089b2913d17a67ad0889c169655d"
+    },
+    "torch_metadata": {
+      "already_loaded": false,
+      "distribution_version": "unavailable",
+      "import_performed": false,
+      "module_spec_found": false,
+      "version_error_type": "PackageNotFoundError"
+    },
+    "scope": "Producer result extraction plus independent outer byte/CRC/manifest verification; not the independent scientific-array audit."
+  },
+  "original_producer_summary_sha256_reported": "a924e90ea45fd91b636aef9053da8653d14ca03d417442388ed2ebbd9365caa6",
+  "observed_process": {
+    "session_id": 5595,
+    "launch_chunk_id": "b1d777",
+    "completion_chunk_id": "adff42",
+    "exit_code": 0
+  },
+  "limitations": [
+    "Original first scientific archive and full log byte files were lost after environment rollback.",
+    "No independent scientific-array audit completed on the first archive.",
+    "This is a visible-tool-log transcription, not recovered raw scientific evidence.",
+    "No new execution may be presented as the missing first original."
+  ],
+  "observed_stdout_fragments": [
+    {
+      "tool_chunk_id": "4e7113",
+      "complete_log": false,
+      "lines": [
+        "{\"section\": \"real_and_bridge\", \"completed_models\": 6}",
+        "{\"section\": \"real_and_bridge\", \"completed_models\": 7}",
+        "{\"section\": \"real_and_bridge\", \"completed_models\": 8}",
+        "{\"section\": \"real_and_bridge\", \"completed_models\": 9}",
+        "{\"section\": \"real_and_bridge\", \"completed_models\": 10}",
+        "{\"section\": \"real_and_bridge\", \"completed_models\": 11}"
+      ]
+    },
+    {
+      "tool_chunk_id": "f45699",
+      "complete_log": false,
+      "lines": [
+        "{\"section\": \"finite_difference\", \"completed_models\": 6}",
+        "{\"section\": \"finite_difference\", \"completed_models\": 7}",
+        "{\"section\": \"finite_difference\", \"completed_models\": 8}",
+        "{\"section\": \"finite_difference\", \"completed_models\": 9}",
+        "{\"section\": \"finite_difference\", \"completed_models\": 10}",
+        "{\"section\": \"finite_difference\", \"completed_models\": 11}",
+        "{\"section\": \"finite_difference\", \"completed_models\": 12}",
+        "{\"completed\": true, \"science_passed\": true, \"passed\": true, \"artifact_capacity_admissible\": true, \"archive\": {\"filename\": \"vectorized_vjp_local_77edeaf.zip\", \"bytes\": 26059656, \"sha256\": \"5de87ce8181057cd5ce4cd4c39bfb90ebb64b75f398dba71dc30fe3f6d4a09c2\", \"fits_32MiB\": true, \"members\": 33}, \"total_wall_seconds\": 27.60452038499716}"
+      ]
+    }
+  ]
+}
