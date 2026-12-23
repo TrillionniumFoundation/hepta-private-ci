@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.wsp.development_safe_branch_union_audit.v2",
+  "source_pins": {
+    "/home/qian-qi/hepta-belief-joint-7b12-v1.verified/full_scientific_evidence/candidates/parent.f64le": {
+      "bytes": 1568,
+      "sha256": "f51f30195db1ed5d3fe5cc9903889ae67948ae2c33e58be3a71048ff49ee0033"
+    },
+    "/home/qian-qi/hepta-belief-joint-7b12-independent-review/belief_intervals.py": {
+      "bytes": 5427,
+      "sha256": "d508643e20be33c4650f199d58aa5cfe4ca147481ea1fbd7bb816ea8fdfce4f6"
+    },
+    "/home/qian-qi/hepta-belief-joint-7b12-v1.verified/full_scientific_evidence/development/constraint_rows_000.json.gz": {
+      "bytes": 237322,
+      "sha256": "98d2385c1ccfd47a029fcb60ed5c33bee3152ba10dc7f3ea30bb8e197edd2957"
+    },
+    "/home/qian-qi/hepta-belief-joint-7b12-v1.verified/full_scientific_evidence/development/fit_numeric_system.npz": {
+      "bytes": 397968,
+      "sha256": "d1e3352ca6cd9fae639d5e625819d8e62602e1a2383d1df7d6506dacd9324f96"
+    }
+  },
+  "phase": "exploratory development-only analysis; prior confirmation results already known",
+  "confirmation_records_read": 0,
+  "confirmation_feedback_used_for_fitting": 0,
+  "investigators_blind_to_prior_confirmation_results": false,
+  "full_model_forwards": 0,
+  "saved_feature_head_matvecs": 466,
+  "optimizer_steps": 0,
+  "solver_calls": 0,
+  "new_parameter_candidates": 0,
+  "training_runs": 0,
+  "new_confirmation_runs": 0,
+  "frozen_program_modified": false,
+  "counts": {
+    "rows": 466,
+    "teacher_changes_parent_action": 4,
+    "teacher_selected_interval_excludes_parent": 4,
+    "at_least_two_nonempty_safe_branches": 7,
+    "union_includes_saved_parent_probability": 466,
+    "selected_interval_reconstructed_exactly": 466,
+    "parent_head_probability_bit_matches_saved": 459,
+    "union_zero_float_logit_feasible": 268,
+    "union_zero_max_residual_above_1e_12": 0
+  },
+  "maximum_reconstructed_parent_probability_difference": 1.1102230246251565e-16,
+  "original_fixed_branch_at_zero": {
+    "positive_float_logit_constraints": 200,
+    "residual_above_1e_12": 4,
+    "maximum_float_logit_residual": 0.146965845813044,
+    "zero_teacher_abs_loss": 0.025215739407695732
+  },
+  "union_at_zero": {
+    "maximum_best_branch_float_logit_residual": 6.661338147750939e-16
+  },
+  "diagnostic_1e_12_is_not_an_acceptance_tolerance": true,
+  "numerical_MILP_feasibility_claimed": false,
+  "source_policy": "development constraint rows and numeric system, parent head, pinned frozen interval module only",
+  "recovery_note": "Read-only audit restored after shared scratch cleanup; original scientific run never repeated.",
+  "cpu_seconds": 0.040741605,
+  "wall_seconds": 0.04471248690970242,
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "numpy": "2.3.5",
+  "full_result_sha256": "580003efc3dd95c42299dac43e5b7a38d754e2447e23132871556584d36ee5d0"
+}
