@@ -274,6 +274,30 @@ $$
 
 first-passage 阈值 reset 应使用相应边界，不能自动替换为 Poisson 强度。连续状态、token、脉冲和预算可组成混合系统，但每类事件均需正确的状态更新及后向约定。
 
+**混合驱动的接口补全。** 仓内已有跳扩散推导 [R13] §4、§7，不能在使用熵风险扩展时只增加上面的线性跳生成元。有限活动、非补偿前向跳状态配合补偿后向方程时，应保留价值跳变量：
+
+$$
+dU=-f\,dt+Z^\top dW+\sum_jK_j\,d\widetilde N^j,\qquad
+K_j=V(R_j(S))-V(S).
+$$
+
+对固定风险参数、零额外价值折扣的熵确定性等价，相容 driver 为
+
+$$
+f=r-\frac{\kappa}{2}\|Z\|^2
+-\frac1\kappa\sum_j\lambda_j
+\left(e^{-\kappa K_j}-1+\kappa K_j\right).
+$$
+
+与非补偿前向生成元的线性跳项合并后，跳贡献为
+
+$$
+\frac1\kappa\sum_j\lambda_j
+\left(1-e^{-\kappa[V(R_j(S))-V(S)]}\right).
+$$
+
+这是承接既有 [R13] 的接口说明，不是本轮新理论。补偿前向记法需要同步修改漂移；无限活动情形需要额外可积性与补偿分析。固定时刻 token 抽样使用其实际有限分支 backup；首次到达 reset 使用边界。原仿射 NDU 不自动获得上述指数风险项，V1/V2 的固定线性目标也没有因此被改写。
+
 ## 9. 动态切换与 Merton 条件解
 
 **命题 2：独立运行时钟的切换规则。** 采用仿射 driver `f=r-delta V`，或固定 kappa 的扩展 `f=r-delta V-kappa*||Z||^2/2`；若漂移、费用和运行效用对 a 仿射，协方差为 `A0+sum_m a_m A_m`，可行域为 `a≥0,sum_m a_m≤1`，则固定价值导数后的 Hamiltonian 满足
@@ -507,7 +531,7 @@ encoder 初值、Hepta 局部动力学、全局递归 NDU 和动态 output portf
 
 ### 仓库固定快照与本轮源码
 
-以下 R1–R12 均指向已核对存在的 `c11481263abbf48c01b4b5ae5c928df5b2810f0b` 文件。历史研究和当前 main 不应互相代替；本轮源码以同目录的冻结协议和发布回执为准。
+以下 R1–R13 均指向已核对存在的 `c11481263abbf48c01b4b5ae5c928df5b2810f0b` 文件。历史研究和当前 main 不应互相代替；本轮源码以同目录的冻结协议和发布回执为准。
 
 - [R1]：原始仿射 NDU、偏好形成、熵扩展及参数梯度语义桥。
 - [R2]：Merton 资源控制、时间份额、二次 Hamiltonian、约束解和误差条件。
@@ -521,6 +545,7 @@ encoder 初值、Hepta 局部动力学、全局递归 NDU 和动态 output portf
 - [R10]：连续时间运行规划与不同时间单位的边界。
 - [R11]：稀疏 Hepta Neuron 执行、homeostasis 与 eligibility 的实际语义。
 - [R12]：塑性统计、调制和投影更新接口。
+- [R13]：已有联合完成条件、有限活动跳扩散 NDU、指数跳风险、有限误差传播与概率/路径参数梯度。
 - [METHOD.md](METHOD.md)、[fit_policy.py](fit_policy.py)、[numpy_model.py](numpy_model.py)、[runner.py](runner.py)、[PROTOCOL.json](PROTOCOL.json)：本轮冻结生成器 continuation 的实际目标、费用、拟合、状态转移和评价协议。
 
 ### 原始研究来源
@@ -558,3 +583,5 @@ encoder 初值、Hepta 局部动力学、全局递归 NDU 和动态 output portf
 [P8]: https://proceedings.iclr.cc/paper_files/paper/2024/hash/14f75513f0f1ca01de1e826b52e6b840-Abstract-Conference.html
 [P9]: https://proceedings.mlr.press/v267/han25g.html
 [P10]: https://proceedings.mlr.press/v306/yang26bk.html
+
+[R13]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c11481263abbf48c01b4b5ae5c928df5b2810f0b/research/ndu_completion_20261219/THEORY_ZH.md
