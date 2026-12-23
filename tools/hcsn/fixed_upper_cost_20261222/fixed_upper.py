@@ -155,17 +155,22 @@ class FixedUpperModel:
             if not math.isfinite(upper_gap):
                 raise ValueError("compatible boundary exceeds floating-point range")
         gap = brentq(lambda g: self.cost_excess_from_gap(g)-excess,
-                     0.0, upper_gap, xtol=5e-324, rtol=2e-15, maxiter=200)
+                     0.0, upper_gap, xtol=5e-324, rtol=4*math.ulp(1.0), maxiter=200)
         boundary = self.reset-gap
-        actual_gap = self.reset-boundary
-        if not boundary < self.reset:
-            raise ArithmeticError("cost has no representable boundary below reset")
-        residual = self.cost_excess_from_gap(actual_gap)-excess
         tolerance = 8*math.ulp(1.0)*abs(excess)+2*max(math.ulp(cost), math.ulp(minimum))
-        field = self.fields(boundary)
-        if max(abs(residual), abs(field.cost-cost)) > tolerance:
-            raise ArithmeticError("rounded physical boundary cannot represent the requested cost")
-        return BoundarySolution(boundary, actual_gap, 1 / field.cost_slope, residual)
+        candidates, left, right = [boundary], boundary, boundary
+        for _ in range(16):
+            left, right = math.nextafter(left, -math.inf), math.nextafter(right, math.inf)
+            candidates.extend((left, right))
+        for candidate in candidates:
+            actual_gap = self.reset-candidate
+            if not candidate < self.reset or not math.isfinite(actual_gap):
+                continue
+            residual = self.cost_excess_from_gap(actual_gap)-excess
+            field = self.fields(candidate)
+            if max(abs(residual), abs(field.cost-cost)) <= tolerance:
+                return BoundarySolution(candidate, actual_gap, 1 / field.cost_slope, residual)
+        raise ArithmeticError("rounded physical boundary cannot represent the requested cost")
 
 
 class _Fields:

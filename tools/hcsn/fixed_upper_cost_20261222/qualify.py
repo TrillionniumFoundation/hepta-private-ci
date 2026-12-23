@@ -225,6 +225,24 @@ class FixedUpperQualification(unittest.TestCase):
         symmetric = model.fields(-model.upper)
         self.assertEqual(symmetric.call_curvature(0), 0)
 
+    def test_ordinary_cost_against_independent_high_precision_equation(self):
+        model, cost = FixedUpperModel(), 0.01
+        solution = model.solve_cost(cost)
+        with mp.workdps(80):
+            delta = mp.exp(-mp.mpf(model.discount)*mp.mpf(model.delay))
+            def equation(boundary):
+                initial = oracle(model, boundary, boundary, raw=True)[2]
+                reset = oracle(model, boundary, model.reset, raw=True)[2]
+                return delta*reset-initial-mp.mpf(cost)
+            expected = mp.findroot(equation, (mp.mpf('0.04'), mp.mpf('0.05')))
+            residual = float(abs(equation(mp.mpf(solution.boundary))))
+            boundary_error = abs(solution.boundary-float(expected))
+        record('ordinary_cost_boundary_high_precision_error', boundary_error)
+        record('ordinary_cost_equation_high_precision_residual', residual)
+        self.assertLess(boundary_error, 2e-15)
+        self.assertLess(residual, 1e-15)
+        self.assertEqual(solution.reset_gap, model.reset-solution.boundary)
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()

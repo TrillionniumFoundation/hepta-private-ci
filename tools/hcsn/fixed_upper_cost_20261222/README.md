@@ -103,6 +103,13 @@ within that tolerance raises an error, even if the intermediate gap solve
 had zero residual. This prevents reporting a different physical policy as an
 exact inverse. There is no universal floating-point conditioning guarantee.
 
+The bracketed solve uses the minimum legal relative tolerance, `4*eps`.
+If its rounded physical boundary fails the unchanged acceptance rule, the
+solver checks at most 16 neighboring representable boundaries on each side,
+in increasing ULP distance. Every candidate must satisfy both original cost
+checks. This resolves the ordinary default-parameter `K=0.01` rounding case
+without accepting the unrepresentable `R=1e16,H=R+2,K=Kmin+1` case.
+
 ## Reproduction and observed results
 
 Requirements: Python 3, NumPy, SciPy, and mpmath. Run from this repository:
@@ -112,7 +119,7 @@ python tools/hcsn/fixed_upper_cost_20261222/qualify.py \
   --output tools/hcsn/fixed_upper_cost_20261222/LOCAL_QUALIFICATION.json
 ```
 
-The retained local receipt records eight passing test groups. It covers the
+The retained local receipt records nine passing test groups. It covers the
 original formulas at 80 decimal digits, independent numerical boundary-value
 solutions, physical-coordinate shape differences, cost and inverse
 differences, endpoint rules, admissible cost ranges, and large-cost limits.
@@ -127,13 +134,15 @@ scaled coefficients or near-boundary series.
 | Call error against independent ODE boundary-value solution | 6.80e-13 |
 | Lower curvature error against that ODE solution | 7.57e-13 |
 | Cost derivative discrepancy against finite differences, scaled | 1.98e-9 |
-| Inverse derivative relative discrepancy against finite differences | 6.78e-11 |
+| Inverse derivative relative discrepancy against finite differences | 6.19e-11 |
 | Inverse reset-gap error, scaled | 1.78e-16 |
 | Large-cost inverse asymptote error, scaled | 9.09e-17 |
-| Normalized Call cost derivative, away from contact | 1.20e-10 |
-| Risk cost derivative, away from contact | 3.17e-11 |
+| Normalized Call cost derivative, away from contact | 4.21e-11 |
+| Risk cost derivative, away from contact | 7.79e-11 |
 | Three cancellation regression cases, relative error against independent oracle | 0 at binary64 output |
 | Physical reset value at cost `1e20`, against large-cost limit | 2.22e-16 |
+| Boundary at `K=0.01`, against an independent high-precision root | 4.16e-17 |
+| Original high-precision matching-equation residual at `K=0.01` | 1.38e-17 |
 
 At contact the features are C1 and piecewise C2. Their central finite
 differences have first-order truncation bias: the observed maximum scaled
@@ -146,7 +155,7 @@ The field comparisons use drift values `-5,-0.5,0,0.7,5`, reset gaps from
 `1e-10` to `1000`, and a small-discount/short-delay case. Inverse checks include
 gaps from `1e-12` to `1e6`, and costs up to `1e8`. Scale means division by
 `1+abs(reference)`, except the documented gap scaling by `max(1,gap)` and
-the inverse-derivative relative product. The receipt's subsecond duration is
+the inverse-derivative relative product. The receipt's elapsed time is
 the duration of these scalar checks, not a neural-network training benchmark.
 
 The additional regression cases came from independent adversarial review.
@@ -164,6 +173,9 @@ Finally, `mu=1e200,R=-1,H=0,b=-2` resolves `V(H)=-6.25e-202`, as separately
 checked from the original formulas at 800 and 1000 decimal digits. This
 regression prevents low-precision cancellation to zero from masquerading as
 precision convergence.
+The `K=0.01` follow-up also compares the returned boundary with an independent
+80-digit root of the original value-matching equation, preserving the exact
+predeclared positive-cost range used by the explanatory figure.
 
 ## Integration scope
 
