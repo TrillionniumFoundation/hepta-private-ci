@@ -1,0 +1,63 @@
+{
+  "binary64": {
+    "damping_hex": "0x1.999999999999ap-4",
+    "dt_hex": "0x1.999999999999ap-4",
+    "epsilon_hex": "0x1.999999999999ap-4",
+    "gamma_hex": "0x1.0000000000000p+0",
+    "h_hex": "0x1.999999999999ap-5",
+    "substeps": 2
+  },
+  "bridge_sha256": "83af33e9b6bab95ea561d251c76ac47d0a5553f47ee8a477f52550df657c0e60",
+  "checker_sha256": "f15aae0d1bd5b0a1219cee17854532e9152592d982f608716c1a6d6c682662e6",
+  "checks": {
+    "alpha_upper_valid": true,
+    "asymptotic_gain_upper_valid": true,
+    "epsilon_root_upper_valid": true,
+    "forcing_coefficient_upper_valid": true,
+    "normal_linear_part": true,
+    "strict_linear_step_contraction": true
+  },
+  "dataset_rows_read": 0,
+  "decimal_display_only": {
+    "q": "0.99501247920310997199652146891344679294354941022838",
+    "q_squared": "0.99004983376991935453301247304500799505955180871568"
+  },
+  "document_sha256": "551875942ac5266fa6b376c8d0ac86e93136d63caa746f2b3a661d898bce8f8d",
+  "exact_rationals": {
+    "alpha_squared": {
+      "denominator": "6739986666787659948666753771754907668409286105635143120275902562304",
+      "numerator": "1853496333366606803906113570437093302203064003492715667520192145"
+    },
+    "beta_bound": {
+      "denominator": "281474976710656000000000000000000000000",
+      "numerator": "4487621953480261074729969058740202231"
+    },
+    "gain_bound": {
+      "denominator": "4987",
+      "numerator": "15944"
+    },
+    "q_squared": {
+      "denominator": "132073632783916311588084946229129151629711831509030380531990177256668475639181214868604313971914296973668598748314282169720586889875671384312634744615734894227096670999751271042182879419106610263256058227052797101037007073187890434709599224691759119122384645224434499584",
+      "numerator": "130759478183105715477582427646117849480723008700923192142320328828492299258252705574123855497080456172499810875418156793722076857573605569267776852791486226268785051278240590958729086356299212030126204070852638524150633156907506952224423851559094272463716559742618549369"
+    }
+  },
+  "manifest_sha256": "edfb67fc7b4cf6bda9b4e30ed5688f732ddafd87e7d12c00e021329431a2ac98",
+  "parameter_updates": 0,
+  "passed": true,
+  "rational_upper_constants": {
+    "alpha": "2073/125000",
+    "beta": "1993/125000",
+    "gain": "3197113/1000000",
+    "q": "995013/1000000",
+    "sqrt_epsilon": "79057/250000"
+  },
+  "schema": "hepta.ndu.hcsn-bridge.discrete-state-bound.v1",
+  "scope": "Exact comparisons for the real-arithmetic RK4 map with frozen binary64 coefficients; not a full nonlinear contraction, floating-point rounding-error proof, interior/Hopf guarantee, or gradient bound.",
+  "source_ref": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+  "source_sha256": {
+    "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+    "fixed_upper_phase_20261222/phase.py": "7d275ca50c91f4e42291e4e054ec260c218c1afb223a1efe756faf95c3e0dc00",
+    "fixed_upper_phase_network_20261222/network.py": "bf34cde28e1350e6a30cc4b24cfa3ba1f8d418f29ec6be223c89bb87260b0b0f"
+  },
+  "trajectories_integrated": 0
+}
