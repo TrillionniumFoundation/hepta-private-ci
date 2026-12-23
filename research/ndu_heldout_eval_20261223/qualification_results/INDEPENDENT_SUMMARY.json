@@ -1,0 +1,150 @@
+{
+  "actual_eval_CLI_integration_qualified": false,
+  "case_count": 20,
+  "expected_rejection_count": 14,
+  "failure_count": 0,
+  "frozen_scientific_sources_imported": false,
+  "input_identity_unchanged": true,
+  "manifest_rows": {
+    "child": 135,
+    "outer": 199
+  },
+  "namespace": {
+    "child_members": 136,
+    "members": 200,
+    "no_extra_files": true
+  },
+  "original_namespace": {
+    "bytes": 514238,
+    "members": 200,
+    "raw_bytes": 1657465,
+    "sha256": "1558fef79dce0052eef6511f1a2dd212a46c0121c5e3edc33e3492226c340f8a"
+  },
+  "passed": true,
+  "pins": {
+    "archive": "1558fef79dce0052eef6511f1a2dd212a46c0121c5e3edc33e3492226c340f8a",
+    "candidate": "7de56ac97dd367861ee1477b0433e10d7abd2e954b25c17333423be1d7655aab",
+    "controller": "67e6ebea2f4b1e11f41e1cd09eb92ff98df684a19ad2623fe970a3511ddbf16e",
+    "environment": "363983cdb8f71767404cfc86a5d59cfaf5dbe9c68dd19ee2c5e0dd01df7b7821",
+    "outer": "2ce6451687c8dea7a22e2c5383ce288bd7a5b80104cc88e16a9b9e96237c6547",
+    "runtime": "8560d4259860911970862e7c71d3d2feb3fcafa49b1e290ad9d9f45e81a55bf7"
+  },
+  "positive_cases": {
+    "complete_35_source_readback": {
+      "all_bytes_hash_checked": true,
+      "files": 35
+    },
+    "constant_exact_law": {
+      "G": [
+        "7",
+        "16"
+      ],
+      "all_summary_fields_equal": true,
+      "leaves": 73,
+      "mass": 1024,
+      "reward": [
+        "9",
+        "32"
+      ]
+    },
+    "empty_text_completion": {
+      "G": [
+        "9",
+        "32"
+      ],
+      "all_summary_fields_equal": true,
+      "leaves": 73,
+      "mass": 1024,
+      "reward": [
+        "1",
+        "8"
+      ]
+    },
+    "joint_min_before_expectation": {
+      "G": [
+        "3",
+        "8"
+      ],
+      "all_summary_fields_equal": true,
+      "leaves": 73,
+      "mass": 1024,
+      "reward": [
+        "7",
+        "32"
+      ]
+    },
+    "native_input_zip_format": {
+      "bytes": 998,
+      "format_only": true,
+      "members": 7,
+      "sha256": "490526b179abb0ced0307e999c37c59e8167e478d937fab298f00a4e953bb2d3"
+    },
+    "negative_paired_ce_interval": {
+      "quantization_expansion_each_side": "1/4294967296",
+      "quantized_interval": [
+        [
+          "-5",
+          "6"
+        ],
+        [
+          "-13",
+          "20"
+        ]
+      ],
+      "statistical_confidence_interval": false,
+      "unquantized_interval": [
+        [
+          "-10737418243",
+          "12884901888"
+        ],
+        [
+          "-13958643707",
+          "21474836480"
+        ]
+      ]
+    }
+  },
+  "posthoc_checker_authored_after_original_result": true,
+  "qualifier_or_model_or_candidate_executed": false,
+  "rejection_ids": [
+    "reject_wrong_mass",
+    "reject_boolean_count",
+    "reject_wrong_q32",
+    "reject_wrong_modality_order",
+    "reject_old_training_mode",
+    "reject_extra_configuration",
+    "reject_private_total_over_8MiB",
+    "reject_unsorted_private_names",
+    "reject_boolean_file_bytes",
+    "reject_nonmatching_original_checkpoint",
+    "reject_preexisting_ML_module",
+    "reject_boolean_native_exit",
+    "reject_failed_zero_native_exit",
+    "reject_mutated_source_original"
+  ],
+  "schema": "heldout-stdlib-qualification-independent-original-audit-v1",
+  "source_identity": {
+    "candidate_files": 20,
+    "current_all_original_source_bytes_match": true,
+    "environment_metadata_files": 1,
+    "files": 56,
+    "original_before_after_identical": true,
+    "raw_bytes": 480583,
+    "runtime_files": 35
+  },
+  "termination": {
+    "ML_or_model_executed": false,
+    "actual_eval_CLI_qualified": false,
+    "actual_native_exit": 0,
+    "child_exit": 0,
+    "child_seconds": 0.26585815590806305,
+    "cleanup_seconds": 10,
+    "control_before_pack_seconds": 0.3419887628406286,
+    "original_controller_python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "pack_seconds": 0.0670744339004159,
+    "prior_environment_metadata_imported_or_requalified": false,
+    "requested_child_seconds": 120,
+    "status_API_does_not_independently_echo_request_key": true
+  },
+  "wall_seconds": 0.166420407127589
+}

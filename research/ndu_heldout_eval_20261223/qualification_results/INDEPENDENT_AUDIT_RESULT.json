@@ -1,0 +1,827 @@
+{
+  "actual_eval_CLI_integration_qualified": false,
+  "case_count": 20,
+  "expected_rejection_count": 14,
+  "expected_rejections": [
+    {
+      "id": "reject_wrong_mass",
+      "input_originals_retained": true,
+      "message": "Complete exact law mass",
+      "original_record": {
+        "bytes": 1515,
+        "sha256": "8a21bfee365f5517cbc113f30a1414460a2dae8780a722f1184b56cd4e4fe606"
+      },
+      "traceback_identity": {
+        "bytes": 1317,
+        "sha256": "504eb254d1d0fc4bc43192cacd52a08df4dbfbe6795de3322c0332f8dbd2bd14"
+      }
+    },
+    {
+      "id": "reject_boolean_count",
+      "input_originals_retained": true,
+      "message": "Exact original count/depth",
+      "original_record": {
+        "bytes": 1589,
+        "sha256": "a085818af7d0af07a41e7e5d59cef3dce6f35a3ce9e38707d2251bb23bff1fc0"
+      },
+      "traceback_identity": {
+        "bytes": 1380,
+        "sha256": "1f5f4240f549f2cde8a938c63ecb07efa0eeef98a3206f4b95550a996dd1a10e"
+      }
+    },
+    {
+      "id": "reject_wrong_q32",
+      "input_originals_retained": true,
+      "message": "Original nearest-even Q32",
+      "original_record": {
+        "bytes": 1580,
+        "sha256": "5cd192c3d859901a6e120ae4e541055f96417bca6d5a3ae93b47a4c8086ee7cc"
+      },
+      "traceback_identity": {
+        "bytes": 1377,
+        "sha256": "51a6702baf46717cdb178a2010bb0fcb47341396785e1b7d637ab0b4215f0314"
+      }
+    },
+    {
+      "id": "reject_wrong_modality_order",
+      "input_originals_retained": true,
+      "message": "Terminal modality order",
+      "original_record": {
+        "bytes": 1505,
+        "sha256": "f064bb2b43b94b7c4593595c8cae211edb71adaeccc30ec9de6c1ce91767164a"
+      },
+      "traceback_identity": {
+        "bytes": 1297,
+        "sha256": "b8ce430ca44872325e300d9ba3bbefea044b623df48eab1a986100cdfacc2cf9"
+      }
+    },
+    {
+      "id": "reject_old_training_mode",
+      "input_originals_retained": true,
+      "message": "Exact explicitly versioned fixed-pair eval configuration required",
+      "original_record": {
+        "bytes": 1324,
+        "sha256": "277f97e58f6c3d8253fac059b1dd30c0d1ad6213964e00abbe2148a9ffc36825"
+      },
+      "traceback_identity": {
+        "bytes": 1079,
+        "sha256": "f3e1e18e78d85fa7bbb46b075fef329ae431474ed19ae6c86d5568213be6b1e2"
+      }
+    },
+    {
+      "id": "reject_extra_configuration",
+      "input_originals_retained": true,
+      "message": "Exact explicitly versioned fixed-pair eval configuration required",
+      "original_record": {
+        "bytes": 1326,
+        "sha256": "93dfa2c7ab279febee90f3e669bb4026fe54034323fdef5dd4c269704eb1d122"
+      },
+      "traceback_identity": {
+        "bytes": 1079,
+        "sha256": "f3e1e18e78d85fa7bbb46b075fef329ae431474ed19ae6c86d5568213be6b1e2"
+      }
+    },
+    {
+      "id": "reject_private_total_over_8MiB",
+      "input_originals_retained": true,
+      "message": "Declared private input namespace/real byte total differs",
+      "original_record": {
+        "bytes": 1326,
+        "sha256": "616dad36c76e1bc6f0dae6896bb9b8707fc8bc5edf66deb42f17182b95568768"
+      },
+      "traceback_identity": {
+        "bytes": 1062,
+        "sha256": "16f33596780c8d53bc3646e39a43d33f150a6747a0ca7b0205664e9b4669f4ae"
+      }
+    },
+    {
+      "id": "reject_unsorted_private_names",
+      "input_originals_retained": true,
+      "message": "Declared private input namespace/real byte total differs",
+      "original_record": {
+        "bytes": 1325,
+        "sha256": "1b14ddaa97161398e2c12e37ce86bfeba7f46a83350d61f08d6211c83def7ddb"
+      },
+      "traceback_identity": {
+        "bytes": 1062,
+        "sha256": "16f33596780c8d53bc3646e39a43d33f150a6747a0ca7b0205664e9b4669f4ae"
+      }
+    },
+    {
+      "id": "reject_boolean_file_bytes",
+      "input_originals_retained": true,
+      "message": "Exact unique private file descriptors required",
+      "original_record": {
+        "bytes": 1279,
+        "sha256": "9f3b8155c0ab6aaede7aeb5fbd59653a175a78bcfd6d4a28e6d60ed155a1d32a"
+      },
+      "traceback_identity": {
+        "bytes": 1041,
+        "sha256": "ae0194f0c8578277dab00d90e1882f6774a425ebff14010244333bbea8f9c61f"
+      }
+    },
+    {
+      "id": "reject_nonmatching_original_checkpoint",
+      "input_originals_retained": true,
+      "message": "Exact initial/span byte extent",
+      "original_record": {
+        "bytes": 1354,
+        "sha256": "3dc449298052d0afade68c0b0bcdd197da1f7ad345cd4c309c636076d9dcc8d0"
+      },
+      "traceback_identity": {
+        "bytes": 1126,
+        "sha256": "a1998479496b3726cdd5aa90eb835087445a8531cca129b284ece3793ceb3f33"
+      }
+    },
+    {
+      "id": "reject_preexisting_ML_module",
+      "input_originals_retained": true,
+      "message": "Complete checkpoint reconstruction must precede all ML/dependency imports",
+      "original_record": {
+        "bytes": 1093,
+        "sha256": "98f5d635905e2e7ababd993bee5547666151878385a96c3d8ede951adb8a256e"
+      },
+      "traceback_identity": {
+        "bytes": 794,
+        "sha256": "651ea0a789d44f52ec8259fc0e81e70f66044ba300a80fa4d2a9f2a3bf566458"
+      }
+    },
+    {
+      "id": "reject_boolean_native_exit",
+      "input_originals_retained": true,
+      "message": "Bounded terminal identity and stopped group required",
+      "original_record": {
+        "bytes": 1376,
+        "sha256": "e0690a5e58f5fdda053ff954ba39d2939c6c9b46aeec7a6c75f38d39c8603bc5"
+      },
+      "traceback_identity": {
+        "bytes": 1116,
+        "sha256": "21f8ff2bec3602fd4fe5e42decaa8b127cb489bdb039686e2b7ff4728382ddc2"
+      }
+    },
+    {
+      "id": "reject_failed_zero_native_exit",
+      "input_originals_retained": true,
+      "message": "Bounded terminal identity and stopped group required",
+      "original_record": {
+        "bytes": 1374,
+        "sha256": "d77eb81f1aaf7663939b24f7eacb1c476085b0761c970f351b3661e430346e81"
+      },
+      "traceback_identity": {
+        "bytes": 1110,
+        "sha256": "bf5fe4e753f31e7e4d9c941c76e42d2fa5b54744eaa779294f441384107c68b1"
+      }
+    },
+    {
+      "id": "reject_mutated_source_original",
+      "input_originals_retained": true,
+      "message": "Assembled source byte identity differs",
+      "original_record": {
+        "bytes": 960,
+        "sha256": "fce89e80a9622ed0a9e25afabc7b9ca825f0e2861f4c92c2b6b57d53e8b27367"
+      },
+      "traceback_identity": {
+        "bytes": 729,
+        "sha256": "8fc07a131edc4911abd2fe2563542cc09f6e285762c3928d2e5a482549ca8b03"
+      }
+    }
+  ],
+  "failures": [],
+  "frozen_scientific_sources_imported": false,
+  "input_after": {
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/AUDIT_HELDOUT_STDLIB_ORIGINALS_V1.py": {
+      "bytes": 33189,
+      "sha256": "99afed0acca75aacec6cc4e6b1daf4114634eb84298a02bb56ea05cf5cd8721c"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_environment_metadata_v1/QUALIFIED_ENVIRONMENT_FROM_ENTRY.private.json": {
+      "bytes": 732,
+      "sha256": "363983cdb8f71767404cfc86a5d59cfaf5dbe9c68dd19ee2c5e0dd01df7b7821"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_eval_once_control_v2/CONTROL_PROTOCOL.json": {
+      "bytes": 2085,
+      "sha256": "9c8841ff2276246624d0b1b7fe9b6c5b32f5c1aae1da44cf22b17b00db998260"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_eval_once_control_v2/OPERATOR_ARGV.private.json": {
+      "bytes": 1186,
+      "sha256": "2f38b12f59d472ac5b6e14ccb7d90d1c7c27034466089fed0349326310d118a8"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_eval_once_control_v2/SOURCE_MANIFEST.json": {
+      "bytes": 529,
+      "sha256": "2ce6451687c8dea7a22e2c5383ce288bd7a5b80104cc88e16a9b9e96237c6547"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_eval_once_control_v2/run_stdlib_qualification_once.py": {
+      "bytes": 15015,
+      "sha256": "67e6ebea2f4b1e11f41e1cd09eb92ff98df684a19ad2623fe970a3511ddbf16e"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/CANDIDATE_SOURCE_MANIFEST.json": {
+      "bytes": 3106,
+      "sha256": "7de56ac97dd367861ee1477b0433e10d7abd2e954b25c17333423be1d7655aab"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/HELDOUT_EVAL_PROTOCOL.json": {
+      "bytes": 13021,
+      "sha256": "e2f97a3828790577a0582b01dd86794a4ffcadc3ad99e41c5ec70c4ff1ffd75f"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/IMPLEMENTATION_PLAN_ZH.md": {
+      "bytes": 9331,
+      "sha256": "6bf322cba219478ea30fe2a68b9e7408176ed2235bd2323b07a0050de6b3a85f"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/SYNTHETIC_PROTOCOL.json": {
+      "bytes": 3414,
+      "sha256": "73207c2a91e096f8ec2146d491c002ecb70637eb2b447c4a487fa5a4d89c6374"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/SYNTHETIC_SCOPE_ZH.md": {
+      "bytes": 2239,
+      "sha256": "1f2e485d0b0998a34da3332cdfa1042d2d1389346a455bfd7fbccd01e6140dca"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/artifact_gate.py": {
+      "bytes": 20881,
+      "sha256": "56dec2f0722f5a006d4f163aa71187aa40ee0536e5e8b28c8a4de7e43fc90f00"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/bank_archive.py": {
+      "bytes": 9221,
+      "sha256": "1a57f9e92748132f3cd0a934d4e05cdcdc8bf44b30a0aa96e2da1231a0e92363"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/build_eval_candidate.py": {
+      "bytes": 15084,
+      "sha256": "8cc4b807913a8c0b67c6674cf4bc020e9b2f14ec0bb7640a7c9b0635d0c3d24a"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/cloud_contract.py": {
+      "bytes": 11793,
+      "sha256": "0384576ef536f1ca32d40564942bf5129fa619cf6e17144437dc8b6604e34a2b"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/cloud_runner.py": {
+      "bytes": 15140,
+      "sha256": "efcfe8d91103fbe681d3dc45c5f9f57dad8c834bc17bb6e60ce5d54f261229c1"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/eval_binding.py": {
+      "bytes": 5151,
+      "sha256": "e04123ed806666fd1de2d1bda024af407f59230fb9f8a15a9d46604ca1d90323"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/eval_identity.py": {
+      "bytes": 7909,
+      "sha256": "2dcbdb1e6d2402752e6d632c8feaca63ceb9f25f0f689fdd316064b7dea8bb94"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/heldout_checkpoints.py": {
+      "bytes": 8338,
+      "sha256": "3d3134ff556e40b4df0bbef23432ec1f1e8ae991997912ab45afc4163eacc4cc"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/heldout_store.py": {
+      "bytes": 1236,
+      "sha256": "a05d533da7990f2c554db8f705a799bbc340eb110fe1e6d13ecaf5c92a53e84d"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/heldout_summary.py": {
+      "bytes": 11064,
+      "sha256": "292279de3b9edf31d92df2dac54f7445acb171ef8723c70b7dc965b9c9c5d16e"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/heldout_worker.py": {
+      "bytes": 6046,
+      "sha256": "f1461185a5859211d3456e3406c91fe9f09e4224885447f005acfbeee1bd55ea"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/pack_fixed_checkpoints.py": {
+      "bytes": 6972,
+      "sha256": "506c79abd376400d552e0ac6017da191154c9354370d7758784e87418d8de553"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/qualify_stdlib.py": {
+      "bytes": 18982,
+      "sha256": "ad351bbc4fcbf224f7497763a7b3f3a196ed01d296e14708096f711445e7207f"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/source_assembly.py": {
+      "bytes": 10062,
+      "sha256": "fde50e932fbfc9810afecd8dc781a9f67c9940b10519725f67d972a305ecbd26"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/zip_volumes.py": {
+      "bytes": 9144,
+      "sha256": "0e4f2d9ed88ebe7882de0ace51929a3152ed50fb21c0cc4ff9b25f94aa71adad"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/adapter/CORE_SOURCE_SNAPSHOT.json": {
+      "bytes": 3442,
+      "sha256": "cae065951c9e915448a5077bee0fd6491c6d45ccbf73d6da6e1ddb9327d55a64"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/adapter/bank_archive.py": {
+      "bytes": 9221,
+      "sha256": "1a57f9e92748132f3cd0a934d4e05cdcdc8bf44b30a0aa96e2da1231a0e92363"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/adapter/cloud_contract.py": {
+      "bytes": 11793,
+      "sha256": "0384576ef536f1ca32d40564942bf5129fa619cf6e17144437dc8b6604e34a2b"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/adapter/cloud_runner.py": {
+      "bytes": 15140,
+      "sha256": "efcfe8d91103fbe681d3dc45c5f9f57dad8c834bc17bb6e60ce5d54f261229c1"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/adapter/eval_binding.py": {
+      "bytes": 5151,
+      "sha256": "e04123ed806666fd1de2d1bda024af407f59230fb9f8a15a9d46604ca1d90323"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/adapter/eval_identity.py": {
+      "bytes": 7909,
+      "sha256": "2dcbdb1e6d2402752e6d632c8feaca63ceb9f25f0f689fdd316064b7dea8bb94"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/adapter/heldout_checkpoints.py": {
+      "bytes": 8338,
+      "sha256": "3d3134ff556e40b4df0bbef23432ec1f1e8ae991997912ab45afc4163eacc4cc"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/adapter/zip_volumes.py": {
+      "bytes": 9144,
+      "sha256": "0e4f2d9ed88ebe7882de0ace51929a3152ed50fb21c0cc4ff9b25f94aa71adad"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/SOURCE_MANIFEST.json": {
+      "bytes": 2704,
+      "sha256": "2e738f3ed27cb6dc3b4cf260b426dc8675ff5bf46fd65b3f562581d97d85f937"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/bank_input.py": {
+      "bytes": 5337,
+      "sha256": "acd3643b38d58f0e63c1096e261e32daf526a2edeacf82cb245c2c6a25d5efdd"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/model_bridge.py": {
+      "bytes": 9936,
+      "sha256": "af7bae61a46344f54606789db6d7ccc3433416bc6a912a514eecd5d5ff6f7b1f"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/output_store.py": {
+      "bytes": 3159,
+      "sha256": "533ff069dc6d2c7209c9a859ce28ae90daf2bbbb71c1655627f145fdbdc7bd18"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/phase/SOURCE_MANIFEST.json": {
+      "bytes": 994,
+      "sha256": "edfb67fc7b4cf6bda9b4e30ed5688f732ddafd87e7d12c00e021329431a2ac98"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/phase/backward.py": {
+      "bytes": 10964,
+      "sha256": "245fa337bdc120ebe2c7811a54f74f947e0ff5e24c1b29248e9c7f493ed2cbe9"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/phase/bridge.py": {
+      "bytes": 9537,
+      "sha256": "83af33e9b6bab95ea561d251c76ac47d0a5553f47ee8a477f52550df657c0e60"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/phase/phase_initial.py": {
+      "bytes": 5966,
+      "sha256": "3413900c3d637dbe55834f1e52e85d304979e1a9ada99dd0c60e4f151fb538f8"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/phase/source_loader.py": {
+      "bytes": 1980,
+      "sha256": "45596f5fd6f026bc526d81472cdf2b42a51ffc75196f773030be8e6857a09be8"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/phase/vectorized.py": {
+      "bytes": 11530,
+      "sha256": "378a9f94a29cb8618bd53f92016384bb102c25018d90bc97297e221d168b95ef"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/reference/fixed_upper_cost_20261222/fixed_upper.py": {
+      "bytes": 15492,
+      "sha256": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/reference/fixed_upper_phase_20261222/phase.py": {
+      "bytes": 7984,
+      "sha256": "7d275ca50c91f4e42291e4e054ec260c218c1afb223a1efe756faf95c3e0dc00"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/reference/fixed_upper_phase_network_20261222/network.py": {
+      "bytes": 13543,
+      "sha256": "bf34cde28e1350e6a30cc4b24cfa3ba1f8d418f29ec6be223c89bb87260b0b0f"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/run_worker.py": {
+      "bytes": 12676,
+      "sha256": "f6e4c5eab2e8090b0318b72c1a683664b93b02a32547f1438b99ffdc58f59e8c"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/source_bootstrap.py": {
+      "bytes": 6637,
+      "sha256": "756ede0a8b91c1bd61a0be31dedac5561fd23ed63a2537e46ba37ea6b8c59d09"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/tree_records.py": {
+      "bytes": 4846,
+      "sha256": "a76da8f7f619012b0fc3df168e660fa1cc2ba7e11cf27bc6464045ba6208b3f9"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/upstream/SOURCE_MANIFEST.json": {
+      "bytes": 1213,
+      "sha256": "26a11676201a90b53355bdba0ddf482b7f5032b39b540760e7e8a5939a87aea1"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/upstream/empirical_entropic_interval.py": {
+      "bytes": 8862,
+      "sha256": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/upstream/neural_media_codecs.py": {
+      "bytes": 7793,
+      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/upstream/neural_media_model.py": {
+      "bytes": 9560,
+      "sha256": "54501976bc57e7fa046dc2f57297f57abee4628d1e1d06222a467f1fe04df48c"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/upstream/neural_media_tree.py": {
+      "bytes": 11638,
+      "sha256": "ebd7b5d8df3e2daac3e181d63a7bb745ea4aa40d35597388a81890daf4025179"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/upstream/neural_media_worker.py": {
+      "bytes": 23109,
+      "sha256": "f599aed6e3ebc1e331f2180c7048fcbe8b158128d8a650548b641b8187349a1f"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/heldout/HELDOUT_EVAL_PROTOCOL.json": {
+      "bytes": 13021,
+      "sha256": "e2f97a3828790577a0582b01dd86794a4ffcadc3ad99e41c5ec70c4ff1ffd75f"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/heldout/HELDOUT_SOURCE_MANIFEST.json": {
+      "bytes": 4752,
+      "sha256": "8560d4259860911970862e7c71d3d2feb3fcafa49b1e290ad9d9f45e81a55bf7"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/heldout/heldout_store.py": {
+      "bytes": 1236,
+      "sha256": "a05d533da7990f2c554db8f705a799bbc340eb110fe1e6d13ecaf5c92a53e84d"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/heldout/heldout_summary.py": {
+      "bytes": 11064,
+      "sha256": "292279de3b9edf31d92df2dac54f7445acb171ef8723c70b7dc965b9c9c5d16e"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/heldout/heldout_worker.py": {
+      "bytes": 6046,
+      "sha256": "f1461185a5859211d3456e3406c91fe9f09e4224885447f005acfbeee1bd55ea"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/heldout_eval_stdlib_qualification_first_v1.originals.zip": {
+      "bytes": 514238,
+      "sha256": "1558fef79dce0052eef6511f1a2dd212a46c0121c5e3edc33e3492226c340f8a"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/heldout_eval_stdlib_qualification_first_v1.originals.zip.receipt.json": {
+      "bytes": 282,
+      "sha256": "149a6dccc098ae95b734ebb4e5047a04d69f4e236a7065eedaef6b5be772c65f"
+    }
+  },
+  "input_before": {
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/AUDIT_HELDOUT_STDLIB_ORIGINALS_V1.py": {
+      "bytes": 33189,
+      "sha256": "99afed0acca75aacec6cc4e6b1daf4114634eb84298a02bb56ea05cf5cd8721c"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_environment_metadata_v1/QUALIFIED_ENVIRONMENT_FROM_ENTRY.private.json": {
+      "bytes": 732,
+      "sha256": "363983cdb8f71767404cfc86a5d59cfaf5dbe9c68dd19ee2c5e0dd01df7b7821"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_eval_once_control_v2/CONTROL_PROTOCOL.json": {
+      "bytes": 2085,
+      "sha256": "9c8841ff2276246624d0b1b7fe9b6c5b32f5c1aae1da44cf22b17b00db998260"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_eval_once_control_v2/OPERATOR_ARGV.private.json": {
+      "bytes": 1186,
+      "sha256": "2f38b12f59d472ac5b6e14ccb7d90d1c7c27034466089fed0349326310d118a8"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_eval_once_control_v2/SOURCE_MANIFEST.json": {
+      "bytes": 529,
+      "sha256": "2ce6451687c8dea7a22e2c5383ce288bd7a5b80104cc88e16a9b9e96237c6547"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_eval_once_control_v2/run_stdlib_qualification_once.py": {
+      "bytes": 15015,
+      "sha256": "67e6ebea2f4b1e11f41e1cd09eb92ff98df684a19ad2623fe970a3511ddbf16e"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/CANDIDATE_SOURCE_MANIFEST.json": {
+      "bytes": 3106,
+      "sha256": "7de56ac97dd367861ee1477b0433e10d7abd2e954b25c17333423be1d7655aab"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/HELDOUT_EVAL_PROTOCOL.json": {
+      "bytes": 13021,
+      "sha256": "e2f97a3828790577a0582b01dd86794a4ffcadc3ad99e41c5ec70c4ff1ffd75f"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/IMPLEMENTATION_PLAN_ZH.md": {
+      "bytes": 9331,
+      "sha256": "6bf322cba219478ea30fe2a68b9e7408176ed2235bd2323b07a0050de6b3a85f"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/SYNTHETIC_PROTOCOL.json": {
+      "bytes": 3414,
+      "sha256": "73207c2a91e096f8ec2146d491c002ecb70637eb2b447c4a487fa5a4d89c6374"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/SYNTHETIC_SCOPE_ZH.md": {
+      "bytes": 2239,
+      "sha256": "1f2e485d0b0998a34da3332cdfa1042d2d1389346a455bfd7fbccd01e6140dca"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/artifact_gate.py": {
+      "bytes": 20881,
+      "sha256": "56dec2f0722f5a006d4f163aa71187aa40ee0536e5e8b28c8a4de7e43fc90f00"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/bank_archive.py": {
+      "bytes": 9221,
+      "sha256": "1a57f9e92748132f3cd0a934d4e05cdcdc8bf44b30a0aa96e2da1231a0e92363"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/build_eval_candidate.py": {
+      "bytes": 15084,
+      "sha256": "8cc4b807913a8c0b67c6674cf4bc020e9b2f14ec0bb7640a7c9b0635d0c3d24a"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/cloud_contract.py": {
+      "bytes": 11793,
+      "sha256": "0384576ef536f1ca32d40564942bf5129fa619cf6e17144437dc8b6604e34a2b"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/cloud_runner.py": {
+      "bytes": 15140,
+      "sha256": "efcfe8d91103fbe681d3dc45c5f9f57dad8c834bc17bb6e60ce5d54f261229c1"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/eval_binding.py": {
+      "bytes": 5151,
+      "sha256": "e04123ed806666fd1de2d1bda024af407f59230fb9f8a15a9d46604ca1d90323"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/eval_identity.py": {
+      "bytes": 7909,
+      "sha256": "2dcbdb1e6d2402752e6d632c8feaca63ceb9f25f0f689fdd316064b7dea8bb94"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/heldout_checkpoints.py": {
+      "bytes": 8338,
+      "sha256": "3d3134ff556e40b4df0bbef23432ec1f1e8ae991997912ab45afc4163eacc4cc"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/heldout_store.py": {
+      "bytes": 1236,
+      "sha256": "a05d533da7990f2c554db8f705a799bbc340eb110fe1e6d13ecaf5c92a53e84d"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/heldout_summary.py": {
+      "bytes": 11064,
+      "sha256": "292279de3b9edf31d92df2dac54f7445acb171ef8723c70b7dc965b9c9c5d16e"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/heldout_worker.py": {
+      "bytes": 6046,
+      "sha256": "f1461185a5859211d3456e3406c91fe9f09e4224885447f005acfbeee1bd55ea"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/pack_fixed_checkpoints.py": {
+      "bytes": 6972,
+      "sha256": "506c79abd376400d552e0ac6017da191154c9354370d7758784e87418d8de553"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/qualify_stdlib.py": {
+      "bytes": 18982,
+      "sha256": "ad351bbc4fcbf224f7497763a7b3f3a196ed01d296e14708096f711445e7207f"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/source_assembly.py": {
+      "bytes": 10062,
+      "sha256": "fde50e932fbfc9810afecd8dc781a9f67c9940b10519725f67d972a305ecbd26"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_candidate_v2/zip_volumes.py": {
+      "bytes": 9144,
+      "sha256": "0e4f2d9ed88ebe7882de0ace51929a3152ed50fb21c0cc4ff9b25f94aa71adad"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/adapter/CORE_SOURCE_SNAPSHOT.json": {
+      "bytes": 3442,
+      "sha256": "cae065951c9e915448a5077bee0fd6491c6d45ccbf73d6da6e1ddb9327d55a64"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/adapter/bank_archive.py": {
+      "bytes": 9221,
+      "sha256": "1a57f9e92748132f3cd0a934d4e05cdcdc8bf44b30a0aa96e2da1231a0e92363"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/adapter/cloud_contract.py": {
+      "bytes": 11793,
+      "sha256": "0384576ef536f1ca32d40564942bf5129fa619cf6e17144437dc8b6604e34a2b"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/adapter/cloud_runner.py": {
+      "bytes": 15140,
+      "sha256": "efcfe8d91103fbe681d3dc45c5f9f57dad8c834bc17bb6e60ce5d54f261229c1"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/adapter/eval_binding.py": {
+      "bytes": 5151,
+      "sha256": "e04123ed806666fd1de2d1bda024af407f59230fb9f8a15a9d46604ca1d90323"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/adapter/eval_identity.py": {
+      "bytes": 7909,
+      "sha256": "2dcbdb1e6d2402752e6d632c8feaca63ceb9f25f0f689fdd316064b7dea8bb94"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/adapter/heldout_checkpoints.py": {
+      "bytes": 8338,
+      "sha256": "3d3134ff556e40b4df0bbef23432ec1f1e8ae991997912ab45afc4163eacc4cc"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/adapter/zip_volumes.py": {
+      "bytes": 9144,
+      "sha256": "0e4f2d9ed88ebe7882de0ace51929a3152ed50fb21c0cc4ff9b25f94aa71adad"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/SOURCE_MANIFEST.json": {
+      "bytes": 2704,
+      "sha256": "2e738f3ed27cb6dc3b4cf260b426dc8675ff5bf46fd65b3f562581d97d85f937"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/bank_input.py": {
+      "bytes": 5337,
+      "sha256": "acd3643b38d58f0e63c1096e261e32daf526a2edeacf82cb245c2c6a25d5efdd"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/model_bridge.py": {
+      "bytes": 9936,
+      "sha256": "af7bae61a46344f54606789db6d7ccc3433416bc6a912a514eecd5d5ff6f7b1f"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/output_store.py": {
+      "bytes": 3159,
+      "sha256": "533ff069dc6d2c7209c9a859ce28ae90daf2bbbb71c1655627f145fdbdc7bd18"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/phase/SOURCE_MANIFEST.json": {
+      "bytes": 994,
+      "sha256": "edfb67fc7b4cf6bda9b4e30ed5688f732ddafd87e7d12c00e021329431a2ac98"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/phase/backward.py": {
+      "bytes": 10964,
+      "sha256": "245fa337bdc120ebe2c7811a54f74f947e0ff5e24c1b29248e9c7f493ed2cbe9"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/phase/bridge.py": {
+      "bytes": 9537,
+      "sha256": "83af33e9b6bab95ea561d251c76ac47d0a5553f47ee8a477f52550df657c0e60"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/phase/phase_initial.py": {
+      "bytes": 5966,
+      "sha256": "3413900c3d637dbe55834f1e52e85d304979e1a9ada99dd0c60e4f151fb538f8"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/phase/source_loader.py": {
+      "bytes": 1980,
+      "sha256": "45596f5fd6f026bc526d81472cdf2b42a51ffc75196f773030be8e6857a09be8"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/phase/vectorized.py": {
+      "bytes": 11530,
+      "sha256": "378a9f94a29cb8618bd53f92016384bb102c25018d90bc97297e221d168b95ef"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/reference/fixed_upper_cost_20261222/fixed_upper.py": {
+      "bytes": 15492,
+      "sha256": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/reference/fixed_upper_phase_20261222/phase.py": {
+      "bytes": 7984,
+      "sha256": "7d275ca50c91f4e42291e4e054ec260c218c1afb223a1efe756faf95c3e0dc00"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/reference/fixed_upper_phase_network_20261222/network.py": {
+      "bytes": 13543,
+      "sha256": "bf34cde28e1350e6a30cc4b24cfa3ba1f8d418f29ec6be223c89bb87260b0b0f"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/run_worker.py": {
+      "bytes": 12676,
+      "sha256": "f6e4c5eab2e8090b0318b72c1a683664b93b02a32547f1438b99ffdc58f59e8c"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/source_bootstrap.py": {
+      "bytes": 6637,
+      "sha256": "756ede0a8b91c1bd61a0be31dedac5561fd23ed63a2537e46ba37ea6b8c59d09"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/tree_records.py": {
+      "bytes": 4846,
+      "sha256": "a76da8f7f619012b0fc3df168e660fa1cc2ba7e11cf27bc6464045ba6208b3f9"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/upstream/SOURCE_MANIFEST.json": {
+      "bytes": 1213,
+      "sha256": "26a11676201a90b53355bdba0ddf482b7f5032b39b540760e7e8a5939a87aea1"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/upstream/empirical_entropic_interval.py": {
+      "bytes": 8862,
+      "sha256": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/upstream/neural_media_codecs.py": {
+      "bytes": 7793,
+      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/upstream/neural_media_model.py": {
+      "bytes": 9560,
+      "sha256": "54501976bc57e7fa046dc2f57297f57abee4628d1e1d06222a467f1fe04df48c"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/upstream/neural_media_tree.py": {
+      "bytes": 11638,
+      "sha256": "ebd7b5d8df3e2daac3e181d63a7bb745ea4aa40d35597388a81890daf4025179"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/core/upstream/neural_media_worker.py": {
+      "bytes": 23109,
+      "sha256": "f599aed6e3ebc1e331f2180c7048fcbe8b158128d8a650548b641b8187349a1f"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/heldout/HELDOUT_EVAL_PROTOCOL.json": {
+      "bytes": 13021,
+      "sha256": "e2f97a3828790577a0582b01dd86794a4ffcadc3ad99e41c5ec70c4ff1ffd75f"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/heldout/HELDOUT_SOURCE_MANIFEST.json": {
+      "bytes": 4752,
+      "sha256": "8560d4259860911970862e7c71d3d2feb3fcafa49b1e290ad9d9f45e81a55bf7"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/heldout/heldout_store.py": {
+      "bytes": 1236,
+      "sha256": "a05d533da7990f2c554db8f705a799bbc340eb110fe1e6d13ecaf5c92a53e84d"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/heldout/heldout_summary.py": {
+      "bytes": 11064,
+      "sha256": "292279de3b9edf31d92df2dac54f7445acb171ef8723c70b7dc965b9c9c5d16e"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/heldout_fixed_pair_runtime_sources_v2/source/heldout/heldout_worker.py": {
+      "bytes": 6046,
+      "sha256": "f1461185a5859211d3456e3406c91fe9f09e4224885447f005acfbeee1bd55ea"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/heldout_eval_stdlib_qualification_first_v1.originals.zip": {
+      "bytes": 514238,
+      "sha256": "1558fef79dce0052eef6511f1a2dd212a46c0121c5e3edc33e3492226c340f8a"
+    },
+    "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/heldout_eval_stdlib_qualification_first_v1.originals.zip.receipt.json": {
+      "bytes": 282,
+      "sha256": "149a6dccc098ae95b734ebb4e5047a04d69f4e236a7065eedaef6b5be772c65f"
+    }
+  },
+  "manifest_rows": {
+    "child": 135,
+    "outer": 199
+  },
+  "namespace": {
+    "child_members": 136,
+    "members": 200,
+    "no_extra_files": true
+  },
+  "original_namespace": {
+    "bytes": 514238,
+    "members": 200,
+    "raw_bytes": 1657465,
+    "sha256": "1558fef79dce0052eef6511f1a2dd212a46c0121c5e3edc33e3492226c340f8a"
+  },
+  "passed": true,
+  "pins": {
+    "archive": "1558fef79dce0052eef6511f1a2dd212a46c0121c5e3edc33e3492226c340f8a",
+    "candidate": "7de56ac97dd367861ee1477b0433e10d7abd2e954b25c17333423be1d7655aab",
+    "controller": "67e6ebea2f4b1e11f41e1cd09eb92ff98df684a19ad2623fe970a3511ddbf16e",
+    "environment": "363983cdb8f71767404cfc86a5d59cfaf5dbe9c68dd19ee2c5e0dd01df7b7821",
+    "outer": "2ce6451687c8dea7a22e2c5383ce288bd7a5b80104cc88e16a9b9e96237c6547",
+    "runtime": "8560d4259860911970862e7c71d3d2feb3fcafa49b1e290ad9d9f45e81a55bf7"
+  },
+  "positive_cases": {
+    "complete_35_source_readback": {
+      "all_bytes_hash_checked": true,
+      "files": 35
+    },
+    "constant_exact_law": {
+      "G": [
+        "7",
+        "16"
+      ],
+      "all_summary_fields_equal": true,
+      "leaves": 73,
+      "mass": 1024,
+      "reward": [
+        "9",
+        "32"
+      ]
+    },
+    "empty_text_completion": {
+      "G": [
+        "9",
+        "32"
+      ],
+      "all_summary_fields_equal": true,
+      "leaves": 73,
+      "mass": 1024,
+      "reward": [
+        "1",
+        "8"
+      ]
+    },
+    "joint_min_before_expectation": {
+      "G": [
+        "3",
+        "8"
+      ],
+      "all_summary_fields_equal": true,
+      "leaves": 73,
+      "mass": 1024,
+      "reward": [
+        "7",
+        "32"
+      ]
+    },
+    "native_input_zip_format": {
+      "bytes": 998,
+      "format_only": true,
+      "members": 7,
+      "sha256": "490526b179abb0ced0307e999c37c59e8167e478d937fab298f00a4e953bb2d3"
+    },
+    "negative_paired_ce_interval": {
+      "quantization_expansion_each_side": "1/4294967296",
+      "quantized_interval": [
+        [
+          "-5",
+          "6"
+        ],
+        [
+          "-13",
+          "20"
+        ]
+      ],
+      "statistical_confidence_interval": false,
+      "unquantized_interval": [
+        [
+          "-10737418243",
+          "12884901888"
+        ],
+        [
+          "-13958643707",
+          "21474836480"
+        ]
+      ]
+    }
+  },
+  "posthoc_checker_authored_after_original_result": true,
+  "qualifier_or_model_or_candidate_executed": false,
+  "schema": "heldout-stdlib-qualification-independent-original-audit-v1",
+  "source_identity": {
+    "candidate_files": 20,
+    "current_all_original_source_bytes_match": true,
+    "environment_metadata_files": 1,
+    "files": 56,
+    "original_before_after_identical": true,
+    "raw_bytes": 480583,
+    "runtime_files": 35
+  },
+  "termination": {
+    "ML_or_model_executed": false,
+    "actual_eval_CLI_qualified": false,
+    "actual_native_exit": 0,
+    "child_exit": 0,
+    "child_seconds": 0.26585815590806305,
+    "cleanup_seconds": 10,
+    "control_before_pack_seconds": 0.3419887628406286,
+    "native_job_id": "1a2a47c1054-d253-15699",
+    "original_controller_python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "original_request_key_from_parent_and_operator": "54bd-heldout-eval-stdlib-qualification-first-v1",
+    "pack_seconds": 0.0670744339004159,
+    "prior_environment_metadata_imported_or_requalified": false,
+    "requested_child_seconds": 120,
+    "status_API_does_not_independently_echo_request_key": true
+  },
+  "wall_seconds": 0.166420407127589
+}
