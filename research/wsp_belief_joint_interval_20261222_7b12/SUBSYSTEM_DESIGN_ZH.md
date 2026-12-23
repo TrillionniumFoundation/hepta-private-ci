@@ -39,7 +39,9 @@ REA 提供工件发现、结构检查和证据组织思路；检查到模型文�
 4. **评价。** 候选字节和确认集动作先封存，再由独立评价器读取两种 law。确认数据不得返回编辑器继续调参；所有失败、拒绝与算力消耗进入账本。
 5. **选择或恢复。** 宿主核对完整质量门及当前 HEAD，再提交受允许的研究状态；失败恢复准确父字节。已有单写者、可捕获异常的恢复资格不能扩展为任意断电、并发篡改或生产热切换保证。[1]
 
-目前这条闭环的各部件具有不同成熟度。旧原生编辑/恢复有既有执行证据；新增区间内核及 64 开发、128 确认实验的结论须以本轮最终回执和原始输出为准。生成源码、请求云计算或得到 running 状态都不算模型质量验证完成。
+目前这条闭环的各部件具有不同成熟度。64开发、128确认的正式实验已经完成；新纯49参数候选未满足严格质量门。恢复版r2区间核完成20次真实原生调用，32条实际开发状态与冻结host guard逐位一致；参数owner经19次正式worker API和3次native参数调用完成no-op、真实候选拒绝、196词恢复与冷重放。参数规划与持久owner仍有宿主代码，自主电路解释和生产全局NDU还没有因此完成。
+
+固定teacher分支的共享参数违反量有精确正下界，但完整安全动作union包含父模型。后续规划必须保留分支选择，并对真实F64 producer复核；求解器容差不能替代实际可行性。确认数据已经曝光，新候选只能使用开发数据规划，并须另行安排未参与选择的新确认。
 
 资源计划优先提交 HeptaRuntime 的 Colab/Kaggle 可执行合同；记录实际准入、原请求和完成状态，不以定时续研任务替代实验。诊断前向、失败候选、solver、Adam、守卫、打包与 Agent 成本分别入账；未知费用保留未知，不能默认零。
 
@@ -59,7 +61,7 @@ REA 提供工件发现、结构检查和证据组织思路；检查到模型文�
 
 [1] [Runtime B49 正式编辑、质量决定与恢复记录](https://github.com/TrillionniumFoundation/hepta-runtime/blob/53b9c3f74400f08e5ae0686717eeaa69d5e69bee/research/wsp_b49_saved_quality_formal_bridge_20261222_0b80/README.zh.md)。
 
-[2] [Pocket4 Laya resident 语义](https://github.com/TrillionniumFoundation/heptatrader/blob/f897bdb82071939c530e5c3c55ccadcbcb97a6b6/research/neuron_learning/laya_cell/RESIDENT.md)；本轮现场数字另见本交付 pocket4/EXECUTION_RECEIPT.json 与 README_ZH.md。
+[2] [Pocket4 Laya resident 语义](https://github.com/TrillionniumFoundation/heptatrader/blob/f897bdb82071939c530e5c3c55ccadcbcb97a6b6/research/neuron_learning/laya_cell/RESIDENT.md)；[本轮现场记录和原部署判定器诊断](https://github.com/TrillionniumFoundation/heptatrader/tree/3576ba394b3847255ccec79c718216edf4df91b2/docs/research/wsp_checkpoint_20261222_7b12)。
 
 [3] [ModelRx v1](https://arxiv.org/html/2612.32829v1)。官方代码与权重链接尚未核到，不能声称官方能力复现。
 

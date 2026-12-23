@@ -6,7 +6,13 @@
 
 ## 当前发布状态
 
-这次增量发布包含已冻结方案、源代码、数学推导与执行前资格记录。64 开发世界与 128 确认世界的正式 Colab 任务由唯一 request `belief-joint-dev64-confirm128-7b12-v1` 执行。结果将在回收并验证实际产物后增量发布。本提交不宣称新的模型质量提升、生产 NDU 提升或 Pocket4 交易收益。
+64 开发世界、128 确认世界、12 比较臂、两个评价 law 的正式 Colab 实验已完成，唯一 request 为 `belief-joint-dev64-confirm128-7b12-v1`，科学提交次数为1，32项声明产物全部回收，3735个归档成员核验完成。
+
+完整结论见 [RESULTS_ZH.md](RESULTS_ZH.md)。新 LP 与固定配置 Adam 的整体混合收益和尾部风险均改善，但各有真实世界退化，且开发 producer 合同失败；没有直接编辑全面优于训练的证据。LP 对冻结凸目标的精确最优 gap 上界为4.84e−16；教师固定分支的共享49参数硬约束有严格正违反量下界。该不可行结论不覆盖完整安全动作 union，也不覆盖所有参数域。
+
+独立复核、完整有理数 FOSD、负例与科学图见 `literature/results/actual_confirmation/` 和 `analysis/visuals/`。开发专用的完整安全 union 研究见 [DEVELOPMENT_UNION_THEORY_ZH.md](literature/DEVELOPMENT_UNION_THEORY_ZH.md)，明确属于确认结果曝光后的探索，不能混入原确认结论。
+
+HIA区间核与可逆参数owner的新r2源码和真实资格已在 [Runtime PR558](https://github.com/TrillionniumFoundation/hepta-runtime/pull/558) 发布；Pocket4实际checkpoint、训练状态与行情源阻塞见 [HeptaTrader PR546](https://github.com/TrillionniumFoundation/heptatrader/pull/546)。三者分别报告工程功能、研究模型质量和生产数据状态；没有生产模型采用。
 
 科学代码/方案在新 entropy 之前冻结。原始 E6、历史 6032 个语义签名、旧 B49 和历史 gradient 的身份都有明确 pin；Fresh512 已曝光，不能复用为 unseen confirmation。开发完成后先封存候选，再抽确认世界；全部确认动作先封存，之后才评价两种 law。
 
@@ -18,6 +24,9 @@
 - `PRE_FREEZE_QUALIFICATION.json`：执行前测试结果及一次已修复的 solver 精度问题。
 - `SOURCE_CLOSURE_PINS.json`：私有原始闭包的元数据身份，不含其完整内容。
 - `INPUT_RESTORE.md`：私有输入恢复、精确证据 replay 和新实验的区别。
+- `RESULTS_ZH.md`、`results/`：全部12臂、两law、168条汇总与3072个逐世界指标，以及失败机制和精确界。
+- `literature/`：一手论文、外部指标代码复算、独立确认审阅与明确分离的后续开发研究。
+- `analysis/visuals/`：可重建科学图、显示值和来源。
 
 ## 判断边界
 
