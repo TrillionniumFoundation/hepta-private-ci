@@ -7,7 +7,7 @@ use super::*;
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn current_memory_and_context_use_one_real_portfolio_and_exact_delivery() {
-    let (value, trust) = signed::signed_fixture();
+    let (value, _legacy_context_trust) = signed::signed_fixture();
     let ndu = value.inputs.neural_tick.ndu_digest;
     let (mut files, mut neuron) =
         ModelFixture::create(&value.request, CalibrationFixture::InDomain);
@@ -19,6 +19,30 @@ async fn current_memory_and_context_use_one_real_portfolio_and_exact_delivery() 
     let (prompt, compilation, _prompt_files) =
         crate::prompt_runtime::canonical_prompt_fixture(value.request.snapshot.objective_digest());
     let expected = compilation.compilation().clone();
+    // The existing signed fixture attests its legacy Context compilation.
+    // This route consumes the original Prompt owner's actual delivery set, so
+    // its evaluator must independently attest that exact prepared Context.
+    let binding = AgentdEvaluationBindingV1 {
+        run_id: value.request.run_id.clone(),
+        objective_digest: value.request.snapshot.objective_digest(),
+        snapshot_digest: value.request.snapshot.digest(),
+        context_receipt_digest: expected.delivery_set_digest,
+        candidate_set_digest: codex_hepta_intelligence::build_legal_candidates(
+            value.request.legal_candidates.clone(),
+        )
+        .expect("actual legal candidates")
+        .candidate_set_digest,
+        selected_candidate_id: value.inputs.evaluation_request.candidate_id.clone(),
+    };
+    let legacy = value.inputs.signed_evaluation.as_ref().expect("legacy evaluator evidence");
+    let current_payload = intelligence_evaluation_binding_payload_v1(&binding, &legacy.evidence)
+        .expect("actual Context evaluation binding");
+    assert!(legacy.use_attestation.payload_digest != Digest32::of_bytes(&current_payload));
+    let (trust, signed_evaluation) =
+        crate::intelligence_product::evaluation_tests::evidence_fixture(
+            &binding,
+            wall_clock_ms().expect("original clock"),
+        );
     let source = prompt
         .canonical_context_source(&value.request, compilation)
         .expect("original Prompt owner binds exact result");
@@ -36,7 +60,7 @@ async fn current_memory_and_context_use_one_real_portfolio_and_exact_delivery() 
         prompt_source: source.clone(),
         intuition_request: old.intuition_request,
         evaluation_request: old.evaluation_request,
-        signed_evaluation: old.signed_evaluation,
+        signed_evaluation: Some(signed_evaluation),
     };
     let temp = tempfile::tempdir().expect("authority directory");
     let authority = temp.path().join("authority.json");
