@@ -1,0 +1,33 @@
+--- evaluation_candidate_v1/source/INTERFACES_ZH.md
++++ evaluation_revision_v2/source/INTERFACES_ZH.md
+@@ -8,7 +8,7 @@
+ | 2. 独立新域输入 | 原data.py的逐id损坏顺序；已冻结mnist_adapter.prepare | eval_gate.data全manifest/真准备0；run_once只load inputs | x[10000,128]/id固定，32×312+16，无新数据获取代码 |
+ | 3. 两元素导出 | state_flag_kernel.edit_from_original；state_flag_io.save_standard_actor | export_core.export_actors原快照重置、两坐标、标准actor重新载入全身份 | 固定−10/−8/−8与0；不改generator/其它参数 |
+ | 4. 真实完整树调用 | model.tree/action_probabilities/terminal_mass；kernel.tree_once/actual_actions | export_core.batch一次body+两actor，保存full-tree P与实际漂移 | 不以selected active packing声称相同F64图 |
+-| 5. 旧q52与失败域 | proposal_masses.midpoint_masses；kernel.quantize/exact_q_total | export_core.save_node保留全部P与成功/失败CDF；score_math.node/exact_leaf_total独立整数检查 | 不floor；任一原CDF坍缩整批q缺失，baseline也保留 |
++| 5. 旧q52与失败域 | proposal_masses.midpoint_masses；kernel.quantize/exact_q_total | export_core.save_node保留全部P与成功/失败CDF；score_math.node/exact_leaf_total独立整数检查 | 不floor；失败arm整批q缺失，共享physical失败影响两臂；有效对照保留，配对不择交集 |
+ | 6. 质量与成本 | model.flat_rewards/reward/costs；torch_objective.conditional_utility | score_math独立G/C/R/CE，TI按j/IT按i，每叶乘积先于期望 | 不导入model/scorer；声明独立F64求和而非Torch位同 |
+ | 7. 完整配对/分类 | 原saved三seed逐input聚合约定 | score_tables全16/8/160/80；PER_INPUT保留六指标与valid | 严格F64正负零，缺失不择交集、不改c |
+ | 8. 真成本/退出/来源 | kernel.Ledger；state_flag_gate.snapshot/runtime_check；H原终态格式 | run_once显式单阶段、eval_evidence真request/start/terminal/read闭合、全部输入首末hash | 实际Linear、wall/IO/失败分开；内部complete须外部H0 |
+--- evaluation_candidate_v1/source/PROTOCOL_ZH.md
++++ evaluation_revision_v2/source/PROTOCOL_ZH.md
+@@ -26,7 +26,7 @@
+ 
+ 每 seed 固定 312 个 batch32 和一个 batch16，共 313；三 seed 共 939。每批只生成一次原完整 tree，两个 actor 分别运行原 action_probabilities 和独立 logits 位检查。保存实际节点 P、成功 CDF/counts、失败节点原 probability/CDF、P 叶律、有效时的 q 叶律，以及图像。draft 和 TI 图像的重复维度仅在实际位相等后压缩；否则失败，不静默选取一份。
+ 
+-只特判原 PathFailure `Positive CDF interval disappeared`，baseline 或 edited 任一均保存该整批 q 缺失，同时继续保留 P。原 helper 未改；这是新诊断入口对 baseline 失败的明确保留扩展，不追认旧 baseline 成功。其它异常保留首错/traceback/已保存批次/实际工作账并退出失败。整批缺失只表示该构造族未闭合，不把全批每行都写成已经定位的缺陷。
++只特判原 PathFailure `Positive CDF interval disappeared`。发生 actor CDF 失败的 arm 整批 q 缺失；共享 physical 节点失败则两臂整批 q 缺失。另一 arm 的有效 q 仍保存，配对仅在两臂预定行全部有效时报告、不择交集；P 始终继续保留。原 helper 未改；这是新诊断入口对 baseline 失败的明确保留扩展，不追认旧 baseline 成功。其它异常保留首错/traceback/已保存批次/实际工作账并退出失败。整批缺失只表示该构造族未闭合，不把全批每行都写成已经定位的缺陷。
+ 
+ P 是原完整树 softmax 的 F64 权重；q52 是其 rounded CDF 的 2^52 中点 cell 律。保存整数 counts，独立核每行 Q 总数及整叶共同分母 Q^4。合法 P>0 的 q=0 可以存在，不 floor、不重分配。精确整数闭合不把 F64 叶乘法或 CE 数值声称为精确实数。
+ 
+--- evaluation_candidate_v1/source/export_core.py
++++ evaluation_revision_v2/source/export_core.py
+@@ -39,7 +39,7 @@
+     require(tuple(a.shape) == (n, 10, 64) and tuple(b.shape) == (n, 10, 64)
+             and tuple(c.shape) == (n, 10, 10, 64), "saved_image_layout")
+     require(torch.equal(bits(a), bits(a[:, :1, :].expand_as(a))), "draft_image_independence")
+-    require(torch.equal(bits(c), bits(c[:, :1, :, :].expand_as(c))), "TI_new_token_independence")
++    require(torch.equal(bits(c), bits(c[:, :1, :, :].expand_as(c))), "TI_old_token_independence")
+     for name, value in (("image0", a[:, 0, :]), ("image_i", b), ("image_ti", c[:, 0, :, :])):
+         finite(value, name)
+         require(((value >= 0) & (value <= 1)).all(), "image_range")
