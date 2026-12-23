@@ -1,0 +1,84 @@
+{
+  "audit_protocol_sha256": "f6a703b6ca3e657a357725c15f46156e44cc6ce3b4e9842fdf4a442317d69da2",
+  "audit_source_manifest_sha256": "8782f890bfe93f414b9845d8d58a88784bf98d71acd3f7c33e35bf2de7fb8c3f",
+  "expected_counts": {
+    "finite_difference_baselines": 6,
+    "finite_difference_coordinates": 336,
+    "independent_objectives": 1344,
+    "invalid": 35,
+    "numerical": 96,
+    "structure": 20
+  },
+  "finite_difference_maxima": {
+    "centered_scaled_error": 1.0660106917412687e-10,
+    "independent_objective_absolute_error": 8.881784197001252e-16,
+    "independent_objective_roundoff_fraction": 0.002744116821537197,
+    "richardson_scaled_error": 1.459807780181569e-10
+  },
+  "first_root_audit_attempt": true,
+  "full_audit_originals": {
+    "case_results.csv": {
+      "bytes": 23140,
+      "sha256": "bb079c60c28ea45a6a99ddaff43dd8666b55712cdf543ad5a5f659a7c9c2e3e9"
+    },
+    "summary.json": {
+      "bytes": 898817,
+      "sha256": "6eb4b352b99911778515aee571048817fab65552d075967b91a2d8194fab7462"
+    }
+  },
+  "full_audit_originals_zip": {
+    "bytes": 84782,
+    "sha256": "9d504ee94f8e5a2d9ffe1a79e81e682ac717fbc7322d56e8e259c5097460f21d"
+  },
+  "independent_objective_roundoff": "128*2^-52*max(1,sum(abs(products))); fixed before outcomes",
+  "independent_saved_array_gates_passed": true,
+  "independent_vjp_prerequisite_sha256": "176eeb5a892130a5627bf5fa2c76774df68fff2a0ef005cfefce344726d7205c",
+  "not_replayed": [
+    "physical trajectories",
+    "VJP or Torch backward",
+    "encoder matrix products",
+    "small-series branch classification from physical parameters",
+    "autograd graph reuse",
+    "requires_grad/gradient absence",
+    "version counter mutation and rejection",
+    "second-order rejection",
+    "device/engine binding",
+    "actual runtime environment or timing"
+  ],
+  "numeric_maxima_by_dtype": {
+    "float32": {
+      "cases": 48,
+      "max_absolute": 0.0,
+      "max_tolerance_fraction": 0.0
+    },
+    "float64": {
+      "cases": 48,
+      "max_absolute": 1.7763568394002505e-15,
+      "max_tolerance_fraction": 2.651196761063994e-06
+    }
+  },
+  "observed_counts": {
+    "finite_difference_baselines": 6,
+    "finite_difference_coordinates": 336,
+    "independent_objectives": 1344,
+    "invalid_records": 35,
+    "numerical_comparisons": 96,
+    "structure_records": 20
+  },
+  "original_archive_bytes": 8834570,
+  "original_archive_sha256": "ac505f283ec94795ec737ada52db84a4a09420c6ba501187bbeaf5ffcc70c7a1",
+  "outer_manifest_files": 535,
+  "passed": true,
+  "recorded_qualification_passed": true,
+  "retention": {
+    "canonical_array_bytes": 9989216,
+    "complete_npz_bytes": 12720014,
+    "logical_cases": 493,
+    "primitive_arrays": 23321,
+    "scalar_0d_fields": 3366
+  },
+  "schema": "hepta.ndu.torch-independent-artifact-audit.v1",
+  "scientific_reexecution": false,
+  "scientific_source_manifest_sha256": "16cbaa844f3f0e5dbcca39dd37b18a9a4be598e2a7703fa8813b9ef6d86eafb5",
+  "scope": "Every NPY word/shape/dtype is reconstructed; numeric and stencil arithmetic are independent. Logged operations are identified and not claimed to have been independently replayed."
+}
