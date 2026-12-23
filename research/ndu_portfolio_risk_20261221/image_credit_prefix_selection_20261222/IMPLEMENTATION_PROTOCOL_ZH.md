@@ -14,6 +14,8 @@
 
 PrefixView 是新建不可变数据对象，只持更新前版本/预算标识、输入row标识、初始token、根动作、live draft句柄、T概率表、prefix score句柄、根T/I计数。实际训练label/target可由信用层另传；不得进入生成器动作选择。
 
+完整PRNG内部状态和种子仅进入AuditRecord，不进入PrefixView、selector参数或闭包；不得从其推演suffix。数学证明使用抽象独立p/q创新，固定PCG的记录与重放不等于严格条件IID证明。
+
 禁止向selector传整条path/batch/Work对象；这些对象已能读取suffix、最终route或实际完成费用。禁止通过闭包、日志、RNG cell、全图梯度、correct-TI缓存存在性绕过allowlist。
 
 GatePlan包含每row一个布尔选择、被选T-lane映射、selection probability（确定门为0/1）、独立gate RNG首末状态、预留selected/critic MAC、声明gate费用、CF上限及prefix身份。gate张量/概率都detach，不加入portfolio路径score。
