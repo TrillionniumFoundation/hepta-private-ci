@@ -26,6 +26,8 @@ mod queue_cost;
 mod readback;
 #[path = "cell_representation_journal_tests.rs"]
 mod representation;
+#[path = "cell_journal_transition_tests.rs"]
+mod transition;
 
 static NEXT: AtomicU64 = AtomicU64::new(0);
 

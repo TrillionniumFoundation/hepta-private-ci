@@ -22,6 +22,7 @@ use crate::cell_journal_codec::encode_commit;
 use crate::cell_journal_codec::encode_host_queue_age;
 use crate::cell_journal_codec::encode_reset;
 use crate::cell_journal_codec::validate_admission_model;
+use crate::cell_journal_codec::validate_commit;
 use crate::cell_owner::CellPartitionOwnerV1;
 use crate::cell_types::*;
 use crate::journal_lock::LockedFile;
@@ -439,6 +440,18 @@ impl<W: AnchorWitnessStore> CellStateOwnerV1 for CellOwnerJournalV1<W> {
             return Ok(receipt);
         }
         let proposal = proposal.settle_at(now_micros)?;
+        let checkpoint = validate_commit(
+            &self.specs[index],
+            &proposal.snapshot,
+            &proposal.tick,
+            &proposal.receipt,
+            proposal.deadline_micros,
+            proposal.decided_at_micros,
+            now_micros,
+        )?;
+        if checkpoint != proposal.checkpoint {
+            return Err(CellExecutionError::InvalidInput);
+        }
         let payload = encode_commit(index, &proposal, now_micros);
         self.persist(payload)?;
         // Exclusive mutable ownership preserves the validated CAS while file
