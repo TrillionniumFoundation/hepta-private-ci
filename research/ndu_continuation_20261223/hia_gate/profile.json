@@ -1,0 +1,241 @@
+{
+  "schema": "hepta.ndu.hia-gate.profile.v1",
+  "kernel": "budgeted STOP/T/I choice for observed continuation scores",
+  "source": "gate.hia",
+  "canonical_core": "gate.core.json",
+  "object": "gate.o",
+  "native_image": "gate.so",
+  "interface": {
+    "function": "choose",
+    "arguments": [
+      "score_t:u32",
+      "score_i:u32",
+      "threshold:u32",
+      "remaining:u32",
+      "state:u32",
+      "width:u32"
+    ],
+    "return": "action:u32",
+    "actions": {
+      "0": "STOP",
+      "1": "T",
+      "2": "I"
+    },
+    "states": {
+      "0": "root",
+      "1": "after_T",
+      "2": "after_I",
+      "3": "both_complete"
+    },
+    "valid_widths": [
+      90,
+      100
+    ],
+    "budget": 18000,
+    "remaining_definition": "budget minus generator/refiners already spent minus this decision's head cost",
+    "root_child_reserve": "one width MAC for the subsequent child head",
+    "refiner_macs": {
+      "T": 3200,
+      "I": 4928
+    },
+    "tie_rule": "STOP on score == threshold; T on eligible T/I score tie",
+    "invalid_domain_behavior": "STOP for invalid state, width, or remaining > 18000"
+  },
+  "quantization": {
+    "fraction_bits": 24,
+    "offset": 2147483648,
+    "rounding": "nearest ties to even",
+    "step": 5.960464477539063e-8,
+    "maximum_absolute_rounding_error": 2.9802322387695312e-8,
+    "overflow": "reject; do not clip",
+    "nonfinite": "reject",
+    "universal_float_policy_equivalence_claimed": false
+  },
+  "installation": {
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+    "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+  },
+  "profiles": {
+    "artifact": {
+      "id": "hia-artifact-v1",
+      "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a"
+    },
+    "backend": {
+      "id": "hia-backend-v1",
+      "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+    },
+    "compiler": {
+      "id": "hia-compiler-v1",
+      "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06"
+    },
+    "lowering": {
+      "id": "hia-lowering-v1",
+      "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29"
+    },
+    "plan": {
+      "id": "hia-plan-v1",
+      "sha256": "b96e69280dcb5e9105e406efa7b16f5595fa9d90e1c5d24020c25f7ac42f0162"
+    },
+    "target": {
+      "id": "hia-target-v1",
+      "sha256": "7713a9bb956eb35d0b6f0863918f63687b331f475fa4e2e0917d83f52e609538"
+    },
+    "validation": {
+      "id": "hia-validation-v1",
+      "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32"
+    }
+  },
+  "native": {
+    "target": "x86_64-unknown-linux-gnu",
+    "external_abi": "SysV AMD64 scalar C functions; resources and multiple results are internal",
+    "artifact_bytes": 13712,
+    "machine_text_bytes": 1431,
+    "codegen": {
+      "kind": "canonical",
+      "lowering_profile": {
+        "id": "hia-lowering-v1",
+        "sha256": "d13a846da4b85467a82d2bae42d57bc452f9bc0c468aa945d2f4443cb7a50f29"
+      }
+    },
+    "emission_phase_claims": {
+      "assembler_used": false,
+      "backend_refinement_proved": false,
+      "c_codegen_used": false,
+      "direct_machine_code": true,
+      "external_linker_used": true,
+      "fallback_used": false,
+      "foreign_buffer_entrypoints_exposed": false,
+      "llvm_codegen_used": false,
+      "llvm_ir_used": false,
+      "native_execution_qualified": false,
+      "rust_codegen_used": false,
+      "rust_reference_required": false,
+      "self_hosted": false,
+      "source_ast_required": false,
+      "standalone_core_reverified": true,
+      "whole_language_soundness_proved": false
+    },
+    "linker": {
+      "mode": "gnu-ld",
+      "role": "link_generated_object_only",
+      "sha256": "41e1b3cc98a1248d89ed85d25eb2b89cc198e6b84827d4ca0d11c08c57a90426",
+      "version": "GNU ld (GNU Binutils for Ubuntu) 2.42"
+    },
+    "hashes": {
+      "core_sha256": "85e70cb20a49c118e9a66bce6d93217374ee608c8ea2d757ca31ee1f6cff4c1d",
+      "object_sha256": "62999c4f3ca08f04e8b8c9229726094a3b24570cb27c2d5f9e807b0699664c4c",
+      "native_sha256": "acc7232f5521078f51ff2bd03f7c01c8b3bfc0f4fee79008f38a0ad5d4ce7679"
+    }
+  },
+  "verification": {
+    "profile": "hia.safe-core.unsigned-acyclic-single-borrow.supplied-elf.x86_64.v1",
+    "method": "independent_safe_core_machine_validation",
+    "outcome": "proved",
+    "checker_sha256": "c5dc044607db861e68d6139a0d38a8195e15e235e6df787e6b67ee8d1e22e11e",
+    "solver": {
+      "binding_sha256": "47a3218e5e032a0d5b3ea0fdd581a721d1cb64f2ab7b7320549a8e2f41c86f61",
+      "library_sha256": "56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3",
+      "name": "Z3",
+      "version": "4.15.4"
+    },
+    "model_counts": {
+      "core_terminal_paths": 1,
+      "decoded_instructions": 238,
+      "machine_terminal_paths": 16,
+      "maximum_observed_stack_bytes": 552,
+      "symbolic_machine_steps": 729
+    },
+    "obligations": [
+      {
+        "elapsed_seconds": 0.006323677022010088,
+        "expected": "sat",
+        "name": "caller_contract_nonvacuous",
+        "query_file": "00-caller_contract_nonvacuous.smt2",
+        "query_sha256": "088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f",
+        "result": "sat"
+      },
+      {
+        "elapsed_seconds": 0.00016425293870270252,
+        "expected": "unsat",
+        "name": "machine_memory_access_bounds",
+        "query_file": "01-machine_memory_access_bounds.smt2",
+        "query_sha256": "6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83",
+        "result": "unsat"
+      },
+      {
+        "elapsed_seconds": 0.0003019709838554263,
+        "expected": "unsat",
+        "name": "sysv_stack_alignment_and_preservation",
+        "query_file": "02-sysv_stack_alignment_and_preservation.smt2",
+        "query_sha256": "01d587c424b112c0d76c8db1c05d1594c9432c72f143db648879930fbbdbee88",
+        "result": "unsat"
+      },
+      {
+        "elapsed_seconds": 0.0076543950708583,
+        "expected": "unsat",
+        "name": "all_inputs_reach_a_terminal_model_outcome",
+        "query_file": "03-all_inputs_reach_a_terminal_model_outcome.smt2",
+        "query_sha256": "f8a477eb2b37e176e32b6dcaab9bc12472f12e8ed0f6bf6286845aa383681945",
+        "result": "unsat"
+      },
+      {
+        "elapsed_seconds": 0.04289390193298459,
+        "expected": "unsat",
+        "name": "core_to_final_image_return_abort_and_caller_bytes",
+        "query_file": "04-core_to_final_image_return_abort_and_caller_bytes.smt2",
+        "query_sha256": "3ae9b2d0897cdd03620ea58f62bf8ee675667574a3944ce4d788331973b9a7e8",
+        "result": "unsat"
+      }
+    ],
+    "assumptions": [
+      "The caller obeys SysV AMD64, provides a live nonwrapping stack with 16 KiB available below RSP, and uses a conforming return address.",
+      "For ABI-admitted nonempty borrowed ranges the caller supplies a live initialized allocation disjoint from the active stack; mutable ranges are exclusive for the synchronous call.",
+      "The loader maps the inspected file bytes with the checked permissions and resolves the immediately bound abort slot to a nonreturning libc abort; hostile interposition is outside the contract.",
+      "The independent Python Core/x86/ELF models, canonical Core verifier and the identified Z3 implementation are trusted; their refinement to the complete hardware ISA is not kernel-proved.",
+      "Native traps are observed as nonreturning abort, with preceding caller-memory effects retained; distinct HIA trap codes are not promised by the existing native ABI.",
+      "No concurrency, signals, hardware faults, stack exhaustion, timing, side-channel or arbitrary native-caller safety claim is made."
+    ],
+    "unproved_obligations": [
+      {
+        "property": "complete_x86_hardware_refinement",
+        "reason": "The independent instruction semantics and ELF/loader model are trusted Python implementations.",
+        "status": "unproved"
+      },
+      {
+        "property": "whole_HIA_language_refinement",
+        "reason": "Only the declared finite Safe Core profile is admitted.",
+        "status": "unproved"
+      },
+      {
+        "property": "foreign_pointer_provenance_and_liveness",
+        "reason": "The synchronous caller supplies the live private allocation and stack.",
+        "status": "assumed"
+      },
+      {
+        "property": "concurrency_signals_faults_and_side_channels",
+        "reason": "These observations lie outside the sequential return/abort/byte model.",
+        "status": "unproved"
+      },
+      {
+        "property": "execution_authorization",
+        "reason": "A mathematical validation receipt does not authorize loading, execution or adoption.",
+        "status": "not_granted"
+      }
+    ],
+    "full_check_records": "verification.json",
+    "full_independent_validation": "machine_validation.json"
+  },
+  "scope": {
+    "floating_neural_heads": "NumPy; not HIA",
+    "native_gate": true,
+    "selected_rollout_comparison": true,
+    "native_gate_controls_live_generator_actions": true,
+    "live_generation_receipt": "live_v2/receipt.json",
+    "training_in_hia": false,
+    "end_to_end_generator_in_hia": false,
+    "higher_ndu_utility_proved_by_hia": false,
+    "performance_speedup_claimed": false,
+    "service_slot_adopted": false
+  }
+}

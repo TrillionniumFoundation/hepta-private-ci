@@ -1,0 +1,43 @@
+hia-asm.v1 hepta.hia.program.v6 ndu_continuation_gate
+fn choose(score_t:u32,score_i:u32,threshold:u32,remaining:u32,state:u32,width:u32) -> (u32) effects() entry(entry)
+block entry(score_t:u32,score_i:u32,threshold:u32,remaining:u32,state:u32,width:u32)
+  zero:u32 = const() {"value":0}
+  one:u32 = const() {"value":1}
+  two:u32 = const() {"value":2}
+  ninety:u32 = const() {"value":90}
+  hundred:u32 = const() {"value":100}
+  budget_max:u32 = const() {"value":18000}
+  text_cost:u32 = const() {"value":3200}
+  image_cost:u32 = const() {"value":4928}
+  root:bool = compare.eq(state,zero)
+  after_t:bool = compare.eq(state,one)
+  after_i:bool = compare.eq(state,two)
+  width90:bool = compare.eq(width,ninety)
+  width100:bool = compare.eq(width,hundred)
+  width_valid:bool = bool.or(width90,width100)
+  budget_valid:bool = compare.le(remaining,budget_max)
+  input_valid:bool = bool.and(width_valid,budget_valid)
+  bounded_width:u32 = select(width100,hundred,ninety)
+  reserve:u32 = select(root,bounded_width,zero)
+  needed_t:u32 = int.add.wrap(text_cost,reserve)
+  needed_i:u32 = int.add.wrap(image_cost,reserve)
+  menu_t:bool = bool.or(root,after_i)
+  menu_i:bool = bool.or(root,after_t)
+  funded_t:bool = compare.ge(remaining,needed_t)
+  funded_i:bool = compare.ge(remaining,needed_i)
+  gain_t:bool = compare.gt(score_t,threshold)
+  gain_i:bool = compare.gt(score_i,threshold)
+  valid_t:bool = bool.and(menu_t,funded_t)
+  valid_i:bool = bool.and(menu_i,funded_i)
+  positive_t:bool = bool.and(valid_t,gain_t)
+  positive_i:bool = bool.and(valid_i,gain_i)
+  eligible_t:bool = bool.and(positive_t,input_valid)
+  eligible_i:bool = bool.and(positive_i,input_valid)
+  no_t:bool = bool.not(eligible_t)
+  i_beats_t:bool = compare.gt(score_i,score_t)
+  i_preferred:bool = bool.or(no_t,i_beats_t)
+  choose_i:bool = bool.and(eligible_i,i_preferred)
+  default_action:u32 = select(eligible_t,one,zero)
+  action:u32 = select(choose_i,two,default_action)
+  ret(action)
+end
