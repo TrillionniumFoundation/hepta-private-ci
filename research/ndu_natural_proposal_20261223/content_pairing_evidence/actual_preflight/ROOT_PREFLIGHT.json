@@ -1,0 +1,124 @@
+{
+  "schema": "saved-content-pairing-actual-root-preflight-v1",
+  "source_review_complete": true,
+  "actual_run_completed_at_freeze": false,
+  "scientific_source_manifest": {
+    "bytes": 1615,
+    "sha256": "fc01be5f9c49ab4c600be06601ce250617d924f7c7ffc1944ef35a1998e70a93"
+  },
+  "controller_source": {
+    "bytes": 22355,
+    "sha256": "65faf30dcc62fdee74448305d07af487ed605f37698952781753a5d09eddd593"
+  },
+  "successful_synthetic_root_review_commit": "b23815cd6625251270b9429aadbfd2dac0066bcf",
+  "actual_request": {
+    "sha256": "fa6494a395e10ea366bc282e6fcf4ab348ff0908fca86c0012b10e844bb656f2"
+  },
+  "actual_prospective": {
+    "sha256": "5af7e7410e6945ab985b2d9bfbc2d06825ada81d097b04e45ab69ec5610e892c"
+  },
+  "actual_operator": {
+    "sha256": "84993e94e51a883b3c566a892072ae1600cfe58f7661155b13d4d3de92a8286b"
+  },
+  "complete_private_preflight": {
+    "sha256": "5a457821933b9d36a22a22a6487a846a0e8f0b3fbffbe5172332464738ae8d7a"
+  },
+  "original_science_archive": {
+    "bytes": 47396463,
+    "sha256": "e59ad0d05752501e9519f7cc1b23d8dc2a38e290ae55384a6bc1372bca22100f"
+  },
+  "prerequisite_a16": {
+    "source_manifest_sha256": "a16b06ca0ba67cc910f9ecce53900856752560775a28b5c2a59d0fa63b5a1550",
+    "terminal": {
+      "bytes": 529687,
+      "sha256": "2be3c7a013aa98a526beb3d7755bc8576e6365bfeedbdd9583511cd3afa22984"
+    },
+    "control": {
+      "bytes": 642,
+      "sha256": "b8f1e87929a40768e60fe07c5a76ac6885d81b7bd9bddfd0ae7689294ef22075"
+    },
+    "reexecute": false
+  },
+  "bank_transport": {
+    "bytes": 2803293,
+    "sha256": "173987dba2cc71f5bde849dc07b06d7b3b6d14143f4cb4737c02d4672d6d63e5"
+  },
+  "bank_metadata": {
+    "manifest": {
+      "bytes": 61803,
+      "sha256": "c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc"
+    },
+    "result": {
+      "bytes": 51949,
+      "sha256": "bc52939f7ee6257b274f58c6ac0300210ba2883e06c85ce6b6a440b7c610b7c3"
+    },
+    "whole_identity_sha256": "ae5eff9d3f0be8ec807b51943249938aaedfa6fce66a9c6dd457efb808bfdc3b",
+    "original_files": 295,
+    "original_bytes": 2766359,
+    "new_full_bank_rehash": false,
+    "whole_bank_validation_inherited_from_fixed_a16_audit": true
+  },
+  "prepared_input_scope": {
+    "training_targets": 32,
+    "bank_metadata_files": 2,
+    "audit_originals": 2,
+    "complete_staged_files": 36,
+    "all_prepared_bytes_match_original_descriptors": true,
+    "whole_295_bank_audit_inherited": true,
+    "evaluation_embeddings_damaged_files_decompressed": 0,
+    "model_codec_optimizer_or_quality_computation_during_preparation": false
+  },
+  "design": {
+    "all_checkpoints": [
+      "initial",
+      "head8",
+      "head32",
+      "joint1",
+      "joint2"
+    ],
+    "contexts": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "original_trees": 40,
+    "source_leaves": 2920,
+    "payload_occurrences": 3040,
+    "matrices": 25,
+    "rows_per_matrix": 8,
+    "columns_per_matrix": 8,
+    "exact_fraction_cells": 1600,
+    "joint_quality_leafwise_before_expectation": true,
+    "diagonal_original_q_and_joint_and_batch_metrics_required": true,
+    "nonpositive_and_zero_results_preserved": true,
+    "original_checkpoint_selection_changed": false,
+    "heldout_evaluation_performed": false,
+    "statistical_population_test_claimed": false
+  },
+  "execution": {
+    "host": "rog",
+    "native_executable": "/usr/bin/python3",
+    "idempotency_key": "54bd-content-pairing-actual-first-v4",
+    "maximum_scientific_launches": 1,
+    "automatic_retry": false,
+    "child_budget_seconds_from_outer_start": 600,
+    "cleanup_total_seconds_max": 10,
+    "native_outer_timeout_seconds": 720,
+    "memory_max_bytes": 536870912,
+    "raw_bytes_cap": 33554432,
+    "raw_files_cap": 512,
+    "complete_original_child_native_stdout_stderr_and_exit_required": true,
+    "all_failures_retained": true
+  },
+  "prepared_source_identity_checks": {
+    "scientific_source_files": 12,
+    "complete_before_after_source_and_controller_bytes_bound": true,
+    "all_original_transport_identities_unchanged": true,
+    "create_only_new_output_absent_at_preflight": true
+  }
+}
