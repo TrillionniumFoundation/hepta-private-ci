@@ -1,0 +1,70 @@
+{
+  "schema": "natural-three-arm-comparison-readonly-peer-review-v1",
+  "reviewer": "repo_audit",
+  "status": "GO_SOURCE_ONLY",
+  "source_manifest_sha256": "82e45dde3bcb80d6b791a4d910c3501f8c42a7eb8d34137335b67d33c173ac7e",
+  "source_files": {
+    "PROTOCOL.json": {
+      "bytes": 6800,
+      "sha256": "c1a1d552a28ce376e15943eec347798051d3b469b6e7fedf03e347b76d2c0bf1"
+    },
+    "compare.py": {
+      "bytes": 12682,
+      "sha256": "5ba0226c3585b4b4cb6bcc29526ba83e145974c6b9bb9f8044a2ca78f85ed038"
+    },
+    "comparison_artifacts.py": {
+      "bytes": 17556,
+      "sha256": "b737b52573c3f3e8fc2c29e70f46b9e57b84db70fdff974e62de45e419856eb9"
+    },
+    "comparison_inputs.py": {
+      "bytes": 11025,
+      "sha256": "4db4d2a8a63ec4d0a5d0846ac7c318de0064d031dd23cf43c6720c151a2dc4a1"
+    }
+  },
+  "reader_manifest_sha256": "b86afcde5c42a76e519301ecbeb2fc80dcb0b43551a4390d65de9bd967e75665",
+  "reviewed_complete": [
+    "compare.py",
+    "comparison_artifacts.py",
+    "comparison_inputs.py",
+    "PROTOCOL.json",
+    "qualify_comparison.py",
+    "COMPARISON_PROTOCOL_ZH.md"
+  ],
+  "blocking_findings": [],
+  "resolved_finding": {
+    "subject": "Different recorded wall and CPU starting scopes",
+    "resolution": "The final metadata now states that whole scientific wall starts at generated ENTRY.py STARTED before source decoding/import/admission and ends after postchecks. CPU is cumulative RUSAGE_SELF user plus system without an entry baseline subtraction.",
+    "clarification_sha256": "e9ee197fea06bbbd9b26d49044ab9ed8893e5921a418ada4b68a26d0e7af4500",
+    "exact_source_diff_verified": true,
+    "numerical_or_control_flow_changes": false
+  },
+  "source_level_checks": [
+    "The six fixed orientations and roles match the protocol; none is selected or dropped after results.",
+    "Per-policy Q32 error 2^-33 propagates to [L_left-U_right-2^-32,U_left-L_right+2^-32] for different laws. Endpoint zero does not qualify a strict sign.",
+    "Complete original ZIP SHA/CRC/manifest, source/config/build and execution records bind to same-byte passed eleven-module audits. Comparison does not rerun codecs, interval transcendental arithmetic, autograd or generation.",
+    "Three distinct requests, config/build/input/environment and pilot initialization seals are fixed together before any recorded dispatch. Original receipt pointers bind each native job. Absence of unrecorded evaluation is explicitly not established.",
+    "All 827123 initial base F32 words match across arms; both phase arms also match all 24 body words. Their 16 initial train/eval tree identities are compared separately; mismatch retains all descriptions but disqualifies attribution solely to body training.",
+    "Every seven-batch context order and target hash matches across arms. Five checkpoints, four gradients, four acceptance decisions and the retained final endpoint are rebound to the passed original audit.",
+    "Exact joint G, four modality qualities, fee, reward, text measures, depth mass and explicit STOP are recombined from all 584 leaves per batch with total mass 8192. CE is not replaced by mean per-context CE or decomposed as mean reward.",
+    "Stored parameter word changes include signed zero and do not claim optimizer replay. Original fee excludes phase work; source-implied forward work and recorded timings are separate, with no equal-compute or speedup conclusion.",
+    "The comparison uses the eight fixed evaluation contexts descriptively, without population CI, independent-replicate or global-optimum claims."
+  ],
+  "qualification_history": {
+    "original_manifest_sha256": "71bcb17f50a529583a8151eeadc0e2c012edf68d744dad270174507be13fee2d",
+    "original_receipt_sha256": "19aa69507be66dc47884207cb88b8739de387a63f8a6af21f4667aac12487f9b",
+    "original_observed_passed_checks": 19,
+    "rerun_by_this_review": false,
+    "final_metadata_revision_has_new_execution_receipt": false,
+    "original_full_archive_integration_executed": false
+  },
+  "scope": {
+    "source_identity_and_AST_only": true,
+    "candidate_or_producer_imported": false,
+    "synthetic_or_real_experiments_executed": false,
+    "real_bank_or_natural_results_read": false,
+    "frozen_reader_core_transport_modified": false,
+    "private_originals_or_results_published": false,
+    "complete_comparison_runtime_qualified": false,
+    "execution_authorized_by_this_receipt": false
+  }
+}
