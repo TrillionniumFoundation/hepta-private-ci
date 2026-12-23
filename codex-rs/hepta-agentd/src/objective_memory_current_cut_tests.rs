@@ -6,6 +6,7 @@ use std::sync::atomic::AtomicUsize;
 
 use codex_hepta_memory::ForgetMemoryDraft;
 use codex_hepta_memory::StableMemoryId;
+use pretty_assertions::assert_eq;
 
 use super::*;
 
@@ -142,11 +143,15 @@ async fn physical_memory_guard_rechecks_sqlite_after_last_admission_verifier() {
         .guard
         .revalidate_for_provider_attempt(attempt.binding)
         .await
-        .expect_err("a source-only owner frontier change must reject the guard")
-        .to_string();
+        .expect_err("a source-only owner frontier change must reject the guard");
+    assert_eq!(
+        error.reason_code(),
+        "objective_memory_physical_input_unavailable"
+    );
     assert!(
-        error.contains("final CognitiveStore owner cut changed"),
-        "{error}"
+        error.detail().contains("final CognitiveStore owner cut changed"),
+        "{}",
+        error.detail()
     );
     assert_eq!(committed.load(Ordering::SeqCst), 1);
     let current = source
