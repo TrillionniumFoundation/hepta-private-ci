@@ -654,7 +654,7 @@ impl EngramRecallReceiptV1 {
         {
             return Err(EngramErrorV1::NonCanonical("engram_resources"));
         }
-        let expected_coverage = ratio_probability(
+        let expected_coverage = coverage::probability(
             self.selected_support.len(),
             usize::try_from(self.resources.candidate_records)
                 .map_err(|_| EngramErrorV1::Arithmetic)?,
@@ -958,7 +958,7 @@ pub fn settle_engram(
         .collect::<BTreeSet<_>>()
         .into_iter()
         .collect::<Vec<_>>();
-    let coverage = ratio_probability(selected_support.len(), candidate_scores.len())?;
+    let coverage = coverage::probability(selected_support.len(), candidate_scores.len())?;
     let confidence = active_confidence(&active_nodes)?;
     let mut resources = EngramResourceReceiptV1 {
         candidate_records: u32::try_from(union.entries.len()).unwrap_or(u32::MAX),
@@ -1390,6 +1390,7 @@ fn active_confidence(active_nodes: &[ActiveEngramNodeV1]) -> Result<ProbabilityQ
         .map_err(|_| EngramErrorV1::Arithmetic)
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn ratio_probability(
     numerator: usize,
     denominator: usize,
@@ -1554,3 +1555,6 @@ mod resource_budget;
 #[cfg(test)]
 #[path = "engram_tests.rs"]
 mod tests;
+
+#[path = "engram_coverage.rs"]
+mod coverage;

@@ -789,12 +789,16 @@
         "hia/cognitive_learned_order.hepta",
         "hia/cognitive_learned_order.buffer_contract.json",
         "hia/tests/test_cognitive_learned_order_abi.py",
-        "hia/tests/cognitive_learned_order_original.py"
+        "hia/tests/cognitive_learned_order_original.py",
+        "codex-rs/hepta-memory-retrieval/src/engram_coverage.rs",
+        "codex-rs/hepta-memory-retrieval/src/engram_coverage_tests.rs",
+        "codex-rs/hepta-types/src/fixed.rs",
+        "codex-rs/hepta-types/src/hia_native_fixed.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "MEM-2-RETRIEVAL",
       "technicalDocument": "docs/modules/memory.retrieval/TECHNICAL.md",
-      "interpretation": "declared_root_is_materialized_but_activation_acceptance_promotion_and_release_remain_separate;_execute_owner_observation_consumes_cognitive.store_owned_candidate_ranks_through_the_existing_Rust_adapter;_upstream_HIA_RRF_and_fixed_point_arithmetic_are_opt_in_partial_computation_not_a_migration_of_the_retrieval_engine_or_any_state_owner"
+      "interpretation": "declared_root_is_materialized_but_activation_acceptance_promotion_and_release_remain_separate;_execute_owner_observation_consumes_cognitive.store_owned_candidate_ranks_through_the_existing_Rust_adapter;_upstream_HIA_RRF_and_fixed_point_arithmetic_are_opt_in_partial_computation_not_a_migration_of_the_retrieval_engine_or_any_state_owner;_coverage_counts_after_original_512_candidate_validation_reuse_existing_FixedQ32_division;_general_u128_reference_and_weighted_confidence_remain_Rust;_no_new_HIA_protocol_or_writer"
     },
     {
       "module": "memory.federation",

@@ -93,7 +93,8 @@
       "authority": "none",
       "tests": [
         "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
-        "hia/tests/test_memory_engram_sparse_select_abi.py"
+        "hia/tests/test_memory_engram_sparse_select_abi.py",
+        "codex-rs/hepta-memory-retrieval/src/engram_coverage_tests.rs"
       ],
       "sourcePathExists": true,
       "designOperation": "engram_settle",
@@ -110,9 +111,17 @@
         {
           "path": "hia/memory_engram_sparse_select.hepta",
           "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/engram_coverage.rs",
+          "symbol": "probability"
+        },
+        {
+          "path": "codex-rs/hepta-types/src/fixed.rs",
+          "symbol": "FixedQ32::checked_div_toward_zero"
         }
       ],
-      "sourceSemantics": "The original snapshot, policy, cue, union and index validation, recurrence, resource receipts, coverage, confidence and digest construction remain in the Rust owner. With hia-native selected, only sparse_select delegates to memory_engram_sparse_select. The kernel retains the positive-only per-population cutoff before inhibition and clamping, then the global cutoff after inhibition; equal scores retain canonical node ordinal order. The default branch preserves the complete original sparse_select body. The borrowed-buffer adapter validates the entire returned activation frame before changing caller-owned activations and propagates Arithmetic on native refusal or malformed replies without fallback. This pure computation owns no state or external effects and does not establish product execution or activation."
+      "sourceSemantics": "The original snapshot, policy, cue, union and index validation, recurrence, resource receipts, weighted confidence and digest construction remain in the Rust owner. With hia-native selected, sparse_select delegates to memory_engram_sparse_select. The kernel retains the positive-only per-population cutoff before inhibition and clamping, then the global cutoff after inhibition; equal scores retain canonical node ordinal order. The default branch preserves the complete original sparse_select body. The borrowed-buffer adapter validates the entire returned activation frame before changing caller-owned activations and propagates Arithmetic on native refusal or malformed replies without fallback. This pure computation owns no state or external effects and does not establish product execution or activation. Both coverage call sites follow the unchanged 512-candidate validation. The explicit bounded adapter reuses existing FixedQ32 checked division: treating the two counts as raw values computes floor(numerator*2^32/denominator), and the complete bounded intermediate/result fits i64. Zero denominators retain the original zero result. The existing hepta-types/hia-native route performs this division in types_fixed operation 3; no HIA source, ABI, role, link feature or module is added. The complete general usize/u128 ratio remains byte-identical for default/reference use; weighted active_confidence and every state owner remain unchanged. Malformed public counts still fail the original earlier owner guards, and an internal bound violation returns Arithmetic without truncation or Rust fallback."
     },
     {
       "operation": "recall_generated_with_engram",

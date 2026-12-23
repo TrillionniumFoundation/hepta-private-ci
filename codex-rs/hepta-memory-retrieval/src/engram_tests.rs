@@ -2420,3 +2420,6 @@ fn sparse_selection_flows_through_complete_settling_receipt_and_recall() {
         );
     }
 }
+
+#[path = "engram_coverage_tests.rs"]
+mod coverage_tests;
