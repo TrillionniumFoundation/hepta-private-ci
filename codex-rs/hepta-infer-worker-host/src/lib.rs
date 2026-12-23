@@ -28,6 +28,10 @@ mod sequence_reader_runtime_v1;
 pub use sequence_reader_runtime_v1::SequenceReaderRuntimeV1;
 pub use sequence_reader_runtime_v1::SequenceRuntimeErrorV1;
 
+mod agentd_sequence_cell_v1;
+pub use agentd_sequence_cell_v1::AgentdSequenceCellOwnersV1;
+pub use agentd_sequence_cell_v1::AgentdSequenceCellStageV1;
+
 mod sequence_reader_provider_v1;
 pub use sequence_reader_provider_v1::CellSequenceReaderV1;
 pub use sequence_reader_provider_v1::CellSequenceReadoutV1;

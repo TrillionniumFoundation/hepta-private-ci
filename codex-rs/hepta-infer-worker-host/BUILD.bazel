@@ -11,7 +11,14 @@ codex_rust_crate(
         "src/sequence_reader_runtime_v1.rs",
     ],
     crate_name = "codex_hepta_infer_worker_host",
-    integration_compile_data_extra = ["src/final_use_issuer_test_support.rs"],
+    integration_compile_data_extra = [
+        "src/final_use_issuer_test_support.rs",
+        "//codex-rs/hepta-agentd:src/intelligence_product_test_fixture.rs",
+        "//codex-rs/hepta-agentd:src/intelligence_objective_test_fixture.rs",
+        "//codex-rs/hepta-agentd:src/intelligence_cell_scoring_test_fixture.rs",
+        "//codex-rs/hepta-agentd:src/intelligence_evaluation_test_fixture.rs",
+        "//codex-rs/hepta-agentd:src/intelligence_signed_test_fixture.rs",
+    ],
     test_data_extra = ["//codex-rs/cli:codex"],
     unit_test_dependency_replacements = {
         "//codex-rs/app-server-client": "//codex-rs/app-server-client:app-server-client-test-lib",
