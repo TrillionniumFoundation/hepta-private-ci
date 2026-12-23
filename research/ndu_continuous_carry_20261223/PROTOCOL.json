@@ -1,0 +1,75 @@
+{
+  "schema": "continuous-carry-compact-interface-checks-v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "profile": "hepta.phase.carry.input1.scalar-reference.v1",
+  "prior_sources_changed": false,
+  "physical": {
+    "widths": [
+      4,
+      4
+    ],
+    "input_dim": 1,
+    "dt": 0.1,
+    "substeps": 2,
+    "risk_weight": 6.2594850859985565,
+    "state_dtype": "binary64",
+    "body_coordinates": 28,
+    "U0_bound": 1,
+    "U1_bound": 1,
+    "bias_bound": 4,
+    "K_range": [
+      0,
+      64
+    ]
+  },
+  "public_projection": {
+    "features": 44,
+    "coordinates": 45,
+    "weight_bound": 1,
+    "bias_bound": 4,
+    "remaining_means": "after the generating action",
+    "non_STOP_actions": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "STOP": "outer caller terminates without feedback_step; low-level call rejects",
+    "scalar_is_information_sufficient": false
+  },
+  "checks": {
+    "call": "check_carry.run_checks(engine, emit)",
+    "fixed_checks": 16,
+    "finite_difference_directions": 12,
+    "objective_perturbations": 48,
+    "retained_records_if_complete": 65,
+    "no_RNG": true,
+    "no_real_model_data_optimizer": true,
+    "K": [
+      0,
+      2,
+      4
+    ],
+    "finite_difference_h": "2^-18",
+    "Richardson": "(4*central(h/2)-central(h))/3",
+    "fd_allowance": "2e-6*(1+abs(analytic))",
+    "split_adjoint_allowance": "2e-12+2e-11*maximum(abs(left),abs(right))",
+    "split_forward": "all sixteen state coordinates byte-identical",
+    "branch_guard": "all saved state/stage classifications unchanged under each FD perturbation; every sampled surface distance strictly positive",
+    "failure": "emit each completed point before final comparison; original exception/native stdout/stderr retained by caller; no automatic retry or tolerance change"
+  },
+  "retention": {
+    "F64_arrays": "dtype,shape,raw original words as hex,and SHA256",
+    "actual_reference_traces": "all states,stage states,rhs,slopes,input,parameters",
+    "no_dataclass_implicit_JSON": true,
+    "outer_framework_added": false
+  },
+  "non_claims": [
+    "No old zero-U0 qualification transfer",
+    "No batched speed claim",
+    "No automatic codec/argmax feedback derivative",
+    "No full-model or recursive-NDU scientific result",
+    "No adversarial forged-trace provenance validation",
+    "No first-passage or reset mechanism"
+  ]
+}
