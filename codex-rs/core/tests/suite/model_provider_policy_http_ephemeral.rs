@@ -456,3 +456,6 @@ fn inactive_policy_preserves_provider_retry_without_proposals() -> Result<()> {
         Ok(())
     })
 }
+
+#[path = "model_provider_policy_http_ephemeral_observer_tests.rs"]
+mod observer_tests;
