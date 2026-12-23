@@ -1,4 +1,6 @@
-# distribution-observer v1 唯一有界执行与证据
+# PyTorch-only + fixed NVIDIA v1 执行与证据
+
+本文件保留父版本历史段落；当前新增范围与覆盖的字段由末节明确限定。
 
 使用正常官方 Colab research-3600s-128m-v1；维持一张 T4、私有研究输入、128MiB新单文件、8MiB stdout/stderr 与原输出清单。不得选 public-ml 伪装私有源码，也不把 private-owned-encoder 的专用资源合同套到此模型。
 新distribution-observer-v1 job/key/完整 source freeze 与目录须明确记录；R1/R2已终态且release原件保留，R3旧key仍未确认released，独立metadata UNKNOWN不重交。R4/R5/R6均已真实失败并正常release，不能把R4未保存的nvjitlink版本补填，也不能把R6元数据选择异常写成缺包。新只读inventory资源已经正常release，不复用其job/key。R7/R8/R9原失败与正常release分别保持，不补填原R7路径；V3仅元数据候选未被用于替代真实模型。无自动账户轮换、重试或超时扩额。
@@ -25,3 +27,12 @@ byte-only build_payload.py 与科学 launch.py 保持父字节。它们消费完
 仍以原正常官方 Colab research-3600s-128m-v1、原已授权账号和 T4 申请新独立 profile 作业。当前不作资源调用；现场必须通过正常资源准入，不能绕过未决 allocation、修改权限/限额、轮换账号或重复独立 UNKNOWN metadata 的 key。只有原 metadata 的正规观察可确定其状态，当前不推断已结束或释放。
 本候选不是 Kaggle 通用包：严格 CPython 3.13.18/executable、目录、T4 和 RLIMIT_FSIZE 必须全部成立。Kaggle 只有在正常官方资源接口与该完整原合同实际匹配时才能使用；否则保持阻塞，另设经审候选，不能靠换 provider 放宽本合同。
 正式 source 发布、22 项回读/实际 ref 收据、30 输入新字节复制核对和正常资源准入闭合后再构造最终 payload 与请求。未知的 future publication/receipt/provider UUID 保持空值；不伪造可运行成功身份。完整阶段 argv 和占位来源见外部 plans/REQUEST_TEMPLATE.json。
+
+## PyTorch-only + fixed NVIDIA v1 的新执行身份
+
+本次科学工作根为 ndu_full_checkpoint_text_pytorch_nvidia_v1；bootstrap仅改该独立 root 字面，builder 和原 launch/Owner 原字节。旧任务/root/artifact/UNKNOWN均不复用或覆盖；provider资源本身只由root经正常账号/owner接口决定。
+本轮21源+freeze+30输入+实际发布收据仍为53普通文件，45 capsule+8原固定URL不变。新worker字段 science-worker-nosite-pytorch-only-v2 覆盖父节的旧字段描述，no-site基础检查不变。
+执行前必须实际核40例标准库fixture的source/RESULT/H终态/双EOF及其限定范围，再以真实22 source Git内容/blob/正常ref和新receipt组装；资格状态在未运行时保持未运行，不在源码写预期passed。
+stage/source与unit fixture输出分离；只有root正式publication/receipt两槽可填入已准备byte-builder请求。payload先发布回读，再由root提交新独立科学job；不得重发已失败17a00658或未知H1508a。
+完整来源核验/B wire/compiler与观察全部计入同一原3600s；绝对时限120/180/360/480/1200/2880/3400/3470/3490/3540/3580/3600及CPU/GPU/文件/日志上限不变。任一来源、实际 backend、ABI/权重/输出或清理失败仍失败。
+fixture和源码审阅不能证明新运行成功；原 actual_requests/actual_backbone_forwards=null、weights/pre-ready实测零与新的实际计数分别保留。

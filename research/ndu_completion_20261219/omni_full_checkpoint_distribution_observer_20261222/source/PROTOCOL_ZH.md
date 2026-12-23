@@ -1,4 +1,6 @@
-# Omni 完整 checkpoint 真实文本闭环：distribution-observer v1
+# Omni 完整 checkpoint：PyTorch-only + fixed NVIDIA v1
+
+本文件保留父版本历史段落；当前新增范围与覆盖的字段由末节明确限定。
 
 本轮以已发布完整 alias 源码 5e7da25bf652e25b83a618c0aa672dfd5a41c741 为父，保持 lijiang/Omni-Diffusion@2233ee1ae2aa2b63e00466197afdeea0ca9e0901、原四请求、模型输入和计算预算。沿用科学 worker 的 -I -S -B 启动合同，保留两个已验证的官方虚拟模块 owner 映射，增加已资格的失败 owner 与 HTTP 尝试记录；普通文件、包、设备、网络及官方完整 wheel/RECORD 准入保持。R7 的顶层 owner 修复、provider 自身 setuptools、原 Torch active setuptools>=77.0.3 及完整 official wheel/RECORD/native 门保留。新环境实际版本必须按原合同重新取得和验证；不重发独立 UNKNOWN 元数据任务。
 原 4 shard 合计 16,075,690,238 B、1,260 参数键；逐张量暂存安装仍不可使用，全部原 shard SHA 通过才 READY，之后才运行原生成器。不得整 shard 落盘、重试、分片规避上限或重复下载模型第二份。
@@ -46,3 +48,15 @@ worker 的既有结果 schema / scientific_startup_profile 字段字面 science-
 每次已准入 URL 的 open 前登记 attempted，异常保存原 URL、HTTP status（可得时）、error type 和最多 2048 字符信息，原异常继续抛出。失败尝试也计入原 256 上限；不增加域名、redirect、retry、wheel 或 body 配额。模块拒绝记录保存有序 distribution_owners 与当前 active_distribution_owner；这些是安装元数据观察，不是官方来源已验证结论。
 worker 仅新增在原 closure.close 前把该 HTTP 尝试表复制到 RESULT 的 official_wheel_http_attempts_before_close 字段；随后仍执行全部原文件/设备首末核验，失败仍失败。该新赋值只经静态审查，不冒充六例已执行的 worker 测试。诊断/日志写失败、早期 bootstrap 失败或强制终止仍可能只留下部分产物，最终以真实 provider OS 终态和所有可得原件为准。
 原 21 源槽位、30 输入、十个固定 wheel、真实四请求、全部来源/ABI/runtime/预算门和 Owner 均保留。旧 RESULT schema 及 repair_revision 历史字面保持；新身份由 source freeze、publication 与独立工作根绑定。此候选没有启动新的 provider、导入候选或运行模型。
+
+## PyTorch-only + fixed NVIDIA v1：本次新增合同
+
+本节描述父 a10a55064b6d37ef92f18e2956ec3f0d1670b9f1 的新独立 profile；以上各 R 版/observer 字面保留历史范围。科学 RESULT.scientific_startup_profile 新值为 science-worker-nosite-pytorch-only-v2；NoSiteEntry 自身仍记录相同 no-site 基础合同 v1。
+旧 provider 17a00658-82b6-4da5-8026-fe33a81af239 已 failed/1、stopped=true；bootstrap 和 fixed google namespace 已通过，首错为 nx-cugraph-cu13==26.6.0 的唯一 wheel 选择。原模型请求/forward 的 null 不补为零；未知 H1508a 不重放。
+worker 在首次 Transformers/FunASR/第三方神经包 import 之前固定官方五键 USE_TORCH=1、USE_TF=0、USE_FLAX=0、FORCE_TF_AVAILABLE=0、USE_TORCH_XLA=0；键已继承且不同则拒绝，不清理预载模块、不猴补官方模块。父 launcher/pip 的环境不被该设置重写。
+required imports、模型源码 import 之后与最终清理分别保存实际 flag/模块表；五键必须稳定，Transformers 的四个布尔可用性应为 true/false/false/false，TF/JAX/Keras/Flax/XLA 家族实际在场则拒绝。失败很早、尚无 Transformers 时只在最终清理允许缺席，不把缺席当实际模型通过。
+官方 Transformers4.51.3 的 modeling_utils→loss_utils→loss_for_object_detection→image_transforms 链会按可用性导入 TF/JAX；本更改使用官方环境选择入口。FunASR1.4.30 包级 import_submodules 保持原样；原36必需 imports 及所有实际载入模块/native maps仍须来源闭包，不因选择 PyTorch 就忽略余下分发。
+仅 nx-cugraph-cu13==26.6.0 且实际 WHEEL Tag 集合恰为 py3-none-any 增加一条固定 NVIDIA 官方 URL；全 wheel 153298B/SHA9c54b70dc34ed4c75a9cf9565c64e227d18aa69a28c32334e13524b8d7e108ef 后才解析所属 RECORD。不是任意 NVIDIA 主机、版本、RAPIDS 包或 trial fallback。
+该 wheel 的 PyPI sdist 是官方 wheel-stub，pyproject 明列 pypi.nvidia.com；固定 NVIDIA index SHA 是本次保存的审阅快照，不伪称运行时重复 GET。未知实际 installed tags 仍由真实运行门核验。
+40 项离线资格只有固定官方 AST/完整 wheel 字节与假环境；结果尚需唯一实测。完整云执行的外部门消费其实际 RESULT/终态/冻结身份；原 launch.py 不自动消费该 fixture 结果，不把 fixture 通过当现场闭包通过。
+原全部输入30、1260参数键、四个文本请求/80 forwards、ABI/meta/checkpoint/设备/完整费用和绝对时限不改。完整来源仍可能因其他真实分发或预算失败；本版本不承诺128 owners或5GiB必然足够。

@@ -1,4 +1,6 @@
-# no-site v1 B：官方依赖、实际加载闭包与有限 ABI 门
+# 官方来源与实际闭包：PyTorch-only + fixed NVIDIA v1
+
+本文件保留父版本历史段落；当前新增范围与覆盖的字段由末节明确限定。
 
 本组是 SOURCE ONLY 候选；以下R5/R6/R7修订节保留各父版本历史，新科学启动差异只由末节及主协议定义。具体冻结源码发布并核对后才运行；当前未下载完整 wheel、import 候选、调用 CUDA、执行模型或安装新环境。
 
@@ -75,3 +77,11 @@ preimport_native的setuptools完整official wheel/全部非self RECORD门不变�
 
 上述 alias-aware 段为父版本历史。本轮精确保留其两个虚拟模块 guard，并采用已实际 6 例通过的 observer 字节。HTTP open 前保存尝试；open/headers 错误保留 URL/status/type/message 并原样失败，成功仅在完整 body/EOF/deadline 后标 body_complete。第三方模块拒绝保存全部候选 owner 及当前检查中的 owner/name/version；不以安装元数据推定 wheel 已存在或来源可靠。
 父 google 404 缺失的三项仍 unknown，不能追认。本轮若再失败，只报告实际记录；前置元数据、快照、磁盘、收尾核验或外部终止可能使原件不完整。worker 先把尝试账本附到 RESULT，再执行原 close；原来源、RECORD、版本、网络、设备、闭包、时钟及实际退出门均未削弱。
+
+## 本次固定 NVIDIA 来源与 PyTorch-only 差分
+
+以上为各父版本历史；本次 resolver 的唯一新例外是 normalized name=nx-cugraph-cu13、version=26.6.0、installed tags={py3-none-any}。唯一允许 URL 为 https://pypi.nvidia.com/nx-cugraph-cu13/nx_cugraph_cu13-26.6.0-py3-none-any.whl；URL 本身精确匹配，不将 NVIDIA 全主机加入 HOSTS。
+固定整包153298B/SHA9c54b70dc34ed4c75a9cf9565c64e227d18aa69a28c32334e13524b8d7e108ef；保存 index SHA db6612b6996e77d452fa2008a27d24e6ea8e18509b910b1d08273c1feb2bb39f 仅作来源审阅依据。实际整包、唯一顶层 RECORD、SHA/尺寸/CRC/尾范围、所有被消费的安装成员、收尾首末门均继续原实现。
+所有其余版本/名称仍走原 PyPI 或两 PyTorch cu130 入口；缺失/含糊继续失败，不试候选、改安装或放宽版本。128分发、5GiB总body、256 HTTP、单包1GiB、32MiB retained RECORD不变，固定 wheel也计费。
+新worker五键和实际观察只选择官方支持的 PyTorch 后端分支；不改依赖预检 declared/required 路线，不改 FunASR 广义递归导入，不排除已加载模块或 native maps。没有给实际尚未验证的 owner 填造官方来源。
+旧 imports snapshot10027条已逐条保留；保存 RECORD 覆盖仅能证明其中2312个模块条目。剩余路径不等于来源错误，已失败处之后的未保存 owner/tag/完整wheel-size保持未知，不能据 root 名单证明下一轮128/5GiB必过。
