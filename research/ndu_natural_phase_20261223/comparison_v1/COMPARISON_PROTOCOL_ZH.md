@@ -56,7 +56,9 @@
 
 原独立审计必须由冻结的 11 模块 reader 完成，必须 `passed=true`，且绑定同一个完整 ZIP 和同一个原科学源、295 文件 bank、环境。比较器再次完整核验 ZIP SHA/CRC/manifest、保留源和 execution identity，然后重绑七个 batch、五个 checkpoint、四个 gradient/decision 的原身份。媒体重新解码、区间超越函数计算、梯度或模型执行不会在此重复；这些核验继承自同字节的通过审计。
 
-外部 runtime receipt 的 JSON 字段位置通过 prospective JSON pointer 明确固定。比较器将三请求与原 ZIP 中保存的 native job/payload/endpoint/kernel/session 身份相连，要求原 terminal 记录成功且进程已停止，记录派发时间不早于 freeze。仅凭文件哈希、声明和时钟文本无法证明历史上不存在未记录的 eval；必须保留这项证明范围，不能把它写成独立重演的时间顺序。
+外部 runtime receipt 的 JSON 字段位置通过 prospective JSON pointer 明确固定。v2 请求冻结明确使用两份分别 SHA 绑定的原件：`request_record` 是原 execute CLI JSON，提供 request ID 和 native job ID；`terminal_record` 是原 native status JSON，提供原九项 terminal 身份/状态，并直接从 `/dispatched_at` 读取 Unix 秒数。比较器将三请求与原 ZIP 保存的 native job/payload/endpoint/kernel/session 身份相连，要求成功且进程已停止。不会把 plan 的 `created_at` 或外层操作时间当作实际派发时刻，也不构造一份冒充原生记录的组合收据。
+
+派发值必须是解析后的有限 JSON `int` 或 `float`，拒绝 bool、字符串及非有限值；它通过 `Fraction` 转为精确比值。freeze 的 UTC 文本最多六位小数，按整日、整秒和微秒转换为有理数，两者直接比较，允许相等。此精确性针对解析所得整数或 binary64 浮点数，不声称原 JSON 十进制词法数已按任意精度有理数解释；没有额外的浮点 timestamp、UTC 舍入或截断。输出保留原 parsed 数值及双方精确比值。仅凭文件哈希、声明和时钟读数无法证明历史上不存在未记录的 eval，也不能证明主机时钟绝对真实；必须保留这项范围。
 
 三臂的全部 827123 个 base 初始 F32 words 必须逐字节相同；fixed 与 trainable 的完整 base 加 24 个 body words 也必须逐字节相同，且符合 pilot seals。这个条件由原 `audit_state.compare_initial_checkpoints` 实际检查，不靠“随机种子相同”的声明。
 
@@ -88,12 +90,14 @@ python compare.py \
   --output /absolute/private/new_comparison_directory
 ```
 
-`comparison_inputs.validate_freeze` 和 `validate_results` 给出严格字段模式。`qualify_comparison.synthetic_freeze` 是显式标为 `SYNTHETIC_ONLY` 的接口示例，不能冒充真实请求；实际冻结文件必须以原来源填充。`runtime_pointer_maps.request` 固定 `request_id/job_id/dispatch_utc`，`terminal` 固定 `job_id/payload_sha256/endpoint/kernel_id/session_id/state/exit_code/execution_stopped/process_group_alive`。每个完成原件描述符恰为 `{path,bytes,sha256}`。
+`comparison_inputs.validate_freeze` 和 `validate_results` 给出严格字段模式。冻结 schema 为 `natural-phase-three-arm-request-freeze-v2`；completed-inputs 仍为 v1，因为原件描述符未增减。`qualify_comparison.synthetic_freeze` 是显式标为 `SYNTHETIC_ONLY` 的示例，不能冒充真实请求。`runtime_pointer_maps.request` 仅含 `request_id/job_id`，`terminal` 仍含 `job_id/payload_sha256/endpoint/kernel_id/session_id/state/exit_code/execution_stopped/process_group_alive`。新增 `dispatch` 必须完整等于 `{"record":"terminal_record","pointer":"/dispatched_at","encoding":"unix-seconds-json-number"}`。每个完成原件描述符仍恰为 `{path,bytes,sha256}`。
 
 新目录权限 0700、文件 0600，输出为 `REQUEST.private.json`、`COMPARISON.private.json` 和完整六行 `FIXED_COMPARISONS.private.csv`。若失败，则保留完整异常和已经完成到的阶段；原件、规则及目录不会被覆盖。比较结果和原 checkpoint 均为私有，不自动公开。
 
 ## 6. 资格范围
 
 本目录合成资格使用标准库生成的八个异质 context、人工媒体和完整尺寸的 F32 checkpoint，检查精确汇总、六个差方向、严格零边界、初值完整 words、相同 cohort、原 runtime 字段绑定、只创建输出和失败拒绝。它没有读取真实自然 bank 或结果，没有调用生产者、Torch、NumPy 或物理模型。合成接口通过不能替代未来三个真实原件的完整独立审计及此比较器的实际运行。
+
+旧接口与完整源闭包保存于 `history/native_binding_before/`。最初的 19 项资格只绑定其当时的源，不重标为 v2 已执行；v2 合成资格和实际 pilot **原生执行元数据**接口检查各自保存首次结果。后者只读 execute/native status 两份原件，不读科学 ZIP、bank、树或质量；其测试用参考时间并非三正式请求的 prospective freeze，不据此宣称正式训练已派发或时间门已通过。
 
 来源为本仓冻结的 `TRAINING_PROTOCOL_DRAFT.json`、21 文件原科学 snapshot、`audit_v1/NATURAL_AUDIT_SOURCE_MANIFEST.json` 及该目录 `audit_batches.py`、`audit_state.py`、`audit_schedule.py`、`audit_execution.py`。此文整理已有协议的比较接口和误差传播，不提出新的最优性定理。

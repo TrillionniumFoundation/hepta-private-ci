@@ -1,5 +1,6 @@
 """Immutable comparison inputs and prospective request identities; stdlib only."""
 from datetime import datetime, timezone
+from fractions import Fraction
 import hashlib
 import json
 import math
@@ -14,7 +15,9 @@ CORE_SHA = 'cae065951c9e915448a5077bee0fd6491c6d45ccbf73d6da6e1ddb9327d55a64'
 BANK_SHA = 'c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc'
 BANK_IDENTITY = 'ae5eff9d3f0be8ec807b51943249938aaedfa6fce66a9c6dd457efb808bfdc3b'
 SOURCES = {'comparison_inputs.py','comparison_artifacts.py','compare.py','PROTOCOL.json'}
-REQUEST_FIELDS = {'request_id','job_id','dispatch_utc'}
+REQUEST_FIELDS = {'request_id','job_id'}
+DISPATCH_MAPPING = {'record':'terminal_record','pointer':'/dispatched_at',
+                    'encoding':'unix-seconds-json-number'}
 TERMINAL_FIELDS = {'job_id','payload_sha256','endpoint','kernel_id','session_id','state',
                    'exit_code','execution_stopped','process_group_alive'}
 
@@ -113,6 +116,21 @@ def utc(value):
     return result
 
 
+def utc_seconds(value):
+    elapsed=utc(value)-datetime(1970,1,1,tzinfo=timezone.utc)
+    return Fraction(elapsed.days*86400+elapsed.seconds)+Fraction(elapsed.microseconds,1000000)
+
+
+def dispatch_seconds(value):
+    need(type(value) in (int,float) and (type(value) is int or math.isfinite(value)),
+         'Original dispatch is a finite JSON numeric Unix-seconds value, not a bool or string')
+    return Fraction(value)
+
+
+def fraction_words(value):
+    return [str(value.numerator),str(value.denominator)]
+
+
 def pointer(value, address):
     need(type(address) is str and address.startswith('/') and len(address)<=512,
          'Prospectively frozen bounded JSON pointer')
@@ -133,7 +151,7 @@ def validate_freeze(value, protocol_sha):
     fields={'schema','status','protocol_sha256','reader_manifest_sha256','core_snapshot_sha256',
         'bank_manifest_sha256','whole_bank_identity_sha256','declaration','pilot','arms'}
     need(type(value) is dict and set(value)==fields
-         and value['schema']=='natural-phase-three-arm-request-freeze-v1'
+         and value['schema']=='natural-phase-three-arm-request-freeze-v2'
          and value['status']=='frozen-before-three-training-dispatches'
          and value['protocol_sha256']==protocol_sha and value['reader_manifest_sha256']==READER_SHA
          and value['core_snapshot_sha256']==CORE_SHA and value['bank_manifest_sha256']==BANK_SHA
@@ -164,10 +182,12 @@ def validate_freeze(value, protocol_sha):
         need(plan['expected_initial_sha256']==initial
              and plan['expected_base_sha256']==pilot['initial_base_sha256'],'All requests use the same pilot-sealed initialization')
         maps=plan['runtime_pointer_maps']
-        need(set(maps)=={'request','terminal'} and set(maps['request'])==REQUEST_FIELDS
-             and set(maps['terminal'])==TERMINAL_FIELDS,'Frozen original runtime receipt field maps')
+        need(set(maps)=={'request','dispatch','terminal'} and set(maps['request'])==REQUEST_FIELDS
+             and set(maps['terminal'])==TERMINAL_FIELDS and maps['dispatch']==DISPATCH_MAPPING,
+             'Frozen request/terminal pointers and explicit native Unix dispatch mapping')
         need(all(type(p) is str and p.startswith('/') and len(p)<=512
-                 for group in maps.values() for p in group.values()),'Bounded predeclared runtime field pointers')
+                 for name in ('request','terminal') for p in maps[name].values()),
+             'Bounded predeclared runtime field pointers')
     for key in ('core_manifest_sha256','bank_transport_sha256','qualified_environment_sha256'):
         need(len({value['arms'][arm][key] for arm in ARMS})==1,'Identical scientific environment and original bank across arms')
     return value
@@ -194,14 +214,23 @@ def runtime_binding(inputs, original, plan, freeze_time, identity):
     request=inputs.json(original['request_record'],2*1024**2)
     terminal=inputs.json(original['terminal_record'],2*1024**2)
     maps=plan['runtime_pointer_maps']
+    need(maps['dispatch']==DISPATCH_MAPPING,'Dispatch comes directly from the original native status')
     req={key:pointer(request,path) for key,path in maps['request'].items()}
     end={key:pointer(terminal,path) for key,path in maps['terminal'].items()}
+    recorded_dispatch=pointer(terminal,maps['dispatch']['pointer'])
+    dispatched=dispatch_seconds(recorded_dispatch)
+    frozen=utc_seconds(freeze_time)
     need(req['request_id']==plan['request_id'] and req['job_id']==identity['job_id']
-         and utc(req['dispatch_utc'])>=utc(freeze_time),'Frozen request binds the recorded native job after the freeze')
+         and dispatched>=frozen,'Frozen request binds the recorded native job after the freeze')
     need({key:end[key] for key in identity}==identity and end['state']=='succeeded'
          and type(end['exit_code']) is int and end['exit_code']==0
          and end['execution_stopped'] is True and end['process_group_alive'] is False,
          'Complete stopped successful native job matches the original scientific record')
-    return dict(request_id=plan['request_id'],native_identity=identity,recorded_dispatch_utc=req['dispatch_utc'],
+    return dict(request_id=plan['request_id'],native_identity=identity,
+        recorded_dispatch_unix_seconds=recorded_dispatch,
+        recorded_dispatch_seconds_exact_ratio=fraction_words(dispatched),
+        recorded_freeze_seconds_exact_ratio=fraction_words(frozen),
+        dispatch_mapping=dict(DISPATCH_MAPPING),
+        dispatch_number_scope='Exact Fraction of the parsed finite JSON int or binary64 float; no derived UTC string or additional rounding.',
         request_record_sha256=original['request_record']['sha256'],terminal_record_sha256=original['terminal_record']['sha256'],
         absence_of_unrecorded_earlier_evaluation_independently_proven=False)

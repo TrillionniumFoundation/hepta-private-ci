@@ -51,9 +51,13 @@ def synthetic_freeze(protocol_sha):
                           'qualified_environment_sha256')},
             expected_initial_sha256=pilot['initial_base_sha256'] if arm=='plain' else pilot['initial_phase_sha256'],
             expected_base_sha256=pilot['initial_base_sha256'],
-            runtime_pointer_maps=dict(request={key:'/request/'+key for key in inp.REQUEST_FIELDS},
-                terminal={key:'/execution/'+key for key in inp.TERMINAL_FIELDS}))
-    return dict(schema='natural-phase-three-arm-request-freeze-v1',status='frozen-before-three-training-dispatches',
+            runtime_pointer_maps=dict(request=dict(request_id='/result/request_id',job_id='/result/adapter_job_id'),
+                dispatch=dict(inp.DISPATCH_MAPPING),
+                terminal={key:('/'+key if key in ('job_id','payload_sha256','endpoint','kernel_id','session_id')
+                                  else '/cloud_receipt/'+{'execution_stopped':'cloud_execution_stopped',
+                                      'process_group_alive':'cloud_process_group_alive'}.get(key,key))
+                          for key in inp.TERMINAL_FIELDS}))
+    return dict(schema='natural-phase-three-arm-request-freeze-v2',status='frozen-before-three-training-dispatches',
         protocol_sha256=protocol_sha,reader_manifest_sha256=inp.READER_SHA,core_snapshot_sha256=inp.CORE_SHA,
         bank_manifest_sha256=inp.BANK_SHA,whole_bank_identity_sha256=inp.BANK_IDENTITY,
         declaration=dict(recorded_utc='2026-12-23T00:00:00Z',all_three_requests_unexecuted=True,
@@ -129,6 +133,29 @@ def checks(records, directory):
     plan=synthetic_freeze(protocol_sha)
     assert inp.validate_freeze(plan,protocol_sha)==plan
     passed('complete_pre_dispatch_three_request_freeze')
+    changed=deepcopy(plan); changed['schema']='natural-phase-three-arm-request-freeze-v1'
+    rejected(lambda:inp.validate_freeze(changed,protocol_sha))
+    changed=deepcopy(plan); changed['arms']['plain']['runtime_pointer_maps']['request']['dispatch_utc']='/result/created_at'
+    rejected(lambda:inp.validate_freeze(changed,protocol_sha))
+    passed('old_freeze_and_request_plan_time_as_dispatch_rejected')
+    for key,value in (('record','request_record'),('pointer','/created_at'),('encoding','utc-string')):
+        changed=deepcopy(plan); changed['arms']['plain']['runtime_pointer_maps']['dispatch'][key]=value
+        rejected(lambda:inp.validate_freeze(changed,protocol_sha))
+    changed=deepcopy(plan); changed['arms']['plain']['runtime_pointer_maps']['dispatch']['fallback']='/created_at'
+    rejected(lambda:inp.validate_freeze(changed,protocol_sha))
+    passed('dispatch_mapping_exact_native_record_pointer_and_encoding')
+    assert inp.utc_seconds('1970-01-01T00:00:00.000001Z')==F(1,1000000)
+    assert inp.utc_seconds('1969-12-31T23:59:59.999999Z')==F(-1,1000000)
+    assert inp.utc_seconds('2026-12-23T00:00:00Z')==F(1797984000)
+    passed('freeze_UTC_microseconds_are_exact_without_float_timestamp')
+    assert inp.dispatch_seconds(1)==F(1) and inp.dispatch_seconds(0.1)==F(*0.1.as_integer_ratio())
+    assert inp.dispatch_seconds(0.1)!=F(1,10)
+    assert inp.dispatch_seconds(math.nextafter(1.0,math.inf))>F(1)
+    assert inp.dispatch_seconds(math.nextafter(1.0,-math.inf))<F(1)
+    passed('parsed_JSON_integer_and_binary64_dispatch_ratio_no_extra_rounding')
+    for bad in (True,False,None,'1797984001','2026-12-23T00:00:01Z',math.inf,-math.inf,math.nan,[],{}):
+        rejected(lambda:inp.dispatch_seconds(bad))
+    passed('non_numeric_bool_string_or_nonfinite_dispatch_rejected')
     for field in ('all_three_requests_unexecuted','natural_evaluation_results_unseen','no_result_based_request_adaptation'):
         changed=deepcopy(plan); changed['declaration'][field]=False
         rejected(lambda:inp.validate_freeze(changed,protocol_sha))
@@ -141,18 +168,32 @@ def checks(records, directory):
     rejected(lambda:inp.validate_freeze(changed,protocol_sha))
     passed('missing_duplicated_request_or_unsealed_initialization_rejected')
     identity=dict(job_id='SYNTHETIC_JOB',payload_sha256=inp.sha(b'payload'),endpoint='SYNTHETIC',kernel_id='k',session_id='s')
-    request=dict(request=dict(request_id=plan['arms']['plain']['request_id'],job_id=identity['job_id'],dispatch_utc='2026-12-23T00:00:01Z'))
-    terminal=dict(execution=dict(**identity,state='succeeded',exit_code=0,execution_stopped=True,process_group_alive=False))
+    request=dict(result=dict(request_id=plan['arms']['plain']['request_id'],adapter_job_id=identity['job_id'],
+        created_at='2026-12-22T00:00:00+00:00'))
+    terminal=dict(**identity,dispatched_at=1797984001.0,
+        cloud_receipt=dict(state='succeeded',exit_code=0,cloud_execution_stopped=True,cloud_process_group_alive=False))
     original=dict(request_record=record_file(directory,'request.json',request),terminal_record=record_file(directory,'terminal.json',terminal))
     checked=inp.Inputs()
     binding=inp.runtime_binding(checked,original,plan['arms']['plain'],plan['declaration']['recorded_utc'],identity)
     checked.postcheck()
     assert binding['absence_of_unrecorded_earlier_evaluation_independently_proven'] is False
+    assert binding['recorded_dispatch_seconds_exact_ratio']==['1797984001','1']
+    assert binding['recorded_freeze_seconds_exact_ratio']==['1797984000','1']
+    assert binding['recorded_dispatch_unix_seconds']==terminal['dispatched_at']
     passed('original_runtime_pointer_maps_bind_job_and_explicit_chronology_scope')
+    equal=inp.runtime_binding(inp.Inputs(),original,plan['arms']['plain'],'2026-12-23T00:00:01Z',identity)
+    assert equal['recorded_dispatch_seconds_exact_ratio']==equal['recorded_freeze_seconds_exact_ratio']
+    rejected(lambda:inp.runtime_binding(inp.Inputs(),original,plan['arms']['plain'],'2026-12-23T00:00:01.000001Z',identity))
+    passed('equal_dispatch_boundary_passes_and_one_microsecond_late_freeze_rejects')
+    for index,value in enumerate((True,'1797984001',None)):
+        changed_terminal=dict(terminal,dispatched_at=value)
+        changed_original=dict(original,terminal_record=record_file(directory,'dispatch-type-'+str(index)+'.json',changed_terminal))
+        rejected(lambda:inp.runtime_binding(inp.Inputs(),changed_original,plan['arms']['plain'],plan['declaration']['recorded_utc'],identity))
+    passed('actual_binding_rejects_typed_dispatch_substitution')
     rejected(lambda:inp.runtime_binding(inp.Inputs(),original,plan['arms']['plain'],'2026-12-23T00:00:02Z',identity))
     changed=dict(identity,job_id='OTHER')
     rejected(lambda:inp.runtime_binding(inp.Inputs(),original,plan['arms']['plain'],plan['declaration']['recorded_utc'],changed))
-    changed=deepcopy(plan['arms']['plain']); changed['runtime_pointer_maps']['terminal']['job_id']='/execution/kernel_id'
+    changed=deepcopy(plan['arms']['plain']); changed['runtime_pointer_maps']['terminal']['job_id']='/kernel_id'
     rejected(lambda:inp.runtime_binding(inp.Inputs(),original,changed,plan['declaration']['recorded_utc'],identity))
     passed('early_dispatch_wrong_native_job_or_wrong_receipt_field_rejected')
     changed=deepcopy(original); changed['request_record']['sha256']='0'*64
@@ -242,7 +283,7 @@ def main():
              'qualify_batches.py','qualify_codec_tree.py')
     observed={name:dict(bytes=len((READER/name).read_bytes()),sha256=inp.sha((READER/name).read_bytes())) for name in helpers}
     started,records=time.monotonic(),[]
-    report=dict(schema='natural-three-arm-comparison-synthetic-qualification-v1',passed=False,
+    report=dict(schema='natural-three-arm-comparison-synthetic-qualification-v2',passed=False,
         candidate_sources=files,independent_stdlib_fixture_sources=observed,
         real_bank_or_natural_outcomes_read=False,ML_or_producer_imported=False,
         complete_original_archive_integration_executed=False,

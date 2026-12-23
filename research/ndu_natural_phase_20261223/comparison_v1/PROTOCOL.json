@@ -1,5 +1,5 @@
 {
-  "schema": "natural-phase-three-arm-prospective-comparison-v1",
+  "schema": "natural-phase-three-arm-prospective-comparison-v2",
   "status": "prospective_source_and_synthetic_only_before_natural_evaluation_results",
   "arms": ["plain", "phase_fixed", "phase_trainable"],
   "independent_reader_manifest_sha256": "b86afcde5c42a76e519301ecbeb2fc80dcb0b43551a4390d65de9bd967e75665",
@@ -13,6 +13,22 @@
     "no_arm_or_round_or_checkpoint_reselection_from_intermediate_results": true,
     "external_request_freeze_SHA_and_completed_result_manifest_SHA_required": true,
     "chronology_scope": "The reader checks immutable declarations, exact request/config/build identities and recorded request-to-native-job bindings. It cannot independently establish the absence of earlier unrecorded evaluation from hashes or wall-clock text. Root must publish the three-request freeze before dispatch and retain the original runtime records."
+  },
+  "runtime_receipt_binding": {
+    "freeze_schema": "natural-phase-three-arm-request-freeze-v2",
+    "completed_inputs_schema_unchanged": "natural-phase-three-arm-completed-inputs-v1",
+    "request_record": "Original execute CLI JSON, externally fixed path/bytes/SHA; request_id and native job_id use frozen JSON pointers.",
+    "terminal_record": "Original native status JSON, externally fixed path/bytes/SHA; all nine terminal identity/state fields keep their frozen pointers.",
+    "dispatch_mapping": {
+      "record": "terminal_record",
+      "pointer": "/dispatched_at",
+      "encoding": "unix-seconds-json-number"
+    },
+    "chronology_arithmetic": "Fraction of the finite parsed JSON int or binary64 float compared to exact UTC microseconds from the freeze; equality passes. No float timestamp conversion, ISO truncation or derived native receipt.",
+    "numeric_scope": "Exact relative to the parsed int/binary64 value, not the original decimal number as an exact rational and not a proof of wall-clock truth. The original bytes, parsed number and exact ratio are retained.",
+    "plan_created_at_is_dispatch": false,
+    "same_request_and_terminal_originals_as_v1": true,
+    "no_scientific_or_numeric_comparison_rule_change": true
   },
   "fixed_comparisons": [
     {"name": "final_phase_trainable_minus_plain", "role": "secondary", "left_arm": "phase_trainable", "left_batch": "eval_final", "right_arm": "plain", "right_batch": "eval_final"},
