@@ -446,8 +446,10 @@ impl CodexThread {
         let objective_submission_id = objective_memory.as_ref().map(|_| submission_id.clone());
         // The source receives Core's actual new ID before the same ordered
         // request can start. Cancellation leaves a refusal for a late message.
-        let mut objective_reservation = objective_memory.as_ref()
-            .map(|source| source.stage(self, &submission_id)).transpose()?;
+        let mut objective_reservation = objective_memory
+            .as_ref()
+            .map(|source| source.stage(self, &submission_id))
+            .transpose()?;
         let (_pending_admission, admission) = self
             .session
             .pending_user_message_admissions
@@ -484,9 +486,12 @@ impl CodexThread {
                 TurnInputSubmission::Started { turn_id } if turn_id == expected_id)
             && !matches!(&submission, TurnInputSubmission::NotSubmitted { .. })
         {
-            return Err(UserMessageAdmissionError::Admission(CodexErr::InvalidRequest(
-                "Objective Memory routing did not retain Core's allocated submission ID".to_string(),
-            )));
+            return Err(UserMessageAdmissionError::Admission(
+                CodexErr::InvalidRequest(
+                    "Objective Memory routing did not retain Core's allocated submission ID"
+                        .to_string(),
+                ),
+            ));
         }
 
         let expected = match &submission {
@@ -660,7 +665,8 @@ impl CodexThread {
         &self,
         request: TurnInputRequest,
     ) -> Result<StartIfIdleSubmission, UserMessageAdmissionError> {
-        self.start_turn_if_idle_and_wait_for_persisted_admission_inner(request, None).await
+        self.start_turn_if_idle_and_wait_for_persisted_admission_inner(request, None)
+            .await
     }
 
     pub(crate) async fn start_turn_if_idle_and_wait_for_persisted_admission_inner(

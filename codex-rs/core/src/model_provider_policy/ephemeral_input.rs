@@ -1,10 +1,10 @@
 use std::sync::Arc;
 
 use codex_api::EncodedRequestBodyObserver;
-use codex_extension_api::EPHEMERAL_OBJECTIVE_MEMORY_CONTEXT_SOURCE;
 use codex_extension_api::EPHEMERAL_MODEL_INPUT_MAX_CONTENT_BYTES;
 use codex_extension_api::EPHEMERAL_MODEL_INPUT_MAX_CONTENT_TOKENS;
 use codex_extension_api::EPHEMERAL_MODEL_INPUT_SCHEMA_VERSION;
+use codex_extension_api::EPHEMERAL_OBJECTIVE_MEMORY_CONTEXT_SOURCE;
 use codex_extension_api::EphemeralModelInputContext;
 use codex_extension_api::EphemeralModelInputFinalUseGuard;
 use codex_extension_api::EphemeralModelInputProposal;
@@ -19,8 +19,8 @@ use super::binding::ModelProviderPolicyContext;
 use super::binding::bytes_sha256;
 use super::binding::canonical_sha256;
 use super::binding::digest_parts_sha256;
-use super::lifecycle::ActiveModelProviderPolicies;
 use super::has_required_objective_memory_input;
+use super::lifecycle::ActiveModelProviderPolicies;
 
 const WRAPPER_OPEN: &str = "<hepta_memory_reference schema=\"1\">";
 const WRAPPER_CLOSE: &str = "</hepta_memory_reference>";
@@ -75,7 +75,12 @@ impl PreparedEphemeralModelInput {
         Option<Box<dyn EphemeralModelInputFinalUseGuard>>,
         Option<Arc<dyn EncodedRequestBodyObserver>>,
     ) {
-        (self.item, self.binding, self.final_use_guard, self.encoded_body_observer)
+        (
+            self.item,
+            self.binding,
+            self.final_use_guard,
+            self.encoded_body_observer,
+        )
     }
 }
 
@@ -90,17 +95,23 @@ pub(crate) async fn resolve_ephemeral_model_input(
     active_policies: &ActiveModelProviderPolicies,
     model_context_window: Option<i64>,
 ) -> Result<Option<PreparedEphemeralModelInput>, ModelProviderPolicyError> {
-    if attempt.request_kind() != ModelProviderRequestKind::Turn
-        || !attempt.generate()
-    {
+    if attempt.request_kind() != ModelProviderRequestKind::Turn || !attempt.generate() {
         return Ok(None);
     }
     let objective_required = has_required_objective_memory_input(context);
     if active_policies.is_empty() {
-        return if objective_required { Err(required_objective_unavailable()) } else { Ok(None) };
+        return if objective_required {
+            Err(required_objective_unavailable())
+        } else {
+            Ok(None)
+        };
     }
     let Some(cwd) = context.ephemeral_input_cwd.as_deref() else {
-        return if objective_required { Err(required_objective_unavailable()) } else { Ok(None) };
+        return if objective_required {
+            Err(required_objective_unavailable())
+        } else {
+            Ok(None)
+        };
     };
     if context.thread_id != attempt.thread_id()
         || context.turn_id != attempt.turn_id()
@@ -153,13 +164,17 @@ pub(crate) async fn resolve_ephemeral_model_input(
         }
     }
 
-    if objective_required && prepared.is_none() { return Err(required_objective_unavailable()); }
+    if objective_required && prepared.is_none() {
+        return Err(required_objective_unavailable());
+    }
     Ok(prepared)
 }
 
 fn required_objective_unavailable() -> ModelProviderPolicyError {
-    ModelProviderPolicyError::new("objective_memory_required_input_unavailable",
-        "a staged Objective scope requires its original provider policy, local scope and actual Memory input")
+    ModelProviderPolicyError::new(
+        "objective_memory_required_input_unavailable",
+        "a staged Objective scope requires its original provider policy, local scope and actual Memory input",
+    )
 }
 
 /// Validates and renders one contributor proposal without retaining raw input
