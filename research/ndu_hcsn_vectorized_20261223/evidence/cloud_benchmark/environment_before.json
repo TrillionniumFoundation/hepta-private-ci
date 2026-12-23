@@ -1,0 +1,46 @@
+{
+  "available_cpu_affinity": [
+    0,
+    1
+  ],
+  "cpu_models": [
+    "Intel(R) Xeon(R) CPU @ 2.20GHz"
+  ],
+  "dependencies": {
+    "mpmath": "1.3.0",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "threadpoolctl": "3.8.0"
+  },
+  "gc_enabled": true,
+  "logical_cpu_count": 2,
+  "observed_threadpools": [
+    {
+      "architecture": "Haswell",
+      "internal_api": "openblas",
+      "library_filename": "libscipy_openblas64_-32a4b2a6.so",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.31.188.0"
+    },
+    {
+      "architecture": "Haswell",
+      "internal_api": "openblas",
+      "library_filename": "libscipy_openblas-b75cc656.so",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "threading_layer": "pthreads",
+      "user_api": "blas",
+      "version": "0.3.29.dev"
+    }
+  ],
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "requested_threads": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  }
+}
