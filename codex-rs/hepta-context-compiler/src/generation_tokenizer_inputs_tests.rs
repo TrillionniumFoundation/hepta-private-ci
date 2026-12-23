@@ -15,8 +15,14 @@ impl Fixture {
     fn new() -> Self {
         for _ in 0..64 {
             let serial = NEXT_DIRECTORY.fetch_add(/*val*/ 1, Ordering::Relaxed);
-            let path = std::env::temp_dir().join(format!("hepta-generation-inputs-{}-{serial}", std::process::id()));
-            match std::fs::DirBuilder::new().mode(/*mode*/ 0o700).create(&path) {
+            let path = std::env::temp_dir().join(format!(
+                "hepta-generation-inputs-{}-{serial}",
+                std::process::id()
+            ));
+            match std::fs::DirBuilder::new()
+                .mode(/*mode*/ 0o700)
+                .create(&path)
+            {
                 Ok(()) => return Self(path.canonicalize().expect("actual private directory")),
                 Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {}
                 Err(error) => panic!("private descriptor fixture directory: {error}"),
@@ -47,15 +53,32 @@ impl Drop for Fixture {
 #[test]
 fn generation_inputs_read_all_regular_bytes_and_preserve_the_original_cap() {
     let fixture = Fixture::new();
-    let bytes = (0..65_553).map(|value| (value % 251) as u8).collect::<Vec<_>>();
+    let bytes = (0..65_553)
+        .map(|value| (value % 251) as u8)
+        .collect::<Vec<_>>();
     let path = fixture.file("regular", &bytes);
     let expected = Digest32::of_bytes(&bytes);
-    let pinned = read_pinned(&path, bytes.len() as u64, expected,
-        Instant::now() + Duration::from_secs(1), None).expect("all bounded descriptor bytes");
+    let pinned = read_pinned(
+        &path,
+        bytes.len() as u64,
+        expected,
+        Instant::now() + Duration::from_secs(1),
+        None,
+    )
+    .expect("all bounded descriptor bytes");
     assert_eq!(pinned.bytes, bytes);
-    verify_host_inputs(&[pinned.pin], Instant::now() + Duration::from_secs(1), None).expect("same complete physical input");
-    assert!(read_pinned(&path, bytes.len() as u64 - 1, expected,
-        Instant::now() + Duration::from_secs(1), None).is_err());
+    verify_host_inputs(&[pinned.pin], Instant::now() + Duration::from_secs(1), None)
+        .expect("same complete physical input");
+    assert!(
+        read_pinned(
+            &path,
+            bytes.len() as u64 - 1,
+            expected,
+            Instant::now() + Duration::from_secs(1),
+            None
+        )
+        .is_err()
+    );
 }
 
 #[test]
@@ -81,8 +104,17 @@ fn generation_inputs_fifo_replacement_after_lstat_never_waits_for_a_writer() {
     std::fs::rename(&path, fixture.0.join("retained-original")).expect("retain original inode");
     assert_eq!(fixture.fifo("input"), path);
     let started = Instant::now();
-    assert!(read_pinned_observed(&path, 1024, Digest32::of_bytes(b"original regular bytes"), observed,
-        started + Duration::from_secs(1), None).is_err());
+    assert!(
+        read_pinned_observed(
+            &path,
+            1024,
+            Digest32::of_bytes(b"original regular bytes"),
+            observed,
+            started + Duration::from_secs(1),
+            None
+        )
+        .is_err()
+    );
     assert!(started.elapsed() < Duration::from_secs(1));
 }
 
@@ -94,8 +126,17 @@ fn generation_inputs_symlink_replacement_after_lstat_is_not_followed() {
     let retained = fixture.0.join("retained-original");
     std::fs::rename(&path, &retained).expect("retain original inode");
     symlink(&retained, &path).expect("same-byte symlink replacement");
-    assert!(read_pinned_observed(&path, 1024, Digest32::of_bytes(b"original regular bytes"), observed,
-        Instant::now() + Duration::from_secs(1), None).is_err());
+    assert!(
+        read_pinned_observed(
+            &path,
+            1024,
+            Digest32::of_bytes(b"original regular bytes"),
+            observed,
+            Instant::now() + Duration::from_secs(1),
+            None
+        )
+        .is_err()
+    );
 }
 
 #[test]
@@ -103,11 +144,19 @@ fn generation_inputs_reject_identical_bytes_in_a_replacement_inode() {
     let fixture = Fixture::new();
     let bytes = b"identical content is not an identical owner";
     let path = fixture.file("input", bytes);
-    let pinned = read_pinned(&path, 1024, Digest32::of_bytes(bytes),
-        Instant::now() + Duration::from_secs(1), None).expect("original owner");
+    let pinned = read_pinned(
+        &path,
+        1024,
+        Digest32::of_bytes(bytes),
+        Instant::now() + Duration::from_secs(1),
+        None,
+    )
+    .expect("original owner");
     std::fs::rename(&path, fixture.0.join("retained-original")).expect("keep old inode alive");
     fixture.file("input", bytes);
-    assert!(verify_host_inputs(&[pinned.pin], Instant::now() + Duration::from_secs(1), None).is_err());
+    assert!(
+        verify_host_inputs(&[pinned.pin], Instant::now() + Duration::from_secs(1), None).is_err()
+    );
 }
 
 #[test]
@@ -116,6 +165,14 @@ fn generation_inputs_apply_the_original_deadline_and_cancellation_before_open() 
     let path = fixture.file("input", b"bounded bytes");
     let expected = Digest32::of_bytes(b"bounded bytes");
     assert!(read_pinned(&path, 1024, expected, Instant::now(), None).is_err());
-    assert!(read_pinned(&path, 1024, expected, Instant::now() + Duration::from_secs(1),
-        Some(&AtomicBool::new(true))).is_err());
+    assert!(
+        read_pinned(
+            &path,
+            1024,
+            expected,
+            Instant::now() + Duration::from_secs(1),
+            Some(&AtomicBool::new(true))
+        )
+        .is_err()
+    );
 }

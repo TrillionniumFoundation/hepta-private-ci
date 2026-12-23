@@ -30,28 +30,28 @@ use crate::RuntimeComposition;
 #[path = "state_control.rs"]
 mod control;
 
+#[path = "objective_initial_memory.rs"]
+mod initial_memory;
 #[path = "state_memory_request.rs"]
 mod memory_request;
 #[path = "state_objective_candidates.rs"]
 mod objective_candidates;
-#[path = "objective_initial_memory.rs"]
-mod initial_memory;
-pub use initial_memory::AgentdInitialMemorySourceV1;
-pub use initial_memory::AgentdOwnedMemoryCandidatesV1;
 pub use initial_memory::AgentdCompiledMemoryContextV1;
+pub use initial_memory::AgentdInitialMemorySourceV1;
+pub use initial_memory::AgentdMemoryContextAdmissionV1;
+pub use initial_memory::AgentdMemoryContextRevalidationV1;
 pub use initial_memory::AgentdMemoryPhysicalAdaptersV1;
 pub use initial_memory::AgentdMemoryPhysicalEvidenceV1;
 pub use initial_memory::AgentdMemoryPhysicalInputV1;
 pub use initial_memory::AgentdMemoryPhysicalMaterialsV1;
 pub use initial_memory::AgentdMemoryPhysicalScopeV1;
-pub use initial_memory::AgentdMemoryContextAdmissionV1;
-pub use initial_memory::AgentdMemoryContextRevalidationV1;
-pub use initial_memory::AgentdSerializedMemoryContextV1;
 pub use initial_memory::AgentdMemoryRankPredictionsV1;
-#[path = "state_objective_submit.rs"]
-mod objective_submit;
+pub use initial_memory::AgentdOwnedMemoryCandidatesV1;
+pub use initial_memory::AgentdSerializedMemoryContextV1;
 #[path = "objective_memory_dispatch.rs"]
 mod memory_dispatch;
+#[path = "state_objective_submit.rs"]
+mod objective_submit;
 pub use memory_dispatch::AgentdObjectiveMemoryTurnInputV1;
 pub use memory_dispatch::AgentdObjectiveMemoryTurnRouteV1;
 pub(crate) use memory_dispatch::MemoryTurnAdmission;
@@ -76,9 +76,12 @@ pub(crate) struct AgentdState {
     pub(crate) automation_effect:
         std::sync::OnceLock<Arc<crate::automation_effect_host::AgentdAutomationEffectHost>>,
     pub(crate) objective_input_owner: std::sync::OnceLock<Arc<crate::AgentdObjectiveInputOwnerV1>>,
-    pub(crate) objective_memory_input_host: std::sync::OnceLock<codex_extension_api::ObjectiveMemoryInputHostV1>,
-    pub(crate) objective_turn_owner: std::sync::OnceLock<Arc<codex_app_server::AppServerObjectiveTurnOwnerV1>>,
-    pub(crate) objective_memory_turn_route: std::sync::OnceLock<Arc<AgentdObjectiveMemoryTurnRouteV1>>,
+    pub(crate) objective_memory_input_host:
+        std::sync::OnceLock<codex_extension_api::ObjectiveMemoryInputHostV1>,
+    pub(crate) objective_turn_owner:
+        std::sync::OnceLock<Arc<codex_app_server::AppServerObjectiveTurnOwnerV1>>,
+    pub(crate) objective_memory_turn_route:
+        std::sync::OnceLock<Arc<AgentdObjectiveMemoryTurnRouteV1>>,
     pub(crate) objective_candidate_state: std::sync::OnceLock<std::sync::Weak<Self>>,
     #[cfg(test)]
     pub(crate) objective_candidates_after_observation: Mutex<Option<Box<dyn FnOnce() + Send>>>,
@@ -828,7 +831,10 @@ impl AgentdState {
             admission,
             authenticated_intuition,
         )?;
-        match self.submit_canonical_memory_turn(objective, &admission).await {
+        match self
+            .submit_canonical_memory_turn(objective, &admission)
+            .await
+        {
             Ok(turn) => admission.retain_memory_turn_admission(turn),
             Err(error) => return Err(admission.retain_post_policy_failure(error)),
         }

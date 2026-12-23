@@ -128,29 +128,33 @@ pub async fn run(
         })?;
     }
     if let Some(host) = objective_memory_input_host {
-        host.require_available().map_err(|error| AgentdError::Invalid(format!(
-            "{}: {}", error.reason_code(), error.detail(),
-        )))?;
+        host.require_available().map_err(|error| {
+            AgentdError::Invalid(format!("{}: {}", error.reason_code(), error.detail(),))
+        })?;
         state.objective_memory_input_host.set(host).map_err(|_| {
             AgentdError::Invalid("Objective Memory input host already configured".to_string())
         })?;
     }
     if let Some(owner) = objective_turn_owner {
         if state.objective_memory_input_host.get() != Some(&owner.memory_input_host()) {
-            return Err(AgentdError::Invalid("Objective turn route differs from original Memory input host".to_string()));
+            return Err(AgentdError::Invalid(
+                "Objective turn route differs from original Memory input host".to_string(),
+            ));
         }
         state.objective_turn_owner.set(owner).map_err(|_| {
             AgentdError::Invalid("Objective turn route already attached".to_string())
         })?;
     }
     if let Some(route) = objective_memory_turn_route {
-        let owner = state.objective_turn_owner.get().ok_or_else(|| AgentdError::Invalid(
-            "canonical Memory turn requires the original App Server owner".to_owned(),
-        ))?;
+        let owner = state.objective_turn_owner.get().ok_or_else(|| {
+            AgentdError::Invalid(
+                "canonical Memory turn requires the original App Server owner".to_owned(),
+            )
+        })?;
         route.require_host(owner)?;
-        state.objective_memory_turn_route.set(route).map_err(|_| AgentdError::Invalid(
-            "canonical Memory turn route already attached".to_owned(),
-        ))?;
+        state.objective_memory_turn_route.set(route).map_err(|_| {
+            AgentdError::Invalid("canonical Memory turn route already attached".to_owned())
+        })?;
     }
     if let Some(current) = retrieval_context {
         state

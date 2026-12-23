@@ -42,7 +42,11 @@ struct Case {
 }
 
 fn digest(value: &str) -> Result<Digest32, Box<dyn Error>> {
-    if value.len() != 64 || !value.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b)) {
+    if value.len() != 64
+        || !value
+            .bytes()
+            .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+    {
         return Err("invalid qualification digest".into());
     }
     let mut bytes = [0_u8; 32];
@@ -54,12 +58,19 @@ fn digest(value: &str) -> Result<Digest32, Box<dyn Error>> {
 
 fn main() -> Result<(), Box<dyn Error>> {
     let mut arguments = std::env::args_os().skip(1);
-    let path = PathBuf::from(arguments.next().ok_or("explicit qualification input required")?);
+    let path = PathBuf::from(
+        arguments
+            .next()
+            .ok_or("explicit qualification input required")?,
+    );
     if arguments.next().is_some() {
         return Err("only one qualification input is accepted".into());
     }
     let input: QualificationInput = serde_json::from_slice(&std::fs::read(path)?)?;
-    if input.cases.is_empty() || input.cases.len() > 32 || !matches!(input.mode.as_str(), "positive" | "mutation") {
+    if input.cases.is_empty()
+        || input.cases.len() > 32
+        || !matches!(input.mode.as_str(), "positive" | "mutation")
+    {
         return Err("invalid qualification case inventory".into());
     }
     let attempt = StableId::new(&input.attempt_id)?;
@@ -71,27 +82,51 @@ fn main() -> Result<(), Box<dyn Error>> {
         counting_profile_sha256: digest(&input.profile_sha256)?,
     };
     let runtime = GenerationTokenizerArtifactRuntimeV1 {
-        python: input.python, python_sha256: digest(&input.python_sha256)?,
-        producer: input.producer, runtime_root: input.runtime_root,
-        artifact_root: input.artifact_root, manifest: input.manifest,
+        python: input.python,
+        python_sha256: digest(&input.python_sha256)?,
+        producer: input.producer,
+        runtime_root: input.runtime_root,
+        artifact_root: input.artifact_root,
+        manifest: input.manifest,
     };
     let started = Instant::now();
-    let owner = GenerationTokenizerArtifactV1::prepare_for_attempt_until(runtime, selection, attempt.clone(),
-        Instant::now() + Duration::from_secs(30), &AtomicBool::new(false))?;
+    let owner = GenerationTokenizerArtifactV1::prepare_for_attempt_until(
+        runtime,
+        selection,
+        attempt.clone(),
+        Instant::now() + Duration::from_secs(30),
+        &AtomicBool::new(false),
+    )?;
     let prepared_ns = started.elapsed().as_nanos();
     let initial = owner.assert_ready_for_attempt(&attempt)?;
     let identity = owner.identity()?;
     assert_eq!(owner.tokenizer_digest(), identity.identity_digest());
-    assert_eq!(initial.tokenizer_identity_digest(), identity.identity_digest());
-    assert_eq!(initial.counting_profile_sha256(), owner.counting_profile_sha256());
+    assert_eq!(
+        initial.tokenizer_identity_digest(),
+        identity.identity_digest()
+    );
+    assert_eq!(
+        initial.counting_profile_sha256(),
+        owner.counting_profile_sha256()
+    );
     assert_eq!(initial.attempt_id(), &attempt);
-    assert!(owner.assert_ready_for_attempt(&StableId::new("another-actual-attempt")?).is_err());
-    assert_eq!(owner.assert_ready_for_attempt(&attempt)?.expires_at(), initial.expires_at());
+    assert!(
+        owner
+            .assert_ready_for_attempt(&StableId::new("another-actual-attempt")?)
+            .is_err()
+    );
+    assert_eq!(
+        owner.assert_ready_for_attempt(&attempt)?.expires_at(),
+        initial.expires_at()
+    );
 
     if input.mode == "mutation" {
         // The controlling Python qualification owns and changes only a newly
         // created private fixture. This Rust consumer writes no artifact.
-        println!("{}", json!({"phase": "prepared", "qualified_production_model": false}));
+        println!(
+            "{}",
+            json!({"phase": "prepared", "qualified_production_model": false})
+        );
         std::io::stdout().flush()?;
         let mut control = [0_u8; 1];
         std::io::stdin().read_exact(&mut control)?;
@@ -101,9 +136,12 @@ fn main() -> Result<(), Box<dyn Error>> {
         assert!(owner.assert_ready_for_attempt(&attempt).is_err());
         assert!(owner.count_tokens(b"count after asset mutation").is_err());
         owner.close()?;
-        println!("{}", json!({"schema": "hepta.generation-tokenizer-rust-interoperation.v1",
+        println!(
+            "{}",
+            json!({"schema": "hepta.generation-tokenizer-rust-interoperation.v1",
             "passed_functional": true, "mutation_rejected": true, "checked_close": true,
-            "production_model_binding_qualified": false, "actual_memory_consumer_qualified": false}));
+            "production_model_binding_qualified": false, "actual_memory_consumer_qualified": false})
+        );
         return Ok(());
     }
 
@@ -122,17 +160,23 @@ fn main() -> Result<(), Box<dyn Error>> {
     assert!(owner.count_tokens(b"").is_err());
     assert!(owner.count_tokens(&[0xff]).is_err());
     assert!(owner.count_final_request_tokens(&[0xff]).is_err());
-    assert_eq!(owner.assert_ready_for_attempt(&attempt)?.expires_at(), initial.expires_at());
+    assert_eq!(
+        owner.assert_ready_for_attempt(&attempt)?.expires_at(),
+        initial.expires_at()
+    );
     owner.close()?;
     assert!(owner.assert_ready_for_attempt(&attempt).is_err());
     assert!(owner.count_tokens(b"after explicit close").is_err());
-    println!("{}", json!({"schema": "hepta.generation-tokenizer-rust-interoperation.v1",
+    println!(
+        "{}",
+        json!({"schema": "hepta.generation-tokenizer-rust-interoperation.v1",
         "passed_functional": true, "prepared_outside_memory_window_ns": prepared_ns,
         "both_trait_count_burst_ns": burst.as_nanos(),
         "both_trait_count_burst_within_one_second": burst < Duration::from_secs(1),
         "same_attempt_and_original_expiry": true, "cases": observed,
         "wrong_attempt_rejected": true, "invalid_payloads_rejected": 3,
         "after_close_rejected": true, "checked_close": true,
-        "production_model_binding_qualified": false, "actual_memory_consumer_qualified": false}));
+        "production_model_binding_qualified": false, "actual_memory_consumer_qualified": false})
+    );
     Ok(())
 }

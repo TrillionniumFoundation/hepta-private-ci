@@ -131,7 +131,8 @@ impl AgentdState {
     ) -> Result<AgentdResponse, AgentdError> {
         // Retain only a weak reference from this actual Arc-owned listener.
         // Published Objective work can read the same daemon without owning it.
-        self.objective_candidate_state.get_or_init(|| Arc::downgrade(self));
+        self.objective_candidate_state
+            .get_or_init(|| Arc::downgrade(self));
         let (run_id, expected_revision, method) = match method {
             AgentdMethod::CognitiveContextForRunV1 {
                 run_id,
