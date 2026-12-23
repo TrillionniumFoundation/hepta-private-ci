@@ -1,0 +1,52 @@
+{
+  "schema": "natural-phase-single-pilot-root-admission-v2",
+  "status": "ROOT_REVIEW_PASSED_SINGLE_CONDITIONAL_DISPATCH_AUTHORIZED",
+  "request_id": "hcsn-natural-phase-pilot-54bd-c9fd2571-v1",
+  "owning_task": "ndu-natural-phase-54bd-pilot-v2",
+  "mode": "pilot",
+  "arm": "phase_trainable",
+  "scientific_submissions_authorized": 1,
+  "automatic_retry": false,
+  "entry_bytes": 94343,
+  "entry_sha256": "c9fd25711de1f4a3e9b8ebffe56385131817a41e9f1d2e495cda2302197afe93",
+  "config_sha256": "921bfda3ebbf28941d7ccb74a67c92ff5c8a5bc1e2313a627d57d7977be05533",
+  "build_receipt_sha256": "5ae5d39825b32eb5910f04c1aee3a5abfb925c406edf3695833c5cf0ce6438e5",
+  "private_manifest_sha256": "e05217add14d4eb079dc714d9bd84692fd3d261278b46d579318c25a576a7a51",
+  "bank_bytes": 2803293,
+  "bank_sha256": "173987dba2cc71f5bde849dc07b06d7b3b6d14143f4cb4737c02d4672d6d63e5",
+  "reader_manifest_sha256": "b86afcde5c42a76e519301ecbeb2fc80dcb0b43551a4390d65de9bd967e75665",
+  "reader_public_commit": "0a2bae444bd73fe6a9f128db12e07f86e7d8de47",
+  "resource_profile": "private-ml-cpu600-as16g-art96m-v1",
+  "resource_contract_sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625",
+  "review": {
+    "entry_reconstructed_byte_identically": true,
+    "source_files": 29,
+    "source_bytes": 238527,
+    "exact_21_core_and_six_adapter_files": true,
+    "actual_qualified_environment_exact": true,
+    "bank_payload_read": false,
+    "candidate_executed": false
+  },
+  "operation": {
+    "train_contexts": 8,
+    "complete_forward_vjp": 1,
+    "actual_trees": 8,
+    "updates": 0,
+    "eval_semantic_reads": 0,
+    "oracle": 0
+  },
+  "before_submit": [
+    "Remote source/config/build/private declaration/input exact full-byte identities",
+    "Explicit task-owned runtime and kernel, native exact private600 limits",
+    "Fixed 28 artifact names and complete provider logs"
+  ],
+  "before_collect": [
+    "Stopped exact task and complete native after-input attestation",
+    "Frozen artifact gate passes all 28 originals and two full provider logs, proof and archive",
+    "Two fsynced full-SHA-verified durable original copies",
+    "Hold same owned runtime for unknown, incomplete, oversized, changed or failed-retention evidence"
+  ],
+  "training_authorized": false,
+  "private_media_publication_authorized": false,
+  "natural_outputs_seen_at_review": false
+}
