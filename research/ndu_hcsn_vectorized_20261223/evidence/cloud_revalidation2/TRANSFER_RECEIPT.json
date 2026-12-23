@@ -1,0 +1,26 @@
+{
+  "archive": {
+    "bytes": 25365778,
+    "sha256": "9b0ea5e49271ecfbcb87af707a4e17db9a6b0fa5a5a033a502f25dcc7dce18fe"
+  },
+  "chunk_bytes": 65536,
+  "chunks": 388,
+  "completed": true,
+  "each_chunk_sha256_checked": true,
+  "full_size_and_sha256_checked": true,
+  "maximum_sustained_concurrent_reads": 8,
+  "schema": "hepta.ndu.vjp-ordinal2-public-transport.v1",
+  "source_version_bound": true,
+  "transport_incident": {
+    "attempted_concurrency": 16,
+    "chunk_index_range": [
+      32,
+      47
+    ],
+    "limitation": "The first parser error did not preserve its full underlying helper text or an exact failure count; this observed error is retained without reconstructing missing details.",
+    "observed_error": "SyntaxError: Unexpected token r; tool text began \"remote hel...\" and was not JSON.",
+    "raw_error_response_retained": false,
+    "recovery": "Only immutable transport chunks without a retained parsed result were read again using the same file version. All 388 completed chunks and the full archive match the original digest.",
+    "scientific_rerun": false
+  }
+}

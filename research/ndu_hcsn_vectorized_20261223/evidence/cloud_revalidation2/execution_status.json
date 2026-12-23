@@ -1,0 +1,72 @@
+{
+  "artifact_bytes": 25365778,
+  "artifact_kind": "complete_vjp_qualification_revalidation",
+  "artifact_sha256": "9b0ea5e49271ecfbcb87af707a4e17db9a6b0fa5a5a033a502f25dcc7dce18fe",
+  "completed": true,
+  "completion_gate": {
+    "benchmark_executed": false,
+    "bridge_cases": 48,
+    "finite_difference_directions": 204,
+    "finite_difference_objectives": 816,
+    "invalid_rejections": 252,
+    "passed": true,
+    "producer_lossless_verification": {
+      "logical_case_count": 1901,
+      "object_count": 7569,
+      "passed": true,
+      "reconstructed_unique_bytes": 47663000
+    },
+    "real_kernel_cases": 48,
+    "scientific_archive_bytes": 25308006,
+    "scientific_archive_sha256": "58672b12628f39d28676b28ec5c80a344688651572a5da904b29d1a00a8d97e2",
+    "scientific_member_count": 33,
+    "structural_comparisons": 84,
+    "structural_models": 12,
+    "synthetic_kernel_cases": 16
+  },
+  "created_utc": "2026-12-23T10:47:23.511083+00:00",
+  "declared_outputs": [
+    "vectorized_vjp_results.zip",
+    "execution_status.json",
+    "runner_stdout.txt",
+    "runner_stderr.txt"
+  ],
+  "downloads": {
+    "original": {
+      "bytes": 9221712,
+      "received_url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/e7a0edcd6ad6e490d33ee7dd6bb002fe669b4f94/research/ndu_continuation_20261223/evidence/confirmation/confirmation_results.zip",
+      "requested_url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/e7a0edcd6ad6e490d33ee7dd6bb002fe669b4f94/research/ndu_continuation_20261223/evidence/confirmation/confirmation_results.zip",
+      "sha256": "fb65bafe5905fddebe487cb5bf810bef3347a7f9381cd57ebefc4b0bec7f6264"
+    },
+    "training": {
+      "bytes": 4002316,
+      "received_url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/6cf2ae2059c699c3a797fa520ad16f82a2fa5e5a/research/ndu_hcsn_bridge_20261223/evidence/three_arm_training/hcsn_three_arm_results.zip",
+      "requested_url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/6cf2ae2059c699c3a797fa520ad16f82a2fa5e5a/research/ndu_hcsn_bridge_20261223/evidence/three_arm_training/hcsn_three_arm_results.zip",
+      "sha256": "f369c7e1c82fbb8168579fc35c79149ca24704c7b5c7a4d6997004027957f87f"
+    }
+  },
+  "ended_utc": "2026-12-23T10:48:13.174062+00:00",
+  "execution_identity": {
+    "changes": "No changes to the 16 scientific files, source manifest, original archives, checkpoints, rows, objectives, derivatives, tolerances or branch rules.",
+    "first_run": {
+      "archive_bytes": 26059656,
+      "archive_sha256": "5de87ce8181057cd5ce4cd4c39bfb90ebb64b75f398dba71dc30fe3f6d4a09c2",
+      "independent_array_audit_completed": false,
+      "original_available": false,
+      "producer_pass_observed": true,
+      "witness": "Reconstructed from visible tool messages; no complete raw arrays or complete original logs survived.",
+      "witness_sha256": "44ed5852550c39714d0be63440538c054ed0657187594e8b5d0dc418cbdb0bb5"
+    },
+    "ordinal": 2,
+    "reason": "A separately identified qualification after infrastructure rollback erased the first local original ZIP before durable transfer. This is not restoration of the first original artifact."
+  },
+  "phase": "completed",
+  "runner_error": null,
+  "runner_exit_code": 0,
+  "runner_wall_seconds": 48.64579019300001,
+  "schema": "hepta.ndu.hcsn-vectorized.vjp-cloud-status.v1",
+  "scientific_source_ref": "4c5e6a019a6f7e28876f9e12126da1a70f34e5ed",
+  "source_and_inputs_unchanged": true,
+  "source_bundle_sha256": "321c2f4f5b9c9a02cdd4bed65dfcad278517820622fb13fb153319d56f9a3cb5",
+  "total_wall_seconds": 50.904569616
+}

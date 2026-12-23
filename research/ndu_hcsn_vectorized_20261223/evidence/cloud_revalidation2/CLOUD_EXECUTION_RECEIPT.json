@@ -1,0 +1,175 @@
+{
+  "accelerator_requested": "cpu",
+  "adapter_job_id": "9dbdcd57-da30-40e8-ba87-46ce6b3803fb",
+  "automatic_science_rerun": false,
+  "benchmark": false,
+  "cloud_execution_stopped": true,
+  "environment": {
+    "environment_after.json": {
+      "available_cpu_affinity": [
+        0,
+        1
+      ],
+      "cpu_models": [
+        "Intel(R) Xeon(R) CPU @ 2.20GHz"
+      ],
+      "dependencies": {
+        "mpmath": "1.3.0",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "threadpoolctl": "3.8.0"
+      },
+      "gc_enabled": true,
+      "logical_cpu_count": 2,
+      "observed_threadpools": [
+        {
+          "architecture": "Haswell",
+          "internal_api": "openblas",
+          "library_filename": "libscipy_openblas64_-32a4b2a6.so",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.31.188.0"
+        },
+        {
+          "architecture": "Haswell",
+          "internal_api": "openblas",
+          "library_filename": "libscipy_openblas-b75cc656.so",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.29.dev"
+        }
+      ],
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "python": "3.13.18",
+      "requested_threads": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "torch_availability_without_import": {
+        "already_loaded": false,
+        "distribution_version": "2.14.1+cpu",
+        "import_performed": false,
+        "module_spec_found": true,
+        "origin_filename": "__init__.py"
+      }
+    },
+    "environment_before.json": {
+      "available_cpu_affinity": [
+        0,
+        1
+      ],
+      "cpu_models": [
+        "Intel(R) Xeon(R) CPU @ 2.20GHz"
+      ],
+      "dependencies": {
+        "mpmath": "1.3.0",
+        "numpy": "2.4.6",
+        "scipy": "1.16.3",
+        "threadpoolctl": "3.8.0"
+      },
+      "gc_enabled": true,
+      "logical_cpu_count": 2,
+      "observed_threadpools": [
+        {
+          "architecture": "Haswell",
+          "internal_api": "openblas",
+          "library_filename": "libscipy_openblas64_-32a4b2a6.so",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.31.188.0"
+        },
+        {
+          "architecture": "Haswell",
+          "internal_api": "openblas",
+          "library_filename": "libscipy_openblas-b75cc656.so",
+          "num_threads": 1,
+          "prefix": "libscipy_openblas",
+          "threading_layer": "pthreads",
+          "user_api": "blas",
+          "version": "0.3.29.dev"
+        }
+      ],
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "python": "3.13.18",
+      "requested_threads": {
+        "MKL_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "torch_availability_without_import": {
+        "already_loaded": false,
+        "distribution_version": "2.14.1+cpu",
+        "import_performed": false,
+        "module_spec_found": true,
+        "origin_filename": "__init__.py"
+      }
+    }
+  },
+  "mode": "qualification_only",
+  "ordinal": 2,
+  "producer_status": {
+    "completed": true,
+    "completion_gate": {
+      "benchmark_executed": false,
+      "bridge_cases": 48,
+      "finite_difference_directions": 204,
+      "finite_difference_objectives": 816,
+      "invalid_rejections": 252,
+      "passed": true,
+      "producer_lossless_verification": {
+        "logical_case_count": 1901,
+        "object_count": 7569,
+        "passed": true,
+        "reconstructed_unique_bytes": 47663000
+      },
+      "real_kernel_cases": 48,
+      "scientific_archive_bytes": 25308006,
+      "scientific_archive_sha256": "58672b12628f39d28676b28ec5c80a344688651572a5da904b29d1a00a8d97e2",
+      "scientific_member_count": 33,
+      "structural_comparisons": 84,
+      "structural_models": 12,
+      "synthetic_kernel_cases": 16
+    },
+    "created_utc": "2026-12-23T10:47:23.511083+00:00",
+    "ended_utc": "2026-12-23T10:48:13.174062+00:00",
+    "phase": "completed",
+    "runner_exit_code": 0,
+    "runner_wall_seconds": 48.64579019300001,
+    "source_and_inputs_unchanged": true,
+    "total_wall_seconds": 50.904569616
+  },
+  "provider": "colab",
+  "provider_request_id": "hc-22161f327fe5887f39e5a74a35e78b3400e387d3",
+  "provider_terminal_state": "succeeded",
+  "public_metadata": "Account alias, account identity hash, private host paths and authentication data omitted.",
+  "request_id": "hcsn-vjp-revalidation2-54bd-9eb2f578-v1",
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "schema": "hepta.ndu.vjp-ordinal2-public-execution.v1",
+  "scientific_submit_attempts": 1,
+  "source": {
+    "bytes": 93059,
+    "commit": "35e905834ac0fe01bcfb7f5190f0c66b7b87d00b",
+    "freeze_sha256": "77513171997653b5b7920a6a9a598c6857cc45011a0d60e7be0f5f2cbcfeba65",
+    "scientific_manifest_sha256": "77edeaf235a9b55945ba211c856de9d51f74cc8cb16c05f6e19c5f9ae98e109e",
+    "sha256": "9eb2f578f393ff58169d4e2248bfce6e5bbe86bdeadf5ac45ee22ee352699262"
+  },
+  "state": "COLLECTED",
+  "training": false
+}
