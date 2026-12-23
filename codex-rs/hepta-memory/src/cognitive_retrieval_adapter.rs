@@ -10,6 +10,7 @@ use codex_hepta_cognitive_types::MemoryRecord;
 use codex_hepta_cognitive_types::lane_c::CognitiveSnapshotKeyV1;
 use codex_hepta_cognitive_types::lane_c::LaneCGenerationVectorV1;
 use codex_hepta_contracts::Sha256Digest;
+use codex_hepta_memory_retrieval::AssignmentErrorV1;
 use codex_hepta_memory_retrieval::ContradictionEvidenceV1;
 use codex_hepta_memory_retrieval::ContradictionPolarityV1;
 use codex_hepta_memory_retrieval::EngramDynamicsPolicyV1;
@@ -17,6 +18,7 @@ use codex_hepta_memory_retrieval::EngramSnapshotV1;
 use codex_hepta_memory_retrieval::GeneratedCandidateInputV1;
 use codex_hepta_memory_retrieval::GeneratedRecallV1;
 use codex_hepta_memory_retrieval::GeneratorErrorV1;
+use codex_hepta_memory_retrieval::MemoryCueV1;
 use codex_hepta_memory_retrieval::RecallErrorV1;
 use codex_hepta_memory_retrieval::RetrievalAssignmentObservationV1;
 use codex_hepta_memory_retrieval::RetrievalChannelCandidateV1;
@@ -128,6 +130,31 @@ pub fn execute_owner_observation(
     acquired_at_unix_ms: u64,
     lease_expires_unix_ms: u64,
 ) -> Result<OwnerRetrievalExecutionV1, CognitiveStoreError> {
+    execute_owner_observation_with(
+        observation,
+        cut,
+        context,
+        request_digest,
+        acquired_at_unix_ms,
+        lease_expires_unix_ms,
+        observe_retrieval_assignment,
+    )
+}
+
+fn execute_owner_observation_with(
+    observation: &RetrievalObservation,
+    cut: &DurableCognitiveSnapshot,
+    context: &RetrievalExecutionContextV1,
+    request_digest: Digest32,
+    acquired_at_unix_ms: u64,
+    lease_expires_unix_ms: u64,
+    assign: impl FnOnce(
+        &MemoryCueV1,
+        &RetrievalPolicyV1,
+        &GeneratedCandidateInputV1,
+        &GeneratedRecallV1,
+    ) -> Result<RetrievalAssignmentObservationV1, AssignmentErrorV1>,
+) -> Result<OwnerRetrievalExecutionV1, CognitiveStoreError> {
     context.validate()?;
     if request_digest.is_zero() {
         return Err(CognitiveStoreError::Invalid(
@@ -167,17 +194,15 @@ pub fn execute_owner_observation(
         &context.engram_snapshot,
         &context.dynamics_policy,
     )
-    .map_err(|error| match error {
-        GeneratorErrorV1::Recall(RecallErrorV1::NativeBoundary) => {
-            CognitiveStoreError::NativeBoundary(
-                "native candidate score/OOD admission failed".into(),
-            )
-        }
-        error => CognitiveStoreError::Conflict(error.to_string()),
-    })?;
-    let assignment =
-        observe_retrieval_assignment(&cue, &context.retrieval_policy, &generated, &recall)
-            .map_err(|error| CognitiveStoreError::Conflict(error.to_string()))?;
+    .map_err(|error| owner_generator_error(error, CognitiveStoreError::Conflict))?;
+    let assignment = assign(&cue, &context.retrieval_policy, &generated, &recall).map_err(
+        |error| match error {
+            AssignmentErrorV1::NativeBoundary => {
+                CognitiveStoreError::NativeBoundary(error.to_string())
+            }
+            error => CognitiveStoreError::Conflict(error.to_string()),
+        },
+    )?;
     Ok(OwnerRetrievalExecutionV1 { recall, assignment })
 }
 
@@ -185,6 +210,22 @@ pub(crate) fn generated_input_from_owner_observation(
     observation: &RetrievalObservation,
     snapshot_key: &CognitiveSnapshotKeyV1,
     snapshot: &CognitiveSnapshot,
+) -> Result<GeneratedCandidateInputV1, CognitiveStoreError> {
+    generated_input_from_owner_observation_with(
+        observation,
+        snapshot_key,
+        snapshot,
+        GeneratedCandidateInputV1::new,
+    )
+}
+
+fn generated_input_from_owner_observation_with(
+    observation: &RetrievalObservation,
+    snapshot_key: &CognitiveSnapshotKeyV1,
+    snapshot: &CognitiveSnapshot,
+    build_input: impl FnOnce(
+        Vec<RetrievalGeneratorBatchV1>,
+    ) -> Result<GeneratedCandidateInputV1, GeneratorErrorV1>,
 ) -> Result<GeneratedCandidateInputV1, CognitiveStoreError> {
     snapshot_key
         .validate()
@@ -257,14 +298,25 @@ pub(crate) fn generated_input_from_owner_observation(
             })?,
             completeness(channel_observation.limit),
         )
-        .map_err(|error| CognitiveStoreError::Corrupt(error.to_string()))?;
+        .map_err(|error| owner_generator_error(error, CognitiveStoreError::Corrupt))?;
         batches.push(RetrievalGeneratorBatchV1 {
             receipt,
             candidates,
         });
     }
-    GeneratedCandidateInputV1::new(batches)
-        .map_err(|error| CognitiveStoreError::Corrupt(error.to_string()))
+    build_input(batches).map_err(|error| owner_generator_error(error, CognitiveStoreError::Corrupt))
+}
+
+fn owner_generator_error(
+    error: GeneratorErrorV1,
+    domain_error: fn(String) -> CognitiveStoreError,
+) -> CognitiveStoreError {
+    match error {
+        GeneratorErrorV1::Recall(RecallErrorV1::NativeBoundary) => {
+            CognitiveStoreError::NativeBoundary(error.to_string())
+        }
+        error => domain_error(error.to_string()),
+    }
 }
 
 /// Current owner-native product profile. Seven durable SQLite channels are
