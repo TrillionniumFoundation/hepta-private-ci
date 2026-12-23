@@ -1,0 +1,194 @@
+{
+  "case_count": 38,
+  "cases": [
+    {
+      "case": "full_f32_checkpoint_plain",
+      "passed": true
+    },
+    {
+      "case": "full_active_gradient_plain_pilot",
+      "passed": true
+    },
+    {
+      "case": "full_active_gradient_plain_train",
+      "passed": true
+    },
+    {
+      "case": "full_f32_checkpoint_phase_fixed",
+      "passed": true
+    },
+    {
+      "case": "full_active_gradient_phase_fixed_pilot",
+      "passed": true
+    },
+    {
+      "case": "full_active_gradient_phase_fixed_train",
+      "passed": true
+    },
+    {
+      "case": "full_f32_checkpoint_phase_trainable",
+      "passed": true
+    },
+    {
+      "case": "full_active_gradient_phase_trainable_pilot",
+      "passed": true
+    },
+    {
+      "case": "full_active_gradient_phase_trainable_train",
+      "passed": true
+    },
+    {
+      "case": "three_arm_initial_actual_word_comparison",
+      "passed": true
+    },
+    {
+      "case": "checkpoint_reject_nonfinite",
+      "passed": true
+    },
+    {
+      "case": "checkpoint_reject_base_box",
+      "passed": true
+    },
+    {
+      "case": "checkpoint_reject_phase_box",
+      "passed": true
+    },
+    {
+      "case": "checkpoint_reject_activity",
+      "passed": true
+    },
+    {
+      "case": "checkpoint_reject_layout_offset",
+      "passed": true
+    },
+    {
+      "case": "checkpoint_reject_missing_block",
+      "passed": true
+    },
+    {
+      "case": "checkpoint_reject_shape",
+      "passed": true
+    },
+    {
+      "case": "checkpoint_reject_phase_contract",
+      "passed": true
+    },
+    {
+      "case": "checkpoint_reject_trailing_words",
+      "passed": true
+    },
+    {
+      "case": "gradient_reject_nonfinite_even_with_updated_block_sha",
+      "passed": true
+    },
+    {
+      "case": "gradient_reject_sha",
+      "passed": true
+    },
+    {
+      "case": "gradient_reject_frozen_list",
+      "passed": true
+    },
+    {
+      "case": "gradient_reject_call_count",
+      "passed": true
+    },
+    {
+      "case": "gradient_reject_scale",
+      "passed": true
+    },
+    {
+      "case": "gradient_reject_scalar_nonfinite",
+      "passed": true
+    },
+    {
+      "case": "full_295_identity_before_semantics",
+      "passed": true
+    },
+    {
+      "case": "pilot_eval_rejected_before_any_semantic_open",
+      "passed": true
+    },
+    {
+      "case": "eight_train_typed_media_corruptions_and_f32_vectors",
+      "passed": true
+    },
+    {
+      "case": "pilot_exact_72_accesses_and_full_postcheck",
+      "passed": true
+    },
+    {
+      "case": "reordered_producer_accesses_rejected",
+      "passed": true
+    },
+    {
+      "case": "train_exact_144_accesses_and_postcheck",
+      "passed": true
+    },
+    {
+      "case": "changed_unused_original_rejected_by_full_postcheck",
+      "passed": true
+    },
+    {
+      "case": "extra_original_rejected_before_semantics",
+      "passed": true
+    },
+    {
+      "case": "directory_enumeration_error_propagated",
+      "passed": true
+    },
+    {
+      "case": "self_consistent_synthetic_binding_reject_corruption",
+      "passed": true
+    },
+    {
+      "case": "self_consistent_synthetic_binding_reject_nonfinite",
+      "passed": true
+    },
+    {
+      "case": "self_consistent_synthetic_binding_reject_linkage",
+      "passed": true
+    },
+    {
+      "case": "stdlib_only_no_real_bank_or_neural_execution",
+      "passed": true
+    }
+  ],
+  "model_imports_or_execution": false,
+  "passed": true,
+  "real_bank_reads": 0,
+  "real_target_or_embedding_reads": 0,
+  "schema": "natural-bank-state-synthetic-qualification-v1",
+  "source_files": {
+    "audit_bank.py": {
+      "bytes": 13313,
+      "sha256": "0e7b298c9dc9076b262f726fd99f38461dde1f03af478a5bfe10268e699c50f2"
+    },
+    "audit_bundle.py": {
+      "bytes": 10748,
+      "sha256": "3972d948775e5362c1c4af2ffd3320eb5a91a154f378f1454e0f6eb5532b5c3b"
+    },
+    "audit_codec.py": {
+      "bytes": 9973,
+      "sha256": "f6c0107008610a3a7bfd5292869ca421ee90c88770f0926dd031502fcf6feedb"
+    },
+    "audit_state.py": {
+      "bytes": 10404,
+      "sha256": "8d11afdb395614bbcf6d67d3031125cf1c47a584d46ced3b0a8761c6243abe06"
+    },
+    "audit_tree.py": {
+      "bytes": 12398,
+      "sha256": "187981c9bf12e500707d1db6eadb134ea1e73f59c6ab280569934894b2bae6da"
+    },
+    "qualify_bank_state.py": {
+      "bytes": 13185,
+      "sha256": "c9822ec516f615b7bbbef9e43bd49813d1558dec3486f90524c25b4c566a3766"
+    },
+    "qualify_codec_tree.py": {
+      "bytes": 14054,
+      "sha256": "dfc6cce19345be9d8041cac270210daeee0910ebdeb3690e1435d90474473d2f"
+    }
+  },
+  "synthetic_pin_override": "Only in test fixture context; production reader has no override flag.",
+  "wall_seconds": 5.13209102699966
+}

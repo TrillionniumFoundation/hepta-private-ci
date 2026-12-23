@@ -1,0 +1,80 @@
+{
+  "bank": {
+    "access_order": "target4,input4,embedding1 per selected context;72 pilot,144 train",
+    "actual_cohort_ids_in_public_auditor": false,
+    "all_hashes_before_target_input_vector_decodes": true,
+    "files": 295,
+    "final_rehash_all_295": true,
+    "mask_format": "16-byte F32LE four ones",
+    "original_bytes": 2766359,
+    "packet_targets": "four whole independent codec decoded triples",
+    "pilot_eval_rejected_before_semantic_open": true,
+    "synthetic_fixture_ids_only": true
+  },
+  "execution_scope": {
+    "ML_or_producer_modules_imported": false,
+    "natural_pilot_training_evaluation_executed": false,
+    "only_synthetic_test_pins_temporarily_replaced": true,
+    "production_reader_has_pin_override_flag": false,
+    "real_bank_files_opened": 0,
+    "real_media_or_vectors_decoded": 0
+  },
+  "producer_schema_sources": {
+    "bank_input.py": {
+      "bytes": 5337,
+      "sha256": "acd3643b38d58f0e63c1096e261e32daf526a2edeacf82cb245c2c6a25d5efdd"
+    },
+    "model_bridge.py": {
+      "bytes": 9936,
+      "sha256": "af7bae61a46344f54606789db6d7ccc3433416bc6a912a514eecd5d5ff6f7b1f"
+    },
+    "upstream/neural_media_codecs.py": {
+      "bytes": 7793,
+      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f"
+    },
+    "upstream/neural_media_model.py": {
+      "bytes": 9560,
+      "sha256": "54501976bc57e7fa046dc2f57297f57abee4628d1e1d06222a467f1fe04df48c"
+    },
+    "upstream/neural_media_worker.py": {
+      "bytes": 23109,
+      "sha256": "f599aed6e3ebc1e331f2180c7048fcbe8b158128d8a650548b641b8187349a1f"
+    }
+  },
+  "qualification": {
+    "bytes": 4676,
+    "cases": 38,
+    "first_execution": true,
+    "name": "evidence/BANK_STATE_SYNTHETIC_QUALIFICATION_V1.json",
+    "passed": true,
+    "sha256": "58caf54070a271aa68b89de28d9c02c3fcdf4a089647310212e719eb60e6c7f8",
+    "stderr_bytes": 0
+  },
+  "schema": "natural-bank-state-independent-source-and-synthetic-review-v1",
+  "sources": {
+    "audit_bank.py": {
+      "bytes": 13313,
+      "sha256": "0e7b298c9dc9076b262f726fd99f38461dde1f03af478a5bfe10268e699c50f2"
+    },
+    "audit_state.py": {
+      "bytes": 10404,
+      "sha256": "8d11afdb395614bbcf6d67d3031125cf1c47a584d46ced3b0a8761c6243abe06"
+    },
+    "qualify_bank_state.py": {
+      "bytes": 13185,
+      "sha256": "c9822ec516f615b7bbbef9e43bd49813d1558dec3486f90524c25b4c566a3766"
+    }
+  },
+  "state": {
+    "autograd_or_optimizer_equations_replayed": false,
+    "complete_saved_F32LE_words_and_layouts": true,
+    "full_block_and_whole_SHA_checks": true,
+    "gradient_norm_reduction_independently_recomputed": false,
+    "initial_comparison_helper": "actual stored base words across arms; full phase-fixed/trainable words; no seed replay or initial-forward equality claim",
+    "parameter_boxes_checked": true,
+    "phase_fixed_active": 827123,
+    "phase_parameters": 827147,
+    "phase_trainable_active": 827147,
+    "plain_parameters": 827123
+  }
+}
