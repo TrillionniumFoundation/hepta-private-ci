@@ -495,10 +495,9 @@ impl CodexThread {
             TurnInputSubmission::NotSubmitted { .. } => None,
         };
         let Some((expected_turn_id, expected_started)) = expected else {
-            if let Some(reservation) = objective_reservation.take() {
-                reservation.release_after_not_submitted()
-                    .map_err(crate::model_provider_policy::objective_memory_submission_error)?;
-            }
+            // The actual ordered dispatcher already retired an unclaimed
+            // Objective scope, even if this waiter had been cancelled.
+            drop(objective_reservation.take());
             return Ok((submission, None));
         };
 

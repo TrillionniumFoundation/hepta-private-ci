@@ -2,6 +2,8 @@
 //! qualification fixtures. No production Allow or source identity is inferred.
 
 use std::time::Duration;
+use std::future::Future;
+use std::task::Poll;
 
 use codex_extension_api::ObjectiveMemoryInputOwnerV1;
 use codex_protocol::error::CodexErr;
@@ -19,6 +21,69 @@ mod fixture;
 use fixture::Harness;
 use fixture::StartGate;
 use fixture::request;
+
+#[test]
+fn cancelled_waiter_does_not_leak_a_late_ordered_not_submitted_reservation() -> Result<()> {
+    // One runtime thread makes the cancellation point deterministic: the next
+    // queued dispatcher cannot run while this test polls and drops its caller.
+    // Keep the same large actual Core stack used by the surrounding HTTP suite.
+    std::thread::Builder::new().stack_size(16 * 1024 * 1024).spawn(|| -> Result<()> {
+        tokio::runtime::Builder::new_current_thread().enable_all().build()?.block_on(async {
+            let h = Harness::new(None, 2).await?;
+            let response = mount_sse_once(&h.server, sse(vec![
+                ev_response_created("late-routing-response"), ev_completed("late-routing-response"),
+            ])).await;
+            let started = h.test.codex.start_objective_memory_turn_if_idle(
+                request("late-routing-active-client", "hold the real original turn active"),
+                &h.owner, h.factory.clone(),
+            ).await.map_err(CodexErr::from)?;
+            let StartIfIdleSubmission::Started { turn_id } = started else { panic!("first turn not started"); };
+            timeout(Duration::from_secs(10), h.policy.wait_for_terminal_count(1)).await?;
+            let mut submit = Box::pin(h.test.codex.start_objective_memory_turn_if_idle(
+                request("late-routing-cancelled-client", "cancel before the queued NotSubmitted reply"),
+                &h.owner, h.factory.clone(),
+            ));
+            timeout(Duration::from_secs(5), async {
+                loop {
+                    let pending = std::future::poll_fn(|context| {
+                        Poll::Ready(submit.as_mut().poll(context).is_pending())
+                    }).await;
+                    assert!(pending, "the caller must not receive its routing decision before cancellation");
+                    if h.factory.scopes.lock().expect("actual Core scopes").len() == 2 { break; }
+                    tokio::task::yield_now().await;
+                }
+            }).await?;
+            assert!(h.owner.stage("capacity-probe-thread", "before-ordered-terminal", h.source.clone()).is_err());
+            drop(submit);
+            // An ordinary input is the FIFO barrier: it reaches the same actual
+            // ordered queue after the abandoned Objective call and is refused
+            // by the original active turn. No synthetic callback retires it.
+            let barrier = h.test.codex.start_turn_if_idle_and_wait_for_persisted_admission(
+                request("late-routing-barrier-client", "observe the real ordered queue frontier"),
+            ).await.map_err(CodexErr::from)?;
+            assert_eq!(barrier, StartIfIdleSubmission::NotSubmitted { reason: NotSubmittedReason::NotIdle });
+            let next = h.test.codex.start_objective_memory_turn_if_idle(
+                request("late-routing-next-client", "reuse only the actually retired spare slot"),
+                &h.owner, h.factory.clone(),
+            ).await.map_err(CodexErr::from)?;
+            assert_eq!(next, StartIfIdleSubmission::NotSubmitted { reason: NotSubmittedReason::NotIdle });
+            assert_eq!(h.factory.scopes.lock().expect("actual scopes").len(), 3);
+            assert_eq!(h.source.attempts().len(), 1);
+            assert_eq!(response.requests().len(), 1);
+            assert_eq!(h.policy.begin_count.load(Ordering::SeqCst), 1);
+            h.policy.terminal_release.add_permits(1);
+            timeout(Duration::from_secs(10), wait_for_event(&h.test.codex,
+                |event| matches!(event, EventMsg::TurnComplete(complete) if complete.turn_id == turn_id))).await?;
+            h.test.codex.flush_rollout().await?;
+            let rollout = std::fs::read_to_string(h.test.codex.rollout_path().expect("actual rollout"))?;
+            assert!(rollout.contains("hold the real original turn active"));
+            assert!(!rollout.contains("cancel before the queued NotSubmitted reply"));
+            assert!(!rollout.contains("observe the real ordered queue frontier"));
+            assert!(!rollout.contains("reuse only the actually retired spare slot"));
+            Ok(())
+        })
+    })?.join().expect("actual current-thread Core routing regression")
+}
 
 #[test]
 fn core_allocates_objective_scope_before_actual_admission_and_http() -> Result<()> {

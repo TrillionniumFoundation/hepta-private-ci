@@ -19,6 +19,25 @@ use fixture::Fault;
 use fixture::Fixture;
 
 #[tokio::test]
+async fn ordered_not_submitted_retires_only_the_exact_unclaimed_host_scope() {
+    let f = Fixture::new(Fault::None, 1);
+    f.owner().withdraw("thread", "turn").expect("cancelled unclaimed reservation");
+    f.host.on_ordered_turn_input_not_submitted(&ExtensionData::new("other-thread"), "turn")
+        .expect("unrelated thread has no reservation");
+    assert!(f.owner().stage("thread", "new-turn", f.source.clone()).is_err());
+    let different = ObjectiveMemoryInputOwnerV1::new(1).expect("unrelated owner");
+    different.host().on_ordered_turn_input_not_submitted(&f.thread, "turn").expect("unrelated owner has no reservation");
+    assert!(f.owner().stage("thread", "new-turn", f.source.clone()).is_err());
+    f.host.on_ordered_turn_input_not_submitted(&f.thread, "turn").expect("real unclaimed routing terminal");
+    f.host.on_ordered_turn_input_not_submitted(&f.thread, "turn").expect("same terminal remains harmless");
+    f.owner().stage("thread", "new-turn", f.source.clone()).expect("exact unclaimed capacity retired");
+    let next = ExtensionData::new("new-turn");
+    assert!(f.host.is_active(&f.thread, &next));
+    assert!(f.host.on_ordered_turn_input_not_submitted(&f.thread, "new-turn").is_err());
+    assert!(f.owner().stage("thread", "another-turn", f.source.clone()).is_err());
+}
+
+#[tokio::test]
 async fn scope_reservations_bound_capacity_and_refuse_late_source_insertion() {
     assert!(ObjectiveMemoryInputOwnerV1::new(0).is_err());
     assert!(ObjectiveMemoryInputOwnerV1::new(4097).is_err());

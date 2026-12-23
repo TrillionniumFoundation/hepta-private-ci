@@ -159,6 +159,28 @@ impl TurnClaim {
 }
 
 impl ObjectiveMemoryInputHostV1 {
+    /// The original ordered Core dispatcher calls this only after its actual
+    /// NotSubmitted decision, before replying to a possibly cancelled waiter.
+    /// There is no turn lifecycle for that result. Release only an unclaimed
+    /// reservation in this exact host/thread/submission scope. Unknown outcomes
+    /// and claimed turns retain their refusal and original lifecycle owner.
+    pub fn on_ordered_turn_input_not_submitted(
+        &self,
+        thread: &ExtensionData,
+        submission_id: &str,
+    ) -> Result<(), ModelProviderPolicyError> {
+        let scope = checked_scope(thread.level_id(), submission_id)?;
+        let Some(owner) = self.owner.upgrade() else { return Ok(()); };
+        let mut scopes = owner.scopes.lock().map_err(|_| scope_error("routing owner poisoned"))?;
+        let Some(binding) = scopes.get(&scope) else { return Ok(()); };
+        if binding.claimed.load(Ordering::SeqCst) {
+            return Err(scope_error("ordered NotSubmitted cannot retire a claimed turn"));
+        }
+        binding.live.store(false, Ordering::SeqCst);
+        scopes.remove(&scope);
+        Ok(())
+    }
+
     /// A startup check, never a provider or source authorization.
     pub fn require_available(&self) -> Result<(), ModelProviderPolicyError> {
         let owner = self.owner.upgrade().ok_or_else(|| scope_error("original routing owner retired"))?;

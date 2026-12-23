@@ -693,6 +693,12 @@ pub(super) async fn submission_loop(
                     // submission loop's worker-stack frame.
                     let result =
                         Box::pin(turn_input::handle(&sess, *request, mode, sub.id.clone())).await;
+                    let result = result.and_then(|submission| {
+                        crate::model_provider_policy::observe_objective_memory_routing(
+                            &sess, &sub.id, &submission,
+                        )?;
+                        Ok(submission)
+                    });
                     let _ = reply.send(result);
                     false
                 }

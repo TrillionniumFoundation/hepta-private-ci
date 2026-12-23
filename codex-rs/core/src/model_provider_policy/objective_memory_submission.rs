@@ -12,12 +12,34 @@ use codex_extension_api::ObjectiveMemoryInputSourceFactoryV1;
 use codex_protocol::error::CodexErr;
 use codex_protocol::turn_input::StartIfIdleSubmission;
 use codex_protocol::turn_input::TurnInputRequest;
+use codex_protocol::turn_input::TurnInputSubmission;
 
 use crate::CodexThread;
 use crate::user_message_admission::UserMessageAdmissionError;
 
 use super::has_active_model_provider_policy;
 use super::ModelProviderPolicyContext;
+
+/// Runs at the real ordered queue decision, independent of the caller's
+/// oneshot receiver lifetime. It does not infer a terminal from cancellation.
+pub(crate) fn observe_objective_memory_routing(
+    session: &crate::session::session::Session,
+    submission_id: &str,
+    result: &TurnInputSubmission,
+) -> Result<(), CodexErr> {
+    if matches!(result, TurnInputSubmission::NotSubmitted { .. }) {
+        for host in session.services.extensions.ephemeral_model_input_contributors().iter()
+            .filter_map(|source| source.objective_memory_input_host())
+        {
+            host.on_ordered_turn_input_not_submitted(
+                &session.services.thread_extension_data, submission_id,
+            ).map_err(|error| CodexErr::InvalidRequest(format!(
+                "{}: {}", error.reason_code(), error.detail(),
+            )))?;
+        }
+    }
+    Ok(())
+}
 
 pub(crate) fn has_required_objective_memory_input(context: &ModelProviderPolicyContext<'_>) -> bool {
     context.request_kind == ModelProviderRequestKind::Turn
