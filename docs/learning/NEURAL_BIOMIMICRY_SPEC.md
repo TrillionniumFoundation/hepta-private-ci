@@ -672,6 +672,33 @@ branding. No new global plan, model server, database or per-cell gate is require
 
 ## 13. Implementation sequence and completion rule
 
+### Product consumption before heterogeneous expansion
+
+At the audited `e551400` implementation, Agentd's `collect_neural_signal`
+directly calls `sparse_tick`, discards its next checkpoint, and returns a digest.
+The staged SequenceReader Cell bridge and the NDU continuation exist, but their
+presence does not establish a normal Agentd consumer. The intuition request is
+also prepared before the neural stage; changing the envelope digest alone does
+not make the computed values affect candidate scores.
+
+First connect one actual ObjectiveStart neural slot through the existing
+continuation, ordinary inference owner, Cell journal and readback. Preserve the
+original run identities and absolute deadline. A host completion stage must let
+the real scoring owner consume the committed cell output and produce its own
+bound scoring evidence before intuition authentication. Do not re-run the NDU
+prefix, extend the deadline, or substitute test admission fixtures. Keep the
+composition in the existing upper host boundary: promoting Agentd's worker-host
+development dependency to a normal dependency would introduce a cycle.
+
+Then add a second typed persistent kernel alongside a Sparse compatibility
+adapter. Request, full state, output receipt, record validator and owner must all
+carry its actual semantics. A separate journal version can retain the V1 reader
+and its original `HPTACJ03` meaning; an unconsumed V2 module is not product
+integration. The initial pair/ring memory slice must persist the real native
+terminal frame, retain unknown calls as pending, and recover without physical
+reexecution. Readback values must reach the subsequent scorer. No implicit
+pending-state migration or reinterpretation of feature Q24 words is permitted.
+
 ### Seven functional lineages and HIA delivery
 
 PERC, MEM, PRED, CTRL, VERIFY, ACT and LEARN are an initial research division of
