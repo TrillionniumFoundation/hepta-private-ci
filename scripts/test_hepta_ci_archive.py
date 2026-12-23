@@ -2,6 +2,7 @@
 
 import copy
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -48,6 +49,52 @@ class ArchiveCoverageTests(unittest.TestCase):
         ):
             with self.subTest(parts=changed), self.assertRaises(ValueError):
                 archive.validate_coverage(whole, changed)
+
+
+class ArchiveWorkflowTests(unittest.TestCase):
+    def bootstrap(self, needs, full):
+        root = Path(__file__).resolve().parents[1]
+        workflow = (root / ".github/workflows/hepta-scoped-native.yml").read_text()
+        block = workflow.split(
+            "name: Require both preparation and every execution shard\n", 1
+        )[1]
+        block = block.split("        run: |\n", 1)[1].split("      - name:", 1)[0]
+        command = "\n".join(line[10:] for line in block.splitlines())
+        return subprocess.run(
+            ["bash", "-euc", command],
+            cwd=root,
+            env={
+                **os.environ,
+                "NEEDS": json.dumps(needs),
+                "FULL_WORKSPACE": full,
+                "PYTHONPATH": str(root / "scripts"),
+            },
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+
+    def test_real_workflow_rejects_a_failed_or_missing_matrix_before_admission(self):
+        needs = {"prepare": {"result": "success"}, "shard": {"result": "success"}}
+        for full in ("true", "false"):
+            self.assertEqual(self.bootstrap(needs, full).returncode, 0)
+        for result in ("failure", "cancelled", "skipped"):
+            with self.subTest(result=result):
+                self.assertNotEqual(
+                    self.bootstrap(
+                        {**needs, "shard": {"result": result}}, "true"
+                    ).returncode,
+                    0,
+                )
+        self.assertNotEqual(
+            self.bootstrap({"prepare": {"result": "success"}}, "true").returncode, 0
+        )
+
+    def test_real_workflow_requires_an_explicit_archive_decision(self):
+        needs = {"prepare": {"result": "success"}, "shard": {"result": "success"}}
+        for full in ("", "TRUE", "0"):
+            with self.subTest(full=full):
+                self.assertNotEqual(self.bootstrap(needs, full).returncode, 0)
 
 
 class ArchiveIdentityTests(unittest.TestCase):
