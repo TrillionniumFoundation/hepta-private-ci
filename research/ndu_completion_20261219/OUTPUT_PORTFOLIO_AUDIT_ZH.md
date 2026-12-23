@@ -1,6 +1,6 @@
 # Hepta：以 NDU 控制联合输出过程的全仓审计与研究交付
 
-**本轮审计起始标识：2026-12-20；整合版本：V5.2，更新于2026-12-22（America/New_York）。** 当前进展以[研究状态 V5.2](CURRENT_RESEARCH_STATUS_20261220_ZH.md)和第十一节为准。第一至十节保留各阶段的固定证据、负结果及当时边界；不同协议、数据、费用和科学运行不合并为同一实验。最新实际HCSN–NDU接线336项梯度比较已通过，完整原件见ed6416ae…；真实四自然模态和生产门禁仍分别推进。
+**本轮审计起始标识：2026-12-20；整合版本：V5.3，更新于2026-12-22（America/New_York）。** 当前进展以[研究状态V5.3](CURRENT_RESEARCH_STATUS_20261220_ZH.md)和第十二节为准。第一至十一节保留各阶段固定证据、负结果及当时边界；不同协议、数据、费用和科学运行不合并。新原仿射形成控制876项差分、共享图像18对资格及三次完整训练已经实际完成，递归策略改进推导已复核；同预算质量、自然四模态与生产门禁继续推进。
 
 **当前判断：encoder → 联合生成过程 → 全局 NDU 的方向可行，已形成状态、完整梯度、物理时间配置与继承风险预算的统一实施规格；真实四自然模态联合训练和生产闭环仍未完成。** 新的条件推导、有限证明及原生资格明确了实现条件，硬预算分层、选中路径训练和独立 OOD 的负结果同时保留。第十节给出最新主线增量、全部新结果、风险归档与六项具体实施交付。
 
@@ -1087,6 +1087,54 @@ HIA适合承担已定型的状态、预算、完成菜单、采样合同、数�
 新源码按阶段自动推送GitHub并全文读回。HCSN完整21成员原件42,600B已随结果发布；九fit完整原件与65,130,784B归档仍保存在ROG。本地workspace发生离线与回滚，已丢失的下载临时件不冒称仍在本地；没有因此重跑已完成训练。
 
 Library更新实际遇到HTTP400 library_storage_limit_exceeded；已确认旧Library总报告不是本页最新版。新结果以GitHub固定提交和远端原件为准。没有创建小时续研任务，也没有用固定20小时空跑代替研究。实际工作时长、累计检查数和全局研究目标分别记录，不宣称已持续20小时或全部blocker闭合。
+
+## 十二、V5.3：原始NDU形成控制、共享信用分配与完整骨干
+
+完整逐对表、费用和当前执行项见[研究状态V5.3](CURRENT_RESEARCH_STATUS_20261220_ZH.md)。以下是V5.2之后新增结果；不同目标、运行及其他作者的主线数据不合并为同一实验。
+
+### 12.1 原始递归目标已接入有限程序
+
+131参数模型把真实HCSN动力学、内容反馈、三条输出路线及受控偏好形成接入原仿射driver。共同T=2，折扣δ=0.12、形成费系数λ=0.04；内部J、固定0.5外部质量G及扣同费用回报分别保存。唯一运行实际退出0，822坐标与54物理初态方向共876差分通过，最大绝对差5.0265834285642924e−11。1,761前向、5,283 body步、9 reverse，0优化更新；35原件及2,193记录保留。两标量输出的资格不等于自然多模态训练。[原件和结果](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/4334f112020b7a75944df2f65aeb9f89c867a5f3/research/ndu_completion_20261219/affine_formation_portfolio_20261222/results)
+
+一般递归策略改进推导要求候选动作使用自己的Z=Σ_aᵀ∇V^F。光滑、可解、导数有界及鞅可积等条件下，价值差为候选路径上正权Hamiltonian residual的条件积分期望；一般g_Z对应测度变换，仿射恢复原物理测度折扣式。统一误差≤ε时采用优势至少2ε，再计整数取整和溢出边界。V1误差预算不等式方向错误已经V2修正并独立复核，原稿保留。[推导V2](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/24f1d2316eb56229dbd110c919fc7a0d7a86a6e4/research/ndu_completion_20261219/recursive_control_20261222/RECURSIVE_CONTROL_ZH.md)；[复核](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/551ab23f9829f234e3e86770f531b476af03572b/research/ndu_completion_20261219/recursive_control_20261222/review_v2)
+
+旧actor不直接读取u0。134参数扩展增加v∈R3，固定logits=Wf+(b+v·u0)，grad_v=u0·logits_bar，并补原u0导数。零v保持原前向却不能关闭新参数梯度。新894差分及六fit两臂训练已固定，旧876仅复用保存原件。两个训练臂均优化内部J，固定G是评价，尚非另一个已充分训练的外部目标强对照。[设计与计划](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/eb6228b9bd14f0719152f0f223178d1902f659a7/research/ndu_completion_20261219/direct_preference_conditioning_20261222/design_v1)
+
+新134参数资格已实际退出0：840坐标+54状态方向=894比较，1,799前向、6反向、5,397 body，零v保存面对照/alias/公共偏移门通过，0旧模型重跑/0更新。外部H、真实wait与ECHILD完整。这个fixture仅root三路线softmax一次，后继补齐动作固定；新增v使路由看到u0，尚不把它称为完整中途重规划。六fit仍按原同初始化两臂计划继续。
+
+### 12.2 信用梯度恢复与预算质量负结果
+
+正确文本条件展开三fit共1,800更新/230,400路径，全部22参数改变，四个image refiner各600步非零。原IID600前向预算内闭合步416/420/419，CE5差均负，平均−0.010899302033435884；同600更新平均−0.0001537123054351127。前向1,276,879,808MAC，六终点完整树诊断另付3,984,359,424MAC。[非共享结果](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/7888179e0e8bf0bb073068755033f6352080acde/research/ndu_portfolio_risk_20261221/image_credit_training_results_20261222)
+
+批内共享同输入行的正确文本图像表达式、保持各prefix独立actor后，反事实成本5216N→288N+4928M。18对资格、396张量梯度、184前向数组、43,552检查全部通过，最大差2.220446049250313e−16；75条非零末位差异保留。资格集合反事实MAC少53.2189%，所测全部前向含critic少15.7787%。[共享资格](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/91f1af24b1f503ff2dd878a3d355aa03231d777a/research/ndu_portfolio_risk_20261221/image_credit_shared_results_20261222)
+
+唯一共享三fit亦已真实退出0，共1,800更新/230,400路径。预算内闭合步提高至480/482/484，相对旧IID的CE5差仍3/3负，平均−0.005210443999611754；相对旧非共享matched平均改善+0.005688858033824129。同600更新一正两负，平均−0.00015412460230534989。新训练前向1,110,801,280MAC，确切节省166,078,528（约13.0066%），但没有建立墙钟提速或600步浮点逐位等价。
+
+跨预算的首个前向已经付出且单列；预算内闭合前缀不是到预算即停的实际整次实验。512输入均为原训练集，midpoint_q_integrand及有限格点偏差保留。[共享三fit完整结果及账本](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/a14ceb11c2f26cedbab6d503b296e04e88a1a0e3/research/ndu_portfolio_risk_20261221/image_credit_shared_training_results_20261222)
+
+### 12.3 主线及权重编辑的新证据
+
+主线e5514004…的五种子同48维/head490比较，HCSN准确率81.328125%，reservoir86.171875%，五对均负、平均−4.84375pp；6→48维还改变head容量。第一seed Colab旧collector与其余ROG新collector不能混算速度，五初始化共用128训练/256曝光开发集。两状态相位ODE的joint Adam31.71875%、冻结head38.4375%、reservoir60.9375%；该相位模型不同于原概率first-passage/reset-queue网络。详表及固定来源已列研究状态第5节。
+
+后续固定main17568f4011b1947a3731dbc764689244b6ef0ac5新增2提交/150路径。固定joint body的五seed head-refit平均准确率38.59375%，比旧joint增加6.875个百分点，开发CE却增加0.042720477680382805；比原始body冻结CE准确率只增0.15625个百分点、CE增加0.3550327544231154。所有fit CE改善而开发收益不稳，不能把2.885712毫秒的头部优化窗口当作端到端训练加速。主仓另给出共享旧状态时钟的移动边界网络、接点梯度细化、已知内部目标隐式编辑及n−1单元有限锚点构造；状态可达性、离散/连续梯度、真实构造成本及未曝光泛化各有独立条件。完整固定来源见研究状态第5节。
+
+NDU main b01d868a…的权重编辑同质量且≥10%提速门，相对raw BP为4/12，相对同先验早停BP控制器0/12，8/12编辑路径付过BP；48个立方控制检查是有限程序结果。OR仿射driver与Neural Foundations既有非线性递归定义也分别核对，没有把新推导说成首次提出全部NDU。[NDU整合](https://github.com/TrillionniumFoundation/NDU/blob/b01d868a33c232981bac6a239258ae0561780a30/research/ndu_weight_rl_20261214/NDU_RESEARCH_SYNTHESIS_20261222_BE15_ZH.md)
+
+### 12.4 Colab、HIA与生产门禁
+
+R5唯一Colab科学运行实际exit1，149.950950384秒；官方Torch和34额外wheel通过内容/RECORD、native范围和25个必需import，随后FunASR链缺rapidfuzz。NVJitlink13.5.79满足官方≥13.0.88,<14。原actual_requests/backbone_forwards为null，保持null；明确记录的pre-ready神经前向/优化/文本完成为0。进程停止、正常release和176成员归档均有证据。R3历史release失败仍保留。R6按完整required-path依赖表处理rapidfuzz/six，保留全部原native/ABI/四分片及3600秒总预算。[R5原始记录](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/9d98fa8996b74d704c1448da410ba65d056798a4/research/ndu_completion_20261219/omni_full_checkpoint_r5_results_20261222)
+
+R6的21份science加freeze、3执行入口和4回归文件共29件已发布434de42c…并逐件回读；27元数据回归实际通过10接受/17拒绝，H和独立child均exit0、日志及ECHILD完整。它把所选16项FunASR必需依赖与其余11项观察声明区分，提前检查完整依赖树及extras环境；本次0Torch/模型/GPU调用，不提前记为native ABI或全checkpoint成功。[R6协议及固定源码](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/434de42c590092439881b25943cf6370f59c5c9d/research/ndu_completion_20261219/omni_full_checkpoint_text_r6_20261222)
+
+旧HIA512 native例已完成。新720参考例拆2×360后，第一workload原operation仍未知，原host/job目录缺失；同key重观测未定，尚无后继context/verify/emit/evaluate/adopt。生产旧336PASS/6skip不继承给后续invocation/freshness；两ROG取消143、两desktop取消−15均未完成该门禁。最终head全部required checks完成结果尚未取得，PR仍开放。
+
+主仓另已实现Q30边界核，402固定例与28,672个实际native连续回送均和整数参考一致；有界中间量、盒不变及量化误差递推有明确公式。最小非零系数的较大累计误差保留。独立ELF lowering检查明确unsupported，完整x/v浮点场与伴随仍待后端支持；这项进展支持有界子算子落地，不替代本分支未知selector作业或端到端性能比较。[主仓Q30实际结果与范围](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/17568f4011b1947a3731dbc764689244b6ef0ac5/tools/hcsn/hia_q30_boundary_20261222)
+
+### 12.5 后续执行与持久化
+
+继续并行处理共享训练剩余质量差、134参数资格/训练、R6完整骨干、原HIA未知operation及生产门禁。理论、数值正确性、同预算质量、自然四模态和生产采用分别给出闭合依据。
+
+Library配额错误仍保留。一次本地ENOSPC只清理已在保留外层归档中逐字核实的两件压缩重复，共99,929,402B；发布收据补写后回读，未重跑科学实验。新源码和结果自动推GitHub；未创建小时续研任务，未用空转时长充当研究。
 
 ## 固定项目来源与一手背景
 
