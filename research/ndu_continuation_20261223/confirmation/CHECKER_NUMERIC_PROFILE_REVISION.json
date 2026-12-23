@@ -1,0 +1,65 @@
+{
+  "basis": "Use the already-existing native rollout cross-version profile after diagnosing the stricter initial checker failure; no experiment changes.",
+  "checker_source_sha256": {
+    "CHECKER_FIRST_FAILURE.json": "452675efb0964bd7193cf7fe297cdd1ad68ef61c1b24350be4df1654a9b8050d",
+    "CHECKER_USAGE_ZH.md": "d0c8c91da520cee7c6a8df888bc9e103eba695790272ca2a7283c4591626ac68",
+    "analyze_confirmation.py": "6caa96e74c75da7718aed34a2055e0f543a6a99634923befffd6017f9523ffa1",
+    "check_confirmation_data.py": "4a6e70e99c9abaa37171387f6f31ff1c2638ba088521420f4bcdb1eb959782e7",
+    "check_confirmation_paths.py": "279ab702e89591b5f7c57ecbfca0952b74567256e55703ba24386bb7e87aa6a8",
+    "diagnose_score_replay.py": "ced6c0890eea5e9cabae170523f86944e2b0a5c166ba48d6ba7ea081c88dc2f9",
+    "test_analyze_confirmation.py": "8346ad1d670ce5b4c92a6174a52a8e7d06597f8ffead3993744cfe57b634d99e"
+  },
+  "diagnostic": {
+    "checker_numpy": "2.3.5",
+    "checker_python": "3.12.16",
+    "maximum_image_error": 1.1920928955078125e-07,
+    "maximum_score_error": 8.124998585046228e-07,
+    "mismatch_counts": {
+      "forced_stop": 0,
+      "macs": 0,
+      "route": 0,
+      "token": 0,
+      "trace_action": 0,
+      "trace_controller_macs": 0,
+      "trace_length": 0,
+      "trace_spent_before": 0,
+      "trace_token": 0
+    },
+    "original_score_tolerance": 2e-07,
+    "producer_numpy": "2.4.6",
+    "producer_python": "3.13.18",
+    "replayed_paths": 22938,
+    "scope": "Observed full-cohort numerical differences; no universal forward-error bound or change to the frozen experiment",
+    "score_calls": 18660,
+    "score_calls_over_original_tolerance": 10,
+    "score_calls_with_error_below_recorded_decision_radius": 18660
+  },
+  "diagnostic_artifacts_sha256": {
+    "score_replay_diagnostics.json": "a5b39af83d3c1aca236b5a158fc70d69e4a9d3991ce562951205c22f0be87b29",
+    "score_replay_diagnostics.npz": "720b806336d64eb6a132a340bb6ebc533a64cd05e62f40cf68b669571ed17686"
+  },
+  "frozen_experiment_modified": false,
+  "frozen_protocol_sha256": "d2cde87cfedbc1f6449d4c45fb995cd669f5077b3595a6fe4793c54644f6f611",
+  "initial_checker_failure_preserved": "CHECKER_FIRST_FAILURE.json",
+  "original_failure_file_byte_identity_claimed": false,
+  "original_failure_reconstructed_from_tool_log": true,
+  "original_score_absolute_tolerance": 2e-07,
+  "policies_refitted": false,
+  "portability_revision": "Removed /mnt/data-only restriction; new directories, safe ZIP containment, input non-overlap and source identity gates remain. Tests use the system temporary directory.",
+  "prior_profile_receipt": {
+    "path": "hia_gate/live_v2/receipt.json",
+    "sha256": "ec37a9dddbb74968550355ad40350af09e1a17deb72b61e1066f33554df9c4df"
+  },
+  "prior_profile_source": {
+    "path": "hia_gate/native_rollout.py",
+    "sha256": "299b5e48c02ee9ae3aa52bb5d097b5e461980566b8630f248e067effeb331a61"
+  },
+  "results_reselected": false,
+  "revised_score_absolute_tolerance": 2e-06,
+  "schema": "hepta.ndu.confirmation.checker-numeric-profile-revision.v1",
+  "scope": "Observed cohort arithmetic/reproducibility. No bitwise-equivalence or unobserved-state error guarantee.",
+  "synthetic_tests": {
+    "failed": 0,
+    "passed": 5
+  }
+}
