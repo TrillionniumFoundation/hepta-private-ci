@@ -237,6 +237,16 @@ impl NativeRunControl<'_> {
         match self {
             Self::Direct(control) => Ok(control.settle_native(request_id, output)?),
             Self::Authorized { control, authority } => {
+                // A late provider completion cannot restore an owner already
+                // lost in the durable actor. Core still validates the final
+                // normalized observation against its current committed record.
+                let previous = control.native_record(request_id).await?;
+                super::retain_reconciled_native_facts(
+                    &mut output,
+                    previous
+                        .as_ref()
+                        .and_then(|record| record.observation.as_ref()),
+                );
                 let observed_at = unix_time_ms()?;
                 if authority.plan.output_policy().delete_after_unix_ms <= observed_at {
                     output.output.clear();

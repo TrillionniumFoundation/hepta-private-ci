@@ -187,6 +187,7 @@ fn legacy_full_observation_usage_refinement_replays_and_compacts() {
             Event::Observe {
                 request_id: "live".into(),
                 output: usage,
+                protected_output: None,
             },
         )
         .unwrap();

@@ -52,6 +52,14 @@ async fn main() -> Result<()> {
             print_help();
             return Ok(());
         }
+        // Signed execution has no native record export or dev-owner persistence
+        // path. Reject those shared-parser options before opening owner state.
+        if matches!(
+            flag.as_str(),
+            "--capture-native-turn-record" | "--remember-native-turn-with-dev-owner"
+        ) {
+            return Err("native record export or persistence requires hepta-infer-worker".into());
+        }
         let value = arguments.next().ok_or("missing argument value")?;
         match flag.as_str() {
             "--execution-trust-store" => trust_path = Some(PathBuf::from(value)),
@@ -97,6 +105,8 @@ async fn main() -> Result<()> {
         request_id,
         maximum_in_flight,
         context_query,
+        capture_record_path: _,
+        remember_dev_owner: _,
         final_use_authority_config,
         intelligence,
         timeout_ms,

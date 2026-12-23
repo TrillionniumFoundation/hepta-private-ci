@@ -540,19 +540,20 @@ async fn success_requires_both_matching_completion_and_final_ready_owner() {
 #[test]
 fn cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_start() {
     let source = include_str!("native_app_server.rs");
-    let durable_dispatch = source
+    let compact_source = source.split_whitespace().collect::<String>();
+    let durable_dispatch = compact_source
         .find("control.dispatch_native_with_pre_effect_abort(")
         .expect("durable native dispatch");
-    let revalidation = source
+    let revalidation = compact_source
         .find("owner.revalidate_cognitive_context(snapshot).await")
         .expect("final-use cognitive revalidation");
-    let final_use_entry = source
+    let final_use_entry = compact_source
         .find("verified_use.enter(&authority_binding)")
         .expect("final-use permit entry");
-    let turn_start = source
-        .find("send_authorized_turn_start(&mut client, entered_use, turn_params)")
+    let turn_start = compact_source
+        .find("send_authorized_turn_start(&mutclient,entered_use,turn_params)")
         .expect("physical turn start");
-    let durable_stop = source[revalidation..]
+    let durable_stop = compact_source[revalidation..]
         .find("control.abort_native_before_effect(")
         .map(|position| revalidation + position)
         .expect("durable stop after failed revalidation");
