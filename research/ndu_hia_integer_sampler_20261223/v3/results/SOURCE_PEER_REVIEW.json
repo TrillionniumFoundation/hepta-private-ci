@@ -1,0 +1,115 @@
+{
+  "schema": "ndu-hia-v3-static-source-peer-review-v1",
+  "reviewer": "ndu_portfolio_theory",
+  "status": "SOURCE_ONLY_GO_NO_BLOCKING_FINDING",
+  "source_manifest": {
+    "bytes": 1670,
+    "sha256": "ce1c82f00f82bde349d6f48c0888e178e57e31ed562e7aeb4f3fbdc052b56e00"
+  },
+  "all_eleven_source_identities_matched": true,
+  "static_checks": {
+    "reference": {
+      "ops": 63,
+      "blocks": 11,
+      "entryops": 49,
+      "terminals": 6,
+      "errors": [],
+      "asm_matches": true
+    },
+    "candidate": {
+      "ops": 59,
+      "blocks": 11,
+      "entryops": 49,
+      "terminals": 6,
+      "errors": [],
+      "asm_matches": true
+    },
+    "only_four_predicate_rewrites": true,
+    "same_entry_prefix": true,
+    "source_mirror_only_no_core_execution": true
+  },
+  "proof": [
+    "For all six admitted u32 inputs, mass <= 5*(2^32-1) < 2^35 and 16*n_i <= 16*(2^32-1) < 2^36. Therefore every u64 prefix addition and doubling is exact, including invalid inputs.",
+    "rank is nonnegative by ABI. rank<mass implies mass>0; combined with divisibility by 16 and maxmass, this is precisely 16<=mass<=2^32-16. Five 16*n_i>=mass predicates give n_i>=mass/16>=1 and also n_i<=3*mass/4.",
+    "The four strict cumulative thresholds delimit five disjoint intervals. Early return chooses the least cut exceeding rank, otherwise action 4. Invalid inputs return 5 before threshold blocks.",
+    "At every u64 block parameter assignment, NOT(unsigned GE) equals unsigned LT. Replacing the four pure predicates preserves each branch edge and return; this proves source-level equivalence independently of entry reachability.",
+    "Entry-to-check0 passes rank and all four cuts; each false edge drops exactly the cut already tested. All operation arguments, branch conditions, edge arities/types and return words are locally bound.",
+    "Both sources contain 49 identical prefix operations, 11 blocks and six return blocks. Baseline has 63 operations; candidate 59. Only the four GE+NOT to LT replacements differ; complete JSON-to-assembly source mirror comparison passed."
+  ],
+  "protocol": [
+    "Two contexts, two imports, two builds, one prescribed paired evaluation; both v3 programs must independently satisfy all requested obligations first.",
+    "60-second independent proof budget and all 473 fixed workload cases are unchanged as stated. Workload, objective and cost-policy identities match their supplied pins.",
+    "No residual v2 assumption that its failed native proof authorizes this pair; no candidate module-name difference. Old unknown attempts remain distinct retained evidence.",
+    "Machine-path count six is explicitly predicted, not a measured claim; artifact-byte objective does not imply wall-clock improvement."
+  ],
+  "nonblocking_editorial_note": "DERIVATION_ZH.md says 'the fourth interval' when no threshold is exceeded. Use 'action-4 interval [t3,M)' or 'the fifth interval' for unambiguous indexing. The sources and return4 statement are already correct.",
+  "limits": [
+    "No HIA import, build, verification, candidate execution or workload run performed by this reviewer.",
+    "This is a mathematical/static source review, not a Core admission or native-refinement receipt.",
+    "Unsigned cast/compare semantics and live catalog/profile pins must still be admitted by the actual HIA tools.",
+    "AUTHORING_SOURCE.js is an authoring record depending on its prior store; the complete pinned Core JSON and assembly are the authoritative v3 inputs.",
+    "External rank conditional uniformity and upstream quantization remain separate obligations."
+  ],
+  "files": [
+    {
+      "name": "SOURCE_MANIFEST.json",
+      "bytes": 1670,
+      "sha256": "ce1c82f00f82bde349d6f48c0888e178e57e31ed562e7aeb4f3fbdc052b56e00"
+    },
+    {
+      "name": "sampler_branch_reference.hia",
+      "bytes": 3218,
+      "sha256": "199f7e49a1ea879add067fe3029716f0004de3c58c5bd2d5dda9479d9844980b"
+    },
+    {
+      "name": "sampler_branch_reduced.hia",
+      "bytes": 3086,
+      "sha256": "68871c8fa04283be8d97a863380654f8e632044b3fbcef3d54bec3928ae277b9"
+    },
+    {
+      "name": "PROTOCOL.json",
+      "bytes": 4463,
+      "sha256": "b6299b69fdd74c1b7c7816b8e0df2ecd3ed4e0b63ee54befafd54152cbb847fb"
+    },
+    {
+      "name": "REFERENCE_CORE.json",
+      "bytes": 26210,
+      "sha256": "e59f1fadfa2540868f8e558dad334b58b7a9a0c94b209428490d238d26173f2f"
+    },
+    {
+      "name": "CANDIDATE_CORE.json",
+      "bytes": 25018,
+      "sha256": "e3fbef04eb72ba469c41e39cb7e04c1fd82f96388730ac69c8e049c4c7b13112"
+    },
+    {
+      "name": "AUTHORING_SOURCE.js",
+      "bytes": 1930,
+      "sha256": "b484f2d369ad299d179c18375f91533428487799891d72dd240b06f2b773973e"
+    },
+    {
+      "name": "DERIVATION_ZH.md",
+      "bytes": 2723,
+      "sha256": "5fcaeece210dab065b58ceafa56e7efe8b580a899526eb46fc2bfbdb671c286e"
+    },
+    {
+      "name": "DISCOVERY_BINDING.json",
+      "bytes": 2248,
+      "sha256": "b335b385b6a6acbd0399a9323c8e92a552f95d4dc94d22848256a3bd27208a27"
+    },
+    {
+      "name": "OBJECTIVE.json",
+      "bytes": 292,
+      "sha256": "1a26a5721aab1ee698eab8e5b43663354489553adc58f455da32b7d651d023c8"
+    },
+    {
+      "name": "COST_POLICY.json",
+      "bytes": 226,
+      "sha256": "9f74b13040a7876cb489b56611e766ec1330327970f50bb7be1b5b83215ad644"
+    },
+    {
+      "name": "WORKLOAD.json",
+      "bytes": 55656,
+      "sha256": "7dfc73f8f12fef5bfbc0410550ab5b9695173cbe409746ccd241f8e44c6f2e8b"
+    }
+  ]
+}
