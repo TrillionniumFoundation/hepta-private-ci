@@ -158,6 +158,80 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
                     ["//codex-rs/...", "-//codex-rs/v8-poc:all", unit, *integration],
                 )
 
+    def test_windows_shards_require_a_complete_successful_target_query(self) -> None:
+        workflow = (SCRIPTS.parent / "workflows/bazel.yml").read_text(encoding="utf-8")
+        step = workflow.split("      - name: bazel test shard\n", 1)[1]
+        body = step.split("\n      - name:", 1)[0].split("        run: |\n", 1)[1]
+        lines = body.splitlines()
+        self.assertTrue(all(not line or line.startswith("          ") for line in lines))
+        script = "\n".join(line[10:] if line else "" for line in lines) + "\n"
+        workspace = self.root / "shard source"
+        wrappers = workspace / ".github/scripts"
+        wrappers.mkdir(parents=True)
+        query = wrappers / "run-bazel-query-ci.sh"
+        query.write_text(
+            '#!/usr/bin/env bash\ncat "$SHARD_PROBE_QUERY_FILE"\nexit "$SHARD_PROBE_QUERY_STATUS"\n',
+            encoding="utf-8",
+            newline="\n",
+        )
+        invoke = wrappers / "run-bazel-ci.sh"
+        invoke.write_text(
+            '#!/usr/bin/env bash\nprintf \'%s\\0\' "$@" > "$SHARD_PROBE_ARGUMENTS"\n',
+            encoding="utf-8",
+            newline="\n",
+        )
+        query.chmod(0o755)
+        invoke.chmod(0o755)
+        roster = self.root / "query roster.txt"
+        arguments = self.root / "shard arguments.nul"
+        temporary = self.root / "query temporary"
+        temporary.mkdir()
+        labels = [f"//fake:target_{index:03d}" for index in reversed(range(64))]
+        successful_targets = []
+        for query_status, query_targets in (
+            (37, labels[:17]),
+            (37, []),
+            (0, []),
+            (0, labels),
+        ):
+            roster.write_text("".join(label + "\n" for label in query_targets), encoding="utf-8", newline="\n")
+            for shard in range(1, 5):
+                with self.subTest(query_status=query_status, targets=len(query_targets), shard=shard):
+                    arguments.unlink(missing_ok=True)
+                    result = subprocess.run(
+                        [self.bash, "-c", script],
+                        cwd=workspace,
+                        env={
+                            **self.env,
+                            "BAZEL_TEST_SHARD": str(shard),
+                            "BAZEL_TEST_SHARD_COUNT": "4",
+                            "GITHUB_SHA": "f" * 40,
+                            "SHARD_PROBE_QUERY_FILE": roster.as_posix(),
+                            "SHARD_PROBE_QUERY_STATUS": str(query_status),
+                            "SHARD_PROBE_ARGUMENTS": arguments.as_posix(),
+                            "TMPDIR": temporary.as_posix(),
+                            "MSYS2_ARG_CONV_EXCL": "*",
+                        },
+                        capture_output=True,
+                        text=True,
+                        check=False,
+                        timeout=30,
+                    )
+                    if query_status or not query_targets:
+                        self.assertEqual(result.returncode, query_status or 1, result.stdout + result.stderr)
+                        self.assertFalse(arguments.exists(), "An incomplete query must never start a test shard")
+                    else:
+                        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                        args = arguments.read_bytes().decode("utf-8").rstrip("\0").split("\0")
+                        separator = len(args) - 1 - args[::-1].index("--")
+                        targets = args[separator + 1 :]
+                        self.assertTrue(targets)
+                        self.assertEqual(targets, sorted(targets))
+                        successful_targets.extend(targets)
+                    self.assertEqual(list(temporary.iterdir()), [], "Query temporary files must be released")
+        self.assertEqual(sorted(successful_targets), sorted(labels))
+
+
     def run_wrapper(
         self, *args: str
     ) -> tuple[subprocess.CompletedProcess[str], list[list[str]]]:

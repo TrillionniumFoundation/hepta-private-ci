@@ -291,10 +291,13 @@ jobs:
           set -euo pipefail
 
           bazel_test_query='tests(//...) except tests(//third_party/v8:all) except attr(tags, "manual", tests(//...))'
-          mapfile -t bazel_targets < <(
-            ./.github/scripts/run-bazel-query-ci.sh --output=label -- "${bazel_test_query}" \
-              | LC_ALL=C sort
-          )
+          # Wait for the complete query before starting any shard. Process
+          # substitution would hide a failed query after partial label output.
+          query_targets="$(mktemp)"
+          trap 'rm -f "$query_targets"' EXIT
+          ./.github/scripts/run-bazel-query-ci.sh --output=label -- "${bazel_test_query}" \
+            | LC_ALL=C sort > "$query_targets"
+          mapfile -t bazel_targets < "$query_targets"
 
           selected_targets=()
           for bazel_target in "${bazel_targets[@]}"; do
