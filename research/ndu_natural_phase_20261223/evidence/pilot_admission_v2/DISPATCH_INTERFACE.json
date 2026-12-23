@@ -1,0 +1,130 @@
+{
+  "argv_shapes": {
+    "collect": [
+      "collect",
+      "--request-id",
+      "REQUEST",
+      "--max-bytes",
+      "100663296"
+    ],
+    "execute": [
+      "execute",
+      "--request-id",
+      "REQUEST"
+    ],
+    "inspect": [
+      "inspect",
+      "--request-id",
+      "REQUEST"
+    ],
+    "plan": [
+      "plan",
+      "--request-id",
+      "REQUEST",
+      "--provider",
+      "colab",
+      "--account",
+      "PRIVATE_ALIAS",
+      "--accelerator",
+      "cpu",
+      "--timeout",
+      "600",
+      "--source",
+      "EXACT_SOURCE",
+      "--colab-resource-profile",
+      "private-ml-cpu600-as16g-art96m-v1",
+      "--colab-private-inputs-cpu600-v1",
+      "--private-input-manifest",
+      "EXACT_PRIVATE_DECLARATION",
+      "26 repetitions of --artifact NAME",
+      "--json"
+    ]
+  },
+  "execution_at_record_creation": {
+    "collect_calls": 0,
+    "execute_calls": 0,
+    "plan_succeeded": true
+  },
+  "native_adoption": {
+    "bytes": 27201,
+    "sha256": "81da653d820443ee6418162c770e46d8eaee8a4b4f8395b59cc46b12c76348b1"
+  },
+  "native_compute_base": {
+    "bytes": 131364,
+    "sha256": "930cb45c210cf6c2e88babb6805861bb0cd70a56600d1f611192004c7a6697a0"
+  },
+  "request_id": "hcsn-natural-phase-pilot-54bd-c9fd2571-v1",
+  "rules": {
+    "collect_default_64MiB_is_not_used": true,
+    "json_output_other_commands_is_unconditional": true,
+    "manifest_owning_task_equals_config_owning_task_equals_request_id": true,
+    "manual_artifact_names": [
+      "natural-result-00.zip.part",
+      "natural-result-01.zip.part",
+      "natural-result-02.zip.part",
+      "natural-result-03.zip.part",
+      "natural-result-04.zip.part",
+      "natural-result-05.zip.part",
+      "natural-result-06.zip.part",
+      "natural-result-07.zip.part",
+      "natural-result-08.zip.part",
+      "natural-result-09.zip.part",
+      "natural-result-10.zip.part",
+      "natural-result-11.zip.part",
+      "natural-result-12.zip.part",
+      "natural-result-13.zip.part",
+      "natural-result-14.zip.part",
+      "natural-result-15.zip.part",
+      "natural-result-16.zip.part",
+      "natural-result-17.zip.part",
+      "natural-result-18.zip.part",
+      "natural-result-19.zip.part",
+      "natural-result-20.zip.part",
+      "natural-result-21.zip.part",
+      "natural-result-22.zip.part",
+      "natural-result-23.zip.part",
+      "natural-volume-index.json",
+      "natural-transport-status.json"
+    ],
+    "native_automatic_artifact_names": [
+      "hepta-input-attestation.json",
+      "hepta-process-resources.json"
+    ],
+    "native_final_artifact_names": [
+      "natural-result-00.zip.part",
+      "natural-result-01.zip.part",
+      "natural-result-02.zip.part",
+      "natural-result-03.zip.part",
+      "natural-result-04.zip.part",
+      "natural-result-05.zip.part",
+      "natural-result-06.zip.part",
+      "natural-result-07.zip.part",
+      "natural-result-08.zip.part",
+      "natural-result-09.zip.part",
+      "natural-result-10.zip.part",
+      "natural-result-11.zip.part",
+      "natural-result-12.zip.part",
+      "natural-result-13.zip.part",
+      "natural-result-14.zip.part",
+      "natural-result-15.zip.part",
+      "natural-result-16.zip.part",
+      "natural-result-17.zip.part",
+      "natural-result-18.zip.part",
+      "natural-result-19.zip.part",
+      "natural-result-20.zip.part",
+      "natural-result-21.zip.part",
+      "natural-result-22.zip.part",
+      "natural-result-23.zip.part",
+      "natural-volume-index.json",
+      "natural-transport-status.json",
+      "hepta-input-attestation.json",
+      "hepta-process-resources.json"
+    ],
+    "no_ordinary_collect_before_complete_30_original_gate": true,
+    "old_key_and_native_ownership_guards_preserved": true,
+    "only_evaluate_and_plan_accept_json_option": true,
+    "private600_named_profile_and_explicit_cpu600_flag_required": true
+  },
+  "schema": "natural-private600-dispatch-interface-v1",
+  "scope": "CLI binding only; no scientific source or permission changes"
+}

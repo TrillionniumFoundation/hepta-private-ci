@@ -2,6 +2,8 @@
 
 审计日期：2026-12-23（America/New_York）。初次主线审计固定在 `17568f4011b1947a3731dbc764689244b6ef0ac5`；后续刷新到 `379cf946f195d3a46fca7a08138da6b699d47deb` 的完整 20 路径差分和新增联合律实现另见 [主线增量审计](MAIN_379CF_DELTA_ZH.md)。研究结果按准确提交与实际产物读取，不能把研究分支成果自动算成主线能力。本报告保留初次审计基线，补记本轮 V1/V2、未用官方分区确认的真实 Colab 结果及 HIA 控制核执行，保留原负结果、首次数值检查失败和剩余边界。
 
+最新主线另刷新到 `8ff72549f6972c29fa4466e1b77be918ad353b83`：18,380 个叶路径，三次提交共 42 新增、3 修改，全部属于联合律实验目录，生产 Rust 源码变化为零。[最新增量与剩余接线缺口](../ndu_natural_phase_20261223/MAIN_DELTA_AND_REMAINING_ZH.md) 已核对全部变更路径及所读原 Git blob，并单独审阅有限期、分阶段独立样本条件下的误差推导；该结果不能转写成八个自然 context 上神经联合训练的总体保证。
+
 ## 1. 覆盖范围与结论
 
 本次完成主线全部 **18,322 个 Git 叶路径**的盘点，并沿 encoder、Hepta Neuron、NDU、Bellman 学习、联合生成、执行成本和 HIA 相关链路选读实现与研究证据；没有把路径盘点冒充全仓逐行正确性证明。盘点原件为本目录 `evidence/audit/repo_audit_17568f4_inventory.json`。主要目录：`codex-rs` 10,417，`research` 4,988，`tools` 1,194，`qualification` 689，`docs` 244，`scripts` 191，`.github` 159，`sdk` 118，`apps` 93，`experiments` 37，`qa` 31。

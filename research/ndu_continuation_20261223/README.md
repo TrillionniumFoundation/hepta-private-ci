@@ -13,6 +13,7 @@ values that improve generated content enough to pay for the controller.
 | [NDU_CRITIC_PROPAGATION_ZH.md](NDU_CRITIC_PROPAGATION_ZH.md) | Action-span critic errors, a quadratic softmax loss bound, finite-budget paths and the exact risk-distorted weighting |
 | [NDU_GENERATOR_GRADIENT_ZH.md](NDU_GENERATOR_GRADIENT_ZH.md) | Risk-recursive credit to encoder states, generator dynamics and token probabilities; exact and nonoptimal actor derivatives, prior dependence and the risk-neutral limit |
 | [AUDIT_ZH.md](AUDIT_ZH.md) | Full main-tree inventory and focused implementation/evidence audit, with exact main/research snapshots |
+| [Latest main 8ff72549 delta](../ndu_natural_phase_20261223/MAIN_DELTA_AND_REMAINING_ZH.md) | Refreshed 18,380-path inventory, all 45 new changed paths, finite-horizon assumptions and concrete natural-model integration gaps |
 | [Main 379cf946 delta](MAIN_379CF_DELTA_ZH.md) | Refreshed 18,338-path main inventory, all 20 changed paths, paired-law Rust review and a complete original synthetic-array recheck |
 | [RESULTS_ZH.md](RESULTS_ZH.md) | Original and new negative/positive results, sample-versus-expectation distinction, HIA execution and remaining acceptance conditions |
 | [METHOD.md](METHOD.md) | Frozen-generator continuation fitting, split discipline, single-path execution and cost accounting |
@@ -37,7 +38,7 @@ The [batched VJP qualification](../ndu_hcsn_vectorized_20261223/VJP_RESULTS_ZH.m
 
 The [Torch qualification](../ndu_hcsn_torch_20261223/CLOUD_QUALIFICATION_REPORT_ZH.md) is now complete: one actual scientific execution, 96 numerical comparisons, 336 finite-difference directions, 1,344 independently recomputed objectives, 20 structural and 35 invalid-input records. The first frozen independent reader passed all 493 cases. Complete raw arrays, logs and receipts are public; actual environment admission is exported from the original qualified artifact. This is numerical/interface qualification, not a training-throughput result.
 
-The [natural phase candidate](../ndu_natural_phase_20261223/SOURCE_AUDIT_AND_DESIGN_ZH.md) includes real codecs, all four proposal rounds and an [actual-output NDU acceptance bound](../ndu_natural_phase_20261223/ACCEPTANCE_SEMANTICS_ZH.md). All 295 current private-bank files have passed a fresh two-pass hash admission. The [private Colab transport](../ndu_natural_phase_20261223/transport_v2/README_ZH.md) now retains complete failures, unchanged source/bank/environment identities and all original streamed volumes. The [eleven-module independent reader](../ndu_natural_phase_20261223/audit_v1/README_ZH.md) is frozen before any natural pilot outcome. No natural pilot, training or evaluation has yet run; the next actual execution is the train-only, zero-update pilot.
+The [natural phase candidate](../ndu_natural_phase_20261223/SOURCE_AUDIT_AND_DESIGN_ZH.md) includes real codecs, all four proposal rounds and an [actual-output NDU acceptance bound](../ndu_natural_phase_20261223/ACCEPTANCE_SEMANTICS_ZH.md). All 295 current private-bank files have passed a fresh two-pass hash admission. The [private Colab transport](../ndu_natural_phase_20261223/transport_v2/README_ZH.md) now retains complete failures, unchanged source/bank/environment identities and all original streamed volumes. The [eleven-module independent reader](../ndu_natural_phase_20261223/audit_v1/README_ZH.md) is frozen before any natural pilot outcome. The [owner-bound single-pilot admission](../ndu_natural_phase_20261223/evidence/PILOT_OWNER_BOUND_ROOT_ADMISSION_V2.json) fixes the exact source/config/input bytes. Its native execute command has been issued once; the actual scientific outcome and complete independent audit remain pending. Formal three-arm training and evaluation have not yet run.
 
 ## Evidence and version boundaries
 
@@ -49,6 +50,8 @@ change inventory, focused Rust review and actual independent reading of the
 original paired-law synthetic experiment. Path inventory is distinct from
 proving every file correct. The audit follows the relevant encoder, neuron,
 NDU, Bellman, generation, budget and native execution chains.
+
+The latest exact main refresh is `8ff72549f6972c29fa4466e1b77be918ad353b83`, with 18,380 leaf paths. Its three-commit delta contains 42 added and three modified files, all in the finite joint-law experiment directory, with no production Rust changes. The [new review](../ndu_natural_phase_20261223/MAIN_DELTA_AND_REMAINING_ZH.md) distinguishes the finite independent-sample proof from the current shared neural training cohort and identifies the missing model-law and generation-state interfaces.
 
 | Study | Frozen source commit | Retained output |
 | --- | --- | --- |
