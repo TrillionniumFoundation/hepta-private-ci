@@ -1,0 +1,67 @@
+{
+  "schema": "saved-content-pairing-outer-control-prospective-v1",
+  "status": "source_only_not_executed",
+  "modes": [
+    "qualify",
+    "diagnostic"
+  ],
+  "maximum_child_launches": 1,
+  "automatic_retry": false,
+  "source_import_boundary": {
+    "outer_stdlib_only": true,
+    "isolated_flags": [
+      "-I",
+      "-B"
+    ],
+    "full_source_words_verified_before_staging": true,
+    "only_declared_source_files_staged": true,
+    "staged_namespace_and_full_bytes_stats_before_after": true,
+    "child_entry_full_closure_before_candidate_import": true
+  },
+  "resources": {
+    "launch_and_child_wait_seconds": 600,
+    "cleanup_wait_attempts_max": 1,
+    "cleanup_wait_seconds_total_max": 10,
+    "raw_original_bytes_cap": 33554432,
+    "raw_original_files_cap": 512,
+    "archive_bytes_cap": 33554432,
+    "full_original_logs_never_truncated": true,
+    "packing_and_capture_wall_separately_measured": true,
+    "kernel_limit_claimed_by_python_control": false
+  },
+  "completion": {
+    "actual_exit0_required": true,
+    "no_alive_process_group": true,
+    "qualification": {
+      "prospective_cases": 12,
+      "expected_rejections": 15,
+      "actual_diagnostic_CLI_integration_qualified": false
+    },
+    "diagnostic": {
+      "checkpoints": 5,
+      "trees": 40,
+      "payload_occurrences": 3040,
+      "terminal_sources": 2920,
+      "matrices": 25,
+      "cells": 1600
+    },
+    "all_source_and_request_bytes_stats_unchanged": true,
+    "all_original_namespace_and_member_SHA_CRC": true,
+    "capacity_or_finalization_failure_preserves_original_prefix": true,
+    "external_original_outer_stdout_stderr_and_exit_required": true
+  },
+  "privacy": {
+    "original_targets_and_scores": "private",
+    "no_original_media_or_bank_publication": true
+  },
+  "source_review_scope": "One separate source-pinned controller, not an authorization to execute either child mode.",
+  "qualification_resource_candidate": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "timeout_seconds": 720,
+    "reason": "Bounded stdlib-only synthetic qualification; no dataset, model, encoder or numerical ML runtime."
+  }
+}
