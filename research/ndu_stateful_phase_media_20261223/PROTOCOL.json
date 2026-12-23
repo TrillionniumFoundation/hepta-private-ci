@@ -1,0 +1,163 @@
+{
+  "schema": "stateful-phase-media-source-only-interface-v1",
+  "status": "source_only_no_import_run_test_or_training_performed",
+  "initial_input": {
+    "embedding": "CPU F32 [4,768]",
+    "mask": "CPU F32 [4], binary, nonempty, not differentiated",
+    "large_encoder_forward_in_module": false
+  },
+  "state": {
+    "physical": "CPU F64 [1,2,4,2]",
+    "mask": "CPU F32 [4]",
+    "remaining": "integer 0..2",
+    "stopped": "bool",
+    "observations": "tuple: action, observed F64 feedback, declared kind, optional actual payload",
+    "physical_macro_steps": "4 initially; 8 after the only live continuation",
+    "f32_tensor_hidden_attributes_used": false,
+    "output_cache": "explicitly external; connector uses four payload indices",
+    "innovation_label_is_actor_input": false,
+    "target_or_context_id_is_actor_input": false,
+    "public_history_sufficiency_claimed": false,
+    "head_consumes": "16-dimensional F32 state readout only",
+    "policy_consumes": "16-dimensional F32 readout plus mask4 and budget2",
+    "embedding_cross_attention": false
+  },
+  "parameters": {
+    "base_reused_names": [
+      "adapter_w",
+      "adapter_b",
+      "policy_w",
+      "policy_b",
+      "head0_w",
+      "head0_b",
+      "head1_w",
+      "head1_b",
+      "head2_w",
+      "head2_b",
+      "head3_w",
+      "head3_b"
+    ],
+    "base_dtype": "F32",
+    "base_coordinates": 825155,
+    "unused_old_flow_coordinates": 1968,
+    "body": {
+      "U_0": [
+        4,
+        1
+      ],
+      "bias_0": [
+        4
+      ],
+      "U_1": [
+        4,
+        4
+      ],
+      "bias_1": [
+        4
+      ]
+    },
+    "body_dtype": "F64",
+    "body_coordinates": 28,
+    "projection": {
+      "weight": [
+        44
+      ],
+      "bias": []
+    },
+    "projection_dtype": "F64",
+    "projection_coordinates": 45,
+    "ambient_listed_coordinates": 825228,
+    "nonzero_gradients_or_identifiability_not_guaranteed": true,
+    "body_and_projection_external": true,
+    "automatic_optimizer_or_initialization": false,
+    "explicit_zero_drive_initialization": {
+      "function": "zero_drive_initialization(body24)",
+      "U_0": "four coordinates 1/16, new F64 leaves",
+      "projection": "44+1 zero F64 leaves",
+      "original_body24": "same supplied tensor objects, requires_grad unchanged",
+      "new_requires_grad": true,
+      "implicit_constructor_call": false,
+      "old_vectorized_bridge_nonzero_U0_used": false
+    }
+  },
+  "domains": {
+    "base_absolute_bound": 4,
+    "input_coupling_absolute_bound": 1,
+    "body_bias_absolute_bound": 4,
+    "projection_weight_absolute_bound": 1,
+    "projection_bias_absolute_bound": 4,
+    "forward_clips_parameters": false,
+    "cpu_only": true,
+    "first_order_only": true
+  },
+  "schedule": {
+    "initial_steps": 4,
+    "continuation_steps": 4,
+    "macro_dt": 0.1,
+    "rk4_substeps": 2,
+    "remaining_is_post_action_in_projection": true,
+    "remaining2_nonstop": "physical continuation then remaining1",
+    "remaining1_nonstop": "terminal history/budget update without unused phase",
+    "stop": "termination without physical advancement",
+    "encoder_recalled_on_observe": false,
+    "readout_f32_written_back": false,
+    "new_reset_or_first_passage": false
+  },
+  "recursive_connector": {
+    "generation_function": "generate_two_step",
+    "evaluation_function": "score_recursive",
+    "states": 9,
+    "head_outputs": 76,
+    "terminal_caches": 73,
+    "edges": 81,
+    "feedback_steps": 8,
+    "initial_physical_calls": 1,
+    "quality_callback_calls_after_all_generation": 76,
+    "intermediate_rewards": 0,
+    "terminal_beta": 0,
+    "terminal_fee_applied_by": "Explicit FixedPathPrices, native constants, subtracted once at terminal",
+    "policy": "F64 softmax of original F32 effective logits; pi=1/16+11*p/16; log(pi) to the admitted backend",
+    "original_integer16_law_computed": false,
+    "kernel_innovations": "fixed probability 1/2 for -1,+1",
+    "fixed_preference_fields": [
+      "c[2]",
+      "gamma[2]",
+      "kappa[2]",
+      "continuation_beta"
+    ],
+    "learned_preference_tensors_rejected": true,
+    "single_context_value_not_automatic_global_training_aggregate": true,
+    "terminal_utility_calls_after_generation": 73,
+    "pricing_fields": [
+      "initial",
+      "transition",
+      "emission[4]",
+      "stop",
+      "units",
+      "description"
+    ],
+    "old_flow_fee_automatically_inherited": false,
+    "measured_resource_cost_claimed": false,
+    "quality_and_cost_recording": "modal qualities, uncharged terminal utilities, fixed charges, net terminal rewards"
+  },
+  "scope": {
+    "original_sources_modified": false,
+    "old_paired_protocol_modified": false,
+    "new_model_run": false,
+    "new_tests": false,
+    "new_training": false,
+    "actual_serialized_reward_gradient_claimed": false,
+    "composed_interface_qualification_claimed": false,
+    "global_nn_optimality": false,
+    "BP_free": false,
+    "HIA_whole_model_coverage": false
+  },
+  "future_protocol_decisions": [
+    "whether to adopt explicit U0=1/16, zero-projection initialization and fixed update rules",
+    "actual versus surrogate feedback/reward and source binding",
+    "actual phase computation cost",
+    "new complete-F64 producer/reader/public-history schema",
+    "cross-context global objective",
+    "composed-interface validation before training"
+  ]
+}
