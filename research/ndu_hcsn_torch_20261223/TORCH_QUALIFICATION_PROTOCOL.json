@@ -1,0 +1,202 @@
+{
+  "schema": "hepta.ndu.phase-initial-torch.qualification.v1",
+  "status": "prospective_source_and_numerical_protocol_no_execution",
+  "recovery_note": "Reconstructed after the local execution environment was replaced. The earlier unpublished protocol file is unavailable. The numerical definitions preserve the pre-execution plan; no Torch candidate has been imported or executed.",
+  "scope": "CPU first-order numerical autograd boundary for the actual fixed-physics 16-state phase process. No generator training, second derivatives, GPU, half precision, codec derivative or IEEE rounding derivative claim.",
+  "frozen_sources": {
+    "phase_initial": {
+      "public_commit": "2ae2dc513be8fcf746f259aa86fdbec00e5d7dba",
+      "sha256": "3413900c3d637dbe55834f1e52e85d304979e1a9ada99dd0c60e4f151fb538f8"
+    },
+    "backward": {
+      "public_commit": "f2e1452a8853b01de11030613d0421e4d624d19f",
+      "sha256": "245fa337bdc120ebe2c7811a54f74f947e0ff5e24c1b29248e9c7f493ed2cbe9"
+    },
+    "vectorized": {
+      "public_commit": "6cf2ae2059c699c3a797fa520ad16f82a2fa5e5a",
+      "sha256": "378a9f94a29cb8618bd53f92016384bb102c25018d90bc97297e221d168b95ef"
+    },
+    "forward_loader": {
+      "sha256": "d8a5f68342c5538ce817ea7c85d6346084a6e4af4b81263e0f2a26ce0e2ed166"
+    },
+    "vjp_source_manifest_sha256": "77edeaf235a9b55945ba211c856de9d51f74cc8cb16c05f6e19c5f9ae98e109e"
+  },
+  "inputs": {
+    "training_archive_sha256": "f369c7e1c82fbb8168579fc35c79149ca24704c7b5c7a4d6997004027957f87f",
+    "original_archive_sha256": "fb65bafe5905fddebe487cb5bf810bef3347a7f9381cd57ebefc4b0bec7f6264",
+    "loader": "Use unchanged inputs.load_context, which decodes only original training x/id and checkpoint weights/body. Do not use vjp_inputs.load_vjp_context.",
+    "permitted_decoded_keys": [
+      "x",
+      "id"
+    ],
+    "qualification_rows": 8,
+    "finite_difference_rows": 2,
+    "forbidden": "No labels/targets, validation/test arrays, natural-bank evaluation quality, optimizer updates or model selection."
+  },
+  "system": {
+    "hidden_shape": [
+      "N",
+      16
+    ],
+    "state_shape": [
+      "N",
+      2,
+      4,
+      2
+    ],
+    "center": -0.2,
+    "scale": 0.1,
+    "dt": 0.1,
+    "substeps": 2,
+    "active_body": [
+      "bias_0",
+      "U_1",
+      "bias_1"
+    ],
+    "active_body_coordinates": 24,
+    "held_zero": "U_0 and all external inputs",
+    "body_boxes": {
+      "bias_0": [
+        -4,
+        4
+      ],
+      "U_1": [
+        -1,
+        1
+      ],
+      "bias_1": [
+        -4,
+        4
+      ]
+    },
+    "initialization": "All hidden and body arrays are cast to the actual tested Torch dtype first. The scalar reference receives exactly those represented values, converted to binary64."
+  },
+  "comparison": {
+    "seeds": [
+      1103,
+      2207,
+      3301
+    ],
+    "arms": [
+      "phase_fixed",
+      "phase_trainable"
+    ],
+    "epoch": 4,
+    "dtypes": [
+      "float64",
+      "float32"
+    ],
+    "batch_sizes": [
+      1,
+      8
+    ],
+    "steps": [
+      0,
+      1,
+      4,
+      8
+    ],
+    "cases": 96,
+    "cotangent": "C-order arange; numerator=((i*37+1)%29)-14; replace 0 with 1; divide by 16; shape [N,16], cast to tested dtype.",
+    "reference": "Original unmodified PhaseNetwork forward/pullback, all two-layer terminal cotangents. Scalar output and gradients are cast back to the actual Torch dtype before comparison.",
+    "fields": [
+      "all 16 output coordinates",
+      "all 16 input-hidden gradients",
+      "all 24 active body gradients",
+      "all gradients present and finite",
+      "inputs/body unchanged",
+      "zero body gradients at steps=0"
+    ],
+    "tolerances": {
+      "float64": {
+        "atol": 2e-10,
+        "rtol": 2e-10
+      },
+      "float32": {
+        "atol": 2e-8,
+        "rtol": 9.5367431640625e-7
+      }
+    },
+    "rule": "Every element abs(candidate-reference)<=atol+rtol*abs(reference); exact shape/dtype/finite checks first. No result-dependent tolerance changes."
+  },
+  "finite_difference": {
+    "models": "All six epoch-4 phase snapshots; binary64; first two training rows; steps=4.",
+    "input_coordinates": 32,
+    "body_coordinates": 24,
+    "directions_per_model": 56,
+    "total_directions": 336,
+    "coordinate_definition": "Perturb each of the 32 original second-encoder preactivations individually, then apply Torch tanh before PhaseInitial; compare the resulting chained preactivation gradient. Also perturb each bias_0/U_1/bias_1 coordinate. Never perturb bounded hidden h directly outside [-1,1].",
+    "reference_objective": "Original scalar forward applied to tanh(preactivation), paired with the same fixed dyadic output cotangent; numerical objectives never call candidate backward.",
+    "steps": [
+      0.00002,
+      0.00001
+    ],
+    "calculation": "Use both centered differences D_h and D_(h/2), and R=(4*D_(h/2)-D_h)/3.",
+    "scaled_error": "abs(numerical-adjoint)/(1+abs(numerical)+abs(adjoint))",
+    "centered_limit": 0.000002,
+    "extrapolated_limit": 5e-7,
+    "smoothness": "Every stencil remains inside the legal body box and preserves baseline lower/small-interior/ordinary-interior/upper labels at every original scalar RK4 stage and endpoint. Any failure remains a failed case; no replacement coordinates, rows or steps.",
+    "retention": "All original preactivations, hidden/body arrays, cotangents, gradients, four values per coordinate, observable readouts and branch masks, perturbations, centered differences and Richardson value."
+  },
+  "structure": {
+    "seed": 1103,
+    "arm": "phase_trainable",
+    "epoch": 4,
+    "rows": 4,
+    "steps": 4,
+    "dtypes": [
+      "float64",
+      "float32"
+    ],
+    "checks": [
+      "Row isolation with one seeded sample",
+      "Cotangent linearity using retain_graph on the actual trace",
+      "Frozen body still returns hidden/adapter gradients and no body gradient",
+      "In-place modification of saved hidden tensor is rejected by autograd version checks",
+      "In-place modification of saved body is rejected by autograd version checks",
+      "Second derivatives are explicitly unsupported",
+      "Body projection is explicit, finite, within the original boxes and does not happen silently inside forward",
+      "Noncontiguous valid hidden tensors follow the same mapping"
+    ]
+  },
+  "invalid_inputs": [
+    "Empty batch",
+    "Batch size 129",
+    "Wrong hidden width",
+    "NaN or infinity",
+    "Hidden outside [-1,1]",
+    "Integer dtype",
+    "Mixed hidden/body dtypes",
+    "Non-CPU/meta device",
+    "Negative steps",
+    "Steps 65",
+    "Boolean steps",
+    "Body outside original box",
+    "Mismatched forward/adjoint engine binding",
+    "Changed live physical profile",
+    "Finite binary64 body overflowing when cast to float32"
+  ],
+  "runtime": {
+    "device": "CPU",
+    "torch_num_threads": 1,
+    "torch_num_interop_threads": 1,
+    "blas_threads": 1,
+    "deterministic_algorithms": true,
+    "autocast": false,
+    "python_numpy_torch_scipy_versions_recorded": true,
+    "original_reference_imports_unchanged": true,
+    "environment": "Use an evidenced Torch CPU environment plus the exact existing SciPy wheel in a separate task-local overlay if needed. Keep the original V6 environment unchanged; no stubs, import deletion, allowlist changes or untracked dependency replacement."
+  },
+  "retention": {
+    "sources": "Exact full source closure and public protocol before execution",
+    "arrays": "Complete lossless NPZ or equivalent byte-exact arrays; no precision reduction or case pruning",
+    "failures": "Complete prefix, stdout/stderr and authoritative terminal state; no automatic retry",
+    "capacity": "Measure and enforce the admitted output/file caps; retain originals on a durable owned host before relying on local copies."
+  },
+  "execution_gates": [
+    "Public final qualification source closure reviewed by root and peer",
+    "Batched VJP original scientific arrays retained and independently checked; the inaccessible first local producer summary alone is insufficient",
+    "Explicit bounded request with environment/source readback and original archive identity",
+    "Single actual qualification run; no training or evaluation experiment implied"
+  ]
+}
