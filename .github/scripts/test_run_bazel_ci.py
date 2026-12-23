@@ -710,6 +710,8 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         test_log.parent.mkdir(parents=True)
         test_log.write_text("timeout diagnostic from the test\n", encoding="utf-8")
         self.env["BAZEL_PROBE_TIMEOUT_LOG"] = str(test_log)
+        artifact_dir = self.root / "execution logs"
+        self.env["CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR"] = str(artifact_dir)
 
         result, _ = self.run_wrapper(
             "--print-failed-test-logs", "--", "test", "--", "//fake:timed-out"
@@ -718,11 +720,22 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         self.assertEqual(result.returncode, 3, result.stdout + result.stderr)
         self.assertIn("Bazel test log tail for //fake:timed-out", result.stdout)
         self.assertIn("timeout diagnostic from the test", result.stdout)
+        retained_log = artifact_dir / "failed-test-logs/fake/timed-out/test.log"
+        self.assertEqual(retained_log.read_bytes(), test_log.read_bytes())
 
     def test_failure_preserves_status_linker_diagnostics_and_test_log_configuration(
         self,
     ) -> None:
         self.env["BAZEL_PROBE_FAIL"] = "1"
+        artifact_dir = self.root / "execution logs"
+        self.env["CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR"] = str(artifact_dir)
+        test_log = self.testlogs / "fake/target/test.log"
+        test_log.write_text(
+            "original failure before the console tail\n"
+            + "preceding diagnostic\n" * 210
+            + "actual failing test diagnostic\n",
+            encoding="utf-8",
+        )
         result, calls = self.run_wrapper(
             "--windows-cross-compile",
             "--print-failed-action-summary",
@@ -750,6 +763,46 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         self.assertIn("undefined symbol: __stack_chk_fail", summary)
         self.assertIn(">>> referenced by native-archive.o", summary)
         self.assertIn("actual failing test diagnostic", result.stdout)
+        self.assertNotIn("original failure before the console tail", result.stdout)
+        retained_log = artifact_dir / "failed-test-logs/fake/target/test.log"
+        self.assertEqual(retained_log.read_bytes(), test_log.read_bytes())
+
+    def test_failed_root_package_log_is_retained(self) -> None:
+        # Root-package labels map directly beneath the Bazel test-log directory.
+        probe = self.root / "probe.py"
+        probe.write_text(
+            PROBE.replace("//fake:target", "//:root-test"), encoding="utf-8"
+        )
+        test_log = self.testlogs / "root-test/test.log"
+        test_log.parent.mkdir(parents=True)
+        test_log.write_text("root-package failure\n", encoding="utf-8")
+        self.env["BAZEL_PROBE_FAIL"] = "1"
+        artifact_dir = self.root / "execution logs"
+        self.env["CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR"] = str(artifact_dir)
+
+        result, _ = self.run_wrapper(
+            "--print-failed-test-logs", "--", "test", "--", "//:root-test"
+        )
+
+        self.assertEqual(result.returncode, 37, result.stdout + result.stderr)
+        self.assertIn("Bazel test log tail for //:root-test", result.stdout)
+        self.assertIn("root-package failure", result.stdout)
+        retained_log = artifact_dir / "failed-test-logs/root-test/test.log"
+        self.assertEqual(retained_log.read_bytes(), test_log.read_bytes())
+
+    def test_artifact_write_failure_preserves_the_bazel_failure(self) -> None:
+        self.env["BAZEL_PROBE_FAIL"] = "1"
+        artifact_dir = self.root / "blocked artifact path"
+        artifact_dir.write_text("not a directory", encoding="utf-8")
+        self.env["CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR"] = str(artifact_dir)
+
+        result, _ = self.run_wrapper(
+            "--print-failed-test-logs", "--", "test", "--", "//fake:target"
+        )
+
+        self.assertEqual(result.returncode, 37, result.stdout + result.stderr)
+        self.assertIn("actual failing test diagnostic", result.stdout)
+        self.assertIn("preserving the Bazel failure", result.stderr)
 
 
 if __name__ == "__main__":

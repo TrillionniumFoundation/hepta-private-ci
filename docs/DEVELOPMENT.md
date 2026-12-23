@@ -592,14 +592,14 @@ called implementations. Component count is independent of domain completion.
 
 | Phase  | Work                                                                                                                                                            | Exit condition                                                                                                                      |
 | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| HIA P0 | Freeze refs and PRs; select sources by domain; restore full backups; establish original behavior; repair ownership and CI failures; remove proven unused inputs | Each domain has one original behavior baseline, exact source identities, retained tests and independently restorable source objects |
-| HIA P1 | Continue the existing native HIA integration and qualify its components, actual consumers, both feature modes and merge candidate                               | Current sources pass their original gates and real product consumers execute the native implementations                             |
-| HIA P2 | Complete numerical and mathematical operations, module linking, ABI, memory, tasks and platform services                                                        | Declared compiler and runtime capabilities match native execution; compiler pin upgrades and clean builds are reproducible          |
-| HIA P3 | Port types, wire, codecs, validation, fixed-point arithmetic, parsing and pure Objective and Context logic                                                      | Protocol bytes, errors, boundaries, overflow, ordering and resource budgets preserve the original behavior                          |
-| HIA P4 | Move authority, operations, Memory/KG, ledger, artifacts and Prompt registry state ownership                                                                    | One active writer per domain; transactions, CAS, outbox, old data, cancellation, recovery and rollback pass                         |
-| HIA P5 | Port Neuron and NDU operators, Cells and Circuits, Bellman updates, weight editing, evaluation and plasticity                                                   | Independent numerical references, actual consumers, end-to-end tasks, retention and failed-update rollback pass                     |
-| HIA P6 | Port app-server, agentd, supervisor and fleet, sessions and tools, network and MCP, UI, SDK and browser interfaces                                              | Complete product flows, supported platforms, installation, upgrades, recovery and performance are qualified                         |
-| HIA P7 | Activate HIA defaults, migrate data, verify version rollback and retire replaced production implementations and branches                                        | All retained first-party production algorithms and state owners run in HIA; temporary Rust and Python owners are retired            |
+| HIA P0 | Account for Rust branch deltas and reconcile the composed, GNU and main sources by domain; remove proven unused inputs | Each domain has one behavior baseline and current implementation, with every unique increment retained, superseded or explicitly rejected |
+| HIA P1 | Repair the current main CI; freeze interfaces, errors, persisted formats and actual caller regressions | The exact candidate and applicable prospective merge tree pass their required checks; retained evidence identifies the tested source |
+| HIA P2 | Complete shared types, buffers, codecs, numerical profiles, tasks, clocks, files, networking, processes, module linking and ABI | Resource ownership and cancellation are implementable and tested through shared platform services; the pinned clean build is reproducible |
+| HIA P3 | Complete the first read-only Objective to Memory/KG to Context product slice, including recall preparation and output processing | HIA owns the complete selected domain semantics from the real entry to output, with behavior and resource measurements against the baseline |
+| HIA P4 | Transfer Memory, Cognitive, Operations/outbox, Ledger, AuthBus and registry state ownership | One authoritative writer per domain; commit, rollback, cancellation, old data, CAS, concurrency, recovery and generation handoff pass |
+| HIA P5 | Port Neuron/NDU state, Cells/Circuits, model interaction, learning updates, checkpoints and their actual consumers | Decisions, tool/model results, records and recovery form a real closed loop; numerical references, retention and failed-update rollback pass |
+| HIA P6 | Port Agentd, Supervisor, AppServer, Core, Exec, MCP, CLI/TUI/UI, SDK and engineering/research executables | Normal installation selects HIA for the complete supported product; protocols, upgrades, platforms and reproducibility pass |
+| HIA P7 | Retire replaced first-party executables and state owners; dispose of accounted PRs, refs and redundant directories | Active first-party execution no longer depends on the old implementation, the retained scope has no gaps, and version/data rollback is verified |
 
 Source convergence, compiler/runtime work, domain implementation and product
 compatibility may proceed concurrently. Each durable domain keeps one active
@@ -607,11 +607,45 @@ writer. Shared ABI, feature and registry edits are coordinated through one
 integration owner. Selected contributions are integrated with their actual
 consumers; unrelated branch trees are not mechanically overlaid.
 
+P1 includes Codespell, scoped native execution, Linux Clippy, cargo-deny and the
+Windows Bazel shards. Preserve source-bound reference inputs when correcting
+spelling, preserve all affected tests when correcting lints or fixtures, and
+retain complete failing test logs. Diagnose shard costs from the actual dependency
+plan and build/test timings. Full-workspace feature unification is part of the
+baseline and must survive any test sharding. A timeout increase, an empty shard,
+an older green commit or a source-head result alone does not close a failing
+current merge candidate.
+
+P2 starts alongside source convergence. Domain ports consume shared ownership,
+buffer, task and host interfaces; they must not independently reconstruct them.
+Compiler bootstrap, native ABI agreement, real consumer execution and whole
+product ownership are separate acceptance conditions.
+
 The first complete integration slice uses the existing read-only Memory retrieval
 and ranking path: Objective, authorized Memory/KG candidates, NDU/Neuron scoring,
 Context construction and output. Existing learning events feed the next artifact
 candidate through their authoritative owners. Comparative reads must not create
 duplicate writes or repeat external effects.
+
+For P4, transfer each durable owner through its complete lifecycle:
+
+1. Freeze the existing data format, transaction/error boundaries, authority and
+   generation, leases and outbox behavior using real callers and old databases.
+2. Implement the HIA transaction/resource path against isolated database copies.
+   Keep an explicit owner for every in-flight operation and close acknowledgement.
+3. Exercise conflicts, CAS, cancellation, retries, reopen and read consistency
+   through the product consumers. Ordinary native numerical tests do not replace
+   the SQLite owner/retirement feature and its admitted resource package.
+4. Drain the old writer at an explicit owner/generation boundary, wait for its
+   tasks and handles to retire, and verify stale-handle rejection and rollback.
+5. Select the new owner on the normal product path only after those gates pass;
+   then retire the SQLx/Rust writer and remove its replaced implementation.
+
+External effects require stable idempotency keys, destination deduplication,
+durable intent, acknowledgement and reconciliation. Preserve an unknown result
+after a timeout until it is reconciled; do not blindly resend it. A single local
+writer or transaction does not establish exactly-once behavior for an arbitrary
+external service.
 
 Numerical kernels and end-to-end probes may use the existing Rust product hosts
 while the HIA substrate is developed. P6 qualifies their replacements and P7
@@ -625,8 +659,10 @@ separate operation tags and frozen original consumer oracles for these profiles.
 A primitive pass is combined with complete owner-crate and real consumer tests;
 state ownership and product activation require their own gates.
 
-Keep main as the formal product line and rewrite/hia-native as the temporary
-integration line. Retire a branch only after its source pins and selected behavior
+Keep main as the formal product line. Use one reviewed HIA convergence candidate
+to combine selected domain increments; active HIA source branches remain until
+their unique behavior is accounted for. Retire a branch only after its source
+pins and selected behavior
 are accounted for and the complete source objects have been restored from an
 independent backup. Partial clones, ref lists and test evidence archives do not
 provide that recovery guarantee. Keep active source oracles and failed experiment

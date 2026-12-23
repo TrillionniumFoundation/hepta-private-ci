@@ -323,6 +323,7 @@ impl MatrixSdkClient {
 
     fn verify_event_cache(&self) -> Result<(), MatrixSdkError> {
         // Matrix SDK 0.20 starts the enabled cache while building the client.
+        // A disabled cache still fails this initialization check.
         self.client
             .event_cache()
             .map(|_| ())

@@ -54,6 +54,16 @@ def rust_formatter_group(*, check: bool) -> FormatterGroup:
     return FormatterGroup("Rust", (command,))
 
 
+def is_starlark_file(path: str | Path) -> bool:
+    """Select source filenames without treating BUILD.json evidence as Starlark."""
+    name = Path(path).name
+    return (
+        name in {"BUILD", "WORKSPACE", "MODULE.bazel"}
+        or (name.startswith(("BUILD.", "WORKSPACE.")) and name.endswith(".bazel"))
+        or name.endswith((".BUILD.bazel", ".MODULE.bazel", ".bzl", ".sky"))
+    )
+
+
 def buildifier_formatter_group(
     *, check: bool, paths: list[str] | None = None
 ) -> FormatterGroup:
@@ -70,14 +80,7 @@ def buildifier_formatter_group(
         if not encoded_path:
             continue
         path = Path(os.fsdecode(encoded_path))
-        name = path.name
-        if (
-            name in {"BUILD", "WORKSPACE", "MODULE.bazel"}
-            or name.startswith(("BUILD.", "WORKSPACE."))
-            or name.endswith((".BUILD.bazel", ".MODULE.bazel", ".bzl", ".sky"))
-            or ".bzl." in name
-            or ".sky." in name
-        ):
+        if is_starlark_file(path):
             buildifier_files.append(path.as_posix())
     buildifier_files.sort()
 
@@ -371,11 +374,21 @@ def formatting_configuration_changed(path: str, base: str | None = None) -> bool
     return previous != current
 
 
+def is_rust_format_source(path: str | Path) -> bool:
+    """Keep frozen HIA input bytes separate from maintained Rust callers."""
+    source = Path(path)
+    return source.suffix == ".rs" and not any(
+        source.is_relative_to(root)
+        for root in ("hia/tests/fixtures", "hia/tests/oracles")
+    )
+
+
 def rust_configuration_scope(paths: list[str]) -> list[str]:
     """Expand changed Rust configuration to its subtree, never unrelated crates.
 
     Include tracked and untracked source, but never generated/ignored build
-    output or deleted files. A removed configuration still changes its subtree.
+    output, frozen HIA inputs or deleted files. A removed configuration still
+    changes its subtree.
     Explicit --all remains the Cargo-workspace formatting entry point.
     """
     roots = {
@@ -383,7 +396,7 @@ def rust_configuration_scope(paths: list[str]) -> list[str]:
         for path in paths
         if Path(path).name in {"rustfmt.toml", ".rustfmt.toml"}
     }
-    selected = {path for path in paths if path.endswith(".rs")}
+    selected = {path for path in paths if is_rust_format_source(path)}
     if roots:
         inventory = subprocess.check_output(
             ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
@@ -392,7 +405,7 @@ def rust_configuration_scope(paths: list[str]) -> list[str]:
         for raw in inventory.split(b"\0"):
             value = os.fsdecode(raw)
             source = Path(value)
-            if source.suffix != ".rs" or not any(
+            if not is_rust_format_source(source) or not any(
                 source.is_relative_to(root) for root in roots
             ):
                 continue
@@ -423,15 +436,7 @@ def scoped_formatter_groups(
                 ),
             )
         )
-    build = [
-        path
-        for path in paths
-        if Path(path).name in {"BUILD", "WORKSPACE", "MODULE.bazel"}
-        or Path(path).name.startswith(("BUILD.", "WORKSPACE."))
-        or path.endswith((".BUILD.bazel", ".MODULE.bazel", ".bzl", ".sky"))
-        or ".bzl." in Path(path).name
-        or ".sky." in Path(path).name
-    ]
+    build = [path for path in paths if is_starlark_file(path)]
     if build:
         groups.append(buildifier_formatter_group(check=check, paths=build))
     for roots, factory in (

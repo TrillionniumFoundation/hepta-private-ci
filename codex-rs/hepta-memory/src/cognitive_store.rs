@@ -382,12 +382,30 @@ impl CognitiveStore {
     /// Dropping a pool does not await its SQLite connection workers. A host
     /// handing the database to exact-cut recovery must await this method and
     /// drop its other handles before opening the recovered generation.
+    /// Once polled, shutdown belongs to an independent task so cancelling the
+    /// caller cannot release the recovery fence while SQLite is still alive.
+    /// If that owner is lost, the fence remains held until process exit because
+    /// no shutdown acknowledgement can authorize a recovered generation.
     pub async fn close(self) {
-        self.commit_gate.close_owned_tasks().await;
-        self.pool.close().await;
-        // A transaction already checked out before close can settle while the
-        // pool is waiting for its connection to return.
-        self.commit_gate.close_owned_tasks().await;
+        // A second actual lock reference quarantines this generation if the
+        // shutdown owner is aborted or panics before SQLite acknowledges close.
+        let fence = std::mem::ManuallyDrop::new(self._open_guard.clone());
+        let closing = tokio::spawn(async move {
+            self.commit_gate.close_owned_tasks().await;
+            self.pool.close().await;
+            // A transaction already checked out before close can settle while
+            // the pool is waiting for its connection to return.
+            self.commit_gate.close_owned_tasks().await;
+            // Capture the complete store, including its actual recovery fence.
+            drop(self);
+            drop(std::mem::ManuallyDrop::into_inner(fence));
+        });
+        if let Err(error) = closing.await {
+            if error.is_panic() {
+                std::panic::resume_unwind(error.into_panic());
+            }
+            panic!("cognitive pool shutdown owner was cancelled: {error}");
+        }
     }
 
     pub fn path(&self) -> &Path {

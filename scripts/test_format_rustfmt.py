@@ -152,6 +152,45 @@ class RealRustfmtTests(unittest.TestCase):
         self.assertEqual(calls, [(group.commands[0].args, workspace)])
         self.assertEqual(source.read_bytes(), b"pub fn entry() {}\n")
 
+    def test_scoped_fix_preserves_frozen_hia_inputs_and_formats_live_callers(self):
+        retained = [
+            "hia/tests/fixtures/cognitive_retrieval_rank/cognitive_retrieval.rs",
+            "hia/tests/oracles/app_thread_status_f46.rs",
+        ]
+        live = [
+            "hia/tests/native_consumer.rs",
+            "hia/tests/oracles_new/owned.rs",
+        ]
+        original = b"pub fn entry( ) {}\n"
+        formatted = b"pub fn entry() {}\n"
+        subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
+        for name in retained + live:
+            target = self.root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(original)
+        (self.root / "rustfmt.toml").write_text('edition = "2021"\n')
+
+        for changed in (retained + live, ["rustfmt.toml"]):
+            with self.subTest(changed=changed):
+                for name in live:
+                    (self.root / name).write_bytes(original)
+                (group,) = FMT.scoped_formatter_groups(changed, check=False)
+                self.assertEqual(
+                    {command.args[-1] for command in group.commands},
+                    {str(self.root / name) for name in live},
+                )
+
+                result, _ = self.run_group(group)
+
+                self.assertEqual(result.returncode, 0, result.output)
+                self.assertEqual(
+                    {name: (self.root / name).read_bytes() for name in retained + live},
+                    {
+                        **dict.fromkeys(retained, original),
+                        **dict.fromkeys(live, formatted),
+                    },
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

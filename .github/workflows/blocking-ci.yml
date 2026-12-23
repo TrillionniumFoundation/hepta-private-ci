@@ -205,10 +205,12 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEPTA_CI_LANE: source-head
           SHARD_INDEX: ${{ matrix.shard }}
+          # Keep the executor below the job deadline, including cold builds.
+          # The full feature-unified fallback is assigned to shard 0.
+          EXEC_TIMEOUT_SECONDS: ${{ matrix.shard == 0 && 6600 || 3600 }}
         run: >-
-          python3 scripts/hepta_ci_exec.py
-          --timeout-seconds "${{ matrix.shard == 0 && 6600 || 3600 }}"
-          --output "$RUNNER_TEMP/impact-test.json" --
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/impact-test.json"
+          --timeout-seconds "$EXEC_TIMEOUT_SECONDS" --
           python3 scripts/hepta_ci_dependencies.py --base "$BASE_SHA" --tested "$TESTED_SHA"
           --shard-count 4 --shard-index "$SHARD_INDEX"
           --output "$RUNNER_TEMP/cargo-impact.json" --run

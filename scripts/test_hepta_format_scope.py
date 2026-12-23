@@ -98,6 +98,50 @@ class FormatterScopeTests(unittest.TestCase):
             (),
         )
 
+    def test_real_build_json_evidence_never_enters_starlark_formatter(self):
+        starlark = [
+            "BUILD",
+            "owner/BUILD.bazel",
+            "WORKSPACE",
+            "owner/WORKSPACE.bazel",
+            "MODULE.bazel",
+            "rules/dependency.BUILD.bazel",
+            "rules/dependency.MODULE.bazel",
+            "rules/defs.bzl",
+            "rules/query.sky",
+        ]
+        evidence = [
+            "tools/hcsn/reflected_normalized_bp_20261222/qualification/BUILD.json",
+            "qualification/WORKSPACE.json",
+            "qualification/BUILD.yaml",
+            "qualification/BUILD.bazel.lock",
+            "qualification/observed.bzl.json",
+            "qualification/observed.sky.json",
+        ]
+        for name in starlark:
+            self.write(name, 'filegroup(name = "fixture")\n')
+        before = {
+            name: self.write(name, '{"retained":true,"calls":0}\n').read_bytes()
+            for name in evidence
+        }
+        self.git("add", ".")
+        self.git("commit", "-qm", "real build files and retained evidence")
+        changed = FMT.changed_paths(self.base)
+        self.assertEqual(changed, sorted([*starlark, *evidence]))
+
+        for check in (False, True):
+            with self.subTest(check=check):
+                (scoped,) = FMT.scoped_formatter_groups(changed, check=check)
+                full = FMT.buildifier_formatter_group(check=check)
+                for group in (scoped, full):
+                    (command,) = group.commands
+                    self.assertEqual(group.name, "Bazel/Starlark")
+                    self.assertEqual(list(command.args[4:]), sorted(starlark))
+                self.assertEqual(
+                    {name: (self.root / name).read_bytes() for name in evidence},
+                    before,
+                )
+
     def test_explicit_full_python_scope_includes_github_helpers(self):
         group = FMT.python_scripts_formatter_group(check=True)
         self.assertEqual(group.commands[0].args[-2:], ("scripts", ".github"))

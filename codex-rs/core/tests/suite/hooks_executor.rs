@@ -256,6 +256,25 @@ async fn executor_stop_hook_rejects_mismatched_environment() -> Result<()> {
 
 async fn executor_stop_hook_fixture() -> Result<ExecutorStopHookFixture> {
     let server = start_mock_server().await;
+    // The MCP client runs on the executor; keep the model mock on loopback.
+    let hook_server = if let Ok(executor_url) = std::env::var("CODEX_TEST_REMOTE_EXEC_SERVER_URL") {
+        let executor_url = url::Url::parse(&executor_url)?;
+        let remote_addr = executor_url
+            .socket_addrs(|| None)?
+            .into_iter()
+            .next()
+            .context("remote executor URL must resolve to an address")?;
+        let route = std::net::UdpSocket::bind(if remote_addr.is_ipv4() {
+            "0.0.0.0:0"
+        } else {
+            "[::]:0"
+        })?;
+        route.connect(remote_addr)?;
+        let listener = std::net::TcpListener::bind((route.local_addr()?.ip(), 0))?;
+        MockServer::builder().listener(listener).start().await
+    } else {
+        MockServer::start().await
+    };
     let hook_called = Arc::new(Notify::new());
     let hook_called_for_server = Arc::clone(&hook_called);
     Mock::given(method("POST"))
@@ -286,10 +305,10 @@ async fn executor_stop_hook_fixture() -> Result<ExecutorStopHookFixture> {
                 "result": result,
             }))
         })
-        .mount(&server)
+        .mount(&hook_server)
         .await;
 
-    let node_repl_url = format!("{}/node-repl", server.uri());
+    let node_repl_url = format!("{}/node-repl", hook_server.uri());
     let mut builder = test_codex().with_config(move |config| {
         config
             .features
@@ -366,7 +385,8 @@ async fn executor_stop_hook_fixture() -> Result<ExecutorStopHookFixture> {
     .await;
 
     Ok(ExecutorStopHookFixture {
-        server,
+        _model_server: server,
+        hook_server,
         test,
         responses,
         hook_called,
@@ -374,7 +394,8 @@ async fn executor_stop_hook_fixture() -> Result<ExecutorStopHookFixture> {
 }
 
 struct ExecutorStopHookFixture {
-    server: MockServer,
+    _model_server: MockServer,
+    hook_server: MockServer,
     test: TestCodex,
     responses: ResponseMock,
     hook_called: Arc<Notify>,
@@ -427,7 +448,7 @@ impl ExecutorStopHookFixture {
 
     async fn calls(&self) -> Result<Vec<Value>> {
         Ok(self
-            .server
+            .hook_server
             .received_requests()
             .await
             .context("mock server should record requests")?
