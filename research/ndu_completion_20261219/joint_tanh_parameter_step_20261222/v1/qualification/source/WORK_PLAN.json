@@ -1,0 +1,118 @@
+{
+  "schema": "hepta.joint-step.work-plan.v1",
+  "source_only": true,
+  "main_cases": 3,
+  "primitive_cases": 8,
+  "named_checks": 193,
+  "checks_per_main_case": 32,
+  "primitive_named_checks": 22,
+  "records": 210,
+  "budget": 3,
+  "rho": "1/64",
+  "step_mask": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0
+  ],
+  "main_cases_hex": [
+    [
+      "0x1.6666666666666p-2",
+      "0x1.999999999999ap-4",
+      "-0x1.3333333333333p-3",
+      "0x1.999999999999ap-2",
+      "0x1.999999999999ap-3",
+      "0x1.0000000000000p-1",
+      "-0x1.999999999999ap-4"
+    ],
+    [
+      "-0x1.0000000000000p-2",
+      "-0x1.999999999999ap-2",
+      "0x1.6666666666666p-2",
+      "-0x1.3333333333333p-2",
+      "-0x1.999999999999ap-3",
+      "-0x1.ccccccccccccdp-2",
+      "0x1.999999999999ap-3"
+    ],
+    [
+      "0x1.6666666666666p-1",
+      "0x1.0000000000000p-1",
+      "0x1.999999999999ap-3",
+      "0x1.4cccccccccccdp-1",
+      "0x1.999999999999ap-2",
+      "0x1.999999999999ap-1",
+      "-0x1.3333333333333p-2"
+    ]
+  ],
+  "fixed_main_calls": {
+    "original_float_solves": 6,
+    "original_reverse": 3,
+    "point_graphs": 6,
+    "domain_graphs": 3,
+    "point_fixed_folds": 9,
+    "point_optimal_folds": 6,
+    "domain_folds": 3
+  },
+  "fixed_main_history": {
+    "float_nodes": 150,
+    "float_event_operators": 72,
+    "float_stops": 570,
+    "graph_nodes": 225,
+    "graph_action_edges": 108,
+    "graph_stops": 855
+  },
+  "upper_main_calls": {
+    "selected_reverse_visits": 45,
+    "point_fixed_events": 63,
+    "point_optimal_events": 72,
+    "domain_implicit_lifts": 21
+  },
+  "primitive_cases_order": [
+    "primitive_sqrt_exact_dyadics",
+    "primitive_zero_root_seven_chain_coordinates",
+    "global_coefficients_and_monotone_children",
+    "shared_alias_second_derivative",
+    "reject_zero_event_probability",
+    "reject_short_event_duration",
+    "reject_child_outside_common_box",
+    "reject_zero_domain_radius"
+  ],
+  "science_absolute_seconds": 120,
+  "outer_os_seconds": 180,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 536870912,
+  "model_calls": 0,
+  "RNG_calls": 0,
+  "FD_calls": 0,
+  "retries": 0,
+  "backtracking_attempts": 0,
+  "primary_acceptance": "actual_coordinates_changed and LB - delta0 - delta1 > 0; no required acceptance count",
+  "separate_old_actual_policy_bound": "LB - delta1",
+  "uniform_box": "all seven coordinates have radius 1/64; last three actual stored coordinates are unchanged",
+  "case_selection": "all three fixed initial cases; even a null proposal gets its one declared new-point evaluation",
+  "failure": "first failure stops and preserves partial files; negative certified outcome is not an implementation failure",
+  "envelope_cases": 6,
+  "envelope_named_checks": 75,
+  "envelope_counts": [
+    2,
+    18,
+    44,
+    4,
+    4,
+    3
+  ],
+  "envelope_positive_root_calls": 2,
+  "primitive_positive_root_calls": 1,
+  "work_reserve_deadline_seconds": 115,
+  "envelope_cases_order": [
+    "envelope_large_box_not_invariant",
+    "envelope_global_physical_text_ranking",
+    "envelope_independent_six_slot_second_bounds",
+    "envelope_policy_switch_crossed",
+    "envelope_old_and_new_gap_omissions",
+    "envelope_preference_change_is_not_output_improvement"
+  ]
+}
