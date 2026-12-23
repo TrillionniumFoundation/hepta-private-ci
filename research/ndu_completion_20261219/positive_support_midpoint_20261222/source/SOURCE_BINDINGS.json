@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.positive-support-midpoint.source-bindings.v1",
+  "status": "source_only_no_numeric_execution",
+  "profile": "hepta.positive-support-midpoint.binary64-ratio.v1",
+  "source_scope": [
+    "positive_midpoint.py",
+    "THEORY_ZH.md",
+    "PROTOCOL_ZH.md"
+  ],
+  "source_derivation": "New reserved-support allocation; old compiler and old outputs are not modified.",
+  "actual_read_sources": [
+    {
+      "path": "/home/qian-qi/.cache/hepta-ndu-exact-midpoint-282018167c22-v1/source/exact_midpoint.py",
+      "bytes": 3170,
+      "sha256": "18cf83073750b0e86225da262edeb7647b121ec3c48705520573e5a0befb2048"
+    },
+    {
+      "path": "/home/qian-qi/.cache/hepta-ndu-exact-midpoint-282018167c22-v1/source/THEORY_ZH.md",
+      "bytes": 4134,
+      "sha256": "b0286a8a232114a196fdefa11ad57acd26e180280cafdddbde934f60d598c1b4"
+    },
+    {
+      "path": "/home/qian-qi/.cache/hepta-ndu-exact-midpoint-282018167c22-v1/source/SOURCE_FREEZE.json",
+      "bytes": 3666,
+      "sha256": "ebd531e1c31276ca399af8d9be0a5b4f1402ec060e3f86c74fc035b6e9e12815"
+    }
+  ],
+  "target_law": "P_star is the exact ratio normalization of represented binary64 input weights.",
+  "sample_law": "q_plus reserves one cell for each positive represented weight and midpoint-allocates Q-K remaining cells.",
+  "constraints": {
+    "max_classes": 10,
+    "max_grid": "2^52",
+    "grid_power_of_two": true,
+    "positive_classes_le_grid": true
+  },
+  "mathematical_scope": [
+    "Exact support equality to P_star",
+    "Local TV and domination bounds",
+    "Finite adaptive path bounds under uniform kernel hypotheses",
+    "Bounded-payoff global entropic CE bound",
+    "Pointwise change of measure under full integrand and integrability conditions"
+  ],
+  "excludes": [
+    "Original q52 equivalence",
+    "Unrepresented positive ideal probability recovery",
+    "Observed MNIST or 99-candidate reacceptance",
+    "LHS batch independence",
+    "Model forward/backward",
+    "Gradient or training benefit",
+    "HIA dynamic big-integer native execution"
+  ],
+  "followup_cases": {
+    "count": 8,
+    "location": "THEORY_ZH.md P8",
+    "kind": "hand-derived proposed inputs and expected values",
+    "frozen_check_count": null,
+    "qualifier_written": false,
+    "executed": false
+  },
+  "old_result_counts": {
+    "source": "Parent task handoff only; not independently re-counted in this source task",
+    "checks": 6337,
+    "positive_P_star_zero_old_q_nodes": 93,
+    "at_grid_2_pow_52": 7
+  },
+  "review": {
+    "independent_peer_math_review_completed": false,
+    "root_publisher": true
+  },
+  "artifacts": {
+    "formal_source_freeze_created": false,
+    "scientific_execution_count": 0,
+    "model_execution_count": 0,
+    "rng_calls": 0
+  }
+}
