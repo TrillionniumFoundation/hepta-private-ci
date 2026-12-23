@@ -1,0 +1,287 @@
+--- parent/official_wheels.py
++++ candidate/official_wheels.py
+@@ -62,6 +62,99 @@
+     "metadata_scope": "frozen_reviewed_index_snapshot_not_runtime_fetch",
+ }
+ 
++
++# One fixed source release; this is not an sdist fallback or an official wheel.
++JIEBA_SOURCE = {
++    "name": "jieba", "version": "0.42.1", "filename": "jieba-0.42.1.tar.gz",
++    "url": "https://files.pythonhosted.org/packages/c6/cb/18eeb235f833b726522d7ebed54f2278ce28ba9438e3135ab0278d9792a2/jieba-0.42.1.tar.gz",
++    "size": 19214172,
++    "sha256": "055ca12f62674fafed09427f176506079bc135638a14e23e25be909131928db2",
++    "metadata_url": "https://pypi.org/pypi/jieba/0.42.1/json",
++    "metadata_sha256": "32148cdec080a495a3dc986626f042897691a3297443949a99a425a0c4842005",
++    "metadata_scope": "frozen_official_release_snapshot_not_runtime_fetch",
++    "pkg_info_sha256": "c76b730d7e1b86c474d48d7333bec1a11c6ddd42bec57dbe0b7c0acda2053cd9",
++}
++JIEBA_SOURCE_KIND = "fixed_official_jieba_sdist_members_v1"
++
++
++def jieba_tar_members(raw, deadline):
++    """Parse a bounded regular-file/directory tar in memory; never extract it."""
++    require(type(raw) is bytes and 1024 <= len(raw) <= 48 << 20 and len(raw) % 512 == 0,
++            "jieba_tar_extent")
++    entries, package, pkg_info, position, ended = {}, {}, None, 0, False
++    def octal(field):
++        value = field.rstrip(b"\0 ").lstrip(b" ")
++        require(bool(value) and all(48 <= c <= 55 for c in value), "jieba_tar_octal")
++        return int(value, 8)
++    while position + 512 <= len(raw):
++        require(time.monotonic() < deadline, "jieba_tar_deadline")
++        header = raw[position:position + 512]
++        if header == bytes(512):
++            require(len(raw) - position >= 1024 and not any(raw[position:]), "jieba_tar_zero_tail")
++            ended = True
++            break
++        require(len(entries) < 128, "jieba_tar_member_count")
++        require(header[257:265] == b"ustar  \0" and not any(header[345:512]) and
++                not any(header[157:257]), "jieba_tar_no_extensions_or_links")
++        require(octal(header[148:156]) == sum(header[:148]) + 256 + sum(header[156:]),
++                "jieba_tar_checksum")
++        kind = header[156:157]
++        require(kind in (b"0", b"\0", b"5"), "jieba_tar_regular_or_directory")
++        field = header[:100]
++        nul = field.find(b"\0")
++        require(nul > 0 and not any(field[nul:]), "jieba_tar_canonical_name_field")
++        name = field[:nul].decode("utf-8", "strict")
++        directory = kind == b"5"
++        require(name.endswith("/") == directory, "jieba_tar_directory_spelling")
++        name = name[:-1] if directory else name
++        parts = name.split("/")
++        require(parts[0] == "jieba-0.42.1" and all(p not in ("", ".", "..") for p in parts) and
++                "\\" not in name and all(ord(c) >= 32 and ord(c) != 127 for c in name),
++                "jieba_tar_safe_member_name")
++        require(name not in entries and
++                not any("/".join(parts[:i]) in entries and
++                        entries["/".join(parts[:i])]["type"] == "regular" for i in range(1, len(parts))) and
++                (directory or not any(p.startswith(name + "/") for p in entries)),
++                "jieba_tar_unique_nonconflicting_path")
++        size = octal(header[124:136])
++        require(0 <= size <= 12 << 20 and (not directory or size == 0), "jieba_tar_file_bound")
++        begin = position + 512
++        end = begin + size
++        padded = begin + ((size + 511) // 512) * 512
++        require(padded <= len(raw) and not any(raw[end:padded]), "jieba_tar_body_extent_and_padding")
++        row = {"type": "directory" if directory else "regular", "bytes": size}
++        if not directory:
++            data = memoryview(raw)[begin:end]
++            row["sha256"] = hashlib.sha256(data).hexdigest()
++            if name.startswith("jieba-0.42.1/jieba/"):
++                package[name[len("jieba-0.42.1/"):]] = {k: row[k] for k in ("bytes", "sha256")}
++            if name == "jieba-0.42.1/PKG-INFO":
++                require(size <= 16384, "jieba_pkg_info_bound")
++                pkg_info = bytes(data)
++        entries[name] = row
++        position = padded
++    require(ended and pkg_info is not None and package, "jieba_tar_complete_source_layout")
++    return entries, package, pkg_info
++
++
++def verified_jieba_source(raw, deadline):
++    require(type(raw) is bytes and len(raw) == JIEBA_SOURCE["size"], "jieba_complete_archive_length")
++    require(hashlib.sha256(raw).hexdigest() == JIEBA_SOURCE["sha256"], "jieba_complete_archive_sha256")
++    decoder = zlib.decompressobj(31)
++    tar = decoder.decompress(raw, (48 << 20) + 1)
++    require(decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail and
++            len(tar) == 38400000, "jieba_one_complete_bounded_gzip")
++    entries, package, info = jieba_tar_members(tar, deadline)
++    require(len(entries) == 84 and len(package) == 54 and
++            sum(r["bytes"] for r in package.values()) == 38261173 and
++            sum(n.endswith(".py") for n in package) == 23, "jieba_fixed_member_inventory")
++    require(hashlib.sha256(info).hexdigest() == JIEBA_SOURCE["pkg_info_sha256"],
++            "jieba_official_pkg_info_identity")
++    metadata = Parser().parsestr(info.decode("utf-8"))
++    require(metadata.get_all("Name") == ["jieba"] and metadata.get_all("Version") == ["0.42.1"] and
++            not metadata.get_all("Requires-Dist"), "jieba_source_name_version_requirements")
++    require(time.monotonic() < deadline, "jieba_source_return_before_deadline")
++    return package, entries
+ 
+ class NoRedirect(urllib.request.HTTPRedirectHandler):
+     def redirect_request(self, req, fp, code, msg, headers, newurl):
+@@ -203,11 +296,52 @@
+         finally:
+             response.close()
+ 
++    def _jieba_source_record(self, dist):
++        key = (normalized(dist.metadata["Name"]), dist.version)
++        require(key == ("jieba", "0.42.1"), "jieba_fixed_source_version")
++        response, size, row = self._open(JIEBA_SOURCE["url"], JIEBA_SOURCE["size"])
++        digest, body = hashlib.sha256(), bytearray()
++        try:
++            require(size == JIEBA_SOURCE["size"], "jieba_http_exact_source_length")
++            self.emit({"event": "official_source_verification_start", **JIEBA_SOURCE})
++            for block in self._body(response, size, row):
++                digest.update(block)
++                body.extend(block)
++            package, entries = verified_jieba_source(bytes(body), self.deadline)
++            document = {"source_kind": JIEBA_SOURCE_KIND, "source": dict(JIEBA_SOURCE),
++                        "official_archive_members": entries, "package_members": package,
++                        "installed_wheel_record_is_official": False}
++            raw = (json.dumps(document, sort_keys=True, separators=(",", ":")) + "\n").encode()
++            require(len(raw) <= 65536 and self.retained_record_bytes + len(raw) <= 32 << 20,
++                    "all_retained_official_records_bound")
++            self.retained_record_bytes += len(raw)
++            with (self.output / "jieba.SOURCE_MEMBERS.json").open("xb") as f:
++                f.write(raw)
++            receipt = {**JIEBA_SOURCE, "origin": JIEBA_SOURCE_KIND, "bytes": size,
++                       "full_sha_verified": True, "official_wheel_claimed": False,
++                       "whole_installed_distribution_attested": False,
++                       "source_members": len(package), "source_member_bytes": 38261173,
++                       "source_manifest_bytes": len(raw), "source_manifest_sha256": hashlib.sha256(raw).hexdigest()}
++            with (self.output / "jieba.json").open("x") as f:
++                json.dump(receipt, f, sort_keys=True, separators=(",", ":"))
++            self.cache[key] = {"receipt": receipt, "rows": package}
++            self.emit({"event": "official_source_verification_complete", **receipt})
++            require(time.monotonic() < self.deadline, "official_record_return_before_deadline")
++            return self.cache[key]
++        except BaseException:
++            self.emit({"event": "official_source_verification_failed", "name": key[0], "version": key[1],
++                       "received_bytes": row["body_bytes"], "partial_sha256": digest.hexdigest()})
++            raise
++        finally:
++            response.close()
++
+     def record(self, dist):
+         key = (normalized(dist.metadata["Name"]), dist.version)
+         if key in self.cache:
+             return self.cache[key]
+         require(len(self.cache) < 128, "official_distribution_count_bound")
++        if key[0] == "jieba":
++            return self._jieba_source_record(dist)
+         selected = self.select(dist)
+         response, size, row = self._open(selected["url"], WHEEL_CAP)
+         digest, tail = hashlib.sha256(), bytearray()
+--- parent/loaded_closure.py
++++ candidate/loaded_closure.py
+@@ -1,5 +1,8 @@
+ """SOURCE ONLY: official third-party records and observed loaded-file closure."""
++import csv
++from email.parser import Parser
+ import importlib.metadata
++import io
+ import hashlib
+ import json
+ import os
+@@ -10,7 +13,7 @@
+ import time
+ import types
+ import zipfile
+-from official_wheels import normalized, parse_record, require, top_level_dist_info
++from official_wheels import JIEBA_SOURCE_KIND, normalized, parse_record, require, top_level_dist_info
+ from torch_overlay import identity, snapshot, write_new
+ 
+ TORCH_ENTRY_IDENTITY = {"bytes": 130530, "sha256":
+@@ -154,6 +157,65 @@
+         self.known[key] = {"identity": actual, "stat": before, "owner": owner}
+         return key
+ 
++    def _jieba_local_metadata(self, dist, base, official):
++        """Observe local build records; never label them official source bytes."""
++        require((normalized(dist.metadata["Name"]), dist.version) == ("jieba", "0.42.1") and
++                official["receipt"].get("origin") == JIEBA_SOURCE_KIND, "jieba_source_scope")
++        names = [str(n) for n in (dist.files or [])]
++        require(0 < len(names) <= 512 and len(set(names)) == len(names), "jieba_local_record_count")
++        meta = top_level_dist_info(names, "jieba", "0.42.1", "METADATA")
++        record = top_level_dist_info(names, "jieba", "0.42.1", "RECORD")
++        wheel = meta.rsplit("/", 1)[0] + "/WHEEL"
++        require(wheel in names and record.rsplit("/", 1)[0] == meta.rsplit("/", 1)[0],
++                "jieba_same_local_metadata_owner")
++        observed, bodies = {}, {}
++        for member in (meta, wheel, record):
++            path = base / member
++            require(not path.is_symlink() and path.resolve(strict=True) == path and
++                    not path.parent.is_symlink(), "jieba_local_metadata_regular_origin")
++            actual, before = identity(path, self.deadline)
++            require(actual["bytes"] <= 131072, "jieba_local_metadata_bound")
++            with path.open("rb") as f:
++                body = f.read(131073)
++            require({"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest()} == actual and
++                    identity(path, self.deadline) == (actual, before), "jieba_local_metadata_stable")
++            observed[str(path)] = {"identity": actual, "stat": before,
++                                  "scope": "local_build_metadata_not_official_wheel"}
++            bodies[member] = body
++        metadata = Parser().parsestr(bodies[meta].decode("utf-8"))
++        tags = Parser().parsestr(bodies[wheel].decode("utf-8"))
++        require(metadata.get_all("Name") == ["jieba"] and metadata.get_all("Version") == ["0.42.1"] and
++                not metadata.get_all("Requires-Dist") and not metadata.get_all("Provides-Extra"),
++                "jieba_local_name_version_no_new_requirements")
++        installed_tags = set(tags.get_all("Tag", []))
++        require(tags.get_all("Wheel-Version") == ["1.0"] and
++                tags.get_all("Root-Is-Purelib") == ["true"] and "py3-none-any" in installed_tags and
++                installed_tags <= {"py2-none-any", "py3-none-any"}, "jieba_local_pure_python_layout")
++        rows, seen = [], set()
++        for row in csv.reader(io.StringIO(bodies[record].decode("utf-8"), newline="")):
++            require(len(row) == 3 and row[0] not in seen, "jieba_local_record_unique_rows")
++            name = row[0]
++            path = PurePosixPath(name)
++            require(not path.is_absolute() and str(path) == name and "\\" not in name and
++                    ".." not in path.parts, "jieba_local_record_safe_path")
++            seen.add(name)
++            if row[1] == row[2] == "" and name != record:
++                require(name.startswith("jieba/") and "/__pycache__/" in name and name.endswith(".pyc"),
++                        "jieba_only_unattested_bytecode_record_rows")
++                continue
++            require(not code_member(name) or name in official["rows"] or name in (meta, wheel),
++                    "jieba_no_extra_declared_executable_member")
++            rows.append(row)
++        require(seen == set(names), "jieba_local_file_listing_agrees_with_record")
++        encoded = io.StringIO(newline="")
++        csv.writer(encoded).writerows(rows)
++        parsed = parse_record(encoded.getvalue().encode())
++        require(parsed.get(record, False) is None and
++                all(parsed.get(n) == row for n, row in official["rows"].items()) and
++                all(parsed.get(n) == observed[str(base / n)]["identity"] for n in (meta, wheel)),
++                "jieba_local_record_self_consistency_with_official_source")
++        return observed
++
+     def distribution(self, dist, fetch=True):
+         name, version = normalized(dist.metadata["Name"]), dist.version
+         if name in self.distributions:
+@@ -167,21 +229,32 @@
+         base = Path(dist.locate_file("")).resolve(strict=True)
+         require(base == Path("/usr/local/lib/python3.13/dist-packages") or
+                 base in {Path(p) for p in sys.path[:2]}, "bounded_distribution_origin")
++        source_members = official["receipt"].get("origin") == JIEBA_SOURCE_KIND
++        local_metadata = self._jieba_local_metadata(dist, base, official) if source_members else {}
+         count, record_count = 0, 0
+         for member, row in official["rows"].items():
+-            if row is None or (not code_member(member) and name != "setuptools"):
++            if row is None or (not code_member(member) and name != "setuptools" and not source_members):
+                 continue
+             path = wheel_destination(base, member)
+             if path is None:
+                 continue
++            if source_members:
++                require(member.startswith("jieba/") and path.resolve(strict=True) == path and
++                        not any(p.is_symlink() for p in path.parents if p.is_relative_to(base)),
++                        "jieba_source_member_regular_origin")
+             self._remember(path, row, name, allow_link=name == "torch")
+             record_count += 1
+             count += int(code_member(member))
+         if name == "setuptools":
+             require(record_count == len(official["rows"]) - 1, "complete_setuptools_loaded_record")
++        if source_members:
++            require(record_count == 54 and count == 23, "jieba_complete_official_package_members")
+         require(count > 0 and len(self.known) <= 100000, "official_code_closure_bound")
+         self.distributions[name] = {"version": version, "base": str(base), "verified_code_files": count,
+                                     "verified_record_files": record_count, "official": official["receipt"]}
++        if source_members:
++            self.distributions[name].update(verification_kind=JIEBA_SOURCE_KIND,
++                local_build_metadata=local_metadata, official_wheel_claimed=False)
+ 
+     def preimport_native(self):
+         require(not any(n == "torch" or n.startswith("torch.") for n in sys.modules),
+@@ -484,6 +557,11 @@
+                 "checked_files": len(self.checked), "distributions": len(self.distributions)}
+ 
+     def close(self):
++        for item in self.distributions.values():
++            for path, row in item.get("local_build_metadata", {}).items():
++                actual, before = identity(Path(path), self.deadline)
++                require(actual == row["identity"] and before == row["stat"],
++                        "jieba_local_build_metadata_changed_at_close")
+         for filename in list(self.provider_devices):
+             self._device(filename)
+         for path, item in {**self.known, **self.provider_system}.items():
