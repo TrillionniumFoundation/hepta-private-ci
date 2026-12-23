@@ -139,15 +139,17 @@ fn codec_rejects_late_invalid_replies_without_mutating_any_entry() {
             output.copy_from_slice(&fixture);
             Ok(written)
         });
-        assert_eq!(result, Err(RecallErrorV1::Arithmetic));
+        assert_eq!(result, Err(RecallErrorV1::NativeBoundary));
         assert_eq!(entries, original);
     }
-    let mut entries = original.clone();
-    assert_eq!(
-        order_with(&mut entries, |_, _, _| Err(RecallErrorV1::Arithmetic)),
-        Err(RecallErrorV1::Arithmetic)
-    );
-    assert_eq!(entries, original);
+    for failure in [RecallErrorV1::Arithmetic, RecallErrorV1::NativeBoundary] {
+        let mut entries = original.clone();
+        assert_eq!(
+            order_with(&mut entries, |_, _, _| Err(failure.clone())),
+            Err(failure)
+        );
+        assert_eq!(entries, original);
+    }
 }
 
 #[test]
@@ -165,7 +167,7 @@ fn codec_rejects_late_tie_reversal_and_noncanonical_input() {
             output.copy_from_slice(&fixture);
             Ok(fixture.len() as u32)
         }),
-        Err(RecallErrorV1::Arithmetic)
+        Err(RecallErrorV1::NativeBoundary)
     );
     assert_eq!(entries, original);
 
@@ -201,11 +203,23 @@ fn codec_rejects_late_tie_reversal_and_noncanonical_input() {
 fn shared_codec_encodes_complete_signed_scores_once_and_preserves_payloads()
 -> Result<(), RecallErrorV1> {
     let mut rows = vec![
-        (entry("z", 2, 0), FixedQ32::from_raw(i64::MIN)),
-        (entry("b", 1, 1), FixedQ32::from_raw(i64::MAX)),
-        (entry("m", 1, 2), FixedQ32::from_raw(-1)),
-        (entry("a", 2, 3), FixedQ32::ZERO),
-        (entry("a", 1, 4), FixedQ32::from_raw(i64::MAX)),
+        (
+            entry("z", /*revision*/ 2, /*score*/ 0),
+            FixedQ32::from_raw(i64::MIN),
+        ),
+        (
+            entry("b", /*revision*/ 1, /*score*/ 1),
+            FixedQ32::from_raw(i64::MAX),
+        ),
+        (
+            entry("m", /*revision*/ 1, /*score*/ 2),
+            FixedQ32::from_raw(/*raw*/ -1),
+        ),
+        (entry("a", /*revision*/ 2, /*score*/ 3), FixedQ32::ZERO),
+        (
+            entry("a", /*revision*/ 1, /*score*/ 4),
+            FixedQ32::from_raw(i64::MAX),
+        ),
     ];
     let expected = [1, 4, 3, 2, 0]
         .into_iter()
@@ -219,7 +233,7 @@ fn shared_codec_encodes_complete_signed_scores_once_and_preserves_payloads()
         expected_source.extend_from_slice(&score.to_le_bytes());
     }
     let fixture = reply(&[1, 4, 3, 2, 0]);
-    let reads = std::cell::Cell::new(0_usize);
+    let reads = std::cell::Cell::new(/*value*/ 0_usize);
     order_admitted_scores_with(
         &mut rows,
         |(_, activation)| {
@@ -241,10 +255,19 @@ fn shared_codec_encodes_complete_signed_scores_once_and_preserves_payloads()
 #[test]
 fn shared_codec_refuses_late_reply_errors_without_changing_any_payload() {
     let original = vec![
-        (entry("z", 2, 0), FixedQ32::from_raw(1)),
-        (entry("b", 1, 1), FixedQ32::ZERO),
-        (entry("m", 1, 2), FixedQ32::from_raw(2)),
-        (entry("a", 1, 3), FixedQ32::from_raw(3)),
+        (
+            entry("z", /*revision*/ 2, /*score*/ 0),
+            FixedQ32::from_raw(/*raw*/ 1),
+        ),
+        (entry("b", /*revision*/ 1, /*score*/ 1), FixedQ32::ZERO),
+        (
+            entry("m", /*revision*/ 1, /*score*/ 2),
+            FixedQ32::from_raw(/*raw*/ 2),
+        ),
+        (
+            entry("a", /*revision*/ 1, /*score*/ 3),
+            FixedQ32::from_raw(/*raw*/ 3),
+        ),
     ];
     for fixture in [
         reply(&[3, 2, 0, 0]),
@@ -252,7 +275,7 @@ fn shared_codec_refuses_late_reply_errors_without_changing_any_payload() {
         reply(&[3, 2, 1, 0]),
     ] {
         let mut rows = original.clone();
-        let reads = std::cell::Cell::new(0_usize);
+        let reads = std::cell::Cell::new(/*value*/ 0_usize);
         let result = order_admitted_scores_with(
             &mut rows,
             |(_, activation)| {
@@ -264,24 +287,26 @@ fn shared_codec_refuses_late_reply_errors_without_changing_any_payload() {
                 Ok(fixture.len() as u32)
             },
         );
-        assert_eq!(result, Err(RecallErrorV1::Arithmetic));
+        assert_eq!(result, Err(RecallErrorV1::NativeBoundary));
         assert_eq!(reads.get(), original.len());
         assert_eq!(rows, original);
     }
-    let mut rows = original.clone();
-    assert_eq!(
-        order_admitted_scores_with(
-            &mut rows,
-            |row| row.1.raw(),
-            |_, _, _| { Err(RecallErrorV1::Arithmetic) }
-        ),
-        Err(RecallErrorV1::Arithmetic)
-    );
-    assert_eq!(rows, original);
+    for failure in [RecallErrorV1::Arithmetic, RecallErrorV1::NativeBoundary] {
+        let mut rows = original.clone();
+        assert_eq!(
+            order_admitted_scores_with(
+                &mut rows,
+                |row| row.1.raw(),
+                |_, _, _| Err(failure.clone())
+            ),
+            Err(failure)
+        );
+        assert_eq!(rows, original);
+    }
 
     let mut over_limit = vec![original[0].clone(); MAX_GENERATION_BOUND_CANDIDATES + 1];
     let before = over_limit.clone();
-    let reads = std::cell::Cell::new(0_usize);
+    let reads = std::cell::Cell::new(/*value*/ 0_usize);
     let mut called = false;
     assert_eq!(
         order_admitted_scores_with(

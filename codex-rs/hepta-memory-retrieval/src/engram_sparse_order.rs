@@ -46,7 +46,10 @@ pub(super) fn order_ranked_with(
             .ok_or(EngramErrorV1::Arithmetic)?;
         rows.push((key, value, ordinal));
     }
-    order(&mut rows).map_err(|_| EngramErrorV1::Arithmetic)?;
+    order(&mut rows).map_err(|failure| match failure {
+        RecallErrorV1::NativeBoundary => EngramErrorV1::Recall(RecallErrorV1::NativeBoundary),
+        _ => EngramErrorV1::Arithmetic,
+    })?;
     for (destination, (_, value, ordinal)) in ranked.iter_mut().zip(rows) {
         *destination = (Reverse(value), ordinal);
     }

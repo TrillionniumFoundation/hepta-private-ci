@@ -171,27 +171,29 @@ fn generator_order_rejects_late_replies_before_moving_batches_or_receipts() {
         let mut rows = original.clone();
         assert_eq!(
             generator_order::order_with(&mut rows, |row| row.receipt.generator, reply),
-            Err(GeneratorErrorV1::Recall(RecallErrorV1::Arithmetic))
+            Err(GeneratorErrorV1::Recall(RecallErrorV1::NativeBoundary))
         );
         assert_eq!(rows, original);
         let mut receipts = original.iter().map(|row| &row.receipt).collect::<Vec<_>>();
         let before = receipts.clone();
         assert_eq!(
             generator_order::order_with(&mut receipts, |receipt| receipt.generator, reply),
-            Err(GeneratorErrorV1::Recall(RecallErrorV1::Arithmetic))
+            Err(GeneratorErrorV1::Recall(RecallErrorV1::NativeBoundary))
         );
         assert_eq!(receipts, before);
     }
-    let mut rows = original.clone();
-    assert_eq!(
-        generator_order::order_with(
-            &mut rows,
-            |row| row.receipt.generator,
-            |_, _, _| Err(RecallErrorV1::Arithmetic)
-        ),
-        Err(GeneratorErrorV1::Recall(RecallErrorV1::Arithmetic))
-    );
-    assert_eq!(rows, original);
+    for failure in [RecallErrorV1::Arithmetic, RecallErrorV1::NativeBoundary] {
+        let mut rows = original.clone();
+        assert_eq!(
+            generator_order::order_with(
+                &mut rows,
+                |row| row.receipt.generator,
+                |_, _, _| Err(failure.clone())
+            ),
+            Err(GeneratorErrorV1::Recall(failure))
+        );
+        assert_eq!(rows, original);
+    }
     let mut oversized = vec![original[0].clone(); MAX_RETRIEVAL_GENERATORS + 1];
     let before = oversized.clone();
     let calls = Cell::new(/*value*/ 0);

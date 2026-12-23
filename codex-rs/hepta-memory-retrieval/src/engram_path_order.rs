@@ -45,7 +45,10 @@ pub(super) fn order_paths_with(
             .ok_or(EngramErrorV1::Arithmetic)?;
         rows.push((key, ordinal, contribution));
     }
-    order(&mut rows).map_err(|_| EngramErrorV1::Arithmetic)?;
+    order(&mut rows).map_err(|failure| match failure {
+        RecallErrorV1::NativeBoundary => EngramErrorV1::Recall(RecallErrorV1::NativeBoundary),
+        _ => EngramErrorV1::Arithmetic,
+    })?;
     for (destination, (_, ordinal, contribution)) in paths.iter_mut().zip(rows) {
         *destination = (ordinal, contribution);
     }

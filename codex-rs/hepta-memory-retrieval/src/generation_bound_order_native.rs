@@ -28,7 +28,7 @@ fn signed_word(bytes: &[u8], offset: usize) -> i64 {
 pub(super) fn order(entries: &mut [CandidateUnionEntryV1]) -> Result<(), RecallErrorV1> {
     order_with(entries, |source, output, workspace| {
         codex_utils_hia_native::cognitive_learned_order(source, output, workspace)
-            .map_err(|_| RecallErrorV1::Arithmetic)
+            .map_err(|_| RecallErrorV1::NativeBoundary)
     })
 }
 
@@ -57,7 +57,7 @@ pub(crate) fn order_admitted_scores<T>(
 ) -> Result<(), RecallErrorV1> {
     order_scores_with(rows, score, |source, output, workspace| {
         codex_utils_hia_native::cognitive_learned_order(source, output, workspace)
-            .map_err(|_| RecallErrorV1::Arithmetic)
+            .map_err(|_| RecallErrorV1::NativeBoundary)
     })
 }
 
@@ -93,7 +93,7 @@ fn order_scores_with<T>(
         || word(&output, /*offset*/ 0) != 1
         || word(&output, /*offset*/ 8) != count as u64
     {
-        return Err(RecallErrorV1::Arithmetic);
+        return Err(RecallErrorV1::NativeBoundary);
     }
 
     // Validate against the exact signed bytes encoded once above. The complete
@@ -103,15 +103,15 @@ fn order_scores_with<T>(
     let mut previous = None;
     for (destination, row) in output[HEADER_BYTES..].chunks_exact(WORD_BYTES).enumerate() {
         let index =
-            usize::try_from(word(row, /*offset*/ 0)).map_err(|_| RecallErrorV1::Arithmetic)?;
+            usize::try_from(word(row, /*offset*/ 0)).map_err(|_| RecallErrorV1::NativeBoundary)?;
         if index >= count || seen[index] {
-            return Err(RecallErrorV1::Arithmetic);
+            return Err(RecallErrorV1::NativeBoundary);
         }
         let score = signed_word(&source, HEADER_BYTES + WORD_BYTES * index);
         if previous.is_some_and(|(previous_score, previous_index)| {
             score > previous_score || (score == previous_score && index <= previous_index)
         }) {
-            return Err(RecallErrorV1::Arithmetic);
+            return Err(RecallErrorV1::NativeBoundary);
         }
         previous = Some((score, index));
         seen[index] = true;

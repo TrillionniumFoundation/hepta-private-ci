@@ -200,17 +200,25 @@ fn path_domain_and_late_reply_refusal_leave_every_original_payload_unchanged() {
     order.swap(count - 2, count - 1);
     assert_eq!(
         path_order::order_paths_with(&mut paths, |rows| apply_reply(rows, &order)),
-        Err(EngramErrorV1::Arithmetic)
+        Err(EngramErrorV1::Recall(RecallErrorV1::NativeBoundary))
     );
     assert_eq!(paths, before);
-    assert_eq!(
-        path_order::order_paths_with(&mut paths, |rows| {
-            rows.swap(/*a*/ 0, /*b*/ 1);
-            Err(RecallErrorV1::Arithmetic)
-        }),
-        Err(EngramErrorV1::Arithmetic)
-    );
-    assert_eq!(paths, before);
+    for (failure, expected) in [
+        (RecallErrorV1::Arithmetic, EngramErrorV1::Arithmetic),
+        (
+            RecallErrorV1::NativeBoundary,
+            EngramErrorV1::Recall(RecallErrorV1::NativeBoundary),
+        ),
+    ] {
+        assert_eq!(
+            path_order::order_paths_with(&mut paths, |rows| {
+                rows.swap(/*a*/ 0, /*b*/ 1);
+                Err(failure)
+            }),
+            Err(expected)
+        );
+        assert_eq!(paths, before);
+    }
 }
 
 #[test]
@@ -337,25 +345,45 @@ fn path_order_keeps_earlier_validation_priority_and_fails_before_receipt_constru
         fixture.snapshot.clone(),
         fixture.policy.clone(),
     );
-    let called = Cell::new(/*value*/ false);
-    let result = settle_engram_with_path_order(
-        &fixture.cue,
-        &fixture.union,
-        &fixture.snapshot,
-        &fixture.policy,
-        |paths| {
-            called.set(/*val*/ true);
-            let before = paths.to_vec();
-            let mut order = original_indices(paths);
-            let count = order.len();
-            order.swap(count - 2, count - 1);
-            let result = path_order::order_paths_with(paths, |rows| apply_reply(rows, &order));
-            assert_eq!(&*paths, before.as_slice());
-            result
-        },
-    );
-    assert!(called.get());
-    assert_eq!(result, Err(EngramErrorV1::Arithmetic));
-    assert_eq!((fixture.union, fixture.snapshot, fixture.policy), before);
+    enum Refusal {
+        Invocation,
+        MalformedReply,
+    }
+
+    for refusal in [Refusal::Invocation, Refusal::MalformedReply] {
+        let calls = Cell::new(/*value*/ 0);
+        let result = settle_engram_with_path_order(
+            &fixture.cue,
+            &fixture.union,
+            &fixture.snapshot,
+            &fixture.policy,
+            |paths| {
+                calls.set(calls.get() + 1);
+                let before = paths.to_vec();
+                let mut order = original_indices(paths);
+                let count = order.len();
+                order.swap(count - 2, count - 1);
+                let result = path_order::order_paths_with(paths, |rows| match refusal {
+                    Refusal::Invocation => crate::generation_bound::order_admitted_scores_with(
+                        rows,
+                        |row| row.0,
+                        |_, _, _| Err(RecallErrorV1::NativeBoundary),
+                    ),
+                    Refusal::MalformedReply => apply_reply(rows, &order),
+                });
+                assert_eq!(&*paths, before.as_slice());
+                result
+            },
+        );
+        assert_eq!(calls.get(), 1);
+        assert_eq!(
+            result,
+            Err(EngramErrorV1::Recall(RecallErrorV1::NativeBoundary))
+        );
+        assert_eq!(
+            (&fixture.union, &fixture.snapshot, &fixture.policy),
+            (&before.0, &before.1, &before.2)
+        );
+    }
     Ok(())
 }

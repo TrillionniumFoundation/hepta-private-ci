@@ -267,7 +267,10 @@ fn sparse_last_pair_refusal_keeps_every_ranked_value_and_activation() -> Result<
         assert_eq!(&*ranked, before.as_slice());
         result
     });
-    assert_eq!(result, Err(EngramErrorV1::Arithmetic));
+    assert_eq!(
+        result,
+        Err(EngramErrorV1::Recall(RecallErrorV1::NativeBoundary))
+    );
     assert_eq!(activation, before);
     Ok(())
 }
@@ -569,9 +572,11 @@ fn population_order_preserves_full_ordinals_after_partition_and_a_three_cycle()
 #[test]
 fn population_last_group_reply_refusal_keeps_activation_and_skips_final_order()
 -> Result<(), EngramErrorV1> {
+    #[derive(Clone, Copy)]
     enum Refusal {
         LastPair,
-        Bridge,
+        NativeBridge,
+        DomainBridge,
     }
 
     let cue = cue();
@@ -582,7 +587,11 @@ fn population_last_group_reply_refusal_keeps_activation_and_skips_final_order()
         PopulationLayout::Interleaved,
     )?;
     let policy = EngramDynamicsPolicyV1::product_default()?;
-    for refusal in [Refusal::LastPair, Refusal::Bridge] {
+    for refusal in [
+        Refusal::LastPair,
+        Refusal::NativeBridge,
+        Refusal::DomainBridge,
+    ] {
         let mut activation = vec![FixedQ32::from_raw(/*raw*/ 17); snapshot.nodes.len()];
         let before = activation.clone();
         let group_calls = Cell::new(/*value*/ 0);
@@ -610,14 +619,20 @@ fn population_last_group_reply_refusal_keeps_activation_and_skips_final_order()
                             order.swap(count - 2, count - 1);
                             apply_reply(rows, &source, &order)
                         }
-                        Refusal::Bridge => crate::generation_bound::order_admitted_scores_with(
-                            rows,
-                            |row| row.0,
-                            |actual_source, _, _| {
-                                assert_eq!(actual_source, source);
-                                Err(RecallErrorV1::Arithmetic)
-                            },
-                        ),
+                        Refusal::NativeBridge | Refusal::DomainBridge => {
+                            crate::generation_bound::order_admitted_scores_with(
+                                rows,
+                                |row| row.0,
+                                |actual_source, _, _| {
+                                    assert_eq!(actual_source, source);
+                                    Err(match refusal {
+                                        Refusal::NativeBridge => RecallErrorV1::NativeBoundary,
+                                        Refusal::DomainBridge => RecallErrorV1::Arithmetic,
+                                        Refusal::LastPair => unreachable!(),
+                                    })
+                                },
+                            )
+                        }
                     };
                     assert_eq!(&*rows, before_rows.as_slice());
                     result
@@ -635,7 +650,13 @@ fn population_last_group_reply_refusal_keeps_activation_and_skips_final_order()
                 Ok(())
             },
         );
-        assert_eq!(result, Err(EngramErrorV1::Arithmetic));
+        let expected = match refusal {
+            Refusal::LastPair | Refusal::NativeBridge => {
+                EngramErrorV1::Recall(RecallErrorV1::NativeBoundary)
+            }
+            Refusal::DomainBridge => EngramErrorV1::Arithmetic,
+        };
+        assert_eq!(result, Err(expected));
         assert_eq!(group_calls.get(), EngramPopulationV1::ALL.len());
         assert_eq!(successful_groups.get(), EngramPopulationV1::ALL.len() - 1);
         assert!(!final_called.get());
