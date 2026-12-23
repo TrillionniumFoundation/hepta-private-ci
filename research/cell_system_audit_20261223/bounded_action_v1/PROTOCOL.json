@@ -1,0 +1,104 @@
+{
+  "schema": "hepta.bounded-action.protocol.v1",
+  "status": "restored pre-execution design; no qualification has run",
+  "horizons": [
+    0,
+    1,
+    2
+  ],
+  "base_case_count": 22,
+  "reference_case_count": 25,
+  "prefix_budgets": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    64,
+    256,
+    4096
+  ],
+  "base_masses": [
+    "1",
+    "1/2",
+    "1/17",
+    "1/1152921504606846976"
+  ],
+  "baseline_prefix_calls": 792,
+  "rare_prefix_calls": 27,
+  "zero_prefix_calls": 9,
+  "prefix_calls": 828,
+  "early_stop_epsilons": [
+    "0",
+    "1/100"
+  ],
+  "early_stop_calls": 50,
+  "zero_plan": {
+    "fixture_index": 0,
+    "horizons": [
+      0,
+      1,
+      2
+    ],
+    "budgets": [
+      0,
+      1,
+      4096
+    ]
+  },
+  "storage_plan": {
+    "fixture_index": 0,
+    "horizon": 2,
+    "max_nodes": [
+      1,
+      2,
+      4
+    ],
+    "max_expansions": 4096,
+    "epsilon": "0"
+  },
+  "storage_calls": 3,
+  "epsilon_zero_work_plan": {
+    "fixture_index": 0,
+    "horizon": 0,
+    "cost": "0",
+    "epsilon": "1",
+    "max_expansions": 0,
+    "root_mass": "1"
+  },
+  "epsilon_zero_work_calls": 1,
+  "legal_calls": 882,
+  "max_nodes": 100000,
+  "max_work": 1000000,
+  "bit_checkpoints": 4096,
+  "stage_cap_literal_cases": 1800,
+  "rejections": [
+    "model_type",
+    "belief_type",
+    "memory_type",
+    "scale_contract",
+    "missing_tag",
+    "boolean_horizon",
+    "horizon_above_bound",
+    "payload_out_of_range",
+    "memory_out_of_range",
+    "mass_float",
+    "mass_negative",
+    "epsilon_float",
+    "epsilon_above_one",
+    "discount_above_one",
+    "negative_cost",
+    "negative_expansions",
+    "boolean_expansions",
+    "zero_nodes",
+    "work_exhausted",
+    "computed_bits_exhausted",
+    "stop_flag_type"
+  ],
+  "T_D_E_reads": 0,
+  "new_training": 0,
+  "native_calls": 0,
+  "owner_calls": 0,
+  "speedup_claim": false
+}
