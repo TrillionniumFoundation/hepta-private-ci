@@ -645,6 +645,7 @@ pub struct PreparedAgentdIntelligenceRunV1 {
     candidate_ids: Vec<StableId>,
     run_snapshot: crate::AgentRunSnapshot,
     context_attachment: crate::AgentContextAttachment,
+    prompt_observation: Option<crate::prompt_runtime::PromptContextObservation>,
 }
 
 impl PreparedAgentdIntelligenceRunV1 {
@@ -662,6 +663,9 @@ impl PreparedAgentdIntelligenceRunV1 {
             || envelope.trace_digest.to_string() != run.request_digest
             || self.snapshot.digest().to_string() != run.artifact_set_digest
             || self.snapshot.authority_epoch() != run.authority_epoch
+            || self.prompt_observation.as_ref().is_some_and(|observed| {
+                !observed.matches_prepared(envelope, run.deadline_ms)
+            })
         {
             return None;
         }
@@ -679,6 +683,20 @@ impl PreparedAgentdIntelligenceRunV1 {
             compilation_receipt_digest: envelope.envelope_digest.to_string(),
         };
         (self.context_attachment == expected).then_some((envelope, run.deadline_ms))
+    }
+
+    /// Retained bytes from the same Prompt/Context owner that the canonical
+    /// runner actually consumed. Historical legacy receipts cannot supply this
+    /// capability after preparation has finished.
+    pub(crate) fn original_prompt_observation(
+        &self,
+    ) -> Result<crate::prompt_runtime::PromptContextObservation, crate::AgentdError> {
+        self.original_context_binding().ok_or_else(|| crate::AgentdError::Protocol(
+            "original prepared Prompt/Context identity changed".to_owned(),
+        ))?;
+        self.prompt_observation.clone().ok_or_else(|| crate::AgentdError::Protocol(
+            "canonical physical turn requires its original Prompt/Context observation".to_owned(),
+        ))
     }
 
     #[must_use]
@@ -823,6 +841,8 @@ impl StdError for AgentdIntelligenceLedgerError {}
 mod tests;
 #[cfg(test)]
 pub(crate) use tests::memory_request_fixture::memory_request_invocation_fixture;
+#[cfg(test)]
+pub(crate) use tests::current_memory_prompt_invocation_fixture;
 
 #[cfg(test)]
 #[path = "intelligence_evaluation_tests.rs"]

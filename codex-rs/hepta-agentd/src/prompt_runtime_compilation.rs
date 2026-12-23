@@ -27,6 +27,7 @@ pub struct AgentdCurrentPromptCompilationV1 {
     portfolio: SelectedPromptPortfolioV1,
     observed_unix_ms: u64,
     exercise: PromptExerciseRequestV1,
+    canonical_text_v3: bool,
 }
 
 impl AgentdCurrentPromptCompilationV1 {
@@ -121,6 +122,30 @@ fn registry_view(
 }
 
 impl AgentdPromptPipelineOwner {
+    /// Explicit UTF-8 Context serialization for the real generation-tokenizer
+    /// path. The binary V2 entry remains unchanged. Both paths retain the same
+    /// original registry writer and exercise checks, and neither stages a turn.
+    pub fn compile_current_text_context(
+        &self,
+        portfolio: &SelectedPromptPortfolioV1,
+        exercise_request: &PromptExerciseRequestV1,
+        compilation_request: PromptRegistryCompilationRequestV2,
+        tokenizer: &impl ExactTokenizerV2,
+    ) -> Result<AgentdCurrentPromptCompilationV1, AgentdPromptPipelineError> {
+        let registry = self.registry.lock().map_err(|_| AgentdPromptPipelineError::StatePoisoned)?;
+        let before = registry_view(&registry)?;
+        let compiled = codex_hepta_intelligence::compile_prompt_registry_text_v3(
+            &registry, portfolio, exercise_request, compilation_request, tokenizer,
+        ).map_err(|error| AgentdPromptPipelineError::Compilation(error.to_string()))?;
+        let observation = AgentdCurrentPromptCompilationV1 {
+            incarnation: Arc::downgrade(&self.incarnation), registry: before, compiled,
+            portfolio: portfolio.clone(), observed_unix_ms: exercise_request.now_unix_ms,
+            exercise: exercise_request.clone(), canonical_text_v3: true,
+        };
+        observation.require_registry(registry_view(&registry)?)?;
+        Ok(observation)
+    }
+
     /// Compile the actual selected portfolio against this owner's registry and
     /// exact tokenizer, without staging a turn or invoking a model. The host
     /// retains responsibility for model selection and admission.
@@ -151,6 +176,7 @@ impl AgentdPromptPipelineOwner {
             portfolio: portfolio.clone(),
             observed_unix_ms: exercise_request.now_unix_ms,
             exercise: exercise_request.clone(),
+            canonical_text_v3: false,
         };
         observation.require_registry(registry_view(&registry)?)?;
         Ok(observation)

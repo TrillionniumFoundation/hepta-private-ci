@@ -144,6 +144,56 @@ impl AgentdPublishedObjectiveInputV1<'_> {
             .canonical_context_source(request, observed)
     }
 
+    /// Fix this invocation producer's actual request before canonical
+    /// preparation consumes its Prompt/Context source. The private capability
+    /// retains original bytes, provider labels and publication identity; it
+    /// accepts no claimed digest and cannot be attached to an older Prepared.
+    /// The host must derive these values from its real request composition.
+    pub fn bind_memory_turn_to_current_prompt(
+        &self,
+        prompt: crate::AgentdCurrentPromptContextV1,
+        input: crate::AgentdObjectiveMemoryTurnInputV1,
+        provider_id: String,
+        model: String,
+    ) -> Result<crate::AgentdCurrentPromptContextV1, AgentdPromptPipelineError> {
+        prompt.with_original_memory_turn(
+            self.prompt_owner, self.record, self.publication, input, provider_id, model,
+        )
+    }
+
+    /// Explicit text-profile counterpart for a shared generation tokenizer.
+    /// The existing binary compilation entry remains available independently.
+    pub fn compile_current_prompt_text_for_canonical(
+        &self,
+        request: &codex_hepta_intelligence::CanonicalIntelligenceRunRequestV1,
+        portfolio: &codex_hepta_prompt_optimizer::canonical::SelectedPromptPortfolioV1,
+        exercise: &codex_hepta_prompt_optimizer::canonical::PromptExerciseRequestV1,
+        compilation: codex_hepta_intelligence::PromptRegistryCompilationRequestV2,
+        tokenizer: &impl codex_hepta_context_compiler::ExactTokenizerV2,
+    ) -> Result<crate::AgentdCurrentPromptContextV1, AgentdPromptPipelineError> {
+        let published = &self.record.snapshot;
+        if request.run_id != published.run_id
+            || request.snapshot.objective_digest() != published.objective_digest
+            || request.snapshot.authority_epoch() != published.authority_epoch
+            || request.snapshot.body_generation().get() != published.generation
+        {
+            return Err(AgentdPromptPipelineError::CandidateSource(
+                "prompt text request differs from published RunStart".to_owned(),
+            ));
+        }
+        let observed = self.prompt_owner.compile_current_text_context(
+            portfolio, exercise, compilation, tokenizer,
+        )?;
+        self.prompt_owner.canonical_context_source(request, observed)
+    }
+
+    pub(crate) fn require_memory_turn_prompt(
+        &self,
+        prompt: &crate::AgentdCurrentPromptContextV1,
+    ) -> Result<(), AgentdPromptPipelineError> {
+        prompt.require_original_memory_turn(self.prompt_owner, self.record, self.publication)
+    }
+
     /// Read the registry retained by this submission's actual Agentd owner.
     /// This observes only its current revision, frontiers and snapshot digest.
     /// It does not select or authorize exposing prompt factors for any scope.

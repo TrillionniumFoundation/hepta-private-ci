@@ -12,12 +12,16 @@ use codex_hepta_intelligence::CanonicalStageV1;
 
 use super::*;
 
+#[path = "prompt_runtime_memory_plan.rs"]
+mod memory_plan;
+
 /// Read capability for the same owner's actual portfolio and Context V2 bytes.
 /// There is no public receipt constructor or deserialization path.
 #[derive(Clone)]
 pub struct AgentdCurrentPromptContextV1 {
     owner: Weak<AgentdPromptPipelineOwner>,
     bound: Arc<BoundPromptContext>,
+    memory_turn: Option<Arc<memory_plan::CanonicalMemoryTurnPlan>>,
 }
 
 struct BoundPromptContext {
@@ -27,6 +31,7 @@ struct BoundPromptContext {
     observation: AgentdCurrentPromptCompilationV1,
 }
 
+#[derive(Clone, Debug, Eq, PartialEq)]
 pub(crate) struct PromptContextObservation {
     source: AgentdCurrentPromptContextV1,
     deadline_ms: u64,
@@ -52,11 +57,19 @@ impl AgentdPromptPipelineOwner {
                 objective_digest: request.snapshot.objective_digest(),
                 observation,
             }),
+            memory_turn: None,
         })
     }
 }
 
 impl AgentdCurrentPromptContextV1 {
+    /// Exact historical output of this original Prompt writer. Reading these
+    /// bytes grants no currentness or use authority; staging and final-use
+    /// checks remain mandatory against the retained owner and prepared run.
+    pub fn compilation(&self) -> &PromptRegistryCompiledContextV2 {
+        self.bound.observation.compilation()
+    }
+
     pub(crate) fn observe(
         &self,
         input: &CanonicalPortInputV1,
@@ -149,6 +162,21 @@ impl AgentdCurrentPromptContextV1 {
 }
 
 impl PromptContextObservation {
+    pub(crate) fn matches_prepared(
+        &self,
+        envelope: &codex_hepta_intelligence::IntelligenceHostEnvelopeV1,
+        deadline_ms: u64,
+    ) -> bool {
+        let compiled = self.source.bound.observation.compilation();
+        self.deadline_ms == deadline_ms
+            && envelope.run_id == self.source.bound.run_id
+            && envelope.snapshot_digest == self.source.bound.snapshot_digest
+            && envelope.objective_digest == self.source.bound.objective_digest
+            && envelope.prompt_receipt_digest == compiled.portfolio_receipt_digest
+            && envelope.context_receipt_digest == compiled.delivery_set_digest
+            && !envelope.authority.grants_any()
+    }
+
     pub(crate) fn portfolio_digest(&self) -> Digest32 {
         self.source
             .bound

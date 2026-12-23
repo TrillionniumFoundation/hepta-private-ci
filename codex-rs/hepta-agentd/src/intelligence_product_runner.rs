@@ -372,9 +372,9 @@ impl AgentdIntelligenceProductRunnerV1 {
                             .revalidate()
                             .map_err(AgentdIntelligenceProductError::CurrentUtility)?;
                     }
-                    Ok::<(), AgentdIntelligenceProductError>(())
+                    Ok::<_, AgentdIntelligenceProductError>(prompt_observation)
                 });
-                Self::await_owner_work(deadline, worker).await??;
+                let prompt_observation = Self::await_owner_work(deadline, worker).await??;
                 let mut bytes = b"hepta.agentd.intelligence-dispatch-proposal.v1\0".to_vec();
                 bytes.extend_from_slice(envelope.envelope_digest.as_array());
                 bytes.extend_from_slice(snapshot.revocation_frontier_digest().as_array());
@@ -419,6 +419,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                         candidate_ids,
                         run_snapshot,
                         context_attachment,
+                        prompt_observation,
                     },
                 ))
             }
