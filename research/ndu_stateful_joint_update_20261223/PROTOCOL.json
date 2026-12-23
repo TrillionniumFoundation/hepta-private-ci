@@ -1,0 +1,238 @@
+{
+  "schema": "stateful-one-joint-update-protocol-v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "scope": "One fixed training-side joint proposal, not a general neural optimum or new benchmark.",
+  "contexts": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "evaluation_reads": 0,
+  "initialization": {
+    "checkpoint_sha256": "90fab334794c9dbfae2b1eaf8d64fd97497cd14ca6c615a53686ac18d24b6654",
+    "base": "All original 16 F32 blocks, four flow blocks retained but unused.",
+    "phase": "Original bias_0/U_1/bias_1 F32 words lifted exactly to separate F64 leaf blocks.",
+    "new_U_0": "Four F64 values 1/16",
+    "projection": "44 F64 weights plus scalar bias, all positive zero",
+    "new_random_parameters": 0,
+    "new_model_law_not_old_MLP_head8_law": true
+  },
+  "execution": {
+    "entry": "joint_update.run_joint_update",
+    "arguments": [
+      "model",
+      "body",
+      "projection",
+      "embeddings",
+      "masks",
+      "target_payloads",
+      "original_parts",
+      "prices",
+      "store",
+      "origins"
+    ],
+    "optional": "progress mutable dictionary",
+    "return": "JointProposal(after_parameters tuple22, summary dict, original TargetPanel calibration, original prices); original live model unchanged",
+    "cpu_only": true,
+    "torch_num_threads": 1,
+    "higher_order_autograd": false,
+    "optimizer_calls": 0,
+    "fixed_proposals": 1,
+    "actual_codec_emissions_in_runner": 0
+  },
+  "generation": {
+    "all_8_trees_before_any_loss": true,
+    "per_context": {
+      "states": 9,
+      "heads": 76,
+      "terminals": 73,
+      "edges": 81,
+      "continuations": 8
+    },
+    "full_F64_physical_state": true,
+    "observed_soft_feedback": "Original soft_feedback, distinct from serialized codec observations",
+    "policy": "F64 softmax of original effective F32 logits; pi=1/16+11*p/16; separate from largest remainder count16",
+    "private_targets_actor_conditioning": false
+  },
+  "quality": {
+    "text": "Mean CE over valid target UTF8 bytes followed by one EOS; <=63 original target bytes; no padded-EOS loss",
+    "text_scale": "log(257)",
+    "image_video_target": "uint8/127.5-1",
+    "audio_target": "int16/32768",
+    "audio_codec_rule_unchanged": "emit round(32767*raw), observed feedback /32768",
+    "nontext_loss": "mean((raw_F32_promoted_F64-normalized_target)^2)",
+    "nontext_scale": "mean over all8 targets of zero-raw loss; strictly positive or fail, no epsilon",
+    "q": "exp(-loss/b)",
+    "corrected": "1/4+3*q_correct/4-mean_7_wrong_q/4",
+    "wrong_target_gradient_detached": false,
+    "G": "sum(corrected4)/8 + torch.amin(corrected4)/2",
+    "tie_subgradient": "torch.amin equal split",
+    "globally_smooth_claimed": false,
+    "baseline_retention": "All4 b, all8x4 zero_loss/normalized_zero_loss/zero_q, actual mean zero_q",
+    "baseline_Jensen": "Mean zero normalized loss=1; mean zero_q>=exp(-1), generally not equal.",
+    "semantic_success_metric": false,
+    "pure_advantage_positive_CE_theorem_applies": false
+  },
+  "NDU": {
+    "c": [
+      0,
+      0
+    ],
+    "gamma": [
+      1,
+      1
+    ],
+    "kappa": [
+      1,
+      1
+    ],
+    "continuation_beta": 1,
+    "terminal_beta": 0,
+    "intermediate_rewards": 0,
+    "objective": "Mean of eight conditional root values",
+    "terminal_equivalent_special_case": true,
+    "pooled_CE": "Readonly -log(mean(exp(-V_i))) diagnostic, never selected as objective"
+  },
+  "prices": {
+    "initial": [
+      1,
+      8
+    ],
+    "transition": [
+      1,
+      32
+    ],
+    "emission": [
+      [
+        1,
+        64
+      ],
+      [
+        1,
+        32
+      ],
+      [
+        1,
+        32
+      ],
+      [
+        1,
+        16
+      ]
+    ],
+    "stop": [
+      1,
+      256
+    ],
+    "scope": "Fixed whole-path terminal-equivalent research prices, not measured MAC, runtime, or running cashflow under general gamma/beta."
+  },
+  "comparison": {
+    "same_generated_graph": true,
+    "recursive_gradient_blocks": 18,
+    "native_gradient_blocks": 18,
+    "active_coordinates": 825228,
+    "component": "abs(a-b)<=1e-10+2e-6*max(abs(a),abs(b))",
+    "block_L2": "norm(a-b)<=1e-11+2e-6*max(norm(a),norm(b))",
+    "values": "abs(a-b)<=2e-11+2e-10*max(abs(a),abs(b))",
+    "all_original_arrays_retained_before_gate": true,
+    "zero_gradient_blocks_accepted": true,
+    "finite_intermediate_gradients_required": true,
+    "scope": "Composition consistency, not independent differentiation of the new proxy, physics or codec; not a total rounding-error bound."
+  },
+  "update": {
+    "direction": "Ascent using recursive gradient of mean conditional objective",
+    "global_norm": "F64 per-block square sum, added in fixed 18-block order, then square root",
+    "step": "(1/8)/max(1,global_grad_l2)",
+    "arithmetic": "Separate eager F64 gradient multiplication, F64 addition, clamp, cast to original block dtype",
+    "boxes": {
+      "phase.U_0": 1,
+      "phase.U_1": 1,
+      "projection.weight": 1,
+      "others": 4
+    },
+    "unused_flow_preserved": true,
+    "original_model_mutated": false,
+    "real_arithmetic_step_bound": "<=1/8 before dtype rounding",
+    "actual_word_delta_at_most_1_8_gate": false,
+    "line_search": false,
+    "acceptance_selection": false,
+    "objective_improvement_guaranteed": false
+  },
+  "retention": {
+    "raw_heads_per_context_bytes": 3633408,
+    "largest_binary_file_bytes": 3633408,
+    "single_file_cap": 4194304,
+    "all_parameters_before_and_after": true,
+    "all18_gradients_both": true,
+    "all608_heads_and_recursive_head_gradients": true,
+    "all72_physical_states_and_gradients": true,
+    "all4864_target_losses_q_and_gradients": true,
+    "full_physics_ctx_saved": false,
+    "recursive_backend_internal_tape_saved": false,
+    "native_node_values": "All9 per context reconstructed on same live graph; custom backend exposes root only.",
+    "failure": "Preserve original complete and partial byte files and full exception in external durable wrapper. No auto retry.",
+    "train_before_files": 132,
+    "train_after_files": 69,
+    "total_soft_files": 201,
+    "total_soft_binary_files": 78,
+    "total_soft_binary_layout_files": 78,
+    "total_soft_other_JSON_files": 45,
+    "train_after_binary_bytes": 29246784,
+    "total_soft_binary_bytes": 103043248,
+    "uncompressed_soft_binary_exceeds_native_96MiB": true,
+    "native_transport": "Complete lossless compression plus measured aggregate gate. Oversize retains owned runtime/prefix; no deletion or assumed compression guarantee.",
+    "train_before_binary_files": 54,
+    "train_before_layout_files": 54,
+    "train_before_other_JSON_files": 24,
+    "train_before_binary_bytes": 73796464
+  },
+  "independent_actual": {
+    "required_separate_labels": [
+      "before",
+      "after"
+    ],
+    "contexts": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "raw_quality": "Original exact codec q/G, not normalized proxy",
+    "prices": "Same fixed new prices",
+    "kappa": 1,
+    "pairing": "Full8x8; separate correct-vs-wrong quality and action/fee/depth changes",
+    "policy_tie": "Uniform-p largest-remainder tie may change the extra count under tiny logit changes; report explicitly.",
+    "no_old_complete_PASS_inherited": true
+  },
+  "provider": "No dispatch authorized by this source protocol; complete wrapper/retention/reader must be source-reviewed and separately given GO.",
+  "after_evaluation": {
+    "entry": "joint_evaluate.evaluate_after",
+    "arguments": [
+      "model_after",
+      "body_after",
+      "projection_after",
+      "embeddings",
+      "masks",
+      "proposal",
+      "store"
+    ],
+    "same_panel_object": true,
+    "same_b_and_prices": true,
+    "all8_trees_before_scoring": true,
+    "no_grad": true,
+    "new_updates": 0,
+    "new_gradients": 0,
+    "selection": false,
+    "negative_differences_retained": true,
+    "required_for_whole_run_completion": true
+  }
+}

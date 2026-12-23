@@ -1,0 +1,241 @@
+{
+  "schema": "stateful-joint-output-schema-v1",
+  "format": {
+    "word_order": "Little-endian row-major",
+    "layout_schema": "stateful-joint-binary-arrays-v1",
+    "array_fields": [
+      "name",
+      "shape",
+      "dtype",
+      "offset",
+      "bytes",
+      "sha256",
+      "all_finite"
+    ],
+    "zero_dim_shape": [],
+    "bundle_suffixes": [
+      ".words",
+      ".layout.json"
+    ],
+    "JSON": "Sorted compact JSON, newline, allow_nan=False",
+    "max_single_file_bytes": 4194304,
+    "exception_retention": "Externally owned complete raw failure prefix and full logs"
+  },
+  "parameters": {
+    "prefix": "train/parameters",
+    "names": [
+      "before",
+      "gradient_recursive",
+      "gradient_native",
+      "after"
+    ],
+    "full_blocks": 22,
+    "full_binary_bytes": 3309076,
+    "gradient_blocks": 18,
+    "gradient_binary_bytes": 3301204,
+    "order": "base SHAPES order; body U_0,bias_0,U_1,bias_1; projection.weight,projection.bias",
+    "full_flow_present": true,
+    "gradient_flow_present": false
+  },
+  "contexts": {
+    "order": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "prefixes": [
+      "train/contexts/context_<NN>",
+      "train_after/contexts/context_<NN>"
+    ],
+    "common_files": [
+      "graph.json",
+      "raw_heads.words",
+      "raw_heads.layout.json",
+      "state_arrays.words",
+      "state_arrays.layout.json",
+      "scored_graph.json",
+      "scored_arrays.words",
+      "scored_arrays.layout.json"
+    ],
+    "before_only_files": [
+      "grad_raw_heads.words",
+      "grad_raw_heads.layout.json",
+      "grad_intermediates.words",
+      "grad_intermediates.layout.json",
+      "grad_feedback_partials.words",
+      "grad_feedback_partials.layout.json"
+    ],
+    "raw_heads": {
+      "arrays": 76,
+      "modalities_each": 19,
+      "dtype": "<f4",
+      "shapes": [
+        [
+          64,
+          257
+        ],
+        [
+          3072
+        ],
+        [
+          16000
+        ],
+        [
+          12288
+        ]
+      ],
+      "bytes": 3633408
+    },
+    "state_arrays": {
+      "bytes": 5992,
+      "arrays": 51,
+      "fields": [
+        "<node>/physical F64[1,2,4,2] x9",
+        "<node>/readout32 F32[16] x9",
+        "<node>/floor_logit F64[5] x9",
+        "step_i/features F64[44] x8",
+        "step_i/held F64[1,1] x8",
+        "step_i/observed_feedback F64[16] x8"
+      ]
+    },
+    "scored_arrays": {
+      "bytes": 16448,
+      "dtype": "<f8",
+      "fields": {
+        "loss": [
+          76,
+          8
+        ],
+        "q": [
+          76,
+          8
+        ],
+        "corrected": [
+          76
+        ],
+        "terminal_utilities": [
+          73
+        ],
+        "terminal_charges": [
+          73
+        ],
+        "terminal_rewards": [
+          73
+        ],
+        "recursive_parameters": [
+          315
+        ],
+        "recursive_root_value": [],
+        "root": [],
+        "node_values": [
+          9
+        ],
+        "log_mass": [
+          73
+        ],
+        "physical_mass": [
+          73
+        ],
+        "terminal_risk_mass": [
+          73
+        ]
+      },
+      "node_values_scope": "Native on same live graph, ordered like graph.states; recursive root separate"
+    },
+    "grad_intermediates": {
+      "bytes": 18424,
+      "dtype": "<f8",
+      "arrays": 410,
+      "fields": [
+        "physical9",
+        "floor_logit9",
+        "features8",
+        "held8",
+        "loss76",
+        "q76",
+        "corrected76",
+        "terminal utility73",
+        "terminal reward73",
+        "recursive_parameters1",
+        "recursive_root_value1"
+      ]
+    },
+    "grad_feedback_partials": {
+      "bytes": 1024,
+      "dtype": "<f8",
+      "arrays": 8,
+      "derivation": "Retained feature cotangent[21:37], not independent differentiation of serialized codec"
+    }
+  },
+  "targets": {
+    "metadata": "train/targets/METADATA.json",
+    "bundle": "train/targets/normalized",
+    "bytes": 2007840,
+    "arrays": 16,
+    "fields": [
+      "normalized_mode_1 [8,3072]",
+      "normalized_mode_2 [8,16000]",
+      "normalized_mode_3 [8,12288]",
+      "scales [4]",
+      "zero_loss_m [8] x4",
+      "zero_normalized_loss_m [8] x4",
+      "zero_q_m [8] x4"
+    ],
+    "dtype": "<f8",
+    "same_object_reused_after": true
+  },
+  "before_global_files": [
+    "train/INPUT_BINDINGS.json",
+    "train/input_arrays.words",
+    "train/input_arrays.layout.json",
+    "train/GENERATION_COMPLETE.json",
+    "train/targets/METADATA.json",
+    "train/targets/normalized.words",
+    "train/targets/normalized.layout.json",
+    "train/OBJECTIVES.json",
+    "train/COMPARISON.json",
+    "train/PROPOSAL.json",
+    "train/IDENTITIES_AFTER.json",
+    "train/SUMMARY.json"
+  ],
+  "after_global_files": [
+    "train_after/INPUT_BINDINGS.json",
+    "train_after/GENERATION_COMPLETE.json",
+    "train_after/OBJECTIVES.json",
+    "train_after/IDENTITIES_AFTER.json",
+    "train_after/SUMMARY.json"
+  ],
+  "counts": {
+    "before": 132,
+    "after": 69,
+    "total": 201,
+    "binary": 78,
+    "layout": 78,
+    "other_json": 45
+  },
+  "binary_bytes": {
+    "before": 73796464,
+    "after": 29246784,
+    "total": 103043248
+  },
+  "actual_external": {
+    "prefix": "actual/{before,after}/context_<08..15>",
+    "producer_commit": "cd166db8a1c78668a035a2f52241d38a07f0a806",
+    "score_semantics": "Original codec q/G under same new prices, kappa1; separate 2x5x8x8 raw pairing cells and complete 9344 leaf-target evaluations",
+    "not_in_soft_file_count": true,
+    "reader_and_aggregate_source_owned_by_repo_agent": true
+  },
+  "limits": {
+    "metadata_bytes_not_in_binary_sum": true,
+    "actual_source_inputs_logs_not_in_binary_sum": true,
+    "uncompressed_96MiB_fit": false,
+    "all_binary_files_below4MiB": true,
+    "complete_transport_required": true,
+    "oversize": "HOLD, retain every original and prefix, do not truncate"
+  }
+}
