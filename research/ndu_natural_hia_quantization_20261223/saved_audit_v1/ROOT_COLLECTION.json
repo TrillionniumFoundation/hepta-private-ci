@@ -1,0 +1,218 @@
+{
+  "schema": "root-integer-quantization-collection-v1",
+  "original_qualification": {
+    "job_id": "1a2a44a146e-d253-1512d",
+    "exit_code": 0,
+    "archive_sha256": "bba4b947ac698889f5cf0a3917f004ecbb62cbdf371f77542c9d529ec0a32b92",
+    "case_groups": 12,
+    "observations": 74,
+    "expected_rejections": 29
+  },
+  "independent_audit": {
+    "arithmetic": {
+      "all_saved_numeric_fields_exact": true,
+      "distinct_rank_laws": 11,
+      "groups": 12,
+      "horizon_boundary_rows": 24,
+      "rank_points": 1376,
+      "rejection_semantics": "Invalid domains independently checked; exceptions are original traces.",
+      "rejections": 29,
+      "rows": 74,
+      "transcendentals_or_candidate_or_model_executed": false
+    },
+    "audit_source_sha256": "4aac2f689cf50bfee770b98b451ef9863e4213ee8d0c824c8ff710b2492af803",
+    "complete_retention_terminal_required": true,
+    "historical_fsync_and_original_rejection_control_flow_reenacted": false,
+    "independent_audit_native": {
+      "exit_code": 0,
+      "job_id": "1a2a4655054-d253-15400",
+      "stderr_bytes": 0,
+      "stdout_bytes": 913
+    },
+    "original_members": 174,
+    "original_qualification_archive": {
+      "bytes": 94485,
+      "sha256": "bba4b947ac698889f5cf0a3917f004ecbb62cbdf371f77542c9d529ec0a32b92"
+    },
+    "original_qualification_native": {
+      "exit_code": 0,
+      "job_id": "1a2a44a146e-d253-1512d",
+      "native_process_reexecuted": false,
+      "provider_read_records_preserved": true,
+      "stderr_bytes": 0,
+      "stdout_bytes": 952
+    },
+    "original_raw_bytes": 237304,
+    "passed": true,
+    "schema": "independent-integer-policy-qualification-summary-v1",
+    "scope": [
+      "No producer candidate, qualification, model, RNG, LP, HIA or training executed.",
+      "All numeric observations independently checked by exact rational identities.",
+      "29 exception traces and historical source-stat/fsync records are not reexecuted.",
+      "Fixed-kernel, common-STOP and conditionally uniform-rank assumptions remain external.",
+      "Authored after original PASS was known; this is not a pre-outcome scientific freeze."
+    ],
+    "source_files": 9
+  },
+  "whole_archive_read": {
+    "all_member_crc_and_sha_read": true,
+    "archive": {
+      "bytes": 523701,
+      "sha256": "014f29692b7e22911e05266bdbea12a9958c8011bffbcff5a6e900c8af18c387"
+    },
+    "members": 285,
+    "raw_bytes": 1071540,
+    "selected_members": {
+      "AUDIT_OUTPUT_MANIFEST.private.json": {
+        "bytes": 84965,
+        "sha256": "7c075ea151e455b8e3fc0136ed1b53ae24bd787253c5fe080e111a9796b45c10"
+      },
+      "AUDIT_TERMINAL.private.json": {
+        "bytes": 870,
+        "sha256": "ec87c9ad648578645f0c4dac79db8fa9dacb1e609f8969502f8565e9d8c325e1"
+      },
+      "COMPLETE_RETENTION_MANIFEST.private.json": {
+        "bytes": 39613,
+        "sha256": "00afe8434d1b3cb179874842f19664cf79db605fc20d922b1f88f1537c1501d8"
+      },
+      "PREEXECUTION_SOURCE_MANIFEST.original.json": {
+        "bytes": 928,
+        "sha256": "19294f487a0da8957c4b112efef6eefb61742d1045161c7b3bb3d1ab6ba81bd9"
+      },
+      "PUBLIC_SUMMARY.json": {
+        "bytes": 1520,
+        "sha256": "57f7fc6bc65ef4defed2e1f3625e77c55598cf86af547a9213b119e8650f9d7b"
+      },
+      "RETENTION_SOURCE.original.py": {
+        "bytes": 6597,
+        "sha256": "f8ca97b087e5e98f16e1ee09aad6cf607c624fc91dd5073dcc4a157891cc4d0f"
+      },
+      "audit_source/QUANT_NATIVE_LOG_TOOL_ORIGINAL.v1.json": {
+        "bytes": 3241,
+        "sha256": "f8e61e57113cb945d3d37e86d639a639d7dcd32f95711c3f20a3b3bb777faaf9"
+      },
+      "audit_source/QUANT_NATIVE_STATUS_TOOL_ORIGINAL.v1.json": {
+        "bytes": 730,
+        "sha256": "7a81d539bc13fa608771dd178ebc072730bfa81c72b7ed1c76038ae76ebccd05"
+      },
+      "audit_source/QUANT_SAVED_AUDIT.v1.py": {
+        "bytes": 15601,
+        "sha256": "4aac2f689cf50bfee770b98b451ef9863e4213ee8d0c824c8ff710b2492af803"
+      },
+      "audit_source/QUANT_SAVED_AUDIT_IO.v1.py": {
+        "bytes": 9056,
+        "sha256": "a71c113adb0ae2f58b71161875bc436c69d50fa055193dbe3c2efbfbe3567d9c"
+      },
+      "audit_source/QUANT_SAVED_AUDIT_MATH.v1.py": {
+        "bytes": 13211,
+        "sha256": "b633aa6821dc2063201c730e66f53b796b2a615ea274e35f5421e44a06e3d25a"
+      },
+      "audit_source/QUANT_SAVED_AUDIT_PROTOCOL.v1.json": {
+        "bytes": 1265,
+        "sha256": "941a029ea04d9749c9386bcd902b7d721231a1dff9e29e8f3089260723115855"
+      },
+      "original_archive/TERMINAL.json": {
+        "bytes": 910,
+        "sha256": "e8c7bc53cd89b16849b9b13531e0d24a584d6ab251e98523caf9f773b5b76f47"
+      },
+      "original_members/OUTPUT_MANIFEST.json": {
+        "bytes": 53212,
+        "sha256": "328e536cf9a24e79f4cb7e8b333eba5b0a8309e6844796093009469671c454d5"
+      },
+      "original_members/SOURCE_IDENTITIES_AFTER.json": {
+        "bytes": 1734,
+        "sha256": "7180a559ec99c743d34a0dfb98d8948c7732a656e29b52bcf98edf902bcd6ab1"
+      },
+      "original_members/SOURCE_IDENTITIES_BEFORE.json": {
+        "bytes": 1734,
+        "sha256": "7180a559ec99c743d34a0dfb98d8948c7732a656e29b52bcf98edf902bcd6ab1"
+      },
+      "original_members/source/DERIVATION_ZH.md": {
+        "bytes": 13291,
+        "sha256": "673c2e4ca01cd301e93db42858384f4338b59bb5ad7d2b3407a96065ee5929ff"
+      },
+      "original_members/source/DISPLAY_TABLE.json": {
+        "bytes": 2370,
+        "sha256": "fee5f37a93e2424bea577cd36b7cf832cf39907f8b7c0769ec0c65789012f2bb"
+      },
+      "original_members/source/QUALIFICATION_PROTOCOL.json": {
+        "bytes": 6955,
+        "sha256": "0cda4898665646ae5cac849bbb3252262967ffd3bb20cc72dd2154a451881109"
+      },
+      "original_members/source/RUNNER_PROTOCOL.json": {
+        "bytes": 3536,
+        "sha256": "e8034592ddcf1462917f3ee835d1db8c5421012430fc730baf36d80574d6bc26"
+      },
+      "original_members/source/RUNNER_SOURCE_MANIFEST.json": {
+        "bytes": 1440,
+        "sha256": "a78642645effd3185b971fb8dc3aa9b9b033b44f486bf6e7916be8c9f1e34f43"
+      },
+      "original_members/source/SOURCE_MANIFEST.json": {
+        "bytes": 790,
+        "sha256": "b5f856430ffbe253da5530ea499ddad1820463833792ce02b33fd38b86ca94f2"
+      },
+      "original_members/source/integer_policy.py": {
+        "bytes": 3948,
+        "sha256": "090c0cc804cf423e6b55f9022e46814a0807093b316bc63c6f8a4331ff3b0f98"
+      },
+      "original_members/source/qualify_integer_policy.py": {
+        "bytes": 15762,
+        "sha256": "f759443486c9085cda6308f0b6d4fcac4c89ea34edde1fdbad436c77fbe93dd0"
+      },
+      "original_members/source/quantization_cases.py": {
+        "bytes": 9000,
+        "sha256": "bbfb77bf0955c1c5c882de3676543913a130f50f34f901ff0c7bd9b7052e4b96"
+      }
+    }
+  },
+  "native_process": {
+    "at_unix_ms": 1798054716766,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2a469a33d-d253-15481",
+    "launch_nonce": "9a8a296cd781ff56d8921dc4500afea4",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 3706,
+        "stored": 3706
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "root_review": {
+    "read_full_three_audit_modules": true,
+    "original_candidate_not_imported": true,
+    "posthoc_auditor_disclosed": true,
+    "source_files_each_below_500_lines": true,
+    "missing_global_claims": [
+      "varying physical kernels",
+      "unknown-input generalization",
+      "uniform independent rank source",
+      "native HIA execution",
+      "continuous solver optimization"
+    ]
+  }
+}
