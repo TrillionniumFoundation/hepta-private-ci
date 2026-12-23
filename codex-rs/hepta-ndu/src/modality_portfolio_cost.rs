@@ -227,3 +227,6 @@ impl SessionV1 {
     }
 }
 
+#[cfg(test)]
+#[path = "modality_portfolio_cost_tests.rs"]
+mod tests;

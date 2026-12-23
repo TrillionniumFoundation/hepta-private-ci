@@ -215,3 +215,144 @@ fn bounded_and_unfinished_protocols_fail() {
         Some(io::ErrorKind::UnexpectedEof)
     );
 }
+
+#[test]
+fn cost_wire_roundtrip_preserves_unknown_and_rejects_duplicate_choose() -> Result<(), PortfolioError>
+{
+    let mut current = None;
+    apply(&mut current, &init(/*sid*/ 7, "ADAPTIVE", "-"))?;
+    apply(
+        &mut current,
+        &choose(/*version*/ 0, INITIAL, [0.0, 0.0, 0.0, 1.0, 0.0]),
+    )?;
+    apply(&mut current, "MP1\tUNKNOWN\t7\t1")?;
+    let unknown = current.clone();
+    apply(&mut current, "MP1\tUNKNOWN\t7\t1")?;
+    assert_eq!(current, unknown);
+    let costs = apply(&mut current, "MP1\tCOSTS\t7\t1")?;
+    assert!(costs.ends_with("\t3584\t0\t0\t8704\t338944"));
+    assert_eq!(apply(&mut current, "MP1\tCOSTS\t7\t1")?, costs);
+    let saved = apply(&mut current, "MP1\tCHECKPOINT\t7\t1")?;
+    assert_eq!(saved.split('\t').count(), 24);
+    let restore = format!(
+        "MP1\tRESTORE\t{}",
+        saved.split('\t').skip(3).collect::<Vec<_>>().join("\t")
+    );
+    let mut recovered = None;
+    apply(&mut recovered, &init(/*sid*/ 7, "ADAPTIVE", "-"))?;
+    apply(&mut recovered, &restore)?;
+    assert_eq!(recovered, current);
+    assert_eq!(
+        apply(&mut recovered, &choose(/*version*/ 1, INITIAL, [0.0; 5])),
+        Err(PortfolioError::PendingExecution)
+    );
+    let hashes = ["11", "22", "33", "44"].map(|s| s.repeat(32)).join("\t");
+    apply(
+        &mut recovered,
+        &format!("MP1\tREFINED\t7\t1\tREFINE_image\t{hashes}"),
+    )?;
+    assert!(apply(&mut recovered, "MP1\tCOSTS\t7\t1")?.ends_with("\t3584\t8704\t0\t0\t338944"));
+    let before = recovered.clone();
+    assert_eq!(
+        apply(&mut recovered, &restore),
+        Err(PortfolioError::RecoveryRequiresFreshSession)
+    );
+    assert_eq!(recovered, before);
+    Ok(())
+}
+
+#[test]
+fn unknown_eof_is_not_success_and_paid_stop_survives_restart()
+-> Result<(), Box<dyn std::error::Error>> {
+    let input = [
+        init(/*sid*/ 7, "CLEAN", "-"),
+        choose(/*version*/ 0, INITIAL, [1.0, 0.0, 0.0, 0.0, 0.0]),
+        "MP1\tUNKNOWN\t7\t1".to_owned(),
+        "MP1\tCHECKPOINT\t7\t1".to_owned(),
+    ]
+    .join("\n")
+        + "\n";
+    let mut output = Vec::new();
+    assert_eq!(
+        run(Cursor::new(input), &mut output).err().map(|e| e.kind()),
+        Some(io::ErrorKind::UnexpectedEof)
+    );
+    let text = String::from_utf8(output)?;
+    let checkpoint = text.lines().last().ok_or("missing checkpoint")?;
+    let restore = format!(
+        "MP1\tRESTORE\t{}",
+        checkpoint
+            .split('\t')
+            .skip(3)
+            .collect::<Vec<_>>()
+            .join("\t")
+    );
+    let outputs = format!(
+        "text\t{}\taudio\t{}\timage\t{}\tvideo\t{}",
+        "aa".repeat(32),
+        "bb".repeat(32),
+        "cc".repeat(32),
+        "dd".repeat(32)
+    );
+    let input = [
+        init(/*sid*/ 7, "CLEAN", "-"),
+        restore,
+        "MP1\tCOSTS\t7\t1".to_owned(),
+        format!("MP1\tEMITTED\t7\t1\t{INITIAL}\t{outputs}"),
+        "MP1\tCOSTS\t7\t1".to_owned(),
+    ]
+    .join("\n")
+        + "\n";
+    let mut output = Vec::new();
+    run(Cursor::new(input), &mut output)?;
+    let text = String::from_utf8(output)?;
+    let rows = text.lines().collect::<Vec<_>>();
+    assert!(rows[2].ends_with("\t3584\t0\t0\t330240\t17408"));
+    assert!(rows[4].ends_with("\t3584\t330240\t0\t0\t17408"));
+    assert!(rows[4].contains("\tsealed\t"));
+    Ok(())
+}
+
+#[test]
+fn malformed_and_stale_recovery_wire_never_mutates_owner() -> Result<(), PortfolioError> {
+    let mut current = None;
+    apply(&mut current, &init(/*sid*/ 7, "ADAPTIVE", "-"))?;
+    apply(
+        &mut current,
+        &choose(/*version*/ 0, INITIAL, [0.0, 1.0, 0.0, 0.0, 0.0]),
+    )?;
+    let saved = apply(&mut current, "MP1\tCHECKPOINT\t7\t1")?;
+    let restore = format!(
+        "MP1\tRESTORE\t{}",
+        saved.split('\t').skip(3).collect::<Vec<_>>().join("\t")
+    );
+    for (field, replacement, error) in [
+        (22, "done", PortfolioError::InvalidProtocol),
+        (13, "EMIT", PortfolioError::InvalidProtocol),
+        (18, "bad-digest", PortfolioError::InvalidProtocol),
+        (3, "2", PortfolioError::RecoveryPinMismatch),
+    ] {
+        let mut fields = restore.split('\t').collect::<Vec<_>>();
+        fields[field] = replacement;
+        let mut fresh = None;
+        apply(&mut fresh, &init(/*sid*/ 7, "ADAPTIVE", "-"))?;
+        let before = fresh.clone();
+        assert_eq!(command(&mut fresh, &fields), Err(error));
+        assert_eq!(fresh, before);
+    }
+    let before = current.clone();
+    assert_eq!(
+        apply(&mut current, "MP1\tCOSTS\t7\t0"),
+        Err(PortfolioError::SnapshotMismatch)
+    );
+    assert_eq!(
+        apply(&mut current, "MP1\tUNKNOWN\t7\t0"),
+        Err(PortfolioError::SnapshotMismatch)
+    );
+    assert_eq!(
+        apply(&mut current, "MP1\tRESTORE"),
+        Err(PortfolioError::InvalidProtocol)
+    );
+    assert_eq!(current, before);
+    Ok(())
+}
