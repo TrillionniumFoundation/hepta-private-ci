@@ -1,0 +1,137 @@
+{
+  "archive": {
+    "bytes": 956089,
+    "git_blob_sha1": "3ef8109e903038848d050b466ae53338b33c06b7",
+    "sha256": "e9e60b887d892a6dc7864f3a14dd15476aec01449a9088f745775e6183d652dd"
+  },
+  "archive_members": 368,
+  "child_exit": 0,
+  "child_members": 230,
+  "child_terminal": {
+    "actual_native_exit0_required": true,
+    "content": {
+      "bytes": 785,
+      "name": "QUALIFICATION_CONTENT.json",
+      "sha256": "dfe5fbbf205555a04f7f8eb7c22e382333cd7a76c46062beea18dd6941b54682"
+    },
+    "failure_override_must_be_absent": "FINALIZATION_FAILURE.json",
+    "finalization_complete": true,
+    "manifest": {
+      "bytes": 34892,
+      "name": "OUTPUT_MANIFEST.json",
+      "sha256": "1290d81f4e05f3d4518d1555d2ce466d24b1b2b841ca335a785962d06bc845d8"
+    },
+    "passed": true,
+    "schema": "a16-constrained-LP-qualification-terminal-v1",
+    "source_manifest_sha256": "b987f3119531de3bd367c521a052a15241ef7a47f3a80f96c777aecf843b2ba5"
+  },
+  "completion_check": {
+    "bytes": 1630819,
+    "cases": 10,
+    "completion_evidence_not_independent_mathematical_reproof": true,
+    "endpoint_results": {
+      "conflicting_globals_farkas/lower": "infeasible",
+      "conflicting_globals_farkas/upper": "infeasible",
+      "globally_coupled_noncount16_optimum/lower": "optimal",
+      "globally_coupled_noncount16_optimum/upper": "optimal",
+      "positive_stop_hard_completion_infeasible/lower": "infeasible",
+      "positive_stop_hard_completion_infeasible/upper": "infeasible",
+      "resource_limit_is_not_proof/lower": "resource_limit",
+      "resource_limit_is_not_proof/upper": "resource_limit",
+      "unconstrained_floor_vertex_count16/lower": "optimal",
+      "unconstrained_floor_vertex_count16/upper": "optimal"
+    },
+    "expected_rejections": 18,
+    "files": 230,
+    "logical_source_records": 117,
+    "optimizer_or_probability_arithmetic_reexecuted_by_outer": false,
+    "original_cases_tableaux_and_witnesses_preserved": true,
+    "passed": true,
+    "physical_source_files": 114,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 560,
+      "sha256": "f8844f655e53288a59524a694985c49653594feed6b4c30eb5312354b512cd26"
+    },
+    "terminal": {
+      "bytes": 560,
+      "sha256": "f8844f655e53288a59524a694985c49653594feed6b4c30eb5312354b512cd26"
+    }
+  },
+  "four_source_before_after_maps_identical": true,
+  "full_CRC_SHA_namespace_current_raw_verified": true,
+  "groups": 10,
+  "independent_optimality_reproof": false,
+  "native_exit": 0,
+  "passed": true,
+  "qualification_content": {
+    "all_cases_passed": true,
+    "completed_cases": [
+      "shared_public_child_path_mass",
+      "globally_coupled_noncount16_optimum",
+      "conflicting_globals_farkas",
+      "positive_stop_hard_completion_infeasible",
+      "unconstrained_floor_vertex_count16",
+      "resource_limit_is_not_proof",
+      "seal_actor_and_type_rejections",
+      "complete_matrix_binding_rejections",
+      "witness_and_flow_mutation_rejections",
+      "positive_lower_and_epsilon_width"
+    ],
+    "elapsed_nanoseconds_before_finalization": 1036678647,
+    "failures": [],
+    "finalization_pending": true,
+    "model_training_codec_or_rng_executed": false,
+    "passed": false,
+    "preexecution_commit": "89a3759591ad7d8516a66223c1e7bd3c59fbcb56",
+    "real_graphs_solved": 0,
+    "schema": "a16-constrained-LP-synthetic-content-v1",
+    "source_manifest_sha256": "b987f3119531de3bd367c521a052a15241ef7a47f3a80f96c777aecf843b2ba5"
+  },
+  "raw_bytes": 2869170,
+  "schema": "LP-original-root-collection-v1",
+  "solver_or_qualification_rerun": false,
+  "terminal": {
+    "ML_bank_training_codec_or_RNG_executed": false,
+    "actual_graphs_executed": false,
+    "actual_native_outer_exit0_required": true,
+    "archive": {
+      "archive": {
+        "bytes": 956089,
+        "name": "QUALIFICATION_ORIGINALS.private.zip",
+        "sha256": "e9e60b887d892a6dc7864f3a14dd15476aec01449a9088f745775e6183d652dd"
+      },
+      "archive_fd_fsync_completed": true,
+      "complete_CRC_and_every_member_SHA_checked": true,
+      "entire_final_raw_namespace_reenumerated": true,
+      "files": 368,
+      "input_directory_originals_retained": true,
+      "manifest": {
+        "bytes": 60026,
+        "name": "CONTROL_FILE_MANIFEST.json",
+        "sha256": "5432bc4737bd93704ca8b569c9cea720f60ea94913fd18f9e0d00506ebc24a40"
+      },
+      "native_outer_process_logs_retained_separately": true,
+      "raw_bytes": 2869170
+    },
+    "archive_phase_nanoseconds": 165765396,
+    "automatic_retry": false,
+    "child_real_exit_code": 0,
+    "completed_cases": 10,
+    "control_manifest_sha256": "ba6e9364067452140920f49ba1f70c836f38cb784154f64611f83dc4c0f98a6f",
+    "finalization_complete": true,
+    "hold_runtime": false,
+    "no_failure_override": "FINALIZATION_FAILURE.private.json",
+    "optimizer_not_reexecuted_for_outer_completion": true,
+    "outer_elapsed_nanoseconds_through_archive": 1652745788,
+    "passed": true,
+    "preexecution_commit": "89a3759591ad7d8516a66223c1e7bd3c59fbcb56",
+    "process_absence_established": true,
+    "retained_child_files": 230,
+    "schema": "a16-constrained-LP-once-control-terminal-v1",
+    "source_manifest_sha256": "b987f3119531de3bd367c521a052a15241ef7a47f3a80f96c777aecf843b2ba5"
+  }
+}

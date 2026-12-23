@@ -1,0 +1,90 @@
+{
+  "schema": "independent-math-read-native-original-tools-v1",
+  "stage_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"-c\",\n      \"import ast,hashlib,json,os\\nfrom pathlib import Path\\nb=Path(\\\"/home/qian-qi/.local/state/hepta-output-portfolio-54bd\\\")\\np=b/\\\"content_pairing_source_drafts_v1/LP_SAVED_MATH_READ_SOURCE.v1.private.json\\\"\\nraw=p.read_bytes()\\nassert hashlib.sha256(raw).hexdigest()==\\\"91953cb3f238953b3b5a173c4c5816f65ba6f70680282b797365216fea7e0cd5\\\"\\ndata=json.loads(raw);out=b/\\\"lp_saved_math_read_review_v1_source\\\"\\nos.umask(0o077);out.mkdir()\\nids={}\\nfor name,text in data[\\\"files\\\"].items():\\n assert name in (\\\"lp_read_audit_main.py\\\",\\\"lp_read_audit_arithmetic.py\\\",\\\"lp_read_audit_flow.py\\\")\\n ast.parse(text)\\n word=text.encode()\\n with (out/name).open(\\\"xb\\\") as f:f.write(word);f.flush();os.fsync(f.fileno())\\n assert (out/name).read_bytes()==word\\n ids[name]={\\\"bytes\\\":len(word),\\\"sha256\\\":hashlib.sha256(word).hexdigest(),\\\"git_blob_sha1\\\":hashlib.sha1(b\\\"blob \\\"+str(len(word)).encode()+b\\\"\\\\0\\\"+word).hexdigest()}\\n(out/\\\"SOURCE_PREFLIGHT.json\\\").write_text(json.dumps({\\\"files\\\":ids,\\\"AST_only\\\":True,\\\"candidate_imported\\\":False},sort_keys=True)+\\\"\\\\n\\\")\\nprint(json.dumps(ids,sort_keys=True))\\n\"\n    ],\n    \"created_unix_ms\": 1798058072968,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2a49cdb88-d253-15a93\",\n    \"idempotency_key\": \"lp-saved-math-read-source-stage-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a49cdb88-d253-15a93\",\n    \"request_digest\": \"127fb344780cf9a536801211ff7cca3f4831a6af630be77dadffbd90b488df68\",\n    \"request_fingerprint\": 1332981121378220453,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a49cdb88-d253-15a93\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a49cdb88-d253-15a93\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "stage_outcome": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"at_unix_ms\": 1798058073585,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2a49cdb88-d253-15a93\",\n  \"launch_nonce\": \"58ed8c8fbf00319fb1ff07b10db83183\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 551,\n      \"stored\": 551\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a49cdb88-d253-15a93\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226c705f726561645f61756469745f61726974686d657469632e7079223a207b226279746573223a20373931362c20226769745f626c6f625f73686131223a202239353062333638336163326563653964376466303236313964383166326363656432343161393638222c2022736861323536223a202234626333633466363237366164336534383339323165346333343764663965656239323965356564306534343038366166656564353938363331666131373230227d2c20226c705f726561645f61756469745f666c6f772e7079223a207b226279746573223a20343331322c20226769745f626c6f625f73686131223a202236393131356136383437613634323730356339383739323339333162383761343130623864663035222c2022736861323536223a202230643664393334353430633132363933303762303838643834333933323265323665643738386637313663303539633631336338336533386235663539323064227d2c20226c705f726561645f61756469745f6d61696e2e7079223a207b226279746573223a2031323030382c20226769745f626c6f625f73686131223a202262383165666231353562306632323663623734633365363463663863323036303434643437376432222c2022736861323536223a202233633162653039306530376164333033623539633234353862333134373038346135376463643431666361396433626335656130633466383065633662653730227d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 551,\n    \"offset\": 0,\n    \"size\": 551,\n    \"text\": \"{\\\"lp_read_audit_arithmetic.py\\\": {\\\"bytes\\\": 7916, \\\"git_blob_sha1\\\": \\\"950b3683ac2ece9d7df02619d81f2cced241a968\\\", \\\"sha256\\\": \\\"4bc3c4f6276ad3e483921e4c347df9eeb929e5ed0e44086afeed598631fa1720\\\"}, \\\"lp_read_audit_flow.py\\\": {\\\"bytes\\\": 4312, \\\"git_blob_sha1\\\": \\\"69115a6847a642705c987923931b87a410b8df05\\\", \\\"sha256\\\": \\\"0d6d934540c1269307b088d8439322e26ed788f716c059c613c83e38b5f5920d\\\"}, \\\"lp_read_audit_main.py\\\": {\\\"bytes\\\": 12008, \\\"git_blob_sha1\\\": \\\"b81efb155b0f226cb74c3e64cf8c206044d477d2\\\", \\\"sha256\\\": \\\"3c1be090e07ad303b59c2458b3147084a57dcd41fca9d3bc5ea0c4f80ec6be70\\\"}}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ],
+  "read_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"/home/qian-qi/.local/state/hepta-output-portfolio-54bd/lp_saved_math_read_review_v1_source/lp_read_audit_main.py\",\n      \"--archive\",\n      \"/home/qian-qi/.local/state/hepta-output-portfolio-54bd/a16_constrained_lp_qualification_first_b987_v1/QUALIFICATION_ORIGINALS.private.zip\",\n      \"--output\",\n      \"/home/qian-qi/.local/state/hepta-output-portfolio-54bd/lp_saved_math_read_review_first_v1\"\n    ],\n    \"created_unix_ms\": 1798058080360,\n    \"cwd\": null,\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a2a49cf868-d253-15a95\",\n    \"idempotency_key\": \"lp-saved-original-mathematical-read-first-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a49cf868-d253-15a95\",\n    \"request_digest\": \"e40d72f5ba725f6d20941656539bb1d16db470c3431a41de562d99dc973f7860\",\n    \"request_fingerprint\": 16432917015065419629,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a49cf868-d253-15a95\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a49cf868-d253-15a95\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "read_status": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"at_unix_ms\": 1798058084120,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2a49cf868-d253-15a95\",\n  \"launch_nonce\": \"54226b4d07459244152fae7d3db3c0b3\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 95,\n      \"stored\": 95\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "read_output": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a49cf868-d253-15a95\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22636173655f66696c6573223a203130372c20226661696c757265223a206e756c6c2c202267726f757073223a2031302c2022706173736564223a20747275652c2022736f6c7665725f72656578656375746564223a2066616c73657d0a\",\n    \"eof\": true,\n    \"next_offset\": 95,\n    \"offset\": 0,\n    \"size\": 95,\n    \"text\": \"{\\\"case_files\\\": 107, \\\"failure\\\": null, \\\"groups\\\": 10, \\\"passed\\\": true, \\\"solver_reexecuted\\\": false}\\n\"\n  }\n}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/.local/state/hepta-output-portfolio-54bd/lp_saved_math_read_review_first_v1/MATHEMATICAL_READ_REVIEW.private.json\",\"sha256\":\"781e76804c2a67a4ccfb12aa96c98f13db2a75e6a7997b68fe85328c49f610fb\",\"size\":51343,\"version\":\"66306:29671467:51343:1798058084064336184:1798058084064336184\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ],
+  "stage_script": "import ast,hashlib,json,os\nfrom pathlib import Path\nb=Path(\"/home/qian-qi/.local/state/hepta-output-portfolio-54bd\")\np=b/\"content_pairing_source_drafts_v1/LP_SAVED_MATH_READ_SOURCE.v1.private.json\"\nraw=p.read_bytes()\nassert hashlib.sha256(raw).hexdigest()==\"91953cb3f238953b3b5a173c4c5816f65ba6f70680282b797365216fea7e0cd5\"\ndata=json.loads(raw);out=b/\"lp_saved_math_read_review_v1_source\"\nos.umask(0o077);out.mkdir()\nids={}\nfor name,text in data[\"files\"].items():\n assert name in (\"lp_read_audit_main.py\",\"lp_read_audit_arithmetic.py\",\"lp_read_audit_flow.py\")\n ast.parse(text)\n word=text.encode()\n with (out/name).open(\"xb\") as f:f.write(word);f.flush();os.fsync(f.fileno())\n assert (out/name).read_bytes()==word\n ids[name]={\"bytes\":len(word),\"sha256\":hashlib.sha256(word).hexdigest(),\"git_blob_sha1\":hashlib.sha1(b\"blob \"+str(len(word)).encode()+b\"\\0\"+word).hexdigest()}\n(out/\"SOURCE_PREFLIGHT.json\").write_text(json.dumps({\"files\":ids,\"AST_only\":True,\"candidate_imported\":False},sort_keys=True)+\"\\n\")\nprint(json.dumps(ids,sort_keys=True))\n"
+}

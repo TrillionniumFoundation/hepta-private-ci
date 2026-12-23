@@ -1,0 +1,21 @@
+--- v1/lp_read_audit_main.py
++++ v2/lp_read_audit_main.py
+@@ -137,7 +137,7 @@
+                 need(name.replace("_rejection.json","_input.json") in words,"Original rejected input retained")
+                 rejected.append(name)
+         need(len(rejected)==18,"Eighteen saved rejection observations")
+-        record.update(passed=True,groups=10,child_files=230,case_files=sum(n.startswith("cases/") for n in words),
++        record.update(passed=False,groups=10,child_files=230,case_files=sum(n.startswith("cases/") for n in words),
+             endpoint_results=10,original_and_reduced_witnesses_checked=16,
+             resource_limit_endpoints=2,rejection_observations=18,
+             rejection_runtime_behavior_inherited_not_reexecuted=True,
+@@ -150,7 +150,9 @@
+         need(identity(args.archive.read_bytes())==record["archive"],"Original archive unchanged after read")
+         record["source_after"]={n:identity(Path(__file__).with_name(n).read_bytes()) for n in source}
+         need(record["source_after"]==record["source_before"],"Independent reader source unchanged")
++        record["passed"]=True
+     except BaseException as error:
++        record["passed"]=False
+         trace="".join(traceback.TracebackException.from_exception(error,capture_locals=False,
+                       max_group_width=sys.maxsize,max_group_depth=sys.maxsize).format())
+         with (out/"FIRST_FAILURE.original.txt").open("x") as f:f.write(trace)
