@@ -1101,17 +1101,18 @@ pub fn recall_with_engram(
     engram_snapshot: &EngramSnapshotV1,
     dynamics_policy: &EngramDynamicsPolicyV1,
 ) -> Result<RecallPacketV1, EngramErrorV1> {
-    recall_with_engram_with_settle(
+    recall_with_engram_with(
         cue,
         retrieval_policy,
         candidates,
         engram_snapshot,
         dynamics_policy,
         settle_engram,
+        select_engram_candidates,
     )
 }
 
-fn recall_with_engram_with_settle(
+fn recall_with_engram_with(
     cue: &MemoryCueV1,
     retrieval_policy: &RetrievalPolicyV1,
     candidates: Vec<RetrievalChannelCandidateV1>,
@@ -1123,6 +1124,11 @@ fn recall_with_engram_with_settle(
         &EngramSnapshotV1,
         &EngramDynamicsPolicyV1,
     ) -> Result<EngramRecallReceiptV1, EngramErrorV1>,
+    select: impl FnOnce(
+        &CandidateUnionV1,
+        &RetrievalPolicyV1,
+        &EngramRecallReceiptV1,
+    ) -> Result<(Vec<EngramSupportV1>, Vec<RecallSelectionV1>), RecallErrorV1>,
 ) -> Result<RecallPacketV1, EngramErrorV1> {
     cue.validate().map_err(EngramErrorV1::Recall)?;
     retrieval_policy.validate().map_err(EngramErrorV1::Recall)?;
@@ -1133,8 +1139,8 @@ fn recall_with_engram_with_settle(
     let admitted_union = build_admitted_union(&union, &admitted).map_err(EngramErrorV1::Recall)?;
     let engram = settle(cue, &admitted_union, engram_snapshot, dynamics_policy)?;
 
-    let (_, mut selections) = select_engram_candidates(&admitted_union, retrieval_policy, &engram)
-        .map_err(EngramErrorV1::Recall)?;
+    let (_, mut selections) =
+        select(&admitted_union, retrieval_policy, &engram).map_err(EngramErrorV1::Recall)?;
     let contradiction_policy = if dynamics_policy.contradiction_forces_abstention {
         EngramContradictionPolicy::ForceAbstention
     } else {
@@ -1281,10 +1287,35 @@ fn select_engram_candidates_with_order<'a>(
     engram: &EngramRecallReceiptV1,
     order: impl FnOnce(&mut [(&'a CandidateUnionEntryV1, FixedQ32)]) -> Result<(), RecallErrorV1>,
 ) -> Result<(Vec<EngramSupportV1>, Vec<RecallSelectionV1>), RecallErrorV1> {
-    #[cfg(feature = "hia-native")]
-    let active_strength = support_strength::collect(union, engram)?;
-    #[cfg(not(feature = "hia-native"))]
-    let active_strength = active_support_strength(union, engram);
+    select_engram_candidates_with_support(
+        union,
+        policy,
+        engram,
+        |union, engram| {
+            #[cfg(feature = "hia-native")]
+            {
+                support_strength::collect(union, engram)
+            }
+            #[cfg(not(feature = "hia-native"))]
+            {
+                Ok(active_support_strength(union, engram))
+            }
+        },
+        order,
+    )
+}
+
+fn select_engram_candidates_with_support<'a>(
+    union: &'a CandidateUnionV1,
+    policy: &RetrievalPolicyV1,
+    engram: &EngramRecallReceiptV1,
+    collect: impl FnOnce(
+        &CandidateUnionV1,
+        &EngramRecallReceiptV1,
+    ) -> Result<BTreeMap<EngramSupportV1, FixedQ32>, RecallErrorV1>,
+    order: impl FnOnce(&mut [(&'a CandidateUnionEntryV1, FixedQ32)]) -> Result<(), RecallErrorV1>,
+) -> Result<(Vec<EngramSupportV1>, Vec<RecallSelectionV1>), RecallErrorV1> {
+    let active_strength = collect(union, engram)?;
     let mut eligible_support = union
         .entries
         .iter()

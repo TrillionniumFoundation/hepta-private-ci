@@ -291,7 +291,7 @@ fn support_strength_rejects_complete_reply_errors_and_late_batches_atomically()
             output[8 * word..8 * (word + 1)].copy_from_slice(&value.to_le_bytes());
             Ok(u32::try_from(output.len()).expect("bounded reply length"))
         });
-        assert_eq!(result, Err(RecallErrorV1::Arithmetic));
+        assert_eq!(result, Err(RecallErrorV1::NativeBoundary));
         assert_eq!(calls.get(), 1);
         assert_eq!((&union, &receipt), (&before.0, &before.1));
     }
@@ -302,17 +302,22 @@ fn support_strength_rejects_complete_reply_errors_and_late_batches_atomically()
             output.copy_from_slice(&frames[0].1);
             Ok(written)
         });
-        assert_eq!(result, Err(RecallErrorV1::Arithmetic));
+        assert_eq!(result, Err(RecallErrorV1::NativeBoundary));
         assert_eq!(calls.get(), 1);
         assert_eq!((&union, &receipt), (&before.0, &before.1));
     }
 
     #[derive(Clone, Copy)]
     enum LateFailure {
-        Bridge,
+        Domain,
+        Invocation,
         LastSlot,
     }
-    for failure in [LateFailure::Bridge, LateFailure::LastSlot] {
+    for failure in [
+        LateFailure::Domain,
+        LateFailure::Invocation,
+        LateFailure::LastSlot,
+    ] {
         let calls = Cell::new(/*value*/ 0);
         let result = support_strength::collect_with(&union, &receipt, |source, output, _| {
             let index = calls.get();
@@ -321,7 +326,8 @@ fn support_strength_rejects_complete_reply_errors_and_late_batches_atomically()
             output.copy_from_slice(&frames[index].1);
             if index == 7 {
                 match failure {
-                    LateFailure::Bridge => return Err(RecallErrorV1::Arithmetic),
+                    LateFailure::Domain => return Err(RecallErrorV1::Arithmetic),
+                    LateFailure::Invocation => return Err(RecallErrorV1::NativeBoundary),
                     LateFailure::LastSlot => {
                         let start = output.len() - 8;
                         output[start..].copy_from_slice(&u64::MAX.to_le_bytes());
@@ -330,7 +336,11 @@ fn support_strength_rejects_complete_reply_errors_and_late_batches_atomically()
             }
             Ok(u32::try_from(output.len()).expect("bounded reply length"))
         });
-        assert_eq!(result, Err(RecallErrorV1::Arithmetic));
+        let expected = match failure {
+            LateFailure::Domain => RecallErrorV1::Arithmetic,
+            LateFailure::Invocation | LateFailure::LastSlot => RecallErrorV1::NativeBoundary,
+        };
+        assert_eq!(result, Err(expected));
         assert_eq!(calls.get(), 8);
         assert_eq!((&union, &receipt), (&before.0, &before.1));
     }
@@ -380,7 +390,7 @@ fn support_strength_rejects_complete_reply_errors_and_late_batches_atomically()
         }
         Ok(u32::try_from(output.len()).expect("bounded reply length"))
     });
-    assert_eq!(result, Err(RecallErrorV1::Arithmetic));
+    assert_eq!(result, Err(RecallErrorV1::NativeBoundary));
     assert_eq!(calls.get(), 8);
     assert_eq!(sparse_receipt, sparse_before);
     assert_eq!((union, receipt), before);
@@ -682,5 +692,93 @@ fn support_strength_preserves_validation_precedence_and_private_wide_domain()
         assert_eq!((wide_union, wide_receipt), wide_before);
     }
     assert_eq!((union, receipt), before);
+    Ok(())
+}
+
+#[test]
+fn support_strength_last_reply_failure_reaches_recall_without_partial_selection()
+-> Result<(), EngramErrorV1> {
+    let (cue, policy, candidates, snapshot, dynamics) = fixture(
+        /*candidate_count*/ 512, /*nodes_per_population*/ 1,
+    )?;
+    let union =
+        build_candidate_union(&cue, &policy, candidates.clone()).map_err(EngramErrorV1::Recall)?;
+    let receipt = settle_engram(&cue, &union, &snapshot, &dynamics)?;
+    let frames = original_frames(&union, &receipt);
+    assert_eq!(frames.len(), 8);
+    let before = (
+        cue.clone(),
+        policy.clone(),
+        candidates.clone(),
+        snapshot.clone(),
+        dynamics.clone(),
+    );
+
+    enum Refusal {
+        Invocation,
+        MalformedReply,
+        Domain,
+    }
+    for refusal in [
+        Refusal::Invocation,
+        Refusal::MalformedReply,
+        Refusal::Domain,
+    ] {
+        let calls = Cell::new(/*value*/ 0);
+        let ordered = Cell::new(/*value*/ false);
+        let actual = recall_with_engram_with(
+            &cue,
+            &policy,
+            candidates.clone(),
+            &snapshot,
+            &dynamics,
+            settle_engram,
+            |admitted, policy, engram| {
+                assert_eq!(admitted, &union);
+                assert_eq!(engram, &receipt);
+                select_engram_candidates_with_support(
+                    admitted,
+                    policy,
+                    engram,
+                    |union, receipt| {
+                        support_strength::collect_with(union, receipt, |source, output, _| {
+                            let index = calls.get();
+                            calls.set(index + 1);
+                            assert_eq!(source, &frames[index].0);
+                            output.copy_from_slice(&frames[index].1);
+                            if index == 7 {
+                                match refusal {
+                                    Refusal::Invocation => {
+                                        return Err(RecallErrorV1::NativeBoundary);
+                                    }
+                                    Refusal::Domain => return Err(RecallErrorV1::Arithmetic),
+                                    Refusal::MalformedReply => {
+                                        let start = output.len() - 8;
+                                        output[start..].copy_from_slice(&u64::MAX.to_le_bytes());
+                                    }
+                                }
+                            }
+                            Ok(u32::try_from(output.len()).expect("bounded reply"))
+                        })
+                    },
+                    |_| {
+                        ordered.set(/*val*/ true);
+                        Ok(())
+                    },
+                )
+            },
+        );
+        let expected = match refusal {
+            Refusal::Invocation | Refusal::MalformedReply => RecallErrorV1::NativeBoundary,
+            Refusal::Domain => RecallErrorV1::Arithmetic,
+        };
+        assert_eq!(calls.get(), 8);
+        assert!(!ordered.get());
+        assert_eq!(actual, Err(EngramErrorV1::Recall(expected)));
+        assert_eq!(
+            (&cue, &policy, &candidates, &snapshot, &dynamics),
+            (&before.0, &before.1, &before.2, &before.3, &before.4)
+        );
+    }
     Ok(())
 }

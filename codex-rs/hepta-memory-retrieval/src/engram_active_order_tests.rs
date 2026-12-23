@@ -263,7 +263,7 @@ fn active_node_boundary_refusal_reaches_recall_without_partial_packet() -> Resul
     ] {
         let calls = std::cell::Cell::new(/*value*/ 0);
         let path_called = std::cell::Cell::new(/*value*/ false);
-        let actual = recall_with_engram_with_settle(
+        let actual = recall_with_engram_with(
             &fixture.cue,
             &retrieval,
             candidates.clone(),
@@ -309,6 +309,7 @@ fn active_node_boundary_refusal_reaches_recall_without_partial_packet() -> Resul
                     },
                 )
             },
+            select_engram_candidates,
         );
         let expected = match refusal {
             Refusal::Invocation | Refusal::MalformedReply => {
