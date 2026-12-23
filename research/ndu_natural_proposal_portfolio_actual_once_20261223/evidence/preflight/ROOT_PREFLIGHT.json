@@ -1,0 +1,143 @@
+{
+  "schema": "a16-actual-five-graph-root-preflight-v2",
+  "status": "FROZEN_BEFORE_SINGLE_ACTUAL_DISPATCH",
+  "candidate_manifest_sha256": "bb557c6ff97394998647c44324e3f22f744a858cfcba8a8869d33d46ba778b6a",
+  "control_manifest": {
+    "bytes": 1303,
+    "sha256": "cbea1c9da5c0d1428c007366430cb560e2b667f7bf5ecb8aaff88e344fc0269a"
+  },
+  "published_control_source_commit": "34820ca74fd20e5c979ec368615e9ae2cacf2071",
+  "prior_control_source_commit": "70fdb4f70f6688351d25fee66a6c7a2f070f2751",
+  "prior_synthetic_qualification_results_commit": "6d3665271649de6de859aacafb299dfa72d904d1",
+  "root_source_review": {
+    "all_seven_sources_fully_read": true,
+    "complete_source_ids_match": true,
+    "manifest_sha256": "b5c9a8d738f2f64bcced6cdb3c09820a8d9a718ec5bd15a25ec70f014cd6ab12",
+    "unexecuted": true,
+    "reviewed_functions": [
+      "own_sources",
+      "main",
+      "bind_inputs",
+      "bind_qualification",
+      "recheck_inputs",
+      "driver_snapshot",
+      "verify_completed",
+      "inventory",
+      "archive_all",
+      "run_child",
+      "settle_child",
+      "process_group_alive",
+      "source_plan",
+      "recheck"
+    ],
+    "input_preparation_originals_count": 65,
+    "audit_root_files": 51,
+    "expected_source_files": 81,
+    "expected_outputs": 139,
+    "source_changes_requested": [],
+    "limits": [
+      "Cleanup is bounded policy, not real-time OS guarantee.",
+      "Fresh gate rechecks retained law/physical arithmetic, not independent optimizer or exp/log.",
+      "Actual old model is fixed, no new training or checkpoint selection.",
+      "Source-only input preparation did not establish complete new actual outputs."
+    ]
+  },
+  "peer_review": {
+    "bytes": 6891,
+    "sha256": "de3c6489c0d604ba928a8e1697632b93cc91f61c4a5bb3219b40ed8a879580ab",
+    "reviewed_control": "b5c9a8d738f2f64bcced6cdb3c09820a8d9a718ec5bd15a25ec70f014cd6ab12",
+    "unresolved_execution_logic_blockers": []
+  },
+  "documentation_revision": {
+    "original_control": "b5c9a8d738f2f64bcced6cdb3c09820a8d9a718ec5bd15a25ec70f014cd6ab12",
+    "new_control": "cbea1c9da5c0d1428c007366430cb560e2b667f7bf5ecb8aaff88e344fc0269a",
+    "python_files_unchanged": 5,
+    "protocol_unchanged": true,
+    "exact_README_replacements": [
+      [
+        "只接受原始 capability-train 科学 ZIP e59ad0d05752501e9519f7cc1b23d8dc2a38e290ae55384a6bc1372bca22100f，以及原 a16 独立审计的完整 65 件保全包 6e77ee8af066140b2a2dfb6d9b3183473dbd8c64ca6798ae8dedd1dbfcf6e6f2。",
+        "固定来源是原始 capability-train 科学 ZIP e59ad0d05752501e9519f7cc1b23d8dc2a38e290ae55384a6bc1372bca22100f，以及已在输入准备中核验并逐字复制全部65成员的原 a16 独立审计保全包 6e77ee8af066140b2a2dfb6d9b3183473dbd8c64ca6798ae8dedd1dbfcf6e6f2。本外控重新绑定的是固定准备回执、全部51个audit_root副本和10个外部输入原件；不重新hash这个65成员ZIP本体。"
+      ],
+      [
+        "原 science ZIP、原完整审计包和资格 ZIP 保留在既有耐久位置并逐字前后绑定，不在最终 ZIP 内复制它们来冒充自包含原始科学归档。",
+        "原 science ZIP 与资格 ZIP 在本次运行前后逐字绑定；原完整65成员审计ZIP的核验发生在既有输入准备阶段，本次经固定6a99准备回执、51个audit_root副本和10个外部输入原件绑定其来源。三个完整ZIP保留在既有耐久位置，最终ZIP不把它们重复复制为自包含科学归档。"
+      ]
+    ],
+    "original65_member_audit_zip_freshly_rehashed_by_this_outer": false,
+    "fresh_input_binding": "Exact6a99 preparation receipt, all51 copied audit files and10 external originals, full e59 science ZIP, prior qualification terminal/native status/full ZIP."
+  },
+  "input_specification": {
+    "bytes": 3712,
+    "sha256": "5407b1f0b333c60cba1c57fc6bbf31594115e9dea2e49006bab4ed25b0344299"
+  },
+  "fixed_scope": {
+    "all_stages": [
+      "initial",
+      "supervised_08",
+      "supervised_32",
+      "joint_01",
+      "joint_02"
+    ],
+    "per_stage_requests": [
+      "FREE",
+      "hard_failure_0"
+    ],
+    "expected_driver_files": 139,
+    "graphs": 5,
+    "source_trees": 40,
+    "source_leaves": 2920,
+    "conditional_atoms": 3240,
+    "total_solver_requests": 10,
+    "new_checkpoint_selection": false,
+    "new_neural_or_encoder_or_bank_execution": false,
+    "new_fixed_model_portfolio_arithmetic": true,
+    "coupled_continuous_LP": false,
+    "general_recursive_NDU": false,
+    "shared_neural_global_optimum": false,
+    "deployment": false,
+    "posthoc_full_inclusion": true
+  },
+  "execution": {
+    "original_qualification_job": "1a2a43d3599-d253-14ff9",
+    "original_qualification_reexecution": false,
+    "driver_processes_max": 1,
+    "independent_gate_processes_max": 1,
+    "driver_seconds": 300,
+    "gate_seconds": 300,
+    "original_actual_native_status_and_full_logs_required": true,
+    "all_source_and_bound_inputs_before_after": true,
+    "unknown_live_group_HOLD_no_archive": true,
+    "complete_archive_fsync_CRC_every_word_and_namespace": true,
+    "automatic_retry": false,
+    "native_request": {
+      "host": "rog",
+      "args": [
+        "-I",
+        "-B",
+        "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/a16_adapter_actual_once_control_v2/run_actual_once.py",
+        "--research-root",
+        "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/a16_adapter_remote_workspace_v3/research",
+        "--inputs",
+        "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/a16_adapter_actual_inputs_v1/INPUT_SPECIFICATION.private.json",
+        "--input-preparation-receipt",
+        "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/a16_adapter_actual_inputs_v1/SOURCE_ONLY_INPUT_PREPARATION_RECEIPT.private.json",
+        "--qualification-root",
+        "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/a16_adapter_qualification_v3_first",
+        "--qualification-native-record",
+        "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/content_pairing_source_drafts_v1/A16_QUALIFICATION_NATIVE_STATUS_FOR_ACTUAL_PREPARATION.private.json",
+        "--output",
+        "/home/qian-qi/.local/state/hepta-output-portfolio-54bd/a16_adapter_actual_five_graphs_v1",
+        "--control-manifest-sha256",
+        "cbea1c9da5c0d1428c007366430cb560e2b667f7bf5ecb8aaff88e344fc0269a"
+      ],
+      "cpu_quota_percent": 100,
+      "executable": "/usr/bin/python3",
+      "idempotency_key": "a16-actual-five-graphs-bb557-control-cbea1c9da5c0-once-v1",
+      "memory_max_bytes": 1073741824,
+      "timeout_seconds": 900,
+      "nice": 15
+    }
+  },
+  "data_location_reason": "Original scientific training already ran on Colab. This request is finite arithmetic over already retained ROG originals and does not allocate a new training run.",
+  "GO_authority": "Root review under the user's existing request to implement, test and push; this record is evidence, not a runtime bypass."
+}
