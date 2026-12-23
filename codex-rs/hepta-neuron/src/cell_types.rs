@@ -8,11 +8,11 @@ use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
+use crate::CellKernelV1;
 use crate::NeuronModelError;
 use crate::NeuronModelOutputV1;
 use crate::NeuronModelRequestV1;
 use crate::NeuronRuntimeConfigV1;
-use crate::SparseCheckpoint;
 use crate::SparseConfig;
 use crate::SparseTick;
 
@@ -47,12 +47,12 @@ pub struct CellCandidateMaskV1 {
 /// The artifacts owner verifies the compatibility bundle before admitting this
 /// exact definition. The weights digest names the effective composed weights.
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub struct CellDefinitionV1 {
+pub struct CellDefinitionV1<K: CellKernelV1 = SparseConfig> {
     pub cell_id: StableId,
     pub bundle_digest: Digest32,
     pub state_schema_digest: Digest32,
     pub runtime: NeuronRuntimeConfigV1,
-    pub native: SparseConfig,
+    pub native: K,
     pub candidates: Vec<CellCandidateV1>,
     pub max_input_bytes: usize,
     pub max_queue_age_micros: u64,
@@ -72,12 +72,12 @@ pub struct CellStepInputV1 {
     pub candidates: Vec<CellCandidateMaskV1>,
 }
 
-pub struct CellEncodingRequestV1<'a> {
+pub struct CellEncodingRequestV1<'a, K: CellKernelV1 = SparseConfig> {
     pub scope: &'a CellScopeV1,
     pub source_frontier: Digest32,
     pub encoder_digest: Digest32,
     pub observation: &'a [u8],
-    pub checkpoint: Option<&'a SparseCheckpoint>,
+    pub checkpoint: Option<&'a K::Checkpoint>,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -90,21 +90,21 @@ pub struct CellEncodedInputV1 {
 
 /// Encode admitted observations and owned temporal state under the frozen
 /// encoder. Implementations report actual truncation and perform no writes.
-pub trait CellInputEncoderV1 {
+pub trait CellInputEncoderV1<K: CellKernelV1 = SparseConfig> {
     fn encode(
         &self,
-        request: &CellEncodingRequestV1<'_>,
+        request: &CellEncodingRequestV1<'_, K>,
     ) -> Result<CellEncodedInputV1, CellExecutionError>;
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub struct CellOwnerSnapshotV1 {
+pub struct CellOwnerSnapshotV1<K: CellKernelV1 = SparseConfig> {
     pub scope: CellScopeV1,
     pub definition_digest: Digest32,
     pub source_frontier: Digest32,
     pub writer_epoch: u64,
     pub revision: u64,
-    pub checkpoint: Option<SparseCheckpoint>,
+    pub checkpoint: Option<K::Checkpoint>,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -180,8 +180,8 @@ pub struct CellDecisionReceiptV1 {
 /// Durable intent recorded before dispatch. This is a complete replay binding,
 /// not a capability to call a worker. Once saved, only readback may resolve it.
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub struct CellInferenceAdmissionV1 {
-    pub snapshot: CellOwnerSnapshotV1,
+pub struct CellInferenceAdmissionV1<K: CellKernelV1 = SparseConfig> {
+    pub snapshot: CellOwnerSnapshotV1<K>,
     pub operation_id: StableId,
     pub semantic_request_digest: Digest32,
     pub model_request: NeuronModelRequestV1,
@@ -194,21 +194,21 @@ pub struct CellInferenceAdmissionV1 {
 }
 
 #[derive(Debug)]
-pub enum CellStepEntryV1 {
-    Ready(Box<PreparedCellStepV1>),
+pub enum CellStepEntryV1<K: CellKernelV1 = SparseConfig> {
+    Ready(Box<PreparedCellStepV1<K>>),
     Replayed(Box<CellDecisionReceiptV1>),
 }
 
 #[derive(Debug)]
-pub struct PreparedCellStepV1 {
-    pub(crate) definition: CellDefinitionV1,
-    pub(crate) snapshot: CellOwnerSnapshotV1,
+pub struct PreparedCellStepV1<K: CellKernelV1 = SparseConfig> {
+    pub(crate) definition: CellDefinitionV1<K>,
+    pub(crate) snapshot: CellOwnerSnapshotV1<K>,
     pub(crate) input: CellStepInputV1,
     pub(crate) encoded: CellEncodedInputV1,
     pub(crate) model_request: NeuronModelRequestV1,
 }
 
-impl PreparedCellStepV1 {
+impl<K: CellKernelV1> PreparedCellStepV1<K> {
     /// Frozen request identity for host deadline correlation, not execution authority.
     pub fn model_request_id(&self) -> &StableId {
         &self.model_request.request_id
@@ -216,16 +216,16 @@ impl PreparedCellStepV1 {
 }
 
 #[derive(Debug)]
-pub struct InferredCellStepV1 {
-    pub(crate) prepared: PreparedCellStepV1,
+pub struct InferredCellStepV1<K: CellKernelV1 = SparseConfig> {
+    pub(crate) prepared: PreparedCellStepV1<K>,
     pub(crate) output: NeuronModelOutputV1,
     pub(crate) not_before_micros: u64,
 }
 
 #[derive(Debug)]
-pub struct CellStateProposalV1 {
-    pub(crate) snapshot: CellOwnerSnapshotV1,
-    pub(crate) checkpoint: SparseCheckpoint,
+pub struct CellStateProposalV1<K: CellKernelV1 = SparseConfig> {
+    pub(crate) snapshot: CellOwnerSnapshotV1<K>,
+    pub(crate) checkpoint: K::Checkpoint,
     pub(crate) receipt: CellDecisionReceiptV1,
     pub(crate) deadline_micros: u64,
     pub(crate) tick: SparseTick,
@@ -234,7 +234,7 @@ pub struct CellStateProposalV1 {
     pub(crate) settled_at_micros: u64,
 }
 
-impl CellStateProposalV1 {
+impl<K: CellKernelV1> CellStateProposalV1<K> {
     /// Record late delivery without authorizing a late action. Actual model
     /// usage is preserved; both builtin owners call this before publication.
     pub fn settle_at(mut self, now_micros: u64) -> Result<Self, CellExecutionError> {
@@ -267,11 +267,11 @@ impl CellStateProposalV1 {
         Ok(self)
     }
 
-    pub fn expected_snapshot(&self) -> &CellOwnerSnapshotV1 {
+    pub fn expected_snapshot(&self) -> &CellOwnerSnapshotV1<K> {
         &self.snapshot
     }
 
-    pub fn checkpoint(&self) -> &SparseCheckpoint {
+    pub fn checkpoint(&self) -> &K::Checkpoint {
         &self.checkpoint
     }
 
@@ -288,19 +288,19 @@ impl CellStateProposalV1 {
 /// source/deletion frontier and definition, and saves BOTH policy and checkpoint.
 /// Uncertain outcomes require readback of the same operation before new work.
 /// Commit closes its matching admission atomically with state and receipt.
-pub trait CellStateOwnerV1 {
+pub trait CellStateOwnerV1<K: CellKernelV1 = SparseConfig> {
     /// Atomically save the full original request before any dispatch. A durable
     /// owner must witness this boundary before returning success. Re-admission,
     /// including an identical pending request, must never authorize dispatch.
     fn admit_inference(
         &mut self,
-        admission: CellInferenceAdmissionV1,
+        admission: CellInferenceAdmissionV1<K>,
     ) -> Result<(), CellExecutionError>;
 
     fn pending_inference(
         &self,
         scope: &CellScopeV1,
-    ) -> Result<Option<CellInferenceAdmissionV1>, CellExecutionError>;
+    ) -> Result<Option<CellInferenceAdmissionV1<K>>, CellExecutionError>;
 
     /// Persist the original batch's measured host queue time after its native
     /// call returns, including errors. The digest binds the complete feature
@@ -325,11 +325,11 @@ pub trait CellStateOwnerV1 {
         semantic_request_digest: Digest32,
     ) -> Result<Option<CellDecisionReceiptV1>, CellExecutionError>;
 
-    fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1, CellExecutionError>;
+    fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1<K>, CellExecutionError>;
 
     fn commit(
         &mut self,
-        proposal: CellStateProposalV1,
+        proposal: CellStateProposalV1<K>,
         now_micros: u64,
     ) -> Result<CellDecisionReceiptV1, CellExecutionError>;
 

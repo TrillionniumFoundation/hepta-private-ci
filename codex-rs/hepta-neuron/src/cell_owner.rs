@@ -1,6 +1,8 @@
 //! Bounded in-memory state owner for qualification and embedded runs.
 //! Durable hosts can use CellOwnerJournalV1 or implement the same owner contract.
 
+use crate::CellKernelV1;
+use crate::SparseConfig;
 use crate::cell_binding::inference_request_id;
 use crate::cell_inference::feature_request;
 use codex_hepta_infer_core::neuron_feature_request_digest_v1;
@@ -9,19 +11,19 @@ use codex_hepta_types::StableId;
 
 use crate::cell_types::*;
 
-struct Partition {
-    snapshot: CellOwnerSnapshotV1,
+struct Partition<K: CellKernelV1> {
+    snapshot: CellOwnerSnapshotV1<K>,
     receipts: Vec<CellDecisionReceiptV1>,
-    pending: Option<CellInferenceAdmissionV1>,
+    pending: Option<CellInferenceAdmissionV1<K>>,
 }
 
-pub struct CellPartitionOwnerV1 {
-    partitions: Vec<Partition>,
+pub struct CellPartitionOwnerV1<K: CellKernelV1 = SparseConfig> {
+    partitions: Vec<Partition<K>>,
     max_partitions: usize,
     max_receipts_per_partition: usize,
 }
 
-impl CellPartitionOwnerV1 {
+impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
     pub fn new(
         max_partitions: usize,
         max_receipts_per_partition: usize,
@@ -41,7 +43,7 @@ impl CellPartitionOwnerV1 {
     pub fn admit(
         &mut self,
         scope: CellScopeV1,
-        definition: &CellDefinitionV1,
+        definition: &CellDefinitionV1<K>,
         source_frontier: Digest32,
         writer_epoch: u64,
     ) -> Result<(), CellExecutionError> {
@@ -113,7 +115,7 @@ impl CellPartitionOwnerV1 {
 
     pub(crate) fn check_admission(
         &self,
-        admission: &CellInferenceAdmissionV1,
+        admission: &CellInferenceAdmissionV1<K>,
     ) -> Result<(), CellExecutionError> {
         let partition = self
             .partitions
@@ -163,7 +165,7 @@ impl CellPartitionOwnerV1 {
 
     pub(crate) fn check_commit(
         &self,
-        proposal: &CellStateProposalV1,
+        proposal: &CellStateProposalV1<K>,
         now_micros: u64,
     ) -> Result<Option<CellDecisionReceiptV1>, CellExecutionError> {
         let partition = self
@@ -265,10 +267,10 @@ impl CellPartitionOwnerV1 {
     }
 }
 
-impl CellStateOwnerV1 for CellPartitionOwnerV1 {
+impl<K: CellKernelV1> CellStateOwnerV1<K> for CellPartitionOwnerV1<K> {
     fn admit_inference(
         &mut self,
-        admission: CellInferenceAdmissionV1,
+        admission: CellInferenceAdmissionV1<K>,
     ) -> Result<(), CellExecutionError> {
         self.check_admission(&admission)?;
         let partition = self
@@ -283,7 +285,7 @@ impl CellStateOwnerV1 for CellPartitionOwnerV1 {
     fn pending_inference(
         &self,
         scope: &CellScopeV1,
-    ) -> Result<Option<CellInferenceAdmissionV1>, CellExecutionError> {
+    ) -> Result<Option<CellInferenceAdmissionV1<K>>, CellExecutionError> {
         self.partitions
             .iter()
             .find(|p| &p.snapshot.scope == scope)
@@ -342,7 +344,7 @@ impl CellStateOwnerV1 for CellPartitionOwnerV1 {
         }
     }
 
-    fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1, CellExecutionError> {
+    fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1<K>, CellExecutionError> {
         self.partitions
             .iter()
             .find(|p| &p.snapshot.scope == scope)
@@ -352,7 +354,7 @@ impl CellStateOwnerV1 for CellPartitionOwnerV1 {
 
     fn commit(
         &mut self,
-        proposal: CellStateProposalV1,
+        proposal: CellStateProposalV1<K>,
         now_micros: u64,
     ) -> Result<CellDecisionReceiptV1, CellExecutionError> {
         if let Some(receipt) = self.check_commit(&proposal, now_micros)? {
