@@ -1,0 +1,56 @@
+{
+  "accelerator": "cpu",
+  "automatic_science_retry": false,
+  "benchmark": false,
+  "declared_outputs": [
+    "torch_qualification_results.zip",
+    "execution_status.json",
+    "runner_stdout.txt",
+    "runner_stderr.txt"
+  ],
+  "expected_resource_contract_sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc",
+  "freeze_sha256": "88f79521dc87c75af2bbec39640432de91b635cb49b939320d75a5a18a8ffc5e",
+  "preflight": {
+    "accepted": false,
+    "active_runtime_count": 1,
+    "allocation_blockers": [],
+    "allocation_is_not_guaranteed": true,
+    "authenticated": true,
+    "blockers": [
+      "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+    ],
+    "observed_at": "2026-12-23T11:31:56.105227+00:00",
+    "profile_binding_ready": true,
+    "ready": false,
+    "resource": {
+      "accelerator": "cpu",
+      "eligibility_evidence": "public_runtime_specs_eligible_true",
+      "eligible": true
+    }
+  },
+  "provider": "colab",
+  "public_metadata": "Account alias/identity and private paths omitted",
+  "release_gate": [
+    "Inspect terminal stopped state, exact manifest, final status first.",
+    "Missing main ZIP, initial envelope, hold_runtime, identity failure, archive/capacity failure or unknown state: no ordinary collect/release.",
+    "Require four exact outputs and total <=33554432 plus complete provider logs.",
+    "Direct-fetch and verify complete outer+inner CRC/manifests to durable ROG; keep two complete outer copies before ordinary collect.",
+    "Verify collected identities and actual release; no scientific retry or pruning."
+  ],
+  "request_id": "hcsn-torch-qualification-54bd-498d0244-v1",
+  "resource_profile": "public-ml-600s-work1g-art32m-v1",
+  "schema": "hepta.ndu.torch-final-prospective-request.v1",
+  "scientific_manifest_sha256": "16cbaa844f3f0e5dbcca39dd37b18a9a4be598e2a7703fa8813b9ef6d86eafb5",
+  "scientific_submit_attempts": 0,
+  "source": {
+    "bytes": 101853,
+    "public_commit": "cdef575543c1cf43e2350836e6092f7094de58e7",
+    "scientific_execution": false,
+    "sha256": "498d02449ea38b8e1b4c8ff87fefb7119cfdccffc5f8263570065b255072dec7",
+    "staged_bytes_identical": true,
+    "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/cdef575543c1cf43e2350836e6092f7094de58e7/research/ndu_hcsn_torch_20261223/torch_cloud_entry.py"
+  },
+  "status": "not_submitted_awaiting_unique_science_GO",
+  "timeout_seconds": 600,
+  "training": false
+}

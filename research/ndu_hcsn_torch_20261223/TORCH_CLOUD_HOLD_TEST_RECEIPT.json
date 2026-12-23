@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.ndu.torch-cloud-hold-failure-test.v1",
+  "scientific_execution": false,
+  "scientific_dependencies_imported": false,
+  "command": "python -B -m unittest test_torch_cloud_wrapper.WrapperTests.test_post_run_directory_read_failure_holds_runtime -v",
+  "tests": 1,
+  "exit_code": 0,
+  "passed": true,
+  "wall_seconds_as_reported_by_unittest": 0.008,
+  "test_reason": "Concrete source/input post-run directory enumeration failure must hold the runtime before ordinary collection",
+  "tested_source_freeze": {
+    "bytes": 6086,
+    "sha256": "6d1a9da383977d6e66d4b7396dcb2fe643e12e3d51d28a63f0fcd3d14b4bba4c"
+  },
+  "tested_runtime": {
+    "bytes": 8905,
+    "sha256": "ca0a34b14bdf35b23e7ae6ec902b1b5fbeedb3fc9a314792483f8b1df1e9ded8"
+  },
+  "tested_test_source": {
+    "bytes": 15057,
+    "sha256": "9aba376e877695028792fc8b131cec3e25a1d4d79db9dea1c29bb53d4a73c20a"
+  },
+  "stdout": {
+    "path": "TORCH_CLOUD_HOLD_TEST.stdout.original.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "TORCH_CLOUD_HOLD_TEST.stderr.original.txt",
+    "bytes": 246,
+    "sha256": "5b7c54366059ec56b0931863abeaa1827873da8fa712d12e480f227f0f8b8036"
+  },
+  "prior_12_test_run_repeated": false,
+  "subsequent_format_update": "TORCH_CLOUD_FORMAT_ONLY_UPDATE.json records only EOF blank-line removal with Python AST equality. This test receipt is bound to the actually tested bytes and is not rewritten to claim a new test run."
+}

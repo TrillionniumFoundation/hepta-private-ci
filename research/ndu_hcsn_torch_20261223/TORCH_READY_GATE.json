@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.ndu.torch-prospective-ready-gate.v1",
+  "request_id": "hcsn-torch-qualification-54bd-498d0244-v1",
+  "status": "ready_observed_no_plan_or_science_submitted",
+  "source": {
+    "bytes": 101853,
+    "public_commit": "cdef575543c1cf43e2350836e6092f7094de58e7",
+    "scientific_execution": false,
+    "sha256": "498d02449ea38b8e1b4c8ff87fefb7119cfdccffc5f8263570065b255072dec7",
+    "staged_bytes_identical": true,
+    "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/cdef575543c1cf43e2350836e6092f7094de58e7/research/ndu_hcsn_torch_20261223/torch_cloud_entry.py"
+  },
+  "freeze_sha256": "88f79521dc87c75af2bbec39640432de91b635cb49b939320d75a5a18a8ffc5e",
+  "resource_profile": "public-ml-600s-work1g-art32m-v1",
+  "timeout_seconds": 600,
+  "accelerator": "cpu",
+  "declared_outputs": [
+    "torch_qualification_results.zip",
+    "execution_status.json",
+    "runner_stdout.txt",
+    "runner_stderr.txt"
+  ],
+  "scientific_submit_attempts": 0,
+  "control_job_id": "1a2a2ac6f9d-d253-129db",
+  "observed_at": "2026-12-23T11:32:36.412497+00:00",
+  "elapsed_seconds": 16.409,
+  "selected_account": {
+    "authenticated": true,
+    "ready": true,
+    "active_runtime_count": 0,
+    "profile_binding_ready": true,
+    "blockers": [],
+    "allocation_blockers": [],
+    "resource": {
+      "accelerator": "cpu",
+      "eligibility_evidence": "public_runtime_specs_eligible_true",
+      "eligible": true
+    }
+  },
+  "other_authorized_accounts": {
+    "count": 2,
+    "busy_runtime_count": 2,
+    "no_takeover_or_release": true
+  },
+  "prior_observation_preserved": {
+    "file": "TORCH_PROSPECTIVE_REQUEST.json",
+    "observed_at": "2026-12-23T11:31:56.105227+00:00",
+    "ready": false,
+    "active_runtime_count": 1,
+    "blockers": [
+      "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+    ]
+  },
+  "allocation_is_not_guaranteed": true,
+  "final_plan_must_recheck_ready_idle_and_exact_contract": true,
+  "public_metadata": "Account aliases and identity hashes omitted."
+}
