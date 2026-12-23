@@ -1,11 +1,11 @@
-# Encoder、联合生成过程与全局 NDU：当前研究状态 V5.7
+# Encoder、联合生成过程与全局 NDU：当前研究状态 V5.8
 
-本页接续固定 V5.6，整合已取得的实际结果；[总审计](OUTPUT_PORTFOLIO_AUDIT_ZH.md)第一至十五节保留历史协议和结果，第十六节给出 V5.7 增量。各运行以原始收据为准。
+本页接续固定 V5.7；[总审计](OUTPUT_PORTFOLIO_AUDIT_ZH.md)第一至十六节保留历史协议、结果和当时状态，第十七节记录 V5.8 增量。各运行以原始收据为准。
 
 ## 1. 当前判断：目标明确，有限实现成立，真实四模态仍有缺口
 
 目标是让 encoder 初始化联合生成状态，由 HeptaNeuron/HCSN 的固定动力学和共享策略，在同一个全局 NDU 下决定生成、精修、获取反馈、提交与停止。Merton 提供随机控制与资源分配结构；媒体质量、同步、完成义务和实际成本仍由生成任务定义。
-本轮完成新 P*／q+ 对三个种子各 10,000 输入的完整路径评分，建立冻结共享 actor 的解析曲率界，并推送 MP1 注册成本恢复源码。云端真实别名绑定通过后定位到新的发行包 HTTP 404；失败观测补丁已有六项实际离线结果。
+本轮原 MP1 包门禁实际通过208/208，14条warning保留。真实两元素 scalar-c 提案的V1/V2记录失败原样保留；V3仅修记录边界后，三个预先固定提案均完成原512训练输入上的八项接受门，q+风险效用提高而质量均略降。另一个固定旧整数c的selected q+资格完成222条实际路径，但96对自然 realization 的质量、净回报、像素误差与MAC差值全零，两条定向TI见证与旧保存树出现同cell选择差异。递归critic残差8/108/116与流式聚合6/59均实际完成。Omni本轮后继分配仍unknown、kernel提交数0，旧metadata UNKNOWN保持；这些有限结果不构成四模态系统或全局训练闭合。
 这些结果没有消除原训练负项：平均偏好效用提高不等于质量提高，逐历史最优政策不等于一个共享网络可实现，局部核通过也不等于完整真实骨干或生产采用。[CE结果](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/c484ddfa2aad3b4bf428aa17573b8f58817b6943/research/ndu_completion_20261219/h3_completion_oracle_20261222/global_ce_qualification/results) · [MNIST结果](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/5ecbad9cef66a759f5ba276a24d049212247344b/research/ndu_portfolio_risk_20261221/state_flag_independent_validation_20261222/evaluation_v2/results_v1) · [共享参数结果](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fab93b3e60eaafb7fd705dcebf53cc451b6258e0/research/ndu_completion_20261219/global_parameter_trust_step_20261222/results_v1)
 
 ## 2. 建模对象、训练链和推理边界
@@ -32,7 +32,7 @@
 \[
 J(w+s)-J(w)\ge \hat g^\top s-\varepsilon\lVert s\rVert_G-\tfrac L2\lVert s\rVert_G^2.
 \]
-这是实际共享参数空间内的局部一步充分门。严格正下界才支持严格改善；冻结线性 logit actor 子族已取得解析 L；完整 encoder／动力学网络的 L、实际导数误差 ε 和整段完成域仍须建立，详见第十六节推导。critic 的值误差小不能替代导数误差；过大步长、漏encoder、漏噪声项及付不起STOP的反例均保留。[推导/冻结源](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/7c43fba455eed82aef89ec0ace618a7420909800/research/ndu_completion_20261219/global_parameter_trust_step_20261222) · [全部正负例](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fab93b3e60eaafb7fd705dcebf53cc451b6258e0/research/ndu_completion_20261219/global_parameter_trust_step_20261222/results_v1)
+这是实际共享参数空间内的局部一步充分门。严格正下界才支持严格改善；冻结线性 logit actor 子族已取得解析 L；包含共享encoder／状态的条件曲率与critic残差递推已补充，见§7.5；实际网络上的L、ε及整段完成域仍须建立，第十六节历史推导范围保持。critic 的值误差小不能替代导数误差；过大步长、漏encoder、漏噪声项及付不起STOP的反例均保留。[推导/冻结源](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/7c43fba455eed82aef89ec0ace618a7420909800/research/ndu_completion_20261219/global_parameter_trust_step_20261222) · [全部正负例](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fab93b3e60eaafb7fd705dcebf53cc451b6258e0/research/ndu_completion_20261219/global_parameter_trust_step_20261222/results_v1)
 
 ## 3. 已有训练负结果不被新资格覆盖
 
@@ -69,7 +69,7 @@ K>Q明确拒绝；K=Q为正支持均匀律；K<Q时 q+≥(1−K/Q)P*、TV≤K/Q�
 在同一公共历史、同一状态/费用核且每个条件节点界均成立时，10/3/10/3四次接口可给路径TV≤min(1,26/Q)。这是新保支持界，不能继承旧中点11/Q，也不能从单lane边际推广到LHS全batch或任意F64批程序。
 支持修复可能增大TV：(15/16,1/16)、Q=4时，旧中点(4,0)的TV为1/16，新(3,1)为3/16。编译、RNG、缓存、失败和运行时费用须计入；未证明整体更快或训练质量改善。
 本轮冻结源bbdfc9后，唯一资格实际H1a2a2b3d9ae-d253-12aca退出0、双EOF、durable/confirmed；315案例、4,548检查、4,863记录全部通过，21项工作计数等于PLAN，0模型/随机采样。RESULT SHA为cda64c8b505faf257ac24d14208a92c6a6f85d93c6d023430d8b1676b698470b，全部正负记录已发布。[实际资格结果](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/08190f03690f4d11077ca7d397142159d42157f5/research/ndu_completion_20261219/positive_support_midpoint_20261222/results_v1) · [固定资格源](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/bbdfc9f7ef086c02c5c8c3ac2a090397e0539082/research/ndu_completion_20261219/positive_support_midpoint_20261222)
-0.091859994s wall /0.086215641s CPU是gate至末次身份核验窗口，不能写作模型性能。新 q+ 现已完成保存 MNIST 全路径重评，见下节；真实选中路径部署仍待完成。原 c_accept=0 和旧 q 的全部失败保留。
+0.091859994s wall /0.086215641s CPU是gate至末次身份核验窗口，不能写作模型性能。新q+已完成保存MNIST全路径重评，见下节；后继两输出小模型的真实selected功能资格见§7.4，生产部署仍待完成。原 c_accept=0 和旧 q 的全部失败保留。
 
 ### 5.1 已完成的新 P*／q+ 全路径评分
 
@@ -103,23 +103,87 @@ R9有界启动观察因/usr/bin/python3指向/etc/alternatives/python3而触发�
 
 原 metadata 仍 UNKNOWN，取消已请求而停止未确认；原 allocation release／reconcile 为 FIXED_RUNTIME_NOT_FOUND。只读 inventory 的可申请 T4 不等于预留，也不改写旧任务终态。[实际控制观察](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/40c9b2e73043fdc995053460e8e4bfe900768c9a/research/ndu_completion_20261219/omni_full_checkpoint_text_nosite_alias_20261222/control_reconciliation_v2/READONLY_RESULTS.json)
 
+### 6.2 完整observer后继：当前分配仍未知，未提交科学
+
+完整37件后继在3411366b发布并回读，21源+30输入共51成员迁移及45成员capsule/8公有资产核对通过；payload180905B、SHA2566571b05d00641c4240c46398ad18c23651f314347f2285a175bf0ecde8609e49。原whole-wheel／RECORD／ABI／4shard完整SHA及READY前禁forward不变。[固定源码与计划](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/3411366bf55db53ee5e4e7bcaff05eec9a18be63/research/ndu_completion_20261219/omni_full_checkpoint_distribution_observer_20261222)
+
+第一份新分配的create H1a2a35b6604-d253-13aad和bind H1a2a35c0962-d253-13abd控制进程实际0，正文均allocation_unknown、runtime提交1/kernel提交0。额外全局--provision-key的reconcile H1a2a3623eb5-d253-13b4a实际2，正常launcher返回PROVISION_KEY_REQUIRES_BIND_OR_RUN，未观察provider。纠正公开语法后的第三次原身份观察H1a2a37a52a1-d253-13d7b实际0，确认当次allocation_absent；两次有效库存观察为原UTC15:10:59和15:17:21，历史outcome仍unknown，非原子、非未来不可能，原请求不得重放。
+
+随后独立、已授权的after-absence-v2分配须另记：正常reconcile H1a2a39eee20-d253-14103实际0、942/0B双EOF，但正文仍allocation_unknown，error=ALLOCATION_NOT_OBSERVED_NO_RESUBMIT，absence_observation_error=ALLOCATION_ABSENCE_INVENTORY_CONFLICT，runtime提交1/kernel提交0。不能继承上一份分配的absence，也不能写已绑定、已运行模型或完整checkpoint通过。本段后继控制截面以对应原H收据为准，不把控制exit0当provider成功。
+
+现有三个Kaggle配置的正常能力查询均得到真实H控制进程exit0与双EOF：sunfo／H1a2a3a55a2b-d253-141a6为1320/0B，qiqian／H1a2a3a6614c-d253-141c7为1258/0B，tomas／H1a2a3a66a88-d253-141c8为1260/0B。三者authorization.authenticated均false，OAuth refresh为HTTP401／UNAUTHENTICATED；没有科学submit。SDK还保留remote_effect_unknown=true，不能把认证维护失败推成所有远端状态已知。用户已收到正常OAuth恢复问题；研究工作继续，本草稿没有创建认证、换授权或绕过入口。[本截面保存记录投影](V58_CONTROL_OBSERVATIONS.json)
+
 ## 7. 主线新增Rust接线与HIA已证范围
 
 本轮固定main17568f→d7b8b：9提交、56变更blob（52新、4改、0删），完整树与compare一致；两端根54/56项相同，整个research子树不变。全文审阅16件关键文本，不宣称56件全语义或全仓重跑。[固定主线](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3)
 变化集中在bellman原语与新合成实验：保留(outcome,next_state)配对、count/N经验质量、固定continuation熵型估计和1–64动作完整表。模型仍synthetic=true/DENY_ALL，数值/总体误差界None；结构工作数不是MAC或延迟。[原生映射](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/codex-rs/hepta-bellman-operator/NATIVE_MAPPING.md)
 本地一阶段四原子实验N=512的root CE均值joint−0.16192054、oracle−0.16095965、marginal−0.20995171、risk-neutral−0.24022901；后两者均差于STOP−0.2，阈值附近错误仍高。工程预跑/冻结fallback同种子同输出，不算两次独立重复。[全部正负结果](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/cloud/RESULTS.md)
-该实验的Colab CPU job另为unknown/unavailable，无终态或释放确认；本地65测试日志不能改写云或CI状态。MP1生产adapter明确未实现，本分支也没有借main的新Rust原语完成四模态接线。[平台收据](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/cloud/platform_receipt.json) · [待实现接线](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/INTEGRATION_ZH.md)
+该实验的Colab CPU job另为unknown/unavailable，无终态或释放确认；本地65测试日志不能改写云或CI状态。固定 main 的该实验仍将 MP1 adapter 列为待实现；本分支后继已有有限 MP1 接线及原包测试，见§7.1，尚未形成四模态端到端接线。[平台收据](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/cloud/platform_receipt.json) · [待实现接线](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/INTEGRATION_ZH.md)
 旧HIA完整记录路径相对guarded NumPy快10.1231%，但比direct F64慢16.5656%、比static T慢44.9784%，不推广到无记录生产部署。原始整数/原始F64转换及保存点严格动作资格只覆盖其固定profile，未原生化完整生成器/encoder/伴随。[历史完整HIA范围](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bbdfc9f7ef086c02c5c8c3ac2a090397e0539082/research/ndu_completion_20261219/OUTPUT_PORTFOLIO_AUDIT_ZH.md)
 main Q30已有402案例+28,672原生回送，另有unsupported lowering边界；我方新selector原operation仍HIA_OPERATION_UNKNOWN、目录未找回。主机健康和其他原生任务不能补成该job成功，后继adopt未做。[Q30原件](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/17568f4011b1947a3731dbc764689244b6ef0ac5/tools/hcsn/hia_q30_boundary_20261222)
+原HIA x230作业1a2a158bdfb-d253-1009c本轮仅按原host/job正常status和read各观察一次，两者均返回原job目录缺失；这是helper读取错误，原科学终态仍UNKNOWN，未replay、未新key、未adopt。[原身份观察投影](V58_CONTROL_OBSERVATIONS.json)
 早期HCSN历史48维相对同维reservoir五对皆负、六fit偏好训练负结果及head拟合CE不利项仍留在总审计；新增联合律原语没有改变这些任务结果。
 
-### 7.1 新共享 actor 推导与 MP1 源码
+### 7.1 新共享 actor 推导与 MP1 原包实测
 
 完整有限树固定物理核、回报、特征与合法动作，log-linear shared actor 有 \(\nabla CE=-E_{\widetilde P}S/\gamma\)、\(\nabla^2CE=(E_{\widetilde P}C-\operatorname{Cov}_{\widetilde P}S)/\gamma\)。路径特征直径给全族 Hessian 界 \(-B^2G/\gamma\preceq\nabla^2CE\preceq AG/(4\gamma)\)，可构造真实存入步长的一步改进下界；可选质量约束与非凹反例同时给出。[完整推导／独立复核](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/5b16f2407dbe0186713f712c55db19ad783c5c78/research/ndu_completion_20261219/actor_vector_curvature_20261222/v1)
 
-160-bit 向外区间、唯一 scalar-c 提案、独立边界资格与真实模型接口已写成 SOURCE ONLY；还没有实际三种子提案结果。参考律与实际 F64 程序分开，以完整叶误差扣除漂移和 q+ 两端偏差，不以有限差分作严格 epsilon。[已发布源](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/23405e224520bbb87481b7774009e3f0ac29359b/research/ndu_completion_20261219/state_flag_single_step_proposal_20261222/v1/source)
+160-bit向外区间与真实两元素actor编辑已经过三次科学尝试。V1的NumPy标量JSON失败、V2的长整数记录失败均保留；V3在不改变六份提案/输入、数学或阈值的前提下完成三个seed，分别8/8接受。它验证固定STEP600、旧512训练输入、P*与q+下的一次连续提案；没有optimizer、新holdout或生产部署。[V3完整结果](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/52ff0646494b226835f3b42c4aae36e85ef307e4/research/ndu_completion_20261219/state_flag_single_step_proposal_20261222/v3/results_v3) · [V1失败](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/f33b4f3bb37928a720e720803c32dff812c56021/research/ndu_completion_20261219/state_flag_single_step_proposal_20261222/v1/results_failure_v1) · [V2失败](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/b2ec62453c6b524829e9a6a2ce6db81570c9e87d/research/ndu_completion_20261219/state_flag_single_step_proposal_20261222/v2/results_failure_v1)
 
-MP1 六个 Rust 文件已新增注册成本分解、UNKNOWN 幂等保留、完整 checkpoint 与新 owner 原子 restore。rustfmt 实际 0；完整 crate 测试环境正在准备，尚无编译／测试通过结论。ACK 是原协议已接收状态，不能替代外部真实成本凭据；实际 owner、operation ID、持久化和采用／回滚仍需接线。[源码](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/71c95bc89fb6d69015108a45bd06ef07e6d09f7d/codex-rs/hepta-ndu) · [执行前协议](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/ee433b0ca02bc76e8c8ecf04806884b599bb7e29/research/ndu_completion_20261219/mp1_registered_cost_recovery_20261222/v2/pre_execution)
+MP1 六个 Rust 文件新增的注册成本分解、UNKNOWN 幂等保留、完整 MP1 状态 checkpoint 与新 owner 恢复，已在固定源码 71c95bc8 的原 `just test --locked --offline -p codex-hepta-ndu` 中实际通过：208/208、0 跳过、9 binaries；H1a2a3455e4e-d253-138fa 退出 0，stdout 0 B／stderr 30,350 B 双 EOF，原 JUnit 208 项零 failure/error。14 条 warning 全保留，实际无 retry；未裁剪为只跑 MP1 的 17 项。[原包门禁与完整日志](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/20ef25578c172e5b337b5fad6a6886c20f054326/research/ndu_completion_20261219/mp1_registered_cost_actual_20261222)
+固定源码的完整 codex-rs 子树、justfile、AGENTS.md 与 .cargo 到 3832611a 的身份已核同；本次固定 3832611a→b2ec6245 比较只有 research 与 scripts/codespell_terms.json 变更，Rust 子树保持相同。这支持固定源码门禁的适用范围，不把后继 Git head 的 CI 或 main 合并算作已通过。[源身份](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/20ef25578c172e5b337b5fad6a6886c20f054326/research/ndu_completion_20261219/mp1_registered_cost_actual_20261222/CURRENT_SOURCE_EQUIVALENCE.json) · [后继固定比较](https://github.com/TrillionniumFoundation/hepta-private-ci/compare/3832611a09b0b6e9feae10e876774279efa3583c...b2ec62453c6b524829e9a6a2ce6db81570c9e87d)
+费用仍是接口注册单位；ACK 不自动成为外部真实执行费用凭据，digest 也不授予恢复权限。实际生成器 owner、operation ID、持久化防回退、采用／回滚和端到端成本仍需接通。
+
+### 7.2 Scalar-c：两个真实记录失败保持独立
+
+| 尝试 | 已完成工作 | 实际首错与接受状态 |
+|---|---|---|
+| V1，源 46f9c375 | 三提案；7103 首批32输入重放，首输入两条 P* 指标；q+ 尚未开始 | NumPy int64 无法 JSON 序列化；H／child 均 exit1；无 acceptance |
+| V2，源 cae14c2d | 三提案与 V1 逐字相同；7103 全512输入、16批、2,048条指标和512条成对记录 | `exact_record` 将精确误差界分子转十进制文本超过4,300位；H／child 均 exit1；无 acceptance |
+
+V2 的 q+ 编译尝试／返回均为 124,266，逻辑节点 133,632，缓存命中 9,366；body／actor／独立 actor 核验实际 MAC 为 313,278,464／35,389,440／35,389,440，合计 384,057,344。科学循环至最终文件前 38.104509769 s wall／36.715635166 s CPU，与 driver／outer 窗口重叠，不相加。反向、优化器与 RNG 调用均为 0。[全部工作账本](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/b2ec62453c6b524829e9a6a2ce6db81570c9e87d/research/ndu_completion_20261219/state_flag_single_step_proposal_20261222/v2/results_failure_v1/SUMMARY.json)
+
+两个 seed 8207、9301 没有进入 V2 模型重放；没有根据结果删去它们。7103 全参数与 buffer 恢复、16批 restoration 全通过，source/input/runtime 首末相同，外层实际 wait1／ECHILD 且无日志 I/O 错误。57 件原 run 全保留，94 成员私有包 10,836,500 B 在 ROG；公开六件含完整索引与六份提案逐字对照。[实际退出和恢复](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/b2ec62453c6b524829e9a6a2ce6db81570c9e87d/research/ndu_completion_20261219/state_flag_single_step_proposal_20261222/v2/results_failure_v1)
+
+上述V1/V2是旧512训练输入上的冻结模型单步提案，不是optimizer训练、新holdout或部署。两次记录失败均无最终接受字段，既不算接受也不算改善门判负；后继V3在保持原提案与数学的情况下完成全部三seed，见§7.3，原失败不改写。
+
+### 7.3 V3：三个固定连续提案接受，质量略降仍保留
+
+H1a2a37a7444-d253-13d80实际0，child wait0／ECHILD、双EOF，31例／71项边界检查通过。V3六份proposal/input与V1、V2各逐字核对，共12项相同；48批恢复、三个最终模型恢复及source/runtime/input首末均相同。[原执行与恢复](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/52ff0646494b226835f3b42c4aae36e85ef307e4/research/ndu_completion_20261219/state_flag_single_step_proposal_20261222/v3/results_v3)
+
+| seed | 事前固定c | q+平均配对ΔCE5 | q+质量变化 | 八项门 |
+|---|---:|---:|---:|---|
+| 7103 | −0.8233088301970304 | +0.0007696940726823719 | −9.506008280535383e−8 | 8/8，接受 |
+| 8207 | −0.7955957663333324 | +0.0006449125417440744 | −1.3805812815181895e−7 | 8/8，接受 |
+| 9301 | −0.8108193787016306 | +0.0007432004471846933 | −1.6006640091159596e−7 | 8/8，接受 |
+
+ΔCE为原程序逐输入配对差再平均；质量差是保存端点均值之差，可能有末位舍入。三组质量全略降，预计路径MAC分别少4.318984533389994、3.593236718636035、4.459684905982613，不推出验证过程或部署墙钟提速。旧整数GRID、旧c_accept=0与旧q52缺失不回填；此处连续c也不能与下节的旧整数c混为同一实验。[完整正负指标](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/52ff0646494b226835f3b42c4aae36e85ef307e4/research/ndu_completion_20261219/state_flag_single_step_proposal_20261222/v3/results_v3/REPORT_ZH.md)
+
+真实工作为48个body批、1536输入展开、6144指标行、983040完整路径对；body／actor／额外actor审计MAC合计1,152,172,032，372643次q+实际编译及28253次缓存命中。0backward／optimizer／RNG／GPU。科学loop窗口87.538363768s wall、84.077579001s CPU，driver91.041511618s、outer93.89083405095153s相互包含；不能把末次成功成本当包含V1/V2失败的总研究成本。完整174成员、36,589,212B私有归档仍在ROG。[费用与原件](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/52ff0646494b226835f3b42c4aae36e85ef307e4/research/ndu_completion_20261219/state_flag_single_step_proposal_20261222/v3/results_v3/REPORT_ZH.md)
+
+### 7.4 实际selected路径：功能闭合，96对自然差值全零
+
+固定三个STEP600，每seed取已观察MNIST前32输入，比较旧整数c=−10/−8/−8与0。唯一H1a2a389c0c9-d253-13efd实际0，107/0B双EOF、child0／ECHILD。192条自然路径加30条定向见证，共222条完成；路径完成后才读取targets与旧全树保存值，执行时只走被选择的refinement。[全部原记录](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/f799b5859c9b46d357b9dc532c381b9a22e4baec/research/ndu_completion_20261219/selected_qplus_execution_20261222/results_v1)
+
+自然路径仅STOP98、T94，没有自然I/TI/IT；96对quality、reward、pixel_error和MAC差值全部严格0。这不是CE估计，也没有证成这32输入上的编辑收益。见证五路线各6条仅补功能覆盖，不充当自然到达率。实际1,830,848MAC、674节点、572个自然raw-u64、340次actor，0完整树forward／critic／optimizer；解码14个NPZ的范围仍含未执行的优化器/critic数组。
+
+资格与旧保存树的概率／image容差预声明为2e−13／2e−11；实际最大差4.107825191113079e−15／3.3306690738754696e−16，非逐位相同。914个整数count位置不同；两条baseline TI定向见证（8207、9301，input2000000）在同cell下实际actorT选择I、旧树选择STOP。未生成反事实STOP输出，不能用旧cache counts替代即时q+核。[两条完整边界差异](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/f799b5859c9b46d357b9dc532c381b9a22e4baec/research/ndu_completion_20261219/selected_qplus_execution_20261222/results_v1/BOUNDARY_SELECTION_DIFFERENCES.json)
+
+outer4.417921218s、driver3.262140975s、worker0.820309693s为重叠窗口，非匹配加速实验。此结果是两输出小生成器的功能路径，不是HIA native、Omni全权重或四模态部署。
+
+### 7.5 一般critic误差与流式界：有限资格已完成
+
+递归critic残差唯一H1a2a39a2c75-d253-14086实际0、87/0B双EOF、child0／ECHILD，8例／108检查／116记录全部完成。敏感性不可替代为物理概率、混合导数不可省、隐式分母和分支须满足域条件，相关负例全部保留。科学窗口0.30243617109954357s wall／0.093688357s CPU，包含来源门；0模型／RNG／优化器。它只验证scalar M=1的八个有限有理例，不自动给真实learned critic产生可用常数。[完整资格](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/e217c01230c5be97631572aa789caa860bad90ea/research/ndu_completion_20261219/recursive_critic_residual_qualification_20261222/results_v1)
+
+共享encoder／状态／参数曲率的条件递推已形成并经静态复核；固定定义域、所有参数复用路径和隐式混合项须保留。实际网络的全域导数常数、分支条件与算术误差仍需建立，不把条件定理写成具体大模型已验证。[曲率推导](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/8ce9c517d40e038d1b3dc01d4ffd086b04ea5521/research/ndu_completion_20261219/shared_parameter_curvature_20261222)
+
+流式向上聚合唯一H1a2a3a279bd-d253-1415f实际0、43/0B双EOF，6例／59检查通过。S6同一组已保存512行，原Fraction与160-bit网格聚合各一次，wall5.294604217s对0.003811709s、CPU5.283544728s对0.003812041s；只比较解析后的局部聚合。误差E的原分母1,511,801位降为保守170位，两转移门均true；S4原正裕量被新保守界拒绝的反例保留。不能据此宣称训练/推理加速或所有接受不变。[完整六例及原件](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/ac0647e660296d478a47e2f81ef8f1f8a3199be2/research/ndu_completion_20261219/streaming_rounding_bound_qualification_20261222/results_v1/README_ZH.md)
+
+### 7.6 当前ref身份与原函数映射边界
+
+本次直接读取Git refs/heads/main得到8ff72549f6972c29fa4466e1b77be918ad353b83；同时PR8660返回head ac0647e660296d478a47e2f81ef8f1f8a3199be2、base名称main但base_sha仍为a7c6c37848ffaddba8f4addd808c4a97945b3975，open／mergeable=true／未merged，changed_files=5027。PR返回的base_sha不替代直接main ref；mergeable也不表示required CI全绿。[本次原记录的字段投影](V58_CONTROL_OBSERVATIONS.json)
+
+本轮原函数定位仍固定e188958e6638321b17688c3ebb94f00f0c862fc9的九文件字节，不声称最新main全仓重审。新增main观察仅为元数据；与原已审快照的必要差量语义核对另列任务，尚不能把路径数量或PR文件数算作全语义覆盖。[原固定快照](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/e188958e6638321b17688c3ebb94f00f0c862fc9)
 
 ## 8. 工程门与剩余验收出口
 
@@ -127,15 +191,15 @@ MP1 六个 Rust 文件已新增注册成本分解、UNKNOWN 幂等保留、完�
 
 固定Codespell2.4.3轮包复现原876发现；31精确artifact、10编码capsule和28术语的明确文件scope保留原科学字节。新10回归及18,856文件扫描实际0，22,661输入/415,961,057B前后不变；这是本地固定合成覆盖，不是远端CI全绿。[策略](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dbdba9f5b9399a22e2ab96a4b247772c7b5d0232/scripts/CODESPELL_POLICY.md) · [完整结果](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/2ec6e188ffa8a3262544cd9494ad4fb62ddbbc1f/research/ndu_completion_20261219/codespell_guard_results_20261222)
 后继仅给no-site的official_wheels.py增加既有clen精确路径作用域；blob-size规则仅加入2件不可变完整归档，原阈值未改。[clen增量](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/24f900a091ac7ffef3c7e75bb21ad10a6c1181bb/scripts/codespell_terms.json) · [归档条目](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/63d4859952a9539040afb3226b92f40413b4f639/.github/blob-size-allowlist.txt)
-最新已读取的固定 head 8e1271cc 为 architecture pending、v8-canary in_progress、blocking-ci queued；后继 head 尚须自己的真实终态。固定3f9500c与5ecbad9的blocking/architecture等保存cancelled；3f动态CodeQL queued。5ec cargo-deny内部step失败但可用日志未取到，具体根因未知；architecture required因上游cancelled未满足success而拒绝。没有重跑/放宽，也不称已merge。PR8660仍开放，后继head须取得自己的required checks。
+此前固定 head 8e1271cc 保存的是 architecture pending、v8-canary in_progress、blocking-ci queued；不能作为后继 head 的状态。固定3f9500c与5ecbad9保留 cancelled，5ec cargo-deny内部step失败但具体日志根因未知。MP1 本地208项通过不代表当前required CI全绿，本轮未重跑或放宽CI；PR8660仍未合并。
 
 | 验收对象 | 已具备 | 仍须得到的实际证据 |
 |---|---|---|
-| 共享参数训练 | 完整链、冻结 actor 解析 L、局部一步界与反例 | 实际提案／误差，全 encoder 链，同预算与未曝光评价 |
-| 状态编辑 | 全量 P*／q+ 完整路径评分、全部负项 | 实际选中路径执行与总费用，新的训练提案；旧 q 不追认 |
-| 一般NDU | 仿射/CE/非线性有限桥接 | 原A与真实状态/物理核一致的critic及误差范围 |
-| 真实骨干 | 官方依赖完整性、失败定位与正常释放 | 完整checkpoint→READY→真实输出→codec及多模态共同成本 |
-| HIA/生产控制 | 固定算子及完整路径正负对照 | 原UNKNOWN闭合、真实owner接线、采用/回滚和端到端收益 |
+| 共享参数训练 | 完整链、冻结actor解析L、三个唯一连续提案8/8接受；条件critic/曲率递推 | 实际全encoder域的导数常数、多步共享策略训练和未曝光评价 |
+| 状态编辑 | 全量P*／q+、V3完整接受、selected222路径；96自然对全零和2见证差异保留 | 真实即时核的生产接线、有意义的自然收益与完整费用；旧q不追认 |
+| 一般NDU | 仿射/CE/非线性有限桥接、critic残差8/108/116 | 原A与真实状态/物理核一致的learned critic及全域误差预算 |
+| 真实骨干 | 官方依赖与observer字节闭包；after-absence-v2仍allocation_unknown、kernel0 | 正常资源准入及checkpoint→READY→真实输出→codec与共同费用 |
+| HIA/生产控制 | 固定算子、完整路径对照、MP1原包208/208 | 原UNKNOWN闭合、外部真实owner接线、采用/回滚和端到端收益 |
 | 工程合并 | 精确CI修复与原始结果保留 | 当前head全部required checks真实终态，不能借旧PASS |
 
 完整新结果以固定Git、ROG原件和各实际退出为准；Library配额拒绝历史不改成已保存。没有创建每小时自动任务，没有把空等或组件计时称20小时研究，也没有宣称全部阻碍或原四模态目标已经完成。
