@@ -1,25 +1,57 @@
 # Cell 系统审计与修复增量：2026-12-23
 
-本目录接续固定 c7828c2 研究发布线，保留旧源码冻结、失败记录和归档。主线审计以 e5514004 为基线；发布前核对的 main 17568f4 只新增 HCSN 研究，不改变本次所审 Rust/docs 路径。完整源码发布关系见 `SOURCE_PUBLICATION.json`。
+本目录接续固定 c7828c2 研究发布线。结构审计基线为 e5514004；先前核对的 main 17568f4 仅新增 HCSN 研究，没有改变当时所审 Rust/docs 路径。完整结构清单覆盖主线18,174个路径；这表示全仓结构盘点与关键执行链深入审阅，不表示逐行审阅全部历史分支。原始关系保留在 SOURCE_PUBLICATION.json，持续综合报告见 AUDIT_ZH.md。
 
-| 目录 | 本次新增结果 | 明确范围 |
+## 结论与执行方向
+
+采用共同执行 stem、四种计算内核家族、七个功能谱系和可调整实例数。共同 stem 统一类型端口、状态、参数身份、完整转移校验、预算、因果读集及 owner 生命周期；语义头、时序状态、持久记忆、确定性服务可以有不同计算体。PERC/MEM/PRED/CTRL/VERIFY/ACT/LEARN 是功能责任，既不等于11值 CellRole 枚举，也不要求七个独立大模型。
+
+优先保留现有 owner、journal、readback、预算及既有产品组合边界，逐步接入真实消费和第二种持久状态。严格局部通信的传播轮数、实际异步事件依赖、共享编码器与参数发布读集已在 CELL_STEM_AND_LOCALITY_ZH.md 明确；生物学命名不能代替这些工程约束。
+
+## 已执行并保留的结果
+
+| 路径 | 实际结果 | 范围与限制 |
 |---|---|---|
-| `canary/` | 旧实现六项回归全部 FAIL；修复后 86 测试 PASS，fix/fmt exit0 | 累计回归不可回退、迟到分类重算成功数；终止统计为保守下界 |
-| `persistent_frame_validation/` | 完整成功帧校验；旧16故障子例、修复7测试；真实重编译、43边界/173调用、四进程owner恢复 | 修复宿主transport；HIA源、ABI、schema不变；未知原请求保留 |
-| `colab_transport/` | 实际Colab CPU运行3组测试/22调用，产物完整下载验真，任务runtime已释放 | 有限功能资格；未在云端编译、训练或运行完整owner |
-| `journal_transition/` | 原版8故障失败；修复后330测试PASS，最终字节与测试/独立审查一致 | live/cold共用完整转移校验；旧日志格式不变；记录真实产品消费断点 |
-| `bounded_uniform_v1/` | 固定float64状态候选；128前缀/12拒绝PASS；真实Colab 12×512、12臂；独立重放73,728动作并核对144分数 | 开发D、声明生成参数；不同总成本；新训练/native/E均0；HIA和产品owner仍待接入 |
-| `asynchronous_stability/` | 条件性异步增益/扰动界、独立复核、381条精确轨迹/46,479项检查 | 数学资格；未证明生产调度前提或任务收益 |
-| `asynchronous_stability/switched_extension/` | 在线切换共同度量／变化扰动／驻留推导；432网格轨迹、69,879检查；新增HIA核695真实调用 | 分别稳定不能推出任意切换稳定；共同历史窗已独立复核；原生小核资格不代替产品集成 |
+| canary/ | 旧六项回归全部失败；修复86项通过，fix/fmt成功 | 累计回归与迟到分类统计；不是七谱系产品资格 |
+| persistent_frame_validation/ | 旧16故障子例；修复7测试；实际新构建、173原生调用、四进程owner恢复 | 完整成功帧校验，未知原请求保持；旧HIA/ABI不变 |
+| colab_transport/ | 实际Colab CPU：22原生调用及3组功能检查；完整回收产物并释放runtime | 未在云端编译或运行完整owner |
+| journal_transition/ | 原版8故障失败；修复后330测试通过 | live/cold共用完整转移，原CJ03含义不变 |
+| asynchronous_stability/ | 条件性异步增益与扰动界，381条轨迹/46,479检查 | 生产调度前提及任务收益须另证 |
+| asynchronous_stability/switched_extension/ | 共同度量/扰动/驻留条件，432条轨迹/69,879检查，695次真实HIA调用 | 各模式分别稳定不足以保证任意切换稳定 |
+| bounded_uniform_v1/ | Colab：12×512事件、12臂；独立重放73,728动作、144分数 | Uniform获知声明生成参数，信息与状态成本不同；保留作早期开发结果 |
+| matched_training_v1/ | 同一1536训练样本估计；新D的Gaussian margin 0.019081，Uniform margin 0.048258 | 早期优势在同信息下反转；完整负结果保留 |
+| scale_mixture_v1/ | 先冻结1/2/4尺度混合再开新D；Uniform/Gaussian mixture margin为0.007871/0.008629 | 两者状态均10,872 bytes；观察器CPU不同；目标只含MEM损失与投影调用成本 |
+| scale_mixture_v1/diagnosis/ | 既有轨迹中，mixture risk的损失持续由first错误扩大；完整分解保留 | 没有把只读轨迹分解称为单动作随机因果干预 |
+| finite_future_v1/ | 27根动作成本与2,529可见历史策略树精确一致；10拒绝 | 隐路径先按可见分支合并再取最小值；有限后验参考，无新D/native |
+| moment_future_v1/ | 22 case、66根动作成本与完整后验精确一致；14拒绝 | 每标签七矩，限声明被动核/可见信息/可分损失；不是全局七矩或通用后验压缩 |
+| unnormalized_moment_v1/ | 94 case、282动作值与原参考精确相等，18拒绝；无分支条件矩归一化 | 质量按原始权重递推，10,332为逻辑归一化位置；无native/新D/加速结论 |
+| learning_credit/ | 完整/对角eligibility递推与独立二次损失核对9,916项通过 | 384例近似梯度为零而真实梯度非零；逻辑trace布局不等于实测RAM |
+| learning_credit/native_q24/ | 1,306次真实B3调用：1,264合法整帧精确一致、42拒绝零写出 | 128-byte输入/64-byte输出；声明整数递推，不是整数程序的普通精确梯度 |
+| learning_credit/finite_edit_v1/ | 163原生调用、60候选、61有限编辑界；完整5/10、对角4/10机制case选中下降 | 固定案例不是统计效果估计；保留完整trace为零但存在改善1-LSB邻居的负例 |
 
-源码修复已经推送：主线候选 canary `57a3fc0`、规范 `b0d63e3`、journal `4ff2b138`、实际产品消费规范 `b6113f5`（PR #8792）；七族数值源码 `bddd9d8`。最新研究分支原先冻结的 runtime 与被修复的 cbae9bf 文件一致。修复源可直接采用新提交，旧实验仍指向原身份。
+| learning_credit/memoized_edit_v1/ | 原71评价/20选择精确保持，核心163→88 native，另14边界调用 | 完整资格102调用；缓存纯冻结回放，不复用授权/效果；未证wall加速 |
+| validation/mixed_owner_cj04/ | 共同Sparse/MEM owner；真实native22/0/1/0四进程；19最终源 | V2 348/349、单fixture修复1/1；未知结果pending；不是七谱系产品闭环 |
 
-当前推荐方向：一套执行与状态生命周期合同、四种内核家族、七个功能谱系和可调整实例数。保留现有owner/journal/readback/预算，先让现有neural slot的提交状态和输出被真实Agentd评分消费，再解耦Sparse专属状态与重放；新增真实persistent kernel后必须经过实际消费者及冷恢复。七名称与11值CellRole枚举属于不同层，当前联合学习实验主要实际更新MEM/PRED。
+混合模型的预测改进并未普遍改善控制：同一新D上，Uniform/Gaussian mixture risk目标为0.018803/0.014904，均劣于其margin策略。以上结果按实际版本分别保留，没有用较优D覆盖较差D；未来评价E未打开。CPU、状态、调用与反馈成本不能省略后称作全局NDU改善。
 
-最新研究的进展与缺口同时保留：gate-pair 18,305真实调用/6,144owner宏事件/12冷重放零新增调用；独立风险核262,148真实调用；joint belief、rollout、精确Uniform参考均有具体实现。但joint-risk的S损失0.010728386仍高于强margin的0.010703933，E=0；Uniform有理参考最多8步；本轮新增固定存储近似已跑通512步D。数值一致与恢复PASS不代替未来任务增益。
+## 产品代码发布
 
-后续验收顺序为：live/cold转移判定一致→第二状态的真实owner和产品消费→带因果读集的CTRL/MEM/PRED链→同信息同总预算未来任务收益→四臂分化比较→同target的改进器多代对照。完整数学与matched-budget/RSI协议见异步目录的研究说明。该协议区分初始冻结、标准再训练、强archive/search与递归改进器，并将meta开发成本和部署期成本分别计入。
+修复分支 fix/cell-canary-and-biomimetic-contract-fcf2（PR #8792）已发布：
 
-`python3 scripts/hepta-docs.py verify --profile development` 在恢复69个固定版本小型依赖文件后真实exit0；算法文档门禁也通过。development profile未重新验证历史实验，未评价lease activation，也不授予生产启用。
+- 57a3fc0：canary累计统计；b0d63e3：现有canonical规范；4ff2b138：journal转移一致性。
+- b6113f5：真实产品消费规范；f0a6bed：格式分类；4a61877：受限历史拼写清单与检查。
+- e45205c/0916768/c560a21：配置化真实Cell owner、提交后checkpoint评分、普通调用者消费，以及相应测试支持/测试。
+- 0dda316：Matrix SDK 0.20.1四文件升级；134 SDK/daemon测试通过，实际锁文件生成、依赖检查与scoped fix/fmt完成。
+- 81f3876：实际选中candidate/context的后置评估及保守deadline，337 Agentd测试通过、6默认跳过。
+- cc6a67b：共同stem/四内核与有限信用/矩条件写入原规范，development/algorithm/fmt通过。
+- 8e2af71：19源分6提交，实现CJ04共同Sparse与真实HIA MEM owner，旧CJ03保持；完整四进程证据保留。
 
-本轮Uniform 64-bin风险策略开发目标0.006277380，冻结Gaussian已选margin为0.011442008；收益主要来自noise-shift家庭。Uniform使用声明生成参数，Gaussian为先前估计，64-bin状态28,736 bytes而后者1,008 bytes。独立重放全部状态／调用／分数通过，不能把这项D改善扩写成同预算优势或RSI。完整综合审计见本目录 `AUDIT_ZH.md`。
+P1两包联合运行661项：Agentd为328通过、3项缺少CLI fixture失败，neuron为330通过，另6默认跳过；合计658通过。构建实际CLI后，仅复核原三项，全部通过。分段验证与CLI来源完整保留，没有写成一次全套零失败。默认provider、合格真实scorer、真实SequenceReader stage与Agentd组合仍有明确缺口；选中B的后置评价与第二状态同owner已完成对应功能资格。Matrix没有真实Synapse E2E、Bazel编译或生产数据库迁移证明。
+
+P2的16定向检查属于337全crate通过项的子集；CLI来自前片真实P1构建，当前Agentd使用Matrix0.20.1锁，不声称新CLI重建。CJ04完整测试保留348/349原失败与单项修复1/1，没有重跑348；真实native资格使用固定HIA库，Sparse模型明确为fixture。详细原证据分别在 validation/owner_p2、canonical_spec_v2、matrix_sdk_0201、mixed_owner_cj04；provider_static 保存只读接线审阅。
+
+## 当前研究发布
+
+确定性缓存源码/证据已到43d7b92，未归一化矩的新精确资格及本批原始验证记录一并保存。有限编辑与每标签矩闭包源码/证据已分别到428c08d、b9daa71；共同stem、独立审阅与27文本实际格式检查回执到5f011b7。原生eligibility到a6987f7，较早同信息负结果和尺度混合结果到5ba8741/e0195c7。完整原始证据阶段包另保留于 checkpoints/；它的时点与后续提交分开，不假称包含尚未完成的结果。
+
+现有canonical开发规范继续承载下一步工作，不另建全局计划。实际出口顺序为真实owner消费及第二状态→因果读集与局部信用→同信息和总预算的未来任务收益→四种分化组织对照→同一target上改进器本身的多代配对比较。标准再训练、冻结初始改进器与强archive/search是必要对照；多个target共享一条改进谱系不构成独立meta-runs。上述功能与数值资格尚未证明完整RSI。

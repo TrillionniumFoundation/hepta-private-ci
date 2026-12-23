@@ -34,6 +34,8 @@ Hepta 有建设以 cell 为基本单位的仿生 AI 系统的可行基础。现�
 
 从当前源码组织与 canonical 开发文档看，Hepta 的长期价值在于把语言／运行时、可恢复状态单元、任务级控制和学习采用接成一套系统。建议保持四层清晰分工：HIA 提供可核对数值语义与原生执行；cell/organ 层管理私有状态、时间尺度和通信；NDU/任务层分配目标、信用和资源；学习与版本层训练候选、独立评估并在下一代采用。组织结构、状态表示和改进器也可以成为候选，但评价规则和完整成本必须可追溯。
 
+V8 canonical 远景是 local-first 的模块化长期学习系统，明确连接请求目标编译、NDU 多尺度偏好与效用、DecisionCell/organ 组合、prompt intervention、Bellman/operator learning、因果学习账本和下一版本采用。注册表里的 40 个模块是源码/数据所有权边界，24 个 CNS organ 是组合职责，七谱系是计算/学习分工；三种数量属于不同层，均不代表这些能力已完成产品验证。建议继续保留 App Server 的真实 session/tool 执行主干，以及每个持久事实的唯一 writer，让新的细胞计算进入已有可恢复调用链。来源：[canonical V8 开发方向](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e55140041978c97454b0ba0d66f7b6b833e97850/docs/DEVELOPMENT.md)。
+
 当前 main 是 Rust/Codex 主干和 Hepta crate 的实际实现，HIA 集成／产品候选尚未合入该固定主线。因此近期路线是沿真实消费者补齐 HIA 内核和恢复语义，逐项替换已获数值与产品资格的部件。对照标准应从“能调用一个工具／输出一个摘要”提升为“状态在真实任务中被消费，错误可恢复，未来收益可测”。单独的 opcode 数、研究文件数、agent wrapper 数或候选分支数均不等于这一闭环。
 
 ### 3.2 可以直接保留的基础
@@ -50,11 +52,13 @@ Hepta 有建设以 cell 为基本单位的仿生 AI 系统的可行基础。现�
 
 全 codex-rs 的 `CellRoleV1`、`CellDefinitionV2`、`CellStepReceiptV1` 命中集中在 hepta-types；未发现普通 neuron/agentd 路径依据这些角色合同完成七谱系分派。`PopulationSparseV2` 的存在同样不能充当已启用消费者的证明。名为 cell-population 的参考 CLI 也不能替代真实 owner 消费链。
 
-### 3.4 实际产品消费尚有两个断点
+### 3.4 固定主线的两个消费断点与本轮修复边界
 
-Agentd 的 `collect_neural_signal` 直接调用 `sparse_tick` 后丢弃下一 checkpoint，只返回摘要；没有经过 Cell journal。另一个断点是 intuition request 在 neural stage 前被克隆，后续评分仍来自预构造的候选分数。仅改变 envelope 中的摘要，无法证明 cell 的数值输出参与了真实决策。
+在审计固定主线，Agentd 的 `collect_neural_signal` 直接调用 `sparse_tick` 后丢弃下一 checkpoint，只返回摘要；没有经过 Cell journal。另一个断点是 intuition request 在 neural stage 前被克隆，后续评分仍来自预构造的候选分数。仅改变 envelope 中的摘要，无法证明 cell 的数值输出参与了真实决策。
 
 第一切口应让实际 ObjectiveStart 经既有 NDU continuation 进入普通 inference owner、SequenceReader、Cell journal/readback，再由真正 scoring owner 依据已提交输出生成绑定的评分证据。保持原请求身份与绝对截止时间。Agentd 对 worker-host 目前仅有开发依赖，不能直接提升为普通依赖形成环；组合放在既有上层宿主边界。接通该消费者之后，再加新 journal 版本与真实 MEM 状态；旧 CJ03 保持原义。
+
+本轮 owner 适配候选已经把可配置 ObjectiveStart、真实文件 Cell owner、提交后 checkpoint 和宿主评分端口接入实际 canonical runner，并让普通调用者消费返回的 request；后选择评估候选进一步实现为实际选中 B 的候选及其 context 请求独立评估材料。后选择评估及截止时间修复已通过16项定向检查、Agentd全crate337/337（6默认跳过），最终十二源已推送81f3876；A→B由真实Cell输出决定，旧候选/旧context/provider失败无fallback。原16项属于337项子集。两片内部开发代号 P1/P2 均属于第十一节优先级 P1 的生产接入，不等于该节的信用链优先级 P2。默认宿主 provider、合格的真实 scorer、最终产品准入与第二种持久状态进入Agentd消费者仍有独立出口，不能因测试 fixture 能返回材料而登记为默认产品已经启用。
 
 ### 3.5 多细胞组合必须记录实际因果读集
 
@@ -90,6 +94,12 @@ Communication 为跨谱系职责。一个谱系可以由可训练 DecisionCell �
 
 持续分化变量可包含时间常数、eligibility 长度、私有 head rank、稀疏度、回放比例、路由扇出和更新频率。允许拆分、维持、合并和退役；采用取决于未来质量与全生命周期成本。最新发育研究支持多种分化轨迹，但不推出软件系统必须固定七类或不断增殖。[Gao 2025](https://doi.org/10.1038/s41586-025-09644-1)，[Liu 2026](https://doi.org/10.1038/s41593-026-02387-w)。
 
+### 4.3 最新细胞计算研究支持什么设计
+
+2026年7月的[Smart cellular bricks正式论文](https://www.nature.com/articles/s41467-026-75166-7)已经把局部相互作用用于物理模块的形状识别与损伤定位；其模拟分类NCA为98.97%，简单分布式WL基线为100%，因此应比较通信组织、恢复能力及总成本，而非只比较生物命名。2026年9月的[Reasoning with Neural Cellular Automata预印本](https://arxiv.org/abs/2609.36126)和[作者实现](https://github.com/paradigms-of-intelligence/reasoning-nca)进一步支持“共享局部规则＋私有动态状态”的计算单位，但它仍使用BPTT、replay及扰动训练。这里明确保留正式发表与预印本的区别，本轮未复现这两个外部系统。
+
+对于每轮读取前一轮快照、邻域半径至多r的固定图，在相同规则/参数、调度与时间输入及耦合随机量下，可归纳证明T轮后的本地状态只依赖初始半径rT及相应外生输入因果锥。远端发生改变的cell到输出cell的有向距离为d且r≥1时，局部传播至少需ceil(d/r)轮；该结论要求调度/外部通道没有提前泄露远端输入。对Hepta的直接推论是：私有小状态和共享规则可降低参数重复，但严格局部通信仍可能需要更多迭代。受预算约束的长程边、汇聚及广播应作为可比较的组织选项；动态图必须按实际版本与时间记录读取路径。新增推导见研究目录 `CELL_STEM_AND_LOCALITY_ZH.md`。
+
 ## 五、七谱系的源码进展与下一步 HIA 开发
 
 | 谱系 | 已核实的进展 | 下一开发切片与验收 |
@@ -100,11 +110,21 @@ Communication 为跨谱系职责。一个谱系可以由可训练 DecisionCell �
 | CTRL | affine/margin 记忆控制；joint belief、state-risk、有限 rollout；有限 HIA 风险核 | 先解决真实生成器模型误差与有界 posterior；同 belief／payload／own-state 下比较 MAP、margin、myopic risk、rollout；再接真实 MEM 和生产 owner |
 | VERIFY | 固定检查、独立数值／owner checker、评估尝试账本 | 将完整转移检查接入 admission；故障与合法边界同时验证；测误报成本，保持未来终评规则独立 |
 | ACT | host invoke/readback、请求身份、pending、replay/reconcile | 以真实授权任务连接 action 与 outcome；重试／重启不重复执行；正常与打乱反馈归因对照 |
-| LEARN | MEM/PRED 真实参数更新、有限信用与采用；主线资格投影及时间尺度机制 | 局部向量信用绑定原动作／参数；小模型真梯度参考；标量／向量／打乱信用对照；同时测适应、保持和反馈训练总成本 |
+| LEARN | MEM/PRED 参数更新；完整/对角信用差异的9,916项核对及新Q24 HIA核1,306次原生调用；主线资格投影及时间尺度机制 | 局部向量信用绑定原动作／参数；小模型真梯度参考；标量／向量／打乱信用对照；同时测适应、保持和反馈训练总成本 |
 
 `joint_continual_support.py` 最初构造七个 frozen dot 实例，只把 MEM/PRED 替换为实际学习模块。因此不能把七实例清单当作七种能力已经共同训练。
 
 每个 HIA 核先冻结形状、定点格式、舍入、溢出、时间单位、state codec 和完整输入／输出变更合同，再与独立参考比较。原生数值一致、owner 集成和科学收益分别验收。本文中的接口划分是开发方案，不是新增已发布 opcode 的声明。
+
+### 5.1 将七谱系开发落实为四种内核合同
+
+共同 stem 应只承诺有界输入、私有状态、版本化转移和可核对输出；实际计算按四种家族实现。语义小头接 encoder 的真实输出 ABI，并记录共享权重/缓存是否真的共享。时序核接实际 dt、前驱状态和离散更新规则，eligibility 与正向状态分别计量。持久核保留 WRITE/HOLD/READ/RESET 的完整语义及实际读出来源。确定性服务承担转移判定、预算、效果提交和日志恢复。
+
+对 PERC，近期最小交付是一个真实输入到量化特征再到私有 head 的消费路径，不能把已生成 Q24 特征的投影称为已经实现通用感知。对 MEM，共同CJ04 owner已同时承载Sparse与持久first/latest pair并通过真实HIA/冷恢复资格。下一片是原生完成结果的持久交回，以及进入Agentd真实消费者；失去结果的pending仍须明确处理。对 PRED，应优先选已有离散语义清楚的对角/块状态核，再把完整 `(x,v,b)` HCSN 作为另一种 profile，独立验证时间步、reset 和反向资格。
+
+对 CTRL，下一步要显式区分观测不确定性、动作导致的状态变化和未来查询价值。当前新尺度混合改善部分预测和 margin 收益，但 myopic risk 在同一 D 上更差，说明下一步重点是有限未来值与保首写语义，不能直接把更复杂的 belief 解释成更好的控制。对 VERIFY，应把现有完整纯转移检查作为 owner 准入的共享路径，并保留独立评分、原始失败和合法边界。对 ACT，先在真实授权任务中证明一个效果的提交/读回/重启不重复，再扩展并发。
+
+对 LEARN，先实现可以与完整小模型梯度逐坐标核对的局部向量信用，再研究低秩/稀疏近似和直接编辑。训练对象包括参数、局部规则和组织结构，但每类更新都要绑定原轨迹及其成本。七谱系之间首先使用可恢复的有界串行 macro-step；存在真实异构状态和稳定收益后，再用同预算实验判断异步并行、split/merge 和组织演化是否值得其额外开销。
 
 ## 六、最新研究结果：进展与尚未解决的收益问题
 
@@ -163,6 +183,77 @@ CPU 是同次 Colab 的 Python 参考实测，每观察器共享给三策略；�
 
 本轮闭合了固定存储候选运行 512 步的实现缺口。学习参数、全程精度界、同预算未来收益、HIA 后端和产品 owner 接入仍需各自验收。
 
+### 6.6 同一训练信息下重新比较：原先的优势反转
+
+为控制上一轮的参数来源差异，本轮另行实现 Uniform/Gaussian 两种观察器，共用同一批 1,536 条平衡训练样本、相同四种时间假设、16 个 bin 和相同的污染背景。类别均值及两个方差由同一份训练数据估计；非正方差显式拒绝。Q24 有限域之外的概率进入 OVERFLOW，不通过截断重归一化制造证据。训练集身份为 `a58c068e66cf84090d76a5d93feeb98ce97db4aa3bb7fd690bf37f7ea4430efe`；参数和训练统计均保留。
+
+随后在新 seeds 2026122303/04、六个 family、每条 512 步上实际执行 D，共 6,144 个事件、六臂、36,864 个动作、72 条分数。训练 wall 0.05268 秒；D wall 24.07882 秒、CPU 23.44826 秒。两观察器数组均为 3,616 bytes。结果是 **Uniform margin 0.04825823，Gaussian margin 0.01908113；Uniform myopic risk 0.05650117，Gaussian myopic risk 0.01936373**，目标均越低越好。Uniform MAP 和 margin 在该次均值相同。
+
+这是必要的负面结果：上一轮使用已知生成常数的 Uniform 优势，不能外推为同信息条件下的优势。匹配训练后的有限支持观察器在尺度变化时频繁进入背景分量；其 outlier 后验超过 0.5 的比例为 20.7357%，Gaussian 为 0。后者的高斯尾部也不保证真实校准，只说明当前声明模型的适应方式不同。
+
+独立检查共 **112,091 项 PASS**，从空态重放全部动作、核对 73,728 个状态值和对应 flags，使用整数/Fraction 重算 72 条分数且最大差为 0；训练矩也独立核对。完整成功、初始检查器字段错误、修正版本和云端回执均保留。此轮 E/native 仍为 0，两个 seed 不是足够的普适收益证据。来源：[完整同训练信息结果](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/5ba8741ca521273739d0b98518b2bcde2efe4745/research/cell_system_audit_20261223/matched_training_v1)。
+
+### 6.7 冻结尺度混合后使用另一批新 D
+
+针对上一轮开发结果，增加 episode 内固定的尺度潜变量 `λ∈{1,2,4}`，先验各 1/3。Uniform 和 Gaussian 使用相同潜变量集合、同一份已冻结参数和原有时间假设；三分量依据观测 evidence 混合。没有重新读取新训练数据拟合参数，也没有使用 D 的真实 noise-shift 标签选尺度。源码及协议在新 D 前推到 `64248c8`，有限资格随后推到 `c758f11`；实际运行使用新 seeds 2026122305/06。
+
+这次 HeptaRuntime Colab CPU 任务完成 6,144 个事件、12 臂、73,728 个动作和 144 条分数；D wall **81.59744 秒**、CPU **80.84525 秒**。runtime 已实际回收并确认释放。四观察器的同批结果为：
+
+| 观察器 | MAP 目标 | margin 目标 | myopic risk 目标 | 数组 bytes | 观察器 CPU／6,144 事件 |
+|---|---:|---:|---:|---:|---:|
+| Uniform nominal | 0.03947080 | 0.03947017 | 0.05317930 | 3,616 | 7.12239 秒 |
+| Gaussian nominal | 0.01104795 | 0.00947898 | 0.01120091 | 3,616 | 8.31466 秒 |
+| Uniform scale mixture | 0.00901469 | **0.00787101** | 0.01880307 | 10,872 | 19.93802 秒 |
+| Gaussian scale mixture | 0.01118333 | **0.00862873** | 0.01490426 | 10,872 | 30.50451 秒 |
+
+表中 CPU 是观察器一次更新供三个策略共享的实际消耗，不应乘三；状态数组不包括 Python 对象、工作区和三策略另计的 54 bytes。两个新 seed 上，Uniform mixture margin 对 Gaussian mixture margin 的目标差分别为 −0.00068275 和 −0.00083269。Uniform 的 outlier 后验超过 0.5 的比例从 19.7428% 降至 0.2930%。结果支持继续研究尺度不确定性，但不能据两个开发 seed 宣称优势已普遍成立。
+
+成本同样改变。相对 Gaussian nominal margin，Uniform mixture margin 的目标降低 0.00160797，每事件多用约 1.89182 毫秒观察器 CPU，多存 7,256 bytes。若仅临时把目标写成 `J+λ_CPU·CPU秒/步`，不计其他成本的交点约为 λ_CPU=0.84996；这只是局部敏感性分析，不能代替完整 NDU。myopic risk 在两种 mixture 上均弱于各自 margin，并且 Gaussian mixture risk 比 Gaussian nominal risk 更差。
+
+混合模型具有一个精确但范围有限的性质：`P_mix=Σπ_kP_k`，故任意声明分量的累计预测负对数损失满足 `L_mix−L_k≤−logπ_k`，均匀三分量为 `log3`。它不推出记忆控制损失、任务回报或 CPU 成本的同类界。确定性小规模资格检查 432 条独立潜变量路径、126 项比较和 12 类拒绝；新 D 的独立重放完成 **222,139 项检查**，144 条分数最大差为 0，全部 source/参数身份一致。完整结果与压缩轨迹：[e0195c7](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/e0195c74ec913a3c4c412e1e07fc636fa9c35589/research/cell_system_audit_20261223/scale_mixture_v1)。
+
+本轮科学推进依次完成了假设提出、同信息反证、模型修订前冻结、新 D 实验和独立重放。它没有打开未来 E，也没有把依据 D 作出的修订重新称为预先独立的最终评价。
+
+### 6.8 从既有轨迹定位控制损失的持续机制
+
+对已冻结 trace 做只读分解，Uniform/Gaussian mixture 的 risk 相对 margin 的目标分别增加 0.01093206/0.00627553；投影调用罚项反而减少 0.00005501/0.00009342，节省远小于新增记忆损失。差距主要来自 noise-shift，四条 hold-suffix 流的两策略动作完全一致。
+
+Uniform mixture 的 first 错误步数由 margin 的 124 增为 risk 的 745，Gaussian 由 137 增为 542；最长错误段达到 72 步。两核 risk 的 first 错误起点分别有 41/47、24/31 次是在真实 HOLD 时执行 RESET。随后即使真 WRITE 且执行动作也为 WRITE，保首写语义仍只能修复 latest，不能替换错误 first；完整轨迹分别有 162/134 个这样的已观察步。
+
+这确认了实际损失分解和确定性 MEM 持续机制，没有把所有差距归结为短视：trace 未保存完整后验与三动作风险表，模型失配和未来信息价值仍混杂。本轮没有替换动作重跑的闭环反事实。下一最小参考把当前动作之后的可见观测分支纳入有限 Bellman 计算；同可见分支的潜在路径必须先合并，再选择未来动作，避免让 controller 看见隐藏真事件。完整有限 belief 与当前七矩布局的适配另行证明，不能直接宣称已有尺度模型多步控制器。
+
+完整只读分析、逐流表及代码：[9ecea28](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/9ecea288092ba8acf5acf889f2c69ca7efc37318/research/cell_system_audit_20261223/scale_mixture_v1/diagnosis)。
+
+### 6.9 有限未来值已完成可见信息资格
+
+新参考使用完整有限后验，对当前之外 0、1、2 个阶段计算精确 Bellman 分数。它在未来潜在路径具有相同可见 `(observation,payload)` 时先合并，再取最小值；实际 MEM 只沿所选假设动作更新，环境转移核保持被动。h=0 在数学上退化为原两槽矩风险和投影 calls，未声称 NumPy 近同分时逐 bit 相同。
+
+三个小模型共九个 case、27 个根动作分数，与独立穷举的 2,529 棵可见历史策略树和 38 条累计潜在路径逐项精确相等；另有十类非法输入或预算耗尽拒绝且原输入不变。在保首值例，h=0 选 RESET，有后续区分信息时 h=1 选 HOLD；将两隐状态的未来观测合并后仍选 RESET。因此参考没有把不可见真事件泄漏给 controller。
+
+实测最大为 43 个决策节点、16 个逻辑 live posterior atoms、30-bit 检查点标量。4,096-bit 约束只覆盖明确检查点/输入与存储值，不代表所有 Fraction 临时运算；work_units 也不是 CPU 指令数或硬 wall 上限。这次没有新 D、训练或 native 调用。源码、独立复核及实际格式回执已推：[c885356](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/c8853564a298f6bac51355b40e613d5bea040715/research/cell_system_audit_20261223/finite_future_v1)。
+
+### 6.10 七矩可闭合有限未来值，但必须按标签保存
+
+前一完整后验参考已进一步压缩为每个隐藏标签的一行七矩：`(w,v_first,m_first,s_first,v_latest,m_latest,s_latest)`，分别记录标签质量、有效质量、一阶与二阶未归一化矩。两个有效质量在当前 MEM 合同下相等，保留七个槽位是接口选择，不是最小维度定理，也与七种细胞谱系的数量无关。
+
+成立条件明确：外部核 `K(g',event,payload,observation|g)` 只能依赖已保存的标签；实际 MEM 动作不能改变该外部核；损失为两个槽的平方误差及有效位误差之和。WRITE 对 first 的矩变换是 `(v,m,s)→(w,m+p(w−v),s+p²(w−v))`，对 latest 是 `(v,m,s)→(w,pw,p²w)`。这些变换线性；先按未来可见 `(observation,payload)` 合并并归一化后，再选择后续动作。由即时损失只依赖这些矩、可见分支概率和后继矩也只依赖这些矩，可逐层归纳得到有限 Bellman 值相同。
+
+实现使用精确 Fraction，当前只接受当前之外 h=0/1/2、至多8个标签、64条模型边、16个观测符号。冻结后的实际资格 **22个 case、66个根动作成本与完整后验逐项相等**，14项非法输入/预算拒绝，原输入修改数为0。两组不同协方差或高阶结构但同矩的后验，在三种 horizon 下动作值仍相等；这六个配对复用前述 case，不另算独立实验。资格进程 wall约0.265秒，内部约0.150秒，未据此报告加速比。
+
+两个反例限制该结论：仅存全局七矩会丢失标签与记忆的关联；若未来观测取决于理想记忆是否等于零，则相同一二阶矩仍可产生不同观测分布。因此当前带连续 nuisance 相关性的尺度观察器不能直接套用。规划树增长、Fraction 临时值开销、真实 wall/RSS 上限也没有被七矩闭包消除。当前没有新的 D/E、HIA 调用或持久 owner 提交。
+
+源码、条件证明、冻结材料与实际资格已推：[b9daa71](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/b9daa713ff8ed179f4bb7a64b9ce795798dcc913/research/cell_system_audit_20261223/moment_future_v1)。根审阅特别核对了整数 payload 的可实现二阶矩范围、有效位同步、先合并再取最小值以及反例与实现输入域的分离。
+
+### 6.11 未归一化矩保持有限动作值，消去分支条件归一化
+
+进一步保留每个可见子分支的原始质量。若根质量为w、子质量为s_z，则条件可见概率为π_z=s_z/w；把即时损失和调用成本都按当前质量计量后，未来项直接累加各可见分支的未归一化最优成本，不再乘一次s_z或π_z。仍须先合并同一可见观测/payload的隐藏来源，再取最小值。有限horizon归纳给出 `Qbar(αμ)=αQbar(μ)`；正质量保持动作与同分顺序，零质量按约定返回全零成本/HOLD，不能当作正常生产后验。
+
+六源冻结后只执行一次资格：原22基准乘四个正质量得到88个情形，加上ε=2^-80且根质量1/17的3个稀有分支和3个零质量情形，合计 **94个情形、282个动作值对照、18类拒绝**。完整后验/原条件矩参考各实际调用25次，成本精确误差与动作分歧均为0；旧22基准同时匹配原封存结果。拒绝包括合法4096-bit输入经计算变成4097-bit时明确报预算不足，不返回近似动作。所有科学源及七个固定引用前后不变。
+
+这消除了对应参考中的10,332个条件矩标量归一化位置，但固定损失除法、Fraction约分、整数矩输入验证仍存在。内部raw root/branch矩的峰值98个标量不包括调用方原belief、Python对象或日志，不是RSS。总功能wall300.988561ms、CPU298.233202ms；没有受控性能试验，不据此报告加速比。
+
+原始75,663-byte包40成员全部保留，扩充118,509-byte包增加4项取回/冻结回执。只读回收核对全部282成本、91个正质量情形的结构计数、3个零质量与18拒绝，没有重跑规划器。该片没有新T/D/E、训练、native或owner提交；下一HIA h=0整数动作值核须另行冻结ABI、范围和原生资格。源与完整记录位于研究分支 `unnormalized_moment_v1/`。
+
 ## 七、计算神经科学如何转成下一轮可执行干预
 
 下面的工程应用为本次推论，文献本身没有证明 Hepta 的收益。
@@ -175,8 +266,53 @@ CPU 是同次 Colab 的 Python 参考实测，每观察器共享给三策略；�
 | [Human hippocampal ripples，Nature Neuroscience 2026](https://doi.org/10.1038/s41593-026-02291-3) | 回放与组合规划的关联 | 任务相关／随机／顺序打乱回放，保持相同读取次数；软件因果收益须自己测量 |
 | [Loss of plasticity，Nature 2024](https://doi.org/10.1038/s41586-024-07711-7) | 持续学习中的可塑性退化 | 低利用单元选择与随机单元选择对照，匹配刷新数量和初始化分布；同时测新任务适应和旧任务保持 |
 | [Critical dynamics，2026-12-18](https://doi.org/10.1038/s41467-026-79645-9) | 动力学指标作为调节信号 | 独立加入扰动探测与调节臂，计探测成本；临界附近并不替代全异步图的稳定性条件 |
+| [BrainTrace，Nature Communications 2026](https://doi.org/10.1038/s41467-026-68453-w)及[当前官方算法文档](https://brainx.chaobrain.com/braintrace/tutorials/drtrl.html) | 可编译的在线 eligibility；对角/因子化近似 | 先用同一离散核核对完整梯度和近似偏差，再比较总状态与 wall time；不能将时间维度节省等同全部参数零成本 |
+| [gBTSP，2026-11-14 在线接受稿](https://doi.org/10.1038/s41467-026-79000-y) | 行为时间尺度的 plateau 信用 | 对慢 eligibility、多时间常数与触发事件做消融；把深度/循环造成的信用传播限制列为实验变量 |
+| [Amygdala astrocytes，Nature 2026](https://doi.org/10.1038/s41586-025-10068-0) | 慢调节与记忆表征的交互 | 作为 MEM/PRED/LEARN 的可选慢 profile，比较有/无调节和相同额外状态预算；不凭生物细胞名称直接新增第八种软件谱系 |
 
 参数场、NDU 和 Hepta Neuron 可统一到“状态如何演化、局部信用如何形成、候选为何采用”三个可检验问题。全局 NDU 用于统一目标和资源分配，局部向量信用与 eligibility 提供方向和归属；两层职责不能互相代替。
+
+本轮还补全了一个局部信息反例。在 θ=0，`U₊(θ)=−‖θ−a‖²/2` 与 `U₋(θ)=−‖θ+a‖²/2` 给出相同当前 NDU；仅依赖该标量及相同当前位置的更新器给出同一个 v，两种改进量之和为 `−‖v‖²`。所以仅有当前标量不能保证任意高维编辑都正确。对随机动作模型，局部 score 可在共同支持和可交换微分等条件下提供方向；减去的 baseline 必须对动作前历史可测。对可微时序 cell，精确局部 eligibility 满足 `E[t+1]=A[t]E[t]+B[t]`，但参数相关输入还需计入跨细胞路径，且一般状态成本为 state_dimension×parameter_dimension。这使下一步 LEARN 的信息需求和近似成本可被直接测试。来源：[局部信用推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e0195c74ec913a3c4c412e1e07fc636fa9c35589/research/cell_system_audit_20261223/learning_credit/CREDIT_ZH.md)。
+
+进一步实现了冻结参数的小型完整/对角 eligibility 对照。误差恒等式为 `Δ[t+1]=J[t]Δ[t]+(J[t]−D[t])Ê[t]`，可沿实际核的增益与省略项递推上界；若梯度误差上界小于近似梯度的欧氏长度，便有充分下降方向判据。不同数学路径的矩阵幂及独立二次损失有理数导数检查覆盖 108 组动力学、2,916 个参数/目标组合，共 **9,916 项 PASS**。其中 384 个组合的近似梯度为零而真实梯度非零。两状态例具有完整四元素、压缩对角两元素的逻辑布局，同时明确暴露跨状态信用的丢失；当前 Python 核对器仍保存完整元组与前缀，未测压缩运行时内存。这组纯实数资格未运行外部学习库或 HIA，也未进行训练。随后独立完成的 HIA 切片采用下面明确的整数递推合同。
+
+精确来源：[推导与范围](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc4c23545b28164606dde2b759c1bc4c89ec5c48/research/cell_system_audit_20261223/learning_credit/TRACE_APPROXIMATION_ZH.md)、[实际资格记录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fc4c23545b28164606dde2b759c1bc4c89ec5c48/research/cell_system_audit_20261223/learning_credit/TRACE_QUALIFICATION.json)。初版表述、独立审阅及精确化记录保留，最后 `just fmt` 成功且所有已测源码字节不变。
+
+### 7.1 局部信用已新增真实 HIA Q24 更新核
+
+本轮把两状态下三角动力系统的前向状态、完整四项 eligibility 与压缩两项对角 eligibility 放入同一 HIA 原生调用。固定 `A=[[a,0],[c,d]]`，`|a|,|d|≤1/2`、`|c|≤1/4`，参数及外生输入的绝对值至多1，各状态/trace槽至多4。采用偏置 signed Q24 编码，完整点积形成后统一向负无穷取整；代数闭域保证合法输入的 unsigned 中间量不溢出。全部输入与输出范围先完成检查，最后才进入唯一写出 block。
+
+真实 B3 编译、ELF object、链接库和 ctypes 执行均已完成。**1,306次原生调用通过：1,264个合法整帧输出与独立 signed 整数参考及 Fraction 矩阵表达式逐字相同；42个非法输入拒绝且输出保持原字节。**多步资格把实际 native 返回状态接回下一步，并逐次检查输入、workspace与guard保持不变。两步交叉路径得到 `E=[[1/2,0],[1/4,0]]`，而对角近似重建为 `[[1/2,0],[0,0]]`，把遗漏信用路径从纯实数例落实到原生整数执行。
+
+输入128 bytes、输出64 bytes、workspace0；输出的64 bytes包括前向状态16、完整trace32及对角trace16。这是ABI量，不是进程总内存，也没有在生产系统测量换用压缩trace后的节约。资格wall约58.1 ms，1,306次FFI调用区间合计约1.015 ms，仅记录单次功能运行成本。它实现声明的整数递推，不是整数映射的普通精确实梯度；拒绝零写入也不等于任意指针安全、线程原子性或崩溃事务。
+
+独立审查核对了偏置恒等式、八个输出闭域、最大中间量、两个参考计算路径、调用计数和唯一写出位置。十项科学源在构建前冻结，构建、资格、取回与实际 `just fmt` 后均保持字节不变，未在格式化后重跑测试。链接库21,288 bytes，SHA-256 `78fd826f6950773e375338c9b9a6fb685f0704695e93dbddb9ef26075954650f`；完整发布证据171,906 bytes，SHA-256 `e09afe6dbfdd31719764fb92366c203e708fe6ca0178fbe7d6ce5116af48241b`。源码及证据已推：[a6987f7](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/a6987f7aef91eda2a70a3589b7cf6980e98c836c/research/cell_system_audit_20261223/learning_credit/native_q24)。
+
+该原生核切片只验证声明的整数递推。随后独立冻结的有限编辑切片已完成下面的真实候选前向重放；生产学习消费仍需版本事务与任务评价接线。
+
+### 7.2 有限权重编辑已经实际执行，完整 trace 仍有离散盲点
+
+每个 episode 固定初态、外生 A/u 序列、目标和参数版本。完整与对角策略分别读取自己的终端 trace 视图，以同一预先固定的 `η=(1,1/4,1/16)` 生成三个候选；参数向下取整并裁剪后，每个候选都从同一初态重新调用原生库。三个候选全部评完后，选择固定顺序中第一个严格降低整数损失 `J=(x_latest−target)²` 的候选，否则保留基线。零编辑与重复候选在这一版也真实执行。
+
+实际执行 **163次原生调用：23次基线步、138次候选步、2次事前声明的诊断 witness 步**。十个固定机制 episode 共60次候选评价、61项精确有限编辑界核对；三类 context/版本/参数域错误均在原生调用前拒绝。候选结果包括25次严格下降、21次零提案、2次损失增加、2次损失相等、4次参数舍入无变化和6次裁剪无变化。完整策略在5/10个 episode 选中下降，对角策略4/10；这些是构造性机制资格，不是随机任务上的效果估计。
+
+返回规则保证同一上下文内实际损失不增加；它不要求提案梯度正确。令量化单位为 `1/Q`，`S[t+1]=q[t]S[t]+1`、`q[t]≤3/4`，实际参数改变量为 δ，则完整 trace 给出的终端线性预测 d 与实际输出变化 Δ 满足 `|Δ−d|≤S[T](1+‖δ‖₁)/Q`。资格以 Fraction 检查全部候选和 witness 的状态界与损失界；δ 始终使用实际舍入和裁剪后的值，未把未裁剪步长代入小误差界。
+
+最关键的负例是：一个两步系统的完整与对角终端 trace 都为零，两策略因此只提出零编辑，但预先声明的参数 `+1 LSB` witness 使输出从0变为−1 LSB，整数损失从1降为0。该 witness 没有加入选择器。因此即使完整量化 trace 也不能保证发现离散邻域中的改善；重新执行同一零提案无法消除这一盲点。另一例显示大步长确实增加损失，另一个显示参数变动后输出仍停留在量化平台。
+
+提案与接受规则目前由 Python 执行，前向及 trace 为实际 B3 原生调用。两策略使用同一同时输出完整/对角 trace 的库，未测独立压缩实现的内存或速度优势。返回的参数选择也不是生产 owner 的提交。接下来可分别验证确定性结果复用所减少的实际调用，以及另行冻结的离散探索规则；这两个改动不能混入已冻结 V1 或被当作新的独立评价结果。
+
+源码、理论、完整调用记录、独立审阅及103,657-byte证据归档已推：[428c08d](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/428c08d858befe4da724da653a762a855d6ed1d7/research/cell_system_audit_20261223/learning_credit/finite_edit_v1)。随后统一实际 `just fmt` 成功，有限编辑、七矩参考、共同 stem 与审阅共27个文本文件字节未变，未在格式化后复测；共同 stem 的因果局部性假设也已推至 [5f011b7](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/5f011b74d8e510a2217dc3e9c16ab0142e943152/research/cell_system_audit_20261223)。
+
+### 7.3 确定性回放缓存保留原选择，核心调用从163降至88
+
+对同一个冻结纯数值原生库、完整episode上下文和实际参数向量，完整回放结果可以复用。缓存key包含内核身份、episode版本/初态/目标/A/u/基准参数及实际候选θ，保存不可变轨迹；调用者取得新的结果容器，不能修改共享缓存。仅在真实原生回放完整成功且调用计数匹配后插入；日志或外围封装随后失败，不被误说成全事务回滚。缓存不用于owner授权、工具副作用或不确定宿主调用。
+
+预注册V2资格中，原71次评价、60次候选评价、20次最终选择全部与冻结V1精确一致；完整策略5/10、对角4/10及零trace离散盲点均原样保留。核心路径为32次真实回放、39次命中，共 **88次原生调用（23基线＋63候选＋2诊断witness）**，相对V1的163次减少75次，即46.0%。另有14次专门边界调用，整次资格总数为 **102**。三个非法绑定在原生调用前拒绝；跨内核/上下文隔离、容量与返回容器变更都有独立检查。
+
+资格总wall为36.016349ms、CPU为34.319731ms，ctypes原生区间累计0.130228ms。旧V1的25.971156ms来自另一工作负载/进程，不能据此作因果加速或减速判断。本次证明相同候选/结果下的实际调用减少；key构造、身份核对、对象分配和日志成本仍需计量。核心缓存704个u64轨迹标量为5,632字节payload，不等于Python总RAM。
+
+六源和八项结果/审阅/格式文件已分两项提交推送，最终为 [43d7b92](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/43d7b92c1cf59c8f7948cc0c9ad98c611dbaaea8/research/cell_system_audit_20261223/learning_credit/memoized_edit_v1)。资格只执行一次；初稿V1未执行，修订源与差异保留。原始45成员归档保留于扩展135,660-byte归档；全工作负载81次服务=39次真实回放＋42次命中，与核心32/39分别记录。最后实际仓库格式化通过，12个既有文本与原工作树修改均未变化，未在格式化后复跑原生资格。
 
 ## 八、本次补全的条件性稳定性推导
 
@@ -212,6 +348,14 @@ E(k)\leq R+q^{\lfloor(k+D)/L\rfloor}[V(0)-R]_+.
 还构造并执行精确 Fraction 资格：381 条轨迹、46,479 项检查全部通过；包括最旧读取紧例、批量更新、单侧舍入和双侧扰动。一个反例严格否定“每个 epoch 只加一次 epsilon”：两独立 cell、q=1/2、调度 (1,1,2)、每次扰动 1、零初值，三步误差 3/2，大于错误公式的 1。
 
 永久 MEM HOLD 保持不同合法历史的距离；非退化乘积域上其自增益至少 1，不能纳入全状态严格收缩。应对动态子图证明条件收缩，MEM 独立维护精确持久语义。有限数学资格没有运行生产 Hepta，也不替代实现中 A、D、M 等前提的核实。
+
+### 8.1 在线参数采用与内核切换
+
+进一步构造了两个各自严格收缩的截断线性核，却在逐步交替时维持非零二周期。这直接否定“各冻结版本分别稳定，所以任意在线采用也稳定”。如果所有可采用核共用同一组正权 w 和统一 q<1，上述异步界仍成立；两条轨迹选择不同内核时，跨核差必须加入残差，不能略去。分块残差 e_m 变化时，安全递推为 `V_(m+1)≤max(qV_m+e_m,e_m/(1−q))`。
+
+没有共同度量时，可在同一状态含义和全版本共用历史窗口下给出驻留条件。换度量系数 κ 与旧核的完整收缩块数 n 要满足 `κq^n<1`；切换前旧 pending 完成，权重与固定参考度量统一等价。反例中 q=3/4、κ=8，同步无延迟驻留八步满足 `8(3/4)^8=6561/8192<1`；共同最大读龄为二时，充分驻留变为八个三步块，即二十四步。这是充分条件，并非最短必要等待。
+
+扩展精确资格完成 **432 条轨迹、14,208 次更新、69,879 项检查**。随后使用固定 B3 实际编译 Q24 HIA 核，并完成 **695 次真实 native 调用**，包括合法网格、随机边界、非法输入零写入、逐步切换二周期、驻留以及延迟轨迹。新共享库 13,096 bytes，SHA-256 `1098795a821c3e4bab1e1b03ac7d55521633666c5ff8d2688656b1fa7e18b1a8`；完整构建身份以原始 `BUILD_RESULT.json` 为准。原始失败、修正的共同历史窗口条件及独立源码复核保留。上述实验验证有限定点实例，没有声称七谱系生产图已自动满足增益条件。来源：[439cbf2](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/439cbf270947220e4388290d65ac10b5b698c793/research/cell_system_audit_20261223/asynchronous_stability/switched_extension)。
 
 ## 九、如何可识别地验证 RSI
 
@@ -268,6 +412,72 @@ D_{g,b}=G(I_g,M_b,B)-G(I_0,M_b,B).
 
 实现已推送：[4ff2b138](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/4ff2b13822bfeeb76068e0aafe6472462f2bdfe7)，追加到 PR #8792。独立源码审查未发现阻断问题。
 
+### 10.5 发布所需的格式与拼写检查修复
+
+CI 中的格式选择器曾把研究输出 `BUILD.json` 按 Starlark 构建文件处理。修复使用明确的 BUILD、BUILD.bazel、WORKSPACE、WORKSPACE.bazel、MODULE.bazel 文件名和原有后缀规则。新回归在旧实现暴露五个断言失败；修复后 34 个范围检查及 5 个真实 rustfmt 检查通过。实际 `just fmt` 成功，最终两源与测试字节一致。提交：[f0a6bed](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/f0a6bed3a22f72d8d12ca9b5ccf98bed40cf116f)。
+
+另逐条审阅了固定基线已有的 169 条 Codespell 命中、共 40 个文件，包括二进制 ZIP、编码串、数学/API 名称、多语言和应保留的文献字面内容。发布的处理固定整文件 blob、逐行内容哈希和清单身份，只对已审阅行生成文本投影；三份 ZIP 采用精确路径排除。没有全局忽略单词或通用正则。源文件变动即失去该豁免，新增行仍正常扫描。
+
+九个真实 Codespell 2.4.3 单测全部通过；完整 40 文件原始语料实际重现 169 条、退出 65，经审阅投影后零命中、退出 0，原文件字节均未修改。官方固定 action 的实际容器挂载路径另有原始核对。最后 `just fmt` 成功，四个提交文件逐字节不变，未在 fix/fmt 后重跑测试。提交：[4a61877](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/4a618773bd78323eda27fa4fd128e576c8c09522)。这些局部验证不能替代 GitHub 上尚待完成的 required gates。
+
+### 10.6 已推送真实 owner 到提交后评分的适配
+
+新增 `AgentdCellPopulationStageV1` 使用真实 `CellPopulationRunV1`，读取已见证的当前 checkpoint 后才调用宿主 scorer；普通 runner 消费其返回的实际 request/policy。提交身份绑定 canonical context、source、原完整模板及 state 已核实的固定 scope。重复和过期请求只走原请求读回/恢复，不用新 identity 重发。普通配置的 ObjectiveStart 调用者须提供 Cell stage，缺失时明确失败，不能用旧摘要路径替代这项条件。
+
+该片经历三版审阅。V3 定向 **10/10 PASS**；第一次完整构建被系统 oomd 终止，原 runtime 没有确定终止状态，未虚构退出码。单并发重试两包共执行 **661 项，658 PASS、3 FAIL、6 个默认跳过**：其中 Agentd 执行 331 项（328 PASS、3 FAIL），neuron 执行 330 项且全部通过。658 是两包通过数之和；三项失败都是缺少真实 `codex` 二进制。随后从同一源码构建 CLI 成功（978.251 秒），只复测这三项 native-capture 集成测试，**3/3 PASS**，其含构建耗时 682.569 秒、实际 nextest 1.517 秒。原 658/661 的失败结果没有改写成全绿；CLI 初次不明来源取消也单独保留。
+
+之后 scoped `just fix`、`just fmt`、diff 检查均 exit0。Clippy 自动修改了一个非约定文件的两处旧闭包，范围检查拒绝收档；该补丁和失败回执已保留，仅在专用工作树恢复该无关文件，再格式化并收档最终十个路径。没有格式化后重跑 Rust。十源中七个因格式变化而字节不同；静态差异及词法核对确认 literal/import 不变，剩余为排版、尾逗号和等价表达式 block，未发现新的实现变更。该核对不冒充 Rust AST 证明。
+
+最终十源以三项小提交推送，最终为 [c560a21](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/c560a21b87a55ca109e3434bca9becc8941dca8c)，保持此前格式、拼写和 journal 修复。原始证据归档 256,620 bytes，SHA-256 `7cc1ccd881b1e94b274f89703f6c392469a84d2b7099e9a08d120e16146f008c`，72 个归档成员及十源身份已核对。
+
+实际回归使用文件 journal、独立 witness IO、Sparse 转移及普通消费者，但 inference/scorer 的测试材料仍是 fixture。它关闭了可配置 owner 输出被丢弃、真实评分消费及上下文绑定这一片；默认宿主、合格生产 scorer、最终 V3 产品准入、异构 native 状态及多细胞事务仍未因此完成。后选择评估材料和时间转换修复另有独立代码与测试阶段。
+
+### 10.7 Matrix SDK依赖与接口升级
+
+在SDK wrapper/daemon的实际Rust验证过程中，本轮把Matrix SDK从0.19.1升级到0.20.1，并适配新版默认开启的event cache可用性API。三个session activation路径均保留cache存在性要求。实际Cargo解析得到统一SQLite底层依赖；保留SQLx兼容补丁及历史vendor文件，移除已不再被解析选择的旧MatrixSQLite/imbl/anymap2补丁入口。Cargo.lock与MODULE.bazel.lock来自实际解析及 `just bazel-lock-update`，没有手工伪造锁文件。
+
+两包实际 `just test` 为 **134/134 PASS、0 skipped**；同CI版本的cargo-deny检查、既有guard、定向 `just fix`、`just fmt` 和diff检查均通过。最初两次编译因隔离检出缺少MODULES.json与共享UI源而失败，补入同一baseline的准确Git blobs后完成第三次测试，原失败均保留。Clippy触及的一处无关baseline改动已保留补丁后恢复；最终SDK只有两处额外换行变化，按仓库要求未在fix/fmt后重跑测试。
+
+root实际从发布父版本c560a21取得四个旧blob，逐项核对等于已测基线，然后发布四个最终blob至 [0dda316](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/0dda3165e9521e8198e5d3eb90fd42ddca2c6359)。既有P1、journal、格式和拼写修复保留。完整原始证据1,971,496 bytes，SHA-256 `9e3ff5eea7bafdd3bdab0374722de4ad6e5ff561dfd4101945e52979825e26fd`，70个归档成员已核对。
+
+当前证据覆盖源码依赖、SDK wrapper与daemon功能；没有运行真实Synapse E2E、Bazel编译或生产数据库迁移。SDK升级可能重新填充其event cache；这不能直接推出生产数据迁移或无损回滚已经验证。P2随后以这个已发布版本及最终锁文件作为组合验证基线。
+
+### 10.8 默认HIA discovery仍需修复
+
+本轮再次调用默认 `hia_describe(manifest)` 得到观察不可用；按返回身份只读观察原x230任务，确认其历史launch退出127，原因是配置的旧release虚拟环境解释器路径不存在。原任务与空输出回执均保留，没有把新的命令冒充原请求恢复。本轮通过已核验的ROG B3路径完成数值原生实验，不能据此登记默认MCP安装已恢复。
+
+### 10.9 后选择评估与截止时间已通过并推送
+
+实际ContextCompiled之后，宿主端口接收当前选中candidate及run/objective/snapshot/context/candidate-set完整绑定，再返回该候选已有独立资格的本次使用材料。结果继续由既有activated trust、当前owner和资格规则验证。端口失败不回退；没有安装端口的预制A路径只能在实际仍选A时成立。当前owner与verifier配置在宿主回调前冻结；既有签发payload及验证语义保持。
+
+截止时间转换先取monotonic anchor，再取wall sample，wall纳秒向上取微秒，保留原毫秒截止边界。采样暂停与亚微秒余量不会扩大原窗口；到时拒绝返回结果。这不等于强制抢占任意阻塞回调，也不撤销此前owner已完成的提交。
+
+V2首次定向编译因测试模块引用未声明的pretty_assertions而exit101，尚无测试执行；V3仅删除该导入与无用测试别名。随后 **16/16定向PASS，Agentd全crate337/337 PASS、6默认跳过**。16项属于337项子集，不计成353。全crate命令25.606395秒、nextest23.187秒；scoped fix325.157154秒、fmt0.294598秒及diff检查均exit0。非约定compaction旧闭包的自动变化已保留并恢复；格式后仅静态差异/词法复核，没有Rust重跑。
+
+三项native-terminal互操作使用前一片真实构建的P1 CLI（二进制SHA e5fef817…、原Matrix0.19.1锁）；当前Agentd测试使用Matrix0.20.1锁。没有声称重建了Matrix0.20 CLI或验证生产Matrix服务。最终十二文件、677行差分已推送 [81f3876](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/81f3876a1720ca84ba42bc2e25d46923963f7607)，两项未变源码没有覆盖。330,755-byte原始包含82成员、81项manifest及十四最终源码，全部逐字节核对。
+
+### 10.10 规范更新与真实文档门禁
+
+共同stem/四内核家族、P1/P2消费合同、局部依赖前提、在线eligibility/有限编辑复放与七矩闭包条件，已并入原canonical `NEURAL_BIOMIMICRY_SPEC.md`，提交 [cc6a67b](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/cc6a67b8004a748c3451dfa04a5dd16304ab5676)。没有新增平行全局计划。
+
+development和algorithm文档门禁均真实PASS，随后实际 `just fmt` 与 `git diff --check` exit0，候选字节及既有改动保持。稀疏树最初缺少docs/qualification/apps等原仓库依赖；本轮按固定HEAD恢复准确baseline文件，逐项保留原失败，未写占位证据或降低规则。最后development记录40modules、24organs、91workPackages，同时仍有54项文档readiness gap；PASS表示文档结构约束通过，不是产品就绪。
+
+完整门禁原始包86,704字节、105成员/104项manifest，SHA-256 `a833e4cebefb9af5118e783d97d3431f08faf50691fe4ada5578e5ab521785f8`。验证基线为隔离e5514004树，检查脚本来源与当前修复线相同；没有把恢复的历史evidence登记为本次重做实验。
+
+### 10.11 共同owner已实际承载Sparse与HIA持久MEM
+
+新增显式CJ04入口，固定有序typed partition表；Sparse与first/latest MEM共用文件锁、全局frame序号、witness及pending容量预留。旧CJ03/open/readback含义保持。完整scope＋operation ID是请求命名空间；不同scope可有相同裸operation名称，同一scope不能重复归属两种状态。MEM定义绑定ABI、原生库身份和两个register generation。
+
+MEM先完整预检宏操作，再写入并见证admission，返回一次性native dispatch token。每个微步实际读68-byte源/命令、完整验证88-byte返回；提交保存真实返回帧，cold恢复重验全部语义。HOLD=2次、WRITE=4次加首次写1次、RESET=4次，合法零值与空槽分开。中途失败留下pending，不能从intent重建派发许可。历史Sparse查询重放全部MEM后缀，并与cold恢复共用混合容量规则。
+
+V1编译失败来自新函数与旧测试helper导入同名，保留原件后改为明确限定生产调用。V2完整执行349项，348 PASS、1 FAIL；失败因空journal先触发既有“无已确认历史”，未抵达测试要求的CJ04版本拒绝。V3只修fixture，先写实际见证MEM HOLD，再单独复核该项 **1/1 PASS**，其他348不重复。正好容量与越界历史、第2/3/4原生微步失败、返回帧错误、过期prepared、冷pending及丢失commit确认等边界均保留。
+
+真实四进程全部exit0：正常进程完成2次Sparse commit及6次MEM宏，共 **22次真实HIA调用**；冷进程核对所有8个receipt且0native；故障进程先保存1次真实HIA原帧，再在宿主边界显式改单字节，结果0commit/原pending保留；第二冷进程仍0native。两个冷进程传入不存在的桥/库路径，未构造原生port。Sparse模型明确为fixture，MEM使用固定库 `22eb4b16…`。
+
+独立核对22帧与literal ABI、journal的6个MEM commit返回一致；正常journal16帧，拒绝journal只有1条admission。正常22次f0区间合计270001ns，六个已提交host dispatch合计486322412ns，后者含Python启动与传输但不含全部owner持久I/O，两者均非性能比较。拒绝阶段另1次f0为9799ns。scoped fix、fmt及diff检查通过；未采用未执行的Box候选，保留非阻断1072/216-byte enum warning。最终只有3处测试借用清理及格式变化，没有fix/fmt后重测。
+
+19个最终源逐SHA和Git blob核对，以6个小提交推送，组合终点为 [8e2af71](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/8e2af71d0399ab66a8505cb26529a4353899bae7)。各小提交不是6次独立资格。原始包375,860字节/61成员，扩充852,002字节/75成员，保存36份MCP原回执与全部失败。它关闭共同owner的第二状态种类；完整native返回尚未持久交回前的丢失仍停留pending，默认Agentd组合、七谱系事务与真实学习收益未据此完成。
+
 ## 十一、下一阶段的实际验收顺序
 
 | 优先顺序 | 可交付切片 | 完成判据 |
@@ -279,7 +489,7 @@ D_{g,b}=G(I_g,M_b,B)-G(I_0,M_b,B).
 | P4 | 七谱系与分化数量 | 四臂同信息同完整预算，保留负结果，质量／成本曲线明确 |
 | P5 | 改进器的递归增强 | 同 target、冻结评价器、多代谱系、独立 meta-run、再训练与 archive 对照 |
 
-P0 的代码修复已完成并推送；P1–P5 有各自明确的实现与科学验收。本次未完成七谱系产品闭环、长期真实工具任务验证或全面 RSI。源码树／合同数量、测试计数和持续运行时长不能替代这些出口。
+P0 的代码修复已完成并推送；P1 的真实owner/评分消费与后选择评估材料已完成测试并推送。异构MEM状态已有独立原生资格，最终封存/发布及默认provider仍分别验收。P2–P5 有各自明确的科学与产品出口。本次未完成七谱系产品闭环、长期真实工具任务验证或全面 RSI。源码树／合同数量、测试计数和持续运行时长不能替代这些出口。
 
 开发文档与算法文档检查均已再次真实通过。研究与原始证据已接续推至 [1ef932f](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/1ef932f9c5d25c2c7d5b7c46ca58876aee1cc6d2) 和 [8cbcd50](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/8cbcd5051c41bf25e5f414aad842525b86ae62b6)，分别保存初轮实验／推导与 journal、真实消费者、HCSN 复核。旧失败结果及归档保留。
 
@@ -294,4 +504,4 @@ P0 的代码修复已完成并推送；P1–P5 有各自明确的实现与科学
 - [最新 20261221 研究](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/c7828c267f05a406269b9a65d7851ec73241ce02/research/cell_system_audit_20261221)
 - [最新 20261222 研究](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/c7828c267f05a406269b9a65d7851ec73241ce02/research/cell_system_audit_20261222)
 
-完整交付同时保留：精确树与分支清单、canary 旧失败／新通过日志、持久帧补丁与新构建／owner 原始记录、云执行字节与完整私有 router 回执、异步证明及精确有理资格、独立复核与实际生产调用链勘察。公开研究发布对 router 账号与地址做投影，完整原始回执保留于随附审计证据。
+完整交付同时保留：精确树与分支清单、canary 旧失败／新通过日志、持久帧补丁与新构建／owner 原始记录、云执行字节与 router 回执、异步和切换证明及精确有理资格、同信息负面结果、尺度混合全轨迹、独立复核与实际生产调用链勘察。早期部分研究回执使用投影；本轮同训练信息和尺度混合实验在该私有仓库保留原始路由元数据及实际释放记录。报告不包含凭据，原始文件身份以归档清单为准。
