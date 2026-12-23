@@ -1,0 +1,99 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+warning: patch `imbl v6.1.0 (/home/alex/work/cell-fcf2-canary-20261223/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+   Compiling codex-hepta-plasticity v0.0.0 (/home/alex/work/cell-fcf2-canary-20261223/codex-rs/hepta-plasticity)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.95s
+────────────
+ Nextest run ID 5f516ef1-d814-4daf-bc26-3dc5a38bf691 with nextest profile: local
+    Starting 86 tests across 1 binary
+        PASS [   0.005s] ( 1/86) codex-hepta-plasticity cell_split::tests::planner_rejects_non_independent_roles_and_tampering
+        PASS [   0.005s] ( 2/86) codex-hepta-plasticity durable_registry::tests::append_reopen_and_anchor_preserve_exact_record
+        PASS [   0.006s] ( 3/86) codex-hepta-plasticity cell_split::tests::planner_rejects_missing_signal_evidence_rollback_and_holdout
+        PASS [   0.006s] ( 4/86) codex-hepta-plasticity cell_split_candidate::tests::rejects_generation_gap
+        PASS [   0.007s] ( 5/86) codex-hepta-plasticity cell_split_candidate::tests::projects_only_typed_split_change
+        PASS [   0.007s] ( 6/86) codex-hepta-plasticity cell_split::tests::planner_is_deterministic_and_does_not_select
+        PASS [   0.007s] ( 7/86) codex-hepta-plasticity durable_registry::tests::identical_retry_is_unchanged_and_does_not_consume_capacity
+        PASS [   0.007s] ( 8/86) codex-hepta-plasticity coverage_v1::tests::zero_signal_and_disabled_scale_are_distinct_terminals
+        PASS [   0.007s] ( 9/86) codex-hepta-plasticity cell_split::tests::planner_emits_all_operations_and_no_change_competitor
+        PASS [   0.008s] (10/86) codex-hepta-plasticity durable_registry::tests::a_second_writer_cannot_open_the_same_file
+        PASS [   0.009s] (11/86) codex-hepta-plasticity cell_split_candidate::tests::split_is_deterministic_and_proposal_only
+        PASS [   0.006s] (12/86) codex-hepta-plasticity durable_registry::tests::incomplete_tail_is_removed_before_recovery_returns
+        PASS [   0.006s] (13/86) codex-hepta-plasticity durable_registry::tests::stale_predecessor_and_slot_drift_fail_closed
+        PASS [   0.007s] (14/86) codex-hepta-plasticity durable_registry::tests::rejected_anchor_does_not_truncate_recoverable_bytes
+        PASS [   0.005s] (15/86) codex-hepta-plasticity generator_v3::coverage_tests::coverage_binds_expected_actual_gap_scale_grammar_and_frontier
+        PASS [   0.009s] (16/86) codex-hepta-plasticity durable_registry::tests::resume_unacknowledged_bootstrap_repairs_only_pre_frame_crash_state
+        PASS [   0.008s] (17/86) codex-hepta-plasticity generator_v3::coverage_tests::coverage_rejects_silent_parameter_omission_and_unexplained_gap
+        PASS [   0.007s] (18/86) codex-hepta-plasticity durable_registry::tests::a_full_registry_can_recover_an_incomplete_tail
+        PASS [   0.005s] (19/86) codex-hepta-plasticity generator_v3::tests::generator_is_invariant_to_independent_input_order
+        PASS [   0.007s] (20/86) codex-hepta-plasticity generator_v3::tests::generator_filters_updates_outside_the_trust_region
+        PASS [   0.010s] (21/86) codex-hepta-plasticity generator_v3::coverage_tests::coverage_distinguishes_empty_signal_empty_scale_and_filtered_search
+        PASS [   0.008s] (22/86) codex-hepta-plasticity cell_split::tests::planner_rejects_stale_generation_and_generator_selection
+        PASS [   0.009s] (23/86) codex-hepta-plasticity cell_split_topology_tests::typed_split_rejects_zero_topology_digest_before_projection
+        PASS [   0.017s] (24/86) codex-hepta-plasticity cell_split_candidate::tests::rejects_target_collision
+        PASS [   0.017s] (25/86) codex-hepta-plasticity cell_split_candidate::tests::rejects_child_identity_collision
+        PASS [   0.017s] (26/86) codex-hepta-plasticity cell_split_candidate::tests::rejects_mutated_digest
+        PASS [   0.017s] (27/86) codex-hepta-plasticity coverage_v1::tests::complete_coverage_is_canonical_and_verifiable
+        PASS [   0.017s] (28/86) codex-hepta-plasticity cell_split_candidate::tests::rejects_self_evaluation
+        PASS [   0.018s] (29/86) codex-hepta-plasticity coverage_v1::tests::receipt_digest_binds_frontier_grammar_scales_and_exclusions
+        PASS [   0.006s] (30/86) codex-hepta-plasticity generator_v3::tests::generator_rejects_duplicate_parameters_and_oversized_searches
+        PASS [   0.011s] (31/86) codex-hepta-plasticity generator_v3::tests::generator_is_deterministic_complete_and_content_identified
+        PASS [   0.019s] (32/86) codex-hepta-plasticity cell_split_candidate::tests::option_encoding_distinguishes_absent_from_max_slot
+        PASS [   0.007s] (33/86) codex-hepta-plasticity parameter_mutation_policy_v1::tests::inverted_request_inside_policy_is_rejected
+        PASS [   0.019s] (34/86) codex-hepta-plasticity cell_split_topology_tests::typed_split_builds_proposal_change_and_runtime_candidate
+        PASS [   0.007s] (35/86) codex-hepta-plasticity parameter_mutation_policy_v1::tests::canonical_mutation_grammar_digest_is_mandatory_and_bound
+        PASS [   0.005s] (36/86) codex-hepta-plasticity parameter_mutation_policy_v1::tests::learnable_rule_authorizes_only_exact_context_and_bounds
+        PASS [   0.005s] (37/86) codex-hepta-plasticity tests::global_gate_is_not_replaced_by_per_layer_gates
+        PASS [   0.007s] (38/86) codex-hepta-plasticity parameter_mutation_policy_v1::tests::inverted_request_outside_policy_is_rejected
+        PASS [   0.006s] (39/86) codex-hepta-plasticity tests::candidate_set_is_bounded_and_has_exactly_one_no_change
+        PASS [   0.006s] (40/86) codex-hepta-plasticity tests::canonical_order_is_independent_of_input_order
+        PASS [   0.009s] (41/86) codex-hepta-plasticity parameter_mutation_policy_v1::tests::protected_surface_fails_closed
+        PASS [   0.016s] (42/86) codex-hepta-plasticity coverage_v1::tests::every_expected_parameter_must_be_accounted_for
+        PASS [   0.006s] (43/86) codex-hepta-plasticity tests::update_candidates_reject_bad_bounds_and_missing_evidence
+        PASS [   0.006s] (44/86) codex-hepta-plasticity tests::v2_binds_every_required_digest
+        PASS [   0.008s] (45/86) codex-hepta-plasticity tests::legacy_v1_raw_authority_ingress_and_missing_opaque_digest_fail_closed
+        PASS [   0.005s] (46/86) codex-hepta-plasticity tests::v2_distinct_ids_and_supplied_candidates_remain_non_authoritative
+        PASS [   0.007s] (47/86) codex-hepta-plasticity tests::norm_profile_rejects_duplicate_zero_and_overflow_denominators
+        PASS [   0.018s] (48/86) codex-hepta-plasticity generator_v3::tests::candidate_identity_changes_with_artifact_or_window_context
+        PASS [   0.008s] (49/86) codex-hepta-plasticity tests::registry_enforces_proposal_identity_capacity_and_legacy_read_only_state
+        PASS [   0.025s] (50/86) codex-hepta-plasticity durable_registry::tests::context_and_external_anchor_mismatch_reject_reopen
+        PASS [   0.008s] (51/86) codex-hepta-plasticity tests::registry_is_unique_by_artifact_window_and_idempotent
+        PASS [   0.009s] (52/86) codex-hepta-plasticity tests::read_validation_rejects_tampered_metrics_digest_and_profile
+        PASS [   0.008s] (53/86) codex-hepta-plasticity tests::v2_matches_canonical_golden_vectors_and_grants_no_authority
+        PASS [   0.007s] (54/86) codex-hepta-plasticity topology_canary::regression_tests::allowed_regression_then_enough_healthy_steps_can_finish
+        PASS [   0.009s] (55/86) codex-hepta-plasticity tests::v2_write_and_read_dispatch_are_exact
+        PASS [   0.005s] (56/86) codex-hepta-plasticity topology_canary::tests::canary_accepts_only_after_bounded_success_and_verified_rollback
+        PASS [   0.008s] (57/86) codex-hepta-plasticity topology_canary::regression_tests::delayed_regression_count_is_accepted_and_revises_successful_steps
+        PASS [   0.005s] (58/86) codex-hepta-plasticity topology_governance::tests::governed_topology_binds_exact_writer_handoff
+        PASS [   0.011s] (59/86) codex-hepta-plasticity tests::update_candidates_reject_empty_zero_duplicate_and_unprofiled_deltas
+        PASS [   0.013s] (60/86) codex-hepta-plasticity tests::legacy_v1_is_explicit_read_only_and_never_upconverted
+        PASS [   0.007s] (61/86) codex-hepta-plasticity topology_canary::regression_tests::terminal_fault_does_not_earn_success_or_keep_reclassified_successes
+        PASS [   0.007s] (62/86) codex-hepta-plasticity topology_canary::regression_tests::regression_counter_cannot_rewind_or_change_committed_history
+        PASS [   0.013s] (63/86) codex-hepta-plasticity tests::v2_digest_rejects_nonzero_header_binding_tampering
+        PASS [   0.010s] (64/86) codex-hepta-plasticity topology_canary::regression_tests::delayed_regressions_exhaust_the_budget_and_reconcile_abort_counts
+        PASS [   0.007s] (65/86) codex-hepta-plasticity topology_canary::tests::regression_budget_cannot_exceed_canary_horizon
+        PASS [   0.014s] (66/86) codex-hepta-plasticity tests::legacy_v1_migration_digest_is_fixed
+        PASS [   0.012s] (67/86) codex-hepta-plasticity tests::v2_requires_distinct_role_ids_exact_successor_and_rollback
+        PASS [   0.008s] (68/86) codex-hepta-plasticity topology_canary::tests::any_safety_violation_aborts_terminally
+        PASS [   0.008s] (69/86) codex-hepta-plasticity topology_canary::regression_tests::tolerated_regression_does_not_satisfy_the_success_requirement
+        PASS [   0.007s] (70/86) codex-hepta-plasticity topology_fault::tests::no_injected_fault_is_admitted_as_success
+        PASS [   0.008s] (71/86) codex-hepta-plasticity topology_fault::tests::every_structural_operation_has_every_fault_point
+        PASS [   0.015s] (72/86) codex-hepta-plasticity tests::squared_relative_limit_accepts_the_boundary_and_fails_on_overflow
+        PASS [   0.016s] (73/86) codex-hepta-plasticity tests::per_layer_gate_is_not_implied_by_global_gate
+        PASS [   0.009s] (74/86) codex-hepta-plasticity topology_governance::tests::writer_handoff_requires_distinct_owner_and_advancing_fence
+        PASS [   0.010s] (75/86) codex-hepta-plasticity topology_canary::tests::receipt_binds_the_full_plan_and_observation_history
+        PASS [   0.008s] (76/86) codex-hepta-plasticity topology_registry::tests::topology_registry_reopen_and_old_idempotent_retry_preserve_original_frame
+        PASS [   0.007s] (77/86) codex-hepta-plasticity topology_v2::tests::topology_candidate_identity_changes_with_artifact_or_window
+        PASS [   0.007s] (78/86) codex-hepta-plasticity topology_v2::tests::topology_change_requires_explicit_capability_lesion_resource_security_bindings
+        PASS [   0.009s] (79/86) codex-hepta-plasticity topology_registry::tests::topology_resume_unacknowledged_bootstrap_repairs_only_pre_frame_crash_state
+        PASS [   0.007s] (80/86) codex-hepta-plasticity topology_v2::tests::topology_proposal_is_invariant_to_change_order
+        PASS [   0.007s] (81/86) codex-hepta-plasticity topology_v2::tests::topology_v2_is_typed_deterministic_and_authority_free
+        PASS [   0.006s] (82/86) codex-hepta-plasticity topology_v2::tests::topology_verifier_rejects_duplicate_module_operation_with_drift
+        PASS [   0.006s] (83/86) codex-hepta-plasticity topology_v2::tests::topology_v2_rejects_invalid_shape_and_unchanged_lineage
+        PASS [   0.006s] (84/86) codex-hepta-plasticity topology_v2::tests::topology_verifier_rejects_oversized_change_payload_before_header_checks
+        PASS [   0.006s] (85/86) codex-hepta-plasticity topology_v2::tests::topology_verifier_rejects_oversized_candidates_before_header_checks
+        PASS [   0.009s] (86/86) codex-hepta-plasticity topology_v2::tests::topology_verifier_accepts_the_full_canonical_candidate_budget
+────────────
+     Summary [   0.042s] 86 tests run: 86 passed, 0 skipped
