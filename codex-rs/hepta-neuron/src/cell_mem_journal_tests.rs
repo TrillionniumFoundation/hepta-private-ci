@@ -9,6 +9,9 @@ mod recovery;
 #[path = "cell_mem_result_tests.rs"]
 mod results;
 
+#[path = "cell_mem_export_tests.rs"]
+mod exports;
+
 fn mixed_specs() -> Vec<CellJournalPartitionV2> {
     let mut partitions: Vec<_> = specs()
         .into_iter()

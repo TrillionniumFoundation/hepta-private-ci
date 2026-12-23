@@ -33,6 +33,9 @@ use crate::journal_lock::LockedFile;
 #[path = "cell_journal_export.rs"]
 mod export;
 pub use export::CellWitnessedCheckpointV1;
+#[path = "cell_mem_export.rs"]
+mod mem_export;
+pub use mem_export::CellMemWitnessedCheckpointV1;
 #[path = "cell_journal_history.rs"]
 mod history;
 pub use history::CellHistoricalCheckpointQueryV1;

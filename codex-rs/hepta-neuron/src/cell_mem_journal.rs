@@ -165,6 +165,20 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
         CellMemResultMaterialV1::seal(&self.header, index, proposal)
     }
 
+    /// Check retained material against this owner and return its original input.
+    /// This runs the same complete proposal/return/receipt checks as readback,
+    /// without writing, recovering, clearing pending or granting a dispatch token.
+    /// Consumers can bind their original context before submitting any commit.
+    pub fn checked_mem_result_input(
+        &self,
+        material: &CellMemResultMaterialV1,
+    ) -> Result<CellMemStepInputV1, CellExecutionError> {
+        self.require_mem_result_owner()?;
+        let proposal = material.proposal(&self.header, &self.mem_specs)?;
+        self.mem_owner.check_commit(&proposal)?;
+        Ok(proposal.prepared.input)
+    }
+
     /// Consume retained original results through the existing commit checks.
     /// No execution token or native/model port is reconstructed. An identical
     /// completed receipt returns without changing current state or newer pending

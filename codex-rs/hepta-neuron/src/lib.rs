@@ -90,6 +90,7 @@ pub use cell_journal::CellHistoricalCheckpointQueryV1;
 pub use cell_journal::CellHistoricalCheckpointV1;
 pub use cell_journal::CellJournalPartitionV1;
 pub use cell_journal::CellJournalPartitionV2;
+pub use cell_journal::CellMemWitnessedCheckpointV1;
 pub use cell_journal::CellOwnerJournalReadbackV1;
 pub use cell_journal::CellOwnerJournalV1;
 pub use cell_journal::CellWitnessedCheckpointV1;
