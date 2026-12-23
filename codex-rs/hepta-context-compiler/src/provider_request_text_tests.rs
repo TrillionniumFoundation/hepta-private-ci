@@ -386,8 +386,16 @@ fn canonical_text_v3_keeps_maximum_items_beyond_one_native_buffer() {
     let first_id = "a".repeat(/*n*/ 128);
     let second_id = "b".repeat(/*n*/ 128);
     let items = [
-        (first_id.as_str(), ContextRoleV2::TrustedInstruction, content.as_bytes()),
-        (second_id.as_str(), ContextRoleV2::UntrustedEvidence, content.as_bytes()),
+        (
+            first_id.as_str(),
+            ContextRoleV2::TrustedInstruction,
+            content.as_bytes(),
+        ),
+        (
+            second_id.as_str(),
+            ContextRoleV2::UntrustedEvidence,
+            content.as_bytes(),
+        ),
     ];
     let (compiled, realizations) = compile_for_text_test(
         profile.clone(),
@@ -407,15 +415,24 @@ fn canonical_text_v3_keeps_maximum_items_beyond_one_native_buffer() {
     let payload = output.serialized_context().payload();
     assert!(payload.len() > 2 * crate::MAX_CONTEXT_ITEM_BYTES_V2);
     assert_eq!(*tokenizer.observed.borrow(), vec![payload.to_vec()]);
-    let selected = output.segments().iter().filter_map(|segment| {
-        matches!(segment.kind(), CanonicalContextSegmentKindV2::SelectedItem { .. })
+    let selected = output
+        .segments()
+        .iter()
+        .filter_map(|segment| {
+            matches!(
+                segment.kind(),
+                CanonicalContextSegmentKindV2::SelectedItem { .. }
+            )
             .then_some(segment)
-    }).collect::<Vec<_>>();
+        })
+        .collect::<Vec<_>>();
     assert_eq!(selected.len(), 2);
     for segment in selected {
         let start = usize::try_from(segment.offset()).expect("bounded offset");
         let length = usize::try_from(segment.length()).expect("bounded length");
         assert_eq!(&payload[start..start + length], content.as_bytes());
     }
-    output.validate_for(&compiled, &profile).expect("complete bounded coverage");
+    output
+        .validate_for(&compiled, &profile)
+        .expect("complete bounded coverage");
 }
