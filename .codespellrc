@@ -1,11 +1,13 @@
 [codespell]
 # Ref: https://github.com/codespell-project/codespell#using-a-config-file
-skip = .git*,vendor,third_party,*-lock.yaml,*.lock,.codespellrc,*test.ts,*.jsonl,frame*.txt,*.snap,*.snap.new,*.parts/part-*.bin
+skip = .git*,vendor,third_party,*-lock.yaml,*.lock,.codespellrc,*test.ts,*.jsonl,frame*.txt,*.snap,*.snap.new,*.parts/part-*.bin,*.zip.part*,./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/email.py,./research/wsp_pocket72_true_parent_child_full_forward_20261222_0b80/source/science/laya/lang.py
 check-hidden = true
 # The R19 artifact manifest binds this exact quotation in ERRATA.json.
 # PFT qualification stores checksummed F32/Q22 arrays and Python bytes as base64.
 # localL denotes the archived mathematical L bound in the PFT evidence.
 # Preserve upstream ancillary URLs, tensor subscripts and archived code identifiers.
 # Preserve the exact upstream Rust filename in the historical source ledger.
-ignore-regex = ^\s*"image/\S+": ".*|\b(afterAll)\b|\bdoesnot(?= qualify all8fit population",$)|^[A-Za-z0-9+/]{64171}=$|(?<="payload": ")(?:[A-Za-z0-9+/]{207531}|[A-Za-z0-9+/]{51883})=(?=")|^    b"[A-Za-z0-9+/]{80,120}={0,2}"$|(?<=const )localL(?==\[A,B\])|(?<=length,)localL(?=,naive:trial)|(?<=Math.max\(\.\.\.)localL(?=\)\))|(?<=")localL(?=": \[)|(?<=/llm-weight-editing-surrogates/blob/main/)anc(?=/)|(?<=einsum\(")nd(?=,ncd->nc")|\bot(?=\s*,\s*ov\s*=\s*net\()|(?<=array\()ot(?=\[)|(?<=arm, )pres\b|(?<=presentation=)pres\b|(?<=/starlark-0\.14\.2/src/tests/derive/trace/)statics(?=\.rs",?$)
-ignore-words-list = ratatui,ser,iTerm,iterm2,iterm,te,TE,PASE,SEH,disjointness,regraded
+# Preserve quoted source errors, scientific terminology and encoded transport payloads.
+ignore-regex = ^\s*"image/\S+": ".*|\b(afterAll)\b|\bdoesnot(?= qualify all8fit population",$)|^[A-Za-z0-9+/]{64171}=$|(?<="payload": ")(?:[A-Za-z0-9+/]{207531}|[A-Za-z0-9+/]{51883})=(?=")|^    b"[A-Za-z0-9+/]{80,120}={0,2}"$|(?<=const )localL(?==\[A,B\])|(?<=length,)localL(?=,naive:trial)|(?<=Math.max\(\.\.\.)localL(?=\)\))|(?<=")localL(?=": \[)|(?<=/llm-weight-editing-surrogates/blob/main/)anc(?=/)|(?<=einsum\(")nd(?=,ncd->nc")|\bot(?=\s*,\s*ov\s*=\s*net\()|(?<=array\()ot(?=\[)|(?<=arm, )pres\b|(?<=presentation=)pres\b|(?<=/starlark-0\.14\.2/src/tests/derive/trace/)statics(?=\.rs",?$)|(?<=comparative )statics\b|(?<=remote )hel\b|(?<=】 )commited(?= on \d+ days? ago)|(?<=adjoint\|)sensitiv(?=")|(?<=["'])[A-Za-z0-9+/]{128,}={0,2}(?=["'])
+# Scientific identifiers, a Python AST node, an author name and the verb retune.
+ignore-words-list = ratatui,ser,iTerm,iterm2,iterm,te,TE,PASE,SEH,disjointness,regraded,dout,notin,nd,bu,wit,coo,mannor,retuned
