@@ -1,0 +1,203 @@
+{
+  "schema": "hepta.hcsn.moving-feature.compute-observation.v1",
+  "purpose": "fresh read-only readiness for the next frozen moving-feature protocol",
+  "command": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "args": [
+      "evaluate",
+      "--accelerator",
+      "cpu",
+      "--timeout",
+      "30",
+      "--json"
+    ],
+    "idempotency_key": "hcsn-c0011f66-moving-feature-resource-evaluate-20261222-v1",
+    "timeout_seconds": 180
+  },
+  "job": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "evaluate",
+        "--accelerator",
+        "cpu",
+        "--timeout",
+        "30",
+        "--json"
+      ],
+      "created_unix_ms": 1798002725307,
+      "cwd": null,
+      "env_keys": [],
+      "executable": "/home/qian-qi/.local/bin/hepta-compute",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2a15051bb-d253-ff10",
+      "idempotency_key": "hcsn-c0011f66-moving-feature-resource-evaluate-20261222-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a15051bb-d253-ff10",
+      "request_digest": "615bc3aafa7bbcce2ff8ba74528351ab37b5826c9faf7dcc1da57ab9c1c2908b",
+      "request_fingerprint": 7015415983673949000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2a15051bb-d253-ff10"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2a15051bb-d253-ff10"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "status": {
+    "at_unix_ms": 1798002741019,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2a15051bb-d253-ff10",
+    "launch_nonce": "fdeef3e2b7a0af4ec138f866133120d8",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1932,
+        "stored": 1932
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": "{\"ok\":true,\"result\":{\"automatic_account_rotation\":false,\"candidates\":[{\"account\":\"qiqian\",\"authenticated\":false,\"blockers\":[\"HTTP_ERROR\"],\"completed_at\":\"2026-12-23T05:12:07.852388+00:00\",\"observed_at\":\"2026-12-23T05:12:06.104226+00:00\",\"provider\":\"kaggle\",\"ready\":false,\"resource\":{\"accelerator\":\"cpu\"}},{\"account\":\"sunfo\",\"authenticated\":false,\"blockers\":[\"HTTP_ERROR\"],\"completed_at\":\"2026-12-23T05:12:07.853689+00:00\",\"observed_at\":\"2026-12-23T05:12:06.104415+00:00\",\"provider\":\"kaggle\",\"ready\":false,\"resource\":{\"accelerator\":\"cpu\"}},{\"account\":\"tomas\",\"authenticated\":false,\"blockers\":[\"HTTP_ERROR\"],\"completed_at\":\"2026-12-23T05:12:08.069683+00:00\",\"observed_at\":\"2026-12-23T05:12:06.104505+00:00\",\"provider\":\"kaggle\",\"ready\":false,\"resource\":{\"accelerator\":\"cpu\"}},{\"account\":\"qiqian\",\"authenticated\":false,\"blockers\":[\"ACCOUNT_OR_REQUEST_BUSY\"],\"completed_at\":\"2026-12-23T05:12:06.104916+00:00\",\"observed_at\":\"2026-12-23T05:12:06.104644+00:00\",\"provider\":\"colab\",\"ready\":false,\"resource\":{\"accelerator\":\"cpu\"}},{\"account\":\"sunfo\",\"authenticated\":false,\"blockers\":[\"ACCOUNT_OR_REQUEST_BUSY\"],\"completed_at\":\"2026-12-23T05:12:06.105143+00:00\",\"observed_at\":\"2026-12-23T05:12:06.104821+00:00\",\"provider\":\"colab\",\"ready\":false,\"resource\":{\"accelerator\":\"cpu\"}},{\"account\":\"tomas\",\"account_identity_sha256\":\"b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0\",\"active_runtime_count\":1,\"allocation_blockers\":[],\"authenticated\":true,\"blockers\":[\"EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING\"],\"completed_at\":\"2026-12-23T05:12:20.958847+00:00\",\"observed_at\":\"2026-12-23T05:12:06.105534+00:00\",\"profile_binding_ready\":true,\"provider\":\"colab\",\"ready\":false,\"resource\":{\"accelerator\":\"cpu\",\"eligibility_evidence\":\"public_runtime_specs_eligible_true\",\"eligible\":true}}],\"elapsed_seconds\":14.856,\"observed_at\":\"2026-12-23T05:12:20.959601+00:00\",\"quota_is_allocation_guarantee\":false,\"schema\":\"hepta-compute-evaluation-v1\"}}\n",
+  "stderr": "",
+  "observation": {
+    "ok": true,
+    "result": {
+      "automatic_account_rotation": false,
+      "candidates": [
+        {
+          "account": "qiqian",
+          "authenticated": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "completed_at": "2026-12-23T05:12:07.852388+00:00",
+          "observed_at": "2026-12-23T05:12:06.104226+00:00",
+          "provider": "kaggle",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu"
+          }
+        },
+        {
+          "account": "sunfo",
+          "authenticated": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "completed_at": "2026-12-23T05:12:07.853689+00:00",
+          "observed_at": "2026-12-23T05:12:06.104415+00:00",
+          "provider": "kaggle",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu"
+          }
+        },
+        {
+          "account": "tomas",
+          "authenticated": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "completed_at": "2026-12-23T05:12:08.069683+00:00",
+          "observed_at": "2026-12-23T05:12:06.104505+00:00",
+          "provider": "kaggle",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu"
+          }
+        },
+        {
+          "account": "qiqian",
+          "authenticated": false,
+          "blockers": [
+            "ACCOUNT_OR_REQUEST_BUSY"
+          ],
+          "completed_at": "2026-12-23T05:12:06.104916+00:00",
+          "observed_at": "2026-12-23T05:12:06.104644+00:00",
+          "provider": "colab",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu"
+          }
+        },
+        {
+          "account": "sunfo",
+          "authenticated": false,
+          "blockers": [
+            "ACCOUNT_OR_REQUEST_BUSY"
+          ],
+          "completed_at": "2026-12-23T05:12:06.105143+00:00",
+          "observed_at": "2026-12-23T05:12:06.104821+00:00",
+          "provider": "colab",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu"
+          }
+        },
+        {
+          "account": "tomas",
+          "account_identity_sha256": "b79925d6457bbc4938c59afd736e8dd44b42955006f4dfa8a974f974f2f45cc0",
+          "active_runtime_count": 1,
+          "allocation_blockers": [],
+          "authenticated": true,
+          "blockers": [
+            "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+          ],
+          "completed_at": "2026-12-23T05:12:20.958847+00:00",
+          "observed_at": "2026-12-23T05:12:06.105534+00:00",
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": false,
+          "resource": {
+            "accelerator": "cpu",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        }
+      ],
+      "elapsed_seconds": 14.856,
+      "observed_at": "2026-12-23T05:12:20.959601+00:00",
+      "quota_is_allocation_guarantee": false,
+      "schema": "hepta-compute-evaluation-v1"
+    }
+  },
+  "ready_candidates": 0,
+  "allocations_created": 0,
+  "scientific_submissions": 0,
+  "other_runtimes_modified": 0,
+  "history_seed11_cleanup_retried": false,
+  "route_conclusion": "No presently ready task-owned Colab/Kaggle CPU slot; the explicitly authorized ROG fallback remains available.",
+  "existing_tomas_runtime": "Not adopted, cancelled or rebound; ownership is not established by this observation."
+}

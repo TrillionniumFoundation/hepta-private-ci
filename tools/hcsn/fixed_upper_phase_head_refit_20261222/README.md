@@ -1,6 +1,6 @@
-The protocol is now sealed for one execution per seed after publication. The candidate and its pre-seal synthetic qualification remain preserved; see SEAL_REVIEW.json and PROTOCOL_CANDIDATE.json.
+All five sealed seed executions completed once and reached the original stationarity criterion after publication in e55140041978c97454b0ba0d66f7b6b833e97850. The candidate, pre-seal qualifications and original failed audit are retained.
 
-# Saved phase body: head refit candidate
+# Saved phase body: completed five-seed head refit
 
 This experiment diagnoses the fixed 60-update phase pilot after all five original seeds and their development scores were observed. It fixes each saved final joint body and its six saved Call/Risk features. One regularized softmax head is solved for each seed using the unchanged CE/Newton implementation.
 
@@ -28,11 +28,11 @@ Development arrays are already inside the original artifact and may be read for 
 
 ## Execution guard
 
-The current candidate cannot execute real fitting: `run_seed.py` requires protocol status `sealed_before_new_fitting`, an explicit matching protocol digest and frozen commit, and the selected environment identity. Root reviews and publishes the candidate before authorizing the five distinct request IDs. All seeds run serially once. Failed, partial and nonstationary outcomes remain visible; there is no automatic scientific retry.
+The sealed runner enforces the original execution guard: `run_seed.py` requires protocol status `sealed_before_new_fitting`, an explicit matching protocol digest and frozen commit, and the selected environment identity. Root reviewed and published the sealed protocol before authorizing the five distinct request IDs. All five seeds ran serially once. Failed, partial and nonstationary outcomes remain visible; there is no automatic scientific retry.
 
-The candidate uses the same task-owned ROG CPU environment as the original phase pilot, one BLAS thread, a 600-second outer ceiling, 555-second science deadline and 45-second artifact reserve. This is small fixed-feature algebra; its incremental timing cannot stand for full model training or be compared directly with earlier Colab timings.
+The fixed experiment used the same task-owned ROG CPU environment as the original phase pilot, one BLAS thread, a 600-second outer ceiling, 555-second science deadline and 45-second artifact reserve. This is small fixed-feature algebra; its incremental timing cannot stand for full model training or be compared directly with earlier Colab timings.
 
-After sealing, the runner interface is:
+The retained runner interface is:
 
 ```text
 python -B tools/hcsn/fixed_upper_phase_head_refit_20261222/run_seed.py
@@ -50,3 +50,19 @@ The outer artifact is `PHASE_HEAD_REFIT_SEED_11.zip` with exactly `RESULTS.json`
 `qualify_candidate.py` checks the joint-feature selection, unchanged original statistics, original W0 prior, independent log-sum-exp objective and four directional gradient/Hessian checks on synthetic arrays. It also confirms that the candidate status rejects real fitting before loading an original artifact. It performs no Newton optimization, neural forward, neural reverse, real-data read or parameter update.
 
 This head-only convex diagnostic does not replace the neural BP already used to obtain the fixed bodies. It establishes no multimodal, Transformer, encoder, energy or end-to-end training-time advantage.
+
+## Completed results
+
+| Seed | Saved joint correct / 256 | Refit correct / 256 | Refit development CE | Initial-body frozen CE correct / 256 |
+| --- | ---: | ---: | ---: | ---: |
+| 11 | 63 | 67 | 1.773635442 | 79 |
+| 29 | 108 | 136 | 1.400874040 | 103 |
+| 47 | 86 | 90 | 3.514835236 | 102 |
+| 71 | 47 | 66 | 2.180460042 | 90 |
+| 101 | 102 | 135 | 1.487776622 | 118 |
+
+Mean development accuracy is 0.3859375 (sample SD 0.13614276); mean CE is 2.07151628. Relative to the saved joint head, accuracy improves by 0.06875 on average, while CE worsens by 0.04272048. Relative to the initial-body frozen CE endpoint, mean accuracy improves by only 0.0015625 and CE worsens by 0.35503275. All five fit CEs improve against their saved joint endpoints. Seed 47's adverse development CE is retained.
+
+The [combined verification](results/COMBINED_VERIFICATION_FIVE_HEAD_REFIT_SEEDS.json) includes all five seeds and preserves the original 1,908 checks with one failed comparison of two low-precision residual statistics. Seven [precision checks](results/RESIDUAL_PRECISION_REVIEW.json) resolve only that named discrepancy: the original source statistic is reproduced bitwise and independent 80/120-digit covariance HVPs pass the unchanged 1e-10 residual criterion. No science, linear solve, or optimization was repeated for this resolution.
+
+Mean head optimization time was 0.002885712 seconds on the declared ROG environment. This incremental window excludes the earlier body learning and feature work. Original joint optimization, all-arm envelope, source validation and new refit envelope are retained separately in the combined report. These observations diagnose an unfinished head optimizer; they do not establish stable development improvement or an end-to-end speed advantage.

@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.hcsn.q30.supplemental-execution.v1",
+  "request": {
+    "host": "x230",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-B",
+      "/home/qian/work/hcsn-c0011f66-hia-q30-20261222-v1/qualify_native.py",
+      "--directory",
+      "/home/qian/work/hcsn-c0011f66-hia-q30-20261222-v1",
+      "--binding",
+      "/home/qian/work/hcsn-c0011f66-hia-q30-20261222-v1/NATIVE_BINDING.json",
+      "--out",
+      "/home/qian/work/hcsn-c0011f66-hia-q30-20261222-v1/qualification_attempt_1"
+    ],
+    "idempotency_key": "hcsn-c0011f66-q30-hia-native-long-qualification-20261222-v1",
+    "timeout_seconds": 60,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    }
+  },
+  "job": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-B",
+        "/home/qian/work/hcsn-c0011f66-hia-q30-20261222-v1/qualify_native.py",
+        "--directory",
+        "/home/qian/work/hcsn-c0011f66-hia-q30-20261222-v1",
+        "--binding",
+        "/home/qian/work/hcsn-c0011f66-hia-q30-20261222-v1/NATIVE_BINDING.json",
+        "--out",
+        "/home/qian/work/hcsn-c0011f66-hia-q30-20261222-v1/qualification_attempt_1"
+      ],
+      "created_unix_ms": 1798002476367,
+      "cwd": null,
+      "env_keys": [
+        "PYTHONDONTWRITEBYTECODE"
+      ],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "x230",
+      "id": "1a2a14c854f-d253-fe87",
+      "idempotency_key": "hcsn-c0011f66-q30-hia-native-long-qualification-20261222-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian/.local/state/hepta-runtime-mac-worker/jobs/1a2a14c854f-d253-fe87",
+      "request_digest": "ad1415a34ebba122c9b85348992f04aa98079fa7f374355943b3114d85d24333",
+      "request_fingerprint": 12471617059240518000,
+      "ssh_target": "x230-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2a14c854f-d253-fe87"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2a14c854f-d253-fe87"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "status": {
+    "at_unix_ms": 1798002479407,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2a14c854f-d253-fe87",
+    "launch_nonce": "08f2fca82bd529dd26a7e145e79bda65",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 209,
+        "stored": 209
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": "{\"status\": \"passed\", \"complete\": true, \"native_calls\": 28672, \"report_sha256\": \"56bee38a9ffc51c8dae9b648e400548cd4338dbffdea5ba2aa55c995d1c4049d\", \"wall_seconds\": 2.379419352975674, \"cpu_seconds\": 2.37754166}\n",
+  "stderr": "",
+  "original_output_directory": "/home/qian/work/hcsn-c0011f66-hia-q30-20261222-v1/qualification_attempt_1",
+  "execution_count": 1,
+  "retries": 0
+}
