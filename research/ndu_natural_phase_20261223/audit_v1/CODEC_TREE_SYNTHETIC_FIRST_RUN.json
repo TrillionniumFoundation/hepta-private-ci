@@ -1,0 +1,142 @@
+{
+  "checks": 28,
+  "elapsed_seconds": 2.1997252860001026,
+  "error": null,
+  "implementation": "cpython",
+  "natural_bank_read": false,
+  "natural_outputs_read": false,
+  "passed": true,
+  "producer_imported": false,
+  "python": "3.12.16",
+  "results": [
+    {
+      "case": "all_four_media_formats_exact_integer_values_and_video_orientation",
+      "passed": true
+    },
+    {
+      "case": "text_empty_utf8_invalid_and_eos_boundary",
+      "passed": true
+    },
+    {
+      "case": "png_crc_and_trailing_bytes_rejected",
+      "passed": true
+    },
+    {
+      "case": "wav_declared_sample_rate_mismatch_rejected",
+      "passed": true
+    },
+    {
+      "case": "avi_index_offset_mismatch_rejected",
+      "passed": true
+    },
+    {
+      "case": "text_quality_is_exact_byte_edit_distance_not_unicode_character_distance",
+      "passed": true
+    },
+    {
+      "case": "numeric_quality_extreme_ranges_exact_zero",
+      "passed": true
+    },
+    {
+      "case": "feedback_invalid_empty_and_audio_extreme_words",
+      "passed": true
+    },
+    {
+      "case": "explicit_compensated_feedback_matches_cpython_builtin_on_synthetic_values",
+      "passed": true
+    },
+    {
+      "case": "represented_f32_normalization_largest_remainder_and_tie_order",
+      "passed": true
+    },
+    {
+      "case": "nonpositive_and_nonfinite_actor_words_rejected",
+      "passed": true
+    },
+    {
+      "case": "signed_q32_half_ties_are_nearest_even",
+      "passed": true
+    },
+    {
+      "case": "public_history_length_prefix_disambiguation",
+      "passed": true
+    },
+    {
+      "case": "full_76_payload_9_node_73_leaf_law_matches_hand_derived_mass_fee_depth",
+      "passed": true
+    },
+    {
+      "case": "tampered_leaf_mass_rejected",
+      "passed": true
+    },
+    {
+      "case": "tampered_leaf_fee_rejected",
+      "passed": true
+    },
+    {
+      "case": "tampered_q32_reward_rejected",
+      "passed": true
+    },
+    {
+      "case": "tampered_payload_pointer_rejected",
+      "passed": true
+    },
+    {
+      "case": "tampered_public_digest_rejected",
+      "passed": true
+    },
+    {
+      "case": "tampered_integer_policy_rejected",
+      "passed": true
+    },
+    {
+      "case": "tampered_target_identity_rejected",
+      "passed": true
+    },
+    {
+      "case": "tampered_remaining_budget_rejected",
+      "passed": true
+    },
+    {
+      "case": "tampered_branch_pointer_rejected",
+      "passed": true
+    },
+    {
+      "case": "tampered_bool_is_not_integer_index_rejected",
+      "passed": true
+    },
+    {
+      "case": "tampered_extra_payload_field_rejected",
+      "passed": true
+    },
+    {
+      "case": "actual_media_word_identity_change_rejected",
+      "passed": true
+    },
+    {
+      "case": "same_public_history_conflicting_state_rejected_across_records",
+      "passed": true
+    },
+    {
+      "case": "no_producer_or_scientific_dependency_imported",
+      "passed": true
+    }
+  ],
+  "schema": "natural-phase-independent-codec-tree-synthetic-qualification-v1",
+  "scientific_dependencies_imported": false,
+  "scope": "Synthetic parsing/arithmetic and failure checks only; no neural or natural scientific execution.",
+  "sources": {
+    "audit_codec.py": {
+      "bytes": 9973,
+      "sha256": "f6c0107008610a3a7bfd5292869ca421ee90c88770f0926dd031502fcf6feedb"
+    },
+    "audit_tree.py": {
+      "bytes": 12398,
+      "sha256": "187981c9bf12e500707d1db6eadb134ea1e73f59c6ab280569934894b2bae6da"
+    },
+    "qualify_codec_tree.py": {
+      "bytes": 14054,
+      "sha256": "dfc6cce19345be9d8041cac270210daeee0910ebdeb3690e1435d90474473d2f"
+    }
+  }
+}

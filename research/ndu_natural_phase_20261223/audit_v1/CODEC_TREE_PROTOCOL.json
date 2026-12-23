@@ -1,0 +1,61 @@
+{
+  "codec": {
+    "decoded_return": "(bool valid, tuple of exact integer bytes/samples, str status); callers pass the whole triple to quality and feedback_words",
+    "emission_limit": "Payload byte decoding and saved head-digest layout only; absent head tensors prevent checking argmax/quantization from actual neural head values.",
+    "feedback": "Every saved LE F64 word must equal explicit finite binary64 Neumaier accumulation of the original per-sample normalization then bucket mean. Prospective profile follows CPython3.12/3.13 compensated float sum; no result-driven tolerance or fallback.",
+    "feedback_math_reference": [
+      "https://docs.python.org/3/library/functions.html#sum",
+      "https://github.com/python/cpython/blob/main/Python/bltinmodule.c"
+    ],
+    "formats": [
+      "UTF-8 strict; >63 bytes is invalid missing EOS; empty is valid",
+      "32x32 RGB8 PNG with fixed chunks, checked CRC, bounded complete zlib stream and filter0",
+      "16000-sample mono PCM16 WAV with fixed fields",
+      "4-frame 32x32 BGR bottom-up DIB AVI, exact header/index, converted to top-down RGB"
+    ],
+    "order": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "quality": "Exact Fraction byte edit-distance or integer squared-error with original span; no float quality tolerance"
+  },
+  "natural_bank_or_outputs_read": false,
+  "not_independently_replayed": [
+    "Head/state/policy neural calculations",
+    "Model initial/advance trajectory or autograd",
+    "Actual target-free execution and source call/RNG counts",
+    "Actual elapsed time"
+  ],
+  "producer_or_torch_import": false,
+  "prospective": true,
+  "retention": "No producer output is written or modified; failed independent checks remain failed. Synthetic receipts use create-only filenames.",
+  "schema": "natural-phase-independent-codec-tree-audit-protocol-v1",
+  "synthetic_plan": [
+    "Canonical four-format parsing and AVI orientation",
+    "Invalid UTF8/EOS and malformed CRC/framing/index rejection",
+    "Exact byte quality, numeric extremes and explicit feedback arithmetic",
+    "Represented F32 policy normalization/ties and signed nearest-even Q32 ties",
+    "Complete uniform-policy perfect-quality tree with hand-derived depth masses192/156/676, fee1069/4096 and depth377/256",
+    "Mutation rejection for counts/cost/Q32/pointers/history/target/budget/bool index/extra fields/media and shared-public inconsistency"
+  ],
+  "tree": {
+    "branches": 8,
+    "leaves": 73,
+    "paths": "All STOP, first-refine/STOP and two-refine paths in fixed order; both innovations at each refinement have conditional probability1/2.",
+    "payload_occurrences": 76,
+    "policy": "Normalize represented five positive F32 probabilities exactly as Fractions; allocate11 largest-remainder counts with action-index ties then add1 each; total16.",
+    "policy_records": 9,
+    "public_key": "Length-prefixed raw initial16xF32, actual4xF32 mask, and first action plus emitted bytes; innovation sign and context ID excluded.",
+    "returned_metrics": "Within-context exact expectations normalized by1024; driver takes uniform mean of eight records, concatenates584 atoms for8192 total.",
+    "reward": "G=sum(modal q)/8+min(modal q)/2; depth fee=(10,15,19)/64; independent exact nearest-even Q32 reward.",
+    "shared_public": "Caller must reset once per eight-tree batch and pass the same dictionary to all eight calls.",
+    "total_count": 1024
+  },
+  "upstream_commit": "0da0c244afc878464e9e68d2667eeb763213cf32",
+  "upstream_sha256": {
+    "neural_media_codecs": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f",
+    "neural_media_tree": "ebd7b5d8df3e2daac3e181d63a7bb745ea4aa40d35597388a81890daf4025179"
+  }
+}
