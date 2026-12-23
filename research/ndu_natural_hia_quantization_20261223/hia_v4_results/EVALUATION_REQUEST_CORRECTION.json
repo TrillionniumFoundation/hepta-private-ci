@@ -1,0 +1,55 @@
+{
+  "first_request_preserved": true,
+  "first_result": {
+    "contract_version": "hepta.hia.agent-native.v1",
+    "error": {
+      "code": "E_HIA_RECEIPT_BINDING",
+      "details_artifact": null,
+      "message": "verification receipt belongs to a different context, candidate or implementation",
+      "phase": "verification",
+      "retry_action": "correct_input"
+    },
+    "request_id": "r-90c916b1692119acae222efac62e339001a546c8bca84299743ca638706813d7",
+    "status": "rejected",
+    "error_code": "INVALID_ARGUMENT"
+  },
+  "reason": "Evaluate validates every supplied receipt against its candidate. Baseline receipts proved and retained separately but cannot be supplied in the candidate receipt array.",
+  "first_request_pre_execution_rejected": true,
+  "actual_pair_evaluations_before_corrected_request": 0,
+  "workload_budget_code_native_artifacts_unchanged": true,
+  "corrected_request": {
+    "baseline_artifact": {
+      "id": "a-6c6c0268c6894e809d6192b22809bdf1",
+      "sha256": "f0072562e55c072de9c5f87ef8a39cde45cb11c22c60fdcc9949fdec0cb9a62c",
+      "uri": "hia://artifacts/65119ee0e6c04abdb6e99d0158999d19"
+    },
+    "build_receipt": {
+      "id": "a-23806eb292a543749ce79832597391f0",
+      "sha256": "a93f847c2e4ca18024c1fa0a0ff9565c95b9a91fd4bd88f10169a8983c1540e2",
+      "uri": "hia://artifacts/84bf82306d934036a91d9d7f0fb3f8a6"
+    },
+    "candidate_artifact": {
+      "id": "a-a094e7fec15e45b58b96c54eaabde93c",
+      "sha256": "4c3b147bbfac9e99edb0876a6f6379834d134cbe5737b0e31de1f19b1400103d",
+      "uri": "hia://artifacts/1d13fef877584496bc01fd037fb92367"
+    },
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "context": {
+      "id": "ctx-f52090d573574dbb8afa05c5d9049eeb",
+      "sha256": "6ffa95c8f577d0881624fa5c5364ce99685e19aee079f5da27006c9885bf114b"
+    },
+    "request_key": "ndu54bd-integer-v4-pair-evaluate-candidate-receipts-v1",
+    "verification_receipts": [
+      {
+        "id": "a-1e492188538f42b1a8cd258b92c43f17",
+        "sha256": "875e19905520fa20c6cd29427ef0c9a307f656dfaaed70397cdd631fd4f08b3b",
+        "uri": "hia://artifacts/7bf97f88e6b14e99a48945de8763f2a4"
+      },
+      {
+        "id": "a-6c863cf585174c3497fa783504562828",
+        "sha256": "e40e0481f09eb671a6d1904b9d2785667ee63eef24a7d62340767f43c8d46fdc",
+        "uri": "hia://artifacts/9c6b591bea124f35bb95b095d7b2df0b"
+      }
+    ]
+  }
+}

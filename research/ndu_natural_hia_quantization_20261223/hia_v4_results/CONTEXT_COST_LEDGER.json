@@ -1,0 +1,136 @@
+{
+  "adoption_wall_ns": null,
+  "complete_global_ledger_retained_private": {
+    "bytes": 614057,
+    "git_blob": "7ddd484567c61df2bf6c696d14c45f9558b39737",
+    "sha256": "be36f4a1c3c76ed0eff5354d40ad919d3f47eebc35c94bcfbf94f4320906bbd9"
+  },
+  "context": {
+    "id": "ctx-f52090d573574dbb8afa05c5d9049eeb",
+    "sha256": "6ffa95c8f577d0881624fa5c5364ce99685e19aee079f5da27006c9885bf114b"
+  },
+  "context_tool_wall_ns_before_evaluation": "3560444319",
+  "entries": [
+    {
+      "context_id": "ctx-f52090d573574dbb8afa05c5d9049eeb",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-6aac89e51cd98b894edac6a3b2717a0d5c0b42f41a139a485c33781e55378232",
+      "sequence": 3451,
+      "status": "completed",
+      "tool": "hia_candidate",
+      "wall_ns": "82054822"
+    },
+    {
+      "context_id": "ctx-f52090d573574dbb8afa05c5d9049eeb",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-5e23e6f1fa6a5131117b0cbcc639c1c2d537f2e5bd6197a6e3423aac3e0e680d",
+      "sequence": 3452,
+      "status": "completed",
+      "tool": "hia_verify",
+      "wall_ns": "564650599"
+    },
+    {
+      "context_id": "ctx-f52090d573574dbb8afa05c5d9049eeb",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-ead18c41bf571ec78d9850dc14f024711deff2c918b7b87b6ce7ac7aef0379f5",
+      "sequence": 3453,
+      "status": "completed",
+      "tool": "hia_verify",
+      "wall_ns": "84091026"
+    },
+    {
+      "context_id": "ctx-f52090d573574dbb8afa05c5d9049eeb",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-eebe864da49292377bba4a39b17162fefa89b945af0ce0a4ed6eb637ec58eabe",
+      "sequence": 3454,
+      "status": "completed",
+      "tool": "hia_emit",
+      "wall_ns": "276189482"
+    },
+    {
+      "context_id": "ctx-f52090d573574dbb8afa05c5d9049eeb",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-c20db7690a6444b72b7f6593ff89182f85d9c31488d2bfdd9401a331197edc15",
+      "sequence": 3455,
+      "status": "completed",
+      "tool": "hia_emit",
+      "wall_ns": "307663500"
+    },
+    {
+      "context_id": "ctx-f52090d573574dbb8afa05c5d9049eeb",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-d055318e689052b2806c8c44d00ec30819f8af28cba366b5c92f3acffa891da4",
+      "sequence": 3456,
+      "status": "completed",
+      "tool": "hia_verify",
+      "wall_ns": "1076025139"
+    },
+    {
+      "context_id": "ctx-f52090d573574dbb8afa05c5d9049eeb",
+      "details": {
+        "error": null,
+        "replayed": false
+      },
+      "request_id": "r-c9ea3f238b5e45c0561dc5beeb662dd39b42cb81054a4396276f16e197854057",
+      "sequence": 3457,
+      "status": "completed",
+      "tool": "hia_verify",
+      "wall_ns": "1052147908"
+    },
+    {
+      "context_id": "ctx-f52090d573574dbb8afa05c5d9049eeb",
+      "details": {
+        "error": {
+          "code": "E_HIA_RECEIPT_BINDING",
+          "details_artifact": null,
+          "message": "verification receipt belongs to a different context, candidate or implementation",
+          "phase": "verification",
+          "retry_action": "correct_input"
+        },
+        "replayed": false
+      },
+      "request_id": "r-90c916b1692119acae222efac62e339001a546c8bca84299743ca638706813d7",
+      "sequence": 3458,
+      "status": "rejected",
+      "tool": "hia_evaluate",
+      "wall_ns": "117621843"
+    }
+  ],
+  "entries_truncated": false,
+  "evaluation_wall_ns_through_report": "11916295426",
+  "external_cost_source": "caller-supplied report, independently unmeasured",
+  "external_costs": {
+    "discovery_wall_ns": null,
+    "model_tokens": null,
+    "model_wall_ns": null
+  },
+  "external_costs_complete": false,
+  "failed_attempts_retained": true,
+  "full_search_cost_complete": false,
+  "future_execution_count": "0",
+  "global_observed_prefix_count": 2767,
+  "native_child_wall_ns": "275840637",
+  "net_optimization_benefit_proved": false,
+  "schema": "hepta.hia.agent.cost-ledger.v1",
+  "scope": "observed request prefix; unscoped calls cannot be uniquely attributed and adoption/future/model cost may be unknown",
+  "unattributed_discovery_artifact_read_wall_ns": "284294989055",
+  "unattributed_entries_are_not_charged_to_this_task": true
+}
