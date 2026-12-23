@@ -28,6 +28,9 @@ type NotesReadFloorRow = (
     Option<String>,
     Option<String>,
     Option<String>,
+    String,
+    Option<String>,
+    Option<i64>,
 );
 
 impl ProductionDurableWriter {
@@ -84,7 +87,8 @@ impl ProductionDurableWriter {
                 let rows: Vec<NotesReadFloorRow> = sqlx::query_as(
                     "SELECT e.lease_id, e.event_sequence, e.occurrence_key,
                             b.payload_json, b.payload_sha256, e.payload_json, e.payload_sha256,
-                            o.destination_id, o.semantic_sha256, o.payload_sha256
+                            o.destination_id, o.semantic_sha256, o.payload_sha256,
+                            b.topic, o.subject_id, o.policy_generation
                      FROM cognitive_local_events e
                      LEFT JOIN cognitive_operation_ledger o
                        ON o.lease_id = e.lease_id AND o.operation_id = e.occurrence_key
@@ -112,7 +116,7 @@ impl ProductionDurableWriter {
                         "Notes read floor history exceeds its bounded scan; observation unavailable".into(),
                     ));
                 }
-                for (lease, sequence, operation, payload, payload_digest, event_payload, event_digest, destination, semantic, operation_payload) in rows {
+                for (lease, sequence, operation, payload, payload_digest, event_payload, event_digest, destination, semantic, operation_payload, topic, subject, policy_generation) in rows {
                     cursor = (lease.clone(), sequence);
                     if verified_leases.insert(lease.clone()) {
                         self.lease.verify_notes_history_lease_in_transaction(
@@ -120,8 +124,8 @@ impl ProductionDurableWriter {
                         ).await?;
                         self.retirement_live_check()?;
                     }
-                    let (Some(destination), Some(semantic), Some(operation_payload)) =
-                        (destination, semantic, operation_payload)
+                    let (Some(destination), Some(semantic), Some(operation_payload), Some(subject), Some(policy_generation)) =
+                        (destination, semantic, operation_payload, subject, policy_generation)
                     else {
                         return Err(ProductionWriterError::Invalid(
                             "Notes read floor selected original operation is absent".into(),
@@ -152,10 +156,25 @@ impl ProductionDurableWriter {
                         .map_err(ProductionWriterError::Invalid)?;
                     let payload_sha256 = Sha256Digest::parse(&operation_payload)
                         .map_err(ProductionWriterError::Invalid)?;
-                    let retained = crate::production_writer::committed_terminal_observation_for_binding(
+                    let receipt = match crate::production_writer::committed_terminal_observation_for_binding(
                         &lease, &operation, &destination, &semantic, &payload_sha256, &event_payload,
-                    )?;
-                    let terminal = NotesTerminalReceipt::from_json(&payload, &retained.receipt)
+                    ) {
+                        Ok(retained) => retained.receipt,
+                        Err(_) if topic == crate::NOTES_REPLACE_TOPIC_V1 => {
+                            let policy_generation = u64::try_from(policy_generation)
+                                .map_err(|_| ProductionWriterError::Invalid(
+                                    "Notes read floor original policy generation is invalid".into(),
+                                ))?;
+                            crate::production_notes::legacy_terminal_receipt(
+                                &topic, &semantic, &subject, policy_generation, &payload, &event_payload,
+                            )
+                            .map_err(ProductionWriterError::Invalid)?
+                            .as_str()
+                            .to_string()
+                        }
+                        Err(error) => return Err(error),
+                    };
+                    let terminal = NotesTerminalReceipt::from_json(&payload, &receipt)
                         .map_err(ProductionWriterError::Invalid)?;
                     if terminal.outcome() != LocalReconcileOutcome::Committed {
                         return Err(ProductionWriterError::Invalid(

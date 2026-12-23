@@ -100,7 +100,7 @@ impl ProductionRetirementAck {
 }
 
 impl ProductionDurableWriter {
-    /// Read an actual typed terminal observation in one verified source snapshot.
+    /// Read an original application observation in one verified source snapshot.
     /// This adds no event, permit or external effect. Unknown/foreign/malformed
     /// source data remains an error; a nonterminal original operation is None.
     pub(super) async fn retained_application_terminal_observation(
@@ -221,7 +221,24 @@ impl ProductionDurableWriter {
                 }
             };
             let (outcome, receipt) =
-                terminal_journal::application_terminal_observation(&request, &event_payload)?;
+                terminal_journal::application_terminal_observation(&request, &event_payload)
+                    .or_else(|error| {
+                        if request.topic != crate::NOTES_REPLACE_TOPIC_V1 {
+                            return Err(error);
+                        }
+                        // Source-era raw Notes observations retain application
+                        // evidence, not a historical final-use grant binding.
+                        let legacy = crate::production_notes::legacy_terminal_receipt(
+                            &request.topic,
+                            &request.operation_semantic_sha256,
+                            &request.operation_subject_id,
+                            request.operation_policy_generation,
+                            &request.payload_json,
+                            &event_payload,
+                        )
+                        .map_err(ProductionWriterError::Invalid)?;
+                        Ok((legacy.outcome(), legacy.as_str().to_string()))
+                    })?;
             if outcome != expected {
                 return Err(ProductionWriterError::Invalid(
                     "terminal disposition mismatch".to_string(),
