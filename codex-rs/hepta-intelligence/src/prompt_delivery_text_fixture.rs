@@ -42,7 +42,11 @@ pub(super) struct RecordingTokenizer {
 
 impl ExactTokenizerV2 for RecordingTokenizer {
     fn tokenizer_digest(&self) -> Digest32 {
-        digest(if self.wrong_identity { "wrong-tokenizer" } else { "tokenizer" })
+        digest(if self.wrong_identity {
+            "wrong-tokenizer"
+        } else {
+            "tokenizer"
+        })
     }
 
     fn count_tokens(&self, bytes: &[u8]) -> Result<u64, ContextCompilerV2Error> {
@@ -85,16 +89,25 @@ impl TextFixture {
             maximum_context_tokens: 4096,
         };
         tuple.context_profile_digest = profile.digest();
-        let factor = registry.registry().expect("current registry")
-            .factor(&id("factor:verify")).cloned().expect("actual admitted factor");
+        let factor = registry
+            .registry()
+            .expect("current registry")
+            .factor(&id("factor:verify"))
+            .cloned()
+            .expect("actual admitted factor");
         let realization = PromptRealizationBindingV2 {
             realization_id: id("realization:text:0"),
             factor_id: factor.factor_id.clone(),
-            model_id: tuple.model_id.clone(), model_version: tuple.model_version.clone(),
-            model_digest: tuple.model_digest, tokenizer_digest: tuple.tokenizer_digest,
-            template_digest: tuple.template_digest, tool_schema_digest: tuple.tool_schema_digest,
-            context_profile_digest: tuple.context_profile_digest, locale_id: tuple.locale_id.clone(),
-            role, payload_digest: Digest32::of_bytes(payload),
+            model_id: tuple.model_id.clone(),
+            model_version: tuple.model_version.clone(),
+            model_digest: tuple.model_digest,
+            tokenizer_digest: tuple.tokenizer_digest,
+            template_digest: tuple.template_digest,
+            tool_schema_digest: tuple.tool_schema_digest,
+            context_profile_digest: tuple.context_profile_digest,
+            locale_id: tuple.locale_id.clone(),
+            role,
+            payload_digest: Digest32::of_bytes(payload),
             token_cost: u32::try_from(payload.len()).expect("bounded fixture payload"),
             expires_unix_ms: None,
         };
@@ -103,20 +116,41 @@ impl TextFixture {
         let binding = final_use_realization_binding(&factor, &actor, scope, &realization, None)
             .expect("actual realization authority binding");
         let grant = FinalUseGrant {
-            schema_version: 1, signer_id: "review-authority:prompt".to_owned(), authority_epoch: 1,
-            grant_id: "realization:text:0".to_owned(), nonce: [90; 32], binding,
+            schema_version: 1,
+            signer_id: "review-authority:prompt".to_owned(),
+            authority_epoch: 1,
+            grant_id: "realization:text:0".to_owned(),
+            nonce: [90; 32],
+            binding,
             not_before_unix_ms: grant_now.saturating_sub(1_000),
             expires_at_unix_ms: grant_now + 30_000,
         };
         let signed = SignedFinalUseGrant {
-            signature: signing_key.sign(&grant.signing_bytes().expect("realization signing bytes"))
-                .to_bytes().to_vec(),
+            signature: signing_key
+                .sign(&grant.signing_bytes().expect("realization signing bytes"))
+                .to_bytes()
+                .to_vec(),
             grant,
         };
-        registry.register_realization_payload_final_use_v2(
-            &authority, &signed, &actor, scope, realization, payload.to_vec(), None,
-        ).expect("register exact text-profile bytes through the original final-use owner");
-        Self { registry, tuple, profile, authority, signing_key, grant_now }
+        registry
+            .register_realization_payload_final_use_v2(
+                &authority,
+                &signed,
+                &actor,
+                scope,
+                realization,
+                payload.to_vec(),
+                None,
+            )
+            .expect("register exact text-profile bytes through the original final-use owner");
+        Self {
+            registry,
+            tuple,
+            profile,
+            authority,
+            signing_key,
+            grant_now,
+        }
     }
 
     pub(super) fn selection(&self) -> CanonicalSelection {
@@ -125,9 +159,13 @@ impl TextFixture {
 
     pub(super) fn request(&self) -> PromptRegistryCompilationRequestV2 {
         PromptRegistryCompilationRequestV2 {
-            compilation_id: id("compilation:text"), serialization_id: id("serialization:text"),
-            attachment_id: id("attachment:text"), registry_model_tuple: self.tuple.clone(),
-            context_model_profile: self.profile.clone(), now_unix_ms: 100, token_budget: 4096,
+            compilation_id: id("compilation:text"),
+            serialization_id: id("serialization:text"),
+            attachment_id: id("attachment:text"),
+            registry_model_tuple: self.tuple.clone(),
+            context_model_profile: self.profile.clone(),
+            now_unix_ms: 100,
+            token_budget: 4096,
             truncation_policy_digest: digest("truncation"),
         }
     }

@@ -41,7 +41,11 @@ pub(super) fn nonblocking(pipe: &impl AsFd) -> io::Result<()> {
     Ok(())
 }
 
-pub(super) fn drain_once(pipe: &mut impl Read, bytes: &mut Vec<u8>, eof: &mut bool) -> io::Result<bool> {
+pub(super) fn drain_once(
+    pipe: &mut impl Read,
+    bytes: &mut Vec<u8>,
+    eof: &mut bool,
+) -> io::Result<bool> {
     if *eof {
         return Ok(false);
     }
@@ -53,12 +57,21 @@ pub(super) fn drain_once(pipe: &mut impl Read, bytes: &mut Vec<u8>, eof: &mut bo
         }
         Ok(count) => {
             if bytes.len() + count > MAX_STREAM_BYTES {
-                return Err(io::Error::other("generation-tokenizer stream exceeded its bound"));
+                return Err(io::Error::other(
+                    "generation-tokenizer stream exceeded its bound",
+                ));
             }
             bytes.extend_from_slice(&block[..count]);
             Ok(true)
         }
-        Err(error) if matches!(error.kind(), io::ErrorKind::WouldBlock | io::ErrorKind::Interrupted) => Ok(false),
+        Err(error)
+            if matches!(
+                error.kind(),
+                io::ErrorKind::WouldBlock | io::ErrorKind::Interrupted
+            ) =>
+        {
+            Ok(false)
+        }
         Err(error) => Err(error),
     }
 }
@@ -74,16 +87,44 @@ pub(super) struct OwnedChild {
 
 impl OwnedChild {
     pub(super) fn spawn(command: &mut Command) -> io::Result<Self> {
-        let child = command.process_group(/*pgroup*/ 0)
-            .stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn()?;
+        let child = command
+            .process_group(/*pgroup*/ 0)
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()?;
         let group = Pid::from_child(&child);
-        Ok(Self { child, group, reaped: None, ownership_lost: false, cleanup_attempted: false })
+        Ok(Self {
+            child,
+            group,
+            reaped: None,
+            ownership_lost: false,
+            cleanup_attempted: false,
+        })
     }
 
-    pub(super) fn take_pipes(&mut self) -> io::Result<(std::process::ChildStdin, std::process::ChildStdout, std::process::ChildStderr)> {
-        let input = self.child.stdin.take().ok_or_else(|| io::Error::other("helper stdin missing"))?;
-        let output = self.child.stdout.take().ok_or_else(|| io::Error::other("helper stdout missing"))?;
-        let errors = self.child.stderr.take().ok_or_else(|| io::Error::other("helper stderr missing"))?;
+    pub(super) fn take_pipes(
+        &mut self,
+    ) -> io::Result<(
+        std::process::ChildStdin,
+        std::process::ChildStdout,
+        std::process::ChildStderr,
+    )> {
+        let input = self
+            .child
+            .stdin
+            .take()
+            .ok_or_else(|| io::Error::other("helper stdin missing"))?;
+        let output = self
+            .child
+            .stdout
+            .take()
+            .ok_or_else(|| io::Error::other("helper stdout missing"))?;
+        let errors = self
+            .child
+            .stderr
+            .take()
+            .ok_or_else(|| io::Error::other("helper stderr missing"))?;
         nonblocking(&input)?;
         nonblocking(&output)?;
         nonblocking(&errors)?;
@@ -91,12 +132,17 @@ impl OwnedChild {
     }
 
     pub(super) fn exited_unreaped(&mut self) -> io::Result<bool> {
-        match waitid(WaitId::Pid(self.group), WaitIdOptions::EXITED | WaitIdOptions::NOHANG | WaitIdOptions::NOWAIT) {
+        match waitid(
+            WaitId::Pid(self.group),
+            WaitIdOptions::EXITED | WaitIdOptions::NOHANG | WaitIdOptions::NOWAIT,
+        ) {
             Ok(status) => Ok(status.is_some()),
             Err(Errno::INTR) => Ok(false),
             Err(Errno::CHILD) => {
                 self.ownership_lost = true;
-                Err(io::Error::other("generation-tokenizer child was reaped outside its owner"))
+                Err(io::Error::other(
+                    "generation-tokenizer child was reaped outside its owner",
+                ))
             }
             Err(error) => Err(error.into()),
         }
@@ -104,17 +150,37 @@ impl OwnedChild {
 
     #[cfg(test)]
     fn pump(&mut self, payload: &[u8], deadline: Instant) -> io::Result<(Vec<u8>, Vec<u8>)> {
-        let mut input = Some(self.child.stdin.take().ok_or_else(|| io::Error::other("helper stdin missing"))?);
-        let mut output = self.child.stdout.take().ok_or_else(|| io::Error::other("helper stdout missing"))?;
-        let mut errors = self.child.stderr.take().ok_or_else(|| io::Error::other("helper stderr missing"))?;
-        nonblocking(input.as_ref().ok_or_else(|| io::Error::other("helper stdin missing"))?)?;
+        let mut input = Some(
+            self.child
+                .stdin
+                .take()
+                .ok_or_else(|| io::Error::other("helper stdin missing"))?,
+        );
+        let mut output = self
+            .child
+            .stdout
+            .take()
+            .ok_or_else(|| io::Error::other("helper stdout missing"))?;
+        let mut errors = self
+            .child
+            .stderr
+            .take()
+            .ok_or_else(|| io::Error::other("helper stderr missing"))?;
+        nonblocking(
+            input
+                .as_ref()
+                .ok_or_else(|| io::Error::other("helper stdin missing"))?,
+        )?;
         nonblocking(&output)?;
         nonblocking(&errors)?;
         let (mut stdout, mut stderr) = (Vec::new(), Vec::new());
         let (mut out_eof, mut err_eof, mut written) = (false, false, 0);
         loop {
             if Instant::now() >= deadline {
-                return Err(io::Error::new(io::ErrorKind::TimedOut, "generation-tokenizer parent deadline expired"));
+                return Err(io::Error::new(
+                    io::ErrorKind::TimedOut,
+                    "generation-tokenizer parent deadline expired",
+                ));
             }
             let mut progressed = drain_once(&mut output, &mut stdout, &mut out_eof)?;
             progressed |= drain_once(&mut errors, &mut stderr, &mut err_eof)?;
@@ -123,24 +189,37 @@ impl OwnedChild {
             } else if let Some(pipe) = input.as_mut() {
                 let end = (written + 4096).min(payload.len());
                 match pipe.write(&payload[written..end]) {
-                    Ok(0) => return Err(io::Error::new(io::ErrorKind::WriteZero, "generation-tokenizer input closed early")),
+                    Ok(0) => {
+                        return Err(io::Error::new(
+                            io::ErrorKind::WriteZero,
+                            "generation-tokenizer input closed early",
+                        ));
+                    }
                     Ok(count) => {
                         written += count;
                         progressed = true;
                     }
-                    Err(error) if matches!(error.kind(), io::ErrorKind::WouldBlock | io::ErrorKind::Interrupted) => {}
+                    Err(error)
+                        if matches!(
+                            error.kind(),
+                            io::ErrorKind::WouldBlock | io::ErrorKind::Interrupted
+                        ) => {}
                     Err(error) => return Err(error),
                 }
             }
             let exited = self.exited_unreaped()?;
             if exited && written != payload.len() {
-                return Err(io::Error::other("generation-tokenizer exited before consuming its complete input"));
+                return Err(io::Error::other(
+                    "generation-tokenizer exited before consuming its complete input",
+                ));
             }
             if exited && out_eof && err_eof {
                 return Ok((stdout, stderr));
             }
             if !progressed {
-                std::thread::sleep(POLL_INTERVAL.min(deadline.saturating_duration_since(Instant::now())));
+                std::thread::sleep(
+                    POLL_INTERVAL.min(deadline.saturating_duration_since(Instant::now())),
+                );
             }
         }
     }
@@ -148,12 +227,16 @@ impl OwnedChild {
     pub(super) fn cleanup(&mut self) -> io::Result<ExitStatus> {
         self.cleanup_attempted = true;
         if self.group == Pid::INIT || self.ownership_lost {
-            return Err(io::Error::other("generation-tokenizer process ownership is unavailable"));
+            return Err(io::Error::other(
+                "generation-tokenizer process ownership is unavailable",
+            ));
         }
         // WNOWAIT prevents PID reuse before this signal, including when the
         // leader has exited while a descendant still holds a pipe open.
         let deadline = Instant::now() + CLEANUP_LIMIT;
-        if let Err(error) = self.exited_unreaped() && self.ownership_lost {
+        if let Err(error) = self.exited_unreaped()
+            && self.ownership_lost
+        {
             return Err(error);
         }
         loop {
@@ -180,11 +263,16 @@ impl OwnedChild {
                 return Ok(status);
             }
             if Instant::now() >= deadline {
-                return Err(io::Error::new(io::ErrorKind::TimedOut, "generation-tokenizer group cleanup or reap did not complete"));
+                return Err(io::Error::new(
+                    io::ErrorKind::TimedOut,
+                    "generation-tokenizer group cleanup or reap did not complete",
+                ));
             }
             // There are no more signals after try_wait may have reaped the
             // leader. A newly reused numeric group can only cause rejection.
-            std::thread::sleep(POLL_INTERVAL.min(deadline.saturating_duration_since(Instant::now())));
+            std::thread::sleep(
+                POLL_INTERVAL.min(deadline.saturating_duration_since(Instant::now())),
+            );
         }
     }
 }
@@ -198,9 +286,16 @@ impl Drop for OwnedChild {
 }
 
 #[cfg(test)]
-pub(super) fn bounded_output(command: &mut Command, payload: &[u8], wall_timeout: Duration) -> io::Result<Output> {
+pub(super) fn bounded_output(
+    command: &mut Command,
+    payload: &[u8],
+    wall_timeout: Duration,
+) -> io::Result<Output> {
     if payload.len() > MAX_PROVIDER_FINAL_REQUEST_BYTES_V2 || wall_timeout.is_zero() {
-        return Err(io::Error::new(io::ErrorKind::InvalidInput, "invalid generation-tokenizer operation bound"));
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "invalid generation-tokenizer operation bound",
+        ));
     }
     let deadline = Instant::now() + wall_timeout;
     let mut owner = OwnedChild::spawn(command)?;
@@ -209,7 +304,11 @@ pub(super) fn bounded_output(command: &mut Command, payload: &[u8], wall_timeout
     // bounded best-effort cleanup if unwinding bypasses this call.
     let status = owner.cleanup()?;
     let (stdout, stderr) = operation?;
-    Ok(Output { status, stdout, stderr })
+    Ok(Output {
+        status,
+        stdout,
+        stderr,
+    })
 }
 
 #[cfg(test)]
