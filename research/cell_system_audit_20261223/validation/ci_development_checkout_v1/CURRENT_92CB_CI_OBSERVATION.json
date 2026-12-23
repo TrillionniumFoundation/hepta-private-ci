@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.cell.ci.92cb-observation.v1",
+  "source_head": "92cb1daf7ab49e40872bb2eb76177f1be78c073b",
+  "observation_time_context": "2026-12-23 14:18 UTC; filenames preserve original nominal capture label",
+  "files": {
+    "CHECKS_92CB_20261223T1422.json": {
+      "bytes": 314337,
+      "sha256": "addaa883d9257c26c5339436acd69a7ac9fde93d88fb22012733e9dee0735093"
+    },
+    "JOBS_92CB_20261223T1422.json": {
+      "bytes": 56708,
+      "sha256": "d6c47003f58f355a05f4e450350e776041f7a04a1101f8a93fab4da9417d9e5b"
+    },
+    "BASE_MERGE_FAILURE_92CB_ORIGINAL.json": {
+      "bytes": 27665,
+      "sha256": "b30fc7949ab63b952306ec6a1891fa31b7f057b494ddaca19df185f7d21423d8"
+    },
+    "CONTRACT_GATE_92CB_ORIGINAL.log": {
+      "bytes": 1537960,
+      "sha256": "11e33ffeda7e1967405dbcbc33beda9509a58480475377b09cd18d5f9652253d"
+    },
+    "V8_LINUX_CANARY_92CB_ORIGINAL.log": {
+      "bytes": 102762,
+      "sha256": "ec3318e1b9d8b7ba8d8cf8f65091598de06a9f898dc3d60db0f091426b65bd30"
+    }
+  },
+  "archive": {
+    "bytes": 199950,
+    "sha256": "1700db3c09a199464253e7a2a8063d2739d267027dd66dad6caa9fe5a79e8336"
+  },
+  "findings": {
+    "development_contract_job": {
+      "id": 158641461380,
+      "conclusion": "success",
+      "checkout_exact_source": true
+    },
+    "base_merge_job": {
+      "id": 158641255976,
+      "conclusion": "failure",
+      "frozen_base": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+      "live_merge_base": "8ff72549f6972c29fa4466e1b77be918ad353b83"
+    },
+    "v8_canary_linux_job": {
+      "id": 158644039958,
+      "conclusion": "failure",
+      "cause": "BuildBuddy UNAVAILABLE during v8+ repository download; before source compilation",
+      "exit_code": 37
+    }
+  },
+  "remaining_in_progress_or_queued_not_counted_as_success": true,
+  "new_workflow_runs_started": 0
+}
