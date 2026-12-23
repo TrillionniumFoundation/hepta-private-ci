@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.ndu.hcsn-vectorized.vjp-cloud-revalidation.v1",
+  "date": "2026-12-23",
+  "scientific_source_ref": "4c5e6a019a6f7e28876f9e12126da1a70f34e5ed",
+  "source_manifest_sha256": "77edeaf235a9b55945ba211c856de9d51f74cc8cb16c05f6e19c5f9ae98e109e",
+  "qualification_protocol_sha256": "a74972e0556986e6eade8e7977b5791b8df554296049fecddd257247282d2900",
+  "execution_identity": {
+    "ordinal": 2,
+    "reason": "A separately identified qualification after infrastructure rollback erased the first local original ZIP before durable transfer. This is not restoration of the first original artifact.",
+    "first_run": {
+      "archive_bytes": 26059656,
+      "archive_sha256": "5de87ce8181057cd5ce4cd4c39bfb90ebb64b75f398dba71dc30fe3f6d4a09c2",
+      "original_available": false,
+      "producer_pass_observed": true,
+      "independent_array_audit_completed": false,
+      "witness_sha256": "44ed5852550c39714d0be63440538c054ed0657187594e8b5d0dc418cbdb0bb5",
+      "witness": "Reconstructed from visible tool messages; no complete raw arrays or complete original logs survived."
+    },
+    "changes": "No changes to the 16 scientific files, source manifest, original archives, checkpoints, rows, objectives, derivatives, tolerances or branch rules."
+  },
+  "execution": {
+    "provider": "colab",
+    "accelerator": "cpu",
+    "wall_seconds": 600,
+    "resource_profile": "public-ml-600s-work1g-art32m-v1",
+    "artifact_total_byte_limit": 33554432,
+    "declared_outputs": [
+      "vectorized_vjp_results.zip",
+      "execution_status.json",
+      "runner_stdout.txt",
+      "runner_stderr.txt"
+    ],
+    "request_count": 1,
+    "invocation": "Same-process runpy of frozen qualify_vjp.py with --source-manifest-sha256 77edeaf235a9b55945ba211c856de9d51f74cc8cb16c05f6e19c5f9ae98e109e; no --benchmark, optimizer, training, selection or automatic rerun.",
+    "requested_threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "stdout": "Full scientific stdout/stderr retained verbatim as declared output files and in the outer envelope. Scientific progress is also forwarded to provider logs; arrays are never printed.",
+    "authorization": "Static preparation and offline synthetic envelope tests only until root publishes the exact payload and explicitly authorizes this single provider request."
+  },
+  "inputs": {
+    "training": {
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/6cf2ae2059c699c3a797fa520ad16f82a2fa5e5a/research/ndu_hcsn_bridge_20261223/evidence/three_arm_training/hcsn_three_arm_results.zip",
+      "bytes": 4002316,
+      "sha256": "f369c7e1c82fbb8168579fc35c79149ca24704c7b5c7a4d6997004027957f87f"
+    },
+    "original": {
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/e7a0edcd6ad6e490d33ee7dd6bb002fe669b4f94/research/ndu_continuation_20261223/evidence/confirmation/confirmation_results.zip",
+      "bytes": 9221712,
+      "sha256": "fb65bafe5905fddebe487cb5bf810bef3347a7f9381cd57ebefc4b0bec7f6264"
+    }
+  },
+  "completion_gate": {
+    "science": "Complete/passing run and archive receipts, exact 17-file archived science identity including VJP_SOURCE_MANIFEST, all source/input/configuration identities unchanged, qualification true, benchmark_requested false and benchmark_passed null.",
+    "coverage": {
+      "real_kernel": 48,
+      "synthetic_kernel": 16,
+      "bridge": 48,
+      "structural_models": 12,
+      "structural_comparisons": 84,
+      "invalid_rejections": 252,
+      "finite_difference_models": 12,
+      "finite_difference_directions": 204,
+      "finite_difference_objectives": 816,
+      "lossless_logical_cases": 1901
+    },
+    "retention": "Verify full scientific ZIP CRC and file manifest; require producer's complete lossless CAS verification. Object count is not fixed because different floating-point environments can change bytewise deduplication. A separate independent reader must inspect the complete retained arrays before scientific acceptance."
+  },
+  "preservation": {
+    "on_success": "Preserve scientific_results.zip byte-for-byte, scientific archive receipt, all embedded sources, configuration/protocol, full raw stdout/stderr and wrapper receipt in a separate outer ZIP. Also declare both raw logs separately for early-failure retention.",
+    "on_failure": "Never convert nonzero scientific SystemExit, failed gates or capacity excess to success. Preserve exact scientific ZIP when produced, otherwise every existing partial scientific file. Original declared logs and status exist before download.",
+    "durable_handoff": "Provider collection must persist the entire original envelope and both raw logs with fixed hashes before release; remote collection and Git publication are operator steps outside this wrapper. Verify whole original bytes, all transfer chunks, both CRC/manifests and immutable receipts. Do not rely on /mnt or workspace as the sole copy.",
+    "capacity": "The first lost run's observed ZIP size was 26,059,656 bytes, leaving 7,494,776 bytes below 32 MiB before wrapper overhead. This is evidence for a qualification-only request, not a bound on a new environment. Measure all four declared output bytes; exceeding 32 MiB remains a resource failure with all originals retained, no pruning or automatic retry."
+  },
+  "scope": "Frozen first-order discrete VJP/encoder-head derivative qualification only. No backward benchmark, training-speed gain, global IEEE-equivalence, higher-order support, four-modal training, NDU policy training or BP-free claim."
+}
