@@ -156,6 +156,7 @@ print_bazel_test_log_tails() {
   for target in "${failed_targets[@]}"; do
     local rel_path="${target#//}"
     rel_path="${rel_path/://}"
+    rel_path="${rel_path#/}"
     local test_log="${testlogs_dir}/${rel_path}/test.log"
     local reported_test_log
     reported_test_log="$(awk -v target="$target" '

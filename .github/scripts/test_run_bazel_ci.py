@@ -753,6 +753,27 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
         retained_log = artifact_dir / "failed-test-logs/fake/target/test.log"
         self.assertEqual(retained_log.read_bytes(), test_log.read_bytes())
 
+    def test_failed_root_package_log_is_retained(self) -> None:
+        # Root-package labels map directly beneath the Bazel test-log directory.
+        probe = self.root / "probe.py"
+        probe.write_text(PROBE.replace("//fake:target", "//:root-test"), encoding="utf-8")
+        test_log = self.testlogs / "root-test/test.log"
+        test_log.parent.mkdir(parents=True)
+        test_log.write_text("root-package failure\n", encoding="utf-8")
+        self.env["BAZEL_PROBE_FAIL"] = "1"
+        artifact_dir = self.root / "execution logs"
+        self.env["CODEX_BAZEL_EXECUTION_LOG_COMPACT_DIR"] = str(artifact_dir)
+
+        result, _ = self.run_wrapper(
+            "--print-failed-test-logs", "--", "test", "--", "//:root-test"
+        )
+
+        self.assertEqual(result.returncode, 37, result.stdout + result.stderr)
+        self.assertIn("Bazel test log tail for //:root-test", result.stdout)
+        self.assertIn("root-package failure", result.stdout)
+        retained_log = artifact_dir / "failed-test-logs/root-test/test.log"
+        self.assertEqual(retained_log.read_bytes(), test_log.read_bytes())
+
     def test_artifact_write_failure_preserves_the_bazel_failure(self) -> None:
         self.env["BAZEL_PROBE_FAIL"] = "1"
         artifact_dir = self.root / "blocked artifact path"
