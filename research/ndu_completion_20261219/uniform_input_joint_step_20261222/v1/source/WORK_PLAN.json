@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.uniform-input.work-plan.v1",
+  "input_domain": {
+    "lower": "-1/1",
+    "upper": "1/1",
+    "public_input": true
+  },
+  "saved_steps": 3,
+  "feature_cells": 32,
+  "feature_width": "1/16",
+  "step_path_cells": 4,
+  "step_path_width": "1/4",
+  "root_endpoint_rounds": 48,
+  "interval_bits": 160,
+  "physical_budget": 3,
+  "full_main": {
+    "rectangles": 384,
+    "graph_nodes": 9600,
+    "graph_events": 4608,
+    "stop_alternatives": 36480,
+    "total_alternatives": 41088,
+    "root_box_calls": 4608,
+    "root_residual_evaluations": 442368,
+    "per_step_input_integrals": 96,
+    "cumulative_input_integrals": 32
+  },
+  "qualification": {
+    "cases": 6,
+    "named_checks": 24,
+    "event_lines": 30,
+    "root_box_calls": 2,
+    "events": 1,
+    "root_residual_evaluations": 96
+  },
+  "full_combined": {
+    "events": 4609,
+    "root_box_calls": 4610,
+    "root_residual_evaluations": 442464
+  },
+  "no_extra_work": {
+    "original_float_solve": 0,
+    "reverse": 0,
+    "model": 0,
+    "RNG": 0,
+    "FD": 0,
+    "training": 0,
+    "adaptive_subdivision": 0,
+    "backtracking": 0
+  },
+  "scientific_total_seconds": 180,
+  "work_deadline_seconds": 170,
+  "H_timeout_seconds": 240,
+  "memory_max_bytes": 536870912,
+  "cpu_quota_percent": 100,
+  "nice": 10,
+  "loop_order": [
+    "saved_step",
+    "feature_cell",
+    "step_path_cell"
+  ],
+  "mathematical_acceptance": "all 384 cells resolved and min_xi sum_step lower_integrals > 0",
+  "machine_uniform_bound": null,
+  "unresolved_cells": "preserve all attempted cells and continue fixed work; no full-domain claim",
+  "fatal_failure": "timeout, I/O, source/input/runtime identity or qualification failure stops; retain partial",
+  "no_numerical_execution_at_freeze": true
+}
