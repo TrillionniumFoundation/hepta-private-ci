@@ -10,6 +10,7 @@ import consumer_qualification as qualification
 import qualification_transport as transport
 import sqlite_durable_session_v6_ci as sqlite_v6
 import sqlite_owned_resource_v7_ci as sqlite_v7
+import memory_sqlite_owner_ci as memory_sqlite
 
 import app_server_test_support as app_support
 import agentd_fixture_policy as agentd
@@ -62,6 +63,9 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
     require(type(v6) is bool, "V6 source-provider selection must be explicit")
     v7 = data.get("sqlite_owned_resource_v7", False)
     require(type(v7) is bool, "V7 source-provider selection must be explicit")
+    memory_owner = data.get("memory_sqlite_owner", False)
+    require(type(memory_owner) is bool and (not memory_owner or v6),
+            "Memory SQLite owner requires its explicit V6 source provider")
     names = ["temporary-directory", "source", "manifest", "input-identity", "dispatch-original",
              "hepta-source", "rustc", "native-build", "nextest-configuration",
              "inputs-unchanged", "plan-coverage"]
@@ -107,6 +111,12 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
         names += ["exec-release-" + role + suffix for role in ("minimum", "latest")
                   for suffix in ("-download", "-version")]
     cases = {}
+    if memory_owner and "native" in modes:
+        require(memory_sqlite.PACKAGE in packages, "Memory SQLite owner requires its complete consumer")
+        names += [memory_sqlite.RUNTIME + suffix for suffix in memory_sqlite.SUFFIXES]
+        cases[memory_sqlite.RUNTIME] = {
+            "package": memory_sqlite.PACKAGE, "mode": "native", "memory_sqlite_owner": True,
+            "features": [memory_sqlite.PACKAGE + "/hia-native", memory_sqlite.FEATURE]}
     if v7 and "native" in modes:
         names += [sqlite_v7.RUNTIME + suffix for suffix in ("-fixture-environment", "-compiled-custody", "-pretest", "-posthash")]
         cases[sqlite_v7.RUNTIME] = {"package": sqlite_v7.PACKAGE, "mode": "native",
@@ -204,6 +214,7 @@ def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=
             "complete_consumer_gate_enabled": complete_consumers,
             "sqlite_durable_session_v6": v6,
             "sqlite_owned_resource_v7": v7,
+            "memory_sqlite_owner": memory_owner,
             "stages": sorted(names), "junit": cases, "reports": reports}
 
 
@@ -310,7 +321,10 @@ def check_evidence(repo, root, summary):
         expected_hash = (recorded["junit"]["sha256"] if isinstance(recorded.get("junit"), dict)
                          else recorded["sha256"])
         require(digest(xml) == expected_hash, "JUnit bytes changed: " + name)
-        if owner.get("complete_support"):
+        if owner.get("memory_sqlite_owner"):
+            selected = memory_sqlite.replay(repo, root, summary, validate.owner_command)
+            result = validate.junit_result(xml, log, selected)
+        elif owner.get("complete_support"):
             result = replay_supporting_owner(repo, root, summary, transported, stages, name, owner, xml, log)
         elif package == exec_support.PACKAGE:
             full = replay_exec_inventory(root / "logs" / (prefix + "-inventory.stdout"),

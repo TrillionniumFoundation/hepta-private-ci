@@ -41,6 +41,7 @@ import exec_server_version_support
 from consumer_manifest import select_consumers
 from crash_fixture_policy import admit_result, has_fixture, native_feature_arguments, prepare_selection
 import memory_fixture_policy
+import memory_sqlite_owner_ci
 import native_source_preparation as source_preparation
 import supervisor_fixture_policy
 import supervisor_test_support
@@ -141,7 +142,8 @@ def manifest(repo):
             "platform_components": platform_names, "platform_count": len(platform_rows),
             "roles_sha256": sha(repo / "hia/joint_module_roles.json"),
             "sqlite_durable_session_v6": sqlite_v6.required(repo),
-            "sqlite_owned_resource_v7": sqlite_v7.required(repo)}
+            "sqlite_owned_resource_v7": sqlite_v7.required(repo),
+            "memory_sqlite_owner": memory_sqlite_owner_ci.required(repo)}
 
 
 def git_oracles(repo):
@@ -1203,6 +1205,11 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                     run, repo, config, {**native_env, **v7_environment},
                     (source, source_retained, obligations, rust, build, configured, claims["native"], v7_stage),
                     owner_command, junit_result)
+            if data.get("memory_sqlite_owner", False):
+                memory_sqlite_owner_ci.owner_tests(
+                    run, repo, config, {**native_env, **v6_environment},
+                    (source, source_retained, obligations, rust, build, configured,
+                     claims["native"], v6_stage), owner_command, junit_result)
             # Owners are separate invocations so a broken crate cannot hide the other
             # results or turn a zero-test crate into a successful aggregate count.
             for owner in owners:
