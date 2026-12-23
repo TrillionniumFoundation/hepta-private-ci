@@ -24,6 +24,9 @@ use physical_fixture::prepared;
 #[path = "objective_memory_physical_core_http_tests.rs"]
 mod core_http;
 
+#[path = "objective_memory_canonical_tests.rs"]
+mod canonical_turn;
+
 #[path = "objective_memory_physical_preparation_tests.rs"]
 mod warm_preparation;
 
