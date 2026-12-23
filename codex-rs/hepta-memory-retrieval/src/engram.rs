@@ -529,10 +529,26 @@ impl EngramRecallReceiptV1 {
 
     fn validate_with_path_comparison(
         &self,
+        before: impl FnMut(
+            &EngramActivationPathV1,
+            &EngramActivationPathV1,
+        ) -> Result<bool, EngramErrorV1>,
+    ) -> Result<(), EngramErrorV1> {
+        self.validate_with_computations(
+            before,
+            EngramResourceReceiptV1::validate,
+            confidence::probability,
+        )
+    }
+
+    fn validate_with_computations(
+        &self,
         mut before: impl FnMut(
             &EngramActivationPathV1,
             &EngramActivationPathV1,
         ) -> Result<bool, EngramErrorV1>,
+        validate_resources: impl FnOnce(&EngramResourceReceiptV1) -> Result<(), EngramErrorV1>,
+        confidence: impl FnOnce(&[ActiveEngramNodeV1]) -> Result<ProbabilityQ32, EngramErrorV1>,
     ) -> Result<(), EngramErrorV1> {
         if self.generation_vector_digest.is_zero() {
             return Err(EngramErrorV1::EmptyDigest("engram_generation_vector"));
@@ -651,7 +667,7 @@ impl EngramRecallReceiptV1 {
         if self.authority.grants_any() {
             return Err(EngramErrorV1::AuthorityGranted);
         }
-        self.resources.validate()?;
+        validate_resources(&self.resources)?;
         if usize::try_from(self.resources.traversed_synapses).unwrap_or(0)
             < self.activation_paths.len().max(self.contradictions.len())
             || self.resources.settling_steps != self.settling_steps
@@ -671,7 +687,7 @@ impl EngramRecallReceiptV1 {
         if self.coverage != expected_coverage {
             return Err(EngramErrorV1::NonCanonical("engram_coverage"));
         }
-        if self.confidence != confidence::probability(&self.active_nodes)? {
+        if self.confidence != confidence(&self.active_nodes)? {
             return Err(EngramErrorV1::NonCanonical("engram_confidence"));
         }
         if self.receipt_digest != self.compute_receipt_digest() {
@@ -830,14 +846,12 @@ fn settle_engram_with_path_order(
             if let Some(score) = candidate_scores.get(support) {
                 // A supported node is a seed even if its total drive is zero.
                 distance[id] = 0;
-                drive = drive
-                    .checked_add(*score)
-                    .map_err(|_| EngramErrorV1::Arithmetic)?;
+                drive = drive.checked_add(*score).map_err(fixed::error)?;
             }
         }
         direct[id] = drive
             .clamp(FixedQ32::ZERO, FixedQ32::ONE)
-            .map_err(|_| EngramErrorV1::Arithmetic)?;
+            .map_err(fixed::error)?;
     }
     if !distance.contains(&0) {
         return empty_receipt(union, snapshot, policy);
@@ -874,10 +888,10 @@ fn settle_engram_with_path_order(
                 .checked_add(
                     activation[id]
                         .checked_mul(policy.leak)
-                        .map_err(|_| EngramErrorV1::Arithmetic)?,
+                        .map_err(fixed::error)?,
                 )
                 .and_then(|value| value.checked_sub(snapshot.nodes[id].threshold))
-                .map_err(|_| EngramErrorV1::Arithmetic)?;
+                .map_err(fixed::error)?;
         }
         // Edges are grouped by source in the validated snapshot. Scattering
         // in this order leaves every target's checked Q32 additions in the
@@ -893,9 +907,7 @@ fn settle_engram_with_path_order(
                     continue;
                 }
                 let delta = contribution(edge, activation[source])?;
-                raw[target] = raw[target]
-                    .checked_add(delta)
-                    .map_err(|_| EngramErrorV1::Arithmetic)?;
+                raw[target] = raw[target].checked_add(delta).map_err(fixed::error)?;
                 if step + 1 == policy.maximum_settling_steps && delta != FixedQ32::ZERO {
                     last_paths.push((i, delta));
                 }
@@ -904,7 +916,7 @@ fn settle_engram_with_path_order(
         for &id in &expanded {
             raw[id] = raw[id]
                 .clamp(FixedQ32::ZERO, FixedQ32::ONE)
-                .map_err(|_| EngramErrorV1::Arithmetic)?;
+                .map_err(fixed::error)?;
         }
         sparse_select(&snapshot.nodes, &raw, &mut activation, policy)?;
     }
@@ -1338,11 +1350,9 @@ impl IndexedSnapshot<'_> {
 fn contribution(edge: &SynapseV1, source: FixedQ32) -> Result<FixedQ32, EngramErrorV1> {
     let magnitude = source
         .checked_mul(abs_fixed(edge.weight)?)
-        .map_err(|_| EngramErrorV1::Arithmetic)?;
+        .map_err(fixed::error)?;
     if edge.relation.negative() || edge.weight < FixedQ32::ZERO {
-        FixedQ32::ZERO
-            .checked_sub(magnitude)
-            .map_err(|_| EngramErrorV1::Arithmetic)
+        FixedQ32::ZERO.checked_sub(magnitude).map_err(fixed::error)
     } else {
         Ok(magnitude)
     }
@@ -1400,10 +1410,30 @@ fn sparse_select_with_orders(
     raw: &[FixedQ32],
     activation: &mut [FixedQ32],
     policy: &EngramDynamicsPolicyV1,
+    order_group: impl FnMut(&mut [(std::cmp::Reverse<FixedQ32>, usize)]) -> Result<(), EngramErrorV1>,
+    order: impl FnOnce(&mut [(std::cmp::Reverse<FixedQ32>, usize)]) -> Result<(), EngramErrorV1>,
+) -> Result<(), EngramErrorV1> {
+    sparse_select_with_inhibition(
+        nodes,
+        raw,
+        activation,
+        policy,
+        order_group,
+        order,
+        fixed::inhibit,
+    )
+}
+
+fn sparse_select_with_inhibition(
+    nodes: &[EngramNodeV1],
+    raw: &[FixedQ32],
+    activation: &mut [FixedQ32],
+    policy: &EngramDynamicsPolicyV1,
     mut order_group: impl FnMut(
         &mut [(std::cmp::Reverse<FixedQ32>, usize)],
     ) -> Result<(), EngramErrorV1>,
     order: impl FnOnce(&mut [(std::cmp::Reverse<FixedQ32>, usize)]) -> Result<(), EngramErrorV1>,
+    mut inhibit: impl FnMut(FixedQ32, FixedQ32) -> Result<FixedQ32, EngramErrorV1>,
 ) -> Result<(), EngramErrorV1> {
     use std::cmp::Reverse;
 
@@ -1426,11 +1456,7 @@ fn sparse_select_with_orders(
         order_group(&mut group)?;
         for (rank, (Reverse(value), id)) in group.into_iter().enumerate() {
             let inhibition = rank_inhibition::for_rank(policy.lateral_inhibition, rank)?;
-            let inhibited = value
-                .checked_sub(inhibition)
-                .unwrap_or(FixedQ32::ZERO)
-                .clamp(FixedQ32::ZERO, FixedQ32::ONE)
-                .map_err(|_| EngramErrorV1::Arithmetic)?;
+            let inhibited = inhibit(value, inhibition)?;
             ranked.push((Reverse(inhibited), id));
         }
     }
@@ -1503,7 +1529,7 @@ fn active_confidence(active_nodes: &[ActiveEngramNodeV1]) -> Result<ProbabilityQ
     }
     let raw = weighted_confidence / activation_total;
     ProbabilityQ32::from_raw(u64::try_from(raw).map_err(|_| EngramErrorV1::Arithmetic)?)
-        .map_err(|_| EngramErrorV1::Arithmetic)
+        .map_err(fixed::error)
 }
 
 #[cfg(any(not(feature = "hia-native"), test))]
@@ -1521,7 +1547,7 @@ fn ratio_probability(
         .ok_or(EngramErrorV1::Arithmetic)?
         / denominator;
     ProbabilityQ32::from_raw(u64::try_from(raw).map_err(|_| EngramErrorV1::Arithmetic)?)
-        .map_err(|_| EngramErrorV1::Arithmetic)
+        .map_err(fixed::error)
 }
 
 fn support_for_entry(entry: &CandidateUnionEntryV1) -> EngramSupportV1 {
@@ -1538,9 +1564,7 @@ fn abs_fixed(value: FixedQ32) -> Result<FixedQ32, EngramErrorV1> {
     if value >= FixedQ32::ZERO {
         return Ok(value);
     }
-    FixedQ32::ZERO
-        .checked_sub(value)
-        .map_err(|_| EngramErrorV1::Arithmetic)
+    FixedQ32::ZERO.checked_sub(value).map_err(fixed::error)
 }
 
 fn scalar_mul(value: FixedQ32, scalar: usize) -> Result<FixedQ32, EngramErrorV1> {
@@ -1671,6 +1695,9 @@ mod confidence;
 
 #[path = "engram_rank_inhibition.rs"]
 mod rank_inhibition;
+
+#[path = "engram_fixed.rs"]
+mod fixed;
 
 #[cfg(any(feature = "hia-native", test))]
 #[path = "engram_sparse_order.rs"]

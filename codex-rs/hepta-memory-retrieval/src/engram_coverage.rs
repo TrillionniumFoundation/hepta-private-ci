@@ -48,8 +48,8 @@ pub(super) fn typed_probability(
     // Raw count words give exactly floor(n * 2^32 / d). Do not pre-scale them.
     let raw = FixedQ32::from_raw(numerator)
         .checked_div_toward_zero(FixedQ32::from_raw(denominator))
-        .map_err(|_| EngramErrorV1::Arithmetic)?
+        .map_err(super::fixed::error)?
         .raw();
     ProbabilityQ32::from_raw(u64::try_from(raw).map_err(|_| EngramErrorV1::Arithmetic)?)
-        .map_err(|_| EngramErrorV1::Arithmetic)
+        .map_err(super::fixed::error)
 }

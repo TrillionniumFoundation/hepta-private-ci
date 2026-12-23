@@ -18,5 +18,5 @@ pub(super) fn for_rank(value: FixedQ32, rank: usize) -> Result<FixedQ32, EngramE
         .ok_or(EngramErrorV1::Arithmetic)?;
     value
         .checked_mul_toward_zero(FixedQ32::from_raw(rank_raw))
-        .map_err(|_| EngramErrorV1::Arithmetic)
+        .map_err(super::fixed::error)
 }

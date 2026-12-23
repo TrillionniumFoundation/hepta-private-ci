@@ -29,6 +29,8 @@ QUALIFICATION_PATHS = (
     "hia/tests/fixtures/memory_engram_resource_budget/engram.rs.txt",
     "hia/tests/fixtures/memory_engram_resource_budget/generation_bound.rs.txt",
     "codex-rs/hepta-memory-retrieval/src/engram.rs",
+    "codex-rs/hepta-memory-retrieval/src/engram_fixed.rs",
+    "codex-rs/hepta-memory-retrieval/src/engram_native_boundary_tests.rs",
     "codex-rs/hepta-memory-retrieval/src/engram_resource_budget.rs",
     "codex-rs/hepta-memory-retrieval/src/engram_resource_budget_tests.rs",
     "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",

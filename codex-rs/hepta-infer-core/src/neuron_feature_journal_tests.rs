@@ -20,6 +20,23 @@ fn checked<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
     result.unwrap_or_else(|error| panic!("{error:?}"))
 }
 
+// Read through the descriptor that owns the exclusive lock. Windows rejects
+// independent readers of the locked range. Keep the lock and restore its cursor.
+fn journal_bytes(mut file: &fs::File) -> std::io::Result<Vec<u8>> {
+    use std::io::Read;
+    use std::io::Seek;
+    use std::io::SeekFrom;
+
+    let position = file.stream_position()?;
+    file.rewind()?;
+    let mut bytes = Vec::new();
+    let read = file.read_to_end(&mut bytes);
+    let restored = file.seek(SeekFrom::Start(position));
+    read?;
+    restored?;
+    Ok(bytes)
+}
+
 fn d(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
@@ -323,4 +340,23 @@ fn failed_real_file_write_poison_fences_readback_until_reopen() {
             .receipt,
         None
     );
+}
+
+#[test]
+fn journal_snapshot_preserves_bytes_cursor_and_writer_exclusion() {
+    use std::io::Seek;
+
+    let fixture = Fixture::new();
+    let mut control = fixture.open();
+    checked(assign(&mut control, &request("snapshot")));
+    let position = checked(control.file.stream_position());
+    let bytes = checked(journal_bytes(&control.file));
+    assert!(!bytes.is_empty());
+    assert_eq!(checked(control.file.stream_position()), position);
+    assert!(matches!(
+        DurableInferenceControl::open(&fixture.0, /*capacity*/ 2048),
+        Err(Error::WriterUnavailable)
+    ));
+    drop(control);
+    assert_eq!(checked(fs::read(&fixture.0)), bytes);
 }

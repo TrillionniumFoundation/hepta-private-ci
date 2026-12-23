@@ -34,6 +34,26 @@ max-threads = 1
 [test-groups.windows_process_heavy]
 max-threads = 2
 
+# Each fixture retains its real multi-process fleet or repeated durable writes.
+# Nextest isolates tests in separate processes, so a process-local semaphore
+# cannot coordinate their CPU, socket and filesystem load. Reserve the whole
+# runner pool while each fixture executes; its peers remain concurrent and its
+# original watchdog, workload and internal deadlines remain unchanged.
+[[profile.default.overrides]]
+filter = '''
+    (binary_id(=codex-hepta-agentd) & test(=runtime_tasks::service_generations::writer_tests::sqlite_writer_rotates_256_times_without_consuming_new_service_identities)) |
+    (binary_id(=codex-hepta-agentd::native_terminal_capture_driver) & test(=actual_driver_captures_censored_evidence_and_recovers_cancelled_reply)) |
+    (binary_id(=codex-hepta-agentd::native_terminal_capture_durable_driver) & test(=actual_driver_journals_before_observer_and_cold_recovery_never_resubmits_or_appends)) |
+    (binary_id(=codex-hepta-agentd::native_terminal_capture_durable_history) & test(=cold_history_preserves_outcome_ack_without_claiming_relation_admission)) |
+    (binary_id(=codex-hepta-agentd::native_retrieval_terminal_capture_durable) & test(=retrieval_v2_uses_real_started_owner_and_cold_query_without_replaying_v1)) |
+    (binary_id(=codex-hepta-agentd::five_agent_rolling_upgrade) & test(=five_real_agentd_processes_roll_one_agent_without_stopping_peers)) |
+    (binary_id(=codex-hepta-agentd::five_agent_rolling_upgrade) & test(=six_agent_fleet_lifecycle_keeps_peers_fair_and_isolated)) |
+    (binary_id(=codex-hepta-agentd::supervisord_product_e2e) & test(=five_real_agents_survive_daemon_restart_and_isolate_one_agent_release_changes)) |
+    (binary_id(=codex-hepta-agentd::cognitive_product_e2e) & test(=five_running_agents_share_only_with_the_explicit_consumer)) |
+    (binary_id(=codex-hepta-agentd::cognitive_product_e2e) & test(=five_real_agents_survive_one_automation_store_failure_without_peer_stall))
+'''
+threads-required = "num-test-threads"
+
 [[profile.default.overrides]]
 # Do not add new tests here
 filter = 'test(rmcp_client) | test(humanlike_typing_1000_chars_appears_live_no_placeholder)'

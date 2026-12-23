@@ -244,16 +244,22 @@ fn resource_budget_rejects_bad_replies_without_mutating_complete_resources() {
             output[8..].copy_from_slice(&tag.to_le_bytes());
             Ok(written)
         });
-        assert_eq!(result, Err(EngramErrorV1::Arithmetic));
+        assert_eq!(
+            result,
+            Err(EngramErrorV1::Recall(RecallErrorV1::NativeBoundary))
+        );
         assert_eq!(value, before);
     }
-    assert_eq!(
-        crate::engram::resource_budget::validate_with(&value, |_, _, _| Err(
-            EngramErrorV1::Arithmetic
-        ),),
-        Err(EngramErrorV1::Arithmetic),
-    );
-    assert_eq!(value, before);
+    for failure in [
+        EngramErrorV1::Arithmetic,
+        EngramErrorV1::Recall(RecallErrorV1::NativeBoundary),
+    ] {
+        assert_eq!(
+            crate::engram::resource_budget::validate_with(&value, |_, _, _| Err(failure.clone())),
+            Err(failure),
+        );
+        assert_eq!(value, before);
+    }
 }
 
 #[test]

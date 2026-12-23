@@ -439,16 +439,36 @@ pub struct RecallPacketV1 {
 
 impl RecallPacketV1 {
     pub fn validate(&self) -> Result<(), RecallErrorV1> {
-        self.validate_with_support_lookup(support_lookup::maximum)
+        self.validate_with_engram(EngramRecallReceiptV1::validate)
     }
 
+    pub(crate) fn validate_with_engram(
+        &self,
+        validate_engram: impl FnOnce(&EngramRecallReceiptV1) -> Result<(), crate::EngramErrorV1>,
+    ) -> Result<(), RecallErrorV1> {
+        self.validate_with_dependencies(support_lookup::maximum, validate_engram)
+    }
+
+    #[cfg(test)]
     fn validate_with_support_lookup(
+        &self,
+        lookup: impl FnMut(
+            &EngramRecallReceiptV1,
+            &StableId,
+            Revision,
+        ) -> Result<Option<FixedQ32>, RecallErrorV1>,
+    ) -> Result<(), RecallErrorV1> {
+        self.validate_with_dependencies(lookup, EngramRecallReceiptV1::validate)
+    }
+
+    fn validate_with_dependencies(
         &self,
         mut lookup: impl FnMut(
             &EngramRecallReceiptV1,
             &StableId,
             Revision,
         ) -> Result<Option<FixedQ32>, RecallErrorV1>,
+        validate_engram: impl FnOnce(&EngramRecallReceiptV1) -> Result<(), crate::EngramErrorV1>,
     ) -> Result<(), RecallErrorV1> {
         for (name, digest) in [
             ("cue", self.cue_digest),
@@ -504,9 +524,12 @@ impl RecallPacketV1 {
             return Err(RecallErrorV1::AuthorityGranted);
         }
         if let Some(engram) = &self.engram {
-            engram
-                .validate()
-                .map_err(|error| RecallErrorV1::InvalidEngram(error.to_string()))?;
+            validate_engram(engram).map_err(|error| match error {
+                crate::EngramErrorV1::Recall(RecallErrorV1::NativeBoundary) => {
+                    RecallErrorV1::NativeBoundary
+                }
+                error => RecallErrorV1::InvalidEngram(error.to_string()),
+            })?;
             if engram.generation_vector_digest != self.generation_vector_digest {
                 return Err(RecallErrorV1::InvalidEngram(
                     "engram generation differs from recall packet".to_string(),
@@ -912,7 +935,7 @@ fn build_candidate_union_with_channel_order(
         let weighted = candidate
             .normalized_score
             .checked_mul(policy_row.weight)
-            .map_err(|_| RecallErrorV1::Arithmetic)?;
+            .map_err(fixed_error)?;
         let builder = union.entry(identity).or_insert_with(|| UnionBuilder {
             record: candidate.record.clone(),
             channels: BTreeSet::new(),
@@ -930,9 +953,9 @@ fn build_candidate_union_with_channel_order(
         builder.weighted_score = builder
             .weighted_score
             .checked_add(weighted)
-            .map_err(|_| RecallErrorV1::Arithmetic)?
+            .map_err(fixed_error)?
             .clamp(FixedQ32::ZERO, FixedQ32::ONE)
-            .map_err(|_| RecallErrorV1::Arithmetic)?;
+            .map_err(fixed_error)?;
         if candidate.ood > builder.maximum_ood {
             builder.maximum_ood = candidate.ood;
         }
@@ -1201,6 +1224,16 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 
 fn push_digest(bytes: &mut Vec<u8>, value: Digest32) {
     bytes.extend_from_slice(value.as_array());
+}
+
+fn fixed_error(error: codex_hepta_types::FixedQ32Error) -> RecallErrorV1 {
+    match error {
+        codex_hepta_types::FixedQ32Error::NativeBoundary => RecallErrorV1::NativeBoundary,
+        codex_hepta_types::FixedQ32Error::Overflow
+        | codex_hepta_types::FixedQ32Error::DivisionByZero
+        | codex_hepta_types::FixedQ32Error::InvalidRange
+        | codex_hepta_types::FixedQ32Error::ProbabilityOutOfRange(_) => RecallErrorV1::Arithmetic,
+    }
 }
 
 fn push_len(bytes: &mut Vec<u8>, value: usize) {

@@ -154,21 +154,30 @@ fn confidence_codec_refuses_noncanonical_replies_and_backend_errors() {
         });
         assert_eq!(
             (result, calls.get(), rows.clone()),
-            (Err(EngramErrorV1::Arithmetic), 1, before)
+            (
+                Err(EngramErrorV1::Recall(RecallErrorV1::NativeBoundary)),
+                1,
+                before
+            )
         );
     }
-    let before = rows.clone();
-    let calls = Cell::new(/*value*/ 0);
-    let result = confidence::probability_with(&rows, |source, output, _| {
-        calls.set(calls.get() + 1);
-        assert_eq!(source, request);
-        output.copy_from_slice(&reply_frame([1, 0, 1]));
-        Err(EngramErrorV1::Arithmetic)
-    });
-    assert_eq!(
-        (result, calls.get(), rows),
-        (Err(EngramErrorV1::Arithmetic), 1, before)
-    );
+    for failure in [
+        EngramErrorV1::Arithmetic,
+        EngramErrorV1::Recall(RecallErrorV1::NativeBoundary),
+    ] {
+        let before = rows.clone();
+        let calls = Cell::new(/*value*/ 0);
+        let result = confidence::probability_with(&rows, |source, output, _| {
+            calls.set(calls.get() + 1);
+            assert_eq!(source, request);
+            output.copy_from_slice(&reply_frame([1, 0, 1]));
+            Err(failure.clone())
+        });
+        assert_eq!(
+            (result, calls.get(), rows.clone()),
+            (Err(failure), 1, before)
+        );
+    }
 }
 
 #[test]

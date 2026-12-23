@@ -1,0 +1,264 @@
+name: Hepta scoped native checks
+
+on:
+  workflow_call:
+    inputs:
+      tested_sha:
+        required: true
+        type: string
+      base_sha:
+        required: true
+        type: string
+      derived:
+        required: true
+        type: boolean
+      scoped_job_minutes:
+        type: number
+        default: 40
+      scoped_timeout_seconds:
+        type: number
+        default: 2100
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_SHA: ${{ inputs.tested_sha }}
+  TESTED_SHA: ${{ inputs.tested_sha }}
+  BASE_SHA: ${{ inputs.base_sha }}
+  HEPTA_CI_LANE: source-head
+  CARGO_BUILD_JOBS: "2"
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+
+jobs:
+  prepare:
+    name: Plan owners and archive the full workspace when required
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    outputs:
+      full_workspace: ${{ steps.plan.outputs.full_workspace }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ inputs.tested_sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Fetch exact base for dependency planning
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/hepta_ci_history.py --with-blobs --commit "$BASE_SHA"
+      - name: Select affected owners and reverse consumers
+        id: plan
+        run: >-
+          python3 scripts/hepta_ci_dependencies.py --base "$BASE_SHA" --tested "$TESTED_SHA"
+          --output "$RUNNER_TEMP/cargo-impact.json" --github-output "$GITHUB_OUTPUT"
+      - name: Reclaim unused SDKs and verify runner disk capacity
+        if: steps.plan.outputs.full_workspace == 'true'
+        run: >-
+          python3 .github/scripts/hepta_runner_disk.py --phase prepare
+          --output "$RUNNER_TEMP/scoped-disk-prepare.json"
+      - name: Prepare full-workspace build prerequisites
+        if: steps.plan.outputs.full_workspace == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential bubblewrap libcap-dev pkg-config
+          sudo sysctl -w kernel.unprivileged_userns_clone=1
+          if sysctl kernel.apparmor_restrict_unprivileged_userns >/dev/null 2>&1; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        if: steps.plan.outputs.full_workspace == 'true'
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+      - uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
+        if: steps.plan.outputs.full_workspace == 'true'
+      - if: steps.plan.outputs.full_workspace == 'true'
+        run: sudo install -m 0755 "$(command -v dotslash)" /usr/local/bin/dotslash
+      - name: Resolve verified V8 artifacts
+        if: steps.plan.outputs.full_workspace == 'true'
+        env:
+          CODEX_REPO_ROOT: ${{ github.workspace }}
+          PYTHONPATH: scripts
+        run: python3 scripts/hepta_ci_v8.py
+      - name: Build one feature-unified archive and verify partition coverage
+        if: steps.plan.outputs.full_workspace == 'true'
+        run: >-
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/archive-build.json"
+          --timeout-seconds 6600 --
+          python3 scripts/hepta_ci_archive.py prepare --base "$BASE_SHA" --tested "$TESTED_SHA"
+          --directory "$RUNNER_TEMP/scoped-archive"
+      - name: Record build disk usage
+        if: always() && steps.plan.outputs.full_workspace == 'true'
+        run: >-
+          python3 .github/scripts/hepta_runner_disk.py --phase after-tests
+          --output "$RUNNER_TEMP/scoped-disk-after-build.json"
+      - name: Retain plan, build logs, and timings
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-scoped-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/cargo-impact.json
+            ${{ runner.temp }}/archive-build.json*
+            ${{ runner.temp }}/scoped-disk-*.json
+            codex-rs/target/cargo-timings/cargo-timing.html
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload the reusable test archive
+        if: steps.plan.outputs.full_workspace == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-scoped-archive-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/scoped-archive/tests.tar.zst
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 1
+      - name: Upload the source and coverage manifest separately
+        if: steps.plan.outputs.full_workspace == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-scoped-manifest-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/scoped-archive/manifest.json
+          if-no-files-found: error
+          retention-days: 14
+
+  shard:
+    name: Execute native tests / shard ${{ matrix.shard }}
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ needs.prepare.outputs.full_workspace == 'true' && 40 || inputs.scoped_job_minutes }}
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ inputs.tested_sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Fetch exact base for scoped dependency planning
+        if: needs.prepare.outputs.full_workspace == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/hepta_ci_history.py --with-blobs --commit "$BASE_SHA"
+      - name: Reclaim unused SDKs and verify runner disk capacity
+        run: >-
+          python3 .github/scripts/hepta_runner_disk.py --phase prepare
+          --output "$RUNNER_TEMP/scoped-disk-prepare.json"
+      - name: Prepare native test prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential bubblewrap libcap-dev pkg-config
+          sudo sysctl -w kernel.unprivileged_userns_clone=1
+          if sysctl kernel.apparmor_restrict_unprivileged_userns >/dev/null 2>&1; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,nextest@0.9.103
+      - uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
+      - run: sudo install -m 0755 "$(command -v dotslash)" /usr/local/bin/dotslash
+      - name: Resolve V8 artifacts for scoped builds
+        if: needs.prepare.outputs.full_workspace == 'false'
+        env:
+          CODEX_REPO_ROOT: ${{ github.workspace }}
+          PYTHONPATH: scripts
+        run: python3 scripts/hepta_ci_v8.py
+      - name: Download the exact full-workspace archive
+        if: needs.prepare.outputs.full_workspace == 'true'
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: hepta-scoped-archive-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/scoped-archive
+      - name: Download its source and coverage manifest
+        if: needs.prepare.outputs.full_workspace == 'true'
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: hepta-scoped-manifest-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/scoped-archive
+      - name: Execute and record this partition of the full workspace
+        if: needs.prepare.outputs.full_workspace == 'true'
+        env:
+          SHARD_INDEX: ${{ matrix.shard }}
+        run: >-
+          python3 scripts/hepta_ci_archive.py run --base "$BASE_SHA" --tested "$TESTED_SHA"
+          --directory "$RUNNER_TEMP/scoped-archive" --results "$RUNNER_TEMP/scoped-results"
+          --shard-index "$SHARD_INDEX"
+      - name: Execute the original affected-owner partition
+        if: needs.prepare.outputs.full_workspace == 'false'
+        env:
+          SHARD_INDEX: ${{ matrix.shard }}
+          EXEC_TIMEOUT_SECONDS: ${{ inputs.scoped_timeout_seconds }}
+        run: >-
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/impact-test.json"
+          --timeout-seconds "$EXEC_TIMEOUT_SECONDS" --
+          python3 scripts/hepta_ci_dependencies.py --base "$BASE_SHA" --tested "$TESTED_SHA"
+          --shard-count 4 --shard-index "$SHARD_INDEX"
+          --output "$RUNNER_TEMP/cargo-impact.json" --run
+      - name: Record disk usage after execution
+        if: always()
+        run: >-
+          python3 .github/scripts/hepta_runner_disk.py --phase after-tests
+          --output "$RUNNER_TEMP/scoped-disk-after-tests.json"
+      - name: Retain real test output and partition receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-scoped-result-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/scoped-results/*.json*
+            ${{ runner.temp }}/cargo-impact.json
+            ${{ runner.temp }}/impact-test.json*
+            ${{ runner.temp }}/scoped-disk-*.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Verify generated projections when applicable
+        if: matrix.shard == 0 && inputs.derived
+        run: python3 scripts/hepta-module-docs.py refresh-derived --check
+
+  coverage:
+    name: Require all selected native tests
+    if: always()
+    needs: [prepare, shard]
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    env:
+      NEEDS: ${{ toJSON(needs) }}
+      FULL_WORKSPACE: ${{ needs.prepare.outputs.full_workspace }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ inputs.tested_sha }}
+          persist-credentials: false
+      - name: Require both preparation and every execution shard
+        env:
+          PYTHONPATH: scripts
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from hepta_ci_archive import require_jobs
+          require_jobs(json.loads(os.environ['NEEDS']))
+          if os.environ['FULL_WORKSPACE'] not in ('true', 'false'):
+              raise SystemExit('missing explicit full-workspace decision')
+          PY
+      - name: Download only the small manifest for coverage admission
+        if: env.FULL_WORKSPACE == 'true'
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: hepta-scoped-manifest-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/scoped-archive
+      - name: Download execution receipts from all four shards
+        if: env.FULL_WORKSPACE == 'true'
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: hepta-scoped-result-${{ github.run_id }}-${{ github.run_attempt }}-*
+          path: ${{ runner.temp }}/scoped-results
+          merge-multiple: true
+      - name: Verify the complete test inventory against actual successful executions
+        if: env.FULL_WORKSPACE == 'true'
+        run: >-
+          python3 scripts/hepta_ci_archive.py verify --base "$BASE_SHA" --tested "$TESTED_SHA"
+          --directory "$RUNNER_TEMP/scoped-archive" --results "$RUNNER_TEMP/scoped-results"

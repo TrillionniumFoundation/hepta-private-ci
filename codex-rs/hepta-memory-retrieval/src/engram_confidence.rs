@@ -6,6 +6,8 @@ use codex_hepta_types::ProbabilityQ32;
 use super::ActiveEngramNodeV1;
 use super::EngramErrorV1;
 use super::MAX_ACTIVE_NODES;
+#[cfg(any(feature = "hia-native", test))]
+use crate::RecallErrorV1;
 
 pub(super) fn probability(
     active_nodes: &[ActiveEngramNodeV1],
@@ -14,7 +16,7 @@ pub(super) fn probability(
     {
         probability_with(active_nodes, |source, output, workspace| {
             codex_utils_hia_native::memory_engram_active_confidence(source, output, workspace)
-                .map_err(|_| EngramErrorV1::Arithmetic)
+                .map_err(|_| EngramErrorV1::Recall(RecallErrorV1::NativeBoundary))
         })
     }
     #[cfg(not(feature = "hia-native"))]
@@ -70,14 +72,18 @@ pub(super) fn probability_with(
     let mut workspace = [];
     let written = invoke(&source, &mut output, &mut workspace)?;
     if written != 24 {
-        return Err(EngramErrorV1::Arithmetic);
+        return Err(EngramErrorV1::Recall(RecallErrorV1::NativeBoundary));
     }
     let mut words = [0_u64; 3];
     for (word, bytes) in words.iter_mut().zip(output.chunks_exact(/*chunk_size*/ 8)) {
-        *word = u64::from_le_bytes(bytes.try_into().map_err(|_| EngramErrorV1::Arithmetic)?);
+        *word = u64::from_le_bytes(
+            bytes
+                .try_into()
+                .map_err(|_| EngramErrorV1::Recall(RecallErrorV1::NativeBoundary))?,
+        );
     }
     if words[0] != 1 || words[1] != 0 || words[2] > ProbabilityQ32::ONE.raw() {
-        return Err(EngramErrorV1::Arithmetic);
+        return Err(EngramErrorV1::Recall(RecallErrorV1::NativeBoundary));
     }
-    ProbabilityQ32::from_raw(words[2]).map_err(|_| EngramErrorV1::Arithmetic)
+    ProbabilityQ32::from_raw(words[2]).map_err(super::fixed::error)
 }

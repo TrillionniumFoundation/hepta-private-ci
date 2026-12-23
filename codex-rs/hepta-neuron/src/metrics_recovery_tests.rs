@@ -40,20 +40,6 @@ impl Drop for Fixture {
     }
 }
 
-fn bytes(writer: &mut NeuronMetricsGroupCommitWriterV1) -> Vec<u8> {
-    // Inspect through the locked owner handle and preserve its append cursor.
-    let position = writer.file.stream_position().expect("position");
-    writer.file.seek(SeekFrom::Start(0)).expect("seek bytes");
-    let mut bytes = Vec::new();
-    let result = writer.file.read_to_end(&mut bytes);
-    writer
-        .file
-        .seek(SeekFrom::Start(position))
-        .expect("restore position");
-    result.expect("bytes");
-    bytes
-}
-
 fn d(name: &str) -> Digest32 {
     Digest32::of_bytes(name.as_bytes())
 }
@@ -110,7 +96,7 @@ fn exact_execution_and_intent_predecessor_survive_reopen_without_changing_legacy
     );
     assert_eq!(writer.completed_execution_count(), 2);
     assert!(writer.contains_committed_plan(legacy.plan_digest));
-    let original_bytes = bytes(&mut writer);
+    let bytes = crate::journal_lock::snapshot_bytes(&mut writer.file).expect("bytes");
     drop(writer);
     let mut writer = fixture.open();
     assert_eq!(
@@ -126,7 +112,10 @@ fn exact_execution_and_intent_predecessor_survive_reopen_without_changing_legacy
         expected_dispatched
     );
     assert_eq!(writer.recorded_sequence(), 3);
-    assert_eq!(bytes(&mut writer), original_bytes);
+    assert_eq!(
+        crate::journal_lock::snapshot_bytes(&mut writer.file).expect("bytes"),
+        bytes
+    );
 }
 
 #[test]

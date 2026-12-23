@@ -171,7 +171,7 @@
       "version exactly 1",
       "tag exactly 0..5"
     ],
-    "backend_failure": "EngramErrorV1::Arithmetic with no fallback.",
+    "backend_failure": "Native invocation failures and malformed replies preserve EngramErrorV1::Recall(RecallErrorV1::NativeBoundary). Defined tags 1..5 retain the original resource errors. No fallback.",
     "default_owner": "The complete original budget prefix remains unchanged except for the indentation required by the non-native cfg block. Reversing the wrapper reproduces the exact original prefix.",
     "caller_order": [
       "Original budget prefix or native budget adapter",
@@ -197,8 +197,8 @@
     },
     {
       "path": "hia/tests/test_memory_engram_resource_budget_abi.py",
-      "bytes": 14180,
-      "sha256": "18857b29f2ef2966b632362a8f037b01aed7b7a8ca0facba974ab78c3729bac7"
+      "bytes": 14314,
+      "sha256": "7be889bae817ce25fdb52a32f6520e8af04306e1d815abb24b280f120e0bb3d5"
     },
     {
       "path": "hia/tests/memory_engram_resource_budget_original.py",
@@ -217,23 +217,33 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
-      "bytes": 64015,
-      "sha256": "60a1237543d901e58b6e67768cb51569a0fb5f13e3d2eb92d811a290c43a1b7e"
+      "bytes": 64790,
+      "sha256": "37ccda1cc5403042ad81aa32c6c3e5347410c7ef9f87c022770da139b935a80e"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_fixed.rs",
+      "bytes": 1374,
+      "sha256": "f3ae04f10c739936f8a9a829eb60222fcbc0e7189eddf3aa13d8366642dbba04"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_native_boundary_tests.rs",
+      "bytes": 8138,
+      "sha256": "707bfc88c5f2afd4fae955978e1b04eb4f310a0cf955ef31811e2412bac14678"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_resource_budget.rs",
-      "bytes": 1690,
-      "sha256": "115adc10501a81e93c6eb065450e1852f0f85cdee61b20ecaef60b8941ac0463"
+      "bytes": 1839,
+      "sha256": "f5d9adb56b66aa0e6bceccb9bcaa82e9ef511ff541ccce7fe0f391e56be2e82d"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_resource_budget_tests.rs",
-      "bytes": 13207,
-      "sha256": "ab7dacf8b51f82083dfe23af0c9e2da45fff673b31c8580a8eb8106e42338004"
+      "bytes": 13369,
+      "sha256": "9ce477c692a200aa88bdbf3b80c174aee86cf15ba382a8475fd2a3162b8554b3"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
-      "bytes": 85773,
-      "sha256": "0aff7f1ec4161cc6cbfb55653afafe342ad577eb3ee25b1d02491c0fa6f8cf15"
+      "bytes": 85845,
+      "sha256": "40728592c39fc2e42fdd37d04bf42a49e2e9e2301aa10c1f8e9dbf4901fc0e27"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generator.rs",
@@ -242,8 +252,8 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
-      "bytes": 49963,
-      "sha256": "a4e6470210f5aa387529c8786c153d9f6b4cb16cdf8486e82e4ccf0875cf9f67"
+      "bytes": 51275,
+      "sha256": "3e42a093ca9792ca45deba18b6e4235cb69fb172d4b4b386dc010a06407e3304"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/Cargo.toml",
