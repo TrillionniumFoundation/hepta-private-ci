@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "2e94a3e63c0b83513cf182972ad8185a8fa99b14",
-    "tree": "69e6860efd88bcdbc538b40afa20bd84b64481da"
+    "commit": "08815bb04c44898762fb28de1b8017c83e08dc3d",
+    "tree": "9fbd6bc3182005b5dbecba62f900250a24f3bab1"
   },
   "laneId": "LANE-C-MEMORY",
   "module": "context.compiler",
@@ -372,11 +372,11 @@
     },
     {
       "path": "codex-rs/hepta-context-compiler",
-      "object": "87702f2332fcebbd92a953c67da57c281bf524be"
+      "object": "91e4b6a9f7cf28fb17ff2526fe6877a94dfbcecd"
     },
     {
       "path": "codex-rs/hepta-context-compiler/Cargo.toml",
-      "object": "721f097e8ecc0cf06f02e7882f2d739f27869526"
+      "object": "f4d0cbc40e7db6cec22a7cedcac6aaa9eef015e8"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/artifact_tokenizer.rs",
@@ -391,6 +391,18 @@
       "object": "28c5a29b1dd4108c3570c3189a8a414ae5728795"
     },
     {
+      "path": "codex-rs/hepta-context-compiler/src/canonical_text.rs",
+      "object": "65bd42a63a55ac1ce9ded83af1bad2a998e3451b"
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/src/canonical_text_caps_tests.rs",
+      "object": "ff5b2d693238aaa4a4163d53fc38b1a8feb3ae48"
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/src/canonical_text_native.rs",
+      "object": "ff38a645334de1be2baa457370ea7031ac1837fe"
+    },
+    {
       "path": "codex-rs/hepta-context-compiler/src/context_v1_selection_native.rs",
       "object": "6ef77f6d7d650a3e877b8758fd40d81acc4a0bf9"
     },
@@ -400,11 +412,15 @@
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/lib.rs",
-      "object": "026d323910cf0fb010c4389b6816ac64f4331689"
+      "object": "322dbedba3aae94f2c1c6bb5b78f1c259e433695"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/lib_tests.rs",
       "object": "c9350dda2d75a4937fd77b1310cfaa2edafa8c59"
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/src/provider_request_text_tests.rs",
+      "object": "bb227fb43a83cf2d7815b4b2924676b5bccb5c83"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/requirements.rs",
@@ -440,15 +456,19 @@
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
-      "object": "2ac20368523222ce5bd441ddbe541d5bd1bb5261"
+      "object": "1a6cc02f81a4494e0e9061ddc3c7f95761e2e01e"
     },
     {
       "path": "codex-rs/utils/hia-native/build.rs",
-      "object": "934b0ea085bd5cfdf5b7f24d845b8ad7aaef45d5"
+      "object": "70b489a09b775c99d73dfc5a0be12bf63fed7b68"
     },
     {
       "path": "codex-rs/utils/hia-native/src/context_selection.rs",
       "object": "aace4ba46dc25b9c87c0ef9668e6e8425835a6c1"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/context_text.rs",
+      "object": "f01d89537a8c90b25d0e6d9562beca69ae5575aa"
     },
     {
       "path": "codex-rs/utils/hia-native/src/context_v1_selection.rs",
@@ -456,7 +476,7 @@
     },
     {
       "path": "codex-rs/utils/hia-native/src/lib.rs",
-      "object": "30ad6e345f81f9519146693fd5a786ca83ca673f"
+      "object": "7e0bf08778b93e0443c727c93a3a9411141629ee"
     },
     {
       "path": "docs/modules/context.compiler/TECHNICAL.md",
@@ -467,12 +487,16 @@
       "object": "411b3d0a99b4533449b533dd6c59d291d7525e3f"
     },
     {
+      "path": "hia/context_text_framing.hepta",
+      "object": "9de63551a0dee906eec69e845c496c9cfae22aec"
+    },
+    {
       "path": "hia/context_v1_selection.hepta",
       "object": "e20fa4fd1aea453828574056aa837d3121f0e463"
     },
     {
       "path": "hia/joint_module_roles.json",
-      "object": "4ac090d2f2f955e1e21c93318f61c5b8c4bf3f95"
+      "object": "d1e4aaa2e8812f136f6401ff264c773eed094bd4"
     },
     {
       "path": "hia/tests/context_selection_original.py",
@@ -503,12 +527,20 @@
       "object": "29133b7e4a960c110dc1606fda245f265235f343"
     },
     {
+      "path": "hia/tests/test_context_text_framing_abi.py",
+      "object": "1271bd6bc5ba31810031c53a5874ce68a8a43579"
+    },
+    {
       "path": "hia/tests/test_context_v1_selection_abi.py",
       "object": "f886a307759bea7aee1e2666f1c9bb1ea1c73ad2"
     },
     {
       "path": "hia/toolchain.json",
-      "object": "34dfac88824e727ce28a4125c0887beb82c17708"
+      "object": "3a4e600590faa15e42134257d9b59cf87825d9ea"
+    },
+    {
+      "path": "hia/utf8_stream.hepta",
+      "object": "1ca698b92767507ff68de4b7fad120079a044c83"
     },
     {
       "path": "scripts/exact_tokenizer_artifact.py",
