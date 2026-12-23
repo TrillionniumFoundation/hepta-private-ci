@@ -6,6 +6,9 @@ use pretty_assertions::assert_eq;
 #[path = "cell_mem_recovery_tests.rs"]
 mod recovery;
 
+#[path = "cell_mem_result_tests.rs"]
+mod results;
+
 fn mixed_specs() -> Vec<CellJournalPartitionV2> {
     let mut partitions: Vec<_> = specs()
         .into_iter()
