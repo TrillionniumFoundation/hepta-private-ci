@@ -1,0 +1,207 @@
+{
+  "adaptive_paths": [
+    {
+      "actions": [
+        "STOP"
+      ],
+      "dense_affine_macs": 777326
+    },
+    {
+      "actions": [
+        "text",
+        "STOP"
+      ],
+      "dense_affine_macs": 1042524
+    },
+    {
+      "actions": [
+        "text",
+        "text"
+      ],
+      "dense_affine_macs": 1305692
+    },
+    {
+      "actions": [
+        "text",
+        "image"
+      ],
+      "dense_affine_macs": 1091676
+    },
+    {
+      "actions": [
+        "text",
+        "audio"
+      ],
+      "dense_affine_macs": 1298524
+    },
+    {
+      "actions": [
+        "text",
+        "video"
+      ],
+      "dense_affine_macs": 1239132
+    },
+    {
+      "actions": [
+        "image",
+        "STOP"
+      ],
+      "dense_affine_macs": 828508
+    },
+    {
+      "actions": [
+        "image",
+        "text"
+      ],
+      "dense_affine_macs": 1091676
+    },
+    {
+      "actions": [
+        "image",
+        "image"
+      ],
+      "dense_affine_macs": 877660
+    },
+    {
+      "actions": [
+        "image",
+        "audio"
+      ],
+      "dense_affine_macs": 1084508
+    },
+    {
+      "actions": [
+        "image",
+        "video"
+      ],
+      "dense_affine_macs": 1025116
+    },
+    {
+      "actions": [
+        "audio",
+        "STOP"
+      ],
+      "dense_affine_macs": 1035356
+    },
+    {
+      "actions": [
+        "audio",
+        "text"
+      ],
+      "dense_affine_macs": 1298524
+    },
+    {
+      "actions": [
+        "audio",
+        "image"
+      ],
+      "dense_affine_macs": 1084508
+    },
+    {
+      "actions": [
+        "audio",
+        "audio"
+      ],
+      "dense_affine_macs": 1291356
+    },
+    {
+      "actions": [
+        "audio",
+        "video"
+      ],
+      "dense_affine_macs": 1231964
+    },
+    {
+      "actions": [
+        "video",
+        "STOP"
+      ],
+      "dense_affine_macs": 975964
+    },
+    {
+      "actions": [
+        "video",
+        "text"
+      ],
+      "dense_affine_macs": 1239132
+    },
+    {
+      "actions": [
+        "video",
+        "image"
+      ],
+      "dense_affine_macs": 1025116
+    },
+    {
+      "actions": [
+        "video",
+        "audio"
+      ],
+      "dense_affine_macs": 1231964
+    },
+    {
+      "actions": [
+        "video",
+        "video"
+      ],
+      "dense_affine_macs": 1172572
+    }
+  ],
+  "adaptive_selected_path_assumptions": "Root four drafts plus root policy; first refinement then shared advance and child policy; optional second refinement with no further policy/advance. These paths are analytical descriptions, not actual rollouts.",
+  "base_parameters": 827123,
+  "component_macs": {
+    "adapter": 12288,
+    "advance": 1920,
+    "all_initial_heads": 764928,
+    "heads": {
+      "audio": 256000,
+      "image": 49152,
+      "text": 263168,
+      "video": 196608
+    },
+    "policy": 110
+  },
+  "counting_definition": "One multiply-accumulate per dot-product weight element in the base adapter/linear heads/policy/advance; no hardware FLOP conversion.",
+  "excluded": [
+    "encoder inference",
+    "phase integration and casts",
+    "bias additions",
+    "tanh and softmax",
+    "innovation transforms",
+    "mask operations",
+    "soft/actual feedback",
+    "codec emission and parsing",
+    "quality and CE calculations",
+    "all backward/autograd/norm/optimizer work",
+    "clone/checkpoint/provenance/hash/I/O",
+    "control overhead and actual elapsed time"
+  ],
+  "fixed_seven_actual_batches_dense_affine_macs": 815487120,
+  "full_eight_context_actual_batch_dense_affine_macs": 116498160,
+  "full_enumerated_tree": {
+    "advance_calls": 8,
+    "dense_affine_macs": 14562270,
+    "head_calls_by_mode": 19,
+    "initial_calls": 1,
+    "policy_calls": 9,
+    "total_heads": 76
+  },
+  "maximum_adaptive_path_dense_affine_macs": 1305692,
+  "measured": false,
+  "model_or_data_imported": false,
+  "original_fee_or_frozen_protocol_modified": false,
+  "phase_initial_calls_per_tree": 1,
+  "runtime_performance_or_all_cost_bound_claimed": false,
+  "schema": "natural-frozen-base-affine-mac-source-ledger-v1",
+  "source_files": {
+    "neural_media_model.py": {
+      "bytes": 9560,
+      "sha256": "54501976bc57e7fa046dc2f57297f57abee4628d1e1d06222a467f1fe04df48c"
+    },
+    "neural_media_tree.py": {
+      "bytes": 11638,
+      "sha256": "ebd7b5d8df3e2daac3e181d63a7bb745ea4aa40d35597388a81890daf4025179"
+    }
+  },
+  "source_only": true
+}
