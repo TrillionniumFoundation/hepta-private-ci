@@ -19,6 +19,7 @@ use codex_hepta_types::StableId;
 
 mod authenticated;
 mod dataset_bound;
+mod joint_action_table;
 mod joint_entropic;
 mod joint_world_model;
 mod owner_terminal;
@@ -52,6 +53,9 @@ pub use dataset_bound::fit_tabular_operator_verified_v2;
 pub use dataset_bound::fit_transition_model_verified_v2;
 pub use dataset_bound::verify_tabular_operator_plan_v2;
 pub use dataset_bound::verify_world_model_dataset_v2;
+pub use joint_action_table::JointActionTableError;
+pub use joint_action_table::JointEntropicActionTableV1;
+pub use joint_action_table::evaluate_joint_action_table_controlled_v1;
 pub use joint_entropic::FrozenJointEntropicTargetV1;
 pub use joint_entropic::JointEntropicError;
 pub use joint_entropic::JointEntropicEstimateV1;
