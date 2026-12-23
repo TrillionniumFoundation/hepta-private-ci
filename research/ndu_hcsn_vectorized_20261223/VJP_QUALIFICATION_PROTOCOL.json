@@ -1,0 +1,262 @@
+{
+  "schema": "hepta.ndu.hcsn-vectorized.vjp-qualification.v1",
+  "status": "candidate_for_public_freeze_before_execution",
+  "date": "2026-12-23",
+  "scope": "First-order binary64 batched discrete VJP of unchanged fixed-physics sample-and-hold RK4. No optimizer update, new training, quality selection, reset model, second-order or BP-free claim.",
+  "frozen_forward_source_ref": "6cf2ae2059c699c3a797fa520ad16f82a2fa5e5a",
+  "frozen_forward_sources": {
+    "QUALIFICATION_PROTOCOL.json": "73bbb0fb306533f41611148dbf82ec0bf87f4a529bcfc67f7aff7c3281c05976",
+    "ARCHIVE_PROTOCOL.json": "ba1feae14058cdf64ce5569a09b07c4917196d7562b222d870cfa31de5d6bfc1",
+    "vectorized.py": "378a9f94a29cb8618bd53f92016384bb102c25018d90bc97297e221d168b95ef",
+    "records.py": "12691f16d6ae8b6da46b2065d96e81c061cb75ef13c6511802310e73642668c4",
+    "inputs.py": "d8a5f68342c5538ce817ea7c85d6346084a6e4af4b81263e0f2a26ce0e2ed166",
+    "qualify_forward.py": "45b26fd56ce26904bd6fe1cd09df468a6f9b8756fb15da8dcb33d7b898d105f3",
+    "benchmark_forward.py": "630786a15abfe22456792f8e3886e09613fcb3e816e2963eeb7278267091a877"
+  },
+  "parent_bridge_sha256": "83af33e9b6bab95ea561d251c76ac47d0a5553f47ee8a477f52550df657c0e60",
+  "parent_reference_ref": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+  "reference_sha256": {
+    "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+    "fixed_upper_phase_20261222/phase.py": "7d275ca50c91f4e42291e4e054ec260c218c1afb223a1efe756faf95c3e0dc00",
+    "fixed_upper_phase_network_20261222/network.py": "bf34cde28e1350e6a30cc4b24cfa3ba1f8d418f29ec6be223c89bb87260b0b0f"
+  },
+  "training_archive_sha256": "f369c7e1c82fbb8168579fc35c79149ca24704c7b5c7a4d6997004027957f87f",
+  "original_archive_sha256": "fb65bafe5905fddebe487cb5bf810bef3347a7f9381cd57ebefc4b0bec7f6264",
+  "system": {
+    "widths": [
+      4,
+      4
+    ],
+    "state_coordinates": 16,
+    "input_dim": 1,
+    "dt": 0.1,
+    "substeps": 2,
+    "risk_weight": 6.2594850859985565,
+    "held_parameter": "U_0 remains identically zero and is not trainable.",
+    "active_body": [
+      "bias_0",
+      "U_1",
+      "bias_1"
+    ],
+    "active_body_coordinates": 24,
+    "raw_parameter_coordinates": 28,
+    "reverse_schedule": "Reverse macro time, layer, RK4 substep and stage. Upper-layer held-message cotangent reaches the lower layer's current endpoint before reversing that lower layer.",
+    "trace_reuse": "Consume the actual immutable forward snapshot, including saved stage slopes and body. No new channel calls in pullback. Every pullback checks the current network signature and forward/network/channel-cell binding against the constructor snapshot; post-forward physical mutations must be rejected.",
+    "derivative_scope": "Ideal analytic endpoint extensions are C1, generally not C2. The implemented small-y branch is a truncated series; no global IEEE differentiability or cross-threshold finite-difference convergence is claimed."
+  },
+  "api": {
+    "constructor": "backward.BatchedPhaseVJP(forward: VectorizedPhaseBridge)",
+    "method": "pullback(trace, *, terminal=None, margin=None, channels=None)",
+    "terminal": [
+      "N",
+      2,
+      4,
+      2
+    ],
+    "margin": [
+      "T",
+      "N",
+      4
+    ],
+    "channels": [
+      "T",
+      "N",
+      4,
+      2
+    ],
+    "defaults": "Zero seeds; T=0 returns the full terminal cotangent as initial and zero parameter/input derivatives.",
+    "output": "ArrayAdjoint.initial[N,2,4,2], inputs[T,N,1], parameters summed over N, parameters_per_sample with leading N, work. All arrays are immutable byte-backed snapshots.",
+    "raw_vs_active": "Raw diagnostics include U_0 to match the original scalar API; only 24 coordinates are trainable. Zero external inputs imply exactly zero U_0 and input derivatives.",
+    "bridge": "backward_logits(batch,text_logits_bar,image_logits_bar) chains all 16 terminal coordinates through encoder/body/heads. loss_and_grad reuses unchanged parent joint_terminal, without an optimizer."
+  },
+  "data": {
+    "member": "old_bundle/data/train.npz",
+    "keys": [
+      "x",
+      "id",
+      "target",
+      "label"
+    ],
+    "qualification_rows": 32,
+    "finite_difference_rows": 2,
+    "performance_rows": 128,
+    "selection": "Stored prefixes in unchanged order across every checkpoint; no quality-driven choice or refitting.",
+    "labels": "This separately frozen derivative protocol reads only original training labels/targets to check the existing negative mean p_label*(1-WMSE) derivative. They never enter encoder/phase forward or primitive VJP.",
+    "forbidden": "No validation/test arrays, new corpus, optimizer steps, model selection or generative-quality comparison."
+  },
+  "models": {
+    "seeds": [
+      1103,
+      2207,
+      3301
+    ],
+    "arms": [
+      "phase_fixed",
+      "phase_trainable"
+    ],
+    "epochs": [
+      0,
+      4
+    ],
+    "count": 12,
+    "duplicates": "Both initial arms are retained per seed; their identical arrays are verified and not treated as independent observations."
+  },
+  "cotangents": {
+    "rule": "dyadic(shape,offset): C-order arange; numerator=((i*37+offset)%29)-14, replace numerator 0 by 1, divide by 16. Offsets terminal=1, margin=7, channels=13.",
+    "scope": "Every terminal coordinate in both layers and every top margin/channel endpoint receives a nonzero seed. No RNG or result-dependent choice."
+  },
+  "real_kernel": {
+    "steps": [
+      0,
+      1,
+      4,
+      8
+    ],
+    "count": 48,
+    "rows": 32,
+    "comparisons": [
+      "Original scalar forward+pullback versus frozen batched forward+new pullback.",
+      "Original scalar pullback on rowwise reconstructed trace objects containing exactly the batched forward coefficients versus candidate on that same trace; separately labelled.",
+      "All initial/input and all per-sample/aggregate parameter arrays, work and immutability."
+    ]
+  },
+  "synthetic_kernel": {
+    "count": 16,
+    "rows": 8,
+    "steps": [
+      0,
+      1,
+      4,
+      64
+    ],
+    "bodies": [
+      "initial_seed_1103",
+      "zero_affine",
+      "U1_all_1_bias_all_4",
+      "U1_checkerboard_pm1_bias_alternating_pm4"
+    ],
+    "initial": "Exactly reuse frozen forward protocol boundary/nextafter/small-series initial arrays and zero inputs.",
+    "scope": "Both same-trace and original-forward scalar VJPs. Boundary/long-trajectory derivative implementation checks, no quality experiment."
+  },
+  "bridge_cases": {
+    "count": 48,
+    "steps": [
+      0,
+      1,
+      4,
+      8
+    ],
+    "rows": 32,
+    "reference": "Unmodified PhaseBridge.loss_and_grad on the identical training prefix.",
+    "outputs": [
+      "loss",
+      "all eight encoder/head gradients",
+      "all three active body gradients",
+      "all input gradients",
+      "initial-latent cotangent norm",
+      "reference-equivalent work"
+    ]
+  },
+  "structure": {
+    "models": "All 12 snapshots, steps=4, first four rows.",
+    "checks": [
+      "Only row 1 seeded: all other initial/input/per-sample parameter cotangents exactly zero.",
+      "Reverse the batch axis of every saved field and seed, then compare after inverse permutation.",
+      "Split the same saved trace into two row groups; concatenate per-row results and sum shared-parameter derivatives.",
+      "Split the same trace into 2+2 macro steps; later initial cotangent becomes earlier terminal, with summed parameters and concatenated inputs.",
+      "Zero seeds, T=0 identity, repeated pullback, unchanged trace/body/input/source bytes, immutable assignment and write-flag refusal.",
+      "Reject post-forward epsilon/gamma/dt/substep/risk-weight changes and changed forward signature/network/channel-cell binding; restore the original object after every isolated invalid-input case. These are configuration rejection checks, not additional trajectories."
+    ]
+  },
+  "finite_difference": {
+    "models": "All 12 snapshots, first two training rows, steps=4.",
+    "kernel_objective": "Dyadic cotangents paired with original scalar terminal state, top margins and top channels. Numerical objectives never call candidate derivatives.",
+    "kernel_directions": [
+      "initial row 0 all 16 coordinates",
+      "initial row 1 all 16 coordinates",
+      "bias_0",
+      "U_1",
+      "bias_1"
+    ],
+    "bridge_objective": "Independent arithmetic negative mean p_label*(1-WMSE), evaluated from original scalar forward probabilities/image.",
+    "bridge_directions": "One direction per eight encoder/head blocks, three active body blocks and observed inputs: 12 per snapshot.",
+    "direction_rule": "dyadic(shape,19), divided by binary64 Euclidean norm. Kernel initial directions occupy only the declared row.",
+    "steps": [
+      0.00002,
+      0.00001
+    ],
+    "calculation": "D_h=(L(theta+h*d)-L(theta-h*d))/(2*h); R=(4*D_(h/2)-D_h)/3. Check both centered differences and R; no best-step choice.",
+    "smoothness": "Every stencil remains inside the body box and preserves baseline lower/small-interior/ordinary-interior/upper branch labels at all RK4 stage and endpoint x coordinates. Any failure is retained and blocks qualification; no replacement case.",
+    "scaled_error": "abs(numerical-adjoint)/(1+abs(numerical)+abs(adjoint))",
+    "centered_limit": 0.000002,
+    "extrapolated_limit": 5e-7,
+    "retention": "Every direction, perturbation identity, four objective values, observable arrays that recompute each objective, complete stage/endpoint branch masks, numerical derivative and adjoint dot product."
+  },
+  "tolerances": {
+    "rule": "Finite/dtype/exact shape first; every element abs(candidate-reference)<=atol+rtol*abs(reference).",
+    "same_trace": {
+      "atol": 2e-12,
+      "rtol": 2e-11
+    },
+    "original_forward": {
+      "atol": 1e-10,
+      "rtol": 1e-10
+    },
+    "bridge": {
+      "atol": 2e-10,
+      "rtol": 2e-10
+    },
+    "parameter_aggregate": "All per-sample arrays must pass first. Aggregate allowance is atol+rtol*sum_i(abs(reference_per_sample_i)), with corresponding kernel profile. Retain raw aggregate absolute errors.",
+    "bridge_aggregate": "Bridge profile applies directly to all complete gradients; retain every raw error.",
+    "exact": [
+      "zero-input derivative",
+      "zero U_0 derivative for zero inputs",
+      "unseeded-row cotangents",
+      "primitive T=0 identity",
+      "immutability",
+      "work counts"
+    ],
+    "rationale": "Separate same-trace reverse arithmetic from scalar/array forward-rounding propagation. Independent finite differences check derivative meaning.",
+    "failure": "Never change weights, rows, steps, branch rules or tolerances after results. Retain every failure and exception."
+  },
+  "retention": {
+    "arrays": "Frozen lossless CAS/XOR format; complete paired forward traces for 64 kernel cases, all seeds and adjoint arrays, bridge gradients, structural operands/results and FD observables/masks/directions.",
+    "sources": "New protocol and VJP sources, unchanged seven forward sources, parent/reference sources, both input hashes and all checkpoint identities.",
+    "capacity": "Measure complete qualification package before provider dispatch. Capacity failure is explicit; never prune fields/cases/precision."
+  },
+  "performance": {
+    "status": "Prospective; separate --benchmark only after qualification/source freeze and GO.",
+    "seeds": [
+      1103,
+      2207,
+      3301
+    ],
+    "arms": [
+      "phase_fixed",
+      "phase_trainable"
+    ],
+    "epoch": 4,
+    "batch_sizes": [
+      1,
+      32,
+      128
+    ],
+    "steps": 4,
+    "rounds": 3,
+    "modes": [
+      "pullback_only_reused_trace",
+      "whole_loss_and_grad"
+    ],
+    "pairs_per_mode": 54,
+    "warmup": "One four-row paired call per model/mode; record separately.",
+    "order": "Scalar first iff (round+seed_index+arm_index+batch_index+mode_index) is even.",
+    "timing": "Wall/process CPU around complete APIs, including validation/copy/freezing/aggregation. Pullback-only prepares actual traces outside both timers; whole-loss-and-grad includes forward, existing G scoring and complete backward. Compare/hash/save after both calls.",
+    "scope": "Retain batch=1 and slower outcomes. No optimizer/epochs or training-quality/same-compute claim; speed requires all semantic gates."
+  },
+  "execution": {
+    "before_freeze": "Only source writing, static review, AST/JSON. No VJP import/call, training-array decode, gradient measurement or finite difference.",
+    "local": "After root publicly freezes protocol/source and gives qualification GO.",
+    "cloud": "Separate frozen payload and authorized request after qualification and full artifact-capacity review.",
+    "originals": "Do not alter existing forward scientific files, reference physics, prior training/results or active cloud wrapper."
+  }
+}
