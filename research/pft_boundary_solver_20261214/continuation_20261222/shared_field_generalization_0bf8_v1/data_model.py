@@ -84,9 +84,16 @@ class FrozenModel:
         torch.set_num_threads(2)
         torch.set_num_interop_threads(1)
         self.model = AutoModelForCausalLM.from_pretrained(
-            root, local_files_only=True, torch_dtype=torch.float32,
+            root, local_files_only=True, dtype=torch.float32,
             attn_implementation='eager').eval()
         self.model.requires_grad_(False)
+        self.output_head = self.model.get_output_embeddings()
+        if self.output_head is None or tuple(self.output_head.weight.shape) != (50304, 128):
+            raise RuntimeError('unexpected public output-head shape')
+        if getattr(self.output_head, 'bias', None) is not None:
+            raise RuntimeError('unexpected bias in the frozen parent head')
+        if self.output_head.weight is self.model.get_input_embeddings().weight:
+            raise RuntimeError('unexpected tied parent output weights')
         self.tokenizer = Tokenizer.from_file(str(root / 'tokenizer.json'))
         self.before = self.state_digest()
         self.calls = 0
@@ -115,7 +122,7 @@ class FrozenModel:
                 h = self.model.gpt_neox(ids, attention_mask=torch.ones_like(ids),
                                         use_cache=False, return_dict=True).last_hidden_state
                 h = h[:, positions, :].reshape(-1, h.shape[-1])
-                z = self.model.embed_out(h)
+                z = self.output_head(h)
                 hidden.append(h.cpu().numpy().copy())
                 logits.append(z.cpu().numpy().copy())
                 for index, item in enumerate(batch):

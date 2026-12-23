@@ -45,7 +45,7 @@ for name, record in bundle.items():
         raise RuntimeError('Embedded source identity mismatch')
     (root / name).write_bytes(raw)
 sys.path.insert(0, str(root.resolve()))
-sys.argv = [str(root / 'run_study.py'), '--out', 'study_run_v1']
+sys.argv = [str(root / 'run_study.py'), '--out', 'study_run_v2']
 runpy.run_path(str(root / 'run_study.py'), run_name='__main__')
 '''.replace('payload = PAYLOAD', 'payload = ' + repr(encoded))
 (ROOT / 'cloud_study_entry.py').write_text(source)

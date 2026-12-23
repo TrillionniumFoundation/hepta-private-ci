@@ -1,5 +1,5 @@
 {
-  "schema": "pft.shared-softmax.article-study.20261222.v1",
+  "schema": "pft.shared-softmax.article-study.20261222.v2",
   "purpose": "Prospective article-held-out evaluation of one fixed random representation, complete-vocabulary convex softmax fitting, fixed parent protection and same-objective analytic/autodiff comparison.",
   "model": {
     "name": "EleutherAI/pythia-14m",
@@ -123,5 +123,22 @@
     "output_must_not_exist": true,
     "failure_policy": "Preserve failure/partial artifacts, no test-driven rerun, do not report pass without complete matching result/completion."
   },
-  "autodiff_optimizer_scope": "Torch LBFGS uses the same zero start, objective, F64, maxiter/maxfun/history/gradient and change tolerances; SciPy maxls=20 applies only to its L-BFGS-B. Torch strong-Wolfe line search uses its library implementation and defaults. This is one implementation comparison, not an algorithmically identical line-search benchmark."
+  "autodiff_optimizer_scope": "Torch LBFGS uses the same zero start, objective, F64, maxiter/maxfun/history/gradient and change tolerances; SciPy maxls=20 applies only to its L-BFGS-B. Torch strong-Wolfe line search uses its library implementation and defaults. This is one implementation comparison, not an algorithmically identical line-search benchmark.",
+  "api_compatibility_amendment": {
+    "prior_frozen_commit": "c6beab0e12c26341230b65e9301183842c801c9b",
+    "prior_request": "pft-0bf8-shared-study-20261222-v1",
+    "prior_failure": "Transformers 5.24.1 removed private embed_out attribute; failure occurred in training-only causal probe before any fit, selection or test read.",
+    "output_head": "public get_output_embeddings(); assert original untied linear head dimensions and absent bias",
+    "dtype_argument": "dtype=torch.float32",
+    "extra_check": "One full-model forward on the first training prefix must agree with backbone plus public output head at position63.",
+    "full_forward_atol": 2e-05,
+    "full_forward_rtol": 2e-06,
+    "mathematical_objective_and_seed_and_selection_changes": false,
+    "expected_complete_backbone_calls": 27,
+    "expected_complete_head_calls": 27,
+    "expected_complete_head_rows": 322,
+    "expected_complete_input_tokens": 12672,
+    "automatic_retry_of_original_request": false,
+    "observed_prior_parent_state_sha256": "2e6695dc5cc6a952cab29389ecaf714e6faa175af1356976562517c1f05701d6"
+  }
 }

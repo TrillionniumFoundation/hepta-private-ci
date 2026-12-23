@@ -56,17 +56,28 @@ def causal_probe(model, item):
         for ids in [first, second]:
             h = model.model.gpt_neox(ids, attention_mask=torch.ones_like(ids),
                                     use_cache=False, return_dict=True).last_hidden_state[:, 63, :]
-            z = model.model.embed_out(h)
+            z = model.output_head(h)
             values.append((h.cpu().numpy().copy(), z.cpu().numpy().copy()))
+        full = model.model(first, attention_mask=torch.ones_like(first),
+                           use_cache=False, return_dict=True).logits
+        assert tuple(full.shape) == (1, 128, model.model.config.vocab_size)
+        full_position = full[:, 63, :].cpu().numpy().copy()
+    compatibility = model.protocol['api_compatibility_amendment']
+    full_agrees = np.allclose(full_position, values[0][1],
+                              atol=compatibility['full_forward_atol'],
+                              rtol=compatibility['full_forward_rtol'])
     result = {'hidden_max_difference': float(np.max(np.abs(values[0][0] - values[1][0]))),
               'logits_max_difference': float(np.max(np.abs(values[0][1] - values[1][1]))),
               'hidden_bitwise_equal': bool(np.array_equal(values[0][0], values[1][0])),
               'logits_bitwise_equal': bool(np.array_equal(values[0][1], values[1][1])),
-              'backbone_calls': 2, 'head_calls': 2, 'input_tokens': 256,
+              'full_forward_head_max_difference': float(np.max(np.abs(full_position - values[0][1]))),
+              'full_forward_head_agrees': bool(full_agrees),
+              'backbone_calls': 3, 'head_calls': 3, 'input_tokens': 384, 'head_rows': 130,
               'wall_seconds': time.perf_counter() - started,
               'perturbed_suffix_differs': bool(not torch.equal(first[:, 64:], second[:, 64:]))}
     assert result['perturbed_suffix_differs']
     assert result['hidden_bitwise_equal'] and result['logits_bitwise_equal']
+    assert result['full_forward_head_agrees']
     return result
 
 
@@ -91,6 +102,9 @@ def run(out, protocol, record):
                        'hidden_size': model.model.config.hidden_size,
                        'vocabulary': model.model.config.vocab_size,
                        'requires_grad_count': sum(p.requires_grad for p in model.model.parameters())}
+    record['model']['public_head_class'] = type(model.output_head).__name__
+    record['model']['public_head_weight_shape'] = list(model.output_head.weight.shape)
+    assert model.before == protocol['api_compatibility_amendment']['observed_prior_parent_state_sha256']
     assert record['model']['requires_grad_count'] == 0
     record['timing']['model_load_and_environment_seconds'] = time.perf_counter() - start
     cache = out / 'dataset_cache'
@@ -234,11 +248,11 @@ def run(out, protocol, record):
     record['model']['observational_forward_calls'] = model.calls
     record['model']['observational_input_tokens'] = model.input_tokens
     record['model']['observational_forward_seconds'] = model.observation_seconds
-    record['model']['paired_forward_batches_including_probe'] = model.calls + 2
-    record['model']['backbone_forward_calls_including_probe'] = model.calls + 2
-    record['model']['output_head_forward_calls_including_probe'] = model.calls + 2
-    record['model']['output_head_rows_including_probe'] = sum(len(ds['y']) for ds in datasets.values()) + 2
-    record['model']['total_input_tokens_including_probe'] = model.input_tokens + 256
+    record['model']['paired_forward_batches_including_probe'] = model.calls + record['causal_probe']['backbone_calls']
+    record['model']['backbone_forward_calls_including_probe'] = model.calls + record['causal_probe']['backbone_calls']
+    record['model']['output_head_forward_calls_including_probe'] = model.calls + record['causal_probe']['head_calls']
+    record['model']['output_head_rows_including_probe'] = sum(len(ds['y']) for ds in datasets.values()) + record['causal_probe']['head_rows']
+    record['model']['total_input_tokens_including_probe'] = model.input_tokens + record['causal_probe']['input_tokens']
     shared_test = evaluations[selected['shared']]['test']
     bias_test = evaluations[selected['bias']]['test']
     record['empirical_gates'] = {
