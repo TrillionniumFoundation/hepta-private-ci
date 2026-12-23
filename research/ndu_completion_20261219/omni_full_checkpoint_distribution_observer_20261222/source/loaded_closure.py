@@ -22,6 +22,17 @@ TORCH_VIRTUAL_MODULES = {
         {"bytes": 1786, "sha256": "0db3dc302e28fd085065ea2883ce33fa4af406b9fd1439f2a431f053e9a764b9"})}
 
 
+GOOGLE_NAMESPACE_SOURCE = {
+    "module": "google", "distribution": "google-colab", "version": "1.0.0",
+    "path": "/usr/local/lib/python3.13/dist-packages/google/__init__.py",
+    "repository": "googlecolab/colabtools",
+    "commit": "b82964b68358d9e6304689cc3db59b5e035a88ad",
+    "member": "google/__init__.py",
+    "git_blob": "ad2916be4ab6255dc8d87961ef621679f501c4f6",
+    "identity": {"bytes": 774,
+        "sha256": "c2ae5d4e8e9c6e95ab2b0ffaa19dbb5ebcaf85f78743452b4d0f8d215ce9be02"}}
+
+
 CORE = {
     "nvidia-cublas": "13.1.1.3", "nvidia-cuda-runtime": "13.0.96",
     "nvidia-cufft": "12.0.0.61", "nvidia-cufile": "1.15.1.6",
@@ -104,6 +115,7 @@ class LoadedClosure:
         self.output.mkdir(exist_ok=False)
         self.known, self.checked, self.distributions, self.observations = {}, {}, {}, []
         self.virtual_modules, self.virtual_module_objects = {}, {}
+        self.official_source_members = {}
         self.trusted = {str(Path(p).resolve(strict=True)): row for p, row in trusted.items()}
         self.provider_system, self.provider_devices, self.owner_index = {}, {}, None
         self.observation_bytes = 0
@@ -262,6 +274,36 @@ class LoadedClosure:
         self.provider_devices[filename] = row
         return row
 
+    def _official_google_namespace(self, filename, path, owners, fetch, context):
+        # One pinned official source member; never attest the whole provider package.
+        fixed = GOOGLE_NAMESPACE_SOURCE
+        require(context.get("module_name") == "google", "google_namespace_exact_module")
+        require(fetch is True, "google_namespace_first_observation_before_network_close")
+        require(type(filename) is str and filename == fixed["path"] and
+                str(path) == fixed["path"], "google_namespace_exact_regular_origin")
+        require(set(owners) == {"google-colab"}, "google_namespace_single_distribution_owner")
+        dist = owners["google-colab"]
+        name, version = normalized(dist.metadata["Name"]), dist.version
+        context["active_distribution_owner"] = {"name": name, "version": version}
+        require(name == "google-colab" and version == "1.0.0",
+                "google_namespace_fixed_owner_version")
+        base = Path(dist.locate_file(""))
+        require(str(base) == "/usr/local/lib/python3.13/dist-packages" and
+                base.resolve(strict=True) == base, "google_namespace_exact_owner_root")
+        node = path.lstat()
+        require(stat.S_ISREG(node.st_mode) and not path.is_symlink() and
+                node.st_uid == 0 and not (node.st_mode & 0o022) and
+                node.st_size == fixed["identity"]["bytes"],
+                "google_namespace_ordinary_root_owned_extent")
+        key = self._remember(path, fixed["identity"], "official_source_member:google-colab")
+        row = {"module": "google", "path": key, "distribution": name, "version": version,
+               "official_source": fixed, "whole_distribution_verified": False}
+        if key in self.official_source_members:
+            require(self.official_source_members[key] == row,
+                    "google_namespace_source_binding_unchanged")
+        self.official_source_members[key] = row
+        self.checked[key] = dict(fixed["identity"])
+
     def _loaded(self, filename, fetch, context=None):
         path = Path(filename).resolve(strict=True)
         if context is not None:
@@ -285,6 +327,9 @@ class LoadedClosure:
                 context["distribution_owners"] = [
                     {"name": normalized(dist.metadata["Name"]), "version": dist.version}
                     for dist in owners.values()]
+            if context is not None and context.get("module_name") == "google":
+                self._official_google_namespace(filename, path, owners, fetch, context)
+                return
             for dist in owners.values():
                 if context is not None:
                     context["active_distribution_owner"] = {
@@ -421,6 +466,7 @@ class LoadedClosure:
                 self._loaded(filename, fetch)
         row = {"label": label, "modules": modules, "mapped_files": sorted(mapped),
                "virtual_modules": dict(self.virtual_modules),
+               "official_source_members": dict(self.official_source_members),
                "checked_files": dict(self.checked), "official_distributions": self.distributions,
                "provider_system_trust_boundary": self.provider_system,
                "provider_device_observations": device_rows,
@@ -447,6 +493,7 @@ class LoadedClosure:
                 "verified_potential_code_files": len(self.known),
                 "actually_observed_files": len(self.checked), "observations": self.observations,
                 "virtual_modules": dict(self.virtual_modules),
+                "official_source_members": dict(self.official_source_members),
                 "provider_system_files": len(self.provider_system), "wire_bytes": self.wheels.wire_bytes,
                 "http_requests": self.wheels.requests, "all_known_files_unchanged": True,
                 "provider_devices": self.provider_devices, "device_contents_verified": False,
