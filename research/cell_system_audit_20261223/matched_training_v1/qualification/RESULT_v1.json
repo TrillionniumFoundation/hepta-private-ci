@@ -1,0 +1,231 @@
+{
+  "cpu_seconds": 0.01973634199999985,
+  "development_runs": 0,
+  "gaussian_4d_bin_integral_errors": [
+    2.926370951117363e-12,
+    2.9882745583575954e-12,
+    3.7734633126507156e-12,
+    7.30606686261126e-10,
+    3.4833780304666107e-10,
+    6.140273844934541e-10,
+    3.991411368087228e-12,
+    4.516827016576297e-12,
+    1.388570682048229e-12,
+    2.782322983119201e-13,
+    1.0424804465850035e-13,
+    1.0424804465850035e-13,
+    1.875395394534962e-09,
+    1.4966078376588143e-10,
+    1.4966067274357897e-10,
+    8.182157729130779e-11,
+    2.3929053183380233e-12,
+    2.3928983794441194e-12
+  ],
+  "gaussian_Q24_scalar_errors": [
+    1.5527913620124961e-30,
+    3.806372578241124e-11,
+    5.309968020839051e-10,
+    3.806372578241124e-11,
+    1.5527913620124961e-30
+  ],
+  "maximum_endpoint_normalization_error": 4.440892098500626e-16,
+  "native_calls": 0,
+  "posterior_cases": [
+    {
+      "core": "uniform",
+      "path_count": 72,
+      "proxy_posterior_errors": [
+        8.673617379884035e-18,
+        2.7755575615628914e-17,
+        1.1102230246251565e-16,
+        5.551115123125783e-17
+      ]
+    },
+    {
+      "core": "gaussian",
+      "path_count": 72,
+      "proxy_posterior_errors": [
+        2.0816681711721685e-17,
+        1.6653345369377348e-16,
+        6.661338147750939e-16,
+        4.996003610813204e-16
+      ]
+    }
+  ],
+  "rejections": [
+    "zero_sensor",
+    "negative_nuisance",
+    "core_support_zero",
+    "actual_overflow",
+    "wrong_core_contract"
+  ],
+  "sample_moment_fixture": {
+    "class_counts": [
+      32,
+      32,
+      32
+    ],
+    "covariance_exact": [
+      [
+        "5/62",
+        "2/31",
+        "-2/31",
+        "-2/31"
+      ],
+      [
+        "2/31",
+        "5/62",
+        "-2/31",
+        "-2/31"
+      ],
+      [
+        "-2/31",
+        "-2/31",
+        "5/62",
+        "2/31"
+      ],
+      [
+        "-2/31",
+        "-2/31",
+        "2/31",
+        "5/62"
+      ]
+    ],
+    "direction_declared": [
+      1,
+      1,
+      -1,
+      -1
+    ],
+    "estimation": "N-3 pooled covariance; plug-in moment model, not MLE or posterior over parameters",
+    "eta_declared": "1/97",
+    "examples": 96,
+    "gaussian_nuisance_nodes_declared": 16,
+    "hypothesis_prior_declared": [
+      "1/4",
+      "1/4",
+      "1/4",
+      "1/4"
+    ],
+    "means_exact": [
+      [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "1",
+        "-1",
+        "0",
+        "1/2"
+      ],
+      [
+        "-1",
+        "1/2",
+        "1",
+        "0"
+      ]
+    ],
+    "mixed_event_prior_declared": [
+      "1/3",
+      "1/3",
+      "1/3"
+    ],
+    "nuisance_half_width_hex": "0x1.c27ffbe4d563bp-2",
+    "nuisance_variance_exact": "2/31",
+    "pooled_degrees_of_freedom": 93,
+    "quantization_sample_sensitivity": {
+      "mean_absolute_bound": "1/16",
+      "nuisance_variance_absolute_bound": "15/124",
+      "scope": "same finite sample rounding sensitivity, not population coverage",
+      "sensor_variance_absolute_bound": "5/31"
+    },
+    "quantum": 8,
+    "schema": "hepta.matched-training.parameters.v1",
+    "sensor_half_width_hex": "0x1.c27ffbe4d563bp-3",
+    "sensor_variance_exact": "1/62",
+    "time_hypotheses_declared": [
+      [
+        "iid",
+        "mixed"
+      ],
+      [
+        "iid",
+        "hold_suffix"
+      ],
+      [
+        "shared",
+        "mixed"
+      ],
+      [
+        "shared",
+        "hold_suffix"
+      ]
+    ],
+    "unidentified_by_T": [
+      "deployment_event_frequencies",
+      "temporal_mixture_weights",
+      "hold_suffix_frequency",
+      "shift_amplitudes",
+      "contamination_probability"
+    ],
+    "word_bits_declared": 32
+  },
+  "scientific_E_runs": 0,
+  "scope": "finite proxy/numerical qualification, not population or 512-step posterior guarantee",
+  "sources": {
+    "cell_system_audit_20261222/state_risk_v1/belief_kernel.py": {
+      "bytes": 7583,
+      "sha256": "9c6da4abf7b4c99a2374e79a89b68313e7816bf9d9a47077053d91298a1b6444"
+    },
+    "cell_system_audit_20261222/state_risk_v1/original/observations.py": {
+      "bytes": 2694,
+      "sha256": "19216d834e24e1389188e44bf93afbf00293e145e3710340fbb3f3cfe9783e77"
+    },
+    "cell_system_audit_20261222/state_risk_v1/uniform_filter_v1/quantized_filter.py": {
+      "bytes": 8128,
+      "sha256": "b16cf4b07adb8719a6722c38431b911f434d1b277a24f8c6cbd7d43f0ecf502c"
+    },
+    "cell_system_audit_20261222/state_risk_v1/uniform_mixture_v1/mixture_filter.py": {
+      "bytes": 6816,
+      "sha256": "f55939289766fa4499a84b373648ac238bb58e2fa8a2ff1acdbebc3fc2db3ce0"
+    },
+    "cell_system_audit_20261222/state_risk_v1/v2/data.py": {
+      "bytes": 2077,
+      "sha256": "099029612de030139ae34dcfd2f1d954d3431115c64462b0e532f337335fa025"
+    },
+    "cell_system_audit_20261223/bounded_uniform_v1/bounded_filter.py": {
+      "bytes": 9763,
+      "sha256": "76ac65c8929a83cafa2a5a579690a521450d6a863cabfb1c9c397e04234f3470"
+    },
+    "cell_system_audit_20261223/matched_training_v1/PROTOCOL.json": {
+      "bytes": 2362,
+      "sha256": "cefb848335472026ebb7197cae1b346b6347abe35ad5ca661e864efb27b971b9"
+    },
+    "cell_system_audit_20261223/matched_training_v1/estimate.py": {
+      "bytes": 5471,
+      "sha256": "babd12b0c7a80fb79e6387cd7a4b6b1f81d4f4511acbbb444aa5840be48bf42e"
+    },
+    "cell_system_audit_20261223/matched_training_v1/observer.py": {
+      "bytes": 5352,
+      "sha256": "12dc486a0bb774a7c35c4155bba04bbe1d0191390bb111f4fc4ce211211af444"
+    },
+    "cell_system_audit_20261223/matched_training_v1/prepare.py": {
+      "bytes": 4268,
+      "sha256": "7b720a34760f7d9765a4cd3d5255aa93542b0bca6dd97f0e69459a78192af423"
+    },
+    "cell_system_audit_20261223/matched_training_v1/qualify.py": {
+      "bytes": 10166,
+      "sha256": "9e27f5c803cfa645afb514532573ad14c2a064049dfd05ea37d0cbcb156ae97c"
+    },
+    "cell_system_audit_20261223/matched_training_v1/run_pair.py": {
+      "bytes": 10812,
+      "sha256": "7aff41f74c541ddae6095524f8a61b711dfb71dd70f5b1f65ac03aeb5a236373"
+    }
+  },
+  "status": "PASS",
+  "training_data_loaded": false,
+  "two_point_reference_real_arithmetic_error_bound": 4.8093943314800306e-30,
+  "wall_seconds": 0.019958590000896947
+}
