@@ -1,0 +1,157 @@
+{
+  "schema": "continuous-carry-paired-state-measurement-protocol-v1",
+  "status": "prospective_source_only_before_first_measurement",
+  "inherited_plan_sha256": "9552157508459a3328d6acf8842de3c54dd695a16b30011a51d89166f3bd3ee0",
+  "task": "fixed training input, fixed parameter, no-optimization state retention comparison",
+  "input": {
+    "archive_bytes": 169517,
+    "archive_sha256": "2eaf44e43385ab0ebf4eeb82dd787fabec3411688c5369e3a1bfb43685d9e109",
+    "manifest_bytes": 58777,
+    "manifest_sha256": "1ae45f16155ce92b0bb6cbb0c44fda801ced507186c2946bd70e9f5cddf8b667",
+    "members": 7,
+    "uncompressed_bytes": 274644,
+    "context_order": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "embeddings_shape": [
+      8,
+      4,
+      768
+    ],
+    "masks_shape": [
+      8,
+      4
+    ],
+    "feedback_shape": [
+      8,
+      4,
+      2,
+      16
+    ],
+    "parameter_order": [
+      "base.adapter_w",
+      "base.adapter_b",
+      "base.flow1_w",
+      "base.flow1_b",
+      "base.flow2_w",
+      "base.flow2_b",
+      "phase.bias_0",
+      "phase.U_1",
+      "phase.bias_1"
+    ],
+    "initial_checkpoint_sha256": "a20597953b27e4a501612dcc1d159ef64d82b5b0d37b9b352a14ff3d73bc134d",
+    "small_bundle_does_not_rehash_full_initial_checkpoint_on_provider": true,
+    "full_checkpoint_binding_inherited_from_hash_verified_extraction": true,
+    "masks_serialized_from_original_integer_mask_metadata": true,
+    "targets_labels_media_payloads_or_heads_included": false
+  },
+  "numerical_contract": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "mpmath": "1.3.0",
+    "torch": "2.14.1+cpu",
+    "device": "CPU",
+    "threads_requested": 1,
+    "adapter_and_legacy": "original NeuralMedia.initial/advance F32 operation sequence; six selected nonhead blocks only",
+    "initial_phase": "original vectorized engine, per-context batch N=1, four macro steps; original F32 parameter words promoted to F64",
+    "carry": "original scalar network via CarryReference; full F64 state carried directly",
+    "center": -0.2,
+    "scale": 0.1,
+    "macro_step": 0.1,
+    "rk4_substeps": 2,
+    "initial_steps": 4,
+    "continuation_steps": 4,
+    "phase_trainable_coordinates": 24,
+    "external_U0_coordinates_fixed_zero": 4,
+    "held_input": 0,
+    "remaining_after_action": 1,
+    "action_order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "innovation_order": [
+      -1,
+      1
+    ],
+    "original_feedback_weights": "all 512 words must be exact positive zero",
+    "rng_calls": 0,
+    "optimizer_calls": 0,
+    "foundation_encoder_calls": 0,
+    "media_head_policy_ndu_calls": 0
+  },
+  "retention": {
+    "normal_json_records": 39,
+    "inputs": 1,
+    "roots": 8,
+    "legacy": 8,
+    "carry": 8,
+    "paired_index": 1,
+    "geometry": 12,
+    "summary": 1,
+    "root_trace_is_new_execution": true,
+    "all_root_and_child_f32_differences_retained": true,
+    "root_mismatch_aborts_measurement": false,
+    "original_history_never_replaced": true,
+    "all_reference_arrays": "complete dtype/shape/word hex/SHA records",
+    "logical_pairs": 64,
+    "actual_legacy_calls": 64,
+    "actual_carry_scalar_trajectories": 8,
+    "carry_calls": 1,
+    "new_initial_phase_calls": 8,
+    "new_adapter_calls": 8,
+    "private_logical_record_reserve_bytes": 16777216,
+    "per_record_bound_bytes": 1048576,
+    "bounds_scope": "conservative planned record budget, enforced by combined runner; unexpected overflow fails with original prefix retained"
+  },
+  "metrics": {
+    "context_pairs_per_group": 28,
+    "groups": [
+      "root_f64",
+      "root_f32",
+      "legacy_a0_signminus_f32",
+      "legacy_a0_signplus_f32",
+      "legacy_a1_signminus_f32",
+      "legacy_a1_signplus_f32",
+      "legacy_a2_signminus_f32",
+      "legacy_a2_signplus_f32",
+      "legacy_a3_signminus_f32",
+      "legacy_a3_signplus_f32",
+      "carry_f64",
+      "carry_f32"
+    ],
+    "gram": "augmented X transpose X, not divided by eight",
+    "centered_energy": "sum_i ||h_i - mean(h)||^2 / 8",
+    "f32_arithmetic": "exact Fraction of original stored F32 words",
+    "f64_arithmetic": "numerical binary64 reductions",
+    "box4_pair_margin": "conditional necessary upper bound for differing labels; no label or media head evaluated",
+    "rank_svd_or_new_quality_selection": false,
+    "timing_scope": "adapter/initial-phase/legacy/carry isolate the forward call; geometry_seconds includes its emit calls; function total includes its own retention, excludes outer setup/archive"
+  },
+  "scope": {
+    "action_or_feedback_effect_under_zero_drive": false,
+    "semantic_quality_improvement": false,
+    "full_recursive_ndu_completion": false,
+    "architecture_global_optimality": false,
+    "statistical_independence_of_contexts": false,
+    "timing_speed_comparison": false,
+    "scalar_vectorized_word_identity_not_claimed": true,
+    "old_numPy_16_and_torch_carry_3_suites_not_repeated": true
+  },
+  "execution": {
+    "provider": "one shared authorized private Colab CPU session with separate DAG Torch two-check task",
+    "provider_dispatch_by": "root/runtime after full source publication and GO",
+    "paired_output_prefix": "paired_measurement",
+    "dag_output_separate": true,
+    "each_subtask_failure_retained_and_does_not_erase_other_subtask": true
+  }
+}
