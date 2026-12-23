@@ -1,0 +1,111 @@
+{
+  "F32_direction_epsilon": 1.1920928955078125e-07,
+  "F32_direction_min_subnormal": 1.401298464324817e-45,
+  "F32_direction_rounding_factor": 8,
+  "F64_record_norm_point_bound": 1.3642420526593924e-12,
+  "actual_forwards": 64,
+  "actual_tower_calls": {
+    "audio": 16,
+    "language": 64,
+    "vision": 32
+  },
+  "all_checks_passed": true,
+  "archive_bytes": 1747280,
+  "archive_sha256": "bf8aec643d9de8058c22e4c51fc26481d1ee0b33ffd6eb31c756e5aa2797b3fd",
+  "assets_before_after_bytes": 1525810627,
+  "assets_before_after_count": 15,
+  "audit_wall_seconds": 0.15212558300117962,
+  "checker_sha256": "9c3254677b7e2c7b91c03a3cc5b7926f2029c5587610030d894d1fb3da181284",
+  "contexts": 16,
+  "copied_P_media_and_provenance_bytes_equal": 144,
+  "exact_packet_concatenations_verified": 16,
+  "finite_F32_words_verified": 98304,
+  "input_P_archive_sha256": "9a6c0a2c7fc783ee5a11b23cb502d6d836e0899eed07da65b5c2a2bb4e7397fa",
+  "limits": [
+    "No replay of model internals, processor words or hidden words; producer did not save them.",
+    "Unit-vector and metadata checks are independent parsing, not a second neural implementation.",
+    "Raw-to-unit direction is checked with a fixed F32 rounding bound, not by replaying pooling or Torch normalization.",
+    "Actual forward/tower attribution relies on the frozen worker hooks and checked runtime identity.",
+    "No parameter updates, generation quality, downstream gradient or NDU improvement is established."
+  ],
+  "max_F64_record_norm_point_difference": 2.220446049250313e-16,
+  "max_direction_bound_fraction": 0.0507710948061123,
+  "max_direction_cross_product_difference": 8.356781563634286e-06,
+  "model_loading_timer_scope": "processor and model construction, CPU setup and loading checks",
+  "model_revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+  "native_model_forwards_by_auditor": 0,
+  "original_members_verified": 295,
+  "parameters_reported": 744371488,
+  "per_context_data_published_by_auditor": false,
+  "per_modality": {
+    "audio": {
+      "elapsed_seconds_max": 4.464616473764181,
+      "elapsed_seconds_mean": 1.0818481444439385,
+      "elapsed_seconds_min": 0.6904005291871727,
+      "elapsed_seconds_sum": 17.309570311103016,
+      "forwards": 16,
+      "raw_norm_max": 853.3860266045457,
+      "raw_norm_min": 762.6338433160722,
+      "unit_norm_max": 1.0000000743539113,
+      "unit_norm_min": 0.9999999410717819
+    },
+    "image": {
+      "elapsed_seconds_max": 6.870707613881677,
+      "elapsed_seconds_mean": 4.694045750977239,
+      "elapsed_seconds_min": 4.023764148820192,
+      "elapsed_seconds_sum": 75.10473201563582,
+      "forwards": 16,
+      "raw_norm_max": 1000.1239030472265,
+      "raw_norm_min": 868.4733208590515,
+      "unit_norm_max": 1.0000000951813364,
+      "unit_norm_min": 0.9999998428273744
+    },
+    "text": {
+      "elapsed_seconds_max": 0.6155170360580087,
+      "elapsed_seconds_mean": 0.26763813322759233,
+      "elapsed_seconds_min": 0.16560816718265414,
+      "elapsed_seconds_sum": 4.282210131641477,
+      "forwards": 16,
+      "raw_norm_max": 1077.9283017345613,
+      "raw_norm_min": 576.0012374454516,
+      "unit_norm_max": 1.0000000645530487,
+      "unit_norm_min": 0.9999999237604458
+    },
+    "video": {
+      "elapsed_seconds_max": 24.255960615351796,
+      "elapsed_seconds_mean": 21.06827672291547,
+      "elapsed_seconds_min": 19.804279461037368,
+      "elapsed_seconds_sum": 337.09242756664753,
+      "forwards": 16,
+      "raw_norm_max": 673.0267830622805,
+      "raw_norm_min": 603.9991759305444,
+      "unit_norm_max": 1.000000076473318,
+      "unit_norm_min": 0.9999999443725962
+    }
+  },
+  "producer_CPU_seconds": 467.640044,
+  "producer_model_loading_seconds": 12.996913029346615,
+  "producer_peak_process_RSS_bytes": 4990132224,
+  "producer_rss_scope": "Linux process high-water mark, not exclusive working memory",
+  "producer_whole_process_wall_seconds": 501.2745171226561,
+  "raw_to_unit_positive_scaling_vectors_verified": 64,
+  "schema": "hepta.ndu.e64-collected-bank-audit.v1",
+  "semantic_quality_or_portfolio_gain_established": false,
+  "source_manifest_sha256": "2f83386a2f486018be1b793da901604d87f682502c4fbd418cab38556ebd1b4b",
+  "split_counts": {
+    "eval": 8,
+    "train": 8
+  },
+  "sum_of_64_local_forward_intervals_seconds": 433.78894002502784,
+  "training_executed": false,
+  "uncompressed_bytes": 2766359,
+  "unit_embeddings_shape_per_packet": [
+    4,
+    768
+  ],
+  "unit_norm_tolerance": 1e-05,
+  "vectors_shape_per_forward": [
+    2,
+    768
+  ]
+}

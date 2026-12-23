@@ -1,0 +1,153 @@
+{
+  "schema": "hepta.ndu.natural-e64.cloud-readonly-preflight.v1",
+  "inspection_utc": "2026-12-23T09:22:04.447082+00:00",
+  "scientific_jobs_started": 0,
+  "source_contracts": {
+    "resource_profiles.py": {
+      "bytes": 14926,
+      "sha256": "c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa"
+    },
+    "colab_private_cpu600.py": {
+      "bytes": 16064,
+      "sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9"
+    },
+    "colab_private_owned_encoder.py": {
+      "bytes": 149178,
+      "sha256": "fa49986624c5ebe344a9c3cdfacd53f25f114b78e217dde774221e7cdf171276"
+    }
+  },
+  "requirements": {
+    "worker_sha256": "02cdcda3b556226ef3778584cc4be1a8af8ec90a4e58f048469c538555c68a79",
+    "python": "3.12.3",
+    "package_count": 39,
+    "torch": "2.14.1+cpu",
+    "transformers": "5.19.0",
+    "model_asset_count": 15,
+    "model_asset_bytes": 1525810627,
+    "minimum_host_MemAvailable_bytes": 8589934592,
+    "outer_wall_seconds": 600,
+    "cooperative_scientific_seconds": 576
+  },
+  "provider_observations": {
+    "colab": {
+      "observed_at": "2026-12-23T09:22:04.447082+00:00",
+      "candidates": [
+        {
+          "provider": "colab",
+          "authenticated": true,
+          "ready": true,
+          "active_runtime_count": 0,
+          "profile_binding_ready": true,
+          "blockers": [],
+          "allocation_blockers": [],
+          "resource": {
+            "accelerator": "cpu",
+            "eligibility_evidence": "public_runtime_specs_eligible_true",
+            "eligible": true
+          }
+        }
+      ]
+    },
+    "kaggle": {
+      "observed_at": "2026-12-23T09:20:49.484590+00:00",
+      "candidates": [
+        {
+          "provider": "kaggle",
+          "authenticated": false,
+          "ready": false,
+          "active_runtime_count": null,
+          "profile_binding_ready": null,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "allocation_blockers": [],
+          "resource": {
+            "accelerator": "cpu"
+          }
+        },
+        {
+          "provider": "kaggle",
+          "authenticated": false,
+          "ready": false,
+          "active_runtime_count": null,
+          "profile_binding_ready": null,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "allocation_blockers": [],
+          "resource": {
+            "accelerator": "cpu"
+          }
+        },
+        {
+          "provider": "kaggle",
+          "authenticated": false,
+          "ready": false,
+          "active_runtime_count": null,
+          "profile_binding_ready": null,
+          "blockers": [
+            "HTTP_ERROR"
+          ],
+          "allocation_blockers": [],
+          "resource": {
+            "accelerator": "cpu"
+          }
+        }
+      ]
+    }
+  },
+  "profiles": [
+    {
+      "name": "public-ml-600s-work1g-art32m-v1",
+      "wall_seconds": 600,
+      "work_file_bytes": 1073741824,
+      "artifact_bytes": 33554432,
+      "physical_available_memory_observed": false,
+      "readiness_for_E64": false,
+      "reason": "The 1525810627-byte model alone exceeds the 1 GiB work-file contract; no exact Python 3.12.3/39-package environment is established. Latest task-owned public allocation used Python 3.13.18."
+    },
+    {
+      "name": "private-ml-cpu600-as16g-art96m-v1",
+      "wall_seconds": 600,
+      "address_space_limit_bytes": 17179869184,
+      "per_file_write_limit_bytes": 4194304,
+      "private_file_count": 16,
+      "private_total_input_bytes": 8388608,
+      "private_per_input_file_bytes": 4194304,
+      "artifact_bytes": 100663296,
+      "affinity_count": 1,
+      "physical_memory_reservation": false,
+      "fixed_scientific_worker_sha_allowlist_observed": false,
+      "readiness_for_E64": false,
+      "reason": "The ordinary CPU600 contract permits identity-bound source but has no owned preparation recipe. Its 8 MiB private staging total and 4 MiB scientific file-write limit cannot supply/create the 1.526 GB model and exact environment from the existing desktop cache. AS=16 GiB is not a proof of host MemAvailable>=8 GiB."
+    },
+    {
+      "name": "private-owned-encoder-cpu1560-as16g-art96m-v1",
+      "parent_wall_seconds": 1560,
+      "preparation_wall_seconds": 900,
+      "scientific_wall_seconds": 600,
+      "artifact_bytes": 100663296,
+      "address_space_limit_bytes": 17179869184,
+      "fixed_scientific_source_sha256": "7cbb6e016b0294cb69d280ef90cc17c74405490ecd051b7b7acd6b3c4ace8db5",
+      "preparation_python": "3.12.3",
+      "preparation_download_body_bytes": 1882954537,
+      "allowed_input_names": [
+        "SCIENCE_SOURCES.json",
+        "CURRENT.f32",
+        "BANK_ORIGINALS.tar.gz",
+        "QUALIFIED_COHORT.json",
+        "ROOT_QUALIFICATION.json",
+        "ENCODER_REQUEST.json"
+      ],
+      "readiness_for_E64": false,
+      "reason": "Its closed contract requires the fixed 7cbb... scientific source and exact input-name set. The proposed E64 source is 02cdc...; compatibility is not established, and the contract or allowlist was not modified."
+    }
+  ],
+  "decision": {
+    "unchanged_E64_cloud_execution_qualified": false,
+    "colab_public_slot_eligible_but_not_suitable_for_this_contract": true,
+    "kaggle_all_three_current_candidates_not_ready_HTTP_ERROR": true,
+    "desktop_fallback_basis": "Existing cached model/environment must still pass the independent source, memory and extent checks; this receipt does not itself authorize or launch E64."
+  },
+  "privacy": "No account aliases, credential fields, private host paths, endpoint or session identifiers retained."
+}
