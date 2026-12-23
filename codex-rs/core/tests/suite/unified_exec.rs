@@ -1238,6 +1238,7 @@ async fn unified_exec_network_denial_test(
     use tempfile::TempDir;
 
     let home = Arc::new(TempDir::new()?);
+    // These HTTP GET denial fixtures do not need the TLS MITM unavailable remotely.
     fs::write(
         home.path().join("config.toml"),
         r#"default_permissions = "workspace"
@@ -1247,7 +1248,7 @@ async fn unified_exec_network_denial_test(
 
 [permissions.workspace.network]
 enabled = true
-mode = "limited"
+mode = "full"
 allow_local_binding = true
 "#,
     )?;

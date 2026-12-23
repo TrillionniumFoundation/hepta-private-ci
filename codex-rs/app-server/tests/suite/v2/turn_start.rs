@@ -4943,14 +4943,19 @@ async fn command_execution_notifications_include_trusted_plugin_id() -> Result<(
         .with_extra_config("[plugins.\"google-calendar@openai-api-curated\"]\nenabled = true")
         .write(codex_home.path())?;
 
+    // The curated plugin cache and script attribution fixture are controller-local.
     let mut mcp = TestAppServer::builder()
+        .without_auto_env()
         .with_codex_home(codex_home.path())
         .build_initialized()
         .await?;
     let ThreadStartResponse { thread, .. } = mcp
-        .start_thread(ThreadStartParams {
-            model: Some("mock-model".to_string()),
-            ..Default::default()
+        .request(|request_id| ClientRequest::ThreadStart {
+            request_id,
+            params: ThreadStartParams {
+                model: Some("mock-model".to_string()),
+                ..Default::default()
+            },
         })
         .await?;
     let _: TurnStartResponse = mcp

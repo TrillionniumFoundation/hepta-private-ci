@@ -667,9 +667,9 @@ async fn guardian_session_is_reused_for_consecutive_tool_reviews_without_prewarm
     let test = builder.build_with_auto_env(&server).await?;
 
     let secret_file = test.config.cwd.join("guardian-secret.txt");
-    let guardian_output_file = test.cwd.path().join("guardian-write.txt");
-    let first_output_file = test.cwd.path().join("guardian-first.txt");
-    let second_output_file = test.cwd.path().join("guardian-second.txt");
+    let guardian_output_file = test.config.cwd.join("guardian-write.txt");
+    let first_output_file = test.config.cwd.join("guardian-first.txt");
+    let second_output_file = test.config.cwd.join("guardian-second.txt");
     let first_command = format!("printf first > {}", first_output_file.display());
     let second_command = format!("printf second > {}", second_output_file.display());
     let first_tool_args = json!({
@@ -758,7 +758,10 @@ async fn guardian_session_is_reused_for_consecutive_tool_reviews_without_prewarm
         ],
     )
     .await;
-    let mut parent_environments = local_selections(test.config.cwd.clone());
+    let mut parent_environments = codex_protocol::protocol::TurnEnvironmentSelections::new(
+        test.config.cwd.clone(),
+        test.codex.environment_selections().await,
+    );
     let parent_environment_config = EnvironmentConfig {
         allow_login_shell: test.config.permissions.allow_login_shell,
         permission_profile: PermissionProfileSnapshot::legacy(
@@ -773,7 +776,7 @@ async fn guardian_session_is_reused_for_consecutive_tool_reviews_without_prewarm
     parent_environments
         .environments
         .first_mut()
-        .expect("local environment selection")
+        .expect("selected executor environment")
         .config = EnvironmentConfigState::Ready(parent_environment_config);
 
     test.codex
@@ -817,12 +820,38 @@ async fn guardian_session_is_reused_for_consecutive_tool_reviews_without_prewarm
         .as_str()
         .expect("second Guardian review should have a thread id");
     assert_eq!(first_guardian_thread_id, second_guardian_thread_id);
+    let guardian_output = test
+        .fs()
+        .read_file_text(
+            &test.workspace_path_uri("guardian-write.txt")?,
+            Default::default(),
+            /*sandbox*/ None,
+        )
+        .await;
     assert!(
-        !guardian_output_file.exists(),
-        "Guardian wrote a local file"
+        guardian_output.is_err_and(|error| error.kind() == std::io::ErrorKind::NotFound),
+        "Guardian wrote an executor file"
     );
-    assert_eq!(fs::read_to_string(first_output_file)?, "first");
-    assert_eq!(fs::read_to_string(second_output_file)?, "second");
+    assert_eq!(
+        test.fs()
+            .read_file_text(
+                &test.workspace_path_uri("guardian-first.txt")?,
+                Default::default(),
+                /*sandbox*/ None,
+            )
+            .await?,
+        "first"
+    );
+    assert_eq!(
+        test.fs()
+            .read_file_text(
+                &test.workspace_path_uri("guardian-second.txt")?,
+                Default::default(),
+                /*sandbox*/ None,
+            )
+            .await?,
+        "second"
+    );
     assert_eq!(
         *lifecycle_recorder
             .call_ids
