@@ -138,15 +138,15 @@ use crate::model_provider_policy::ProviderWireSemantic;
 use crate::model_provider_policy::active_model_provider_policies;
 use crate::model_provider_policy::begin_active_model_provider_policy;
 use crate::model_provider_policy::begin_model_provider_policy;
+use crate::model_provider_policy::compose_ephemeral_body_observer;
 use crate::model_provider_policy::has_active_model_provider_policy;
+use crate::model_provider_policy::has_required_objective_memory_input;
 use crate::model_provider_policy::logical_compaction_request;
 use crate::model_provider_policy::logical_responses_request;
 use crate::model_provider_policy::prepare_model_provider_attempt;
 use crate::model_provider_policy::prepare_model_provider_policy;
 use crate::model_provider_policy::provider_websocket_wire_payload;
 use crate::model_provider_policy::resolve_ephemeral_model_input;
-use crate::model_provider_policy::has_required_objective_memory_input;
-use crate::model_provider_policy::compose_ephemeral_body_observer;
 use crate::model_provider_policy::responses_lite_from_http_header;
 use crate::model_provider_policy::responses_lite_from_ws_metadata;
 use crate::responses_metadata::CodexResponsesMetadata;
@@ -1919,7 +1919,9 @@ impl ModelClientSession {
                 active_model_provider_policies(context.registry, context.thread_store)
             });
             if provider_policy_context.is_some_and(has_required_objective_memory_input)
-                && !active_provider_policies.as_ref().is_some_and(|active| !active.is_empty())
+                && !active_provider_policies
+                    .as_ref()
+                    .is_some_and(|active| !active.is_empty())
             {
                 return Err(model_provider_policy_error(ModelProviderPolicyError::new(
                     "objective_memory_provider_policy_unavailable",
@@ -2053,7 +2055,8 @@ impl ModelClientSession {
                     ephemeral_final_use_guard = final_use_guard;
                     if let Some(observer) = observer {
                         options.encoded_body_observer = Some(compose_ephemeral_body_observer(
-                            options.encoded_body_observer.take(), observer,
+                            options.encoded_body_observer.take(),
+                            observer,
                         ));
                     }
                     let request = effective_request.get_or_insert_with(|| request.clone());
