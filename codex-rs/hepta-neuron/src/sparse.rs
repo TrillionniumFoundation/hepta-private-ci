@@ -14,6 +14,13 @@ use crate::CellStateSplitError;
 use crate::CellStateSplitPlanV1;
 use crate::cell_split::build_validated_child_state_v1;
 
+#[path = "sparse_split_seed.rs"]
+mod split_seed;
+
+#[cfg(test)]
+#[path = "sparse_split_seed_tests.rs"]
+mod split_seed_tests;
+
 const Q: i64 = 1 << 24;
 const H: i64 = 8 * Q;
 const ELIGIBILITY_L1: i64 = 4 * Q;
