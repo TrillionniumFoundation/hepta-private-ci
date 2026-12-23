@@ -1,8 +1,8 @@
 # Hepta：以 NDU 控制联合输出过程的全仓审计与研究交付
 
-**本轮审计起始标识：2026-12-20；整合版本：V5.5，更新于2026-12-22（America/New_York）。** 当前进展以[研究状态V5.5](CURRENT_RESEARCH_STATUS_20261220_ZH.md)和第十四节为准。第一至十三节保留固定历史协议、负结果及当时未完成项；不同目标、数据、费用和运行不混合。
+**本轮审计起始标识：2026-12-20；整合版本：V5.6，更新于2026-12-22（America/New_York）。** 当前进展以[研究状态V5.6](CURRENT_RESEARCH_STATUS_20261220_ZH.md)和第十五节为准。第一至十四节保留固定历史协议、负结果及当时未完成项；不同目标、数据、费用和运行不混合。
 
-**当前判断：encoder初始化、联合生成状态与全局NDU控制已形成可执行的有限实现。** H3公开树通过612检查并保留2,506记录；99候选的P改善未通过原q门，接受数0；采样可行域和CE时间一致性推导已发布。R7真实Colab失败并释放，R8有限诊断177检查通过，新的真实导入定位源已发布。真实四自然模态联合训练、泛化收益与生产采用仍有实质缺口。
+**当前判断：encoder初始化、联合生成状态与全局NDU控制已形成可执行的有限实现。** 共享参数完整链、全局CE及保正支持采样取得有限资格；MNIST全部10,000输入的固定编辑平均CE上升但平均质量略降，旧q缺失和c_accept=0保留。Colab完整骨干首错已定位官方虚拟模块来源映射，18项有限绑定测试通过；完整checkpoint、真实四自然模态联合训练及生产采用仍有实质缺口。
 
 ## 一、主要结论与本轮实质结果
 
@@ -1387,3 +1387,82 @@ main再次读取仍为17568f4011b1947a3731dbc764689244b6ef0ac5，受保护。PR8
 
 
 Library实际配额拒绝后继续保存Git、ROG及已有本地工件；完整大型原件的保存位置与公开摘要范围分别记录。没有以每小时续研任务或空跑时长替代研究，也没有宣称全部目标或20小时实际持续研究已完成。
+
+## 十五、V5.6：共享参数、跨域编辑与实际采样律的进一步闭合
+
+本节追加到第一至十四节之后。旧协议、失败、负结果和当时pending状态保留历史原文；本节只以固定来源更新已取得的增量。V5.5基底为bbdfc9f7，完整当前概览见[研究状态页](CURRENT_RESEARCH_STATUS_20261220_ZH.md)。
+
+### 15.1 原NDU目标怎样进入同一训练与推理程序
+
+实施对象是带完成义务的联合生成过程。encoder建立初始状态；生成动力学、偏好形成与actor共同决定内容和反馈；控制器管理完成mask、剩余预算、已付费用/时长及最终提交。只有这些变量连同必要belief足以定义条件核时，才有对应Markov递推。一个latent摘要或四个质量分数不自动满足充分性。
+Merton提供状态—控制—风险—费用结构；它不把媒体变成金融头寸，也不允许混用rate的sqrt(a)扩散、exposure的a缩放与categorical动作概率。原连续控制、风险承诺与完成性推导继续保留自己的可积性、滤过和适用域。
+训练可以使用完整树、条件展开或采样梯度，部署则执行真实所选分支。规划、counterfactual、来源检查、失败、codec与STOP都计费；全树评价不能把实际做过的工作替换为更小的期望路由MAC。
+原仿射NDU是已落地子族，CE是另一明确profile，一般递归A仍需自己的聚合器、value/adjoint、物理核和偏好形成映射。λ是价值敏感性，不是物理μp；目标、θ/φ、批形、信息集、费用或随机接口改变必须重新绑定。[原仿射结果](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/4334f112020b7a75944df2f65aeb9f89c867a5f3/research/ndu_completion_20261219/affine_formation_portfolio_20261222/results) · [CE合同](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/f16e86955fd1c8f355ce3796a2f23cfd3638a774/research/ndu_completion_20261219/h3_completion_oracle_20261222/global_ce_contract)
+
+### 15.2 CE与一般递归桥接：实际完成了什么
+
+全局entropic CE固定完整折扣净回报，局部γ_t=γ₀β^t，随机持时逐公开receipt使用β^d；绝对折扣单位的等价实现可保留γ₀。固定局部γ通常改变全局目标，任意隐藏累计责任也不能靠“普通belief+一个γ”补足。
+新CE资格实际0：75案例、381检查通过，4,470政策行中4,448可行、22不可行；负最优未截零。完整政策库存继承旧H3，不把CE回放称为重新独立证明枚举全集。54项中心差分最大误差约2.4550e−11、执行前容差1e−8；Decimal100、γ邻点及联合费用反例是有限数值资格，不是全域区间误差界。[全部原记录](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/c484ddfa2aad3b4bf428aa17573b8f58817b6943/research/ndu_completion_20261219/h3_completion_oracle_20261222/global_ce_qualification/results)
+一般递归/共享桥接另实际8例、78严格检查通过。同特征共享政策的仿射值0而逐历史oracle为1；新非线性例为0对4/3。价值敏感性各2/3，而物理各半加权给出的1不足以表达真实价值差。[完整桥接](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/33558a107fd0fbd635f08b1ddf91d3d85705ec8a/research/ndu_completion_20261219/recursive_shared_policy_bridge_20261222/results_v1)
+完整共享梯度545/488；漏encoder得33/488，漏概率相关噪声归一化得68/61。隐式完整链与显式有理Dual一致。一整步4/3与两半步64/49不同，离散步不自动等于连续停止时间半群；driver正确扣费值1，末端再扣误得13/12。F5使用FTC端点差，不称独立数值quadrature。
+
+### 15.3 一个共享网络的更新，不能由节点oracle替代
+
+逐历史可拼接政策的有限oracle，与受同一共享θ/φ约束的政策族是不同问题。局部logit/KL编辑可能同时改变另一上下文、上游概率、encoder与续值；因此其点态改善不能自动转成网络的全局改进。
+对固定G≻0、J在整段w+τs上可完成且C²，若vᵀ∇²Jv≥−L||v||²_G，且||ĝ−∇J||_{G⁻¹}≤ε，积分Taylor与对偶范数给
+\[
+\Delta J\ge\hat g^\top s-\varepsilon\|s\|_G-\frac L2\|s\|_G^2.
+\]
+严格正下界支持该步严格改善；它不证明训练收敛、泛化或共享参数全局最优。真实encoder/state/概率/physical-noise/implicit续值/fee链必须保留，不能detach λ或将critic值MSE当导数误差。[推导与冻结源](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/7c43fba455eed82aef89ec0ace618a7420909800/research/ndu_completion_20261219/global_parameter_trust_step_20261222)
+唯一8例/93检查实际0，118条journal及14项工作计数保留。正例真增益与下界379/768；漏噪声而误设ε=0给383/768，超过真增益；漏encoder时真实下降−43/256而错误门给正值。过大步长、保守门拒绝真实改善、critic值准但导数错、付不起STOP等反例均保留。[全部结果](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/fab93b3e60eaafb7fd705dcebf53cc451b6258e0/research/ndu_completion_20261219/global_parameter_trust_step_20261222/results_v1)
+实模型所需统一L、ε与整段完成邻域尚未建立。六fit三个初始化内部J差均负、共享图像同预算CE三对负不因新定理改写；约13.0066%所计训练前向MAC节省也不证明墙钟加速。[六fit](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/5aebe1007d16f4c2f9273525c77e5c678f1c8a39/research/ndu_completion_20261219/direct_preference_conditioning_20261222/training_results) · [共享三fit](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/a14ceb11c2f26cedbab6d503b296e04e88a1a0e3/research/ndu_portfolio_risk_20261221/image_credit_shared_training_results_20261222)
+
+### 15.4 MNIST全量新域：风险效用增益与质量负项同时存在
+
+原99候选的P赢家−32未过q门，c_accept=0保留。旧训练域后验规则选到的−10/−8/−8，在本轮读结果前冻结；三个STEP600模型对官方MNIST测试集全部10,000条适配输入与c=0比较。没有重训、重选c或adopt；这是跨数据域评价，不能称原UCI分布的IID holdout。[原结果](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/66602ae2a50438d7295c1610259fef0c427a3da2/research/ndu_portfolio_risk_20261221/state_flag_edit_20261222/results) · [固定评价源](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/1bd6cd40ac4b806d381322673e2866a484a55ec1/research/ndu_portfolio_risk_20261221/state_flag_independent_validation_20261222)
+
+| seed | 平均P ΔCE5 | 平均ΔG | 平均Δ逻辑MAC |
+|---|---:|---:|---:|
+| 7103 | +0.0002492349823832749 | −0.0000023439291029576843 | −11.600606654564354 |
+| 8207 | +0.00024170605244376602 | −0.000001622011495523663 | −9.558960309168793 |
+| 9301 | +0.00029409441949363374 | −0.000002304109690708589 | −13.123619961412903 |
+| 同输入先平均三seed | +0.000261678484773558 | −0.0000020900167630635464 | −11.427728975048685 |
+
+回报R=G−5×10⁻⁶C、风险5未重选。先逐输入320叶求CE再平均；pooled平均种子指标，不重算种子混合律。风险溢价缩小与费用节省解释了CE改善；不证明方差、CVaR或任意风险指标下降。[原全部表](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/5ecbad9cef66a759f5ba276a24d049212247344b/research/ndu_portfolio_risk_20261221/state_flag_independent_validation_20261222/evaluation_v2/results_v1)
+导出H124aa与独立评分H12561实际0、stdout50/49B、stderr0双EOF。实际全树导出939批/960件、22,503,360,000返回Linear MAC；约−0.1486197708%是期望逻辑路由费用，不是实际跳过全树、墙钟、能耗或服务吞吐改善。
+7103/8207/9301各有8,295/8,050/8,194条G下降，pooled 8,219条。9301唯一负CE输入ID2003276、标签1，ΔCE5=−1.7059788304241152e−10；不按打印精度删除，也未经高精度重评就判为舍入。
+独立保存值复核实际1,958检查通过、264条表逐字段一致，一次NPZ、0forward/评分/更新；它核保存指标自洽，不是第二次独立叶评分。全部60个完整类别配对行也是平均CE增、平均G降，不能写所有质量改善。[独立复核](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/f8f89e313fa0fdaa76d245bbad00a99cad893e17/research/ndu_portfolio_risk_20261221/state_flag_independent_validation_20261222/evaluation_v2/saved_score_review_v1)
+7103 edited q52三个整批共96输入缺失，主要总体及类别指标为null，pooled同样不完整。后继单独定位实际读取9,600节点、找到20坏节点，仅对应2004327/2007695/2009294：均j9/action I、概率约4.9e−17至1.1e−16被原F64 CDF吞掉。96缺失中93不是自身触发；原mask/null不改。该定位实际0、170项核对通过、三次原NPZ解码，0模型/评分/compiler/RNG；旧guard在第四段counts生成前拒绝，不能把未生成counts或终端q补成零。[全部定位与原数组](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/f38bbe57dec146bbc9bfe473cefdaa7ff3dd26ca/research/ndu_completion_20261219/mnist_q_failure_localization_results_20261222)
+
+### 15.5 从精确中点到保正支持：修复可行性须支付偏差与成本
+
+旧精确中点资格6,337检查实际通过，保留93个正P*零q节点，其中7个在Q52。P*是给定binary64的精确有理归一化，不自动等于原P、旧浮点CDF或其他批形程序。精确ceil/floor消除了构造舍入，有限格点仍可丢正支持；小TV不保证重要性权重可用。[原精确中点结果](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/ea7b5779c64319da8a261d158bdffc1d381bd18b/research/ndu_portfolio_risk_20261221/exact_midpoint_20261222/results)
+新方法为K个正权重各预留1格，再用R=Q−K格的精确中点：n_i=1_{p_i>0}+m_i(P*,R)，q_i+=n_i/Q。K>Q拒绝，K=Q为正支持均匀；K<Q时q+≥(1−K/Q)P*、TV≤K/Q。原零权重不激活，上游已下溢的理想正概率不能由组件恢复。[新理论/组件](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/0b996bf016032dab4fb488fef1679d7703190d93/research/ndu_completion_20261219/positive_support_midpoint_20261222/source) · [独立复核](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/24f900a091ac7ffef3c7e75bb21ad10a6c1181bb/research/ndu_completion_20261219/positive_support_midpoint_20261222)
+完整路径须同公共历史、同状态/费用/停止核，并在所有有关历史成立局部界；10/3/10/3接口才有条件给TV≤min(1,26/Q)，不继承旧11/Q。共享随机坐标、LHS全batch及任意F64批程序不能用单lane边际代替联合核证明。
+支持保持允许在正确被积项、完整权重与可积性成立时换测度，但不能对阶梯counts反传当∇P*。递归λ/P还需真实value/adjoint；critic乘积/比率偏差及无偏指数矩取log后的偏差不自动消失。
+bbdfc9冻结后唯一资格实际H1a2a2b3d9ae-d253-12aca成功0，64/0B双EOF、durable/confirmed；315案例/4,548检查/4,863记录全过，21工作计数等于PLAN、首末身份一致、0模型/RNG。RESULT6089B、SHA cda64c8b505faf257ac24d14208a92c6a6f85d93c6d023430d8b1676b698470b；4863原日志无损压缩保存，全部正负记录已发布。[实际资格](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/08190f03690f4d11077ca7d397142159d42157f5/research/ndu_completion_20261219/positive_support_midpoint_20261222/results_v1) · [固定资格源](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/bbdfc9f7ef086c02c5c8c3ac2a090397e0539082/research/ndu_completion_20261219/positive_support_midpoint_20261222)
+支持修复可能使TV更大：(15/16,1/16)、Q4，新(3,1)的TV3/16高于旧(4,0)的1/16。只有共同有界净回报才能从路径TV推出对应CE界；新增编译、RNG、缓存、失败、时长还要入费用或条件核。该资格未重评MNIST、未追认旧c、未运行HIA或真实路径。
+
+### 15.6 完整骨干的最新真实失败及后继边界
+
+R7没有具体module/path的历史不回填。R8真实定位sitecustomize来源拒绝但未得正文/完整symlink链；R9在解释器/etc/alternatives中间节点门失败，也未推出后续target。二者provider失败与正常release已有独立实际回执。[R7](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/482c77a989dfa9370f7d8bb969303f37c59b9ba6/research/ndu_completion_20261219/omni_fulltext_r7_model_results_20261222) · [R8](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/e04ecb6ccf350ac3a31b22fd249052db287751e9/research/ndu_completion_20261219/omni_imports_diagnostic_r8_20261222/results) · [R9](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/bb48bbb544ebfd4a2eddfea8dc5afa2f84e89ae9/research/ndu_completion_20261219/omni_startup_role_diagnostic_r9_20261222/results_v1)
+V3角色观察器仅build、未分配。no-site科学worker采用-I -S -B与新pycache、显式固定wheel路径；provider bootstrap/安装器仍各有原启动边界。whole-wheel/RECORD、已加载来源、ABI、模型完整性和资源门不放松。[冻结no-site](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/3f9500c32c5a3d5fa0a1924280291450c562d122/research/ndu_completion_20261219/omni_full_checkpoint_text_nosite_20261222) · [V3](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/18dac3c7a2522b978257ed0b30aa4eb3513074fc/research/ndu_completion_20261219/omni_startup_role_diagnostic_r10_20261222)
+固定3f9500c payload176,221B已核53角色/45capsule/8资产；真实job9d0cf1fa-4af5-44e0-bb90-1bd826a1db6c为failed/1。3artifact与双流verified回收，198普通成员/24,598,940B完整核验；release H1a2a2ac772f实际0、phase=released。
+根首次manifest前缀错误保留；按真实evidence前缀核原件后只读复核0，没有重跑科学。本次保存rejection定位torch.ops的虚拟__file__="_ops.py"被resolve为cwd下缺失文件，不能回填旧R7原因。imports_closure未通过，ABI/模型构造/checkpoint/文本未到；actual_requests/actual_backbone_forwards保持null，pre_ready自有计数0，已有3次RapidFuzz native检查。worker164.975201981s、owned science168.710641081s、含归档189.579421317s分别计时，均不是模型延迟。两个严格虚拟别名修复已通过18项合成绑定测试（3接受、15拒绝），H1a2a2c10efc实际0、437/0B双EOF；7输入和解释器首末相同，0Torch/模型。测试只提取两个方法、以披露的fixture验证绑定，不替代完整真实closure或ABI；其他来源门保持。[原测试结果](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/a6d9e140ff16a1bca18e60a4daa5c40cb1ae652a/research/ndu_completion_20261219/omni_virtual_module_repair_20261222/results_v2)。
+完整checkpoint→READY→真实文本输出尚未完成，图像/语音codec及原生视频也有独立缺口。当前Omni原始支持文本/图像/音频，第一个文本闭环只能作为增量；真实四自然模态目标未完成。后继继续官方Colab/Kaggle、唯一任务、原身份观察UNKNOWN、完整费用与正常释放。
+
+### 15.7 main新原语与HIA：代码能力、实测和生产分别验收
+
+固定main17568f→d7b8b有9提交、56变更blob（52新/4改/0删），完整树证明仅bellman crate与joint实验变化，整个research子树不变；16关键文本全文阅读不等于56件全语义或全仓重跑。
+不可变联合模型保留(outcome,next_state)配对，用count/N而非Q32投影计算正eta熵型估计；1–64动作整表共享deadline/cancel，任一失败全拒绝。仍synthetic=true/DENY_ALL，numerical/population error bound均None；结构工作数不是MAC、实测延迟或生产权限。[原生映射](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/codex-rs/hepta-bellman-operator/NATIVE_MAPPING.md)
+一阶段四原子本地实验N512的joint root CE均值−0.16192054、oracle−0.16095965、marginal−0.20995171、risk-neutral−0.24022901；后两者均低于STOP−0.2。近阈值错误率仍44.63%/38.43%。工程预跑与冻结fallback同种子同产物，不是额外独立重复。[完整结果](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/cloud/RESULTS.md)
+该实验Colab CPU job仍unknown/unavailable，无终态或释放确认；本地成功、65/65测试与Clippy分别有自己的范围。主线MP1 adapter明确未实现，本分支也未据新Rust原语完成生产四模态接线。[云收据](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/cloud/platform_receipt.json) · [接线合同](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/INTEGRATION_ZH.md)
+原HIA有号整数、原始F64转换与保存点严格动作资格只覆盖固定profile。完整记录路径相对guarded NumPy快10.1231%，但比direct F64慢16.5656%、static T慢44.9784%；没有全模型或无记录部署加速结论。main Q30另有402+28,672原生验证与unsupported边界，不能补成我方selector UNKNOWN终态。[原HIA范围](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bbdfc9f7ef086c02c5c8c3ac2a090397e0539082/research/ndu_completion_20261219/OUTPUT_PORTFOLIO_AUDIT_ZH.md) · [Q30](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/17568f4011b1947a3731dbc764689244b6ef0ac5/tools/hcsn/hia_q30_boundary_20261222)
+
+### 15.8 工程门与真正的剩余出口
+
+固定Codespell2.4.3复现原876发现；31精确artifact、10冻结capsule与28合法术语只在明确路径处理，正文继续扫描，科学原件不改。新10回归和18,856文件/166批扫描实际0，22,661输入/415,961,057B身份不变，stderr原warning保留。[策略](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dbdba9f5b9399a22e2ab96a4b247772c7b5d0232/scripts/CODESPELL_POLICY.md) · [实际结果](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/2ec6e188ffa8a3262544cd9494ad4fb62ddbbc1f/research/ndu_completion_20261219/codespell_guard_results_20261222)
+后继clen只加新no-site exact路径作用域；blob-size只新增2不可变归档条目、阈值不变。没有目录豁免，也没有将本地成功当远端CI全绿。[clen](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/24f900a091ac7ffef3c7e75bb21ad10a6c1181bb/scripts/codespell_terms.json) · [blob条目](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/63d4859952a9539040afb3226b92f40413b4f639/.github/blob-size-allowlist.txt)
+固定3f/5ec CI保存cancelled/queued/skipped；5ec cargo-deny内部step failure的具体日志仍不可得，根因未知。architecture required因上游cancelled未满足success失败；未放宽门、修改依赖或宣布merge，后继head需自身真实required终态。
+下一验收按实质问题推进：共享θ完整链与可信L/ε/完成域；q+在实际模型同历史核下的支持/误差/完整成本；真实backbone/codec输出；owner执行确认、HIA采用与回滚；同任务、信息、总预算和风险定义的未曝光评价。已观察MNIST不能再充作后继调参的未曝光数据。
+Git固定来源与ROG原件保留，Library配额失败不写成已保存；没有automations、空等研究计时或“全部阻碍/20小时完成”声明。有限数学、保存值复核、真实模型与生产发布仍分别验收。
