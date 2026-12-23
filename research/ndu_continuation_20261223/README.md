@@ -1,0 +1,134 @@
+# Global NDU control of a forward joint-output process
+
+This research package connects the proposed Hepta Neuron multimodal generation
+framework to a concrete remaining problem: learning observable continuation
+values that improve generated content enough to pay for the controller.
+
+## Reading order
+
+| File | Purpose |
+| --- | --- |
+| [FRAMEWORK_ZH.md](FRAMEWORK_ZH.md) | Encoder initial conditions, neuron dynamics, recursive NDU, physical portfolio actions, conditional Merton solutions, training and inference |
+| [AUDIT_ZH.md](AUDIT_ZH.md) | Full main-tree inventory and focused implementation/evidence audit, with exact main/research snapshots |
+| [RESULTS_ZH.md](RESULTS_ZH.md) | Original and new negative/positive results, sample-versus-expectation distinction, HIA execution and remaining acceptance conditions |
+| [METHOD.md](METHOD.md) | Frozen-generator continuation fitting, split discipline, single-path execution and cost accounting |
+| [PUBLICATION.json](PUBLICATION.json) | Immutable source and evidence publication identities |
+| [confirmation/README_ZH.md](confirmation/README_ZH.md) | Predeclared evaluation on the previously unused official Optdigits partition |
+| [hia_gate/README.md](hia_gate/README.md) | Direct HIA build, scoped machine verification and native-controlled generation |
+
+## Evidence and version boundaries
+
+The audited main commit is `17568f4011b1947a3731dbc764689244b6ef0ac5`.
+Inventorying all 18,322 Git leaf paths is distinct from proving every file
+correct. The audit follows the relevant encoder, neuron, NDU, Bellman,
+generation, budget and native execution chains.
+
+| Study | Frozen source commit | Retained output |
+| --- | --- | --- |
+| V1 additive continuation | `9b0495cb42b13068b5ff451d719f952c32cf27d3` | `evidence/v1/` |
+| V2 token-conditioned continuation | `d215b4eb4595fc53379b8e3577704c262d8c8871` | `evidence/v2/` |
+| Official-partition confirmation | `3de1a0a869b6bd33c0764e4bb5235728eaee7a37` | `evidence/confirmation/`; full independent audit in `independent_audit/` |
+
+Each original experiment ZIP is immutable. Later analysis and corrected
+formatting are stored separately. Source seals bind exact bytes and executed
+call order; public chronology is recorded separately rather than inferred
+from a filename or self-authored timestamp.
+
+The prototype generates a digit token and an 8×8 image using fixed, trained
+generators. The full proposed model additionally requires meaningful natural
+text/audio/image/video generation, Hepta Neuron dynamics inside the generator,
+general recursive NDU training, quality constraints and measured device costs.
+
+## Reproduce the existing V1/V2 analyses
+
+Obtain and hash-check the original joint-digits archive documented in
+[evidence/audit/README.md](evidence/audit/README.md). The commands below use its
+extracted `hepta-ndu-joint-20261220` directory as `/path/to/old_bundle`.
+
+From the repository root:
+
+```bash
+python3 research/ndu_continuation_20261223/analyze_results.py \
+  --input-bundle /path/to/old_bundle \
+  --output /path/to/v1_analysis
+
+python3 research/ndu_continuation_20261223/analyze_results.py \
+  --input-bundle /path/to/old_bundle \
+  --source-ref d215b4eb4595fc53379b8e3577704c262d8c8871 \
+  --artifact research/ndu_continuation_20261223/evidence/v2/continuation_results.zip \
+  --receipt research/ndu_continuation_20261223/evidence/v2/public_execution_receipt.json \
+  --output /path/to/v2_analysis
+
+python3 research/ndu_continuation_20261223/diagnose_sampling_noise.py \
+  --input-bundle /path/to/old_bundle \
+  --output /path/to/sampling_noise_diagnostic.json
+```
+
+These programs require NumPy; plot generation also requires Matplotlib.
+They read experiment source at the specified Git object. They do not fit a
+new head, select a new policy, or replace retained samples. Environment
+versions and numerical tolerances are recorded in the evidence.
+
+## Audit the collected confirmation archive
+
+From the repository root, these commands check the exact public archives, all
+3,823 inputs, all 22,938 actual paths and the original 5,000 bootstrap draws:
+
+```bash
+python3 research/ndu_continuation_20261223/confirmation/analyze_confirmation.py \
+  --archive research/ndu_continuation_20261223/evidence/confirmation/confirmation_results.zip \
+  --receipt research/ndu_continuation_20261223/evidence/confirmation/public_execution_receipt.json \
+  --receipt-sha256-path archive_sha256 \
+  --v2-archive research/ndu_continuation_20261223/evidence/v2/continuation_results.zip \
+  --extract-dir /path/to/new_confirmation_extract \
+  --output-dir /path/to/new_confirmation_audit
+```
+
+The paired expected utility difference is +0.007130631457, with an image-row
+95% bootstrap interval [0.006478274156, 0.007825992985]. This is the same
+benchmark with previously unused official images and three fixed generators.
+The original implementation took about 6.33 times as long as static T, despite
+lower mean registered MACs. The separate inference benchmark addresses that
+implementation cost; its results cannot change the frozen confirmation.
+
+The initial stricter score check failed; its record and the complete numerical
+diagnosis are retained. The final audit uses the existing native cross-version
+profile, with exact equality required for discrete actions and integer costs.
+See [CHECKER_USAGE_ZH.md](confirmation/CHECKER_USAGE_ZH.md) for the precise
+numerical checks and their limits.
+
+## Replay a collected confirmation archive
+
+The complete confirmation ZIP includes the frozen implementation, required
+old data/checkpoints, sealed V2 selection, original official ZIP, generated
+inputs, per-input expectations, actual output paths, bootstrap values and a
+file manifest. Check the published archive identity before extracting it to
+an empty directory. Its layout supports replay without new data downloads:
+
+```bash
+python3 /path/to/confirmation_archive/source/confirmation/confirmation.py \
+  --bundle /path/to/confirmation_archive/old_bundle \
+  --policies-dir /path/to/confirmation_archive/v2_selection \
+  --official-zip /path/to/confirmation_archive/official/optical_recognition_handwritten_digits.zip \
+  --output /path/to/new_confirmation_run
+```
+
+The output directory must not already exist. The source relation check runs
+before the new partition is parsed. The replay retains all rows and fixed
+policies; it does not turn the evaluation partition into training data.
+Runtime measurements and archive bytes can differ across executions, while
+input identity, model identity and declared numerical checks remain explicit.
+
+## Execution checks
+
+Six V2 mechanism tests, seven confirmation mechanism tests and five
+independent-checker synthetic tests cover the
+nontrivial training split, continuation target, action/cost and data-alignment
+contracts. Independent artifact analyses additionally check real generated
+outputs, source/policy identities and complete path ledgers. HIA proof and
+native execution have their own scoped records under `hia_gate/`.
+
+This package changes research Python/HIA and evidence files. No production
+Rust path was edited. `just fmt` was attempted in the repository environment;
+the `just` executable was unavailable. A full Rust regression run is not
+represented as having completed.
