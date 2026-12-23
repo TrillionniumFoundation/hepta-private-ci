@@ -7,6 +7,8 @@ SOURCE_FREEZE.json 的 files 绑定 collector、Owner、此协议与旧实际 RU
 
 主科学 wait 300s；Owner 单独最多5s leader wait、5s adopted ECHILD。上游 H wholejob360s、CPU100%、2GiB、nice10，OMP/MKL/OpenBLAS 线程均1。时间不是全部文件I/O的绝对上限，也不承诺任意逃组进程可回收。超时、子退出非0、任何日志/身份/收尾缺口均失败，未知结果只观察原身份。
 
-事件日志异常只锁存，不阻断 owned cleanup。保留 leader WNOWAIT 身份后仅处理自有 group，保存实际 Popen.wait、stdout/stderr、events，最终要求 ECHILD 且 observed=[]。最后不再创建子进程。首末 runtime/source 字节一致；完整核52/147、20/8、24profile/528张量、4例/64实际路径及34科学payload的 manifest、无FAILED文件。
+事件日志异常只锁存，不阻断 owned cleanup。保留 leader WNOWAIT 身份后仅处理自有 group，保存实际 Popen.wait、stdout/stderr、events，最终要求 ECHILD 且 observed=[]。最后不再创建子进程。首末 runtime/source 字节一致；完整核52/147、20/8、24profile/528张量、4例/64实际路径及35科学payload的 manifest、无FAILED文件。
 
 RESULT 不自称已观察外层自己的退出。另收上游实际 H terminal（0、未超时、complete/durable/terminal confirmed）及完整 EOF，才称这一次资格完成。首次失败原件保留，不修改容差自动补跑。新训练方案随后独立预注册，不能把本资格的完整树诊断费用算作训练或部署费用。
+
+V2 额外核对 common_kernel_checks.jsonl 的 24 条完整记录：每条固定 141 节点、精确质量1、未归一化叶权重、原有 law 容差通过；完整 inner 为35payload。其余528梯度阈值、Owner、runtime、300秒等待及首失败收尾语义不变。该参考树不是任意有限batch程序的精确law。

@@ -92,15 +92,20 @@ def validate_inner(inner, before, publication):
     require(means == result["means"] and len(means["cases"]) == 24
             and means["gradient_tensor_comparisons"] == len(checks) == 528
             and all(x["passed"] for x in checks), "Full-gradient scope differs")
+    kernels = [json.loads(line) for line in (inner / "common_kernel_checks.jsonl").read_text().splitlines()]
+    require(len(kernels) == before["plan"]["common_kernel_records"] == 24
+            and all(x["exact_common_mass"] == {"numerator": 1, "denominator": 1}
+                    and x["coherent_with_existing_law_tolerance"] and x["zero_leaf_renormalization"]
+                    and x["kernel_nodes"] == 141 for x in kernels), "Common-prefix finite-tree reference differs")
     sampling = json.loads((inner / "SAMPLING.json").read_text())
     require(sampling == result["sampling"] and len(sampling) == 4
             and sum(x["selected_paths"] for x in sampling) == 64
             and all(x["rollout_fields_and_rows_equal"] for x in sampling), "Actual replay scope differs")
-    names = {"FRACTION.json", "BOUNDARIES.json", "MEANS.json", "SAMPLING.json", "gradient_checks.jsonl", "RESULT.json"}
+    names = {"FRACTION.json", "BOUNDARIES.json", "MEANS.json", "SAMPLING.json", "gradient_checks.jsonl", "common_kernel_checks.jsonl", "RESULT.json"}
     names |= {f"{s}_{i}_beta{b}_{p}.npz" for s in ("initial", "step600") for i in (357, 8)
               for b in (0, 1, 5) for p in ("ideal_p", "midpoint_q_integrand")}
     names |= {f"sampling_{s}_{p}.npz" for s in ("initial", "step600") for p in ("iid_grid", "lhs_grid")}
-    require(len(names) == 34 and {p.name for p in inner.iterdir()} == names|{"MANIFEST.json"},
+    require(len(names) == 35 and {p.name for p in inner.iterdir()} == names|{"MANIFEST.json"},
             "Scientific artifact/failure inventory differs")
     manifest = json.loads((inner / "MANIFEST.json").read_text())
     actual = {name: identity(inner/name) for name in sorted(names)}
