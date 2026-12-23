@@ -46,14 +46,18 @@ fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
 
-pub(super) struct CurrentView(pub(super) Mutex<Option<(PathBuf, RegistrySnapshotReceipt, Digest32)>>);
+pub(super) struct CurrentView(
+    pub(super) Mutex<Option<(PathBuf, RegistrySnapshotReceipt, Digest32)>>,
+);
 
 impl CurrentCognitiveRegistry for CurrentView {
     fn current(&self) -> Result<VerifiedCurrentRegistryViewV1, String> {
         let current = self.0.lock().expect("fixture CURRENT");
         let (path, receipt, predecessor) = current.as_ref().ok_or("CURRENT withdrawn")?;
         verified_fixture_current_view(
-            File::open(path).map_err(|error| error.to_string())?, *receipt, *predecessor,
+            File::open(path).map_err(|error| error.to_string())?,
+            *receipt,
+            *predecessor,
         )
     }
 }
@@ -72,7 +76,10 @@ impl RankFixture {
         assert_eq!(items.len(), raw_targets.len());
         let directory = tempfile::tempdir().expect("actual artifact directory");
         let sensor = cognitive_sensor_id("lemon").expect("original query encoder");
-        let actions: Vec<_> = items.iter().map(|item| cognitive_action_id(item).expect("original action encoder")).collect();
+        let actions: Vec<_> = items
+            .iter()
+            .map(|item| cognitive_action_id(item).expect("original action encoder"))
+            .collect();
         let model = fit_tabular_operator_strict_v2(TabularOperatorPlanV1 {
             artifact_id: id("memory-value-fixture"),
             producer_id: id("memory-value-trainer"),
@@ -84,17 +91,23 @@ impl RankFixture {
             minimum_samples_per_cell: 2,
             sensor_ids: vec![sensor.clone()],
             action_ids: actions.clone(),
-            samples: actions.iter().zip(raw_targets).enumerate().flat_map(|(index, (action, target))| {
-                let sensor = sensor.clone();
-                [0, 1].map(move |replicate| TabularOperatorSampleV1 {
-                    sample_id: id(&format!("sample-{index}-{replicate}")),
-                    sensor_id: sensor.clone(),
-                    action_id: action.clone(),
-                    target: FixedQ32::from_raw(*target),
-                    evidence_digest: digest(&format!("sample-evidence-{index}-{replicate}")),
+            samples: actions
+                .iter()
+                .zip(raw_targets)
+                .enumerate()
+                .flat_map(|(index, (action, target))| {
+                    let sensor = sensor.clone();
+                    [0, 1].map(move |replicate| TabularOperatorSampleV1 {
+                        sample_id: id(&format!("sample-{index}-{replicate}")),
+                        sensor_id: sensor.clone(),
+                        action_id: action.clone(),
+                        target: FixedQ32::from_raw(*target),
+                        evidence_digest: digest(&format!("sample-evidence-{index}-{replicate}")),
+                    })
                 })
-            }).collect(),
-        }).expect("fit original Bellman model");
+                .collect(),
+        })
+        .expect("fit original Bellman model");
         let bytes = encode_tabular_payload_v1(&model).expect("original payload encoding");
         let pin = TabularPayloadPinV1 {
             payload_digest: Digest32::of_bytes(&bytes),
@@ -118,43 +131,74 @@ impl RankFixture {
             encoded_size_bytes: u64::try_from(bytes.len()).expect("payload length"),
         };
         let mut registry = ArtifactRegistry::new();
-        registry.append(ArtifactEvent::Register {
-            event_id: id("register-memory-value"), manifest: manifest.clone(),
-        }).expect("actual registry registration");
+        registry
+            .append(ArtifactEvent::Register {
+                event_id: id("register-memory-value"),
+                manifest: manifest.clone(),
+            })
+            .expect("actual registry registration");
         let payload = directory.path().join("payload");
         write_candidate_payload(
             CreateOnlyArtifactFile::create(&payload).expect("create payload"),
-            &registry, &manifest.artifact_id, &bytes,
-        ).expect("persist original payload");
+            &registry,
+            &manifest.artifact_id,
+            &bytes,
+        )
+        .expect("persist original payload");
         let snapshot = directory.path().join("snapshot");
         let receipt = write_registry_snapshot(
             CreateOnlyArtifactFile::create(&snapshot).expect("create snapshot"),
-            &registry, digest("fixture-host-binding"),
-        ).expect("persist original registry");
-        let current = Arc::new(CurrentView(Mutex::new(Some((snapshot.clone(), receipt, Digest32::ZERO)))));
-        let ranker = Arc::new(PinnedCognitiveRanker::load(
-            owner, /*body_generation*/ 1,
-            File::open(snapshot).expect("open original snapshot"),
-            File::open(payload).expect("open original payload"),
-            PinnedCandidateSpec { registry_receipt: receipt, manifest },
-            pin.clone(), current.clone(),
-        ).expect("original loader verifies exact pin and signed CURRENT"));
-        Self { directory, registry, current, ranker, model, pin }
+            &registry,
+            digest("fixture-host-binding"),
+        )
+        .expect("persist original registry");
+        let current = Arc::new(CurrentView(Mutex::new(Some((
+            snapshot.clone(),
+            receipt,
+            Digest32::ZERO,
+        )))));
+        let ranker = Arc::new(
+            PinnedCognitiveRanker::load(
+                owner,
+                /*body_generation*/ 1,
+                File::open(snapshot).expect("open original snapshot"),
+                File::open(payload).expect("open original payload"),
+                PinnedCandidateSpec {
+                    registry_receipt: receipt,
+                    manifest,
+                },
+                pin.clone(),
+                current.clone(),
+            )
+            .expect("original loader verifies exact pin and signed CURRENT"),
+        );
+        Self {
+            directory,
+            registry,
+            current,
+            ranker,
+            model,
+            pin,
+        }
     }
 
     pub(super) fn revoke(&mut self) {
         let predecessor = self.registry.snapshot().head_digest;
-        self.registry.append(ArtifactEvent::Revoke(StateChange {
-            event_id: id("revoke-memory-value"),
-            artifact_id: self.model.artifact_id.clone(),
-            evaluator_id: id("fixture-independent-evaluator"),
-            reason_digest: digest("withdrawn"),
-        })).expect("actual artifact revocation");
+        self.registry
+            .append(ArtifactEvent::Revoke(StateChange {
+                event_id: id("revoke-memory-value"),
+                artifact_id: self.model.artifact_id.clone(),
+                evaluator_id: id("fixture-independent-evaluator"),
+                reason_digest: digest("withdrawn"),
+            }))
+            .expect("actual artifact revocation");
         let snapshot = self.directory.path().join("revoked-snapshot");
         let receipt = write_registry_snapshot(
             CreateOnlyArtifactFile::create(&snapshot).expect("create revoked snapshot"),
-            &self.registry, digest("fixture-host-binding"),
-        ).expect("persist revoked registry");
+            &self.registry,
+            digest("fixture-host-binding"),
+        )
+        .expect("persist revoked registry");
         *self.current.0.lock().expect("current fixture") = Some((snapshot, receipt, predecessor));
     }
 }
