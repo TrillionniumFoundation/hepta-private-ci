@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.ndu.natural-phase-independent-runner-source-review.v1",
+  "reviewer": "/root/ndu_portfolio_theory",
+  "files": {
+    "source_bootstrap.py": {
+      "bytes": 5948,
+      "sha256": "d2c9343068b309fe620b698eab1d10a1ef33cb5ef83f3ee31d21238064cecfe4"
+    },
+    "run_worker.py": {
+      "bytes": 12676,
+      "sha256": "f6e4c5eab2e8090b0318b72c1a683664b93b02a32547f1438b99ffdc58f59e8c"
+    },
+    "build_candidate.py": {
+      "bytes": 6352,
+      "sha256": "e63034cfd31b2f5117460e08603a398f04586f537320d61d3c53c088245db880"
+    },
+    "model_bridge.py": {
+      "bytes": 9936,
+      "sha256": "af7bae61a46344f54606789db6d7ccc3433416bc6a912a514eecd5d5ff6f7b1f"
+    },
+    "bank_input.py": {
+      "bytes": 5337,
+      "sha256": "acd3643b38d58f0e63c1096e261e32daf526a2edeacf82cb245c2c6a25d5efdd"
+    },
+    "output_store.py": {
+      "bytes": 3159,
+      "sha256": "533ff069dc6d2c7209c9a859ce28ae90daf2bbbb71c1655627f145fdbdc7bd18"
+    },
+    "tree_records.py": {
+      "bytes": 4846,
+      "sha256": "a76da8f7f619012b0fc3df168e660fa1cc2ba7e11cf27bc6464045ba6208b3f9"
+    }
+  },
+  "upstream_tree_sha256": "ebd7b5d8df3e2daac3e181d63a7bb745ea4aa40d35597388a81890daf4025179",
+  "static_review_passed": true,
+  "candidate_imported": false,
+  "natural_bank_read": false,
+  "pilot_or_training_or_evaluation_executed": false,
+  "reviewed_driver_files": [
+    "source_bootstrap.py",
+    "run_worker.py",
+    "build_candidate.py"
+  ],
+  "supporting_interfaces": [
+    "model_bridge.py",
+    "bank_input.py",
+    "output_store.py",
+    "tree_records.py",
+    "pinned upstream neural_media_tree.py"
+  ],
+  "findings": {
+    "split_order": "Bank constructor opens only its manifest. load(train) filters the split before payload opens. All four proposal/actual-interval/gate decisions precede load(eval).",
+    "checkpoint_retention": "Initial checkpoint and all four proposals are saved. Four complete active gradients are persisted before projection or clone can fail. Rejected proposals remain in evidence.",
+    "selection": "Rejection leaves retained model and old interval unchanged; subsequent gradients use that retained model. Evaluation begins after all four training-only decisions and does not select a checkpoint.",
+    "work": "Seven complete batches of eight contexts give 56 trees, 4256 head emissions/decodes, 504 policy calls and 4088 exact leaf scores under the pinned upstream tree contract.",
+    "normalization": "Each complete tree has total integer count 1024; the eight-context mixture has count 8192. metrics uses count/8192 and therefore reports mixture expectations, not an unnormalized sum.",
+    "pilot": "Pilot uses train only, performs no optimizer update, checks exact before/after parameter words, and records the complete gradient, one clone roundtrip and one actual training batch.",
+    "resources": "Externally bound source closure <=512 KiB; actual Linux cgroup v2 4 GiB / one CPU; narrowed affinity; fresh private output; 576-second cooperative budget and finalization reserve.",
+    "failure_prefix": "Partial actual tree, input accesses, completed raw files and failure report are retained. Completed-file manifest explicitly does not replace collecting any unfinished raw file after a hard kill.",
+    "parameter_chain": "Complete registered base plus optional 24 phase parameters are checked; clone and checkpoint restore preserve all raw F32 words. Fixed-body parameters are excluded from gradients/updates while hidden gradients remain.",
+    "scope_limits": "Phase insertion changes the initial forward law relative to plain. Additional phase compute is excluded from the old output fee and requires separate actual wall/RHS reporting."
+  },
+  "disposition": "GO for continued static protocol/qualification preparation only. No pilot, training or evaluation execution is authorized by this review.",
+  "remaining": [
+    "Independent retained VJP audit",
+    "Actual Torch qualification",
+    "Root source/environment/resource GO",
+    "Complete private raw failure/output directory collection"
+  ]
+}

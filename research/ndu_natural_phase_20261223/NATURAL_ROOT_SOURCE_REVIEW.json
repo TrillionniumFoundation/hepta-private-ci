@@ -1,0 +1,106 @@
+{
+  "created_utc": "2026-12-23T10:46:24.410670+00:00",
+  "files": {
+    "PILOT_PROTOCOL_DRAFT.json": {
+      "bytes": 4113,
+      "sha256": "883d13c8f6e3ce96066a9c66311b4d8df09ffa7bf13d9fd530653362c12c2cf4"
+    },
+    "SOURCE_AUDIT_AND_DESIGN_ZH.md": {
+      "bytes": 9467,
+      "sha256": "64beb0ff9a443f6f276e97d23acbb4b4dddaed6f17af6f413ed6f3b2ffc85ee2"
+    },
+    "STATIC_RESOURCE_ESTIMATE.json": {
+      "bytes": 2879,
+      "sha256": "fb0041730d2e0032cf0e26d4a1531e9ae73c58eeedac9be15fa203d8daf9cf50"
+    },
+    "TRAINING_PROTOCOL_DRAFT.json": {
+      "bytes": 8861,
+      "sha256": "f06f51c9e1951b0966ce07bf1d4f5cf0a72a4cb1f7dcdad4e5ede47e760a92d5"
+    },
+    "UPSTREAM_SOURCES.json": {
+      "bytes": 5001,
+      "sha256": "829078a6c97b1ab1b9b0afea382a7ed9209b84a121a360d0944f375c790d1082"
+    },
+    "bank_input.py": {
+      "bytes": 5337,
+      "sha256": "acd3643b38d58f0e63c1096e261e32daf526a2edeacf82cb245c2c6a25d5efdd"
+    },
+    "build_candidate.py": {
+      "bytes": 6535,
+      "sha256": "67cbf2568e28e409d7983133b190dd1659235380229a2cd8a133ba04961d8c70"
+    },
+    "model_bridge.py": {
+      "bytes": 9936,
+      "sha256": "af7bae61a46344f54606789db6d7ccc3433416bc6a912a514eecd5d5ff6f7b1f"
+    },
+    "output_store.py": {
+      "bytes": 3159,
+      "sha256": "533ff069dc6d2c7209c9a859ce28ae90daf2bbbb71c1655627f145fdbdc7bd18"
+    },
+    "qualify_candidate.py": {
+      "bytes": 11149,
+      "sha256": "58dfaea9fcced5a353aa8c68170ef75b73154147f7bea707aaf94038a63a1972"
+    },
+    "run_worker.py": {
+      "bytes": 12676,
+      "sha256": "f6e4c5eab2e8090b0318b72c1a683664b93b02a32547f1438b99ffdc58f59e8c"
+    },
+    "source_bootstrap.py": {
+      "bytes": 6637,
+      "sha256": "756ede0a8b91c1bd61a0be31dedac5561fd23ed63a2537e46ba37ea6b8c59d09"
+    },
+    "tree_records.py": {
+      "bytes": 4846,
+      "sha256": "a76da8f7f619012b0fc3df168e660fa1cc2ba7e11cf27bc6464045ba6208b3f9"
+    }
+  },
+  "historical_receipts": {
+    "current_mock_receipt": "evidence/CANDIDATE_QUALIFICATION_V3.json",
+    "earlier_mock_receipts": [
+      "evidence/CANDIDATE_QUALIFICATION.json",
+      "evidence/CANDIDATE_QUALIFICATION_V2.json"
+    ],
+    "earlier_source_binding": "Earlier receipts preserve checks of the identities they explicitly list; they do not claim to qualify the current final bootstrap/builder bytes.",
+    "peer_binding_note": "Peer runner/control-flow review binds pre-overlay source_bootstrap d2c93430 and builder e63034cf. Root subsequently reviewed final bootstrap 756ede0a and builder 67cbf256 including explicit overlay activation and actual imported-module identities. Worker and the four previously published core modules are unchanged.",
+    "peer_receipt": "RUNNER_SOURCE_PEER_REVIEW.json"
+  },
+  "natural_bank_payloads_read_by_review": false,
+  "passed": true,
+  "public_disclosure_scope": "Generic code, protocols and separately reviewed aggregate receipts only; private media, embeddings, weights and per-context results remain private.",
+  "python_ast_verified": 8,
+  "qualification_mock_receipt": {
+    "groups": 6,
+    "passed": true,
+    "path": "evidence/CANDIDATE_QUALIFICATION_V3.json",
+    "rerun_by_this_review": false,
+    "sha256": "892cde80555f95b1c190f3b34d95fdab0ded71fdf1e63e83fe79b177749c2342"
+  },
+  "remaining_gates": [
+    "Durable VJP original and independent array audit",
+    "Actual Torch boundary qualification in the admitted CPU environment",
+    "Current all-295-file bank hash-only inspection and private durable originals",
+    "Exact environment and new private source/request byte readback before pilot",
+    "Train-only cost pilot and independent retained result inspection",
+    "All three training requests frozen before any formal evaluation access"
+  ],
+  "resource_arithmetic": {
+    "archive_cap_bytes": 100663296,
+    "free_storage_check_is_reservation": false,
+    "per_arm_complete_upper_bytes": 97073484,
+    "runtime_or_RSS_measured": false,
+    "three_arms_upper_bytes": 291220452
+  },
+  "reviewed_semantics": [
+    "All 827123 base and 24 active phase parameters, gradients and proposed checkpoint words are retained",
+    "Shared phase engine is used read-only with live signature guards; clone copies parameters without deepcopying engine",
+    "Both actual trial lossless bytes and exact 73-leaf law are retained before train-only acceptance",
+    "All four proposals precede the first evaluation target decode; rejection retains checkpoint and gradient",
+    "Pilot only loads train8; one full VJP and actual tree batch, no update and no oracle",
+    "Actual imported four-package versions equal bound metadata; entry hashes do not claim full package rehash",
+    "New explicit task-only SciPy overlay PYTHONPATH; base V6 unchanged",
+    "Whole output directory including interrupted partial files and full host logs must be retained"
+  ],
+  "schema": "hepta.ndu.natural-phase-root-source-review.v1",
+  "scientific_libraries_imported_by_review": false,
+  "scope": "Prospective source, control flow and static capacity review; no natural training or numerical execution qualification"
+}
