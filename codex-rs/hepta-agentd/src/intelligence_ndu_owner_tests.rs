@@ -137,7 +137,7 @@ async fn canonical_memory_uses_live_ndu_owner_policy_and_actual_model_receipts()
 
 #[test]
 fn current_ndu_evaluation_binds_run_candidates_owner_generation_and_deadline() {
-    let value = fixture();
+    let (value, _) = signed::signed_fixture();
     let (ndu, _store, _authority) = ndu_owner(&value);
     let expires = deadline(&value.request);
     let make = || {

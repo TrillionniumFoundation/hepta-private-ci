@@ -131,7 +131,8 @@ impl AgentdIntelligenceProductRunnerV1 {
             composition,
             request,
             AgentdIntelligenceOwnerInputsV2::CurrentMemoryContext(Box::new(inputs)),
-        ).await
+        )
+        .await
     }
 
     async fn prepare_for_composition_inputs(
@@ -235,7 +236,9 @@ impl AgentdIntelligenceProductRunnerV1 {
         let authority_verifier = self.authority_verifier.clone();
         let signed_evaluation = match &mut inputs {
             AgentdIntelligenceOwnerInputsV2::Legacy(inputs) => inputs.signed_evaluation.take(),
-            AgentdIntelligenceOwnerInputsV2::CurrentMemoryContext(inputs) => inputs.signed_evaluation.take(),
+            AgentdIntelligenceOwnerInputsV2::CurrentMemoryContext(inputs) => {
+                inputs.signed_evaluation.take()
+            }
             AgentdIntelligenceOwnerInputsV2::CurrentMemory(inputs) => {
                 inputs.signed_evaluation.take()
             }
@@ -249,11 +252,20 @@ impl AgentdIntelligenceProductRunnerV1 {
             )),
         };
         let memory_route = !matches!(&inputs, AgentdIntelligenceOwnerInputsV2::Legacy(_));
-        let current_prompt = matches!(&inputs, AgentdIntelligenceOwnerInputsV2::CurrentMemoryContext(_));
+        let current_prompt = matches!(
+            &inputs,
+            AgentdIntelligenceOwnerInputsV2::CurrentMemoryContext(_)
+        );
         let current_utility = match &inputs {
             AgentdIntelligenceOwnerInputsV2::Legacy(_) => false,
-            AgentdIntelligenceOwnerInputsV2::CurrentMemory(inputs) => matches!(&inputs.utility, AgentdMemoryUtilityInputsV1::CurrentOwner(_)),
-            AgentdIntelligenceOwnerInputsV2::CurrentMemoryContext(inputs) => matches!(&inputs.utility, AgentdMemoryUtilityInputsV1::CurrentOwner(_)),
+            AgentdIntelligenceOwnerInputsV2::CurrentMemory(inputs) => matches!(
+                &inputs.utility,
+                AgentdMemoryUtilityInputsV1::CurrentOwner(_)
+            ),
+            AgentdIntelligenceOwnerInputsV2::CurrentMemoryContext(inputs) => matches!(
+                &inputs.utility,
+                AgentdMemoryUtilityInputsV1::CurrentOwner(_)
+            ),
         };
         let body_generation = snapshot.body_generation().get();
         let work = move |permit| {
@@ -285,7 +297,10 @@ impl AgentdIntelligenceProductRunnerV1 {
                 }
                 AgentdIntelligenceOwnerInputsV2::CurrentMemoryContext(inputs) => {
                     AgentdOwnerPortsV1::new_memory_context(
-                        *inputs, evaluation_session, body_generation, deadline_ms,
+                        *inputs,
+                        evaluation_session,
+                        body_generation,
+                        deadline_ms,
                     )
                 }
                 AgentdIntelligenceOwnerInputsV2::CurrentMemory(inputs) => {
@@ -336,10 +351,15 @@ impl AgentdIntelligenceProductRunnerV1 {
                             .map_err(AgentdIntelligenceProductError::CurrentNeuron)?;
                     }
                     if current_prompt {
-                        prompt_observation.as_ref()
-                            .ok_or_else(|| AgentdIntelligenceProductError::CurrentContext(
-                                crate::AgentdPromptPipelineError::CandidateSource("missing current prompt observation".to_owned()),
-                            ))?
+                        prompt_observation
+                            .as_ref()
+                            .ok_or_else(|| {
+                                AgentdIntelligenceProductError::CurrentContext(
+                                    crate::AgentdPromptPipelineError::CandidateSource(
+                                        "missing current prompt observation".to_owned(),
+                                    ),
+                                )
+                            })?
                             .revalidate()
                             .map_err(AgentdIntelligenceProductError::CurrentContext)?;
                     }

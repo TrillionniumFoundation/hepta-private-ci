@@ -80,7 +80,10 @@ impl AgentdPublishedObjectiveInputV1<'_> {
     pub fn enumerate_prompt_candidates(
         &self,
         request: codex_hepta_prompt_optimizer::canonical::PromptEnumerationRequestV1,
-    ) -> Result<codex_hepta_prompt_optimizer::canonical::EnumeratedPromptCandidatesV1, AgentdPromptPipelineError> {
+    ) -> Result<
+        codex_hepta_prompt_optimizer::canonical::EnumeratedPromptCandidatesV1,
+        AgentdPromptPipelineError,
+    > {
         if request.objective_digest != self.record.snapshot.objective_digest {
             return Err(AgentdPromptPipelineError::CandidateSource(
                 "prompt enumeration differs from published objective".to_owned(),
@@ -111,9 +114,13 @@ impl AgentdPublishedObjectiveInputV1<'_> {
             ));
         }
         let observed = self.prompt_owner.compile_current_context(
-            portfolio, exercise, compilation, tokenizer,
+            portfolio,
+            exercise,
+            compilation,
+            tokenizer,
         )?;
-        self.prompt_owner.canonical_context_source(request, observed)
+        self.prompt_owner
+            .canonical_context_source(request, observed)
     }
 
     /// Read the registry retained by this submission's actual Agentd owner.

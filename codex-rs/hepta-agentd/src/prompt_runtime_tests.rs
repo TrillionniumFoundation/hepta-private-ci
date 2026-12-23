@@ -912,21 +912,31 @@ mod model_binding;
 #[path = "prompt_runtime_compilation_tests.rs"]
 mod current_compilation;
 
-
 /// Qualification data only: original durable registry, optimizer and compiler.
 pub(crate) fn canonical_prompt_fixture(
     objective_digest: Digest32,
-) -> (Arc<AgentdPromptPipelineOwner>, AgentdCurrentPromptCompilationV1, tempfile::TempDir) {
-    let ((portfolio, exercise, request), directory) = with_retained_prompt_pipeline_fixture_for_objective(
-        objective_digest,
-        |_, portfolio, exercise, request, _, _, _| (portfolio.clone(), exercise.clone(), request),
+) -> (
+    Arc<AgentdPromptPipelineOwner>,
+    AgentdCurrentPromptCompilationV1,
+    tempfile::TempDir,
+) {
+    let ((portfolio, exercise, request), directory) =
+        with_retained_prompt_pipeline_fixture_for_objective(
+            objective_digest,
+            |_, portfolio, exercise, request, _, _, _| {
+                (portfolio.clone(), exercise.clone(), request)
+            },
+        );
+    let owner = Arc::new(
+        AgentdPromptPipelineOwner::open_state_dirs(
+            &directory.path().join("prompt-registry"),
+            &directory.path().join("prompt-runtime"),
+            /*maximum_registry_records*/ 64,
+        )
+        .expect("reopened original fixture owner"),
     );
-    let owner = Arc::new(AgentdPromptPipelineOwner::open_state_dirs(
-        &directory.path().join("prompt-registry"),
-        &directory.path().join("prompt-runtime"),
-        /*maximum_registry_records*/ 64,
-    ).expect("reopened original fixture owner"));
-    let compilation = owner.compile_current_context(&portfolio, &exercise, request, &ByteTokenizer)
+    let compilation = owner
+        .compile_current_context(&portfolio, &exercise, request, &ByteTokenizer)
         .expect("real current Context V2 compilation");
     (owner, compilation, directory)
 }

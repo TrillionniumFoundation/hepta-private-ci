@@ -113,7 +113,8 @@ impl AgentdCurrentPromptContextV1 {
         turn_id: &str,
         model: &str,
     ) -> Result<PromptRuntimeStageDisposition, AgentdPromptPipelineError> {
-        let (envelope, deadline_ms) = prepared.original_context_binding()
+        let (envelope, deadline_ms) = prepared
+            .original_context_binding()
             .ok_or_else(|| rejected("prepared run envelope or private context binding changed"))?;
         let compiled = self.bound.observation.compilation();
         if envelope.run_id != self.bound.run_id
@@ -123,44 +124,65 @@ impl AgentdCurrentPromptContextV1 {
             || envelope.context_receipt_digest != compiled.delivery_set_digest
             || envelope.authority.grants_any()
         {
-            return Err(rejected("prepared prompt/context differs from original compilation"));
+            return Err(rejected(
+                "prepared prompt/context differs from original compilation",
+            ));
         }
-        let owner = self.owner.upgrade().ok_or_else(|| rejected("prompt owner retired"))?;
+        let owner = self
+            .owner
+            .upgrade()
+            .ok_or_else(|| rejected("prompt owner retired"))?;
         self.bound.observation.require_owner(&owner)?;
         let registry = owner.registry.try_lock().map_err(|error| match error {
             TryLockError::Poisoned(_) => AgentdPromptPipelineError::StatePoisoned,
             TryLockError::WouldBlock => rejected("prompt registry owner is busy"),
         })?;
         let exercise = self.exercise_at(deadline_ms)?;
-        self.bound.observation.require_exercisable(&registry, &exercise)?;
-        owner.runtime.stage_compiled_prompt_context(
-            thread_id,
-            turn_id,
-            model,
-            deadline_ms,
-            compiled,
-        ).map_err(AgentdPromptPipelineError::Stage)
+        self.bound
+            .observation
+            .require_exercisable(&registry, &exercise)?;
+        owner
+            .runtime
+            .stage_compiled_prompt_context(thread_id, turn_id, model, deadline_ms, compiled)
+            .map_err(AgentdPromptPipelineError::Stage)
     }
 }
 
 impl PromptContextObservation {
     pub(crate) fn portfolio_digest(&self) -> Digest32 {
-        self.source.bound.observation.compilation().portfolio_receipt_digest
+        self.source
+            .bound
+            .observation
+            .compilation()
+            .portfolio_receipt_digest
     }
 
     pub(crate) fn context_digest(
         &self,
         input: &CanonicalPortInputV1,
     ) -> Result<Digest32, AgentdPromptPipelineError> {
-        self.source.require_binding(input, CanonicalStageV1::ContextCompiled)?;
+        self.source
+            .require_binding(input, CanonicalStageV1::ContextCompiled)?;
         self.revalidate()?;
-        Ok(self.source.bound.observation.compilation().delivery_set_digest)
+        Ok(self
+            .source
+            .bound
+            .observation
+            .compilation()
+            .delivery_set_digest)
     }
 
     pub(crate) fn revalidate(&self) -> Result<(), AgentdPromptPipelineError> {
-        let owner = self.source.owner.upgrade().ok_or_else(|| rejected("prompt owner retired"))?;
+        let owner = self
+            .source
+            .owner
+            .upgrade()
+            .ok_or_else(|| rejected("prompt owner retired"))?;
         let exercise = self.source.exercise_at(self.deadline_ms)?;
-        self.source.bound.observation.require_current(&owner, &exercise)
+        self.source
+            .bound
+            .observation
+            .require_current(&owner, &exercise)
     }
 }
 

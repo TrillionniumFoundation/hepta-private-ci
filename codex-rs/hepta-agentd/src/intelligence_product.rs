@@ -486,10 +486,16 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
     ) -> Result<CanonicalPortReceiptV1, CanonicalPortFailureV1> {
         if let Some((source, deadline_ms)) = &self.current_prompt {
             let started = Instant::now();
-            let observed = source.observe(input, *deadline_ms)
+            let observed = source
+                .observe(input, *deadline_ms)
                 .map_err(|_| Self::reject(input.stage, "current prompt owner"))?;
             Self::within_budget(input, started)?;
-            let receipt = Self::receipt(input, "prompt.optimizer", observed.portfolio_digest(), CanonicalPortDecisionV1::Continue)?;
+            let receipt = Self::receipt(
+                input,
+                "prompt.optimizer",
+                observed.portfolio_digest(),
+                CanonicalPortDecisionV1::Continue,
+            )?;
             self.prompt_observation = Some(observed);
             return Ok(receipt);
         }
@@ -558,12 +564,20 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
     ) -> Result<CanonicalPortReceiptV1, CanonicalPortFailureV1> {
         if self.current_prompt.is_some() {
             let started = Instant::now();
-            let observed = self.prompt_observation.as_ref()
+            let observed = self
+                .prompt_observation
+                .as_ref()
                 .ok_or_else(|| Self::reject(input.stage, "missing current prompt observation"))?;
-            let digest = observed.context_digest(input)
+            let digest = observed
+                .context_digest(input)
                 .map_err(|_| Self::reject(input.stage, "current prompt context"))?;
             Self::within_budget(input, started)?;
-            return Self::receipt(input, "context.compiler", digest, CanonicalPortDecisionV1::Continue);
+            return Self::receipt(
+                input,
+                "context.compiler",
+                digest,
+                CanonicalPortDecisionV1::Continue,
+            );
         }
         let request = Self::take(&mut self.context_request, input.stage, "context request")?;
         if request.objective_digest != input.objective_digest
