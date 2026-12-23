@@ -1,6 +1,6 @@
 # Cell 系统审计与修复增量：2026-12-23
 
-本目录接续固定 c7828c2 研究发布线。结构审计基线为 e5514004；先前核对的 main 17568f4 仅新增 HCSN 研究，没有改变当时所审 Rust/docs 路径。完整结构清单覆盖主线18,174个路径；这表示全仓结构盘点与关键执行链深入审阅，不表示逐行审阅全部历史分支。原始关系保留在 SOURCE_PUBLICATION.json，持续综合报告见 AUDIT_ZH.md。
+本目录接续固定 c7828c2 研究发布线。结构审计基线为 e5514004；先前main17568f4仅新增HCSN研究；后续main8ff7254新增的联合预测/风险控制已按24个相关文件另行审阅，记录见main_delta_8ff_v1，未改变本轮Agentd/neuron/worker-host路径。完整结构清单覆盖主线18,174个路径；这表示全仓结构盘点与关键执行链深入审阅，不表示逐行审阅全部历史分支。原始关系保留在 SOURCE_PUBLICATION.json，持续综合报告见 AUDIT_ZH.md。
 
 ## 结论与执行方向
 
@@ -29,6 +29,11 @@
 | bounded_action_v1/ | Colab 882规划调用、2,646包含检查、21拒绝；精确提前停止1,087→832展开 | 380未决明确无动作；保留宽松epsilon非最优例；无wall加速、模型适配或owner结论 |
 | model_error_bounds_v1/ | Colab 4,320网格、72,900阶段检查，有限/无限折扣与2B动作界全部通过 | 全策略可见历史核的统一误差是假设，尚未从实际任务估计；保留反例及γ=1拒绝 |
 | discounted_tail_v1/ | Colab 2,641合法调用、7,815包含检查；558精确、87 epsilon、1,960未决、36形式零 | γ=.9/.99各648正质量case均未决；正确的尾界仍过宽，无高折扣可用性或加速结论 |
+| hold_policy_tail_v1/ | Colab一次执行3,261记录；2,748正常adapter为1,191精确/51 epsilon/1,362未决/144形式零 | 固定HOLD上界收紧5,988项；B=256旧4组返回未决而新4组预算拒绝，不能宣称同预算支配 |
+| moment_h0_hia_consumer_v1/ | 公开artifact/lease/slot消费：成功轮5,108真实f0，五slot最终inflight0 | 首轮外层timeout保留至少1,024调用及未知追加量；无默认部署、owner或自举结论 |
+| provider_preflight_v1/ | runner/provider入口配对；5定向、343全Agentd PASS、6默认跳过 | 保留cancelled首轮和范围guard失败；未安装默认provider/scorer |
+| main_delta_8ff_v1/ | 24文件201,872字节；联合经验预测与熵风险控制实际源码/实验审阅 | 固定规律、有限覆盖、合成样本条件；历史同hash fallback不计新重复 |
+| format_round5_v1/ | 实际just fmt通过；49输入中48不变、消费者只改格式且AST相同 | 原始V2资格字节保留，发布格式差分明确；无fmt后重测 |
 | learning_credit/ | 完整/对角eligibility递推与独立二次损失核对9,916项通过 | 384例近似梯度为零而真实梯度非零；逻辑trace布局不等于实测RAM |
 | learning_credit/native_q24/ | 1,306次真实B3调用：1,264合法整帧精确一致、42拒绝零写出 | 128-byte输入/64-byte输出；声明整数递推，不是整数程序的普通精确梯度 |
 | learning_credit/finite_edit_v1/ | 163原生调用、60候选、61有限编辑界；完整5/10、对角4/10机制case选中下降 | 固定案例不是统计效果估计；保留完整trace为零但存在改善1-LSB邻居的负例 |
@@ -52,6 +57,7 @@
 - 8e2af71：19源分6提交，实现CJ04共同Sparse与真实HIA MEM owner，旧CJ03保持；完整四进程证据保留。
 - 17d4b6a：27实际变化路径分8提交，真实SequenceReader接入Agentd canonical消费者；529项完整资格及原失败保留。
 - c2ca640：九源分4提交，完整MEM原生结果材料及冷回读；同时包含Sequence源码，但两个切片的实际资格基线分别记录。
+- 34d1d920：三源299行差分，runner/provider不完整组合在owner/任务/socket之前拒绝；343项Agentd完整资格及原失败保留。
 
 P1两包联合运行661项：Agentd为328通过、3项缺少CLI fixture失败，neuron为330通过，另6默认跳过；合计658通过。构建实际CLI后，仅复核原三项，全部通过。分段验证与CLI来源完整保留，没有写成一次全套零失败。真实SequenceReader stage与Agentd组合现已完成后续独立资格；默认provider、合格真实scorer、真实HIA MEM到Agentd消费仍分别推进。Matrix没有真实Synapse E2E、Bazel编译或生产数据库迁移证明。
 
@@ -59,7 +65,7 @@ P2的16定向检查属于337全crate通过项的子集；CLI来自前片真实P1
 
 ## 当前研究发布
 
-最新增量包括模型误差条件界4932d2a、无限折扣尾项703efcb、Sequence原始证据3c3892b和MEM完整结果回读证据0544182。有限h=0/1/2、固定小型机制参考与数值包含检查均保持声明范围；高折扣大量未决和完整原始失败可从相应目录直接复核。HIA公开三borrow消费器与默认启动成对检查仍在实施，未提前计入通过。
+最新增量包括模型误差条件界4932d2a、无限折扣尾项703efcb、Sequence原始证据3c3892b和MEM完整结果回读证据0544182。有限h=0/1/2、固定小型机制参考与数值包含检查均保持声明范围；高折扣大量未决和完整原始失败可从相应目录直接复核。HIA公开三borrow消费器和启动前runner/provider配对检查已完成上述独立资格；当前研究证据已推至14e217d1。MEM→Agentd源码、dyadic h=1/2 HIA和八位置有限编辑仍在执行前冻结/审查，不能加入已通过统计。
 
 确定性缓存源码/证据已到43d7b92，未归一化矩的新精确资格及原始验证记录到445e6a1，HIA h=0当前动作值核的21个源码/证据文件已分四片推至07c87f7。有限编辑与每标签矩闭包源码/证据已分别到428c08d、b9daa71；共同stem、独立审阅与27文本实际格式检查回执到5f011b7。原生eligibility到a6987f7，较早同信息负结果和尺度混合结果到5ba8741/e0195c7。完整原始证据阶段包另保留于 checkpoints/；它的时点与后续提交分开，不假称包含尚未完成的结果。
 

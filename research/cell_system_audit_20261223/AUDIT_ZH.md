@@ -1,6 +1,6 @@
 # Hepta 细胞系统全仓结构审计、研究判断与 HIA 开发方案
 
-日期：2026-12-23，America/New_York。本文区分固定版本源码事实、本次实际验证、条件性数学结论与待执行研究。完成时间和运行时长以原始回执为准。
+日期：2026-12-23，America/New_York。第五版更新覆盖研究分支14e217d1及修复分支34d1d920；后续冻结稿明确标记未执行。本文区分固定版本源码事实、本次实际验证、条件性数学结论与待执行研究。完成时间和运行时长以原始回执为准。
 
 ## 一、结论与推荐路线
 
@@ -15,7 +15,8 @@ Hepta 有建设以 cell 为基本单位的仿生 AI 系统的可行基础。现�
 | 对象 | 固定身份／观测 | 用途 |
 |---|---|---|
 | 初始 main | `e55140041978c97454b0ba0d66f7b6b833e97850` | 主线架构、代码与文档审阅 |
-| 发布前 main | `17568f4011b1947a3731dbc764689244b6ef0ac5` | 两项后续提交、150 文件变化均在 HCSN 研究路径；本轮 Rust/docs 路径不变 |
+| 中间 main 观测 | `17568f4011b1947a3731dbc764689244b6ef0ac5` | 两项后续提交、150 文件变化均在 HCSN 研究路径；当时 Rust/docs 路径不变 |
+| 后续 main 观测 | `8ff72549f6972c29fa4466e1b77be918ad353b83` | 相对17568f4新增10提交、62路径，其中9个Rust路径；联合预测/风险敏感控制已另行审阅，未改变本轮Agentd/neuron/worker-host路径 |
 | 七谱系数值研究源 | `cbae9bf26407225452148539dc1cacf6b4ceea1c` | population、数值核、持久 MEM transport/owner、旧学习实验 |
 | 本轮 cell 研究审阅起点 | `c7828c267f05a406269b9a65d7851ec73241ce02`，PR #8781 | gate-pair、joint belief、风险核、rollout、Uniform 后验 |
 | HIA 集成候选 | PR #8667，head `2855028ae10a302f6a0a193601bb501bdbdbd4ef` | 候选集成状态；不是已进入 main 的生产完成证据 |
@@ -26,7 +27,7 @@ Hepta 有建设以 cell 为基本单位的仿生 AI 系统的可行基础。现�
 
 本轮深入审阅覆盖：全仓开发主线和模块组织、Cell 生命周期与调用链、Sparse 状态与 journal、原生 sequence bridge、实际训练/采用、角色合同、七谱系研究源码、最新研究及负面结果、HIA 编译与持久恢复证据、云端计算通道。现有数千分支不能按名称统计研发完成率；未合并候选、源码实现、独立功能资格和产品启用须分别记录。
 
-最新研究根目录没有 `scripts/hepta_cells`，通过固定源和归档保存实现。其 `native_gate_pair/summaries/SOURCE_FREEZE.json` 固定 runtime blob `828cd1e867d228f3a6353a70ae0acfd31a8aed7b`，与本次修复的旧 runtime 完全一致。因此该缺口适用于最新研究实际采用的冻结源码；不同 PR 的目录差异不代表研究丢失。
+审阅起点c7828c2的研究根目录没有 `scripts/hepta_cells`，当时通过固定源和归档保存实现。其 `native_gate_pair/summaries/SOURCE_FREEZE.json` 固定 runtime blob `828cd1e867d228f3a6353a70ae0acfd31a8aed7b`，与本次修复的旧 runtime 完全一致。因此该缺口适用于该研究实际采用的冻结源码；不同PR的目录差异不代表研究丢失。本轮后续已实际新增公开HIA消费者脚本，不能把起点目录状态继续当作当前树状态。
 
 ## 三、已有系统基础与真实阻塞点
 
@@ -304,6 +305,30 @@ B_H=C S_H(\gamma)-(C-e_c)S_H\!\left(\gamma(1-e_p)\right).
 
 资格进程wall为3.428548939秒、CPU为3.425338465秒，包含全部参考与检查，不是规划器速度比较。原始包211,397字节、28成员；先前无可用runtime及Kaggle只读HTTP错误均保留，后续使用合法可用qiqian账户完成唯一执行并释放runtime，另一个仅规划request没有执行。16份文本经实际`just fmt`保持字节不变。下一步以合法后续策略收紧上界，并继续校准模型误差；源码与全部结果已推至 [703efcb](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/703efcb632d65f343531c801ef8463cd78fe2485/research/cell_system_audit_20261223/discounted_tail_v1)。
 
+### 6.16 固定HOLD策略可收紧高折扣上界，但存在明确预算代价
+
+新增一个可解析评价的合法继续策略：先执行当前候选动作，随后一直HOLD。外部tag/event/payload仍按原被动核演化。三个至多8×8的标准精确线性系统求出折扣occupancy矩，再按固定实际MEM状态计算无限损失。根动作的额外调用成本只在根修正一次；γ=0回到当前动作成本。当前零质量但以后可达的tag仍在系统中，合法负均值和valid-zero保持。
+
+设原同context动作区间为[L_a,U_a]、根动作后永远HOLD的精确值为U_H(a)，则新上界取min(U_a,U_H(a))，原下界不变。它收紧的是同一次原子调用的区间；额外解析工作会占用总预算，所以不推出相同总预算下优于原planner。未证实的动作仍为None，γ=1在无限API中拒绝。
+
+唯一一轮HeptaRuntime Colab CPU执行已成功收回原始产物并释放。共保留3,261条记录：312次HOLD解析评价与90个独立完整状态参考，48个固定小类无限最优参考，共1,512个stationary policy；另有2,748次正常adapter、20对同预算比较、37个拒绝及固定变体记录。独立参考最多40个状态，声明上限48；不存在通用部分可观测策略求解或新训练。
+
+正常2,748次adapter结果为**1,191精确、51 epsilon、1,362未决、144形式零质量**。RESULT总计另含同预算比较中成功返回的12次HOLD调用，故其计数是1,194/51/1,371/144，共2,760；两种统计口径不能混为一组。主代理从原始记录核对26,236项矩、9,216项固定HOLD成本及8,280项动作包含关系；共5,988个动作上界严格收紧。
+
+同预算实验保留了直接负结果：B=256时，旧generic四个fixture均返回合法但未决区间，而新解析优先adapter四个均因预算不足拒绝。B≥512时，旧generic实际逻辑工作212，新方法为345或348；新方法的精确动作只出现在部分fixture。这支持后续研究“先保留完整generic结果，再用真实剩余预算尝试收紧”，不支持把新增解析值写成免费收益。
+
+整轮wrapper墙钟7.644116380秒、子进程CPU7.578492秒、峰值RSS30,000KiB；这些包括全部资格与证据写入，不能当作planner单次性能。没有native、owner、D/E或训练更新。主代理只读检查器先后三次因不可达tag的零行对齐、精确动作regret口径、同预算成功子组计数而拒绝；保留全部错误版本和traceback后，在同一份未改动科学输出上完成第四次PASS，未重跑实验。[理论、协议、全部负结果及原始归档](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/14e217d1c7a80e47543a5449b60fd082cce982a7/research/cell_system_audit_20261223/hold_policy_tail_v1)。
+
+### 6.17 主分支新增PRED/CTRL成果的实际含义
+
+对后续main 8ff7254的24个相关文件、201,872字节按Git blob核对，新增工作主要是保留next-state/outcome联合经验分布及其风险敏感控制。联合分布对非线性确定性等价有必要；旧线性期望接口并不因此被证明错误。经验风险值用正η的指数效用和稳定的数值计算，支持固定经验规律下的梯度。零样本/覆盖不足与正值下溢均不能被静默当作可靠预测。
+
+动作表预检限制1至64个唯一动作、联合表至多16,384行/1,024原子；完整预算不够则整次拒绝。逻辑计数没有涵盖全部克隆、哈希与实际CPU，合作式取消也不等于抢占。固定未来值、独立阶段样本及有限覆盖下的条件误差证明成立，不是对自适应自然训练的自动保证。
+
+公开记录的49→58→65项测试来自连续版本，不能相加。合成实验使用41个context、2,048次重复及四种样本量；N=512时经验CE约−0.16192054，参考约−0.16095965，固定停止约−0.2。原始本地fallback和先前运行具有相同七个输出hash，不能计成另一轮独立样本。主代理只读复核已刊材料，没有把历史checker的335,872行等计数冒充本轮新执行。其多模态接口中的通道次序也需按显式名称映射，不能仅凭位置接线。
+
+这批成果增强了PRED到CTRL的数值基础；当前仍需实际outcome语义绑定、在线联合规律学习和消费者验证。dataset membership本身不能签发outcome语义，推理接口的DETACHED/DENY_ALL约束也不证明ACT已执行。一个无关既有云任务仍因public resource contract mismatch阻塞，本轮未修改其账本或推断已释放。[完整增量审阅及精确来源](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/80454e5117e41942f895ede3480c23ca03775581/research/cell_system_audit_20261223/main_delta_8ff_v1)。
+
 ## 七、计算神经科学如何转成下一轮可执行干预
 
 下面的工程应用为本次推论，文献本身没有证明 Hepta 的收益。
@@ -492,13 +517,21 @@ root实际从发布父版本c560a21取得四个旧blob，逐项核对等于已�
 
 当前证据覆盖源码依赖、SDK wrapper与daemon功能；没有运行真实Synapse E2E、Bazel编译或生产数据库迁移。SDK升级可能重新填充其event cache；这不能直接推出生产数据迁移或无损回滚已经验证。P2随后以这个已发布版本及最终锁文件作为组合验证基线。
 
-### 10.8 默认HIA discovery已可读取，字节ABI消费仍需接线
+### 10.8 公开HIA三缓冲消费已实际通过，默认部署仍需独立完成
 
-早期默认 `hia_describe(manifest)` 曾不可用；原x230任务历史launch退出127，旧release虚拟环境解释器路径不存在，原失败回执保持。2026-12-23 10:55–11:02 UTC的后续只读观察已成功取得默认manifest以及target、backend、nativeguide、self-hosting四项原worker输出，均为exit0。本轮没有修改默认安装，也没有证据将恢复原因归于本轮补丁。
+早期默认hia_describe(manifest)不可用的exit127保留；10:55–11:02 UTC的后续只读观察已成功读取普通manifest/target/backend/nativeguide/self-hosting说明。默认catalog仍是标量v1–v8、self_hosted=false，另一个profile描述B0→B3固定点。读取说明不等于执行自举，后续公开字节ABI资格也未改变默认安装。
 
-当前manifest SHA-256为 `d05cf5c78bed8da1cb9486f307097e4a2303780dd76da1c7ee44bafbee08969c`，catalog为 `61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8`。默认backend仍声明标量整数／布尔输入、至多一个标量输出以及self_hosted=false；另一个self-host profile描述B0→B3固定点及修改传播条件。两种profile不能混称，读取能力说明也不是构建或资格执行。
+本片新增明确的H0消费者，通过普通公开候选、artifact、lease和slot API读取真实结果，使用120-byte输入、64-byte输出、零workspace和128-byte wrapper上限。它核对schema、成功状态、完整输出和拒绝时零写，显式区分valid-zero与形式零质量。五次实际adopt、十次emit和十次reemission使用同一artifact字节；这是复用行为验证，不是代码优化收益。
 
-本轮H0核的三借用缓冲ABI、四函数及v9语义经ROG固定B3直接构建验证；当前默认Agent投影只公开标量ABI，不能把该标量入口冒充H0的默认生产部署。下一片需要明确的borrowed-byte profile与真实宿主消费合同，并保留现有权限、owner和版本接线。最新读取修正了“discovery仍不可用”的旧状态，尚未关闭默认字节ABI集成。
+完整成功轮覆盖2,549个冻结case的双batch，共5,098次实际f0；另十次真实lease调用，合计**5,108次本片成功轮原生调用**。八项host/API拒绝和六个保留响应故障不增加native。五个slot结束时inflight均为0；候选blob、三buffer和租约返回全部留存。原root已有的2,549次直接核资格是另一个执行，不能在本片内部重复计数。
+
+第一次外层任务将wall timeout误设为30秒而终止，保留exit124和至少1,024次已确认调用；下一请求有发出记录但没有返回，追加调用数未知。确认原任务结束后，未改科学V2源码，修正外层timeout完成成功轮。两轮已确认下限为6,132，不能把未知追加量写成零，也不能称两轮总计正好6,132。成功轮墙钟105.972374175秒；没有同工作量性能对照。
+
+主代理对成功原包的1,775个文件、180条artifact引用、459项源前后guard、5,098个batch完整观测及十次lease三buffer进行独立核对；原失败包和最后未完成请求同时保留。最终8,558,473字节交付包SHA-256为04f86f2c4f292cb71635bfff1833fb10fbea537716da9c5075330772e84d1f20。[原始公开API资格及独立检查器](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/18ef1e6044cc7fa5b50085a4cdf899fb8488f25f/research/cell_system_audit_20261223/moment_h0_hia_consumer_v1)。
+
+实际just fmt初因Pocket4缺少uv而失败，所有候选字节保持；在任务专用virtual environment安装固定uv0.14.0、沿用仓库锁定ruff0.15.13后通过。49个输入文件中48个不变，只有消费者脚本格式改变，完整AST除位置外相同。原执行V2脚本SHA 38c3cf4d…及源码包保持；发布格式版为f50422a5…，差分与两次格式记录明确关联，未在fmt后补跑实验。[格式与源身份记录](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/86d327c9875653bf84f0ab7bbf9e88f1ec39f3f3/research/cell_system_audit_20261223/format_round5_v1)。
+
+这一片关闭“显式三缓冲H0 artifact无法通过公开宿主API消费”的功能缺口。它没有执行D/E、训练、MEM owner调用或自举资格，也没有安装成默认Agentd provider；这些仍由相应真实组合出口验收。
 
 ### 10.9 后选择评估与截止时间已通过并推送
 
@@ -554,6 +587,24 @@ scoped fix未改变九源，fmt及diff检查通过，未在其后重测。四个
 
 已成功保存并同步的完整原结果可以冷提交。原生完成到材料同步之间仍有丢失窗口；本轮以空侧文件模拟，冷进程保持pending，不自动abort/redispatch。16KiB不是物理磁盘预留，掉电与默认产品部署尚未据此完成。[完整MEM回读证据](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/05441829124f62b1f35ff52c794cc40d9b95902c/research/cell_system_audit_20261223/validation/mem_result_readback)。
 
+### 10.14 启动前runner/provider配对检查已完成并推送
+
+Agentd的实际run入口现先检查intelligence runner与InvocationProvider是否同时存在。只有一侧配置时，在创建owner、启动子任务或打开socket前拒绝；两侧都缺省或都配置保持原有行为，独立policy host仍可单独配置。五个定向测试覆盖真实Config入口、保持Fleet Starting状态、原文件字节不变、无socket以及writer锁释放；合法组合继续抵达既有AuthBus trust检查，而不是声称整台daemon已启动成功。
+
+首个定向任务以cancelled/−15终止，原回执没有识别取消者或原因，不能改写成OOM或断言失败。确认该任务终止后，使用同一冻结源完成**5/5定向PASS**；随后完整Agentd **343/343 PASS、6默认跳过**，五项属于343项子集。原CLI仍为先前P1/Matrix0.19.1构建的1,456,851,760字节文件，本片没有重建它。
+
+scoped fix命令本身exit0，但初次外层范围guard发现两处既有非目标文件被自动改写，故外层exit1。保留准确diff和前后hash后，只恢复这两处已知baseline；三项候选源码没有借此改变语义。最终just fmt、diff与范围检查exit0，没有之后重跑测试。
+
+三源299行差分已发布到[34d1d92](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/34d1d920b9f34a1f9f912f4bc323b19be99e0ef1)。191,780字节原始包的75个清单文件和全部PASS日志经主代理独立核对。此片关闭“不完整intelligence组合已经打开runtime资源”的入口缺口，并未安装默认provider或合格scorer。[完整原失败、原始回执和最终源](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/d4d4952fda0b98e249ec13db2a621bffe637342c/research/cell_system_audit_20261223/provider_preflight_v1)。
+
+### 10.15 当前冻结中的MEM消费、两步HIA与有限编辑切片
+
+MEM到Agentd的首个25路径源码版本已完成主代理静审，尚未执行Rust或native资格。新增边界先纯检查完整原结果与canonical输入，再允许原journal的提交及必要的原材料恢复；消费要求目标无pending、receipt.after等于完整当前snapshot和独立witness一致。完成对象保留在owner工作前映射的私有monotonic expiry，不能由宿主缓存后重新延长；消费端本身没有native dispatch port。
+
+计划的真实A/B资格使用同一template/context/profile、两组新HIA first/latest状态，经实际v4选择与当前候选的独立使用评估；生产scorer、签发者仍明确为另行安装的接口。静审要求补齐native子进程在响应损坏或异常退出时的尝试日志，保留V1后冻结V2，再开始执行；尚未发生的18次计划调用不能加入已完成统计。
+
+另两片同样保持“先冻结再执行”：HIA有限h=1/2采用显式两个tag、两个可见分支和dyadic转移概率的新432/96/0字节ABI，未来分支先按可见信息汇总再取最小，γ=1只在有限h内合法；原H0消费者与三套Fraction参考保持。LEARN固定两参数的八位置小编辑完成了完整候选集与失败预算审查，20个固定episode、32个预留阶段及975次native上限是计划约束，尚无新实验结果。两片都不借用较宽旧Python定义域或此前native成功数作为自己的资格。
+
 ## 十一、下一阶段的实际验收顺序
 
 | 优先顺序 | 可交付切片 | 完成判据 |
@@ -565,7 +616,7 @@ scoped fix未改变九源，fmt及diff检查通过，未在其后重测。四个
 | P4 | 七谱系与分化数量 | 四臂同信息同完整预算，保留负结果，质量／成本曲线明确 |
 | P5 | 改进器的递归增强 | 同 target、冻结评价器、多代谱系、独立 meta-run、再训练与 archive 对照 |
 
-P0代码修复、P1真实owner/评分消费、后选择评估、SequenceReader与Agentd真实组合，以及CJ04异构MEM和完整原生结果冷回读，均已完成各自功能资格并推送。正在接续的具体片是启动前runner/provider成对检查、HIA三borrow公开服务消费，以及真实MEM到Agentd的状态与评分读集。默认产品provider、独立合格scorer、跨细胞组合和高折扣控制仍有明确未完成项。P2–P5保留独立科学出口；源码树／合同数量、测试计数和持续运行时长不能替代任务收益或全面RSI。
+P0代码修复、P1真实owner/评分消费、后选择评估、SequenceReader与Agentd真实组合，以及CJ04异构MEM和完整原生结果冷回读，均已完成各自功能资格并推送。启动前runner/provider成对检查与HIA三borrow公开服务消费已分别完成真实资格并推送。正在接续的具体片是原始MEM到Agentd选择/独立评估的读集、有限h=1/2的HIA整数核，以及保留完整候选预算的有限权重编辑。默认产品provider、独立合格scorer、跨细胞组合和高折扣控制仍有明确未完成项。P2–P5保留独立科学出口；源码树／合同数量、测试计数和持续运行时长不能替代任务收益或全面RSI。
 
 开发文档与算法文档检查均已再次真实通过。研究与原始证据已接续推至 [1ef932f](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/1ef932f9c5d25c2c7d5b7c46ca58876aee1cc6d2) 和 [8cbcd50](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/8cbcd5051c41bf25e5f414aad842525b86ae62b6)，分别保存初轮实验／推导与 journal、真实消费者、HCSN 复核。旧失败结果及归档保留。
 
