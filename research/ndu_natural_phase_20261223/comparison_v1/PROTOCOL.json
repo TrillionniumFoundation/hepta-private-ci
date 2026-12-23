@@ -15,7 +15,7 @@
     "chronology_scope": "The reader checks immutable declarations, exact request/config/build identities and recorded request-to-native-job bindings. It cannot independently establish the absence of earlier unrecorded evaluation from hashes or wall-clock text. Root must publish the three-request freeze before dispatch and retain the original runtime records."
   },
   "fixed_comparisons": [
-    {"name": "final_phase_trainable_minus_plain", "role": "primary", "left_arm": "phase_trainable", "left_batch": "eval_final", "right_arm": "plain", "right_batch": "eval_final"},
+    {"name": "final_phase_trainable_minus_plain", "role": "secondary", "left_arm": "phase_trainable", "left_batch": "eval_final", "right_arm": "plain", "right_batch": "eval_final"},
     {"name": "final_phase_trainable_minus_phase_fixed", "role": "primary", "left_arm": "phase_trainable", "left_batch": "eval_final", "right_arm": "phase_fixed", "right_batch": "eval_final"},
     {"name": "final_phase_fixed_minus_plain", "role": "secondary", "left_arm": "phase_fixed", "left_batch": "eval_final", "right_arm": "plain", "right_batch": "eval_final"},
     {"name": "plain_final_minus_initial", "role": "within_arm", "left_arm": "plain", "left_batch": "eval_final", "right_arm": "plain", "right_batch": "eval_initial"},

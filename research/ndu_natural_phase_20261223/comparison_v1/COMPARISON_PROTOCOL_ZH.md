@@ -8,7 +8,7 @@
 
 |角色|左侧减右侧|
 |---|---|
-|主要|trainable 最终 eval CE − plain 最终 eval CE|
+|次要|trainable 最终 eval CE − plain 最终 eval CE|
 |主要|trainable 最终 eval CE − fixed 最终 eval CE|
 |次要|fixed 最终 eval CE − plain 最终 eval CE|
 |臂内|plain 最终 eval CE − plain 初始 eval CE|

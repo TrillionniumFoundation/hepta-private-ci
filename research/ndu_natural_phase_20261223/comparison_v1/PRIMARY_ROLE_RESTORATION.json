@@ -1,0 +1,53 @@
+{
+  "schema": "natural-comparison-primary-role-restoration-v1",
+  "reason": "Root reread of the original TRAINING_PROTOCOL_DRAFT.analysis found that final trainable-minus-plain had been promoted from secondary to primary in the comparison metadata. Restore the original sole primary trainable-minus-fixed before any natural evaluation.",
+  "original_training_protocol_sha256": "f06f51c9e1951b0966ce07bf1d4f5cf0a72a4cb1f7dcdad4e5ede47e760a92d5",
+  "original_analysis": {
+    "primary": "final held-out serialized CE: phase_trainable minus phase_fixed",
+    "secondary": [
+      "final phase_trainable minus plain",
+      "final phase_fixed minus plain",
+      "within each arm final minus its own initial held-out serialized CE",
+      "exact expectations of joint quality, modal quality, fee, depth, text validity/length",
+      "all accepted/rejected train decisions and phase/body/base parameter changes"
+    ],
+    "three_arm_specs_frozen_before_first_arm_evaluation": true,
+    "remaining_arms_unchanged_by_intermediate_results": true,
+    "finite_fixed_cohort_only": true,
+    "population_confidence_interval": false,
+    "global_optimal_portfolio_claim": false,
+    "precondition_initial_phase_law_equality_check": "compare saved phase_fixed and phase_trainable initial train/eval raw payload laws after all arms are complete"
+  },
+  "old_comparison_manifest_sha256": "82e45dde3bcb80d6b791a4d910c3501f8c42a7eb8d34137335b67d33c173ac7e",
+  "new_comparison_manifest_sha256": "4272cb91d28b1b8f84d853fa0c6d8833d9d01c23e9a8218059ca39fbafe33758",
+  "only_protocol_semantic_difference": {
+    "comparison": "final_phase_trainable_minus_plain",
+    "field": "role",
+    "before": "primary",
+    "after": "secondary"
+  },
+  "six_comparisons_order_and_numeric_formulas_unchanged": true,
+  "no_real_natural_evaluation_observed_or_executed_at_correction": true,
+  "only_train_only_zero_update_pilot_submitted": true,
+  "first_19_case_receipt_retained_and_not_relabelled": true,
+  "synthetic_tests_reexecuted": false,
+  "full_originals_retained": {
+    "PROTOCOL.json": {
+      "bytes": 6800,
+      "sha256": "c1a1d552a28ce376e15943eec347798051d3b469b6e7fedf03e347b76d2c0bf1"
+    },
+    "SOURCE_MANIFEST.json": {
+      "bytes": 762,
+      "sha256": "82e45dde3bcb80d6b791a4d910c3501f8c42a7eb8d34137335b67d33c173ac7e"
+    },
+    "qualify_comparison.py": {
+      "bytes": 16536,
+      "sha256": "1ee645cae95f0e215a70a959763fc0d7b8cc90d59cadb6690c65e1f714ed1d65"
+    },
+    "COMPARISON_PROTOCOL_ZH.md": {
+      "bytes": 9698,
+      "sha256": "72223149ddd58b0c83e6b447990fe19e55b6362222162f9b03291c46c226da12"
+    }
+  },
+  "current_qualifier_change": "Expected role labels updated to the restored protocol; no input/numeric/comparison change."
+}

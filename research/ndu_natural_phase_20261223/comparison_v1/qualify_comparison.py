@@ -196,7 +196,7 @@ def checks(records, directory):
             arms[arm]['batches'][prefix]['original_CE']={side:artifacts.pair(center) for side in ('lower','upper')}
     results=[compare.difference(spec,arms,error) for spec in protocol['fixed_comparisons']]
     expected=[F(1,8),F(1,16),F(1,16),F(1,32),F(1,32),F(1,32)]
-    assert [value['role'] for value in results]==['primary','primary','secondary','within_arm','within_arm','within_arm']
+    assert [value['role'] for value in results]==['secondary','primary','secondary','within_arm','within_arm','within_arm']
     for value,center in zip(results,expected):
         assert value['unquantized_CE_difference_interval']==dict(lower=artifacts.pair(center-error),upper=artifacts.pair(center+error))
         assert value['classification']=='strictly_positive'
