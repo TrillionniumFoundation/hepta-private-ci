@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.ndu.inference-benchmark.independent-audit.v1",
+  "passed": true,
+  "archive_sha256": "74ab71402d70a001af6b91dd2c504df4ce5f79f4c6c44045cc76baad7cc5e9c6",
+  "confirmation_sha256": "fb65bafe5905fddebe487cb5bf810bef3347a7f9381cd57ebefc4b0bec7f6264",
+  "checker_sha256": "435c3d582f6d583fc1169ba800887ad00cc41c11a083190e83588e2f982a1c5b",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "provenance": {
+    "benchmark_archive_members": 24,
+    "confirmation_archive_members": 36,
+    "all_manifests_and_source_bytes_verified": true,
+    "fixed_model_and_policy_identity_verified": true,
+    "generation_seal_consistent": true
+  },
+  "canonical": {
+    "canonical_records_reconstructed": 57345,
+    "timed_record_digests_verified": 172035,
+    "all_three_prepared_arms_byte_identical": true,
+    "all_later_rounds_identical": true,
+    "static_t_discrete_route_and_cost_verified": true
+  },
+  "timing": {
+    "raw_to_prepared_numpy_speed_ratio": 7.398593368650178,
+    "hia_relative_to_prepared_numpy_extra_time": 0.08457205725868833,
+    "prepared_numpy_relative_to_static_extra_time": 0.06925735430545976,
+    "prepared_hia_relative_to_static_extra_time": 0.1596866484980548,
+    "all_45_seed_round_means_and_five_ratio_pairs_verified": true,
+    "arm_order_counts_reconstructed": true,
+    "warmup_scope": "Retained timer constraints/totals and dynamic-equivalence flags checked; full warmup output bytes were not archived.",
+    "timing_scope": "Archived observations, not a fresh timing run. Repeats reuse the same output streams and are not independent model trials."
+  },
+  "scoring": {
+    "maximum_recomputed_score_errors": {
+      "utility": 0.0,
+      "quality": 0.0,
+      "accuracy": 0.0,
+      "pixel_error": 0.0,
+      "macs": 0.0
+    },
+    "canonical_dynamic_minus_static_sampled_utility": 0.003511636010269517,
+    "score_scope": "One preserved first-round sample per seed and row; this does not replace the earlier exact-expectation confirmation."
+  },
+  "native_scope": "This checker verifies retained native outputs against fresh raw outputs. The separate integer-semantic audit checks the Q24 contract and resource ledger.",
+  "independence": "Does not import benchmark, records, prepared, model, or HIA code; no generator or timing rerun."
+}

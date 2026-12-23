@@ -1,0 +1,13 @@
+{
+  "schema": "hepta.ndu.inference-benchmark.checker-development.v1",
+  "original_experiment_unchanged": true,
+  "numeric_tolerances_unchanged": true,
+  "initial_checker_failed": true,
+  "initial_error": "AssertionError at the assumption that no stored forced_stop flag is true.",
+  "diagnosis": "Frozen numpy_model.py returns forced_stop = len(route) == 2. It denotes completion of both available refiners, not resource exhaustion. There are 1481 such rows in each dynamic arm, and zero in static T.",
+  "correction": "Independently require forced_stop exactly when route_code is TI or IT; retain the hard 18000 MAC check.",
+  "final_audit_sha256": "2739243899eef1ec9d4c7868b9fefe4f789bd2d5dd0c619e068a682b2fb4cd74",
+  "source_of_failure_record": "Observed tool traceback and archived original source, recorded after correcting the development checker.",
+  "original_failure_file_byte_identity_claimed": false,
+  "review_refinement": "Warmup wording distinguishes retained timer/dynamic-flag checks from unavailable full warmup outputs; no experiment changed."
+}
