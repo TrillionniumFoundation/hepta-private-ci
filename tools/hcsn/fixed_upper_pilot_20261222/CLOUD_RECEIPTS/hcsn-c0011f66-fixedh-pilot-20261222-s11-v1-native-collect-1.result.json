@@ -1,0 +1,167 @@
+{
+  "request_id": "hcsn-c0011f66-fixedh-pilot-20261222-s11-v1",
+  "seed": 11,
+  "operation": "collect",
+  "exit_code": 0,
+  "elapsed_seconds": 11.428764390992,
+  "router_state": "COLLECTED",
+  "provider": "colab",
+  "account": "sunfo",
+  "error": null,
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "adapter_job_id": "037c534e-d114-4df9-bb36-c485e79b7d95",
+  "effect_statuses": {
+    "allocate": "confirmed",
+    "bind": "confirmed",
+    "release": "confirmed",
+    "run": "confirmed",
+    "submit_local": "confirmed"
+  },
+  "receipt_fields": {
+    "allocate": [
+      "actual_spec",
+      "endpoint",
+      "kernel_submit_attempts",
+      "key",
+      "owned_kernel",
+      "owned_runtime",
+      "phase",
+      "resource_contract",
+      "runtime_submit_attempts",
+      "updated_at"
+    ],
+    "bind": [
+      "actual_spec",
+      "bound_resource_contract_sha256",
+      "endpoint",
+      "kernel_id",
+      "kernel_submit_attempts",
+      "key",
+      "owned_kernel",
+      "owned_runtime",
+      "phase",
+      "profile_hash",
+      "resource_contract",
+      "runtime_submit_attempts",
+      "updated_at"
+    ],
+    "observation": [
+      "cloud_execution_stopped",
+      "code_sha256",
+      "endpoint",
+      "error_code",
+      "job_id",
+      "kernel_id",
+      "local_only_cancel",
+      "payload_sha256",
+      "private_inputs",
+      "remote_dir",
+      "resource_contract",
+      "session_id",
+      "state",
+      "submit_attempts",
+      "updated_at"
+    ],
+    "release": [
+      "actual_spec",
+      "bound_resource_contract_sha256",
+      "endpoint",
+      "kernel_id",
+      "kernel_submit_attempts",
+      "key",
+      "owned_kernel",
+      "owned_runtime",
+      "phase",
+      "profile_hash",
+      "release_submit_attempts",
+      "resource_contract",
+      "runtime_submit_attempts",
+      "updated_at"
+    ],
+    "run": [
+      "cloud_execution_stopped",
+      "code_sha256",
+      "endpoint",
+      "error_code",
+      "job_id",
+      "kernel_id",
+      "local_only_cancel",
+      "payload_sha256",
+      "private_inputs",
+      "remote_dir",
+      "resource_contract",
+      "session_id",
+      "state",
+      "submit_attempts",
+      "updated_at"
+    ],
+    "submit_local": [
+      "cloud_execution_stopped",
+      "code_sha256",
+      "endpoint",
+      "error_code",
+      "job_id",
+      "kernel_id",
+      "local_only_cancel",
+      "payload_sha256",
+      "private_inputs",
+      "remote_dir",
+      "resource_contract",
+      "session_id",
+      "state",
+      "submit_attempts",
+      "updated_at"
+    ]
+  },
+  "allocation": {
+    "key": "hc-5fb055e43fb44118eeba58f74cf74e343f3f6e60",
+    "phase": "runtime_ready",
+    "owned_runtime": true,
+    "runtime_submit_attempts": 1
+  },
+  "allocation_endpoint_present": true,
+  "release": {
+    "key": "hc-5fb055e43fb44118eeba58f74cf74e343f3f6e60",
+    "phase": "released",
+    "owned_runtime": true,
+    "runtime_submit_attempts": 1
+  },
+  "release_blocker": null,
+  "outputs": {
+    "directory": "/home/qian-qi/.local/state/hepta-compute/jobs/5fb055e43fb44118eeba58f74cf74e343f3f6e60f28f7bc99511de1ad5621a2c/outputs",
+    "files": [
+      {
+        "bytes": 474144,
+        "name": "SEED_11.zip",
+        "path": "/home/qian-qi/.local/state/hepta-compute/jobs/5fb055e43fb44118eeba58f74cf74e343f3f6e60f28f7bc99511de1ad5621a2c/outputs/artifacts/SEED_11.zip",
+        "sha256": "2952a89c951d271a00aec3ac600a76f9d843d37bda78d18267148977e3fdee47"
+      }
+    ],
+    "logs": {
+      "stderr": {
+        "bytes": 0,
+        "complete": true,
+        "path": "/home/qian-qi/.local/state/hepta-compute/jobs/5fb055e43fb44118eeba58f74cf74e343f3f6e60f28f7bc99511de1ad5621a2c/outputs/logs/stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 376,
+        "complete": true,
+        "path": "/home/qian-qi/.local/state/hepta-compute/jobs/5fb055e43fb44118eeba58f74cf74e343f3f6e60f28f7bc99511de1ad5621a2c/outputs/logs/stdout.log",
+        "sha256": "4b89a3f1c422a2b22cfbb66c6e508a174f34ac54ffbe0ee1d85125c4805a91cc"
+      }
+    },
+    "missing_expected_artifacts": []
+  },
+  "stdout_bytes": 10718,
+  "stdout_sha256": "1e1e8387f61a743f2ce7e210aba26845294539de7c5d1f560bd23846cbb01a55",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "raw_response_retained_at": "/home/qian-qi/work/hcsn-c0011f66-fixedh-pilot-20261222-v1/receipts/hcsn-c0011f66-fixedh-pilot-20261222-s11-v1-native-collect-1",
+  "automatic_retry": false
+}

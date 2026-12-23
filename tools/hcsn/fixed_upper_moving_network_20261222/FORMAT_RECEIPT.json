@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.hcsn.moving-network-format-receipt.v1",
+  "host": "desktop",
+  "job_id": "1a2a135238f-d253-fad1",
+  "source_sha256": {
+    "network.py": {
+      "sha256": "b523e358dbf9ce3279165dbb2748787745c2ad80c8cc01d5cfd438d6c41ac391",
+      "bytes": 16202
+    },
+    "direct_target.py": {
+      "sha256": "f178be87b3bda495a0bf8ec49419a99057f90748c4c7cc0d2873be9b69618cca",
+      "bytes": 6223
+    },
+    "qualify.py": {
+      "sha256": "12f1c459a5166d50e2f3a9a63a90bad2b00856d74409ad1ff1046ab5bcaddfa9",
+      "bytes": 17795
+    }
+  },
+  "actual_formatting": {
+    "schema": "hepta.hcsn.fixed-H.cloud-helper-format.v1",
+    "source_directory": "/home/qian-qi/work/hcsn-c0011f66a271-buildqual-20261222/source",
+    "source_baseline": "48e46d169f1d56a6cdc156c520e10c9cc927bdb4",
+    "command": [
+      "/home/qian-qi/.cargo/bin/just",
+      "fmt"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 0.43897471902891994,
+    "stdout": "",
+    "stderr": "",
+    "files_checked": 24,
+    "before_matches": true,
+    "after_unchanged": true,
+    "scope": "Task-owned isolated source snapshot; tools/hcsn Python is outside repository formatter Python groups."
+  },
+  "qualification_job": "1a2a13129c8-d253-fa22",
+  "qualification_sha256": "f89be1c06f21863e9a655c10315c3c209d67f3f52ca52c8fdaf132733aa7eb1a",
+  "qualification_npz_sha256": "6b582467d53e5f21bdf73b9badf43a2f258c1b2605506258279d8876a3548a4c",
+  "tests_repeated_after_format": false
+}

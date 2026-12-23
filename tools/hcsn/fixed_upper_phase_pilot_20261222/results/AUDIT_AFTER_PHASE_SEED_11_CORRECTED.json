@@ -1,0 +1,2661 @@
+{
+  "schema": "hepta.hcsn.fixed-H.phase-pilot-audit.v1",
+  "created_utc": "2026-12-23T04:05:25.475033+00:00",
+  "auditor_sha256": "ce4fba746f8d88157ac3ef75ba12c5ec6714631b8e3cc2928fae040807717970",
+  "base_auditor_sha256": "6d337122126056f582d2ce80f115d33f7f740a1a6afcaf9c4933e8fcd8b25bac",
+  "protocol_sha256": "4befadfe60e0246ac78ab2f23a97ce3209b152a6b3f9727556907483ae834303",
+  "frozen_commit": "584d0060d1eb6c97df0f05bbf76b2685d8fb9352",
+  "runner_sha256": "ca69a31573ab403ba7345e7a03f2d456d58dd00c03d8558103ec6e11a9138920",
+  "execution": {
+    "route": "rog",
+    "environment_id": "rog-python3.14.4-numpy2.3.5-scipy1.16.3-blas1"
+  },
+  "local_scientific_sources_match": {
+    "fixed_upper_cost_20261222/fixed_upper.py": true,
+    "fixed_upper_phase_20261222/phase.py": true,
+    "fixed_upper_phase_network_20261222/network.py": true,
+    "fixed_upper_pilot_20261222/prepare.py": true,
+    "fixed_upper_pilot_20261222/readout.py": true,
+    "fixed_upper_pilot_20261222/PROTOCOL.json": true,
+    "fixed_upper_phase_pilot_20261222/PROTOCOL.json": true,
+    "fixed_upper_phase_pilot_20261222/run_seed.py": true
+  },
+  "data_sha256": "511c6e1573c8a848ebfcdda27d554e68e157d7a7344fbf02154ab9837f7ec26c",
+  "data_manifest_sha256": "5df39b22cbfdfd1cdc625d47ca1b542bdf39717770234fb8c19d917bbb8b0737",
+  "status_counts": {
+    "completed": 1,
+    "missing": 4
+  },
+  "seeds": [
+    {
+      "seed": 11,
+      "path": "/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source/tools/hcsn/fixed_upper_phase_pilot_20261222/results/PHASE_SEED_11.zip",
+      "status": "completed",
+      "eligible_for_complete_aggregate": true,
+      "archive_sha256": "664a83f2e87855c108c288beaa277e4a4195e56786cf906ea36bd0ece1f0ff0f",
+      "members": {
+        "RESULTS.json": {
+          "bytes": 21538,
+          "sha256": "b9c388a923a3983b97cd8190797829b8b1271f3ad1f53c3c63b434e04d75fadc"
+        },
+        "TRACE.json": {
+          "bytes": 945905,
+          "sha256": "60e7048765ed7c4e8fc7827ec081c916d51a60b97d668806aa8fff2dd3b4126f"
+        },
+        "PARAMETERS.npz": {
+          "bytes": 8625,
+          "sha256": "b90eec04148ac65a9c7820d8fb98b58720758c4abb24772e4bad484d3e44a489"
+        },
+        "OUTPUTS.npz": {
+          "bytes": 1336209,
+          "sha256": "409e6aca78ce46341137edc4a566ed907472f39c6e8f2ff215c72f2e620be31e"
+        }
+      },
+      "result": {
+        "schema": "hepta.hcsn.fixed-H.phase-pilot-results.v1",
+        "seed": 11,
+        "status": "completed",
+        "protocol_sha256": "4befadfe60e0246ac78ab2f23a97ce3209b152a6b3f9727556907483ae834303",
+        "frozen_commit": "584d0060d1eb6c97df0f05bbf76b2685d8fb9352",
+        "source_sha256": {
+          "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+          "fixed_upper_phase_20261222/phase.py": "7d275ca50c91f4e42291e4e054ec260c218c1afb223a1efe756faf95c3e0dc00",
+          "fixed_upper_phase_network_20261222/network.py": "bf34cde28e1350e6a30cc4b24cfa3ba1f8d418f29ec6be223c89bb87260b0b0f",
+          "fixed_upper_pilot_20261222/prepare.py": "4d555ab28145e56427cd1e5037e3c6d1182b9b8f6ee8d70e6d466551140c7f0c",
+          "fixed_upper_pilot_20261222/readout.py": "23fd628d9e8e73eece05e0e10ce29e973a1609721947f8eb211c200959725410",
+          "fixed_upper_pilot_20261222/PROTOCOL.json": "386c2f2fb3e8bf538934b9939c2c7e6c9a1c9435155b739077403ade588cce7f",
+          "fixed_upper_phase_pilot_20261222/PROTOCOL.json": "4befadfe60e0246ac78ab2f23a97ce3209b152a6b3f9727556907483ae834303",
+          "fixed_upper_phase_pilot_20261222/run_seed.py": "ca69a31573ab403ba7345e7a03f2d456d58dd00c03d8558103ec6e11a9138920"
+        },
+        "request_id": "hcsn-c0011f66-fixedh-phase-pilot-20261222-s11-v1",
+        "execution": {
+          "route": "rog",
+          "environment_id": "rog-python3.14.4-numpy2.3.5-scipy1.16.3-blas1"
+        },
+        "metrics": {
+          "phase_initial": {
+            "fit": {
+              "mean_ce": 2.3400048224497763,
+              "sum_ce": 299.52061727357136,
+              "correct": 11,
+              "rows": 128,
+              "accuracy": 0.0859375
+            },
+            "development": {
+              "mean_ce": 2.3325096142314266,
+              "sum_ce": 597.1224612432452,
+              "correct": 21,
+              "rows": 256,
+              "accuracy": 0.08203125
+            }
+          },
+          "phase_frozen_ce_newton": {
+            "fit": {
+              "mean_ce": 1.5914046320491004,
+              "sum_ce": 203.69979290228486,
+              "correct": 52,
+              "rows": 128,
+              "accuracy": 0.40625
+            },
+            "development": {
+              "mean_ce": 1.7109506057203432,
+              "sum_ce": 438.00335506440786,
+              "correct": 79,
+              "rows": 256,
+              "accuracy": 0.30859375
+            }
+          },
+          "phase_joint_adam": {
+            "fit": {
+              "mean_ce": 1.9106027627361148,
+              "sum_ce": 244.5571536302227,
+              "correct": 41,
+              "rows": 128,
+              "accuracy": 0.3203125
+            },
+            "development": {
+              "mean_ce": 2.2451285347272805,
+              "sum_ce": 574.7529048901838,
+              "correct": 63,
+              "rows": 256,
+              "accuracy": 0.24609375
+            }
+          },
+          "matched_tanh_reservoir_ce_newton": {
+            "fit": {
+              "mean_ce": 1.0813972362202824,
+              "sum_ce": 138.41884623619615,
+              "correct": 79,
+              "rows": 128,
+              "accuracy": 0.6171875
+            },
+            "development": {
+              "mean_ce": 1.302080407312156,
+              "sum_ce": 333.3325842719119,
+              "correct": 150,
+              "rows": 256,
+              "accuracy": 0.5859375
+            }
+          }
+        },
+        "optimizer_status": {
+          "phase_frozen_ce_newton": "stationary",
+          "matched_tanh_reservoir_ce_newton": "stationary",
+          "phase_joint_adam": "fixed_budget_completed"
+        },
+        "interpretation": [
+          "This is a new fixed-clock two-state dynamical model using borrowed stationary channel shapes, not the earlier probability/reset/queue neuron.",
+          "The fixed boundary margin x-b is not an adaptive free boundary, and RK4 is not a closed-form temporal solution.",
+          "Single-cell continuous Hopf evidence does not establish synchronized spiking, exact finite-step Hopf thresholds, biological realism or a network-level phase transition.",
+          "Frozen phase CE and reservoir CE share six head inputs and 70 trainable head coordinates; their feature dynamics, state sizes and computational costs differ.",
+          "Joint Adam learns 100 coordinates versus the frozen arms' 70; comparisons must identify their different trainable spaces.",
+          "The exposed development split supports descriptive exploratory comparison, not a new independent-test generalization claim.",
+          "No result here alone establishes BP replacement, time-to-quality, energy, Transformer, encoder or multimodal large-model superiority."
+        ],
+        "environment": {
+          "python": "3.14.4",
+          "numpy": "2.3.5",
+          "scipy": "1.16.3",
+          "mpmath": "1.3.0",
+          "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+          "blas_thread_environment": {
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "NUMEXPR_NUM_THREADS": "1"
+          }
+        },
+        "data_manifest": {
+          "schema": "hepta.hcsn.fixed-H.pilot-data.v1",
+          "protocol_sha256": "386c2f2fb3e8bf538934b9939c2c7e6c9a1c9435155b739077403ade588cce7f",
+          "prepare_sha256": "4d555ab28145e56427cd1e5037e3c6d1182b9b8f6ee8d70e6d466551140c7f0c",
+          "archive_sha256": "94472892e6683380c82bc417c800b60b46fc2dcfd6655386feb2acaa89803dcd",
+          "members": {
+            "fit": {
+              "member": "inputs/fit_inputs.bin",
+              "sha256": "02158986a9070faad0c03ff6ccc6528bad5d745b3b0f1b7b997efa7cafef025b",
+              "original_rows": 5999,
+              "selected_rows": 128,
+              "row_ids": [
+                17,
+                54,
+                91,
+                128,
+                165,
+                202,
+                239,
+                276,
+                313,
+                350,
+                387,
+                424,
+                461,
+                498,
+                535,
+                572,
+                609,
+                646,
+                683,
+                720,
+                757,
+                794,
+                831,
+                868,
+                905,
+                942,
+                979,
+                1016,
+                1053,
+                1090,
+                1127,
+                1164,
+                1201,
+                1238,
+                1275,
+                1312,
+                1349,
+                1386,
+                1423,
+                1460,
+                1497,
+                1534,
+                1571,
+                1608,
+                1645,
+                1682,
+                1719,
+                1756,
+                1793,
+                1830,
+                1867,
+                1904,
+                1941,
+                1978,
+                2015,
+                2052,
+                2089,
+                2126,
+                2163,
+                2200,
+                2237,
+                2274,
+                2311,
+                2348,
+                2385,
+                2422,
+                2459,
+                2496,
+                2533,
+                2570,
+                2607,
+                2644,
+                2681,
+                2718,
+                2755,
+                2792,
+                2829,
+                2866,
+                2903,
+                2940,
+                2977,
+                3014,
+                3051,
+                3088,
+                3125,
+                3162,
+                3199,
+                3236,
+                3273,
+                3310,
+                3347,
+                3384,
+                3421,
+                3458,
+                3495,
+                3532,
+                3569,
+                3606,
+                3643,
+                3680,
+                3717,
+                3754,
+                3791,
+                3828,
+                3865,
+                3902,
+                3939,
+                3976,
+                4013,
+                4050,
+                4087,
+                4124,
+                4161,
+                4198,
+                4235,
+                4272,
+                4309,
+                4346,
+                4383,
+                4420,
+                4457,
+                4494,
+                4531,
+                4568,
+                4605,
+                4642,
+                4679,
+                4716
+              ]
+            },
+            "development": {
+              "member": "inputs/development_inputs.bin",
+              "sha256": "ea7433fb6da645255eabed3b2ef3540fdb44fcc0e01ddad47335bb6cbd8430d6",
+              "original_rows": 1495,
+              "selected_rows": 256,
+              "row_ids": [
+                11,
+                64,
+                117,
+                170,
+                223,
+                276,
+                329,
+                382,
+                435,
+                488,
+                541,
+                594,
+                647,
+                700,
+                753,
+                806,
+                859,
+                912,
+                965,
+                1018,
+                1071,
+                1124,
+                1177,
+                1230,
+                1283,
+                1336,
+                1389,
+                1442,
+                0,
+                53,
+                106,
+                159,
+                212,
+                265,
+                318,
+                371,
+                424,
+                477,
+                530,
+                583,
+                636,
+                689,
+                742,
+                795,
+                848,
+                901,
+                954,
+                1007,
+                1060,
+                1113,
+                1166,
+                1219,
+                1272,
+                1325,
+                1378,
+                1431,
+                1484,
+                42,
+                95,
+                148,
+                201,
+                254,
+                307,
+                360,
+                413,
+                466,
+                519,
+                572,
+                625,
+                678,
+                731,
+                784,
+                837,
+                890,
+                943,
+                996,
+                1049,
+                1102,
+                1155,
+                1208,
+                1261,
+                1314,
+                1367,
+                1420,
+                1473,
+                31,
+                84,
+                137,
+                190,
+                243,
+                296,
+                349,
+                402,
+                455,
+                508,
+                561,
+                614,
+                667,
+                720,
+                773,
+                826,
+                879,
+                932,
+                985,
+                1038,
+                1091,
+                1144,
+                1197,
+                1250,
+                1303,
+                1356,
+                1409,
+                1462,
+                20,
+                73,
+                126,
+                179,
+                232,
+                285,
+                338,
+                391,
+                444,
+                497,
+                550,
+                603,
+                656,
+                709,
+                762,
+                815,
+                868,
+                921,
+                974,
+                1027,
+                1080,
+                1133,
+                1186,
+                1239,
+                1292,
+                1345,
+                1398,
+                1451,
+                9,
+                62,
+                115,
+                168,
+                221,
+                274,
+                327,
+                380,
+                433,
+                486,
+                539,
+                592,
+                645,
+                698,
+                751,
+                804,
+                857,
+                910,
+                963,
+                1016,
+                1069,
+                1122,
+                1175,
+                1228,
+                1281,
+                1334,
+                1387,
+                1440,
+                1493,
+                51,
+                104,
+                157,
+                210,
+                263,
+                316,
+                369,
+                422,
+                475,
+                528,
+                581,
+                634,
+                687,
+                740,
+                793,
+                846,
+                899,
+                952,
+                1005,
+                1058,
+                1111,
+                1164,
+                1217,
+                1270,
+                1323,
+                1376,
+                1429,
+                1482,
+                40,
+                93,
+                146,
+                199,
+                252,
+                305,
+                358,
+                411,
+                464,
+                517,
+                570,
+                623,
+                676,
+                729,
+                782,
+                835,
+                888,
+                941,
+                994,
+                1047,
+                1100,
+                1153,
+                1206,
+                1259,
+                1312,
+                1365,
+                1418,
+                1471,
+                29,
+                82,
+                135,
+                188,
+                241,
+                294,
+                347,
+                400,
+                453,
+                506,
+                559,
+                612,
+                665,
+                718,
+                771,
+                824,
+                877,
+                930,
+                983,
+                1036,
+                1089,
+                1142,
+                1195,
+                1248,
+                1301,
+                1354,
+                1407,
+                1460,
+                18,
+                71
+              ]
+            }
+          },
+          "data_sha256": "511c6e1573c8a848ebfcdda27d554e68e157d7a7344fbf02154ab9837f7ec26c",
+          "arrays": {
+            "fit_x": {
+              "shape": [
+                128,
+                8,
+                5
+              ],
+              "dtype": "float64",
+              "sha256": "2d4a696b13c5e1d140eb019e3910633fe0e9887b8a44930eb9c006959da11f61"
+            },
+            "fit_y": {
+              "shape": [
+                128
+              ],
+              "dtype": "int64",
+              "sha256": "be53a1802d99316cc4f7c5dc556fa57aa715fc6ca6e91644c850bd2f89990448"
+            },
+            "fit_ids": {
+              "shape": [
+                128
+              ],
+              "dtype": "int64",
+              "sha256": "a503895367cf0337097d58a827986078fb481b5734b28b78cc3798e1f449ebbe"
+            },
+            "development_x": {
+              "shape": [
+                256,
+                8,
+                5
+              ],
+              "dtype": "float64",
+              "sha256": "b08ab79e806a7e5dc07d50bf2faf4acc0da9e5be3610400c61e2865cf88cff73"
+            },
+            "development_y": {
+              "shape": [
+                256
+              ],
+              "dtype": "int64",
+              "sha256": "bb5f8dc8979bd82cbe31a21fb14c3be683b92fa440ad704bb30bfa8e283228e0"
+            },
+            "development_ids": {
+              "shape": [
+                256
+              ],
+              "dtype": "int64",
+              "sha256": "2b73c10aac4fb06504f130c501eb6a01ab806680440a13cfa669ce164d42743f"
+            }
+          },
+          "preprocessing": "exact stored f32 converted to f64; 8 original observations each advance one step; no repetition",
+          "fitting_performed": false
+        },
+        "input_arrays": {
+          "fit_x": {
+            "shape": [
+              128,
+              8,
+              5
+            ],
+            "dtype": "float64",
+            "sha256": "2d4a696b13c5e1d140eb019e3910633fe0e9887b8a44930eb9c006959da11f61"
+          },
+          "fit_y": {
+            "shape": [
+              128
+            ],
+            "dtype": "int64",
+            "sha256": "be53a1802d99316cc4f7c5dc556fa57aa715fc6ca6e91644c850bd2f89990448"
+          },
+          "fit_ids": {
+            "shape": [
+              128
+            ],
+            "dtype": "int64",
+            "sha256": "a503895367cf0337097d58a827986078fb481b5734b28b78cc3798e1f449ebbe"
+          },
+          "development_x": {
+            "shape": [
+              256,
+              8,
+              5
+            ],
+            "dtype": "float64",
+            "sha256": "b08ab79e806a7e5dc07d50bf2faf4acc0da9e5be3610400c61e2865cf88cff73"
+          },
+          "development_y": {
+            "shape": [
+              256
+            ],
+            "dtype": "int64",
+            "sha256": "bb5f8dc8979bd82cbe31a21fb14c3be683b92fa440ad704bb30bfa8e283228e0"
+          },
+          "development_ids": {
+            "shape": [
+              256
+            ],
+            "dtype": "int64",
+            "sha256": "2b73c10aac4fb06504f130c501eb6a01ab806680440a13cfa669ce164d42743f"
+          }
+        },
+        "parameters": {
+          "body": 30,
+          "head": 70,
+          "body_shapes": {
+            "U_0": [
+              3,
+              5
+            ],
+            "bias_0": [
+              3
+            ],
+            "U_1": [
+              3,
+              3
+            ],
+            "bias_1": [
+              3
+            ]
+          }
+        },
+        "network_configuration": {
+          "profile": "hepta.hcsn.fixed-H.phase-network.sample-hold-rk4.v1",
+          "widths": [
+            3,
+            3
+          ],
+          "input_dim": 5,
+          "dt": 0.8,
+          "substeps": 4,
+          "cells": [
+            [
+              {
+                "profile": "hepta.hcsn.fixed-H.two-state-call-risk-phase.research.v1",
+                "physics": {
+                  "mu": -0.5,
+                  "diffusion": 0.03125,
+                  "discount": 0.5,
+                  "reward": 1,
+                  "delay": 0.1,
+                  "upper": 1.75,
+                  "reset": 0.2
+                },
+                "boundary": -0.5,
+                "restoring": 1,
+                "damping": 0.1,
+                "epsilon": 0.1,
+                "gamma": 1,
+                "extension": "endpoint constants; globally C1, generally not C2"
+              },
+              {
+                "profile": "hepta.hcsn.fixed-H.two-state-call-risk-phase.research.v1",
+                "physics": {
+                  "mu": -0.5,
+                  "diffusion": 0.03125,
+                  "discount": 0.5,
+                  "reward": 1,
+                  "delay": 0.1,
+                  "upper": 1.75,
+                  "reset": 0.2
+                },
+                "boundary": -0.5,
+                "restoring": 1,
+                "damping": 0.1,
+                "epsilon": 0.1,
+                "gamma": 1,
+                "extension": "endpoint constants; globally C1, generally not C2"
+              },
+              {
+                "profile": "hepta.hcsn.fixed-H.two-state-call-risk-phase.research.v1",
+                "physics": {
+                  "mu": -0.5,
+                  "diffusion": 0.03125,
+                  "discount": 0.5,
+                  "reward": 1,
+                  "delay": 0.1,
+                  "upper": 1.75,
+                  "reset": 0.2
+                },
+                "boundary": -0.5,
+                "restoring": 1,
+                "damping": 0.1,
+                "epsilon": 0.1,
+                "gamma": 1,
+                "extension": "endpoint constants; globally C1, generally not C2"
+              }
+            ],
+            [
+              {
+                "profile": "hepta.hcsn.fixed-H.two-state-call-risk-phase.research.v1",
+                "physics": {
+                  "mu": -0.5,
+                  "diffusion": 0.03125,
+                  "discount": 0.5,
+                  "reward": 1,
+                  "delay": 0.1,
+                  "upper": 1.75,
+                  "reset": 0.2
+                },
+                "boundary": -0.5,
+                "restoring": 1,
+                "damping": 0.1,
+                "epsilon": 0.1,
+                "gamma": 1,
+                "extension": "endpoint constants; globally C1, generally not C2"
+              },
+              {
+                "profile": "hepta.hcsn.fixed-H.two-state-call-risk-phase.research.v1",
+                "physics": {
+                  "mu": -0.5,
+                  "diffusion": 0.03125,
+                  "discount": 0.5,
+                  "reward": 1,
+                  "delay": 0.1,
+                  "upper": 1.75,
+                  "reset": 0.2
+                },
+                "boundary": -0.5,
+                "restoring": 1,
+                "damping": 0.1,
+                "epsilon": 0.1,
+                "gamma": 1,
+                "extension": "endpoint constants; globally C1, generally not C2"
+              },
+              {
+                "profile": "hepta.hcsn.fixed-H.two-state-call-risk-phase.research.v1",
+                "physics": {
+                  "mu": -0.5,
+                  "diffusion": 0.03125,
+                  "discount": 0.5,
+                  "reward": 1,
+                  "delay": 0.1,
+                  "upper": 1.75,
+                  "reset": 0.2
+                },
+                "boundary": -0.5,
+                "restoring": 1,
+                "damping": 0.1,
+                "epsilon": 0.1,
+                "gamma": 1,
+                "extension": "endpoint constants; globally C1, generally not C2"
+              }
+            ]
+          ],
+          "risk_weights": [
+            [
+              6.2594850859985565,
+              6.2594850859985565,
+              6.2594850859985565
+            ],
+            [
+              6.2594850859985565,
+              6.2594850859985565,
+              6.2594850859985565
+            ]
+          ],
+          "message": "lower layer current macro-step endpoint x-b; b fixed",
+          "schedule": "ascending layers; each layer drive held across all RK4 substeps"
+        },
+        "all_fit_endpoints_locked_before_development": true,
+        "fit_endpoints_lock_elapsed_seconds": 4.800205242121592,
+        "first_development_feature_start_elapsed_seconds": 5.223288698121905,
+        "phases": {
+          "phase_initial_fit": {
+            "wall_seconds": 0.42883344809524715,
+            "cpu_seconds": 0.428054689
+          },
+          "phase_fit_standardization": {
+            "wall_seconds": 0.00010341289453208447,
+            "cpu_seconds": 0.00010373400000007749
+          },
+          "reservoir_fit": {
+            "wall_seconds": 0.0006074931006878614,
+            "cpu_seconds": 0.0002226069999999858
+          },
+          "reservoir_fit_standardization": {
+            "wall_seconds": 3.6708079278469086e-05,
+            "cpu_seconds": 3.673900000000785e-05
+          },
+          "phase_frozen_ce_newton_optimization": {
+            "wall_seconds": 0.003455983940511942,
+            "cpu_seconds": 0.0028420249999999703
+          },
+          "matched_tanh_reservoir_ce_newton_optimization": {
+            "wall_seconds": 0.0013413408305495977,
+            "cpu_seconds": 0.0013412889999999678
+          },
+          "joint_optimization": {
+            "wall_seconds": 4.348995825974271,
+            "cpu_seconds": 4.341341518
+          },
+          "phase_joint_fit": {
+            "wall_seconds": 0.4230756510514766,
+            "cpu_seconds": 0.42307004300000006
+          },
+          "phase_initial_development": {
+            "wall_seconds": 0.8750136969611049,
+            "cpu_seconds": 0.8736150819999997
+          },
+          "phase_joint_development": {
+            "wall_seconds": 0.8373004170134664,
+            "cpu_seconds": 0.8370840350000002
+          },
+          "reservoir_development": {
+            "wall_seconds": 0.00013098400086164474,
+            "cpu_seconds": 0.00013100500000007287
+          },
+          "endpoint_scoring": {
+            "wall_seconds": 0.0004346498753875494,
+            "cpu_seconds": 0.00042711999999944794
+          }
+        },
+        "work": {
+          "phase_initial_fit": {
+            "attempted_rows": 128,
+            "cell_rhs_evaluations": 98304,
+            "scalar_channel_evaluations": 104448,
+            "rk4_cell_substeps": 24576,
+            "trainable_parameters": 30,
+            "completed_rows": 128
+          },
+          "reservoir_fit": {
+            "attempted_timesteps": 8,
+            "completed_timesteps": 8
+          },
+          "joint_forward": {
+            "cell_rhs_evaluations": 737280,
+            "scalar_channel_evaluations": 783360,
+            "rk4_cell_substeps": 184320,
+            "trainable_parameters": 30
+          },
+          "joint_reverse": {
+            "cell_jacobian_transposes": 737280,
+            "new_scalar_channel_evaluations": 0,
+            "affine_pullbacks": 15360
+          },
+          "phase_joint_fit": {
+            "attempted_rows": 128,
+            "cell_rhs_evaluations": 98304,
+            "scalar_channel_evaluations": 104448,
+            "rk4_cell_substeps": 24576,
+            "trainable_parameters": 30,
+            "completed_rows": 128
+          },
+          "phase_initial_development": {
+            "attempted_rows": 256,
+            "cell_rhs_evaluations": 196608,
+            "scalar_channel_evaluations": 208896,
+            "rk4_cell_substeps": 49152,
+            "trainable_parameters": 30,
+            "completed_rows": 256
+          },
+          "phase_joint_development": {
+            "attempted_rows": 256,
+            "cell_rhs_evaluations": 196608,
+            "scalar_channel_evaluations": 208896,
+            "rk4_cell_substeps": 49152,
+            "trainable_parameters": 30,
+            "completed_rows": 256
+          },
+          "reservoir_development": {
+            "attempted_timesteps": 8,
+            "completed_timesteps": 8
+          }
+        },
+        "compute_envelope": {
+          "wall_seconds": 6.936367808142677,
+          "cpu_seconds": 6.912244792
+        },
+        "output_sha256": {
+          "TRACE.json": "60e7048765ed7c4e8fc7827ec081c916d51a60b97d668806aa8fff2dd3b4126f",
+          "PARAMETERS.npz": "b90eec04148ac65a9c7820d8fb98b58720758c4abb24772e4bad484d3e44a489",
+          "OUTPUTS.npz": "409e6aca78ce46341137edc4a566ed907472f39c6e8f2ff215c72f2e620be31e"
+        }
+      },
+      "parameter_keys": [
+        "body0_U_0",
+        "body0_U_1",
+        "body0_bias_0",
+        "body0_bias_1",
+        "body_joint_U_0",
+        "body_joint_U_1",
+        "body_joint_bias_0",
+        "body_joint_bias_1",
+        "head0",
+        "head_joint_last_retained",
+        "head_matched_tanh_reservoir_ce_newton",
+        "head_phase_frozen_ce_newton",
+        "head_phase_initial",
+        "head_phase_joint_adam",
+        "initial_state",
+        "phase_mean",
+        "phase_scale",
+        "reservoir_B",
+        "reservoir_mean",
+        "reservoir_scale"
+      ],
+      "output_keys": [
+        "development_ids",
+        "development_x",
+        "development_y",
+        "fit_ids",
+        "fit_x",
+        "fit_y",
+        "matched_tanh_reservoir_ce_newton_development_logits",
+        "matched_tanh_reservoir_ce_newton_fit_logits",
+        "phase_frozen_ce_newton_development_logits",
+        "phase_frozen_ce_newton_fit_logits",
+        "phase_initial_development_channels",
+        "phase_initial_development_features",
+        "phase_initial_development_logits",
+        "phase_initial_development_states",
+        "phase_initial_fit_channels",
+        "phase_initial_fit_features",
+        "phase_initial_fit_logits",
+        "phase_initial_fit_states",
+        "phase_joint_adam_development_logits",
+        "phase_joint_adam_fit_logits",
+        "phase_joint_development_channels",
+        "phase_joint_development_features",
+        "phase_joint_development_states",
+        "phase_joint_fit_channels",
+        "phase_joint_fit_features",
+        "phase_joint_fit_states",
+        "reservoir_development_features",
+        "reservoir_development_history",
+        "reservoir_fit_features",
+        "reservoir_fit_history"
+      ],
+      "recomputed_metrics": {
+        "phase_initial": {
+          "fit": {
+            "mean_ce": 2.3400048224497767,
+            "sum_ce": 299.5206172735714,
+            "correct": 11,
+            "rows": 128,
+            "accuracy": 0.0859375
+          },
+          "development": {
+            "mean_ce": 2.3325096142314266,
+            "sum_ce": 597.1224612432452,
+            "correct": 21,
+            "rows": 256,
+            "accuracy": 0.08203125
+          }
+        },
+        "phase_frozen_ce_newton": {
+          "fit": {
+            "mean_ce": 1.5914046320491004,
+            "sum_ce": 203.69979290228486,
+            "correct": 52,
+            "rows": 128,
+            "accuracy": 0.40625
+          },
+          "development": {
+            "mean_ce": 1.7109506057203432,
+            "sum_ce": 438.00335506440786,
+            "correct": 79,
+            "rows": 256,
+            "accuracy": 0.30859375
+          }
+        },
+        "phase_joint_adam": {
+          "fit": {
+            "mean_ce": 1.9106027627361144,
+            "sum_ce": 244.55715363022264,
+            "correct": 41,
+            "rows": 128,
+            "accuracy": 0.3203125
+          },
+          "development": {
+            "mean_ce": 2.2451285347272805,
+            "sum_ce": 574.7529048901838,
+            "correct": 63,
+            "rows": 256,
+            "accuracy": 0.24609375
+          }
+        },
+        "matched_tanh_reservoir_ce_newton": {
+          "fit": {
+            "mean_ce": 1.0813972362202824,
+            "sum_ce": 138.41884623619615,
+            "correct": 79,
+            "rows": 128,
+            "accuracy": 0.6171875
+          },
+          "development": {
+            "mean_ce": 1.302080407312156,
+            "sum_ce": 333.3325842719119,
+            "correct": 150,
+            "rows": 256,
+            "accuracy": 0.5859375
+          }
+        }
+      },
+      "audit": {
+        "passed": true,
+        "checks": 1942,
+        "errors": [],
+        "maximum_scaled_error": {
+          "initial": {
+            "value": 2.0563769614774338e-17,
+            "check": "initial/body0_U_1",
+            "absolute": 2.7755575615628914e-17
+          },
+          "reservoir_fit": {
+            "value": 1.5743871633446769e-16,
+            "check": "reservoir_fit/recurrence",
+            "absolute": 2.220446049250313e-16
+          },
+          "reservoir_development": {
+            "value": 1.5721341484969093e-16,
+            "check": "reservoir_development/recurrence",
+            "absolute": 2.220446049250313e-16
+          },
+          "phase_initial_fit": {
+            "value": 0.0,
+            "check": "phase_initial_fit/fixed_initial",
+            "absolute": 0.0
+          },
+          "phase_initial_development": {
+            "value": 0.0,
+            "check": "phase_initial_development/fixed_initial",
+            "absolute": 0.0
+          },
+          "phase_joint_fit": {
+            "value": 0.0,
+            "check": "phase_joint_fit/fixed_initial",
+            "absolute": 0.0
+          },
+          "phase_joint_development": {
+            "value": 0.0,
+            "check": "phase_joint_development/fixed_initial",
+            "absolute": 0.0
+          },
+          "phase": {
+            "value": 0.0,
+            "check": "phase/mean",
+            "absolute": 0.0
+          },
+          "reservoir": {
+            "value": 0.0,
+            "check": "reservoir/mean",
+            "absolute": 0.0
+          },
+          "logits": {
+            "value": 0.0,
+            "check": "logits/phase_initial_fit_logits",
+            "absolute": 0.0
+          },
+          "metrics": {
+            "value": 1.159799214565707e-16,
+            "check": "metrics/phase_joint_adam_fit_logits/sum_ce",
+            "absolute": 5.684341886080802e-14
+          },
+          "newton": {
+            "value": 9.960782199058717e-15,
+            "check": "newton/state_7/gradient",
+            "absolute": 9.960782199058826e-15
+          },
+          "adam": {
+            "value": 7.989942514803212e-17,
+            "check": "adam/update_50/clip",
+            "absolute": 2.220446049250313e-16
+          }
+        },
+        "sections": {
+          "initialization": {
+            "passed": true,
+            "detail": {
+              "phase": "conditional on retained states/channels; no neural physics replay",
+              "reservoir": "full retained recurrence recomputed without fitting"
+            }
+          },
+          "trajectories": {
+            "passed": true,
+            "detail": "State and channel values are retained trajectory inputs, not independently re-integrated."
+          },
+          "standardization": {
+            "passed": true,
+            "detail": null
+          },
+          "predictions": {
+            "passed": true,
+            "detail": {
+              "recomputed": {
+                "phase_initial": {
+                  "fit": {
+                    "mean_ce": 2.3400048224497767,
+                    "sum_ce": 299.5206172735714,
+                    "correct": 11,
+                    "rows": 128,
+                    "accuracy": 0.0859375
+                  },
+                  "development": {
+                    "mean_ce": 2.3325096142314266,
+                    "sum_ce": 597.1224612432452,
+                    "correct": 21,
+                    "rows": 256,
+                    "accuracy": 0.08203125
+                  }
+                },
+                "phase_frozen_ce_newton": {
+                  "fit": {
+                    "mean_ce": 1.5914046320491004,
+                    "sum_ce": 203.69979290228486,
+                    "correct": 52,
+                    "rows": 128,
+                    "accuracy": 0.40625
+                  },
+                  "development": {
+                    "mean_ce": 1.7109506057203432,
+                    "sum_ce": 438.00335506440786,
+                    "correct": 79,
+                    "rows": 256,
+                    "accuracy": 0.30859375
+                  }
+                },
+                "phase_joint_adam": {
+                  "fit": {
+                    "mean_ce": 1.9106027627361144,
+                    "sum_ce": 244.55715363022264,
+                    "correct": 41,
+                    "rows": 128,
+                    "accuracy": 0.3203125
+                  },
+                  "development": {
+                    "mean_ce": 2.2451285347272805,
+                    "sum_ce": 574.7529048901838,
+                    "correct": 63,
+                    "rows": 256,
+                    "accuracy": 0.24609375
+                  }
+                },
+                "matched_tanh_reservoir_ce_newton": {
+                  "fit": {
+                    "mean_ce": 1.0813972362202824,
+                    "sum_ce": 138.41884623619615,
+                    "correct": 79,
+                    "rows": 128,
+                    "accuracy": 0.6171875
+                  },
+                  "development": {
+                    "mean_ce": 1.302080407312156,
+                    "sum_ce": 333.3325842719119,
+                    "correct": 150,
+                    "rows": 256,
+                    "accuracy": 0.5859375
+                  }
+                }
+              },
+              "missing": []
+            }
+          },
+          "phase_frozen_ce_newton": {
+            "passed": true,
+            "detail": {
+              "status": "stationary",
+              "states": 8,
+              "accepted_steps": 7,
+              "gradient_inf": 1.0404871408908889e-14,
+              "threshold": 3.434573285455443e-09,
+              "maximum_solve_residual": 7.057947435329596e-15,
+              "armijo_roundoff_ambiguous": [
+                {
+                  "iteration": 6,
+                  "backtrack": 0,
+                  "margin": 0.0,
+                  "tolerance": 4.283592703618612e-09
+                }
+              ],
+              "endpoint_available": true
+            }
+          },
+          "matched_tanh_reservoir_ce_newton": {
+            "passed": true,
+            "detail": {
+              "status": "stationary",
+              "states": 7,
+              "accepted_steps": 6,
+              "gradient_inf": 1.872922997248061e-11,
+              "threshold": 2.1983483726475292e-09,
+              "maximum_solve_residual": 4.58656183374629e-15,
+              "armijo_roundoff_ambiguous": [
+                {
+                  "iteration": 5,
+                  "backtrack": 0,
+                  "margin": -3.413447302591521e-11,
+                  "tolerance": 3.214017296634391e-09
+                }
+              ],
+              "endpoint_available": true
+            }
+          },
+          "adam": {
+            "passed": true,
+            "detail": {
+              "status": "fixed_budget_completed",
+              "retained_records": 60,
+              "accepted_updates": 60,
+              "derived_first_moments_after_last_gradient": {
+                "U_0": [
+                  [
+                    0.004469132574193492,
+                    -0.007146887423324255,
+                    -0.022279267218042163,
+                    0.04243144784219832,
+                    -0.039663116235471516
+                  ],
+                  [
+                    -0.004097125594582134,
+                    -0.08049785951024234,
+                    0.022988225599033994,
+                    -0.07801315058365367,
+                    -0.025139423055638013
+                  ],
+                  [
+                    -0.0029004911763122823,
+                    0.04796649185431656,
+                    -0.012638253995726524,
+                    0.11712881041716104,
+                    0.02683305812854049
+                  ]
+                ],
+                "U_1": [
+                  [
+                    0.17018955338490016,
+                    0.18224447011656197,
+                    0.17188887421035692
+                  ],
+                  [
+                    0.05947984478326273,
+                    0.006497480029256306,
+                    0.062449293633422026
+                  ],
+                  [
+                    0.0895447946061316,
+                    0.09842032630137398,
+                    0.04980845509303779
+                  ]
+                ],
+                "bias_0": [
+                  -0.19168258348168013,
+                  0.21726067812396502,
+                  -0.38048607913614285
+                ],
+                "bias_1": [
+                  0.5851581897145455,
+                  0.12895603582545595,
+                  0.254969795063767
+                ],
+                "head": [
+                  [
+                    -0.013607593319789722,
+                    -0.0012301815519372024,
+                    0.011940317077154384,
+                    0.006524274907194372,
+                    -0.00963221437100901,
+                    -0.004821587260584264,
+                    0.010445282283321134,
+                    0.01504123296875821,
+                    -0.009507021593981469,
+                    -0.0062764588487091945
+                  ],
+                  [
+                    0.013654910944227716,
+                    0.0012552096823997656,
+                    -0.01192284972838942,
+                    -0.006930284866883396,
+                    0.010048136605331529,
+                    0.0033486398570493534,
+                    -0.009646983251916605,
+                    -0.015384019365442782,
+                    0.010208744129242947,
+                    0.006403147956318165
+                  ],
+                  [
+                    0.002729904948622117,
+                    -0.0020833854547972186,
+                    -0.0007446102916643911,
+                    0.0010690659582308908,
+                    -0.004870232207263504,
+                    0.00478519952095059,
+                    -0.006247820969930724,
+                    0.00435609653359925,
+                    -0.0025688879535517408,
+                    0.0015575216311176899
+                  ],
+                  [
+                    -0.002770452834496979,
+                    0.0020829629451692058,
+                    0.0007142593203847986,
+                    -0.001078497534252463,
+                    0.004911272985909938,
+                    -0.004827717801492786,
+                    0.006338638144984855,
+                    -0.00439612751394871,
+                    0.0025993350933740654,
+                    -0.001576041642302269
+                  ],
+                  [
+                    -0.015975510527116973,
+                    -0.0037871192946447047,
+                    -0.013688672471604851,
+                    0.001904037607928362,
+                    -0.0033233039071427425,
+                    0.0036132092255269227,
+                    0.009236418691932471,
+                    -0.00871584473333821,
+                    0.01929942660805152,
+                    0.006298263014839459
+                  ],
+                  [
+                    0.016463021469202397,
+                    0.0032668598202993705,
+                    0.013662598237808677,
+                    -0.0018721020837804267,
+                    0.003552602681216016,
+                    -0.0056337775526666784,
+                    -0.012686820664507392,
+                    0.007922802224209408,
+                    -0.013468602438913662,
+                    -0.0065858169661581235
+                  ],
+                  [
+                    -0.004633170479751449,
+                    0.0024663197639673987,
+                    -0.005599933699567255,
+                    -0.0029785584551686338,
+                    0.010352739631476498,
+                    -0.005523426066564538,
+                    0.01645176475281774,
+                    -0.012593555973269062,
+                    0.005374410590549628,
+                    -0.004349648955678608
+                  ]
+                ]
+              },
+              "derived_second_moments_after_last_gradient": {
+                "U_0": [
+                  [
+                    0.01424688680333849,
+                    0.00656236736378487,
+                    0.0019795061253961594,
+                    0.009607170876236198,
+                    0.002735268242342142
+                  ],
+                  [
+                    0.0019479802086700994,
+                    0.0010348517215486605,
+                    0.00033313581723985546,
+                    0.001164858060865987,
+                    0.0003875099627098815
+                  ],
+                  [
+                    0.005009426887487622,
+                    0.002617584522371698,
+                    0.0008190518645350131,
+                    0.0031507388204544424,
+                    0.0006094458021592361
+                  ]
+                ],
+                "U_1": [
+                  [
+                    0.04374250359463111,
+                    0.05347294854767333,
+                    0.008488520757647567
+                  ],
+                  [
+                    0.0010477195187680243,
+                    0.0028358922086411647,
+                    0.00027023696441075176
+                  ],
+                  [
+                    0.061332842924465926,
+                    0.07193951962491675,
+                    0.016851304750109954
+                  ]
+                ],
+                "bias_0": [
+                  0.24125155368104287,
+                  0.028239271930759535,
+                  0.09483581471433523
+                ],
+                "bias_1": [
+                  0.2047044046356358,
+                  0.026356465835118026,
+                  0.32056475651028987
+                ],
+                "head": [
+                  [
+                    0.00010149814107052617,
+                    0.0003527715443942513,
+                    0.00026817046735570804,
+                    0.00019530241513219967,
+                    0.0003694240860430304,
+                    0.0008864481208083027,
+                    0.0009947654866223656,
+                    0.00014836521508000873,
+                    0.0007643524983799781,
+                    0.0002635815573035758
+                  ],
+                  [
+                    9.544202703256308e-05,
+                    0.00034169981130697277,
+                    0.0002720860343368896,
+                    0.0001935224684193451,
+                    0.00037897917346694224,
+                    0.0007752664598209928,
+                    0.0008757295733368966,
+                    0.0001470614546903075,
+                    0.0006789852464870396,
+                    0.0002684098853376292
+                  ],
+                  [
+                    2.5905857368728236e-05,
+                    4.655158159956192e-05,
+                    4.0354279680622364e-05,
+                    1.734743932986713e-05,
+                    4.359065396342358e-05,
+                    3.298275729282586e-05,
+                    8.975464131338136e-05,
+                    2.8951841059982274e-05,
+                    1.5669488912495435e-05,
+                    3.085407891104746e-05
+                  ],
+                  [
+                    2.629943289557207e-05,
+                    4.750895576169428e-05,
+                    4.126855613670476e-05,
+                    1.767890005084763e-05,
+                    4.44575291168389e-05,
+                    3.363967092460143e-05,
+                    9.03175813244125e-05,
+                    2.9503455966119688e-05,
+                    1.598512327917717e-05,
+                    3.147244813530007e-05
+                  ],
+                  [
+                    0.00028012672133883763,
+                    0.0003768071344809035,
+                    0.0012319816406132847,
+                    6.0859973673090425e-05,
+                    0.00012707449620898308,
+                    0.0025033631787024016,
+                    0.004602110720608082,
+                    0.00024370028377640877,
+                    0.001520378724831911,
+                    0.0001099900231193555
+                  ],
+                  [
+                    0.0002569707184336294,
+                    0.0003608403486253443,
+                    0.0010985976150846646,
+                    6.368637195220028e-05,
+                    0.00013327505869860473,
+                    0.0019962801445854252,
+                    0.003771021937206113,
+                    0.00024099684348011016,
+                    0.0012626732833597109,
+                    0.0001159500615807265
+                  ],
+                  [
+                    8.792625590441913e-05,
+                    0.00027533077414729933,
+                    0.00022603501568108938,
+                    7.386798095111918e-05,
+                    0.00022886743979670123,
+                    0.00013847910455226683,
+                    0.00015182830737374168,
+                    0.00015730376527377666,
+                    0.00010544129501823194,
+                    0.000163175004819289
+                  ]
+                ]
+              },
+              "gradient_authenticity": "not independently recomputed; saved gradients are replay inputs"
+            }
+          },
+          "configuration": {
+            "passed": true,
+            "detail": null
+          },
+          "durations": {
+            "passed": true,
+            "detail": "Durations and recorded lock times do not independently attest execution order."
+          },
+          "work_counts": {
+            "passed": true,
+            "detail": null
+          }
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "path": "/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source/tools/hcsn/fixed_upper_phase_pilot_20261222/results/PHASE_SEED_29.zip",
+      "status": "missing",
+      "eligible_for_complete_aggregate": false
+    },
+    {
+      "seed": 47,
+      "path": "/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source/tools/hcsn/fixed_upper_phase_pilot_20261222/results/PHASE_SEED_47.zip",
+      "status": "missing",
+      "eligible_for_complete_aggregate": false
+    },
+    {
+      "seed": 71,
+      "path": "/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source/tools/hcsn/fixed_upper_phase_pilot_20261222/results/PHASE_SEED_71.zip",
+      "status": "missing",
+      "eligible_for_complete_aggregate": false
+    },
+    {
+      "seed": 101,
+      "path": "/home/qian-qi/work/hcsn-c0011f66-recovery-20261222-v1/source/tools/hcsn/fixed_upper_phase_pilot_20261222/results/PHASE_SEED_101.zip",
+      "status": "missing",
+      "eligible_for_complete_aggregate": false
+    }
+  ],
+  "aggregate": {
+    "planned_seeds": [
+      11,
+      29,
+      47,
+      71,
+      101
+    ],
+    "verified_complete_seeds": [
+      11
+    ],
+    "complete_five_seed_aggregate": false,
+    "excluded": [
+      {
+        "seed": 29,
+        "status": "missing",
+        "audit_passed": null
+      },
+      {
+        "seed": 47,
+        "status": "missing",
+        "audit_passed": null
+      },
+      {
+        "seed": 71,
+        "status": "missing",
+        "audit_passed": null
+      },
+      {
+        "seed": 101,
+        "status": "missing",
+        "audit_passed": null
+      }
+    ],
+    "arms": {
+      "phase_initial": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 2.3400048224497767
+            },
+            "mean": 2.3400048224497767,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 11
+            },
+            "mean": 11.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.0859375
+            },
+            "mean": 0.0859375,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 2.3325096142314266
+            },
+            "mean": 2.3325096142314266,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 21
+            },
+            "mean": 21.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.08203125
+            },
+            "mean": 0.08203125,
+            "sample_std": null
+          }
+        }
+      },
+      "phase_frozen_ce_newton": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 1.5914046320491004
+            },
+            "mean": 1.5914046320491004,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 52
+            },
+            "mean": 52.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.40625
+            },
+            "mean": 0.40625,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 1.7109506057203432
+            },
+            "mean": 1.7109506057203432,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 79
+            },
+            "mean": 79.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.30859375
+            },
+            "mean": 0.30859375,
+            "sample_std": null
+          }
+        }
+      },
+      "phase_joint_adam": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 1.9106027627361144
+            },
+            "mean": 1.9106027627361144,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 41
+            },
+            "mean": 41.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.3203125
+            },
+            "mean": 0.3203125,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 2.2451285347272805
+            },
+            "mean": 2.2451285347272805,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 63
+            },
+            "mean": 63.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.24609375
+            },
+            "mean": 0.24609375,
+            "sample_std": null
+          }
+        }
+      },
+      "matched_tanh_reservoir_ce_newton": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 1.0813972362202824
+            },
+            "mean": 1.0813972362202824,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 79
+            },
+            "mean": 79.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.6171875
+            },
+            "mean": 0.6171875,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 1.302080407312156
+            },
+            "mean": 1.302080407312156,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 150
+            },
+            "mean": 150.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.5859375
+            },
+            "mean": 0.5859375,
+            "sample_std": null
+          }
+        }
+      }
+    },
+    "paired_differences": {
+      "phase_initial minus phase_frozen_ce_newton": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.7486001904006763
+            },
+            "mean": 0.7486001904006763,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -41
+            },
+            "mean": -41.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.3203125
+            },
+            "mean": -0.3203125,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.6215590085110834
+            },
+            "mean": 0.6215590085110834,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -58
+            },
+            "mean": -58.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.2265625
+            },
+            "mean": -0.2265625,
+            "sample_std": null
+          }
+        }
+      },
+      "phase_initial minus phase_joint_adam": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.4294020597136623
+            },
+            "mean": 0.4294020597136623,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -30
+            },
+            "mean": -30.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.234375
+            },
+            "mean": -0.234375,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.08738107950414609
+            },
+            "mean": 0.08738107950414609,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -42
+            },
+            "mean": -42.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.1640625
+            },
+            "mean": -0.1640625,
+            "sample_std": null
+          }
+        }
+      },
+      "phase_initial minus matched_tanh_reservoir_ce_newton": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 1.2586075862294943
+            },
+            "mean": 1.2586075862294943,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -68
+            },
+            "mean": -68.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.53125
+            },
+            "mean": -0.53125,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 1.0304292069192706
+            },
+            "mean": 1.0304292069192706,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -129
+            },
+            "mean": -129.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.50390625
+            },
+            "mean": -0.50390625,
+            "sample_std": null
+          }
+        }
+      },
+      "phase_frozen_ce_newton minus phase_joint_adam": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.31919813068701397
+            },
+            "mean": -0.31919813068701397,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 11
+            },
+            "mean": 11.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.0859375
+            },
+            "mean": 0.0859375,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.5341779290069373
+            },
+            "mean": -0.5341779290069373,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 16
+            },
+            "mean": 16.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.0625
+            },
+            "mean": 0.0625,
+            "sample_std": null
+          }
+        }
+      },
+      "phase_frozen_ce_newton minus matched_tanh_reservoir_ce_newton": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.510007395828818
+            },
+            "mean": 0.510007395828818,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -27
+            },
+            "mean": -27.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.2109375
+            },
+            "mean": -0.2109375,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.4088701984081873
+            },
+            "mean": 0.4088701984081873,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -71
+            },
+            "mean": -71.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.27734375
+            },
+            "mean": -0.27734375,
+            "sample_std": null
+          }
+        }
+      },
+      "phase_joint_adam minus matched_tanh_reservoir_ce_newton": {
+        "fit": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.829205526515832
+            },
+            "mean": 0.829205526515832,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -38
+            },
+            "mean": -38.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.296875
+            },
+            "mean": -0.296875,
+            "sample_std": null
+          }
+        },
+        "development": {
+          "mean_ce": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": 0.9430481274151246
+            },
+            "mean": 0.9430481274151246,
+            "sample_std": null
+          },
+          "correct": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -87
+            },
+            "mean": -87.0,
+            "sample_std": null
+          },
+          "accuracy": {
+            "n": 1,
+            "seeds": [
+              11
+            ],
+            "values": {
+              "11": -0.33984375
+            },
+            "mean": -0.33984375,
+            "sample_std": null
+          }
+        }
+      }
+    },
+    "timing_by_phase": {
+      "endpoint_scoring": {
+        "wall_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.0004346498753875494
+          },
+          "mean": 0.0004346498753875494,
+          "sample_std": null
+        },
+        "cpu_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.00042711999999944794
+          },
+          "mean": 0.00042711999999944794,
+          "sample_std": null
+        }
+      },
+      "joint_optimization": {
+        "wall_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 4.348995825974271
+          },
+          "mean": 4.348995825974271,
+          "sample_std": null
+        },
+        "cpu_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 4.341341518
+          },
+          "mean": 4.341341518,
+          "sample_std": null
+        }
+      },
+      "matched_tanh_reservoir_ce_newton_optimization": {
+        "wall_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.0013413408305495977
+          },
+          "mean": 0.0013413408305495977,
+          "sample_std": null
+        },
+        "cpu_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.0013412889999999678
+          },
+          "mean": 0.0013412889999999678,
+          "sample_std": null
+        }
+      },
+      "phase_fit_standardization": {
+        "wall_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.00010341289453208447
+          },
+          "mean": 0.00010341289453208447,
+          "sample_std": null
+        },
+        "cpu_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.00010373400000007749
+          },
+          "mean": 0.00010373400000007749,
+          "sample_std": null
+        }
+      },
+      "phase_frozen_ce_newton_optimization": {
+        "wall_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.003455983940511942
+          },
+          "mean": 0.003455983940511942,
+          "sample_std": null
+        },
+        "cpu_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.0028420249999999703
+          },
+          "mean": 0.0028420249999999703,
+          "sample_std": null
+        }
+      },
+      "phase_initial_development": {
+        "wall_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.8750136969611049
+          },
+          "mean": 0.8750136969611049,
+          "sample_std": null
+        },
+        "cpu_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.8736150819999997
+          },
+          "mean": 0.8736150819999997,
+          "sample_std": null
+        }
+      },
+      "phase_initial_fit": {
+        "wall_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.42883344809524715
+          },
+          "mean": 0.42883344809524715,
+          "sample_std": null
+        },
+        "cpu_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.428054689
+          },
+          "mean": 0.428054689,
+          "sample_std": null
+        }
+      },
+      "phase_joint_development": {
+        "wall_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.8373004170134664
+          },
+          "mean": 0.8373004170134664,
+          "sample_std": null
+        },
+        "cpu_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.8370840350000002
+          },
+          "mean": 0.8370840350000002,
+          "sample_std": null
+        }
+      },
+      "phase_joint_fit": {
+        "wall_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.4230756510514766
+          },
+          "mean": 0.4230756510514766,
+          "sample_std": null
+        },
+        "cpu_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.42307004300000006
+          },
+          "mean": 0.42307004300000006,
+          "sample_std": null
+        }
+      },
+      "reservoir_development": {
+        "wall_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.00013098400086164474
+          },
+          "mean": 0.00013098400086164474,
+          "sample_std": null
+        },
+        "cpu_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.00013100500000007287
+          },
+          "mean": 0.00013100500000007287,
+          "sample_std": null
+        }
+      },
+      "reservoir_fit": {
+        "wall_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.0006074931006878614
+          },
+          "mean": 0.0006074931006878614,
+          "sample_std": null
+        },
+        "cpu_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 0.0002226069999999858
+          },
+          "mean": 0.0002226069999999858,
+          "sample_std": null
+        }
+      },
+      "reservoir_fit_standardization": {
+        "wall_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 3.6708079278469086e-05
+          },
+          "mean": 3.6708079278469086e-05,
+          "sample_std": null
+        },
+        "cpu_seconds": {
+          "n": 1,
+          "seeds": [
+            11
+          ],
+          "values": {
+            "11": 3.673900000000785e-05
+          },
+          "mean": 3.673900000000785e-05,
+          "sample_std": null
+        }
+      }
+    }
+  },
+  "scope": {
+    "fitting_performed": false,
+    "physics_replayed": false,
+    "bp_replayed": false,
+    "phase": "conditional on saved trajectory/state/channel values; source hashes are not execution attestation",
+    "reservoir": "full retained recurrence independently recomputed",
+    "head": "independent logaddexp CE, gradients, Kronecker Hessian, linear residuals and Armijo",
+    "adam": "full PCG64 batches/global clip/moment/update replay using saved gradients",
+    "timing": "durations do not attest execution order; different-host times are not directly comparable"
+  },
+  "interpretation": [
+    "This is a new fixed-clock two-state dynamical model using borrowed stationary channel shapes, not the earlier probability/reset/queue neuron.",
+    "The fixed boundary margin x-b is not an adaptive free boundary, and RK4 is not a closed-form temporal solution.",
+    "Single-cell continuous Hopf evidence does not establish synchronized spiking, exact finite-step Hopf thresholds, biological realism or a network-level phase transition.",
+    "Frozen phase CE and reservoir CE share six head inputs and 70 trainable head coordinates; their feature dynamics, state sizes and computational costs differ.",
+    "Joint Adam learns 100 coordinates versus the frozen arms' 70; comparisons must identify their different trainable spaces.",
+    "The exposed development split supports descriptive exploratory comparison, not a new independent-test generalization claim.",
+    "No result here alone establishes BP replacement, time-to-quality, energy, Transformer, encoder or multimodal large-model superiority."
+  ]
+}

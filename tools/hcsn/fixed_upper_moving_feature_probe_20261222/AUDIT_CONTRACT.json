@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.hcsn.fixed-H.moving-feature-audit-contract.v1",
+  "status": "fixed_before_any_moving_feature_real_forward_or_fitting",
+  "client_date": "2026-12-22",
+  "purpose": "Independent saved-artifact validation and descriptive all-five aggregation without fitting, neural VJP or integrating the x/v ODE.",
+  "auditor_sources": {
+    "audit_results.py": "3f9d0675496cac2d4d3d2db1b7ab0a97dba1dba65644255b0ea957e6a1f7e95b",
+    "audit_support.py": "6d66e6a694b2ca97d284d20225f74b7b6be60425bca40ea7ef5643bbf180ae4c"
+  },
+  "inherited_sources": {
+    "fixed_upper_pilot_20261222/audit_results.py": "6d337122126056f582d2ce80f115d33f7f740a1a6afcaf9c4933e8fcd8b25bac",
+    "fixed_upper_history_probe_20261222/audit_results.py": "91159cdc4cf0e24d5922312eaa2a3375753cfd6c6a675ad30a1a0b4d26e110bb"
+  },
+  "self_check": {
+    "path": "AUDITOR_SELF_CHECK.json",
+    "sha256": "10dc21a867e92b9b0e963574438f7c79cad70f78cd70551c0c30a840dbee0428",
+    "checks": 27,
+    "passed": true,
+    "real_data_read": false,
+    "real_results_read": false,
+    "optimizer_calls": 0,
+    "linear_solves": 0,
+    "neural_forward": 0,
+    "neural_vjp": 0
+  },
+  "experiment_identity": {
+    "protocol": "Require explicit --protocol-sha256 equal to sealed PROTOCOL.json, and exact scientific-source closure recorded there plus the current protocol SHA.",
+    "commit": "Require explicit --frozen-commit supplied by root after GitHub publication and equal in every scientific result.",
+    "seed_order": [
+      11,
+      29,
+      47,
+      71,
+      101
+    ],
+    "baseline_identities_sha256": "207e6418c8596d58bee817e85bfef755e40f730f6437d551675bcf869d92a78d",
+    "new_moving_results_observed_before_this_contract": 0,
+    "new_moving_forward_or_fit_performed_before_this_contract": 0
+  },
+  "archive_rules": {
+    "outer_members": [
+      "RESULTS.json",
+      "TRACE.json",
+      "PARAMETERS.npz",
+      "OUTPUTS.npz"
+    ],
+    "outer_exact_member_set": true,
+    "maximum_expanded_outer_bytes": 16777216,
+    "maximum_npz_members": 4096,
+    "maximum_expanded_npz_bytes": 16777216,
+    "allowed_numeric_dtype_kinds": [
+      "float",
+      "signed integer",
+      "unsigned integer"
+    ],
+    "object_arrays": false,
+    "nonfinite_arrays": false,
+    "duplicate_members": false,
+    "trace": "Every dense matrix reference has exact arm/iteration path, dtype, shape and unique reference. Referenced arrays and trace-prefixed NPZ members match exactly.",
+    "inventory": "Completed runs have precisely the declared parameter and output arrays; partial runs retain valid subsets and cannot enter the complete aggregate."
+  },
+  "algebra": {
+    "metrics": "Recompute all new and saved baseline fit/development logits, CE, correct counts and accuracy from retained features and heads using independent logaddexp CE.",
+    "initialization": "Reconstruct PCG64 draws in the fixed order and independently evaluate the analytic reference Risk formula; verify all 78 coefficients and 18 initial coordinates.",
+    "boundary_clock": "Recompute nine-step boundary relaxation from saved old-layer observations and each actual external input; the ninth input is exactly zero. No x/v ODE integration is replayed.",
+    "newton": "Recompute every state objective, prior penalty, gradient, gradient norm and threshold; every Hessian with a row-wise independent Kronecker sum; every retained direction residual, descent slope, Armijo candidate, decision and endpoint. No solver or parameter update is executed.",
+    "baselines": "Verify exact previous ZIP/member identities, 27 selected array identities per seed, old protocol/source/environment and current fit data correspondence. Do not refit baselines.",
+    "diagnostics": "Recompute all saved feature ranges, exact constants, correlations, standardized-design SVD/rank/condition and geometric Jacobian summaries from the retained arrays.",
+    "nesting": "Verify the final-six/intercept design embedding into history48. Test the full endpoint objective against the embedded final-six endpoint plus ||g_full||_F^2/2 and a fixed floating comparison allowance; no development ordering claim."
+  },
+  "tolerances": {
+    "ordinary_absolute": 2e-11,
+    "ordinary_relative": 2e-11,
+    "initial_coefficients_and_boundary_recurrence_absolute": 2e-13,
+    "initial_coefficients_and_boundary_recurrence_relative": 2e-13,
+    "normal_residual_gate_strict": 1e-10,
+    "normal_residual_scaling": "infinity norm(H*d+g)/(1+infinity norm(g))",
+    "normal_residual_independent_requirements": "Both the saved source residual and the independently evaluated Kronecker residual must be finite, nonnegative and strictly below 1e-10.",
+    "normal_residual_pair_equality_requirement": false,
+    "normal_residual_pair_difference": "Record saved, independent and absolute difference for every solve; differences alone are not a separate acceptance failure when both residuals meet the unchanged gate.",
+    "stationarity": "Saved gradient_inf <= saved threshold, and independently recomputed gradient_inf <= independently recomputed threshold + 2e-11, preserving the inherited auditor's rounding allowance.",
+    "armijo": "Saved decision must match its saved exact bound. An independently evaluated objective-minus-bound within 2e-11+2e-11*abs(bound) is listed as roundoff-ambiguous; outside that band the independent decision must agree.",
+    "nested_objective_numeric_allowance": "1e-10*(1+abs(embedded_objective)+abs(full_objective)), in addition to the actual strong-convexity gap ||g_full||_F^2/2."
+  },
+  "normal_residual_reason": {
+    "prior_evidence": "The completed fixed-boundary phase head-refit seed47 had source residual 4.290631815549237e-15 and independent Kronecker residual 8.87742402443798e-11, both within the original 1e-10 gate, but their scalar comparison exceeded an unrelated 2e-11 tolerance. Independent 80/120-digit matrix-free HVP gave 1.4331677203301537e-13. Original failed audit and precision addendum remain unchanged.",
+    "prior_precision_report": "tools/hcsn/fixed_upper_phase_head_refit_20261222/results/RESIDUAL_PRECISION_REVIEW.json",
+    "prior_precision_sha256": "9a0e613d60fb9e8adefc3a40b906f324f69762e71c2d563690d0f116b1728f8f",
+    "decision": "Treat the two binary64 residuals as differently rounded estimates and enforce the actual original acceptance gate separately. This changes neither the scientific solver nor its 1e-10 threshold and is declared before any moving-feature outcome.",
+    "root_agreement_received": true
+  },
+  "timing": {
+    "checks": "All phase wall/CPU durations and the envelope are finite and nonnegative; required phase set is present for completed runs; sums do not exceed envelope beyond 1e-6*(1+total). Recorded endpoint-lock ordering lies inside the envelope.",
+    "limits": "Recorded markers and source review are not independent proof of actual execution order. Baseline original timings are provenance only; the new audit does not treat them as a contemporaneous speed comparison."
+  },
+  "aggregation": {
+    "planned_seeds": [
+      11,
+      29,
+      47,
+      71,
+      101
+    ],
+    "retain_all_missing_partial_failed_and_nonstationary": true,
+    "no_imputation": true,
+    "no_seed_or_arm_selection": true,
+    "eligibility": "Only completed scientifically identified artifacts passing all checks enter the descriptive available-case aggregate. A complete result requires all five fixed seeds.",
+    "statistics": "mean, sample standard deviation ddof1 and same-seed paired differences; all seven arms retained; no test-set or significance claim."
+  },
+  "limits_of_evidence": [
+    "x/v trajectory and scalar-field observation authenticity remain conditional on saved arrays and frozen source identities; this audit does not integrate the ODE or attest the process externally.",
+    "Boundary recurrence, feature slicing, all readout algebra and all new Newton trajectories are independently recomputed.",
+    "Development data have been repeatedly exposed. Fixed features and zero body BP do not establish BP replacement, equal architectural capacity, training-speed, energy or large-model advantages."
+  ]
+}

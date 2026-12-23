@@ -1,0 +1,397 @@
+{
+  "schema": "hepta.hcsn.compute-continuation.v1",
+  "date": "2026-12-22",
+  "timezone": "America/New_York",
+  "baseline_commit": "48e46d169f1d56a6cdc156c520e10c9cc927bdb4",
+  "prior_observation": {
+    "path": "COMPUTE_OBSERVATION.json",
+    "git_blob": "1483f9aef3cb169f32dcb793fa2b6bee040db454"
+  },
+  "cloud_evaluations": [
+    {
+      "host": "rog",
+      "job_id": "1a2a0b2b53e-d253-e6b6",
+      "accelerator": "cpu",
+      "created_unix_ms": 1797992396094,
+      "exit_code": 0,
+      "terminal_state": "succeeded",
+      "output_complete": true,
+      "candidates": [
+        {
+          "provider": "kaggle",
+          "candidate_index": 1,
+          "resource": {
+            "accelerator": "cpu"
+          },
+          "ready": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ]
+        },
+        {
+          "provider": "kaggle",
+          "candidate_index": 2,
+          "resource": {
+            "accelerator": "cpu"
+          },
+          "ready": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ]
+        },
+        {
+          "provider": "kaggle",
+          "candidate_index": 3,
+          "resource": {
+            "accelerator": "cpu"
+          },
+          "ready": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ]
+        },
+        {
+          "provider": "colab",
+          "candidate_index": 4,
+          "resource": {
+            "accelerator": "cpu"
+          },
+          "ready": false,
+          "blockers": [
+            "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+          ],
+          "allocation_blockers": []
+        },
+        {
+          "provider": "colab",
+          "candidate_index": 5,
+          "resource": {
+            "accelerator": "cpu"
+          },
+          "ready": true,
+          "blockers": [],
+          "allocation_blockers": []
+        },
+        {
+          "provider": "colab",
+          "candidate_index": 6,
+          "resource": {
+            "accelerator": "cpu"
+          },
+          "ready": true,
+          "blockers": [],
+          "allocation_blockers": []
+        }
+      ]
+    },
+    {
+      "host": "rog",
+      "job_id": "1a2a0b2a5af-d253-e6b3",
+      "accelerator": "T4",
+      "created_unix_ms": 1797992392111,
+      "exit_code": 0,
+      "terminal_state": "succeeded",
+      "output_complete": true,
+      "candidates": [
+        {
+          "provider": "kaggle",
+          "candidate_index": 1,
+          "resource": {
+            "accelerator": "T4"
+          },
+          "ready": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ]
+        },
+        {
+          "provider": "kaggle",
+          "candidate_index": 2,
+          "resource": {
+            "accelerator": "T4"
+          },
+          "ready": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ]
+        },
+        {
+          "provider": "kaggle",
+          "candidate_index": 3,
+          "resource": {
+            "accelerator": "T4"
+          },
+          "ready": false,
+          "blockers": [
+            "HTTP_ERROR"
+          ]
+        },
+        {
+          "provider": "colab",
+          "candidate_index": 4,
+          "resource": {
+            "accelerator": "T4"
+          },
+          "ready": false,
+          "blockers": [
+            "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+          ],
+          "allocation_blockers": []
+        },
+        {
+          "provider": "colab",
+          "candidate_index": 5,
+          "resource": {
+            "accelerator": "T4"
+          },
+          "ready": true,
+          "blockers": [],
+          "allocation_blockers": []
+        },
+        {
+          "provider": "colab",
+          "candidate_index": 6,
+          "resource": {
+            "accelerator": "T4"
+          },
+          "ready": true,
+          "blockers": [],
+          "allocation_blockers": []
+        }
+      ]
+    }
+  ],
+  "cloud_scope": "Fresh read-only readiness observations. Ready does not reserve a resource or establish actual accelerator allocation. No cloud plan, allocation, binding or scientific execution was submitted by this continuation at this point.",
+  "unknown_original_request": {
+    "key": "hcsn-c0011f66-normalized-build-run-20261222-v1",
+    "host": "desktop",
+    "job_id": null,
+    "state": "unknown",
+    "replayed": false,
+    "process_page_attempt": {
+      "first_page": "pending",
+      "continuation": "INVALID_ARGUMENT",
+      "complete_inventory_obtained": false
+    },
+    "extended_metadata_observation": {
+      "host": "mac",
+      "job_id": "1a2a0b2bdd1-d253-e6b8",
+      "state": "succeeded",
+      "exit_code": 0,
+      "matches": [],
+      "coverage": {
+        "prefixes": [
+          "1a2a05",
+          "1a2a06",
+          "1a2a07",
+          "1a2a08",
+          "1a2a09",
+          "1a2a0a",
+          "1a2a0b"
+        ],
+        "host_filter": "desktop",
+        "maximum_records": 6000,
+        "records_read": 2730,
+        "candidate_files_seen": 2730,
+        "configured_state_roots": 1,
+        "configuration_files_read": 1,
+        "read_errors": 0,
+        "cap_reached": false,
+        "deadline_reached": false,
+        "configuration_cap_reached": false,
+        "enumeration_complete": true
+      }
+    },
+    "interpretation": "No exact host/key match in the explicitly recorded complete prefix range. This does not prove no dispatch, termination or failure."
+  },
+  "desktop_format_environment": {
+    "read_only_observation_job": "1a2a0b2ee3e-d253-e6c1",
+    "identity_observation_job": "1a2a0b43881-d253-e6ed",
+    "independent_source_available": true,
+    "tool_versions": {
+      "just": {
+        "version": "just 1.51.0",
+        "exit_code": 0
+      },
+      "rustc": {
+        "version": "rustc 1.95.0 (59807616e 2026-04-14)",
+        "exit_code": 0
+      },
+      "cargo": {
+        "version": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+        "exit_code": 0
+      },
+      "rustfmt": {
+        "version": "rustfmt 1.9.0-stable (59807616e1 2026-04-14)",
+        "exit_code": 0
+      }
+    },
+    "previous_helper_sha256": "73b9a2626805275f2787deef02f9e08fc10d5661f3a84eaed9fe1e9afc6092a7",
+    "files": {
+      "tools/hcsn/reflected_network_20261221/reverse_phase.rs": {
+        "bytes": 2554,
+        "sha256": "92db7a2965e58998db0013b5b50d5deacc46dffc684e56f4e1944fe2990ff537"
+      },
+      "tools/hcsn/reflected_network_20261221/reverse_law.rs": {
+        "bytes": 4893,
+        "sha256": "6673c2afbdce386b1460c2aadfb2d1ef08aabe1af242bc2b155bc97e03eea30b"
+      },
+      "tools/hcsn/reflected_network_20261221/network.rs": {
+        "bytes": 8906,
+        "sha256": "249e799bd92716d00b1717f381a1773a24f57e8a137894bb54f991a8acbf4d93"
+      },
+      "tools/hcsn/reflected_network_20261221/reverse.rs": {
+        "bytes": 6663,
+        "sha256": "e538cec23cc2b3089c25af5b225c186661c477ae82dc9928a0ec505d55ec1a0f"
+      },
+      "tools/hcsn/reflected_network_20261221/data.rs": {
+        "bytes": 3164,
+        "sha256": "0c20cda9be0d563f2a5cf8de59b1d4e4642028af136991769b17283faeeba83e"
+      },
+      "tools/hcsn/reflected_boundary_20261221/reflected_ops.rs": {
+        "bytes": 10425,
+        "sha256": "8359cf5ee4edd65c6a9a2a56dfe85be061be1f75a1f47c2d2737f29f5e91f9cc"
+      },
+      "tools/hcsn/reflected_normalized_bp_20261222/batch.rs": {
+        "bytes": 2848,
+        "sha256": "536fad78466ccb966a42538d4a3d9105a8873738c358a3ec1a952c3b68419fd6"
+      },
+      "tools/hcsn/reflected_normalized_bp_20261222/normalization_tests.rs": {
+        "bytes": 6270,
+        "sha256": "a1fe7950d78d3803a88e02e22f28009955544eba35a335a95ed9035771e0e562"
+      },
+      "tools/hcsn/reflected_normalized_bp_20261222/normalized.rs": {
+        "bytes": 3042,
+        "sha256": "1c3dddd528a5e11d530d5ccc42f08eb2bf4e51722d75b4f0eeeb4fcf18596a0d"
+      },
+      "tools/hcsn/reflected_comparison_20261221/candidates.rs": {
+        "bytes": 9002,
+        "sha256": "3bb44ddd9f59554152009758a9b36d31535e9f02d11a77a3fd9a07147cdc67cf"
+      },
+      "tools/hcsn/reflected_comparison_20261221/batch.rs": {
+        "bytes": 5350,
+        "sha256": "4b0cc104e51227b342ab29c694c0e7d1dbe99674e44508ddd4d7ad8cdda4831d"
+      },
+      "tools/hcsn/reflected_comparison_20261221/direct_targets.rs": {
+        "bytes": 15329,
+        "sha256": "7104bacbd12ce6cbeba4e480a01dff2e3b7390e1a948218ed8d837a996283a7d"
+      },
+      "tools/hcsn/reflected_comparison_20261221/direct_solver.rs": {
+        "bytes": 11241,
+        "sha256": "bdcbe4891749ec46183725a437b7c48d37557e2f823413ed436c36a39cf3a40e"
+      },
+      "tools/hcsn/reflected_comparison_20261221/records.rs": {
+        "bytes": 11046,
+        "sha256": "68f2c93cc5a2b21b1c0d50ae87dd0ecaaba8c049cdc4492faf6fee95d09418ba"
+      },
+      "tools/hcsn/reflected_comparison_20261221/coordinates.rs": {
+        "bytes": 4787,
+        "sha256": "1411219527ac31c24d6b63ea5d843e360eb1263990eef014392456027fa635df"
+      },
+      "tools/hcsn/reflected_comparison_20261221/training.rs": {
+        "bytes": 8945,
+        "sha256": "f9df9915d7ab71dc476d66c9edeebbca9435f69f325205b675e27c024c2eb143"
+      },
+      "tools/hcsn/reflected_comparison_20261221/direct_targets_ce_tests.rs": {
+        "bytes": 763,
+        "sha256": "c1e8d173ebee0c73179a680ca00e07917f3efcdeaf6ac150a6205acab5a3c55d"
+      },
+      "tools/hcsn/reflected_comparison_20261221/preflight.rs": {
+        "bytes": 6809,
+        "sha256": "933591dc928970ad913bd85ee8c0cc48a227bf4ae2a585f0ba2af480621516a0"
+      },
+      "tools/hcsn/reflected_comparison_20261221/comparison.rs": {
+        "bytes": 4391,
+        "sha256": "d65b79ca6691353e3d82863f51d293109acb2ba271743a8e80ca558a286039e8"
+      },
+      "tools/hcsn/reflected_comparison_20261221/direct.rs": {
+        "bytes": 15875,
+        "sha256": "091bd113cd087a0b788e1bcc3713f202f7f8431a8c88b0606306f3705ec72be0"
+      },
+      "codex-rs/hepta-neuron/src/hcsn_qvi.rs": {
+        "bytes": 18313,
+        "sha256": "dd67a32894130ac8ea3eac4e6252ba662015fcd0bce209b972b763ed056fed28"
+      },
+      "justfile": {
+        "bytes": 7838,
+        "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+      },
+      "scripts/format.py": {
+        "bytes": 18117,
+        "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5"
+      },
+      "scripts/just-shell.py": {
+        "bytes": 2030,
+        "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9"
+      }
+    },
+    "baseline_match": {
+      "commit": "48e46d169f1d56a6cdc156c520e10c9cc927bdb4",
+      "files_checked": 24,
+      "all_match": true
+    },
+    "format_execution": {
+      "job_id": "1a2a0b53979-d253-e71a",
+      "host": "desktop",
+      "state": "succeeded",
+      "exit_code": 0,
+      "output_complete": true,
+      "wall_seconds": 0.260278576053679,
+      "formatter_stdout": "",
+      "formatter_stderr": "",
+      "input_files": 24,
+      "before_matches": true,
+      "after_unchanged": true,
+      "scope": "Isolated prior HCSN source subset whose 24 source/support files match commit 48e46d169f1d56a6cdc156c520e10c9cc927bdb4; current changes under tools/hcsn/*.py are outside formatter Python groups. No shared product checkout modified."
+    }
+  },
+  "hia_refresh": {
+    "status": "completed",
+    "request_id": "r-9723f48bbd974f245a1f830b359b44968eb9c2774ae1b450c1c7c7701d9423c0",
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "backend_profiles": [
+      {
+        "id": "hia-backend-v1",
+        "sha256": "8014880ee9d746896b56ca255831d2722a47cc2a93364eb5a5ef70e4bad6c8ee"
+      }
+    ],
+    "language_catalogs": [
+      {
+        "id": "hepta.hia.program.v8",
+        "sha256": "1b2680291060df62d51179b38628fbbc9e7a1af30e17990e4e120502af2b5d32"
+      }
+    ],
+    "change_from_prior": "Manifest catalog and backend profile identity unchanged.",
+    "native_numeric_kernel_executed": false
+  },
+  "scope": "Compute status and source-format qualification only; no scientific training result or performance claim.",
+  "new_cloud_submission_contract": {
+    "observation_only": true,
+    "source_read_job": "1a2a0b75846-d253-e76c",
+    "profile_source_sha256": "c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa",
+    "router_source_sha256": "930cb45c210cf6c2e88babb6805861bb0cd70a56600d1f611192004c7a6697a0",
+    "installed_entry_sha256": "280f6af8c9471d2cead40d18118d5cd56fc112d5aeb7708515cff6e36d670926",
+    "provider": "colab",
+    "recommended_accelerator_for_current_numpy_task": "cpu",
+    "source_max_bytes": 262144,
+    "source_encoding": "utf-8",
+    "request_id_pattern": "[A-Za-z0-9][A-Za-z0-9_.-]{0,63}",
+    "max_artifacts": 32,
+    "artifact_names": "relative normalized paths; stdout and stderr reserved",
+    "resource_profile": "public-ml-600s-work1g-art32m-v1",
+    "max_wall_seconds": 600,
+    "max_work_file_bytes": 1073741824,
+    "max_artifact_bytes": 33554432,
+    "max_output_bytes": 8388608,
+    "input_scope": "Task source and generated/public data; any declared private inputs require the separate explicit private protocol/profile.",
+    "plan_lease_seconds": 900,
+    "lifecycle": [
+      "plan frozen source and exact artifacts",
+      "execute same request ID",
+      "inspect same request ID",
+      "collect and verify retained artifacts"
+    ],
+    "new_scientific_request_planned": false,
+    "original_unknown_request_replayed": false
+  }
+}
