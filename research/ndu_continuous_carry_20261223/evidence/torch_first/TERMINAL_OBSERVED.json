@@ -1,0 +1,47 @@
+{
+  "actual_model_or_dataset": false,
+  "checks": {
+    "actual_model_or_dataset": false,
+    "checks": 3,
+    "cpu_binary64_first_order": true,
+    "finite_difference_checks_added": 0,
+    "new_torch_wiring_evidence_only": true,
+    "numpy_sixteen_check_suite_called": false,
+    "observations": [
+      {
+        "name": "torch_single_feedback_full_vjp",
+        "passed": true
+      },
+      {
+        "name": "torch_two_feedback_shared_parameter_chain",
+        "passed": true
+      },
+      {
+        "name": "torch_zero_steps_and_native_readout_cast",
+        "passed": true
+      }
+    ],
+    "optimizer_called": false,
+    "passed": true,
+    "physical_profile": "hepta.phase.carry.input1.scalar-reference.v1"
+  },
+  "emitted": [
+    "torch_single_feedback_full_vjp",
+    "torch_two_feedback_shared_parameter_chain",
+    "torch_zero_steps_and_native_readout_cast",
+    "torch_summary"
+  ],
+  "error": null,
+  "hold_runtime": false,
+  "legacy_sixteen_suite_called": false,
+  "native_process_exit_must_be_collected_separately": true,
+  "optimizer_called": false,
+  "parent_manifest_sha256": "9a302b0e61e9a2687befdc751c6304051c3daae72b3350a7a694a31044b16a97",
+  "passed": true,
+  "payload_sha256": "83cdc62134a7851136ddaa905fce396366e86fec786d6d1e0a1960fc25115810",
+  "schema": "continuous-carry-torch-three-checks-terminal-v1",
+  "source_before_after_equal": true,
+  "torch_manifest_sha256": "a45c325e83ce5a519899af52d9fa4222be76d8cef9b908e7fc811a7d3f9daa55",
+  "wall_scope": "staging/imports/checks/postchecks; excludes ZIP",
+  "wall_seconds": 3.0213876520001577
+}

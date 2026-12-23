@@ -1,0 +1,182 @@
+{
+  "schema": "continuous-carry-torch-retained-numerical-comparisons-v1",
+  "source_original": {
+    "bytes": 16556,
+    "sha256": "6ace8e289772967b8b9de269a5a4261aeae05b02eefd5e8748248ecefe821a9a"
+  },
+  "passed": true,
+  "archive": {
+    "bytes": 246481,
+    "sha256": "12ee42263d815b5c460b544b1044a913f0c60bd8b4f3ecc51e601da7ad7011ad"
+  },
+  "members": 50,
+  "raw_member_bytes": 696965,
+  "complete_sources_before_after": 19,
+  "complete_record_count": 4,
+  "record_array_count": 457,
+  "gradient_coordinates_compared": 443,
+  "checks": {
+    "torch_single_feedback_full_vjp": {
+      "forward": {
+        "coordinates": 32,
+        "max_absolute_difference": 0,
+        "max_fraction_of_allowance": 0
+      },
+      "gradient_comparisons": {
+        "U_0": {
+          "coordinates": 4,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        },
+        "U_1": {
+          "coordinates": 16,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        },
+        "bias": {
+          "coordinates": 1,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        },
+        "bias_0": {
+          "coordinates": 4,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        },
+        "bias_1": {
+          "coordinates": 4,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        },
+        "feedback0": {
+          "coordinates": 32,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        },
+        "state": {
+          "coordinates": 32,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        },
+        "weight": {
+          "coordinates": 44,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        }
+      },
+      "held_input": {
+        "coordinates": 2,
+        "max_absolute_difference": 0,
+        "max_fraction_of_allowance": 0
+      }
+    },
+    "torch_two_feedback_shared_parameter_chain": {
+      "final": {
+        "coordinates": 32,
+        "max_absolute_difference": 0,
+        "max_fraction_of_allowance": 0
+      },
+      "gradient_comparisons": {
+        "U_0": {
+          "coordinates": 4,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        },
+        "U_1": {
+          "coordinates": 16,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        },
+        "bias": {
+          "coordinates": 1,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        },
+        "bias_0": {
+          "coordinates": 4,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        },
+        "bias_1": {
+          "coordinates": 4,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        },
+        "feedback0": {
+          "coordinates": 32,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        },
+        "feedback1": {
+          "coordinates": 32,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        },
+        "state": {
+          "coordinates": 32,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        },
+        "weight": {
+          "coordinates": 44,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        }
+      },
+      "middle": {
+        "coordinates": 32,
+        "max_absolute_difference": 0,
+        "max_fraction_of_allowance": 0
+      }
+    },
+    "torch_zero_steps_and_native_readout_cast": {
+      "gradient_comparisons": {
+        "U_0": {
+          "coordinates": 4,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        },
+        "U_1": {
+          "coordinates": 16,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        },
+        "bias": {
+          "coordinates": 1,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        },
+        "bias_0": {
+          "coordinates": 4,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        },
+        "bias_1": {
+          "coordinates": 4,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        },
+        "feedback0": {
+          "coordinates": 32,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        },
+        "state": {
+          "coordinates": 32,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        },
+        "weight": {
+          "coordinates": 44,
+          "max_absolute_difference": 0,
+          "max_fraction_of_allowance": 0
+        }
+      }
+    }
+  },
+  "json_scalar_expected_records": [
+    "torch_two_feedback_shared_parameter_chain/bias"
+  ],
+  "scalar_bias_raw_summands_checked": true,
+  "scope": "Read-only original bytes and saved numerical comparisons. No Torch/NumPy import, model, VJP, or qualification re-execution. Actual native exit and provider logs are separately retained by runtime owner."
+}

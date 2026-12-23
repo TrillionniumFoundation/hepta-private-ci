@@ -1,0 +1,92 @@
+{
+  "aggregate_original_bytes": 247279,
+  "build_receipt": {
+    "bytes": 6750,
+    "sha256": "5a8e9d9db43ae6646ab1e7b3c9403584f3211833c31648ded4e6fa22943b538e"
+  },
+  "entry": {
+    "bytes": 54908,
+    "sha256": "21bba895d5459971819a72e6e17d1ae7c273247e4a8607f494f9ce384025e5ef"
+  },
+  "entry_wall_scope": "staging/imports/checks/postchecks; excludes ZIP",
+  "entry_wall_seconds": 3.0213876520001577,
+  "environment": {
+    "packages": {
+      "mpmath": "1.3.0",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "torch": "2.14.1+cpu"
+    },
+    "python": "3.13.18",
+    "torch_interop_threads": 1,
+    "torch_threads": 1
+  },
+  "fixed_checks": [
+    {
+      "name": "torch_single_feedback_full_vjp",
+      "passed": true
+    },
+    {
+      "name": "torch_two_feedback_shared_parameter_chain",
+      "passed": true
+    },
+    {
+      "name": "torch_zero_steps_and_native_readout_cast",
+      "passed": true
+    }
+  ],
+  "full_artifacts_plus_logs": 4,
+  "native_collect_control_exit": 0,
+  "native_execute_control_exit": 0,
+  "native_execution_stopped": true,
+  "native_science_exit": 0,
+  "native_submit_attempts": 1,
+  "owned_resource_release": "released",
+  "parent_manifest_sha256": "9a302b0e61e9a2687befdc751c6304051c3daae72b3350a7a694a31044b16a97",
+  "passed": true,
+  "provider_stderr": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0
+  },
+  "provider_stdout": {
+    "sha256": "b149f9d14d7533444bc0be1b65767cea7bc82d285c0a8aa86cc7fb6fdd7dfdee",
+    "size": 378
+  },
+  "raw_readback": {
+    "all_array_fields": 457,
+    "compared_gradient_coordinates": 443,
+    "failure_scope": "First raw-reader expected scalar-bias representation; legitimate JSON float parser corrected. Scientific source/run unchanged.",
+    "historical_reader_failure_retained": {
+      "bytes": 20633,
+      "sha256": "c6756b201b1b0841a37ec1aeec9bf25ba490d598f8dbd4a16f1260cb601329e5"
+    },
+    "maximum_recorded_gradient_absolute_difference": 0,
+    "not_a_fresh_scientific_replay": true,
+    "report": {
+      "bytes": 16556,
+      "sha256": "6ace8e289772967b8b9de269a5a4261aeae05b02eefd5e8748248ecefe821a9a"
+    }
+  },
+  "records": 4,
+  "release_submit_attempts": 1,
+  "router_state": "COLLECTED",
+  "schema": "continuous-carry-torch-three-checks-public-summary-v1",
+  "scientific_archive": {
+    "bytes": 246481,
+    "sha256": "12ee42263d815b5c460b544b1044a913f0c60bd8b4f3ecc51e601da7ad7011ad"
+  },
+  "scientific_claim_limits": [
+    "No training speedup measurement",
+    "No finite-difference checks added",
+    "No second-order autograd claim",
+    "No fresh model or natural-data generalization claim"
+  ],
+  "scope": "Three first-order wiring checks; complete raw-original readback; no model/dataset/optimizer or old sixteen-check replay",
+  "source_commit": "6afe18a573d9441f52302c67b4af50aa99ddd4d6",
+  "source_identity_unchanged": true,
+  "source_snapshots_before_and_after": 19,
+  "torch_manifest_sha256": "a45c325e83ce5a519899af52d9fa4222be76d8cef9b908e7fc811a7d3f9daa55",
+  "two_durable_original_copies_verified": true,
+  "zip_members": 50,
+  "zip_raw_bytes": 696965
+}
