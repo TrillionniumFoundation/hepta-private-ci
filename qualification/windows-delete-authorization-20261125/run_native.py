@@ -104,7 +104,7 @@ def command(args, evidence, name):
 
 def verify_native(log):
     clean = re.sub(r"\x1b\[[0-9;]*m", "", log)
-    passed = re.findall(r"^\s*PASS\s+\[[^]]+\]\s+" + re.escape(PACKAGE)
+    passed = re.findall(r"^\s*PASS\s+\[[^]]+\]\s+(?:\([0-9]+/[0-9]+\)\s+)?" + re.escape(PACKAGE)
                         + r"\s+(matrix::\w+)\s*$", clean, re.M)
     if len(passed) != 4 or set(passed) != CASES:
         raise RuntimeError("expected exactly the four preregistered passing tests")
@@ -124,7 +124,7 @@ def verify_native(log):
 
 def verify_list_factor(log):
     clean = re.sub(r"\x1b\[[0-9;]*m", "", log)
-    passed = re.findall(r"^\s*PASS\s+\[[^]]+\]\s+" + re.escape(PACKAGE + "::list_factor")
+    passed = re.findall(r"^\s*PASS\s+\[[^]]+\]\s+(?:\([0-9]+/[0-9]+\)\s+)?" + re.escape(PACKAGE + "::list_factor")
                         + r"\s+(list_factor::\S+)\s*$", clean, re.M)
     if passed != [LIST_CASE] or not re.search(
             r"Summary\s+\[[^]]+\] 1 tests? run: 1 passed, 0 skipped", clean):
@@ -142,7 +142,7 @@ def verify_list_factor(log):
 def verify_native_open(log):
     clean = re.sub(r"\x1b\[[0-9;]*m", "", log)
     binary = re.escape(PACKAGE + "::native_open")
-    passed = re.findall(r"^\s*PASS\s+\[[^]]+\]\s+" + binary
+    passed = re.findall(r"^\s*PASS\s+\[[^]]+\]\s+(?:\([0-9]+/[0-9]+\)\s+)?" + binary
                         + r"\s+(native_open::\S+)\s*$", clean, re.M)
     if passed != [NATIVE_OPEN_CASE] or not re.search(
             r"Summary\s+\[[^]]+\] 1 tests? run: 1 passed, 0 skipped", clean):
@@ -190,7 +190,7 @@ def verify_native_open(log):
 def verify_native_disposition(log):
     clean = re.sub(r"\x1b\[[0-9;]*m", "", log)
     binary = re.escape(PACKAGE + "::native_disposition")
-    passed = re.findall(r"^\s*PASS\s+\[[^]]+\]\s+" + binary
+    passed = re.findall(r"^\s*PASS\s+\[[^]]+\]\s+(?:\([0-9]+/[0-9]+\)\s+)?" + binary
                         + r"\s+(native_disposition::\S+)\s*$", clean, re.M)
     if passed != [DISPOSITION_CASE] or not re.search(
             r"Summary\s+\[[^]]+\] 1 tests? run: 1 passed, 0 skipped", clean):

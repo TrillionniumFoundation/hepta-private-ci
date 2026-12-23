@@ -56,7 +56,7 @@ def verify_log(log):
     clean = re.sub(r"\x1b\[[0-9;]*m", "", log)
     require("HEPTA_AUX_INCOMPLETE" not in clean, "incomplete auxiliary row")
     passes = re.findall(
-        r"^\s*PASS\s+\[[^]]+\]\s+" + re.escape(BINARY) + r"\s+(\S+)\s*$", clean, re.M
+        r"^\s*PASS\s+\[[^]]+\]\s+(?:\([0-9]+/[0-9]+\)\s+)?" + re.escape(BINARY) + r"\s+(\S+)\s*$", clean, re.M
     )
     require(
         passes == [CASE]
