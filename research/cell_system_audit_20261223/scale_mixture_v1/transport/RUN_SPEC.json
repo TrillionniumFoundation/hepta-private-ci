@@ -1,0 +1,43 @@
+{
+  "wall_seconds": 600,
+  "science_root": "science_results",
+  "files": [
+    "research/cell_system_audit_20261222/state_risk_v1/belief_kernel.py",
+    "research/cell_system_audit_20261222/state_risk_v1/original/observations.py",
+    "research/cell_system_audit_20261222/state_risk_v1/uniform_filter_v1/quantized_filter.py",
+    "research/cell_system_audit_20261222/state_risk_v1/uniform_mixture_v1/mixture_filter.py",
+    "research/cell_system_audit_20261222/state_risk_v1/v2/data.py",
+    "research/cell_system_audit_20261223/bounded_uniform_v1/bounded_filter.py",
+    "research/cell_system_audit_20261223/matched_training_v1/PROTOCOL.json",
+    "research/cell_system_audit_20261223/matched_training_v1/estimate.py",
+    "research/cell_system_audit_20261223/matched_training_v1/observer.py",
+    "research/cell_system_audit_20261223/matched_training_v1/prepare.py",
+    "research/cell_system_audit_20261223/matched_training_v1/qualify.py",
+    "research/cell_system_audit_20261223/matched_training_v1/run_pair.py",
+    "research/cell_system_audit_20261223/scale_mixture_v1/check_scale.py",
+    "research/cell_system_audit_20261223/scale_mixture_v1/qualify_scale.py",
+    "research/cell_system_audit_20261223/scale_mixture_v1/run_scale.py",
+    "research/cell_system_audit_20261223/scale_mixture_v1/scale_filter.py",
+    "research/cell_system_audit_20261223/scale_mixture_v1/PROTOCOL.json",
+    "frozen_fit/FIT.json",
+    "frozen_fit/PARAMETERS.json"
+  ],
+  "commands": [
+    {
+      "entry": "research/cell_system_audit_20261223/scale_mixture_v1/run_scale.py",
+      "args": [
+        "--fitted",
+        "frozen_fit",
+        "--output",
+        "science_results/development"
+      ]
+    }
+  ],
+  "artifacts": [
+    "science_results/development/RESULT.json",
+    "science_results/development/TRACE.npz",
+    "science_results/development/PARAMETERS_AT_START.json",
+    "science_results/development/PROTOCOL_AT_START.json",
+    "science_results/development/FIT_AT_START.json"
+  ]
+}
