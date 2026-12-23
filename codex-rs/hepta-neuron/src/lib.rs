@@ -27,6 +27,7 @@ mod cell_mem;
 mod cell_mem_codec;
 mod cell_mem_native;
 mod cell_mem_owner;
+mod cell_mem_result;
 #[cfg(test)]
 #[path = "cell_mem_tests.rs"]
 mod cell_mem_tests;
@@ -110,6 +111,8 @@ pub use cell_mem_native::CellMemNativePortV1;
 pub use cell_mem_native::CellMemNativeReturnV1;
 pub use cell_mem_native::run_cell_mem;
 pub use cell_mem_owner::CellMemJournalPartitionV1;
+pub use cell_mem_result::CellMemResultMaterialV1;
+pub use cell_mem_result::MAX_CELL_MEM_RESULT_BYTES_V1;
 pub use cell_owner::CellPartitionOwnerV1;
 pub use cell_population::CellDeferredPreparationV1;
 pub use cell_population::CellDispatchTimingV1;

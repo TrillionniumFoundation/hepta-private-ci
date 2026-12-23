@@ -11,6 +11,7 @@ use crate::cell_mem::*;
 use crate::cell_mem_codec as codec;
 use crate::cell_mem_owner::CellMemJournalPartitionV1;
 use crate::cell_mem_owner::CellMemStoreV1;
+use crate::cell_mem_result::CellMemResultMaterialV1;
 use crate::cell_owner::CellPartitionOwnerV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
@@ -129,6 +130,52 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
                 Err(error)
             }
         }
+    }
+
+    fn require_mem_result_owner(&self) -> Result<(), CellExecutionError> {
+        self.require_healthy()?;
+        if self.header.len() != 40 || !self.header.starts_with(MAGIC) {
+            return Err(CellExecutionError::JournalCorrupt);
+        }
+        if self
+            .witness
+            .current()
+            .map_err(|_| CellExecutionError::OwnerUnavailable)?
+            != self.head
+        {
+            return Err(CellExecutionError::CommitUncertain);
+        }
+        Ok(())
+    }
+
+    /// Seal a fully validated native result for the current durable pending
+    /// operation. This writes nothing. The host must durably retain the returned
+    /// material before treating a crash as recoverable without another dispatch.
+    pub fn seal_mem_result(
+        &self,
+        proposal: &CellMemProposalV1,
+    ) -> Result<CellMemResultMaterialV1, CellExecutionError> {
+        self.require_mem_result_owner()?;
+        if self.mem_owner.check_commit(proposal)?.is_some() {
+            return Err(CellExecutionError::OperationAlreadyCommitted);
+        }
+        let index = self
+            .mem_owner
+            .index(&proposal.prepared.input.snapshot.scope)?;
+        CellMemResultMaterialV1::seal(&self.header, index, proposal)
+    }
+
+    /// Consume retained original results through the existing commit checks.
+    /// No execution token or native/model port is reconstructed. An identical
+    /// completed receipt returns without changing current state or newer pending
+    /// work, even after other partitions have advanced the shared journal.
+    pub fn commit_mem_readback(
+        &mut self,
+        material: &CellMemResultMaterialV1,
+    ) -> Result<CellMemReceiptV1, CellExecutionError> {
+        self.require_mem_result_owner()?;
+        let proposal = material.proposal(&self.header, &self.mem_specs)?;
+        self.commit_mem(proposal)
     }
 
     pub fn mem_snapshot(
