@@ -690,6 +690,22 @@ prefix, extend the deadline, or substitute test admission fixtures. Keep the
 composition in the existing upper host boundary: promoting Agentd's worker-host
 development dependency to a normal dependency would introduce a cycle.
 
+The configured Cell path must bind the witnessed checkpoint to the original
+canonical input, operation scope and full scoring template. Scoring must use
+that committed checkpoint. A candidate change from A to B requires independent
+evaluation material for the actual selected B and compiled context; prebuilt A
+material cannot be relabelled. An installed post-selection material port must
+fail explicitly if its exact use is unavailable, without silently returning to
+the legacy prebuilt path. Verifier configuration and current owner freshness
+remain outside that port. A concrete default provider, qualified scorer and
+final product admission are separate from the existence of this host interface.
+
+Convert the original retained deadline conservatively: capture the monotonic
+anchor before the wall sample and round sampled wall time up at the conversion
+precision. Sampling delay must never extend the original admission/auth window.
+A timed-out caller does not erase a completed durable Cell transition, and an
+unknown operation remains subject to its original readback/recovery contract.
+
 Then add a second typed persistent kernel alongside a Sparse compatibility
 adapter. Request, full state, output receipt, record validator and owner must all
 carry its actual semantics. A separate journal version can retain the V1 reader
@@ -708,6 +724,25 @@ serving process separate. Communication is a typed cross-lineage function.
 Deterministic VERIFY and ACT adapters need not acquire trainable weights.
 A functional lineage may compose DecisionCells and fixed services; the
 seven-lineage partition does not create seven trainable cell kinds.
+
+The common stem is an execution contract: typed ports, private state, parameter
+and code identity, complete transition validation, bounded resources, causal
+read provenance and owner-controlled lifecycle. Use four initial computational
+families under it: semantic heads, temporal dynamics, persistent memory and
+deterministic services. Sharing this contract does not require identical state
+layouts or one universal neural update rule. Continuous profiles and additional
+instances specialize a family without automatically adding a functional lineage.
+
+Strict locality has a communication cost. In a fixed radius-r synchronous graph,
+equal update rules, parameters, schedules/time inputs, coupled random choices,
+initial state and all subsequent exogenous inputs throughout an output's
+backward dependency cone imply equal output after T rounds. For r>=1, a changed
+source at graph distance d needs at least ceil(d/r) rounds to influence that
+output; unreachable sources and r=0 remain separate cases. Real asynchronous
+execution needs an event dependency graph that includes routing, shared encoder
+reads and parameter publication. A static adjacency list cannot certify that
+cone when those dependencies change. Measure communication and extra iterations
+when comparing cellular and centralized architectures.
 
 The following are implementation targets, not exported HIA instructions. Every
 kernel first declares shapes, fixed-point format, rounding, overflow, time units,
@@ -743,6 +778,55 @@ offline feedback are distinct arms; charge the latter's controller, noise,
 filters, optimizer and normalization. Replay, unit refresh and critical-dynamics
 regulation each receive a separate intervention and retained negative outcomes.
 
+Online trace implementations need their own error and resource contract.
+Under frozen within-sequence parameters and parameter-independent inputs,
+compare exact eligibility `E_next=J*E+B` with the declared approximation
+`Ehat_next=D*Ehat+B` on the same forward trajectory. The omitted term is
+`(J-D)*Ehat`, not zero merely because the forward dynamics are stable. Keep
+parameter-shaped, block-sparse and input/output-factorized trace costs separate.
+Check small-system gradients independently before measuring training gains;
+sequence-wide activation savings do not imply low total parameter memory.
+Parameter-version changes, feedback error and integer-kernel derivative
+semantics require explicit handling rather than inheriting the frozen-parameter
+claim. BrainTrace's current D-RTRL and pp-prop documentation provide useful
+implementation comparisons, not a universal replacement for BPTT.
+
+Finite parameter edits require replay under the actual rounded/clipped candidate
+from the same initial state and fixed exogenous context. A declared trace is a
+proposal signal; it is not automatically the ordinary derivative of an integer
+program. Bind all evaluations to the context, parameter version and actual
+candidate. Strict comparison of the replayed integer loss can ensure same-task
+non-increase even when the proposal is inaccurate. It cannot ensure discovery
+of every improving discrete neighbor, generalization or a training speedup.
+The retained Q24 example has zero full trace but an improving one-LSB neighbor;
+keep that failure when changing candidate or exploration rules. Predetermine
+budgets and selection order, retain unsuccessful candidates and count actual
+native calls. Pure deterministic replay caching must key the complete context,
+version, actual parameters and kernel identity; a cache hit is not a new native
+execution or an independent observation.
+
+For memory control, a better predictive log loss does not ensure a better
+action loss. The same-training and scale-mixture development results retain
+this distinction. A finite future-value reference must merge hidden paths that
+share the same visible future observation before choosing a future action.
+Otherwise it gives the controller information that will not actually be
+available. Complete finite belief and the existing moment representation need
+separate sufficiency/approximation analysis. Freeze horizon, future payload
+model, branch budget, tie rule and total compute before opening new development
+streams; record observed-state persistence and the full policy cost.
+
+The finite passive reference admits seven unnormalized moments per hidden tag
+only under its declared external kernel K(next_tag,event,payload,observation|tag),
+synchronized first/latest validity, separable quadratic/validity loss and
+action-independent environment. Linear HOLD/WRITE/RESET moment transport must
+commute with visible-branch aggregation before Bellman minimization. Validate
+integer-payload moment feasibility, not just a continuous variance inequality.
+Preserve tag-memory association: seven global moments are insufficient in
+general. Memory-dependent observations, cross-slot loss or an omitted correlated
+nuisance state require a new closure or approximation argument. Per-tag moment
+closure does not remove the future policy tree, Fraction temporary storage or
+the need to qualify a separately quantized HIA implementation.
+
 Compare four differentiation arms: one computational body serving seven typed
 ports; fixed seven lineages; continuous profiles; profiles with split/merge.
 Keep deterministic checks, effect ownership, parameter/state limits, bandwidth
@@ -774,7 +858,14 @@ Primary references: [vectorized teaching](https://doi.org/10.1038/s41586-026-101
 [E/I local errors](https://doi.org/10.1038/s41467-026-79423-7),
 [hippocampal replay](https://doi.org/10.1038/s41593-026-02291-3),
 [plasticity loss](https://doi.org/10.1038/s41586-024-07711-7),
-[critical dynamics](https://doi.org/10.1038/s41467-026-79645-9), and
+[critical dynamics](https://doi.org/10.1038/s41467-026-79645-9),
+[BrainTrace](https://doi.org/10.1038/s41467-026-68453-w),
+[D-RTRL implementation](https://brainx.chaobrain.com/braintrace/tutorials/drtrl.html),
+[pp-prop implementation](https://brainx.chaobrain.com/braintrace/tutorials/pp_prop.html),
+[behavioral-timescale credit](https://doi.org/10.1038/s41467-026-79000-y),
+[astrocytic modulation](https://doi.org/10.1038/s41586-025-10068-0),
+[cellular bricks](https://doi.org/10.1038/s41467-026-75166-7),
+[reasoning NCA preprint](https://arxiv.org/abs/2609.36126), and
 [DGM](https://openreview.net/forum?id=pUpzQZTvGY). None establishes Hepta-specific
 efficacy or a universal advantage over other agent architectures.
 
