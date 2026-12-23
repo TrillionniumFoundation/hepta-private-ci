@@ -40,7 +40,7 @@ q52声明为本次固定32批、完整树数值节点上的共享prefix参考law
 
 完整fit区间包含checkpoint读取/模型构造，ledger分别记录已完成的body、actual actor、审计actor、评分/q及数组写入阶段；完整run和外层区间另报wall/CPU，不把各重叠区间相加；搜索和验收费用均计入任务账本。无backward/Adam成本，也不能把0 BP自动解释成比旧训练快。各政策期望推理MAC与整次搜索计算费用分表。
 
-输出含99行总表、3份选择/接受记录、每候选512条输入指标、所有320叶回报/P质量以及可重建q叶的完整数值节点/CDF/cell计数、编辑前后两元素字节和未编辑参数身份、所有失败与完整streams/实际退出。大数组压缩流式保存到任务持久目录，小manifest/摘要回收；不为省空间删负例。
+输出含99行总表、3份选择/接受记录、每候选512条输入指标、所有320叶回报/P质量以及可重建q叶的完整数值节点/CDF/cell计数、非零P赢家编辑前后两元素hex/完整actor字节和未编辑参数身份（其他c按固定原参数、c与源码重建，不称逐c保存两标量原记录）、所有失败与完整streams/实际退出。大数组压缩流式保存到任务持久目录，小manifest/摘要回收；不为省空间删负例。
 
 ## 5．固定执行与来源
 
@@ -48,7 +48,7 @@ q52声明为本次固定32批、完整树数值节点上的共享prefix参考law
 
 科学源为原model/path_math/torch_objective/proposal_masses/coupled_uniforms五文件的逐字副本，加已独审kernel/io/runner三文件。source与execution、inputs、evidence分目录冻结；三份导出的actor/generator须逐字对应原STEP600模型参数，且buffer身份同旧checkpoint metadata。原训练全局manifest绑定actor、generator、STEP600；旧3份RESULT完成600步与原工具succeeded/0/complete/durable终态一并核对。
 
-执行源包含本轮stdlib gate/child/collector、原7343B/a242cbb4 Owner与旧CPU RUNTIME。实际CPU runtime14个固定文件已再次只读核字节。此绑定是旧选定解释器/NumPy/Torch文件身份，不是完整stdlib/native闭包或对恶意解释器的证明。父进程使用-I-S-B、子进程沿旧CPU科学环境-I-B；不更换或修复共享环境，不安装库。首末核所有源、输入、runtime pins及原输入文件。
+执行源包含本轮stdlib gate/child/collector、原7343B/a242cbb4 Owner与旧CPU RUNTIME。实际CPU runtime14个固定文件已再次只读核字节。准备V1在任何模型导入/任务根创建前发现新增单链接门与旧环境不符；原failed1保留。只读实测NumPy METADATA的nlink=10、Torch libc10.so的nlink=3，其余12件为1。V2只对这两条精确路径绑定上述实际链接数并核首末稳定；源码/输入仍要求单链接，所有原bytes/SHA和路径门不变，不改环境。此绑定是旧选定解释器/NumPy/Torch文件身份，不是完整stdlib/native闭包或对恶意解释器的证明。父进程使用-I-S-B、子进程沿旧CPU科学环境-I-B；不更换或修复共享环境，不安装库。首末核所有源、输入、runtime pins及原输入文件。
 
 父Owner只拥有一次由Popen返回的child/group，wait600秒，leader reap5秒、ECHILD drain5秒，H监督660秒/2GiB/CPU100/nice10；OMP/MKL/OpenBLAS=1。时限为故障上界，不是计划运行20小时。无自动科学重试；unknown只观察原job/key，不创建替代任务。实际子退出、父退出、双流EOF和首末身份都必须成立。
 
