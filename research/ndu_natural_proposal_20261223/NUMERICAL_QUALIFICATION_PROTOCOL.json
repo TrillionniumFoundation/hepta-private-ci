@@ -1,0 +1,72 @@
+{
+  "schema": "natural-finite-proposal-loss-numeric-qualification-v1",
+  "status": "prospective_source_only_before_first_run",
+  "entry": "proposal_qualify_loss.qualify_loss(model, sites, labels, store, prefix='qualification')",
+  "mode": "qualification_only_no_actual_model_update_no_32_step_trajectory",
+  "inputs": {
+    "model": "same fixed initial phase_trainable checkpoint as parent draft",
+    "context_indices": [8, 9],
+    "site_indices": "all19 fixed sites of each of the first2 training contexts,38 total",
+    "source_and_environment": "exact new closure plus previously qualified scalar/phase/Torch dependencies; worker binds actual imports",
+    "heldout_or_formal_outcomes_used": false
+  },
+  "scalar_batched": {
+    "rows": 38,
+    "reference": "original model.head(public_h,mode=0,sign) with original scalar F32 operations",
+    "candidate": "new F32 batched linear head with same represented h, original sign/delta rule",
+    "logit_atol": 0.00002,
+    "logit_rtol": 0.00002,
+    "all_actual_argmax_then_EOS_bytes_must_match": true,
+    "full_reference_and_candidate_logits_retained": true
+  },
+  "loss_formula_fixture": {
+    "sites": 38,
+    "logits": "all zero F64, byte65 then EOS, true length2",
+    "value": "log(257)+log1p(exp(1))",
+    "gradient_coordinates": ["first_EOS", "first_byte65", "second_EOS"],
+    "padded_gradient_words": "exact zero",
+    "absolute_tolerance": 0.00000000000002,
+    "scope": "independent scalar analytic formula; not a quality experiment"
+  },
+  "f32_f64": {
+    "loss_atol": 0.00002,
+    "loss_rtol": 0.0002,
+    "gradient_atol": 0.00002,
+    "gradient_rtol": 0.0002,
+    "full_two_block_gradients_retained_in_both_dtypes": true,
+    "f64_scope": "differentiable real-valued proxy at represented initial parameter/site values; no derivative of discrete serialized law claimed"
+  },
+  "finite_difference": {
+    "directions": 8,
+    "fixed_sparse_flat_indices": [0, 4111, 263233, 263424],
+    "dense_recipes": "four fixed periodic plus/minus patterns; first2 weight-only, third bias-only, fourth both; exact recipe and F64 normalization saved",
+    "h": [0.0009765625, 0.00048828125],
+    "objective_values_per_direction": 4,
+    "formula": "central(h), central(h/2), Richardson=(4*central(h/2)-central(h))/3",
+    "threshold": "abs(Richardson-AD)<=5e-7*(1+abs(Richardson)+abs(AD))",
+    "all32_objectives_and_direction_recipes_and_raw_gradient_dot_saved": true,
+    "full_perturbed_parameter_arrays": "not duplicated; reconstructed from initial checkpoint, fixed recipes and h; no claim that unretained intermediate logits are independently preserved"
+  },
+  "adam_arithmetic": {
+    "steps": 6,
+    "active_synthetic_coordinates": 2,
+    "initial_values": [3.99, -3.99],
+    "raw_gradients": [[-2,3],[0.2,-0.4],[0,0],[7,-1],[-0.01,0.03],[1,1]],
+    "reference": "stdlib explicit binary32 rounding after each primitive and same exact-rational correction constants",
+    "comparison": "complete synthetic parameter/m/v words, reconstructed from the two active coordinates plus exact zero words",
+    "real_model_parameter_update": false,
+    "optimizer_training_claimed": false
+  },
+  "capacity": {
+    "two_full_F32_logits_bytes": 5000192,
+    "F32_and_F64_two_block_gradient_bytes": 3355392,
+    "other_array_bytes_upper": 65536,
+    "metadata_bytes_upper": 524288,
+    "total_extra_raw_upper": 8945408,
+    "parent_raw_slack": 14583180,
+    "remaining_raw_slack_if_included_with_training_upper": 5637772,
+    "deduplication_or_compression_assumed": false
+  },
+  "failure_policy": "retain each completed array/objective and full original failure; fail qualification without changing tolerance or starting training",
+  "repeat_prior_phase_VJP_science": false
+}

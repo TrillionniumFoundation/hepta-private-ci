@@ -1,0 +1,56 @@
+{
+  "schema": "natural-finite-proposal-numeric-implementation-v1",
+  "status": "source_candidate_before_scientific_execution",
+  "frozen_parent_draft_sha256": "f4c1106bf1d0f3bd1393c16093bcaf552cd3cc8d454c9ab85d73c639fe6e1de5",
+  "changes_to_frozen_design": false,
+  "implementation_clarifications": [
+    "CPU binary32 parameters, loss, clipped gradients and moments; no torch.optim defaults",
+    "Each multiply, add, divide, sqrt and subtract is a separate Torch primitive; no addcmul or fused optimizer",
+    "The F64 global norm sums the weight squared-norm then bias squared-norm, then math.sqrt",
+    "Clip scale is 1/max(1,norm) in F64, explicitly rounded to F32 before multiplying each gradient",
+    "beta1, beta2, 1-beta1, 1-beta2, lr and epsilon are separately exact-rational-to-F64-to-F32 constants",
+    "Bias correction 1-beta**step is formed as an exact Fraction before F64-to-F32 conversion",
+    "Each step computes m_next=b1*m+(1-b1)*g and v_next=b2*v+(1-b2)*(g*g), then m_hat=m_next/c1, v_hat=v_next/c2",
+    "denominator=sqrt(v_hat)+epsilon; change=lr*(m_hat/denominator); unprojected=p-change; reject nonfinite before clamp",
+    "Both head blocks are clamped to [-4,4] after every step; moments are retained without reset",
+    "Norm-cap wording denotes this declared floating-point implementation, not an exact-real bound on the rounded clipped norm"
+  ],
+  "namespaces": {
+    "sites": ["sites/frozen_sites.json", "sites/labels.json"],
+    "checkpoints": ["checkpoints/initial", "checkpoints/supervised_08", "checkpoints/supervised_32", "checkpoints/joint_01", "checkpoints/joint_02"],
+    "checkpoint_extensions": [".f32le", ".layout.json"],
+    "head_raw_gradients": ["gradients/supervised_08.f32le", "gradients/supervised_32.f32le"],
+    "head_moments": ["moments/supervised_08_m.f32le", "moments/supervised_08_v.f32le", "moments/supervised_32_m.f32le", "moments/supervised_32_v.f32le"],
+    "joint_raw_gradients": ["gradients/joint_01.f32le", "gradients/joint_02.f32le"],
+    "joint_gradient_layouts": ["gradients/joint_01.layout.json", "gradients/joint_02.layout.json"],
+    "step_metadata": "supervised/step_01.json..step_32.json and joint/step_01.json..step_02.json",
+    "actual_batches": ["actual/initial", "actual/supervised_08", "actual/supervised_32", "actual/joint_01", "actual/joint_02"],
+    "qualification": "qualification/; separate non-training worker mode"
+  },
+  "retention": {
+    "site_json_cap": 60000,
+    "label_json_cap": 5536,
+    "head_array_blob_bytes": 1118464,
+    "whole_checkpoint_or_joint_gradient_bytes": 3308588,
+    "step_json_cap": 65536,
+    "milestone_gradient_is_before_clipping": true,
+    "milestone_moments_are_after_update": true,
+    "nonmilestone_full_arrays_retained": false,
+    "nonmilestone_records": "per-block exact SHA256 and finite/count/min/max/L2/Linf summaries of raw gradient, clipped gradient, pre/post parameters and both moments",
+    "raw_prefix_and_exception_retention": "worker/bounded Store contract; never truncate scientific bytes to fit"
+  },
+  "acceptance_interface": {
+    "evaluate_batch": "eight original JSON bytes plus original interval object or bytes; exact584leaf arithmetic and original payload-byte identities",
+    "target_quality_nontext_codec_and_interval_truth": "separate complete artifact auditor; gate does not claim to rederive these from target-free inputs",
+    "head_only_invariant_failure": "raises FixedSiteInvariantError and aborts; not an ordinary candidate rejection",
+    "first_pass": "both fixed endpoints must exist before calling select_first; no maximum-value selection",
+    "chance_failure_mass": "exact Fraction 0 required; no float tolerance"
+  },
+  "research_scope": {
+    "training_surrogate_equals_actual_serialized_gradient": false,
+    "general_recursive_NDU_completed": false,
+    "terminal_only_entropic_specialization": true,
+    "quality_or_feasibility_improvement_preclaimed": false,
+    "evaluation_split_opened": false
+  }
+}
