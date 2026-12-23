@@ -13,7 +13,7 @@ use std::sync::atomic::Ordering;
 pub(super) mod support;
 use support::*;
 
-fn live_record(value: &Fixture) -> codex_hepta_learning_ledger::RunStartRecordV1 {
+pub(super) fn live_record(value: &Fixture) -> codex_hepta_learning_ledger::RunStartRecordV1 {
     let mut record = crate::objective_runtime::test_run_start_record(
         value.request.run_id.as_str(),
         /*sequence*/ 1,
@@ -65,6 +65,7 @@ async fn committed_cell_changes_consumed_policy_and_cold_replay_does_not_dispatc
                 value.inputs,
                 cell.scope().clone(),
                 cell,
+                /*selected_evaluation*/ None,
             )
             .await
             .expect("Cell continuation");
@@ -137,6 +138,7 @@ async fn cell_rescores_same_candidate_through_real_context_and_signed_evaluation
             value.inputs,
             cell.scope().clone(),
             cell,
+            /*selected_evaluation*/ None,
         )
         .await
         .expect("Cell then signed evaluation");
@@ -242,7 +244,7 @@ fn previous_completion_cannot_supply_new_input_or_template() {
             "template" => value.inputs.intuition_request.sequence += 1,
             _ => unreachable!(),
         }
-        let mut ports = AgentdOwnerPortsV1::new(value.inputs, /*evaluation_session*/ None);
+        let mut ports = AgentdOwnerPortsV1::new(value.inputs, /*evaluation_source*/ None);
         ports.cell_stage = Some((
             scope.clone(),
             Box::new(PriorCompletion {
@@ -321,6 +323,7 @@ async fn checked_scope_cannot_switch_before_committed_output_consumption() {
             value.inputs,
             checked_scope.clone(),
             cell,
+            /*selected_evaluation*/ None,
         )
         .await;
     assert!(matches!(
@@ -468,6 +471,7 @@ async fn cell_policy_consumes_profile_forced_slow_path() {
             value.inputs,
             cell.scope().clone(),
             cell,
+            /*selected_evaluation*/ None,
         )
         .await
         .expect("profile-routed continuation");
@@ -524,7 +528,8 @@ async fn expired_durable_run_and_extended_cell_window_refuse_dispatch() {
                 value.request,
                 value.inputs,
                 cell.scope().clone(),
-                cell
+                cell,
+                /*selected_evaluation*/ None,
             )
             .await,
         Err(AgentdIntelligenceProductError::TimedOut)

@@ -222,6 +222,7 @@ pub use intelligence_product::AgentdIntelligenceOwnerInputsV1;
 pub use intelligence_product::AgentdIntelligenceProductError;
 pub use intelligence_product::AgentdIntelligenceProductOutcomeV1;
 pub use intelligence_product::AgentdIntelligenceProductRunnerV1;
+pub use intelligence_product::AgentdSelectedEvaluationPortV1;
 pub use intelligence_product::AgentdSignedEvaluationV1;
 pub use intelligence_product::IntelligenceAuthorityFileV1;
 pub use intelligence_product::IntelligenceAuthorityOwnerFileV1;

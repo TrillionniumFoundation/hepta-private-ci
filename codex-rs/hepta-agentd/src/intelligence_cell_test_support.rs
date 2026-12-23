@@ -93,13 +93,17 @@ impl AgentdCellScoringPortV1 for Scorer {
         let activation = checkpoint.activation_q24().expect("committed activation")[0];
         request.state_digest = checkpoint.receipt.checkpoint_after;
         // Actual committed activation causally determines calibrated confidence.
-        request
-            .candidates
-            .iter_mut()
-            .filter(|candidate| candidate.candidate_id == id("action.read"))
-            .for_each(|candidate| {
-                candidate.calibrated_confidence = probability((activation as u64) << 8)
-            });
+        let confidence = (activation as u64) << 8;
+        for candidate in &mut request.candidates {
+            match candidate.candidate_id.as_str() {
+                "action.read" => candidate.calibrated_confidence = probability(confidence),
+                "action.read.alternate" => {
+                    candidate.calibrated_confidence =
+                        probability(ProbabilityQ32::ONE.raw() - confidence)
+                }
+                _ => {}
+            }
+        }
         request.completeness.candidate_set_digest =
             canonical_candidate_set_digest_v1(&request.candidates).expect("fresh completeness");
         let profile = CanonicalPolicyProfileV1 {

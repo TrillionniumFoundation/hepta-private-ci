@@ -10,6 +10,7 @@ pub(crate) struct CompletedCellRunV1 {
 struct CellRunWindowV1 {
     stage: Box<dyn crate::AgentdCellStageV1>,
     expected_scope: codex_hepta_neuron::CellScopeV1,
+    selected_evaluation: Option<Box<dyn AgentdSelectedEvaluationPortV1>>,
     deadline: Instant,
     deadline_ms: u64,
 }
@@ -108,17 +109,9 @@ impl AgentdIntelligenceProductRunnerV1 {
         inputs: AgentdIntelligenceOwnerInputsV1,
         expected_scope: codex_hepta_neuron::CellScopeV1,
         cell: Box<dyn crate::AgentdCellStageV1>,
+        selected_evaluation: Option<Box<dyn AgentdSelectedEvaluationPortV1>>,
     ) -> Result<CompletedCellRunV1, AgentdIntelligenceProductError> {
-        let now = wall_clock_ms()?;
-        let deadline_ms = (record.admission.deadline_unix_micros / 1_000)
-            .min(record.authentication.expires_at_ms);
-        let remaining = deadline_ms
-            .checked_sub(now)
-            .filter(|remaining| *remaining > 0)
-            .ok_or(AgentdIntelligenceProductError::TimedOut)?;
-        let deadline = Instant::now()
-            .checked_add(Duration::from_millis(remaining))
-            .ok_or(AgentdIntelligenceProductError::Clock)?;
+        let (deadline, deadline_ms) = super::deadline::run_start_window(record)?;
         let (outcome, policy) = self
             .prepare_with_cell(
                 request,
@@ -128,6 +121,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                 Some(CellRunWindowV1 {
                     stage: cell,
                     expected_scope,
+                    selected_evaluation,
                     deadline,
                     deadline_ms,
                 }),
@@ -157,7 +151,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         mut inputs: AgentdIntelligenceOwnerInputsV1,
         generation: u64,
         fence_digest: String,
-        cell: Option<CellRunWindowV1>,
+        mut cell: Option<CellRunWindowV1>,
     ) -> Result<
         (
             AgentdIntelligenceProductOutcomeV1,
@@ -200,9 +194,12 @@ impl AgentdIntelligenceProductRunnerV1 {
             .map_or(deadline_ms, |cell| deadline_ms.min(cell.deadline_ms));
         let authority_file = self.authority_file.clone();
         let authority_verifier = self.authority_verifier.clone();
-        let evaluation_session = match inputs.signed_evaluation.take() {
-            None => None,
-            Some(signed) => {
+        let selected_evaluation = cell
+            .as_mut()
+            .and_then(|cell| cell.selected_evaluation.take());
+        let evaluation_source = match (selected_evaluation, inputs.signed_evaluation.take()) {
+            (None, None) => None,
+            (port, signed) => {
                 let trust = self
                     .evaluation_trust
                     .as_ref()
@@ -216,16 +213,22 @@ impl AgentdIntelligenceProductRunnerV1 {
                 let current_owner = oracle
                     .current(&owner_id)
                     .map_err(AgentdIntelligenceProductError::Canonical)?;
-                Some(AgentdEvaluationSessionV1 {
+                let material = match port {
+                    Some(port) => AgentdEvaluationMaterialV1::ForSelected(port),
+                    None => AgentdEvaluationMaterialV1::Prebuilt(Box::new(
+                        signed.ok_or(AgentdIntelligenceProductError::InvalidAuthorityVerifier)?,
+                    )),
+                };
+                Some(AgentdEvaluationSourceV1 {
                     run_id: request.run_id.clone(),
                     current_owner,
                     trust: std::sync::Arc::clone(trust),
-                    signed,
+                    material,
                 })
             }
         };
         let mut worker = self.spawn_owner_work(move || {
-            let mut ports = AgentdOwnerPortsV1::new(inputs, evaluation_session);
+            let mut ports = AgentdOwnerPortsV1::new(inputs, evaluation_source);
             let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
             // Preserve the scope checked by ObjectiveStart; never ask a mutable
             // host stage to replace that identity at consumption time.

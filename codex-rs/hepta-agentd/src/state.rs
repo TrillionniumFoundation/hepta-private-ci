@@ -697,10 +697,18 @@ impl AgentdState {
             ));
         }
 
+        let selected_evaluation = provider.selected_evaluation(&self.identity, record)?;
         // Carry the current, authenticated durable generation and fence into both
         // the prepared run snapshot and its context attachment.
         let completed = runner
-            .prepare_cell_for_run_start(record, request, inputs, cell_scope, cell)
+            .prepare_cell_for_run_start(
+                record,
+                request,
+                inputs,
+                cell_scope,
+                cell,
+                selected_evaluation,
+            )
             .await
             .map_err(|error| {
                 AgentdError::Protocol(format!(

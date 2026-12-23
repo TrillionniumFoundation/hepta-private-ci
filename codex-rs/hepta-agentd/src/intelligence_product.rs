@@ -31,8 +31,10 @@ use codex_hepta_types::FixedQ32;
 #[path = "intelligence_evaluation.rs"]
 mod evaluation;
 pub use evaluation::AgentdEvaluationBindingV1;
-use evaluation::AgentdEvaluationSessionV1;
+use evaluation::AgentdEvaluationMaterialV1;
+use evaluation::AgentdEvaluationSourceV1;
 pub use evaluation::AgentdIntelligenceEvaluationError;
+pub use evaluation::AgentdSelectedEvaluationPortV1;
 pub use evaluation::AgentdSignedEvaluationV1;
 pub use evaluation::intelligence_evaluation_binding_payload_v1;
 
@@ -252,14 +254,14 @@ struct AgentdOwnerPortsV1 {
     intuition_request: Option<CalibratedDecisionRequestV1>,
     context_request: Option<CompilationRequest>,
     evaluation_request: Option<EvaluationRequest>,
-    evaluation_session: Option<AgentdEvaluationSessionV1>,
+    evaluation_source: Option<AgentdEvaluationSourceV1>,
     selected_candidate: Option<StableId>,
 }
 
 impl AgentdOwnerPortsV1 {
     fn new(
         value: AgentdIntelligenceOwnerInputsV1,
-        evaluation_session: Option<AgentdEvaluationSessionV1>,
+        evaluation_source: Option<AgentdEvaluationSourceV1>,
     ) -> Self {
         Self {
             cell_stage: None,
@@ -278,7 +280,7 @@ impl AgentdOwnerPortsV1 {
             intuition_request: Some(value.intuition_request),
             context_request: Some(value.context_request),
             evaluation_request: Some(value.evaluation_request),
-            evaluation_session,
+            evaluation_source,
             selected_candidate: None,
         }
     }
@@ -577,22 +579,16 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
             input.stage,
             "evaluation request",
         )?;
-        if request.objective_digest != input.objective_digest
-            || self.selected_candidate.as_ref() != Some(&request.candidate_id)
-        {
-            return Err(Self::reject(input.stage, "evaluation binding"));
-        }
-        let session = Self::take(
-            &mut self.evaluation_session,
+        let candidate = self
+            .selected_candidate
+            .as_ref()
+            .ok_or_else(|| Self::reject(input.stage, "selected candidate"))?;
+        let source = Self::take(
+            &mut self.evaluation_source,
             input.stage,
             "signed evaluation",
         )?;
-        let started = Instant::now();
-        let now = wall_clock_ms().map_err(|_| Self::reject(input.stage, "evaluation clock"))?;
-        let receipt = session
-            .evaluate(input, &request.candidate_id, now)
-            .map_err(|_| Self::reject(input.stage, "signed evaluation binding or evidence"))?;
-        Self::within_budget(input, started)?;
+        let receipt = source.evaluate(input, candidate, request)?;
         Self::receipt(
             input,
             "learning.eval",
@@ -674,6 +670,9 @@ pub struct AgentdIntelligenceProductRunnerV1 {
 
 #[path = "intelligence_product_runner.rs"]
 mod runner;
+
+#[path = "intelligence_deadline.rs"]
+mod deadline;
 
 fn authority_signing_payload(
     file: &IntelligenceAuthorityFileV1,

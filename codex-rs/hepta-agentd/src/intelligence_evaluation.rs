@@ -6,10 +6,15 @@
 use std::error::Error as StdError;
 use std::fmt;
 use std::sync::Arc;
+use std::time::Duration;
+use std::time::Instant;
 
+use codex_hepta_intelligence::CanonicalPortFailureClassV1;
+use codex_hepta_intelligence::CanonicalPortFailureV1;
 use codex_hepta_intelligence::CanonicalPortInputV1;
 use codex_hepta_intelligence::CanonicalStageV1;
 use codex_hepta_intelligence::CurrentOwnerStateV1;
+use codex_hepta_intelligence_eval::EvaluationRequest;
 use codex_hepta_intelligence_eval::IndependentEvaluationBundleV1;
 use codex_hepta_intelligence_eval::IndependentEvaluationDispositionV1;
 use codex_hepta_intelligence_eval::MetricRoleContractV2;
@@ -40,6 +45,97 @@ pub struct AgentdEvaluationBindingV1 {
     pub context_receipt_digest: Digest32,
     pub candidate_set_digest: Digest32,
     pub selected_candidate_id: StableId,
+}
+
+/// Host-owned access to independently qualified, selected-candidate evidence.
+/// Called only after the actual context is compiled. Implementations obtain an
+/// evaluator's attestation for this exact use, within the remaining budget;
+/// they must not relabel another candidate's qualification or repeat holdout
+/// evaluation for each online use. Returned evidence still passes the existing
+/// activated-trust, current-owner and qualification checks.
+pub trait AgentdSelectedEvaluationPortV1: Send {
+    fn material_for_use(
+        &mut self,
+        binding: &AgentdEvaluationBindingV1,
+        remaining_micros: u64,
+    ) -> Result<AgentdSignedEvaluationV1, CanonicalPortFailureV1>;
+}
+
+pub(super) enum AgentdEvaluationMaterialV1 {
+    Prebuilt(Box<AgentdSignedEvaluationV1>),
+    ForSelected(Box<dyn AgentdSelectedEvaluationPortV1>),
+}
+
+pub(super) struct AgentdEvaluationSourceV1 {
+    pub run_id: StableId,
+    pub current_owner: CurrentOwnerStateV1,
+    pub trust: Arc<ActivatedLearningTrustV1>,
+    pub material: AgentdEvaluationMaterialV1,
+}
+
+impl AgentdEvaluationSourceV1 {
+    pub(super) fn evaluate(
+        self,
+        input: &CanonicalPortInputV1,
+        candidate: &StableId,
+        legacy_request: EvaluationRequest,
+    ) -> Result<Digest32, CanonicalPortFailureV1> {
+        let started = Instant::now();
+        let reject = |label| super::AgentdOwnerPortsV1::reject(input.stage, label);
+        let timed_out = || CanonicalPortFailureV1 {
+            class: CanonicalPortFailureClassV1::TimedOut,
+            evidence_digest: Digest32::of_bytes(b"hepta.agentd.selected-evaluation-timeout.v1"),
+        };
+        let budget = Duration::from_micros(input.budget_micros);
+        let signed = match self.material {
+            AgentdEvaluationMaterialV1::Prebuilt(signed) => {
+                if legacy_request.objective_digest != input.objective_digest
+                    || &legacy_request.candidate_id != candidate
+                {
+                    return Err(reject("evaluation binding"));
+                }
+                *signed
+            }
+            AgentdEvaluationMaterialV1::ForSelected(mut port) => {
+                if self.run_id != input.run_id
+                    || input.stage != CanonicalStageV1::EvaluationAdmitted
+                {
+                    return Err(reject("selected evaluation binding"));
+                }
+                let binding = AgentdEvaluationBindingV1 {
+                    run_id: self.run_id.clone(),
+                    objective_digest: input.objective_digest,
+                    snapshot_digest: input.snapshot_digest,
+                    context_receipt_digest: input.predecessor_digest,
+                    candidate_set_digest: input.candidate_set_digest,
+                    selected_candidate_id: candidate.clone(),
+                };
+                let remaining_micros = budget
+                    .checked_sub(started.elapsed())
+                    .and_then(|remaining| u64::try_from(remaining.as_micros()).ok())
+                    .filter(|remaining| *remaining > 0)
+                    .ok_or_else(timed_out)?;
+                port.material_for_use(&binding, remaining_micros)?
+            }
+        };
+        if started.elapsed() >= budget {
+            return Err(timed_out());
+        }
+        let now = super::wall_clock_ms().map_err(|_| reject("evaluation clock"))?;
+        let session = AgentdEvaluationSessionV1 {
+            run_id: self.run_id,
+            current_owner: self.current_owner,
+            trust: self.trust,
+            signed,
+        };
+        let receipt = session
+            .evaluate(input, candidate, now)
+            .map_err(|_| reject("signed evaluation binding or evidence"))?;
+        if started.elapsed() >= budget {
+            return Err(timed_out());
+        }
+        Ok(receipt)
+    }
 }
 
 /// Canonical bytes the existing evaluator signs for this one actual prepared use.

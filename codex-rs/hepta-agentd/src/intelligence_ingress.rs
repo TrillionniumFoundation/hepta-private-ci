@@ -144,4 +144,15 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
             "agentd.intelligence.committed_cell_owner_required".to_string(),
         ))
     }
+
+    /// Supply the selected candidate's independently signed evaluation after
+    /// context compilation. `None` preserves prebuilt evaluation compatibility;
+    /// an installed port's failure never falls back to another candidate.
+    fn selected_evaluation(
+        &self,
+        _identity: &AgentdIdentity,
+        _record: &RunStartRecordV1,
+    ) -> Result<Option<Box<dyn crate::AgentdSelectedEvaluationPortV1>>, AgentdError> {
+        Ok(None)
+    }
 }

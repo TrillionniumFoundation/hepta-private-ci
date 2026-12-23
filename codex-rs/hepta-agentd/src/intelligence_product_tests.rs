@@ -1005,6 +1005,9 @@ mod signed;
 #[path = "intelligence_cell_tests.rs"]
 mod cell;
 
+#[path = "intelligence_selected_evaluation_tests.rs"]
+mod selected_evaluation;
+
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     use codex_hepta_contracts::AgentId;
@@ -1106,6 +1109,7 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
             invocation.inputs,
             cell.scope().clone(),
             cell,
+            /*selected_evaluation*/ None,
         )
         .await
         .expect("owner preparation");
