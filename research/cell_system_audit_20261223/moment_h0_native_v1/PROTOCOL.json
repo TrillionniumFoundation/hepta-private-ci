@@ -1,0 +1,677 @@
+{
+  "schema": "hepta.moment-h0-native.protocol.v1",
+  "status": "pre-implementation protocol; no build or qualification executed",
+  "module": "cell_moment_h0",
+  "target": "Linux x86_64; original recovered B3 CPU three-buffer ABI",
+  "source_freeze_before_native_build": true,
+  "wire": {
+    "schema_word": 1,
+    "endian": "little",
+    "word": "u64",
+    "input_bytes": 120,
+    "output_bytes": 64,
+    "workspace_bytes": 0,
+    "input_fields": [
+      "schema",
+      "L",
+      "W",
+      "V_first",
+      "M_first_encoded",
+      "S_first",
+      "V_latest",
+      "M_latest_encoded",
+      "S_latest",
+      "p",
+      "v",
+      "actual_first_encoded",
+      "actual_latest_encoded",
+      "actual_valid",
+      "payload_encoded"
+    ],
+    "output_fields": [
+      "schema",
+      "action",
+      "N_HOLD",
+      "N_WRITE",
+      "N_RESET",
+      "denominator",
+      "W",
+      "positive_mass"
+    ],
+    "value_bias": 2048,
+    "mean_bias": 8388608,
+    "success_return": 64,
+    "reject_return": 4294967295,
+    "reject_semantics": "zero writes to all three valid disjoint buffers and guards; no crash/concurrent transaction claim"
+  },
+  "domain": {
+    "L": [
+      1,
+      2048
+    ],
+    "W": [
+      0,
+      4096
+    ],
+    "v": [
+      1,
+      4194304
+    ],
+    "p": "0 <= p <= v; reduction not required",
+    "moments": "integer moment coordinates of a nonnegative rational measure; not integer atom/sample counts",
+    "validity": "V_first=V_latest and both in [0,W]",
+    "invalid_values": "zero mean/second at V=0; actual first/latest both zero when invalid",
+    "hull": "k=floor(M/V); (2*k+1)*M-k*(k+1)*V <= S <= L*L*V; |M|<=L*V",
+    "zero_mass": "validate full input, all zero numerators, positive denominator, formal HOLD, positive_mass=0"
+  },
+  "arithmetic": {
+    "common_denominator": "10*L*L*v",
+    "numerators": "v*(sum(x*x*W-2*x*M+S)+L*L*sum(y*W+V-2*y*V))+2*L*L*p*calls*W",
+    "rounding": "none",
+    "tie_order": [
+      "HOLD",
+      "WRITE",
+      "RESET"
+    ],
+    "projected_calls": {
+      "HOLD": 2,
+      "WRITE_after_valid": 4,
+      "WRITE_after_invalid": 5,
+      "RESET": 4
+    },
+    "native_calls_per_case": 1,
+    "hull_native": "abs mean; fixed quotient bits 11 down to 0; q*q*V+(2*q+1)*r",
+    "numeric_native": "offset P-Q expansion in CONTRACT_ZH.md",
+    "signed_intermediate_proof": "N <= 20*2^56 < 2^61; D <= 10*2^44 < 2^48; all checked prefixes bounded in contract"
+  },
+  "legal_groups": [
+    {
+      "label": "exhaustive_L1",
+      "count": 1620,
+      "order": [
+        "W",
+        "V",
+        "first_mean",
+        "first_second",
+        "latest_mean",
+        "latest_second",
+        "actual",
+        "payload",
+        "cost"
+      ],
+      "W": [
+        0,
+        1
+      ],
+      "V": "0..W",
+      "slot_pairs": "M=-V..V; S=abs(M)..V; both slots independently, same V",
+      "actual": "invalid zero first, then valid first/latest lexicographic product of [-1,0,1]",
+      "payload": [
+        -1,
+        0,
+        1
+      ],
+      "cost_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "calculation": "(1+1+4*4) moment tuples * 10 actual states * 3 payloads * 3 costs"
+    },
+    {
+      "label": "boundary_cartesian",
+      "count": 600,
+      "order": [
+        "L",
+        "W",
+        "ideal",
+        "actual",
+        "payload",
+        "cost"
+      ],
+      "L": [
+        2,
+        2048
+      ],
+      "W": [
+        1,
+        4096
+      ],
+      "ideal_and_actual_modes": [
+        "invalid_zero",
+        "valid(-L,-L)",
+        "valid(-L,+L)",
+        "valid(+L,-L)",
+        "valid(+L,+L)"
+      ],
+      "moment_construction": "one ideal atom of mass W",
+      "payload": [
+        "-L",
+        "+L"
+      ],
+      "cost_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          41943,
+          4194304
+        ],
+        [
+          4194304,
+          4194304
+        ]
+      ],
+      "calculation": "2*2*5*5*2*3"
+    },
+    {
+      "label": "fixed_lcg_measure",
+      "count": 256,
+      "seed": 2026122315,
+      "lcg": "state=(1664525*state+1013904223) mod 2^32; next returns updated state >> 16 (upper 16 bits)",
+      "draws_per_case": 16,
+      "L_choices": [
+        2,
+        3,
+        17,
+        2048
+      ],
+      "W_choices": [
+        2,
+        3,
+        17,
+        4096
+      ],
+      "steps": [
+        "next mod 4 chooses L; next mod 4 chooses W",
+        "three draws sequentially split integer remaining mass by next mod (remaining+1); fourth weight is residual",
+        "atom 0 invalid zero; atoms 1..3 valid; six draws choose their first/latest by next mod (2*L+1)-L",
+        "next mod 2 gives actual_valid; next two draws choose actual values, overwritten with zero if invalid",
+        "next gives payload in same domain",
+        "next mod 6 chooses cost pair"
+      ],
+      "cost_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          41943,
+          4194304
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          4194304
+        ],
+        [
+          4194303,
+          4194304
+        ]
+      ],
+      "moment_construction": "exact weighted sums of the four ideal atoms; no observed data"
+    },
+    {
+      "label": "fractional_mean_hull_endpoints",
+      "count": 16,
+      "order": [
+        "L",
+        "V",
+        "sign",
+        "endpoint"
+      ],
+      "L": [
+        2,
+        2048
+      ],
+      "V": [
+        3,
+        4095
+      ],
+      "W": "V+1",
+      "sign": [
+        -1,
+        1
+      ],
+      "first_mean": "sign*(V+1)",
+      "latest_mean": "-sign*(V+1)",
+      "both_seconds": [
+        "V+3",
+        "L*L*V"
+      ],
+      "actual": "valid first=-sign*L, latest=sign*L",
+      "payload": "sign*L",
+      "cost_pair": [
+        41943,
+        4194304
+      ]
+    }
+  ],
+  "reject_base_words": {
+    "schema": 1,
+    "L": 2,
+    "W": 8,
+    "V_first": 8,
+    "M_first_encoded": 8388608,
+    "S_first": 0,
+    "V_latest": 8,
+    "M_latest_encoded": 8388608,
+    "S_latest": 0,
+    "p": 0,
+    "v": 1,
+    "actual_first_encoded": 2048,
+    "actual_latest_encoded": 2048,
+    "actual_valid": 0,
+    "payload_encoded": 2048
+  },
+  "reject_cases": [
+    {
+      "label": "input_length_0",
+      "changes": {},
+      "input_bytes": 0
+    },
+    {
+      "label": "input_length_119",
+      "changes": {},
+      "input_bytes": 119
+    },
+    {
+      "label": "input_length_121",
+      "changes": {},
+      "input_bytes": 121
+    },
+    {
+      "label": "output_length_0",
+      "changes": {},
+      "output_bytes": 0
+    },
+    {
+      "label": "output_length_63",
+      "changes": {},
+      "output_bytes": 63
+    },
+    {
+      "label": "output_length_65",
+      "changes": {},
+      "output_bytes": 65
+    },
+    {
+      "label": "workspace_length_1",
+      "changes": {},
+      "workspace_bytes": 1
+    },
+    {
+      "label": "schema_0",
+      "changes": {
+        "schema": 0
+      }
+    },
+    {
+      "label": "schema_2",
+      "changes": {
+        "schema": 2
+      }
+    },
+    {
+      "label": "scale_zero",
+      "changes": {
+        "L": 0
+      }
+    },
+    {
+      "label": "scale_above_max",
+      "changes": {
+        "L": 2049
+      }
+    },
+    {
+      "label": "mass_above_max",
+      "changes": {
+        "W": 4097
+      }
+    },
+    {
+      "label": "first_valid_above_mass",
+      "changes": {
+        "V_first": 9
+      }
+    },
+    {
+      "label": "latest_valid_above_mass",
+      "changes": {
+        "V_latest": 9
+      }
+    },
+    {
+      "label": "unpaired_validity",
+      "changes": {
+        "V_first": 7
+      }
+    },
+    {
+      "label": "numerator_above_denominator",
+      "changes": {
+        "p": 2
+      }
+    },
+    {
+      "label": "denominator_zero",
+      "changes": {
+        "v": 0
+      }
+    },
+    {
+      "label": "denominator_above_max",
+      "changes": {
+        "v": 4194305
+      }
+    },
+    {
+      "label": "actual_validity_not_boolean",
+      "changes": {
+        "actual_valid": 2
+      }
+    },
+    {
+      "label": "actual_first_encoded_out_of_range_-1",
+      "changes": {
+        "actual_first_encoded": 2045
+      }
+    },
+    {
+      "label": "actual_first_encoded_out_of_range_1",
+      "changes": {
+        "actual_first_encoded": 2051
+      }
+    },
+    {
+      "label": "actual_latest_encoded_out_of_range_-1",
+      "changes": {
+        "actual_latest_encoded": 2045
+      }
+    },
+    {
+      "label": "actual_latest_encoded_out_of_range_1",
+      "changes": {
+        "actual_latest_encoded": 2051
+      }
+    },
+    {
+      "label": "payload_encoded_out_of_range_-1",
+      "changes": {
+        "payload_encoded": 2045
+      }
+    },
+    {
+      "label": "payload_encoded_out_of_range_1",
+      "changes": {
+        "payload_encoded": 2051
+      }
+    },
+    {
+      "label": "actual_first_encoded_invalid_nonzero",
+      "changes": {
+        "actual_first_encoded": 2049
+      }
+    },
+    {
+      "label": "actual_latest_encoded_invalid_nonzero",
+      "changes": {
+        "actual_latest_encoded": 2049
+      }
+    },
+    {
+      "label": "M_first_encoded_mean_bound_-1",
+      "changes": {
+        "M_first_encoded": 8388591
+      }
+    },
+    {
+      "label": "M_first_encoded_mean_bound_1",
+      "changes": {
+        "M_first_encoded": 8388625
+      }
+    },
+    {
+      "label": "M_latest_encoded_mean_bound_-1",
+      "changes": {
+        "M_latest_encoded": 8388591
+      }
+    },
+    {
+      "label": "M_latest_encoded_mean_bound_1",
+      "changes": {
+        "M_latest_encoded": 8388625
+      }
+    },
+    {
+      "label": "S_first_above_hull_upper",
+      "changes": {
+        "S_first": 33
+      }
+    },
+    {
+      "label": "S_latest_above_hull_upper",
+      "changes": {
+        "S_latest": 33
+      }
+    },
+    {
+      "label": "M_first_encoded_invalid_nonzero",
+      "changes": {
+        "V_first": 0,
+        "V_latest": 0,
+        "M_first_encoded": 8388609
+      }
+    },
+    {
+      "label": "S_first_invalid_nonzero",
+      "changes": {
+        "V_first": 0,
+        "V_latest": 0,
+        "S_first": 1
+      }
+    },
+    {
+      "label": "M_latest_encoded_invalid_nonzero",
+      "changes": {
+        "V_first": 0,
+        "V_latest": 0,
+        "M_latest_encoded": 8388609
+      }
+    },
+    {
+      "label": "S_latest_invalid_nonzero",
+      "changes": {
+        "V_first": 0,
+        "V_latest": 0,
+        "S_latest": 1
+      }
+    },
+    {
+      "label": "M_first_encoded_integer_hull_gap_-1",
+      "changes": {
+        "M_first_encoded": 8388604,
+        "S_first": 2
+      }
+    },
+    {
+      "label": "M_first_encoded_integer_hull_gap_1",
+      "changes": {
+        "M_first_encoded": 8388612,
+        "S_first": 2
+      }
+    },
+    {
+      "label": "M_latest_encoded_integer_hull_gap_-1",
+      "changes": {
+        "M_latest_encoded": 8388604,
+        "S_latest": 2
+      }
+    },
+    {
+      "label": "M_latest_encoded_integer_hull_gap_1",
+      "changes": {
+        "M_latest_encoded": 8388612,
+        "S_latest": 2
+      }
+    },
+    {
+      "label": "M_first_encoded_wire_upper",
+      "changes": {
+        "M_first_encoded": 16777217
+      }
+    },
+    {
+      "label": "M_latest_encoded_wire_upper",
+      "changes": {
+        "M_latest_encoded": 16777217
+      }
+    },
+    {
+      "label": "S_first_u64_max",
+      "changes": {
+        "S_first": 18446744073709551615
+      }
+    },
+    {
+      "label": "S_latest_u64_max",
+      "changes": {
+        "S_latest": 18446744073709551615
+      }
+    },
+    {
+      "label": "v_u64_max",
+      "changes": {
+        "v": 18446744073709551615
+      }
+    },
+    {
+      "label": "p_u64_max",
+      "changes": {
+        "p": 18446744073709551615
+      }
+    },
+    {
+      "label": "L_u64_max",
+      "changes": {
+        "L": 18446744073709551615
+      }
+    },
+    {
+      "label": "W_u64_max",
+      "changes": {
+        "W": 18446744073709551615
+      }
+    },
+    {
+      "label": "V_first_u64_max",
+      "changes": {
+        "V_first": 18446744073709551615
+      }
+    },
+    {
+      "label": "V_latest_u64_max",
+      "changes": {
+        "V_latest": 18446744073709551615
+      }
+    },
+    {
+      "label": "actual_first_encoded_u64_max",
+      "changes": {
+        "actual_first_encoded": 18446744073709551615
+      }
+    },
+    {
+      "label": "actual_latest_encoded_u64_max",
+      "changes": {
+        "actual_latest_encoded": 18446744073709551615
+      }
+    },
+    {
+      "label": "payload_encoded_u64_max",
+      "changes": {
+        "payload_encoded": 18446744073709551615
+      }
+    },
+    {
+      "label": "schema_u64_max",
+      "changes": {
+        "schema": 18446744073709551615
+      }
+    },
+    {
+      "label": "actual_valid_u64_max",
+      "changes": {
+        "actual_valid": 18446744073709551615
+      }
+    },
+    {
+      "label": "zero_mass_still_validates",
+      "changes": {
+        "W": 0,
+        "V_first": 1,
+        "V_latest": 1
+      }
+    }
+  ],
+  "planned_counts": {
+    "legal_native_calls": 2492,
+    "positive_mass_cases": 2402,
+    "zero_mass_cases": 90,
+    "zero_write_rejections": 57,
+    "native_calls": 2549,
+    "signed_integer_full_frame_comparisons": 2549,
+    "old_normalized_fraction_value_vectors": 2402,
+    "unnormalized_fraction_value_vectors": 2492,
+    "positive_mass_three_cost_comparisons_per_reference": 7206
+  },
+  "oracle": {
+    "integer": "independent signed Python integer formula; literal negative-floor hull; no native abs-search or P-Q helper reuse",
+    "normalized": "old MomentBelief with moments/W, one tag, self HOLD model, h=0; native N/D equals W*old cost",
+    "unnormalized": "same validated normalized belief, root_mass=W/4096, h=0; native N/D equals 4096*old value; W=0 uses legal dummy invalid-zero normalized belief",
+    "all_values_exact": true,
+    "malformed_fraction_inputs": "not passed to probability reference; check native full frame against integer reject oracle"
+  },
+  "records": [
+    "BUILD_INPUT.json",
+    "BUILD_RESULT.json",
+    "QUALIFICATION.json",
+    "NATIVE_TRACE.jsonl with every before/after and exact oracle vector",
+    "source and reference snapshots",
+    "B3 object and linked shared library",
+    "process start/exit and stdout/stderr",
+    "source/compiler/library identity checks before and after"
+  ],
+  "scope": {
+    "horizon": 0,
+    "native_execution_required": true,
+    "T_D_E_reads": 0,
+    "new_training": 0,
+    "observer_runs": 0,
+    "MEM_native_calls": 0,
+    "production_owner_calls": 0,
+    "future_planning_claim": false,
+    "speedup_claim": false,
+    "effect_authorization_claim": false,
+    "RSI_claim": false
+  },
+  "execution_rule": "Freeze all ten source files including generated .hepta and reference pins; independent static review before unique dedicated ROG build/qualification; preserve any failure under its original version; no Pocket Rust use."
+}
