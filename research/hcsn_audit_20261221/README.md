@@ -4,6 +4,7 @@
 
 ## 阅读入口
 
+- [2026-12-22 续研与当前审计](../hcsn_audit_20261222/README.md)：当前主树／远端 heads 复核、固定物理上壁的成本逆解、归一化 BP 构建资格，以及与历史科学结果分开的最新执行状态。
 - [RESEARCH_REPORT_ZH.md](RESEARCH_REPORT_ZH.md)：完整研究判断、金融模型映射、原生导数与实际训练、v2/v3/v4内部编辑、反射profile与166参数pilot、历史多模态比较、权重编辑文献和HIA作用。
 - [BASELINE_DELTA_REVIEW.md](BASELINE_DELTA_REVIEW.md)：基准后151个主线提交与完整截止树复核，27份冻结依赖身份、Twig真实参数重放、CoreTab fixture及其他并发研究的明确范围。
 - [Colab匹配对照结果](../../tools/hcsn/reflected_comparison_20261221/RESULTS_REVIEW_ZH.md)：相同32个有效参数、数据次序及搜索规则下的BP/Direct真实比较、全部成本与60,540项独立保存数据检查；[原始包](../../tools/hcsn/reflected_comparison_20261221/RAW_RESULTS.zip)。

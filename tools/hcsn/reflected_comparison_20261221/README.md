@@ -26,9 +26,12 @@ exclude final evaluation, compilation, allocation and transfer. The observed
 Direct method has no quality or timing advantage in this experiment.
 
 A shared maximum direction norm did not enforce equal actual proposal sizes.
-The separate [normalized-BP continuation](../reflected_normalized_bp_20261221/)
-addresses this methodological issue. It is a follow-up with its own source and
-execution identity, not a retrospectively added original arm.
+The previously linked `reflected_normalized_bp_20261221` source is absent from
+the audited main commit `f3f73e2a24371ddea2d72e50733649bb4c50d298`; the bounded
+ref/source lookup did not recover it. The independently implemented
+[20261222 normalized-BP continuation](../reflected_normalized_bp_20261222/)
+addresses this issue with its own source and execution identity. It is a new
+follow-up, not a recovered historical implementation or an original fourth arm.
 
 The [target realization bound](DIRECT_REALIZATION_BOUND.md) and
 [drive-residual propagation bound](DRIVE_RESIDUAL_PROPAGATION.md) explain the
