@@ -59,10 +59,10 @@ use crate::framing::workspace_digest;
 use crate::local_lifecycle::LocalTurnLifecycleContributor;
 use crate::local_turn_writer::QualificationTurnLifecycleContributor;
 use crate::local_turn_writer::QualificationTurnWriterHost;
+use crate::objective_memory_input::ObjectiveMemoryInputRouter;
 use crate::observation::ShadowRecallTurnObservation;
 use crate::observation::ShadowRecallTurnReason;
 use crate::observation::commit_turn_observation;
-use crate::objective_memory_input::ObjectiveMemoryInputRouter;
 
 const RECALL_BACKEND_TIMEOUT: Duration = Duration::from_secs(2);
 const HEPTA_MEMORY_SOURCE: &str = "hepta_memory_same_thread_v1";
@@ -737,10 +737,16 @@ where
     F: Fn(&C) -> Option<HeptaMemoryThreadConfig> + Send + Sync + 'static,
 {
     install_with_objective_memory_input(
-        builder, state_db, cognitive_runtime, production_cognitive_mutation,
-        local_turn_lifecycle_enabled, local_development_policy,
-        qualification_turn_writer_enabled, qualification_turn_writer,
-        /*objective_memory_input*/ None, resolve_thread,
+        builder,
+        state_db,
+        cognitive_runtime,
+        production_cognitive_mutation,
+        local_turn_lifecycle_enabled,
+        local_development_policy,
+        qualification_turn_writer_enabled,
+        qualification_turn_writer,
+        /*objective_memory_input*/ None,
+        resolve_thread,
     )
 }
 
@@ -808,7 +814,9 @@ where
         if has_federation {
             let federated = Arc::new(FederatedCognitiveExtension::from_runtime(cognitive_runtime));
             builder.turn_input_contributor(federated.clone());
-            automatic = Arc::new(CombinedCognitiveEphemeralContributor::new(cognitive, federated));
+            automatic = Arc::new(CombinedCognitiveEphemeralContributor::new(
+                cognitive, federated,
+            ));
         } else {
             automatic = cognitive;
         }
@@ -818,7 +826,10 @@ where
     }
     if let Some(objective) = objective_memory_input {
         builder.turn_lifecycle_contributor(Arc::new(objective.clone()));
-        builder.ephemeral_model_input_contributor(Arc::new(ObjectiveMemoryInputRouter { objective, automatic }));
+        builder.ephemeral_model_input_contributor(Arc::new(ObjectiveMemoryInputRouter {
+            objective,
+            automatic,
+        }));
     }
     // This is an explicit legacy embedding capability, never inferred from an
     // environment variable or from a non-absent CognitiveRuntime.  Policy-

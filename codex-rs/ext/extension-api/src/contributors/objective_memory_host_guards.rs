@@ -5,10 +5,10 @@ use std::sync::Arc;
 use codex_api::EncodedRequestBodyObserver;
 use codex_api::EncodedRequestTerminal;
 
-use super::TurnClaim;
 use super::super::EphemeralModelInputFinalUseBinding;
 use super::super::EphemeralModelInputFinalUseGuard;
 use super::super::ModelProviderPolicyFuture;
+use super::TurnClaim;
 
 pub(super) struct ScopeGuard {
     pub(super) claim: Arc<TurnClaim>,
@@ -33,8 +33,12 @@ impl EphemeralModelInputFinalUseGuard for ScopeGuard {
         Box::pin(async move {
             let Self { claim, guard } = *self;
             claim.require_bound_current()?;
-            if binding.thread_id.as_str() != claim.scope.0.as_str() || binding.turn_id.as_str() != claim.scope.1.as_str() {
-                return Err(super::scope_error("finalized provider binding differs from the original turn scope"));
+            if binding.thread_id.as_str() != claim.scope.0.as_str()
+                || binding.turn_id.as_str() != claim.scope.1.as_str()
+            {
+                return Err(super::scope_error(
+                    "finalized provider binding differs from the original turn scope",
+                ));
             }
             guard.revalidate_for_provider_attempt(binding).await?;
             claim.require_bound_current()?;
@@ -49,20 +53,26 @@ pub(super) struct ScopeObserver {
 }
 
 impl EncodedRequestBodyObserver for ScopeObserver {
-    fn observe_encoded_body<'a>(&'a self, body: &'a [u8])
-        -> Pin<Box<dyn Future<Output = Result<(), String>> + Send + 'a>>
-    {
+    fn observe_encoded_body<'a>(
+        &'a self,
+        body: &'a [u8],
+    ) -> Pin<Box<dyn Future<Output = Result<(), String>> + Send + 'a>> {
         Box::pin(async move {
-            self.claim.require_bound_current().map_err(scope_error_text)?;
+            self.claim
+                .require_bound_current()
+                .map_err(scope_error_text)?;
             self.observer.observe_encoded_body(body).await?;
-            self.claim.require_bound_current().map_err(scope_error_text)?;
+            self.claim
+                .require_bound_current()
+                .map_err(scope_error_text)?;
             Ok(())
         })
     }
 
-    fn observe_terminal<'a>(&'a self, terminal: EncodedRequestTerminal)
-        -> Pin<Box<dyn Future<Output = Result<(), String>> + Send + 'a>>
-    {
+    fn observe_terminal<'a>(
+        &'a self,
+        terminal: EncodedRequestTerminal,
+    ) -> Pin<Box<dyn Future<Output = Result<(), String>> + Send + 'a>> {
         // Withdrawal must not suppress an actual dispatched attempt's result.
         self.observer.observe_terminal(terminal)
     }

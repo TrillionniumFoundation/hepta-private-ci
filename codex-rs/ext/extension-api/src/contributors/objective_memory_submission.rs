@@ -41,7 +41,12 @@ impl ObjectiveMemoryInputOwnerV1 {
         source: Arc<dyn EphemeralModelInputContributor>,
     ) -> Result<ObjectiveMemoryInputReservationV1, ModelProviderPolicyError> {
         let (scope, binding) = self.reserve_source(thread_id, turn_id, source)?;
-        Ok(ObjectiveMemoryInputReservationV1 { owner: Arc::downgrade(&self.0), scope, binding, cancel_on_drop: true })
+        Ok(ObjectiveMemoryInputReservationV1 {
+            owner: Arc::downgrade(&self.0),
+            scope,
+            binding,
+            cancel_on_drop: true,
+        })
     }
 }
 
@@ -50,12 +55,22 @@ impl ObjectiveMemoryInputReservationV1 {
     /// turn cannot be released this way. Errors and cancellation use Drop,
     /// whose retained refusal protects a late or ambiguously accepted message.
     pub fn release_after_not_submitted(mut self) -> Result<(), ModelProviderPolicyError> {
-        let owner = self.owner.upgrade().ok_or_else(|| scope_error("original routing owner retired"))?;
-        let mut scopes = owner.scopes.lock().map_err(|_| scope_error("routing owner poisoned"))?;
+        let owner = self
+            .owner
+            .upgrade()
+            .ok_or_else(|| scope_error("original routing owner retired"))?;
+        let mut scopes = owner
+            .scopes
+            .lock()
+            .map_err(|_| scope_error("routing owner poisoned"))?;
         if self.binding.claimed.load(Ordering::SeqCst)
-            || !scopes.get(&self.scope).is_some_and(|current| Arc::ptr_eq(current, &self.binding))
+            || !scopes
+                .get(&self.scope)
+                .is_some_and(|current| Arc::ptr_eq(current, &self.binding))
         {
-            return Err(scope_error("NotSubmitted cannot release a claimed or different scope"));
+            return Err(scope_error(
+                "NotSubmitted cannot release a claimed or different scope",
+            ));
         }
         self.binding.live.store(false, Ordering::SeqCst);
         scopes.remove(&self.scope);
@@ -65,11 +80,15 @@ impl ObjectiveMemoryInputReservationV1 {
 
     /// Called only after Core has verified this exact Started admission. The
     /// original turn lifecycle now owns retirement; no freshness is renewed.
-    pub fn retain_after_started(mut self) { self.cancel_on_drop = false; }
+    pub fn retain_after_started(mut self) {
+        self.cancel_on_drop = false;
+    }
 }
 
 impl Drop for ObjectiveMemoryInputReservationV1 {
     fn drop(&mut self) {
-        if self.cancel_on_drop { self.binding.live.store(false, Ordering::SeqCst); }
+        if self.cancel_on_drop {
+            self.binding.live.store(false, Ordering::SeqCst);
+        }
     }
 }

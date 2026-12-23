@@ -113,9 +113,9 @@ pub(crate) fn app_server_runtime_options_for_agent(
     let graceful_drain = state.app_server_drain_handle();
     let objective_memory_input_host = state.objective_memory_input_host.get().cloned();
     if let Some(host) = &objective_memory_input_host {
-        host.require_available().map_err(|error| std::io::Error::other(format!(
-            "{}: {}", error.reason_code(), error.detail(),
-        )))?;
+        host.require_available().map_err(|error| {
+            std::io::Error::other(format!("{}: {}", error.reason_code(), error.detail(),))
+        })?;
     }
     let objective_turn_host = state.objective_turn_owner.get().map(|owner| owner.host());
     let writer = qualification_turn_writer_host(identity, state, &cognitive_runtime);

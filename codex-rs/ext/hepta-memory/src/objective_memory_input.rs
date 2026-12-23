@@ -18,16 +18,26 @@ pub(crate) struct ObjectiveMemoryInputRouter {
 }
 
 impl EphemeralModelInputContributor for ObjectiveMemoryInputRouter {
-    fn objective_memory_input_host(&self) -> Option<ObjectiveMemoryInputHostV1> { Some(self.objective.clone()) }
+    fn objective_memory_input_host(&self) -> Option<ObjectiveMemoryInputHostV1> {
+        Some(self.objective.clone())
+    }
 
     fn is_active(&self, thread: &ExtensionData, turn: &ExtensionData) -> bool {
         self.objective.is_active(thread, turn) || self.automatic.is_active(thread, turn)
     }
 
-    fn contribute<'a>(&'a self, input: EphemeralModelInputContext<'a>) -> ModelProviderPolicyFuture<'a, Option<EphemeralModelInputProposal>> {
+    fn contribute<'a>(
+        &'a self,
+        input: EphemeralModelInputContext<'a>,
+    ) -> ModelProviderPolicyFuture<'a, Option<EphemeralModelInputProposal>> {
         Box::pin(async move {
-            if self.objective.is_active(input.thread_store, input.turn_store) {
-                if !input.thread_store.get::<HeptaMemoryThreadState>()
+            if self
+                .objective
+                .is_active(input.thread_store, input.turn_store)
+            {
+                if !input
+                    .thread_store
+                    .get::<HeptaMemoryThreadState>()
                     .is_some_and(|state| state.attachment_proposal_enabled)
                 {
                     return Err(ModelProviderPolicyError::new(
@@ -37,7 +47,10 @@ impl EphemeralModelInputContributor for ObjectiveMemoryInputRouter {
                 }
                 return self.objective.contribute(input).await;
             }
-            if self.automatic.is_active(input.thread_store, input.turn_store) {
+            if self
+                .automatic
+                .is_active(input.thread_store, input.turn_store)
+            {
                 self.automatic.contribute(input).await
             } else {
                 Ok(None)
