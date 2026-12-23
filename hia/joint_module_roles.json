@@ -3666,6 +3666,232 @@
       "effective_actual_parent_tree": "4ad6890f465be98803b69f9913c73473a777ecdc",
       "abi_contract": "hia/memory_compact_replay.buffer_contract.json",
       "source_origin": "Core restored exactly from retained raw770 evidence. The Rust consumer was reauthored after temporary storage loss and is source-only; prior pure ABI success is not a product consumer qualification."
+    },
+    {
+      "module": "production_lease_head",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/production_lease_head.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "ProductionDurableWriter::open performs original authority and durability validation, then HIA preflight head choice, original lifetime writer lock, original second complete inspection, HIA locked head choice, and unchanged SQLx acquire/reopen/expiry/CAS. Agentd invokes this through open_with_live_verifier. No pool retirement or physical-writer cutover is claimed.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_production_lease_head_abi.py",
+      "source_git_blob": "ea549bc4fbc5ebb15eb88caf9b366a9eab16320f",
+      "source_sha256": "f51f0b4ec213ec97b0ac805aed8eebf5325debe415d84fd75bc651635b3fad91",
+      "integration_parent": "9a0eed3d85c12db28075d0c663c50c98645f9068",
+      "abi_contract": "hia/production_lease_head.buffer_contract.json",
+      "source_origin": "New SOURCE_ONLY source. No native, Rust consumer, factory or writer qualification transfers."
+    },
+    {
+      "module": "production_queued_receipt_binding",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/production_queued_receipt_binding.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "ProductionDurableWriter::validate_queued_receipt is reached by original final_use_binding, claim_dispatch_lease and final-use dispatch. Under hia-native, HIA compares each complete field in original order. Original live verifier/current lease, fencing and payload digest constructors, SQLx mutations, authority and unique writer are unchanged. No scalar or prefix witness replaces a full identity.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        }
+      ],
+      "raw_abi_gate": "test_production_queued_receipt_binding_abi.py",
+      "source_git_blob": "b0fc175ff53dfe2348f36d262596c63b2c9ee771",
+      "source_sha256": "e26c74b489c7874699297ef795a720c9aa4a3c1a90fd29235c94e039316f33a6",
+      "integration_parent": "9a0eed3d85c12db28075d0c663c50c98645f9068",
+      "abi_contract": "hia/production_queued_receipt_binding.buffer_contract.json",
+      "source_origin": "New source-only complete queued-receipt comparisons. Original byte-preserved Rust predicate is a test baseline, not a native failure fallback. No prior native or database qualification transfers."
+    },
+    {
+      "module": "production_final_use_dispatch_binding",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/production_final_use_dispatch_binding.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "ProductionFinalUseOutboxDispatcher::dispatch -> ProductionDurableWriter::dispatch_final_use_target -> verify_final_use_dispatch_binding. Under hia-native, compare complete subject, destination and three decoded digests in original short-circuit order before any dispatch claim. Original verifier, SQLx claims, final-use signature/nonce verification and target invocation remain unchanged.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        }
+      ],
+      "raw_abi_gate": "test_production_final_use_dispatch_binding_abi.py",
+      "source_git_blob": "fcb12a383732ebbc20dc6ad2182fc6246e9802f5",
+      "source_sha256": "e74735a5289b25d10b72565e39c30369670697d2c71561a838165f823e83c5b1",
+      "integration_parent": "14a86ad9e914fc10f52c3e2eb24a37e399f2ac17",
+      "source_comparison_tree": "f272eac85666ffc6d724d0d0f55b363c52f49e25",
+      "abi_contract": "hia/production_final_use_dispatch_binding.buffer_contract.json",
+      "source_origin": "New source-only final-use binding comparisons on actual published14a86ad. V3 corrects 128 byte-load opcode names to the fixed ef784 buffer.load contract; Rust, independent original predicate and raw oracle are unchanged. No compiler, native or consumer qualification transfers."
+    },
+    {
+      "module": "operations_owner_handoff",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/operations_owner_handoff.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "AgentdOperationsHost::open -> reconcile_reopened_operations -> DurableOperationStore::adopt_unsettled_generation. Two pure decisions run at the original operation and outbox reads. Original SQLx transactions, row decoders, clock calls, signed binds, digest domains, next_revision and single store writer remain unchanged.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-operations",
+          "path": "codex-rs/hepta-operations"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            },
+            {
+              "package": "codex-hepta-operations",
+              "path": "codex-rs/hepta-operations"
+            }
+          ],
+          "feature_activation_via": "codex-hepta-agentd/hia-native -> codex-hepta-memory/hia-native -> codex-hepta-operations/hia-native"
+        }
+      ],
+      "raw_abi_gate": "test_operations_owner_handoff_abi.py",
+      "source_git_blob": "a7c449a4be04b9d372b58bfd9619e8e4f0e760ee",
+      "source_sha256": "26d5b366f630abe4e89837e3fbf653935474ccf131ebbb5fdd6fa02bdc38ba59",
+      "integration_parent": "14a86ad9e914fc10f52c3e2eb24a37e399f2ac17",
+      "abi_contract": "hia/operations_owner_handoff.buffer_contract.json",
+      "source_origin": "New SOURCE_ONLY handoff decision route; no prior build, native ABI, SQLx or Agentd result transfers."
+    },
+    {
+      "module": "production_reconciliation_batch",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/production_reconciliation_batch.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Agentd run_production_operation_reconciler -> AgentdProductionWriterHost::reconcile -> ProductionFinalUseOutboxDispatcher::reconcile -> ProductionDurableWriter::reconcile_target_batch_with_cursor. Under hia-native, HIA chooses every next original authority/cursor/request/observer/settlement/release effect, bounded reservation count, duplicate/no-item stop and completed count. Original services own all SQLx/CAS, full String membership, live verification, terminal journal, transaction errors and cancellation cleanup. Default retains the complete original for-loop. This does not replace the unique durable writer, shared SQLx pool, external host scheduler or compiler.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_production_reconciliation_batch_abi.py",
+      "source_git_blob": "211f183197b324868ec30f4adbff8436116198af",
+      "source_sha256": "e757215a689c1dee078fdd44a37876c2d911fa42eef45a3ead477748eb53e8a9",
+      "integration_parent": "29407e419a4d802d2439e802e81feb8e0d66d36a",
+      "abi_contract": "hia/production_reconciliation_batch.buffer_contract.json",
+      "source_origin": "New SOURCE_ONLY production loop source based on the fixed actual 29407 method. V3 closes effect-reply limit permissions; v4 adds observer-time authority revocation coverage. No native, Rust consumer, whole owner or earlier isolated result transfers."
+    },
+    {
+      "module": "production_authority_validation",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/production_authority_validation.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "ProductionAuthorityLease::validate_for_agent, called by ProductionDurableWriter::open and verify_authority and CognitiveStore::open_with_recovery; AgentdProductionWriterHost retains the same store and original sole writer. HIA compares full AgentIds before the original single clock read and full unsigned expiry before the original token digest.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_production_authority_validation_abi.py",
+      "source_git_blob": "dab4569839be027863a4bcf6965da60aaa2b1e2b",
+      "source_sha256": "fd3362c07384320cbdd10aa9c15d59e8bcf86bd63b12ca71206e5a5556ddc6da",
+      "integration_parent": "3a6e23c320916bc4feaa4095375543ca4422d2bd",
+      "source_comparison_tree": "8a6c61bd3fb6acf434134573adbc3eec13ae1041",
+      "abi_contract": "hia/production_authority_validation.buffer_contract.json",
+      "source_origin": "SOURCE_ONLY on the exact actual published120 commit and clean physical source; the new121 candidate itself has not been executed. The independent original function remains test-only; no native, consumer or authority qualification transfers."
+    },
+    {
+      "module": "production_cognitive_receipt_validation",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/production_cognitive_receipt_validation.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "ProductionCognitiveMutationReceiptV1::validate. The original remember_with_kg/correct_with_kg/forget_with_kg production methods call it after their existing transaction commit. HIA owns schema/namespace/external-effect short circuits and the two complete digest comparisons. The original fallible write serialization/hash and original receipt hash retain their exact positions and error objects.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_production_cognitive_receipt_validation_abi.py",
+      "source_git_blob": "0fb2ab775d366eab43da476775423d4c3c615f15",
+      "source_sha256": "266eb0b1c131574044368c0574091540cd065716bc6d6d6d6c8a4db78b93cd2e",
+      "integration_parent": "29407e419a4d802d2439e802e81feb8e0d66d36a",
+      "source_comparison_tree": "9e60283946421b063d8cea82f128fc96a749e445",
+      "abi_contract": "hia/production_cognitive_receipt_validation.buffer_contract.json",
+      "source_origin": "SOURCE_ONLY on the exact published and clean route-policy120 source. No compiler, raw ABI, Rust consumer, database or whole writer qualification transfers from that parent."
     }
   ],
   "platform_components": [

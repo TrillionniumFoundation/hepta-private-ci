@@ -10,6 +10,24 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_SQLITE_OWNED_RESOURCE_V7").is_some() {
         link_sqlite_owned_resource_v7();
     }
+    if std::env::var_os("CARGO_FEATURE_PRODUCTION_AUTHORITY_VALIDATION").is_some() {
+        link_native("production_authority_validation");
+    }
+    if std::env::var_os("CARGO_FEATURE_PRODUCTION_COGNITIVE_RECEIPT_VALIDATION").is_some() {
+        link_native("production_cognitive_receipt_validation");
+    }
+    if std::env::var_os("CARGO_FEATURE_PRODUCTION_FINAL_USE_DISPATCH_BINDING").is_some() {
+        link_native("production_final_use_dispatch_binding");
+    }
+    if std::env::var_os("CARGO_FEATURE_PRODUCTION_RECONCILIATION_BATCH").is_some() {
+        link_native("production_reconciliation_batch");
+    }
+    if std::env::var_os("CARGO_FEATURE_PRODUCTION_LEASE_HEAD").is_some() {
+        link_native("production_lease_head");
+    }
+    if std::env::var_os("CARGO_FEATURE_PRODUCTION_QUEUED_RECEIPT_BINDING").is_some() {
+        link_native("production_queued_receipt_binding");
+    }
     if std::env::var_os("CARGO_FEATURE_MEMORY_COMPACT_REPLAY").is_some() {
         link_native("memory_compact_replay");
     }
@@ -162,6 +180,9 @@ fn main() {
     }
     if std::env::var_os("CARGO_FEATURE_OPERATIONS_TERMINAL_TRANSITION").is_some() {
         link_native("operations_terminal_transition");
+    }
+    if std::env::var_os("CARGO_FEATURE_OPERATIONS_OWNER_HANDOFF").is_some() {
+        link_native("operations_owner_handoff");
     }
     if std::env::var_os("CARGO_FEATURE_OBJECTIVE_FEASIBILITY").is_some() {
         link_native("objective_feasibility");

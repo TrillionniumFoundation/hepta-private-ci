@@ -329,13 +329,14 @@ impl AgentdState {
                     admission_open,
                     fenced,
                 )?;
-                let Some(store) = cognitive else {
+                let Some(owner) = cognitive else {
                     return self.response_with_payload(
                         request_id,
                         current_generation,
                         cognitive_control_unavailable(),
                     );
                 };
+                let store = owner.read_store;
                 // The model and context plan bind to the body that was launched.
                 // Current lifecycle authority remains fenced before and after I/O.
                 let result = crate::cognitive_context::prepare_with_retrieval_context_and_learning(
@@ -477,13 +478,14 @@ impl AgentdState {
                     admission_open,
                     fenced,
                 )?;
-                let Some(store) = cognitive else {
+                let Some(owner) = cognitive else {
                     return self.response_with_payload(
                         request_id,
                         current_generation,
                         cognitive_control_unavailable(),
                     );
                 };
+                let store = owner.read_store;
                 let result = crate::cognitive_context::prepare_revalidation_with_retrieval_context(
                     &self.context_plans,
                     store.as_ref(),
@@ -928,13 +930,14 @@ impl AgentdState {
                     admission_open,
                     fenced,
                 )?;
-                let Some(store) = cognitive else {
+                let Some(owner) = cognitive else {
                     return self.response_with_payload(
                         request_id,
                         current_generation,
                         cognitive_control_unavailable(),
                     );
                 };
+                let control = owner.federation;
                 let lifetime = i64::from(lifetime_seconds);
                 if !(1..=MAX_FEDERATION_GRANT_LIFETIME_SECONDS).contains(&lifetime) {
                     return Err(AgentdError::Invalid(format!(
@@ -980,8 +983,8 @@ impl AgentdState {
                             "memory federation expiry exceeds the supported clock".to_string(),
                         )
                     })?;
-                let result = store
-                    .grant_federated_recall(
+                let result = control
+                    .grant(
                         &owner_access,
                         &FederationGrantRequest {
                             consumer_agent_id,
@@ -1022,17 +1025,18 @@ impl AgentdState {
                     admission_open,
                     fenced,
                 )?;
-                let Some(store) = cognitive else {
+                let Some(owner) = cognitive else {
                     return self.response_with_payload(
                         request_id,
                         current_generation,
                         cognitive_control_unavailable(),
                     );
                 };
+                let control = owner.federation;
                 let capability_id =
                     FederationCapabilityId::parse(capability_id.as_str().to_string())
                         .map_err(|error| AgentdError::Invalid(error.to_string()))?;
-                let status = match store.federation_capability_status(&capability_id).await {
+                let status = match control.status(&capability_id).await {
                     Ok(Some(status)) => status,
                     Ok(None) => {
                         return Err(AgentdError::Invalid(
@@ -1052,14 +1056,14 @@ impl AgentdState {
                     &self.identity.workspace,
                     status.capability.scope().owner_scope(),
                 )?;
-                if let Err(error) = store
-                    .revoke_federated_recall_by_id(&owner_access, &capability_id, now_seconds()?)
+                if let Err(error) = control
+                    .revoke_by_id(&owner_access, &capability_id, now_seconds()?)
                     .await
                 {
                     return self.cognitive_error_response(request_id, current_generation, error);
                 }
                 self.fence_after_durable_change()?;
-                let status = match store.federation_capability_status(&capability_id).await {
+                let status = match control.status(&capability_id).await {
                     Ok(Some(status)) => status,
                     Ok(None) => {
                         return Err(AgentdError::Protocol(
@@ -1092,14 +1096,15 @@ impl AgentdState {
                         crate::MAX_FEDERATION_CONTROL_LIST
                     )));
                 }
-                let Some(store) = cognitive else {
+                let Some(owner) = cognitive else {
                     return self.response_with_payload(
                         request_id,
                         current_generation,
                         cognitive_control_unavailable(),
                     );
                 };
-                let statuses = match store.list_federation_capabilities(usize::from(limit)).await {
+                let control = owner.federation;
+                let statuses = match control.list(usize::from(limit)).await {
                     Ok(statuses) => statuses,
                     Err(error) => {
                         return self.cognitive_error_response(
@@ -1126,17 +1131,18 @@ impl AgentdState {
                     admission_open,
                     fenced,
                 )?;
-                let Some(store) = cognitive else {
+                let Some(owner) = cognitive else {
                     return self.response_with_payload(
                         request_id,
                         current_generation,
                         cognitive_control_unavailable(),
                     );
                 };
+                let control = owner.federation;
                 let capability_id =
                     FederationCapabilityId::parse(capability_id.as_str().to_string())
                         .map_err(|error| AgentdError::Invalid(error.to_string()))?;
-                let status = match store.federation_capability_status(&capability_id).await {
+                let status = match control.status(&capability_id).await {
                     Ok(status) => status,
                     Err(error) => {
                         return self.cognitive_error_response(
@@ -1580,3 +1586,7 @@ fn now_seconds() -> Result<i64, AgentdError> {
 #[cfg(test)]
 #[path = "state_cognitive_boundary_tests.rs"]
 mod cognitive_boundary_tests;
+
+#[cfg(test)]
+#[path = "state_federation_control_tests.rs"]
+mod federation_control_tests;

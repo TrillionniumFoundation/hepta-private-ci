@@ -40,6 +40,9 @@ use crate::RehydrationPlan;
 use crate::RehydrationStatus;
 use crate::checkpoint_digest;
 
+#[path = "local_compact_fixed_columns.rs"]
+mod fixed_columns;
+
 pub const LOCAL_COMPACT_EXECUTOR_NAMESPACE: &str = "local_development_only";
 pub const LOCAL_COMPACT_EXECUTOR_SCHEMA_VERSION: u32 = 1;
 pub const LOCAL_COMPACT_EXECUTOR_EXTERNAL_EFFECTS: bool = false;
@@ -502,45 +505,41 @@ impl LocalCompactExecutor {
         }
         let mut entries = Vec::with_capacity(rows.len());
         for (row_index, row) in rows.into_iter().enumerate() {
-            let sequence: i64 = row
-                .try_get("sequence")
+            let sequence: i64 = fixed_columns::try_get(&row, /*index*/ 0, "sequence")
                 .map_err(crate::cognitive_store::unavailable)?;
-            let owner_agent_id: &str = row
-                .try_get("owner_agent_id")
+            let owner_agent_id: &str =
+                fixed_columns::try_get(&row, /*index*/ 1, "owner_agent_id")
+                    .map_err(crate::cognitive_store::unavailable)?;
+            let authority_epoch: Option<i64> =
+                fixed_columns::try_get(&row, /*index*/ 2, "authority_epoch")
+                    .map_err(crate::cognitive_store::unavailable)?;
+            let owner_epoch: Option<i64> =
+                fixed_columns::try_get(&row, /*index*/ 3, "owner_epoch")
+                    .map_err(crate::cognitive_store::unavailable)?;
+            let generation: i64 = fixed_columns::try_get(&row, /*index*/ 4, "generation")
                 .map_err(crate::cognitive_store::unavailable)?;
-            let authority_epoch: Option<i64> = row
-                .try_get("authority_epoch")
+            let fencing_token: &str =
+                fixed_columns::try_get(&row, /*index*/ 5, "fencing_token")
+                    .map_err(crate::cognitive_store::unavailable)?;
+            let event_json: &str = fixed_columns::try_get(&row, /*index*/ 6, "event_json")
                 .map_err(crate::cognitive_store::unavailable)?;
-            let owner_epoch: Option<i64> = row
-                .try_get("owner_epoch")
+            let previous_sha256: &str =
+                fixed_columns::try_get(&row, /*index*/ 7, "previous_sha256")
+                    .map_err(crate::cognitive_store::unavailable)?;
+            let event_sha256: &str = fixed_columns::try_get(&row, /*index*/ 8, "event_sha256")
                 .map_err(crate::cognitive_store::unavailable)?;
-            let generation: i64 = row
-                .try_get("generation")
-                .map_err(crate::cognitive_store::unavailable)?;
-            let fencing_token: &str = row
-                .try_get("fencing_token")
-                .map_err(crate::cognitive_store::unavailable)?;
-            let event_json: &str = row
-                .try_get("event_json")
-                .map_err(crate::cognitive_store::unavailable)?;
-            let previous_sha256: &str = row
-                .try_get("previous_sha256")
-                .map_err(crate::cognitive_store::unavailable)?;
-            let event_sha256: &str = row
-                .try_get("event_sha256")
-                .map_err(crate::cognitive_store::unavailable)?;
-            let lease_id: Option<String> = row
-                .try_get("lease_id")
-                .map_err(crate::cognitive_store::unavailable)?;
-            let lease_head_sha256: Option<String> = row
-                .try_get("lease_head_sha256")
-                .map_err(crate::cognitive_store::unavailable)?;
-            let compact_previous_sha256: Option<String> = row
-                .try_get("compact_previous_sha256")
-                .map_err(crate::cognitive_store::unavailable)?;
-            let compact_event_binding_sha256: Option<String> = row
-                .try_get("compact_event_binding_sha256")
-                .map_err(crate::cognitive_store::unavailable)?;
+            let lease_id: Option<String> =
+                fixed_columns::try_get(&row, /*index*/ 9, "lease_id")
+                    .map_err(crate::cognitive_store::unavailable)?;
+            let lease_head_sha256: Option<String> =
+                fixed_columns::try_get(&row, /*index*/ 10, "lease_head_sha256")
+                    .map_err(crate::cognitive_store::unavailable)?;
+            let compact_previous_sha256: Option<String> =
+                fixed_columns::try_get(&row, /*index*/ 11, "compact_previous_sha256")
+                    .map_err(crate::cognitive_store::unavailable)?;
+            let compact_event_binding_sha256: Option<String> =
+                fixed_columns::try_get(&row, /*index*/ 12, "compact_event_binding_sha256")
+                    .map_err(crate::cognitive_store::unavailable)?;
             let authority_epoch = authority_epoch
                 .and_then(|value| u64::try_from(value).ok())
                 .ok_or_else(|| {

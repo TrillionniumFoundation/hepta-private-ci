@@ -1,0 +1,500 @@
+{
+  "schema": "codex.hia.production-reconciliation-batch-buffer-contract.v1",
+  "qualified": false,
+  "target_execution": "NOT_RUN",
+  "historical_qualification_transferred": false,
+  "entry": "f0(readbuf,mutbuf,mutbuf)->u32",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "export": "codex_hia_production_reconciliation_batch",
+  "source_bytes": 8114,
+  "source_sha256": "e757215a689c1dee078fdd44a37876c2d911fa42eef45a3ead477748eb53e8a9",
+  "request_bytes": 48,
+  "reply_bytes": 72,
+  "workspace_bytes_required": 0,
+  "wire_words_little_endian_u64": [
+    "version=1",
+    "just-completed effect phase",
+    "complete original usize limit widened to u64",
+    "number of reservations already requested in this invocation",
+    "number of original settlements that returned Ok",
+    "fact from the just-completed original effect"
+  ],
+  "reply_layout": "Echo all48 request bytes, then next effect, updated reservation count and updated completed-settlement count. Invalid frame precedes short capacity; both error paths leave all output/workspace bytes unchanged. Source is always read-only. No field carries a grant, signature, database handle, retained owner or replacement authority.",
+  "status": {
+    "72": "complete reply",
+    "4294967294": "short output after valid frame",
+    "4294967295": "invalid request frame"
+  },
+  "actions": {
+    "0": "Start (request-only)",
+    "1": "VerifyAuthority",
+    "2": "BeginBatch",
+    "3": "Reserve",
+    "4": "RememberIdentity",
+    "5": "BuildRequest",
+    "6": "Observe",
+    "7": "SettleApplied",
+    "8": "SettleNotApplied",
+    "9": "SettleQuarantined",
+    "10": "SettleIndeterminate",
+    "11": "ReleaseIteration",
+    "12": "Done",
+    "13": "InvalidLimit"
+  },
+  "facts": {
+    "0": "original effect returned Ok",
+    "1": "cursor returned Some complete operation String",
+    "2": "cursor returned None, including CAS loser or no progress",
+    "3": "complete original BTreeSet<String> insertion returned true",
+    "4": "complete original insertion returned false",
+    "5": "Applied",
+    "6": "NotApplied",
+    "7": "Quarantined",
+    "8": "Indeterminate",
+    "9": "Unavailable"
+  },
+  "phase_permissions": [
+    {
+      "phase": 0,
+      "facts": [
+        0
+      ],
+      "next": [
+        1
+      ],
+      "condition": "r=c=0; full limit may be any u64"
+    },
+    {
+      "phase": 1,
+      "facts": [
+        0
+      ],
+      "next": [
+        2,
+        13
+      ],
+      "condition": "r=c=0; HIA chooses Begin iff original limit is 1..256; codec rejects the opposite reply"
+    },
+    {
+      "phase": 2,
+      "facts": [
+        0
+      ],
+      "next": [
+        3
+      ],
+      "condition": "valid limit; r=c=0"
+    },
+    {
+      "phase": 3,
+      "facts": [
+        1,
+        2
+      ],
+      "next": [
+        4,
+        12
+      ],
+      "condition": "valid limit,1<=r<=limit,c<r; Reserved -> Remember, None -> Done"
+    },
+    {
+      "phase": 4,
+      "facts": [
+        3,
+        4
+      ],
+      "next": [
+        5,
+        12
+      ],
+      "condition": "New -> BuildRequest; repeated full identity -> Done"
+    },
+    {
+      "phase": 5,
+      "facts": [
+        0
+      ],
+      "next": [
+        6
+      ],
+      "condition": "request construction succeeded"
+    },
+    {
+      "phase": 6,
+      "facts": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "next": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "condition": "one-to-one original observation dispatch"
+    },
+    {
+      "phase": 7,
+      "facts": [
+        0
+      ],
+      "next": [
+        11
+      ],
+      "condition": "original committed settlement succeeded; increment c once"
+    },
+    {
+      "phase": 8,
+      "facts": [
+        0
+      ],
+      "next": [
+        11
+      ],
+      "condition": "original not-applied settlement succeeded; increment c once"
+    },
+    {
+      "phase": 9,
+      "facts": [
+        0
+      ],
+      "next": [
+        11
+      ],
+      "condition": "original quarantined settlement succeeded; increment c once"
+    },
+    {
+      "phase": 10,
+      "facts": [
+        0
+      ],
+      "next": [
+        11
+      ],
+      "condition": "original StillIndeterminate reconcile succeeded; increment c once"
+    },
+    {
+      "phase": 11,
+      "facts": [
+        0
+      ],
+      "next": [
+        3,
+        12
+      ],
+      "condition": "1<=r<=limit,c<=r; Reserve iff r<limit else Done; codec rejects premature Done or extra Reserve"
+    }
+  ],
+  "counter_rule": "Increment r exactly when the returned effect is Reserve. Increment c exactly when the completed phase is one of7..10. Rust checks counters and the legal reply edge before mutating its private machine or performing any next effect. It never selects a substitute business action after a malformed or refused native reply.",
+  "original_error_order": [
+    "await original verify_authority before limit rejection",
+    "reject original limit outside1..256 with its unchanged Invalid text",
+    "each reserve_next preserves original SQL and Arc version CAS errors",
+    "after successful reservation, clone and insert complete operation String before request construction",
+    "call destination_id a second time for the original reconciliation_request",
+    "await the original target observer",
+    "for Applied/NotApplied/Quarantined, original reconcile_terminal_observation re-verifies authority, validates full detail, serializes full journal then runs original lease transaction",
+    "for Indeterminate discard reason as before and call original reconcile(...StillIndeterminate), including its authority check",
+    "Unavailable consumes a reservation and retains cursor/seen state but performs no settlement or extra verification",
+    "any original Result error returns immediately without another HIA call"
+  ],
+  "resource_lifetime": "One private machine and observed set belong to the existing invocation. HIA requests initialization only after the original authority and limit checks. Original cursor reserves before observation and remains Weak-bound to the original durable writer; it is not changed. HIA selects iteration release before the next reservation; Rust drops observation, request and operation id in the original order. Cancellation drops the pending original future and all RAII objects, does not synthesize success, does not settle an operation and does not undo an already-published cursor reservation. HIA does not retain Rust/SQLite pointers.",
+  "actual_callers": [
+    "codex-rs/hepta-agentd/src/runtime.rs::run_production_operation_reconciler",
+    "codex-rs/hepta-agentd/src/production_writer_host.rs::AgentdProductionWriterHost::reconcile",
+    "codex-rs/hepta-memory/src/production_writer.rs::ProductionFinalUseOutboxDispatcher::reconcile",
+    "codex-rs/hepta-memory/src/production_writer.rs::ProductionDurableWriter::reconcile_target_batch_with_cursor"
+  ],
+  "caller_contract": "The original host's cross-destination remaining budget is based on successful settlement count, not a new global observation count. The original runtime invokes host.reconcile(256).await before its cancellation/sleep select; no new cancellation select, retry or scheduling policy is inserted.",
+  "feature_route": {
+    "memory": "codex-hepta-memory/hia-native -> codex-utils-hia-native/production-reconciliation-batch",
+    "agentd": "codex-hepta-agentd/hia-native -> codex-hepta-memory/hia-native -> codex-utils-hia-native/production-reconciliation-batch",
+    "utils_solo": "--no-default-features --features production-reconciliation-batch; both its module and borrowed are enabled"
+  },
+  "source_authority": {
+    "comparison_source_actual_commit": "29407e419a4d802d2439e802e81feb8e0d66d36a",
+    "comparison_source_tree": "9e60283946421b063d8cea82f128fc96a749e445",
+    "comparison_source_manifest_sha256": "e1357a18d44c87f0e7e15a7bd5fa032bc2bb0f791f5eb497b834bc826370228e",
+    "original_file": {
+      "path": "codex-rs/hepta-memory/src/production_writer.rs",
+      "bytes": 157736,
+      "sha256": "8248261055769789e4f6df430a3f05bdd347f71dbf73c4708466ee6c111de27e",
+      "git_blob": "3b239dc505420aa7021923d8405415a56e8b5ea6"
+    },
+    "original_loop": {
+      "bytes": 2580,
+      "sha256": "817e22cfac0331c355e8b975947d826e8a4ae610a24dd591a9736edb0abf484d",
+      "git_blob": "43d3a35b5cfc11b2a2bb00e437a09c06fd327410"
+    },
+    "original_reference": "codex-rs/hepta-memory/src/production_reconciliation_batch_reference.rs",
+    "unchanged_effect_and_caller_sources": [
+      {
+        "path": "codex-rs/hepta-memory/src/production_reconciliation_cursor.rs",
+        "bytes": 11050,
+        "sha256": "1d63a61ebf371cda2cddc3ba01f4ee18a44d49bd56796a40aca67b3a35543674",
+        "git_blob": "ba4cedf8ebd1cdbf5f9eed87ba043b932a760b02"
+      },
+      {
+        "path": "codex-rs/hepta-memory/src/production_terminal_journal.rs",
+        "bytes": 3496,
+        "sha256": "d6b8bbc55ad86453699fcf8a564530aeba3c9d0316ae54667f524613cab311bd",
+        "git_blob": "79cb42ae0624695a87f7c5770adfdfcb327eaeb4"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/production_writer_host.rs",
+        "bytes": 22003,
+        "sha256": "86fbad40e373fd42e047df238defd772fb141bb552f6832ca6d56d1d111d49a5",
+        "git_blob": "cde55a43e65560d4a00790a2945dd4e27b3ae80d"
+      },
+      {
+        "path": "codex-rs/hepta-agentd/src/runtime.rs",
+        "bytes": 22241,
+        "sha256": "153b52201f1a747c4419d770b69e92b0bf05c51e7d3a217815a8c3afce2c8a6d",
+        "git_blob": "fda96b0e96b05aff7ab3dc50a364ee375e33e4f9"
+      }
+    ]
+  },
+  "raw_case_plan": {
+    "case_groups": {
+      "authority-before-limit": 16,
+      "begin-before-reservation": 4,
+      "active-effect-and-counter": 238,
+      "release-before-next-reservation": 28,
+      "phase-reentrancy-input": 36,
+      "original-loop-start": 33,
+      "original-loop-authority": 33,
+      "original-loop-begin": 21,
+      "original-loop-empty": 5,
+      "original-loop-reserved": 292,
+      "original-loop-new": 282,
+      "original-loop-request": 282,
+      "original-loop-observe": 282,
+      "original-loop-release": 282,
+      "original-loop-settle": 224,
+      "original-loop-repeat": 10,
+      "short-input-before-capacity": 48,
+      "trailing-input": 9,
+      "short-output-no-write": 72,
+      "bad-version-before-capacity": 3,
+      "phase-fact-matrix": 256,
+      "counter-boundary": 90,
+      "active-invalid-limit-before-capacity": 30,
+      "u64-maximum-malformed-before-capacity": 4
+    },
+    "sequential_calls": 2580,
+    "reentrant_calls": 32,
+    "total_calls": 2612,
+    "target_execution": "NOT_RUN",
+    "data_only_count_note": "Counted independent finite source loops; U64_MAX invalid-limit branch uses an out-of-range JS sentinel solely for enumeration count, never request encoding."
+  },
+  "rust_consumer_tests": {
+    "target_execution": "NOT_RUN",
+    "new_methods": 8,
+    "sqlx_unix": 4,
+    "protocol": 4,
+    "description": "Paired independent original loop and real SQLx/FinalUse dispatcher fixtures, five observation variants, full request/journal/state comparisons, authority-before-limit, pending-observer cancellation, post-observer verifier revocation and cursor continuation; real native loop trace and reply permission tests."
+  },
+  "qualification_sources": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "bytes": 422405,
+      "sha256": "af7177140e5b1df33d6d858639b09f89735baedf96207c6ca81b3a0e62636faa",
+      "git_blob": "5fc546d3917fb6a61e241fe8a71bf78d987b1293"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "bytes": 23040,
+      "sha256": "249d54f2ec4f7a34a71e72dc354164de8eee6d50de362a7a167b6be2f4845ed1",
+      "git_blob": "d2fadf9d59e67ea6aad982bdf83bdf12e1d43701"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "bytes": 6105,
+      "sha256": "56430803dc22c17446da666eb8c03ef9adf55efc4303978333171f41050190bd",
+      "git_blob": "0c260deb7c21be050c6697b06d8e3fd105298f7d"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/production_writer_host.rs",
+      "bytes": 22237,
+      "sha256": "ce4c3529db5243a17de26c192e275ef975e3242c9eef7964beac7ce27191a0ba",
+      "git_blob": "49c44b309f6042521c7687f012bef42fd6ebe78c"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/runtime.rs",
+      "bytes": 22241,
+      "sha256": "153b52201f1a747c4419d770b69e92b0bf05c51e7d3a217815a8c3afce2c8a6d",
+      "git_blob": "fda96b0e96b05aff7ab3dc50a364ee375e33e4f9"
+    },
+    {
+      "path": "codex-rs/hepta-memory/BUILD.bazel",
+      "bytes": 759,
+      "sha256": "58957c4c32530ad55e4aa3e6185151a1481e1a835581d782c121047aa062d15a",
+      "git_blob": "18ee9e679dab75d91c3d53f4061728f9ce4175f5"
+    },
+    {
+      "path": "codex-rs/hepta-memory/Cargo.toml",
+      "bytes": 2780,
+      "sha256": "b09396ba05d2a9bc796d08e6efc8dd81f6c3e766def7ebedefdd006d8417158e",
+      "git_blob": "4657c336836faaddd43e24810415f5d037db8756"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/lib.rs",
+      "bytes": 26382,
+      "sha256": "7e97f205aea7dae4d813750a65a15b376428d5129865786691aa2f0a508c6f37",
+      "git_blob": "803422a9299c48d42fe2da8f01a4d5486edcebcf"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/local_lease_outbox.rs",
+      "bytes": 211287,
+      "sha256": "ecc76282b4f199933222a87ccd9c08bc69de407928c1adce4410a69750f4d0bf",
+      "git_blob": "575ebbb2617f238536d040fdb76a9a8e13f208d1"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_reconciliation_batch.rs",
+      "bytes": 8273,
+      "sha256": "33f6657e69d70e65543a30269b54884b9490e66a69e72912ed186342db017f91",
+      "git_blob": "9eca850a4f5bb70f7a91d6986daf03545566c31e"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_reconciliation_batch_codec.rs",
+      "bytes": 8223,
+      "sha256": "a5c255e0ced5eaf47a48e2f976e06ea660c5d18759179f71a68de142cc523f4b",
+      "git_blob": "a4ba99824202dfe9ddd94163d32ac4520d8c6ae0"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_reconciliation_batch_codec_tests.rs",
+      "bytes": 13137,
+      "sha256": "61660ad60c68f314d6b0f5dbf49f3c69f7b21cac7869d4a4e3ce026f52eaaac3",
+      "git_blob": "eb7e018b7f693c99da6f6fbe8bd56a0994aea7cc"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_reconciliation_batch_reference.rs",
+      "bytes": 3122,
+      "sha256": "69a42797cd901256bb78b3a1bba968d42fe1c52be33e2e599f24fdeec337f1e4",
+      "git_blob": "658657b356151c7be5b88d2eb8742bcf99c98554"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_reconciliation_batch_tests.rs",
+      "bytes": 21712,
+      "sha256": "a40fc0ad4ab4fc587e3a71de8a1970d8dc626cc91fa15c803f38c32ceb4e723b",
+      "git_blob": "ddce7ec726655798c847fe7d6bac301473f30069"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_reconciliation_cursor.rs",
+      "bytes": 11050,
+      "sha256": "1d63a61ebf371cda2cddc3ba01f4ee18a44d49bd56796a40aca67b3a35543674",
+      "git_blob": "ba4cedf8ebd1cdbf5f9eed87ba043b932a760b02"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_terminal_journal.rs",
+      "bytes": 3496,
+      "sha256": "d6b8bbc55ad86453699fcf8a564530aeba3c9d0316ae54667f524613cab311bd",
+      "git_blob": "79cb42ae0624695a87f7c5770adfdfcb327eaeb4"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_writer.rs",
+      "bytes": 158777,
+      "sha256": "cadbc0605d956a30138140b4a847c53d937cc5e26318af08aa4c370525fad59e",
+      "git_blob": "530b21b32435a7e94187cc357c611d651ffa31f0"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/BUILD.bazel",
+      "bytes": 561,
+      "sha256": "7fe8e3e9357b1f1fd9d2dbc4ff2fb2e69fcabb80a39517543e6c945d4a7a3c1c",
+      "git_blob": "827fabeabe124d8feb32c812e6091ba15ce3492f"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "bytes": 3730,
+      "sha256": "f27e1959df26b42c4bfc83766a3a06fb45ee5fed77b794fa7584ec7fc901a8cb",
+      "git_blob": "bfddf27393fdb3947c87ae475260c20abe414546"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "bytes": 11163,
+      "sha256": "2d6437840c577a2c937f3cda6a70760c49b6ff6edab15ad43a5093c173ce94c8",
+      "git_blob": "b94970a435729e260ca33216bd3014ccacc57f8d"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/borrowed.rs",
+      "bytes": 1583,
+      "sha256": "64befd08864665eaa9bfe8d9bd8364e6ad07eb3bfa47a8a72da7ab423e910228",
+      "git_blob": "2f93b71eaea6ed258360c0963553820531b8998a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "bytes": 19393,
+      "sha256": "90d57d905f69a4caffa6787aa805c0869b99c04415f0a1e1632d2108cc659fa1",
+      "git_blob": "67bac28f47332b74dc6818399d2cb8b7bc5c6ea2"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/production_reconciliation_batch.rs",
+      "bytes": 633,
+      "sha256": "1432b5be235a736c93f2c2d9e52ac62d6566f4bc1b8a2ede55973841baa97a76",
+      "git_blob": "c4ab0072ad9fcfab62844ee05114aa5db3e3ce64"
+    },
+    {
+      "path": "hia/build.py",
+      "bytes": 31905,
+      "sha256": "ffc2f46b98cb3e6ffa09271b1fcd492b01bdb1a74ef39233de73633e09e627a8",
+      "git_blob": "1b045dde4b5dfb78ba9bdb986187a49b41f783ae"
+    },
+    {
+      "path": "hia/cargo_build.rs",
+      "bytes": 18452,
+      "sha256": "5b2e282912c98d0aaf478f009f5a44dab854d5f78a30aaae1eb50554bbf50288",
+      "git_blob": "0e349b41e4e3c01f75dd0ac340224143d170c8fc"
+    },
+    {
+      "path": "hia/consumer_manifest.py",
+      "bytes": 9666,
+      "sha256": "773adde72fcf669b8b793945dfc2aaa6d37a7ee5eb44ef05d6edae96d890df81",
+      "git_blob": "f32b4050374a41bbb19036ddfdb3aca6606d5918"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "bytes": 196684,
+      "sha256": "ef276c6a3b34b321bcb0de3c7ce29d74da79857ec3b8486784d68538a884569e",
+      "git_blob": "bd677a65dc205791e02b90be02fb74684fb5af2c"
+    },
+    {
+      "path": "hia/production_reconciliation_batch.hepta",
+      "bytes": 8114,
+      "sha256": "e757215a689c1dee078fdd44a37876c2d911fa42eef45a3ead477748eb53e8a9",
+      "git_blob": "211f183197b324868ec30f4adbff8436116198af"
+    },
+    {
+      "path": "hia/tests/production_reconciliation_batch_oracle.py",
+      "bytes": 6748,
+      "sha256": "3a22eeec2691c81e4140fd8f552ddc329c60ec1228c1920bc53a4784c78b7d1e",
+      "git_blob": "f3e3627ceedc6247aa560ec150b3848733a1b9a4"
+    },
+    {
+      "path": "hia/tests/test_network_host_abi.py",
+      "bytes": 30316,
+      "sha256": "cf1964a77e5eb85b5d5b23ee1d5dc9eae4f4ed14a83d0ad27eac8e9810fcc257",
+      "git_blob": "2254bc916700a8dc05b00a21443c531c8178a9ca"
+    },
+    {
+      "path": "hia/tests/test_production_reconciliation_batch_abi.py",
+      "bytes": 7046,
+      "sha256": "9f854298c1df93460a513e8105beb998ff8ad27222c453c7479eb9b9bafe27ba",
+      "git_blob": "241620cec7feac179bc9dd57cf2f883b7aefa2c2"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "bytes": 4147,
+      "sha256": "58721776259ba0876a8abe78e6d190003cf9b9a5aa14ba97381151646b9fed04",
+      "git_blob": "ba9781846782bd43f5625744062216ef7f39b576"
+    }
+  ],
+  "durable_writer_exited": false,
+  "sqlite_or_sqlx_replaced": false,
+  "signature_or_digest_algorithm_changed": false,
+  "compiler_or_toolchain_exited": false,
+  "scope": "A real production batch scheduling and iteration-state migration. Original effects, database ownership, host scheduler and resource destruction remain their original services. This candidate is independent of the not-applied Authority/CognitiveReceipt122 composition."
+}

@@ -127,20 +127,28 @@ async fn schema_digest_reuse_rechecks_current_definition_and_error_priority() {
         .await
         .expect("exact-input reuse");
 
+    // Keep controlled DDL on one connection: CREATE checks that connection's
+    // trigger-name cache before the statement executes.
+    let mut mutation_connection = store
+        .pool
+        .acquire()
+        .await
+        .expect("schema fixture connection");
+
     let original_trigger: String = sqlx::query_scalar(
         "SELECT sql FROM sqlite_schema
          WHERE type = 'trigger' AND name = 'cognitive_meta_no_update'",
     )
-    .fetch_one(&store.pool)
+    .fetch_one(&mut *mutation_connection)
     .await
     .expect("original trigger");
     sqlx::query("DROP TRIGGER cognitive_meta_no_update")
-        .execute(&store.pool)
+        .execute(&mut *mutation_connection)
         .await
         .expect("controlled mutation");
     sqlx::query("UPDATE cognitive_meta SET owner_agent_id = ? WHERE singleton = 1")
         .bind(foreign_owner.as_str())
-        .execute(&store.pool)
+        .execute(&mut *mutation_connection)
         .await
         .expect("second, later fault");
     sqlx::query(
@@ -149,7 +157,7 @@ async fn schema_digest_reuse_rechecks_current_definition_and_error_priority() {
              SELECT RAISE(ABORT, 'a different complete trigger definition');
          END",
     )
-    .execute(&store.pool)
+    .execute(&mut *mutation_connection)
     .await
     .expect("same name and class, changed exact SQL");
 
@@ -170,11 +178,11 @@ async fn schema_digest_reuse_rechecks_current_definition_and_error_priority() {
     );
 
     sqlx::query("DROP TRIGGER cognitive_meta_no_update")
-        .execute(&store.pool)
+        .execute(&mut *mutation_connection)
         .await
         .expect("remove changed definition");
     sqlx::query(sqlx::AssertSqlSafe(original_trigger.clone()))
-        .execute(&store.pool)
+        .execute(&mut *mutation_connection)
         .await
         .expect("restore exact original definition");
     assert_eq!(current_schema_parts(&store.pool).await, original_parts);
@@ -191,21 +199,22 @@ async fn schema_digest_reuse_rechecks_current_definition_and_error_priority() {
     );
 
     sqlx::query("DROP TRIGGER cognitive_meta_no_update")
-        .execute(&store.pool)
+        .execute(&mut *mutation_connection)
         .await
         .expect("controlled owner repair");
     sqlx::query("UPDATE cognitive_meta SET owner_agent_id = ? WHERE singleton = 1")
         .bind(owner.as_str())
-        .execute(&store.pool)
+        .execute(&mut *mutation_connection)
         .await
         .expect("original owner restored");
     sqlx::query(sqlx::AssertSqlSafe(original_trigger.clone()))
-        .execute(&store.pool)
+        .execute(&mut *mutation_connection)
         .await
         .expect("exact trigger restored");
     verify_store(&store.pool, &owner)
         .await
         .expect("both current faults repaired");
+    drop(mutation_connection);
     store.pool.close().await;
     drop(store);
     let reopened = CognitiveStore::open(&agent_layout)

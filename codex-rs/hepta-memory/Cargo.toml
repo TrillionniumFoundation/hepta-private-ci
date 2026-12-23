@@ -10,7 +10,7 @@ path = "src/lib.rs"
 doctest = false
 
 [features]
-sqlite-error-capture = ["dep:codex-utils-hia-native", "codex-utils-hia-native/sqlite-error-capture"]
+sqlite-error-capture = ["dep:codex-utils-hia-native", "codex-utils-hia-native/sqlite-error-capture", "dep:flume"]
 hia-native = [
     "codex-utils-hia-native/memory-recall-decision",
     "codex-utils-hia-native/cognitive-revalidation",
@@ -18,7 +18,13 @@ hia-native = [
     "codex-utils-hia-native/cognitive-revision",
     "codex-utils-hia-native/cognitive-retrieval-rank",
     "codex-utils-hia-native/memory-outcome-transition",
+    "codex-utils-hia-native/production-queued-receipt-binding",
+    "codex-utils-hia-native/production-final-use-dispatch-binding",
+    "codex-utils-hia-native/production-reconciliation-batch",
     "codex-utils-hia-native/memory-compact-replay",
+    "codex-utils-hia-native/production-lease-head",
+    "codex-utils-hia-native/production-authority-validation",
+    "codex-utils-hia-native/production-cognitive-receipt-validation",
     "codex-utils-hia-native/sqlite-reconcile-transaction",
     "codex-utils-hia-native/memory-claim-transition",
     "codex-hepta-kg/hia-native",
@@ -46,6 +52,7 @@ codex-utils-absolute-path = { workspace = true }
 codex-utils-hia-native = { workspace = true, optional = true }
 ed25519-dalek = { workspace = true }
 libc = { workspace = true }
+flume = { version = "=0.12.0", default-features = false, features = ["async"], optional = true }
 futures = { workspace = true, features = ["std"] }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }

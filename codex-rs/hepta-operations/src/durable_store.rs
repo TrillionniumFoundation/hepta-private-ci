@@ -38,6 +38,14 @@ use crate::ReconciliationReceiptV1;
 #[path = "durable_dispatch.rs"]
 mod dispatch;
 
+#[cfg(feature = "hia-native")]
+#[path = "owner_handoff_native.rs"]
+mod owner_handoff_native;
+
+#[cfg(all(test, feature = "hia-native"))]
+#[path = "owner_handoff_reference.rs"]
+mod owner_handoff_reference;
+
 static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
 
 const OPERATION_SELECT: &str = r#"
@@ -668,6 +676,23 @@ impl DurableOperationStore {
     /// boundary, handoff first converges the source truth to `indeterminate`;
     /// the new generation may then settle it only from destination-owned
     /// terminal evidence. Prepared work continues to use the normal claim path.
+    #[cfg(feature = "hia-native")]
+    pub async fn adopt_unsettled_generation(
+        &self,
+        scope_id: &StableId,
+        operation_id: &StableId,
+        owner_generation: Generation,
+    ) -> Result<DurableOperationRecord, DurableOperationError> {
+        self.adopt_hia_with(
+            scope_id,
+            operation_id,
+            owner_generation,
+            &mut owner_handoff_native::codec::Native,
+        )
+        .await
+    }
+
+    #[cfg(not(feature = "hia-native"))]
     pub async fn adopt_unsettled_generation(
         &self,
         scope_id: &StableId,

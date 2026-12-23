@@ -73,9 +73,43 @@ mod terminal_journal;
 
 use terminal_journal::TerminalObservation;
 
+#[cfg(feature = "hia-native")]
+#[path = "production_authority_validation.rs"]
+mod authority_validation;
+
+#[cfg(feature = "hia-native")]
+#[path = "production_cognitive_receipt_validation.rs"]
+mod cognitive_receipt_validation;
+
+#[cfg(feature = "hia-native")]
+#[path = "production_lease_head_native.rs"]
+mod lease_head_native;
+
+#[cfg(feature = "hia-native")]
+#[path = "production_queued_receipt_binding.rs"]
+mod queued_receipt_binding;
+
+#[cfg(feature = "hia-native")]
+#[path = "production_final_use_dispatch_binding.rs"]
+mod final_use_dispatch_binding;
+
+#[cfg(feature = "hia-native")]
+#[path = "production_reconciliation_batch.rs"]
+mod reconciliation_batch;
+
 #[path = "production_writer_lock.rs"]
 mod writer_lock;
 use writer_lock::DurableWriterLock;
+
+#[cfg(all(
+    feature = "hia-native",
+    feature = "sqlite-error-capture",
+    target_os = "linux",
+    target_arch = "x86_64",
+    target_env = "gnu"
+))]
+#[path = "production_sqlite_owner_worker.rs"]
+mod sqlite_owner_worker;
 
 /// Schema version of the externally-authorized H4 writer boundary.
 pub const PRODUCTION_DURABLE_WRITER_SCHEMA_VERSION: u32 = 1;
@@ -253,6 +287,15 @@ impl ProductionAuthorityLease {
         now_unix_seconds >= self.lease_expires_at_unix_seconds
     }
 
+    #[cfg(feature = "hia-native")]
+    pub(crate) fn validate_for_agent(
+        &self,
+        agent_id: &AgentId,
+    ) -> Result<(), ProductionWriterError> {
+        authority_validation::validate(self, agent_id)
+    }
+
+    #[cfg(not(feature = "hia-native"))]
     pub(crate) fn validate_for_agent(
         &self,
         agent_id: &AgentId,
@@ -338,6 +381,12 @@ impl ProductionCognitiveMutationReceiptV1 {
         production_cognitive_receipt_digest(self)
     }
 
+    #[cfg(feature = "hia-native")]
+    pub fn validate(&self) -> Result<(), ProductionWriterError> {
+        cognitive_receipt_validation::validate(self)
+    }
+
+    #[cfg(not(feature = "hia-native"))]
     pub fn validate(&self) -> Result<(), ProductionWriterError> {
         if self.schema_version != PRODUCTION_COGNITIVE_MUTATION_SCHEMA_VERSION
             || self.namespace != PRODUCTION_COGNITIVE_MUTATION_NAMESPACE
@@ -467,6 +516,21 @@ impl ProductionDurableWriter {
     /// Open a writer only after external authority verification and a WAL/FULL
     /// durability check. Acquisition/reopen is CAS-protected by the
     /// append-only lease chain.
+    #[cfg(feature = "hia-native")]
+    pub async fn open<V>(
+        store: CognitiveStore,
+        authority: ProductionAuthorityLease,
+        verifier: &V,
+        lease_id: impl Into<String>,
+        generation: u64,
+    ) -> Result<Self, ProductionWriterError>
+    where
+        V: ProductionAuthorityVerifier + ?Sized,
+    {
+        lease_head_native::open(store, authority, verifier, lease_id, generation).await
+    }
+
+    #[cfg(not(feature = "hia-native"))]
     pub async fn open<V>(
         store: CognitiveStore,
         authority: ProductionAuthorityLease,
@@ -890,6 +954,20 @@ impl ProductionDurableWriter {
         .await
     }
 
+    #[cfg(feature = "hia-native")]
+    async fn reconcile_target_batch_with_cursor<T>(
+        &self,
+        target: &T,
+        limit: usize,
+        cursor: &reconciliation_cursor::ReconciliationCursor,
+    ) -> Result<usize, ProductionWriterError>
+    where
+        T: FinalUseProductionOutboxTarget + ?Sized,
+    {
+        reconciliation_batch::run(self, target, limit, cursor).await
+    }
+
+    #[cfg(not(feature = "hia-native"))]
     async fn reconcile_target_batch_with_cursor<T>(
         &self,
         target: &T,
@@ -1093,6 +1171,7 @@ impl ProductionDurableWriter {
         Ok(())
     }
 
+    #[cfg(not(feature = "hia-native"))]
     fn validate_queued_receipt(
         &self,
         receipt: &ProductionQueuedReceipt,
@@ -1116,6 +1195,14 @@ impl ProductionDurableWriter {
             return Err(ProductionWriterError::StaleReceipt);
         }
         Ok(())
+    }
+
+    #[cfg(feature = "hia-native")]
+    fn validate_queued_receipt(
+        &self,
+        receipt: &ProductionQueuedReceipt,
+    ) -> Result<(), ProductionWriterError> {
+        queued_receipt_binding::validate(self, receipt)
     }
 
     #[cfg(test)]
@@ -2390,6 +2477,18 @@ impl ProductionRecoveryReceipt {
     }
 }
 
+#[cfg(feature = "hia-native")]
+fn verify_final_use_dispatch_binding(
+    owner: &AgentId,
+    destination_id: &str,
+    scope_sha256: &Sha256Digest,
+    request: &ProductionDispatchRequest,
+    expected: &FinalUseBinding,
+) -> Result<(), ProductionWriterError> {
+    final_use_dispatch_binding::verify(owner, destination_id, scope_sha256, request, expected)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn verify_final_use_dispatch_binding(
     owner: &AgentId,
     destination_id: &str,

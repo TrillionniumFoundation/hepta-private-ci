@@ -23,6 +23,9 @@ use codex_hepta_types::StableId;
 #[path = "query_rules.rs"]
 mod query_rules;
 
+#[path = "generation_digest_memo.rs"]
+mod generation_digest_memo;
+
 #[path = "indexed_query.rs"]
 mod indexed_query;
 pub use indexed_query::VerifiedKnowledgeGenerationV2;
@@ -938,13 +941,18 @@ fn canonicalize_supports(
         return Err(KnowledgeGenerationErrorV2::SupportLimitExceeded);
     }
     supports.sort();
-    let mut identities = BTreeSet::new();
+    // Derived Ord compares source_id, then source_revision, before every
+    // other support field. Equal identities therefore form one sorted run.
+    // Keep each original validation before detecting that item's duplicate.
+    let mut previous: Option<&KnowledgeSupportV2> = None;
     for support in supports.iter() {
         support.validate()?;
-        let identity = (support.source_id.clone(), support.source_revision);
-        if !identities.insert(identity) {
+        if previous.is_some_and(|value| {
+            value.source_id == support.source_id && value.source_revision == support.source_revision
+        }) {
             return Err(KnowledgeGenerationErrorV2::DuplicateSupport);
         }
+        previous = Some(support);
     }
     Ok(())
 }
@@ -977,6 +985,10 @@ fn validate_live_supports(
 }
 
 fn compute_generation_digest(generation: &KnowledgeGenerationV2) -> Digest32 {
+    generation_digest_memo::expected(generation)
+}
+
+fn calculate_generation_digest(generation: &KnowledgeGenerationV2) -> Digest32 {
     // Keep the V2 byte framing without allocating a second copy of all lineage.
     let mut digest = Digest32Builder::default();
     digest.update(GENERATION_DOMAIN);
@@ -1218,3 +1230,7 @@ fn push_relation_kind(digest: &mut Digest32Builder, value: &KnowledgeRelationKin
 #[cfg(test)]
 #[path = "generation_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "generation_support_order_tests.rs"]
+mod support_order_tests;
