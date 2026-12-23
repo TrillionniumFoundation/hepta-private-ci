@@ -1,0 +1,146 @@
+{
+  "files": {
+    "INPUT_BINDINGS.json": {
+      "bytes": 4458,
+      "sha256": "646f6db62ce6aea957b7bc14c85f01f912e6d2eaa55a5ce5913edacd72d8891c"
+    },
+    "PROTOCOL_ZH.md": {
+      "bytes": 14251,
+      "sha256": "bd93a4d32b76cf4b8da453d6cb867571a5b31e64788b8f4f365931832f3de88a"
+    },
+    "path_gate.py": {
+      "bytes": 8244,
+      "sha256": "40fe15fd9c0ab175b2442703e116a6da8b7115d27c1cbd2f9cba2542d01e252a"
+    },
+    "path_law.py": {
+      "bytes": 10899,
+      "sha256": "fcdacfe69ad817e23e6aa3e1b7091089cf360dc48a3c9a1a8a3cfeed23fc26ce"
+    },
+    "path_score.py": {
+      "bytes": 12726,
+      "sha256": "37a3bba79038e8f8bbe6241ace7cb7b8a2968db66fedd1890279aeca2dccf83e"
+    },
+    "profile_tables.py": {
+      "bytes": 3295,
+      "sha256": "e93b3ba6aeaf2f5d736519dc856d0f98e0e2ba1f69b372bf53900a50abee65db"
+    },
+    "references/eval_evidence.py": {
+      "bytes": 4963,
+      "sha256": "4b998a49f3f8f2c0a13d107dff513f29efe04aaf9b44a11f54b2b4a166073735"
+    },
+    "references/local_io.py": {
+      "bytes": 7178,
+      "sha256": "653dd75e3ffe596940a6cbffbb88c6dd9a3a732c7c9eb36b5906bd390d79b218"
+    },
+    "references/positive_midpoint.py": {
+      "bytes": 4051,
+      "sha256": "5d63ea86794c2b275af42c926128bd20e25a400a7440605fa4aa17e62fa74ed8"
+    },
+    "references/score_math.py": {
+      "bytes": 7580,
+      "sha256": "a278cc068dbe77d497319a397acecb398bb8c762c55328190320887e41f61a53"
+    },
+    "run_saved_paths.py": {
+      "bytes": 14334,
+      "sha256": "a9609ebfde328058ac4ed4959b44888c51761b72935d0c85219fea6749b4fe32"
+    }
+  },
+  "plan": {
+    "baseline": 0,
+    "batch_size": 32,
+    "batches": 939,
+    "cache": "One input only, key=(Q,entire original F64 vector bytes); no presumed arm equality.",
+    "common_denominator_power": 4,
+    "cooperative_seconds": 1800,
+    "edits": [
+      -10,
+      -8,
+      -8
+    ],
+    "expected_work": {
+      "Pstar_batches_scored": 939,
+      "Pstar_completed_inputs": 30000,
+      "Pstar_node_visits": 7830000,
+      "Pstar_persisted_batches": 939,
+      "Pstar_score_rows_persisted": 60000,
+      "arm_input_laws": 120000,
+      "batches_fully_scored": 939,
+      "exact_Pstar_leaf_values": 19200000,
+      "exact_path_pairs": 19200000,
+      "export_npz_decodes": 939,
+      "independent_path_layout_comparisons": 120000,
+      "leaf_quality_values": 9600000,
+      "logical_node_requests": 7830000,
+      "metric_rows": 120000,
+      "path_audit_rows": 60000,
+      "qplus_attempted_inputs": 30000,
+      "qplus_completed_nodes": 7830000,
+      "qplus_failure_events": 0,
+      "target_npz_decodes": 1
+    },
+    "fee": 5e-06,
+    "gamma": 5,
+    "grid_size": 4503599627370496,
+    "inputs": 10000,
+    "laws": [
+      "Pstar",
+      "qplus"
+    ],
+    "leaf_depths": [
+      2,
+      4,
+      4,
+      3,
+      4
+    ],
+    "leaf_order": [
+      "S",
+      "T",
+      "TI",
+      "I",
+      "IT"
+    ],
+    "leaf_widths": [
+      10,
+      100,
+      100,
+      10,
+      100
+    ],
+    "minimum_keep_free_bytes": 67108864,
+    "minimum_start_free_bytes": 1073741824,
+    "model_forward_calls": 0,
+    "old_compiler_calls": 0,
+    "optimizer_updates": 0,
+    "qplus_failure_contract": "Persist each batch Pstar first; latch first qplus error, no further qplus attempts, continue fixed Pstar under same deadline.",
+    "required_Pstar_work": {
+      "Pstar_batches_scored": 939,
+      "Pstar_completed_inputs": 30000,
+      "Pstar_node_visits": 7830000,
+      "Pstar_persisted_batches": 939,
+      "Pstar_score_rows_persisted": 60000,
+      "exact_Pstar_leaf_values": 19200000,
+      "export_npz_decodes": 939,
+      "leaf_quality_values": 9600000,
+      "path_audit_rows": 60000,
+      "target_npz_decodes": 1
+    },
+    "rng_calls": 0,
+    "route_MACs": [
+      6080,
+      9568,
+      14496,
+      11296,
+      14496
+    ],
+    "schema": "hepta.mnist.positive-full-path.plan.v2",
+    "seeds": [
+      7103,
+      8207,
+      9301
+    ],
+    "tail_per_seed": 16,
+    "uncached_compiler_slot_ceiling": 27900000
+  },
+  "schema": "hepta.mnist.positive-full-path.freeze.v2"
+}
