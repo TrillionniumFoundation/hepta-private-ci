@@ -1,0 +1,253 @@
+{
+  "schema": "natural-four-modal-initial-phase-training-draft-v2",
+  "status": "prospective_unexecuted",
+  "reconstructed_after_workspace_reset": true,
+  "previous_unpublished_byte_identity_not_claimed": true,
+  "scientific_execution_authorized": false,
+  "source_basis": {
+    "typed_v2_commit": "0da0c244afc878464e9e68d2667eeb763213cf32",
+    "main_phase_commit": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+    "first_four_modules_commit": "6c8d80556165807606c8382357295ecd15446881",
+    "exact_bundle_manifest": "required before execution; built from current reviewed source bytes"
+  },
+  "inputs": {
+    "bank_manifest_sha256": "c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc",
+    "complete_bank_files": 295,
+    "contexts": 16,
+    "training_contexts": 8,
+    "evaluation_contexts": 8,
+    "participant_disjoint": true,
+    "modality_order": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "embedding_shape": [
+      4,
+      768
+    ],
+    "embedding_dtype": "F32LE",
+    "present_mask": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "frozen_encoder_forward_calls": 0,
+    "encoder_training": false,
+    "bank_current_manifest_only_observation_is_not_full_admission": true,
+    "full_295_file_current_hash_receipt_required": true,
+    "original_bank_private_durable_retention_required": true
+  },
+  "arms": [
+    {
+      "name": "plain",
+      "stored_parameters": 827123,
+      "active_parameters": 827123,
+      "phase_steps": 0,
+      "phase_body_active": false
+    },
+    {
+      "name": "phase_fixed",
+      "stored_parameters": 827147,
+      "active_parameters": 827123,
+      "phase_steps": 4,
+      "phase_body_active": false
+    },
+    {
+      "name": "phase_trainable",
+      "stored_parameters": 827147,
+      "active_parameters": 827147,
+      "phase_steps": 4,
+      "phase_body_active": true
+    }
+  ],
+  "initialization": {
+    "base_seed": 3126701,
+    "base_initialized_before_phase_registration": true,
+    "body_seed": 2029249005,
+    "fixed_trainable_complete_initial_parameter_bytes_equal": true,
+    "base_prefix_bytes_equal_across_all_arms": true,
+    "plain_and_phase_initial_output_laws_claimed_equal": false,
+    "formal_requests_bind_pilot_initial_and_base_sha256": true
+  },
+  "architecture": {
+    "phase_insert": "only initial: original typed adapter -> PhaseInitial -> original heads/policy/feedback advance",
+    "unchanged_components": [
+      "typed adapter formula and tensor shapes",
+      "media codecs and serialized targets",
+      "head formulas",
+      "dyadic integer policy",
+      "closed-loop observed-byte feedback",
+      "advance",
+      "depth budget 2",
+      "soft joint surrogate",
+      "strict serialized acceptance test"
+    ],
+    "phase": {
+      "center": -0.2,
+      "scale": 0.1,
+      "initial_state": "center + scale * h.reshape(N,2,4,2)",
+      "hidden_bounded_by_original_tanh": true,
+      "steps": 4,
+      "macro_dt": 0.1,
+      "rk4_substeps": 2,
+      "profile": "fixed-H layer-sequential sample-and-hold RK4",
+      "trainable_body": [
+        "bias_0[4]",
+        "U_1[4,4]",
+        "bias_1[4]"
+      ],
+      "held_U_0": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "parameter_boxes": {
+        "bias_0": [
+          -4,
+          4
+        ],
+        "U_1": [
+          -1,
+          1
+        ],
+        "bias_1": [
+          -4,
+          4
+        ]
+      },
+      "physics_risk_boundaries_fixed": true,
+      "reset_or_age_renewal": false,
+      "hopf_or_oscillation_preservation_claimed": false,
+      "engine_usage": "shared read-only use of a mutable Python object; live signature checks reject configuration mutation",
+      "boundary_dtypes": "Torch CPU F32 -> NumPy F64 physical forward/VJP -> checked Torch F32 casts",
+      "higher_order_gradients": false
+    }
+  },
+  "optimization": {
+    "fixed_rounds": 4,
+    "training_batch_contexts": 8,
+    "objective": "original joint soft_partition, factorized=False",
+    "step": "1/8",
+    "global_gradient_norm_cap": "1",
+    "base_box": [
+      "-4",
+      "4"
+    ],
+    "all_active_parameters_in_single_norm": true,
+    "frozen_body_gradients": "not requested; adapter remains differentiable through fixed phase",
+    "candidate_clone": "new model and explicit parameter copy; no deepcopy(engine)",
+    "acceptance": "original strict tree interval lower(new CE)-upper(old CE) > 2^-32",
+    "rejected_candidates_retained": true,
+    "all_four_rounds_before_first_evaluation_target_read": true,
+    "early_stopping_or_eval_selection": false
+  },
+  "output_law": {
+    "depth": 2,
+    "actual_payloads_per_tree": 76,
+    "policy_nodes_per_tree": 9,
+    "leaves_per_tree": 73,
+    "integer_mass_per_context": 1024,
+    "contexts_per_interval": 8,
+    "atoms_per_interval": 584,
+    "total_integer_mass_per_interval": 8192,
+    "innovation_signs": "two equally likely signs per refinement; not sampled",
+    "sampling_rng_calls": 0,
+    "terminal_quality": "G=(mean(q_text,q_image,q_audio,q_video)+min(q_text,q_image,q_audio,q_video))/2",
+    "depth_fees": [
+      "10/64",
+      "15/64",
+      "19/64"
+    ],
+    "reward": "G-fee",
+    "risk_parameter_eta": "1",
+    "ndu_specialization": "finite-mixture entropic certainty equivalent -log(E[exp(-reward)])",
+    "interval_precision": "unchanged original 192-bit interval core, Q32 rewards",
+    "soft_surrogate_is_serialized_NDU_gradient": false
+  },
+  "schedule_per_arm": {
+    "train_actual_batches": 5,
+    "evaluation_actual_batches": 2,
+    "actual_trees": 56,
+    "actual_head_payloads_and_decodes": 4256,
+    "actual_policy_calls": 504,
+    "actual_leaf_scores": 4088,
+    "full_gradient_arrays": 4,
+    "full_checkpoints": 5,
+    "soft_training_context_exposures": 32,
+    "evaluation_contexts_unique": 8,
+    "fixed_generator_target_informed_oracle_reports": 1,
+    "oracle_policy_is_deployed": false
+  },
+  "analysis": {
+    "primary": "final held-out serialized CE: phase_trainable minus phase_fixed",
+    "secondary": [
+      "final phase_trainable minus plain",
+      "final phase_fixed minus plain",
+      "within each arm final minus its own initial held-out serialized CE",
+      "exact expectations of joint quality, modal quality, fee, depth, text validity/length",
+      "all accepted/rejected train decisions and phase/body/base parameter changes"
+    ],
+    "three_arm_specs_frozen_before_first_arm_evaluation": true,
+    "remaining_arms_unchanged_by_intermediate_results": true,
+    "finite_fixed_cohort_only": true,
+    "population_confidence_interval": false,
+    "global_optimal_portfolio_claim": false,
+    "precondition_initial_phase_law_equality_check": "compare saved phase_fixed and phase_trainable initial train/eval raw payload laws after all arms are complete"
+  },
+  "costs": {
+    "same_data_and_rounds_not_equal_compute_budget": true,
+    "original_fees_exclude_phase_work": true,
+    "report_separately": [
+      "wall time",
+      "process CPU",
+      "peak RSS",
+      "original head/policy/advance/initial call counts",
+      "phase rows",
+      "per-phase RHS/channel/RK4 work",
+      "complete retained output bytes"
+    ],
+    "tree_dense_affine_MAC": 14562270,
+    "phase_extra_affine_MAC_per_initial": 80,
+    "phase_cell_rhs_per_initial": 256,
+    "phase_scalar_channel_evaluations_per_initial": 288,
+    "phase_rk4_cell_substeps_per_initial": 64,
+    "MAC_is_not_whole_cost": true,
+    "optional_fixed_cost_translation": "For a declared deterministic per-context c, CE(R-c)=CE(R)-c; do not choose c from held-out results"
+  },
+  "retention": {
+    "location": "existing authorized private owned host, new create-only task directory",
+    "source_and_inputs_originals_retained": true,
+    "all_76_original_bytes_per_tree": true,
+    "all_73_leaf_records_per_tree": true,
+    "all_proposed_checkpoints": true,
+    "all_active_gradient_words": true,
+    "strict_interval_inputs_and_outputs": true,
+    "full_stdout_stderr": true,
+    "failed_prefixes": true,
+    "hard_kill_partial_files_collected": true,
+    "content_addressed_dedup_only_after_byte_equality": true,
+    "publish_media_embeddings_weights_or_per_context_records": false,
+    "public_outputs": "generic source, protocols and only separately reviewed aggregate receipts"
+  },
+  "execution_gates": [
+    "published exact reviewed source closure",
+    "actual Torch/phase boundary qualification and environment identity",
+    "current all-295-file bank hash-only admission and durable original retention",
+    "train-only cost pilot completed and independently inspected",
+    "formal protocol and all three exact requests frozen after cost pilot",
+    "single explicit parent GO for each previously unexecuted request"
+  ],
+  "resource_status": "candidate only: actual train cost/RSS unmeasured; no fit guarantee"
+}

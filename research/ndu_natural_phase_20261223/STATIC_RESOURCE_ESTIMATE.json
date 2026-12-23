@@ -1,0 +1,104 @@
+{
+  "schema": "natural-phase-static-resource-upper-bound-v2",
+  "status": "arithmetic_upper_bound_not_measured_runtime",
+  "reconstructed_after_workspace_reset": true,
+  "previous_unpublished_byte_identity_not_claimed": true,
+  "format_max_bytes": {
+    "text": 64,
+    "image_png": 3172,
+    "audio_wav": 32044,
+    "video_avi": 12616
+  },
+  "payloads_per_mode_per_tree": 19,
+  "payload_bytes_per_tree": 910024,
+  "per_arm": [
+    {
+      "name": "all_payloads",
+      "bytes": 50961344
+    },
+    {
+      "name": "five_phase_checkpoints",
+      "bytes": 16542940
+    },
+    {
+      "name": "four_full_gradients",
+      "bytes": 13234352
+    },
+    {
+      "name": "56_tree_json_caps",
+      "bytes": 7340032
+    },
+    {
+      "name": "seven_interval_input_caps",
+      "bytes": 1376256
+    },
+    {
+      "name": "seven_interval_output_caps",
+      "bytes": 458752
+    },
+    {
+      "name": "one_oracle_cap",
+      "bytes": 262144
+    },
+    {
+      "name": "five_checkpoint_layout_caps",
+      "bytes": 81920
+    },
+    {
+      "name": "four_proposal_caps",
+      "bytes": 131072
+    },
+    {
+      "name": "four_decision_caps",
+      "bytes": 65536
+    },
+    {
+      "name": "initialization_cap",
+      "bytes": 65536
+    },
+    {
+      "name": "verification_and_manifest_caps",
+      "bytes": 2359296
+    },
+    {
+      "name": "source_environment_cost_other_metadata",
+      "bytes": 2097152
+    },
+    {
+      "name": "zip_header_reserve",
+      "bytes": 2097152
+    }
+  ],
+  "per_arm_total_bytes": 97073484,
+  "archive_cap_bytes": 100663296,
+  "three_arm_total_upper_bytes": 291220452,
+  "zip_header_bound": {
+    "members": 4500,
+    "name_bytes": 128,
+    "bound_bytes": 1494022,
+    "extra_fields_and_comment_bytes": 0,
+    "allow_zip64": false
+  },
+  "largest_tensor_file_bytes": 3308588,
+  "per_file_cap_bytes": 4194304,
+  "transient_memory_measured": false,
+  "wall_time_measured": false,
+  "candidate_memory_bytes": 4294967296,
+  "observed_private_disk_min_bytes": 1073741824,
+  "free_disk_observation_is_reservation": false,
+  "retained_raw_cap_bytes": 98566144,
+  "finalization_reserve_bytes": 3145728,
+  "note": "Bounds include full original payloads even if byte-identical outputs reduce storage. A cap failure is retained, not converted into silent omission. Other-metadata reserve includes source copies <=512 KiB, gradient-layout JSON, batch summaries, input accesses and bounded per-run metadata. External process stdout/stderr are additionally retained by the authorized host.",
+  "compute": {
+    "complete_tree_dense_affine_MAC": 14562270,
+    "MAC_formula": "4*4*768 + 9*(5*22) + 19*(16448+3072+16000+12288)*16 + 8*(32*44+16*32)",
+    "exclusions": [
+      "nonlinearities",
+      "phase RHS and channels",
+      "codec serialization/decoding",
+      "Fraction/interval arithmetic",
+      "memory/I/O",
+      "optimizer/checkpoint work"
+    ]
+  }
+}

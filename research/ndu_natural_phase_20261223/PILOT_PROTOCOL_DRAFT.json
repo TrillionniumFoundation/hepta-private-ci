@@ -1,0 +1,92 @@
+{
+  "schema": "natural-four-modal-train-cost-pilot-draft-v1",
+  "status": "prospective_unexecuted",
+  "reconstructed_after_workspace_reset": true,
+  "previous_unpublished_byte_identity_not_claimed": true,
+  "execution_authorized": false,
+  "purpose": "measure cost and peak RSS using exactly eight existing train contexts with no parameter update or evaluation payload read",
+  "worker_mode": "pilot",
+  "arm": "phase_trainable",
+  "work": {
+    "initialize_exact_original_base_and_phase": true,
+    "save_initial_checkpoint": true,
+    "fixed_trainable_initial_bytes_check_without_data": true,
+    "split_filter_before_target_input_embedding_open": true,
+    "full_soft_forward_vjp_repetitions": 1,
+    "full_active_coordinates": 827147,
+    "save_complete_gradient_words": true,
+    "clone_restore_roundtrip": 1,
+    "actual_train_trees": 8,
+    "actual_head_payloads_and_decodes": 608,
+    "actual_policy_calls": 72,
+    "actual_leaf_scores": 584,
+    "strict_finite_law_atoms": 584,
+    "optimizer_updates": 0,
+    "evaluation_target_reads": 0,
+    "evaluation_embedding_reads": 0,
+    "target_informed_oracle_calls": 0,
+    "all_scientific_prefixes_private": true
+  },
+  "timings": [
+    "initialization and initial checkpoint",
+    "full train soft forward and first-order VJP",
+    "full gradient write",
+    "complete clone/checkpoint roundtrip",
+    "eight actual serialized trees plus strict interval",
+    "whole-process wall/CPU/RSS and environment"
+  ],
+  "candidate_profile": {
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 4294967296,
+    "outer_timeout_seconds": 600,
+    "cooperative_seconds": 576,
+    "nice": 5,
+    "single_CPU_affinity": true,
+    "torch_threads": 1,
+    "torch_interop_threads": 1,
+    "observed_private_storage_min_bytes": 1073741824,
+    "private_storage_reserved": false
+  },
+  "environment": {
+    "python": "must be observed in the admitted environment",
+    "torch": "2.14.1+cpu",
+    "numpy": "must be observed",
+    "scipy": "must be observed; cached wheel is not an installed/imported package",
+    "mpmath": "must be observed",
+    "encoder_assets_loaded": false,
+    "network_access_required_by_worker": false,
+    "Colab_Kaggle_priority": "fresh compatible exact Torch profile is not yet qualified; no cloud capability is inferred from previous NumPy jobs",
+    "owned_host_fallback": "existing private bank and previously executed CPU Torch, contingent on current environment qualification"
+  },
+  "process_binding": {
+    "builder": "build_candidate.py",
+    "entry": "run_worker.py --binding-sha256 <sha256 of exact stdin>",
+    "stdin_schema": "natural-phase-run-binding-v1",
+    "required_external_source_sha": true,
+    "request_is_create_only_new_task": true,
+    "unknown_job_must_not_be_retried_under_new_key": true
+  },
+  "preexecution": {
+    "full_bank_current_hash_only_receipt_required": true,
+    "full_original_bank_and_receipts_on_private_durable_host_required": true,
+    "source_full_byte_readback_required": true,
+    "complete_source_manifest_sha_bound_in_stdin": true,
+    "current_environment_and_phase_qualification_required": true,
+    "no_scientific_code_runs_in_builder": true,
+    "actual_resource_and_free_storage_checks_inside_worker": true
+  },
+  "storage": {
+    "per_request_archive_cap_bytes": 100663296,
+    "raw_complete_files_cap_bytes": 98566144,
+    "raw_finalization_reserve_bytes": 3145728,
+    "archive_header_reserve_bytes": 2097152,
+    "max_files": 4500,
+    "max_single_file_bytes": 4194304,
+    "archive_mode": "ZIP_STORED; ASCII relative names <=128 bytes; no extras or comment",
+    "retention": "create-only private host output plus complete source, input identities, original logs and raw directory including any interrupted partial file",
+    "public_media_permission_pending": true,
+    "private_result_not_uploaded_to_public_repository": true
+  },
+  "success_does_not_authorize_training": true,
+  "cost_based_next_decision": "inspect one train-only pilot, freeze exact four-round three-arm requests if the existing budget is feasible; any source/budget revision is explicit and precedes evaluation"
+}
