@@ -33,7 +33,7 @@ mod process;
 #[path = "generation_tokenizer_worker.rs"]
 mod worker;
 
-const PRODUCER_SHA256: &str = "b5ec5996bc94ab01ef8ad6179c4f7e3ee97759baf3dc69f6f6e6816d8934e37e";
+const PRODUCER_SHA256: &str = "c9d49344342b614e4d3afa3cd28cffa36dcd3e4c535586f40185c47c2d402a77";
 
 /// Physical locations; no PATH lookup, download or fallback is performed.
 #[derive(Clone, Debug)]
@@ -171,11 +171,14 @@ struct PhysicalPin {
     physical: Metadata,
 }
 
-fn read_pinned(path: &Path, maximum: u64, expected: Digest32) -> Result<PinnedFile, ContextCompilerV2Error> {
+fn read_pinned(path: &Path, maximum: u64, expected: Digest32, deadline: Instant,
+    cancelled: Option<&AtomicBool>) -> Result<PinnedFile, ContextCompilerV2Error> {
+    require_preparation_budget(deadline, cancelled)?;
     if !path.is_absolute() || expected.is_zero() {
         return Err(unavailable("explicit absolute generation-tokenizer path and pin required"));
     }
     for parent in path.ancestors() {
+        require_preparation_budget(deadline, cancelled)?;
         if std::fs::symlink_metadata(parent).map_err(|error| unavailable(error.to_string()))?.file_type().is_symlink() {
             return Err(unavailable("generation-tokenizer input contains a symlink"));
         }
@@ -184,25 +187,70 @@ fn read_pinned(path: &Path, maximum: u64, expected: Digest32) -> Result<PinnedFi
     if !before.is_file() || before.len() == 0 || before.len() > maximum {
         return Err(unavailable("generation-tokenizer input exceeds its physical bound"));
     }
-    let mut file = std::fs::File::open(path).map_err(|error| unavailable(error.to_string()))?;
+    read_pinned_observed(path, maximum, expected, before, deadline, cancelled)
+}
+
+fn open_descriptor(path: &Path) -> Result<std::fs::File, ContextCompilerV2Error> {
+    #[cfg(target_os = "linux")]
+    {
+        use rustix::fs::Mode;
+        use rustix::fs::OFlags;
+        let descriptor = rustix::fs::open(path,
+            OFlags::RDONLY | OFlags::CLOEXEC | OFlags::NOFOLLOW | OFlags::NONBLOCK, Mode::empty())
+            .map_err(|error| unavailable(error.to_string()))?;
+        Ok(std::fs::File::from(descriptor))
+    }
+    #[cfg(not(target_os = "linux"))]
+    {
+        let _ = path;
+        Err(unavailable("generation-tokenizer physical inputs require Linux"))
+    }
+}
+
+fn read_pinned_observed(path: &Path, maximum: u64, expected: Digest32, before: Metadata,
+    deadline: Instant, cancelled: Option<&AtomicBool>) -> Result<PinnedFile, ContextCompilerV2Error> {
+    require_preparation_budget(deadline, cancelled)?;
+    let mut file = open_descriptor(path)?;
     let opened = file.metadata().map_err(|error| unavailable(error.to_string()))?;
-    if !same_physical_file(&before, &opened) {
-        return Err(unavailable("generation-tokenizer file changed while opening"));
+    if !opened.is_file() || opened.len() == 0 || opened.len() > maximum
+        || !same_physical_file(&before, &opened) {
+        return Err(unavailable("generation-tokenizer descriptor is not the original bounded regular file"));
     }
     let mut bytes = Vec::new();
-    Read::by_ref(&mut file).take(maximum + 1).read_to_end(&mut bytes).map_err(|error| unavailable(error.to_string()))?;
+    let mut block = [0_u8; 32 * 1024];
+    loop {
+        require_preparation_budget(deadline, cancelled)?;
+        let remaining = maximum.saturating_add(1).saturating_sub(bytes.len() as u64);
+        if remaining == 0 {
+            return Err(unavailable("generation-tokenizer physical read exceeds its bound"));
+        }
+        let length = remaining.min(block.len() as u64) as usize;
+        match file.read(&mut block[..length]) {
+            Ok(0) => break,
+            Ok(count) => bytes.extend_from_slice(&block[..count]),
+            Err(error) if error.kind() == std::io::ErrorKind::Interrupted => continue,
+            Err(error) => return Err(unavailable(error.to_string())),
+        }
+        if bytes.len() as u64 > maximum {
+            return Err(unavailable("generation-tokenizer physical read exceeds its bound"));
+        }
+    }
+    require_preparation_budget(deadline, cancelled)?;
     let after = file.metadata().map_err(|error| unavailable(error.to_string()))?;
     let named = std::fs::symlink_metadata(path).map_err(|error| unavailable(error.to_string()))?;
+    let digest = Digest32::of_bytes(&bytes);
+    require_preparation_budget(deadline, cancelled)?;
     if !same_physical_file(&before, &after) || !same_physical_file(&before, &named)
-        || bytes.len() as u64 != before.len() || Digest32::of_bytes(&bytes) != expected {
+        || bytes.len() as u64 != before.len() || digest != expected {
         return Err(unavailable("generation-tokenizer file changed or has the wrong pin"));
     }
     Ok(PinnedFile { bytes, pin: PhysicalPin { path: path.to_owned(), maximum, digest: expected, physical: before } })
 }
 
-fn verify_host_inputs(inputs: &[PhysicalPin]) -> Result<(), ContextCompilerV2Error> {
+fn verify_host_inputs(inputs: &[PhysicalPin], deadline: Instant, cancelled: Option<&AtomicBool>)
+    -> Result<(), ContextCompilerV2Error> {
     for initial in inputs {
-        let after = read_pinned(&initial.path, initial.maximum, initial.digest)?;
+        let after = read_pinned(&initial.path, initial.maximum, initial.digest, deadline, cancelled)?;
         if !same_physical_file(&initial.physical, &after.pin.physical) {
             return Err(unavailable("generation-tokenizer host input changed during execution"));
         }
@@ -233,7 +281,7 @@ impl GenerationTokenizerArtifactV1 {
         }
         let (mut worker, raw, host_inputs) = Self::start_worker(&runtime, &selection, deadline, cancelled)?;
         let admitted = (|| {
-            verify_host_inputs(&host_inputs)?;
+            verify_host_inputs(&host_inputs, deadline, Some(cancelled))?;
             require_preparation_budget(deadline, Some(cancelled))?;
             let observation: Observation = serde_json::from_slice(&raw).map_err(|error| unavailable(error.to_string()))?;
             if observation.schema != "hepta.generation-tokenizer-observation.v1"
@@ -286,7 +334,7 @@ impl GenerationTokenizerArtifactV1 {
         let mut worker = self.worker.try_lock().map_err(|_| unavailable("generation-tokenizer owner is busy or poisoned"))?;
         let readiness = (|| {
             require_preparation_budget(deadline, cancelled)?;
-            verify_host_inputs(&self.host_inputs)?;
+            verify_host_inputs(&self.host_inputs, deadline, cancelled)?;
             worker.assert_ready().map_err(|error| unavailable(error.to_string()))?;
             let raw = match cancelled {
                 Some(value) => worker.observation_until(deadline, value),
@@ -296,7 +344,7 @@ impl GenerationTokenizerArtifactV1 {
             if observation != self.observation {
                 return Err(unavailable("generation-tokenizer readiness does not bind its original immutable owner"));
             }
-            verify_host_inputs(&self.host_inputs)?;
+            verify_host_inputs(&self.host_inputs, deadline, cancelled)?;
             require_preparation_budget(deadline, cancelled)?;
             let expires_at = worker.assert_ready().map_err(|error| unavailable(error.to_string()))?;
             if Instant::now() >= deadline {
@@ -330,7 +378,7 @@ impl GenerationTokenizerArtifactV1 {
         let mut before = Vec::new();
         for (path, maximum, digest) in inputs {
             require_preparation_budget(deadline, Some(cancelled))?;
-            before.push(read_pinned(path, maximum, digest)?);
+            before.push(read_pinned(path, maximum, digest, deadline, Some(cancelled))?);
         }
         require_preparation_budget(deadline, Some(cancelled))?;
         if selection.counting_profile_sha256.is_zero() {
@@ -363,9 +411,9 @@ impl GenerationTokenizerArtifactV1 {
         std::str::from_utf8(payload).map_err(|_| unavailable("generation-tokenizer input is not UTF-8"))?;
         let mut worker = self.worker.try_lock().map_err(|_| unavailable("generation-tokenizer owner is busy or poisoned"))?;
         let counted = (|| {
-            verify_host_inputs(&self.host_inputs)?;
+            verify_host_inputs(&self.host_inputs, deadline, None)?;
             let raw = worker.request(payload, deadline).map_err(|error| unavailable(error.to_string()))?;
-            verify_host_inputs(&self.host_inputs)?;
+            verify_host_inputs(&self.host_inputs, deadline, None)?;
             let count: Count = serde_json::from_slice(&raw).map_err(|error| unavailable(error.to_string()))?;
             let tokens = count.validate(&self.observation, payload)?;
             if Instant::now() >= deadline {
@@ -413,3 +461,7 @@ impl ExactProviderRequestTokenizerV2 for GenerationTokenizerArtifactV1 {
 #[cfg(test)]
 #[path = "generation_tokenizer_tests.rs"]
 mod tests;
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "generation_tokenizer_inputs_tests.rs"]
+mod inputs_tests;

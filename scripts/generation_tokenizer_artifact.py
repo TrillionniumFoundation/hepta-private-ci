@@ -72,8 +72,9 @@ def physical_observation(path, maximum, expected_sha256=None):
     if (not stat.S_ISREG(before.st_mode) or before.st_nlink != 1
             or not 0 < before.st_size <= maximum):
         raise ValueError("generation-tokenizer input is not a bounded independent file")
-    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW), "rb") as stream:
-        if physical_identity(os.fstat(stream.fileno())) != physical_identity(before):
+    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as stream:
+        opened = os.fstat(stream.fileno())
+        if not stat.S_ISREG(opened.st_mode) or physical_identity(opened) != physical_identity(before):
             raise ValueError("generation-tokenizer descriptor changed")
         raw = stream.read(maximum + 1)
         if physical_identity(os.fstat(stream.fileno())) != physical_identity(before):
