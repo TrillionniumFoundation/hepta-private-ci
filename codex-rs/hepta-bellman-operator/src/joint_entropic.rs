@@ -36,6 +36,12 @@ pub struct FrozenJointEntropicTargetV1 {
 }
 
 impl FrozenJointEntropicTargetV1 {
+    /// Inspect one immutable continuation without changing its bound target.
+    #[must_use]
+    pub fn continuation_value(&self, state: &StableId) -> Option<f64> {
+        self.values.get(state).copied()
+    }
+
     /// Freeze finite continuation values and a strictly positive risk coefficient.
     /// Zero risk is outside V1; unused entries remain bound into the target digest.
     pub fn new(
