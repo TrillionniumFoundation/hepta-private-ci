@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.ndu.hcsn-vectorized.forward-qualification.v1",
+  "status": "frozen_before_candidate_execution",
+  "date": "2026-12-23",
+  "scope": "Binary64 batched implementation of the defined fixed-physics sample-and-hold RK4 forward system. No training, new physics approximation, quality selection, or global stability theorem.",
+  "parent_bridge_sha256": "83af33e9b6bab95ea561d251c76ac47d0a5553f47ee8a477f52550df657c0e60",
+  "parent_reference_ref": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+  "reference_sha256": {
+    "fixed_upper_cost_20261222/fixed_upper.py": "7c8abb00d3866557b075c53c71d35490f0c39e2d1873ba71246d4d9b87749cb3",
+    "fixed_upper_phase_20261222/phase.py": "7d275ca50c91f4e42291e4e054ec260c218c1afb223a1efe756faf95c3e0dc00",
+    "fixed_upper_phase_network_20261222/network.py": "bf34cde28e1350e6a30cc4b24cfa3ba1f8d418f29ec6be223c89bb87260b0b0f"
+  },
+  "original_archive_sha256": "fb65bafe5905fddebe487cb5bf810bef3347a7f9381cd57ebefc4b0bec7f6264",
+  "training_archive_sha256": "f369c7e1c82fbb8168579fc35c79149ca24704c7b5c7a4d6997004027957f87f",
+  "training_archive_bytes": 4002316,
+  "training_protocol_sha256": "91729152650dce04a93568daddd61e5cd0fd258534186042b9d9e546adee8aa9",
+  "frozen_system": {
+    "widths": [4, 4], "state_coordinates": 16, "external_input_dim": 1,
+    "dt": 0.1, "substeps": 2, "risk_weight": 6.2594850859985565,
+    "lower_boundary": -0.5, "upper_boundary": 1.75,
+    "macro_schedule": "Ascending layers; layer 1 holds the current macro-step endpoint x-b of layer 0 for both RK4 substeps.",
+    "channels": "Original analytic exp/expm1 expressions, stable one-minus-hitting, original j=2..10 cancellation branch, and endpoint constant extensions with zero slopes.",
+    "precision_scope": "Only the source-bound default physical profile, asserted at setup. A true precision-fields flag is explicitly rejected, never replaced by a lower-accuracy approximation.",
+    "backward_scope": "Forward only. No new VJP or loss_and_grad API is claimed. A future VJP requires a separately frozen qualification protocol."
+  },
+  "checkpoints": {
+    "seeds": [1103, 2207, 3301], "arms": ["phase_fixed", "phase_trainable"], "epochs": [0, 4],
+    "selection": "All twelve named snapshots, independent of quality; no refitting or checkpoint replacement.",
+    "initial_duplicates": "Both arms' epoch-0 snapshots must have identical arrays per seed; both are evaluated and their duplication is disclosed, not treated as independent evidence."
+  },
+  "real_inputs": {
+    "member": "old_bundle/data/train.npz", "keys_read": ["x", "id"],
+    "qualification_rows": "First 32 stored training rows, unchanged order.", "steps": [0, 1, 4, 8],
+    "performance_rows": "First 128 stored training rows; nested prefixes for smaller batches.",
+    "forbidden_reads": "No target/label/validation/test arrays are decoded for this implementation study."
+  },
+  "channel_cases": {
+    "grid_count": 257, "grid": "linspace(b,H,257), binary64",
+    "extras": "Finite binary64 extremes; b-1 and H+1; nextafter on both sides of b and H; b+1e-15,1e-12,1e-9,1e-6; xcut=b+0.01/max(p,-n) with nextafter both ways and b+0.5*(xcut-b), b+2*(xcut-b).",
+    "compare": ["call", "risk", "call_slope", "risk_slope"],
+    "require_branch_coverage": ["lower_constant", "upper_constant", "small_difference", "ordinary_interior"]
+  },
+  "synthetic_network": {
+    "steps": [0, 1, 4, 64], "batch_rows": 8,
+    "initial": "x cycles in C order over [b-1,b,nextafter(b,+inf),xcut,H-0.1,H,nextafter(H,+inf),H+1]; v cycles linspace(-1,1,8). Roll x by row and layer, retaining every coordinate.",
+    "bodies": ["initial_seed_1103", "zero_affine", "U1_all_1_bias_all_4", "U1_checkerboard_pm1_bias_alternating_pm4"],
+    "external_inputs": "zeros; U0 remains exactly zero under the frozen bridge contract",
+    "checks": ["finite arrays", "all 16 initial and terminal coordinates", "all macro endpoints", "all RK4 stage states/rhs/slopes", "held messages/drives", "both layers' margins/channels/slopes", "input and parameter immutability"]
+  },
+  "invalid_cases": ["steps bool", "steps -1 or 65", "NaN/Inf input or body", "wrong input/body/initial shape", "nonzero U0 or body outside the bridge box", "immutable assignment and re-enable-writeable rejection"],
+  "tolerances": {
+    "rule": "abs(candidate-reference) <= atol + rtol*abs(reference) for every element; finite checks precede comparisons.",
+    "channel": {"atol": 2e-14, "rtol": 5e-13},
+    "trace": {"atol": 1e-12, "rtol": 1e-12},
+    "decoded": {"atol": 1e-11, "rtol": 1e-11},
+    "endpoint_constants": "exact equality including zero derivatives",
+    "reason": "Binary64 libm versus NumPy ufunc and row versus batched product rounding; no bitwise-equivalence claim.",
+    "failure_policy": "Retain failed cases and full residuals; never change tolerances, samples, epochs or physics based on observed differences."
+  },
+  "hotspot_profile": {
+    "seed": 1103, "arm": "phase_trainable", "epoch": 4, "rows": 32, "steps": 4, "repeats": 1,
+    "method": "cProfile of original full PhaseBridge.forward; retain all statistics before candidate performance interpretation."
+  },
+  "performance": {
+    "seeds": [1103, 2207, 3301], "arms": ["phase_fixed", "phase_trainable"], "epoch": 4,
+    "batch_sizes": [1, 32, 128], "steps": 4, "rounds": 3,
+    "warmup": "One four-row call per implementation and seed/arm before that model's timed rounds; record its wall/CPU separately, excluded from steady-state comparisons.",
+    "cold_boundary": "Imports/source verification/data decoding/reference and candidate construction are separate setup timings. First benchmark calls are reported, without claiming cold OS/BLAS caches or undoing qualification warmup.",
+    "order": "For each round, seed, arm and batch, scalar first when (round+seed_index+arm_index+batch_index) is even; vectorized first otherwise.",
+    "timing": "Same input/body/heads/batch. Whole forward including validation, snapshots, complete trace and readout; perf_counter_ns and process_time_ns. Equality analysis and serialization outside timers.",
+    "threads": "Request OPENBLAS/OMP/MKL=1 before NumPy import; record observed threadpoolctl when installed, CPU/affinity/dependencies and GC state.",
+    "retention": "All rounds and slower results; full paired qualification arrays, all timed final outputs, per-field residual summaries and digests for every timed trace; failed trace arrays retained completely.",
+    "claim_gate": "A same-system speed comparison requires every qualification and timed-output tolerance gate to pass. A completed job is insufficient."
+  },
+  "execution": {
+    "local": "Qualification/profile/smoke execution only after root publishes this protocol and gives GO; implementation may be written first. No training.",
+    "cloud": "One Colab CPU 600s request only after exact source/payload public freeze and root GO.",
+    "original_files": "Original scientific sources, training protocol, checkpoints and result archives remain unchanged."
+  }
+}
