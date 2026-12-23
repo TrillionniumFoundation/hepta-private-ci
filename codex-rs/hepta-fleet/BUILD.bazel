@@ -14,6 +14,10 @@ codex_rust_crate(
     crate_name = "codex_hepta_fleet",
     # Keep the production library's empty feature set; compile the original
     # durable SQLite suite through the macro's separate test-only library.
+    unit_test_deps_extra = [
+        "//codex-rs/state",
+        "@crates//:sqlx",
+    ],
     unit_test_features = ["durable-store"],
 )
 
@@ -31,5 +35,8 @@ rust_library(
     crate_root = "src/lib.rs",
     edition = "2024",
     visibility = ["//visibility:public"],
-    deps = all_crate_deps(),
+    deps = all_crate_deps() + [
+        "//codex-rs/state",
+        "@crates//:sqlx",
+    ],
 )

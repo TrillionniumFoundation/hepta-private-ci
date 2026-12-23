@@ -4,6 +4,10 @@ load("//bazel/rules/testing:qualification_lease_clock.bzl", "qualification_lease
 codex_rust_crate(
     name = "hepta-supervisor",
     crate_name = "codex_hepta_supervisor",
+    integration_compile_data_extra = glob(
+        ["src/bin/paired_fixture_support/**/*.rs"],
+        allow_empty = False,
+    ),
     # This target serially exercises two- and five-pair process fleets.
     # The five-minute default has cut off real adoption on macOS ARM.
     integration_test_timeout_overrides = {
