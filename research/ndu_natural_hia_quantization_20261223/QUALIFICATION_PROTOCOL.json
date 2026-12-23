@@ -1,0 +1,264 @@
+{
+  "schema": "fixed-model-integer-policy-prospective-arithmetic-qualification-v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "candidate_imported": false,
+  "qualification_executions": 0,
+  "actual_model_or_kernel_or_graph_read": false,
+  "automatic_retry": false,
+  "library_profile": {
+    "python_standard_library_only": true,
+    "exact_probability": "fractions.Fraction",
+    "actions": [
+      "text",
+      "image",
+      "audio",
+      "video",
+      "STOP"
+    ],
+    "action_floor": [
+      "1",
+      "16"
+    ],
+    "M_min": 16,
+    "M_max": 4294967280,
+    "M_divisible_by": 16,
+    "H_min": 0,
+    "H_max": 256
+  },
+  "proof_scope": {
+    "fixed_same_physical_kernel_and_root_law_required": true,
+    "uniform_rank_rng_is_external_assumption": true,
+    "HIA_compile_refinement_ABI_not_yet_performed": true,
+    "previous_count16_profile_not_modified": true,
+    "true_model_generalization_or_shared_NN_error_not_covered": true,
+    "CE_exp_log_display_not_a_certified_interval": true,
+    "no_LP_solver_or_training_or_Monte_Carlo": true
+  },
+  "cases": [
+    {
+      "id": "zero_error_count16_embedding",
+      "inputs": "p=(12,1,1,1,1)/16, M=16 and256",
+      "expected_counts": [
+        [
+          12,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          192,
+          16,
+          16,
+          16,
+          16
+        ]
+      ],
+      "expected_tv": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "uniform_probabilities_stable_tie",
+      "inputs": "p=(1/5,...,1/5), M=16 and256",
+      "expected_counts": [
+        [
+          4,
+          3,
+          3,
+          3,
+          3
+        ],
+        [
+          52,
+          51,
+          51,
+          51,
+          51
+        ]
+      ],
+      "expected_tv": [
+        [
+          "1",
+          "20"
+        ],
+        [
+          "1",
+          "320"
+        ]
+      ]
+    },
+    {
+      "id": "all_five_residual_sums",
+      "inputs": "For M=16 and256, k=0..4: b=(3M/4-k,M/16,M/16,M/16,M/16); p=(b+k/5)/M.",
+      "expected": "All floor/sum/rank bounds; observed exact TV=k(5-k)/(5M); stable smallest-index tie."
+    },
+    {
+      "id": "sharp_two_and_three_residual",
+      "inputs": "The k=2 and k=3 rows above, bothM values.",
+      "expected": "TV=6/(5M), with full rational p/q and signed coordinate errors retained."
+    },
+    {
+      "id": "non_dyadic_probability",
+      "p": [
+        [
+          "1",
+          "3"
+        ],
+        [
+          "1",
+          "6"
+        ],
+        [
+          "1",
+          "6"
+        ],
+        [
+          "1",
+          "6"
+        ],
+        [
+          "1",
+          "6"
+        ]
+      ],
+      "M": 16,
+      "expected_counts": [
+        5,
+        3,
+        3,
+        3,
+        2
+      ],
+      "expected_tv": [
+        "1",
+        "16"
+      ]
+    },
+    {
+      "id": "all_uniform_ranks_exact_mapping",
+      "inputs": "Every integer u=0..M-1 for all distinct M16/256 count laws constructed above.",
+      "expected": "Per-action rank counts exactly equal n; every cumulative threshold boundary correct; deterministic combinatorial check, not stochastic RNG test."
+    },
+    {
+      "id": "four_requested_horizon_values",
+      "expected_table": [
+        {
+          "M": 16,
+          "H": 2,
+          "delta": [
+            "3",
+            "40"
+          ],
+          "TV": [
+            "231",
+            "1600"
+          ],
+          "STOP_TV": [
+            "447",
+            "3200"
+          ]
+        },
+        {
+          "M": 16,
+          "H": 3,
+          "delta": [
+            "3",
+            "40"
+          ],
+          "TV": [
+            "13347",
+            "64000"
+          ],
+          "STOP_TV": [
+            "50043",
+            "256000"
+          ]
+        },
+        {
+          "M": 256,
+          "H": 2,
+          "delta": [
+            "3",
+            "640"
+          ],
+          "TV": [
+            "3831",
+            "409600"
+          ],
+          "STOP_TV": [
+            "3711",
+            "409600"
+          ]
+        },
+        {
+          "M": 256,
+          "H": 3,
+          "delta": [
+            "3",
+            "640"
+          ],
+          "TV": [
+            "3669147",
+            "262144000"
+          ],
+          "STOP_TV": [
+            "3444267",
+            "262144000"
+          ]
+        }
+      ],
+      "expected": "Generic recursion equals1-(1-delta)^H; STOP recursion equalsdelta*sum(1-delta-1/16)^j; exact fractions, no float."
+    },
+    {
+      "id": "horizon_and_stop_boundary",
+      "inputs": "H=0,1 plus H=2/3; delta=0; stop_floor=0 and1/16.",
+      "expected": "t0=0,t1=delta; zero-error stays zero; STOP bound<=generic<=H*delta. No claim the H-step bound is sharp in the positive-floor class."
+    },
+    {
+      "id": "one_step_quality_slack_sharp",
+      "inputs": "M16 k2 witness, deterministic distinct terminal per action; g=1 on three non-raised actions and0 otherwise.",
+      "expected": "E_p g-E_q g=3/40; an unreserved tight lower constraint fails after rounding, while the stated slack condition preserves it."
+    },
+    {
+      "id": "prelog_CE_moment_ratio",
+      "inputs": "Abstract positive terminal weights A=1,B=8, Q concentrated atA, P=(1-tau)A+tau B for each exact requested tau; also swapP/Q andA=B.",
+      "expected": "The exact moment ratio is1+7*tau and attains the general lemma; swapping is symmetric; constant weights yield1. This is not claimed to be a strict-floor quantization witness. No exp/log evaluation."
+    },
+    {
+      "id": "declared_uint32_envelope",
+      "inputs": "M=4294967280, count law(3M/4,M/16,...,M/16), inspect all four thresholds and ranks0,M-1.",
+      "expected": "All counts/prefixes/ranks in declared uint32 range; last cumulative totalM. This is arithmetic qualification, not native HIA overflow/ABI verification."
+    },
+    {
+      "id": "invalid_exact_types_and_domains",
+      "inputs": [
+        "probability list instead oftuple",
+        "float orbool probability elements",
+        "sum not1",
+        "probability belowfloor",
+        "M=True,0,15,17,2^32",
+        "mutable/boolean/wrong-sum count row",
+        "rank=True,-1,M,0.0",
+        "H=True,-1,257",
+        "negative TV or STOP floor",
+        "delta+stop_floor>1",
+        "moment ratio below1"
+      ],
+      "expected": "Explicit ValueError; retain each rejected input and complete exception."
+    }
+  ],
+  "count_of_fixed_case_groups": 12,
+  "preservation_before_execution_required": {
+    "source_manifest_pinned": true,
+    "new_unique_output_directory": true,
+    "original_inputs_outputs_stdout_stderr_actual_exit": true,
+    "no_retry_after_first_failure": true,
+    "complete_failure_prefix_retained": true,
+    "source_bytes_before_after": true,
+    "external_single_child_timeout_and_memory_profile": "To be frozen with the execution wrapper before Root GO.",
+    "no_actual_natural_result_inputs": true
+  },
+  "go_for_execution_received": false
+}
