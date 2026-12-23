@@ -715,7 +715,7 @@ A4静态模块已连接原metrics、chain、cost与数据身份，但完整外�
 
 ### 10.21 当前产品 CI 的两个真实修复
 
-Windows writer-handle测试原47项出现OS33文件锁失败；10个test-only文件改为在消费前释放写句柄。47定向通过后，另一次相关全套792通过、3默认跳过，原外围观察器失败和范围恢复均保留。最终测试字节与发布格式关系见 `windows_writer_handle_v7`，不把47与792相加。
+Windows writer-handle测试原47项出现OS33文件锁失败；10个test-only文件调整快照读取时点；必须在持锁期间观察时，使用原owner已持有的句柄读取并恢复游标，生产锁语义不变。47定向通过后，另一次相关全套792通过、3默认跳过，原外围观察器失败和范围恢复均保留。最终测试字节与发布格式关系见 `windows_writer_handle_v7`，不把47与792相加。
 
 b862的native shard2真实跑5,280项，5,279通过、一项V8 sandbox feature不匹配失败。该库和Bazel已经启用sandbox，而Cargo包装crate没有默认feature。产品提交[d4ea41d2](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/d4ea41d2a699c53ae3bae08c78a309ea083b944b)补默认sandbox，保持严格运行时相等断言。初次本地测试因upstream archive404而未运行，原件保留；改用现有CI指向的官方同款库及bindings后，六项原测试全部通过，随后scoped fix和fmt成功，源字节未变。新head远端CI另行核对；八项Linux Bazel构建曾在BuildBuddy获取阶段失败，与此断言错误分开记录。
 

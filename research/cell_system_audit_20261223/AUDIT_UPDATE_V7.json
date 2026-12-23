@@ -3,7 +3,7 @@
   "user_date": "2026-12-23",
   "timezone": "America/New_York",
   "status": "ROOT_RECONCILED_WITH_FIXED_SOURCE_AND_ORIGINAL_RESULTS",
-  "report_git_blob": "7a80382ba1bd69dd1dbad25cb8fee12809cd6044",
+  "report_git_blob": "53c82e5a03daa44ede29454f66077be33f1a62b0",
   "readme_git_blob": "9fc49465195ca3c1ff0b664319225446d13bb3cd",
   "previous_report_git_blob": "40fa975385422f65c9a433dccc6cbf89189e86c6",
   "historical_independent_review": {
@@ -36,5 +36,12 @@
   "experiments_or_tests_added_by_document_edit": 0,
   "claims_full_rsi": false,
   "claims_all_branches_line_by_line": false,
-  "claims_all_ci_green": false
+  "claims_all_ci_green": false,
+  "correction": {
+    "prior_report_commit": "88f7f0ed7eb44f80e324e0361eeec48b0a567bcd",
+    "field": "10.21 Windows test snapshot mechanism",
+    "reason": "Actual b862 patch uses snapshot timing and original held handles with cursor restoration, not a general release-before-consumption change.",
+    "source_commit": "b86253c338c667d1af2eb07abaa58a70be4b9da7",
+    "product_sources_changed": 0
+  }
 }
