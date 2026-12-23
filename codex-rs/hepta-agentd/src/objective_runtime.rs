@@ -176,7 +176,7 @@ impl ObjectiveRuntimeHost {
         // policy work; preserve the real immutable publication in the response.
         if agentd.objective_memory_turn_route.get().is_some()
             && publication.record.disposition == RunStartObjectiveDispositionV1::Compiled
-            && publication.published.publication.disposition != RunStartAppendDisposition::Inserted
+            && publication.published.publication.disposition != RunStartAppendDisposition::Appended
         {
             return Ok(ObjectiveStartResult::Admitted(
                 publication.into_admission("canonical_memory_replay_refused"),
