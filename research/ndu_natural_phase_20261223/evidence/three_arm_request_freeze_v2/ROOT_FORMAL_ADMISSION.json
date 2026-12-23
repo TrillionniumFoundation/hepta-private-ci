@@ -1,0 +1,48 @@
+{
+  "all_three_requests_unexecuted_at_freeze_and_this_review": true,
+  "arms": {
+    "phase_fixed": {
+      "entry_sha256": "c0fd2d00f50916ead07019458d619923a2d630d4ccddf09f9f1762c177dd4c23",
+      "exactly_one_scientific_execution_authorized": true,
+      "prospective_spec_sha256": "ca2607c656095bc45bf7eb3ad822bb023ced2328ae6d02e4ce529187abcb1219",
+      "remote_source_bank_manifest_readback_bound": true,
+      "request_id": "hcsn-natural-three-arm-phase-fixed-54bd-v1"
+    },
+    "phase_trainable": {
+      "entry_sha256": "550b08aba924baa634137f876af87ee91285855d7f1248b528a34516eace9d9c",
+      "exactly_one_scientific_execution_authorized": true,
+      "prospective_spec_sha256": "4b8de3adba38ecf6d12f5a2901d9e5deddc4998bdc7676b54457335197cbd2bc",
+      "remote_source_bank_manifest_readback_bound": true,
+      "request_id": "hcsn-natural-three-arm-phase-trainable-54bd-v1"
+    },
+    "plain": {
+      "entry_sha256": "f54a5171f79dbc60cb9692735a384779a8c445f2858f279eac657bca3da6f07e",
+      "exactly_one_scientific_execution_authorized": true,
+      "prospective_spec_sha256": "2b91863362a9c3852a619dc64d69205e61f9bfe53067c048500c7617fd569a97",
+      "remote_source_bank_manifest_readback_bound": true,
+      "request_id": "hcsn-natural-three-arm-plain-54bd-v1"
+    }
+  },
+  "chronology_scope": "Prospective declaration, exact remote bytes and recorded runtime state. SHA and local clock alone do not prove the absence of historical unrecorded actions.",
+  "comparison_source_manifest_sha256": "0fdad40320e6c19fe9e0975f6153b16a89ec1754ea392a4220a134d9beebbe74",
+  "comparison_source_published_commit": "dc867d1540a7e234d0ffdcb84ff4599b67292b39",
+  "natural_evaluation_results_unseen": true,
+  "numerical_or_scientific_rules_changed_for_native_metadata_fix": false,
+  "recorded_utc": "2026-12-23T13:19:10.675704+00:00",
+  "request_freeze": {
+    "bytes": 6499,
+    "sha256": "1400386c1e50fedb4cb0992cded2ab32c5e4c5c9df508819167a6c0c81a6fbb9"
+  },
+  "requirements": [
+    "Fresh native plan and owned-account/resource guards per exact request; no unowned-runtime takeover.",
+    "One scientific execution per exact stable key. Reconcile unknown state on the same key without another scientific retry.",
+    "Preserve all successful or failed scientific prefixes and full original native execute/status records, 28 declared artifacts and both complete provider logs.",
+    "Before ordinary collect require the complete unchanged integrity gate and two durable full SHA-readback copies. Incomplete or oversized prefixes hold the owned runtime.",
+    "Original natural media, vectors, weights, per-context outcomes and native identifiers remain private; only reviewed derived aggregates are public.",
+    "Use the frozen eleven-module reader on every full original and the unchanged six-comparison protocol with sole primary trainable-final minus fixed-final."
+  ],
+  "schema": "natural-three-arm-root-formal-admission-v2",
+  "scientific_candidate_peer_review_sha256": "5ef038b098556009bba8c59ac85d3169190fe426b4a71ff553afbb8f959f03ed",
+  "scientific_candidate_root_review_sha256": "65f05b1fa738d5ccc65529c8e997af172eaf08f0c7cccb9d80221ddeaeecd3f3",
+  "status": "GO-after-this-freeze-and-admission-are-published"
+}
