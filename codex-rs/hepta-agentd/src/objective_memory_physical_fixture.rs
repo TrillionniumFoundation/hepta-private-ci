@@ -72,8 +72,14 @@ pub(super) struct Adapters {
 
 impl Adapters {
     pub(super) fn new() -> Self {
+        Self::for_provider("qualification-provider", "qualification-model")
+    }
+
+    /// Qualification tokenizer identity explicitly names the real host selector;
+    /// its byte-count algorithm still is not a production provider tokenizer.
+    pub(super) fn for_provider(provider: &str, model: &str) -> Self {
         let identity = ExactTokenizerIdentityV2::new(
-            "qualification-provider", "qualification-model", "qualification.utf8-byte-count.v1",
+            provider, model, "qualification.utf8-byte-count.v1",
             digest("qualification.tokenizer-program"), digest("qualification.vocabulary"),
             digest("qualification.normalization"),
         ).expect("explicit fixture tokenizer identity");
