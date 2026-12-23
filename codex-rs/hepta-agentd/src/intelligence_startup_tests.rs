@@ -1,5 +1,8 @@
 //! Startup composition checks through real Fleet/AgentdConfig construction.
 use std::collections::BTreeMap;
+use std::io::Read;
+use std::io::Seek;
+use std::io::SeekFrom;
 use std::path::Path;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -98,8 +101,16 @@ impl AgentdIntelligenceInvocationProviderV1 for UnusedProvider {
     }
 }
 
-fn bytes_and_paths(root: &Path) -> BTreeMap<PathBuf, Option<Vec<u8>>> {
-    fn walk(root: &Path, path: &Path, result: &mut BTreeMap<PathBuf, Option<Vec<u8>>>) {
+fn bytes_and_paths(
+    root: &Path,
+    held_writer: Option<(&Path, &[u8])>,
+) -> BTreeMap<PathBuf, Option<Vec<u8>>> {
+    fn walk(
+        root: &Path,
+        path: &Path,
+        held_writer: Option<(&Path, &[u8])>,
+        result: &mut BTreeMap<PathBuf, Option<Vec<u8>>>,
+    ) {
         for entry in std::fs::read_dir(path).expect("directory read") {
             let entry = entry.expect("directory entry");
             let child = entry.path();
@@ -110,21 +121,48 @@ fn bytes_and_paths(root: &Path) -> BTreeMap<PathBuf, Option<Vec<u8>>> {
                 .to_path_buf();
             if kind.is_dir() {
                 result.insert(relative, None);
-                walk(root, &child, result);
+                walk(root, &child, held_writer, result);
             } else {
                 assert!(kind.is_file(), "no socket, symlink or other runtime object");
-                result.insert(relative, Some(std::fs::read(child).expect("retained file")));
+                // The original owner supplied only its currently locked file.
+                // Every other file is still read from the directory traversal.
+                let bytes = match held_writer {
+                    Some((path, bytes)) if child == path => bytes.to_vec(),
+                    _ => std::fs::read(child).expect("retained file"),
+                };
+                result.insert(relative, Some(bytes));
             }
         }
     }
     let mut result = BTreeMap::new();
-    walk(root, root, &mut result);
+    walk(root, root, held_writer, &mut result);
+    if let Some((path, expected)) = held_writer {
+        let relative = path.strip_prefix(root).expect("original writer under root");
+        let bytes = result
+            .get(relative)
+            .and_then(Option::as_deref)
+            .expect("original writer path was visited");
+        assert_eq!(bytes, expected);
+    }
     result
 }
 
-async fn stopped_before_runtime(temp: &tempfile::TempDir, config: AgentdConfig, expected: &str) {
+async fn stopped_before_runtime(
+    temp: &tempfile::TempDir,
+    mut config: AgentdConfig,
+    expected: &str,
+) {
     let identity = config.identity().clone();
-    let before = bytes_and_paths(temp.path());
+    let root = temp.path().canonicalize().expect("canonical root");
+    let file = &mut config._writer_lock;
+    let position = file.stream_position().expect("original writer position");
+    file.rewind().expect("rewind original writer");
+    let mut writer_bytes = Vec::new();
+    let read = file.read_to_end(&mut writer_bytes);
+    let restore = file.seek(SeekFrom::Start(position));
+    read.expect("original writer bytes");
+    restore.expect("restore original writer position");
+    let before = bytes_and_paths(&root, Some((identity.layout.writer_lock(), &writer_bytes)));
     let error = tokio::time::timeout(
         Duration::from_secs(2),
         crate::run(config, Arg0DispatchPaths::default()),
@@ -138,7 +176,7 @@ async fn stopped_before_runtime(temp: &tempfile::TempDir, config: AgentdConfig, 
     );
     assert_eq!(
         before,
-        bytes_and_paths(temp.path()),
+        bytes_and_paths(&root, /*held_writer*/ None),
         "no new runtime owner files or sockets"
     );
     assert!(!identity.control_socket.exists());

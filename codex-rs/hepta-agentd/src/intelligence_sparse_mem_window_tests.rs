@@ -37,6 +37,7 @@ async fn composite_clock_changes_at_every_boundary_refuse_late_features() {
             sample
         };
         let capture = Arc::new(Mutex::new(Vec::new()));
+        let before = owner_bytes(path.path());
         let stage = boxed_stage(
             path.path(),
             &source,
@@ -45,7 +46,6 @@ async fn composite_clock_changes_at_every_boundary_refuse_late_features() {
             Arc::clone(&capture),
             ScoreMode::Exact,
         );
-        let before = owner_bytes(path.path());
         assert!(
             complete(
                 stage,
@@ -75,6 +75,7 @@ async fn composite_completion_keeps_its_context_template_and_private_expiry() {
     );
     let input = canonical_input(&value);
     let template = value.inputs.intuition_request.clone();
+    let before = owner_bytes(path.path());
     let stage = boxed_stage(
         path.path(),
         &source,
@@ -86,7 +87,6 @@ async fn composite_completion_keeps_its_context_template_and_private_expiry() {
         Arc::new(Mutex::new(Vec::new())),
         ScoreMode::Exact,
     );
-    let before = owner_bytes(path.path());
     let completion = complete(stage, input.clone(), template.clone())
         .await
         .expect("original timely completion");
@@ -206,6 +206,7 @@ async fn composite_expired_worker_context_never_polls_owner_or_clock() {
     let calls = Arc::new(AtomicUsize::new(0));
     let count = Arc::clone(&calls);
     let capture = Arc::new(Mutex::new(Vec::new()));
+    let before = owner_bytes(path.path());
     let mut stage = boxed_stage(
         path.path(),
         &source,
@@ -220,7 +221,6 @@ async fn composite_expired_worker_context_never_polls_owner_or_clock() {
     let input = canonical_input(&value);
     let template = value.inputs.intuition_request;
     let runtime = tokio::runtime::Handle::current();
-    let before = owner_bytes(path.path());
     let result = tokio::task::spawn_blocking(move || {
         let execution = crate::AgentdCellStageExecutionV1::new(
             runtime,
@@ -283,6 +283,7 @@ async fn timed_out_composite_read_holds_the_worker_until_physical_return() {
     let terminal = Arc::clone(&finished);
     let mut entered = Some(entered);
     let capture = Arc::new(Mutex::new(Vec::new()));
+    let before = owner_bytes(path.path());
     let stage = boxed_stage(
         path.path(),
         &source,
@@ -304,7 +305,6 @@ async fn timed_out_composite_read_holds_the_worker_until_physical_return() {
     );
     let stage = crate::AgentdCanonicalCellStageV3::SparseMem(stage);
     let scopes = stage.scopes();
-    let before = owner_bytes(path.path());
     let first_runner = Arc::clone(&runner);
     let first = tokio::spawn(async move {
         first_runner

@@ -23,13 +23,13 @@ struct OwnerBytes {
     reservations: usize,
 }
 
-fn owner_bytes<W: AnchorWitnessStore>(
-    journal: &mut CellOwnerJournalV1<W>,
-    fixture: &Fixture,
+fn owner_bytes(
+    journal: &mut CellOwnerJournalV1<FileAnchorWitnessStore>,
+    _fixture: &Fixture,
 ) -> OwnerBytes {
     OwnerBytes {
         journal: journal_bytes(journal),
-        witness: checked(fs::read(fixture.0.join("witness"))),
+        witness: checked(journal.witness.snapshot_bytes()),
         memory: checked(journal.mem_snapshot(&scope("mem"))),
         pending: checked(journal.pending_mem(&scope("mem"))),
         head: journal.head,

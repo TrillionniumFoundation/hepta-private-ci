@@ -258,13 +258,13 @@ struct Observed {
     reservations: usize,
 }
 
-fn observed<W: AnchorWitnessStore>(
-    journal: &mut CellOwnerJournalV1<W>,
-    fixture: &Fixture,
+fn observed(
+    journal: &mut CellOwnerJournalV1<FileAnchorWitnessStore>,
+    _fixture: &Fixture,
 ) -> Observed {
     Observed {
         journal: journal_bytes(journal),
-        witness: checked(fs::read(fixture.0.join("witness"))),
+        witness: checked(journal.witness.snapshot_bytes()),
         memory: journal
             .mem_specs
             .iter()

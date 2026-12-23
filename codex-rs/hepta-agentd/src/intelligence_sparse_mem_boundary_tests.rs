@@ -63,6 +63,7 @@ async fn composite_original_context_template_and_budget_refuse_without_score_or_
         let capture = Arc::new(Mutex::new(Vec::new()));
         let clocks = Arc::new(AtomicUsize::new(0));
         let called = Arc::clone(&clocks);
+        let before = owner_bytes(path.path());
         let stage = boxed_stage(
             path.path(),
             &source,
@@ -74,7 +75,6 @@ async fn composite_original_context_template_and_budget_refuse_without_score_or_
             Arc::clone(&capture),
             ScoreMode::Exact,
         );
-        let before = owner_bytes(path.path());
         assert!(complete(stage, input, template).await.is_err(), "{change}");
         assert_eq!(owner_bytes(path.path()), before, "{change}");
         assert!(capture.lock().expect("capture").is_empty());
@@ -303,6 +303,7 @@ async fn composite_capture_and_both_scoring_witness_checks_refuse_without_refres
                 &mut LiteralMemPort::default(),
             );
             let counts = Arc::new(Mutex::new(WitnessCounts::default()));
+            let before = owner_bytes(path.path());
             let journal = open_with_witness(path.path(), &source, |original| CountedWitness {
                 original,
                 state: Arc::clone(&counts),
@@ -322,7 +323,6 @@ async fn composite_capture_and_both_scoring_witness_checks_refuse_without_refres
                     mode: ScoreMode::Exact,
                 },
             ));
-            let before = owner_bytes(path.path());
             assert!(
                 complete(
                     stage,
@@ -359,6 +359,7 @@ async fn composite_scores_cannot_replace_state_candidates_assignment_template_or
             &mut LiteralMemPort::default(),
         );
         let capture = Arc::new(Mutex::new(Vec::new()));
+        let before = owner_bytes(path.path());
         let stage = boxed_stage(
             path.path(),
             &source,
@@ -367,7 +368,6 @@ async fn composite_scores_cannot_replace_state_candidates_assignment_template_or
             Arc::clone(&capture),
             mode,
         );
-        let before = owner_bytes(path.path());
         assert!(
             matches!(
                 complete(

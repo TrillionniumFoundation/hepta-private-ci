@@ -148,13 +148,13 @@ struct OwnerImage {
     reservations: usize,
 }
 
-fn image<W: AnchorWitnessStore>(
-    journal: &mut CellOwnerJournalV1<W>,
-    fixture: &Fixture,
+fn image(
+    journal: &mut CellOwnerJournalV1<FileAnchorWitnessStore>,
+    _fixture: &Fixture,
 ) -> OwnerImage {
     OwnerImage {
         journal: journal_bytes(journal),
-        witness: checked(fs::read(fixture.0.join("witness"))),
+        witness: checked(journal.witness.snapshot_bytes()),
         sparse: ["run1", "run2"]
             .into_iter()
             .map(|run| checked(journal.snapshot(&scope(run))))
@@ -459,7 +459,7 @@ fn composite_read_refuses_cj03_and_keeps_legacy_bytes_unchanged() {
     let mut journal = fixture.open();
     let before = (
         journal_bytes(&mut journal),
-        checked(fs::read(fixture.0.join("witness"))),
+        checked(journal.witness.snapshot_bytes()),
         checked(journal.snapshot(&scope("run1"))),
     );
     assert_eq!(
@@ -469,7 +469,7 @@ fn composite_read_refuses_cj03_and_keeps_legacy_bytes_unchanged() {
     assert_eq!(
         (
             journal_bytes(&mut journal),
-            checked(fs::read(fixture.0.join("witness"))),
+            checked(journal.witness.snapshot_bytes()),
             checked(journal.snapshot(&scope("run1")))
         ),
         before

@@ -75,12 +75,12 @@ fn every_install_frame_byte_prefix_preserves_the_original_witness_boundary() {
     ));
     let old_snapshot = checked(journal.snapshot(&specs[0].scope));
     let old_bytes = journal_bytes(&mut journal);
-    let old_witness = checked(fs::read(fixture.0.join("witness")));
+    let old_witness = checked(journal.witness.snapshot_bytes());
     let install = split_request(&parent);
     let prepared = checked(journal.prepare_sparse_split(install.clone()));
     let receipt = checked(journal.commit_sparse_split(prepared));
     let full = journal_bytes(&mut journal);
-    let acknowledged = checked(fs::read(fixture.0.join("witness")));
+    let acknowledged = checked(journal.witness.snapshot_bytes());
     drop(journal);
     let frame_bytes = full.len() - old_bytes.len();
     assert!(old_bytes.len() <= 16_384);
@@ -151,7 +151,7 @@ fn every_install_frame_byte_prefix_preserves_the_original_witness_boundary() {
                         Some(receipt.clone())
                     );
                     assert_eq!(journal_bytes(&mut recovered), full);
-                    assert_eq!(checked(fs::read(fixture.0.join("witness"))), acknowledged);
+                    assert_eq!(checked(recovered.witness.snapshot_bytes()), acknowledged);
                 } else {
                     assert_eq!(checked(recovered.snapshot(&specs[0].scope)), old_snapshot);
                     assert_eq!(
@@ -163,7 +163,7 @@ fn every_install_frame_byte_prefix_preserves_the_original_witness_boundary() {
                         Err(CellExecutionError::PartitionDormant)
                     );
                     assert_eq!(journal_bytes(&mut recovered), old_bytes);
-                    assert_eq!(checked(fs::read(fixture.0.join("witness"))), old_witness);
+                    assert_eq!(checked(recovered.witness.snapshot_bytes()), old_witness);
                 }
             }
             checked_prefixes += 1;
@@ -286,7 +286,7 @@ fn canonical_complete_record_with_wrong_full_context_cannot_be_recovered_or_repa
     bytes.extend_from_slice(&(payload.len() as u32).to_be_bytes());
     bytes.extend_from_slice(&payload);
     bytes.extend_from_slice(anchor.checkpoint_digest.as_array());
-    let witness = checked(fs::read(fixture.0.join("witness")));
+    let witness = checked(journal.witness.snapshot_bytes());
     drop(journal);
     checked(fs::write(fixture.0.join("journal"), &bytes));
     assert!(matches!(

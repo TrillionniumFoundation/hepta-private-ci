@@ -69,6 +69,7 @@ async fn changed_mem_context_template_action_and_original_window_reject_before_c
             _ => unreachable!(),
         }
         let capture = Arc::new(Mutex::new(Vec::new()));
+        let before = owner_bytes(path.path());
         let stage = boxed_stage(
             path.path(),
             &retained,
@@ -80,7 +81,6 @@ async fn changed_mem_context_template_action_and_original_window_reject_before_c
                 mode: ScoreMode::Exact,
             },
         );
-        let before = owner_bytes(path.path());
         assert!(complete(stage, input, template).await.is_err(), "{change}");
         assert_eq!(owner_bytes(path.path()), before, "{change}");
         let journal = open_owner(path.path(), &retained);
@@ -119,8 +119,8 @@ fn mem_stage_cannot_substitute_scope_definition_or_source_owner() {
             "source" => operation.source_frontier = digest("other-source"),
             _ => unreachable!(),
         }
-        let journal = open_owner(path.path(), &retained);
         let before = owner_bytes(path.path());
+        let journal = open_owner(path.path(), &retained);
         assert!(
             crate::AgentdMemReadbackStageV1::new(
                 journal,
@@ -163,6 +163,7 @@ async fn absent_damaged_and_oversize_mem_results_preserve_pending_without_score_
         slot.write_all(&bytes).expect("fault bytes");
         slot.sync_all().expect("fault sync");
         let capture = Arc::new(Mutex::new(Vec::new()));
+        let before = owner_bytes(path.path());
         let stage = boxed_stage(
             path.path(),
             &retained,
@@ -174,7 +175,6 @@ async fn absent_damaged_and_oversize_mem_results_preserve_pending_without_score_
                 mode: ScoreMode::Exact,
             },
         );
-        let before = owner_bytes(path.path());
         assert!(
             complete(
                 stage,
@@ -222,6 +222,7 @@ async fn old_mem_material_under_new_pending_is_not_a_current_policy_feature() {
     let _admitted = admit(&mut journal, next.clone());
     drop(journal);
     let capture = Arc::new(Mutex::new(Vec::new()));
+    let before = owner_bytes(path.path());
     let stage = boxed_stage(
         path.path(),
         &retained,
@@ -233,7 +234,6 @@ async fn old_mem_material_under_new_pending_is_not_a_current_policy_feature() {
             mode: ScoreMode::Exact,
         },
     );
-    let before = owner_bytes(path.path());
     assert!(
         complete(
             stage,
@@ -337,6 +337,7 @@ async fn mem_original_expiry_and_clock_changes_never_score_late_owner_results() 
             sample
         };
         let capture = Arc::new(Mutex::new(Vec::new()));
+        let before = owner_bytes(path.path());
         let stage = boxed_stage(
             path.path(),
             &retained,
@@ -348,7 +349,6 @@ async fn mem_original_expiry_and_clock_changes_never_score_late_owner_results() 
                 mode: ScoreMode::Exact,
             },
         );
-        let before = owner_bytes(path.path());
         assert!(
             complete(
                 stage,
@@ -359,9 +359,10 @@ async fn mem_original_expiry_and_clock_changes_never_score_late_owner_results() 
             .is_err()
         );
         assert!(capture.lock().expect("capture").is_empty());
+        let after = owner_bytes(path.path());
         let journal = open_owner(path.path(), &retained);
         if change == "already-expired" {
-            assert_eq!(owner_bytes(path.path()), before);
+            assert_eq!(after, before);
             assert_eq!(
                 journal
                     .pending_mem(&retained.operation.scope)
