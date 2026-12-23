@@ -287,6 +287,40 @@
         "scripts/test_exact_tokenizer_artifact.py"
       ],
       "sourceSemantics": "The owning host explicitly supplies the executable, producer, runtime and artifact paths. The adapter checks their admitted identities and selected model revision before invoking exact UTF-8 payload counting. The pinned tokenizers runtime and official MiniLM artifacts count the entire supplied payload with padding and truncation disabled; this processing choice is included in the tokenizer observation. The response binds complete payload bytes and digest, tokenizer digest and token result. Thirteen Python artifact cases were executed again on the actual formatted producer, separately from Rust qualification. This implements ExactTokenizerV2 for the admitted retrieval-encoder role. It does not mint a hosted model profile, provider serializer identity or Context CURRENT value."
+    },
+    {
+      "operation": "record_canonical_text_serialization_v3",
+      "designOperation": "compile_context",
+      "nativeSymbol": "record_canonical_text_serialization_v3",
+      "sourcePath": "codex-rs/hepta-context-compiler/src/canonical_text.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
+      "authority": "none",
+      "tests": [
+        "codex-rs/hepta-context-compiler/src/provider_request_text_tests.rs",
+        "codex-rs/hepta-context-compiler/src/canonical_text_caps_tests.rs",
+        "hia/tests/test_context_text_framing_abi.py"
+      ],
+      "delegatedCallees": [
+        {
+          "symbol": "build_text_bundle",
+          "path": "codex-rs/hepta-context-compiler/src/canonical_text_native.rs"
+        },
+        {
+          "symbol": "context_text_framing",
+          "path": "codex-rs/utils/hia-native/src/context_text.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/context_text_framing.hepta"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/utf8_stream.hepta"
+        }
+      ],
+      "sourceSemantics": "Preserves complete selected UTF-8 bytes and exact V3 framing. HIA owns framing arithmetic and per-item UTF-8 classification. The typed host retains original 1 MiB item and 16 MiB aggregate caps, admission, segment receipts, complete payload token counting and provider effects. Independent current raw, default/native owner and product callers remain separate gates."
     }
   ],
   "repositoryControlledGaps": [

@@ -638,6 +638,19 @@ ExactTokenizerV2 implementation. Configuration identity, numerical source
 mapping, compiled owner tests and complete product execution remain distinct
 qualification results.
 
+The explicit Context V3 text profile preserves admitted UTF-8 item bytes, role
+spellings, decimal byte lengths and selected order. With `hia-native`,
+`hia/context_text_framing.hepta` constructs each header and the existing
+`hia/utf8_stream.hepta` validates each complete item. The typed host retains
+allocation, segment and receipt construction, and complete payload tokenization.
+Each item remains bounded by 1 MiB and the complete serialized payload by 16 MiB;
+the native borrowed-buffer limit stays at 1 MiB. Native boundary errors refuse
+the serialization. The current complete native build, raw framing buffers and
+the complete Context default/native consumer inventories qualify this route.
+Shared native modules name the real consumer's explicit link site when more
+than one native owner is registered; the original Cargo dependency and feature
+forwarding checks still apply to that selected route.
+
 The explicit signed Objective submission uses the existing publication writer
 and then invokes the candidate reader with the actual published identity. A read
 refusal retains the durable publication observation. The original RunStart
