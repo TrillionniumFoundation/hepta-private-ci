@@ -1,0 +1,55 @@
+{
+  "ML_imported": false,
+  "check_count": 8,
+  "checks": [
+    {
+      "rejected": true,
+      "token": "1e999"
+    },
+    {
+      "rejected": true,
+      "token": "-1e999"
+    },
+    {
+      "rejected": true,
+      "token": "NaN"
+    },
+    {
+      "rejected": true,
+      "token": "Infinity"
+    },
+    {
+      "rejected": true,
+      "token": "-Infinity"
+    },
+    {
+      "accepted_finite": true,
+      "token": "1e308"
+    },
+    {
+      "accepted_finite": true,
+      "token": "-1e308"
+    },
+    {
+      "accepted_finite": true,
+      "token": "0.0"
+    }
+  ],
+  "elapsed_seconds": 0.0001641689996176865,
+  "natural_data_read": false,
+  "passed": true,
+  "prior_complete_ten_checks_rerun": false,
+  "prior_receipt_preserved": "BUNDLE_SYNTHETIC_FIRST_RUN.json",
+  "reason": "Peer review found JSON numeric exponent overflow bypassed parse_constant. Added finite parse_float before any natural outcomes.",
+  "schema": "natural-phase-bundle-finite-json-focused-qualification-v1",
+  "sources": {
+    "audit_bundle.py": {
+      "bytes": 10748,
+      "sha256": "3972d948775e5362c1c4af2ffd3320eb5a91a154f378f1454e0f6eb5532b5c3b"
+    },
+    "qualify_bundle.py": {
+      "bytes": 8630,
+      "sha256": "689704926f60e243aa7f8669a76d59d73216d9f2be36c964b2f2297a00034d60"
+    }
+  }
+}
