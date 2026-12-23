@@ -136,6 +136,9 @@ impl<A: AgentdMemoryPhysicalAdaptersV1> MemoryAttempt<A> {
         }
         StableId::new(&binding.attempt_id).map_err(invalid)?;
         StableId::new(&binding.request_binding_id).map_err(invalid)?;
+        self.adapters.require_ready_for_physical_attempt(
+            &self.identity.attempt_id, &self.identity.configuration,
+        )?;
         self.identity.configuration.revalidate_for_request(
             &binding.provider_id, &binding.model, Some(binding.request_kind),
         ).map_err(policy_error)?;
@@ -162,6 +165,9 @@ impl<A: AgentdMemoryPhysicalAdaptersV1> MemoryAttempt<A> {
     /// This uses the original selected policy owner and does not rank, learn,
     /// replace the model, renew an admission or retain a daemon writer.
     fn require_final_owners(&self) -> Result<(), AgentdError> {
+        self.adapters.require_ready_for_physical_attempt(
+            &self.identity.attempt_id, &self.identity.configuration,
+        )?;
         let source = &self.compilation.context.observation.source;
         self.require_admissions_current(source_now(source)?)?;
         let state = source.owner.upgrade().ok_or_else(|| invalid("original Agentd owner retired"))?;
@@ -204,6 +210,9 @@ impl<A: AgentdMemoryPhysicalAdaptersV1> MemoryAttempt<A> {
                 previous => { state.phase = previous; return Err(invalid("encoded body lacks its unused finalized guard")); }
             }
         };
+        self.adapters.require_ready_for_physical_attempt(
+            &self.identity.attempt_id, &self.identity.configuration,
+        )?;
         let (raw_snapshot, successor) = self.successor()?;
         let segments = self.payload.segments(body, &binding)?;
         let now = source_now(&self.compilation.context.observation.source)?;

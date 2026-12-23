@@ -47,6 +47,8 @@ use super::super::AgentdOwnedMemoryCandidatesV1;
 mod attempt;
 #[path = "objective_memory_physical_encoding.rs"]
 mod encoding;
+#[path = "objective_memory_physical_preparation.rs"]
+mod preparation;
 
 #[path = "objective_memory_physical_source.rs"]
 mod submission_source;
@@ -70,6 +72,34 @@ pub struct AgentdMemoryPhysicalMaterialsV1 {
 pub trait AgentdMemoryPhysicalAdaptersV1:
     ContextAdmissionVerifierV2 + ExactTokenizerV2 + ExactProviderRequestTokenizerV2 + Send + Sync
 {
+    /// Prepare this exact physical attempt before the first bounded Memory read.
+    /// A warm owner must copy the actual attempt/configuration identity before
+    /// returning this future, then return one prepared instance used by every
+    /// subsequent Context and provider tokenizer call. Preparation must not
+    /// renew the signed Objective deadline or start a Memory read lease.
+    /// The default is only for owners that need no per-attempt preparation.
+    fn prepare_for_physical_attempt(
+        self: Arc<Self>,
+        _request: &EphemeralModelInputContext<'_>,
+    ) -> ModelProviderPolicyFuture<'static, Arc<Self>>
+    where
+        Self: Sized + 'static,
+    {
+        Box::pin(async move { Ok(self) })
+    }
+
+    /// A prepared warm owner must verify the exact attempt, live worker,
+    /// original expiry, and its admitted provider/model/profile/configuration
+    /// against this real host observation. This check must never restart or
+    /// renew a worker. Default Ok does not attest production readiness.
+    fn require_ready_for_physical_attempt(
+        &self,
+        _attempt_id: &str,
+        _configuration: &HostedModelConfigurationObservationV1,
+    ) -> Result<(), AgentdError> {
+        Ok(())
+    }
+
     fn compilation_materials(
         &self,
         memory: &AgentdOwnedMemoryCandidatesV1,
@@ -215,19 +245,22 @@ impl<A: AgentdMemoryPhysicalAdaptersV1 + 'static> AgentdMemoryPhysicalInputV1<A>
         if configuration.configuration().encoding != HostedModelRequestEncodingV1::ResponsesJson {
             return Err(invalid("Memory exact-request composition requires Responses JSON"));
         }
+        let adapters = preparation::prepare(
+            &self.source, Arc::clone(&self.adapters), &input, &configuration,
+        ).await?;
         // Every physical attempt starts at the original signed publication and
         // actual SQLite/KG/rank route. Retained rows are never replayed as current.
         let memory = self.source.read_candidates(&self.query, self.limit).await?;
         let predictions = memory.observe_rank_predictions().await?;
-        let materials = self.adapters.compilation_materials(&memory, &predictions, &input)?;
-        let compilation = compile_memory(memory, predictions, materials, self.adapters.as_ref(), &input)?;
+        let materials = adapters.compilation_materials(&memory, &predictions, &input)?;
+        let compilation = compile_memory(memory, predictions, materials, adapters.as_ref(), &input)?;
         let payload = MemoryPayload::from_memory(&compilation.context)?;
         let byte_count = u32::try_from(payload.content.len()).map_err(|_| invalid("Memory byte bounds"))?;
         if byte_count == 0 || byte_count > input.max_content_bytes {
             return Err(invalid("complete Memory payload exceeds the unchanged physical input byte budget"));
         }
-        let exact_tokens = self.adapters.count_tokens(payload.content.as_bytes()).map_err(invalid)?;
-        if self.adapters.tokenizer_digest() != compilation.context.profile.tokenizer_digest || exact_tokens == 0 {
+        let exact_tokens = adapters.count_tokens(payload.content.as_bytes()).map_err(invalid)?;
+        if adapters.tokenizer_digest() != compilation.context.profile.tokenizer_digest || exact_tokens == 0 {
             return Err(invalid("physical payload tokenizer changed or returned an empty count"));
         }
         let claim = u32::try_from(exact_tokens.max(u64::from(byte_count))).map_err(|_| invalid("Memory token claim"))?;
@@ -237,6 +270,7 @@ impl<A: AgentdMemoryPhysicalAdaptersV1 + 'static> AgentdMemoryPhysicalInputV1<A>
             return Err(invalid("complete Memory payload exceeds the unchanged physical input token budget"));
         }
         let contribution_read = compilation.context.revalidate_memory().await?;
+        adapters.require_ready_for_physical_attempt(input.attempt_id, &configuration)?;
         configuration.revalidate().map_err(policy_error)?;
         let source_binding = source_binding(&compilation, &payload, &input, &configuration)?;
         let content_hash = ModelProviderSha256Digest::parse(Digest32::of_bytes(payload.content.as_bytes()).to_string())
@@ -251,7 +285,7 @@ impl<A: AgentdMemoryPhysicalAdaptersV1 + 'static> AgentdMemoryPhysicalInputV1<A>
                 attempt_id: input.attempt_id.to_owned(), thread_id: input.thread_id.to_owned(),
                 turn_id: input.turn_id.to_owned(), provider_id: input.provider_id.to_owned(),
                 model: input.model.to_owned(), configuration: configuration.as_ref().clone(),
-            }, compilation, payload, Arc::clone(&self.adapters), contribution_read,
+            }, compilation, payload, adapters, contribution_read,
         ));
         let proposal = proposal
             .with_final_use_guard(Box::new(MemoryGuard(Arc::clone(&attempt))))

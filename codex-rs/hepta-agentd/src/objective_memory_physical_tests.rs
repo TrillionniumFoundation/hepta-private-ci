@@ -24,6 +24,9 @@ use physical_fixture::prepared;
 #[path = "objective_memory_physical_core_http_tests.rs"]
 mod core_http;
 
+#[path = "objective_memory_physical_preparation_tests.rs"]
+mod warm_preparation;
+
 async fn physical_probe(extra: Option<&str>) -> (InputFixture, RankFixture, AgentdInitialMemorySourceV1) {
     let (test, source, _) = start_probe().await;
     if let Some(extra) = extra { seed_memory_value(&test, "physical-extra-lemon", extra).await; }
