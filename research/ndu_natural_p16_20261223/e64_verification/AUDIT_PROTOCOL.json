@@ -1,0 +1,44 @@
+{
+  "checker": {
+    "bytes": 19545,
+    "sha256": "9c3254677b7e2c7b91c03a3cc5b7926f2029c5587610030d894d1fb3da181284"
+  },
+  "complete_model_internal_tensor_replay_claimed": false,
+  "independent_peer_review_completed": false,
+  "input_asset_identity_sha256": "ec2955494a906d877df409b5f0c07d7a386f13043fbeccf07d044a63fa6d0ae7",
+  "native_model_forwards_by_auditor": 0,
+  "numerical_checks": {
+    "F32_direction_epsilon": 1.1920928955078125e-07,
+    "F32_direction_min_subnormal": 1.401298464324817e-45,
+    "F32_direction_rounding_factor": 8,
+    "F64_bound_formula": "8 * 768 * binary64 machine epsilon; record consistency only",
+    "F64_record_norm_point_absolute_bound": 1.3642420526593924e-12,
+    "all_F32_words_finite": true,
+    "direction_check_scope": "saved raw/unit F32 consistency only; no recomputation of hidden pooling or Torch normalization",
+    "new_training_or_quality_acceptance_thresholds": false,
+    "original_worker_unit_norm_tolerance": 1e-05,
+    "raw_to_unit_direction": "anchor k maximizes abs(raw); require positive anchor scale, consistent signs and exact zero propagation; test |unit_i raw_k - raw_i unit_k| <= 8 * (2^-23 * (|unit_i raw_k| + |raw_i unit_k|) + 2^-149 * |raw_k|)"
+  },
+  "per_context_data_or_embeddings_emitted_in_summary": false,
+  "runtime_start_and_startup_logs_read": true,
+  "schema": "hepta.ndu.e64-bank-audit-protocol.v1",
+  "scientific_E_output_files_read_during_preparation": 0,
+  "scope": "Standard-library independent parsing and scalar norms of already saved outputs; source review and a completed audit are separate evidence.",
+  "source_manifest_sha256": "2f83386a2f486018be1b793da901604d87f682502c4fbd418cab38556ebd1b4b",
+  "status": "prepared_before_E_output_collection",
+  "success_contract": {
+    "actual_forwards": 64,
+    "contexts": 16,
+    "copied_P_media_and_provenance": 144,
+    "exact_unit_embedding_concatenations": 16,
+    "original_files": 295,
+    "output_cap_bytes": 8388608,
+    "raw_and_unit_words_per_forward": 1536,
+    "tower_calls": {
+      "audio": 16,
+      "language": 64,
+      "vision": 32
+    }
+  },
+  "terminal_and_complete_log_identity_required": true
+}
