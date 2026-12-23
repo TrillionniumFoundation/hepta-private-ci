@@ -1,5 +1,8 @@
 use super::*;
 use crate::CellParameterBundleOwnerV1;
+use crate::CellParameterBundleWireErrorV1;
+use crate::decode_cell_parameter_bundle_wire_v1;
+use crate::encode_cell_parameter_bundle_wire_v1;
 
 use codex_hepta_types::Generation;
 use pretty_assertions::assert_eq;
@@ -422,4 +425,61 @@ fn rollback_cannot_claim_restoration_while_replacing_components_or_state() {
             (owner.head_digest(), owner.records())
         );
     }
+}
+
+#[test]
+fn bundle_wire_round_trip_validates_the_existing_manifest_rules() {
+    let bundle = genesis();
+    let bytes = encode_cell_parameter_bundle_wire_v1(&bundle).expect("encode");
+    assert_eq!(
+        decode_cell_parameter_bundle_wire_v1(&bytes).expect("decode"),
+        bundle
+    );
+    let mut invalid: serde_json::Value = serde_json::from_slice(&bytes).expect("json");
+    invalid["unknown"] = serde_json::json!(true);
+    assert_eq!(
+        decode_cell_parameter_bundle_wire_v1(&serde_json::to_vec(&invalid).expect("encode")),
+        Err(CellParameterBundleWireErrorV1::Json)
+    );
+}
+
+#[test]
+fn bundle_owner_snapshot_reopens_only_from_its_retained_digest() {
+    let parent = genesis();
+    let child = successor(&parent);
+    let mut owner = CellParameterBundleOwnerV1::new(parent.identity.scope_digest).expect("owner");
+    let first = owner.append(Digest32::ZERO, parent).expect("append parent");
+    let latest = owner
+        .append(first.head_digest, child)
+        .expect("append child");
+    let snapshot = owner.snapshot_wire().expect("snapshot");
+    let exact = Digest32::of_bytes(&snapshot);
+    let restored = CellParameterBundleOwnerV1::reopen_wire(&snapshot, exact).expect("reopen");
+    assert_eq!(restored.records(), owner.records());
+    assert_eq!(restored.head_digest(), latest.head_digest);
+    assert_eq!(
+        restored.replay_receipt(&latest).expect("reconcile"),
+        CellParameterBundleReceiptV1 {
+            disposition: CellParameterBundleAppendDispositionV1::IdempotentReplay,
+            ..latest
+        }
+    );
+
+    let mut changed: serde_json::Value = serde_json::from_slice(&snapshot).expect("json");
+    changed["receipts"][0]["operation_id"] = serde_json::json!("not-the-retained-operation");
+    let changed = serde_json::to_vec(&changed).expect("bytes");
+    assert!(matches!(
+        CellParameterBundleOwnerV1::reopen_wire(&changed, exact),
+        Err(CellParameterBundleWireErrorV1::SnapshotDigestMismatch)
+    ));
+
+    let mut altered: serde_json::Value = serde_json::from_slice(&snapshot).expect("json");
+    altered["receipts"][0]["authority_mask"] = serde_json::json!(1);
+    let bytes = serde_json::to_vec(&altered).expect("bytes");
+    assert!(matches!(
+        CellParameterBundleOwnerV1::reopen_wire(&bytes, Digest32::of_bytes(&bytes)),
+        Err(CellParameterBundleWireErrorV1::InvalidField(
+            "authority mask"
+        ))
+    ));
 }
