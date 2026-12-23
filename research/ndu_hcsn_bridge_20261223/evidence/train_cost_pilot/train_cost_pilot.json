@@ -1,0 +1,122 @@
+{
+  "archive_sha256": "fb65bafe5905fddebe487cb5bf810bef3347a7f9381cd57ebefc4b0bec7f6264",
+  "exclusions": [
+    "No optimizer cost, checkpoint/serialization, data loading, or cold imports in timers.",
+    "Plain-arm runtime and parameter-update runtime must be measured separately.",
+    "Dense MAC counts exclude scalar channel arithmetic and full system cost."
+  ],
+  "fixed_candidate_budget_estimate": {
+    "epochs": 4,
+    "five_full_validation_passes_seconds": 52.73669500312849,
+    "hcsn_arms_times_seeds": 6,
+    "one_full_train_and_test_evaluation_seconds": 42.248115551252795,
+    "scope": "Host-specific estimate, not measured Colab runtime or a cap guarantee.",
+    "train_rows": 1078,
+    "training_forward_backward_seconds": 178.05790186792046
+  },
+  "fixed_k": 4,
+  "generator_seed": 1103,
+  "machine": "x86_64",
+  "measurements": {
+    "forward": [
+      {
+        "cpu_seconds": 0.07830135100000013,
+        "repetition": 0,
+        "rows": 16,
+        "wall_seconds": 0.07834606500000518
+      },
+      {
+        "cpu_seconds": 0.08353390599999999,
+        "repetition": 1,
+        "rows": 16,
+        "wall_seconds": 0.08380273699992813
+      },
+      {
+        "cpu_seconds": 0.07555625799999999,
+        "repetition": 2,
+        "rows": 16,
+        "wall_seconds": 0.075559887000054
+      }
+    ],
+    "forward_and_backward": [
+      {
+        "cpu_seconds": 0.11995871800000013,
+        "repetition": 0,
+        "rows": 16,
+        "wall_seconds": 0.12009199900001022
+      },
+      {
+        "cpu_seconds": 0.10999251599999993,
+        "repetition": 1,
+        "rows": 16,
+        "wall_seconds": 0.11011620399995081
+      },
+      {
+        "cpu_seconds": 0.10283089099999998,
+        "repetition": 2,
+        "rows": 16,
+        "wall_seconds": 0.10304562900000747
+      }
+    ]
+  },
+  "median_seconds_per_row": {
+    "forward": 0.004896629062500324,
+    "forward_and_backward": 0.006882262749996926
+  },
+  "no_parameter_update": true,
+  "no_validation_test_or_outcome_selection": true,
+  "numpy": "2.4.6",
+  "platform": "Linux",
+  "python": "3.13.18",
+  "read_members": {
+    "old_bundle/data/train.npz": {
+      "bytes": 211074,
+      "sha256": "912e9076b874cba4bf28ee19c6642eff317d40956fe85c5ef4f965dd9fd835f5"
+    },
+    "old_bundle/run/training/seed_1103/joint.npz": {
+      "bytes": 63135,
+      "sha256": "f3b15862b52245dc0483b4d1f1ff4cc854903200dc81e76ae24290d84dc814b5"
+    }
+  },
+  "repetitions": 3,
+  "row_ids": [
+    1059,
+    205,
+    793,
+    1274,
+    418,
+    1020,
+    656,
+    177,
+    1572,
+    702,
+    620,
+    1520,
+    207,
+    728,
+    1235,
+    1140
+  ],
+  "rows": 16,
+  "schema": "hepta.ndu.hcsn-bridge.train-cost-pilot.v1",
+  "scipy": "1.16.3",
+  "source_sha256": {
+    "SOURCE_MANIFEST.json": "edfb67fc7b4cf6bda9b4e30ed5688f732ddafd87e7d12c00e021329431a2ac98",
+    "bridge.py": "83af33e9b6bab95ea561d251c76ac47d0a5553f47ee8a477f52550df657c0e60",
+    "pilot_train_cost.py": "ebb0dcb56c544a3f755b0960c250b8a08ce2037ad79f2e76bf662f79eaecfb13",
+    "source_loader.py": "45596f5fd6f026bc526d81472cdf2b42a51ffc75196f773030be8e6857a09be8"
+  },
+  "thread_environment": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "warmup_rows": 2,
+  "work_per_16_row_forward": {
+    "cell_rhs_evaluations": 4096,
+    "phase_forward_calls": 16,
+    "registered_dense_forward_macs": 93952,
+    "rk4_cell_substeps": 1024,
+    "scalar_channel_evaluations": 4608
+  }
+}
