@@ -59,9 +59,9 @@ impl<'a> AgentdAuthenticatedObjectiveHandoffV1<'a> {
             intent_digest: admission.intent_digest,
             admitted_source_digest: admission.admitted_source_digest,
             observed_at_unix_micros: admission.observed_at_unix_micros,
-            deadline_unix_micros: admission.deadline_unix_micros.ok_or_else(|| {
-                invalid("published objective deadline is missing")
-            })?,
+            deadline_unix_micros: admission
+                .deadline_unix_micros
+                .ok_or_else(|| invalid("published objective deadline is missing"))?,
             authority: admission.authority,
         };
         let profile_digest = profile
@@ -98,7 +98,9 @@ impl<'a> AgentdAuthenticatedObjectiveHandoffV1<'a> {
             || published.authority.grants_any()
             || admission.authority.grants_any()
         {
-            return Err(invalid("authenticated input and durable publication differ"));
+            return Err(invalid(
+                "authenticated input and durable publication differ",
+            ));
         }
         Ok(Self {
             owner,
@@ -138,6 +140,33 @@ impl<'a> AgentdAuthenticatedObjectiveHandoffV1<'a> {
 
     pub fn authority(&self) -> AuthorityPosture {
         AuthorityPosture::DENY_ALL
+    }
+
+    pub(crate) fn owned_build_task(
+        &self,
+        provider: std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>,
+        deadline: std::time::Instant,
+    ) -> impl FnOnce() -> Result<crate::AgentdIntelligenceInvocationV1, AgentdError> + Send + 'static
+    {
+        // Copy only this live authenticated handoff; no public constructor,
+        // reconstruction, renewed admission clock or persisted capability.
+        let owner = self.owner.clone();
+        let record = self.record.clone();
+        let publication = self.publication.clone();
+        let envelope = self.envelope.clone();
+        let profile = self.profile.clone();
+        let context = self.context.clone();
+        move || {
+            let objective = AgentdAuthenticatedObjectiveHandoffV1 {
+                owner: &owner,
+                record: &record,
+                publication: &publication,
+                envelope: &envelope,
+                profile: &profile,
+                context: &context,
+            };
+            provider.build_before(&owner, &objective, deadline)
+        }
     }
 
     pub(crate) fn require_exact_inputs(

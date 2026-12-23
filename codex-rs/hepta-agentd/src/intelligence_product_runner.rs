@@ -101,7 +101,8 @@ impl AgentdIntelligenceProductRunnerV1 {
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         let fence = Digest32::of_bytes(&fence_bytes).to_string();
-        self.prepare_with_run_fence(request, inputs, generation, fence)
+        let deadline = AgentdInvocationDeadlineV1::for_budget(request.budget.total_micros)?;
+        self.prepare_with_run_fence(request, inputs, generation, fence, deadline)
             .await
     }
 
@@ -112,12 +113,14 @@ impl AgentdIntelligenceProductRunnerV1 {
         record: &codex_hepta_learning_ledger::RunStartRecordV1,
         request: CanonicalIntelligenceRunRequestV1,
         inputs: AgentdIntelligenceOwnerInputsV1,
+        deadline: AgentdInvocationDeadlineV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
         self.prepare_with_run_fence(
             request,
             inputs,
             record.snapshot.generation,
             record.snapshot.fence_digest.to_string(),
+            deadline,
         )
         .await
     }
@@ -128,6 +131,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         mut inputs: AgentdIntelligenceOwnerInputsV1,
         generation: u64,
         fence_digest: String,
+        deadline: AgentdInvocationDeadlineV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
         let candidate_ids = request
             .legal_candidates
@@ -164,15 +168,9 @@ impl AgentdIntelligenceProductRunnerV1 {
         }
 
         let snapshot = request.snapshot.clone();
-        let timeout_micros = request.budget.total_micros;
-        let overall_deadline = Instant::now()
-            .checked_add(Duration::from_micros(timeout_micros))
-            .ok_or(AgentdIntelligenceProductError::Clock)?;
-        let started_ms = wall_clock_ms()?;
-        let timeout_ms = timeout_micros.saturating_add(999) / 1_000;
-        let deadline_ms = started_ms
-            .checked_add(timeout_ms.max(1))
-            .ok_or(AgentdIntelligenceProductError::Clock)?;
+        deadline.require_current()?;
+        let overall_deadline = deadline.monotonic;
+        let deadline_ms = deadline.wall_deadline_ms()?;
         let authority_file = self.authority_file.clone();
         let authority_verifier = self.authority_verifier.clone();
         let material = match (
@@ -214,18 +212,20 @@ impl AgentdIntelligenceProductRunnerV1 {
             }
         };
         let mut worker = self.spawn_owner_work(move || {
+            deadline.require_current()?;
             let mut ports = AgentdOwnerPortsV1::new(inputs, evaluation_session);
             let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
             prepare_intelligence_run(request, &mut ports, &mut oracle)
+                .map_err(AgentdIntelligenceProductError::Canonical)
         })?;
-        let outcome = timeout(Duration::from_micros(timeout_micros), &mut worker)
+        let outcome = tokio::time::timeout_at(overall_deadline.into(), &mut worker)
             .await
             .map_err(|_| {
                 worker.abort();
                 AgentdIntelligenceProductError::TimedOut
             })?
-            .map_err(|_| AgentdIntelligenceProductError::WorkerCrashed)?
-            .map_err(AgentdIntelligenceProductError::Canonical)?;
+            .map_err(|_| AgentdIntelligenceProductError::WorkerCrashed)??;
+        deadline.require_current()?;
 
         match outcome {
             CanonicalRunOutcomeV1::Ready(envelope) => {
@@ -235,6 +235,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                 );
                 validate_current_snapshot(&snapshot, &mut oracle)
                     .map_err(AgentdIntelligenceProductError::Canonical)?;
+                deadline.require_current()?;
                 let mut bytes = b"hepta.agentd.intelligence-dispatch-proposal.v1\0".to_vec();
                 bytes.extend_from_slice(envelope.envelope_digest.as_array());
                 bytes.extend_from_slice(snapshot.revocation_frontier_digest().as_array());

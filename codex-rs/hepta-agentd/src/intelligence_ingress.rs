@@ -15,8 +15,8 @@ use codex_hepta_learning_ledger::RunStartRecordV1;
 use codex_hepta_learning_ledger::SignedLearningEvidenceV1;
 use codex_hepta_types::Digest32;
 
-use crate::AgentdError;
 use crate::AgentdAuthenticatedObjectiveHandoffV1;
+use crate::AgentdError;
 use crate::AgentdIdentity;
 use crate::AgentdIntelligenceOwnerInputsV1;
 
@@ -149,4 +149,16 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
         identity: &AgentdIdentity,
         objective: &AgentdAuthenticatedObjectiveHandoffV1<'_>,
     ) -> Result<AgentdIntelligenceInvocationV1, AgentdError>;
+
+    /// Use this original host deadline for cooperative I/O cancellation. The
+    /// default preserves existing providers; a blocking legacy build cannot be
+    /// preempted, so the host retains its worker slot and discards late results.
+    fn build_before(
+        &self,
+        identity: &AgentdIdentity,
+        objective: &AgentdAuthenticatedObjectiveHandoffV1<'_>,
+        _deadline: std::time::Instant,
+    ) -> Result<AgentdIntelligenceInvocationV1, AgentdError> {
+        self.build(identity, objective)
+    }
 }

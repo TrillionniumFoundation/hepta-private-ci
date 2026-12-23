@@ -105,6 +105,7 @@ use ed25519_dalek::Verifier;
 use ed25519_dalek::VerifyingKey;
 use serde::Deserialize;
 use serde::Serialize;
+#[cfg(test)]
 use tokio::time::timeout;
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -674,6 +675,11 @@ pub struct AgentdIntelligenceProductRunnerV1 {
 
 #[path = "intelligence_product_runner.rs"]
 mod runner;
+
+#[path = "intelligence_invocation_worker.rs"]
+mod invocation_worker;
+pub(crate) use invocation_worker::AgentdInvocationDeadlineV1;
+pub(crate) use invocation_worker::invocation_error;
 
 fn authority_signing_payload(
     file: &IntelligenceAuthorityFileV1,

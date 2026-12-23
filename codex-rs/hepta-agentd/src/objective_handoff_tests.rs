@@ -45,6 +45,9 @@ use crate::intuition_policy_serving::ServingProfile;
 
 const STOP_BEFORE_OTHER_OWNERS: &str = "objective handoff observed; other owners unavailable";
 
+#[path = "intelligence_invocation_deadline_tests.rs"]
+mod deadlines;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 struct ObservedHandoff {
     owner: AgentdIdentity,
