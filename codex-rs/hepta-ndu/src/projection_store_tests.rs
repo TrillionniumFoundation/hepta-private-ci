@@ -6,6 +6,8 @@ use std::fs;
 use std::fs::File;
 use std::io;
 use std::io::Write;
+use std::os::unix::fs::DirBuilderExt;
+use std::os::unix::fs::OpenOptionsExt;
 use std::path::Path;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -90,6 +92,19 @@ fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
 
+fn create_fixture_file(path: impl AsRef<Path>) -> io::Result<File> {
+    fs::OpenOptions::new()
+        .write(true)
+        .create(true)
+        .truncate(true)
+        .mode(0o600)
+        .open(path)
+}
+
+fn write_fixture_file(path: impl AsRef<Path>, bytes: impl AsRef<[u8]>) -> io::Result<()> {
+    create_fixture_file(path)?.write_all(bytes.as_ref())
+}
+
 struct TempRoot(PathBuf);
 
 impl TempRoot {
@@ -97,7 +112,7 @@ impl TempRoot {
         let nonce = NONCE.fetch_add(1, Ordering::Relaxed);
         let path =
             std::env::temp_dir().join(format!("hepta-ndu-{label}-{}-{nonce}", std::process::id()));
-        fs::create_dir(&path)?;
+        fs::DirBuilder::new().mode(0o700).create(&path)?;
         Ok(Self(path))
     }
 }
@@ -238,7 +253,7 @@ fn older_valid_backup_cannot_remove_a_later_revocation() -> Result<(), Box<dyn s
 fn stale_uncommitted_temp_image_is_discarded_before_recovery()
 -> Result<(), Box<dyn std::error::Error>> {
     let root = TempRoot::new("stale-temp")?;
-    let mut temp = File::create(root.0.join(TEMP_FILE)).expect("create stale temp image");
+    let mut temp = create_fixture_file(root.0.join(TEMP_FILE)).expect("create stale temp image");
     temp.write_all(b"uncommitted garbage")
         .expect("write stale temp image");
     temp.sync_all().expect("sync stale temp fixture");
@@ -343,7 +358,7 @@ fn persistence_failpoints_reconcile_at_real_durability_boundaries()
 fn symlinked_root_lock_and_journal_paths_fail_closed() -> Result<(), Box<dyn std::error::Error>> {
     let target_root = TempRoot::new("symlink-target")?;
     let target_file = target_root.0.join("outside-file");
-    File::create(&target_file).expect("create symlink target");
+    create_fixture_file(&target_file).expect("create symlink target");
 
     let root_link = std::env::temp_dir().join(format!(
         "hepta-ndu-root-link-{}-{}",
@@ -387,7 +402,7 @@ fn symlinked_root_lock_and_journal_paths_fail_closed() -> Result<(), Box<dyn std
 #[test]
 fn oversized_sparse_image_is_rejected_before_unbounded_read() {
     let root = must(TempRoot::new("oversized-image"));
-    let file = File::create(root.0.join(JOURNAL_FILE)).expect("create oversized fixture");
+    let file = create_fixture_file(root.0.join(JOURNAL_FILE)).expect("create oversized fixture");
     let oversized = u64::try_from(MAX_BACKUP_BYTES)
         .expect("backup bound fits u64")
         .saturating_add(1);
@@ -418,7 +433,7 @@ fn full_capacity_envelope_preserves_revocation_and_restart_recovery() {
             digest(&format!("capacity-projection-{index}")),
         ));
     }
-    let mut file = File::create(root.0.join(JOURNAL_FILE)).expect("create capacity fixture");
+    let mut file = create_fixture_file(root.0.join(JOURNAL_FILE)).expect("create capacity fixture");
     file.write_all(&journal.export_bytes())
         .expect("write capacity fixture");
     file.sync_all().expect("sync capacity fixture");
@@ -548,7 +563,7 @@ fn durable_constructor_rejects_unsafe_mode_and_hardlinked_lock() {
         &root.0,
         fs::Permissions::from_mode(0o700),
     ));
-    must(File::create(root.0.join(LOCK_FILE)));
+    must(create_fixture_file(root.0.join(LOCK_FILE)));
     must(fs::hard_link(root.0.join(LOCK_FILE), root.0.join("alias")));
     assert!(NduProjectionStoreV1::open_durable(&root.0).is_err());
 }
@@ -558,12 +573,12 @@ fn durable_constructor_rejects_unsafe_mode_and_hardlinked_lock() {
 fn replaced_directory_or_lock_fences_authoritative_state() {
     let parent = must(TempRoot::new("identity"));
     let root = parent.0.join("owner");
-    must(fs::create_dir(&root));
+    must(fs::DirBuilder::new().mode(0o700).create(&root));
     let store = must(NduProjectionStoreV1::open_durable(&root));
     assert!(store.storage_ready());
     must(fs::rename(&root, parent.0.join("old")));
-    must(fs::create_dir(&root));
-    must(File::create(root.join(LOCK_FILE)));
+    must(fs::DirBuilder::new().mode(0o700).create(&root));
+    must(create_fixture_file(root.join(LOCK_FILE)));
     assert!(!store.storage_ready());
     assert_eq!(
         store.backup_bytes(),
@@ -572,7 +587,7 @@ fn replaced_directory_or_lock_fences_authoritative_state() {
     drop(store);
     let store = must(NduProjectionStoreV1::open_durable(&root));
     must(fs::rename(root.join(LOCK_FILE), root.join("old-lock")));
-    must(File::create(root.join(LOCK_FILE)));
+    must(create_fixture_file(root.join(LOCK_FILE)));
     assert_eq!(
         store.entries(),
         Err(NduProjectionStoreError::OwnershipChanged)
@@ -702,7 +717,7 @@ fn live_image_loss_rejects_cached_reads_retries_and_new_writes() {
                     damaged = replacement.export_bytes();
                 }
             }
-            fs::write(root.0.join(JOURNAL_FILE), &damaged).expect("inject storage damage");
+            write_fixture_file(root.0.join(JOURNAL_FILE), &damaged).expect("inject storage damage");
             let rejected = match boundary {
                 0 => store.entries().is_err(),
                 1 => store
@@ -734,7 +749,8 @@ fn live_image_loss_rejects_cached_reads_retries_and_new_writes() {
                 fs::read(root.0.join(JOURNAL_FILE)).expect("read damaged image"),
                 damaged
             );
-            fs::write(root.0.join(JOURNAL_FILE), original).expect("restore bytes externally");
+            write_fixture_file(root.0.join(JOURNAL_FILE), original)
+                .expect("restore bytes externally");
             assert!(!store.storage_ready(), "corruption must latch until reopen");
             assert!(store.is_indeterminate());
         }
@@ -783,7 +799,7 @@ fn missing_symlink_and_fifo_live_images_poison_without_blocking() {
         if damage != 0 {
             fs::remove_file(&path).expect("remove replacement");
         }
-        fs::write(&path, original).expect("restore image");
+        write_fixture_file(&path, original).expect("restore image");
         assert!(!store.storage_ready());
     }
 }
@@ -811,7 +827,7 @@ fn full_image_verification_observation_at_capacity() {
         ));
     }
     let bytes = journal.export_bytes();
-    fs::write(root.0.join(JOURNAL_FILE), &bytes).expect("write full image");
+    write_fixture_file(root.0.join(JOURNAL_FILE), &bytes).expect("write full image");
     let store = must(NduProjectionStoreV1::open(&root.0));
     let start = std::time::Instant::now();
     for _ in 0..20 {

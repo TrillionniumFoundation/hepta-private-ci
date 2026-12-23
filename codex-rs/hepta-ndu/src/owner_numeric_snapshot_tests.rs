@@ -1,5 +1,6 @@
 use std::collections::BTreeSet;
 use std::error::Error;
+use std::os::unix::fs::DirBuilderExt;
 use std::os::unix::fs::PermissionsExt;
 
 use codex_hepta_contracts::FinalUseAuthority;
@@ -351,7 +352,10 @@ fn registered_owners_reject_same_policy_axis_alias_before_store_open() -> TestRe
         .numeric_registry_snapshot()
         .ok_or("missing snapshot")?;
     let canonical_root = fixture.root.path().join("canonical-axes");
-    std::fs::create_dir_all(&canonical_root)?;
+    std::fs::DirBuilder::new()
+        .recursive(true)
+        .mode(0o700)
+        .create(&canonical_root)?;
     let canonical_owner = NduAuthenticatedOwnerV1::open_with_numeric_registry_snapshot(
         &canonical_root,
         fixture.authority.clone(),
@@ -409,7 +413,10 @@ fn registered_owners_reject_same_policy_axis_alias_before_store_open() -> TestRe
 
     // The registry-less named-axis evaluator retains its existing semantics.
     let legacy_root = fixture.root.path().join("legacy-named-axes");
-    std::fs::create_dir_all(&legacy_root)?;
+    std::fs::DirBuilder::new()
+        .recursive(true)
+        .mode(0o700)
+        .create(&legacy_root)?;
     let legacy = NduAuthenticatedOwnerV1::open(
         &legacy_root,
         fixture.authority.clone(),

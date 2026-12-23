@@ -70,6 +70,7 @@ impl ProjectionPersistenceV1 for RecoveryPersistence {
 fn projection_store_reopen_requires_recovery_barriers_before_exact_replay()
 -> Result<(), Box<dyn std::error::Error>> {
     let root = tempfile::tempdir()?;
+    fs::set_permissions(root.path(), fs::Permissions::from_mode(0o700))?;
     let value = Digest32::of_bytes(b"recovery-identity");
     let mut store = NduProjectionStoreV1::open_durable(root.path())?;
     let expected =
@@ -105,6 +106,7 @@ fn projection_store_reopen_requires_recovery_barriers_before_exact_replay()
 fn projection_store_corrupt_image_is_not_confirmed_as_recovered()
 -> Result<(), Box<dyn std::error::Error>> {
     let root = tempfile::tempdir()?;
+    fs::set_permissions(root.path(), fs::Permissions::from_mode(0o700))?;
     drop(NduProjectionStoreV1::open_durable(root.path())?);
     fs::write(root.path().join(JOURNAL_FILE), b"corrupt")?;
     let persistence = Arc::new(RecoveryPersistence {
@@ -123,6 +125,7 @@ fn projection_store_corrupt_image_is_not_confirmed_as_recovered()
 fn projection_store_owner_binding_rejects_writable_and_hardlinked_history()
 -> Result<(), Box<dyn std::error::Error>> {
     let root = tempfile::tempdir()?;
+    fs::set_permissions(root.path(), fs::Permissions::from_mode(0o700))?;
     let value = Digest32::of_bytes(b"binding-context");
     let context = NduOwnerContextV1 {
         principal_id: StableId::new("owner")?,
@@ -156,6 +159,7 @@ fn projection_store_owner_binding_rejects_writable_and_hardlinked_history()
 fn projection_store_lost_rename_ack_cannot_be_laundered_by_reopen()
 -> Result<(), Box<dyn std::error::Error>> {
     let root = tempfile::tempdir()?;
+    fs::set_permissions(root.path(), fs::Permissions::from_mode(0o700))?;
     drop(NduProjectionStoreV1::open_durable(root.path())?);
     let value = Digest32::of_bytes(b"lost-rename-ack");
     let mut store = NduProjectionStoreV1::open_with_persistence(

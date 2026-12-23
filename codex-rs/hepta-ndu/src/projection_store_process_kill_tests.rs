@@ -2,6 +2,7 @@ use std::fs;
 use std::fs::File;
 use std::io;
 use std::io::Write;
+use std::os::unix::fs::DirBuilderExt;
 use std::path::Path;
 use std::path::PathBuf;
 use std::process::Command;
@@ -45,7 +46,7 @@ impl TempRoot {
             "hepta-ndu-process-kill-{label}-{}-{nonce}",
             std::process::id()
         ));
-        match fs::create_dir(&path) {
+        match fs::DirBuilder::new().mode(0o700).create(&path) {
             Ok(()) => Self(path),
             Err(error) => panic!("create process-kill root at {}: {error}", path.display()),
         }
