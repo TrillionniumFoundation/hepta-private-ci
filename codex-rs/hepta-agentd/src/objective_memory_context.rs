@@ -107,17 +107,32 @@ impl AgentdOwnedMemoryCandidatesV1 {
         verifier: &impl ContextAdmissionVerifierV2,
         tokenizer: &impl ExactTokenizerV2,
     ) -> Result<AgentdCompiledMemoryContextV1, AgentdError> {
-        let state = self.source.owner.upgrade()
+        let state = self
+            .source
+            .owner
+            .upgrade()
             .ok_or_else(|| unavailable("the original Agentd owner retired"))?;
         self.source.require_current(&state)?;
-        if request.candidates.len().checked_add(self.response.candidates.len())
+        if request
+            .candidates
+            .len()
+            .checked_add(self.response.candidates.len())
             .is_none_or(|count| count > MAX_CONTEXT_CANDIDATES_V2)
         {
-            return Err(context_error(ContextCompilerV2Error::CandidateLimitExceeded));
+            return Err(context_error(
+                ContextCompilerV2Error::CandidateLimitExceeded,
+            ));
         }
-        let source_digest: Digest32 = self.response.candidate_receipt_digest.parse()
+        let source_digest: Digest32 = self
+            .response
+            .candidate_receipt_digest
+            .parse()
             .map_err(|_| unavailable("the actual Memory candidate receipt is invalid"))?;
-        let objective_digest: Digest32 = self.response.input.objective_digest.parse()
+        let objective_digest: Digest32 = self
+            .response
+            .input
+            .objective_digest
+            .parse()
             .map_err(|_| unavailable("the actual Memory Objective digest is invalid"))?;
         if self.response.candidates.is_empty()
             || admissions.len() != self.response.candidates.len()
@@ -127,11 +142,15 @@ impl AgentdOwnedMemoryCandidatesV1 {
             || request.admission_verifier_digest != verifier.verifier_digest()
             || request.model_profile.tokenizer_digest != tokenizer.tokenizer_digest()
         {
-            return Err(unavailable("Context request does not bind the actual Memory input and admission owner"));
+            return Err(unavailable(
+                "Context request does not bind the actual Memory input and admission owner",
+            ));
         }
-        let deadline = self.response.input.deadline_unix_ms.min(
-            self.source.expected.record().authentication.expires_at_ms,
-        );
+        let deadline = self
+            .response
+            .input
+            .deadline_unix_ms
+            .min(self.source.expected.record().authentication.expires_at_ms);
         let mut memory = Vec::with_capacity(self.response.candidates.len());
         for (item, policy) in self.response.candidates.iter().zip(admissions) {
             let item_id = StableId::new(&item.memory_id)
@@ -147,15 +166,23 @@ impl AgentdOwnedMemoryCandidatesV1 {
                 || record.scope_digest != request.scope_digest
                 || record.authority_domain_digest != request.authority_domain_digest
                 || record.expires_unix_ms > deadline
-                || request.candidates.iter().any(|existing| existing.item_id == item_id)
+                || request
+                    .candidates
+                    .iter()
+                    .any(|existing| existing.item_id == item_id)
             {
-                return Err(unavailable("Context admission differs from the exact Memory payload, owner receipt or deadline"));
+                return Err(unavailable(
+                    "Context admission differs from the exact Memory payload, owner receipt or deadline",
+                ));
             }
             let tokenization = TokenizationReceiptV2::from_exact_bytes(
-                item_id.clone(), item.content.as_bytes(), tokenizer,
-            ).map_err(context_error)?;
-            let admission = verify_admission_v2(record, snapshot, verifier)
-                .map_err(context_error)?;
+                item_id.clone(),
+                item.content.as_bytes(),
+                tokenizer,
+            )
+            .map_err(context_error)?;
+            let admission =
+                verify_admission_v2(record, snapshot, verifier).map_err(context_error)?;
             request.candidates.push(ContextCandidateV2 {
                 item_id: item_id.clone(),
                 role: ContextRoleV2::UntrustedEvidence,
@@ -174,7 +201,12 @@ impl AgentdOwnedMemoryCandidatesV1 {
         }
         let profile = request.model_profile.clone();
         let compiled = compile_v2(request).map_err(context_error)?;
-        memory.retain(|item| compiled.receipt().selected_item_ids().contains(&item.item_id));
+        memory.retain(|item| {
+            compiled
+                .receipt()
+                .selected_item_ids()
+                .contains(&item.item_id)
+        });
         self.source.require_current(&state)?;
         Ok(AgentdCompiledMemoryContextV1 {
             observation: owned_copy(self),
@@ -204,12 +236,19 @@ impl AgentdCompiledMemoryContextV1 {
     /// Repeat the full original read and preserve both actual observations.
     /// The generator includes its real clock in its digest. We never rewrite
     /// it or pretend the fresh observation is the original transcript.
-    pub async fn revalidate_memory(&self) -> Result<AgentdMemoryContextRevalidationV1, AgentdError> {
+    pub async fn revalidate_memory(
+        &self,
+    ) -> Result<AgentdMemoryContextRevalidationV1, AgentdError> {
         let current = self.observation.refresh().await?;
         if !same_context_payload(&self.observation.response, &current.response) {
-            return Err(unavailable("the actual Memory payload or source frontier changed before Context use"));
+            return Err(unavailable(
+                "the actual Memory payload or source frontier changed before Context use",
+            ));
         }
-        Ok(AgentdMemoryContextRevalidationV1 { original: owned_copy(&self.observation), current })
+        Ok(AgentdMemoryContextRevalidationV1 {
+            original: owned_copy(&self.observation),
+            current,
+        })
     }
 
     /// Revalidate the original Memory owner, then use the existing exact-byte
@@ -226,27 +265,46 @@ impl AgentdCompiledMemoryContextV1 {
         if other_realizations.len().checked_add(self.memory.len())
             != Some(self.compiled.selected_candidates().len())
         {
-            return Err(context_error(ContextCompilerV2Error::RealizationSetMismatch));
+            return Err(context_error(
+                ContextCompilerV2Error::RealizationSetMismatch,
+            ));
         }
         other_realizations.extend(self.memory.iter().cloned());
         let serialized = record_serialization(
-            &self.compiled, &self.profile, serialization_id,
-            other_realizations, serializer, tokenizer,
-        ).map_err(context_error)?;
-        let state = self.observation.source.owner.upgrade()
+            &self.compiled,
+            &self.profile,
+            serialization_id,
+            other_realizations,
+            serializer,
+            tokenizer,
+        )
+        .map_err(context_error)?;
+        let state = self
+            .observation
+            .source
+            .owner
+            .upgrade()
             .ok_or_else(|| unavailable("the original Agentd owner retired"))?;
         self.observation.source.require_current(&state)?;
-        Ok(AgentdSerializedMemoryContextV1 { context: serialized, memory })
+        Ok(AgentdSerializedMemoryContextV1 {
+            context: serialized,
+            memory,
+        })
     }
 }
 
 pub(super) fn owned_copy(value: &AgentdOwnedMemoryCandidatesV1) -> AgentdOwnedMemoryCandidatesV1 {
     AgentdOwnedMemoryCandidatesV1 {
-        source: value.source.clone(), query: value.query.clone(), response: value.response.clone(),
+        source: value.source.clone(),
+        query: value.query.clone(),
+        response: value.response.clone(),
     }
 }
 
-pub(super) fn same_context_payload(old: &ObjectiveMemoryCandidatesV1, current: &ObjectiveMemoryCandidatesV1) -> bool {
+pub(super) fn same_context_payload(
+    old: &ObjectiveMemoryCandidatesV1,
+    current: &ObjectiveMemoryCandidatesV1,
+) -> bool {
     // These are actual complete observations from the same private source.
     // Only observation time and its two original transcript digests may differ;
     // all authoritative snapshot/read and full visible payload fields match.
