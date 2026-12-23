@@ -1,0 +1,130 @@
+[
+  {
+    "argv": [
+      "/usr/bin/git",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=no"
+    ],
+    "cwd": "/home/alex/work/cell-fcf2-learn-a2-owner-v7-20261223",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "worktree",
+      "add",
+      "--detach",
+      "--no-checkout",
+      "/home/alex/work/cell-fcf2-v8-default-sandbox-v1-20261223",
+      "b86253c338c667d1af2eb07abaa58a70be4b9da7"
+    ],
+    "cwd": "/home/alex/work/cell-fcf2-learn-a2-owner-v7-20261223",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "Preparing worktree (detached HEAD b86253c3)\n"
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "sparse-checkout",
+      "set",
+      "--cone",
+      ".cargo",
+      ".config",
+      "codex-rs",
+      "scripts",
+      "third_party",
+      ".github",
+      "apps/hepta-ui-shared",
+      "docs/modules"
+    ],
+    "cwd": "/home/alex/work/cell-fcf2-v8-default-sandbox-v1-20261223",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "checkout",
+      "--detach",
+      "b86253c338c667d1af2eb07abaa58a70be4b9da7"
+    ],
+    "cwd": "/home/alex/work/cell-fcf2-v8-default-sandbox-v1-20261223",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "HEAD is now at b86253c3 test(cell): inspect journals through the existing Windows writer handles\n"
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=no"
+    ],
+    "cwd": "/home/alex/work/cell-fcf2-v8-default-sandbox-v1-20261223",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/home/alex/work/cell-fcf2-v8-default-sandbox-v1-20261223",
+    "returncode": 0,
+    "stdout": "b86253c338c667d1af2eb07abaa58a70be4b9da7\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "rev-parse",
+      "HEAD^{tree}"
+    ],
+    "cwd": "/home/alex/work/cell-fcf2-v8-default-sandbox-v1-20261223",
+    "returncode": 0,
+    "stdout": "09f4ebf1346b712343c913781b888913d0ecf890\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "diff",
+      "--",
+      "codex-rs/v8-poc/Cargo.toml"
+    ],
+    "cwd": "/home/alex/work/cell-fcf2-v8-default-sandbox-v1-20261223",
+    "returncode": 0,
+    "stdout": "diff --git a/codex-rs/v8-poc/Cargo.toml b/codex-rs/v8-poc/Cargo.toml\nindex 9615ab97..8652913c 100644\n--- a/codex-rs/v8-poc/Cargo.toml\n+++ b/codex-rs/v8-poc/Cargo.toml\n@@ -10,6 +10,8 @@ path = \"src/lib.rs\"\n doctest = false\n \n [features]\n+# Match the sandbox-enabled native archive and the Bazel wrapper feature.\n+default = [\"sandbox\"]\n sandbox = [\"v8/v8_enable_sandbox\"]\n \n [lints]\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "diff",
+      "--name-only"
+    ],
+    "cwd": "/home/alex/work/cell-fcf2-v8-default-sandbox-v1-20261223",
+    "returncode": 0,
+    "stdout": "codex-rs/v8-poc/Cargo.toml\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "/usr/bin/git",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=no"
+    ],
+    "cwd": "/home/alex/work/cell-fcf2-learn-a2-owner-v7-20261223",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]
