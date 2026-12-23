@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.rowwise-sink.actual-qualification.v1",
+  "derived_from_actual_tools": true,
+  "source_publication": "ee5e6a2a654061650d0025b0747bf638e1247510",
+  "request_sha256": "f92166c106a036d124aa10bd68806f395b1661568f82847a553cd6d66eb0cf86",
+  "host": "rog",
+  "job_id": "1a2a3fcfb6e-d253-14a4c",
+  "idempotency_key": "ndu-rowwise-sink-io-qualification-282018167c22-v2",
+  "state": "succeeded",
+  "exit_code": 0,
+  "timed_out": false,
+  "cancelled": false,
+  "output_complete": true,
+  "output_durable": true,
+  "terminal_publication_confirmed": true,
+  "stdout": {
+    "text": "{\"cases\": 3, \"checks\": 27, \"model_calls\": 0, \"passed\": true}\n",
+    "bytes": 61,
+    "eof": true
+  },
+  "stderr": {
+    "text": "",
+    "bytes": 0,
+    "eof": true
+  },
+  "result": {
+    "bytes": 306928,
+    "sha256": "c5dd3dad7f5c76b33d81f0f79ceb990cc13a3745b6f8421f98f3e54f04cecd06",
+    "all_bytes_recovered": true,
+    "immutable_version_pinned": true
+  },
+  "passed": true,
+  "finite_cases": 3,
+  "checks": 27,
+  "selected_identity_count": 726,
+  "selected_identities_equal_before_after": true,
+  "observed_work": {
+    "cases": 3,
+    "checks": 27,
+    "literal_arrays": 4,
+    "literal_payload_bytes": 144,
+    "np_load_attempts": 2,
+    "np_load_returns": 1,
+    "npy_members_read": 4,
+    "quota_allowance_bytes": 64,
+    "savez_attempts": 2,
+    "savez_returns": 1,
+    "sink_read_attempts": 1,
+    "sink_read_rejections": 1
+  },
+  "model_calls": 0,
+  "old_batch_or_label_inputs": 0,
+  "scope": "Actual NumPy Output/Sink IO qualification only; no full row-wise law or CE gain result.",
+  "wall_before_final_artifacts_seconds": 2.8560298630036414,
+  "original_failed_bridge_preserved": {
+    "source_publication": "1b7b1fd94e7bb108d483bd548f82e0cdbf98ddf1",
+    "job_id": "1a2a3e4b28a-d253-147bc",
+    "exit_code": 1
+  }
+}
