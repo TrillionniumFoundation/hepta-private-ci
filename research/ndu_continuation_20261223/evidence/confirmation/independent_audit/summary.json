@@ -1,0 +1,407 @@
+{
+  "checker_source_sha256": {
+    "analyze_confirmation.py": "6caa96e74c75da7718aed34a2055e0f543a6a99634923befffd6017f9523ffa1",
+    "check_confirmation_data.py": "4a6e70e99c9abaa37171387f6f31ff1c2638ba088521420f4bcdb1eb959782e7",
+    "check_confirmation_paths.py": "279ab702e89591b5f7c57ecbfca0952b74567256e55703ba24386bb7e87aa6a8"
+  },
+  "checks": {
+    "archive": {
+      "artifact_sha256": "fb65bafe5905fddebe487cb5bf810bef3347a7f9381cd57ebefc4b0bec7f6264",
+      "file_manifest_sha256": "2b430cf23419c51f5479fab8d6e3f323aea6971a58a4dde47e8790de6491b9cb",
+      "receipt_hash_field": "archive_sha256",
+      "receipt_sha256": "66907ee13e80c2bd2d53d30bc4c0215771f6f233af3e93d8c5d936a0686f6037",
+      "verified_payload_files": 35
+    },
+    "dataset": {
+      "corruption_reconstruction": "bitwise",
+      "duplicate_diagnostics": {
+        "all_rows_retained": true,
+        "cross_partition_pixel_groups": 0,
+        "tra_duplicate_groups": 0,
+        "tra_repeated_rows_beyond_first": 0,
+        "tra_rows_matching_any_tes": 0
+      },
+      "official_tes_rows": 1797,
+      "official_tra_rows": 3823,
+      "raw_pixel_and_label_alignment": "exact",
+      "writer_ids_available": false
+    },
+    "finite_expectation": {
+      "checked_seed_mode_inputs": 22938,
+      "mac_rounding_tolerance": 0.01,
+      "maximum_errors": {
+        "accuracy": 8.718343451619148e-07,
+        "macs": 0.003906263038516045,
+        "pixel_error": 4.701225667091968e-08,
+        "quality": 8.225829559171949e-07,
+        "route_probabilities": 4.172325134277344e-07,
+        "utility": 8.231933074642761e-07
+      },
+      "scope": "Generator states/transitions use the hash-verified original NumPy core. Bank routing, terminal scores and finite integration are separately implemented; no fit_policy or confirmation evaluator is called.",
+      "value_absolute_tolerance": 2e-06
+    },
+    "independent_metric_arithmetic": {
+      "actual_fee_identity": 0.0,
+      "exact_fee_identity": 0.0,
+      "probability_mass": 4.76837158203125e-07,
+      "route_probability_cost": 0.0005987882614135742,
+      "saved_accuracy": 0.0,
+      "saved_joint_quality": 0.0,
+      "saved_pixel_score": 0.0
+    },
+    "independent_trace_arithmetic": {
+      "checked_paths": 22938,
+      "decision_rule": "Stored scores independently checked against fixed margin, legal actions and tie rule",
+      "ledger_integer_exact": true,
+      "token_invariant": "I and STOP preserve current token; T may resample"
+    },
+    "numerical_environments": {
+      "checker_numpy": "2.3.5",
+      "checker_python": "3.12.16",
+      "producer_numpy": "2.4.6",
+      "producer_python": "3.13.18"
+    },
+    "same_core_replay": {
+      "image_absolute_tolerance": 2e-06,
+      "maximum_image_error": 1.1920928955078125e-07,
+      "maximum_score_error": 8.124998585046228e-07,
+      "numeric_profile_basis": "Existing hia_gate/native_rollout.py 2e-6 cross-version profile; initial 2e-7 failure retained",
+      "original_score_absolute_tolerance": 2e-07,
+      "original_score_tolerance_exceeded_calls": 10,
+      "replayed_paths": 22938,
+      "route_token_action_and_integer_ledger_equal": true,
+      "scope": "Uses the identical hash-verified NumPy generator/rollout source; reproducibility evidence, not an independently implemented neural kernel",
+      "score_absolute_tolerance": 2e-06,
+      "score_calls": 18660,
+      "score_calls_below_recorded_decision_radius": 18660,
+      "strict_original_score_tolerance_passed": false,
+      "wall_times_compared": false
+    },
+    "summary_and_bootstrap": {
+      "common_image_indices_for_three_fixed_seeds": true,
+      "maximum_replicate_error": 0.0,
+      "replicates": 5000,
+      "seed_retraining_uncertainty_included": false,
+      "writer_cluster_interval": false
+    }
+  },
+  "frozen_protocol_sha256": "d2cde87cfedbc1f6449d4c45fb995cd669f5077b3595a6fe4793c54644f6f611",
+  "numpy_version": "2.3.5",
+  "pinned_v2_zip_sha256": "3db4507fb59dd7a48503292bdcaac281e757a93df0773073defab259a190acef",
+  "result": {
+    "all_modality_generalization_established": false,
+    "all_row_count": 3823,
+    "all_rows_including_duplicates_retained": true,
+    "benchmark": "UCI Optdigits; previously unused official tra partition",
+    "corruption_realizations_per_row": 1,
+    "generator_seed_count": 3,
+    "generator_updated": false,
+    "interpretation": "Report positive or negative confirmation without selecting a new head, route, corruption, subset or fallback from these outcomes.",
+    "interval_scope": "Paired image-row bootstrap for three fixed seeds. It does not model writer clusters, retraining uncertainty or new task distributions.",
+    "label_counts": [
+      376,
+      389,
+      380,
+      389,
+      387,
+      376,
+      377,
+      387,
+      380,
+      382
+    ],
+    "maximum_actual_macs": 14220,
+    "maximum_expected_probability_mass_error": 4.76837158203125e-07,
+    "mean_exact_differences": {
+      "accuracy": 0.005528918818064381,
+      "macs": -170.9442179034372,
+      "pixel_error": -0.0011958111063341509,
+      "quality": 0.006275910367281155,
+      "utility": 0.007130631456798342
+    },
+    "metadata_declares_writers_disjoint_from_old_partition": true,
+    "new_benchmark": false,
+    "paired_image_bootstrap_95": [
+      0.006478274156124233,
+      0.007825992985250024
+    ],
+    "per_row_writer_ids_available": false,
+    "policy_refitted": false,
+    "primary_mean_gap": 0.007130631456798342,
+    "primary_per_seed_gap": [
+      0.009682284050342188,
+      0.0058852706792923105,
+      0.0058243396407605275
+    ],
+    "protocol_sha256": "d2cde87cfedbc1f6449d4c45fb995cd669f5077b3595a6fe4793c54644f6f611",
+    "route_reselected": false,
+    "schema": "hepta.ndu.confirmation.official-optdigits-tra.results.v1",
+    "seeds": {
+      "1103": {
+        "actual": {
+          "dynamic": {
+            "accuracy": 0.6510593774522626,
+            "macs": 8775.669369605022,
+            "pixel_error": 0.055792957346450976,
+            "quality": 0.6181308281224711,
+            "routes": {
+              "I": 216,
+              "IT": 490,
+              "STOP": 1443,
+              "T": 1674,
+              "TI": 0
+            },
+            "total_wall_seconds": 4.799490948995299,
+            "utility": 0.5742524812744461
+          },
+          "static": {
+            "accuracy": 0.6523672508501177,
+            "macs": 8992.0,
+            "pixel_error": 0.05655690794970418,
+            "quality": 0.6187791723710327,
+            "routes": {
+              "I": 0,
+              "IT": 0,
+              "STOP": 0,
+              "T": 3823,
+              "TI": 0
+            },
+            "total_wall_seconds": 0.7462676619959439,
+            "utility": 0.5738191723710327
+          }
+        },
+        "actual_paired_difference": {
+          "accuracy": -0.0013078733978550876,
+          "macs": -216.33063039497776,
+          "pixel_error": -0.0007639506032531959,
+          "quality": -0.0006483442485616316,
+          "utility": 0.0004333089034132587
+        },
+        "exact": {
+          "dynamic": {
+            "accuracy": 0.6515410153940707,
+            "macs": 8787.226546806369,
+            "pixel_error": 0.055763004494878574,
+            "quality": 0.6186501856973914,
+            "routes": {
+              "I": 0.056977069790515054,
+              "IT": 0.13425413082457754,
+              "STOP": 0.3833239304481022,
+              "T": 0.42541751689547996,
+              "TI": 2.7351730403665094e-05
+            },
+            "utility": 0.5747140529633595
+          },
+          "static": {
+            "accuracy": 0.6430946750460612,
+            "macs": 8991.999807395207,
+            "pixel_error": 0.05655690766588387,
+            "quality": 0.6099917679499934,
+            "routes": {
+              "I": 0.0,
+              "IT": 0.0,
+              "STOP": 0.0,
+              "T": 0.9999999909415908,
+              "TI": 0.0
+            },
+            "utility": 0.5650317689130174
+          }
+        },
+        "exact_paired_difference": {
+          "accuracy": 0.008446340348009522,
+          "macs": -204.77326058883833,
+          "pixel_error": -0.0007939031710052992,
+          "quality": 0.008658417747397998,
+          "utility": 0.009682284050342188
+        },
+        "fixed_fallback_exact": {
+          "accuracy": 0.6515410153940707,
+          "macs": 8787.226546806369,
+          "pixel_error": 0.055763004494878574,
+          "quality": 0.6186501856973914,
+          "utility": 0.5747140529633595
+        },
+        "old_validation_fallback_dynamic": true,
+        "static_route": "T"
+      },
+      "2207": {
+        "actual": {
+          "dynamic": {
+            "accuracy": 0.6800941668846455,
+            "macs": 9027.51242479728,
+            "pixel_error": 0.05554085043579343,
+            "quality": 0.6456674843499076,
+            "routes": {
+              "I": 303,
+              "IT": 601,
+              "STOP": 1376,
+              "T": 1534,
+              "TI": 9
+            },
+            "total_wall_seconds": 4.154775059994563,
+            "utility": 0.6005299222259213
+          },
+          "static": {
+            "accuracy": 0.6811404656029296,
+            "macs": 8992.0,
+            "pixel_error": 0.05748253628169904,
+            "quality": 0.6450268272280442,
+            "routes": {
+              "I": 0,
+              "IT": 0,
+              "STOP": 0,
+              "T": 3823,
+              "TI": 0
+            },
+            "total_wall_seconds": 0.6735491620022458,
+            "utility": 0.600066827228044
+          }
+        },
+        "actual_paired_difference": {
+          "accuracy": -0.00104629871828407,
+          "macs": 35.51242479727962,
+          "pixel_error": -0.0019416858459056154,
+          "quality": 0.0006406571218635838,
+          "utility": 0.00046309499787718376
+        },
+        "exact": {
+          "dynamic": {
+            "accuracy": 0.6812588825730742,
+            "macs": 9042.445547995381,
+            "pixel_error": 0.055485549549467446,
+            "quality": 0.6468766629769951,
+            "routes": {
+              "I": 0.08044801541567438,
+              "IT": 0.1590688685815241,
+              "STOP": 0.35927124282095185,
+              "T": 0.39854646935902605,
+              "TI": 0.0026654030818774824
+            },
+            "utility": 0.6016644352370182
+          },
+          "static": {
+            "accuracy": 0.6765833600063131,
+            "macs": 8991.999810460535,
+            "pixel_error": 0.05748253566386646,
+            "quality": 0.6407391636100286,
+            "routes": {
+              "I": 0.0,
+              "IT": 0.0,
+              "STOP": 0.0,
+              "T": 0.9999999917835083,
+              "TI": 0.0
+            },
+            "utility": 0.595779164557726
+          }
+        },
+        "exact_paired_difference": {
+          "accuracy": 0.004675522566760927,
+          "macs": 50.44573753484563,
+          "pixel_error": -0.001996986114399017,
+          "quality": 0.006137499366966537,
+          "utility": 0.0058852706792923105
+        },
+        "fixed_fallback_exact": {
+          "accuracy": 0.6812588825730742,
+          "macs": 9042.445547995381,
+          "pixel_error": 0.055485549549467446,
+          "quality": 0.6468766629769951,
+          "utility": 0.6016644352370182
+        },
+        "old_validation_fallback_dynamic": true,
+        "static_route": "T"
+      },
+      "3301": {
+        "actual": {
+          "dynamic": {
+            "accuracy": 0.6905571540674863,
+            "macs": 8604.62882552969,
+            "pixel_error": 0.05345677186118422,
+            "quality": 0.6568913071468326,
+            "routes": {
+              "I": 179,
+              "IT": 381,
+              "STOP": 1459,
+              "T": 1804,
+              "TI": 0
+            },
+            "total_wall_seconds": 4.748378013000092,
+            "utility": 0.6138681630191841
+          },
+          "static": {
+            "accuracy": 0.6832330630394978,
+            "macs": 8992.0,
+            "pixel_error": 0.05425851869442138,
+            "quality": 0.6491896588896661,
+            "routes": {
+              "I": 0,
+              "IT": 0,
+              "STOP": 0,
+              "T": 3823,
+              "TI": 0
+            },
+            "total_wall_seconds": 0.7449961020049614,
+            "utility": 0.6042296588896661
+          }
+        },
+        "actual_paired_difference": {
+          "accuracy": 0.0073240910279884905,
+          "macs": -387.37117447031125,
+          "pixel_error": -0.0008017468332371548,
+          "quality": 0.007701648257166549,
+          "utility": 0.009638504129518109
+        },
+        "exact": {
+          "dynamic": {
+            "accuracy": 0.6892507719727049,
+            "macs": 8633.494671119119,
+            "pixel_error": 0.053461974559250273,
+            "quality": 0.6556105964648761,
+            "routes": {
+              "I": 0.047970416678124315,
+              "IT": 0.10129561928912113,
+              "STOP": 0.3760256199260996,
+              "T": 0.47464715359794507,
+              "TI": 6.11892549612204e-05
+            },
+            "utility": 0.6124431231092805
+          },
+          "static": {
+            "accuracy": 0.6857858784332823,
+            "macs": 8991.999801775439,
+            "pixel_error": 0.05425851859284841,
+            "quality": 0.6515787824773972,
+            "routes": {
+              "I": 0.0,
+              "IT": 0.0,
+              "STOP": 0.0,
+              "T": 0.9999999907233158,
+              "TI": 0.0
+            },
+            "utility": 0.60661878346852
+          }
+        },
+        "exact_paired_difference": {
+          "accuracy": 0.0034648935394226915,
+          "macs": -358.50513065631884,
+          "pixel_error": -0.000796544033598136,
+          "quality": 0.004031813987478933,
+          "utility": 0.0058243396407605275
+        },
+        "fixed_fallback_exact": {
+          "accuracy": 0.6892507719727049,
+          "macs": 8633.494671119119,
+          "pixel_error": 0.053461974559250273,
+          "quality": 0.6556105964648761,
+          "utility": 0.6124431231092805
+        },
+        "old_validation_fallback_dynamic": true,
+        "static_route": "T"
+      }
+    },
+    "writer_cluster_interval": false
+  },
+  "schema": "hepta.ndu.confirmation.audit.v1",
+  "scope": "Artifact correctness, independent arithmetic and explicitly shared-core reproducibility; no training or new model selection",
+  "status": "passed"
+}
