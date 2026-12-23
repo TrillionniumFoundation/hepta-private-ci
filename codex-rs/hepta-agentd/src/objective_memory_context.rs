@@ -232,13 +232,13 @@ impl AgentdCompiledMemoryContextV1 {
     }
 }
 
-fn owned_copy(value: &AgentdOwnedMemoryCandidatesV1) -> AgentdOwnedMemoryCandidatesV1 {
+pub(super) fn owned_copy(value: &AgentdOwnedMemoryCandidatesV1) -> AgentdOwnedMemoryCandidatesV1 {
     AgentdOwnedMemoryCandidatesV1 {
         source: value.source.clone(), query: value.query.clone(), response: value.response.clone(),
     }
 }
 
-fn same_context_payload(old: &ObjectiveMemoryCandidatesV1, current: &ObjectiveMemoryCandidatesV1) -> bool {
+pub(super) fn same_context_payload(old: &ObjectiveMemoryCandidatesV1, current: &ObjectiveMemoryCandidatesV1) -> bool {
     // These are actual complete observations from the same private source.
     // Only observation time and its two original transcript digests may differ;
     // all authoritative snapshot/read and full visible payload fields match.

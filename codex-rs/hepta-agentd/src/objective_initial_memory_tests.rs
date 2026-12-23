@@ -191,3 +191,6 @@ async fn published_memory_source_rechecks_actual_publication_across_sqlite_await
 
 #[path = "objective_memory_context_tests.rs"]
 mod context_payload;
+
+#[path = "objective_memory_rank_prediction_tests.rs"]
+mod rank_predictions;

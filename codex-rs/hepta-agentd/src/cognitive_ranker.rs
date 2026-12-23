@@ -29,6 +29,10 @@ use codex_hepta_types::StableId;
 
 use crate::CognitiveContextItem;
 
+#[path = "cognitive_rank_predictions.rs"]
+mod predictions;
+pub(crate) use predictions::CognitiveRankPredictionsV1;
+
 #[path = "cognitive_rank_evaluation.rs"]
 mod evaluation;
 pub use evaluation::CognitiveRankArtifactHoldoutProviderV1;
@@ -229,6 +233,7 @@ pub struct PinnedCognitiveRanker {
     body_generation: u64,
     policy_digest: Digest32,
     model: LoadedTabularOperatorV1,
+    model_pin: TabularPayloadPinV1,
     current: Arc<dyn CurrentCognitiveRegistry>,
     cache: Mutex<Option<RevalidatingCandidate>>,
     selection: Option<CurrentCognitiveSelectionV1>,
@@ -296,6 +301,7 @@ impl PinnedCognitiveRanker {
             body_generation,
             policy_digest: model_pin.payload_digest,
             model,
+            model_pin,
             current,
             cache: Mutex::new(Some(RevalidatingCandidate::new(candidate))),
             selection: None,

@@ -24,6 +24,10 @@ pub use context::AgentdMemoryContextAdmissionV1;
 pub use context::AgentdMemoryContextRevalidationV1;
 pub use context::AgentdSerializedMemoryContextV1;
 
+#[path = "objective_memory_rank_predictions.rs"]
+mod rank_predictions;
+pub use rank_predictions::AgentdMemoryRankPredictionsV1;
+
 /// Only the published Objective view constructs this original-owner capability.
 /// Keeping it cannot keep a daemon or writer alive, renew a deadline, choose a
 /// different publication, or resolve an ambient/latest run.
