@@ -76,6 +76,7 @@ impl Error for NativeAbiError {}
     feature = "native-observation-admission",
     feature = "artifact-registry-decision",
     feature = "prompt-lifecycle-revision",
+    feature = "prompt-portfolio-step",
     feature = "agent-run-deadline",
     feature = "agent-run-transition",
     feature = "wire-negotiation",
@@ -280,6 +281,11 @@ pub use agent_run_deadline::agent_run_deadline;
 mod prompt_lifecycle_revision;
 #[cfg(feature = "prompt-lifecycle-revision")]
 pub use prompt_lifecycle_revision::prompt_lifecycle_revision;
+
+#[cfg(feature = "prompt-portfolio-step")]
+mod prompt_portfolio_step;
+#[cfg(feature = "prompt-portfolio-step")]
+pub use prompt_portfolio_step::prompt_portfolio_step;
 
 #[cfg(feature = "agent-run-transition")]
 mod agent_run_transition;

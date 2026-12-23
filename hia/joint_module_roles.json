@@ -3203,6 +3203,54 @@
       "source_sha256": "a73901a9c85f4b70ace7d6a0c783d3d8bc4dbb9db0833c799abf87921e088adb",
       "authored_from_revision": "c9aecced79779485e57883d3e967137e7a887612",
       "abi_contract": "hia/intuition_admission.buffer_contract.json"
+    },
+    {
+      "module": "prompt_portfolio_step",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/prompt_portfolio_step.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "With hia-native selected, the existing optimize owner delegates only each bounded numeric portfolio step through the private typed adapter and borrowed-buffer HIA bridge. The original Rust owner retains complete request validation, candidate and factor identities, BTreeSet graph membership, decision ordering, receipt construction and real digests. The HIA step preserves admission, legality, nonpositive gain, graph conflict, graph substitute, selection limit and budget priority, exact Q32 checked gain addition and marginal excluded gain. The typed adapter checks the complete 152-byte reply, all 104 echoed input bytes, status and state postconditions before caller-owned state changes. Original arithmetic overflow remains Arithmetic; transport or malformed replies become NativeBoundary without fallback. The default branch retains the original selection loop. This pure computation adds no writer, authority, default activation or product qualification.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-prompt-optimizer",
+          "path": "codex-rs/hepta-prompt-optimizer",
+          "link_feature": "prompt-portfolio-step"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-prompt-optimizer",
+              "path": "codex-rs/hepta-prompt-optimizer"
+            }
+          ],
+          "link_feature": "prompt-portfolio-step"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-prompt-optimizer",
+              "path": "codex-rs/hepta-prompt-optimizer"
+            }
+          ],
+          "link_feature": "prompt-portfolio-step"
+        }
+      ],
+      "raw_abi_gate": "test_prompt_portfolio_step_abi.py",
+      "source_revision": null,
+      "source_origin": "New numeric HIA step derived from the complete frozen original Rust loop. Development observations do not transfer qualification to this integrated source.",
+      "source_git_blob": "8cb988466800ea480ddd9b7dbc77f0bc87ff86b0",
+      "source_sha256": "1f30b50b73a88e79bcbde46286c6cb4eee1bc207c12d7995a4793e23acca2925",
+      "authored_from_revision": "9e8de9afcedf22bb1007bb6a8d541fbcb2c0a987",
+      "abi_contract": "hia/prompt_portfolio_step.buffer_contract.json"
     }
   ],
   "platform_components": [
