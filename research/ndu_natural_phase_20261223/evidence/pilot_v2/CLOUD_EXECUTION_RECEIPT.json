@@ -1,0 +1,142 @@
+{
+  "actual_rlimits": {
+    "AS": [
+      17179869184,
+      17179869184
+    ],
+    "CORE": [
+      0,
+      0
+    ],
+    "CPU": [
+      550,
+      560
+    ],
+    "FSIZE": [
+      4194304,
+      4194304
+    ],
+    "NOFILE": [
+      64,
+      64
+    ]
+  },
+  "actual_tree_count": 8,
+  "affinity_cpu_count": 1,
+  "arm": "phase_trainable",
+  "cgroup_enforced": false,
+  "claim_scope": "One train-only non-updating eight-context pilot; no formal training or population improvement claim.",
+  "cloud_execution_stopped": true,
+  "derived_from_exact_private_originals": true,
+  "effects": {
+    "allocate": {
+      "at": "2026-12-23T12:31:46.740953+00:00",
+      "status": "confirmed"
+    },
+    "bind": {
+      "at": "2026-12-23T12:31:58.780707+00:00",
+      "status": "confirmed"
+    },
+    "release": {
+      "at": "2026-12-23T12:43:49.665150+00:00",
+      "status": "confirmed"
+    },
+    "run": {
+      "at": "2026-12-23T12:32:16.502378+00:00",
+      "status": "confirmed"
+    },
+    "submit_local": {
+      "at": "2026-12-23T12:32:15.621856+00:00",
+      "status": "confirmed"
+    }
+  },
+  "encoder_forward_calls": 0,
+  "evaluation_payload_reads": 0,
+  "independent_scientific_audit": {
+    "bytes": 52628,
+    "passed": true,
+    "sha256": "d779ca77d079d1bfd5959fe65a3101500bb0c025f24b7fbda7a4c148b34fabf5",
+    "source_manifest_sha256": "b86afcde5c42a76e519301ecbeb2fc80dcb0b43551a4390d65de9bd967e75665"
+  },
+  "initial_base_sha256": "d82b85c59d506f2f0005e37623a6cafdbea65ffe3b343338f58f3d9465c9a348",
+  "initial_full_phase_sha256": "a20597953b27e4a501612dcc1d159ef64d82b5b0d37b9b352a14ff3d73bc134d",
+  "kernel_submit_attempts": 1,
+  "mode": "pilot",
+  "native_child_finished_unix_seconds": 1798029283.2766764,
+  "native_child_started_unix_seconds": 1798029255.593114,
+  "native_child_supervisor_interval_seconds": 27.683562517166138,
+  "native_compute_succeeded": true,
+  "native_exit_code": 0,
+  "native_job_state": "succeeded",
+  "neural_or_autograd_or_clone_execution_independently_replayed": false,
+  "nice": 15,
+  "omitted_private_fields": [
+    "account alias and identity hash",
+    "endpoint, kernel and session identities",
+    "private filesystem paths",
+    "private original scientific arrays and per-context results"
+  ],
+  "optimizer_updates": 0,
+  "owned_runtime_and_kernel": true,
+  "packing_seconds": 0.288319773000012,
+  "pilot_timings": {
+    "actual_eight_context_batch_seconds": 8.470108256000003,
+    "clone_roundtrip_seconds": 0.929298689999996,
+    "complete_gradient_write_seconds": 0.036321905000022525,
+    "full_soft_forward_vjp_seconds": 2.112098860999936,
+    "measured_repetitions": 1
+  },
+  "private_originals": {
+    "NATIVE_TERMINAL.extracted.json": {
+      "bytes": 2341,
+      "sha256": "6b257522ef2bb26e094196c186b2f391936f8c09a9f55e999abde1d678cc0ee8"
+    },
+    "PLAN_NATIVE.stdout.original.json": {
+      "bytes": 4170,
+      "sha256": "c1bb6c25f3330720d1cd0ffe6013dcdcd6786f8dd85098e65dc163e90e1445c1"
+    },
+    "collect_native.stdout.original.json": {
+      "bytes": 28725,
+      "sha256": "bb9eeb65b6b49142d7822fe1253cfda46f077d97b420f9b64762b75028bde85f"
+    },
+    "execute_native.stdout.original.json": {
+      "bytes": 18147,
+      "sha256": "d8c7ff1dd904779311ff288264e53e45ae0550d328ae9463dadee73a568e47f8"
+    }
+  },
+  "process_CPU_scope": "Cumulative RUSAGE_SELF at report capture; no process-entry baseline subtraction. Not scientific-region CPU time.",
+  "process_CPU_seconds": 20.786155,
+  "provider": "colab",
+  "recorded_parameter_words_before_after_equal": true,
+  "request_id": "hcsn-natural-phase-pilot-54bd-c9fd2571-v1",
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 100663296,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 4194304
+    },
+    "name": "private-ml-cpu600-as16g-art96m-v1",
+    "schema": "hepta-colab-resource-private-v1",
+    "sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625"
+  },
+  "router_state": "COLLECTED",
+  "runtime_submit_attempts": 1,
+  "schema": "natural-pilot-public-execution-v2",
+  "scientific_RSS_high_water_bytes": 483332096,
+  "scientific_submit_attempts": 1,
+  "source": {
+    "build_receipt_sha256": "b5bd49ef136451bf12ff0cdcba9b42bde3fcfe081583bce3644651aa80fe2d07",
+    "config_sha256": "6dd668c22b4d105528c983201bea96e6b860884289432c1c4a5ba266840fb5fc",
+    "core_snapshot_sha256": "cae065951c9e915448a5077bee0fd6491c6d45ccbf73d6da6e1ddb9327d55a64",
+    "embedded_source_bytes": 238527,
+    "embedded_source_files": 29,
+    "entry_bytes": 94355,
+    "entry_sha256": "dd4464dce0e23934253f836b6c440f0c72b354977d8f86b9b0424b3c9c155891",
+    "private_input_manifest_sha256": "0eec44697cf6b571a3c6cd751e93788affe9bceb1f4323e793a4f09494a0f705",
+    "root_GO_commit": "d78a1744061c17ed4a20ffbaae21f3d04f6dd3bb",
+    "transport_manifest_sha256": "71675f0a7201183683231f1e13a6e64343e947bfe3764d2860843f17fd784ecb"
+  },
+  "whole_scientific_seconds": 26.06097217699994,
+  "whole_source_seconds": 26.377336587999935
+}
