@@ -46,3 +46,6 @@ LP 和固定配置 Adam 共享参数域和目标，但不是 compute-matched。�
 该精确结论由独立程序从父body与保存特征重新推导方向，未读取LP数值解/缓存概率，精确验证正依赖和秩。r2目录保存完整固定输入、源、精确系数与独立核验入口；独立核验不运行LP、模型或确认数据。环境被重建后，未完整取回的v1数学工件不冒称已恢复；r2在ROG以新冻结源追加1次LP并重新精确验证，v1仅保留已有持久历史记录。
 
 CCF固定官方代码和独立NumPy数学资格见Runtime PR558的 `experiments/weight/ccf_core_math_20261222_7b12/`。这不是官方Torch路径或真实Pocket4质量复现；实际masked adapter还需要绑定层输入统计与显式参数桥接。
+
+
+完整中文整合报告：[Hepta_Weight_Space_Research_20261222_7b12_ZH.md](Hepta_Weight_Space_Research_20261222_7b12_ZH.md)。它将Pocket4实际模型、最新论文复核、12臂实验、完整union/精确实数证明、HIA功能与资源诊断分开说明，包含固定提交及真实未闭合事项。
