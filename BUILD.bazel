@@ -104,3 +104,10 @@ exports_files(
     ["tools/hepta_encode_paired_plan_inputs.py"],
     visibility = ["//codex-rs/hepta-intelligence-eval:__pkg__"],
 )
+
+# Target identity expected by the generated hepta-control-core Cargo spoke.
+alias(
+    name = "hepta-control-core",
+    actual = "//apps/hepta-control-ui/rust/core",
+    visibility = ["//visibility:public"],
+)

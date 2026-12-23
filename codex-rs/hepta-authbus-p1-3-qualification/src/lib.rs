@@ -10,6 +10,8 @@ use std::collections::BTreeSet;
 use std::error::Error as StdError;
 use std::fmt;
 
+use codex_hepta_authbus::AuthBusSignature;
+use codex_hepta_authbus::AuthBusVerifyingKey;
 use codex_hepta_authbus::Error as AuthBusError;
 use codex_hepta_authbus::IssuerRegistration;
 use codex_hepta_authbus::PreverifiedAuthEnvelope;
@@ -94,13 +96,13 @@ pub fn qualify() -> Result<QualificationReceipt, Error> {
         expires_at_ms: 10_000,
     };
     let message = SignedMessage {
-        signature: signing_key.sign(&claims.signing_bytes()).to_bytes(),
+        signature: AuthBusSignature::Ed25519(signing_key.sign(&claims.signing_bytes()).to_bytes()),
         claims,
     };
     let active = IssuerRegistration {
         issuer_id: issuer_id.clone(),
         key_epoch,
-        verifying_key: signing_key.verifying_key(),
+        verifying_key: AuthBusVerifyingKey::Ed25519(signing_key.verifying_key()),
         revoked: false,
     };
 
@@ -133,7 +135,7 @@ pub fn qualify() -> Result<QualificationReceipt, Error> {
     let revoked = IssuerRegistration {
         issuer_id: issuer_id.clone(),
         key_epoch,
-        verifying_key: signing_key.verifying_key(),
+        verifying_key: AuthBusVerifyingKey::Ed25519(signing_key.verifying_key()),
         revoked: true,
     };
     cases.push(execute_authenticate_case(

@@ -80,13 +80,13 @@ fn unexpected_success_fails_qualification() -> Result<(), Error> {
         expires_at_ms: 10_000,
     };
     let message = SignedMessage {
-        signature: signing_key.sign(&claims.signing_bytes()).to_bytes(),
+        signature: AuthBusSignature::Ed25519(signing_key.sign(&claims.signing_bytes()).to_bytes()),
         claims,
     };
     let issuer = IssuerRegistration {
         issuer_id,
         key_epoch,
-        verifying_key: signing_key.verifying_key(),
+        verifying_key: AuthBusVerifyingKey::Ed25519(signing_key.verifying_key()),
         revoked: false,
     };
     assert_eq!(

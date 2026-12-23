@@ -7,6 +7,7 @@ use crate::tasks::SessionTask;
 use crate::tasks::SessionTaskResult;
 use codex_protocol::protocol::AgentStatus;
 use codex_protocol::protocol::Submission;
+use futures::FutureExt;
 use std::pin::Pin;
 use std::task::Poll;
 use tokio::sync::Notify;
@@ -91,13 +92,17 @@ impl ReviewFixture {
                 .model_info
                 .node_repl_auto_review_required,
         );
+        let terminal_publications = session.terminal_publications.clone();
         let review_session = Arc::new(GuardianReviewSession {
             session,
             io: SessionIo {
                 tx_sub,
                 rx_event,
+                terminal_publications,
+                event_delivery: Default::default(),
                 agent_status,
-                session_loop_termination: crate::session::completed_session_loop_termination(),
+                // The fixture drives submissions directly; its live task is not a stopped loop.
+                session_loop_termination: std::future::pending::<()>().boxed().shared(),
             },
             cancel_token: CancellationToken::new(),
             reuse_key,
@@ -325,10 +330,11 @@ async fn cancel_after_turn_complete_does_not_reuse_or_retire_finish_owner() {
     let (outcome, _) = review.await;
     assert!(matches!(outcome, GuardianReviewSessionOutcome::Aborted));
     assert!(fixture.manager.state.lock().await.trunk.is_none());
-    let state = fixture.review_session.state.lock().await;
-    assert_eq!(state.prior_review_count, 0);
-    assert!(state.last_committed_fork_snapshot.is_none());
-    drop(state);
+    {
+        let state = fixture.review_session.state.lock().await;
+        assert_eq!(state.prior_review_count, 0);
+        assert!(state.last_committed_fork_snapshot.is_none());
+    }
     fixture.release_finish_owner(&turn_id).await;
 }
 

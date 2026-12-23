@@ -765,6 +765,13 @@ http_file(
 
 use_repo(crate, "crates")
 
+# Keep this local path dependency in the main repository: its Rust modules
+# include the shared UI sources outside the app Cargo crate directory.
+override_repo(
+    crate,
+    **{"crates__hepta-control-core-0.1.0": "codex"}
+)
+
 bazel_dep(name = "libcap", version = "2.27.bcr.1")
 
 rbe_platform_repository = use_repo_rule("//:rbe.bzl", "rbe_platform_repository")

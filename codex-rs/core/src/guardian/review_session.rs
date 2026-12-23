@@ -1545,6 +1545,18 @@ async fn interrupt_and_drain_turn(
     review_session: &GuardianReviewSession,
     expected_turn_id: &str,
 ) -> anyhow::Result<()> {
+    // Public event delivery may retain TurnComplete while this exact owner
+    // finishes cleanup. Cancellation cannot interrupt or drain that owner.
+    if review_session
+        .session
+        .pending_normal_turn_finish_completion(expected_turn_id)
+        .is_some()
+    {
+        return Err(anyhow!(
+            "guardian review normal finish owner is still pending"
+        ));
+    }
+
     let _ = review_session.io.submit(Op::Interrupt).await;
 
     tokio::time::timeout(GUARDIAN_INTERRUPT_DRAIN_TIMEOUT, async {
@@ -2082,6 +2094,46 @@ mod tests {
                 BUNDLED_GUARDIAN_POLICY_TEMPLATE,
             ))
         );
+    }
+
+    #[tokio::test(flavor = "current_thread")]
+    async fn run_before_review_deadline_rejects_ready_result_after_deadline() {
+        let mut polled = false;
+        let outcome = run_before_review_deadline(
+            tokio::time::Instant::now() - Duration::from_secs(1),
+            /*external_cancel*/ None,
+            async {
+                polled = true;
+            },
+        )
+        .await;
+
+        assert!(matches!(
+            outcome,
+            Err(GuardianReviewSessionOutcome::TimedOut)
+        ));
+        assert!(!polled, "expired review work must not be polled");
+    }
+
+    #[tokio::test(flavor = "current_thread")]
+    async fn run_before_review_deadline_aborts_before_polling_ready_result() {
+        let cancel_token = CancellationToken::new();
+        cancel_token.cancel();
+        let mut polled = false;
+        let outcome = run_before_review_deadline(
+            tokio::time::Instant::now() + Duration::from_secs(60),
+            Some(&cancel_token),
+            async {
+                polled = true;
+            },
+        )
+        .await;
+
+        assert!(matches!(
+            outcome,
+            Err(GuardianReviewSessionOutcome::Aborted)
+        ));
+        assert!(!polled, "cancelled review work must not be polled");
     }
 
     #[tokio::test(flavor = "current_thread")]
