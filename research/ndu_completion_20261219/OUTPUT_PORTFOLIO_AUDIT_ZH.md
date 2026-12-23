@@ -1,8 +1,8 @@
 # Hepta：以 NDU 控制联合输出过程的全仓审计与研究交付
 
-**本轮审计起始标识：2026-12-20；整合版本：V5.6，更新于2026-12-22（America/New_York）。** 当前进展以[研究状态V5.6](CURRENT_RESEARCH_STATUS_20261220_ZH.md)和第十五节为准。第一至十四节保留固定历史协议、负结果及当时未完成项；不同目标、数据、费用和运行不混合。
+**本轮审计起始标识：2026-12-20；整合版本：V5.7，更新于2026-12-22（America/New_York）。** 当前进展以[研究状态V5.7](CURRENT_RESEARCH_STATUS_20261220_ZH.md)和第十六节为准。第一至十五节保留固定历史协议、负结果和当时状态；不同目标、数据、费用与运行不混合。
 
-**当前判断：encoder初始化、联合生成状态与全局NDU控制已形成可执行的有限实现。** 共享参数完整链、全局CE及保正支持采样取得有限资格；MNIST全部10,000输入的固定编辑平均CE上升但平均质量略降，旧q缺失和c_accept=0保留。Colab完整骨干首错已定位官方虚拟模块来源映射，18项有限绑定测试通过；完整checkpoint、真实四自然模态联合训练及生产采用仍有实质缺口。
+**当前判断：encoder 初始化、联合生成状态和全局 NDU 控制已有可执行的有限实现。** 新 P*／q+ 全部 30,000 输入完整评分已完成，固定编辑平均 CE 上升而平均质量略降；冻结 shared actor 的解析曲率界与 MP1 恢复源码已推。云端实际别名绑定通过后遇到新 HTTP 404，完整 checkpoint、四自然模态训练／推理和生产采用仍有实质缺口。
 
 ## 一、主要结论与本轮实质结果
 
@@ -1466,3 +1466,58 @@ V3角色观察器仅build、未分配。no-site科学worker采用-I -S -B与新p
 固定3f/5ec CI保存cancelled/queued/skipped；5ec cargo-deny内部step failure的具体日志仍不可得，根因未知。architecture required因上游cancelled未满足success失败；未放宽门、修改依赖或宣布merge，后继head需自身真实required终态。
 下一验收按实质问题推进：共享θ完整链与可信L/ε/完成域；q+在实际模型同历史核下的支持/误差/完整成本；真实backbone/codec输出；owner执行确认、HIA采用与回滚；同任务、信息、总预算和风险定义的未曝光评价。已观察MNIST不能再充作后继调参的未曝光数据。
 Git固定来源与ROG原件保留，Library配额失败不写成已保存；没有automations、空等研究计时或“全部阻碍/20小时完成”声明。有限数学、保存值复核、真实模型与生产发布仍分别验收。
+
+## 十六、V5.7：完整路径评分、共享 actor 曲率与恢复代码
+
+本节接续 V5.6，第一至十五节保留原协议和当时结果。科学运行、保存字节检查、数学推导、待执行源码与运行状态分别验收。
+
+### 16.1 新 P*／q+ 完整覆盖三种子的全部 10,000 输入
+
+固定源码 782698d0 后，H 1a2a302f616-d253-132f5 实际退出 0，无超时，stdout 5,071 字节、stderr 0 字节、双 EOF，完整、持久和终态发布均确认。它读取既有 MNIST 保存 forward，以原固定 c=−10/−8/−8 与 0 比较，0 模型 forward／优化器／RNG。这是已观察数据上的新概率律事后评分，不是新 holdout、重训或已部署路径。[实际结果](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/1149d07bd53afb8066e9b2c488464fc2b6b488a4/research/ndu_completion_20261219/mnist_positive_support_full_path_20261222/v2/results)
+
+939 批全部先保存 P*，随后保存 q+；两律各覆盖 60,000 个 arm×input，共 120,000 份律／指标检查。原账本记录 19,200,000 个 P* 精确叶和同数 q+／P* 精确路径对；两律各访问 7,830,000 逻辑节点。实际编译尝试与返回均为 7,345,950，另有 484,050 单输入内缓存命中，slot 比值／整数除法／边界计数各 26,447,850 次。固定路径树用 25/Q 界，一般四接口的 26/Q 保留自身条件。
+
+| seed | 新 q+ 平均 ΔCE5 | 平均 ΔG | 平均 Δ逻辑 MAC | 严格负 ΔCE 数 |
+|---|---:|---:|---:|---:|
+| 7103 | +0.0002492349823832878 | −0.000002343929102957976 | −11.600606654564944 | 0 |
+| 8207 | +0.00024170605244378015 | −0.0000016220114955239627 | −9.558960309169313 | 0 |
+| 9301 | +0.0002940944194936483 | −0.0000023041096907083977 | −13.123619961413523 | 1 |
+| 同输入先平均三 seed | +0.00026167848477357225 | −0.0000020900167630632562 | −11.427728975049265 | 0 |
+
+P* pooled ΔCE5 为 +0.00026167848477355794。G 是期望任务质量；CE 先按每输入完整叶律计算，pooled 再平均种子指标。q+ pooled 仍有 8,219 条质量下降和 26 条净回报下降。9301 输入 2003276 保留 q+ ΔCE5=−1.7059792467577495e−10，P* 同样为负，不按量级删除或直接判成舍入。旧 7103 edited q52 的 96 条缺失、null、原 c_accept=0 保留。[全部类别表和负项原记录](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/d1deb0717bc9e3c4a81db98df93e746d06a09346/research/ndu_completion_20261219/mnist_positive_support_full_path_20261222/v2/results_byte_audit)
+
+主窗口实际 625.995944004 s wall／612.458434525 s CPU；编译窗口 74.757166752 s／75.427136668 s。重叠窗口不相加，也不是模型吞吐。解码 939 份批 NPZ 加 1 份 targets，共 12,210 数组成员、548,720,000 解码数组字节，读入 NPZ 1,019,210,477 字节。原 960 件导出共 1,022,620,103 字节前后身份一致；期望路径 MAC 不能替换实际评价工作。
+
+独立字节作业 1a2a3191771-d253-134fc 实际退出 0，711/0 字节双 EOF，核 60,000 行覆盖、939 对自然批及 1,889 件／179,254,191 字节输出的前后身份，没有解码数组或重算科学量。四卷无损归档共 174,733,674 字节，逐卷回读全部成员后保存在 ROG；Git 保存四张完整表、原清单、分卷索引和负项，小发布组不冒充完整四卷。
+
+另一固定故障测试实际退出 0：1 个合成场景、15 检查、939 批。首次 q+ 调用被强制抛错后不再调用，全部 P* 批次仍保存，1,878 个数组实际回读。数学内核为桩，不算另一遍 MNIST。[故障结果及独立静态审查](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/40eaeb58c7c3d2798f3e7c664f1cf5a962440a1f/research/ndu_completion_20261219/mnist_positive_support_full_path_20261222/v2/failure_control_results)
+
+### 16.2 共享 actor 曲率和单步参数提案
+
+对完整有限公开生成树，固定 physical kernel、净回报、合法集合和特征，由共享参数控制 log-linear softmax。路径 score 为 S、路径条件特征协方差和为 C，在指数倾斜路径律下有 \(\nabla CE=-E_{\widetilde P}S/\gamma\) 和 \(\nabla^2 CE=(E_{\widetilde P}C-\operatorname{Cov}_{\widetilde P}S)/\gamma\)。固定 \(G\succ0\)，令 \(D_h=\max_{a,b}\|\phi_{h,a}-\phi_{h,b}\|_{G^{-1}}\)、\(B=\max_{\text{path}}\sum_hD_h\)、\(A=\max_{\text{path}}\sum_hD_h^2\)，则 \(-B^2G/\gamma\preceq\nabla^2 CE\preceq AG/(4\gamma)\)。多输入可取平均 \(B_x^2/\gamma\) 为 L。[完整推导与独立复核](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/5b16f2407dbe0186713f712c55db19ad783c5c78/research/ndu_completion_20261219/actor_vector_curvature_20261222/v1)
+
+结合梯度误差，实际存入权重的步长满足 \(\Delta J\ge\hat g^\top s-\varepsilon\|s\|_G-L\|s\|_G^2/2\)；量化或裁剪后须代入实际步长。若另要求有界质量 T 不下降，可取 \(K=\Delta T(B^2+A/4)/2\) 加入相应质量下界约束，可行集合可能只有零步。共享 logistic 两历史有严格局部极小反例，不能据此宣称全局凹或全局最优。上述 L 属于冻结 actor 子族；encoder、reset、可变 physical kernel 与一般递归 NDU 仍需自己的完整链。
+
+scalar-c 数学核和模型接口已发布：160-bit 向外 dyadic 区间、48 项 exp／128 项 log、解析方向与唯一向零舍入步长，以及独立 31 例／71 检查边界资格源码。目前只有 SOURCE ONLY／AST，完整数值提案尚未产生。参考律以 c=0 精确 P* 为锚，post-T odds 按 \(e^c\) 倾斜；后继须逐位重放 baseline，扣除实际 F64 程序漂移和两个 q+ 端点偏差。重放、额外 logits、编译和区间运算均计费，有限差分不冒充严格误差界。[已发布源](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/23405e224520bbb87481b7774009e3f0ac29359b/research/ndu_completion_20261219/state_flag_single_step_proposal_20261222/v1/source)
+
+### 16.3 云端实际首错推进，失败观测缺口已修复
+
+alias provider 915840fb-9b7a-4cc9-a2a6-b11800dabeb7 已 failed/1 且进程组 stopped；实际 torch.ops／torch.classes 来源绑定均通过。新首错是 google/__init__.py 对应发行包检查期间的 HTTP 404。旧日志在成功响应后才追加，未保存失败 owner 名称、版本和 URL，三者仍未知，不能猜作某个 Google 发行包。[19 件公开失败原件](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/9024377479cfea9bdea8bbc0f09e76185a5c2891/research/ndu_completion_20261219/omni_full_checkpoint_text_nosite_alias_20261222/results_failure_v1)
+
+116 个成功响应 body 共 2,554,082,265 字节：58 个 wheel 为 2,552,057,951 字节，58 个元数据／索引为 2,024,314 字节；另有官方 Torch wire 554,620,639 字节。404 不在成功清单内，116 不是全部尝试数。worker 171.200463198 s、owned wait 174.292384171 s 与外层窗口重叠。imports closure 未通过，ABI／checkpoint／文本未到；模型调用字段仍 null，pre-ready 自有计数 0，已有 3 次 RapidFuzz native 检查。
+
+补丁在 open 前记录尝试和失败 URL，并在每个 namespace owner 检查前记录名称／版本；原官方来源与加载闭包门保留。实际六个离线用例全部通过，H 1a2a31b4d95-d253-1353a 退出 0，78/0 字节双 EOF，四次合成 opener，0 网络／provider／模型。这验证失败记录，尚不构成完整云端模型成功。[源码](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/972306a4ff3166433c8c30ba1cdc56ed3a4446ee/research/ndu_completion_20261219/omni_distribution_failure_observer_20261222/v1) · [六项实际结果](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/8e1271cc5a5bdc5c50c5bea620a9f832b2e43d6a/research/ndu_completion_20261219/omni_distribution_failure_observer_20261222/v1/results)
+
+原 metadata 任务仍 UNKNOWN，已请求取消但 stopped 未确认；allocation release 与后续官方 reconcile 均返回 FIXED_RUNTIME_NOT_FOUND。只读 inventory 观察到一个 NONE 加速器分配和可申请 T4 规格；资格不是分配或预留。原不确定操作未换 key 重提，终态未改写。四自然模态、codec 和原生视频仍有独立工作出口。[实际只读控制结果](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/40c9b2e73043fdc995053460e8e4bfe900768c9a/research/ndu_completion_20261219/omni_full_checkpoint_text_nosite_alias_20261222/control_reconciliation_v2/READONLY_RESULTS.json)
+
+### 16.4 MP1 注册成本恢复源码与真实测试出口
+
+新代码分解 initial／acknowledged／reserved／uncertain／remaining 注册成本，UNKNOWN 幂等保留，并让 checkpoint 绑定 Config、Snapshot、输出和未知状态。restore 只进入新 owner，先核外部可信 pin 与结构再恢复，失败不部分写入。六个 Rust 文件已推，rustfmt 实际退出 0；新增恢复、篡改、成本守恒和 UNKNOWN 测试仍未实际运行。[固定源码](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/71c95bc89fb6d69015108a45bd06ef07e6d09f7d/codex-rs/hepta-ndu) · [执行前协议](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/ee433b0ca02bc76e8c8ecf04806884b599bb7e29/research/ndu_completion_20261219/mp1_registered_cost_recovery_20261222/v2/pre_execution)
+
+这仍是注册 MAC 协议账本，ACK 不自动成为真实执行费用凭据，digest 也不授予恢复权限。真实 owner、operation ID、持久化、采用／回滚仍须接线。main 接口增量读取 31 件／455,238 字节，其中 28 件全文、3 件明确部分读取；源码存在不等于进入 Agentd 编译路径。
+
+正在补齐固定 Cargo workspace、path 依赖、include 和运行时 fixture 闭包，执行 just test -p codex-hepta-ndu --locked --offline；不裁剪目标，也不把测试依赖闭包称为完整仓库 checkout。下载中断属于准备失败，不是 Rust 测试结果。
+
+### 16.5 当前工程门
+
+固定 head 8e1271cc 的实际工作流读取为 architecture pending、v8-canary in_progress、blocking-ci queued，尚非全部 required success；后继提交须有自身结果。原 cargo-deny 日志不可得的根因未猜测，PR8660 未合并。下一出口是唯一 scalar-c 严格提案、完整 MP1 测试、精确云端发行包定位及 checkpoint→READY→真实输出，再接 HIA／真实执行 owner、完整费用和未曝光评价。完成的证明、源码和结果持续推送，尚未完成的目标保留实际状态。
