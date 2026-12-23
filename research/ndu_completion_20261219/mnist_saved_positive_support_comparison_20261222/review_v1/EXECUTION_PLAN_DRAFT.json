@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.mnist.positive-saved-comparison.execution-draft.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "late_bound": [
+    "publication commit",
+    "publication receipt bytes/SHA",
+    "request SHA (freeze SHA filled after metadata seal)"
+  ],
+  "tool": "h.process_start",
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/hepta-ndu-coupled-282018167c22/runtime_v2/venv/bin/python",
+    "args": [
+      "-I",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/.cache/ndu-mnist-positive-support-comparison-282018167c22-v1/cache_v1",
+      "/home/qian-qi/.cache/ndu-mnist-positive-support-comparison-282018167c22-v1/source_v1/compare_saved.py",
+      "--request",
+      "/home/qian-qi/.cache/ndu-mnist-positive-support-comparison-282018167c22-v1/transport_v1/REQUEST.json",
+      "--request-sha256",
+      "PENDING_FIXED_REQUEST_SHA256"
+    ],
+    "idempotency_key": "ndu-mnist-positive-support-saved-282018167c22-comparison-v1",
+    "timeout_seconds": 120,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 10
+  },
+  "no_scientific_execution_during_preparation": true
+}
