@@ -50,6 +50,8 @@ pub use initial_memory::AgentdOwnedMemoryCandidatesV1;
 pub use initial_memory::AgentdSerializedMemoryContextV1;
 #[path = "objective_memory_dispatch.rs"]
 mod memory_dispatch;
+#[path = "state_objective_recovery.rs"]
+mod objective_recovery;
 #[path = "state_objective_submit.rs"]
 mod objective_submit;
 pub use memory_dispatch::AgentdObjectiveMemoryTurnInputV1;

@@ -432,6 +432,28 @@ impl DurableRunStartJournal {
             }))
     }
 
+    /// Observe the immutable receipt for an existing successful publication.
+    /// This is a read: no append, predecessor mutation, new signature, or retry
+    /// authorization occurs. Its disposition therefore denotes existing data.
+    pub fn publication_receipt(
+        &self,
+        run_id: &StableId,
+    ) -> Result<Option<RunStartAppendReceipt>, RunStartStoreError> {
+        if self.poisoned {
+            return Err(RunStartStoreError::Poisoned);
+        }
+        Ok(self.by_run.get(run_id).and_then(|index| self.records.get(*index))
+            .and_then(|value| match &value.record {
+                StoredRunStartRecord::Run(_) => Some(RunStartAppendReceipt {
+                    disposition: RunStartAppendDisposition::IdempotentReplay,
+                    sequence: value.sequence,
+                    record_digest: value.record_digest,
+                    chain_digest: value.chain_digest,
+                }),
+                StoredRunStartRecord::Conflict(_) => None,
+            }))
+    }
+
     pub fn get_conflict(
         &self,
         run_id: &StableId,

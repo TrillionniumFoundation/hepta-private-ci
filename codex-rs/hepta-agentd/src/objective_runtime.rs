@@ -112,6 +112,14 @@ impl ObjectiveRuntimeHost {
         current_generation: u64,
         now_ms: u64,
     ) -> Result<(), AgentdError> {
+        // Historical possible dispatch is projected before live admission or
+        // new-generation checks. This read-only recovery never queues a turn.
+        {
+            let state = self.state.lock().map_err(|_| {
+                AgentdError::Protocol("objective runtime mutex is poisoned".to_string())
+            })?;
+            agentd.recover_canonical_prompt_runs(&state.journal)?;
+        }
         // Startup attaches the durable service before App Server readiness.
         // Runtime projection is deferred until the daemon owner admits runs.
         if !agentd.automation_admission_ready()? {
@@ -140,9 +148,9 @@ impl ObjectiveRuntimeHost {
                     || agentd.intelligence_invocation.get().is_some()
                 {
                     // A RunStart publication predates the seven-owner handoff.
-                    // Until that exact handoff is durably recovered, startup
-                    // must wait for the authenticated ObjectiveStart retry
-                    // rather than silently entering the compatibility path.
+                    // Canonical durable dispatches were observed above. A
+                    // publication alone still cannot authorize another turn or
+                    // silently enter the compatibility path.
                     continue;
                 }
                 agentd.start_current_run_start(&state.journal, &record.snapshot.run_id)?;

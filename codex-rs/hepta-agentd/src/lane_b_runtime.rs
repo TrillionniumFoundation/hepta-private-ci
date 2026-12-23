@@ -465,6 +465,31 @@ impl AgentRunCoordinator {
         }
     }
 
+    /// Rehydrate the last durable canonical ContextAttached checkpoint after
+    /// a possible dispatch. The new revision is a recovery transition from
+    /// that checkpoint, not a claim about revisions lost with the old process.
+    /// Repeated reconciliation never overwrites a still-live matching run.
+    pub(crate) fn recover_canonical_checkpoint(
+        &mut self,
+        mut checkpoint: RunRecovery,
+    ) -> Result<RunReceipt, AgentRunError> {
+        validate_recovery(&checkpoint)?;
+        if let Some(current) = self.runs.get(&checkpoint.snapshot.run_id) {
+            if current.snapshot != checkpoint.snapshot
+                || current.revision < checkpoint.revision
+                || current.context_digest.as_deref() != Some(checkpoint.context_digest.as_str())
+                || current.compilation_receipt_digest.as_deref()
+                    != Some(checkpoint.compilation_receipt_digest.as_str())
+            {
+                return Err(AgentRunError::Conflict);
+            }
+            return Ok(receipt(current, /*idempotent*/ true));
+        }
+        checkpoint.revision = checkpoint.revision.checked_add(1)
+            .ok_or(AgentRunError::ArithmeticOverflow)?;
+        self.recover_indeterminate(checkpoint)
+    }
+
     pub fn recover_indeterminate(
         &mut self,
         recovery: RunRecovery,
@@ -649,7 +674,7 @@ fn validate_attachment(value: &ContextAttachment) -> Result<(), AgentRunError> {
     Ok(())
 }
 
-fn validate_recovery(value: &RunRecovery) -> Result<(), AgentRunError> {
+pub(crate) fn validate_recovery(value: &RunRecovery) -> Result<(), AgentRunError> {
     validate_snapshot_fields(&value.snapshot)?;
     if value.revision == 0 {
         return Err(AgentRunError::StaleRevision);
