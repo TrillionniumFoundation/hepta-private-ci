@@ -14,14 +14,7 @@ pub(super) mod support;
 use support::*;
 
 pub(super) fn live_record(value: &Fixture) -> codex_hepta_learning_ledger::RunStartRecordV1 {
-    let mut record = crate::objective_runtime::test_run_start_record(
-        value.request.run_id.as_str(),
-        /*sequence*/ 1,
-        codex_hepta_learning_ledger::RunStartObjectiveDispositionV1::Compiled,
-    );
-    record.admission.deadline_unix_micros = (wall_clock_ms().expect("clock") + 60_000) * 1000;
-    record.authentication.expires_at_ms = record.admission.deadline_unix_micros / 1000;
-    record
+    run_record(value, "agent.product")
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
@@ -220,8 +213,8 @@ impl AgentdCellStageV1 for PriorCompletion {
     }
 }
 
-#[test]
-fn previous_completion_cannot_supply_new_input_or_template() {
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn previous_completion_cannot_supply_new_input_or_template() {
     for change in ["snapshot", "candidates", "ndu", "template"] {
         let directory = tempfile::tempdir().expect("directory");
         let mut value = fixture();
@@ -252,13 +245,27 @@ fn previous_completion_cannot_supply_new_input_or_template() {
                 completion: Some(completion),
             }),
         ));
-        assert!(matches!(
-            ports.collect_neural_signal(&input),
-            Err(CanonicalPortFailureV1 {
-                class: CanonicalPortFailureClassV1::Rejected,
-                ..
+        let runner = AgentdIntelligenceProductRunnerV1::new(
+            directory.path().join("unused-authority"),
+            authority_verifier(),
+        )
+        .expect("managed worker");
+        let expected = AgentdOwnerPortsV1::reject(input.stage, "committed Cell input changed");
+        let result = runner
+            .spawn_owner_work(move || {
+                ports.cell_execution = Some((
+                    tokio::runtime::Handle::current(),
+                    Instant::now() + Duration::from_secs(10),
+                ));
+                ports.collect_neural_signal(&input)
             })
-        ));
+            .expect("permit")
+            .await
+            .expect("worker");
+        assert_eq!(
+            result.expect_err("prior completion rejected after actual port call"),
+            expected
+        );
     }
 }
 
@@ -516,11 +523,9 @@ async fn expired_durable_run_and_extended_cell_window_refuse_dispatch() {
         authority_verifier(),
     )
     .expect("runner");
-    let record = crate::objective_runtime::test_run_start_record(
-        value.request.run_id.as_str(),
-        /*sequence*/ 1,
-        codex_hepta_learning_ledger::RunStartObjectiveDispositionV1::Compiled,
-    );
+    let mut record = live_record(&value);
+    record.admission.deadline_unix_micros = 1;
+    record.authentication.expires_at_ms = 1;
     assert!(matches!(
         runner
             .prepare_cell_for_run_start(
@@ -536,3 +541,6 @@ async fn expired_durable_run_and_extended_cell_window_refuse_dispatch() {
     ));
     assert_eq!(control.lock().expect("control").executions, 0);
 }
+
+#[path = "intelligence_cell_execution_tests.rs"]
+mod execution_lifetime;
