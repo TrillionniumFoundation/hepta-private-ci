@@ -204,7 +204,98 @@ def checks(context,modules,output,rows):
     need(not any(n.split('.')[0] in ('torch','numpy','scipy','mpmath') for n in sys.modules),
          'No scientific library imported during pure source/math qualification')
     done(names[17],source_postcheck=True,candidate_scientific_execution=False,expected_rejections=reject_count)
-    need(len(rows) == len(names) == 18,'All prospective cases completed exactly once')
+    done(names[18],**result_fraction_finalization_case(context,modules,output,driver,gate,
+        outputs[5],source_sha,fixture.tagged('fraction-result-input')))
+    postcheck_current()
+    need(len(rows) == len(names) == 19,'All prospective cases completed exactly once')
+
+
+def result_fraction_finalization_case(context,modules,output,driver,gate,summaries,source_sha,input_sha):
+    """Exercise the production RESULT writer with actual synthetic convert_all returns."""
+    need(len(summaries) == 5 and all(type(v) is F for row in summaries
+         for v in row['baseline_ce_interval']), 'Unencoded exact Fraction summaries reach the writer')
+    need(any(v.denominator > 1 for row in summaries for v in row['baseline_ce_interval']),
+         'Nonintegral fractions cannot accidentally masquerade as JSON integers')
+    content = dict(schema='a16-proposal-portfolio-driver-content-v1',passed=False,
+        arithmetic_completed=True,finalization_pending=True,failures=[],
+        source_manifest_sha256=source_sha,input_specification_sha256=input_sha,
+        source_and_inputs_fully_rechecked=True,input_specification_unchanged=True,
+        all_original_inputs_rechecked=True,all_source_identities_unchanged=True,
+        graphs=summaries,fixture_scope='synthetic summaries; original archive and process admission mocked')
+    try:
+        context['io'].canonical(content)
+    except TypeError as error:
+        need('Fraction' in str(error), 'The original serializer regression is specifically Fraction')
+        legacy = ''.join(traceback.TracebackException.from_exception(error,capture_locals=False,
+            max_group_width=sys.maxsize,max_group_depth=sys.maxsize).format()).encode()
+        output.write('fraction_result/LEGACY_SERIALIZER_REJECTION.original.txt',legacy,262144)
+    else:
+        raise AssertionError('The regression fixture did not expose the original Fraction failure')
+    stored = driver.preserve_result(Prefixed(output,'fraction_result'),content,modules)
+    raw = (output.root/stored['name']).read_bytes()
+    saved = json.loads(raw)
+    need(stored == dict(name='fraction_result/RESULT.private.json',bytes=len(raw),sha256=sha(raw)),
+         'Real bounded writer returns the complete exact emitted bytes')
+    def expected_words(value):
+        if type(value) is F:
+            return [str(value.numerator),str(value.denominator)]
+        if type(value) in (list,tuple):
+            return [expected_words(item) for item in value]
+        if type(value) is dict:
+            return {key:expected_words(item) for key,item in value.items()}
+        need(value is None or type(value) in (bool,int,str), 'No implicit lossy fixture conversion')
+        return value
+    need(saved == expected_words(content), 'Every nested fraction, field and graph is retained exactly')
+    for row in saved['graphs']:
+        binding_record = row['binding_record']
+        binding_raw = (output.root/binding_record['name']).read_bytes()
+        need(binding_record['bytes'] == len(binding_raw) and binding_record['sha256'] == sha(binding_raw),
+             'Already retained synthetic graph binding identity')
+        expected_summary = dict(row)
+        expected_summary.pop('binding_record')
+        need(json.loads(binding_raw)['summary'] == expected_summary,
+             'Final summary uses exactly the preexisting graph-record rational representation')
+    actual_inventory = output.inventory()['files']
+    files,bodies,retained = {},{},{}
+    for name in ('RESULT.private.json','LEGACY_SERIALIZER_REJECTION.original.txt'):
+        relative = 'fraction_result/'+name
+        body = (output.root/relative).read_bytes()
+        row = actual_inventory[relative]
+        need(row['write_status'] == 'complete'
+             and {k:row[k] for k in ('bytes','sha256')} == dict(bytes=len(body),sha256=sha(body)),
+             'Every actual subset word has a complete original write intention and durability record')
+        files[name] = dict(bytes=len(body),sha256=sha(body))
+        bodies[name] = body
+        retained[name] = row
+    listing = dict(schema='natural-model-law-driver-output-files-v2',
+        all_attempts_complete_and_unchanged=True,all_existing_directory_files_hashed=True,
+        absent_write_attempts=[],create_only=True,private_originals=True,
+        excludes_this_manifest_and_later_completion_marker=True,completion_marker='TERMINAL.private.json',
+        failure_override='FINALIZATION_FAILURE.private.json',actual_files=len(files),
+        actual_bytes=sum(row['bytes'] for row in files.values()),files=retained)
+    prefix = Prefixed(output,'fraction_result')
+    item = prefix.json('OUTPUT_MANIFEST.json',listing,262144)
+    body = (output.root/item['name']).read_bytes()
+    files['OUTPUT_MANIFEST.json'] = dict(bytes=len(body),sha256=sha(body))
+    bodies['OUTPUT_MANIFEST.json'] = body
+    terminal = dict(schema='a16-proposal-portfolio-driver-terminal-v1',passed=True,finalization_complete=True,
+        source_manifest_sha256=source_sha,input_specification_sha256=input_sha,
+        requires_actual_successful_process_exit=True,
+        all_current_files_in_manifest_except_manifest_and_this_terminal=True,private_originals_and_outputs=True,
+        failure_override_must_be_absent='FINALIZATION_FAILURE.private.json',
+        content_record=dict(name='RESULT.private.json',**files['RESULT.private.json']),
+        output_manifest=dict(name='OUTPUT_MANIFEST.json',**files['OUTPUT_MANIFEST.json']))
+    item = prefix.json('TERMINAL.private.json',terminal,65536)
+    body = (output.root/item['name']).read_bytes()
+    files['TERMINAL.private.json'] = dict(bytes=len(body),sha256=sha(body))
+    bodies['TERMINAL.private.json'] = body
+    checked = gate.completion(files,bodies,source_sha,input_sha,files['TERMINAL.private.json']['sha256'],0)
+    need(checked == saved, 'Unchanged completion parser accepts the full exact summary encoding')
+    return dict(production_RESULT_writer_used=True,complete_synthetic_graphs=5,
+        actual_fraction_summaries_preserved=True,legacy_serializer_failure_retained=True,
+        all_per_graph_binding_summary_words_equal=True,original_bounded_write_used=True,
+        completion_metadata_and_process_exit_explicitly_synthetic=True,
+        actual_full_driver_admission_or_CLI_executed=False,extra_optimizer_calls_in_this_case=0)
 
 
 def completion_fixture(gate,source_sha,input_sha,canonical):

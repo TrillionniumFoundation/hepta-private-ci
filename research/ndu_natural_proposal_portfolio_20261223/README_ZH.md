@@ -2,7 +2,7 @@
 
 ## 状态与版本
 
-本目录是 SOURCE_ONLY 的 reconstructed v2 候选。已发表的 a16 独立审计器、b86 旧自然审计器、5eb typed-law、a237 posterior、59df driver、56f8 原件 driver、6f921 solver 与 32-step proposal 科学源码全部不改。候选没有被导入；合成资格、实际接线、神经前向或训练均未执行。
+本目录是 SOURCE_ONLY 的 V4 最终汇总序列化修复候选；数学协议保留 reconstructed v2 的原定义，各版执行状态按下述历史分节区分。已发表的 a16 独立审计器、b86 旧自然审计器、5eb typed-law、a237 posterior、59df driver、56f8 原件 driver、6f921 solver 与 32-step proposal 科学源码全部不改。候选没有被导入；合成资格、实际接线、神经前向或训练均未执行。
 
 此前未发表的 18 模块草稿遭遇本地执行环境离线。旧 18 文件的身份清单保留；仅 a16_records.py、a16_driver.py、a16_evidence.py 的全文可按旧 SHA 恢复，其余文件由已发表来源重新显式移植或重建，使用真实的新 SHA。重建文本不冒充旧原件。history 中保留此边界，SOURCE_MANIFEST 只收录当前实际存在的文件。
 
@@ -58,7 +58,7 @@ a16_gate 先重核完整输出 namespace/hash、全部 source 和原件前后身
 
 ## 预定资格与调用
 
-QUALIFICATION_PROTOCOL 固定 18 个 stdlib 合成 case：完整 1/3/5 分支；每 checkpoint fresh grouping 与非二进制后验；新类型/actor/private 边界；support/reward/费用非法情况；complete schedule/真实 receipt schema；完整压缩恢复/流篡改；保存 ledger 算术；输出目录与成功终态门。合成媒体/tree 算术真实执行时将使用已冻结 stdlib reader；outer archive/audit/runtime/full checkpoint 身份明确为 mock，不冒充真实 a16 PASS。actual driver 全准入与 CLI 未被该资格重新执行。资格当前尚未执行。
+当前 QUALIFICATION_PROTOCOL 固定 19 个 stdlib 合成 case；前18项原定义保留：完整 1/3/5 分支；每 checkpoint fresh grouping 与非二进制后验；新类型/actor/private 边界；support/reward/费用非法情况；complete schedule/真实 receipt schema；完整压缩恢复/流篡改；保存 ledger 算术；输出目录与成功终态门。合成媒体/tree 算术真实执行时将使用已冻结 stdlib reader；outer archive/audit/runtime/full checkpoint 身份明确为 mock，不冒充真实 a16 PASS。actual driver 全准入与 CLI 未被该资格重新执行。V4 第19项覆盖下述生产 RESULT 精确分数写入；V4 资格当前尚未执行。
 
 经发布、源审及单次执行 GO 后，实际 driver 的接口为：
 
@@ -72,3 +72,15 @@ python -B a16_gate.py --output PRIVATE_DIRECTORY --source-manifest-sha256 SHA --
 ## V3：UTF-8 字节长度准入修正（未执行资格）
 
 已发表 V2 的完整 23b736d284c7d558e04b2a4749d38e54f29240c00edaab8aa9860c2faac59764 原件保留不改。本版只把 a16_sources.py 中旧 qualify_codec_tree.py 辅助源码的长度 pin 从 14049 改为 14054；前者误用了 Unicode 字符数，原文含两个“界”和一个“é”。原始 UTF-8 SHA256 仍为 dfc6cce19345be9d8041cac270210daeee0910ebdeb3690e1435d90474473d2f，Git blob 为 ee2c9c352bf0c3514b48cd4c496a39cabc94710c。七份数学 port、各项算法、协议、资格用例、阈值与容量上限均不变；本修订未 import 候选、未执行资格或读取实际自然质量。完整逐行差分与旧/新文件身份另行保留，不用本版本覆盖旧 V2。
+
+## V4：保留首轮实际失败，修正最终汇总序列化
+
+前代 bb557c6ff97394998647c44324e3f22f744a858cfcba8a8869d33d46ba778b6a 的首次实际运行真实 exit 1。其首包 SHA256 为 562587be666ef46b4afbde410553d29940a74c2fd8dee54c0e6b3345f4d63cee，251 成员、30,509,358 原始字节完整保留。异常是最终 RESULT 写入调用继承普通 JSON 编码器，无法编码 graphs[0].baseline_ce_interval[0] 的 Fraction；不是改动质量阈值或求解定义后才出现的拒绝。
+
+五张图、40 棵原树和十份求解记录已保存，但 RESULT/终结标记没有完成，独立 gate 没有启动。因此首轮仍是失败，不能把记录的五图运算进度当作五图已独立通过。所有前后 source/原件身份仍保持一致；新版本不覆盖这些原件，也不回写旧18项资格的范围。
+
+生产修复仅把最终 RESULT 交给同一 a16_model_types.canonical，以原有 [分子字符串, 分母字符串] 表示精确分数，再由原 PrivateOutput.write 保全。很小的 preserve_result 函数由实际 driver 和新增资格共同调用。模型、后验、物理流、求解器、gate、阈值及所有既有数学源码不改。
+
+旧18项资格生成了包含 Fraction 的真实合成 summaries，但没有将它们送入实际 driver 的最终 RESULT 写入点；旧 completion fixture 也没有 graphs。新增第19项直接使用现有五图合成 convert_all 返回值，先保留旧普通编码器的 TypeError，再调用同一生产写入函数，逐字段核全部精确分数、每图原 BINDING summary、完整真实写入记录以及未改动 completion 接口。其 completion 元数据和进程退出参数仍是明确的合成 fixture，不能称为实际完整 CLI/原包准入验证。
+
+新案例自身不再调用优化器；若之后批准执行完整19项 suite，仍会运行前18项定义的合成数学，不能把新运行描述为只运行一个案例。当前 V4 只有源码准备/AST/字节核验，新资格与新实际运行均未执行。须另行冻结新来源和控制，再由根节点明确授权。

@@ -29,6 +29,12 @@ def new_output(io, destination, spec, input_specification):
     return Output(destination,inputs)
 
 
+def preserve_result(output, result, modules):
+    """Write the production result with the same exact codec as its graph records."""
+    return output.write('RESULT.private.json',
+                        modules['a16_model_types'].canonical(result),4*1024**2)
+
+
 def run(args):
     sys.dont_write_bytecode = True
     started = time.monotonic_ns()
@@ -119,7 +125,7 @@ def run(args):
         timing_scope='source admission through final input checks; excludes result/manifest/terminal writes')
     output.finalizing = True
     try:
-        content = output.json('RESULT.private.json',result,4*1024**2)
+        content = preserve_result(output,result,modules)
         listing = output.finish(require_complete=not errors)
         terminal = dict(schema='a16-proposal-portfolio-driver-terminal-v1',passed=not errors,
             finalization_complete=True,content_record=content,output_manifest=listing,
