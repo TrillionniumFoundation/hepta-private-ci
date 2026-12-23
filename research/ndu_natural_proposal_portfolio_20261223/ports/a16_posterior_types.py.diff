@@ -1,0 +1,67 @@
+--- research/ndu_natural_posterior_20261223/posterior_types.py
++++ research/ndu_natural_proposal_portfolio_20261223/a16_posterior_types.py
+@@ -1,18 +1,18 @@
+ """Immutable public observations and separate private finite-model provenance."""
+ from dataclasses import dataclass
+ from fractions import Fraction as F
+ import math
+ import struct
+ 
+-from posterior_sources import typed
++import a16_law_types as typed
+ 
+ need,digest,sha,canonical,record=typed.need,typed.digest,typed.sha,typed.canonical,typed.record
+ Action,ACTIONS=typed.Action,typed.ACTIONS
+ UNIFORM=(F(1,8),)*8
+-PROFILE='natural-eight-context-uniform-terminal-posterior-v1'
++PROFILE='a16-proposal-eight-context-uniform-terminal-posterior-v1'
+ 
+ 
+ @dataclass(frozen=True)
+ class CohortPrior:
+     law_digests: tuple
+     weights: tuple
+@@ -23,21 +23,25 @@
+         need(type(self.law_digests) is tuple and len(self.law_digests)==8
+              and len(set(self.law_digests))==8 and all(digest(v) for v in self.law_digests),
+              'Exactly eight distinct source laws in original cohort order')
+         need(type(self.weights) is tuple and all(type(v) is F for v in self.weights)
+              and self.weights==UNIFORM,'This profile requires exact uniform model prior, not sample counts')
+         need(type(self.source_bindings) is tuple and len(self.source_bindings)==8
+-             and all(type(v) is typed.SourceBinding for v in self.source_bindings)
++             and all(type(v) is typed.ProposalSourceBinding for v in self.source_bindings)
+              and self.reward_contract_sha256==typed.REWARD_CONTRACT_SHA,'Immutable original cohort/reward identity')
+         first=self.source_bindings[0]
+         common=('original_audit_sha256','original_archive_sha256','generator_checkpoint_sha256',
+                 'generator_entry_sha256','generator_core_snapshot_sha256',
+-                'independent_reader_manifest_sha256','batch_prefix')
++                'independent_reader_manifest_sha256','batch_prefix','artifact_binding_sha256',
++                'input_spec_sha256','audit_output_manifest_sha256','audit_gate_sha256',
++                'audit_process_record_sha256','checkpoint_layout_sha256','configuration_sha256',
++                'build_receipt_sha256','proposal_source_manifest_sha256','proposal_protocol_sha256',
++                'numerical_protocol_sha256','adapter_manifest_sha256','execution_mode')
+         need(all(all(getattr(v,k)==getattr(first,k) for k in common) for v in self.source_bindings),
+              'One original batch, audit, archive and model version')
+-        indices=tuple(range(8)) if first.batch_prefix.startswith('eval_') else tuple(range(8,16))
++        indices=tuple(range(8,16))
+         need(tuple(v.context_index for v in self.source_bindings)==indices,'Full original eight-context order')
+ 
+     @property
+     def identity(self):
+         return sha(canonical(dict(profile=PROFILE,cohort_prior=record(self))))
+ 
+@@ -245,13 +249,13 @@
+     conditional_laws: tuple
+     terminal_public_state_id: str
+     fixed_actor_projection: FixedActorProjection
+ 
+     def __post_init__(self):
+         need(type(self.cohort) is CohortPrior and type(self.source_laws) is tuple
+-             and len(self.source_laws)==8 and all(type(v) is typed.EnumeratedJointLaw for v in self.source_laws)
++             and len(self.source_laws)==8 and all(type(v) is typed.ProposalJointLaw for v in self.source_laws)
+              and tuple(v.law_digest for v in self.source_laws)==self.cohort.law_digests
+              and tuple(v.source for v in self.source_laws)==self.cohort.source_bindings,
+              'Cohort identity covers every retained source law')
+         need(self.model_identity==sha(canonical(dict(profile=PROFILE,cohort_prior=self.cohort.identity,
+              physical_model_scope=self.source_laws[0].model_scope,reward_contract=typed.REWARD_CONTRACT_SHA)))
+              and self.terminal_public_state_id==sha(canonical(dict(model=self.model_identity,absorbing_terminal=True))),

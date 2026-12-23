@@ -1,0 +1,81 @@
+--- research/ndu_natural_portfolio_solver_20261223/solver_types.py
++++ research/ndu_natural_proposal_portfolio_20261223/a16_model_types.py
+@@ -3,14 +3,14 @@
+ from fractions import Fraction as F
+ import hashlib
+ import json
+ 
+ ACTIONS = ('text', 'image', 'audio', 'video', 'STOP')
+ FEES = (F(10, 64), F(15, 64), F(19, 64))
+-NATURAL = 'a237-uniform8-public-history-terminal-eta1-v1'
+-SYNTHETIC = 'explicit-synthetic-floor-count-v1'
++NATURAL = 'a16-proposal-uniform8-public-history-terminal-eta1-v1'
++SYNTHETIC = 'explicit-synthetic-a16-floor-count-v1'
+ 
+ 
+ def need(condition, message):
+     if not condition:
+         raise ValueError(message)
+ 
+@@ -119,13 +119,13 @@
+              and all(type(v) is Branch for v in self.atoms)
+              and sum(v.mass for v in self.atoms) == 1,
+              'All positive exact conditional masses; old actor units are separate')
+ 
+ 
+ @dataclass(frozen=True)
+-class FiniteModel:
++class ProposalFiniteModel:
+     profile: str
+     original_model_identity: str
+     checkpoint_sha256: str
+     batch_prefix: str
+     source_bindings: tuple
+     nodes: tuple
+@@ -134,14 +134,14 @@
+     terminals: tuple
+     original_projection: tuple
+ 
+     def __post_init__(self):
+         need(type(self.profile) is str and self.profile in (NATURAL, SYNTHETIC) and digest(self.original_model_identity)
+              and digest(self.checkpoint_sha256) and type(self.batch_prefix) is str
+-             and (self.batch_prefix == 'pilot/train_actual' or self.batch_prefix == 'train_initial'
+-                  or self.batch_prefix in tuple('round_%02d/actual' % i for i in range(1, 5))
++             and (self.batch_prefix in tuple('actual/'+v for v in
++                  ('initial','supervised_08','supervised_32','joint_01','joint_02'))
+                   or self.profile == SYNTHETIC and self.batch_prefix == 'synthetic'),
+              'Fixed training-only source profile; evaluation adaptation is not admitted')
+         need(type(self.source_bindings) is tuple and len(self.source_bindings) >= 1
+              and all(type(v) is tuple and len(v) == 2 and type(v[0]) is str and digest(v[1])
+                      for v in self.source_bindings)
+              and len({k for k, _v in self.source_bindings}) == len(self.source_bindings),
+@@ -196,13 +196,13 @@
+              and {v[0] for v in self.original_projection} == set(terminals)
+              and sum(v[1] for v in self.original_projection) == 1,
+              'Complete original baseline projection; all values are probabilities, not counts')
+         if self.profile == NATURAL:
+             need(len(terminals) == 584 and sum(len(v.atoms) for v in self.kernels) == 648
+                  and all(nodes[key].remaining == 2 for key, _mass in self.roots),
+-                 'Exact a237 natural graph coverage')
++                 'Exact a16 proposal graph coverage')
+ 
+     @property
+     def identity(self):
+         return sha(canonical(self))
+ 
+ 
+@@ -233,13 +233,13 @@
+             need(digest(sid) and type(counts) is tuple and len(counts) == 5
+                  and all(type(v) is int and 1 <= v <= 12 for v in counts) and sum(counts) == 16,
+                  'Positive integers, not a rounded kernel or empirical sample count')
+         need(len({v[0] for v in self.rows}) == len(self.rows), 'Unique public-state rows')
+ 
+     def validate_for(self, model):
+-        need(type(model) is FiniteModel and self.model_identity == model.identity
++        need(type(model) is ProposalFiniteModel and self.model_identity == model.identity
+              and {v[0] for v in self.rows} == {v.state_id for v in model.nodes},
+              'Complete policy belongs to this exact fixed model')
+         return self
+ 
+ 
+ @dataclass(frozen=True)

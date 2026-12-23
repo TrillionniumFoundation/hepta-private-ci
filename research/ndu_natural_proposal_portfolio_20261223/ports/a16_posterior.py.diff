@@ -1,0 +1,34 @@
+--- research/ndu_natural_posterior_20261223/posterior_constructor.py
++++ research/ndu_natural_proposal_portfolio_20261223/a16_posterior.py
+@@ -1,12 +1,14 @@
+ """Exact uniform-eight posterior kernels from complete audited occurrence laws."""
+ from fractions import Fraction as F
+ import hashlib
+ 
+-from posterior_sources import typed,adapter,core_postcheck
+-from posterior_types import (ACTIONS,Action,UNIFORM,PROFILE,CohortPrior,PublicHistory,
++import a16_law_types as typed
++import a16_tree as adapter
++from a16_sources import postcheck_current as core_postcheck
++from a16_posterior_types import (ACTIONS,Action,UNIFORM,PROFILE,CohortPrior,PublicHistory,
+     PublicDecisionState,SourceOccurrence,PosteriorMember,PosteriorDistribution,
+     ConditionalAtom,PublicConditionalLaw,ProjectedTerminal,FixedActorProjection,PosteriorModel)
+ 
+ need,sha,canonical,record=typed.need,typed.sha,typed.canonical,typed.record
+ 
+ 
+@@ -196,13 +198,13 @@
+     rows=tuple(found[(ld,index)] for ld in source_order for index in range(73))
+     return FixedActorProjection(model_identity,rows)
+ 
+ 
+ def build_posterior(laws, prior=UNIFORM):
+     core_postcheck()
+-    need(type(laws) is tuple and len(laws)==8 and all(type(v) is typed.EnumeratedJointLaw for v in laws),
++    need(type(laws) is tuple and len(laws)==8 and all(type(v) is typed.ProposalJointLaw for v in laws),
+          'Exactly eight immutable admitted occurrence laws, with no selected subset')
+     for law in laws:
+         adapter.validate_law(law)
+     adapter.verify_public_groups(laws)
+     cohort=CohortPrior(tuple(v.law_digest for v in laws),prior,tuple(v.source for v in laws),typed.REWARD_CONTRACT_SHA)
+     identity=sha(canonical(dict(profile=PROFILE,cohort_prior=cohort.identity,

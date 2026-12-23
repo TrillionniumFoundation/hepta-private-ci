@@ -1,0 +1,145 @@
+--- research/ndu_natural_model_law_20261223/natural_tree_adapter.py
++++ research/ndu_natural_proposal_portfolio_20261223/a16_tree.py
+@@ -1,17 +1,17 @@
+ """Frozen natural-tree to exact model-law adapter; no producer/model imports."""
+ from fractions import Fraction as F
+ import json
+ import math
+ import struct
+ 
+-from typed_law import (ACTIONS, FEES, MODES, REWARD_CONTRACT_SHA, Action, ActorObservation,
+-    ConditionalActionLaw, EnumeratedJointLaw, EnumeratedMass, JointAtom, OccurrenceState,
+-    FrozenContinuation, SourceBinding, VisibleEmission, canonical, digest, need, record, sha)
+-
+-READER_SHA='b86afcde5c42a76e519301ecbeb2fc80dcb0b43551a4390d65de9bd967e75665'
++from a16_law_types import (ACTIONS, FEES, MODES, REWARD_CONTRACT_SHA, Action, ActorObservation,
++    ConditionalActionLaw, ProposalJointLaw, EnumeratedMass, JointAtom, OccurrenceState,
++    FrozenContinuation, ProposalSourceBinding, VisibleEmission, canonical, digest, need, record, sha)
++
++READER_SHA='a16b06ca0ba67cc910f9ecce53900856752560775a28b5c2a59d0fa63b5a1550'
+ CORE_SHA='cae065951c9e915448a5077bee0fd6491c6d45ccbf73d6da6e1ddb9327d55a64'
+ BANK_IDENTITY='ae5eff9d3f0be8ec807b51943249938aaedfa6fce66a9c6dd457efb808bfdc3b'
+ MASK=struct.pack('<4f',1,1,1,1)
+ 
+ 
+ def parse(raw, cap):
+@@ -58,57 +58,22 @@
+     need(node['integer_counts']==list(counts)
+          and node['normalized_represented_probabilities']==[record(x) for x in normalized],
+          'Original positive integer actor law preserves its exact F32 source')
+     return counts
+ 
+ 
+-def from_audited_tree(audit_raw, expected_audit_sha256, tree_raw, prefix, position, expected_checkpoint_sha256):
+-    need(digest(expected_audit_sha256) and sha(audit_raw)==expected_audit_sha256,
+-         'Externally pinned original passed independent audit')
+-    audit=parse(audit_raw,4*1024**2); tree=parse(tree_raw,131072)
+-    need(audit['schema']=='natural-phase-independent-complete-artifact-audit-v1'
+-         and audit['passed'] is True and audit['source_manifest_sha256']==READER_SHA
+-         and audit['actual_model_training_or_reexecution'] is False and audit['original_bytes_modified'] is False
+-         and audit['private_originals_and_audit'] is True
+-         and audit['source_binding']['scientific_core_files']==21
+-         and audit['source_binding']['scientific_core_bytes']==182756,
+-         'Fixed independent reader result; this adapter does not repeat its media/model checks')
+-    execution=audit['execution_record_binding']
+-    need(execution['passed'] is True and execution['whole_bank_files']==295
+-         and execution['whole_bank_identity_sha256']==BANK_IDENTITY,'Original fixed full bank provenance')
+-    schedule=audit['schedule']
+-    choices={row['prefix']:row for row in schedule['batches']}
+-    need(len(choices)==len(schedule['batches']) and prefix in choices and type(position) is int
+-         and 0<=position<8,'One original audited eight-context tree occurrence')
+-    batch=choices[prefix]
+-    need(batch['passed'] is True and batch['trees']==8 and batch['atom_count']==584
+-         and batch['total_count']==8192 and batch['tree_json_identities'][position]
+-         ==dict(bytes=len(tree_raw),sha256=sha(tree_raw)),'Exact complete original tree identity')
+-    need(batch['context_indices']==(list(range(8)) if prefix.startswith('eval_') else list(range(8,16))),
+-         'Exact original train/evaluation context order')
+-    if schedule['mode']=='pilot':
+-        need(prefix=='pilot/train_actual','Train-only pilot tree prefix')
+-        checkpoint=schedule['checkpoints'][0]['whole_sha256']
+-    else:
+-        need(schedule['mode']=='train','Known completed scientific mode')
+-        prefixes=('train_initial','round_01/actual','round_02/actual','round_03/actual',
+-                  'round_04/actual','eval_initial','eval_final')
+-        need(tuple(choices)==prefixes and len(schedule['checkpoints'])==5,'Original unchanged complete four-round schedule')
+-        index=prefixes.index(prefix)
+-        checkpoint=(schedule['final_checkpoint_sha256'] if prefix=='eval_final' else
+-                    schedule['checkpoints'][index if 1<=index<=4 else 0]['whole_sha256'])
+-    need(checkpoint==expected_checkpoint_sha256 and digest(checkpoint),
+-         'No model-version substitution across initial, proposed or final laws')
+-    binding=SourceBinding(expected_audit_sha256,audit['original_archive_sha256'],sha(tree_raw),checkpoint,
+-        audit['source_binding']['entry_sha256'],CORE_SHA,READER_SHA,prefix,
+-        batch['context_indices'][position],tuple(tree['target_sha256']))
+-    return _build(binding,tree_raw)
++def from_proposal_tree(witness):
++    """New witness, not a renamed legacy b86 complete-PASS record."""
++    from a16_evidence import ProposalTreeWitness
++    need(type(witness) is ProposalTreeWitness,'The one admitted new proposal witness type')
++    witness.validate()
++    return _build(witness.source,witness.original_tree_bytes)
+ 
+ 
+ def _build(source, raw):
+-    need(type(source) is SourceBinding and source.generator_core_snapshot_sha256==CORE_SHA
++    need(type(source) is ProposalSourceBinding and source.generator_core_snapshot_sha256==CORE_SHA
+          and source.independent_reader_manifest_sha256==READER_SHA and sha(raw)==source.original_tree_sha256,
+          'Frozen source identity for this enumerated law')
+     tree=parse(raw,131072)
+     need(tree['schema']=='natural-phase-complete-actual-tree-v1' and tree['payloads_fully_saved'] is True
+          and tree['context_index']==source.context_index and tuple(tree['target_sha256'])==source.target_sha256
+          and len(tree['payloads'])==76 and len(tree['policy_nodes'])==9 and len(tree['leaves'])==73
+@@ -178,22 +143,22 @@
+                 history=visible+(emission(next_action,payload),)
+                 atoms.append(stop_or_last(index,tuple(outputs),[action,sign,next_action,next_sign],history,2,next_sign))
+             actions.append(ConditionalActionLaw(node_id(child),ACTIONS[next_action],EnumeratedMass(counts[next_action],16),tuple(atoms)))
+         actions.append(ConditionalActionLaw(node_id(child),Action.STOP,EnumeratedMass(counts[4],16),(stop,)))
+     root=[ConditionalActionLaw(node_id(0),ACTIONS[a],EnumeratedMass(root_counts[a],16),tuple(first_atoms[a])) for a in range(4)]
+     root.append(ConditionalActionLaw(node_id(0),Action.STOP,EnumeratedMass(root_counts[4],16),(root_stop,)))
+-    law=EnumeratedJointLaw(source,raw,node_id(0),tuple(states[i] for i in range(9))+tuple(terminal[i] for i in range(73)),tuple(root+actions))
++    law=ProposalJointLaw(source,raw,node_id(0),tuple(states[i] for i in range(9))+tuple(terminal[i] for i in range(73)),tuple(root+actions))
+     need(len(law.action_laws)==45 and sum(len(row.atoms) for row in law.action_laws)==81,'Complete conditional action law')
+     flatten(law)
+     verify_public_groups((law,))
+     return law
+ 
+ 
+ def flatten(law):
+     """Reconstruct all original terminal masses without expanding pseudo-samples."""
+-    need(type(law) is EnumeratedJointLaw,'Typed enumerated model law')
++    need(type(law) is ProposalJointLaw,'Typed enumerated model law')
+     tree=parse(law.original_tree_bytes,131072)
+     observed,visited={},set()
+     def visit(state_id,mass,reward,q32,path):
+         state=law.state(state_id)
+         need(state_id not in visited,'Unmerged original source occurrences; no cycles or reused terminal IDs')
+         visited.add(state_id)
+@@ -229,13 +194,13 @@
+          'Every original occurrence and all 73 positive terminal masses retained')
+     return tuple(observed[index] for index in range(73))
+ 
+ 
+ def verify_public_groups(laws):
+     """Check fixed-actor equality; this does not construct a posterior quotient."""
+-    need(type(laws) is tuple and 0<len(laws)<=8 and all(type(law) is EnumeratedJointLaw for law in laws),
++    need(type(laws) is tuple and 0<len(laws)<=8 and all(type(law) is ProposalJointLaw for law in laws),
+          'Bounded immutable set of enumerated source trees')
+     groups,members={},{}
+     for law in laws:
+         nodes=parse(law.original_tree_bytes,131072)['policy_nodes']
+         for state in law.states:
+             if state.terminal_kind is not None:
+@@ -248,13 +213,13 @@
+             members.setdefault(key,[]).append(state.occurrence_id)
+     return tuple(dict(model_scope=key[0],original_public_history_sha256=key[1],
+                       occurrence_ids=tuple(value)) for key,value in sorted(members.items()))
+ 
+ 
+ def validate_law(law):
+-    need(type(law) is EnumeratedJointLaw,'Exact immutable model-law type')
++    need(type(law) is ProposalJointLaw,'Exact immutable model-law type')
+     rebuilt=_build(law.source,law.original_tree_bytes)
+     need(law==rebuilt,'Every typed field and paired branch agrees with the complete original tree')
+     return dict(law_digest=law.law_digest,conditional_action_laws=45,conditional_atoms=81,
+         decision_occurrences=9,terminal_occurrences=73,model_mass_units=1024,
+         empirical_observation_count=None,iid_claimed=False,original_tree_bytes_retained=True,
+         cross_context_observable_posterior_quotient_constructed=False)

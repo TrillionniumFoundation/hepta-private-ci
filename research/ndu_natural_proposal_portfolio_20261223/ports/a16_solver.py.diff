@@ -1,0 +1,37 @@
+--- research/ndu_natural_portfolio_solver_20261223/solver.py
++++ research/ndu_natural_proposal_portfolio_20261223/a16_solver.py
+@@ -1,16 +1,16 @@
+ """Fixed-generator floor/count DP with rational probability flow and rigorous bounds."""
+ from fractions import Fraction as F
+ 
+-from solver_sources import postcheck
+-from solver_types import (ACTIONS, ActorTable, Constraints, CountPolicy, FiniteModel,
++from a16_sources import postcheck_current as postcheck
++from a16_model_types import (ACTIONS, ActorTable, Constraints, CountPolicy, ProposalFiniteModel,
+                           canonical, need, sha)
+ 
+ 
+ def tables(model):
+-    need(type(model) is FiniteModel, 'An immutable complete finite model is required')
++    need(type(model) is ProposalFiniteModel, 'An immutable complete finite model is required')
+     return ({node.state_id: node for node in model.nodes},
+             {(row.state_id, row.action): row for row in model.kernels},
+             {row.key: row for row in model.terminals})
+ 
+ 
+ def original_policy(model):
+@@ -194,13 +194,13 @@
+ def solve_floor_count(model, constraints, modules, *, required_ce_gap):
+     """No neural optimization, constrained LP solving, sampling, or science replay."""
+     need(type(required_ce_gap) is F and 0 < required_ce_gap <= 1, 'Prospective positive exact gap request')
+     postcheck(modules)
+     baseline = verify_original_projection(model)
+     necessary = necessary_bounds(model, constraints)
+-    common = dict(schema='fixed-generator-public-floor-count-result-v1', model_identity=model.identity,
++    common = dict(schema='a16-proposal-fixed-generator-public-floor-count-result-v1', model_identity=model.identity,
+         original_model_identity=model.original_model_identity, constraints=constraints,
+         required_ce_gap=required_ce_gap, baseline=baseline, necessary_bounds=necessary,
+         policy_class='free public-history positive integer counts / 16',
+         continuous_floor_unconstrained_optimum_has_same_value=True,
+         original_shared_neural_actor_realizability_proved=False,
+         generator_or_actor_executed=False, general_recursive_NDU_solved=False,

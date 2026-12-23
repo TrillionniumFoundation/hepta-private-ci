@@ -1,0 +1,142 @@
+--- research/ndu_natural_model_law_20261223/typed_law.py
++++ research/ndu_natural_proposal_portfolio_20261223/a16_law_types.py
+@@ -45,12 +45,19 @@
+     REFINE_IMAGE='refine_image'
+     REFINE_AUDIO='refine_audio'
+     REFINE_VIDEO='refine_video'
+     STOP='stop'
+ 
+ 
++A16_READER_SHA='a16b06ca0ba67cc910f9ecce53900856752560775a28b5c2a59d0fa63b5a1550'
++CORE_SHA='cae065951c9e915448a5077bee0fd6491c6d45ccbf73d6da6e1ddb9327d55a64'
++PROPOSAL_PROTOCOL_SHA='f4c1106bf1d0f3bd1393c16093bcaf552cd3cc8d454c9ab85d73c639fe6e1de5'
++NUMERIC_PROTOCOL_SHA='f1ffb139ea489aafa42a0266be13f43e03b80afd25a1d31906c2d1c29d806136'
++BATCH_PREFIXES=tuple('actual/'+name for name in
++    ('initial','supervised_08','supervised_32','joint_01','joint_02'))
++LAW_PROFILE='a16-proposal-enumerated-joint-law-v1'
+ ACTIONS=tuple(Action)
+ MODES=('text','image','audio','video')
+ FEES=(F(10,64),F(15,64),F(19,64))
+ REWARD_CONTRACT=dict(schema='natural-terminal-episode-reward-once-v1',modal_order=list(MODES),
+     joint_quality='(arithmetic_mean_of_four_qualities + minimum_quality)/2',
+     full_terminal_fees=[record(v) for v in FEES],nonterminal_reward='0',
+@@ -75,33 +82,59 @@
+ 
+     def fraction(self):
+         return F(self.units,self.total_units)
+ 
+ 
+ @dataclass(frozen=True)
+-class SourceBinding:
++class ProposalSourceBinding:
+     original_audit_sha256: str
+     original_archive_sha256: str
+     original_tree_sha256: str
+     generator_checkpoint_sha256: str
+     generator_entry_sha256: str
+     generator_core_snapshot_sha256: str
+     independent_reader_manifest_sha256: str
+     batch_prefix: str
+     context_index: int
+     target_sha256: tuple
+-
+-    def __post_init__(self):
+-        need(all(digest(getattr(self,name)) for name in (
+-            'original_audit_sha256','original_archive_sha256','original_tree_sha256',
++    artifact_binding_sha256: str
++    input_spec_sha256: str
++    audit_output_manifest_sha256: str
++    audit_gate_sha256: str
++    audit_process_record_sha256: str
++    checkpoint_layout_sha256: str
++    configuration_sha256: str
++    build_receipt_sha256: str
++    proposal_source_manifest_sha256: str
++    proposal_protocol_sha256: str
++    numerical_protocol_sha256: str
++    adapter_manifest_sha256: str
++    execution_mode: str
++
++    def __post_init__(self):
++        names=('original_audit_sha256','original_archive_sha256','original_tree_sha256',
+             'generator_checkpoint_sha256','generator_entry_sha256','generator_core_snapshot_sha256',
+-            'independent_reader_manifest_sha256')),'Bound complete source/model/audit identities')
+-        need(type(self.context_index) is int and 0<=self.context_index<16
++            'independent_reader_manifest_sha256','artifact_binding_sha256','input_spec_sha256',
++            'audit_output_manifest_sha256','audit_gate_sha256','audit_process_record_sha256',
++            'checkpoint_layout_sha256','configuration_sha256','build_receipt_sha256',
++            'proposal_source_manifest_sha256','proposal_protocol_sha256','numerical_protocol_sha256',
++            'adapter_manifest_sha256')
++        need(all(digest(getattr(self,name)) for name in names),
++             'Complete new artifact, checkpoint, original process and source identities')
++        need(self.independent_reader_manifest_sha256==A16_READER_SHA
++             and self.generator_core_snapshot_sha256==CORE_SHA
++             and self.proposal_protocol_sha256==PROPOSAL_PROTOCOL_SHA
++             and self.numerical_protocol_sha256==NUMERIC_PROTOCOL_SHA,
++             'Explicit new a16 profile; no old complete audit relabelling')
++        need(type(self.context_index) is int and 8<=self.context_index<16
+              and type(self.target_sha256) is tuple and len(self.target_sha256)==4
+-             and all(digest(v) for v in self.target_sha256) and type(self.batch_prefix) is str
+-             and 0<len(self.batch_prefix)<=80,'Evaluator provenance is separate from actor observation')
++             and all(digest(v) for v in self.target_sha256)
++             and type(self.batch_prefix) is str and self.batch_prefix in BATCH_PREFIXES
++             and type(self.execution_mode) is str and self.execution_mode in ('qualify-only','capability-train')
++             and (self.execution_mode!='qualify-only' or self.batch_prefix=='actual/initial'),
++             'Complete new train-only provenance is separate from actor observation')
+ 
+ 
+ @dataclass(frozen=True)
+ class VisibleEmission:
+     action: Action
+     payload_sha256: str
+@@ -208,21 +241,21 @@
+              and tuple(x.provenance_innovation for x in self.atoms)==((None,) if self.action is Action.STOP else (-1,1))
+              and sum(x.model_mass.fraction() for x in self.atoms)==1,
+              'Complete conditional model kernel, separate from retained actor mass')
+ 
+ 
+ @dataclass(frozen=True)
+-class EnumeratedJointLaw:
+-    source: SourceBinding
++class ProposalJointLaw:
++    source: ProposalSourceBinding
+     original_tree_bytes: bytes
+     root_state_id: str
+     states: tuple
+     action_laws: tuple
+ 
+     def __post_init__(self):
+-        need(type(self.source) is SourceBinding and type(self.original_tree_bytes) is bytes
++        need(type(self.source) is ProposalSourceBinding and type(self.original_tree_bytes) is bytes
+              and 0<len(self.original_tree_bytes)<=131072 and type(self.root_state_id) is str
+              and 0<len(self.root_state_id)<=80
+              and type(self.states) is tuple and len(self.states)==82
+              and all(type(x) is OccurrenceState for x in self.states)
+              and len({x.occurrence_id for x in self.states})==82
+              and type(self.action_laws) is tuple and len(self.action_laws)==45
+@@ -231,20 +264,23 @@
+              'Immutable complete 9-node/73-terminal/45-action occurrence law')
+ 
+     @property
+     def model_scope(self):
+         source=self.source
+         return sha(canonical(dict(checkpoint=source.generator_checkpoint_sha256,
+-            entry=source.generator_entry_sha256,core=source.generator_core_snapshot_sha256)))
++            entry=source.generator_entry_sha256,core=source.generator_core_snapshot_sha256,
++            law_profile=LAW_PROFILE,adapter=source.adapter_manifest_sha256,
++            proposal_source=source.proposal_source_manifest_sha256,
++            numerical_protocol=source.numerical_protocol_sha256)))
+ 
+     @property
+     def law_digest(self):
+         return sha(canonical(self.to_record()))
+ 
+     def to_record(self):
+-        return dict(schema='natural-enumerated-joint-law-v1',law_origin='enumerated_frozen_generator',
++        return dict(schema=LAW_PROFILE,law_origin='enumerated_frozen_generator',
+             empirical_observation_count=None,statistical_independence_claimed=False,
+             reward_contract_sha256=REWARD_CONTRACT_SHA,source_and_typed_law=record(self),
+             actor_visible_state_type='ActorObservation',occurrence_ids_are_actor_inputs=False,
+             cross_context_observable_posterior_quotient_constructed=False,
+             free_per_occurrence_argmax_is_only_a_relaxation=True,
+             production_Rust_consumer_integrated=False,authority='DENY_ALL')

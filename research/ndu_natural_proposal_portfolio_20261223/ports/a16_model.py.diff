@@ -1,0 +1,93 @@
+--- research/ndu_natural_portfolio_solver_20261223/solver_adapter.py
++++ research/ndu_natural_proposal_portfolio_20261223/a16_model.py
+@@ -1,28 +1,26 @@
+-"""Exact a237 in-memory adapter, distinct from the outer 59df artifact admission."""
++"""New a16 in-memory mathematical adapter; complete original admission stays explicit."""
+ from fractions import Fraction as F
+ 
+-from solver_sources import POSTERIOR_SHA, postcheck
+-from solver_types import (ACTIONS, NATURAL, Branch, FiniteModel, Kernel, Node,
++from a16_sources import postcheck_current as postcheck
++from a16_model_types import (ACTIONS, NATURAL, Branch, ProposalFiniteModel, Kernel, Node,
+                           Terminal, need)
+ 
+ 
+ def leaf_key(law_digest, index):
+     return law_digest+':'+str(index)
+ 
+ 
+-def from_posterior(model, modules):
++def from_proposal_posterior(model, modules):
+     """Requires the original source-admitted type. Does not reauthenticate its audit."""
+-    source = modules['posterior_sources']
+-    typed, adapter = source.typed, source.adapter
+-    need(type(model) is modules['posterior_types'].PosteriorModel, 'Exact frozen a237 posterior type')
+-    modules['posterior_constructor'].validate_posterior(model)
++    typed, adapter = modules['a16_law_types'], modules['a16_tree']
++    need(type(model) is modules['a16_posterior_types'].PosteriorModel, 'Exact new proposal posterior type')
++    modules['a16_posterior'].validate_posterior(model)
+     bindings = model.cohort.source_bindings
+     prefix = bindings[0].batch_prefix
+-    need(prefix == 'pilot/train_actual' or prefix == 'train_initial'
+-         or prefix in tuple('round_%02d/actual' % i for i in range(1, 5)),
++    need(prefix in typed.BATCH_PREFIXES,
+          'Only the frozen training cohort; no held-out target-informed actor construction')
+     need(all(binding.batch_prefix == prefix and binding.context_index == 8+i
+              for i, binding in enumerate(bindings)), 'One complete ordered training cohort')
+     nodes = tuple(Node(state.public_state_id,
+                        typed.canonical(typed.record(model.actor_inputs(state.public_state_id))),
+                        state.observation.remaining_refines)
+@@ -70,36 +68,46 @@
+         kernels.append(Kernel(row.public_state_id, action_names[row.action], row.retained_actor_units,
+                               tuple(atoms)))
+     projection = tuple((leaf_key(row.law_digest, row.original_leaf_index), row.model_mass)
+                        for row in model.fixed_actor_projection.terminals)
+     first = bindings[0]
+     identity = (
+-        ('posterior_source_manifest', POSTERIOR_SHA),
+-        ('typed_source_manifest', source.CORE_MANIFEST_SHA),
++        ('new_adapter_source_manifest', first.adapter_manifest_sha256),
++        ('artifact_binding', first.artifact_binding_sha256),
++        ('original_input_spec', first.input_spec_sha256),
++        ('original_audit_manifest', first.audit_output_manifest_sha256),
++        ('original_audit_gate', first.audit_gate_sha256),
++        ('original_audit_process', first.audit_process_record_sha256),
+         ('original_audit', first.original_audit_sha256),
+         ('original_archive', first.original_archive_sha256),
+         ('original_reader', first.independent_reader_manifest_sha256),
+         ('generator_entry', first.generator_entry_sha256),
+         ('generator_core_snapshot', first.generator_core_snapshot_sha256),
++        ('proposal_source_manifest', first.proposal_source_manifest_sha256),
++        ('proposal_protocol', first.proposal_protocol_sha256),
++        ('numerical_protocol', first.numerical_protocol_sha256),
++        ('configuration', first.configuration_sha256),
++        ('build_receipt', first.build_receipt_sha256),
++        ('checkpoint_layout', first.checkpoint_layout_sha256),
+         ('cohort', model.cohort.identity),
+     )
+-    result = FiniteModel(NATURAL, model.model_identity, first.generator_checkpoint_sha256, prefix,
++    result = ProposalFiniteModel(NATURAL, model.model_identity, first.generator_checkpoint_sha256, prefix,
+                         identity, nodes, model.root_distribution, tuple(kernels),
+                         tuple(terminals), projection)
+     postcheck(modules)
+     return result
+ 
+ 
+ def actor_input_bytes(actor_inputs, modules):
+-    need(type(actor_inputs) is modules['posterior_types'].ActorInputs,
++    need(type(actor_inputs) is modules['a16_posterior_types'].ActorInputs,
+          'Only complete public ActorInputs, without private source/context')
+-    return modules['posterior_sources'].typed.canonical(
+-        modules['posterior_sources'].typed.record(actor_inputs))
++    return modules['a16_law_types'].canonical(
++        modules['a16_law_types'].record(actor_inputs))
+ 
+ 
+ def scope():
+-    return dict(in_memory_source_reconstruction=True, outer_59df_completion_gate_required=True,
++    return dict(in_memory_source_reconstruction=True, outer_new_a16_completion_gate_required=True,
+         previous_audit_artifact_or_runtime_attestation_reauthenticated=False,
+         original_media_neural_encoder_or_actor_reexecuted=False,
+         target_or_hidden_source_exposed_to_actor=False,
+         completion_predicate='all four original decoders valid and text serialized bytes nonempty',
+         semantic_success_proved_by_completion=False, model_mass_is_iid_observation_count=False)
