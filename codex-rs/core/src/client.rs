@@ -1919,9 +1919,8 @@ impl ModelClientSession {
                 active_model_provider_policies(context.registry, context.thread_store)
             });
             if provider_policy_context.is_some_and(has_required_objective_memory_input)
-                && !active_provider_policies
-                    .as_ref()
-                    .is_some_and(|active| !active.is_empty())
+                && active_provider_policies
+                    .as_ref().is_none_or(|active| active.is_empty())
             {
                 return Err(model_provider_policy_error(ModelProviderPolicyError::new(
                     "objective_memory_provider_policy_unavailable",
