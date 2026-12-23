@@ -15,8 +15,8 @@ use tokio_util::sync::CancellationToken;
 #[derive(Clone)]
 pub struct AppServerDrainHandle {
     request: CancellationToken,
-    pub(super) running_turns: Arc<AtomicUsize>,
-    pub(super) drained: Arc<AtomicBool>,
+    running_turns: Arc<AtomicUsize>,
+    drained: Arc<AtomicBool>,
     completed: Arc<AtomicBool>,
 }
 
@@ -35,18 +35,19 @@ impl AppServerDrainHandle {
         self.request.cancel();
     }
 
+    /// Compare the backing drain owner, never matching counter values.
+    /// Keep the atomics private to the original App Server lifecycle module.
+    pub(super) fn same_owner_identity(&self, other: &Self) -> bool {
+        Arc::ptr_eq(&self.running_turns, &other.running_turns)
+            && Arc::ptr_eq(&self.drained, &other.drained)
+    }
+
     pub fn running_turns(&self) -> usize {
         self.running_turns.load(Ordering::Acquire)
     }
 
     pub fn drained(&self) -> bool {
         self.drained.load(Ordering::Acquire)
-    }
-
-    /// Preserve clone-owner identity without exposing the mutable drain counters.
-    pub(super) fn shares_counters_with(&self, other: &Self) -> bool {
-        Arc::ptr_eq(&self.running_turns, &other.running_turns)
-            && Arc::ptr_eq(&self.drained, &other.drained)
     }
 
     /// True only after the original server future joined its owned tasks.
