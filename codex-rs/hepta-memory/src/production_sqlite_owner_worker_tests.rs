@@ -815,3 +815,6 @@ async fn actual_cancelled_retirement_retains_lock_until_process_exit() {
     fixture.store.pool.close().await;
     fixture.assert_writer_busy();
 }
+
+#[path = "production_sqlite_owner_recovery_tests.rs"]
+mod recovery;
