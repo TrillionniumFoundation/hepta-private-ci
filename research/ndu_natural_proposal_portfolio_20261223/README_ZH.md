@@ -68,3 +68,7 @@ python -B a16_gate.py --output PRIVATE_DIRECTORY --source-manifest-sha256 SHA --
 ```
 
 所有输入输出必须按明确新目录和外部 SHA 准入，禁止覆盖、resume、缺图时静默继续或根据结果改变 solver/约束。
+
+## V3：UTF-8 字节长度准入修正（未执行资格）
+
+已发表 V2 的完整 23b736d284c7d558e04b2a4749d38e54f29240c00edaab8aa9860c2faac59764 原件保留不改。本版只把 a16_sources.py 中旧 qualify_codec_tree.py 辅助源码的长度 pin 从 14049 改为 14054；前者误用了 Unicode 字符数，原文含两个“界”和一个“é”。原始 UTF-8 SHA256 仍为 dfc6cce19345be9d8041cac270210daeee0910ebdeb3690e1435d90474473d2f，Git blob 为 ee2c9c352bf0c3514b48cd4c496a39cabc94710c。七份数学 port、各项算法、协议、资格用例、阈值与容量上限均不变；本修订未 import 候选、未执行资格或读取实际自然质量。完整逐行差分与旧/新文件身份另行保留，不用本版本覆盖旧 V2。

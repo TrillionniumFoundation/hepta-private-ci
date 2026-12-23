@@ -166,7 +166,7 @@ def admit(expected_manifest_sha256):
         words.update(wordset); identities.update(identityset); paths.update(pathset)
     add('preservation/law_driver_io.py', loader.IO_PATH, dict(bytes=9726,sha256=IO_SHA))
     add('qualification_base/qualify_codec_tree.py', loader.READER/'qualify_codec_tree.py',
-        dict(bytes=14049,sha256=FIXTURE_SHA))
+        dict(bytes=14054,sha256=FIXTURE_SHA))
     need(sha(words['reader/audit_interval.py']) == INTERVAL_SHA, 'Unchanged exact interval kernel')
     need(len(words) <= 96 and sum(map(len, words.values())) <= 4*1024**2,
          'Finite complete source retention budget')
