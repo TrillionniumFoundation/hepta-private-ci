@@ -16,6 +16,7 @@ use codex_hepta_types::StableId;
 use crate::AnchorWitnessStore;
 use crate::JournalAnchor;
 use crate::cell_journal_codec::MAX_FRAME_BYTES;
+#[cfg(test)]
 use crate::cell_journal_codec::apply_record;
 use crate::cell_journal_codec::encode_admission;
 use crate::cell_journal_codec::encode_commit;
@@ -23,6 +24,8 @@ use crate::cell_journal_codec::encode_host_queue_age;
 use crate::cell_journal_codec::encode_reset;
 use crate::cell_journal_codec::validate_admission_model;
 use crate::cell_journal_codec::validate_commit;
+use crate::cell_mem_owner::CellMemJournalPartitionV1;
+use crate::cell_mem_owner::CellMemStoreV1;
 use crate::cell_owner::CellPartitionOwnerV1;
 use crate::cell_types::*;
 use crate::journal_lock::LockedFile;
@@ -39,6 +42,10 @@ pub use history::CellWitnessedHistoryV1;
 #[path = "cell_journal_readback.rs"]
 mod readback;
 pub use readback::CellOwnerJournalReadbackV1;
+
+#[path = "cell_mem_journal.rs"]
+mod memory;
+pub use memory::CellJournalPartitionV2;
 
 const MAGIC: &[u8; 8] = b"HPTACJ03";
 const HEADER_BYTES: usize = 40;
@@ -60,6 +67,8 @@ pub struct CellOwnerJournalV1<W: AnchorWitnessStore> {
     witness: W,
     specs: Vec<CellJournalPartitionV1>,
     owner: CellPartitionOwnerV1,
+    mem_specs: Vec<CellMemJournalPartitionV1>,
+    mem_owner: CellMemStoreV1,
     header: Vec<u8>,
     head: Option<JournalAnchor>,
     max_records: usize,
@@ -75,8 +84,20 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
         max_records: usize,
     ) -> Result<Self, CellExecutionError> {
         check_journal_limits(&specs, max_records)?;
-        let owner = initial_owner(&specs)?;
         let header = header(&specs)?;
+        Self::open_profile(file, witness, specs, Vec::new(), header, max_records)
+    }
+
+    fn open_profile(
+        file: File,
+        witness: W,
+        specs: Vec<CellJournalPartitionV1>,
+        mem_specs: Vec<CellMemJournalPartitionV1>,
+        header: Vec<u8>,
+        max_records: usize,
+    ) -> Result<Self, CellExecutionError> {
+        let owner = initial_owner(&specs)?;
+        let mem_owner = CellMemStoreV1::new(&mem_specs)?;
         let mut file =
             LockedFile::acquire(file).map_err(|_| CellExecutionError::OwnerUnavailable)?;
         if file
@@ -104,6 +125,8 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
             witness,
             specs,
             owner,
+            mem_specs,
+            mem_owner,
             header,
             head: None,
             max_records,
@@ -128,6 +151,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
             &mut self.file,
             &self.header,
             &self.specs,
+            &self.mem_specs,
             self.max_records,
             expected,
         )?;
@@ -148,6 +172,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
                 .map_err(|_| CellExecutionError::CommitUncertain)?;
         }
         self.owner = replayed.owner;
+        self.mem_owner = replayed.mem_owner;
         self.head = replayed.head;
         self.length = replayed.length;
         self.healthy = true;
@@ -167,7 +192,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
         self.owner
             .check_reset(scope, source_frontier, writer_epoch)?;
         let payload = encode_reset(index, source_frontier, writer_epoch);
-        self.check_reserved_capacity(payload.len(), self.owner.pending_record_reservations())?;
+        self.check_reserved_capacity(payload.len(), self.pending_record_reservations())?;
         self.persist(payload)?;
         if let Err(error) = self
             .owner
@@ -208,6 +233,10 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
             return Err(CellExecutionError::CapacityExceeded);
         }
         Ok(())
+    }
+
+    fn pending_record_reservations(&self) -> usize {
+        self.owner.pending_record_reservations() + self.mem_owner.reservations()
     }
 
     fn persist(&mut self, payload: Vec<u8>) -> Result<(), CellExecutionError> {
@@ -264,6 +293,7 @@ fn check_journal_limits(
 
 struct ReplayedJournal {
     owner: CellPartitionOwnerV1,
+    mem_owner: CellMemStoreV1,
     head: Option<JournalAnchor>,
     length: u64,
     complete: bool,
@@ -273,6 +303,7 @@ fn replay_journal(
     file: &mut File,
     header: &[u8],
     specs: &[CellJournalPartitionV1],
+    mem_specs: &[CellMemJournalPartitionV1],
     max_records: usize,
     expected: Option<JournalAnchor>,
 ) -> Result<ReplayedJournal, CellExecutionError> {
@@ -292,6 +323,7 @@ fn replay_journal(
         return Err(CellExecutionError::JournalCorrupt);
     }
     let mut owner = initial_owner(specs)?;
+    let mut mem_owner = CellMemStoreV1::new(mem_specs)?;
     let mut offset = HEADER_BYTES;
     let mut head = None;
     let mut count = 0;
@@ -323,7 +355,21 @@ fn replay_journal(
         if anchor.checkpoint_digest.as_array() != &bytes[end - 32..end] {
             return Err(CellExecutionError::JournalCorrupt);
         }
-        apply_record(payload, specs, &mut owner)?;
+        memory::apply_record(
+            payload,
+            header,
+            specs,
+            mem_specs,
+            &mut owner,
+            &mut mem_owner,
+        )?;
+        memory::check_replayed_capacity(
+            header,
+            anchor.sequence,
+            end as u64,
+            max_records,
+            owner.pending_record_reservations() + mem_owner.reservations(),
+        )?;
         if expected == Some(anchor) {
             witnessed = true;
         }
@@ -335,6 +381,7 @@ fn replay_journal(
     }
     Ok(ReplayedJournal {
         owner,
+        mem_owner,
         head,
         length: offset as u64,
         complete: offset == bytes.len(),
@@ -351,7 +398,7 @@ impl<W: AnchorWitnessStore> CellStateOwnerV1 for CellOwnerJournalV1<W> {
         self.owner.check_admission(&admission)?;
         validate_admission_model(&self.specs[index].definition, &admission.model_request)?;
         let payload = encode_admission(index, &admission);
-        let reservations = self.owner.pending_record_reservations()
+        let reservations = self.pending_record_reservations()
             + 1
             + usize::from(admission.host_queue_age_micros.is_none());
         self.check_reserved_capacity(payload.len(), reservations)?;
@@ -389,7 +436,7 @@ impl<W: AnchorWitnessStore> CellStateOwnerV1 for CellOwnerJournalV1<W> {
         }
         let payload =
             encode_host_queue_age(index, operation_id, request_digest, host_queue_age_micros);
-        self.check_reserved_capacity(payload.len(), self.owner.pending_record_reservations() - 1)?;
+        self.check_reserved_capacity(payload.len(), self.pending_record_reservations() - 1)?;
         self.persist(payload)?;
         if let Err(error) = self.owner.record_host_queue_age(
             scope,
@@ -470,7 +517,7 @@ fn initial_owner(
     specs: &[CellJournalPartitionV1],
 ) -> Result<CellPartitionOwnerV1, CellExecutionError> {
     let mut owner =
-        CellPartitionOwnerV1::new(specs.len(), /*max_receipts_per_partition*/ 4096)?;
+        CellPartitionOwnerV1::new(specs.len().max(1), /*max_receipts_per_partition*/ 4096)?;
     for spec in specs {
         owner.admit(
             spec.scope.clone(),

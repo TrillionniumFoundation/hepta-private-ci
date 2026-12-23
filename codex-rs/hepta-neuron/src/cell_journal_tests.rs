@@ -20,6 +20,8 @@ mod export;
 mod history;
 #[path = "cell_inference_clock_journal_tests.rs"]
 mod inference_clock;
+#[path = "cell_mem_journal_tests.rs"]
+mod memory;
 #[path = "cell_queue_cost_journal_tests.rs"]
 mod queue_cost;
 #[path = "cell_journal_readback_tests.rs"]

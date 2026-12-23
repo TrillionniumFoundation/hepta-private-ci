@@ -14,6 +14,7 @@ use super::CellOwnerJournalV1;
 use super::HEADER_BYTES;
 use super::MAX_JOURNAL_BYTES;
 use super::initial_owner;
+use super::memory::apply_record;
 use super::next_anchor;
 use crate::AnchorWitnessStore;
 use crate::CellDecisionReceiptV1;
@@ -23,7 +24,7 @@ use crate::CellScopeV1;
 use crate::CellStateOwnerV1;
 use crate::JournalAnchor;
 use crate::cell_journal_codec::MAX_FRAME_BYTES;
-use crate::cell_journal_codec::apply_record;
+use crate::cell_mem_owner::CellMemStoreV1;
 
 const MAX_QUERIES: usize = 64;
 // Sum of original commit payloads and bounded numerical checkpoint encodings.
@@ -144,6 +145,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
                 return Err(CellExecutionError::JournalCorrupt.into());
             }
             let mut owner = initial_owner(&self.specs)?;
+            let mut mem_owner = CellMemStoreV1::new(&self.mem_specs)?;
             let mut offset = HEADER_BYTES;
             let mut head = None;
             let mut checkpoints = vec![None; queries.len()];
@@ -189,7 +191,21 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
                 let before_revision = query
                     .map(|(_, query)| owner.snapshot(&query.scope).map(|s| s.revision))
                     .transpose()?;
-                apply_record(payload, &self.specs, &mut owner)?;
+                apply_record(
+                    payload,
+                    &self.header,
+                    &self.specs,
+                    &self.mem_specs,
+                    &mut owner,
+                    &mut mem_owner,
+                )?;
+                super::memory::check_replayed_capacity(
+                    &self.header,
+                    anchor.sequence,
+                    end as u64,
+                    self.max_records,
+                    owner.pending_record_reservations() + mem_owner.reservations(),
+                )?;
                 if let Some((index, query)) = query {
                     if anchor != query.commit_frame_anchor {
                         return Err(ReadFailure::Query(CellExecutionError::OperationConflict));
