@@ -1,0 +1,42 @@
+{
+  "elapsed_ns": 43837951,
+  "failure": "Traceback (most recent call last):\n  File \"/home/qian-qi/.cache/hepta-ndu-cardinality-282018167c22-v1/source/check_cardinality.py\", line 221, in main\n    import torch\n  File \"/home/qian-qi/.cache/hepta-ndu-joint-282018167c22/venv/lib/python3.14/site-packages/torch/__init__.py\", line 495, in <module>\n    _load_global_deps()\n    ~~~~~~~~~~~~~~~~~^^\n  File \"/home/qian-qi/.cache/hepta-ndu-joint-282018167c22/venv/lib/python3.14/site-packages/torch/__init__.py\", line 453, in _load_global_deps\n    _preload_cuda_deps(err)\n    ~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/home/qian-qi/.cache/hepta-ndu-joint-282018167c22/venv/lib/python3.14/site-packages/torch/__init__.py\", line 379, in _preload_cuda_deps\n    raise err\n  File \"/home/qian-qi/.cache/hepta-ndu-joint-282018167c22/venv/lib/python3.14/site-packages/torch/__init__.py\", line 424, in _load_global_deps\n    ctypes.CDLL(global_deps_lib_path, mode=ctypes.RTLD_GLOBAL)\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ctypes/__init__.py\", line 433, in __init__\n    self._handle = self._load_library(name, mode, handle, winmode)\n                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/ctypes/__init__.py\", line 475, in _load_library\n    return _dlopen(name, mode)\nOSError: /home/qian-qi/.cache/hepta-ndu-joint-282018167c22/venv/lib/python3.14/site-packages/torch/lib/libtorch_global_deps.so: cannot open shared object file: No such file or directory\n",
+  "identity_before": {
+    "freeze": {
+      "bytes": 632,
+      "sha256": "11139f2e571b887d21a2f64f83144d1f40278c81143ace7e4aa5808714a07d80"
+    },
+    "sources": {
+      "QUALIFICATION_PROTOCOL.md": {
+        "bytes": 3359,
+        "sha256": "1b5b08516e0eb2226bc06eefa04f01e1f10d480c1b2526811c7599d92d069cfb"
+      },
+      "THEORY_ZH.md": {
+        "bytes": 4840,
+        "sha256": "cbbd181d475bd3124f0cd00b29bf6f9fe0121f8cf4b8fac6185d829e7731f4e5"
+      },
+      "cardinality_policy.py": {
+        "bytes": 3937,
+        "sha256": "5324fc6071f171e2588acb1b8e8b0546ebabaad50a2aa7e6ea13610b482f47d6"
+      },
+      "check_cardinality.py": {
+        "bytes": 14465,
+        "sha256": "276ffcadd5a48fe811057be6fe258b15740a98bd22428673867966d03e372343"
+      }
+    }
+  },
+  "passed": false,
+  "plan": {
+    "admissible_masks": 963,
+    "completion_chains": 64,
+    "configurations": 63,
+    "counterexamples": 3,
+    "gradient_coordinates": 5175,
+    "model_forwards": 0,
+    "optimizer_updates": 0,
+    "rejection_cases": 16,
+    "sampled_paths": 189
+  },
+  "publication": "a22f772fd89e29d03d4e64f2ea8d9c12fe3dc23f",
+  "schema": "hepta.ndu.cardinality-qualification.v1"
+}
