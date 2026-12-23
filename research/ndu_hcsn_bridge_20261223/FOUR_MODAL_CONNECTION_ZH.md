@@ -73,7 +73,9 @@ z_T=(\operatorname{flatten}(s_T)+0.2)/0.1.
 
 要把同一问题放到现成四模态头，下一项数据前置工作是完成原 P/E bank 合同。受审快照中已接收 15 个模型资产共 `1,525,810,627` 字节和 first12 前向结果；完整 64-bank、实际四模态训练及生成策略收益仍标为开放。P 要求 16 份原视频完整身份共 `1,956,384,776` 字节，按固定参与者划分 8 train／8 eval，并保留原媒体窗口与损坏规则。P 的输出上限是 4 MiB／152 文件，E 的上限是 8 MiB／295 文件；不能用假字幕、替换缺音轨或重复一份 embedding 补齐 bank。
 
-当完整 bank 的原件、来源和 64 次实际 encoder 输出被接收后，才冻结新的四模态初值桥接资格与联合训练协议。先做真实 adapter→phase→四头的有限差分／VJP、实际 codec 输出与梯度范围检查，再运行固定预算的原网络、冻结 phase、训练 phase 对照。此前已存在的有限树、first12 重复前向或 generic Bellman 验证都不能代替这项自然媒体实验。
+完整 bank 原件与64次实际encoder输出现已接收；当前295文件又通过两次完整字节SHA与目录集合复核。已发布的 [natural phase候选](../ndu_natural_phase_20261223/SOURCE_AUDIT_AND_DESIGN_ZH.md) 保留原反馈advance和四类真实codec，定义原网络、固定phase、可训练phase三臂及四轮完整提案。实际序列化输出的 [NDU接受界](../ndu_natural_phase_20261223/ACCEPTANCE_SEMANTICS_ZH.md) 已推导，下一步仍需先完成Torch边界与实际试跑，再冻结三臂执行绑定并运行。此前的有限树、first12重复前向或generic Bellman验证不能代替这项自然媒体实验。
+
+批量VJP第二次Colab资格已经通过 [完整原数组独立核验](../ndu_hcsn_vectorized_20261223/VJP_RESULTS_ZH.md)。Torch的22文件资格闭包与独立读取器也已发布，但实际Torch资格和自然媒体pilot/训练尚未执行。新查明的generic private600合同允许精确SHA绑定的新worker；固定owned-encoder专用recipe的限制不适用于这一通道。仍需完成新的分卷输出、4MiB单文件及96MiB总量保全封装，并绑定实际通过资格的依赖身份。
 
 原 E64 worker 使用 `torch.inference_mode()`，保存冻结预训练模型的 4×768 输出。因此基于该 bank 的 adapter→phase→四头训练，只会把梯度传到 adapter 和后续合法参数；它不会更新产生 bank 的预训练 encoder 权重。若要联合训练那个 encoder，必须另行接通在线实际 forward／autograd，保存其计算图并计入模型与激活内存，不能将离线向量当作仍连接原神经网的张量。
 

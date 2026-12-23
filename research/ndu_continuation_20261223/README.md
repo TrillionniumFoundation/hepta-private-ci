@@ -23,13 +23,16 @@ values that improve generated content enough to pay for the controller.
 | [Nine-run training results](../ndu_hcsn_bridge_20261223/TRAINING_RESULTS_ZH.md) | Complete encoder/phase/head training: positive trainable-versus-fixed result, negative mean versus MLP, actual costs and independent checks |
 | [Phase state representation](../ndu_hcsn_bridge_20261223/INVERTIBILITY_AND_REPRESENTATION_ZH.md) | A real-arithmetic discrete inverse bound and its implications for encoder information, parameter identifiability and training comparisons |
 | [Batched phase forward](../ndu_hcsn_vectorized_20261223/RESULTS_ZH.md) | Complete-trace independent audit and 54 Colab pairs: batch-32/128 throughput gains and retained batch-1 slowdown |
+| [Batched phase VJP](../ndu_hcsn_vectorized_20261223/VJP_RESULTS_ZH.md) | Separately retained second qualification, all 1,901 logical cases and 816 objectives independently audited; no backward speed claim |
 | [Natural-media preparation status](../ndu_natural_p16_20261223/evidence/P16_STATUS_SUMMARY.json) | Aggregate P16 completion and audit counts; original media and per-context provenance remain private pending specific publication authorization |
 
 ## Current natural-input and derivative progress
 
 All 64 real encoder forwards on 16 natural contexts are complete, with independent F32/direction/concatenation checks and full originals on the owned host. See [E64 results](../ndu_natural_p16_20261223/e64_verification/README_ZH.md). Media and embeddings remain private. Existing typed text/image/audio/video heads and feedback advance provide the next three-arm initial-phase training target; that experiment remains unexecuted.
 
-The [batched VJP source](../ndu_hcsn_vectorized_20261223/VJP_DESIGN_ZH.md) and [Torch boundary qualification protocol](../ndu_hcsn_torch_20261223/TORCH_QUALIFICATION_PROTOCOL.json) are published. A local VJP producer PASS was observed, but its original archive was lost during execution-environment replacement before independent array review. The [explicit loss witness](../ndu_hcsn_vectorized_20261223/evidence/first_run_lost/FIRST_RUN_TOOL_WITNESS.json) preserves the distinction; a separately retained qualification is required.
+The [batched VJP qualification](../ndu_hcsn_vectorized_20261223/VJP_RESULTS_ZH.md) now has a separately identified second Colab run and a first-attempt independent array PASS: 1,901 logical cases, 7,569 lossless objects, 204 directions and 816 independently checked objectives. The complete original archive and full audit JSON are published. The first local run's original was lost during execution-environment replacement; its [explicit loss witness](../ndu_hcsn_vectorized_20261223/evidence/first_run_lost/FIRST_RUN_TOOL_WITNESS.json) remains a distinct, incomplete record.
+
+The [Torch qualification protocol](../ndu_hcsn_torch_20261223/TORCH_QUALIFICATION_PROTOCOL.json), 22-file scientific closure and [independent artifact reader](../ndu_hcsn_torch_20261223/ARTIFACT_AUDIT_ZH.md) are frozen before any Torch qualification outcome. The [natural phase candidate](../ndu_natural_phase_20261223/SOURCE_AUDIT_AND_DESIGN_ZH.md) includes real codecs, all four proposal rounds and an [actual-output NDU acceptance bound](../ndu_natural_phase_20261223/ACCEPTANCE_SEMANTICS_ZH.md). All 295 current private-bank files have passed a fresh two-pass hash admission; no natural pilot, training or evaluation has yet run. A versioned generic private-Colab transport is being connected to the frozen scientific design.
 
 ## Evidence and version boundaries
 

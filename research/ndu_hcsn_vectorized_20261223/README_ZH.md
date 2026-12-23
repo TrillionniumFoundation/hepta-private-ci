@@ -1,8 +1,10 @@
 # 固定 HCSN phase 的批量前向资格与计时
 
 本目录把原 `83af33e9…` 桥接中的逐样本、逐神经元标量运算合并为 NumPy 数组运算。
-物理字段、两层 sample-and-hold、RK4、初态映射及双 readout 保留。原训练和结果不修改；
-这里不训练模型，不提供新的 VJP，也不能直接替换旧 trainer 的 backward 接口。
+物理字段、两层 sample-and-hold、RK4、初态映射及双 readout 保留。原训练和结果不修改。
+后续已加入独立的批量 VJP 并完成第二次 Colab 资格与原数组核验，见
+[VJP_RESULTS_ZH.md](VJP_RESULTS_ZH.md)；接入旧 trainer 仍需验证实际调用边界与完整训练。
+54 对正式前向计时也已完成，见 [RESULTS_ZH.md](RESULTS_ZH.md)。以下保留最初前向资格的来源与范围。
 
 `VectorizedPhaseBridge(reference).forward(weights, body, x, steps=4)` 接收 `[N,128]` 输入。
 低层 `run(inputs, body, initial)` 接收 `[time,N,1]` 外部输入与 `[N,2,4,2]` 初态。
@@ -69,7 +71,7 @@ python research/ndu_hcsn_vectorized_20261223/audit_forward_artifact.py \
 
 原标量实现的预定32行 profile 保存了所有记录，观察到9216次 `channels` 调用；嵌套
 `_rhs` 与 `channels` 的累计时间不能相加。该 instrumentation 计时不构成批量加速测量。
-正式配对计时仍要求单独的精确云入口、资源与完整数值验收。
+后续正式配对计时使用单独的精确云入口和完整数值验收，结果另见上述报告。
 
 ## 运行入口与计时边界
 
