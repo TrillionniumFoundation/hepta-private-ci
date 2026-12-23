@@ -593,28 +593,42 @@ async fn q24_next_use_command_healthy_evidence_readback_then_publication_withdra
     let server = next::serve(Arc::clone(&service.owner), channel);
     let completed = client.attest_completed_task().await?;
     let bytes = f.f.original.bytes()?;
-    let (evidence, channel) =
-        next::evidence_client_with_timeout(&context, std::time::Duration::from_secs(/*secs*/ 30))?;
-    let evidence_server = next::serve_evidence(Arc::clone(&service.owner), channel);
+    // The legacy observation lane must still reject a 30 s configuration.
+    assert!(
+        next::evidence_client_with_timeout(&context, std::time::Duration::from_secs(/*secs*/ 30),)
+            .is_err()
+    );
+    // Full CURRENT uses the original command capability, pinned to this result.
+    // A recovered read-only client cannot request a second attestation.
+    let (evidence, channel) = next::client(
+        context.clone(),
+        /*readback_only*/ true,
+        /*retained*/ Some(completed.clone()),
+    )?;
+    let evidence_server = next::serve(Arc::clone(&service.owner), channel);
+    assert!(matches!(
+        evidence.attest_completed_task().await,
+        Err(OriginalCircuitNextUseCommandErrorV1::ReadbackRequired)
+    ));
     assert_eq!(
-        evidence
-            .readback(completed.snapshot(), completed.receipt())
-            .await?,
+        evidence.receipt_attestation(completed.receipt()).await?,
         *completed.attestation(),
     );
     f.f.original.version.withdraw()?;
     assert!(
         evidence
-            .readback(completed.snapshot(), completed.receipt())
+            .receipt_attestation(completed.receipt())
             .await
             .is_err()
     );
     drop(evidence);
-    assert!(
+    // The command protocol returns Uncertain for withdrawal, then observes EOF.
+    // Exactly the healthy read and the rejected withdrawal reached the owner.
+    assert_eq!(
         evidence_server
             .join()
-            .map_err(|_| anyhow::anyhow!("withdrawn Observer"))?
-            .is_err()
+            .map_err(|_| anyhow::anyhow!("withdrawn Observer"))??,
+        2
     );
     assert!(matches!(
         client.readback().await,
@@ -630,8 +644,8 @@ async fn q24_next_use_command_healthy_evidence_readback_then_publication_withdra
 }
 
 // Timing diagnostic for healthy command and evidence reads from live owners.
-// Both use the finite 30 s fixture timeout; no cache or owner is replaced.
-// The separate late-ACK withdrawal regression retains its 500 ms evidence timeout.
+// Full CURRENT uses the existing read-only command interface and its 30 s bound.
+// The legacy evidence lane and late-ACK regression retain their 500 ms bound.
 #[tokio::test]
 async fn original_next_use_evidence_timing_diagnostic() -> anyhow::Result<()> {
     let f = CompletionFixture::ready(None).await?;
@@ -654,13 +668,25 @@ async fn original_next_use_evidence_timing_diagnostic() -> anyhow::Result<()> {
     assert_eq!(command_current, completed);
     assert_eq!(f.f.original.bytes()?, before);
 
-    let (evidence, channel) =
-        next::evidence_client_with_timeout(&context, std::time::Duration::from_secs(/*secs*/ 30))?;
-    let evidence_server = next::serve_evidence(Arc::clone(&service.owner), channel);
+    // The legacy observation lane must still reject a 30 s configuration.
+    assert!(
+        next::evidence_client_with_timeout(&context, std::time::Duration::from_secs(/*secs*/ 30),)
+            .is_err()
+    );
+    // Full CURRENT uses the original command capability, pinned to this result.
+    // A recovered read-only client cannot request a second attestation.
+    let (evidence, channel) = next::client(
+        context.clone(),
+        /*readback_only*/ true,
+        /*retained*/ Some(completed.clone()),
+    )?;
+    let evidence_server = next::serve(Arc::clone(&service.owner), channel);
+    assert!(matches!(
+        evidence.attest_completed_task().await,
+        Err(OriginalCircuitNextUseCommandErrorV1::ReadbackRequired)
+    ));
     let started = std::time::Instant::now();
-    let evidence_current = evidence
-        .readback(completed.snapshot(), completed.receipt())
-        .await;
+    let evidence_current = evidence.receipt_attestation(completed.receipt()).await;
     eprintln!(
         "LEARN_FDE_C_TIMING evidence_readback_elapsed_us={} result={:?}",
         started.elapsed().as_micros(),

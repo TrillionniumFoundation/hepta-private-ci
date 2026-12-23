@@ -1,3 +1,4 @@
+use crate::credential_store;
 use crate::dpapi;
 use crate::logging::debug_log;
 use crate::resolved_permissions::ResolvedWindowsSandboxPermissions;
@@ -11,6 +12,7 @@ use crate::setup::gather_write_roots_for_permissions;
 use crate::setup::offline_proxy_settings_from_env;
 use crate::setup::run_elevated_setup_with_proxy_settings;
 use crate::setup::run_setup_refresh_with_overrides_and_proxy_settings;
+#[cfg(test)]
 use crate::setup::sandbox_users_path;
 use crate::setup::setup_marker_path;
 use crate::setup_mutex::acquire_named_mutex;
@@ -88,19 +90,8 @@ fn load_marker(codex_home: &Path) -> Result<Option<SetupMarker>> {
 }
 
 fn load_users(codex_home: &Path) -> Result<Option<SandboxUsersFile>> {
-    let Some(bytes) = read_state_record(&sandbox_users_path(codex_home))? else {
-        return Ok(None);
-    };
-    match serde_json::from_slice(&bytes) {
-        Ok(users) => Ok(Some(users)),
-        Err(error) => {
-            debug_log(
-                &format!("sandbox users parse failed: {error}"),
-                Some(codex_home),
-            );
-            Ok(None)
-        }
-    }
+    credential_store::read_protected_users(codex_home)
+        .context("validate retained sandbox credentials without repairing or replacing them")
 }
 
 // Retained solely for the original diagnostic deletion controls. Production
@@ -136,19 +127,12 @@ fn select_identity(
         Some(m) if m.version_matches() => m,
         _ => return Ok(None),
     };
-    let users = match load_users(codex_home)? {
-        Some(u) if u.version_matches() => u,
-        _ => return Ok(None),
+    let Some((username, password)) =
+        credential_store::verified_identity(codex_home, network_identity)?
+    else {
+        return Ok(None);
     };
-    let chosen = match network_identity {
-        SandboxNetworkIdentity::Offline => users.offline,
-        SandboxNetworkIdentity::Online => users.online,
-    };
-    let password = decode_password(&chosen)?;
-    Ok(Some(SandboxIdentity {
-        username: chosen.username,
-        password,
-    }))
+    Ok(Some(SandboxIdentity { username, password }))
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -167,6 +151,8 @@ pub fn require_logon_sandbox_creds(
 ) -> Result<SandboxCreds> {
     // Re-read readiness after any other setup operation has completed.
     let _setup_guard = acquire_named_mutex(SETUP_MUTEX_NAME)?;
+    // Invalid existing credentials remain an error even when readiness is absent.
+    let _existing_users = load_users(codex_home)?;
     let sandbox_dir = crate::setup::sandbox_dir(codex_home);
     let needed_read = read_roots_override
         .map(<[PathBuf]>::to_vec)

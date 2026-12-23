@@ -1,6 +1,7 @@
-//! Original setup-owner provenance only, not private-namespace or launch authority.
+//! Original setup-owner and protected credential custody, without launch authority.
 use super::SandboxCreds;
 use super::decode_password;
+use crate::credential_store::ProtectedCredentialFile;
 use crate::setup::OFFLINE_USERNAME;
 use crate::setup::ONLINE_USERNAME;
 use crate::setup::SandboxUsersFile;
@@ -100,8 +101,9 @@ fn read_record(file: &mut File) -> Result<Vec<u8>> {
 
 /// Nonexportable observation from this original owner, never from caller DTO fields alone.
 /// Held bytes and path identity are continuous through startup. This does not
-/// establish the separate protected-namespace, ACL, funding or launch prerequisites.
+/// establish the separate filesystem ACL, funding or launch prerequisites.
 pub(crate) struct ManagedAccountSource {
+    protected_credentials: ProtectedCredentialFile,
     home: PathBuf,
     requested_home: PathBuf,
     marker: HeldRecord,
@@ -113,6 +115,11 @@ pub(crate) struct ManagedAccountSource {
 
 impl ManagedAccountSource {
     pub(crate) fn select(codex_home: &Path, credentials: &SandboxCreds) -> Result<Self> {
+        let protected_credentials = ProtectedCredentialFile::retain_selected(
+            codex_home,
+            &credentials.username,
+            &credentials.password,
+        )?;
         let home = dunce::canonicalize(codex_home)?;
         let marker = HeldRecord::open(setup_marker_path(&home))?;
         let users = HeldRecord::open(sandbox_users_path(&home))?;
@@ -145,6 +152,7 @@ impl ManagedAccountSource {
             "managed account domain mismatch"
         );
         let mut source = Self {
+            protected_credentials,
             home,
             requested_home: codex_home.to_owned(),
             marker,
@@ -169,6 +177,7 @@ impl ManagedAccountSource {
             dunce::canonicalize(&self.requested_home)? == self.home,
             "managed source scope changed"
         );
+        self.protected_credentials.verify_existing_accounts()?;
         self.marker.revalidate()?;
         self.users.revalidate()?;
         anyhow::ensure!(

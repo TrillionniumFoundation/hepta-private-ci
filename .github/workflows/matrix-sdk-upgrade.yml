@@ -123,8 +123,6 @@ jobs:
       CARGO_PROFILE_DEV_DEBUG: "0"
       CARGO_PROFILE_TEST_DEBUG: "0"
       CARGO_INCREMENTAL: "0"
-      CARGO_TARGET_DIR: ${{ runner.temp }}/matrix-sdk-target-${{ matrix.qualification }}
-      HEPTA_SDK_ARTIFACTS: ${{ runner.temp }}/sdk-qualification-${{ matrix.qualification }}
     steps:
       - name: Checkout exact SDK candidate
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
@@ -139,6 +137,9 @@ jobs:
         with:
           tool: just@1.51.0,nextest@0.9.103
       - name: Run the real isolated SDK compatibility fixture
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/matrix-sdk-target-${{ matrix.qualification }}
+          HEPTA_SDK_ARTIFACTS: ${{ runner.temp }}/sdk-qualification-${{ matrix.qualification }}
         shell: bash
         run: |
           set -euo pipefail
@@ -503,6 +504,8 @@ jobs:
           PY
       - name: Strict final-source Matrix lint with both qualification features
         if: matrix.qualification == 'synapse-protocol'
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/matrix-sdk-target-${{ matrix.qualification }}
         working-directory: codex-rs
         shell: bash
         run: |
@@ -522,7 +525,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: matrix-sdk-${{ matrix.qualification }}-evidence
-          path: ${{ env.HEPTA_SDK_ARTIFACTS }}
+          path: ${{ runner.temp }}/sdk-qualification-${{ matrix.qualification }}
           if-no-files-found: error
           retention-days: 7
 

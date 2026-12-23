@@ -120,7 +120,8 @@ pub(crate) fn evidence_client(
     evidence_client_with_timeout(context, Duration::from_millis(/*millis*/ 500))
 }
 
-// Healthy full readbacks can use the command fixture's finite transport budget.
+// Legacy evidence exchanges must stay within RootObservationStream's 500 ms bound.
+// Full owner readbacks use the separate command client and its existing deadline.
 pub(crate) fn evidence_client_with_timeout(
     context: &OriginalCircuitNextUseCommandContextV1,
     timeout: Duration,

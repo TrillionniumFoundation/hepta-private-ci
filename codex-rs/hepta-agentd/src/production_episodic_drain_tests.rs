@@ -257,6 +257,7 @@ stream_max_retries = 0
         // unresolved owner even while the supervisor still says Running.
         assert_eq!(source.checks.load(Ordering::SeqCst), 3);
         assert!(host.writer().checkpoint_fenced());
+        assert!(state.is_fenced()?);
         // Existing recovery observation explicitly uses a read transaction
         // and rollback after a whole-owner fence; ordinary context stays denied.
         assert_eq!(host.writer().recovery_anchor().await?, before);

@@ -57,6 +57,8 @@ sqlx = { workspace = true }
 
 [dev-dependencies]
 codex-hepta-fleet = { workspace = true }
+# Unit tests observe the journal through its retained writer, without reopening it.
+codex-hepta-infer-core = { path = "../hepta-infer-core", features = ["qualification-owned-file-read"] }
 codex-hepta-paths = { workspace = true }
 codex-state = { workspace = true }
 codex-utils-cargo-bin = { workspace = true }
@@ -65,3 +67,6 @@ pretty_assertions = { workspace = true }
 tokio = { workspace = true, features = ["process"] }
 
 codex-app-server-client = { workspace = true, features = ["test-support"] }
+
+[target.'cfg(windows)'.dev-dependencies]
+codex-utils-path = { workspace = true }

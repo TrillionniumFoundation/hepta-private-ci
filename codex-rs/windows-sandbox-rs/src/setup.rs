@@ -357,7 +357,8 @@ fn run_setup_refresh_inner(
         proxy_ports: offline_proxy_settings.proxy_ports,
         allow_local_binding: offline_proxy_settings.allow_local_binding,
         otel: None,
-        real_user: std::env::var("USERNAME").unwrap_or_else(|_| "Administrators".to_string()),
+        real_user: crate::credential_store::native_primary_user_name()
+            .context("derive setup owner from the caller primary token")?,
         mode: SetupMode::Full,
         refresh_only: true,
     };
@@ -1095,7 +1096,8 @@ fn run_elevated_setup_inner(
         deny_write_paths,
         proxy_ports: offline_proxy_settings.proxy_ports,
         allow_local_binding: offline_proxy_settings.allow_local_binding,
-        real_user: std::env::var("USERNAME").unwrap_or_else(|_| "Administrators".to_string()),
+        real_user: crate::credential_store::native_primary_user_name()
+            .context("derive setup owner from the caller primary token")?,
         otel: codex_otel::global_statsig_metrics_settings(),
         mode: SetupMode::Full,
         refresh_only: false,
@@ -1114,6 +1116,8 @@ pub fn run_elevated_provisioning_setup(
     real_user: &str,
     settings: crate::WindowsSandboxProvisioningSettings,
 ) -> Result<()> {
+    crate::credential_store::require_primary_user_name(real_user)
+        .context("bind explicit provisioning owner to the caller primary token")?;
     if !codex_home.is_absolute()
         || !matches!(
             codex_home.components().next(),

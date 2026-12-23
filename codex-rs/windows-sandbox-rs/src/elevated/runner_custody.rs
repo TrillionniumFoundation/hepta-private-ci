@@ -1,3 +1,4 @@
+use crate::token::fresh_managed_base::FreshManagedRunnerBase;
 use codex_utils_pty::ProcessCleanupCustody;
 use codex_utils_pty::ProcessCleanupObservation;
 use std::collections::BTreeMap;
@@ -56,6 +57,16 @@ struct CleanupFacts {
     observed_late: Option<bool>,
 }
 
+/// A keepalive has no query, mutation, launch or qualification operation.
+/// Production retains only the same typed managed-base owner; tests can retain
+/// a native File to exercise lifetime independently of managed account setup.
+pub(super) trait RunnerResourceKeepalive: Send + Sync {}
+
+impl RunnerResourceKeepalive for Mutex<FreshManagedRunnerBase> {}
+
+#[cfg(test)]
+impl RunnerResourceKeepalive for std::fs::File {}
+
 /// This process-local registry preserves custody through server/session teardown.
 /// It is not a durable ledger and cannot establish custody across process restart.
 pub(crate) struct RunnerCustody {
@@ -63,6 +74,7 @@ pub(crate) struct RunnerCustody {
     handle: Arc<OwnedHandle>,
     registry: Weak<RunnerCustodyRegistry>,
     facts: Mutex<CleanupFacts>,
+    managed_resource: Mutex<Option<Arc<dyn RunnerResourceKeepalive>>>,
 }
 
 /// Cleanup of an earlier command does not change that command's failure result.
@@ -181,6 +193,7 @@ impl RunnerAdmission {
             handle,
             registry: Arc::downgrade(&self.registry),
             facts: Mutex::new(CleanupFacts::default()),
+            managed_resource: Mutex::new(/*t*/ None),
         });
         let mut state = self.registry.locked();
         // Only this linear reservation may replace its own Reserved entry.
@@ -217,6 +230,65 @@ impl Drop for RunnerAdmission {
 }
 
 impl RunnerCustody {
+    /// Retain the existing resource owner before transport setup can fail.
+    /// A second owner cannot replace the first one. An invalid/poisoned
+    /// observation retains the first resource and keeps admission fenced.
+    pub(super) fn retain_managed_resource(
+        &self,
+        resource: Arc<dyn RunnerResourceKeepalive>,
+    ) -> io::Result<()> {
+        let (mut retained, poisoned) = match self.managed_resource.lock() {
+            Ok(retained) => (retained, false),
+            Err(poisoned) => (poisoned.into_inner(), true),
+        };
+        if retained.is_some() {
+            drop(retained);
+            if poisoned {
+                self.mark_cleanup_observation_lost();
+            }
+            return Err(io::Error::new(
+                io::ErrorKind::AlreadyExists,
+                "runner managed resource was already retained",
+            ));
+        }
+        *retained = Some(resource);
+        drop(retained);
+        if poisoned {
+            self.mark_cleanup_observation_lost();
+            return Err(io::Error::other("runner resource custody poisoned"));
+        }
+        let facts = match self.cleanup_facts() {
+            Ok(facts) => facts,
+            Err(error) => {
+                self.mark_cleanup_observation_lost();
+                return Err(error);
+            }
+        };
+        if facts.native_exit.is_some() {
+            self.release_managed_resource();
+            return Err(io::Error::other("runner was already observed terminal"));
+        }
+        if facts.original_failed || facts.cleanup_observation_lost {
+            return Err(io::Error::other(
+                "runner resource custody is already refused",
+            ));
+        }
+        Ok(())
+    }
+
+    /// Release only after an exact native terminal observation. Drop the
+    /// keepalive outside this mutex and the registry mutex.
+    fn release_managed_resource(&self) {
+        let retained = {
+            let mut retained = match self.managed_resource.lock() {
+                Ok(retained) => retained,
+                Err(poisoned) => poisoned.into_inner(),
+            };
+            retained.take()
+        };
+        drop(retained);
+    }
+
     pub(super) fn publish_owner_facts(
         &self,
         deadline: Option<Instant>,
@@ -249,6 +321,9 @@ impl RunnerCustody {
         let terminal = facts.native_exit.is_some();
         let unknown = facts.original_failed || facts.cleanup_observation_lost;
         drop(facts);
+        if terminal {
+            self.release_managed_resource();
+        }
         if let Some(registry) = self.registry.upgrade()
             && (terminal || unknown)
         {
@@ -305,6 +380,7 @@ impl RunnerCustody {
                 .map(|deadline| Instant::now() >= deadline);
         }
         drop(facts);
+        self.release_managed_resource();
         if let Some(registry) = self.registry.upgrade() {
             registry.update(self, /*terminal*/ true);
         }

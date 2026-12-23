@@ -45,6 +45,8 @@ impl Fixture {
     async fn new() -> Self {
         let temp = TempDir::new().expect("private fixture");
         let authority_dir = temp.path().join("authority");
+        // The Windows owner creates the missing leaf with its protected DACL.
+        #[cfg(not(windows))]
         std::fs::create_dir(&authority_dir).expect("authority directory");
         #[cfg(unix)]
         {

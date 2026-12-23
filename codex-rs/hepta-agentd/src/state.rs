@@ -1,5 +1,6 @@
 use std::sync::Arc;
 use std::sync::Mutex;
+use std::sync::atomic::Ordering;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 
@@ -590,6 +591,15 @@ impl AgentdState {
         generation_before_read: u64,
         record: Result<AgentRecord, FleetRegistryError>,
     ) -> Result<GenerationObservationOutcome, AgentdError> {
+        // The retained owner can fail after its control reply is cancelled.
+        // Reconcile its sticky latch before publishing a runtime observation;
+        // the dropped reply cannot be relied on to mark the runtime fenced.
+        if self.episodic_import_unresolved.load(Ordering::Acquire) {
+            let already_fenced = self.runtime.lock().map_err(poisoned_state)?.fenced;
+            if !already_fenced {
+                self.mark_fenced();
+            }
+        }
         let record = record.map_err(|_| {
             self.mark_fenced();
             AgentdError::GenerationFenced(format!(
@@ -866,7 +876,8 @@ impl AgentdState {
     }
 
     pub(crate) fn is_fenced(&self) -> Result<bool, AgentdError> {
-        Ok(self.runtime.lock().map_err(poisoned_state)?.fenced)
+        let runtime_fenced = self.runtime.lock().map_err(poisoned_state)?.fenced;
+        Ok(runtime_fenced || self.episodic_import_unresolved.load(Ordering::Acquire))
     }
 
     pub(crate) fn automation_admission_ready(&self) -> Result<bool, AgentdError> {

@@ -53,6 +53,8 @@ use crate::protocol::LEGACY_UNRESOLVED_MODEL_VERSION;
 
 #[path = "durable_payloads.rs"]
 mod payloads;
+#[path = "durable_relations.rs"]
+mod relations;
 #[cfg(windows)]
 #[path = "durable_windows.rs"]
 mod windows;
@@ -62,6 +64,7 @@ mod platform;
 use platform::Directory;
 
 const STORE_SCHEMA: u32 = 2;
+const LEGACY_RELATION_STORE_SCHEMA: u32 = 4;
 const MAX_STATE_BYTES: u64 = 32 * 1024 * 1024;
 const LEGACY_CONTEXT_PROFILE_DOMAIN: &[u8] = b"hepta.prompt-registry.legacy-context-profile.v1";
 const MIGRATION_REASON_DOMAIN: &[u8] = b"hepta.prompt-registry.migration.v1-v2";
@@ -441,6 +444,12 @@ struct StoredV2 {
     maximum_records: usize,
     factors: Vec<StoredFactor>,
     realizations: Vec<StoredRealization>,
+    #[serde(
+        default,
+        deserialize_with = "relations::deserialize_present",
+        skip_serializing_if = "Option::is_none"
+    )]
+    relations: Option<Vec<relations::StoredRelation>>,
     bindings: Vec<StoredBindingV2>,
     payloads: Vec<StoredPayload>,
     supersessions: Vec<StoredSupersession>,
@@ -607,6 +616,7 @@ fn stored_metadata(registry: &PromptRegistry) -> StoredV2 {
                 active: realization.active,
             })
             .collect(),
+        relations: relations::stored_relations(registry),
         bindings: registry
             .realization_bindings
             .values()
@@ -669,6 +679,15 @@ fn validate_stored_v2_header(
     if stored.maximum_records != configured_maximum {
         return Err(DurableRegistryError::ConfigurationMismatch);
     }
+    if stored
+        .factors
+        .len()
+        .saturating_add(stored.realizations.len())
+        .saturating_add(stored.relations.as_ref().map_or(/*default*/ 0, Vec::len))
+        > configured_maximum
+    {
+        return Err(DurableRegistryError::CapacityExceeded);
+    }
     Ok((revision, configured_maximum))
 }
 
@@ -694,10 +713,6 @@ fn restore_v2(
             return Err(DurableRegistryError::Corrupt);
         }
     }
-    if factors.len().saturating_add(realizations.len()) > configured_maximum {
-        return Err(DurableRegistryError::CapacityExceeded);
-    }
-
     let mut realization_bindings = BTreeMap::new();
     for stored_binding in stored.bindings {
         let binding = decode_binding_v2(stored_binding)?;
@@ -724,6 +739,8 @@ fn restore_v2(
             return Err(DurableRegistryError::Corrupt);
         }
     }
+
+    let relations = relations::restore_relations(stored.relations)?;
 
     let mut realization_supersessions = BTreeMap::new();
     for stored_supersession in stored.supersessions {
@@ -753,7 +770,7 @@ fn restore_v2(
         realization_bindings,
         realization_payloads,
         realization_supersessions,
-        relations: BTreeMap::new(),
+        relations,
         lifecycle_events,
         revision,
         lifecycle_frontier: stored.lifecycle_frontier,
@@ -897,6 +914,7 @@ fn validate_restored(registry: &PromptRegistry) -> Result<(), DurableRegistryErr
             .factors
             .len()
             .saturating_add(registry.realizations.len())
+            .saturating_add(registry.relations.len())
             > registry.maximum_records
     {
         return Err(DurableRegistryError::Corrupt);
@@ -909,6 +927,7 @@ fn validate_restored(registry: &PromptRegistry) -> Result<(), DurableRegistryErr
     // lifecycle byte. Imported migration events may share one revision; native
     // lifecycle mutations are strictly revision ordered.
     let mut replayed = BTreeMap::<StableId, Lifecycle>::new();
+    let mut ever_admitted = BTreeSet::new();
     let mut last_event_revision = 0_u64;
     let mut last_native_revision = 0_u64;
     let mut latest_revocation_revision = 0_u64;
@@ -982,6 +1001,9 @@ fn validate_restored(registry: &PromptRegistry) -> Result<(), DurableRegistryErr
                 Lifecycle::Revoked
             }
         };
+        if next == Lifecycle::Admitted {
+            ever_admitted.insert(&event.factor_id);
+        }
         replayed.insert(event.factor_id.clone(), next);
     }
     if replayed.len() != registry.factors.len()
@@ -997,6 +1019,8 @@ fn validate_restored(registry: &PromptRegistry) -> Result<(), DurableRegistryErr
             return Err(DurableRegistryError::Corrupt);
         }
     }
+
+    relations::validate_relations(registry, &ever_admitted)?;
 
     if registry.realizations.len() != registry.realization_bindings.len() {
         return Err(DurableRegistryError::Corrupt);
@@ -1314,7 +1338,7 @@ impl Store {
             2 => StoredAny::V2(
                 serde_json::from_value(value).map_err(|_| DurableRegistryError::Corrupt)?,
             ),
-            3 => {
+            3..=5 => {
                 let manifest =
                     serde_json::from_value(value).map_err(|_| DurableRegistryError::Corrupt)?;
                 let (payloads, state) =
@@ -1329,10 +1353,20 @@ impl Store {
 
     fn persist(&mut self, registry: &PromptRegistry) -> Result<(), DurableRegistryError> {
         let successor = self.payloads.successor(registry)?;
-        let bytes = serde_json::to_vec(&payloads::StoredV3 {
-            schema: 3,
-            state: stored_metadata(registry),
+        let mut state = stored_metadata(registry);
+        let payload_slot = successor.manifest_slot();
+        let schema = if payload_slot.is_some() {
+            state.schema = LEGACY_RELATION_STORE_SCHEMA;
+            state.relations.get_or_insert_with(Vec::new);
+            5
+        } else {
+            3
+        };
+        let bytes = serde_json::to_vec(&payloads::StoredManifest {
+            schema,
+            state,
             payload_references: successor.references(),
+            payload_slot,
         })
         .map_err(|_| DurableRegistryError::Unavailable)?;
         if u64::try_from(bytes.len()).unwrap_or(u64::MAX) > MAX_STATE_BYTES {

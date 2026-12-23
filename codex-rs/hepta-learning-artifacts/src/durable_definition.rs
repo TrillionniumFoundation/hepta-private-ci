@@ -634,19 +634,20 @@ impl<'a> Cursor<'a> {
 #[cfg(all(test, unix))]
 mod tests {
     use super::*;
+    use crate::test_support::FixtureValue;
     use codex_hepta_types::CellPersistenceClassV1;
     use codex_hepta_types::CellRoleV1;
     use codex_hepta_types::CellUpdateModeV1;
 
     fn id(value: &str) -> StableId {
-        StableId::new(value).expect("id")
+        StableId::new(value).fixture("id")
     }
 
     fn definition(generation: u64) -> CellDefinitionV2 {
         let digest = Digest32::of_bytes(&[generation as u8]);
         CellDefinitionV2 {
             cell_id: id("cell.durable"),
-            generation: Generation::new(generation).expect("generation"),
+            generation: Generation::new(generation).fixture("generation"),
             scope_digest: digest,
             lineage_digest: Digest32::of_bytes(b"lineage"),
             role: CellRoleV1::Representation,

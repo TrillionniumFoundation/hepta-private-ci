@@ -3,6 +3,7 @@ use crate::acl::add_deny_write_ace;
 use crate::acl::ensure_allow_mask_aces;
 use crate::acl::ensure_allow_write_aces;
 use crate::acl::fetch_dacl_handle;
+use crate::token::create_workspace_write_token_with_caps_and_read_sids_from;
 use crate::token::legacy_characterization::create_workspace_write_token_with_caps_from;
 use pretty_assertions::assert_eq;
 use windows_sys::Win32::Security::Authorization::DENY_ACCESS;
@@ -266,6 +267,7 @@ fn workspace_capabilities_gate_write_access_under_broad_identity_aces() -> Resul
     let cap_a = LocalSid::from_string("S-1-5-21-101-202-303-404")?;
     let cap_b = LocalSid::from_string("S-1-5-21-111-222-333-444")?;
     let other_cap = LocalSid::from_string("S-1-5-21-121-232-343-454")?;
+    let read_only = LocalSid::from_string("S-1-5-21-131-242-353-464")?;
     // SAFETY: base remains live while its logon SID is queried.
     let mut logon = unsafe { get_logon_sid_bytes(base.0)? };
     let mut everyone = unsafe { world_sid()? };
@@ -292,15 +294,42 @@ fn workspace_capabilities_gate_write_access_under_broad_identity_aces() -> Resul
     }
     let outside = fixture.path().join("outside");
     std::fs::create_dir(&outside)?;
-    // SAFETY: this deliberately unrelated cap belongs only to the outside root.
+    // The current capability-only token restricts reads as well as writes.
+    // Give this owned outside root a separate read-only SID so the original
+    // successful read does not rely on the broad identity grants above.
+    // SAFETY: the outside directory and both validated SIDs remain live.
     unsafe {
         ensure_allow_write_aces(&outside, &[other_cap.as_ptr()])?;
+        ensure_allow_mask_aces(
+            &outside,
+            &[read_only.as_ptr()],
+            windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_READ
+                | windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_EXECUTE,
+        )?;
     }
     std::fs::write(outside.join("keep.txt"), "outside")?;
-    // SAFETY: the owned base token and both accepted capability SIDs stay live.
+    // SAFETY: the owned base token and all three restricting SIDs stay live.
     let token = OwnedToken(unsafe {
-        create_workspace_write_token_with_caps_from(base.0, &[cap_a.as_ptr(), cap_b.as_ptr()])?
+        create_workspace_write_token_with_caps_and_read_sids_from(
+            base.0,
+            &[cap_a.as_ptr(), cap_b.as_ptr()],
+            &[read_only.as_ptr()],
+        )?
     });
+    // Read permission must come from the explicit read cohort; neither ambient
+    // identity nor the unrelated outside write capability may join that cohort.
+    // SAFETY: the owned token and every queried SID remain live.
+    let restricting_sids = unsafe {
+        (
+            token_has_restricting_sid(token.0, cap_a.as_ptr())?,
+            token_has_restricting_sid(token.0, cap_b.as_ptr())?,
+            token_has_restricting_sid(token.0, read_only.as_ptr())?,
+            token_has_restricting_sid(token.0, other_cap.as_ptr())?,
+            token_has_restricting_sid(token.0, logon.as_mut_ptr().cast())?,
+            token_has_restricting_sid(token.0, everyone.as_mut_ptr().cast())?,
+        )
+    };
+    assert_eq!(restricting_sids, (true, true, true, false, false, false));
     observe_fixture_dacl("write_isolation_broad_parent", fixture.path());
     observe_fixture_dacl("write_isolation_outside_parent", &outside);
     observe_fixture_dacl("write_isolation_outside_file", &outside.join("keep.txt"));

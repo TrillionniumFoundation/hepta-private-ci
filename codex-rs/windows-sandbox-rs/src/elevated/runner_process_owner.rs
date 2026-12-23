@@ -1,6 +1,7 @@
 use super::RunnerProcess;
 use super::custody::RunnerAdmission;
 use super::custody::RunnerCustody;
+use super::custody::RunnerResourceKeepalive;
 use crate::token::fresh_managed_base::FreshManagedRunnerBase;
 use anyhow::Context;
 use anyhow::Result;
@@ -10,6 +11,7 @@ use std::fs::File;
 use std::os::windows::io::AsRawHandle;
 use std::os::windows::io::OwnedHandle;
 use std::sync::Arc;
+use std::sync::Mutex;
 use windows_sys::Win32::Foundation::HANDLE;
 use windows_sys::Win32::Foundation::WAIT_OBJECT_0;
 use windows_sys::Win32::System::Threading::TerminateProcess;
@@ -22,7 +24,7 @@ pub(crate) struct RunnerProcessOwner {
     abort_attempted: bool,
     custody: Option<Arc<RunnerCustody>>,
     failed: bool,
-    managed_base: Option<FreshManagedRunnerBase>,
+    managed_base: Option<Arc<Mutex<FreshManagedRunnerBase>>>,
     capture_control: Option<super::capture_control::CaptureControl>,
 }
 
@@ -62,8 +64,38 @@ impl RunnerProcessOwner {
             self.managed_base.is_none(),
             "managed runner witness was already retained"
         );
+        let managed_base = Arc::new(Mutex::new(managed_base));
+        let resource = Arc::clone(&managed_base) as Arc<dyn RunnerResourceKeepalive>;
+        self.custody
+            .as_ref()
+            .context("runner managed resource has no native cleanup custody")?
+            .retain_managed_resource(resource)?;
         self.managed_base = Some(managed_base);
         Ok(())
+    }
+
+    pub(crate) fn require_managed_base_retained(&self) -> Result<()> {
+        anyhow::ensure!(
+            self.managed_base.is_some() && self.custody.is_some(),
+            "runner managed resource was not retained"
+        );
+        Ok(())
+    }
+
+    pub(crate) fn revalidate_managed_base(&mut self) -> Result<()> {
+        let result = (|| {
+            let managed_base = self
+                .managed_base
+                .as_ref()
+                .context("runner managed resource was not retained")?;
+            let mut managed_base = managed_base
+                .lock()
+                .map_err(|_| anyhow::anyhow!("runner managed resource validation poisoned"))?;
+            managed_base.revalidate()
+        })();
+        self.failed |= result.is_err();
+        self.publish_custody();
+        result
     }
 
     pub(crate) fn cleanup_custody(&self) -> Result<Arc<dyn ProcessCleanupCustody>> {
@@ -242,3 +274,7 @@ mod custody_tests;
 #[cfg(test)]
 #[path = "runner_capture_cancellation_tests.rs"]
 mod capture_cancellation_tests;
+
+#[cfg(test)]
+#[path = "runner_resource_custody_tests.rs"]
+mod resource_custody_tests;

@@ -1,8 +1,12 @@
 //! Actual original artifact files and signatures for read-only recovery tests.
 
 use std::collections::BTreeMap;
+use std::fs::File;
 use std::fs::OpenOptions;
 use std::fs::TryLockError;
+use std::io::Read;
+use std::io::Seek;
+use std::io::SeekFrom;
 use std::path::Path;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
@@ -151,11 +155,16 @@ impl OriginalPublicationReadbackFixture {
     }
 
     pub(super) fn bytes(&self) -> BTreeMap<std::path::PathBuf, Vec<u8>> {
-        fn visit(root: &Path, at: &Path, out: &mut BTreeMap<std::path::PathBuf, Vec<u8>>) {
+        fn visit(
+            root: &Path,
+            at: &Path,
+            observation_guard: Option<&File>,
+            out: &mut BTreeMap<std::path::PathBuf, Vec<u8>>,
+        ) {
             for entry in fs::read_dir(at).fixture("original files") {
                 let path = entry.fixture("original entry").path();
                 if path.is_dir() {
-                    visit(root, &path, out);
+                    visit(root, &path, observation_guard, out);
                 } else {
                     let relative = path.strip_prefix(root).fixture("owned path").to_owned();
                     let bytes = if relative == Path::new("writer/owner.lock") {
@@ -173,6 +182,24 @@ impl OriginalPublicationReadbackFixture {
                             Err(TryLockError::WouldBlock)
                         ));
                         Vec::new()
+                    } else if let Some(guard) = observation_guard
+                        .filter(|_| relative == Path::new("writer/current-observation.lock"))
+                    {
+                        let contender = OpenOptions::new()
+                            .read(/*read*/ true)
+                            .write(/*write*/ true)
+                            .open(&path)
+                            .fixture("original observation fence contender");
+                        assert!(matches!(
+                            contender.try_lock(),
+                            Err(TryLockError::WouldBlock)
+                        ));
+                        let bytes = retained_observation_bytes(guard);
+                        assert!(matches!(
+                            contender.try_lock(),
+                            Err(TryLockError::WouldBlock)
+                        ));
+                        bytes
                     } else {
                         fs::read(&path).fixture("original bytes")
                     };
@@ -181,7 +208,12 @@ impl OriginalPublicationReadbackFixture {
             }
         }
         let mut result = BTreeMap::new();
-        visit(&self.directory.root, &self.directory.root, &mut result);
+        visit(
+            &self.directory.root,
+            &self.directory.root,
+            self.service.observation_guard.as_ref(),
+            &mut result,
+        );
         result
     }
 
@@ -197,6 +229,35 @@ impl OriginalPublicationReadbackFixture {
             })
             .fixture("actual original phase file")
     }
+}
+
+fn retained_observation_bytes(file: &File) -> Vec<u8> {
+    // Pending recovery retains this nonempty fence under a mandatory lock.
+    // Read its original descriptor and restore the shared cursor on every path.
+    let mut file = file;
+    let position = file.stream_position().fixture("original fence cursor");
+    let read = (|| -> std::io::Result<Vec<u8>> {
+        let metadata = file.metadata()?;
+        if !metadata.is_file() || metadata.len() > 4096 {
+            return Err(std::io::Error::other("invalid observation fence extent"));
+        }
+        file.seek(SeekFrom::Start(/*offset*/ 0))?;
+        let mut bytes = Vec::new();
+        (&mut file).take(/*limit*/ 4097).read_to_end(&mut bytes)?;
+        if bytes.len() as u64 != metadata.len() || file.metadata()?.len() != metadata.len() {
+            return Err(std::io::Error::other(
+                "observation fence changed during read",
+            ));
+        }
+        Ok(bytes)
+    })();
+    file.seek(SeekFrom::Start(position))
+        .fixture("restore original fence cursor");
+    assert_eq!(
+        file.stream_position().fixture("restored fence cursor"),
+        position
+    );
+    read.fixture("original retained observation bytes")
 }
 
 fn request_for(

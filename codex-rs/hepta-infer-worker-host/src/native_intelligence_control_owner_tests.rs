@@ -20,6 +20,7 @@ type TestResult<T = ()> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
 
 const CAPACITY: usize = 8;
 const MAXIMUM_IN_FLIGHT: usize = 2;
+const MAXIMUM_OBSERVATION_BYTES: usize = 1024 * 1024;
 const CHECKOUT_BUDGET: Duration = Duration::from_secs(/*secs*/ 5);
 const WAITER_BUDGET: Duration = Duration::from_millis(/*millis*/ 40);
 
@@ -108,7 +109,9 @@ async fn timed_out_waiter_keeps_the_journal_and_poisoned_return_stays_fenced() -
     let first = held
         .journal_mut()?
         .reserve_native(request("first"), MAXIMUM_IN_FLIGHT)?;
-    let before_wait = std::fs::read(&path)?;
+    let before_wait = held
+        .journal_mut()?
+        .qualification_file_bytes(/*max_bytes*/ MAXIMUM_OBSERVATION_BYTES)?;
     let expired_deadline = Instant::now() + WAITER_BUDGET;
     assert!(matches!(
         owner.checkout_until(expired_deadline).await,
@@ -116,14 +119,29 @@ async fn timed_out_waiter_keeps_the_journal_and_poisoned_return_stays_fenced() -
     ));
     assert!(Instant::now() >= expired_deadline);
     assert_eq!(held.journal_mut()?.native_record("first"), Some(&first));
-    assert_eq!(std::fs::read(&path)?, before_wait);
+    assert_eq!(
+        held.journal_mut()?
+            .qualification_file_bytes(/*max_bytes*/ MAXIMUM_OBSERVATION_BYTES)?,
+        before_wait
+    );
     drop(held);
     // A free permit cannot revive the same already-expired request.
     assert!(matches!(
         owner.checkout_until(expired_deadline).await,
         Err(ControlOwnerError::DeadlineExceeded)
     ));
-    assert_eq!(std::fs::read(&path)?, before_wait);
+    {
+        // Observe the returned original writer without checking it out or reopening its path.
+        let mut slot = owner
+            .journal
+            .lock()
+            .map_err(|_| ControlOwnerError::Poisoned)?;
+        let journal = slot.as_mut().ok_or(ControlOwnerError::Unavailable)?;
+        assert_eq!(
+            journal.qualification_file_bytes(/*max_bytes*/ MAXIMUM_OBSERVATION_BYTES)?,
+            before_wait
+        );
+    }
     assert!(matches!(
         DurableInferenceControl::open(&path, CAPACITY),
         Err(ControlError::WriterUnavailable)

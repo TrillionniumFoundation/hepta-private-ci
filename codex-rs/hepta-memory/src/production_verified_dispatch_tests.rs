@@ -49,10 +49,14 @@ impl Fixture {
             )
             .expect("private permissions");
         }
+        #[cfg(windows)]
+        let authority_path = directory.path().join("authority");
+        #[cfg(not(windows))]
+        let authority_path = directory.path().to_path_buf();
         let issuer = SigningKey::from_bytes(&[113; 32]);
         let clock = Arc::new(TestClock(AtomicU64::new(/*v*/ 1_000)));
         let authority = FinalUseAuthority::open_state_dir_with_clock(
-            directory.path(),
+            &authority_path,
             "verified-dispatch-issuer".to_owned(),
             issuer.verifying_key().to_bytes(),
             FinalUseRevocations {

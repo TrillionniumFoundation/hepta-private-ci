@@ -114,7 +114,6 @@ impl std::error::Error for RunnerStartupError {}
 pub(crate) struct RunnerTransport {
     pipe_write: File,
     pipe_read: File,
-    managed_base: FreshManagedRunnerBase,
     process: RunnerProcessOwner,
 }
 
@@ -218,7 +217,7 @@ pub(crate) fn retry_runner_spawn_once<T>(
 
 impl RunnerTransport {
     pub(crate) fn send_spawn_request(&mut self, request: SpawnRequest) -> Result<()> {
-        self.managed_base.revalidate()?;
+        self.process.revalidate_managed_base()?;
         self.process.arm_timeout(request.timeout_ms)?;
         let spawn_request = FramedMessage {
             version: IPC_PROTOCOL_VERSION,
@@ -227,16 +226,16 @@ impl RunnerTransport {
             },
         };
         write_frame(&mut self.pipe_write, &spawn_request)?;
-        self.managed_base.revalidate()
+        self.process.revalidate_managed_base()
     }
 
     pub(crate) fn read_spawn_ready(&mut self) -> Result<()> {
-        self.managed_base.revalidate()?;
+        self.process.revalidate_managed_base()?;
         wait_for_complete_frame(&self.pipe_read, RUNNER_SPAWN_READY_TIMEOUT)?;
         let msg = read_frame(&mut self.pipe_read)?
             .ok_or_else(|| anyhow::anyhow!("runner pipe closed before spawn_ready"))?;
         match msg.message {
-            Message::SpawnReady { .. } => self.managed_base.revalidate(),
+            Message::SpawnReady { .. } => self.process.revalidate_managed_base(),
             Message::Error { payload } => Err(RunnerStartupError::new(payload).into()),
             other => Err(anyhow::anyhow!(
                 "expected spawn_ready from runner, got {other:?}"
@@ -244,8 +243,8 @@ impl RunnerTransport {
         }
     }
 
-    pub(crate) fn into_parts(mut self) -> Result<(File, File, RunnerProcessOwner)> {
-        self.process.retain_managed_base(self.managed_base)?;
+    pub(crate) fn into_parts(self) -> Result<(File, File, RunnerProcessOwner)> {
+        self.process.require_managed_base_retained()?;
         Ok((self.pipe_write, self.pipe_read, self.process))
     }
 }
@@ -515,7 +514,7 @@ pub(crate) fn spawn_runner_transport(
         admission,
     );
 
-    let connect_result = (|| -> Result<FreshManagedRunnerBase> {
+    let connect_result = (|| -> Result<()> {
         // This is the sole constructor: actual returned PI, never caller PID/token/handle.
         let mut process = 0;
         anyhow::ensure!(
@@ -569,6 +568,7 @@ pub(crate) fn spawn_runner_transport(
             filesystem,
         };
         let managed_base = FreshManagedRunnerBase::capture(managed_source, birth)?;
+        runner_process.retain_managed_base(managed_base)?;
         connect_pipe_with_timeout(
             h_pipe_in.as_raw_handle() as HANDLE,
             expected_runner_pid,
@@ -579,7 +579,7 @@ pub(crate) fn spawn_runner_transport(
             expected_runner_pid,
             "pipe-out",
         )?;
-        Ok(managed_base)
+        Ok(())
     })();
 
     unsafe {
@@ -588,8 +588,8 @@ pub(crate) fn spawn_runner_transport(
         }
     }
 
-    let managed_base = match connect_result {
-        Ok(managed_base) => managed_base,
+    match connect_result {
+        Ok(()) => {}
         Err(error) => {
             drop(h_pipe_in);
             drop(h_pipe_out);
@@ -602,7 +602,6 @@ pub(crate) fn spawn_runner_transport(
         // From here on, the RunnerTransport closes them on every success/error path.
         pipe_write: File::from(h_pipe_in),
         pipe_read: File::from(h_pipe_out),
-        managed_base,
         process: runner_process,
     };
     let startup_result = (|| -> Result<()> {

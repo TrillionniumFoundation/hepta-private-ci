@@ -17,6 +17,7 @@ use codex_app_server_protocol::ThreadResumeParams;
 use codex_app_server_protocol::ThreadResumeResponse;
 use codex_app_server_protocol::ThreadStartParams;
 use codex_app_server_protocol::ThreadStartResponse;
+use codex_app_server_protocol::TurnCompletedNotification;
 use codex_app_server_protocol::TurnStartParams;
 use codex_app_server_protocol::TurnStartResponse;
 use codex_app_server_protocol::UserInput as V2UserInput;
@@ -109,7 +110,7 @@ async fn standalone_image_generation_returns_saved_path_hint_to_model() -> Resul
 
     let completed = timeout(
         DEFAULT_READ_TIMEOUT,
-        wait_for_image_generation_completed(&mut mcp),
+        wait_for_image_generation_completed(&mut mcp, &turn_id),
     )
     .await??;
     timeout(
@@ -224,11 +225,11 @@ async fn transparent_image_preserves_output_metadata_and_persisted_history() -> 
         .with_env_overrides(&[("OPENAI_API_KEY", None)])
         .build_initialized_with_timeout(DEFAULT_READ_TIMEOUT)
         .await?;
-    start_image_generation_turn(&mut mcp, ThreadStartParams::default()).await?;
+    let turn_id = start_image_generation_turn(&mut mcp, ThreadStartParams::default()).await?;
 
     let completed = timeout(
         DEFAULT_READ_TIMEOUT,
-        wait_for_image_generation_completed(&mut mcp),
+        wait_for_image_generation_completed(&mut mcp, &turn_id),
     )
     .await??;
     timeout(
@@ -335,10 +336,10 @@ async fn automatic_image_background_preserves_unknown_transparency() -> Result<(
         .with_env_overrides(&[("OPENAI_API_KEY", None)])
         .build_initialized_with_timeout(DEFAULT_READ_TIMEOUT)
         .await?;
-    start_image_generation_turn(&mut mcp, ThreadStartParams::default()).await?;
+    let turn_id = start_image_generation_turn(&mut mcp, ThreadStartParams::default()).await?;
     let completed = timeout(
         DEFAULT_READ_TIMEOUT,
-        wait_for_image_generation_completed(&mut mcp),
+        wait_for_image_generation_completed(&mut mcp, &turn_id),
     )
     .await??;
     timeout(
@@ -402,11 +403,11 @@ async fn standalone_image_generation_failure_emits_terminal_item() -> Result<()>
         .with_env_overrides(&[("OPENAI_API_KEY", None)])
         .build_initialized_with_timeout(DEFAULT_READ_TIMEOUT)
         .await?;
-    start_image_generation_turn(&mut mcp, ThreadStartParams::default()).await?;
+    let turn_id = start_image_generation_turn(&mut mcp, ThreadStartParams::default()).await?;
 
     let completed = timeout(
         DEFAULT_READ_TIMEOUT,
-        wait_for_image_generation_completed(&mut mcp),
+        wait_for_image_generation_completed(&mut mcp, &turn_id),
     )
     .await??;
     assert_eq!(
@@ -500,11 +501,11 @@ async fn image_generation_usage_limit_preserves_correlated_failure_metadata() ->
         .with_env_overrides(&[("OPENAI_API_KEY", None)])
         .build_initialized_with_timeout(DEFAULT_READ_TIMEOUT)
         .await?;
-    start_image_generation_turn(&mut mcp, ThreadStartParams::default()).await?;
+    let turn_id = start_image_generation_turn(&mut mcp, ThreadStartParams::default()).await?;
 
     let completed = timeout(
         DEFAULT_READ_TIMEOUT,
-        wait_for_image_generation_completed(&mut mcp),
+        wait_for_image_generation_completed(&mut mcp, &turn_id),
     )
     .await??;
     let thread_id = completed.thread_id.clone();
@@ -762,6 +763,52 @@ generatedImage(result);
     Ok(())
 }
 
+#[tokio::test]
+async fn image_generation_wait_reports_completed_turn_without_image_item() -> Result<()> {
+    let server = responses::start_mock_server().await;
+    let response_mock = responses::mount_sse_once(
+        &server,
+        responses::sse(vec![
+            responses::ev_assistant_message("msg-1", "Done"),
+            responses::ev_completed("resp-1"),
+        ]),
+    )
+    .await;
+
+    let codex_home = TempDir::new()?;
+    create_config_toml(codex_home.path(), &server.uri(), ImagegenTestMode::Direct)?;
+    write_chatgpt_auth(
+        codex_home.path(),
+        ChatGptAuthFixture::new("access-chatgpt"),
+        AuthCredentialsStoreMode::File,
+    )?;
+    let mut mcp = TestAppServer::builder()
+        .with_codex_home(codex_home.path())
+        .with_env_overrides(&[("OPENAI_API_KEY", None)])
+        .build_initialized_with_timeout(DEFAULT_READ_TIMEOUT)
+        .await?;
+    let turn_id = start_image_generation_turn(&mut mcp, ThreadStartParams::default()).await?;
+
+    let error = timeout(
+        DEFAULT_READ_TIMEOUT,
+        wait_for_image_generation_completed(&mut mcp, &turn_id),
+    )
+    .await?
+    .expect_err("a terminal turn without an image item must fail");
+    assert_eq!(
+        error.to_string(),
+        format!(
+            "turn {turn_id} completed without an image-generation item (status: Completed, error: None)"
+        )
+    );
+    assert!(
+        response_mock
+            .single_request()
+            .body_contains_text("Generate an image")
+    );
+    Ok(())
+}
+
 async fn start_image_generation_turn(
     mcp: &mut TestAppServer,
     thread_start_params: ThreadStartParams,
@@ -859,7 +906,7 @@ async fn run_image_edit_test(
     .await?;
     let completed = timeout(
         DEFAULT_READ_TIMEOUT,
-        wait_for_image_generation_completed(&mut mcp),
+        wait_for_image_generation_completed(&mut mcp, &turn_id),
     )
     .await??;
     let ThreadItem::ImageGeneration(completed_image) = completed.item else {
@@ -935,11 +982,52 @@ async fn start_turn(
 
 async fn wait_for_image_generation_completed(
     mcp: &mut TestAppServer,
+    turn_id: &str,
 ) -> Result<ItemCompletedNotification> {
     loop {
-        let completed: ItemCompletedNotification = mcp.read_notification("item/completed").await?;
-        if matches!(&completed.item, ThreadItem::ImageGeneration(_)) {
-            return Ok(completed);
+        let notification = mcp
+            .read_stream_until_matching_notification(
+                "image-generation item or matching turn completion",
+                |notification| {
+                    let notification_turn_id = match notification.method.as_str() {
+                        "item/completed" => notification
+                            .params
+                            .as_ref()
+                            .and_then(|params| params.get("turnId")),
+                        "turn/completed" => notification
+                            .params
+                            .as_ref()
+                            .and_then(|params| params.pointer("/turn/id")),
+                        _ => return false,
+                    };
+                    notification_turn_id
+                        .and_then(|id| id.as_str())
+                        .is_none_or(|id| id == turn_id)
+                },
+            )
+            .await?;
+        let method = notification.method;
+        let params = notification
+            .params
+            .with_context(|| format!("notification `{method}` is missing parameters"))?;
+        match method.as_str() {
+            "item/completed" => {
+                let completed: ItemCompletedNotification = serde_json::from_value(params)
+                    .context("failed to deserialize image-generation item completion")?;
+                if matches!(&completed.item, ThreadItem::ImageGeneration(_)) {
+                    return Ok(completed);
+                }
+            }
+            "turn/completed" => {
+                let completed: TurnCompletedNotification = serde_json::from_value(params)
+                    .context("failed to deserialize image-generation turn completion")?;
+                let status = completed.turn.status;
+                let error = completed.turn.error;
+                anyhow::bail!(
+                    "turn {turn_id} completed without an image-generation item (status: {status:?}, error: {error:?})"
+                );
+            }
+            _ => unreachable!("expected image-generation completion notification"),
         }
     }
 }

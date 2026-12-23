@@ -26,7 +26,6 @@ use codex_windows_sandbox::log_writer;
 use codex_windows_sandbox::path_write_aces_need_refresh;
 use codex_windows_sandbox::sandbox_bin_dir;
 use codex_windows_sandbox::sandbox_dir;
-use codex_windows_sandbox::sandbox_secrets_dir;
 use codex_windows_sandbox::string_from_sid_bytes;
 use codex_windows_sandbox::sync_persistent_deny_read_acls;
 use codex_windows_sandbox::to_wide;
@@ -64,7 +63,6 @@ use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_EXECUTE;
 use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_READ;
 use windows_sys::Win32::Storage::FileSystem::FILE_GENERIC_WRITE;
 
-const DENY_ACCESS: i32 = 3;
 #[cfg(test)]
 const WRITE_ROOT_ALLOW_MASK: u32 =
     FILE_GENERIC_READ | FILE_GENERIC_WRITE | FILE_GENERIC_EXECUTE | DELETE;
@@ -72,6 +70,7 @@ const WRITE_ROOT_ALLOW_MASK: u32 =
 mod sandbox_users;
 mod setup_runtime_bin;
 use no_reparse_dir::open_or_create_no_reparse;
+use sandbox_users::ProvisioningOutcome;
 use sandbox_users::commit_setup_marker;
 use sandbox_users::prepare_setup_marker;
 use sandbox_users::provision_sandbox_users;
@@ -393,6 +392,7 @@ fn real_main() -> Result<()> {
 }
 
 fn run_setup(payload: &Payload, log: &mut dyn Write, sbx_dir: &Path) -> Result<()> {
+    codex_windows_sandbox::verify_sandbox_credential_owner(&payload.real_user)?;
     codex_windows_sandbox::require_fresh_filesystem_namespace(&payload.codex_home)?;
     if payload.mode != SetupMode::ProvisionOnly {
         let roles = payload
@@ -438,26 +438,30 @@ fn provision_and_hide_sandbox_users(
     log: &mut dyn Write,
     sbx_dir: &Path,
 ) -> Result<()> {
-    let provision_result = provision_sandbox_users(
+    let outcome = provision_sandbox_users(
         &payload.codex_home,
+        &payload.real_user,
         &payload.offline_username,
         &payload.online_username,
         log,
-    );
-    if let Err(err) = provision_result {
-        if extract_setup_failure(&err).is_some() {
-            return Err(err);
+    )
+    .map_err(|error| {
+        if extract_setup_failure(&error).is_some() {
+            error
+        } else {
+            anyhow::Error::new(SetupFailure::new(
+                SetupErrorCode::HelperUserProvisionFailed,
+                format!("provision sandbox users failed: {error:#}"),
+            ))
         }
-        return Err(anyhow::Error::new(SetupFailure::new(
-            SetupErrorCode::HelperUserProvisionFailed,
-            format!("provision sandbox users failed: {err}"),
-        )));
+    })?;
+    if outcome == ProvisioningOutcome::Created {
+        let users = vec![
+            payload.offline_username.clone(),
+            payload.online_username.clone(),
+        ];
+        hide_newly_created_users(&users, sbx_dir);
     }
-    let users = vec![
-        payload.offline_username.clone(),
-        payload.online_username.clone(),
-    ];
-    hide_newly_created_users(&users, sbx_dir);
     Ok(())
 }
 
@@ -521,24 +525,12 @@ fn lock_persistent_sandbox_dirs(payload: &Payload, sandbox_group_sid: &[u8]) -> 
             ),
         ))
     })?;
-    lock_sandbox_dir(
-        &sandbox_secrets_dir(&payload.codex_home),
+    // Credentials were protected before their first byte was written. Existing
+    // DACLs are only verified; refresh does not repair or replace uncertain state.
+    codex_windows_sandbox::verify_protected_sandbox_credentials(
+        &payload.codex_home,
         &payload.real_user,
-        sandbox_group_sid,
-        DENY_ACCESS,
-        FILE_GENERIC_READ | FILE_GENERIC_WRITE | FILE_GENERIC_EXECUTE | DELETE,
-        FILE_GENERIC_READ | FILE_GENERIC_WRITE | FILE_GENERIC_EXECUTE,
-        payload.mode,
-    )
-    .map_err(|err| {
-        anyhow::Error::new(SetupFailure::new(
-            SetupErrorCode::HelperSandboxLockFailed,
-            format!(
-                "lock sandbox secrets dir {} failed: {err}",
-                sandbox_secrets_dir(&payload.codex_home).display()
-            ),
-        ))
-    })?;
+    )?;
     Ok(())
 }
 

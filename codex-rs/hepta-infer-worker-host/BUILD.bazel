@@ -21,9 +21,14 @@ codex_rust_crate(
     crate_name = "codex_hepta_infer_worker_host",
     extra_binaries = ["//codex-rs/cli:codex"],
     integration_compile_data_extra = ["src/final_use_issuer_test_support.rs"],
+    # Keep the existing retained-file InferCore variant and its Agentd/Neuron
+    # consumers on one test-only crate identity, as in the owned-file-read graph below.
     unit_test_dependency_replacements = {
         "//codex-rs/app-server-client": "//codex-rs/app-server-client:app-server-client-test-lib",
+        "//codex-rs/hepta-agentd": "//codex-rs/hepta-agentd:hepta-agentd-test-lib",
         "//codex-rs/hepta-codex-adapter": "//codex-rs/hepta-codex-adapter:hepta-codex-adapter-test-lib",
+        "//codex-rs/hepta-infer-core": "//codex-rs/hepta-infer-core:hepta-infer-core-test-lib",
+        "//codex-rs/hepta-neuron": "//codex-rs/hepta-neuron:hepta-neuron-test-lib",
     },
     unit_test_extra_binaries = [
         "//codex-rs/bwrap:bwrap",

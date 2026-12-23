@@ -75,6 +75,8 @@ fn registered_worker(
 
 fn authority(temp: &TempDir, name: &str, clock: Arc<TestClock>) -> FinalUseAuthority {
     let path = temp.path().join(name);
+    // The Windows owner creates the missing leaf with its protected DACL.
+    #[cfg(not(windows))]
     std::fs::create_dir(&path).expect("authority directory");
     #[cfg(unix)]
     {
@@ -124,7 +126,12 @@ impl SourceFixture {
         let clock = Arc::new(TestClock(AtomicU64::new(/*v*/ 1_000)));
         let authority = authority(&temp, "original-authority", clock.clone());
         let root = temp.path().join("fleet");
+        #[cfg(not(windows))]
         std::fs::create_dir(&root).expect("fresh fixture fleet");
+        #[cfg(windows)]
+        drop(
+            codex_utils_path::create_private_state_directory(&root).expect("private fixture fleet"),
+        );
         let fleet =
             HeptaFleetRoot::parse(root.canonicalize().expect("fleet identity")).expect("fleet");
         let agent = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2cff").expect("agent");

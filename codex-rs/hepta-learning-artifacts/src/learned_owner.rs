@@ -393,6 +393,7 @@ impl DurableLearnedRoleOwnerV1 {
 #[cfg(all(test, unix))]
 mod tests {
     use super::*;
+    use crate::test_support::FixtureValue;
     use codex_hepta_types::CellCapabilityProfileV1;
     use codex_hepta_types::CellPersistenceClassV1;
     use codex_hepta_types::CellRoleV1;
@@ -404,7 +405,7 @@ mod tests {
         Digest32::from_array([seed; 32])
     }
     fn id(value: &str) -> StableId {
-        StableId::new(value).expect("id")
+        StableId::new(value).fixture("id")
     }
 
     fn definition() -> CellDefinitionV2 {
@@ -428,7 +429,7 @@ mod tests {
         };
         CellDefinitionV2 {
             cell_id: id("cell.rep.durable"),
-            generation: Generation::new(/*value*/ 1).expect("gen"),
+            generation: Generation::new(/*value*/ 1).fixture("gen"),
             scope_digest: d(/*seed*/ 10),
             lineage_digest: d(/*seed*/ 11),
             role,

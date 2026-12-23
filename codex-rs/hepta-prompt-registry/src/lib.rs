@@ -7,6 +7,7 @@
 #![forbid(unsafe_code)]
 
 mod admission;
+mod admission_relation;
 mod context_authority;
 mod delivery;
 mod durable;
@@ -34,6 +35,7 @@ pub use admission::final_use_admission_binding;
 pub use admission::final_use_realization_binding;
 pub use admission::final_use_retire_binding;
 pub use admission::final_use_revoke_binding;
+pub use admission_relation::final_use_register_relation_binding;
 pub use context_authority::PromptContextAuthorityAdmissionV3;
 pub use context_authority::PromptContextAuthorityErrorV3;
 pub use context_authority::PromptContextAuthoritySnapshotV3;

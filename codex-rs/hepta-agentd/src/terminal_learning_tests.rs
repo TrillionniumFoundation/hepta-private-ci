@@ -105,8 +105,17 @@ impl FixtureOwners {
     async fn new() -> anyhow::Result<Self> {
         let daemon = AgentdFixture::new();
         let root = tempfile::tempdir().context("terminal fixture directory")?;
+        #[cfg(windows)]
+        let fleet_path = root.path().join("fleet");
+        #[cfg(not(windows))]
+        let fleet_path = root.path().to_path_buf();
+        #[cfg(windows)]
+        drop(
+            codex_utils_path::create_private_state_directory(&fleet_path)
+                .context("terminal fixture private fleet")?,
+        );
         let fleet = HeptaFleetRoot::parse(
-            root.path()
+            fleet_path
                 .canonicalize()
                 .context("terminal fixture canonical root")?,
         )

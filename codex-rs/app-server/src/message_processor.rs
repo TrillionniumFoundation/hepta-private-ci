@@ -160,6 +160,7 @@ fn reject_removed_permission_profile(request: &JSONRPCRequest) -> Result<(), JSO
 pub(crate) struct MessageProcessor {
     outgoing: Arc<OutgoingMessageSender>,
     models_refresh_worker: ModelsRefreshWorker,
+    effective_plugins_changed_owner: crate::effective_plugin_change::EffectivePluginsChangedOwner,
     turn_cost_worker: Option<TurnCostWorker>,
     skills_watcher: Arc<SkillsWatcher>,
     account_processor: AccountRequestProcessor,
@@ -438,7 +439,7 @@ impl MessageProcessor {
             thread_manager.clone(),
             analytics_events_client.clone(),
         );
-        let on_effective_plugins_changed =
+        let (effective_plugins_changed_owner, on_effective_plugins_changed) =
             crate::effective_plugin_change::effective_plugins_changed_callback(
                 auth_manager.clone(),
                 Arc::clone(&thread_manager),
@@ -616,6 +617,7 @@ impl MessageProcessor {
         Self {
             outgoing,
             models_refresh_worker,
+            effective_plugins_changed_owner,
             turn_cost_worker,
             skills_watcher,
             account_processor,
@@ -826,6 +828,7 @@ impl MessageProcessor {
     }
 
     pub(crate) async fn drain_background_tasks(&self) {
+        self.effective_plugins_changed_owner.shutdown().await;
         self.models_refresh_worker.shutdown();
         if let Some(worker) = &self.turn_cost_worker {
             worker.shutdown();

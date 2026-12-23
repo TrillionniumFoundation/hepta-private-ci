@@ -410,7 +410,7 @@ impl DurableWriterHandoffJournalV1 {
         }
         self.file.seek(SeekFrom::Start(0))?;
         let mut bytes = Vec::new();
-        Read::take(&mut self.file, MAX_JOURNAL_BYTES + 1).read_to_end(&mut bytes)?;
+        Read::take(&mut *self.file, MAX_JOURNAL_BYTES + 1).read_to_end(&mut bytes)?;
         if bytes.len() as u64 != self.durable_length
             || self.file.metadata()?.len() != self.durable_length
             || !bytes.starts_with(MAGIC)

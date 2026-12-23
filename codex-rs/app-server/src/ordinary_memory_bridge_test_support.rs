@@ -115,7 +115,10 @@ pub(super) struct WriterFixture {
 pub(super) async fn writer_fixture(temp: &tempfile::TempDir) -> anyhow::Result<WriterFixture> {
     let owner = AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").unwrap();
     let path = temp.path().join("fleet");
+    #[cfg(not(windows))]
     std::fs::create_dir_all(&path)?;
+    #[cfg(windows)]
+    drop(codex_utils_path::create_private_state_directory(&path)?);
     let fleet = HeptaFleetRoot::parse(path.canonicalize()?).unwrap();
     let reader = CognitiveStore::open(&fleet.layout().agent(&owner)).await?;
     let store = CognitiveStore::open(&fleet.layout().agent(&owner)).await?;

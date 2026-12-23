@@ -19,6 +19,51 @@ use crate::request_serialization::RequestSerializationAccess;
 use crate::request_serialization::RequestSerializationQueueKey;
 use crate::request_serialization::RequestSerializationQueues;
 
+struct EffectivePluginsChangedContext {
+    auth_manager: Arc<AuthManager>,
+    thread_manager: Arc<ThreadManager>,
+    config_manager: ConfigManager,
+    config_processor: ConfigRequestProcessor,
+    request_serialization_queues: RequestSerializationQueues,
+}
+
+/// Owns app-server consumers separately from potentially longer-lived plugin sync callbacks.
+pub(crate) struct EffectivePluginsChangedOwner {
+    context: Arc<std::sync::Mutex<Option<Arc<EffectivePluginsChangedContext>>>>,
+    gate: Arc<crate::connection_rpc_gate::ConnectionRpcGate>,
+}
+
+impl EffectivePluginsChangedOwner {
+    pub(crate) async fn shutdown(&self) {
+        let context = {
+            let mut context = self
+                .context
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            context.take()
+        };
+        drop(context);
+        self.gate.shutdown().await;
+    }
+}
+
+async fn run_with_plugin_context<F, Fut>(
+    context: std::sync::Weak<EffectivePluginsChangedContext>,
+    gate: Arc<crate::connection_rpc_gate::ConnectionRpcGate>,
+    run: F,
+) where
+    F: FnOnce(Arc<EffectivePluginsChangedContext>) -> Fut,
+    Fut: std::future::Future<Output = ()>,
+{
+    gate.run(async move {
+        let Some(context) = context.upgrade() else {
+            return;
+        };
+        run(context).await;
+    })
+    .await;
+}
+
 /// Refresh plugin consumers and trust hooks from newly materialized Workspace + Listed bundles.
 pub(crate) fn effective_plugins_changed_callback(
     auth_manager: Arc<AuthManager>,
@@ -26,50 +71,82 @@ pub(crate) fn effective_plugins_changed_callback(
     config_manager: ConfigManager,
     config_processor: ConfigRequestProcessor,
     request_serialization_queues: RequestSerializationQueues,
-) -> Arc<dyn Fn(EffectivePluginsChange) + Send + Sync> {
-    Arc::new(move |change| {
-        thread_manager.plugins_manager().clear_cache();
-        thread_manager.skills_service().clear_cache();
+) -> (
+    EffectivePluginsChangedOwner,
+    Arc<dyn Fn(EffectivePluginsChange) + Send + Sync>,
+) {
+    let context = Arc::new(std::sync::Mutex::new(Some(Arc::new(
+        EffectivePluginsChangedContext {
+            auth_manager,
+            thread_manager,
+            config_manager,
+            config_processor,
+            request_serialization_queues,
+        },
+    ))));
+    let gate = Arc::new(crate::connection_rpc_gate::ConnectionRpcGate::new());
+    let owner = EffectivePluginsChangedOwner {
+        context: Arc::clone(&context),
+        gate: Arc::clone(&gate),
+    };
+    let callback_context = Arc::downgrade(&context);
+    let callback = Arc::new(move |change: EffectivePluginsChange| {
+        let Some(context_slot) = callback_context.upgrade() else {
+            return;
+        };
+        // This synchronous admission cut also preserves immediate cache invalidation.
+        // Shutdown takes the same short lock before closing and draining async work.
+        let context_slot = context_slot
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let Some(context) = context_slot.as_ref() else {
+            return;
+        };
+        context.thread_manager.plugins_manager().clear_cache();
+        context.thread_manager.skills_service().clear_cache();
 
-        let refresh_thread_manager = Arc::clone(&thread_manager);
-        tokio::spawn(async move {
-            refresh_thread_manager.invalidate_mcp_runtimes().await;
-            refresh_thread_manager.refresh_hook_runtimes().await;
-        });
+        let refresh_context = Arc::downgrade(context);
+        let refresh_gate = Arc::clone(&gate);
+        tokio::spawn(run_with_plugin_context(
+            refresh_context,
+            refresh_gate,
+            |context| async move {
+                context.thread_manager.invalidate_mcp_runtimes().await;
+                context.thread_manager.refresh_hook_runtimes().await;
+            },
+        ));
 
         if change.materialized_remote_plugins.is_empty() {
             return;
         }
 
-        let trust_auth_manager = Arc::clone(&auth_manager);
-        let trust_thread_manager = Arc::clone(&thread_manager);
-        let trust_config_manager = config_manager.clone();
-        let trust_config_processor = config_processor.clone();
-        let trust_request_serialization_queues = request_serialization_queues.clone();
+        let trust_context = Arc::downgrade(context);
+        let trust_gate = Arc::clone(&gate);
+        let trust_request_serialization_queues = context.request_serialization_queues.clone();
         tokio::spawn(async move {
             trust_request_serialization_queues
                 .enqueue_background(
                     RequestSerializationQueueKey::Global("config"),
                     RequestSerializationAccess::Exclusive,
-                    async move {
+                    run_with_plugin_context(trust_context, trust_gate, |context| async move {
                         if let Err(err) = trust_materialized_plugin_hooks(
                             change.materialized_remote_plugins,
-                            &trust_auth_manager,
-                            &trust_thread_manager,
-                            &trust_config_manager,
-                            &trust_config_processor,
+                            &context.auth_manager,
+                            &context.thread_manager,
+                            &context.config_manager,
+                            &context.config_processor,
                         )
                         .await
                         {
                             warn!(error = %err, "failed to trust materialized plugin hooks");
                         }
-                    },
+                    }),
                 )
                 .await;
         });
-    })
+    });
+    (owner, callback)
 }
-
 fn workspace_listed_plugin_ids(
     materializations: Vec<RemotePluginMaterialization>,
     current_account_id: &str,

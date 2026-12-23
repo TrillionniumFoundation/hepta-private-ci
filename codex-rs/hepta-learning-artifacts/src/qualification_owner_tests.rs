@@ -5,6 +5,7 @@ use crate::ArtifactManifest;
 use crate::CellParameterBundleManifestV1;
 use crate::TypedRoleArtifactEvidenceV1;
 use crate::TypedRoleArtifactOwnerV1;
+use crate::test_support::FixtureValue;
 use codex_hepta_types::CellCapabilityProfileV1;
 use codex_hepta_types::CellPersistenceClassV1;
 use codex_hepta_types::CellRoleV1;
@@ -14,7 +15,7 @@ use codex_hepta_types::Generation;
 use ed25519_dalek::SigningKey;
 
 fn id(value: &str) -> StableId {
-    StableId::new(value).expect("stable id")
+    StableId::new(value).fixture("stable id")
 }
 
 fn digest(seed: u8) -> Digest32 {
@@ -43,7 +44,7 @@ fn definition() -> CellDefinitionV2 {
     };
     CellDefinitionV2 {
         cell_id: id("cell.qualification.rep"),
-        generation: Generation::new(/*value*/ 2).expect("generation"),
+        generation: Generation::new(/*value*/ 2).fixture("generation"),
         scope_digest: digest(/*seed*/ 10),
         lineage_digest: digest(/*seed*/ 11),
         role,
@@ -71,7 +72,7 @@ fn parameter_manifest(
         parent_bundle_digest: digest(/*seed*/ 20),
         child_bundle_digest: Digest32::of_bytes(bytes),
         scope_digest: definition.scope_digest,
-        definition_digest: definition.content_digest().expect("definition digest"),
+        definition_digest: definition.content_digest().fixture("definition digest"),
         lineage_digest: definition.lineage_digest,
         objective_digest: definition.objective_digest,
         compatibility_digest: digest(/*seed*/ 21),
@@ -126,7 +127,7 @@ fn setup() -> (
     std::path::PathBuf,
 ) {
     let root = tempfile::tempdir()
-        .expect("private fixture directory")
+        .fixture("private fixture directory")
         .keep();
     let artifact_relative = std::path::PathBuf::from("representation.bundle");
     let bytes = b"representation-parameter-bundle-v1";
@@ -141,7 +142,7 @@ fn setup() -> (
             manifest: ArtifactManifest {
                 artifact_id: manifest.parent_artifact_id.clone(),
                 kind: ArtifactKind::Parameters,
-                generation: Generation::new(/*value*/ 1).expect("generation"),
+                generation: Generation::new(/*value*/ 1).fixture("generation"),
                 predecessor_id: None,
                 content_digest: manifest.parent_bundle_digest,
                 objective_digest: manifest.objective_digest,
@@ -151,16 +152,16 @@ fn setup() -> (
                 encoded_size_bytes: 1,
             },
         })
-        .expect("parent registry");
+        .fixture("parent registry");
     registry
         .append(ArtifactEvent::Register {
             event_id: id("register.child.rep"),
             manifest: manifest.as_registry_manifest(),
         })
-        .expect("child registry");
+        .fixture("child registry");
 
     let key = SigningKey::from_bytes(&[41; 32]);
-    let artifact_owner = ArtifactCasOwnerV1::new(id("cas.owner.rep"), key.clone()).expect("CAS");
+    let artifact_owner = ArtifactCasOwnerV1::new(id("cas.owner.rep"), key.clone()).fixture("CAS");
     let artifact_write = artifact_owner
         .write_candidate(
             id("write.rep"),
@@ -172,8 +173,8 @@ fn setup() -> (
             /*host_evidence_digest*/ None,
             /*observer_evidence_digest*/ None,
         )
-        .expect("write artifact");
-    let artifact_file = std::fs::File::open(root.join(&artifact_relative)).expect("artifact file");
+        .fixture("write artifact");
+    let artifact_file = std::fs::File::open(root.join(&artifact_relative)).fixture("artifact file");
     let (loaded_bytes, artifact_load) = artifact_owner
         .load_candidate(
             id("load.rep"),
@@ -185,12 +186,12 @@ fn setup() -> (
             /*host_evidence_digest*/ None,
             /*observer_evidence_digest*/ None,
         )
-        .expect("load artifact");
+        .fixture("load artifact");
     assert_eq!(loaded_bytes, bytes);
 
     let mut state_owner =
         DurableLearnedRoleOwnerV1::new(definition.clone(), id("state.owner.rep"), key)
-            .expect("state owner");
+            .fixture("state owner");
     let initial_state = state_owner
         .seed_initial_state(
             id("state.genesis.rep"),
@@ -198,11 +199,11 @@ fn setup() -> (
             /*host_evidence_digest*/ None,
             /*observer_evidence_digest*/ None,
         )
-        .expect("genesis");
+        .fixture("genesis");
     let state_path = root.join("state.snapshot");
-    state_owner.persist(&state_path).expect("state snapshot");
+    state_owner.persist(&state_path).fixture("state snapshot");
 
-    let typed_owner = TypedRoleArtifactOwnerV1::new(id("typed.owner.rep")).expect("typed owner");
+    let typed_owner = TypedRoleArtifactOwnerV1::new(id("typed.owner.rep")).fixture("typed owner");
     let evidence = TypedRoleArtifactEvidenceV1 {
         provenance_digest: digest(/*seed*/ 40),
         cas_receipt_digest: artifact_write.content_digest(),
@@ -212,7 +213,7 @@ fn setup() -> (
     };
     let (artifact, artifact_receipt) = typed_owner
         .bind(definition.clone(), manifest, evidence)
-        .expect("typed artifact");
+        .fixture("typed artifact");
     let owner = ProductionRoleQualificationOwnerV1::new(
         definition,
         artifact,
@@ -229,7 +230,7 @@ fn setup() -> (
         /*host_evidence_digest*/ None,
         /*observer_evidence_digest*/ None,
     )
-    .expect("qualification owner");
+    .fixture("qualification owner");
     (owner, root)
 }
 

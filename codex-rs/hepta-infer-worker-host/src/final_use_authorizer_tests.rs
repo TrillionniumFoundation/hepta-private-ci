@@ -253,8 +253,32 @@ pub(crate) async fn independent_test_authorizer(
 }
 
 #[cfg(target_os = "linux")]
-fn current_process_identity() -> Result<IssuerProcessIdentityConfig> {
-    let snapshot = capture_issuer_process_identity(std::process::id())?;
+struct IssuerProcessFixture(std::process::Child);
+
+#[cfg(target_os = "linux")]
+impl IssuerProcessFixture {
+    fn start() -> Result<Self> {
+        // Retaining stdin keeps this process alive without a timed sleep.
+        let child = std::process::Command::new("/bin/cat")
+            .stdin(std::process::Stdio::piped())
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .spawn()?;
+        Ok(Self(child))
+    }
+}
+
+#[cfg(target_os = "linux")]
+impl Drop for IssuerProcessFixture {
+    fn drop(&mut self) {
+        let _ = self.0.kill();
+        let _ = self.0.wait();
+    }
+}
+
+#[cfg(target_os = "linux")]
+fn process_identity(pid: u32) -> Result<IssuerProcessIdentityConfig> {
+    let snapshot = capture_issuer_process_identity(pid)?;
     Ok(IssuerProcessIdentityConfig {
         executable_sha256: snapshot.executable_sha256,
         cgroup_sha256: snapshot.cgroup_sha256,
@@ -265,29 +289,32 @@ fn current_process_identity() -> Result<IssuerProcessIdentityConfig> {
 #[cfg(target_os = "linux")]
 #[test]
 fn linux_issuer_process_identity_rejects_same_uid_substitution() -> Result<()> {
-    let expected = current_process_identity()?;
-    let guard = validate_connected_issuer_process(Some(std::process::id()), Some(&expected))?
+    use std::os::unix::fs::MetadataExt;
+
+    // Exercise a live same-UID process within the production executable bound.
+    // The instrumented test binary can be larger than that bound.
+    let process = IssuerProcessFixture::start()?;
+    let pid = process.0.id();
+    assert_eq!(
+        std::fs::metadata(format!("/proc/{pid}"))?.uid(),
+        rustix::process::geteuid().as_raw()
+    );
+    let expected = process_identity(pid)?;
+    let guard = validate_connected_issuer_process(Some(pid), Some(&expected))?
         .ok_or("expected a process identity guard")?;
     guard.revalidate()?;
 
     let mut wrong_executable = expected.clone();
     wrong_executable.executable_sha256 = "1".repeat(64);
-    assert!(
-        validate_connected_issuer_process(Some(std::process::id()), Some(&wrong_executable),)
-            .is_err()
-    );
+    assert!(validate_connected_issuer_process(Some(pid), Some(&wrong_executable),).is_err());
 
     let mut wrong_cgroup = expected.clone();
     wrong_cgroup.cgroup_sha256 = "2".repeat(64);
-    assert!(
-        validate_connected_issuer_process(Some(std::process::id()), Some(&wrong_cgroup)).is_err()
-    );
+    assert!(validate_connected_issuer_process(Some(pid), Some(&wrong_cgroup)).is_err());
 
     let mut wrong_boot = expected;
     wrong_boot.boot_id_sha256 = "3".repeat(64);
-    assert!(
-        validate_connected_issuer_process(Some(std::process::id()), Some(&wrong_boot)).is_err()
-    );
+    assert!(validate_connected_issuer_process(Some(pid), Some(&wrong_boot)).is_err());
     assert!(validate_connected_issuer_process(None, Some(&wrong_boot)).is_err());
     Ok(())
 }
