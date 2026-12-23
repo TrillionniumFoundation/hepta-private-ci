@@ -1,0 +1,160 @@
+{
+  "schema": "fixed-head-separation-source-peer-review-v1",
+  "reviewer": "ndu_portfolio_theory",
+  "verdict": "GO_mathematics_for_current_B4_with_publication_scope_clarifications",
+  "document": {
+    "name": "FIXED_HEAD_SEPARATION_ZH.md",
+    "bytes": 9192,
+    "sha256": "1cfcea65fb59481ada83d5cad18faa2fd5a7294f5a18e82994c4adda8b27cead"
+  },
+  "method": {
+    "source_only": true,
+    "all_equations_manually_checked": true,
+    "numerical_script_or_qualification_executed": false,
+    "ML_imported": false,
+    "actual_quality_or_natural_output_read_during_review": false,
+    "implementation_modified": false
+  },
+  "blocking_formula_or_original_tree_mapping_errors": [],
+  "clarifications_before_general_publication": [
+    {
+      "id": "positive_radius",
+      "where": "Section2, strict separability equivalence",
+      "required_text": "State B>0 explicitly (the current B=4 satisfies it).",
+      "reason": "Equation3 also holds at B=0, but m*>0 iff C and D are disjoint does not: zero radius forces m*=0 even for disjoint sets.",
+      "effect_on_current_implementation": "None; this is a boundary condition on the generalized theorem."
+    },
+    {
+      "id": "real_CE_not_machine_record",
+      "where": "Section4, equations6 and7 and complete-loss lower bound",
+      "required_text": "The stated lower bound concerns real-arithmetic CE and the real nonnegative margin term. It is not automatically a lower bound on stored F32 losses.",
+      "reason": "A per-logit error bound alone does not bound all numerical error of log_softmax, masking, reductions and division/mean. The actual threshold20 margin remains nonnegative in its real branch function, so the CE lower-bound argument itself does not require ideal-softplus convexity.",
+      "effect_on_current_implementation": "No loss or training change requested."
+    },
+    {
+      "id": "same_position_and_mask",
+      "where": "Section4, admissible token pair",
+      "required_text": "Explicitly require both paired tokens to be at the same output position, inside their respective true-token-plus-EOS masks, and to have different target classes.",
+      "reason": "Equation1 uses the same two shared classifier rows. Pairing different output positions can use unrelated weights, and a padded token has coefficient zero. The reference back to Section1 implies this, but the executable pairing diagnostic should state it directly.",
+      "effect_on_current_implementation": "No experiment or source change requested; clarifies the future diagnostic contract."
+    }
+  ],
+  "equation_checks": [
+    {
+      "equation": 1,
+      "valid": true,
+      "reason": "Add the two directed margins; biases cancel. Holder inequality and row difference infinity norm<=2B give2m<=2B*L1(u-v). The stated epsilon-axis example attains the binary bound."
+    },
+    {
+      "equation": 2,
+      "valid": true,
+      "reason": "The identical sign transformation is coordinatewise1-Lipschitz in exact real arithmetic. Opposite signs must be compared as their actual transformed features or bounded separately."
+    },
+    {
+      "equations": [
+        3,
+        4
+      ],
+      "valid": true,
+      "reason": "For nonempty compact convex C,D, Q is compact convex and the box is compact convex; the continuous bilinear minimax swap applies. Every beta in the2B box is exactly realized by rows +/-beta/2, including bias. The support function is2B*L1(q); Q consists of(lambda*u-(1-lambda)*v,2lambda-1)."
+    },
+    {
+      "equation": 5,
+      "valid": true,
+      "reason": "Restrict the minimization in equation4 to lambda=1/2, then minimize over C,D. Bias boundedness makes it only an upper bound in general."
+    },
+    {
+      "claim": "strict_separability",
+      "valid_with_condition": "B>0",
+      "reason": "Compactness gives zero minimum norm exactly when0 belongs to Q. Its last coordinate forces lambda=1/2 and then u=v; equivalently C and D intersect."
+    },
+    {
+      "claim": "sixteen_dimensional_bias_box_example",
+      "valid": true,
+      "reason": "With0.9=9/10, the objective16*abs(19lambda/10-1)+abs(2lambda-1) decreases up to10/19 and increases afterwards. Its minimum is1/19. Difference weights -10/19 and bias8 give directed margins8/19 at both classes, and two rows +/-half satisfy box4."
+    },
+    {
+      "equations": [
+        6,
+        7
+      ],
+      "valid": true,
+      "reason": "Each257-way CE dominates the two-class logistic loss. Convexity at the average margin and monotonicity with a+b<=2B*distance give equation6. Nonnegative CE terms allow multiplication by the smaller positive token coefficient, proving equation7; disjoint token pairs can be summed."
+    },
+    {
+      "equation": 8,
+      "valid": true,
+      "reason": "Every one of the19 text-head occurrences has an explicit positive-probability terminal path retaining its text. The minimum of the three path lower bounds is1/8192. The premise is actual serialized exact-target error, not merely insufficient margin."
+    },
+    {
+      "equation": 9,
+      "valid": true,
+      "reason": "Four per-logit errors contribute at most4E to the sum of two directed margins, giving common F32 margin<=B*distance+2E. A real winner against every competing class with gap>2E remains the F32 winner, provided the declared uniform bound truly covers the relevant feature/affine computation."
+    }
+  ],
+  "tree_mapping": {
+    "sites_per_context": 19,
+    "contexts": 8,
+    "total_training_events": 152,
+    "initial_event": {
+      "node": 0,
+      "sign": 0,
+      "payload": 0
+    },
+    "root_text_events": [
+      {
+        "node": 0,
+        "sign": -1,
+        "payload": 4
+      },
+      {
+        "node": 0,
+        "sign": 1,
+        "payload": 13
+      }
+    ],
+    "child_text_events": "For node1..8 and sign-/+: payload5+9*(node-1)+(sign==1)",
+    "witnesses": [
+      {
+        "event": "initial text",
+        "path": "STOP",
+        "global_mass": "64*k_STOP/8192",
+        "minimum": "1/128"
+      },
+      {
+        "event": "first TEXT refinement with its fixed innovation sign",
+        "path": "TEXT,sign,STOP",
+        "global_mass": "2*k_TEXT*ell_STOP/8192",
+        "minimum": "1/4096"
+      },
+      {
+        "event": "TEXT refinement at a fixed child and innovation sign",
+        "path": "first_action,first_sign,TEXT,second_sign",
+        "global_mass": "k_first_action*ell_TEXT/8192",
+        "minimum": "1/8192"
+      }
+    ],
+    "uniform_context_prior": "1/8",
+    "innovation_probability_per_sign": "1/2",
+    "all_actions_have_positive_integer_counts": true,
+    "counts_are_model_mass_not_iid_sample_count": true,
+    "terminal_cache_overwrites_only_selected_modality": true
+  },
+  "scope_checks": {
+    "current_completion_gate": "valid UTF8 and nonempty text, with other modalities decoded-valid",
+    "exact_target_text_error_is_a_stricter_separate_event": true,
+    "margin_one_impossibility_does_not_imply_argmax_error": true,
+    "binary_pairwise_margin_does_not_prove_multiclass_joint_feasibility": true,
+    "shared_initial_deterministic_head_with_distinct_targets_has_at_least_one_wrong_exact_text": true,
+    "fixed_features_must_be_reestablished_after_joint_updates": true,
+    "public_history_groups_can_change_even_when_saved_latent_node_words_do_not": true,
+    "actual_complete_loss_float_lower_bound_not_established": true,
+    "no_fixed_round_convergence_or_general_NDU_optimality_claim": true
+  },
+  "source_bindings": {
+    "proposal_sites.py": "106d42de7407dc49d6206911833384184bb2d2c22ff9ead3f3da160da9134a54",
+    "proposal_numerics.py": "0d67355e10cc9e9303f873ccb7b4c206554273ca2d6b58e5df0e7ea1c30986e3",
+    "proposal_constraints.py": "2fe4f0a2eb755be4d1591d56d63f90a305eb76883f210ca4e6dcc94dd6d59c82",
+    "../ndu_natural_phase_20261223/tree_records.py": "a76da8f7f619012b0fc3df168e660fa1cc2ba7e11cf27bc6464045ba6208b3f9"
+  }
+}
