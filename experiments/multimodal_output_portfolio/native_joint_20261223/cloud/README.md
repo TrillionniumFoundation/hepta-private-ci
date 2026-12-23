@@ -83,3 +83,12 @@ The release directory must retain a separate sanitized platform receipt or actua
 实际有两次完整的 2048 次重复执行：validation_local/ 是 source 3cd5f6d4… 的工程预跑，local_fallback/ 是 source 7543e1af… 的最终冻结 fallback。科学 config、种子和 7 个非源码科学产物逐字节相同，不能合并为 4096 个独立重复。旧源码、config、run_manifest 与 engineering_to_frozen.diff 保留供复核。
 
 Colab CPU 已创建、专属 kernel 已绑定、科学 job 已入队并派发一次；结果观察/刷新返回 FileNotFoundError，云端 terminal 和科学产物未获确认。完整交付包是 local_fallback/experiment_bundle.zip 的本地 full run，保持原位，不是 smoke 或云端成功回执。具体阶段、原始错误码和未确认事项见 platform_receipt.json；科学结果见 RESULTS.md。
+
+父端后续只读诊断见 `parent_reconciliation.json`：原 IOPub 直接记录
+`ValueError: public_resource_contract_mismatch`。private CPU600 合同与
+`private_inputs=null` 的组合进入 public 合同校验，在科学子进程和 status.json
+创建之前被拒绝。因此本次云 kernel 调用没有启动科学程序。
+父端已经沿原 job 请求取消并尝试规范 release；状态仍 unknown，release 返回
+`RELEASE_BLOCKED_BY_ACTIVE_OR_UNKNOWN_JOB`。没有绕过 guard 或改写 ledger，
+runtime 的停止/释放仍未确认。后续回执保留了直接观察、代码路径推断和恢复边界，
+没有覆盖先前平台回执。

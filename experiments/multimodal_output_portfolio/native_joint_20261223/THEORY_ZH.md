@@ -23,6 +23,17 @@ S_0=I_\theta(c,\xi,B_0,J,\mathrm{required\_mask}).
 
 状态至少包含：Hepta Neuron 的时序状态，各模态 latent，已有文字前缀或媒体片段，各模态进度，缓存，剩余物理预算，必要的 belief，固定任务目标，以及本次运行冻结的模型身份。若使用仓内 NDU 的内生 preference 过程，其状态也必须保留。生成状态不是 preference 的重命名。
 
+与 `docs/learning/NDU_FBSDE_SPEC.md` 的对应是：新增受控生成状态 X，保留原有
+preference P，构成增广状态 S=(X,H,P,B,...)。该规范用 U 表示递归效用、Y_T
+表示独立观察的终端 outcome；本文下一节的 BSDE 变量 Y 表示效用，最终输出另记
+joint outputs，两套记号不可混用。原规范的 M^P 与 M^U 是逻辑上不同的驱动，
+联合约定和 martingale representation 需要明确。下面的 Brownian/标量 HJB 只在
+相应合格模型中使用，不能自动覆盖任意双 martingale 或向量偏好系统。
+
+离散 Z 回归也必须继承原规范的条件协方差约定：`Z_k Sigma_k=B_k`，其中 Sigma
+是条件增量协方差，B 是效用与增量的条件交叉矩。仅在 `Sigma=dt I` 时才能写成
+`Z=B/dt`。完整联合输出训练需匹配这个噪声坐标和缩放，而不是把 Z 当作参数梯度。
+
 控制可包括各模态 refinement 的计算份额、激活的 cell、潜变量更新、生成顺序、采样参数和合法停止。最终输出由各 decoder 共同交付。固定任务要求的音频或视频不能因成本较高被任意丢弃；每一步必须保留完成所有必需输出的可执行预算。
 
 需要区分三个时间：生成过程的进度、机器实际运行时间、参数训练迭代。改变采样步数并不等于同比改变 wall time；不同模态的一步也不具有相同成本。
@@ -88,7 +99,7 @@ x_i=r_i+V(s'_i),\qquad
 
 计算使用整数计数形成的 `n_i/N`，不用导出的 Q32 概率替代真实经验质量。Q32 投影仍可用于检查和兼容消费；它的 largest-remainder 归一化不应改变 entropic profile 的权重定义。
 
-模型输入是不可变 `JointWorldModelV1`；公开预测对象仅用于检查。目标完整绑定 continuation、model identity、dataset identity、state/action 和 eta。未提供某个后继状态的值时拒绝计算，不默认为零。
+模型输入是不可变 `JointWorldModelV1`；公开预测对象仅用于检查。冻结目标绑定 continuation、eta 和声明的 reward contract；本次估值的 output digest 再绑定 model identity、dataset identity、state/action 和该目标。绑定保留输入身份，不自动证明其语义相容。未提供某个后继状态的值时拒绝计算，不默认为零。
 
 `fit_joint_transition_model_verified_v1` 复用既有冻结 receipt 的 evidence membership 检查。这证明 rows 引用的 evidence 集合与被接纳的数据集一致；它没有独立认证调用者写入的 outcome 数值或 state 含义。
 
@@ -192,6 +203,12 @@ A &= e^{-\eta\,upper},\quad B=e^{-\eta\,lower},\\
 有界均值不等式与 union bound 给出同时覆盖概率至少 `1-delta_conf`。令 `L_M=max(A,Mhat-epsilon_M)`、`U_M=min(B,Mhat+epsilon_M)`，则条件性效用区间为 `[-log(U_M)/eta,-log(L_M)/eta]`；实数算术中 `L_M≥A>0`。各组样本量不同时分别代入 `N_k`。每组内部需要上述独立同分布条件，组与组之间不必独立。该过程不是用单个样本均值假冒总体值。
 
 同一数据拟合 continuation 后再直接套此界，会破坏上述冻结条件；相关轨迹、按结果挑选数据、任意自适应停止采样也不满足这里的简单固定样本前提。需要另行处理样本拆分、依赖性或同时覆盖。主干 V1 因未持有这些条件的证据，仍返回 `population_error_bound=None`。
+
+[有限时域分阶段数据附录](FINITE_HORIZON_SPLIT_ZH.md) 给出一种具体处理：让
+`Vhat[t+1]` 仅依赖未来阶段的独立数据，对本层样本条件化后推导全动作残差事件，
+再分别控制最优值与学得贪心策略的真实价值。它用明确的采样/训练结构处理随机
+continuation，不要求对所有 continuation 建立统一集中界；完整覆盖、总体范围、
+阶段独立和精确表格回扫仍是不可省略的假设。
 
 ## 8. 全局初值效用不能换成条件效用的平均
 
