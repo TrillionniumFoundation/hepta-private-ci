@@ -1,0 +1,75 @@
+{
+  "schema": "natural-phase-three-arm-prospective-comparison-v1",
+  "status": "prospective_source_and_synthetic_only_before_natural_evaluation_results",
+  "arms": ["plain", "phase_fixed", "phase_trainable"],
+  "independent_reader_manifest_sha256": "b86afcde5c42a76e519301ecbeb2fc80dcb0b43551a4390d65de9bd967e75665",
+  "scientific_core_snapshot_sha256": "cae065951c9e915448a5077bee0fd6491c6d45ccbf73d6da6e1ddb9327d55a64",
+  "bank_manifest_sha256": "c7fab5b1b86aef45aa2cadd047f01e097899abeaa6365f806007fc6fb88898fc",
+  "whole_bank_identity_sha256": "ae5eff9d3f0be8ec807b51943249938aaedfa6fce66a9c6dd457efb808bfdc3b",
+  "prospective_execution_rule": {
+    "all_three_exact_requests_must_be_frozen_before_any_of_them_is_dispatched": true,
+    "freeze_after_train_only_pilot_cost_and_initialization_seals": true,
+    "first_evaluation_occurs_after_four_training_rounds_in_the_unchanged_worker": true,
+    "no_arm_or_round_or_checkpoint_reselection_from_intermediate_results": true,
+    "external_request_freeze_SHA_and_completed_result_manifest_SHA_required": true,
+    "chronology_scope": "The reader checks immutable declarations, exact request/config/build identities and recorded request-to-native-job bindings. It cannot independently establish the absence of earlier unrecorded evaluation from hashes or wall-clock text. Root must publish the three-request freeze before dispatch and retain the original runtime records."
+  },
+  "fixed_comparisons": [
+    {"name": "final_phase_trainable_minus_plain", "role": "primary", "left_arm": "phase_trainable", "left_batch": "eval_final", "right_arm": "plain", "right_batch": "eval_final"},
+    {"name": "final_phase_trainable_minus_phase_fixed", "role": "primary", "left_arm": "phase_trainable", "left_batch": "eval_final", "right_arm": "phase_fixed", "right_batch": "eval_final"},
+    {"name": "final_phase_fixed_minus_plain", "role": "secondary", "left_arm": "phase_fixed", "left_batch": "eval_final", "right_arm": "plain", "right_batch": "eval_final"},
+    {"name": "plain_final_minus_initial", "role": "within_arm", "left_arm": "plain", "left_batch": "eval_final", "right_arm": "plain", "right_batch": "eval_initial"},
+    {"name": "phase_fixed_final_minus_initial", "role": "within_arm", "left_arm": "phase_fixed", "left_batch": "eval_final", "right_arm": "phase_fixed", "right_batch": "eval_initial"},
+    {"name": "phase_trainable_final_minus_initial", "role": "within_arm", "left_arm": "phase_trainable", "left_batch": "eval_final", "right_arm": "phase_trainable", "right_batch": "eval_initial"}
+  ],
+  "interval_rule": {
+    "risk_parameter": "1",
+    "law": "uniform mixture of the same eight evaluation contexts, 584 positive-count leaves, total mass8192",
+    "original_quantized_CE_endpoints_used_without_modification": true,
+    "per_policy_Q32_CE_error": ["1", "8589934592"],
+    "two_policy_error": ["1", "4294967296"],
+    "unquantized_difference_lower": "L_left - U_right - 2^-32",
+    "unquantized_difference_upper": "U_left - L_right + 2^-32",
+    "classification": "strictly_positive only if lower>0; strictly_negative only if upper<0; otherwise zero_in_enclosure",
+    "identical_law_exception": "No exception changes the fixed interval formula. Exact raw-law equality is separately reported.",
+    "no_average_of_per_context_CEs": true,
+    "population_confidence_interval": false
+  },
+  "identity_requirements": [
+    "Exactly three externally SHA-bound successful train audits from the fixed eleven-module reader; no pilot audit may substitute for a training arm.",
+    "Each complete original scientific archive is separately SHA/CRC/manifest verified and bound to its audit, original config/build and frozen request.",
+    "The same original full295-file bank and qualified environment are required across all arms.",
+    "Every train_initial/eval_initial/eval_final tree is rebound to its audited raw bytes; original context order and target hashes agree across arms.",
+    "Original initial parameter bytes match the pilot seals; all three base prefixes are identical; fixed/trainable phase initial full bytes are identical.",
+    "Selected final checkpoint identity is the independently audited retained training endpoint; no evaluation selection is introduced."
+  ],
+  "initial_law_control": {
+    "compare_phase_fixed_and_phase_trainable_initial_train_and_eval_all16_tree_bytes": true,
+    "plain_and_phase_initial_forward_laws_assumed_equal": false,
+    "mismatch_rule": "Retain all six descriptive comparisons and report controlled_initial_phase_law_qualification=false. Do not attribute the difference solely to training the phase body or drop any arm."
+  },
+  "fixed_secondary_reporting": {
+    "exact_expectations": ["G", "fee", "reward", "depth", "text_invalid", "text_empty", "text_bytes"],
+    "modal_quality_order": ["text", "image", "audio", "video"],
+    "exact_terminal_policy_statistics": ["depth0_probability", "depth1_probability", "depth2_probability", "root_STOP_probability", "refine_then_STOP_probability", "any_STOP_probability"],
+    "quality_fee_separation": "Every fixed comparison retains exact joint G, each modality quality, original fee, reward and terminal-depth differences. An NDU increase or fewer refinements is not by itself content-quality improvement.",
+    "accepted_and_rejected_rounds": "all four per arm",
+    "initial_to_final_parameter_words": "base and phase changed-coordinate counts; no optimizer replay",
+    "cost": ["recorded whole_scientific_seconds", "recorded CPU_seconds", "recorded peak RSS bytes", "all seven actual batch wall times", "four gradient times", "four projection/checkpoint times", "retained artifact bytes", "original call counts", "source-implied phase forward primitive work"],
+    "cost_scope": "Actual reported clocks and memory are separate from utility. Single-run timing ratios are descriptive; source-implied operation counts are not measured wall time.",
+    "phase_forward_per_row": {"cell_rhs": 256, "scalar_channel_evaluations": 288, "cell_RK4_substeps": 64, "affine_MAC": 80},
+    "original_fee_excludes_additional_phase_compute": true,
+    "same_data_and_rounds_is_not_equal_compute": true,
+    "no_result_chosen_extra_compute_charge": true
+  },
+  "privacy_and_scope": {
+    "new_results_are_private_create_only": true,
+    "no_bank_target_or_encoder_vector_read_required_by_comparison": true,
+    "no_ML_or_producer_import": true,
+    "no_retraining_or_physics_gradient_reexecution": true,
+    "single_fixed_cohort_not_population_or_global_optimum": true,
+    "eight_contexts_or_three_arms_are_not_independent_replicates": true,
+    "automatic_public_release_of_private_results": false
+  },
+  "failure_rule": "Retain original inputs and create-only failure receipts; never change comparisons, interval rules or inclusion based on outcomes."
+}
