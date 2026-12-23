@@ -773,3 +773,156 @@ class Qualification:
                         identity_checks=meter.raw.identity_checks,
                         identity_wall_ns=meter.raw.identity_wall_ns)
                         for name, meter in self.meters.items()})
+
+
+def validate_protocol(protocol, modules):
+    old = json.loads((LEARNING / "finite_edit_v1/PROTOCOL.json").read_bytes())
+    cases = modules["cases"]
+    check(protocol["episodes"][:10] == old["episodes"], "unchanged original ten episode records")
+    check(protocol["episodes"][10:] == cases.new_records(), "literal new mechanism roster")
+    check(len(protocol["episodes"]) == len({r["name"] for r in protocol["episodes"]}) == 20,
+          "twenty unique fixed episodes")
+    check(sum(len(row["u_q24"]) for row in protocol["episodes"]) == 39, "literal episode lengths")
+    check(protocol["proposal_policies"] == ["full", "diagonal"], "fixed policy order")
+    check(tuple(tuple(row) for row in protocol["stencil_offsets"]) == cases.OFFSETS,
+          "literal stencil offset order")
+    wanted = tuple((0 if row[0] else 1, row[0] or row[1]) for row in cases.OFFSETS)
+    check(modules["lattice"].STENCIL == wanted, "implementation stencil order")
+    check(protocol["first_improvement_indices"] == cases.FIRST_IMPROVEMENT
+          and protocol["boundary_legal_counts"] == cases.LEGAL_BOUNDARY_COUNTS,
+          "literal expected mechanisms")
+    check(protocol["stencil_budget"] == 8 and protocol["cache"]["capacity"] == 64
+          and protocol["cache"]["max_lookups"] == 128, "fixed normal budgets")
+    check(protocol["planned"]["native_budget"] == 975
+          and protocol["planned"]["native_cap_limit"] == 1024, "native budget contract")
+    check(sum(len(v) for v in protocol["rejection_names"].values()) == 49, "rejection roster size")
+    expected_phases = []
+    check(protocol["diagnostics"] == [
+        dict(episode="full_trace_blind_spot", theta_q24=[0, 1], native_cap=2,
+             eligible_for_original_trace=False, eligible_for_new_stencil=True,
+             kind="original_predeclared_witness"),
+        dict(episode="radius_three_counterexample", theta_q24=[4, 0], native_cap=2,
+             eligible_for_original_trace=False, eligible_for_new_stencil=False,
+             kind="predeclared_outside_stencil_counterexample"),
+    ], "exact predeclared witnesses")
+    for episode in protocol["episodes"]:
+        expected_phases.append(dict(name="core/" + episode["name"], native_cap=24 * len(episode["u_q24"])))
+        if episode["name"] in ("full_trace_blind_spot", "radius_three_counterexample"):
+            expected_phases.append(dict(name="witness/" + episode["name"], native_cap=2))
+    caps = (0, 0, 0, 14, 4, 0, 8, 9, 0, 0)
+    expected_phases.extend(dict(name="control/" + name, native_cap=cap)
+                           for name, cap in zip(CONTROL_NAMES, caps, strict=True))
+    check(protocol["phase_allocations"] == expected_phases, "exact prepaid allocation roster")
+
+
+def observed_references(protocol):
+    result = {}
+    for row in protocol["reference_files"]:
+        data = (LEARNING / row["path"]).read_bytes()
+        result[row["path"]] = dict(
+            bytes=len(data), sha256=hashlib.sha256(data).hexdigest(),
+            git_blob=hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest())
+    return result
+
+
+def main():
+    if not __debug__:
+        raise SystemExit("optimized Python execution is not part of this frozen qualification")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--kernel-source", type=Path, required=True)
+    parser.add_argument("--kernel-build", type=Path, required=True)
+    parser.add_argument("--compiler", type=Path)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    args.output.mkdir(parents=True, exist_ok=False)
+    started, cpu = time.perf_counter_ns(), time.process_time_ns()
+    protocol = json.loads((HERE / "PROTOCOL.json").read_bytes())
+    report = dict(schema="hepta.cell-credit.lattice-edit.qualification.v1", status="FAIL",
+                  training_updates=0, T_D_E_reads=0, production_commits=0, new_hia_builds=0,
+                  attempted_reservations=protocol["phase_allocations"],
+                  limits_are_not_measured_costs=True, scientific_execution_complete=False,
+                  scope="Fixed two-parameter finite qualification; no general optimization or production authority")
+    write_json(args.output / "START.json",
+               dict(argv=sys.argv, python=sys.version, platform=platform.platform(),
+                    epoch_ns=time.time_ns(), native_budget=975, source_modules_imported=False), fresh=True)
+    shutil.copyfile(HERE / "PROTOCOL.json", args.output / "PROTOCOL_AT_START.json")
+    qualification, initial = None, None
+    with gzip.open(args.output / "RECORDS.jsonl.gz", "xt", encoding="utf-8") as record_stream, \
+            gzip.open(args.output / "NATIVE_TRACE.jsonl.gz", "xt", encoding="utf-8") as native_stream, \
+            gzip.open(args.output / "CACHE_REQUESTS.jsonl.gz", "xt", encoding="utf-8") as cache_stream:
+        records = Records(args.output, record_stream)
+        try:
+            records.begin(phase="source_preflight", scientific_execution_started=False)
+            initial = verify_inputs(args, protocol, args.output)
+            report["compiler_identity"] = initial[3]
+            modules = load_modules()
+            validate_protocol(protocol, modules)
+            records.add("source_preflight", status="PASS", source_manifest=initial[0],
+                        reference_manifest=initial[1], kernel_manifest=initial[2],
+                        compiler_identity=initial[3], module_imports_verified=True)
+            qualification = Qualification(args, protocol, modules, records, native_stream, cache_stream)
+            qualification.main_kernel.raw.snapshot(args.output / "kernel_snapshot")
+            records.add("prepaid_native_allocations", allocations=protocol["phase_allocations"],
+                        total_reserved=975, native_cap_limit=1024, unused_allocations_recycled=False)
+            qualification.core()
+            qualification.controls()
+            report.update(qualification.finish())
+            report["scientific_execution_complete"] = True
+        except BaseException:
+            report["error"] = traceback.format_exc()
+            records.add("qualification_failure", active=records.active,
+                        last_returned=records.last_returned, traceback=report["error"],
+                        actual_native_calls=qualification.ledger.calls() if qualification else 0)
+        finally:
+            identity_errors = []
+            for name, function in (
+                ("SOURCE_MANIFEST_AT_END.json", lambda: manifest(HERE, SOURCE_NAMES)),
+                ("REFERENCE_MANIFEST_AT_END.json", lambda: observed_references(protocol)),
+                ("KERNEL_MANIFEST_AT_END.json", lambda: kernel_manifest(args, protocol["native_reference"])),
+            ):
+                try:
+                    value = function()
+                    write_json(args.output / name, value, fresh=True)
+                    if initial is not None:
+                        index = {"SOURCE_MANIFEST_AT_END.json": 0,
+                                 "REFERENCE_MANIFEST_AT_END.json": 1,
+                                 "KERNEL_MANIFEST_AT_END.json": 2}[name]
+                        check(value == initial[index], "source/input changed after qualification: " + name)
+                except BaseException:
+                    identity_errors.append(dict(artifact=name, traceback=traceback.format_exc()))
+            if args.compiler is not None:
+                try:
+                    check(sha(args.compiler) == protocol["native_reference"]["compiler_sha256"],
+                          "actual compiler changed after qualification")
+                except BaseException:
+                    identity_errors.append(dict(artifact="actual_compiler", traceback=traceback.format_exc()))
+            report["identity_unchanged"] = initial is not None and not identity_errors
+            if identity_errors:
+                report["identity_errors"] = identity_errors
+            if qualification is not None:
+                report.update(actual_native_calls=qualification.ledger.calls(),
+                              completed_phases=qualification.ledger.done,
+                              active_phase=qualification.ledger.phase,
+                              partial_counts=dict(qualification.counts),
+                              partial_rejections=qualification.rejections,
+                              final_cache_metrics={cache.name: cache.metrics()
+                                                   for cache in qualification.caches})
+            if report["scientific_execution_complete"] and report["identity_unchanged"] and "error" not in report:
+                report["status"] = "PASS"
+            records.add("qualification_terminal", status=report["status"],
+                        actual_native_calls=report.get("actual_native_calls", 0),
+                        identity_unchanged=report["identity_unchanged"],
+                        scientific_execution_complete=report["scientific_execution_complete"])
+            report["raw_record_count"] = records.sequence
+    report.update(wall_ns=time.perf_counter_ns() - started, process_cpu_ns=time.process_time_ns() - cpu,
+                  timing_endpoint="After raw gzip streams close, before writing RESULT.json")
+    write_json(args.output / "RESULT.json", report, fresh=True)
+    print(json.dumps({key: report.get(key) for key in
+                      ("status", "actual_native_calls", "raw_record_count", "wall_ns", "identity_unchanged")}))
+    if report["status"] != "PASS":
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
+
