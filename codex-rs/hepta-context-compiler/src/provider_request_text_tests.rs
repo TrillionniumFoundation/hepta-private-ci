@@ -342,3 +342,47 @@ fn canonical_text_v3_adds_utf8_compatibility_without_replacing_binary_v2() {
             .ends_with(content.as_bytes())
     );
 }
+
+#[test]
+fn canonical_text_v3_keeps_maximum_items_beyond_one_native_buffer() {
+    let tokenizer = StrictUtf8Fixture::default();
+    let mut profile = text_profile();
+    profile.maximum_context_tokens = 1_000_000;
+    let content = "🦀".repeat(/*n*/ 262_144);
+    assert_eq!(content.len(), crate::MAX_CONTEXT_ITEM_BYTES_V2);
+    let first_id = "a".repeat(/*n*/ 128);
+    let second_id = "b".repeat(/*n*/ 128);
+    let items = [
+        (first_id.as_str(), ContextRoleV2::TrustedInstruction, content.as_bytes()),
+        (second_id.as_str(), ContextRoleV2::UntrustedEvidence, content.as_bytes()),
+    ];
+    let (compiled, realizations) = compile_for_text_test(
+        profile.clone(),
+        &items,
+        /*token_budget*/ 1_000_000,
+        &tokenizer,
+    );
+    tokenizer.observed.borrow_mut().clear();
+    let output = record_canonical_text_serialization_v3(
+        &compiled,
+        &profile,
+        id("serialization:large-text"),
+        realizations,
+        &tokenizer,
+    )
+    .expect("each bounded item remains valid in a larger complete Context");
+    let payload = output.serialized_context().payload();
+    assert!(payload.len() > 2 * crate::MAX_CONTEXT_ITEM_BYTES_V2);
+    assert_eq!(*tokenizer.observed.borrow(), vec![payload.to_vec()]);
+    let selected = output.segments().iter().filter_map(|segment| {
+        matches!(segment.kind(), CanonicalContextSegmentKindV2::SelectedItem { .. })
+            .then_some(segment)
+    }).collect::<Vec<_>>();
+    assert_eq!(selected.len(), 2);
+    for segment in selected {
+        let start = usize::try_from(segment.offset()).expect("bounded offset");
+        let length = usize::try_from(segment.length()).expect("bounded length");
+        assert_eq!(&payload[start..start + length], content.as_bytes());
+    }
+    output.validate_for(&compiled, &profile).expect("complete bounded coverage");
+}

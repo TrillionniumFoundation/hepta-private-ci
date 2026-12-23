@@ -93,6 +93,7 @@ impl Error for NativeAbiError {}
     feature = "cognitive-revision",
     feature = "cognitive-retrieval-rank",
     feature = "context-selection",
+    feature = "context-text-framing",
     feature = "context-v1-selection",
     feature = "cognitive-context-delivery",
     feature = "cognitive-context-lease",
@@ -189,6 +190,13 @@ pub use retrieval_rank::cognitive_retrieval_rank;
 mod context_selection;
 #[cfg(feature = "context-selection")]
 pub use context_selection::context_selection;
+
+#[cfg(feature = "context-text-framing")]
+mod context_text;
+#[cfg(feature = "context-text-framing")]
+pub use context_text::context_text_framing;
+#[cfg(feature = "context-text-framing")]
+pub use context_text::context_text_utf8;
 
 #[cfg(feature = "context-v1-selection")]
 mod context_v1_selection;

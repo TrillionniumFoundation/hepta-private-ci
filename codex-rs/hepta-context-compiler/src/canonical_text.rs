@@ -5,6 +5,10 @@
 //! describe serialization only; they do not admit a tokenizer, model or provider.
 //! The existing binary V2 format and all original validation remain unchanged.
 
+#[cfg(test)]
+#[path = "canonical_text_caps_tests.rs"]
+mod caps_tests;
+
 use std::collections::BTreeMap;
 
 use codex_hepta_types::Digest32;
@@ -26,6 +30,12 @@ use crate::ExactTokenizerV2;
 use crate::MAX_CONTEXT_ITEM_BYTES_V2;
 use crate::MAX_SERIALIZED_PAYLOAD_BYTES_V2;
 use crate::record_serialization;
+
+#[cfg(feature = "hia-native")]
+#[path = "canonical_text_native.rs"]
+mod native;
+#[cfg(feature = "hia-native")]
+use native::build_text_bundle;
 
 /// Identity of this exact text serializer, independent of any model authority.
 #[must_use]
@@ -108,6 +118,7 @@ pub fn record_canonical_text_serialization_v3(
     Ok(output)
 }
 
+#[cfg(not(feature = "hia-native"))]
 fn build_text_bundle(
     realizations: &[ContextRealizedItemV2],
 ) -> Result<(Vec<u8>, Vec<CanonicalContextSegmentV2>), ProviderRequestProofErrorV2> {
