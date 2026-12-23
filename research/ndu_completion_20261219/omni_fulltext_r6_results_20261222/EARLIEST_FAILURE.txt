@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "<owned_source>/worker.py", line 319, in main
+    run(args, result, journal)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "<owned_source>/worker.py", line 131, in run
+    result["selected_dependency_preflight"] = preflight(args.target, args.target.parent / "wheelhouse",
+                                              ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        read_json(HERE / "WHEELS.json"), read_json(HERE / "BASE_RUNTIME.json")["base_versions"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        args.output, args.started_monotonic + 1200, journal)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<owned_source>/dependency_preflight.py", line 205, in preflight
+    require(plan["passed"], "complete_selected_dependency_requirements")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<owned_source>/full_common.py", line 23, in require
+    raise ValueError(code)
+ValueError: complete_selected_dependency_requirements
