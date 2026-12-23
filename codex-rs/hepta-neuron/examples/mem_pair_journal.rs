@@ -4,6 +4,8 @@
 
 #[path = "mem_pair_journal/native_port.rs"]
 mod native_port;
+#[path = "mem_pair_journal/result_readback.rs"]
+mod result_readback;
 #[path = "mem_pair_journal/sparse_fixture.rs"]
 mod sparse_fixture;
 
@@ -313,6 +315,28 @@ fn main() -> Result<()> {
     }
     let root = Path::new(&args[2]);
     let result = match args[1].as_str() {
+        "result-produce" => result_readback::produce(
+            root,
+            Path::new(&args[3]),
+            Path::new(&args[4]),
+            result_readback::Publication::Durable,
+        )?,
+        "result-reject" => result_readback::reject(root)?,
+        "result-commit" => result_readback::commit(root)?,
+        "result-duplicate" => {
+            result_readback::duplicate(root, result_readback::DuplicateState::Completed)?
+        }
+        "result-advance" => result_readback::advance(root)?,
+        "result-duplicate-pending" => {
+            result_readback::duplicate(root, result_readback::DuplicateState::NewPending)?
+        }
+        "result-loss-produce" => result_readback::produce(
+            root,
+            Path::new(&args[3]),
+            Path::new(&args[4]),
+            result_readback::Publication::LostBeforeSync,
+        )?,
+        "result-loss-cold" => result_readback::loss_cold(root)?,
         "live" => live(root, Path::new(&args[3]), Path::new(&args[4]))?,
         "cold" => cold(root)?,
         "reject" => reject(root, Path::new(&args[3]), Path::new(&args[4]))?,
