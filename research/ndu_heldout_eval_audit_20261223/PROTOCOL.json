@@ -1,0 +1,159 @@
+{
+  "schema": "fixed-checkpoint-eval-independent-reader-protocol-v1",
+  "status": "prospective_before_any_fixed_pair_eval_outcome",
+  "mode": "fixed-checkpoint-eval",
+  "pins": {
+    "producer_manifest": "8560d4259860911970862e7c71d3d2feb3fcafa49b1e290ad9d9f45e81a55bf7",
+    "producer_protocol": "e2f97a3828790577a0582b01dd86794a4ffcadc3ad99e41c5ec70c4ff1ffd75f",
+    "legacy_b86": "b86afcde5c42a76e519301ecbeb2fc80dcb0b43551a4390d65de9bd967e75665",
+    "dependencies": "3fa8546f780ebb8f242eb09ca73c77d360c657709c9e0c08d922b75d113f254c"
+  },
+  "bank": {
+    "files": 295,
+    "bytes": 2766359,
+    "full_hash_before_and_after": true,
+    "semantic_split": "eval",
+    "indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "semantic_accesses": 72,
+    "train_semantic_accesses": 0
+  },
+  "checkpoints": {
+    "labels": [
+      "initial",
+      "head8"
+    ],
+    "parameters_each": 827147,
+    "bytes_each": 3308588,
+    "blocks_each": 19,
+    "span_half_open": [
+      57548,
+      1176012
+    ],
+    "nonspan_all_bytes_equal": true,
+    "feedback_positive_zero_words": 512,
+    "frozen_model_specific_control": true
+  },
+  "arithmetic": {
+    "trees": 16,
+    "payloads": 1216,
+    "policy_nodes": 144,
+    "leaves": 1168,
+    "context_mass": 1024,
+    "pooled_mass": 8192,
+    "eta": 1,
+    "original_grid_bits": 192,
+    "CE_width_max": "2^-100",
+    "context_lift": "Original73/1024 schema and bytes checked before repeating atoms8 times for unchanged584/8192 kernel.",
+    "G": "sum(q)/8+min(q)/2 per leaf",
+    "fees_by_depth": [
+      "10/64",
+      "15/64",
+      "19/64"
+    ],
+    "fee_inside_CE_once": true,
+    "phase_work_not_priced": true,
+    "paired_unquantized_CE_margin_each_side": "2^-32"
+  },
+  "pairing": {
+    "tables": 10,
+    "cells": 640,
+    "leaf_target_combinations": 9344,
+    "metric_order": [
+      "text",
+      "image",
+      "audio",
+      "video",
+      "G"
+    ],
+    "D": "sum(diagonal)/8",
+    "B": "sum(offdiagonal)/56",
+    "Delta": "D-B",
+    "uniform_permutation_gap": "7*Delta/8",
+    "zero_Delta_converse_not_claimed": true,
+    "complete_ledgers_and_cache": true,
+    "no_actor_rerun": true
+  },
+  "originals": {
+    "scientific_fixed_names": 130,
+    "additional": "exact serialized objects for1216 occurrences",
+    "reader_files_cap": 192,
+    "reader_bytes_cap": 134217728,
+    "pre_final_files_cap": 176,
+    "pre_final_bytes_cap": 125829120,
+    "leaf_ledger_each_cap": 1048576,
+    "cache_cap": 4194304,
+    "full_ZIP_sources_and_failed_prefixes_retained": true,
+    "output_cannot_overlap_bank_sources_originals": true,
+    "pending_result_then_terminal": true,
+    "false_override_invalidates_success": true
+  },
+  "scope": {
+    "old_pass_not_relabelled": true,
+    "native30_originals_not_read_or_reexecuted": true,
+    "external_precollect_receipt_linked_by_SHA": true,
+    "separate_real_exit0_full_stdio_after_attestation_and_two_copies_required": true,
+    "completion_gate_does_not_redo_math": true,
+    "reused_eval_not_unseen": true,
+    "no_ML_producer_or_neural_replay": true,
+    "no_checkpoint_selection_or_training": true,
+    "byte_edit_and_integer_SSE_not_semantic_metric": true,
+    "no_population_or_IID_CI": true
+  },
+  "qualification": {
+    "cases": [
+      "initial8_complete_laws_and_new_summaries",
+      "head8_8_complete_laws_and_new_summaries",
+      "paired_controls_and_exact_CE_envelopes",
+      "all640_cells9344_leaf_targets_hand_results",
+      "empty_text_joint_completion",
+      "context_CE_three_rejection_boundaries",
+      "paired_record_two_rejection_boundaries",
+      "exact130_file_namespace",
+      "full_byte_span_and512_zero_feedback_words",
+      "entry_AST_and_embedded_originals",
+      "recorded_resource_contract",
+      "eval_split_before72_semantic_reads",
+      "output_admission_before_mkdir",
+      "new_finalizer_and_complete_gate"
+    ],
+    "case_count": 14,
+    "rejection_count": 20,
+    "source_dependency_files": 17,
+    "old_helper_whole_suites_not_reexecuted": true,
+    "natural_data_and_model_execution": false,
+    "hand_initial_G": {
+      "D": "1",
+      "B": "3/8",
+      "Delta": "5/8"
+    },
+    "hand_constant_head8_G": {
+      "D": "29/64",
+      "B": "29/64",
+      "Delta": "0"
+    },
+    "initial_permutation_gap": "35/64",
+    "hand_fee": "1069/4096",
+    "hand_depth": "377/256",
+    "new_finalizer_exact_probe": "1/3",
+    "old_enclosure_used_to_build_nonconstant_CE_fixtures": true,
+    "real_native_environment_checkpoint_source_positive_admission_not_qualified": true,
+    "actual_eval_CLI_integration_not_qualified": true,
+    "files_cap": 512,
+    "bytes_cap": 67108864,
+    "file_cap": 8388608,
+    "internal_test_symlink_retained_as_target_bytes": true,
+    "source_before_after": true,
+    "first_failure_stops": true,
+    "no_retry": true,
+    "expected_late_failure_trace_may_appear_in_stderr": true
+  }
+}

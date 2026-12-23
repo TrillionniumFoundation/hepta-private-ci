@@ -1,0 +1,134 @@
+{
+  "schema": "fixed-eval-reader-scientific-source-peer-review-v1",
+  "status": "SOURCE_ONLY_GO_AFTER_MINIMAL_ATIME_FIX",
+  "reviewer": "ndu_portfolio_theory",
+  "original_runtime_identity_observation": {
+    "bytes": 2327,
+    "sha256": "d26733a9a2c1f9cffd460d211b148eec9dcb19baadd689a778fd36d5aee99d0d"
+  },
+  "original14_runtime_source_sizes_and_SHA_matched": true,
+  "current_runtime_sources": {
+    "audit_eval.py": {
+      "bytes": 3548,
+      "sha256": "d2b08ca897d43ae448ed70909bb07767e32536b1d030d3990469a7025404ff51",
+      "lines": 84
+    },
+    "eval_audit.py": {
+      "bytes": 6758,
+      "lines": 120,
+      "sha256": "d2022e6c34685f40a3153002da047f9b0c340fbe180670a3a2b00a476a714463"
+    },
+    "eval_bank.py": {
+      "bytes": 5046,
+      "lines": 94,
+      "sha256": "f486c0dae470ae50f87f24929bac0c56f72dd4c54e7214bf90892e26b2ddfe89"
+    },
+    "eval_binding.py": {
+      "bytes": 11270,
+      "lines": 166,
+      "sha256": "9494d2c06677e0fbb90e391da0c93852c12c9fafc2252afccf0d59ea564556ea"
+    },
+    "eval_checkpoints.py": {
+      "bytes": 6576,
+      "lines": 98,
+      "sha256": "f08cd1fbdda77bdc0b1f1308ccd8f436246d3f0872e35bff902641e984fd5a0d"
+    },
+    "eval_common.py": {
+      "bytes": 2766,
+      "lines": 64,
+      "sha256": "c7b94e857b8eece0d85eab6017cf40f0ea3dad0f6d168f1f5e94377b0117b9b4"
+    },
+    "eval_execution.py": {
+      "bytes": 8284,
+      "lines": 120,
+      "sha256": "788cd9edc2fd391d5dde2bce700c7fa3f6795f5abc377f7f36aea6656ff8762e"
+    },
+    "eval_gate.py": {
+      "bytes": 7780,
+      "lines": 114,
+      "sha256": "db0fcdc2529355486df306b7bd8c9aacd2a2f596fa7fdd99af1b6f8ad19f8fcb"
+    },
+    "eval_inputs.py": {
+      "bytes": 6777,
+      "lines": 104,
+      "sha256": "5452f5ff5e2a4a66fd02ada9f4200dde083f1fc81c407c4a15f0723b0046f929"
+    },
+    "eval_metrics.py": {
+      "bytes": 12248,
+      "lines": 198,
+      "sha256": "68b7d961ea5d875f025eff8ad2a8fd8da4298148198e9e323908e501ad57d82c"
+    },
+    "eval_output.py": {
+      "bytes": 4629,
+      "lines": 94,
+      "sha256": "9c6025227aba51a6bbf13db99d7714dacaaf41048a3e68f2919d2921c7ec7fb7"
+    },
+    "eval_pairing.py": {
+      "bytes": 6512,
+      "lines": 104,
+      "sha256": "21f90768acb4276e514e121f795c831c3a5157eaf81d78a2a84f3ab21b1e4964"
+    },
+    "eval_schedule.py": {
+      "bytes": 6944,
+      "lines": 97,
+      "sha256": "169b83c2c6288b3585833742182c40288598c26ef84ff4110a992023943701dd"
+    },
+    "eval_source.py": {
+      "bytes": 6843,
+      "lines": 151,
+      "sha256": "943d0cdfb4ff9394f8119b9fd54d7bfc6d9fb190b143a2bebc815ad8acca934f"
+    }
+  },
+  "producer_comparator_manifest_sha256": "7de56ac97dd367861ee1477b0433e10d7abd2e954b25c17333423be1d7655aab",
+  "original_producer_runtime_sha256": "8560d4259860911970862e7c71d3d2feb3fcafa49b1e290ad9d9f45e81a55bf7",
+  "frozen_dependencies": {
+    "audit_interval": "404eb90c9949297d47d3002fbdfea126726c963258cc60a30a1915127d11f651",
+    "audit_batches": "722451d75eb0a1e588307a54b521b995b9cfa7fa57caafafcd8a93a0db01cd9c",
+    "audit_state": "8d11afdb395614bbcf6d67d3031125cf1c47a584d46ced3b0a8761c6243abe06",
+    "audit_bank": "0e7b298c9dc9076b262f726fd99f38461dde1f03af478a5bfe10268e699c50f2",
+    "dependency_bindings": "3fa8546f780ebb8f242eb09ca73c77d360c657709c9e0c08d922b75d113f254c"
+  },
+  "resolved_finding": {
+    "path": "audit_eval.py",
+    "function": "read_boot",
+    "old": {
+      "bytes": 3356,
+      "sha256": "433a90b54fce4db47c0fffc8de77a5174f302f153925b3bff13194bbf4b3fe9f"
+    },
+    "current": {
+      "bytes": 3548,
+      "sha256": "d2b08ca897d43ae448ed70909bb07767e32536b1d030d3990469a7025404ff51"
+    },
+    "reason": "Complete os.stat_result includes st_atime, which an ordinary read can update without changing content. The new explicit dev/ino/mode/nlink/size/mtime_ns/ctime_ns stamp prevents this false rejection.",
+    "only_added_stamp_and_three_comparisons_changed": true,
+    "full_reverse_text_equality_verified": true,
+    "old_complete_source_retained": "heldout_eval_reader_draft_history_v1/audit_eval.pre_atime.py",
+    "mathematical_code_changed": false
+  },
+  "remaining_source_blockers": [],
+  "limits": {
+    "candidate_imports": 0,
+    "qualification_executions": 0,
+    "ML_or_producer_execution": 0,
+    "actual_bank_or_eval_results_read": 0,
+    "source_AST_execution_by_this_review": false,
+    "numerical_result_PASS_claimed": false,
+    "old_reader_relabelled": false,
+    "reader_final_manifest_not_yet_available": true
+  },
+  "next_step": "Bind this source review to the forthcoming complete reader source manifest and synthetic qualification. This review is not an execution GO or a successful result; source publication and explicit parent GO remain separate.",
+  "confirmations": [
+    "Old verify_record reads only recorded ce_interval endpoints; it does not require record.atom_count584 or total8192. Its enclosure requires supplied atoms584 and mass8192. New context_interval validates the original73/1024 record and exact input bytes before atoms*8. Eightfold repetition leaves every probability, exponential moment and CE unchanged, and explicitly preserves original and lifted scopes.",
+    "Both full eight-tree laws first pass unchanged b86 verify_batch, including original bytes/codecs/targets/feedback, public groups, positive integer masses, reward/fee/Q32 and pooled intervals. New completion metrics use exact count/1024 per leaf and then the uniform eight-context average.",
+    "G=sum(four modal qualities)/8+min(four qualities)/2 is computed per leaf before expectation. Pooled CE comes from the original584/8192 mixture, never the mean of context CEs.",
+    "Each nearest-even Q32 terminal reward error is at most2^-33. Entropic CE is monotone and cash-invariant, hence sup-norm1-Lipschitz. The two-policy CE difference expands by2^-32 on each side. These deterministic enclosures are not statistical confidence intervals.",
+    "Pairing covers2 checkpoints times5 metrics times8x8=640 exact cells and16 source trees times73leaves times8targets=9344 complete combinations. Only offline quality targets change across columns; each source row keeps its original positive count/1024 probability law.",
+    "D is the8 diagonal mean, B is the56 off-diagonal mean, Delta=D-B; D-uniform_all64=(7/8)Delta. Identical scored rows imply Delta0, with no converse assertion. Complete success retains every matrix, quality-cache value and leaf ledger.",
+    "Both complete3308588-byte checkpoints and5415-byte layouts are externally pinned and checked by the frozen independent F32 shape/finite/box verifier. Text span[57548,1176012) has1118464 bytes and contains the whole head0 weight and bias. Every other parameter byte remains identical.",
+    "All32x16 feedback words in flow1_w columns21..36 are required to be positive-zero F32 bytes in both checkpoints. This is a specific frozen-model premise, not a general claim about feedback, representation or learning.",
+    "Saved state/policy/count/probability/budget node fields and all57 nontext payload occurrences per context must match. Child public-history keys may change with the emitted text. Head digests and execution roundtrips are explicitly recorded-only; neural/head arithmetic is not replayed.",
+    "EvaluationBank uses the unchanged295-file hash admission with its own explicit eval0..7 semantic load and72-access check. It does not call the old train-first load or claim an old pilot completion. Hashing all originals is distinguished from decoding training targets.",
+    "Source/config/entry, checkpoint, execution, namespace, schedule, output admission and final gate glue were read for interface consistency. The real native30-artifact/provider evidence, full logs and actual exit remain a separate external prerequisite.",
+    "Saved metrics remain byte-Levenshtein and integer-SSE similarities. The8 reused eval contexts are not newly pristine data, and neither content pairing nor a positive CE establishes population generalization or semantic success."
+  ]
+}

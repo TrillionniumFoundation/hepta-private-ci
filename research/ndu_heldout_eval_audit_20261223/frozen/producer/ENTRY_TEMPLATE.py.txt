@@ -1,0 +1,47 @@
+import time
+STARTED=time.monotonic()
+import base64,hashlib,json,os
+from pathlib import Path
+import sys,zlib
+sys.dont_write_bytecode=True
+BLOB=''
+BLOB_SHA=''
+
+packed=base64.b64decode(BLOB,validate=True)
+if hashlib.sha256(packed).hexdigest()!=BLOB_SHA:
+    raise ValueError('Embedded source archive identity differs')
+reader=zlib.decompressobj()
+raw=reader.decompress(packed,524289)
+if len(raw)>524288 or not reader.eof or reader.unused_data or reader.unconsumed_tail:
+    raise ValueError('Bounded embedded source archive required')
+payload=json.loads(raw)
+if set(payload)!={'schema','files','config'} or payload['schema']!='fixed-pair-eval-private600-source-payload-v1':
+    raise ValueError('Exact source-only envelope required')
+root=Path.cwd()/'source-fixed-pair-eval-v1'
+root.mkdir(mode=0o700,exist_ok=False)
+identities={}
+if not 1<=len(payload['files'])<=48:
+    raise ValueError('Source file count exceeded')
+total=0
+for name,item in sorted(payload['files'].items()):
+    if (not name.isascii() or len(name)>192 or name.startswith('/')
+            or any(p in ('','.','..') for p in name.split('/'))
+            or set(item)!={'bytes','sha256','text'}):
+        raise ValueError('Source namespace differs')
+    body=item['text'].encode('utf-8')
+    if len(body)!=item['bytes'] or len(body)>262144 or hashlib.sha256(body).hexdigest()!=item['sha256']:
+        raise ValueError('Source file identity differs')
+    total+=len(body)
+    if total>524288:
+        raise ValueError('Source byte budget exceeded')
+    path=root/name
+    path.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
+    fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+    with os.fdopen(fd,'wb') as output:
+        output.write(body)
+        output.flush()
+        os.fsync(output.fileno())
+    identities[name]={'bytes':len(body),'sha256':hashlib.sha256(body).hexdigest()}
+sys.path.insert(0,str(root/'adapter'))
+from cloud_runner import main
+raise SystemExit(main(payload['config'],root,Path(__file__).resolve(),STARTED,identities))
