@@ -14,6 +14,7 @@
 | 根最优值 | hg.optimal_value | 只取 value interval 算 delta，绝不返回 max 梯度 |
 | 共同域 | hg.DomainAlgebra / gb.implicit_lift | 先界每个 eta 盒，再按 ||Axi||² 传播到同 theta |
 | 单个提案 | 原 step_math.propose | 对完整批次精确平均梯度/误差调用一次；旧 mask/rho/hex codec |
+| 默认回归 | default_face.verify | 首轮 xi=1 已必需求解的五字段对旧原件逐 Float hex 比较，无额外求解 |
 | 批次接受 | batch_math.aggregate_transfer | primary=LB−delta_bar0−delta_bar1；逐输入负值保留 |
 | 研究迭代 | run_batch.run | 接受才同时更新 theta/policy；拒绝保留，两者都不是生产 commit |
 

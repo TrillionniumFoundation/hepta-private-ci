@@ -2,7 +2,7 @@
 
 ## 固定科学范围
 
-入口是 run_batch.run(ledger, absolute_deadline)。当前四核没有自行启动进程或创建资源的入口；其管理封套须在实际执行前完成独立源冻结、运行时身份和真实发布回执绑定。当前只做 AST / 字节落盘，不 import 候选、不求解、不运行三步。
+入口是 run_batch.run(ledger, absolute_deadline)。当前五核没有自行启动进程或创建资源的入口；其管理封套须在实际执行前完成独立源冻结、运行时身份和真实发布回执绑定。当前只做 AST / 字节落盘，不 import 候选、不求解、不运行三步。
 
 原六依赖逐字保留：finite_ndu、joint_history_graph、joint_global_bounds、joint_interval_primitives、interval_math、step_math。源路径 / SHA 由 SOURCE_BINDINGS 指定；新 input adapter 不 patch 或 monkeypatch 原模块。
 
@@ -22,7 +22,7 @@
 
 ## 记录与费用
 
-每个实际输入 / 迭代保存 old_float、old_bounds、new_float、new_bounds 四类原件；NULL 后没有执行的 new 两件不得伪造。另有 DECLARED_BATCH、每迭代 proposal/outcome 与最终 BATCH_RESULT。完整三次尝试最多 44 个科学 JSON 工件。
+每个实际输入 / 迭代保存 old_float、old_bounds、new_float、new_bounds 四类原件；NULL 后没有执行的 new 两件不得伪造。另有 DECLARED_BATCH、每迭代 proposal/outcome 与最终 BATCH_RESULT。完整三次尝试最多 45 个科学 JSON 工件。
 
 旧实际 policy/value 沿同 theta 缓存时，只复用前次已接受点原件，记录逐输入复用、完整政策再验证和精确聚合费用。它不等于未执行的 solver 被算作已执行。
 
@@ -39,3 +39,9 @@ Fraction 只用原 bounded hex 编码，不更改全局 4300 位十进制转换�
 若执行前或最终 I/O 早于 / 晚于内部结果收口，真实外层退出与原 stderr/partial 是权威依据。任何 timeout、未确认终态或输出缺失都不能写成功；仅观察同一已启动身份，不自动重跑。
 
 本阶段不重复已完成 17/193 基础资格，不把它计入新的批次检查数。预算 1/2 的默认入口兼容面可作独立后继附加回归，当前主实验仍是三个显式外部特征、budget3 的同参数训练目标。
+
+## V2 默认输入的保存记录回归
+
+首轮 default 输入本已必须执行的 old Float solve/reverse 完成后，与旧成功资格的 case_1.old_float.json 五字段逐项比较：trace、policy、七维 gradient、reverse_leaves、reverse_visits。全部 JSON 类型和结构精确匹配，每个 Float 以 hex 逐位比较；fixture 固定为 26159 B / d73921b4eb568bfad71a5293abf116058353b40dc9b972fd5ef82ef2ed4a700b，首末字节相同。新增一次比较和一个 default_face 工件，不增加 solver/reverse 调用；旧 17/193 不重跑。
+
+Git 六个依赖仍由固定 66f6d3b1… 的原路径消费；执行 stage 可机械复制，未在新 Git 目录重复发布引用。V1 全部原件保留，V2 没有修改数学、输入、主接受门或预算。运行时与发布门之后的完整入口另交审阅。

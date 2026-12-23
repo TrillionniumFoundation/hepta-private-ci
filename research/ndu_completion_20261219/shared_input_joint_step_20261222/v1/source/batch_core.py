@@ -71,9 +71,15 @@ def before_input(context, theta, radius, iteration, work):
     policy = hg.original_policy(old)
     expected = TREE_COUNTS[context.budget]
     sm.require(graph_counts(old) == expected, "complete_original_tree")
+    legacy = native_json(dict(policy=policy, gradient=gradient, trace=original.trace(old),
+                              reverse_leaves=leaves, reverse_visits=visits))
     work.save(tag + ".old_float.json", dict(input=context.record(), shared_theta=theta,
-        local_theta=local, policy=policy, gradient=gradient, trace=original.trace(old),
-        reverse_leaves=leaves, reverse_visits=visits))
+        local_theta=local, **legacy))
+    if iteration == 0 and context.feature == 1:
+        import default_face
+        regression = work.phase(tag + ".default_saved_comparison",
+            lambda: default_face.verify(legacy, theta, local), "default_face_comparisons")
+        work.save(tag + ".default_face.json", regression)
     point = work.phase(tag + ".old_point", lambda: hg.build(local, hg.PointAlgebra(), context.budget),
                        "point_graphs")
     sm.require(graph_counts(point) == expected and hg.match_original_physics(point, old) == expected[0],

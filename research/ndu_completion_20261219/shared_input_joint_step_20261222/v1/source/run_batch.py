@@ -113,7 +113,7 @@ def run(ledger, absolute_deadline):
                    domain_folds=9, shared_proposals=3, batch_aggregations=3,
                    batch_transfers=3, gradient_pullbacks=9, input_mapping_calls=27,
                    retained_policy_validations=6, cached_actual_aggregations=2,
-                   retained_value_inputs=6)
+                   retained_value_inputs=6, default_face_comparisons=1)
     for name, bound in maximum.items():
         sm.require(work.calls.get(name, 0) <= bound, "declared_maximum_work:" + name)
     result = dict(schema="hepta.shared-external-input-joint-step.result.v1",

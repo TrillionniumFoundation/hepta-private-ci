@@ -1,5 +1,5 @@
 {
-  "schema": "hepta.shared-external-input-joint-step.work-plan.v1",
+  "schema": "hepta.shared-external-input-joint-step.work-plan.v2",
   "status": "SOURCE_ONLY_NO_NUMERICAL_EXECUTION",
   "external_inputs": [
     {
@@ -65,7 +65,8 @@
     "input_mapping_calls": 27,
     "retained_policy_validations": 6,
     "cached_actual_aggregations": 2,
-    "retained_value_inputs": 6
+    "retained_value_inputs": 6,
+    "default_face_comparisons": 1
   },
   "maximum_complete_history_work": {
     "float_nodes": 450,
@@ -105,6 +106,21 @@
     "training_data_downloads": 0,
     "new_cloud_allocations": 0
   },
-  "stage_scope": "four source modules plus proof/protocol/plan and mechanical original references; execution freeze and driver required before numerical use",
-  "maximum_scientific_artifact_writes": 44
+  "stage_scope": "five core source modules plus proof/protocol/plan, exact saved fixture, and six mechanical original references; managed gate/entry/freeze required before numerical use",
+  "maximum_scientific_artifact_writes": 45,
+  "default_input_regression": {
+    "field_names": [
+      "gradient",
+      "policy",
+      "reverse_leaves",
+      "reverse_visits",
+      "trace"
+    ],
+    "fixture_bytes": 26159,
+    "fixture_sha256": "d73921b4eb568bfad71a5293abf116058353b40dc9b972fd5ef82ef2ed4a700b",
+    "current_call": "iteration0, default input, already required old solve/reverse",
+    "comparison": "recursive JSON exact types and structure; every Float via hex",
+    "extra_solver_calls": 0,
+    "extra_reverse_calls": 0
+  }
 }

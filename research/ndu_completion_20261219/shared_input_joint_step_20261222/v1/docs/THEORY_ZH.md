@@ -209,3 +209,7 @@ source_v1 四件核心约 470 行：external_inputs 定义输入和严格映射�
 原函数来源：[finite_ndu.py 与原始资格](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/66f6d3b1f8a3b35c37bd25a89ba196a27d255790/research/ndu_completion_20261219/joint_tanh_parameter_step_20261222/v1/qualification/source)。finite_ndu SHA256 为 ffd10b2e3201f4377cf5b5244a902cb4cb77da24c7d18b5cb4bdc8c7f1951709；history graph 为 97c4af77b758410493eedfd316062e630941750a25523515a6632757eec22214；global bounds 为 8aeabba2065eaeee962fb42e8ea3d68aeb51f98e37daa3f2823d6c58208c0e9c。其他逐字依赖见 SOURCE_BINDINGS.json。
 
 本稿没有重定义已完成 17 / 193 的结果范围。它提供新的明确输入适配、共享参数目标、实际位移下界和累计命题，仍是同一有限递归控制原型，尚未接入真实大模型数据训练。
+
+## 默认输入的有限回归范围（V2）
+
+默认 xi=1 的恒等映射由代码直接保留原七个 Float 位。资格另在首轮已必需的 default 求解 / 反向后，对照已保存旧第一 case 的 trace、policy、七梯度、反向叶与访问记录；每个 Float 使用 hex 比较。这只是同一初值 / budget3 的有限兼容检查，不重跑原 17/193，也不把默认面替代三个真实不同外部特征的共享目标。新增一次比较与一个原件，求解 / 反向预算不变。
