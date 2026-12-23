@@ -1,0 +1,440 @@
+{
+  "schema": "saved-training-content-pairing-all25-aggregate-results-v1",
+  "all_negative_zero_and_positive_results_retained": true,
+  "checkpoints": 5,
+  "train_contexts": 8,
+  "matrices": 25,
+  "cells": 1600,
+  "weighting": "Original per-context integer leaf weights count/1024; then uniform mean of eight training contexts.",
+  "joint_order": "For each original leaf and substituted target: sum(q)/8 + min(q)/2, then average.",
+  "metrics": [
+    {
+      "checkpoint": "initial",
+      "metric": "text",
+      "D": [
+        "0",
+        "1"
+      ],
+      "B": [
+        "0",
+        "1"
+      ],
+      "Delta": [
+        "0",
+        "1"
+      ],
+      "all_rows_identical": true
+    },
+    {
+      "checkpoint": "initial",
+      "metric": "image",
+      "D": [
+        "255746745359",
+        "272734617600"
+      ],
+      "B": [
+        "1074137375263",
+        "1145485393920"
+      ],
+      "Delta": [
+        "-163243",
+        "178982092800"
+      ],
+      "all_rows_identical": false
+    },
+    {
+      "checkpoint": "initial",
+      "metric": "audio",
+      "D": [
+        "281398573150253363",
+        "281466386841600000"
+      ],
+      "B": [
+        "1969790021857967143",
+        "1970264707891200000"
+      ],
+      "Delta": [
+        "-4903096801",
+        "985132353945600000"
+      ],
+      "all_rows_identical": false
+    },
+    {
+      "checkpoint": "initial",
+      "metric": "video",
+      "D": [
+        "1020861565289",
+        "1090938470400"
+      ],
+      "B": [
+        "21438107787409",
+        "22909707878400"
+      ],
+      "Delta": [
+        "-745817",
+        "1145485393920"
+      ],
+      "all_rows_identical": false
+    },
+    {
+      "checkpoint": "initial",
+      "metric": "joint",
+      "D": [
+        "2875447047070894249",
+        "8006155003494400000"
+      ],
+      "B": [
+        "20128140314872284939",
+        "56043085024460800000"
+      ],
+      "Delta": [
+        "-2746344006299",
+        "14010771256115200000"
+      ],
+      "all_rows_identical": false
+    },
+    {
+      "checkpoint": "head8",
+      "metric": "text",
+      "D": [
+        "73494439",
+        "369008640"
+      ],
+      "B": [
+        "418157329",
+        "2583060480"
+      ],
+      "Delta": [
+        "83597",
+        "2242240"
+      ],
+      "all_rows_identical": false
+    },
+    {
+      "checkpoint": "head8",
+      "metric": "image",
+      "D": [
+        "255746745359",
+        "272734617600"
+      ],
+      "B": [
+        "1074137375263",
+        "1145485393920"
+      ],
+      "Delta": [
+        "-163243",
+        "178982092800"
+      ],
+      "all_rows_identical": false
+    },
+    {
+      "checkpoint": "head8",
+      "metric": "audio",
+      "D": [
+        "281398573150253363",
+        "281466386841600000"
+      ],
+      "B": [
+        "1969790021857967143",
+        "1970264707891200000"
+      ],
+      "Delta": [
+        "-4903096801",
+        "985132353945600000"
+      ],
+      "all_rows_identical": false
+    },
+    {
+      "checkpoint": "head8",
+      "metric": "video",
+      "D": [
+        "1020861565289",
+        "1090938470400"
+      ],
+      "B": [
+        "21438107787409",
+        "22909707878400"
+      ],
+      "Delta": [
+        "-745817",
+        "1145485393920"
+      ],
+      "all_rows_identical": false
+    },
+    {
+      "checkpoint": "head8",
+      "metric": "joint",
+      "D": [
+        "34883294026176431889241",
+        "72127450426481049600000"
+      ],
+      "B": [
+        "232418284380089016615451",
+        "504892152985367347200000"
+      ],
+      "Delta": [
+        "326799272309611294701",
+        "14024782027371315200000"
+      ],
+      "all_rows_identical": false
+    },
+    {
+      "checkpoint": "head32",
+      "metric": "text",
+      "D": [
+        "4587223",
+        "18450432"
+      ],
+      "B": [
+        "29476009",
+        "129153024"
+      ],
+      "Delta": [
+        "36591",
+        "1793792"
+      ],
+      "all_rows_identical": false
+    },
+    {
+      "checkpoint": "head32",
+      "metric": "image",
+      "D": [
+        "255746745359",
+        "272734617600"
+      ],
+      "B": [
+        "1074137375263",
+        "1145485393920"
+      ],
+      "Delta": [
+        "-163243",
+        "178982092800"
+      ],
+      "all_rows_identical": false
+    },
+    {
+      "checkpoint": "head32",
+      "metric": "audio",
+      "D": [
+        "281398573150253363",
+        "281466386841600000"
+      ],
+      "B": [
+        "1969790021857967143",
+        "1970264707891200000"
+      ],
+      "Delta": [
+        "-4903096801",
+        "985132353945600000"
+      ],
+      "all_rows_identical": false
+    },
+    {
+      "checkpoint": "head32",
+      "metric": "video",
+      "D": [
+        "1020861565289",
+        "1090938470400"
+      ],
+      "B": [
+        "21438107787409",
+        "22909707878400"
+      ],
+      "Delta": [
+        "-745817",
+        "1145485393920"
+      ],
+      "all_rows_identical": false
+    },
+    {
+      "checkpoint": "head32",
+      "metric": "joint",
+      "D": [
+        "37112793796425270289241",
+        "72127450426481049600000"
+      ],
+      "B": [
+        "253352695191653887015451",
+        "504892152985367347200000"
+      ],
+      "Delta": [
+        "178801705092305694701",
+        "14024782027371315200000"
+      ],
+      "all_rows_identical": false
+    },
+    {
+      "checkpoint": "joint1",
+      "metric": "text",
+      "D": [
+        "138002861",
+        "738017280"
+      ],
+      "B": [
+        "9949937",
+        "67092480"
+      ],
+      "Delta": [
+        "14276777",
+        "369008640"
+      ],
+      "all_rows_identical": false
+    },
+    {
+      "checkpoint": "joint1",
+      "metric": "image",
+      "D": [
+        "767242464919",
+        "818203852800"
+      ],
+      "B": [
+        "315923155327",
+        "336907468800"
+      ],
+      "Delta": [
+        "1806937",
+        "2863713484800"
+      ],
+      "all_rows_identical": false
+    },
+    {
+      "checkpoint": "joint1",
+      "metric": "audio",
+      "D": [
+        "7816622471554729",
+        "7818510745600000"
+      ],
+      "B": [
+        "1969788873198426611",
+        "1970264707891200000"
+      ],
+      "Delta": [
+        "-10366634903",
+        "1970264707891200000"
+      ],
+      "all_rows_identical": false
+    },
+    {
+      "checkpoint": "joint1",
+      "metric": "video",
+      "D": [
+        "1531290385729",
+        "1636407705600"
+      ],
+      "B": [
+        "10719051287423",
+        "11454853939200"
+      ],
+      "Delta": [
+        "-464683",
+        "286371348480"
+      ],
+      "all_rows_identical": false
+    },
+    {
+      "checkpoint": "joint1",
+      "metric": "joint",
+      "D": [
+        "17167208795412544185529",
+        "36063725213240524800000"
+      ],
+      "B": [
+        "29046626652764536813",
+        "64284715175116800000"
+      ],
+      "Delta": [
+        "218012810802909758359",
+        "9015931303310131200000"
+      ],
+      "all_rows_identical": false
+    },
+    {
+      "checkpoint": "joint2",
+      "metric": "text",
+      "D": [
+        "743411",
+        "4730880"
+      ],
+      "B": [
+        "51339833",
+        "344408064"
+      ],
+      "Delta": [
+        "13902439",
+        "1722040320"
+      ],
+      "all_rows_identical": false
+    },
+    {
+      "checkpoint": "joint2",
+      "metric": "image",
+      "D": [
+        "38362120721",
+        "40910192640"
+      ],
+      "B": [
+        "2685342267047",
+        "2863713484800"
+      ],
+      "Delta": [
+        "687047",
+        "318190387200"
+      ],
+      "all_rows_identical": false
+    },
+    {
+      "checkpoint": "joint2",
+      "metric": "audio",
+      "D": [
+        "187598754292948387",
+        "187644257894400000"
+      ],
+      "B": [
+        "3939573861097122397",
+        "3940529415782400000"
+      ],
+      "Delta": [
+        "-2094520627",
+        "394052941578240000"
+      ],
+      "all_rows_identical": false
+    },
+    {
+      "checkpoint": "joint2",
+      "metric": "video",
+      "D": [
+        "765643385381",
+        "818203852800"
+      ],
+      "B": [
+        "5359509605489",
+        "5727426969600"
+      ],
+      "Delta": [
+        "-984637",
+        "954571161600"
+      ],
+      "all_rows_identical": false
+    },
+    {
+      "checkpoint": "joint2",
+      "metric": "joint",
+      "D": [
+        "634398148525164708463",
+        "1387066354355404800000"
+      ],
+      "B": [
+        "57093321020956687601213",
+        "126223038246341836800000"
+      ],
+      "Delta": [
+        "15922762370832521723",
+        "3155575956158545920000"
+      ],
+      "all_rows_identical": false
+    }
+  ],
+  "selection_changed": false,
+  "heldout_or_population_claim": false,
+  "source_original_summary_sha256": "490364f4c1e143b59eab4f46103ec4a1c81ba987f4ab63d87facda97e4f2db5b"
+}
