@@ -227,11 +227,15 @@ HIA 适合先承接有明确输入/输出/成本的控制核：dot product、预
 
 ### 7.3 固定生成器组合求解与固定头数学进展
 
-固定公共历史上的组合求解器已经实现物理 occupancy、严格正动作下限、精确条件核、固定精度 CE 上下界、连续 LP 导出与精确 primal/dual/Farkas 检查。首次18项合成资格全部通过，12项预期拒绝原trace保留；root核对完整165成员归档和41份来源前后身份。它尚未接完真实59df原件入口，也不包含通用全局约束LP optimizer或共享神经策略可实现性证明。[源码与范围](../ndu_natural_portfolio_solver_20261223/IMPLEMENTATION_ZH.md)、[首次资格](../ndu_natural_portfolio_solver_20261223/evidence/synthetic_first/SUMMARY.json)。
+固定公共历史上的组合求解器已经实现物理 occupancy、严格正动作下限、精确条件核、固定精度 CE 上下界、连续 LP 导出与精确 primal/dual/Farkas 检查。首次18项合成资格全部通过，12项预期拒绝原trace保留；root核对完整165成员归档和41份来源前后身份。完整原件driver的首次12项资格已通过，随后对三臂全部15个固定训练图完成30个请求，所有完整门及原包逐成员检查通过。[全部数值](../ndu_natural_portfolio_results_20261223/RESULTS_ZH.md)显示每图FREE都选择(1,1,1,1,12)，CE提升主要来自费用下降，文本仍精确为零、失败质量为1，hard-zero全不可行。独立路径reader的15项合成资格通过，实际15图路径检查待执行；通用全局约束LP optimizer及共享神经策略可实现性证明仍开放。[源码与范围](../ndu_natural_portfolio_solver_20261223/IMPLEMENTATION_ZH.md)、[首次资格](../ndu_natural_portfolio_solver_20261223/evidence/synthetic_first/SUMMARY.json)。
 
 固定文本头的理想实数损失已证明凸、一般不强凸，显式矩阵梯度与17×17 Gram给出可核验的光滑上界。实际threshold=20分支在可达阈值处存在微小实数向下跳，已量化其与理想函数至多log(1+exp(-20))的目标差；F32 Adam、全模型联合训练及实际NDU最优性各有独立边界。原32步计划没有更改。[完整推导](../ndu_natural_proposal_20261223/FIXED_HEAD_CONVEXITY_ZH.md)。
 
 输入依赖诊断已规定固定checkpoint、分split的8×8内容配对矩阵与精确差值，并证明带费用CE可能混淆内容依赖。该诊断尚未实现或执行；它不以结构完成、路径数或SSE分数替代输入条件语义能力。[诊断定义](../ndu_natural_proposal_20261223/INPUT_DEPENDENCE_DIAGNOSTIC_ZH.md)。
+
+能力训练的[完整报告](../ndu_natural_proposal_20261223/CAPABILITY_TRAIN_RESULTS_ZH.md)保留五个检查点、所有接受与拒绝理由、30件native原件及独立审计的全部51文件。72次语义目标读取全部来自训练分区，评价读取为0。即使只更新文本头，公开历史分组也由64变为72，因此新的a16检查点必须重新构建条件图，不能沿用旧图只替换终端奖励。新适配器正在独立实现。
+
+[固定头可分性与正支持推导](../ndu_natural_proposal_20261223/FIXED_HEAD_SEPARATION_ZH.md)进一步给出精确二类盒约束margin、条件CE下界和正动作下限导致的错误概率下界。严格可分、正margin、非空文本及输入条件语义能力各有不同验收条件；这些证明没有改变既定32步实验。
 
 ## 8. 仍然开放的 blocker 与最小验收
 
@@ -246,7 +250,7 @@ HIA 适合先承接有明确输入/输出/成本的控制核：dot product、预
 | 主线整合与回归 | 研究包和 main 边界明确；历史报告还保留超时及后继验证未决 | 对准备合入的精确提交跑必要 gate；不能以部分 fixture 修复重分类旧 suite 失败/超时 |
 | 远端旧请求历史状态 | c114 记录过 v4 原 T4 请求历史效果、checkpoint、费用、释放未知 | 由原请求权威回执闭合历史；新实验成功不能替旧请求补造终态 |
 | HIA 全模型接入 | 新整数核已真实编译、独立验证、V1/V2 回放；已在 1080 条 V2 真实生成中逐步选择动作，浮点头和模型仍为 NumPy | 明确需要移植的算子、张量/自动微分能力和一致性；不能以已闭合控制接入推断整模型原生 |
-| Encoder 初值与细胞联合学习 | 全坐标/VJP与离散界通过；九组真实训练的可训练phase比固定phase的G均值高0.001695574，但低于MLP 0.001288884；批量forward已独立核验54对Colab计时，batch32/128吞吐为标量11.765/31.196倍，batch1慢90.1192%；第二次批量VJP资格及全部原数组独立核验通过 | Torch实际493项资格已完成；正式三臂、21批实际律和后验转换均已独审完成，文本仍全空；主项微正但初始律控制失败，两phase均低于plain。32步head/2步joint提案及20约束、9流程合成资格完成，唯一真实loss资格、30原件收取、首次a16独审与51文件完成门全部通过，真实准入e713已发布；原32步能力训练候选已构建但未执行，资源释放仍RELEASE_PENDING并独立保留；带反馈长期状态、可变预算和新任务确认；[VJP结果](../ndu_hcsn_vectorized_20261223/VJP_RESULTS_ZH.md)、[训练结果](../ndu_hcsn_bridge_20261223/TRAINING_RESULTS_ZH.md) |
+| Encoder 初值与细胞联合学习 | 全坐标/VJP与离散界通过；九组真实训练的可训练phase比固定phase的G均值高0.001695574，但低于MLP 0.001288884；批量forward已独立核验54对Colab计时，batch32/128吞吐为标量11.765/31.196倍，batch1慢90.1192%；第二次批量VJP资格及全部原数组独立核验通过 | Torch实际493项资格已完成；正式三臂、21批实际律和后验转换均已独审完成，文本仍全空；主项微正但初始律控制失败，两phase均低于plain。32步head/2步joint提案及20约束、9流程合成资格完成，唯一真实loss资格、30原件收取、首次a16独审与51文件完成门全部通过，真实准入e713已发布；原32步能力训练已真实完成并通过首次a16独审及51文件完成门，8个固定训练样本的首通过step8文本失败质量1→0、Q32 CE 0.0966761→0.2190342且费用/非文本指标不变；step32通过但按原规则未选，两次joint均被拒绝。新请求COLLECTED并已释放，旧loss资格释放仍RELEASE_PENDING；带反馈长期状态、可变预算和新任务确认；[VJP结果](../ndu_hcsn_vectorized_20261223/VJP_RESULTS_ZH.md)、[训练结果](../ndu_hcsn_bridge_20261223/TRAINING_RESULTS_ZH.md) |
 | 泛化与性能 | 未用官方分区确认完成；五组匹配性能已核：预备动态比 raw 快 7.40 倍，仍慢于静态，HIA 有额外开销 | writer 聚类及重新训练/跨任务统计，完整内存/能耗/经济费用及新设备的端到端收益 |
 
 这张表定义剩余工作的证据要求。理论成立、代码存在、测试通过、效果获益、主线发布与产品运行是不同层级，不能用其中一项替代另一项。
