@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.ndu.inference-preparation.source-audit.v1",
+  "frozen_model_ref": "d215b4eb4595fc53379b8e3577704c262d8c8871",
+  "frozen_model_sha256": "fa688d20e359122d236275f44f74b67e4ad4d9846a65c66287c9fcda5ce4c921",
+  "raw_policy_validation": {
+    "np_asarray_calls_per_dynamic_path": 6,
+    "head_arrays_checked": 6,
+    "float64_coefficients_scanned_per_path": 4040,
+    "explanation": "Three heads each convert and validate weight and bias; root has 2020 coefficients, each child 1010."
+  },
+  "visited_node_policy_access": {
+    "additional_np_asarray_calls_per_visited_node": 2,
+    "raw_json_converts_entire_bank_before_token_index": true,
+    "root_coefficients_converted_again": 2020,
+    "child_coefficients_converted_again": 1010
+  },
+  "prepared_array_arm": "The original function remains unchanged; np.asarray receives existing float64 arrays, while all original shape and finite checks remain.",
+  "prepared_loop_arms": "Only width100, token-conditioned sealed policies are admitted once. Same generation arithmetic, context, score order, sampling, fees and trace; redundant conversion/validation and general-policy compatibility branches are removed.",
+  "prepared_coefficient_bytes_per_checkpoint": 32320,
+  "native_difference": "Only action choice changes; actual Q24 quantization and ctypes invocation remain timed. Integer oracle and path comparisons are outside all arm timers.",
+  "limitation": "This is structural source attribution, not a measured latency attribution. The five-arm experiment must retain any slowdown and determine actual costs in its one CPU process."
+}

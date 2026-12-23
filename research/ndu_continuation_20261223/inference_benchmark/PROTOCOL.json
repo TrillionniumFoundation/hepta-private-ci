@@ -1,0 +1,94 @@
+{
+  "schema": "hepta.ndu.inference-preparation-benchmark.v1",
+  "frozen_date": "2026-12-23",
+  "purpose": "Separate JSON conversion, repeated policy validation and native action-choice costs without changing the original confirmation.",
+  "inputs": {
+    "confirmation_commit": "e7a0edcd6ad6e490d33ee7dd6bb002fe669b4f94",
+    "confirmation_zip_sha256": "fb65bafe5905fddebe487cb5bf810bef3347a7f9381cd57ebefc4b0bec7f6264",
+    "confirmation_zip_bytes": 9221712,
+    "parent_source_ref": "d215b4eb4595fc53379b8e3577704c262d8c8871",
+    "hia_source_ref": "3e6fc3caa935bb6fb42e735860ca7cc4908ae93d",
+    "hia_file_sha256": {
+      "gate.so": "acc7232f5521078f51ff2bd03f7c01c8b3bfc0f4fee79008f38a0ad5d4ce7679",
+      "gate.core.json": "85e70cb20a49c118e9a66bce6d93217374ee608c8ea2d757ca31ee1f6cff4c1d",
+      "verification.json": "bf7fdc8c5b66249c0afe3ed4cbb9e644eed6ea2bfec47db7b53a6aa6638d216c",
+      "adapter.py": "61a68637febc6a46c31f1561cf4a561df13ae1a17edf8c20bcbc92bef3723861",
+      "native_rollout.py": "299b5e48c02ee9ae3aa52bb5d097b5e461980566b8630f248e067effeb331a61"
+    },
+    "all_rows": 3823,
+    "seeds": [
+      1103,
+      2207,
+      3301
+    ],
+    "reuse_exact_archived_corruptions": true
+  },
+  "arms": [
+    "raw_json_frozen",
+    "prepared_arrays_frozen",
+    "prepared_numpy",
+    "prepared_hia",
+    "static_t"
+  ],
+  "arm_definitions": {
+    "raw_json_frozen": "Unmodified frozen d215 rollout with original JSON-list heads.",
+    "prepared_arrays_frozen": "Unmodified frozen rollout with immutable float64 banks; retains its per-call shape/finite checks.",
+    "prepared_numpy": "The frozen generation loop with only redundant policy conversion and validation removed after one immutable preparation.",
+    "prepared_hia": "The identical prepared generation loop, replacing only action choice by the fixed native Q24/u32 HIA gate.",
+    "static_t": "Unmodified frozen rollout, static_route=T, original static stream, no controller."
+  },
+  "preparation": {
+    "weights": "Load/verify once per checkpoint, shared by every arm; no extra per-request checkpoint validation.",
+    "policies": "Parse original sealed JSON once; prepare bitwise-identical float64 C-order banks backed by immutable bytes; cannot re-enable writeable.",
+    "sharing": "All three prepared arms share the same prepared policy.",
+    "setup": "Report common input/source/model load, immutable preparation per seed, native proof/image validation and library setup separately.",
+    "cached_generator_outputs": false
+  },
+  "execution": {
+    "rounds": 3,
+    "warmup_first_rows_per_seed_arm": 32,
+    "timed_paths": 172035,
+    "warmup_paths": 480,
+    "arm_order": "For each round, seed index and row, rotate the five-arm list by (round+seed_index+row_id)%5; warmup uses round=-1.",
+    "dynamic_seed_sequence": "[2026122303, generator_seed, official_tra_row_id, 0] for all four dynamic arms, every round and warmup",
+    "static_seed_sequence": "[2026122303, generator_seed, official_tra_row_id, 1]",
+    "rng_reinitialized_per_path": true,
+    "rounds_reuse_identical_streams": true,
+    "gc": "Enabled for every arm; record thresholds and before/after state. No arm-specific GC changes.",
+    "environment_observation": "Record CPU model, available affinity and observed threadpoolctl BLAS thread counts when available; environment variables below are requested values only, with no new dependency installation.",
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "2",
+      "OMP_NUM_THREADS": "2",
+      "MKL_NUM_THREADS": "2"
+    },
+    "resource_profile": "public-ml-600s-work1g-art32m-v1",
+    "wall_cap_seconds": 600
+  },
+  "timing": {
+    "clock": "time.perf_counter_ns",
+    "primary": "Same outer rollout timer for every arm; all generation, float heads, selected refiners and identical trace creation included.",
+    "secondary": "Also record RNG creation plus rollout, warmup, setup and full benchmark wall time.",
+    "hia": "Real Q24 quantization, Python dispatch, ctypes ABI and native choose remain inside the rollout timer.",
+    "outside_timer": "Path comparisons, integer-reference verification, digests, output storage and target scoring; no inner gate-only timers or integer oracle.",
+    "report": "All per-path times, per-seed/per-round summaries, paired ratios and all slowdowns; no outcome-based arm selection."
+  },
+  "equivalence": {
+    "reference": "Fresh raw JSON rollout in the same allocated environment; archived cross-version scores are not the optimization reference.",
+    "numpy": "Compare every discrete field, image byte, score, trace and complete canonical digest. Record all nonzero differences; do not adapt tolerances.",
+    "hia": "Reconstruct native arguments from retained scores outside the timer, check the integer reference, and record any quantized-versus-float action and resulting trajectory differences; no fallback or clipping.",
+    "repeat": "Compare every later round against the same arm first round and retain full changed records.",
+    "identities": "Verify full original JSON policies, immutable banks, shared generator weights, input bytes and scientific source before/after; inputs are read-only during evaluation.",
+    "semantic_gates": "completed only means execution completed. NumPy equivalence requires all timed/warmup byte differences zero. HIA integer-oracle mismatches must be zero and maximum quantization error at most 2**-25. Same-policy HIA speed claims additionally require every timed/warmup trajectory byte equal and all repeated paths identical.",
+    "quantization": "round(value*2**24)+2**31, ties-even; reject nonfinite/out-of-u32; grid 2**-24 and max error 2**-25.",
+    "fit_train_reselection": false
+  },
+  "retention": {
+    "canonical": "Full first-round outputs/traces for all 3 seeds, 5 arms, 3823 rows.",
+    "all_paths": "Timing, digest and difference metrics for all 172035 timed paths; full changed records for departures in later rounds.",
+    "native": "Canonical reconstructed arguments and observed actions; verify every repeated native decision outside timing.",
+    "format": "Compact NPZ plus JSON; preserve positive, negative and slower outcomes.",
+    "archive_byte_limit": 33554432,
+    "failure": "Explicit failure status; never silently prune or alter original confirmation artifacts."
+  },
+  "scope": "One fixed CPU/NumPy/ctypes process. HIA executes only integer action choice; registered MAC savings do not establish walltime savings. Static T uses the original generic frozen loop, not an independently optimized static implementation."
+}
