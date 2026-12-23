@@ -9,6 +9,7 @@ values that improve generated content enough to pay for the controller.
 | File | Purpose |
 | --- | --- |
 | [FRAMEWORK_ZH.md](FRAMEWORK_ZH.md) | Encoder initial conditions, neuron dynamics, recursive NDU, physical portfolio actions, conditional Merton solutions, training and inference |
+| [NDU_POLICY_REGULARIZATION_ZH.md](NDU_POLICY_REGULARIZATION_ZH.md) | Finite-action risk recursion, pathwise log-policy costs, exact softmax/Rényi identity, and the distinct external-KL objective |
 | [AUDIT_ZH.md](AUDIT_ZH.md) | Full main-tree inventory and focused implementation/evidence audit, with exact main/research snapshots |
 | [RESULTS_ZH.md](RESULTS_ZH.md) | Original and new negative/positive results, sample-versus-expectation distinction, HIA execution and remaining acceptance conditions |
 | [METHOD.md](METHOD.md) | Frozen-generator continuation fitting, split discipline, single-path execution and cost accounting |
