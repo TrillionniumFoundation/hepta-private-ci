@@ -13,8 +13,8 @@ use codex_hepta_types::StableId;
 use super::CellOwnerJournalV1;
 use super::HEADER_BYTES;
 use super::MAX_JOURNAL_BYTES;
-use super::initial_owner;
-use super::memory::apply_record;
+use super::apply_profile_record;
+use super::initial_profile_owner;
 use super::next_anchor;
 use crate::AnchorWitnessStore;
 use crate::CellDecisionReceiptV1;
@@ -144,7 +144,11 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
             if bytes[..HEADER_BYTES] != self.header {
                 return Err(CellExecutionError::JournalCorrupt.into());
             }
-            let mut owner = initial_owner(&self.specs)?;
+            let mut split = self
+                .split
+                .as_ref()
+                .map(|state| super::split::State::new(state.descriptor.clone()));
+            let mut owner = initial_profile_owner(&self.specs, split.as_ref())?;
             let mut mem_owner = CellMemStoreV1::new(&self.mem_specs)?;
             let mut offset = HEADER_BYTES;
             let mut head = None;
@@ -191,13 +195,16 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
                 let before_revision = query
                     .map(|(_, query)| owner.snapshot(&query.scope).map(|s| s.revision))
                     .transpose()?;
-                apply_record(
+                apply_profile_record(
                     payload,
                     &self.header,
                     &self.specs,
                     &self.mem_specs,
                     &mut owner,
                     &mut mem_owner,
+                    &mut split,
+                    head,
+                    anchor,
                 )?;
                 super::memory::check_replayed_capacity(
                     &self.header,

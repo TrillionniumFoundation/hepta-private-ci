@@ -78,7 +78,15 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
         }
         let mut header = MAGIC.to_vec();
         header.extend_from_slice(Digest32::of_bytes(&table).as_array());
-        Self::open_profile(file, witness, sparse, memory, header, max_records)
+        Self::open_profile(
+            file,
+            witness,
+            sparse,
+            memory,
+            header,
+            max_records,
+            /*split_descriptor*/ None,
+        )
     }
 
     pub fn prepare_mem(
@@ -258,7 +266,7 @@ pub(super) fn apply_record(
     }
 }
 
-/// Cold recovery and historical scans enforce the same CJ04 reservation bound.
+/// Cold recovery and historical scans enforce the same CJ04/CJ05 reservation bound.
 pub(super) fn check_replayed_capacity(
     header: &[u8],
     sequence: u64,
@@ -267,7 +275,7 @@ pub(super) fn check_replayed_capacity(
     reservations: usize,
 ) -> Result<(), CellExecutionError> {
     let reserved = reservations as u64;
-    if header.starts_with(MAGIC)
+    if (header.starts_with(MAGIC) || header.starts_with(super::split::MAGIC))
         && (sequence + reserved > max_records as u64
             || length + reserved * (MAX_FRAME_BYTES as u64 + 36) > MAX_JOURNAL_BYTES)
     {

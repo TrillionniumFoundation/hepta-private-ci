@@ -50,7 +50,15 @@ impl<W: AnchorWitnessStore> CellOwnerJournalReadbackV1<W> {
             .ok_or(CellExecutionError::AcknowledgedHistoryMissing)?;
         // This V1 view accepts CJ03 only. Mixed CJ04 requires its complete owner
         // and exact heterogeneous table; it must not silently expose a subset.
-        let replayed = replay_journal(&mut file, &header, &specs, &[], max_records, Some(head))?;
+        let replayed = replay_journal(
+            &mut file,
+            &header,
+            &specs,
+            &[],
+            max_records,
+            Some(head),
+            /*split_descriptor*/ None,
+        )?;
         if !replayed.complete || replayed.head != Some(head) {
             return Err(CellExecutionError::CommitUncertain);
         }

@@ -58,6 +58,13 @@ pub use readback::CellOwnerJournalReadbackV1;
 mod memory;
 pub use memory::CellJournalPartitionV2;
 
+#[path = "cell_split_profile.rs"]
+mod split;
+pub use split::PreparedSparseSplitV1;
+pub use split::SparseSplitDescriptorV1;
+pub use split::SparseSplitReceiptV1;
+pub use split::SparseSplitRequestV1;
+
 const MAGIC: &[u8; 8] = b"HPTACJ03";
 const HEADER_BYTES: usize = 40;
 const MAX_JOURNAL_BYTES: u64 = 64 * 1024 * 1024;
@@ -80,6 +87,7 @@ pub struct CellOwnerJournalV1<W: AnchorWitnessStore> {
     owner: CellPartitionOwnerV1,
     mem_specs: Vec<CellMemJournalPartitionV1>,
     mem_owner: CellMemStoreV1,
+    split: Option<split::State>,
     header: Vec<u8>,
     head: Option<JournalAnchor>,
     max_records: usize,
@@ -96,7 +104,15 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
     ) -> Result<Self, CellExecutionError> {
         check_journal_limits(&specs, max_records)?;
         let header = header(&specs)?;
-        Self::open_profile(file, witness, specs, Vec::new(), header, max_records)
+        Self::open_profile(
+            file,
+            witness,
+            specs,
+            Vec::new(),
+            header,
+            max_records,
+            /*split_descriptor*/ None,
+        )
     }
 
     fn open_profile(
@@ -106,8 +122,15 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
         mem_specs: Vec<CellMemJournalPartitionV1>,
         header: Vec<u8>,
         max_records: usize,
+        split_descriptor: Option<SparseSplitDescriptorV1>,
     ) -> Result<Self, CellExecutionError> {
-        let owner = initial_owner(&specs)?;
+        if header.starts_with(split::MAGIC) != split_descriptor.is_some()
+            || (split_descriptor.is_some() && !mem_specs.is_empty())
+        {
+            return Err(CellExecutionError::InvalidDefinition);
+        }
+        let split = split_descriptor.map(split::State::new);
+        let owner = initial_profile_owner(&specs, split.as_ref())?;
         let mem_owner = CellMemStoreV1::new(&mem_specs)?;
         let mut file =
             LockedFile::acquire(file).map_err(|_| CellExecutionError::OwnerUnavailable)?;
@@ -138,6 +161,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
             owner,
             mem_specs,
             mem_owner,
+            split,
             header,
             head: None,
             max_records,
@@ -165,6 +189,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
             &self.mem_specs,
             self.max_records,
             expected,
+            self.split.as_ref().map(|state| &state.descriptor),
         )?;
         // Validate the independent anchor before any file repair.
         if !replayed.complete {
@@ -184,6 +209,7 @@ impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
         }
         self.owner = replayed.owner;
         self.mem_owner = replayed.mem_owner;
+        self.split = replayed.split;
         self.head = replayed.head;
         self.length = replayed.length;
         self.healthy = true;
@@ -305,6 +331,7 @@ fn check_journal_limits(
 struct ReplayedJournal {
     owner: CellPartitionOwnerV1,
     mem_owner: CellMemStoreV1,
+    split: Option<split::State>,
     head: Option<JournalAnchor>,
     length: u64,
     complete: bool,
@@ -317,6 +344,7 @@ fn replay_journal(
     mem_specs: &[CellMemJournalPartitionV1],
     max_records: usize,
     expected: Option<JournalAnchor>,
+    split_descriptor: Option<&SparseSplitDescriptorV1>,
 ) -> Result<ReplayedJournal, CellExecutionError> {
     let length = file
         .metadata()
@@ -333,7 +361,8 @@ fn replay_journal(
     if bytes[..HEADER_BYTES] != *header {
         return Err(CellExecutionError::JournalCorrupt);
     }
-    let mut owner = initial_owner(specs)?;
+    let mut split = split_descriptor.cloned().map(split::State::new);
+    let mut owner = initial_profile_owner(specs, split.as_ref())?;
     let mut mem_owner = CellMemStoreV1::new(mem_specs)?;
     let mut offset = HEADER_BYTES;
     let mut head = None;
@@ -366,13 +395,16 @@ fn replay_journal(
         if anchor.checkpoint_digest.as_array() != &bytes[end - 32..end] {
             return Err(CellExecutionError::JournalCorrupt);
         }
-        memory::apply_record(
+        apply_profile_record(
             payload,
             header,
             specs,
             mem_specs,
             &mut owner,
             &mut mem_owner,
+            &mut split,
+            head,
+            anchor,
         )?;
         memory::check_replayed_capacity(
             header,
@@ -393,6 +425,7 @@ fn replay_journal(
     Ok(ReplayedJournal {
         owner,
         mem_owner,
+        split,
         head,
         length: offset as u64,
         complete: offset == bytes.len(),
@@ -538,6 +571,39 @@ fn initial_owner(
         )?;
     }
     Ok(owner)
+}
+
+fn initial_profile_owner(
+    specs: &[CellJournalPartitionV1],
+    split: Option<&split::State>,
+) -> Result<CellPartitionOwnerV1, CellExecutionError> {
+    let mut owner = initial_owner(specs)?;
+    if let Some(state) = split {
+        state.descriptor.indices(specs)?;
+        owner.initialize_dormant(&state.descriptor.child_scopes)?;
+    }
+    Ok(owner)
+}
+
+// The same complete profile dispatcher is used by recovery and historical scans.
+#[allow(clippy::too_many_arguments)]
+fn apply_profile_record(
+    payload: &[u8],
+    header: &[u8],
+    specs: &[CellJournalPartitionV1],
+    mem_specs: &[CellMemJournalPartitionV1],
+    owner: &mut CellPartitionOwnerV1,
+    mem_owner: &mut CellMemStoreV1,
+    split: &mut Option<split::State>,
+    before: Option<JournalAnchor>,
+    after: JournalAnchor,
+) -> Result<(), CellExecutionError> {
+    if payload.first() == Some(&split::INSTALL_TAG) {
+        let state = split.as_mut().ok_or(CellExecutionError::JournalCorrupt)?;
+        split::install::apply_record(payload, specs, header, before, after, owner, state)
+    } else {
+        memory::apply_record(payload, header, specs, mem_specs, owner, mem_owner)
+    }
 }
 
 fn header(specs: &[CellJournalPartitionV1]) -> Result<Vec<u8>, CellExecutionError> {
