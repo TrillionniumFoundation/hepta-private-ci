@@ -212,7 +212,8 @@ pub async fn run(
             &state,
             current_generation,
             crate::authbus_ingress::now_ms()?,
-        ).await?;
+        )
+        .await?;
         state
             .objective_runtime
             .set(host)
@@ -504,7 +505,8 @@ async fn monitor_runtime(
                             &state,
                             state.current_generation()?,
                             crate::authbus_ingress::now_ms()?,
-                        ).await?;
+                        )
+                        .await?;
                     }
                     app_server_ready = true;
                 }
