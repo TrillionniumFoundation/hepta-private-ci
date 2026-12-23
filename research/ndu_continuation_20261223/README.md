@@ -19,6 +19,7 @@ values that improve generated content enough to pay for the controller.
 | [hia_gate/README.md](hia_gate/README.md) | Direct HIA build, scoped machine verification and native-controlled generation |
 | [inference_benchmark/RESULTS_ZH.md](inference_benchmark/RESULTS_ZH.md) | Five-arm matched runtime experiment, complete archive and independent checks |
 | [Initial-state bridge](../ndu_hcsn_bridge_20261223/DESIGN_ZH.md) | Encoder-to-phase-to-head gradients, fixed-step state bound and three-arm training protocol |
+| [Nine-run training results](../ndu_hcsn_bridge_20261223/TRAINING_RESULTS_ZH.md) | Complete encoder/phase/head training: positive trainable-versus-fixed result, negative mean versus MLP, actual costs and independent checks |
 | [Phase state representation](../ndu_hcsn_bridge_20261223/INVERTIBILITY_AND_REPRESENTATION_ZH.md) | A real-arithmetic discrete inverse bound and its implications for encoder information, parameter identifiability and training comparisons |
 
 ## Evidence and version boundaries
@@ -34,15 +35,20 @@ generation, budget and native execution chains.
 | V2 token-conditioned continuation | `d215b4eb4595fc53379b8e3577704c262d8c8871` | `evidence/v2/` |
 | Official-partition confirmation | `3de1a0a869b6bd33c0764e4bb5235728eaee7a37` | `evidence/confirmation/`; full independent audit in `independent_audit/` |
 | Five-arm inference benchmark | `11afdd48b5ae8e0d08fafbc4e33103b9b65e23b7` | `evidence/inference_benchmark/`; exact ZIP byte parts with a reassembler |
+| Three-arm initial-state/phase training | `01f878876464eae77b83fbd2906233e6d130452e` | `../ndu_hcsn_bridge_20261223/evidence/three_arm_training/`; nine runs and all 45 epoch checkpoints |
 
 Each original experiment ZIP is immutable. Later analysis and corrected
 formatting are stored separately. Source seals bind exact bytes and executed
 call order; public chronology is recorded separately rather than inferred
 from a filename or self-authored timestamp.
 
-The prototype generates a digit token and an 8×8 image using fixed, trained
-generators. The full proposed model additionally requires meaningful natural
-text/audio/image/video generation, Hepta Neuron dynamics inside the generator,
+The continuation prototype generates a digit token and an 8×8 image using
+fixed, trained generators. The separate initial-state study now trains an
+encoder, an actual two-layer Hepta phase process and both output heads. Its
+trainable phase improves mean joint quality by 0.001695574 over fixed phase,
+but remains 0.001288884 below direct MLP; the current scalar phase is much
+slower. The full proposed model still requires meaningful natural
+text/audio/image/video generation, feedback-controlled neuron dynamics,
 general recursive NDU training, quality constraints and measured device costs.
 
 ## Reproduce the existing V1/V2 analyses

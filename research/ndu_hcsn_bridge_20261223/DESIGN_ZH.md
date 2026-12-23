@@ -83,7 +83,7 @@ encoder、body、heads 和输入梯度均非零。该资格验证接线和导数
 
 相同样本曝光不等于相同计算预算。应报告训练/推理墙钟、NFE、channel evaluations和预定评价时点的质量。原静态T、V2及带refiners的完整生成器仍是原研究对照；少了refiner的新MLP draft不能被称为原任务最强静态对照。旧dense MAC价格也不能覆盖新细胞全成本。
 
-训练规模由少量原训练数据上的前反向pilot估计，再固定epochs、batch、种子和评价时点，通过HeptaRuntime执行有界Colab任务。原1078/359/360划分已经用于开发；新训练仍属开发实验。已观察过的3823行不能重新标为新确认。
+训练规模先由原训练数据上的前反向 pilot 估计，再公开冻结四个 epoch、batch=32、三个种子及五个验证时点。HeptaRuntime 的真实 Colab 九组运行已经全部完成并独立核验，保存全部45份 epoch checkpoint。可训练 phase 相对固定 phase 的 G 平均差为 +0.001695574，相对直接 MLP 为 −0.001288884；逐样本 phase 的实际时间仍远高于向量化 MLP。[完整结果、成本与复核](TRAINING_RESULTS_ZH.md)。原1078/359/360划分已经用于开发；这仍属开发实验。已观察过的3823行不能重新标为新确认。
 
 ## 自然四模态连接点
 

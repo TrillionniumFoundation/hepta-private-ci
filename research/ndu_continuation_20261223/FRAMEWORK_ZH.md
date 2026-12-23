@@ -527,7 +527,11 @@ $$
 
 固定物理参数与 body 参数框下，已另推导并严格有理数核验具体步长的状态界 $\|s_{n+1}\|_P\le q\|s_n\|_P+\beta M$，其中 $q<0.995013$、$\beta<0.015944$。这是实数算术离散状态有界充分条件，不是完整非线性或反向梯度的收缩结论。[离散状态界](../ndu_hcsn_bridge_20261223/DISCRETE_STATE_BOUND_ZH.md)。
 
-三臂训练的 [正式协议](../ndu_hcsn_bridge_20261223/TRAINING_PROTOCOL.json) 在实际 Colab train-only 成本测量后冻结：直接 MLP、固定 phase body、可训练 phase body 共享数据曝光与更新次数。它测试合法动力学参数参与全局终端 G 优化的效果；固定步数和固定偏好仍不能代替一般递归 NDU 或动态 portfolio 的联合训练。四模态原网络还带有 28 维动作/反馈/预算/mask 上下文，后续接入应保留该输入及其 VJP。[实际四模态接口](../ndu_hcsn_bridge_20261223/FOUR_MODAL_CONNECTION_ZH.md)。
+三臂训练的 [正式协议](../ndu_hcsn_bridge_20261223/TRAINING_PROTOCOL.json) 在实际 Colab train-only 成本测量后冻结：直接 MLP、固定 phase body、可训练 phase body 共享数据曝光与更新次数。九组真实训练和预先固定的独立分析已经完成：可训练 phase 相对固定 phase 的 G 平均差为 +0.001695574，三个初始化均为正；相对直接 MLP 的平均差为 −0.001288884，保留两负一正。全部九组选择最后一个预定 epoch，不能据此宣布收敛或全局最优。[完整结果与原件](../ndu_hcsn_bridge_20261223/TRAINING_RESULTS_ZH.md)。
+
+这个实际增量是合法动力学参数参与全局终端 G 的优化。当前逐样本 phase 的执行费用很高，批量计算需要先保持完整轨迹语义再验证速度。固定步数和固定偏好仍不能代替一般递归 NDU 或动态 portfolio 的联合训练。四模态原网络还带有 28 维动作/反馈/预算/mask 上下文，后续接入应保留该输入及其 VJP。[实际四模态接口](../ndu_hcsn_bridge_20261223/FOUR_MODAL_CONNECTION_ZH.md)。
+
+对本固定物理 profile，另有 [实数 RK4 可逆性界](../ndu_hcsn_bridge_20261223/INVERTIBILITY_AND_REPRESENTATION_ZH.md)：小步长下每个保持驱动的子步可由压缩映射逆解，逐层顺序允许反向解出所有16个保留状态。它说明理想状态变换本身不必丢失额外信息，但没有保证既定有限 encoder 家族能表示该逆映射、训练易于优化或浮点实现全域单射。
 
 ## 15. HIA 的用途与边界
 
