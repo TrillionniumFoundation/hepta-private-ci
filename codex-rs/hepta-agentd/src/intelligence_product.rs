@@ -236,8 +236,8 @@ pub struct AgentdIntelligenceOwnerInputsV1 {
 
 struct AgentdOwnerPortsV1 {
     cell_stage: Option<(
-        codex_hepta_neuron::CellScopeV1,
-        crate::AgentdCanonicalCellStageV2,
+        crate::AgentdCanonicalCellScopesV1,
+        crate::AgentdCanonicalCellStageV3,
     )>,
     cell_policy: Option<crate::AgentdCellScoredPolicyV1>,
     cell_execution: Option<(tokio::runtime::Handle, Instant)>,
@@ -427,7 +427,7 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
         &mut self,
         input: &CanonicalPortInputV1,
     ) -> Result<CanonicalPortReceiptV1, CanonicalPortFailureV1> {
-        if let Some((scope, mut stage)) = self.cell_stage.take() {
+        if let Some((scopes, mut stage)) = self.cell_stage.take() {
             let template = Self::take(&mut self.intuition_request, input.stage, "policy template")?;
             let started = Instant::now();
             let (runtime, deadline) = self
@@ -437,9 +437,14 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
             let execution =
                 crate::AgentdCellStageExecutionV1::new(runtime.clone(), *deadline, input)?;
             let completed = stage.complete_in_worker(input, template.clone(), execution)?;
-            let (output, policy) = match completed {
-                crate::intelligence_canonical_cell::CanonicalCellCompletion::Sparse(completed) => {
-                    if completed.features.checkpoint().partition_snapshot.scope != scope
+            let (output, policy) = match (&scopes, completed) {
+                (
+                    crate::AgentdCanonicalCellScopesV1::Single(scope),
+                    crate::intelligence_canonical_cell_v3::CanonicalCellCompletionV3::Sparse(
+                        completed,
+                    ),
+                ) => {
+                    if &completed.features.checkpoint().partition_snapshot.scope != scope
                         || !completed.binds(input, &template)
                     {
                         return Err(Self::reject(input.stage, "committed Cell input changed"));
@@ -449,8 +454,13 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
                         completed.policy,
                     )
                 }
-                crate::intelligence_canonical_cell::CanonicalCellCompletion::MemPair(completed) => {
-                    if completed.features.checkpoint().partition_snapshot.scope != scope
+                (
+                    crate::AgentdCanonicalCellScopesV1::Single(scope),
+                    crate::intelligence_canonical_cell_v3::CanonicalCellCompletionV3::MemPair(
+                        completed,
+                    ),
+                ) => {
+                    if &completed.features.checkpoint().partition_snapshot.scope != scope
                         || !completed.binds(input, &template)
                     {
                         return Err(Self::reject(input.stage, "committed MEM input changed"));
@@ -459,6 +469,37 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
                         completed.features.feature_snapshot_digest(),
                         completed.policy,
                     )
+                }
+                (
+                    crate::AgentdCanonicalCellScopesV1::SparseMem { sparse, mem },
+                    crate::intelligence_canonical_cell_v3::CanonicalCellCompletionV3::SparseMem(
+                        completed,
+                    ),
+                ) => {
+                    if &completed.features.readset().sparse.partition_snapshot.scope != sparse
+                        || &completed.features.readset().mem.partition_snapshot.scope != mem
+                        || !completed.binds(input, &template)
+                    {
+                        return Err(Self::reject(
+                            input.stage,
+                            "committed Sparse/MEM input changed",
+                        ));
+                    }
+                    (
+                        completed.features.feature_snapshot_digest(),
+                        completed.policy,
+                    )
+                }
+                (
+                    crate::AgentdCanonicalCellScopesV1::Single(_),
+                    crate::intelligence_canonical_cell_v3::CanonicalCellCompletionV3::SparseMem(_),
+                )
+                | (
+                    crate::AgentdCanonicalCellScopesV1::SparseMem { .. },
+                    crate::intelligence_canonical_cell_v3::CanonicalCellCompletionV3::Sparse(_)
+                    | crate::intelligence_canonical_cell_v3::CanonicalCellCompletionV3::MemPair(_),
+                ) => {
+                    return Err(Self::reject(input.stage, "typed Cell scopes changed"));
                 }
             };
             Self::within_budget(input, started)?;

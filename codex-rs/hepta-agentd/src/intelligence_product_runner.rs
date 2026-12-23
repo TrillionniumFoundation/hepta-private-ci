@@ -21,8 +21,8 @@ impl AgentdPreparedCellRunV1 {
 }
 
 struct CellRunWindowV1 {
-    stage: crate::AgentdCanonicalCellStageV2,
-    expected_scope: codex_hepta_neuron::CellScopeV1,
+    stage: crate::AgentdCanonicalCellStageV3,
+    expected_scopes: crate::AgentdCanonicalCellScopesV1,
     selected_evaluation: Option<Box<dyn AgentdSelectedEvaluationPortV1>>,
     deadline: Instant,
     deadline_ms: u64,
@@ -149,7 +149,30 @@ impl AgentdIntelligenceProductRunnerV1 {
         cell: crate::AgentdCanonicalCellStageV2,
         selected_evaluation: Option<Box<dyn AgentdSelectedEvaluationPortV1>>,
     ) -> Result<AgentdPreparedCellRunV1, AgentdIntelligenceProductError> {
+        self.prepare_canonical_cell_v3_for_run_start(
+            record,
+            request,
+            inputs,
+            crate::AgentdCanonicalCellScopesV1::Single(expected_scope),
+            crate::AgentdCanonicalCellStageV3::Single(cell),
+            selected_evaluation,
+        )
+        .await
+    }
+
+    /// Bind every member to the actual RunStart/objective principal before owner
+    /// work. A fixed pair changes neither the admission nor effect authority.
+    pub async fn prepare_canonical_cell_v3_for_run_start(
+        &self,
+        record: &codex_hepta_learning_ledger::RunStartRecordV1,
+        request: CanonicalIntelligenceRunRequestV1,
+        inputs: AgentdIntelligenceOwnerInputsV1,
+        expected_scopes: crate::AgentdCanonicalCellScopesV1,
+        cell: crate::AgentdCanonicalCellStageV3,
+        selected_evaluation: Option<Box<dyn AgentdSelectedEvaluationPortV1>>,
+    ) -> Result<AgentdPreparedCellRunV1, AgentdIntelligenceProductError> {
         let snapshot = &record.snapshot;
+        let expected_scope = expected_scopes.primary();
         let mut scope_bytes = b"hepta:agentd:signed-objective:v1\0".to_vec();
         scope_bytes.extend_from_slice(expected_scope.agent_id.as_str().as_bytes());
         if record.disposition
@@ -163,6 +186,13 @@ impl AgentdIntelligenceProductRunnerV1 {
             || expected_scope.run_id != snapshot.run_id
             || expected_scope.principal_digest != inputs.objective_profile.principal_scope_digest
             || inputs.objective_envelope.principal_scope_digest != expected_scope.principal_digest
+            || !expected_scopes.compatible()
+            || expected_scopes.members().any(|scope| {
+                scope.run_id != snapshot.run_id
+                    || scope.principal_digest != inputs.objective_profile.principal_scope_digest
+                    || scope.agent_id != expected_scope.agent_id
+            })
+            || cell.scopes() != expected_scopes
             || record.authentication.scope_digest != Digest32::of_bytes(&scope_bytes)
             || record.admission.profile_id != inputs.objective_profile.profile_id
             || record.admission.profile_revision != inputs.objective_profile.profile_revision.get()
@@ -183,7 +213,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                 record.snapshot.fence_digest.to_string(),
                 Some(CellRunWindowV1 {
                     stage: cell,
-                    expected_scope,
+                    expected_scopes,
                     selected_evaluation,
                     deadline,
                     deadline_ms,
@@ -296,7 +326,7 @@ impl AgentdIntelligenceProductRunnerV1 {
             let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
             // Preserve the scope checked by ObjectiveStart; never ask a mutable
             // host stage to replace that identity at consumption time.
-            ports.cell_stage = cell.map(|cell| (cell.expected_scope, cell.stage));
+            ports.cell_stage = cell.map(|cell| (cell.expected_scopes, cell.stage));
             let outcome = if ports.cell_stage.is_some() {
                 codex_hepta_intelligence::suspend_after_ndu(
                     request,
