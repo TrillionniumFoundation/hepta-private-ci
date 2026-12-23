@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.ndu.hcsn-bridge.qualification-protocol.v1",
+  "purpose": "No-training qualification of an encoder-conditioned initial state and exact discrete joint-terminal VJP.",
+  "archive_sha256": "fb65bafe5905fddebe487cb5bf810bef3347a7f9381cd57ebefc4b0bec7f6264",
+  "seeds": [1103, 2207, 3301],
+  "read_data_member": "old_bundle/data/train.npz",
+  "training_rows": 1078,
+  "gradient_rows": "first two original training rows; no outcome selection",
+  "profile": {
+    "dtype": "float64",
+    "widths": [4, 4],
+    "input_dim": 1,
+    "held_external_input": 0,
+    "dt": 0.1,
+    "substeps": 2,
+    "qualification_steps": 4,
+    "initial_center": -0.2,
+    "initial_scale": 0.1,
+    "trainable_body": ["bias_0", "U_1", "bias_1"],
+    "trainable_body_parameters": 24,
+    "frozen_U_0": 0,
+    "coupling_absolute_bound": 1,
+    "bias_absolute_bound": 4,
+    "reset_age_renewal": false
+  },
+  "predeclared_checks": {
+    "zero_step_f64_absolute_tolerance": 2e-13,
+    "zero_step_original_f32_absolute_tolerance": 2e-6,
+    "coordinate_vjp_scaled_tolerance": 2e-7,
+    "joint_directional_vjp_scaled_tolerance": 2e-7,
+    "stream_adjoint_scaled_tolerance": 2e-13,
+    "coordinate_central_step": "2e-6 * (1 + abs(coordinate))",
+    "direction_central_step": 2e-5,
+    "all_16_initial_coordinates_per_seed": true,
+    "all_24_body_coordinates_per_seed": true,
+    "nonzero_encoder_body_head_gradient_l2_minimum": 1e-10,
+    "initial_x_outside_fixed_field_interval": 0
+  },
+  "scope": [
+    "Training inputs only; mapping fixed before checking their states.",
+    "No optimizer, parameter update, validation/test selection, or evaluation claim.",
+    "Scalar channel and RK4 work are separate from dense MACs; dense MACs do not measure full cost.",
+    "Same RK4 primal and adjoint are checked against finite differences of the executed discrete map, not the exact continuous flow.",
+    "Layers execute in order with the current lower-layer endpoint held as drive; this is not a simultaneous multilayer ODE."
+  ]
+}

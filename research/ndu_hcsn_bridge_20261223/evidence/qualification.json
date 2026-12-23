@@ -1,0 +1,2594 @@
+{
+  "archive_sha256": "fb65bafe5905fddebe487cb5bf810bef3347a7f9381cd57ebefc4b0bec7f6264",
+  "checks": {
+    "1103": {
+      "all_channels_interior_slopes": true,
+      "coordinates": true,
+      "held_drive_zero": true,
+      "initial_interior": true,
+      "joint_directions": true,
+      "nonzero_joint_grads": true,
+      "stream_adjoint": true,
+      "stream_primal": true,
+      "work": true,
+      "zero_step_f32": true,
+      "zero_step_f64": true
+    },
+    "2207": {
+      "all_channels_interior_slopes": true,
+      "coordinates": true,
+      "held_drive_zero": true,
+      "initial_interior": true,
+      "joint_directions": true,
+      "nonzero_joint_grads": true,
+      "stream_adjoint": true,
+      "stream_primal": true,
+      "work": true,
+      "zero_step_f32": true,
+      "zero_step_f64": true
+    },
+    "3301": {
+      "all_channels_interior_slopes": true,
+      "coordinates": true,
+      "held_drive_zero": true,
+      "initial_interior": true,
+      "joint_directions": true,
+      "nonzero_joint_grads": true,
+      "stream_adjoint": true,
+      "stream_primal": true,
+      "work": true,
+      "zero_step_f32": true,
+      "zero_step_f64": true
+    }
+  },
+  "local_source_sha256": {
+    "SOURCE_MANIFEST.json": "edfb67fc7b4cf6bda9b4e30ed5688f732ddafd87e7d12c00e021329431a2ac98",
+    "bridge.py": "83af33e9b6bab95ea561d251c76ac47d0a5553f47ee8a477f52550df657c0e60",
+    "qualify_bridge.py": "c5826157ea2d74791847d0b223c06fc041e8707a0b86b111e4cb64ac70c56312",
+    "source_loader.py": "45596f5fd6f026bc526d81472cdf2b42a51ffc75196f773030be8e6857a09be8"
+  },
+  "network_configuration": {
+    "cells": [
+      [
+        {
+          "boundary": -0.5,
+          "damping": 0.1,
+          "epsilon": 0.1,
+          "extension": "endpoint constants; globally C1, generally not C2",
+          "gamma": 1.0,
+          "physics": {
+            "delay": 0.1,
+            "diffusion": 0.03125,
+            "discount": 0.5,
+            "mu": -0.5,
+            "reset": 0.2,
+            "reward": 1.0,
+            "upper": 1.75
+          },
+          "profile": "hepta.hcsn.fixed-H.two-state-call-risk-phase.research.v1",
+          "restoring": 1.0
+        },
+        {
+          "boundary": -0.5,
+          "damping": 0.1,
+          "epsilon": 0.1,
+          "extension": "endpoint constants; globally C1, generally not C2",
+          "gamma": 1.0,
+          "physics": {
+            "delay": 0.1,
+            "diffusion": 0.03125,
+            "discount": 0.5,
+            "mu": -0.5,
+            "reset": 0.2,
+            "reward": 1.0,
+            "upper": 1.75
+          },
+          "profile": "hepta.hcsn.fixed-H.two-state-call-risk-phase.research.v1",
+          "restoring": 1.0
+        },
+        {
+          "boundary": -0.5,
+          "damping": 0.1,
+          "epsilon": 0.1,
+          "extension": "endpoint constants; globally C1, generally not C2",
+          "gamma": 1.0,
+          "physics": {
+            "delay": 0.1,
+            "diffusion": 0.03125,
+            "discount": 0.5,
+            "mu": -0.5,
+            "reset": 0.2,
+            "reward": 1.0,
+            "upper": 1.75
+          },
+          "profile": "hepta.hcsn.fixed-H.two-state-call-risk-phase.research.v1",
+          "restoring": 1.0
+        },
+        {
+          "boundary": -0.5,
+          "damping": 0.1,
+          "epsilon": 0.1,
+          "extension": "endpoint constants; globally C1, generally not C2",
+          "gamma": 1.0,
+          "physics": {
+            "delay": 0.1,
+            "diffusion": 0.03125,
+            "discount": 0.5,
+            "mu": -0.5,
+            "reset": 0.2,
+            "reward": 1.0,
+            "upper": 1.75
+          },
+          "profile": "hepta.hcsn.fixed-H.two-state-call-risk-phase.research.v1",
+          "restoring": 1.0
+        }
+      ],
+      [
+        {
+          "boundary": -0.5,
+          "damping": 0.1,
+          "epsilon": 0.1,
+          "extension": "endpoint constants; globally C1, generally not C2",
+          "gamma": 1.0,
+          "physics": {
+            "delay": 0.1,
+            "diffusion": 0.03125,
+            "discount": 0.5,
+            "mu": -0.5,
+            "reset": 0.2,
+            "reward": 1.0,
+            "upper": 1.75
+          },
+          "profile": "hepta.hcsn.fixed-H.two-state-call-risk-phase.research.v1",
+          "restoring": 1.0
+        },
+        {
+          "boundary": -0.5,
+          "damping": 0.1,
+          "epsilon": 0.1,
+          "extension": "endpoint constants; globally C1, generally not C2",
+          "gamma": 1.0,
+          "physics": {
+            "delay": 0.1,
+            "diffusion": 0.03125,
+            "discount": 0.5,
+            "mu": -0.5,
+            "reset": 0.2,
+            "reward": 1.0,
+            "upper": 1.75
+          },
+          "profile": "hepta.hcsn.fixed-H.two-state-call-risk-phase.research.v1",
+          "restoring": 1.0
+        },
+        {
+          "boundary": -0.5,
+          "damping": 0.1,
+          "epsilon": 0.1,
+          "extension": "endpoint constants; globally C1, generally not C2",
+          "gamma": 1.0,
+          "physics": {
+            "delay": 0.1,
+            "diffusion": 0.03125,
+            "discount": 0.5,
+            "mu": -0.5,
+            "reset": 0.2,
+            "reward": 1.0,
+            "upper": 1.75
+          },
+          "profile": "hepta.hcsn.fixed-H.two-state-call-risk-phase.research.v1",
+          "restoring": 1.0
+        },
+        {
+          "boundary": -0.5,
+          "damping": 0.1,
+          "epsilon": 0.1,
+          "extension": "endpoint constants; globally C1, generally not C2",
+          "gamma": 1.0,
+          "physics": {
+            "delay": 0.1,
+            "diffusion": 0.03125,
+            "discount": 0.5,
+            "mu": -0.5,
+            "reset": 0.2,
+            "reward": 1.0,
+            "upper": 1.75
+          },
+          "profile": "hepta.hcsn.fixed-H.two-state-call-risk-phase.research.v1",
+          "restoring": 1.0
+        }
+      ]
+    ],
+    "dt": 0.1,
+    "input_dim": 1,
+    "message": "lower layer current macro-step endpoint x-b; b fixed",
+    "profile": "hepta.hcsn.fixed-H.phase-network.sample-hold-rk4.v1",
+    "risk_weights": [
+      [
+        6.2594850859985565,
+        6.2594850859985565,
+        6.2594850859985565,
+        6.2594850859985565
+      ],
+      [
+        6.2594850859985565,
+        6.2594850859985565,
+        6.2594850859985565,
+        6.2594850859985565
+      ]
+    ],
+    "schedule": "ascending layers; each layer drive held across all RK4 substeps",
+    "substeps": 2,
+    "widths": [
+      4,
+      4
+    ]
+  },
+  "no_optimizer_or_parameter_updates": true,
+  "numpy": "2.3.5",
+  "passed": true,
+  "protocol_sha256": "92d99a9dfdfe254b6fecdc7b28347960b85ecff4fc506b7f6bc3c6adf3f87996",
+  "python": "3.12.16",
+  "qualification_wall_seconds": 2.8943814280028164,
+  "read_archive_members": {
+    "old_bundle/data/train.npz": {
+      "bytes": 211074,
+      "sha256": "912e9076b874cba4bf28ee19c6642eff317d40956fe85c5ef4f965dd9fd835f5"
+    },
+    "old_bundle/run/training/seed_1103/joint.npz": {
+      "bytes": 63135,
+      "sha256": "f3b15862b52245dc0483b4d1f1ff4cc854903200dc81e76ae24290d84dc814b5"
+    },
+    "old_bundle/run/training/seed_2207/joint.npz": {
+      "bytes": 63092,
+      "sha256": "605ff058ed4c02f375e159d3c9ffdd8287ce5e92f067687e07deff76c8a72070"
+    },
+    "old_bundle/run/training/seed_3301/joint.npz": {
+      "bytes": 63069,
+      "sha256": "24bf2abf02cf870087282be435ecb0fde70fb9ec972f35e33a315ac66d382e0e"
+    },
+    "source/numpy_model.py": {
+      "bytes": 10589,
+      "sha256": "fa688d20e359122d236275f44f74b67e4ad4d9846a65c66287c9fcda5ce4c921"
+    }
+  },
+  "schema": "hepta.ndu.hcsn-bridge.qualification.v1",
+  "scipy": "1.17.0",
+  "scope": [
+    "Training inputs only; mapping fixed before checking their states.",
+    "No optimizer, parameter update, validation/test selection, or evaluation claim.",
+    "Scalar channel and RK4 work are separate from dense MACs; dense MACs do not measure full cost.",
+    "Same RK4 primal and adjoint are checked against finite differences of the executed discrete map, not the exact continuous flow.",
+    "Layers execute in order with the current lower-layer endpoint held as drive; this is not a simultaneous multilayer ODE."
+  ],
+  "seeds": {
+    "1103": {
+      "body_initial": {
+        "U_0": [
+          [
+            0.0
+          ],
+          [
+            0.0
+          ],
+          [
+            0.0
+          ],
+          [
+            0.0
+          ]
+        ],
+        "U_1": [
+          [
+            0.004264616621125973,
+            0.024347178162360716,
+            0.004747224933087587,
+            0.023346333952216115
+          ],
+          [
+            -0.020302110249687606,
+            0.056304116428020454,
+            0.005068839164745474,
+            -0.003091288617001901
+          ],
+          [
+            -0.012374761871730516,
+            -0.038681710315732774,
+            0.03199469860251289,
+            0.008948063705542882
+          ],
+          [
+            -0.002953335679003608,
+            0.014437054407148634,
+            -0.006617872256269208,
+            -0.0053604274806569475
+          ]
+        ],
+        "bias_0": [
+          0.8674255121664852,
+          0.8674255121664852,
+          0.8674255121664852,
+          0.8674255121664852
+        ],
+        "bias_1": [
+          0.8504139060658481,
+          0.8560316451486623,
+          0.8704596251303075,
+          0.8675738864691196
+        ]
+      },
+      "coordinate_vjps": [
+        {
+          "analytic": -0.33385263774304613,
+          "central": -0.3338526377519442,
+          "coordinate": 0,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 8.898048964312011e-12,
+          "max_scaled": 8.898048964312011e-12
+        },
+        {
+          "analytic": 1.8443256000111463,
+          "central": 1.844325600077893,
+          "coordinate": 1,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 6.674660824046441e-11,
+          "max_scaled": 3.6190252001948815e-11
+        },
+        {
+          "analytic": 0.32659920570669443,
+          "central": 0.3265992057250946,
+          "coordinate": 2,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 1.840017027632257e-11,
+          "max_scaled": 1.840017027632257e-11
+        },
+        {
+          "analytic": 0.4864946918010614,
+          "central": 0.48649469180099436,
+          "coordinate": 3,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 6.705747068735946e-14,
+          "max_scaled": 6.705747068735946e-14
+        },
+        {
+          "analytic": 0.4740774662603133,
+          "central": 0.47407746625145136,
+          "coordinate": 4,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 8.861911204860462e-12,
+          "max_scaled": 8.861911204860462e-12
+        },
+        {
+          "analytic": 0.8328386088915369,
+          "central": 0.8328386088459881,
+          "coordinate": 5,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 4.554878696438891e-11,
+          "max_scaled": 4.554878696438891e-11
+        },
+        {
+          "analytic": -0.5916904722931495,
+          "central": -0.5916904722776628,
+          "coordinate": 6,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 1.5486723015101234e-11,
+          "max_scaled": 1.5486723015101234e-11
+        },
+        {
+          "analytic": -0.9600346525513357,
+          "central": -0.9600346525565838,
+          "coordinate": 7,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 5.2481352597055775e-12,
+          "max_scaled": 5.2481352597055775e-12
+        },
+        {
+          "analytic": 0.3672489780668475,
+          "central": 0.3672489780898453,
+          "coordinate": 0,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 2.2997825865900268e-11,
+          "max_scaled": 2.2997825865900268e-11
+        },
+        {
+          "analytic": 1.5095454756736946,
+          "central": 1.5095454756690174,
+          "coordinate": 1,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 4.6771475581408595e-12,
+          "max_scaled": 3.0983813561850443e-12
+        },
+        {
+          "analytic": -1.5415956639201676,
+          "central": -1.5415956639161423,
+          "coordinate": 2,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 4.0252245980809676e-12,
+          "max_scaled": 2.6110767513740334e-12
+        },
+        {
+          "analytic": 1.0422143258645367,
+          "central": 1.0422143258680565,
+          "coordinate": 3,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 3.5198510772715963e-12,
+          "max_scaled": 3.3772814189057755e-12
+        },
+        {
+          "analytic": 1.2923806831927234,
+          "central": 1.2923806831718778,
+          "coordinate": 4,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 2.084554751036194e-11,
+          "max_scaled": 1.6129572177498566e-11
+        },
+        {
+          "analytic": -0.010727559038350754,
+          "central": -0.010727559023549145,
+          "coordinate": 5,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 1.4801609590775477e-11,
+          "max_scaled": 1.4801609590775477e-11
+        },
+        {
+          "analytic": 0.3678435960559141,
+          "central": 0.36784359603328254,
+          "coordinate": 6,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 2.263156329007643e-11,
+          "max_scaled": 2.263156329007643e-11
+        },
+        {
+          "analytic": -0.6851075516582044,
+          "central": -0.6851075516630225,
+          "coordinate": 7,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 4.818145882268254e-12,
+          "max_scaled": 4.818145882268254e-12
+        },
+        {
+          "analytic": -0.1459544968923755,
+          "central": -0.1459544969059865,
+          "coordinate": [
+            0
+          ],
+          "kind": "body",
+          "max_absolute": 1.3611001214997032e-11,
+          "max_scaled": 1.3611001214997032e-11,
+          "name": "bias_0"
+        },
+        {
+          "analytic": 0.13125914377146375,
+          "central": 0.1312591437904007,
+          "coordinate": [
+            1
+          ],
+          "kind": "body",
+          "max_absolute": 1.8936963108728833e-11,
+          "max_scaled": 1.8936963108728833e-11,
+          "name": "bias_0"
+        },
+        {
+          "analytic": 0.17648958466161765,
+          "central": 0.17648958466533768,
+          "coordinate": [
+            2
+          ],
+          "kind": "body",
+          "max_absolute": 3.720024288611512e-12,
+          "max_scaled": 3.720024288611512e-12,
+          "name": "bias_0"
+        },
+        {
+          "analytic": -0.22630266922614017,
+          "central": -0.22630266922727454,
+          "coordinate": [
+            3
+          ],
+          "kind": "body",
+          "max_absolute": 1.1343703754107537e-12,
+          "max_scaled": 1.1343703754107537e-12,
+          "name": "bias_0"
+        },
+        {
+          "analytic": 0.052094428837015365,
+          "central": 0.05209442887492831,
+          "coordinate": [
+            0,
+            0
+          ],
+          "kind": "body",
+          "max_absolute": 3.7912943617879336e-11,
+          "max_scaled": 3.7912943617879336e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.036177580420358235,
+          "central": 0.03617758040666812,
+          "coordinate": [
+            0,
+            1
+          ],
+          "kind": "body",
+          "max_absolute": 1.3690118483289382e-11,
+          "max_scaled": 1.3690118483289382e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.048838019672141395,
+          "central": 0.04883801969008062,
+          "coordinate": [
+            0,
+            2
+          ],
+          "kind": "body",
+          "max_absolute": 1.7939226493179916e-11,
+          "max_scaled": 1.7939226493179916e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.028025689227041725,
+          "central": 0.02802568923026045,
+          "coordinate": [
+            0,
+            3
+          ],
+          "kind": "body",
+          "max_absolute": 3.2187238985237343e-12,
+          "max_scaled": 3.2187238985237343e-12,
+          "name": "U_1"
+        },
+        {
+          "analytic": -0.24239658538752823,
+          "central": -0.24239658541355866,
+          "coordinate": [
+            1,
+            0
+          ],
+          "kind": "body",
+          "max_absolute": 2.60304278132395e-11,
+          "max_scaled": 2.60304278132395e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": -0.16841367065270713,
+          "central": -0.16841367066154037,
+          "coordinate": [
+            1,
+            1
+          ],
+          "kind": "body",
+          "max_absolute": 8.833239695249517e-12,
+          "max_scaled": 8.833239695249517e-12,
+          "name": "U_1"
+        },
+        {
+          "analytic": -0.22656590079744524,
+          "central": -0.22656590078343658,
+          "coordinate": [
+            1,
+            2
+          ],
+          "kind": "body",
+          "max_absolute": 1.4008655346842147e-11,
+          "max_scaled": 1.4008655346842147e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": -0.1303178108942297,
+          "central": -0.13031781091368771,
+          "coordinate": [
+            1,
+            3
+          ],
+          "kind": "body",
+          "max_absolute": 1.9458018529761034e-11,
+          "max_scaled": 1.9458018529761034e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.20098642274219064,
+          "central": 0.20098642272392261,
+          "coordinate": [
+            2,
+            0
+          ],
+          "kind": "body",
+          "max_absolute": 1.826802598081656e-11,
+          "max_scaled": 1.826802598081656e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.13963595800484088,
+          "central": 0.13963595800794698,
+          "coordinate": [
+            2,
+            1
+          ],
+          "kind": "body",
+          "max_absolute": 3.106098711569416e-12,
+          "max_scaled": 3.106098711569416e-12,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.18791657731055866,
+          "central": 0.18791657728772745,
+          "coordinate": [
+            2,
+            2
+          ],
+          "kind": "body",
+          "max_absolute": 2.2831209145479647e-11,
+          "max_scaled": 2.2831209145479647e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.10806196279483275,
+          "central": 0.10806196279677985,
+          "coordinate": [
+            2,
+            3
+          ],
+          "kind": "body",
+          "max_absolute": 1.9470952627997917e-12,
+          "max_scaled": 1.9470952627997917e-12,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.059241353801117905,
+          "central": 0.059241353765616345,
+          "coordinate": [
+            3,
+            0
+          ],
+          "kind": "body",
+          "max_absolute": 3.550156002507521e-11,
+          "max_scaled": 3.550156002507521e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.04116421275820113,
+          "central": 0.04116421275977956,
+          "coordinate": [
+            3,
+            1
+          ],
+          "kind": "body",
+          "max_absolute": 1.5784248907912968e-12,
+          "max_scaled": 1.5784248907912968e-12,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.055336336122950226,
+          "central": 0.05533633613403189,
+          "coordinate": [
+            3,
+            2
+          ],
+          "kind": "body",
+          "max_absolute": 1.1081663364720384e-11,
+          "max_scaled": 1.1081663364720384e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.031844887471639244,
+          "central": 0.031844887469447594,
+          "coordinate": [
+            3,
+            3
+          ],
+          "kind": "body",
+          "max_absolute": 2.191649639549098e-12,
+          "max_scaled": 2.191649639549098e-12,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.13129339860303288,
+          "central": 0.13129339861931014,
+          "coordinate": [
+            0
+          ],
+          "kind": "body",
+          "max_absolute": 1.6277257319785576e-11,
+          "max_scaled": 1.6277257319785576e-11,
+          "name": "bias_1"
+        },
+        {
+          "analytic": -0.6100719125839815,
+          "central": -0.6100719125978611,
+          "coordinate": [
+            1
+          ],
+          "kind": "body",
+          "max_absolute": 1.3879564164653857e-11,
+          "max_scaled": 1.3879564164653857e-11,
+          "name": "bias_1"
+        },
+        {
+          "analytic": 0.5059191617651907,
+          "central": 0.505919161762391,
+          "coordinate": [
+            2
+          ],
+          "kind": "body",
+          "max_absolute": 2.7996494011972572e-12,
+          "max_scaled": 2.7996494011972572e-12,
+          "name": "bias_1"
+        },
+        {
+          "analytic": 0.14905608121946792,
+          "central": 0.14905608121666006,
+          "coordinate": [
+            3
+          ],
+          "kind": "body",
+          "max_absolute": 2.8078650515794834e-12,
+          "max_scaled": 2.8078650515794834e-12,
+          "name": "bias_1"
+        }
+      ],
+      "held_drive_direction": {
+        "analytic": 0.0,
+        "central": 0.0,
+        "explanation": "Held-input gradient is zero because U_0=0; encoder uses adjoint.initial."
+      },
+      "initial_ranges": {
+        "both_channel_slopes_zero": 0,
+        "channel": {
+          "call": {
+            "max": 0.0528133358900486,
+            "min": 0.014031870217675012,
+            "quantiles": [
+              0.014031870217675012,
+              0.014068344052128503,
+              0.022496632736624708,
+              0.052683548160421874,
+              0.0528133358900486
+            ]
+          },
+          "call_slope": {
+            "max": 0.248519778526798,
+            "min": 0.13600935309624293,
+            "quantiles": [
+              0.13600935309624293,
+              0.1361748828171075,
+              0.1693445353532687,
+              0.24825245900485296,
+              0.248519778526798
+            ]
+          },
+          "risk": {
+            "max": 0.17444723073391055,
+            "min": 0.16199047829488186,
+            "quantiles": [
+              0.16199047829488186,
+              0.16202871415041772,
+              0.17151641098579007,
+              0.17443425829058118,
+              0.17444723073391055
+            ]
+          },
+          "risk_slope": {
+            "max": -0.04837980359293832,
+            "min": -0.07319661675010858,
+            "quantiles": [
+              -0.07319661675010858,
+              -0.0731539686541292,
+              -0.05716782583460972,
+              -0.04842642710470638,
+              -0.04837980359293832
+            ]
+          }
+        },
+        "constant_extension_count": 0,
+        "field_boundary": -0.5,
+        "field_upper": 1.75,
+        "hidden": {
+          "max": 0.9995353951662528,
+          "min": -0.9997430220738155,
+          "quantiles": [
+            -0.9997430220738155,
+            -0.9966727078659572,
+            -0.2270705214355997,
+            0.9944589361204725,
+            0.9995353951662528
+          ]
+        },
+        "initial_v": {
+          "max": -0.10004646048337473,
+          "min": -0.2999743022073816,
+          "quantiles": [
+            -0.2999743022073816,
+            -0.2996498250629781,
+            -0.19758244888777637,
+            -0.10052495517480127,
+            -0.10004646048337473
+          ]
+        },
+        "initial_x": {
+          "max": -0.1000868335437414,
+          "min": -0.29995725301817866,
+          "quantiles": [
+            -0.29995725301817866,
+            -0.2996892446051445,
+            -0.24456765149274096,
+            -0.10060935760660794,
+            -0.1000868335437414
+          ]
+        }
+      },
+      "joint_terminal": {
+        "directional_checks": [
+          {
+            "analytic": -0.015240561860253493,
+            "central": -0.015240561851426191,
+            "family": "encoder_head",
+            "max_absolute": 8.827301736791249e-12,
+            "max_scaled": 8.827301736791249e-12,
+            "name": "encoder.0.weight"
+          },
+          {
+            "analytic": -0.004225610393731167,
+            "central": -0.004225610397701196,
+            "family": "encoder_head",
+            "max_absolute": 3.9700291665223375e-12,
+            "max_scaled": 3.9700291665223375e-12,
+            "name": "encoder.0.bias"
+          },
+          {
+            "analytic": -0.017279660873023725,
+            "central": -0.01727966087716748,
+            "family": "encoder_head",
+            "max_absolute": 4.143754783747511e-12,
+            "max_scaled": 4.143754783747511e-12,
+            "name": "encoder.2.weight"
+          },
+          {
+            "analytic": 0.006158517688005946,
+            "central": 0.006158517693033438,
+            "family": "encoder_head",
+            "max_absolute": 5.0274914439873974e-12,
+            "max_scaled": 5.0274914439873974e-12,
+            "name": "encoder.2.bias"
+          },
+          {
+            "analytic": -0.011830847275672171,
+            "central": -0.011830847279625798,
+            "family": "encoder_head",
+            "max_absolute": 3.953627356056977e-12,
+            "max_scaled": 3.953627356056977e-12,
+            "name": "text_head.weight"
+          },
+          {
+            "analytic": -0.025409739481217268,
+            "central": -0.02540973947917635,
+            "family": "encoder_head",
+            "max_absolute": 2.0409195167214733e-12,
+            "max_scaled": 2.0409195167214733e-12,
+            "name": "text_head.bias"
+          },
+          {
+            "analytic": 0.00013908883677544016,
+            "central": 0.00013908883766955427,
+            "family": "encoder_head",
+            "max_absolute": 8.941141013338316e-13,
+            "max_scaled": 8.941141013338316e-13,
+            "name": "image_head.weight"
+          },
+          {
+            "analytic": 0.0008468350768753535,
+            "central": 0.0008468350798374046,
+            "family": "encoder_head",
+            "max_absolute": 2.9620510688319057e-12,
+            "max_scaled": 2.9620510688319057e-12,
+            "name": "image_head.bias"
+          },
+          {
+            "analytic": -0.14068985005608206,
+            "central": -0.1406898500838638,
+            "family": "body",
+            "max_absolute": 2.778174912343445e-11,
+            "max_scaled": 2.778174912343445e-11,
+            "name": "bias_0"
+          },
+          {
+            "analytic": 0.09092301306104045,
+            "central": 0.09092301306856675,
+            "family": "body",
+            "max_absolute": 7.526299028448591e-12,
+            "max_scaled": 7.526299028448591e-12,
+            "name": "U_1"
+          },
+          {
+            "analytic": -0.12334562594315414,
+            "central": -0.1233456259686072,
+            "family": "body",
+            "max_absolute": 2.5453056329283186e-11,
+            "max_scaled": 2.5453056329283186e-11,
+            "name": "bias_1"
+          },
+          {
+            "analytic": 0.030841128250146885,
+            "central": 0.030841128251246627,
+            "family": "observed_input_pixels",
+            "max_absolute": 1.0997418253833047e-12,
+            "max_scaled": 1.0997418253833047e-12,
+            "name": "first_64_coordinates"
+          }
+        ],
+        "first_forward_backward_wall_seconds": 0.008073537002928788,
+        "gradient_norms": {
+          "body": 0.5179332290651744,
+          "encoder": 1.5122126498342585,
+          "encoder_initial": 0.19592197588585644,
+          "head": 0.3842666609475056,
+          "input": 0.6320104975517793
+        },
+        "loss": -0.7352185103180395,
+        "metrics": {
+          "adjoint_work": {
+            "affine_pullbacks": 16,
+            "cell_jacobian_transposes": 512
+          },
+          "encoder_initial_cotangent_l2": 0.19592197588585644,
+          "expected_accuracy": 0.7845773814527564,
+          "expected_joint_quality": 0.7352185103180395,
+          "forward_work": {
+            "cell_rhs_evaluations": 512,
+            "phase_forward_calls": 2,
+            "registered_dense_forward_macs": 11744,
+            "rk4_cell_substeps": 128,
+            "scalar_channel_evaluations": 576
+          },
+          "loss": -0.7352185103180395,
+          "trainable_body_parameters": 24,
+          "trainable_encoder_head_parameters": 5914,
+          "weighted_pixel_mse": 0.06278840234667538
+        }
+      },
+      "one_row_fixed_k4_work": {
+        "cell_rhs_evaluations": 256,
+        "rk4_cell_substeps": 64,
+        "scalar_channel_evaluations": 288,
+        "trainable_parameters": 28
+      },
+      "streaming": {
+        "initial": {
+          "max_absolute": 0.0,
+          "max_scaled": 0.0
+        },
+        "inputs": {
+          "max_absolute": 0.0,
+          "max_scaled": 0.0
+        },
+        "parameters": {
+          "U_0": {
+            "max_absolute": 0.0,
+            "max_scaled": 0.0
+          },
+          "U_1": {
+            "max_absolute": 2.7755575615628914e-17,
+            "max_scaled": 2.7755575615628914e-17
+          },
+          "bias_0": {
+            "max_absolute": 0.0,
+            "max_scaled": 0.0
+          },
+          "bias_1": {
+            "max_absolute": 0.0,
+            "max_scaled": 0.0
+          }
+        },
+        "primal_bitwise_equal": true
+      },
+      "zero_step": {
+        "binary64": {
+          "image": {
+            "max_absolute": 3.3306690738754696e-16,
+            "max_scaled": 3.3306690738754696e-16
+          },
+          "latent": {
+            "max_absolute": 3.3306690738754696e-16,
+            "max_scaled": 3.3306690738754696e-16
+          },
+          "probabilities": {
+            "max_absolute": 4.440892098500626e-16,
+            "max_scaled": 4.440892098500626e-16
+          }
+        },
+        "bitwise_identity_claimed": false,
+        "original_binary32": {
+          "image": {
+            "max_absolute": 2.0279535162259776e-07,
+            "max_scaled": 2.0279535162259776e-07
+          },
+          "latent": {
+            "max_absolute": 5.387153227953689e-07,
+            "max_scaled": 5.387153227953689e-07
+          },
+          "probabilities": {
+            "max_absolute": 2.952496178931785e-07,
+            "max_scaled": 2.952496178931785e-07
+          }
+        },
+        "rows": 1078,
+        "work": {
+          "cell_rhs_evaluations": 0,
+          "phase_forward_calls": 1078,
+          "registered_dense_forward_macs": 6243776,
+          "rk4_cell_substeps": 0,
+          "scalar_channel_evaluations": 0
+        }
+      }
+    },
+    "2207": {
+      "body_initial": {
+        "U_0": [
+          [
+            0.0
+          ],
+          [
+            0.0
+          ],
+          [
+            0.0
+          ],
+          [
+            0.0
+          ]
+        ],
+        "U_1": [
+          [
+            0.009513003407754878,
+            0.0193335150897369,
+            -0.03776773421162576,
+            0.004903735049533443
+          ],
+          [
+            -0.010988875849440239,
+            0.025497407344304265,
+            -0.00456135297468919,
+            -0.006384644070483531
+          ],
+          [
+            -0.012544664750710508,
+            -0.018350263029568065,
+            -0.025822011793764,
+            -0.01544692735560932
+          ],
+          [
+            -0.0022343785445031244,
+            0.006485621745088567,
+            0.02044481019714827,
+            0.012949414642284053
+          ]
+        ],
+        "bias_0": [
+          0.8674255121664852,
+          0.8674255121664852,
+          0.8674255121664852,
+          0.8674255121664852
+        ],
+        "bias_1": [
+          0.8686307563658654,
+          0.8663567518315778,
+          0.8890746722453808,
+          0.8561318717544799
+        ]
+      },
+      "coordinate_vjps": [
+        {
+          "analytic": -0.1533046406454484,
+          "central": -0.1533046406859804,
+          "coordinate": 0,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 4.05319944274396e-11,
+          "max_scaled": 4.05319944274396e-11
+        },
+        {
+          "analytic": -0.24034029316667718,
+          "central": -0.2403402932157558,
+          "coordinate": 1,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 4.907863004888213e-11,
+          "max_scaled": 4.907863004888213e-11
+        },
+        {
+          "analytic": -0.39111223256693084,
+          "central": -0.3911122326269449,
+          "coordinate": 2,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 6.001404928568377e-11,
+          "max_scaled": 6.001404928568377e-11
+        },
+        {
+          "analytic": 0.6242475817193316,
+          "central": 0.6242475817066828,
+          "coordinate": 3,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 1.2648770919554408e-11,
+          "max_scaled": 1.2648770919554408e-11
+        },
+        {
+          "analytic": 0.7714326789713752,
+          "central": 0.771432678927567,
+          "coordinate": 4,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 4.380829032868405e-11,
+          "max_scaled": 4.380829032868405e-11
+        },
+        {
+          "analytic": -0.4642797310219656,
+          "central": -0.4642797310782242,
+          "coordinate": 5,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 5.625855337143548e-11,
+          "max_scaled": 5.625855337143548e-11
+        },
+        {
+          "analytic": 0.1673996012339646,
+          "central": 0.16739960115649,
+          "coordinate": 6,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 7.747461006069045e-11,
+          "max_scaled": 7.747461006069045e-11
+        },
+        {
+          "analytic": -0.48618517885059415,
+          "central": -0.4861851788902521,
+          "coordinate": 7,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 3.965794359572783e-11,
+          "max_scaled": 3.965794359572783e-11
+        },
+        {
+          "analytic": 0.25938180225180985,
+          "central": 0.2593818022262383,
+          "coordinate": 0,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 2.5571544881586306e-11,
+          "max_scaled": 2.5571544881586306e-11
+        },
+        {
+          "analytic": -0.577975107439029,
+          "central": -0.5779751074399204,
+          "coordinate": 1,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 8.913980664715382e-13,
+          "max_scaled": 8.913980664715382e-13
+        },
+        {
+          "analytic": 1.1430082656534692,
+          "central": 1.1430082656546652,
+          "coordinate": 2,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 1.1959322421262186e-12,
+          "max_scaled": 1.0463023567386374e-12
+        },
+        {
+          "analytic": 0.4074930465993088,
+          "central": 0.40749304657568897,
+          "coordinate": 3,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 2.3619828315446512e-11,
+          "max_scaled": 2.3619828315446512e-11
+        },
+        {
+          "analytic": 2.9431487367312785,
+          "central": 2.943148736712189,
+          "coordinate": 4,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 1.9089618774614792e-11,
+          "max_scaled": 6.48612098205275e-12
+        },
+        {
+          "analytic": 0.09964780923002309,
+          "central": 0.09964780920674395,
+          "coordinate": 5,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 2.3279142502552475e-11,
+          "max_scaled": 2.3279142502552475e-11
+        },
+        {
+          "analytic": 1.1072281792426795,
+          "central": 1.1072281792036849,
+          "coordinate": 6,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 3.89945853385143e-11,
+          "max_scaled": 3.5218201694600806e-11
+        },
+        {
+          "analytic": 0.4100707297321135,
+          "central": 0.41007072973396536,
+          "coordinate": 7,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 1.851852005074761e-12,
+          "max_scaled": 1.851852005074761e-12
+        },
+        {
+          "analytic": -0.05503813239272549,
+          "central": -0.055038132406837185,
+          "coordinate": [
+            0
+          ],
+          "kind": "body",
+          "max_absolute": 1.411169792131517e-11,
+          "max_scaled": 1.411169792131517e-11,
+          "name": "bias_0"
+        },
+        {
+          "analytic": -0.15709505706455418,
+          "central": -0.1570950571042686,
+          "coordinate": [
+            1
+          ],
+          "kind": "body",
+          "max_absolute": 3.9714426192105634e-11,
+          "max_scaled": 3.9714426192105634e-11,
+          "name": "bias_0"
+        },
+        {
+          "analytic": 0.31063905521471946,
+          "central": 0.31063905525247515,
+          "coordinate": [
+            2
+          ],
+          "kind": "body",
+          "max_absolute": 3.7755687465335086e-11,
+          "max_scaled": 3.7755687465335086e-11,
+          "name": "bias_0"
+        },
+        {
+          "analytic": 0.07139929623203113,
+          "central": 0.0713992962446865,
+          "coordinate": [
+            3
+          ],
+          "kind": "body",
+          "max_absolute": 1.265536286876312e-11,
+          "max_scaled": 1.265536286876312e-11,
+          "name": "bias_0"
+        },
+        {
+          "analytic": 0.04487506066056043,
+          "central": 0.04487506069129346,
+          "coordinate": [
+            0,
+            0
+          ],
+          "kind": "body",
+          "max_absolute": 3.0733034173113793e-11,
+          "max_scaled": 3.0733034173113793e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.03456336475964898,
+          "central": 0.034563364751017726,
+          "coordinate": [
+            0,
+            1
+          ],
+          "kind": "body",
+          "max_absolute": 8.631255432600682e-12,
+          "max_scaled": 8.631255432600682e-12,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.025211135884515783,
+          "central": 0.02521113587812256,
+          "coordinate": [
+            0,
+            2
+          ],
+          "kind": "body",
+          "max_absolute": 6.393222756750916e-12,
+          "max_scaled": 6.393222756750916e-12,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.037833394836758454,
+          "central": 0.03783339484581323,
+          "coordinate": [
+            0,
+            3
+          ],
+          "kind": "body",
+          "max_absolute": 9.054777760919563e-12,
+          "max_scaled": 9.054777760919563e-12,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.18766127623381748,
+          "central": 0.18766127625147505,
+          "coordinate": [
+            1,
+            0
+          ],
+          "kind": "body",
+          "max_absolute": 1.7657569850726418e-11,
+          "max_scaled": 1.7657569850726418e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.14454678913358507,
+          "central": 0.14454678913679045,
+          "coordinate": [
+            1,
+            1
+          ],
+          "kind": "body",
+          "max_absolute": 3.2053804055465207e-12,
+          "max_scaled": 3.2053804055465207e-12,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.10540909264583188,
+          "central": 0.10540909260306218,
+          "coordinate": [
+            1,
+            2
+          ],
+          "kind": "body",
+          "max_absolute": 4.2769704444722834e-11,
+          "max_scaled": 4.2769704444722834e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.15836703033736563,
+          "central": 0.15836703033617153,
+          "coordinate": [
+            1,
+            3
+          ],
+          "kind": "body",
+          "max_absolute": 1.1941003741355871e-12,
+          "max_scaled": 1.1941003741355871e-12,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.4863774488611501,
+          "central": 0.4863774488518391,
+          "coordinate": [
+            2,
+            0
+          ],
+          "kind": "body",
+          "max_absolute": 9.310996418321338e-12,
+          "max_scaled": 9.310996418321338e-12,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.3746315583920026,
+          "central": 0.3746315583724264,
+          "coordinate": [
+            2,
+            1
+          ],
+          "kind": "body",
+          "max_absolute": 1.9576174015156766e-11,
+          "max_scaled": 1.9576174015156766e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.2732041767477202,
+          "central": 0.27320417675745995,
+          "coordinate": [
+            2,
+            2
+          ],
+          "kind": "body",
+          "max_absolute": 9.739764550431573e-12,
+          "max_scaled": 9.739764550431573e-12,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.4104035034875567,
+          "central": 0.4104035035223514,
+          "coordinate": [
+            2,
+            3
+          ],
+          "kind": "body",
+          "max_absolute": 3.479466714750856e-11,
+          "max_scaled": 3.479466714750856e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.18345534323983514,
+          "central": 0.18345534322982,
+          "coordinate": [
+            3,
+            0
+          ],
+          "kind": "body",
+          "max_absolute": 1.0015155371689843e-11,
+          "max_scaled": 1.0015155371689843e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.14130576016088447,
+          "central": 0.14130576018216265,
+          "coordinate": [
+            3,
+            1
+          ],
+          "kind": "body",
+          "max_absolute": 2.1278173667482747e-11,
+          "max_scaled": 2.1278173667482747e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.10305037587641953,
+          "central": 0.10305037588824946,
+          "coordinate": [
+            3,
+            2
+          ],
+          "kind": "body",
+          "max_absolute": 1.1829925927742124e-11,
+          "max_scaled": 1.1829925927742124e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.1547895228924225,
+          "central": 0.15478952293678985,
+          "coordinate": [
+            3,
+            3
+          ],
+          "kind": "body",
+          "max_absolute": 4.436734313273405e-11,
+          "max_scaled": 4.436734313273405e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.10585142961341952,
+          "central": 0.10585142961196503,
+          "coordinate": [
+            0
+          ],
+          "kind": "body",
+          "max_absolute": 1.4544893067736098e-12,
+          "max_scaled": 1.4544893067736098e-12,
+          "name": "bias_1"
+        },
+        {
+          "analytic": 0.443004812596126,
+          "central": 0.4430048126124093,
+          "coordinate": [
+            1
+          ],
+          "kind": "body",
+          "max_absolute": 1.6283308035269783e-11,
+          "max_scaled": 1.6283308035269783e-11,
+          "name": "bias_1"
+        },
+        {
+          "analytic": 1.1480596233055018,
+          "central": 1.148059623317377,
+          "coordinate": [
+            2
+          ],
+          "kind": "body",
+          "max_absolute": 1.18751675159956e-11,
+          "max_scaled": 1.034368535815387e-11,
+          "name": "bias_1"
+        },
+        {
+          "analytic": 0.43301191547249723,
+          "central": 0.4330119154784655,
+          "coordinate": [
+            3
+          ],
+          "kind": "body",
+          "max_absolute": 5.968281424628685e-12,
+          "max_scaled": 5.968281424628685e-12,
+          "name": "bias_1"
+        }
+      ],
+      "held_drive_direction": {
+        "analytic": 0.0,
+        "central": 0.0,
+        "explanation": "Held-input gradient is zero because U_0=0; encoder uses adjoint.initial."
+      },
+      "initial_ranges": {
+        "both_channel_slopes_zero": 0,
+        "channel": {
+          "call": {
+            "max": 0.05282274747991056,
+            "min": 0.014028733067633555,
+            "quantiles": [
+              0.014028733067633555,
+              0.014087331929635995,
+              0.03520867374932379,
+              0.05269301613492559,
+              0.05282274747991056
+            ]
+          },
+          "call_slope": {
+            "max": 0.24853914696409826,
+            "min": 0.13599510435481268,
+            "quantiles": [
+              0.13599510435481268,
+              0.13626095963187732,
+              0.20761067223117208,
+              0.2482719740740243,
+              0.24853914696409826
+            ]
+          },
+          "risk": {
+            "max": 0.17444834665978115,
+            "min": 0.16198770634561024,
+            "quantiles": [
+              0.16198770634561024,
+              0.16202592421869047,
+              0.1673631694455091,
+              0.17442750627782824,
+              0.17444834665978115
+            ]
+          },
+          "risk_slope": {
+            "max": -0.04837578886411513,
+            "min": -0.07319970376685284,
+            "quantiles": [
+              -0.07319970376685284,
+              -0.0731570847129887,
+              -0.06576591588569668,
+              -0.048450659937574136,
+              -0.04837578886411513
+            ]
+          }
+        },
+        "constant_extension_count": 0,
+        "field_boundary": -0.5,
+        "field_upper": 1.75,
+        "hidden": {
+          "max": 0.9996692498766417,
+          "min": -0.9998080571135196,
+          "quantiles": [
+            -0.9998080571135196,
+            -0.9967767652092709,
+            -0.045879969598242684,
+            0.9942260968919,
+            0.9996692498766417
+          ]
+        },
+        "initial_v": {
+          "max": -0.10003307501233583,
+          "min": -0.299980805711352,
+          "quantiles": [
+            -0.299980805711352,
+            -0.2997650400842612,
+            -0.2379979427055154,
+            -0.10058948753068075,
+            -0.10003307501233583
+          ]
+        },
+        "initial_x": {
+          "max": -0.10004896443254735,
+          "min": -0.2999803199198778,
+          "quantiles": [
+            -0.2999803199198778,
+            -0.2995498512192358,
+            -0.17719426835662877,
+            -0.10057122061651295,
+            -0.10004896443254735
+          ]
+        }
+      },
+      "joint_terminal": {
+        "directional_checks": [
+          {
+            "analytic": 0.020380058550106717,
+            "central": 0.020380058549096525,
+            "family": "encoder_head",
+            "max_absolute": 1.01019193010643e-12,
+            "max_scaled": 1.01019193010643e-12,
+            "name": "encoder.0.weight"
+          },
+          {
+            "analytic": -0.03679804891784366,
+            "central": -0.03679804891631999,
+            "family": "encoder_head",
+            "max_absolute": 1.5236700789955648e-12,
+            "max_scaled": 1.5236700789955648e-12,
+            "name": "encoder.0.bias"
+          },
+          {
+            "analytic": -0.03693876470452227,
+            "central": -0.03693876470256541,
+            "family": "encoder_head",
+            "max_absolute": 1.956865225416493e-12,
+            "max_scaled": 1.956865225416493e-12,
+            "name": "encoder.2.weight"
+          },
+          {
+            "analytic": 0.01971036321434278,
+            "central": 0.019710363213798487,
+            "family": "encoder_head",
+            "max_absolute": 5.442937767163869e-13,
+            "max_scaled": 5.442937767163869e-13,
+            "name": "encoder.2.bias"
+          },
+          {
+            "analytic": 0.05916145264155756,
+            "central": 0.059161452645173356,
+            "family": "encoder_head",
+            "max_absolute": 3.6157951632809215e-12,
+            "max_scaled": 3.6157951632809215e-12,
+            "name": "text_head.weight"
+          },
+          {
+            "analytic": 0.03116902416795913,
+            "central": 0.031169024164445776,
+            "family": "encoder_head",
+            "max_absolute": 3.513352803130587e-12,
+            "max_scaled": 3.513352803130587e-12,
+            "name": "text_head.bias"
+          },
+          {
+            "analytic": 0.0006659897871280785,
+            "central": 0.0006659897855421092,
+            "family": "encoder_head",
+            "max_absolute": 1.5859693116085372e-12,
+            "max_scaled": 1.5859693116085372e-12,
+            "name": "image_head.weight"
+          },
+          {
+            "analytic": 8.778157965431944e-06,
+            "central": 8.778158755440302e-06,
+            "family": "encoder_head",
+            "max_absolute": 7.9000835821047e-13,
+            "max_scaled": 7.9000835821047e-13,
+            "name": "image_head.bias"
+          },
+          {
+            "analytic": -0.38876077917971963,
+            "central": -0.38876077923521984,
+            "family": "body",
+            "max_absolute": 5.550021553446527e-11,
+            "max_scaled": 5.550021553446527e-11,
+            "name": "bias_0"
+          },
+          {
+            "analytic": -0.04377800681126083,
+            "central": -0.04377800681409915,
+            "family": "body",
+            "max_absolute": 2.8383198569237322e-12,
+            "max_scaled": 2.8383198569237322e-12,
+            "name": "U_1"
+          },
+          {
+            "analytic": 0.2070453620957354,
+            "central": 0.20704536214666278,
+            "family": "body",
+            "max_absolute": 5.092737342948794e-11,
+            "max_scaled": 5.092737342948794e-11,
+            "name": "bias_1"
+          },
+          {
+            "analytic": -0.040784692746746246,
+            "central": -0.040784692750817086,
+            "family": "observed_input_pixels",
+            "max_absolute": 4.070840886605254e-12,
+            "max_scaled": 4.070840886605254e-12,
+            "name": "first_64_coordinates"
+          }
+        ],
+        "first_forward_backward_wall_seconds": 0.008566067001083866,
+        "gradient_norms": {
+          "body": 0.5696529844030093,
+          "encoder": 1.688881819928399,
+          "encoder_initial": 0.19479949636470884,
+          "head": 0.3997033154772309,
+          "input": 0.5906369932280325
+        },
+        "loss": -0.7953997468881673,
+        "metrics": {
+          "adjoint_work": {
+            "affine_pullbacks": 16,
+            "cell_jacobian_transposes": 512
+          },
+          "encoder_initial_cotangent_l2": 0.19479949636470884,
+          "expected_accuracy": 0.8324503450766632,
+          "expected_joint_quality": 0.7953997468881673,
+          "forward_work": {
+            "cell_rhs_evaluations": 512,
+            "phase_forward_calls": 2,
+            "registered_dense_forward_macs": 11744,
+            "rk4_cell_substeps": 128,
+            "scalar_channel_evaluations": 576
+          },
+          "loss": -0.7953997468881673,
+          "trainable_body_parameters": 24,
+          "trainable_encoder_head_parameters": 5914,
+          "weighted_pixel_mse": 0.04493356883357255
+        }
+      },
+      "one_row_fixed_k4_work": {
+        "cell_rhs_evaluations": 256,
+        "rk4_cell_substeps": 64,
+        "scalar_channel_evaluations": 288,
+        "trainable_parameters": 28
+      },
+      "streaming": {
+        "initial": {
+          "max_absolute": 0.0,
+          "max_scaled": 0.0
+        },
+        "inputs": {
+          "max_absolute": 0.0,
+          "max_scaled": 0.0
+        },
+        "parameters": {
+          "U_0": {
+            "max_absolute": 0.0,
+            "max_scaled": 0.0
+          },
+          "U_1": {
+            "max_absolute": 5.551115123125783e-17,
+            "max_scaled": 5.551115123125783e-17
+          },
+          "bias_0": {
+            "max_absolute": 0.0,
+            "max_scaled": 0.0
+          },
+          "bias_1": {
+            "max_absolute": 5.551115123125783e-17,
+            "max_scaled": 5.551115123125783e-17
+          }
+        },
+        "primal_bitwise_equal": true
+      },
+      "zero_step": {
+        "binary64": {
+          "image": {
+            "max_absolute": 3.3306690738754696e-16,
+            "max_scaled": 3.3306690738754696e-16
+          },
+          "latent": {
+            "max_absolute": 3.3306690738754696e-16,
+            "max_scaled": 3.3306690738754696e-16
+          },
+          "probabilities": {
+            "max_absolute": 5.551115123125783e-16,
+            "max_scaled": 5.551115123125783e-16
+          }
+        },
+        "bitwise_identity_claimed": false,
+        "original_binary32": {
+          "image": {
+            "max_absolute": 1.8239253418705914e-07,
+            "max_scaled": 1.8239253418705914e-07
+          },
+          "latent": {
+            "max_absolute": 5.930541425724911e-07,
+            "max_scaled": 5.930541425724911e-07
+          },
+          "probabilities": {
+            "max_absolute": 3.7854457601849134e-07,
+            "max_scaled": 3.7854457601849134e-07
+          }
+        },
+        "rows": 1078,
+        "work": {
+          "cell_rhs_evaluations": 0,
+          "phase_forward_calls": 1078,
+          "registered_dense_forward_macs": 6243776,
+          "rk4_cell_substeps": 0,
+          "scalar_channel_evaluations": 0
+        }
+      }
+    },
+    "3301": {
+      "body_initial": {
+        "U_0": [
+          [
+            0.0
+          ],
+          [
+            0.0
+          ],
+          [
+            0.0
+          ],
+          [
+            0.0
+          ]
+        ],
+        "U_1": [
+          [
+            -0.004057765543922117,
+            -0.02218869685812409,
+            -0.025826729824845903,
+            -0.003976041139745923
+          ],
+          [
+            0.00519599126273385,
+            0.0028799752523033313,
+            -0.0038197154328102026,
+            -0.01595980188337731
+          ],
+          [
+            -0.003239420848942661,
+            -0.002535876744286193,
+            -0.03270704166465195,
+            0.027505445495913328
+          ],
+          [
+            0.031178778976300996,
+            -0.00626778294687718,
+            -0.03030071953191352,
+            -0.004841846159943248
+          ]
+        ],
+        "bias_0": [
+          0.8674255121664852,
+          0.8674255121664852,
+          0.8674255121664852,
+          0.8674255121664852
+        ],
+        "bias_1": [
+          0.8842402821764767,
+          0.8709365774068303,
+          0.8707185802950754,
+          0.8704949830652151
+        ]
+      },
+      "coordinate_vjps": [
+        {
+          "analytic": -0.06593059626612807,
+          "central": -0.06593059616512546,
+          "coordinate": 0,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 1.0100260905421266e-10,
+          "max_scaled": 1.0100260905421266e-10
+        },
+        {
+          "analytic": -0.9458275805058152,
+          "central": -0.9458275804668297,
+          "coordinate": 1,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 3.898548150971237e-11,
+          "max_scaled": 3.898548150971237e-11
+        },
+        {
+          "analytic": -0.9312450112443394,
+          "central": -0.9312450111841437,
+          "coordinate": 2,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 6.019573728366368e-11,
+          "max_scaled": 6.019573728366368e-11
+        },
+        {
+          "analytic": 0.3549065260023148,
+          "central": 0.35490652593844896,
+          "coordinate": 3,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 6.386585704731829e-11,
+          "max_scaled": 6.386585704731829e-11
+        },
+        {
+          "analytic": -0.08978519811789241,
+          "central": -0.0897851980620646,
+          "coordinate": 4,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 5.582781459345654e-11,
+          "max_scaled": 5.582781459345654e-11
+        },
+        {
+          "analytic": 0.6566040198291933,
+          "central": 0.6566040198150556,
+          "coordinate": 5,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 1.4137691017879206e-11,
+          "max_scaled": 1.4137691017879206e-11
+        },
+        {
+          "analytic": 1.1973426763905106,
+          "central": 1.1973426764978874,
+          "coordinate": 6,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 1.0737677413885649e-10,
+          "max_scaled": 8.967923406265219e-11
+        },
+        {
+          "analytic": -0.09382689776948186,
+          "central": -0.09382689770818733,
+          "coordinate": 7,
+          "kind": "initial",
+          "layer": 0,
+          "max_absolute": 6.129452501113519e-11,
+          "max_scaled": 6.129452501113519e-11
+        },
+        {
+          "analytic": -0.579962583888869,
+          "central": -0.5799625839124126,
+          "coordinate": 0,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 2.3543611504805995e-11,
+          "max_scaled": 2.3543611504805995e-11
+        },
+        {
+          "analytic": 0.12848278333273283,
+          "central": 0.12848278332830315,
+          "coordinate": 1,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 4.429678845951912e-12,
+          "max_scaled": 4.429678845951912e-12
+        },
+        {
+          "analytic": 0.3829585594945349,
+          "central": 0.3829585595216168,
+          "coordinate": 2,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 2.708189228428637e-11,
+          "max_scaled": 2.708189228428637e-11
+        },
+        {
+          "analytic": 1.0359073001679473,
+          "central": 1.0359073001718986,
+          "coordinate": 3,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 3.951283744640932e-12,
+          "max_scaled": 3.81432174865961e-12
+        },
+        {
+          "analytic": 1.6566152480268428,
+          "central": 1.6566152479345124,
+          "coordinate": 4,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 9.233036557532159e-11,
+          "max_scaled": 5.573434488502639e-11
+        },
+        {
+          "analytic": 0.17133412469918818,
+          "central": 0.17133412471535156,
+          "coordinate": 5,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 1.616337619303465e-11,
+          "max_scaled": 1.616337619303465e-11
+        },
+        {
+          "analytic": 3.253825282339281,
+          "central": 3.253825282253532,
+          "coordinate": 6,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 8.574874144073874e-11,
+          "max_scaled": 2.6353210145042324e-11
+        },
+        {
+          "analytic": -2.989578503986361,
+          "central": -2.9895785039697538,
+          "coordinate": 7,
+          "kind": "initial",
+          "layer": 1,
+          "max_absolute": 1.660716009155294e-11,
+          "max_scaled": 5.555017227147117e-12
+        },
+        {
+          "analytic": -0.024333095651661203,
+          "central": -0.02433309556971629,
+          "coordinate": [
+            0
+          ],
+          "kind": "body",
+          "max_absolute": 8.194491266100279e-11,
+          "max_scaled": 8.194491266100279e-11,
+          "name": "bias_0"
+        },
+        {
+          "analytic": -0.36801452647327315,
+          "central": -0.36801452647106486,
+          "coordinate": [
+            1
+          ],
+          "kind": "body",
+          "max_absolute": 2.2082891071306676e-12,
+          "max_scaled": 2.2082891071306676e-12,
+          "name": "bias_0"
+        },
+        {
+          "analytic": -0.032311464380981376,
+          "central": -0.0323114643549898,
+          "coordinate": [
+            2
+          ],
+          "kind": "body",
+          "max_absolute": 2.5991576946271522e-11,
+          "max_scaled": 2.5991576946271522e-11,
+          "name": "bias_0"
+        },
+        {
+          "analytic": 0.46690503060404065,
+          "central": 0.4669050305734097,
+          "coordinate": [
+            3
+          ],
+          "kind": "body",
+          "max_absolute": 3.0630942227105606e-11,
+          "max_scaled": 3.0630942227105606e-11,
+          "name": "bias_0"
+        },
+        {
+          "analytic": -0.042337186163180156,
+          "central": -0.0423371861824804,
+          "coordinate": [
+            0,
+            0
+          ],
+          "kind": "body",
+          "max_absolute": 1.9300241960173992e-11,
+          "max_scaled": 1.9300241960173992e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": -0.05337523472464722,
+          "central": -0.0533752347429085,
+          "coordinate": [
+            0,
+            1
+          ],
+          "kind": "body",
+          "max_absolute": 1.8261281375941962e-11,
+          "max_scaled": 1.8261281375941962e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": -0.05200825296348605,
+          "central": -0.05200825293362452,
+          "coordinate": [
+            0,
+            2
+          ],
+          "kind": "body",
+          "max_absolute": 2.986152991546476e-11,
+          "max_scaled": 2.986152991546476e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": -0.07929003957631854,
+          "central": -0.07929003966981567,
+          "coordinate": [
+            0,
+            3
+          ],
+          "kind": "body",
+          "max_absolute": 9.349712670747579e-11,
+          "max_scaled": 9.349712670747579e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.02645784274448497,
+          "central": 0.026457842673434904,
+          "coordinate": [
+            1,
+            0
+          ],
+          "kind": "body",
+          "max_absolute": 7.10500651368573e-11,
+          "max_scaled": 7.10500651368573e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.03324007758070928,
+          "central": 0.03324007751330935,
+          "coordinate": [
+            1,
+            1
+          ],
+          "kind": "body",
+          "max_absolute": 6.739992591819899e-11,
+          "max_scaled": 6.739992591819899e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.03238890215463103,
+          "central": 0.03238890209716547,
+          "coordinate": [
+            1,
+            2
+          ],
+          "kind": "body",
+          "max_absolute": 5.746556008823234e-11,
+          "max_scaled": 5.746556008823234e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.04939365368259167,
+          "central": 0.049393653764770576,
+          "coordinate": [
+            1,
+            3
+          ],
+          "kind": "body",
+          "max_absolute": 8.21789025717834e-11,
+          "max_scaled": 8.21789025717834e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.12079108188921953,
+          "central": 0.12079108198523819,
+          "coordinate": [
+            2,
+            0
+          ],
+          "kind": "body",
+          "max_absolute": 9.601866524100444e-11,
+          "max_scaled": 9.601866524100444e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.1522767334377032,
+          "central": 0.15227673341488304,
+          "coordinate": [
+            2,
+            1
+          ],
+          "kind": "body",
+          "max_absolute": 2.2820162426384627e-11,
+          "max_scaled": 2.2820162426384627e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.14837681423549662,
+          "central": 0.14837681432651612,
+          "coordinate": [
+            2,
+            2
+          ],
+          "kind": "body",
+          "max_absolute": 9.101949749457106e-11,
+          "max_scaled": 9.101949749457106e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.22621115814493492,
+          "central": 0.22621115812041473,
+          "coordinate": [
+            2,
+            3
+          ],
+          "kind": "body",
+          "max_absolute": 2.4520191432841898e-11,
+          "max_scaled": 2.4520191432841898e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.24140719107872938,
+          "central": 0.2414071909844237,
+          "coordinate": [
+            3,
+            0
+          ],
+          "kind": "body",
+          "max_absolute": 9.430567438073467e-11,
+          "max_scaled": 9.430567438073467e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.3046503645408786,
+          "central": 0.3046503645920979,
+          "coordinate": [
+            3,
+            1
+          ],
+          "kind": "body",
+          "max_absolute": 5.12192510626619e-11,
+          "max_scaled": 5.12192510626619e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.29684769021880786,
+          "central": 0.29684769014530077,
+          "coordinate": [
+            3,
+            2
+          ],
+          "kind": "body",
+          "max_absolute": 7.350708930431438e-11,
+          "max_scaled": 7.350708930431438e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": 0.45252564217244307,
+          "central": 0.45252564208316093,
+          "coordinate": [
+            3,
+            3
+          ],
+          "kind": "body",
+          "max_absolute": 8.928213723891076e-11,
+          "max_scaled": 8.928213723891076e-11,
+          "name": "U_1"
+        },
+        {
+          "analytic": -0.2276841921164105,
+          "central": -0.22768419215705657,
+          "coordinate": [
+            0
+          ],
+          "kind": "body",
+          "max_absolute": 4.0646069843219834e-11,
+          "max_scaled": 4.0646069843219834e-11,
+          "name": "bias_1"
+        },
+        {
+          "analytic": 0.14199192144846975,
+          "central": 0.14199192141543526,
+          "coordinate": [
+            1
+          ],
+          "kind": "body",
+          "max_absolute": 3.3034491808692223e-11,
+          "max_scaled": 3.3034491808692223e-11,
+          "name": "bias_1"
+        },
+        {
+          "analytic": 0.6495824993637722,
+          "central": 0.6495824993704362,
+          "coordinate": [
+            2
+          ],
+          "kind": "body",
+          "max_absolute": 6.66400268301004e-12,
+          "max_scaled": 6.66400268301004e-12,
+          "name": "bias_1"
+        },
+        {
+          "analytic": 1.2990332142918724,
+          "central": 1.2990332142652248,
+          "coordinate": [
+            3
+          ],
+          "kind": "body",
+          "max_absolute": 2.6647573037053007e-11,
+          "max_scaled": 2.0513388529160207e-11,
+          "name": "bias_1"
+        }
+      ],
+      "held_drive_direction": {
+        "analytic": 0.0,
+        "central": 0.0,
+        "explanation": "Held-input gradient is zero because U_0=0; encoder uses adjoint.initial."
+      },
+      "initial_ranges": {
+        "both_channel_slopes_zero": 0,
+        "channel": {
+          "call": {
+            "max": 0.05282952055624305,
+            "min": 0.014029335807410804,
+            "quantiles": [
+              0.014029335807410804,
+              0.014105175603566621,
+              0.03340363222326305,
+              0.05273028612253487,
+              0.05282952055624305
+            ]
+          },
+          "call_slope": {
+            "max": 0.24855308415046087,
+            "min": 0.13599784210154225,
+            "quantiles": [
+              0.13599784210154225,
+              0.13634178961168122,
+              0.2027512294443763,
+              0.24834877199922664,
+              0.24855308415046087
+            ]
+          },
+          "risk": {
+            "max": 0.17444813225536324,
+            "min": 0.16198571156608216,
+            "quantiles": [
+              0.16198571156608216,
+              0.16201494283251755,
+              0.16793733395382687,
+              0.17442116194938687,
+              0.17444813225536324
+            ]
+          },
+          "risk_slope": {
+            "max": -0.04837656026943047,
+            "min": -0.0732019248773255,
+            "quantiles": [
+              -0.0732019248773255,
+              -0.07316934336285565,
+              -0.06476231201286134,
+              -0.048473408312065674,
+              -0.04837656026943047
+            ]
+          }
+        },
+        "constant_extension_count": 0,
+        "field_boundary": -0.5,
+        "field_upper": 1.75,
+        "hidden": {
+          "max": 0.9997828635073898,
+          "min": -0.9997588789481899,
+          "quantiles": [
+            -0.9997588789481899,
+            -0.9950588655707777,
+            -0.21311698076279373,
+            0.9937038188510813,
+            0.9997828635073898
+          ]
+        },
+        "initial_v": {
+          "max": -0.10029245528710048,
+          "min": -0.2999633398752268,
+          "quantiles": [
+            -0.2999633398752268,
+            -0.2995611242258105,
+            -0.24378458658539265,
+            -0.10157536020533985,
+            -0.10029245528710048
+          ]
+        },
+        "initial_x": {
+          "max": -0.10002171364926103,
+          "min": -0.299975887894819,
+          "quantiles": [
+            -0.299975887894819,
+            -0.2994189378792244,
+            -0.1859914391234282,
+            -0.1004211262525575,
+            -0.10002171364926103
+          ]
+        }
+      },
+      "joint_terminal": {
+        "directional_checks": [
+          {
+            "analytic": -0.004648328341650791,
+            "central": -0.004648328344458719,
+            "family": "encoder_head",
+            "max_absolute": 2.8079275016246186e-12,
+            "max_scaled": 2.8079275016246186e-12,
+            "name": "encoder.0.weight"
+          },
+          {
+            "analytic": -0.01632208942553757,
+            "central": -0.016322089430031994,
+            "family": "encoder_head",
+            "max_absolute": 4.4944256649692704e-12,
+            "max_scaled": 4.4944256649692704e-12,
+            "name": "encoder.0.bias"
+          },
+          {
+            "analytic": -0.020710388405344927,
+            "central": -0.02071038840423256,
+            "family": "encoder_head",
+            "max_absolute": 1.1123671428414639e-12,
+            "max_scaled": 1.1123671428414639e-12,
+            "name": "encoder.2.weight"
+          },
+          {
+            "analytic": -0.005412128664465173,
+            "central": -0.005412128664672443,
+            "family": "encoder_head",
+            "max_absolute": 2.0726996508013684e-13,
+            "max_scaled": 2.0726996508013684e-13,
+            "name": "encoder.2.bias"
+          },
+          {
+            "analytic": -0.005497984430669853,
+            "central": -0.005497984431612756,
+            "family": "encoder_head",
+            "max_absolute": 9.429028738350276e-13,
+            "max_scaled": 9.429028738350276e-13,
+            "name": "text_head.weight"
+          },
+          {
+            "analytic": 0.036889685011730455,
+            "central": 0.03688968500670242,
+            "family": "encoder_head",
+            "max_absolute": 5.02803354507364e-12,
+            "max_scaled": 5.02803354507364e-12,
+            "name": "text_head.bias"
+          },
+          {
+            "analytic": -0.0007508058319783345,
+            "central": -0.0007508058313954179,
+            "family": "encoder_head",
+            "max_absolute": 5.829166359674898e-13,
+            "max_scaled": 5.829166359674898e-13,
+            "name": "image_head.weight"
+          },
+          {
+            "analytic": 0.000728795930651596,
+            "central": 0.0007287959291613076,
+            "family": "encoder_head",
+            "max_absolute": 1.4902883614664741e-12,
+            "max_scaled": 1.4902883614664741e-12,
+            "name": "image_head.bias"
+          },
+          {
+            "analytic": -0.3295974538880394,
+            "central": -0.3295974538991553,
+            "family": "body",
+            "max_absolute": 1.1115885989454455e-11,
+            "max_scaled": 1.1115885989454455e-11,
+            "name": "bias_0"
+          },
+          {
+            "analytic": 0.22714323559056662,
+            "central": 0.22714323558714608,
+            "family": "body",
+            "max_absolute": 3.420541627718876e-12,
+            "max_scaled": 3.420541627718876e-12,
+            "name": "U_1"
+          },
+          {
+            "analytic": -0.24272770881598515,
+            "central": -0.24272770875743974,
+            "family": "body",
+            "max_absolute": 5.8545418513134e-11,
+            "max_scaled": 5.8545418513134e-11,
+            "name": "bias_1"
+          },
+          {
+            "analytic": 0.08961941927023484,
+            "central": 0.08961941926899362,
+            "family": "observed_input_pixels",
+            "max_absolute": 1.2412154637431172e-12,
+            "max_scaled": 1.2412154637431172e-12,
+            "name": "first_64_coordinates"
+          }
+        ],
+        "first_forward_backward_wall_seconds": 0.008573488998081302,
+        "gradient_norms": {
+          "body": 1.2079140720529562,
+          "encoder": 2.3519920676827537,
+          "encoder_initial": 0.3013805055743356,
+          "head": 0.4890765303052197,
+          "input": 0.842260041260247
+        },
+        "loss": -0.7273384372729336,
+        "metrics": {
+          "adjoint_work": {
+            "affine_pullbacks": 16,
+            "cell_jacobian_transposes": 512
+          },
+          "encoder_initial_cotangent_l2": 0.3013805055743356,
+          "expected_accuracy": 0.762401467177299,
+          "expected_joint_quality": 0.7273384372729336,
+          "forward_work": {
+            "cell_rhs_evaluations": 512,
+            "phase_forward_calls": 2,
+            "registered_dense_forward_macs": 11744,
+            "rk4_cell_substeps": 128,
+            "scalar_channel_evaluations": 576
+          },
+          "loss": -0.7273384372729336,
+          "trainable_body_parameters": 24,
+          "trainable_encoder_head_parameters": 5914,
+          "weighted_pixel_mse": 0.04598001919478901
+        }
+      },
+      "one_row_fixed_k4_work": {
+        "cell_rhs_evaluations": 256,
+        "rk4_cell_substeps": 64,
+        "scalar_channel_evaluations": 288,
+        "trainable_parameters": 28
+      },
+      "streaming": {
+        "initial": {
+          "max_absolute": 0.0,
+          "max_scaled": 0.0
+        },
+        "inputs": {
+          "max_absolute": 0.0,
+          "max_scaled": 0.0
+        },
+        "parameters": {
+          "U_0": {
+            "max_absolute": 0.0,
+            "max_scaled": 0.0
+          },
+          "U_1": {
+            "max_absolute": 2.7755575615628914e-17,
+            "max_scaled": 2.7755575615628914e-17
+          },
+          "bias_0": {
+            "max_absolute": 3.469446951953614e-18,
+            "max_scaled": 3.469446951953614e-18
+          },
+          "bias_1": {
+            "max_absolute": 2.7755575615628914e-17,
+            "max_scaled": 2.7755575615628914e-17
+          }
+        },
+        "primal_bitwise_equal": true
+      },
+      "zero_step": {
+        "binary64": {
+          "image": {
+            "max_absolute": 3.3306690738754696e-16,
+            "max_scaled": 3.3306690738754696e-16
+          },
+          "latent": {
+            "max_absolute": 3.3306690738754696e-16,
+            "max_scaled": 3.3306690738754696e-16
+          },
+          "probabilities": {
+            "max_absolute": 4.440892098500626e-16,
+            "max_scaled": 4.440892098500626e-16
+          }
+        },
+        "bitwise_identity_claimed": false,
+        "original_binary32": {
+          "image": {
+            "max_absolute": 2.1510526237999983e-07,
+            "max_scaled": 2.1510526237999983e-07
+          },
+          "latent": {
+            "max_absolute": 5.191121814074329e-07,
+            "max_scaled": 5.191121814074329e-07
+          },
+          "probabilities": {
+            "max_absolute": 2.9940558354812907e-07,
+            "max_scaled": 2.9940558354812907e-07
+          }
+        },
+        "rows": 1078,
+        "work": {
+          "cell_rhs_evaluations": 0,
+          "phase_forward_calls": 1078,
+          "registered_dense_forward_macs": 6243776,
+          "rk4_cell_substeps": 0,
+          "scalar_channel_evaluations": 0
+        }
+      }
+    }
+  },
+  "source_ref": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+  "train_rows": 1078,
+  "training_row_ids_sha256": "97a526e6d5ce46623589d3f6011e56f9ff39f3678794a16b25d27768baf6b864",
+  "validation_or_test_scoring": false
+}
