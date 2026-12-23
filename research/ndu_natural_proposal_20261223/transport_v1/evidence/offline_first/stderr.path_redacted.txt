@@ -1,0 +1,34 @@
+test_count_update_eval_and_boolean_alias_rejected (__main__.ContractTests.test_count_update_eval_and_boolean_alias_rejected) ... ok
+test_entry_roundtrip_without_execution (__main__.ContractTests.test_entry_roundtrip_without_execution) ... ok
+test_exact_inherited_byte_and_volume_helpers (__main__.ContractTests.test_exact_inherited_byte_and_volume_helpers) ... ok
+test_exact_qualification_mode (__main__.ContractTests.test_exact_qualification_mode) ... ok
+test_incomplete_collection_is_not_admission (__main__.ContractTests.test_incomplete_collection_is_not_admission) ... ok
+test_no_ML_or_provider_import (__main__.ContractTests.test_no_ML_or_provider_import) ... ok
+test_no_environment_or_initial_substitution (__main__.ContractTests.test_no_environment_or_initial_substitution) ... ok
+test_old_contract_and_modes_rejected (__main__.ContractTests.test_old_contract_and_modes_rejected) ... ok
+test_original_receipt_hash_cannot_change (__main__.ContractTests.test_original_receipt_hash_cannot_change) ... ok
+test_private_snapshot_detects_mutation (__main__.ContractTests.test_private_snapshot_detects_mutation) ... ERROR
+test_qualification_cannot_claim_prior_loss_receipt (__main__.ContractTests.test_qualification_cannot_claim_prior_loss_receipt) ... ok
+test_rebound_wrong_source_and_audit_rejected (__main__.ContractTests.test_rebound_wrong_source_and_audit_rejected) ... ok
+test_resource_guard_only_declared_input_expansion (__main__.ContractTests.test_resource_guard_only_declared_input_expansion) ... ok
+test_synthetic_complete_external_admission (__main__.ContractTests.test_synthetic_complete_external_admission) ... ok
+test_training_requires_bounded_exact_receipt (__main__.ContractTests.test_training_requires_bounded_exact_receipt) ... ok
+
+======================================================================
+ERROR: test_private_snapshot_detects_mutation (__main__.ContractTests.test_private_snapshot_detects_mutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<TASK_REPOSITORY>/research/ndu_natural_proposal_20261223/transport_v1/test_transport.py", line 172, in test_private_snapshot_detects_mutation
+    observed = {}; binding.private_input_snapshot(root, c, observed)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<TASK_REPOSITORY>/research/ndu_natural_proposal_20261223/transport_v1/proposal_binding.py", line 164, in private_input_snapshot
+    raw = bank.read(Path(inputs)/row['name'], row['bytes'])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<TASK_REPOSITORY>/research/ndu_natural_proposal_20261223/transport_v1/bank_archive.py", line 74, in read
+    raise ValueError('Bounded private single-link file required')
+ValueError: Bounded private single-link file required
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.022s
+
+FAILED (errors=1)
