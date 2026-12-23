@@ -829,7 +829,8 @@ impl AgentdState {
                 && self.app_server_drain.drained()
                 && running_turns == 0
                 && automation_blockers == 0
-                && generation_blockers == 0,
+                && generation_blockers == 0
+                && self.episodic_import_drain_clear(),
             lifecycle: runtime.lifecycle,
             fenced: runtime.fenced,
         })

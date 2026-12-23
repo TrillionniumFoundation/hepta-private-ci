@@ -285,11 +285,15 @@ fn legacy_writer_fences_after_uncertain_checkpoint_read() {
         Some(&fixture.baseline.operation_id)
     );
     let (another, _) = fixture.pending_request();
+    let replay_now = another.now;
     assert!(matches!(
         fixture.service.publish(another),
         Err(LearningArtifactOwnerServiceError::RecoveryRequired(_))
     ));
     fs::write(checkpoint, original).fixture("restore exact fixture");
+    // The rejected request advanced the service's observed-time floor.
+    // Retry the same operation at that time without changing its signed head.
+    fixture.baseline.now = replay_now;
     assert!(fixture.service.publish(fixture.baseline.clone()).is_ok());
     assert!(fixture.service.recovery_required().is_none());
 }

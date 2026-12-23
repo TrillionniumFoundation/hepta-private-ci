@@ -561,3 +561,47 @@ async fn rehashed_snapshot_cannot_invent_a_writer_generation_absent_from_run_his
         TaskFlowError::Corrupt("cursor writer has no verified run provenance".into())
     );
 }
+
+#[tokio::test]
+async fn revision_preflight_rejects_integer_values_outside_the_storage_bound() {
+    for revision in [-1_i64, 0, 2049] {
+        let fixture = Fixture::new();
+        let (store, owner, _, _) = prepared_store(&fixture).await;
+        store
+            .commit_taskflow_cursor(
+                "step-run", "turn:1", &owner, /*previous*/ None, "original",
+                /*now_ms*/ 21,
+            )
+            .await
+            .expect("initial");
+        let home = AbsolutePathBuf::from_absolute_path(fixture.layout.automation_root())
+            .expect("absolute");
+        let pool = SqliteConfig::from_sqlite_home(home)
+            .open_durable_evidence_pool(store.path())
+            .await
+            .expect("fixture connection");
+        let mut connection = pool.acquire().await.expect("one corruption connection");
+        sqlx::query("DROP TRIGGER taskflow_native_cursors_no_update")
+            .execute(&mut *connection)
+            .await
+            .expect("fixture only");
+        sqlx::query("PRAGMA ignore_check_constraints=ON")
+            .execute(&mut *connection)
+            .await
+            .expect("fixture only");
+        sqlx::query("UPDATE taskflow_native_cursors SET revision = ?")
+            .bind(revision)
+            .execute(&mut *connection)
+            .await
+            .expect("out-of-bound revision");
+        drop(connection);
+        assert_eq!(
+            store
+                .taskflow_cursor("step-run", "turn:1", &owner)
+                .await
+                .expect_err("preflight rejects"),
+            TaskFlowError::Corrupt("cursor history budget".into()),
+            "stored revision {revision}"
+        );
+    }
+}

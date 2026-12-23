@@ -49,13 +49,14 @@ async fn pq_schema_upgrade_preserves_current_ledger_time_floor_and_all_v1_outbox
     );
 
     let (issuer, message) = fixture(/*sequence*/ 7, u64::MAX);
-    let delivery_id = Digest32::of_bytes(b"legacy-v1-delivery");
+    let delivery_id = message.delivery_id();
     let authenticated = message.authenticate(
         &issuer,
         message.claims.scope_digest,
         message.claims.payload_digest,
         /*now_ms*/ 20,
     )?;
+    assert_eq!(delivery_id, authenticated.receipt().envelope_digest);
     sqlx::query(
         "INSERT INTO authbus_outbox (
             delivery_id, issuer_id, key_epoch, message_id, subject_id, scope_digest,

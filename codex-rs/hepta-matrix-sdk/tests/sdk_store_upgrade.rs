@@ -10,6 +10,11 @@ async fn sdk018_derived_cache_migrates_and_reopens() -> Result<(), Box<dyn std::
     {
         let db = Connection::open(&path)?;
         db.execute_batch(include_str!("support/sdk018_event_cache.sql"))?;
+        let version: Vec<u8> =
+            db.query_row("SELECT value FROM kv WHERE key='version'", [], |row| {
+                row.get(/*idx*/ 0)
+            })?;
+        assert_eq!(version, vec![14]);
         assert_eq!(
             db.query_row("SELECT COUNT(*) FROM events", [], |row| row
                 .get::<_, i64>(/*idx*/ 0))?,
@@ -36,7 +41,28 @@ async fn sdk018_derived_cache_migrates_and_reopens() -> Result<(), Box<dyn std::
     let version: Vec<u8> = db.query_row("SELECT value FROM kv WHERE key='version'", [], |row| {
         row.get(/*idx*/ 0)
     })?;
-    assert_eq!(version, vec![18]);
+    // SDK 0.20.1 advances the disposable cache through migrations 19 and 20.
+    assert_eq!(version, vec![20]);
+    assert_eq!(
+        db.query_row(
+            "SELECT COUNT(*) FROM pragma_table_info('events') \
+             WHERE (name='timestamp' AND type='INTEGER') \
+                OR (name='state_key' AND type='BLOB')",
+            [],
+            |row| row.get::<_, i64>(/*idx*/ 0),
+        )?,
+        2
+    );
+    assert_eq!(
+        db.query_row(
+            "SELECT COUNT(*) FROM sqlite_schema \
+             WHERE type='index' AND name IN \
+             ('events_timestamp_idx', 'events_state_key_timestamp_idx')",
+            [],
+            |row| row.get::<_, i64>(/*idx*/ 0),
+        )?,
+        2
+    );
     assert_eq!(
         db.query_row("PRAGMA integrity_check", [], |row| row
             .get::<_, String>(/*idx*/ 0))?,

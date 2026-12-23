@@ -534,8 +534,9 @@ fn policy_v2_keeps_original_role_fold_and_temporal_rejections() {
 
 #[test]
 fn policy_v2_shared_and_paired_original_commitment_bytes_remain_exact() {
-    // Fixed pre-change FDE encoders projected independently from their complete
-    // raw field order. These are codec vectors, not runtime B observations.
+    // Fixed product encodings projected independently from their complete raw
+    // field order. SharedBehavior includes the frozen final-cohort binding;
+    // these are codec vectors, not runtime B observations.
     let original = policy();
     let binding = bindings();
     let shared = super::super::freeze_product_evaluation_plan_v1(
@@ -562,7 +563,7 @@ fn policy_v2_shared_and_paired_original_commitment_bytes_remain_exact() {
             &super::super::product_plan_commitment_bytes(&shared).expect("legacy plan")
         )
         .to_string(),
-        "d4ca86dc405b8f07ae4bc1547372784e42d4044339e659d8f42b495d47a27735"
+        "52abefd33793f658e71b414ccc837d0e8dc02ccaaf676200ffe08998eafa572c"
     );
     assert_eq!(
         Digest32::of_bytes(

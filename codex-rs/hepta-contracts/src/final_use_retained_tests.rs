@@ -221,6 +221,14 @@ fn retained_owner_rejects_an_unsupported_grant_schema_before_authentication() {
     let before = authority.current_external_frontier().unwrap();
     let mut changed = fixture.signed.clone();
     changed.grant.schema_version = 2;
+    // Schema 2 is encodable, but remains invalid for this V1 retained owner.
+    assert!(changed.grant.signing_bytes().is_ok());
+    assert_eq!(
+        authority.verify_retained_use(&changed, &changed.grant.binding, &witness),
+        Err(FinalUseError::InvalidGrant)
+    );
+    // Schema 0 exercises the original unsupported-format rejection checks.
+    changed.grant.schema_version = 0;
     assert_eq!(
         changed.grant.signing_bytes(),
         Err(FinalUseError::InvalidGrant)

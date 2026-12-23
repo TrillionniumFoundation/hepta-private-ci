@@ -82,6 +82,12 @@ impl HeptaEvidenceStore {
             pool.close().await;
             return Err(error);
         }
+        if let Err(error) =
+            verify_migration_ledger(&pool, MigrationLedgerRequirement::Upgradable).await
+        {
+            pool.close().await;
+            return Err(error);
+        }
         if let Err(error) = MIGRATOR.run(&pool).await {
             pool.close().await;
             return Err(classify_migrate_error(error));
@@ -343,7 +349,7 @@ impl HeptaEvidenceStore {
 }
 
 async fn verify_existing_store(pool: &SqlitePool) -> Result<(), EvidenceError> {
-    verify_current_migration_ledger(pool).await?;
+    verify_migration_ledger(pool, MigrationLedgerRequirement::Complete).await?;
     verify_schema_manifest(pool).await?;
     verify_provider_effect_ack_source_schema(pool).await?;
     verify_provider_host_bindings(pool).await?;
@@ -354,7 +360,17 @@ async fn verify_existing_store(pool: &SqlitePool) -> Result<(), EvidenceError> {
     verify_foreign_keys(pool).await
 }
 
-async fn verify_current_migration_ledger(pool: &SqlitePool) -> Result<(), EvidenceError> {
+#[derive(Clone, Copy)]
+enum MigrationLedgerRequirement {
+    Upgradable,
+    Complete,
+}
+
+// Validate applied versions before writes; older stores can omit intermediate migrations.
+async fn verify_migration_ledger(
+    pool: &SqlitePool,
+    requirement: MigrationLedgerRequirement,
+) -> Result<(), EvidenceError> {
     let ledger_count: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM sqlite_schema
          WHERE type = 'table' AND name = '_sqlx_migrations'",
@@ -362,6 +378,9 @@ async fn verify_current_migration_ledger(pool: &SqlitePool) -> Result<(), Eviden
     .fetch_one(pool)
     .await
     .map_err(classify_sqlx_error)?;
+    if ledger_count == 0 && matches!(requirement, MigrationLedgerRequirement::Upgradable) {
+        return Ok(());
+    }
     if ledger_count != 1 {
         return Err(EvidenceError::Corrupt(
             "evidence migration ledger is missing".to_string(),
@@ -375,19 +394,29 @@ async fn verify_current_migration_ledger(pool: &SqlitePool) -> Result<(), Eviden
     .fetch_all(pool)
     .await
     .map_err(classify_sqlx_error)?;
-    if rows.len() != MIGRATOR.migrations.len() {
+    if rows.len() > MIGRATOR.migrations.len()
+        || (matches!(requirement, MigrationLedgerRequirement::Complete)
+            && rows.len() != MIGRATOR.migrations.len())
+    {
         return Err(EvidenceError::Corrupt(
             "evidence migration ledger is incomplete or has unknown entries".to_string(),
         ));
     }
 
-    for (row, migration) in rows.iter().zip(MIGRATOR.migrations.iter()) {
+    let mut migrations = MIGRATOR.migrations.iter();
+    for row in &rows {
         let version: i64 = row.try_get("version").map_err(classify_sqlx_error)?;
+        let migration = migrations
+            .find(|migration| migration.version == version)
+            .ok_or_else(|| {
+                EvidenceError::Corrupt(format!(
+                    "evidence migration ledger entry {version} does not match the current lineage"
+                ))
+            })?;
         let description: String = row.try_get("description").map_err(classify_sqlx_error)?;
         let success: bool = row.try_get("success").map_err(classify_sqlx_error)?;
         let checksum: Vec<u8> = row.try_get("checksum").map_err(classify_sqlx_error)?;
-        if version != migration.version
-            || description != migration.description.as_ref()
+        if description != migration.description.as_ref()
             || !success
             || checksum.as_slice() != migration.checksum.as_ref()
         {

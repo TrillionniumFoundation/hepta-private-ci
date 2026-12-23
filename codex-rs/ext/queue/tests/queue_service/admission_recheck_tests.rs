@@ -7,7 +7,10 @@ async fn admission_recheck_preserves_interruption_and_dispatches_the_durable_hea
     let server = start_mock_server().await;
     let response =
         responses::mount_sse_once(&server, responses::sse_completed("rechecked-queue")).await;
-    let test = test_codex().build_with_auto_env(&server).await?;
+    let test = test_codex()
+        .with_config(|config| config.include_environment_context = false)
+        .build_with_auto_env(&server)
+        .await?;
     let thread_id = test.session_configured.thread_id;
     let store = loaded_thread_queue(&test)?;
     let staged = QueuedItemService::new(

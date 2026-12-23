@@ -154,6 +154,13 @@ async fn attach_runtime_prerequisites(fixture: &RuntimeFixture) {
 #[tokio::test]
 async fn drain_runtime_keeps_control_reconciliation_live_until_terminal_observation() {
     let fixture = runtime_fixture();
+    let automation = AutomationStore::open(&fixture.identity.layout)
+        .await
+        .expect("real automation owner");
+    fixture
+        .state
+        .attach_automation_store(automation)
+        .expect("automation owner attachment");
     attach_runtime_prerequisites(&fixture).await;
     fixture
         .registry

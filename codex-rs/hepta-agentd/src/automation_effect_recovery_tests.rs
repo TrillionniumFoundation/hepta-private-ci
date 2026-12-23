@@ -165,8 +165,7 @@ async fn local_terminal_recovery_preserves_uncertain_history_without_provider_lo
     let terminal = terminal_receipt_from_ack(&ack).expect("terminal provider observation");
     let mut stale_fence = fence.clone();
     stale_fence.fencing_token.push_str("-stale");
-    // Recovery appends immutable provider evidence before fenced projection.
-    // Lose the projection fence at this boundary instead of changing SQLite rows.
+    // An invalid immutable fence must reject recovery before it appends evidence.
     assert!(matches!(
         fixture
             .store
@@ -181,6 +180,74 @@ async fn local_terminal_recovery_preserves_uncertain_history_without_provider_lo
             .await,
         Err(AuthorizedEffectError::TaskFlow(TaskFlowError::StaleFence))
     ));
+    let fault_pool = sqlx::sqlite::SqlitePoolOptions::new()
+        .max_connections(/*max*/ 1)
+        .connect_with(sqlx::sqlite::SqliteConnectOptions::new().filename(fixture.store.path()))
+        .await
+        .expect("open projection fault fixture");
+    let reconciliation_query =
+        "SELECT observation, evidence_digest FROM taskflow_effect_dispatch_reconciliations
+         WHERE owner_agent_id = ? AND run_id = ? AND step_id = ? AND attempt = ?";
+    let rejected_observation: Option<(String, String)> = sqlx::query_as(reconciliation_query)
+        .bind(fixture.store.owner_agent_id().as_str())
+        .bind(&intent.run_id)
+        .bind(&intent.step_id)
+        .bind(i64::from(intent.attempt))
+        .fetch_optional(&fault_pool)
+        .await
+        .expect("read evidence after rejected recovery");
+    assert_eq!(rejected_observation, None);
+
+    // Keep every ledger row and immutable guard intact. Reject only the terminal
+    // step projection after the real recovery API has committed provider evidence.
+    sqlx::query(
+        "CREATE TRIGGER fixture_reject_terminal_projection
+         BEFORE INSERT ON taskflow_step_outbox
+         WHEN NEW.event_kind = 'reconciled'
+         BEGIN
+             SELECT RAISE(ABORT, 'fixture terminal projection unavailable');
+         END",
+    )
+    .execute(&fault_pool)
+    .await
+    .expect("install terminal projection fault");
+    let projection = fixture
+        .store
+        .recover_authorized_taskflow_effect(
+            &intent.run_id,
+            &intent.step_id,
+            intent.attempt,
+            &fence,
+            AuthorizedEffectRecovery::Observed(terminal.clone()),
+            now_ms + 6,
+        )
+        .await;
+    let durable_terminal = sqlx::query_as::<_, (String, String)>(reconciliation_query)
+        .bind(fixture.store.owner_agent_id().as_str())
+        .bind(&intent.run_id)
+        .bind(&intent.step_id)
+        .bind(i64::from(intent.attempt))
+        .fetch_one(&fault_pool)
+        .await;
+    // Remove the injected fault and close its connection before checking either
+    // result, including an unexpected recovery or evidence-read error.
+    let removed_fault = sqlx::query("DROP TRIGGER fixture_reject_terminal_projection")
+        .execute(&fault_pool)
+        .await;
+    fault_pool.close().await;
+    removed_fault.expect("remove terminal projection fault");
+    assert!(matches!(
+        projection,
+        Err(AuthorizedEffectError::TaskFlow(TaskFlowError::Unavailable))
+    ));
+    assert_eq!(
+        durable_terminal.expect("provider evidence survived failed projection"),
+        (
+            "succeeded".to_string(),
+            terminal.receipt_digest.as_str().to_string()
+        )
+    );
+
     assert_eq!(
         fixture
             .store

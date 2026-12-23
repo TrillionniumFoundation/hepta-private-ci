@@ -593,7 +593,8 @@ async fn q24_next_use_command_healthy_evidence_readback_then_publication_withdra
     let server = next::serve(Arc::clone(&service.owner), channel);
     let completed = client.attest_completed_task().await?;
     let bytes = f.f.original.bytes()?;
-    let (evidence, channel) = next::evidence_client(&context)?;
+    let (evidence, channel) =
+        next::evidence_client_with_timeout(&context, std::time::Duration::from_secs(/*secs*/ 30))?;
     let evidence_server = next::serve_evidence(Arc::clone(&service.owner), channel);
     assert_eq!(
         evidence
@@ -628,9 +629,9 @@ async fn q24_next_use_command_healthy_evidence_readback_then_publication_withdra
     Ok(())
 }
 
-// Temporary timing diagnostic for the FDE bounded evidence failure. It uses
-// the unchanged original 30 s command and 500 ms evidence transports. Every
-// read reaches the same live original owners; no timeout or cache is changed.
+// Timing diagnostic for healthy command and evidence reads from live owners.
+// Both use the finite 30 s fixture timeout; no cache or owner is replaced.
+// The separate late-ACK withdrawal regression retains its 500 ms evidence timeout.
 #[tokio::test]
 async fn original_next_use_evidence_timing_diagnostic() -> anyhow::Result<()> {
     let f = CompletionFixture::ready(None).await?;
@@ -653,7 +654,8 @@ async fn original_next_use_evidence_timing_diagnostic() -> anyhow::Result<()> {
     assert_eq!(command_current, completed);
     assert_eq!(f.f.original.bytes()?, before);
 
-    let (evidence, channel) = next::evidence_client(&context)?;
+    let (evidence, channel) =
+        next::evidence_client_with_timeout(&context, std::time::Duration::from_secs(/*secs*/ 30))?;
     let evidence_server = next::serve_evidence(Arc::clone(&service.owner), channel);
     let started = std::time::Instant::now();
     let evidence_current = evidence

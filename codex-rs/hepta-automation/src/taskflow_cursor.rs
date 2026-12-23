@@ -217,7 +217,7 @@ async fn load_history(
     // Bound allocation even if an externally modified database bypassed the
     // API's per-entry and aggregate limits.
     let (count, bytes, malformed): (i64, i64, i64) = sqlx::query_as(
-        "SELECT COUNT(*), COALESCE(SUM(length(CAST(encoded AS BLOB))), 0), COALESCE(MAX(CASE WHEN typeof(revision) != 'integer' OR typeof(encoded) != 'blob' OR length(CAST(encoded AS BLOB)) NOT BETWEEN 1 AND 4194304 OR typeof(previous_digest) != 'text' OR typeof(evidence_digest) != 'text' OR length(CAST(previous_digest AS BLOB)) != 64 OR length(CAST(evidence_digest AS BLOB)) != 64 THEN 1 ELSE 0 END), 0) FROM taskflow_native_cursors WHERE owner_agent_id = ? AND run_id = ? AND turn_key = ?",
+        "SELECT COUNT(*), COALESCE(SUM(length(CAST(encoded AS BLOB))), 0), COALESCE(MAX(CASE WHEN typeof(revision) != 'integer' OR revision NOT BETWEEN 1 AND 2048 OR typeof(encoded) != 'blob' OR length(CAST(encoded AS BLOB)) NOT BETWEEN 1 AND 4194304 OR typeof(previous_digest) != 'text' OR typeof(evidence_digest) != 'text' OR length(CAST(previous_digest AS BLOB)) != 64 OR length(CAST(evidence_digest AS BLOB)) != 64 THEN 1 ELSE 0 END), 0) FROM taskflow_native_cursors WHERE owner_agent_id = ? AND run_id = ? AND turn_key = ?",
     ).bind(fence.owner_agent_id.as_str()).bind(run_id).bind(turn_key)
         .fetch_one(&mut **tx).await.map_err(unavailable)?;
     if malformed != 0

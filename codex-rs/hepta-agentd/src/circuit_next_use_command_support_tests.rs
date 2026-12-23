@@ -117,6 +117,14 @@ pub(crate) fn recover_client(
 pub(crate) fn evidence_client(
     context: &OriginalCircuitNextUseCommandContextV1,
 ) -> anyhow::Result<(LearningIterationEvidenceClientV1, HostAuthorityPeerChannel)> {
+    evidence_client_with_timeout(context, Duration::from_millis(/*millis*/ 500))
+}
+
+// Healthy full readbacks can use the command fixture's finite transport budget.
+pub(crate) fn evidence_client_with_timeout(
+    context: &OriginalCircuitNextUseCommandContextV1,
+    timeout: Duration,
+) -> anyhow::Result<(LearningIterationEvidenceClientV1, HostAuthorityPeerChannel)> {
     let (stream, server) = UnixStream::pair()?;
     // SAFETY: the public custody constructors still refuse this same process.
     let uid = unsafe { libc::geteuid() };
@@ -124,7 +132,7 @@ pub(crate) fn evidence_client(
         stream,
         identity()?,
         pidfd()?,
-        Duration::from_millis(500),
+        timeout,
         Duration::from_secs(300),
         uid,
     )?;
@@ -139,7 +147,7 @@ pub(crate) fn evidence_client(
             actor_id: context.selection.owners.next_use_observer.clone(),
             verifier: context.verifier.clone(),
         },
-        channel(server, Duration::from_millis(500))?,
+        channel(server, timeout)?,
     ))
 }
 
