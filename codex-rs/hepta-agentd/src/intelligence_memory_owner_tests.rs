@@ -27,16 +27,30 @@ pub(super) fn retain_memory_fixture_for_canonical_request(
     let ndu = inputs.neural_tick.ndu_digest;
     let (mut files, mut owner) = ModelFixture::create(request, CalibrationFixture::InDomain);
     let tick = files.input(request, ndu, /*sequence*/ 1, Digest32::ZERO);
-    let output = owner.tick_for_canonical(request, tick).expect("real original MemoryCell tick");
-    let inputs = memory_inputs(inputs, owner.canonical_source(), output.tick.checkpoint_after);
+    let output = owner
+        .tick_for_canonical(request, tick)
+        .expect("real original MemoryCell tick");
+    let inputs = memory_inputs(
+        inputs,
+        owner.canonical_source(),
+        output.tick.checkpoint_after,
+    );
     struct RetainedFixture {
         _owner: AgentdMemoryNeuronOwnerV1<support::WitnessProbe>,
         files: ModelFixture,
     }
     impl Drop for RetainedFixture {
-        fn drop(&mut self) { self.files.close_probes(); }
+        fn drop(&mut self) {
+            self.files.close_probes();
+        }
     }
-    (inputs, Box::new(RetainedFixture { _owner: owner, files }))
+    (
+        inputs,
+        Box::new(RetainedFixture {
+            _owner: owner,
+            files,
+        }),
+    )
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]

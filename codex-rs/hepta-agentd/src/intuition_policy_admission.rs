@@ -24,7 +24,9 @@ pub(crate) struct CanonicalIntuitionAdmissionV2 {
 impl CanonicalIntuitionAdmissionV2 {
     pub(crate) fn disposition(&self) -> &'static str {
         match &self.outcome {
-            AgentdIntelligenceAdmittedOutcomeV1::Ready { .. } if self.memory_turn.is_some() => "canonical_memory_turn_admitted",
+            AgentdIntelligenceAdmittedOutcomeV1::Ready { .. } if self.memory_turn.is_some() => {
+                "canonical_memory_turn_admitted"
+            }
             AgentdIntelligenceAdmittedOutcomeV1::Ready { .. } => "canonical_ready",
             AgentdIntelligenceAdmittedOutcomeV1::Abstained => "canonical_abstained",
             AgentdIntelligenceAdmittedOutcomeV1::SlowPath => "canonical_slow_path",
@@ -39,14 +41,22 @@ impl CanonicalIntuitionAdmissionV2 {
         self.binding_digest
     }
 
-    pub(crate) fn ready(&self) -> Option<(&crate::PreparedAgentdIntelligenceRunV1, &crate::RunReceipt)> {
+    pub(crate) fn ready(
+        &self,
+    ) -> Option<(&crate::PreparedAgentdIntelligenceRunV1, &crate::RunReceipt)> {
         match &self.outcome {
-            AgentdIntelligenceAdmittedOutcomeV1::Ready { prepared, run_receipt } => Some((prepared, run_receipt)),
+            AgentdIntelligenceAdmittedOutcomeV1::Ready {
+                prepared,
+                run_receipt,
+            } => Some((prepared, run_receipt)),
             _ => None,
         }
     }
 
-    pub(crate) fn retain_memory_turn_admission(&mut self, turn: Option<crate::state::MemoryTurnAdmission>) {
+    pub(crate) fn retain_memory_turn_admission(
+        &mut self,
+        turn: Option<crate::state::MemoryTurnAdmission>,
+    ) {
         self.memory_turn = turn;
     }
 
@@ -57,8 +67,10 @@ impl CanonicalIntuitionAdmissionV2 {
     pub(crate) fn retain_post_policy_failure(&self, source: AgentdError) -> AgentdError {
         match &self.policy_receipt {
             Some(receipt) => AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy {
-                receipt: receipt.clone(), source: Box::new(source),
-            }.into(),
+                receipt: receipt.clone(),
+                source: Box::new(source),
+            }
+            .into(),
             None => source,
         }
     }

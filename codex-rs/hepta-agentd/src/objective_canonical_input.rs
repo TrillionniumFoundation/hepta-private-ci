@@ -39,9 +39,11 @@ impl AgentdPublishedObjectiveInputV1<'_> {
     pub(crate) fn original_memory_owner(
         &self,
     ) -> Result<std::sync::Weak<crate::AgentdState>, crate::AgentdError> {
-        self.memory_owner.cloned().ok_or_else(|| crate::AgentdError::Protocol(
-            "original Objective control owner is unavailable".to_owned(),
-        ))
+        self.memory_owner.cloned().ok_or_else(|| {
+            crate::AgentdError::Protocol(
+                "original Objective control owner is unavailable".to_owned(),
+            )
+        })
     }
 
     pub(crate) fn to_owned_work(&self) -> super::AgentdPublishedObjectiveWorkV1 {
@@ -63,7 +65,9 @@ impl AgentdPublishedObjectiveInputV1<'_> {
         &self,
     ) -> Result<crate::AgentdInitialMemorySourceV1, crate::AgentdError> {
         let owner = self.memory_owner.cloned().ok_or_else(|| {
-            crate::AgentdError::Protocol("original Objective control owner is unavailable".to_string())
+            crate::AgentdError::Protocol(
+                "original Objective control owner is unavailable".to_string(),
+            )
         })?;
         crate::AgentdInitialMemorySourceV1::from_publication(owner, self.record, self.publication)
     }
@@ -157,7 +161,12 @@ impl AgentdPublishedObjectiveInputV1<'_> {
         model: String,
     ) -> Result<crate::AgentdCurrentPromptContextV1, AgentdPromptPipelineError> {
         prompt.with_original_memory_turn(
-            self.prompt_owner, self.record, self.publication, input, provider_id, model,
+            self.prompt_owner,
+            self.record,
+            self.publication,
+            input,
+            provider_id,
+            model,
         )
     }
 
@@ -182,9 +191,13 @@ impl AgentdPublishedObjectiveInputV1<'_> {
             ));
         }
         let observed = self.prompt_owner.compile_current_text_context(
-            portfolio, exercise, compilation, tokenizer,
+            portfolio,
+            exercise,
+            compilation,
+            tokenizer,
         )?;
-        self.prompt_owner.canonical_context_source(request, observed)
+        self.prompt_owner
+            .canonical_context_source(request, observed)
     }
 
     pub(crate) fn require_memory_turn_prompt(

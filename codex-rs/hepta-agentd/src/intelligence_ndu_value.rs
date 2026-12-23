@@ -53,18 +53,31 @@ impl AgentdCurrentNduEvaluationV1 {
     ) -> Result<AgentdNduCandidateValueV1<'_>, AgentdNduOwnerErrorV1> {
         self.revalidate()?;
         let receipt = &self.current.receipt().base;
-        if receipt.rejected_candidates.iter().any(|item| &item.candidate_id == candidate_id) {
+        if receipt
+            .rejected_candidates
+            .iter()
+            .any(|item| &item.candidate_id == candidate_id)
+        {
             return Err(AgentdNduOwnerErrorV1::CandidateRejected);
         }
-        if !receipt.evaluated_candidates.iter().any(|item| &item.candidate_id == candidate_id) {
+        if !receipt
+            .evaluated_candidates
+            .iter()
+            .any(|item| &item.candidate_id == candidate_id)
+        {
             return Err(AgentdNduOwnerErrorV1::CandidateMissing);
         }
-        let candidate = receipt.pareto_frontier.iter()
+        let candidate = receipt
+            .pareto_frontier
+            .iter()
             .find(|item| &item.candidate_id == candidate_id)
             .ok_or(AgentdNduOwnerErrorV1::ScalarScoreMissing)?;
         exact_unit_value(candidate)?;
         self.revalidate()?;
-        Ok(AgentdNduCandidateValueV1 { evaluation: self, candidate })
+        Ok(AgentdNduCandidateValueV1 {
+            evaluation: self,
+            candidate,
+        })
     }
 }
 
@@ -107,7 +120,9 @@ impl AgentdNduCandidateValueV1<'_> {
 }
 
 fn exact_unit_value(candidate: &CandidateUtility) -> Result<FixedQ32, AgentdNduOwnerErrorV1> {
-    let value = candidate.scalar_score.ok_or(AgentdNduOwnerErrorV1::ScalarScoreMissing)?;
+    let value = candidate
+        .scalar_score
+        .ok_or(AgentdNduOwnerErrorV1::ScalarScoreMissing)?;
     if !(FixedQ32::ZERO..=FixedQ32::ONE).contains(&value) {
         return Err(AgentdNduOwnerErrorV1::ScalarScoreOutOfRange);
     }

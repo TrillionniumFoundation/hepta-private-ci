@@ -201,18 +201,21 @@ fn intuition_policy_admission_explicit_compatibility_does_not_fabricate_a_receip
 fn intuition_policy_admission_failure_after_final_binding_retains_original_receipt() {
     let expected = slow_path_receipt();
     let admitted = finish_canonical_admission(
-        Ok(AgentdIntelligenceAdmittedOutcomeV1::SlowPath), Some(expected.clone()),
-    ).expect("complete authenticated policy envelope binding fixture");
+        Ok(AgentdIntelligenceAdmittedOutcomeV1::SlowPath),
+        Some(expected.clone()),
+    )
+    .expect("complete authenticated policy envelope binding fixture");
     // This tests the shared error envelope only; a slow-path result does not
     // enter the physical Ready caller or establish a production permission.
-    let error = admitted.retain_post_policy_failure(
-        AgentdError::Protocol("actual downstream submission outcome unavailable".to_owned()),
-    );
+    let error = admitted.retain_post_policy_failure(AgentdError::Protocol(
+        "actual downstream submission outcome unavailable".to_owned(),
+    ));
     let AgentdError::IntuitionPolicy(service) = error else {
         panic!("lost acknowledged policy envelope after final admission");
     };
     assert_eq!(service.acknowledged_policy_receipt(), Some(&expected));
-    let AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy { receipt, source } = *service else {
+    let AgentdIntuitionServiceErrorV1::AdmissionFailedAfterPolicy { receipt, source } = *service
+    else {
         panic!("lost post-policy error classification");
     };
     assert_eq!(receipt, expected);

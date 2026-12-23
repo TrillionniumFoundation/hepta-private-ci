@@ -20,13 +20,13 @@ use super::AgentdState;
 #[path = "objective_memory_context.rs"]
 mod context;
 pub use context::AgentdCompiledMemoryContextV1;
+pub use context::AgentdMemoryContextAdmissionV1;
+pub use context::AgentdMemoryContextRevalidationV1;
 pub use context::AgentdMemoryPhysicalAdaptersV1;
 pub use context::AgentdMemoryPhysicalEvidenceV1;
 pub use context::AgentdMemoryPhysicalInputV1;
 pub use context::AgentdMemoryPhysicalMaterialsV1;
 pub use context::AgentdMemoryPhysicalScopeV1;
-pub use context::AgentdMemoryContextAdmissionV1;
-pub use context::AgentdMemoryContextRevalidationV1;
 pub use context::AgentdSerializedMemoryContextV1;
 
 #[path = "objective_memory_rank_predictions.rs"]
@@ -102,14 +102,23 @@ impl AgentdInitialMemorySourceV1 {
             .as_ref()
             != Some(&self.expected)
         {
-            return Err(unavailable("the original signed publication was withdrawn or changed"));
+            return Err(unavailable(
+                "the original signed publication was withdrawn or changed",
+            ));
         }
         let now = state.require_current_run_start(self.expected.record())?;
-        let deadline = self.expected.record().admission.deadline_unix_micros
-            .checked_add(999).map(|value| value / 1_000)
+        let deadline = self
+            .expected
+            .record()
+            .admission
+            .deadline_unix_micros
+            .checked_add(999)
+            .map(|value| value / 1_000)
             .ok_or_else(|| unavailable("the original signed Objective deadline overflowed"))?;
         if deadline <= now {
-            return Err(unavailable("the original signed Objective deadline elapsed"));
+            return Err(unavailable(
+                "the original signed Objective deadline elapsed",
+            ));
         }
         Ok(())
     }
@@ -151,7 +160,11 @@ impl AgentdInitialMemorySourceV1 {
             AgentdPayload::Error { code, message } => {
                 return Err(unavailable(&format!("{code}: {message}")));
             }
-            _ => return Err(unavailable("the original candidate route returned another payload")),
+            _ => {
+                return Err(unavailable(
+                    "the original candidate route returned another payload",
+                ));
+            }
         };
         // The public wire value is accepted only from this invocation of the
         // actual owner; no deserializer or public observation factory exists.
@@ -164,7 +177,9 @@ impl AgentdInitialMemorySourceV1 {
             || candidates.input.publication_chain_digest != self.expected.chain_digest().to_string()
             || candidates.input.observation_digest != self.expected.observation_digest().to_string()
         {
-            return Err(unavailable("the original candidate response changed publication"));
+            return Err(unavailable(
+                "the original candidate response changed publication",
+            ));
         }
         Ok(AgentdOwnedMemoryCandidatesV1 {
             source: self.clone(),
