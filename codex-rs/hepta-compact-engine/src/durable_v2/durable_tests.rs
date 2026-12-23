@@ -343,11 +343,17 @@ async fn cold_reopen_rejects_a_corrupt_payload_after_valid_cursor_pages() {
     // Simulate on-disk corruption while the production store is closed.
     // Reopen reinstalls this trigger; the encoded length still satisfies SQL's
     // range constraint, so the original payload verifier must reject it.
-    let tamper = sqlx::sqlite::SqlitePoolOptions::new()
-        .max_connections(1)
-        .connect(&url)
-        .await
-        .expect("open closed fixture for corruption");
+    let tamper = codex_state::SqliteConfig::open_existing_lazy_durable_evidence_url(
+        &url,
+        sqlx::sqlite::SqlitePoolOptions::new().max_connections(1),
+    )
+    .expect("configure existing corruption fixture");
+    drop(
+        tamper
+            .acquire()
+            .await
+            .expect("open closed fixture for corruption"),
+    );
     sqlx::query("DROP TRIGGER compaction_payloads_no_update")
         .execute(&tamper)
         .await
@@ -374,11 +380,16 @@ async fn cold_reopen_rejects_a_corrupt_payload_after_valid_cursor_pages() {
 
 #[tokio::test]
 async fn payload_verifier_rejects_duplicate_keys_without_a_primary_key() {
-    let pool = sqlx::sqlite::SqlitePoolOptions::new()
-        .max_connections(1)
-        .connect("sqlite::memory:")
-        .await
-        .expect("single-connection damaged-schema fixture");
+    let pool = codex_state::SqliteConfig::open_existing_lazy_durable_evidence_url(
+        "sqlite::memory:",
+        sqlx::sqlite::SqlitePoolOptions::new().max_connections(1),
+    )
+    .expect("configure in-memory damaged-schema fixture");
+    drop(
+        pool.acquire()
+            .await
+            .expect("single-connection damaged-schema fixture"),
+    );
     sqlx::query(
         "CREATE TABLE compaction_payloads (
             owner_id TEXT NOT NULL,

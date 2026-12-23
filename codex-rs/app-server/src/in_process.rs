@@ -276,7 +276,7 @@ impl InProcessClientSender {
 pub struct InProcessClientHandle {
     client: InProcessClientSender,
     event_rx: mpsc::Receiver<InProcessServerEvent>,
-    runtime_handle: tokio::task::JoinHandle<()>,
+    runtime_handle: tokio::task::JoinHandle<IoResult<()>>,
     #[cfg(test)]
     _test_codex_home: Option<tempfile::TempDir>,
 }
@@ -348,11 +348,17 @@ impl InProcessClientHandle {
             let _ = timeout(SHUTDOWN_ACK_TIMEOUT, done_rx).await;
         }
 
-        if let Err(_elapsed) = timeout(SHUTDOWN_TIMEOUT, &mut runtime_handle).await {
-            runtime_handle.abort();
-            let _ = runtime_handle.await;
+        match timeout(SHUTDOWN_TIMEOUT, &mut runtime_handle).await {
+            Ok(result) => result.map_err(IoError::other)?,
+            Err(_elapsed) => {
+                runtime_handle.abort();
+                let _ = runtime_handle.await;
+                Err(IoError::new(
+                    ErrorKind::TimedOut,
+                    "in-process app-server runtime did not finish shutdown",
+                ))
+            }
         }
-        Ok(())
     }
 
     pub fn sender(&self) -> InProcessClientSender {
@@ -570,14 +576,14 @@ async fn start_uninitialized_with_objective_route(
                     lease
                 }
                 Err(error) => {
+                    let detail = format!("{}: {}", error.reason_code(), error.detail());
                     if let Some(ready) = objective_ready_tx {
-                        let _ =
-                            ready.send(Err(format!("{}: {}", error.reason_code(), error.detail())));
+                        let _ = ready.send(Err(detail.clone()));
                     }
                     processor.clear_runtime_references();
                     processor.drain_background_tasks().await;
                     processor.shutdown_threads().await;
-                    return;
+                    return Err(IoError::other(detail));
                 }
             };
             let mut thread_created_rx = processor.thread_created_receiver();
@@ -655,9 +661,12 @@ async fn start_uninitialized_with_objective_route(
             processor
                 .connection_closed(IN_PROCESS_CONNECTION_ID, &session)
                 .await;
-            processor.clear_all_thread_listeners().await;
+            let listener_result = processor.clear_all_thread_listeners().await;
             processor.drain_background_tasks().await;
             processor.shutdown_threads().await;
+            listener_result.map_err(|error| {
+                IoError::other(format!("thread listener shutdown drain failed: {error}"))
+            })
         });
         let mut pending_request_responses =
             HashMap::<RequestId, oneshot::Sender<PendingClientRequestResponse>>::new();
@@ -851,10 +860,18 @@ async fn start_uninitialized_with_objective_route(
             )));
         }
 
-        if let Err(_elapsed) = timeout(SHUTDOWN_TIMEOUT, &mut processor_handle).await {
-            processor_handle.abort();
-            let _ = processor_handle.await;
-        }
+        let processor_result = match timeout(SHUTDOWN_TIMEOUT, &mut processor_handle).await {
+            Ok(Ok(result)) => result,
+            Ok(Err(error)) => Err(IoError::other(error)),
+            Err(_elapsed) => {
+                processor_handle.abort();
+                let _ = processor_handle.await;
+                Err(IoError::new(
+                    ErrorKind::TimedOut,
+                    "in-process app-server processor did not finish shutdown",
+                ))
+            }
+        };
         let _ = outbound_shutdown_tx.send(());
         if let Err(_elapsed) = timeout(SHUTDOWN_TIMEOUT, &mut outbound_handle).await {
             outbound_handle.abort();
@@ -863,9 +880,12 @@ async fn start_uninitialized_with_objective_route(
 
         analytics_events_flush_client.flush().await;
 
-        if let Some(done_tx) = shutdown_ack {
+        if processor_result.is_ok()
+            && let Some(done_tx) = shutdown_ack
+        {
             let _ = done_tx.send(());
         }
+        processor_result
     });
 
     let client = InProcessClientHandle {
@@ -1110,6 +1130,7 @@ mod tests {
             tokio::time::sleep(SHUTDOWN_TIMEOUT + SHUTDOWN_TIMEOUT + Duration::from_secs(24)).await;
             runtime_completed.store(true, Ordering::Release);
             let _ = done_tx.send(());
+            Ok(())
         });
         let client = InProcessClientHandle {
             client: InProcessClientSender { client_tx },

@@ -52,7 +52,6 @@ pub(super) struct Runtime {
     outgoing: mpsc::Receiver<OutgoingEnvelope>,
     session: Arc<ConnectionSessionState>,
     initialized: Arc<AtomicBool>,
-    thread_created: tokio::sync::broadcast::Receiver<ThreadId>,
 }
 
 impl Runtime {
@@ -149,7 +148,6 @@ hepta_cognitive_write = false
             external_session_observation: None,
             hepta,
         }));
-        let thread_created = processor.thread_created_receiver();
         let mut result = Self {
             _home: home,
             cwd,
@@ -159,7 +157,6 @@ hepta_cognitive_write = false
             outgoing,
             session: Arc::new(ConnectionSessionState::new()),
             initialized: Arc::new(AtomicBool::new(false)),
-            thread_created,
         };
         result
             .request(ClientRequest::Initialize {
@@ -244,11 +241,20 @@ hepta_cognitive_write = false
             .await?;
         let response: ThreadStartResponse = serde_json::from_value(response)?;
         let thread = ThreadId::from_string(&response.thread.id)?;
-        let created = timeout(Duration::from_secs(10), self.thread_created.recv()).await??;
-        assert_eq!(created, thread);
-        self.processor
-            .try_attach_thread_listener(created, vec![ConnectionId(0)])
-            .await;
+        // Explicit thread/start attaches the original listener before replying
+        // and then emits ThreadStarted. The ThreadManager creation broadcast is
+        // for agent-created threads and is not emitted by this request path.
+        let started = timeout(Duration::from_secs(10), async {
+            loop {
+                if let OutgoingMessage::AppServerNotification(envelope) = self.message().await?
+                    && let ServerNotification::ThreadStarted(started) = envelope.notification
+                {
+                    return Ok::<_, anyhow::Error>(started.thread.id);
+                }
+            }
+        })
+        .await??;
+        assert_eq!(started, response.thread.id);
         Ok(thread)
     }
 
@@ -270,8 +276,9 @@ hepta_cognitive_write = false
         self.processor
             .connection_closed(ConnectionId(0), &self.session)
             .await;
-        self.processor.clear_all_thread_listeners().await;
+        let listener_result = self.processor.clear_all_thread_listeners().await;
         self.processor.drain_background_tasks().await;
         self.processor.shutdown_threads().await;
+        listener_result.expect("thread listener shutdown drain completed");
     }
 }

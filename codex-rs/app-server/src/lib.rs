@@ -1506,7 +1506,7 @@ pub async fn run_main_with_transport_options(
                 }
             };
 
-            if !shutdown_state.forced() {
+            let listener_result = if !shutdown_state.forced() {
                 processor.clear_runtime_references();
                 processor.cancel_active_login().await;
                 futures::future::join_all(connections.iter().map(
@@ -1518,12 +1518,14 @@ pub async fn run_main_with_transport_options(
                 connection_cleanup_tasks.drain().await;
                 // Disconnecting a client leaves its thread listener alive.
                 // Release those listeners and their retained host owners.
-                processor.clear_all_thread_listeners().await;
+                let listener_result = processor.clear_all_thread_listeners().await;
                 processor.drain_background_tasks().await;
                 processor.shutdown_threads().await;
+                listener_result
             } else {
                 connection_cleanup_tasks.abort();
-            }
+                Ok(())
+            };
             info!(
                 exit_reason,
                 remaining_connection_count = connections.len(),
@@ -1535,16 +1537,20 @@ pub async fn run_main_with_transport_options(
             drop(processor);
             if exit_reason == "shutdown_requested"
                 && !shutdown_state.forced()
+                && listener_result.is_ok()
                 && let Some(handle) = graceful_drain.as_ref()
             {
                 handle.mark_drained();
             }
+            listener_result.map_err(|error| {
+                std::io::Error::other(format!("thread listener shutdown drain failed: {error}"))
+            })
         }
     };
 
     drop(transport_event_tx);
 
-    processor_future.await;
+    let processor_result = processor_future.await;
     let _ = outbound_handle.await;
 
     transport_shutdown_token.cancel();
@@ -1553,7 +1559,7 @@ pub async fn run_main_with_transport_options(
         let _ = handle.await;
     }
 
-    Ok(())
+    processor_result
 }
 
 fn validate_hepta_local_lifecycle_runtime_options(

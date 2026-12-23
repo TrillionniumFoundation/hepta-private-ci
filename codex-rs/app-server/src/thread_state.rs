@@ -474,16 +474,24 @@ impl ThreadStateManager {
         }
     }
 
+    fn listener_task_registry(&self) -> std::sync::MutexGuard<'_, ListenerTasks> {
+        self.listener_tasks.lock().unwrap_or_else(|poisoned| {
+            let mut listeners = poisoned.into_inner();
+            // Keep the existing joins available to teardown, but do not admit
+            // another task after an interrupted registry mutation.
+            listeners.registration_closed = true;
+            error!("thread listener registry was poisoned; registration is closed");
+            listeners
+        })
+    }
+
     /// Registers a listener or its unload continuation under the shutdown barrier.
     /// A rejected future is dropped without polling once teardown has started.
     pub(crate) fn spawn_listener_task(
         &self,
         task: impl Future<Output = ()> + Send + 'static,
     ) -> bool {
-        let mut listeners = self
-            .listener_tasks
-            .lock()
-            .expect("listener task registry poisoned");
+        let mut listeners = self.listener_task_registry();
         if listeners.registration_closed {
             return false;
         }
@@ -492,12 +500,9 @@ impl ThreadStateManager {
         true
     }
 
-    pub(crate) async fn clear_all_listeners(&self) {
+    pub(crate) async fn clear_all_listeners(&self) -> Result<(), watch::error::RecvError> {
         let mut shutdown_complete = {
-            let mut listeners = self
-                .listener_tasks
-                .lock()
-                .expect("listener task registry poisoned");
+            let mut listeners = self.listener_task_registry();
             if let Some(shutdown_complete) = &listeners.shutdown_complete {
                 shutdown_complete.clone()
             } else {
@@ -551,11 +556,9 @@ impl ThreadStateManager {
         };
 
         while !*shutdown_complete.borrow_and_update() {
-            shutdown_complete
-                .changed()
-                .await
-                .expect("listener shutdown drain stopped before joining its tasks");
+            shutdown_complete.changed().await?;
         }
+        Ok(())
     }
 
     pub(crate) async fn unsubscribe_connection_from_thread(

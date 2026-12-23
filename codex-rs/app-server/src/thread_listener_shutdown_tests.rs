@@ -55,7 +55,8 @@ async fn shutdown_joins_a_listener_waiting_with_thread_state_locked() {
         manager.clear_all_listeners(),
     )
     .await
-    .expect("shutdown releases the handler lock and joins its task");
+    .expect("shutdown releases the handler lock and joins its task")
+    .expect("the listener drain completed successfully");
 
     assert_eq!(cancel_rx.try_recv(), Ok(()));
     assert!(owner_after_drop.upgrade().is_none());
@@ -89,12 +90,30 @@ async fn shutdown_joins_listener_tasks_after_their_thread_entry_is_removed() {
     assert!(manager.state.lock().await.threads.is_empty());
     assert!(owner_after_drop.upgrade().is_some());
 
+    // An interrupted registry mutation must close admission while preserving
+    // the original task handles for the same shutdown drain.
+    let registry = Arc::clone(&manager.listener_tasks);
+    assert!(
+        std::panic::catch_unwind(move || {
+            let _guard = registry.lock().expect("fixture owns the registry");
+            panic!("interrupt a listener registry mutation");
+        })
+        .is_err()
+    );
+    let (polled_tx, mut polled_rx) = oneshot::channel();
+    assert!(!manager.spawn_listener_task(async move {
+        let _ = polled_tx.send(());
+        pending::<()>().await;
+    }));
+    assert_eq!(polled_rx.try_recv(), Err(TryRecvError::Closed));
+
     tokio::time::timeout(
         Duration::from_secs(/*secs*/ 5),
         manager.clear_all_listeners(),
     )
     .await
-    .expect("removed-thread listeners are still owned and joined");
+    .expect("removed-thread listeners are still owned and joined")
+    .expect("a poisoned registry does not lose its owned joins");
 
     assert!(owner_after_drop.upgrade().is_none());
 }
@@ -102,7 +121,10 @@ async fn shutdown_joins_listener_tasks_after_their_thread_entry_is_removed() {
 #[tokio::test]
 async fn shutdown_rejects_late_listener_registration_without_polling_it() {
     let manager = ThreadStateManager::new();
-    manager.clear_all_listeners().await;
+    manager
+        .clear_all_listeners()
+        .await
+        .expect("initial drain completed");
     let owner = Arc::new(());
     let owner_after_drop = Arc::downgrade(&owner);
     let (polled_tx, mut polled_rx) = oneshot::channel();
@@ -116,7 +138,10 @@ async fn shutdown_rejects_late_listener_registration_without_polling_it() {
 
     assert_eq!(polled_rx.try_recv(), Err(TryRecvError::Closed));
     assert!(owner_after_drop.upgrade().is_none());
-    manager.clear_all_listeners().await;
+    manager
+        .clear_all_listeners()
+        .await
+        .expect("the completed drain remains observable");
 }
 
 #[tokio::test(flavor = "current_thread")]
@@ -141,10 +166,16 @@ async fn shutdown_cancellation_keeps_the_drain_and_later_waiters_join_it() {
         // No other task runs between these polls on this current-thread runtime.
         // The first suspension must already leave the sole drain owning all joins.
         let mut context = Context::from_waker(Waker::noop());
-        assert_eq!(first_waiter.as_mut().poll(&mut context), Poll::Pending);
+        assert!(matches!(
+            first_waiter.as_mut().poll(&mut context),
+            Poll::Pending
+        ));
         drop(first_waiter);
         assert!(owner_after_drop.upgrade().is_some());
-        assert_eq!(second_waiter.as_mut().poll(&mut context), Poll::Pending);
+        assert!(matches!(
+            second_waiter.as_mut().poll(&mut context),
+            Poll::Pending
+        ));
         assert!(owner_after_drop.upgrade().is_some());
     }
 
@@ -153,11 +184,37 @@ async fn shutdown_cancellation_keeps_the_drain_and_later_waiters_join_it() {
         cancel_rx
             .await
             .expect("the drain progresses without a waiter");
-        second_waiter.await;
+        second_waiter.await.expect("the shared drain completed");
     })
     .await
     .expect("a cancelled waiter cannot detach joins or complete a later waiter early");
 
     assert!(owner_after_drop.upgrade().is_none());
-    manager.clear_all_listeners().await;
+    manager
+        .clear_all_listeners()
+        .await
+        .expect("the completed shared drain remains observable");
+
+    // A drain that disappears without its completion value is a persistent
+    // failure for every waiter, not a successful join or a new drain.
+    let stopped_manager = ThreadStateManager::new();
+    let (completion_tx, completion_rx) = tokio::sync::watch::channel(/*init*/ false);
+    {
+        let mut registry = stopped_manager
+            .listener_tasks
+            .lock()
+            .expect("fixture owns the stopped registry");
+        registry.registration_closed = true;
+        registry.shutdown_complete = Some(completion_rx);
+    }
+    drop(completion_tx);
+    for _ in 0..2 {
+        tokio::time::timeout(
+            Duration::from_secs(/*secs*/ 5),
+            stopped_manager.clear_all_listeners(),
+        )
+        .await
+        .expect("a stopped drain reports failure without waiting forever")
+        .expect_err("missing completion cannot acknowledge listener shutdown");
+    }
 }
