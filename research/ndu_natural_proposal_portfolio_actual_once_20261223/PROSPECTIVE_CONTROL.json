@@ -1,0 +1,110 @@
+{
+  "schema": "a16-actual-five-graph-once-prospective-v1",
+  "status": "SOURCE_ONLY: no new adapter or independent actual gate execution yet",
+  "candidate_manifest_sha256": "bb557c6ff97394998647c44324e3f22f744a858cfcba8a8869d33d46ba778b6a",
+  "input_specification_sha256": "5407b1f0b333c60cba1c57fc6bbf31594115e9dea2e49006bab4ed25b0344299",
+  "input_preparation_receipt_sha256": "6a99deb125eeae693058adacac2caa450bb64c7ff6ece0fc4d2766153168d642",
+  "original_science_zip": {
+    "bytes": 47396463,
+    "sha256": "e59ad0d05752501e9519f7cc1b23d8dc2a38e290ae55384a6bc1372bca22100f"
+  },
+  "original_full_a16_audit_pack": {
+    "bytes": 522692,
+    "sha256": "6e77ee8af066140b2a2dfb6d9b3183473dbd8c64ca6798ae8dedd1dbfcf6e6f2",
+    "copied_members": 65,
+    "audit_root_files": 51
+  },
+  "prior_qualification": {
+    "native_job": "1a2a43d3599-d253-14ff9",
+    "original_native_exit_code": 0,
+    "native_status_sha256": "d265e0b3329b7acc66ff3fe5711a7cf92ae564dee4044cfd18d75faf5ef32310",
+    "terminal_sha256": "bc05bd4b781d554d2d86cf4d30ec5cc5579c5b63a0bd1dcc8c9d35133683959d",
+    "archive_sha256": "cb7970ab2c552bea5ccae9a0a242064e2e5a9a0122ab9f8d37baa36eb06489d5",
+    "new_qualification_replay": false
+  },
+  "mode": "capability-train",
+  "ordered_stages": [
+    "initial",
+    "supervised_08",
+    "supervised_32",
+    "joint_01",
+    "joint_02"
+  ],
+  "source_files": 81,
+  "driver_runs_max": 1,
+  "gate_runs_max": 1,
+  "driver_timeout_seconds": 300,
+  "gate_timeout_seconds": 300,
+  "automatic_retry": false,
+  "cleanup_total_seconds_per_child": 10,
+  "kill_attempts_max_per_child": 1,
+  "cleanup_wait_calls_max_per_child": 1,
+  "independent_gate_in_fresh_process": true,
+  "expected": {
+    "complete_driver_files": 139,
+    "graphs": 5,
+    "source_trees": 40,
+    "typed_laws": 40,
+    "source_terminals": 2920,
+    "conditional_source_atoms": 3240,
+    "solver_requests": 10,
+    "per_graph_requests": [
+      "FREE",
+      "hard_failure_0"
+    ],
+    "all_baselines_retained": true,
+    "unselected_milestones_retained": true
+  },
+  "capacities": {
+    "unchanged_driver_bytes": 134217728,
+    "unchanged_driver_files": 192,
+    "unchanged_prefinal_bytes": 125829120,
+    "unchanged_prefinal_attempts": 176,
+    "complete_outer_raw_bytes": 167772160,
+    "complete_outer_files": 512,
+    "complete_outer_zip_bytes": 167772160,
+    "proposed_native_memory_bytes": 1073741824,
+    "proposed_native_timeout_seconds": 900,
+    "proposed_native_cpu_quota_percent": 100,
+    "success_not_guaranteed_by_capacity_arithmetic": true,
+    "unlimited_failure_retention_not_guaranteed": true
+  },
+  "completion": {
+    "source_stage_before_each_import": true,
+    "all_source_and_original_words_and_stats_before_after": true,
+    "all51_original_audit_files_bound": true,
+    "new_driver_and_gate_real_exit0_required": true,
+    "absent_leader_and_process_group_required": true,
+    "live_or_unknown_group": "HOLD; preserve raw prefixes and logs, no complete ZIP.",
+    "complete_current_139_words_match_gate": true,
+    "all_five_graphs_checked_no_selection": true,
+    "archive_fsync_and_full_readback": true,
+    "whole_raw_namespace_reenumerated": true,
+    "finalization_failure_overrides_success": true,
+    "original_native_outer_logs_and_exit_required_separately": true
+  },
+  "scope": {
+    "new_fixed_model_count16_portfolio_arithmetic": true,
+    "new_public_groups_built_at_every_checkpoint": true,
+    "old_checkpoint_selection_changed": false,
+    "old_ML_encoder_phase_decoder_optimizer_or_bank_reexecuted": false,
+    "old_codec_quality_or_interval_science_replayed": false,
+    "original_a16_output_gate_rechecked": true,
+    "original_a16_gate_does_not_replay_neural_model": true,
+    "free_means_no_extra_completion_or_modal_constraints_not_free_compute": true,
+    "terminal_reward": "Original exact G minus complete terminal fee, once.",
+    "general_recursive_NDU_completed": false,
+    "shared_neural_global_optimum_claimed": false,
+    "continuous_coupled_LP_optimized": false,
+    "new_inputs_or_heldout_data_evaluated": false,
+    "policy_deployed": false
+  },
+  "timing": {
+    "outer_start": "After source/spec pre-mkdir admission and create-only output creation.",
+    "prelaunch": "Original identity admission, qualification identity binding, source reads/copies and source plan.",
+    "each_child": "300s starts immediately before Popen; includes interpreter/source gate, excludes outer staging and final archive.",
+    "cleanup": "Single10s monotonic deadline; actual elapsed and OS latency are recorded, not a realtime guarantee.",
+    "archive": "Separate close/fsync/CRC/all member and raw namespace readback.",
+    "published_cost_scope": "Postprocessing and evidence cost only; no original training, inference acceleration or original fee redefinition."
+  }
+}
