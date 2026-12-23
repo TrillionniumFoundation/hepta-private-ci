@@ -26,6 +26,23 @@ def normalized(name):
     return re.sub(r"[-_.]+", "-", name).lower()
 
 
+def top_level_dist_info(names, distribution, version, leaf):
+    """Select the owning distribution; nested vendor metadata stays ordinary data."""
+    require(leaf in ("METADATA", "RECORD"), "supported_distribution_leaf")
+    suffix = ".dist-info/" + leaf
+    candidates = [str(n) for n in names if str(n).endswith(suffix) and str(n).count("/") == 1]
+    require(len(candidates) == 1, "one_top_level_distribution_" + leaf)
+    selected = candidates[0]
+    path = PurePosixPath(selected)
+    require(not path.is_absolute() and str(path) == selected and "\\" not in selected and
+            ".." not in path.parts, "canonical_distribution_metadata_path")
+    fields = path.parts[0][:-len(".dist-info")].rsplit("-", 1)
+    require(len(fields) == 2 and normalized(fields[0]) == normalized(distribution),
+            "top_level_distribution_name")
+    require(fields[1] == version, "top_level_distribution_version")
+    return selected
+
+
 def tags(filename):
     parts = filename[:-4].split("-")
     require(filename.endswith(".whl") and len(parts) >= 5, "official_wheel_filename")
@@ -143,6 +160,8 @@ class OfficialWheels:
                     del tail[:-TAIL]
             require(digest.hexdigest() == selected["sha256"], "official_complete_wheel_sha256")
             record_name, raw_record = extract_record(bytes(tail), size)
+            require(top_level_dist_info([record_name], key[0], key[1], "RECORD") == record_name,
+                    "official_owning_record_identity")
             parsed = parse_record(raw_record)
             require(record_name in parsed and parsed[record_name] is None, "official_record_self_blank")
             require(self.retained_record_bytes + len(raw_record) <= 32 << 20,
@@ -187,7 +206,7 @@ def extract_record(tail, full_size):
         next_position = position + 46 + nlen + xlen + clen
         require(next_position <= end and not flags & 1, "official_cd_entry_bounds")
         name = tail[position + 46:position + 46 + nlen].decode("utf-8")
-        if name.endswith(".dist-info/RECORD"):
+        if name.endswith(".dist-info/RECORD") and name.count("/") == 1:
             records.append((name, method, crc, compressed, size, local))
         position = next_position
     require(position == end and len(records) == 1, "one_official_record")

@@ -1,14 +1,14 @@
-# R6 B：官方依赖、实际加载闭包与有限 ABI 门
+# R7 V2 B：官方依赖、实际加载闭包与有限 ABI 门
 
 本组是 SOURCE ONLY 候选。具体冻结源码发布并核对后才运行；当前未下载完整 wheel、import 候选、调用 CUDA、执行模型或安装新环境。
 
 ## 版本与独立来源
 
-在固定十小 wheel 安装后，worker 在任何 554.6 MB Torch 整包或 B 原生 wheel 下载前，先持久保存17个 CORE包和CUDA-bindings共18项真实版本/要求/来源根/未验证状态。缺失与不符也保存完整表后拒绝；不借再次分配去探测未知。随后 A2 验证固定 Torch 整 wheel；B 在 Torch 首次 import 前再次核全18项没有变化，才验证17个 CUDA/Triton/pathfinder 包及 CUDA-bindings 13.x（>=13.0.3，来自原 Torch 的依赖约束）。R2 原封存 _version.py 实际为 pathfinder 1.10.0，不能把此前元数据调查的最低兼容 1.1.0 当作实际 provider。
-其他已声明基础包保持 BASE_RUNTIME 的精确版本；十个 private target 包保持新 WHEELS 的固定整包 SHA。其余实际被加载的传递包根据当前安装 METADATA 的精确 name/version 和完整 WHEEL tag 集合，向官方 PyPI 请求该唯一版本；torchaudio/torchvision 使用官方 PyTorch cu130 索引。
+在原十个固定小wheel安装后，worker在任何554.6 MB Torch整包或B原生wheel下载前，先持久保存17个CORE包和CUDA-bindings共18项真实版本/要求/来源根/未验证状态。缺失与不符也保存完整表后拒绝；不借再次分配去探测未知。随后A2验证固定Torch整wheel；B在Torch首次import前再次核全18项没有变化，才验证17个CUDA/Triton/pathfinder包及CUDA-bindings13.x（>=13.0.3，来自原Torch的依赖约束）。R2原封存_version.py实际为pathfinder1.10.0，不能把此前元数据调查的最低兼容1.1.0当作实际provider。
+其他已声明基础包保持BASE_RUNTIME的精确版本；十个private target包与R6 WHEELS原字节相同。保留provider的setuptools，根据实际METADATA的精确name/version和完整WHEEL tag集合，沿原传递resolver向官方PyPI请求唯一完整wheel；其余实际加载传递包采用同一规则。torchaudio/torchvision使用官方PyTorch cu130索引。
 该过程不把 provider 的 RECORD 当独立官方来源。必须恰有一个匹配 wheel，不试下一个候选、不安装或回退版本；完整官方 wheel SHA 通过后才接受其 RECORD。实际解析的 URL/version/SHA/tag 与 metadata SHA 进入新任务原件。这是预声明来源解析合同，不宣称所有传递 wheel 的 SHA 已在运行前写死。
 每 wheel 完整 GET 一次，无 Range/redirect/retry；仅保留末尾 8 MiB 并在整 SHA 通过后提取 <=4 MiB 的 RECORD。若 RECORD/CD 不在固定尾部、ZIP64、来源含糊、长度/CRC/SHA 不符立即失败。最大单 wheel 1 GiB，B 全部 wire <=5 GiB、128 包/256 HTTP；wheel 只流式核验，不落盘或拆文件。
-A2 的 554.6 MB、十小包下载、B 流量及全部安装/检查均进入同一个 provider 3,600 秒，不从模型成本中隐去。
+A2的554.6 MB、十个小包下载、B流量（含实际setuptools整wheel）及全部安装/检查均进入同一个provider3,600秒，不从模型成本中隐去。
 
 ## 真正加载路径和可信边界
 
@@ -52,4 +52,14 @@ FunASR原__init__会尝试导入其他家族并保存异常；原required_import
 
 metadata表只是早期观察，未验证native字节；原全官方wheel/RECORD/loaded closure随后必须通过。大型流后、首次Torch import前，按已保存表identity再次核metadata文件及实际版本未变。RapidFuzz还须真实C++backend三次确定Levenshtein调用得到0/1/3；保存每个attempt/return和实际模块RECORD，另计3个CPU native调用、0 Linear MAC，不是模型forward或Torch ABI替代。原四项ABI的8216 Linear MAC及全部非Linear成本不改。
 
-新源码21件、原输入30件；任何表、日志、deadline、原生/模型/Owner/正常release失败全部保留。preflight、三调用、小wheel安装和所有检查仍用同一个3600s起点及1200s setup截止；不重置时钟、不降低来源门、不增加账户或无条件重试。候选发布并核对后才按单一新R6 key执行。
+R6源码21件、原输入30件；任何表、日志、deadline、原生/模型/Owner/正常release失败全部保留。preflight、三调用、小wheel安装和所有检查仍用同一个3600s起点及1200s setup截止；不重置时钟、不降低来源门、不增加账户或无条件重试。R6实际失败原件不重写。
+
+## R7 V2：所属顶层元数据、provider原版本与完整vendor字节
+
+R6保存的359176字节DEPENDENCY_REQUIREMENTS_PLAN.json（SHA256 3eb71d0ee269601508fc9e9435531c8376aaf758afeabcae28675d2b1f6e23ea）包含setuptools的one_distribution_metadata异常、version=null。它证明选择门拒绝，不证明未安装或版本低于要求。V2保留provider原版本，不安装private setuptools；原Torch active要求>=77.0.3及其全部active传递依赖仍由完整metadata表先保存后检查，不满足时在大型wheel流前拒绝。实际版本、官方唯一wheel能否解析、原字节与ABI结果均尚未知。
+
+只以两段顶层路径选择唯一owner，并核路径distribution/version与实际METADATA的Name/Version匹配；嵌套包不是额外安装分发，不能争夺owner，也不能因此被略过。preimport_native明确加入setuptools：在受控Torch首次import前，沿原resolver取得其实际精确版本的唯一完整官方wheel，全部SHA通过后核安装树全部有hash成员，包括vendor RECORD、METADATA、.pth、Python及其他文件，并在close重读原字节。成员数取该实际官方RECORD，不硬编码513；官方记录自身唯一空项仍须满足完整计数。其他分发保留原code/METADATA/WHEEL范围与完整official whole-wheel门。
+
+已保存setuptools77.0.3官方wheel仅用作16例有限回归的固定fixture，不是provider版本断言或部署安装。其1255678字节SHA67122e78221da5cf550ddd04cf8742c8fe12094483749a792d56cd669d6cf58c；514普通成员与外层RECORD集合相等，513 hashed+自身空项，17组METADATA/RECORD中16组在vendor。其Requires-Python>=3.9及51条Requires-Dist在无extra上下文下均inactive，只说明该固定fixture。METADATA原6599字节SHA54342aa45b0922c745d1da3ede6f1b02a9a453bb95594b25aa5b44c7eb4ba757；外层RECORD原50977字节SHA348acf7de9f44ad8f6215922f7893bff07502847d3b47c5e568131466b2f7d18。
+
+V1的29件源码/冻结与原失败资料完整保留。V2恢复原十包，不引入第二个setuptools版本，不删除或热替换任何预载模块，也不改变worker原-I/-B与provider site启动行为。新增SETUPTOOLS_PRELOAD_OBSERVATION只记录已存在的setuptools/pkg_resources/_distutils_hack/distutils模块路径，official_sources_verified=false；它不反向证明启动前已执行.pth或模块的来源。实际77.0.3入口具有vendor路径及distutils修改等副作用，不能视作无效应版本查询。预检不主动import setuptools；后续所有实际加载路径仍须官方字节与闭包门，close首末复核，不写provider包或放宽政策。原R1至R6失败、正常/未知release边界不变。

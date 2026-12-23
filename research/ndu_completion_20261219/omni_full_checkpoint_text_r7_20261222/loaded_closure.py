@@ -8,7 +8,7 @@ import stat
 import sys
 import time
 import zipfile
-from official_wheels import normalized, parse_record, require
+from official_wheels import normalized, parse_record, require, top_level_dist_info
 from torch_overlay import identity, snapshot, write_new
 
 CORE = {
@@ -107,9 +107,10 @@ class LoadedClosure:
             require(observed["sha256"] == item["sha256"] and
                     (item.get("size") is None or observed["bytes"] == item["size"]), "private_whole_wheel_identity")
             with zipfile.ZipFile(path) as archive:
-                records = [x for x in archive.infolist() if x.filename.endswith(".dist-info/RECORD")]
-                require(len(records) == 1 and records[0].file_size <= 4 << 20, "private_wheel_record_bound")
-                rows = parse_record(archive.read(records[0]))
+                record_name = top_level_dist_info(archive.namelist(), item["name"], item["version"], "RECORD")
+                require(archive.getinfo(record_name).file_size <= 4 << 20, "private_wheel_record_bound")
+                rows = parse_record(archive.read(record_name))
+                require(record_name in rows and rows[record_name] is None, "private_record_self_blank")
             key = (normalized(item["name"]), item["version"])
             require(key not in self.wheels.cache, "no_duplicate_private_distribution")
             self.wheels.cache[key] = {"receipt": {"name": key[0], "version": key[1],
@@ -140,18 +141,21 @@ class LoadedClosure:
         base = Path(dist.locate_file("")).resolve(strict=True)
         require(base == Path("/usr/local/lib/python3.13/dist-packages") or
                 base in {Path(p) for p in sys.path[:2]}, "bounded_distribution_origin")
-        count = 0
+        count, record_count = 0, 0
         for member, row in official["rows"].items():
-            if row is None or not code_member(member):
+            if row is None or (not code_member(member) and name != "setuptools"):
                 continue
             path = wheel_destination(base, member)
             if path is None:
                 continue
             self._remember(path, row, name, allow_link=name == "torch")
-            count += 1
+            record_count += 1
+            count += int(code_member(member))
+        if name == "setuptools":
+            require(record_count == len(official["rows"]) - 1, "complete_setuptools_loaded_record")
         require(count > 0 and len(self.known) <= 100000, "official_code_closure_bound")
         self.distributions[name] = {"version": version, "base": str(base), "verified_code_files": count,
-                                    "official": official["receipt"]}
+                                    "verified_record_files": record_count, "official": official["receipt"]}
 
     def preimport_native(self):
         require(not any(n == "torch" or n.startswith("torch.") for n in sys.modules),
@@ -168,7 +172,7 @@ class LoadedClosure:
             current[name] = dist
         for dist in current.values():
             self.distribution(dist)
-        required = set(self.expected_base) | {key[0] for key in self.wheels.cache}
+        required = set(self.expected_base) | {key[0] for key in self.wheels.cache} | {"setuptools"}
         for name in sorted(required):
             self.distribution(importlib.metadata.distribution(name))
         self.emit({"event": "official_native_preimport_closed", "distributions": self.distributions,

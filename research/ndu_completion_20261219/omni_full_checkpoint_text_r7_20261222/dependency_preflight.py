@@ -1,4 +1,4 @@
-"""R6 candidate: complete selected-path metadata gate before large wheel streams."""
+"""R7: owning-distribution metadata and the unchanged selected-path requirement gate."""
 import hashlib
 import importlib
 import importlib.metadata
@@ -8,7 +8,7 @@ import sys
 import time
 import zipfile
 from full_common import identity, require, write_json
-from official_wheels import normalized, parse_record
+from official_wheels import normalized, parse_record, top_level_dist_info
 from loaded_closure import wheel_destination
 
 FUNASR_REQUIRED = frozenset(("scipy", "threadpoolctl", "librosa", "soundfile", "numpy",
@@ -37,21 +37,21 @@ def verified_parser(target, wheelhouse, wheels, deadline):
                 (item.get("size") is None or got["bytes"] == item["size"]),
                 "preflight_whole_pinned_private_wheel")
         with zipfile.ZipFile(path) as z:
-            records = [i for i in z.infolist() if i.filename.endswith(".dist-info/RECORD")]
-            require(len(records) == 1 and records[0].file_size <= 4 << 20, "private_record")
-            rows = parse_record(z.read(records[0]))
-        metadata = [n for n in rows if n.endswith(".dist-info/METADATA")]
-        require(len(metadata) == 1, "one_private_metadata")
+            record_name = top_level_dist_info(z.namelist(), item["name"], item["version"], "RECORD")
+            require(z.getinfo(record_name).file_size <= 4 << 20, "private_record")
+            rows = parse_record(z.read(record_name))
+            require(record_name in rows and rows[record_name] is None, "private_record_self_blank")
+        metadata = top_level_dist_info(rows, item["name"], item["version"], "METADATA")
         for name, expected_row in rows.items():
             if expected_row is None:
                 continue
-            wanted = name == metadata[0] or (item["name"] == "packaging" and name.startswith("packaging/"))
+            wanted = name == metadata or (item["name"] == "packaging" and name.startswith("packaging/"))
             if not wanted:
                 continue
             installed = wheel_destination(target, name)
             require(installed is not None and not installed.is_symlink(), "private_member_location")
             require(identity(installed) == expected_row, "private_member_exact:" + name)
-            if name == metadata[0]:
+            if name == metadata:
                 metadata_proofs[normalized(item["name"])] = expected_row
             else:
                 known[str(installed.resolve(strict=True))] = expected_row
@@ -76,9 +76,8 @@ def verified_parser(target, wheelhouse, wheels, deadline):
 def observe_distribution(name):
     dist = importlib.metadata.distribution(name)
     require(normalized(dist.metadata["Name"]) == name, "metadata_distribution_name")
-    candidates = [f for f in dist.files or [] if str(f).endswith(".dist-info/METADATA")]
-    require(len(candidates) == 1, "one_distribution_metadata:" + name)
-    path = Path(dist.locate_file(candidates[0]))
+    member = top_level_dist_info(dist.files or [], name, dist.version, "METADATA")
+    path = Path(dist.locate_file(member))
     return {"name": name, "version": dist.version, "requires_python": dist.metadata.get("Requires-Python"),
             "requires_dist": list(dist.requires or []),
             "provides_extra": list(dist.metadata.get_all("Provides-Extra", [])),
@@ -182,10 +181,31 @@ def selected_expected_versions(expected_base, wheels):
     return expected
 
 
+def record_setuptools_preload(output, deadline, emit):
+    roots = {"setuptools", "pkg_resources", "_distutils_hack", "distutils"}
+    modules = {name: getattr(module, "__file__", None) for name, module in tuple(sys.modules.items())
+               if name.split(".")[0] in roots}
+    require(len(modules) <= 1024 and all(p is None or isinstance(p, str) for p in modules.values()),
+            "bounded_early_setuptools_module_observation")
+    row = {"schema": "hepta.omni.setuptools-preload-observation.v1", "modules": modules,
+           "official_sources_verified": False, "modules_removed_or_replaced": False,
+           "scope": "paths already present after provider startup; observation only"}
+    require(len(json.dumps(row).encode()) <= 131072, "early_setuptools_record_extent")
+    path = Path(output) / "SETUPTOOLS_PRELOAD_OBSERVATION.json"
+    write_json(path, row)
+    pin = identity(path)
+    emit({"event": "setuptools_preload_paths_observed", "modules": len(modules),
+          "record_identity": pin, "official_sources_verified": False})
+    require(time.monotonic() < deadline, "setuptools_observation_return_before_deadline")
+    return pin
+
+
 def preflight(target, wheelhouse, wheels, expected_base, output, deadline, emit):
     require(not any(n == "torch" or n.startswith("torch.") for n in sys.modules),
             "requirements_before_torch_import")
+    preload = record_setuptools_preload(output, deadline, emit)
     expected = selected_expected_versions(expected_base, wheels)
+    require("setuptools" not in expected, "provider_setuptools_not_replaced_by_private_pin")
     parser, proof = verified_parser(target, wheelhouse, wheels, deadline)
     require(expected.get("rapidfuzz") == "3.14.3" and expected.get("six") == "1.17.0",
             "fixed_required_funasr_additions")
@@ -205,6 +225,7 @@ def preflight(target, wheelhouse, wheels, expected_base, output, deadline, emit)
     require(plan["passed"], "complete_selected_dependency_requirements")
     return {"passed": True, "plan_identity": identity(Path(output) / "DEPENDENCY_REQUIREMENTS_PLAN.json"),
             "distributions": len(plan["distributions"]), "requirements": len(plan["requirements"]),
+            "setuptools_preload_observation": preload,
             "full_funasr_distribution_health_claimed": False}
 
 
