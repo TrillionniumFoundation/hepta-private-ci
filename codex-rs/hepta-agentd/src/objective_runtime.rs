@@ -106,7 +106,7 @@ impl ObjectiveRuntimeHost {
         })
     }
 
-    pub(crate) fn reconcile(
+    pub(crate) async fn reconcile(
         &self,
         agentd: &AgentdState,
         current_generation: u64,
@@ -114,12 +114,13 @@ impl ObjectiveRuntimeHost {
     ) -> Result<(), AgentdError> {
         // Historical possible dispatch is projected before live admission or
         // new-generation checks. This read-only recovery never queues a turn.
-        {
+        let historical = {
             let state = self.state.lock().map_err(|_| {
                 AgentdError::Protocol("objective runtime mutex is poisoned".to_string())
             })?;
-            agentd.recover_canonical_prompt_runs(&state.journal)?;
-        }
+            agentd.canonical_prompt_recovery_candidates(&state.journal)?
+        };
+        agentd.recover_canonical_prompt_runs(historical).await?;
         // Startup attaches the durable service before App Server readiness.
         // Runtime projection is deferred until the daemon owner admits runs.
         if !agentd.automation_admission_ready()? {

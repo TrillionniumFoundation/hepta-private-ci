@@ -361,6 +361,7 @@ async fn objective_memory_binary_preserves_publication_refusal_and_restart() {
     let generation = test.fixture.state.current_generation().expect("generation");
     let error = host
         .reconcile(&test.fixture.state, generation, now_ms().expect("clock"))
+        .await
         .expect_err("production replay cannot bypass missing downstream owners");
     assert!(
         error

@@ -609,14 +609,16 @@ fn first_signed_canonical_admission_reaches_actual_appserver_http_and_replay_can
         );
         let published = test.agentd.owner.get(&id(&test.agentd.request.body.run_id))?
             .expect("the same original immutable Objective publication");
-        let history = prompt_runtime.canonical_dispatched_runs()?;
+        let mut history = prompt_runtime.canonical_dispatched_runs()?;
         assert_eq!(history.len(), 1, "the production mint joined this actual physical attempt");
         let publication = codex_hepta_learning_ledger::RunStartAppendReceipt {
             disposition: codex_hepta_learning_ledger::RunStartAppendDisposition::IdempotentReplay,
             sequence: published.publication_sequence(), record_digest: published.record_digest(),
             chain_digest: published.chain_digest(),
         };
-        let checkpoint = history[0].verified_checkpoint(published.record(), &publication)?;
+        let evidence = crate::authbus_ingress::attached(&test.agentd._fixture.state)?;
+        let checkpoint = history.remove(0).bind_publication(published.record(), &publication)?
+            .verify_provider_evidence(&evidence.evidence).await?;
         assert_eq!(checkpoint.snapshot.run_id, prepared.run_snapshot().run_id);
         assert_eq!(checkpoint.snapshot.request_digest, prepared.run_snapshot().request_digest);
         assert_eq!(checkpoint.snapshot.body_digest, prepared.run_snapshot().body_digest);
@@ -627,7 +629,7 @@ fn first_signed_canonical_admission_reaches_actual_appserver_http_and_replay_can
         // The real original runtime rereads its locked durable journal here.
         // Reconciliation must preserve the live run and perform no new send.
         test.agentd._fixture.state.objective_runtime.get().expect("original Objective runtime")
-            .reconcile(&test.agentd._fixture.state, current.generation, crate::authbus_ingress::now_ms()?)?;
+            .reconcile(&test.agentd._fixture.state, current.generation, crate::authbus_ingress::now_ms()?).await?;
         let observed = test.agentd.client.run_status(test.agentd.request.body.run_id.clone()).await?
             .expect("the same still-live canonical run");
         assert_eq!(observed.phase, current.phase);
