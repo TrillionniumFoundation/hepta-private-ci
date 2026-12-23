@@ -240,10 +240,10 @@ async fn previous_completion_cannot_supply_new_input_or_template() {
         let mut ports = AgentdOwnerPortsV1::new(value.inputs, /*evaluation_source*/ None);
         ports.cell_stage = Some((
             scope.clone(),
-            Box::new(PriorCompletion {
+            crate::AgentdCanonicalCellStageV2::Sparse(Box::new(PriorCompletion {
                 scope,
                 completion: Some(completion),
-            }),
+            })),
         ));
         let runner = AgentdIntelligenceProductRunnerV1::new(
             directory.path().join("unused-authority"),

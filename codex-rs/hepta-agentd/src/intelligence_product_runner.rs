@@ -21,7 +21,7 @@ impl AgentdPreparedCellRunV1 {
 }
 
 struct CellRunWindowV1 {
-    stage: Box<dyn crate::AgentdCellStageV1>,
+    stage: crate::AgentdCanonicalCellStageV2,
     expected_scope: codex_hepta_neuron::CellScopeV1,
     selected_evaluation: Option<Box<dyn AgentdSelectedEvaluationPortV1>>,
     deadline: Instant,
@@ -124,6 +124,29 @@ impl AgentdIntelligenceProductRunnerV1 {
         inputs: AgentdIntelligenceOwnerInputsV1,
         expected_scope: codex_hepta_neuron::CellScopeV1,
         cell: Box<dyn crate::AgentdCellStageV1>,
+        selected_evaluation: Option<Box<dyn AgentdSelectedEvaluationPortV1>>,
+    ) -> Result<AgentdPreparedCellRunV1, AgentdIntelligenceProductError> {
+        self.prepare_canonical_cell_for_run_start(
+            record,
+            request,
+            inputs,
+            expected_scope,
+            crate::AgentdCanonicalCellStageV2::Sparse(cell),
+            selected_evaluation,
+        )
+        .await
+    }
+
+    /// Typed counterpart of the original Sparse entry point. The same durable
+    /// RunStart, currentness, policy and selected-evaluation checks apply; the
+    /// state kind grants no additional admission or effect authority.
+    pub async fn prepare_canonical_cell_for_run_start(
+        &self,
+        record: &codex_hepta_learning_ledger::RunStartRecordV1,
+        request: CanonicalIntelligenceRunRequestV1,
+        inputs: AgentdIntelligenceOwnerInputsV1,
+        expected_scope: codex_hepta_neuron::CellScopeV1,
+        cell: crate::AgentdCanonicalCellStageV2,
         selected_evaluation: Option<Box<dyn AgentdSelectedEvaluationPortV1>>,
     ) -> Result<AgentdPreparedCellRunV1, AgentdIntelligenceProductError> {
         let snapshot = &record.snapshot;

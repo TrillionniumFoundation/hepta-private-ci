@@ -686,7 +686,7 @@ impl AgentdState {
         } = invocation;
         let episode_id = request.run_id.clone();
         let run_snapshot_digest = request.snapshot.digest();
-        let cell = provider.cell_stage(&self.identity, record)?;
+        let cell = provider.canonical_cell_stage(&self.identity, record)?;
         let cell_scope = cell.scope().clone();
         if cell_scope.agent_id.as_str() != self.identity.agent_id.to_string()
             || cell_scope.run_id != record.snapshot.run_id
@@ -701,7 +701,7 @@ impl AgentdState {
         // Carry the current, authenticated durable generation and fence into both
         // the prepared run snapshot and its context attachment.
         let completed = runner
-            .prepare_cell_for_run_start(
+            .prepare_canonical_cell_for_run_start(
                 record,
                 request,
                 inputs,

@@ -145,6 +145,18 @@ pub trait AgentdIntelligenceInvocationProviderV1: Send + Sync {
         ))
     }
 
+    /// Select one typed committed state for the canonical neural stage. The
+    /// default preserves existing Sparse providers without changing their API.
+    /// MEM hosts must install their original result, journal, clock and scorer.
+    fn canonical_cell_stage(
+        &self,
+        identity: &AgentdIdentity,
+        record: &RunStartRecordV1,
+    ) -> Result<crate::AgentdCanonicalCellStageV2, AgentdError> {
+        self.cell_stage(identity, record)
+            .map(crate::AgentdCanonicalCellStageV2::Sparse)
+    }
+
     /// Supply the selected candidate's independently signed evaluation after
     /// context compilation. `None` preserves prebuilt evaluation compatibility;
     /// an installed port's failure never falls back to another candidate.

@@ -12,6 +12,9 @@ use codex_hepta_neuron::CellWitnessedCheckpointV1;
 use std::sync::Arc;
 use std::sync::Mutex;
 
+#[path = "intelligence_mem_selected_tests.rs"]
+mod memory;
+
 fn two_actions() -> Fixture {
     let mut owners = owner_bindings();
     owners

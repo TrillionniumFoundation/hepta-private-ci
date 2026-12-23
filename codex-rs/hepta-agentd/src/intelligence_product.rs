@@ -237,7 +237,7 @@ pub struct AgentdIntelligenceOwnerInputsV1 {
 struct AgentdOwnerPortsV1 {
     cell_stage: Option<(
         codex_hepta_neuron::CellScopeV1,
-        Box<dyn crate::AgentdCellStageV1>,
+        crate::AgentdCanonicalCellStageV2,
     )>,
     cell_policy: Option<crate::AgentdCellScoredPolicyV1>,
     cell_execution: Option<(tokio::runtime::Handle, Instant)>,
@@ -437,15 +437,33 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
             let execution =
                 crate::AgentdCellStageExecutionV1::new(runtime.clone(), *deadline, input)?;
             let completed = stage.complete_in_worker(input, template.clone(), execution)?;
-            if completed.features.checkpoint().partition_snapshot.scope != scope
-                || !completed.binds(input, &template)
-            {
-                return Err(Self::reject(input.stage, "committed Cell input changed"));
-            }
+            let (output, policy) = match completed {
+                crate::intelligence_canonical_cell::CanonicalCellCompletion::Sparse(completed) => {
+                    if completed.features.checkpoint().partition_snapshot.scope != scope
+                        || !completed.binds(input, &template)
+                    {
+                        return Err(Self::reject(input.stage, "committed Cell input changed"));
+                    }
+                    (
+                        completed.features.feature_snapshot_digest(),
+                        completed.policy,
+                    )
+                }
+                crate::intelligence_canonical_cell::CanonicalCellCompletion::MemPair(completed) => {
+                    if completed.features.checkpoint().partition_snapshot.scope != scope
+                        || !completed.binds(input, &template)
+                    {
+                        return Err(Self::reject(input.stage, "committed MEM input changed"));
+                    }
+                    (
+                        completed.features.feature_snapshot_digest(),
+                        completed.policy,
+                    )
+                }
+            };
             Self::within_budget(input, started)?;
-            let output = completed.features.feature_snapshot_digest();
-            self.intuition_request = Some(completed.policy.request.clone());
-            self.cell_policy = Some(completed.policy);
+            self.intuition_request = Some(policy.request.clone());
+            self.cell_policy = Some(policy);
             return Self::receipt(
                 input,
                 "neuron.runtime",
