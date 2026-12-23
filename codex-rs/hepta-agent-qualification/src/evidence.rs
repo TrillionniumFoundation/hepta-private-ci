@@ -258,7 +258,7 @@ impl ResponsesContinuationOwner for ContinuationEvidence {
         request: &ModelRequest,
         continuation: ResponsesContinuation,
     ) -> codex_hepta_agent_loop::Result<Digest32> {
-        self.retain_private(binding, request, continuation, None)
+        self.retain_private(binding, request, continuation, /*opaque*/ None)
     }
 
     async fn retain_opaque(

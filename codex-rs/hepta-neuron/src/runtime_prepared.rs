@@ -17,8 +17,9 @@ use crate::runtime_types::*;
 /// Unpublished computation from one live runtime and its actual model adapter.
 /// Fields are private; this token cannot be cloned, decoded or constructed from
 /// a checkpoint. Reopening even the same journal creates a different owner.
-/// Dropping a token performs no journal or witness operation.
-pub(super) struct PreparedNeuronTickV1 {
+/// Preparation already executes the model. Dropping a token performs no journal
+/// or witness operation, but does not undo or refund that computation.
+pub struct PreparedNeuronTickV1 {
     owner: Weak<()>,
     config: NeuronRuntimeConfigV1,
     input: NeuronTickInputV1,
@@ -30,12 +31,13 @@ pub(super) struct PreparedNeuronTickV1 {
     output: NeuronRuntimeOutputV1,
 }
 
-#[cfg(test)]
 impl PreparedNeuronTickV1 {
-    pub(super) fn input(&self) -> &NeuronTickInputV1 {
+    /// Inspect the original input without changing the prepared computation.
+    pub fn input(&self) -> &NeuronTickInputV1 {
         &self.input
     }
 
+    #[cfg(test)]
     pub(super) fn checkpoint(&self) -> &SparseCheckpoint {
         &self.checkpoint
     }
@@ -43,12 +45,25 @@ impl PreparedNeuronTickV1 {
     /// Provisional measurements omit journal publication time. Neither this
     /// receipt nor its checkpoint is a durable acknowledgement. Journal bytes
     /// and write amplification are projected commit sizes until publication.
-    pub(super) fn preview(&self) -> &NeuronRuntimeOutputV1 {
+    /// Inspection grants no model-use, signal-use or publication authority.
+    pub fn preview(&self) -> &NeuronRuntimeOutputV1 {
         &self.output
     }
 }
 
 impl<W: AnchorWitnessStore> NeuronRuntime<W> {
+    /// Prepare through the same inference-control receipt adapter as `tick`.
+    /// The actual model runs now; dropping the returned token only declines
+    /// journal publication and does not refund model work. The host retains
+    /// responsibility for model-use and publication authorization.
+    pub fn prepare_with_inference_control(
+        &mut self,
+        model: &mut crate::InferenceControlModelPort<'_, impl crate::NeuronInferenceControlPort>,
+        input: NeuronTickInputV1,
+    ) -> Result<PreparedNeuronTickV1, NeuronRuntimeError> {
+        self.prepare_model(model, input)
+    }
+
     pub(super) fn prepare_model(
         &mut self,
         model: &mut impl NeuronModelPort,
@@ -95,7 +110,9 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
     /// Consume a preparation within its live runtime. Identity, request,
     /// frontier and witness are rechecked without another model call.
     /// Journal/witness uncertainty retains the original recovery protocol.
-    pub(super) fn commit_prepared(
+    /// The Ready wait remains outside the existing execution-time accounting;
+    /// it does not extend the original latency envelope or confer authority.
+    pub fn commit_prepared(
         &mut self,
         prepared: PreparedNeuronTickV1,
     ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {

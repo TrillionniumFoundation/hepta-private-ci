@@ -1,3 +1,4 @@
+use crate::elevated_admission::require_elevated_filesystem_isolation;
 use crate::winutil::to_wide;
 #[path = "fresh_managed_base.rs"]
 pub(crate) mod fresh_managed_base;
@@ -421,19 +422,39 @@ pub unsafe fn create_workspace_write_token_with_caps_from(
     )
 }
 
-/// Create a restricted token that includes all provided capability SIDs, the token user SID, and
-/// any additional restricting SIDs.
+/// Test-only diagnostic constructor with a separate read-only restricting cohort.
+/// Read-only SIDs constrain read access but are not added to the child-object
+/// default DACL, which grants only the write-capability SIDs.
+#[cfg(test)]
+pub(crate) unsafe fn create_workspace_write_token_with_caps_and_read_sids_from(
+    base_token: HANDLE,
+    psid_capabilities: &[*mut c_void],
+    read_only_sids: &[*mut c_void],
+) -> Result<HANDLE> {
+    create_token_with_caps_from(
+        base_token,
+        psid_capabilities,
+        read_only_sids,
+        RestrictingIdentity::Exclude,
+    )
+}
+
+/// Compatibility entrypoint for the dedicated-account token backend.
 ///
-/// This is intended for the elevated sandbox backend, where the token user is the dedicated
-/// sandbox account rather than the real signed-in user.
+/// The shared admission guard refuses this unqualified filesystem-isolation
+/// request before inspecting the supplied token or creating a restricted token.
+/// Private native mechanism tests use the internal constructor explicitly.
 ///
 /// # Safety
-/// Caller must close the returned token handle; base_token must be a valid primary token.
+/// `base_token` must be a live primary token with `TOKEN_DUPLICATE` access.
+/// All supplied SID pointers must remain valid for the duration of the call.
+/// Any successfully returned token handle would be owned by the caller.
 pub unsafe fn create_workspace_write_token_with_caps_and_user_from(
     base_token: HANDLE,
     psid_capabilities: &[*mut c_void],
     additional_restricting_sids: &[*mut c_void],
 ) -> Result<HANDLE> {
+    require_elevated_filesystem_isolation()?;
     create_token_with_caps_user_and_additional_restrictions_from(
         base_token,
         psid_capabilities,
@@ -458,19 +479,22 @@ pub unsafe fn create_readonly_token_with_caps_from(
     )
 }
 
-/// Create a restricted token that includes all provided capability SIDs, the token user SID, and
-/// any additional restricting SIDs.
+/// Compatibility entrypoint for the dedicated-account token backend.
 ///
-/// This is intended for the elevated sandbox backend, where the token user is the dedicated
-/// sandbox account rather than the real signed-in user.
+/// The shared admission guard refuses this unqualified filesystem-isolation
+/// request before inspecting the supplied token or creating a restricted token.
+/// Private native mechanism tests use the internal constructor explicitly.
 ///
 /// # Safety
-/// Caller must close the returned token handle; base_token must be a valid primary token.
+/// `base_token` must be a live primary token with `TOKEN_DUPLICATE` access.
+/// All supplied SID pointers must remain valid for the duration of the call.
+/// Any successfully returned token handle would be owned by the caller.
 pub unsafe fn create_readonly_token_with_caps_and_user_from(
     base_token: HANDLE,
     psid_capabilities: &[*mut c_void],
     additional_restricting_sids: &[*mut c_void],
 ) -> Result<HANDLE> {
+    require_elevated_filesystem_isolation()?;
     create_token_with_caps_user_and_additional_restrictions_from(
         base_token,
         psid_capabilities,
@@ -488,11 +512,13 @@ unsafe fn create_token_with_caps_user_and_additional_restrictions_from(
     let mut extra_restricting_sids = Vec::with_capacity(additional_restricting_sids.len() + 1);
     extra_restricting_sids.push(psid_user);
     extra_restricting_sids.extend_from_slice(additional_restricting_sids);
+    // Keep the dedicated account for owner-scoped named pipes, but do not let
+    // ambient Everyone or logon grants substitute for the selected capabilities.
     create_token_with_caps_from(
         base_token,
         psid_capabilities,
         &extra_restricting_sids,
-        RestrictingIdentity::Include,
+        RestrictingIdentity::Exclude,
     )
 }
 
@@ -506,6 +532,34 @@ unsafe fn create_token_with_caps_from(
     psid_capabilities: &[*mut c_void],
     extra_restricting_sids: &[*mut c_void],
     restricting_identity: RestrictingIdentity,
+) -> Result<HANDLE> {
+    // Capability-only workspace tokens must require BOTH the ordinary token
+    // identity and a capability SID for every access. WRITE_RESTRICTED checks
+    // only the restricting SID set for writes; FILE_DELETE_CHILD is not a
+    // sufficient boundary under inherited broad-identity directory ACEs.
+    let flags = DISABLE_MAX_PRIVILEGE
+        | LUA_TOKEN
+        | if matches!(restricting_identity, RestrictingIdentity::Include) {
+            WRITE_RESTRICTED
+        } else {
+            0
+        };
+
+    create_token_with_caps_and_explicit_flags_from(
+        base_token,
+        psid_capabilities,
+        extra_restricting_sids,
+        restricting_identity,
+        flags,
+    )
+}
+
+unsafe fn create_token_with_caps_and_explicit_flags_from(
+    base_token: HANDLE,
+    psid_capabilities: &[*mut c_void],
+    extra_restricting_sids: &[*mut c_void],
+    restricting_identity: RestrictingIdentity,
+    flags: u32,
 ) -> Result<HANDLE> {
     if psid_capabilities.is_empty() {
         return Err(anyhow!("no capability SIDs provided"));
@@ -538,13 +592,12 @@ unsafe fn create_token_with_caps_from(
     }
 
     let mut new_token: HANDLE = 0;
-    let flags = DISABLE_MAX_PRIVILEGE | LUA_TOKEN | WRITE_RESTRICTED;
     let ok = CreateRestrictedToken(
         base_token,
         flags,
-        0,
+        /*disablesidcount*/ 0,
         std::ptr::null(),
-        0,
+        /*deleteprivilegecount*/ 0,
         std::ptr::null(),
         entries.len() as u32,
         entries.as_mut_ptr(),

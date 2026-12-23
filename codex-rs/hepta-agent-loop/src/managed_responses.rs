@@ -121,8 +121,14 @@ impl ManagedResponsesClient {
         events: mpsc::Sender<Result<ModelEvent>>,
         cancellation: &CancellationToken,
     ) -> Result<ManagedResponsesObservation> {
-        self.stream_admitted_mode(attempt, owner, events, cancellation, None)
-            .await
+        self.stream_admitted_mode(
+            attempt,
+            owner,
+            events,
+            cancellation,
+            /*opaque_mode*/ None,
+        )
+        .await
     }
 
     /// Opt-in raw completed-item/terminal retention. The same original owner

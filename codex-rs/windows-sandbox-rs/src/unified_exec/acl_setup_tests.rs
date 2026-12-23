@@ -84,6 +84,7 @@ struct AclSetupFailureFixture {
     codex_home: PathBuf,
     protected_file: AbsolutePathBuf,
     marker: PathBuf,
+    before: Vec<EntrySnapshot>,
 }
 
 impl AclSetupFailureFixture {
@@ -212,7 +213,9 @@ impl AclSetupFailureFixture {
             "fixture must deny a fresh WRITE_DAC handle",
         );
 
+        let before = snapshot(test_root.path()).expect("snapshot unwritable DACL fixture");
         Self {
+            before,
             _acl_restore: acl_restore,
             marker: workspace.join("process-started.txt"),
             _test_root: test_root,
@@ -349,4 +352,163 @@ fn protected_fixture_reports_acl_setup_failure_without_launching_a_process() -> 
     }));
     assert!(!fixture.marker.try_exists()?);
     Ok(())
+}
+
+use crate::legacy_admission_tests::EntrySnapshot;
+use crate::legacy_admission_tests::assert_unavailable;
+use crate::legacy_admission_tests::snapshot;
+
+impl AclSetupFailureFixture {
+    fn assert_rejected(&self, error: anyhow::Error) {
+        assert_unavailable::<()>(Err(error));
+        assert!(
+            !self.marker.try_exists().expect("inspect process marker"),
+            "legacy admission must refuse before ACL setup or child launch"
+        );
+        // The real WRITE_DAC denial was checked while preparing this fixture.
+        // Admission must now reject before reaching that setter or spawning.
+        assert_eq!(
+            (
+                self.marker.try_exists().expect("inspect process marker"),
+                self.codex_home
+                    .try_exists()
+                    .expect("inspect uncreated sandbox home"),
+            ),
+            (false, false),
+        );
+        assert_eq!(
+            snapshot(self._test_root.path()).expect("read back unwritable DACL fixture"),
+            self.before,
+        );
+    }
+}
+
+#[test]
+fn legacy_session_refuses_before_unwritable_dacl_setup() {
+    let _guard = legacy_process_test_guard();
+    // Keep privilege removal local to this thread, including the native setup
+    // calls in the current-thread runtime. The process token remains unchanged.
+    let _caller = PrivilegeRestrictedCaller::enter();
+    current_thread_runtime().block_on(async {
+        let fixture = AclSetupFailureFixture::new();
+        let result = spawn_windows_sandbox_session_legacy(
+            &PermissionProfile::workspace_write(),
+            &workspace_roots_for(&fixture.workspace),
+            &fixture.codex_home,
+            AclSetupFailureFixture::command(),
+            &fixture.workspace,
+            fixture.env(),
+            Some(5_000),
+            &[],
+            std::slice::from_ref(&fixture.protected_file),
+            /*tty*/ false,
+            /*stdin_open*/ false,
+            /*use_private_desktop*/ true,
+        )
+        .await;
+        let result = match result {
+            Ok(spawned) => {
+                collect_stdout_and_exit(
+                    spawned,
+                    &fixture.codex_home,
+                    Duration::from_secs(/*secs*/ 10),
+                )
+                .await;
+                Ok(())
+            }
+            Err(error) => Err(error),
+        };
+        fixture.assert_rejected(result.expect_err("ACL setup failure must prevent session spawn"));
+    });
+}
+
+#[test]
+fn legacy_capture_refuses_before_unwritable_dacl_setup() {
+    let _guard = legacy_process_test_guard();
+    let _caller = PrivilegeRestrictedCaller::enter();
+    let fixture = AclSetupFailureFixture::new();
+    let result = run_windows_sandbox_capture_with_filesystem_overrides(
+        &PermissionProfile::workspace_write(),
+        &workspace_roots_for(&fixture.workspace),
+        &fixture.codex_home,
+        AclSetupFailureFixture::command(),
+        &fixture.workspace,
+        fixture.env(),
+        Some(5_000),
+        /*cancellation*/ None,
+        &[],
+        std::slice::from_ref(&fixture.protected_file),
+        /*use_private_desktop*/ true,
+    );
+    fixture.assert_rejected(
+        result
+            .map(|_| ())
+            .expect_err("ACL setup failure must prevent capture spawn"),
+    );
+}
+
+#[test]
+fn legacy_session_rejects_deny_acl_setup_failure_before_spawn() {
+    let _guard = legacy_process_test_guard();
+    // Keep privilege removal local to this thread, including the native setup
+    // calls in the current-thread runtime. The process token remains unchanged.
+    let _caller = PrivilegeRestrictedCaller::enter();
+    current_thread_runtime().block_on(async {
+        let fixture = AclSetupFailureFixture::new();
+        let result = spawn_windows_sandbox_session_legacy(
+            &PermissionProfile::workspace_write(),
+            &workspace_roots_for(&fixture.workspace),
+            &fixture.codex_home,
+            AclSetupFailureFixture::command(),
+            &fixture.workspace,
+            fixture.env(),
+            Some(5_000),
+            &[],
+            std::slice::from_ref(&fixture.protected_file),
+            /*tty*/ false,
+            /*stdin_open*/ false,
+            /*use_private_desktop*/ true,
+        )
+        .await;
+        let result = match result {
+            Ok(spawned) => {
+                collect_stdout_and_exit(
+                    spawned,
+                    &fixture.codex_home,
+                    Duration::from_secs(/*secs*/ 10),
+                )
+                .await;
+                Ok(())
+            }
+            Err(error) => Err(error),
+        };
+        fixture.assert_rejected(
+            result.expect_err("legacy admission must refuse before ACL setup or session spawn"),
+        );
+    });
+}
+
+#[test]
+fn legacy_capture_rejects_deny_acl_setup_failure_before_spawn() {
+    let _guard = legacy_process_test_guard();
+    let _caller = PrivilegeRestrictedCaller::enter();
+    let fixture = AclSetupFailureFixture::new();
+    let result = run_windows_sandbox_capture_with_filesystem_overrides(
+        &PermissionProfile::workspace_write(),
+        &workspace_roots_for(&fixture.workspace),
+        &fixture.codex_home,
+        AclSetupFailureFixture::command(),
+        &fixture.workspace,
+        fixture.env(),
+        Some(5_000),
+        /*cancellation*/ None,
+        &[],
+        std::slice::from_ref(&fixture.protected_file),
+        /*use_private_desktop*/ true,
+    );
+    fixture.assert_rejected(
+        result
+            .map(|_| ())
+            .expect_err("legacy admission must refuse before ACL setup or capture spawn"),
+    );
 }

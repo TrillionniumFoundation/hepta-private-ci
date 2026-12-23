@@ -5,6 +5,10 @@
 #[cfg(any(target_os = "windows", test))]
 mod ssh_config_dependencies;
 
+#[cfg(all(test, target_os = "windows"))]
+#[path = "private_state_native_probe_tests.rs"]
+mod private_state_native_probe;
+
 use std::fmt;
 use std::sync::Arc;
 
@@ -46,6 +50,10 @@ pub struct WindowsSandboxProvisioningSettings {
     pub allow_local_binding: bool,
 }
 
+/// Existing broker termination grace, shared with its native exit observer.
+#[cfg(target_os = "windows")]
+pub const RUNNER_TERMINATION_WAIT_MS: u32 = 5_000;
+
 #[cfg(target_os = "windows")]
 mod acl;
 #[cfg(target_os = "windows")]
@@ -54,6 +62,12 @@ mod allow;
 mod audit;
 #[cfg(target_os = "windows")]
 mod cap;
+#[cfg(all(test, target_os = "windows"))]
+#[path = "delete_permission_control_tests.rs"]
+mod delete_permission_control;
+#[cfg(all(test, target_os = "windows"))]
+#[path = "delete_permission_matrix_tests.rs"]
+mod delete_permission_matrix;
 #[cfg(target_os = "windows")]
 mod deny_read_acl;
 #[cfg(target_os = "windows")]
@@ -62,6 +76,11 @@ mod deny_read_state;
 mod desktop;
 #[cfg(target_os = "windows")]
 mod dpapi;
+#[cfg(target_os = "windows")]
+mod elevated_admission;
+#[cfg(all(target_os = "windows", test))]
+#[path = "elevated_admission_tests.rs"]
+mod elevated_admission_tests;
 #[cfg(target_os = "windows")]
 mod env;
 #[cfg(target_os = "windows")]
@@ -167,12 +186,22 @@ pub(crate) use elevated::ipc_framed;
 pub(crate) use elevated::runner_client;
 
 #[cfg(target_os = "windows")]
+pub use elevated::runner_client::RunnerCleanupReconciliation;
+#[cfg(target_os = "windows")]
+pub use elevated::runner_client::reconcile_runner_cleanup;
+
+#[cfg(target_os = "windows")]
 pub(crate) use elevated::runner_pipe;
 
 #[cfg(target_os = "windows")]
 pub use acl::add_deny_read_ace;
 #[cfg(target_os = "windows")]
 pub use acl::add_deny_write_ace;
+
+#[cfg(target_os = "windows")]
+pub use acl::dacl_has_read_deny_for_sid;
+#[cfg(target_os = "windows")]
+pub use acl::dacl_has_write_deny_for_sid;
 
 #[cfg(target_os = "windows")]
 pub use acl::allow_null_device;
@@ -233,6 +262,10 @@ pub use desktop::LaunchDesktop;
 pub use dpapi::protect as dpapi_protect;
 #[cfg(target_os = "windows")]
 pub use dpapi::unprotect as dpapi_unprotect;
+#[cfg(target_os = "windows")]
+pub use elevated_admission::ElevatedWindowsSandboxIsolationUnavailable;
+#[cfg(target_os = "windows")]
+pub use elevated_admission::require_elevated_filesystem_isolation;
 #[cfg(target_os = "windows")]
 pub use elevated_impl::ElevatedSandboxProfileCaptureRequest;
 #[cfg(target_os = "windows")]

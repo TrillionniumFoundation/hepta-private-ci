@@ -650,11 +650,14 @@ fn run_setup_full(payload: &Payload, log: &mut dyn Write, sbx_dir: &Path) -> Res
     let _read_acl_context = read_acl::prepare(payload, log)?;
 
     if refresh_only {
-        setup_runtime_bin::ensure_codex_app_runtime_paths_readable(
-            sandbox_group_psid,
-            &mut refresh_errors,
-            log,
-        )?;
+        // SAFETY: the successful SID conversion remains live throughout this call.
+        unsafe {
+            setup_runtime_bin::ensure_codex_app_runtime_paths_readable(
+                sandbox_group_psid,
+                &mut refresh_errors,
+                log,
+            )
+        }?;
     }
 
     let mut grant_tasks: Vec<(PathBuf, String)> = Vec::new();
@@ -678,26 +681,27 @@ fn run_setup_full(payload: &Payload, log: &mut dyn Write, sbx_dir: &Path) -> Res
             convert_string_sid_to_sid(&root_cap_sid_str)
                 .ok_or_else(|| anyhow::anyhow!("convert write root capability SID failed"))?
         };
-        let need_grant =
-            match path_write_aces_need_refresh(root, &[sandbox_group_psid, root_cap_psid]) {
-                Ok(needs_refresh) => needs_refresh,
-                Err(e) => {
-                    refresh_errors.push(format!(
-                        "write ACE check failed on {}: {}",
+        let need_grant = match unsafe {
+            path_write_aces_need_refresh(root, &[sandbox_group_psid, root_cap_psid])
+        } {
+            Ok(needs_refresh) => needs_refresh,
+            Err(e) => {
+                refresh_errors.push(format!(
+                    "write ACE check failed on {}: {}",
+                    root.display(),
+                    e
+                ));
+                log_line(
+                    log,
+                    &format!(
+                        "write ACE check failed on {}: {}; continuing",
                         root.display(),
                         e
-                    ));
-                    log_line(
-                        log,
-                        &format!(
-                            "write ACE check failed on {}: {}; continuing",
-                            root.display(),
-                            e
-                        ),
-                    )?;
-                    true
-                }
-            };
+                    ),
+                )?;
+                true
+            }
+        };
         unsafe {
             LocalFree(root_cap_psid as HLOCAL);
         }
@@ -818,7 +822,7 @@ fn run_setup_full(payload: &Payload, log: &mut dyn Write, sbx_dir: &Path) -> Res
         log_line(
             log,
             &format!(
-                "setup refresh: processed {} write roots (read roots delegated); errors={:?}",
+                "setup refresh: processed {} write roots (read roots verified synchronously); errors={:?}",
                 payload.write_roots.len(),
                 refresh_errors
             ),
@@ -868,6 +872,27 @@ mod tests {
     use windows_sys::Win32::Foundation::HLOCAL;
     use windows_sys::Win32::Foundation::LocalFree;
     use windows_sys::Win32::Storage::FileSystem::FILE_DELETE_CHILD;
+
+    #[test]
+    fn utc_timestamp_preserves_setup_marker_precision_and_offset() {
+        for (nanos, expected) in [
+            (0, "1970-01-01T00:00:00+00:00"),
+            (1_000_000, "1970-01-01T00:00:00.001+00:00"),
+            (123_400_000, "1970-01-01T00:00:00.123400+00:00"),
+            (123_456_789, "1970-01-01T00:00:00.123456789+00:00"),
+            (-1, "1969-12-31T23:59:59.999999999+00:00"),
+            (-1_000, "1969-12-31T23:59:59.999999+00:00"),
+            (-1_000_000, "1969-12-31T23:59:59.999+00:00"),
+            (-1_000_000_000, "1969-12-31T23:59:59+00:00"),
+        ] {
+            assert_eq!(
+                super::format_utc_timestamp(
+                    jiff::Timestamp::from_nanosecond(nanos).expect("fixed timestamp"),
+                ),
+                expected,
+            );
+        }
+    }
 
     fn payload_json() -> serde_json::Value {
         json!({
@@ -929,12 +954,14 @@ mod tests {
         let stale_write_mask = WRITE_ROOT_ALLOW_MASK | FILE_DELETE_CHILD;
         let seeded = unsafe { ensure_allow_mask_aces(&workspace, &[psid], stale_write_mask) }
             .expect("seed stale write ACE");
-        let needs_refresh_before =
-            path_write_aces_need_refresh(&workspace, &[psid]).expect("check stale write ACE");
+        // SAFETY: the converted SID remains allocated until LocalFree below.
+        let needs_refresh_before = unsafe { path_write_aces_need_refresh(&workspace, &[psid]) }
+            .expect("check stale write ACE");
         let replaced = unsafe { ensure_allow_write_aces(&workspace, &[psid]) }
             .expect("replace stale write ACE");
-        let needs_refresh_after =
-            path_write_aces_need_refresh(&workspace, &[psid]).expect("check refreshed write ACE");
+        // SAFETY: the same native SID is still live after the ACL update.
+        let needs_refresh_after = unsafe { path_write_aces_need_refresh(&workspace, &[psid]) }
+            .expect("check refreshed write ACE");
         unsafe {
             LocalFree(psid as HLOCAL);
         }
@@ -966,14 +993,16 @@ mod tests {
 
         let seeded = unsafe { ensure_allow_write_aces(&workspace, &[workspace_psid]) }
             .expect("seed workspace SID");
+        // SAFETY: both successful conversions remain live until LocalFree below.
         let needs_refresh_before =
-            path_write_aces_need_refresh(&workspace, &[workspace_psid, other_psid])
+            unsafe { path_write_aces_need_refresh(&workspace, &[workspace_psid, other_psid]) }
                 .expect("check both SIDs");
         let refreshed =
             unsafe { ensure_allow_write_aces(&workspace, &[workspace_psid, other_psid]) }
                 .expect("refresh both SIDs");
+        // SAFETY: neither native SID is freed or modified by the ACL update.
         let needs_refresh_after =
-            path_write_aces_need_refresh(&workspace, &[workspace_psid, other_psid])
+            unsafe { path_write_aces_need_refresh(&workspace, &[workspace_psid, other_psid]) }
                 .expect("recheck both SIDs");
         unsafe {
             LocalFree(workspace_psid as HLOCAL);
@@ -1005,14 +1034,18 @@ mod tests {
             ensure_allow_mask_aces(&parent, &[psid], WRITE_ROOT_ALLOW_MASK | FILE_DELETE_CHILD)
         }
         .expect("seed inherited stale write ACE");
-        let has_inherited_delete_child = path_mask_allows(
-            &workspace,
-            &[psid],
-            FILE_DELETE_CHILD,
-            /*require_all_bits*/ false,
-        )
+        // SAFETY: the successfully converted native SID stays live through both queries.
+        let has_inherited_delete_child = unsafe {
+            path_mask_allows(
+                &workspace,
+                &[psid],
+                FILE_DELETE_CHILD,
+                /*require_all_bits*/ false,
+            )
+        }
         .expect("check inherited stale write ACE");
-        let needs_refresh = path_write_aces_need_refresh(&workspace, &[psid])
+        // SAFETY: psid is still owned here and is freed only after the queries below.
+        let needs_refresh = unsafe { path_write_aces_need_refresh(&workspace, &[psid]) }
             .expect("check inherited stale write ACE");
         let first_refresh = unsafe { ensure_allow_write_aces(&workspace, &[psid]) }
             .expect("first inherited write ACE refresh");

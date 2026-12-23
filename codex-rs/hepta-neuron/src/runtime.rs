@@ -25,6 +25,7 @@ mod output;
 mod prepared;
 #[path = "runtime_shadow.rs"]
 mod shadow;
+pub use prepared::PreparedNeuronTickV1;
 pub use shadow::NeuronShadowRuntimeV1;
 
 #[derive(Clone)]
@@ -398,6 +399,19 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
             tick,
             expires_unix_ms,
         )
+    }
+
+    /// Observe the current owner's original journal and witness files.
+    /// This qualification-only read retains both locks and their cursors;
+    /// it grants no publication or model-use authority.
+    #[cfg(any(test, feature = "qualification-owned-file-read"))]
+    pub fn qualification_file_bytes(
+        &mut self,
+        max_bytes: usize,
+    ) -> Result<(Vec<u8>, Vec<u8>), NeuronRuntimeError> {
+        let journal = self.journal.qualification_file_bytes(max_bytes)?;
+        let witness = self.witness.qualification_file_bytes(max_bytes)?;
+        Ok((journal, witness))
     }
 
     pub fn current_anchor(&self) -> Result<Option<JournalAnchor>, NeuronRuntimeError> {

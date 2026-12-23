@@ -329,3 +329,62 @@ fn serialized_plan_round_trip_preserves_roles_and_readback() -> Result<()> {
     assert_eq!(std::fs::read(&registry)?, registry_before);
     Ok(())
 }
+
+#[test]
+fn existing_role_containment_rejects_registry_bound_parent_directory_aliases() -> Result<()> {
+    let (_temporary, home, plan, base) = fixture()?;
+    drop(PreparedFilesystemAclContext::prepare(
+        &home,
+        &plan,
+        base.as_handle(),
+    )?);
+    let (write_path, write_sid) = plan
+        .write_root_sids()
+        .next()
+        .ok_or_else(|| anyhow::anyhow!("write role"))?;
+    let (outside, _) = plan
+        .read_root_sids()
+        .find(|(path, _)| *path != write_path)
+        .ok_or_else(|| anyhow::anyhow!("separate read root"))?;
+    set_role(outside, write_sid, WRITE, /*flags*/ 3)?;
+    let before = snapshots(&plan)?;
+    let alias = format!("{write_path}/../readonly");
+    let registry_path = home.join("cap_sid.v3.json");
+    let original = std::fs::read(&registry_path)?;
+    let mut registry: serde_json::Value = serde_json::from_slice(&original)?;
+    let roots = registry["readable_root_by_path"]
+        .as_object_mut()
+        .ok_or_else(|| anyhow::anyhow!("root map"))?;
+    let sid = roots
+        .remove(outside)
+        .ok_or_else(|| anyhow::anyhow!("original root"))?;
+    roots.insert(alias.clone(), sid);
+    let bytes = serde_json::to_vec(&registry)?;
+    std::fs::write(&registry_path, &bytes)?;
+    std::fs::write(home.join("cap_sid.v3.lock"), &bytes)?;
+    let mut wire = serde_json::to_value(&plan)?;
+    for root in wire["read"]
+        .as_array_mut()
+        .ok_or_else(|| anyhow::anyhow!("read roots"))?
+    {
+        if root["path"].as_str() == Some(outside) {
+            root["path"] = serde_json::Value::String(alias.clone());
+        }
+    }
+    let aliased: FilesystemCapabilityPlan = serde_json::from_value(wire)?;
+    crate::validate_filesystem_capability_plan(&home, &aliased)?;
+    let error =
+        match PreparedFilesystemAclContext::observe_existing(&home, &aliased, base.as_handle()) {
+            Ok(_) => anyhow::bail!("lexical alias must not authorize cross-root write"),
+            Err(error) => error,
+        };
+    assert!(
+        error
+            .to_string()
+            .contains("noncanonical existing root declaration")
+    );
+    assert_eq!(snapshots(&plan)?, before);
+    assert_eq!(std::fs::read(&registry_path)?, bytes);
+    assert_eq!(std::fs::read(home.join("cap_sid.v3.lock"))?, bytes);
+    Ok(())
+}

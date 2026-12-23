@@ -128,9 +128,12 @@ pub(crate) async fn run(args: &Args, evidence: Arc<Evidence>) -> Result<Value> {
     let api_request = request_template::prepare(model, &run_id, normalized_settings)?;
     let requested_output_limit = RequestedOutputLimit::new(args.requested_wire_output_tokens)
         .map_err(|_| anyhow!("invalid explicit requested wire cap"))?;
-    let encoded =
-        encode_request_with_requested_output_limit(&api_request, None, requested_output_limit)
-            .map_err(|_| anyhow!("cap-witness request encoding failed"))?;
+    let encoded = encode_request_with_requested_output_limit(
+        &api_request,
+        /*raw_input*/ None,
+        requested_output_limit,
+    )
+    .map_err(|_| anyhow!("cap-witness request encoding failed"))?;
     let body_digest = Digest32::of_bytes(encoded.as_bytes());
     let wire = PreparedOrdinaryWire::new(body_digest, request_settings_evidence_digest)?;
     let admission = json!({
@@ -175,7 +178,7 @@ pub(crate) async fn run(args: &Args, evidence: Arc<Evidence>) -> Result<Value> {
     let binding = TurnBinding {
         run_id,
         turn_id,
-        generation: Generation::new(1)?,
+        generation: Generation::new(/*value*/ 1)?,
         admission_digest,
         deadline_unix_ms: now
             .checked_add(args.maximum_elapsed_seconds * 1_000)
@@ -246,7 +249,7 @@ pub(crate) async fn run(args: &Args, evidence: Arc<Evidence>) -> Result<Value> {
                     maximum_visible_bytes: MAXIMUM_VISIBLE_BYTES,
                 },
             },
-            None,
+            /*raw_input*/ None,
             requested_output_limit,
             &mut owner,
             tx,

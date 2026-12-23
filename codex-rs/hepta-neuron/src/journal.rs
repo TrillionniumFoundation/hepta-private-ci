@@ -118,6 +118,28 @@ impl SparseJournal {
         crate::journal_lock::snapshot_bytes(&mut self.file)
     }
 
+    /// Read through the original locked owner with the existing bounded reader.
+    #[cfg(any(test, feature = "qualification-owned-file-read"))]
+    pub(crate) fn qualification_file_bytes(
+        &mut self,
+        max_bytes: usize,
+    ) -> Result<Vec<u8>, JournalError> {
+        if self.poisoned {
+            return Err(JournalError::Poisoned);
+        }
+        crate::journal_lock::qualification_file_bytes(&mut self.file, max_bytes).map_err(|error| {
+            match error {
+                crate::journal_lock::QualificationFileReadError::InvalidLimit => {
+                    JournalError::InvalidLimit
+                }
+                crate::journal_lock::QualificationFileReadError::Capacity => JournalError::Capacity,
+                crate::journal_lock::QualificationFileReadError::Io(error) => {
+                    JournalError::from(error)
+                }
+            }
+        })
+    }
+
     /// Bootstrap or recover the first segment without an external acknowledgement
     /// witness. This cannot detect loss of a valid suffix or empty replacement.
     pub fn open(

@@ -1,0 +1,70 @@
+diff --git a/src/send_queue/progress.rs b/src/send_queue/progress.rs
+index 6277882d165806af2fc69aea9f3a27a8a188e737..20c99be33f72bcbfa627e1c64503f85dc9f3476c 100644
+--- a/src/send_queue/progress.rs
++++ b/src/send_queue/progress.rs
+@@ -83,14 +83,10 @@
+         queue: &QueueStorage,
+     ) -> MediaUploadProgressInfo {
+         // Determine the item's index, if this is a gallery upload.
+-        let index = {
+-            cfg_select! {
+-                feature = "unstable-msc4274" => accumulated.len(),
+-                _ => {
+-                    0 // Before MSC4274 only a single file (and thumbnail) could be sent per event.
+-                }
+-            }
+-        };
++        #[cfg(feature = "unstable-msc4274")]
++        let index = accumulated.len();
++        #[cfg(not(feature = "unstable-msc4274"))]
++        let index = 0; // Before MSC4274 only a single file (and thumbnail) could be sent per event.
+ 
+         // Get the size of the file being uploaded from the event cache.
+         let bytes = match room.client().media_store().lock().await {
+diff --git a/src/sliding_sync/builder.rs b/src/sliding_sync/builder.rs
+index 7a7952a8ea5c8146988ec8c75301528cae0b2378..c68bccf58e394c536d84b15483e7d7f8c83902bc 100644
+--- a/src/sliding_sync/builder.rs
++++ b/src/sliding_sync/builder.rs
+@@ -290,26 +290,22 @@
+             lists.insert(list.name().to_owned(), list);
+         }
+ 
+-        let (share_pos, pos) = {
+-            cfg_select! {
+-                feature = "e2e-encryption" => {
+-                    if self.share_pos {
+-                        // If the sliding sync instance is configured to share
+-                        // its current sync position, we will restore it from
+-                        // the cache.
+-                        (
+-                            true,
+-                            super::cache::restore_sliding_sync_state(&client, &self.storage_key)
+-                                .await?
+-                                .and_then(|fields| fields.pos),
+-                        )
+-                    } else {
+-                        (false, None)
+-                    }
+-                }
+-                _ => (false, None),
+-            }
+-        };
++        #[cfg(feature = "e2e-encryption")]
++        let (share_pos, pos) = if self.share_pos {
++            // If the sliding sync instance is configured to share
++            // its current sync position, we will restore it from
++            // the cache.
++            (
++                true,
++                super::cache::restore_sliding_sync_state(&client, &self.storage_key)
++                    .await?
++                    .and_then(|fields| fields.pos),
++            )
++        } else {
++            (false, None)
++        };
++        #[cfg(not(feature = "e2e-encryption"))]
++        let (share_pos, pos) = (false, None);
+ 
+         let lists = AsyncRwLock::new(lists);
+ 

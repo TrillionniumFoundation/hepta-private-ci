@@ -26,6 +26,7 @@ use std::ffi::c_void;
 use std::fs::File;
 use std::os::windows::io::AsHandle;
 use std::os::windows::io::AsRawHandle;
+use std::os::windows::io::BorrowedHandle;
 use std::os::windows::io::FromRawHandle;
 use std::os::windows::io::OwnedHandle;
 use std::path::Path;
@@ -55,7 +56,6 @@ use windows_sys::Win32::System::Threading::PROCESS_INFORMATION;
 use windows_sys::Win32::System::Threading::PROCESS_QUERY_LIMITED_INFORMATION;
 use windows_sys::Win32::System::Threading::PROCESS_SYNCHRONIZE;
 use windows_sys::Win32::System::Threading::STARTUPINFOW;
-use windows_sys::Win32::System::Threading::TerminateProcess;
 use windows_sys::Win32::System::Threading::WaitForSingleObject;
 
 const RUNNER_SPAWN_READY_TIMEOUT: Duration = Duration::from_secs(15);
@@ -63,6 +63,12 @@ const RUNNER_PIPE_CONNECT_TIMEOUT: Duration = Duration::from_secs(15);
 const RUNNER_SPAWN_READY_POLL_INTERVAL: Duration = Duration::from_millis(5);
 const RUNNER_ERROR_MODE_FLAGS: u32 = 0x0001 | 0x0002;
 const WAIT_OBJECT_0: u32 = 0;
+
+#[path = "runner_process.rs"]
+mod process;
+pub use process::RunnerCleanupReconciliation;
+pub(crate) use process::RunnerProcessOwner;
+pub use process::reconcile_runner_cleanup;
 
 #[derive(Debug)]
 struct RunnerLogonError {
@@ -108,6 +114,7 @@ pub(crate) struct RunnerTransport {
     pipe_write: File,
     pipe_read: File,
     managed_base: FreshManagedRunnerBase,
+    process: RunnerProcessOwner,
 }
 
 /// Born only in this original CreateProcessWithLogonW owner. No raw adoption,
@@ -211,6 +218,7 @@ pub(crate) fn retry_runner_spawn_once<T>(
 impl RunnerTransport {
     pub(crate) fn send_spawn_request(&mut self, request: SpawnRequest) -> Result<()> {
         self.managed_base.revalidate()?;
+        self.process.arm_timeout(request.timeout_ms)?;
         let spawn_request = FramedMessage {
             version: IPC_PROTOCOL_VERSION,
             message: Message::SpawnRequest {
@@ -235,18 +243,24 @@ impl RunnerTransport {
         }
     }
 
-    pub(crate) fn into_files(self) -> (File, File) {
-        (self.pipe_write, self.pipe_read)
+    pub(crate) fn into_parts(mut self) -> Result<(File, File, RunnerProcessOwner)> {
+        self.process.retain_managed_base(self.managed_base)?;
+        Ok((self.pipe_write, self.pipe_read, self.process))
     }
 }
 
 fn try_take_completed_connect_result(
     connect_thread: &mut Option<thread::JoinHandle<()>>,
     connect_result_rx: &mpsc::Receiver<Result<()>>,
-    thread_handle: HANDLE,
+    thread_handle: BorrowedHandle<'_>,
     pipe_label: &str,
 ) -> Result<Option<Result<()>>> {
-    let thread_wait = unsafe { WaitForSingleObject(thread_handle, 0) };
+    let thread_wait = unsafe {
+        WaitForSingleObject(
+            thread_handle.as_raw_handle() as HANDLE,
+            /*dwmilliseconds*/ 0,
+        )
+    };
     if thread_wait != WAIT_OBJECT_0 {
         return Ok(None);
     }
@@ -295,8 +309,10 @@ fn connect_pipe_with_timeout(
                     return;
                 }
 
-                // Publish the helper thread HANDLE before the blocking pipe connect so the
-                // parent can cancel this specific operation if it times out.
+                let thread_handle = unsafe { OwnedHandle::from_raw_handle(thread_handle as _) };
+                // Transfer the helper thread owner before the blocking pipe connect so the
+                // parent can cancel this specific operation if it times out. A failed send
+                // drops the same owner instead of leaking the duplicated HANDLE.
                 let _ = thread_handle_tx.send(Ok(thread_handle));
 
                 let result = connect_pipe(h_pipe, expected_runner_pid)
@@ -309,7 +325,7 @@ fn connect_pipe_with_timeout(
         anyhow::anyhow!("runner {pipe_label} connect thread exited before publishing its handle")
     })??;
 
-    let result = match connect_result_rx.recv_timeout(RUNNER_PIPE_CONNECT_TIMEOUT) {
+    match connect_result_rx.recv_timeout(RUNNER_PIPE_CONNECT_TIMEOUT) {
         Ok(result) => {
             if let Some(connect_thread) = connect_thread.take() {
                 let _ = connect_thread.join();
@@ -320,12 +336,13 @@ fn connect_pipe_with_timeout(
             if let Some(result) = try_take_completed_connect_result(
                 &mut connect_thread,
                 &connect_result_rx,
-                thread_handle,
+                thread_handle.as_handle(),
                 &pipe_label,
             )? {
                 result
             } else {
-                let cancel_ok = unsafe { CancelSynchronousIo(thread_handle) };
+                let cancel_ok =
+                    unsafe { CancelSynchronousIo(thread_handle.as_raw_handle() as HANDLE) };
                 if cancel_ok == 0 {
                     let err = unsafe { GetLastError() };
                     if err != ERROR_NOT_FOUND {
@@ -335,7 +352,7 @@ fn connect_pipe_with_timeout(
                     } else if let Some(result) = try_take_completed_connect_result(
                         &mut connect_thread,
                         &connect_result_rx,
-                        thread_handle,
+                        thread_handle.as_handle(),
                         &pipe_label,
                     )? {
                         result
@@ -364,13 +381,7 @@ fn connect_pipe_with_timeout(
                 "runner {pipe_label} connect thread exited before reporting its result"
             ))
         }
-    };
-
-    unsafe {
-        CloseHandle(thread_handle);
     }
-
-    result
 }
 
 fn create_runner_pipes(
@@ -394,6 +405,7 @@ pub(crate) fn spawn_runner_transport(
     log_dir: Option<&Path>,
     spawn_request: SpawnRequest,
 ) -> Result<RunnerTransport> {
+    let admission = process::admit_runner()?;
     anyhow::ensure!(
         dunce::canonicalize(codex_home)? == dunce::canonicalize(&spawn_request.real_codex_home)?,
         "managed source and spawn request scopes differ"
@@ -480,6 +492,10 @@ pub(crate) fn spawn_runner_transport(
         return Err(RunnerLogonError { code: err }.into());
     }
     let expected_runner_pid = pi.dwProcessId;
+    let mut runner_process = RunnerProcessOwner::from_admission(
+        unsafe { OwnedHandle::from_raw_handle(pi.hProcess as _) },
+        admission,
+    );
 
     let connect_result = (|| -> Result<FreshManagedRunnerBase> {
         // This is the sole constructor: actual returned PI, never caller PID/token/handle.
@@ -544,19 +560,10 @@ pub(crate) fn spawn_runner_transport(
 
     let managed_base = match connect_result {
         Ok(managed_base) => managed_base,
-        Err(err) => {
-            unsafe {
-                // Keep the process handle alive until the pipe handshake finishes. If the handshake
-                // fails after the runner process has already launched, we still need a way to stop
-                // that child instead of leaking a stray `codex-command-runner.exe`.
-                if pi.hProcess != 0 {
-                    let _ = TerminateProcess(pi.hProcess, 1);
-                    CloseHandle(pi.hProcess);
-                }
-            }
+        Err(error) => {
             drop(h_pipe_in);
             drop(h_pipe_out);
-            return Err(err);
+            return Err(runner_process.reconcile_failure(error));
         }
     };
 
@@ -566,6 +573,7 @@ pub(crate) fn spawn_runner_transport(
         pipe_write: File::from(h_pipe_in),
         pipe_read: File::from(h_pipe_out),
         managed_base,
+        process: runner_process,
     };
     let startup_result = (|| -> Result<()> {
         // Keep the runner process HANDLE alive until the *entire* startup handshake finishes.
@@ -575,24 +583,10 @@ pub(crate) fn spawn_runner_transport(
         transport.read_spawn_ready()?;
         Ok(())
     })();
-    if let Err(err) = startup_result {
-        unsafe {
-            if pi.hProcess != 0 {
-                let _ = TerminateProcess(pi.hProcess, 1);
-                CloseHandle(pi.hProcess);
-            }
-        }
+    if let Err(error) = startup_result {
+        let error = transport.process.reconcile_failure(error);
         drop(transport);
-        return Err(err);
-    }
-
-    unsafe {
-        if pi.hProcess != 0 {
-            // The runner has now connected both pipes *and* acknowledged the spawn request, so
-            // startup is complete. The transport retains its pipes and the independently held
-            // original managed process/token observation owners.
-            CloseHandle(pi.hProcess);
-        }
+        return Err(error);
     }
 
     Ok(transport)

@@ -1,6 +1,7 @@
 use super::DesktopCapability;
 use super::LaunchDesktop;
 use super::current_window_station_name;
+use crate::legacy_admission_tests::assert_unavailable;
 use crate::token::LocalSid;
 use crate::token::get_current_token_for_restriction;
 use crate::token::legacy_characterization::create_readonly_token_with_caps_from;
@@ -151,6 +152,116 @@ fn desktop_rejects_unrestricted_and_invalid_tokens() -> Result<()> {
             );
         }
     }
+    Ok(())
+}
+
+#[test]
+fn legacy_refuses_before_workspace_desktop_mechanism_fixture() -> Result<()> {
+    let base = TokenHandle(unsafe { get_current_token_for_restriction()? });
+    let capability = LocalSid::from_string("S-1-5-21-101-202-303-404")?;
+    let other_capability = LocalSid::from_string("S-1-5-21-101-202-303-405")?;
+    for capability in [&capability, &other_capability] {
+        assert_unavailable(unsafe {
+            crate::token::create_workspace_write_token_with_caps_from(
+                base.0,
+                &[capability.as_ptr()],
+            )
+            .map(TokenHandle)
+        });
+    }
+    // No process is launched: these test-only tokens exercise only the private
+    // desktop created and owned below. Legacy admission remains unavailable.
+    let workspace = TokenHandle(unsafe {
+        create_workspace_write_token_with_caps_from(base.0, &[capability.as_ptr()])?
+    });
+    let other_workspace = TokenHandle(unsafe {
+        create_workspace_write_token_with_caps_from(base.0, &[other_capability.as_ptr()])?
+    });
+    let desktop = LaunchDesktop::prepare(
+        workspace.0,
+        /*use_private_desktop*/ true,
+        /*logs_base_dir*/ None,
+    )?;
+    let name = &desktop
+        ._private_desktop
+        .as_ref()
+        .expect("private desktop")
+        .name;
+    assert_eq!(desktop_write_access(workspace.0, name)?, ERROR_SUCCESS);
+    assert_eq!(
+        desktop_write_access(other_workspace.0, name)?,
+        ERROR_ACCESS_DENIED
+    );
+    assert!(
+        LaunchDesktop::prepare(
+            workspace.0,
+            /*use_private_desktop*/ false,
+            /*logs_base_dir*/ None,
+        )
+        .is_err()
+    );
+    Ok(())
+}
+
+#[test]
+fn legacy_refuses_before_readonly_desktop_mechanism_fixture() -> Result<()> {
+    let base = TokenHandle(unsafe { get_current_token_for_restriction()? });
+    let capability = LocalSid::from_string("S-1-5-21-101-202-303-406")?;
+    assert_unavailable(unsafe {
+        crate::token::create_readonly_token_with_caps_from(base.0, &[capability.as_ptr()])
+            .map(TokenHandle)
+    });
+    // Private-desktop access and the default-desktop selector remain native
+    // mechanism assertions; neither starts a process under this fixture token.
+    let readonly = TokenHandle(unsafe {
+        create_readonly_token_with_caps_from(base.0, &[capability.as_ptr()])?
+    });
+    let desktop = LaunchDesktop::prepare(
+        readonly.0, /*use_private_desktop*/ true, /*logs_base_dir*/ None,
+    )?;
+    let name = &desktop
+        ._private_desktop
+        .as_ref()
+        .expect("private desktop")
+        .name;
+    assert_eq!(desktop_write_access(readonly.0, name)?, ERROR_SUCCESS);
+    let default = LaunchDesktop::prepare(
+        readonly.0, /*use_private_desktop*/ false, /*logs_base_dir*/ None,
+    )?;
+    assert_eq!(
+        default.startup_name,
+        to_wide(format!("{}\\Default", current_window_station_name()?))
+    );
+    Ok(())
+}
+
+#[test]
+fn workspace_private_desktop_requires_a_qualified_token_backend() -> Result<()> {
+    let base = TokenHandle(unsafe { get_current_token_for_restriction()? });
+    let capability = LocalSid::from_string("S-1-5-21-101-202-303-404")?;
+    let other_capability = LocalSid::from_string("S-1-5-21-101-202-303-405")?;
+    for capability in [&capability, &other_capability] {
+        // Keep the valid base and capability alive; admission must refuse before
+        // a legacy token can be used for any desktop access.
+        assert_unavailable(unsafe {
+            crate::token::create_workspace_write_token_with_caps_from(
+                base.0,
+                &[capability.as_ptr()],
+            )
+            .map(TokenHandle)
+        });
+    }
+    Ok(())
+}
+
+#[test]
+fn readonly_desktop_requires_a_qualified_token_backend() -> Result<()> {
+    let base = TokenHandle(unsafe { get_current_token_for_restriction()? });
+    let capability = LocalSid::from_string("S-1-5-21-101-202-303-406")?;
+    assert_unavailable(unsafe {
+        crate::token::create_readonly_token_with_caps_from(base.0, &[capability.as_ptr()])
+            .map(TokenHandle)
+    });
     Ok(())
 }
 

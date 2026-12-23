@@ -834,6 +834,7 @@ pub use neuron_generation_update_selection::AgentdGenerationSelectionObservation
 #[cfg(unix)]
 pub use neuron_generation_update_selection::AgentdSelectedGenerationV1;
 pub use neuron_runtime::AgentdNeuronOwner;
+pub use neuron_runtime::PreparedAgentdNeuronTickV1;
 #[cfg(target_os = "linux")]
 pub use neuron_v13_generation_bootstrap::AgentdV13GenerationBootstrapConfigV1;
 #[cfg(target_os = "linux")]

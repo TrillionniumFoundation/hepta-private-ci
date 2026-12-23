@@ -56,6 +56,7 @@ const INHERITED_ACE: u8 = 0x10;
 const ACCESS_ALLOWED_ACE_TYPE: u8 = 0;
 const ACCESS_DENIED_ACE_TYPE: u8 = 1;
 const GENERIC_READ_MASK: u32 = 0x8000_0000;
+#[cfg(test)]
 const GENERIC_WRITE_MASK: u32 = 0x4000_0000;
 const DENY_ACCESS: i32 = 3;
 
@@ -203,22 +204,31 @@ unsafe fn dacl_mask_allows_with_scope(
 }
 
 /// Path-based wrapper around the mask check (single DACL fetch).
-pub fn path_mask_allows(
+///
+/// # Safety
+/// Every pointer in psids must refer to a complete, valid SID that is correctly
+/// aligned, readable and unchanged for this entire call. The caller retains
+/// each SID allocation; this function neither takes ownership nor frees it.
+pub unsafe fn path_mask_allows(
     path: &Path,
     psids: &[*mut c_void],
     desired_mask: u32,
     require_all_bits: bool,
 ) -> Result<bool> {
-    path_mask_allows_with_scope(
-        path,
-        psids,
-        desired_mask,
-        require_all_bits,
-        AceScope::Effective,
-    )
+    // SAFETY: the caller retains valid SID allocations for this complete query.
+    unsafe {
+        path_mask_allows_with_scope(
+            path,
+            psids,
+            desired_mask,
+            require_all_bits,
+            AceScope::Effective,
+        )
+    }
 }
 
-fn path_mask_allows_with_scope(
+// The caller retains the same valid SID allocations required by path_mask_allows.
+unsafe fn path_mask_allows_with_scope(
     path: &Path,
     psids: &[*mut c_void],
     desired_mask: u32,
@@ -276,10 +286,30 @@ pub unsafe fn dacl_has_write_allow_for_sid(p_dacl: *mut ACL, psid: *mut c_void) 
     false
 }
 
-#[derive(Clone, Copy)]
-enum DenyAceScope {
-    Object,
-    Recursive,
+/// Checks a complete effective and recursively inherited write deny for a directory.
+///
+/// # Safety
+/// The caller must retain a valid ACL (or null) and valid SID throughout this query.
+pub unsafe fn dacl_has_write_deny_for_sid(p_dacl: *mut ACL, psid: *mut c_void) -> bool {
+    deny::has_complete_deny(
+        p_dacl,
+        psid,
+        DenyAceKind::Write.mask(),
+        deny::DenyTarget::Directory,
+    )
+}
+
+/// Checks a complete effective and recursively inherited read deny for a directory.
+///
+/// # Safety
+/// The caller must retain a valid ACL (or null) and valid SID throughout this query.
+pub unsafe fn dacl_has_read_deny_for_sid(p_dacl: *mut ACL, psid: *mut c_void) -> bool {
+    deny::has_complete_deny(
+        p_dacl,
+        psid,
+        DenyAceKind::Read.mask(),
+        deny::DenyTarget::Directory,
+    )
 }
 
 // SAFETY: callers retain a valid ACL (or null) and valid SID throughout this query.
@@ -397,7 +427,12 @@ unsafe fn dacl_allow_mask_needs_refresh(
 }
 
 /// Returns whether any provided SID needs its writable-root allow ACE refreshed.
-pub fn path_write_aces_need_refresh(path: &Path, psids: &[*mut c_void]) -> Result<bool> {
+///
+/// # Safety
+/// Every pointer in psids must refer to a complete, valid SID that is correctly
+/// aligned, readable and unchanged for this entire call. The caller retains
+/// each SID allocation; this function neither takes ownership nor frees it.
+pub unsafe fn path_write_aces_need_refresh(path: &Path, psids: &[*mut c_void]) -> Result<bool> {
     unsafe {
         let (p_dacl, p_sd) = fetch_dacl_handle(path)?;
         let needs_refresh = psids.iter().any(|psid| {
@@ -606,6 +641,9 @@ pub unsafe fn add_allow_ace(path: &Path, psid: *mut c_void) -> Result<bool> {
 
 /// Adds a deny ACE to prevent write/append/delete for the given SID on the target path.
 ///
+/// Existing denies are preserved, including broader denies that also block reads.
+/// This function adds missing denial; it does not migrate old ACLs.
+///
 /// # Safety
 /// Caller must ensure `psid` points to a valid SID and `path` refers to an existing file or directory.
 pub unsafe fn add_deny_write_ace(path: &Path, psid: *mut c_void) -> Result<bool> {
@@ -615,9 +653,9 @@ pub unsafe fn add_deny_write_ace(path: &Path, psid: *mut c_void) -> Result<bool>
 /// Deny filesystem mutation without denying the read/synchronization rights.
 ///
 /// This operates only on an already-authorized managed subject; it does not
-/// create role authority. Legacy generic-write denies are deliberately kept by
-/// `add_deny_write_ace` for their original diagnostic controls. New full-token
-/// callers must use this narrower operation and verify restrictive RX separately.
+/// create role authority. Existing broader denies remain untouched. Fresh
+/// write denies and this operation use the same specific mutation rights;
+/// full-token callers must still verify restrictive RX separately.
 ///
 /// # Safety
 /// `psid` must identify the managed role authorized for this exact existing path.
@@ -632,25 +670,30 @@ enum DenyAceKind {
     FilesystemMutation,
 }
 
+#[derive(Clone, Copy)]
+enum DenyAceScope {
+    Object,
+    Recursive,
+}
+
+impl DenyAceScope {
+    fn inheritance(self) -> u32 {
+        match self {
+            Self::Object => 0,
+            Self::Recursive => CONTAINER_INHERIT_ACE | OBJECT_INHERIT_ACE,
+        }
+    }
+}
+
 impl DenyAceKind {
     fn mask(self) -> u32 {
         match self {
             Self::Read => FILE_GENERIC_READ | GENERIC_READ_MASK,
-            Self::Write => {
-                FILE_GENERIC_WRITE
-                    | FILE_WRITE_DATA
-                    | FILE_APPEND_DATA
-                    | FILE_WRITE_EA
-                    | FILE_WRITE_ATTRIBUTES
-                    | GENERIC_WRITE_MASK
-                    | DELETE
-                    | FILE_DELETE_CHILD
-            }
-            // FILE_GENERIC_WRITE also contains READ_CONTROL and SYNCHRONIZE.
-            // Denying it prevents an unchanged full-token read from succeeding.
-            // Security-descriptor mutation is not a data write and is reviewed
-            // separately by full-token admission and its negative controls.
-            Self::FilesystemMutation => {
+            Self::Write | Self::FilesystemMutation => {
+                // Generic write includes READ_CONTROL and SYNCHRONIZE, which
+                // reads also request. Keep those shared rights out of this deny.
+                // Security-descriptor mutation is not a data write and is reviewed
+                // separately by full-token admission and its negative controls.
                 FILE_WRITE_DATA
                     | FILE_APPEND_DATA
                     | FILE_WRITE_EA

@@ -150,7 +150,7 @@ pub(crate) async fn run(args: &Args, evidence: Arc<Evidence>) -> Result<Value> {
     let binding = TurnBinding {
         run_id,
         turn_id,
-        generation: Generation::new(1)?,
+        generation: Generation::new(/*value*/ 1)?,
         admission_digest,
         deadline_unix_ms: now
             .checked_add(args.maximum_elapsed_seconds * 1_000)

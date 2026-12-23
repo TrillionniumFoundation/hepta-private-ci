@@ -52,8 +52,7 @@ enum WindowsSandboxBackend {
     Elevated,
 }
 
-/// Historical policy-to-backend mapping, evaluated only after public level admission.
-/// RestrictedToken and Disabled requests are rejected before this mapping runs.
+/// Map a requested filesystem policy to its backend, without admitting execution.
 ///
 /// A `WRITE_RESTRICTED` token limits ordinary write access through restricting
 /// SIDs, but Windows can authorize deletion through a parent directory's
@@ -62,10 +61,13 @@ enum WindowsSandboxBackend {
 /// declared writable roots. Explicit filesystem overrides have the same
 /// problem because their effective parent ACLs are not part of the token.
 ///
-/// This mapping is retained for policy classification tests. It does not qualify
-/// the direct token backend, or authorize changing a RestrictedToken request into
-/// an Elevated one. Public admission requires the explicit Elevated level. If
-/// that broker is unavailable, launch still fails without a legacy fallback.
+/// Explicit Elevated requests map to the broker's separate provisioning path.
+/// The public entry refuses both unqualified backends before this selector,
+/// including profiles this mapping would otherwise redirect to the broker. Disabled is an
+/// invalid level for this sandbox-session API; ordinary disabled execution uses
+/// SandboxType::None outside it. Neither backend selection nor a read-only profile
+/// qualifies a deletion boundary under ambient parent rights. There is no fallback
+/// from a failed backend to unrestricted execution.
 fn select_windows_sandbox_backend(
     request: &WindowsSandboxSessionRequest<'_>,
 ) -> Result<WindowsSandboxBackend> {
@@ -101,9 +103,13 @@ pub async fn spawn_windows_sandbox_session_for_level(
 ) -> Result<SpawnedProcess> {
     match request.windows_sandbox_level {
         WindowsSandboxLevel::RestrictedToken => {
+            // Refuse before the selector can turn a requested legacy workspace
+            // or override into broker provisioning.
             crate::legacy_admission::require_legacy_filesystem_isolation()?;
         }
-        WindowsSandboxLevel::Elevated => {}
+        WindowsSandboxLevel::Elevated => {
+            crate::elevated_admission::require_elevated_filesystem_isolation()?;
+        }
         WindowsSandboxLevel::Disabled => {
             bail!("disabled Windows sandbox level cannot launch a sandbox session");
         }

@@ -228,6 +228,18 @@ ORIGINAL_EVIDENCE_FILES = {
         "df98ccc5ca1d7c87f4e1ab5bf99aca9b3190b2bab4e00e758c0caeed6d2aa154",
         18942,
     ),
+    "qualification/dot-verification/20261024-legacy-holdout-bytes/legacy_golden_writer.rs": (
+        "967e07dd9fa0abc8f4e96ee3699d474b56f16b6cbc9a0bea73222703e810d02f",
+        3194,
+    ),
+    "qualification/dot-verification/20261024-legacy-holdout-bytes/preformat-legacy_byte_migration_tests.rs": (
+        "41e470489f2e75a662218d642358a1b2e16c44d72caa42eb68b22f29c69aaa18",
+        6663,
+    ),
+    "qualification/dot-verification/20261024-legacy-holdout-bytes/preformat-paired_owner_tests.rs": (
+        "3dedf2ef8d4696ba9847ae09348728f4ced2143e55ee3cb6b65fc89cdd7c7fb4",
+        12176,
+    ),
 }
 
 
@@ -240,6 +252,15 @@ def verified_original_evidence_paths() -> frozenset[str]:
         Path(AUDIT_ORIGINAL_EVIDENCE_PREFIX),
         Path(RELOCATED_READER_EVIDENCE_PREFIX),
         Path(PREFORMAT_RESEARCH_EVIDENCE_PREFIX),
+        Path(
+            "qualification/dot-verification/20261024-legacy-holdout-bytes/legacy_golden_writer.rs"
+        ),
+        Path(
+            "qualification/dot-verification/20261024-legacy-holdout-bytes/preformat-legacy_byte_migration_tests.rs"
+        ),
+        Path(
+            "qualification/dot-verification/20261024-legacy-holdout-bytes/preformat-paired_owner_tests.rs"
+        ),
     )
     for relative, (expected_sha256, expected_size) in ORIGINAL_EVIDENCE_FILES.items():
         path = Path(relative)

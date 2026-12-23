@@ -1,8 +1,12 @@
 use super::*;
-use codex_windows_sandbox::add_deny_write_ace;
+use codex_windows_sandbox::add_deny_read_ace;
 use codex_windows_sandbox::ensure_allow_mask_aces;
 use codex_windows_sandbox::filesystem_capability_plan;
 use pretty_assertions::assert_eq;
+
+// These libtest fixtures share the production named mutex. This guard only
+// serializes their test bodies within this process.
+pub(super) static READ_ACL_TEST_MUTEX: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 fn subjects(plan: &FilesystemCapabilityPlan) -> ReadAclSubjects {
     ReadAclSubjects {
@@ -48,6 +52,7 @@ fn acl_bytes(file: &File) -> Vec<u8> {
 
 #[test]
 fn broad_normal_rx_cannot_skip_same_plan_restrictive_readback() {
+    let _test_guard = READ_ACL_TEST_MUTEX.lock().unwrap();
     let fixture = tempfile::tempdir().unwrap();
     let home = fixture.path().join("home");
     let root = fixture.path().join("runtime");
@@ -106,10 +111,10 @@ fn broad_normal_rx_cannot_skip_same_plan_restrictive_readback() {
     .unwrap();
     assert_eq!(acl_bytes(&held), observed);
     drop(repeated);
-    // Generic write-deny overlaps SYNCHRONIZE. A matching RX allow must not mask it.
+    // An explicit read deny overlaps RX. A matching RX allow must not mask it.
     let identities = subjects(&plan);
     unsafe {
-        add_deny_write_ace(
+        add_deny_read_ace(
             &root,
             identities.restrictive_rx.values().next().unwrap().as_ptr(),
         )

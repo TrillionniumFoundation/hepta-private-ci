@@ -602,6 +602,13 @@ crate.annotation(
     version = "0.5.0",
 )
 crate.annotation(
+    crate = "matrix-sdk",
+    patch_args = ["-p1"],
+    patches = ["//patches:matrix_sdk_nightly_cfg_select_compat.patch"],
+    repositories = ["crates"],
+    version = "0.20.1",
+)
+crate.annotation(
     crate = "matrix-sdk-crypto",
     patch_args = ["-p1"],
     patches = ["//patches:matrix_sdk_crypto_nightly_cfg_select_compat.patch"],

@@ -8,8 +8,7 @@ use anyhow::Context;
 use anyhow::Result;
 use anyhow::ensure;
 use rand::RngCore;
-use rand::SeedableRng;
-use rand::rngs::SmallRng;
+use rand::rngs::OsRng;
 use std::collections::HashMap;
 use std::fs;
 use std::io::Read;
@@ -30,15 +29,23 @@ pub fn cap_sid_file(codex_home: &Path) -> PathBuf {
     codex_home.join("cap_sid.v3.json")
 }
 
-fn make_random_cap_sid_string() -> String {
-    let mut rng = SmallRng::from_entropy();
+fn random_identity() -> Result<[u8; 16]> {
+    let mut bytes = [0_u8; 16];
+    OsRng
+        .try_fill_bytes(&mut bytes)
+        .map_err(|error| anyhow::anyhow!("capability identity entropy unavailable: {error}"))?;
+    Ok(bytes)
+}
+
+fn make_random_cap_sid_string() -> Result<String> {
+    let random = u128::from_le_bytes(random_identity()?);
     let [a, b, c, d] = [
-        rng.next_u32(),
-        rng.next_u32(),
-        rng.next_u32(),
-        rng.next_u32(),
+        random as u32,
+        (random >> 32) as u32,
+        (random >> 64) as u32,
+        (random >> 96) as u32,
     ];
-    format!("S-1-5-21-{a}-{b}-{c}-{d}")
+    Ok(format!("S-1-5-21-{a}-{b}-{c}-{d}"))
 }
 
 fn require_absent(path: &Path) -> Result<()> {
@@ -147,13 +154,12 @@ fn with_registry<T>(
     let mut caps = if fresh {
         require_absent(&path)
             .context("registry without its original checkpoint; refusing adoption")?;
-        let mut rng = SmallRng::from_entropy();
-        let generation = format!("{:016x}{:016x}", rng.next_u64(), rng.next_u64());
+        let generation = format!("{:032x}", u128::from_le_bytes(random_identity()?));
         CapSids {
             version: REGISTRY_VERSION,
             generation,
-            workspace: make_random_cap_sid_string(),
-            readonly: make_random_cap_sid_string(),
+            workspace: make_random_cap_sid_string()?,
+            readonly: make_random_cap_sid_string()?,
             workspace_by_cwd: HashMap::new(),
             writable_root_by_path: HashMap::new(),
             readable_root_by_path: HashMap::new(),
@@ -217,7 +223,7 @@ fn register_root(caps: &mut CapSids, key: String, role: RootRole) -> Result<Stri
             < MAX_REGISTERED_ROOTS,
         "capability registry full; refusing live identity eviction"
     );
-    let sid = make_random_cap_sid_string();
+    let sid = make_random_cap_sid_string()?;
     match role {
         RootRole::Workspace => {
             caps.workspace_by_cwd.insert(key, sid.clone());
