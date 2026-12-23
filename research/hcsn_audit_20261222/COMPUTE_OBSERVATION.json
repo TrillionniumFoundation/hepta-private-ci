@@ -162,5 +162,36 @@
       "numeric_interface_gap": "Observed direct-linux-x86_64.v1 profile declares integer/bool scalar ABI and no f64 arithmetic or exp/expm1/log1p/sqrt interfaces; no HCSN native kernel executed"
     }
   },
-  "scope": "Observed discovery, build and request states only. No claimed cloud scientific run, HIA training, hardware advantage or continuous 20-hour research completion."
+  "scope": "Observed discovery, build, request states and separately identified local fixed-feature experiments. No claimed new cloud scientific run, HIA model training, hardware advantage, independent-test superiority or continuous20-hour research completion.",
+  "local_followups": [
+    {
+      "kind": "coupled_fixed_H_equilibrium_qualification",
+      "receipt": "../../tools/hcsn/fixed_upper_cost_20261222/COUPLED_QUALIFICATION.json",
+      "status": "passed",
+      "converged_forwards": 329,
+      "scalar_inverse_calls": 7923,
+      "training": false
+    },
+    {
+      "kind": "frozen_readout_ridge_and_RLS",
+      "receipt": "../../tools/hcsn/frozen_readout_rls_20261222/RESULTS.json",
+      "passed_numerical_checks": true,
+      "fit_rows": 256,
+      "development_rows": 1495,
+      "body_forwards": 0,
+      "body_vjps": 0,
+      "result": "Squared objective decreases; development CE and accuracy worsen"
+    },
+    {
+      "kind": "frozen_readout_cross_entropy_Newton",
+      "receipt": "../../tools/hcsn/frozen_readout_ce_20261222/RESULTS.json",
+      "status": "stationary",
+      "accepted_updates": 4,
+      "fit_rows": 256,
+      "development_rows": 1495,
+      "body_forwards": 0,
+      "body_vjps": 0,
+      "result": "Fit and development CE decrease; development correct count decreases from1135 to1127"
+    }
+  ]
 }
