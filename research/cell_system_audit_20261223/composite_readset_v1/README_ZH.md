@@ -84,3 +84,7 @@ scoped `just fix -p codex-hepta-neuron -p codex-hepta-agentd --locked` 实际 ex
 主代理重新核对完整 810 成员、两个包之间的 36 份最终源码、原始四项 V7 执行日志及双 baseline 恢复，并阅读词法差异及 99 hunk 分类。读取同一次产物的 checker 再次核实全部 20 个 MEM f0 帧、12 个原始子进程、8 个零调用冷消费、原 deadline 与四组实际选择；新增 Rust、native、科学执行均为 0。第一次 root 日志解析器在 Bellman 显式 `0 skipped` 文本上拒绝，修正为整数比较后读取同一日志，原测试结果没有改变。
 
 本次代码父提交 `231234fac8869abf7f0dfbfc781faf0a6b7539d8` 已包含 MEM 主机闭环与 CI 修复，和本片 36 路径没有交集。组件原始验证基线仍是 ef28，新的同提交 CLI 构建与真实 App Server 核查另行冻结执行，不把历史 CLI 当成当前产物。最终分支的完整 CI 尚待观察。
+
+## 附件传输恢复状态
+
+发布时本地执行环境离线。完整原始 raw 包的 8 个有序字节分片、最终 36 源包、完整差异和人工格式审阅说明均已通过现有远端副本取回，并核对原身份；没有重跑测试或 native。仅本地生成的可选 `ROOT_REVIEW_DETAILS_V1.tar.gz` 尚未取回，因此此目录没有该文件，也不提供其不存在的下载链接。两份逐 hunk/词法分类 JSON 的原身份保留在 `RECOVERY_NOTICE_V1.json`，可用性明确为未附；人工审阅说明与 `ROOT_ARTIFACT_REVIEW_V7.json` 的摘要已附。原报告中提及的本地细粒度 JSON 路径应结合这份恢复说明阅读。原始执行包内容未改写。
