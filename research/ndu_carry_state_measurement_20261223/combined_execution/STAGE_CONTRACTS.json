@@ -1,0 +1,73 @@
+{
+  "dag_checks": {
+    "module": "check_ndu_torch",
+    "names_include_json_suffix": false,
+    "emit_names": [
+      "dag_all_parameters_shared_child_and_tensor_alias",
+      "two_carry_steps_proxy_rewards_to_recursive_ndu",
+      "ndu_torch_summary"
+    ],
+    "required_result": {
+      "passed": true,
+      "checks": 2
+    },
+    "record_byte_cap": 1048576,
+    "record_total_cap": 2097152,
+    "scope": "Two new CPU/F64 first-order connections; no old suite or train input semantic read"
+  },
+  "paired_measurement": {
+    "module": "paired_measurement",
+    "names_include_json_suffix": true,
+    "emit_names": [
+      "INPUT_BINDINGS.json",
+      "roots/context_08.json",
+      "legacy/context_08.json",
+      "roots/context_09.json",
+      "legacy/context_09.json",
+      "roots/context_10.json",
+      "legacy/context_10.json",
+      "roots/context_11.json",
+      "legacy/context_11.json",
+      "roots/context_12.json",
+      "legacy/context_12.json",
+      "roots/context_13.json",
+      "legacy/context_13.json",
+      "roots/context_14.json",
+      "legacy/context_14.json",
+      "roots/context_15.json",
+      "legacy/context_15.json",
+      "carry/context_08.json",
+      "carry/context_09.json",
+      "carry/context_10.json",
+      "carry/context_11.json",
+      "carry/context_12.json",
+      "carry/context_13.json",
+      "carry/context_14.json",
+      "carry/context_15.json",
+      "PAIRED_INDEX.json",
+      "geometry/root_f64.json",
+      "geometry/root_f32.json",
+      "geometry/legacy_a0_signminus_f32.json",
+      "geometry/legacy_a0_signplus_f32.json",
+      "geometry/legacy_a1_signminus_f32.json",
+      "geometry/legacy_a1_signplus_f32.json",
+      "geometry/legacy_a2_signminus_f32.json",
+      "geometry/legacy_a2_signplus_f32.json",
+      "geometry/legacy_a3_signminus_f32.json",
+      "geometry/legacy_a3_signplus_f32.json",
+      "geometry/carry_f64.json",
+      "geometry/carry_f32.json",
+      "SUMMARY.json"
+    ],
+    "required_result": {
+      "completed": true,
+      "retained_json_records": 39,
+      "logical_pairs": 64,
+      "carry_scalar_trajectories": 8,
+      "new_parameters_or_rng_or_optimizer_calls": 0
+    },
+    "record_byte_cap": 1048576,
+    "record_total_cap": 16777216,
+    "scope": "Fixed train8..15 new-root MLP versus zero-drive full-state continuation; no quality/NDU/model update; historical word differences preserved"
+  }
+}

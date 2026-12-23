@@ -1,0 +1,69 @@
+{
+  "schema": "combined-dag-paired-template-v1",
+  "status": "source-only-template-not-instantiated",
+  "source_refs": {
+    "dag": "715affca6265271f683f0763c01bd2f74bfb24ee",
+    "paired": "ccddab8f0876a6feaa0134a98c61086ea69d8843",
+    "dag_manifest": "000dbe79ae556ca23f7122cab28b278ffb72c5ca6d85c9656c1598aa0c09aab9",
+    "paired_manifest": "623a8620865fb0829033c5937bbbe76e819609c8f8cc5c33f3a150cdf0d176a0"
+  },
+  "input": {
+    "name": "carry_mlp_train_inputs.private.zip",
+    "bytes": 169517,
+    "sha256": "2eaf44e43385ab0ebf4eeb82dd787fabec3411688c5369e3a1bfb43685d9e109",
+    "source": "reported extraction; exact byte readback required at final source build",
+    "eval_labels_targets_heads": false
+  },
+  "profile": "private-ml-cpu600-as16g-art96m-v1",
+  "process_contract_sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
+  "limits": {
+    "wall": 600,
+    "cooperative_entry_emit": 576,
+    "CPU_soft": 550,
+    "CPU_hard": 560,
+    "AS": 17179869184,
+    "FSIZE": 4194304,
+    "artifact_total": 100663296,
+    "source_entry": 262144,
+    "embedded_payload": 524288,
+    "private_input_total": 8388608
+  },
+  "output": {
+    "user_files": 13,
+    "native_attestations": 2,
+    "provider_streams": 2,
+    "total_files": 17,
+    "ZIP_parts": {
+      "dag": 1,
+      "paired": 7,
+      "provenance": 2
+    },
+    "part_bytes": 4194304,
+    "unused_parts": "explicit zero-byte originals",
+    "stage_record_budgets": {
+      "dag": 2097152,
+      "paired": 16777216
+    },
+    "stage_raw_budgets": {
+      "dag": 3145728,
+      "paired": 25165824,
+      "provenance": 6291456
+    },
+    "complete_namespace_CRC_SHA_reconstruction": true,
+    "static_capacity_review_required_before_execution": true
+  },
+  "failure": {
+    "numeric_failure_still_runs_other_stage_if_identity_intact": true,
+    "identity_failure_stops_later_stage": true,
+    "preserve_complete_traceback_and_all_written_prefix": true,
+    "unemitted_RAM_not_claimed_preserved": true,
+    "missing_oversize_changed_unknown_hold_no_collect_release": true,
+    "no_scientific_retry": true
+  },
+  "collection": {
+    "native_stopped_and_not_alive": true,
+    "all17_files_and_two_attestations": true,
+    "two_durable_full_SHA_copies_before_collect": true
+  },
+  "execution_authorized": false
+}

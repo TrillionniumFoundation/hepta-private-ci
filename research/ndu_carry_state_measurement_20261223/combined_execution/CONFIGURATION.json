@@ -1,0 +1,180 @@
+{
+  "component_manifests": {
+    "dag_manifest": "000dbe79ae556ca23f7122cab28b278ffb72c5ca6d85c9656c1598aa0c09aab9",
+    "old_payload": "83cdc62134a7851136ddaa905fce396366e86fec786d6d1e0a1960fc25115810",
+    "paired_manifest": "623a8620865fb0829033c5937bbbe76e819609c8f8cc5c33f3a150cdf0d176a0"
+  },
+  "import_roots": [
+    "execution",
+    "dag",
+    "measurement",
+    "carry",
+    "core/phase",
+    "core/upstream"
+  ],
+  "inputs": {
+    "carry_mlp_train_inputs.private.zip": {
+      "bytes": 169517,
+      "sha256": "2eaf44e43385ab0ebf4eeb82dd787fabec3411688c5369e3a1bfb43685d9e109"
+    }
+  },
+  "licensing_scope": "EPIC source-material tag only; derived bundle remains private; no public-media authorization",
+  "modules": [
+    {
+      "name": "source_loader",
+      "path": "core/phase/source_loader.py"
+    },
+    {
+      "name": "bridge",
+      "path": "core/phase/bridge.py"
+    },
+    {
+      "name": "vectorized",
+      "path": "core/phase/vectorized.py"
+    },
+    {
+      "name": "carry_reference",
+      "path": "carry/carry_reference.py"
+    },
+    {
+      "name": "public_drive",
+      "path": "carry/public_drive.py"
+    },
+    {
+      "name": "feedback_step",
+      "path": "carry/feedback_step.py"
+    },
+    {
+      "name": "check_carry",
+      "path": "carry/check_carry.py"
+    },
+    {
+      "name": "carry_torch",
+      "path": "carry/carry_torch.py"
+    },
+    {
+      "name": "check_carry_torch",
+      "path": "carry/check_carry_torch.py"
+    },
+    {
+      "name": "recursive_ndu",
+      "path": "dag/recursive_ndu.py"
+    },
+    {
+      "name": "ndu_torch",
+      "path": "dag/ndu_torch.py"
+    },
+    {
+      "name": "check_ndu_torch",
+      "path": "dag/check_ndu_torch.py"
+    },
+    {
+      "name": "neural_media_codecs",
+      "path": "core/upstream/neural_media_codecs.py"
+    },
+    {
+      "name": "neural_media_model",
+      "path": "core/upstream/neural_media_model.py"
+    },
+    {
+      "name": "measurement_inputs",
+      "path": "measurement/measurement_inputs.py"
+    },
+    {
+      "name": "measurement_geometry",
+      "path": "measurement/measurement_geometry.py"
+    },
+    {
+      "name": "paired_measurement",
+      "path": "measurement/paired_measurement.py"
+    },
+    {
+      "name": "runtime_adapter",
+      "path": "execution/runtime_adapter.py"
+    }
+  ],
+  "private_manifest": {
+    "bytes": 521,
+    "sha256": "ae2a519cad718b767e9a0c11e1549ce786eeb997f51dae7166f4c06ca3fd0d0c"
+  },
+  "request_id": "hcsn-dag-torch-paired-state-54bd-v1",
+  "runtime_adapter_module": "runtime_adapter",
+  "schema": "combined-dag-paired-configuration-v1",
+  "source_refs": {
+    "dag": "715affca6265271f683f0763c01bd2f74bfb24ee",
+    "paired": "ccddab8f0876a6feaa0134a98c61086ea69d8843"
+  },
+  "stages": {
+    "dag_checks": {
+      "emit_names": [
+        "dag_all_parameters_shared_child_and_tensor_alias",
+        "two_carry_steps_proxy_rewards_to_recursive_ndu",
+        "ndu_torch_summary"
+      ],
+      "module": "check_ndu_torch",
+      "names_include_json_suffix": false,
+      "record_byte_cap": 1048576,
+      "record_total_cap": 2097152,
+      "required_result": {
+        "checks": 2,
+        "passed": true
+      },
+      "scope": "Two new CPU/F64 first-order connections; no old suite or train input semantic read"
+    },
+    "paired_measurement": {
+      "emit_names": [
+        "INPUT_BINDINGS.json",
+        "roots/context_08.json",
+        "legacy/context_08.json",
+        "roots/context_09.json",
+        "legacy/context_09.json",
+        "roots/context_10.json",
+        "legacy/context_10.json",
+        "roots/context_11.json",
+        "legacy/context_11.json",
+        "roots/context_12.json",
+        "legacy/context_12.json",
+        "roots/context_13.json",
+        "legacy/context_13.json",
+        "roots/context_14.json",
+        "legacy/context_14.json",
+        "roots/context_15.json",
+        "legacy/context_15.json",
+        "carry/context_08.json",
+        "carry/context_09.json",
+        "carry/context_10.json",
+        "carry/context_11.json",
+        "carry/context_12.json",
+        "carry/context_13.json",
+        "carry/context_14.json",
+        "carry/context_15.json",
+        "PAIRED_INDEX.json",
+        "geometry/root_f64.json",
+        "geometry/root_f32.json",
+        "geometry/legacy_a0_signminus_f32.json",
+        "geometry/legacy_a0_signplus_f32.json",
+        "geometry/legacy_a1_signminus_f32.json",
+        "geometry/legacy_a1_signplus_f32.json",
+        "geometry/legacy_a2_signminus_f32.json",
+        "geometry/legacy_a2_signplus_f32.json",
+        "geometry/legacy_a3_signminus_f32.json",
+        "geometry/legacy_a3_signplus_f32.json",
+        "geometry/carry_f64.json",
+        "geometry/carry_f32.json",
+        "SUMMARY.json"
+      ],
+      "module": "paired_measurement",
+      "names_include_json_suffix": true,
+      "record_byte_cap": 1048576,
+      "record_total_cap": 16777216,
+      "required_result": {
+        "carry_scalar_trajectories": 8,
+        "completed": true,
+        "logical_pairs": 64,
+        "new_parameters_or_rng_or_optimizer_calls": 0,
+        "retained_json_records": 39
+      },
+      "scope": "Fixed train8..15 new-root MLP versus zero-drive full-state continuation; no quality/NDU/model update; historical word differences preserved"
+    }
+  }
+}
