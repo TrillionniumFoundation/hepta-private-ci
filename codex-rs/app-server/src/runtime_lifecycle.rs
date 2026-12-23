@@ -15,8 +15,8 @@ use tokio_util::sync::CancellationToken;
 #[derive(Clone)]
 pub struct AppServerDrainHandle {
     request: CancellationToken,
-    pub(super) running_turns: Arc<AtomicUsize>,
-    pub(super) drained: Arc<AtomicBool>,
+    running_turns: Arc<AtomicUsize>,
+    drained: Arc<AtomicBool>,
     completed: Arc<AtomicBool>,
 }
 
@@ -33,6 +33,13 @@ impl AppServerDrainHandle {
     pub fn request_drain(&self) {
         // Repeated polls cannot erase completion of this one-shot lifetime.
         self.request.cancel();
+    }
+
+    /// Compare the backing drain owner, never matching counter values.
+    /// Keep the atomics private to the original App Server lifecycle module.
+    pub(super) fn same_owner_identity(&self, other: &Self) -> bool {
+        Arc::ptr_eq(&self.running_turns, &other.running_turns)
+            && Arc::ptr_eq(&self.drained, &other.drained)
     }
 
     pub fn running_turns(&self) -> usize {

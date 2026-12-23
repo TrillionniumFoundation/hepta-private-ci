@@ -17,6 +17,49 @@ use super::OwnedTransportTasks;
 
 const DEADLINE: Duration = Duration::from_secs(/*secs*/ 5);
 
+#[test]
+fn cloned_drain_handle_shares_counters_but_independent_owner_does_not() {
+    let original = AppServerDrainHandle::new();
+    let cloned = original.clone();
+    let independent = AppServerDrainHandle::new();
+    assert!(original.same_owner_identity(&cloned));
+    assert!(cloned.same_owner_identity(&original));
+    assert!(!original.same_owner_identity(&independent));
+    assert!(!independent.same_owner_identity(&original));
+}
+
+#[test]
+fn runtime_options_equality_uses_original_drain_identity_not_observed_counters() {
+    let owner = AppServerDrainHandle::new();
+    let options = crate::AppServerRuntimeOptions {
+        graceful_drain: Some(owner.clone()),
+        ..Default::default()
+    };
+    let cloned = options.clone();
+    std::assert!(
+        options == cloned,
+        "a cloned handle keeps its original owner"
+    );
+
+    let mut independent = cloned.clone();
+    independent.graceful_drain = Some(AppServerDrainHandle::new());
+    std::assert!(
+        options != independent,
+        "identical drain counters must not equate independent owners"
+    );
+
+    owner.request_drain();
+    owner.mark_drained();
+    std::assert!(
+        options == cloned,
+        "drain state does not change owner identity"
+    );
+    std::assert!(
+        options != independent,
+        "a separate drain owner remains distinct after acknowledgement"
+    );
+}
+
 struct HeldLock {
     file: Option<File>,
     released: Option<oneshot::Sender<()>>,
