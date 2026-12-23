@@ -102,6 +102,9 @@ use tokio::time::timeout;
 #[path = "intelligence_ndu_owner.rs"]
 mod ndu_owner;
 pub use ndu_owner::AgentdCurrentNduEvaluationV1;
+pub use ndu_owner::AgentdNduCandidateValueBindingV1;
+pub use ndu_owner::AgentdNduCandidateValueObservationV1;
+pub use ndu_owner::AgentdNduCandidateValueV1;
 pub use ndu_owner::AgentdNduOwnerErrorV1;
 
 #[path = "intelligence_memory_neuron.rs"]

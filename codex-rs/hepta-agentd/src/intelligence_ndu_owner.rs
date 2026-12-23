@@ -16,6 +16,7 @@ use codex_hepta_ndu::NduAuthenticatedOwnerV1;
 use codex_hepta_ndu::NduCurrentEvaluationV1;
 use codex_hepta_ndu::NduEvaluationReceiptV2;
 use codex_hepta_ndu::NduOwnerError;
+use codex_hepta_ndu::NduOwnerContextV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
@@ -28,6 +29,11 @@ pub enum AgentdNduOwnerErrorV1 {
     Clock,
     Budget,
     MissingObservation,
+    CandidateMissing,
+    CandidateRejected,
+    ScalarScoreMissing,
+    ScalarScoreOutOfRange,
+    CandidateValueBinding,
 }
 
 impl std::fmt::Display for AgentdNduOwnerErrorV1 {
@@ -42,6 +48,8 @@ impl std::error::Error for AgentdNduOwnerErrorV1 {}
 /// comes only from the live owner; callers cannot install a numerical result.
 pub struct AgentdCurrentNduEvaluationV1 {
     current: NduCurrentEvaluationV1,
+    owner_context: NduOwnerContextV1,
+    production_policy_digest: Digest32,
     run_id: StableId,
     snapshot_digest: Digest32,
     candidate_set_digest: Digest32,
@@ -107,6 +115,8 @@ impl AgentdCurrentNduEvaluationV1 {
         check_deadline(deadline_ms)?;
         Ok(Self {
             current,
+            owner_context: context.clone(),
+            production_policy_digest: owner.production_policy_digest(),
             run_id: request.run_id.clone(),
             snapshot_digest: request.snapshot.digest(),
             candidate_set_digest: legal.candidate_set_digest,
@@ -164,3 +174,9 @@ fn check_deadline(deadline_ms: u64) -> Result<(), AgentdNduOwnerErrorV1> {
     }
     Ok(())
 }
+
+#[path = "intelligence_ndu_value.rs"]
+mod candidate_value;
+pub use candidate_value::AgentdNduCandidateValueBindingV1;
+pub use candidate_value::AgentdNduCandidateValueObservationV1;
+pub use candidate_value::AgentdNduCandidateValueV1;

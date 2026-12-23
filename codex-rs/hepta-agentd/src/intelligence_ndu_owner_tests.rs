@@ -1,5 +1,8 @@
 //! Real NDU owner and MemoryCell composition; all policies are explicit fixtures.
 
+#[path = "intelligence_ndu_value_tests.rs"]
+mod candidate_value_tests;
+
 use super::*;
 
 use std::collections::BTreeSet;
