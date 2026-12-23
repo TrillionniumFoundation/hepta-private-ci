@@ -59,7 +59,7 @@
     "4294967295": "Malformed source frame, unsupported protocol or count outside the original bound; neither output nor workspace is written."
   },
   "mutation": "Source bytes are never changed. Frame and capacity refusal occurs before writes. Valid execution writes only the declared result and workspace regions.",
-  "typed_host": "Encode original indices and full signed values; require exact returned extent, version, count and a complete unique in-range permutation before changing any CognitiveContextItem. Native refusal propagates through the existing ranker error boundary. The generation-bound adapter uses the pre-existing complete (StableId, Revision) BTreeMap order as input index, checks the entire reply plus adjacent score/tie ordering, and inverts the permutation before moving entries; any boundary refusal becomes RecallErrorV1::Arithmetic without fallback.",
+  "typed_host": "Encode original indices and full signed values; require exact returned extent, version, count and a complete unique in-range permutation before changing any CognitiveContextItem. Native refusal propagates through the existing ranker error boundary. The generation-bound adapter uses the pre-existing complete (StableId, Revision) BTreeMap order as input index, checks the entire reply plus adjacent score/tie ordering, and inverts the permutation before moving entries; native invocation or reply refusal becomes RecallErrorV1::NativeBoundary without fallback; host input/domain errors retain Arithmetic.",
   "source_authority": {
     "revision": "bb66dbde4c2188167064b68c67ae201c9d8fdacf",
     "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
@@ -137,8 +137,8 @@
     },
     {
       "path": "hia/tests/test_cognitive_learned_order_abi.py",
-      "bytes": 15618,
-      "sha256": "c01a0a28a1fd4d40b09818a97756809c89707cd9c740742b0512d3ceaf90d73f"
+      "bytes": 15688,
+      "sha256": "57020f240a18a489501007a63f0bec6a3dc40129b2b5c74257dab1cecb5b1d43"
     },
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_context.rs",
@@ -157,13 +157,13 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_order_native.rs",
-      "bytes": 5002,
-      "sha256": "b26ec216f5509baa8f62bd5feda268e417afa5f2444ca7d658f160c81bbc7807"
+      "bytes": 5026,
+      "sha256": "e253e944ff8bcb06a451277cb4c1f0a4cf42a624f8576005c0cd239b79bce943"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_order_native_tests.rs",
-      "bytes": 10468,
-      "sha256": "94008d5217cfb42151f68799275107ea7ad59a8a7efed9fe73ee24eb4be06916"
+      "bytes": 11170,
+      "sha256": "9b591feebad143d26341cb26bb19644b029fc031f4a7d438f23a177735088ceb"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/Cargo.toml",
@@ -197,8 +197,13 @@
     },
     {
       "path": "codex-rs/hepta-memory/src/cognitive_retrieval_adapter.rs",
-      "bytes": 19281,
-      "sha256": "4a46e2fb6a52c5e2ac63132de3ff82155a961b95d32ddbb2908454ddf918e1d9"
+      "bytes": 20901,
+      "sha256": "ac460455e7336effcbdc58cbe1af8ee3a71140d2e930b72119a58b18f9edf7a9"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_retrieval_adapter_tests.rs",
+      "bytes": 21389,
+      "sha256": "f79f0a2c9ce31648130b36638bbc6f70cdf62aeb338852f5992c7c54867fda36"
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
@@ -217,8 +222,8 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
-      "bytes": 64790,
-      "sha256": "37ccda1cc5403042ad81aa32c6c3e5347410c7ef9f87c022770da139b935a80e"
+      "bytes": 66316,
+      "sha256": "7142c7b45902cfbd4c91f10ca80c64cae8138a7b1a3395327c71f2a260048f8e"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_fixed.rs",
@@ -237,18 +242,18 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_order_tests.rs",
-      "bytes": 21285,
-      "sha256": "8f1607f8929ea0f3f223b0e116d11a87788728b4bad50414e8180e9f0e65312c"
+      "bytes": 21387,
+      "sha256": "ea6bba5b418f853539134177cbd2aaca8d5abd0014d47856258694d2d328d7c9"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/decision.rs",
-      "bytes": 16590,
-      "sha256": "ddc771a422716ea61f58cfe7acddd6636a7fb8d65779b4243ff5b301e8d8bb72"
+      "bytes": 17207,
+      "sha256": "b0e5a52824b899abfd0045840be0a26c58d79c6bb56543c9c7e9bdcea11d3450"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/decision_tests.rs",
-      "bytes": 21612,
-      "sha256": "d692277418c1fafe5822fe4691d752f7c8ad175580543633008444e0b975d8a5"
+      "bytes": 24035,
+      "sha256": "1143f93991af97f0c80a611be9247b5142756002516fc61665cf54c769bd039d"
     },
     {
       "path": "codex-rs/hepta-types/src/fixed.rs",
@@ -257,18 +262,18 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_active_order_tests.rs",
-      "bytes": 7513,
-      "sha256": "ed32a8734ad5eb0409b4ed7a44f4a76f8497bf6a09a7ac767e16ac49c0647ab6"
+      "bytes": 12077,
+      "sha256": "8f6b325b002fc11dd73b8f5cd196b10301a4f36620e5cc008ce45a1448a748f5"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_sparse_order.rs",
-      "bytes": 2232,
-      "sha256": "fd890b7399baab859bc17a69ddaca623a13d6f456f258c13e2fd0a40932f79b9"
+      "bytes": 2369,
+      "sha256": "8aa4da6b505710d9d88d2166d320b9474f77480fb69b1c669a785a8eb3bd0d6d"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_sparse_order_tests.rs",
-      "bytes": 26208,
-      "sha256": "13fb4990cf74fa12a638fd1b1c1e489c1c72e01a935716b6f772668d4239f07c"
+      "bytes": 27017,
+      "sha256": "61ce5943ac71660684bd8ae507e560261c7ed9100741e3f978d9e6147eac9859"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_coverage.rs",
@@ -307,13 +312,13 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_path_order.rs",
-      "bytes": 2295,
-      "sha256": "d2017da12d4af4abfc15dfbfd5cdd7ad116852cdbf25b75cbeece784c8825c07"
+      "bytes": 2432,
+      "sha256": "5129a5f16465db769834095ab9454b2d3f1d31da6e0f96c9bdeebb37ace3f936"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/engram_path_order_tests.rs",
-      "bytes": 12369,
-      "sha256": "1ca287c7fdf678d25f7134476b826e559720f093306cff837b0685fe1ae2bf1b"
+      "bytes": 13323,
+      "sha256": "b30bde5e000fbcb19dd83e897b3471792679ee12a830e818b54271dc9fd26739"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_channel_order.rs",
@@ -322,8 +327,8 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_channel_order_tests.rs",
-      "bytes": 23855,
-      "sha256": "dc24fd6d0a4f26c0de35daa438a1fdc3bb86dcd5e7cd6fc97619069faea3ee62"
+      "bytes": 23923,
+      "sha256": "a14430863ca91bfdb2f96149189fe3794cbb2cf42883c4baa03b1eeb28283ae3"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generator_order.rs",
@@ -332,8 +337,8 @@
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generator_order_tests.rs",
-      "bytes": 20899,
-      "sha256": "64f2e37203c91d3c41d9e70b0535332de5ae85240da6ea48c75686a95b289c72"
+      "bytes": 21005,
+      "sha256": "f0d91c8226f59b5582902366298b37c88801ece1bfddbaa1e32f7baff09e7514"
     },
     {
       "path": "codex-rs/hepta-memory-retrieval/src/generator_tests.rs",
@@ -378,7 +383,7 @@
     "result_limit_unchanged": 16,
     "score_domain": "Exact weighted_score.raw() in [0, 2^32], after the existing checked multiplication, checked addition and clamp; no score transformation in this adapter.",
     "tie_rank": "Input position from BTreeMap<(StableId, Revision), UnionBuilder>::into_values(); UnionBuilder::finish preserves both identity fields. This is the complete original StableId Ord followed by Revision Ord.",
-    "error_order": "The final entries.sort_by is selected by feature after all original validation, record_digest calls, policy/channel filtering, omission accounting and checked arithmetic. Those steps retain their positions; the earlier stable channel-candidate ordering is separately described in channel_candidate_consumer. Complete final-entry reply rejection precedes every swap and returns RecallErrorV1::Arithmetic.",
+    "error_order": "The final entries.sort_by is selected by feature after all original validation, record_digest calls, policy/channel filtering, omission accounting and checked arithmetic. Those steps retain their positions; the earlier stable channel-candidate ordering is separately described in channel_candidate_consumer. Complete final-entry reply rejection precedes every swap and returns RecallErrorV1::NativeBoundary. Host-domain errors retain their original variants.",
     "production_route": "Memory execute_owner_observation -> recall_generated_with_engram -> recall_with_engram -> build_candidate_union",
     "compatibility_scope": "Public migration-only retrieve/retrieve_v2 APIs are unchanged and are not counted as migrated.",
     "semantic_reference": {
@@ -406,7 +411,7 @@
     "score_domain": "Complete FixedQ32 activation.raw(): i64, validated positive through 2^32 inclusive. Active support takes the maximum unchanged valid node activation. No numeric conversion or arithmetic is introduced.",
     "tie_rank": "The existing ranked vector is an order-preserving filtered subsequence of a validated union: weighted_score descending, full StableId ascending, Revision ascending. Original input position preserves all three secondary keys.",
     "shared_adapter": "generation_bound_order_native.rs encodes each score once and validates reply ordering against those exact signed bytes. Union canonical identity checks remain in its own entry. Complete permutation validation precedes every swap.",
-    "error_order": "Only the original final sort location changes. The selector returns Result; recall_with_engram maps RecallErrorV1 through EngramErrorV1::Recall and observe_retrieval_assignment maps through InvalidRecall after their original prior validations. Native refusal/malformed replies retain the shared Arithmetic boundary, without fallback or successful empty/abstained results.",
+    "error_order": "Only the original final sort location changes. The selector returns Result; recall_with_engram maps RecallErrorV1 through EngramErrorV1::Recall. After the original prior validations, observe_retrieval_assignment preserves NativeBoundary as AssignmentErrorV1::NativeBoundary and keeps other recall/generator failures as InvalidRecall/InvalidGenerator. Memory preserves that native category as CognitiveStoreError::NativeBoundary; all other assignment failures remain Conflict. There is no fallback or successful empty/abstained result after native refusal.",
     "owner_retained": "eligible_support sorting, maximum_results take, original field copies, disposition/omitted/digest/authority and full receipt/assignment validation. Settling arithmetic, Q32 methods, graph algorithms and persistence are unchanged; final active-node receipt ordering is described separately below.",
     "semantic_reference": {
       "revision": "a85b1415a6a93d122c90d7605520e5d4707c5b0a",
@@ -449,9 +454,9 @@
     "maximum_workspace_bytes": 3584,
     "original_order": "activation descending, complete StableId node_id ascending",
     "native_reply_acceptance": "Exact extent/version/count, complete in-range unique permutation and adjacent signed-score/input-rank order are all checked before the first object swap.",
-    "error_order": "Only the original final active_nodes comparator location changes. Cue, union, snapshot, policy, generation checks and all original checked settling arithmetic retain their order before it. A native/codec refusal maps to EngramErrorV1::Arithmetic at this location, without fallback or a successful empty receipt.",
+    "error_order": "Only the original final active_nodes comparator location changes. Cue, union, snapshot, policy, generation checks and all original checked settling arithmetic retain their order before it. Native invocation or malformed-reply refusal preserves EngramErrorV1::Recall(RecallErrorV1::NativeBoundary); host-domain failures retain Arithmetic. The error returns through the real settling and recall bodies before later path ordering, receipt or packet construction, without fallback or a successful empty result.",
     "retained_after_call": "Original path filtering, select_nth partition and cutoff remain byte-identical; final activation-path order is described separately. Contradiction calculation, resource receipt, full receipt fields and digest logic retain their original positions and bytes.",
-    "default_feature": "The original Rust sort_by comparator is retained byte-for-byte under not(hia-native). No feature, dependency, kernel, ABI or capacity changes.",
+    "default_feature": "The original Rust sort_by comparator and ordering semantics are retained under not(hia-native) in the production callback. No feature, dependency, kernel, ABI or capacity changes.",
     "semantic_reference": {
       "revision": "a85b1415a6a93d122c90d7605520e5d4707c5b0a",
       "path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
@@ -463,7 +468,7 @@
       "function_sha256": "e35d2b62072da4c7ff98646f47c3a13507c3eb96c911312310065fa5098d0b8b",
       "function_and_original_test_prefix_preserved": true
     },
-    "ordinary_host_tests": "Actual default settle and unchanged original full receipts for empty/no-active/one/448-node cases, exact single-bit activations and full 128-byte IDs; explicit replies exercise the real shared host codec, including a last-pair tie refusal with every complete object unchanged. These replies are protocol fixtures, not native qualification.",
+    "ordinary_host_tests": "Actual default settle and unchanged original full receipts for empty/no-active/one/448-node cases, exact single-bit activations and full 128-byte IDs; explicit replies exercise the real shared host codec, including a last-pair tie refusal with every complete object unchanged. These replies are protocol fixtures, not native qualification. A 448-node real settling-to-recall regression injects invocation failure, a last-pair malformed reply and a host Arithmetic control, requires every active payload and source input to remain unchanged, and proves path ordering and packet construction are not reached after refusal.",
     "current_owner_qualification": "NOT_RUN",
     "current_native_qualification": "NOT_RUN",
     "historical_pass_transferred": false
@@ -493,7 +498,7 @@
     "maximum_output_bytes": 3600,
     "maximum_workspace_bytes": 3584,
     "mutation": "Each order builds a bounded local carrier, invokes the existing typed encoder/full reply checks/inverse permutation, and copies original payloads back only after success. Population vectors and final ranked rows are local. The original activation fill/write occurs only after every population, inhibition calculation and final order succeeds; a last-population refusal leaves the full activation input unchanged.",
-    "error_order": "Cue/union/snapshot/policy and preceding settling checks keep their original sequence. Each population preserves partition/cutoff, order, rank inhibition, checked_sub and clamp order; native group refusal is a new Arithmetic boundary exactly at that original sort site, without fallback. Rank inhibition still uses types_fixed operation 2 for rank <=63 and unchanged wide scalar_mul for larger private ranks. The existing final global native order remains after all population inhibition. No prior validation or arithmetic is moved across population boundaries.",
+    "error_order": "Cue/union/snapshot/policy and preceding settling checks keep their original sequence. Each population preserves partition/cutoff, order, rank inhibition, checked_sub and clamp order; native group refusal is EngramErrorV1::Recall(RecallErrorV1::NativeBoundary) exactly at that original sort site; host key/domain errors retain Arithmetic, without fallback. Rank inhibition still uses types_fixed operation 2 for rank <=63 and unchanged wide scalar_mul for larger private ranks. The existing final global native order remains after all population inhibition. No prior validation or arithmetic is moved across population boundaries.",
     "default_feature": "The original Rust group and global sorts remain at their original locations through the shared computation body. The original sparse_select_with signature supplies Rust group sorting, retaining wider private cutoffs/raw values and the original inhibition-error behavior. The bounded rank adapter and frozen references remain unchanged.",
     "semantic_reference": {
       "revision": "ef04ac6c05bdcfe75ecc25e0a5a240b75a7070a9",
@@ -511,7 +516,7 @@
       "frozen_test_function": "original_sparse_select",
       "original_reference_body_preserved": true
     },
-    "ordinary_host_tests": "Original four sparse-order methods and frozen original_sparse_select remain byte-identical. Four appended methods cover both real shared order callbacks with independent full-payload replies, 4096-to-64 cutoff before group encoding, seven groups including empty groups, full 128-byte IDs, ordinal 4095 and one-bit priority, a hand-written three-cycle with visible rank inhibition, last-group late adjacency/bridge refusal without activation mutation, and the retained private 65-row/raw>ONE wrapper plus public validation priority. Complete public receipts/recall packets are compared with the existing reference. Injected replies do not execute or qualify HIA.",
+    "ordinary_host_tests": "Frozen original_sparse_select remains byte-identical. Existing domain refusals retain Arithmetic while native and malformed-reply refusals preserve NativeBoundary. Host methods cover both real shared order callbacks with independent full-payload replies, 4096-to-64 cutoff before group encoding, seven groups including empty groups, full 128-byte IDs, ordinal 4095 and one-bit priority, a hand-written three-cycle with visible rank inhibition, last-group late adjacency/bridge refusal without activation mutation, and the retained private 65-row/raw>ONE wrapper plus public validation priority. Complete public receipts/recall packets are compared with the existing reference. Injected replies do not execute or qualify HIA.",
     "current_owner_qualification": "NOT_RUN",
     "current_native_qualification": "NOT_RUN",
     "historical_pass_transferred": false,
@@ -551,7 +556,7 @@
     "maximum_output_bytes": 528,
     "maximum_workspace_bytes": 512,
     "mutation": "The shared typed codec verifies exact extent/header/count, a complete unique in-range permutation and adjacent signed-key order before any local swap. Original contribution and edge ordinal are copied to the caller only after success; a refusal leaves the entire input slice unchanged.",
-    "error_order": "Cue, union, snapshot, policy, generation, policy-size checks, every original settling operation, active-node ordering, final path endpoint filtering and partition/cutoff retain their preceding order. The callback runs only at the original final-sort position. Boundary refusal maps to EngramErrorV1::Arithmetic before path object, contradiction, resource and receipt construction, without fallback.",
+    "error_order": "Cue, union, snapshot, policy, generation, policy-size checks, every original settling operation, active-node ordering, final path endpoint filtering and partition/cutoff retain their preceding order. The callback runs only at the original final-sort position. Native invocation or reply refusal maps to EngramErrorV1::Recall(RecallErrorV1::NativeBoundary), while host-domain errors retain Arithmetic, before path object, contradiction, resource and receipt construction, without fallback.",
     "default_feature": "Both production features call the same private computation body. The default dispatch runs the original magnitude-descending/full-edge-ordinal comparator; the hia-native dispatch uses the existing learned-order typed bridge. The private injected computation is a production path, not a test-only helper.",
     "semantic_reference": {
       "revision": "93f49478b7056c33f1dd11ef837af70db24594f6",
@@ -582,7 +587,7 @@
     "key_bound": "All arithmetic is checked after widening to u64; 0 <= key <= 2^44-1 fits positive i64 exactly. HIA descending keys reproduce channel/rank/full-identity ascending order.",
     "stable_ties": "Equal complete keys retain the original candidate ordinal. This is the exact stability of the former candidates.sort_by, including different payloads with the same sort key.",
     "atomicity": "Only key/ordinal carrier rows are passed through the existing typed owner. Return framing, complete permutation, unchanged keys and descending score/stable tie order are accepted before any swap of the original full candidate payloads.",
-    "error_order": "Cue and policy validation, whole-cut candidate count, every candidate.validate and exact record-revision consistency check precede ordering. ChannelNotEnabled, DuplicateChannelCandidate, cutoff and omitted accounting, zero-weight filtering, weighted arithmetic, final union ordering and digest validation follow at their original positions. A native or protocol refusal is Arithmetic at this sort position without fallback.",
+    "error_order": "Cue and policy validation, whole-cut candidate count, every candidate.validate and exact record-revision consistency check precede ordering. ChannelNotEnabled, DuplicateChannelCandidate, cutoff and omitted accounting, zero-weight filtering, weighted arithmetic, final union ordering and digest validation follow at their original positions. A native or protocol refusal preserves RecallErrorV1::NativeBoundary at this sort position without fallback; host-domain/carrier validation is unchanged.",
     "default_feature": "The original stable candidates.sort_by body is retained in the default production callback; the existing wide scalar helpers and all other callers are unchanged.",
     "production_route": "Memory execute_owner_observation -> recall_generated_with_engram -> recall_with_engram -> build_candidate_union. Assignment revalidation separately reaches build_candidate_union_from_generated -> build_candidate_union; ordinary recall also calls the same public function.",
     "semantic_reference": {
@@ -620,7 +625,7 @@
       "workspace_max_bytes": 64
     },
     "atomicity": "The unchanged generation-bound typed owner checks returned size, version, count, all indices, uniqueness, full signed order and original-index ties before the first swap of complete batches or receipt references. Public construction returns a value only after the original validation completes.",
-    "error_order": "Constructor batch-count rejection precedes batch ordering. Completeness receipt ordering precedes receipt.validate and duplicate-generator detection in their original stable order; complete receipt checks precede constructed-value candidate validation. Input.validate retains every batch.validate, checked total-512 accumulation, duplicate and canonical-order check before final completeness recomputation/digest comparison. Backend or protocol refusal maps to GeneratorErrorV1::Recall(RecallErrorV1::Arithmetic) at the selected sort position, with no fallback.",
+    "error_order": "Constructor batch-count rejection precedes batch ordering. Completeness receipt ordering precedes receipt.validate and duplicate-generator detection in their original stable order; complete receipt checks precede constructed-value candidate validation. Input.validate retains every batch.validate, checked total-512 accumulation, duplicate and canonical-order check before final completeness recomputation/digest comparison. Backend or protocol refusal maps to GeneratorErrorV1::Recall(RecallErrorV1::NativeBoundary) at the selected sort position, with no fallback. Memory keeps that native category as CognitiveStoreError::NativeBoundary; other construction failures remain Corrupt. Assignment revalidation preserves NativeBoundary and otherwise retains InvalidGenerator.",
     "wide_private_domain": "The complete original private completeness_digest remains byte-identical under cfg(any(not(hia-native), test)); its empty and above-eight behavior is not redefined by the new bounded production adapter.",
     "default_feature": "The public constructor retains the original stable batches.sort_by_key in its default callback; bounded completeness dispatch calls the unchanged original private function by default.",
     "production_route": "Memory execute_owner_observation -> generated_input_from_owner_observation -> GeneratedCandidateInputV1::new. Subsequent recall_generated_with_engram, recall_generated, build_candidate_union_from_generated and observe_retrieval_assignment validate the same generated input and reach bounded completeness recomputation.",
@@ -648,7 +653,7 @@
         }
       }
     },
-    "ordinary_host_tests": "Four new methods retain complete original constructor, input-validator and completeness algorithms with explicit name/receiver normalization only. They check exact transport/full payloads, stable duplicate tags, late-refusal atomicity, original error precedence, the wide private domain, and whole public union/recall/Engram/assignment objects for 0, 1 and 512 candidates. Injected replies establish host behavior, not native qualification; downstream unchanged algorithms are shared.",
+    "ordinary_host_tests": "Four new methods retain complete original constructor, input-validator and completeness algorithms with explicit name/receiver normalization only. They check exact transport/full payloads, stable duplicate tags, late-refusal atomicity, original error precedence, the wide private domain, and whole public union/recall/Engram/assignment objects for 0, 1 and 512 candidates. Injected replies establish host behavior, not native qualification; downstream unchanged algorithms are shared. Additional owner-boundary regressions use a real SQLite observation and the production construction/assignment bodies, inject typed failures, and require unchanged observation, cut and context with no partial returned value. These injections do not execute or qualify HIA.",
     "current_native_qualification": "NOT_RUN",
     "current_owner_qualification": "NOT_RUN",
     "historical_pass_transferred": false

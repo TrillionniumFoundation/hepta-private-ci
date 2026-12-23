@@ -142,7 +142,7 @@ fn active_node_order_preserves_original_complete_receipts_and_single_bits_at_448
                 Ok(reply.len() as u32)
             },
         )
-        .map_err(|_| EngramErrorV1::Arithmetic)?;
+        .map_err(EngramErrorV1::Recall)?;
         let mut codec_receipt = actual;
         codec_receipt.active_nodes = rows;
         assert_eq!(codec_receipt, expected);
@@ -177,9 +177,8 @@ fn active_node_codec_refuses_the_last_tie_reversal_without_mutating_any_object()
             output.copy_from_slice(&reply);
             Ok(reply.len() as u32)
         },
-    )
-    .map_err(|_| EngramErrorV1::Arithmetic);
-    assert_eq!(result, Err(EngramErrorV1::Arithmetic));
+    );
+    assert_eq!(result, Err(RecallErrorV1::NativeBoundary));
     assert_eq!(rows, before);
     Ok(())
 }
@@ -202,8 +201,136 @@ fn active_node_settling_retains_snapshot_before_policy_error_priority() -> Resul
             Err(expected.clone()),
         );
         assert_eq!(
+            settle_engram_with_orders(
+                &fixture.cue,
+                &fixture.union,
+                snapshot,
+                &invalid_policy,
+                |_| panic!("invalid source reached active ordering"),
+                |_| panic!("invalid source reached path ordering"),
+            ),
+            Err(expected.clone()),
+        );
+        assert_eq!(
             reference::settle_engram(&fixture.cue, &fixture.union, snapshot, &invalid_policy),
             Err(expected),
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn active_node_boundary_refusal_reaches_recall_without_partial_packet() -> Result<(), EngramErrorV1>
+{
+    let fixture = active_order_fixture(MAX_ACTIVE_NODES, &[FixedQ32::ONE.raw()])?;
+    let retrieval = retrieval_policy(/*maximum_results*/ 16);
+    let candidates = vec![candidate(/*number*/ 1, FixedQ32::ONE.raw())];
+    let baseline = recall_with_engram(
+        &fixture.cue,
+        &retrieval,
+        candidates.clone(),
+        &fixture.snapshot,
+        &fixture.policy,
+    )?;
+    assert_eq!(baseline.disposition, RecallDispositionV1::Recalled);
+    assert_eq!(
+        baseline
+            .engram
+            .as_ref()
+            .expect("receipt")
+            .active_nodes
+            .len(),
+        MAX_ACTIVE_NODES
+    );
+    let before = (
+        fixture.cue.clone(),
+        fixture.union.clone(),
+        fixture.snapshot.clone(),
+        fixture.policy.clone(),
+        retrieval.clone(),
+        candidates.clone(),
+    );
+    enum Refusal {
+        Invocation,
+        MalformedReply,
+        Domain,
+    }
+
+    for refusal in [
+        Refusal::Invocation,
+        Refusal::MalformedReply,
+        Refusal::Domain,
+    ] {
+        let calls = std::cell::Cell::new(/*value*/ 0);
+        let path_called = std::cell::Cell::new(/*value*/ false);
+        let actual = recall_with_engram_with_settle(
+            &fixture.cue,
+            &retrieval,
+            candidates.clone(),
+            &fixture.snapshot,
+            &fixture.policy,
+            |cue, union, snapshot, policy| {
+                assert_eq!(union, &fixture.union);
+                settle_engram_with_orders(
+                    cue,
+                    union,
+                    snapshot,
+                    policy,
+                    |rows| {
+                        assert_eq!(rows.len(), MAX_ACTIVE_NODES);
+                        let original = rows.to_vec();
+                        let source = active_score_frame(rows);
+                        let mut order = (0..rows.len()).collect::<Vec<_>>();
+                        order.swap(MAX_ACTIVE_NODES - 2, MAX_ACTIVE_NODES - 1);
+                        let reply = active_reply_frame(&order);
+                        let result = crate::generation_bound::order_admitted_scores_with(
+                            rows,
+                            |node| node.activation.raw(),
+                            |input, output, workspace| {
+                                calls.set(calls.get() + 1);
+                                assert_eq!(input, source);
+                                assert_eq!(workspace.len(), 8 * MAX_ACTIVE_NODES);
+                                match refusal {
+                                    Refusal::Invocation => Err(RecallErrorV1::NativeBoundary),
+                                    Refusal::MalformedReply => {
+                                        output.copy_from_slice(&reply);
+                                        Ok(u32::try_from(reply.len()).expect("bounded reply"))
+                                    }
+                                    Refusal::Domain => Err(RecallErrorV1::Arithmetic),
+                                }
+                            },
+                        );
+                        assert_eq!(&*rows, original.as_slice());
+                        result
+                    },
+                    |_| {
+                        path_called.set(/*val*/ true);
+                        Ok(())
+                    },
+                )
+            },
+        );
+        let expected = match refusal {
+            Refusal::Invocation | Refusal::MalformedReply => {
+                EngramErrorV1::Recall(RecallErrorV1::NativeBoundary)
+            }
+            Refusal::Domain => EngramErrorV1::Arithmetic,
+        };
+        assert_eq!(calls.get(), 1);
+        assert!(!path_called.get());
+        assert_eq!(actual, Err(expected));
+        assert_eq!(
+            (
+                &fixture.cue,
+                &fixture.union,
+                &fixture.snapshot,
+                &fixture.policy,
+                &retrieval,
+                &candidates
+            ),
+            (
+                &before.0, &before.1, &before.2, &before.3, &before.4, &before.5
+            )
         );
     }
     Ok(())

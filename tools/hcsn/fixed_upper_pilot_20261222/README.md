@@ -7,6 +7,14 @@ This is a new architecture/protocol, independent of the unresolved historical
 normalized-BP execution request. Earlier fixed-L and readout outcomes were
 known when this follow-up was designed.
 
+## Executed result
+
+All five seeds completed once on task-owned Colab CPU and their allocations were released.
+The full saved-data audit passed 10,475 checks; fixed-checkpoint physics replay also passed.
+Mean development accuracy was 54.6875% for joint HCSN and 60.6250% for the fixed reservoir.
+See [RESULTS_REVIEW_ZH.md](RESULTS_REVIEW_ZH.md) for all endpoints and phase costs,
+and results/ for the collected archives and independent audits.
+
 ## Question and fixed design
 
 Does the new conservative fixed-wall temporal graph support actual task

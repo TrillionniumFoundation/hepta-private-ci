@@ -240,13 +240,21 @@ fn path_comparison_rejects_noncanonical_replies_without_mutating_full_inputs() {
             output[8..].copy_from_slice(&decision.to_le_bytes());
             Ok(written)
         });
-        assert_eq!(result, Err(EngramErrorV1::Arithmetic));
+        assert_eq!(
+            result,
+            Err(EngramErrorV1::Recall(RecallErrorV1::NativeBoundary))
+        );
         assert_eq!((&left, &right), (&before.0, &before.1));
     }
-    assert_eq!(
-        path_compare::before_with(&left, &right, |_, _, _| Err(EngramErrorV1::Arithmetic)),
-        Err(EngramErrorV1::Arithmetic)
-    );
+    for failure in [
+        EngramErrorV1::Arithmetic,
+        EngramErrorV1::Recall(RecallErrorV1::NativeBoundary),
+    ] {
+        assert_eq!(
+            path_compare::before_with(&left, &right, |_, _, _| Err(failure.clone())),
+            Err(failure)
+        );
+    }
     assert_eq!((left, right), before);
 }
 
@@ -373,5 +381,52 @@ fn receipt_comparison_preserves_endpoint_value_sign_duplicate_and_late_error_pri
         late.flat_validate(),
         Err(EngramErrorV1::DigestMismatch("engram_recall"))
     );
+    Ok(())
+}
+
+#[test]
+fn path_comparison_boundary_failure_survives_receipt_and_recall_validation()
+-> Result<(), EngramErrorV1> {
+    enum Refusal {
+        Invocation,
+        MalformedReply,
+    }
+
+    let (cue, retrieval, candidates, snapshot, dynamics) = fixture(/*edge_count*/ 2)?;
+    let packet = recall_with_engram(&cue, &retrieval, candidates, &snapshot, &dynamics)?;
+    assert_eq!(packet.disposition, RecallDispositionV1::Recalled);
+    assert_eq!(
+        packet
+            .engram
+            .as_ref()
+            .expect("actual Engram receipt")
+            .activation_paths
+            .len(),
+        2
+    );
+    let before = packet.clone();
+    for refusal in [Refusal::Invocation, Refusal::MalformedReply] {
+        let calls = Cell::new(/*value*/ 0);
+        let result = packet.validate_with_engram(|receipt| {
+            receipt.validate_with_path_comparison(|left, right| {
+                path_compare::before_with(left, right, |_, output, _| {
+                    calls.set(calls.get() + 1);
+                    match refusal {
+                        Refusal::Invocation => {
+                            Err(EngramErrorV1::Recall(RecallErrorV1::NativeBoundary))
+                        }
+                        Refusal::MalformedReply => {
+                            output[..8].copy_from_slice(&1_u64.to_le_bytes());
+                            output[8..].copy_from_slice(&2_u64.to_le_bytes());
+                            Ok(16)
+                        }
+                    }
+                })
+            })
+        });
+        assert_eq!(result, Err(RecallErrorV1::NativeBoundary));
+        assert_eq!(calls.get(), 1);
+        assert_eq!(packet, before);
+    }
     Ok(())
 }

@@ -805,6 +805,41 @@ fn settle_engram_with_path_order(
     policy: &EngramDynamicsPolicyV1,
     order_paths: impl FnOnce(&mut [(usize, FixedQ32)]) -> Result<(), EngramErrorV1>,
 ) -> Result<EngramRecallReceiptV1, EngramErrorV1> {
+    settle_engram_with_orders(
+        cue,
+        union,
+        snapshot,
+        policy,
+        |active_nodes| {
+            #[cfg(feature = "hia-native")]
+            {
+                crate::generation_bound::order_admitted_scores(active_nodes, |node| {
+                    node.activation.raw()
+                })
+            }
+            #[cfg(not(feature = "hia-native"))]
+            {
+                active_nodes.sort_by(|left, right| {
+                    right
+                        .activation
+                        .cmp(&left.activation)
+                        .then_with(|| left.node_id.cmp(&right.node_id))
+                });
+                Ok(())
+            }
+        },
+        order_paths,
+    )
+}
+
+fn settle_engram_with_orders(
+    cue: &MemoryCueV1,
+    union: &CandidateUnionV1,
+    snapshot: &EngramSnapshotV1,
+    policy: &EngramDynamicsPolicyV1,
+    order_active: impl FnOnce(&mut [ActiveEngramNodeV1]) -> Result<(), RecallErrorV1>,
+    order_paths: impl FnOnce(&mut [(usize, FixedQ32)]) -> Result<(), EngramErrorV1>,
+) -> Result<EngramRecallReceiptV1, EngramErrorV1> {
     cue.validate().map_err(EngramErrorV1::Recall)?;
     union.validate().map_err(EngramErrorV1::Recall)?;
     let graph = snapshot.indexed()?;
@@ -938,16 +973,10 @@ fn settle_engram_with_path_order(
             }
         })
         .collect::<Vec<_>>();
-    #[cfg(not(feature = "hia-native"))]
-    active_nodes.sort_by(|left, right| {
-        right
-            .activation
-            .cmp(&left.activation)
-            .then_with(|| left.node_id.cmp(&right.node_id))
-    });
-    #[cfg(feature = "hia-native")]
-    crate::generation_bound::order_admitted_scores(&mut active_nodes, |node| node.activation.raw())
-        .map_err(|_| EngramErrorV1::Arithmetic)?;
+    order_active(&mut active_nodes).map_err(|error| match error {
+        RecallErrorV1::NativeBoundary => EngramErrorV1::Recall(error),
+        _ => EngramErrorV1::Arithmetic,
+    })?;
 
     // Exactly one contribution per canonical edge. The edge ordinal breaks
     // ties by source, target and relation, without cloning discarded IDs.
@@ -1072,6 +1101,29 @@ pub fn recall_with_engram(
     engram_snapshot: &EngramSnapshotV1,
     dynamics_policy: &EngramDynamicsPolicyV1,
 ) -> Result<RecallPacketV1, EngramErrorV1> {
+    recall_with_engram_with_settle(
+        cue,
+        retrieval_policy,
+        candidates,
+        engram_snapshot,
+        dynamics_policy,
+        settle_engram,
+    )
+}
+
+fn recall_with_engram_with_settle(
+    cue: &MemoryCueV1,
+    retrieval_policy: &RetrievalPolicyV1,
+    candidates: Vec<RetrievalChannelCandidateV1>,
+    engram_snapshot: &EngramSnapshotV1,
+    dynamics_policy: &EngramDynamicsPolicyV1,
+    settle: impl FnOnce(
+        &MemoryCueV1,
+        &CandidateUnionV1,
+        &EngramSnapshotV1,
+        &EngramDynamicsPolicyV1,
+    ) -> Result<EngramRecallReceiptV1, EngramErrorV1>,
+) -> Result<RecallPacketV1, EngramErrorV1> {
     cue.validate().map_err(EngramErrorV1::Recall)?;
     retrieval_policy.validate().map_err(EngramErrorV1::Recall)?;
     let union =
@@ -1079,7 +1131,7 @@ pub fn recall_with_engram(
     let (score_admitted, admitted) =
         admit_entries(&union.entries, retrieval_policy).map_err(EngramErrorV1::Recall)?;
     let admitted_union = build_admitted_union(&union, &admitted).map_err(EngramErrorV1::Recall)?;
-    let engram = settle_engram(cue, &admitted_union, engram_snapshot, dynamics_policy)?;
+    let engram = settle(cue, &admitted_union, engram_snapshot, dynamics_policy)?;
 
     let (_, mut selections) = select_engram_candidates(&admitted_union, retrieval_policy, &engram)
         .map_err(EngramErrorV1::Recall)?;

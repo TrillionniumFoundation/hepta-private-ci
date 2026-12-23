@@ -223,18 +223,18 @@ fn channel_order_rejects_late_or_noncanonical_replies_before_any_candidate_write
                 }
                 Ok(written)
             }),
-            Err(RecallErrorV1::Arithmetic)
+            Err(RecallErrorV1::NativeBoundary)
         );
         assert_eq!(actual, values);
     }
-    let mut actual = values.clone();
-    assert_eq!(
-        transport(&mut actual, &records, |_, _, _| Err(
-            RecallErrorV1::Arithmetic
-        )),
-        Err(RecallErrorV1::Arithmetic)
-    );
-    assert_eq!(actual, values);
+    for failure in [RecallErrorV1::Arithmetic, RecallErrorV1::NativeBoundary] {
+        let mut actual = values.clone();
+        assert_eq!(
+            transport(&mut actual, &records, |_, _, _| Err(failure.clone())),
+            Err(failure)
+        );
+        assert_eq!(actual, values);
+    }
     let mut ties = vec![values[0].clone(); 3];
     ties[1].support_digest = digest("tie-second");
     ties[2].support_digest = digest("tie-third");
@@ -245,7 +245,7 @@ fn channel_order_rejects_late_or_noncanonical_replies_before_any_candidate_write
             output,
             &[0, 2, 1]
         )),
-        Err(RecallErrorV1::Arithmetic)
+        Err(RecallErrorV1::NativeBoundary)
     );
     assert_eq!(ties, before);
 }

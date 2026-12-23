@@ -17,10 +17,12 @@ use codex_hepta_types::StableId;
 
 use crate::GeneratedCandidateInputV1;
 use crate::GeneratedRecallV1;
+use crate::GeneratorErrorV1;
 use crate::MAX_GENERATION_BOUND_CANDIDATES;
 use crate::MAX_GENERATION_BOUND_RESULTS;
 use crate::MemoryCueV1;
 use crate::RecallDispositionV1;
+use crate::RecallErrorV1;
 use crate::RetrievalPolicyV1;
 use crate::RetrievalSourceCompletenessV1;
 use crate::build_candidate_union_from_generated;
@@ -162,20 +164,23 @@ pub fn observe_retrieval_assignment(
     input: &GeneratedCandidateInputV1,
     recall: &GeneratedRecallV1,
 ) -> Result<RetrievalAssignmentObservationV1, AssignmentErrorV1> {
-    cue.validate()
-        .map_err(|error| AssignmentErrorV1::InvalidRecall(error.to_string()))?;
-    policy
-        .validate()
-        .map_err(|error| AssignmentErrorV1::InvalidRecall(error.to_string()))?;
-    input
-        .validate()
-        .map_err(|error| AssignmentErrorV1::InvalidGenerator(error.to_string()))?;
-    recall
-        .validate()
-        .map_err(|error| AssignmentErrorV1::InvalidGenerator(error.to_string()))?;
+    observe_retrieval_assignment_with(cue, policy, input, recall, GeneratedRecallV1::validate)
+}
+
+fn observe_retrieval_assignment_with(
+    cue: &MemoryCueV1,
+    policy: &RetrievalPolicyV1,
+    input: &GeneratedCandidateInputV1,
+    recall: &GeneratedRecallV1,
+    validate_recall: impl FnOnce(&GeneratedRecallV1) -> Result<(), GeneratorErrorV1>,
+) -> Result<RetrievalAssignmentObservationV1, AssignmentErrorV1> {
+    cue.validate().map_err(AssignmentErrorV1::from)?;
+    policy.validate().map_err(AssignmentErrorV1::from)?;
+    input.validate().map_err(AssignmentErrorV1::from)?;
+    validate_recall(recall).map_err(AssignmentErrorV1::from)?;
 
     let union = build_candidate_union_from_generated(cue, policy, input)
-        .map_err(|error| AssignmentErrorV1::InvalidGenerator(error.to_string()))?;
+        .map_err(AssignmentErrorV1::from)?;
     if recall.packet.cue_digest != union.union.cue_digest
         || recall.packet.policy_digest != union.union.policy_digest
         || recall.packet.candidate_union_digest != union.union.union_digest
@@ -206,9 +211,9 @@ pub fn observe_retrieval_assignment(
             policy,
             input
                 .flattened_candidates()
-                .map_err(|error| AssignmentErrorV1::InvalidGenerator(error.to_string()))?,
+                .map_err(AssignmentErrorV1::from)?,
         )
-        .map_err(|error| AssignmentErrorV1::InvalidRecall(error.to_string()))?;
+        .map_err(AssignmentErrorV1::from)?;
         if recall.packet != expected {
             return Err(AssignmentErrorV1::RecallUnionMismatch);
         }
@@ -240,10 +245,10 @@ pub fn observe_retrieval_assignment(
 
     if let Some(engram) = &recall.packet.engram {
         let admitted_union = crate::engram::build_admitted_union(&union.union, &admitted)
-            .map_err(|error| AssignmentErrorV1::InvalidRecall(error.to_string()))?;
+            .map_err(AssignmentErrorV1::from)?;
         let (expected_support, expected_selection) =
             crate::engram::select_engram_candidates(&admitted_union, policy, engram)
-                .map_err(|error| AssignmentErrorV1::InvalidRecall(error.to_string()))?;
+                .map_err(AssignmentErrorV1::from)?;
         let disposition_allowed = [
             crate::engram::EngramContradictionPolicy::ForceAbstention,
             crate::engram::EngramContradictionPolicy::DeferToRetrieval,
@@ -270,7 +275,7 @@ pub fn observe_retrieval_assignment(
     }
     let mut enumerated_candidates = input
         .flattened_candidates()
-        .map_err(|error| AssignmentErrorV1::InvalidGenerator(error.to_string()))?
+        .map_err(AssignmentErrorV1::from)?
         .into_iter()
         .map(|candidate| {
             let record_digest = candidate.record.record_digest();
@@ -363,6 +368,7 @@ pub enum AssignmentErrorV1 {
     EmptyDigest(&'static str),
     InvalidGenerator(String),
     InvalidRecall(String),
+    NativeBoundary,
     RecallUnionMismatch,
     NonCanonicalCandidateSet,
     CandidateLimitExceeded,
@@ -373,6 +379,24 @@ pub enum AssignmentErrorV1 {
     InvalidDeterministicPropensity,
     AuthorityGranted,
     DigestMismatch,
+}
+
+impl From<RecallErrorV1> for AssignmentErrorV1 {
+    fn from(error: RecallErrorV1) -> Self {
+        match error {
+            RecallErrorV1::NativeBoundary => Self::NativeBoundary,
+            error => Self::InvalidRecall(error.to_string()),
+        }
+    }
+}
+
+impl From<GeneratorErrorV1> for AssignmentErrorV1 {
+    fn from(error: GeneratorErrorV1) -> Self {
+        match error {
+            GeneratorErrorV1::Recall(RecallErrorV1::NativeBoundary) => Self::NativeBoundary,
+            error => Self::InvalidGenerator(error.to_string()),
+        }
+    }
 }
 
 impl fmt::Display for AssignmentErrorV1 {

@@ -334,7 +334,7 @@ fn codec_selection_rejects_a_late_tie_reversal_beyond_the_result_limit() {
     let result = select_engram_candidates_with_order(&union, &policy, &receipt, |ranked| {
         let original = ranked.to_vec();
         let mut indices = original_rank_indices(ranked);
-        indices.swap(510, 511);
+        indices.swap(/*a*/ 510, /*b*/ 511);
         let fixture = reply(&indices);
         let result = crate::generation_bound::order_admitted_scores_with(
             ranked,
@@ -344,17 +344,19 @@ fn codec_selection_rejects_a_late_tie_reversal_beyond_the_result_limit() {
                 Ok(fixture.len() as u32)
             },
         );
-        assert_eq!(result, Err(RecallErrorV1::Arithmetic));
+        assert_eq!(result, Err(RecallErrorV1::NativeBoundary));
         assert_eq!(&*ranked, original.as_slice());
         result
     });
-    assert_eq!(result, Err(RecallErrorV1::Arithmetic));
-    assert_eq!(
-        select_engram_candidates_with_order(&union, &policy, &receipt, |_| {
-            Err(RecallErrorV1::Arithmetic)
-        }),
-        Err(RecallErrorV1::Arithmetic)
-    );
+    assert_eq!(result, Err(RecallErrorV1::NativeBoundary));
+    for failure in [RecallErrorV1::Arithmetic, RecallErrorV1::NativeBoundary] {
+        assert_eq!(
+            select_engram_candidates_with_order(&union, &policy, &receipt, |_| {
+                Err(failure.clone())
+            }),
+            Err(failure)
+        );
+    }
     assert_eq!((union, policy, receipt), before);
 }
 

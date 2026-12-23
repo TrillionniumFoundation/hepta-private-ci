@@ -122,6 +122,7 @@ QUALIFICATION_PATHS = (
     'hia/joint_module_roles.json',
     'codex-rs/hepta-memory-retrieval/src/generator.rs',
     'codex-rs/hepta-memory/src/cognitive_retrieval_adapter.rs',
+    'codex-rs/hepta-memory/src/cognitive_retrieval_adapter_tests.rs',
     'codex-rs/utils/hia-native/Cargo.toml',
     'codex-rs/utils/hia-native/build.rs',
     'codex-rs/utils/hia-native/src/lib.rs',
