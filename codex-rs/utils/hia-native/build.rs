@@ -144,6 +144,10 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_CONTEXT_SELECTION").is_some() {
         link_native("context_selection");
     }
+    if std::env::var_os("CARGO_FEATURE_CONTEXT_TEXT_FRAMING").is_some() {
+        link_native("context_text_framing");
+        link_native("utf8_stream");
+    }
     if std::env::var_os("CARGO_FEATURE_CONTEXT_V1_SELECTION").is_some() {
         link_native("context_v1_selection");
     }
