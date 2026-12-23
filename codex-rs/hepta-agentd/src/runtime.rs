@@ -82,6 +82,7 @@ pub async fn run(
     let intelligence_invocation = config.intelligence_invocation_provider();
     let objective_input_owner = config.objective_input_owner();
     let objective_memory_input_host = config.objective_memory_input_host();
+    let objective_turn_owner = config.objective_turn_owner();
     let (identity, registry, writer_lock) = config.into_parts();
     let _writer_lock = writer_lock;
     let federation_owner_layouts = registry
@@ -131,6 +132,14 @@ pub async fn run(
         )))?;
         state.objective_memory_input_host.set(host).map_err(|_| {
             AgentdError::Invalid("Objective Memory input host already configured".to_string())
+        })?;
+    }
+    if let Some(owner) = objective_turn_owner {
+        if state.objective_memory_input_host.get() != Some(&owner.memory_input_host()) {
+            return Err(AgentdError::Invalid("Objective turn route differs from original Memory input host".to_string()));
+        }
+        state.objective_turn_owner.set(owner).map_err(|_| {
+            AgentdError::Invalid("Objective turn route already attached".to_string())
         })?;
     }
     if let Some(current) = retrieval_context {

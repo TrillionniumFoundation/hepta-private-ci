@@ -117,6 +117,7 @@ pub(crate) fn app_server_runtime_options_for_agent(
             "{}: {}", error.reason_code(), error.detail(),
         )))?;
     }
+    let objective_turn_host = state.objective_turn_owner.get().map(|owner| owner.host());
     let writer = qualification_turn_writer_host(identity, state, &cognitive_runtime);
     let mut options = app_server_runtime_options_with_writer(
         identity,
@@ -127,6 +128,7 @@ pub(crate) fn app_server_runtime_options_for_agent(
         Some(graceful_drain),
     )?;
     options.hepta_objective_memory_input_host = objective_memory_input_host;
+    options.hepta_objective_turn_host = objective_turn_host;
     Ok(options)
 }
 

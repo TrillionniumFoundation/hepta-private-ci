@@ -83,6 +83,7 @@ pub struct AgentdConfig {
     objective_profile_file: Option<PathBuf>,
     objective_input_owner: Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>>,
     objective_memory_input_host: Option<codex_extension_api::ObjectiveMemoryInputHostV1>,
+    objective_turn_owner: Option<std::sync::Arc<codex_app_server::AppServerObjectiveTurnOwnerV1>>,
     authbus_checkpoint_file: Option<PathBuf>,
     cognitive_ranker: Option<std::sync::Arc<crate::PinnedCognitiveRanker>>,
     production_operations: Option<crate::AgentdProductionOperationRuntimeConfig>,
@@ -209,6 +210,7 @@ impl AgentdConfig {
             objective_profile_file: None,
             objective_input_owner: None,
             objective_memory_input_host: None,
+            objective_turn_owner: None,
             authbus_checkpoint_file: None,
             cognitive_ranker: None,
             production_operations: None,
@@ -720,6 +722,30 @@ impl AgentdConfig {
 
     pub(crate) fn objective_memory_input_host(&self) -> Option<codex_extension_api::ObjectiveMemoryInputHostV1> {
         self.objective_memory_input_host.clone()
+    }
+
+    /// Attach an embedding-owned route to this Agent's actual App Server.
+    /// Resolving a target still requires an explicit existing thread and the
+    /// original canonical Objective admission; no target or permission is made.
+    pub fn with_objective_turn_owner(
+        mut self, owner: std::sync::Arc<codex_app_server::AppServerObjectiveTurnOwnerV1>,
+    ) -> Result<Self, AgentdError> {
+        let memory = owner.memory_input_host();
+        memory.require_available().map_err(|error| AgentdError::Invalid(format!(
+            "{}: {}", error.reason_code(), error.detail(),
+        )))?;
+        if self.objective_memory_input_host.as_ref() != Some(&memory) {
+            return Err(AgentdError::Invalid("Objective turn route requires the same original Memory input host".to_string()));
+        }
+        if self.objective_turn_owner.is_some() {
+            return Err(AgentdError::Invalid("Objective turn route already configured".to_string()));
+        }
+        self.objective_turn_owner = Some(owner);
+        Ok(self)
+    }
+
+    pub(crate) fn objective_turn_owner(&self) -> Option<std::sync::Arc<codex_app_server::AppServerObjectiveTurnOwnerV1>> {
+        self.objective_turn_owner.clone()
     }
 
     pub(crate) fn into_parts(self) -> (AgentdIdentity, FleetRegistry, File) {

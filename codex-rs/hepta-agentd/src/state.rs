@@ -72,6 +72,7 @@ pub(crate) struct AgentdState {
         std::sync::OnceLock<Arc<crate::automation_effect_host::AgentdAutomationEffectHost>>,
     pub(crate) objective_input_owner: std::sync::OnceLock<Arc<crate::AgentdObjectiveInputOwnerV1>>,
     pub(crate) objective_memory_input_host: std::sync::OnceLock<codex_extension_api::ObjectiveMemoryInputHostV1>,
+    pub(crate) objective_turn_owner: std::sync::OnceLock<Arc<codex_app_server::AppServerObjectiveTurnOwnerV1>>,
     pub(crate) objective_candidate_state: std::sync::OnceLock<std::sync::Weak<Self>>,
     #[cfg(test)]
     pub(crate) objective_candidates_after_observation: Mutex<Option<Box<dyn FnOnce() + Send>>>,
@@ -228,6 +229,7 @@ impl AgentdState {
             objective_runtime: std::sync::OnceLock::new(),
             objective_input_owner: std::sync::OnceLock::new(),
             objective_memory_input_host: std::sync::OnceLock::new(),
+            objective_turn_owner: std::sync::OnceLock::new(),
             objective_candidate_state: std::sync::OnceLock::new(),
             #[cfg(test)]
             objective_candidates_after_observation: Mutex::new(None),
