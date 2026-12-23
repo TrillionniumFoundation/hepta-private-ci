@@ -295,14 +295,14 @@ impl AgentdState {
     }
 }
 
-fn invalid(detail: &str) -> AgentdError {
+fn invalid(detail: impl std::fmt::Display) -> AgentdError {
     AgentdError::Protocol(format!(
         "canonical Objective Memory turn unavailable: {detail}"
     ))
 }
 
 fn policy_error(error: ModelProviderPolicyError) -> AgentdError {
-    invalid(&format!("{}: {}", error.reason_code(), error.detail()))
+    invalid(format!("{}: {}", error.reason_code(), error.detail()))
 }
 
 fn model_error(error: AgentdError) -> ModelProviderPolicyError {

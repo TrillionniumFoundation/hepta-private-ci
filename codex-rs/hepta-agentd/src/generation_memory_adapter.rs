@@ -10,6 +10,7 @@ use std::time::Instant;
 
 use codex_extension_api::EphemeralModelInputContext;
 use codex_extension_api::HostedModelConfigurationObservationV1;
+use codex_extension_api::ModelProviderPolicyError;
 use codex_extension_api::ModelProviderPolicyFuture;
 use codex_hepta_context_compiler::ContextAdmissionRecordV2;
 use codex_hepta_context_compiler::ContextAdmissionSnapshotV2;
@@ -123,7 +124,7 @@ impl<M: AgentdGenerationMemoryMaterialOwnerV1> AgentdGenerationMemoryAdaptersV1<
         &self,
         configuration: &HostedModelConfigurationObservationV1,
     ) -> Result<(), AgentdError> {
-        configuration.revalidate().map_err(invalid)?;
+        configuration.revalidate().map_err(invalid_policy)?;
         if self.materials.verifier_digest() != self.verifier {
             return Err(invalid("independent admission verifier changed"));
         }
@@ -132,7 +133,7 @@ impl<M: AgentdGenerationMemoryMaterialOwnerV1> AgentdGenerationMemoryAdaptersV1<
             &self.selection,
             &self.profile,
         )?;
-        configuration.revalidate().map_err(invalid)?;
+        configuration.revalidate().map_err(invalid_policy)?;
         if self.materials.verifier_digest() != self.verifier {
             return Err(invalid(
                 "independent admission verifier changed during observation",
@@ -187,7 +188,7 @@ impl<M: AgentdGenerationMemoryMaterialOwnerV1 + 'static> AgentdMemoryPhysicalAda
         prepared
             .configuration
             .require_same_observation(configuration)
-            .map_err(invalid)?;
+            .map_err(invalid_policy)?;
         let ready = prepared
             .worker
             .assert_ready_for_attempt(&prepared.attempt_id)
@@ -204,7 +205,7 @@ impl<M: AgentdGenerationMemoryMaterialOwnerV1 + 'static> AgentdMemoryPhysicalAda
         prepared
             .configuration
             .require_same_observation(configuration)
-            .map_err(invalid)
+            .map_err(invalid_policy)
     }
 
     fn compilation_materials(
@@ -313,6 +314,10 @@ impl<M: AgentdGenerationMemoryMaterialOwnerV1> ExactProviderRequestTokenizerV2
 
 fn invalid(detail: impl std::fmt::Display) -> AgentdError {
     AgentdError::Protocol(format!("actual generation Memory adapter: {detail}"))
+}
+
+fn invalid_policy(error: ModelProviderPolicyError) -> AgentdError {
+    invalid(format!("{}: {}", error.reason_code(), error.detail()))
 }
 
 fn tokenizer_error(detail: impl std::fmt::Display) -> ContextCompilerV2Error {

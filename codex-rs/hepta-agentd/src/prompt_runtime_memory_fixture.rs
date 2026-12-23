@@ -63,6 +63,7 @@ fn digest(value: &str) -> Digest32 {
     Digest32::of_bytes(value.as_bytes())
 }
 
+#[cfg(test)]
 pub(crate) fn canonical_memory_prompt_fixture(
     pipeline: &Arc<AgentdPromptPipelineOwner>,
     objective: &crate::AgentdPublishedObjectiveInputV1<'_>,

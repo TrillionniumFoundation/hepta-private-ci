@@ -25,6 +25,7 @@ use super::AgentdGenerationMemoryAdaptersV1;
 use super::AgentdGenerationMemoryMaterialOwnerV1;
 use super::AgentdMemoryPhysicalAdaptersV1;
 use super::invalid;
+use super::invalid_policy;
 
 pub(super) struct GenerationAttempt {
     pub(super) attempt_id: StableId,
@@ -63,7 +64,7 @@ pub(super) fn observe_request<M: AgentdGenerationMemoryMaterialOwnerV1>(
             request.model,
             Some(request.request_kind),
         )
-        .map_err(invalid)?;
+        .map_err(invalid_policy)?;
     if configuration.configuration().encoding != HostedModelRequestEncodingV1::ResponsesJson {
         return Err(invalid(
             "generation Memory requires the existing Responses JSON path",
