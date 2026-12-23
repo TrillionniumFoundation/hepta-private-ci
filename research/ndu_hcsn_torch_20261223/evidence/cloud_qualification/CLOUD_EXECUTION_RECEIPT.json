@@ -1,0 +1,186 @@
+{
+  "schema": "hepta.ndu.torch-public-cloud-execution.v1",
+  "request_id": "hcsn-torch-qualification-54bd-498d0244-v2",
+  "provider_request_id": "hc-ad2df29645b05ab7b853c9aad2ad794e8ef9d965",
+  "adapter_job_id": "4029cdba-55e1-4299-883e-f917a405f139",
+  "provider": "colab",
+  "scientific_execution_ordinal": 1,
+  "transport_admission_ordinal": 2,
+  "state": "COLLECTED",
+  "provider_terminal_state": "succeeded",
+  "scientific_submit_attempts": 1,
+  "automatic_science_retry": false,
+  "benchmark": false,
+  "training": false,
+  "source": {
+    "payload_public_commit": "cdef575543c1cf43e2350836e6092f7094de58e7",
+    "payload_url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/cdef575543c1cf43e2350836e6092f7094de58e7/research/ndu_hcsn_torch_20261223/torch_cloud_entry.py",
+    "payload_bytes": 101853,
+    "payload_sha256": "498d02449ea38b8e1b4c8ff87fefb7119cfdccffc5f8263570065b255072dec7",
+    "public_download_staged_and_router_snapshot_full_bytes_identical": true,
+    "freeze_sha256": "88f79521dc87c75af2bbec39640432de91b635cb49b939320d75a5a18a8ffc5e",
+    "scientific_public_commit": "88236b4b16d2bdc7d8491dc396d6b329d1dfb0b1",
+    "scientific_manifest_sha256": "16cbaa844f3f0e5dbcca39dd37b18a9a4be598e2a7703fa8813b9ef6d86eafb5",
+    "independent_reader_source_manifest_sha256": "8782f890bfe93f414b9845d8d58a88784bf98d71acd3f7c33e35bf2de7fb8c3f"
+  },
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "accelerator_requested": "cpu",
+  "actual_spec": {
+    "accelerator": "NONE",
+    "shape": "STANDARD",
+    "variant": "DEFAULT"
+  },
+  "created_at": "2026-12-23T11:45:14.083498+00:00",
+  "scientific_created_utc": "2026-12-23T11:45:55.706456+00:00",
+  "scientific_ended_utc": "2026-12-23T11:47:51.062326+00:00",
+  "timing": {
+    "runner_wall_seconds": 112.65780264500006,
+    "prearchive_wall_seconds": 114.69065809199992,
+    "envelope_pack_wall_seconds": 0.6648826409999629,
+    "total_wall_seconds": 115.35591829399993,
+    "total_scope": "Through outer ZIP packaging, before final status writes",
+    "benchmark_speedup_claimed": false
+  },
+  "producer": {
+    "phase": "passed",
+    "completed": true,
+    "scientific_passed": true,
+    "counts": {
+      "expected_evidence_cases": 493,
+      "finite_difference_directions": 336,
+      "finite_difference_stencils": 1344,
+      "invalid_cases": 35,
+      "numerical_cases": 96,
+      "structure_cases": 20
+    },
+    "evidence": {
+      "arrays": 23321,
+      "logical_cases": 493,
+      "passed": true,
+      "stored_npz_bytes": 12720014
+    },
+    "source_inputs_unchanged": true
+  },
+  "environment": {
+    "actual_modules": {
+      "mpmath": {
+        "module_file": "__init__.py",
+        "module_file_bytes": 8765,
+        "module_file_sha256": "b241584d2c1fc0304b0a1015ea923749d7b0800411dd406dcab7c82bf25d9fe8",
+        "version": "1.3.0"
+      },
+      "numpy": {
+        "module_file": "__init__.py",
+        "module_file_bytes": 26277,
+        "module_file_sha256": "92a46f791e453926d3292af2582b89995a289475f0eaaea71a949823200b838a",
+        "version": "2.4.6"
+      },
+      "scipy": {
+        "module_file": "__init__.py",
+        "module_file_bytes": 4063,
+        "module_file_sha256": "a72412a5c62442876e073a01da1910c84b7214d1382380b71a873b470420dd68",
+        "version": "1.16.3"
+      },
+      "torch": {
+        "module_file": "__init__.py",
+        "module_file_bytes": 130530,
+        "module_file_sha256": "bd4a10ff16357ed78f45aaf4b46ce5b771fdc0e8549402206e324d0eb792c672",
+        "version": "2.14.1+cpu"
+      }
+    },
+    "actual_torch_version": "2.14.1+cpu",
+    "affinity": [
+      0,
+      1
+    ],
+    "available_cpu_count": 2,
+    "computation_device": "cpu",
+    "cpu_autocast_enabled": false,
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "deterministic_algorithms": true,
+    "machine": "x86_64",
+    "observed_threadpools": [
+      {
+        "architecture": "Haswell",
+        "filepath": "libscipy_openblas64_-32a4b2a6.so",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.31.188.0"
+      },
+      {
+        "filepath": "libgomp.so.1",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libgomp",
+        "user_api": "openmp",
+        "version": null
+      },
+      {
+        "architecture": "Haswell",
+        "filepath": "libscipy_openblas-b75cc656.so",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "threading_layer": "pthreads",
+        "user_api": "blas",
+        "version": "0.3.29.dev"
+      }
+    ],
+    "package_versions": {
+      "mpmath": "1.3.0",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cpu"
+    },
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "requested_threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "torch_compiled_cuda": null,
+    "torch_interop_threads": 1,
+    "torch_threads": 1
+  },
+  "after_environment_original": "Original ENVIRONMENT_AFTER.json retained byte-for-byte in scientific_results.zip",
+  "native_execution": {
+    "cloud_execution_stopped": true,
+    "code_sha256": "498d02449ea38b8e1b4c8ff87fefb7119cfdccffc5f8263570065b255072dec7",
+    "owned_runtime": true,
+    "owned_kernel": true,
+    "runtime_submit_attempts": 1,
+    "kernel_submit_attempts": 1
+  },
+  "prior_admission": {
+    "request_id": "hcsn-torch-qualification-54bd-498d0244-v1",
+    "state": "REJECTED",
+    "reason": "COLAB_RUNTIME_NOT_TASK_OWNED",
+    "provider_terminal_state": "not_dispatched",
+    "runtime_submit_attempts": 0,
+    "kernel_submit_attempts": 0,
+    "scientific_submit_attempts": 0,
+    "unknown_runtime_bound_or_released": false,
+    "raw_execute_and_inspect": {
+      "bytes": 4406,
+      "sha256": "514e3a778c75eca8f283e91b27ef549b441e9393366cddfe17bc1a5ec8aad9ef"
+    },
+    "v2_root_authorized_as_new_transport_admission": true
+  },
+  "public_metadata": "Account aliases, account identity hashes, runtime endpoint identifiers and private host paths omitted; complete private control originals retained on ROG.",
+  "independent_numeric_audit_is_separate": true
+}
