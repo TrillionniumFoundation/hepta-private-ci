@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.ndu.hcsn-vectorized.cloud-benchmark.v1",
+  "scientific_source_ref": "6cf2ae2059c699c3a797fa520ad16f82a2fa5e5a",
+  "qualification_protocol_sha256": "73bbb0fb306533f41611148dbf82ec0bf87f4a529bcfc67f7aff7c3281c05976",
+  "archive_protocol_sha256": "ba1feae14058cdf64ce5569a09b07c4917196d7562b222d870cfa31de5d6bfc1",
+  "local_first_qualification": {
+    "archive_bytes": 15110878,
+    "archive_sha256": "4eb94a99280be260c82d3c56e1e267a22a28d45411646116dba60e6934042181",
+    "archive_public_ref": "783ed1ede5dc4894707e2d49601cf0766ab2f161",
+    "independent_reader_ref": "725327a07bd5d4e9ce4224fafa3c5bbe15607962",
+    "benchmark_executed": false,
+    "passed": true
+  },
+  "execution": {
+    "provider": "colab", "accelerator": "cpu", "wall_seconds": 600,
+    "resource_profile": "public-ml-600s-work1g-art32m-v1",
+    "artifact_total_byte_limit": 33554432,
+    "declared_outputs": ["vectorized_forward_results.zip", "execution_status.json"],
+    "request_count": 1,
+    "invocation": "Same-process runpy of frozen qualify_forward.py with --benchmark; no scientific source edits, training, case selection or retries.",
+    "requested_threads": {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"},
+    "stdout": "Capture scientific stdout/stderr verbatim in the outer evidence ZIP; print only bounded execution status, never the 54 full pair records or arrays."
+  },
+  "inputs": {
+    "training": {
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/6cf2ae2059c699c3a797fa520ad16f82a2fa5e5a/research/ndu_hcsn_bridge_20261223/evidence/three_arm_training/hcsn_three_arm_results.zip",
+      "bytes": 4002316,
+      "sha256": "f369c7e1c82fbb8168579fc35c79149ca24704c7b5c7a4d6997004027957f87f"
+    },
+    "original": {
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/e7a0edcd6ad6e490d33ee7dd6bb002fe669b4f94/research/ndu_continuation_20261223/evidence/confirmation/confirmation_results.zip",
+      "bytes": 9221712,
+      "sha256": "fb65bafe5905fddebe487cb5bf810bef3347a7f9381cd57ebefc4b0bec7f6264"
+    }
+  },
+  "completion_gate": "Completed/passed frozen run, all 48 real/16 synthetic/276 channel/16 invalid cases, 54 paired timed calls and six paired warmups, full lossless object verification, all source/input identities unchanged, full scientific and outer manifests verified.",
+  "preservation": "Keep the scientific ZIP byte-for-byte, its archive receipt, raw runner logs, cloud configuration/protocol and wrapper receipt in a separate outer ZIP. A nonzero SystemExit or failed numerical gate retains the exact scientific ZIP and partial files if no scientific ZIP exists.",
+  "capacity": "The complete local qualification package is 15.1 MB. The complete cloud package is measured before publication; an over-limit package is an explicit resource failure, never repaired by deleting cases, traces, slower arms or precision.",
+  "scope": "Only these two complete-trace forward implementations on these frozen inputs/checkpoints and this observed CPU process. No training speed, VJP correctness, model quality gain or global IEEE-equivalence claim."
+}
