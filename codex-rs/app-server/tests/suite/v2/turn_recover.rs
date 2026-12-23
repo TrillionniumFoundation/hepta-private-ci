@@ -493,6 +493,71 @@ async fn check_cold_resume_workspace_root_override(raw_override: bool) -> Result
 }
 
 #[tokio::test]
+async fn cold_resume_rejects_malformed_raw_roots_and_preserves_an_explicit_empty_list() -> Result<()>
+{
+    skip_if_remote!(Ok(()), "restarts a host-local app-server child");
+
+    let server = create_mock_responses_server_sequence_unchecked(vec![
+        create_final_assistant_message_sse_response("finished")?,
+    ])
+    .await;
+    let (mut first, codex_home) = configured_app(&server).await?;
+    let workspace = recovery_workspace(&codex_home, "empty-roots")?;
+    let ThreadStartResponse {
+        thread,
+        runtime_workspace_roots,
+        ..
+    } = start_thread_with_persistent_environment(&mut first, workspace, None).await?;
+    assert!(!runtime_workspace_roots.is_empty());
+    let thread_id = thread.id;
+    let turn_id = start_turn(&mut first, &thread_id, "persist the workspace roots", None).await?;
+    let completed: TurnCompletedNotification =
+        timeout(READ_TIMEOUT, first.read_notification("turn/completed")).await??;
+    assert_eq!(completed.turn.id, turn_id);
+    assert_eq!(completed.turn.status, TurnStatus::Completed);
+    timeout(READ_TIMEOUT, first.shutdown_gracefully()).await??;
+
+    let mut restarted = TestAppServer::builder()
+        .with_codex_home(codex_home.path())
+        .without_managed_config()
+        .build_initialized_with_timeout(STARTUP_TIMEOUT)
+        .await?;
+    let invalid_request = restarted
+        .send_thread_resume_request(ThreadResumeParams {
+            thread_id: thread_id.clone(),
+            config: Some(HashMap::from([(
+                "workspace_roots".to_string(),
+                serde_json::json!({"unexpected": "map"}),
+            )])),
+            ..Default::default()
+        })
+        .await?;
+    let error = timeout(
+        READ_TIMEOUT,
+        restarted.read_stream_until_error_message(RequestId::Integer(invalid_request)),
+    )
+    .await??;
+    assert_eq!(error.error.code, -32602);
+    assert!(error.error.message.contains("workspace_roots"));
+
+    let empty_request = restarted
+        .send_thread_resume_request(ThreadResumeParams {
+            thread_id,
+            config: Some(HashMap::from([(
+                "workspace_roots".to_string(),
+                serde_json::json!([]),
+            )])),
+            ..Default::default()
+        })
+        .await?;
+    let response: ThreadResumeResponse =
+        timeout(READ_TIMEOUT, restarted.read_response(empty_request)).await??;
+    assert!(response.runtime_workspace_roots.is_empty());
+    assert_eq!(model_requests(&server).await?.len(), 1);
+    Ok(())
+}
+
+#[tokio::test]
 async fn cold_resume_explicit_cwd_override_is_fail_closed_for_recovery() -> Result<()> {
     skip_if_remote!(
         Ok(()),
