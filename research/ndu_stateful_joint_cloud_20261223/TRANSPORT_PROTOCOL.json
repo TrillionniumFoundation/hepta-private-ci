@@ -1,0 +1,160 @@
+{
+  "schema": "stateful-joint-single-private-execution-contract-v1",
+  "status": "SOURCE_ONLY_NO_MODEL_OR_PROVIDER_EXECUTION",
+  "components": {
+    "joint": {
+      "commit": "185d1384ab4e639d5d942301bb061aecc5fab003",
+      "manifest_sha256": "35bbe799e3b18880dbd6516020cae1395a812e5bc31e656b97aef1f7e41f092c"
+    },
+    "actual": {
+      "commit": "cd166db8a1c78668a035a2f52241d38a07f0a806",
+      "manifest_sha256": "6ff0e711709c3c384a416237fa0b55e093b72b26635897a502876ca03d4999f3"
+    },
+    "actual_panel": {
+      "commit": "ff9e12c4044c7df046f4db26ebfd23e73fdcc1f9",
+      "manifest_sha256": "b2d016b40efa59b3bdeb62b6325ddf461e4521deda61a04a094522d10d8ffaf4"
+    },
+    "stateful": {
+      "commit": "ec00560891fe10c209606e0c6a8345ddb9bd3199",
+      "manifest_sha256": "c782581f1f0962243ea9d4f7c593395638be2039e899222a854ac3841073df3a"
+    }
+  },
+  "source_admission": "Full embedded immutable bytes and module origins before importing candidate modules; parent unused checks retained only as lineage and never called.",
+  "order": [
+    "Complete two-file input admission",
+    "Construct original full head8 plus specified U0/projection",
+    "Fixed before actual panel: all8 trees, then all64 target pairings",
+    "One soft joint update: all8 trees, fixed losses, two same-graph VJPs, one fixed proposal",
+    "Construct independent complete22-block after model",
+    "One no-grad after soft evaluation with the same TargetPanel object and prices",
+    "Fixed after actual panel: all8 trees, then all64 target pairings",
+    "All parameter/input/physical/source/environment postchecks",
+    "Complete lossless archive"
+  ],
+  "context_order": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "old_evaluation_context_payload_reads": 0,
+  "initialization": {
+    "full_head8_bytes": 3308588,
+    "full_head8_sha256": "90fab334794c9dbfae2b1eaf8d64fd97497cd14ca6c615a53686ac18d24b6654",
+    "old_phase24": "Exact F32-to-F64 lift",
+    "new_U0": "Four binary64 values 1/16",
+    "new_projection": "45 positive binary64 zeros",
+    "unused_flow": "All four original base blocks retained, not optimized",
+    "rng_initialization": 0
+  },
+  "parameters": {
+    "before_blocks": 22,
+    "after_blocks": 22,
+    "active_blocks": 18,
+    "active_coordinates": 825228,
+    "before_requires_grad": "All22 independent leaves True",
+    "after_requires_grad": "All22 independent leaves True",
+    "before_after_parameter_storage_aliasing": false,
+    "physical_engine": "Same immutable configured CarryReference",
+    "after_words": "Every block equals the single retained numerical proposal"
+  },
+  "update": {
+    "fixed_proposals": 1,
+    "line_search": false,
+    "reselection": false,
+    "hyperparameter_changes": false,
+    "after_negative_difference": "Preserve it; never fall back to a selected before model"
+  },
+  "model_calls": {
+    "large_encoder": 0,
+    "old_check_suites": 0,
+    "provider_scientific_submits_max": 1,
+    "after_soft_additional_vjp": 0,
+    "after_soft_additional_updates": 0
+  },
+  "raw_namespace": {
+    "soft": 201,
+    "soft_binary_files": 78,
+    "soft_binary_bytes": 103043248,
+    "actual": 1378,
+    "integration": 6,
+    "total_scientific_files": 1585,
+    "actual_trees": 16,
+    "actual_payload_occurrences": 1216,
+    "actual_leaves": 1168,
+    "actual_pairing_cells": 640,
+    "actual_leaf_target_pairs": 9344
+  },
+  "retained_archive": {
+    "format": "One complete ZIP_DEFLATED level6 archive streamed directly across24 fixed <=4MiB files",
+    "names": "Raw namespace: science/<all1585 original files> and provenance/<complete source/input/log/control originals>",
+    "index": "FILE_MANIFEST.json has schema and exact files map excluding itself; outer archive index includes its complete raw bytes",
+    "complete_source_input_snapshots": "Before original bytes once; exact before/after maps; changed after originals retained separately and HOLD",
+    "compressed_byte_cap": 99614720,
+    "full_native_originals": 30,
+    "complete_native_sum_cap": 100663296,
+    "no_compression_ratio_guarantee": true
+  },
+  "limits": {
+    "scientific_cooperative_seconds": 510,
+    "entry_cooperative_seconds": 576,
+    "native_profile": "private-ml-cpu600-as16g-art96m-v1",
+    "process_profile": {
+      "name": "private-cpu-process-600-as16g-v1",
+      "wall_seconds": 600,
+      "cpu_soft_seconds": 550,
+      "cpu_hard_seconds": 560,
+      "address_space_bytes": 17179869184,
+      "file_bytes": 4194304,
+      "nofile": 64,
+      "core_bytes": 0,
+      "nice": 15,
+      "affinity_count": 1,
+      "scope": "scientific-child-process",
+      "cgroup_enforced": false,
+      "aggregate_memory_or_CPU_quota_claimed": false
+    },
+    "science_raw_bytes": 218103808,
+    "complete_raw_bytes": 251658240,
+    "local_files_max": 4096,
+    "each_file_max": 4194304,
+    "minimum_observed_work_free": 536870912,
+    "cooperative_scope": "Checks at record/archival boundaries; not preemption inside an operator. Native caps remain authoritative.",
+    "memory_scope": "AS16GiB is address-space limit, not a measured RSS bound or cgroup quota.",
+    "elapsed_or_compression_success_guaranteed": false
+  },
+  "external_collection": {
+    "must_precede_ordinary_collect_release": [
+      "Original execute/native terminal identity and exactly one scientific submit",
+      "Terminal real exit/stopped/not-alive plus exact full30 native manifest",
+      "Native original input after attestation and resource receipt",
+      "All30 original bytes/SHA, complete ZIP namespace/CRC/every member SHA",
+      "Two complete durable original copies, independently read back"
+    ],
+    "complete_failed_package": "May be preserved/collected after all retention gates; never reported as science success",
+    "hold_conditions": [
+      "unknown",
+      "missing-original",
+      "source/input change",
+      "incomplete or corrupt archive",
+      "aggregate capacity excess"
+    ],
+    "unknown_or_failed_science_retry": false
+  },
+  "privacy": {
+    "all_scientific_artifacts_private": true,
+    "license_label": "CC-BY-NC-4.0 is the EPIC source label only, not a public derivative-license claim"
+  },
+  "claims_excluded": [
+    "held-out generalization",
+    "semantic success from reconstruction scores",
+    "global optimum",
+    "all higher derivatives",
+    "literal derivatives of codec/float rounding",
+    "measured compute prices"
+  ]
+}
