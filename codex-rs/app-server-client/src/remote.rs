@@ -1586,6 +1586,7 @@ fn websocket_close_error_is_already_closed(err: &TungsteniteError) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use pretty_assertions::assert_eq;
 
     #[test]
     fn lifecycle_decode_errors_are_typed_and_do_not_echo_the_notification() {
@@ -1606,6 +1607,39 @@ mod tests {
                 format!("malformed critical App Server lifecycle notification: {method}")
             );
         }
+        let mut lifecycle_params = serde_json::json!({
+            "threadId": "thread-a",
+            "turnId": "turn-a",
+            "completedAtMs": 2,
+            "item": {
+                "type": "agentMessage",
+                "id": "message-a",
+                "text": "private-payload-marker",
+                "phase": null
+            }
+        });
+        assert!(matches!(
+            app_server_event_from_notification(JSONRPCNotification {
+                method: "item/completed".into(),
+                params: Some(lifecycle_params.clone()),
+            })
+            .expect("valid agent-message lifecycle"),
+            Some(AppServerEvent::ServerNotification(notification))
+                if matches!(notification.as_ref(), ServerNotification::ItemCompleted(_))
+        ));
+        // Change only phase, so rejection cannot be caused by a missing field.
+        lifecycle_params["item"]["phase"] = serde_json::json!("future_unknown_phase");
+        let invalid_phase = JSONRPCNotification {
+            method: "item/completed".into(),
+            params: Some(lifecycle_params),
+        };
+        assert_eq!(
+            app_server_event_from_notification(invalid_phase)
+                .unwrap_err()
+                .kind(),
+            ErrorKind::InvalidData
+        );
+
         let extension = app_server_event_from_notification(JSONRPCNotification {
             method: "future/extension".into(),
             params: None,

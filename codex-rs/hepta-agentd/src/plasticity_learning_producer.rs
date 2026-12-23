@@ -27,6 +27,11 @@ impl AgentdLearningPlasticityProducerV1 {
         Self { handle }
     }
 
+    /// A closed governed proposal queue means the attached owner is unavailable.
+    pub(crate) fn owner_channel_open(&self) -> bool {
+        self.handle.is_open()
+    }
+
     #[cfg(test)]
     pub(crate) async fn submit_self_iteration_parameter(
         &self,

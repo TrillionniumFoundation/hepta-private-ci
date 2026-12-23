@@ -232,7 +232,14 @@ fn queue_python_hook_command(script_path: &Path) -> String {
     }
 
     #[cfg(not(windows))]
-    format!("python3 \"{}\"", script_path.display())
+    {
+        let script_path = script_path.display().to_string();
+        match codex_core::shell::default_user_shell().name() {
+            "powershell" => format!("python3 '{}'", script_path.replace('\'', "''")),
+            "cmd" => format!("python3 \"{script_path}\""),
+            _ => format!("python3 '{}'", script_path.replace('\'', "'\\''")),
+        }
+    }
 }
 
 fn write_queue_hook(home: &Path, command: String) {
@@ -312,7 +319,7 @@ if payload["prompt"] in ["delay exact persistence", "delay exact rejection"]:
 #[test]
 fn rejecting_queue_hook_runs_through_its_configured_shell() -> anyhow::Result<()> {
     let root = tempfile::tempdir()?;
-    let home = root.path().join("queue hook's spaces");
+    let home = root.path().join("queue hook's spaces $HOME");
     std::fs::create_dir(&home)?;
     write_rejecting_prompt_hook(&home);
     let hooks: serde_json::Value =

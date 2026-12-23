@@ -2545,7 +2545,7 @@ mod tests {
         let checkpoint =
             checkpoint_from_snapshot(&transaction.snapshot(), owner.writer_lease_digest());
         write_create_only_or_exact(
-            directory
+            &directory
                 .path()
                 .join("transactions")
                 .join("orphan.checkpoint"),
