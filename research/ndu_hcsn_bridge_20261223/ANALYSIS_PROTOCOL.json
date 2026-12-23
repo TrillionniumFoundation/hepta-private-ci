@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.ndu.hcsn-bridge.training-analysis-protocol.v1",
+  "status": "frozen-before-any-three-arm-training-result",
+  "scope": "Development experiment on the previously used old digits train/validation/test partitions; neither fresh confirmation nor full multimodal generalization.",
+  "original_archive_sha256": "fb65bafe5905fddebe487cb5bf810bef3347a7f9381cd57ebefc4b0bec7f6264",
+  "trainer_sha256": "94ee4b2b25e81097a5e1ab69edc9a2a23ba4f1b0eb6dcbd8bbd5f20946d1009f",
+  "bridge_sha256": "83af33e9b6bab95ea561d251c76ac47d0a5553f47ee8a477f52550df657c0e60",
+  "generator_seeds": [1103, 2207, 3301],
+  "arms": ["plain_mlp", "phase_fixed", "phase_trainable"],
+  "rows": {"train": 1078, "validation": 359, "test": 360},
+  "training_protocol": {
+    "require_status": "frozen",
+    "epochs": "Read the final preexecution training protocol, fixed after train-only cost pilot; do not infer or choose epochs from observed outcomes.",
+    "selection": "Reconstruct strict maximum recorded validation expected joint quality over all epochs 0..E; exact ties retain the earliest epoch.",
+    "completion": "Every arm and seed must finish all E epochs, identical row exposure and update count. Incomplete or wall-cap-failed runs are not accepted as completed comparisons.",
+    "checkpoints": "Verify every epoch checkpoint and epoch JSON, selected identity, and final-update identity against the output manifest and stored summary."
+  },
+  "comparisons": {
+    "primary": {"left": "phase_trainable", "right": "phase_fixed", "metric": "expected_joint_quality"},
+    "secondary": {"left": "phase_trainable", "right": "plain_mlp", "metric": "expected_joint_quality"},
+    "all_pairs_in_fixed_order": [
+      ["phase_trainable", "phase_fixed"],
+      ["phase_trainable", "plain_mlp"],
+      ["phase_fixed", "plain_mlp"]
+    ],
+    "report_all_pairs_regardless_of_sign": true,
+    "difference_orientation": "left minus right for every metric; lower weighted pixel MSE and cost are preferable, higher quality and accuracy are preferable"
+  },
+  "test_metrics": {
+    "expected_joint_quality": "p[label] * (1 - sum((1 + 3*target_pixel) * (image-target)^2) / sum(1 + 3*target_pixel))",
+    "expected_correct_label_probability": "p[label], reported separately from argmax accuracy",
+    "argmax_accuracy": "1[argmax(p)==label], with the first index selected on exact ties",
+    "weighted_pixel_mse": "sum((1 + 3*target_pixel) * (image-target)^2) / sum(1 + 3*target_pixel)",
+    "no_sampled_token_metric": true,
+    "no_posthoc_resource_price": "The frozen fixed-step training objective has zero resource fee. Do not manufacture utility by applying the earlier continuation MAC price."
+  },
+  "aggregation": {
+    "per_seed": "All nine selected seed/arm checkpoints, all four metrics, and all three paired arm differences.",
+    "pooled": "Equal weighting of the three fixed generator seeds and the same 360 test image IDs.",
+    "paired_image_difference": "Compute left-minus-right for each seed and image, then average the three seed differences within each image. Preserve all raw paired differences.",
+    "descriptive_statistics": ["mean", "population_standard_deviation", "minimum", "maximum", "positive_count", "zero_count", "negative_count"],
+    "distinct_test_image_id_count": 360,
+    "generator_initializations": 3,
+    "no_independent_1080_claim": true,
+    "confidence_intervals_or_significance_tests": "None added. Do not bootstrap seeds, treat all 1080 outputs as independent, or select a favorable seed."
+  },
+  "costs_and_dynamics": {
+    "report": [
+      "Measured training wall time and selected-test model-forward wall time, with full evaluation wall time separate",
+      "Registered dense forward MACs, cell RHS evaluations, scalar channel evaluations, RK4 cell substeps, and source adjoint counters",
+      "All epoch and total optimizer updates, row exposure, gradient clipping and body projection counters",
+      "Selected and last-update encoder, readout, and body parameter changes, including per-block L2 changes",
+      "Saved validation and selected train/test endpoint and stage ranges and constant-extension counts"
+    ],
+    "work_counter_limits": "Dense forward MACs omit dense backward work and scalar channel arithmetic; RHS/channel/adjoint counters are separate. Equal exposure does not mean equal compute.",
+    "timing_limits": "One implementation/runtime observation, not an optimized-kernel or hardware-independent speed claim. Training timers include actual objective, reverse pass and optimizer work.",
+    "state_range_limits": "Validate and report saved evaluation aggregates; no full trajectory replay or claim that every optimizer-step training stage stayed interior.",
+    "fixed_body": "Every phase_fixed checkpoint must preserve the epoch-zero body. U_0 remains zero in both phase arms; body boxes do not imply gradient contraction or Hopf preservation."
+  },
+  "numerical_checks": {
+    "probability_normalization_absolute_tolerance": 1e-12,
+    "score_and_summary_absolute_tolerance": 1e-12,
+    "score_and_summary_relative_tolerance": 1e-12,
+    "input_ids_shapes_integer_counts_and_hashes": "Exact",
+    "probability_or_image_clipping_or_renormalization": "Forbidden",
+    "failure_handling": "Retain a failed audit receipt and identify the mismatch; do not silently alter arrays, metrics, epochs, selection or tolerances."
+  },
+  "independence": "The analyzer reads saved prediction arrays and checkpoints, computes scores and differences independently, and checks source/manifest identities. It does not import or execute the trainer, bridge, optimizer, or generator.",
+  "planned_outputs": [
+    "AUDIT_SUMMARY.json",
+    "selected_metrics.csv",
+    "paired_comparisons.csv",
+    "costs_and_updates.csv",
+    "paired_test_metrics.npz"
+  ]
+}

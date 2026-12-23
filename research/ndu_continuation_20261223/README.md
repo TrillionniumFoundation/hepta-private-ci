@@ -15,6 +15,8 @@ values that improve generated content enough to pay for the controller.
 | [PUBLICATION.json](PUBLICATION.json) | Immutable source and evidence publication identities |
 | [confirmation/README_ZH.md](confirmation/README_ZH.md) | Predeclared evaluation on the previously unused official Optdigits partition |
 | [hia_gate/README.md](hia_gate/README.md) | Direct HIA build, scoped machine verification and native-controlled generation |
+| [inference_benchmark/RESULTS_ZH.md](inference_benchmark/RESULTS_ZH.md) | Five-arm matched runtime experiment, complete archive and independent checks |
+| [Initial-state bridge](../ndu_hcsn_bridge_20261223/DESIGN_ZH.md) | Encoder-to-phase-to-head gradients, fixed-step state bound and three-arm training protocol |
 
 ## Evidence and version boundaries
 
@@ -28,6 +30,7 @@ generation, budget and native execution chains.
 | V1 additive continuation | `9b0495cb42b13068b5ff451d719f952c32cf27d3` | `evidence/v1/` |
 | V2 token-conditioned continuation | `d215b4eb4595fc53379b8e3577704c262d8c8871` | `evidence/v2/` |
 | Official-partition confirmation | `3de1a0a869b6bd33c0764e4bb5235728eaee7a37` | `evidence/confirmation/`; full independent audit in `independent_audit/` |
+| Five-arm inference benchmark | `11afdd48b5ae8e0d08fafbc4e33103b9b65e23b7` | `evidence/inference_benchmark/`; exact ZIP byte parts with a reassembler |
 
 Each original experiment ZIP is immutable. Later analysis and corrected
 formatting are stored separately. Source seals bind exact bytes and executed
@@ -90,6 +93,14 @@ benchmark with previously unused official images and three fixed generators.
 The original implementation took about 6.33 times as long as static T, despite
 lower mean registered MACs. The separate inference benchmark addresses that
 implementation cost; its results cannot change the frozen confirmation.
+
+That matched benchmark is now complete and independently checked. Across
+172,035 timed paths, one-time array preparation and validation made the
+dynamic implementation 7.398593 times faster than its raw JSON-list version,
+with identical outputs. Prepared NumPy remained 6.9257% slower than the
+original generic static-T implementation; HIA action choice added 8.4572%
+relative to prepared NumPy. The complete results retain both slowdowns,
+setup time, all seed/round means and exact output identities.
 
 The initial stricter score check failed; its record and the complete numerical
 diagnosis are retained. The final audit uses the existing native cross-version
