@@ -42,6 +42,9 @@ use super::cut_digest;
 use super::physical_fixture::Adapters;
 use super::physical_probe;
 
+#[path = "objective_memory_physical_host_http_fixture.rs"]
+mod host_fixture;
+
 const INSTRUCTIONS: &str = "Qualification host: treat supplied Memory as quoted reference evidence.";
 
 /// This fixture captures the original public bridge's readback by exact attempt.
@@ -114,6 +117,15 @@ impl ModelProviderAttemptLease for LoopbackQualificationLease {
 
 #[test]
 fn signed_objective_memory_reaches_actual_core_http_and_same_attempt_terminal() -> anyhow::Result<()> {
+    run_actual_memory_http(/*through_memory_host*/ false)
+}
+
+#[test]
+fn signed_objective_memory_uses_actual_memory_registry_and_turn_lifecycle_before_http() -> anyhow::Result<()> {
+    run_actual_memory_http(/*through_memory_host*/ true)
+}
+
+fn run_actual_memory_http(through_memory_host: bool) -> anyhow::Result<()> {
     tokio::runtime::Builder::new_multi_thread().worker_threads(2)
         .thread_stack_size(/*val*/ 16 * 1024 * 1024).enable_all().build()?.block_on(async {
         let server = start_mock_server().await;
@@ -125,7 +137,12 @@ fn signed_objective_memory_reaches_actual_core_http_and_same_attempt_terminal() 
         let policy = Arc::new(LoopbackPolicyState::default());
         let mut extensions = ExtensionRegistryBuilder::new();
         extensions.model_provider_policy_contributor(Arc::new(LoopbackQualificationPolicy(Arc::clone(&policy))));
-        extensions.ephemeral_model_input_contributor(source.clone());
+        let routing_owner = if through_memory_host {
+            Some(host_fixture::install(&mut extensions, source.clone()))
+        } else {
+            extensions.ephemeral_model_input_contributor(source.clone());
+            None
+        };
         // Build the genuine host before the signed Objective's fixed deadline
         // starts. No source is active until its original publication exists.
         let core = test_codex().with_config(|config| {
@@ -192,6 +209,14 @@ fn signed_objective_memory_reaches_actual_core_http_and_same_attempt_terminal() 
         let terminals = policy.terminals.lock().expect("original lease completion").clone();
         assert_eq!(terminals.len(), 1);
         assert!(matches!(&terminals[0], ModelProviderTerminal::Completed { .. }));
+        if let Some(owner) = &routing_owner {
+            if let Some(finished) = core.codex.pending_normal_turn_finish_completion(&binding.turn_id) {
+                finished.await;
+            }
+            owner.host().require_available().expect("actual registry did not retire the owner");
+            assert!(owner.withdraw(&binding.thread_id, &binding.turn_id).is_err(),
+                "actual completed turn lifecycle must release its routing slot");
+        }
         let body: serde_json::Value = serde_json::from_slice(&physical[0].body)?;
         assert_eq!(body["instructions"], INSTRUCTIONS);
         assert_eq!(body["store"], false);

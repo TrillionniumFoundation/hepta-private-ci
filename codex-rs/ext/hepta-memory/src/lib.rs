@@ -12,6 +12,7 @@ mod local_runtime;
 mod local_turn_writer;
 mod local_witness;
 mod observation;
+mod objective_memory_input;
 
 pub use advisory_observation::HEPTA_MEMORY_SHADOW_ADVISORY_OBSERVATION_NAMESPACE;
 pub use advisory_observation::HEPTA_MEMORY_SHADOW_ADVISORY_OBSERVATION_SCHEMA_VERSION;
@@ -34,6 +35,7 @@ pub use extension::HeptaMemoryFeatureFlags;
 pub use extension::HeptaMemoryThreadConfig;
 pub use extension::install;
 pub use extension::install_with_turn_writer;
+pub use extension::install_with_objective_memory_input;
 pub use local_development_owner::HEPTA_LOCAL_LIFECYCLE_OWNER_EXTERNAL_EFFECTS;
 pub use local_development_owner::HEPTA_LOCAL_LIFECYCLE_OWNER_KG_WRITE_AUTHORITY;
 pub use local_development_owner::HEPTA_LOCAL_LIFECYCLE_OWNER_PRODUCTION_CALLER;

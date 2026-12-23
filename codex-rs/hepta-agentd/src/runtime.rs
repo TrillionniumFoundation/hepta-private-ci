@@ -81,6 +81,7 @@ pub async fn run(
     let intelligence_product = config.intelligence_product_runner();
     let intelligence_invocation = config.intelligence_invocation_provider();
     let objective_input_owner = config.objective_input_owner();
+    let objective_memory_input_host = config.objective_memory_input_host();
     let (identity, registry, writer_lock) = config.into_parts();
     let _writer_lock = writer_lock;
     let federation_owner_layouts = registry
@@ -122,6 +123,14 @@ pub async fn run(
         owner.require_identity(&identity)?;
         state.objective_input_owner.set(owner).map_err(|_| {
             AgentdError::Invalid("objective input owner already attached".to_string())
+        })?;
+    }
+    if let Some(host) = objective_memory_input_host {
+        host.require_available().map_err(|error| AgentdError::Invalid(format!(
+            "{}: {}", error.reason_code(), error.detail(),
+        )))?;
+        state.objective_memory_input_host.set(host).map_err(|_| {
+            AgentdError::Invalid("Objective Memory input host already configured".to_string())
         })?;
     }
     if let Some(current) = retrieval_context {

@@ -19,6 +19,7 @@ use codex_extension_api::ModelProviderPolicyError;
 use codex_extension_api::ModelProviderPolicyFuture;
 use codex_extension_api::ModelProviderRequestKind;
 use codex_extension_api::ModelProviderSha256Digest;
+use codex_extension_api::ObjectiveMemoryInputHostV1;
 use codex_extension_api::ThreadLifecycleContributor;
 use codex_extension_api::ThreadOriginator;
 use codex_extension_api::ThreadStartInput;
@@ -61,6 +62,7 @@ use crate::local_turn_writer::QualificationTurnWriterHost;
 use crate::observation::ShadowRecallTurnObservation;
 use crate::observation::ShadowRecallTurnReason;
 use crate::observation::commit_turn_observation;
+use crate::objective_memory_input::ObjectiveMemoryInputRouter;
 
 const RECALL_BACKEND_TIMEOUT: Duration = Duration::from_secs(2);
 const HEPTA_MEMORY_SOURCE: &str = "hepta_memory_same_thread_v1";
@@ -734,6 +736,37 @@ where
     C: Sync,
     F: Fn(&C) -> Option<HeptaMemoryThreadConfig> + Send + Sync + 'static,
 {
+    install_with_objective_memory_input(
+        builder, state_db, cognitive_runtime, production_cognitive_mutation,
+        local_turn_lifecycle_enabled, local_development_policy,
+        qualification_turn_writer_enabled, qualification_turn_writer,
+        /*objective_memory_input*/ None, resolve_thread,
+    )
+}
+
+/// Add an explicitly staged Objective source to the original Memory route.
+/// The host must stage actual thread/turn scope before that turn starts. Its
+/// runtime capability grants no provider lease, source admission or write right.
+#[expect(
+    clippy::too_many_arguments,
+    reason = "extension installation keeps every host-owned capability explicit"
+)]
+pub fn install_with_objective_memory_input<C, F>(
+    builder: &mut ExtensionRegistryBuilder<C>,
+    state_db: Option<Arc<StateRuntime>>,
+    cognitive_runtime: CognitiveRuntime,
+    production_cognitive_mutation: Option<Arc<dyn ProductionCognitiveMutation>>,
+    local_turn_lifecycle_enabled: bool,
+    local_development_policy: Option<LocalDevelopmentLifecyclePolicy>,
+    qualification_turn_writer_enabled: bool,
+    qualification_turn_writer: Option<QualificationTurnWriterHost>,
+    objective_memory_input: Option<ObjectiveMemoryInputHostV1>,
+    resolve_thread: F,
+) -> Arc<HeptaMemoryExtension<F>>
+where
+    C: Sync,
+    F: Fn(&C) -> Option<HeptaMemoryThreadConfig> + Send + Sync + 'static,
+{
     // The legacy H9 turn callback is deliberately separate from the E17
     // explicit host-owned witness policy.  A policy value is a positive gate
     // for a host call, but its canonical `automatic_lifecycle_registration`
@@ -759,7 +792,10 @@ where
     ));
     builder.thread_lifecycle_contributor(extension.clone());
     builder.turn_input_contributor(extension.clone());
-    builder.ephemeral_model_input_contributor(extension.clone());
+    let mut automatic: Arc<dyn EphemeralModelInputContributor> = extension.clone();
+    if objective_memory_input.is_none() {
+        builder.ephemeral_model_input_contributor(extension.clone());
+    }
     if !matches!(&cognitive_runtime, CognitiveRuntime::Absent) {
         let has_federation = cognitive_runtime.has_product_federation();
         let cognitive = Arc::new(CognitiveExtension::new_with_mutation(
@@ -772,12 +808,17 @@ where
         if has_federation {
             let federated = Arc::new(FederatedCognitiveExtension::from_runtime(cognitive_runtime));
             builder.turn_input_contributor(federated.clone());
-            builder.ephemeral_model_input_contributor(Arc::new(
-                CombinedCognitiveEphemeralContributor::new(cognitive, federated),
-            ));
+            automatic = Arc::new(CombinedCognitiveEphemeralContributor::new(cognitive, federated));
         } else {
-            builder.ephemeral_model_input_contributor(cognitive);
+            automatic = cognitive;
         }
+        if objective_memory_input.is_none() {
+            builder.ephemeral_model_input_contributor(automatic.clone());
+        }
+    }
+    if let Some(objective) = objective_memory_input {
+        builder.turn_lifecycle_contributor(Arc::new(objective.clone()));
+        builder.ephemeral_model_input_contributor(Arc::new(ObjectiveMemoryInputRouter { objective, automatic }));
     }
     // This is an explicit legacy embedding capability, never inferred from an
     // environment variable or from a non-absent CognitiveRuntime.  Policy-

@@ -82,6 +82,7 @@ pub struct AgentdConfig {
     evidence_recovery_frontier_trust_file: Option<PathBuf>,
     objective_profile_file: Option<PathBuf>,
     objective_input_owner: Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>>,
+    objective_memory_input_host: Option<codex_extension_api::ObjectiveMemoryInputHostV1>,
     authbus_checkpoint_file: Option<PathBuf>,
     cognitive_ranker: Option<std::sync::Arc<crate::PinnedCognitiveRanker>>,
     production_operations: Option<crate::AgentdProductionOperationRuntimeConfig>,
@@ -207,6 +208,7 @@ impl AgentdConfig {
             evidence_recovery_frontier_trust_file: None,
             objective_profile_file: None,
             objective_input_owner: None,
+            objective_memory_input_host: None,
             authbus_checkpoint_file: None,
             cognitive_ranker: None,
             production_operations: None,
@@ -697,6 +699,27 @@ impl AgentdConfig {
 
     pub fn identity(&self) -> &AgentdIdentity {
         &self.identity
+    }
+
+    /// Attach the original runtime's weak Objective Memory route. The owning
+    /// front end must stage an actual thread/turn scope before Core starts it;
+    /// no source, tokenizer, admission or provider permission is inferred.
+    pub fn with_objective_memory_input_host(
+        mut self,
+        host: codex_extension_api::ObjectiveMemoryInputHostV1,
+    ) -> Result<Self, AgentdError> {
+        host.require_available().map_err(|error| AgentdError::Invalid(format!(
+            "{}: {}", error.reason_code(), error.detail(),
+        )))?;
+        if self.objective_memory_input_host.is_some() {
+            return Err(AgentdError::Invalid("Objective Memory input host already configured".to_string()));
+        }
+        self.objective_memory_input_host = Some(host);
+        Ok(self)
+    }
+
+    pub(crate) fn objective_memory_input_host(&self) -> Option<codex_extension_api::ObjectiveMemoryInputHostV1> {
+        self.objective_memory_input_host.clone()
     }
 
     pub(crate) fn into_parts(self) -> (AgentdIdentity, FleetRegistry, File) {

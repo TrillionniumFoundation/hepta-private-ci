@@ -18,6 +18,7 @@ use codex_extension_api::ModelProviderPolicyFuture;
 use codex_extension_api::ModelProviderRequestKind;
 use codex_extension_api::ModelProviderSha256Digest;
 use codex_extension_api::ModelProviderTransport;
+use codex_extension_api::ObjectiveMemoryInputOwnerV1;
 use codex_hepta_context_compiler::CanonicalSerializedContextV2;
 use codex_hepta_context_compiler::ContextAdmissionRecordV2;
 use codex_hepta_context_compiler::ContextAdmissionSnapshotV2;
@@ -126,6 +127,23 @@ impl<A: AgentdMemoryPhysicalAdaptersV1> AgentdMemoryPhysicalEvidenceV1<A> {
 }
 
 impl AgentdInitialMemorySourceV1 {
+    /// Stage this original weak source against IDs already allocated by the
+    /// actual front end. The owner must do this before the Core turn starts;
+    /// staging cannot create a source, renew a run or grant provider authority.
+    pub fn stage_physical_input<A: AgentdMemoryPhysicalAdaptersV1 + 'static>(
+        &self,
+        owner: &ObjectiveMemoryInputOwnerV1,
+        scope: AgentdMemoryPhysicalScopeV1,
+        query: String,
+        limit: u16,
+        adapters: Arc<A>,
+    ) -> Result<(), AgentdError> {
+        let thread_id = scope.thread_id.clone();
+        let turn_id = scope.turn_id.clone();
+        let source = self.physical_input(scope, query, limit, adapters)?;
+        owner.stage(&thread_id, &turn_id, Arc::new(source)).map_err(policy_error)
+    }
+
     pub fn physical_input<A: AgentdMemoryPhysicalAdaptersV1>(
         &self,
         scope: AgentdMemoryPhysicalScopeV1,
