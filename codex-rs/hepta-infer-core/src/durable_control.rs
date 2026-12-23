@@ -13,8 +13,13 @@ use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
 
+use serde::Deserialize;
+use serde::Serialize;
+
 #[path = "native_capture_journal.rs"]
 pub mod capture;
+#[path = "neuron_feature_control.rs"]
+pub mod feature;
 #[path = "native_control.rs"]
 pub mod native;
 
@@ -71,7 +76,8 @@ impl RequestState {
     }
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct InferenceRequest {
     pub request_id: String,
     pub principal_id: String,
@@ -82,7 +88,8 @@ pub struct InferenceRequest {
     pub semantic_digest: String,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct Reservation {
     pub reservation_id: String,
     pub quota_units: u64,
@@ -91,7 +98,8 @@ pub struct Reservation {
     pub valid_until_ms: u64,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct Assignment {
     pub worker_id: String,
     pub worker_generation: u64,
@@ -176,6 +184,7 @@ pub struct DurableInferenceControl {
     records: BTreeMap<String, RequestRecord>,
     native: native::NativeJournal,
     capture: capture::NativeCaptureJournal,
+    feature: feature::NeuronFeatureJournalV1,
     capacity: usize,
     journal_bytes: u64,
     poisoned: bool,
@@ -215,6 +224,7 @@ impl DurableInferenceControl {
         let mut records = BTreeMap::new();
         let mut native = native::NativeJournal::default();
         let mut capture = capture::NativeCaptureJournal::default();
+        let mut feature = feature::NeuronFeatureJournalV1::default();
         let mut reader = BufReader::new(file.try_clone()?);
         let mut journal_bytes = 0_u64;
         let mut line = Vec::new();
@@ -246,13 +256,25 @@ impl DurableInferenceControl {
                 native.replay(json)?;
             } else if let Some(json) = line.strip_prefix(capture::JOURNAL_PREFIX) {
                 capture.replay(json, &native.records)?;
+            } else if let Some(json) = line.strip_prefix(feature::JOURNAL_PREFIX) {
+                feature.replay(json, &records)?;
             } else {
-                apply_event(&mut records, &decode_event(line)?, /*replay*/ true)?;
+                let event = decode_event(line)?;
+                apply_event(&mut records, &event, /*replay*/ true)?;
+                feature.observe_control_event(&event);
             }
             if records.len() + native.records.len() > capacity
                 || capture.records.len() > capacity
+                || feature.len() > capacity
                 || records.keys().any(|id| native.records.contains_key(id))
             {
+                return Err(Error::CapacityExceeded);
+            }
+            let reserved_bytes = journal_bytes
+                .checked_add(capture.pending_response_bytes())
+                .and_then(|bytes| bytes.checked_add(feature.pending_response_bytes()))
+                .ok_or(Error::ArithmeticOverflow)?;
+            if reserved_bytes > MAX_JOURNAL_BYTES {
                 return Err(Error::CapacityExceeded);
             }
         }
@@ -270,6 +292,7 @@ impl DurableInferenceControl {
             records,
             native,
             capture,
+            feature,
             capacity,
             journal_bytes,
             poisoned: false,
@@ -459,6 +482,7 @@ impl DurableInferenceControl {
         apply_event(&mut next, &event, /*replay*/ false)?;
         let encoded = format!("{}\n", encode_event(&event));
         self.append(&encoded)?;
+        self.feature.observe_control_event(&event);
         let request_id = event.request_id().to_string();
         self.records = next;
         let record = self
@@ -477,6 +501,19 @@ impl DurableInferenceControl {
         encoded: &str,
         pending_response_bytes: u64,
     ) -> Result<(), Error> {
+        self.append_with_pending_budgets(
+            encoded,
+            pending_response_bytes,
+            self.feature.pending_response_bytes(),
+        )
+    }
+
+    fn append_with_pending_budgets(
+        &mut self,
+        encoded: &str,
+        pending_capture_bytes: u64,
+        pending_feature_bytes: u64,
+    ) -> Result<(), Error> {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
         }
@@ -485,7 +522,8 @@ impl DurableInferenceControl {
             .checked_add(encoded.len() as u64)
             .ok_or(Error::ArithmeticOverflow)?;
         let required_bytes = next_bytes
-            .checked_add(pending_response_bytes)
+            .checked_add(pending_capture_bytes)
+            .and_then(|bytes| bytes.checked_add(pending_feature_bytes))
             .ok_or(Error::ArithmeticOverflow)?;
         if encoded.len() > MAX_JOURNAL_LINE_BYTES || required_bytes > MAX_JOURNAL_BYTES {
             return Err(Error::CapacityExceeded);
