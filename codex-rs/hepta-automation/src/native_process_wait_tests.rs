@@ -154,7 +154,7 @@ fn stopped_original_reader_remains_unknown_until_resumed() {
     let writer: OwnedFd = child.0.stdin.take().unwrap().into();
     let process = rustix::process::Pid::from_raw(pid as i32).unwrap();
     let pidfd = rustix::process::pidfd_open(process, rustix::process::PidfdFlags::empty()).unwrap();
-    let observer = NativeProcessInputWaitObserver::from_inherited(
+    let mut observer = NativeProcessInputWaitObserver::from_inherited(
         pidfd.as_fd(),
         writer.as_fd(),
         pid,
@@ -174,22 +174,33 @@ fn stopped_original_reader_remains_unknown_until_resumed() {
         std::thread::sleep(Duration::from_millis(5));
     }
 
+    assert!(
+        blocked_in_read(pid, 0).unwrap(),
+        "reader must enter the original read syscall before it is stopped"
+    );
+    // A stopped task need not retain the read syscall in its proc snapshot.
+    // Establish that syscall before STOP and require a new sample after CONT.
     rustix::process::pidfd_send_signal(pidfd.as_fd(), rustix::process::Signal::STOP).unwrap();
     let deadline = Instant::now() + Duration::from_secs(5);
     while process_snapshot(pid).unwrap().1 != 'T' {
         assert!(Instant::now() < deadline, "original reader never stopped");
         std::thread::sleep(Duration::from_millis(5));
     }
-    assert!(
-        blocked_in_read(pid, 0).unwrap(),
-        "stopped reader must retain the original read syscall for this regression"
-    );
     for _ in 0..3 {
         assert_eq!(
             observer.observe().unwrap(),
             NativeProcessInputWaitObservationV1::Unknown
         );
     }
+
+    // Stopped-state classification must precede input-fd and syscall probes.
+    // This fd does not exist, so probing it would return an error.
+    observer.input_reader_fd = u32::MAX;
+    assert_eq!(
+        observer.observe().unwrap(),
+        NativeProcessInputWaitObservationV1::Unknown
+    );
+    observer.input_reader_fd = 0;
 
     rustix::process::pidfd_send_signal(pidfd.as_fd(), rustix::process::Signal::CONT).unwrap();
     let deadline = Instant::now() + Duration::from_secs(5);

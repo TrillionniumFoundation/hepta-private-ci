@@ -142,6 +142,9 @@ impl<'owner> NativeProcessInputWaitObserver<'owner> {
             return Ok(NativeProcessInputWaitObservationV1::Unknown);
         }
         let before = process_snapshot(self.process_id)?;
+        if before.0 != self.process_start_ticks || before.1 != 'S' {
+            return Ok(NativeProcessInputWaitObservationV1::Unknown);
+        }
         let task_path = format!("/proc/{}/task", self.process_id);
         let task_count = fs::read_dir(task_path)?.take(2).count();
         let child_input = fs::read_link(format!(
@@ -150,9 +153,7 @@ impl<'owner> NativeProcessInputWaitObserver<'owner> {
         ))?;
         let writer_number = self.input_writer.as_raw_fd();
         let current_writer = fs::read_link(format!("/proc/self/fd/{writer_number}"))?;
-        if before.0 != self.process_start_ticks
-            || before.1 != 'S'
-            || task_count != 1
+        if task_count != 1
             || child_input.to_str() != Some(self.input_pipe_target.as_str())
             || current_writer.to_str() != Some(self.input_pipe_target.as_str())
             || !blocked_in_read(self.process_id, self.input_reader_fd)?
