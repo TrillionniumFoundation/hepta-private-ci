@@ -1,5 +1,10 @@
 # Fixed physical upper wall: executable compatible-cost inverse
 
+The new [coupled boundary construction](COUPLED_BOUNDARY.md) adds a three-cell
+equilibrium reference and implicit VJP using this unchanged scalar inverse.
+Its separate [qualification](COUPLED_QUALIFICATION.json) covers active, stopped
+and contact states; it does not run a probability-grid network or training.
+
 This module executes the stationary fixed-wall construction proved in
 [BOUNDARY_COST_SENSITIVITY.md](../reflected_network_20261221/BOUNDARY_COST_SENSITIVITY.md)
 and [GLOBAL_COST_RANGE.md](../reflected_network_20261221/GLOBAL_COST_RANGE.md).
