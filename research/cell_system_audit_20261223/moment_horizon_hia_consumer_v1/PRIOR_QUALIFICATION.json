@@ -1,0 +1,128 @@
+{
+  "D": 0,
+  "E": 0,
+  "automatic_retry": false,
+  "build_calls": 0,
+  "build_resource_gate": {
+    "call_graph": {
+      "f0": [
+        "f1",
+        "f2",
+        "f4",
+        "f5",
+        "f6"
+      ],
+      "f1": [],
+      "f2": [
+        "f1"
+      ],
+      "f3": [],
+      "f4": [
+        "f1"
+      ],
+      "f5": [
+        "f1",
+        "f3"
+      ],
+      "f6": [
+        "f1",
+        "f5"
+      ]
+    },
+    "core_operation_definitions": {
+      "f0": 771,
+      "f1": 0,
+      "f2": 104,
+      "f3": 22,
+      "f4": 264,
+      "f5": 104,
+      "f6": 53
+    },
+    "excludes": [
+      "dynamic loader and ctypes",
+      "trap abort implementation",
+      "host Python stack"
+    ],
+    "function_frames": {
+      "f0": 11728,
+      "f1": 128,
+      "f2": 1056,
+      "f3": 304,
+      "f4": 2624,
+      "f5": 1248,
+      "f6": 1632
+    },
+    "logical_bytes_are_native_frame": false,
+    "logical_history_moment_bytes": 784,
+    "maximum_stack_path": [
+      "f0",
+      "f6",
+      "f5",
+      "f3"
+    ],
+    "per_frame_limit": 65536,
+    "status": "PASS",
+    "successful_core_and_wrapper_stack_bytes_upper_bound": 15056,
+    "whole_success_path_limit": 65536
+  },
+  "build_result_sha256": "0e72b526e719fa05f0d6d689b6e826960f54ff059d336799cdb604e44582a717",
+  "cost_scope": "native timer excludes Python oracle, loading, hashing, transport and build",
+  "counts": {
+    "abi_extent": 3,
+    "core_reject": 112,
+    "equivalent_representation_comparisons": 240,
+    "fraction_cost_comparisons": 12096,
+    "full_three_buffer_checks": 1531,
+    "legal": 1416,
+    "native_entry_attempts": 1531,
+    "native_entry_returns": 1531,
+    "old_h0_full_output_comparisons": 472,
+    "positive_mass": 1308,
+    "reference_attempts": 4032,
+    "reference_returns": 4032,
+    "signed_integer_reference_returns": 1528,
+    "zero_mass": 108
+  },
+  "default_HIA_deployed": false,
+  "equivalent_groups": 48,
+  "general_solver": false,
+  "groups": {
+    "equivalent_representation": 288,
+    "fractional_hull": 48,
+    "main": 864,
+    "maximum_domain": 108,
+    "reject_gamma_pairs": 104,
+    "reject_zero_mass": 8,
+    "wrapper_extent": 3,
+    "zero_mass": 108
+  },
+  "hidden_tag_counterexample": {
+    "main/1/4/1/0/2": [
+      "1/4",
+      "1/4",
+      "1/4"
+    ],
+    "main/1/5/1/0/2": [
+      "1/2",
+      "1/2",
+      "1/2"
+    ]
+  },
+  "infinite_horizon": false,
+  "library": {
+    "bytes": 83672,
+    "path": "/content/hepta_jobs/2193e900-d5c5-43a1-8009-f67c9946b4c2/work/payload/build/libcell_moment_horizon_dyadic.so",
+    "sha256": "4f87c0ba512389bb47a27e964fe6aa74e3e4227a854d6dfa78a81da2dcc4ff09"
+  },
+  "native_invokes_without_confirmed_return": 0,
+  "new_observations": 0,
+  "parent_cpu_ns": 6324597687,
+  "real_MEM_calls": 0,
+  "real_owner_commit": false,
+  "source_manifest_sha256": "559e98a2cc64de0e198f71dc8bb68a8e35aaa648863489d56ce7085afd31bf6e",
+  "status": "PASS",
+  "summed_native_call_wall_ns": 33908928,
+  "training": 0,
+  "vm_calls": 0,
+  "wall_ns": 6336742486
+}
