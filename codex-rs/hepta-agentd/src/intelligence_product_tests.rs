@@ -1114,6 +1114,10 @@ mod intuition_distribution_tests;
 #[path = "intelligence_memory_owner_tests.rs"]
 mod memory_owner;
 
+#[path = "intelligence_canonical_memory_fixture.rs"]
+mod canonical_memory_fixture;
+pub(crate) use canonical_memory_fixture::current_memory_prompt_invocation_fixture;
+
 #[path = "intelligence_invocation_budget_tests.rs"]
 mod invocation_budget_tests;
 

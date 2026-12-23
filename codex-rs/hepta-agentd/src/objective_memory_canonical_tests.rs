@@ -34,6 +34,7 @@ use crate::AgentdError;
 use crate::AgentdIdentity;
 use crate::AgentdIntelligenceInvocationProviderV1;
 use crate::AgentdIntelligenceInvocationV1;
+use crate::AgentdIntelligenceInvocationV2;
 use crate::AgentdObjectiveMemoryTurnInputV1;
 use crate::AgentdObjectiveMemoryTurnRouteV1;
 use crate::AgentdPublishedObjectiveInputV1;
@@ -56,9 +57,17 @@ struct Observed {
     model: Mutex<Option<RankFixture>>,
     candidates: Mutex<Option<ObjectiveMemoryCandidatesV1>>,
     prepared_run: Mutex<Option<AgentRunReceipt>>,
+    prepared: Mutex<Option<PreparedAgentdIntelligenceRunV1>>,
     build_calls: AtomicUsize,
     plan_calls: AtomicUsize,
     fail_plan: AtomicBool,
+    change_plan_text: AtomicBool,
+    omit_original_plan: AtomicBool,
+    planned_model: Mutex<Option<String>>,
+    prompt_token_budget: Mutex<Option<u64>>,
+    plan: OnceLock<AgentdObjectiveMemoryTurnInputV1>,
+    adapters: OnceLock<Arc<Adapters>>,
+    neuron: Mutex<Option<Box<dyn Send>>>,
 }
 
 struct Provider {
@@ -113,17 +122,48 @@ impl AgentdIntelligenceInvocationProviderV1 for Provider {
         assert!(!actual.idempotent);
         assert_eq!(actual.context_digest.as_deref(), Some(prepared.context_attachment().context_digest.as_str()));
         *self.observed.prepared_run.lock().expect("actual final admission observation") = Some(actual);
+        *self.observed.prepared.lock().expect("retained exact original preparation") = Some(prepared.clone());
         if self.observed.fail_plan.load(Ordering::SeqCst) {
             return Err(AgentdError::Protocol("qualification request translator unavailable".to_owned()));
         }
-        // An explicit qualification request translator. This supplies its real
-        // existing thread and readable request; it does not infer a production
-        // query, normalized value, permission, or provider identity from Q32.
-        Ok(AgentdObjectiveMemoryTurnInputV1 {
+        assert_eq!(objective.record().snapshot.run_id.as_str(), prepared.run_snapshot().run_id);
+        let mut input = self.observed.plan.get().expect("original pre-admission request plan").clone();
+        if self.observed.change_plan_text.load(Ordering::SeqCst) {
+            input.user_text.push_str(" A different post-admission instruction.");
+        }
+        Ok(input)
+    }
+
+    fn build_with_owner_sources(&self, identity: &AgentdIdentity,
+        objective: &AgentdPublishedObjectiveInputV1<'_>) -> Result<AgentdIntelligenceInvocationV2, AgentdError>
+    {
+        let invocation = self.build_from_published_objective(identity, objective)?;
+        if self.observed.omit_original_plan.load(Ordering::SeqCst) {
+            return Ok(invocation.into());
+        }
+        let owner = self.observed.owner.get().expect("actual Agentd owner").upgrade().expect("live original owner");
+        let adapters = self.observed.adapters.get().expect("shared qualification tokenizer");
+        let mut profile = adapters.qualification_profile();
+        let planned_model = self.observed.planned_model.lock().expect("explicit qualification plan model")
+            .clone().unwrap_or_else(|| MODEL.to_owned());
+        profile.provider_model_digest = codex_hepta_types::Digest32::of_bytes(planned_model.as_bytes());
+        let token_budget = self.observed.prompt_token_budget.lock().expect("original fixture request budget")
+            .unwrap_or(16_384);
+        let prompt = crate::prompt_runtime::canonical_memory_prompt_fixture(
+            &owner.prompt_pipeline_owner(), objective, &invocation.request, profile.clone(), token_budget, adapters.as_ref(),
+        );
+        assert!(adapters.canonical_prompt.set((profile, prompt.compilation().portfolio_receipt_digest)).is_ok());
+        let input = AgentdObjectiveMemoryTurnInputV1 {
             thread_id: *self.observed.thread.get().expect("actual embedded thread"),
             user_text: format!("Read the reference for signed request {}.", objective.source().request_id),
             memory_query: "lemon".to_owned(), memory_limit: 4,
-        })
+        };
+        assert!(self.observed.plan.set(input.clone()).is_ok());
+        let prompt = objective.bind_memory_turn_to_current_prompt(prompt, input, PROVIDER.to_owned(), planned_model)
+            .map_err(|error| AgentdError::Protocol(format!("actual fixture canonical binding: {error}")))?;
+        let (invocation, neuron) = crate::intelligence_product::current_memory_prompt_invocation_fixture(invocation, prompt);
+        *self.observed.neuron.lock().expect("retain the original MemoryCell owner") = Some(neuron);
+        Ok(invocation)
     }
 }
 
@@ -151,10 +191,12 @@ impl FullFixture {
         assert!(agentd._fixture.state.objective_turn_owner.set(host.clone()).is_ok());
         // Production binding happens inside the actual embedded processor. No
         // test-only constructor supplies a manager, runtime or private lease.
-        let app = Runtime::start(agentd._fixture.state.identity(), server, host.host()).await?;
+        let prompt = agentd._fixture.state.prompt_pipeline_owner().runtime_owner().host()?;
+        let app = Runtime::start(agentd._fixture.state.identity(), server, host.host(), prompt).await?;
         let thread = app.create_thread(agentd._fixture.state.identity()).await?;
         assert!(observed.thread.set(thread).is_ok());
         let adapters = Arc::new(Adapters::for_provider(PROVIDER, MODEL));
+        assert!(observed.adapters.set(adapters.clone()).is_ok());
         let route = AgentdObjectiveMemoryTurnRouteV1::new(&memory, &host, adapters.clone())?;
         assert!(agentd._fixture.state.objective_memory_turn_route.set(Arc::new(route)).is_ok());
         Ok(Self { agentd, app, observed, adapters, thread, _memory: memory, _host: host })
@@ -225,6 +267,15 @@ fn first_signed_canonical_admission_reaches_actual_appserver_http_and_replay_can
         assert_eq!(body["store"], false);
         assert!(body.get("prompt_cache_key").is_none());
         assert!(body.get("previous_response_id").is_none());
+        let original_input = test.observed.plan.get().expect("pre-admission plan");
+        let input = body["input"].as_array().expect("actual Core complete input");
+        let users: Vec<_> = input.iter().filter(|item| item["role"] == "user").collect();
+        assert!(users.len() >= 2);
+        assert_eq!(users[users.len() - 2]["content"][0]["text"], original_input.user_text);
+        let prompt_parts: Vec<_> = input.iter().filter(|item| item["role"] == "developer")
+            .flat_map(|item| item["content"].as_array().expect("actual developer content items"))
+            .filter(|item| item["text"] == crate::prompt_runtime::CANONICAL_PROMPT_TEXT).collect();
+        assert_eq!(prompt_parts.len(), 1, "the original selected Prompt bytes retain their developer role");
         let item = body["input"].as_array().expect("actual Core input").last().expect("actual Memory item");
         assert_eq!(item["role"], "user");
         let text = item["content"][0]["text"].as_str().expect("actual untrusted Memory wrapper");
@@ -240,6 +291,20 @@ fn first_signed_canonical_admission_reaches_actual_appserver_http_and_replay_can
         let snapshot = test.app.evidence.read_provider_turn_snapshot(&test.thread.to_string(), &turn_id, 4).await?;
         assert_eq!(snapshot.attempts.len(), 1);
         assert!(snapshot.attempts[0].receipt.is_some(), "original enforced policy persists the same actual attempt terminal");
+        let attempt_id = snapshot.attempts[0].receipt.as_ref().expect("actual original terminal").receipt.attempt_id.as_str();
+        let prompt_runtime = test.agentd._fixture.state.prompt_pipeline_owner().runtime_owner();
+        let dispatched = prompt_runtime.dispatch_record(attempt_id)?.expect("same actual original Prompt dispatch");
+        let prompt_terminal = prompt_runtime.terminal_record(attempt_id)?.expect("same actual original Prompt terminal");
+        assert_eq!(dispatched.attempt_id, attempt_id);
+        assert_eq!(prompt_terminal.attempt_id, attempt_id);
+        assert_eq!(prompt_terminal.outcome, codex_hepta_codex_adapter::PromptRuntimeTerminalOutcomeV1::Delivered);
+        assert_eq!(dispatched.thread_id, test.thread.to_string());
+        assert_eq!(dispatched.turn_id, turn_id);
+        let prepared = test.observed.prepared.lock().expect("retained canonical preparation").clone().expect("original prepared");
+        let prompt = prepared.original_prompt_observation()?;
+        original_binding::assert_two_original_fragments(&prompt, input)?;
+        assert_eq!(dispatched.context_attachment_digest, prompt.compiled().attachment.attachment_digest());
+        assert_eq!(dispatched.context_payload_digest, prompt.compiled().attachment.payload_digest());
         let current = test.agentd.client.run_status(test.agentd.request.body.run_id.clone()).await?.expect("original run");
         assert_eq!(current.phase, AgentRunPhase::Dispatched);
         assert!(!current.terminal_observed, "a completed model response is not Objective task success");
@@ -352,3 +417,6 @@ fn failed_host_request_translation_keeps_publication_and_replay_does_not_restart
         Ok(())
     })
 }
+
+#[path = "objective_memory_canonical_binding_tests.rs"]
+mod original_binding;

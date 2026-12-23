@@ -20,6 +20,25 @@ use support::deadline;
 use support::memory_inputs;
 use support::port_input;
 
+pub(super) fn retain_memory_fixture_for_canonical_request(
+    request: &CanonicalIntelligenceRunRequestV1,
+    inputs: AgentdIntelligenceOwnerInputsV1,
+) -> (AgentdIntelligenceMemoryInputsV1, Box<dyn Send>) {
+    let ndu = inputs.neural_tick.ndu_digest;
+    let (mut files, mut owner) = ModelFixture::create(request, CalibrationFixture::InDomain);
+    let tick = files.input(request, ndu, /*sequence*/ 1, Digest32::ZERO);
+    let output = owner.tick_for_canonical(request, tick).expect("real original MemoryCell tick");
+    let inputs = memory_inputs(inputs, owner.canonical_source(), output.tick.checkpoint_after);
+    struct RetainedFixture {
+        _owner: AgentdMemoryNeuronOwnerV1<support::WitnessProbe>,
+        files: ModelFixture,
+    }
+    impl Drop for RetainedFixture {
+        fn drop(&mut self) { self.files.close_probes(); }
+    }
+    (inputs, Box::new(RetainedFixture { _owner: owner, files }))
+}
+
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn canonical_memory_readback_uses_real_model_and_preserves_committed_files() {
     let (value, trust) = signed::signed_fixture();

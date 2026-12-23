@@ -5,7 +5,9 @@ use std::collections::BTreeMap;
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::Mutex;
+use std::sync::OnceLock;
 use std::sync::atomic::AtomicBool;
+use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
 
 use codex_api::EncodedRequestBodyObserver;
@@ -68,6 +70,9 @@ pub(super) struct Adapters {
     pub(super) after_provider_tokenization: Mutex<Option<Box<dyn FnOnce() + Send>>>,
     pub(super) after_successor_read: Mutex<Option<Box<dyn FnMut() + Send>>>,
     identity: ExactTokenizerIdentityV2,
+    pub(super) canonical_prompt: OnceLock<(ContextModelProfileV2, Digest32)>,
+    pub(super) wrong_canonical_profile: AtomicBool,
+    pub(super) final_request_bytes: AtomicUsize,
 }
 
 impl Adapters {
@@ -89,6 +94,21 @@ impl Adapters {
             after_provider_tokenization: Mutex::new(None),
             after_successor_read: Mutex::new(None),
             identity,
+            canonical_prompt: OnceLock::new(), wrong_canonical_profile: AtomicBool::new(false),
+            final_request_bytes: AtomicUsize::new(0),
+        }
+    }
+
+    pub(super) fn qualification_profile(&self) -> ContextModelProfileV2 {
+        ContextModelProfileV2 {
+            model_digest: digest("qualification.explicit-model-profile"),
+            provider_id_digest: Digest32::of_bytes(self.identity.provider_id().as_bytes()),
+            provider_model_digest: Digest32::of_bytes(self.identity.model().as_bytes()),
+            tokenizer_digest: self.tokenizer_digest(),
+            serializer_digest: canonical_context_text_serializer_digest_v3(),
+            template_digest: canonical_context_text_template_digest_v3(),
+            tool_schema_digest: digest("qualification.explicit-empty-tools"),
+            maximum_context_tokens: 65_536,
         }
     }
 }
@@ -116,6 +136,7 @@ impl ExactProviderRequestTokenizerV2 for Adapters {
     fn count_final_request_tokens(&self, bytes: &[u8]) -> Result<u64, ProviderRequestProofErrorV2> {
         let _: Value = serde_json::from_slice(bytes).map_err(|_| ProviderRequestProofErrorV2::FinalRequestMismatch)?;
         let count = u64::try_from(bytes.len()).map_err(|_| ProviderRequestProofErrorV2::Arithmetic)?;
+        self.final_request_bytes.store(bytes.len(), Ordering::SeqCst);
         if let Some(callback) = self.after_provider_tokenization.lock().expect("tokenization boundary").take() {
             callback();
         }
@@ -157,7 +178,7 @@ impl AgentdMemoryPhysicalAdaptersV1 for Adapters {
             state.snapshots.push(raw.clone());
         }
         let snapshot = verify_admission_snapshot_v2(raw, self).map_err(|error| AgentdError::Invalid(error.to_string()))?;
-        let request = ContextCompilationRequestV2 {
+        let mut request = ContextCompilationRequestV2 {
             compilation_id: id(&format!("context-{}", input.attempt_id)),
             objective_digest: observation.input.objective_digest.parse().expect("actual Objective"),
             prompt_portfolio_digest: digest("qualification.independent-prompt-portfolio"),
@@ -180,6 +201,13 @@ impl AgentdMemoryPhysicalAdaptersV1 for Adapters {
                 reason_digest: digest("qualification.required-memory-set"),
             }],
         };
+        if let Some((profile, portfolio)) = self.canonical_prompt.get() {
+            request.model_profile = profile.clone();
+            request.prompt_portfolio_digest = *portfolio;
+            if self.wrong_canonical_profile.load(Ordering::SeqCst) {
+                request.model_profile.model_digest = digest("qualification.changed-after-canonical-profile");
+            }
+        }
         Ok(AgentdMemoryPhysicalMaterialsV1 {
             request, snapshot, provider_tokenizer_identity: self.identity.clone(),
             // These are explicit fixture values, independent of the raw targets.

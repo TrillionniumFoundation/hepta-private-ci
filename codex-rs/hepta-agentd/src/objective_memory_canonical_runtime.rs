@@ -9,7 +9,7 @@ use codex_app_server::AppServerObjectiveTurnHostV1;
 use codex_app_server::in_process::InProcessClientHandle;
 use codex_app_server::in_process::InProcessServerEvent;
 use codex_app_server::in_process::InProcessStartArgs;
-use codex_app_server::in_process::start_with_objective_memory_turn;
+use codex_app_server::in_process::start_with_canonical_objective_memory_turn;
 use codex_app_server_protocol::ClientInfo;
 use codex_app_server_protocol::ClientRequest;
 use codex_app_server_protocol::InitializeParams;
@@ -44,7 +44,8 @@ pub(super) struct Runtime {
 
 impl Runtime {
     pub(super) async fn start(identity: &AgentdIdentity, server: &MockServer,
-        host: AppServerObjectiveTurnHostV1) -> Result<Self>
+        host: AppServerObjectiveTurnHostV1,
+        prompt: codex_hepta_codex_adapter::PromptRuntimeHost) -> Result<Self>
     {
         std::fs::write(identity.home_root.join("config.toml"), format!(r#"
 model = "{MODEL}"
@@ -78,7 +79,7 @@ hepta_cognitive_write = false
         let runtime_paths = ExecServerRuntimePaths::from_optional_paths(
             arg0_paths.codex_self_exe.clone(), arg0_paths.codex_linux_sandbox_exe.clone())?;
         let environment_manager = Arc::new(EnvironmentManager::create_for_tests(None, Some(runtime_paths)).await);
-        let client = start_with_objective_memory_turn(InProcessStartArgs {
+        let client = start_with_canonical_objective_memory_turn(InProcessStartArgs {
             arg0_paths, config, cli_overrides: Vec::new(), loader_overrides: LoaderOverrides::default(),
             strict_config: false, cloud_config_bundle: CloudConfigBundleLoader::default(),
             thread_config_loader: Arc::new(codex_config::NoopThreadConfigLoader),
@@ -88,7 +89,7 @@ hepta_cognitive_write = false
                 client_info: ClientInfo { name: "canonical-objective-qualification".to_owned(), title: None, version: "0.0.0".to_owned() },
                 capabilities: None,
             }, channel_capacity: 1024,
-        }, host).await?;
+        }, host, prompt).await?;
         Ok(Self { client, evidence })
     }
 
