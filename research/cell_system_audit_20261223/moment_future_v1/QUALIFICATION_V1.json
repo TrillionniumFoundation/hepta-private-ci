@@ -1,0 +1,888 @@
+{
+  "status": "PASS",
+  "schema": "hepta.moment-future.qualification.v1",
+  "sources": {
+    "moment_future.py": {
+      "bytes": 10307,
+      "sha256": "cfe8caa9a80b1b0e4d920e39724fd606a83cef40bd969c5e7e7f761a322daefe"
+    },
+    "qualify_moment.py": {
+      "bytes": 11238,
+      "sha256": "2e06924a4710f54f5a790a4c1f814f9a82e66cfb7c40c6b1e61258bf51c034e8"
+    },
+    "PROTOCOL.json": {
+      "bytes": 2816,
+      "sha256": "86e699a1d11a49591930609d6072d4a3d1807a169a2021834f73b0294e6dbe24"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 8461,
+      "sha256": "7ee4662706e38798a8a86598c13ec0e453754b1f5dfc23fe7fad2c0893cdac41"
+    },
+    "reference/finite_future.py": {
+      "bytes": 9256,
+      "sha256": "4ccfb2d27bdc598f668f8b8e34ed3b2d1a8ea62f8f11acec097189e4ad6837fb"
+    },
+    "reference/PROTOCOL.json": {
+      "bytes": 1852,
+      "sha256": "489545226fca86bb85c83d82d00582b0bb16e512863408148a1a34c8ce7f133c"
+    }
+  },
+  "training_reads": 0,
+  "D_reads": 0,
+  "new_D_runs": 0,
+  "scientific_E_runs": 0,
+  "native_calls": 0,
+  "cases": [
+    {
+      "case": "conditional_presence",
+      "future_steps": 0,
+      "cost": "41943/4194304",
+      "discount": "1",
+      "action": 2,
+      "exact_costs": [
+        "11744051/52428800",
+        "7942963/26214400",
+        "3617587/26214400"
+      ],
+      "initial_hidden_atoms": 4,
+      "initial_tag_rows": 2,
+      "full_counters": {
+        "decision_nodes": 1,
+        "latent_edge_visits": 0,
+        "loss_terms": 12,
+        "peak_live_posterior_atoms": 4,
+        "peak_scalar_bits": 26,
+        "peak_support": 4,
+        "peak_visible_branches": 0,
+        "work_units": 13
+      },
+      "moment_counters": {
+        "decision_nodes": 1,
+        "latent_edge_visits": 0,
+        "loss_tag_terms": 6,
+        "peak_checked_scalar_bits": 26,
+        "peak_live_moment_scalars": 14,
+        "peak_live_tag_rows": 2,
+        "peak_tag_rows": 2,
+        "peak_visible_branches": 0,
+        "work_units": 7
+      }
+    },
+    {
+      "case": "conditional_presence",
+      "future_steps": 1,
+      "cost": "41943/4194304",
+      "discount": "1",
+      "action": 2,
+      "exact_costs": [
+        "19787677/62914560",
+        "15489433/39321600",
+        "133200601/629145600"
+      ],
+      "initial_hidden_atoms": 4,
+      "initial_tag_rows": 2,
+      "full_counters": {
+        "decision_nodes": 16,
+        "latent_edge_visits": 12,
+        "loss_terms": 102,
+        "peak_live_posterior_atoms": 14,
+        "peak_scalar_bits": 30,
+        "peak_support": 4,
+        "peak_visible_branches": 5,
+        "work_units": 130
+      },
+      "moment_counters": {
+        "decision_nodes": 16,
+        "latent_edge_visits": 6,
+        "loss_tag_terms": 60,
+        "peak_checked_scalar_bits": 30,
+        "peak_live_moment_scalars": 56,
+        "peak_live_tag_rows": 8,
+        "peak_tag_rows": 2,
+        "peak_visible_branches": 5,
+        "work_units": 82
+      }
+    },
+    {
+      "case": "conditional_presence",
+      "future_steps": 2,
+      "cost": "41943/4194304",
+      "discount": "1",
+      "action": 2,
+      "exact_costs": [
+        "185782493/503316480",
+        "1128729097/2516582400",
+        "638750509/2516582400"
+      ],
+      "initial_hidden_atoms": 4,
+      "initial_tag_rows": 2,
+      "full_counters": {
+        "decision_nodes": 169,
+        "latent_edge_visits": 102,
+        "loss_terms": 804,
+        "peak_live_posterior_atoms": 20,
+        "peak_scalar_bits": 32,
+        "peak_support": 4,
+        "peak_visible_branches": 5,
+        "work_units": 1075
+      },
+      "moment_counters": {
+        "decision_nodes": 169,
+        "latent_edge_visits": 60,
+        "loss_tag_terms": 546,
+        "peak_checked_scalar_bits": 32,
+        "peak_live_moment_scalars": 98,
+        "peak_live_tag_rows": 14,
+        "peak_tag_rows": 2,
+        "peak_visible_branches": 5,
+        "work_units": 775
+      }
+    },
+    {
+      "case": "correlated",
+      "future_steps": 0,
+      "cost": "41943/4194304",
+      "discount": "1",
+      "action": 1,
+      "exact_costs": [
+        "1090519/10485760",
+        "435159/5242880",
+        "1352663/5242880"
+      ],
+      "initial_hidden_atoms": 2,
+      "initial_tag_rows": 1,
+      "full_counters": {
+        "decision_nodes": 1,
+        "latent_edge_visits": 0,
+        "loss_terms": 6,
+        "peak_live_posterior_atoms": 2,
+        "peak_scalar_bits": 24,
+        "peak_support": 2,
+        "peak_visible_branches": 0,
+        "work_units": 7
+      },
+      "moment_counters": {
+        "decision_nodes": 1,
+        "latent_edge_visits": 0,
+        "loss_tag_terms": 3,
+        "peak_checked_scalar_bits": 24,
+        "peak_live_moment_scalars": 7,
+        "peak_live_tag_rows": 1,
+        "peak_tag_rows": 1,
+        "peak_visible_branches": 0,
+        "work_units": 4
+      }
+    },
+    {
+      "case": "correlated",
+      "future_steps": 1,
+      "cost": "41943/4194304",
+      "discount": "1",
+      "action": 1,
+      "exact_costs": [
+        "2222981/12582912",
+        "9007267/62914560",
+        "41984981/125829120"
+      ],
+      "initial_hidden_atoms": 2,
+      "initial_tag_rows": 1,
+      "full_counters": {
+        "decision_nodes": 10,
+        "latent_edge_visits": 6,
+        "loss_terms": 51,
+        "peak_live_posterior_atoms": 7,
+        "peak_scalar_bits": 27,
+        "peak_support": 2,
+        "peak_visible_branches": 3,
+        "work_units": 67
+      },
+      "moment_counters": {
+        "decision_nodes": 10,
+        "latent_edge_visits": 3,
+        "loss_tag_terms": 30,
+        "peak_checked_scalar_bits": 27,
+        "peak_live_moment_scalars": 28,
+        "peak_live_tag_rows": 4,
+        "peak_tag_rows": 1,
+        "peak_visible_branches": 3,
+        "work_units": 43
+      }
+    },
+    {
+      "case": "correlated",
+      "future_steps": 2,
+      "cost": "41943/4194304",
+      "discount": "1",
+      "action": 1,
+      "exact_costs": [
+        "21653093/94371840",
+        "4475453/23592960",
+        "29175577/75497472"
+      ],
+      "initial_hidden_atoms": 2,
+      "initial_tag_rows": 1,
+      "full_counters": {
+        "decision_nodes": 91,
+        "latent_edge_visits": 51,
+        "loss_terms": 402,
+        "peak_live_posterior_atoms": 12,
+        "peak_scalar_bits": 27,
+        "peak_support": 2,
+        "peak_visible_branches": 3,
+        "work_units": 544
+      },
+      "moment_counters": {
+        "decision_nodes": 91,
+        "latent_edge_visits": 30,
+        "loss_tag_terms": 273,
+        "peak_checked_scalar_bits": 27,
+        "peak_live_moment_scalars": 49,
+        "peak_live_tag_rows": 7,
+        "peak_tag_rows": 1,
+        "peak_visible_branches": 3,
+        "work_units": 394
+      }
+    },
+    {
+      "case": "anticorrelated",
+      "future_steps": 0,
+      "cost": "41943/4194304",
+      "discount": "1",
+      "action": 1,
+      "exact_costs": [
+        "1090519/10485760",
+        "435159/5242880",
+        "1352663/5242880"
+      ],
+      "initial_hidden_atoms": 2,
+      "initial_tag_rows": 1,
+      "full_counters": {
+        "decision_nodes": 1,
+        "latent_edge_visits": 0,
+        "loss_terms": 6,
+        "peak_live_posterior_atoms": 2,
+        "peak_scalar_bits": 24,
+        "peak_support": 2,
+        "peak_visible_branches": 0,
+        "work_units": 7
+      },
+      "moment_counters": {
+        "decision_nodes": 1,
+        "latent_edge_visits": 0,
+        "loss_tag_terms": 3,
+        "peak_checked_scalar_bits": 24,
+        "peak_live_moment_scalars": 7,
+        "peak_live_tag_rows": 1,
+        "peak_tag_rows": 1,
+        "peak_visible_branches": 0,
+        "work_units": 4
+      }
+    },
+    {
+      "case": "anticorrelated",
+      "future_steps": 1,
+      "cost": "41943/4194304",
+      "discount": "1",
+      "action": 1,
+      "exact_costs": [
+        "2222981/12582912",
+        "9007267/62914560",
+        "41984981/125829120"
+      ],
+      "initial_hidden_atoms": 2,
+      "initial_tag_rows": 1,
+      "full_counters": {
+        "decision_nodes": 10,
+        "latent_edge_visits": 6,
+        "loss_terms": 51,
+        "peak_live_posterior_atoms": 7,
+        "peak_scalar_bits": 27,
+        "peak_support": 2,
+        "peak_visible_branches": 3,
+        "work_units": 67
+      },
+      "moment_counters": {
+        "decision_nodes": 10,
+        "latent_edge_visits": 3,
+        "loss_tag_terms": 30,
+        "peak_checked_scalar_bits": 27,
+        "peak_live_moment_scalars": 28,
+        "peak_live_tag_rows": 4,
+        "peak_tag_rows": 1,
+        "peak_visible_branches": 3,
+        "work_units": 43
+      }
+    },
+    {
+      "case": "anticorrelated",
+      "future_steps": 2,
+      "cost": "41943/4194304",
+      "discount": "1",
+      "action": 1,
+      "exact_costs": [
+        "21653093/94371840",
+        "4475453/23592960",
+        "29175577/75497472"
+      ],
+      "initial_hidden_atoms": 2,
+      "initial_tag_rows": 1,
+      "full_counters": {
+        "decision_nodes": 91,
+        "latent_edge_visits": 51,
+        "loss_terms": 402,
+        "peak_live_posterior_atoms": 12,
+        "peak_scalar_bits": 27,
+        "peak_support": 2,
+        "peak_visible_branches": 3,
+        "work_units": 544
+      },
+      "moment_counters": {
+        "decision_nodes": 91,
+        "latent_edge_visits": 30,
+        "loss_tag_terms": 273,
+        "peak_checked_scalar_bits": 27,
+        "peak_live_moment_scalars": 49,
+        "peak_live_tag_rows": 7,
+        "peak_tag_rows": 1,
+        "peak_visible_branches": 3,
+        "work_units": 394
+      }
+    },
+    {
+      "case": "three_point",
+      "future_steps": 0,
+      "cost": "41943/4194304",
+      "discount": "1",
+      "action": 1,
+      "exact_costs": [
+        "1090519/10485760",
+        "435159/5242880",
+        "1352663/5242880"
+      ],
+      "initial_hidden_atoms": 3,
+      "initial_tag_rows": 1,
+      "full_counters": {
+        "decision_nodes": 1,
+        "latent_edge_visits": 0,
+        "loss_terms": 9,
+        "peak_live_posterior_atoms": 3,
+        "peak_scalar_bits": 24,
+        "peak_support": 3,
+        "peak_visible_branches": 0,
+        "work_units": 10
+      },
+      "moment_counters": {
+        "decision_nodes": 1,
+        "latent_edge_visits": 0,
+        "loss_tag_terms": 3,
+        "peak_checked_scalar_bits": 24,
+        "peak_live_moment_scalars": 7,
+        "peak_live_tag_rows": 1,
+        "peak_tag_rows": 1,
+        "peak_visible_branches": 0,
+        "work_units": 4
+      }
+    },
+    {
+      "case": "three_point",
+      "future_steps": 1,
+      "cost": "41943/4194304",
+      "discount": "1",
+      "action": 1,
+      "exact_costs": [
+        "2222981/12582912",
+        "9007267/62914560",
+        "41984981/125829120"
+      ],
+      "initial_hidden_atoms": 3,
+      "initial_tag_rows": 1,
+      "full_counters": {
+        "decision_nodes": 10,
+        "latent_edge_visits": 9,
+        "loss_terms": 72,
+        "peak_live_posterior_atoms": 10,
+        "peak_scalar_bits": 27,
+        "peak_support": 3,
+        "peak_visible_branches": 3,
+        "work_units": 91
+      },
+      "moment_counters": {
+        "decision_nodes": 10,
+        "latent_edge_visits": 3,
+        "loss_tag_terms": 30,
+        "peak_checked_scalar_bits": 27,
+        "peak_live_moment_scalars": 28,
+        "peak_live_tag_rows": 4,
+        "peak_tag_rows": 1,
+        "peak_visible_branches": 3,
+        "work_units": 43
+      }
+    },
+    {
+      "case": "three_point",
+      "future_steps": 2,
+      "cost": "41943/4194304",
+      "discount": "1",
+      "action": 1,
+      "exact_costs": [
+        "21653093/94371840",
+        "4475453/23592960",
+        "29175577/75497472"
+      ],
+      "initial_hidden_atoms": 3,
+      "initial_tag_rows": 1,
+      "full_counters": {
+        "decision_nodes": 91,
+        "latent_edge_visits": 72,
+        "loss_terms": 531,
+        "peak_live_posterior_atoms": 17,
+        "peak_scalar_bits": 27,
+        "peak_support": 3,
+        "peak_visible_branches": 3,
+        "work_units": 694
+      },
+      "moment_counters": {
+        "decision_nodes": 91,
+        "latent_edge_visits": 30,
+        "loss_tag_terms": 273,
+        "peak_checked_scalar_bits": 27,
+        "peak_live_moment_scalars": 49,
+        "peak_live_tag_rows": 7,
+        "peak_tag_rows": 1,
+        "peak_visible_branches": 3,
+        "work_units": 394
+      }
+    },
+    {
+      "case": "tag_association_a",
+      "future_steps": 0,
+      "cost": "41943/4194304",
+      "discount": "1",
+      "action": 0,
+      "exact_costs": [
+        "1352663/10485760",
+        "697303/5242880",
+        "697303/5242880"
+      ],
+      "initial_hidden_atoms": 2,
+      "initial_tag_rows": 2,
+      "full_counters": {
+        "decision_nodes": 1,
+        "latent_edge_visits": 0,
+        "loss_terms": 6,
+        "peak_live_posterior_atoms": 2,
+        "peak_scalar_bits": 24,
+        "peak_support": 2,
+        "peak_visible_branches": 0,
+        "work_units": 7
+      },
+      "moment_counters": {
+        "decision_nodes": 1,
+        "latent_edge_visits": 0,
+        "loss_tag_terms": 6,
+        "peak_checked_scalar_bits": 24,
+        "peak_live_moment_scalars": 14,
+        "peak_live_tag_rows": 2,
+        "peak_tag_rows": 2,
+        "peak_visible_branches": 0,
+        "work_units": 7
+      }
+    },
+    {
+      "case": "tag_association_a",
+      "future_steps": 1,
+      "cost": "41943/4194304",
+      "discount": "1",
+      "action": 0,
+      "exact_costs": [
+        "1436549/10485760",
+        "369623/2621440",
+        "1436549/10485760"
+      ],
+      "initial_hidden_atoms": 2,
+      "initial_tag_rows": 2,
+      "full_counters": {
+        "decision_nodes": 4,
+        "latent_edge_visits": 2,
+        "loss_terms": 24,
+        "peak_live_posterior_atoms": 4,
+        "peak_scalar_bits": 25,
+        "peak_support": 2,
+        "peak_visible_branches": 1,
+        "work_units": 30
+      },
+      "moment_counters": {
+        "decision_nodes": 4,
+        "latent_edge_visits": 2,
+        "loss_tag_terms": 24,
+        "peak_checked_scalar_bits": 25,
+        "peak_live_moment_scalars": 28,
+        "peak_live_tag_rows": 4,
+        "peak_tag_rows": 2,
+        "peak_visible_branches": 1,
+        "work_units": 30
+      }
+    },
+    {
+      "case": "tag_association_a",
+      "future_steps": 2,
+      "cost": "41943/4194304",
+      "discount": "1",
+      "action": 0,
+      "exact_costs": [
+        "369623/2621440",
+        "304087/2097152",
+        "369623/2621440"
+      ],
+      "initial_hidden_atoms": 2,
+      "initial_tag_rows": 2,
+      "full_counters": {
+        "decision_nodes": 13,
+        "latent_edge_visits": 8,
+        "loss_terms": 78,
+        "peak_live_posterior_atoms": 6,
+        "peak_scalar_bits": 25,
+        "peak_support": 2,
+        "peak_visible_branches": 1,
+        "work_units": 99
+      },
+      "moment_counters": {
+        "decision_nodes": 13,
+        "latent_edge_visits": 8,
+        "loss_tag_terms": 78,
+        "peak_checked_scalar_bits": 25,
+        "peak_live_moment_scalars": 42,
+        "peak_live_tag_rows": 6,
+        "peak_tag_rows": 2,
+        "peak_visible_branches": 1,
+        "work_units": 99
+      }
+    },
+    {
+      "case": "tag_association_b",
+      "future_steps": 0,
+      "cost": "41943/4194304",
+      "discount": "1",
+      "action": 0,
+      "exact_costs": [
+        "1352663/10485760",
+        "697303/5242880",
+        "697303/5242880"
+      ],
+      "initial_hidden_atoms": 2,
+      "initial_tag_rows": 2,
+      "full_counters": {
+        "decision_nodes": 1,
+        "latent_edge_visits": 0,
+        "loss_terms": 6,
+        "peak_live_posterior_atoms": 2,
+        "peak_scalar_bits": 24,
+        "peak_support": 2,
+        "peak_visible_branches": 0,
+        "work_units": 7
+      },
+      "moment_counters": {
+        "decision_nodes": 1,
+        "latent_edge_visits": 0,
+        "loss_tag_terms": 6,
+        "peak_checked_scalar_bits": 24,
+        "peak_live_moment_scalars": 14,
+        "peak_live_tag_rows": 2,
+        "peak_tag_rows": 2,
+        "peak_visible_branches": 0,
+        "work_units": 7
+      }
+    },
+    {
+      "case": "tag_association_b",
+      "future_steps": 1,
+      "cost": "41943/4194304",
+      "discount": "1",
+      "action": 0,
+      "exact_costs": [
+        "1352663/5242880",
+        "2747269/10485760",
+        "2747269/10485760"
+      ],
+      "initial_hidden_atoms": 2,
+      "initial_tag_rows": 2,
+      "full_counters": {
+        "decision_nodes": 4,
+        "latent_edge_visits": 2,
+        "loss_terms": 24,
+        "peak_live_posterior_atoms": 4,
+        "peak_scalar_bits": 24,
+        "peak_support": 2,
+        "peak_visible_branches": 1,
+        "work_units": 30
+      },
+      "moment_counters": {
+        "decision_nodes": 4,
+        "latent_edge_visits": 2,
+        "loss_tag_terms": 24,
+        "peak_checked_scalar_bits": 24,
+        "peak_live_moment_scalars": 28,
+        "peak_live_tag_rows": 4,
+        "peak_tag_rows": 2,
+        "peak_visible_branches": 1,
+        "work_units": 30
+      }
+    },
+    {
+      "case": "tag_association_b",
+      "future_steps": 2,
+      "cost": "41943/4194304",
+      "discount": "1",
+      "action": 0,
+      "exact_costs": [
+        "4057989/10485760",
+        "1024983/2621440",
+        "1024983/2621440"
+      ],
+      "initial_hidden_atoms": 2,
+      "initial_tag_rows": 2,
+      "full_counters": {
+        "decision_nodes": 13,
+        "latent_edge_visits": 8,
+        "loss_terms": 78,
+        "peak_live_posterior_atoms": 6,
+        "peak_scalar_bits": 25,
+        "peak_support": 2,
+        "peak_visible_branches": 1,
+        "work_units": 99
+      },
+      "moment_counters": {
+        "decision_nodes": 13,
+        "latent_edge_visits": 8,
+        "loss_tag_terms": 78,
+        "peak_checked_scalar_bits": 25,
+        "peak_live_moment_scalars": 42,
+        "peak_live_tag_rows": 6,
+        "peak_tag_rows": 2,
+        "peak_visible_branches": 1,
+        "work_units": 99
+      }
+    },
+    {
+      "case": "conditional_presence",
+      "future_steps": 2,
+      "cost": "0",
+      "discount": "1",
+      "action": 2,
+      "exact_costs": [
+        "211/600",
+        "32/75",
+        "281/1200"
+      ],
+      "initial_hidden_atoms": 4,
+      "initial_tag_rows": 2,
+      "full_counters": {
+        "decision_nodes": 169,
+        "latent_edge_visits": 102,
+        "loss_terms": 804,
+        "peak_live_posterior_atoms": 20,
+        "peak_scalar_bits": 13,
+        "peak_support": 4,
+        "peak_visible_branches": 5,
+        "work_units": 1075
+      },
+      "moment_counters": {
+        "decision_nodes": 169,
+        "latent_edge_visits": 60,
+        "loss_tag_terms": 546,
+        "peak_checked_scalar_bits": 13,
+        "peak_live_moment_scalars": 98,
+        "peak_live_tag_rows": 14,
+        "peak_tag_rows": 2,
+        "peak_visible_branches": 5,
+        "work_units": 775
+      }
+    },
+    {
+      "case": "conditional_presence",
+      "future_steps": 2,
+      "cost": "41943/4194304",
+      "discount": "0",
+      "action": 2,
+      "exact_costs": [
+        "11744051/52428800",
+        "7942963/26214400",
+        "3617587/26214400"
+      ],
+      "initial_hidden_atoms": 4,
+      "initial_tag_rows": 2,
+      "full_counters": {
+        "decision_nodes": 1,
+        "latent_edge_visits": 0,
+        "loss_terms": 12,
+        "peak_live_posterior_atoms": 4,
+        "peak_scalar_bits": 26,
+        "peak_support": 4,
+        "peak_visible_branches": 0,
+        "work_units": 13
+      },
+      "moment_counters": {
+        "decision_nodes": 1,
+        "latent_edge_visits": 0,
+        "loss_tag_terms": 6,
+        "peak_checked_scalar_bits": 26,
+        "peak_live_moment_scalars": 14,
+        "peak_live_tag_rows": 2,
+        "peak_tag_rows": 2,
+        "peak_visible_branches": 0,
+        "work_units": 7
+      }
+    },
+    {
+      "case": "conditional_presence",
+      "future_steps": 2,
+      "cost": "41943/4194304",
+      "discount": "1/2",
+      "action": 2,
+      "exact_costs": [
+        "2847848441/10066329600",
+        "729020341/2013265920",
+        "1866129617/10066329600"
+      ],
+      "initial_hidden_atoms": 4,
+      "initial_tag_rows": 2,
+      "full_counters": {
+        "decision_nodes": 169,
+        "latent_edge_visits": 102,
+        "loss_terms": 804,
+        "peak_live_posterior_atoms": 20,
+        "peak_scalar_bits": 34,
+        "peak_support": 4,
+        "peak_visible_branches": 5,
+        "work_units": 1075
+      },
+      "moment_counters": {
+        "decision_nodes": 169,
+        "latent_edge_visits": 60,
+        "loss_tag_terms": 546,
+        "peak_checked_scalar_bits": 34,
+        "peak_live_moment_scalars": 98,
+        "peak_live_tag_rows": 14,
+        "peak_tag_rows": 2,
+        "peak_visible_branches": 5,
+        "work_units": 775
+      }
+    },
+    {
+      "case": "conditional_presence",
+      "future_steps": 2,
+      "cost": "1/10",
+      "discount": "1",
+      "action": 2,
+      "exact_costs": [
+        "3157/6000",
+        "967/1500",
+        "323/750"
+      ],
+      "initial_hidden_atoms": 4,
+      "initial_tag_rows": 2,
+      "full_counters": {
+        "decision_nodes": 169,
+        "latent_edge_visits": 102,
+        "loss_terms": 804,
+        "peak_live_posterior_atoms": 20,
+        "peak_scalar_bits": 15,
+        "peak_support": 4,
+        "peak_visible_branches": 5,
+        "work_units": 1075
+      },
+      "moment_counters": {
+        "decision_nodes": 169,
+        "latent_edge_visits": 60,
+        "loss_tag_terms": 546,
+        "peak_checked_scalar_bits": 15,
+        "peak_live_moment_scalars": 98,
+        "peak_live_tag_rows": 14,
+        "peak_tag_rows": 2,
+        "peak_visible_branches": 5,
+        "work_units": 775
+      }
+    }
+  ],
+  "exact_action_cost_comparisons": 66,
+  "equal_moment_pairs": [
+    {
+      "first": "correlated",
+      "second": "anticorrelated",
+      "future_steps": 0
+    },
+    {
+      "first": "correlated",
+      "second": "anticorrelated",
+      "future_steps": 1
+    },
+    {
+      "first": "correlated",
+      "second": "anticorrelated",
+      "future_steps": 2
+    },
+    {
+      "first": "correlated",
+      "second": "three_point",
+      "future_steps": 0
+    },
+    {
+      "first": "correlated",
+      "second": "three_point",
+      "future_steps": 1
+    },
+    {
+      "first": "correlated",
+      "second": "three_point",
+      "future_steps": 2
+    }
+  ],
+  "tag_association_counterexample": {
+    "global_moments": [
+      "1",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2",
+      "1/2"
+    ],
+    "a_h1_costs": [
+      "1436549/10485760",
+      "369623/2621440",
+      "1436549/10485760"
+    ],
+    "b_h1_costs": [
+      "1352663/5242880",
+      "2747269/10485760",
+      "2747269/10485760"
+    ],
+    "scope": "Global seven moments are insufficient; the planner retains them per tag."
+  },
+  "memory_emission_counterexample": {
+    "same_conditional_moments": true,
+    "observation": "1{ideal.first == 0}",
+    "a_probability": "0",
+    "b_probability": "3/4",
+    "scope": "Outside the assumption that the external kernel ignores ideal Memory."
+  },
+  "rejected_cases": [
+    "float_scalar",
+    "paired_validity",
+    "invalid_zero_values",
+    "integer_moment_hull",
+    "normalization",
+    "input_bit_bound",
+    "scale_contract",
+    "missing_tag_kernel",
+    "horizon",
+    "payload",
+    "discount",
+    "node_budget",
+    "work_budget",
+    "computed_bits_budget"
+  ],
+  "input_mutations": 0,
+  "resource_scope": "Logical moment rows/scalars and checked bits; not RSS, matched CPU cost or hard wall time.",
+  "elapsed_seconds": 0.15044291300000623
+}
