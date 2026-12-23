@@ -12,7 +12,7 @@ use serde::Deserialize;
 use serde::Serialize;
 
 pub(crate) const TAG: u8 = 5;
-const MAX_BYTES: usize = 8192;
+pub(crate) const MAX_BYTES: usize = 8192;
 
 #[derive(Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -113,11 +113,7 @@ pub(crate) fn reset(
     })
 }
 
-pub(crate) fn apply(
-    bytes: &[u8],
-    specs: &[CellMemJournalPartitionV1],
-    store: &mut CellMemStoreV1,
-) -> Result<(), CellExecutionError> {
+fn decode(bytes: &[u8]) -> Result<Record, CellExecutionError> {
     if bytes.first() != Some(&TAG) || bytes.len() > MAX_BYTES {
         return Err(CellExecutionError::JournalCorrupt);
     }
@@ -126,6 +122,56 @@ pub(crate) fn apply(
     if encode(&record)?.as_slice() != bytes {
         return Err(CellExecutionError::JournalCorrupt);
     }
+    Ok(record)
+}
+
+pub(crate) struct DecodedCommit {
+    pub(crate) index: usize,
+    pub(crate) operation: String,
+    pub(crate) request: Digest32,
+    pub(crate) returns: Vec<CellMemNativeReturnV1>,
+    pub(crate) elapsed: u64,
+}
+
+fn commit_record(record: Record) -> Result<DecodedCommit, CellExecutionError> {
+    let Record::CommitV1 {
+        index,
+        operation,
+        request,
+        returns,
+        elapsed,
+    } = record
+    else {
+        return Err(CellExecutionError::JournalCorrupt);
+    };
+    if !(2..=5).contains(&returns.len()) || returns.iter().any(|r| r.output.len() != 88) {
+        return Err(CellExecutionError::JournalCorrupt);
+    }
+    Ok(DecodedCommit {
+        index,
+        operation,
+        request: Digest32::from_array(request),
+        returns: returns
+            .into_iter()
+            .map(|r| CellMemNativeReturnV1 {
+                status: r.status,
+                output: r.output,
+            })
+            .collect(),
+        elapsed,
+    })
+}
+
+pub(crate) fn decode_commit(bytes: &[u8]) -> Result<DecodedCommit, CellExecutionError> {
+    commit_record(decode(bytes)?)
+}
+
+pub(crate) fn apply(
+    bytes: &[u8],
+    specs: &[CellMemJournalPartitionV1],
+    store: &mut CellMemStoreV1,
+) -> Result<(), CellExecutionError> {
+    let record = decode(bytes)?;
     let index = match &record {
         Record::AdmitV1 { index, .. }
         | Record::CommitV1 { index, .. }
@@ -172,39 +218,25 @@ pub(crate) fn apply(
             };
             store.admit(&prepared)
         }
-        Record::CommitV1 {
-            operation,
-            request,
-            returns,
-            elapsed,
-            ..
-        } => {
-            if !(2..=5).contains(&returns.len()) || returns.iter().any(|r| r.output.len() != 88) {
-                return Err(CellExecutionError::JournalCorrupt);
-            }
+        record @ Record::CommitV1 { .. } => {
+            let commit = commit_record(record)?;
             let input = store
                 .pending(&spec.scope)?
                 .ok_or(CellExecutionError::JournalCorrupt)?;
-            if input.operation_id.as_str() != operation || input.digest().as_array() != &request {
+            if input.operation_id.as_str() != commit.operation || input.digest() != commit.request {
                 return Err(CellExecutionError::JournalCorrupt);
             }
             let prepared = CellMemPreparedV1 {
                 definition: spec.definition.clone(),
                 input,
             };
-            let returns: Vec<_> = returns
-                .into_iter()
-                .map(|r| CellMemNativeReturnV1 {
-                    status: r.status,
-                    output: r.output,
-                })
-                .collect();
+            let returns = commit.returns;
             let checkpoint = validate_returns(&prepared, &returns)?;
             store.commit(CellMemProposalV1 {
                 prepared,
                 returns,
                 checkpoint,
-                dispatch_wall_nanos: elapsed,
+                dispatch_wall_nanos: commit.elapsed,
             })?;
             Ok(())
         }
