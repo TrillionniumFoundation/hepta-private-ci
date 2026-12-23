@@ -10,7 +10,7 @@ use serde_json::Value as JsonValue;
 use sha2::Digest;
 use sha2::Sha256;
 use std::fmt;
-use std::fs::File;
+use std::fs::OpenOptions;
 use std::io;
 use std::io::BufReader;
 use std::io::Cursor;
@@ -377,7 +377,16 @@ pub fn prepare_observed_session_import(
     metadata_mode: SessionMetadataMode,
 ) -> io::Result<ObservedSessionImport> {
     let source_path = std::fs::canonicalize(&session.path)?;
-    let mut file = File::open(&source_path)?;
+    let mut options = OpenOptions::new();
+    options.read(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        // Refuse a FIFO through opened-handle metadata without waiting for a writer.
+        // This also covers a path changed to a FIFO after canonicalization.
+        options.custom_flags(libc::O_NONBLOCK);
+    }
+    let mut file = options.open(&source_path)?;
     let before = file.metadata()?;
     if !before.is_file() || before.len() > MAX_SOURCE_BYTES as u64 {
         return Err(io::Error::new(
