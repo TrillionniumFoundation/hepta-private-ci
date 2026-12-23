@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "scope": "Original frame dimensions, call totals, retained state and selected-use bindings; no HIA or Rust execution",
+  "cases": [
+    {
+      "case": "case_a",
+      "native_calls": 9,
+      "native_ns": 110692,
+      "selected": "action.read",
+      "registers_q24": [
+        8388608,
+        16777216
+      ],
+      "consumer_native_calls": 0,
+      "all_checkpoint_policy_context_fields_unchanged": true,
+      "separate_evaluation_receipt_digests": {
+        "first": "5d705433e99d46790fe8eecf9589d2c17ce2b23b9b33d55947bedf624f3633a8",
+        "duplicate": "cf7c95dd201e6541ed2da5b0f14e24a7c67f0ce13deab0748a985799c584ef3d"
+      },
+      "scorer_qualification": "unqualified fixture; no V3 admission claimed"
+    },
+    {
+      "case": "case_b",
+      "native_calls": 9,
+      "native_ns": 105232,
+      "selected": "action.read.alternate",
+      "registers_q24": [
+        0,
+        8388608
+      ],
+      "consumer_native_calls": 0,
+      "all_checkpoint_policy_context_fields_unchanged": true,
+      "separate_evaluation_receipt_digests": {
+        "first": "3f5e9308b4dd988f5d35fe273f378f008f6d82618ce75a99c3819d742df95d83",
+        "duplicate": "a50ddc67ce05b9215aeccc0b0b8d364da31c518ecf023db025d73aed46219034"
+      },
+      "scorer_qualification": "unqualified fixture; no V3 admission claimed"
+    }
+  ],
+  "source_base": "34d1d920b9f34a1f9f912f4bc323b19be99e0ef1",
+  "published_head": "b7bc7b017162b8aea614f5ff0ef1830d0bd54e01",
+  "first_checker_correction": "Full JSON equality incorrectly included a separately constructed evaluation receipt. Frozen Rust qualification requires equal checkpoints and owner bytes. consume constructs a fresh wall-clock evaluation fixture each time. Both original evaluation digests are retained; every other observed field is identical and current context/candidate bindings match.",
+  "new_native": 0
+}
