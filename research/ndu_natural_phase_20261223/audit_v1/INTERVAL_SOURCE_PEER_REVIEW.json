@@ -1,0 +1,52 @@
+{
+  "blocking_findings": [],
+  "checked": [
+    "Exact Fraction Horner computes S80; subtracting x**80/80! produces S79. Taylor remainder signs enclose exp(-x) for x in [0,2].",
+    "Floor and ceiling to the 2**256 grid remain outward; positive integer-mass weighted sums preserve enclosure. Center x=1+reward yields CE=-log(moment)-1.",
+    "For 1/8<=y<=1, z=(1-y)/(1+y) lies in [0,7/9]. The 512 positive odd terms are enclosed by outward multiplication and integer division. The saved next power bounds z**1025, and denominator 1025*(1-z_upper**2) yields a valid positive upper tail.",
+    "-log is decreasing, so moment_upper produces CE_lower and moment_lower produces CE_upper. The point-mass shortcut is exact.",
+    "Eight complete 73-leaf laws, positive integer masses, total8192, zero continuation and Q32 reward domain are explicit preconditions; tree and raw-input bindings remain outer-reader responsibilities.",
+    "The recorded interval must contain the independent enclosure; failure is retained and is not automatically proof that the producer interval is mathematically false.",
+    "The 120-digit Decimal synthetic checks provide functional evidence only; rational enclosure validity follows the derivation, not finite numerical examples."
+  ],
+  "decision": "GO_SOURCE_REVIEW",
+  "endpoint_schema_checked": "Original rational_record emits numerator/denominator as canonical strings; pair_record emits lower/upper. verify_record matches ce_interval exactly.",
+  "limitations": [
+    "No original interval implementation is imported or replayed.",
+    "This source review does not read a natural scientific outcome or rerun the 16 synthetic checks.",
+    "The admission argument requires the moment interval endpoints to satisfy the explicit [1/8,1] log gate; it does not remove that guard."
+  ],
+  "natural_bank_or_output_read": false,
+  "original_synthetic_receipt_read": {
+    "checks": 16,
+    "passed": true,
+    "sources_match_current_bytes": true
+  },
+  "producer_endpoint_source_identity": {
+    "bytes": 8862,
+    "sha256": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a"
+  },
+  "producer_imported": false,
+  "reviewer": "ndu_portfolio_theory",
+  "schema": "natural-phase-independent-interval-source-peer-review-v1",
+  "source_only": true,
+  "sources": {
+    "INTERVAL_DERIVATION_ZH.md": {
+      "bytes": 2600,
+      "sha256": "315e73eafd3f23d92b8429cdedc1925733c91fd701ee78ff71acfed8504a8e51"
+    },
+    "INTERVAL_SYNTHETIC_QUALIFICATION.json": {
+      "bytes": 2957,
+      "sha256": "158cac562a6d3a233a0f61b2434fc0f5cf9dc55cb0be9072c7f6c808e8990034"
+    },
+    "audit_interval.py": {
+      "bytes": 4566,
+      "sha256": "404eb90c9949297d47d3002fbdfea126726c963258cc60a30a1915127d11f651"
+    },
+    "qualify_interval.py": {
+      "bytes": 3849,
+      "sha256": "e643ca34d783d88901aa259a7f611a122e3349a6445deac51823d81de74943cb"
+    }
+  },
+  "tests_executed_by_this_review": false
+}

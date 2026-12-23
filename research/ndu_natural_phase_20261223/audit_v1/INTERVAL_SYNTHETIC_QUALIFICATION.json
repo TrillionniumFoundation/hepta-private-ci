@@ -1,0 +1,108 @@
+{
+  "Torch_imported": false,
+  "checks": 16,
+  "elapsed_seconds": 0.09168893800051592,
+  "model_training": false,
+  "natural_bank_read": false,
+  "passed": true,
+  "producer_interval_imported": false,
+  "reference": "120-digit Decimal exp/ln; synthetic inputs only",
+  "results": [
+    {
+      "case": "exp_0",
+      "passed": true
+    },
+    {
+      "case": "exp_1/17",
+      "passed": true
+    },
+    {
+      "case": "exp_1/2",
+      "passed": true
+    },
+    {
+      "case": "exp_1",
+      "passed": true
+    },
+    {
+      "case": "exp_31/17",
+      "passed": true
+    },
+    {
+      "case": "exp_2",
+      "passed": true
+    },
+    {
+      "case": "negative_log_1/8",
+      "passed": true
+    },
+    {
+      "case": "negative_log_2/7",
+      "passed": true
+    },
+    {
+      "case": "negative_log_1/2",
+      "passed": true
+    },
+    {
+      "case": "negative_log_7/8",
+      "passed": true
+    },
+    {
+      "case": "negative_log_1",
+      "passed": true
+    },
+    {
+      "case": "law_zero",
+      "enclosure_width": [
+        "0",
+        "1"
+      ],
+      "passed": true
+    },
+    {
+      "case": "law_constant",
+      "enclosure_width": [
+        "0",
+        "1"
+      ],
+      "passed": true
+    },
+    {
+      "case": "law_endpoints",
+      "enclosure_width": [
+        "12697805874084094212712529548412830982779083051534224931431210085752661771744125007805117873725553198305309619789238904988376712553982329785719541286090233383",
+        "1435842225222816587895862968898189646204306407008311838112820232356936579658626857871181201311110626827419580858822622500014880258865900181616607089446766442335870514138803972753865195633388176035648429304202547689186462663704576000"
+      ],
+      "passed": true
+    },
+    {
+      "case": "law_dyadic_grid",
+      "enclosure_width": [
+        "747596053590950035434194460053361301890574738129571250628925732004342874866460132577954174750615002466047957392484764272766880520267480389301373502926317492087",
+        "84207699305551721459934679564060739469364013241540948220661236538006543142841937096005691967356748600623600479047635504865867808245873558366438211742503133016187963127801064747495453343946035160253331786452388056357126191528175206400"
+      ],
+      "passed": true
+    },
+    {
+      "case": "zero_mass_rejected",
+      "passed": true
+    }
+  ],
+  "schema": "natural-phase-independent-interval-synthetic-qualification-v1",
+  "scope": "Finite functional checks accompany the rational derivation; no natural empirical outcome was read.",
+  "sources": {
+    "INTERVAL_DERIVATION_ZH.md": {
+      "bytes": 2600,
+      "sha256": "315e73eafd3f23d92b8429cdedc1925733c91fd701ee78ff71acfed8504a8e51"
+    },
+    "audit_interval.py": {
+      "bytes": 4566,
+      "sha256": "404eb90c9949297d47d3002fbdfea126726c963258cc60a30a1915127d11f651"
+    },
+    "qualify_interval.py": {
+      "bytes": 3849,
+      "sha256": "e643ca34d783d88901aa259a7f611a122e3349a6445deac51823d81de74943cb"
+    }
+  }
+}
