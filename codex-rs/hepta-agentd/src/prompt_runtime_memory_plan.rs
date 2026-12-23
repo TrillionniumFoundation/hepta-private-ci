@@ -24,7 +24,8 @@ pub(super) struct CanonicalMemoryTurnPlan {
 
 impl fmt::Debug for AgentdCurrentPromptContextV1 {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        formatter.debug_struct("AgentdCurrentPromptContextV1")
+        formatter
+            .debug_struct("AgentdCurrentPromptContextV1")
             .field("run_id", &self.bound.run_id)
             .field("snapshot_digest", &self.bound.snapshot_digest)
             .field("has_original_memory_turn", &self.memory_turn.is_some())
@@ -61,29 +62,46 @@ impl AgentdCurrentPromptContextV1 {
             || !Weak::ptr_eq(&self.owner, &Arc::downgrade(owner))
             || self.bound.run_id != record.snapshot.run_id
             || self.bound.objective_digest != record.snapshot.objective_digest
-            || input.user_text.is_empty() || input.user_text.len() > 32 * 1024
-            || input.memory_query.is_empty() || input.memory_query.len() > 2048
+            || input.user_text.is_empty()
+            || input.user_text.len() > 32 * 1024
+            || input.memory_query.is_empty()
+            || input.memory_query.len() > 2048
             || !(1..=4).contains(&input.memory_limit)
-            || provider_id.is_empty() || provider_id.len() > 256
-            || model.is_empty() || model.len() > 256
+            || provider_id.is_empty()
+            || provider_id.len() > 256
+            || model.is_empty()
+            || model.len() > 256
         {
-            return Err(rejected("original canonical text request plan is absent, replaced or out of bounds"));
+            return Err(rejected(
+                "original canonical text request plan is absent, replaced or out of bounds",
+            ));
         }
         let compiled = self.bound.observation.compilation();
-        compiled.validate().map_err(|error| AgentdPromptPipelineError::Compilation(error.to_string()))?;
+        compiled
+            .validate()
+            .map_err(|error| AgentdPromptPipelineError::Compilation(error.to_string()))?;
         if compiled.model_profile.provider_id_digest != Digest32::of_bytes(provider_id.as_bytes())
             || compiled.model_profile.provider_model_digest != Digest32::of_bytes(model.as_bytes())
             || compiled.selected_deliveries.is_empty()
             || compiled.selected_deliveries.iter().any(|delivery| {
                 delivery.binding.role != PromptRoleV2::DeveloperInstruction
-                    || delivery.payload.is_empty() || std::str::from_utf8(&delivery.payload).is_err()
+                    || delivery.payload.is_empty()
+                    || std::str::from_utf8(&delivery.payload).is_err()
             })
         {
-            return Err(rejected("canonical plan differs from its original provider/profile or Prompt role"));
+            return Err(rejected(
+                "canonical plan differs from its original provider/profile or Prompt role",
+            ));
         }
-        self.bound.observation.require_current(owner, &self.bound.observation.exercise)?;
+        self.bound
+            .observation
+            .require_current(owner, &self.bound.observation.exercise)?;
         self.memory_turn = Some(Arc::new(CanonicalMemoryTurnPlan {
-            input, provider_id, model, record: record.clone(), publication: publication.clone(),
+            input,
+            provider_id,
+            model,
+            record: record.clone(),
+            publication: publication.clone(),
         }));
         Ok(self)
     }
@@ -95,10 +113,14 @@ impl AgentdCurrentPromptContextV1 {
         publication: &RunStartAppendReceipt,
     ) -> Result<(), AgentdPromptPipelineError> {
         if !Weak::ptr_eq(&self.owner, &Arc::downgrade(owner)) {
-            return Err(rejected("canonical turn plan belongs to another Prompt writer"));
+            return Err(rejected(
+                "canonical turn plan belongs to another Prompt writer",
+            ));
         }
         self.require_publication(record, publication)?;
-        self.bound.observation.require_current(owner, &self.bound.observation.exercise)
+        self.bound
+            .observation
+            .require_current(owner, &self.bound.observation.exercise)
     }
 
     fn require_publication(
@@ -106,15 +128,18 @@ impl AgentdCurrentPromptContextV1 {
         record: &RunStartRecordV1,
         publication: &RunStartAppendReceipt,
     ) -> Result<&CanonicalMemoryTurnPlan, AgentdPromptPipelineError> {
-        let plan = self.memory_turn.as_deref()
-            .ok_or_else(|| rejected("no original request plan was retained before canonical preparation"))?;
+        let plan = self.memory_turn.as_deref().ok_or_else(|| {
+            rejected("no original request plan was retained before canonical preparation")
+        })?;
         if &plan.record != record
             || plan.publication.record_digest != publication.record_digest
             || plan.publication.chain_digest != publication.chain_digest
             || plan.publication.sequence != publication.sequence
             || plan.publication.disposition != publication.disposition
         {
-            return Err(rejected("canonical request plan belongs to a different original publication"));
+            return Err(rejected(
+                "canonical request plan belongs to a different original publication",
+            ));
         }
         Ok(plan)
     }
@@ -128,17 +153,27 @@ impl PromptContextObservation {
         &self,
         input: &[Value],
     ) -> Result<(), AgentdPromptPipelineError> {
-        let expected: Vec<Value> = self.compiled().selected_deliveries.iter().map(|delivery| {
-            if delivery.binding.role != PromptRoleV2::DeveloperInstruction {
-                return Err(rejected("original selected Prompt role is not DeveloperInstruction"));
-            }
-            let text = std::str::from_utf8(&delivery.payload)
-                .map_err(|_| rejected("original selected developer payload is not UTF-8"))?.to_owned();
-            serde_json::to_value(ContentItem::InputText { text })
-                .map_err(|_| rejected("original selected developer content cannot be encoded"))
-        }).collect::<Result<_, AgentdPromptPipelineError>>()?;
+        let expected: Vec<Value> = self
+            .compiled()
+            .selected_deliveries
+            .iter()
+            .map(|delivery| {
+                if delivery.binding.role != PromptRoleV2::DeveloperInstruction {
+                    return Err(rejected(
+                        "original selected Prompt role is not DeveloperInstruction",
+                    ));
+                }
+                let text = std::str::from_utf8(&delivery.payload)
+                    .map_err(|_| rejected("original selected developer payload is not UTF-8"))?
+                    .to_owned();
+                serde_json::to_value(ContentItem::InputText { text })
+                    .map_err(|_| rejected("original selected developer content cannot be encoded"))
+            })
+            .collect::<Result<_, AgentdPromptPipelineError>>()?;
         if expected.is_empty() {
-            return Err(rejected("original canonical Prompt selected no developer instructions"));
+            return Err(rejected(
+                "original canonical Prompt selected no developer instructions",
+            ));
         }
         let mut sequences = 0usize;
         let mut selected_items = 0usize;
@@ -148,12 +183,24 @@ impl PromptContextObservation {
             {
                 continue;
             }
-            let Some(content) = item.get("content").and_then(Value::as_array) else { continue; };
-            sequences = sequences.checked_add(content.windows(expected.len())
-                .filter(|window| *window == expected.as_slice()).count())
+            let Some(content) = item.get("content").and_then(Value::as_array) else {
+                continue;
+            };
+            sequences = sequences
+                .checked_add(
+                    content
+                        .windows(expected.len())
+                        .filter(|window| *window == expected.as_slice())
+                        .count(),
+                )
                 .ok_or_else(|| rejected("canonical Prompt sequence count overflow"))?;
-            selected_items = selected_items.checked_add(content.iter()
-                .filter(|item| expected.contains(item)).count())
+            selected_items = selected_items
+                .checked_add(
+                    content
+                        .iter()
+                        .filter(|item| expected.contains(item))
+                        .count(),
+                )
                 .ok_or_else(|| rejected("canonical Prompt item count overflow"))?;
         }
         // One ordered sequence proves the original multiplicities. Counting
@@ -161,7 +208,9 @@ impl PromptContextObservation {
         // this or another developer message. An indistinguishable host fragment
         // is ambiguous and cannot count as additional original-source evidence.
         if sequences != 1 || selected_items != expected.len() {
-            return Err(rejected("actual developer items omit, duplicate or change the prepared canonical Prompt"));
+            return Err(rejected(
+                "actual developer items omit, duplicate or change the prepared canonical Prompt",
+            ));
         }
         Ok(())
     }
@@ -174,26 +223,51 @@ impl PromptContextObservation {
         binding: &codex_extension_api::EphemeralModelInputFinalUseBinding,
     ) -> Result<(), AgentdPromptPipelineError> {
         self.require_provider(&binding.provider_id, &binding.model)?;
-        let owner = self.source.owner.upgrade().ok_or_else(|| rejected("original Prompt writer retired"))?;
-        owner.runtime.ensure_available().map_err(AgentdPromptPipelineError::Stage)?;
-        let runtime = owner.runtime.state.try_lock().map_err(|error| match error {
-            TryLockError::Poisoned(_) => AgentdPromptPipelineError::StatePoisoned,
-            TryLockError::WouldBlock => rejected("original Prompt runtime owner is busy"),
-        })?;
-        let key = PromptRuntimeKey { thread_id: binding.thread_id.clone(), turn_id: binding.turn_id.clone() };
-        let staged = runtime.staged.get(&key).ok_or_else(|| rejected("original canonical Prompt stage is absent"))?;
-        let dispatch = runtime.dispatch_records.get(&binding.attempt_id)
-            .ok_or_else(|| rejected("original Prompt runtime did not admit this physical attempt"))?;
+        let owner = self
+            .source
+            .owner
+            .upgrade()
+            .ok_or_else(|| rejected("original Prompt writer retired"))?;
+        owner
+            .runtime
+            .ensure_available()
+            .map_err(AgentdPromptPipelineError::Stage)?;
+        let runtime = owner
+            .runtime
+            .state
+            .try_lock()
+            .map_err(|error| match error {
+                TryLockError::Poisoned(_) => AgentdPromptPipelineError::StatePoisoned,
+                TryLockError::WouldBlock => rejected("original Prompt runtime owner is busy"),
+            })?;
+        let key = PromptRuntimeKey {
+            thread_id: binding.thread_id.clone(),
+            turn_id: binding.turn_id.clone(),
+        };
+        let staged = runtime
+            .staged
+            .get(&key)
+            .ok_or_else(|| rejected("original canonical Prompt stage is absent"))?;
+        let dispatch = runtime
+            .dispatch_records
+            .get(&binding.attempt_id)
+            .ok_or_else(|| {
+                rejected("original Prompt runtime did not admit this physical attempt")
+            })?;
         // Match the existing runtime's exclusive wall-clock deadline after
         // every asynchronous physical proof. A selected realization may shorten
         // this stage below the original canonical preparation's deadline.
-        let observed_unix_ms = SystemTime::now().duration_since(UNIX_EPOCH).ok()
+        let observed_unix_ms = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .ok()
             .and_then(|elapsed| u64::try_from(elapsed.as_millis()).ok())
             .ok_or_else(|| rejected("original Prompt runtime clock unavailable"))?;
         let compiled = self.compiled();
         if !dispatch_matches_attachment(dispatch, staged)
-            || dispatch.thread_id != binding.thread_id || dispatch.turn_id != binding.turn_id
-            || dispatch.attempt_id != binding.attempt_id || dispatch.request_binding_id != binding.request_binding_id
+            || dispatch.thread_id != binding.thread_id
+            || dispatch.turn_id != binding.turn_id
+            || dispatch.attempt_id != binding.attempt_id
+            || dispatch.request_binding_id != binding.request_binding_id
             || dispatch.provider_request_digest.to_string() != binding.wire_semantic_sha256.as_str()
             || staged.model != binding.model
             || staged.compilation_id != *compiled.compiled.receipt().compilation_id()
@@ -204,12 +278,19 @@ impl PromptContextObservation {
             || dispatch.dispatched_unix_ms >= staged.deadline_ms
             || dispatch.dispatched_unix_ms > observed_unix_ms
             || staged.developer_fragments.len() != compiled.selected_deliveries.len()
-            || staged.developer_fragments.iter().zip(&compiled.selected_deliveries)
-                .any(|(fragment, delivery)| fragment.text.as_bytes() != delivery.payload
-                    || fragment.content_digest != delivery.binding.payload_digest)
+            || staged
+                .developer_fragments
+                .iter()
+                .zip(&compiled.selected_deliveries)
+                .any(|(fragment, delivery)| {
+                    fragment.text.as_bytes() != delivery.payload
+                        || fragment.content_digest != delivery.binding.payload_digest
+                })
             || runtime.terminal_records.contains_key(&binding.attempt_id)
         {
-            return Err(rejected("actual Prompt attempt differs from its retained canonical stage or is already terminal"));
+            return Err(rejected(
+                "actual Prompt attempt differs from its retained canonical stage or is already terminal",
+            ));
         }
         Ok(())
     }
@@ -222,21 +303,37 @@ impl PromptContextObservation {
     ) -> Result<(), AgentdPromptPipelineError> {
         let original = self.source.require_publication(record, publication)?;
         if &original.input != input {
-            return Err(rejected("post-admission text, retrieval query, limit or thread differs from the original plan"));
+            return Err(rejected(
+                "post-admission text, retrieval query, limit or thread differs from the original plan",
+            ));
         }
         self.revalidate()
     }
 
-    pub(crate) fn memory_turn_input(&self) -> Result<&AgentdObjectiveMemoryTurnInputV1, AgentdPromptPipelineError> {
-        self.source.memory_turn.as_deref().map(|plan| &plan.input)
+    pub(crate) fn memory_turn_input(
+        &self,
+    ) -> Result<&AgentdObjectiveMemoryTurnInputV1, AgentdPromptPipelineError> {
+        self.source
+            .memory_turn
+            .as_deref()
+            .map(|plan| &plan.input)
             .ok_or_else(|| rejected("canonical preparation retained no physical request plan"))
     }
 
-    pub(crate) fn require_provider(&self, provider_id: &str, model: &str) -> Result<(), AgentdPromptPipelineError> {
-        let plan = self.source.memory_turn.as_deref()
+    pub(crate) fn require_provider(
+        &self,
+        provider_id: &str,
+        model: &str,
+    ) -> Result<(), AgentdPromptPipelineError> {
+        let plan = self
+            .source
+            .memory_turn
+            .as_deref()
             .ok_or_else(|| rejected("canonical preparation retained no provider selection"))?;
         if plan.provider_id != provider_id || plan.model != model {
-            return Err(rejected("actual provider or model differs from the original canonical request plan"));
+            return Err(rejected(
+                "actual provider or model differs from the original canonical request plan",
+            ));
         }
         self.revalidate()
     }
@@ -259,19 +356,32 @@ impl PromptContextObservation {
         thread: &str,
         turn: &str,
     ) -> Result<Arc<dyn Send + Sync>, AgentdPromptPipelineError> {
-        let plan = self.source.memory_turn.as_deref()
+        let plan = self
+            .source
+            .memory_turn
+            .as_deref()
             .ok_or_else(|| rejected("canonical preparation retained no staged request plan"))?;
         if thread != plan.input.thread_id.to_string() {
             return Err(rejected("Core allocated another original request thread"));
         }
         self.revalidate()?;
-        let owner = self.source.owner.upgrade().ok_or_else(|| rejected("original Prompt owner retired"))?;
-        let disposition = self.source.stage_for_prepared(prepared, thread, turn, &plan.model)?;
+        let owner = self
+            .source
+            .owner
+            .upgrade()
+            .ok_or_else(|| rejected("original Prompt owner retired"))?;
+        let disposition = self
+            .source
+            .stage_for_prepared(prepared, thread, turn, &plan.model)?;
         if disposition != PromptRuntimeStageDisposition::Inserted {
-            return Err(rejected("Core's new request must own a new original Prompt stage"));
+            return Err(rejected(
+                "Core's new request must own a new original Prompt stage",
+            ));
         }
         Ok(Arc::new(PromptStageLifetime {
-            owner: Arc::downgrade(&owner.runtime), thread: thread.to_owned(), turn: turn.to_owned(),
+            owner: Arc::downgrade(&owner.runtime),
+            thread: thread.to_owned(),
+            turn: turn.to_owned(),
         }))
     }
 }

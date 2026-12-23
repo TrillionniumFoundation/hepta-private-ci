@@ -132,15 +132,27 @@ impl AgentdPromptPipelineOwner {
         compilation_request: PromptRegistryCompilationRequestV2,
         tokenizer: &impl ExactTokenizerV2,
     ) -> Result<AgentdCurrentPromptCompilationV1, AgentdPromptPipelineError> {
-        let registry = self.registry.lock().map_err(|_| AgentdPromptPipelineError::StatePoisoned)?;
+        let registry = self
+            .registry
+            .lock()
+            .map_err(|_| AgentdPromptPipelineError::StatePoisoned)?;
         let before = registry_view(&registry)?;
         let compiled = codex_hepta_intelligence::compile_prompt_registry_text_v3(
-            &registry, portfolio, exercise_request, compilation_request, tokenizer,
-        ).map_err(|error| AgentdPromptPipelineError::Compilation(error.to_string()))?;
+            &registry,
+            portfolio,
+            exercise_request,
+            compilation_request,
+            tokenizer,
+        )
+        .map_err(|error| AgentdPromptPipelineError::Compilation(error.to_string()))?;
         let observation = AgentdCurrentPromptCompilationV1 {
-            incarnation: Arc::downgrade(&self.incarnation), registry: before, compiled,
-            portfolio: portfolio.clone(), observed_unix_ms: exercise_request.now_unix_ms,
-            exercise: exercise_request.clone(), canonical_text_v3: true,
+            incarnation: Arc::downgrade(&self.incarnation),
+            registry: before,
+            compiled,
+            portfolio: portfolio.clone(),
+            observed_unix_ms: exercise_request.now_unix_ms,
+            exercise: exercise_request.clone(),
+            canonical_text_v3: true,
         };
         observation.require_registry(registry_view(&registry)?)?;
         Ok(observation)

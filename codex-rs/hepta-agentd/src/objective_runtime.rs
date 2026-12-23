@@ -236,7 +236,10 @@ impl ObjectiveRuntimeHost {
 
 /// The final canonical decision can abstain or defer an already compiled objective.
 fn permits_frozen_credit_preview(disposition: &str) -> bool {
-    matches!(disposition, "compiled" | "canonical_ready" | "canonical_memory_turn_admitted")
+    matches!(
+        disposition,
+        "compiled" | "canonical_ready" | "canonical_memory_turn_admitted"
+    )
 }
 
 fn objective_payload(

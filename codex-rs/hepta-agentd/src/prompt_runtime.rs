@@ -1345,8 +1345,8 @@ pub(crate) use tests::canonical_prompt_fixture;
 #[path = "prompt_runtime_memory_fixture.rs"]
 mod canonical_memory_fixture;
 #[cfg(test)]
-pub(crate) use canonical_memory_fixture::canonical_memory_prompt_fixture;
+pub(crate) use canonical_memory_fixture::CANONICAL_PROMPT_TEXT;
 #[cfg(test)]
 pub(crate) use canonical_memory_fixture::advance_canonical_prompt_fixture;
 #[cfg(test)]
-pub(crate) use canonical_memory_fixture::CANONICAL_PROMPT_TEXT;
+pub(crate) use canonical_memory_fixture::canonical_memory_prompt_fixture;
