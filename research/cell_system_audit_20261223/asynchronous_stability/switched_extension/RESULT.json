@@ -1,0 +1,520 @@
+{
+  "schema": "hepta.cell.switched-conditional-qualification.v1",
+  "status": "PASS_FINITE_EXACT_RATIONAL_QUALIFICATION",
+  "trajectory_cases": 432,
+  "updated_components": 14208,
+  "checks": 69879,
+  "checks_by_kind": {
+    "actual_block_bound": 3456,
+    "closed_form": 3456,
+    "dwell_factor": 1,
+    "dwell_inside": 64,
+    "dwell_transfer_bound": 8,
+    "exact_two_cycle": 2,
+    "metric_transfer": 1,
+    "naive_additive_counterexample": 1,
+    "naive_rejection_and_valid_floor": 1,
+    "premise_common_gain": 1296,
+    "premise_fairness": 432,
+    "read_age": 14208,
+    "recursive_bound": 3456,
+    "residual": 14208,
+    "separate_gain": 2,
+    "shared_window_dwell_inside": 96,
+    "shared_window_metric_transfer": 4,
+    "update_inequality": 14208,
+    "window_enlargement_counterexample": 1,
+    "within_block_invariance": 14976,
+    "zero_fixed": 2
+  },
+  "representative_trajectories": [
+    {
+      "q": "1/2",
+      "D": 3,
+      "M": 3,
+      "L": 6,
+      "period": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "initial": "zero",
+      "reads": "oldest",
+      "epsilon_by_block": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "window_errors": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "final_bound": "0",
+      "selected_kernel_counts": {
+        "1": 21,
+        "2": 12,
+        "0": 15
+      },
+      "updates": 48
+    },
+    {
+      "q": "1/2",
+      "D": 3,
+      "M": 3,
+      "L": 6,
+      "period": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "initial": "zero",
+      "reads": "oldest",
+      "epsilon_by_block": [
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8"
+      ],
+      "window_errors": [
+        "0",
+        "1/16",
+        "1/16",
+        "9/128",
+        "37/512",
+        "69/1024",
+        "293/4096",
+        "1199/16384",
+        "9963/131072"
+      ],
+      "final_bound": "1/4",
+      "selected_kernel_counts": {
+        "1": 18,
+        "2": 15,
+        "0": 15
+      },
+      "updates": 48
+    },
+    {
+      "q": "1/2",
+      "D": 3,
+      "M": 3,
+      "L": 6,
+      "period": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "initial": "zero",
+      "reads": "oldest",
+      "epsilon_by_block": [
+        "0",
+        "1/8",
+        "1/16",
+        "1/4",
+        "0",
+        "1/32",
+        "0",
+        "0"
+      ],
+      "window_errors": [
+        "0",
+        "0",
+        "1/16",
+        "5/128",
+        "67/512",
+        "67/1024",
+        "131/4096",
+        "73/16384",
+        "73/32768"
+      ],
+      "final_bound": "5/128",
+      "selected_kernel_counts": {
+        "1": 21,
+        "2": 12,
+        "0": 15
+      },
+      "updates": 48
+    },
+    {
+      "q": "1/2",
+      "D": 3,
+      "M": 3,
+      "L": 6,
+      "period": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "initial": "zero",
+      "reads": "oldest",
+      "epsilon_by_block": [
+        "1/4",
+        "0",
+        "0",
+        "0",
+        "1/16",
+        "0",
+        "0",
+        "0"
+      ],
+      "window_errors": [
+        "0",
+        "1/8",
+        "0",
+        "0",
+        "0",
+        "1/32",
+        "1/64",
+        "1/256",
+        "1/512"
+      ],
+      "final_bound": "1/64",
+      "selected_kernel_counts": {
+        "1": 20,
+        "2": 13,
+        "0": 15
+      },
+      "updates": 48
+    }
+  ],
+  "switching_counterexample_and_dwell": {
+    "matrices": [
+      [
+        [
+          "1/2",
+          "2"
+        ],
+        [
+          "0",
+          "1/2"
+        ]
+      ],
+      [
+        [
+          "1/2",
+          "0"
+        ],
+        [
+          "2",
+          "1/2"
+        ]
+      ]
+    ],
+    "weights": [
+      [
+        "8",
+        "1"
+      ],
+      [
+        "1",
+        "8"
+      ]
+    ],
+    "q_each": "3/4",
+    "exact_two_cycle": [
+      [
+        "1/2",
+        "1"
+      ],
+      [
+        "1",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "1"
+      ]
+    ],
+    "zero_fixed": [
+      "0",
+      "0"
+    ],
+    "kappas": [
+      "8",
+      "8"
+    ],
+    "dwell_steps": 8,
+    "dwell_factor": "6561/8192",
+    "dwell_samples": [
+      {
+        "segment": 0,
+        "old_metric_start": "1",
+        "new_metric_end": "7/64",
+        "state": [
+          "7/64",
+          "1/256"
+        ]
+      },
+      {
+        "segment": 1,
+        "old_metric_start": "7/64",
+        "new_metric_end": "897/65536",
+        "state": [
+          "7/16384",
+          "897/65536"
+        ]
+      },
+      {
+        "segment": 2,
+        "old_metric_start": "897/65536",
+        "new_metric_end": "7183/4194304",
+        "state": [
+          "7183/4194304",
+          "897/16777216"
+        ]
+      },
+      {
+        "segment": 3,
+        "old_metric_start": "7183/4194304",
+        "new_metric_end": "920321/4294967296",
+        "state": [
+          "7183/1073741824",
+          "920321/4294967296"
+        ]
+      },
+      {
+        "segment": 4,
+        "old_metric_start": "920321/4294967296",
+        "new_metric_end": "7369751/274877906944",
+        "state": [
+          "7369751/274877906944",
+          "920321/1099511627776"
+        ]
+      },
+      {
+        "segment": 5,
+        "old_metric_start": "7369751/274877906944",
+        "new_metric_end": "944248449/281474976710656",
+        "state": [
+          "7369751/70368744177664",
+          "944248449/281474976710656"
+        ]
+      },
+      {
+        "segment": 6,
+        "old_metric_start": "944248449/281474976710656",
+        "new_metric_end": "7561357343/18014398509481984",
+        "state": [
+          "7561357343/18014398509481984",
+          "944248449/72057594037927936"
+        ]
+      },
+      {
+        "segment": 7,
+        "old_metric_start": "7561357343/18014398509481984",
+        "new_metric_end": "968797988353/18446744073709551616",
+        "state": [
+          "7561357343/4611686018427387904",
+          "968797988353/18446744073709551616"
+        ]
+      }
+    ],
+    "naive_epoch_actual": [
+      "3/2",
+      "1"
+    ],
+    "naive_incorrect_bound": "1",
+    "valid_variable_bound": "2",
+    "window_enlargement": {
+      "old_D": 0,
+      "new_D": 1,
+      "history": {
+        "0": "1",
+        "1": "0"
+      },
+      "old_end_window": "0",
+      "new_end_window": "1"
+    },
+    "shared_window_dwell": {
+      "D_bar": 2,
+      "M": 1,
+      "blocks_per_version": 8,
+      "steps_per_version": 24,
+      "samples": [
+        {
+          "segment": 0,
+          "old_metric_start": "1",
+          "new_metric_end": "7/64",
+          "global_step": 24
+        },
+        {
+          "segment": 1,
+          "old_metric_start": "7/64",
+          "new_metric_end": "897/65536",
+          "global_step": 48
+        },
+        {
+          "segment": 2,
+          "old_metric_start": "897/65536",
+          "new_metric_end": "7183/4194304",
+          "global_step": 72
+        },
+        {
+          "segment": 3,
+          "old_metric_start": "7183/4194304",
+          "new_metric_end": "920321/4294967296",
+          "global_step": 96
+        }
+      ]
+    }
+  },
+  "arithmetic": "fractions.Fraction; every dynamical comparison exact",
+  "grid": {
+    "q": [
+      "0",
+      "1/2",
+      "9/10"
+    ],
+    "D": [
+      0,
+      1,
+      3
+    ],
+    "schedules": [
+      [
+        [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        2
+      ],
+      [
+        [
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        3
+      ],
+      [
+        [
+          [
+            0,
+            1
+          ]
+        ],
+        1
+      ]
+    ],
+    "residual_profiles": [
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8",
+        "1/8"
+      ],
+      [
+        "0",
+        "1/8",
+        "1/16",
+        "1/4",
+        "0",
+        "1/32",
+        "0",
+        "0"
+      ],
+      [
+        "1/4",
+        "0",
+        "0",
+        "0",
+        "1/16",
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "initial_profiles": [
+      "zero",
+      "alternating"
+    ],
+    "read_profiles": [
+      "mixed",
+      "oldest"
+    ],
+    "blocks_per_case": 8,
+    "weights": [
+      "2",
+      "1"
+    ],
+    "kernel_choices": 3
+  },
+  "native_calls": 0,
+  "training_steps": 0,
+  "scientific_task_runs": 0,
+  "scope": "Finite consistency checks plus explicit counterexample; not a general proof or production qualification",
+  "not_established": [
+    "Hepta production common gains, fairness or delays",
+    "HIA numeric/owner execution",
+    "task benefit",
+    "online learning or RSI"
+  ],
+  "source_sha256": "063fb35ad0eeda385a6e4f415684c00671d27719c7b5883387fba2860e2fc358",
+  "python": "3.12.16",
+  "wall_seconds": 0.8598248630005401,
+  "cpu_seconds": 0.85385241
+}
