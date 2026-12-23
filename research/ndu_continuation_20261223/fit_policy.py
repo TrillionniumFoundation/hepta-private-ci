@@ -25,13 +25,25 @@ def response_diagnostics(prediction, targets, weights):
                 interpretation="node-weighted observed-response errors; nodes within an image are dependent")
 
 
-def regression_design(features, weights):
+def regression_design(features, weights, token_conditioned=False):
     x = np.asarray(features, dtype=np.float64).reshape(-1, features.shape[-1])
     w = np.asarray(weights, dtype=np.float64).reshape(-1)
     if len(x) != len(w) or not np.isfinite(x).all() or not np.isfinite(w).all():
         raise ValueError("Invalid regression rows")
     if (w < 0).any() or not w.sum() > 0:
         raise ValueError("Invalid state probabilities")
+    if token_conditioned:
+        code = x[:, 16:26]
+        if code.shape[1] != 10 or not np.isin(code, [0, 1]).all() or not (code.sum(1) == 1).all():
+            raise ValueError("Conditional heads require the observed token one-hot")
+        tokens = code.argmax(1)
+        groups = []
+        for token in range(10):
+            indices = np.flatnonzero(tokens == token)
+            if not len(indices) or not w[indices].sum() > 0:
+                raise ValueError("Missing training support for a token-conditioned head")
+            groups.append(dict(indices=indices, design=regression_design(x[indices], w[indices])))
+        return dict(groups=groups, row_count=len(w))
     w = w / w.sum()
     mean = w @ x
     centered = x - mean
@@ -44,6 +56,14 @@ def regression_design(features, weights):
 def fit_head(design, targets, ridge):
     if not np.isfinite(ridge) or ridge <= 0:
         raise ValueError("Ridge must be finite and positive")
+    if "groups" in design:
+        y = np.asarray(targets, dtype=np.float64).reshape(design["row_count"], -1)
+        heads = [fit_head(group["design"], y[group["indices"]], ridge)
+                 for group in design["groups"]]
+        return dict(family="token-conditioned", weight=np.stack([h["weight"] for h in heads]),
+                    bias=np.stack([h["bias"] for h in heads]),
+                    token_diagnostics=[{k: v for k, v in h.items() if k not in ("weight", "bias")}
+                                       for h in heads])
     y = np.asarray(targets, dtype=np.float64).reshape(len(design["w"]), -1)
     if not np.isfinite(y).all():
         raise ValueError("Nonfinite training target")
@@ -61,7 +81,18 @@ def fit_head(design, targets, ridge):
 
 
 def predict(head, features):
-    return np.asarray(features) @ np.asarray(head["weight"]) + np.asarray(head["bias"])
+    x, weight, bias = np.asarray(features), np.asarray(head["weight"]), np.asarray(head["bias"])
+    if weight.ndim == 2:
+        return x @ weight + bias
+    if weight.ndim != 3 or weight.shape[0] != 10 or bias.shape != (10, weight.shape[-1]):
+        raise ValueError("Invalid conditional coefficient bank")
+    flat = x.reshape(-1, x.shape[-1])
+    tokens = flat[:, 16:26].argmax(1)
+    result = np.empty((len(flat), weight.shape[-1]), dtype=np.float64)
+    for token in range(10):
+        rows = tokens == token
+        result[rows] = flat[rows] @ weight[token] + bias[token]
+    return result.reshape(x.shape[:-1] + (weight.shape[-1],))
 
 
 def child_choices(policy, tree):
@@ -92,12 +123,13 @@ def root_targets(policy, tree, rewards):
 
 
 def fit_candidates(child_tree, child_rewards, root_tree, root_rewards, width,
-                   ridges=(1e-4, 1e-2, 1.0), margins=(0.0, 0.005, 0.02)):
+                   ridges=(1e-4, 1e-2, 1.0), margins=(0.0, 0.005, 0.02),
+                   token_conditioned=False):
     """Train-subset outcomes only; selection happens elsewhere."""
     weights_t = child_tree["p0"][..., None] * child_tree["p_t"]
-    design_t = regression_design(child_tree["features_after_t"], weights_t)
-    design_i = regression_design(child_tree["features_after_i"], child_tree["p0"])
-    design_root = regression_design(root_tree["features_root"], root_tree["p0"])
+    design_t = regression_design(child_tree["features_after_t"], weights_t, token_conditioned)
+    design_i = regression_design(child_tree["features_after_i"], child_tree["p0"], token_conditioned)
+    design_root = regression_design(root_tree["features_root"], root_tree["p0"], token_conditioned)
     target_t, target_i = child_targets(child_tree, child_rewards)
     result = []
     for ridge in ridges:

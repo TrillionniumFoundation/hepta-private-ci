@@ -47,6 +47,10 @@ def width_tree(tree, width):
 
 
 def train_and_select(bundle, out):
+    protocol = json.loads(Path(__file__).with_name("PROTOCOL.json").read_text())
+    family = protocol.get("head_family", "additive")
+    if family not in ("additive", "token-conditioned"):
+        raise ValueError("Unregistered head family")
     train = arrays(bundle / "data/train.npz")
     validation = arrays(bundle / "data/validation_inputs.npz")
     truth = arrays(bundle / "data/validation_targets.npz")
@@ -78,7 +82,8 @@ def train_and_select(bundle, out):
         selected, grids = {}, {}
         for width in (100, 90):
             candidates = fit_candidates(width_tree(child_tree, width), child_rewards,
-                                        width_tree(root_tree, width), root_rewards, width)
+                                        width_tree(root_tree, width), root_rewards, width,
+                                        token_conditioned=family == "token-conditioned")
             grid = []
             for candidate in candidates:
                 summary = metrics(width_tree(vt, width), vq, truth["target"],
@@ -99,7 +104,11 @@ def train_and_select(bundle, out):
                     responses[name], probabilities[name])
                 for name in ("root", "after_t", "after_i")}
         primary = grids["100"]["candidates"][grids["100"]["selected_index"]]
-        choices[str(seed)] = dict(policies=selected, validation=grids, static=static,
+        choices[str(seed)] = dict(head_family=family,
+            coefficient_scalar_count={str(width): sum(np.asarray(head[key]).size
+                for head in (selected[str(width)][name] for name in ("root", "after_t", "after_i"))
+                for key in ("weight", "bias")) for width in (100, 90)},
+            policies=selected, validation=grids, static=static,
             static_route=static_route, fallback_dynamic=primary["utility"] > static[static_route]["utility"],
             checkpoint_sha256=digest(checkpoint), wall_seconds=time.perf_counter() - start)
         write(out / f"selection_{seed}.json", choices[str(seed)])
@@ -211,6 +220,7 @@ def score_after_seal(bundle, out):
     rng = np.random.default_rng(2026122301)
     bootstrap = paired[rng.integers(360, size=(5000, 360))].mean(1)
     result = dict(schema="hepta.ndu.observable-continuation.results.v1", seeds=summaries,
+                  head_family=choices[str(SEEDS[0])].get("head_family", "additive"),
                   primary_mean_gap=float(paired.mean()),
                   primary_per_seed_gap=stacked.mean(1).tolist(),
                   paired_image_bootstrap_95=np.quantile(bootstrap, [0.025, 0.975]).tolist(),

@@ -145,7 +145,8 @@ def quality(tree, target, label):
 def rollout(weights, x1, policy, rng, static_route=None):
     """Execute one target-blind path under a linear continuation policy.
 
-    Heads use weight [d,k], bias [k]: k=2 at root (T,I advantages relative
+    Heads use weight [d,k], bias [k], or token-indexed [10,d,k]/[10,k].
+    Only the observed token's coefficient bank is evaluated. k=2 at root (T,I advantages relative
     to STOP) and k=1 at after_t/after_i (remaining refiner advantage). STOP
     wins unless the largest score strictly exceeds margin; equal non-STOP
     scores choose T. Policy costs are 2*d at root and d at a child, charged
@@ -168,7 +169,9 @@ def rollout(weights, x1, policy, rng, static_route=None):
         for name, outputs in (("root", 2), ("after_t", 1), ("after_i", 1)):
             head = policy[name]
             weight, bias = np.asarray(head["weight"]), np.asarray(head["bias"])
-            if weight.shape != (width, outputs) or bias.shape != (outputs,):
+            flat = weight.shape == (width, outputs) and bias.shape == (outputs,)
+            conditional = weight.shape == (10, width, outputs) and bias.shape == (10, outputs)
+            if not flat and not conditional:
                 raise ValueError(f"Invalid policy head shape: {name}")
             if not np.isfinite(weight).all() or not np.isfinite(bias).all():
                 raise ValueError(f"Nonfinite policy head: {name}")
@@ -188,7 +191,11 @@ def rollout(weights, x1, policy, rng, static_route=None):
         else:
             state = {"": "root", "T": "after_t", "I": "after_i"}[route]
             features = context if width == 90 else np.concatenate((context, _softmax(tl)))
-            scores = features @ np.asarray(policy[state]["weight"]) + np.asarray(policy[state]["bias"])
+            weight = np.asarray(policy[state]["weight"])
+            bias = np.asarray(policy[state]["bias"])
+            if weight.ndim == 3:
+                weight, bias = weight[token], bias[token]
+            scores = features @ weight + bias
             spent += width * (2 if not route else 1)
             available = ("T", "I") if not route else (("I",) if route == "T" else ("T",))
             index = int(np.argmax(scores))

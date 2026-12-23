@@ -3,6 +3,7 @@ import unittest
 import numpy as np
 from fit_policy import (BASE, TEXT, IMAGE, FEE, fit_head, regression_design,
                         predict, root_targets, route_laws, root_choices)
+from numpy_model import rollout
 
 
 def fixture(width=90):
@@ -22,6 +23,49 @@ def fixture(width=90):
 
 
 class ContinuationTests(unittest.TestCase):
+    def test_selected_path_uses_current_token_bank_after_resampling(self):
+        shapes = {"encoder.0": (32, 128), "encoder.2": (16, 32),
+                  "text_head": (10, 16), "image_head": (64, 16),
+                  "text_refiner.0": (32, 90), "text_refiner.2": (10, 32),
+                  "image_refiner.0": (32, 90), "image_refiner.2": (64, 32)}
+        weights = {}
+        for name, shape in shapes.items():
+            weights[name + ".weight"] = np.zeros(shape, np.float32)
+            weights[name + ".bias"] = np.zeros(shape[0], np.float32)
+        policy = dict(width=100, margin=0)
+        for name, outputs in (("root", 2), ("after_t", 1), ("after_i", 1)):
+            policy[name] = dict(weight=np.zeros((10, 100, outputs)),
+                                bias=np.full((10, outputs), -1.))
+        policy["root"]["bias"][[1, 3], 0] = 1
+        policy["root"]["bias"][[2, 6], 1] = 1
+        policy["root"]["bias"][3, 1] = 1
+        policy["after_t"]["bias"][4, 0] = 1
+        policy["after_i"]["bias"][2, 0] = 1
+        class Samples:
+            def __init__(self, tokens):
+                self.tokens = iter(tokens)
+            def choice(self, count, p):
+                return next(self.tokens)
+        for tokens, route in (([0], ""), ([1, 4], "TI"), ([1, 5], "T"),
+                              ([2, 8], "IT"), ([6], "I"), ([3, 5], "T")):
+            actual = rollout(weights, np.zeros(128), policy, Samples(tokens))
+            self.assertEqual(actual["route"], route)
+            self.assertEqual(actual["macs"], BASE + 3200 * ("T" in route)
+                             + 4928 * ("I" in route) + 200 + (100 if route else 0))
+
+    def test_token_conditioning_represents_content_token_matching(self):
+        features = np.zeros((20, 90))
+        tokens = np.tile(np.arange(10), 2)
+        features[:, 0] = np.repeat([-1., 1.], 10)
+        features[np.arange(20), 16 + tokens] = 1
+        target = np.where(tokens == 0, -features[:, 0],
+                          np.where(tokens == 1, features[:, 0], 0))
+        flat = fit_head(regression_design(features, np.ones(20)), target, 1e-8)
+        conditioned = fit_head(regression_design(features, np.ones(20), True), target, 1e-8)
+        self.assertGreater(np.mean((predict(flat, features)[:, 0] - target) ** 2), .19)
+        np.testing.assert_allclose(predict(conditioned, features)[:, 0], target, atol=2e-8)
+        self.assertEqual(conditioned["weight"].shape, (10, 90, 1))
+
     def test_root_target_uses_frozen_child_not_hidden_max(self):
         tree, rewards, policy = fixture()
         targets = root_targets(policy, tree, rewards)
