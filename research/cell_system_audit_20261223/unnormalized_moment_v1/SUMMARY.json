@@ -1,0 +1,175 @@
+{
+  "schema": "hepta.unnormalized-moment.qualification.v1",
+  "status": "PASS",
+  "started_unix_ns": 1798019070553496347,
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "training_reads": 0,
+  "D_reads": 0,
+  "new_D_runs": 0,
+  "scientific_E_runs": 0,
+  "native_calls": 0,
+  "production_commits": 0,
+  "training_updates": 0,
+  "scope": "Exact finite reference equivalence only; no new task efficacy, native kernel, owner, general planning or runtime speedup claim",
+  "rare_branch": {
+    "conditional_probability": "1/1208925819614629174706176",
+    "root_mass": "1/17",
+    "original_child_mass": "1/20551738933448695970004992",
+    "merged_hidden_events": [
+      "WRITE",
+      "RESET"
+    ]
+  },
+  "rejection_details": [
+    {
+      "case": "mass_float",
+      "exception": "ValueError",
+      "message": "bounded exact Fraction required",
+      "returned_action": false
+    },
+    {
+      "case": "mass_negative",
+      "exception": "ValueError",
+      "message": "coefficient in [0,1]",
+      "returned_action": false
+    },
+    {
+      "case": "mass_above_one",
+      "exception": "ValueError",
+      "message": "coefficient in [0,1]",
+      "returned_action": false
+    },
+    {
+      "case": "mass_input_bit_bound",
+      "exception": "ValueError",
+      "message": "bounded exact Fraction required",
+      "returned_action": false
+    },
+    {
+      "case": "model_type",
+      "exception": "ValueError",
+      "message": "declared finite model and validated root moments",
+      "returned_action": false
+    },
+    {
+      "case": "belief_type",
+      "exception": "ValueError",
+      "message": "declared finite model and validated root moments",
+      "returned_action": false
+    },
+    {
+      "case": "scale_contract",
+      "exception": "ValueError",
+      "message": "known actual Memory and matching scale contract",
+      "returned_action": false
+    },
+    {
+      "case": "missing_tag_kernel",
+      "exception": "ValueError",
+      "message": "posterior tag absent from model",
+      "returned_action": false
+    },
+    {
+      "case": "horizon",
+      "exception": "ValueError",
+      "message": "bounded horizon, payload, actual Memory and budgets",
+      "returned_action": false
+    },
+    {
+      "case": "payload",
+      "exception": "ValueError",
+      "message": "bounded horizon, payload, actual Memory and budgets",
+      "returned_action": false
+    },
+    {
+      "case": "actual_memory_bound",
+      "exception": "ValueError",
+      "message": "bounded horizon, payload, actual Memory and budgets",
+      "returned_action": false
+    },
+    {
+      "case": "discount",
+      "exception": "ValueError",
+      "message": "coefficient in [0,1]",
+      "returned_action": false
+    },
+    {
+      "case": "cost",
+      "exception": "ValueError",
+      "message": "coefficient in [0,1]",
+      "returned_action": false
+    },
+    {
+      "case": "node_budget",
+      "exception": "BudgetExceeded",
+      "message": "unnormalized planning budget; no action committed",
+      "returned_action": false
+    },
+    {
+      "case": "work_budget",
+      "exception": "BudgetExceeded",
+      "message": "unnormalized planning budget; no action committed",
+      "returned_action": false
+    },
+    {
+      "case": "computed_bits_budget",
+      "exception": "BudgetExceeded",
+      "message": "checked scalar bit budget; no approximation",
+      "returned_action": false
+    },
+    {
+      "case": "node_budget_input",
+      "exception": "ValueError",
+      "message": "bounded horizon, payload, actual Memory and budgets",
+      "returned_action": false
+    },
+    {
+      "case": "boolean_horizon",
+      "exception": "ValueError",
+      "message": "bounded horizon, payload, actual Memory and budgets",
+      "returned_action": false
+    }
+  ],
+  "value_cases": 94,
+  "root_action_cost_checks": 282,
+  "positive_scaled_cases": 88,
+  "positive_scaled_cost_checks": 264,
+  "rare_cases": 3,
+  "zero_mass_cases": 3,
+  "rejection_cases": [
+    "mass_float",
+    "mass_negative",
+    "mass_above_one",
+    "mass_input_bit_bound",
+    "model_type",
+    "belief_type",
+    "scale_contract",
+    "missing_tag_kernel",
+    "horizon",
+    "payload",
+    "actual_memory_bound",
+    "discount",
+    "cost",
+    "node_budget",
+    "work_budget",
+    "computed_bits_budget",
+    "node_budget_input",
+    "boolean_horizon"
+  ],
+  "rejection_count": 18,
+  "full_reference_calls": 25,
+  "conditional_reference_calls": 25,
+  "input_mutations": 0,
+  "maximum_exact_cost_error": "0",
+  "action_disagreements": 0,
+  "conditional_moment_divisions": 0,
+  "equivalent_reference_normalization_sites": 10332,
+  "peak_checked_scalar_bits": 190,
+  "peak_live_moment_scalars": 98,
+  "resource_scope": "Logical normalization sites, retained moment scalars, and checked bits only; not CPU divide instructions, total process RAM, or a hard wall bound",
+  "source_and_references_unchanged": true,
+  "finished_unix_ns": 1798019070854481191,
+  "wall_ns": 300988561,
+  "process_cpu_ns": 298233202
+}
