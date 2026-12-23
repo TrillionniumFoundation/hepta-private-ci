@@ -1,0 +1,252 @@
+{
+  "inputs": {
+    "INITIAL_STATE.npz": {
+      "bytes": 134603,
+      "sha256": "954cb2881c452cb47b66383dfffc94831728224799ed4c9b077b2cbfae1b71dd"
+    },
+    "actor.npz": {
+      "bytes": 7148,
+      "sha256": "60001b384fc77a3f03dd0178ccf31d37231353089f98b90d0b456fffa8a51c7f"
+    },
+    "baselines/7103/INITIAL_STATE.npz": {
+      "bytes": 134687,
+      "sha256": "52c6aea480b1f69d9b5f8bb4b3451a57b7877045d294a2835a32426b58cde9c7"
+    },
+    "baselines/7103/MANIFEST.json": {
+      "bytes": 1805,
+      "sha256": "31f841171fd56bad1953733154fcb57f957b2cbe8453831d7d0c540485c1d5b6"
+    },
+    "baselines/7103/RESULT.json": {
+      "bytes": 11384,
+      "sha256": "0cb532544c44936b1676aeb6cb63f740fede99c1a7b4954af883b67bb98bbda8"
+    },
+    "baselines/7103/timings.jsonl": {
+      "bytes": 45494,
+      "sha256": "4829d2024c0e231726ed4392d79d4576eba7a6748cc0e056596569e7ecd93dbe"
+    },
+    "baselines/7103/updates.jsonl": {
+      "bytes": 1741459,
+      "sha256": "9740a62d0b7774d6eebdf3679b0c6c6d59a1f3dd07d7af3dfb91961b45bbfe93"
+    },
+    "baselines/8207/INITIAL_STATE.npz": {
+      "bytes": 134603,
+      "sha256": "954cb2881c452cb47b66383dfffc94831728224799ed4c9b077b2cbfae1b71dd"
+    },
+    "baselines/8207/MANIFEST.json": {
+      "bytes": 1805,
+      "sha256": "2cceee24e0bf6d5997f859f1e368e63c31b998949585df885ce13fca0da3447e"
+    },
+    "baselines/8207/RESULT.json": {
+      "bytes": 11386,
+      "sha256": "461df0d6551567ee3b35ce0012b7a512fd430903e4a9c4b9fb00b9cacca71d13"
+    },
+    "baselines/8207/timings.jsonl": {
+      "bytes": 45502,
+      "sha256": "190d239793c6efbe25d09cd3cf31e42423f816628e57a138e5e14e168b6dd16e"
+    },
+    "baselines/8207/updates.jsonl": {
+      "bytes": 1741413,
+      "sha256": "95218bf2ed85ecee36aecb0c1d5b09f8976175d7f9be9f511e0633892e4c0208"
+    },
+    "baselines/9301/INITIAL_STATE.npz": {
+      "bytes": 134618,
+      "sha256": "d7d6d74b66ae00c64314969413e9dd438524ad72835b4c5da5ecd19cb2d1c8a9"
+    },
+    "baselines/9301/MANIFEST.json": {
+      "bytes": 1805,
+      "sha256": "49f30b81ebeb3f96676cfa7215df39ce79549f768483a5642168790ebcfca99e"
+    },
+    "baselines/9301/RESULT.json": {
+      "bytes": 11386,
+      "sha256": "6a7dec536efc018e99f6bd093e97a16171cc854faa1e2d4de185d1efd2f205cc"
+    },
+    "baselines/9301/timings.jsonl": {
+      "bytes": 45497,
+      "sha256": "cfcea574010e2322b93a397ad8e1905a501c9069ea3c91fe3481810a71112359"
+    },
+    "baselines/9301/updates.jsonl": {
+      "bytes": 1739627,
+      "sha256": "fe7a5cad155650ffb0010cd607daddb89b82076e9fee8abd869c9dba69bb260c"
+    },
+    "data.npz": {
+      "bytes": 101091,
+      "sha256": "1acfc1baaf0c969c411521ea559f0c4526ea7c4b30f273c40efb4dbaec986c47"
+    },
+    "generator.npz": {
+      "bytes": 67932,
+      "sha256": "5bae5f9a1dcd4b8caf0aa53beb1e92b2308a798dcd771bcf06e44d501fe833ac"
+    },
+    "step600.npz": {
+      "bytes": 397812,
+      "sha256": "00ececddad954edaf92daab0a70bebfeca25edc1943591e154e7de0bd16d14eb"
+    }
+  },
+  "plan": {
+    "baseline_arm": "iid_zero",
+    "baseline_forward_budgets": {
+      "7103": 298757024,
+      "8207": 297792896,
+      "9301": 299500256
+    },
+    "batch_size": 32,
+    "draws": 4,
+    "fits": 3,
+    "learning_rates": [
+      0.0001,
+      0.0003,
+      0.001
+    ],
+    "maximum_new_diagnostic_endpoints": 6,
+    "maximum_training_forward_macs": 3778560000,
+    "old_baseline_reruns": 0,
+    "primary_endpoint": "largest_closed_prefix_with_forward_macs_at_most_baseline",
+    "profile": "midpoint_q_integrand",
+    "risk_aversion": 5,
+    "scheme": "iid_grid",
+    "secondary_endpoint": 600,
+    "seeds": [
+      7103,
+      8207,
+      9301
+    ],
+    "selected_paths": 230400,
+    "steps": 600,
+    "training_inputs": 512,
+    "updates": 1800
+  },
+  "qualification": {
+    "driver_wait": {
+      "bytes": 842,
+      "sha256": "3fd64fa48f43b121df94192dc51d3602d9efde369e3dd77408a6606dde1004e3"
+    },
+    "inner_manifest": {
+      "bytes": 5078,
+      "sha256": "89a0f7d6feee195165bb55f23e3e8c971b7091658e4c7db1f9b09bbd3ffcb248"
+    },
+    "inner_result": {
+      "bytes": 160515,
+      "sha256": "a5b762128dbea0cf304ac789765e8996f97665bc9e84be8129bb1c9e7e5c6cd0"
+    },
+    "job_id": "1a2a11845b1-d253-f591",
+    "outer_manifest": {
+      "bytes": 6234,
+      "sha256": "e91edcc6dba2d24a65f350dc5155e76fc4a6ab82c8ebc2698589e6f5f7fb9c29"
+    },
+    "outer_result": {
+      "bytes": 13666,
+      "sha256": "489301f31f5a5ce7c2cf85164d02203af53c2c546717edef14baae886d1afcd4"
+    },
+    "publication": "6f3e5640c83e5d9469324fcb9572ad9fd3103ad0",
+    "tool_terminal": {
+      "bytes": 950,
+      "sha256": "38d9b3dffb957b67a6d9d53b74987393b68601963b172fb3cdad4d9ef2a5f850"
+    }
+  },
+  "schema": "hepta.ndu.credit-training.freeze.v1",
+  "sources": {
+    "API_STAGE_A_ZH.md": {
+      "bytes": 3263,
+      "sha256": "129e281aec1738ac251c331ec282e2277cb8ba233f1720d4df45ef6f05968962"
+    },
+    "PROTOCOL_DRAFT_ZH.md": {
+      "bytes": 3523,
+      "sha256": "b4ab6f425c519743167c9d429db8fbdaa0138444d9fc39a679638865372e9b59"
+    },
+    "QUALIFICATION_PROTOCOL_ZH.md": {
+      "bytes": 8791,
+      "sha256": "c8104355f3538962a9fd75b2dc93c4a3a4b97fa9d48feab9257be59624e972b7"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 14856,
+      "sha256": "d003a811284ee8363edfc95126621cbaf95531dc11dedd5327edd91726a5b509"
+    },
+    "TRAINING_PROTOCOL_ZH.md": {
+      "bytes": 4277,
+      "sha256": "959dd3797adfa6c2200c3d2e127c8953f93abc8185abda4ba90e7de9d535d2af"
+    },
+    "conditional_credit.py": {
+      "bytes": 8813,
+      "sha256": "0eff6340cf9c780ac3eabf9ff927b7c7936bf3801e7f659e03a6e47a68b1428d"
+    },
+    "coupled_training_step.py": {
+      "bytes": 7514,
+      "sha256": "374936b30b08044c171e86427324e91c39c6e67cd3f6a2e76d0a09b866502882"
+    },
+    "coupled_uniforms.py": {
+      "bytes": 3324,
+      "sha256": "51d88c34f77d50a84eab20aa42588536e6a389051aae412d7f8be006de034e9e"
+    },
+    "credit_fraction.py": {
+      "bytes": 6463,
+      "sha256": "4d7cb33a21ef9b20c01991938dae749bcb9ddf7eea29193421da3286f293a7cb"
+    },
+    "credit_reference.py": {
+      "bytes": 10692,
+      "sha256": "181e55719ba1948a167ede47911eb3ff1f82dcbc5d90713d215350bff2a4330b"
+    },
+    "credit_sampling_checks.py": {
+      "bytes": 8757,
+      "sha256": "e2002675e6c711f6e87ca15dac1c55951ca654fd4010c79056f4eb2ec73d2229"
+    },
+    "credit_training_gate.py": {
+      "bytes": 3925,
+      "sha256": "0c40621498c326f93bd7e586ccb38e968728832caee551ea24180f35181faa6e"
+    },
+    "credit_training_state.py": {
+      "bytes": 7767,
+      "sha256": "2ac4f6929f851f9b167ec0f548048fe6493b7a412348a72152ea581f9a439a7d"
+    },
+    "credit_training_step.py": {
+      "bytes": 7210,
+      "sha256": "6e4d31e034ce4e0aab865c902be00a0ff394cae60c51bd63d2b94ebfec5dd388"
+    },
+    "model.py": {
+      "bytes": 9383,
+      "sha256": "a03e34fd752d09268cf530a80f60b82b0b8708f0c124023fa389468254cd8891"
+    },
+    "path_math.py": {
+      "bytes": 6631,
+      "sha256": "20cb52cf059b6555c44900f3da5c8dd84cc2ca702c7d224bcfa4f5b2d57f91ce"
+    },
+    "proposal_masses.py": {
+      "bytes": 2895,
+      "sha256": "5d1eb7e9fb6b01f6dfae8cd941270e07337cd42fc59e9cce83d8848f9ba2cd96"
+    },
+    "qualify_credit_means.py": {
+      "bytes": 9356,
+      "sha256": "0a4a5e02a5c5e12bbff5e6ef9bbfd6a2c2b4ec9bac81b1e3d2655744d01f3d5c"
+    },
+    "run_credit_qualification.py": {
+      "bytes": 7193,
+      "sha256": "9862cab4b3a03bec2550c689d4c55765e36c8d09c25e27fb704ee821047329d3"
+    },
+    "selected_coupled.py": {
+      "bytes": 1997,
+      "sha256": "21a95c4742a534fe19a1742f37616f8bf403ad0d1fbdaf02cf64b769edf843df"
+    },
+    "selected_paths.py": {
+      "bytes": 10437,
+      "sha256": "757fd3cf56ad94411d5cc36742693ff9dcc8de4a9c70345c6fa266fbccbf742b"
+    },
+    "selected_risk.py": {
+      "bytes": 3502,
+      "sha256": "82151f2c97265e8757b3405b0634ff26547413512d0ef7671f116eee7b788dde"
+    },
+    "selected_state.py": {
+      "bytes": 5783,
+      "sha256": "3e1a31f0a028224eceece6832631c7c5a835a5fbd18d0487934209dea3bdb7b7"
+    },
+    "torch_objective.py": {
+      "bytes": 2325,
+      "sha256": "8b9facae8f6240f2e8ecd1deb56c5db6a86041dc7893e89fad8a9d4453e46849"
+    },
+    "train_credit.py": {
+      "bytes": 16052,
+      "sha256": "58a2881378c61bfdcf53e14828755a65966a1e6827c4b5cee3b970736ccd9df9"
+    },
+    "train_pilot.py": {
+      "bytes": 6637,
+      "sha256": "dc741109589ba5a14dc8d59844c3f513014a50fe0541cf3245e24a00549cee01"
+    }
+  }
+}
