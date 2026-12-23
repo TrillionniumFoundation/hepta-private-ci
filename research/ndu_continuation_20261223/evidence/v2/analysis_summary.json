@@ -1,0 +1,251 @@
+{
+  "schema": "hepta.ndu.continuation.independent-analysis.v1",
+  "source_ref": "d215b4eb4595fc53379b8e3577704c262d8c8871",
+  "executed_source_sha256": {
+    "PROTOCOL.json": "f75d0606345bacc6623f48092bcd41cb862a324b9ac468c23e79f1849181590c",
+    "fit_policy.py": "4bbbabf3e97983bdae624cbda18b99cb8aa8200c5aed49ef767a649340d26905",
+    "numpy_model.py": "fa688d20e359122d236275f44f74b67e4ad4d9846a65c66287c9fcda5ce4c921",
+    "runner.py": "6bfe88ba076812385fb4f0b9c8777aae19614fc8e122f59e26ae8baf5dba1730"
+  },
+  "archive_sha256": "3db4507fb59dd7a48503292bdcaac281e757a93df0773073defab259a190acef",
+  "archive_bytes": 2587128,
+  "head_family": "token-conditioned",
+  "verification_status": "passed",
+  "validations": [
+    "cloud artifact bytes/hash and ZIP CRC",
+    "executed source matches git object",
+    "sealed policy and training split bytes; frozen run selects before scoring",
+    "input and generator identities",
+    "disjoint train/validation/test IDs",
+    "54 validation candidate records and selected argmaxes; retained coefficient-bank dimensions and storage",
+    "per-input score means and cost identities",
+    "recomputed image-paired bootstrap",
+    "2160 selected-path score/action/MAC/budget traces",
+    "sampled output and metric reproduction"
+  ],
+  "image_count": 360,
+  "generator_seed_count": 3,
+  "actual_rollout_count": 2160,
+  "primary_mean_gap": 0.007171169800103434,
+  "primary_per_seed_gap": [
+    0.009695353801486,
+    0.0049364765468833186,
+    0.0068816790519409836
+  ],
+  "paired_image_bootstrap_95": [
+    0.0048749137867522795,
+    0.00949762926330787
+  ],
+  "bootstrap_unit": "image paired across the same three frozen checkpoints; not a new-corpus uncertainty interval",
+  "method_means": {
+    "dynamic100": {
+      "utility": 0.5908436883347506,
+      "quality": 0.6354727762697181,
+      "accuracy": 0.668611200535327,
+      "pixel_error": 0.05382658583214079,
+      "macs": 8925.817586993486
+    },
+    "dynamic90": {
+      "utility": 0.5883930188744427,
+      "quality": 0.6340421029999544,
+      "accuracy": 0.6669589840696655,
+      "pixel_error": 0.05375621259396135,
+      "macs": 9129.816825102347
+    },
+    "sampled_dynamic": {
+      "utility": 0.5786210879051245,
+      "quality": 0.6239697933197021,
+      "accuracy": 0.6564814814814814,
+      "pixel_error": 0.05365138376752535,
+      "macs": 9069.740740740739
+    },
+    "sampled_static": {
+      "utility": 0.5791281249860482,
+      "quality": 0.6240881284077963,
+      "accuracy": 0.6574074074074073,
+      "pixel_error": 0.05519730597734451,
+      "macs": 8992.0
+    },
+    "static": {
+      "utility": 0.5836725185346472,
+      "quality": 0.6286325173094229,
+      "accuracy": 0.6625604620013524,
+      "pixel_error": 0.055197307921911555,
+      "macs": 8991.99975495515
+    },
+    "validation_fallback": {
+      "utility": 0.5908436883347506,
+      "quality": 0.6354727762697181,
+      "accuracy": 0.668611200535327,
+      "pixel_error": 0.05382658583214079,
+      "macs": 8925.817586993486
+    }
+  },
+  "decomposition_mean": {
+    "selection": 0.05472650319361061,
+    "mixture_loss": 0.046228596735653195,
+    "control_fee": 0.0013267366578539471,
+    "gap": 0.007171169800103423,
+    "residual": -4.13442428441139e-17
+  },
+  "selection": {
+    "1103": {
+      "static_route": "T",
+      "head_family": "token-conditioned",
+      "widths": {
+        "100": {
+          "selected_index": 5,
+          "ridge": 0.01,
+          "margin": 0.02,
+          "candidate_count": 9,
+          "coefficient_scalar_count": 4040,
+          "coefficient_bytes_float64": 32320
+        },
+        "90": {
+          "selected_index": 2,
+          "ridge": 0.0001,
+          "margin": 0.02,
+          "candidate_count": 9,
+          "coefficient_scalar_count": 3640,
+          "coefficient_bytes_float64": 29120
+        }
+      }
+    },
+    "2207": {
+      "static_route": "T",
+      "head_family": "token-conditioned",
+      "widths": {
+        "100": {
+          "selected_index": 2,
+          "ridge": 0.0001,
+          "margin": 0.02,
+          "candidate_count": 9,
+          "coefficient_scalar_count": 4040,
+          "coefficient_bytes_float64": 32320
+        },
+        "90": {
+          "selected_index": 4,
+          "ridge": 0.01,
+          "margin": 0.005,
+          "candidate_count": 9,
+          "coefficient_scalar_count": 3640,
+          "coefficient_bytes_float64": 29120
+        }
+      }
+    },
+    "3301": {
+      "static_route": "T",
+      "head_family": "token-conditioned",
+      "widths": {
+        "100": {
+          "selected_index": 5,
+          "ridge": 0.01,
+          "margin": 0.02,
+          "candidate_count": 9,
+          "coefficient_scalar_count": 4040,
+          "coefficient_bytes_float64": 32320
+        },
+        "90": {
+          "selected_index": 2,
+          "ridge": 0.0001,
+          "margin": 0.02,
+          "candidate_count": 9,
+          "coefficient_scalar_count": 3640,
+          "coefficient_bytes_float64": 29120
+        }
+      }
+    }
+  },
+  "actual_rollouts": {
+    "1103": {
+      "dynamic": {
+        "count": 360,
+        "min_macs": 5992,
+        "max_macs": 14220,
+        "mean_macs": 8918.433333333332,
+        "controller_macs_total": 95500,
+        "route_counts": {
+          "I": 24,
+          "IT": 48,
+          "STOP": 125,
+          "T": 163
+        },
+        "hard_budget": 18000,
+        "all_traces_verified": true
+      },
+      "static": {
+        "count": 360,
+        "min_macs": 8992,
+        "max_macs": 8992,
+        "mean_macs": 8992.0,
+        "controller_macs_total": 0,
+        "route_counts": {
+          "T": 360
+        },
+        "hard_budget": 18000,
+        "all_traces_verified": true
+      }
+    },
+    "2207": {
+      "dynamic": {
+        "count": 360,
+        "min_macs": 5992,
+        "max_macs": 14220,
+        "mean_macs": 9486.633333333333,
+        "controller_macs_total": 97300,
+        "route_counts": {
+          "I": 31,
+          "IT": 74,
+          "STOP": 107,
+          "T": 147,
+          "TI": 1
+        },
+        "hard_budget": 18000,
+        "all_traces_verified": true
+      },
+      "static": {
+        "count": 360,
+        "min_macs": 8992,
+        "max_macs": 8992,
+        "mean_macs": 8992.0,
+        "controller_macs_total": 0,
+        "route_counts": {
+          "T": 360
+        },
+        "hard_budget": 18000,
+        "all_traces_verified": true
+      }
+    },
+    "3301": {
+      "dynamic": {
+        "count": 360,
+        "min_macs": 5992,
+        "max_macs": 14220,
+        "mean_macs": 8804.155555555555,
+        "controller_macs_total": 95000,
+        "route_counts": {
+          "I": 24,
+          "IT": 43,
+          "STOP": 130,
+          "T": 163
+        },
+        "hard_budget": 18000,
+        "all_traces_verified": true
+      },
+      "static": {
+        "count": 360,
+        "min_macs": 8992,
+        "max_macs": 8992,
+        "mean_macs": 8992.0,
+        "controller_macs_total": 0,
+        "route_counts": {
+          "T": 360
+        },
+        "hard_budget": 18000,
+        "all_traces_verified": true
+      }
+    }
+  },
+  "scope": "Same previously used digits corpus; fixed generators; analytic expected scores and separate real selected-path samples. No held-out novelty claim.",
+  "seal_scope": "Exact sealed bytes and executed source call order checked; external timestamp or public preregistration chronology is not inferred from this seal."
+}
