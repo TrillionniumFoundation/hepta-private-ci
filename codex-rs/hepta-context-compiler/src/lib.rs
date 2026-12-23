@@ -17,6 +17,7 @@ mod artifact_tokenizer;
 mod candidate_bound;
 #[cfg(feature = "hia-native")]
 mod context_v1_selection_native;
+mod generation_tokenizer;
 mod provider_request;
 mod requirements;
 mod v2;
@@ -27,6 +28,10 @@ pub use artifact_tokenizer::ExactTokenizerArtifactV1;
 pub use candidate_bound::CandidateBoundContextCompilationReceipt;
 pub use candidate_bound::compile_candidate_bound;
 pub use candidate_bound::compile_candidate_bound_with_requirements;
+pub use generation_tokenizer::GenerationTokenizerArtifactRuntimeV1;
+pub use generation_tokenizer::GenerationTokenizerArtifactV1;
+pub use generation_tokenizer::GenerationTokenizerAttemptReadinessV1;
+pub use generation_tokenizer::GenerationTokenizerSelectionV1;
 pub use provider_request::CanonicalContextSegmentKindV2;
 pub use provider_request::CanonicalContextSegmentV2;
 pub use provider_request::CanonicalSerializedContextV2;
