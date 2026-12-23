@@ -30,10 +30,15 @@ pub(super) struct Factory {
 }
 
 impl ObjectiveMemoryInputSourceFactoryV1 for Factory {
-    fn source_for_turn(&self, thread: &str, turn: &str)
-        -> Result<Arc<dyn EphemeralModelInputContributor>, ModelProviderPolicyError>
-    {
-        self.scopes.lock().expect("Core-allocated scopes").push((thread.to_owned(), turn.to_owned()));
+    fn source_for_turn(
+        &self,
+        thread: &str,
+        turn: &str,
+    ) -> Result<Arc<dyn EphemeralModelInputContributor>, ModelProviderPolicyError> {
+        self.scopes
+            .lock()
+            .expect("Core-allocated scopes")
+            .push((thread.to_owned(), turn.to_owned()));
         Ok(self.source.clone())
     }
 }
@@ -45,7 +50,10 @@ pub(super) struct StartGate {
 
 impl StartGate {
     pub(super) fn new() -> Arc<Self> {
-        Arc::new(Self { entered: Semaphore::new(0), release: Semaphore::new(0) })
+        Arc::new(Self {
+            entered: Semaphore::new(0),
+            release: Semaphore::new(0),
+        })
     }
 }
 
@@ -53,7 +61,11 @@ impl TurnLifecycleContributor for StartGate {
     fn on_turn_start<'a>(&'a self, _input: TurnStartInput<'a>) -> ExtensionFuture<'a, ()> {
         Box::pin(async move {
             self.entered.add_permits(1);
-            self.release.acquire().await.expect("qualification lifecycle release").forget();
+            self.release
+                .acquire()
+                .await
+                .expect("qualification lifecycle release")
+                .forget();
         })
     }
 }
@@ -72,25 +84,45 @@ impl Harness {
         let server = start_mock_server().await;
         let policy = ProviderPolicyState::new(/*active*/ true, TestDecision::Allow);
         let source = ObservedInput::new(policy.clone(), /*reject_body*/ false);
-        let owner = Arc::new(ObjectiveMemoryInputOwnerV1::new(capacity).expect("bounded original owner"));
-        let factory = Arc::new(Factory { source: source.clone(), scopes: Mutex::new(Vec::new()) });
+        let owner =
+            Arc::new(ObjectiveMemoryInputOwnerV1::new(capacity).expect("bounded original owner"));
+        let factory = Arc::new(Factory {
+            source: source.clone(),
+            scopes: Mutex::new(Vec::new()),
+        });
         let mut registry = ExtensionRegistryBuilder::<Config>::new();
         registry.model_provider_policy_contributor(test_provider_policy(policy.clone()));
         registry.ephemeral_model_input_contributor(Arc::new(owner.host()));
         registry.turn_lifecycle_contributor(Arc::new(owner.host()));
-        if let Some(gate) = gate { registry.turn_lifecycle_contributor(gate); }
-        let test = test_codex().with_config(|config| {
-            config.model_provider.supports_websockets = true;
-            config.model_provider.request_max_retries = Some(0);
-            config.model_provider.stream_max_retries = Some(0);
-        }).with_extensions(Arc::new(registry.build())).build_with_auto_env(&server).await?;
-        Ok(Self { server, test, policy, source, owner, factory })
+        if let Some(gate) = gate {
+            registry.turn_lifecycle_contributor(gate);
+        }
+        let test = test_codex()
+            .with_config(|config| {
+                config.model_provider.supports_websockets = true;
+                config.model_provider.request_max_retries = Some(0);
+                config.model_provider.stream_max_retries = Some(0);
+            })
+            .with_extensions(Arc::new(registry.build()))
+            .build_with_auto_env(&server)
+            .await?;
+        Ok(Self {
+            server,
+            test,
+            policy,
+            source,
+            owner,
+            factory,
+        })
     }
 }
 
 pub(super) fn request(client_id: &str, text: &str) -> TurnInputRequest {
     TurnInputRequest::new(TurnInput::UserInput {
-        content: vec![UserInput::Text { text: text.to_owned(), text_elements: Vec::new() }],
+        content: vec![UserInput::Text {
+            text: text.to_owned(),
+            text_elements: Vec::new(),
+        }],
         client_id: Some(client_id.to_owned()),
     })
 }

@@ -695,7 +695,9 @@ pub(super) async fn submission_loop(
                         Box::pin(turn_input::handle(&sess, *request, mode, sub.id.clone())).await;
                     let result = result.and_then(|submission| {
                         crate::model_provider_policy::observe_objective_memory_routing(
-                            &sess, &sub.id, &submission,
+                            &sess,
+                            &sub.id,
+                            &submission,
                         )?;
                         Ok(submission)
                     });

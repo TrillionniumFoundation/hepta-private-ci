@@ -224,11 +224,18 @@ impl EphemeralModelInputProposal {
     /// Preserve the proposal's own gates while adding a host-owned scope fence.
     pub(super) fn map_required_attempt_gates(
         mut self,
-        guard: impl FnOnce(Box<dyn EphemeralModelInputFinalUseGuard>) -> Box<dyn EphemeralModelInputFinalUseGuard>,
-        observer: impl FnOnce(Arc<dyn EncodedRequestBodyObserver>) -> Arc<dyn EncodedRequestBodyObserver>,
+        guard: impl FnOnce(
+            Box<dyn EphemeralModelInputFinalUseGuard>,
+        ) -> Box<dyn EphemeralModelInputFinalUseGuard>,
+        observer: impl FnOnce(
+            Arc<dyn EncodedRequestBodyObserver>,
+        ) -> Arc<dyn EncodedRequestBodyObserver>,
     ) -> Result<Self, ModelProviderPolicyError> {
         let required_guard = self.final_use_guard.take().ok_or_else(invalid_proposal)?;
-        let required_observer = self.encoded_body_observer.take().ok_or_else(invalid_proposal)?;
+        let required_observer = self
+            .encoded_body_observer
+            .take()
+            .ok_or_else(invalid_proposal)?;
         self.final_use_guard = Some(guard(required_guard));
         self.encoded_body_observer = Some(observer(required_observer));
         Ok(self)
@@ -242,7 +249,11 @@ impl EphemeralModelInputProposal {
         Option<Box<dyn EphemeralModelInputFinalUseGuard>>,
         Option<Arc<dyn EncodedRequestBodyObserver>>,
     ) {
-        (self.content, self.final_use_guard, self.encoded_body_observer)
+        (
+            self.content,
+            self.final_use_guard,
+            self.encoded_body_observer,
+        )
     }
 
     /// Consumes the one-shot proposal and releases raw content plus its final-use fence to Core.
@@ -272,7 +283,9 @@ pub trait EphemeralModelInputContributor: Send + Sync {
     /// Explicit identity of an installed Objective Memory route. This weak
     /// capability lets Core bind an owner-backed submission to the same host;
     /// it grants no source or provider authority and defaults to absent.
-    fn objective_memory_input_host(&self) -> Option<ObjectiveMemoryInputHostV1> { None }
+    fn objective_memory_input_host(&self) -> Option<ObjectiveMemoryInputHostV1> {
+        None
+    }
 
     fn is_active(&self, _thread_store: &ExtensionData, _turn_store: &ExtensionData) -> bool {
         true
