@@ -1,0 +1,42 @@
+{
+  "schema": "pft.hia.closed-loop-q32.original-terminal-extract.v1",
+  "original_science_commit": "09d01ad6464d1ea65aadff68b95440113851c487",
+  "source_file": "run/RESULTS.json",
+  "source_sha256": "b294515a77da32f45fe2621fa654833c761e1f806d57aba9e1e3ae83c59cb486",
+  "original_run_exit_code": 0,
+  "original_wrapper_exit_code": 1,
+  "wrapper_failure": "Final independent JSON serialization rejected numpy.bool_; original partial report remains invalid JSON.",
+  "terminal": {
+    "independent_f64": {
+      "fresh_full_gradient_norm": 1.0592538939853122e-11,
+      "gradient_rows": 384,
+      "objective": 1.9974742020073657,
+      "scope": "Fresh ordinary-F64 legacy p-target field norm/gap. If stored anchor mass differs from one, this is not the exact derivative of the literal saved KL. A true-gradient bound additionally requires the recorded mass defect and still-unknown exp/BLAS errors.",
+      "stationarity_gap_diagnostic": 5.610094059615234e-23
+    },
+    "native_q32": {
+      "fresh_full_gradient_norm": 2.5114060801908587e-9,
+      "gradient_rows": 384,
+      "objective": 1.997474202007366,
+      "scope": "Fresh ordinary-F64 legacy p-target field norm/gap. If stored anchor mass differs from one, this is not the exact derivative of the literal saved KL. A true-gradient bound additionally requires the recorded mass defect and still-unknown exp/BLAS errors.",
+      "stationarity_gap_diagnostic": 3.153580249809807e-18
+    }
+  },
+  "counters": {
+    "automatic_retries": 0,
+    "bigint_checks": 2304,
+    "completed_native_rounds": 24,
+    "f64_reference_gradient_calls": 24,
+    "f64_reference_rows": 9216,
+    "model_backward_calls": 0,
+    "model_forward_calls": 0,
+    "native_calls": 2304,
+    "owner_accepted_gradient_calls": 48,
+    "owner_anchor_rows": 3072,
+    "owner_process_starts": 2,
+    "owner_training_rows": 6144,
+    "terminal_gradient_calls": 2,
+    "terminal_gradient_rows": 768,
+    "torch_module_calls": 0
+  }
+}
