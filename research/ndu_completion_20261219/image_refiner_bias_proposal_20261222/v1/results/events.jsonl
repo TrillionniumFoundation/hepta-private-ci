@@ -1,0 +1,9 @@
+{"clock": 1581706.874194966, "event": "owner_prepared", "initial_waitid": "ECHILD", "namespace": {"pid": "pid:[4026531836]", "pid_for_children": "pid:[4026531836]"}, "pid_from_getpid": 793963, "sigchld_flags": 0, "subreaper": true}
+{"clock": 1581706.88259886, "event": "leader_created", "pid_coordinate_source": "OS child-creation result in this owner's PID namespace", "pid_from_popen": 793968}
+{"clock": 1581923.846430532, "event": "leader_observed_unreaped", "info": {"si_code": 1, "si_pid": 793968, "si_signo": 17, "si_status": 0, "si_uid": 1000}, "polls": 21502, "timed_out": false}
+{"clock": 1581923.847733877, "event": "group_signal_precondition", "group_from_getpgid": 793968, "info": {"si_code": 1, "si_pid": 793968, "si_signo": 17, "si_status": 0, "si_uid": 1000}, "leader_pid_from_popen": 793968, "leader_unreaped": true, "namespace": {"pid": "pid:[4026531836]", "pid_for_children": "pid:[4026531836]"}, "session_from_getsid": 793968}
+{"clock": 1581923.848747601, "event": "group_signal_attempt", "pgid": 793968, "signal": "SIGKILL"}
+{"clock": 1581923.850102543, "event": "group_signal_result", "result": "syscall_success"}
+{"clock": 1581923.851161632, "event": "leader_reaped", "exit_code": 0}
+{"clock": 1581923.852153886, "complete": true, "event": "adopted_final", "final_waitid": "ECHILD", "live_polls": 0, "observed": []}
+{"actual_child_exit": 0, "clock": 1581934.162926715, "event": "collector_finishing"}
