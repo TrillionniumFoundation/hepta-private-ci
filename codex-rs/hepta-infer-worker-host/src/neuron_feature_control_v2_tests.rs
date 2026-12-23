@@ -369,3 +369,6 @@ mod failure;
 
 #[path = "neuron_feature_sequence_integration_tests.rs"]
 mod sequence_integration;
+
+#[path = "neuron_feature_control_v2_execution_tests.rs"]
+mod execution;

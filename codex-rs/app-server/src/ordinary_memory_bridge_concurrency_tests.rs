@@ -5,6 +5,7 @@ use codex_hepta_memory::CognitiveStore;
 use codex_hepta_memory::ProductionAuthorityLease;
 use codex_hepta_memory::ProductionAuthorityVerifier;
 use codex_hepta_memory::ProductionDurableWriter;
+use pretty_assertions::assert_eq;
 use std::future::Future;
 use std::pin::Pin;
 use std::sync::Mutex as StdMutex;

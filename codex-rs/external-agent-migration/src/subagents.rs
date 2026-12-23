@@ -317,3 +317,7 @@ impl FrontmatterValue {
 #[cfg(test)]
 #[path = "subagents_safe_yaml_tests.rs"]
 mod safe_yaml_parser_migration_tests;
+
+#[cfg(test)]
+#[path = "subagents_tests.rs"]
+mod normalized_metadata_regression_tests;

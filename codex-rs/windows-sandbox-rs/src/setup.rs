@@ -31,6 +31,7 @@ use crate::setup_error::failure;
 use crate::setup_error::read_setup_error_report;
 use crate::setup_mutex::acquire_named_mutex;
 use crate::ssh_config_dependencies::ssh_config_dependency_paths;
+use anyhow::Context;
 use anyhow::Result;
 use anyhow::anyhow;
 use base64::Engine;

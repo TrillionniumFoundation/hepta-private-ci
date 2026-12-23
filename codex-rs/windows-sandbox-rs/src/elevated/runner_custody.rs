@@ -1,4 +1,4 @@
-use crate::token::fresh_managed_base::FreshManagedRunnerBase;
+use crate::token::fresh_managed_base::ManagedRunnerPreparation;
 use codex_utils_pty::ProcessCleanupCustody;
 use codex_utils_pty::ProcessCleanupObservation;
 use std::collections::BTreeMap;
@@ -58,11 +58,11 @@ struct CleanupFacts {
 }
 
 /// A keepalive has no query, mutation, launch or qualification operation.
-/// Production retains only the same typed managed-base owner; tests can retain
-/// a native File to exercise lifetime independently of managed account setup.
+/// Production retains the same typed preparation before capture and afterwards;
+/// tests can retain native Files without constructing managed account authority.
 pub(super) trait RunnerResourceKeepalive: Send + Sync {}
 
-impl RunnerResourceKeepalive for Mutex<FreshManagedRunnerBase> {}
+impl RunnerResourceKeepalive for Mutex<ManagedRunnerPreparation> {}
 
 #[cfg(test)]
 impl RunnerResourceKeepalive for std::fs::File {}

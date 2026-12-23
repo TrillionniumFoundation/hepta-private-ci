@@ -408,7 +408,11 @@ impl CognitiveStore {
             ));
         }
         let current = self
-            .read_shared_experience(&receipt.consumer, &receipt.policy_id, &receipt.purpose)
+            .read_shared_experience_pinned(
+                &receipt.consumer,
+                &receipt.purpose,
+                &receipt.readback()?,
+            )
             .await?;
         if current != *receipt {
             return Err(CognitiveStoreError::Conflict(

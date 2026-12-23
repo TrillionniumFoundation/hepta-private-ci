@@ -3,6 +3,7 @@ use super::custody::RunnerAdmission;
 use super::custody::RunnerCustody;
 use super::custody::RunnerResourceKeepalive;
 use crate::token::fresh_managed_base::FreshManagedRunnerBase;
+use crate::token::fresh_managed_base::ManagedRunnerPreparation;
 use anyhow::Context;
 use anyhow::Result;
 use anyhow::bail;
@@ -24,6 +25,7 @@ pub(crate) struct RunnerProcessOwner {
     abort_attempted: bool,
     custody: Option<Arc<RunnerCustody>>,
     failed: bool,
+    managed_preparation: Option<Arc<Mutex<ManagedRunnerPreparation>>>,
     managed_base: Option<Arc<Mutex<FreshManagedRunnerBase>>>,
     capture_control: Option<super::capture_control::CaptureControl>,
 }
@@ -36,6 +38,7 @@ impl RunnerProcessOwner {
             abort_attempted: false,
             custody: None,
             failed: false,
+            managed_preparation: None,
             managed_base: None,
             capture_control: None,
         }
@@ -49,34 +52,62 @@ impl RunnerProcessOwner {
             abort_attempted: false,
             custody: Some(custody),
             failed: false,
+            managed_preparation: None,
             managed_base: None,
             capture_control: None,
         }
     }
 
-    /// Retain the original query-only witness with the exact process cleanup owner.
+    /// Retain source custody before native queries can fail or unwind.
+    /// A pending preparation is not a successfully captured witness.
+    pub(crate) fn retain_managed_preparation(
+        &mut self,
+        preparation: Arc<Mutex<ManagedRunnerPreparation>>,
+    ) -> Result<()> {
+        anyhow::ensure!(
+            !self.failed && self.managed_preparation.is_none() && self.managed_base.is_none(),
+            "managed runner preparation was already retained or refused"
+        );
+        let custody = self
+            .custody
+            .as_ref()
+            .context("runner managed resource has no native cleanup custody")?;
+        self.managed_preparation = Some(Arc::clone(&preparation));
+        let resource = preparation as Arc<dyn RunnerResourceKeepalive>;
+        let result = custody.retain_managed_resource(resource);
+        self.failed |= result.is_err();
+        self.publish_custody();
+        result.map_err(anyhow::Error::from)
+    }
+
+    /// Accept only the witness borrowing the already retained original resources.
     /// This does not qualify a sandbox or extend any observation deadline.
     pub(crate) fn retain_managed_base(
         &mut self,
         managed_base: FreshManagedRunnerBase,
     ) -> Result<()> {
         anyhow::ensure!(
-            self.managed_base.is_none(),
-            "managed runner witness was already retained"
+            !self.failed && self.managed_base.is_none(),
+            "managed runner witness was already retained or refused"
         );
-        let managed_base = Arc::new(Mutex::new(managed_base));
-        let resource = Arc::clone(&managed_base) as Arc<dyn RunnerResourceKeepalive>;
-        self.custody
+        let preparation = self
+            .managed_preparation
             .as_ref()
-            .context("runner managed resource has no native cleanup custody")?
-            .retain_managed_resource(resource)?;
-        self.managed_base = Some(managed_base);
+            .context("runner managed preparation was not retained")?;
+        anyhow::ensure!(
+            managed_base.retains_preparation(preparation),
+            "managed runner witness belongs to another preparation"
+        );
+        self.managed_base = Some(Arc::new(Mutex::new(managed_base)));
         Ok(())
     }
 
     pub(crate) fn require_managed_base_retained(&self) -> Result<()> {
         anyhow::ensure!(
-            self.managed_base.is_some() && self.custody.is_some(),
+            !self.failed
+                && self.managed_base.is_some()
+                && self.managed_preparation.is_some()
+                && self.custody.is_some(),
             "runner managed resource was not retained"
         );
         Ok(())
@@ -278,3 +309,7 @@ mod capture_cancellation_tests;
 #[cfg(test)]
 #[path = "runner_resource_custody_tests.rs"]
 mod resource_custody_tests;
+
+#[cfg(test)]
+#[path = "runner_capture_staging_tests.rs"]
+mod capture_staging_tests;

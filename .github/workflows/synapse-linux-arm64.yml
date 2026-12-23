@@ -180,6 +180,40 @@ jobs:
               --docker-socket /var/run/docker.sock
           fi
 
+      - name: Collect bounded nonsecret native ARM64 probe metadata
+        if: always() && steps.inputs.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          BOUND_PYTHON: ${{ steps.inputs.outputs.python }}
+        run: >-
+          "$BOUND_PYTHON" -I scripts/ndu_synapse_probe_metadata.py
+          --input-root "$EVIDENCE_ROOT/native/preparation/tool-probe"
+          --output "$EVIDENCE_ROOT/probe-metadata.json"
+
+      - name: Retain bounded native ARM64 probe metadata separately
+        if: always() && steps.inputs.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: synapse-linux-arm64-probe-metadata-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.EVIDENCE_ROOT }}/probe-metadata.json
+          if-no-files-found: warn
+          retention-days: 21
+
+      # Keep original probe streams and compact receipts alongside the full archive.
+      - name: Retain exact native ARM64 tool probe command diagnostics separately
+        if: always() && steps.inputs.outcome == 'success'
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: synapse-linux-arm64-probe-trace-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.EVIDENCE_ROOT }}/native/preparation/controller-commands/*-start-native-tool-probe.stdout
+            ${{ env.EVIDENCE_ROOT }}/native/preparation/controller-commands/*-start-native-tool-probe.stderr
+            ${{ env.EVIDENCE_ROOT }}/native/preparation/controller-commands/*-END.json
+          if-no-files-found: warn
+          retention-days: 21
+
       - name: Summarize native Synapse phase without raw evidence
         if: always()
         continue-on-error: true

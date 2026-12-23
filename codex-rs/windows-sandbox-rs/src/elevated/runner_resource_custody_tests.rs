@@ -62,16 +62,18 @@ fn retained_file(path: &Path) -> Result<Arc<File>> {
     Ok(Arc::new(file))
 }
 
-fn assert_write_blocked(path: &Path) {
+fn assert_write_blocked(path: &Path) -> Result<()> {
     let error = OpenOptions::new()
         .write(true)
         .open(path)
-        .expect_err("the original keepalive must still deny another writer");
+        .err()
+        .context("the original keepalive must still deny another writer")?;
     assert_eq!(error.raw_os_error(), Some(ERROR_SHARING_VIOLATION as i32));
     assert_eq!(
-        std::fs::read(path).expect("read sharing remains allowed"),
+        std::fs::read(path).context("read sharing remains allowed")?,
         b"retained resource"
     );
+    Ok(())
 }
 
 fn assert_write_available(path: &Path) -> Result<()> {
@@ -128,7 +130,7 @@ fn unknown_cleanup_keeps_resources_after_owner_drop_until_same_handle_exit() -> 
     drop(original);
     assert!(weak_resource.upgrade().is_some());
     assert!(registry.reserve().is_err());
-    assert_write_blocked(&path);
+    assert_write_blocked(&path)?;
     let mut pending = registry.reconcile()?;
     assert_eq!(pending.len(), 1);
     let pending = pending.pop().context("pending cleanup")?;
@@ -137,7 +139,7 @@ fn unknown_cleanup_keeps_resources_after_owner_drop_until_same_handle_exit() -> 
         pending.observation?,
         ProcessCleanupObservation::NoTerminalObservation
     );
-    assert_write_blocked(&path);
+    assert_write_blocked(&path)?;
 
     release_fixture(&mut child)?;
     let mut completed = registry.reconcile()?;
@@ -188,7 +190,7 @@ fn unarmed_startup_failure_keeps_resources_until_native_reconciliation() -> Resu
     drop(owner);
     assert_eq!(registry.retained_count(), 1);
     assert!(registry.reserve().is_err());
-    assert_write_blocked(&path);
+    assert_write_blocked(&path)?;
     release_fixture(&mut child)?;
     let mut completed = registry.reconcile()?;
     assert_eq!(completed.len(), 1);
@@ -219,7 +221,7 @@ fn owner_confirmed_exit_releases_custody_resources_without_session_teardown() ->
     owner.arm_timeout(Some(5_000))?;
     let custody = Arc::clone(owner.custody.as_ref().context("native custody")?);
     custody.retain_managed_resource(retained_file(&path)?)?;
-    assert_write_blocked(&path);
+    assert_write_blocked(&path)?;
     release_fixture(&mut child)?;
     owner.wait_for_exit(/*expected_exit_code*/ 23, || false)?;
     assert!(!owner.failed);
@@ -260,7 +262,7 @@ fn failed_native_observation_keeps_resources_and_refuses_admission() -> Result<(
     assert!(pending.cleanup_observation_lost);
     assert!(pending.observation.is_err());
     assert_eq!(registry.retained_count(), 1);
-    assert_write_blocked(&path);
+    assert_write_blocked(&path)?;
     // Fixture teardown owns the real child separately and has already waited
     // for it. Production still has no terminal proof and does not clear custody.
     drop(custody);
@@ -287,7 +289,7 @@ fn replacement_resource_cannot_discard_the_original_retained_file() -> Result<()
         .retain_managed_resource(retained_file(&replacement_path)?)
         .expect_err("a second keepalive cannot replace the original");
     assert_eq!(error.kind(), std::io::ErrorKind::AlreadyExists);
-    assert_write_blocked(&first_path);
+    assert_write_blocked(&first_path)?;
     assert_write_available(&replacement_path)?;
     release_fixture(&mut child)?;
     owner.wait_for_exit(/*expected_exit_code*/ 23, || false)?;

@@ -407,6 +407,7 @@ mod pq_final_use;
 #[cfg(unix)]
 mod private_directory_fd;
 mod production_writer_host;
+mod prompt_optimizer_product;
 mod prompt_runtime;
 #[cfg(target_os = "linux")]
 mod protected_file;
@@ -942,6 +943,14 @@ pub use production_writer_host::AgentdFinalUseGrantProvider;
 pub use production_writer_host::AgentdProductionOperationRuntimeConfig;
 pub use production_writer_host::AgentdProductionWriterHost;
 pub use production_writer_host::AgentdProtectedCheckpointInputs;
+pub use prompt_optimizer_product::AgentdPromptOptimizationRequestV2;
+pub use prompt_optimizer_product::AgentdPromptProductDispositionV2;
+pub use prompt_optimizer_product::AgentdPromptProductErrorV2;
+pub use prompt_optimizer_product::AgentdPromptProductReceiptV2;
+pub use prompt_optimizer_product::AgentdPromptProductTarget;
+pub use prompt_optimizer_product::append_prompt_terminal_to_learning_v2;
+pub use prompt_optimizer_product::optimize_compile_and_stage_prompt_v2;
+pub use prompt_optimizer_product::prompt_verified_compilation_id_v2;
 pub use prompt_runtime::AgentdPromptPipelineError;
 pub use prompt_runtime::AgentdPromptPipelineOwner;
 pub use prompt_runtime::AgentdPromptRuntimeError;

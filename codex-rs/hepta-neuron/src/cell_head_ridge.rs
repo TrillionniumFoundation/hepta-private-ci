@@ -25,8 +25,19 @@ pub use targets::CellHeadActionOnlyFitV1;
 pub(crate) use targets::TargetChannels;
 pub use targets::fit_cell_head_action_only_ridge;
 
+#[path = "cell_head_dual.rs"]
+mod dual;
 #[path = "cell_head_ridge_statistics.rs"]
 mod statistics;
+pub use dual::CELL_HEAD_ACTION_ONLY_DUAL_DATASET_V1;
+pub use dual::CELL_HEAD_ACTION_ONLY_DUAL_PROFILE_V1;
+pub use dual::CellHeadActionOnlyDualBudgetV1;
+pub use dual::CellHeadActionOnlyDualCostV1;
+pub use dual::CellHeadActionOnlyDualFitV1;
+pub use dual::CellHeadActionOnlyDualPlanV1;
+pub use dual::CellHeadActionOnlyDualReceiptV1;
+pub use dual::CellHeadDualGapThresholdV1;
+pub use dual::fit_cell_head_action_only_dual;
 pub use statistics::CELL_HEAD_ACTION_ONLY_CERTIFICATE_PROFILE_V1;
 pub use statistics::CELL_HEAD_ACTION_ONLY_SOURCE_SET_PROFILE_V1;
 pub use statistics::CELL_HEAD_ACTION_ONLY_STATISTICS_PROFILE_V1;
@@ -42,6 +53,8 @@ pub use statistics::CellHeadActionOnlyStatisticsV1;
 pub use statistics::CellHeadRidgeCertificateV1;
 pub use statistics::CellHeadRidgeGapUpperBoundV1;
 pub use statistics::CellHeadRidgeStatisticsV1;
+pub(crate) use statistics::HistoricalDualRow;
+pub(crate) use statistics::verify_dual_history;
 
 pub const CELL_HEAD_RIDGE_PROFILE_V1: &str = "cell-head-affine-ridge-native-f64-q24-v1";
 const Q24: f64 = 16_777_216.0;

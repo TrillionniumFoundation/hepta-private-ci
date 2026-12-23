@@ -83,14 +83,11 @@ impl PhaseLatencyHistogramV1 {
         if observations == 0 {
             return 0;
         }
-        let rank = observations
-            .saturating_mul(percentile)
-            .saturating_add(/*rhs*/ 99)
-            / 100;
+        let rank = (u128::from(observations) * u128::from(percentile)).div_ceil(/*rhs*/ 100);
         let mut reached = 0_u64;
         for (index, bucket) in self.buckets.iter().enumerate() {
             reached = reached.saturating_add(bucket.load(Ordering::Relaxed));
-            if reached >= rank {
+            if u128::from(reached) >= rank {
                 return bucket_upper_bound(index);
             }
         }

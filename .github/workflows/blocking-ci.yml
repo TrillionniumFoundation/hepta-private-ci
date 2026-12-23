@@ -34,6 +34,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 1
+          fetch-tags: false
           persist-credentials: false
 
       - name: Fetch exact base snapshot for dependency selection
@@ -52,7 +53,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies scripts.test_hepta_ci_history
+          test "$(git --no-replace-objects rev-parse HEAD)" = "$HEAD_SHA"
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            git --no-replace-objects cat-file -e "${BASE_SHA}^{commit}"
+          fi
+          python3 -m unittest -v scripts.tests.test_hepta_ci_scope scripts.tests.test_hepta_ci_dependencies scripts.test_hepta_ci_history scripts.tests.test_hepta_ci_shallow_snapshots
           python3 -m unittest -v scripts.test_hepta_readiness_semantics
           python3 .github/scripts/test_hepta_blocking_ci_fanin.py
           python3 .github/scripts/test_hepta_runner_disk.py

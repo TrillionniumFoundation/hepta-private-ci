@@ -51,6 +51,73 @@ pub struct CellActionHeadBindingV1 {
 }
 
 impl CellActionHeadBindingV1 {
+    /// Explicit numerical profile. It makes no sparse-checkpoint/source-owner
+    /// assertion and cannot be used by the legacy sparse input request port.
+    pub const NUMERICAL_INPUT_RECIPE_V1: &'static str =
+        "owner-produced-shared-feature-batch-q24-v1";
+
+    /// Bind the actual parent and declared action meaning for numerical inputs.
+    /// A private SharedFeatureBatch and separate current source/model authority
+    /// are still required at execution/training; this is not either capability.
+    pub fn for_numerical_shared_features(
+        spec: CellActionHeadSpecV1,
+        parent: &CellHeadArtifactV1,
+    ) -> Result<Self, CellActionHeadErrorV1> {
+        let bytes = parent.to_bytes().map_err(CellActionHeadErrorV1::Artifact)?;
+        if Digest32::of_bytes(&bytes) != spec.artifact_digest {
+            return Err(CellActionHeadErrorV1::Binding);
+        }
+        let mut binding = Self::for_head(spec, parent.head(), parent.head().generation())?;
+        binding.binding_digest = binding.digest_for_recipe(Self::NUMERICAL_INPUT_RECIPE_V1)?;
+        Ok(binding)
+    }
+
+    /// Identify the unique complete canonical domain, not just a caller label.
+    /// Consumers must compare this with their expected recipe; accepting either
+    /// domain is not proof that an input came from the expected producer.
+    pub fn input_recipe(&self) -> Result<&'static str, CellActionHeadErrorV1> {
+        validate_spec(&self.spec)?;
+        let legacy =
+            self.binding_digest == self.digest_for_recipe(CELL_ACTION_HEAD_INPUT_RECIPE_V1)?;
+        let numerical =
+            self.binding_digest == self.digest_for_recipe(Self::NUMERICAL_INPUT_RECIPE_V1)?;
+        match (legacy, numerical) {
+            (true, false) => Ok(CELL_ACTION_HEAD_INPUT_RECIPE_V1),
+            (false, true) => Ok(Self::NUMERICAL_INPUT_RECIPE_V1),
+            _ => Err(CellActionHeadErrorV1::Binding),
+        }
+    }
+
+    fn digest_for_recipe(&self, recipe: &'static str) -> Result<Digest32, CellActionHeadErrorV1> {
+        let profile = if recipe == CELL_ACTION_HEAD_INPUT_RECIPE_V1 {
+            CELL_ACTION_HEAD_PROFILE_V1
+        } else if recipe == Self::NUMERICAL_INPUT_RECIPE_V1 {
+            "cell-action-head-numerical-shared-features-q24-v1"
+        } else {
+            return Err(CellActionHeadErrorV1::Binding);
+        };
+        let bytes = serde_json::to_vec(&(
+            profile,
+            recipe,
+            self.spec.artifact_digest.into_array(),
+            self.spec.source_profile_digest.into_array(),
+            self.spec.source_input_width,
+            self.spec
+                .candidate_ids
+                .iter()
+                .map(StableId::as_str)
+                .collect::<Vec<_>>(),
+            self.head_cell_id.as_str(),
+            self.head_generation.get(),
+            self.feature_generation.get(),
+            self.feature_space_digest.into_array(),
+            self.head_digest.into_array(),
+            self.feature_width,
+        ))
+        .map_err(|_| CellActionHeadErrorV1::Encoding)?;
+        Ok(Digest32::of_bytes(&bytes))
+    }
+
     /// Recheck public binding data against the actual immutable artifact.
     /// Consistency is not source authentication or an Encoder capability.
     pub(crate) fn validate_parent(
@@ -59,9 +126,13 @@ impl CellActionHeadBindingV1 {
     ) -> Result<(), CellActionHeadErrorV1> {
         validate_spec(&self.spec)?;
         let bytes = parent.to_bytes().map_err(CellActionHeadErrorV1::Artifact)?;
-        if Digest32::of_bytes(&bytes) != self.spec.artifact_digest
-            || *self != Self::for_head(self.spec.clone(), parent.head(), self.feature_generation)?
-        {
+        let recipe = self.input_recipe()?;
+        let expected = if recipe == CELL_ACTION_HEAD_INPUT_RECIPE_V1 {
+            Self::for_head(self.spec.clone(), parent.head(), self.feature_generation)?
+        } else {
+            Self::for_numerical_shared_features(self.spec.clone(), parent)?
+        };
+        if Digest32::of_bytes(&bytes) != self.spec.artifact_digest || *self != expected {
             return Err(CellActionHeadErrorV1::Binding);
         }
         Ok(())
@@ -147,6 +218,7 @@ impl CellActionHeadRequestV1 {
     ) -> Result<Digest32, CellActionHeadErrorV1> {
         if self.binding_digest.is_zero()
             || self.binding_digest != binding.binding_digest
+            || binding.input_recipe()? != CELL_ACTION_HEAD_INPUT_RECIPE_V1
             || self.source_profile_digest != binding.spec.source_profile_digest
             || self.source_evidence_digest.is_zero()
             || !(5..=256).contains(&self.input_q24.len())

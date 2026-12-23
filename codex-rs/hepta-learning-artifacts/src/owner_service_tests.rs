@@ -713,3 +713,10 @@ mod drain;
 #[cfg(target_os = "linux")]
 #[path = "owner_read_view_tests.rs"]
 mod original_read_view;
+
+#[cfg(unix)]
+#[path = "owner_service_crash_tests.rs"]
+mod process;
+
+#[path = "owner_observed_service_tests.rs"]
+mod observed;

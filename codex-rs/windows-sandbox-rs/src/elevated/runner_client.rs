@@ -18,6 +18,7 @@ use crate::runner_pipe::create_named_pipe;
 use crate::runner_pipe::find_runner_exe;
 use crate::runner_pipe::pipe_pair;
 use crate::token::fresh_managed_base::FreshManagedRunnerBase;
+use crate::token::fresh_managed_base::ManagedRunnerPreparation;
 use crate::token::fresh_managed_base::read_snapshot;
 use crate::winutil::quote_windows_arg;
 use crate::winutil::to_wide;
@@ -32,6 +33,8 @@ use std::os::windows::io::FromRawHandle;
 use std::os::windows::io::OwnedHandle;
 use std::path::Path;
 use std::ptr;
+use std::sync::Arc;
+use std::sync::Mutex;
 use std::sync::mpsc;
 use std::thread;
 use std::time::Duration;
@@ -121,13 +124,21 @@ pub(crate) struct RunnerTransport {
 /// Clone, serialization or handle export; readback confers no launch authority.
 pub(crate) struct OriginalManagedRunnerProcess {
     process: OwnedHandle,
-    token: OwnedHandle,
-    filesystem: UnqualifiedFilesystemPreparation,
+    token: Option<OwnedHandle>,
+    filesystem: Option<UnqualifiedFilesystemPreparation>,
 }
 
 impl OriginalManagedRunnerProcess {
     pub(crate) fn readback(&mut self) -> Result<[ManagedTokenSnapshot; 2]> {
-        self.filesystem.revalidate()?;
+        let filesystem = self
+            .filesystem
+            .as_mut()
+            .context("original managed filesystem observation was not retained")?;
+        let token = self
+            .token
+            .as_ref()
+            .context("original managed token was not retained")?;
+        filesystem.revalidate()?;
         anyhow::ensure!(
             unsafe {
                 WaitForSingleObject(
@@ -150,7 +161,7 @@ impl OriginalManagedRunnerProcess {
         );
         let current = unsafe { OwnedHandle::from_raw_handle(raw as _) };
         let result = [
-            read_snapshot(self.token.as_raw_handle() as HANDLE)?,
+            read_snapshot(token.as_raw_handle() as HANDLE)?,
             read_snapshot(current.as_raw_handle() as HANDLE)?,
         ];
         anyhow::ensure!(
@@ -162,7 +173,7 @@ impl OriginalManagedRunnerProcess {
             } == 258,
             "original managed process exited during readback"
         );
-        self.filesystem.revalidate()?;
+        filesystem.revalidate()?;
         Ok(result)
     }
 }
@@ -451,7 +462,9 @@ pub(crate) fn spawn_runner_transport(
         &spawn_request.cap_sids,
         spawn_request.network_proxy_restricting_sid.as_deref(),
     )?;
-    let managed_source = ManagedAccountSource::select(codex_home, sandbox_creds)?;
+    let preparation = Arc::new(Mutex::new(ManagedRunnerPreparation::new(
+        ManagedAccountSource::select(codex_home, sandbox_creds)?,
+    )));
     let (pipe_in_name, pipe_out_name) = pipe_pair();
     let (h_pipe_in, h_pipe_out) =
         create_runner_pipes(&pipe_in_name, &pipe_out_name, &sandbox_creds.username)?;
@@ -515,59 +528,69 @@ pub(crate) fn spawn_runner_transport(
     );
 
     let connect_result = (|| -> Result<()> {
-        // This is the sole constructor: actual returned PI, never caller PID/token/handle.
-        let mut process = 0;
-        anyhow::ensure!(
-            unsafe {
-                DuplicateHandle(
-                    GetCurrentProcess(),
-                    pi.hProcess,
-                    GetCurrentProcess(),
-                    &mut process,
-                    PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_SYNCHRONIZE,
-                    /*binherithandle*/ 0,
-                    /*dwoptions*/ 0,
-                )
-            } != 0
-        );
-        let process = unsafe { OwnedHandle::from_raw_handle(process as _) };
-        let mut token = 0;
-        anyhow::ensure!(
-            unsafe {
-                OpenProcessToken(
-                    process.as_raw_handle() as HANDLE,
-                    TOKEN_QUERY | TOKEN_DUPLICATE,
-                    &mut token,
-                )
-            } != 0,
-            "original managed token is unqueryable"
-        );
-        let token = unsafe { OwnedHandle::from_raw_handle(token as _) };
-        // Observe setup's actual grants with this original PI's held token.
-        // These parent-local query owners never cross the runner IPC boundary.
-        let filesystem = UnqualifiedFilesystemPreparation::observe_existing(
-            FilesystemPreparationRequest {
-                setup: crate::SandboxSetupRequest {
-                    permissions: &permissions,
-                    command_cwd: &spawn_request.cwd,
-                    env_map: &spawn_request.env,
-                    codex_home: &spawn_request.real_codex_home,
-                    proxy_enforced: spawn_request.network_proxy_restricting_sid.is_some(),
+        runner_process.retain_managed_preparation(Arc::clone(&preparation))?;
+        {
+            let mut retained = preparation
+                .lock()
+                .map_err(|_| anyhow::anyhow!("managed capture preparation poisoned"))?;
+            // This is the sole constructor: actual returned PI, never caller PID/token/handle.
+            let mut process = 0;
+            anyhow::ensure!(
+                unsafe {
+                    DuplicateHandle(
+                        GetCurrentProcess(),
+                        pi.hProcess,
+                        GetCurrentProcess(),
+                        &mut process,
+                        PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_SYNCHRONIZE,
+                        /*binherithandle*/ 0,
+                        /*dwoptions*/ 0,
+                    )
+                } != 0
+            );
+            retained.retain_birth(OriginalManagedRunnerProcess {
+                process: unsafe { OwnedHandle::from_raw_handle(process as _) },
+                token: None,
+                filesystem: None,
+            })?;
+            let birth = retained.birth_mut()?;
+            let mut token = 0;
+            anyhow::ensure!(
+                unsafe {
+                    OpenProcessToken(
+                        birth.process.as_raw_handle() as HANDLE,
+                        TOKEN_QUERY | TOKEN_DUPLICATE,
+                        &mut token,
+                    )
+                } != 0,
+                "original managed token is unqueryable"
+            );
+            birth.token = Some(unsafe { OwnedHandle::from_raw_handle(token as _) });
+            let token = birth
+                .token
+                .as_ref()
+                .context("original managed token was not retained")?;
+            // Observe setup's actual grants with this original PI's held token.
+            // These parent-local query owners never cross the runner IPC boundary.
+            birth.filesystem = Some(UnqualifiedFilesystemPreparation::observe_existing(
+                FilesystemPreparationRequest {
+                    setup: crate::SandboxSetupRequest {
+                        permissions: &permissions,
+                        command_cwd: &spawn_request.cwd,
+                        env_map: &spawn_request.env,
+                        codex_home: &spawn_request.real_codex_home,
+                        proxy_enforced: spawn_request.network_proxy_restricting_sid.is_some(),
+                    },
+                    root_resolution,
+                    filesystem_roles,
+                    role,
+                    transport_identities: &spawn_request.cap_sids,
+                    network_route: spawn_request.network_proxy_restricting_sid.as_deref(),
                 },
-                root_resolution,
-                filesystem_roles,
-                role,
-                transport_identities: &spawn_request.cap_sids,
-                network_route: spawn_request.network_proxy_restricting_sid.as_deref(),
-            },
-            token.as_handle(),
-        )?;
-        let birth = OriginalManagedRunnerProcess {
-            process,
-            token,
-            filesystem,
-        };
-        let managed_base = FreshManagedRunnerBase::capture(managed_source, birth)?;
+                token.as_handle(),
+            )?);
+        }
+        let managed_base = FreshManagedRunnerBase::capture(Arc::clone(&preparation))?;
         runner_process.retain_managed_base(managed_base)?;
         connect_pipe_with_timeout(
             h_pipe_in.as_raw_handle() as HANDLE,

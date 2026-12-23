@@ -1,0 +1,17 @@
+{
+  "schema": "hepta.training-stage-d-five-width.root-actual-fix-review.v1",
+  "decision": "ACCEPT_ORIGINAL_FINAL_FORMAT_ONLY",
+  "receipt_sha256": "91026bf17d9386eec6b2e736b152884da0d6bc99dc99b84b6848cbff2ba38d1d",
+  "source_diff_sha256": "214d9bc85a2c8a2ff3482910847a5ba50e3a1ba285738437d60282a2bf409e74",
+  "read_scope": "Full 6340-byte actual production source, full 5962-byte stderr, exact before/after replacement, actual retained test-source identity and original closures, complete receipt metadata and complete reconstructed map bytes SHA against independently recorded remote file_info.",
+  "semantic_reason": "For every u128 mantissa, divisor is the nonzero constant 2, so remainder equality to zero and is_multiple_of(2) are equivalent. Existing nonzero guard and canonical zero exponent check are unchanged; no arithmetic overflow, visibility, data layout, digest or error branch changes.",
+  "retained_clippy_diagnostics": "Two private-module method-reference suggestions produced E0603 and were reverted; actual test source remains a92d9896dd38c9b00afdb53033d534ebddc8fd473a07c949d7ad17c4ca193889 with both original closures. Recipe exit 0 is recorded without erasing diagnostic.",
+  "actual_changed_paths": [
+    "codex-rs/hepta-neuron/src/cell_head_dual_types.rs"
+  ],
+  "full_physical_map_sha256": "018916c14e757dd957040e17e2400daac648ef90030c0ffc82e1587b663e70ec",
+  "next_phase": "Frozen original final-format, same ready digest and previous receipt 91026bf17d9386eec6b2e736b152884da0d6bc99dc99b84b6848cbff2ba38d1d",
+  "tests_after_fix_or_final_format_authorized": false,
+  "old_failed_cycle_reclassified": false,
+  "new_project_execution_by_review": false
+}

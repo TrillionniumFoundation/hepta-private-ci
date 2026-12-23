@@ -804,3 +804,6 @@ mod full_restriction_candidate;
 
 #[path = "token_prepared_filesystem_mechanism_tests.rs"]
 mod prepared_filesystem_tests;
+
+#[path = "token_read_authority_tests.rs"]
+mod read_authority_probe;
