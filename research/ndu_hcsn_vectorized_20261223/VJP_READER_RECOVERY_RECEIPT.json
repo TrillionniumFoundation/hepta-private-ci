@@ -1,0 +1,40 @@
+{
+  "executed_on_scientific_arrays": false,
+  "first_original_archive_missing": true,
+  "four_fixes": [
+    "FD shape equality before inner product",
+    "Actual per-case real x equals frozen first 32 rows",
+    "Shared parameter sum checked with frozen same-trace allowance",
+    "Inverse permutation checked from actual reversed_raw arrays"
+  ],
+  "historical_unavailable_expected_hashes": {
+    "audit_vjp_artifact.py": "0e81b57b584a8b1f48b825a0dc46a141711e490a5d910f447761fb27e46842b8",
+    "audit_vjp_numeric.py": "27f67135e7696b5c9bd1e65c3225e6fdddc4fff89080979c4162dbdb3a484daf"
+  },
+  "new_source_identity": {
+    "audit_vjp_artifact.py": {
+      "bytes": 16943,
+      "lines": 248,
+      "sha256": "c985d63df9316586f2eeef9b0f5dfb7c7fb9bc4500b7188d2f5dea9cbd059330"
+    },
+    "audit_vjp_numeric.py": {
+      "bytes": 12042,
+      "lines": 221,
+      "sha256": "6a4187132438bbc2b01098fdffd287a7a68737f69f813bd24d637f21e9ddbc12"
+    }
+  },
+  "only_checks_performed": [
+    "AST parse",
+    "line count",
+    "SHA256"
+  ],
+  "reconstructed_from_tool_log_and_explicit_peer_fixes": true,
+  "schema": "hepta.ndu.vjp-reader.recovery.v1",
+  "science_implementation_changed": false,
+  "source_basis": "Complete pre-fix source was visible in tools; four final fixes were specified by root. Literal historical byte identity is not claimed. Qualification-only scope message now avoids calling a later execution the first local run.",
+  "root_full_source_review_after_recovery": true,
+  "root_additions_before_new_run": [
+    "Require F64 gradient dtype as well as identical direction shape.",
+    "Check each independently recomputed objective against its retained F64 scalar, then reconstruct the recorded stencil from the original scalars. This separates cross-library observable rounding from the original frozen FD result; scientific tolerances are unchanged."
+  ]
+}
