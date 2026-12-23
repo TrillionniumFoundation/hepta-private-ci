@@ -7,7 +7,7 @@ use std::time::Duration;
 use std::time::Instant;
 
 #[path = "intelligence_mem_test_support.rs"]
-mod support;
+pub(super) mod support;
 use support::*;
 #[path = "intelligence_mem_scoring_fixture.rs"]
 mod scoring;

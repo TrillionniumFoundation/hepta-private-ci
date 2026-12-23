@@ -15,6 +15,9 @@ use std::sync::Mutex;
 #[path = "intelligence_mem_selected_tests.rs"]
 mod memory;
 
+#[path = "intelligence_sparse_mem_selected_tests.rs"]
+mod composite;
+
 fn two_actions() -> Fixture {
     let mut owners = owner_bindings();
     owners

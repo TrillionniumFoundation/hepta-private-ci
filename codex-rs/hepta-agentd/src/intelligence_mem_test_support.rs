@@ -213,7 +213,7 @@ pub(super) async fn complete(
 
 /// Literal ABI model fixture only; this is not a call to a HIA shared library.
 #[derive(Default)]
-pub(super) struct LiteralMemPort {
+pub(in crate::intelligence_product::tests::selected_evaluation) struct LiteralMemPort {
     pub calls: usize,
 }
 impl CellMemNativePortV1 for LiteralMemPort {

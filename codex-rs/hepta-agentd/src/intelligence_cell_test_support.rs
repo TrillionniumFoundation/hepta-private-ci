@@ -21,8 +21,8 @@ impl CellInputEncoderV1 for Encoder {
 
 #[derive(Default)]
 pub(in crate::intelligence_product::tests) struct ControlState {
-    pub(super) executions: usize,
-    pub(super) reads: usize,
+    pub(in crate::intelligence_product::tests) executions: usize,
+    pub(in crate::intelligence_product::tests) reads: usize,
     pub(super) failure: Option<NeuronModelError>,
     pub(super) now_micros: Option<u64>,
     pub(super) risk_rule: Option<CanonicalRiskRuleV1>,
@@ -79,7 +79,7 @@ impl CellInferenceReadbackPortV1 for Control {
 #[path = "intelligence_cell_scoring_test_fixture.rs"]
 mod scoring_fixture;
 pub(super) use scoring_fixture::Scorer;
-pub(super) use scoring_fixture::definition;
+pub(in crate::intelligence_product::tests) use scoring_fixture::definition;
 
 pub(in crate::intelligence_product::tests) fn stage(
     path: &Path,
@@ -166,7 +166,9 @@ pub(in crate::intelligence_product::tests) fn stage(
     )
 }
 
-pub(super) fn neural_input(fixture: &Fixture) -> CanonicalPortInputV1 {
+pub(in crate::intelligence_product::tests) fn neural_input(
+    fixture: &Fixture,
+) -> CanonicalPortInputV1 {
     CanonicalPortInputV1 {
         run_id: fixture.request.run_id.clone(),
         snapshot_digest: fixture.request.snapshot.digest(),
@@ -180,4 +182,20 @@ pub(super) fn neural_input(fixture: &Fixture) -> CanonicalPortInputV1 {
         budget_micros: 10_000_000,
         stage: CanonicalStageV1::NeuralSignalCollected,
     }
+}
+
+/// Reuse the explicit Sparse model fixture inside an already opened mixed
+/// owner. This helper does not install a model or replace a production port.
+pub(in crate::intelligence_product::tests) fn produce_in_owner(
+    journal: &mut CellOwnerJournalV1<impl AnchorWitnessStore>,
+    definition: &CellDefinitionV1,
+    input: CellStepInputV1,
+    control: Arc<Mutex<ControlState>>,
+) -> CellDecisionReceiptV1 {
+    let prepared = prepare_cell_step(definition, journal, &Encoder, input, /*now_micros*/ 10)
+        .expect("original Sparse prepare");
+    let inferred = infer_cell_with_clock(prepared, journal, &mut Control(control), || 11)
+        .expect("explicit Sparse fixture output");
+    let proposed = decide_cell(inferred, /*now_micros*/ 12).expect("actual Sparse transition");
+    commit_cell_step(journal, proposed, /*now_micros*/ 13).expect("actual Sparse commit")
 }

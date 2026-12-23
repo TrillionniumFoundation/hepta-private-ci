@@ -239,11 +239,13 @@ async fn previous_completion_cannot_supply_new_input_or_template() {
         }
         let mut ports = AgentdOwnerPortsV1::new(value.inputs, /*evaluation_source*/ None);
         ports.cell_stage = Some((
-            scope.clone(),
-            crate::AgentdCanonicalCellStageV2::Sparse(Box::new(PriorCompletion {
-                scope,
-                completion: Some(completion),
-            })),
+            crate::AgentdCanonicalCellScopesV1::Single(scope.clone()),
+            crate::AgentdCanonicalCellStageV3::Single(crate::AgentdCanonicalCellStageV2::Sparse(
+                Box::new(PriorCompletion {
+                    scope,
+                    completion: Some(completion),
+                }),
+            )),
         ));
         let runner = AgentdIntelligenceProductRunnerV1::new(
             directory.path().join("unused-authority"),
@@ -276,7 +278,7 @@ struct ScopeSwitch {
 }
 impl AgentdCellStageV1 for ScopeSwitch {
     fn scope(&self) -> &CellScopeV1 {
-        if self.queries.fetch_add(1, Ordering::SeqCst) == 0 {
+        if self.queries.fetch_add(1, Ordering::SeqCst) < 2 {
             &self.expected
         } else {
             self.inner.scope()
@@ -337,7 +339,7 @@ async fn checked_scope_cannot_switch_before_committed_output_consumption() {
         result,
         Err(AgentdIntelligenceProductError::Canonical(_))
     ));
-    assert_eq!(queries.load(Ordering::SeqCst), 1);
+    assert_eq!(queries.load(Ordering::SeqCst), 2);
     let captured = capture.lock().expect("capture");
     assert_eq!(captured.len(), 1);
     assert_ne!(captured[0].partition_snapshot.scope, checked_scope);
