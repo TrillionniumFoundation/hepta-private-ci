@@ -1,0 +1,426 @@
+{
+  "schema": "hepta.cell-credit.finite-edit.protocol.v1",
+  "source_freeze_before_execution": true,
+  "proposal_policies": [
+    "full",
+    "diagonal"
+  ],
+  "step_sizes_q24": [
+    16777216,
+    4194304,
+    1048576
+  ],
+  "proposal_rule": "g_j=floor(residual_q24*trace_j_q24/Q); raw_theta_j=floor((theta_j_q24*Q-eta_q24*g_j)/Q); candidate=clip(raw_theta,-Q,Q)",
+  "trace_views": {
+    "full": [
+      "E10",
+      "E11"
+    ],
+    "diagonal": [
+      0,
+      "Z1"
+    ]
+  },
+  "acceptance": "Replay every candidate from identical initial state with the original frozen A/u and target; choose the first declared step with strictly lower exact integer residual squared; otherwise return baseline unchanged",
+  "evaluate_zero_and_duplicate_candidates": true,
+  "diagnostic_witness": "One predeclared +1 LSB witness is evaluated independently and never enters either policy candidate set or changes its result",
+  "planned_episode_count": 10,
+  "planned_candidate_evaluations": 60,
+  "planned_native_calls": 163,
+  "planned_baseline_native_calls": 23,
+  "planned_candidate_native_calls": 138,
+  "planned_witness_native_calls": 2,
+  "planned_invalid_binding_rejections": 3,
+  "budget": "Three full native replays per policy per episode, plus one shared baseline; at most eight steps per episode; no adaptive rule or step-size changes",
+  "scope": {
+    "training_updates": 0,
+    "T_D_E_reads": 0,
+    "production_commits": 0,
+    "new_hia_builds": 0,
+    "native_forward_evaluation": true,
+    "proposal_and_loss_comparison": "Python exact integers; numeric forward and eligibility in pinned B3 native library"
+  },
+  "episodes": [
+    {
+      "name": "crossed_impulse",
+      "parameter_version": "crossed_impulse:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        0,
+        0
+      ],
+      "target_q24": 16777216,
+      "A_lower_q24": [
+        [
+          8388608,
+          4194304,
+          8388608
+        ],
+        [
+          8388608,
+          4194304,
+          8388608
+        ]
+      ],
+      "u_q24": [
+        [
+          16777216,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "overshoot_recovery",
+      "parameter_version": "overshoot_recovery:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        0,
+        0
+      ],
+      "target_q24": 4194304,
+      "A_lower_q24": [
+        [
+          0,
+          0,
+          8388608
+        ],
+        [
+          0,
+          0,
+          8388608
+        ],
+        [
+          0,
+          0,
+          8388608
+        ],
+        [
+          0,
+          0,
+          8388608
+        ]
+      ],
+      "u_q24": [
+        [
+          0,
+          16777216
+        ],
+        [
+          0,
+          16777216
+        ],
+        [
+          0,
+          16777216
+        ],
+        [
+          0,
+          16777216
+        ]
+      ]
+    },
+    {
+      "name": "output_plateau",
+      "parameter_version": "output_plateau:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        0,
+        0
+      ],
+      "target_q24": 1,
+      "A_lower_q24": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "u_q24": [
+        [
+          0,
+          8388608
+        ]
+      ]
+    },
+    {
+      "name": "full_trace_blind_spot",
+      "parameter_version": "full_trace_blind_spot:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        0,
+        0
+      ],
+      "target_q24": -1,
+      "A_lower_q24": [
+        [
+          0,
+          0,
+          8388608
+        ],
+        [
+          0,
+          0,
+          8388608
+        ]
+      ],
+      "u_q24": [
+        [
+          0,
+          8388608
+        ],
+        [
+          0,
+          -4194304
+        ]
+      ],
+      "diagnostic_witness_theta_q24": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "already_exact",
+      "parameter_version": "already_exact:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        0,
+        0
+      ],
+      "target_q24": 0,
+      "A_lower_q24": [
+        [
+          8388608,
+          4194304,
+          8388608
+        ],
+        [
+          8388608,
+          4194304,
+          8388608
+        ]
+      ],
+      "u_q24": [
+        [
+          16777216,
+          16777216
+        ],
+        [
+          16777216,
+          16777216
+        ]
+      ]
+    },
+    {
+      "name": "unreachable_output",
+      "parameter_version": "unreachable_output:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        0,
+        0
+      ],
+      "target_q24": 16777216,
+      "A_lower_q24": [
+        [
+          8388608,
+          0,
+          8388608
+        ],
+        [
+          8388608,
+          0,
+          8388608
+        ],
+        [
+          8388608,
+          0,
+          8388608
+        ]
+      ],
+      "u_q24": [
+        [
+          16777216,
+          0
+        ],
+        [
+          16777216,
+          0
+        ],
+        [
+          16777216,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "clipped_improvement",
+      "parameter_version": "clipped_improvement:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        0,
+        0
+      ],
+      "target_q24": 67108864,
+      "A_lower_q24": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "u_q24": [
+        [
+          0,
+          16777216
+        ]
+      ]
+    },
+    {
+      "name": "clipped_stall",
+      "parameter_version": "clipped_stall:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        0,
+        16777216
+      ],
+      "target_q24": 67108864,
+      "A_lower_q24": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "u_q24": [
+        [
+          0,
+          16777216
+        ]
+      ]
+    },
+    {
+      "name": "signed_case",
+      "parameter_version": "signed_case:theta-v1",
+      "initial_state_q24": [
+        0,
+        0
+      ],
+      "theta_q24": [
+        4194304,
+        -4194304
+      ],
+      "target_q24": -8388608,
+      "A_lower_q24": [
+        [
+          -8388608,
+          -4194304,
+          8388608
+        ],
+        [
+          -8388608,
+          -4194304,
+          8388608
+        ],
+        [
+          -8388608,
+          -4194304,
+          8388608
+        ]
+      ],
+      "u_q24": [
+        [
+          -16777216,
+          16777216
+        ],
+        [
+          16777216,
+          -16777216
+        ],
+        [
+          -16777216,
+          16777216
+        ]
+      ]
+    },
+    {
+      "name": "varying_context",
+      "parameter_version": "varying_context:theta-v1",
+      "initial_state_q24": [
+        1,
+        -1
+      ],
+      "theta_q24": [
+        5592405,
+        -3355444
+      ],
+      "target_q24": 2396745,
+      "A_lower_q24": [
+        [
+          8388608,
+          4194304,
+          8388608
+        ],
+        [
+          -8388608,
+          0,
+          8388608
+        ],
+        [
+          0,
+          -4194304,
+          -8388608
+        ],
+        [
+          8388608,
+          1,
+          8388608
+        ]
+      ],
+      "u_q24": [
+        [
+          16777215,
+          -16777215
+        ],
+        [
+          1,
+          8388609
+        ],
+        [
+          -8388607,
+          -1
+        ],
+        [
+          5592405,
+          3355443
+        ]
+      ]
+    }
+  ]
+}
