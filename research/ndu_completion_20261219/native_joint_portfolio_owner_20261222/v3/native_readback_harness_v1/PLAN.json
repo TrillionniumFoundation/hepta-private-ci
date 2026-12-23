@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.native-readback.plan.v1",
+  "phase": "SOURCE_ONLY_NO_COMPILE_OR_NATIVE_EXECUTION",
+  "native_commit": "ca4bf923d0be4ce3679f4a067134b1d0a81513c3",
+  "toolchain": "1.96.0",
+  "source_state": "original Native finalized sources unchanged",
+  "cases": [
+    "v3_adaptive_original",
+    "v3_clean_original",
+    "v3_committed_text_original",
+    "v3_fee_variant",
+    "deterministic_gain",
+    "tiny_positive_gap"
+  ],
+  "core_expected_scope": {
+    "valid_constructors": 6,
+    "reversed_entry_constructor": 1,
+    "expected_constructor_rejections": 4,
+    "declared_probe_fits": 6,
+    "declared_probe_evaluations": 7,
+    "continuation_entry_readbacks": 109,
+    "full_graph_model_fits": 0
+  },
+  "state_expected_scope": {
+    "ready_state_id_readbacks": 103,
+    "initial_owner_constructions": 6,
+    "action_id_readbacks": 30,
+    "owner_choose_calls": 0
+  },
+  "budgets": {
+    "materialization": {
+      "seconds": 60,
+      "memory_bytes": 268435456,
+      "cpu_quota_percent": 100
+    },
+    "offline_lock_per_stage": {
+      "seconds": 90,
+      "memory_bytes": 1073741824,
+      "cpu_quota_percent": 100,
+      "metadata_output_bytes": 67108864
+    },
+    "compile_core": {
+      "seconds": 300,
+      "memory_bytes": 2147483648,
+      "cpu_quota_percent": 100,
+      "jobs": 1
+    },
+    "compile_state_id": {
+      "seconds": 900,
+      "memory_bytes": 4294967296,
+      "cpu_quota_percent": 200,
+      "jobs": 2
+    },
+    "each_readback_stage": {
+      "program_seconds": 90,
+      "external_seconds": 120,
+      "per_case_seconds": 10,
+      "memory_bytes": 536870912,
+      "cpu_quota_percent": 100,
+      "input_bytes_per_case": 131072,
+      "stdout_bytes_per_case": 131072,
+      "stderr_bytes_per_case": 131072
+    },
+    "external_build_artifacts_total_bytes": 8589934592
+  },
+  "required_before_compiling": [
+    "root source publication and explicit compile authorization",
+    "actual clean full checkout at pinned commit; finalized-source subset is insufficient",
+    "installed Rust 1.96.0 without network installation",
+    "offline Cargo metadata from copied Native lock; exact dependency identity gate",
+    "external target dirs and exact source/lock/argv/environment receipts"
+  ],
+  "forbidden": [
+    "existing Rust tests or nextest",
+    "editing finalized Native sources",
+    "copying or include!-ing Native implementation to mimic actual objects",
+    "fixture regeneration or Bellman solver rerun",
+    "claiming Native numerical error/selector/backend closure"
+  ],
+  "failure_protocol": "Each phase has one stable identity; timeout or dependency/compile failure remains blocked. No changed-version or source-rewrite retry; H UNKNOWN retains original identity."
+}
