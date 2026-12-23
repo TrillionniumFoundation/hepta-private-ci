@@ -1,0 +1,55 @@
+{
+  "archive_bytes": 25308006,
+  "archive_sha256": "58672b12628f39d28676b28ec5c80a344688651572a5da904b29d1a00a8d97e2",
+  "array_objects": 7569,
+  "bridge_cases": 48,
+  "bridge_max_absolute": 8.326672684688674e-17,
+  "checker_source_sha256": {
+    "audit_forward_artifact.py": "f10a959c21b80f52913218fbbbcb768996cbc1d46a948040910d081e4871c1a2",
+    "audit_vjp_artifact.py": "c985d63df9316586f2eeef9b0f5dfb7c7fb9bc4500b7188d2f5dea9cbd059330",
+    "audit_vjp_numeric.py": "6a4187132438bbc2b01098fdffd287a7a68737f69f813bd24d637f21e9ddbc12"
+  },
+  "complete_audit_container": {
+    "bytes": 24581,
+    "name": "INDEPENDENT_ARRAY_AUDIT.original.json.zip",
+    "sha256": "c454d0b64b11e87daeaef1479c9764a08b31e0e8a8e08a341e9b8935fb6bcba7"
+  },
+  "complete_audit_json": {
+    "bytes": 401122,
+    "sha256": "176eeb5a892130a5627bf5fa2c76774df68fff2a0ef005cfefce344726d7205c"
+  },
+  "execution_ordinal": 2,
+  "fd_max_centered_scaled_error": 1.262532382316213e-10,
+  "fd_max_richardson_scaled_error": 4.9485855245031286e-11,
+  "finite_difference_directions": 204,
+  "finite_difference_objectives_recomputed": 816,
+  "independent_numeric_passed": true,
+  "independent_reader_attempts": 1,
+  "kernel_cases": 64,
+  "logical_cases": 1901,
+  "not_replayed": [
+    "physical trajectories",
+    "reverse differentiation",
+    "small-series branch classification from physical parameters",
+    "configuration rejection operations",
+    "immutability operations",
+    "wall/CPU timing"
+  ],
+  "original_forward_maximum": {
+    "absolute": 7.105427357601002e-15,
+    "tolerance_ratio": 1.862630565014068e-05
+  },
+  "outer_files": 32,
+  "passed": true,
+  "reconstructed_unique_array_bytes": 47663000,
+  "recorded_rejections": 252,
+  "recorded_run_passed": true,
+  "same_trace_maximum": {
+    "absolute": 7.105427357601002e-15,
+    "tolerance_ratio": 6.97142412049992e-05
+  },
+  "schema": "hepta.ndu.hcsn-vjp.independent-artifact-audit.v1",
+  "scope": "Independent full byte reconstruction, pinned source/input/checkpoint identity, original frozen tolerances, all FD objective arithmetic/directions/dot products/stencils, retained branch equality and structural composition arithmetic.",
+  "source_manifest_sha256": "77edeaf235a9b55945ba211c856de9d51f74cc8cb16c05f6e19c5f9ae98e109e",
+  "structural_models": 12
+}
