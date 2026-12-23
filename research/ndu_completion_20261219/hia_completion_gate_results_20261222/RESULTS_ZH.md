@@ -33,11 +33,15 @@
 
 context、candidate、Core检查、emit、native检查和evaluate六个原H任务均实际succeeded/0，完整持久输出、终态发布与双EOF已确认。独立检查器的proved与原生512案例是两个不同层面的证据，不能互相替代。
 
-## 4. 原件保留范围与仍待补齐的读取
+## 4. 完整测量归档与成本读取状态
 
-EVIDENCE.tar.gz保存八份冻结源、六份工具报告、实际ELF/object、构建/两份验证/评价收据、完整独立模型证据、五份SMT、两组完整native_runs及其原measurement前131,072 B。native_runs为原JSON第884至75,987字节的精确子串，完整包含两组各512观察；不是人工重建结果。
+原 measurement 的26页现已完整采回，共1,640,766 B；完整 SHA256 与工件声明一致：`17bdeb503ef9b98741e0a94063c00adce443377797061abee2fe2956d5d1cad6`。本次只恢复既有工件，没有新增原生调用、模型调用或科学实验。
 
-源measurement工件引用及声明SHA保留，目前累计读取前851,968 B，后续第14页因SSH观察中断尚未收齐。full_cost_ledger仅取得前327,680 B，原第6页读取身份仍unknown。以上是科学完成后的工件读取状态，不改写已确认的原evaluate终态，也不把不完整读取称完整原始归档。
+EVIDENCE.tar.gz保存八份冻结源、六份工具报告、实际ELF/object、构建/两份验证/评价收据、完整独立模型证据、五份SMT、两组完整native_runs、原measurement全文及完整采回收据。保留的native_runs仍是原JSON第884至75,987字节的精确子串；同时保留此前131,072 B前缀，便于核对旧投影。
+
+完整measurement还包含两组各512例的参考VM执行及512条原生/VM成对观察。两组参考运行均实际退出0、完成512/512且结束已确认；每例baseline native、baseline VM、candidate native、candidate VM四者返回值一致。reference_wall_ns为6,558,991,141；它属于原evaluate记录，并非这次采回重新运行的计时。结构中重复引用的观察不重复计作新调用。
+
+full_cost_ledger仍仅取得前327,680 B，原第6页读取身份为unknown；没有换读取身份绕开该状态。它是科学完成后的工件读取问题，不改变原evaluate已经确认的终态。此前不完整measurement归档保留在旧提交和ROG public_results_v1，本次完整版本位于public_results_v2。
 
 成本工件含context_id=null的全局历史，不能将其全部归入本核。仅已知其开头字段context_tool_wall_ns_before_evaluation=1,373,631,379；未取得完整成本账本，外部成本仍不完整，正式net_optimization_benefit_proved=false。不公开无关全局历史。
 
