@@ -175,6 +175,34 @@ class OfficialWheels:
                         metadata_url=url, metadata_sha256=hashlib.sha256(raw).hexdigest())
         return selected
 
+    def _verified_window(self, selected, full_size, offset, length):
+        """Read one bounded window while independently verifying the entire stream."""
+        require(type(offset) is int and type(length) is int and 0 <= offset < full_size and
+                0 < length <= TAIL + 30 + 2 * 65535 and offset + length <= full_size,
+                "official_record_window_bound")
+        response, size, row = self._open(selected["url"], WHEEL_CAP)
+        row.update(purpose="record_window_same_complete_wheel",
+                   retained_offset=offset, retained_length=length)
+        digest, window, position = hashlib.sha256(), bytearray(), 0
+        try:
+            require(size == full_size and selected["size"] in (None, size),
+                    "official_repeat_wheel_same_length")
+            for block in self._body(response, size, row):
+                digest.update(block)
+                lower, upper = max(offset, position), min(offset + length, position + len(block))
+                if lower < upper:
+                    window.extend(block[lower - position:upper - position])
+                position += len(block)
+            require(position == full_size and digest.hexdigest() == selected["sha256"],
+                    "official_repeat_complete_wheel_sha256")
+            require(len(window) == length, "official_record_window_complete")
+            self.emit({"event": "official_record_window_verified", "url": selected["url"],
+                       "sha256": selected["sha256"], "full_bytes": full_size,
+                       "offset": offset, "retained_bytes": length})
+            return bytes(window)
+        finally:
+            response.close()
+
     def record(self, dist):
         key = (normalized(dist.metadata["Name"]), dist.version)
         if key in self.cache:
@@ -192,7 +220,9 @@ class OfficialWheels:
                 if len(tail) > TAIL:
                     del tail[:-TAIL]
             require(digest.hexdigest() == selected["sha256"], "official_complete_wheel_sha256")
-            record_name, raw_record = extract_record(bytes(tail), size)
+            record_name, raw_record = extract_record(
+                bytes(tail), size,
+                lambda offset, length: self._verified_window(selected, size, offset, length))
             require(top_level_dist_info([record_name], key[0], key[1], "RECORD") == record_name,
                     "official_owning_record_identity")
             parsed = parse_record(raw_record)
@@ -219,7 +249,7 @@ class OfficialWheels:
         finally:
             response.close()
 
-def extract_record(tail, full_size):
+def extract_record(tail, full_size, fetch_window=None):
     end = tail.rfind(b"PK\x05\x06")
     require(end >= 0 and end + 22 <= len(tail), "official_zip_eocd")
     _, disk, cd_disk, disk_count, count, cd_size, cd_offset, comment = struct.unpack_from("<4s4H2LH", tail, end)
@@ -244,14 +274,25 @@ def extract_record(tail, full_size):
         position = next_position
     require(position == end and len(records) == 1, "one_official_record")
     name, method, crc, compressed, size, local = records[0]
-    local -= base
-    require(local >= 0 and local + 30 <= start and 0 < size <= RECORD_CAP, "official_record_tail_bound")
+    require(0 <= local and local + 30 <= cd_offset and 0 < size <= RECORD_CAP and
+            0 < compressed <= TAIL, "official_record_extent_bound")
+    if local < base:
+        require(fetch_window is not None, "official_record_tail_bound")
+        length = min(cd_offset - local, 30 + 2 * 65535 + compressed)
+        require(length >= 30, "official_record_window_header_bound")
+        window = fetch_window(local, length)
+        require(type(window) is bytes and len(window) == length,
+                "official_record_window_exact_bytes")
+        tail, start, local = window, cd_offset - local, 0
+    else:
+        local -= base
+    require(local + 30 <= len(tail), "official_record_local_header_bound")
     header = struct.unpack_from("<4s5H3L2H", tail, local)
     require(header[0] == b"PK\x03\x04" and not header[2] & 1 and header[3] == method,
             "official_record_local_header")
     body = local + 30 + header[9] + header[10]
     require(tail[local + 30:local + 30 + header[9]].decode("utf-8") == name and
-            body + compressed <= start, "official_record_body_extent")
+            body + compressed <= min(start, len(tail)), "official_record_body_extent")
     encoded = tail[body:body + compressed]
     if method == 0:
         raw = encoded
