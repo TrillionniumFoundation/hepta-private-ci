@@ -55,7 +55,7 @@ impl<W: AnchorWitnessStore> LearningOwnerJournalV1<W> {
         }
         let journal = LockedFileProductEvaluationExecutionStoreV1::create(file, binding)?;
         witness
-            .compare_and_swap(None, anchor(journal.anchor())?)
+            .compare_and_swap(/*expected*/ None, anchor(journal.anchor())?)
             .map_err(|_| Error::CommitUncertain)?;
         Ok(Self {
             journal,

@@ -95,14 +95,41 @@ mod test_process;
 use control_backend::NativeRunControl;
 #[path = "native_observation_validation.rs"]
 mod validation;
+pub use capture::NativeCellActionSampleV1;
+pub use capture::NativeCellInputCapacityV1;
+pub use capture::NativeFiniteCellProfileV1;
+pub use capture::NativeLexicalCaptureCapacityV1;
+pub use capture::NativeLexicalInputCostV1;
+pub use capture::NativeLexicalRecipeV1;
 pub use capture::NativeObservedTurnV1;
+pub use capture::NativePlainTurnReplayV1;
+pub use capture::NativePlainTurnSaveFailureV1;
+pub use capture::NativePlainTurnSavePhaseV1;
+pub use capture::NativePreTargetCellInputV1;
+pub use capture::NativePreTargetLexicalInputV1;
+pub use capture::NativeStoredPlainTurnV1;
 pub use capture::NativeTurnCaptureCapacityV1;
 pub use capture::NativeTurnObservationOwnerV1;
 use capture::PendingNativeTurn;
+pub use capture::native_byte_class64_feature_space_digest_v1;
+#[path = "native_turn_material.rs"]
+mod material_capture;
+#[path = "native_passive_output.rs"]
+mod passive_capture;
+#[path = "native_teacher_capture.rs"]
+mod teacher_capture;
 pub use control::NativeAdmission;
 pub use control::NativeAuthorizedRunInput;
 pub use control::NativeBoundedIntelligenceRunV1;
 pub use control::NativeIntelligenceRunBinding;
+pub use passive_capture::NATIVE_PASSIVE_VISIBLE_PROFILE_V1;
+pub use passive_capture::NativePassiveVisibleAnswerV1;
+use passive_capture::PassiveAnswerCapture;
+use passive_capture::PendingPassiveAnswer;
+pub use teacher_capture::NativeTeacherProfileV1;
+pub use teacher_capture::NativeVisibleTeacherAnswerV1;
+use teacher_capture::PendingTeacherAnswer;
+use teacher_capture::TeacherAnswerCapture;
 #[path = "native_intelligence_closed_loop.rs"]
 mod closed_loop;
 pub use closed_loop::NativeIntelligenceClosedLoopHostV1;
@@ -260,6 +287,12 @@ struct CodexTurnBinding {
     intent: CodexOperationIntent,
     turn_id: StableId,
 }
+
+type ObservedTerminal = (
+    RemoteAppServerObservedEvent,
+    Option<PendingTeacherAnswer>,
+    Option<PendingPassiveAnswer>,
+);
 
 impl AppServerModelDriver {
     pub fn new(config: NativeWorkerConfig) -> Result<Self> {
@@ -638,6 +671,10 @@ impl AppServerModelDriver {
         // preparatory provider I/O cannot leave an older context parked across
         // the final model-request attachment boundary.
         before_original_deadline(original_deadline, owner.session_ingress()).await?;
+        // Only this actual branch can mark a capture as plain client input.
+        // Some(query), including an empty retrieval result, remains excluded.
+        let plain_without_cognitive_context =
+            intelligence.is_none() && context_request.query.is_none();
         let context = match context_request.query {
             Some(query) => Some(
                 before_original_deadline(
@@ -675,6 +712,11 @@ impl AppServerModelDriver {
                 text_elements: Vec::new(),
             }],
             additional_context,
+            output_schema: self
+                .observation_owner
+                .as_ref()
+                .and_then(|owner| owner.teacher_profile())
+                .map(|profile| profile.output_schema().clone()),
             environments: Some(Vec::new()),
             ..Default::default()
         };
@@ -774,6 +816,18 @@ impl AppServerModelDriver {
         control
             .verify_dispatch(request_id, &expected_dispatch)
             .await?;
+        self.capture_material_before_send(control, request_id, &turn_payload)?;
+        if let Some(capture) = &self.observation_owner {
+            capture.capture_lexical_input_before_send(
+                &self.config,
+                &turn_params,
+                &turn_payload,
+                &adapter_intent,
+                plain_without_cognitive_context,
+            )?;
+            capture
+                .capture_cell_input_before_send(&adapter_intent, plain_without_cognitive_context);
+        }
 
         if let Some(binding) = intelligence {
             let dispatched = match owner
@@ -855,7 +909,12 @@ impl AppServerModelDriver {
             return Err(reason.into());
         }
         #[cfg(test)]
-        if context.is_some() {
+        if context.is_some()
+            || self
+                .observation_owner
+                .as_ref()
+                .is_some_and(|capture| capture.has_finite_cell_inputs_for_test())
+        {
             pause_before_final_revalidation_for_test().await;
         }
         if let Some(snapshot) = context.as_ref() {
@@ -1175,12 +1234,15 @@ impl AppServerModelDriver {
         // Only a fresh terminal from this physical call can be published.
         // run_bound publishes it after the original durable settlement succeeds.
         if output.succeeded()
-            && let Ok(Some(event)) = result
+            && let Ok(Some((event, teacher_answer, passive_answer))) = result
         {
             *pending_capture = Some(PendingNativeTurn {
                 payload: turn_payload,
                 binding,
                 event,
+                teacher_answer,
+                passive_answer,
+                plain_without_cognitive_context,
             });
         }
         Ok(output)
@@ -1193,8 +1255,18 @@ impl AppServerModelDriver {
         deadline: Instant,
         cancellation: &CancellationToken,
         owner: Option<&AgentdClient>,
-    ) -> std::result::Result<Option<RemoteAppServerObservedEvent>, String> {
+    ) -> std::result::Result<Option<ObservedTerminal>, String> {
         let (output, turn_observation) = observation;
+        let mut teacher = self
+            .observation_owner
+            .as_ref()
+            .and_then(|owner| owner.teacher_profile())
+            .map(TeacherAnswerCapture::new);
+        let mut passive = self
+            .observation_owner
+            .as_ref()
+            .filter(|owner| owner.passive_visible_enabled())
+            .map(|_| PassiveAnswerCapture::new());
         let mut health_tick = tokio::time::interval(Duration::from_millis(500));
         loop {
             let event = tokio::select! {
@@ -1211,13 +1283,25 @@ impl AppServerModelDriver {
             };
             match event.event() {
                 AppServerEvent::ServerNotification(_) => {
+                    if let Some(teacher) = &mut teacher {
+                        teacher.observe(&event, turn_observation.binding());
+                    }
+                    if let Some(passive) = &mut passive {
+                        passive.observe(&event, turn_observation.binding());
+                    }
                     if turn_observation.observe_selected_event(
                         output,
                         &event,
                         deadline,
                         cancellation,
                     )? {
-                        return Ok(self.observation_owner.as_ref().map(|_| event));
+                        return Ok(self.observation_owner.as_ref().map(|_| {
+                            (
+                                event,
+                                teacher.and_then(TeacherAnswerCapture::finish),
+                                passive.and_then(PassiveAnswerCapture::finish),
+                            )
+                        }));
                     }
                 }
                 AppServerEvent::ServerRequest(request) => {
@@ -1705,33 +1789,29 @@ fn observe_event(
             let receipt = adapt_observed_event(&binding.intent, &binding.turn_id, observed)
                 .map_err(|error| format!("invalid App Server terminal witness: {error}"))?
                 .ok_or_else(|| "turn/completed did not produce terminal receipt".to_string())?;
+            let (status, physical_boundary) = match receipt.status {
+                AdapterStatus::Succeeded => {
+                    (NativeRunStatus::Completed, NativeBoundaryStatus::Succeeded)
+                }
+                AdapterStatus::Failed => (NativeRunStatus::Failed, NativeBoundaryStatus::Failed),
+                AdapterStatus::Interrupted => (
+                    NativeRunStatus::Interrupted,
+                    NativeBoundaryStatus::Interrupted,
+                ),
+                _ => return Err("nonterminal adapter status for turn/completed".to_string()),
+            };
+            let correlation_digest = receipt
+                .correlation_digest
+                .ok_or_else(|| "terminal receipt omitted correlation digest".to_string())?
+                .to_string();
             if accept_text && !completed.turn.items.is_empty() {
                 agent_output.reconcile(output, &completed.turn.items, completed.turn.items_view)?;
             }
-            let physical_boundary = match receipt.status {
-                AdapterStatus::Succeeded => {
-                    output.status = NativeRunStatus::Completed;
-                    NativeBoundaryStatus::Succeeded
-                }
-                AdapterStatus::Failed => {
-                    output.status = NativeRunStatus::Failed;
-                    NativeBoundaryStatus::Failed
-                }
-                AdapterStatus::Interrupted => {
-                    output.status = NativeRunStatus::Interrupted;
-                    NativeBoundaryStatus::Interrupted
-                }
-                _ => return Err("nonterminal adapter status for turn/completed".to_string()),
-            };
+            output.status = status;
             if output.boundary_status == NativeBoundaryStatus::Indeterminate {
                 output.boundary_status = physical_boundary;
             }
-            output.codex_terminal_correlation_digest = Some(
-                receipt
-                    .correlation_digest
-                    .ok_or_else(|| "terminal receipt omitted correlation digest".to_string())?
-                    .to_string(),
-            );
+            output.codex_terminal_correlation_digest = Some(correlation_digest);
             if let Some(error) = &completed.turn.error {
                 output.stop_reason = Some(error.message.chars().take(1024).collect());
             }

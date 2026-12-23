@@ -1,5 +1,5 @@
 //! Cross-owner engineering qualification with explicit test keys and observations.
-//! No case establishes real independent users, learned utility, or FinalUse effects.
+//! The FinalUse child module exercises bounded prediction with explicit test authority.
 use super::*;
 use codex_hepta_learning_ledger::AuthenticatedOutcomeV1;
 use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
@@ -21,6 +21,10 @@ use fixture::Fixture;
 use fixture::now_ms;
 use owners::digest;
 use owners::id;
+
+#[cfg(unix)]
+#[path = "cross_owner_terminal_use_tests.rs"]
+mod final_use;
 
 fn resign(f: &Fixture, request: &mut CrossOwnerTerminalReuseRequestV1) {
     let payload =

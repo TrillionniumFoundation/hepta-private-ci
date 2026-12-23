@@ -140,7 +140,7 @@ async fn maintenance_preserves_quota_and_respects_each_batch_bound() {
         .await
         .expect("policy");
     let decision = host
-        .admin()
+        .effects()
         .authorize(
             &created.principal,
             &created.action,
@@ -171,7 +171,7 @@ async fn maintenance_preserves_quota_and_respects_each_batch_bound() {
             .quota_snapshot(&quota.quota_key)
             .await
             .expect("quota revision");
-        host.admin()
+        host.effects()
             .reserve(
                 &decision,
                 ReservationRequest {

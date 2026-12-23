@@ -42,6 +42,7 @@ pub(crate) struct HeptaExtensionBindings {
     pub(crate) cognitive_runtime: codex_hepta_memory::CognitiveRuntime,
     pub(crate) cognitive_production_mutation:
         Option<Arc<dyn codex_hepta_memory::ProductionCognitiveMutation>>,
+    pub(crate) ordinary_memory_host: Option<Arc<crate::OrdinaryMemoryHostV1>>,
     pub(crate) local_turn_lifecycle_enabled: bool,
     pub(crate) local_development_policy:
         Option<codex_hepta_memory::LocalDevelopmentLifecyclePolicy>,
@@ -56,6 +57,7 @@ impl HeptaExtensionBindings {
         Self {
             cognitive_runtime: codex_hepta_memory::CognitiveRuntime::Absent,
             cognitive_production_mutation: None,
+            ordinary_memory_host: None,
             local_turn_lifecycle_enabled: false,
             local_development_policy: None,
             qualification_turn_writer_enabled: false,
@@ -138,6 +140,7 @@ where
     let HeptaExtensionBindings {
         cognitive_runtime: hepta_cognitive_runtime,
         cognitive_production_mutation: hepta_cognitive_production_mutation,
+        ordinary_memory_host: _,
         local_turn_lifecycle_enabled: hepta_local_turn_lifecycle_enabled,
         local_development_policy: hepta_local_development_policy,
         qualification_turn_writer_enabled: hepta_qualification_turn_writer_enabled,

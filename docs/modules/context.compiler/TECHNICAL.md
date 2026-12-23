@@ -8,7 +8,7 @@
 - Working branch: `integration/context-compiler-six-heads-20261210`
 - Source manifest: `docs/modules/context.compiler/MODULE_MANIFEST.json`
 - Canonical manifest SHA-256: `62e32451fe28f69fd9b214a42fff42d53b19b1d5d13ddfbedee2d543cde4ee0d`
-- Source fingerprint SHA-256: `e2f10711b30a78eb6aa4dd2c0b2a60a0129cec5ee6a367c5995f7d8323c001b8`
+- Source fingerprint SHA-256: `2dc32d8726acb9775caa266ec732cebf7f710801c8e544533e4a29ec16ba64ef`
 - Work package: `CTX-1-CONTEXT-COMPILER` / `integration_in_progress`
 - Generator: `scripts/generate_context_compiler_module_docs.py`
 
@@ -299,7 +299,7 @@ Activation, independent acceptance, promotion and release retain their separate 
 
 - Canonical manifest: `docs/modules/context.compiler/MODULE_MANIFEST.json`.
 - Manifest SHA-256: `62e32451fe28f69fd9b214a42fff42d53b19b1d5d13ddfbedee2d543cde4ee0d`.
-- Current source fingerprint SHA-256: `e2f10711b30a78eb6aa4dd2c0b2a60a0129cec5ee6a367c5995f7d8323c001b8`.
+- Current source fingerprint SHA-256: `2dc32d8726acb9775caa266ec732cebf7f710801c8e544533e4a29ec16ba64ef`.
 - [Contract map](CONTRACT_MAP.json): exact source objects, proof namespaces and product callers.
 - [Implementation map](IMPLEMENTATION_MAP.json): repository operation inventory and source observations.
 - Qualification workflow: `.github/workflows/context-compiler-qualification.yml`.

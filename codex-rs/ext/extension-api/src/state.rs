@@ -131,6 +131,22 @@ impl ExtensionData {
         self.entries().remove(&TypeId::of::<T>()).map(downcast_data)
     }
 
+    /// Remove only the exact attachment held by this caller. Identity checking
+    /// and removal share the original map lock, so a concurrent replacement is
+    /// never removed using an earlier read. This grants no new host authority.
+    pub fn remove_if_same<T>(&self, expected: &Arc<T>) -> Option<Arc<T>>
+    where
+        T: Any + Send + Sync,
+    {
+        let mut entries = self.entries();
+        let current = downcast_data::<T>(Arc::clone(entries.get(&TypeId::of::<T>())?));
+        if !Arc::ptr_eq(&current, expected) {
+            return None;
+        }
+        entries.remove(&TypeId::of::<T>());
+        Some(current)
+    }
+
     fn entries(&self) -> std::sync::MutexGuard<'_, HashMap<TypeId, ErasedData>> {
         self.entries.lock().unwrap_or_else(PoisonError::into_inner)
     }
@@ -145,3 +161,7 @@ where
     };
     value
 }
+
+#[cfg(test)]
+#[path = "state_remove_tests.rs"]
+mod remove_tests;

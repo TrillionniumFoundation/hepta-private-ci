@@ -164,7 +164,7 @@ async fn terminal_settlement_fixture(status: SettlementStatus) -> TerminalSettle
         .await
         .expect("policy");
     let decision = owner
-        .admin()
+        .effects()
         .authorize(
             &created.principal,
             &created.action,
@@ -190,7 +190,7 @@ async fn terminal_settlement_fixture(status: SettlementStatus) -> TerminalSettle
         .await
         .expect("quota");
     let held = owner
-        .admin()
+        .effects()
         .reserve(
             &decision,
             ReservationRequest {
@@ -206,7 +206,7 @@ async fn terminal_settlement_fixture(status: SettlementStatus) -> TerminalSettle
         .await
         .expect("reserve quota");
     owner
-        .admin()
+        .effects()
         .mark_dispatch_attempted(
             &held.reservation_id,
             held.revision,
@@ -234,7 +234,7 @@ async fn terminal_settlement_fixture(status: SettlementStatus) -> TerminalSettle
         claims,
     };
     let receipt = owner
-        .admin()
+        .effects()
         .settle(
             &evidence,
             time(/*wall_time_ms*/ 1_200, /*source_revision*/ 3),
@@ -271,7 +271,7 @@ async fn terminal_settlement_replay_rechecks_revoked_and_retired_issuer() {
         assert_eq!(
             fixture
                 .owner
-                .admin()
+                .effects()
                 .settle(&fixture.evidence, replay_time.clone())
                 .await
                 .expect("valid terminal replay is idempotent"),
@@ -294,7 +294,7 @@ async fn terminal_settlement_replay_rechecks_revoked_and_retired_issuer() {
         assert!(matches!(
             fixture
                 .owner
-                .admin()
+                .effects()
                 .settle(&fixture.evidence, revoked_time.clone())
                 .await,
             Err(AuthBusAuthorityError::SettlementIssuerRevoked)
@@ -326,7 +326,7 @@ async fn terminal_settlement_replay_rechecks_revoked_and_retired_issuer() {
         assert!(matches!(
             fixture
                 .owner
-                .admin()
+                .effects()
                 .settle(&fixture.evidence, retired_time.clone())
                 .await,
             Err(AuthBusAuthorityError::SettlementIssuerRevoked)
@@ -344,7 +344,7 @@ async fn terminal_settlement_replay_rechecks_evidence_expiry() {
             assert!(matches!(
                 fixture
                     .owner
-                    .admin()
+                    .effects()
                     .settle(&fixture.evidence, expired_time.clone())
                     .await,
                 Err(AuthBusAuthorityError::InvalidSettlementEvidence)

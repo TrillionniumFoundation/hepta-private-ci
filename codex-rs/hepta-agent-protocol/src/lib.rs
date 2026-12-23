@@ -7,9 +7,22 @@ mod automation_chain_observation;
 mod capabilities;
 mod episodic;
 mod evidence;
+mod ordinary_memory;
+pub use ordinary_memory::MAX_ORDINARY_MEMORY_QUERY_BYTES;
+pub use ordinary_memory::ORDINARY_MEMORY_CONTROL_CAPABILITY;
+pub use ordinary_memory::OrdinaryMemoryControlV1;
+pub use ordinary_memory::OrdinaryMemoryQueryV1;
+pub use ordinary_memory::OrdinaryMemoryReadOutcomeV1;
+pub use ordinary_memory::OrdinaryMemoryResponseV1;
+pub use ordinary_memory::OrdinaryMemoryResultV1;
+mod shared_replay;
 pub use episodic::EPISODIC_SNAPSHOT_IMPORT_CAPABILITY;
 pub use episodic::EpisodicSnapshotImportResult;
 pub use episodic::MAX_EPISODIC_SNAPSHOT_IMPORT_BYTES;
+pub use shared_replay::SharedReplayAcknowledgementV1;
+pub use shared_replay::SharedReplayGrantRequestV1;
+pub use shared_replay::SharedReplayMutationV1;
+pub use shared_replay::SharedReplayRevokeRequestV1;
 pub mod frozen_credit;
 mod generation;
 mod memory_cell;
@@ -624,6 +637,9 @@ impl AgentdRequest {
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
 pub enum AgentdMethod {
+    OrdinaryMemory {
+        request: OrdinaryMemoryControlV1,
+    },
     MemoryCellReadStart {
         request: crate::MemoryCellReadIngress,
     },
@@ -755,6 +771,12 @@ pub enum AgentdMethod {
         owner_scope: MemoryFederationScopeKind,
         lifetime_seconds: u32,
     },
+    MemoryReplayGrant {
+        request: SharedReplayGrantRequestV1,
+    },
+    MemoryReplayRevoke {
+        request: SharedReplayRevokeRequestV1,
+    },
     MemoryFederationRevoke {
         capability_id: MemoryFederationCapabilityId,
     },
@@ -864,6 +886,7 @@ pub struct AgentdResponse {
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
 pub enum AgentdPayload {
+    OrdinaryMemory(OrdinaryMemoryResponseV1),
     MemoryCellRead(crate::MemoryCellReadSnapshot),
     Capabilities(AgentdCapabilitySet),
     Generation(GenerationControlResponseV1),
@@ -911,6 +934,7 @@ pub enum AgentdPayload {
         tasks: Vec<AutomationTask>,
     },
     MemoryFederationCapability(MemoryFederationCapabilitySnapshot),
+    MemoryReplayAcknowledged(SharedReplayAcknowledgementV1),
     MemoryFederationCapabilities {
         capabilities: Vec<MemoryFederationCapabilitySnapshot>,
     },

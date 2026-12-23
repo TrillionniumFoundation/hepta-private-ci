@@ -25,7 +25,7 @@ impl AgentdTextRequests {
         &self,
         envelope: AuthBusTextIngress,
     ) -> Result<AuthBusTextStatus, TextSessionError> {
-        self.retain_signed(envelope, false).await
+        self.retain_signed(envelope, /*lookup_only*/ false).await
     }
 
     /// Recover an issuer-retained original after an unknown ACK or new process.
@@ -34,7 +34,7 @@ impl AgentdTextRequests {
         &self,
         envelope: AuthBusTextIngress,
     ) -> Result<AuthBusTextStatus, TextSessionError> {
-        self.retain_signed(envelope, true).await
+        self.retain_signed(envelope, /*lookup_only*/ true).await
     }
 
     /// Restore an exact Root-retained reference without issuing any request.

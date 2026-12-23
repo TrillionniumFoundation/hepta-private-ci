@@ -20,7 +20,7 @@ impl<W: AnchorWitnessStore> CellQ24TrainingOwnerV1<W> {
         let journal =
             LockedFileProductEvaluationExecutionStoreV1::create(file, key.binding_digest)?;
         witness
-            .compare_and_swap(None, anchor(journal.anchor()))
+            .compare_and_swap(/*expected*/ None, anchor(journal.anchor()))
             .map_err(|_| Error::CommitUncertain)?;
         Ok(Self {
             journal,

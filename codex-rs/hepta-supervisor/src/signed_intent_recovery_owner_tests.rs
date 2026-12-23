@@ -78,7 +78,7 @@ fn unsigned_abort_directive_does_not_clear_adopted_process_fences() -> Result<()
     write_intent(record.layout.run_root(), &intent).unwrap();
     // The current owner does not consume unsigned local abort directives. Keep
     // the original input while requiring recovery to preserve both process fences.
-    let directive = SignedIntentRecoveryDirective::abort(intent.intent_sha256.clone()).unwrap();
+    let directive = SignedIntentRecoveryDirective::abort(intent.intent_sha256).unwrap();
     write_recovery_directive(record.layout.run_root(), &directive).unwrap();
     drop(supervisor);
     let (recovered, report) =

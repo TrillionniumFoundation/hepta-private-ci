@@ -168,7 +168,7 @@ impl AgentdTextWorker {
         signer: TextSignerEndpoint,
         waker: Arc<dyn Fn() + Send + Sync>,
     ) -> Result<Self, TextSessionError> {
-        Self::start_inner(None, signer, waker)
+        Self::start_inner(/*config*/ None, signer, waker)
     }
 
     fn start_inner(
@@ -276,7 +276,7 @@ async fn run(
                     break;
                 }
                 Some(TextCommand::Submit { request_id, text }) => emit(unsigned::closed(
-                    0,
+                    /*connection_id*/ 0,
                     request_id,
                     &text,
                     "Input was not transmitted: original Root chat owner is not authenticated",

@@ -112,7 +112,7 @@ pub(super) fn decode(bytes: &[u8]) -> Result<SavedMaterial, RecoveryError> {
     let selected_bundle = r.digest()?;
     let outcome_unit_profile = r.digest()?;
     let input_width = u16::from_be_bytes(r.array()?);
-    let n = r.read_count(64)?;
+    let n = r.read_count(/*limit*/ 64)?;
     let mut training_episodes = Vec::with_capacity(n);
     for _ in 0..n {
         training_episodes.push(CellQ24DatasetEpisodeV1 {
@@ -121,7 +121,7 @@ pub(super) fn decode(bytes: &[u8]) -> Result<SavedMaterial, RecoveryError> {
             decision_support_digest: r.digest()?,
         });
     }
-    let n = r.read_count(64)?;
+    let n = r.read_count(/*limit*/ 64)?;
     let mut excluded_episodes = Vec::with_capacity(n);
     for _ in 0..n {
         excluded_episodes.push(r.id()?);
@@ -148,7 +148,7 @@ pub(super) fn decode(bytes: &[u8]) -> Result<SavedMaterial, RecoveryError> {
     let original_head = r.digest()?;
     let evidence_id = r.id()?;
     let principal_id = r.id()?;
-    if r.take(1)? != [2] {
+    if r.take(/*n*/ 1)? != [2] {
         return Err(invalid());
     }
     let evidence = SignedLearningEvidenceV1 {
@@ -277,7 +277,7 @@ impl<'a> Reader<'a> {
         Ok(n)
     }
     fn read_text(&mut self) -> Result<&'a str, RecoveryError> {
-        let n = self.read_count(128)?;
+        let n = self.read_count(/*limit*/ 128)?;
         std::str::from_utf8(self.take(n)?).map_err(|_| invalid())
     }
     fn id(&mut self) -> Result<StableId, RecoveryError> {

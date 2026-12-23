@@ -40,10 +40,10 @@ impl AgentOutput {
             ServerNotification::ItemStarted(started)
                 if started.thread_id == output.thread_id && started.turn_id == output.turn_id =>
             {
-                let ThreadItem::AgentMessage { id, .. } = &started.item else {
+                let ThreadItem::AgentMessage { id, text, .. } = &started.item else {
                     return Ok(());
                 };
-                (id.as_str(), "", Update::Started)
+                (id.as_str(), text.as_str(), Update::Started)
             }
             ServerNotification::AgentMessageDelta(delta)
                 if delta.thread_id == output.thread_id && delta.turn_id == output.turn_id =>
@@ -80,6 +80,9 @@ impl AgentOutput {
             .map(|item| item.bytes)
             .sum();
         let previous = index.map(|index| &self.items[index]);
+        if matches!(update, Update::Started) && previous.is_some() {
+            return Ok(());
+        }
         let old_bytes = previous.map_or(0, |item| item.bytes);
         let end = start + old_bytes;
         if previous.is_some_and(|item| item.completed) {
@@ -91,7 +94,7 @@ impl AgentOutput {
             };
         }
         let new_bytes = match update {
-            Update::Started => Some(old_bytes),
+            Update::Started => Some(text.len()),
             Update::Delta => old_bytes.checked_add(text.len()),
             Update::Completed => Some(text.len()),
         }
@@ -106,7 +109,7 @@ impl AgentOutput {
             return Err("output item metadata limit exceeded".to_string());
         }
         match update {
-            Update::Started => {}
+            Update::Started => output.output.insert_str(end, text),
             Update::Delta => output.output.insert_str(end, text),
             Update::Completed => output.output.replace_range(start..end, text),
         }
@@ -180,3 +183,7 @@ impl AgentOutput {
 #[cfg(test)]
 #[path = "native_agent_output_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "native_agent_output_history_tests.rs"]
+mod historical_tests;

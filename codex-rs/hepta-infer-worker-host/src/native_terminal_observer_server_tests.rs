@@ -133,6 +133,9 @@ fn fixture() -> Fixture {
                 payload,
                 binding,
                 event,
+                teacher_answer: None,
+                passive_answer: None,
+                plain_without_cognitive_context: false,
             },
             &output,
         )

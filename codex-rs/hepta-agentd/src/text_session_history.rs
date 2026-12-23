@@ -55,7 +55,7 @@ impl AgentdTextRequests {
     pub(super) async fn refresh_snapshot_activity(
         &self,
     ) -> Result<TextHistorySnapshot, TextSessionError> {
-        let (page, notice) = self.display_page(None).await?;
+        let (page, notice) = self.display_page(/*cursor*/ None).await?;
         let mut state = self.shared.current()?;
         let mut turns = page
             .data

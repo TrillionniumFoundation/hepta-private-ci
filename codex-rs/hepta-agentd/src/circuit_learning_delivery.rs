@@ -48,7 +48,7 @@ pub async fn deliver_circuit_learning_v1(
         request,
         owners,
         DeliveryMode::FirstAttempt,
-        None,
+        /*source_recheck*/ None,
     )
     .await
 }
@@ -88,7 +88,7 @@ pub async fn reconcile_circuit_learning_v1(
         request,
         owners,
         DeliveryMode::Readback,
-        None,
+        /*source_recheck*/ None,
     )
     .await
 }

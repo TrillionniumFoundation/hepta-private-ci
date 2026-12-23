@@ -197,7 +197,7 @@ impl<W: AnchorWitnessStore> DurableCircuitTaskSourceV1<W> {
         let journal = LockedFileProductEvaluationExecutionStoreV1::create(file, binding)
             .map_err(|_| Error::Unavailable)?;
         witness
-            .compare_and_swap(None, anchor(journal.anchor()))
+            .compare_and_swap(/*expected*/ None, anchor(journal.anchor()))
             .map_err(|_| Error::CommitUncertain)?;
         Ok(Self(Arc::new(Mutex::new(SourceOwner {
             journal,

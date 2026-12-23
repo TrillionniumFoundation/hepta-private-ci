@@ -16,6 +16,7 @@ use codex_hepta_automation::TaskFlowStepState;
 use codex_model_provider::PROVIDER_EFFECT_IDEMPOTENCY_KEY_HEADER;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
+use sqlx::ConnectOptions;
 use wiremock::Mock;
 use wiremock::MockServer;
 use wiremock::ResponseTemplate;
@@ -180,11 +181,19 @@ async fn local_terminal_recovery_preserves_uncertain_history_without_provider_lo
             .await,
         Err(AuthorizedEffectError::TaskFlow(TaskFlowError::StaleFence))
     ));
-    let fault_pool = sqlx::sqlite::SqlitePoolOptions::new()
-        .max_connections(/*max*/ 1)
-        .connect_with(sqlx::sqlite::SqliteConnectOptions::new().filename(fixture.store.path()))
-        .await
-        .expect("open projection fault fixture");
+    let fault_url = sqlx::sqlite::SqliteConnectOptions::new()
+        .filename(fixture.store.path())
+        .to_url_lossy();
+    let fault_options = fault_url
+        .as_str()
+        .parse::<sqlx::sqlite::SqliteConnectOptions>()
+        .expect("parse projection fault database URL");
+    assert_eq!(fault_options.get_filename(), fixture.store.path());
+    let fault_pool = codex_state::SqliteConfig::open_existing_lazy_durable_evidence_url(
+        fault_url.as_str(),
+        sqlx::sqlite::SqlitePoolOptions::new().max_connections(/*max*/ 1),
+    )
+    .expect("open projection fault fixture");
     let reconciliation_query =
         "SELECT observation, evidence_digest FROM taskflow_effect_dispatch_reconciliations
          WHERE owner_agent_id = ? AND run_id = ? AND step_id = ? AND attempt = ?";

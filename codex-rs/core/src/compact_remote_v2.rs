@@ -810,7 +810,7 @@ mod tests {
         let (tx_event, rx_event) = mpsc::channel(events.len().max(1));
         for event in events {
             tx_event
-                .try_send(event)
+                .try_send(crate::client_common::ProviderEventEnvelope::plain(event))
                 .expect("response stream test channel should have capacity");
         }
         drop(tx_event);

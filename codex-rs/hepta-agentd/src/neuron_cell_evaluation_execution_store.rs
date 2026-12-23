@@ -68,7 +68,7 @@ impl<W: AnchorWitnessStore> OriginalCellEvaluationExecutionStoreV1<W> {
         if initial.sequence != 1 {
             return Err(Error::Binding("new execution file is not empty"));
         }
-        witness.compare_and_swap(None, initial)?;
+        witness.compare_and_swap(/*expected*/ None, initial)?;
         let mut owner = Self {
             journal,
             witness,

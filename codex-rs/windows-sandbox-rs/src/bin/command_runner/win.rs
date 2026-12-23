@@ -23,6 +23,7 @@ use codex_windows_sandbox::ConsoleMode;
 use codex_windows_sandbox::ErrorPayload;
 use codex_windows_sandbox::ErrorStage;
 use codex_windows_sandbox::ExitPayload;
+use codex_windows_sandbox::FilesystemPreparationRequest;
 use codex_windows_sandbox::FramedMessage;
 use codex_windows_sandbox::IPC_PROTOCOL_VERSION;
 use codex_windows_sandbox::LocalSid;
@@ -35,6 +36,7 @@ use codex_windows_sandbox::SpawnReady;
 use codex_windows_sandbox::SpawnRequest;
 use codex_windows_sandbox::StderrMode;
 use codex_windows_sandbox::StdinMode;
+use codex_windows_sandbox::UnqualifiedFilesystemPreparation;
 use codex_windows_sandbox::WindowsSandboxTokenMode;
 use codex_windows_sandbox::allow_null_device;
 use codex_windows_sandbox::create_readonly_token_with_caps_and_user_from;
@@ -99,6 +101,7 @@ struct IpcSpawnedProcess {
     hpc_handle: Option<HANDLE>,
     pipe_handles: Option<PipeSpawnHandles>,
     loader_diagnostic_token: Option<OwnedWinHandle>,
+    _filesystem_preparation: UnqualifiedFilesystemPreparation,
 }
 
 /// Small RAII wrapper for raw Win32 handles.
@@ -313,6 +316,24 @@ fn spawn_ipc_process(req: &SpawnRequest) -> Result<IpcSpawnedProcess> {
         .map(LocalSid::as_ptr)
         .collect();
     let base = OwnedWinHandle::new(unsafe { get_current_token_for_restriction()? });
+    let preparation_request = || FilesystemPreparationRequest {
+        setup: codex_windows_sandbox::SandboxSetupRequest {
+            permissions: &permissions,
+            command_cwd: &req.cwd,
+            env_map: &req.env,
+            codex_home: &req.real_codex_home,
+            proxy_enforced: req.network_proxy_restricting_sid.is_some(),
+        },
+        root_resolution,
+        filesystem_roles,
+        role,
+        transport_identities: &req.cap_sids,
+        network_route: req.network_proxy_restricting_sid.as_deref(),
+    };
+    // SAFETY: base owns this live token during observation, which retains its own handle.
+    let borrowed_base = unsafe { BorrowedHandle::borrow_raw(base.raw() as _) };
+    let mut filesystem_preparation =
+        UnqualifiedFilesystemPreparation::observe_existing(preparation_request(), borrowed_base)?;
     let h_token = OwnedWinHandle::new(unsafe {
         match token_mode {
             WindowsSandboxTokenMode::ReadOnlyCapability => {
@@ -350,6 +371,7 @@ fn spawn_ipc_process(req: &SpawnRequest) -> Result<IpcSpawnedProcess> {
     let mut hpc_handle: Option<HANDLE> = None;
     let mut pipe_handles = None;
     let (pi, job, stdout_handle, stderr_handle, stdin_handle) = if req.tty {
+        filesystem_preparation.revalidate_for(preparation_request())?;
         let (pi, mut conpty) = codex_windows_sandbox::spawn_conpty_process_as_user(
             h_token.raw(),
             &req.command,
@@ -387,6 +409,7 @@ fn spawn_ipc_process(req: &SpawnRequest) -> Result<IpcSpawnedProcess> {
         } else {
             StdinMode::Closed
         };
+        filesystem_preparation.revalidate_for(preparation_request())?;
         let spawned_pipes: PipeSpawnHandles = spawn_process_with_pipes(
             h_token.raw(),
             &req.command,
@@ -420,6 +443,7 @@ fn spawn_ipc_process(req: &SpawnRequest) -> Result<IpcSpawnedProcess> {
         hpc_handle,
         pipe_handles,
         loader_diagnostic_token: diagnose_loader.then_some(h_token),
+        _filesystem_preparation: filesystem_preparation,
     })
 }
 

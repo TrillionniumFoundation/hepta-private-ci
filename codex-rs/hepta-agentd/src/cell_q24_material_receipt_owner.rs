@@ -316,7 +316,11 @@ impl<EW: AnchorWitnessStore, DW: AnchorWitnessStore>
             return Err(binding::invalid("exact new Experience cut"));
         }
         binding::require_new_work(&self.config, started_at)?;
-        let material = binding::read_material(&self.config, &mut sources, false)?;
+        let material = binding::read_material(
+            &self.config,
+            &mut sources,
+            /*completed_receipt_readback*/ false,
+        )?;
         binding::require_new_work(&self.config, started_at)?;
         let config = &self.config;
         let key = &self.experience_key;
@@ -325,7 +329,7 @@ impl<EW: AnchorWitnessStore, DW: AnchorWitnessStore>
             let issued_at = binding::new_work_time(config, started_at)?;
             binding::verify_freeze(config, sources.ledger, &material, issued_at)
                 .map_err(|_| binding::owner_invalid("original freeze at Experience claim"))?;
-            let receipt = binding::receipt(config, None, &material, issued_at)
+            let receipt = binding::receipt(config, /*experience*/ None, &material, issued_at)
                 .map_err(|_| binding::owner_invalid("original Experience receipt"))?;
             binding::signed_bytes(
                 config,
@@ -451,12 +455,21 @@ impl<EW: AnchorWitnessStore, DW: AnchorWitnessStore>
         let (payload, attestation) = learning_owner_evidence::decode(bytes)?;
         // This readback-only path is reached after the original journal was
         // physically read as Completed. It cannot bypass a new-work deadline.
-        let material = binding::read_material(&self.config, sources, true)?;
-        let receipt = binding::receipt(&self.config, None, &material, attestation.issued_at)?;
+        let material = binding::read_material(
+            &self.config,
+            sources,
+            /*completed_receipt_readback*/ true,
+        )?;
+        let receipt = binding::receipt(
+            &self.config,
+            /*experience*/ None,
+            &material,
+            attestation.issued_at,
+        )?;
         if payload != learning_iteration_receipt_signing_bytes_v1(&receipt)? {
             return Err(binding::invalid("original Experience payload"));
         }
-        binding::require_snapshot_receipt(sources.snapshot, 0, &receipt)?;
+        binding::require_snapshot_receipt(sources.snapshot, /*index*/ 0, &receipt)?;
         if self.experience.read(&self.experience_saved)? != bytes {
             return Err(LearningOriginalOwnerErrorV1::CommitUncertain.into());
         }
@@ -503,7 +516,7 @@ impl<EW: AnchorWitnessStore, DW: AnchorWitnessStore>
         if payload != learning_iteration_receipt_signing_bytes_v1(&receipt)? {
             return Err(binding::invalid("original Dataset payload"));
         }
-        binding::require_snapshot_receipt(sources.snapshot, 1, &receipt)?;
+        binding::require_snapshot_receipt(sources.snapshot, /*index*/ 1, &receipt)?;
         let original_experience_bytes = learning_owner_evidence::encode(
             &learning_iteration_receipt_signing_bytes_v1(&experience.receipt)?,
             &experience.attestation,

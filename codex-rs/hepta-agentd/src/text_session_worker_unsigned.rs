@@ -60,7 +60,8 @@ pub(super) async fn close(
             // An earlier Sign committed but its response was lost. Only an
             // original reference/status lookup is permitted, never dispatch.
             requests.restore_signed(envelope.clone())?;
-            let reference = recovery::reference(config, request_id, &envelope, true)?;
+            let reference =
+                recovery::reference(config, request_id, &envelope, /*lookup_only*/ true)?;
             Ok(TextWorkerEvent::Recovered {
                 connection_id: requests.connection_id(),
                 reference,

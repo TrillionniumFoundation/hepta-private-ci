@@ -27,7 +27,12 @@ pub(super) async fn restore(
         if !intents.contains_key(&request_id) && intents.len() >= MAX_RETAINED {
             return Err(TextSessionError::Capacity);
         }
-        let reference = reference(&owner.route, &request_id, &envelope, true)?;
+        let reference = reference(
+            &owner.route,
+            &request_id,
+            &envelope,
+            /*lookup_only*/ true,
+        )?;
         // Retain before publishing the UI projection. Even an early UI command
         // can only status-lookup this recovered identity in AgentdTextRequests.
         session.requests.restore_signed(envelope.clone())?;
@@ -48,7 +53,7 @@ pub(super) async fn restore(
             reference,
         })?;
     }
-    let page = session.requests.history_page(None).await?;
+    let page = session.requests.history_page(/*cursor*/ None).await?;
     let earlier_cursor = page.earlier_cursor.clone();
     emit(TextWorkerEvent::History {
         connection_id: session.requests.connection_id(),

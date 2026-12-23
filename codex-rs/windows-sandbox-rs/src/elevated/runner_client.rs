@@ -1,3 +1,5 @@
+use crate::filesystem_preparation::FilesystemPreparationRequest;
+use crate::filesystem_preparation::UnqualifiedFilesystemPreparation;
 use crate::identity::ManagedAccountSource;
 use crate::identity::SandboxCreds;
 use crate::ipc_framed::ErrorPayload;
@@ -9,7 +11,6 @@ use crate::ipc_framed::SpawnRequest;
 use crate::ipc_framed::read_frame;
 use crate::ipc_framed::write_frame;
 use crate::managed_token_policy::ManagedTokenSnapshot;
-use crate::prepared_filesystem::PreparedFilesystemAclContext;
 use crate::runner_pipe::PIPE_ACCESS_INBOUND;
 use crate::runner_pipe::PIPE_ACCESS_OUTBOUND;
 use crate::runner_pipe::connect_pipe;
@@ -122,12 +123,12 @@ pub(crate) struct RunnerTransport {
 pub(crate) struct OriginalManagedRunnerProcess {
     process: OwnedHandle,
     token: OwnedHandle,
-    filesystem: PreparedFilesystemAclContext,
+    filesystem: UnqualifiedFilesystemPreparation,
 }
 
 impl OriginalManagedRunnerProcess {
     pub(crate) fn readback(&mut self) -> Result<[ManagedTokenSnapshot; 2]> {
-        self.filesystem.validate_for_token(self.token.as_handle())?;
+        self.filesystem.revalidate()?;
         anyhow::ensure!(
             unsafe {
                 WaitForSingleObject(
@@ -162,7 +163,7 @@ impl OriginalManagedRunnerProcess {
             } == 258,
             "original managed process exited during readback"
         );
-        self.filesystem.validate_for_token(self.token.as_handle())?;
+        self.filesystem.revalidate()?;
         Ok(result)
     }
 }
@@ -434,6 +435,23 @@ pub(crate) fn spawn_runner_transport(
         root_resolution,
         filesystem_roles,
     )?;
+    let root_environment = root_resolution.request_environment(&spawn_request.env)?;
+    let role = match crate::token_mode_for_permission_profile(
+        &spawn_request.permission_profile,
+        &spawn_request.workspace_roots,
+        &spawn_request.cwd,
+        &root_environment,
+    )? {
+        crate::WindowsSandboxTokenMode::ReadOnlyCapability => crate::FilesystemCapabilityRole::Read,
+        crate::WindowsSandboxTokenMode::WritableRootsCapability => {
+            crate::FilesystemCapabilityRole::Write
+        }
+    };
+    filesystem_roles.validate_transport_mirror(
+        role,
+        &spawn_request.cap_sids,
+        spawn_request.network_proxy_restricting_sid.as_deref(),
+    )?;
     let managed_source = ManagedAccountSource::select(codex_home, sandbox_creds)?;
     let (pipe_in_name, pipe_out_name) = pipe_pair();
     let (h_pipe_in, h_pipe_out) =
@@ -528,9 +546,21 @@ pub(crate) fn spawn_runner_transport(
         let token = unsafe { OwnedHandle::from_raw_handle(token as _) };
         // Observe setup's actual grants with this original PI's held token.
         // These parent-local query owners never cross the runner IPC boundary.
-        let filesystem = PreparedFilesystemAclContext::observe_existing(
-            &spawn_request.real_codex_home,
-            filesystem_roles,
+        let filesystem = UnqualifiedFilesystemPreparation::observe_existing(
+            FilesystemPreparationRequest {
+                setup: crate::SandboxSetupRequest {
+                    permissions: &permissions,
+                    command_cwd: &spawn_request.cwd,
+                    env_map: &spawn_request.env,
+                    codex_home: &spawn_request.real_codex_home,
+                    proxy_enforced: spawn_request.network_proxy_restricting_sid.is_some(),
+                },
+                root_resolution,
+                filesystem_roles,
+                role,
+                transport_identities: &spawn_request.cap_sids,
+                network_route: spawn_request.network_proxy_restricting_sid.as_deref(),
+            },
             token.as_handle(),
         )?;
         let birth = OriginalManagedRunnerProcess {

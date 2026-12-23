@@ -84,6 +84,8 @@ mod elevated_admission_tests;
 #[cfg(target_os = "windows")]
 mod env;
 #[cfg(target_os = "windows")]
+mod filesystem_preparation;
+#[cfg(target_os = "windows")]
 mod filesystem_read_acl;
 #[cfg(target_os = "windows")]
 mod helper_materialization;
@@ -270,6 +272,10 @@ pub use elevated_admission::require_elevated_filesystem_isolation;
 pub use elevated_impl::ElevatedSandboxProfileCaptureRequest;
 #[cfg(target_os = "windows")]
 pub use elevated_impl::run_windows_sandbox_capture_for_permission_profile as run_windows_sandbox_capture_for_permission_profile_elevated;
+#[cfg(target_os = "windows")]
+pub use filesystem_preparation::FilesystemPreparationRequest;
+#[cfg(target_os = "windows")]
+pub use filesystem_preparation::UnqualifiedFilesystemPreparation;
 #[cfg(target_os = "windows")]
 pub use filesystem_read_acl::HeldFilesystemReadAcl;
 #[cfg(target_os = "windows")]

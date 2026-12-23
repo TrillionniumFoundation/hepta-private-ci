@@ -467,3 +467,9 @@ async fn active_provider_policy_governs_websocket_prewarm_and_turn() -> Result<(
     server.shutdown().await;
     Ok(())
 }
+
+#[path = "visible_provider_capture_tests.rs"]
+mod visible_capture;
+
+#[path = "provider_tool_binding_tests.rs"]
+mod provider_tool_binding;

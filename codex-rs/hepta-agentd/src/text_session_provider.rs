@@ -99,7 +99,7 @@ async fn connect(route_file: &Path) -> Result<RemoteAppServerClient, TextSession
             opt_out_notification_methods: Vec::new(),
             channel_capacity: 4,
         },
-        32,
+        /*event_channel_capacity*/ 32,
     )
     .await
     .map_err(unavailable)?;

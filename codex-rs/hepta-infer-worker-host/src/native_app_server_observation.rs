@@ -28,6 +28,10 @@ impl NativeTurnObservation {
         }
     }
 
+    pub(super) fn binding(&self) -> &CodexTurnBinding {
+        &self.binding
+    }
+
     /// Local cancellation/deadline already observed at event selection wins
     /// over text publication, while authenticated usage/terminal facts remain.
     pub(super) fn observe_selected_event(
