@@ -89,7 +89,6 @@ class AcquisitionOracleTests(unittest.TestCase):
             check_result("unchecked-create", -9, fixture("unchecked-create"))
 
 
-
 # Copied from run 51227231436, artifact 17619899626, positive.log.
 # SHA-256: 75e02b7402ae913ceb7b1b38cf94e56ba57f22ad3381637e082e046a1e26deec
 # This parser fixture qualifies no native negative-control execution.
@@ -112,8 +111,12 @@ class ProgressPrefixTests(unittest.TestCase):
     def test_preserves_all_three_lane_contracts_with_optional_progress(self):
         for lane in ("positive", "unchecked-create", "path-check-open"):
             output = fixture(lane)
-            progressed = output.replace("] codex-utils-path", "] (1/2) codex-utils-path", 1)
-            progressed = progressed.replace("] codex-utils-path", "] (2/2) codex-utils-path", 1)
+            progressed = output.replace(
+                "] codex-utils-path", "] (1/2) codex-utils-path", 1
+            )
+            progressed = progressed.replace(
+                "] codex-utils-path", "] (2/2) codex-utils-path", 1
+            )
             for candidate in (output, progressed, progressed.replace("\n", "\r\n")):
                 with self.subTest(lane=lane, output=candidate):
                     self.assertEqual(
@@ -134,8 +137,17 @@ class ProgressPrefixTests(unittest.TestCase):
                 check_result("positive", 0, changed)
 
     def test_rejects_non_numeric_or_malformed_progress(self):
-        for counter in ("(one/2)", "(1/two)", "(1/2 extra)", "1/2", "(1/-2)", "(1/2/3)"):
-            changed = NATIVE_POSITIVE_PROGRESS.replace("(1/2)", counter).replace("(2/2)", counter)
+        for counter in (
+            "(one/2)",
+            "(1/two)",
+            "(1/2 extra)",
+            "1/2",
+            "(1/-2)",
+            "(1/2/3)",
+        ):
+            changed = NATIVE_POSITIVE_PROGRESS.replace("(1/2)", counter).replace(
+                "(2/2)", counter
+            )
             with self.subTest(counter=counter), self.assertRaises(RuntimeError):
                 check_result("positive", 0, changed)
 
@@ -146,11 +158,16 @@ class ProgressPrefixTests(unittest.TestCase):
             (0, NATIVE_POSITIVE_PROGRESS.replace("2 tests run", "3 tests run")),
             (0, NATIVE_POSITIVE_PROGRESS.replace("created=false", "created=true")),
             (0, NATIVE_POSITIVE_PROGRESS.replace("swapped=true", "swapped=false")),
-            (0, NATIVE_POSITIVE_PROGRESS.replace("redirected=false", "redirected=true")),
+            (
+                0,
+                NATIVE_POSITIVE_PROGRESS.replace("redirected=false", "redirected=true"),
+            ),
         ):
-            with self.subTest(exit_code=exit_code, output=changed), self.assertRaises(RuntimeError):
+            with (
+                self.subTest(exit_code=exit_code, output=changed),
+                self.assertRaises(RuntimeError),
+            ):
                 check_result("positive", exit_code, changed)
-
 
 
 if __name__ == "__main__":
