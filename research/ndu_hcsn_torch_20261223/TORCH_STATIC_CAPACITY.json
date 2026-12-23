@@ -1,0 +1,63 @@
+{
+  "complete_32mib_bound_proved": false,
+  "conditional_format_model": {
+    "assumptions": [
+      "Every primitive NPY header is at most 256 bytes",
+      "Default zlib compressBound-style overhead model applies",
+      "ZIP64/descriptor allowance is 152+2*filename bytes plus 98 end bytes per NPZ"
+    ],
+    "core_npz_bytes": 21511462,
+    "default_deflate_overhead_model": 419778,
+    "is_unconditional_producer_bound": false,
+    "npy_header_per_field": 256,
+    "npy_headers": 5970176,
+    "remaining_to_32mib_before_other_content": 12042970,
+    "zip_structure": 5132292
+  },
+  "fixed_22_source_bytes": 157931,
+  "groups": {
+    "fd_baseline": {
+      "cases": 6,
+      "npy_fields": 126,
+      "raw_bytes": 57648
+    },
+    "fd_coordinate": {
+      "cases": 336,
+      "npy_fields": 20496,
+      "per_case_raw_bytes": 26456,
+      "raw_bytes": 8889216
+    },
+    "invalid": {
+      "cases": 35,
+      "npy_fields": 373,
+      "raw_bytes": 79824
+    },
+    "numerical": {
+      "cases": 96,
+      "npy_fields": 2016,
+      "raw_bytes": 824160
+    },
+    "structure": {
+      "cases": 20,
+      "npy_fields": 310,
+      "raw_bytes": 138368
+    }
+  },
+  "id_width_assumption": "At most eight bytes per saved integer ID; no ID words read",
+  "largest_raw_array_bytes": 16512,
+  "longest_npy_filename_bytes": 33,
+  "not_bounded_by_this_inventory": [
+    "Uncapped exception message and traceback text",
+    "Uncapped environment/package/threadpool metadata",
+    "EVIDENCE_INDEX/result JSON, six reference sources and receipts",
+    "Outer archive, cloud status and complete stdout/stderr"
+  ],
+  "provider_cap_bytes": 33554432,
+  "raw_array_byte_upper_bound": 9989216,
+  "required_gate": "Measure complete original output bytes before collection; preserve oversize/failed originals durably and never auto-release missing-main-archive output",
+  "schema": "hepta.ndu.torch-static-artifact-capacity.v1",
+  "scientific_closure_sha256": "16cbaa844f3f0e5dbcca39dd37b18a9a4be598e2a7703fa8813b9ef6d86eafb5",
+  "scope": "Static PASS-layout arithmetic; no Torch/NumPy import, scientific data or qualification execution",
+  "total_cases": 493,
+  "total_npy_fields": 23321
+}

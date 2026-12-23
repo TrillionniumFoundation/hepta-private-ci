@@ -1,0 +1,131 @@
+{
+  "schema": "hepta.ndu.current-colab-private600-static-admission.v1",
+  "scope": "Read-only installed-source review; no private scientific request or environment allocation performed.",
+  "source_identities": {
+    "resource_profiles.py": {
+      "bytes": 14926,
+      "sha256": "c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa"
+    },
+    "colab_private_cpu600.py": {
+      "bytes": 16064,
+      "sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9"
+    },
+    "colab_private_owned_encoder.py": {
+      "bytes": 149178,
+      "sha256": "fa49986624c5ebe344a9c3cdfacd53f25f114b78e217dde774221e7cdf171276"
+    },
+    "remote_runner.py": {
+      "bytes": 42920,
+      "sha256": "80b94654b31fb659a1468f4ffa634ce31f99f13308275684da6c0ed74fa37171"
+    },
+    "hepta_colab.py": {
+      "bytes": 65895,
+      "sha256": "88cd82b7cf72fe78644b87246a14e0b123224358f9d6f53a560eb3fef0d9a00c"
+    }
+  },
+  "selected_candidate": {
+    "profile": "private-ml-cpu600-as16g-art96m-v1",
+    "resource_contract_sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625",
+    "private_protocol_schema": "hepta-colab-private-inputs-cpu600-v1",
+    "private_protocol_sha256": "1c300b275fdf0d75d5e25fb012caa829a3979dddd90ba6cee50cc8f4fc5f94c9",
+    "accepts_new_source_by_exact_payload_digest": true,
+    "fixed_encoder_source_required": false,
+    "max_source_bytes": 262144,
+    "max_declared_artifacts": 32,
+    "required_artifacts": [
+      "hepta-input-attestation.json",
+      "hepta-process-resources.json"
+    ],
+    "private_input_manifest": {
+      "schema": "hepta-private-input-manifest-v1",
+      "required_fields": [
+        "schema",
+        "owning_task",
+        "is_private",
+        "license_name",
+        "total_bytes",
+        "files"
+      ],
+      "file_fields": [
+        "name",
+        "path",
+        "bytes",
+        "sha256"
+      ],
+      "max_files": 16,
+      "max_file_bytes": 4194304,
+      "max_total_bytes": 8388608,
+      "max_transport_bundle_bytes": 9437184,
+      "owner_private_single_link_regular_files": true,
+      "authenticated_contents_transport": true,
+      "before_after_identity_attestations": true
+    },
+    "limits": {
+      "wall_seconds": 600,
+      "cpu_seconds": [
+        550,
+        560
+      ],
+      "address_space_bytes": 17179869184,
+      "single_work_file_bytes": 4194304,
+      "nofile": 64,
+      "core_bytes": 0,
+      "nice": 15,
+      "affinity_count": 1,
+      "cgroup_enforced": false,
+      "aggregate_ram_or_cpu_quota_claimed": false,
+      "declared_artifact_budget_bytes": 100663296,
+      "provider_output_stream_limit_bytes": 8388608
+    },
+    "output_enforcement": {
+      "generic_runner_checks_each_artifact": true,
+      "generic_runner_aggregate_sum_check": false,
+      "ordinary_collect_default_bytes": 67108864,
+      "required_explicit_collect_max_bytes": 100663296,
+      "collect_limits_declared_artifacts_sum": true,
+      "provider_logs_collected_separately": true,
+      "required_wrapper_aggregate_cap_including_log_reserve": 100663296,
+      "predeclared_lossless_volumes_required": true,
+      "may_write_oversize_intermediate_zip": false,
+      "required_precollect_gate": "Verify terminal stopped state, status, every predeclared volume, full size/SHA and complete aggregate before ordinary collect/release. Missing/oversize/archive failure retains owned runtime; no automatic scientific rerun."
+    }
+  },
+  "owned_encoder_separate": {
+    "profile": "private-owned-encoder-cpu1560-as16g-art96m-v1",
+    "fixed_science_source_sha256": "7cbb6e016b0294cb69d280ef90cc17c74405490ecd051b7b7acd6b3c4ace8db5",
+    "fixed_input_names": [
+      "SCIENCE_SOURCES.json",
+      "CURRENT.f32",
+      "BANK_ORIGINALS.tar.gz",
+      "QUALIFIED_COHORT.json",
+      "ROOT_QUALIFICATION.json",
+      "ENCODER_REQUEST.json"
+    ],
+    "accepts_arbitrary_new_natural_worker": false
+  },
+  "prospective_natural_transport": {
+    "reported_bank_bytes_approximately": 2770000,
+    "bank_must_be_reverified_by_exact_private_manifest": true,
+    "input_contract_compatible_if_all_extra_declared_inputs_fit": true,
+    "reported_one_arm_bound_MiB": 92.58,
+    "example_max_data_volumes_at_4MiB": 24,
+    "remaining_declared_slots_after_two_attestations_and_24_volumes": 6,
+    "compatibility_requires_new_reviewed_transport_wrapper": true,
+    "unchanged_desktop_bootstrap_claimed_compatible": false
+  },
+  "environment_route": {
+    "qualification": "Public profile with existing 9,221,712-byte public original archive; 32MiB result budget.",
+    "natural": "Generic private600 profile with the private bank kept off public URLs and source payloads.",
+    "observed_prior_public_vjp": {
+      "python": "3.13.18",
+      "numpy": "2.4.6",
+      "scipy": "1.16.3",
+      "mpmath": "1.3.0",
+      "torch_metadata": "2.14.1+cpu",
+      "torch_module_spec_found": true,
+      "torch_import_performed": false
+    },
+    "future_natural_gate": "Actual four-package import versions and module-entry identities must match the completed Torch qualification; no inference from desktop 3.12.3.",
+    "desktop_overlay": "Retained, reviewed fallback only; no desktop Torch science executed."
+  }
+}
