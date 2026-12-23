@@ -1,0 +1,48 @@
+{
+  "base_commit": "f3f73e2a24371ddea2d72e50733649bb4c50d298",
+  "stages": [
+    {
+      "file": "01_default_sparse_kernel_contract.patch",
+      "sha256": "48b5eba6d19c9f61d1e98f18874378254f0d37cfb0347b893c5462fb7c9d1063",
+      "files": [
+        "codex-rs/hepta-neuron/src/cell.rs",
+        "codex-rs/hepta-neuron/src/cell_binding.rs",
+        "codex-rs/hepta-neuron/src/cell_inference.rs",
+        "codex-rs/hepta-neuron/src/cell_journal.rs",
+        "codex-rs/hepta-neuron/src/cell_journal_codec.rs",
+        "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_kernel.rs",
+        "codex-rs/hepta-neuron/src/cell_kernel_compat_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_owner.rs",
+        "codex-rs/hepta-neuron/src/cell_types.rs",
+        "codex-rs/hepta-neuron/src/lib.rs",
+        "codex-rs/hepta-neuron/src/runtime_types.rs"
+      ],
+      "added_lines": 481,
+      "deleted_lines": 162
+    },
+    {
+      "file": "02_temporal_trace_kernel.patch",
+      "sha256": "eab5d147abb533b127a1abd284f7ba5193620357c4c1bfce8d5dc4e29aee282e",
+      "files": [
+        "codex-rs/hepta-neuron/src/lib.rs",
+        "codex-rs/hepta-neuron/src/temporal_trace.rs",
+        "codex-rs/hepta-neuron/src/temporal_trace_tests.rs"
+      ],
+      "added_lines": 355,
+      "deleted_lines": 0
+    },
+    {
+      "file": "03_temporal_owner_recovery_tests.patch",
+      "sha256": "236febd3824b4835ad1d887daf87f2517e509c216be30263617e0e0b9273c0bb",
+      "files": [
+        "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_temporal_journal_tests.rs"
+      ],
+      "added_lines": 437,
+      "deleted_lines": 0
+    }
+  ],
+  "patch_apply_verified": true,
+  "final_formatted_file_hashes": "formatted_manifest.json"
+}

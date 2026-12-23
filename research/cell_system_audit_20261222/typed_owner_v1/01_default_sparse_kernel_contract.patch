@@ -1,0 +1,1264 @@
+diff --git a/codex-rs/hepta-neuron/src/cell.rs b/codex-rs/hepta-neuron/src/cell.rs
+--- a/codex-rs/hepta-neuron/src/cell.rs
++++ b/codex-rs/hepta-neuron/src/cell.rs
+@@ -1,29 +1,29 @@
+ //! Native prepare -> shared inference -> legal policy -> owner CAS pipeline.
+-//! The sparse kernel and calibration are the same mechanisms as NeuronRuntime.
++//! Kernel state is typed; the default Sparse mechanism and policy are unchanged.
+ 
+ use std::sync::Arc;
+ 
+ use codex_hepta_types::AuthorityPosture;
+ use codex_hepta_types::Digest32;
+ 
++use crate::CellCheckpointV1;
++use crate::CellKernelFrontierV1;
++use crate::CellKernelV1;
+ use crate::NeuronModelRequestV1;
+-use crate::SparseCheckpoint;
+ use crate::SparseTick;
+ use crate::cell_binding::inference_request_id;
+ use crate::cell_binding::operation_digest;
+ use crate::cell_binding::semantic_request_digest;
+ use crate::cell_types::*;
+-use crate::runtime_types::calibrate;
+-use crate::sparse::validate_sparse_frontier;
+-use crate::sparse_tick;
+-
+-pub fn prepare_cell_step(
+-    definition: &CellDefinitionV1,
+-    owner: &impl CellStateOwnerV1,
+-    encoder: &impl CellInputEncoderV1,
++use crate::runtime_types::calibrate_kernel_signal;
++
++pub fn prepare_cell_step<K: CellKernelV1>(
++    definition: &CellDefinitionV1<K>,
++    owner: &impl CellStateOwnerV1<K>,
++    encoder: &impl CellInputEncoderV1<K>,
+     input: CellStepInputV1,
+     now_micros: u64,
+-) -> Result<PreparedCellStepV1, CellExecutionError> {
++) -> Result<PreparedCellStepV1<K>, CellExecutionError> {
+     let definition_digest = definition.semantic_digest()?;
+     let request_digest = semantic_request_digest(definition_digest, &input);
+     if owner
+@@ -48,14 +48,14 @@
+     AdmittedRecovery,
+ }
+ 
+-pub(crate) fn prepare_from_snapshot(
+-    definition: &CellDefinitionV1,
+-    snapshot: CellOwnerSnapshotV1,
+-    encoder: &impl CellInputEncoderV1,
++pub(crate) fn prepare_from_snapshot<K: CellKernelV1>(
++    definition: &CellDefinitionV1<K>,
++    snapshot: CellOwnerSnapshotV1<K>,
++    encoder: &impl CellInputEncoderV1<K>,
+     input: CellStepInputV1,
+     now_micros: u64,
+     mode: CellPreparationModeV1,
+-) -> Result<PreparedCellStepV1, CellExecutionError> {
++) -> Result<PreparedCellStepV1<K>, CellExecutionError> {
+     let definition_digest = definition.semantic_digest()?;
+     if input.scope.cell_id != definition.cell_id || input.scope.principal_digest.is_zero() {
+         return Err(CellExecutionError::ScopeMismatch);
+@@ -97,19 +97,22 @@
+     let sequence = snapshot
+         .checkpoint
+         .as_ref()
+-        .map_or(0, SparseCheckpoint::sequence)
++        .map_or(0, CellCheckpointV1::sequence)
+         .checked_add(1)
+         .ok_or(CellExecutionError::CapacityExceeded)?;
+-    validate_sparse_frontier(
+-        definition.runtime.native_config_digest,
+-        input.scope.digest(),
+-        input.objective_digest,
+-        definition.bundle_digest,
+-        sequence,
+-        input.monotonic_micros,
+-        snapshot.checkpoint.as_ref(),
+-    )
+-    .map_err(|_| CellExecutionError::StateTransitionRejected)?;
++    definition
++        .native
++        .validate_frontier(
++            &CellKernelFrontierV1 {
++                scope: input.scope.digest(),
++                objective: input.objective_digest,
++                body: definition.bundle_digest,
++                sequence,
++                monotonic_micros: input.monotonic_micros,
++            },
++            snapshot.checkpoint.as_ref(),
++        )
++        .map_err(|_| CellExecutionError::StateTransitionRejected)?;
+     let encoded = encoder.encode(&CellEncodingRequestV1 {
+         scope: &input.scope,
+         source_frontier: input.source_frontier,
+@@ -152,13 +155,13 @@
+ 
+ /// Entry point for retry-aware hosts. A replay returns the exact committed
+ /// receipt without calling the encoder, model, numerical kernel or state writer.
+-pub fn enter_cell_step(
+-    definition: &CellDefinitionV1,
+-    owner: &impl CellStateOwnerV1,
+-    encoder: &impl CellInputEncoderV1,
++pub fn enter_cell_step<K: CellKernelV1>(
++    definition: &CellDefinitionV1<K>,
++    owner: &impl CellStateOwnerV1<K>,
++    encoder: &impl CellInputEncoderV1<K>,
+     input: CellStepInputV1,
+     now_micros: u64,
+-) -> Result<CellStepEntryV1, CellExecutionError> {
++) -> Result<CellStepEntryV1<K>, CellExecutionError> {
+     let digest = semantic_request_digest(definition.semantic_digest()?, &input);
+     if let Some(receipt) = owner.lookup(&input.scope, &input.operation_id, digest)? {
+         return Ok(CellStepEntryV1::Replayed(Box::new(receipt)));
+@@ -168,10 +171,10 @@
+         .map(CellStepEntryV1::Ready)
+ }
+ 
+-pub fn decide_cell(
+-    inferred: InferredCellStepV1,
+-    now_micros: u64,
+-) -> Result<CellStateProposalV1, CellExecutionError> {
++pub fn decide_cell<K: CellKernelV1>(
++    inferred: InferredCellStepV1<K>,
++    now_micros: u64,
++) -> Result<CellStateProposalV1<K>, CellExecutionError> {
+     let InferredCellStepV1 {
+         prepared,
+         output,
+@@ -190,7 +193,7 @@
+     let sequence = snapshot
+         .checkpoint
+         .as_ref()
+-        .map_or(0, SparseCheckpoint::sequence)
++        .map_or(0, CellCheckpointV1::sequence)
+         .checked_add(1)
+         .ok_or(CellExecutionError::CapacityExceeded)?;
+     let tick = SparseTick {
+@@ -204,11 +207,18 @@
+         drive_q24: output.drive_q24.clone(),
+         prediction_q24: output.prediction_q24.clone(),
+     };
+-    let (checkpoint, signal) = sparse_tick(&definition.native, &tick, snapshot.checkpoint.as_ref())
++    let (checkpoint, signal) = definition
++        .native
++        .step(&tick, snapshot.checkpoint.as_ref())
+         .map_err(|_| CellExecutionError::StateTransitionRejected)?;
+-    let (confidence_ppm, ood_ppm, calibrated_abstain) =
+-        calibrate(&definition.runtime.calibration, &signal, sequence)
+-            .map_err(|_| CellExecutionError::StateTransitionRejected)?;
++    let (confidence_ppm, ood_ppm, calibrated_abstain) = calibrate_kernel_signal(
++        &definition.runtime.calibration,
++        signal.prediction_error_q24,
++        signal.active_fraction_ppm,
++        signal.projection_count,
++        sequence,
++    )
++    .map_err(|_| CellExecutionError::StateTransitionRejected)?;
+     let checkpoint_bytes = checkpoint.bounded_encoded_bytes() as u64;
+     let resource = &definition.runtime.resource_envelope;
+     let deadline_exceeded = now_micros >= input.deadline_micros;
+@@ -262,7 +272,7 @@
+         checkpoint_before: snapshot
+             .checkpoint
+             .as_ref()
+-            .map_or(Digest32::ZERO, SparseCheckpoint::digest),
++            .map_or(Digest32::ZERO, CellCheckpointV1::digest),
+         checkpoint_after: checkpoint.digest(),
+         model_output_digest: output.output_digest,
+         representation: Arc::new(CellRepresentationV1 {
+@@ -298,9 +308,9 @@
+     })
+ }
+ 
+-pub fn commit_cell_step(
+-    owner: &mut impl CellStateOwnerV1,
+-    proposal: CellStateProposalV1,
++pub fn commit_cell_step<K: CellKernelV1>(
++    owner: &mut impl CellStateOwnerV1<K>,
++    proposal: CellStateProposalV1<K>,
+     now_micros: u64,
+ ) -> Result<CellDecisionReceiptV1, CellExecutionError> {
+     owner.commit(proposal, now_micros)
+diff --git a/codex-rs/hepta-neuron/src/cell_binding.rs b/codex-rs/hepta-neuron/src/cell_binding.rs
+--- a/codex-rs/hepta-neuron/src/cell_binding.rs
++++ b/codex-rs/hepta-neuron/src/cell_binding.rs
+@@ -5,7 +5,8 @@
+ use codex_hepta_types::Digest32;
+ use codex_hepta_types::StableId;
+ 
+-use crate::SparseCheckpoint;
++use crate::CellCheckpointV1;
++use crate::CellKernelV1;
+ use crate::canonical_feature_vector_digest_v1;
+ use crate::cell_types::*;
+ 
+@@ -20,11 +21,9 @@
+     }
+ }
+ 
+-impl CellDefinitionV1 {
++impl<K: CellKernelV1> CellDefinitionV1<K> {
+     pub fn semantic_digest(&self) -> Result<Digest32, CellExecutionError> {
+-        self.runtime
+-            .validate_native(&self.native)
+-            .map_err(|_| CellExecutionError::InvalidDefinition)?;
++        self.native.validate_runtime(&self.runtime)?;
+         if self.bundle_digest.is_zero()
+             || self.state_schema_digest.is_zero()
+             || !(1..=65_536).contains(&self.max_input_bytes)
+@@ -124,9 +123,9 @@
+     }
+ }
+ 
+-pub(crate) fn operation_digest(
++pub(crate) fn operation_digest<K: CellKernelV1>(
+     definition_digest: Digest32,
+-    snapshot: &CellOwnerSnapshotV1,
++    snapshot: &CellOwnerSnapshotV1<K>,
+     input: &CellStepInputV1,
+     encoded: &CellEncodedInputV1,
+ ) -> Digest32 {
+@@ -141,7 +140,7 @@
+         snapshot
+             .checkpoint
+             .as_ref()
+-            .map_or(Digest32::ZERO, SparseCheckpoint::digest),
++            .map_or(Digest32::ZERO, CellCheckpointV1::digest),
+         Digest32::of_bytes(&input.observation),
+         canonical_feature_vector_digest_v1(&encoded.feature_vector_q24),
+     ] {
+@@ -166,8 +165,8 @@
+ 
+ /// Bind an external operation to its complete frozen definition and semantic
+ /// input, without including the current owner revision or checkpoint.
+-pub fn canonical_cell_step_request_digest_v1(
+-    definition: &CellDefinitionV1,
++pub fn canonical_cell_step_request_digest_v1<K: CellKernelV1>(
++    definition: &CellDefinitionV1<K>,
+     input: &CellStepInputV1,
+ ) -> Result<Digest32, CellExecutionError> {
+     Ok(semantic_request_digest(
+diff --git a/codex-rs/hepta-neuron/src/cell_inference.rs b/codex-rs/hepta-neuron/src/cell_inference.rs
+--- a/codex-rs/hepta-neuron/src/cell_inference.rs
++++ b/codex-rs/hepta-neuron/src/cell_inference.rs
+@@ -7,6 +7,7 @@
+ use codex_hepta_infer_core::NeuronFeatureRequestViewV1;
+ use codex_hepta_infer_core::neuron_feature_request_view_digest_v1;
+ 
++use crate::CellKernelV1;
+ use crate::InferenceControlModelPort;
+ use crate::NeuronInferenceControlPort;
+ use crate::NeuronModelError;
+@@ -29,10 +30,10 @@
+     ) -> Result<Option<NeuronFeatureReceiptV1>, NeuronModelError>;
+ }
+ 
+-pub(crate) fn admission_for_step(
+-    prepared: &PreparedCellStepV1,
++pub(crate) fn admission_for_step<K: CellKernelV1>(
++    prepared: &PreparedCellStepV1<K>,
+     now_micros: u64,
+-) -> Result<CellInferenceAdmissionV1, CellExecutionError> {
++) -> Result<CellInferenceAdmissionV1<K>, CellExecutionError> {
+     if now_micros < prepared.input.monotonic_micros || now_micros >= prepared.input.deadline_micros
+     {
+         return Err(CellExecutionError::DeadlineExceeded);
+@@ -59,12 +60,12 @@
+ /// This compatibility entry reports only the control port's queue time; it does
+ /// not measure the host admission wait. Use [`infer_cell_with_clock`] when that
+ /// wait must be included in policy, cost, and recovery.
+-pub fn infer_cell(
+-    prepared: PreparedCellStepV1,
+-    owner: &mut impl CellStateOwnerV1,
++pub fn infer_cell<K: CellKernelV1>(
++    prepared: PreparedCellStepV1<K>,
++    owner: &mut impl CellStateOwnerV1<K>,
+     control: &mut impl NeuronInferenceControlPort,
+     now_micros: u64,
+-) -> Result<InferredCellStepV1, CellExecutionError> {
++) -> Result<InferredCellStepV1<K>, CellExecutionError> {
+     owner.admit_inference(admission_for_step(&prepared, now_micros)?)?;
+     let output = InferenceControlModelPort::new(control)
+         .execute(&prepared.model_request)
+@@ -88,12 +89,12 @@
+ /// error or invalid receipt. If it cannot be persisted, retain pending state;
+ /// readback must never replace missing cost with zero or elapsed recovery time.
+ /// The host must preserve the Cell clock epoch across journal reopen/migration.
+-pub fn infer_cell_with_clock(
+-    prepared: PreparedCellStepV1,
+-    owner: &mut impl CellStateOwnerV1,
++pub fn infer_cell_with_clock<K: CellKernelV1>(
++    prepared: PreparedCellStepV1<K>,
++    owner: &mut impl CellStateOwnerV1<K>,
+     control: &mut impl NeuronInferenceControlPort,
+     mut clock_micros: impl FnMut() -> u64,
+-) -> Result<InferredCellStepV1, CellExecutionError> {
++) -> Result<InferredCellStepV1<K>, CellExecutionError> {
+     let model_request = &prepared.model_request;
+     let request = NeuronFeatureRequestViewV1 {
+         request_id: &model_request.request_id,
+@@ -159,14 +160,14 @@
+ /// After the deadline, decide/commit force abstention while retaining actual cost.
+ /// Missing host queue measurements retain pending state without reading or
+ /// repeating native work. Recovery time is never substituted for actual usage.
+-pub fn recover_cell_inference(
+-    definition: &CellDefinitionV1,
+-    owner: &impl CellStateOwnerV1,
+-    encoder: &impl CellInputEncoderV1,
++pub fn recover_cell_inference<K: CellKernelV1>(
++    definition: &CellDefinitionV1<K>,
++    owner: &impl CellStateOwnerV1<K>,
++    encoder: &impl CellInputEncoderV1<K>,
+     input: CellStepInputV1,
+     readback: &mut impl CellInferenceReadbackPortV1,
+     now_micros: u64,
+-) -> Result<InferredCellStepV1, CellExecutionError> {
++) -> Result<InferredCellStepV1<K>, CellExecutionError> {
+     let pending = owner
+         .pending_inference(&input.scope)?
+         .ok_or(CellExecutionError::InferenceNotAdmitted)?;
+diff --git a/codex-rs/hepta-neuron/src/cell_journal.rs b/codex-rs/hepta-neuron/src/cell_journal.rs
+--- a/codex-rs/hepta-neuron/src/cell_journal.rs
++++ b/codex-rs/hepta-neuron/src/cell_journal.rs
+@@ -14,7 +14,9 @@
+ use codex_hepta_types::StableId;
+ 
+ use crate::AnchorWitnessStore;
++use crate::CellKernelV1;
+ use crate::JournalAnchor;
++use crate::SparseConfig;
+ use crate::cell_journal_codec::MAX_FRAME_BYTES;
+ use crate::cell_journal_codec::apply_record;
+ use crate::cell_journal_codec::encode_admission;
+@@ -47,18 +49,18 @@
+ /// frontiers and initial writer epochs. Changing this table requires host-owned
+ /// lifecycle transfer and journal replacement; this type does not migrate it.
+ #[derive(Clone, Debug, Eq, PartialEq)]
+-pub struct CellJournalPartitionV1 {
++pub struct CellJournalPartitionV1<K: CellKernelV1 = SparseConfig> {
+     pub scope: CellScopeV1,
+-    pub definition: CellDefinitionV1,
++    pub definition: CellDefinitionV1<K>,
+     pub source_frontier: Digest32,
+     pub writer_epoch: u64,
+ }
+ 
+-pub struct CellOwnerJournalV1<W: AnchorWitnessStore> {
++pub struct CellOwnerJournalV1<W: AnchorWitnessStore, K: CellKernelV1 = SparseConfig> {
+     file: LockedFile,
+     witness: W,
+-    specs: Vec<CellJournalPartitionV1>,
+-    owner: CellPartitionOwnerV1,
++    specs: Vec<CellJournalPartitionV1<K>>,
++    owner: CellPartitionOwnerV1<K>,
+     header: Vec<u8>,
+     head: Option<JournalAnchor>,
+     max_records: usize,
+@@ -66,11 +68,11 @@
+     healthy: bool,
+ }
+ 
+-impl<W: AnchorWitnessStore> CellOwnerJournalV1<W> {
++impl<W: AnchorWitnessStore, K: CellKernelV1> CellOwnerJournalV1<W, K> {
+     pub fn open(
+         file: File,
+         witness: W,
+-        specs: Vec<CellJournalPartitionV1>,
++        specs: Vec<CellJournalPartitionV1<K>>,
+         max_records: usize,
+     ) -> Result<Self, CellExecutionError> {
+         check_journal_limits(&specs, max_records)?;
+@@ -251,8 +253,8 @@
+     }
+ }
+ 
+-fn check_journal_limits(
+-    specs: &[CellJournalPartitionV1],
++fn check_journal_limits<K: CellKernelV1>(
++    specs: &[CellJournalPartitionV1<K>],
+     max_records: usize,
+ ) -> Result<(), CellExecutionError> {
+     if specs.is_empty() || specs.len() > 1024 || !(1..=65_536).contains(&max_records) {
+@@ -261,20 +263,20 @@
+     Ok(())
+ }
+ 
+-struct ReplayedJournal {
+-    owner: CellPartitionOwnerV1,
++struct ReplayedJournal<K: CellKernelV1> {
++    owner: CellPartitionOwnerV1<K>,
+     head: Option<JournalAnchor>,
+     length: u64,
+     complete: bool,
+ }
+ 
+-fn replay_journal(
++fn replay_journal<K: CellKernelV1>(
+     file: &mut File,
+     header: &[u8],
+-    specs: &[CellJournalPartitionV1],
++    specs: &[CellJournalPartitionV1<K>],
+     max_records: usize,
+     expected: Option<JournalAnchor>,
+-) -> Result<ReplayedJournal, CellExecutionError> {
++) -> Result<ReplayedJournal<K>, CellExecutionError> {
+     let length = file
+         .metadata()
+         .map_err(|_| CellExecutionError::OwnerUnavailable)?
+@@ -340,10 +342,10 @@
+     })
+ }
+ 
+-impl<W: AnchorWitnessStore> CellStateOwnerV1 for CellOwnerJournalV1<W> {
++impl<W: AnchorWitnessStore, K: CellKernelV1> CellStateOwnerV1<K> for CellOwnerJournalV1<W, K> {
+     fn admit_inference(
+         &mut self,
+-        admission: CellInferenceAdmissionV1,
++        admission: CellInferenceAdmissionV1<K>,
+     ) -> Result<(), CellExecutionError> {
+         self.require_healthy()?;
+         let index = self.partition_index(&admission.snapshot.scope)?;
+@@ -365,7 +367,7 @@
+     fn pending_inference(
+         &self,
+         scope: &CellScopeV1,
+-    ) -> Result<Option<CellInferenceAdmissionV1>, CellExecutionError> {
++    ) -> Result<Option<CellInferenceAdmissionV1<K>>, CellExecutionError> {
+         self.require_healthy()?;
+         self.owner.pending_inference(scope)
+     }
+@@ -402,7 +404,7 @@
+         Ok(())
+     }
+ 
+-    fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1, CellExecutionError> {
++    fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1<K>, CellExecutionError> {
+         self.require_healthy()?;
+         self.owner.snapshot(scope)
+     }
+@@ -430,7 +432,7 @@
+ 
+     fn commit(
+         &mut self,
+-        proposal: CellStateProposalV1,
++        proposal: CellStateProposalV1<K>,
+         now_micros: u64,
+     ) -> Result<CellDecisionReceiptV1, CellExecutionError> {
+         self.require_healthy()?;
+@@ -453,9 +455,9 @@
+     }
+ }
+ 
+-fn initial_owner(
+-    specs: &[CellJournalPartitionV1],
+-) -> Result<CellPartitionOwnerV1, CellExecutionError> {
++fn initial_owner<K: CellKernelV1>(
++    specs: &[CellJournalPartitionV1<K>],
++) -> Result<CellPartitionOwnerV1<K>, CellExecutionError> {
+     let mut owner =
+         CellPartitionOwnerV1::new(specs.len(), /*max_receipts_per_partition*/ 4096)?;
+     for spec in specs {
+@@ -469,7 +471,9 @@
+     Ok(owner)
+ }
+ 
+-fn header(specs: &[CellJournalPartitionV1]) -> Result<Vec<u8>, CellExecutionError> {
++fn header<K: CellKernelV1>(
++    specs: &[CellJournalPartitionV1<K>],
++) -> Result<Vec<u8>, CellExecutionError> {
+     let mut table = b"hepta.cell.journal.admission.v1".to_vec();
+     table.extend_from_slice(&(specs.len() as u64).to_be_bytes());
+     for spec in specs {
+diff --git a/codex-rs/hepta-neuron/src/cell_journal_codec.rs b/codex-rs/hepta-neuron/src/cell_journal_codec.rs
+--- a/codex-rs/hepta-neuron/src/cell_journal_codec.rs
++++ b/codex-rs/hepta-neuron/src/cell_journal_codec.rs
+@@ -8,18 +8,18 @@
+ use codex_hepta_types::Generation;
+ use codex_hepta_types::StableId;
+ 
+-use crate::SparseCheckpoint;
++use crate::CellCheckpointV1;
++use crate::CellKernelV1;
+ use crate::SparseTick;
+ use crate::cell_journal::CellJournalPartitionV1;
+ use crate::cell_owner::CellPartitionOwnerV1;
+ use crate::cell_types::*;
+-use crate::sparse_tick;
+ 
+ pub(crate) const MAX_FRAME_BYTES: usize = 131_072;
+ 
+-pub(crate) fn encode_commit(
++pub(crate) fn encode_commit<K: CellKernelV1>(
+     index: usize,
+-    proposal: &CellStateProposalV1,
++    proposal: &CellStateProposalV1<K>,
+     committed_at_micros: u64,
+ ) -> Vec<u8> {
+     let mut bytes = vec![0];
+@@ -85,7 +85,10 @@
+     bytes
+ }
+ 
+-pub(crate) fn encode_admission(index: usize, admission: &CellInferenceAdmissionV1) -> Vec<u8> {
++pub(crate) fn encode_admission<K: CellKernelV1>(
++    index: usize,
++    admission: &CellInferenceAdmissionV1<K>,
++) -> Vec<u8> {
+     // Old tag 2 remains readable with an unknown host measurement. Every new
+     // admission uses tag 3, including None, so old binaries refuse new pending
+     // batches instead of recovering them with omitted host queue cost.
+@@ -101,7 +104,7 @@
+             .snapshot
+             .checkpoint
+             .as_ref()
+-            .map_or(Digest32::ZERO, SparseCheckpoint::digest),
++            .map_or(Digest32::ZERO, CellCheckpointV1::digest),
+     ] {
+         put_digest(&mut bytes, digest);
+     }
+@@ -150,8 +153,8 @@
+ 
+ /// Apply the same frozen model binding before append and during replay so an
+ /// acknowledged admission cannot make its own journal unrecoverable.
+-pub(crate) fn validate_admission_model(
+-    definition: &CellDefinitionV1,
++pub(crate) fn validate_admission_model<K: CellKernelV1>(
++    definition: &CellDefinitionV1<K>,
+     model_request: &NeuronModelRequestV1,
+ ) -> Result<(), CellExecutionError> {
+     let config = &definition.runtime;
+@@ -177,10 +180,10 @@
+     bytes
+ }
+ 
+-pub(crate) fn apply_record(
++pub(crate) fn apply_record<K: CellKernelV1>(
+     bytes: &[u8],
+-    specs: &[CellJournalPartitionV1],
+-    owner: &mut CellPartitionOwnerV1,
++    specs: &[CellJournalPartitionV1<K>],
++    owner: &mut CellPartitionOwnerV1<K>,
+ ) -> Result<(), CellExecutionError> {
+     let mut read = Reader(bytes);
+     let tag = read.byte()?;
+@@ -215,7 +218,7 @@
+                 != snapshot
+                     .checkpoint
+                     .as_ref()
+-                    .map_or(Digest32::ZERO, SparseCheckpoint::digest)
++                    .map_or(Digest32::ZERO, CellCheckpointV1::digest)
+         {
+             return Err(CellExecutionError::JournalCorrupt);
+         }
+@@ -306,7 +309,10 @@
+         truncated_input_bytes: read.usize()?,
+     };
+     read.finish()?;
+-    let (checkpoint, _) = sparse_tick(&spec.definition.native, &tick, snapshot.checkpoint.as_ref())
++    let (checkpoint, _) = spec
++        .definition
++        .native
++        .step(&tick, snapshot.checkpoint.as_ref())
+         .map_err(|_| CellExecutionError::JournalCorrupt)?;
+     if deadline_micros <= tick.monotonic_micros
+         || decided_at_micros < tick.monotonic_micros
+@@ -323,7 +329,7 @@
+             != snapshot
+                 .checkpoint
+                 .as_ref()
+-                .map_or(Digest32::ZERO, SparseCheckpoint::digest)
++                .map_or(Digest32::ZERO, CellCheckpointV1::digest)
+         || checkpoint_after != checkpoint.digest()
+         || model_output_digest.is_zero()
+         || cost.checkpoint_bytes != checkpoint.bounded_encoded_bytes() as u64
+diff --git a/codex-rs/hepta-neuron/src/cell_journal_tests.rs b/codex-rs/hepta-neuron/src/cell_journal_tests.rs
+--- a/codex-rs/hepta-neuron/src/cell_journal_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_journal_tests.rs
+@@ -26,6 +26,9 @@
+ mod readback;
+ #[path = "cell_representation_journal_tests.rs"]
+ mod representation;
++
++#[path = "cell_kernel_compat_tests.rs"]
++mod kernel_compat;
+ 
+ static NEXT: AtomicU64 = AtomicU64::new(0);
+ 
+diff --git a/codex-rs/hepta-neuron/src/cell_kernel.rs b/codex-rs/hepta-neuron/src/cell_kernel.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_kernel.rs
+@@ -0,0 +1,136 @@
++//! Typed state transitions shared by Cell admission, commit, and journal replay.
++//! The default implementation delegates to the unchanged Sparse mechanism.
++
++use std::fmt::Debug;
++
++use codex_hepta_types::Digest32;
++
++use crate::CellExecutionError;
++use crate::NeuronRuntimeConfigV1;
++use crate::SparseCheckpoint;
++use crate::SparseConfig;
++use crate::SparseTick;
++use crate::sparse::validate_sparse_frontier;
++use crate::sparse_tick;
++
++/// The existing canonical tick encoding is independent of checkpoint layout.
++/// This alias preserves existing Sparse callers and their encoded bytes.
++pub type CellKernelTickV1 = SparseTick;
++
++pub(crate) mod sealed {
++    /// Marker limiting the owner to audited built-in transition implementations.
++    pub trait Kernel {}
++    /// Marker limiting checkpoint creation to those transition implementations.
++    pub trait Checkpoint {}
++}
++
++/// Only built-in, replayable checkpoint implementations can enter this owner.
++pub trait CellCheckpointV1: sealed::Checkpoint + Clone + Debug + Eq {
++    fn digest(&self) -> Digest32;
++    fn sequence(&self) -> u64;
++    fn bounded_encoded_bytes(&self) -> usize;
++}
++
++/// The lineage and clock checked before dispatching an external model request.
++#[derive(Clone, Copy, Debug)]
++pub struct CellKernelFrontierV1 {
++    pub(crate) scope: Digest32,
++    pub(crate) objective: Digest32,
++    pub(crate) body: Digest32,
++    pub(crate) sequence: u64,
++    pub(crate) monotonic_micros: u64,
++}
++
++/// Bounded numerical readouts consumed by the existing calibrated Cell policy.
++/// These values do not carry publication or effect authority.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellKernelSignalV1 {
++    pub(crate) activation_q24: Vec<i64>,
++    pub(crate) active_fraction_ppm: u32,
++    pub(crate) prediction_error_q24: i64,
++    pub(crate) projection_count: u32,
++}
++
++/// A frozen kernel configuration determines its checkpoint type. This is sealed
++/// so arbitrary host code cannot substitute unvalidated replay semantics.
++pub trait CellKernelV1: sealed::Kernel + Clone + Debug + Eq {
++    type Checkpoint: CellCheckpointV1;
++
++    fn validate_runtime(&self, runtime: &NeuronRuntimeConfigV1) -> Result<(), CellExecutionError>;
++
++    fn validate_frontier(
++        &self,
++        frontier: &CellKernelFrontierV1,
++        previous: Option<&Self::Checkpoint>,
++    ) -> Result<(), CellExecutionError>;
++
++    fn step(
++        &self,
++        input: &CellKernelTickV1,
++        previous: Option<&Self::Checkpoint>,
++    ) -> Result<(Self::Checkpoint, CellKernelSignalV1), CellExecutionError>;
++}
++
++impl sealed::Checkpoint for SparseCheckpoint {}
++
++impl CellCheckpointV1 for SparseCheckpoint {
++    fn digest(&self) -> Digest32 {
++        self.digest()
++    }
++
++    fn sequence(&self) -> u64 {
++        self.sequence()
++    }
++
++    fn bounded_encoded_bytes(&self) -> usize {
++        self.bounded_encoded_bytes()
++    }
++}
++
++impl sealed::Kernel for SparseConfig {}
++
++impl CellKernelV1 for SparseConfig {
++    type Checkpoint = SparseCheckpoint;
++
++    fn validate_runtime(&self, runtime: &NeuronRuntimeConfigV1) -> Result<(), CellExecutionError> {
++        runtime
++            .validate_native(self)
++            .map_err(|_| CellExecutionError::InvalidDefinition)
++    }
++
++    fn validate_frontier(
++        &self,
++        frontier: &CellKernelFrontierV1,
++        previous: Option<&SparseCheckpoint>,
++    ) -> Result<(), CellExecutionError> {
++        validate_sparse_frontier(
++            self.digest()
++                .map_err(|_| CellExecutionError::InvalidDefinition)?,
++            frontier.scope,
++            frontier.objective,
++            frontier.body,
++            frontier.sequence,
++            frontier.monotonic_micros,
++            previous,
++        )
++        .map_err(|_| CellExecutionError::StateTransitionRejected)
++    }
++
++    fn step(
++        &self,
++        input: &CellKernelTickV1,
++        previous: Option<&SparseCheckpoint>,
++    ) -> Result<(SparseCheckpoint, CellKernelSignalV1), CellExecutionError> {
++        let (checkpoint, signal) = sparse_tick(self, input, previous)
++            .map_err(|_| CellExecutionError::StateTransitionRejected)?;
++        Ok((
++            checkpoint,
++            CellKernelSignalV1 {
++                activation_q24: signal.activation_q24,
++                active_fraction_ppm: signal.active_fraction_ppm,
++                prediction_error_q24: signal.prediction_error_q24,
++                projection_count: signal.projection_count,
++            },
++        ))
++    }
++}
+diff --git a/codex-rs/hepta-neuron/src/cell_kernel_compat_tests.rs b/codex-rs/hepta-neuron/src/cell_kernel_compat_tests.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_kernel_compat_tests.rs
+@@ -0,0 +1,117 @@
++use super::Fixture;
++use super::journal_bytes;
++use crate::cell_test_support::Encoder;
++use crate::cell_test_support::checked;
++use crate::cell_test_support::definition;
++use crate::cell_test_support::id;
++use crate::cell_test_support::input;
++use crate::cell_test_support::proposal;
++use crate::*;
++use pretty_assertions::assert_eq;
++use std::io::Write;
++
++// Captured by executing the original owner at f3f73e2a24371ddea2d72e50733649bb4c50d298,
++// before introducing typed kernels. Includes the header, admission and commit.
++const SPARSE_JOURNAL_HEX: &str = concat!(
++    "48505441434a30333b044f70300a2a52fd4b2b8d72811f8bdd6358dcd428cd6c3daac10d18303a95000001f903000000",
++    "0000000000000000000000000000000000000000010fbc262210e04d41527c899a20e438336e18a80433a3ee811816c2",
++    "a298f93bcd89780072d36f4bf2be2f2a808bf642d18711379d22dd808f1a1c2e987d1ea24ac7575274a20d035b5a72ba",
++    "a824b2b6f8fcc29ab184bd322947dd27b6168ab1aa000000000000000000000000000000000000000000000000000000",
++    "000000000000000000000000096f7065726174696f6e415d8c8123328beeb9b4abdaef1c217627801f7182458f26d3df",
++    "10e2fae094510000000000000064000000000000000b000000000000004b63656c6c2d696e6665723a30306366643366",
++    "373234646231303136613037366634383930333437613131643931346332316466636561383665313833643336656336",
++    "6566353564363865330000000000000006636f6e66696700000000000000056d6f64656c00000000000000019ff94c3e",
++    "b0c1d350b76101c553e6e70c1178b96fc7fd738182e39e2a3f1b9ebe9f2e6d33a3717ee826353a404ba4618d1aeeb687",
++    "9ad7936bce8ed5f46814924d9a129038d9a00aed0cf6a7ea059ca50a813449061ab87848cf1a13eafdf33b2ccbef6b68",
++    "41fca6b73bea3b16a32a02615feb15366c954d82392f67622f8393ac0000000000000002000000000100000000000000",
++    "0080000000000000000000050100000000000000001f0e32eb461e20f2ad8ea83cab7465271025b189ff445997e19129",
++    "4879291671000002c8000000000000000000000000000000000000000000000000010000000000000064000000000000",
++    "000c000000000000000d0fbc262210e04d41527c899a20e438336e18a80433a3ee811816c2a298f93bcdd454bec656d3",
++    "2723404961023ed9cb3c37221687c40b498a57b3eefa93c4c5f4a767a3f738f9a757a31ab2737e4f4dab63c94f608d3d",
++    "45cebbd5c926a6e311511e6ed65d77d6364eeaed5a745ba5c4985ae2b700dd85d7cf7f027bdf294a33fccbef6b6841fc",
++    "a6b73bea3b16a32a02615feb15366c954d82392f67622f8393ac0000000000000001000000000000000a000000000000",
++    "000500000000010000000000000000800000000000000000000000000000000000000000000000000000000000000000",
++    "000500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
++    "00096f7065726174696f6ecbef6b6841fca6b73bea3b16a32a02615feb15366c954d82392f67622f8393ac415d8c8123",
++    "328beeb9b4abdaef1c217627801f7182458f26d3df10e2fae094511e6ed65d77d6364eeaed5a745ba5c4985ae2b700dd",
++    "85d7cf7f027bdf294a33fcc7575274a20d035b5a72baa824b2b6f8fcc29ab184bd322947dd27b6168ab1aa0000000000",
++    "000000000000000000000000000000000000000000000000000000fea7eca2ae9487a5d00a1989ac00cd99e2fb8cdf13",
++    "29cba2b4a98dab3cc4ac25433fb878403ea91aff35f1aeaa7fba88b6e12f7402d7bca508bd04029bebbf7f0000000000",
++    "0000016100000000000e4e1c000000000001e8480000000000000000030000000000000001610100000000000f424000",
++    "000000000000016201000000000000000000000000000000076162737461696e01000000000000000000000000000000",
++    "1400000000000000030000000000001000000000000000100000000000000001c0000000000000000500000000000000",
++    "00e4c0869b9d318e151bb26c41abc682e8850900f0cb2aaf2c33d59288b14afe10",
++);
++
++fn sparse_journal_bytes() -> Vec<u8> {
++    SPARSE_JOURNAL_HEX
++        .as_bytes()
++        .chunks_exact(2)
++        .map(|pair| {
++            checked(u8::from_str_radix(
++                checked(std::str::from_utf8(pair)),
++                /*radix*/ 16,
++            ))
++        })
++        .collect()
++}
++
++#[test]
++fn default_sparse_owner_preserves_frozen_journal_bytes() {
++    let fixture = Fixture::new();
++    let mut journal = fixture.open();
++    let proposal = proposal(&mut journal, input("run1"));
++    checked(commit_cell_step(
++        &mut journal,
++        proposal,
++        /*now_micros*/ 13,
++    ));
++    assert_eq!(journal_bytes(&mut journal), sparse_journal_bytes());
++}
++
++#[test]
++fn original_sparse_journal_recovers_without_model_dispatch() {
++    let fixture = Fixture::new();
++    let mut file = fixture.file("journal");
++    checked(file.write_all(&sparse_journal_bytes()));
++    checked(file.sync_all());
++    drop(file);
++    // Restore this fixture's frozen admission and commit anchors too.
++    // A fresh witness cannot legitimately jump directly to journal sequence 2.
++    let mut witness = fixture.witness();
++    let admitted = JournalAnchor {
++        sequence: 1,
++        checkpoint_digest: checked(
++            "1f0e32eb461e20f2ad8ea83cab7465271025b189ff445997e191294879291671".parse(),
++        ),
++    };
++    let committed = JournalAnchor {
++        sequence: 2,
++        checkpoint_digest: checked(
++            "e4c0869b9d318e151bb26c41abc682e8850900f0cb2aaf2c33d59288b14afe10".parse(),
++        ),
++    };
++    checked(witness.compare_and_swap(/*expected*/ None, admitted));
++    checked(witness.compare_and_swap(Some(admitted), committed));
++    drop(witness);
++    let journal = fixture.open();
++    let replayed = checked(enter_cell_step(
++        &definition(),
++        &journal,
++        &Encoder,
++        input("run1"),
++        /*now_micros*/ 20,
++    ));
++    let CellStepEntryV1::Replayed(receipt) = replayed else {
++        panic!("frozen committed request was prepared again")
++    };
++    assert_eq!(receipt.selected_candidate, id("a"));
++    assert_eq!(
++        receipt.checkpoint_after,
++        checked("fea7eca2ae9487a5d00a1989ac00cd99e2fb8cdf1329cba2b4a98dab3cc4ac25".parse())
++    );
++    assert_eq!(
++        checked(definition().semantic_digest()),
++        checked("89780072d36f4bf2be2f2a808bf642d18711379d22dd808f1a1c2e987d1ea24a".parse())
++    );
++}
+diff --git a/codex-rs/hepta-neuron/src/cell_owner.rs b/codex-rs/hepta-neuron/src/cell_owner.rs
+--- a/codex-rs/hepta-neuron/src/cell_owner.rs
++++ b/codex-rs/hepta-neuron/src/cell_owner.rs
+@@ -1,6 +1,8 @@
+ //! Bounded in-memory state owner for qualification and embedded runs.
+ //! Durable hosts can use CellOwnerJournalV1 or implement the same owner contract.
+ 
++use crate::CellKernelV1;
++use crate::SparseConfig;
+ use crate::cell_binding::inference_request_id;
+ use crate::cell_inference::feature_request;
+ use codex_hepta_infer_core::neuron_feature_request_digest_v1;
+@@ -9,19 +11,19 @@
+ 
+ use crate::cell_types::*;
+ 
+-struct Partition {
+-    snapshot: CellOwnerSnapshotV1,
++struct Partition<K: CellKernelV1> {
++    snapshot: CellOwnerSnapshotV1<K>,
+     receipts: Vec<CellDecisionReceiptV1>,
+-    pending: Option<CellInferenceAdmissionV1>,
++    pending: Option<CellInferenceAdmissionV1<K>>,
+ }
+ 
+-pub struct CellPartitionOwnerV1 {
+-    partitions: Vec<Partition>,
++pub struct CellPartitionOwnerV1<K: CellKernelV1 = SparseConfig> {
++    partitions: Vec<Partition<K>>,
+     max_partitions: usize,
+     max_receipts_per_partition: usize,
+ }
+ 
+-impl CellPartitionOwnerV1 {
++impl<K: CellKernelV1> CellPartitionOwnerV1<K> {
+     pub fn new(
+         max_partitions: usize,
+         max_receipts_per_partition: usize,
+@@ -41,7 +43,7 @@
+     pub fn admit(
+         &mut self,
+         scope: CellScopeV1,
+-        definition: &CellDefinitionV1,
++        definition: &CellDefinitionV1<K>,
+         source_frontier: Digest32,
+         writer_epoch: u64,
+     ) -> Result<(), CellExecutionError> {
+@@ -113,7 +115,7 @@
+ 
+     pub(crate) fn check_admission(
+         &self,
+-        admission: &CellInferenceAdmissionV1,
++        admission: &CellInferenceAdmissionV1<K>,
+     ) -> Result<(), CellExecutionError> {
+         let partition = self
+             .partitions
+@@ -163,7 +165,7 @@
+ 
+     pub(crate) fn check_commit(
+         &self,
+-        proposal: &CellStateProposalV1,
++        proposal: &CellStateProposalV1<K>,
+         now_micros: u64,
+     ) -> Result<Option<CellDecisionReceiptV1>, CellExecutionError> {
+         let partition = self
+@@ -265,10 +267,10 @@
+     }
+ }
+ 
+-impl CellStateOwnerV1 for CellPartitionOwnerV1 {
++impl<K: CellKernelV1> CellStateOwnerV1<K> for CellPartitionOwnerV1<K> {
+     fn admit_inference(
+         &mut self,
+-        admission: CellInferenceAdmissionV1,
++        admission: CellInferenceAdmissionV1<K>,
+     ) -> Result<(), CellExecutionError> {
+         self.check_admission(&admission)?;
+         let partition = self
+@@ -283,7 +285,7 @@
+     fn pending_inference(
+         &self,
+         scope: &CellScopeV1,
+-    ) -> Result<Option<CellInferenceAdmissionV1>, CellExecutionError> {
++    ) -> Result<Option<CellInferenceAdmissionV1<K>>, CellExecutionError> {
+         self.partitions
+             .iter()
+             .find(|p| &p.snapshot.scope == scope)
+@@ -342,7 +344,7 @@
+         }
+     }
+ 
+-    fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1, CellExecutionError> {
++    fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1<K>, CellExecutionError> {
+         self.partitions
+             .iter()
+             .find(|p| &p.snapshot.scope == scope)
+@@ -352,7 +354,7 @@
+ 
+     fn commit(
+         &mut self,
+-        proposal: CellStateProposalV1,
++        proposal: CellStateProposalV1<K>,
+         now_micros: u64,
+     ) -> Result<CellDecisionReceiptV1, CellExecutionError> {
+         if let Some(receipt) = self.check_commit(&proposal, now_micros)? {
+diff --git a/codex-rs/hepta-neuron/src/cell_types.rs b/codex-rs/hepta-neuron/src/cell_types.rs
+--- a/codex-rs/hepta-neuron/src/cell_types.rs
++++ b/codex-rs/hepta-neuron/src/cell_types.rs
+@@ -8,11 +8,11 @@
+ use codex_hepta_types::Digest32;
+ use codex_hepta_types::StableId;
+ 
++use crate::CellKernelV1;
+ use crate::NeuronModelError;
+ use crate::NeuronModelOutputV1;
+ use crate::NeuronModelRequestV1;
+ use crate::NeuronRuntimeConfigV1;
+-use crate::SparseCheckpoint;
+ use crate::SparseConfig;
+ use crate::SparseTick;
+ 
+@@ -47,12 +47,12 @@
+ /// The artifacts owner verifies the compatibility bundle before admitting this
+ /// exact definition. The weights digest names the effective composed weights.
+ #[derive(Clone, Debug, Eq, PartialEq)]
+-pub struct CellDefinitionV1 {
++pub struct CellDefinitionV1<K: CellKernelV1 = SparseConfig> {
+     pub cell_id: StableId,
+     pub bundle_digest: Digest32,
+     pub state_schema_digest: Digest32,
+     pub runtime: NeuronRuntimeConfigV1,
+-    pub native: SparseConfig,
++    pub native: K,
+     pub candidates: Vec<CellCandidateV1>,
+     pub max_input_bytes: usize,
+     pub max_queue_age_micros: u64,
+@@ -72,12 +72,12 @@
+     pub candidates: Vec<CellCandidateMaskV1>,
+ }
+ 
+-pub struct CellEncodingRequestV1<'a> {
++pub struct CellEncodingRequestV1<'a, K: CellKernelV1 = SparseConfig> {
+     pub scope: &'a CellScopeV1,
+     pub source_frontier: Digest32,
+     pub encoder_digest: Digest32,
+     pub observation: &'a [u8],
+-    pub checkpoint: Option<&'a SparseCheckpoint>,
++    pub checkpoint: Option<&'a K::Checkpoint>,
+ }
+ 
+ #[derive(Clone, Debug, Eq, PartialEq)]
+@@ -90,21 +90,21 @@
+ 
+ /// Encode admitted observations and owned temporal state under the frozen
+ /// encoder. Implementations report actual truncation and perform no writes.
+-pub trait CellInputEncoderV1 {
++pub trait CellInputEncoderV1<K: CellKernelV1 = SparseConfig> {
+     fn encode(
+         &self,
+-        request: &CellEncodingRequestV1<'_>,
++        request: &CellEncodingRequestV1<'_, K>,
+     ) -> Result<CellEncodedInputV1, CellExecutionError>;
+ }
+ 
+ #[derive(Clone, Debug, Eq, PartialEq)]
+-pub struct CellOwnerSnapshotV1 {
++pub struct CellOwnerSnapshotV1<K: CellKernelV1 = SparseConfig> {
+     pub scope: CellScopeV1,
+     pub definition_digest: Digest32,
+     pub source_frontier: Digest32,
+     pub writer_epoch: u64,
+     pub revision: u64,
+-    pub checkpoint: Option<SparseCheckpoint>,
++    pub checkpoint: Option<K::Checkpoint>,
+ }
+ 
+ #[derive(Clone, Debug, Eq, PartialEq)]
+@@ -180,8 +180,8 @@
+ /// Durable intent recorded before dispatch. This is a complete replay binding,
+ /// not a capability to call a worker. Once saved, only readback may resolve it.
+ #[derive(Clone, Debug, Eq, PartialEq)]
+-pub struct CellInferenceAdmissionV1 {
+-    pub snapshot: CellOwnerSnapshotV1,
++pub struct CellInferenceAdmissionV1<K: CellKernelV1 = SparseConfig> {
++    pub snapshot: CellOwnerSnapshotV1<K>,
+     pub operation_id: StableId,
+     pub semantic_request_digest: Digest32,
+     pub model_request: NeuronModelRequestV1,
+@@ -194,21 +194,21 @@
+ }
+ 
+ #[derive(Debug)]
+-pub enum CellStepEntryV1 {
+-    Ready(Box<PreparedCellStepV1>),
++pub enum CellStepEntryV1<K: CellKernelV1 = SparseConfig> {
++    Ready(Box<PreparedCellStepV1<K>>),
+     Replayed(Box<CellDecisionReceiptV1>),
+ }
+ 
+ #[derive(Debug)]
+-pub struct PreparedCellStepV1 {
+-    pub(crate) definition: CellDefinitionV1,
+-    pub(crate) snapshot: CellOwnerSnapshotV1,
++pub struct PreparedCellStepV1<K: CellKernelV1 = SparseConfig> {
++    pub(crate) definition: CellDefinitionV1<K>,
++    pub(crate) snapshot: CellOwnerSnapshotV1<K>,
+     pub(crate) input: CellStepInputV1,
+     pub(crate) encoded: CellEncodedInputV1,
+     pub(crate) model_request: NeuronModelRequestV1,
+ }
+ 
+-impl PreparedCellStepV1 {
++impl<K: CellKernelV1> PreparedCellStepV1<K> {
+     /// Frozen request identity for host deadline correlation, not execution authority.
+     pub fn model_request_id(&self) -> &StableId {
+         &self.model_request.request_id
+@@ -216,16 +216,16 @@
+ }
+ 
+ #[derive(Debug)]
+-pub struct InferredCellStepV1 {
+-    pub(crate) prepared: PreparedCellStepV1,
++pub struct InferredCellStepV1<K: CellKernelV1 = SparseConfig> {
++    pub(crate) prepared: PreparedCellStepV1<K>,
+     pub(crate) output: NeuronModelOutputV1,
+     pub(crate) not_before_micros: u64,
+ }
+ 
+ #[derive(Debug)]
+-pub struct CellStateProposalV1 {
+-    pub(crate) snapshot: CellOwnerSnapshotV1,
+-    pub(crate) checkpoint: SparseCheckpoint,
++pub struct CellStateProposalV1<K: CellKernelV1 = SparseConfig> {
++    pub(crate) snapshot: CellOwnerSnapshotV1<K>,
++    pub(crate) checkpoint: K::Checkpoint,
+     pub(crate) receipt: CellDecisionReceiptV1,
+     pub(crate) deadline_micros: u64,
+     pub(crate) tick: SparseTick,
+@@ -234,7 +234,7 @@
+     pub(crate) settled_at_micros: u64,
+ }
+ 
+-impl CellStateProposalV1 {
++impl<K: CellKernelV1> CellStateProposalV1<K> {
+     /// Record late delivery without authorizing a late action. Actual model
+     /// usage is preserved; both builtin owners call this before publication.
+     pub fn settle_at(mut self, now_micros: u64) -> Result<Self, CellExecutionError> {
+@@ -267,11 +267,11 @@
+         Ok(self)
+     }
+ 
+-    pub fn expected_snapshot(&self) -> &CellOwnerSnapshotV1 {
++    pub fn expected_snapshot(&self) -> &CellOwnerSnapshotV1<K> {
+         &self.snapshot
+     }
+ 
+-    pub fn checkpoint(&self) -> &SparseCheckpoint {
++    pub fn checkpoint(&self) -> &K::Checkpoint {
+         &self.checkpoint
+     }
+ 
+@@ -288,19 +288,19 @@
+ /// source/deletion frontier and definition, and saves BOTH policy and checkpoint.
+ /// Uncertain outcomes require readback of the same operation before new work.
+ /// Commit closes its matching admission atomically with state and receipt.
+-pub trait CellStateOwnerV1 {
++pub trait CellStateOwnerV1<K: CellKernelV1 = SparseConfig> {
+     /// Atomically save the full original request before any dispatch. A durable
+     /// owner must witness this boundary before returning success. Re-admission,
+     /// including an identical pending request, must never authorize dispatch.
+     fn admit_inference(
+         &mut self,
+-        admission: CellInferenceAdmissionV1,
++        admission: CellInferenceAdmissionV1<K>,
+     ) -> Result<(), CellExecutionError>;
+ 
+     fn pending_inference(
+         &self,
+         scope: &CellScopeV1,
+-    ) -> Result<Option<CellInferenceAdmissionV1>, CellExecutionError>;
++    ) -> Result<Option<CellInferenceAdmissionV1<K>>, CellExecutionError>;
+ 
+     /// Persist the original batch's measured host queue time after its native
+     /// call returns, including errors. The digest binds the complete feature
+@@ -325,11 +325,11 @@
+         semantic_request_digest: Digest32,
+     ) -> Result<Option<CellDecisionReceiptV1>, CellExecutionError>;
+ 
+-    fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1, CellExecutionError>;
++    fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1<K>, CellExecutionError>;
+ 
+     fn commit(
+         &mut self,
+-        proposal: CellStateProposalV1,
++        proposal: CellStateProposalV1<K>,
+         now_micros: u64,
+     ) -> Result<CellDecisionReceiptV1, CellExecutionError>;
+ 
+diff --git a/codex-rs/hepta-neuron/src/lib.rs b/codex-rs/hepta-neuron/src/lib.rs
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -23,6 +23,7 @@
+ mod cell_inference;
+ mod cell_journal;
+ mod cell_journal_codec;
++mod cell_kernel;
+ mod cell_owner;
+ mod cell_population;
+ #[cfg(test)]
+@@ -85,6 +86,11 @@
+ pub use cell_journal::CellOwnerJournalV1;
+ pub use cell_journal::CellWitnessedCheckpointV1;
+ pub use cell_journal::CellWitnessedHistoryV1;
++pub use cell_kernel::CellCheckpointV1;
++pub use cell_kernel::CellKernelFrontierV1;
++pub use cell_kernel::CellKernelSignalV1;
++pub use cell_kernel::CellKernelTickV1;
++pub use cell_kernel::CellKernelV1;
+ pub use cell_owner::CellPartitionOwnerV1;
+ pub use cell_population::CellDeferredPreparationV1;
+ pub use cell_population::CellDispatchTimingV1;
+diff --git a/codex-rs/hepta-neuron/src/runtime_types.rs b/codex-rs/hepta-neuron/src/runtime_types.rs
+--- a/codex-rs/hepta-neuron/src/runtime_types.rs
++++ b/codex-rs/hepta-neuron/src/runtime_types.rs
+@@ -160,6 +160,26 @@
+ 
+ impl NeuronRuntimeConfigV1 {
+     pub(crate) fn validate_native(&self, native: &SparseConfig) -> Result<(), NeuronRuntimeError> {
++        self.validate_kernel_binding(
++            native.generation,
++            native.model_digest,
++            native.normalization_digest,
++            native
++                .digest()
++                .map_err(JournalError::Mechanism)
++                .map_err(NeuronRuntimeError::from),
++            native.width,
++        )
++    }
++
++    pub(crate) fn validate_kernel_binding(
++        &self,
++        generation: Generation,
++        head_digest: Digest32,
++        normalization_digest: Digest32,
++        config_digest: Result<Digest32, NeuronRuntimeError>,
++        state_width: usize,
++    ) -> Result<(), NeuronRuntimeError> {
+         for (field, digest) in [
+             ("model manifest", self.model_manifest_digest),
+             ("encoder", self.encoder_digest),
+@@ -177,11 +197,11 @@
+                 return Err(NeuronRuntimeError::EmptyDigest(field));
+             }
+         }
+-        if self.generation != native.generation
+-            || self.head_digest != native.model_digest
+-            || self.normalization_digest != native.normalization_digest
+-            || self.native_config_digest != native.digest().map_err(JournalError::Mechanism)?
+-            || self.state_width != native.width
++        if self.generation != generation
++            || self.head_digest != head_digest
++            || self.normalization_digest != normalization_digest
++            || self.native_config_digest != config_digest?
++            || self.state_width != state_width
+             || !(1..=MAX_INPUT_FEATURES).contains(&self.input_feature_dimension)
+             || !(1..=MAX_MODULATORS).contains(&self.modulator_dimension)
+             || self.resource_envelope.p95_latency_micros == 0
+@@ -546,11 +566,26 @@
+     receipt: &SparseSignalReceipt,
+     sequence: u64,
+ ) -> Result<(u32, u32, bool), NeuronRuntimeError> {
++    calibrate_kernel_signal(
++        profile,
++        receipt.prediction_error_q24,
++        receipt.active_fraction_ppm,
++        receipt.projection_count,
++        sequence,
++    )
++}
++
++pub(crate) fn calibrate_kernel_signal(
++    profile: &NeuronCalibrationProfileV1,
++    prediction_error_q24: i64,
++    active_fraction_ppm: u32,
++    projection_count: u32,
++    sequence: u64,
++) -> Result<(u32, u32, bool), NeuronRuntimeError> {
+     if sequence < profile.valid_from_sequence || sequence > profile.expires_after_sequence {
+         return Ok((0, PPM as u32, true));
+     }
+-    let error =
+-        u64::try_from(receipt.prediction_error_q24).map_err(|_| NeuronRuntimeError::Arithmetic)?;
++    let error = u64::try_from(prediction_error_q24).map_err(|_| NeuronRuntimeError::Arithmetic)?;
+     let zero_confidence = profile.zero_confidence_error_q24 as u64;
+     let in_domain = profile.maximum_in_domain_error_q24 as u64;
+     let confidence = PPM
+@@ -561,9 +596,9 @@
+     let ood_ppm = ood as u32;
+     let abstain = confidence_ppm < profile.minimum_confidence_ppm
+         || ood_ppm > profile.maximum_ood_ppm
+-        || receipt.active_fraction_ppm < profile.minimum_active_ppm
+-        || receipt.active_fraction_ppm > profile.maximum_active_ppm
+-        || receipt.projection_count > profile.maximum_projection_count;
++        || active_fraction_ppm < profile.minimum_active_ppm
++        || active_fraction_ppm > profile.maximum_active_ppm
++        || projection_count > profile.maximum_projection_count;
+     Ok((confidence_ppm, ood_ppm, abstain))
+ }
+ 

@@ -27,6 +27,9 @@ mod readback;
 #[path = "cell_representation_journal_tests.rs"]
 mod representation;
 
+#[path = "cell_temporal_journal_tests.rs"]
+mod temporal;
+
 #[path = "cell_kernel_compat_tests.rs"]
 mod kernel_compat;
 
