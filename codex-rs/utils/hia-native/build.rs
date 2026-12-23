@@ -45,6 +45,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_MEMORY_ENGRAM_RESOURCE_BUDGET").is_some() {
         link_native("memory_engram_resource_budget");
     }
+    if std::env::var_os("CARGO_FEATURE_MEMORY_ENGRAM_CONFIDENCE").is_some() {
+        link_native("memory_engram_confidence");
+    }
     if std::env::var_os("CARGO_FEATURE_MEMORY_ENGRAM_SPARSE_SELECT").is_some() {
         link_native("memory_engram_sparse_select");
     }

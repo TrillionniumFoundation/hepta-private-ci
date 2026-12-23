@@ -662,7 +662,7 @@ impl EngramRecallReceiptV1 {
         if self.coverage != expected_coverage {
             return Err(EngramErrorV1::NonCanonical("engram_coverage"));
         }
-        if self.confidence != active_confidence(&self.active_nodes)? {
+        if self.confidence != confidence::probability(&self.active_nodes)? {
             return Err(EngramErrorV1::NonCanonical("engram_confidence"));
         }
         if self.receipt_digest != self.compute_receipt_digest() {
@@ -959,7 +959,7 @@ pub fn settle_engram(
         .into_iter()
         .collect::<Vec<_>>();
     let coverage = coverage::probability(selected_support.len(), candidate_scores.len())?;
-    let confidence = active_confidence(&active_nodes)?;
+    let confidence = confidence::probability(&active_nodes)?;
     let mut resources = EngramResourceReceiptV1 {
         candidate_records: u32::try_from(union.entries.len()).unwrap_or(u32::MAX),
         expanded_nodes: u32::try_from(expanded.len()).unwrap_or(u32::MAX),
@@ -1362,6 +1362,7 @@ fn active_support_strength(
     values
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn active_confidence(active_nodes: &[ActiveEngramNodeV1]) -> Result<ProbabilityQ32, EngramErrorV1> {
     if active_nodes.is_empty() {
         return Ok(ProbabilityQ32::ZERO);
@@ -1558,3 +1559,6 @@ mod tests;
 
 #[path = "engram_coverage.rs"]
 mod coverage;
+
+#[path = "engram_confidence.rs"]
+mod confidence;
