@@ -1,0 +1,694 @@
+{
+  "schema": "hepta.ndu.inference-preparation-benchmark.results.v1",
+  "completed": true,
+  "input_count": 3823,
+  "seeds": [
+    1103,
+    2207,
+    3301
+  ],
+  "arms": [
+    "raw_json_frozen",
+    "prepared_arrays_frozen",
+    "prepared_numpy",
+    "prepared_hia",
+    "static_t"
+  ],
+  "rounds": 3,
+  "timed_paths": 172035,
+  "warmup_paths": 480,
+  "setup": {
+    "common_input_and_source_seconds": 0.21408677600015835,
+    "seeds": {
+      "1103": {
+        "weight_materialization_validation_seconds": 0.004275474999985818,
+        "policy_preparation_seconds": 0.0009964970001874462,
+        "prepared_banks": {
+          "root/weight": {
+            "sha256": "e7c34ecaebef7a309c53a70c3e8940c66653b8a2981e4d1db4dd8a657d1ad219",
+            "bytes": 16000,
+            "writeable": false
+          },
+          "root/bias": {
+            "sha256": "c7175ee0c2d5ff05d9112f320623e37d497a07696733c777f4d329c43024b076",
+            "bytes": 160,
+            "writeable": false
+          },
+          "after_t/weight": {
+            "sha256": "d65f2df78fdf53e45718958e8ec62bf79c11119c309865bb12b29f17ea3ca1d4",
+            "bytes": 8000,
+            "writeable": false
+          },
+          "after_t/bias": {
+            "sha256": "8c72acd5d94b6603532b34a2c932c6fbee88687b0b0d4aec4f8a3da61cb5d804",
+            "bytes": 80,
+            "writeable": false
+          },
+          "after_i/weight": {
+            "sha256": "bc21726538098d4ea9d685e70fd788ed99283d2c7e5658da052cca191e49853d",
+            "bytes": 8000,
+            "writeable": false
+          },
+          "after_i/bias": {
+            "sha256": "751bc1042da4a0ef05976d8e96c23bf51c7220ef052dd60b4c3fdaed818cc660",
+            "bytes": 80,
+            "writeable": false
+          }
+        }
+      },
+      "2207": {
+        "weight_materialization_validation_seconds": 0.0036945810002180224,
+        "policy_preparation_seconds": 0.000941274000069825,
+        "prepared_banks": {
+          "root/weight": {
+            "sha256": "e497d0694cc448aa195b5ad1ab49bdbf85103d41fdf8cbe7a449674ab04d0656",
+            "bytes": 16000,
+            "writeable": false
+          },
+          "root/bias": {
+            "sha256": "850ff557c46d01d429cae476cb7f858fb26f1d60e2f727c47c440485fbf3f84e",
+            "bytes": 160,
+            "writeable": false
+          },
+          "after_t/weight": {
+            "sha256": "6fb72b01da49373b5d2ff28a60ff599b30c8036a609700165537a4cdf0db3445",
+            "bytes": 8000,
+            "writeable": false
+          },
+          "after_t/bias": {
+            "sha256": "cde54217045c1cce780e9d872d91ac9a2d4523f76aebb580a769c0e96b037ebb",
+            "bytes": 80,
+            "writeable": false
+          },
+          "after_i/weight": {
+            "sha256": "5167a781940689f77666076de0aa733467db8930339927aaba4c883d07a1ce65",
+            "bytes": 8000,
+            "writeable": false
+          },
+          "after_i/bias": {
+            "sha256": "57f417c73b78675de12ffe03f7e52c4280ea2c6c308511a8eb187c29b11e834f",
+            "bytes": 80,
+            "writeable": false
+          }
+        }
+      },
+      "3301": {
+        "weight_materialization_validation_seconds": 0.0035530559998733224,
+        "policy_preparation_seconds": 0.0009445660000437783,
+        "prepared_banks": {
+          "root/weight": {
+            "sha256": "2c6e6c573002841b03979fd4f000e983bd64e7493a721c72b889bb97c6911d7a",
+            "bytes": 16000,
+            "writeable": false
+          },
+          "root/bias": {
+            "sha256": "0739f6b1f27f4637bc4d6cb3199bfaa4ad0c73fdec5f9538de9a762050815c7c",
+            "bytes": 160,
+            "writeable": false
+          },
+          "after_t/weight": {
+            "sha256": "f64de7e5cf040717aa671680be0a494e4ce2b4059850a6aa1b90d689668c9548",
+            "bytes": 8000,
+            "writeable": false
+          },
+          "after_t/bias": {
+            "sha256": "5fbfb60925ef1c81c923349b69afab6ea6cb02f53b7173cc1a580a2d9a4cffe7",
+            "bytes": 80,
+            "writeable": false
+          },
+          "after_i/weight": {
+            "sha256": "30172a632951bcc0b0f38fcf8614d2e4f2d9654bf7d849effcb3476704ea4f7d",
+            "bytes": 8000,
+            "writeable": false
+          },
+          "after_i/bias": {
+            "sha256": "8ec9262b5e6699c15a20d3270c219bcfb28c03865a5557b8ff590180783ba752",
+            "bytes": 80,
+            "writeable": false
+          }
+        }
+      }
+    },
+    "gc_enabled": true,
+    "gc_thresholds": [
+      2000,
+      10,
+      10
+    ],
+    "observed_environment_before": {
+      "logical_cpu_count": 2,
+      "machine": "x86_64",
+      "available_cpu_affinity": [
+        0,
+        1
+      ],
+      "available_cpu_count": 2,
+      "cpu_models": [
+        "Intel(R) Xeon(R) CPU @ 2.20GHz"
+      ],
+      "threadpoolctl_version": "3.8.0",
+      "observed_threadpools": [
+        {
+          "user_api": "blas",
+          "internal_api": "openblas",
+          "prefix": "libscipy_openblas",
+          "version": "0.3.31.188.0",
+          "num_threads": 2,
+          "threading_layer": "pthreads",
+          "architecture": "Haswell",
+          "library_filename": "libscipy_openblas64_-32a4b2a6.so"
+        }
+      ]
+    },
+    "native_validation_and_load_seconds": 0.00377112399996804
+  },
+  "timings": {
+    "raw_json_frozen": {
+      "path_count": 34407,
+      "total_rollout_seconds": 67.93734602399999,
+      "mean_rollout_seconds": 0.001974521057459238,
+      "median_rollout_seconds": 0.00175294,
+      "p05_p95_rollout_seconds": [
+        0.0013517687,
+        0.003713401699999999
+      ],
+      "total_rng_and_rollout_seconds": 69.928905862,
+      "per_round_seed_mean_rollout_seconds": [
+        [
+          0.0021336715419827358,
+          0.0019473560238032958,
+          0.0019191969356526287
+        ],
+        [
+          0.0019193147499346063,
+          0.0019240421420350508,
+          0.0021541632160606856
+        ],
+        [
+          0.0019185287967564738,
+          0.0019248298103583575,
+          0.0019295863005493069
+        ]
+      ],
+      "per_round_seed_total_rollout_seconds": [
+        [
+          8.157026304999999,
+          7.444742079,
+          7.337089884999999
+        ],
+        [
+          7.337540289,
+          7.355613108999999,
+          8.235365975
+        ],
+        [
+          7.33453559,
+          7.358624365000001,
+          7.376808427
+        ]
+      ],
+      "warmup_rollout_seconds": 0.165410874,
+      "warmup_rng_and_rollout_seconds": 0.170474065
+    },
+    "prepared_arrays_frozen": {
+      "path_count": 34407,
+      "total_rollout_seconds": 11.102590860000001,
+      "mean_rollout_seconds": 0.00032268407184584536,
+      "median_rollout_seconds": 0.000316085,
+      "p05_p95_rollout_seconds": [
+        0.00020290180000000002,
+        0.0005210401999999998
+      ],
+      "total_rng_and_rollout_seconds": 13.486882986,
+      "per_round_seed_mean_rollout_seconds": [
+        [
+          0.00033648076589066177,
+          0.00032249027334554014,
+          0.0003182611729008632
+        ],
+        [
+          0.0003184954072717761,
+          0.0003163074190426367,
+          0.00033859578786293485
+        ],
+        [
+          0.000318814087365943,
+          0.00031576155427674594,
+          0.00031895017865550616
+        ]
+      ],
+      "per_round_seed_total_rollout_seconds": [
+        [
+          1.286365968,
+          1.232880315,
+          1.216712464
+        ],
+        [
+          1.217607942,
+          1.209243263,
+          1.294451697
+        ],
+        [
+          1.218826256,
+          1.2071564219999997,
+          1.219346533
+        ]
+      ],
+      "warmup_rollout_seconds": 0.027811563,
+      "warmup_rng_and_rollout_seconds": 0.033780296
+    },
+    "prepared_numpy": {
+      "path_count": 34407,
+      "total_rollout_seconds": 9.182467888000001,
+      "mean_rollout_seconds": 0.00026687789949719537,
+      "median_rollout_seconds": 0.000257946,
+      "p05_p95_rollout_seconds": [
+        0.00015225229999999999,
+        0.0004495006
+      ],
+      "total_rng_and_rollout_seconds": 11.343603615,
+      "per_round_seed_mean_rollout_seconds": [
+        [
+          0.0002770790018310228,
+          0.00026660284619408844,
+          0.00026119663588804605
+        ],
+        [
+          0.0002627672576510594,
+          0.00026233687810619936,
+          0.0002814965806957886
+        ],
+        [
+          0.0002626461239863981,
+          0.0002627298433167669,
+          0.00026504592780538845
+        ]
+      ],
+      "per_round_seed_total_rollout_seconds": [
+        [
+          1.0592730240000001,
+          1.019222681,
+          0.998554739
+        ],
+        [
+          1.004559226,
+          1.0029138850000001,
+          1.0761614279999998
+        ],
+        [
+          1.004096132,
+          1.0044161909999998,
+          1.013270582
+        ]
+      ],
+      "warmup_rollout_seconds": 0.023043865,
+      "warmup_rng_and_rollout_seconds": 0.028373165
+    },
+    "prepared_hia": {
+      "path_count": 34407,
+      "total_rollout_seconds": 9.959048088,
+      "mean_rollout_seconds": 0.0002894483124945505,
+      "median_rollout_seconds": 0.000282405,
+      "p05_p95_rollout_seconds": [
+        0.00016629280000000001,
+        0.0004838248999999999
+      ],
+      "total_rng_and_rollout_seconds": 12.014655441,
+      "per_round_seed_mean_rollout_seconds": [
+        [
+          0.0003014885642165838,
+          0.0002917187787078211,
+          0.00028266008972011513
+        ],
+        [
+          0.0002869234786816636,
+          0.00028441097174993456,
+          0.00030609086921266025
+        ],
+        [
+          0.0002837075626471357,
+          0.0002825027146220246,
+          0.000285531782893016
+        ]
+      ],
+      "per_round_seed_total_rollout_seconds": [
+        [
+          1.152590781,
+          1.115240891,
+          1.0806095230000001
+        ],
+        [
+          1.096908459,
+          1.087303145,
+          1.1701853930000001
+        ],
+        [
+          1.0846140119999998,
+          1.080007878,
+          1.091588006
+        ]
+      ],
+      "warmup_rollout_seconds": 0.025017102,
+      "warmup_rng_and_rollout_seconds": 0.030208446
+    },
+    "static_t": {
+      "path_count": 34407,
+      "total_rollout_seconds": 8.587706085,
+      "mean_rollout_seconds": 0.0002495918297148836,
+      "median_rollout_seconds": 0.000224022,
+      "p05_p95_rollout_seconds": [
+        0.0001936993,
+        0.00037640039999999996
+      ],
+      "total_rng_and_rollout_seconds": 10.648721938,
+      "per_round_seed_mean_rollout_seconds": [
+        [
+          0.0002596746160083704,
+          0.00024849616479204813,
+          0.00024506434710959977
+        ],
+        [
+          0.00024599160371436044,
+          0.0002461819225738949,
+          0.000263377507716453
+        ],
+        [
+          0.00024586580015694483,
+          0.00024286938503792832,
+          0.0002488051203243526
+        ]
+      ],
+      "per_round_seed_total_rollout_seconds": [
+        [
+          0.992736057,
+          0.950000838,
+          0.936880999
+        ],
+        [
+          0.940425901,
+          0.94115349,
+          1.006892212
+        ],
+        [
+          0.939944954,
+          0.928489659,
+          0.9511819749999999
+        ]
+      ],
+      "warmup_rollout_seconds": 0.022865819,
+      "warmup_rng_and_rollout_seconds": 0.036296297
+    }
+  },
+  "timing_ratios": {
+    "raw_json_frozen/prepared_arrays_frozen": {
+      "ratio_of_total_rollout_times": 6.1190533705751635,
+      "median_paired_path_time_ratio": 5.894959777661622,
+      "per_round_seed_ratio_of_totals": [
+        [
+          6.341139697346222,
+          6.038495374143435,
+          6.0302578481681435
+        ],
+        [
+          6.026192862168437,
+          6.0828233111272665,
+          6.362049657075771
+        ],
+        [
+          6.017703962229051,
+          6.095833340975259,
+          6.049804733401412
+        ]
+      ],
+      "interpretation": "Ratio > 1 means denominator arm was faster in this run."
+    },
+    "prepared_arrays_frozen/prepared_numpy": {
+      "ratio_of_total_rollout_times": 1.2091075074174003,
+      "median_paired_path_time_ratio": 1.242732876498013,
+      "per_round_seed_ratio_of_totals": [
+        [
+          1.214385657762205,
+          1.2096280214156654,
+          1.2184734761946785
+        ],
+        [
+          1.2120817872016638,
+          1.2057299047165948,
+          1.202841565698636
+        ],
+        [
+          1.2138541491762265,
+          1.2018488280223272,
+          1.2033770195846858
+        ]
+      ],
+      "interpretation": "Ratio > 1 means denominator arm was faster in this run."
+    },
+    "prepared_numpy/prepared_hia": {
+      "ratio_of_total_rollout_times": 0.9220226478336089,
+      "median_paired_path_time_ratio": 0.9224152795950866,
+      "per_round_seed_ratio_of_totals": [
+        [
+          0.9190365231630289,
+          0.9139036142102863,
+          0.9240662031441306
+        ],
+        [
+          0.9158095352057085,
+          0.9223866311910649,
+          0.9196503685976193
+        ],
+        [
+          0.9257635627890081,
+          0.9300082077734622,
+          0.9282536785220046
+        ]
+      ],
+      "interpretation": "Ratio > 1 means denominator arm was faster in this run."
+    },
+    "static_t/prepared_numpy": {
+      "ratio_of_total_rollout_times": 0.9352285452827711,
+      "median_paired_path_time_ratio": 0.9127049585958893,
+      "per_round_seed_ratio_of_totals": [
+        [
+          0.9371861970497986,
+          0.932083690551231,
+          0.9382369963395667
+        ],
+        [
+          0.9361577462631357,
+          0.9384190448215801,
+          0.9356330619201491
+        ],
+        [
+          0.9361105217363789,
+          0.9244072998022789,
+          0.9387245538329465
+        ]
+      ],
+      "interpretation": "Ratio > 1 means denominator arm was faster in this run."
+    },
+    "static_t/prepared_hia": {
+      "ratio_of_total_rollout_times": 0.8623018996511949,
+      "median_paired_path_time_ratio": 0.8335186260137806,
+      "per_round_seed_ratio_of_totals": [
+        [
+          0.8613083440930281,
+          0.8518346535412321,
+          0.8669930988568569
+        ],
+        [
+          0.8573421904844659,
+          0.8655851813985143,
+          0.8604552902669842
+        ],
+        [
+          0.8666170117669474,
+          0.8597063761418229,
+          0.87137452021436
+        ]
+      ],
+      "interpretation": "Ratio > 1 means denominator arm was faster in this run."
+    }
+  },
+  "canonical_first_round_scores": {
+    "raw_json_frozen": {
+      "utility": 0.5962168555065172,
+      "quality": 0.6402298732064038,
+      "accuracy": 0.6739035661347982,
+      "pixel_error": 0.05493019321447621,
+      "macs": 8802.60353997733
+    },
+    "prepared_arrays_frozen": {
+      "utility": 0.5962168555065172,
+      "quality": 0.6402298732064038,
+      "accuracy": 0.6739035661347982,
+      "pixel_error": 0.05493019321447621,
+      "macs": 8802.60353997733
+    },
+    "prepared_numpy": {
+      "utility": 0.5962168555065172,
+      "quality": 0.6402298732064038,
+      "accuracy": 0.6739035661347982,
+      "pixel_error": 0.05493019321447621,
+      "macs": 8802.60353997733
+    },
+    "prepared_hia": {
+      "utility": 0.5962168555065172,
+      "quality": 0.6402298732064038,
+      "accuracy": 0.6739035661347982,
+      "pixel_error": 0.05493019321447621,
+      "macs": 8802.60353997733
+    },
+    "static_t": {
+      "utility": 0.5927052194962478,
+      "quality": 0.6376652194962475,
+      "accuracy": 0.672246926497515,
+      "pixel_error": 0.05609932097527487,
+      "macs": 8992.0
+    }
+  },
+  "comparisons_to_fresh_raw": {
+    "raw_json_frozen": {
+      "difference_counts": {
+        "route": 0,
+        "token": 0,
+        "macs": 0,
+        "forced_stop": 0,
+        "trace": 0,
+        "image_bytes": 0,
+        "score_bytes": 0,
+        "canonical_digest": 0
+      },
+      "maximum_score_absolute_error": 0.0,
+      "maximum_image_absolute_error": 0.0,
+      "later_round_changes": 0
+    },
+    "prepared_arrays_frozen": {
+      "difference_counts": {
+        "route": 0,
+        "token": 0,
+        "macs": 0,
+        "forced_stop": 0,
+        "trace": 0,
+        "image_bytes": 0,
+        "score_bytes": 0,
+        "canonical_digest": 0
+      },
+      "maximum_score_absolute_error": 0.0,
+      "maximum_image_absolute_error": 0.0,
+      "later_round_changes": 0
+    },
+    "prepared_numpy": {
+      "difference_counts": {
+        "route": 0,
+        "token": 0,
+        "macs": 0,
+        "forced_stop": 0,
+        "trace": 0,
+        "image_bytes": 0,
+        "score_bytes": 0,
+        "canonical_digest": 0
+      },
+      "maximum_score_absolute_error": 0.0,
+      "maximum_image_absolute_error": 0.0,
+      "later_round_changes": 0
+    },
+    "prepared_hia": {
+      "difference_counts": {
+        "route": 0,
+        "token": 0,
+        "macs": 0,
+        "forced_stop": 0,
+        "trace": 0,
+        "image_bytes": 0,
+        "score_bytes": 0,
+        "canonical_digest": 0
+      },
+      "maximum_score_absolute_error": 0.0,
+      "maximum_image_absolute_error": 0.0,
+      "later_round_changes": 0
+    },
+    "static_t": {
+      "difference_counts": {
+        "route": 19371,
+        "token": 6486,
+        "macs": 34407,
+        "forced_stop": 4443,
+        "trace": 34407,
+        "image_bytes": 6537,
+        "score_bytes": 34407,
+        "canonical_digest": 34407
+      },
+      "maximum_score_absolute_error": 0.0,
+      "maximum_image_absolute_error": 0.6039556190371513,
+      "later_round_changes": 0
+    }
+  },
+  "numpy_arms_bitwise_equal_to_fresh_raw": true,
+  "hia_bitwise_equal_to_fresh_float_raw": true,
+  "every_arm_repeats_deterministically": true,
+  "native_integer_mismatches": 0,
+  "warmup_native_integer_mismatches": 0,
+  "warmup_native_quantized_float_action_changes": 0,
+  "native_quantized_float_action_changes": 0,
+  "maximum_quantization_error": 2.980217939096974e-08,
+  "integer_oracle_and_comparisons_outside_timers": true,
+  "raw_json_identity_before_and_after": "c080e8119afdb16b1ec287b61fa2da7ee3a10ea22072820e60c630c93d9310cc",
+  "input_bytes_identity_before_and_after": "fb5e79959a048ff8e972e4e111edf2abcfb39c60c6471d4a6d40d38ceb076442",
+  "shared_weights_and_immutable_policies_unchanged": true,
+  "timed_phase_including_audits_storage_wall_seconds": 144.49075079499994,
+  "total_wall_seconds_before_packaging": 146.61281116100008,
+  "python": "3.13.18",
+  "numpy": "2.4.6",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "requested_thread_environment": {
+    "OPENBLAS_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2"
+  },
+  "observed_environment_after": {
+    "logical_cpu_count": 2,
+    "machine": "x86_64",
+    "available_cpu_affinity": [
+      0,
+      1
+    ],
+    "available_cpu_count": 2,
+    "cpu_models": [
+      "Intel(R) Xeon(R) CPU @ 2.20GHz"
+    ],
+    "threadpoolctl_version": "3.8.0",
+    "observed_threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "prefix": "libscipy_openblas",
+        "version": "0.3.31.188.0",
+        "num_threads": 2,
+        "threading_layer": "pthreads",
+        "architecture": "Haswell",
+        "library_filename": "libscipy_openblas64_-32a4b2a6.so"
+      }
+    ]
+  },
+  "gc_enabled_after": true,
+  "gc_counts_after": [
+    1203,
+    5,
+    2
+  ],
+  "policy_width": 100,
+  "prepared_coefficient_bytes_per_seed": 32320,
+  "static_comparison_scope": "Original generic frozen static-T loop, not a separately optimized static implementation. Separate static stream and workload; static differences are not optimization-equivalence failures.",
+  "scoring_scope": "Full canonical first-round outputs; later-round changes are retained in repeat_changes.jsonl.",
+  "interpretation": "Fresh same-environment differences and all slowdowns are retained. No HIA same-policy speedup claim if quantization changes paths.",
+  "semantic_gates": {
+    "numpy_arms_all_timed_and_warmup_bytes_equal": true,
+    "native_integer_oracle_all_equal": true,
+    "quantization_error_within_declared_bound": true,
+    "hia_all_timed_and_warmup_bytes_equal": true,
+    "all_repeated_paths_identical": true
+  },
+  "hia_same_policy_speed_comparison_valid": true
+}

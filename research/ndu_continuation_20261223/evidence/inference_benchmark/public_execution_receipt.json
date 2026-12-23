@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.ndu.inference-benchmark.public-execution-receipt.v1",
+  "source_ref": "11afdd48b5ae8e0d08fafbc4e33103b9b65e23b7",
+  "source_payload_sha256": "c150e3422134442fa657a8b2976609a61902cbaf443dd5cc218b874688b0599f",
+  "source_payload_bytes": 38924,
+  "provider": "colab",
+  "accelerator_requested": "cpu",
+  "profile": "public-ml-600s-work1g-art32m-v1",
+  "resource_contract": {
+    "limits": {
+      "max_artifact_bytes": 33554432,
+      "max_output_bytes": 8388608,
+      "max_wall_seconds": 600,
+      "max_work_file_bytes": 1073741824
+    },
+    "name": "public-ml-600s-work1g-art32m-v1",
+    "schema": "hepta-colab-resource-v2",
+    "sha256": "ae67f2071ef73784efbfd9ffdff3e5a8c36cdbcda4095247412ae3c14525d1cc"
+  },
+  "request_id": "ndu-inference-benchmark-54bd-c150e342-v1",
+  "provision_key": "hc-8e3d1df860dbe167d80b4e21261e4b6ac7ba4985",
+  "adapter_job_id": "59dc7537-6b61-4a13-aab3-eac749ac368d",
+  "state": "COLLECTED",
+  "compute_succeeded": true,
+  "provider_terminal_state": "succeeded",
+  "runtime_payload_sha256": "806087e6bccf371cd9d0bb7487df880138505d43bbfe694c3b4c5d793f6807de",
+  "cloud_execution_stopped": true,
+  "scientific_submit_attempts": 1,
+  "owned_runtime": true,
+  "owned_kernel": true,
+  "runtime_submit_attempts": 1,
+  "release_submit_attempts": 1,
+  "release_phase": "released",
+  "release_updated_at": "2026-12-23T07:55:08.320684+00:00",
+  "archive_name": "benchmark_results.zip",
+  "archive_bytes": 17015515,
+  "archive_sha256": "74ab71402d70a001af6b91dd2c504df4ce5f79f4c6c44045cc76baad7cc5e9c6",
+  "execution_status_bytes": 5324,
+  "execution_status_sha256": "f7b71979b4b434b4b34123e89e2a58797bfabce93a58e10b963b4c879dc8e572",
+  "preflight": {
+    "authenticated": true,
+    "ready": true,
+    "active_runtime_count": 0,
+    "observed_at": "2026-12-23T07:48:30.294137+00:00",
+    "completed_at": "2026-12-23T07:48:43.698279+00:00",
+    "eligible": true
+  },
+  "cli_transport_history": {
+    "unsupported_json_flag_rejected_before_execute": true,
+    "initial_exit_code": 2,
+    "same_request_used_after_cli_correction": true,
+    "read_only_inspect_while_busy_returned": "ACCOUNT_OR_REQUEST_BUSY"
+  },
+  "local_transport_verified": true,
+  "local_zip_crc_verified": true,
+  "internal_manifest_member_count": 24,
+  "internal_manifest_verified": true,
+  "verified_chunk_count": 260,
+  "transport_read_error_count": 1,
+  "declared_outputs": [
+    "benchmark_results.zip",
+    "execution_status.json"
+  ],
+  "semantic_gates": {
+    "numpy_arms_all_timed_and_warmup_bytes_equal": true,
+    "native_integer_oracle_all_equal": true,
+    "quantization_error_within_declared_bound": true,
+    "hia_all_timed_and_warmup_bytes_equal": true,
+    "all_repeated_paths_identical": true
+  }
+}
