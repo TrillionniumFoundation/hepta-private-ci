@@ -1,0 +1,17 @@
+{
+  "schema": "hepta.ndu.hcsn-bridge.training-cloud-tests.v1",
+  "passed": true,
+  "test_count": 8,
+  "network_requests": 0,
+  "scientific_trainer_invocations": 0,
+  "model_parameter_updates": 0,
+  "command": "python test_training_cloud_wrapper.py",
+  "source_sha256": {
+    "build_training_cloud.py": "6f3b61efe6e164074a2c6b4e29c6746f4719a32d207c9076b864d09fa26e9478",
+    "training_cloud_runtime.py": "4cf4ab97c859ed581ef998d25289fe85c5b84fea2c0f34e5e6612a5ded693968",
+    "training_cloud_entry.py": "96fef806e86c4024a31e40b678312c1415319b4e1aef4fbd2c5184e517d78371",
+    "test_training_cloud_wrapper.py": "14803d3ef308c1e961fb16bc23ff936a77ae42849254b5996b7513970f5c8134"
+  },
+  "stdout": "",
+  "stderr": "test_complete_nine_run_bundle_and_progress_hides_quality (__main__.TrainingWrapperTests.test_complete_nine_run_bundle_and_progress_hides_quality) ... ok\ntest_deterministic_bundle_and_nested_source_identities (__main__.TrainingWrapperTests.test_deterministic_bundle_and_nested_source_identities) ... ok\ntest_download_failure_retains_nested_frozen_source (__main__.TrainingWrapperTests.test_download_failure_retains_nested_frozen_source) ... ok\ntest_each_epoch_exposure_is_required (__main__.TrainingWrapperTests.test_each_epoch_exposure_is_required) ... ok\ntest_missing_checkpoint_is_not_accepted_as_complete (__main__.TrainingWrapperTests.test_missing_checkpoint_is_not_accepted_as_complete) ... ok\ntest_nonzero_system_exit_preserves_partial_checkpoint (__main__.TrainingWrapperTests.test_nonzero_system_exit_preserves_partial_checkpoint) ... ok\ntest_runtime_qualification_source_binding_is_required (__main__.TrainingWrapperTests.test_runtime_qualification_source_binding_is_required) ... ok\ntest_wrapped_scientific_manifest_is_rejected (__main__.TrainingWrapperTests.test_wrapped_scientific_manifest_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.853s\n\nOK\n"
+}
