@@ -1,0 +1,158 @@
+{
+  "status": "passed",
+  "endpoint_pairs": 7,
+  "saturated_endpoints": 2,
+  "unattainable_singleton_probabilities": 4,
+  "correction": "F64 sigmoid is not surjective onto all F64 probabilities; infeasible singleton inverse intervals must remain distinguishable",
+  "rounded_decoder_identity_counterexample_closed": true,
+  "known_wrong_sign_rejected": true,
+  "identity_with_unknown_law_passed": true,
+  "capability_evidence": false,
+  "confirmation_records_read": 0,
+  "model_forwards": 0,
+  "r2_contract_sha256": "4695f633ab3b7e5c12dfaa26590fa39eb574ee45ff6e53657bb84e9e784c469d",
+  "endpoint_checks": [
+    {
+      "probability": 0.1,
+      "singleton_attainable": false,
+      "lower": {
+        "saturated_unbounded": false,
+        "steps": 63,
+        "z_hex": "-0x1.193ea7aad030ap+1",
+        "sigmoid_z": 0.10000000000000002,
+        "neighbor_hex": "-0x1.193ea7aad030bp+1",
+        "sigmoid_neighbor": 0.09999999999999998
+      },
+      "upper": {
+        "saturated_unbounded": false,
+        "steps": 63,
+        "z_hex": "-0x1.193ea7aad030bp+1",
+        "sigmoid_z": 0.09999999999999998,
+        "neighbor_hex": "-0x1.193ea7aad030ap+1",
+        "sigmoid_neighbor": 0.10000000000000002
+      }
+    },
+    {
+      "probability": 0.4,
+      "singleton_attainable": true,
+      "lower": {
+        "saturated_unbounded": false,
+        "steps": 63,
+        "z_hex": "-0x1.9f323ecbf9850p-2",
+        "sigmoid_z": 0.4,
+        "neighbor_hex": "-0x1.9f323ecbf9851p-2",
+        "sigmoid_neighbor": 0.3999999999999999
+      },
+      "upper": {
+        "saturated_unbounded": false,
+        "steps": 63,
+        "z_hex": "-0x1.9f323ecbf9849p-2",
+        "sigmoid_z": 0.4,
+        "neighbor_hex": "-0x1.9f323ecbf9848p-2",
+        "sigmoid_neighbor": 0.4000000000000001
+      }
+    },
+    {
+      "probability": 0.49999999999999994,
+      "singleton_attainable": false,
+      "lower": {
+        "saturated_unbounded": false,
+        "steps": 63,
+        "z_hex": "-0x1.800000000006ap-52",
+        "sigmoid_z": 0.5,
+        "neighbor_hex": "-0x1.800000000006bp-52",
+        "sigmoid_neighbor": 0.4999999999999999
+      },
+      "upper": {
+        "saturated_unbounded": false,
+        "steps": 63,
+        "z_hex": "-0x1.800000000006bp-52",
+        "sigmoid_z": 0.4999999999999999,
+        "neighbor_hex": "-0x1.800000000006ap-52",
+        "sigmoid_neighbor": 0.5
+      }
+    },
+    {
+      "probability": 0.5,
+      "singleton_attainable": true,
+      "lower": {
+        "saturated_unbounded": false,
+        "steps": 63,
+        "z_hex": "-0x1.800000000006ap-52",
+        "sigmoid_z": 0.5,
+        "neighbor_hex": "-0x1.800000000006bp-52",
+        "sigmoid_neighbor": 0.4999999999999999
+      },
+      "upper": {
+        "saturated_unbounded": false,
+        "steps": 63,
+        "z_hex": "0x1.67fffffffffffp-53",
+        "sigmoid_z": 0.5,
+        "neighbor_hex": "0x1.6800000000000p-53",
+        "sigmoid_neighbor": 0.5000000000000001
+      }
+    },
+    {
+      "probability": 0.5000000000000001,
+      "singleton_attainable": true,
+      "lower": {
+        "saturated_unbounded": false,
+        "steps": 63,
+        "z_hex": "0x1.6800000000000p-53",
+        "sigmoid_z": 0.5000000000000001,
+        "neighbor_hex": "0x1.67fffffffffffp-53",
+        "sigmoid_neighbor": 0.5
+      },
+      "upper": {
+        "saturated_unbounded": false,
+        "steps": 63,
+        "z_hex": "0x1.5600000000000p-51",
+        "sigmoid_z": 0.5000000000000001,
+        "neighbor_hex": "0x1.5600000000001p-51",
+        "sigmoid_neighbor": 0.5000000000000002
+      }
+    },
+    {
+      "probability": 0.9,
+      "singleton_attainable": false,
+      "lower": {
+        "saturated_unbounded": false,
+        "steps": 63,
+        "z_hex": "0x1.193ea7aad030cp+1",
+        "sigmoid_z": 0.9000000000000001,
+        "neighbor_hex": "0x1.193ea7aad030bp+1",
+        "sigmoid_neighbor": 0.8999999999999999
+      },
+      "upper": {
+        "saturated_unbounded": false,
+        "steps": 63,
+        "z_hex": "0x1.193ea7aad030bp+1",
+        "sigmoid_z": 0.8999999999999999,
+        "neighbor_hex": "0x1.193ea7aad030cp+1",
+        "sigmoid_neighbor": 0.9000000000000001
+      }
+    },
+    {
+      "probability": 0.9999999999999999,
+      "singleton_attainable": false,
+      "lower": {
+        "saturated_unbounded": false,
+        "steps": 63,
+        "z_hex": "0x1.25e4f7b2737fbp+5",
+        "sigmoid_z": 1.0,
+        "neighbor_hex": "0x1.25e4f7b2737fap+5",
+        "sigmoid_neighbor": 0.9999999999999998
+      },
+      "upper": {
+        "saturated_unbounded": false,
+        "steps": 63,
+        "z_hex": "0x1.25e4f7b2737fap+5",
+        "sigmoid_z": 0.9999999999999998,
+        "neighbor_hex": "0x1.25e4f7b2737fbp+5",
+        "sigmoid_neighbor": 1.0
+      }
+    }
+  ],
+  "cpu_seconds": 0.15344862000000004,
+  "wall_seconds": 0.0044830539263784885
+}
