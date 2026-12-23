@@ -1,0 +1,198 @@
+{
+  "schema": "a16-constrained-LP-runtime-prospective-v1",
+  "status": "SOURCE_ONLY_UNEXECUTED",
+  "case_order": [
+    "shared_public_child_path_mass",
+    "globally_coupled_noncount16_optimum",
+    "conflicting_globals_farkas",
+    "positive_stop_hard_completion_infeasible",
+    "unconstrained_floor_vertex_count16",
+    "resource_limit_is_not_proof",
+    "seal_actor_and_type_rejections",
+    "complete_matrix_binding_rejections",
+    "witness_and_flow_mutation_rejections",
+    "positive_lower_and_epsilon_width"
+  ],
+  "source_profiles": {
+    "a16": "bb557c6ff97394998647c44324e3f22f744a858cfcba8a8869d33d46ba778b6a",
+    "generic": "535294e87ee814252c3c6ad76074cb521de6e68a20dac0b017beef31d8b3e0c0",
+    "typed_port": "da008411f2c5c41e954a8566be897cc1186d096d6c219878d833850b04613a0c"
+  },
+  "model": {
+    "fixed_generator": true,
+    "eta": [
+      "1",
+      "1"
+    ],
+    "terminal_reward_shift": [
+      "1",
+      "1"
+    ],
+    "complete_public_history": true,
+    "original_positive_mass_not_iid_samples": true,
+    "terminal_reward": "sum(modal quality)/8 + min(modal quality)/2 - full depth fee, once",
+    "public_policy_class": "independent rational action probabilities >= 1/16 at each complete observable state",
+    "count16_rounding": false,
+    "shared_neural_actor_realizability": false,
+    "full_recursive_ndu": false
+  },
+  "runtime": {
+    "endpoint_order": [
+      "lower",
+      "upper"
+    ],
+    "same_feasible_set": true,
+    "sparse_to_dense_complete_rows": true,
+    "positive_floor_elimination": true,
+    "full_original_matrix_witness_checks": true,
+    "independent_policy_projection": "DFS of full public conditional paths, then fold visits/occupancy/terminal mass",
+    "terminal_coefficients": "unchanged exact audit_interval exp_negative(1+R) with GRID conversion",
+    "bounded_logs": "unchanged audit_interval.negative_log on [1/8,1]",
+    "lower_bound": "max(valid lower-objective dual, minimum terminal lower coefficient); minimum is not min state-action aggregate",
+    "upper_bound": "upper coefficient objective of a verified feasible original primal",
+    "CE_interval": "[-1-log(U),-1-log(L)], all log endpoints outward",
+    "candidate_regret_upper": "outward log(U/L)",
+    "coefficient_epsilon_width": "terminal flow sums to one, so epsilon not H*epsilon",
+    "resource_limit": "Original endpoint resource_limit status and full partial tableau are retained; never renamed optimal. Independent valid opposite-endpoint primal may give coarse bounds without optimality."
+  },
+  "hand_case": {
+    "coupled_roots": 2,
+    "root_prior": [
+      "1",
+      "2"
+    ],
+    "failure_equals_text_mean": true,
+    "failure_upper": [
+      "1",
+      "3"
+    ],
+    "text_lower": [
+      "1",
+      "3"
+    ],
+    "A_probability": [
+      [
+        "29",
+        "48"
+      ],
+      [
+        "1",
+        "16"
+      ],
+      [
+        "1",
+        "16"
+      ],
+      [
+        "1",
+        "16"
+      ],
+      [
+        "5",
+        "24"
+      ]
+    ],
+    "B_probability": [
+      [
+        "1",
+        "16"
+      ],
+      [
+        "1",
+        "16"
+      ],
+      [
+        "1",
+        "16"
+      ],
+      [
+        "1",
+        "16"
+      ],
+      [
+        "3",
+        "4"
+      ]
+    ],
+    "global_not_per_state": true,
+    "count16_infeasible": "two uniform roots imply mean text lies on 1/32 grid, excluding 1/3",
+    "joint_quality": [
+      "19",
+      "64"
+    ],
+    "fee": [
+      "205",
+      "768"
+    ],
+    "reward": [
+      "23",
+      "768"
+    ],
+    "shared_child": {
+      "conditional_collision_masses": [
+        [
+          "1",
+          "3"
+        ],
+        [
+          "2",
+          "3"
+        ]
+      ],
+      "full_paths": 41,
+      "terminal_leaves": 21,
+      "original_failure": [
+        "3",
+        "4"
+      ],
+      "unavoidable_failure_lower": [
+        "1",
+        "16"
+      ]
+    }
+  },
+  "qualification": {
+    "groups": 10,
+    "expected_rejections": 18,
+    "solver_model_requests": 5,
+    "endpoint_solves": 10,
+    "exceptions_original_traces": true,
+    "hand_formulas_not_fitted": true,
+    "previous_generic_27_cases_reexecuted": false,
+    "real_graphs": 0,
+    "models": 0,
+    "media": 0,
+    "RNG": 0
+  },
+  "resources": {
+    "qualification_native_child_seconds": 120,
+    "qualification_native_memory_bytes": 1073741824,
+    "automatic_retry": false,
+    "Limits": {
+      "max_rows": 96,
+      "max_columns": 512,
+      "max_pivots": 4096,
+      "fraction_bits": 8192
+    },
+    "resource_case_max_pivots": 0,
+    "full_path_cap": 65536,
+    "source_files_max": 128,
+    "source_bytes_max": 4194304,
+    "output_files_max": 512,
+    "output_total_bytes_max": 67108864,
+    "per_file_bytes_max": 8388608,
+    "finalization_reserve_files": 16,
+    "finalization_reserve_bytes": 8388608,
+    "normalized_fraction_bits_are_not_intermediate_operation_bound": true,
+    "actual_graph_request_not_authorized_by_this_protocol": true
+  },
+  "retention": {
+    "full_source_before": true,
+    "full_source_after_identities_and_any_changed_words": true,
+    "full_models_matrices_coefficients_reductions_lifts_tableaux_pivots": true,
+    "full_public_paths_and_terminal_metrics": true,
+    "immutable_checkpoint_or_bank_admission_claimed": false,
+    "passed_requires": "All ten cases plus unchanged complete sources, pending content, manifest, terminal, no FINALIZATION_FAILURE.json, full original native stdout/stderr and actual exit0.",
+    "failure": "Stop fixed case sequence; retain all written prefixes including short writes, original exceptions, source observations, and explicit failed finalization when physically possible. Outer process/log/archive control is separate and must be frozen before GO."
+  }
+}
