@@ -265,3 +265,15 @@ filegroup(
     srcs = ["tests/fixtures/memory_engram_sparse_select/reference.rs"],
     visibility = ["//visibility:public"],
 )
+
+filegroup(
+    name = "prompt_portfolio_step_optimizer_original_fixture",
+    srcs = ["tests/fixtures/prompt_portfolio_step/optimizer.rs.txt"],
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "prompt_portfolio_step_fixed_original_fixture",
+    srcs = ["tests/fixtures/prompt_portfolio_step/fixed.rs.txt"],
+    visibility = ["//visibility:public"],
+)
