@@ -2,6 +2,8 @@
 //! read lease starts only after the prepared owner is ready for this attempt.
 
 use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
+use std::sync::atomic::Ordering;
 use std::time::Duration;
 
 use codex_extension_api::EphemeralModelInputContext;
@@ -16,6 +18,17 @@ use super::AgentdMemoryPhysicalAdaptersV1;
 use super::invalid;
 use super::policy_error;
 use super::source_now;
+
+struct CancelPreparationOnDrop {
+    cancelled: Arc<AtomicBool>,
+    armed: bool,
+}
+
+impl Drop for CancelPreparationOnDrop {
+    fn drop(&mut self) {
+        if self.armed { self.cancelled.store(true, Ordering::SeqCst); }
+    }
+}
 
 pub(super) async fn prepare<A: AgentdMemoryPhysicalAdaptersV1 + 'static>(
     source: &AgentdInitialMemorySourceV1,
@@ -33,9 +46,15 @@ pub(super) async fn prepare<A: AgentdMemoryPhysicalAdaptersV1 + 'static>(
         .ok_or_else(|| invalid("original signed Objective expired before attempt preparation"))?;
     let deadline = started.checked_add(Duration::from_millis(remaining))
         .ok_or_else(|| invalid("original monotonic preparation deadline overflowed"))?;
-    // The implementation must return this future without synchronous startup.
+    let mut cancellation = CancelPreparationOnDrop {
+        cancelled: Arc::new(AtomicBool::new(false)), armed: true,
+    };
+    // A blocking worker must receive these actual bounds in spawn_blocking;
+    // timeout_at alone cannot preempt synchronous code or stop that worker.
     // Its own CPU/memory/process bounds remain the worker owner's obligation.
-    let future = template.prepare_for_physical_attempt(request);
+    let future = template.prepare_for_physical_attempt(
+        request, deadline.into_std(), Arc::clone(&cancellation.cancelled),
+    );
     let prepared = tokio::time::timeout_at(deadline, future).await
         .map_err(|_| invalid("attempt preparation exceeded the original signed Objective deadline"))?
         .map_err(policy_error)?;
@@ -49,5 +68,6 @@ pub(super) async fn prepare<A: AgentdMemoryPhysicalAdaptersV1 + 'static>(
     if Instant::now() >= deadline {
         return Err(invalid("attempt preparation owner checks exceeded the original monotonic deadline"));
     }
+    cancellation.armed = false;
     Ok(prepared)
 }

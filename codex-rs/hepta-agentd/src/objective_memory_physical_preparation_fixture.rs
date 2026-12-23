@@ -41,6 +41,9 @@ pub(super) struct PreparationState {
     pub(super) fail: AtomicBool,
     pub(super) wrong_attempt: AtomicBool,
     pub(super) finished_unix_ms: AtomicU64,
+    pub(super) hang: AtomicBool,
+    pub(super) entered: tokio::sync::Notify,
+    pub(super) cancelled: Mutex<Option<Arc<AtomicBool>>>,
     pub(super) after_preparation: Mutex<Option<Box<dyn FnOnce() + Send>>>,
 }
 
@@ -64,7 +67,9 @@ impl WarmAdapter {
                 calls: AtomicUsize::new(0), ready_checks: AtomicUsize::new(0),
                 prepared_counts: AtomicUsize::new(0), live: AtomicBool::new(true),
                 fail: AtomicBool::new(false), wrong_attempt: AtomicBool::new(false),
-                finished_unix_ms: AtomicU64::new(0), after_preparation: Mutex::new(None),
+                finished_unix_ms: AtomicU64::new(0), hang: AtomicBool::new(false),
+                entered: tokio::sync::Notify::new(), cancelled: Mutex::new(None),
+                after_preparation: Mutex::new(None),
             }),
             delay, bound: None,
         })
@@ -81,13 +86,21 @@ impl WarmAdapter {
 impl AgentdMemoryPhysicalAdaptersV1 for WarmAdapter {
     fn prepare_for_physical_attempt(
         self: Arc<Self>, request: &EphemeralModelInputContext<'_>,
+        original_deadline: std::time::Instant, cancelled: Arc<AtomicBool>,
     ) -> ModelProviderPolicyFuture<'static, Arc<Self>> {
         let attempt_id = request.attempt_id.to_owned();
         let configuration = request.turn_store.get::<HostedModelConfigurationObservationV1>()
             .expect("actual fixture host observation").as_ref().clone();
         Box::pin(async move {
             self.state.calls.fetch_add(1, Ordering::SeqCst);
+            assert!(original_deadline > std::time::Instant::now());
+            *self.state.cancelled.lock().expect("actual preparation cancellation") = Some(Arc::clone(&cancelled));
+            self.state.entered.notify_one();
+            if self.state.hang.load(Ordering::SeqCst) { std::future::pending::<()>().await; }
             tokio::time::sleep(self.delay).await;
+            if cancelled.load(Ordering::SeqCst) || std::time::Instant::now() >= original_deadline {
+                return Err(ModelProviderPolicyError::new("qualification_preparation_cancelled", "original preparation bounds expired"));
+            }
             if let Some(callback) = self.state.after_preparation.lock().expect("fixture preparation callback").take() {
                 callback();
             }

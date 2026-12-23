@@ -77,10 +77,15 @@ pub trait AgentdMemoryPhysicalAdaptersV1:
     /// returning this future, then return one prepared instance used by every
     /// subsequent Context and provider tokenizer call. Preparation must not
     /// renew the signed Objective deadline or start a Memory read lease.
+    /// Blocking startup must receive original_deadline and cancelled in its
+    /// worker loop; dropping an async future does not preempt blocking work.
+    /// Cancellation belongs to cold preparation and is disarmed on success.
     /// The default is only for owners that need no per-attempt preparation.
     fn prepare_for_physical_attempt(
         self: Arc<Self>,
         _request: &EphemeralModelInputContext<'_>,
+        _original_deadline: std::time::Instant,
+        _cancelled: Arc<std::sync::atomic::AtomicBool>,
     ) -> ModelProviderPolicyFuture<'static, Arc<Self>>
     where
         Self: Sized + 'static,

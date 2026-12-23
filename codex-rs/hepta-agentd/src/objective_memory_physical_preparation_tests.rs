@@ -47,6 +47,7 @@ async fn actual_attempt_prepares_before_the_first_one_second_memory_read() {
     attempt.observer.observe_terminal(EncodedRequestTerminal::Completed { response_id: "qualification-warm-response".to_owned() }).await.expect("same attempt terminal");
     assert!(evidence.terminal_observation().expect("readback").is_some());
     assert_eq!(state.calls.load(Ordering::SeqCst), 1);
+    assert!(!state.cancelled.lock().expect("preparation cancellation").as_ref().expect("original token").load(Ordering::SeqCst));
     assert!(state.ready_checks.load(Ordering::SeqCst) >= 6);
     assert!(state.prepared_counts.load(Ordering::SeqCst) >= 2);
     assert_eq!(cut_digest(&test).await, before);
@@ -138,5 +139,30 @@ async fn each_physical_retry_obtains_its_own_prepared_attempt_identity() {
         assert_eq!(state.calls.load(Ordering::SeqCst), index + 1);
         assert_eq!(evidence.terminal_observation().expect("readback").expect("retained terminal").provider_attempt_id().as_str(), attempt_id);
     }
+    test.stop().await;
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn cancellation_during_preparation_reaches_the_owner_before_any_memory_read() {
+    let (test, _model, source) = physical_probe(/*extra*/ None).await;
+    let host = Host::new();
+    let adapters = WarmAdapter::template(Duration::ZERO);
+    let state = Arc::clone(&adapters.state);
+    state.hang.store(true, Ordering::SeqCst);
+    let reads = Arc::new(AtomicUsize::new(0));
+    let counted = Arc::clone(&reads);
+    *test._fixture.state.objective_candidates_after_observation.lock().expect("original read boundary") = Some(Box::new(move || { counted.fetch_add(1, Ordering::SeqCst); }));
+    let contributor = source.physical_input(host.scope(), "lemon".to_owned(), /*limit*/ 4, adapters).expect("source");
+    let mut preparation = Box::pin(contributor.prepare_attempt(host.input("cancelled-warm")));
+    tokio::select! {
+        _result = preparation.as_mut() => panic!("preparation must remain pending"),
+        () = state.entered.notified() => {}
+    }
+    assert!(!state.cancelled.lock().expect("original cancellation").as_ref().expect("owner received token").load(Ordering::SeqCst));
+    drop(preparation);
+    assert!(state.cancelled.lock().expect("original cancellation").as_ref().expect("owner received token").load(Ordering::SeqCst));
+    assert_eq!(state.calls.load(Ordering::SeqCst), 1);
+    assert_eq!(reads.load(Ordering::SeqCst), 0);
+    assert_eq!(state.prepared_counts.load(Ordering::SeqCst), 0);
     test.stop().await;
 }
