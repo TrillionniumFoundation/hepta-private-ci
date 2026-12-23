@@ -1,0 +1,44 @@
+{
+  "created_utc": "2026-12-23T10:41:00.895901+00:00",
+  "embedded_members_byte_exact_verified": 18,
+  "execution_ordinal": 2,
+  "files_size_sha_verified": 25,
+  "first_lost_original_restored": false,
+  "freeze_manifest_sha256": "77513171997653b5b7920a6a9a598c6857cc45011a0d60e7be0f5f2cbcfeba65",
+  "independent_array_review_required_after_collection": true,
+  "mandatory_operator_gate": {
+    "blocked_cases": [
+      "archive_failed / initial_status_only_after_archive_failure",
+      "Primary ZIP absent from terminal manifest",
+      "Primary ZIP or four-file sum exceeds the admitted limit",
+      "Unknown terminal/process-stop state or inconsistent artifact identity"
+    ],
+    "consequence": "On these cases do not call ordinary collect, because failed jobs may legally omit artifacts and the router would still release after collecting the available prefix. Retain the task-owned runtime and report the concrete evidence-collection blocker for an explicitly reviewed recovery; no pruning, new scientific run or profile/allowlist edits.",
+    "inspect_before_collect": true,
+    "instruction": "Before ordinary automatic-release collect, inspect the authoritative manifest and fetch only the declared execution_status.json. Require a present complete primary ZIP whose exact bytes can be retained inside the admitted cap. Then collect the same request and verify full size/SHA.",
+    "passed_as_a_source_contract": true
+  },
+  "offline_test_receipt_reviewed": {
+    "fixtures": "Synthetic wrapper receipts only; no scientific code or network.",
+    "passed": true,
+    "rerun_by_this_review": false,
+    "tests": 12
+  },
+  "passed": true,
+  "payload_bytes": 93059,
+  "payload_sha256": "9eb2f578f393ff58169d4e2248bfce6e5bbe86bdeadf5ac45ee22ee352699262",
+  "python_files_ast_verified": 17,
+  "resource_source_peer_review_sha256": "9de8f5b760203a504ad08cba3f2505b1cb538bcfc03372a2e50c334644468cf1",
+  "root_source_review": [
+    "vjp_cloud_runtime.py",
+    "build_vjp_cloud.py",
+    "test_vjp_cloud_wrapper.py",
+    "VJP_CLOUD_PROTOCOL.json",
+    "VJP_CLOUD_README_ZH.md"
+  ],
+  "schema": "hepta.ndu.vjp-cloud-root-static-review.v1",
+  "scientific_execution_performed": false,
+  "scientific_files_unchanged": 16,
+  "scientific_source_manifest_sha256": "77edeaf235a9b55945ba211c856de9d51f74cc8cb16c05f6e19c5f9ae98e109e",
+  "scope": "Static source and exact-payload review only. A producer pass or wrapper pass cannot replace the independent retained-array audit. No performance, Torch or natural-training result is asserted."
+}

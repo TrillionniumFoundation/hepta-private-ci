@@ -1,0 +1,83 @@
+{
+  "candidate": {
+    "benchmark_requested": false,
+    "embedded_members_verified": 18,
+    "execution_ordinal": 2,
+    "files_verified": 25,
+    "freeze_manifest_sha256": "77513171997653b5b7920a6a9a598c6857cc45011a0d60e7be0f5f2cbcfeba65",
+    "payload_bytes": 93059,
+    "payload_sha256": "9eb2f578f393ff58169d4e2248bfce6e5bbe86bdeadf5ac45ee22ee352699262",
+    "scientific_closure_sha256": "77edeaf235a9b55945ba211c856de9d51f74cc8cb16c05f6e19c5f9ae98e109e"
+  },
+  "four_output_contract": {
+    "aggregate_enforcement": "Wrapper sums the four declared files. Operator collect must pass --max-bytes 33554432; router verifies cumulative declared artifact bytes. Provider stdout/stderr are collected separately.",
+    "declared_artifact_aggregate_limit": 33554432,
+    "max_artifact_file_bytes": 33554432,
+    "max_provider_output_stream_bytes": 8388608,
+    "max_work_file_bytes": 1073741824,
+    "maximum_declared_artifacts": 32,
+    "names": [
+      "vectorized_vjp_results.zip",
+      "execution_status.json",
+      "runner_stdout.txt",
+      "runner_stderr.txt"
+    ],
+    "profile": "public-ml-600s-work1g-art32m-v1",
+    "reserved_exact_names": [
+      "stdout",
+      "stderr"
+    ],
+    "source_bytes_maximum": 262144,
+    "supported": true,
+    "wall_seconds": 600
+  },
+  "installed_sources": {
+    "adapter": "88cd82b7cf72fe78644b87246a14e0b123224358f9d6f53a560eb3fef0d9a00c",
+    "current_job_release": "private-owned-encoder-v1",
+    "dispatcher": "17b14ce00e6ce19f11580467662c0ab884849273377e3c9ed84a94cd8e66b264",
+    "release_map_sha256": "a827b61cfd05f32e22048748db6ff47412a7376f530cea4e096fd0d8f43e90fd",
+    "remote_runner": "80b94654b31fb659a1468f4ffa634ce31f99f13308275684da6c0ed74fa37171",
+    "resource_profiles": "c1ce19614cdf869abb19f77b4bede6c49fb6dffc5a859eb44a6a960065fe97fa",
+    "router": "930cb45c210cf6c2e88babb6805861bb0cd70a56600d1f611192004c7a6697a0",
+    "router_adoption": "81da653d820443ee6418162c770e46d8eaee8a4b4f8395b59cc46b12c76348b1"
+  },
+  "limitations": [
+    "Installed source support is not a reservation or proof that an account is currently ready.",
+    "The earlier lost 26,059,656-byte ZIP is a capacity observation, not a bound on this environment.",
+    "Ordinary runtime/source review cannot guarantee recovery after catastrophic remote storage loss.",
+    "No Torch availability, scientific numeric pass or performance result is asserted."
+  ],
+  "mandatory_operator_gate": {
+    "blocked_cases": [
+      "archive_failed / initial_status_only_after_archive_failure",
+      "Primary ZIP absent from terminal manifest",
+      "Primary ZIP or four-file sum exceeds the admitted limit",
+      "Unknown terminal/process-stop state or inconsistent artifact identity"
+    ],
+    "consequence": "On these cases do not call ordinary collect, because failed jobs may legally omit artifacts and the router would still release after collecting the available prefix. Retain the task-owned runtime and report the concrete evidence-collection blocker for an explicitly reviewed recovery; no pruning, new scientific run or profile/allowlist edits.",
+    "inspect_before_collect": true,
+    "instruction": "Before ordinary automatic-release collect, inspect the authoritative manifest and fetch only the declared execution_status.json. Require a present complete primary ZIP whose exact bytes can be retained inside the admitted cap. Then collect the same request and verify full size/SHA.",
+    "passed_as_a_source_contract": true
+  },
+  "retention_and_release": {
+    "durable_copies_before_release": [
+      "Adapter content-addressed artifact cache",
+      "Router owned outputs/artifacts plus logs and durable job record"
+    ],
+    "normal_sequence": "Provider terminal receipt and stopped process group; verify stream chunks, each declared artifact size/SHA and retained caches; save artifacts_verified_and_retained; require ownership and release original provision key; confirm released before COLLECTED.",
+    "unknown_release": "RELEASE_PENDING keeps verified outputs and reconciles the same request; no new scientific request is implied."
+  },
+  "review_scope": "Read-only installed source/profile inspection plus local AST and exact-byte manifest checks. No scientific execution, account inventory, allocation, submission, collection or release was performed.",
+  "schema": "hepta.ndu.vjp-cloud-resource-source-review.v1",
+  "wrapper_review": {
+    "four_output_capacity_failure_not_promoted": true,
+    "independent_array_reader_still_required": true,
+    "nonzero_system_exit_preserved": true,
+    "object_count_not_hard_pinned": true,
+    "original_scientific_zip_copied_byte_exact": true,
+    "partial_prefix_preserved_when_packaging_succeeds": true,
+    "qualification_only_coverage_gates": true,
+    "source_and_download_identity_checks": true,
+    "unchanged_scientific_sources": true
+  }
+}
