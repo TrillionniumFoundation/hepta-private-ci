@@ -1,0 +1,60 @@
+{
+  "schema": "zero-raw-nontext-training-diagnostic-prospective-v1",
+  "status": "source_fixed_before_target_score_calculation",
+  "bank_archive": {
+    "bytes": 2803293,
+    "sha256": "173987dba2cc71f5bde849dc07b06d7b3b6d14143f4cb4737c02d4672d6d63e5"
+  },
+  "science_archive": {
+    "bytes": 47396463,
+    "sha256": "e59ad0d05752501e9519f7cc1b23d8dc2a38e290ae55384a6bc1372bca22100f"
+  },
+  "training_indices": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "modalities": [
+    "image",
+    "audio",
+    "video"
+  ],
+  "represented_raw_heads": "all exact F32 +0; tanh(0)=0; original pure serialized codec",
+  "quantization": {
+    "rgb": "int(round(127.5*(0+1))) => 128; Python ties-to-even",
+    "audio": "int(round(32767*0)) => 0"
+  },
+  "metrics": "Exact Fraction mean of 8 independent decoded-target SSE qualities; actual initial/head8 retain original 73-leaf model-law count/1024 per context, then uniform 1/8",
+  "fixed_actual_batches": {
+    "initial": "actual/initial",
+    "head8": "actual/supervised_08"
+  },
+  "comparisons": [
+    "quality minus constant",
+    "normalized SSE",
+    "relative SSE reduction vs constant if denominator nonzero"
+  ],
+  "target_reads": 24,
+  "constant_encodings": 3,
+  "actual_tree_records": 16,
+  "actual_summaries": 2,
+  "evaluation_payload_reads": 0,
+  "text_target_reads": 0,
+  "embedding_reads": 0,
+  "checkpoint_reads_or_selection": 0,
+  "model_imports_or_forwards": 0,
+  "optimizer_updates": 0,
+  "native_budget": {
+    "timeout_seconds": 60,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "scope": "Fixed baseline diagnostic only. Original stored actual qualities are reaggregated, not model/media reexecution. No full-generator/NDU or semantic/population claim. No old full qualification suite.",
+  "failure": "Preserve first output prefix and complete native logs; no automatic retry."
+}
