@@ -52,6 +52,140 @@ class LocalCloseoutTests(unittest.TestCase):
             (src / "untracked").write_text("x")
             self.assertFalse(mod.git_snapshot(src)["clean"])
 
+    def test_inactive_git_filter_does_not_block_clean_source(self):
+        with tempfile.TemporaryDirectory() as root:
+            base = Path(root)
+            src = base / "checkout"
+            subprocess.run(["git", "init", "-q", str(src)], check=True)
+            (src / "plain.txt").write_text("no filters\n", encoding="utf-8")
+            subprocess.run(["git", "-C", str(src), "add", "plain.txt"], check=True)
+            subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(src),
+                    "-c",
+                    "user.name=LocalTest",
+                    "-c",
+                    "user.email=local@example.invalid",
+                    "commit",
+                    "-q",
+                    "-m",
+                    "baseline",
+                ],
+                check=True,
+            )
+            # Ubuntu Actions provides filter.lfs globally. Without matching
+            # tracked attributes, this harmless registration is not executable
+            # by git status and must not block normal local source checks.
+            subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(src),
+                    "config",
+                    "filter.lfs.clean",
+                    "unused-git-lfs-clean-driver",
+                ],
+                check=True,
+            )
+            result = mod.git_snapshot(src)
+            self.assertTrue(result["usable"], result)
+            self.assertTrue(result["clean"], result)
+
+    @unittest.skipUnless(os.name == "posix", "POSIX executable Git config fixture")
+    def test_git_fsmonitor_cannot_execute_during_source_snapshot(self):
+        with tempfile.TemporaryDirectory() as root:
+            base = Path(root)
+            src = base / "checkout"
+            subprocess.run(["git", "init", "-q", str(src)], check=True)
+            subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(src),
+                    "-c",
+                    "user.name=LocalTest",
+                    "-c",
+                    "user.email=local@example.invalid",
+                    "commit",
+                    "-q",
+                    "--allow-empty",
+                    "-m",
+                    "baseline",
+                ],
+                check=True,
+            )
+            probe = base / "hook-executed"
+            hook = base / "fsmonitor.sh"
+            hook.write_text(
+                '#!/bin/sh\nprintf x >> "' + str(probe) + '"\nprintf "\n"\n',
+                encoding="utf-8",
+            )
+            hook.chmod(0o700)
+            subprocess.run(
+                ["git", "-C", str(src), "config", "core.fsmonitor", str(hook)],
+                check=True,
+            )
+
+            proof = mod.git_snapshot(src)
+            self.assertFalse(proof["usable"])
+            self.assertEqual(proof["reason"], "unreviewed executable Git configuration")
+            self.assertEqual(proof["blocked_git_config_keys"], ["core.fsmonitor"])
+            self.assertFalse(
+                probe.exists(), "source preflight executed an unreviewed Git hook"
+            )
+
+    @unittest.skipUnless(os.name == "posix", "POSIX executable Git config fixture")
+    def test_git_clean_filter_cannot_execute_during_source_snapshot(self):
+        with tempfile.TemporaryDirectory() as root:
+            base = Path(root)
+            src = base / "checkout"
+            subprocess.run(["git", "init", "-q", str(src)], check=True)
+            source = src / "content.txt"
+            source.write_text("original\n", encoding="utf-8")
+            (src / ".gitattributes").write_text(
+                "content.txt filter=exec\n", encoding="utf-8"
+            )
+            subprocess.run(["git", "-C", str(src), "add", "."], check=True)
+            subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(src),
+                    "-c",
+                    "user.name=LocalTest",
+                    "-c",
+                    "user.email=local@example.invalid",
+                    "commit",
+                    "-q",
+                    "-m",
+                    "baseline",
+                ],
+                check=True,
+            )
+            probe = base / "filter-executed"
+            driver = base / "filter.sh"
+            driver.write_text(
+                '#!/bin/sh\nprintf x >> "' + str(probe) + '"\ncat\n', encoding="utf-8"
+            )
+            driver.chmod(0o700)
+            subprocess.run(
+                ["git", "-C", str(src), "config", "filter.exec.clean", str(driver)],
+                check=True,
+            )
+            # Even an unchanged file can trigger a clean filter when Git
+            # refreshes metadata. The marker is outside the tracked tree.
+            modified = source.stat().st_mtime_ns + 3_000_000_000
+            os.utime(source, ns=(modified, modified))
+
+            proof = mod.git_snapshot(src)
+            self.assertFalse(proof["usable"])
+            self.assertEqual(proof["blocked_git_config_keys"], ["filter.exec.clean"])
+            self.assertFalse(
+                probe.exists(), "source preflight executed an unreviewed filter"
+            )
+
     def test_linked_worktree_is_a_supported_exact_source(self):
         with tempfile.TemporaryDirectory() as root:
             base = Path(root)
@@ -452,6 +586,137 @@ class LocalCloseoutTests(unittest.TestCase):
                     for x in report["stages"].values()
                 )
             )
+
+    def setUp(self):
+        # The hosted Python setup action injects two loader/build paths into
+        # this *test process*. Model a clean local runner without deleting the
+        # paths required to launch CPython subprocess fixtures. Production
+        # unreviewed_environment_keys() still rejects these overrides.
+        bootstrap_paths = {
+            key: os.environ[key]
+            for key in ("LD_LIBRARY_PATH", "PKG_CONFIG_PATH")
+            if os.environ.get(key)
+        }
+        verifier = mod.unreviewed_environment_keys
+
+        def fixture_environment(environment=None):
+            names = verifier(environment)
+            if environment is not None:
+                return names
+            return [
+                name
+                for name in names
+                if name not in bootstrap_paths
+                or os.environ.get(name) != bootstrap_paths[name]
+            ]
+
+        guard = patch.object(
+            mod, "unreviewed_environment_keys", side_effect=fixture_environment
+        )
+        guard.start()
+        self.addCleanup(guard.stop)
+
+    def test_missing_local_git_binary_fails_closed(self):
+        with (
+            tempfile.TemporaryDirectory() as root,
+            patch.object(mod.subprocess, "run", side_effect=FileNotFoundError()),
+        ):
+            proof = mod.git_snapshot(Path(root))
+            self.assertFalse(proof["usable"])
+            self.assertEqual(proof["reason"], "FileNotFoundError")
+
+    def test_bounded_cargo_log_flood_kills_child_and_records_digest(self):
+        with tempfile.TemporaryDirectory() as root:
+            location = Path(root) / "flood.log"
+            code = "import os\nchunk = b'x' * 65536\nwhile True: os.write(1, chunk)\n"
+            with patch.object(mod, "MAX_CHECK_LOG_BYTES", 128 * 1024):
+                receipt = mod.run_check(
+                    [sys.executable, "-c", code], Path(root), 5, location
+                )
+            self.assertEqual(receipt["status"], "BLOCKED_OUTPUT_LIMIT")
+            self.assertLessEqual(location.stat().st_size, 128 * 1024 + 64)
+            self.assertEqual(location.stat().st_mode & 0o777, 0o600)
+            import hashlib
+
+            self.assertEqual(
+                receipt["log_sha256"], hashlib.sha256(location.read_bytes()).hexdigest()
+            )
+
+    def test_successful_wrapper_with_live_descendant_is_not_a_success(self):
+        if os.name != "posix":
+            self.skipTest("POSIX process groups required")
+        with tempfile.TemporaryDirectory() as root:
+            code = (
+                "import subprocess, sys\n"
+                "subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(20)'], "
+                "stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, "
+                "stderr=subprocess.DEVNULL)\n"
+                "print('wrapper exited')\n"
+            )
+            result = mod.run_check(
+                [sys.executable, "-c", code],
+                Path(root),
+                5,
+                Path(root) / "descendant.log",
+            )
+            self.assertEqual(result["status"], "BLOCKED_DESCENDANTS")
+
+    def test_unreviewed_execution_env_is_rejected_without_disclosing_values(self):
+        cases = {
+            "GIT_CONFIG_COUNT": "1",
+            "GIT_CONFIG_KEY_0": "core.worktree",
+            "RUSTFLAGS": "--cfg=unreviewed",
+            "CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER": "/tmp/fake-linker",
+            "RUSTC_WRAPPER": "/tmp/fake-rustc-wrapper",
+            "LD_PRELOAD": "/tmp/fake.so",
+            "PYTHONPATH": "/tmp/fake-python-tests",
+            "CARGO_HOME": "/tmp/fake-cargo-config",
+        }
+        for name, value in cases.items():
+            with self.subTest(variable=name):
+                self.assertEqual(mod.unreviewed_environment_keys({name: value}), [name])
+        self.assertEqual(
+            mod.unreviewed_environment_keys(
+                {
+                    "RUST_BACKTRACE": "full",
+                    "RUST_LOG": "warn",
+                    "CARGO_TERM_COLOR": "always",
+                }
+            ),
+            [],
+        )
+
+    def test_env_poisoning_blocks_git_source_identity_before_subprocess(self):
+        with (
+            tempfile.TemporaryDirectory() as root,
+            patch.dict(mod.os.environ, {"GIT_CONFIG_COUNT": "1"}),
+            patch.object(mod.subprocess, "run") as invoked,
+        ):
+            proof = mod.git_snapshot(Path(root))
+            self.assertFalse(proof["usable"])
+            self.assertEqual(proof["reason"], "unreviewed local execution environment")
+            self.assertIn("GIT_CONFIG_COUNT", proof["blocked_environment_keys"])
+            self.assertNotIn("1", proof["blocked_environment_keys"])
+            invoked.assert_not_called()
+
+    def test_changed_loader_path_cannot_reuse_fixture_baseline(self):
+        with patch.dict(mod.os.environ, {"LD_LIBRARY_PATH": "/tmp/unreviewed-loader"}):
+            self.assertIn("LD_LIBRARY_PATH", mod.unreviewed_environment_keys())
+
+    def test_env_poisoning_blocks_checks_without_executing_any_binary(self):
+        with (
+            tempfile.TemporaryDirectory() as root,
+            patch.dict(mod.os.environ, {"RUSTFLAGS": "--cfg=unreviewed"}),
+            patch.object(mod.subprocess, "Popen") as invoked,
+        ):
+            location = Path(root) / "no-binary-executed.log"
+            result = mod.run_check(
+                [sys.executable, "-c", "print('fake green')"], Path(root), 5, location
+            )
+            self.assertEqual(result["status"], "BLOCKED_UNREVIEWED_ENVIRONMENT")
+            self.assertEqual(result["blocked_environment_keys"], ["RUSTFLAGS"])
+            self.assertFalse(location.exists())
+            invoked.assert_not_called()
 
 
 if __name__ == "__main__":

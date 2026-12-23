@@ -235,12 +235,96 @@ STAGES = {
 }
 
 
+# Source/tree attestations are not meaningful when process-environment
+# overrides can redirect Git, the compiler, Cargo dependencies or Python tests.
+# Reject known execution-affecting overrides by NAME; never copy their values
+# (which may contain private machine paths/secrets) into a receipt.
+UNREVIEWED_ENVIRONMENT_KEYS = frozenset(
+    {
+        "CARGO_HOME",
+        "RUSTUP_HOME",
+        "RUSTUP_TOOLCHAIN",
+        "RUSTC",
+        "RUSTDOC",
+        "RUSTFLAGS",
+        "RUSTDOCFLAGS",
+        "RUSTC_WRAPPER",
+        "RUSTC_WORKSPACE_WRAPPER",
+        "RUSTC_BOOTSTRAP",
+        "CARGO_ENCODED_RUSTFLAGS",
+        "CARGO_ENCODED_RUSTDOCFLAGS",
+        "GIT_DIR",
+        "GIT_WORK_TREE",
+        "GIT_COMMON_DIR",
+        "GIT_INDEX_FILE",
+        "GIT_OBJECT_DIRECTORY",
+        "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+        "GIT_EXEC_PATH",
+        "GIT_CONFIG",
+        "GIT_CONFIG_GLOBAL",
+        "GIT_CONFIG_SYSTEM",
+        "GIT_CONFIG_NOSYSTEM",
+        "PYTHONPATH",
+        "PYTHONHOME",
+        "PYTHONSTARTUP",
+        "PYTHONINSPECT",
+        "BASH_ENV",
+        "ENV",
+        "CC",
+        "CXX",
+        "AR",
+        "CFLAGS",
+        "CXXFLAGS",
+        "LDFLAGS",
+        "MAKEFLAGS",
+        "PKG_CONFIG_PATH",
+        "PKG_CONFIG_LIBDIR",
+        "CMAKE_TOOLCHAIN_FILE",
+    }
+)
+UNREVIEWED_ENVIRONMENT_PREFIXES = (
+    "GIT_CONFIG_",
+    "CARGO_BUILD_",
+    "CARGO_TARGET_",
+    "CARGO_PROFILE_",
+    "CARGO_REGISTRIES_",
+    "CARGO_SOURCE_",
+    "CARGO_UNSTABLE_",
+    "RUSTUP_",
+    "LD_",
+    "DYLD_",
+    "PYTEST_",
+)
+
+
+def unreviewed_environment_keys(environment: dict[str, str] | None = None) -> list[str]:
+    """Return only unreviewed override names, never their sensitive values."""
+    environ = os.environ if environment is None else environment
+    return sorted(
+        key
+        for key, value in environ.items()
+        if value
+        and (
+            key in UNREVIEWED_ENVIRONMENT_KEYS
+            or key.startswith(UNREVIEWED_ENVIRONMENT_PREFIXES)
+        )
+    )
+
+
 def git_snapshot(path: Path) -> dict[str, Any]:
     if not path.is_dir():
         return {
             "usable": False,
             "reason": "repository directory not mounted",
             "path": str(path),
+        }
+    overrides = unreviewed_environment_keys()
+    if overrides:
+        return {
+            "usable": False,
+            "reason": "unreviewed local execution environment",
+            "path": str(path),
+            "blocked_environment_keys": overrides,
         }
 
     def cmd(*args: str) -> str:
@@ -253,6 +337,65 @@ def git_snapshot(path: Path) -> dict[str, Any]:
         ).stdout.strip()
 
     try:
+        # Git status may run an fsmonitor hook or a configured clean/process
+        # filter on a tracked path. Inspect only Git config key NAMES before
+        # status, never leaking command paths or tokens in the audit report.
+        config_names = {
+            name.casefold()
+            for name in cmd("config", "--list", "--name-only", "-z").split("\0")
+            if name
+        }
+        executable_git_config = {
+            name
+            for name in config_names
+            if name == "core.fsmonitor"
+            or (name.startswith("diff.") and name.endswith(".command"))
+            or (name.startswith("merge.") and name.endswith(".driver"))
+        }
+        filter_config_names = {
+            name
+            for name in config_names
+            if name.startswith("filter.")
+            and name.rsplit(".", 1)[-1] in ("clean", "smudge", "process")
+        }
+        if filter_config_names and not executable_git_config:
+            # Any fsmonitor/diff/merge executable config blocks immediately.
+            # Even ls-files can invoke an enabled fsmonitor hook.
+            # Hosted runners install Git LFS filter commands globally. A
+            # registered but UNUSED driver cannot run during this worktree's
+            # status; refusing it would make ordinary source CI inoperable.
+            # check-attr evaluates tracked paths without running filter code.
+            tracked = subprocess.run(
+                ["git", "-C", str(path), "ls-files", "--cached", "-z"],
+                capture_output=True,
+                check=True,
+                timeout=20,
+            ).stdout
+            attributes = subprocess.run(
+                ["git", "-C", str(path), "check-attr", "-z", "--stdin", "filter"],
+                input=tracked,
+                capture_output=True,
+                check=True,
+                timeout=20,
+            ).stdout.split(b"\0")
+            active_drivers = {
+                attributes[index + 2].decode("utf-8", "surrogateescape").casefold()
+                for index in range(0, len(attributes) - 2, 3)
+                if attributes[index + 1] == b"filter"
+                and attributes[index + 2] not in (b"unspecified", b"unset", b"set")
+            }
+            executable_git_config.update(
+                name
+                for name in filter_config_names
+                if name.removeprefix("filter.").rsplit(".", 1)[0] in active_drivers
+            )
+        if executable_git_config:
+            return {
+                "usable": False,
+                "reason": "unreviewed executable Git configuration",
+                "path": str(path),
+                "blocked_git_config_keys": sorted(executable_git_config),
+            }
         # Git's linked worktrees use a .git *file*, not a directory. Verify the
         # canonical top level instead of testing a filesystem suffix.
         if cmd("rev-parse", "--is-inside-work-tree") != "true":
@@ -274,21 +417,45 @@ def git_snapshot(path: Path) -> dict[str, Any]:
             "clean": state == "",
             "dirty_paths": len(state.splitlines()),
         }
-    except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
         return {"usable": False, "path": str(path), "reason": type(exc).__name__}
+
+
+MAX_CHECK_LOG_BYTES = 64 * 1024 * 1024
+CHECK_POLL_SECONDS = 0.05
+
+
+def _stop_check_process_group(child: subprocess.Popen[bytes]) -> None:
+    """Kill workers as one owner group, including descendants after launcher exit."""
+    try:
+        if os.name == "posix":
+            os.killpg(child.pid, signal.SIGKILL)
+        elif child.poll() is None:
+            child.kill()
+    except ProcessLookupError:
+        pass
+    try:
+        child.wait(timeout=5)
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError("local check descendants escaped cleanup") from exc
 
 
 def run_check(
     argv: list[str], cwd: Path, timeout: int, log_path: Path
 ) -> dict[str, Any]:
+    overrides = unreviewed_environment_keys()
+    if overrides:
+        return {
+            "argv": argv,
+            "status": "BLOCKED_UNREVIEWED_ENVIRONMENT",
+            "blocked_environment_keys": overrides,
+        }
     if not shutil.which(argv[0]):
         return {"argv": argv, "status": "BLOCKED_TOOL_MISSING", "tool": argv[0]}
     if not cwd.is_dir():
         return {"argv": argv, "status": "BLOCKED_WORKDIR_MISSING"}
     start = time.monotonic()
     try:
-        # Stream all Cargo/Bazel output to a private file; never hold a multi-GB
-        # compilation log in Python heap. Use no shell or network orchestration.
         fd = os.open(log_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with os.fdopen(fd, "wb") as out:
             out.write(
@@ -303,42 +470,58 @@ def run_check(
                 env=os.environ.copy(),
                 start_new_session=(os.name == "posix"),
             )
+            blocked = None
+            code = None
             try:
-                code = child.wait(timeout=timeout)
-            except subprocess.TimeoutExpired:
-                # Cargo can spawn rustc/test workers. Kill the process group on
-                # POSIX rather than leaving hidden test processes running.
-                try:
-                    if os.name == "posix":
-                        os.killpg(child.pid, signal.SIGKILL)
+                while True:
+                    code = child.poll()
+                    if os.fstat(out.fileno()).st_size > MAX_CHECK_LOG_BYTES:
+                        blocked = "BLOCKED_OUTPUT_LIMIT"
+                        break
+                    if code is not None:
+                        break
+                    if time.monotonic() - start >= timeout:
+                        blocked = "BLOCKED_TIMEOUT"
+                        break
+                    time.sleep(CHECK_POLL_SECONDS)
+                if blocked is not None:
+                    _stop_check_process_group(child)
+                elif os.name == "posix":
+                    try:
+                        os.killpg(child.pid, 0)
+                    except ProcessLookupError:
+                        pass
                     else:
-                        child.kill()
-                except ProcessLookupError:
-                    pass
-                child.wait()
-                out.write(b"\nHEPTA_LOCAL_GATE: TIMEOUT; child process terminated\n")
-                return {
-                    "argv": argv,
-                    "status": "BLOCKED_TIMEOUT",
-                    "seconds": round(time.monotonic() - start, 3),
-                    "log_path": str(log_path),
-                }
-            out.write(f"\nHEPTA_LOCAL_GATE_EXIT: {code}\n".encode("utf-8"))
+                        _stop_check_process_group(child)
+                        blocked = "BLOCKED_DESCENDANTS"
+            except BaseException:
+                _stop_check_process_group(child)
+                raise
+            if blocked is not None:
+                out.flush()
+                if os.fstat(out.fileno()).st_size > MAX_CHECK_LOG_BYTES:
+                    os.ftruncate(out.fileno(), MAX_CHECK_LOG_BYTES)
+                out.seek(0, os.SEEK_END)
+                out.write(("\nHEPTA_LOCAL_GATE: " + blocked + "\n").encode("utf-8"))
+            else:
+                out.write(f"\nHEPTA_LOCAL_GATE_EXIT: {code}\n".encode("utf-8"))
             out.flush()
             os.fsync(out.fileno())
         digest = hashlib.sha256()
         with log_path.open("rb") as handle:
             for chunk in iter(lambda: handle.read(1024 * 1024), b""):
                 digest.update(chunk)
-        return {
+        result = {
             "argv": argv,
-            "status": "PASS_LOCAL" if code == 0 else "FAIL_LOCAL",
-            "exit_code": code,
+            "status": blocked or ("PASS_LOCAL" if code == 0 else "FAIL_LOCAL"),
             "seconds": round(time.monotonic() - start, 3),
             "log_path": str(log_path),
             "log_sha256": digest.hexdigest(),
         }
-    except OSError as exc:
+        if blocked is None:
+            result["exit_code"] = code
+        return result
+    except (OSError, RuntimeError) as exc:
         return {
             "argv": argv,
             "status": "BLOCKED_SYSTEM",
@@ -372,6 +555,7 @@ def main() -> int:
     if args.timeout_sec < 1:
         parser.error("--timeout-sec must be positive")
     roots = {"hepta": args.hepta.resolve(), "runtime": args.runtime.resolve()}
+    blocked_environment_keys = unreviewed_environment_keys()
     if args.report_dir.is_symlink():
         parser.error("report directory must not be a symlink")
     report_dir = args.report_dir.resolve()
@@ -386,6 +570,7 @@ def main() -> int:
         "schema": "hepta.local.p0-p6.source-audit.v1",
         "time_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "sources": {name: git_snapshot(path) for name, path in roots.items()},
+        "blocked_environment_keys": blocked_environment_keys,
         "production_qualified": False,
         "stages": {},
         "warning": "Source/test results are NOT signed independent target-host/model acceptance; no deployment rights are conferred.",
@@ -409,6 +594,8 @@ def main() -> int:
         stage_result["missing_files"] = missing
         if missing:
             stage_result["status"] = "BLOCKED_SOURCE_NOT_PRESENT"
+        elif blocked_environment_keys:
+            stage_result["status"] = "BLOCKED_UNREVIEWED_ENVIRONMENT"
         elif not all(
             report["sources"][name]["usable"] and before_checks[name]["usable"]
             for name in source_names
