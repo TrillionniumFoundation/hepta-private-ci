@@ -1,0 +1,90 @@
+{
+  "schema": "a16-constrained-portfolio-prospective-profile-v1",
+  "status": "SOURCE_ONLY_NOT_ADMITTED_NOT_EXECUTED",
+  "source_parent_manifests": {
+    "a16": "bb557c6ff97394998647c44324e3f22f744a858cfcba8a8869d33d46ba778b6a",
+    "simplex": "535294e87ee814252c3c6ad76074cb521de6e68a20dac0b017beef31d8b3e0c0"
+  },
+  "fixed_code": {
+    "action_count": 5,
+    "minimum_action_probability": "1/16",
+    "eta": "1",
+    "constant_shift_K": "1",
+    "terminal_coefficient_domain": [
+      "1/8",
+      "1"
+    ],
+    "max_states": 72,
+    "max_columns": 725,
+    "max_rows": 437,
+    "general_eta_or_K_implemented": false
+  },
+  "physical_contract": {
+    "complete_public_history": true,
+    "fixed_checkpoint": true,
+    "fixed_cohort_and_prior": true,
+    "fixed_physical_kernel": true,
+    "terminal_full_fee_once": true,
+    "intermediate_reward": "0",
+    "complete_terminal_mass": "1",
+    "total_decision_occupancy_is_not_unit_mass": true
+  },
+  "policy_contract": {
+    "continuous_policy": "p(s,a)=x(s,a)/sum_b x(s,b)",
+    "positive_reachable_states_required": true,
+    "count16_conversion_requires_every_16p_integer": true,
+    "automatic_rounding": false,
+    "private_source_fields_in_actor": false,
+    "shared_neural_network_realisability_proved": false,
+    "unknown_input_generalisation_proved": false
+  },
+  "global_constraints": {
+    "modal_mean_lower_bounds": "prospective exact Fraction or None, four coordinates",
+    "failure_probability_upper_bound": "prospective exact Fraction or None",
+    "actual_thresholds_selected": false,
+    "original_actor_same_checkpoint_baseline_is_only_a_suggestion": true
+  },
+  "certificates": {
+    "common_matrix_and_rhs_required": true,
+    "source_to_matrix_identity_required": true,
+    "lower_dual": "B^T y <= c_minus; L0=b^T y",
+    "upper_primal": "B v=b, v>=0; U=c_plus^T v",
+    "positive_lift": "L=max(L0,min_complete_terminal_leaf a_minus)",
+    "positive_lift_requires_full_terminal_flow_one": true,
+    "minimum_aggregate_action_coefficient_is_not_valid_substitute": true,
+    "optimal_ce_interval": [
+      "-log(U)/eta-K",
+      "-log(L)/eta-K"
+    ],
+    "candidate_regret_bound": "log(U/L)/eta",
+    "per_leaf_interval_width_epsilon_implies_objective_width": "epsilon, not H*epsilon",
+    "nonconverged_total_moment_gap": "epsilon + independently certified epsilon_plus + epsilon_minus",
+    "resource_limit_is_optimality_or_infeasibility_proof": false,
+    "decimal_log_is_outward_certificate": false
+  },
+  "prospective_qualification_categories": [
+    "new exact a16 model/type to full LP plus source/seal/coverage rejection",
+    "complete-history posterior policy invariance and history-forgetting counterexample rejection",
+    "original count16 baseline flow, slack, modal means and failure witness",
+    "non-count16 continuous witness preserved exactly and integer conversion rejected",
+    "global constrained primal/dual/Farkas reduction and full original witness lift",
+    "nonpositive dual raised only using positive minimum leaf coefficient",
+    "unit terminal law gives epsilon width, with unfinished optimization gaps kept separate",
+    "full source, namespace and process admission without relabelling synthetic as actual"
+  ],
+  "qualification_runner_implemented": false,
+  "qualification_executions": 0,
+  "actual_graphs_read": 0,
+  "lp_solves": 0,
+  "model_forwards": 0,
+  "no_actual_run_specified": true,
+  "no_execution_go": true,
+  "separately_required": [
+    "new complete runtime profile and source closure",
+    "independent continuous policy physical-flow audit",
+    "prospective HIA rounding and runtime qualification",
+    "shared-NN approximation analysis",
+    "new-input and kernel uncertainty",
+    "true runtime and total-cost accounting"
+  ]
+}
