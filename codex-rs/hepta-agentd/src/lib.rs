@@ -207,6 +207,7 @@ pub use intelligence_ingress::AgentdIntelligenceInvocationProviderV1;
 pub use intelligence_ingress::AgentdIntelligenceInvocationV1;
 pub use intelligence_ingress::AgentdIntuitionProductInvocationV1;
 pub use intelligence_product::AgentdEvaluationBindingV1;
+pub use intelligence_product::AgentdEvaluationProviderV1;
 pub use intelligence_product::AgentdIntelligenceAdmittedOutcomeV1;
 pub use intelligence_product::AgentdIntelligenceEvaluationError;
 pub use intelligence_product::AgentdIntelligenceLedgerError;

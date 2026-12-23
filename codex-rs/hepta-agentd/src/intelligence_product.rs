@@ -34,6 +34,12 @@ pub use evaluation::AgentdIntelligenceEvaluationError;
 pub use evaluation::AgentdSignedEvaluationV1;
 pub use evaluation::intelligence_evaluation_binding_payload_v1;
 
+#[path = "intelligence_evaluation_provider.rs"]
+mod evaluation_provider;
+use evaluation_provider::AgentdEvaluationMaterialV1;
+pub use evaluation_provider::AgentdEvaluationProviderV1;
+use evaluation_provider::AgentdEvaluationSourceV1;
+
 use std::collections::BTreeMap;
 use std::error::Error as StdError;
 use std::fmt;
@@ -248,14 +254,14 @@ struct AgentdOwnerPortsV1 {
     intuition_request: Option<CalibratedDecisionRequestV1>,
     context_request: Option<CompilationRequest>,
     evaluation_request: Option<EvaluationRequest>,
-    evaluation_session: Option<AgentdEvaluationSessionV1>,
+    evaluation_session: Option<AgentdEvaluationSourceV1>,
     selected_candidate: Option<StableId>,
 }
 
 impl AgentdOwnerPortsV1 {
     fn new(
         value: AgentdIntelligenceOwnerInputsV1,
-        evaluation_session: Option<AgentdEvaluationSessionV1>,
+        evaluation_session: Option<AgentdEvaluationSourceV1>,
     ) -> Self {
         Self {
             objective_envelope: Some(value.objective_envelope),
@@ -579,10 +585,7 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
             "signed evaluation",
         )?;
         let started = Instant::now();
-        let now = wall_clock_ms().map_err(|_| Self::reject(input.stage, "evaluation clock"))?;
-        let receipt = session
-            .evaluate(input, &request.candidate_id, now)
-            .map_err(|_| Self::reject(input.stage, "signed evaluation binding or evidence"))?;
+        let receipt = session.evaluate(input, &request.candidate_id)?;
         Self::within_budget(input, started)?;
         Self::receipt(
             input,
@@ -648,6 +651,7 @@ pub enum AgentdIntelligenceProductError {
     UtilityCandidateSetMismatch,
     Clock,
     InvalidAuthorityVerifier,
+    EvaluationSourceConflict,
     Run(crate::AgentRunError),
 }
 
@@ -665,6 +669,7 @@ pub struct AgentdIntelligenceProductRunnerV1 {
     authority_file: PathBuf,
     authority_verifier: IntelligenceAuthorityVerifierV1,
     evaluation_trust: Option<std::sync::Arc<codex_hepta_learning_ledger::ActivatedLearningTrustV1>>,
+    evaluation_provider: Option<std::sync::Arc<dyn AgentdEvaluationProviderV1>>,
 }
 
 #[path = "intelligence_product_runner.rs"]

@@ -382,10 +382,8 @@ fn fixture() -> Fixture {
 // Test-only input construction for the real signed-ingress handoff guard.
 // Reuse the established owner fixture without creating an authority file or
 // evaluator evidence. The ingress test intentionally stops before owner use.
-pub(crate) fn objective_handoff_invocation_fixture() -> (
-    crate::AgentdIntelligenceInvocationV1,
-    Vec<OwnerBindingV1>,
-) {
+pub(crate) fn objective_handoff_invocation_fixture()
+-> (crate::AgentdIntelligenceInvocationV1, Vec<OwnerBindingV1>) {
     let Fixture {
         request,
         inputs,
@@ -1034,6 +1032,9 @@ async fn aborted_owner_work_retains_its_budget_until_computation_finishes() {
 
 #[path = "intelligence_product_signed_tests.rs"]
 mod signed;
+
+#[path = "intelligence_evaluation_provider_tests.rs"]
+mod evaluation_provider_tests;
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn canonical_runner_uses_the_durable_running_generation_and_fence() {

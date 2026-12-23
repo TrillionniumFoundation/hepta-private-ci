@@ -23,6 +23,7 @@ impl AgentdIntelligenceProductRunnerV1 {
             authority_file,
             authority_verifier,
             evaluation_trust: None,
+            evaluation_provider: None,
         })
     }
 
@@ -36,6 +37,22 @@ impl AgentdIntelligenceProductRunnerV1 {
             return Err(AgentdIntelligenceProductError::InvalidAuthorityVerifier);
         }
         self.evaluation_trust = Some(std::sync::Arc::new(trust));
+        Ok(self)
+    }
+
+    /// Install a host evaluator client after activating its independent trust.
+    /// Pre-supplied signatures and this provider are mutually exclusive per run.
+    pub fn with_evaluation_provider(
+        mut self,
+        provider: std::sync::Arc<dyn AgentdEvaluationProviderV1>,
+    ) -> Result<Self, AgentdIntelligenceProductError> {
+        if self.evaluation_trust.is_none() {
+            return Err(AgentdIntelligenceProductError::InvalidAuthorityVerifier);
+        }
+        if self.evaluation_provider.is_some() {
+            return Err(AgentdIntelligenceProductError::EvaluationSourceConflict);
+        }
+        self.evaluation_provider = Some(provider);
         Ok(self)
     }
 
@@ -148,6 +165,9 @@ impl AgentdIntelligenceProductRunnerV1 {
 
         let snapshot = request.snapshot.clone();
         let timeout_micros = request.budget.total_micros;
+        let overall_deadline = Instant::now()
+            .checked_add(Duration::from_micros(timeout_micros))
+            .ok_or(AgentdIntelligenceProductError::Clock)?;
         let started_ms = wall_clock_ms()?;
         let timeout_ms = timeout_micros.saturating_add(999) / 1_000;
         let deadline_ms = started_ms
@@ -155,9 +175,22 @@ impl AgentdIntelligenceProductRunnerV1 {
             .ok_or(AgentdIntelligenceProductError::Clock)?;
         let authority_file = self.authority_file.clone();
         let authority_verifier = self.authority_verifier.clone();
-        let evaluation_session = match inputs.signed_evaluation.take() {
+        let material = match (
+            inputs.signed_evaluation.take(),
+            self.evaluation_provider.as_ref(),
+        ) {
+            (Some(signed), None) => Some(AgentdEvaluationMaterialV1::Signed(signed)),
+            (None, Some(provider)) => Some(AgentdEvaluationMaterialV1::Deferred(
+                std::sync::Arc::clone(provider),
+            )),
+            (None, None) => None,
+            (Some(_), Some(_)) => {
+                return Err(AgentdIntelligenceProductError::EvaluationSourceConflict);
+            }
+        };
+        let evaluation_session = match material {
             None => None,
-            Some(signed) => {
+            Some(material) => {
                 let trust = self
                     .evaluation_trust
                     .as_ref()
@@ -171,11 +204,12 @@ impl AgentdIntelligenceProductRunnerV1 {
                 let current_owner = oracle
                     .current(&owner_id)
                     .map_err(AgentdIntelligenceProductError::Canonical)?;
-                Some(AgentdEvaluationSessionV1 {
+                Some(AgentdEvaluationSourceV1 {
                     run_id: request.run_id.clone(),
                     current_owner,
                     trust: std::sync::Arc::clone(trust),
-                    signed,
+                    material,
+                    overall_deadline,
                 })
             }
         };
