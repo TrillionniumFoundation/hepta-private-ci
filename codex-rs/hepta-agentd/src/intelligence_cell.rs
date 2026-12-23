@@ -9,10 +9,7 @@ use codex_hepta_intelligence::CanonicalPortInputV1;
 use codex_hepta_intelligence::CanonicalStageV1;
 use codex_hepta_intuition::CalibratedDecisionRequestV1;
 use codex_hepta_intuition::ProductionDispositionV1;
-use codex_hepta_intuition::canonical_assignment_distribution_digest_v2;
 use codex_hepta_intuition::canonical_calibrated_request_digest_v1;
-use codex_hepta_intuition::canonical_candidate_identity_digest_v2;
-use codex_hepta_intuition::canonical_runtime_commitment_payload_v2;
 use codex_hepta_intuition::decide_calibrated_v4;
 use codex_hepta_neuron::AnchorWitnessStore;
 use codex_hepta_neuron::CellExecutionError;
@@ -27,6 +24,13 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
 use crate::AgentdIntuitionProductInvocationV1;
+
+#[path = "intelligence_cell_completion.rs"]
+mod completion;
+pub use completion::AgentdCellStepBindingV1;
+#[path = "intelligence_cell_execution.rs"]
+mod execution;
+pub use execution::AgentdCellStageExecutionV1;
 
 /// Actual values from the current witnessed commit, not a proposed checkpoint.
 /// Only the Cell population adapter can construct this token.
@@ -169,6 +173,17 @@ pub trait AgentdCellStageV1: Send {
         input: &CanonicalPortInputV1,
         template: CalibratedDecisionRequestV1,
     ) -> Result<AgentdCellStageCompletionV1, CanonicalPortFailureV1>;
+
+    /// Called by the permit-holding canonical blocking worker. Existing sync
+    /// stages retain their original behavior; async stages consume the token.
+    fn complete_in_worker(
+        &mut self,
+        input: &CanonicalPortInputV1,
+        template: CalibratedDecisionRequestV1,
+        _execution: AgentdCellStageExecutionV1,
+    ) -> Result<AgentdCellStageCompletionV1, CanonicalPortFailureV1> {
+        self.complete(input, template)
+    }
 }
 
 /// One persistent slot with its original inference/readback port. Reopen must
@@ -224,40 +239,23 @@ where
         input: &CanonicalPortInputV1,
         template: CalibratedDecisionRequestV1,
     ) -> Result<AgentdCellStageCompletionV1, CanonicalPortFailureV1> {
-        let template_digest = canonical_calibrated_request_digest_v1(&template)
-            .map_err(|_| failure("Cell template", CanonicalPortFailureClassV1::Rejected))?;
         let now = (self.clock)();
-        if input.stage != CanonicalStageV1::NeuralSignalCollected
-            || input.run_id != self.step.scope.run_id
-            || input.objective_digest != self.step.objective_digest
-            || template.objective_digest != input.objective_digest
-            || input.predecessor_digest != self.step.ndu_snapshot_digest
-            || canonical_agentd_cell_operation_id_v1(
-                input,
-                &self.step.scope,
-                self.step.source_frontier,
-            ) != Ok(self.step.operation_id.clone())
-            || (self.step.deadline_micros > now
-                && self.step.deadline_micros - now > input.budget_micros)
-        {
-            return Err(failure(
-                "cell input/deadline binding",
-                CanonicalPortFailureClassV1::Rejected,
-            ));
-        }
+        let mut binding =
+            AgentdCellStepBindingV1::new(&mut self.run, input, &self.step, template, now)?;
+        let run = binding.population();
         // Expiry can only read/reconcile the original request. A fresh expired
         // step has no admission and cannot dispatch; an on-time completed retry
         // is readable only while the enclosing RunStart/auth window is live.
         let expired = now >= self.step.deadline_micros;
         let result = if expired {
-            self.run.recover_step(
+            run.recover_step(
                 &self.encoder,
                 &mut self.control,
                 self.step.clone(),
                 &mut self.clock,
             )
         } else {
-            self.run.step(
+            run.step(
                 &self.encoder,
                 &mut self.control,
                 self.step.clone(),
@@ -272,8 +270,7 @@ where
                     CanonicalPortFailureClassV1::TimedOut,
                 ));
             }
-            Err(CellExecutionError::InferencePending) if !expired => self
-                .run
+            Err(CellExecutionError::InferencePending) if !expired => run
                 .recover_step(
                     &self.encoder,
                     &mut self.control,
@@ -282,74 +279,18 @@ where
                 )
                 .map_err(cell_failure)?,
             Err(CellExecutionError::CommitUncertain) => {
-                self.run.recover_journal().map_err(cell_failure)?;
-                self.run
-                    .recover_step(
-                        &self.encoder,
-                        &mut self.control,
-                        self.step.clone(),
-                        &mut self.clock,
-                    )
-                    .map_err(cell_failure)?
+                run.recover_journal().map_err(cell_failure)?;
+                run.recover_step(
+                    &self.encoder,
+                    &mut self.control,
+                    self.step.clone(),
+                    &mut self.clock,
+                )
+                .map_err(cell_failure)?
             }
             Err(error) => return Err(cell_failure(error)),
         };
-        if receipt.deadline_exceeded {
-            return Err(failure(
-                "late Cell commit",
-                CanonicalPortFailureClassV1::TimedOut,
-            ));
-        }
-        let checkpoint = self
-            .run
-            .witnessed_checkpoint(
-                &self.step.scope,
-                &receipt.operation_id,
-                receipt.semantic_request_digest,
-            )
-            .map_err(cell_failure)?;
-        if checkpoint.receipt != receipt {
-            return Err(failure(
-                "Cell current receipt",
-                CanonicalPortFailureClassV1::Indeterminate,
-            ));
-        }
-        let feature_snapshot_digest = feature_digest(input, &checkpoint);
-        let features = AgentdCommittedCellFeaturesV1 {
-            checkpoint,
-            feature_snapshot_digest,
-        };
-        let original = template.clone();
-        let policy = self.scorer.score_committed(&features, template)?;
-        let mut identity = policy.request.clone();
-        identity.candidates = original.candidates.clone();
-        identity.completeness = original.completeness.clone();
-        identity.state_digest = original.state_digest;
-        if identity != original
-            || policy.request.state_digest != features.checkpoint.receipt.checkpoint_after
-            || canonical_candidate_identity_digest_v2(&policy.request.candidates)
-                != canonical_candidate_identity_digest_v2(&original.candidates)
-            || canonical_assignment_distribution_digest_v2(&policy.request)
-                != canonical_assignment_distribution_digest_v2(&original)
-            || policy.product.scoring.feature_snapshot_digest != features.feature_snapshot_digest
-            || canonical_runtime_commitment_payload_v2(
-                &policy.request,
-                &policy.product.profile,
-                &policy.product.scoring,
-                &policy.product.assignment,
-            )
-            .is_err()
-        {
-            return Err(failure(
-                "post-commit scoring binding",
-                CanonicalPortFailureClassV1::Rejected,
-            ));
-        }
-        Ok(AgentdCellStageCompletionV1 {
-            features,
-            policy,
-            template_digest,
-        })
+        binding.finish(receipt, (self.clock)(), &mut self.scorer)
     }
 }
 

@@ -2,9 +2,22 @@
 
 use super::*;
 
-pub(crate) struct CompletedCellRunV1 {
-    pub outcome: AgentdIntelligenceProductOutcomeV1,
-    pub policy: crate::AgentdCellScoredPolicyV1,
+/// Canonical preparation only. This is not authenticated RunStart admission,
+/// V3 Intuition admission or an effect grant. The consuming host must still
+/// check currentness and authenticate the returned product before admission.
+/// External callers cannot construct, deserialize or replace these fields.
+pub struct AgentdPreparedCellRunV1 {
+    pub(crate) outcome: AgentdIntelligenceProductOutcomeV1,
+    pub(crate) policy: crate::AgentdCellScoredPolicyV1,
+}
+
+impl AgentdPreparedCellRunV1 {
+    pub fn outcome(&self) -> &AgentdIntelligenceProductOutcomeV1 {
+        &self.outcome
+    }
+    pub fn policy(&self) -> &crate::AgentdCellScoredPolicyV1 {
+        &self.policy
+    }
 }
 
 struct CellRunWindowV1 {
@@ -100,9 +113,11 @@ impl AgentdIntelligenceProductRunnerV1 {
             .await
     }
 
-    /// Return the exact post-commit policy consumed by the canonical stage.
-    /// ObjectiveStart cannot authenticate the provider's old score copy.
-    pub(crate) async fn prepare_cell_for_run_start(
+    /// Prepare the exact post-commit policy consumed by the canonical stage.
+    /// For trusted embedding hosts; callers must authenticate the durable record
+    /// before this call and recheck currentness/V3 product evidence afterward.
+    /// No token in this API authenticates RunStart or grants external effects.
+    pub async fn prepare_cell_for_run_start(
         &self,
         record: &codex_hepta_learning_ledger::RunStartRecordV1,
         request: CanonicalIntelligenceRunRequestV1,
@@ -110,7 +125,32 @@ impl AgentdIntelligenceProductRunnerV1 {
         expected_scope: codex_hepta_neuron::CellScopeV1,
         cell: Box<dyn crate::AgentdCellStageV1>,
         selected_evaluation: Option<Box<dyn AgentdSelectedEvaluationPortV1>>,
-    ) -> Result<CompletedCellRunV1, AgentdIntelligenceProductError> {
+    ) -> Result<AgentdPreparedCellRunV1, AgentdIntelligenceProductError> {
+        let snapshot = &record.snapshot;
+        let mut scope_bytes = b"hepta:agentd:signed-objective:v1\0".to_vec();
+        scope_bytes.extend_from_slice(expected_scope.agent_id.as_str().as_bytes());
+        if record.disposition
+            != codex_hepta_learning_ledger::RunStartObjectiveDispositionV1::Compiled
+            || request.run_id != snapshot.run_id
+            || request.snapshot.objective_digest() != snapshot.objective_digest
+            || request.snapshot.authority_epoch() != snapshot.authority_epoch
+            || request.snapshot.body_generation().get() != snapshot.generation
+            || request.legal_candidates.state_digest != snapshot.objective_digest
+            || inputs.intuition_request.objective_digest != snapshot.objective_digest
+            || expected_scope.run_id != snapshot.run_id
+            || expected_scope.principal_digest != inputs.objective_profile.principal_scope_digest
+            || inputs.objective_envelope.principal_scope_digest != expected_scope.principal_digest
+            || record.authentication.scope_digest != Digest32::of_bytes(&scope_bytes)
+            || record.admission.profile_id != inputs.objective_profile.profile_id
+            || record.admission.profile_revision != inputs.objective_profile.profile_revision.get()
+            || !inputs
+                .objective_profile
+                .digest()
+                .is_ok_and(|digest| digest == record.admission.profile_digest)
+            || snapshot.fence_digest.is_zero()
+        {
+            return Err(AgentdIntelligenceProductError::CellRunBindingMismatch);
+        }
         let (deadline, deadline_ms) = super::deadline::run_start_window(record)?;
         let (outcome, policy) = self
             .prepare_with_cell(
@@ -127,7 +167,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                 }),
             )
             .await?;
-        Ok(CompletedCellRunV1 {
+        Ok(AgentdPreparedCellRunV1 {
             outcome,
             policy: policy.ok_or(AgentdIntelligenceProductError::MissingCellPolicy)?,
         })
@@ -229,6 +269,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         };
         let mut worker = self.spawn_owner_work(move || {
             let mut ports = AgentdOwnerPortsV1::new(inputs, evaluation_source);
+            ports.cell_execution = Some((tokio::runtime::Handle::current(), overall_deadline));
             let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
             // Preserve the scope checked by ObjectiveStart; never ask a mutable
             // host stage to replace that identity at consumption time.

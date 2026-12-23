@@ -149,3 +149,15 @@ exports_files(
     ],
     visibility = ["//codex-rs/hepta-contracts:__pkg__"],
 )
+
+# Shared test fixtures used by the real worker-host/Agentd consumer integration.
+exports_files(
+    [
+        "src/intelligence_product_test_fixture.rs",
+        "src/intelligence_objective_test_fixture.rs",
+        "src/intelligence_cell_scoring_test_fixture.rs",
+        "src/intelligence_evaluation_test_fixture.rs",
+        "src/intelligence_signed_test_fixture.rs",
+    ],
+    visibility = ["//codex-rs/hepta-infer-worker-host:__pkg__"],
+)

@@ -240,6 +240,7 @@ struct AgentdOwnerPortsV1 {
         Box<dyn crate::AgentdCellStageV1>,
     )>,
     cell_policy: Option<crate::AgentdCellScoredPolicyV1>,
+    cell_execution: Option<(tokio::runtime::Handle, Instant)>,
     objective_envelope: Option<ObjectiveSourceEnvelopeV1>,
     objective_profile: Option<ObjectiveAdmissionProfileV1>,
     objective_context: Option<ObjectiveAdmissionContextV1>,
@@ -266,6 +267,7 @@ impl AgentdOwnerPortsV1 {
         Self {
             cell_stage: None,
             cell_policy: None,
+            cell_execution: None,
             objective_envelope: Some(value.objective_envelope),
             objective_profile: Some(value.objective_profile),
             objective_context: Some(value.objective_context),
@@ -428,7 +430,13 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
         if let Some((scope, mut stage)) = self.cell_stage.take() {
             let template = Self::take(&mut self.intuition_request, input.stage, "policy template")?;
             let started = Instant::now();
-            let completed = stage.complete(input, template.clone())?;
+            let (runtime, deadline) = self
+                .cell_execution
+                .as_ref()
+                .ok_or_else(|| Self::reject(input.stage, "missing managed Cell worker"))?;
+            let execution =
+                crate::AgentdCellStageExecutionV1::new(runtime.clone(), *deadline, input)?;
+            let completed = stage.complete_in_worker(input, template.clone(), execution)?;
             if completed.features.checkpoint().partition_snapshot.scope != scope
                 || !completed.binds(input, &template)
             {
@@ -649,6 +657,7 @@ pub enum AgentdIntelligenceProductError {
     Clock,
     InvalidAuthorityVerifier,
     MissingCellPolicy,
+    CellRunBindingMismatch,
     Run(crate::AgentRunError),
 }
 
@@ -670,6 +679,7 @@ pub struct AgentdIntelligenceProductRunnerV1 {
 
 #[path = "intelligence_product_runner.rs"]
 mod runner;
+pub use runner::AgentdPreparedCellRunV1;
 
 #[path = "intelligence_deadline.rs"]
 mod deadline;

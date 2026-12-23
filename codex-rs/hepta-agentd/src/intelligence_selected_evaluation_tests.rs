@@ -3,9 +3,9 @@
 use super::cell::support::ControlState;
 use super::cell::support::stage;
 use super::*;
+use crate::AgentdPreparedCellRunV1;
 use crate::intelligence_product::evaluation_tests::evidence_fixture;
 use crate::intelligence_product::evaluation_tests::fixture_evaluator_key_digest;
-use crate::intelligence_product::runner::CompletedCellRunV1;
 use codex_hepta_intelligence::AdvisoryDecisionV1;
 use codex_hepta_intelligence::build_legal_candidates;
 use codex_hepta_neuron::CellWitnessedCheckpointV1;
@@ -136,7 +136,7 @@ impl AgentdSelectedEvaluationPortV1 for SelectedEvaluator {
 }
 
 struct ObservedRun {
-    result: Result<CompletedCellRunV1, AgentdIntelligenceProductError>,
+    result: Result<AgentdPreparedCellRunV1, AgentdIntelligenceProductError>,
     expected_binding: AgentdEvaluationBindingV1,
     observed: Vec<AgentdEvaluationBindingV1>,
     checkpoints: Vec<CellWitnessedCheckpointV1>,
