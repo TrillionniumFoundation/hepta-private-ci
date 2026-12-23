@@ -116,7 +116,7 @@ impl MemoryPayload {
         if binding
             .ephemeral_input_sha256
             .as_ref()
-            .map(|value| value.as_str())
+            .map(codex_extension_api::ModelProviderSha256Digest::as_str)
             != Some(item_digest.as_str())
         {
             return Err(invalid(

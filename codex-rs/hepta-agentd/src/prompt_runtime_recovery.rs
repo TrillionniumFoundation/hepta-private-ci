@@ -2,16 +2,16 @@
 //! Its checkpoint precedes Memory preparation; the original dispatch commit
 //! then joins the actual physical attempt. No checkpoint authorizes a resend.
 
-use codex_hepta_learning_ledger::RunStartAppendDisposition;
-use codex_hepta_learning_ledger::RunStartAppendReceipt;
-use codex_hepta_learning_ledger::RunStartObjectiveDispositionV1;
-use codex_hepta_learning_ledger::RunStartRecordV1;
+use super::*;
 use crate::PreparedAgentdIntelligenceRunV1;
 use crate::RunPhase;
 use crate::RunReceipt;
 use crate::RunRecovery;
 use crate::RunSnapshot;
-use super::*;
+use codex_hepta_learning_ledger::RunStartAppendDisposition;
+use codex_hepta_learning_ledger::RunStartAppendReceipt;
+use codex_hepta_learning_ledger::RunStartObjectiveDispositionV1;
+use codex_hepta_learning_ledger::RunStartRecordV1;
 
 pub(super) const LEGACY_CANONICAL_RUNTIME_SCHEMA: u32 = 2;
 pub(super) const CANONICAL_RUNTIME_SCHEMA: u32 = 3;
@@ -31,52 +31,85 @@ pub(super) struct CanonicalRecoveryDraft {
 }
 
 impl CanonicalRecoveryDraft {
-    pub(super) fn new(record: &RunStartRecordV1, publication: &RunStartAppendReceipt,
-        prepared: &PreparedAgentdIntelligenceRunV1, attached: &RunReceipt, provider_id: &str,
+    pub(super) fn new(
+        record: &RunStartRecordV1,
+        publication: &RunStartAppendReceipt,
+        prepared: &PreparedAgentdIntelligenceRunV1,
+        attached: &RunReceipt,
+        provider_id: &str,
     ) -> Result<Self, AgentdPromptRuntimeError> {
         let snapshot = StoredRunSnapshot::from(&prepared.run_snapshot());
         let canonical_binding = StoredCanonicalBinding::from_prepared(record, prepared)?;
         let context = prepared.context_attachment();
         if prepared.original_context_binding().is_none()
             || publication.disposition != RunStartAppendDisposition::Appended
-            || publication.sequence == 0 || publication.record_digest.is_zero()
+            || publication.sequence == 0
+            || publication.record_digest.is_zero()
             || publication.chain_digest.is_zero()
             || !snapshot_matches_publication(&snapshot.snapshot(), record)
-            || attached.idempotent || attached.phase != RunPhase::ContextAttached
-            || attached.revision == 0 || attached.run_id != snapshot.run_id
+            || attached.idempotent
+            || attached.phase != RunPhase::ContextAttached
+            || attached.revision == 0
+            || attached.run_id != snapshot.run_id
             || attached.authority_epoch != snapshot.authority_epoch
-            || attached.generation != snapshot.generation || attached.fence_digest != snapshot.fence_digest
+            || attached.generation != snapshot.generation
+            || attached.fence_digest != snapshot.fence_digest
             || attached.deadline_ms != snapshot.deadline_ms
             || attached.context_digest.as_ref() != Some(&context.context_digest)
-            || attached.compilation_receipt_digest.as_ref() != Some(&context.compilation_receipt_digest)
-            || attached.terminal_observed || attached.cancel_reason.is_some()
+            || attached.compilation_receipt_digest.as_ref()
+                != Some(&context.compilation_receipt_digest)
+            || attached.terminal_observed
+            || attached.cancel_reason.is_some()
             || attached.cancel_ack_deadline_ms.is_some()
-            || provider_id.is_empty() || provider_id.len() > 256 || provider_id.as_bytes().contains(&0)
-        { return Err(AgentdPromptRuntimeError::SourceValidationFailed); }
-        canonical_binding.require_snapshot(&snapshot.snapshot(), &context.context_digest,
-            &context.compilation_receipt_digest)?;
-        Ok(Self { publication: publication.clone(), snapshot, attached: attached.clone(),
-            canonical_binding, provider_id: provider_id.to_owned() })
+            || provider_id.is_empty()
+            || provider_id.len() > 256
+            || provider_id.as_bytes().contains(&0)
+        {
+            return Err(AgentdPromptRuntimeError::SourceValidationFailed);
+        }
+        canonical_binding.require_snapshot(
+            &snapshot.snapshot(),
+            &context.context_digest,
+            &context.compilation_receipt_digest,
+        )?;
+        Ok(Self {
+            publication: publication.clone(),
+            snapshot,
+            attached: attached.clone(),
+            canonical_binding,
+            provider_id: provider_id.to_owned(),
+        })
     }
 
-    pub(super) fn finish(self, key: &PromptRuntimeKey, attachment: &PromptRuntimeAttachmentV1)
-        -> Result<CanonicalRunCheckpoint, AgentdPromptRuntimeError>
-    {
+    pub(super) fn finish(
+        self,
+        key: &PromptRuntimeKey,
+        attachment: &PromptRuntimeAttachmentV1,
+    ) -> Result<CanonicalRunCheckpoint, AgentdPromptRuntimeError> {
         let checkpoint = CanonicalRunCheckpoint {
-            thread_id: key.thread_id.clone(), turn_id: key.turn_id.clone(),
+            thread_id: key.thread_id.clone(),
+            turn_id: key.turn_id.clone(),
             publication_sequence: self.publication.sequence,
             publication_record_digest: *self.publication.record_digest.as_array(),
             publication_chain_digest: *self.publication.chain_digest.as_array(),
-            run: self.snapshot, context_attached_revision: self.attached.revision,
-            context_digest: self.attached.context_digest.ok_or(AgentdPromptRuntimeError::SourceValidationFailed)?,
-            compilation_receipt_digest: self.attached.compilation_receipt_digest
+            run: self.snapshot,
+            context_attached_revision: self.attached.revision,
+            context_digest: self
+                .attached
+                .context_digest
+                .ok_or(AgentdPromptRuntimeError::SourceValidationFailed)?,
+            compilation_receipt_digest: self
+                .attached
+                .compilation_receipt_digest
                 .ok_or(AgentdPromptRuntimeError::SourceValidationFailed)?,
             prompt_compilation_id: attachment.compilation_id.to_string(),
             prompt_attachment_digest: *attachment.context_attachment_digest.as_array(),
             prompt_payload_digest: *attachment.context_payload_digest.as_array(),
             prompt_source_binding_digest: *attachment.source_binding_digest.as_array(),
-            model: attachment.model.clone(), stage_deadline_ms: attachment.deadline_ms,
-            canonical_binding: Some(self.canonical_binding), provider_id: Some(self.provider_id),
+            model: attachment.model.clone(),
+            stage_deadline_ms: attachment.deadline_ms,
+            canonical_binding: Some(self.canonical_binding),
+            provider_id: Some(self.provider_id),
         };
         checkpoint.validate()?;
         Ok(checkpoint)
@@ -126,40 +159,71 @@ struct StoredRunSnapshot {
 
 impl From<&crate::AgentRunSnapshot> for StoredRunSnapshot {
     fn from(value: &crate::AgentRunSnapshot) -> Self {
-        Self { run_id: value.run_id.clone(), request_digest: value.request_digest.clone(),
-            objective_digest: value.objective_digest.clone(), body_digest: value.body_digest.clone(),
-            artifact_set_digest: value.artifact_set_digest.clone(), authority_epoch: value.authority_epoch,
-            generation: value.generation, fence_digest: value.fence_digest.clone(), deadline_ms: value.deadline_ms }
+        Self {
+            run_id: value.run_id.clone(),
+            request_digest: value.request_digest.clone(),
+            objective_digest: value.objective_digest.clone(),
+            body_digest: value.body_digest.clone(),
+            artifact_set_digest: value.artifact_set_digest.clone(),
+            authority_epoch: value.authority_epoch,
+            generation: value.generation,
+            fence_digest: value.fence_digest.clone(),
+            deadline_ms: value.deadline_ms,
+        }
     }
 }
 
 impl StoredRunSnapshot {
     fn snapshot(&self) -> RunSnapshot {
-        RunSnapshot { run_id: self.run_id.clone(), request_digest: self.request_digest.clone(),
-            objective_digest: self.objective_digest.clone(), body_digest: self.body_digest.clone(),
-            artifact_set_digest: self.artifact_set_digest.clone(), authority_epoch: self.authority_epoch,
-            generation: self.generation, fence_digest: self.fence_digest.clone(), deadline_ms: self.deadline_ms }
+        RunSnapshot {
+            run_id: self.run_id.clone(),
+            request_digest: self.request_digest.clone(),
+            objective_digest: self.objective_digest.clone(),
+            body_digest: self.body_digest.clone(),
+            artifact_set_digest: self.artifact_set_digest.clone(),
+            authority_epoch: self.authority_epoch,
+            generation: self.generation,
+            fence_digest: self.fence_digest.clone(),
+            deadline_ms: self.deadline_ms,
+        }
     }
 }
 
 impl CanonicalRunCheckpoint {
     pub(super) fn key(&self) -> PromptRuntimeKey {
-        PromptRuntimeKey { thread_id: self.thread_id.clone(), turn_id: self.turn_id.clone() }
+        PromptRuntimeKey {
+            thread_id: self.thread_id.clone(),
+            turn_id: self.turn_id.clone(),
+        }
     }
 
     fn recovery(&self) -> RunRecovery {
-        RunRecovery { snapshot: self.run.snapshot(), revision: self.context_attached_revision,
+        RunRecovery {
+            snapshot: self.run.snapshot(),
+            revision: self.context_attached_revision,
             context_digest: self.context_digest.clone(),
-            compilation_receipt_digest: self.compilation_receipt_digest.clone(), cancel_reason: None }
+            compilation_receipt_digest: self.compilation_receipt_digest.clone(),
+            cancel_reason: None,
+        }
     }
 
-    pub(super) fn matches_original_binding(&self, record: &RunStartRecordV1,
-        publication: &RunStartAppendReceipt, snapshot_digest: Digest32, context_digest: Digest32,
+    pub(super) fn matches_original_binding(
+        &self,
+        record: &RunStartRecordV1,
+        publication: &RunStartAppendReceipt,
+        snapshot_digest: Digest32,
+        context_digest: Digest32,
     ) -> bool {
-        self.canonical_binding.as_ref().is_some_and(|binding| binding.require_publication(record).is_ok()
-            && binding.require_snapshot(&self.run.snapshot(), &self.context_digest,
-                &self.compilation_receipt_digest).is_ok())
-            && snapshot_matches_publication(&self.run.snapshot(), record)
+        self.canonical_binding.as_ref().is_some_and(|binding| {
+            binding.require_publication(record).is_ok()
+                && binding
+                    .require_snapshot(
+                        &self.run.snapshot(),
+                        &self.context_digest,
+                        &self.compilation_receipt_digest,
+                    )
+                    .is_ok()
+        }) && snapshot_matches_publication(&self.run.snapshot(), record)
             && self.publication_sequence == publication.sequence
             && self.publication_record_digest == *publication.record_digest.as_array()
             && self.publication_chain_digest == *publication.chain_digest.as_array()
@@ -172,7 +236,8 @@ impl CanonicalRunCheckpoint {
             && self.prompt_attachment_digest == *value.context_attachment_digest.as_array()
             && self.prompt_payload_digest == *value.context_payload_digest.as_array()
             && self.prompt_source_binding_digest == *value.source_binding_digest.as_array()
-            && self.model == value.model && self.stage_deadline_ms == value.deadline_ms
+            && self.model == value.model
+            && self.stage_deadline_ms == value.deadline_ms
     }
 
     fn matches_dispatch(&self, value: &PromptRuntimeDispatchRecordV1) -> bool {
@@ -192,20 +257,33 @@ impl CanonicalRunCheckpoint {
         crate::lane_b_runtime::validate_recovery(&self.recovery())
             .map_err(|_| AgentdPromptRuntimeError::CorruptState)?;
         if self.canonical_binding.is_some() != self.provider_id.is_some()
-            || self.provider_id.as_ref().is_some_and(|value|
-                value.is_empty() || value.len() > 256 || value.as_bytes().contains(&0))
-        { return Err(AgentdPromptRuntimeError::CorruptState); }
-        if let Some(binding) = &self.canonical_binding {
-            binding.require_snapshot(&self.run.snapshot(), &self.context_digest,
-                &self.compilation_receipt_digest)?;
+            || self.provider_id.as_ref().is_some_and(|value| {
+                value.is_empty() || value.len() > 256 || value.as_bytes().contains(&0)
+            })
+        {
+            return Err(AgentdPromptRuntimeError::CorruptState);
         }
-        if self.publication_sequence == 0 || self.stage_deadline_ms == 0
+        if let Some(binding) = &self.canonical_binding {
+            binding.require_snapshot(
+                &self.run.snapshot(),
+                &self.context_digest,
+                &self.compilation_receipt_digest,
+            )?;
+        }
+        if self.publication_sequence == 0
+            || self.stage_deadline_ms == 0
             || self.stage_deadline_ms > self.run.deadline_ms
             || self.context_attached_revision == u64::MAX
-            || [self.publication_record_digest, self.publication_chain_digest,
-                self.prompt_attachment_digest, self.prompt_payload_digest,
-                self.prompt_source_binding_digest].iter().any(|digest| *digest == [0; 32])
-        { return Err(AgentdPromptRuntimeError::CorruptState); }
+            || [
+                self.publication_record_digest,
+                self.publication_chain_digest,
+                self.prompt_attachment_digest,
+                self.prompt_payload_digest,
+                self.prompt_source_binding_digest,
+            ].contains(&[0; 32])
+        {
+            return Err(AgentdPromptRuntimeError::CorruptState);
+        }
         Ok(())
     }
 }
@@ -233,11 +311,16 @@ impl CanonicalPromptRecovery {
         parse_id(self.checkpoint.run.run_id.clone())
     }
 
-    pub(crate) fn bind_publication(self, record: &RunStartRecordV1, publication: &RunStartAppendReceipt)
-        -> Result<CanonicalProviderRecovery, AgentdPromptRuntimeError>
-    {
+    pub(crate) fn bind_publication(
+        self,
+        record: &RunStartRecordV1,
+        publication: &RunStartAppendReceipt,
+    ) -> Result<CanonicalProviderRecovery, AgentdPromptRuntimeError> {
         self.checkpoint.validate()?;
-        let binding = self.checkpoint.canonical_binding.as_ref()
+        let binding = self
+            .checkpoint
+            .canonical_binding
+            .as_ref()
             .ok_or(AgentdPromptRuntimeError::SourceValidationFailed)?;
         binding.require_publication(record)?;
         if !snapshot_matches_publication(&self.checkpoint.run.snapshot(), record)
@@ -245,9 +328,17 @@ impl CanonicalPromptRecovery {
             || self.checkpoint.publication_record_digest != *publication.record_digest.as_array()
             || self.checkpoint.publication_chain_digest != *publication.chain_digest.as_array()
             || self.dispatches.is_empty()
-            || self.dispatches.iter().any(|dispatch| !self.checkpoint.matches_dispatch(dispatch))
-        { return Err(AgentdPromptRuntimeError::SourceValidationFailed); }
-        Ok(CanonicalProviderRecovery { checkpoint: self.checkpoint, dispatches: self.dispatches })
+            || self
+                .dispatches
+                .iter()
+                .any(|dispatch| !self.checkpoint.matches_dispatch(dispatch))
+        {
+            return Err(AgentdPromptRuntimeError::SourceValidationFailed);
+        }
+        Ok(CanonicalProviderRecovery {
+            checkpoint: self.checkpoint,
+            dispatches: self.dispatches,
+        })
     }
 }
 
@@ -259,39 +350,65 @@ pub(crate) struct CanonicalProviderRecovery {
 }
 
 impl CanonicalProviderRecovery {
-    pub(crate) async fn verify_provider_evidence(self, store: &codex_hepta_evidence::HeptaEvidenceStore)
-        -> Result<RunRecovery, AgentdPromptRuntimeError>
-    {
+    pub(crate) async fn verify_provider_evidence(
+        self,
+        store: &codex_hepta_evidence::HeptaEvidenceStore,
+    ) -> Result<RunRecovery, AgentdPromptRuntimeError> {
         use codex_hepta_contracts::ProviderInvocationIntent;
         use codex_hepta_contracts::ProviderRequestKind;
         use codex_hepta_contracts::Sha256Digest;
-        let provider = self.checkpoint.provider_id.as_ref()
+        let provider = self
+            .checkpoint
+            .provider_id
+            .as_ref()
             .ok_or(AgentdPromptRuntimeError::SourceValidationFailed)?;
         // Prompt stores the Core host IDs. The original governance adapter
         // hashes those IDs before deriving the distinct EvidenceStore IDs.
         // Use the original bounded whole-turn read, never a digest namespace
         // guess or a filtered subset of the actual stored turn.
-        let turn = store.read_provider_turn_snapshot(&self.checkpoint.thread_id,
-            &self.checkpoint.turn_id, 1_000).await
+        let turn = store
+            .read_provider_turn_snapshot(
+                &self.checkpoint.thread_id,
+                &self.checkpoint.turn_id,
+                1_000,
+            )
+            .await
             .map_err(|_| AgentdPromptRuntimeError::Unavailable)?;
         let mut matched = BTreeSet::new();
         for dispatch in &self.dispatches {
             let nonce = Sha256Digest::for_bytes(dispatch.attempt_id.as_bytes());
-            let rows: Vec<_> = turn.attempts.iter().filter(|row| row.intent.intent.attempt_nonce_sha256 == nonce).collect();
-            if rows.len() != 1 { return Err(AgentdPromptRuntimeError::SourceValidationFailed); }
+            let rows: Vec<_> = turn
+                .attempts
+                .iter()
+                .filter(|row| row.intent.intent.attempt_nonce_sha256 == nonce)
+                .collect();
+            if rows.len() != 1 {
+                return Err(AgentdPromptRuntimeError::SourceValidationFailed);
+            }
             let stored = rows[0];
             let intent = &stored.intent.intent;
             let binding = &intent.binding;
             if stored.intent.seq <= 0
                 || !matched.insert(intent.attempt_id.clone())
-                || ProviderInvocationIntent::for_host_attempt_id(&dispatch.attempt_id, binding.clone()) != *intent
-                || binding.host_request_binding_id_sha256 != Sha256Digest::for_bytes(dispatch.request_binding_id.as_bytes())
-                || binding.thread_id != dispatch.thread_id || binding.turn_id != dispatch.turn_id
-                || binding.provider_id != *provider || binding.model != self.checkpoint.model
-                || binding.request_kind != ProviderRequestKind::Turn || !binding.generate
-                || binding.wire_semantic_sha256.as_str() != dispatch.provider_request_digest.to_string()
-                || binding.ephemeral_input_sha256.is_none() || binding.ephemeral_input_witness_sha256.is_none()
-            { return Err(AgentdPromptRuntimeError::SourceValidationFailed); }
+                || ProviderInvocationIntent::for_host_attempt_id(
+                    &dispatch.attempt_id,
+                    binding.clone(),
+                ) != *intent
+                || binding.host_request_binding_id_sha256
+                    != Sha256Digest::for_bytes(dispatch.request_binding_id.as_bytes())
+                || binding.thread_id != dispatch.thread_id
+                || binding.turn_id != dispatch.turn_id
+                || binding.provider_id != *provider
+                || binding.model != self.checkpoint.model
+                || binding.request_kind != ProviderRequestKind::Turn
+                || !binding.generate
+                || binding.wire_semantic_sha256.as_str()
+                    != dispatch.provider_request_digest.to_string()
+                || binding.ephemeral_input_sha256.is_none()
+                || binding.ephemeral_input_witness_sha256.is_none()
+            {
+                return Err(AgentdPromptRuntimeError::SourceValidationFailed);
+            }
         }
         // A provider terminal, including Completed, is not an Objective result.
         // Missing terminal evidence remains unknown and never permits resend.
@@ -302,28 +419,46 @@ impl CanonicalProviderRecovery {
 impl AgentdPromptRuntimeOwner {
     /// Reads only canonical stages with a real durable attempt. Empty results
     /// are not evidence that a prior external send never happened.
-    pub(crate) fn canonical_dispatched_runs(&self)
-        -> Result<Vec<CanonicalPromptRecovery>, AgentdPromptRuntimeError>
-    {
+    pub(crate) fn canonical_dispatched_runs(
+        &self,
+    ) -> Result<Vec<CanonicalPromptRecovery>, AgentdPromptRuntimeError> {
         self.ensure_available()?;
-        let state = self.state.lock().map_err(|_| AgentdPromptRuntimeError::StatePoisoned)?;
+        let state = self
+            .state
+            .lock()
+            .map_err(|_| AgentdPromptRuntimeError::StatePoisoned)?;
         // A concurrent commit may have become indeterminate while this read
         // waited for the original writer. Reopening is still mandatory.
         self.ensure_available()?;
         validate_state(&state)?;
-        Ok(state.canonical_runs.values().filter_map(|checkpoint| {
-            let dispatches: Vec<_> = state.dispatch_order.iter()
-                .filter_map(|attempt| state.dispatch_records.get(attempt))
-                .filter(|dispatch| dispatch_key(dispatch) == checkpoint.key()).cloned().collect();
-            (!dispatches.is_empty()).then(|| CanonicalPromptRecovery { checkpoint: checkpoint.clone(), dispatches })
-        }).collect())
+        Ok(state
+            .canonical_runs
+            .values()
+            .filter_map(|checkpoint| {
+                let dispatches: Vec<_> = state
+                    .dispatch_order
+                    .iter()
+                    .filter_map(|attempt| state.dispatch_records.get(attempt))
+                    .filter(|dispatch| dispatch_key(dispatch) == checkpoint.key())
+                    .cloned()
+                    .collect();
+                (!dispatches.is_empty()).then(|| CanonicalPromptRecovery {
+                    checkpoint: checkpoint.clone(),
+                    dispatches,
+                })
+            })
+            .collect())
     }
 }
 
-pub(super) fn validate_canonical_state(state: &PromptRuntimeState) -> Result<(), AgentdPromptRuntimeError> {
+pub(super) fn validate_canonical_state(
+    state: &PromptRuntimeState,
+) -> Result<(), AgentdPromptRuntimeError> {
     if state.canonical_runs.len() > MAX_CANONICAL_CHECKPOINTS
         || (!state.canonical_schema && !state.canonical_runs.is_empty())
-    { return Err(AgentdPromptRuntimeError::CorruptState); }
+    {
+        return Err(AgentdPromptRuntimeError::CorruptState);
+    }
     let mut runs = BTreeSet::new();
     for (key, checkpoint) in &state.canonical_runs {
         checkpoint.validate()?;
@@ -337,13 +472,19 @@ pub(super) fn validate_canonical_state(state: &PromptRuntimeState) -> Result<(),
             }
             linked = true;
         }
-        for dispatch in state.dispatch_records.values().filter(|value| dispatch_key(value) == *key) {
+        for dispatch in state
+            .dispatch_records
+            .values()
+            .filter(|value| dispatch_key(value) == *key)
+        {
             if !checkpoint.matches_dispatch(dispatch) {
                 return Err(AgentdPromptRuntimeError::CorruptState);
             }
             linked = true;
         }
-        if !linked { return Err(AgentdPromptRuntimeError::CorruptState); }
+        if !linked {
+            return Err(AgentdPromptRuntimeError::CorruptState);
+        }
     }
     Ok(())
 }

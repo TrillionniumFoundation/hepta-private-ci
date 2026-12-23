@@ -709,7 +709,10 @@ impl PreparedAgentdIntelligenceRunV1 {
     /// read-only view cannot recreate its original freshness or send authority.
     pub(crate) fn original_recovery_material(
         &self,
-    ) -> Option<(&CanonicalIntelligenceSnapshotV1, &IntelligenceHostEnvelopeV1)> {
+    ) -> Option<(
+        &CanonicalIntelligenceSnapshotV1,
+        &IntelligenceHostEnvelopeV1,
+    )> {
         self.original_context_binding()?;
         Some((&self.snapshot, &self.original_envelope))
     }

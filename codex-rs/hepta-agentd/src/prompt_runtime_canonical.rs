@@ -168,7 +168,12 @@ impl AgentdCurrentPromptContextV1 {
         owner
             .runtime
             .stage_compiled_prompt_context_with_recovery(
-                thread_id, turn_id, model, deadline_ms, compiled, recovery,
+                thread_id,
+                turn_id,
+                model,
+                deadline_ms,
+                compiled,
+                recovery,
             )
             .map_err(AgentdPromptPipelineError::Stage)
     }

@@ -485,7 +485,9 @@ impl AgentRunCoordinator {
             }
             return Ok(receipt(current, /*idempotent*/ true));
         }
-        checkpoint.revision = checkpoint.revision.checked_add(1)
+        checkpoint.revision = checkpoint
+            .revision
+            .checked_add(1)
             .ok_or(AgentRunError::ArithmeticOverflow)?;
         self.recover_indeterminate(checkpoint)
     }

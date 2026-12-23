@@ -58,9 +58,9 @@ mod compilation;
 mod current;
 #[path = "prompt_runtime_recovery.rs"]
 mod recovery;
+pub(crate) use recovery::CanonicalProviderRecovery;
 use recovery::CanonicalRecoveryDraft;
 use recovery::CanonicalRunCheckpoint;
-pub(crate) use recovery::CanonicalProviderRecovery;
 
 pub use compilation::AgentdCurrentPromptCompilationV1;
 pub use compilation::AgentdCurrentPromptContextV1;
@@ -200,7 +200,12 @@ impl AgentdPromptRuntimeOwner {
         compiled: &PromptRegistryCompiledContextV2,
     ) -> Result<PromptRuntimeStageDisposition, AgentdPromptRuntimeError> {
         self.stage_compiled_prompt_context_with_recovery(
-            thread_id, turn_id, model, requested_deadline_ms, compiled, None,
+            thread_id,
+            turn_id,
+            model,
+            requested_deadline_ms,
+            compiled,
+            None,
         )
     }
 
@@ -269,10 +274,14 @@ impl AgentdPromptRuntimeOwner {
             thread_id: thread_id.to_owned(),
             turn_id: turn_id.to_owned(),
         };
-        let checkpoint = recovery.map(|draft| draft.finish(&key, &attachment)).transpose()?;
+        let checkpoint = recovery
+            .map(|draft| draft.finish(&key, &attachment))
+            .transpose()?;
         self.commit_state(|state| {
             if let Some(existing) = state.staged.get(&key) {
-                return if existing == &attachment && state.canonical_runs.get(&key) == checkpoint.as_ref() {
+                return if existing == &attachment
+                    && state.canonical_runs.get(&key) == checkpoint.as_ref()
+                {
                     Ok(PromptRuntimeStageDisposition::Unchanged)
                 } else {
                     Err(AgentdPromptRuntimeError::StageConflict)
@@ -317,7 +326,11 @@ impl AgentdPromptRuntimeOwner {
             if has_unresolved_dispatch(state, &key) {
                 return Err(AgentdPromptRuntimeError::IndeterminatePending);
             }
-            if !state.dispatch_records.values().any(|dispatch| dispatch_key(dispatch) == key) {
+            if !state
+                .dispatch_records
+                .values()
+                .any(|dispatch| dispatch_key(dispatch) == key)
+            {
                 state.canonical_runs.remove(&key);
             }
             Ok(state.staged.remove(&key).is_some())
@@ -1037,7 +1050,11 @@ impl PromptRuntimeStore {
 
 fn stored_state(state: &PromptRuntimeState) -> StoredPromptRuntimeState {
     StoredPromptRuntimeState {
-        schema: if state.canonical_schema { recovery::CANONICAL_RUNTIME_SCHEMA } else { PROMPT_RUNTIME_SCHEMA },
+        schema: if state.canonical_schema {
+            recovery::CANONICAL_RUNTIME_SCHEMA
+        } else {
+            PROMPT_RUNTIME_SCHEMA
+        },
         staged: state
             .staged
             .iter()
@@ -1066,8 +1083,12 @@ fn stored_state(state: &PromptRuntimeState) -> StoredPromptRuntimeState {
 fn restore_state(
     stored: StoredPromptRuntimeState,
 ) -> Result<PromptRuntimeState, AgentdPromptRuntimeError> {
-    if !matches!(stored.schema, PROMPT_RUNTIME_SCHEMA | recovery::LEGACY_CANONICAL_RUNTIME_SCHEMA | recovery::CANONICAL_RUNTIME_SCHEMA)
-        || (stored.schema == PROMPT_RUNTIME_SCHEMA && !stored.canonical_runs.is_empty())
+    if !matches!(
+        stored.schema,
+        PROMPT_RUNTIME_SCHEMA
+            | recovery::LEGACY_CANONICAL_RUNTIME_SCHEMA
+            | recovery::CANONICAL_RUNTIME_SCHEMA
+    ) || (stored.schema == PROMPT_RUNTIME_SCHEMA && !stored.canonical_runs.is_empty())
         || stored.canonical_runs.len() > recovery::MAX_CANONICAL_CHECKPOINTS
         || stored.staged.len() > MAX_STAGED_TURNS
         || stored.dispatches.len() > MAX_DISPATCH_RECORDS
@@ -1078,7 +1099,11 @@ fn restore_state(
     let mut state = PromptRuntimeState::default();
     state.canonical_schema = stored.schema != PROMPT_RUNTIME_SCHEMA;
     for checkpoint in stored.canonical_runs {
-        if state.canonical_runs.insert(checkpoint.key(), checkpoint).is_some() {
+        if state
+            .canonical_runs
+            .insert(checkpoint.key(), checkpoint)
+            .is_some()
+        {
             return Err(AgentdPromptRuntimeError::CorruptState);
         }
     }

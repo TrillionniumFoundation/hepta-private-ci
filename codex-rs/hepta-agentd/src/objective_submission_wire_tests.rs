@@ -207,6 +207,7 @@ async fn objective_submission_keeps_development_replay_explicit_and_idempotent()
         .current_generation()
         .expect("Fleet generation");
     host.reconcile(&test.fixture.state, generation, now_ms().expect("clock"))
+        .await
         .expect("unchanged explicit development compatibility recovery");
     let run = test
         .client
@@ -215,6 +216,7 @@ async fn objective_submission_keeps_development_replay_explicit_and_idempotent()
         .expect("run owner")
         .expect("original compatibility projection is allowed by this profile");
     host.reconcile(&test.fixture.state, generation, now_ms().expect("clock"))
+        .await
         .expect("same original replay");
     assert_eq!(
         test.client

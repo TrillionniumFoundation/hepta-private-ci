@@ -320,6 +320,7 @@ async fn objective_submission_reopens_original_journal_without_duplicate_publica
     let generation = test.fixture.state.current_generation().expect("generation");
     let error = host
         .reconcile(&test.fixture.state, generation, now_ms().expect("clock"))
+        .await
         .expect_err("production recovery cannot bypass the missing owner");
     assert!(
         error

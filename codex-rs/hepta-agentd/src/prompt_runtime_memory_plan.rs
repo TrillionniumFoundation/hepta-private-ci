@@ -254,9 +254,14 @@ impl PromptContextObservation {
             .ok_or_else(|| {
                 rejected("original Prompt runtime did not admit this physical attempt")
             })?;
-        let checkpoint = runtime.canonical_runs.get(&key)
+        let checkpoint = runtime
+            .canonical_runs
+            .get(&key)
             .ok_or_else(|| rejected("original canonical dispatch has no durable run linkage"))?;
-        let plan = self.source.memory_turn.as_deref()
+        let plan = self
+            .source
+            .memory_turn
+            .as_deref()
             .ok_or_else(|| rejected("original canonical request plan is absent"))?;
         // Match the existing runtime's exclusive wall-clock deadline after
         // every asynchronous physical proof. A selected realization may shorten
@@ -380,10 +385,20 @@ impl PromptContextObservation {
             .owner
             .upgrade()
             .ok_or_else(|| rejected("original Prompt owner retired"))?;
-        let recovery = CanonicalRecoveryDraft::new(&plan.record, &plan.publication, prepared, attached, &plan.provider_id)
-            .map_err(AgentdPromptPipelineError::Stage)?;
+        let recovery = CanonicalRecoveryDraft::new(
+            &plan.record,
+            &plan.publication,
+            prepared,
+            attached,
+            &plan.provider_id,
+        )
+        .map_err(AgentdPromptPipelineError::Stage)?;
         let disposition = self.source.stage_for_prepared_with_recovery(
-            prepared, thread, turn, &plan.model, Some(recovery),
+            prepared,
+            thread,
+            turn,
+            &plan.model,
+            Some(recovery),
         )?;
         if disposition != PromptRuntimeStageDisposition::Inserted {
             return Err(rejected(
