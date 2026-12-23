@@ -111,6 +111,7 @@ def run(args, result, journal):
     from official_wheels import OfficialWheels
     from loaded_closure import LoadedClosure, snapshot_native_versions
     from native_abi import qualify_native
+    from dependency_preflight import preflight, verify_preflight, qualify_required_additions
     result["publication_receipt"] = publication_gate(HERE, args.publication_receipt,
         args.receipt_sha256, args.publication)
     result["identity_before"] = verify(HERE, args.inputs, args.freeze_sha256)
@@ -127,6 +128,9 @@ def run(args, result, journal):
         sys.addaudithook(policy.audit)
         native_versions = snapshot_native_versions(args.output, args.started_monotonic + 1200, journal)
         result["native_versions_before_large_downloads"] = native_versions
+        result["selected_dependency_preflight"] = preflight(args.target, args.target.parent / "wheelhouse",
+            read_json(HERE / "WHEELS.json"), read_json(HERE / "BASE_RUNTIME.json")["base_versions"],
+            args.output, args.started_monotonic + 1200, journal)
         wire = read_json(HERE / "TORCH_WIRE.json")
         members = fetch_verified(wire, args.started_monotonic + 1200, journal)
         result["official_torch_wire"] = {"bytes": wire["wheel_bytes"], "sha256": wire["wheel_sha256"],
@@ -143,12 +147,18 @@ def run(args, result, journal):
             args.target.parent / "wheelhouse", read_json(HERE / "BASE_RUNTIME.json")["base_versions"],
             trusted, args.output / "loaded_closure", args.started_monotonic + 3470, journal, native_versions)
         closure.preimport_native()
+        result["requirements_recheck_before_import"] = verify_preflight(
+            args.output / "DEPENDENCY_REQUIREMENTS_PLAN.json",
+            result["selected_dependency_preflight"]["plan_identity"], args.started_monotonic + 1200)
         policy.transition("dependencies")
         modules, dependency_report = required_imports(args.target, read_json(HERE / "WHEELS.json"),
             read_json(HERE / "BASE_RUNTIME.json")["base_versions"], journal)
         requests, request_identity = module_identity("requests")
         dependency_report["required_module_identities"]["requests"] = request_identity
         result["dependencies"] = dependency_report
+        result["required_additions"] = qualify_required_additions(
+            module_identity, journal, args.started_monotonic + 1200)
+        dependency_report["required_module_identities"].update(result["required_additions"]["modules"])
         torch = modules["torch"]
         require(torch.version.cuda == "13.0", "fixed_cuda_build")
         torch.set_num_threads(2)
