@@ -1,0 +1,127 @@
+--- v2/execution/EXECUTION_PROTOCOL_ZH.md
++++ v3/execution/EXECUTION_PROTOCOL_ZH.md
+@@ -1,10 +1,10 @@
+ # Scalar-c：唯一完整执行合同（SOURCE ONLY）
+ 
+-本v2修正候选尚未执行完整科学。v1已实际完成31例71检查，随后首条P* JSON因NumPy int64失败，q+未调用；原失败全树保留。v2仅将positive_cast_underflows显式转为原生int，不改变数值、reference、阈值、提案或PLAN；不使用default=str，也不放宽非有限值门。正式运行前，root统一核候选、生成/发布完整freeze并回读；本稿不预写成功，不新增用户审批。
++本V3候选尚未执行完整科学。V1因NumPy int64 JSON失败；V2保留该修复并完成7103全部512输入，但聚合Fraction记录超过CPython 4300位限制。原失败全树均保留。V3只为error/transferred两个聚合字段增加有界可逆decimal n/d记录及显式读取接口，不改数值、reference、阈值、提案、PLAN或全局Python限制；root审阅、发布并回读后执行。
+ 
+ ## 固定入口与来源
+ 
+-新独立任务根 `/home/qian-qi/.cache/hepta-ndu-scalar-c-282018167c22-v2`，frozen_v2与run_v2分离；输出全新create-only，不覆盖旧stateflag/shared-credit源或结果。source文件、4个原字节reference、execution源、原Owner与RUNTIME、完整INPUT_BINDINGS都进入单一SOURCE_FREEZE；freeze自身由调用者SHA绑定。
++新独立任务根 `/home/qian-qi/.cache/hepta-ndu-scalar-c-282018167c22-v3`，frozen_v3与run_v3分离；输出全新create-only，不覆盖旧stateflag/shared-credit源或结果。source文件、4个原字节reference、execution源、原Owner与RUNTIME、完整INPUT_BINDINGS都进入单一SOURCE_FREEZE；freeze自身由调用者SHA绑定。
+ 
+ 调用receipt必须为 `hepta.scalar-c.publication.v1`，含publication、全部frozen文件（含freeze）的bytes/SHA256字典files、readback_all_equal=true、actual_ls_remote={exit_code:0,observed_commit:publication}。receipt内容及SHA在运行前由root实际Git读回生成，不能把40位字符串当发布依据。它放任务根，不能进入已闭合frozen目录造成自引用。
+ 
+@@ -20,6 +20,18 @@
+ 
+ emit日志错误只锁存，不阻止Owner cleanup；terminate/reap/drain各自try，任何失败整体fail closed。只有actual_child_exit=0、无timeout、空后代ECHILD、日志完整、首末身份一致、inner manifest和driver/science计数全通过才 outer passed。三seed收益为负可以是完整执行结果，不能因accepted=false伪报运行错误或删负项。
+ 
++## V3聚合记录的有界合同
++
++只对actor_rounding_CE_error_upper与transferred_LB_q使用bounded_exact_record；原exact_record及全部数学计算不变。每整数≤2097152bits、每段decimal≤699051字符、记录≤1398104ASCII bytes；超限明确失败，不动态扩限。外部数值消费者用read_bounded_exact_record，不能直接对大字段int/Fraction；现内部消费者仅传递JSON字符串，旧小LB仍原样读取。
++
++分块宽度为256十进制字符，不是256bits。读取器要求整数语法规范但由Fraction约分（如2/4、0/2）；保证decode(encode(Fraction))值精确，不声称所有可读字串逐字往返。
++
++两个字段在每seed和总RESULT各保存一次，最多12份，新增字符串载荷≤16777248B；不扩逐input日志/NPZ/WORK。原预留、deadline和I/O部分留存范围不变，codec wall/CPU纳入原fixed_acceptance计时。独立6例43项回归是外部执行前依据，不由旧31/71或collector预写通过。
++
++聚合RESULT的六个大字段载荷可达8388624B，另加其它字段和JSON语法，不能使用8MiB文件读取上限。现cache_io.write_json/legacy_gate.save写JSON流，collector以read_text+json.loads读完整RESULT，没有该上限；大字段保持字符串，不交默认int/Fraction。identity/inventory按1MiB块散列，manifest仅记录size/SHA。stdout保持原小状态摘要，不打印大整数。
++
++H小文本工具64KiB是传输上限，后继对大RESULT须分块字节或流式归档取全。旧V2归档脚本160成员/128MiB不直接复用：完整V3按现输出路径预计131个run原件，沿旧交付组成共168成员，后继独立归档候选固定192成员/1GiB输入上限及逐成员回读。该归档不在科学闭包，本次未运行；任一超界保留原件、明确失败，不舍成员。
++
+ ## 失败/IO的真实范围
+ 
+ qualify_intervals的mkdir/open在其try前，close/RESULT也可能I/O失败；不能保证任意失败都有完整CASES/RESULT。seed setup也可能尚无模型或BATCH。此时由外层真实退出、stderr、可得部分文件/DRIVER_RESULT承接，不能伪造缺失原件。新law失败尽可能保留P*先写记录和counts=-1/valid mask；任何保存失败继续传播为失败，绝不把不完整manifest当完成。
+--- v2/source/interval_math.py
++++ v3/source/interval_math.py
+@@ -174,3 +174,68 @@
+ 
+ def exact_record(value):
+     return str(value.numerator) + "/" + str(value.denominator)
++
++# Only the two aggregated acceptance records use this larger bounded codec.
++EXACT_RECORD_MAX_BITS = 2097152
++EXACT_RECORD_MAX_DIGITS = 699051  # ceil(MAX_BITS/3); 2**3 < 10.
++EXACT_RECORD_MAX_BYTES = 1398104
++_EXACT_RECORD_CHUNK = 256
++
++
++def _bounded_decimal(value):
++    if type(value) is not int or abs(value).bit_length() > EXACT_RECORD_MAX_BITS:
++        raise ValueError("exact_record_integer_limit")
++    negative, number = value < 0, abs(value)
++
++    def digits(n, width):
++        if width <= _EXACT_RECORD_CHUNK:
++            return str(n).rjust(width, "0")
++        right = width // 2
++        quotient, remainder = divmod(n, 10 ** right)
++        return digits(quotient, width - right) + digits(remainder, right)
++
++    width = max(1, (number.bit_length() + 2) // 3)
++    text = digits(number, width).lstrip("0") or "0"
++    return ("-" if negative else "") + text
++
++
++def bounded_exact_record(value):
++    """The existing decimal n/d value format, with explicit integer/output caps."""
++    if type(value) is not Fraction or value.denominator <= 0:
++        raise ValueError("exact_record_fraction_domain")
++    text = _bounded_decimal(value.numerator) + "/" + _bounded_decimal(value.denominator)
++    if len(text) > EXACT_RECORD_MAX_BYTES:
++        raise ValueError("exact_record_size_limit")
++    return text
++
++
++def _bounded_decimal_read(text, signed):
++    negative = text.startswith("-")
++    digits = text[1:] if negative else text
++    if (not digits or len(digits) > EXACT_RECORD_MAX_DIGITS or
++            (negative and not signed) or any(c < "0" or c > "9" for c in digits) or
++            (len(digits) > 1 and digits[0] == "0") or (negative and digits == "0")):
++        raise ValueError("exact_record_decimal_syntax")
++
++    def parse(s):
++        if len(s) <= _EXACT_RECORD_CHUNK:
++            return int(s)
++        middle = len(s) // 2
++        return parse(s[:middle]) * 10 ** (len(s) - middle) + parse(s[middle:])
++
++    value = parse(digits)
++    if value.bit_length() > EXACT_RECORD_MAX_BITS:
++        raise ValueError("exact_record_integer_limit")
++    return -value if negative else value
++
++
++def read_bounded_exact_record(text):
++    """Read bounded canonical decimal n/d without a global int-limit change."""
++    if type(text) is not str or len(text) > EXACT_RECORD_MAX_BYTES or text.count("/") != 1:
++        raise ValueError("exact_record_size_or_shape")
++    numerator, denominator = text.split("/", 1)
++    n = _bounded_decimal_read(numerator, True)
++    d = _bounded_decimal_read(denominator, False)
++    if d <= 0:
++        raise ValueError("exact_record_denominator")
++    return Fraction(n, d)
+--- v2/source/law_validation.py
++++ v3/source/law_validation.py
+@@ -2,7 +2,7 @@
+ from fractions import Fraction as F
+ import math
+ import numpy as np
+-from interval_math import Interval as I,total,exact_record
++from interval_math import Interval as I,total,exact_record,bounded_exact_record
+ from proposal_math import reference,reference_tv_upper,exact_law_ce
+ from model_bridge import need
+ from path_law import (Q,DENOMINATOR,ARMS,paths,pstar_input,compile_input,
+@@ -107,8 +107,8 @@
+         qplus_interval_gain=means['qplus_gain'].lo>0,**{name:v>0 for name,v in floats.items()})
+     return dict(accepted=all(tests.values()),c_proposed=proposal['c'],c_accepted=proposal['c'] if all(tests.values()) else 0.0,
+         tests=tests,paired_mean_intervals={k:v.record() for k,v in means.items()},
+-        actor_rounding_CE_error_upper=exact_record(error),qplus_two_endpoint_CE_error_upper=exact_record(qbound),
+-        LB=exact_record(lower),transferred_LB_q=exact_record(transferred),paired_F64_mean= floats,
++        actor_rounding_CE_error_upper=bounded_exact_record(error),qplus_two_endpoint_CE_error_upper=exact_record(qbound),
++        LB=exact_record(lower),transferred_LB_q=bounded_exact_record(transferred),paired_F64_mean= floats,
+         reference_relation='contradiction' if means['reference_gain'].upper()<lower else
+             ('proved' if means['reference_gain'].lower()>=lower else 'unresolved'),
+         rule='All fixed strict gates; no epsilon, reselection, deployment or old c_accept mutation.')
