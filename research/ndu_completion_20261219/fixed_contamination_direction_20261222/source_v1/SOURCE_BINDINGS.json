@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.fixed-contamination-direction-repair.bindings.v1",
+  "status": "source_only",
+  "execution_ready": false,
+  "fixed_context": {
+    "N": 512,
+    "epsilon": "1/512",
+    "eta": 5,
+    "dimensions": 96
+  },
+  "robust_contract": {
+    "commit": "ab396d8e09be57bf529614f8ae3ae4ffc690695a",
+    "path": "/home/qian-qi/.cache/ndu-staged-accepted-npz-ce-diagnostic-source-282018167c22-v1/core_review_v1/references/ROBUST_ROOT_CONTRACT_ZH.md",
+    "bytes": 9309,
+    "sha256": "cfe60a6bfd56f32b96b6211bf0f1518e835e27c0d35a21cb8c5850872772fe71"
+  },
+  "exact_actual_review": {
+    "manifest": {
+      "path": "/home/qian-qi/.cache/ndu-staged-accepted-npz-ce-rational-review-282018167c22-v1/MANIFEST.json",
+      "bytes": 1672,
+      "sha256": "ade6e824ec185b29b0dd8d663d7b701d438c6f6ae0d58c38a68fd90be6fc40ae"
+    },
+    "result": {
+      "path": "/home/qian-qi/.cache/ndu-staged-accepted-npz-ce-rational-review-282018167c22-v1/RESULT_V2.json",
+      "bytes": 18420,
+      "sha256": "c71fbb13b1965979a1b9776e793db9d9b531255e41666f637b20554a1ffeac66"
+    }
+  },
+  "input_contract": {
+    "ordered_input_ids": 512,
+    "per_input_hard_derivatives": [
+      "negative_quality_delta",
+      "pixel_delta",
+      "MAC_delta"
+    ],
+    "positive_reference_moments": 512,
+    "per_input_moment_derivatives": "512 x 96",
+    "number_type": "exact fractions.Fraction",
+    "mutable_inputs_forbidden": true,
+    "source_binding_complete": false
+  },
+  "output_contract": {
+    "uniform_root_objectives": 1,
+    "hard_vertex_rows": 1536,
+    "root_vertex_rows": 512,
+    "mathematical_rows": 2049
+  },
+  "arithmetic": {
+    "complete_primitive_requests": 887874,
+    "methods": [
+      "add",
+      "mul",
+      "div",
+      "neg"
+    ],
+    "requires_caller_bound_enforcement": true,
+    "new_scientific_budget_frozen": false
+  },
+  "performed": {
+    "gradient": 0,
+    "model": 0,
+    "LP": 0,
+    "candidate": 0,
+    "qualification": 0,
+    "rank": 0,
+    "H_process_start": 0
+  },
+  "unchanged": [
+    "epsilon",
+    "rho",
+    "fixed training inputs",
+    "original candidate acceptance",
+    "original five gates",
+    "old artifacts",
+    "USPS selection status"
+  ]
+}
