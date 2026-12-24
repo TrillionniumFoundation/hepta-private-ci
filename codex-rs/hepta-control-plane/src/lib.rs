@@ -40,6 +40,7 @@ mod wsp_evidence;
 mod wsp_fixed;
 mod wsp_measure;
 mod wsp_pricing;
+mod wsp_recursive_measure;
 #[cfg(test)]
 mod wsp_test_support;
 
@@ -279,6 +280,35 @@ pub use wsp_pricing::WeightPriceAuthority;
 pub use wsp_pricing::WeightPriceRegistration;
 pub use wsp_pricing::verify_weight_cost_observations;
 pub use wsp_pricing::weight_accounting_id_digest;
+
+pub use wsp_recursive_measure::HIA_RECURSIVE_ENTRY_V1;
+pub use wsp_recursive_measure::HIA_RECURSIVE_INPUT_MAGIC_V1;
+pub use wsp_recursive_measure::HIA_RECURSIVE_OUTPUT_MAGIC_V1;
+pub use wsp_recursive_measure::HIA_RECURSIVE_STEP_ENTRY_V1;
+pub use wsp_recursive_measure::MAX_RECURSIVE_EVENTS_PER_PATH_V1;
+pub use wsp_recursive_measure::MAX_RECURSIVE_INTEGER_MASS_V1;
+pub use wsp_recursive_measure::MAX_RECURSIVE_PATH_PAIRS_V1;
+pub use wsp_recursive_measure::MAX_RECURSIVE_ROOTS_V1;
+pub use wsp_recursive_measure::MAX_RECURSIVE_TOTAL_EVENTS_V1;
+pub use wsp_recursive_measure::PreparedRecursiveMeasureV1;
+pub use wsp_recursive_measure::RECURSIVE_PATH_ROOT_SCHEMA_V1;
+pub use wsp_recursive_measure::RecursiveContextBindingV1;
+pub use wsp_recursive_measure::RecursiveCostAccountV1;
+pub use wsp_recursive_measure::RecursiveCostArmV1;
+pub use wsp_recursive_measure::RecursiveCostLedgerBindingV1;
+pub use wsp_recursive_measure::RecursiveCostStageV1;
+pub use wsp_recursive_measure::RecursiveCostTreatmentV1;
+pub use wsp_recursive_measure::RecursiveExecutionPolicyV1;
+pub use wsp_recursive_measure::RecursiveHiaKernelV1;
+pub use wsp_recursive_measure::RecursiveHiaTargetV1;
+pub use wsp_recursive_measure::RecursiveMeasureErrorV1;
+pub use wsp_recursive_measure::RecursiveMeasureSpecV1;
+pub use wsp_recursive_measure::RecursivePathMeasureKindV1;
+pub use wsp_recursive_measure::RecursivePathPairSpecV1;
+pub use wsp_recursive_measure::RecursiveRootSpecV1;
+pub use wsp_recursive_measure::RecursiveRootWeightingV1;
+pub use wsp_recursive_measure::RecursiveSubjectProfileV1;
+pub use wsp_recursive_measure::prepare_recursive_measure_v1;
 
 use std::error::Error as StdError;
 use std::fmt;
