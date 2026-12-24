@@ -1,0 +1,27 @@
+hia-asm.v1 hepta.hia.program.v8 gain_memory
+exports(gain_memory)
+fn gain_memory(state:u64,observation:u64) -> (u64) effects(trap) entry(entry)
+block entry(state:u64,observation:u64)
+  width:u64 = const() {"value":21}
+  mask:u64 = const() {"value":2097151}
+  cap:u64 = const() {"value":4096}
+  max:u64 = const() {"value":392}
+  n:u64 = int.shr.checked(state,width)
+  total:u64 = bit.and(state,mask)
+  a:bool = compare.lt(n,cap)
+  b:bool = compare.le(observation,max)
+  valid:bool = bool.and(a,b)
+  branch valid step(state,n,total,observation,max) bad()
+block step(word:u64,count:u64,sum:u64,x:u64,lim:u64)
+  range:u64 = int.mul.checked(count,lim)
+  ok:bool = compare.le(sum,range)
+  branch ok add(word,x) bad()
+block add(prior:u64,reading:u64)
+  stride:u64 = const() {"value":2097152}
+  inc:u64 = int.add.checked(stride,reading)
+  result:u64 = int.add.checked(prior,inc)
+  ret(result)
+block bad()
+  error:u64 = const() {"value":17179869184}
+  ret(error)
+end

@@ -1,0 +1,41 @@
+hia-asm.v1 hepta.hia.program.v8 vote_loss
+exports(vote_loss)
+fn vote_loss(word:u64,label:u64) -> (u64) effects(trap) entry(entry)
+block entry(word:u64,label:u64)
+  cap:u64 = const() {"value":8589934591}
+  max:u64 = const() {"value":9}
+  zero:u64 = const() {"value":0}
+  n:u64 = const() {"value":10}
+  a:bool = compare.le(word,cap)
+  b:bool = compare.le(label,max)
+  ok:bool = bool.and(a,b)
+  branch ok step(word,label,zero,zero,zero,zero,n) bad()
+block step(w:u64,t:u64,i:u64,total:u64,peak:u64,loss:u64,limit:u64)
+  seven:u64 = const() {"value":7}
+  one:u64 = const() {"value":1}
+  three:u64 = const() {"value":3}
+  x:u64 = bit.and(w,seven)
+  rest:u64 = int.shr.checked(w,three)
+  sum:u64 = int.add.checked(total,x)
+  next:u64 = int.add.checked(i,one)
+  larger:bool = compare.gt(x,peak)
+  high:u64 = select(larger,x,peak)
+  hot:bool = compare.eq(i,t)
+  inv:u64 = int.sub.checked(seven,x)
+  delta:u64 = select(hot,inv,x)
+  square:u64 = int.mul.checked(delta,delta)
+  cost:u64 = int.add.checked(loss,square)
+  more:bool = compare.lt(next,limit)
+  branch more step(rest,t,next,sum,high,cost,limit) done(rest,sum,high,cost)
+block done(mark:u64,count:u64,top:u64,risk:u64)
+  target:u64 = const() {"value":7}
+  valid:bool = compare.eq(count,target)
+  match:bool = compare.eq(top,mark)
+  both:bool = bool.and(valid,match)
+  branch both finish(risk) bad()
+block finish(value:u64)
+  ret(value)
+block bad()
+  error:u64 = const() {"value":99}
+  ret(error)
+end
