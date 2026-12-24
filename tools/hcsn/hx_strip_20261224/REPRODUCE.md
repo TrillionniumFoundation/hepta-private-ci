@@ -519,3 +519,13 @@ python "$src/check_roll_rav.py" --replay
 cmp "$src/roll_rav.json" roll_rav.json
 )
 ```
+
+位监督条件矩重写使用同一 CREMA-D 工作目录、五套已发布的编码和前面的完整信息方程。
+
+```bash
+(
+cd "$out"
+for i in {0..4}; do python "$src/roll_latent.py" "$i"; done
+python "$src/check_roll_latent.py"
+)
+```
