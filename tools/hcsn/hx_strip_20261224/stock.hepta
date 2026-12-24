@@ -1,0 +1,28 @@
+hia-asm.v1 hepta.hia.program.v6 hcsn_stock
+exports(stock_q30)
+fn stock_q30(w:u64,old:u64,now:u64) -> (u64) effects(trap) entry(entry)
+block entry(w:u64,old:u64,now:u64)
+  bound:u64 = const() {"value":1073741824}
+  legalw:bool = compare.le(w,bound)
+  legalold:bool = compare.le(old,bound)
+  legalstep:bool = compare.le(now,old)
+  legalpair:bool = bool.and(legalw,legalold)
+  legal:bool = bool.and(legalpair,legalstep)
+  branch legal account(w,old,now) invalid()
+block account(mass:u64,prior:u64,next:u64)
+  unit:u64 = const() {"value":4294967296}
+  half:u64 = const() {"value":536870912}
+  shift:u64 = const() {"value":30}
+  product0:u64 = int.mul.checked(mass,prior)
+  product1:u64 = int.mul.checked(mass,next)
+  a0:u64 = int.add.checked(product0,half)
+  a1:u64 = int.add.checked(product1,half)
+  before:u64 = int.shr.checked(a0,shift)
+  after:u64 = int.shr.checked(a1,shift)
+  arrived:u64 = int.sub.checked(before,after)
+  active:u64 = int.mul.checked(after,unit)
+  result:u64 = int.add.checked(active,arrived)
+  ret(result)
+block invalid()
+  trap bounds
+end

@@ -101,7 +101,7 @@ def start(template, delay):
     return State(z, a, a + RESET, a + 1, a + 1, a.expand(*z.shape, delay), 0)
 
 
-def evolve(fields, drive, mode="dual", state=None, *, dt=DT, delay=2, diagnose=False):
+def evolve(fields, drive, mode="dual", state=None, *, dt=DT, delay=2, diagnose=False, ledger=None):
     if mode not in ("dual", "put", "call", "absorbed", "open", "reset_only", "fresh", "constant"):
         raise ValueError(mode)
     if not dt > 0 or delay < 1 or not drive.shape[1]:
@@ -121,9 +121,16 @@ def evolve(fields, drive, mode="dual", state=None, *, dt=DT, delay=2, diagnose=F
         age = age + clock[..., None]
         values = fields(age, a)
         surv = values[..., 0]
-        j = (w * (prev - surv)).sum(-1)
+        if ledger is None:
+            j = (w * (prev - surv)).sum(-1)
+        else:
+            active, j = ledger(w, prev, surv)
         totals = (w.unsqueeze(-1) * values).sum(-2)
+        if ledger is None:
+            active = totals[..., 0]
         refractory = q.sum(-1) + j
+        if ledger is not None and not torch.all(active + refractory == 1):
+            raise ArithmeticError("integer ledger out of balance")
         c = totals[..., 1] - fields.rest[0]
         p = totals[..., 2] + refractory - fields.rest[1]
         target = 8 * c + 6 * p
@@ -144,7 +151,7 @@ def evolve(fields, drive, mode="dual", state=None, *, dt=DT, delay=2, diagnose=F
             release = q[..., 0]
             q = torch.cat((q[..., 1:], j.unsqueeze(-1)), -1)
         if diagnose:
-            traces.append(torch.stack([totals[..., 0], refractory, j, release, c, p, clock, b], -1))
+            traces.append(torch.stack([active, refractory, j, release, c, p, clock, b], -1))
         dist = RESET - (b * 0.0 if mode == "open" else b)
         z = torch.zeros_like(release).unsqueeze(-1)
         state = State(
