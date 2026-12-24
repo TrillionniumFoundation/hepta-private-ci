@@ -348,3 +348,6 @@ fn snapshot_rejects_invalid_ids_and_actual_frontier_failure() -> TestResult {
     );
     Ok(())
 }
+
+#[path = "authority_lease_scope_tests.rs"]
+mod scope_tests;

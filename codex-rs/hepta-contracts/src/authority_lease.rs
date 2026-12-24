@@ -31,6 +31,12 @@ mod snapshot;
 
 pub use snapshot::AuthorityLeaseSnapshotV1;
 
+#[path = "authority_lease_scope.rs"]
+mod scope;
+
+pub use scope::AuthorityLeaseScopeSnapshotV1;
+pub use scope::AuthorityLeaseScopeV1;
+
 #[cfg(windows)]
 #[path = "authority_lease_windows.rs"]
 mod windows;
