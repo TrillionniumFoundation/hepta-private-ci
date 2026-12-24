@@ -145,18 +145,45 @@ fn main() -> Result<(), Box<dyn Error>> {
         return Ok(());
     }
 
+    if input.cases.len() != 7 {
+        return Err("diagnostic profile requires the original seven payloads".into());
+    }
+    owner.start_count_phase_diagnostics()?;
     let burst_started = Instant::now();
     let mut observed = Vec::new();
-    for case in &input.cases {
-        let payload = case.payload.as_bytes();
-        let context = owner.count_tokens(payload)?;
-        let provider = owner.count_final_request_tokens(payload)?;
-        assert_eq!(context, case.expected_tokens);
-        assert_eq!(provider, case.expected_tokens);
-        observed.push(json!({"payload_sha256": Digest32::of_bytes(payload).to_string(),
-            "payload_bytes": payload.len(), "context_tokens": context, "provider_tokens": provider}));
-    }
+    let burst_result = (|| -> Result<(), Box<dyn Error>> {
+        for case in &input.cases {
+            let payload = case.payload.as_bytes();
+            let context = owner.count_tokens(payload)?;
+            let provider = owner.count_final_request_tokens(payload)?;
+            if context != case.expected_tokens || provider != case.expected_tokens {
+                return Err("diagnostic count differs from the original merge oracle".into());
+            }
+            observed.push(json!({"payload_sha256": Digest32::of_bytes(payload).to_string(),
+                "payload_bytes": payload.len(), "context_tokens": context, "provider_tokens": provider}));
+        }
+        Ok(())
+    })();
     let burst = burst_started.elapsed();
+    if let Err(error) = burst_result {
+        let closed = owner.close();
+        let phases = owner.take_count_phase_diagnostics();
+        // Only on failure, after the unchanged burst has stopped and close was
+        // attempted. The original Python controller retains this stderr prefix.
+        eprintln!(
+            "{}",
+            json!({
+                "schema": "hepta.generation-tokenizer-diagnostic-failure.v1",
+                "passed_functional": false, "count_phase_diagnostic": phases.ok(),
+                "completed_payloads": observed, "checked_close": closed.is_ok(),
+                "close_error": closed.err().map(|value| value.to_string()),
+                "burst_ns": burst.as_nanos(), "error": error.to_string(),
+                "production_model_binding_qualified": false,
+                "actual_memory_consumer_qualified": false
+            })
+        );
+        return Err(error);
+    }
     assert!(owner.count_tokens(b"").is_err());
     assert!(owner.count_tokens(&[0xff]).is_err());
     assert!(owner.count_final_request_tokens(&[0xff]).is_err());
@@ -167,6 +194,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     owner.close()?;
     assert!(owner.assert_ready_for_attempt(&attempt).is_err());
     assert!(owner.count_tokens(b"after explicit close").is_err());
+    let phases = owner.take_count_phase_diagnostics()?;
     println!(
         "{}",
         json!({"schema": "hepta.generation-tokenizer-rust-interoperation.v1",
@@ -174,6 +202,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         "both_trait_count_burst_ns": burst.as_nanos(),
         "both_trait_count_burst_within_one_second": burst < Duration::from_secs(1),
         "same_attempt_and_original_expiry": true, "cases": observed,
+        "count_phase_diagnostic": phases, "diagnostic_profile": true,
         "wrong_attempt_rejected": true, "invalid_payloads_rejected": 3,
         "after_close_rejected": true, "checked_close": true,
         "production_model_binding_qualified": false, "actual_memory_consumer_qualified": false})
