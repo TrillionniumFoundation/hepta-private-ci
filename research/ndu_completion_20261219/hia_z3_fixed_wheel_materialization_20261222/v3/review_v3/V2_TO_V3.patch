@@ -1,0 +1,125 @@
+--- a/source_v1/byte_io.py
++++ b/source_v1/byte_io.py
+@@ -6,7 +6,7 @@
+ import stat
+ import time
+ 
++ROOT = Path("/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v3")
+-ROOT = Path("/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v2")
+ CHUNK = 1024 * 1024
+ 
+ 
+--- a/source_v1/wheel_bytes.py
++++ b/source_v1/wheel_bytes.py
+@@ -8,6 +8,7 @@
+ from pathlib import PurePosixPath
+ import re
+ import stat
++import sys
+ import zipfile
+ 
+ from byte_io import file_pin, guard, mkdir_new, require, write_new
+@@ -150,7 +151,14 @@
+     owner = spec["dist_info"]
+     metadata = message(raw_metadata[owner + "/METADATA"], "Name", "z3-solver")
+     require(metadata.get_all("Version", []) == ["4.15.4.0"], "metadata_version")
++    declared = metadata.get_all("Requires-Dist", [])
++    require(declared == spec["requires_dist"] ==
++            ['importlib-resources ; python_version < "3.9"'], "exact_conditional_requires_dist")
++    marker_runtime = tuple(sys.version_info[:3])
++    require(marker_runtime == (3, 14, 4) and list(marker_runtime) ==
++            spec["marker_python_full_version"], "fixed_dependency_marker_runtime")
++    marker_active = marker_runtime[:2] < (3, 9)
++    require(marker_active is False, "fixed_dependency_marker_inactive")
+-    require(metadata.get_all("Requires-Dist", []) == [], "no_automatic_dependency")
+     wheel_metadata = message(raw_metadata[owner + "/WHEEL"], "Wheel-Version", "1.0")
+     require(sorted(wheel_metadata.get_all("Tag", [])) == sorted(spec["tags"]), "wheel_platform_tags")
+     require(raw_metadata[owner + "/top_level.txt"] == b"z3\n", "top_level")
+@@ -178,6 +186,12 @@
+     guard(deadline)
+     return {"members": copied, "member_count": len(copied), "uncompressed_bytes": total,
+             "archive_entries": 51, "directories": spec["directories"], "directory_count": 7,
++            "requires_dist": declared, "active_requires_dist": [],
++            "dependency_marker": {"expression": 'python_version < "3.9"',
++                                  "python_full_version": list(marker_runtime),
++                                  "python_version": list(marker_runtime[:2]),
++                                  "comparison_version": [3, 9], "active": marker_active,
++                                  "new_dependencies_installed": 0},
+             "metadata_license": metadata.get_all("License", []),
+             "metadata_license_files": metadata.get_all("License-File", []),
+             "standalone_license_members": [],
+--- a/source_v1/materialize.py
++++ b/source_v1/materialize.py
+@@ -17,7 +17,7 @@
+ import traceback
+ import zipfile
+ 
++ROOT = Path("/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v3")
+-ROOT = Path("/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v2")
+ OUT = ROOT / "run_v1"
+ DEADLINE, FINAL = START + 180.0, START + 200.0
+ PYTHON = {"bytes": 7477160, "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"}
+@@ -91,7 +91,7 @@
+ sys.addaudithook(offline_only)
+ 
+ def main():
++    result = {"schema": "ndu.hia.fixed_z3_materialization.result.v3", "passed": False,
+-    result = {"schema": "ndu.hia.fixed_z3_materialization.result.v2", "passed": False,
+               "first_error": None, "secondary_errors": [], "http": [],
+               "wheel_code_executed": False, "imports_z3": False,
+               "system_installation_changed": False, "runtime_probe_executed": False}
+@@ -107,7 +107,7 @@
+         freeze_pin = local_pin(freeze_path, 1024 * 1024)
+         need(freeze_pin["sha256"] == sys.argv[1], "freeze_sha")
+         bindings = json_raw(freeze_path)
++        need(bindings["schema"] == "ndu.hia.fixed_z3_materialization.freeze.v3", "freeze_schema")
+-        need(bindings["schema"] == "ndu.hia.fixed_z3_materialization.freeze.v2", "freeze_schema")
+         need(set(bindings["files"]) == {"source_v1/byte_io.py", "source_v1/wheel_bytes.py",
+              "source_v1/materialize.py", "WHEEL_SPEC.json", "EXPECTED_MEMBERS.json", "PROVENANCE.json",
+              "PARENT_INPUTS.json"}, "exact_seven_sources")
+@@ -128,8 +128,8 @@
+         need(spec["output_root"] == str(OUT) and spec["runtime_site"] == str(OUT / "site"),
+              "fixed_output_paths")
+         retained = json_raw(ROOT / "PARENT_INPUTS.json")
++        need(set(retained["files"]) == {"wheel", "release", "receipt", "failure", "freeze",
++                                       "failure_v2", "freeze_v2"}, "exact_seven_retained_inputs")
+-        need(set(retained["files"]) == {"wheel", "release", "receipt", "failure", "freeze"},
+-             "exact_five_retained_inputs")
+         parent_before = {}
+         for role, row in retained["files"].items():
+             parent_before[role] = file_pin(Path(row["path"]), 32 * 1024 * 1024, DEADLINE)
+@@ -165,6 +165,19 @@
+             need(old_http[index]["url"] == url and
+                  old_http[index]["observed_body_bytes"] == parent_before[role]["bytes"] and
+                  old_http[index]["sha256"] == parent_before[role]["sha256"], "original_get_identity")
++        previous = saved_json("failure_v2")
++        need(previous["passed"] is False and previous["first_error"]["message"] ==
++             "no_automatic_dependency", "previous_metadata_failure_preserved")
++        need(previous["freeze"] == parent_before["freeze_v2"] and
++             previous["source_before"] == previous["source_after"] and
++             previous["parent_before"] == previous["parent_after"] ==
++             {key: parent_before[key] for key in ("wheel", "release", "receipt", "failure", "freeze")},
++             "previous_failure_source_and_parent_identity")
++        need(previous["official_metadata"] == receipt and previous["http"] == [] and
++             previous["new_http_gets"] == previous["new_http_body_bytes"] == 0 and
++             previous["whole_wheel_source"] == retained["files"]["wheel"],
++             "previous_zero_network_official_source")
++        result["retained_previous_failure"] = retained["files"]["failure_v2"]
+         result["retained_original_failure"] = retained["files"]["failure"]
+         result["official_metadata"] = receipt
+         result["whole_wheel_source"] = retained["files"]["wheel"]
+--- a/WHEEL_SPEC.json
++++ b/WHEEL_SPEC.json
+@@ -1,1 +1,1 @@
++{"schema":"ndu.hia.fixed_z3_wheel.v3","project":"z3-solver","version":"4.15.4.0","release_json_url":"https://pypi.org/pypi/z3-solver/4.15.4.0/json","filename":"z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl","wheel_url":"https://files.pythonhosted.org/packages/21/c9/bb51a96af0091324c81b803f16c49f719f9f6ea0b0bb52200f5c97ec4892/z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl","wheel_bytes":29268352,"wheel_sha256":"7e103a6f203f505b8b8b8e5c931cc407c95b61556512d4921c1ddc0b3f41b08e","dist_info":"z3_solver-4.15.4.0.dist-info","archive_members":44,"uncompressed_bytes":68906482,"member_cap":33554432,"metadata_cap":1048576,"tags":["py3-none-manylinux_2_17_x86_64","py3-none-manylinux2014_x86_64"],"requires_dist":["importlib-resources ; python_version < \"3.9\""],"standalone_license_members":[],"license_note":"The retained historical complete archive inventory lists no standalone LICENSE member; preserve all 44 original members, metadata and embedded source notices without fabricating a LICENSE file.","runtime_site":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v3/run_v1/site","output_root":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v3/run_v1","limits":{"materialize_seconds":180,"final_seconds":200,"h_seconds":210,"memory_bytes":536870912,"cpu_percent":100,"start_free_bytes":536870912,"output_bytes":134217728,"network_body_bytes":0,"metadata_gets":0,"wheel_gets":0,"redirects":0,"retries":0,"chunk_bytes":1048576},"archive_entries":51,"directories":{"z3_solver-4.15.4.0.data/":{"create_system":3,"external_attr":1106051088,"flags":0,"compression":0,"bytes":0,"compressed_bytes":0,"crc32":0,"extra_bytes":0,"comment_bytes":0},"z3_solver-4.15.4.0.dist-info/":{"create_system":3,"external_attr":1106051088,"flags":0,"compression":0,"bytes":0,"compressed_bytes":0,"crc32":0,"extra_bytes":0,"comment_bytes":0},"z3/":{"create_system":3,"external_attr":1106051088,"flags":0,"compression":0,"bytes":0,"compressed_bytes":0,"crc32":0,"extra_bytes":0,"comment_bytes":0},"z3_solver-4.15.4.0.data/data/":{"create_system":3,"external_attr":1106051088,"flags":0,"compression":0,"bytes":0,"compressed_bytes":0,"crc32":0,"extra_bytes":0,"comment_bytes":0},"z3_solver-4.15.4.0.data/data/bin/":{"create_system":3,"external_attr":1106051088,"flags":0,"compression":0,"bytes":0,"compressed_bytes":0,"crc32":0,"extra_bytes":0,"comment_bytes":0},"z3/lib/":{"create_system":3,"external_attr":1106051088,"flags":0,"compression":0,"bytes":0,"compressed_bytes":0,"crc32":0,"extra_bytes":0,"comment_bytes":0},"z3/include/":{"create_system":3,"external_attr":1106051088,"flags":0,"compression":0,"bytes":0,"compressed_bytes":0,"crc32":0,"extra_bytes":0,"comment_bytes":0}},"source_mode":"fixed existing parent archive and original successful download receipts; no new network","marker_python_full_version":[3,14,4]}
+-{"schema":"ndu.hia.fixed_z3_wheel.v2","project":"z3-solver","version":"4.15.4.0","release_json_url":"https://pypi.org/pypi/z3-solver/4.15.4.0/json","filename":"z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl","wheel_url":"https://files.pythonhosted.org/packages/21/c9/bb51a96af0091324c81b803f16c49f719f9f6ea0b0bb52200f5c97ec4892/z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl","wheel_bytes":29268352,"wheel_sha256":"7e103a6f203f505b8b8b8e5c931cc407c95b61556512d4921c1ddc0b3f41b08e","dist_info":"z3_solver-4.15.4.0.dist-info","archive_members":44,"uncompressed_bytes":68906482,"member_cap":33554432,"metadata_cap":1048576,"tags":["py3-none-manylinux_2_17_x86_64","py3-none-manylinux2014_x86_64"],"requires_dist":[],"standalone_license_members":[],"license_note":"The retained historical complete archive inventory lists no standalone LICENSE member; preserve all 44 original members, metadata and embedded source notices without fabricating a LICENSE file.","runtime_site":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v2/run_v1/site","output_root":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v2/run_v1","limits":{"materialize_seconds":180,"final_seconds":200,"h_seconds":210,"memory_bytes":536870912,"cpu_percent":100,"start_free_bytes":536870912,"output_bytes":134217728,"network_body_bytes":0,"metadata_gets":0,"wheel_gets":0,"redirects":0,"retries":0,"chunk_bytes":1048576},"archive_entries":51,"directories":{"z3_solver-4.15.4.0.data/":{"create_system":3,"external_attr":1106051088,"flags":0,"compression":0,"bytes":0,"compressed_bytes":0,"crc32":0,"extra_bytes":0,"comment_bytes":0},"z3_solver-4.15.4.0.dist-info/":{"create_system":3,"external_attr":1106051088,"flags":0,"compression":0,"bytes":0,"compressed_bytes":0,"crc32":0,"extra_bytes":0,"comment_bytes":0},"z3/":{"create_system":3,"external_attr":1106051088,"flags":0,"compression":0,"bytes":0,"compressed_bytes":0,"crc32":0,"extra_bytes":0,"comment_bytes":0},"z3_solver-4.15.4.0.data/data/":{"create_system":3,"external_attr":1106051088,"flags":0,"compression":0,"bytes":0,"compressed_bytes":0,"crc32":0,"extra_bytes":0,"comment_bytes":0},"z3_solver-4.15.4.0.data/data/bin/":{"create_system":3,"external_attr":1106051088,"flags":0,"compression":0,"bytes":0,"compressed_bytes":0,"crc32":0,"extra_bytes":0,"comment_bytes":0},"z3/lib/":{"create_system":3,"external_attr":1106051088,"flags":0,"compression":0,"bytes":0,"compressed_bytes":0,"crc32":0,"extra_bytes":0,"comment_bytes":0},"z3/include/":{"create_system":3,"external_attr":1106051088,"flags":0,"compression":0,"bytes":0,"compressed_bytes":0,"crc32":0,"extra_bytes":0,"comment_bytes":0}},"source_mode":"fixed existing parent archive and original successful download receipts; no new network"}
+--- a/PARENT_INPUTS.json
++++ b/PARENT_INPUTS.json
+@@ -1,1 +1,1 @@
++{"schema":"ndu.hia.z3.retained_inputs.v3","files":{"wheel":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v1/run_v1/z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl","pin":{"bytes":29268352,"sha256":"7e103a6f203f505b8b8b8e5c931cc407c95b61556512d4921c1ddc0b3f41b08e"}},"release":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v1/run_v1/PYPI_RELEASE.json","pin":{"bytes":7431,"sha256":"a1bcb584ecfd9ef62b200346a3198ff5f2a4e945ce992182b290c4ec299606c8"}},"receipt":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v1/run_v1/SOURCE_RECEIPT.json","pin":{"bytes":1008,"sha256":"df3fb24a2d0ebbb65d4b4a6b21444ba74a6843a5f7dea8cb24496cfc9492a724"}},"failure":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v1/run_v1/RESULT.json","pin":{"bytes":5094,"sha256":"5785c7297417ae4b177d7bd5a50d553008755edaeb13024c6a64325af39dbb91"}},"freeze":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v1/SOURCE_FREEZE.json","pin":{"bytes":1131,"sha256":"c3eca2a5dbd5e9d7ac7152d79218e2c9603d3f00e3a6cf5bb21ecd267f68e4d6"}},"failure_v2":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v2/run_v1/RESULT.json","pin":{"bytes":5810,"sha256":"0fd37ec660226826bbba6de6a2fed00a1106aa9bd4f20aae91827852e10f1f5e"}},"freeze_v2":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v2/SOURCE_FREEZE.json","pin":{"bytes":1329,"sha256":"f08ab21399066fed8d15ee19fc151c8febd91fb0f7ce5b119eca5dc957a154ae"}}},"original_h_root_report":{"host":"rog","job_id":"1a2a6b948d3-d253-18ed4","request_digest":"fcc9270471d83c2743ccc5b8c59efcd87bc5ba0c4cda0467044bb77a6fdfb7a9","exit_code":1,"output_complete":true,"durable":true,"terminal_confirmed":true,"stdout_bytes":1139,"stderr_bytes":0,"stdout_eof":true,"stderr_eof":true,"source":"Root reported original actual terminal; source script does not invent or query H status"},"v2_h_root_report":{"host":"rog","job_id":"1a2a6c6a494-d253-19095","request_digest":"32647a3a594abacdcf33ff704ce8d327673e5b390db1f2c87531695b70dab428","exit_code":1,"output_complete":true,"durable":true,"terminal_confirmed":true,"stdout_bytes":1118,"stderr_bytes":0,"stdout_eof":true,"stderr_eof":true,"timed_out":false,"cancelled":false,"source":"Root actual terminal report; this source does not query or manufacture an H observation"}}
+-{"schema":"ndu.hia.z3.retained_inputs.v2","files":{"wheel":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v1/run_v1/z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl","pin":{"bytes":29268352,"sha256":"7e103a6f203f505b8b8b8e5c931cc407c95b61556512d4921c1ddc0b3f41b08e"}},"release":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v1/run_v1/PYPI_RELEASE.json","pin":{"bytes":7431,"sha256":"a1bcb584ecfd9ef62b200346a3198ff5f2a4e945ce992182b290c4ec299606c8"}},"receipt":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v1/run_v1/SOURCE_RECEIPT.json","pin":{"bytes":1008,"sha256":"df3fb24a2d0ebbb65d4b4a6b21444ba74a6843a5f7dea8cb24496cfc9492a724"}},"failure":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v1/run_v1/RESULT.json","pin":{"bytes":5094,"sha256":"5785c7297417ae4b177d7bd5a50d553008755edaeb13024c6a64325af39dbb91"}},"freeze":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v1/SOURCE_FREEZE.json","pin":{"bytes":1131,"sha256":"c3eca2a5dbd5e9d7ac7152d79218e2c9603d3f00e3a6cf5bb21ecd267f68e4d6"}}},"original_h_root_report":{"host":"rog","job_id":"1a2a6b948d3-d253-18ed4","request_digest":"fcc9270471d83c2743ccc5b8c59efcd87bc5ba0c4cda0467044bb77a6fdfb7a9","exit_code":1,"output_complete":true,"durable":true,"terminal_confirmed":true,"stdout_bytes":1139,"stderr_bytes":0,"stdout_eof":true,"stderr_eof":true,"source":"Root reported original actual terminal; source script does not invent or query H status"}}
+--- a/PROVENANCE.json
++++ b/PROVENANCE.json
+@@ -1,1 +1,1 @@
++{"schema":"ndu.hia.fixed_z3_source_evidence.v3","parent_source_publication":"f86f94b8856f4dd6a54714cd1f5a2b40a7dc9e83","parent_failure":{"job":"1a2a6b948d3-d253-18ed4","actual_exit_code_root_reported":1,"result":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v1/run_v1/RESULT.json","pin":{"bytes":5094,"sha256":"5785c7297417ae4b177d7bd5a50d553008755edaeb13024c6a64325af39dbb91"}}},"source":"Same exact whole official PyPI wheel and original two successful GETs; offline reuse only","official_receipt":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v1/run_v1/SOURCE_RECEIPT.json","pin":{"bytes":1008,"sha256":"df3fb24a2d0ebbb65d4b4a6b21444ba74a6843a5f7dea8cb24496cfc9492a724"}},"official_json":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v1/run_v1/PYPI_RELEASE.json","pin":{"bytes":7431,"sha256":"a1bcb584ecfd9ef62b200346a3198ff5f2a4e945ce992182b290c4ec299606c8"}},"wheel":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v1/run_v1/z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl","pin":{"bytes":29268352,"sha256":"7e103a6f203f505b8b8b8e5c931cc407c95b61556512d4921c1ddc0b3f41b08e"}},"structure":{"entries":51,"regular_files":44,"explicit_empty_directories":7,"uncompressed_file_bytes":68906482,"central_offset":29264895,"central_bytes":3435,"eocd_offset":29268330,"central_and_eocd_sha256":"ebb5c93c4875df8be69d99f59967af189a3374e2944e1cfa052022a50098e432"},"correction":"v2 incorrectly required no Requires-Dist header. Exact official declaration is importlib-resources ; python_version < \"3.9\". Under fixed 3.14.4 the sole marker is false; preserve the full declaration without downloading/installing a dependency.","new_network_requests":0,"qualification_or_materialization_by_author":false,"old_source_result_unchanged":true,"old_static_review_scope":"The earlier v2 source-only review did not establish actual metadata contents; v2 RuntimeError no_automatic_dependency and all prior records remain unchanged.","v2_source_freeze":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v2/SOURCE_FREEZE.json","pin":{"bytes":1329,"sha256":"f08ab21399066fed8d15ee19fc151c8febd91fb0f7ce5b119eca5dc957a154ae"}},"v2_failure":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v2/run_v1/RESULT.json","pin":{"bytes":5810,"sha256":"0fd37ec660226826bbba6de6a2fed00a1106aa9bd4f20aae91827852e10f1f5e"}},"actual_metadata_files":{"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v2/run_v1/site/z3_solver-4.15.4.0.dist-info/METADATA":{"bytes":602,"sha256":"f71f14e601ac0a1142e70c872cfe192b072eac897fceaf5def8de04b3e710f58"},"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v2/run_v1/site/z3_solver-4.15.4.0.dist-info/WHEEL":{"bytes":144,"sha256":"c8eac809b59374b30f9acd3e9215b07ef69e48ae2ff2420f8fa0cf407873e3a7"},"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v2/run_v1/site/z3_solver-4.15.4.0.dist-info/RECORD":{"bytes":3463,"sha256":"b1146230f044deec0ba24c5628bd3382c5a7ca8755cbff86136f68c44b27d900"},"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v2/run_v1/site/z3_solver-4.15.4.0.dist-info/top_level.txt":{"bytes":3,"sha256":"5e1b3b203b8d9c1fe1424420b5d56a8244880e1a7539eb7e88b035ec0257fafe"}},"previous_zip_correction_retained":true}
+-{"schema":"ndu.hia.fixed_z3_source_evidence.v2","parent_source_publication":"f86f94b8856f4dd6a54714cd1f5a2b40a7dc9e83","parent_failure":{"job":"1a2a6b948d3-d253-18ed4","actual_exit_code_root_reported":1,"result":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v1/run_v1/RESULT.json","pin":{"bytes":5094,"sha256":"5785c7297417ae4b177d7bd5a50d553008755edaeb13024c6a64325af39dbb91"}}},"source":"Same exact whole official PyPI wheel and original two successful GETs; offline reuse only","official_receipt":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v1/run_v1/SOURCE_RECEIPT.json","pin":{"bytes":1008,"sha256":"df3fb24a2d0ebbb65d4b4a6b21444ba74a6843a5f7dea8cb24496cfc9492a724"}},"official_json":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v1/run_v1/PYPI_RELEASE.json","pin":{"bytes":7431,"sha256":"a1bcb584ecfd9ef62b200346a3198ff5f2a4e945ce992182b290c4ec299606c8"}},"wheel":{"path":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v1/run_v1/z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl","pin":{"bytes":29268352,"sha256":"7e103a6f203f505b8b8b8e5c931cc407c95b61556512d4921c1ddc0b3f41b08e"}},"structure":{"entries":51,"regular_files":44,"explicit_empty_directories":7,"uncompressed_file_bytes":68906482,"central_offset":29264895,"central_bytes":3435,"eocd_offset":29268330,"central_and_eocd_sha256":"ebb5c93c4875df8be69d99f59967af189a3374e2944e1cfa052022a50098e432"},"correction":"v1 incorrectly equated the 44 ordinary files in the historical RECORD inventory with all ZIP entries. The actual whole archive includes seven explicit empty directory records. No official file hash mismatch was observed at this failure.","new_network_requests":0,"qualification_or_materialization_by_author":false,"old_source_result_unchanged":true,"old_static_review_scope":"Earlier static no-determined-blocker draft did not establish archive entry structure; retained as historical draft, not an execution PASS."}
