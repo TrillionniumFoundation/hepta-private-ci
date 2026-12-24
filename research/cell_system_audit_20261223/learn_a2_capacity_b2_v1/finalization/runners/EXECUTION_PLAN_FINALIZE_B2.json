@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.research.har.a2-finalization-plan.b2",
+  "status": "FROZEN_NOT_EXECUTION_GO",
+  "product_head": "555b6055d7ff17abf1e503821dd95f9839213511",
+  "product_tree": "ca426884ddc476d3f5e091b69c0751b9f1121537",
+  "source_manifest_sha256": "636b7b3f36ac77abe2d48b1f4a29308dc2fdca12fc874599d8e87b68301089f1",
+  "original_runner_manifest_sha256": "07b74ecfc565e6d367817468ada0062f66ed80aa330e78f7273b113418612687",
+  "original_common_sha256": "12b8672f23d46ec48ae1eb5bc63ef5cd7ae09960cbaa1a44127662e4bf83376d",
+  "checkout": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-owner-20261223-v1",
+  "shared_target": "/home/alex/work/cell-fcf2-canary-target-20261223",
+  "evidence": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1",
+  "qualification": {
+    "job_id": "1a2a6328db9-d253-17ed4",
+    "wrapper_sha256": "209a37ed854ced8104afdd9b0ad2a549c7fe825d98efe05c9d7f105ea6f9b5ce",
+    "observed_sha256": "e4c7a05022525946eebbd0f1b7a8f13deacfdc2f18cde64b984ada8e16c08bb2",
+    "actual_child_attempts": 6,
+    "actual_reader_calls": 17,
+    "not_reexecuted": true
+  },
+  "stages": [
+    {
+      "stage": "fix",
+      "host": "pocket4",
+      "executable": "/usr/bin/python3",
+      "args": [
+        "-B",
+        "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-finalizers-20261223-v1/finalize_b2.py",
+        "fix",
+        "--go-sha256",
+        "ACTUAL_ROOT_FIX_GO_SHA256_ONLY"
+      ],
+      "cwd": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-finalizers-20261223-v1",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONOPTIMIZE": "0"
+      },
+      "idempotency_key": "cell-fcf2-a2-b2-finalize-fix-20261223-v1",
+      "timeout_seconds": 1200,
+      "memory_max_bytes": 4294967296,
+      "cpu_quota_percent": 200,
+      "nice": 5,
+      "actual_inner_command": [
+        "/home/alex/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-agentd",
+        "--example",
+        "learn_r1_a2"
+      ],
+      "execution_authorized": false
+    },
+    {
+      "stage": "fmt",
+      "host": "pocket4",
+      "executable": "/usr/bin/python3",
+      "args": [
+        "-B",
+        "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-finalizers-20261223-v1/finalize_b2.py",
+        "fmt",
+        "--go-sha256",
+        "ACTUAL_ROOT_FMT_GO_SHA256_ONLY"
+      ],
+      "cwd": "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-finalizers-20261223-v1",
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONOPTIMIZE": "0"
+      },
+      "idempotency_key": "cell-fcf2-a2-b2-finalize-fmt-20261223-v1",
+      "timeout_seconds": 1200,
+      "memory_max_bytes": 4294967296,
+      "cpu_quota_percent": 200,
+      "nice": 5,
+      "actual_inner_command": [
+        "/home/alex/.cargo/bin/just",
+        "fmt"
+      ],
+      "execution_authorized": false
+    }
+  ],
+  "original_environment_retained": true,
+  "new_cargo_builds_or_tests_or_reader_or_native": 0,
+  "scope_candidate_files": 18,
+  "protected_product_references": 58,
+  "production_or_lock_modifications_permitted": false,
+  "unexpected_scope_change": "retain all POST_FIX dirty bytes and logs; stop; root must approve exact baseline restoration before fmt",
+  "after_fix_no_tests_or_rebuilds": true,
+  "final_formatted_sources_require_static_review": true,
+  "qualified_binary_stays_original_tested_elf": true,
+  "engineering_cost_recorded_separately": true
+}

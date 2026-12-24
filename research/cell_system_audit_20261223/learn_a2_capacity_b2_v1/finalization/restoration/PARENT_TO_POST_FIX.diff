@@ -1,0 +1,31 @@
+--- PARENT_555B/codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs
++++ POST_FIX/codex-rs/hepta-agentd/src/compaction_checkpoint_host.rs
+@@ -137,7 +137,7 @@
+             let timing = self
+                 .timing
+                 .lock()
+-                .unwrap_or_else(|error| error.into_inner());
++                .unwrap_or_else(std::sync::PoisonError::into_inner);
+             timing.0.clone()
+         };
+         summarize_timings(samples)
+@@ -165,7 +165,7 @@
+         let end_to_end = started.elapsed();
+         self.timing
+             .lock()
+-            .unwrap_or_else(|error| error.into_inner())
++            .unwrap_or_else(std::sync::PoisonError::into_inner)
+             .record(TimingSample {
+                 queue_wait: queue_wait.unwrap_or(end_to_end),
+                 end_to_end,
+--- PARENT_555B/codex-rs/hepta-agentd/src/objective_runtime.rs
++++ POST_FIX/codex-rs/hepta-agentd/src/objective_runtime.rs
+@@ -644,8 +644,6 @@
+     invalid(&format!("objective run-start journal: {error}"))
+ }
+ 
+-#[cfg(test)]
+-pub(crate) use tests::record as test_run_start_record;
+ 
+ #[cfg(test)]
+ #[path = "objective_runtime_tests.rs"]
