@@ -1,0 +1,81 @@
+--- v1/source/control_common.py
++++ v2/source/control_common.py
+@@ -8,16 +8,16 @@
+ import sys
+ import time
+ import traceback
+-BASE = Path("/home/qian-qi/.cache/ndu-native-state-reduced-profile-controller-282018167c22-v1")
++BASE = Path("/home/qian-qi/.cache/ndu-native-state-reduced-profile-controller-282018167c22-v2")
+ ADMISSION = Path("/home/qian-qi/.cache/ndu-native-offline-admission-supervisor-282018167c22-v6")
+ ADMISSION_SHA = "a567d51fd6c3cf83b20b4650a2a4e2b5f9abeb1da7f4c5daccc61abca8ee550b"
+-ROOT = Path("/home/qian-qi/.cache/ndu-native-state-reduced-profile-282018167c22-v1/execution_v1")
++ROOT = Path("/home/qian-qi/.cache/ndu-native-state-reduced-profile-282018167c22-v2/execution_v1")
+ OWN = ROOT/"stages"
+ META = ADMISSION/"execution_v1"
+ OLD_CORE = META/"build_readback_v4/readback_core/RESULT.json"
+ OLD_CONTROLLER_SHA = "afbbb1d7eb0ecc78f4879d45649d114a1dae7f0e2b32d1453346d4989bdabeca"
+-PROFILE = Path("/home/qian-qi/.cache/ndu-native-state-reduced-profile-282018167c22-v1/revision_02")
+-PROFILE_SHA = "b36fbc4d1b679053fb2e43bb51e3472a0dc31981010f841ecc7f8c104a39a74e"
++PROFILE = Path("/home/qian-qi/.cache/ndu-native-state-reduced-profile-282018167c22-v1/revision_03")
++PROFILE_SHA = "54582f3640f2fbe63105b975a7964a11d0854c3171bff6e1d25820cbab407ca8"
+ BUDGETS = {"prepare_owned":(80,90,536870912,100,0,0),
+  "build_state_id":(890,900,4294967296,200,885,2),
+  "readback_state_id":(90,120,536870912,100,10,1)}
+--- v1/source/profile_sources.py
++++ v2/source/profile_sources.py
+@@ -9,6 +9,8 @@
+ FIXED = {"CARGO_PROFILE_DEV_DEBUG":"0", "CARGO_PROFILE_DEV_INCREMENTAL":"false",
+          "CARGO_INCREMENTAL":"0"}
+ FROZEN_FLAG_OVERRIDES = {"RUSTFLAGS":"", "CARGO_ENCODED_RUSTFLAGS":""}
++FROZEN_WORKSPACE_TARGET_CONFIG = {"bytes":634,
++    "sha256":"b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80"}
+ MAX_CONFIG_FILES = 64
+ MAX_CONFIG_BYTES = 1048576
+ MAX_ENV_BYTES = 65536
+@@ -129,7 +131,14 @@
+                     if not isinstance(value,dict):raise ValueError("CONFIG_TARGET_SUBTABLE")
+                     if "rustflags" in value:flags[target]=repr(value["rustflags"])
+                 entry["target_rustflags_repr"]=flags
+-                if flags:problems.append("UNFROZEN_TARGET_RUSTFLAGS:"+str(path))
++                if flags:
++                    recognized=(path==cwd/".cargo/config.toml"
++                        and entry["identity"]==FROZEN_WORKSPACE_TARGET_CONFIG
++                        and all(profile_env.get(k)==v for k,v in FROZEN_FLAG_OVERRIDES.items()))
++                    if recognized:
++                        entry["frozen_target_config"]="native_windows_stack_flags_exact_v1"
++                    else:
++                        problems.append("UNFROZEN_TARGET_RUSTFLAGS:"+str(path))
+         except Exception as error:
+             entry.update(state="failed",error={"type":type(error).__name__,"message":str(error)})
+             problems.append("CONFIG_SOURCE_UNRESOLVED:"+str(path))
+@@ -137,7 +146,7 @@
+                 break
+     if time.monotonic()>=deadline:
+         problems.append("PROGRAM_DEADLINE")
+-    return {"schema":"hepta.native-state.profile-snapshot.private.v2",
++    return {"schema":"hepta.native-state.profile-snapshot.private.v3",
+             "admitted":not problems,"environment_complete":True,"problems":problems,
+             "parent_profile_environment":parent,
+             "parent_origin":"Inherited process environment; upstream shell/file origin is unknown.",
+@@ -149,18 +158,18 @@
+             "cwd":str(cwd),"manifest":str(root_manifest),"cargo_home":str(cargo_home),
+             "argv":list(argv),"config_candidates":entries,"bytes_read":total_bytes,
+             "wall_seconds":time.monotonic()-started,
+-            "source_scope":"Both config spellings recorded conservatively; nonempty profile tables and any build/target rustflags or relevant env injections rejected. Includes unresolved, never silently omitted.",
++            "source_scope":"Both config spellings recorded conservatively. Only the exact frozen cwd/.cargo/config.toml Windows flags file is recognized with the existing empty compiler-flag overrides; other target/build flags, nonempty profile tables, relevant env injections and includes remain rejected.",
+             "effective_codegen_units_observed":False}
+ 
+ def public_projection(snapshot):
+     """Raw inherited strings and parsed private config values do not enter publication."""
+-    return {"schema":"hepta.native-state.profile-snapshot.public.v2",
++    return {"schema":"hepta.native-state.profile-snapshot.public.v3",
+             "admitted":snapshot["admitted"],"environment_complete":snapshot["environment_complete"],
+             "fixed_environment":dict(FIXED),
+             "fixed_compiler_flag_environment":dict(FROZEN_FLAG_OVERRIDES),
+             "profile_environment_keys":sorted(snapshot.get("effective_profile_environment",{})),
+             "config_candidates":[{k:v for k,v in entry.items()
+-                                  if k in ("kind","path","state","identity")}
++                                  if k in ("kind","path","state","identity","frozen_target_config")}
+                                  for entry in snapshot.get("config_candidates",[])],
+             "rejection_count":len(snapshot["problems"]),
+             "upstream_environment_origins_known":False,
