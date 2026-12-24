@@ -143,3 +143,6 @@ fn issuer_commits_one_exact_record_without_renewing_or_hiding_a_write() -> TestR
     assert_eq!(owner.registry.frontier()?, committed);
     Ok(())
 }
+
+#[path = "generation_memory_authority_read_tests.rs"]
+mod read_tests;

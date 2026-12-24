@@ -38,6 +38,7 @@ mod generation_memory_adapter;
 mod generation_memory_authority;
 pub use generation_memory_adapter::AgentdGenerationMemoryAdaptersV1;
 pub use generation_memory_adapter::AgentdGenerationMemoryMaterialOwnerV1;
+pub use generation_memory_authority::AgentdAuthorityAdmissionSessionV1;
 pub use generation_memory_authority::issue_context_admission_record_v1;
 mod hcsn_pen_model;
 mod intelligence_ingress;
