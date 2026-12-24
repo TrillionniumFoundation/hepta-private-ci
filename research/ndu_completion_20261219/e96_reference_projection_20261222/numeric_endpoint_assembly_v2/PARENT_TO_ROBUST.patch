@@ -1,0 +1,303 @@
+--- parent/assemble_mixed96.py
++++ new/assemble_robust96.py
+@@ -42,7 +42,7 @@
+     a=p.parse_args();cpu=time.process_time_ns()
+     need(__debug__ and sys.flags.isolated==sys.flags.no_site==1 and sys.flags.dont_write_bytecode==1,
+          "isolated_source_only_assembly")
++    need(Path(__file__).resolve(strict=True)==a.review_root/"assemble_robust96.py","fixed_assembly_entry")
+-    need(Path(__file__).resolve(strict=True)==a.review_root/"assemble_mixed96.py","fixed_assembly_entry")
+     manifest_raw,manifest_pin=read(a.review_root/"SOURCE_MANIFEST.json")
+     need(manifest_pin["sha256"]==a.manifest_sha256 and len(manifest_raw)<=65536,"published_review_manifest")
+     review=raw_json(manifest_raw);source={}
+@@ -50,7 +50,7 @@
+         safe_name(name);source[name]=read(a.review_root/name,pin)[0]
+     need(len(source)<=32 and sum(len(v) for v in source.values())<=512<<10,"small_review_bundle")
+     mapping=raw_json(source["MATERIALIZATION_MAP.json"])
++    need(mapping["schema"]=="hepta.e96.robust-endpoint.materialization-map.v1"
+-    need(mapping["schema"]=="hepta.e96.endpoint.materialization-map.v1"
+          and mapping["limits"]["read_attempts"]==prior.MAX_READS==768
+          and mapping["limits"]["read_reserved_bytes"]==prior.MAX_IO==32<<20
+          and mapping["limits"]["assembly_total_write_bytes"]==prior.MAX_OUTPUT==8<<20,
+@@ -60,7 +60,8 @@
+          and not owned.exists() and not owned.is_symlink(),"new_owned_runtime_root")
+     outputs=[loc[n] for n in ("metadata_output","metadata_cache","science_prelaunch_output","science_prelaunch_cache")]
+     outputs+=list(loc["science"].values())
++    outputs+=[loc[n] for n in ("state_qualification_output","state_qualification_cache")]
++    need(len(outputs)==len(set(outputs))==9 and all(Path(v).parent==owned for v in outputs),
+-    need(len(outputs)==len(set(outputs))==7 and all(Path(v).parent==owned for v in outputs),
+          "fixed_separate_stage_locations")
+     files={}
+     for destination,pin in mapping["external"].items():
+@@ -69,22 +70,22 @@
+         safe_name(destination);need(destination not in files,"unique_local_destination")
+         files[destination]=source[name]
+     inputs=raw_json(files[mapping["data_plan_file"]])
++    need(inputs["schema"]=="hepta.e96.robust-word.endpoint-inputs.v1"
++         and mapping["data_count"]==len(inputs["data"])==70
++         and inputs["one_pass_bytes"]==sum(v["bytes"] for v in inputs["data"].values())
++             ==mapping["data_bytes"]==14510200 and mapping["materialized_data_files"]==0,
++         "seventy_exact_external_documents_not_copied_or_consumed_by_assembly")
++    need(all(Path(v["path"]).is_absolute() and not Path(v["path"]).is_relative_to(owned)
++             for v in inputs["data"].values()),"external_read_only_word_evidence")
+-    need(inputs["logical_files"]==mapping["data_count"]==len(inputs["data"])==104
+-         and inputs["one_pass_bytes"]==mapping["data_bytes"]==6116642,"fixed_existing_104_data_members")
+-    for pin in inputs["data"].values():
+-        name=pin["relative"];safe_name(name)
+-        need(name not in files and name.startswith(("fixed_directions/","fixed_references/",
+-             "fixed_sparse/","fixed_E96/","fixed_mixed/")),"unique_fixed_data_destination")
+-        files[name]=read(Path(pin["path"]),pin)[0]
+     packet,packet_pin=read(a.prerequisites)
+     need(packet_pin["sha256"]==a.prerequisites_sha256 and len(packet)<=65536,
+          "actual_small_prerequisite_packet")
+     files["ACTUAL_PREREQUISITES.json"]=packet
+     files["E96_REVIEW_SOURCE.json"]=manifest_raw
+     local={n:identity(v) for n,v in files.items()}
++    need(len(files)==mapping["expected_assembled_files"]==108
+-    need(len(files)==mapping["expected_assembled_files"]==209
+          and sum(len(v) for v in files.values())<=mapping["limits"]["frozen_payload_bytes"]==7<<20,
++         "explicit_bounded_source_payload_without_old_candidate_data")
+-         "explicit_7MiB_frozen_payload_instead_of_old_4MiB_half_gate")
+     def doc(path,pin):
+         if path.is_relative_to(target):
+             raw=files[str(path.relative_to(target))]
+@@ -125,10 +126,11 @@
+     for name,pin in current.items():read(target/name,pin)
+     again=module.check(target,raw_json(packet),local,doc,raw_json(files["PREREQUISITE_POLICY.json"]))
+     need(qualified==again,"external_qualification_records_unchanged")
++    report=dict(schema="hepta.e96.robust-endpoint-assembly-result.v1",passed=True,source_plan=plan_pin,
+-    report=dict(schema="hepta.e96.endpoint-assembly-result.v1",passed=True,source_plan=plan_pin,
+         assembled_files=len(current),assembled_bytes=sum(v["bytes"] for v in current.values()),
+         post_metadata_expected_files=len(current)+2,source_files=current,
+         external_qualification_records=qualified,mechanical_compatibility=mechanical,
++        external_word_documents_not_copied=70,same_source_state_qualification_pending=True,
+         read_records=list(prior.reads),reserved_read_bytes_before_RESULT=prior.read_reserved,
+         actual_read_bytes_before_RESULT=sum(v.get("read_bytes",0) for v in prior.reads),
+         written_bytes_before_RESULT=sum(prior.written.values()),
+--- parent/e96_prerequisites.py
++++ new/e96_prerequisites.py
+@@ -1,4 +1,4 @@
++"""Fixed prior qualification, actual robust words, and same-source finite state joins."""
+-"""Finite prerequisite joins for reused modules and mixed word math; no science import."""
+ from pathlib import Path
+ 
+ def need(ok,name):
+@@ -14,8 +14,8 @@
+     return value
+ 
+ def check(root,request,local,read,policy):
++    need(request["schema"]=="hepta.e96.robust-endpoint.actual-prerequisites.v1"
++         and set(request["stages"])=={"baseline115","mixed20","word12"},"three_completed_qualification_stages")
+-    need(request["schema"]=="hepta.e96.endpoint.actual-prerequisites.v1"
+-         and set(request["stages"])=={"baseline115","mixed20"},"two_existing_qualification_stages")
+     found={}
+     for label in ("baseline115","mixed20"):
+         row=request["stages"][label];spec=policy["stages"][label]
+@@ -67,25 +67,94 @@
+             for destination,origin in policy["mixed_math_targets"].items():
+                 need(local[destination]==result["source_before"][origin],
+                      "same_actually_qualified_math_bytes:"+destination)
++    row=request["stages"]["word12"];spec=policy["stages"]["word12"]
++    need(row["source_manifest"]==spec["source_manifest"]
++         and row["result"]["path"]==spec["result_path"],"fixed_robust_word_qualification_origin")
++    source,pin=read(Path(spec["source_manifest"]["path"]),spec["source_manifest"])
++    result,observed=read(Path(row["result"]["path"]),row["result"])
++    finite=result["study"]
++    need(result["schema"]=="hepta.robust-vertex.word-direct-result.v1"
++         and result["stage"]=="qualification" and result["passed"] is True
++         and result["failure"] is None and result["source_manifest"]==pin
++         and all(result[k]==v for k,v in policy["word_program_manifests"].items())
++         and result["source_before_after_equal"] is result["runtime_before_after_equal"] is True
++         and result["progress"]["cleanup_failures"]==result["output"]["errors"]==[]
++         and finite["schema"]=="hepta.robust-vertex.word-qualification.v1"
++         and finite["passed"] is True and finite["expected_outcomes"]==12
++         and [v["name"] for v in finite["outcomes"]]==policy["word_case_names"]
++         and all(v["passed"] is True for v in finite["outcomes"])
++         and finite["expected_APIs"]==19 and finite["complete_full_row_forms"]==3
++         and finite["complete_full_row_checks"]==3 and finite["expected_API_rejections"]==4
++         and finite["word_primitives"]==5 and finite["matrix_preparations"]==4
++         and all(type(result[k]) is int and result[k]==0 for k in
++                 ("new_model_calls","new_AD_calls","new_LP_calls","formed_parameter_candidates")),
++         "complete_twelve_robust_word_boundaries")
++    word_H=terminal(row["actual_H"])
++    found["word12"]=dict(source_manifest=pin,result=observed,actual_H=word_H)
++    word=policy["actual_words"];public=terminal(request["actual_words_H"])
++    need(public==word["H"],"fixed_actual_robust_word_terminal")
++    stage,pin=read(Path(word["result"]["path"]),word["result"])
++    manifest,manifest_pin=read(Path(word["manifest"]["path"]),word["manifest"])
++    need(stage["schema"]=="hepta.robust-vertex.word-direct-result.v1" and stage["stage"]=="actual"
++         and stage["passed"] is True and stage["failure"] is None
++         and all(stage[k]==v for k,v in policy["word_program_manifests"].items())
++         and stage["source_before_after_equal"] is stage["runtime_before_after_equal"] is True
++         and stage["progress"]["cleanup_failures"]==stage["output"]["errors"]==[]
++         and stage["qualification"]==dict(result=observed,H=word_H)
++         and manifest["schema"]=="hepta.robust-vertex.word-files.v1"
++         and len(manifest["files"])==62 and manifest["files"]["RESULT.json"]==pin
++         and stage["study"]["passed"] is stage["study"]["all_three_witnesses_admitted"] is True
++         and stage["study"]["completed_forms"]==stage["study"]["completed_independent_word_checks"]==24
++         and len(stage["progress"]["api_calls"])==54
++         and all(v["attempted"] is v["returned"] is v["saved"] is True
++                 for v in stage["progress"]["api_calls"])
++         and all(type(stage[k]) is int and stage[k]==0 for k in
++                 ("new_model_calls","new_AD_calls","new_LP_calls")),
++         "actual_word_stage_complete_not_physical_endpoint")
++    found["actual_words"]=dict(actual_H=public,result=pin,manifest=manifest_pin,
++        qualified_slots=stage["study"]["qualified_slots"],all_slots_qualified=stage["study"]["all_slots_qualified"],
++        full_63_file_and_24_slot_admission="Each child and parent independently in e96_endpoint_inputs.")
+-    word=policy["mixed24"]
+-    word_H=H(request["actual_mixed24_H"])
+-    need(word_H["job_id"]==word["job_id"] and word_H["request_digest"]==word["request_digest"]
+-         and local[word["result_relative"]]==word["result_pin"]
+-         and local[word["manifest_relative"]]==word["manifest_pin"],"separate_actual_24_word_H_and_pins")
+-    stage,pin=read(root/word["result_relative"],word["result_pin"])
+-    worker=stage["worker"]
+-    need(stage["schema"]=="hepta.e96.mixed96.saved-stage.v1" and stage["passed"] is True
+-         and stage["failure"] is None and not stage["cleanup_failures"]
+-         and stage["source_before"]==stage["source_after"] and stage["runtime_before"]==stage["runtime_after"]
+-         and {k:stage["source_manifest"][k] for k in ("bytes","sha256")}==word["source_manifest_pin"]
+-         and worker["passed"] is worker["all_slots_qualified"] is True
+-         and worker["failure"] is None and not worker["cleanup_failures"]
+-         and worker["form_attempts"]==worker["form_returns"]==worker["verify_attempts"]==worker["verify_returns"]==24,
+-         "complete_actual_24_words_not_new_endpoint")
+-    found["mixed24"]=dict(actual_H=word_H,result=pin,all24_qualified=True)
+     need(set(policy["baseline_reused_targets"]).isdisjoint(policy["not_covered_by_baseline115"]),
+          "honest_qualified_source_scope")
+     return dict(stages=found,baseline_reused_targets=policy["baseline_reused_targets"],
+         mixed_math_targets=policy["mixed_math_targets"],
+         not_covered_by_baseline115=policy["not_covered_by_baseline115"],
+         qualification_does_not_establish_new_endpoint_success=True,new_scientific_calls=0)
++
++
++def terminal(value):
++    need(type(value) is dict and set(value)=={"job_id","request_digest","exit_code",
++        "complete","durable","terminal_confirmed","stdout_eof","stderr_eof"},
++        "exact_actual_H_projection")
++    need(type(value["exit_code"]) is int and value["exit_code"]==0
++         and all(value[k] is True for k in ("complete","durable","terminal_confirmed","stdout_eof","stderr_eof"))
++         and type(value["job_id"]) is str and 1<=len(value["job_id"])<=64
++         and type(value["request_digest"]) is str and len(value["request_digest"])==64
++         and all(c in "0123456789abcdef" for c in value["request_digest"]),
++         "complete_actual_H_not_future_RESULT_boolean")
++    return value
++
++
++def state_check(root,frozen,source_pin,receipt,read,policy):
++    row=receipt["state_qualification"]
++    need(type(row) is dict and set(row)=={"result","H"}
++         and row["result"]["path"]==str(Path(frozen["locations"]["state_qualification_output"])/"RESULT.json")
++         and 0<row["result"]["bytes"]<=1<<20,"fixed_separate_state_qualification_result")
++    public=terminal(row["H"])
++    result,pin=read(Path(row["result"]["path"]),row["result"])
++    need(result["schema"]=="hepta.e96.robust-endpoint.state-boundary-result.v1"
++         and result["passed"] is True and result["failure"] is None
++         and result["source_manifest_sha256"]==source_pin["sha256"]
++         and result["source_files"]==frozen["files"]
++         and result["runtime_identity"]==policy["state_runtime"]
++         and result["expected_names"]==policy["state_case_names"]
++         and [v["name"] for v in result["cases"]]==policy["state_case_names"]
++         and len(result["cases"])==10 and all(v["passed"] is True for v in result["cases"])
++         and result["synthetic_scalars_words_and_states_only"] is True
++         and result["fixture_statistics_are_not_actual_model_NPZ_or_dense_work"] is True
++         and result["physical_acceptance_proved"] is False
++         and all(type(result[k]) is int and result[k]==0 for k in
++            ("model_calls","reverse_API_calls","LP_solves","NPZ_decodes","original_inputs_read",
++             "real_endpoint_calls","exp_log_calls")),"actual_ten_state_cases_same_physical_source")
++    return dict(result=pin,actual_H=public,case_names=policy["state_case_names"],
++        physical_acceptance_proved=False,synthetic_fixture_work_is_not_physical_work=True)
+--- parent/gate.py
++++ new/gate.py
+@@ -58,24 +58,8 @@
+     extra = runtime_extra.check(json.loads((root / "execution/RUNTIME_EXTRA.json").read_bytes()), root, science_loaded)
+     bindings = json.loads((root / "SOURCE_BINDINGS.json").read_bytes())
+     prior = upstream(root, bindings, phase)
++    directions=dict(word_inputs=identity(root/"execution/ROBUST_WORD_INPUTS.json"),
++                    word_stage_inputs=identity(root/"execution/WORD_STAGE_INPUTS.json"))
+-    if "strict_contract" not in sys.modules:
+-        strict=load("strict_contract",root/"source/strict_contract.py")
+-    else:
+-        strict=sys.modules["strict_contract"]
+-        need(Path(strict.__file__).resolve(strict=True)==root/"source/strict_contract.py",
+-             "fixed_strict_contract_module")
+-    index=json.loads((root/"fixed_directions/INDEX.json").read_bytes())
+-    strict.index_check(index)
+-    need(f["plan"]["science"]["legacy_direction_admission"]==strict.ADMISSION_PLAN,
+-         "exact_separate_direction_read_and_fraction_caps")
+-    directions={}
+-    for name,pin in index["files"].items():
+-        observed=identity(root/name)
+-        need(observed==pin,"saved_strict_direction_source_unchanged")
+-        directions[name]=observed
+-    receipt=json.loads((root/"fixed_directions/PUBLICATION.json").read_bytes())
+-    parent=json.loads((root/"fixed_directions/PARENT_RESULT.json").read_bytes())
+-    strict.publication_check(receipt,parent,index)
+     policy=json.loads((root/"PREREQUISITE_POLICY.json").read_bytes())
+     request=json.loads((root/"ACTUAL_PREREQUISITES.json").read_bytes())
+     if "e96_prerequisites" not in sys.modules:
+@@ -92,5 +76,9 @@
+         need(len(raw)==before["bytes"] and identity(path)==before,"same_complete_prerequisite_bytes")
+         return json.loads(raw),before
+     qualified=prerequisite.check(root,request,source["files"],read_json,policy)
++    publication_document,unused=read_json(receipt,source["receipt"])
++    state_qualification=prerequisite.state_check(root,f,source["files"]["SOURCE_FREEZE.json"],
++        publication_document,read_json,policy)
+     return dict(source=source, runtime=runtime, extra=extra, previous=prior,
++                directions=directions, qualified_components=qualified,
++                state_qualification=state_qualification, phase=phase), bindings, f
+-                directions=directions, qualified_components=qualified, phase=phase), bindings, f
+--- parent/contract.py
++++ new/contract.py
+@@ -4,15 +4,15 @@
+ from bootstrap import need
+ 
+ ENTRY={"science":"e96_backtrack_prototype"}
++WORD_ADMISSION=json.loads("{\"schema\":\"hepta.e96.robust-word.endpoint-admission-plan.v1\",\"saved_documents\":70,\"full_input_passes\":2,\"maximum_one_pass_bytes\":15728640,\"expected_IO_calls\":144,\"IO_call_cap\":256,\"IO_byte_cap\":33554432,\"document_cap\":8388608,\"word_API_document_cap\":1048576,\"actual_word_forms_consumed\":24,\"independent_word_checks_consumed\":24,\"new_slot_formations\":0,\"new_word_verifications\":0,\"new_NPZ_reads\":0,\"new_model_calls\":0,\"new_AD_calls\":0,\"new_LP_calls\":0,\"new_exp_log_calls\":0,\"qualified_slots_are_not_assumed\":true,\"original_five_endpoint_gates_unchanged\":true}")
+-MIXED_ADMISSION=json.loads("{\"schema\":\"hepta.e96.endpoint.admission-plan.v1\",\"saved_documents\":104,\"saved_document_bytes\":6116642,\"full_input_passes\":2,\"expected_IO_calls\":210,\"IO_call_cap\":256,\"IO_byte_cap\":33554432,\"document_cap\":1048576,\"original_proof_instances\":30,\"original_proof_fraction_checks_per_instance\":20000,\"mixed_word_verifier_calls\":24,\"mixed_fraction_checks_per_call\":50000,\"mixed_registered_operations_per_call\":200000,\"mixed_returned_bit_cap\":32768,\"new_slot_formations\":0,\"new_NPZ_reads\":0,\"new_model_calls\":0,\"new_AD_calls\":0,\"new_LP_calls\":0,\"original_sparse_constructor_and_checker_reexecuted\":false,\"original_24_and_mixed_24_all_qualified_required\":true}")
+ 
+ 
+ def plans(root):
+     science=json.loads((root/"WORK_PLAN.proposed.json").read_bytes())
++    need(science["schema"]=="hepta.e96.robust-vertex-finite-backtrack-work.v1"
+-    need(science["schema"]=="hepta.e96.finite-backtrack-work.v1"
+          and science["seeds"]==[7103,8207,9301] and science["inputs_per_seed"]==512
+          and science["steps_k"]==list(range(8)) and science["maximum_complete_trials"]==24
++         and science["profile"]=="saved_numeric_robust_vertex_words"
+-         and science["profile"]=="saved_strict64_plus_exact_sparse32"
+          and science["old_cost_increasing_reference_mixing"] is False
+          and science["observed"] is None and len(science["acceptance_per_seed"])==5
+          and science["skip_after_first_accept"]=="not_run_after_first_accept"
+@@ -21,15 +21,16 @@
+              skipped_CE_value=None,skipped_CE_status="not_evaluated",physical_baseline_cache=True,
+              staged_payload_bytes_per_trial=13107200)
+          and science["historical_comparison"]==dict(applicable=False,
++             reason="New full96 robust-reference candidates are not the original16 staged or mixed96 candidates.",historical_model_trace_reads=0)
++         and science["fixed_robust_words"]==json.loads("{\"radius\":\"1/16\",\"new_bias_width\":32,\"old_bias_width\":64,\"epsilon\":[1,512],\"eta\":5,\"box_norm\":\"infinity\",\"actual_word_H\":{\"job_id\":\"1a2a91aa0ef-d253-1ea90\",\"request_digest\":\"f1a09c3d94b9f0f18d45d6113dd2039937e481bca8d9d16e87153d2c683b7af3\",\"exit_code\":0,\"complete\":true,\"durable\":true,\"terminal_confirmed\":true,\"stdout_eof\":true,\"stderr_eof\":true},\"actual_result\":{\"bytes\":934735,\"sha256\":\"aaf45e84c00e8287333b959f067754fff0688ca18357af2474a089db15e6714d\"},\"actual_manifest\":{\"bytes\":7124,\"sha256\":\"dec1cace4d65e0eb396a04580719154d207fa32d8aa7e13a30f00735f9970ac3\"},\"qualified_slots_are_consumed_without_assumption\":true,\"USPS_used_for_selection\":false,\"actual_result_publication\":\"f6fbcdaa5eb55f224655e583f8461feea1ddafe9\"}")
++         and science["direction_admission"]==WORD_ADMISSION
+-             reason="New two-block candidates are not the original16 staged candidates.",historical_model_trace_reads=0)
+-         and science["fixed_mixed_words"]==dict(radius="1/16",new_block_radius="1/16",
+-             new_bias_width=32,old_bias_width=64,
+-             actual_candidate_stage="ddc5e121e7fc4487d1df76fde71e33c29566f29b",
+-             all24_qualified=True,USPS_used_for_selection=False)
+-         and science["direction_admission"]==MIXED_ADMISSION
+          and science["upstream_reverse_API_calls"]==9216
+          and science["upstream_reverse_stages"]==dict(original_64_reference=4608,E96_reference=4608),
+          "fixed_hard_MAC_S3_plan")
++    need(science["started_seed_policy"]==json.loads("{\"minimum\":0,\"maximum\":3,\"cache_origin_only_after_first_completed_trial\":true,\"unstarted_seeds_have_no_origin_or_forward_fee\":true}")
++         and science["finite_state_qualification"]==json.loads("{\"cases\":10,\"required_on_same_SOURCE_FREEZE\":true,\"actual_result_and_H\":\"External normal-publication receipt, consumed by gate.snapshot before physical prelaunch.\",\"fixture_counts_are_not_model_work\":true}")
++         and science["actual_epsilon_robust_diagnostic"]==json.loads("{\"epsilon\":[1,512],\"eta\":5,\"performed_in_this_endpoint_stage\":false,\"required_success_claim\":false,\"saved_basis\":\"All512 signed cheap deltas and evaluated CE/moments remain original evidence; separate frozen postanalysis may classify robust physical results. Five original physical gates are unchanged.\"}"),
++         "actual_started_sources_and_separate_robust_diagnostic_scope")
+     need(science["baseline_forward_reuse"]==dict(maximum_origin_seeds=3,rows_per_origin=512,
+          new_candidate_rows_per_trial=512,maximum_hit_trials=21,first_complete_origin_only=True,
+          fallback_recomputation=False,CE_cache=False,
+--- parent/prepare_identity.py
++++ new/prepare_identity.py
+@@ -82,9 +82,9 @@
+                   "bounded_source_freeze_before_write")
+         boot.save(a.root / "SOURCE_FREEZE.json", frozen)
+         final_files = boot.inventory(a.root)
++        boot.need(len(final_files) == plan["expected_post_metadata_files"] == 110
+-        boot.need(len(final_files) == plan["expected_post_metadata_files"] == 211
+                   and sum(v["bytes"] for v in final_files.values()) <= 8 << 20,
++                  "complete_post_metadata_110_files_and_8MiB")
+-                  "complete_post_metadata_211_files_and_8MiB")
+         record.update(passed=True, source_freeze=boot.identity(a.root / "SOURCE_FREEZE.json"),
+                       runtime_extra=boot.identity(a.root / "execution/RUNTIME_EXTRA.json"),
+                       source_members=len(files), extra_runtime_members=len(extra["files"]))
