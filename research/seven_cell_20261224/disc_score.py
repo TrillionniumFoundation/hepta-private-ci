@@ -6,7 +6,7 @@ import sys
 
 import numpy as np
 
-from disc_data import HERE,BASES,check,h,js,load,labels,CUT,FINAL
+from disc_data import HERE,BASES,NAMES,check,h,js,load,labels,CUT,FINAL
 from disc_rule import index,edit,Update
 from disc_fit import design,observe
 from disc_freeze import transfer
@@ -51,7 +51,8 @@ def run(folder,lib):
     check(js(transfer(folder,lib))==js(frozen),"all frozen predictions")
     api=Update(lib)
     result={}
-    for name,item in frozen["panels"].items():
+    for name in NAMES[3:]:
+        item=frozen["panels"][name]
         data,metadata=design(api,folder,name)
         check(metadata==item["meta"],"features and masks")
         records,col,order,tasks,actions,updates=data
