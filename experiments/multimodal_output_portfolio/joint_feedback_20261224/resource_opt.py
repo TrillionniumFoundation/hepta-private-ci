@@ -89,6 +89,8 @@ class Problem:
         else:
             raise ValueError(mode)
         self.d=d=4*(na+nb)
+        self.lower=np.zeros(d)
+        self.upper=np.ones(d)
         # a and b bind to their actual histories, not an event-specific free vector.
         self.map=np.stack([np.eye(d)[4*i[:,None]+np.arange(4)] for i in (a,na+b)],2)
         self.cost=C@self.map.sum(2)
@@ -104,9 +106,20 @@ class Problem:
 
     def project(self,x):
         require(np.isfinite(x).all(),'finite')
-        x=x.clip(0,1)
-        s=max(1.,(self.A@x/self.B).max())
-        return x/(s*(1.+2e-15))
+        x=x.clip(self.lower,self.upper)
+        slack=self.B-self.A@self.lower
+        require(slack.min()>=-1e-12,'infeasible lower corner')
+        if not self.lower.any():
+            s=max(1.,(self.A@x/self.B).max())
+            return x/(s*(1.+2e-15))
+        # For locked weights, contract only the free increments, never the
+        # fixed part. Adjust violations one row at a time using nonnegative A.
+        for row,b in zip(self.A,self.B,strict=True):
+            if row@x>b:
+                free=(x-self.lower)*(row>0)
+                if row@free>0.:
+                    x-=free*min(1.,max(0.,(row@x-b+1.e-15)/(row@free)))
+        return x.clip(self.lower,self.upper)
 
     def quality(self,x):
         a=self.map@x
@@ -133,8 +146,8 @@ class Problem:
         b=np.r_[self.B,(q-g@x).flatten()]
         c=np.r_[d,w/2]
         constant=d@x+w@q.min(-1)/2
-        lower=np.r_[np.zeros(self.d),np.full(self.n,-4.)]
-        upper=np.ones(len(c))
+        lower=np.r_[self.lower,np.full(self.n,-4.)]
+        upper=np.r_[self.upper,np.ones(self.n)]
         vertices=np.array([[0.,0.,1.],[1.,0.,1.],[0.,1.,1.]])
         limit=np.einsum('ki,nmij,kj->nmk',vertices,self.q,vertices)
         require(limit.max()<=4.+1e-10,'range')
@@ -164,7 +177,7 @@ class Problem:
                              [g.reshape(-1,self.d),-self.slack]])
         for attempt in range(4):
             start=np.r_[x,self.quality(x)[0].min(-1)]
-            res=minimize(obj,start,jac=True,method='SLSQP',bounds=[(0,1)]*self.d+[(-4,1)]*self.n,
+            res=minimize(obj,start,jac=True,method='SLSQP',bounds=list(zip(self.lower,self.upper))+[(-4,1)]*self.n,
                      constraints=[dict(type='ineq',fun=constraints,jac=jac)],
                      options=dict(maxiter=350,ftol=1e-12,disp=False))
             steps+=res.nit
