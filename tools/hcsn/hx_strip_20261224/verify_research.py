@@ -1,0 +1,59 @@
+"""Recheck stored experiments and reference numerics without remote jobs or raw media."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+BASE = Path(__file__).resolve().parent
+LIGHT = "summarize review check_program check_holdout check_dictionary check_products".split()
+NUMERIC = (
+    "check_dynamics check_cuda check_adjoint check_mnist check_patch check_factor check_time "
+    "check_smooth check_retrieval check_intensity check_chart check_transfer check_grow check_span "
+    "check_prefix check_fashion check_flow check_writer"
+).split()
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--standard-library", action="store_true")
+    p.add_argument("--native", action="store_true")
+    p.add_argument("--verbose", action="store_true")
+    args = p.parse_args()
+    if args.native and args.standard_library:
+        p.error("native comparison requires the numerical stack")
+    env = os.environ.copy()
+    env.pop("PYTHONOPTIMIZE", None)
+    for k in (
+        "OMP_NUM_THREADS",
+        "MKL_NUM_THREADS",
+        "OPENBLAS_NUM_THREADS",
+        "PYTHONDONTWRITEBYTECODE",
+    ):
+        env[k] = "1"
+    env["PYTHONPATH"] = os.pathsep.join([str(BASE), str(BASE.parent), env.get("PYTHONPATH", "")])
+    checks = LIGHT if args.standard_library else LIGHT + NUMERIC
+    failed = []
+    for task in checks:
+        command = [sys.executable, str(BASE / (task + ".py"))]
+        if task == "check_flow" and args.native:
+            command.append("--native")
+        run = subprocess.run(command, cwd=BASE, env=env, capture_output=True, text=True)
+        if run.returncode or args.verbose:
+            print(run.stdout, run.stderr, sep="", flush=True)
+        if run.returncode:
+            failed.append(task)
+        print(task, "OK" if run.returncode == 0 else "FAIL", flush=True)
+    if failed:
+        raise SystemExit("Failed " + ", ".join(failed))
+    if not args.standard_library:
+        batches = "matched_cuda fast_cuda mnist_t4 patch_t4 centered_t4 penalty_t4 temporal_t4 smooth_t4 chart_t4 transfer_t4 grow_t4 span_t4 prefix_t4 fashion_t4".split()
+        count = sum(len(json.loads((BASE / (b + ".json")).read_text())["results"]) for b in batches)
+        print(len(batches), "T4 artifacts,", count, "records including replays")
+    print("Passed", len(checks), "checks")
+
+
+if __name__ == "__main__":
+    main()
