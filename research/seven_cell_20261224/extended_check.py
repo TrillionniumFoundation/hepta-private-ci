@@ -96,6 +96,8 @@ def run(compiler,root):
     equals("seoul_results","seoul_assess",root/"niche",root/"leaf",root/"allocation",
            "53d84be1f5b074b8d6ccf3409a6669a85aa1694ff56da03384e35a091f95d086")
     equals("lag_edges","lag_native",root/"word",root/"lag")
+    equals("lag_review","lag_review")
+    equals("lag_boundary","lag_boundary",root/"word",root/"lag")
     equals("word_verified","niche_word",root/"word")
     equals("bikes_review","bikes_review")
     equals("e96_check","e96_review")
