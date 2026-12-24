@@ -1,0 +1,18 @@
+{
+  "schema": "ndu.affine-f10-loop.fixed-subject.v1",
+  "root": "/home/qian-qi/.cache/ndu-affine-f10-loop-checker-source-282018167c22-v1",
+  "full_image": {"bytes":35798,"sha256":"01f1c51157ff814e95eca3cc13c80cd35fe8a9fdba7bb1e162924cb36b701742"},
+  "function": {"name":"f10","range":[19648,20076],"bytes":428,"sha256":"43f285762ec5c7a88889f60e91fca897709f56cf6e79f17453dcea4eea873668","source_bytes":413,"source_sha256":"9446be229d91807674b1a0953fe12de82f153f94b552e78729cc6cd0e20cf83b","frame":784,"blocks":4,"operations":6,"calls":0},
+  "literal_branch_observations": [
+    {"candidate_byte_pattern":"E9","pc":109,"absolute_pc":19757,"target":114,"context":"ff ff 48 89 85 b0 ff ff ff e9 00 00 00 00 48 b8 00 00 00 00 00"},
+    {"candidate_byte_pattern":"0F84","pc":171,"target":238},
+    {"candidate_byte_pattern":"E9","pc":233,"absolute_pc":19881,"target":271,"context":"ff ff 48 89 85 70 ff ff ff e9 21 00 00 00 48 8b 85 b0 ff ff ff"},
+    {"candidate_byte_pattern":"E9","pc":266,"absolute_pc":19914,"target":405,"context":"ff ff 48 89 85 30 ff ff ff e9 86 00 00 00 48 b8 01 00 00 00 00"},
+    {"candidate_byte_pattern":"72 02","pc":306,"target":310},
+    {"candidate_byte_pattern":"E9","pc":400,"absolute_pc":20048,"target":114,"context":"ff ff 48 89 85 b0 ff ff ff e9 dd fe ff ff 48 8b 85 30 ff ff ff"}
+  ],
+  "source_invariant": {"header":"b1","x":"LShR(input,k)","n":"k","range_k":[0,64]},
+  "machine_invariant": {"header_relative_pc":114,"x_from_rbp":-64,"n_from_rbp":-80,"only_backedge":[400,114]},
+  "execution": {"SMT":0,"Native":0,"H_jobs":0,"model":0,"AST":0,"Git":0},
+  "scope": "Complete fixed f10 subject only. Bind/decode/reference source delivered; machine/proof entry follows. No current proof outcome."
+}
