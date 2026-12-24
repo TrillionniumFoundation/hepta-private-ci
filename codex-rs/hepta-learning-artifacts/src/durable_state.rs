@@ -441,9 +441,7 @@ mod tests {
                 /*observer_evidence_digest*/ None,
             )
             .expect("commit");
-        let directory = tempfile::tempdir()
-            .expect("private fixture directory")
-            .keep();
+        let directory = crate::test_support::artifact_test_dir().keep();
         let path = directory.join("state.snapshot");
         let digest = DurableStateOwnerV1::persist(&path, &owner.snapshot()).expect("persist");
         assert!(!digest.is_zero());
@@ -480,9 +478,7 @@ mod tests {
                 Digest32::of_bytes(b"retire"),
             )
             .expect("tombstone");
-        let directory = tempfile::tempdir()
-            .expect("private fixture directory")
-            .keep();
+        let directory = crate::test_support::artifact_test_dir().keep();
         let path = directory.join("state.snapshot");
         DurableStateOwnerV1::persist(&path, &owner.snapshot()).expect("persist");
         let mut bytes = std::fs::read(&path).expect("read");
@@ -511,9 +507,7 @@ mod tests {
                 /*observer_evidence_digest*/ None,
             )
             .expect("commit");
-        let directory = tempfile::tempdir()
-            .expect("private fixture directory")
-            .keep();
+        let directory = crate::test_support::artifact_test_dir().keep();
         let path = directory.join("state.snapshot");
         let first_digest = DurableStateOwnerV1::persist_if_digest(
             &path,
@@ -585,9 +579,7 @@ mod tests {
             .expect("commit");
         let mut snapshot = owner.snapshot();
         snapshot.active_heads.clear();
-        let directory = tempfile::tempdir()
-            .expect("private fixture directory")
-            .keep();
+        let directory = crate::test_support::artifact_test_dir().keep();
         let path = directory.join("state.snapshot");
         DurableStateOwnerV1::persist(&path, &snapshot).expect("persist");
         assert!(DurableStateOwnerV1::reopen(&path, owner_id, key).is_err());

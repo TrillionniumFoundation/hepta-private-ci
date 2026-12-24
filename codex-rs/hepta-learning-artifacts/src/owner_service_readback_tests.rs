@@ -2,6 +2,8 @@
 //! metadata are explicit fixtures, never a positive-learning/adoption claim.
 
 use std::fs;
+#[cfg(unix)]
+use std::os::unix::fs::PermissionsExt;
 
 use codex_hepta_types::Generation;
 use ed25519_dalek::Signer;
@@ -230,6 +232,9 @@ fn original_publication_readback_refuses_pending_physical_withdrawal() {
     let fixture = OriginalPublicationReadbackFixture::fresh();
     let pending = fixture.directory.root.join("withdrawal.pending");
     fs::write(&pending, b"unresolved original withdrawal").fixture("pending original frontier");
+    #[cfg(unix)]
+    fs::set_permissions(&pending, fs::Permissions::from_mode(/*mode*/ 0o600))
+        .fixture("private pending original frontier");
     let before = fixture.bytes();
     assert!(matches!(
         fixture.service.read_original_publication_current(

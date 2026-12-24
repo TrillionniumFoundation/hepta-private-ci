@@ -51,6 +51,7 @@ fn main() -> anyhow::Result<()> {
             let mut automation_effect_host = None;
             let mut evidence_recovery_frontier = None;
             let mut evidence_recovery_frontier_trust = None;
+            let mut borrowed_provider_auth_store = None;
             while let Some(flag) = args.next() {
                 let path = args
                     .next()
@@ -65,6 +66,12 @@ fn main() -> anyhow::Result<()> {
                         "unsupported App Server profile {path:?}"
                     );
                     app_server_profile = Some(path);
+                } else if flag == "--borrowed-provider-auth-store" {
+                    anyhow::ensure!(
+                        borrowed_provider_auth_store.is_none(),
+                        "duplicate --borrowed-provider-auth-store"
+                    );
+                    borrowed_provider_auth_store = Some(PathBuf::from(path));
                 } else if flag == "--authbus-trust-file" {
                     anyhow::ensure!(authbus_trust.is_none(), "duplicate --authbus-trust-file");
                     authbus_trust = Some(path);
@@ -233,6 +240,21 @@ fn main() -> anyhow::Result<()> {
 
             codex_hepta_agentd::preflight_evidence_recovery(&config).await?;
 
+            let borrowed_provider_auth_store =
+                if let Some(source_home) = borrowed_provider_auth_store {
+                    let identity = config.identity();
+                    Some(
+                        codex_app_server::BorrowedProviderAuthStore::open_for_operator(
+                            &source_home,
+                            &identity.home_root,
+                            &identity.workspace,
+                        )
+                        .await?,
+                    )
+                } else {
+                    None
+                };
+
             #[cfg(target_os = "linux")]
             if app_server_profile.is_some() {
                 config = config.with_original_notes_seed_only()?;
@@ -318,7 +340,14 @@ fn main() -> anyhow::Result<()> {
                 ),
             }
 
-            codex_hepta_agentd::run(config, arg0_paths).await?;
+            if let Some(provider) = borrowed_provider_auth_store {
+                codex_hepta_agentd::run_with_borrowed_provider_auth_store(
+                    config, arg0_paths, provider,
+                )
+                .await?;
+            } else {
+                codex_hepta_agentd::run(config, arg0_paths).await?;
+            }
             Ok(())
         })
     })

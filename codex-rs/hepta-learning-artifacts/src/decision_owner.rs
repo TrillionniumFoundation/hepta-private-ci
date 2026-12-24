@@ -1048,9 +1048,7 @@ mod tests {
                 },
             })
             .expect("register policy");
-        let artifact_root = tempfile::tempdir()
-            .expect("private fixture directory")
-            .keep();
+        let artifact_root = crate::test_support::artifact_test_dir().keep();
         let artifact_owner =
             ArtifactCasOwnerV1::new(id("decision.cas.owner"), key.clone()).expect("cas owner");
         let write = artifact_owner

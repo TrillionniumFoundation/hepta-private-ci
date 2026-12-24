@@ -59,6 +59,12 @@ impl AppServerModelToolProfile {
     }
 }
 
+/// Keep provider custody independent of the selected cognitive/tool profile.
+pub(crate) struct AppServerStartupProfile {
+    pub(crate) model_tools: AppServerModelToolProfile,
+    pub(crate) borrowed_provider_auth_store: Option<codex_app_server::BorrowedProviderAuthStore>,
+}
+
 pub(crate) async fn run_app_server(
     identity: AgentdIdentity,
     arg0_paths: Arg0DispatchPaths,
@@ -68,6 +74,34 @@ pub(crate) async fn run_app_server(
     socket: AppServerSocket,
     model_tools: AppServerModelToolProfile,
 ) -> std::io::Result<()> {
+    run_app_server_with_provider(
+        identity,
+        arg0_paths,
+        cognitive_runtime,
+        state,
+        production_writer_host,
+        socket,
+        AppServerStartupProfile {
+            model_tools,
+            borrowed_provider_auth_store: None,
+        },
+    )
+    .await
+}
+
+pub(crate) async fn run_app_server_with_provider(
+    identity: AgentdIdentity,
+    arg0_paths: Arg0DispatchPaths,
+    cognitive_runtime: CognitiveRuntime,
+    state: Arc<AgentdState>,
+    production_writer_host: Option<Arc<crate::AgentdProductionWriterHost>>,
+    socket: AppServerSocket,
+    profile: AppServerStartupProfile,
+) -> std::io::Result<()> {
+    let AppServerStartupProfile {
+        model_tools,
+        borrowed_provider_auth_store,
+    } = profile;
     let socket_path = AbsolutePathBuf::from_absolute_path(&identity.app_server_socket)?;
     let production_mutation: Option<Arc<dyn codex_hepta_memory::ProductionCognitiveMutation>> =
         production_writer_host.and_then(|host| host.production_mutation());
@@ -75,7 +109,7 @@ pub(crate) async fn run_app_server(
         && (COGNITIVE_WRITE_ENABLED || production_mutation.is_some());
     let config_overrides =
         app_server_config_overrides_for_profile(cognitive_write_enabled, model_tools);
-    let runtime_options = match model_tools {
+    let mut runtime_options = match model_tools {
         AppServerModelToolProfile::Standard => app_server_runtime_options_for_agent(
             &identity,
             state,
@@ -103,6 +137,7 @@ pub(crate) async fn run_app_server(
             )
         }
     }?;
+    runtime_options.borrowed_provider_auth_store = borrowed_provider_auth_store;
     let result = match socket {
         AppServerSocket::Bind => {
             codex_app_server::run_main_with_transport_options(

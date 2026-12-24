@@ -126,9 +126,7 @@ fn setup() -> (
     ProductionRoleQualificationOwnerV1<FixtureExecutor>,
     std::path::PathBuf,
 ) {
-    let root = tempfile::tempdir()
-        .fixture("private fixture directory")
-        .keep();
+    let root = crate::test_support::artifact_test_dir().keep();
     let artifact_relative = std::path::PathBuf::from("representation.bundle");
     let bytes = b"representation-parameter-bundle-v1";
     let mut definition = definition();

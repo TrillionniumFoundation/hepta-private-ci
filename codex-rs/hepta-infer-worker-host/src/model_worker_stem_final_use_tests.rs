@@ -10,6 +10,8 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use pretty_assertions::assert_eq;
 
+type FixtureResult<T> = Result<T, Box<dyn std::error::Error>>;
+
 #[derive(Debug, Default)]
 struct Driver {
     fail_terminal: bool,
@@ -161,22 +163,25 @@ fn neuron_feature_request() -> NeuronFeatureRequest {
     value
 }
 
-fn scoped_shared_stem_fixture() -> (
+fn scoped_shared_stem_fixture() -> FixtureResult<(
     StemFeatureRefV1,
     StemAccessContextV1,
     StemHeadBindingV1,
     Vec<i64>,
     WorkerRequest,
-) {
+)> {
     use codex_hepta_infer_core::stem_encoder_pipeline_digest_v1;
     use codex_hepta_infer_core::stem_feature_vector_digest_v1;
 
     let feature_vector_q24 = vec![1 << 22, -(1 << 21)];
     let source = StemFeatureRefV1 {
-        scope_id: StableId::new("scope.1").expect("valid Scope"),
-        principal_id: StableId::new("principal.1").expect("valid Principal"),
-        stem_model_id: StableId::new("jina-v5-text-nano").expect("Stem"),
-        stem_generation: Generation::new(/*value*/ 3).expect("generation"),
+        scope_id: StableId::new("scope.1").map_err(|error| format!("valid Scope: {error:?}"))?,
+        principal_id: StableId::new("principal.1")
+            .map_err(|error| format!("valid Principal: {error:?}"))?,
+        stem_model_id: StableId::new("jina-v5-text-nano")
+            .map_err(|error| format!("Stem: {error:?}"))?,
+        stem_generation: Generation::new(/*value*/ 3)
+            .map_err(|error| format!("generation: {error:?}"))?,
         authority_epoch: 2,
         lease_expires_at_ms: 8_000,
         stem_weights_digest: Digest32::of_bytes(b"verified-stem-by-owner"),
@@ -185,7 +190,7 @@ fn scoped_shared_stem_fixture() -> (
         projection_digest: Digest32::of_bytes(b"matryoshka-256-q24"),
         input_digest: Digest32::of_bytes(b"scope.1/input"),
         feature_digest: stem_feature_vector_digest_v1(&feature_vector_q24)
-            .expect("exact signed Q24 vector"),
+            .map_err(|error| format!("exact signed Q24 vector: {error:?}"))?,
         feature_width: feature_vector_q24.len(),
     };
     let access = StemAccessContextV1 {
@@ -197,15 +202,16 @@ fn scoped_shared_stem_fixture() -> (
         revocation_observed: false,
     };
     let chosen_head = StemHeadBindingV1 {
-        request_id: StableId::new("request.1").expect("request"),
-        head_model_id: StableId::new("model.1").expect("head model"),
+        request_id: StableId::new("request.1").map_err(|error| format!("request: {error:?}"))?,
+        head_model_id: StableId::new("model.1")
+            .map_err(|error| format!("head model: {error:?}"))?,
         head_digest: Digest32::of_bytes(b"selected-head-configuration"),
         head_weights_digest: parse_digest32(&manifest().weights_digest)
-            .expect("loaded head weights"),
+            .map_err(|error| format!("loaded head weights: {error:?}"))?,
         required_stem_model_id: source.stem_model_id.clone(),
         required_stem_generation: source.stem_generation,
         required_encoder_digest: stem_encoder_pipeline_digest_v1(&source)
-            .expect("validated Stem pipeline"),
+            .map_err(|error| format!("validated Stem pipeline: {error:?}"))?,
         required_tokenizer_digest: source.tokenizer_digest,
         required_preprocessor_digest: source.preprocessor_digest,
         required_projection_digest: source.projection_digest,
@@ -218,8 +224,8 @@ fn scoped_shared_stem_fixture() -> (
         &chosen_head,
         &feature_vector_q24,
         request(),
-    );
-    (source, access, chosen_head, feature_vector_q24, auth)
+    )?;
+    Ok((source, access, chosen_head, feature_vector_q24, auth))
 }
 
 /// Test fixture only: production code never repairs signed payload/lease
@@ -230,9 +236,9 @@ fn approved_fixture_authorization(
     selected: &StemHeadBindingV1,
     vector: &[i64],
     mut auth: WorkerRequest,
-) -> WorkerRequest {
+) -> FixtureResult<WorkerRequest> {
     let bound = bind_stem_feature_request_v1(source, access, selected.clone(), vector)
-        .expect("valid fixture binding");
+        .map_err(|error| format!("valid fixture binding: {error:?}"))?;
     let intent = NeuronFeatureRequest {
         authorization: auth.clone(),
         encoder_digest: bound.request.encoder_digest.to_string(),
@@ -245,11 +251,11 @@ fn approved_fixture_authorization(
     let actual_digest = canonical_neuron_feature_payload_digest(&intent);
     auth.payload_digest = actual_digest.clone();
     auth.lease_payload_digest = actual_digest;
-    auth
+    Ok(auth)
 }
 
 #[test]
-fn scoped_stem_dispatches_through_loaded_driver_and_keeps_authority_denied() {
+fn scoped_stem_dispatches_through_loaded_driver_and_keeps_authority_denied() -> FixtureResult<()> {
     let mut worker = InferenceWorker::new(
         /*now_ms*/ 100,
         "worker.scoped".to_string(),
@@ -261,7 +267,7 @@ fn scoped_stem_dispatches_through_loaded_driver_and_keeps_authority_denied() {
     worker
         .load_model(/*now_ms*/ 100, manifest())
         .expect("actual Head loaded");
-    let (source, access, head, features, auth) = scoped_shared_stem_fixture();
+    let (source, access, head, features, auth) = scoped_shared_stem_fixture()?;
     let expected = bind_stem_feature_request_v1(&source, &access, head.clone(), &features)
         .expect("typed source binding");
     let result = worker
@@ -302,10 +308,11 @@ fn scoped_stem_dispatches_through_loaded_driver_and_keeps_authority_denied() {
         validate_stem_final_use_entry_evidence_v1(&result),
         Err(Error::FinalUseDenied)
     );
+    Ok(())
 }
 
 #[test]
-fn scoped_stem_never_repairs_forged_lease_or_borrows_another_scope() {
+fn scoped_stem_never_repairs_forged_lease_or_borrows_another_scope() -> FixtureResult<()> {
     let mut worker = InferenceWorker::new(
         /*now_ms*/ 100,
         "worker.scoped".to_string(),
@@ -318,7 +325,7 @@ fn scoped_stem_never_repairs_forged_lease_or_borrows_another_scope() {
         .load_model(/*now_ms*/ 100, manifest())
         .expect("loaded");
 
-    let (source, access, head, features, auth) = scoped_shared_stem_fixture();
+    let (source, access, head, features, auth) = scoped_shared_stem_fixture()?;
     let mut forged = auth.clone();
     forged.lease_payload_digest = "d".repeat(/*n*/ 64);
     assert_eq!(
@@ -393,10 +400,11 @@ fn scoped_stem_never_repairs_forged_lease_or_borrows_another_scope() {
         ),
         Err(Error::FeatureContract)
     );
+    Ok(())
 }
 
 #[test]
-fn scoped_stem_rejects_wrong_head_weights_and_feature_mutation() {
+fn scoped_stem_rejects_wrong_head_weights_and_feature_mutation() -> FixtureResult<()> {
     let mut worker = InferenceWorker::new(
         /*now_ms*/ 100,
         "worker.scoped".to_string(),
@@ -409,7 +417,7 @@ fn scoped_stem_rejects_wrong_head_weights_and_feature_mutation() {
         .load_model(/*now_ms*/ 100, manifest())
         .expect("loaded");
 
-    let (source, access, head, features, auth) = scoped_shared_stem_fixture();
+    let (source, access, head, features, auth) = scoped_shared_stem_fixture()?;
     let mut altered_head = head.clone();
     altered_head.head_weights_digest = Digest32::of_bytes(b"unloaded-weights");
     assert_eq!(
@@ -449,10 +457,11 @@ fn scoped_stem_rejects_wrong_head_weights_and_feature_mutation() {
         ),
         Err(Error::FeatureContract)
     );
+    Ok(())
 }
 
 #[test]
-fn scoped_stem_worker_payload_cannot_replay_across_principals_or_scopes() {
+fn scoped_stem_worker_payload_cannot_replay_across_principals_or_scopes() -> FixtureResult<()> {
     let mut worker = InferenceWorker::new(
         /*now_ms*/ 100,
         "worker.scope-replay".to_string(),
@@ -464,7 +473,7 @@ fn scoped_stem_worker_payload_cannot_replay_across_principals_or_scopes() {
     worker
         .load_model(/*now_ms*/ 100, manifest())
         .expect("loaded Head");
-    let (original, access, head, features, authorization) = scoped_shared_stem_fixture();
+    let (original, access, head, features, authorization) = scoped_shared_stem_fixture()?;
 
     let mut other_source = original.clone();
     let mut other_access = access.clone();
@@ -499,11 +508,12 @@ fn scoped_stem_worker_payload_cannot_replay_across_principals_or_scopes() {
         ),
         Err(Error::PayloadMismatch)
     );
+    Ok(())
 }
 
 #[test]
-fn scoped_stem_respects_worker_grant_expiry_and_driver_output_validation() {
-    let (source, access, head, features, auth) = scoped_shared_stem_fixture();
+fn scoped_stem_respects_worker_grant_expiry_and_driver_output_validation() -> FixtureResult<()> {
+    let (source, access, head, features, auth) = scoped_shared_stem_fixture()?;
     let mut expired_worker = InferenceWorker::new(
         /*now_ms*/ 100,
         "worker.scoped".to_string(),
@@ -548,10 +558,12 @@ fn scoped_stem_respects_worker_grant_expiry_and_driver_output_validation() {
         ),
         Err(Error::FeatureOutputMismatch)
     );
+    Ok(())
 }
 
 #[test]
-fn neuron_feature_runtime_enforces_real_model_and_reservation_token_ceilings() {
+fn neuron_feature_runtime_enforces_real_model_and_reservation_token_ceilings() -> FixtureResult<()>
+{
     let mut worker = InferenceWorker::new(
         /*now_ms*/ 100,
         "worker.token".to_string(),
@@ -580,7 +592,7 @@ fn neuron_feature_runtime_enforces_real_model_and_reservation_token_ceilings() {
         Err(Error::TokenLimit)
     );
 
-    let (source, access, head, features, mut auth) = scoped_shared_stem_fixture();
+    let (source, access, head, features, mut auth) = scoped_shared_stem_fixture()?;
     auth.maximum_tokens = 129;
     auth.reservation_maximum_tokens = 129;
     assert_eq!(
@@ -595,7 +607,7 @@ fn neuron_feature_runtime_enforces_real_model_and_reservation_token_ceilings() {
         Err(Error::TokenLimit)
     );
 
-    let mut auth = approved_fixture_authorization(&source, &access, &head, &features, request());
+    let mut auth = approved_fixture_authorization(&source, &access, &head, &features, request())?;
     auth.maximum_tokens = 65;
     auth.reservation_maximum_tokens = 64;
     assert_eq!(
@@ -604,10 +616,11 @@ fn neuron_feature_runtime_enforces_real_model_and_reservation_token_ceilings() {
         ),
         Err(Error::TokenLimit)
     );
+    Ok(())
 }
 
 #[test]
-fn neuron_driver_total_reported_peak_cannot_bypass_memory_resource_grant() {
+fn neuron_driver_total_reported_peak_cannot_bypass_memory_resource_grant() -> FixtureResult<()> {
     let driver = Driver {
         excessive_neuron_transient: true,
         ..Driver::default()
@@ -652,7 +665,7 @@ fn neuron_driver_total_reported_peak_cannot_bypass_memory_resource_grant() {
     bound_worker
         .load_model(/*now_ms*/ 100, manifest())
         .expect("loaded");
-    let (source, access, head, features, auth) = scoped_shared_stem_fixture();
+    let (source, access, head, features, auth) = scoped_shared_stem_fixture()?;
     assert_eq!(
         bound_worker.run_bound_stem_feature_receipt_v1(
             /*now_ms*/ 100, &source, &access, head, &features, auth
@@ -660,16 +673,17 @@ fn neuron_driver_total_reported_peak_cannot_bypass_memory_resource_grant() {
         Err(Error::ModelCapacity)
     );
     assert!(bound_worker.poisoned);
+    Ok(())
 }
 
 #[cfg(unix)]
 fn signed_stem_final_use_fixture(
     binding: codex_hepta_contracts::FinalUseBinding,
-) -> (
+) -> FixtureResult<(
     codex_hepta_contracts::FinalUseAuthority,
     codex_hepta_contracts::SignedFinalUseGrant,
     tempfile::TempDir,
-) {
+)> {
     use ed25519_dalek::Signer;
     use ed25519_dalek::SigningKey;
     use std::os::unix::fs::PermissionsExt;
@@ -681,7 +695,7 @@ fn signed_stem_final_use_fixture(
     let issuer = SigningKey::from_bytes(&[47; 32]);
     let now = SystemTime::now()
         .duration_since(UNIX_EPOCH)
-        .expect("test clock")
+        .map_err(|error| format!("test clock: {error:?}"))?
         .as_millis() as u64;
     let grant = codex_hepta_contracts::FinalUseGrant {
         schema_version: 1,
@@ -694,15 +708,20 @@ fn signed_stem_final_use_fixture(
         expires_at_unix_ms: now + 30_000,
     };
     let signature = issuer
-        .sign(&grant.signing_bytes().expect("valid test final-use grant"))
+        .sign(
+            &grant
+                .signing_bytes()
+                .map_err(|error| format!("valid test final-use grant: {error:?}"))?,
+        )
         .to_bytes()
         .to_vec();
-    let directory = tempfile::tempdir().expect("test final-use home");
+    let directory =
+        tempfile::tempdir().map_err(|error| format!("test final-use home: {error:?}"))?;
     std::fs::set_permissions(
         directory.path(),
         std::fs::Permissions::from_mode(/*mode*/ 0o700),
     )
-    .expect("protected test authority directory");
+    .map_err(|error| format!("protected test authority directory: {error:?}"))?;
     let authority = codex_hepta_contracts::FinalUseAuthority::open_state_dir(
         directory.path(),
         grant.signer_id.clone(),
@@ -713,17 +732,17 @@ fn signed_stem_final_use_fixture(
             revoked_grant_ids: std::collections::BTreeSet::new(),
         },
     )
-    .expect("test authority with exact issuer key");
-    (
+    .map_err(|error| format!("test authority with exact issuer key: {error:?}"))?;
+    Ok((
         authority,
         codex_hepta_contracts::SignedFinalUseGrant { grant, signature },
         directory,
-    )
+    ))
 }
 
 #[cfg(unix)]
 #[test]
-fn signed_final_use_enters_the_native_worker_and_remains_nonpromoting() {
+fn signed_final_use_enters_the_native_worker_and_remains_nonpromoting() -> FixtureResult<()> {
     let mut worker = InferenceWorker::new(
         /*now_ms*/ 100,
         "worker.verified".to_string(),
@@ -735,7 +754,7 @@ fn signed_final_use_enters_the_native_worker_and_remains_nonpromoting() {
     worker
         .load_model(/*now_ms*/ 100, manifest())
         .expect("load real Head fixture");
-    let (source, access, head, features, authorization) = scoped_shared_stem_fixture();
+    let (source, access, head, features, authorization) = scoped_shared_stem_fixture()?;
     let expected = worker
         .expected_stem_final_use_binding_v1(
             /*now_ms*/ 100,
@@ -751,7 +770,7 @@ fn signed_final_use_enters_the_native_worker_and_remains_nonpromoting() {
     assert_ne!(expected.request_sha256, [0; 32]);
     assert_ne!(expected.scope_sha256, [0; 32]);
     assert_ne!(expected.payload_sha256, [0; 32]);
-    let (authority, signed, _directory) = signed_stem_final_use_fixture(expected.clone());
+    let (authority, signed, _directory) = signed_stem_final_use_fixture(expected.clone())?;
     let token = claim_final_use(&authority, &signed, &expected)
         .expect("cryptographically verified one-use test token");
     let token_witness_digest = Digest32::from_array(token.witness_sha256());
@@ -827,11 +846,12 @@ fn signed_final_use_enters_the_native_worker_and_remains_nonpromoting() {
         claim_final_use(&authority, &signed, &expected).unwrap_err(),
         codex_hepta_contracts::FinalUseError::AlreadyClaimed,
     );
+    Ok(())
 }
 
 #[cfg(unix)]
 #[test]
-fn final_use_different_signed_request_or_authority_is_rejected() {
+fn final_use_different_signed_request_or_authority_is_rejected() -> FixtureResult<()> {
     let mut worker = InferenceWorker::new(
         /*now_ms*/ 100,
         "worker.signed-replay".into(),
@@ -841,7 +861,7 @@ fn final_use_different_signed_request_or_authority_is_rejected() {
     )
     .expect("worker");
     worker.load_model(/*now_ms*/ 100, manifest()).expect("load");
-    let (source, access, head, features, auth) = scoped_shared_stem_fixture();
+    let (source, access, head, features, auth) = scoped_shared_stem_fixture()?;
     let binding = worker
         .expected_stem_final_use_binding_v1(
             /*now_ms*/ 100,
@@ -852,7 +872,7 @@ fn final_use_different_signed_request_or_authority_is_rejected() {
             &auth,
         )
         .expect("frozen request proposal");
-    let (authority, signed, _directory) = signed_stem_final_use_fixture(binding.clone());
+    let (authority, signed, _directory) = signed_stem_final_use_fixture(binding.clone())?;
     let token = claim_final_use(&authority, &signed, &binding).expect("trusted test claim");
     let mut amended_auth = auth.clone();
     amended_auth.maximum_tokens -= 1;
@@ -878,7 +898,7 @@ fn final_use_different_signed_request_or_authority_is_rejected() {
     // and presented with the exact same grant—cannot impersonate the host
     // authority that produced the non-cloneable token. Arc ownership matters.
     let (other_authority, other_signed, _other_directory) =
-        signed_stem_final_use_fixture(binding.clone());
+        signed_stem_final_use_fixture(binding.clone())?;
     let foreign_token = claim_final_use(&other_authority, &other_signed, &binding)
         .expect("valid token issued by other verifier instance");
     assert_eq!(
@@ -896,11 +916,12 @@ fn final_use_different_signed_request_or_authority_is_rejected() {
         ),
         Err(Error::FinalUseDenied),
     );
+    Ok(())
 }
 
 #[cfg(unix)]
 #[test]
-fn final_use_revocation_after_claim_fences_worker_effect_entry() {
+fn final_use_revocation_after_claim_fences_worker_effect_entry() -> FixtureResult<()> {
     let mut worker = InferenceWorker::new(
         /*now_ms*/ 100,
         "worker.revoked".into(),
@@ -910,7 +931,7 @@ fn final_use_revocation_after_claim_fences_worker_effect_entry() {
     )
     .expect("worker");
     worker.load_model(/*now_ms*/ 100, manifest()).expect("load");
-    let (source, access, head, features, auth) = scoped_shared_stem_fixture();
+    let (source, access, head, features, auth) = scoped_shared_stem_fixture()?;
     let binding = worker
         .expected_stem_final_use_binding_v1(
             /*now_ms*/ 100,
@@ -921,7 +942,7 @@ fn final_use_revocation_after_claim_fences_worker_effect_entry() {
             &auth,
         )
         .expect("frozen binding");
-    let (authority, signed, _directory) = signed_stem_final_use_fixture(binding.clone());
+    let (authority, signed, _directory) = signed_stem_final_use_fixture(binding.clone())?;
     let token = claim_final_use(&authority, &signed, &binding).expect("valid signed claim");
     authority
         .update_revocations(codex_hepta_contracts::FinalUseRevocations {
@@ -945,6 +966,7 @@ fn final_use_revocation_after_claim_fences_worker_effect_entry() {
         ),
         Err(Error::FinalUseDenied),
     );
+    Ok(())
 }
 
 #[test]
@@ -977,7 +999,7 @@ fn final_use_entry_evidence_digest_has_independent_python_rust_golden() {
 
 #[cfg(unix)]
 #[test]
-fn signed_stem_indeterminate_observation_preserves_the_current_worker_fence() {
+fn signed_stem_indeterminate_observation_preserves_the_current_worker_fence() -> FixtureResult<()> {
     let driver = Driver {
         indeterminate: true,
         ..Driver::default()
@@ -993,7 +1015,7 @@ fn signed_stem_indeterminate_observation_preserves_the_current_worker_fence() {
     worker
         .load_model(/*now_ms*/ 100, manifest())
         .expect("loaded Head");
-    let (source, access, head, features, authorization) = scoped_shared_stem_fixture();
+    let (source, access, head, features, authorization) = scoped_shared_stem_fixture()?;
     let binding = worker
         .expected_stem_final_use_binding_v1(
             /*now_ms*/ 100,
@@ -1004,7 +1026,7 @@ fn signed_stem_indeterminate_observation_preserves_the_current_worker_fence() {
             &authorization,
         )
         .expect("current proposal");
-    let (authority, signed, _directory) = signed_stem_final_use_fixture(binding.clone());
+    let (authority, signed, _directory) = signed_stem_final_use_fixture(binding.clone())?;
     let token = claim_final_use(&authority, &signed, &binding).expect("one-use signed claim");
     let observed = worker
         .run_verified_stem_feature_receipt_v1(
@@ -1047,11 +1069,12 @@ fn signed_stem_indeterminate_observation_preserves_the_current_worker_fence() {
         Err(Error::IndeterminateLifecycle)
     );
     assert_eq!(worker.driver.neuron_calls, 1);
+    Ok(())
 }
 
 #[cfg(unix)]
 #[test]
-fn signed_stem_keeps_other_loaded_models_inside_the_current_memory_envelope() {
+fn signed_stem_keeps_other_loaded_models_inside_the_current_memory_envelope() -> FixtureResult<()> {
     let mut worker = InferenceWorker::new(
         /*now_ms*/ 100,
         "worker.signed-aggregate".into(),
@@ -1069,7 +1092,7 @@ fn signed_stem_keeps_other_loaded_models_inside_the_current_memory_envelope() {
     worker
         .load_model(/*now_ms*/ 100, other)
         .expect("other resident Head");
-    let (source, access, head, features, authorization) = scoped_shared_stem_fixture();
+    let (source, access, head, features, authorization) = scoped_shared_stem_fixture()?;
     let binding = worker
         .expected_stem_final_use_binding_v1(
             /*now_ms*/ 100,
@@ -1080,7 +1103,7 @@ fn signed_stem_keeps_other_loaded_models_inside_the_current_memory_envelope() {
             &authorization,
         )
         .expect("proposal does not waive the later resource accounting");
-    let (authority, signed, _directory) = signed_stem_final_use_fixture(binding.clone());
+    let (authority, signed, _directory) = signed_stem_final_use_fixture(binding.clone())?;
     let token = claim_final_use(&authority, &signed, &binding).expect("one-use signed claim");
     assert_eq!(
         worker.run_verified_stem_feature_receipt_v1(
@@ -1106,4 +1129,102 @@ fn signed_stem_keeps_other_loaded_models_inside_the_current_memory_envelope() {
         Err(Error::IndeterminateLifecycle)
     );
     assert_eq!(worker.driver.neuron_calls, 1);
+    Ok(())
+}
+
+#[cfg(unix)]
+#[test]
+fn signed_stem_final_use_never_moves_across_worker_instances() -> FixtureResult<()> {
+    // Both Workers have the exact same ResourceGrant, loaded Head, features,
+    // Scope/Principal and Generation. The signed request must still bind the
+    // individual selected Worker identity and reject first-use elsewhere.
+    let mut original = InferenceWorker::new(
+        /*now_ms*/ 100,
+        "worker.identity-A".into(),
+        /*generation*/ 3,
+        grant(),
+        Driver::default(),
+    )
+    .expect("source worker");
+    original
+        .load_model(/*now_ms*/ 100, manifest())
+        .expect("loaded A");
+    let mut other = InferenceWorker::new(
+        /*now_ms*/ 100,
+        "worker.identity-B".into(),
+        /*generation*/ 3,
+        grant(),
+        Driver::default(),
+    )
+    .expect("distinct destination worker");
+    other
+        .load_model(/*now_ms*/ 100, manifest())
+        .expect("loaded B");
+
+    let (source, access, head, features, auth) = scoped_shared_stem_fixture()?;
+    let a = original
+        .expected_stem_final_use_binding_v1(
+            /*now_ms*/ 100,
+            &source,
+            &access,
+            head.clone(),
+            &features,
+            &auth,
+        )
+        .expect("valid source proposal");
+    let b = other
+        .expected_stem_final_use_binding_v1(
+            /*now_ms*/ 100,
+            &source,
+            &access,
+            head.clone(),
+            &features,
+            &auth,
+        )
+        .expect("valid destination proposal");
+    assert_eq!(a.subject_id, b.subject_id);
+    assert_eq!(a.destination_id, b.destination_id);
+    assert_eq!(a.scope_sha256, b.scope_sha256);
+    assert_eq!(a.payload_sha256, b.payload_sha256);
+    assert_ne!(a.request_sha256, b.request_sha256);
+
+    // The same request/grant and domain-separated bytes are independently
+    // pinned by Python's signed_worker_request_digest_v2 test fixture.
+    let golden = stem_final_use_request_digest_v2(
+        &request(),
+        &grant(),
+        "worker.identity-A",
+        Digest32::of_bytes(b"bound-feature-ref"),
+    );
+    assert_eq!(
+        golden.to_string(),
+        "1edca4a4866ed8e285c1126c3073fc3fdbbc3a087d5c55cd37066700d3e71d1c"
+    );
+
+    let (authority, signed, _root) = signed_stem_final_use_fixture(a.clone())?;
+    let token = claim_final_use(&authority, &signed, &a).expect("verified Worker A claim");
+
+    // This fails before entering the physical Head Driver. The original
+    // approval cannot be amended to cover the other Worker.
+    assert_eq!(
+        other.run_verified_stem_feature_receipt_v1(
+            &authority,
+            token,
+            /*now_ms*/ 100,
+            VerifiedStemFeatureDispatchV1 {
+                source: &source,
+                access: &access,
+                selected_head: head,
+                feature_vector_q24: &features,
+                authorization: auth,
+            },
+        ),
+        Err(Error::FinalUseDenied),
+    );
+    assert_eq!(
+        claim_final_use(&authority, &signed, &a).unwrap_err(),
+        codex_hepta_contracts::FinalUseError::AlreadyClaimed,
+    );
+    assert_eq!(other.driver.neuron_calls, 0);
+    Ok(())
 }

@@ -191,9 +191,7 @@ fn setup() -> (
     std::path::PathBuf,
     StateCommitReceiptV1,
 ) {
-    let root = tempfile::tempdir()
-        .fixture("private fixture directory")
-        .keep();
+    let root = crate::test_support::artifact_test_dir().keep();
     let relative = std::path::PathBuf::from("memory-read.bundle");
     let bytes = b"memory-read-opaque-bundle-v2";
     let mut definition = definition();

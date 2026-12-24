@@ -147,6 +147,11 @@ invalid generated retrieval. The previously separate preselected check is
 centralized in the common fail-closed preflight. This does not authenticate
 external evidence or change the production DENY_ALL boundary.
 
+Preflight completes every Cell's structural, generation and local-budget
+checks, then validates the parent forest, before a separate pass compares
+cue and objective bindings. A malformed late Cell therefore takes precedence
+over an earlier Cell's cue mismatch, including for deferred Cells.
+
 Exact-head native regression multi_cell_shadow_preflight_rejects_late_forged_cue_and_objective_before_any_tick
 and the unchanged real CI gates are required before marking this code qualified.
 
@@ -236,6 +241,13 @@ or external evidence verifier. An empty/abstaining batch therefore cannot
 silently bypass the same shared-input safety fence as an active Cell.
 These checks do not authenticate the external evidence ledger or grant
 production authority.
+
+The exact-source input and plan digest domains are
+`hepta.memory-meta.pretick.inputs.v2` and
+`hepta.memory-meta.pretick.plan.v2`. Both bind the immutable cue and its
+generation-vector cut even for an empty Cell list. Restore a shadow plan by
+recomputing admission from its original inputs under the current source;
+the Debug-derived framing remains internal rather than a stable wire format.
 
 ## Whole-batch generator preflight (shadow only)
 

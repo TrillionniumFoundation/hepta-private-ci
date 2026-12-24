@@ -121,15 +121,6 @@ fn preflight_memory_meta_batch_v1(
         cell.tick_input
             .validate()
             .map_err(MemoryMetaBatchErrorV1::Contract)?;
-        // Check the real invocation cue and objective across the complete
-        // batch, including deferred Cells, before the first retrieval tick.
-        if cell.tick_input.cue_digest.digest() != cue.digest()
-            || cell.tick_input.objective_digest.digest() != cue.objective_digest
-        {
-            return Err(MemoryMetaBatchErrorV1::Contract(
-                HnmfContractError::Conflict("memory meta pre-tick cue or objective"),
-            ));
-        }
         if cell.manifest.cell_id != cell.tick_input.cell_id
             || cell.manifest.graph_generation != cell.tick_input.graph_generation
             || cell.manifest.model_generation != cell.tick_input.model_generation
@@ -179,6 +170,17 @@ fn preflight_memory_meta_batch_v1(
 
     validate_memory_meta_parent_forest_v1(cells.iter().map(|cell| &cell.manifest))
         .map_err(MemoryMetaBatchErrorV1::Contract)?;
+    // Complete every Cell and parent-forest structural check before comparing
+    // invocation cue bindings, including those of deferred Cells.
+    for cell in cells {
+        if cell.tick_input.cue_digest.digest() != cue.digest()
+            || cell.tick_input.objective_digest.digest() != cue.objective_digest
+        {
+            return Err(MemoryMetaBatchErrorV1::Contract(
+                HnmfContractError::Conflict("memory meta pre-tick cue or objective"),
+            ));
+        }
+    }
     Ok(())
 }
 
@@ -378,7 +380,7 @@ pub fn plan_memory_meta_pre_ticks_shadow_v1(
     // Generated evidence is independently bound by the actual tick receipt.
     // The shared cue must be committed even when the batch contains no Cells;
     // otherwise an empty plan can be replayed against a different valid query.
-    let mut framed = b"hepta.memory-meta.pretick.inputs.v1".to_vec();
+    let mut framed = b"hepta.memory-meta.pretick.inputs.v2".to_vec();
     framed.extend_from_slice(cue.digest().as_array());
     framed.extend_from_slice(engram_snapshot.generation_vector_digest.as_array());
     for digest in [
@@ -481,7 +483,7 @@ pub fn plan_memory_meta_pre_ticks_shadow_v1(
             admitted.push(cell.manifest.cell_id.clone());
         }
     }
-    let mut frame = b"hepta.memory-meta.pretick.plan.v1".to_vec();
+    let mut frame = b"hepta.memory-meta.pretick.plan.v2".to_vec();
     frame_pretick_digest(&mut frame, input_digest);
     frame.extend_from_slice(&spent.to_be_bytes());
     frame.extend_from_slice(&(admitted.len() as u32).to_be_bytes());

@@ -492,6 +492,7 @@ async fn start_uninitialized(args: InProcessStartArgs) -> IoResult<InProcessClie
                 plugin_startup_tasks: crate::PluginStartupTasks::Start,
                 turn_queue_capacity: None,
                 external_session_observation: None,
+                borrowed_provider_auth_store: None,
                 hepta: HeptaExtensionBindings::absent(),
             }));
             let mut thread_created_rx = processor.thread_created_receiver();

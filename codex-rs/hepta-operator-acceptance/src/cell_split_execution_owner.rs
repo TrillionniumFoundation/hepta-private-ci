@@ -28,6 +28,9 @@ use crate::durable::secure_root;
 use crate::durable::sha256;
 use crate::durable::write_private_new;
 
+#[path = "cell_split_execution_metrics.rs"]
+mod metrics;
+
 const SCHEMA: &str = "hepta.learning.cell-split.execution-owner.v1";
 const MAX_RECORD_BYTES: usize = 64 * 1024;
 const STEP_COUNT: usize = 4;

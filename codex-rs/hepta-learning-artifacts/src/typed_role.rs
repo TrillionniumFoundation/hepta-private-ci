@@ -976,11 +976,24 @@ mod tests {
     fn evaluation_binds_role_baseline_future_window_and_independent_evaluator() {
         let role = CellRoleV1::Value;
         let (artifact, _) = artifact(role);
+        let thresholds = CellRoleMetricKindV1::standard_for_role(role)
+            .iter()
+            .map(|kind| RoleMetricThresholdV1 {
+                kind: *kind,
+                direction: RoleMetricDirectionV1::AtMost,
+                threshold_value: 1_000_000,
+                tolerance: 0,
+                minimum_sample_count: 1,
+            })
+            .collect::<Vec<_>>();
+        let policy_commitment =
+            RoleMetricAcceptancePolicyV1::threshold_commitment(role, &thresholds)
+                .expect("policy commitment");
         let profile = CellRoleMetricProfileV1::standard_for_role(
             role,
             digest(/*seed*/ 50),
             digest(/*seed*/ 51),
-            digest(/*seed*/ 52),
+            policy_commitment,
             digest(/*seed*/ 53),
         );
         let metrics = CellRoleMetricReceiptV1 {
@@ -1014,21 +1027,7 @@ mod tests {
         receipt
             .validate_against(&artifact, &profile, &metrics)
             .expect("evaluation replay");
-        let policy = RoleMetricAcceptancePolicyV1::new(
-            &profile,
-            profile
-                .required_metrics
-                .iter()
-                .map(|kind| RoleMetricThresholdV1 {
-                    kind: *kind,
-                    direction: RoleMetricDirectionV1::AtMost,
-                    threshold_value: 1_000_000,
-                    tolerance: 0,
-                    minimum_sample_count: 1,
-                })
-                .collect(),
-        )
-        .expect("policy");
+        let policy = RoleMetricAcceptancePolicyV1::new(&profile, thresholds).expect("policy");
         let (evaluation, decision) = evaluator
             .evaluate_policy(&artifact, &profile, &policy, &metrics)
             .expect("policy evaluation");

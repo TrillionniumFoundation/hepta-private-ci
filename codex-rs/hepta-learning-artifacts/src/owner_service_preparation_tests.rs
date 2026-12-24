@@ -13,6 +13,8 @@ use pretty_assertions::assert_eq;
 use std::cell::Cell;
 use std::collections::BTreeMap;
 use std::fs;
+#[cfg(unix)]
+use std::os::unix::fs::PermissionsExt;
 use std::path::Path;
 use std::path::PathBuf;
 
@@ -513,6 +515,9 @@ fn original_registry_read_and_finish_refuse_pending_physical_withdrawal() {
     let before = files(&directory.root);
     let pending = directory.root.join("withdrawal.pending");
     fs::write(&pending, b"unresolved original withdrawal").fixture("pending original frontier");
+    #[cfg(unix)]
+    fs::set_permissions(&pending, fs::Permissions::from_mode(/*mode*/ 0o600))
+        .fixture("private pending original frontier");
     assert!(matches!(
         service.read_original_registry_durable_with_clock(&context, &|| Ok(21)),
         Err(OriginalArtifactPreparationErrorV1::Owner(

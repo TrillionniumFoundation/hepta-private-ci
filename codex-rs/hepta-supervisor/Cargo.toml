@@ -24,6 +24,11 @@ production-authority = []
 cell-split-supervisor-port = ["dep:codex-hepta-operator-acceptance"]
 
 [[bin]]
+name = "hepta-agent-launch"
+path = "src/bin/hepta-agent-launch.rs"
+test = false
+
+[[bin]]
 name = "hepta-supervisord"
 path = "src/main.rs"
 test = false

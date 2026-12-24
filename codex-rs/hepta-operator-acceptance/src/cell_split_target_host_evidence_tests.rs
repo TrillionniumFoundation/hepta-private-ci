@@ -162,14 +162,30 @@ fn target_host_trust_file_requires_out_of_band_exact_sha256_pin() {
     let bytes = trust.to_json_bytes().expect("canonical trust policy");
     let digest = crate::durable::sha256(&bytes);
     let directory = tempfile::tempdir().expect("private directory");
+    #[cfg(not(windows))]
     let path = directory.path().join("target-host-trust-policy.json");
+    #[cfg(windows)]
+    let path = {
+        let private = directory.path().join("private-policy");
+        drop(
+            codex_utils_path::create_private_state_directory(&private)
+                .expect("create private policy directory"),
+        );
+        private
+            .canonicalize()
+            .expect("canonical private policy directory")
+            .join("target-host-trust-policy.json")
+    };
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt as _;
         std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700))
             .expect("private directory");
     }
+    #[cfg(not(windows))]
     std::fs::write(&path, &bytes).expect("policy");
+    #[cfg(windows)]
+    crate::durable::write_private_new(&path, &bytes).expect("private policy");
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt as _;
@@ -336,10 +352,22 @@ fn signed_production_evidence_store_is_create_only_idempotent_and_reopens_origin
         )
         .expect("private tempdir");
     }
+    #[cfg(not(windows))]
     let directory = directory_guard
         .path()
         .canonicalize()
         .expect("canonical tempdir");
+    #[cfg(windows)]
+    let directory = {
+        let directory = directory_guard.path().join("private-evidence");
+        drop(
+            codex_utils_path::create_private_state_directory(&directory)
+                .expect("create private evidence directory"),
+        );
+        directory
+            .canonicalize()
+            .expect("canonical private evidence directory")
+    };
     let path = directory.join("target-host-evidence.json");
     let stored = CellSplitTargetHostEvidenceStoreV1::persist(&path, &envelope, &trust)
         .expect("durably store verified evidence");
@@ -1635,7 +1663,7 @@ fn deep_observer_rejects_signed_nonterminal_supervisor_checkpoint() {
             &mut current,
         ),
         Err(crate::CellSplitObserverJoinErrorV1::Invalid(
-            "signed original Supervisor checkpoint is not a terminal handoff"
+            "signed original Supervisor checkpoint is not a canonical terminal journal record"
         ))
     ));
     assert_eq!(current.verification_count, 0);

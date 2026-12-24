@@ -1480,13 +1480,13 @@ async fn set_owner_only(path: &Path) -> Result<(), SupervisorError> {
 }
 
 #[cfg(unix)]
-struct SingleInstanceLock {
+pub(crate) struct SingleInstanceLock {
     file: File,
 }
 
 #[cfg(unix)]
 impl SingleInstanceLock {
-    fn acquire(path: &Path) -> Result<Self, SupervisorError> {
+    pub(crate) fn acquire(path: &Path) -> Result<Self, SupervisorError> {
         use std::os::unix::fs::MetadataExt;
         use std::os::unix::fs::OpenOptionsExt;
         use std::os::unix::fs::PermissionsExt;

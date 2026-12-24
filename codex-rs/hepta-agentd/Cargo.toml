@@ -16,6 +16,9 @@ doctest = false
 # not enable HeptaCognitiveWrite by default.
 default = ["production-cognitive-write"]
 production-cognitive-write = []
+# Explicit Unix bridge to separately pinned operator effect owners. No default
+# startup composition or production authority is installed by this feature.
+cell-split-operator-bridge = ["dep:codex-hepta-operator-acceptance"]
 # Adds an opt-in read-only response to the existing signed ObjectiveStart route.
 frozen-credit-preview = []
 # Explicit Linux desktop binding to an independently supplied original owner.
@@ -130,6 +133,7 @@ tokio-util = { workspace = true }
 tracing = { workspace = true }
 
 [target.'cfg(unix)'.dependencies]
+codex-hepta-operator-acceptance = { path = "../hepta-operator-acceptance", optional = true }
 libc = { workspace = true }
 rustix = { workspace = true, features = ["event", "fs"] }
 

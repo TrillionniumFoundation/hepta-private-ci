@@ -12,6 +12,7 @@ use std::path::Path;
 use std::path::PathBuf;
 use std::time::Duration;
 
+use codex_hepta_types::PhaseMetricSinkV1;
 use ed25519_dalek::VerifyingKey;
 use serde::Deserialize;
 use serde::Serialize;
@@ -89,6 +90,47 @@ pub fn run_pinned_cell_split_execution_with_admission_v1<F>(
     action: &str,
     config_path: &Path,
     externally_pinned_config_sha256: &str,
+    admit_selected_plan: F,
+) -> Result<CellSplitExecutionCliOutcomeV1, String>
+where
+    F: FnMut(&CellSplitExecutionPlanV1) -> Result<(), String>,
+{
+    run_pinned_cell_split_execution_with_admission_inner(
+        action,
+        config_path,
+        externally_pinned_config_sha256,
+        /*metric_sink*/ None,
+        admit_selected_plan,
+    )
+}
+
+/// The same pinned coordinator with bounded phase observations. An unhealthy
+/// sink blocks only a new intent, never original-owner pending reconciliation.
+/// It does not replace the independent admission or final-use checks.
+pub fn run_pinned_cell_split_execution_with_admission_and_metrics_v1<F>(
+    action: &str,
+    config_path: &Path,
+    externally_pinned_config_sha256: &str,
+    metric_sink: &dyn PhaseMetricSinkV1,
+    admit_selected_plan: F,
+) -> Result<CellSplitExecutionCliOutcomeV1, String>
+where
+    F: FnMut(&CellSplitExecutionPlanV1) -> Result<(), String>,
+{
+    run_pinned_cell_split_execution_with_admission_inner(
+        action,
+        config_path,
+        externally_pinned_config_sha256,
+        Some(metric_sink),
+        admit_selected_plan,
+    )
+}
+
+fn run_pinned_cell_split_execution_with_admission_inner<F>(
+    action: &str,
+    config_path: &Path,
+    externally_pinned_config_sha256: &str,
+    metric_sink: Option<&dyn PhaseMetricSinkV1>,
     mut admit_selected_plan: F,
 ) -> Result<CellSplitExecutionCliOutcomeV1, String>
 where
@@ -159,9 +201,13 @@ where
                 .as_ref()
                 .ok_or_else(|| "missing frozen admission plan".to_string())?;
             (
-                owner
-                    .advance_with_admission(|| admit_selected_plan(plan))
-                    .map_err(|error| error.to_string())?,
+                match metric_sink {
+                    Some(sink) => {
+                        owner.advance_with_admission_and_metrics(sink, || admit_selected_plan(plan))
+                    }
+                    None => owner.advance_with_admission(|| admit_selected_plan(plan)),
+                }
+                .map_err(|error| error.to_string())?,
                 None,
             )
         }

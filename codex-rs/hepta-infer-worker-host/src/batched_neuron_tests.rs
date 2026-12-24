@@ -125,6 +125,12 @@ fn runner_with_driver<D: ModelDriver + NeuronFeatureDriver>(
         std::fs::set_permissions(directory, std::fs::Permissions::from_mode(0o700))
             .expect("private final-use fixture directory");
     }
+    // Let the Windows owner create a private leaf; reopening this same path
+    // retains the original nonce journal rather than resetting it.
+    #[cfg(windows)]
+    let windows_directory = directory.join("final-use-state");
+    #[cfg(windows)]
+    let directory = windows_directory.as_path();
     let head = FinalUseRevocations {
         authority_epoch: 9,
         revision: 1,
@@ -189,6 +195,12 @@ fn runner_with_batch_driver<D: ModelDriver + NeuronFeatureDriver + NeuronFeature
         std::fs::set_permissions(directory, std::fs::Permissions::from_mode(0o700))
             .expect("private final-use fixture directory");
     }
+    // Let the Windows owner create a private leaf; reopening this same path
+    // retains the original nonce journal rather than resetting it.
+    #[cfg(windows)]
+    let windows_directory = directory.join("final-use-state");
+    #[cfg(windows)]
+    let directory = windows_directory.as_path();
     let head = FinalUseRevocations {
         authority_epoch: 9,
         revision: 1,

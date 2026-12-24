@@ -32,7 +32,13 @@ async fn unstarted_host(temp: &TempDir) -> TestResult<CognitiveTestHost> {
         .canonicalize()
         .context("canonical temporary root")?;
     let fleet_path = root.join("fleet");
+    #[cfg(not(windows))]
     std::fs::create_dir_all(&fleet_path).context("create fleet root")?;
+    #[cfg(windows)]
+    drop(
+        codex_utils_path::create_private_state_directory(&fleet_path)
+            .context("create private fixture fleet root")?,
+    );
     let owner = AgentId::parse("00000000-0000-4000-8000-0000000000f1").context("fixture owner")?;
     let layout = HeptaFleetRoot::parse(fleet_path)
         .context("fleet path")?

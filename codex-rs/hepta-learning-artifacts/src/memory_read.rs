@@ -1054,9 +1054,7 @@ mod tests {
             execution.role_step.receipt.state_successor_digest,
             initial.state_digest
         );
-        let directory = tempfile::tempdir()
-            .expect("private fixture directory")
-            .keep();
+        let directory = crate::test_support::artifact_test_dir().keep();
         let path = directory.join("state.snapshot");
         let successor = state_owner
             .commit_execution_persisted(

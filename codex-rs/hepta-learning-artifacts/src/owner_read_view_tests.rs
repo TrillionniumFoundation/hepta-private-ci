@@ -14,6 +14,7 @@ use super::*;
 use crate::LearningArtifactReadViewV1;
 use pretty_assertions::assert_eq;
 use std::os::unix::fs::MetadataExt;
+use std::os::unix::fs::PermissionsExt;
 
 fn published() -> (
     TestDir,
@@ -266,6 +267,11 @@ fn partial_stage_and_post_rename_lost_ack_require_the_original_writer() {
         );
         fs::write(directory.root.join("withdrawal.pending"), pending)
             .fixture("original read-view fixture");
+        fs::set_permissions(
+            directory.root.join("withdrawal.pending"),
+            fs::Permissions::from_mode(/*mode*/ 0o600),
+        )
+        .fixture("private pending withdrawal fixture");
         if after_rename {
             fs::write(directory.root.join("withdrawal.CURRENT"), &target)
                 .fixture("original read-view fixture");
@@ -275,6 +281,11 @@ fn partial_stage_and_post_rename_lost_ack_require_the_original_writer() {
                 &target[..target.len() / 2],
             )
             .fixture("original read-view fixture");
+            fs::set_permissions(
+                directory.root.join("withdrawal.next"),
+                fs::Permissions::from_mode(/*mode*/ 0o600),
+            )
+            .fixture("private staged withdrawal fixture");
         }
         let reader = LearningArtifactReadViewV1::open_original(
             directory.root.clone(),

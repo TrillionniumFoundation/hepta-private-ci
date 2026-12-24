@@ -10,7 +10,6 @@ use codex_config::NoopThreadConfigLoader;
 use codex_core::config::Config;
 pub use codex_core::config::ThreadStoreConfig;
 use codex_core::resolve_installation_id;
-use codex_login::AuthManager;
 use codex_utils_absolute_path::AbsolutePathBuf;
 use codex_utils_cli::CliConfigOverrides;
 use std::collections::HashMap;
@@ -131,6 +130,7 @@ mod models_refresh_worker;
 mod ordinary_memory_bridge;
 mod otel_reloader;
 mod outgoing_message;
+mod provider_auth_store;
 pub use ordinary_memory_bridge::OrdinaryMemoryHostError;
 pub use ordinary_memory_bridge::OrdinaryMemoryHostV1;
 mod request_processors;
@@ -164,6 +164,7 @@ pub use crate::hepta_local_lifecycle::HeptaLocalDevelopmentLifecycleOwner;
 pub use crate::hepta_local_lifecycle::HeptaLocalDevelopmentLifecycleOwnerError;
 #[cfg(target_os = "linux")]
 pub use crate::inherited_transport::run_main_with_inherited_unix_listener;
+pub use crate::provider_auth_store::BorrowedProviderAuthStore;
 pub use crate::runtime_lifecycle::AppServerDrainHandle;
 pub use crate::transport::AppServerTransport;
 pub use crate::transport::InheritedControlSocket;
@@ -457,6 +458,9 @@ pub struct AppServerRuntimeOptions {
     /// can select its verified private home without mutating process-wide
     /// environment. This does not override or relax required_sqlite_home.
     pub codex_home: Option<AbsolutePathBuf>,
+    /// Explicit operator-owned reference to a same-host provider credential
+    /// store. Runtime home, SQLite, and initialize identity remain independent.
+    pub borrowed_provider_auth_store: Option<BorrowedProviderAuthStore>,
     pub code_mode_host_transport: CodeModeHostTransport,
     pub plugin_startup_tasks: PluginStartupTasks,
     pub remote_control_startup_mode: RemoteControlStartupMode,
@@ -532,6 +536,10 @@ impl std::fmt::Debug for AppServerRuntimeOptions {
         formatter
             .debug_struct("AppServerRuntimeOptions")
             .field("codex_home", &self.codex_home)
+            .field(
+                "borrowed_provider_auth_store",
+                &self.borrowed_provider_auth_store.is_some(),
+            )
             .field("code_mode_host_transport", &self.code_mode_host_transport)
             .field("plugin_startup_tasks", &self.plugin_startup_tasks)
             .field(
@@ -587,6 +595,7 @@ impl std::fmt::Debug for AppServerRuntimeOptions {
 impl PartialEq for AppServerRuntimeOptions {
     fn eq(&self, other: &Self) -> bool {
         self.codex_home == other.codex_home
+            && self.borrowed_provider_auth_store == other.borrowed_provider_auth_store
             && self.code_mode_host_transport == other.code_mode_host_transport
             && self.plugin_startup_tasks == other.plugin_startup_tasks
             && self.remote_control_startup_mode == other.remote_control_startup_mode
@@ -633,6 +642,7 @@ impl Default for AppServerRuntimeOptions {
     fn default() -> Self {
         Self {
             codex_home: None,
+            borrowed_provider_auth_store: None,
             code_mode_host_transport: CodeModeHostTransport::Local,
             plugin_startup_tasks: PluginStartupTasks::Start,
             remote_control_startup_mode: RemoteControlStartupMode::ResolvePersisted,
@@ -773,10 +783,11 @@ async fn run_main_with_transport_options_inner(
         .await
     {
         Ok(config) => {
-            let auth_manager =
-                AuthManager::shared_from_config(&config, /*enable_codex_api_key_env*/ false)
-                    .await
-                    .map_err(std::io::Error::other)?;
+            let auth_manager = provider_auth_store::runtime_auth_manager(
+                &config,
+                runtime_options.borrowed_provider_auth_store.as_ref(),
+            )
+            .await?;
             config_manager.replace_cloud_config_bundle_loader(
                 auth_manager,
                 config.chatgpt_base_url.clone(),
@@ -1075,10 +1086,11 @@ async fn run_main_with_transport_options_inner(
     }
     drop(unix_socket_startup_lock);
 
-    let auth_manager =
-        AuthManager::shared_from_config(&config, /*enable_codex_api_key_env*/ false)
-            .await
-            .map_err(std::io::Error::other)?;
+    let auth_manager = provider_auth_store::runtime_auth_manager(
+        &config,
+        runtime_options.borrowed_provider_auth_store.as_ref(),
+    )
+    .await?;
 
     let remote_control_enabled = remote_control_policy == RemoteControlPolicy::Allowed
         && remote_control_explicitly_requested
@@ -1244,6 +1256,7 @@ async fn run_main_with_transport_options_inner(
             plugin_startup_tasks: runtime_options.plugin_startup_tasks,
             turn_queue_capacity: runtime_options.turn_queue_capacity,
             external_session_observation: runtime_options.external_session_observation.clone(),
+            borrowed_provider_auth_store: runtime_options.borrowed_provider_auth_store.clone(),
             hepta: HeptaExtensionBindings {
                 cognitive_runtime: runtime_options.hepta_cognitive_runtime.clone(),
                 cognitive_production_mutation: runtime_options

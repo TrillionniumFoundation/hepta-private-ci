@@ -259,6 +259,20 @@ mod automation_effect_payload;
 mod automation_predispatch_export;
 mod automation_recovery;
 mod browser_servo;
+#[cfg(all(unix, feature = "cell-split-operator-bridge"))]
+mod cell_split_execution;
+#[cfg(all(unix, feature = "cell-split-operator-bridge"))]
+pub use cell_split_execution::CellSplitCurrentControlSnapshotV1;
+#[cfg(all(unix, feature = "cell-split-operator-bridge"))]
+pub use cell_split_execution::CellSplitScopeSelectionAdmissionV1;
+#[cfg(all(unix, feature = "cell-split-operator-bridge"))]
+pub use cell_split_execution::CellSplitSelectedAdvanceV1;
+#[cfg(all(unix, feature = "cell-split-operator-bridge"))]
+pub use cell_split_execution::advance_scope_bound_selected_cell_split_v1;
+#[cfg(all(unix, feature = "cell-split-operator-bridge"))]
+pub use cell_split_execution::advance_scope_bound_selected_cell_split_with_metrics_v1;
+#[cfg(all(unix, feature = "cell-split-operator-bridge"))]
+pub use cell_split_execution::advance_selected_cell_split_v1;
 pub mod cell_split_owner;
 mod client;
 pub use codex_hepta_agent_protocol::OrdinaryMemoryControlV1;
@@ -965,6 +979,7 @@ pub use provider_bound_prompt_runtime::ProviderBoundRuntimeSnapshotV2;
 pub use provider_bound_prompt_runtime::ProviderBoundStageDispositionV2;
 pub use provider_bound_prompt_runtime::ProviderBoundTerminalDispositionV2;
 pub use runtime::run;
+pub use runtime::run_with_borrowed_provider_auth_store;
 pub use runtime::run_with_shutdown;
 pub use runtime_tasks::RuntimeTaskFailure;
 pub use runtime_tasks::RuntimeTasks;

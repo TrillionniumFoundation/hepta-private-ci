@@ -219,7 +219,15 @@ fn freeze_terminal_cells(
             }
             // The frozen owner provenance may include additional causal facts.
             // They stay bound by the exact dataset but do not invent targets.
-            _ => {}
+            // New event families require an explicit Cell-profile handling rule.
+            LedgerEvent::Decision(_)
+            | LedgerEvent::RetrievalAssignment(_)
+            | LedgerEvent::Outcome(_)
+            | LedgerEvent::Credit(_)
+            | LedgerEvent::PromptDelivery(_)
+            | LedgerEvent::Revocation(_)
+            | LedgerEvent::CreditBatchV2(_)
+            | LedgerEvent::UnlearningLineageV1(_) => {}
         }
     }
     if found != frozen || decisions.is_empty() || decisions.len() != outcomes.len() {

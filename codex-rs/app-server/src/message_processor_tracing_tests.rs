@@ -297,6 +297,7 @@ async fn build_test_processor(
         plugin_startup_tasks: crate::PluginStartupTasks::Start,
         turn_queue_capacity: None,
         external_session_observation: None,
+        borrowed_provider_auth_store: None,
         hepta: crate::extensions::HeptaExtensionBindings::absent(),
     }));
     (processor, outgoing_rx)

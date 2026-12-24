@@ -420,7 +420,7 @@ async fn changed_wait_evidence_fails_verified_history_and_cold_open() {
         resume_node: Some("resume".to_string()),
         evidence: vec![0, 1, 2, 4],
     };
-    let updated = sqlx::query(
+    let denied = sqlx::query(
         "UPDATE taskflow_events SET payload_json = ? \
          WHERE owner_agent_id = ? AND run_id = ? AND command_id = ?",
     )
@@ -430,7 +430,50 @@ async fn changed_wait_evidence_fails_verified_history_and_cold_open() {
     .bind(&command.command_id)
     .execute(store.taskflow_pool())
     .await
+    .expect_err("normal writes cannot alter immutable event evidence");
+    assert_eq!(
+        denied
+            .as_database_error()
+            .expect("event immutability trigger rejected the write")
+            .message(),
+        "TaskFlow events are immutable"
+    );
+
+    // Model damage only inside this owned fixture, after proving the normal
+    // writer rejects it. Restore the exact trigger in the same transaction so
+    // live and cold readers encounter corrupt data with the write guard intact.
+    let mut corruption = store
+        .taskflow_pool()
+        .begin()
+        .await
+        .expect("owned fixture corruption transaction");
+    let update_trigger: String = sqlx::query_scalar(
+        "SELECT sql FROM sqlite_master \
+         WHERE type = 'trigger' AND name = 'taskflow_events_no_update'",
+    )
+    .fetch_one(&mut *corruption)
+    .await
+    .expect("original immutable event trigger");
+    sqlx::query("DROP TRIGGER taskflow_events_no_update")
+        .execute(&mut *corruption)
+        .await
+        .expect("fixture-only damage injection");
+    let updated = sqlx::query(
+        "UPDATE taskflow_events SET payload_json = ? \
+         WHERE owner_agent_id = ? AND run_id = ? AND command_id = ?",
+    )
+    .bind(serde_json::to_string(&changed).expect("changed evidence fixture"))
+    .bind(fence.owner_agent_id.as_str())
+    .bind(RUN_ID)
+    .bind(&command.command_id)
+    .execute(&mut *corruption)
+    .await
     .expect("test-only corruption");
+    sqlx::query(&update_trigger)
+        .execute(&mut *corruption)
+        .await
+        .expect("restore original event immutability trigger");
+    corruption.commit().await.expect("commit fixture damage");
     assert_eq!(updated.rows_affected(), 1);
     assert!(matches!(
         store.taskflow_event_page(RUN_ID, /*cursor*/ None).await,

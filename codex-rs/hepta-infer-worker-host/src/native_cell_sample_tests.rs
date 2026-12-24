@@ -53,7 +53,10 @@ pub(super) fn profile() -> Result<NativeFiniteCellProfileV1> {
 
 fn config() -> NativeWorkerConfig {
     NativeWorkerConfig {
+        #[cfg(not(windows))]
         agentd_socket: PathBuf::from("/tmp/native-cell-input-test.sock"),
+        #[cfg(windows)]
+        agentd_socket: std::env::temp_dir().join("native-cell-input-test.sock"),
         agent_id: AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12").unwrap(),
         generation: 1,
         model: "provider-model".into(),

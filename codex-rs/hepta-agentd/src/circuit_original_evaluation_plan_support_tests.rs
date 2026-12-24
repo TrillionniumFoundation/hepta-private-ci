@@ -73,8 +73,9 @@ impl ProviderPlanFixture {
         product.objective_digest = rule.objective_digest;
         product.dataset_digest = cohort.observed_dataset()?.snapshot.dataset_digest;
         product.final_holdout_digest = cohort.observed_manifest_digest()?;
-        product.final_holdout_window_id = rule.holdout_window_id.clone();
-        product.folds[0].holdout_windows = vec![rule.holdout_window_id.clone()];
+        crate::circuit_original_evaluation_provider::test_access::bind_preregistered_fixture_lineage(
+            cohort, rule, product,
+        )?;
         let comparison = &mut fixture.registration.comparison;
         comparison.candidate.participant_id = candidate.artifact_id.clone();
         comparison.fixed_expert.participant_id =

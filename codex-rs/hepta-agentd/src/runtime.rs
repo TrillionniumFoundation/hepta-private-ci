@@ -25,7 +25,9 @@ use crate::AgentdState;
 use crate::CognitiveRetrievalMode;
 use crate::RuntimeTasks;
 use crate::app_runtime::AppServerSocket;
+use crate::app_runtime::AppServerStartupProfile;
 use crate::app_runtime::run_app_server;
+use crate::app_runtime::run_app_server_with_provider;
 use crate::automation::spawn_automation_service;
 use crate::config::AgentdSocketInputs;
 
@@ -35,6 +37,10 @@ pub(crate) mod source_capture;
 
 #[path = "memory_runtime_bootstrap.rs"]
 mod memory_bootstrap;
+
+#[path = "runtime_borrowed_provider.rs"]
+mod borrowed_provider;
+pub use borrowed_provider::run_with_borrowed_provider_auth_store;
 
 const EVENT_CAPACITY: usize = 128;
 const GENERATION_POLL_INTERVAL: Duration = Duration::from_millis(50);
@@ -74,22 +80,14 @@ async fn run_composed_with_shutdown(
     shutdown: impl Future<Output = Result<(), AgentdError>> + Send,
     memory_bootstrap: Option<memory_bootstrap::MemoryRuntimeBootstrapV1>,
 ) -> Result<(), AgentdError> {
-    // Governance uses this lineage even without evidence API or AuthBus flags.
-    // Retain the same registered File until the admitted pool has closed.
-    let evidence_owner = crate::evidence_runtime_owner::EvidenceRuntimeOwner::open(&config).await?;
-    let result = run_with_admitted_evidence_store(
+    borrowed_provider::run_composed_with_provider(
         config,
         arg0_paths,
         shutdown,
         memory_bootstrap,
-        evidence_owner.store(),
+        /*borrowed_provider_auth_store*/ None,
     )
-    .await;
-    let closed = evidence_owner.close().await;
-    match (result, closed) {
-        (Err(error), _) => Err(error),
-        (Ok(()), closed) => closed,
-    }
+    .await
 }
 
 async fn run_with_admitted_evidence_store(
@@ -98,6 +96,7 @@ async fn run_with_admitted_evidence_store(
     shutdown: impl Future<Output = Result<(), AgentdError>> + Send,
     mut memory_bootstrap: Option<memory_bootstrap::MemoryRuntimeBootstrapV1>,
     recovered_evidence_store: codex_hepta_evidence::HeptaEvidenceStore,
+    borrowed_provider_auth_store: Option<codex_app_server::BorrowedProviderAuthStore>,
 ) -> Result<(), AgentdError> {
     let notes_objective = config.notes_objective();
     let desktop_objective = config.desktop_objective();
@@ -636,15 +635,37 @@ async fn run_with_admitted_evidence_store(
         let app_lifetime = cancellation.clone();
         tasks.spawn_required("codex-app-server", async move {
             {
-                let app_server = run_app_server(
-                    app_identity,
-                    arg0_paths,
-                    cognitive_runtime,
-                    app_state,
-                    production_writer_host,
-                    app_socket,
-                    app_server_model_tools,
-                );
+                let app_server = async {
+                    match borrowed_provider_auth_store {
+                        None => {
+                            run_app_server(
+                                app_identity,
+                                arg0_paths,
+                                cognitive_runtime,
+                                app_state,
+                                production_writer_host,
+                                app_socket,
+                                app_server_model_tools,
+                            )
+                            .await
+                        }
+                        Some(provider) => {
+                            run_app_server_with_provider(
+                                app_identity,
+                                arg0_paths,
+                                cognitive_runtime,
+                                app_state,
+                                production_writer_host,
+                                app_socket,
+                                AppServerStartupProfile {
+                                    model_tools: app_server_model_tools,
+                                    borrowed_provider_auth_store: Some(provider),
+                                },
+                            )
+                            .await
+                        }
+                    }
+                };
                 tokio::pin!(app_server);
                 tokio::select! {
                     result = &mut app_server => result,

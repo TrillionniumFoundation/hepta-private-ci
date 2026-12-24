@@ -488,7 +488,7 @@ mod tests {
             )
             .expect("commit");
         assert_eq!(owner.reload(&receipt).expect("reload"), state);
-        let private_directory = tempfile::tempdir().expect("private fixture directory");
+        let private_directory = crate::test_support::artifact_test_dir();
         let path = private_directory.path().join("state.snapshot");
         let _ = std::fs::remove_file(&path);
         owner.persist(&path).expect("persist");

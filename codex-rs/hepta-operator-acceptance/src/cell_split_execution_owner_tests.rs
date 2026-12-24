@@ -158,10 +158,20 @@ fn trust() -> CellSplitOwnerTrustV1 {
     trust_for(&plan())
 }
 
-// The production durable owner deliberately rejects group/other-readable roots.
-// TempDir defaults are platform/runner-dependent, so fixtures must explicitly
-// construct the same private directory that the production owner requires.
-fn private_tempdir() -> tempfile::TempDir {
+struct PrivateFixtureDirectory {
+    _root: tempfile::TempDir,
+    path: std::path::PathBuf,
+}
+
+impl PrivateFixtureDirectory {
+    fn path(&self) -> &std::path::Path {
+        &self.path
+    }
+}
+
+// Keep the temporary parent alive while Windows uses a separately created,
+// canonical private child. Existing objects are never adopted or re-permissioned.
+fn private_tempdir() -> PrivateFixtureDirectory {
     let root = tempfile::tempdir().expect("root");
     #[cfg(unix)]
     {
@@ -169,7 +179,19 @@ fn private_tempdir() -> tempfile::TempDir {
         fs::set_permissions(root.path(), fs::Permissions::from_mode(0o700))
             .expect("private fixture directory");
     }
-    root
+    #[cfg(windows)]
+    let path = {
+        let path = root.path().join("owner");
+        drop(
+            codex_utils_path::create_private_state_directory(&path)
+                .expect("create private fixture directory"),
+        );
+        path.canonicalize()
+            .expect("canonical private fixture directory")
+    };
+    #[cfg(not(windows))]
+    let path = root.path().to_path_buf();
+    PrivateFixtureDirectory { _root: root, path }
 }
 
 fn plan() -> CellSplitExecutionPlanV1 {
@@ -1613,3 +1635,6 @@ fn oversized_owner_directory_fails_before_writing_frozen_plan() {
     assert!(!root.path().join("cell-split-frozen-plan.json").exists());
     assert_eq!(state.borrow().executions, 0);
 }
+
+#[path = "cell_split_execution_metrics_tests.rs"]
+mod metrics_tests;

@@ -348,7 +348,7 @@ fn write_test_registry(root: &Path) -> PathBuf {
 
 #[test]
 fn independent_server_reads_real_durable_domain_and_signs_client_challenge() {
-    let root = tempfile::tempdir().expect("private registry");
+    let root = crate::test_support::private_tempdir("private registry");
     let file = write_test_registry(root.path());
     let (socket, listener) = listener(root.path());
     let server = thread::spawn(move || {
@@ -378,7 +378,7 @@ fn independent_server_reads_real_durable_domain_and_signs_client_challenge() {
 
 #[test]
 fn independent_server_fences_revoked_domain_before_signed_reply() {
-    let root = tempfile::tempdir().expect("private registry");
+    let root = crate::test_support::private_tempdir("private registry");
     let file = write_test_registry(root.path());
     let mut backend = DiskAuthoritativeRegistry::open(file.clone());
     // First read succeeds; the next read observes an externally revoked
@@ -404,7 +404,7 @@ fn independent_server_fences_revoked_domain_before_signed_reply() {
 
 #[test]
 fn independent_server_rejects_caller_supplied_highwater_and_missing_domain() {
-    let root = tempfile::tempdir().expect("private registry");
+    let root = crate::test_support::private_tempdir("private registry");
     let file = write_test_registry(root.path());
     let mut service = CellSplitMonotonicRpcServiceV1::new(
         DiskAuthoritativeRegistry::open(file.clone()),
@@ -473,7 +473,7 @@ fn replace_test_frontier(path: &Path, frontier: &CellSplitMonotonicDurableFronti
 
 #[test]
 fn same_signer_denies_rolled_back_or_equivocated_frontier() {
-    let root = tempfile::tempdir().expect("private registry");
+    let root = crate::test_support::private_tempdir("private registry");
     let file = write_test_registry(root.path());
     let original: CellSplitMonotonicDurableFrontierV1 =
         serde_json::from_slice(&std::fs::read(&file).expect("original record"))
@@ -527,7 +527,7 @@ fn same_signer_denies_rolled_back_or_equivocated_frontier() {
 
 #[test]
 fn same_signer_allows_epoch_rollover_only_with_new_durable_source_sequence() {
-    let root = tempfile::tempdir().expect("private registry");
+    let root = crate::test_support::private_tempdir("private registry");
     let file = write_test_registry(root.path());
     let original: CellSplitMonotonicDurableFrontierV1 =
         serde_json::from_slice(&std::fs::read(&file).expect("original")).expect("typed original");
