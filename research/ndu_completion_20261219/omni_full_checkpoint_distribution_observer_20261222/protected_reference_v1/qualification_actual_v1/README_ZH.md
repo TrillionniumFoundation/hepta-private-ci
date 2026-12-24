@@ -1,0 +1,11 @@
+# protected-reference 离线资格实际结果
+
+实际 H 1a2a883008d-d253-1d64d / ea28f4ab3aa932fb12c0d8684b97a7c8313c42ab88d68a00b0aaa641637df4bd 返回整数0，stdout46 B、stderr0 B、双EOF及完整持久已确认终态。3件原始结果共300112 B已全部全文回读、核SHA并按原字节保存。
+
+原78项/318检查与新增30项/180检查均实际通过，共108项/498检查，7接受、101指定拒绝，0未运行，首错和清理错为空。138个输入身份首末完全相同；原部署、源码、UNKNOWN与模型均未改动。
+
+新P01在真实固定官方wheel字节上通过提取、短写、fsync与完整读回，文件系统为显式模拟；P02第二次cache命中不重复获取/写入。N19保留实际模拟读回704289 B；N20及N28保留1000 B部分模拟写、首错和全部清理notes。N05–N08在whole-SHA门拒绝，format_guard_reached=false，未将其记作深层格式分支的独立覆盖。
+
+0.5939571128692478秒是内部开始至RESULT前的墙钟窗口，CPU0.56245678秒；不含完整H收尾，也不是GPU或模型速度。模型、provider库打开、HTTP、native-library load均0。actual_protected_directory_admitted、actual_provider_directory_admitted和provider_copy_actual_passed均false；离线通过不能替代真实云目录和模型请求。
+
+生产源及修订的冻结资格均在父提交c4fb67ed3b8d8694ead2c8e3c981d4e5cc6c6a37可追溯。下一步保留全部原来源与目录准入条件，继续检查真实云任务的既有授权和可用路径；原ba1f失败与5e UNKNOWN不重放、不改写。
