@@ -1,6 +1,6 @@
 # Cell 系统全仓审计与持续实现：2026-12-23
 
-综合架构、七谱系进展、条件性推导、负结果和逐阶段证据见 [AUDIT_ZH.md](AUDIT_ZH.md)。第八版前研究证据已推至8e0d6cc4，产品候选至ae3eabde；main最近核对为8ff72549。代码位于[PR #8792](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8792)，研究与原件位于[PR #8781](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8781)。候选不等于main默认启用。
+综合架构、七谱系进展、条件性推导、负结果和逐阶段证据见 [AUDIT_ZH.md](AUDIT_ZH.md)。第九版前研究证据已推至aec548ba，产品候选至ae3eabde；main最近核对为8ff72549。代码位于[PR #8792](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8792)，研究与原件位于[PR #8781](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8781)。候选不等于main默认启用。
 
 全仓结构盘点覆盖初始主线18,174路径，深入审阅七谱系/HIA/owner/学习采用等关键链；没有据此宣称逐行读完5,878个历史heads。原版本关系见 [SOURCE_PUBLICATION.json](SOURCE_PUBLICATION.json)。
 
@@ -19,15 +19,16 @@
 | [cj05_split_install_v3](cj05_split_install_v3/) | 10→5+5安装，13定向、386全套 | 定向为子集；默认采用和结构收益未完成 |
 | [r1_parameter_reader_v5](r1_parameter_reader_v5/) | CURRENT三manifest、完整head、原owner核对；386/310两片全套 | 两代真实学习与未来E |
 | [learn_a1_reader555b_v1](learn_a1_reader555b_v1/) | 106 native、52 Reader；1,285成员原件 | 人工bias改善label1、恶化label0，不是正式学习收益 |
-| [learn_a2_history_v6_v8](learn_a2_history_v6_v8/) | V6编译/V7期限/V8运行时原失败与未知上界完整保留 | V9实际30案例/133 Reader通过，限定fix/fmt正在收尾 |
+| [learn_a2_history_v6_v8](learn_a2_history_v6_v8/)、[learn_a2_v9](learn_a2_v9/) | 旧失败保留；V9实际30案例/133 Reader通过，恢复与fmt完成，18最终源码/1504原件已发布 | 已资格二进制绑定tested源码；格式化后无重建重测 |
 | [learn_baselines_v2](learn_baselines_v2/)、[learn_cost_ledger_v1](learn_cost_ledger_v1/)、[learn_chain_ledger_v1](learn_chain_ledger_v1/) | 基线34、成本31、采用链38各自通过 | A4全流程有限资格与56单元协调 |
 | [learn_har_official_preparation_v2](learn_har_official_preparation_v2/) | 官方ZIP61,005,872B，原curator一次成功，1,243去重窗口 | 原ZIP及21文件保留ROG，0模型评价 |
 | [learn_r1_design_v1/theory_addendum_v1](learn_r1_design_v1/theory_addendum_v1/) | 强凸目标、BVLS、浮点/定点误差、精确梯度差距界 | 数学界尚未伪报为正式HAR测量 |
 | [windows_writer_handle_v7](windows_writer_handle_v7/) | 47定向、另792全套/3跳过，10 test-only文件 | 原OS33与观察器失败保留 |
 | [v8_default_sandbox_v1](v8_default_sandbox_v1/)、[v8_smoke_feature_v1](v8_smoke_feature_v1/) | 默认sandbox与显式feature选择；release/sandbox各6项原测试+fix/fmt | 不等于原生V8/Bazel源构建通过 |
-| [ci_v8_d4_originals_v1](ci_v8_d4_originals_v1/) | d4八项BuildBuddy capability UNAVAILABLE/exit37完整原日志 | ae新head CI独立记录 |
+| [ci_v8_d4_originals_v1](ci_v8_d4_originals_v1/)、[ci_v8_ae_originals_v1](ci_v8_ae_originals_v1/) | d4和ae各八项本次完整日志，均远程能力查询UNAVAILABLE/exit37 | ae的Cargo smoke未达到；不猜远端根因 |
+| [credit_version_v1](credit_version_v1/) | 独立版本/共同祖先信用与退役界，256轨迹和1024界检查；独立静态理论审阅 | 未来持续可塑合同；未改A4或声称任务收益 |
 
-A2 V9只修研究driver的Tokio MultiThread配置，1 worker/1 blocking thread；原30案例完成133 Reader、207 Cell帧/207 witness帧，19项拒绝均0模型开始。原编译392.507515240秒，资格45.850388337秒，官方数据/训练/native均0。旧失败不被新通过覆盖。
+A2 V9只修研究driver的Tokio MultiThread配置，1 worker/1 blocking thread；原30案例完成133 Reader、207 Cell帧/207 witness帧，19项拒绝均0模型开始。原编译392.507515240秒，资格45.850388337秒，官方数据/训练/native均0。旧失败不被新通过覆盖。scoped fix范围外两文件恢复后最终fmt完成；18份最终源码位于learn_a2_v9/final-source/，资格二进制仍对应原tested字节。
 
 A4已有实际Reader/native输出→不可变head→固定完整轨迹的静态绑定；七臂协调与有限资格尚未完成。实测h cgroup包含supervisor+controller，正在绑定原job身份并计整个cgroup成本；projection异常须保留原reservation和热/冷阻断，最终收尾亦须计量。
 

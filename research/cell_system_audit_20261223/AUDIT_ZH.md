@@ -1,6 +1,6 @@
 # Hepta 细胞系统全仓结构审计、研究判断与 HIA 开发方案
 
-日期：2026-12-23，America/New_York。第八版更新边界：研究证据已到 8e0d6cc4，产品候选已到 ae3eabde，main 最近核对为 8ff72549。各历史实验继续绑定各自的源码、工具和原始回执；本版更新不表示旧测试在最新 head 全部重跑。持续工作的时长、调用次数与成本均以实际记录为准。
+日期：2026-12-23，America/New_York。第九版更新边界：研究证据已到 aec548ba，产品候选已到 ae3eabde，main 最近核对为 8ff72549。各历史实验继续绑定各自的源码、工具和原始回执；本版更新不表示旧测试在最新 head 全部重跑。持续工作的时长、调用次数与成本均以实际记录为准。
 
 ## 一、结论与推荐路线
 
@@ -10,7 +10,7 @@ Hepta 有建设以 cell 为基本单位的仿生 AI 系统的可行基础。现�
 
 基本设计建议为 **一套共同执行 stem、四种初始内核家族、七个功能谱系、动态实例数量**。共同执行 stem 是合同和生命周期；共享 encoder 是须测量成本与迁移效果的实现选项。七个谱系不要求七份大模型或七个常驻进程。现有框架应围绕状态、内核、日志和实际消费者做针对性重构，保留已经有效的 owner 和恢复基础。
 
-## 当前执行边界（第八版）
+## 当前执行边界（第九版）
 
 产品候选见 [PR #8792](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8792)，研究与原件见 [PR #8781](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8781)。两条线仍与 main 分开。结构盘点覆盖全仓，深入审阅集中于七谱系、HIA、owner、学习采用和真实消费链；没有把数千历史分支的清单称为逐行审阅。
 
@@ -25,7 +25,7 @@ Hepta 有建设以 cell 为基本单位的仿生 AI 系统的可行基础。现�
 | Windows 文件锁 | 47 定向；另一次 792 全套、3 跳过；10 个 test-only 文件已推 | Windows/Bazel CI 的结果按实际 head 独立记录 |
 | V8 sandbox 配置 | 默认feature修复d4ea41d2；workflow显式feature选择修复ae3eabde，官方release/sandbox两组各6项原测试及fix/fmt通过 | 新head的完整CI；BuildBuddy capability获取失败另列 |
 
-A2 V6的编译失败、V7的期限资格失败和V8的Tokio运行时资格失败已完整发布至 `learn_a2_history_v6_v8`。V7/V8各自保留32次已核Reader及首个owned调用的未知上界，后续成功不抹去旧成本。V9只将研究驱动改为原managed-worker要求的多线程Tokio运行时，并限定1 worker、1 blocking thread；实际构建和原30案例资格均通过，133次Reader、207个Cell帧和207个witness帧，19项预期拒绝均为0模型开始。源/二进制与原截止分别核对，正在限定范围fix/fmt，尚未报告正式数据收益。CJ04两次取消均为exit−15、非7200秒timeout，取消原件没有发起者信息；36候选/95guards/11,137文件保持不变。
+A2 V6的编译失败、V7的期限资格失败和V8的Tokio运行时资格失败已完整发布至 `learn_a2_history_v6_v8`。V7/V8各自保留32次已核Reader及首个owned调用的未知上界，后续成功不抹去旧成本。V9只将研究驱动改为原managed-worker要求的多线程Tokio运行时，并限定1 worker、1 blocking thread；实际构建和原30案例资格均通过，133次Reader、207个Cell帧和207个witness帧，19项预期拒绝均为0模型开始。源/二进制与原截止分别核对；scoped fix原命令0、外层范围检查1，两个已有文件精确恢复后fmt及diff检查0。最终18源码与1504成员轻量原件已推，最终格式化后不重编重测，资格二进制仍绑定tested源码。尚未报告正式数据收益。CJ04两次取消均为exit−15、非7200秒timeout，取消原件没有发起者信息；36候选/95guards/11,137文件保持不变。
 
 当前证据支持“共同 stem、四内核家族、七功能谱系、动态实例数”的研究路线。七谱系共同学习、改进器本身的多代增强和全面超过既有 agent，仍分别需要任务级、递归级和强基线比较证据。
 
@@ -723,7 +723,7 @@ b862的native shard2真实跑5,280项，5,279通过、一项V8 sandbox feature�
 
 默认sandbox修复后，release smoke的Cargo调用也须显式关闭默认feature。产品ae3eabde只给原workflow的cargo_args加入 `--no-default-features`，原SANDBOX=true条件继续追加 `--features sandbox`。两组运行从修改后workflow提取的实际Bash块，使用各自SHA固定的官方archive/bindings和独立Cargo target，原测试各6项通过。两次Cargo编译实际发生；原字段new_source_builds=0仅指没有新构建原生V8/Bazel源码，不能解释为没有编译。
 
-release原命令34.969259308秒、sandbox34.870161997秒；随后原scoped fix 10.435667093秒、fmt 0.464670241秒通过，fix/fmt后没有重测。完整40份文本、原6终态和固定源码已发布 `v8_smoke_feature_v1`。d4的八个远端源构建均在BuildBuddy capability fetch出现gRPC UNAVAILABLE/exit37，未到编译或smoke；完整八日志与source snapshots发布 `ci_v8_d4_originals_v1`。通用错误不指明凭据、租户或服务的具体原因，ae新head远端CI独立记录。
+release原命令34.969259308秒、sandbox34.870161997秒；随后原scoped fix 10.435667093秒、fmt 0.464670241秒通过，fix/fmt后没有重测。完整40份文本、原6终态和固定源码已发布 `v8_smoke_feature_v1`。d4的八个远端源构建均在BuildBuddy capability fetch出现gRPC UNAVAILABLE/exit37，未到编译或smoke；完整八日志与source snapshots发布 `ci_v8_d4_originals_v1`。ae新head的八个Linux任务也逐项取得本次完整原日志，实际checkout为2c859b801c7dd70e68b675c2a9ed811db267c2bd，父为8ff与ae、tree14e6cd；八项均在同类远程能力查询/仓映射阶段exit37，尚未到Cargo smoke，见 `ci_v8_ae_originals_v1`（f1574a02）。通用错误不指明凭据、租户或服务的具体原因，未重跑CI或改变远程策略。
 
 ### 10.23 固定 Q/K 目标、量化误差与差距上界
 
@@ -739,9 +739,19 @@ release原命令34.969259308秒、sandbox34.870161997秒；随后原scoped fix 1
 
 ### 10.24 运行原件、未完成前缀和完整计量
 
-CJ04 V5/V6分别保留cancelled/−15、非timeout终态；V6任务墙钟464.404秒与原unit CPU458.984秒不能当作测试通过。只有原Neuron5可继承，继承核对原JUnit/命令UUID与源码；Worker2、Agentd5和三crate full仍未完成。原signal15不是断言失败，取消记录没有actor/reason。
+CJ04 V5/V6分别保留cancelled/−15、非timeout终态；V6任务墙钟464.404秒与原unit CPU458.984秒不能当作测试通过。只有原Neuron5可继承，继承核对原JUnit/命令UUID与源码；Worker2、Agentd5和三crate full仍未完成。原signal15不是断言失败，取消记录没有actor/reason。V7已冻结为原Worker2→Agentd5→同一原full3三段，前两次569610ms和464404ms计入原7200000ms；剩余6165986ms由同一monotonic/boot/time-namespace截止约束，阶段间等待亦收费。唯一Worker阶段已启动为1a2a586257e-d253-1702b，其他阶段需前驱真实终态，尚不计通过。
 
 A4只读观测得到同cgroup的supervisor2323884/controller2323885，经原started/child metadata、boot:start ticks与PPID关联。后续源码按每个实际新job的身份绑定，不固定复用这两个历史PID。CPU与峰值计整个cgroup，排除无关进程同时保留监督开销；原观测0数据/0模型/0native。源码还须保留projection失败时的原reservation、阻断热/冷后续准入并覆盖最终科学核验与留存成本。
+
+### 10.25 参数版本信用与持续可塑性的合同
+
+新增 `credit_version_v1`（9ed2cb45、aec548ba）：对固定实际版本日程、输入/路由和可微声明参考映射，独立版本信用满足 \(E_{t+1}^v=J_tE_t^v+B_t\mathbf1_{v=v_t}\)。保留旧状态而采用新参数时，新版本条件信用不能直接继承旧版本trace；共同祖先信用还须乘实际参数采用映射的Jacobian。若初态也依赖祖先，额外项为 \(\Phi_{t,0}D_as_0\)，必须传播到当前时刻。
+
+统一诱导2范数下，0≤q<1、\(\|J_t\|\le q,\|B_t\|\le b,\|\nabla_s\ell\|\le g\)，连续活动L步后退役的独立版本信用有界于 \(gbq^{t-\tau}(1-q^L)/(1-q)\)。共同祖先的遗漏上界还须乘各 \(\|D_a\Theta_v\|\) 再求和；状态收缩本身不约束采用映射放大。状态迁移、显式读取退役参数和不可微量化边界各有单独语义，不能静默截断。
+
+独立展开多项式与版本递推的原一次Fraction资格覆盖256轨迹、2048转移、8192状态梯度与8192损失梯度核对；1024项退役界检查含580个取等案例，q=1保留不衰减反例。该数学检查0.494322799秒，0正式数据、Reader/native/训练；不证明产品已实现此信用库，也不证明更新收益。独立静态审阅只审理论，不冒充第二次数值实验。
+
+这一结果把干细胞合同推进到明确的信用坐标、版本、初态依赖、反馈读取集合、实际采用/状态迁移映射和有界版本库。它是后续持续可塑实现的要求；当前固定Q/K、独立窗口、25参数HAR协议保持不变。
 
 ## 十一、接续工作的实际验收顺序
 
@@ -762,7 +772,7 @@ P3的固定QK/25参数任务是严格受控的第一步。它能比较本地更�
 
 ## 十二、源码与证据入口
 
-- [第八版前已发布源码与证据8e0d6cc4](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/8e0d6cc4ee76b28a5d0a3464a4e933d52d9e9d65/research/cell_system_audit_20261223)，[产品候选ae3eabde](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/ae3eabdeea4cd5cb2df8d5667d0cbff3ff7c4862)
+- [第九版前已发布源码与证据aec548ba](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/aec548baa7e887b3a04f8b1f52105bdb10a0e1b3/research/cell_system_audit_20261223)，[产品候选ae3eabde](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/ae3eabdeea4cd5cb2df8d5667d0cbff3ff7c4862)
 - [修复分支PR8792](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8792)，[研究分支PR8781](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8781)
 
 - [主线开发方向](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e55140041978c97454b0ba0d66f7b6b833e97850/docs/DEVELOPMENT.md)
