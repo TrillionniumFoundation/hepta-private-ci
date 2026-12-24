@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.mixed96.saved-robust.resources.v1",
+  "source_only": true,
+  "H": {
+    "timeout_seconds": 600,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100
+  },
+  "cooperative": {
+    "study_seconds": 540,
+    "finalization_seconds": 590,
+    "after_stdout_check": true
+  },
+  "originals": {
+    "files": 106,
+    "bytes": 224249776,
+    "minimum_two_pass_bytes": 448499552,
+    "TRACE_files": 48,
+    "TRACE_compressed_bytes": 222044942,
+    "CE_TRACE_files": 48,
+    "CE_TRACE_compressed_bytes": 631360,
+    "all_fixed_IDs": 512,
+    "trial_count": 3,
+    "original_scalar_rows": 1536
+  },
+  "reads": {
+    "all_regular_bytes_cap": 1073741824,
+    "all_regular_file_attempts_cap": 768,
+    "startup_regular_bytes_cap": 67108864,
+    "source_file_cap": 1048576,
+    "original_single_file_cap": 16777216,
+    "NPZ_opens": 0,
+    "NPY_bytes": 0,
+    "maps_files": 2,
+    "maps_total_request_cap": 2097154,
+    "maps_total_return_cap": 2097152,
+    "gzip_volumes": 96,
+    "gzip_TRACE_volume_return_cap": 134217728,
+    "gzip_CE_volume_return_cap": 1048576,
+    "gzip_return_with_sentinels_cap": 6492782688,
+    "TRACE_line_return_cap": 16777216,
+    "CE_line_return_cap": 65536,
+    "one_shared_overflow_or_EOF_sentinel_per_volume": true
+  },
+  "arithmetic": {
+    "checked_Fraction_attempt_cap": 100000,
+    "checked_Fraction_return_bit_cap": 16384,
+    "complete_path_expected_checked_Fraction_returns": 69306,
+    "static_breakdown": {
+      "per_row_saved_read_and_cheap_crosscheck": 37,
+      "rows": 1536,
+      "Fold_initialization": 33,
+      "Fold_finish": 96,
+      "three_robust_analyze": 12345
+    },
+    "fixed_import_Fraction_constructors": 1,
+    "moment_input_integer_bits": 4096,
+    "robust_ratio_integer_bits": 4115,
+    "new_exp_calls": 0,
+    "new_log_calls": 0,
+    "new_model_calls": 0,
+    "new_AD_calls": 0,
+    "new_LP_solves": 0
+  },
+  "output": {
+    "complete_files": 17,
+    "aggregate_bytes_cap": 33554432,
+    "single_file_bytes_cap": 16777216,
+    "jsonl_line_bytes_cap": 65536,
+    "first_last_sources_and_runtime": true,
+    "all_originals_final_full_hash": true
+  },
+  "disk": {
+    "start_free_bytes": 268435456,
+    "keep_free_bytes": 134217728
+  },
+  "failure": "Any missing source, malformed row, cap, unequal aggregation, or close/readback failure remains unresolved_incomplete. Original outputs are read-only; no retry or selector change.",
+  "interpretation": "External H limits and cooperative checks bound the attempt; successful completion requires actual H exit0 and complete readback. Gzip counters cover bytes returned to the application, not decoder internal temporary work."
+}

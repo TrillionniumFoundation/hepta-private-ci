@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.mixed96.saved-robust.request.v1",
+  "executed": false,
+  "authority": "Root only after source review and actual publication",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-X",
+      "pycache_prefix=/home/qian-qi/.cache/ndu-mixed96-saved-robust-result-282018167c22-v1/cache_v1",
+      "/home/qian-qi/.cache/ndu-mixed96-saved-robust-source-282018167c22-v1/source_v1/run_saved_robust.py",
+      "--manifest-sha256",
+      "FILL_ACTUAL_SOURCE_MANIFEST_SHA256"
+    ],
+    "cwd": "/home/qian-qi/.cache",
+    "timeout_seconds": 600,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "idempotency_key": "ndu-mixed96-saved-robust-282018167c22-v1"
+  },
+  "output": "/home/qian-qi/.cache/ndu-mixed96-saved-robust-result-282018167c22-v1/result_v1",
+  "creation": "Entry creates one absent owned root and cache/result children. Do not precreate output, overwrite or replay UNKNOWN.",
+  "requires": [
+    "exact current source manifest argument",
+    "106 original files readable with fixed whole pins",
+    "same 158-file stdlib runtime",
+    "Root actual original mixed96 H evidence"
+  ],
+  "scientific_scope": "Only new rational analysis of original saved scalars. No model/AD/LP/exp/log/NPZ decode; no old64 robust-result transfer."
+}
