@@ -1,5 +1,7 @@
 # Hepta 的七类细胞能否持续改进自己
 
+[跨进程 CJ04 结算与截断](PROCESS_ZH.md)使用 13 个独立进程验证两笔逆序结算和一次缺失返回。两笔更新停在候选状态。
+
 **[最新审计、七类细胞与未闭合问题](CONTINUATION_ZH.md)** · [5,903 个分支](inventory_new.json) · [原学习协调器](OBSERVED_ZH.md) · [全部 64 个历史前缀](PREFIX_HISTORY_ZH.md) · [改进器跨底座验证](CROSS_ZH.md) · [可恢复分支](LEAF_ZH.md) · [复核 20 个 HIA 标量核](REPRODUCE_MORE.md)
 
 以下保留首轮采样的数字与结论。后续验证发现适合的基线随数据变化，图像任务优先使用低成本条件阈值，模拟助手任务必须同时比较按角色拟合的回归头。

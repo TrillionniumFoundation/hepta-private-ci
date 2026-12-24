@@ -91,6 +91,11 @@ def run(compiler,root):
         return {k:v for k,v in r.items() if k not in ("device","seconds","numpy","pytorch")}
     ensure(principal(json.loads((root/"evidence_cpu.json").read_bytes()))==
            principal(report("evidence_cpu"))==principal(report("evidence_t4")),"evidence parity")
+    reviewed = report("process_audit")
+    custody = reviewed.pop("custody")
+    ensure(json.loads(command("process_check"))==reviewed,"independent process recovery")
+    ensure(sum(a["confirmed"] for a in custody.values())==36 and
+           sum(a["unconfirmed"] for a in custody.values())==1,"retained confirmations")
     check_tables()
     print("ok evidence comparison and published arithmetic, including negative decisions")
 
