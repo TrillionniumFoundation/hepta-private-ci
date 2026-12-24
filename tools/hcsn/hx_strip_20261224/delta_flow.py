@@ -1,4 +1,4 @@
-"""FP32 increments around the FP64 zero-drive trajectory. Eight-frame baseline contract."""
+"""FP32 increments around the FP64 zero-drive trajectory. Eight frames, optional per-unit contracts."""
 
 import torch
 from torch import nn
@@ -51,6 +51,10 @@ class CenteredFlow(nn.Module):
 
         add("grid", pair32(merged(ref.grid)))
         add("mix", ref.mix)
+        add("center", ref.center)
+        add("nominal", nominal)
+        add("directions", ref.grid[..., 3:])
+        add("rest", ref.rest[3:])
         _, c, p = split_channels(ref.rest, nominal)
         response = ref(torch.zeros(1, 8, 1, dtype=torch.double))
         zero = torch.zeros(1, dtype=torch.double)
@@ -78,7 +82,7 @@ class CenteredFlow(nn.Module):
             z = torch.zeros(len(starts), 1, 1)
             add(f"drift{i}", self.sample(i, z, z))
 
-    def sample(self, i, age_delta, dist_delta):
+    def sample(self, i, age_delta, dist_delta, delta_c=None):
         anchor = getattr(self, f"origin{i}")[:, None, None, :]
         offset = getattr(self, f"offset{i}")[:, None, None, :]
         a, wa = centered_axis(anchor[..., 0], offset[..., 0] + age_delta * 256)
@@ -87,9 +91,15 @@ class CenteredFlow(nn.Module):
         ref = getattr(self, f"base{i}")[:, None, None, None, None, :, :]
         delta = pairs - ref
         field = delta[..., 0] + delta[..., 1]
-        return interpolate(interpolate(field, wb.unsqueeze(-2)), wa)
+        result = interpolate(interpolate(field, wb.unsqueeze(-2)), wa)
+        if delta_c is not None:
+            terms = self.directions[a.unsqueeze(-1), b.unsqueeze(-2)]
+            vec = interpolate(interpolate(terms, wb.unsqueeze(-2)), wa)
+            survival, h = result.unbind(-1)
+            result = torch.stack([survival, h + (vec * delta_c).sum(-1)], -1)
+        return result
 
-    def forward(self, drive):
+    def forward(self, drive, logits=None):
         if drive.ndim != 3 or not drive.numel() or not 1 <= drive.size(1) <= 8:
             raise ValueError("expected nonempty [batch, 1 to 8 frames, units]")
         if (
@@ -98,6 +108,15 @@ class CenteredFlow(nn.Module):
             or self.grid.dtype != torch.float32
         ):
             raise ValueError("FP32 reference increments require FP32 inputs and buffers")
+        delta_c = None
+        if logits is not None:
+            if (
+                logits.shape != (drive.size(-1), 2)
+                or logits.device != drive.device
+                or logits.dtype != drive.dtype
+            ):
+                raise ValueError("expected matching [units,2] logits")
+            delta_c = coefficients(logits) - self.nominal
         zero = torch.zeros_like(drive[:, 0])
         clocks = [zero]
         bounds = [zero]
@@ -107,13 +126,15 @@ class CenteredFlow(nn.Module):
             history = range(3, i + 1)
             ages = time - torch.stack([zero, *(clocks[j] for j in history)])
             dist = -torch.stack([zero, *(bounds[j] for j in history)])
-            changes = self.sample(i, ages, dist) - getattr(self, f"drift{i}")
+            changes = self.sample(i, ages, dist, delta_c) - getattr(self, f"drift{i}")
             base = getattr(self, f"base{i}")[:, None, None, :, 0]
             weights = torch.cat([d.new_ones(1), self.mass_base[: max(i - 2, 0)]])[
                 :, None, None, None
             ]
             delta_w = torch.stack([zero, *(fires[j - 3] for j in history)])[..., None]
             survived, feedback = (weights * changes + delta_w * (base + changes)).sum(0).unbind(-1)
+            if delta_c is not None:
+                feedback = feedback - (self.rest * delta_c).sum(-1)
             fires.append(-sum(fires[-2:], zero) - survived)
             bounds.append(0.35 * bounds[-1] + 0.08775 * dtanh(self.feedback_base[i], feedback))
             clocks.append(time)
@@ -125,3 +146,31 @@ class CenteredFlow(nn.Module):
             ],
             1,
         )
+
+
+class CenteredNetwork(nn.Module):
+    """Share an existing model's parameters. Only the eight-frame computation changes."""
+
+    def __init__(self, model):
+        super().__init__()
+        self.model = model
+        self.delta = CenteredFlow().to(model.head.weight.device)
+        if (
+            model.head.weight.dtype != torch.float32
+            or not torch.equal(model.flow.mix, self.delta.mix)
+            or not torch.equal(model.flow.center, self.delta.center)
+        ):
+            raise ValueError(
+                "expected a calibrated FP32 network with the original causal transform"
+            )
+
+    def encode(self, x):
+        if x.ndim != 3 or not x.numel() or x.shape[1:] != (8, self.model.blocks[0].in_features):
+            raise ValueError("expected one complete eight-frame window")
+        for i, block in enumerate(self.model.blocks):
+            driven = torch.stack([block(a.contiguous()) for a in x.unbind(1)], 1)
+            x = self.delta(driven, self.model.contract_logit[i]) + self.delta.message_zero
+        return x
+
+    def forward(self, x):
+        return self.model.head(self.encode(x).flatten(1))
