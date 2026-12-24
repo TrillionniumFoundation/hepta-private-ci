@@ -1,0 +1,37 @@
+(declare-fun initial_rsp () (_ BitVec 64))
+(declare-fun initial_caller_bytes () (Array (_ BitVec 64) (_ BitVec 8)))
+(declare-fun abi_word_2 () (_ BitVec 64))
+(declare-fun abi_word_1 () (_ BitVec 64))
+(declare-fun abi_word_0 () (_ BitVec 64))
+(assert (bvuge initial_rsp #x0000000000004000))
+(assert (bvule initial_rsp #xfffffffffffffff0))
+(assert (= (bvand initial_rsp #x000000000000000f) #x0000000000000008))
+(assert (let ((a!1 (bvor (ite (= abi_word_0 abi_word_1)
+                      #xfffffffffffffffe
+                      #xffffffffffffffff)
+                 (ite (= ((_ extract 62 52) abi_word_1) #b11111111111)
+                      #xffffffffffffffff
+                      #xfffffffffffffffe)
+                 (ite (= ((_ extract 62 52) abi_word_2) #b11111111111)
+                      #xffffffffffffffff
+                      #xfffffffffffffffe))))
+(let ((a!2 (ite true
+                (ite (= (bvnot a!1) #x0000000000000000)
+                     #x7ff0000000000000
+                     abi_word_2)
+                #x0000000000000000))
+      (a!3 (ite (not (= (bvnot a!1) #x0000000000000000))
+                abi_word_2
+                (ite (= (bvnot a!1) #x0000000000000000)
+                     #x7ff0000000000000
+                     #x0000000000000000)))
+      (a!4 (ite (not (= (bvnot a!1) #x0000000000000000))
+                initial_caller_bytes
+                (ite (= (bvnot a!1) #x0000000000000000)
+                     initial_caller_bytes
+                     initial_caller_bytes))))
+  (or (distinct (or false) (or false))
+      (and (not (or false)) (distinct a!2 a!3))
+      (distinct (ite true initial_caller_bytes initial_caller_bytes) a!4)))))
+
+(check-sat)
