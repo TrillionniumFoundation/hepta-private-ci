@@ -29,6 +29,15 @@ use codex_hepta_types::StableId;
 
 use crate::CognitiveContextItem;
 
+#[path = "memory_context_value.rs"]
+mod context_value;
+pub use context_value::MemoryContextValueCalibrationPinV1;
+pub use context_value::MemoryContextValueCalibrationRowV1;
+pub use context_value::MemoryContextValueCalibrationV1;
+pub use context_value::PinnedMemoryContextValueOwnerV1;
+pub use context_value::encode_memory_context_value_calibration_v1;
+pub use context_value::memory_context_value_semantics_v1;
+
 #[path = "cognitive_rank_predictions.rs"]
 mod predictions;
 pub(crate) use predictions::CognitiveRankPredictionsV1;
