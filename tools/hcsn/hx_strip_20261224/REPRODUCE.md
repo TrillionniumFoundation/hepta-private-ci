@@ -13,7 +13,7 @@ python3 summarize.py
 
 ## 计算环境
 
-本轮使用 Linux x86-64 CPU、Python 3.12.16、PyTorch 2.10.0+cpu、NumPy 2.3.5、SciPy 1.17.0、scikit-learn 1.8.0、mpmath 1.3.0、Git 和系统 C 工具链。独立任务和种子并发执行，每个进程单线程。已核对 [HeptaRuntime 的 Colab 和 Kaggle 接口](https://github.com/TrillionniumFoundation/hepta-runtime/blob/d47af0debb9c5dc3d07f334aa21ee8c9697b5f41/tools/cloud-compute/README.md)，本轮环境没有可调用的已配置云端 worker 和账号启动器。没有云端作业、GPU 时间或能耗结果。
+本轮使用 Linux x86-64 CPU、Python 3.12.16、PyTorch 2.10.0+cpu、NumPy 2.3.5、SciPy 1.17.0、scikit-learn 1.8.0、mpmath 1.3.0、Git 和系统 C 工具链。独立任务和种子并发执行，每个进程单线程。已核对 [HeptaRuntime 的 Colab 和 Kaggle 接口](https://github.com/TrillionniumFoundation/hepta-runtime/blob/d47af0debb9c5dc3d07f334aa21ee8c9697b5f41/tools/cloud-compute/README.md)，后续经已配置的路由主机完成 [Colab T4 实验](CUDA.md)。其余标注为 CPU 的数据不变。未测能耗。
 
 以下命令均在本目录运行。外部数据放在临时目录，生成结果与仓内存档分离。主机已有等价环境时可跳过安装。
 
