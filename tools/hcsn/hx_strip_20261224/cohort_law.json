@@ -1,0 +1,156 @@
+{
+  "semigroup": {
+    "spatial_cases": 40,
+    "max_spatial": [
+      1.1324274851176597e-14,
+      9.603429163007604e-15,
+      1.176836406102666e-14
+    ],
+    "initial_cases": 151,
+    "max_initial": 4.496403249731884e-15
+  },
+  "paired_replay": 2.5049406993105094e-15,
+  "trace_points": 8192,
+  "mesh": [
+    {
+      "dt": 0.1,
+      "b": 0.004092275779208683,
+      "cumulative": 0.009426897060842099,
+      "refractory_left": 0.0772239765022939
+    },
+    {
+      "dt": 0.05,
+      "b": 0.002190869644694237,
+      "cumulative": 0.0049255350219735705,
+      "refractory_left": 0.03937723242710478
+    },
+    {
+      "dt": 0.025,
+      "b": 0.0011544521029576565,
+      "cumulative": 0.0025411993706341285,
+      "refractory_left": 0.021580191288453843
+    },
+    {
+      "dt": 0.0125,
+      "b": 0.0005910651181854493,
+      "cumulative": 0.0012671822773904218,
+      "refractory_left": 0.010825948312613465
+    },
+    {
+      "dt": 0.00625,
+      "b": 0.0002989830199776264,
+      "cumulative": 0.0006336677667644341,
+      "refractory_left": 0.0053826914792693414
+    },
+    {
+      "dt": 0.003125,
+      "b": 0.000150348538351594,
+      "cumulative": 0.0003168567476441453,
+      "refractory_left": 0.0026802087185507917
+    }
+  ],
+  "table": [
+    {
+      "kind": "Direct",
+      "shape": null,
+      "mass_error": 2.220446049250313e-16,
+      "max_boundary_error": 0.0,
+      "max_incidence_error": 0.0,
+      "max_refractory_error": 0.0,
+      "min_mass": 0.0
+    },
+    {
+      "kind": "Table",
+      "shape": [
+        193,
+        49
+      ],
+      "mass_error": 2.220446049250313e-16,
+      "max_boundary_error": 2.279982984019699e-05,
+      "max_incidence_error": 0.0005552298935523892,
+      "max_refractory_error": 0.0005641712136656429,
+      "min_mass": 0.0
+    },
+    {
+      "kind": "Table",
+      "shape": [
+        385,
+        97
+      ],
+      "mass_error": 2.220446049250313e-16,
+      "max_boundary_error": 5.303748215082678e-06,
+      "max_incidence_error": 0.00014209012945609611,
+      "max_refractory_error": 0.00013646970943892445,
+      "min_mass": 0.0
+    },
+    {
+      "kind": "Table",
+      "shape": [
+        769,
+        193
+      ],
+      "mass_error": 2.220446049250313e-16,
+      "max_boundary_error": 1.434249171637994e-06,
+      "max_incidence_error": 3.4714489942744287e-05,
+      "max_refractory_error": 3.291309474820481e-05,
+      "min_mass": 0.0
+    },
+    {
+      "kind": "SmoothTable",
+      "shape": [
+        769,
+        193
+      ],
+      "mass_error": 2.220446049250313e-16,
+      "max_boundary_error": 1.3670925849969089e-06,
+      "max_incidence_error": 3.485417186943618e-05,
+      "max_refractory_error": 3.485417186943618e-05,
+      "min_mass": 0.0
+    }
+  ],
+  "chunk_equal": true,
+  "causal": true,
+  "delay_equal": true,
+  "max_feedback_change": 0.007281174496628892,
+  "bilinear": [
+    {
+      "total": 128,
+      "max_errors": {
+        "drive": 4.788974110932903e-10,
+        "blocks.0.weight": 4.4346167016318105e-10,
+        "blocks.0.bias": 1.203182404485581e-06,
+        "blocks.1.weight": 4.883064230742917e-10,
+        "blocks.1.bias": 1.8602934227784917e-05,
+        "head.weight": 1.7607141872960641e-12,
+        "head.bias": 3.836791995226463e-13
+      },
+      "step": 2e-06
+    },
+    {
+      "total": 128,
+      "max_errors": {
+        "drive": 1.1156986275172656e-08,
+        "blocks.0.weight": 7.817414980973436e-09,
+        "blocks.0.bias": 7.55139012431627e-09,
+        "blocks.1.weight": 7.728431318521078e-09,
+        "blocks.1.bias": 3.668870762751908e-09,
+        "head.weight": 2.98563708478472e-11,
+        "head.bias": 2.1300364250187442e-11
+      },
+      "step": 1e-07
+    }
+  ],
+  "gradient": {
+    "total": 128,
+    "max_errors": {
+      "drive": 8.282435700820989e-10,
+      "blocks.0.weight": 5.499846203460557e-10,
+      "blocks.0.bias": 9.863665717535497e-10,
+      "blocks.1.weight": 2.995697509500239e-10,
+      "blocks.1.bias": 2.5012039661653773e-10,
+      "head.weight": 2.3401437038161887e-12,
+      "head.bias": 1.5593082380860324e-12
+    },
+    "step": 2e-06
+  }
+}
