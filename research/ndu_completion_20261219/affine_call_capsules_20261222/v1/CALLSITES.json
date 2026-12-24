@@ -1,0 +1,56 @@
+{
+  "schema": "ndu.same-image.call-capsules.byte-observation.v1",
+  "scope": "read-only exact byte offsets, not executed decoder or callee proof",
+  "source_sha256": "cf68384259202610de61344d2d19ac146fa882b2c2e84b45f4cf2be132319a7f",
+  "image_sha256": "01f1c51157ff814e95eca3cc13c80cd35fe8a9fdba7bb1e162924cb36b701742",
+  "calls": [
+    {
+      "id": "f0_f4_first",
+      "caller": "f0",
+      "call_offset": 3765,
+      "start": 3737,
+      "end": 3784,
+      "bytes": 47,
+      "sha256": "18d758763243709c2306c658977d192aa1553192f4f88ecc1c21316b29c4796c",
+      "hex": "488b85c0fbffff488985d0f2ffff488dbdd0f2ffff488db5d0f4ffffe83a1d0000488b85d0f4ffff488985a0fbffff",
+      "block": "block bInputs(v49:readbuf,v50:mutbuf,v51:mutbuf,v52:u64,v53:u64,v54:u64)",
+      "call": "  v68:bool = call(v66) {\"function\":\"f4\"}"
+    },
+    {
+      "id": "f8_f6_first",
+      "caller": "f8",
+      "call_offset": 18930,
+      "start": 18888,
+      "end": 18949,
+      "bytes": 61,
+      "sha256": "4e32e303de092bcc8fe1a50732d7b206bbd25a06f430433d6af603736093f467",
+      "hex": "488b8520fbffff488985f0f7ffff488b8510fbffff48898500f8ffff488dbdf0f7ffff488db5f0f9ffffe812e8ffff488b85f0f9ffff48898500fbffff",
+      "block": "block b11(v110:u64,v111:u64,v112:u64,v113:u64,v114:u64,v115:u64)",
+      "call": "  v120:u64 = call(v118,v119) {\"function\":\"f6\"}"
+    },
+    {
+      "id": "f12_f11_first",
+      "caller": "f12",
+      "call_offset": 25361,
+      "start": 25305,
+      "end": 25380,
+      "bytes": 75,
+      "sha256": "9d8ec563f407c6a9026533c9c8b7977c3e605f2e988b1ff91d67ded84d26181a",
+      "hex": "488b85f0fcffff48898520f7ffff488b85e0fcffff48898530f7ffff488b85b0fcffff48898540f7ffff488dbd20f7ffff488db520f9ffffe856ebffff488b8520f9ffff488985a0fcffff",
+      "block": "block b8(v52:u64,v53:u64,v54:u64,v55:u64)",
+      "call": "  v64:u64 = call(v53,v54,v63) {\"function\":\"f11\"}"
+    }
+  ],
+  "marshalling_sources": [
+    {
+      "path": "/home/qian-qi/.cache/ndu-hia-fixed-compiler-d3-checkout-282018167c22-v1/checkout/tools/hia_selfhost_names.py",
+      "bytes": 45863,
+      "sha256": "09f5f8c2f2ef8220622be4daf9d921a8ca8d6264bb7e3de62e4dc5697a96efb7"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-hia-fixed-compiler-d3-checkout-282018167c22-v1/checkout/tools/hia_selfhost_multi_results.py",
+      "bytes": 21747,
+      "sha256": "59163d4a11bc7fdf21ce4cee3bda75ffce5c0de371ac58d1e65fa7f87673274f"
+    }
+  ]
+}
