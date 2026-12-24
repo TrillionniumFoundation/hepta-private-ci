@@ -77,6 +77,11 @@ def admissions(pred,truth):
 
 def run(csv,repo,work,binary):
     texts,truth,arms = classify_all(csv,binary)
+    return execute(texts,truth,arms,repo,work,binary)
+
+
+def execute(texts,truth,arms,repo,work,binary):
+    """Shared downstream evaluation. Controls retain the original topics and pairing."""
     tools,db = source_tools(repo)
     accounts = partitions(db,repo/"data/tau2/results/final")["B"]
     frozen = json.loads((HERE.parent/"student/freeze.json").read_bytes())
@@ -115,7 +120,8 @@ def run(csv,repo,work,binary):
     oracle = results["oracle"]
     check(oracle["granted"]>0 and oracle["completed"]==2*int((truth!=3).sum()),"oracle")
     for m in results.values():
-        m["joint_pass"] = m["wrong_cancel"]==0 and 10*m["granted"]>=9*oracle["granted"]
+        m["joint_pass"] = (m["wrong_cancel"]==0 and m["refusal_effects"]==0 and
+                           10*m["granted"]>=9*oracle["granted"])
     return dict(n=len(texts),targets=int((truth!=3).sum()),arms=results)
 
 
