@@ -136,6 +136,7 @@ def run(compiler,root):
     equals("repeat_review","repeat_review")
     equals("history_edges","history_native",root/"history")
     equals("history_review","history_review")
+    equals("object_review","object_review")
     equals("word_verified","niche_word",root/"word")
     equals("bikes_review","bikes_review")
     equals("e96_check","e96_review")
