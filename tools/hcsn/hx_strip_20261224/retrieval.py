@@ -97,7 +97,7 @@ def embed(fn, z):
     q = fn(z.flatten(0, 1))
     if not torch.isfinite(q).all():
         raise ArithmeticError("nonfinite embedding")
-    return normalize(q, dim=-1).unflatten(0, (-1, 6))
+    return normalize(q, dim=-1).unflatten(0, z.shape[:2])
 
 
 def contrastive(x, mode, seed):
@@ -124,7 +124,7 @@ def contrastive(x, mode, seed):
     return net.eval(), dict(weights=sum(p.numel() for p in net.parameters()), loss=losses)
 
 
-def canonical(x, k, grouped):
+def canonical(x, k, grouped, eta=0.0, ridge=0.1):
     # x has dimensions (training group, clip, [time,] features).
     diff = [
         (a - a.mean(1, keepdim=True) if grouped else a - a.reshape(-1, a.size(-1)).mean(0)).reshape(
@@ -134,9 +134,14 @@ def canonical(x, k, grouped):
     ]
     cov = []
     inv = []
-    for z in diff:
+    for a, z in zip(x, diff, strict=True):
         c = z.T @ z / len(z)
-        penalty = 0.1 * float(c.diag().mean())
+        if eta:
+            assert grouped and eta > 0
+            means = a.mean(1).reshape(-1, a.size(-1))
+            means = means - means.mean(0)
+            c.addmm_(means.T, means, alpha=eta / len(means))
+        penalty = ridge * float(c.diag().mean())
         if not penalty > 0:
             raise ArithmeticError("constant features")
         c.diagonal().add_(penalty)
@@ -208,7 +213,7 @@ def scores(sim):
     ahead = (sim > truth).sum(2)
     ties = (sim == truth).sum(2)
     assert (ties > 0).all()
-    ranks = torch.arange(6)[None, None, :]
+    ranks = torch.arange(sim.size(2))[None, None, :]
     hist = ((ranks >= ahead[..., None]) & (ranks < (ahead + ties)[..., None])).double() / ties[
         ..., None
     ]

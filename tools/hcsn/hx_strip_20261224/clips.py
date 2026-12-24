@@ -44,7 +44,14 @@ def additional():
     ]
 
 
-def pointers(repo, *, followup=False):
+def intensities():
+    test = sorted({i for group, i, _, _ in assignments() + additional() if group == "test"})
+    if len(test) != 27 or 1064 in test:
+        raise ValueError("unexpected intensity cohort")
+    return [(i, y, t) for i in test for y in LABELS if y != "NEU" for t in ("LO", "MD", "HI")]
+
+
+def pointers(repo, *, followup=False, intensity=False):
     def git(*args):
         return subprocess.check_output(["git", "-C", str(repo), *args])
 
@@ -54,8 +61,13 @@ def pointers(repo, *, followup=False):
     for record in git("ls-tree", "-r", "-z", "HEAD", "VideoFlash").split(b"\0")[:-1]:
         meta, name = record.split(b"\t", 1)
         ids[Path(name.decode()).name] = meta.split()[2]
-    rows = additional() if followup else assignments()
-    names = [f"{actor}_{s}_{y}_XX.flv" for _, actor, s, y in rows]
+    if intensity:
+        if followup:
+            raise ValueError("choose one panel")
+        names = [f"{i}_IEO_{y}_{t}.flv" for i, y, t in intensities()]
+    else:
+        rows = additional() if followup else assignments()
+        names = [f"{actor}_{s}_{y}_XX.flv" for _, actor, s, y in rows]
     if len(names) != len(set(names)):
         raise ValueError("duplicate source")
     import io
@@ -86,10 +98,10 @@ def verify(file, pair):
     )
 
 
-def acquire(followup=False):
+def acquire(followup=False, intensity=False):
     root = Path(os.environ["AV_CACHE"]) / "files"
     root.mkdir(parents=True, exist_ok=True)
-    index = pointers(os.environ["CREMA"], followup=followup)
+    index = pointers(os.environ["CREMA"], followup=followup, intensity=intensity)
 
     def download(name):
         dest = root / name
@@ -134,4 +146,6 @@ def acquire(followup=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--followup", action="store_true")
-    acquire(parser.parse_args().followup)
+    parser.add_argument("--intensity", action="store_true")
+    args = parser.parse_args()
+    acquire(args.followup, args.intensity)
