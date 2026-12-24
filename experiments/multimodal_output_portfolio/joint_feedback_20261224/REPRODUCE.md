@@ -1,6 +1,6 @@
 # 复核方法
 
-本目录有两种复核范围。第一种只需本仓源码和公开的汇总记录。第二种需要有权访问的原始媒体、权重和核验过的模型入口。运行中不发送网络请求。Git 对象获取、依赖安装和 HIA 构建单独进行。所有私有输入及生成文件都应放在工作树以外的独立私有目录。
+本目录有两种复核范围。第一种只需本仓源码和公开的汇总记录。第二种需要有权访问的原始媒体、权重和核验过的模型入口。公开检查使用本地文件。Git 对象和上游录制的获取、依赖安装及 HIA 构建单独进行。所有私有输入及生成文件都应放在工作树以外的独立私有目录。
 
 ## 1　公开检查
 
@@ -421,3 +421,18 @@ python3 verify_bank.py
 ~~~
 
 只核对公开汇总和压缩定价，可以单独运行 test_bank.py 和 verify_bank.py，无需媒体或 HCSN 权重。耗时与硬件有关。
+
+## 18　受保护的完整神经策略
+
+继续使用第 17 节的本地输入。首次训练、非光滑细化、冻结表和外层评分必须按序执行。只做公共检查可以运行首尾各一条 Python 命令。
+
+~~~bash
+set -e
+umask 077
+python3 test_reserve.py
+python3 reserve_fit.py
+python3 reserve_freeze.py
+python3 reserve_eval.py
+python3 reserve_live.py "$DEBIT"
+python3 verify_reserve.py
+~~~
