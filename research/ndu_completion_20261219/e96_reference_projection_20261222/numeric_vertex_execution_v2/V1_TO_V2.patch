@@ -1,0 +1,213 @@
+--- numeric_execution_review_v1/run_numeric_vertex.py
++++ numeric_execution_review_v2/run_numeric_vertex.py
+@@ -1,4 +1,4 @@
++"""Fixed business source inventory and exact metadata-only H control namespace boundary."""
+-"""Unchanged direct-entry bootstrap/metadata helpers; source inventory admits fixed nested references."""
+ import hashlib
+ import os
+ from pathlib import Path, PurePosixPath
+@@ -71,24 +71,73 @@
+                 event.update(wall_ns=time.perf_counter_ns()-start, cpu_ns=time.process_time_ns()-cpu)
+ 
+ 
++def source_tree(root, expected, controls, checkpoint):
++    from e96_qual_owner_io import need
++    need(root.is_absolute() and root.resolve(strict=True)==root, "ordinary_source_tree")
++    allowed_dirs = {""}
++    for name in expected:
++        relative = PurePosixPath(name)
++        need(not relative.is_absolute() and relative.parts
++             and all(part not in (".","..") for part in relative.parts)
++             and str(relative)==name, "fixed_manifest_relative_source")
++        allowed_dirs.update(str(p) for p in relative.parents if str(p)!=".")
++    need(not set(expected).intersection(controls) and len(expected)+len(controls)<=64
++         and len(allowed_dirs)<=16, "bounded_source_namespaces")
++    pending, files, observed_controls, visited, total = [root], {}, {}, set(), 0
++    fields = ("st_dev","st_ino","st_mode","st_nlink","st_uid","st_gid","st_size",
++              "st_mtime_ns","st_ctime_ns")
++    while pending:
++        checkpoint()
++        directory = pending.pop()
++        relative_dir = "" if directory==root else str(directory.relative_to(root))
++        need(relative_dir in allowed_dirs and relative_dir not in visited, "exact_source_directory")
++        visited.add(relative_dir)
++        before = directory.lstat()
++        need(stat.S_ISDIR(before.st_mode), "ordinary_source_directory")
++        with os.scandir(directory) as entries:
++            count = 0
++            for entry in entries:
++                checkpoint()
++                count += 1
++                need(count<=80, "bounded_source_directory_entries")
++                path = directory/entry.name
++                name = str(path.relative_to(root))
++                info = path.lstat()
++                if name in controls:
++                    need(stat.S_ISREG(info.st_mode) and info.st_size==0,
++                         "fixed_H_control_regular_nonsymlink_empty")
++                    observed_controls[name] = {k:getattr(info,k) for k in fields}
++                elif stat.S_ISDIR(info.st_mode):
++                    need(name in allowed_dirs, "no_unknown_source_directory")
++                    pending.append(path)
++                else:
++                    need(name in expected and stat.S_ISREG(info.st_mode) and info.st_nlink==1,
++                         "no_unknown_or_nonregular_business_source")
++                    files[name] = info.st_size
++                    total += info.st_size
++                    need(total<=1 << 20, "source_tree_byte_cap")
++        after = directory.lstat()
++        need(all(getattr(before,k)==getattr(after,k) for k in fields),
++             "source_directory_unchanged_during_enumeration")
++    need(set(files)==set(expected) and set(observed_controls)==set(controls)
++         and visited==allowed_dirs, "closed_published_business_and_control_namespaces")
++    checkpoint()
++    return observed_controls
++
++
+ def source(book, roots, dependencies):
++    result, observed_controls = {}, {}
+-    from e96_qual_owner_io import inventory, need
+-    result = {}
+     for root, pin in roots:
+         manifest, observed = book.json(root/"SOURCE_MANIFEST.json", pin)
+         expected = {n:{k:v[k] for k in ("bytes","sha256")} for n,v in manifest["files"].items()}
+         expected["SOURCE_MANIFEST.json"] = observed
++        observed_controls[str(root)] = source_tree(root,expected,CONTROL_NAMES.get(root,()),
++                                                   book.checkpoint)
+-        current = inventory(root, book.checkpoint, 1 << 20, 64)
+-        need(set(current["files"]) == set(expected), "closed_published_source_tree")
+         for name, wanted in sorted(expected.items()):
+-            relative = PurePosixPath(name)
+-            need(not relative.is_absolute() and relative.parts
+-                 and all(part not in (".","..") for part in relative.parts)
+-                 and str(relative)==name, "fixed_manifest_relative_source")
+             result[str(root/name)] = book.read(root/name, wanted)
+     for item in dependencies:
+         result[item["path"]] = book.read(Path(item["path"]), item)
++    return dict(business_files=result,H_control_metadata=observed_controls)
+-    return result
+ 
+ 
+ class Metadata:
+@@ -139,15 +188,44 @@
+ CORE = Path("/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/core_review_v1")
+ LEGACY = Path("/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/execution_review_v2")
+ NUMERIC = Path("/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/numeric_core_review_v1")
++ROOT = Path("/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/numeric_execution_review_v2")
++PARENT = Path("/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/numeric_execution_review_v1")
++PARENT_PIN = dict(bytes=2679,sha256="88ef58c69abcb3c7d9385dabca834d3d19bd1ba9532575fe64b7fdd95611598c")
+-ROOT = Path("/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/numeric_execution_review_v1")
+ LEGACY_PIN = dict(bytes=2789,sha256="0844421bc1a6212f1ffb39a2f6904652512aa4c771dec91251d6670ea7305539")
+ NUMERIC_PIN = dict(bytes=1559,sha256="fa261aea38b666e023ff77d077b45459abefeb0a9b1bb491b7c1d393f5bfb273")
+ CORE_PIN = dict(bytes=3053,sha256="d1234f3dc781596b5b6200f2c5f6f02826651a2d3ac7e5f1e23b01de107bc9b7")
++CONTROL_NAMES = {
++ PARENT:(
++    ".hepta-lock-11450007c5ee76cac9ebe665",
++    ".hepta-lock-23c61653dfbef2907ae4a86e",
++    ".hepta-lock-4e62c8eddae48fc5c12b5956",
++    ".hepta-lock-67e4c9b5e04b0d47df48159e",
++    ".hepta-lock-682a03a9368a8d982149920f",
++    ".hepta-lock-74a68836e161a0f91107a35b",
++    ".hepta-lock-772c6c05dc5bce3d5d9f97d8",
++    ".hepta-lock-a1b3f38c7ebc3abfd58da4e0",
++    ".hepta-lock-a6cde06ca37bfdc82e7d8012",
++    ".hepta-lock-a8eddcace8b4b0a8f0cc1e23",
++    ".hepta-lock-b03b8959c533490e757fb0e1",
++    ".hepta-lock-be0e1fdd99c1a0add5265f83",
++    ".hepta-lock-cb3cb61a6b3aafa337e81993",
++    ".hepta-lock-cba86545050ed13393f42514",
++    ".hepta-lock-ce6f7b31c9be79fe9ced005e",
++    ".hepta-lock-f138976d91e231d12b287c01",
++ ),
++ NUMERIC:(
++    ".hepta-lock-23c61653dfbef2907ae4a86e",
++    ".hepta-lock-682a03a9368a8d982149920f",
++    ".hepta-lock-a1b3f38c7ebc3abfd58da4e0",
++    ".hepta-lock-a6cde06ca37bfdc82e7d8012",
++    ".hepta-lock-b03b8959c533490e757fb0e1",
++ ),
++}
+ RUNS = {
++ "qualification":dict(root="/home/qian-qi/.cache/ndu-e96-robust-numeric-qualification-282018167c22-v2",
++    key="ndu-e96-robust-numeric-qualification-282018167c22-v2",work_seconds=240,final_seconds=280),
++ "actual":dict(root="/home/qian-qi/.cache/ndu-e96-robust-numeric-result-282018167c22-v2",
++    key="ndu-e96-robust-numeric-actual-282018167c22-v2",work_seconds=840,final_seconds=880)}
+- "qualification":dict(root="/home/qian-qi/.cache/ndu-e96-robust-numeric-qualification-282018167c22-v1",
+-    key="ndu-e96-robust-numeric-qualification-282018167c22-v1",work_seconds=240,final_seconds=280),
+- "actual":dict(root="/home/qian-qi/.cache/ndu-e96-robust-numeric-result-282018167c22-v1",
+-    key="ndu-e96-robust-numeric-actual-282018167c22-v1",work_seconds=840,final_seconds=880)}
+ 
+ 
+ def qualification(book, value, source_pin):
+@@ -169,6 +247,7 @@
+          and result["failure"] is None and result["source_manifest"]==source_pin
+          and result["core_manifest"]==CORE_PIN
+          and result["numeric_core_manifest"]==NUMERIC_PIN and result["legacy_manifest"]==LEGACY_PIN
++         and result["parent_entry_manifest"]==PARENT_PIN
+          and result["source_before_after_equal"] is result["runtime_before_after_equal"] is True
+          and study["passed"] is True and study["expected_outcomes"]==25
+          and len(study["outcomes"])==25 and all(v["passed"] is True for v in study["outcomes"])
+@@ -205,13 +284,15 @@
+          and set(auth)=={"schema","stage","idempotency_key","run_root","source_manifest",
+                         "publications","qualification","actual_matrix_LP_authorized",
+                         "model_or_AD_authorized"}
++         and auth["schema"]=="hepta.robust-vertex.numeric-authorization.v2"
+-         and auth["schema"]=="hepta.robust-vertex.numeric-authorization.v1"
+          and auth["stage"]==stage and auth["idempotency_key"]==profile["key"]
+          and auth["run_root"]==str(run) and auth["model_or_AD_authorized"] is False
+          and auth["actual_matrix_LP_authorized"] is (stage=="actual")
++         and set(auth["publications"])=={"entry","parent_entry","core","numeric_core","legacy_execution"}, "single_stage_actual_authorization")
+-         and set(auth["publications"])=={"entry","core","numeric_core","legacy_execution"}, "single_stage_actual_authorization")
+     own, own_pin = book.json(ROOT/"SOURCE_MANIFEST.json",auth["source_manifest"])
+     gate.publication(auth["publications"]["entry"],own_pin["sha256"])
++    gate.publication(auth["publications"]["parent_entry"],PARENT_PIN["sha256"],
++                     "53028a98b4c4b5b495b5cf38c08b2edd7088bce8")
+     gate.publication(auth["publications"]["core"],CORE_PIN["sha256"],
+                      "57b450c3dfd377ddb297fe86beb2c412e091e13f")
+     gate.publication(auth["publications"]["numeric_core"],NUMERIC_PIN["sha256"],
+@@ -223,14 +304,15 @@
+     else:
+         need(auth["qualification"] is None,"qualification_cannot_inherit_unrun_result")
+         prior = None
++    parent, unused = book.json(PARENT/"SOURCE_MANIFEST.json",PARENT_PIN)
++    bindings, unused = book.json(PARENT/"DEPENDENCIES.json",parent["files"]["DEPENDENCIES.json"])
+-    bindings, unused = book.json(ROOT/"DEPENDENCIES.json",own["files"]["DEPENDENCIES.json"])
+     need(run.parent.resolve(strict=True)==run.parent and not run.exists() and not run.is_symlink(),
+          "new_stage_exclusive_output")
+     run.mkdir()
+     metadata = Metadata()
+     state, study, output, reader, primary = {}, None, None, None, None
+     before = after = runtime_before = runtime_after = modules_before = modules_after = None
++    roots = [(ROOT,own_pin),(PARENT,PARENT_PIN),(CORE,CORE_PIN),(NUMERIC,NUMERIC_PIN),(LEGACY,LEGACY_PIN)]
+-    roots = [(ROOT,own_pin),(CORE,CORE_PIN),(NUMERIC,NUMERIC_PIN),(LEGACY,LEGACY_PIN)]
+     numeric_environment = None
+     try:
+         metadata.write(run/"AUTHORIZATION_COPY.json",auth)
+@@ -240,7 +322,7 @@
+         extra, unused = book.json(Path(bindings["extra"]["path"]),bindings["extra"])
+         runtime_before = gate.runtime(book,retained,extra)
+         metadata.write(run/"RUNTIME_BEFORE.json",runtime_before)
++        import_roots = [ROOT,PARENT,NUMERIC,LEGACY,CORE,Path(bindings["scalar_root"]),Path(bindings["output_root"]),
+-        import_roots = [ROOT,NUMERIC,LEGACY,CORE,Path(bindings["scalar_root"]),Path(bindings["output_root"]),
+                         Path(bindings["arithmetic_root"]),QUAL]
+         expected_paths = [str(p) for p in import_roots+[gate.STDLIB,gate.STDLIB/"lib-dynload",gate.SITE]]
+         sys.path[:] = expected_paths
+@@ -265,7 +347,7 @@
+         if stage=="qualification":
+             study = execute(book,output,checkpoint,state)
+         else:
++            plan, unused = book.json(PARENT/"INPUT_PLAN.json",parent["files"]["INPUT_PLAN.json"])
+-            plan, unused = book.json(ROOT/"INPUT_PLAN.json",own["files"]["INPUT_PLAN.json"])
+             need(len(plan["pins"])==10 and sum(p["bytes"] for p in plan["pins"].values())==61462714,
+                  "fixed_ten_input_read_budget")
+             reader = ReadSet(plan["pins"],checkpoint)
+@@ -308,7 +390,8 @@
+     failure = None if primary is None else dict(type=type(primary).__name__,message=str(primary))
+     result = dict(schema="hepta.robust-vertex.numeric-direct-result.v1",stage=stage,passed=passed,
+         failure=failure,study=study,progress=state,source_manifest=own_pin,core_manifest=CORE_PIN,
++        numeric_core_manifest=NUMERIC_PIN,legacy_manifest=LEGACY_PIN,parent_entry_manifest=PARENT_PIN,
++        numeric_environment=numeric_environment,
+-        numeric_core_manifest=NUMERIC_PIN,legacy_manifest=LEGACY_PIN,numeric_environment=numeric_environment,
+         qualification=prior,inputs=None if reader is None else reader.report(),
+         output=None if output is None else output.report(),bootstrap=boot,
+         metadata_reads_before_RESULT=book.report(),
