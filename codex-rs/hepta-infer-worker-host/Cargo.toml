@@ -45,6 +45,8 @@ codex-hepta-infer-core = { path = "../hepta-infer-core" }
 sha2 = { workspace = true }
 
 [dev-dependencies]
+codex-hepta-learning-artifacts = { path = "../hepta-learning-artifacts" }
+rustix = { workspace = true, features = ["time"] }
 codex-hepta-context-compiler = { path = "../hepta-context-compiler" }
 codex-hepta-intelligence-eval = { path = "../hepta-intelligence-eval" }
 codex-hepta-learning-ledger = { path = "../hepta-learning-ledger" }
