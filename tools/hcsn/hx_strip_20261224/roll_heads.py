@@ -121,7 +121,7 @@ def distance(a, b):
     return (a.square().sum(1)[:, None] + b.square().sum(1) - 2 * a @ b.T).clamp_min_(0)
 
 
-def kernel(x, y, v, z, t, u):
+def kernel(x, y, v, z, t, u, *, return_scores=False):
     start = cpu()
     mu, sd = scale(x)
     sd = sd * ((x - mu) / sd).square().sum(1).mean().sqrt()
@@ -147,6 +147,8 @@ def kernel(x, y, v, z, t, u):
     n, c, r, w = max(choices, key=lambda rec: rec[0])
     elapsed = cpu() - start
     out = torch.exp(-c * distance((t - mu) / sd, centers)) @ w + m
+    if return_scores:
+        return torch.exp(-c * vd) @ w + m, out
     return dict(
         validation=n,
         choices=[a[0] for a in choices],
