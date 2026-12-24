@@ -1,0 +1,16 @@
+{
+  "schema": "ndu.hia.mixed96-publication-groups.v1",
+  "destination_prefix": "research/ndu_completion_20261219/hia_mixed96_model_snapshot_20261222/v1",
+  "policy": "Each group counts complete new file text, including mechanically reused files; all groups below 500. No write to the old R3 Git paths.",
+  "groups": [
+    {"id":"A","files":["source_v1/mixed_snapshot.py","source_v1/mixed_word_ledger.py","source_v1/mixed_model_owner.py","MODEL_INPUTS.json","PROTOCOL_ZH.md"],"full_text_lines":453},
+    {"id":"B","files":["source_v1/isolated_lease_backend.py","source_v1/fresh_admission.py","source_v1/fresh_evidence.py"],"full_text_lines":415},
+    {"id":"C","files":["source_v1/snapshot_inputs.py","source_v1/snapshot_worker.py"],"full_text_lines":376},
+    {"id":"D","files":["source_v1/run_model_copy.py","SOURCE_BINDINGS.json","RETAINED_CONTEXT.json","TRANSACTION_REQUEST.template.json"],"full_text_lines":369},
+    {"id":"E","files":["PUBLICATION_RECEIPT.template.json","review_v1/SOURCE_REUSE.json"],"full_text_lines":365},
+    {"id":"F","files":["review_v1/R3_TO_MIXED96.patch","review_v1/BYTE_READBACK.json"],"full_text_lines":390},
+    {"id":"G","files":["review_v1/PUBLICATION_GROUPS.json","SOURCE_MANIFEST.json"]}
+  ],
+  "mechanical_reference": "fresh_evidence.py is exactly R3; 2 R3 snapshot and 6 original owner modules remain at their existing source paths and are pinned, not reimplemented.",
+  "effects": "SOURCE ONLY; Root owns all publication and dispatch."
+}
