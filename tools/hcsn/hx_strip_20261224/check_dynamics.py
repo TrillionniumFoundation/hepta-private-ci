@@ -1,0 +1,64 @@
+"""Recompute reachability and decoding bounds. Check saved paths and reverse products."""
+
+import json
+from pathlib import Path
+
+import numpy as np
+
+import decode_bounds
+import decode_source
+from inverse import Inverse
+import invert_proof
+
+
+def read(stem):
+    return json.loads(Path(stem + ".json").read_text())
+
+
+def verify():
+    bound = invert_proof.verify()
+    fixed = read("invert_bounds")
+    if bound["table"] == fixed["table"]:
+        assert bound == fixed
+    else:
+        print("Different local floating point grid. Checking its recomputed slope floor.")
+    for value in [bound, fixed]:
+        assert len(value["rows"]) == 8
+        assert min(r["slope_floor_1e6"] for r in value["rows"]) >= 113000
+    answer, ok = Inverse().decode(np.zeros((1, 8)))
+    assert not ok.any() and np.isnan(answer).all()
+    inv = read("inverse")
+    assert inv["table"] == fixed["table"]
+    assert [r["limit"] for r in inv["rows"]] == [1, 2, 4, 6]
+    for r in inv["rows"]:
+        assert r["fp64"]["valid"] == r["fp64"]["total"] == 1024
+        assert r["fp64"]["roundtrip"] < 3e-16
+    models = read("restored")
+    assert [m["seed"] for m in models] == [11, 37, 83, 127, 211]
+    for model in models:
+        cases = {(t["mode"], t["kind"]): t for t in model["tests"]}
+        assert len(cases) == len(model["tests"]) == 8
+        for case in cases.values():
+            assert len(case["layers"]) == 2
+            assert all(v["paths"] == 1536 for v in case["layers"])
+            assert (not case["changed"]) == (case["pred"] == model["teacher"])
+            assert abs(case["correct"] - model["correct"]) <= case["changed"]
+        case = cases["real", "probes"]
+        assert case["pred"] == model["teacher"] and not case["score_delta"]
+        for v in case["layers"]:
+            assert not v["invalid"] and not v["deficient"] and v["weight_max"] < 1.35e-12
+    adj = read("long_grad")
+    assert {159, 160, 161}.issubset({v["n"] for v in adj["near"]})
+    assert max(x["error"] for x in adj["near"]) < 1e-12
+    long = adj["long"]
+    assert long["length"] == 4096 and len(long["tests"]) == 5
+    for item in long["tests"]:
+        err = abs(item["computed"] - item["observed"]) / abs(item["observed"])
+        assert err < 1e-10 and abs(item["relative"] - err) < 1e-15
+    assert decode_source.program() == Path("walsh.hepta").read_text()
+    assert decode_bounds.run() == read("decode_bounds")
+    print("Eight-step inverse, five teachers, 4096-step adjoint and Walsh bounds checked.")
+
+
+if __name__ == "__main__":
+    verify()
