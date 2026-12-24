@@ -308,6 +308,13 @@ pub(crate) struct CanonicalPromptRecovery {
 }
 
 impl CanonicalPromptRecovery {
+    /// Original Core host IDs from the locked canonical observation.
+    /// EvidenceStore derives different IDs; this read grants no terminal authority.
+    #[cfg(test)]
+    pub(crate) fn dispatches(&self) -> &[PromptRuntimeDispatchRecordV1] {
+        &self.dispatches
+    }
+
     pub(crate) fn run_id(&self) -> Result<StableId, AgentdPromptRuntimeError> {
         parse_id(self.checkpoint.run.run_id.clone())
     }

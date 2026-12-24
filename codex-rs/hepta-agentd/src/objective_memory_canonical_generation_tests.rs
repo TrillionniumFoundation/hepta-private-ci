@@ -219,19 +219,82 @@ fn canonical_generation_uses_actual_modelclient_tokenizer_selected_parameters_an
             .receipt
             .as_ref()
             .expect("actual provider terminal");
-        let attempt = terminal.receipt.attempt_id.as_str();
+        let intent = &snapshot.attempts[0].intent.intent;
+        assert_eq!(&terminal.receipt.intent, intent);
         let prompt_runtime = test
             .agentd
             ._fixture
             .state
             .prompt_pipeline_owner()
             .runtime_owner();
+        let prompt_history = prompt_runtime.canonical_dispatched_runs()?;
+        assert_eq!(prompt_history.len(), 1);
+        assert_eq!(
+            prompt_history[0].run_id()?.as_str(),
+            test.agentd.request.body.run_id
+        );
+        assert_eq!(prompt_history[0].dispatches().len(), 1);
+        let host_dispatch = &prompt_history[0].dispatches()[0];
+        assert_eq!(
+            codex_hepta_contracts::ProviderInvocationIntent::for_host_attempt_id(
+                &host_dispatch.attempt_id,
+                intent.binding.clone(),
+            ),
+            *intent
+        );
+        assert_eq!(
+            codex_hepta_contracts::Sha256Digest::for_bytes(
+                host_dispatch.request_binding_id.as_bytes()
+            ),
+            intent.binding.host_request_binding_id_sha256
+        );
+        assert_eq!(intent.binding.thread_id, host_dispatch.thread_id);
+        assert_eq!(intent.binding.turn_id, host_dispatch.turn_id);
+        assert_eq!(intent.binding.provider_id, generation.resource.selection.provider_id);
+        assert_eq!(intent.binding.model, generation.resource.selection.model);
+        assert_eq!(
+            intent.binding.request_kind,
+            codex_hepta_contracts::ProviderRequestKind::Turn
+        );
+        assert!(intent.binding.generate);
+        assert!(intent.binding.ephemeral_input_sha256.is_some());
+        assert!(intent.binding.ephemeral_input_witness_sha256.is_some());
+        assert_eq!(
+            intent.binding.wire_semantic_sha256.as_str(),
+            host_dispatch.provider_request_digest.to_string()
+        );
+        let attempt = host_dispatch.attempt_id.as_str();
         let dispatched = prompt_runtime
             .dispatch_record(attempt)?
             .expect("same actual Prompt physical attempt");
         let prompt_terminal = prompt_runtime
             .terminal_record(attempt)?
             .expect("same actual Prompt terminal");
+        assert_eq!(&dispatched, host_dispatch);
+        assert_eq!(
+            (
+                &prompt_terminal.compilation_id,
+                prompt_terminal.context_attachment_digest,
+                prompt_terminal.context_payload_digest,
+                prompt_terminal.source_binding_digest,
+                &prompt_terminal.thread_id,
+                &prompt_terminal.turn_id,
+                &prompt_terminal.attempt_id,
+                &prompt_terminal.request_binding_id,
+                prompt_terminal.provider_request_digest,
+            ),
+            (
+                &dispatched.compilation_id,
+                dispatched.context_attachment_digest,
+                dispatched.context_payload_digest,
+                dispatched.source_binding_digest,
+                &dispatched.thread_id,
+                &dispatched.turn_id,
+                &dispatched.attempt_id,
+                &dispatched.request_binding_id,
+                dispatched.provider_request_digest,
+            )
+        );
         assert_eq!(
             prompt_terminal.outcome,
             codex_hepta_codex_adapter::PromptRuntimeTerminalOutcomeV1::Delivered
