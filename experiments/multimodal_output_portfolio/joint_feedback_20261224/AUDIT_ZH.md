@@ -1,0 +1,53 @@
+# Hepta 多模态输出组合的仓库审计
+
+2026-12-24。审计单位为 Git 提交，研究实现和生产能力分开判定。
+
+## 覆盖范围
+
+| 主干版本 | 追踪条目 | 不同 blob | 文本 | 不透明条目 | 总字节 |
+|---|---:|---:|---:|---:|---:|
+| [实验冻结时](inventory.json) fd736034 | 18,340 | 17,656 | 17,862 | 478 | 313,551,852 |
+| [复核时](current-inventory.json) c85ff8b8 | 18,326 | 17,640 | 17,861 | 465 | 311,899,662 |
+
+[audit.py](audit.py) 读取完整树，对每条路径读取对象内容、核验对象标识、计算内容摘要和整树次序摘要，并核对文本、行数、扩展名、软链接与指定源码符号。后一次共有 4,446,618 行文本，含 6,970 个 Rust 文件、1,748 个 Python 文件。目录计数包括 codex-rs 10,423、research 4,943、tools 1,193、qualification 683、docs 244、experiments 89。主干两版差异为 66 件修改、14 件删除，涉及隐私清理。本研究分支已经合入后一次主干，相关 Rust 文件和调用点计数不变。
+
+初查有 5,896 个实际分支头，507 个名称含 ndu 或 portfolio。逐对象统计覆盖以上两份主干快照。按调用关系、模型来源和训练记录深入读了与本目标有关的实现及十个研究分支快照。未对每个远端分支、历史提交或全部压缩包内部内容做语义审计。代码字面命中能定位调用和缺口，无法排除所有动态注册路径。未全量执行产品 CI。
+
+## 从输入到交付的真实路径
+
+| 部位 | 代码证据与当前边界 | 对本项目的影响 |
+|---|---|---|
+| 编码与融合 | [multimodal_stem.rs](../../../codex-rs/hepta-neuron/src/multimodal_stem.rs) 提供 Q24 投影、模态身份、世代、缺失位、输入宽度上限 4096、单投影输出上限 1024。相关命中集中在定义、测试和导出 | 适合做受约束的融合层。原始多媒体编码、跨模态记忆和重建还需要独立实现 |
+| 动作头 | [cell_head.rs](../../../codex-rs/hepta-neuron/src/cell_head.rs) 允许 4096 输入和 16 动作。[head_learning_contract.rs](../../../codex-rs/hepta-neuron/src/head_learning_contract.rs) 的受限更新宽度为 64 | 五动作头可放入现有尺度。不能据此推定每个大张量都能用同一学习接口更新 |
+| 偏好与效用 | [preference.rs](../../../codex-rs/hepta-ndu/src/preference.rs)、[recursive.rs](../../../codex-rs/hepta-ndu/src/recursive.rs) 与 [NDU_FBSDE_SPEC](../../../docs/learning/NDU_FBSDE_SPEC.md) | 主干已实现有限期、标量、零噪声递归。学习型随机偏好、Z 回归、跳跃和用户条件效用还需单独实现 |
+| 预测与估值 | [joint_world_model.rs](../../../codex-rs/hepta-bellman-operator/src/joint_world_model.rs)、[joint_entropic.rs](../../../codex-rs/hepta-bellman-operator/src/joint_entropic.rs)、[joint_action_table.rs](../../../codex-rs/hepta-bellman-operator/src/joint_action_table.rs) | 保留 outcome 与 successor 的联合原子，能做固定正风险递推和完整动作表工作量检查。主干指定符号只命中实现、测试和导出。本次通过独立实验入口调用 |
+| 状态与预算 | [modality_portfolio.rs](../../../codex-rs/hepta-ndu/src/modality_portfolio.rs)、[generation_rollout.rs](../../../codex-rs/hepta-ndu/src/generation_rollout.rs) | MP1 有真实版本、动作确认、预算和交付约束。其自身配置的 MAC 数与本次小型 HCSN 运行的真实硬件成本不等价 |
+| 产品入口 | [配置](../../../codex-rs/hepta-agentd/src/config.rs)、[产品执行器](../../../codex-rs/hepta-agentd/src/intelligence_product_runner.rs)、[普通入口](../../../codex-rs/hepta-agentd/src/main.rs) | 可安装执行器。默认调用提供方为空，扫描中显式调用注入只见定义，评价信任配置仅见定义及测试。在主干未找到普通请求经四种真实生成头完成独立评估、采用与冷恢复的证据 |
+
+## 应计入的既有研究
+
+[自然数据与编码](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/bfffb444e74313430427877dc5c433e64942b266/research/ndu_natural_p16_20261223/e64_verification) 已用 744,371,488 参数的固定编码器对 16 组受损输入执行 64 次四模态编码。这一轮复核并使用既有 4×768 特征，未重新训练大编码器。训练与评估参与者各八人，数据为 EPIC 的小型修复实验。
+
+[自然三臂](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bfffb444e74313430427877dc5c433e64942b266/research/ndu_natural_phase_20261223/FORMAL_THREE_ARM_RESULTS_ZH.md) 中可训练相位相对固定相位仅改善约 9.48×10⁻⁸，两者均低于 plain，且三组文本全空。既有 [head8 评价](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bfffb444e74313430427877dc5c433e64942b266/research/ndu_heldout_eval_audit_20261223/RESULTS_ZH.md) 已解决其固定全输入任务的空文本问题，输入配对收益微弱。
+
+[实际回溯更新](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/bfffb444e74313430427877dc5c433e64942b266/research/ndu_actual_backtracking_20261223) 选择步长 1/128。此前训练分区的合并 CE 从 0.28314194 升至 0.29054098。新四臂比较保持这一选择，不把它归为本次训练。[另一条递归训练线](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/86eb78a3f915f9f0b400f862d83d2657f458640b/experiments/multimodal_output_portfolio/recursive_training_20261224) 研究连续递归风险导数。本次直接优化实际整数分配，再做完整字节和控制检验。
+
+[既有 HIA 基准](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/bfffb444e74313430427877dc5c433e64942b266/research/ndu_continuation_20261223/inference_benchmark/RESULTS_ZH.md) 在 172,035 条路径上报告预备 NumPy 每条 0.266878 ms，替换选择器后为 0.289448 ms，增加约 8.46%。本次能证明新的小内核在给定模型里的机器实现，尚无端到端提速证据。
+
+## 原验收项复核
+
+沿用 [主干阻塞清单](../native_joint_20261223/BLOCKERS_ZH.md)。同一结果在不同层次的作用如下。
+
+| 项 | 本次实际推进 | 还需满足的条件 |
+|---|---|---|
+| J1–J4、M1–M3 | 复用联合原子、正风险递推、工作量、三类控制定义。在全部 73 个节点上保留终值和费用 | 学习的稀有转移与选择后的校准需新来源数据 |
+| E1、E2 | 已核验封存特征、物理状态、非空输入组合和掩码。224 个缺失特征干预加 16 个全输入原件 | 真正采集缺失、异步到达、未见设备和大规模编码器在线梯度 |
+| G1 | 真实 UTF-8、32×32 PNG、16 kHz 单声道 PCM、四帧 32×32 AVI。原样保留和合法性筛选覆盖本次有限树 | 自由生成、语义、配音同步、长视频、用户指定时长和质量评价 |
+| C1 | [bridge.rs](bridge.rs) 实际调用主干 Bellman 及 MP1，回填各次真实记录的缓存。工作数按合并后原子精算 | 当前是完整树回放。上线需惰性生成下一后继、真实时钟、预算执行和授权接入。实验直接拟合数据，不继承 verified dataset 的生产资格 |
+| C2 | 两种强度约束的上界，公共历史一致性、分区敏感性和代价界 | 独立样本上的概率校准、尾部覆盖和长时域预测误差 |
+| T1 | 可执行 22 块模型重建、115 个策略参数直接更新、真实四臂分离 | 贯穿大编码器、动力学、解码器的在线训练与一般递归 NDU |
+| T2 | 真实收费、固定方案、强单专家、风险中性、观测缓存及直接动作对照 | 新参与者上相对最强同信息策略的质量与全成本净优势 |
+| H1 | HIA 小型整数分配器通过直接后端、最终 ELF 与原生检查 | 大张量、训练、实时设备和全路径成本 |
+| P1–P3 | 保持研究权限及产品默认状态，未开启自动采用 | 正常 agentd 请求、可信独立评价、发布、回滚和跨进程冷恢复 |
+
+**工程取舍。** 保留现有 cell 与 owner 的边界。把系统目标、内容生成、观测条件价值、预算准入和实际结果分别记录。在下一阶段，首先对一条正常请求接入一次真实的惰性执行，做最强固定方案和零风险对照，再让独立评价决定是否更新。对无法覆盖的状态返回保留策略或明确拒绝。当前数据支持研究分支，不支持修改产品默认路由。
