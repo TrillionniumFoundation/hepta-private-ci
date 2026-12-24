@@ -284,7 +284,7 @@ fn evaluate(
     })
 }
 
-fn finite(value: f64, stage: &'static str) -> Result<f64, JointEntropicError> {
+pub(super) fn finite(value: f64, stage: &'static str) -> Result<f64, JointEntropicError> {
     if value.is_finite() {
         Ok(value)
     } else {
@@ -292,7 +292,7 @@ fn finite(value: f64, stage: &'static str) -> Result<f64, JointEntropicError> {
     }
 }
 
-fn sum_finite(values: impl IntoIterator<Item = f64>) -> Result<f64, JointEntropicError> {
+pub(super) fn sum_finite(values: impl IntoIterator<Item = f64>) -> Result<f64, JointEntropicError> {
     let (mut sum, mut correction) = (0.0_f64, 0.0_f64);
     for value in values {
         let next_value = finite(sum + value, "sum")?;
