@@ -4,16 +4,71 @@
 
 ## 不重新训练即可核对数字
 
+[批量复查程序](verify_research.py)会独立运行每项检查，汇总全部失败项并返回非零状态。只核查存档和合成输入，无需云端账户或原始媒体。在本仓根目录执行下列命令，首条只用标准库，第二条使用下面的数值环境和 C++17。省略 `--native` 可跳过对照内核的临时构建。
+
+```bash
+python3 tools/hcsn/hx_strip_20261224/verify_research.py --standard-library
+python3 tools/hcsn/hx_strip_20261224/verify_research.py --native
+```
+
 以下命令从本仓根目录开始。汇总程序只依赖 Python 标准库。它检查任务、种子、留出人数、验证停止点、预测指纹、原生核与 FP32 分类一致性、顺序编辑与批量重算、因果前缀、量化传输及稀疏求解对照，然后打印正文的数值。汇总是对已保存观测的再计算。模型重建见后文。
 
 ```bash
 cd tools/hcsn/hx_strip_20261224
 python3 summarize.py
+python3 review.py
+python3 check_program.py
+python3 check_holdout.py
+python3 check_dictionary.py
 ```
+
+以上五项只需 Python 标准库和仓内存档。首个汇总使用首批基线，`review.py` 同时核对更新的主树与跨分支清单。以下步骤另需本节的数值依赖。在本目录运行，不需要下载原始媒体或申请云资源。各 `check_*.py` 直接执行时须启用 Python 断言。云端结果的检查包括未格式化产物摘要、当时的任务源码摘要和训练记录交叉比较，不能替代重新训练。
+
+```bash
+export PYTHONPATH="$PWD:$PWD/..:${PYTHONPATH:-}"
+python check_dynamics.py
+python check_products.py
+python check_cuda.py
+python check_adjoint.py
+python check_mnist.py
+python check_patch.py
+python check_factor.py
+python check_time.py
+python check_smooth.py
+python check_retrieval.py
+python check_intensity.py
+python check_chart.py
+python check_transfer.py
+python check_grow.py
+python check_span.py
+python check_prefix.py
+python check_fashion.py
+python check_flow.py --native
+python check_writer.py
+python orientation.py --review
+python check_choice.py
+python check_selection.py
+```
+
+| 重现实验 | 原理、命令与原始记录 |
+|---|---|
+| 跨帧定价、校正与整数账本 | [积分和复位](COHORT.md) · [训练、HIA](BALANCE.md) |
+| 动态反解、共享写入与显式恢复 | [全局反解](INVERSE.md) · [低秩目标](PROGRAM.md) |
+| 长轨迹、伴随和 256 种消息的两组全枚举 | [谱压缩](LONG.md) · [导数与终端读出](LONG_GRAD.md) |
+| 配对视听、演员和台词隔离、核字典 | [特征提取](FUSION.md) · [追加样本](ADDITIONAL.md) · [量化与回退](DICTIONARY.md) |
+| Colab 单文件任务 | [基本训练](CUDA.md) · [融合](ADJOINT.md) · [大划分](MNIST.md) · [空间结构和求解器](PATCH.md) · [时间层次](PYRAMID.md) · [连续可微表](SMOOTH.md) |
+| 配对驱动写入两个塔 | [六选一检索](RETRIEVAL.md) · [三选一](INTENSITY.md) |
+| 不同合约、可逆读出和恢复 | [五列表](CONTRACT.md) · [实际学习](CONTRACT_T4.md) · [反演](IDENTIFY.md) · [全网恢复](TRANSFER.md) |
+| 仅给类别标签时的权重写入 | [有监督选择](GROW.md) · [共享子空间](SPAN.md) · [第一轮预算](PREFIX.md) · [迁移](FASHION.md) |
+| 直接改写指定层 | [可调用接口、置换和留出选择](WRITER.md) |
+| 窗口与反向 | [直接调用](FLOW.md) · [HIA 的实际训练路径](HIA_REVERSE.md) |
+| 新增和变动分支 | [差分重放](REFRESH.md) |
 
 ## 计算环境
 
 本轮使用 Linux x86-64 CPU、Python 3.12.16、PyTorch 2.10.0+cpu、NumPy 2.3.5、SciPy 1.17.0、scikit-learn 1.8.0、mpmath 1.3.0、Git 和系统 C 工具链。独立任务和种子并发执行，每个进程单线程。已核对 [HeptaRuntime 的 Colab 和 Kaggle 接口](https://github.com/TrillionniumFoundation/hepta-runtime/blob/d47af0debb9c5dc3d07f334aa21ee8c9697b5f41/tools/cloud-compute/README.md)，后续经已配置的路由主机完成 [Colab T4 实验](CUDA.md)。其余标注为 CPU 的数据不变。未测能耗。
+
+可学习合约和后续预算实验另在 HeptaRuntime 主机上使用 Python 3.14.4、PyTorch 2.10.0+cpu、NumPy 2.3.5、SciPy 1.16.3、scikit-learn 1.8.0、mpmath 1.3.0 完成生成与核验。视听实验使用 FFmpeg 7.1.6。T4 各页分别记录用于生成数据的软件与预热时间。`check_flow.py --native` 需要 C++17 编译器。只运行普通张量实现时去掉 `--native`。
 
 以下命令均在本目录运行。外部数据放在临时目录，生成结果与仓内存档分离。主机已有等价环境时可跳过安装。
 
@@ -21,6 +76,7 @@ python3 summarize.py
 set -eu
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 export PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$PWD:$PWD/..:${PYTHONPATH:-}"
 work=$(mktemp -d)
 out="$work/observations"
 mkdir -p "$out"

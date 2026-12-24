@@ -12,7 +12,7 @@ LIGHT = "summarize review check_program check_holdout check_dictionary check_pro
 NUMERIC = (
     "check_dynamics check_cuda check_adjoint check_mnist check_patch check_factor check_time "
     "check_smooth check_retrieval check_intensity check_chart check_transfer check_grow check_span "
-    "check_prefix check_fashion check_flow check_writer"
+    "check_prefix check_fashion check_flow check_writer orientation check_choice check_selection"
 ).split()
 
 
@@ -38,6 +38,8 @@ def main():
     failed = []
     for task in checks:
         command = [sys.executable, str(BASE / (task + ".py"))]
+        if task == "orientation":
+            command.append("--review")
         if task == "check_flow" and args.native:
             command.append("--native")
         run = subprocess.run(command, cwd=BASE, env=env, capture_output=True, text=True)
