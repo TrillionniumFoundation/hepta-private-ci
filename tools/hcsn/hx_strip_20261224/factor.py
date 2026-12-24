@@ -11,7 +11,7 @@ from language import text
 from tracking import controller
 
 
-def design(rows, k, h=21, reg=20., steps=16, mm_steps=0):
+def design(rows, k, h=21, reg=20., steps=16, mm_steps=0, optimizer=None):
     cur = rows[:, :-1]
     lag = np.pad(cur[:, :-1], ((0, 0), (1, 0)), constant_values=k)
     counts = np.bincount(((lag*k+cur)*k+rows[:, 1:]).ravel(),
@@ -46,6 +46,10 @@ def design(rows, k, h=21, reg=20., steps=16, mm_steps=0):
         path.append(float(((residual**2)*weight).sum()+reg*sum((v*v).sum() for v in [prev, cur, out])))
     if (np.diff(path) > 1e-6).any():
         raise ArithmeticError("alternating ridge objective increased")
+    if optimizer is not None:
+        if mm_steps:
+            raise ValueError("select only one optimizer")
+        prev, cur, out, path = optimizer(prev, cur, out, bias, counts, n, prior)
     if mm_steps:
         # A categorical convex upper bound in the small count table. No derivative
         # crosses an encoder step. reg in this phase equals four times the penalty.
@@ -82,11 +86,11 @@ def bits(logits, labels):
                      np.take_along_axis(logits, labels[..., None], axis=2)[..., 0])/math.log(2))
 
 
-def run(mm_steps=0):
+def run(mm_steps=0, data=text, optimizer=None):
     torch.set_num_threads(1)
-    (train, _, test), k = text()
+    (train, _, test), k = data()
     start = time.process_time()
-    lower, bos, readout, bias, path, mean = design(train.numpy(), k, mm_steps=mm_steps)
+    lower, bos, readout, bias, path, mean = design(train.numpy(), k, mm_steps=mm_steps, optimizer=optimizer)
     fit = time.process_time()-start
     step, needed, span = controller()
     setup = time.process_time()-start-fit
