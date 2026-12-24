@@ -319,9 +319,15 @@ class LoadedClosure:
                 "provider_cuda_exact_mapped_role")
         observed = {"path": filename, "stage": "pending"}
         context["provider_cuda_observation"] = observed
+        registered = {"path": CUDA_COPY_REFERENCE, "complete": False, "identity": None, "stat": None,
+                      "partial_read_bytes_on_failure": None, "reader": "original_torch_overlay.identity",
+                      "reference_output_root": str(self.wheels.output)}
+        observed["registered_installed_read"] = registered
+        actual, before = identity(Path(CUDA_COPY_REFERENCE), self.deadline)
+        registered.update(identity=actual, stat=before, complete=True)
         row = verify_cuda_copy(self.wheels.cache.get((CUDA_COPY_NAME, CUDA_COPY_VERSION)),
             self.distributions.get(CUDA_COPY_NAME), self.known.get(CUDA_COPY_REFERENCE),
-            context.get("mapped_regions"), self.deadline, observed)
+            context.get("mapped_regions"), self.deadline, observed, registered)
         if filename in self.provider_cuda_copies:
             require(self.provider_cuda_copies[filename] == row, "provider_cuda_copy_unchanged")
         self.provider_cuda_copies[filename] = row
@@ -718,5 +724,7 @@ class LoadedClosure:
                 "provider_system_files": len(self.provider_system), "wire_bytes": self.wheels.wire_bytes,
                 "official_byte_equivalent_provider_files": dict(self.provider_cuda_copies),
                 "http_requests": self.wheels.requests, "all_known_files_unchanged": True,
+                "protected_reference_attempts": self.wheels.protected_reference_attempts,
+                "retained_reference_reserved_bytes": self.wheels.retained_reference_bytes,
                 "provider_devices": self.provider_devices, "device_contents_verified": False,
                 "pristine_environment_claimed": False}

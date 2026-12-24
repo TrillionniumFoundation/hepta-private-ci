@@ -12,6 +12,8 @@ import time
 import urllib.parse
 import urllib.request
 import zlib
+from provider_cuda_copy import (NAME as CUDA_REFERENCE_NAME, VERSION as CUDA_REFERENCE_VERSION,
+    IDENTITY as CUDA_REFERENCE_IDENTITY, prepare_reference)
 
 HOSTS = {"pypi.org", "files.pythonhosted.org", "download.pytorch.org", "download-r2.pytorch.org"}
 TAIL, RECORD_CAP, WHEEL_CAP, TOTAL_CAP = 8 << 20, 4 << 20, 1 << 30, 5 << 30
@@ -168,6 +170,7 @@ class OfficialWheels:
         self.opener = urllib.request.build_opener(NoRedirect())
         self.wire_bytes, self.requests, self.cache = 0, [], {}
         self.retained_record_bytes = 0
+        self.retained_reference_bytes, self.protected_reference_attempts = 0, []
 
     def _open(self, url, maximum):
         parsed = urllib.parse.urlsplit(url)
@@ -312,7 +315,7 @@ class OfficialWheels:
                         "official_archive_members": entries, "package_members": package,
                         "installed_wheel_record_is_official": False}
             raw = (json.dumps(document, sort_keys=True, separators=(",", ":")) + "\n").encode()
-            require(len(raw) <= 65536 and self.retained_record_bytes + len(raw) <= 32 << 20,
+            require(len(raw) <= 65536 and self.retained_record_bytes + self.retained_reference_bytes + len(raw) <= 32 << 20,
                     "all_retained_official_records_bound")
             self.retained_record_bytes += len(raw)
             with (self.output / "jieba.SOURCE_MEMBERS.json").open("xb") as f:
@@ -344,7 +347,7 @@ class OfficialWheels:
             return self._jieba_source_record(dist)
         selected = self.select(dist)
         response, size, row = self._open(selected["url"], WHEEL_CAP)
-        digest, tail = hashlib.sha256(), bytearray()
+        digest, tail, first_error = hashlib.sha256(), bytearray(), None
         try:
             require(selected["size"] in (None, size), "official_wheel_length_matches_metadata")
             self.emit({"event": "official_wheel_verification_start", **selected, "bytes": size})
@@ -361,7 +364,7 @@ class OfficialWheels:
                     "official_owning_record_identity")
             parsed = parse_record(raw_record)
             require(record_name in parsed and parsed[record_name] is None, "official_record_self_blank")
-            require(self.retained_record_bytes + len(raw_record) <= 32 << 20,
+            require(self.retained_record_bytes + self.retained_reference_bytes + len(raw_record) <= 32 << 20,
                     "all_retained_official_records_bound")
             self.retained_record_bytes += len(raw_record)
             with (self.output / (key[0] + ".RECORD")).open("xb") as f:
@@ -370,18 +373,41 @@ class OfficialWheels:
                        "record_name": record_name, "record_bytes": len(raw_record),
                        "record_sha256": hashlib.sha256(raw_record).hexdigest(),
                        "record_members": len(parsed)}
+            protected = None
+            if key == (CUDA_REFERENCE_NAME, CUDA_REFERENCE_VERSION):
+                require(not self.protected_reference_attempts and len(tail) == size and
+                        self.retained_record_bytes + self.retained_reference_bytes +
+                        CUDA_REFERENCE_IDENTITY["bytes"] <= 32 << 20, "protected_reference_retained_bound")
+                self.retained_reference_bytes += CUDA_REFERENCE_IDENTITY["bytes"]
+                attempt = {"reserved_member_bytes": CUDA_REFERENCE_IDENTITY["bytes"]}
+                self.protected_reference_attempts.append(attempt)
+                protected = prepare_reference(tail, receipt, parsed, str(self.output), self.deadline, attempt)
             with (self.output / (key[0] + ".json")).open("x") as f:
                 json.dump(receipt, f, sort_keys=True, separators=(",", ":"))
             self.cache[key] = {"receipt": receipt, "rows": parsed}
-            self.emit({"event": "official_wheel_verification_complete", **receipt})
+            if protected is not None:
+                self.cache[key]["protected_reference"] = protected
+            self.emit({"event": "official_wheel_verification_complete", **receipt,
+                       "protected_reference_attempts": self.protected_reference_attempts})
             require(time.monotonic() < self.deadline, "official_record_return_before_deadline")
             return self.cache[key]
-        except BaseException:
-            self.emit({"event": "official_wheel_verification_failed", "name": key[0], "version": key[1],
-                       "received_bytes": row["body_bytes"], "partial_sha256": digest.hexdigest()})
+        except BaseException as error:
+            first_error = error
+            try:
+                self.emit({"event": "official_wheel_verification_failed", "name": key[0], "version": key[1],
+                    "received_bytes": row["body_bytes"], "partial_sha256": digest.hexdigest(),
+                    "protected_reference_attempts": self.protected_reference_attempts})
+            except BaseException as log_error:
+                error.add_note("official_wheel_failure_emit: " + repr(log_error))
             raise
         finally:
-            response.close()
+            try:
+                response.close()
+            except BaseException as close_error:
+                if first_error is not None:
+                    first_error.add_note("official_wheel_response_close: " + repr(close_error))
+                else:
+                    raise
 
 def extract_record(tail, full_size, fetch_window=None):
     end = tail.rfind(b"PK\x05\x06")
