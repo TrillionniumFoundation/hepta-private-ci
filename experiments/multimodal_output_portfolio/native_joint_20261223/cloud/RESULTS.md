@@ -120,7 +120,7 @@ N=512 时，经验联合的全局错误动作比例约 4.95%，但阈值附近�
 
 完整包内 8 个产物均通过 manifest 字节数及 SHA-256 核对；所有 counts 行的和等于相应 N，种子索引与保留的 schedule 一致。外部独立 checker 的结果由父任务/Kant 单独报告，此处不代其宣称通过。
 
-- 完整包路径：local_fallback/experiment_bundle.zip（保持原位、未重新打包）。
+- 原始完整包路径：local_fallback/experiment_bundle.zip。当前由[固定清单](../../../../qualification/native-joint-20261223/EVIDENCE.json)绑定，按[恢复步骤](../independent/README.md#restore-and-audit-the-archived-inputs)在仓库外重建原路径与字节，ZIP 不重新打包。
 - 完整包大小：3323615 bytes。
 - 完整包 SHA-256：31eb8d369a3d6ae4f976e7c8401ce341ca46260b9e7f3e18a0e96e74da3f21d3。
 - 最终源码 SHA-256：7543e1af197752a61ef3a8b3addf3c0db521b2cdd8795d3994836821832f302d。

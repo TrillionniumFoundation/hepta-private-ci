@@ -56,6 +56,11 @@ python3 -B experiment.py --smoke --output-dir preflight
 python3 -B experiment.py --output-dir results/local
 ```
 
+复核已发布的冻结证据时，先按[恢复与复核步骤](../independent/README.md#restore-and-audit-the-archived-inputs)
+把原始包和读取器物化到仓库外的新目录。仓库根目录的
+[`qualification/native-joint-20261223/EVIDENCE.json`](../../../../qualification/native-joint-20261223/EVIDENCE.json)
+固定四个大型文件的原始身份；恢复不重新执行随机抽样。
+
 Colab 使用同一个源文件与默认配置，产出 `experiment_bundle.zip`。平台路由、账号和内部路径不写入实验源代码或数据。实际创建、提交、运行和产物核验须由单独的平台回执证明，程序自报 Linux 或成功不能证明云端执行。
 
 输出目录可以已有字节一致的 `experiment.py`，但任何已存在的科学输出都会使程序立即拒绝运行。科学文件与压缩包使用排他创建模式，不覆盖已有结果；同一输出目录不得用于第二次执行。最终云 job 提交后不修改源代码来回写执行身份。
@@ -82,7 +87,7 @@ The release directory must retain a separate sanitized platform receipt or actua
 
 实际有两次完整的 2048 次重复执行：validation_local/ 是 source 3cd5f6d4… 的工程预跑，local_fallback/ 是 source 7543e1af… 的最终冻结 fallback。科学 config、种子和 7 个非源码科学产物逐字节相同，不能合并为 4096 个独立重复。旧源码、config、run_manifest 与 engineering_to_frozen.diff 保留供复核。
 
-Colab CPU 已创建、专属 kernel 已绑定、科学 job 已入队并派发一次；结果观察/刷新返回 FileNotFoundError，云端 terminal 和科学产物未获确认。完整交付包是 local_fallback/experiment_bundle.zip 的本地 full run，保持原位，不是 smoke 或云端成功回执。具体阶段、原始错误码和未确认事项见 platform_receipt.json；科学结果见 RESULTS.md。
+Colab CPU 已创建、专属 kernel 已绑定、科学 job 已入队并派发一次；结果观察/刷新返回 FileNotFoundError，云端 terminal 和科学产物未获确认。完整交付包原始路径为 local_fallback/experiment_bundle.zip，来自本地 full run；当前通过上述固定清单和恢复器在仓库外重建该路径及原始字节。它不是 smoke 或云端成功回执。具体阶段、原始错误码和未确认事项见 platform_receipt.json；科学结果见 RESULTS.md。
 
 父端后续只读诊断见 `parent_reconciliation.json`：原 IOPub 直接记录
 `ValueError: public_resource_contract_mismatch`。private CPU600 合同与
