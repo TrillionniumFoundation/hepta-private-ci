@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.native-build-readback.budgets.v1",
+  "phases": {
+    "build_core": {
+      "program_seconds": 290,
+      "H_seconds": 300,
+      "memory_bytes": 2147483648,
+      "cpu_percent": 100,
+      "command_seconds": 285,
+      "jobs": 1
+    },
+    "build_state_id": {
+      "program_seconds": 890,
+      "H_seconds": 900,
+      "memory_bytes": 4294967296,
+      "cpu_percent": 200,
+      "command_seconds": 885,
+      "jobs": 2
+    },
+    "readback_core": {
+      "program_seconds": 90,
+      "H_seconds": 120,
+      "memory_bytes": 536870912,
+      "cpu_percent": 100,
+      "command_seconds": 10,
+      "jobs": 1
+    },
+    "readback_state_id": {
+      "program_seconds": 90,
+      "H_seconds": 120,
+      "memory_bytes": 536870912,
+      "cpu_percent": 100,
+      "command_seconds": 10,
+      "jobs": 1
+    }
+  },
+  "seal": {
+    "H_seconds": 30,
+    "memory_bytes": 268435456,
+    "cpu_percent": 100,
+    "Native_executions": 0
+  },
+  "total_owned_apparent_bytes_final_limit": 8589934592,
+  "sampled_stop_bytes": 6442450944,
+  "single_file_rlimit_bytes": 8589934592,
+  "filesystem_project_quota_claimed": false,
+  "shared_owned_tree": "/home/qian-qi/.cache/ndu-native-offline-admission-supervisor-282018167c22-v6/execution_v1",
+  "readback": {
+    "cases_per_stage": 6,
+    "stdin_bytes_per_case": 131072,
+    "stdout_bytes_per_case": 131072,
+    "stderr_bytes_per_case": 131072,
+    "first_failure_stops_new_cases": true
+  },
+  "metadata_reexecuted": false,
+  "original_Rust_tests": 0
+}

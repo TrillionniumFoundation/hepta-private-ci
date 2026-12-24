@@ -1,0 +1,114 @@
+{
+  "schema": "hepta.native-build-readback.requests.v4",
+  "phase": "SOURCE_ONLY",
+  "requests": [
+    {
+      "phase": "build_core",
+      "authorized": false,
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-B",
+          "/home/qian-qi/.cache/ndu-native-build-readback-supervisor-282018167c22-v4/source/build.py",
+          "core"
+        ],
+        "idempotency_key": "ndu-native-build-readback-build-core-282018167c22-v4",
+        "timeout_seconds": 300,
+        "cpu_quota_percent": 100,
+        "memory_max_bytes": 2147483648,
+        "nice": 10
+      }
+    },
+    {
+      "phase": "build_state_id",
+      "authorized": false,
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-B",
+          "/home/qian-qi/.cache/ndu-native-build-readback-supervisor-282018167c22-v4/source/build.py",
+          "state_id"
+        ],
+        "idempotency_key": "ndu-native-build-readback-build-state-id-282018167c22-v4",
+        "timeout_seconds": 900,
+        "cpu_quota_percent": 200,
+        "memory_max_bytes": 4294967296,
+        "nice": 10
+      }
+    },
+    {
+      "phase": "readback_core",
+      "authorized": false,
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-B",
+          "/home/qian-qi/.cache/ndu-native-build-readback-supervisor-282018167c22-v4/source/readback.py",
+          "core"
+        ],
+        "idempotency_key": "ndu-native-build-readback-readback-core-282018167c22-v4",
+        "timeout_seconds": 120,
+        "cpu_quota_percent": 100,
+        "memory_max_bytes": 536870912,
+        "nice": 10
+      }
+    },
+    {
+      "phase": "readback_state_id",
+      "authorized": false,
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-B",
+          "/home/qian-qi/.cache/ndu-native-build-readback-supervisor-282018167c22-v4/source/readback.py",
+          "state_id"
+        ],
+        "idempotency_key": "ndu-native-build-readback-readback-state-id-282018167c22-v4",
+        "timeout_seconds": 120,
+        "cpu_quota_percent": 100,
+        "memory_max_bytes": 536870912,
+        "nice": 10
+      }
+    },
+    {
+      "phase": "seal_core",
+      "authorized": false,
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-B",
+          "/home/qian-qi/.cache/ndu-native-build-readback-supervisor-282018167c22-v4/source/seal_receipt.py",
+          "core"
+        ],
+        "idempotency_key": "ndu-native-build-readback-seal-core-282018167c22-v4",
+        "timeout_seconds": 30,
+        "cpu_quota_percent": 100,
+        "memory_max_bytes": 268435456,
+        "nice": 10
+      }
+    },
+    {
+      "phase": "seal_state_id",
+      "authorized": false,
+      "request": {
+        "host": "rog",
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-B",
+          "/home/qian-qi/.cache/ndu-native-build-readback-supervisor-282018167c22-v4/source/seal_receipt.py",
+          "state_id"
+        ],
+        "idempotency_key": "ndu-native-build-readback-seal-state-id-282018167c22-v4",
+        "timeout_seconds": 30,
+        "cpu_quota_percent": 100,
+        "memory_max_bytes": 268435456,
+        "nice": 10
+      }
+    }
+  ]
+}
