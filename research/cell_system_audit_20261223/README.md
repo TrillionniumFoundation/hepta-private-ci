@@ -1,6 +1,6 @@
 # Cell 系统全仓审计与持续实现：2026-12-23
 
-综合架构、七谱系研究、推导与负结果见 [AUDIT_ZH.md](AUDIT_ZH.md)，分阶段执行记录见 [EXECUTION_EVIDENCE_ZH.md](EXECUTION_EVIDENCE_ZH.md)。第十九版研究基线 db03df0；MEM owner 产品 daf747f8，HIA producer 两文件修复 1991b4a / [draft PR8796](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8796)。分支/CI 固定观测为2026-12-24 11:33:35 UTC，main fd736034、HIA base 8c1456ba。下方各旧版保留当时状态，当前进展见第十九版。
+综合架构、七谱系研究、推导与负结果见 [AUDIT_ZH.md](AUDIT_ZH.md)，分阶段执行记录见 [EXECUTION_EVIDENCE_ZH.md](EXECUTION_EVIDENCE_ZH.md)。第二十版研究基线 3fd371a；MEM owner 产品 daf747f8，HIA producer 修复 1991b4a / [draft PR8796](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8796)。main 于 2026-12-24 12:35 UTC 核对为 c85ff8b8。下方旧版保留当时状态；当前进展见第二十版及执行记录 10.45–10.48。
 
 全仓结构盘点覆盖初始主线18,174路径，深入审阅七谱系/HIA/owner/学习采用等关键链；没有据此宣称逐行读完5,878个历史heads。原版本关系见 [SOURCE_PUBLICATION.json](SOURCE_PUBLICATION.json)。
 
@@ -10,7 +10,15 @@
 
 保留owner、journal、readback和App Server，针对异构状态、实际消费及下一代采用改造。[CELL_STEM_AND_LOCALITY_ZH.md](CELL_STEM_AND_LOCALITY_ZH.md)给出局部传播和动态图因果依赖的条件。
 
-## 已完成与正在完成的实际范围
+## 第二十版新增结果
+
+完整 Worker 实际 197 成功；原 21 次 native 全部返回，修订后的独立原件检查通过，两个真实父版本与持久 MEM/迟到信用完成有限组合验证。正式 V4 已 exit1：88/112 代闭合、0 ACCEPT、E 未释放；完整失败和原集合保留，具体原因见[公开派生报告](learn_a4_b2_failure_repair_v1/FAILURE_AND_HOST_COST_DERIVED_V1_ZH.md)。
+
+新完成的[细胞实例与分化研究](cell_instance_ndu_v1/ROOT_REVIEW_AND_RESULTS_ZH.md)含六组精确算例；MEM 同接受集合精确损失已有 HIA/Rust 静态实现。当前开销主要定位到宿主调用链，下一步须在保留状态、身份、恢复与成本合同的条件下优化。RSI、多代独立未来收益、默认采用与全平台 CI 仍未闭合。
+
+主线新增提交属于隐私清理，没有源代码变化。公开方法/派生摘要与受控原件分开保存，不重新公开已撤回资产。
+
+## 各阶段已完成与正在完成的实际范围
 
 | 入口 | 实际证据 | 接续范围 |
 |---|---|---|

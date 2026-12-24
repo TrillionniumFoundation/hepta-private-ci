@@ -1,6 +1,6 @@
 # Hepta 细胞系统全仓结构审计、研究判断与 HIA 开发方案
 
-项目始于 2026-12-23（America/New_York）。第十九版基线为研究提交 db03df0，MEM owner 产品为 daf747f8，HIA 两文件修复为 1991b4a（draft PR #8796，base 为 8c1456ba）。分支/CI 固定观测为 2026-12-24 11:33:35 UTC；正式 V4 状态另于 11:39 UTC 只读确认仍运行。main 最近核对 fd736034。历史实验保留各自实际源码、作业与条件，不追认为最新 head 测试。
+项目始于 2026-12-23（America/New_York）。第二十版研究基线 3fd371a；MEM owner 产品 daf747f8，HIA 两文件修复 1991b4a / draft PR #8796。main 于 2026-12-24 12:35 UTC 核对为 c85ff8b8。历史源码、作业与实验条件保持各自身份，不追认为最新 head 测试。
 
 ## 一、结论与推荐路线
 
@@ -10,7 +10,32 @@ Hepta 有建设以 cell 为基本单位的仿生 AI 系统的可行基础。现�
 
 基本设计建议为 **一套共同执行 stem、四种初始内核家族、七个功能谱系、动态实例数量**。共同执行 stem 是合同和生命周期；共享 encoder 是须测量成本与迁移效果的实现选项。七个谱系不要求七份大模型或七个常驻进程。现有框架应围绕状态、内核、日志和实际消费者做针对性重构，保留已经有效的 owner 和恢复基础。
 
-## 当前执行边界（第十九版）
+## 当前执行边界（第二十版）
+
+最新 main 于 2026-12-24 12:35 UTC 核对为 `c85ff8b89a7111f5deb37e0c42434ab78dac2026`。相对 fd736034 的一个提交涉及 80 个隐私清理路径，没有源代码文件变化；后续公开交付不重新公开主线已撤回原件。
+
+| 工作 | 实际结果 | 解释边界 |
+|---|---|---|
+| 持久信用 owner | Neuron 完整 403 成功，包含 17 项新增；产品 daf747f8 | 数值与恢复基础，不等于任务收益 |
+| Worker 普通门 | 首次编译 exit101 保留；四文件最小修正后完整 197 成功，0 retry；取得同次新 ELF | 真实 native 案例按约定 ignored，随后独立执行；发布前 fix/fmt 尚待完成 |
+| 真实双父版本三核链 | 21 BEGIN/21 完整 RETURN，UNKNOWN 0；独立修订检查器通过全部 618 原文件，原集合不变 | 两次同进程 drop/reopen、六次重复请求新增 native 0；没有候选采用或未来任务收益 |
+| artifact checker 修复 | 原 checker exit1 保留；修订仅校正外层封装寻址，完整身份、原字节、alias、来源与内层仍全部核对 | 新检查器读取原件，未重跑 21 次 native；没有把旧失败改为成功 |
+| 正式两代 V4 | 原作业 exit1；88/112 代闭合：55 REJECT、16 NO_UPDATE、17 FAILED_NO_CANDIDATE、0 ACCEPT；E 未释放 | 不构成完整 56 单元/七方法比较，也没有 RSI 或独立未来 E 收益 |
+| 正式 V4 保留 | 880,316 原文件、3,847,646,654 字节；受控归档 845,613,332 字节，原集合前后不变 | 原始字节留在受控存储；公开派生报告不能替代原件 |
+| 分化与实例研究 | 六组精确整数/有理数算例已执行一次；7 个职责、内核家族、连续 profile、活跃实例数分开建模 | 0 模型、0 训练、0 native；不是经验性提速或学习收益 |
+| MEM 精确损失 | 新 HIA 核及 owner 接受前缀/完整 head 消费代码已静态冻结；数值域 N≤256 | 当前 owner 连续接受前缀最多 254 个 use，且额外 WRITE/RESET 会减少该数；新核尚待真实构建和资格 |
+| HIA tokenizer | producer 修复 1991b4a；原 Python 9、Rust 86、互操作 5 成功；14 次累计 2.992941902 秒保留 | 阶段计时候选完成静审但尚未执行；真实生产模型绑定、Memory 消费资格仍为 false |
+| 跨平台 CI | 原 run 完整 39 项：22 success、7 cancelled、5 in_progress、2 queued、3 skipped；四个 Windows Bazel shard 成功 | 未取得六项具体持锁回归的逐 target 日志；整体 CI 尚未通过 |
+
+三核链计时显示：21 次 native 墙钟合计 **0.000413298 秒**，宿主传输合计 **4.545817537 秒**，episode **10.320283085 秒**，driver **10.509541952 秒**。这些区间相互包含，不能相加。13 次 native 缺少单独 CPU 时间，完整 native CPU 总量仍未知。当前性能优先级应包括有界常驻调用、增量审核和持久化边界的效率；不能只改数值核，再把宿主成本当成免费。
+
+正式 V4 的八个 box_lsq 第一代都在进入求解器前遇到 producer/consumer 字段名不一致，随后八个第二代保留 NOT_STARTED；另一个 last_row 第二代因超过原截止时间而在派发前被拒绝。单键修正继续严格要求字段存在且为零，没有默认值或绕过检查。最后单元 gross 约 1,200.842 秒，已超过固定 1,200 秒预算；原结果不补跑 E、不延长预算后改标合格。具体原因与原时段见 [失败与宿主成本的公开派生说明](learn_a4_b2_failure_repair_v1/FAILURE_AND_HOST_COST_DERIVED_V1_ZH.md)。
+
+新增[细胞实例研究](cell_instance_ndu_v1/ROOT_REVIEW_AND_RESULTS_ZH.md)说明：相同边际准确率并不能决定复制收益；相关误差可能让多数票变差；两个能力也可能各自不划算、联合使用却有正价值。七类职责不能推出最优实例数。组织优化还须接入实际递归 NDU 语义，以同信息、同总预算和独立未来任务比较；加权收益—成本代理不是已经实现的完整 NDU。
+
+下面保留第十九版当时的快照。当前状态以本节及执行记录 10.45–10.48 为准。
+
+## 第十九版执行快照（历史）
 
 [基础产品 PR #8792](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8792)、[MEM 功能 draft PR #8795](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8795)、[HIA tokenizer 修复 draft PR #8796](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8796)与[研究 PR #8781](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8781)保留各自基线。全仓结构盘点和关键实现链的审阅已有完整记录；历史 heads 与增量清单不等于逐行审核整个仓库的所有历史内容。
 
@@ -48,7 +73,8 @@ Bazel 两命令后 MODULE.bazel.lock 逐字不变，空差分已由 root 准入�
 | 本轮 cell 研究审阅起点 | `c7828c267f05a406269b9a65d7851ec73241ce02`，PR #8781 | gate-pair、joint belief、风险核、rollout、Uniform 后验 |
 | HIA 集成候选旧审阅点 | PR #8667，head `2855028ae10a302f6a0a193601bb501bdbdbd4ef` | 保留历史审阅基线 |
 | HIA 集成候选当前点 | PR #8667，head `8c1456bad6b6169c68591fece26f2da111d82b06` | 179提交/964路径增量；仍为候选，分文件阅读覆盖另列 |
-| 当前 main | `fd736034772fe27e3b7717aca8883909eea30843` | 6e2a66之后的隐私路径修订；当前完整tree差异已核对 |
+| 第十九版 main | `fd736034772fe27e3b7717aca8883909eea30843` | 6e2a66之后的隐私路径修订；该版完整tree差异已核对 |
+| 第二十版 main | `c85ff8b89a7111f5deb37e0c42434ab78dac2026` | 相对 fd736034 一个隐私清理提交、80 路径，没有源代码文件变化 |
 | HIA 产品候选 | PR #8733，head `93f49478b7056c33f1dd11ef837af70db24594f6` | 产品与生命周期候选；仍未合并 |
 | 旧 canary 修复线 | PR #8779，head `7f89575044851c99995b9eb6ac28e84c8e0b8629` | 与 #8781 的研究发布线分开核对 |
 
