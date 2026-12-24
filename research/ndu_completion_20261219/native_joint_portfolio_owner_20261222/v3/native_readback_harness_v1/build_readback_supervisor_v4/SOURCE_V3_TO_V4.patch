@@ -1,0 +1,53 @@
+--- v3/source/build.py
++++ v4/source/build.py
+@@ -53,6 +53,7 @@
+                  and os.access(binary,os.X_OK),"BUILT_EXECUTABLE_REQUIRED")
+             evidence["binary"]=identity(binary)
+             evidence["final_storage_before_report"]=guard.scan()
++            guard.check()
+             candidate=dict(schema="hepta.native-readback.compile-receipt.pending.v1",stage=stage,
+                 exit_code=0,binary_path=str(binary),binary_sha256=evidence["binary"]["sha256"],
+                 binary_bytes=evidence["binary"]["bytes"],source_manifest_sha256=config["harness_manifest"]["sha256"],
+@@ -69,6 +70,8 @@
+             native_numeric_error_verified=False,actual_backend_verified=False)
+         item=bp.write_json(logdir/"RESULT.json",report)
+         print(json.dumps(dict(result=item,succeeded=report["succeeded"]),sort_keys=True),flush=True)
++        if report["succeeded"]:
++            guard.check()
+         return 0 if report["succeeded"] else 1
+ 
+     finally:
+--- v3/source/control_common.py
++++ v4/source/control_common.py
+@@ -8,10 +8,10 @@
+ import sys
+ import time
+ import traceback
+-BASE = Path("/home/qian-qi/.cache/ndu-native-build-readback-supervisor-282018167c22-v3")
++BASE = Path("/home/qian-qi/.cache/ndu-native-build-readback-supervisor-282018167c22-v4")
+ ADMISSION = Path("/home/qian-qi/.cache/ndu-native-offline-admission-supervisor-282018167c22-v6")
+ ADMISSION_SHA = "a567d51fd6c3cf83b20b4650a2a4e2b5f9abeb1da7f4c5daccc61abca8ee550b"
+-ROOT, OWN = ADMISSION/"execution_v1", ADMISSION/"execution_v1/build_readback_v3"
++ROOT, OWN = ADMISSION/"execution_v1", ADMISSION/"execution_v1/build_readback_v4"
+ BUDGETS = {"build_core": (290,300,2147483648,100,285,1),
+  "build_state_id": (890,900,4294967296,200,885,2),
+  "readback_core": (90,120,536870912,100,10,1),
+--- v3/source/readback.py
++++ v4/source/readback.py
+@@ -80,6 +80,7 @@
+             need(evidence["locks_before"]==evidence["locks_after"],"LOCK_CHANGED")
+             need(evidence["binary_before"]==evidence["binary_after"],"BINARY_CHANGED")
+             evidence["final_storage_before_report"]=guard.scan()
++            guard.check()
+         except Exception as error:
+             item=dict(type=type(error).__name__,message=str(error),traceback=traceback.format_exc())
+             if failure is None:
+@@ -97,6 +98,8 @@
+             actual_backend_verified=False,general_recursive_NDU_closed=False)
+         result=bp.write_json(logdir/"RESULT.json",report)
+         print(json.dumps(dict(result=result,succeeded=succeeded),sort_keys=True),flush=True)
++        if succeeded:
++            guard.check()
+         return 0 if succeeded else 1
+ 
+     finally:
