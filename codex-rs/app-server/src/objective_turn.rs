@@ -272,6 +272,40 @@ impl AppServerObjectiveThreadV1 {
         &self.scope.cwd
     }
 
+    /// Explicit host configuration for the actual loaded Core thread. No
+    /// alternate client/owner is created and no provider request is issued.
+    pub async fn select_generation(
+        &self,
+        selection: codex_extension_api::HostedGenerationSelectionV1,
+    ) -> Result<codex_extension_api::HostedGenerationSelectionObservationV1, ModelProviderPolicyError>
+    {
+        let thread = self.scope.current_thread().await?;
+        let observed = thread.select_generation(selection)?;
+        self.scope.require_live()?;
+        observed.revalidate()?;
+        Ok(observed)
+    }
+
+    /// Read only this original runtime's already selected generation binding.
+    pub async fn generation_selection(
+        &self,
+    ) -> Result<codex_extension_api::HostedGenerationSelectionObservationV1, ModelProviderPolicyError>
+    {
+        let thread = self.scope.current_thread().await?;
+        let observed = thread.generation_selection()?;
+        self.scope.require_live()?;
+        observed.revalidate()?;
+        Ok(observed)
+    }
+
+    /// Explicitly retire the original thread selection; currentness reads never
+    /// call this writer. A concurrent retirement cannot be undone by this scope.
+    pub async fn retire_generation_selection(&self) -> Result<(), ModelProviderPolicyError> {
+        let thread = self.scope.current_thread().await?;
+        thread.retire_generation_selection()?;
+        self.scope.require_live()
+    }
+
     /// Consume the same original ordered Core admission used by App Server.
     /// Started proves exact user-input admission, never external delivery.
     pub async fn start_memory_turn_if_idle(

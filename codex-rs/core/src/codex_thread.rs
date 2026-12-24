@@ -277,6 +277,64 @@ impl CodexThread {
         &self.session.services.thread_extension_data
     }
 
+    /// Explicitly select generation assets on this session's actual client.
+    /// This configuration write is never performed by a currentness callback.
+    pub fn select_generation(
+        &self,
+        selection: codex_extension_api::HostedGenerationSelectionV1,
+    ) -> Result<
+        codex_extension_api::HostedGenerationSelectionObservationV1,
+        codex_extension_api::ModelProviderPolicyError,
+    > {
+        self.require_generation_runtime()?;
+        let observed = self
+            .session
+            .services
+            .model_client
+            .select_generation(selection)?;
+        self.require_generation_runtime()?;
+        observed.revalidate()?;
+        Ok(observed)
+    }
+
+    /// Read the original client selection without creating a new owner or value.
+    pub fn generation_selection(
+        &self,
+    ) -> Result<
+        codex_extension_api::HostedGenerationSelectionObservationV1,
+        codex_extension_api::ModelProviderPolicyError,
+    > {
+        self.require_generation_runtime()?;
+        let observed = self.session.services.model_client.generation_selection()?;
+        self.require_generation_runtime()?;
+        observed.revalidate()?;
+        Ok(observed)
+    }
+
+    /// Explicitly retire this session's generation selection.
+    pub fn retire_generation_selection(
+        &self,
+    ) -> Result<(), codex_extension_api::ModelProviderPolicyError> {
+        self.require_generation_runtime()?;
+        self.session
+            .services
+            .model_client
+            .retire_generation_selection()?;
+        self.require_generation_runtime()
+    }
+
+    fn require_generation_runtime(
+        &self,
+    ) -> Result<(), codex_extension_api::ModelProviderPolicyError> {
+        if !self.is_running() {
+            return Err(codex_extension_api::ModelProviderPolicyError::new(
+                "thread_generation_selection_unavailable",
+                "the original Core session is no longer running",
+            ));
+        }
+        Ok(())
+    }
+
     pub async fn shutdown_and_wait(&self) -> CodexResult<()> {
         self.io.shutdown_and_wait().await
     }
