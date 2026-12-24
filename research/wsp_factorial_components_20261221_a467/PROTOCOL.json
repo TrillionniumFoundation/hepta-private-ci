@@ -1,0 +1,102 @@
+{
+  "analysis": "All eight counterfactual combinations, exact per-world Shapley decomposition for utility/calls/CVaR; retain every negative result",
+  "applied_manifest": {
+    "bytes": 25602,
+    "sha256": "2aa393b2f4e56f1647a31af96f54de3a33c4ad0ec78cf9da3f243e88b40f3945"
+  },
+  "arms": [
+    "e6",
+    "representation",
+    "continuation",
+    "representation_continuation",
+    "belief",
+    "representation_belief",
+    "continuation_belief",
+    "full_bp"
+  ],
+  "components": {
+    "1": "representation W1/b1",
+    "2": "continuation rows0:3 W2/b2",
+    "4": "belief row3 W2/b2 and coupled Call/Put"
+  },
+  "generation_seal": {
+    "bytes": 60203,
+    "sha256": "a2f8424e5cc349c1706755adfda0d2af4765ac39d55c450047e8c4083ea75031"
+  },
+  "models": {
+    "belief": {
+      "bytes": 640749,
+      "factor_mask": 4,
+      "file": "belief_MODEL.json",
+      "sha256": "7dcc1557f9aa083fdbc573a1cf6dab4b3e94bbef359f189ee4d7e0df62966cd7"
+    },
+    "continuation": {
+      "bytes": 640751,
+      "factor_mask": 2,
+      "file": "continuation_MODEL.json",
+      "sha256": "5db94a4bb89c1880231c6accca758be7bda4b0912c4d04497db1bf818260c35b"
+    },
+    "continuation_belief": {
+      "bytes": 640740,
+      "factor_mask": 6,
+      "file": "continuation_belief_MODEL.json",
+      "sha256": "23a52dc0f9577f871067477b41fc6f79e082e3dfab0eed079bf95b57be645a1f"
+    },
+    "e6": {
+      "bytes": 640760,
+      "factor_mask": 0,
+      "file": "e6_MODEL.json",
+      "sha256": "8ce611d55876c97f12f97679decc610c7d2e1c0756fe081f6d3f6bb45101eb49"
+    },
+    "full_bp": {
+      "bytes": 641092,
+      "factor_mask": 7,
+      "file": "full_bp_MODEL.json",
+      "sha256": "aace586edb18aea20358a7a9db5b2a708f2a8a9992de9ef0b9957cf8fa1f5686"
+    },
+    "representation": {
+      "bytes": 641112,
+      "factor_mask": 1,
+      "file": "representation_MODEL.json",
+      "sha256": "a5f7eb5424b7e1b41f31825d54b4d780783c34c903db41ca18f53bb8db929283"
+    },
+    "representation_belief": {
+      "bytes": 641101,
+      "factor_mask": 5,
+      "file": "representation_belief_MODEL.json",
+      "sha256": "03bc9c0db52831d4b27e7326fd5f1e3e5deb551d2fc394526afaadc2545e59ab"
+    },
+    "representation_continuation": {
+      "bytes": 641103,
+      "factor_mask": 3,
+      "file": "representation_continuation_MODEL.json",
+      "sha256": "72506b1cd65c14e81eeef78bd66d53046208b2f56f18065c9a636789beb90cd3"
+    }
+  },
+  "new_fit_steps": 0,
+  "new_worlds": 0,
+  "original_action_seal": {
+    "bytes": 20636,
+    "sha256": "308562e6a44f8813b62450cec6265b6695991427d145d53372a84c2d46eed84a"
+  },
+  "original_value_manifest": {
+    "bytes": 17843,
+    "sha256": "ac4c6ea504c2d535793652c2bd6173a1dfe833669dc5b462e0563baf71f374b6"
+  },
+  "parent_family_sha256": "0ed0c6306b2bdb1335d1d0b55ce99f297dc3354af2bacfa835ac3fe27ea67c4b",
+  "phase_CPU_cap_seconds": 300,
+  "phase_wall_cap_seconds": 360,
+  "production_adoption": false,
+  "schema": "hepta.retrospective-mlp-factorial.v1",
+  "selection_scope": "Post-result attribution of fixed lr1e-3 step5000 on already exposed first64; not independent confirmation",
+  "source_code": {
+    "bytes": 13563,
+    "sha256": "30806034e74d338ba537d4ee9789cf2959658235a1e86d13534327530123f03c"
+  },
+  "source_family": {
+    "bytes": 10338,
+    "sha256": "0ed0c6306b2bdb1335d1d0b55ce99f297dc3354af2bacfa835ac3fe27ea67c4b"
+  },
+  "source_study": "/workspace/scratch/a46751672209/neuron_audit/e6_comparison_v1",
+  "worlds": 64
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.hcsn.phase-pilot-root-seal-review.v1",
+  "status": "passed",
+  "candidate_protocol_sha256": "6caae0e9b9d89c803b2c09002b5c4e56bf444ab9fdf0345616182c588c9719b7",
+  "sealed_protocol_sha256": "4befadfe60e0246ac78ab2f23a97ce3209b152a6b3f9727556907483ae834303",
+  "scientific_projection_sha256": "aaf8e1d383b18ea5972f6ad580f4691e67e752a24c8bd9c74b0eb1caf03a0c04",
+  "synthetic_report_sha256": "b6e57052f8c28f2787bf49b873c2069d497462efbf0fddb53bc0dfed51a2909d",
+  "reviewed_source_sha256": {
+    "run_seed.py": "ca69a31573ab403ba7345e7a03f2d456d58dd00c03d8558103ec6e11a9138920",
+    "qualify_assembly.py": "9d1aa6cedaa7739b23e0fb40ed4232f619e5bba726711c1ecdf49c220de1ae20"
+  },
+  "root_review": [
+    "all 100 body/head CE/prior derivative assembly coordinates checked by synthetic qualification",
+    "initial fit standardization frozen across body updates",
+    "independent PCG64 seed streams and exact parameter ordering",
+    "same random head prior used by all heads",
+    "all fit endpoints locked before development representations and scores",
+    "per-seed failure and budget outcomes retained with partial artifacts",
+    "fixed 555s science plus 45s packaging, all five same environment",
+    "candidate and sealed scientific projections identical"
+  ],
+  "qualification_max_scaled_gradient_error": 3.2151707074600086e-09,
+  "work_this_seal": {
+    "real_data_rows_read": 0,
+    "optimizer_updates": 0,
+    "numerical_reexecution": false
+  },
+  "selected_execution": {
+    "route": "rog",
+    "environment_id": "rog-python3.14.4-numpy2.3.5-scipy1.16.3-blas1",
+    "selected_before_first_real_fit": true,
+    "all_seeds_serial_same_environment": true,
+    "reason": "Previously authorized transport fallback: task-owned qiqian history seed11 completed scientifically and is in same-request allocation-release recovery; no scientific rerun or use of another task allocation.",
+    "recovery_job_observed": "1a2a105c0ff-d253-f2c8",
+    "client_date": "2026-12-22",
+    "science_changed": false,
+    "cross_environment_time_comparison_allowed": false
+  },
+  "continuous_vs_discrete_scope": "RK4 finite-step model; 6.4 model-time units do not assert a whole spike period or biological firing."
+}

@@ -1,0 +1,171 @@
+{
+  "CPU_seconds": 1.428640475,
+  "all_worlds_previously_exposed": true,
+  "arms": {
+    "dual_gradient2000_read49": {
+      "READ_margin_violations": 22,
+      "WAIT_margin_violations": 36,
+      "changed_parameter_words": 49,
+      "frozen_output_word_differences": 0,
+      "full_world_evaluation_required": true,
+      "incremental_l2": 0.08076457840733378,
+      "maximum_actual_margin_violation": {
+        "display": 0.03956034979058187,
+        "exact": "178163976575511/4503599627370496"
+      },
+      "model": {
+        "bytes": 640772,
+        "sha256": "ba7aa4ea30c1c43a36769c36058b79c526ab095e501b8b889929555a5c0f8130"
+      },
+      "parameter_feasible": false,
+      "parameters": {
+        "bytes": 1568,
+        "sha256": "201ce925bfc7d96ba79fb5741d5a9367be237034aee726df51fbae573caf7d19"
+      },
+      "quality_admission": false,
+      "radius": 0.6290078693833516
+    },
+    "dual_gradient20_read49": {
+      "READ_margin_violations": 42,
+      "WAIT_margin_violations": 68,
+      "changed_parameter_words": 49,
+      "frozen_output_word_differences": 0,
+      "full_world_evaluation_required": true,
+      "incremental_l2": 0.022947998765152824,
+      "maximum_actual_margin_violation": {
+        "display": 0.059249159968880305,
+        "exact": "1067337979031457/18014398509481984"
+      },
+      "model": {
+        "bytes": 640759,
+        "sha256": "d37c487a845a86a7efcd8875cff99dbadc09d08a05ebd3f3b5d21c1d9fa18f91"
+      },
+      "parameter_feasible": false,
+      "parameters": {
+        "bytes": 1568,
+        "sha256": "0936f31321a71c8f72b9ed5d146225ba7b6a671110ddb69aa92fbd8def9eea40"
+      },
+      "quality_admission": false,
+      "radius": 0.6290078693833516
+    },
+    "dual_gradient500_read49": {
+      "READ_margin_violations": 30,
+      "WAIT_margin_violations": 54,
+      "changed_parameter_words": 49,
+      "frozen_output_word_differences": 0,
+      "full_world_evaluation_required": true,
+      "incremental_l2": 0.04395802166266883,
+      "maximum_actual_margin_violation": {
+        "display": 0.04762296608513861,
+        "exact": "53618693078827/1125899906842624"
+      },
+      "model": {
+        "bytes": 640771,
+        "sha256": "44853acc15b391a88667f41b9e96c34e9e270cc6633d7de628b72be01f83c35f"
+      },
+      "parameter_feasible": false,
+      "parameters": {
+        "bytes": 1568,
+        "sha256": "6a6d434438149383a592c92ec580ad9cef02890048cf48ff348b1d8562d24951"
+      },
+      "quality_admission": false,
+      "radius": 0.6290078693833516
+    },
+    "minimum_norm_qp49": {
+      "READ_margin_violations": 0,
+      "WAIT_margin_violations": 0,
+      "changed_parameter_words": 49,
+      "frozen_output_word_differences": 0,
+      "full_world_evaluation_required": true,
+      "incremental_l2": 0.5017858639745175,
+      "maximum_actual_margin_violation": {
+        "display": 0.0,
+        "exact": "0"
+      },
+      "model": {
+        "bytes": 640758,
+        "sha256": "def2a81a989690595ede87f450e6a37292a6108402c51d01dc50b22aa1106382"
+      },
+      "parameter_feasible": true,
+      "parameters": {
+        "bytes": 1568,
+        "sha256": "647894239473781b73a1100ec199aed59f66bdeda977c343ccb487593c67c763"
+      },
+      "quality_admission": false,
+      "radius": 0.6290078693833516
+    }
+  },
+  "cached_head_forward_calls": 2250,
+  "costs": {
+    "dual_gradient2000_read49": {
+      "CPU_seconds_cumulative": 0.03648148100000004,
+      "dual_gradient_steps": 2000,
+      "model_backpropagation_steps": 0
+    },
+    "dual_gradient20_read49": {
+      "CPU_seconds_cumulative": 0.0003653919999999644,
+      "dual_gradient_steps": 20,
+      "model_backpropagation_steps": 0
+    },
+    "dual_gradient500_read49": {
+      "CPU_seconds_cumulative": 0.01052666499999999,
+      "dual_gradient_steps": 500,
+      "model_backpropagation_steps": 0
+    },
+    "minimum_norm_qp49": {
+      "CPU_seconds": 0.16516185500000002,
+      "model_gradient_steps": 0
+    }
+  },
+  "dual_gradient_trajectory": [
+    {
+      "dual_value": 0.0005171493513326797,
+      "l2": 0.02294799876515283,
+      "maximum_constraint_residual": 0.059249169969789815,
+      "step": 20
+    },
+    {
+      "dual_value": 0.004087953670930705,
+      "l2": 0.04395802166266882,
+      "maximum_constraint_residual": 0.04762297608604809,
+      "step": 500
+    },
+    {
+      "dual_value": 0.009533626740014244,
+      "l2": 0.0807645784073338,
+      "maximum_constraint_residual": 0.03956035979149135,
+      "step": 2000
+    }
+  ],
+  "editable_coordinates": 49,
+  "lipschitz": 2589.738973323575,
+  "production_write": false,
+  "protocol": {
+    "bytes": 4224,
+    "sha256": "c6b937e7df5724ed18b12e1671bdff6264e029684ac3ff5347a9bd7fdeed6746"
+  },
+  "qp_detail": {
+    "kkt": {
+      "active": 30,
+      "dual_value": 0.12589452664232662,
+      "duality_gap": -1.1102230246251565e-16,
+      "maximum_complementarity": 4.1924411873726874e-15,
+      "primal_value": 0.1258945266423265,
+      "stationarity_l2": 1.8413767993647155e-15
+    },
+    "linprog": {
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "status": 0,
+      "success": true
+    },
+    "slsqp": {
+      "iterations": 25,
+      "l2": 0.5017858639745175,
+      "maximum_constraint_residual": 2.5743296383495817e-15,
+      "message": "Optimization terminated successfully",
+      "success": true
+    }
+  },
+  "rows": 450,
+  "wall_seconds": 1.461512526000206
+}

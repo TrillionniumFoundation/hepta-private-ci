@@ -1,0 +1,71 @@
+{
+  "request": {
+    "host": "REDACTED",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-B",
+      "/REDACTED_LOCAL_PATH",
+      "--protocol",
+      "/REDACTED_LOCAL_PATH",
+      "--protocol-sha256",
+      "a873752500e948d3cda7a41556ce746d19787616a1fce7177b65f967c6ab1eae",
+      "--archive",
+      "/REDACTED_LOCAL_PATH",
+      "--output",
+      "/REDACTED_LOCAL_PATH",
+      "--execute-reviewed-once"
+    ],
+    "cwd": "/REDACTED_LOCAL_PATH",
+    "idempotency_key": "wsp0b80-head196-saved-causal-diagnosis-reviewed-once-v3",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "timeout_seconds": 400
+  },
+  "launch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"/REDACTED_LOCAL_PATH\",\n      \"--protocol\",\n      \"/REDACTED_LOCAL_PATH\",\n      \"--protocol-sha256\",\n      \"a873752500e948d3cda7a41556ce746d19787616a1fce7177b65f967c6ab1eae\",\n      \"--archive\",\n      \"/REDACTED_LOCAL_PATH\",\n      \"--output\",\n      \"/REDACTED_LOCAL_PATH\",\n      \"--execute-reviewed-once\"\n    ],\n    \"created_unix_ms\": 1797900282732,\n    \"cwd\": \"/REDACTED_LOCAL_PATH\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a29b352b6c-d253-6c2d\",\n    \"idempotency_key\": \"wsp0b80-head196-saved-causal-diagnosis-reviewed-once-v3\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/REDACTED_LOCAL_PATH\",\n    \"request_digest\": \"9ceadb93a54d26edfe70cccb8c6f48b7747d47d2d3f9d853751eed4e43c28bef\",\n    \"request_fingerprint\": 11307091241647023853,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29b352b6c-d253-6c2d\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a29b352b6c-d253-6c2d\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "terminal_status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797900324079,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29b352b6c-d253-6c2d\",\n  \"launch_nonce\": \"71adb419049371bd4c762fed4465c2e9\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1045,\n      \"stored\": 1045\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "full_logs": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29b352b6c-d253-6c2d\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22776f726c6473223a2032352c2022737461746573223a20393833342c20224350555f7365636f6e6473223a20322e373333373836383234393939393939377d0a7b22776f726c6473223a2035302c2022737461746573223a2032303837302c20224350555f7365636f6e6473223a20352e3635333531373233377d0a7b22776f726c6473223a2037352c2022737461746573223a2033323535302c20224350555f7365636f6e6473223a20382e3637343734333637317d0a7b22776f726c6473223a203130302c2022737461746573223a2034333434342c20224350555f7365636f6e6473223a2031312e36373437383433377d0a7b22776f726c6473223a203132352c2022737461746573223a2035343732322c20224350555f7365636f6e6473223a2031342e3636363139353834377d0a7b22776f726c6473223a203135302c2022737461746573223a2036353334312c20224350555f7365636f6e6473223a2031372e3430393435303632313939393939387d0a7b22776f726c6473223a203137352c2022737461746573223a2037363031362c20224350555f7365636f6e6473223a2032302e3330393933373139347d0a7b22776f726c6473223a203230302c2022737461746573223a2038373837332c20224350555f7365636f6e6473223a2032332e3439303339323935387d0a7b22776f726c6473223a203232352c2022737461746573223a2039383939352c20224350555f7365636f6e6473223a2032362e3432363636343338327d0a7b22776f726c6473223a203235302c2022737461746573223a203130393830332c20224350555f7365636f6e6473223a2032392e3334313132363634347d0a7b22776f726c6473223a203237352c2022737461746573223a203132303135362c20224350555f7365636f6e6473223a2033322e3131373032353633387d0a7b22776f726c6473223a203330302c2022737461746573223a203133313733322c20224350555f7365636f6e6473223a2033352e3133343038383730377d0a7b22706f73745f6673796e635f7465726d696e616c223a207b22636f6d706c657465645f616e616c79736973223a20747275652c20224350555f7365636f6e64735f61667465725f6673796e63223a2033352e3737383730363137343939393939362c202277616c6c5f7365636f6e64735f61667465725f6673796e63223a2033392e39313139373232313030343430342c202261637475616c5f6f75747075745f6279746573223a20333233393634322c20226275646765745f6163636f756e7465645f6279746573223a20333233393634322c20226d61787273735f6b6962223a203138313431322c20227465726d696e616c5f62797465735f6964656e74697479223a20747275652c20227265736f757263655f70617373223a20747275657d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 1045,\n    \"offset\": 0,\n    \"size\": 1045,\n    \"text\": \"{\\\"worlds\\\": 25, \\\"states\\\": 9834, \\\"CPU_seconds\\\": 2.7337868249999997}\\n{\\\"worlds\\\": 50, \\\"states\\\": 20870, \\\"CPU_seconds\\\": 5.653517237}\\n{\\\"worlds\\\": 75, \\\"states\\\": 32550, \\\"CPU_seconds\\\": 8.674743671}\\n{\\\"worlds\\\": 100, \\\"states\\\": 43444, \\\"CPU_seconds\\\": 11.67478437}\\n{\\\"worlds\\\": 125, \\\"states\\\": 54722, \\\"CPU_seconds\\\": 14.666195847}\\n{\\\"worlds\\\": 150, \\\"states\\\": 65341, \\\"CPU_seconds\\\": 17.409450621999998}\\n{\\\"worlds\\\": 175, \\\"states\\\": 76016, \\\"CPU_seconds\\\": 20.309937194}\\n{\\\"worlds\\\": 200, \\\"states\\\": 87873, \\\"CPU_seconds\\\": 23.490392958}\\n{\\\"worlds\\\": 225, \\\"states\\\": 98995, \\\"CPU_seconds\\\": 26.426664382}\\n{\\\"worlds\\\": 250, \\\"states\\\": 109803, \\\"CPU_seconds\\\": 29.341126644}\\n{\\\"worlds\\\": 275, \\\"states\\\": 120156, \\\"CPU_seconds\\\": 32.117025638}\\n{\\\"worlds\\\": 300, \\\"states\\\": 131732, \\\"CPU_seconds\\\": 35.134088707}\\n{\\\"post_fsync_terminal\\\": {\\\"completed_analysis\\\": true, \\\"CPU_seconds_after_fsync\\\": 35.778706174999996, \\\"wall_seconds_after_fsync\\\": 39.91197221004404, \\\"actual_output_bytes\\\": 3239642, \\\"budget_accounted_bytes\\\": 3239642, \\\"maxrss_kib\\\": 181412, \\\"terminal_bytes_identity\\\": true, \\\"resource_pass\\\": true}}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "prelaunch_protocol_pin": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/REDACTED_LOCAL_PATH\",\"sha256\":\"a873752500e948d3cda7a41556ce746d19787616a1fce7177b65f967c6ab1eae\",\"size\":5310,\"version\":\"66306:33201401:5310:1797899923625138377:1797899923625138377\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

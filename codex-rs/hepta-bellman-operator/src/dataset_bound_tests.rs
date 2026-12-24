@@ -172,3 +172,46 @@ fn verified_inputs_reject_relabelled_duplicates_before_fitting() {
         Err(OperatorDatasetBindingError::EvidenceSetMismatch)
     ));
 }
+
+#[test]
+fn verified_joint_fit_preserves_paired_rows_and_receipt_identity() {
+    let records = [digest("record-a"), digest("record-b")];
+    let frozen = receipt(records.to_vec());
+    let half = FixedQ32::ONE.raw() / 2;
+    let rows = vec![
+        WorldModelSampleV1 {
+            sample_id: id("sample-a"),
+            state_id: id("state"),
+            action_id: id("action"),
+            next_state_id: id("next-a"),
+            outcome: FixedQ32::from_raw(half),
+            evidence_digest: records[0],
+        },
+        WorldModelSampleV1 {
+            sample_id: id("sample-b"),
+            state_id: id("state"),
+            action_id: id("action"),
+            next_state_id: id("next-b"),
+            outcome: FixedQ32::from_raw(-half),
+            evidence_digest: records[1],
+        },
+    ];
+    let expected = fit_joint_transition_model(
+        id("joint-model"),
+        frozen.snapshot.dataset_digest,
+        rows.clone(),
+    )
+    .unwrap();
+    let observation_time = 50;
+    let verified =
+        verify_world_model_dataset_v2(id("joint-model"), rows.clone(), &frozen, observation_time)
+            .unwrap();
+    let actual = fit_joint_transition_model_verified_v1(verified).unwrap();
+    assert_eq!(actual, expected);
+    let mut unknown_record = rows;
+    unknown_record[1].evidence_digest = digest("not-in-snapshot");
+    assert!(matches!(
+        verify_world_model_dataset_v2(id("joint-model"), unknown_record, &frozen, observation_time,),
+        Err(OperatorDatasetBindingError::EvidenceSetMismatch)
+    ));
+}

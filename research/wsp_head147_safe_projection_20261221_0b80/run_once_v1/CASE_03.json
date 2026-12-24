@@ -1,0 +1,125 @@
+{
+  "dual_lower_bound_valid": true,
+  "exact": {
+    "actual_point_norm_squared": "1/5070602400912917605986812821504",
+    "all_rows_checked": 3,
+    "complementarity": "4503599627370497/5070602400912917605986812821504",
+    "dual_lower_bound": "40564819207303340847894502572031/10141204801825835211973625643008",
+    "dual_nonnegative": true,
+    "exact_linear_feasible": true,
+    "exact_operations": 71,
+    "gap": "4503599627370497/5070602400912917605986812821504",
+    "gap_identity": true,
+    "maximum_fraction_bits": 106,
+    "minimum_slack": "0",
+    "objective": "40564819207303349855093757313025/10141204801825835211973625643008",
+    "radius_reference_norm_squared": "8",
+    "stationarity_cost": "0",
+    "violated_indices": [],
+    "zero_feasible": true
+  },
+  "feasible_primal_upper_bound_valid": true,
+  "float_close_to_independent_optimum": true,
+  "independent_oracle": {
+    "counts": {
+      "infeasible": 6,
+      "kkt": 1,
+      "negative_dual": 0,
+      "singular": 0,
+      "subsets": 7
+    },
+    "maximum_fraction_bits": 4,
+    "objective": "4",
+    "operations": 262,
+    "point": [
+      "0",
+      "0"
+    ]
+  },
+  "maximum_coordinate_error": "1/2251799813685248",
+  "name": "dependent_drop",
+  "problem": {
+    "bounds": [
+      -1,
+      0,
+      0
+    ],
+    "matrix": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "name": "dependent_drop",
+    "reference": [
+      -2,
+      -2
+    ]
+  },
+  "proposal": {
+    "active_indices": [
+      1,
+      2
+    ],
+    "exact_feasibility_claimed": false,
+    "model_quality_claimed": false,
+    "multipliers": [
+      "0x1.0000000000001p+1",
+      "0x1.0000000000000p+1"
+    ],
+    "point": [
+      "0x1.0000000000000p-51",
+      "0x0.0p+0"
+    ],
+    "status": "FLOAT_TOLERANCE_REACHED",
+    "trace": [
+      {
+        "full": true,
+        "query": 1,
+        "removed": null,
+        "row": 0,
+        "step": "0x1.8000000000000p+0"
+      },
+      {
+        "full": true,
+        "query": 2,
+        "removed": null,
+        "row": 1,
+        "step": "0x1.ffffffffffffcp-1"
+      },
+      {
+        "full": false,
+        "query": 3,
+        "removed": 0,
+        "row": 2,
+        "step": "0x1.0000000000003p+0"
+      },
+      {
+        "full": true,
+        "query": 3,
+        "removed": null,
+        "row": 2,
+        "step": "0x1.ffffffffffffcp-1"
+      }
+    ],
+    "work": {
+      "full_steps": 3,
+      "linear_solves": 3,
+      "maximum_active_rows": 2,
+      "partial_steps": 1,
+      "qr_factorizations": 3,
+      "queries": 4,
+      "row_fetches": 3,
+      "singular_value_checks": 3,
+      "updates": 4
+    }
+  }
+}

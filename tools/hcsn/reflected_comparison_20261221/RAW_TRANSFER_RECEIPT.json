@@ -1,0 +1,48 @@
+{
+  "schema": "hcsn.reflected-comparison.raw-transfer.v1",
+  "purpose": "Copy and verify the original completed science artifacts; no model computation",
+  "source_archive_sha256": "68004d36837b091dd4c0f6cf22163d8ba66438f7d8488cb4d6b1048f90b0725f",
+  "files": [
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/RAW_RESULTS.zip",
+      "bytes": 21510946,
+      "sha256": "68004d36837b091dd4c0f6cf22163d8ba66438f7d8488cb4d6b1048f90b0725f",
+      "git_blob": "4f821e45183f41d8a9a2774639934742deb824aa"
+    },
+    {
+      "path": "tools/hcsn/reflected_comparison_20261221/RESULT_IDENTITY.json",
+      "bytes": 503,
+      "sha256": "b6c88aa524e1cd098a55fadb9fd38f356c1c2881e437830743ccb632f9a9481c",
+      "git_blob": "bef65ea3a44649e596ea24b10d5e55fb14d9bd30"
+    }
+  ],
+  "ordinary_git_transfer": {
+    "status": "push_returned_zero",
+    "exit_code": 0,
+    "wall_seconds": 93.68134997691959,
+    "scope": "Source verification, isolated object creation, normal credentialed Git push to an owned temporary branch",
+    "transfer_commit": "2fb9ca03d81ae9d66bd3cc36c5c21d5ba18b31e4"
+  },
+  "main_publication": {
+    "commit": "c1cf61fe1457baa3c7ce8245bca689873eb06100",
+    "current_branch_verified_contains_exact_blobs": true
+  },
+  "local_recovery": {
+    "archive_identity_and_crc_verified": true,
+    "members": 2076,
+    "expanded_bytes": 39655110
+  },
+  "temporary_branch_cleanup": {
+    "owned_branch": "hcsn-raw-da8d-68004d36",
+    "expected_commit": "2fb9ca03d81ae9d66bd3cc36c5c21d5ba18b31e4",
+    "first_attempt": "Rejected before remote mutation because isolated bare repository had no origin alias",
+    "second_attempt": "Normal repository URL with exact expected-ref lease; remote acknowledged deletion",
+    "main_unchanged_by_cleanup": true
+  },
+  "model_calls": 0,
+  "training_updates": 0,
+  "limitations": [
+    "Transfer wall is not science runtime or the complete route/allocation/collection wall.",
+    "Local fetch/extraction wall is not separately recorded."
+  ]
+}

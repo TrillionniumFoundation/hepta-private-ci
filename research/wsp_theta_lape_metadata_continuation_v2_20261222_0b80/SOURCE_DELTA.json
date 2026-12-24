@@ -1,0 +1,39 @@
+{
+  "old_source": {
+    "bytes": 15304,
+    "sha256": "0307886a4bda341fa51786463511d5fbe97ea1a3f59e9bb836b7b0bcff8ac123"
+  },
+  "new_source": {
+    "bytes": 15307,
+    "sha256": "69e8bb1c5df5540d48be7466ea891fd2473b9becdad8b235163387deca671e43"
+  },
+  "changes": [
+    {
+      "line": 17,
+      "old": "EVENT = \"wsp0b80-theta-lape-index-membership-v1\"",
+      "new": "EVENT = \"wsp0b80-theta-lape-index-membership-v2\""
+    },
+    {
+      "line": 31,
+      "old": "LIMITS = dict(cpu_soft_seconds=12, cpu_hard_seconds=13, python_wall_seconds=90,",
+      "new": "LIMITS = dict(cpu_soft_seconds=12, cpu_hard_seconds=13, python_wall_seconds=300,"
+    },
+    {
+      "line": 188,
+      "old": "    signal.alarm(90)",
+      "new": "    signal.alarm(300)"
+    },
+    {
+      "line": 315,
+      "old": "    need(result[\"complete\"] and time.process_time() < 12 and time.monotonic() - started < 90,",
+      "new": "    need(result[\"complete\"] and time.process_time() < 12 and time.monotonic() - started < 300,"
+    }
+  ],
+  "old_source_SHA_verified_by_prior_ROOT_and_HIA_static_reviews": true,
+  "root_derived_from_EVENT": true,
+  "H_timeout_seconds": {
+    "old": 100,
+    "new": 310
+  },
+  "other_target_source_lines_unchanged": true
+}
