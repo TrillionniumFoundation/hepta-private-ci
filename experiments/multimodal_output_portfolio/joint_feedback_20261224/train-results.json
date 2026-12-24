@@ -1,0 +1,471 @@
+{
+  "train": {
+    "00": {
+      "actual_vs_train_schedule": {
+        "checks": {
+          "audio": false,
+          "conditional": false,
+          "gross": false,
+          "image": false,
+          "nonempty": true,
+          "pooled": false,
+          "text": false,
+          "valid": true,
+          "video": false
+        },
+        "delta": {
+          "audio": -7.573592281095998e-07,
+          "ce": -0.08314497629625273,
+          "fee": 0.0723724365234375,
+          "gross": -0.008791715748755091,
+          "image": -9.640323708204335e-07,
+          "nonempty": 0.0,
+          "pooled": -0.08284029459673853,
+          "stop": -0.8125,
+          "text": -0.014066085281905616,
+          "valid": 0.0,
+          "video": -1.578188914108658e-06
+        },
+        "loo_pooled_range": [
+          -0.08655977395083797,
+          -0.078745620241786
+        ],
+        "passed": false,
+        "range": [
+          -0.11250040790743487,
+          -0.05710561289434052
+        ],
+        "ties": 0,
+        "wins": 0
+      },
+      "best_nonemit_leaf_minus_emit": 0.06640625,
+      "best_train_schedule": [],
+      "native_max_error": 0.0,
+      "native_vs_emit": {
+        "checks": {
+          "audio": true,
+          "conditional": false,
+          "gross": true,
+          "image": true,
+          "nonempty": true,
+          "pooled": false,
+          "text": true,
+          "valid": true,
+          "video": true
+        },
+        "delta": {
+          "audio": 0.0,
+          "ce": 0.0,
+          "fee": 0.0,
+          "gross": 0.0,
+          "image": 0.0,
+          "nonempty": 0.0,
+          "pooled": 0.0,
+          "stop": 0.0,
+          "text": 0.0,
+          "valid": 0.0,
+          "video": 0.0
+        },
+        "loo_pooled_range": [
+          0.0,
+          0.0
+        ],
+        "passed": false,
+        "range": [
+          0.0,
+          0.0
+        ],
+        "ties": 8,
+        "wins": 0
+      },
+      "policies": {
+        "emit": {
+          "audio": 0.9997596828372349,
+          "ce": 0.3669661308895403,
+          "fee": 0.12890625,
+          "gross": 0.4958723808895403,
+          "image": 0.9377158368325884,
+          "nonempty": 1.0,
+          "pooled": 0.3659822389175934,
+          "stop": 1.0,
+          "text": 0.21874757187257188,
+          "valid": 1.0,
+          "video": 0.9357656680836397
+        },
+        "floor_oracle": {
+          "audio": 0.9997594895818307,
+          "ce": 0.34715860175988555,
+          "fee": 0.1526012420654297,
+          "gross": 0.5006144612881738,
+          "image": 0.9377155359735798,
+          "nonempty": 1.0,
+          "pooled": 0.3462343356360807,
+          "stop": 0.6640625,
+          "text": 0.22633507781823212,
+          "valid": 1.0,
+          "video": 0.9357652756588193
+        },
+        "native_train_prior": {
+          "audio": 0.9997596828372349,
+          "ce": 0.3669661308895403,
+          "fee": 0.12890625,
+          "gross": 0.4958723808895403,
+          "image": 0.9377158368325884,
+          "nonempty": 1.0,
+          "pooled": 0.3659822389175934,
+          "stop": 1.0,
+          "text": 0.21874757187257188,
+          "valid": 1.0,
+          "video": 0.9357656680836397
+        },
+        "stop12": {
+          "audio": 0.9997595035420661,
+          "ce": 0.34570359194717165,
+          "fee": 0.1474609375,
+          "gross": 0.4940825835598893,
+          "image": 0.9377156084237397,
+          "nonempty": 1.0,
+          "pooled": 0.3447886249326562,
+          "stop": 0.75,
+          "text": 0.21588405558742474,
+          "valid": 1.0,
+          "video": 0.9357652785761852
+        },
+        "target_oracle": {
+          "audio": 0.9997596828372349,
+          "ce": 0.36820902861681304,
+          "fee": 0.134765625,
+          "gross": 0.502974653616813,
+          "image": 0.9377158368325884,
+          "nonempty": 1.0,
+          "pooled": 0.36724858161765617,
+          "stop": 0.875,
+          "text": 0.23011120823620823,
+          "valid": 1.0,
+          "video": 0.9357656680836397
+        },
+        "train_selected": {
+          "audio": 0.9997596828372349,
+          "ce": 0.3669661308895403,
+          "fee": 0.12890625,
+          "gross": 0.4958723808895403,
+          "image": 0.9377158368325884,
+          "nonempty": 1.0,
+          "pooled": 0.3659822389175934,
+          "stop": 1.0,
+          "text": 0.21874757187257188,
+          "valid": 1.0,
+          "video": 0.9357656680836397
+        }
+      },
+      "root_price_cutoff": [
+        1.2254716239112895e-05,
+        0.3050604446366947,
+        1.212121212121474
+      ],
+      "stop12_vs_actual": {
+        "checks": {
+          "audio": true,
+          "conditional": true,
+          "gross": true,
+          "image": true,
+          "nonempty": true,
+          "pooled": true,
+          "text": true,
+          "valid": true,
+          "video": true
+        },
+        "delta": {
+          "audio": 5.780640592867314e-07,
+          "ce": 0.0618824373538841,
+          "fee": -0.0538177490234375,
+          "gross": 0.007001918419104136,
+          "image": 7.356235220967733e-07,
+          "nonempty": 0.0,
+          "pooled": 0.06164668061180134,
+          "stop": 0.5625,
+          "text": 0.011202568996758477,
+          "valid": 0.0,
+          "video": 1.1886814595962747e-06
+        },
+        "loo_pooled_range": [
+          0.058345168528539104,
+          0.06450931823029987
+        ],
+        "passed": true,
+        "range": [
+          0.041773534057301054,
+          0.0854827672779575
+        ],
+        "ties": 0,
+        "wins": 8
+      }
+    },
+    "11": {
+      "actual_vs_train_schedule": {
+        "checks": {
+          "audio": false,
+          "conditional": false,
+          "gross": false,
+          "image": false,
+          "nonempty": true,
+          "pooled": false,
+          "text": false,
+          "valid": true,
+          "video": false
+        },
+        "delta": {
+          "audio": -7.305746860808426e-07,
+          "ce": -0.0756913817292969,
+          "fee": 0.0673828125,
+          "gross": -0.00640682715043045,
+          "image": -8.884020742394583e-07,
+          "nonempty": 0.0,
+          "pooled": -0.07544138563612679,
+          "stop": -0.75,
+          "text": -0.010250264058857816,
+          "valid": 0.0,
+          "video": -1.6779323945836921e-06
+        },
+        "loo_pooled_range": [
+          -0.07827006335658504,
+          -0.07232453063998195
+        ],
+        "passed": false,
+        "range": [
+          -0.09810908944714158,
+          -0.05593942251515788
+        ],
+        "ties": 0,
+        "wins": 0
+      },
+      "best_nonemit_leaf_minus_emit": 0.06640625,
+      "best_train_schedule": [],
+      "native_max_error": 0.0,
+      "native_vs_emit": {
+        "checks": {
+          "audio": true,
+          "conditional": false,
+          "gross": true,
+          "image": true,
+          "nonempty": true,
+          "pooled": false,
+          "text": true,
+          "valid": true,
+          "video": true
+        },
+        "delta": {
+          "audio": 0.0,
+          "ce": 0.0,
+          "fee": 0.0,
+          "gross": 0.0,
+          "image": 0.0,
+          "nonempty": 0.0,
+          "pooled": 0.0,
+          "stop": 0.0,
+          "text": 0.0,
+          "valid": 0.0,
+          "video": 0.0
+        },
+        "loo_pooled_range": [
+          0.0,
+          0.0
+        ],
+        "passed": false,
+        "range": [
+          0.0,
+          0.0
+        ],
+        "ties": 8,
+        "wins": 0
+      },
+      "policies": {
+        "emit": {
+          "audio": 0.9997596603530994,
+          "ce": 0.3669662701267534,
+          "fee": 0.12890625,
+          "gross": 0.49587252012675337,
+          "image": 0.9377165702243928,
+          "nonempty": 1.0,
+          "pooled": 0.36598236261327455,
+          "stop": 1.0,
+          "text": 0.21874757187257188,
+          "valid": 1.0,
+          "video": 0.9357660710736756
+        },
+        "floor_oracle": {
+          "audio": 0.9997594665804764,
+          "ce": 0.3471866496876866,
+          "fee": 0.1526012420654297,
+          "gross": 0.5006400303635226,
+          "image": 0.9377162955569011,
+          "nonempty": 1.0,
+          "pooled": 0.34626272973678607,
+          "stop": 0.6640625,
+          "text": 0.22637576792239877,
+          "valid": 1.0,
+          "video": 0.9357656411588093
+        },
+        "native_train_prior": {
+          "audio": 0.9997596603530994,
+          "ce": 0.3669662701267534,
+          "fee": 0.12890625,
+          "gross": 0.49587252012675337,
+          "image": 0.9377165702243928,
+          "nonempty": 1.0,
+          "pooled": 0.36598236261327455,
+          "stop": 1.0,
+          "text": 0.21874757187257188,
+          "valid": 1.0,
+          "video": 0.9357660710736756
+        },
+        "stop12": {
+          "audio": 0.9997594806897513,
+          "ce": 0.34580607335794367,
+          "fee": 0.1474609375,
+          "gross": 0.4941780874356592,
+          "image": 0.9377163587978646,
+          "nonempty": 1.0,
+          "pooled": 0.34489242872731013,
+          "stop": 0.75,
+          "text": 0.21603664347804974,
+          "valid": 1.0,
+          "video": 0.9357656426074091
+        },
+        "target_oracle": {
+          "audio": 0.9997596603530994,
+          "ce": 0.36820916785402613,
+          "fee": 0.134765625,
+          "gross": 0.5029747928540261,
+          "image": 0.9377165702243928,
+          "nonempty": 1.0,
+          "pooled": 0.36724870513861657,
+          "stop": 0.875,
+          "text": 0.23011120823620823,
+          "valid": 1.0,
+          "video": 0.9357660710736756
+        },
+        "train_selected": {
+          "audio": 0.9997596603530994,
+          "ce": 0.3669662701267534,
+          "fee": 0.12890625,
+          "gross": 0.49587252012675337,
+          "image": 0.9377165702243928,
+          "nonempty": 1.0,
+          "pooled": 0.36598236261327455,
+          "stop": 1.0,
+          "text": 0.21874757187257188,
+          "valid": 1.0,
+          "video": 0.9357660710736756
+        }
+      },
+      "root_price_cutoff": [
+        4.017014816781739e-06,
+        0.3050604012485678,
+        1.212121212121474
+      ],
+      "stop12_vs_actual": {
+        "checks": {
+          "audio": true,
+          "conditional": true,
+          "gross": true,
+          "image": true,
+          "nonempty": true,
+          "pooled": true,
+          "text": true,
+          "valid": true,
+          "video": true
+        },
+        "delta": {
+          "audio": 5.509113379931208e-07,
+          "ce": 0.054531184960487145,
+          "fee": -0.048828125,
+          "gross": 0.0047123944593363,
+          "image": 6.769755460656057e-07,
+          "nonempty": 0.0,
+          "pooled": 0.05435145175016237,
+          "stop": 0.5,
+          "text": 0.007539335664335678,
+          "valid": 0.0,
+          "video": 1.2494661281170494e-06
+        },
+        "loo_pooled_range": [
+          0.052041931358504656,
+          0.056338394184958285
+        ],
+        "passed": true,
+        "range": [
+          0.04060734185413806,
+          0.07109141020827653
+        ],
+        "ties": 0,
+        "wins": 8
+      }
+    },
+    "actual": {
+      "00": {
+        "audio": 0.9997589254780068,
+        "ce": 0.28382115459328755,
+        "fee": 0.2012786865234375,
+        "gross": 0.4870806651407852,
+        "image": 0.9377148728002176,
+        "nonempty": 1.0,
+        "pooled": 0.2831419443208549,
+        "stop": 0.1875,
+        "text": 0.20468148659066626,
+        "valid": 1.0,
+        "video": 0.9357640898947256
+      },
+      "11": {
+        "audio": 0.9997589297784133,
+        "ce": 0.2912748883974565,
+        "fee": 0.1962890625,
+        "gross": 0.4894656929763229,
+        "image": 0.9377156818223186,
+        "nonempty": 1.0,
+        "pooled": 0.29054097697714776,
+        "stop": 0.25,
+        "text": 0.20849730781371406,
+        "valid": 1.0,
+        "video": 0.935764393141281
+      }
+    },
+    "update": {
+      "checks": {
+        "audio": true,
+        "conditional": true,
+        "gross": true,
+        "image": true,
+        "nonempty": true,
+        "pooled": true,
+        "text": true,
+        "valid": true,
+        "video": true
+      },
+      "delta": {
+        "audio": 4.300406475366003e-09,
+        "ce": 0.007453733804168972,
+        "fee": -0.0049896240234375,
+        "gross": 0.002385027835537734,
+        "image": 8.090221009782184e-07,
+        "nonempty": 0.0,
+        "pooled": 0.007399032656292881,
+        "stop": 0.0625,
+        "text": 0.0038158212230477995,
+        "valid": 0.0,
+        "video": 3.0324655542202095e-07
+      },
+      "loo_pooled_range": [
+        0.006421134321243527,
+        0.008289814065986278
+      ],
+      "passed": true,
+      "range": [
+        0.0011664519603216683,
+        0.014392023985047464
+      ],
+      "ties": 0,
+      "wins": 8
+    }
+  }
+}
