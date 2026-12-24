@@ -381,3 +381,21 @@ python3 verify_joint_dates.py
 ~~~
 
 不同 worker 的输出名互斥，可以并发。所有 worker 正常完成后才能汇总。训练不接受留出分数作为模型选择依据。
+
+## 16　读出校准和分配起点
+
+第 15 节已完成，按相同运行环境执行。训练任务也可以分配给不同进程。重新训练时应一并更新同一次运行的冻结记录和测试摘要。只核对已提交汇总需最后一条命令。
+
+~~~bash
+set -e
+umask 077
+python3 test_condition.py
+for i in 0 1 2 3 4 5
+do
+  python3 condition_fit.py --worker "$i" 6
+done
+python3 condition_fit.py
+python3 condition_eval.py
+python3 condition_live.py "$DEBIT"
+python3 verify_condition.py
+~~~

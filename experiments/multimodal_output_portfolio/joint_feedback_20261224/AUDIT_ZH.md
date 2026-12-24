@@ -63,3 +63,13 @@
 | [七类 Cell 迭代持久化](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/af406e7d8c3dbb814a1d3beab9a4d4b15213707d/research/seven_cell_20261224/ITERATION_PLAN_ZH.md) | af406e7d 规定先记录意图，再由原所有者核对并持久化回执，采用与保留都须完成交接和读回 | 该提交给出计划。不能把本目录的数值控制重放、局部核准入或独立评分当作普通任务接入证据 |
 
 [行动依赖控制](ENDOGENOUS_ZH.md)解决了草稿是否能影响后继读出的问题。[条件结算](FILL_ZH.md)对部分完成、到期和非法回执做了原生执行检查。[新数据](AV_RESULTS_ZH.md)与[后续压力试验](NOVEL_ZH.md)显示直接距离规则在跨脚本场景比当前 HCSN 分区可靠，且一个预先固定的陌生前缀分支具有净收益。四头同时改善、真实验收与普通服务闭环仍然独立。
+
+## 第二次增量核对
+
+仍为 5,905 个远端分支，主干 c85ff8b8，相关研究头有三处更新。以下核对针对版本间的增量，原有结论按提交保留。与本次实验关联最直接的变化如下。
+
+- [七类 Cell 的跨进程迭代](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e619d0b6e0a731ecacb4cb3abea92560e3980e82/research/seven_cell_20261224/ITERATION_ZH.md)已有运行记录。该分支新增可选的 [AgentdLearningOwnerV1](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e619d0b6e0a731ecacb4cb3abea92560e3980e82/codex-rs/hepta-agentd/src/learning_owner.rs)。核对 [汇总](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e619d0b6e0a731ecacb4cb3abea92560e3980e82/research/seven_cell_20261224/iteration_review.json)和逐代日志，首代采用 7 笔、次代保留 6 笔，换进程后确认，下一任务样本合计 7,104。测试中真正未见的科研任务为零。主机负责阶段来源和发布，默认 daemon 未接入。该分支改变了之前“只有计划”的状态，主干和本实验分支并未自动获得这条路径。若接入本模型，需要将生成器、统计量、候选表、费用和共同输入绑定在同一更新范围，并保持独立评价数据与训练隔离。
+- [连续边界记忆](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/5a91afbe305821231e6d6733a0f595845a07d772/tools/hcsn/hx_strip_20261224/ROLL_MEMORY.md)说明给定初始状态、全程未饱和的消息和驱动范围时，三状态单元可以从整条轨迹恢复驱动。它不保证从最终读出恢复输入，也不直接覆盖这里的八帧 BoundaryFlow。两者都需要注意读出压缩后的信息损失。本次 [读出尺度试验](CONDITION_ZH.md)改变可训练头的输入，未据此声称反演成立。
+- [输出完成分支](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4e0ae50bd75ac3637f3b53b1ab102743432dda01/research/ndu_completion_20261219/affine_buffer_words_20261222/v1/review/ROOT_SOURCE_REVIEW_ZH.md)的 f1/f3 字缓冲源码审阅允许继续进行限定请求，尚有物理存储分离、执行器与留存产物等条件。不能把这项局部工作当作整个张量后端的实机证明。这里的 HIA 结果只依赖已固定、单独验证的扣账核。
+
+上述其他分支数据取自其已提交的报告和记录。本次独立执行的是本目录里的训练、交付和原生扣款。
