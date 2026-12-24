@@ -342,3 +342,7 @@ impl AgentdMemoryClassificationOwnerV1 {
 #[path = "objective_memory_classification_observation.rs"]
 mod observation;
 pub use observation::AgentdMemoryClassificationObservationV1;
+
+#[cfg(test)]
+#[path = "objective_memory_classification_tests.rs"]
+mod tests;
