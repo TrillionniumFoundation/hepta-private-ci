@@ -101,3 +101,11 @@ python3 price_bound.py "$BANK" "$P/residual" "$P/bounds.json"
 ```
 
 输出采用新目录和排他写入。分区穷举与模型训练分开运行，避免复用曾看过任意训练标签的状态。部分历史修复包括按实际合并后的后继原子计算结构工作量，以及无可行输入子集时记录显式空选择。原始输出、评价标签、参与者级表、ELF 和拟合权重均保留在私有环境。
+
+### 在单路径上核对新增开销
+
+```bash
+python3 live_gate.py "$P/case" "$BANK" "$P/factorial" "$P/joint" "$P/dynamic-results.json" "$P/live" "$P/live-results.json" --original "$entry"
+```
+
+计时按同一条路径交替调用原方案和筛选方案。报告同时保留两方案的实际墙钟和筛选分支内计时。后者只包括候选头、整数转换及判定。时间记录受主机负载影响。明细保留在私有目录。

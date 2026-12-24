@@ -194,8 +194,47 @@ def training():
                     same(x[arm]["exact"][idx],x[arm]["change"]["delta"][n])
 
 
+def serving():
+    r,s = data("robust-results"),data("screen-results")
+    v,l = data("visible-results"),data("live-results")
+    require(l["pairs"]==16*73 and l["requests"]==2*l["pairs"] and not l["errors"],"serving")
+    require(v["checked_coordinates"]==16*(2304+8000+6144) and
+            v["checks"]==16*(51*4+57),"observations")
+    for a in ("budget","neutral"):
+        results = r["results"][a]
+        for n in ("aggregate_pass","pathwise_including_equality"):
+            both = results["both"][n]
+            require(0<=both<=min(results[sp][n] for sp in ("train","evaluation")),"frontier")
+        for sp in ("train","evaluation"):
+            table = results[sp]["payloads"]
+            m = sum(1<<i for i,x in enumerate(table)
+                    if x["better"] and not x["worse"] and not x["invalid"])
+            if sp=="train":
+                require(m==r["choices"][a]["counted"]["mask"] and
+                        (m&15)==r["choices"][a]["immediate"]["mask"],"frontier")
+            possible = sum(not x["worse"] and not x["invalid"] for x in table)
+            require(2**possible==results[sp]["pathwise_including_equality"],"frontier")
+            for law in ("counted","immediate"):
+                q = v[sp][law]
+                same(q["metrics"]["base"]["pooled"],s[sp][law]["base"]["pooled"])
+                same(q["metrics"]["projected_"+a]["pooled"],q["metrics"]["projected"]["pooled"])
+                same(q["metrics"]["budget"]["pooled"]-q["metrics"]["base"]["pooled"],
+                     l[sp][law]["ce_gain"])
+                require(q["versus_base"][a]["passed"] and not any(
+                    v[sp]["gates"]["projected_"+a]["accepted"]),"observations")
+                rec = l[sp][law]
+                same(rec["ce_gain"]*1000/rec["weighted_ms"]["extra"],rec["extra_price_using_mean"])
+                low,high = rec["extra_price_pathwise"]
+                require(0<low<=high and high-low<1e-12,"surcharge")
+    c = data("compute")
+    d = data("transfer")
+    require(c["scientific_execution"]["archive_sha256"]==d["archive"]["sha256"] and
+            c["scientific_execution"]["payloads"]==d["run"]["payloads"] and
+            c["request"]==d["run"]["task"],"compute provenance")
+
+
 if __name__=="__main__":
-    for run in (inventory,kernels,outcomes,conditional,masking,training):
+    for run in (inventory,kernels,outcomes,conditional,masking,training,serving):
         run()
     print(json.dumps(dict(checks=sum(TALLY.values()),by_group=TALLY,original_data_replayed=False),
                      sort_keys=True))
