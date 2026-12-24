@@ -1,0 +1,33 @@
+hia-asm.v1 hepta.hia.program.v6 hcsn_paired_loss
+exports(strip_pair)
+fn strip_pair(a:u64,b:u64,t:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,b:u64,t:u64)
+  shift:u64 = const() {"value":32}
+  cap:u64 = const() {"value":1048576}
+  steps:u64 = const() {"value":1024}
+  ah:u64 = int.shr.checked(a,shift)
+  bh:u64 = int.shr.checked(b,shift)
+  ax:u64 = int.shl.checked(ah,shift)
+  bx:u64 = int.shl.checked(bh,shift)
+  al:u64 = int.sub.checked(a,ax)
+  bl:u64 = int.sub.checked(b,bx)
+  aok:bool = compare.le(ah,cap)
+  bok:bool = compare.le(bh,cap)
+  cok:bool = compare.le(al,cap)
+  dok:bool = compare.le(bl,cap)
+  tok:bool = compare.le(t,steps)
+  high:bool = bool.and(aok,bok)
+  low:bool = bool.and(cok,dok)
+  packed:bool = bool.and(high,low)
+  valid:bool = bool.and(packed,tok)
+  branch valid mix(a,b,t) invalid()
+block mix(left:u64,right:u64,u:u64)
+  scale:u64 = const() {"value":1024}
+  v:u64 = int.sub.checked(scale,u)
+  z:u64 = int.mul.checked(left,v)
+  w:u64 = int.mul.checked(right,u)
+  result:u64 = int.add.checked(z,w)
+  ret(result)
+block invalid()
+  trap bounds
+end
