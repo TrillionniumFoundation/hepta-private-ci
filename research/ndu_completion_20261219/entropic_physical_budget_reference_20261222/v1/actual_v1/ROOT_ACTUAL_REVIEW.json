@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.ndu.finite-moment-reference-root-actual-review.v1",
+  "job_id": "1a2aa2b2d8c-d253-20cd1",
+  "request_digest": "8db0c17b4bb269dc83e8f66f8f4bd973f70aac5693565aeaa7ed26d224d0a1a3",
+  "closed": {
+    "job_id": "1a2aa2b2d8c-d253-20cd1",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "stdout_bytes": 105,
+    "stderr_bytes": 0,
+    "timed_out": false,
+    "cancelled": false
+  },
+  "source_commit": "6878b495a1bc05f50927ee78f91204b8cd71e2de",
+  "review_commit": "6df3d08dc6ce66dfec178709781225aac0679125",
+  "original_files_full_SHA_and_manifest_join": 2,
+  "original_bytes": 64908,
+  "all14_fixed_cases_passed": true,
+  "all8_source_runtime_before_after_pins_joined": true,
+  "actual_arithmetic": {
+    "LP_calls": 12,
+    "add": 1308,
+    "constructors": 623,
+    "div": 128,
+    "dual_column_evaluations": 363,
+    "dual_pair_tests": 67,
+    "dual_point_tests": 55,
+    "fraction_returns": 3986,
+    "maximum_fraction_bits": 10,
+    "mul": 1677,
+    "pair_tests": 67,
+    "pure_tree_policies": 64,
+    "single_tests": 33,
+    "sub": 250,
+    "tree_action_values": 96,
+    "tree_edges": 128
+  },
+  "actual_IO_before_result": {
+    "LP_library_calls": 0,
+    "exp_calls": 0,
+    "log_calls": 0,
+    "read_attempts": 16,
+    "read_returned_bytes": 15027296,
+    "source_compiles": 3,
+    "source_modules_executed": 3,
+    "subprocesses": 0,
+    "write_returned_bytes": 0
+  },
+  "actual_stdout": {
+    "passed": true,
+    "cases_passed": 14,
+    "files": 2,
+    "bytes": 64908,
+    "elapsed_seconds": 0.02971705887466669
+  },
+  "fixed_outcomes": {
+    "root_moment": "5/8",
+    "root_lambda": "3/8",
+    "root_mixture": [
+      "1/2",
+      "1/2"
+    ],
+    "CE_gap_symbolic": "log(5/4)/5; no numerical log evaluated",
+    "tree_moment": "3/8",
+    "tree_lambda": "1/7",
+    "scaled_tree_moment": "3/16",
+    "scaled_tree_lambda": "1/14",
+    "hidden_z_legal": "9/4",
+    "hidden_z_illegal_leak": "2"
+  },
+  "scope": "given complete finite columns and fixed two-stage tree only",
+  "not_a_general_NDU_or_global_neural_weight_proof": true,
+  "not_a_physical_runtime_epoch": true,
+  "scientific_E96_gates_unchanged": true
+}
