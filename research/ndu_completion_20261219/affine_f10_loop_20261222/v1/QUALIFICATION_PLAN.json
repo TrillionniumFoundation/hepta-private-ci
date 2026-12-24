@@ -1,0 +1,39 @@
+{
+  "schema": "ndu.affine-f10-loop.qualification-plan.v1",
+  "cases": [
+    {"id":"L01","name":"actual_whole_function_binding","oracle":"exact complete original six input pins, f10 source/image/CFG/frame"},
+    {"id":"L02","name":"full_f10_proof","oracle":"seven actual starts/returns: one SAT and six UNSAT","solver_checks":7},
+    {"id":"L03","name":"saved_query_custody","oracle":"complete seven query bytes read and SHA/evidence checks"},
+    {"id":"L04","name":"changed_complete_image","oracle":"SafeCoreRejected: retained input identity: image"},
+    {"id":"L05","name":"mid_instruction_backedge","oracle":"SafeCoreMachineRejected: leaf branch boundary; target 115"},
+    {"id":"L06","name":"missing_query","oracle":"SafeCoreRejected: f10 complete seven-query evidence"},
+    {"id":"L07","name":"no_whole_promotion","oracle":"SafeCoreRejected: f10 receipt must not promote"},
+    {"id":"L08","name":"wrong_Core_shift_increment","oracle":"actual SAT for altered constant 2; hand witness input 1 gives 2 instead of 1","solver_checks":1},
+    {"id":"L09","name":"wrong_machine_counter","oracle":"actual SAT for abstract ADD to SUB at local PC334; input 1 returns 2^64-1","solver_checks":1},
+    {"id":"L10","name":"insufficient_unroll","oracle":"actual cutoff SAT at bound 63, high-bit word; original LIMITS restored before solve","solver_checks":1}
+  ],
+  "main_queries": [
+    {"name":"caller_contract_nonvacuous","expected":"sat"},
+    {"name":"machine_memory_access_bounds","expected":"unsat"},
+    {"name":"sysv_stack_alignment_and_preservation","expected":"unsat"},
+    {"name":"all_inputs_reach_a_terminal_model_outcome","expected":"unsat"},
+    {"name":"core_to_final_image_return_abort_and_caller_bytes","expected":"unsat"},
+    {"name":"loop_header_invariant_and_no_cutoff","expected":"unsat"},
+    {"name":"no_abort_and_exact_u64_bit_length","expected":"unsat"}
+  ],
+  "expected_new_solver_checks": 10,
+  "expected_answers": {"sat":4,"unsat":6,"unknown":0},
+  "planned_model_work": {"main":{"core_reference":1,"machine_run":1},"finite_wrong_models":{"core_reference":1,"machine_run":2,"machine_assumptions_only":1},"decoded_models":{"successful":4,"intentional_mid_instruction_refusal":1},"bounds_per_model":{"core_blocks":512,"core_operations":2048,"machine_states":256,"machine_steps":16384,"backedges":64,"stack_bytes":4096},"actual_counts_required":true},
+  "budgets": {"H_seconds":180,"main_entry_seconds":160,"main_proof_seconds":60,"mutants_total_seconds":20,"memory_max_bytes":536870912,"cpu_quota_percent":100,"io_read_reserved_bytes":268435456,"source_identity_bytes_per_pass":5242880,"source_identity_passes":2,"solver_binding_bytes_per_pass":4194304,"solver_library_bytes_per_pass":134217728,"solver_identity_passes_max":3,"bootstrap_read_reservation":19059,"explicit_read_API_bound_less_than_MiB":663,"query_or_result_file_bytes":1048576,"query_directory_bytes":18874368,"query_directory_files":40,"metadata_each_bytes":2097152,"final_output_bytes":33554432,"final_output_files_cap":64,"successful_output_files":23},
+  "no_new_calls": {"native":0,"compiler":0,"neural_model":0,"old_leaf_solver":0,"old_call_solver":0},
+  "result_conditions": [
+    "all 10 independently specified case outcomes",
+    "all 10 actual Solver.check starts/returns and fixed answers",
+    "new/R2/compiler/selection/actual inputs unchanged",
+    "all original errors and partial costs retained",
+    "final 23-file exact inventory within 32 MiB",
+    "post-stdout deadline",
+    "Root-observed actual H0, both full EOF, complete/durable/terminal_confirmed"
+  ],
+  "receipt_scope": {"full_f10_python_model_only":true,"whole_affine_proved":false,"hardware_ISA_proved":false,"production_adopted":false}
+}
