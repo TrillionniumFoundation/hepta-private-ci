@@ -60,3 +60,7 @@ pub use types::RecursivePathPairSpecV1;
 pub use types::RecursiveRootSpecV1;
 pub use types::RecursiveRootWeightingV1;
 pub use types::RecursiveSubjectProfileV1;
+
+#[cfg(test)]
+#[path = "wsp_recursive_measure_tests.rs"]
+mod tests;
