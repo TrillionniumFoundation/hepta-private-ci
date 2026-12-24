@@ -1,0 +1,142 @@
+--- base/source/endpoint_pass.py
++++ core_review_v1/source/endpoint_pass.py
+@@ -4,8 +4,8 @@
+ import numpy as np
+ from forward_ledger import need
+ from endpoint_row import attempt as endpoint_attempt
+-from endpoint_metrics import endpoint, paired
+-from root_acceptance import RootAcceptance
++from staged_metrics import endpoint, paired
++from staged_root import StagedAcceptance
+ from weight_witness import compare
+ 
+ ROLES = ("baseline", "candidate")
+@@ -30,7 +30,7 @@
+                  witnesses, summary, output, trace, work, checkpoint, state):
+     wall, cpu, primary = time.perf_counter_ns(), time.process_time_ns(), None
+     record = dict(seed=seed, input_index=index, identifier=int(ids[index]), complete=False, endpoints={})
+-    arrays, metrics, cache = {}, {}, {}
++    arrays, metrics = {}, {}
+     state["last_record"], state["active_arrays"] = record, arrays
+     try:
+         for role in ROLES:
+@@ -41,10 +41,11 @@
+             if index == 0:
+                 need(compare(witnesses, seed, role, values) == 5, "all_selected_path_witnesses")
+             metrics[role] = endpoint(values, registry, targets[index], int(labels[index]),
+-                                     current, cache, work.proof, checkpoint)
++                                     current, work.proof, checkpoint)
+         result = paired(arrays["baseline"], arrays["candidate"], metrics["baseline"], metrics["candidate"])
+-        row_moments = summary.add(index, int(ids[index]), arrays, metrics, cache, result)
+-        record.update(paired=result["record"], root_mixture_row_moments=row_moments,
++        staged = summary.add(index, int(ids[index]), arrays, metrics, result)
++        record.update(paired=result["record"], root_mixture_row_moments=None,
++                      CE_evaluation_status="not_evaluated", staged_CE_payload=staged,
+                       integer_MAC_identity=summary.last_MAC_identity, complete=True)
+         checkpoint()
+     except BaseException as error:
+@@ -67,7 +68,7 @@
+ 
+ def evaluate_seed(seed, model, edit, public, targets, labels, ids,
+                   witnesses, output, work, checkpoint, state):
+-    summary = RootAcceptance(seed, work)
++    summary = StagedAcceptance(seed, work)
+     for start in range(0, 512, 32):
+         trace = str(seed) + "/TRACE_" + str(start).zfill(3) + ".jsonl.gz"
+         pending = dict(seed=seed, start=start, pairs=[], indices=[], save_attempted=False)
+@@ -88,6 +89,6 @@
+         state.pop("pending_volume")
+         work.volumes += 1
+         checkpoint()
+-    report = summary.finish()
++    report = summary.finish(output.output, checkpoint)
+     output.json(str(seed) + "/SUMMARY.json", report)
+     return report
+--- base/source/backtrack_runtime.py
++++ core_review_v1/source/backtrack_runtime.py
+@@ -1,7 +1,8 @@
+ """One isolated candidate reuses the original complete operators and their finally restoration."""
+ import time
+ import torch
+-from backtrack_math import assess, need, slot
++from backtrack_math import need, slot
++from staged_decision import assess
+ from bias_edit import BiasEdit
+ from endpoint_pass import evaluate_seed, failure
+ from pinned_inputs import model_identity
+@@ -111,7 +112,7 @@
+         report["summary"] = summary
+         report["decision"] = assess(summary, proposed)
+         output.json("DECISION.json", report["decision"])
+-        work.finish()
++        work.finish(summary)
+         checkpoint()
+     except BaseException as error:
+         primary, report["failure"] = error, failure(error)
+--- base/source/backtrack_state.py
++++ core_review_v1/source/backtrack_state.py
+@@ -1,9 +1,10 @@
+ """Finite step-major states; incomplete work is never a rejected candidate."""
+ from backtrack_math import SEEDS, need, no_direction
++from staged_decision import validate_decision
+ 
+ CHECKS = {"root_net_CE_strict_increase", "mean_quality_nondecrease",
+           "mean_pixel_error_nonincrease", "actual_reference_Armijo_quarter", "mean_path_MAC_nonincrease"}
+-FINAL_SLOT = {"qualification_rejected", "evaluated_rejected", "accepted",
++FINAL_SLOT = {"qualification_rejected", "cheap_rejected", "evaluated_rejected", "accepted",
+               "not_run_after_first_accept", "failed_incomplete", "not_run_due_failure",
+               "no_common_strict_reference_direction"}
+ 
+@@ -52,13 +53,12 @@
+     def complete(self, decision, restored, evidence_closed):
+         need(self.active is not None and self.slots[self.active]["state"] == "running"
+              and restored is True and evidence_closed is True and type(decision["accepted"]) is bool
+-             and set(decision["checks"]) == CHECKS
+-             and all(type(v) is bool for v in decision["checks"].values())
+-             and decision["accepted"] is all(decision["checks"].values()),
++             and set(decision["checks"]) == CHECKS,
++
+              "complete_closed_trial_before_selection")
++        validate_decision(decision)
+         row = self.slots[self.active]
+-        row.update(state="accepted" if decision["accepted"] else "evaluated_rejected",
+-                   decision=decision)
++        row.update(state=decision["disposition"], decision=decision)
+         if decision["accepted"]:
+             seed, k = self.active
+             need(seed not in self.selected, "first_accepted_only")
+@@ -96,6 +96,6 @@
+         return dict(complete=complete, failed=self.failed, active=self.active, cursor=self.cursor,
+             order=[dict(seed=s, k=k) for s, k in self.order], seeds=seeds,
+             physical_attempts=sum(r["physical_attempted"] for r in self.slots.values()),
+-            completed_trials=sum(r["state"] in {"accepted", "evaluated_rejected"}
++            completed_trials=sum(r["state"] in {"accepted", "evaluated_rejected", "cheap_rejected"}
+                                  for r in self.slots.values()),
+             real_holdout_qualified=False, production_adopted=False)
+--- base/source/backtrack_prototype.py
++++ core_review_v1/source/backtrack_prototype.py
+@@ -7,7 +7,7 @@
+ from strict_contract import PROFILE, ADMISSION_PLAN
+ from backtrack_runtime import run_trial
+ from backtrack_state import Search
+-from backtrack_work import Work
++from staged_work import Work
+ from endpoint_pass import failure
+ from interval_math import COUNTS
+ from pinned_inputs import model_identity, public_rows
+@@ -143,7 +143,7 @@
+         output.close()
+     passed = complete and first is None and not output.errors
+     selection = search.report() if search is not None else dict(complete=False, failed=first, seeds={})
+-    return dict(schema="hepta.root-law-bias.finite-backtrack-result.v1", passed=passed, failure=first,
++    return dict(schema="hepta.root-law-bias.staged-backtrack-result.v1", passed=passed, failure=first,
+         search=selection, endpoint_summaries=selection["seeds"], trials=trials,
+         actual_work=work.report(), phase_windows=windows, source_npz_reads=reads,
+         direction_sources=direction_sources, direction_admission=direction_admission, model_cleanup=cleanup,
+@@ -155,4 +155,5 @@
+         new_reverse_API_calls=0, upstream_reverse_API_calls=4608, optimizer_steps=0,
+         explicit_sampler_draws=0, integer_program_gradient_claimed=False,
+         finite_eight_step_success_guaranteed=False, scientific_pass_is_not_proposal_acceptance=True,
+-        real_holdout_qualified=False, production_adopted=False)
++        real_holdout_qualified=False, production_adopted=False,
++        cheap_then_CE_enabled=True, physical_baseline_cache_enabled=False)
