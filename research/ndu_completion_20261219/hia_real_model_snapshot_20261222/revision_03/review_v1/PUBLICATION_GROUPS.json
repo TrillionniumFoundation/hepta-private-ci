@@ -1,0 +1,89 @@
+{
+  "schema": "ndu.hia.model-copy-publication-groups.v3",
+  "root": "/home/qian-qi/.cache/ndu-hia-real-model-snapshot-source-282018167c22-v1/revision_03",
+  "proposed_git_prefix": "research/ndu_completion_20261219/hia_real_model_snapshot_20261222/revision_03/",
+  "publisher": "Root only; no Git actions by this child",
+  "maximum_changed_lines_per_new_file_group": 499,
+  "groups": [
+    {
+      "id": "A",
+      "purpose": "Full model byte reader and transactional owner",
+      "files": [
+        "source_v1/checkpoint_snapshot.py",
+        "source_v1/model_snapshot_owner.py",
+        "MODEL_INPUTS.json"
+      ],
+      "added_lines": 440
+    },
+    {
+      "id": "B",
+      "purpose": "Normal fresh admission and existing complete process-output consumption",
+      "files": [
+        "source_v1/isolated_lease_backend.py",
+        "source_v1/fresh_admission.py",
+        "source_v1/fresh_evidence.py",
+        "PROTOCOL_ZH.md"
+      ],
+      "added_lines": 456
+    },
+    {
+      "id": "C",
+      "purpose": "Pinned inputs and real model-copy worker",
+      "files": [
+        "source_v1/snapshot_inputs.py",
+        "source_v1/snapshot_worker.py",
+        "review_v1/CHANGES.json",
+        "review_v1/REVISION_03_ZH.md"
+      ],
+      "added_lines": 435
+    },
+    {
+      "id": "D",
+      "purpose": "Owned outer entry, context inputs and exact request",
+      "files": [
+        "source_v1/run_model_copy.py",
+        "RETAINED_CONTEXT.json",
+        "SOURCE_BINDINGS.json",
+        "TRANSACTION_REQUEST.template.json"
+      ],
+      "added_lines": 475
+    },
+    {
+      "id": "E",
+      "purpose": "Fixed API evidence and mechanical revision proof",
+      "files": [
+        "review_v1/API_SOURCE_EVIDENCE.json",
+        "PUBLICATION_RECEIPT.template.json",
+        "review_v1/REVISION_03.patch",
+        "review_v1/BINDING_AND_REQUEST.patch",
+        "review_v1/PATCH_BYTE_RECONSTRUCTION.json"
+      ],
+      "added_lines": 380
+    },
+    {
+      "id": "F",
+      "purpose": "Actual byte-readback and authorized AST evidence",
+      "files": [
+        "review_v1/BYTE_READBACK.json",
+        "review_v1/AST_ACTUAL_PUBLIC.json",
+        "review_v1/AST_ONLY_REQUEST.json",
+        "review_v1/AST_ONLY_RESULT.json",
+        "review_v1/FROZEN_STATUS.json"
+      ],
+      "added_lines": 324
+    },
+    {
+      "id": "G",
+      "purpose": "Complete source manifest and publication groups",
+      "files": [
+        "SOURCE_MANIFEST.json",
+        "review_v1/PUBLICATION_GROUPS.json"
+      ],
+      "added_lines": 276
+    }
+  ],
+  "private_excluded": [
+    "review_v1/AST_ACTUAL.private.json"
+  ],
+  "mapping": "Each listed relative path maps directly under proposed_git_prefix; actual Root publication receipt retains exact source bytes."
+}
