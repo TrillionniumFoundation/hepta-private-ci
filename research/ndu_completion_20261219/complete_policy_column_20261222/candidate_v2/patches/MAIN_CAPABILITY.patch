@@ -1,0 +1,40 @@
+--- a/codex-rs/hepta-bellman-operator/src/joint_entropic.rs
++++ b/codex-rs/hepta-bellman-operator/src/joint_entropic.rs
+@@ -315,6 +315,27 @@
+     Ok(())
+ }
+ 
++
++/// A one-action point estimate cannot certify a complete physical policy column.
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum JointPolicyColumnUnsupportedV1 {
++    UnboundedF64Point,
++    MissingCompletePolicyLawPhysicalCostAndDecoderEvidence,
++}
++
++impl JointEntropicEstimateV1 {
++    /// Read-only, fail-closed seam. No inverse-exp conversion or tilted cost.
++    /// A future producer needs a separately admitted complete-policy artifact.
++    pub fn require_complete_policy_column_source_v1(
++        &self,
++    ) -> Result<(), JointPolicyColumnUnsupportedV1> {
++        if self.numerical_error_bound.is_none() {
++            return Err(JointPolicyColumnUnsupportedV1::UnboundedF64Point);
++        }
++        Err(JointPolicyColumnUnsupportedV1::MissingCompletePolicyLawPhysicalCostAndDecoderEvidence)
++    }
++}
++
+ #[cfg(test)]
+ #[path = "joint_entropic_tests.rs"]
+ mod tests;
+--- a/codex-rs/hepta-bellman-operator/src/lib.rs
++++ b/codex-rs/hepta-bellman-operator/src/lib.rs
+@@ -59,6 +59,7 @@
+ pub use joint_entropic::FrozenJointEntropicTargetV1;
+ pub use joint_entropic::JointEntropicError;
+ pub use joint_entropic::JointEntropicEstimateV1;
++pub use joint_entropic::JointPolicyColumnUnsupportedV1;
+ pub use joint_entropic::evaluate_joint_entropic;
+ pub use joint_entropic::evaluate_joint_entropic_controlled_v1;
+ pub use joint_world_model::JointSampleSourceV1;

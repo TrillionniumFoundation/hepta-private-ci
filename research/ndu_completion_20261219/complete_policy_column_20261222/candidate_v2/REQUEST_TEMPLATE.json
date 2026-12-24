@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.policy-column.fixture-request-template.v1",
+  "dispatch_ready": false,
+  "reason": "Root must bind an already admitted stdlib interpreter/runtime identity and source publication; no runtime pin is invented.",
+  "executable": null,
+  "runtime_profile": null,
+  "source_publication": null,
+  "arguments": [
+    "-I",
+    "-S",
+    "-B",
+    "/home/qian-qi/.cache/ndu-complete-policy-column-source-282018167c22-v1/candidate_v2/source/policy_column_fixtures.py"
+  ],
+  "cwd": "/home/qian-qi/.cache/ndu-complete-policy-column-source-282018167c22-v1/candidate_v2",
+  "timeout_s": 30,
+  "memory_limit_mb": 512,
+  "cpu_percent": 100,
+  "idempotency_key": "ndu-complete-policy-column-fixtures-282018167c22-v1",
+  "expectation": {
+    "cases": 32,
+    "positive": 3,
+    "specified_reject": 29,
+    "science": false,
+    "model_calls": 0,
+    "decoder_calls": 0,
+    "exp_log": 0
+  },
+  "not_authorized_by_this_template": [
+    "Git writes",
+    "model execution",
+    "provider calls",
+    "legacy Rust tests",
+    "adoption"
+  ]
+}

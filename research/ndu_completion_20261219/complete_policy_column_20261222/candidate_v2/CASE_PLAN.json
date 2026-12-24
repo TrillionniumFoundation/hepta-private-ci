@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.policy-column.semantic-case-plan.v1",
+  "executed": false,
+  "synthetic_only": true,
+  "total": 32,
+  "positive": 3,
+  "specified_reject": 29,
+  "cases": [
+    "exact_full_policy_same_physical_law",
+    "interval160_original_words_preserved",
+    "exact_reference_solver_adapter",
+    "drop_positive_joint_branch",
+    "break_pairing",
+    "reward_moment_binding",
+    "physical_tail_over_budget_mean_still_feasible",
+    "tilted_cost",
+    "owner_pending",
+    "decoder_false",
+    "decoder_output_mismatch",
+    "missing_actual_path_records",
+    "trace_before_mismatch",
+    "wrong_refinement_index",
+    "false_integer_snapshot",
+    "f64_as_moment",
+    "average_conditional_ce",
+    "interval_cannot_enter_exact_solver",
+    "zero_width_interval_still_interval",
+    "interval_scale_changed",
+    "interval_inverted",
+    "root_weight_mass",
+    "context_source_mismatch",
+    "target_mismatch",
+    "reused_decoder_receipt",
+    "extra_unreachable_node",
+    "nonfinite_json",
+    "legacy_GenerationExecutionSessionV1",
+    "legacy_JointEntropicEstimateV1",
+    "legacy_mean_conditional_ce",
+    "source_sha",
+    "derived_bit_failure_is_incomplete"
+  ],
+  "oracle": {
+    "root_moment": [
+      "1",
+      "1"
+    ],
+    "physical_expected_mac": [
+      "27",
+      "4"
+    ],
+    "maximum_path_mac": 9,
+    "leaf_masses": [
+      [
+        "3",
+        "8"
+      ],
+      [
+        "1",
+        "8"
+      ],
+      [
+        "1",
+        "2"
+      ]
+    ],
+    "budget8_must_reject_despite_mean_below_budget": true
+  },
+  "source_scope": "No model, decoder, exp/log, LP or owner execution. JSON traces are explicit synthetic fixtures, not recovered actual history.",
+  "required_mode": "__debug__ true; do not pass -O",
+  "failure_scope": "Only exact expected ColumnError.code is accepted by negative fixtures. Assertions and unrelated exceptions fail the whole run.",
+  "resources": {
+    "suggested_H_timeout_s": 30,
+    "memory_limit_mb": 512,
+    "cpu_percent": 100,
+    "stdio_limit_bytes": 65536
+  },
+  "no_new_owner": true
+}
