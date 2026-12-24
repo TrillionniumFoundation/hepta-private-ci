@@ -12,7 +12,7 @@ SETS = {"evidence":("evidence_tick","evidence_verdict"),"fund":("fund_step",),
         "decay":("decay_update","decay_term","decay_sum","decay_vote"),
         "niche":("niche_kt","niche_gate"),"allocation":("niche_min",),
         "word":("niche_word",),"lag":("lag_code","lag_shrink"),"crossing":("cross_bin",),
-        "cohort":("cohort_rate",),"prefix":("prefix_clip",),"batch":("batch_expand",)}
+        "cohort":("cohort_rate",),"prefix":("prefix_clip",),"batch":("batch_expand",),"task_pair":("task_pair",)}
 
 if __name__=="__main__":
     build_hia.MODULES = {k:"roles/"+k+".hepta" for k in SETS[sys.argv[1]]}
