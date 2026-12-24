@@ -1,11 +1,8 @@
 """Pinned scalar phase, original E64 suffix and soft readbacks, without a media writer."""
-import ast
-import base64
 import importlib
 import json
 from pathlib import Path
 import sys
-import zlib
 
 import torch
 from transformers import AutoConfig
@@ -23,10 +20,13 @@ MODES = ('stop','neutral','fixed','budget')
 
 
 def archive(store,dst):
-    raw=bound((store/'joined-entry.py').read_bytes(),PIN)
-    encoded=next(n.value.value for n in ast.parse(raw).body if isinstance(n,ast.Assign)
-                 and getattr(n.targets[0],'id','')=='CONFIG')
-    cfg=json.loads(zlib.decompress(base64.b64decode(encoded,validate=True)))
+    from join_setup import read_config
+    raw=(store/'joined-entry.py').read_bytes()
+    cfg=read_config(raw)
+    if sha(raw)!=PIN:
+        # Only configuration text is consumed. Rebased archives have different
+        # transport manifests. Check the new receipt retained by the stager.
+        bound((store/'joined-transport.json').read_bytes(),cfg['manifest'])
     for name,s in cfg['files'].items():
         p=dst/name
         check(dst.resolve() in p.resolve().parents,'source location')

@@ -110,8 +110,28 @@ def versions():
               t['root_count_changes']==t['text_flips']==0,'shift')
 
 
+def optimizer():
+    for mode,matched in [('stable',1),('fixedgrid',3),('scalar',6)]:
+        a,b=(read(mode+'-'+k)['history'] for k in ('original','cache'))
+        check(len(a)==len(b)==6,'steps')
+        for j,(s,t) in enumerate(zip(a,b)):
+            check(len(s['parameters'])==len(t['parameters'])==18,'blocks')
+            check((s['checkpoint']==t['checkpoint'])==(j<matched),'step')
+            close(s['norm'],t['norm'],'norm')
+            close(s['value'],t['value'],'objective')
+            if mode!='stable':
+                check(s['rounding']['effective']==t['rounding']['effective'],'applied')
+                for r in (s,t):
+                    y=r['rounding']
+                    close(y['bound'],math.sqrt(73)*2**-41,'bound',1e-20)
+                    check(y['absolute']<=y['bound'] and y['total']<3e-9,'gradient rounding')
+            if mode=='scalar':
+                check(s['parameters']==t['parameters'],'all 18')
+
+
 if __name__=='__main__':
     trained()
     scores()
     versions()
+    optimizer()
     print(ev.count,'joined model checks passed')
