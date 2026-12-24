@@ -11,7 +11,7 @@ from language import text
 from tracking import controller
 
 
-def design(rows, k, h=21, reg=20., steps=16):
+def design(rows, k, h=21, reg=20., steps=16, mm_steps=0):
     cur = rows[:, :-1]
     lag = np.pad(cur[:, :-1], ((0, 0), (1, 0)), constant_values=k)
     counts = np.bincount(((lag*k+cur)*k+rows[:, 1:]).ravel(),
@@ -46,6 +46,31 @@ def design(rows, k, h=21, reg=20., steps=16):
         path.append(float(((residual**2)*weight).sum()+reg*sum((v*v).sum() for v in [prev, cur, out])))
     if (np.diff(path) > 1e-6).any():
         raise ArithmeticError("alternating ridge objective increased")
+    if mm_steps:
+        # A categorical convex upper bound in the small count table. No derivative
+        # crosses an encoder step. reg in this phase equals four times the penalty.
+        reg = 2.
+        eye = reg*np.eye(h)
+        target_mass = .98*counts+.02*n[..., None]*prior
+
+        def objective(score):
+            nll = (n*logsumexp(score, axis=-1)).sum()-(target_mass*score).sum()
+            return float(nll + reg/4*sum((t*t).sum() for t in (cur, prev, out)))
+
+        score = (code@out.T).reshape(k+1, k, k)+bias
+        path = [objective(score)]
+        for _ in range(mm_steps):
+            probs = np.exp(score-logsumexp(score, axis=-1, keepdims=True))
+            delta = target_mass-n[..., None]*probs
+            pseudo = score-bias+2*delta/np.maximum(n[..., None], 1.)
+            prev = block(cur, out, n, pseudo)
+            cur = block(prev, out, n.T, pseudo.transpose(1, 0, 2))
+            code = (prev[:, None, :]*cur).reshape(-1, h)
+            out = np.linalg.solve(code.T@(weight*code)+eye, code.T@(weight*pseudo.reshape(-1, k))).T
+            score = (code@out.T).reshape(k+1, k, k)+bias
+            path.append(objective(score))
+        if np.any(np.diff(path)>1e-7):
+            raise ArithmeticError("penalized log loss increased")
     lo, hi = abs(cur).max(0), abs(prev).max(0)
     lower = .048*np.column_stack((cur/lo, prev[:k]/hi))
     bos = .048*prev[-1]/hi
@@ -57,11 +82,11 @@ def bits(logits, labels):
                      np.take_along_axis(logits, labels[..., None], axis=2)[..., 0])/math.log(2))
 
 
-def run():
+def run(mm_steps=0):
     torch.set_num_threads(1)
     (train, _, test), k = text()
     start = time.process_time()
-    lower, bos, readout, bias, path, mean = design(train.numpy(), k)
+    lower, bos, readout, bias, path, mean = design(train.numpy(), k, mm_steps=mm_steps)
     fit = time.process_time()-start
     step, needed, span = controller()
     setup = time.process_time()-start-fit
@@ -104,4 +129,10 @@ def run():
 
 
 if __name__ == '__main__':
-    print(json.dumps(run(), indent=2, allow_nan=False))
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--mm-steps', type=int, default=0)
+    iterations = ap.parse_args().mm_steps
+    if iterations < 0:
+        ap.error("nonnegative iteration count required")
+    print(json.dumps(run(iterations), indent=2, allow_nan=False))
