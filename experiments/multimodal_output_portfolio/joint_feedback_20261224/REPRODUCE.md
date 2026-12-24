@@ -607,3 +607,14 @@ python3 bilateral_eval.py
 python3 bilateral_execute.py "$DEBIT"
 python3 verify_bilateral.py
 ~~~
+
+## 28　水平依赖的条件风险
+
+接第 27 节完整的校准和外层轨迹。第一个和最后一个命令可不带录制执行。拟合输出的约束误差和停止规则可由独立的有限递推抽样核对。
+
+~~~
+python3 test_level.py
+python3 level_fit.py
+python3 level_eval.py
+python3 verify_level.py
+~~~
