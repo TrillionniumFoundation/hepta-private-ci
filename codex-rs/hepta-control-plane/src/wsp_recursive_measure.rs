@@ -3,11 +3,19 @@
 //! Population validity, global NDU comparison, native execution authenticity,
 //! and model adoption remain outside this authority-free measurement layer.
 
+mod aggregate;
 mod binding;
 mod owner;
 mod scalar;
 mod types;
 
+pub use aggregate::ExactRecursiveQ32MeanV1;
+pub use aggregate::RecursiveCohortReceiptV1;
+pub use aggregate::RecursiveDirectedRawBandV1;
+pub use aggregate::RecursiveRootReceiptV1;
+pub use aggregate::RecursiveShardReceiptV1;
+pub use aggregate::make_recursive_shard_v1;
+pub use aggregate::merge_recursive_shards_v1;
 pub use binding::prepare_recursive_measure_v1;
 pub use owner::RecursiveMeasureContextSourceV1;
 pub use owner::RegisteredRecursiveContextV1;
