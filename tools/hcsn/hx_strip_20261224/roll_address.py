@@ -12,7 +12,6 @@ from torch import nn
 import torch.nn.functional as F
 
 from quality import SEEDS
-from retrieval import inputs, canonical, embed
 from roll_cell import equilibrium, table, evaluate
 from roll_native import native, binary
 import numpy as np
@@ -63,6 +62,8 @@ def pair(x, mode):
 
 
 def fit(x, mode, seed, epochs=18):
+    from retrieval import embed
+
     torch.manual_seed(seed)
     enc = pair(x, mode)
     opt = torch.optim.AdamW(enc.parameters(), lr=0.004, weight_decay=0.01)
@@ -85,6 +86,8 @@ def fit(x, mode, seed, epochs=18):
 
 @torch.no_grad()
 def write(x, method):
+    from retrieval import canonical
+
     if method == "raw":
         enc = nn.ModuleList([nn.Sequential(nn.Flatten(), nn.Linear(T * a.size(-1), 16)) for a in x])
         heads = [a[1] for a in enc]
@@ -123,6 +126,8 @@ def identities(n):
 
 
 def fit_held(train, held, method, seed):
+    from retrieval import embed
+
     start = clock()
     enc, stats = fit(train, method, seed) if method in BP else write(train, method)
     fit_sec = clock() - start
@@ -143,6 +148,8 @@ def fit_held(train, held, method, seed):
 
 
 def measure(index):
+    from retrieval import inputs
+
     torch.use_deterministic_algorithms(True)
     torch.set_num_threads(1)
     binary()
