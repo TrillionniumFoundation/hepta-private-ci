@@ -1,0 +1,118 @@
+--- a/hepta/hia_agent_service.py
++++ b/hepta/hia_agent_service.py
+@@ -1064,9 +1064,27 @@
+             # existing details reference is readable and durably replayable.
+             from .hia_diagnostics import publish_assembly_rejection
+             details = publish_assembly_rejection(self.store, exc.pending_assembly_diagnostic)
++        message = str(exc)[:4096] or type(exc).__name__
++        output = getattr(exc, "process_output_receipt", None)
++        if output is not None and details != output:
++            original_details = details
++            try:
++                details = self.store.json({
++                    "schema": "hepta.hia.agent.process-error.v1",
++                    "original_details_artifact": original_details,
++                    "process_output_receipt": output,
++                    "first_error": {"code": code, "message": message}},
++                    "process-output-error")
++            except Exception as retention_error:
++                details = output
++                message = message[:2048] + "; original details: " + str(original_details)[:512]
++                message += "; error-link retention failed: " + str(retention_error)[:512]
++        secondary = getattr(exc, "output_retention_error", None)
++        if secondary is not None:
++            message = message[:3072] + "; output retention failure: " + str(secondary)[:960]
+         return {"contract_version": VERSION, "request_id": request_id, "status": "rejected",
+             "error": {"code": code[:128], "phase": getattr(exc, "phase", "admission"),
+-                "message": str(exc)[:4096] or type(exc).__name__,
++                "message": message,
+                 "retry_action": getattr(exc, "retry_action", "correct_input"),
+                 "details_artifact": details}}
+ 
+@@ -3051,6 +3069,7 @@
+             reject("E_HIA_EXECUTION_PROFILE", "this selfhost scalar shared delivery profile does not enable evaluation", "execution")
+         from .hia_agent_runner import run_native_batch, run_reference_batch
+         from .hia_agent_buffers import validate_cases
++        from .hia_agent_process_output import ProcessOutputJournal
+         started = time.monotonic_ns()
+         context = self._context(args["context"])
+         baseline_bytes, baseline_meta, baseline_program = self._native(args["baseline_artifact"], args["context"])
+@@ -3072,6 +3091,11 @@
+         workload, _ = self.store.get_json(context["workload"])
+         validate(workload, WORKLOAD_SCHEMA, "workload")
+         validate_cases(baseline_meta["signatures"], workload["cases"])
++        validate_cases(candidate_meta["signatures"], workload["cases"])
++        output_journal = ProcessOutputJournal(self.store, {
++            "tool": "hia_evaluate", "request_sha256": digest(args),
++            "context": args["context"], "baseline": args["baseline_artifact"],
++            "candidate": args["candidate_artifact"]})
+         exports = tuple(map(tuple, context.get("foreign_buffer_exports", [])))
+         observations, normal, trapping = [], [], []
+         correct, complete, budget_exceeded = True, True, False
+@@ -3086,7 +3110,9 @@
+         for label, program in (("baseline", baseline_program), ("candidate", candidate_program)):
+             reference = run_reference_batch(program, workload["cases"], timeout_ms=remaining_total_ms(),
+                 memory_bytes=uint64(context["budget"]["max_memory_bytes"], "max_memory_bytes"),
+-                foreign_buffer_exports=exports, _temporary_root=self.store.root)
++                foreign_buffer_exports=exports, _temporary_root=self.store.root,
++                _output_retainer=output_journal.capture,
++                _output_scope={"phase": "reference", "subject": label})
+             references[label] = reference
+             if reference["status"] != "returned" or not reference["report"]["complete"]:
+                 complete = False
+@@ -3139,7 +3165,9 @@
+ 
+             def run(cases, warmup, repetitions):
+                 runner = self._run_selfhost_execution if execution_inputs else run_native_batch
+-                selected = {"execution_inputs": execution_inputs[label]} if execution_inputs else {}
++                selected = ({"execution_inputs": execution_inputs[label]} if execution_inputs else {
++                    "_output_retainer": output_journal.capture,
++                    "_output_scope": {"phase": "native", "subject": label}})
+                 return budget_claim.run(runner, data, metadata["signatures"], cases,
+                     now=time.monotonic_ns(), total_ms=remaining_total_ms(),
+                     warmup=int(warmup), repetitions=int(repetitions),
+@@ -3211,6 +3239,11 @@
+             "improvement_ratio": ratio, "reference_wall_ns": str(reference_ns),
+             "planned_cases": len(workload["cases"]), "observations": observations, "native_runs": runs,
+             "reference_runs": references,
++            "ordinary_process_output": {"complete": output_journal.complete,
++                "captures": output_journal.ordinal, "retained_bytes": output_journal.used,
++                "scope": ("reference children only; selected native execution keeps its own owner"
++                          if execution_inputs else "all started reference and native children"),
++                "not_started_children_have_no_streams": True},
+             "native_correctness_scope": "frozen workload return/trap behavior and all external snapshot bytes; VM first-trap/resource observations recorded separately",
+             "universal_equivalence_or_native_refinement_proved": False,
+             "measurement_scope": "same host and immutable workload, baseline then candidate; call latency includes ctypes FFI overhead; snapshot reset/hash outside call timing is included in subprocess wall cost",
+@@ -3498,6 +3531,7 @@
+         self._reject_hosted_execution()
+         from .hia_agent_runner import run_native_batch
+         from .hia_agent_buffers import validate_arguments
++        from .hia_agent_process_output import ProcessOutputJournal
+         if self._scalar_delivery() and not self._selfhost_execution():
+             reject("E_HIA_EXECUTION_PROFILE", "this selfhost shared delivery profile does not enable lease execution", "execution")
+         lease = self._lease(lease)
+@@ -3512,9 +3546,14 @@
+         arguments = decode_data(wire(list(arguments) if type(arguments) is tuple else arguments))
+         validate_arguments(signature, arguments)
+         context = self._context(metadata["context"])
++        output_journal = ProcessOutputJournal(self.store, {
++            "tool": "invoke_lease", "lease": lease, "function": function,
++            "arguments_sha256": digest(arguments)})
+         runner = self._run_selfhost_execution if self._checked_execution() else run_native_batch
+         selected = ({"execution_inputs": self._execution_inputs(lease["artifact"], metadata["context"])}
+-                    if self._checked_execution() else {})
++                    if self._checked_execution() else {
++                        "_output_retainer": output_journal.capture,
++                        "_output_scope": {"phase": "native", "subject": "lease"}})
+         result = runner(data, metadata["signatures"], [{"function": function, "arguments": arguments}],
+             timeout_ms=context["budget"]["max_native_wall_ms"],
+             memory_bytes=uint64(context["budget"]["max_memory_bytes"], "max_memory_bytes"),
+@@ -3526,6 +3565,8 @@
+                 "lease": lease["id"], "generation": lease["generation"], "artifact": lease["artifact"],
+                 "function": function, "argument": captured["argument"], "termination_confirmed": True})})
+         external = {"buffers": buffers} if signature.get("abi") else {}
++        if "process_output" in result:
++            external["process_output"] = result["process_output"]
+         if self._checked_execution():
+             external.update({self._execution_field(): self._execution_profile()})
+             external.update(
