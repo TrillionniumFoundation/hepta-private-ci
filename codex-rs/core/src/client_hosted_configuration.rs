@@ -65,6 +65,31 @@ fn configuration(
 }
 
 impl ModelClient {
+    /// Explicit host configuration write. No selection is inferred from the
+    /// catalog or from a request observation; missing configuration stays absent.
+    pub fn select_generation(
+        &self,
+        selection: codex_extension_api::HostedGenerationSelectionV1,
+    ) -> Result<codex_extension_api::HostedGenerationSelectionObservationV1, ModelProviderPolicyError>
+    {
+        self.state.hosted_configuration.select_generation(selection)
+    }
+
+    /// Read the original client's already selected generation capability.
+    pub fn generation_selection(
+        &self,
+    ) -> Result<codex_extension_api::HostedGenerationSelectionObservationV1, ModelProviderPolicyError>
+    {
+        self.state.hosted_configuration.generation_selection()
+    }
+
+    /// Explicitly retire that client's selection without resetting its counter.
+    pub fn retire_generation_selection(&self) -> Result<(), ModelProviderPolicyError> {
+        self.state
+            .hosted_configuration
+            .retire_generation_selection()
+    }
+
     /// Reads the last actual selection from this client owner without minting
     /// a new value. No request has selected a configuration before the first
     /// real streaming request is built.

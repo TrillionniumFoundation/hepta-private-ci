@@ -12,6 +12,13 @@ use crate::ModelProviderPolicyError;
 use crate::ModelProviderRequestKind;
 use crate::ModelProviderSha256Digest;
 
+#[path = "hosted_generation_selection.rs"]
+mod generation;
+pub use generation::HostedGenerationConfigurationObservationV1;
+pub use generation::HostedGenerationSelectionObservationV1;
+pub use generation::HostedGenerationSelectionV1;
+pub use generation::HostedGenerationTokenizerIdentityV1;
+
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum HostedModelRequestEncodingV1 {
     ResponsesJson,
@@ -40,6 +47,7 @@ pub struct HostedModelConfigurationV1 {
 
 #[derive(Debug, Default)]
 struct CurrentConfiguration {
+    generation_selection: generation::CurrentGenerationSelection,
     incarnation: u64,
     selected: Option<Arc<HostedModelConfigurationV1>>,
     exhausted: bool,
