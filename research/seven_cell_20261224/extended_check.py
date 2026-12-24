@@ -141,6 +141,8 @@ def run(compiler,root):
     equals("object_review","object_review")
     equals("payoff_edges","payoff_native",root/"payoff")
     equals("disc_tiny","disc_oracle",root/"base")
+    equals("disc_review","disc_review")
+    equals("disc_cap","disc_cap")
     equals("word_verified","niche_word",root/"word")
     equals("bikes_review","bikes_review")
     equals("e96_check","e96_review")
