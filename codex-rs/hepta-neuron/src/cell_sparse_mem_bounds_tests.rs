@@ -135,7 +135,7 @@ fn maximal_valid_width_policy_and_ids_capture_below_the_logical_material_cap() {
     assert!(!checked(query.identity_digest()).is_zero());
     let before = (
         journal_bytes(&mut journal),
-        checked(fs::read(fixture.0.join("witness"))),
+        checked(journal.witness.snapshot_bytes()),
     );
     let readset = checked(journal.witnessed_sparse_mem_readset(&query));
     // All 274 counted IDs have 128 bytes, all seven vectors width 256.
@@ -158,7 +158,7 @@ fn maximal_valid_width_policy_and_ids_capture_below_the_logical_material_cap() {
     assert_eq!(
         (
             journal_bytes(&mut cold),
-            checked(fs::read(fixture.0.join("witness")))
+            checked(cold.witness.snapshot_bytes())
         ),
         before
     );
