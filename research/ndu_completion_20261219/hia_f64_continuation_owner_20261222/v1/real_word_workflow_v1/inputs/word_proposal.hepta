@@ -1,0 +1,15 @@
+hia-asm.v1 hepta.hia.program.v8 ndu_f64_word_proposal_v1
+exports(ndu_f64_word_proposal_v1)
+fn ndu_f64_word_proposal_v1(expected:u64,observed:u64,replacement:u64) -> (u64) effects() entry(entry)
+block entry(expected:u64,observed:u64,replacement:u64)
+  exponent:u64 = const() {"value":9218868437227405312}
+  same:bool = compare.eq(expected,observed)
+  old_exp:u64 = bit.and(observed,exponent)
+  new_exp:u64 = bit.and(replacement,exponent)
+  old_finite:bool = compare.ne(old_exp,exponent)
+  new_finite:bool = compare.ne(new_exp,exponent)
+  finite_pair:bool = bool.and(old_finite,new_finite)
+  allowed:bool = bool.and(same,finite_pair)
+  result:u64 = select(allowed,replacement,exponent)
+  ret(result)
+end
