@@ -1,0 +1,42 @@
+{
+  "schema": "ndu.affine-buffer-qualification-bindings.v1",
+  "source_revision": 2,
+  "source_root": "/home/qian-qi/.cache/ndu-affine-buffer-word-checker-source-282018167c22-v1/revision_02",
+  "status": "SOURCE_ONLY_R2_F1_BOUNDS_EQUIVALENT_REDUCTION",
+  "compiler_commit": "d3e2c90173cf733e42b299d0c4274df4b593a12f",
+  "runtime_source_commit": "4e0225bf4d426743ee800189d326e4d68fed0a59",
+  "actual_inputs": [
+    {"role":"source","path":"/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v2/run_v1/build/modules/affine/affine.hepta","bytes":29964,"sha256":"cf68384259202610de61344d2d19ac146fa882b2c2e84b45f4cf2be132319a7f"},
+    {"role":"image","path":"/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v2/run_v1/build/modules/affine/module.image.bin","bytes":35798,"sha256":"01f1c51157ff814e95eca3cc13c80cd35fe8a9fdba7bb1e162924cb36b701742"},
+    {"role":"manifest","path":"/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v2/run_v1/build/modules/affine/manifest.json","bytes":701,"sha256":"e6d9b978301d2aeac3a1c81c25a0b882038b2d09d86bfd2ae906420f57dc57ab"},
+    {"role":"compile_receipt","path":"/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v2/run_v1/build/modules/affine/module.receipt.json","bytes":1700,"sha256":"b53ca52b6a380863e85d733cf29b74b478d7e9099b7cf6ee223d56f246a3a28d"},
+    {"role":"qualification_result","path":"/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v2/run_v1/RESULT.json","bytes":109970,"sha256":"590d266add74819f248584a86a27680353cf751728213d2a7cfbed7d97444df0"},
+    {"role":"build","path":"/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v2/run_v1/build/modules/affine/build.json","bytes":127307,"sha256":"ba0524887b2276f4d7ec622f495013d52de9f17f2d3a8accbd601c20536c1f2a"}
+  ],
+  "actual_input_bytes": 305440,
+  "inherited_source_files": [
+    {"path":"/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02/source/hia_affine_leaf_binding.py","bytes":7792,"sha256":"8d9d6be23ba93db4b5ba9250625dd8d3bada667ee93ad9acf3ead6a26e8831f3"},
+    {"path":"/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02/source/hia_affine_leaf_decode.py","bytes":6455,"sha256":"87275eac0777d68d09b572ce901506bd72b17c7b4f78212b34f3b72e2afea987"},
+    {"path":"/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02/source/hia_affine_leaf_reference.py","bytes":4137,"sha256":"6d9d877102ccc6f7f36e6957acb90c491f512a85257ddc122689a01e4ff23f9a"},
+    {"path":"/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02/source/hia_affine_leaf_machine.py","bytes":8973,"sha256":"c1c379dfd31e4285f960c85037ed333a747510089d6547f8f5e817ec6379cbfe"},
+    {"path":"/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02/source/hia_affine_leaf_proof.py","bytes":16375,"sha256":"c19c5c8fbcfdfec282a779f0dbc8323b1b4fbc730ab087db095e38557d4c7fcf"},
+    {"path":"/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02/source/hia_affine_leaf_receipt.py","bytes":4010,"sha256":"ded5974e8fa233dff47ed26236868e4ddce6dadbc5746fddaa5796f9e5f1b768"},
+    {"path":"/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02/source/qualify_affine_leaves.py","bytes":19058,"sha256":"c8bb654afcc58dbaaad5b679800031860b4a8268471beb259a19d720fa8c5792"}
+  ],
+  "inherited_source_count": 7,
+  "inherited_source_bytes": 66800,
+  "selection_provenance": {"path":"/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02/RUNTIME_SELECTION.root.v1.json","bytes":457,"sha256":"4c62041db0331dc95e9f100be8aaf7327b5ef8159ca6aa9fb3ca7886dc1c7c63","authority":"Existing Root-pinned actual selection; re-read by this new request, no install/probe"},
+  "compiler_dependency_profile": {"files":1080,"bytes":35976762,"sha256_by_path_source":"actual_inputs.build:compiler_dependency.files","full_before_after_snapshots":true},
+  "source_level_only": {"parser_calls":0,"solver_checks":0,"Native_calls":0,"compiler_calls":0,"neural_model_calls":0},
+  "public_lowering_refinement_satisfied": false,
+  "whole_affine_proved": false,
+  "prior_source": {"root":"/home/qian-qi/.cache/ndu-affine-buffer-word-checker-source-282018167c22-v1","freeze_bytes":3183,"freeze_sha256":"c94adfdedfde14c8ded7deb723d5c18930b8e3605fce7da1623363f75146aac3","immutability":"preserved"},
+  "revision_scope": {"new_module":"source/hia_affine_buffer_bounds.py","passive_machine_field":"byte_bounds","replaced_goal":"f1:machine_memory_access_bounds","other_thirteen_goals":"unchanged formulas, assumptions and model paths","original_query_once":"byte-identical","additional_solver_checks":0,"main_total_seconds":60,"mathematical_precondition":"same invocation H[9] nonwrapping pointer/length formula, checked by AST.eq"},
+  "unchanged_python_files": [
+    "source/hia_affine_buffer_binding.py",
+    "source/hia_affine_buffer_reference.py",
+    "source/hia_affine_buffer_decode.py",
+    "source/hia_affine_buffer_machine.py",
+    "source/qualification_cases.py"
+  ]
+}
