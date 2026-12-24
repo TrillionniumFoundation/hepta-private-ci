@@ -71,6 +71,7 @@ python check_views.py
 python check_match.py
 python check_single.py
 python check_group_hia.py
+python check_compact.py
 ```
 
 | 重现实验 | 原理、命令与原始记录 |
@@ -290,8 +291,10 @@ done
 for t in A V; do
   python "$src/group_fit.py" "$t" . --object moment_pair.o
   python "$src/plane_fit.py" "$t" . --old moment_pair.o --block bounded_pair.o
+  python "$src/compact_eval.py" "$t" . --object bounded_pair.o
 done
 python "$src/check_group_hia.py" --objects moment_pair.o bounded_pair.o
+python "$src/check_compact.py"
 )
 ```
 
