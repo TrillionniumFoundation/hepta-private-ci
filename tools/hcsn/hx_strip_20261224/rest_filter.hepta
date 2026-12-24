@@ -1,0 +1,48 @@
+hia-asm.v1 hepta.hia.program.v6 hcsn_rest_filter
+exports(rest_filter)
+fn rest_filter(x:u64,y:u64,z:u64,w:u64,p:u64,q:u64) -> (u64) effects(trap) entry(entry)
+block entry(x:u64,y:u64,z:u64,w:u64,p:u64,q:u64)
+  path:u64 = const() {"value":134217728}
+  state:u64 = const() {"value":2147483648}
+  ok0:bool = compare.le(x,path)
+  ok1:bool = compare.le(y,path)
+  ok2:bool = compare.le(z,path)
+  ok3:bool = compare.le(w,path)
+  ok4:bool = compare.le(p,state)
+  ok5:bool = compare.le(q,state)
+  s01:bool = bool.and(ok0,ok1)
+  s23:bool = bool.and(ok2,ok3)
+  s45:bool = bool.and(ok4,ok5)
+  t:bool = bool.and(s01,s23)
+  valid:bool = bool.and(t,s45)
+  branch valid filter(x,y,z,w,p,q) error()
+block filter(a:u64,b:u64,c:u64,d:u64,e:u64,f:u64)
+  high:u64 = const() {"value":134217728}
+  total:u64 = const() {"value":4294967296}
+  bias:u64 = const() {"value":73739316668399616}
+  k0:u64 = const() {"value":14336244828}
+  k1:u64 = const() {"value":4889065332}
+  k2:u64 = const() {"value":255329084}
+  k3:u64 = const() {"value":252258976}
+  k4:u64 = const() {"value":422751210}
+  bits:u64 = const() {"value":31}
+  inv1:u64 = int.sub.checked(high,b)
+  inv3:u64 = int.sub.checked(high,d)
+  delay:u64 = int.add.checked(e,f)
+  inv4:u64 = int.sub.checked(total,delay)
+  v0:u64 = int.mul.checked(k0,a)
+  v1:u64 = int.mul.checked(k1,inv1)
+  v2:u64 = int.mul.checked(k2,c)
+  v3:u64 = int.mul.checked(k3,inv3)
+  v4:u64 = int.mul.checked(k4,inv4)
+  sum0:u64 = int.add.checked(bias,v0)
+  sum1:u64 = int.add.checked(v1,v2)
+  sum2:u64 = int.add.checked(v3,v4)
+  sum3:u64 = int.add.checked(sum0,sum1)
+  value:u64 = int.add.checked(sum3,sum2)
+  result:u64 = int.shr.checked(value,bits)
+  ret(result)
+block error()
+  reject:u64 = const() {"value":4294967295}
+  ret(reject)
+end
