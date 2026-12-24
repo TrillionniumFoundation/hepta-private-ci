@@ -441,3 +441,15 @@ python "$src/check_av_boundary.py" --data --save av_boundary.json
 cmp "$src/av_boundary.json" av_boundary.json
 )
 ```
+
+等宽的重发键与时间残量使用上面的特征和配对记录。先生成五份键，再按验证结果重放。运行目录与前两段相同。
+
+```bash
+(
+cd "$out"
+for i in {0..4}; do python "$src/roll_channel.py" "$i"; done
+for kind in write lbfgs; do python "$src/roll_channel.py" "$kind"; done
+for i in {0..4} fixed; do python "$src/roll_residual.py" "$i"; done
+python "$src/check_roll_channel.py"
+)
+```
