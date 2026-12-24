@@ -1,0 +1,31 @@
+--- v1/ERROR_DECOMPOSITION_ZH.md
++++ revision_02/ERROR_DECOMPOSITION_ZH.md
+@@ -50,7 +50,7 @@
+ \]
+ 非负性来自 log(1+y)≤y。K只隔离moment→CE的曲率，不包含叶reward指数变换、参数→叶值曲率等。因此负总残差不能全归因于这一非负项。
+ 
++若保存区间显式满足 0<L0≤U0、0<L1≤U1，且已有gain区间 G，
+-若已有正moment区间 [L0,U0]、[L1,U1] 及gain区间 G，
+ \[
+ Y=[L1/U0-1,U1/L0-1],\quad E_M\in-Y/5-p,\quad K_{\log}\in G+Y/5. \tag{7}
+ \]
+@@ -145,7 +145,7 @@
+ \max_i(N_i-D_i)
+ =(511/512)\overline{\Delta M}+\max_i\Delta M_i/512<0. \tag{20}
+ \]
++保存两端moment区间直接包围各差；全上端<0足以证明严格正，某下端≥0排除全顶点严格正，其余保留未决。若已求得正比值上界 r_U，则 G_worst≥−log(r_U)/5≥(1−r_U)/5；最后一个保守数值下界仅用有理运算，r_U<1 时严格正。要直接评估精确最差值或更紧的−log比值包含，才需另记向外log成本。cheap拒绝没有moment，不可据此反填root结论。
+-保存两端moment区间直接包围各差；全上端<0足以证明严格正，某下端≥0排除全顶点严格正，其余保留未决。若要有量级的最差CE gain，需式(19)与向外log并另记成本。cheap拒绝没有moment，不可据此反填root结论。
+ 
+ ## 8. 对成功和失败分别能说什么
+ 
+--- v1/SAVED_DIAGNOSTICS_ZH.md
++++ revision_02/SAVED_DIAGNOSTICS_ZH.md
+@@ -38,7 +38,7 @@
+ 
+ 完整CE_TRACE按保存行序累加512个160-bit moment，再沿原over(512)外向除法重核SUMMARY的root_moment。不得平均CE替代root，不换成浮点mean。若要重演root ce()本身，则新增log必须另计；零新log层只核保存标量之间的有理一致性。
+ 
++固定epsilon hard的充分统计是每项完整signed vector的mean、max及全部argmax。root严格符号可用正文式(20)的moment差上包围，无须log；完整两端moment可给比值上界r_U及零新log的保守量级下界(1−r_U)/5；直接评估或收紧−log比值才另计log。单个max Δmoment仍不能替代完整paired ratio的量级计算。
+-固定epsilon hard的充分统计是每项完整signed vector的mean、max及全部argmax。root严格符号可用正文式(20)的moment差上包围，无须log；量级界要完整两端moment的ratio与向外log，不能从max Δmoment直接得最差CE gain。
+ 
+ ## 4. 不追加模型，但需数组/TRACE的精确层
+ 
