@@ -36,6 +36,9 @@ mod initial_memory;
 mod memory_request;
 #[path = "state_objective_candidates.rs"]
 mod objective_candidates;
+pub use initial_memory::AgentdCanonicalMemoryPolicyConfigurationV1;
+pub use initial_memory::AgentdCanonicalMemoryPolicyObservationV1;
+pub use initial_memory::AgentdCanonicalMemoryPolicyV1;
 pub use initial_memory::AgentdCompiledMemoryContextV1;
 pub use initial_memory::AgentdInitialMemorySourceV1;
 pub use initial_memory::AgentdMemoryClassificationBindingV1;

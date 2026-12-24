@@ -27,6 +27,12 @@ pub use classification::AgentdMemoryClassificationRecordV1;
 pub use classification::AgentdMemoryClassificationV1;
 pub use classification::issue_memory_classification_record_v1;
 
+#[path = "objective_memory_canonical_policy.rs"]
+mod canonical_policy;
+pub use canonical_policy::AgentdCanonicalMemoryPolicyConfigurationV1;
+pub use canonical_policy::AgentdCanonicalMemoryPolicyObservationV1;
+pub use canonical_policy::AgentdCanonicalMemoryPolicyV1;
+
 #[path = "objective_memory_current_cut.rs"]
 mod current_cut;
 
