@@ -1,0 +1,767 @@
+{
+  "schema": "hepta.hia-current-delta.independent-followup-reading.v3",
+  "identity": {
+    "old_commit": "2855028ae10a302f6a0a193601bb501bdbdbd4ef",
+    "old_tree": "fc388ca4395b8d14f375023fb3a8a6b2af58374f",
+    "head_commit": "8c1456bad6b6169c68591fece26f2da111d82b06",
+    "head_tree": "0eee3be764888bb671106e596637bb9e5044f2e7",
+    "comparison_main_commit": "8ff72549f6972c29fa4466e1b77be918ad353b83",
+    "comparison_main_tree": "eb4064795eddcdb421f1ead52548a6c0a87cdc96",
+    "comparison_main_is_not_current_main": true
+  },
+  "count": 27,
+  "counts": {
+    "assigned": 27,
+    "full_diff": 27,
+    "full_raw_new": 12,
+    "entire_added_file_in_diff": 5,
+    "whole_new_body_union": 16,
+    "new_source_bytes": 463584,
+    "full_diff_bytes": 69283,
+    "full_raw_new_bytes": 132352,
+    "source_pins_rechecked": 27,
+    "source_pin_mismatches": 0,
+    "new_execution": 0
+  },
+  "independent_report": {
+    "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/neuroscience-followup-v1/INDEPENDENT_REVIEW_V1_ZH.md",
+    "bytes": 15752,
+    "sha256": "d5874aee61d03885f47ceef36d890c4fb716ba8efc3c88dd87085cd0a96e38dc"
+  },
+  "independent_coverage": {
+    "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/neuroscience-followup-v1/READING_COVERAGE_V1.json",
+    "bytes": 57409,
+    "sha256": "6480ab80219bbf4ad638c5064661c56c3db76329a9d9a4bec8f765bae916f777"
+  },
+  "entries": [
+    {
+      "path": "codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs",
+      "status": "M",
+      "relation": "old_exactly_main_candidate_changes",
+      "new_source": {
+        "bytes": 11515,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs",
+        "sha256": "ca96dd9dce863eb41e38b6c7a593f69d27c9b89f276d5aa0a35b6e43cebca161",
+        "git_blob": "d9f87b85aafe3785a2e4056793e2ffb8672fce29"
+      },
+      "diff": {
+        "bytes": 4271,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/codex-rs/hepta-infer-core/src/neuron_feature_journal_tests.rs.diff",
+        "sha256": "56b59e338c34a3c143feeff0dd094b694f1954dab5f19bd07670926ee41d1e7d"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": true,
+        "whole_new_body_read_via_added_diff": false,
+        "classification": "locked_handle_test_custody",
+        "conclusion": "journal_bytes uses the original owner file and restores its cursor; receipt/dedup/pending assertions unchanged."
+      },
+      "source_pin_recheck": {
+        "bytes": 11515,
+        "sha256": "ca96dd9dce863eb41e38b6c7a593f69d27c9b89f276d5aa0a35b6e43cebca161"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/durable_definition_regression_tests.rs",
+      "status": "M",
+      "relation": "candidate_path_absent_from_main",
+      "new_source": {
+        "bytes": 5735,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/codex-rs/hepta-learning-artifacts/src/durable_definition_regression_tests.rs",
+        "sha256": "7cdca92f57284d04c28195e96b7975aeac58792ace1f5f1b442e99e45136f954",
+        "git_blob": "27c66ba93c6372a6c6b16afd166485a63952c1db"
+      },
+      "diff": {
+        "bytes": 1752,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/codex-rs/hepta-learning-artifacts/src/durable_definition_regression_tests.rs.diff",
+        "sha256": "a526f12ff5221e29a70fb6027d1e8d22730cf1f479c674ea698419e17869687c"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": true,
+        "whole_new_body_read_via_added_diff": false,
+        "classification": "durable_definition_replay_test",
+        "conclusion": "Adds replay-without-append/byte-change test; InferenceOnly definition fixture, no numeric update."
+      },
+      "source_pin_recheck": {
+        "bytes": 5735,
+        "sha256": "7cdca92f57284d04c28195e96b7975aeac58792ace1f5f1b442e99e45136f954"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/append_transition_tests.rs",
+      "status": "M",
+      "relation": "candidate_path_absent_from_main",
+      "new_source": {
+        "bytes": 16965,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/codex-rs/hepta-learning-ledger/src/append_transition_tests.rs",
+        "sha256": "8826e4319c52f483d7865ca34a07d4dfb41b6a20db20ca47c99164262bbb5079",
+        "git_blob": "a003307316917503ad1e1b2495ce3bf46ba97bac"
+      },
+      "diff": {
+        "bytes": 392,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/codex-rs/hepta-learning-ledger/src/append_transition_tests.rs.diff",
+        "sha256": "2d7ddb83eb752e10077ac89ee120ff31ed26977fc70ccb3dcf5b9f999641b9ca"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": false,
+        "whole_new_body_read_via_added_diff": false,
+        "classification": "test_lint_only",
+        "conclusion": "Removes unused mut from recovered ledger."
+      },
+      "source_pin_recheck": {
+        "bytes": 16965,
+        "sha256": "8826e4319c52f483d7865ca34a07d4dfb41b6a20db20ca47c99164262bbb5079"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/dataset_ledger_binding_tests.rs",
+      "status": "M",
+      "relation": "three_distinct_versions",
+      "new_source": {
+        "bytes": 17788,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/codex-rs/hepta-learning-ledger/src/dataset_ledger_binding_tests.rs",
+        "sha256": "8ead2686d18c11b297c3bb226d426fe28ac73bcd028aeb471ec953a7d12b0e98",
+        "git_blob": "eff13f804eee1fb4b2391c3c1d685e0c6feecb51"
+      },
+      "diff": {
+        "bytes": 704,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/codex-rs/hepta-learning-ledger/src/dataset_ledger_binding_tests.rs.diff",
+        "sha256": "ae9b8e525b75c71920e5c03c7d741656fd6fb6b576a778f02b3fd6855c51b978"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": false,
+        "whole_new_body_read_via_added_diff": false,
+        "classification": "locked_handle_test_custody",
+        "conclusion": "Dataset bytes now come from real writer-owned ledger and witness handles."
+      },
+      "source_pin_recheck": {
+        "bytes": 17788,
+        "sha256": "8ead2686d18c11b297c3bb226d426fe28ac73bcd028aeb471ec953a7d12b0e98"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production_tests.rs",
+      "status": "M",
+      "relation": "three_distinct_versions",
+      "new_source": {
+        "bytes": 32903,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/codex-rs/hepta-learning-ledger/src/production_tests.rs",
+        "sha256": "b3b41ee654595513ae33283030afbfbb17eba05f428c6aa1582fe9301779e68e",
+        "git_blob": "3766a8afc6a02dccdee3c0621137ea8caacb1c4e"
+      },
+      "diff": {
+        "bytes": 813,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/codex-rs/hepta-learning-ledger/src/production_tests.rs.diff",
+        "sha256": "16acbf21acd0f772121bd39430a5b855a97ea34c6e1d36d03019752425cbc589"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": false,
+        "whole_new_body_read_via_added_diff": false,
+        "classification": "locked_handle_test_support",
+        "conclusion": "Adds durable_bytes_for_test, rejecting a segmented backend."
+      },
+      "source_pin_recheck": {
+        "bytes": 32903,
+        "sha256": "b3b41ee654595513ae33283030afbfbb17eba05f428c6aa1582fe9301779e68e"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_history_tests.rs",
+      "status": "M",
+      "relation": "candidate_path_absent_from_main",
+      "new_source": {
+        "bytes": 13555,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/codex-rs/hepta-learning-ledger/src/retrieval_dataset_history_tests.rs",
+        "sha256": "303cd6a726d306396010bde6ad8afac767b8d6cef095e5ad28b1b3f2ec07deda",
+        "git_blob": "e8d8dd64e905a06f6a20df84d75cd34a07cf0d7a"
+      },
+      "diff": {
+        "bytes": 1787,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/codex-rs/hepta-learning-ledger/src/retrieval_dataset_history_tests.rs.diff",
+        "sha256": "1fb8cdad7e83403a71f2fae2274fb76443c15932a1cea4584f14788835affeaf"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": false,
+        "whole_new_body_read_via_added_diff": false,
+        "classification": "recovery_then_failure_injection",
+        "conclusion": "Recovers/synchronizes witness with a writable owner before substituting the later read-only append."
+      },
+      "source_pin_recheck": {
+        "bytes": 13555,
+        "sha256": "303cd6a726d306396010bde6ad8afac767b8d6cef095e5ad28b1b3f2ec07deda"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_lineage_tests.rs",
+      "status": "M",
+      "relation": "candidate_path_absent_from_main",
+      "new_source": {
+        "bytes": 24649,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/codex-rs/hepta-learning-ledger/src/retrieval_dataset_lineage_tests.rs",
+        "sha256": "8b0f6d11ed098fbf58c34170058b6c5163331f9e577a8704c0bbbfe8d2a19e64",
+        "git_blob": "aaead82c940ad699d79f1f157d248894682eff9e"
+      },
+      "diff": {
+        "bytes": 781,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/codex-rs/hepta-learning-ledger/src/retrieval_dataset_lineage_tests.rs.diff",
+        "sha256": "8a5131e928d58fa4a4f702cf6b87c24fb4ad92512b5c61d9775ab7fde3492940"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": false,
+        "whole_new_body_read_via_added_diff": false,
+        "classification": "recovery_then_failure_injection",
+        "conclusion": "Same focused fixture correction for retrieval dataset lineage."
+      },
+      "source_pin_recheck": {
+        "bytes": 24649,
+        "sha256": "8b0f6d11ed098fbf58c34170058b6c5163331f9e577a8704c0bbbfe8d2a19e64"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/retrieval_outcome_relation_test_support.rs",
+      "status": "M",
+      "relation": "candidate_path_absent_from_main",
+      "new_source": {
+        "bytes": 13609,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/codex-rs/hepta-learning-ledger/src/retrieval_outcome_relation_test_support.rs",
+        "sha256": "1b28fba256c2330fb71b9434989112f709eabd02db04a013a4ff7bc2567b34d1",
+        "git_blob": "d82241a0ec9f9163f90d9a973d330dbf9a9d3908"
+      },
+      "diff": {
+        "bytes": 846,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/codex-rs/hepta-learning-ledger/src/retrieval_outcome_relation_test_support.rs.diff",
+        "sha256": "8dd167204b3ba5246e781b9cb141caf24b749a7bf636c1aaede7969ddf87034f"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": false,
+        "whole_new_body_read_via_added_diff": false,
+        "classification": "locked_handle_test_custody",
+        "conclusion": "Four physical byte streams are read via their two owner writers."
+      },
+      "source_pin_recheck": {
+        "bytes": 13609,
+        "sha256": "1b28fba256c2330fb71b9434989112f709eabd02db04a013a4ff7bc2567b34d1"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/retrieval_outcome_relation_tests.rs",
+      "status": "M",
+      "relation": "candidate_path_absent_from_main",
+      "new_source": {
+        "bytes": 18915,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/codex-rs/hepta-learning-ledger/src/retrieval_outcome_relation_tests.rs",
+        "sha256": "082ce077ae4a38631f0f2f162fd8deb5951860e6cbc81ec683db353a0d2b5a89",
+        "git_blob": "cc958bcdc50d20f1c00de3d01fb582e19561b157"
+      },
+      "diff": {
+        "bytes": 783,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/codex-rs/hepta-learning-ledger/src/retrieval_outcome_relation_tests.rs.diff",
+        "sha256": "05841867cbfa5fe5e4b3528c44a9f670b09af0776f67f5583c2e295e27301f05"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": false,
+        "whole_new_body_read_via_added_diff": false,
+        "classification": "recovery_then_failure_injection",
+        "conclusion": "Same focused fixture correction for outcome relation."
+      },
+      "source_pin_recheck": {
+        "bytes": 18915,
+        "sha256": "082ce077ae4a38631f0f2f162fd8deb5951860e6cbc81ec683db353a0d2b5a89"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/run_start_tests.rs",
+      "status": "M",
+      "relation": "three_distinct_versions",
+      "new_source": {
+        "bytes": 17684,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/codex-rs/hepta-learning-ledger/src/run_start_tests.rs",
+        "sha256": "fe229082805e486bbaacc106f9a208960171ba37767bc29a8d772772ac2601c3",
+        "git_blob": "cb23ac036efbe49cfb515f1c267b3dbc8b29eb32"
+      },
+      "diff": {
+        "bytes": 2957,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/codex-rs/hepta-learning-ledger/src/run_start_tests.rs.diff",
+        "sha256": "92a6441e3a339a0ec17cbffc61eae37f96f735297f5899c936430fedd6988ef2"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": true,
+        "whole_new_body_read_via_added_diff": false,
+        "classification": "historical_publication_receipt_tests",
+        "conclusion": "Adds exact original receipt after later append/reopen and missing/conflict/poison rejection tests."
+      },
+      "source_pin_recheck": {
+        "bytes": 17684,
+        "sha256": "fe229082805e486bbaacc106f9a208960171ba37767bc29a8d772772ac2601c3"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/witness_history_tests.rs",
+      "status": "M",
+      "relation": "candidate_path_absent_from_main",
+      "new_source": {
+        "bytes": 4030,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/codex-rs/hepta-learning-ledger/src/witness_history_tests.rs",
+        "sha256": "136d367609609a76b7c46647a5333d595823964c0f5861de8fa3dd2483cffbb9",
+        "git_blob": "aec0055e462a44b6239b4dd5fc9561e1230debd7"
+      },
+      "diff": {
+        "bytes": 2099,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/codex-rs/hepta-learning-ledger/src/witness_history_tests.rs.diff",
+        "sha256": "67d0938bd84108de0c1890d41d418bb2f5b65161d1527b8d4d99b28ddc044973"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": true,
+        "whole_new_body_read_via_added_diff": false,
+        "classification": "historical_acknowledgment_tests",
+        "conclusion": "Preserves synchronized historical acknowledgment and ensures failed later append remains absent after reopen."
+      },
+      "source_pin_recheck": {
+        "bytes": 4030,
+        "sha256": "136d367609609a76b7c46647a5333d595823964c0f5861de8fa3dd2483cffbb9"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_coverage_tests.rs",
+      "status": "A",
+      "relation": "old_exactly_main_candidate_changes",
+      "new_source": {
+        "bytes": 6501,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/codex-rs/hepta-memory-retrieval/src/engram_coverage_tests.rs",
+        "sha256": "bbb24d45e10e4b85f4c13d1adc24cca2d4a896708a4c87d2394eeebeeddccb31",
+        "git_blob": "25159d2d00d5cfb53c08a5fded42841f8dca6e4d"
+      },
+      "diff": {
+        "bytes": 6812,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/codex-rs/hepta-memory-retrieval/src/engram_coverage_tests.rs.diff",
+        "sha256": "5bd3583f5af8b9e6cc0bfe227c62ed5fa3d90a15f4eeb059f2676d7581adec8c"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": false,
+        "whole_new_body_read_via_added_diff": true,
+        "classification": "new_coverage_numeric_tests",
+        "conclusion": "Checks all bounded count pairs against old ratio and complete settled/recall packet behavior."
+      },
+      "source_pin_recheck": {
+        "bytes": 6501,
+        "sha256": "bbb24d45e10e4b85f4c13d1adc24cca2d4a896708a4c87d2394eeebeeddccb31"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+      "status": "M",
+      "relation": "three_distinct_versions",
+      "new_source": {
+        "bytes": 91884,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+        "sha256": "5b4af34ce3b8642f759cf7b33de6e00a365ca3f90f42d31c5261ba1e550d36ff",
+        "git_blob": "53e16b473ced5a7f4cb5abfdc3f881dd2860ab97"
+      },
+      "diff": {
+        "bytes": 225,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/codex-rs/hepta-memory-retrieval/src/engram_tests.rs.diff",
+        "sha256": "5bd19094e26b9add21259abd9699cc3000b6f8fd72754718e870677fd754d180"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": false,
+        "whole_new_body_read_via_added_diff": false,
+        "classification": "test_module_wiring_only",
+        "conclusion": "Adds engram_coverage_tests child module; other old test body unchanged."
+      },
+      "source_pin_recheck": {
+        "bytes": 91884,
+        "sha256": "5b4af34ce3b8642f759cf7b33de6e00a365ca3f90f42d31c5261ba1e550d36ff"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_order_tests.rs",
+      "status": "A",
+      "relation": "old_exactly_main_candidate_changes",
+      "new_source": {
+        "bytes": 6939,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/codex-rs/hepta-memory-retrieval/src/generation_bound_order_tests.rs",
+        "sha256": "43293961b9036d1c4d44402ecf4077eaf32bbfb66aa1608a2e6c01e63c115f77",
+        "git_blob": "631a9a937c5cd6dddcf7ae876a4bf21bac686470"
+      },
+      "diff": {
+        "bytes": 7305,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/codex-rs/hepta-memory-retrieval/src/generation_bound_order_tests.rs.diff",
+        "sha256": "d82d5e7a03a5aeb9771f57aec69c05d6d2771e351c11efaa09a2f7f7574a09e4"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": false,
+        "whole_new_body_read_via_added_diff": true,
+        "classification": "new_stable_union_order_tests",
+        "conclusion": "Uses independent old Rust comparator, full entries, unsigned revisions, identity-order and native-boundary tests."
+      },
+      "source_pin_recheck": {
+        "bytes": 6939,
+        "sha256": "43293961b9036d1c4d44402ecf4077eaf32bbfb66aa1608a2e6c01e63c115f77"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generation_bound_tests.rs",
+      "status": "M",
+      "relation": "three_distinct_versions",
+      "new_source": {
+        "bytes": 31281,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/codex-rs/hepta-memory-retrieval/src/generation_bound_tests.rs",
+        "sha256": "9249e0ca38069cb3c4cd16ae20f245b1f579d3abc8ad15763fcdd6d0104533c1",
+        "git_blob": "647758c15f959f99f66521cae9a2f26a410bbab5"
+      },
+      "diff": {
+        "bytes": 300,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/codex-rs/hepta-memory-retrieval/src/generation_bound_tests.rs.diff",
+        "sha256": "e7bcca84ceafa81e21ff432c7f121b04e7db2e7506c8868ef037fa794a40cfaa"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": false,
+        "whole_new_body_read_via_added_diff": false,
+        "classification": "test_module_wiring_only",
+        "conclusion": "Adds generation_bound_order_tests child module."
+      },
+      "source_pin_recheck": {
+        "bytes": 31281,
+        "sha256": "9249e0ca38069cb3c4cd16ae20f245b1f579d3abc8ad15763fcdd6d0104533c1"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/src/generator_tests.rs",
+      "status": "M",
+      "relation": "old_exactly_main_candidate_changes",
+      "new_source": {
+        "bytes": 25263,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/codex-rs/hepta-memory-retrieval/src/generator_tests.rs",
+        "sha256": "60de79b00452c765d300b7ef0e5d557db9fa661aba0dc5ef7d5b9fe7bf8462db",
+        "git_blob": "f79ecd4b5949cec691c5bb956fe6c2fe6573b8ea"
+      },
+      "diff": {
+        "bytes": 1958,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/codex-rs/hepta-memory-retrieval/src/generator_tests.rs.diff",
+        "sha256": "f54540c96e203a2fa8944a2e6eb589f53bcd21b8e9197cfb9c1910f720336e9a"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": false,
+        "whole_new_body_read_via_added_diff": false,
+        "classification": "native_error_propagation_test",
+        "conclusion": "Injected closure executes exactly once after generator admission; malformed receipt rejected before the closure."
+      },
+      "source_pin_recheck": {
+        "bytes": 25263,
+        "sha256": "60de79b00452c765d300b7ef0e5d557db9fa661aba0dc5ef7d5b9fe7bf8462db"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_retrieval_adapter_tests.rs",
+      "status": "M",
+      "relation": "three_distinct_versions",
+      "new_source": {
+        "bytes": 18513,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/codex-rs/hepta-memory/src/cognitive_retrieval_adapter_tests.rs",
+        "sha256": "6659debd9075ec2da620575fa07d52180583180590b22dc38bc04cfed544f1c6",
+        "git_blob": "22e44e9a3eab2beaa396e3b45a4e1fac4881c1fa"
+      },
+      "diff": {
+        "bytes": 3811,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/codex-rs/hepta-memory/src/cognitive_retrieval_adapter_tests.rs.diff",
+        "sha256": "e1f2b6d41173717aaf180c8305797ca11fc23d6ab17718a3e6cd822b1a7347ed"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": false,
+        "whole_new_body_read_via_added_diff": false,
+        "classification": "memory_owner_error_propagation_test",
+        "conclusion": "Real durable CognitiveStore cut plus injected error; NativeBoundary preserved and cut unchanged."
+      },
+      "source_pin_recheck": {
+        "bytes": 18513,
+        "sha256": "6659debd9075ec2da620575fa07d52180583180590b22dc38bc04cfed544f1c6"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/metrics_recovery_tests.rs",
+      "status": "M",
+      "relation": "old_exactly_main_candidate_changes",
+      "new_source": {
+        "bytes": 5791,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/codex-rs/hepta-neuron/src/metrics_recovery_tests.rs",
+        "sha256": "9d50c3abde88935e10ca80d0ed2f5b121df1e56f26751132e76b6d9330327da2",
+        "git_blob": "4f1eda7ac69adf6a68d2f15eff0e59620d725f1d"
+      },
+      "diff": {
+        "bytes": 1340,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/codex-rs/hepta-neuron/src/metrics_recovery_tests.rs.diff",
+        "sha256": "bdf246ddf5e5ceead0fe2adda58dcb7dafb1e9d7e869b4da9a426a37276a21b6"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": true,
+        "whole_new_body_read_via_added_diff": false,
+        "classification": "locked_handle_test_custody",
+        "conclusion": "metric_bytes reads original locked writer; all metrics/intent tests otherwise unchanged."
+      },
+      "source_pin_recheck": {
+        "bytes": 5791,
+        "sha256": "9d50c3abde88935e10ca80d0ed2f5b121df1e56f26751132e76b6d9330327da2"
+      }
+    },
+    {
+      "path": "hia/app_server_fixture_policy.py",
+      "status": "M",
+      "relation": "candidate_path_absent_from_main",
+      "new_source": {
+        "bytes": 9312,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/hia/app_server_fixture_policy.py",
+        "sha256": "8e15e0324f976ba961654876c07063c176ace6617fa84467df764f6b84f9c20b",
+        "git_blob": "2a4400cbd25b54b3b06c921ec04a21366cc1712a"
+      },
+      "diff": {
+        "bytes": 2238,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/hia/app_server_fixture_policy.py.diff",
+        "sha256": "96e2ea9b0bf6c905d42e643286935a0b2291744aff5c2970c080b3ff331151cc"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": true,
+        "whole_new_body_read_via_added_diff": false,
+        "classification": "fixture_selection_scope",
+        "conclusion": "Requires six named Objective Memory tests in addition to unchanged baseline/kernel identities."
+      },
+      "source_pin_recheck": {
+        "bytes": 9312,
+        "sha256": "8e15e0324f976ba961654876c07063c176ace6617fa84467df764f6b84f9c20b"
+      }
+    },
+    {
+      "path": "hia/cognitive_learned_order.buffer_contract.json",
+      "status": "M",
+      "relation": "candidate_path_absent_from_main",
+      "new_source": {
+        "bytes": 5168,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/hia/cognitive_learned_order.buffer_contract.json",
+        "sha256": "081fefde8f02f5acbf120b88ba6f0cad6a1d5f16690bfdb112d5488a04dd878f",
+        "git_blob": "737f54afc6484e7a90d17dee92a26f11222edf4f"
+      },
+      "diff": {
+        "bytes": 3213,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/hia/cognitive_learned_order.buffer_contract.json.diff",
+        "sha256": "121aacb42727e271c39d3266d5ffc481a0a4f745743684358081cd1ae5d41481"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": true,
+        "whole_new_body_read_via_added_diff": false,
+        "classification": "stable_sort_reuse_contract",
+        "conclusion": "Same HIA source/ABI; extends documented consumer to 512-candidate Memory union."
+      },
+      "source_pin_recheck": {
+        "bytes": 5168,
+        "sha256": "081fefde8f02f5acbf120b88ba6f0cad6a1d5f16690bfdb112d5488a04dd878f"
+      }
+    },
+    {
+      "path": "hia/context_text_framing_buffer_contract.json",
+      "status": "A",
+      "relation": "old_exactly_main_candidate_changes",
+      "new_source": {
+        "bytes": 1655,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/hia/context_text_framing_buffer_contract.json",
+        "sha256": "5542b76a1cb1a1b7d6bd6795a6cfdddc29cb6c8bda8390ce03cce602e09f8636",
+        "git_blob": "9a77bcd3ca3ed293ef060ee7b902c71de35f4ee7"
+      },
+      "diff": {
+        "bytes": 1822,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/hia/context_text_framing_buffer_contract.json.diff",
+        "sha256": "c81a14d3dfb30fb73a8bfae4e13e850a4220c3fe8b52955c244e31d6406bade6"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": true,
+        "whole_new_body_read_via_added_diff": true,
+        "classification": "new_context_framing_contract",
+        "conclusion": "Pure canonical text framing; host retains admission, UTF8, allocation, whole-payload budgets and effects."
+      },
+      "source_pin_recheck": {
+        "bytes": 1655,
+        "sha256": "5542b76a1cb1a1b7d6bd6795a6cfdddc29cb6c8bda8390ce03cce602e09f8636"
+      }
+    },
+    {
+      "path": "hia/core_test_support.py",
+      "status": "M",
+      "relation": "candidate_path_absent_from_main",
+      "new_source": {
+        "bytes": 36084,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/hia/core_test_support.py",
+        "sha256": "37b69ad407a35ffdc9f4874f56f8368b49c67ad55724f4a18b5a70cad7ce7745",
+        "git_blob": "2d0be965e5e9edcef7d66df0d11744a41910bccc"
+      },
+      "diff": {
+        "bytes": 565,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/hia/core_test_support.py.diff",
+        "sha256": "b8dfb02181444198aeb8ce1e24b12ee6df41cf0ef2056c2bab8d14ac8fc7e826"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": true,
+        "whole_new_body_read_via_added_diff": false,
+        "classification": "source_pin_update_only",
+        "conclusion": "Only nextest.toml expected SHA changes; full support runner logic unchanged."
+      },
+      "source_pin_recheck": {
+        "bytes": 36084,
+        "sha256": "37b69ad407a35ffdc9f4874f56f8368b49c67ad55724f4a18b5a70cad7ce7745"
+      }
+    },
+    {
+      "path": "hia/memory_engram_resource_budget.buffer_contract.json",
+      "status": "M",
+      "relation": "candidate_path_absent_from_main",
+      "new_source": {
+        "bytes": 14648,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/hia/memory_engram_resource_budget.buffer_contract.json",
+        "sha256": "a34a7ebdad9acc88c95d8cec664b736aabd2be642c6291c55bfed7d57dffdfd1",
+        "git_blob": "17f7e0ac000c3d83e30e2e70775257a5df22caf7"
+      },
+      "diff": {
+        "bytes": 4643,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/hia/memory_engram_resource_budget.buffer_contract.json.diff",
+        "sha256": "8892dc001d8314a0d2df3f11809e0c73fb70b8a032ec109edba5e07053747c1f"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": true,
+        "whole_new_body_read_via_added_diff": false,
+        "classification": "qualification_pin_refresh_only",
+        "conclusion": "Only current qualification source bytes/SHA entries change; SOURCE_ONLY/NOT_RUN retained."
+      },
+      "source_pin_recheck": {
+        "bytes": 14648,
+        "sha256": "a34a7ebdad9acc88c95d8cec664b736aabd2be642c6291c55bfed7d57dffdfd1"
+      }
+    },
+    {
+      "path": "hia/memory_engram_sparse_select.buffer_contract.json",
+      "status": "M",
+      "relation": "candidate_path_absent_from_main",
+      "new_source": {
+        "bytes": 10242,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/hia/memory_engram_sparse_select.buffer_contract.json",
+        "sha256": "984c634863063c07308c27db314aecf8e4489c883603645210631ce098fc8689",
+        "git_blob": "711c1f4d0f3462bedf1fd6ac1e9b210502a635bd"
+      },
+      "diff": {
+        "bytes": 2667,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/hia/memory_engram_sparse_select.buffer_contract.json.diff",
+        "sha256": "01eff16311a337314032ffbdb50a11d6878e2c327a06d529083214d8e4ed14f9"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": true,
+        "whole_new_body_read_via_added_diff": false,
+        "classification": "qualification_pin_refresh_only",
+        "conclusion": "Only current qualification source bytes/SHA entries change; seven Engram populations are not seven cell execution roles."
+      },
+      "source_pin_recheck": {
+        "bytes": 10242,
+        "sha256": "984c634863063c07308c27db314aecf8e4489c883603645210631ce098fc8689"
+      }
+    },
+    {
+      "path": "hia/prompt_portfolio_step.buffer_contract.json",
+      "status": "M",
+      "relation": "candidate_path_absent_from_main",
+      "new_source": {
+        "bytes": 10488,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/hia/prompt_portfolio_step.buffer_contract.json",
+        "sha256": "69ee974ec448d6ad333b2e58d4dd99417040d097016d0f287d2c6315a813a685",
+        "git_blob": "d1bd2ef176a3c24294186d6b7ef1cbbbfa4c93ae"
+      },
+      "diff": {
+        "bytes": 2248,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/hia/prompt_portfolio_step.buffer_contract.json.diff",
+        "sha256": "6c8a74ab90f62fe54106fae3d7f97faad113de7f3a479e4309e3396f78255d9f"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": true,
+        "whole_new_body_read_via_added_diff": false,
+        "classification": "qualification_pin_refresh_only",
+        "conclusion": "Only current qualification source bytes/SHA entries change; original pure portfolio numeric transition unchanged."
+      },
+      "source_pin_recheck": {
+        "bytes": 10488,
+        "sha256": "69ee974ec448d6ad333b2e58d4dd99417040d097016d0f287d2c6315a813a685"
+      }
+    },
+    {
+      "path": "hia/tests/test_consumer_manifest_routes.py",
+      "status": "A",
+      "relation": "old_exactly_main_candidate_changes",
+      "new_source": {
+        "bytes": 5245,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/hia/tests/test_consumer_manifest_routes.py",
+        "sha256": "e83d8c51d93edfbfe710605a4539af62cc2dbd634085c6e9bcde17525ef25dee",
+        "git_blob": "f9761b9ac31653b86fc47b8ee205fe56bacd9219"
+      },
+      "diff": {
+        "bytes": 5471,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/hia/tests/test_consumer_manifest_routes.py.diff",
+        "sha256": "b315feb9cdcc59db5a6c93a6ce090d432106c91bfb00ed71ff9dcfcfd98d209a"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": false,
+        "whole_new_body_read_via_added_diff": true,
+        "classification": "new_route_metadata_tests",
+        "conclusion": "Six synthetic Cargo declaration tests, no actual Cargo build or numeric/native call."
+      },
+      "source_pin_recheck": {
+        "bytes": 5245,
+        "sha256": "e83d8c51d93edfbfe710605a4539af62cc2dbd634085c6e9bcde17525ef25dee"
+      }
+    },
+    {
+      "path": "hia/tests/test_context_text_framing_abi.py",
+      "status": "A",
+      "relation": "old_exactly_main_candidate_changes",
+      "new_source": {
+        "bytes": 7222,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/source/new/hia/tests/test_context_text_framing_abi.py",
+        "sha256": "6cf97fc021b7881d67997649e054476f7db3e4153bcfe42c7c90b3d9b1ae810b",
+        "git_blob": "1271bd6bc5ba31810031c53a5874ce68a8a43579"
+      },
+      "diff": {
+        "bytes": 7480,
+        "path": "/home/alex/work/cell-fcf2-hia-8667-delta-audit-20261224-v1/source-export-v1/diffs/old_to_new/hia/tests/test_context_text_framing_abi.py.diff",
+        "sha256": "0e1804ffccf04287a0e4d4a4c39cd17ce7d964b1ff44e6290bd72f4dcc15d846"
+      },
+      "reading": {
+        "full_diff_read": true,
+        "full_raw_new_read": false,
+        "whole_new_body_read_via_added_diff": true,
+        "classification": "new_native_abi_harness",
+        "conclusion": "Static corpus 177 frames/2644 calls if fully run; no execution in this review; validates bytes and red zones after calls."
+      },
+      "source_pin_recheck": {
+        "bytes": 7222,
+        "sha256": "6cf97fc021b7881d67997649e054476f7db3e4153bcfe42c7c90b3d9b1ae810b"
+      }
+    }
+  ]
+}
