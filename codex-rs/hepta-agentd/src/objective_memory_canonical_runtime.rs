@@ -50,15 +50,26 @@ impl Runtime {
         host: AppServerObjectiveTurnHostV1,
         prompt: codex_hepta_codex_adapter::PromptRuntimeHost,
     ) -> Result<Self> {
+        Self::start_for_model(identity, server, host, prompt, PROVIDER, MODEL).await
+    }
+
+    pub(super) async fn start_for_model(
+        identity: &AgentdIdentity,
+        server: &MockServer,
+        host: AppServerObjectiveTurnHostV1,
+        prompt: codex_hepta_codex_adapter::PromptRuntimeHost,
+        provider: &str,
+        model: &str,
+    ) -> Result<Self> {
         std::fs::write(
             identity.home_root.join("config.toml"),
             format!(
                 r#"
-model = "{MODEL}"
+model = "{model}"
 model_provider = "canonical_objective_qualification"
 approval_policy = "never"
 [model_providers.canonical_objective_qualification]
-name = "{PROVIDER}"
+name = "{provider}"
 base_url = "{}/v1"
 wire_api = "responses"
 requires_openai_auth = false

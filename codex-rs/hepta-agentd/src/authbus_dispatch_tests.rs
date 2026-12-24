@@ -29,6 +29,7 @@ use crate::authbus_ingress::submit;
 struct Fixture {
     _temp: tempfile::TempDir,
     state: Arc<AgentdState>,
+    config: Option<Arc<crate::AgentdConfig>>,
     cognitive: Arc<codex_hepta_cognitive_store::DurableCognitiveStore>,
     registry: FleetRegistry,
     key: SigningKey,
@@ -45,6 +46,13 @@ impl Fixture {
     }
 
     async fn with_profile(profile: crate::intuition_policy_serving::ServingProfile) -> Self {
+        Self::with_profile_and_config(profile, false).await
+    }
+
+    async fn with_profile_and_config(
+        profile: crate::intuition_policy_serving::ServingProfile,
+        retain_original_config: bool,
+    ) -> Self {
         let temp = tempfile::tempdir().unwrap();
         let root = temp.path().canonicalize().unwrap();
         std::fs::set_permissions(&root, std::fs::Permissions::from_mode(0o700)).unwrap();
@@ -67,6 +75,23 @@ impl Fixture {
                 AgentLifecycle::Starting,
             )
             .unwrap();
+        // Only the explicit generation fixture requests this original startup
+        // owner. Load while the actual Fleet incarnation is still Starting;
+        // keep its sole writer lock, never reconstruct a config after Running.
+        let config = retain_original_config.then(|| {
+            Arc::new(
+                crate::AgentdConfig::load(
+                    fleet.as_path().to_path_buf(),
+                    agent.clone(),
+                    1,
+                    record.layout.home_root().to_path_buf(),
+                    record.layout.run_root().to_path_buf(),
+                    record.layout.home_root().to_path_buf(),
+                    workspace.clone(),
+                )
+                .expect("actual original Starting Agentd configuration"),
+            )
+        });
         registry
             .compare_and_transition(
                 &agent,
@@ -136,6 +161,7 @@ impl Fixture {
         let fixture = Self {
             _temp: temp,
             state,
+            config,
             cognitive,
             registry,
             key: SigningKey::from_bytes(&[55; 32]),

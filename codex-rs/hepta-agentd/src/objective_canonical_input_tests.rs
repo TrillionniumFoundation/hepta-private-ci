@@ -106,7 +106,20 @@ impl InputFixture {
             Arc<dyn AgentdIntelligenceInvocationProviderV1>,
         ) -> Arc<dyn AgentdIntelligenceInvocationProviderV1>,
     ) -> Self {
-        let fixture = Fixture::with_profile(ServingProfile::Development).await;
+        Self::start_with_config(wrap, false).await
+    }
+
+    async fn start_with_config(
+        wrap: impl FnOnce(
+            Arc<dyn AgentdIntelligenceInvocationProviderV1>,
+        ) -> Arc<dyn AgentdIntelligenceInvocationProviderV1>,
+        retain_original_config: bool,
+    ) -> Self {
+        let fixture = if retain_original_config {
+            Fixture::with_profile_and_config(ServingProfile::Development, true).await
+        } else {
+            Fixture::with_profile(ServingProfile::Development).await
+        };
         let mut request = request(&fixture, /*sequence*/ 1, &["read"]);
         request.body.authority_epoch = 11;
         sign_request(&fixture, &mut request);

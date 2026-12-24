@@ -272,13 +272,29 @@ impl FullFixture {
     async fn start(server: &MockServer) -> Result<Self> {
         let observed = Arc::new(Observed::default());
         let captured = observed.clone();
-        let agentd = InputFixture::start(move |inner| {
-            Arc::new(Provider {
-                inner,
-                observed: captured,
-            })
-        })
-        .await;
+        Self::start_original(
+            server,
+            observed,
+            move |inner| {
+                Arc::new(Provider {
+                    inner,
+                    observed: captured,
+                })
+            },
+            None,
+        )
+        .await
+    }
+
+    async fn start_original(
+        server: &MockServer,
+        observed: Arc<Observed>,
+        wrap: impl FnOnce(
+            Arc<dyn AgentdIntelligenceInvocationProviderV1>,
+        ) -> Arc<dyn AgentdIntelligenceInvocationProviderV1>,
+        generation_model: Option<(&str, &str)>,
+    ) -> Result<Self> {
+        let agentd = InputFixture::start_with_config(wrap, generation_model.is_some()).await;
         assert!(
             observed
                 .owner
@@ -323,26 +339,43 @@ impl FullFixture {
             .prompt_pipeline_owner()
             .runtime_owner()
             .host()?;
-        let app = Runtime::start(
-            agentd._fixture.state.identity(),
-            server,
-            host.host(),
-            prompt,
-        )
-        .await?;
+        let app = match generation_model {
+            None => {
+                Runtime::start(
+                    agentd._fixture.state.identity(),
+                    server,
+                    host.host(),
+                    prompt,
+                )
+                .await?
+            }
+            Some((provider, model)) => {
+                Runtime::start_for_model(
+                    agentd._fixture.state.identity(),
+                    server,
+                    host.host(),
+                    prompt,
+                    provider,
+                    model,
+                )
+                .await?
+            }
+        };
         let thread = app.create_thread(agentd._fixture.state.identity()).await?;
         assert!(observed.thread.set(thread).is_ok());
         let adapters = Arc::new(Adapters::for_provider(PROVIDER, MODEL));
         assert!(observed.adapters.set(adapters.clone()).is_ok());
-        let route = AgentdObjectiveMemoryTurnRouteV1::new(&memory, &host, adapters.clone())?;
-        assert!(
-            agentd
-                ._fixture
-                .state
-                .objective_memory_turn_route
-                .set(Arc::new(route))
-                .is_ok()
-        );
+        if generation_model.is_none() {
+            let route = AgentdObjectiveMemoryTurnRouteV1::new(&memory, &host, adapters.clone())?;
+            assert!(
+                agentd
+                    ._fixture
+                    .state
+                    .objective_memory_turn_route
+                    .set(Arc::new(route))
+                    .is_ok()
+            );
+        }
         Ok(Self {
             agentd,
             app,
@@ -887,3 +920,7 @@ fn failed_host_request_translation_keeps_publication_and_replay_does_not_restart
 
 #[path = "objective_memory_canonical_binding_tests.rs"]
 mod original_binding;
+
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+#[path = "objective_memory_canonical_generation_tests.rs"]
+mod actual_generation;
