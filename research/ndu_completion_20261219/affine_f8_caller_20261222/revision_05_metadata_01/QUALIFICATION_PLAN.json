@@ -1,0 +1,44 @@
+{
+  "schema": "ndu.affine-f8-finite-qualification-plan.v1",
+  "case_count": 18,
+  "cases": [
+    "A01_actual_whole_function_binding",
+    "A02_full_f8_conditional_proof",
+    "A03_saved_query_custody",
+    "A04_changed_full_image",
+    "A05_wrong_E8_target",
+    "A06_missing_f7_member",
+    "A07_changed_f7_query",
+    "A08_missing_new_query",
+    "A09_missing_text_premise",
+    "A10_no_whole_promotion",
+    "A11_missing_actual_f7_pins",
+    "A12_missing_direct_f6_evidence",
+    "A13_wrong_f7_nested_frame",
+    "A14_argument_slot_mutant",
+    "A15_return_word_mutant",
+    "A16_abort_external_write_mutant",
+    "A17_preserved_register_mutant",
+    "A18_bool_and_replaced_by_or"
+  ],
+  "actual_passes": 0,
+  "execution_performed": false,
+  "new_queries": {"planned":10,"main":5,"main_expected":{"sat":1,"unsat":4},"negative":5,"negative_expected":{"sat":5},"expected_total":{"sat":6,"unsat":4,"unknown":0},"old_solver_replays":0},
+  "fixed_mutants": [
+    {"name":"A14_argument_slot_mutant","change":"machine load PC2612 first f6 argument RBP-1248 -> RBP-1264","expected":"sat"},
+    {"name":"A15_return_word_mutant","change":"E8 return word XOR1 before same-call RET check","expected":"sat"},
+    {"name":"A16_abort_external_write_mutant","change":"abort external byte0 XOR1","expected":"sat"},
+    {"name":"A17_preserved_register_mutant","change":"RBX XOR1 at each callee result write, caught by same-call preservation","expected":"sat"},
+    {"name":"A18_bool_and_replaced_by_or","change":"only copied b3 v23 bool.and -> bit.or; original machine unchanged","fixed_input_words":["3ff0000000000000","3ff0000000000000"],"expected":"sat"}
+  ],
+  "per_model_caps": {"core_blocks":1024,"core_operations":8192,"machine_states":512,"machine_steps":65536,"shared_summary_applications":1024,"decoded_instructions":768},
+  "bounded_calls": {"f8_Core_models":6,"f8_machine_models":6,"new_function_decode_attempts":7,"binding_attempts":4,"successful_binding_window_sets":3,"old_window_decodes":9,"old_window_instructions_per_set":31,"aggregate_upper_counts":{"machine_steps":393216,"machine_states":3072,"core_operations":49152,"core_blocks":6144,"shared_summary_applications":6144,"full_decoder_instructions":5376,"old_window_instructions":93},"main_decode_scope":"main model only; qualification mutations and old window decode work reported separately"},
+  "time": {"H_seconds":180,"main_proof_seconds":60,"all_five_mutants_seconds":20,"IO_and_post_stdout_deadline_seconds":160},
+  "resources": {"memory_bytes":536870912,"CPU_percent":100,"final_output_bytes":33554432,"final_output_files":64,"planned_complete_files":23},
+  "io": {"existing_book_read_cap_bytes":268435456,"existing_query_file_bytes":1048576,"query_directories":2,"per_directory_files":40,"per_directory_reserved_bytes":18874368,"planned_query_result_files":20,"metadata_files":3,"each_metadata_bytes":2097152,"planned_complete_output_upper_bytes":27262976,"retained_files":58,"retained_leaf_bytes":128365,"retained_f7_bytes_max":33554432,"retained_passes":2,"actual_f7_binding_bytes_max":32768,"actual_f7_binding_passes":2,"compiler_passes":2,"compiler_payload_bytes":71953524,"source_freeze_payload_bytes_envelope":2097152,"inherited_bytes_envelope":1048576,"saved_query_read_file_max":28,"inventory_bytes_two_passes":54525952,"derived_book_read_upper_bytes":230246798,"bootstrap_read_reservation":19059,"source_identity_extra_reads_upper":10485760,"solver_identity_extra_reads_upper":415236096,"explicit_combined_read_API_upper_bytes":694176371,"in_memory_old_evidence_verification_scope":"full f7 success once plus fixed missing/changed variants; SHA/JSON and bounded saved coverage/Store8 certificate checks; no old simplify, parser, solver or model replay","actual_inherited_source_bytes":176637},
+  "stop": "Any first exception, unknown, wrong answer, cap/deadline or identity mismatch is incomplete; keep partial and Root actual H/EOF. No retry.",
+  "scope": {"full_f8_python_models_conditional":true,"hardware":false,"public_lowering":false,"whole_affine":false,"Native_calls":0,"compiler_builds":0,"models":0},
+  "source_revision": 5,
+  "retained_f7_source": {"source_freeze_sha256":"de72ddbe13c930f014b93f069d17e96e8044cf291250be3181cea25d97507a15","source_revision":5,"serialization_profile":"ndu.f7.smtlib-shared-dag-exact-roundtrip.v3","inherited_source_files":19,"actual_pass_received":false,"observable_reduction_profile":"ndu.f7.coverage-store8.scalar-goal.v1","identity_profile":"ndu.f7.pairing.dag-identity.v1","metadata_revision":1}
+}
+
