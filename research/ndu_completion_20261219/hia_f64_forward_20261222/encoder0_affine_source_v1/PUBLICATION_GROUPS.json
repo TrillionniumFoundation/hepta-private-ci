@@ -1,0 +1,77 @@
+{
+  "schema": "ndu.encoder0.affine.publication-groups.v1",
+  "groups": [
+    {
+      "name": "A",
+      "paths": [
+        "source/encoder0_entry.hepta",
+        "source/binary64_reference.py",
+        "source/qualification_cases.py",
+        "PROTOCOL_ZH.md"
+      ],
+      "actual_added_text_lines": 405
+    },
+    {
+      "name": "B",
+      "paths": [
+        "source/qualification_io.py",
+        "source/qualification_checks.py",
+        "WORK_PLAN.json"
+      ],
+      "actual_added_text_lines": 458
+    },
+    {
+      "name": "C",
+      "paths": [
+        "source/run_qualification.py",
+        "DEPENDENCY_PLAN.json",
+        "DEPENDENCIES_ZH.md",
+        "RUNTIME_SELECTION.template.json"
+      ],
+      "actual_added_text_lines": 407
+    },
+    {
+      "name": "D",
+      "paths": [
+        "INPUT_BINDINGS.json",
+        "review/INPUT_EXTRACTION.json",
+        "UPSTREAM_BINDINGS.json"
+      ],
+      "actual_added_text_lines": 480
+    },
+    {
+      "name": "E",
+      "paths": [
+        "MINIMAL_CORE_DIFF.patch",
+        "SOURCE_FREEZE.json",
+        "QUALIFICATION_REQUEST.template.json",
+        "COMPILER_REQUIREMENTS.json"
+      ],
+      "actual_added_text_lines": 374
+    }
+  ],
+  "remaining_metadata_group": "HANDOFF_ZH.md, READBACK.json, SOURCE_MANIFEST.json, PUBLICATION_GROUPS.json may be split by Root below500; exact actual line counts in manifest.",
+  "upstream_reuse": [
+    {
+      "local": "references/finite_binary64.hepta",
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "commit": "4e0225bf4d426743ee800189d326e4d68fed0a59",
+      "path": "hia/native/finite_binary64.hepta",
+      "git_blob": "e34e9967b731151d5a50be6ef31691a52e1f59d1"
+    },
+    {
+      "local": "references/hia_native_build.py",
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "commit": "4e0225bf4d426743ee800189d326e4d68fed0a59",
+      "path": "hia/scripts/hia_native_build.py",
+      "git_blob": "0c724ba05057eb59e62e77b4ccd8ba1ef0c35c29"
+    }
+  ],
+  "derived_preview": {
+    "path": "preview/encoder0_affine.hepta",
+    "sha256": "cf68384259202610de61344d2d19ac146fa882b2c2e84b45f4cf2be132319a7f",
+    "rule": "source/encoder0_entry.hepta + complete exact original suffix beginning fn f1",
+    "added_algorithm_helper_bytes": 0
+  },
+  "optional_literal_publication": "If Root requires all literal copies in the research ref, finite_binary64 can be published in400+397-line append commits, preview in420+418, unchanged NativeBuild in312. No execution before final complete source/readback."
+}
