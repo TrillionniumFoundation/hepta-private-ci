@@ -46,7 +46,7 @@ def summarize(task,x):
     require(((task.A@x)<=task.B+1e-10).all() and x.min()>=0,'feasible transfer')
     value,_,_,q,_,u=task.assess(x)
     a,b=np.moveaxis(task.map@x,2,0)
-    net=q.sum(-1)/8+q.min(-1)/2-(a+b)@C/256
+    net=q.sum(-1)/8+q.min(-1)/2-task.price*((a+b)@C)/256
     require(np.max(abs(net-u))<=1e-12 and np.max(a+b)<=1+1e-10,'accounting')
     return dict(price=float(task.w@task.cost@x),components=(task.w@q).tolist(),
           first=(task.w@a).tolist(),second=(task.w@b).tolist(),risk=float(value),

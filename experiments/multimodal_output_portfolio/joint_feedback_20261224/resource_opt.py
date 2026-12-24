@@ -64,13 +64,15 @@ def quadratic(prior,left,right,target,istext=False):
 
 
 class Problem:
-    def __init__(self,gram,weights,first,last,mode,cap,risk):
+    def __init__(self,gram,weights,first,last,mode,cap,risk,price=1.):
         self.q=np.asarray(gram,dtype=float)
         self.n=n=len(gram)
         self.w=np.asarray(weights,float)
         self.first,self.last=map(np.asarray,(first,last))
         self.risks=RISKS[risk]
         self.cap=cap
+        require(0<=price<=1.,"price")
+        self.price=price
         require(self.q.shape==(n,4,3,3) and np.isfinite(self.q).all() and
                 np.max(abs(self.q-self.q.swapaxes(-1,-2)))<1e-12 and
                 np.linalg.eigvalsh(self.q).min()>-1e-11,'gram')
@@ -118,9 +120,9 @@ class Problem:
         q,g=self.quality(x)
         if y is None:
             y=q.min(-1)
-        net=q.sum(-1)/8+y/2-self.cost@x/256.
+        net=q.sum(-1)/8+y/2-self.price*(self.cost@x)/256.
         v,w=recursive(net,self.w,self.first,self.last,self.risks)
-        direct=w@(g.sum(1)/8-self.cost/256.)
+        direct=w@(g.sum(1)/8-self.price*self.cost/256.)
         return v,w,direct,q,g,net
 
     def support(self,x):
