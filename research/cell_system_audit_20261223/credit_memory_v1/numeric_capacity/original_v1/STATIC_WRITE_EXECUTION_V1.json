@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.credit_numeric_capacity.static_write_execution.v1",
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-c",
+        "import hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport sys\n\nROOT = Path(\"/home/qian-qi/hepta-cell-fcf2-credit-numeric-capacity-theory-20261223-v1\")\npayload = json.loads(sys.stdin.read())\nif payload[\"root\"] != str(ROOT):\n    raise RuntimeError(\"Unexpected task root\")\nfiles = payload[\"files\"]\nexpected_names = {\n    \"CREDIT_NUMERIC_CAPACITY_ZH.md\",\n    \"SOURCE_PINS_V1.json\",\n    \"source/CREDIT_LIBRARY_TAIL_BOUNDS_ZH.md\",\n    \"STATIC_WRITE_V1.py\",\n    \"PREPARATION_WRITE_FAILURE_V1.json\",\n}\nif set(files) != expected_names:\n    raise RuntimeError(\"Unexpected manuscript file set\")\ndata = {name: content.encode(\"utf-8\") for name, content in files.items()}\nsource = data[\"source/CREDIT_LIBRARY_TAIL_BOUNDS_ZH.md\"]\nsource_hash = hashlib.sha256(source).hexdigest()\nsource_git = hashlib.sha1(b\"blob \" + str(len(source)).encode(\"ascii\") + b\"\\0\" + source).hexdigest()\nif len(source) != 12702 or source_hash != \"74cbc8c42aca504709b8ead04c542cf20ab97a44b06b00074a7a3d7027a056fe\":\n    raise RuntimeError(\"Pinned original source identity differs\")\nif source_git != \"f6ee72472c293a825455336d49476f7e524dcc83\":\n    raise RuntimeError(\"Pinned original Git blob differs\")\ndraft = data[\"CREDIT_NUMERIC_CAPACITY_ZH.md\"]\nlines = len(draft.decode(\"utf-8\").splitlines())\nif lines >= 400:\n    raise RuntimeError(\"Manuscript must contain fewer than 400 lines\")\nROOT.mkdir(mode=0o700, exist_ok=False)\n(ROOT / \"source\").mkdir(mode=0o700)\nrecords = []\nfor name in sorted(data):\n    content = data[name]\n    path = ROOT / name\n    with path.open(\"xb\") as stream:\n        stream.write(content)\n        stream.flush()\n        os.fsync(stream.fileno())\n    after = path.read_bytes()\n    if after != content:\n        raise RuntimeError(\"Static write readback differs: \" + name)\n    records.append({\n        \"path\": name,\n        \"bytes\": len(after),\n        \"sha256\": hashlib.sha256(after).hexdigest(),\n        \"git_blob_sha1\": hashlib.sha1(b\"blob \" + str(len(after)).encode(\"ascii\") + b\"\\0\" + after).hexdigest(),\n        \"lines\": len(after.decode(\"utf-8\").splitlines()),\n    })\nfreeze = {\n    \"schema\": \"hepta.credit_numeric_capacity.static_freeze.v1\",\n    \"status\": \"STATIC_DRAFT_WRITTEN_NOT_NUMERICALLY_QUALIFIED\",\n    \"root\": str(ROOT),\n    \"files\": records,\n    \"manuscript_lines\": lines,\n    \"line_limit_exclusive\": 400,\n    \"source_identity_and_readback\": \"MATCH\",\n    \"source_commit\": \"d9851275f7a2d00ef9909311ad85771b421107ab\",\n    \"operations\": \"Create-only text writes, byte identity hashes, line counts; no scientific computation.\",\n    \"scientific_execution_counts\": {\n        \"cargo\": 0, \"native\": 0, \"compiler\": 0, \"model\": 0,\n        \"data_run\": 0, \"numerical_experiment\": 0, \"old_qualification\": 0\n    },\n    \"prior_write_failure\": \"First binary_write failed because the new parent directory did not exist; original error retained.\",\n    \"independent_manuscript_review\": \"PENDING\",\n    \"git_ref_or_commit_mutations\": 0,\n}\nencoded = (json.dumps(freeze, ensure_ascii=False, indent=2) + \"\\n\").encode(\"utf-8\")\npath = ROOT / \"FREEZE_V1.json\"\nwith path.open(\"xb\") as stream:\n    stream.write(encoded)\n    stream.flush()\n    os.fsync(stream.fileno())\nif path.read_bytes() != encoded:\n    raise RuntimeError(\"Freeze readback differs\")\nprint(json.dumps({\n    \"status\": freeze[\"status\"],\n    \"manuscript\": next(row for row in records if row[\"path\"] == \"CREDIT_NUMERIC_CAPACITY_ZH.md\"),\n    \"freeze\": {\"path\": str(path), \"bytes\": len(encoded), \"sha256\": hashlib.sha256(encoded).hexdigest()},\n    \"files_written_including_freeze\": len(records) + 1,\n}, ensure_ascii=False))\n"
+      ],
+      "created_unix_ms": 1798080440710,
+      "cwd": "/home/qian-qi",
+      "env_keys": [],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2a5f22986-d253-178cd",
+      "idempotency_key": "fcf2-credit-numeric-capacity-static-write-v1-20261223",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5f22986-d253-178cd",
+      "request_digest": "4e8e40c930fcd54033dc31b7c1790473c7be3b202a2b649aa1192735f78a1e36",
+      "request_fingerprint": 5660533014505772000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2a5f22986-d253-178cd"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2a5f22986-d253-178cd"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "authoritative_status": {
+    "at_unix_ms": 1798080441219,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2a5f22986-d253-178cd",
+    "launch_nonce": "5186b75844a3b9021411fa27e852e0dd",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 528,
+        "stored": 528
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": "{\"status\": \"STATIC_DRAFT_WRITTEN_NOT_NUMERICALLY_QUALIFIED\", \"manuscript\": {\"path\": \"CREDIT_NUMERIC_CAPACITY_ZH.md\", \"bytes\": 21325, \"sha256\": \"a9433de69c5f6d00ffa85582cb22e38b8bd3a4040f5e18157e9d9a98ee293f0d\", \"git_blob_sha1\": \"063e183f0d89550ffd4e61f644b02bd12d9ef3e5\", \"lines\": 307}, \"freeze\": {\"path\": \"/home/qian-qi/hepta-cell-fcf2-credit-numeric-capacity-theory-20261223-v1/FREEZE_V1.json\", \"bytes\": 2140, \"sha256\": \"6b0267b7c4729497ae275164137b45258f9732255d850e955ba98984c59762f3\"}, \"files_written_including_freeze\": 6}\n",
+  "stderr": "",
+  "streams_complete": true,
+  "manuscript_readback_equal": true,
+  "readback": [
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-credit-numeric-capacity-theory-20261223-v1/CREDIT_NUMERIC_CAPACITY_ZH.md",
+      "size": 21325,
+      "sha256": "a9433de69c5f6d00ffa85582cb22e38b8bd3a4040f5e18157e9d9a98ee293f0d",
+      "version": "66306:44340285:21325:1798080441182184821:1798080441182184821"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-credit-numeric-capacity-theory-20261223-v1/FREEZE_V1.json",
+      "size": 2140,
+      "sha256": "6b0267b7c4729497ae275164137b45258f9732255d850e955ba98984c59762f3",
+      "version": "66306:44340290:2140:1798080441187656163:1798080441187656163"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-credit-numeric-capacity-theory-20261223-v1/SOURCE_PINS_V1.json",
+      "size": 2820,
+      "sha256": "f245dea25c85abe5e8f593f7115f348ad72c41d41d7f00bd4d165be0b8781480",
+      "version": "66306:44340287:2820:1798080441184322755:1798080441184322755"
+    }
+  ],
+  "scope": "Static documentation and byte/hash checks only; no mathematical/numerical qualification.",
+  "source_originals_modified": false,
+  "git_commits_or_refs_written": 0
+}
