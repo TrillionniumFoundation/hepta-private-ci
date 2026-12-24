@@ -2,7 +2,6 @@ use std::path::Path;
 use std::sync::Arc;
 use std::time::Duration;
 
-use codex_hepta_automation::AUTOMATION_OPERATION_DESTINATION;
 use codex_hepta_automation::AutomationError;
 use codex_hepta_automation::AutomationStore;
 use codex_hepta_automation::AutomationTask;
@@ -28,7 +27,6 @@ const CLAIM_LEASE: Duration = Duration::from_secs(30);
 const QUEUE_RETRY: Duration = Duration::from_millis(50);
 const DISPATCH_DOMAIN: &[u8] = b"hepta.agentd.automation-owner-queue-dispatch.v1\0";
 const ACK_DOMAIN: &[u8] = b"hepta.agentd.automation-owner-queue-ack.v1\0";
-const NOT_APPLIED_DOMAIN: &[u8] = b"hepta.agentd.automation-owner-queue-not-applied.v1\0";
 const QUARANTINE_DOMAIN: &[u8] = b"hepta.agentd.automation-owner-queue-quarantined.v1\0";
 
 /// Independent grant source. Implementations may talk to an external issuer or
@@ -249,34 +247,28 @@ async fn apply_and_reconcile(
                     }
                 }
                 Ok(None) => {
-                    let outcome = if matches!(
+                    if matches!(
                         error,
                         AutomationError::Invalid
                             | AutomationError::AccessDenied
                             | AutomationError::Conflict
                             | AutomationError::Corrupt
                     ) {
-                        ReconciliationOutcome::Quarantined
-                    } else {
-                        ReconciliationOutcome::NotApplied
-                    };
-                    let evidence_digest = match outcome {
-                        ReconciliationOutcome::Quarantined => Digest32::of_bytes(QUARANTINE_DOMAIN),
-                        ReconciliationOutcome::NotApplied => Digest32::of_bytes(NOT_APPLIED_DOMAIN),
-                        ReconciliationOutcome::Applied => unreachable!(),
-                    };
-                    source
-                        .observe_terminal(
-                            &operation.scope_id,
-                            &operation.operation_id,
-                            &ReconciliationReceiptV1 {
-                                outcome,
-                                evidence_digest,
-                                observer_id: observer_id.clone(),
-                                observer_generation: generation,
-                            },
-                        )
-                        .await?;
+                        source
+                            .observe_terminal(
+                                &operation.scope_id,
+                                &operation.operation_id,
+                                &ReconciliationReceiptV1 {
+                                    outcome: ReconciliationOutcome::Quarantined,
+                                    evidence_digest: Digest32::of_bytes(QUARANTINE_DOMAIN),
+                                    observer_id: observer_id.clone(),
+                                    observer_generation: generation,
+                                },
+                            )
+                            .await?;
+                    }
+                    // A fenced or unavailable writer cannot attest to all writers.
+                    // Leave an ambiguous dispatch for the destination owner to reconcile.
                 }
                 Err(_) => {
                     // Observation itself is unavailable. Leave the source row
@@ -294,45 +286,21 @@ async fn reconcile_reopened_operations(
     observer_id: &StableId,
     generation: Generation,
 ) -> Result<(), AgentdOperationsError> {
-    let destination = StableId::new(AUTOMATION_OPERATION_DESTINATION)
-        .map_err(|error| AgentdOperationsError::Grant(error.to_string()))?;
-    let scope = StableId::new(automation.owner_agent_id().as_str())
-        .map_err(|error| AgentdOperationsError::Grant(error.to_string()))?;
     let mut after = None;
     loop {
-        let ids = source
-            .unsettled_operation_ids_after(
-                &destination,
-                &scope,
+        let page = automation
+            .reconcile_task_operation_page(
+                source,
+                observer_id,
+                generation,
                 after.as_ref(),
                 MAX_DURABLE_CLAIM_BATCH,
             )
             .await?;
-        for id in &ids {
-            let record = match source
-                .adopt_unsettled_generation(&scope, id, generation)
-                .await
-            {
-                Ok(record) => record,
-                Err(DurableOperationError::InvalidTransition { from, .. })
-                    if from.is_terminal() =>
-                {
-                    continue;
-                }
-                Err(error) => return Err(error.into()),
-            };
-            // A previously dispatched owner may commit after this observation.
-            // Without its receipt, keep the operation unsettled and never resend it.
-            if let Some(receipt) = automation.observe_task_operation(&record.intent).await? {
-                source
-                    .reconcile_destination_receipt(&receipt, observer_id.clone(), generation)
-                    .await?;
-            }
-        }
-        if ids.len() < MAX_DURABLE_CLAIM_BATCH as usize {
+        let Some(next) = page.next_after else {
             return Ok(());
-        }
-        after = ids.into_iter().last();
+        };
+        after = Some(next);
     }
 }
 

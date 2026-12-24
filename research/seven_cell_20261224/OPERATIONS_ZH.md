@@ -34,3 +34,13 @@ python3 -B ../research/seven_cell_20261224/compiler_inputs.py . "$CARGO_TARGET_D
 ```
 
 报告的目录摘要按相对路径映射到各文件 SHA-256，再取紧凑排序 JSON 的 SHA-256。符号链接按目标文字计。重新构建应记录自己的源码与工具链，不能沿用先前的执行身份。
+
+## 第二次变更，运行中核对迟到的回执
+
+在[第一份修复](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/f1ba2102f90e3c6dee38d3f60300b42d71008ae4)之后，将对账的每页事务移入 [AutomationStore](../../codex-rs/hepta-automation/src/operation_destination.rs) 的普通库。`reconcile_task_operation_page` 接收源账本、观察者、当前代、排他游标与页上限。服务可以在进程存活时对账，不必为了观察迟到的返回重新启动。结果区分已证实、尚不确定、扫描后在其他路径已经终结的数量。满页游标只说明尚可继续查询。每次新一轮检查从空游标开始。部分页面报错时已提交的逐笔结果仍有效。处于写入权交接、暂时无法写入等状态的适配器，也不再仅凭一次空查询就把正在处理的请求写成 `NotApplied`。已有的永久参数错误等隔离分支保留。
+
+新建[普通库目标测试](../../codex-rs/hepta-automation/tests/kernel_operations_destination.rs)检查空页、页大小与目的端不变。Agentd 新增两个案例。旧的计时器写入方在交接后被拒绝，不产生任务，不伪造终态。另一案例在原接收方稍后完成之后，先验证旧代尝试被拒且整行不变，再用当前代在运行中核对回执、推进游标、从第一页重扫。最终有且只有一个本地任务，源终态证据等于目标提交摘要。恢复方法本身没有派发入口。
+
+本次先核对源码目录。一开始比上一版多出测试工具生成的 `target/nextest/local/junit.xml`。按原编译输入报告的规则排除构建目录后，10,560 个文件与预期逐一相符。[新报告](live_inputs.json)保存此轮目标范围。测试时目录摘要为 `3bdf03881e19b746691eeb4b00f986d94bfa0f9f6bcf12c05a68c7b60557fa2f`，限定五份文件格式化后为 `5dba4547862e574bf6260825415e2961067a87964b1bd16aea719390e3578a9b`。Automation 143 项通过、无跳过，Agentd 381 项通过、8 项跳过。执行顺序为两套 `just test --locked -p codex-hepta-… --retries 0 --test-threads 2`，两包 `just fix`，最后 `just fmt`。本次不改变 Operations 包，未重复该包原套件。报告中的二进制目标集合也包含该构建目录早先生成的目标。
+
+普通库现在拥有对账接口。何时调用它仍由宿主决定，未创建定时轮询。Agentd 的完整队列与测试签发器仍限 Unix 测试装配。外部服务的真实写入、永久失联后的业务决定和 CTRL 到操作的因果绑定没有由这批测试验证。
