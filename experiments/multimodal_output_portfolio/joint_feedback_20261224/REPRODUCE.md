@@ -436,3 +436,19 @@ python3 reserve_eval.py
 python3 reserve_live.py "$DEBIT"
 python3 verify_reserve.py
 ~~~
+
+## 19　逐人排除后再估计资本比例
+
+沿用第 18 节的旧表和数据。先锁定所有留一人参数和比例，再对外层重放。只使用公共文件可以运行第一条和最后一条 Python 命令。
+
+~~~bash
+set -e
+umask 077
+python3 test_cross_mix.py
+python3 cross_actor_fit.py
+python3 cross_actor_mix.py
+python3 cross_direction.py
+python3 cross_actor_eval.py
+python3 cross_actor_live.py "$DEBIT"
+python3 verify_cross.py
+~~~
