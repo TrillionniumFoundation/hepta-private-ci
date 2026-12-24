@@ -250,7 +250,10 @@ fn canonical_generation_uses_actual_modelclient_tokenizer_selected_parameters_an
         );
         assert_eq!(intent.binding.thread_id, host_dispatch.thread_id);
         assert_eq!(intent.binding.turn_id, host_dispatch.turn_id);
-        assert_eq!(intent.binding.provider_id, generation.resource.selection.provider_id);
+        assert_eq!(
+            intent.binding.provider_id,
+            generation.resource.selection.provider_id
+        );
         assert_eq!(intent.binding.model, generation.resource.selection.model);
         assert_eq!(
             intent.binding.request_kind,

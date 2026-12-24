@@ -55,13 +55,15 @@ class ManifestAdmissionTests(unittest.TestCase):
         selected.update(changes)
         return OWNER.admit_manifest(self.path, OWNER.digest(raw), **selected)
 
-
     def test_rust_adapter_pins_the_complete_shipped_producer(self):
         import re
 
         rust_path = (
-            PATH.parent.parent / "codex-rs" / "hepta-context-compiler"
-            / "src" / "generation_tokenizer.rs"
+            PATH.parent.parent
+            / "codex-rs"
+            / "hepta-context-compiler"
+            / "src"
+            / "generation_tokenizer.rs"
         )
         selected = re.findall(
             r'const PRODUCER_SHA256:\s*&str\s*=\s*"([0-9a-f]{64})"\s*;',
