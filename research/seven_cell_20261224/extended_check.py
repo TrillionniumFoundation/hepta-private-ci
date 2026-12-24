@@ -101,6 +101,7 @@ def run(compiler,root):
     equals("route_review","route_review",root/"word",root/"lag")
     equals("crossing_edges","crossing_native",root/"word",root/"lag",root/"crossing")
     equals("crossing_review","crossing_review")
+    equals("crossing_diagnose","crossing_diagnose")
     equals("word_verified","niche_word",root/"word")
     equals("bikes_review","bikes_review")
     equals("e96_check","e96_review")
