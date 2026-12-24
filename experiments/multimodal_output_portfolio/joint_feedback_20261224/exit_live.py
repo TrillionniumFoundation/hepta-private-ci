@@ -83,7 +83,7 @@ def execute(model, key, count, receive, due, rule, decision=None):
         forced = np.asarray(due(active.copy(), t))
         require(forced.shape == (length,) and forced.dtype == np.bool_, "deadline signal")
         if decision is not None:
-            quit_now = decision(t, history.copy(), rule)
+            quit_now = decision(t, history.copy(), rule, new, amount, cash)
         else:
             quit_now = POLICY[rule, history << (2-t)] == t if t < 3 else np.ones(length, bool)
         done = forced | quit_now
