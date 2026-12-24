@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.mem.direct-quarter.reference-pins.v1",
+  "compiler": {
+    "bootstrap_bytes": 679927,
+    "bootstrap_sha256": "8aeb7481ff89ac73e4ba9fa6fb276302a967895d9d9528d456c1f541382caf0a",
+    "complete_export_members": 254,
+    "driver_sha256": "09160d19c49d537af90df8f22e9649699e5b40f8bcade96556c4ed5cc62c800d",
+    "known_bootstrap": "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_bootstrap_round3/B3.image.bin",
+    "known_recovery_receipt": "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_bootstrap_round3/RECOVERY_BUILD_RESULT.json",
+    "known_source_root": "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_source",
+    "limits_source_sha256": "e232997b64253b8f8150785b8947f78d91dfe93a0b41537edc54eaeede52a055",
+    "recovery_receipt_sha256": "785f230c6c259db086d93242549bb21e2658496413d4fd770e9995e80e6f1fda",
+    "revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+    "source_manifest": "take exact complete mapping from byte-pinned recovery receipt and verify all 254 files before/after build",
+    "support_document_sha256": "74d0a7e0a109c48b1fddfc5e1e869045ce228e842fca29ac87378f669a933b41",
+    "complete_source_count": 254
+  },
+  "reused_exact_sources": [
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/candidate-v1/source/emitter.py",
+      "bytes": 5017,
+      "sha256": "89b2e91e3121e860cb868a13fd956321bc4b02219a70e030b49b401dbbfd51b4",
+      "role": "text emitter only"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/candidate-v1/source/b3_transport.py",
+      "bytes": 8675,
+      "sha256": "73b030ce921f6357c1300605f097a825f300253ecb8ea50002374b9a5edafa53",
+      "role": "original qualified full-u64 compiler transport; limits only decrease"
+    }
+  ],
+  "derived_build_source": {
+    "path": "/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/candidate-v1/source/build.py",
+    "bytes": 12189,
+    "sha256": "67cbd1f609f64998922bacf9be0284099271db1086408a2851ae866e079dd3b4"
+  },
+  "design": {
+    "path": "/home/alex/work/cell-fcf2-mem-learn-minimal-design-20261223-v1/IMPLEMENTATION_SPEC_V1_ZH.md",
+    "bytes": 15169,
+    "sha256": "963d5158c5fa71a928c5551a4f385efff2b472f7cf8b0f5d2d2ed4f25341beb4"
+  },
+  "old_MEM": {
+    "library_sha256": "22eb4b16ef2102a866361c76cbbbb9d06b936dfb9b3192b4d1d084e3507844b8",
+    "bytes": 33576,
+    "changed": false,
+    "new_calls_in_forward_qualification": 0
+  },
+  "old_trace": {
+    "library_sha256": "160c7044eadcf84925ee2488e5bfd1042c8e76558ddfb5d340e07f60ce1a9668",
+    "bytes": 90984,
+    "changed": false,
+    "prior_application_counts": {
+      "native": 220,
+      "host": 6
+    },
+    "new_calls_in_forward_qualification": 0,
+    "wire": "407ff8af6ec3ae6795ba275be3a70db0fb0a04078ffe0a8683eb03a6ce046aee",
+    "integer_reference": "07ad836f53760b25ae96dd7ebe5d8f116d3916aa9a9eabe03977fe9c65462c70"
+  },
+  "current_source_scope": "new forward and safe adapter candidates only; no repository wiring, render, compiler, native, Rust or formal study execution"
+}
