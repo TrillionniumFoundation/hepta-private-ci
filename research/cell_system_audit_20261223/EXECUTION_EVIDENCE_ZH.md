@@ -1,6 +1,6 @@
-# Hepta 细胞系统第二十版：逐阶段实现与运行原件
+# Hepta 细胞系统第二十三版：逐阶段实现与运行原件
 
-第二十版新增 10.45–10.48，研究基线 3fd371a；MEM owner 产品 daf747f8，HIA 修复 1991b4a / PR #8796。main 最新核对 c85ff8b8。10.1–10.44 保留各自当时状态，不回写旧失败，不把不同作业的计数相加成一次全套成功。
+本版接续新增10.54，研究基线70575e65；MEM产品0709c7d3（core102190b0 + caller），HIA修复1991b4a及诊断9c9603e。main再次核对仍c85ff8b8。10.1–10.53保留各自当时状态；旧失败及缺失原件不补写，不把不同作业的计数相加成一次全套成功。
 
 ## 十、本次实际关闭的缺口与发布
 
@@ -514,3 +514,57 @@ S1唯一V2聚合回放job1a2a85dcbed-d253-1d0ac实际exit0、输出完整持久�
 资格仅AGGREGATE_METADATA_EQUIVALENT_ONLY。原V1导入7模块、仅prefix0比较完成后在首逐phase文件打开失败，exit1记录保留；缺失文件未重建。5处live接线尚未执行，冷owner恢复、逐phase原件可用性及实际提速仍开放。13源原字节与派生结果已推[2494f545](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/2494f5450fedfa4b972a0b6c62e1c06963089322)，见[公开入口](learn_cost_prefix_s1_public_v2/)。原私有控制与执行资料不重公开。
 
 原0344d651的CI run51529838132全部41项已终结：25 success、12 cancelled、3 skipped、1 failure。CI required job159476824124于原UTC2026-12-24T14:02:17Z结束，Require successful applicable dependencies步骤失败。完整日志给出bazel=abandoned、repo-checks=abandoned、sdk/hepta-scoped=cancelled，原门对bazel缺少有效成功状态返回exit1。没有将取消/abandoned重标为测试断言失败或通过；没有重跑/取消该原作业。详细六个Windows持锁target日志此前不可得，继续保留该限制。来源：[原CI运行](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51529838132)。
+
+
+### 10.54 真实 accepted-prefix 的 Core A、Caller B 与独立原件复核
+
+本节关闭一个有限功能缺口：已保留且来源正确的历史接受前缀，经完整父/候选参数解码后，实际调用已构建的 HIA 精确损失核，并由独立检查器重算。Core A 九源推 [102190b01115d828a8b075a479f8a5fe4fd77313](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/102190b01115d828a8b075a479f8a5fe4fd77313)，Caller B 四源推 [0709c7d3d80f1ee1a3a0216b5b5fc2c7a2650089](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/0709c7d3d80f1ee1a3a0216b5b5fc2c7a2650089)，均在 draft PR8795。
+
+#### A：真实 owner 前缀、完整 head 与精确损失 ABI
+
+人工功能改动669增/0删：5新源、4既有源，完整投影11580源。新增opaque accepted-prefix只能由保留owner的真实接受状态构造；完整父/候选head、原target/credit与去重集合进入192B帧，不以摘要或fixture替换实际值。i128 checked算术和有界i64结果沿原数值合同，DENY_ALL及无自动采用保持。
+
+原普通job **1a2a86a5146-d253-1d28f**实际exit0，600通过（Neuron403、Worker197）、1ignored、0retry，UUID c9256841-17a5-489c-9321-c1f9e61facb6；原JUnit126469B/SHA5d6821a77ffc7d14cd4f0c5fa3d1e353f13b15c76d5af44e70cb49b5e3fd0c10。测试后全投影源码无变化。该普通门没有重跑旧21次或14项原生资格。
+
+scoped fix job1a2a874c5e5-d253-1d416实际exit0、零源码改动；fmt job1a2a8784da3-d253-1d494实际exit0，六文件格式调整、20hunk完整静审。最终RESULT16709B/SHA896d87876d1ca3e86ec36011706ca91c580dd9f6e41d6a1eb5afd61447e665ba；完整差分17754B/SHA6d2735ce57a733567b3c194b3b903b5ab1fc19e0ac9d3de6308d7098d8a6c782。没有fix/fmt后重测。收集器首次误寻不存在的child_started原件失败，修正为实际exit.witness后完成；原失败保留，没有由收集器重跑科学程序。
+
+#### B：新增消费者的完整普通门与同次实际 ELF
+
+B为4新源728增/0删，两辅助源保持，未改Cargo/锁。V2准备job1a2a87ac086-d253-1d4fd因重建父commit未保留实际时区及末尾换行表达失败，W尚未建立、科学调用0；改读原commit字节后，V3 job1a2a87cc54d-d253-1d560实际成功，实际父为102190b0，零fetch。原失败与新准备各自留存。
+
+原普通job **1a2a87d17a5-d253-1d56e**实际exit0，197通过、2ignored、9binaries、0retry；UUID4b277378-73e8-410e-ab13-455b01bc18be，编译7m03s，测试132.233s。197为184lib+1finalprocess+4crash+4agentd+4bin；两个ignored分别是旧21链与新prefix，不能计为已自动执行。JUnit44463B/SHA7312505e90c931f6bbc269d752d66266b9d17a39de2d41f135f3d6196ac9e943，完整11584源码测试后无变化。
+
+从该次Cargo实际报告捕获mem_exact_loss_prefix测试ELF：**61952424B/SHA d01cd70a71fb9e3f3f729761f8290c2c3e15109386dca3e86d3843fde626b077**。真实config7514B/SHAb04d33939954a88d21d779a9e3185a431dd34426791c71db72b08760c16c0f64，root GO1309B/SHA0dfa55e121a3233271e8cc2e941420ec5cb345f8fd389c787b45d2c114f606b5；二者绑定实际前置门、ELF和源码，完整写回核对后才执行指定ignored单项。
+
+#### 唯一实际历史前缀调用
+
+原job **1a2a8878262-d253-1d6d9**实际exit0，输出完整持久，无取消/超时/重试。指定mem_exact_loss_one_retained_accepted_prefix仅产生一个BEGIN与一个RETURN，调用区间[1,1]；原21链和14项数值资格均0重跑。
+
+本次读取原read-first-a接受前缀，N=1，明确人工outcome为0，完整parent和candidate其余14字段不变：
+
+| 量 | parent | candidate |
+|---|---:|---:|
+| bias Q24 | 8388608 | 7864320 |
+| m Q24 | 2097152 | 1966080 |
+| 固定前缀损失F | 1/64 | 225/16384 |
+| Q²F | 4398046511104 | 3865470566400 |
+
+实际Q²ΔF=**−532575944704**，ΔF=−31/16384。两个RNE阶段按原候选来源独立检查，未改成一次舍入或把累计和改平均。数值核N≤256；当前owner至少WRITE一次后的use结构上限254，其他容量/预算仍可能更早拒绝，本次只N=1。
+
+RESULT4546B/SHAca1a2c822d86abfb97320f92f0c0bcabf5943d99f4d83011c6ee489c1c6c22c2。原owner前后用量21/21、pending=false、unresolved0；接受前缀前后相同，accepted1/expired0/abandoned0/open0；原Credit anchor65/MEM anchor8及参数当前性检查保持。新进程冷开的是已完成旧owner的字节副本，提供有限历史读取资格；原路径中断后续WRITE/READ、pending恢复及连续macro-step未由本项覆盖。
+
+f0周围wall13185ns、CPU观测0；0表示分辨率边界，不表示免费CPU。child到结果56826832ns、child process209891765ns、parent到终态3174448132ns；外层h started→exit实时3212ms。区间嵌套不相加，parent CPU仍null，最终落盘/退出尾部依外层终态，实时差不冒充完整单调时钟成本。原120s parent/≤30s child绝对期限保持，UNKNOWN只可置真不可清除，旧READ/结算窗口不续期。
+
+fix之前实际完成create-only原件保全：attempt49文件116285B、原owner17文件67496B、原parameter37文件23612B、原h六记录。前后原树字节相同；RETENTION24255B/SHA018422db3cb84f0b536bd2060df5c0bce9bc637facbe02448f35538a0b5861f8。
+
+#### B 最终源码、独立审查和原件检查
+
+scoped fix job1a2a889254a-d253-1d70f exit0：两个文件四处替换，三处ToString方法指针与一处ExitStatus::code。Clippy仍有warning，包含新测试两个固定ID/generation辅助expect及既有库/测试警告。fmt job1a2a88c7853-d253-1d79e exit0，三份Rust变化、Python全文不变，11584源无范围外改动。未在fix/fmt后执行测试或native。
+
+最终RESULT10667B/SHAccd8b0679d25a16770a60f6095cfa51b30497f6e7a6cf4a8438be6ff61d7917b；tested→final完整差分56599B/SHA70db62afd21d24b43a5e853fcf304ef17434826f7e938150a423e20e02c8947c。根及独立审阅均从原tested严格重建12hunk，与final全文相等；39处尾逗号逐上下文复核，16个json!完整词项相同，模块路径/use/闭包及类型邻接均单列。独立报告9236B/SHA8dddab2344d27cf69585c2d937bd2be8a1301063844d611731641ed7f1717f48，结论GO_STATIC_WITH_LIMITS_FINAL_SOURCE_B。测试仍归属原tested/ELF，静审不新增执行资格。
+
+独立检查器源码32105B/SHA756478880ebd31e74b84b389f8713ec30ff5f27eb721346e2c6606a64ff42544，根完整审阅后唯一执行job **1a2a88faa53-d253-1d7fd**实际exit0。完整150输入文件、658059B原件被读取/保全；重算两个RNE、父/候选及目标、192B帧/六缓冲、原BEGIN/RETURN、h终态、owner/parameter不变及原期限。结果 **PASS_ARTIFACT_ONLY**，RESULT1616B/SHA2425d8b7aa174eb3d96fb54b6d2b7b94f7f98060d55131178e567ffcc888efbc；TERM288B/SHA02248bfe6d2212e5af6e19cac94fdbffe3878c358874b2a7dc9b1db12efb8f5c。检查器新增native/Cargo/科学模块导入均0，没有重写journal恢复器。
+
+公开派生结果、13源tested/final映射和两份原源码差分见 [accepted_prefix_public_v1](mem_conditional_credit_v1/accepted_prefix_public_v1/)。这次完成固定人工outcome前缀的功能评价；candidate_adoptions=0、fresh CURRENT=false、独立未来收益=false、NDU=false、RSI=false，完整跨平台CI未通过。旧失败、未完成V4及24未闭合代保持。
+
+具体七谱系方案见 [HIA_SEVEN_LINEAGE_IMPLEMENTATION_PLAN_ZH.md](HIA_SEVEN_LINEAGE_IMPLEMENTATION_PLAN_ZH.md)：PRED定点尺度/一次宽累加舍入已明确，HIA核需实际.hepta/B3 object/ELF/ABI/真实消费者；原固定表示25参数两代研究可在BVLS与live成本修复后独立推进，不等待全部新谱系。完整框架HIA重写、默认部署、真实后续采用和自主多代RSI分别验收。

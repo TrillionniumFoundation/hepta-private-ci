@@ -1,6 +1,6 @@
 # Hepta 细胞系统：当前判断、七谱系路线与验收计划
 
-本报告回答三个核心问题：能否以 cell 为基本单位，如何选择 stem 与分化数量，以及现有框架如何演进。完整源码覆盖、历史失败和数学推导分别见 [AUDIT_ZH.md](AUDIT_ZH.md) 与 [EXECUTION_EVIDENCE_ZH.md](EXECUTION_EVIDENCE_ZH.md)。本报告中的“建议”是设计判断；“已完成”只引用已有实际记录。
+本报告回答三个核心问题：能否以 cell 为基本单位，如何选择 stem 与分化数量，以及现有框架如何演进。完整源码覆盖、历史失败和数学推导分别见 [AUDIT_ZH.md](AUDIT_ZH.md) 与 [EXECUTION_EVIDENCE_ZH.md](EXECUTION_EVIDENCE_ZH.md)。本报告中的“建议”是设计判断；“已完成”只引用已有实际记录。详细HIA实现与实验合同见 [HIA_SEVEN_LINEAGE_IMPLEMENTATION_PLAN_ZH.md](HIA_SEVEN_LINEAGE_IMPLEMENTATION_PLAN_ZH.md)。当前MEM产品已推0709c7d3，core为102190b0；普通门与最终源码静审分别记录。
 
 ## 1. 总体判断
 
@@ -30,7 +30,7 @@
 | 采用与恢复 | pending、原返回、独立评估、选择、下一版本真实读取、失败恢复 |
 | 资源和效果 | wall time、CPU、状态字节、模型调用、允许工具及外部效果 |
 
-内核提出输出和下一状态，现有 owner 负责合法性、持久化与采用。持久 MEM 还需记录原 WRITE 的参数版本，以及未完成 READ/损失/后代依赖。日志中只有一个版本名称，却没有能重建原数值依赖的材料，不足以完成迟到信用。
+内核提出输出、候选状态或参数候选；owner 与既有发布、选择路径分别承担其权限范围内的合法性、持久化和采用。当前 MEM 信用通路可以提交记忆状态并形成有来源的参数候选，但不会自动把参数候选发布为 CURRENT。持久 MEM 还需记录原 WRITE 的参数版本，以及未完成 READ/损失/后代依赖。日志中只有一个版本名称，却没有能重建原数值依赖的材料，不足以完成迟到信用。
 
 ### 2.2 初始四种计算家族
 
@@ -71,7 +71,7 @@ CJ04 已形成真实 Sparse/MEM 状态与原结果读取路径，CJ05 已完成1
 | 谱系与角色 | 已核实的实现基础 | 下一片研发与验收 |
 |---|---|---|
 | **PERC：Representation** | Q24小头、missing mask、版本合同；SequenceReader进入真实owner/Agentd，完整head读取已接线 | encoder输出ABI；冻结表示/私有小头/受控解冻对照；计共享加载、缓存和未来任务收益 |
-| **MEM：MemoryRead及持久核** | CJ04持久状态、因果读集、原head信用；Neuron403、Worker197、真实三核21和新exact-loss14各有独立资格 | 真实accepted prefix消费、同一owner连续macro-step、跨独立进程恢复、迟到信用与依赖退休；记忆保留/干扰/遗忘同预算比较 |
+| **MEM：MemoryRead及持久核** | 持久状态、因果读集与原head信用；三核21、exact-loss14及新N=1前缀消费各有独立资格，150文件复核PASS | 原路径中断后连续macro-step/pending恢复、后续参数采用、迟到信用与依赖退休；新进程冷开已完成副本的历史读取已完成；记忆保留/干扰/遗忘同预算比较 |
 | **PRED：Predictor** | GRU/BPTT、对角SSM；HIA rot2 backward-Euler及temporal consumer | 显式dt、可用时间、多horizon、缺失与延迟标签；与GRU/SSM/冻结核/完整历史强基线比较校准和成本 |
 | **CTRL：Value/Decision/Planner/Router** | joint belief、风险核、有限rollout；h=0/1/2核1531次native，公开H12消费者53 native/40 VM分别验证 | 让真实MEM与动作后果进入预测和控制；完整belief同预算比较；保留高折扣未决及失败成本 |
 | **VERIFY：Evaluator** | live/cold纯转移共用判定；独立数值/owner checker，采用链38和成本31各自资格 | live admission与独立终评保持分工；合法边界/故障同时验；增量成本审核与冷全量审核一致 |
@@ -88,7 +88,7 @@ Communication 是跨谱系功能。原 joint_continual_support.py 构造的七�
 
 | 原研究 | 与本项目直接相关的结果 | 研发落点 |
 |---|---|---|
-| [Continuous cell-type diversification，Nature 2025](https://doi.org/10.1038/s41586-025-09644-1) | 细胞类型具有连续多样性，分类边界不总是离散 | 七职责保持清晰接口；谱系内部以连续 profile 分化，数量通过实验选择 |
+| [Continuous cell-type diversification，Nature 2025](https://doi.org/10.1038/s41586-025-09644-1) | 小鼠视觉皮层发育过程中持续出现更细的细胞类型，具有时间与谱系结构 | 七职责保持清晰接口，允许受约束的后续细化；连续参数 profile 是另行检验的工程假设，数量通过实验选择 |
 | [Vectorized instructive signals，Nature 2026](https://doi.org/10.1038/s41586-026-10190-7) | 局部树突教学信号与神经元的因果贡献相关，干预可破坏学习 | 全局 NDU 加局部 eligibility 与结构化教学信号，不能只广播同一个标量 |
 | [Generalized Latent Equilibrium，Nature Communications 2026](https://doi.org/10.1038/s41467-025-66666-z) | 用特定局部动力学近似跨空间和时间的学习 | 作为 LEARN/PRED 的有条件候选，与完整 BPTT 和简化迹作成本及误差对照 |
 | [BrainTrace，Nature Communications 2026](https://doi.org/10.1038/s41467-026-68453-w) | 特定脉冲网络结构与编译器支持线性内存在线学习 | 先匹配 HIA kernel 的结构假设，逐项核算真实 trace 存储与计算 |
@@ -106,7 +106,7 @@ Communication 是跨谱系功能。原 joint_continual_support.py 构造的七�
 
 考虑 $U_+(\theta)=-\|\theta-a\|^2/2$ 与 $U_-(\theta)=-\|\theta+a\|^2/2$。在 $\theta=0$ 两者给出相同标量值。若只靠这一标量选择同一更新 $v$，两种情形的收益之和为 $-\|v\|^2$，因此无法保证两者都改善。
 
-NDU 可以统一长期目标与资源分配，但每个可塑单元还需因果相关的状态、局部敏感度和教学信号。结构化信用不是更换总目标，而是让总目标能影响正确的参数。
+NDU 可以统一长期目标与资源分配，但每个可塑单元还需因果相关的状态、局部敏感度和教学信号。结构化信用让总目标能影响正确的参数。当前 MEM 信用与 exact-loss 约束的是固定 direct-write profile 和已绑定 outcome 的局部平方代理；同一历史集合上的损失下降不推出全局 NDU、未来任务效用或改进器能力提高。
 
 ### 6.2 完整 eligibility 有真实成本
 
@@ -130,20 +130,22 @@ $$\|x_t\|\le q^t\|x_0\|+(c+L_0M)\frac{1-q^t}{1-q}.$$
 
 固定同一 parent 的 $N$ 个合格 use，平方损失总和的曲率随 $N$ 增长。把每项信用直接求和、保持原步长，不保证下降；原两个 nearest-ties-even 阶段也不能合并。已核实的连续反例与定点反例均保留。
 
-新 HIA 核在指定 Q24 四-LSB 格点上精确计算
+令参数 $k_q,k'_q\in4\mathbb Z$，实际 direct writer 输出为整数 $m_q=k_q/4,\ m'_q=k'_q/4$；$m_q$ 与目标 $y_{i,q}$ 无须是四的倍数。对同一固定 use 集合，定义损失总和 $F=\sum_i((m_q-y_{i,q})/Q)^2$。新 HIA 核精确返回
 
 $$Q^2\Delta F=(m'_q-m_q)\left[N(m'_q+m_q)-2\sum_i y_{i,q}\right].$$
 
-它完成实际 B3 构建、独立机器码检查及 14 次原生数值资格。该核提供同一固定集合上的损失差；必须通过真实 owner 前缀和完整 head decoder 接入，才构成实际历史候选的评价。训练代理改善还需独立未来任务检验。
+它完成实际 B3 构建、独立机器码检查及 14 次原生数值资格。新增Core A将真实owner前缀和完整head decoder接入，Caller B又实际消费一次历史N=1前缀，得到ΔQ48=−532575944704；独立原件检查重算一致。该人工outcome的固定集合损失从1/64降为225/16384，候选采用仍为0。训练代理改善还需独立未来任务检验。
 
 ## 7. 实验结果与成本怎样解读
 
-当前最有价值的结论包括失败与反例：
+当前最有价值的结论包括机制验证、失败与反例：
+
+- 新Core A完整600通过/1 ignored；Caller B完整197通过/2 ignored，另一次真实前缀native及150文件独立原件检查通过。A/B final分别经完整源码差分静审，fix/fmt后未重测；Clippy成功仍有warning。不同阶段测试不相加为一次全仓资格。
 
 - 相同训练信息下补强 Gaussian/Uniform 对照后，早期 belief 优势消失；部分尺度混合增加成本却没有优势。
 - 已有 HCSN 例子为 $81.33\pm1.01\%$，同条件 reservoir 为 $86.17\pm1.22\%$；只能在原实验条件下比较，不能据此宣布新神经元整体优越或无效。
 - A1 人工 bias 修改改善 label1、恶化 label0；它证明参数真实进入消费者，不能充当学习收益。
-- 正式两代 V4 以 exit1 结束：88/112 代闭合，55 REJECT、16 NO_UPDATE、17 FAILED_NO_CANDIDATE、0 ACCEPT，未来 E 未释放。它没有完成预定七方法、八种子、两代研究。
+- 正式两代 V4 以 exit1 结束：88/112 代闭合，55 REJECT、16 NO_UPDATE、17 FAILED_NO_CANDIDATE、0 ACCEPT，未来 E 未释放，其余24代未闭合。它没有完成预定七方法、八种子、两代研究，未闭合阶段不能补成成功或零成本。
 - 增量成本 V2 对原 8,052 条聚合记录完成 94 个边界的全字段比较及 12 组异常检查。原失败和 INCOMPLETE 保持；这证明固定聚合的语义一致，未证明 live 接线或提速。
 - tokenizer 的 14 次真实调用 burst 为 3.258258953 秒，两个宿主校验阶段占 93.5781%。核执行很快并不能抵消频繁启动、加载和字节核对的成本。
 
@@ -169,9 +171,9 @@ $$D_{g,b}=G(I_g,M_b,B)-G(I_0,M_b,B).$$
 
 | 次序 | 具体开发 | 完成出口 |
 |---|---|---|
-| 1 | 精确损失核接真实 retained accepted-prefix、完整 head decoder；父子异常成本一致 | 原始前缀、候选、实际 native 返回与独立整数差值同次一致，原 owner 状态和旧用量不变 |
+| 已完成片段 | 精确损失核接真实 retained accepted-prefix、完整 head decoder；一次N=1实际调用 | 原前缀、候选、native返回与独立整数差值一致；旧owner和参数树未变，0采用；A/B源已推 |
 | 2 | 成本增量审核接入 live fsync 路径，验证冷进入和终态全量检查 | 正常/失败/unknown 与 full auditor 等价；完整实际成本，原期限保持 |
-| 3 | 修复 BVLS 字段接口及真实正式学习阻断，冻结新的两代协议 | 全 56 单元和 112 代都有原终态；独立 E 按原规则释放，所有失败计入比较 |
+| 3 | 修复 BVLS 字段接口及live成本后，另冻原固定表示/25参数两代协议；可与新七谱系接线并行 | 全56单元/112代有原终态；E按原规则释放，所有失败计入比较；不等待新PERC/PRED/ACT |
 | 4 | 在同一 owner 上形成 MEM→PRED→CTRL/ACT→后果→LEARN 连续 macro-step | 新参数被下一代真实 Reader 消费，迟到信用落在原版本，独立进程恢复后不重发 |
 | 5 | 加入受控表示学习、局部规则与组织分化 | 强基线、四臂结构比较、预算匹配及未来任务增益 |
 | 6 | 让改进器本身进入受约束版本谱系 | 自主生成后代改进器，配对比较其改进能力，满足预先定义的可复核条件 |
@@ -185,6 +187,8 @@ $$D_{g,b}=G(I_g,M_b,B)-G(I_0,M_b,B).$$
 - [MEM 参数与消费者 draft PR #8795](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8795)
 - [HIA tokenizer 修复 draft PR #8796](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8796)
 - [HIA tokenizer 分段诊断 draft PR #8797](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8797)
+- [HIA_SEVEN_LINEAGE_IMPLEMENTATION_PLAN_ZH.md](HIA_SEVEN_LINEAGE_IMPLEMENTATION_PLAN_ZH.md)
+- [真实保留前缀与tested/final源映射](mem_conditional_credit_v1/accepted_prefix_public_v1/)
 - [精确损失数值源与派生结果](mem_conditional_credit_v1/exact_loss_public_v1/)
 - [S1 原聚合回放源码与派生结果](learn_cost_prefix_s1_public_v2/)
 - [完整结构审计](AUDIT_ZH.md)与[分阶段执行记录](EXECUTION_EVIDENCE_ZH.md)

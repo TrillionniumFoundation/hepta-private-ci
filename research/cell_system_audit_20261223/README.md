@@ -1,10 +1,10 @@
 # Cell 系统全仓审计与持续实现：2026-12-23
 
-综合架构、七谱系研究、推导与负结果见 [AUDIT_ZH.md](AUDIT_ZH.md)，分阶段记录见 [EXECUTION_EVIDENCE_ZH.md](EXECUTION_EVIDENCE_ZH.md)。第二十二版：MEM 产品 541a00a2 / [PR8795](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8795)，HIA producer 1991b4a / [PR8796](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8796)，分段诊断 9c9603e / [PR8797](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8797)。当前执行状态见审计开头与记录10.49–10.53；下方带版本的快照保留当时状态。
+综合架构、七谱系研究、推导与负结果见 [AUDIT_ZH.md](AUDIT_ZH.md)，分阶段记录见 [EXECUTION_EVIDENCE_ZH.md](EXECUTION_EVIDENCE_ZH.md)。第二十三版：MEM 产品 0709c7d3（core 102190b0 + caller）/ [PR8795](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8795)，HIA producer 1991b4a / [PR8796](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8796)，分段诊断 9c9603e / [PR8797](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8797)。当前执行状态见审计开头与记录10.49–10.54；下方带版本的快照保留当时状态。
 
 全仓结构盘点覆盖初始主线18,174路径，深入审阅七谱系/HIA/owner/学习采用等关键链；没有据此宣称逐行读完5,878个历史heads。原版本关系见 [SOURCE_PUBLICATION.json](SOURCE_PUBLICATION.json)。
 
-核心问题、七谱系进度、最新文献与下一验收顺序见 [CELL_SYSTEM_STATUS_AND_PLAN_ZH.md](CELL_SYSTEM_STATUS_AND_PLAN_ZH.md)。
+核心问题、七谱系进度、最新文献与下一验收顺序见 [CELL_SYSTEM_STATUS_AND_PLAN_ZH.md](CELL_SYSTEM_STATUS_AND_PLAN_ZH.md)。逐谱系的HIA核、状态/范围、真实消费者、可证伪假设、强基线和交付依赖详见 [HIA_SEVEN_LINEAGE_IMPLEMENTATION_PLAN_ZH.md](HIA_SEVEN_LINEAGE_IMPLEMENTATION_PLAN_ZH.md)。
 
 ## 架构与研究判断
 
@@ -14,7 +14,7 @@
 
 ## 当前新增结果
 
-MEM完整197 Worker、真实三核21及最终源静审/fix/fmt已完成，集成推入541a00a2。新[exact-loss HIA](mem_conditional_credit_v1/exact_loss_public_v1/)完成实际B3构建、机器码独立审查和一次14项数值资格：8合法/6零写拒绝，14原RETURN齐全，unknown0。真实owner前缀消费者仍待独立验证。
+MEM完整197 Worker、真实三核21及最终源静审/fix/fmt已完成，集成推入541a00a2。新[exact-loss HIA](mem_conditional_credit_v1/exact_loss_public_v1/)完成实际B3构建、机器码独立审查和一次14项数值资格：8合法/6零写拒绝，14原RETURN齐全，unknown0。新增core普通600与caller普通197分别通过；一次真实保留前缀消费实际返回ΔQ48=−532575944704，原owner21调用不变。独立原件检查已PASS：150完整文件、658059B、0新增native。最终四源已推0709c7d3；fmt后未重测，源映射及原作业见10.54与[accepted-prefix派生结果](mem_conditional_credit_v1/accepted_prefix_public_v1/)。该人工outcome的N=1结果不赋予参数采用权。
 
 [tokenizer分段诊断](hia_tokenizer_diagnostic_public_v1/)完整86测试和5真实互操作通过。14次burst为3.258258953秒，两个宿主校验阶段占93.5781%；累计<1秒、真实生产模型绑定与Memory消费资格仍为false。源级审查确认当前没有可安全取消重复全文校验的不可变对象能力。
 

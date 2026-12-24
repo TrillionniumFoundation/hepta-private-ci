@@ -1,6 +1,6 @@
 # Hepta 细胞系统全仓结构审计、研究判断与 HIA 开发方案
 
-项目始于 2026-12-23（America/New_York）。第二十二版研究基线 2494f545；MEM 产品 541a00a2 / draft PR #8795，HIA producer 修复 1991b4a / draft PR #8796，新增分段诊断 9c9603e / draft PR #8797。main 最近一次完整增量核对为 c85ff8b8。历史源码、作业与实验条件保持各自身份，不追认为最新 head 测试。
+项目始于 2026-12-23（America/New_York）。第二十三版研究基线 70575e65；MEM 产品 0709c7d3（core 102190b0 + caller）/ draft PR #8795，HIA producer 修复 1991b4a / draft PR #8796，新增分段诊断 9c9603e / draft PR #8797。main 最近一次完整增量核对为 c85ff8b8。历史源码、作业与实验条件保持各自身份，不追认为最新 head 测试。
 
 ## 一、结论与推荐路线
 
@@ -10,15 +10,15 @@ Hepta 有建设以 cell 为基本单位的仿生 AI 系统的可行基础。现�
 
 基本设计建议为 **一套共同执行 stem、四种初始内核家族、七个功能谱系、动态实例数量**。共同执行 stem 是合同和生命周期；共享 encoder 是须测量成本与迁移效果的实现选项。七个谱系不要求七份大模型或七个常驻进程。现有框架应围绕状态、内核、日志和实际消费者做针对性重构，保留已经有效的 owner 和恢复基础。
 
-## 当前执行边界（第二十二版）
+## 当前执行边界（第二十三版）
 
 最新 main 的既有完整核对为 `c85ff8b89a7111f5deb37e0c42434ab78dac2026`；对应增量为隐私路径清理，没有源代码变化。下表以各自实际源码与原作业为单位，公开交付不重新公开已撤回的原件。
 
 | 工作 | 实际结果 | 接续边界 |
 |---|---|---|
-| 持久信用 owner 与 Worker 集成 | Neuron 完整 403、Worker 完整 197；21 次真实三核调用全部返回；fix/fmt、完整最终源静审完成，13 个集成源/锁变更已推 541a00a2 | 源码集成和恢复资格已推进；CURRENT 默认采用、跨独立进程冷启动和未来任务收益仍分别验证 |
+| 持久信用 owner 与 Worker 集成 | Neuron 完整 403、Worker 完整 197；21 次真实三核调用全部返回；fix/fmt、完整最终源静审完成，13 个集成源/锁变更已推 541a00a2 | 源码集成和恢复资格已推进；本轮另有新进程冷开旧owner副本读取，原路径中断续行/pending恢复、CURRENT默认采用及未来收益仍分别验证 |
 | 双父版本三核链 | quarter 2、trace 6、MEM 13；未知 0；修订检查器通过原 618 文件 | 两次同进程 drop/reopen、六次 duplicate 新调用为 0；原 checker 的首次失败保留 |
-| MEM 精确损失 HIA | 一次 B3 编译、实际 object/ELF 静审、14 BEGIN/14 RETURN；8 合法、6 零写拒绝；原源完整 | 原生数值域资格已通过，真实保留 owner 前缀的 Rust 消费正在接线；两者不合并记为完成 |
+| MEM 精确损失与真实前缀 | 原数值14保持；新core完整600通过，caller完整197通过/2 ignored；另一次真实历史前缀调用返回，ΔQ48=−532575944704，旧owner用量21保持 | 人工outcome的N=1前缀；独立150文件复核PASS，A/B源推102190b0/0709c7d3；final差分静审、fmt后未重测，不推为未来收益或自动采用 |
 | HIA tokenizer 分段诊断 | 新完整 86 测试、同源新 example、5 真实互操作案例通过；三最终源推 9c9603e / PR8797 | 14 次各自通过原单调用期限；累计 burst 3.258258953 秒，<1 秒诊断 false；真实模型与 Memory 消费资格 false |
 | tokenizer 主要宿主成本 | 两个 host_verify 共 3.049017722 秒，占 burst 93.5781%；它们重读 Python executable、producer、manifest 三项 | Python 25 文件检查在 worker_request 内。现有路径没有不可变内容能力，不能删 hash 或仅用 mtime 缓存 |
 | 正式两代 V4 | 原 exit1；88/112 代闭合：55 REJECT、16 NO_UPDATE、17 FAILED_NO_CANDIDATE、0 ACCEPT；E 未释放 | 不是完整 56 单元/七方法比较，不构成学习收益或 RSI 证据 |
@@ -30,6 +30,8 @@ Hepta 有建设以 cell 为基本单位的仿生 AI 系统的可行基础。现�
 MEM 21 次 native 观测墙钟合计 0.000413298 秒、宿主传输 4.545817537 秒、episode 10.320283085 秒。新 exact-loss 14 次 f0 周围区间合计 0.000453273 秒、原 wrapper 0.495270094 秒、外层 h 1.261 秒。各自区间相互包含；FFI 周围观测不能当作隔离机器码基准，也不能以小核速度推断端到端收益。
 
 正式 V4 的八个 box_lsq 第一代在求解器前遇到 producer/consumer 字段不一致；八个第二代保持 NOT_STARTED。单键静态修正继续严格要求字段存在且为零。另一个 last_row 第二代在原截止后被派发前拒绝；不延长旧预算或释放旧 E 来覆盖失败。见[原失败与宿主成本](learn_a4_b2_failure_repair_v1/FAILURE_AND_HOST_COST_DERIVED_V1_ZH.md)。
+
+七谱系的具体内核、状态、消费者、强对照和逐片验收见 [HIA_SEVEN_LINEAGE_IMPLEMENTATION_PLAN_ZH.md](HIA_SEVEN_LINEAGE_IMPLEMENTATION_PLAN_ZH.md)。[真实前缀派生结果](mem_conditional_credit_v1/accepted_prefix_public_v1/)记录完整源映射与原数值。原固定表示/25参数的两代研究只依赖BVLS字段与live成本修复，可与新的PERC/PRED/ACT接线并行，新的跨谱系评价则依赖连续闭环。
 
 本轮新增结果分别见[MEM 完成源映射](mem_conditional_credit_v1/native_vertical_public_v1/)、[精确损失实际数值资格](mem_conditional_credit_v1/exact_loss_public_v1/)、[tokenizer 分段诊断](hia_tokenizer_diagnostic_public_v1/)。已有[细胞实例研究](cell_instance_ndu_v1/ROOT_REVIEW_AND_RESULTS_ZH.md)保留相关误差、互补能力和成本约束的反例。组织优化仍须接入实际递归 NDU 与独立未来任务。
 
@@ -437,7 +439,7 @@ Core、object、ELF分别固定为e4b9fb…、0d875e…、4f87c0…；ELF为83,6
 
 | 原始研究 | 可借鉴机制 | Hepta 的实验要求 |
 |---|---|---|
-| [Continuous cell-type diversification，Nature 2025](https://doi.org/10.1038/s41586-025-09644-1) | 发育过程中的连续分化与类型形成 | 将谱系内时间常数、稀疏度、学习率和通信profile作为连续变量；七类是软件功能设计，数量由同预算消融选择，不能从生物分类直接推出 |
+| [Continuous cell-type diversification，Nature 2025](https://doi.org/10.1038/s41586-025-09644-1) | 小鼠视觉皮层发育过程中持续出现更细的类型；不等同于连续分类空间 | 将谱系内时间常数、稀疏度、学习率和通信profile作为连续变量；七类是软件功能设计，数量由同预算消融选择，不能从生物分类直接推出 |
 | [Vectorized instructive signals，Nature 2026](https://doi.org/10.1038/s41586-026-10190-7) | 定向树突教学信号 | 比较广播 NDU 标量、正确局部向量、对象／符号／时间打乱；单个广播数值本身不能恢复全部参数方向，仍需局部敏感度、eligibility 或其他方向信息 |
 | [GLE，Nature Communications 2026](https://doi.org/10.1038/s41467-025-66666-z) | 在线近似时序反传 | 与截断 BPTT、简单 eligibility 以同状态／计算预算比较；不把近似误差传播描述为已完全取代梯度训练 |
 | [E/I local errors，2026-12-08 在线发表的接受稿版本](https://doi.org/10.1038/s41467-026-79423-7) | 抑制反馈携带局部误差 | 解析反馈与离线学习反馈分开；计算 controller、噪声、滤波、反馈训练和归一化成本 |
@@ -639,7 +641,7 @@ D_{g,b}=G(I_g,M_b,B)-G(I_0,M_b,B).
 |---|---|---|
 | P0 完整转移与恢复 | live/cold判定、CJ03/CJ04语义、原结果冷回读和因果读集已有功能资格 | 保持原请求身份与未知状态处理；完整原件长期可用和冷恢复仍独立核对 |
 | P1 实际产品消费 | owner→已提交输出→评分→后选择评估、SequenceReader与HIA MEM已接线；MEM产品541a、tokenizer修复1991/诊断9c96已推 | 默认provider、真实生产模型/scorer/Memory消费、精确最新head及完整跨平台CI |
-| P2 连续因果链 | owner403、Worker197、真实双parent三核21、exact-loss14各自通过；fix/fmt与最终源映射完成 | 真实accepted prefix→完整父/候选head→exact-loss同次消费；连续跨谱系与独立进程恢复；保持duplicate零重发 |
+| P2 连续因果链 | 原403/197、双parent三核21、exact-loss14保持；新core600、caller197及真实N=1前缀调用各自完成 | 历史前缀消费已实际返回；连续跨谱系、下一代采用与独立进程恢复继续分别验收；最终复核见10.54 |
 | P3 两代学习 | V4失败，88/112闭合、0 ACCEPT、E0；BVLS单键修正静态完成；S1 V1首文件缺失失败保留，V2原聚合差分资格已通过 | 真实live成本接线后，另冻结修复后的完整56单元/112代及独立E；原失败不改写 |
 | P4 动态结构 | CJ05有界parent→children安装、六组有限分配例通过 | 通用体/固定七谱系/连续profile/受限结构演化四臂同信息同预算比较 |
 | P5 改进器递归增强 | 指标、对照与谱系要求明确，未完成自主多代改进器实验 | 同一target/预算的冻结I0、标准再训练、archive搜索和递归Ig配对比较 |
