@@ -1,5 +1,7 @@
 # Hepta 能否从其他智能体的使用轨迹中持续学习
 
+**[第三轮实测与剩余问题](ROUND3.md)**　新增真实 SDK 离线接入、HIA 分流、命名迁移、分批撤回、48 进程回路及独立贡献复核。
+
 **[第二轮实测与当前采用条件](ROUND2.md)**　新增助手端可见性复算、可撤回的宿主回调、零售闭环、隐私与并发实验、直接编辑和 Chain 故障恢复。以下保留第一轮基线。涉及助手端效果时，请以第二轮的较窄视角为准。
 
 2026-12-24 · [两仓审计](AUDIT.md) · [复现与材料核对](REPRODUCE.md) · [Chain 复算](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/b14c7bec6f36fa0cbbd248134f8f9319bfc27d2d/qualification/trajectory-useful-learning/CELL_PANEL.md) · [贡献归属](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/b14c7bec6f36fa0cbbd248134f8f9319bfc27d2d/formal/pon-nakamoto-v1/ADOPTED_ATTRIBUTION.md)
