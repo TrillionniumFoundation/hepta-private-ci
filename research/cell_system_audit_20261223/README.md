@@ -1,6 +1,6 @@
 # Cell 系统全仓审计与持续实现：2026-12-23
 
-综合架构、七谱系进展、条件性推导、负结果和逐阶段证据见 [AUDIT_ZH.md](AUDIT_ZH.md)。第九版前研究证据已推至aec548ba，产品候选至ae3eabde；main最近核对为8ff72549。代码位于[PR #8792](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8792)，研究与原件位于[PR #8781](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8781)。候选不等于main默认启用。
+综合架构、七谱系进展、条件性推导、负结果和逐阶段证据见 [AUDIT_ZH.md](AUDIT_ZH.md)。第十版前研究证据已推至2adbd26e，产品候选至ae3eabde；main最近核对为8ff72549。代码位于[PR #8792](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8792)，研究与原件位于[PR #8781](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8781)。候选不等于main默认启用。
 
 全仓结构盘点覆盖初始主线18,174路径，深入审阅七谱系/HIA/owner/学习采用等关键链；没有据此宣称逐行读完5,878个历史heads。原版本关系见 [SOURCE_PUBLICATION.json](SOURCE_PUBLICATION.json)。
 
@@ -14,28 +14,31 @@
 
 | 入口 | 实际证据 | 接续范围 |
 |---|---|---|
-| [composite_readset_v1](composite_readset_v1/)、[composite_currentness_v1](composite_currentness_v1/) | 原Sparse/MEM提交、完整读集与评分当前性、native与冷恢复 | 连续CJ04两次取消，只有原Neuron5通过，Worker/full/native未完成 |
+| [composite_readset_v1](composite_readset_v1/)、[composite_currentness_v1](composite_currentness_v1/) | 原Sparse/MEM提交、完整读集与评分当前性、native与冷恢复 | 连续CJ04的12定向已分段通过；full三次取消后在原截止内续跑，native未执行 |
 | [moment_horizon_hia_consumer_v1](moment_horizon_hia_consumer_v1/) | 53 f0、40 VM与公开lease边界 | 默认生产部署另验 |
 | [cj05_split_install_v3](cj05_split_install_v3/) | 10→5+5安装，13定向、386全套 | 定向为子集；默认采用和结构收益未完成 |
 | [r1_parameter_reader_v5](r1_parameter_reader_v5/) | CURRENT三manifest、完整head、原owner核对；386/310两片全套 | 两代真实学习与未来E |
 | [learn_a1_reader555b_v1](learn_a1_reader555b_v1/) | 106 native、52 Reader；1,285成员原件 | 人工bias改善label1、恶化label0，不是正式学习收益 |
 | [learn_a2_history_v6_v8](learn_a2_history_v6_v8/)、[learn_a2_v9](learn_a2_v9/) | 旧失败保留；V9实际30案例/133 Reader通过，恢复与fmt完成，18最终源码/1504原件已发布 | 已资格二进制绑定tested源码；格式化后无重建重测 |
-| [learn_baselines_v2](learn_baselines_v2/)、[learn_cost_ledger_v1](learn_cost_ledger_v1/)、[learn_chain_ledger_v1](learn_chain_ledger_v1/) | 基线34、成本31、采用链38各自通过 | A4全流程有限资格与56单元协调 |
+| [learn_baselines_v2](learn_baselines_v2/)、[learn_cost_ledger_v1](learn_cost_ledger_v1/)、[learn_chain_ledger_v1](learn_chain_ledger_v1/) | 基线34、成本31、采用链38各自通过 | A4原20项及新增2项人工边界通过；56真实单元未执行 |
 | [learn_har_official_preparation_v2](learn_har_official_preparation_v2/) | 官方ZIP61,005,872B，原curator一次成功，1,243去重窗口 | 原ZIP及21文件保留ROG，0模型评价 |
 | [learn_r1_design_v1/theory_addendum_v1](learn_r1_design_v1/theory_addendum_v1/) | 强凸目标、BVLS、浮点/定点误差、精确梯度差距界 | 数学界尚未伪报为正式HAR测量 |
 | [windows_writer_handle_v7](windows_writer_handle_v7/) | 47定向、另792全套/3跳过，10 test-only文件 | 原OS33与观察器失败保留 |
 | [v8_default_sandbox_v1](v8_default_sandbox_v1/)、[v8_smoke_feature_v1](v8_smoke_feature_v1/) | 默认sandbox与显式feature选择；release/sandbox各6项原测试+fix/fmt | 不等于原生V8/Bazel源构建通过 |
 | [ci_v8_d4_originals_v1](ci_v8_d4_originals_v1/)、[ci_v8_ae_originals_v1](ci_v8_ae_originals_v1/) | d4和ae各八项本次完整日志，均远程能力查询UNAVAILABLE/exit37 | ae的Cargo smoke未达到；不猜远端根因 |
 | [credit_version_v1](credit_version_v1/) | 独立版本/共同祖先信用与退役界，256轨迹和1024界检查；独立静态理论审阅 | 未来持续可塑合同；未改A4或声称任务收益 |
+| [learn_a4_boundary20_v4](learn_a4_boundary20_v4/)、[learn_a4_gross2_v1](learn_a4_gross2_v1/) | 原20项及2项人工边界均完整退出0，原件齐全 | 不等于真实HAR或整个监督器资格 |
+| [learn_a4_cost_scope_v1](learn_a4_cost_scope_v1/) | 原46份计时来源与A2范围、显式B1决定、最新云约束 | 历史完整成本未知保留，新口径源待审 |
+| [credit_memory_v1](credit_memory_v1/) | 版本尾界、保留数和七谱系存储/时间条件，0新增数值运行 | 信用库实现及统一收缩条件尚待实际支持 |
 
 A2 V9只修研究driver的Tokio MultiThread配置，1 worker/1 blocking thread；原30案例完成133 Reader、207 Cell帧/207 witness帧，19项拒绝均0模型开始。原编译392.507515240秒，资格45.850388337秒，官方数据/训练/native均0。旧失败不被新通过覆盖。scoped fix范围外两文件恢复后最终fmt完成；18份最终源码位于learn_a2_v9/final-source/，资格二进制仍对应原tested字节。
 
-A4已有实际Reader/native输出→不可变head→固定完整轨迹的静态绑定；七臂协调与有限资格尚未完成。实测h cgroup包含supervisor+controller，正在绑定原job身份并计整个cgroup成本；projection异常须保留原reservation和热/冷阻断，最终收尾亦须计量。
+A4已绑定实际Reader/native输出、不可变head和固定完整轨迹。20项原人工边界与2项gross资格分别实际通过，0正式数据模型调用。h身份按实际supervisor/controller绑定并计整个cgroup；原reservation、共享费用、失败前缀与非静止尾部均有原件。
 
 ## 正式学习与RSI出口
 
 七方法×八seed×两代，固定49参数head中的24个Q/K，更新25个VL/bias。T1/T2/G2/V1/V2/E为256/256/256/135/151/445；G2重用训练窗口，1,243去重窗口仍有受试者相关性。normalizer仅用T1。E已由curator准备，未被学习器评价。
 
-每代一个候选，严格Brier改善及BA约束决定采用；下一代读取实际采用的完整参数。56单元共112个代际闭合后唯一释放E，实际评价初始和两代采用物。未知调用保持区间；1200秒活动预算覆盖两代及终评，含输入、checker、失败和留存，共享科学成本固定按1/56分摊，工程准备另列。
+每代一个候选，严格Brier改善及BA约束决定采用；下一代读取实际采用的完整参数。56单元共112个代际闭合后唯一释放E，实际评价初始和两代采用物。未知调用保持区间；1200秒活动预算覆盖两代及终评，含输入、checker、失败和留存，共享科学成本固定按1/56分摊。原部分历史科学准备缺完整单调计时；已显式选择B1资产条件前瞻成本，新controller实际setup至科学留存全计，历史UNKNOWN保留，不能继承原raw-to-result总成本结论。
 
 同信息实验中早期优势反转、复杂belief未普遍改善控制、高折扣仍未决、离散trace存在盲点等原结果均保留。RSI要额外比较系统实际产生的改进器I_g，在相同target/数据/完整预算下能否超过冻结I0、标准再训练与强archive/search。本次外部审计补丁不登记为Hepta自主RSI。
