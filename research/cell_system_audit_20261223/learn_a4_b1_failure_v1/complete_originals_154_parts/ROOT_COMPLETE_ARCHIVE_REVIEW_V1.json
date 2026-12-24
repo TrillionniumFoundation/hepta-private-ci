@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.research.b1-root-complete-archive-publication.v1",
+  "status": "ALL_154_ORIGINAL_PARTS_MATCH_ACTUAL_BLOB_RESPONSES",
+  "archive": {
+    "bytes": 73493203,
+    "path": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b1-failure-delivery-20261223-v1/ORIGINALS.tar.gz",
+    "sha256": "2a97c4f71d55ad9c223c85ae99118cb4bdb0a5a1fafebaedce8c77ab4e3ad030"
+  },
+  "parts": 154,
+  "part_bytes": 480000,
+  "last_part_bytes": 53203,
+  "exact_contiguous_total_bytes": 73493203,
+  "original_manifests_unchanged": true,
+  "original_batch_files_read": 17,
+  "root_matched_fields": [
+    "name",
+    "original_path",
+    "bytes",
+    "offset",
+    "sha256",
+    "expected_git_blob_oid",
+    "actual_git_blob_oid",
+    "actual_connector_response_sha"
+  ],
+  "missing": [],
+  "duplicate_parts": [],
+  "scientific_workload_repeated": 0,
+  "new_compiler_or_Reader_or_native": 0,
+  "original_B1_status": "FAILED_128MiB_RETENTION_LIMIT",
+  "learner_E_released": false,
+  "original_counts": {
+    "native": 1921,
+    "Reader": 4517
+  },
+  "scope": "Exact immutable original-byte publication. It neither completes the failed study nor re-estimates original scientific outcomes. Full payload reconstruction is available from ordered parts; this root step verifies original frozen manifests and all retained actual connector responses.",
+  "historical_transport_events_preserved": [
+    {
+      "part": 33,
+      "first_result": "UNKNOWN",
+      "original_object_lookup": "404",
+      "subsequent_confirmed_batch": "BATCH_0033_0041.json",
+      "history_preserved": true
+    },
+    {
+      "part": 68,
+      "first_result": "read-only source transfer failure before blob creation",
+      "subsequent_confirmed_batch": "BATCH_0068_0072.json",
+      "history_preserved": true
+    },
+    {
+      "parts": [
+        139,
+        140,
+        141
+      ],
+      "first_result": "read-only SSH channel refusal",
+      "subsequent_read_mode": "maximum two concurrent reads",
+      "confirmed_batch": "BATCH_0128_0154.json",
+      "history_preserved": true
+    }
+  ]
+}
