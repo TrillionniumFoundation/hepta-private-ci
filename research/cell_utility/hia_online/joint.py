@@ -92,12 +92,14 @@ def suite(groups):
 
 
 def native_joint(chain,toolchain,compiler,groups):
+    return run_native(chain,toolchain,compiler,groups,(HERE/"joint.hepta").read_bytes(),suite(groups))
+
+
+def run_native(chain,toolchain,compiler,groups,source,tests):
     sys.path.insert(0,str(chain/"qualification/trajectory-useful-learning"))
     import hia_residual_probe as loader
     import hia_full_residual_probe as probe
     _,cc,meta = loader.pinned_source(chain,toolchain.resolve(),compiler)
-    source = (HERE/"joint.hepta").read_bytes()
-    tests = suite(groups)
     with tempfile.TemporaryDirectory() as d:
         tick = time.perf_counter_ns()
         lib,build = loader.build_kernel(source,cc,Path(d))
