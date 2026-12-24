@@ -15,7 +15,17 @@
 | [工具调用](https://github.com/openai/openai-agents-python/blob/bc66eb31a815c818e1b5c22a712114dfd0e725a2/src/agents/items.py#L385-L418) | tool_called 配 tool_call_item，原生项为 completed 的 function_call，工具名与本地登记的完整名称及工具解析名一致 |
 | [工具返回](https://github.com/openai/openai-agents-python/blob/bc66eb31a815c818e1b5c22a712114dfd0e725a2/src/agents/items.py#L936-L941) | tool_output 配 tool_call_output_item，function_call_output 的 call_id 必须对应当前轮尚未消费的一个调用 |
 
-不支持转交、原始增量、工具搜索、推理轨迹、命名空间或嵌套调用、审批中断后拼接、一轮混合消息与工具。宿主不能可靠辨认轮次、可见集或工具来源时，应放弃这一段。源检查没有验证 SDK 的实际发射次序或包运行。此环境没有安装该 SDK 及依赖，因此可选真实类型测试跳过。公开回放使用项目形状相同的结构替身，模拟助手动作视为已完成的历史项目。未将原始模拟事件声称为 SDK 流。
+不支持转交、原始增量、工具搜索、推理轨迹、命名空间或嵌套调用、审批中断后拼接、一轮混合消息与工具。宿主不能可靠辨认轮次、可见集或工具来源时，应放弃这一段。源检查没有验证 SDK 的实际发射次序或包运行。本地离线工作区未安装该包，真实类型与 Runner 已在下述独立环境运行。公开回放使用项目形状相同的结构替身，模拟助手动作视为已完成的历史项目。未将原始模拟事件声称为 SDK 流。
+
+## 已运行的真实 SDK 路径
+
+[GitHub Actions 运行记录](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51604111769/job/159499841967)在提交 ea1c681e45c737977d3edafbe1cd279eacfbc163 上完成了三个测试。使用 [Python 3.12 环境](../../../../.github/workflows/cell-utility-agent-adapter.yml)，固定 openai-agents 0.28.0 与 NumPy 2.3.5。安装依赖时使用网络。测试关闭 SDK 追踪、清空环境凭证，使用脚本模型，拦截常见的网络操作。没有请求在线推理。
+
+1. [类型核对](test_adapter.py)构造真实的 SDK 项目。
+2. [Runner 测试](test_offline_runner.py)用 run_streamed 接收一次函数调用、一次返回和一条答复。SDK 调用一个只返回固定字符串的本机函数。投影端学习一次，再用只读授权返回查询和回复两步建议，版本不变。撤回后统计归零，两项许可均失效。
+3. 同一 Runner 完成脚本，但省略调用的完成状态时，适配器拒绝整条轨迹。接收记录和训练统计量均为空。
+
+该例的宿主明确知道两轮边界，并在流结束后验收项目。它验证了这条实际 SDK 事件路径。多轮实时分组、并行输出、中途审批以及其他版本仍待各自验证。
 
 ## 使用方法
 
@@ -92,7 +102,14 @@ accepted_calls 是宿主提供的无参函数，返回一次已确认模型输�
 
 ## 复算
 
-在 research/cell_utility 准备[原档案和试验目录](../README.md)。AGENTS_SDK_TREE 是指定上游提交的独立只读检出，仅需 pyproject.toml、src/agents/stream_events.py 和 src/agents/items.py。可选的类型测试只在已安装指定包且显式设置 TEST_LOCAL_AGENT_TYPES=1 时运行。该测试只构造类型，不创建 Runner。
+在 research/cell_utility 准备[原档案和试验目录](../README.md)。AGENTS_SDK_TREE 是指定上游提交的独立只读检出，仅需 pyproject.toml、src/agents/stream_events.py 和 src/agents/items.py。可选的类型测试只在已安装指定包且显式设置 TEST_LOCAL_AGENT_TYPES=1 时运行。要复算上述三个测试，请在隔离的已安装环境中按工作流运行以下命令。
+
+```bash
+TEST_LOCAL_AGENT_TYPES=1 OPENAI_AGENTS_DISABLE_TRACING=1 python3 -B -m unittest -v \
+  host.adapter.test_adapter.AdapterTests.test_installed_sdk_types host.adapter.test_offline_runner
+```
+
+原始静态检查和大规模归档重放仍可独立执行。
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
