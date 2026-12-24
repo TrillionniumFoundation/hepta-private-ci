@@ -10,6 +10,14 @@ use codex_hepta_intuition::canonical_candidate_identity_digest_v2;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
+#[path = "intelligence_forecast_checkpoint.rs"]
+mod checkpoint;
+#[path = "intelligence_forecast_owner.rs"]
+mod owner;
+pub use owner::AgentdForecastBindingV1;
+pub use owner::AgentdForecastOwnerV1;
+pub use owner::AgentdForecastStorageErrorV1;
+
 const UNIT: u64 = 1 << 22;
 const SCALE: u64 = 1 << 52;
 
@@ -28,6 +36,15 @@ use AgentdForecastErrorV1 as Error;
 pub enum AgentdForecastOutcomeV1 {
     Negative,
     Positive,
+}
+
+impl AgentdForecastOutcomeV1 {
+    fn target(self) -> u64 {
+        match self {
+            Self::Negative => 0,
+            Self::Positive => UNIT,
+        }
+    }
 }
 
 /// A reference model for verifying the native integer readout and update.
@@ -117,7 +134,7 @@ pub struct AgentdForecastHistoryV1 {
     negative: StableId,
     head: Digest32,
     prior: Option<(Digest32, u64, AgentdForecastFeedbackV1)>,
-    pending: Option<AgentdSparseMemForecastV1>,
+    pending: Option<(AgentdSparseMemForecastV1, Digest32)>,
     loss: [u64; 9],
 }
 
@@ -126,18 +143,34 @@ impl AgentdForecastHistoryV1 {
         if positive == negative {
             return Err(Error::Domain);
         }
-        let mut b = b"hepta.agentd.sparse-mem.binary.v1\0".to_vec();
-        for id in [&positive, &negative] {
-            b.extend_from_slice(Digest32::of_bytes(id.as_str().as_bytes()).as_array());
-        }
+        let head = Self::pair_digest(&positive, &negative);
         Ok(Self {
             positive,
             negative,
-            head: Digest32::of_bytes(&b),
+            head,
             prior: None,
             pending: None,
             loss: [0; 9],
         })
+    }
+
+    fn pair_digest(positive: &StableId, negative: &StableId) -> Digest32 {
+        let mut b = b"hepta.agentd.sparse-mem.binary.v1\0".to_vec();
+        for id in [positive, negative] {
+            b.extend_from_slice(Digest32::of_bytes(id.as_str().as_bytes()).as_array());
+        }
+        Digest32::of_bytes(&b)
+    }
+
+    fn feedback_head(feedback: AgentdForecastFeedbackV1, loss: [u64; 9]) -> Digest32 {
+        let mut b = b"hepta.agentd.sparse-mem.feedback.v1\0".to_vec();
+        b.extend_from_slice(feedback.prediction_digest.as_array());
+        b.extend_from_slice(feedback.evidence_digest.as_array());
+        b.extend_from_slice(&feedback.outcome.target().to_be_bytes());
+        for v in loss {
+            b.extend_from_slice(&v.to_be_bytes());
+        }
+        Digest32::of_bytes(&b)
     }
 
     pub fn head(&self) -> Digest32 {
@@ -145,7 +178,12 @@ impl AgentdForecastHistoryV1 {
     }
 
     pub fn pending(&self) -> Option<AgentdSparseMemForecastV1> {
-        self.pending
+        self.pending.map(|v| v.0)
+    }
+
+    /// Evaluation receipt selected when the outstanding prediction was recorded.
+    pub fn pending_receipt(&self) -> Option<Digest32> {
+        self.pending.map(|v| v.1)
     }
 
     /// Read only the immutable witness in the existing scorer callback. This
@@ -256,7 +294,7 @@ impl AgentdForecastHistoryV1 {
         if proposal.parent != self.head {
             return Err(Error::Stale);
         }
-        if self.pending.is_some_and(|p| p != proposal) {
+        if self.pending().is_some_and(|p| p != proposal) {
             return Err(Error::Pending);
         }
         let policy = prepared.policy();
@@ -287,7 +325,11 @@ impl AgentdForecastHistoryV1 {
                 return Err(Error::Binding);
             }
         }
-        self.pending = Some(proposal);
+        let receipt = ready.envelope.evaluation_receipt_digest;
+        if self.pending_receipt().is_some_and(|old| old != receipt) {
+            return Err(Error::Binding);
+        }
+        self.pending = Some((proposal, receipt));
         Ok(())
     }
 
@@ -311,26 +353,18 @@ impl AgentdForecastHistoryV1 {
                 return Err(Error::Binding);
             }
         }
-        let pending = self.pending.ok_or(Error::Stale)?;
+        let pending = self.pending().ok_or(Error::Stale)?;
         if pending.identity_digest() != feedback.prediction_digest {
             return Err(Error::Binding);
         }
-        let target = match feedback.outcome {
-            AgentdForecastOutcomeV1::Negative => 0,
-            AgentdForecastOutcomeV1::Positive => UNIT,
-        };
+        let target = feedback.outcome.target();
         let updated = kernel.update_q44(self.loss, pending.scores, feedback.outcome)?;
-        let mut b = b"hepta.agentd.sparse-mem.feedback.v1\0".to_vec();
-        b.extend_from_slice(feedback.prediction_digest.as_array());
-        b.extend_from_slice(feedback.evidence_digest.as_array());
-        b.extend_from_slice(&target.to_be_bytes());
         for ((old, p), value) in self.loss.into_iter().zip(pending.scores).zip(updated) {
             if value != (15 * old + 8) / 16 + p.abs_diff(target).pow(2) {
                 return Err(Error::Numerical);
             }
-            b.extend_from_slice(&value.to_be_bytes());
         }
-        self.head = Digest32::of_bytes(&b);
+        self.head = Self::feedback_head(feedback, updated);
         self.loss = updated;
         self.pending = None;
         self.prior = Some((pending.lineage, pending.anchor, feedback));

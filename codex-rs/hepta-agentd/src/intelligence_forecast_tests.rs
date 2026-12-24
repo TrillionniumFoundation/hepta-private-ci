@@ -8,6 +8,9 @@ use crate::AgentdForecastOutcomeV1 as Outcome;
 use crate::AgentdSparseMemForecastV1 as Forecast;
 use std::path::PathBuf;
 
+#[path = "intelligence_forecast_owner_tests.rs"]
+mod disk;
+
 const U: u64 = 1 << 22;
 
 #[derive(Default)]
@@ -94,6 +97,58 @@ fn new_history() -> SharedHistory {
     Arc::new(Mutex::new(
         History::new(id("action.read"), id("action.read.alternate")).expect("pair"),
     ))
+}
+
+fn recover(bytes: &[u8], expected: Digest32) -> Result<History, Error> {
+    History::from_checkpoint(
+        id("action.read"),
+        id("action.read.alternate"),
+        expected,
+        bytes,
+    )
+}
+
+fn roundtrip(history: &mut History, lab: Option<&Path>, label: &str) -> String {
+    let bytes = history.checkpoint_bytes();
+    let pin = Digest32::of_bytes(&bytes);
+    let restored = recover(&bytes, pin).expect("recover complete history");
+    assert_eq!(&restored, history);
+    assert_eq!(restored.checkpoint_bytes(), bytes);
+    assert!(
+        History::from_checkpoint(id("action.read.alternate"), id("action.read"), pin, &bytes)
+            .is_err()
+    );
+    for n in 0..bytes.len() {
+        assert!(recover(&bytes[..n], Digest32::of_bytes(&bytes[..n])).is_err());
+    }
+    let mut trailing = bytes.clone();
+    trailing.push(0);
+    assert!(recover(&trailing, Digest32::of_bytes(&trailing)).is_err());
+    if let Some(dir) = lab {
+        use std::io::Write;
+        let mut f =
+            std::fs::File::create_new(dir.join(format!("{label}.bin"))).expect("unused path");
+        f.write_all(&bytes).expect("write checkpoint");
+        f.sync_all().expect("durable file");
+    }
+    *history = restored;
+    pin.to_string()
+}
+
+#[test]
+fn forecast_checkpoint_is_bounded_and_pair_specific() {
+    let h = new_history();
+    let mut h = h.lock().expect("history");
+    let _ = roundtrip(&mut h, None, "unused");
+    let bytes = h.checkpoint_bytes();
+    for i in [0, 8, 40, 72, 144, 145] {
+        let mut wrong = bytes.clone();
+        wrong[i] ^= 2;
+        assert!(recover(&wrong, Digest32::of_bytes(&wrong)).is_err());
+    }
+    let mut oversized = bytes;
+    oversized.resize(1024, 0);
+    assert!(recover(&oversized, Digest32::of_bytes(&oversized)).is_err());
 }
 
 struct Forecaster {
@@ -201,6 +256,13 @@ async fn exercise(
     port: &mut impl CellMemNativePortV1,
     kernel: Arithmetic,
 ) -> serde_json::Value {
+    let lab = kernel
+        .bridge
+        .as_deref()
+        .and_then(Path::parent)
+        .map(Path::to_path_buf);
+    let lab = lab.as_deref();
+    let mut checkpoints = Vec::new();
     let kernel = Arc::new(Mutex::new(kernel));
     let history = new_history();
     let (source, first) = produce(
@@ -212,6 +274,9 @@ async fn exercise(
     );
     let (run, proposal) = forecast(path, &source, &first, &history, &kernel).await;
     let initial = check_choice(&run, "action.read");
+    let scratch = tempfile::tempdir().expect("forecast root");
+    let folder = lab.unwrap_or_else(|| scratch.path());
+    let objective = source.objective;
     let a = proposal.expect("first preview");
     let negative = Feedback {
         prediction_digest: a.identity_digest(),
@@ -222,7 +287,20 @@ async fn exercise(
         let mut h = history.lock().expect("history");
         assert_eq!(h.pending(), None);
         assert_eq!(h.settle(negative, &mut Invalid), Err(Error::Stale));
-        h.record(a, initial).expect("record");
+        let old = h.checkpoint_bytes();
+        let original = h.head();
+        disk::first(folder, objective, a, initial);
+        *h = disk::history(folder, objective, /*sequence*/ 2);
+        assert_eq!(h.head(), original);
+        checkpoints.push(roundtrip(&mut h, lab, "waiting-a"));
+        assert!(recover(&old, Digest32::of_bytes(&h.checkpoint_bytes())).is_err());
+        let mut bad = h.checkpoint_bytes();
+        let n = bad.len();
+        bad[n - 8..].copy_from_slice(&(U + 1).to_be_bytes());
+        assert_eq!(
+            recover(&bad, Digest32::of_bytes(&bad)),
+            Err(Error::Numerical)
+        );
         h.record(a, initial).expect("same preparation");
         let before = h.head();
         let wrong = Feedback {
@@ -275,9 +353,16 @@ async fn exercise(
         let mut h = history.lock().expect("history");
         assert_eq!(h.record(a, control_policy), Err(Error::Binding));
         let mut k = kernel.lock().expect("kernel");
-        let head = h
+        let mut owner = disk::open(folder, objective);
+        assert_eq!(owner.history().expect("pending"), &*h);
+        let ack = owner
             .settle(negative, &mut *k)
             .expect("late, original feedback");
+        assert_eq!(owner.settle(negative, &mut Invalid), Ok(ack));
+        drop(owner);
+        *h = disk::history(folder, objective, /*sequence*/ 3);
+        let head = h.head();
+        checkpoints.push(roundtrip(&mut h, lab, "after-a"));
         assert_eq!(h.settle(negative, &mut Invalid), Ok(head));
         assert_eq!(
             h.settle(
@@ -301,7 +386,9 @@ async fn exercise(
     let end = {
         let mut h = history.lock().expect("history");
         assert_eq!(h.record(c, control_policy), Err(Error::Binding));
-        h.record(c, actual).expect("updated record");
+        disk::second(folder, objective, c, actual, negative);
+        *h = disk::history(folder, objective, /*sequence*/ 4);
+        checkpoints.push(roundtrip(&mut h, lab, "waiting-c"));
         assert_eq!(h.settle(negative, &mut Invalid), Ok(head));
         assert_eq!(h.pending(), Some(c));
         let positive = Feedback {
@@ -310,12 +397,23 @@ async fn exercise(
             outcome: Outcome::Positive,
         };
         let mut k = kernel.lock().expect("kernel");
-        h.settle(positive, &mut *k).expect("second feedback")
+        let mut owner = disk::open(folder, objective);
+        assert_eq!(owner.history().expect("pending"), &*h);
+        let ack = owner.settle(positive, &mut *k).expect("second feedback");
+        assert_eq!(owner.settle(positive, &mut Invalid), Ok(ack));
+        drop(owner);
+        *h = disk::history(folder, objective, /*sequence*/ 5);
+        let settled = h.head();
+        checkpoints.push(roundtrip(&mut h, lab, "after-c"));
+        assert_eq!(h.settle(positive, &mut Invalid), Ok(settled));
+        settled
     };
     let (duplicate, none) = forecast(path, &source, &advance, &history, &kernel).await;
     assert!(duplicate.result.is_err() && duplicate.observed.is_empty() && none.is_none());
     assert_eq!(kernel.lock().expect("kernel").calls, 5);
     serde_json::json!({
+        "owner_objective":objective.to_string(),
+        "checkpoints":checkpoints,
         "anchors":[first.shared_frame_anchor.sequence,advance.shared_frame_anchor.sequence],
         "predictions":([a,b,c].map(|p|p.identity_digest().to_string())),
         "models":([a,b,c].map(|p|p.model_digest().to_string())),
@@ -384,3 +482,7 @@ mod qualification {
         file.sync_all().expect("sync");
     }
 }
+
+#[cfg(target_os = "linux")]
+#[path = "intelligence_forecast_cold_tests.rs"]
+mod cold;
