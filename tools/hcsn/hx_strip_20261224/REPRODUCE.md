@@ -20,14 +20,15 @@ python3 review.py
 python3 check_program.py
 python3 check_holdout.py
 python3 check_dictionary.py
+python3 check_products.py
+python3 check_quantized.py
 ```
 
-以上五项只需 Python 标准库和仓内存档。首个汇总使用首批基线，`review.py` 同时核对更新的主树与跨分支清单。以下步骤另需本节的数值依赖。在本目录运行，不需要下载原始媒体或申请云资源。各 `check_*.py` 直接执行时须启用 Python 断言。云端结果的检查包括未格式化产物摘要、当时的任务源码摘要和训练记录交叉比较，不能替代重新训练。
+以上七项只需 Python 标准库和仓内存档。首个汇总使用首批基线，`review.py` 同时核对更新的主树与跨分支清单。以下步骤另需本节的数值依赖。在本目录运行，不需要下载原始媒体或申请云资源。各 `check_*.py` 直接执行时须启用 Python 断言。云端结果的检查包括未格式化产物摘要、当时的任务源码摘要和训练记录交叉比较，不能替代重新训练。
 
 ```bash
 export PYTHONPATH="$PWD:$PWD/..:${PYTHONPATH:-}"
 python check_dynamics.py
-python check_products.py
 python check_cuda.py
 python check_adjoint.py
 python check_mnist.py
@@ -48,6 +49,12 @@ python check_writer.py
 python orientation.py --review
 python check_choice.py
 python check_selection.py
+python check_moment_editor.py
+python check_retention.py
+python check_precision.py
+python check_incremental.py
+python check_rehearsal.py
+python check_quadratic.py
 ```
 
 | 重现实验 | 原理、命令与原始记录 |
@@ -62,6 +69,8 @@ python check_selection.py
 | 仅给类别标签时的权重写入 | [有监督选择](GROW.md) · [共享子空间](SPAN.md) · [第一轮预算](PREFIX.md) · [迁移](FASHION.md) |
 | 直接改写指定层 | [可调用接口、置换和留出选择](WRITER.md) |
 | 窗口与反向 | [直接调用](FLOW.md) · [HIA 的实际训练路径](HIA_REVERSE.md) |
+| 跨阶段写入 | [统计量](MOMENTS.md) · [同额存储](REHEARSAL.md) · [按类协方差](QUADRATIC.md) · [HIA 整数乘加](HIA_MOMENTS.md) |
+| 微弱信号与合约梯度 | [差量递推及封装](PRECISION.md) |
 | 新增和变动分支 | [差分重放](REFRESH.md) |
 
 ## 计算环境
