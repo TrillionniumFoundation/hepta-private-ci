@@ -16,6 +16,8 @@ from clips import COMMIT, LABELS, additional, assignments, pointers, verify
 
 N = 8
 GROUPS = ["train", "valid", "test", "transfer"]
+# Official README notes two defective FLV files in the additional transfer panel.
+DEFECTS = {"1076_MTI_NEU_XX.flv", "1076_MTI_SAD_XX.flv"}
 
 
 def text_features(scripts):
@@ -144,6 +146,8 @@ def prepare(partial=False, followup=False):
             return None
         if not verify(path, index[name]):
             raise ValueError(name)
+        if followup and name in DEFECTS:
+            return None
         file = scratch / (index[name][0] + ".npz")
         if not file.exists():
             a, s, m, length = decode(path)
@@ -155,6 +159,11 @@ def prepare(partial=False, followup=False):
         rows = list(pool.map(compute, index))
     if partial:
         return dict(ready=sum(r is not None for r in rows), total=len(rows))
+    if followup:
+        if {n for n, r in zip(index, rows) if r is None} != DEFECTS:
+            raise ArithmeticError("unexpected source failure")
+        targets = [t for t, r in zip(targets, rows) if r is not None]
+        rows = [r for r in rows if r is not None]
     a, s, m, l = map(np.stack, zip(*rows))
     group, actor, script, y = zip(*targets)
     data = dict(
@@ -189,6 +198,8 @@ def prepare(partial=False, followup=False):
         shape={k: list(v.shape) for k, v in data.items()},
         digests={k: sha256(v.tobytes()).hexdigest() for k, v in data.items()},
     )
+    if followup:
+        result.update(verified_files=len(index), abstain=sorted(DEFECTS))
     np.savez(root / ("followup.npz" if followup else "panel.npz"), **data)
     return result
 

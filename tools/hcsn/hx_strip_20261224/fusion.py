@@ -138,7 +138,7 @@ class Tangent(nn.Module):
         return self.c + self.jac @ x
 
 
-def model(mode, seed):
+def model(mode, seed, *, moments_first=True):
     torch.manual_seed(seed)
     if mode == "raw":
         return Raw()
@@ -150,7 +150,13 @@ def model(mode, seed):
         net = Balanced(136, "dual", 6)
         net.transport = Tangent()
         return net.float()
-    return Balanced(136, mode, 6).float()
+    net = Balanced(136, mode, 6).float()
+    # The primary panel was fit while the two independent reductions were
+    # recorded in this order. Keep the original FP32 backward accumulation order.
+    if mode in ("white_dual", "dual", "fresh"):
+        block = net.transport.transport if mode == "white_dual" else net.transport
+        block.fields.moments_first = moments_first
+    return net
 
 
 def fit(net, x, y, orders, classes=6):
@@ -194,7 +200,7 @@ def counts(p, y, g, u):
     return out
 
 
-def run(seed, epochs, modes):
+def run(seed, epochs, modes, *, moments_first=True):
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     a, y, z, g, u, manifest = data()
@@ -220,7 +226,7 @@ def run(seed, epochs, modes):
         for keys in ([ALL, "A"] if epochs else [ALL, "A", "IV", "I", "V", "T", "AIV"]):
             x = join(a, keys)
             t = time.process_time()
-            net = model(mode, seed)
+            net = model(mode, seed, moments_first=moments_first)
             score = fit(net, x[~v], y[~v], orders)
             cpu = time.process_time() - t
             p = predict(score, x[v])
@@ -252,7 +258,7 @@ def run(seed, epochs, modes):
         if not epochs:
             # Predict the spoken script with no text in the input. Exclude WSI from this task.
             x = join(a, "AIV")
-            score = fit(model(mode, seed), x[~v], z[~v], orders, 8)
+            score = fit(model(mode, seed, moments_first=moments_first), x[~v], z[~v], orders, 8)
             p = predict(score, x[g == 2])
             rows["script"] = dict(test=int((p == z[g == 2]).sum()), pred=digest(p))
         out["arms"][mode] = rows
@@ -264,5 +270,11 @@ if __name__ == "__main__":
     p.add_argument("seed", type=int, choices=SEEDS)
     p.add_argument("--epochs", type=int, choices=[0, 18], default=0)
     p.add_argument("--modes", nargs="+", choices=MODES + EXTRA, default=MODES)
+    p.add_argument("--incidence-first", action="store_true")
     args = p.parse_args()
-    print(json.dumps(run(args.seed, args.epochs, args.modes), allow_nan=False))
+    print(
+        json.dumps(
+            run(args.seed, args.epochs, args.modes, moments_first=not args.incidence_first),
+            allow_nan=False,
+        )
+    )

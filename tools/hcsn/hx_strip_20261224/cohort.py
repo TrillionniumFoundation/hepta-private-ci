@@ -35,6 +35,10 @@ def lookup(nt=768, nx=192):
 
 
 class Table(nn.Module):
+    # Preserve graph construction order when replaying the first actor experiment.
+    # Both branches use identical arithmetic in the forward pass.
+    moments_first = False
+
     def __init__(self, nt=768, nx=192):
         super().__init__()
         self.register_buffer("bank", lookup(nt, nx).clone())
@@ -121,11 +125,15 @@ def evolve(fields, drive, mode="dual", state=None, *, dt=DT, delay=2, diagnose=F
         age = age + clock[..., None]
         values = fields(age, a)
         surv = values[..., 0]
+        early = getattr(fields, "moments_first", False)
+        if early:
+            totals = (w.unsqueeze(-1) * values).sum(-2)
         if ledger is None:
             j = (w * (prev - surv)).sum(-1)
         else:
             active, j = ledger(w, prev, surv)
-        totals = (w.unsqueeze(-1) * values).sum(-2)
+        if not early:
+            totals = (w.unsqueeze(-1) * values).sum(-2)
         if ledger is None:
             active = totals[..., 0]
         refractory = q.sum(-1) + j
