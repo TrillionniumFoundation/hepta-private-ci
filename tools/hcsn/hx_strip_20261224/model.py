@@ -77,7 +77,7 @@ class Encoder(nn.Module):
         super().__init__()
         if mode not in ('hx', 'tangent', 'put', 'call', 'lif', 'tanh'):
             raise ValueError(mode)
-        self.fields = Fields() if mode not in ('lif', 'tanh') else None
+        self.fields = Fields().to(dtype=torch.get_default_dtype()) if mode not in ('lif', 'tanh') else None
         self.mode = mode
         self.blocks = nn.ModuleList([nn.Linear(features, width), nn.Linear(width, width)])
         for block in self.blocks:
