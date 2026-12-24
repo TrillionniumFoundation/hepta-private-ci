@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.ndu.buffer-r4-actual-root-review.v1",
+  "actual": true,
+  "H": {
+    "job_id": "1a2aa307420-d253-20d88",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "stdout_bytes": 284,
+    "stderr_bytes": 0,
+    "timed_out": false,
+    "cancelled": false,
+    "request_digest": "63a46a148da15ebbeaeb3b82476758205b2d82fa794af5300b34f0275be4c935"
+  },
+  "source_commit": "a5bee679d462ce31c78a029b3e91d54bb4def411",
+  "independent_source_review_commit": "9b5bdc0fa0d2b1c2d385ebcbaed5b3d4f0212f65",
+  "source_manifest": {
+    "bytes": 3619,
+    "sha256": "dc0ed12bf7cfe064806c059400baa9e917d397c7ef11cfb6d82d6bb0fcd699d7"
+  },
+  "complete_originals": 39,
+  "original_bytes": 619419,
+  "all_original_full_read_SHA_manifest_equal": true,
+  "originals_storage": "ORIGINALS.zip; raw UTF-8 bytes preserved, no JSON rewriting.",
+  "zip_storage_validation": "All 39 builder-index payload slices independently hashed against original full-file pins; no independent ZIP parser execution claimed.",
+  "cases": {
+    "passed": 10,
+    "not_run": 0,
+    "attempted_not_passed": 0
+  },
+  "queries": {
+    "total": 18,
+    "main": 14,
+    "negative": 4,
+    "SAT": 6,
+    "UNSAT": 12,
+    "UNKNOWN": 0,
+    "all18_saved_queries_and_separate_results_equal": true,
+    "reduction_query_metadata_equal": true
+  },
+  "reduction_roots": {
+    "count": 218,
+    "bytes": 186470,
+    "all_UTF8_length_and_SHA_verified": true,
+    "per_body": [
+      {
+        "function": "f1",
+        "type": "memory_bounds_reduction",
+        "roots": 80,
+        "bytes": 35265
+      },
+      {
+        "function": "f1",
+        "type": "coverage_reduction",
+        "roots": 29,
+        "bytes": 57970
+      },
+      {
+        "function": "f3",
+        "type": "memory_bounds_reduction",
+        "roots": 80,
+        "bytes": 35265
+      },
+      {
+        "function": "f3",
+        "type": "coverage_reduction",
+        "roots": 29,
+        "bytes": 57970
+      }
+    ],
+    "historical_solver_answers_used_as_premises": false,
+    "additional_solver_queries_for_reduction": 0
+  },
+  "source_identity": {
+    "before_after_equal": 37,
+    "new_buffer_source_SHA_joined": 9,
+    "solver_before_after_equal": true
+  },
+  "outer_elapsed_seconds": 33.20020139007829,
+  "limits": {
+    "H_seconds": 180,
+    "main_seconds": 60,
+    "negative_seconds": 20,
+    "outer_seconds": 160,
+    "memory_bytes": 536870912,
+    "cpu_percent": 100
+  },
+  "first_error": null,
+  "original_R1_R2_R3_failures_preserved": true,
+  "scope": "Fixed f1/f3 original Core and retained final-image Python bitvector/Array models under explicit original loader/caller assumptions; complete original return/abort/whole caller-array obligations and independent eight-byte prefix specifications.",
+  "new_HIA_compiler_calls": 0,
+  "new_Native_calls": 0,
+  "neural_model_calls": 0,
+  "machine_checked_hardware_ISA_refinement": false,
+  "whole_affine_proved": false,
+  "production_adopted": false
+}
