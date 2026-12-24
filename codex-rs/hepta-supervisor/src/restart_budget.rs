@@ -102,6 +102,17 @@ pub fn claim_restart(
     })
 }
 
+/// Cancel only the pending main restart, preserving its consumed attempt,
+/// window and eligibility, and the shared journal's companion domain.
+pub(crate) fn cancel_restart(run_root: &Path) -> Result<(), RestartBudgetError> {
+    let Some(mut state) = read_restart_budget(run_root)? else {
+        return Ok(());
+    };
+    state.pending = false;
+    // An unchanged record still needs the current publisher's durable ACK.
+    write_restart_budget(run_root, &state)
+}
+
 pub fn complete_restart(run_root: &Path) -> Result<(), RestartBudgetError> {
     let Some(mut state) = read_restart_budget(run_root)? else {
         return Ok(());

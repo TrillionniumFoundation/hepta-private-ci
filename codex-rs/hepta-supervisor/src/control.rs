@@ -17,6 +17,18 @@ use crate::runtime::RuntimePhase;
 use crate::runtime::deadline;
 use crate::runtime::driver_error;
 
+#[path = "control_owner.rs"]
+mod owner;
+#[path = "control_pending.rs"]
+pub(crate) mod pending;
+#[path = "control_recovery.rs"]
+mod recovery;
+pub(crate) use recovery::ControlProgress;
+
+#[cfg(test)]
+#[path = "control_durable_restart_tests.rs"]
+mod durable_restart_tests;
+
 impl<D: ProcessDriver> Supervisor<D> {
     pub(crate) fn drain_slot(
         &mut self,
@@ -84,25 +96,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             self.record(agent_id)?.layout.run_root(),
             agent_id,
         )?;
-        slot.restart_pending = false;
-        if self.defer_agent_action_for_matrix(agent_id, slot, DeferredAgentActionKind::Stop, now)? {
-            return Ok(());
-        }
-        slot.deferred_agent_action = None;
-        self.prepare_termination(agent_id, slot)?;
-        let generation = {
-            let runtime = active_runtime(agent_id, slot)?;
-            runtime.phase = RuntimePhase::Stopping {
-                deadline: deadline(now, self.config.stop_grace)?,
-            };
-            runtime
-                .process
-                .request_stop()
-                .map_err(|error| driver_error(agent_id, error))?;
-            runtime.generation
-        };
-        slot.event(generation, SupervisorEventKind::StopRequested);
-        Ok(())
+        self.operator_stop_slot(agent_id, slot, now)
     }
 
     pub(crate) fn kill_slot(
@@ -116,21 +110,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             self.record(agent_id)?.layout.run_root(),
             agent_id,
         )?;
-        slot.restart_pending = false;
-        slot.deferred_agent_action = None;
-        self.kill_matrix_now(agent_id, slot)?;
-        self.prepare_termination(agent_id, slot)?;
-        let generation = {
-            let runtime = active_runtime(agent_id, slot)?;
-            runtime.phase = RuntimePhase::Killing;
-            runtime
-                .process
-                .kill()
-                .map_err(|error| driver_error(agent_id, error))?;
-            runtime.generation
-        };
-        slot.event(generation, SupervisorEventKind::KillRequested);
-        Ok(())
+        self.operator_kill_slot(agent_id, slot)
     }
 
     pub(crate) fn restart_slot(
@@ -151,6 +131,13 @@ impl<D: ProcessDriver> Supervisor<D> {
         let record = self.record(agent_id)?;
         if slot.active_release.is_none() && slot.last_command.is_none() {
             return Err(SupervisorError::NoPreviousCommand(agent_id.clone()));
+        }
+        if crate::control_intent::has_unresolved(record.layout.run_root())
+            .map_err(|error| SupervisorError::Invalid(error.to_string()))?
+        {
+            return Err(SupervisorError::Invalid(
+                "agent has an unresolved durable termination intent".to_owned(),
+            ));
         }
         let claim = claim_restart(
             record.layout.run_root(),
@@ -179,13 +166,19 @@ impl<D: ProcessDriver> Supervisor<D> {
         ) {
             self.drain_slot(agent_id, slot, now)
         } else {
-            self.stop_slot(agent_id, slot, now)
+            self.stop_runtime_slot(agent_id, slot, now)
         };
-        result?;
-        slot.restart_pending = true;
-        let generation = active_runtime(agent_id, slot)?.generation;
-        slot.event(generation, SupervisorEventKind::RestartQueued);
-        Ok(())
+        let retryable_driver_failure = matches!(&result, Err(SupervisorError::Driver { .. }))
+            && slot.runtime.as_ref().is_some_and(|runtime| {
+                slot.pending_control
+                    .is_some_and(|pending| pending.applies_to(runtime))
+            });
+        if result.is_ok() || retryable_driver_failure {
+            slot.restart_pending = true;
+            let generation = active_runtime(agent_id, slot)?.generation;
+            slot.event(generation, SupervisorEventKind::RestartQueued);
+        }
+        result
     }
 
     fn prepare_termination(

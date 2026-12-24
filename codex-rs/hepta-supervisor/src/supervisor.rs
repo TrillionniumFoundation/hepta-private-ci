@@ -340,6 +340,13 @@ impl<D: ProcessDriver> Supervisor<D> {
     #[cfg(unix)]
     pub(crate) fn preflight_start(&self, agent_id: &AgentId) -> Result<(), SupervisorError> {
         let record = self.record(agent_id)?;
+        if crate::control_intent::has_unresolved(record.layout.run_root())
+            .map_err(|error| SupervisorError::Invalid(error.to_string()))?
+        {
+            return Err(SupervisorError::Invalid(
+                "agent has an unresolved durable termination intent".to_owned(),
+            ));
+        }
         crate::process_exit_witness::check_startable(record.layout.run_root(), agent_id)?;
         crate::process_launch_witness::check_startable(record.layout.run_root(), agent_id)?;
         let slot = self
@@ -426,6 +433,13 @@ impl<D: ProcessDriver> Supervisor<D> {
     #[cfg(unix)]
     pub(crate) fn preflight_restart(&self, agent_id: &AgentId) -> Result<(), SupervisorError> {
         let record = self.record(agent_id)?;
+        if crate::control_intent::has_unresolved(record.layout.run_root())
+            .map_err(|error| SupervisorError::Invalid(error.to_string()))?
+        {
+            return Err(SupervisorError::Invalid(
+                "agent has an unresolved durable termination intent".to_owned(),
+            ));
+        }
         crate::process_launch_witness::check_startable(record.layout.run_root(), agent_id)?;
         let available = crate::restart_budget::restart_available(
             record.layout.run_root(),

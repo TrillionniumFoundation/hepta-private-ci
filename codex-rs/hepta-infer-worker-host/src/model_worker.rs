@@ -320,7 +320,7 @@ impl<D: ModelDriver> InferenceWorker<D> {
         Ok(observation)
     }
 
-    pub fn run(
+    pub(crate) fn run(
         &mut self,
         now_ms: u64,
         model_id: &str,

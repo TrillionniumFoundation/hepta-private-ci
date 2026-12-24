@@ -202,6 +202,13 @@ pub fn verify_decision_replay_bindings_v1(
     for record in records {
         let record: &LedgerRecord = record.borrow();
         match &record.event {
+            LedgerEvent::AuthenticatedInputReservationV1(_)
+            | LedgerEvent::AuthenticatedDecisionV3(_)
+            | LedgerEvent::AuthenticatedReservedOutcomeV3(_) => {
+                return Err(DecisionReplayBindingErrorV1::Binding(
+                    "reserved source requires reservation-aware Replay profile",
+                ));
+            }
             LedgerEvent::AuthenticatedDecisionV2(decision) => {
                 if decision.objective_digest != verifier.objective_digest()
                     || decisions

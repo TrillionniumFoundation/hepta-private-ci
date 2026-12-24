@@ -72,6 +72,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot: &mut AgentSlot<D::Process>,
         now: Instant,
     ) -> Result<(), SupervisorError> {
+        self.recover_operator_control(agent_id, slot, now)?;
         let record = self.record(agent_id)?;
         let Some(budget) = crate::restart_budget::recover_restart_budget(
             record.layout.run_root(),
@@ -129,6 +130,12 @@ impl<D: ProcessDriver> Supervisor<D> {
                 record.lifecycle.lifecycle
             )));
         }
+        crate::control_intent::reconcile_absent(
+            record.layout.run_root(),
+            agent_id,
+            record.lifecycle.lifecycle,
+        )
+        .map_err(|error| SupervisorError::Invalid(error.to_string()))?;
         let starting = self.registry.compare_and_transition(
             agent_id,
             record.lifecycle.generation,
