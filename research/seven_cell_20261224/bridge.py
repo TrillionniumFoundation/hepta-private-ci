@@ -33,7 +33,7 @@ def run(kernel, directory, library_dir, index):
     size = {"trace": 832, "quarter": 128, "memory": 68}[kernel]
     request = sys.stdin.buffer.read(1025)
     memory = kernel == "memory"
-    if len(request) != (2 if memory else 1) * size or not 1 <= index <= 21:
+    if len(request) != (2 if memory else 1) * size or not 1 <= index <= 210:
         raise ValueError("ABI request")
     function = ct.CDLL(str(binary.resolve(strict=True))).f0
     function.argtypes = [ct.c_void_p, ct.c_size_t] * 3

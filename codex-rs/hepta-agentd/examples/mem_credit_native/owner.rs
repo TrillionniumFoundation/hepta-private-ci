@@ -106,7 +106,7 @@ pub(super) fn read(
     .expect("read request")
 }
 
-pub(super) fn open(root: &Path) -> Owner {
+pub(super) fn open(root: &Path, native_limit: u64) -> Owner {
     let file = |name: &str| -> File {
         OpenOptions::new()
             .read(true)
@@ -157,7 +157,8 @@ pub(super) fn open(root: &Path) -> Owner {
         4096,
     )
     .expect("CJ04");
-    let budget = CellMemCreditBudgetV1::new(64 << 20, 64 << 20, 4096, 21).expect("fixed budget");
+    let budget =
+        CellMemCreditBudgetV1::new(64 << 20, 64 << 20, 4096, native_limit).expect("fixed budget");
     let profile = CellMemCreditProfileV1::new(scope, Clock.epoch(), libraries, Q as u32, budget)
         .expect("profile");
     let materials = CellMemCreditMaterialsV1::open(
