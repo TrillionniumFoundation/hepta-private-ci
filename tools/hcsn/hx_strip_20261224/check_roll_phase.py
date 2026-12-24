@@ -136,6 +136,9 @@ def measure():
 
 
 def compare(x, y):
+    if x is None or y is None:
+        assert x is y
+        return
     if isinstance(x, (str, int)):
         assert x == y
         return
