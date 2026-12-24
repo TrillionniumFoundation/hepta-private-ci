@@ -1,6 +1,6 @@
 # Hepta 细胞系统全仓结构审计、研究判断与 HIA 开发方案
 
-日期：2026-12-23，America/New_York。第十一版更新边界：研究证据已到 d9851275，产品候选已到 ae3eabde，main 最近核对为 8ff72549。各历史实验继续绑定各自的源码、工具和原始回执；本版更新不表示旧测试在最新 head 全部重跑。持续工作的时长、调用次数与成本均以实际记录为准。
+日期：2026-12-23，America/New_York。第十二版更新边界：研究证据已到 1e0a8f7e，产品候选已到 ae3eabde，main 最近核对为 8ff72549。各历史实验继续绑定各自的源码、工具和原始回执；本版更新不表示旧测试在最新 head 全部重跑。持续工作的时长、调用次数与成本均以实际记录为准。
 
 ## 一、结论与推荐路线
 
@@ -10,22 +10,22 @@ Hepta 有建设以 cell 为基本单位的仿生 AI 系统的可行基础。现�
 
 基本设计建议为 **一套共同执行 stem、四种初始内核家族、七个功能谱系、动态实例数量**。共同执行 stem 是合同和生命周期；共享 encoder 是须测量成本与迁移效果的实现选项。七个谱系不要求七份大模型或七个常驻进程。现有框架应围绕状态、内核、日志和实际消费者做针对性重构，保留已经有效的 owner 和恢复基础。
 
-## 当前执行边界（第十一版）
+## 当前执行边界（第十二版）
 
 产品候选见 [PR #8792](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8792)，研究与原件见 [PR #8781](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8781)。两条线仍与 main 分开。结构盘点覆盖全仓，深入审阅集中于七谱系、HIA、owner、学习采用和真实消费链；没有把数千历史分支的清单称为逐行审阅。
 
 | 切片 | 已实际完成 | 下一独立出口 |
 |---|---|---|
-| 组合消费 | Sparse/MEM 的真实提交、完整因果读集、当前性核对、独立后选择评估 | 同一CJ04 owner连续版本的12定向已分段通过；四次取消原件保留，V11为原截止内最后一次full，实际running |
+| 组合消费 | Sparse/MEM 的真实提交、完整因果读集、当前性核对、独立后选择评估 | 同一CJ04 owner连续版本的12定向已分段通过；第五次full仍取消，原件齐备；完整ordinary及其依赖native尚未闭合 |
 | CJ05 分化安装 | 10→5+5 有界安装；13 定向、Neuron 386 全套通过，原失败保留 | 默认 Agentd 采用与同预算结构收益 |
 | R1 参数读取 | CURRENT 三 manifest、完整 head、原 owner 再核对；Neuron/worker 386 与 Agentd 310 各自通过 | 两代真实学习采用与独立 E |
 | A1 局部更新 | 106 native 确认返回：38 接受、68 零写拒绝；52 实际 Reader；1,285 成员原件已发布 | 人工 bias 链的机制结果还须转成真实数据学习 |
-| 基线与账本 | 基线34、成本31、采用链38、指标核心15、curator人工12项各自通过；A2 V9的30案例、133次Reader完成 | A4原20项与新增2项人工边界已通过；B1完整源码与独立审阅已发布；新增准入和56真实单元待执行 |
-| 官方 HAR 数据 | 一次成功 GET 61,005,872 bytes；原 curator 实际完成固定分区与 T1 normalizer，共 1,243 个去重窗口 | 学习器尚未执行官方数据；E 的实际评价仍受采用链约束 |
+| 基线与账本 | 基线34、成本31、采用链38、指标核心15、curator人工12项各自通过；A2 V9的30案例、133次Reader完成 | A4原20项与新增2项人工边界已通过；B1两组13次真实准入通过；固定56真实单元已原计划启动 |
+| 官方 HAR 数据 | 一次成功 GET 61,005,872 bytes；原 curator 实际完成固定分区与 T1 normalizer，共 1,243 个去重窗口 | 正式B1研究已启动；E 的实际评价仍受全部112代际闭合约束 |
 | Windows 文件锁 | 47 定向；另一次 792 全套、3 跳过；10 个 test-only 文件已推 | Windows/Bazel CI 的结果按实际 head 独立记录 |
 | V8 sandbox 配置 | 默认feature修复d4ea41d2；workflow显式feature选择修复ae3eabde，官方release/sandbox两组各6项原测试及fix/fmt通过 | ae完整CI已failure：8 Linux capability失败、6其他OS取消；本地smoke与远端源构建分开 |
 
-A2 V6的编译失败、V7的期限资格失败和V8的Tokio运行时资格失败已完整发布至 `learn_a2_history_v6_v8`。V7/V8各自保留32次已核Reader及首个owned调用的未知上界，后续成功不抹去旧成本。V9只将研究驱动改为原managed-worker要求的多线程Tokio运行时，并限定1 worker、1 blocking thread；实际构建和原30案例资格均通过，133次Reader、207个Cell帧和207个witness帧，19项预期拒绝均为0模型开始。源/二进制与原截止分别核对；scoped fix原命令0、外层范围检查1，两个已有文件精确恢复后fmt及diff检查0。最终18源码与1504成员轻量原件已推，最终格式化后不重编重测，资格二进制仍绑定tested源码。尚未报告正式数据收益。CJ04原四次取消均为exit−15、非timeout，取消原件没有发起者信息；36候选/95guards/11,137文件保持不变。Worker2和Agentd5实际完成，与原Neuron5构成12项定向链；full仍须独立完成。
+A2 V6的编译失败、V7的期限资格失败和V8的Tokio运行时资格失败已完整发布至 `learn_a2_history_v6_v8`。V7/V8各自保留32次已核Reader及首个owned调用的未知上界，后续成功不抹去旧成本。V9只将研究驱动改为原managed-worker要求的多线程Tokio运行时，并限定1 worker、1 blocking thread；实际构建和原30案例资格均通过，133次Reader、207个Cell帧和207个witness帧，19项预期拒绝均为0模型开始。源/二进制与原截止分别核对；scoped fix原命令0、外层范围检查1，两个已有文件精确恢复后fmt及diff检查0。最终18源码与1504成员轻量原件已推，最终格式化后不重编重测，资格二进制仍绑定tested源码。尚未报告正式数据收益。CJ04原五次取消均为exit−15、非timeout，取消原件没有发起者信息；36候选/95guards/11,137文件保持不变。Worker2和Agentd5实际完成，与原Neuron5构成12项定向链；full仍须独立完成。
 
 当前证据支持“共同 stem、四内核家族、七功能谱系、动态实例数”的研究路线。七谱系共同学习、改进器本身的多代增强和全面超过既有 agent，仍分别需要任务级、递归级和强基线比较证据。
 
@@ -687,7 +687,7 @@ Sparse/MEM 组合消费已经实际执行。两 producer 保留各自 operation�
 
 CJ05 已实际实现 parent 退役与两个 children 安装，首个合法分化为父 cell 的状态宽度10拆成两个宽度5的 child；top-2与两个top-1投影有明确合同。13项定向与Neuron386全套通过，定向项属于全套，不能相加。原V2编译失败保留。安装记录、dormant/pending边界与冷重开已有资格；默认Agentd采用和结构收益尚未完成。
 
-同一CJ04 owner跨连续macro-step仍是当前切片。V3/V4准备失败、V5/V6取消、V7与V9 full取消均保留。原Neuron5、V7 Worker2和Agentd5组成12项已完成定向链。V7取消时旧PRIOR.junit是Agentd原件；V9取消占632888ms，实际未产生Nextest run/test，配置JUnit也不存在。初次诊断误要求一行stderr而FAIL，R2将该行改为观察，原取消终态、零测试、源守卫和无残留要求不变。V11已在同原SESSION内开始最后一次combined full；原features、95guards和36候选未改，缓存不算full通过。
+同一CJ04 owner跨连续macro-step仍是当前切片。V3/V4准备失败、V5/V6取消、V7与V9 full取消均保留。原Neuron5、V7 Worker2和Agentd5组成12项已完成定向链。V7取消时旧PRIOR.junit是Agentd原件；V9取消占632888ms，实际未产生Nextest run/test，配置JUnit也不存在。初次诊断误要求一行stderr而FAIL，R2将该行改为观察，原取消终态、零测试、源守卫和无残留要求不变。V11最后一次combined full仍在同原SESSION内取消，原job1a2a5cf24ef-d253-175ae的权威终态exit−15、非timeout，851473ms；0新Nextest run/test。原features、95guards和36候选未改，缓存不算full通过。一次限定系统日志查询exit1、空输出，归因仍UNKNOWN；不再续期或发起V12。完整增量原件见 `cj04_cancelled_full_final_v11`。
 
 ### 10.19 当前参数、局部更新与实际 owner 调用
 
@@ -713,7 +713,7 @@ V8固定同一窗口子截止：以实际单调时钟m、墙钟w和父上界M/W�
 
 A4静态源码已连接原metrics、chain、cost、完整T1/G2有序来源、实际Reader/native返回和逐步不可变head链；完整轨迹完成后才形成候选。实际原20项边界资格通过，另两项总成本/失败尾部资格通过，均为人工输入、0正式模型/Reader/native调用。它们覆盖原reservation保留、热/冷拒绝、共享费用计入56个单元、失败前缀不重复和非静止尾部持续拒绝。
 
-历史科学准备的部分外层步骤缺少完整单调起止计量，旧未知未补成零。已显式选择B1：固定已资格资产条件下的新前瞻运行；新controller实际核验/装载、共享准备、训练/采用/终评和科学留存全计，历史开发及未知独立保留。原56/1200/算法/种子/阈值/E规则不变；原raw-to-result成本条件仍未闭合。完整时钟来源及决定见 `learn_a4_cost_scope_v1`。B1已冻结73成员源，8个新/改生产文件经root与独立全文审阅；实际起点早于参数/源/GO准入，双PID绑定同一book，独立curator的父等待/验证/留存计shared，历史aggregate保持null。完整bootstrap/selections/release_and_e函数区域逐字未变。原V3 69文件远端核对0缺失，B1差分及可重建工具在 `learn_a4_accounting_b1`；新增两组准入和实际host/input仍待完成，原全历史等预算条件保持未闭合。
+历史科学准备的部分外层步骤缺少完整单调起止计量，旧未知未补成零。已显式选择B1：固定已资格资产条件下的新前瞻运行；新controller实际核验/装载、共享准备、训练/采用/终评和科学留存全计，历史开发及未知独立保留。原56/1200/算法/种子/阈值/E规则不变；原raw-to-result成本条件仍未闭合。完整时钟来源及决定见 `learn_a4_cost_scope_v1`。B1已冻结73成员源，8个新/改生产文件经root与独立全文审阅；实际起点早于参数/源/GO准入，双PID绑定同一book，独立curator的父等待/验证/留存计shared，历史aggregate保持null。完整bootstrap/selections/release_and_e函数区域逐字未变。原V3 69文件远端核对0缺失，B1差分及可重建工具在 `learn_a4_accounting_b1`；新增两组准入已按唯一原job1a2a5e5f78d-d253-177e0完成，三门PASS且权威exit0：initial_shared10次、assets3次，2正常及11预期拒绝，0模型/官方payload/旧资格复跑。root全文读13个原返回/异常。ROG实际资产、73源、依赖、原72h租期与56顺序均已固定；final input只替换独立curator GO，递归值比较0其他变化。正式job1a2a5ead068-d253-17847按原2GiB/CPU100/67260s外限启动，当前running，仍须实际终态与完整成本/科学结果。原全历史等预算条件保持未闭合。执行源/准入原结果见 `learn_a4_b1_admission_v1`，正式冻结输入与GO见 `learn_a4_b1_formal_v1`。
 
 ### 10.21 当前产品 CI 的两个真实修复
 
@@ -743,7 +743,7 @@ release原命令34.969259308秒、sandbox34.870161997秒；随后原scoped fix 1
 
 CJ04 V7 Worker作业1a2a586257e-d253-1702b的原2项通过；Agentd作业1a2a593764d-d253-17153的原5项通过，分别耗时697.561456456秒与102.232837903秒。加原Neuron5形成12定向链，不与后来full相加冒充独立测试数。V7 full作业1a2a5996396-d253-171c8被取消−15，外层365.202秒、0新Nextest运行/测试，未产生full RESULT；原编译输出和退出回执完整保留。
 
-V5/V6占用569610ms+464404ms计入7200000ms；V7以后沿原monotonic/boot/namespace连续计时，阶段等待及V7/V9取消均在同SESSION内，不重复加账。V11唯一作业1a2a5cf24ef-d253-175ae保留截止1606249480746203，request ce8844c6、root GO610b6ab9、runtime digest c8afb877均实际读回。原18 helpers和261静态前缀逐字保持，最后一次语义写入request和GO，不能续期或自动重试。原16f0/4Reader native、fix/fmt仍须真实full成功后才可进入；绑定V9成功的旧V10未执行。
+V5/V6占用569610ms+464404ms计入7200000ms；V7以后沿原monotonic/boot/namespace连续计时，阶段等待及V7/V9取消均在同SESSION内，不重复加账。V11唯一作业1a2a5cf24ef-d253-175ae保留截止1606249480746203，request ce8844c6、root GO610b6ab9、runtime digest c8afb877均实际读回。原18 helpers和261静态前缀逐字保持，最后一次语义写入request和GO，不能续期或自动重试。第五次完整回归最终取消，原16f0/4Reader native、fix/fmt均未执行；绑定V9成功的旧V10也未执行。V9首次诊断FAIL/R2、V11取证和两次完整stderr已封存：增量包562888B、140成员，268个逻辑原件逐项读核；67项明确复用已发布旧包相同字节，不复用执行归属。完整ordinary未通过，归档通过不能替代它。
 
 A4实际20项边界作业1a2a5a0a460-d253-17252与2项gross作业1a2a5a4cf31-d253-172bd均权威exit0，原件分别发布 `learn_a4_boundary20_v4`、`learn_a4_gross2_v1`。人工20/2不能冒充真实双进程认证或官方数据实验。新h任务仍按原metadata、boot:start ticks、PPID及当前cgroup核对supervisor/controller两进程，计整个cgroup CPU/peak，未知物理IO维持未知。
 
@@ -767,7 +767,7 @@ A4实际20项边界作业1a2a5a0a460-d253-17252与2项gross作业1a2a5a4cf31-d25
 |---|---|---|
 | P0 完整转移与恢复 | live/cold判定、CJ03/CJ04状态语义及原结果冷回读已获功能资格 | 在后续组合中保持同一判断，未知原请求不重复发出 |
 | P1 实际产品消费 | owner→已提交输出→评分→后选择评估、SequenceReader与HIA MEM分别接通，组合读集已执行 | 默认provider、合格实际scorer、精确最新head的产品与CI准入 |
-| P2 连续因果链 | Sparse/MEM组合身份与当前性已执行；连续CJ04的12定向通过，full在四次取消后作最后同预算尝试 | 同一owner连续macro-step、迟到/中断恢复、实际信用和完整成本 |
+| P2 连续因果链 | Sparse/MEM组合身份与当前性已执行；连续CJ04的12定向通过，五次full取消均保留；完整验收仍未闭合 | 同一owner连续macro-step、迟到/中断恢复、实际信用和完整成本 |
 | P3 两代学习 | R1/A1/A2及20+2人工边界已获各自资格；官方数据准备完成，历史全成本有已确认缺口 | 显式资产条件前瞻成本合同，继而56单元/112代闭合及独立E；原raw-to-result成本另补 |
 | P4 动态结构 | CJ05有界parent→children安装已通过 | 通用体/固定七谱系/连续profile/受限结构演化四臂同信息同预算对照 |
 | P5 改进器递归增强 | 指标、对照与谱系要求已明确，没有完成实际多代改进器实验 | 同一target/预算的冻结I0、标准再训练、archive搜索和递归Ig配对比较 |
