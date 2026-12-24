@@ -11,14 +11,15 @@ import zipfile
 
 import numpy as np
 import torch
-from analyze import EVAL,measure,law,summary,paired
+from analyze import EVAL, TRAIN, measure,law,summary,paired
 from saved import read_tree,check,panel
 from prepare import AFTER,BANK,BANK_JSON,bound,sha,dump,write
 from calibrate import stage_source
 from worker import SOURCE
 
 
-def experiment(case,bank,offline,out,original=None):
+def experiment(case,bank,offline,out,original=None,training=False):
+    indices = TRAIN if training else EVAL
     os.umask(0o077)
     start = time.monotonic()
     sys.dont_write_bytecode = True
@@ -54,7 +55,7 @@ def experiment(case,bank,offline,out,original=None):
     def item(p):
         return bound(z.read(p["name"]),p["sha256"])
     embeddings = [pt.from_numpy(np.frombuffer(item(p["embedding"]),"<f4").copy().reshape(4,768))
-                  for p in packets[:8]]
+                  for p in packets]
     try:
         model.begin(embeddings[0],pt.zeros(4),body)
     except ValueError as e:
@@ -64,7 +65,7 @@ def experiment(case,bank,offline,out,original=None):
     shared,kept,bindings = {},{},{}
     for m in range(1,15):
         mask = pt.tensor([(m>>j)&1 for j in range(4)],dtype=pt.float32)
-        for i in EVAL:
+        for i in indices:
             obs = embeddings[i]*mask[:,None]
             check(pt.equal(model.base.initial(embeddings[i],mask),model.base.initial(obs,mask)),
                   "suppressed feature")
@@ -91,7 +92,7 @@ def experiment(case,bank,offline,out,original=None):
     check(json.loads(old.read("run.json"))["arms"]["11"]["checkpoint"]==AFTER,"full-input arm")
     for m in range(1,16):
         outputs[m],roots[m],emitted[m] = [],[],[]
-        for i in EVAL:
+        for i in indices:
             packet = items[i].copy()
             name = f"{m:02d}_{i:02d}"
             if m<15:
@@ -130,7 +131,8 @@ if __name__=="__main__":
     for k in ("case","bank","offline","out","result"):
         ap.add_argument(k,type=Path)
     ap.add_argument("--original",type=Path)
+    ap.add_argument("--training",action="store_true")
     a = ap.parse_args()
-    r = experiment(a.case,a.bank,a.offline,a.out,a.original)
+    r = experiment(a.case,a.bank,a.offline,a.out,a.original,a.training)
     with a.result.open("x") as f:
         print(json.dumps(r,indent=2,sort_keys=True,allow_nan=False),file=f)
