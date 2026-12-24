@@ -85,12 +85,13 @@ def examples():
 
 
 @contextmanager
-def build(chain,toolchain,compiler):
+def build(chain,toolchain,compiler,*,continuation=False):
     sys.path.insert(0,str(chain/"qualification/trajectory-useful-learning"))
     import hia_residual_probe as loader
     import hia_full_residual_probe as probe
     _,cc,meta = loader.pinned_source(chain,toolchain.resolve(),compiler)
-    src = '\n'.join([(HERE/"sparse.hepta").read_text(),fixed("hr_read","readbuf"),
+    name = "continuation.hepta" if continuation else "sparse.hepta"
+    src = '\n'.join([(HERE/name).read_text(),fixed("hr_read","readbuf"),
                      fixed("write32","mutbuf")]).encode()
     with tempfile.TemporaryDirectory() as d:
         begin = time.perf_counter_ns()

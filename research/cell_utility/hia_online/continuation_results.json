@@ -1,0 +1,335 @@
+{
+  "identity": {
+    "build": {
+      "artifact_bytes": 21352,
+      "artifact_sha256": "2c498be00573cff6bf3745701c666d97f48a67d4298127ec96085420405330bc",
+      "backend": "pinned-native-selfhost",
+      "compiler_wire_sha256": "de58313ed86879595a5bb8dabbf58e25082bbd67acc2dbc29fd8080e935d75e8",
+      "core_sha256": "218270ac62175680e1788829e5b5f9504af09ddd9ed2f2ef76b6939eb42de1f4",
+      "fallback_used": false,
+      "linker_sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+      "linker_version": "GNU ld (GNU Binutils for Debian) 2.44",
+      "object_sha256": "bc60f9c2bc299ddea4dfddf68d0eaea02e9d67b68bde50f9a8ff3638c83be70a",
+      "python_emitter_used": false
+    },
+    "compiler": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "source": "4f1df434d153ca88432005f188b6fa9c39749e372b59c41ff12909f24b98f38b"
+  },
+  "panels": {
+    "airline_claude": {
+      "alphabet": {
+        "batches": 5,
+        "max_n": 1310,
+        "output": 131584,
+        "rows": 16448,
+        "wire": 1118504
+      },
+      "batches": 10,
+      "loss": 1.2817850250474214,
+      "max_abs": 1.1989298442927065e-12,
+      "max_n": 2016,
+      "max_normalization_units": 175,
+      "min_word": 148271,
+      "output": 300936,
+      "rows": 37617,
+      "targets": 236462,
+      "true": 1.2817850249517797,
+      "wire": 2558036,
+      "zero_targets": 0
+    },
+    "airline_gpt": {
+      "alphabet": {
+        "batches": 5,
+        "max_n": 1310,
+        "output": 131584,
+        "rows": 16448,
+        "wire": 1118504
+      },
+      "batches": 7,
+      "loss": 1.170848808728449,
+      "max_abs": 1.1757261830780408e-12,
+      "max_n": 2016,
+      "max_normalization_units": 181,
+      "min_word": 1188,
+      "output": 201736,
+      "rows": 25217,
+      "targets": 156868,
+      "true": 1.170848820864671,
+      "wire": 1714812,
+      "zero_targets": 0
+    },
+    "airline_o4": {
+      "alphabet": {
+        "batches": 5,
+        "max_n": 1310,
+        "output": 131584,
+        "rows": 16448,
+        "wire": 1118504
+      },
+      "batches": 8,
+      "loss": 1.9980354497453199,
+      "max_abs": 1.1757261830780408e-12,
+      "max_n": 2016,
+      "max_normalization_units": 191,
+      "min_word": 33,
+      "output": 253840,
+      "rows": 31730,
+      "targets": 123944,
+      "true": 1.9980355053861696,
+      "wire": 2157704,
+      "zero_targets": 0
+    },
+    "dev": {
+      "alphabet": {
+        "batches": 5,
+        "max_n": 164982,
+        "output": 131584,
+        "rows": 16448,
+        "wire": 1118504
+      },
+      "batches": 33,
+      "loss": 1.1980995649962376,
+      "max_abs": 1.1396439347777232e-12,
+      "max_n": 164982,
+      "max_normalization_units": 156,
+      "min_word": 1,
+      "output": 1049256,
+      "rows": 131157,
+      "targets": 1449719,
+      "true": 1.1980991876139435,
+      "wire": 8918940,
+      "zero_targets": 0
+    },
+    "retail_claude": {
+      "alphabet": {
+        "batches": 5,
+        "max_n": 3353,
+        "output": 131584,
+        "rows": 16448,
+        "wire": 1118504
+      },
+      "batches": 14,
+      "loss": 1.1521666473611467,
+      "max_abs": 1.0966783037247296e-12,
+      "max_n": 8978,
+      "max_normalization_units": 174,
+      "min_word": 10969,
+      "output": 431168,
+      "rows": 53896,
+      "targets": 482035,
+      "true": 1.1521666477699612,
+      "wire": 3665040,
+      "zero_targets": 0
+    },
+    "retail_gpt": {
+      "alphabet": {
+        "batches": 5,
+        "max_n": 3353,
+        "output": 131584,
+        "rows": 16448,
+        "wire": 1118504
+      },
+      "batches": 10,
+      "loss": 1.0907542684878413,
+      "max_abs": 1.15318865567815e-12,
+      "max_n": 8978,
+      "max_normalization_units": 147,
+      "min_word": 58667,
+      "output": 320816,
+      "rows": 40102,
+      "targets": 374178,
+      "true": 1.0907542684711604,
+      "wire": 2727016,
+      "zero_targets": 0
+    },
+    "retail_o4": {
+      "alphabet": {
+        "batches": 5,
+        "max_n": 3353,
+        "output": 131584,
+        "rows": 16448,
+        "wire": 1118504
+      },
+      "batches": 14,
+      "loss": 1.9060016307211265,
+      "max_abs": 1.1739255401099769e-12,
+      "max_n": 8978,
+      "max_normalization_units": 143,
+      "min_word": 22,
+      "output": 457896,
+      "rows": 57237,
+      "targets": 345223,
+      "true": 1.906001494384554,
+      "wire": 3892228,
+      "zero_targets": 0
+    },
+    "test": {
+      "alphabet": {
+        "batches": 5,
+        "max_n": 164982,
+        "output": 131584,
+        "rows": 16448,
+        "wire": 1118504
+      },
+      "batches": 42,
+      "loss": 1.3910324533651535,
+      "max_abs": 1.1967163371373601e-12,
+      "max_n": 164982,
+      "max_normalization_units": 155,
+      "min_word": 922,
+      "output": 1353760,
+      "rows": 169220,
+      "targets": 2627226,
+      "true": 1.3910324530504794,
+      "wire": 11507296,
+      "zero_targets": 0
+    }
+  },
+  "smoke": {
+    "absent": 103,
+    "bad_magic": 102,
+    "base_count": 103,
+    "base_low": 103,
+    "base_total": 103,
+    "crowded": 103,
+    "cut": 101,
+    "empty": 103,
+    "excess": 103,
+    "extra": 101,
+    "large": 103,
+    "late": 103,
+    "legal": 0,
+    "many": 103,
+    "max_rows": 0,
+    "missing": 103,
+    "no_rows": 102,
+    "none": 101,
+    "one": 103,
+    "other_symbols": 103,
+    "short_output": 101,
+    "too_many": 102,
+    "width": 103
+  },
+  "wall_ns": {
+    "compiler": 160343837,
+    "layout": {
+      "airline": 10284743,
+      "retail": 14254021,
+      "sgd": 46561041
+    },
+    "panels": {
+      "airline_claude": {
+        "alphabet": {
+          "gather_wire": 8585446,
+          "integer_reference": 61388808,
+          "isolated": 213899423,
+          "native": 18459272
+        },
+        "queries": {
+          "gather_wire": 32636229,
+          "integer_reference": 211917282,
+          "isolated": 324959148,
+          "native": 46496831
+        }
+      },
+      "airline_gpt": {
+        "alphabet": {
+          "gather_wire": 8774729,
+          "integer_reference": 65232579,
+          "isolated": 239882116,
+          "native": 28130637
+        },
+        "queries": {
+          "gather_wire": 21174472,
+          "integer_reference": 107262566,
+          "isolated": 194362037,
+          "native": 24131688
+        }
+      },
+      "airline_o4": {
+        "alphabet": {
+          "gather_wire": 7745368,
+          "integer_reference": 38359174,
+          "isolated": 140669480,
+          "native": 12924949
+        },
+        "queries": {
+          "gather_wire": 22537706,
+          "integer_reference": 78581338,
+          "isolated": 234840745,
+          "native": 29936174
+        }
+      },
+      "dev": {
+        "alphabet": {
+          "gather_wire": 9944705,
+          "integer_reference": 74859094,
+          "isolated": 172764033,
+          "native": 18735059
+        },
+        "queries": {
+          "gather_wire": 127993641,
+          "integer_reference": 638155297,
+          "isolated": 1253921415,
+          "native": 142052873
+        }
+      },
+      "retail_claude": {
+        "alphabet": {
+          "gather_wire": 6130629,
+          "integer_reference": 35194633,
+          "isolated": 161574765,
+          "native": 14805395
+        },
+        "queries": {
+          "gather_wire": 45672256,
+          "integer_reference": 166964625,
+          "isolated": 300960021,
+          "native": 41056376
+        }
+      },
+      "retail_gpt": {
+        "alphabet": {
+          "gather_wire": 6151619,
+          "integer_reference": 38071946,
+          "isolated": 140587366,
+          "native": 11772582
+        },
+        "queries": {
+          "gather_wire": 40530900,
+          "integer_reference": 141949403,
+          "isolated": 220434821,
+          "native": 30421130
+        }
+      },
+      "retail_o4": {
+        "alphabet": {
+          "gather_wire": 6379222,
+          "integer_reference": 42103531,
+          "isolated": 153483595,
+          "native": 18256566
+        },
+        "queries": {
+          "gather_wire": 50318337,
+          "integer_reference": 219643644,
+          "isolated": 295547691,
+          "native": 44783542
+        }
+      },
+      "test": {
+        "alphabet": {
+          "gather_wire": 9454960,
+          "integer_reference": 68590555,
+          "isolated": 170526916,
+          "native": 18372896
+        },
+        "queries": {
+          "gather_wire": 158197751,
+          "integer_reference": 1004527105,
+          "isolated": 1186493414,
+          "native": 193508803
+        }
+      }
+    }
+  }
+}
