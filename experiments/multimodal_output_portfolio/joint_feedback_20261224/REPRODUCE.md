@@ -332,3 +332,31 @@ do
   python3 "$f.py" || exit 1
 done
 ~~~
+
+## 14　四期执行和交付信息
+
+接续第 13 节，仍在独立副本中操作。四期基准保留全部中间表和按阶段回放记录。时钟试验的训练边界由可行值和支撑上界共同决定，二分路径可能随数值库变化。若复算的未知区域不同，保留新的求解记录，不能把未定点当作失败或通过。
+
+~~~bash
+python3 dates_data.py
+python3 dates_fit.py
+python3 dates_eval.py
+python3 dates_native.py "$DEBIT"
+python3 dates_check_live.py "$DEBIT"
+python3 dates_threshold.py
+python3 clock_fit.py
+python3 clock_eval.py
+python3 hint_fit.py
+python3 hint_eval.py
+python3 noisy_fit.py
+python3 noisy_eval.py
+~~~
+
+只检查本目录的公开证据，无需训练权重或媒体。建议同样限制线性代数库的并行线程数。
+
+~~~bash
+for f in test_dates verify_dates test_clock verify_clock verify_hint test_noisy verify_noisy
+do
+  python3 "$f.py" || exit 1
+done
+~~~
