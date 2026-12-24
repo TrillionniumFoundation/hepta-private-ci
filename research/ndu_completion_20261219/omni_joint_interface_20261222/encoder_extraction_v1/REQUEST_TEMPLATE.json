@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.dream.source-materialization.request.v1",
+  "executed": false,
+  "authority": "Root only after exact source publication review",
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-dream-initial-encoder-extraction-source-282018167c22-v1/source_v1/apply_once.py"
+    ],
+    "cwd": "/home/qian-qi/.cache",
+    "timeout_seconds": 60,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "idempotency_key": "ndu-dream-initial-encoder-materialization-282018167c22-v1"
+  },
+  "output_root": "/home/qian-qi/.cache/ndu-dream-initial-encoder-extraction-result-282018167c22-v1/materialized_v1",
+  "limits": {
+    "cooperative_seconds": 50,
+    "regular_reads": 16,
+    "returned_read_bytes": 16777216,
+    "returned_write_bytes": 131072,
+    "start_free_bytes": 16777216,
+    "keep_free_bytes": 8388608
+  },
+  "execution_scope": "One exact-byte patch/materialization/readback. No AST, model import, model call, checkpoint load, dependency install, cloud or HIA."
+}

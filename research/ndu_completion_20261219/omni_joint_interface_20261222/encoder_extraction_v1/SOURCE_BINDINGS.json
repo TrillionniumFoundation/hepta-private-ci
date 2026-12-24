@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.dream.initial-encoder.source-candidate.v1",
+  "original": {
+    "path": "/home/qian-qi/.cache/ndu-omni-fulltext-282018167c22-google-namespace-v1/stage_v1/inputs/model_code/modeling_dream.py",
+    "bytes": 49966,
+    "sha256": "5c7d77b42d71f889b734997d1dc67a47291effd81eaaf6f3c883336939b6efde",
+    "classification": "Official frozen model code; unchanged"
+  },
+  "patch": {
+    "path": "INITIAL_ENCODER_SOURCE_ONLY.patch",
+    "bytes": 2966,
+    "sha256": "1e2f6552593ed62e961b2753324ee89aaccc72c5af8edc531e148cb39fc4fa1f",
+    "hunks": 2,
+    "added_lines": 28,
+    "removed_lines": 17,
+    "changed_lines": 45
+  },
+  "candidate": {
+    "path": "/home/qian-qi/.cache/ndu-dream-initial-encoder-extraction-source-282018167c22-v1/candidate_v1/modeling_dream.py",
+    "bytes": 50506,
+    "sha256": "e22bf7e8926703b05169a8b55af3f744fe541cd2c0614c2229759beeb5c1f56c",
+    "readback_complete": true,
+    "model_imported": false,
+    "AST_parsed": false
+  },
+  "git_publication": {
+    "publish": [
+      "INITIAL_ENCODER_SOURCE_ONLY.patch",
+      "apply_once.py",
+      "SOURCE_BINDINGS.json",
+      "PROTOCOL_ZH.md",
+      "REQUEST_TEMPLATE.json",
+      "SOURCE_MANIFEST.json"
+    ],
+    "do_not_duplicate_full_candidate": true,
+    "reconstruction": "Apply exact two-hunk patch to the whole original SHA. Publish mapping and candidate whole SHA; isolated full candidate remains reviewable at the bound ROG path."
+  },
+  "retained_source": {
+    "archive_root": "/home/qian-qi/.cache/ndu-omni-fulltext-282018167c22-provider-cuda-copy-v1/cloud_result_ba1f583c_v1/extracted_v1/evidence",
+    "relative": "inputs/model_code/modeling_dream.py",
+    "manifest_sha256": "87382d4dde6ad1e6824043d44e1d13db6a42f73866ef057041bc1e7376776b95",
+    "bytes": 49966,
+    "sha256": "5c7d77b42d71f889b734997d1dc67a47291effd81eaaf6f3c883336939b6efde"
+  },
+  "scope": {
+    "generate_no_grad_unchanged": true,
+    "original_sampler_call_unchanged": true,
+    "original_input_audio_embedding_block_exact": true,
+    "training_forward_not_modified": true,
+    "Markov_sufficiency_proved": false,
+    "NDU_solver_connected": false,
+    "model_execution_equivalence_tested": false
+  },
+  "byte_only_review": {
+    "strict_hunks": 2,
+    "changed_lines": 45,
+    "whole_candidate_equal": true,
+    "AST_executed": false,
+    "model_imported": false
+  }
+}
