@@ -1,0 +1,200 @@
+2026-12-24T01:08:38.7694861Z 	... 9 more
+2026-12-24T01:08:39.0001856Z [3,787 / 3,789] 122 / 169 tests; Testing //codex-rs/exec:exec-all-test (shard 1 of 8); 378s local, remote-cache ... (2 actions running)
+2026-12-24T01:08:39.0258365Z FAIL: //codex-rs/hepta-infer-worker-host:hepta-infer-worker-host-unit-tests (Exit 1) (see D:/o/execroot/_main/bazel-out/windows_x86_64_msvc-fastbuild/testlogs/codex-rs/hepta-infer-worker-host/hepta-infer-worker-host-unit-tests/test.log)
+2026-12-24T01:08:39.0276985Z INFO: From Testing //codex-rs/hepta-infer-worker-host:hepta-infer-worker-host-unit-tests:
+2026-12-24T01:08:39.0306769Z ==================== Test output for //codex-rs/hepta-infer-worker-host:hepta-infer-worker-host-unit-tests:
+2026-12-24T01:08:39.0307453Z 
+2026-12-24T01:08:39.0307650Z running 75 tests
+2026-12-24T01:08:39.0308207Z test composition::tests::encoder_identity_includes_runtime_and_device ... ok
+2026-12-24T01:08:39.0308951Z test composition::tests::attachment_rejects_memory_overflow_without_mutation ... ok
+2026-12-24T01:08:39.0309476Z test composition::tests::capacity_is_fail_closed ... ok
+2026-12-24T01:08:39.0309956Z test composition::tests::detached_last_cell_releases_encoder ... ok
+2026-12-24T01:08:39.0310558Z test composition::tests::manifest_bridge_binds_base_weights_and_private_head ... ok
+2026-12-24T01:08:39.0310977Z test composition::tests::mismatched_shared_bytes_are_rejected ... ok
+2026-12-24T01:08:39.0311356Z test composition::tests::legacy_model_manifest_bridge_preserves_runtime_identity ... ok
+2026-12-24T01:08:39.0312052Z test composition::tests::shared_encoder_loads_once_and_heads_fan_out ... ok
+2026-12-24T01:08:39.0312711Z test composition::tests::fanout_rejects_cross_device_cell ... ok
+2026-12-24T01:08:39.0313268Z test composition::tests::logical_cell_scale_accounts_for_one_encoder_and_each_head ... ok
+2026-12-24T01:08:39.0313920Z test model_worker::batch::tests::driver_error_after_batch_dispatch_fences_worker_and_releases_slots ... ok
+2026-12-24T01:08:39.0314546Z test model_worker::batch::tests::duplicate_and_payload_drift_fail_before_dispatch ... ok
+2026-12-24T01:08:39.0315022Z test model_worker::batch::tests::dispatches_exactly_one_backend_batch_and_returns_ordered_outputs ... ok
+2026-12-24T01:08:39.0315656Z test model_worker::batch::tests::incompatible_encoder_and_cancelled_request_fail_before_dispatch ... ok
+2026-12-24T01:08:39.0316201Z test model_worker::batch::tests::rejects_token_budget_above_loaded_model_and_reservation ... ok
+2026-12-24T01:08:39.0316685Z test model_worker::batch::tests::malformed_driver_results_are_not_published_and_slots_are_released ... ok
+2026-12-24T01:08:39.0317383Z test model_worker::batch::tests::reordered_identical_head_outputs_are_rejected_as_payload_mismatch ... ok
+2026-12-24T01:08:39.0317990Z test model_worker::batch::tests::reported_batch_transient_overgrant_fences_every_cell_after_dispatch ... ok
+2026-12-24T01:08:39.0318513Z test model_worker::batch::tests::reported_multi_cell_cohort_memory_fences_before_publishing_any_row ... ok
+2026-12-24T01:08:39.0319016Z test model_worker::batch::tests::whole_batch_output_floor_rejects_before_mutating_slots_or_dispatch ... ok
+2026-12-24T01:08:39.0319585Z test model_worker::batch::tests::batch_observations_keep_the_loaded_model_residency ... ok
+2026-12-24T01:08:39.0320065Z test model_worker::batch::tests::batch_v1_receipts_are_individually_verified_without_single_backend_calls ... ok
+2026-12-24T01:08:39.0321002Z test model_worker::frozen_stem_v4::tests::frozen_projection_weights_digest_binds_every_numeric_coefficient ... ok
+2026-12-24T01:08:39.0321539Z test model_worker::frozen_stem_v4::tests::expired_and_overbudget_inputs_cannot_run_the_encoder ... ok
+2026-12-24T01:08:39.0322044Z test model_worker::frozen_stem_v4::tests::altered_original_source_bytes_or_numeric_rows_cannot_reuse_digest ... ok
+2026-12-24T01:08:39.0322575Z test model_worker::frozen_stem_v4::tests::masked_source_and_invalid_time_order_fail_before_first_forward ... ok
+2026-12-24T01:08:39.0323087Z test model_worker::frozen_stem_v4::tests::new_preprocessor_or_model_parameters_are_not_interchangeable ... ok
+2026-12-24T01:08:39.0323648Z test model_worker::frozen_stem_v4::tests::invalid_head_duplicate_and_work_budget_preflight_spend_zero_encoder_forwards ... ok
+2026-12-24T01:08:39.0324192Z test model_worker::frozen_stem_v4::tests::q24_ties_to_even_and_saturation_run_on_real_cpu_arithmetic ... ok
+2026-12-24T01:08:39.0324710Z test model_worker::frozen_stem_v4::tests::temporal_coordinates_are_used_by_reader_and_bound_to_original_source ... ok
+2026-12-24T01:08:39.0325282Z test model_worker::frozen_stem_v4::tests::actual_single_projection_forward_feeds_two_independently_weighted_cells ... ok
+2026-12-24T01:08:39.0326138Z test model_worker::frozen_stem_v4::tests::reversed_source_changes_full_digest_and_causal_reader_prediction ... ok
+2026-12-24T01:08:39.0326651Z test model_worker::gated_cpu::tests::a_manifest_without_the_actual_head_catalog_is_not_loadable ... ok
+2026-12-24T01:08:39.0327168Z test model_worker::gated_cpu::tests::failed_or_empty_legacy_batch_never_counts_as_completed_physical_work ... ok
+2026-12-24T01:08:39.0327706Z test model_worker::gated_cpu::tests::actual_gated_cpu_batch_runs_independent_heads_and_does_not_fabricate_logits ... ok
+2026-12-24T01:08:39.0328197Z test model_worker::gated_cpu::tests::forbids_two_selected_head_revisions_for_one_cell ... ok
+2026-12-24T01:08:39.0328665Z test model_worker::gated_cpu::tests::gated_driver_rejects_insufficient_resident_budget_before_sealing ... ok
+2026-12-24T01:08:39.0329175Z test model_worker::gated_cpu::tests::immutable_digest_changes_with_cell_identity_or_learning_proposal ... ok
+2026-12-24T01:08:39.0329634Z test model_worker::gated_cpu::tests::q24_rounding_is_ties_to_even_in_both_directions ... ok
+2026-12-24T01:08:39.0330161Z test model_worker::gated_cpu::tests::rejects_excess_capacity_and_stale_head_before_returning_output ... ok
+2026-12-24T01:08:39.0330661Z test model_worker::gated_cpu::tests::wrong_cell_head_pair_never_falls_through_to_another_cells_tensor ... ok
+2026-12-24T01:08:39.0331450Z test model_worker::gated_cpu::tests::failed_shared_arc_batch_does_not_increment_successful_physical_count ... ok
+2026-12-24T01:08:39.0331991Z test model_worker::public_q24_tests::archived_physical_q24_one_buffer_executes_distinct_scoped_cell_heads ... ok
+2026-12-24T01:08:39.0332520Z test model_worker::sequence_cpu_v3::tests::extreme_q24_inputs_saturate_and_receipt_remains_deterministic ... ok
+2026-12-24T01:08:39.0333071Z test model_worker::sequence_cpu_v3::tests::invalid_tensor_model_binding_duplicate_cell_and_work_budget_fail_closed ... ok
+2026-12-24T01:08:39.0333584Z test model_worker::public_q24_tests::trained_linear_four_cell_parity_on_pinned_public_q24 ... ok
+2026-12-24T01:08:39.0334070Z test model_worker::sequence_cpu_v3::tests::masked_padding_never_adds_context_or_changes_the_numeric_readout ... ok
+2026-12-24T01:08:39.0334656Z test model_worker::sequence_cpu_v3::tests::one_immutable_sequence_feeds_independent_cells_without_reencoding_or_authority ... ok
+2026-12-24T01:08:39.0335269Z test model_worker::gated_cpu::tests::shared_feature_arc_executes_two_distinct_cells_without_vec_materialization ... ok
+2026-12-24T01:08:39.0336140Z test model_worker::sequence_cpu_v3::tests::reversing_two_facts_changes_a_causal_readout_not_just_its_digest ... ok
+2026-12-24T01:08:39.0336715Z test model_worker::sequence_cpu_v3::tests::same_feature_bytes_with_extended_expiry_cannot_reuse_prior_result_receipt ... ok
+2026-12-24T01:08:39.0337454Z test model_worker::sequence_cpu_v3::tests::patch_and_time_coordinates_change_relational_scores ... ok
+2026-12-24T01:08:39.0337962Z test model_worker::sequence_cpu_v3::tests::stale_source_cross_principal_and_changed_full_input_are_rejected ... ok
+2026-12-24T01:08:39.0338498Z test model_worker::shared_v2::tests::batch_output_memory_floor_counts_each_cell_without_cloning_shared_input ... ok
+2026-12-24T01:08:39.0339020Z test model_worker::shared_v2::tests::content_sha256_is_deduplicated_only_for_the_same_physical_arc ... ok
+2026-12-24T01:08:39.0339475Z test model_worker::shared_v2::tests::all_provenance_and_policy_controls_fail_closed ... ok
+2026-12-24T01:08:39.0339945Z test model_worker::shared_v2::tests::post_dispatch_shared_transient_overgrant_or_overflow_poison_worker ... ok
+2026-12-24T01:08:39.0340430Z test model_worker::shared_v2::tests::v3_observation_digest_retains_caller_and_cell_identity ... ok
+2026-12-24T01:08:39.0340869Z test model_worker::shared_v2::tests::zero_copy_shared_arc_and_cell_binding_are_in_digest ... ok
+2026-12-24T01:08:39.0341339Z test model_worker::shared_v2::tests::shared_arc_cohort_memory_fences_without_double_charging_input ... ok
+2026-12-24T01:08:39.0341782Z test model_worker::shared_v2::tests::v3_payload_binds_each_caller_and_cell_identity ... ok
+2026-12-24T01:08:39.0342221Z test model_worker::tests::executes_authenticated_neuron_feature_tuple_from_loaded_manifest ... ok
+2026-12-24T01:08:39.0342667Z test model_worker::tests::failed_unload_poison_worker_until_owner_reconciliation ... ok
+2026-12-24T01:08:39.0343115Z test model_worker::tests::failed_post_load_cleanup_poison_worker_instead_of_leaking_authority ... ok
+2026-12-24T01:08:39.0343604Z test model_worker::tests::bounded_512d_neuron_request_retains_exact_receipt_semantics_after_move ... ok
+2026-12-24T01:08:39.0344075Z test model_worker::tests::load_passes_aggregate_remaining_budget_and_cleans_up_overreport ... ok
+2026-12-24T01:08:39.0344525Z test model_worker::tests::invalid_loaded_handle_is_cleaned_up_without_leaking_model_owner ... ok
+2026-12-24T01:08:39.0344981Z test model_worker::tests::invalid_provider_observations_fence_without_reusing_the_backend ... ok
+2026-12-24T01:08:39.0345378Z test model_worker::tests::loads_runs_and_unloads_exact_model_tuple ... ok
+2026-12-24T01:08:39.0345974Z test model_worker::tests::lost_driver_terminality_is_indeterminate ... ok
+2026-12-24T01:08:39.0346336Z test model_worker::tests::neuron_feature_never_exposes_failed_driver_logits ... ok
+2026-12-24T01:08:39.0346749Z test model_worker::tests::neuron_feature_rejects_token_budget_without_backend_dispatch ... ok
+2026-12-24T01:08:39.0347264Z test model_worker::tests::neuron_feature_path_rejects_payload_drift_and_driver_identity_drift ... ok
+2026-12-24T01:08:39.0347720Z test model_worker::tests::multi_model_resident_memory_cannot_exceed_total_worker_grant ... ok
+2026-12-24T01:08:39.0348198Z test model_worker::gated_cpu::tests::native_64_256_1024_4096_cell_gated_cpu_batches_preserve_isolation ... ok
+2026-12-24T01:08:39.0348481Z 
+2026-12-24T01:08:39.0348669Z test result: ok. 75 passed; 0 failed; 0 ignored; 0 measured; 73 filtered out; finished in 1.54s
+2026-12-24T01:08:39.0348922Z 
+2026-12-24T01:08:39.0348925Z 
+2026-12-24T01:08:39.0348986Z running 73 tests
+2026-12-24T01:08:39.0349234Z test model_worker::tests::rejects_changed_tokenizer_model_or_payload_tuple ... ok
+2026-12-24T01:08:39.0349691Z test model_worker::tests::single_feature_budget_accounts_for_other_loaded_models_before_and_after_dispatch ... ok
+2026-12-24T01:08:39.0350194Z test model_worker::tests::reported_single_feature_memory_fences_after_exceeding_the_grant ... ok
+2026-12-24T01:08:39.0350646Z test model_worker::tests::neuron_feature_worker_projects_exact_inference_control_receipt ... ok
+2026-12-24T01:08:39.0351132Z test model_worker::tests::unknown_load_fences_but_known_capacity_rejection_allows_retry ... ok
+2026-12-24T01:08:39.0351614Z test model_worker::tests::unknown_single_request_fence_preserves_known_safe_rejections_and_terminals ... ok
+2026-12-24T01:08:39.0352260Z test model_worker::tests::unknown_single_request_fences_later_physical_calls ... ok
+2026-12-24T01:08:39.0352658Z test model_worker::tests::single_observations_keep_the_loaded_model_residency ... ok
+2026-12-24T01:08:39.0353121Z test native_app_server::control::tests::intelligence_handoff_is_committed_to_native_admission_identity ... ok
+2026-12-24T01:08:39.0353617Z test native_app_server::tests::actual_usage_is_bound_monotonic_and_survives_terminal_failure ... ok
+2026-12-24T01:08:39.0354107Z test native_app_server::tests::appended_reconciliation_reason_stays_within_durable_utf8_byte_limit ... ok
+2026-12-24T01:08:39.0354648Z test native_app_server::control::tests::reopened_explicit_dispatch_rejection_never_connects_or_becomes_unknown ... ok
+2026-12-24T01:08:39.0355208Z test native_app_server::control::tests::reopened_dispatch_and_completed_duplicate_never_connect_to_provider ... ok
+2026-12-24T01:08:39.0355943Z test native_app_server::tests::capture_tests::capture_rejects_changed_payload_identity_transport_and_terminal ... ok
+2026-12-24T01:08:39.0356512Z test native_app_server::tests::cognitive_final_use_revalidation_follows_durable_dispatch_and_precedes_turn_start ... ok
+2026-12-24T01:08:39.0357094Z test native_app_server::control::tests::pre_dispatch_cancellation_and_connection_failure_release_without_usage_claims ... ok
+2026-12-24T01:08:39.0357582Z test native_app_server::tests::in_progress_is_not_a_terminal_observation ... ok
+2026-12-24T01:08:39.0358028Z test native_app_server::tests::disconnect_event_lag_cancel_and_deadline_have_explicit_boundary_statuses ... ok
+2026-12-24T01:08:39.0358532Z test native_app_server::tests::final_use_fence_rejects_owner_ingress_cancel_and_deadline_drift ... ok
+2026-12-24T01:08:39.0359059Z test native_app_server::tests::capture_tests::unsuccessful_settlement_and_capacity_never_publish_a_success_sample ... ok
+2026-12-24T01:08:39.0359585Z test native_app_server::tests::late_completed_cannot_upgrade_cancelled_or_timed_out_boundary ... ok
+2026-12-24T01:08:39.0360057Z test native_app_server::tests::late_reconciliation_preserves_usage_and_durable_restrictions ... ok
+2026-12-24T01:08:39.0360515Z test native_app_server::tests::native_turn_budget_cannot_be_extended_by_wall_clock_rollback ... ok
+2026-12-24T01:08:39.0361015Z test native_app_server::tests::lost_turn_start_ack_reconciles_only_the_exact_in_progress_thread ... ok
+2026-12-24T01:08:39.0361530Z test native_app_server::tests::only_the_bound_turn_can_complete_the_native_request ... ok
+2026-12-24T01:08:39.0362007Z test native_app_server::tests::output_is_observed_bounded_and_never_predeclares_success ... ok
+2026-12-24T01:08:39.0362466Z test native_app_server::tests::success_requires_both_matching_completion_and_final_ready_owner ... ok
+2026-12-24T01:08:39.0362941Z test native_app_server::tests::owner_loss_stays_denied_after_interrupt_grace_observes_completed ... ok
+2026-12-24T01:08:39.0363425Z test native_app_server::tests::owner_timeout_and_terminal_first_selection_cannot_authorize_success ... ok
+2026-12-24T01:08:39.0364024Z test neuron_microbatch::feature_control_v2::tests::failure::changed_source_or_cancelled_owner_cannot_enter_the_worker_or_reuse_a_receipt ... ok
+2026-12-24T01:08:39.0364708Z test neuron_microbatch::feature_control_v2::tests::failure::legacy_grant_and_current_revocation_fail_before_intent_or_computation ... FAILED
+2026-12-24T01:08:39.0365398Z test neuron_microbatch::feature_control_v2::tests::failure::complete_control_fact_without_terminal_worker_metric_never_recovers_as_success ... FAILED
+2026-12-24T01:08:39.0366287Z test neuron_microbatch::feature_control_v2::tests::failure::worker_completion_with_different_numeric_digest_cannot_qualify_a_control_receipt ... FAILED
+2026-12-24T01:08:39.0367007Z test neuron_microbatch::feature_plan_v2::tests::every_previously_omitted_request_or_runtime_identity_changes_the_binding ... ok
+2026-12-24T01:08:39.0367634Z test neuron_microbatch::feature_plan_v2::tests::inconsistent_request_source_or_selected_runtime_cannot_form_a_complete_plan ... ok
+2026-12-24T01:08:39.0368423Z test neuron_microbatch::feature_plan_v2::tests::legacy_plan_and_final_use_binding_keep_their_pre_v2_canonical_bytes ... ok
+2026-12-24T01:08:39.0369001Z test neuron_microbatch::feature_plan_v2::tests::pre_execution_runtime_identity_matches_a_real_numerical_receipt ... ok
+2026-12-24T01:08:39.0369544Z test neuron_microbatch::tests::adversarial_backend_reordering_fails_closed_and_never_commits_metric ... ok
+2026-12-24T01:08:39.0370165Z test neuron_microbatch::feature_control_v2::tests::failure::actual_runtime_or_numeric_mismatch_stays_pending_and_cannot_redispatch_after_reopen ... ok
+2026-12-24T01:08:39.0370876Z test neuron_microbatch::feature_control_v2::tests::signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget_release ... FAILED
+2026-12-24T01:08:39.0371638Z test neuron_microbatch::feature_control_v2::tests::sequence_integration::existing_sequence_reader_runs_under_final_use_and_recovers_exact_order_sensitive_values ... FAILED
+2026-12-24T01:08:39.0372275Z test neuron_microbatch::tests::backend_output_extremes_fail_closed_without_metrics_ack ... ok
+2026-12-24T01:08:39.0372782Z test neuron_microbatch::tests::native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use ... ok
+2026-12-24T01:08:39.0373316Z test neuron_microbatch::tests::rejects_generation_deadline_and_duplicate_reservations_before_backend ... ok
+2026-12-24T01:08:39.0373813Z test neuron_microbatch::tests::reference_worker_executes_exactly_one_batch_and_commits_metrics ... ok
+2026-12-24T01:08:39.0374319Z test neuron_microbatch::tests::signed_backend_failure_fences_the_owner_and_freezes_the_plan_on_reopen ... ok
+2026-12-24T01:08:39.0374825Z test neuron_microbatch::tests::snapshot_freeze_rejects_non_q24_features_and_accepts_exact_boundaries ... ok
+2026-12-24T01:08:39.0375325Z test runtime_codex_attempt::tests::exact_typestate_path_binds_owner_and_terminal_identity ... ok
+2026-12-24T01:08:39.0376149Z test neuron_microbatch::tests::signed_batch_expiry_must_not_outlive_plan_deadline ... ok
+2026-12-24T01:08:39.0376783Z test runtime_codex_attempt::tests::pre_effect_abort_remains_definitively_unsent ... ok
+2026-12-24T01:08:39.0377307Z test runtime_codex_attempt::tests::unknown_after_entry_is_quarantined_not_aborted ... ok
+2026-12-24T01:08:39.0377822Z test runtime_codex_attempt::tests::owner_dispatch_drift_is_rejected_before_effect_entry ... ok
+2026-12-24T01:08:39.0378273Z test runtime_codex_quarantine::tests::new_operation_must_be_distinct_and_one_shot ... ok
+2026-12-24T01:08:39.0378735Z test runtime_codex_quarantine::tests::nonce_reuse_is_rejected_at_a_later_sequence ... ok
+2026-12-24T01:08:39.0379170Z test runtime_codex_quarantine::tests::forged_binding_revision_and_signature_fail_closed ... ok
+2026-12-24T01:08:39.0379639Z test runtime_codex_thread_lifecycle::tests::connection_shutdown_is_a_bounded_cleanup_fallback ... ok
+2026-12-24T01:08:39.0380097Z test runtime_codex_quarantine::tests::unknown_fields_and_empty_evidence_are_rejected ... ok
+2026-12-24T01:08:39.0380555Z test runtime_codex_quarantine::tests::terminal_resolution_is_exactly_bound_and_single_use ... ok
+2026-12-24T01:08:39.0381008Z test runtime_codex_thread_lifecycle::tests::explicit_unsubscribe_closes_without_orphan ... ok
+2026-12-24T01:08:39.0381465Z test runtime_codex_thread_lifecycle::tests::drop_classifies_unclosed_threads_by_effect_phase ... ok
+2026-12-24T01:08:39.0381925Z test runtime_codex_thread_lifecycle::tests::terminal_and_cleanup_transitions_are_exact ... ok
+2026-12-24T01:08:39.0382438Z test sequence_reader_artifact_v1::tests::selected_bytes_are_verified_and_loaded_parameters_do_not_reread_the_file ... ok
+2026-12-24T01:08:39.0383012Z test sequence_reader_artifact_v1::tests::artifact_bytes_and_semantic_parameters_have_distinct_stable_identities ... ok
+2026-12-24T01:08:39.0383615Z test sequence_reader_artifact_v1::tests::exact_byte_limit_is_accepted_and_excess_or_nonregular_files_are_rejected ... ok
+2026-12-24T01:08:39.0384162Z test sequence_reader_provider_v1::tests::unsupported_host_does_not_fall_back_to_a_source_fingerprint ... ok
+2026-12-24T01:08:39.0384763Z test tests::payload_drift_is_rejected ... ok
+2026-12-24T01:08:39.0385186Z test sequence_reader_artifact_v1::tests::strict_document_and_existing_numerical_head_validation_reject_invalid_artifacts ... ok
+2026-12-24T01:08:39.0385824Z test tests::timeout_never_becomes_success ... ok
+2026-12-24T01:08:39.0386107Z test tests::terminal_success_requires_exact_authority_binding ... ok
+2026-12-24T01:08:39.0386389Z test tests::revoked_lease_is_rejected ... ok
+2026-12-24T01:08:39.0386604Z test tests::token_limit_is_enforced ... ok
+2026-12-24T01:08:39.0386857Z test tests::unobserved_terminal_state_is_indeterminate ... ok
+2026-12-24T01:08:39.0387202Z test neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend ... ok
+2026-12-24T01:08:39.0387443Z 
+2026-12-24T01:08:39.0387505Z failures:
+2026-12-24T01:08:39.0387580Z 
+2026-12-24T01:08:39.0387900Z ---- neuron_microbatch::feature_control_v2::tests::failure::legacy_grant_and_current_revocation_fail_before_intent_or_computation stdout ----
+2026-12-24T01:08:39.0388292Z 
+2026-12-24T01:08:39.0393987Z thread 'neuron_microbatch::feature_control_v2::tests::failure::legacy_grant_and_current_revocation_fail_before_intent_or_computation' (11492) panicked at hepta-infer-worker-host/src\neuron_feature_control_v2_failure_tests.rs:138:63:
+2026-12-24T01:08:39.0395007Z bytes: Os { code: 33, kind: Uncategorized, message: "The process cannot access the file because another process has locked a portion of the file." }
+2026-12-24T01:08:39.0395728Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+2026-12-24T01:08:39.0396042Z 
+2026-12-24T01:08:39.0396404Z ---- neuron_microbatch::feature_control_v2::tests::failure::complete_control_fact_without_terminal_worker_metric_never_recovers_as_success stdout ----
+2026-12-24T01:08:39.0396837Z 
+2026-12-24T01:08:39.0397388Z thread 'neuron_microbatch::feature_control_v2::tests::failure::complete_control_fact_without_terminal_worker_metric_never_recovers_as_success' (7252) panicked at hepta-infer-worker-host/src\neuron_feature_control_v2_tests.rs:277:38:
+2026-12-24T01:08:39.0398381Z partial trailing frame: Os { code: 33, kind: Uncategorized, message: "The process cannot access the file because another process has locked a portion of the file." }
+2026-12-24T01:08:39.0398949Z 
+2026-12-24T01:08:39.0399305Z ---- neuron_microbatch::feature_control_v2::tests::failure::worker_completion_with_different_numeric_digest_cannot_qualify_a_control_receipt stdout ----
+2026-12-24T01:08:39.0399773Z 
+2026-12-24T01:08:39.0400355Z thread 'neuron_microbatch::feature_control_v2::tests::failure::worker_completion_with_different_numeric_digest_cannot_qualify_a_control_receipt' (11008) panicked at hepta-infer-worker-host/src\neuron_feature_control_v2_failure_tests.rs:112:70:
+2026-12-24T01:08:39.0401304Z bytes: Os { code: 33, kind: Uncategorized, message: "The process cannot access the file because another process has locked a portion of the file." }
+2026-12-24T01:08:39.0401689Z 
+2026-12-24T01:08:39.0402016Z ---- neuron_microbatch::feature_control_v2::tests::signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget_release stdout ----
+2026-12-24T01:08:39.0402414Z 
+2026-12-24T01:08:39.0402961Z thread 'neuron_microbatch::feature_control_v2::tests::signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget_release' (1608) panicked at hepta-infer-worker-host/src\neuron_feature_control_v2_tests.rs:322:63:
+2026-12-24T01:08:39.0403880Z bytes: Os { code: 33, kind: Uncategorized, message: "The process cannot access the file because another process has locked a portion of the file." }
+2026-12-24T01:08:39.0404267Z 
+2026-12-24T01:08:39.0404704Z ---- neuron_microbatch::feature_control_v2::tests::sequence_integration::existing_sequence_reader_runs_under_final_use_and_recovers_exact_order_sensitive_values stdout ----
+2026-12-24T01:08:39.0405164Z 
+2026-12-24T01:08:39.0406348Z thread 'neuron_microbatch::feature_control_v2::tests::sequence_integration::existing_sequence_reader_runs_under_final_use_and_recovers_exact_order_sensitive_values' (716) panicked at hepta-infer-worker-host/src\neuron_feature_sequence_integration_tests.rs:219:68:
+2026-12-24T01:08:39.0407396Z control bytes: Os { code: 33, kind: Uncategorized, message: "The process cannot access the file because another process has locked a portion of the file." }
+2026-12-24T01:08:39.0407805Z 
+2026-12-24T01:08:39.0407808Z 
+2026-12-24T01:08:39.0407862Z failures:
+2026-12-24T01:08:39.0408251Z     neuron_microbatch::feature_control_v2::tests::failure::complete_control_fact_without_terminal_worker_metric_never_recovers_as_success
+2026-12-24T01:08:39.0408896Z     neuron_microbatch::feature_control_v2::tests::failure::legacy_grant_and_current_revocation_fail_before_intent_or_computation
+2026-12-24T01:08:39.0409528Z     neuron_microbatch::feature_control_v2::tests::failure::worker_completion_with_different_numeric_digest_cannot_qualify_a_control_receipt
+2026-12-24T01:08:39.0410251Z     neuron_microbatch::feature_control_v2::tests::sequence_integration::existing_sequence_reader_runs_under_final_use_and_recovers_exact_order_sensitive_values
+2026-12-24T01:08:39.0410960Z     neuron_microbatch::feature_control_v2::tests::signed_matrix_fixture_recovers_from_both_journals_without_execution_or_budget_release
+2026-12-24T01:08:39.0411317Z 
+2026-12-24T01:08:39.0411524Z test result: FAILED. 68 passed; 5 failed; 0 ignored; 0 measured; 75 filtered out; finished in 26.93s
+2026-12-24T01:08:39.0411795Z 
+2026-12-24T01:08:39.0411886Z ================================================================================
