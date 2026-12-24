@@ -2,10 +2,10 @@
   "schema": "hepta.hcsn.q30.format-receipt.v1",
   "actual_receipt": {
     "schema": "hepta.hcsn.fixed-H.cloud-helper-format.v1",
-    "source_directory": "/home/qian-qi/work/hcsn-c0011f66a271-buildqual-20261222/source",
+    "source_directory": "/REDACTED_LOCAL_PATH",
     "source_baseline": "48e46d169f1d56a6cdc156c520e10c9cc927bdb4",
     "command": [
-      "/home/qian-qi/.cargo/bin/just",
+      "/REDACTED_LOCAL_PATH",
       "fmt"
     ],
     "exit_code": 0,
@@ -22,7 +22,7 @@
     "job": {
       "args": [
         "-c",
-        "import sys,json,hashlib,subprocess,os,time\nfrom pathlib import Path\nexpected=json.load(sys.stdin)\nroot=Path('/home/qian-qi/work/hcsn-c0011f66a271-buildqual-20261222/source')\ndef inventory():\n out={}\n for name in expected:\n  p=root/name\n  assert p.is_file() and not p.is_symlink()\n  raw=p.read_bytes();out[name]={'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}\n return out\nbefore=inventory();assert before==expected\nenv=os.environ.copy();env['PATH']='/home/qian-qi/.cargo/bin:/usr/local/bin:/usr/bin:/bin'\nt=time.monotonic()\np=subprocess.run(['/home/qian-qi/.cargo/bin/just','fmt'],cwd=root/'codex-rs',env=env,capture_output=True,text=True,timeout=90)\nafter=inventory()\nprint(json.dumps({'schema':'hepta.hcsn.fixed-H.cloud-helper-format.v1','source_directory':str(root),'source_baseline':'48e46d169f1d56a6cdc156c520e10c9cc927bdb4','command':['/home/qian-qi/.cargo/bin/just','fmt'],'exit_code':p.returncode,'wall_seconds':time.monotonic()-t,'stdout':p.stdout,'stderr':p.stderr,'files_checked':len(expected),'before_matches':before==expected,'after_unchanged':after==before,'scope':'Task-owned isolated source snapshot; tools/hcsn Python is outside repository formatter Python groups.'}))\nsys.exit(p.returncode)\n"
+        "import sys,json,hashlib,subprocess,os,time\nfrom pathlib import Path\nexpected=json.load(sys.stdin)\nroot=Path('/REDACTED_LOCAL_PATH\ndef inventory():\n out={}\n for name in expected:\n  p=root/name\n  assert p.is_file() and not p.is_symlink()\n  raw=p.read_bytes();out[name]={'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}\n return out\nbefore=inventory();assert before==expected\nenv=os.environ.copy();env['PATH']='/REDACTED_LOCAL_PATH\nt=time.monotonic()\np=subprocess.run(['/REDACTED_LOCAL_PATH,'fmt'],cwd=root/'codex-rs',env=env,capture_output=True,text=True,timeout=90)\nafter=inventory()\nprint(json.dumps({'schema':'hepta.hcsn.fixed-H.cloud-helper-format.v1','source_directory':str(root),'source_baseline':'48e46d169f1d56a6cdc156c520e10c9cc927bdb4','command':['/REDACTED_LOCAL_PATH,'fmt'],'exit_code':p.returncode,'wall_seconds':time.monotonic()-t,'stdout':p.stdout,'stderr':p.stderr,'files_checked':len(expected),'before_matches':before==expected,'after_unchanged':after==before,'scope':'Task-owned isolated source snapshot; tools/hcsn Python is outside repository formatter Python groups.'}))\nsys.exit(p.returncode)\n"
       ],
       "created_unix_ms": 1798002428476,
       "cwd": null,
@@ -36,7 +36,7 @@
       "idempotency_key": "hcsn-c0011f66-q30-hia-isolated-source-just-fmt-20261222-v1",
       "launch_error": null,
       "launch_state": "launched",
-      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a14bca3c-d253-fe5c",
+      "remote_job_dir": "/REDACTED_LOCAL_PATH",
       "request_digest": "3f52630dcb5a5179409bb0dd1948c49de4d5e22f30e036bbf0aed8a31c97e5a7",
       "request_fingerprint": 4562818283377152500,
       "ssh_target": "desktop-ts",

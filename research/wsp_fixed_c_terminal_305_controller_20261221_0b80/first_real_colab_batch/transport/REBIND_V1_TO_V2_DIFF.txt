@@ -38,7 +38,7 @@
 +    protocol_archives.append({"batch_index":n,"before":old["private_protocol"]["archive"],
 +                              "after":updated_protocol["archive"]})
 +    row["private_protocol"]=updated_protocol
-     row["plan_argv"][0]="/home/qian-qi/.local/bin/hepta-compute"
+     row["plan_argv"][0]="/REDACTED_LOCAL_PATH"
      row["plan_argv"][row["plan_argv"].index("--source")+1]=str(DEST/"stage_entry.py")
      row["plan_argv"][row["plan_argv"].index("--private-input-manifest")+1]=row["declaration_path"]
 @@ -95,22 +106,25 @@
