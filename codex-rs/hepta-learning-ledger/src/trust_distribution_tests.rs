@@ -7,6 +7,9 @@ use crate::AuthenticatedPrincipalV1;
 use crate::LearningEvidenceRoleV1;
 use crate::TrustedLearningSignerV1;
 
+#[path = "trust_lifetime_tests.rs"]
+mod trust_lifetime_tests;
+
 #[track_caller]
 fn must<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
     match result {

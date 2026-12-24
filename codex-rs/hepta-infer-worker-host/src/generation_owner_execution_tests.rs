@@ -15,16 +15,19 @@ use codex_hepta_infer_core::durable_control::RequestState;
 use codex_hepta_infer_core::durable_control::Reservation;
 use codex_hepta_infer_core::durable_control::TerminalObservation;
 use codex_hepta_infer_core::generation_json_digest;
-use codex_hepta_infer_worker_host::generation_driver::GenerationDriver;
-use codex_hepta_infer_worker_host::generation_driver::GenerationProcessEvidenceV1;
-use codex_hepta_infer_worker_host::generation_driver::GenerationRegistrationV1;
-use codex_hepta_infer_worker_host::model_worker::Error as WorkerError;
-use codex_hepta_infer_worker_host::model_worker::ExecutionStatus;
-use codex_hepta_infer_worker_host::model_worker::InferenceWorker;
-use codex_hepta_infer_worker_host::model_worker::ResourceGrant;
-use codex_hepta_infer_worker_host::model_worker::WorkerRequest;
 use codex_hepta_types::Digest32;
+use pretty_assertions::assert_eq;
+use pretty_assertions::assert_ne;
 use serde::Deserialize;
+
+use crate::generation_driver::GenerationDriver;
+use crate::generation_driver::GenerationProcessEvidenceV1;
+use crate::generation_driver::GenerationRegistrationV1;
+use crate::model_worker::Error as WorkerError;
+use crate::model_worker::ExecutionStatus;
+use crate::model_worker::InferenceWorker;
+use crate::model_worker::ResourceGrant;
+use crate::model_worker::WorkerRequest;
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -235,18 +238,32 @@ fn execute_case(mut fixture: Fixture, expected: RequestState, timeout: Duration)
             .expect("idempotent settle")
             .idempotent
     );
-    assert_eq!(
-        worker
-            .run(/*now_ms*/ 100, &fixture.model_id, request.clone())
-            .expect("cached exact retry"),
-        observed
-    );
+    if expected == RequestState::Indeterminate {
+        assert_eq!(
+            worker.run(/*now_ms*/ 100, &fixture.model_id, request.clone()),
+            Err(WorkerError::IndeterminateLifecycle)
+        );
+    } else {
+        assert_eq!(
+            worker
+                .run(/*now_ms*/ 100, &fixture.model_id, request.clone())
+                .expect("cached exact retry"),
+            observed
+        );
+    }
     let mut underfunded = request;
     underfunded.maximum_tokens = 7;
-    assert_eq!(
-        worker.run(/*now_ms*/ 100, &fixture.model_id, underfunded),
-        Err(WorkerError::TokenLimit)
-    );
+    if expected == RequestState::Indeterminate {
+        assert_eq!(
+            worker.run(/*now_ms*/ 100, &fixture.model_id, underfunded),
+            Err(WorkerError::IndeterminateLifecycle)
+        );
+    } else {
+        assert_eq!(
+            worker.run(/*now_ms*/ 100, &fixture.model_id, underfunded),
+            Err(WorkerError::TokenLimit)
+        );
+    }
     assert_eq!(evidence.get(&payload), Some(process));
     drop(control);
     let recovered = DurableInferenceControl::open(journal, /*capacity*/ 8)
@@ -255,9 +272,16 @@ fn execute_case(mut fixture: Fixture, expected: RequestState, timeout: Duration)
         recovered.get(&request_id).expect("recovered request").state,
         expected
     );
-    worker
-        .unload_model(/*now_ms*/ 100, &fixture.model_id)
-        .expect("unload registration");
+    if expected == RequestState::Indeterminate {
+        assert_eq!(
+            worker.unload_model(/*now_ms*/ 100, &fixture.model_id),
+            Err(WorkerError::IndeterminateLifecycle)
+        );
+    } else {
+        worker
+            .unload_model(/*now_ms*/ 100, &fixture.model_id)
+            .expect("unload registration");
+    }
 }
 
 #[test]

@@ -32,6 +32,11 @@ mod owned_file;
 use generation_maintenance::push_image_line;
 use generation_maintenance::replay_legacy_checkpoint;
 
+#[path = "durable_control_production.rs"]
+mod production;
+#[path = "durable_control_metrics.rs"]
+mod wal_metrics;
+
 const LEGACY_CHECKPOINT_PREFIX: &str = "legacy-checkpoint-v1|";
 
 #[path = "native_capture_journal.rs"]
@@ -237,6 +242,9 @@ pub struct DurableInferenceControl {
     capacity: usize,
     journal_bytes: u64,
     poisoned: bool,
+    metrics: wal_metrics::WalMetrics,
+    #[cfg(unix)]
+    production_owner: Option<production::ProductionJournalOwner>,
 }
 
 #[cfg(unix)]
@@ -425,6 +433,9 @@ impl DurableInferenceControl {
             capacity,
             journal_bytes,
             poisoned: false,
+            metrics: wal_metrics::WalMetrics::default(),
+            #[cfg(unix)]
+            production_owner: None,
         })
     }
 
@@ -777,11 +788,21 @@ impl DurableInferenceControl {
         )? {
             return Err(Error::CapacityExceeded);
         }
+        #[cfg(unix)]
+        if let Some(owner) = &self.production_owner
+            && let Err(error) = owner.validate(&self.file)
+        {
+            self.poisoned = true;
+            return Err(error);
+        }
+        let started = std::time::Instant::now();
         let persisted = self
             .file
             .write_all(encoded.as_bytes())
             .and_then(|()| self.file.flush())
             .and_then(|()| sync_journal_file(&self.file));
+        self.metrics
+            .record(&self.path, encoded, started, persisted.is_ok());
         if let Err(error) = persisted {
             // A partial write or failed sync has an unknown durable outcome.
             // Keep this owner fenced until explicit inspection and reopen.
@@ -1266,3 +1287,11 @@ mod scaling_tests;
 #[cfg(all(test, target_os = "linux"))]
 #[path = "durable_control_file_tests.rs"]
 mod owned_file_tests;
+
+#[cfg(test)]
+#[path = "durable_control_production_tests.rs"]
+mod production_tests;
+
+#[cfg(test)]
+#[path = "durable_control_metrics_tests.rs"]
+mod metrics_tests;

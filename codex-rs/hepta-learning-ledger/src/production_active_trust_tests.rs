@@ -1,4 +1,5 @@
 use super::*;
+use crate::SignedEvidenceError;
 use pretty_assertions::assert_eq;
 
 fn activated_trust_until(expires_at: u64, now: u64) -> ActivatedLearningTrustV1 {
@@ -78,9 +79,12 @@ fn signed_decision_requires_current_distribution_without_writes_after_expiry()
         );
         // The role credential and signature remain valid after the root-signed
         // distribution expires, so signature admission alone is insufficient.
-        writer
-            .verifier()
-            .verify(LearningEvidenceRoleV1::Generator, &evidence, &payload, now)?;
+        LearningEvidenceVerifierV1::new(trust())?.verify(
+            LearningEvidenceRoleV1::Generator,
+            &evidence,
+            &payload,
+            now,
+        )?;
         let before = writer_file_bytes(&mut writer)?;
         let frontier = writer.witness_frontier()?;
         let result = writer.append_decision(Digest32::ZERO, request, &evidence, now);
@@ -91,8 +95,8 @@ fn signed_decision_requires_current_distribution_without_writes_after_expiry()
         } else {
             assert!(matches!(
                 result,
-                Err(ProductionLedgerError::Binding(
-                    "learning trust is not current"
+                Err(ProductionLedgerError::Evidence(
+                    SignedEvidenceError::ValidityWindow
                 ))
             ));
             assert!(writer.records()?.is_empty());

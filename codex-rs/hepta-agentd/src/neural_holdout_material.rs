@@ -142,6 +142,14 @@ pub(super) fn training(
         .filter(|record| sources.contains(&record.event_digest))
     {
         match &record.event {
+            LedgerEvent::AuthenticatedInputReservationV1(_)
+            | LedgerEvent::AuthenticatedDecisionV3(_)
+            | LedgerEvent::AuthenticatedReservedOutcomeV3(_) => {
+                return Err(
+                    "reserved source requires reservation-aware neural comparison profile"
+                        .to_owned(),
+                );
+            }
             LedgerEvent::AuthenticatedDecisionV2(decision) => {
                 if decision.objective_digest != dataset.snapshot.objective_digest
                     || decision.authentication_digest.is_zero()

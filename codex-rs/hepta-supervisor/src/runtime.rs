@@ -166,8 +166,11 @@ pub(crate) struct AgentSlot<P> {
     /// Preserve an automatic-restart fault across a fallible cleanup retry.
     #[cfg(not(unix))]
     pub observed_exit_restart_fault: Option<SupervisorError>,
+    /// Retain completed exit cleanup across a later control-journal ACK failure.
+    pub observed_exit_control_settled: bool,
     pub matrix: MatrixCompanionSlot<P>,
     pub deferred_agent_action: Option<DeferredAgentAction>,
+    pub pending_control: Option<crate::control::pending::PendingControl>,
     pub last_command: Option<AgentCommand>,
     pub restart_pending: bool,
     pub restart_not_before: Option<Instant>,
@@ -201,8 +204,10 @@ impl<P> AgentSlot<P> {
             exit_lease_removal: None,
             #[cfg(not(unix))]
             observed_exit_restart_fault: None,
+            observed_exit_control_settled: false,
             matrix: MatrixCompanionSlot::new(),
             deferred_agent_action: None,
+            pending_control: None,
             last_command: None,
             restart_pending: false,
             restart_not_before: None,

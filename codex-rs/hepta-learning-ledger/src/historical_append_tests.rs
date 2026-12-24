@@ -160,6 +160,9 @@ fn historical_credit_keeps_post_commit_witness_failure_unacknowledged_after_reop
     assert_eq!(before.1, poisoned.1);
 }
 
+#[path = "input_reservation_writer_tests.rs"]
+mod input_reservation_writer_tests;
+
 struct Episode {
     decision: ProductionDecisionV2,
     decision_evidence: SignedLearningEvidenceV1,

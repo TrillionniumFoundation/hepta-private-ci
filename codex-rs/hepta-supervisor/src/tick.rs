@@ -10,6 +10,7 @@ use crate::ProcessState;
 use crate::Supervisor;
 use crate::SupervisorError;
 use crate::SupervisorEventKind;
+use crate::control::ControlProgress;
 #[cfg(not(unix))]
 use crate::lease::PROCESS_LEASE_SCHEMA_VERSION;
 #[cfg(not(unix))]
@@ -61,6 +62,9 @@ impl<D: ProcessDriver> Supervisor<D> {
                     post_exit_fault = restart_fault;
                 }
             }
+        }
+        if slot.runtime.is_none() {
+            self.complete_operator_control(agent_id, slot)?;
         }
         if slot.runtime.is_none()
             && slot.release_change.is_none()
@@ -187,7 +191,7 @@ impl<D: ProcessDriver> Supervisor<D> {
                 restart_fault: slot.observed_exit_restart_fault.take(),
             });
         }
-        let observed_record = self.record(agent_id)?;
+        let mut observed_record = self.record(agent_id)?;
         let registry_generation = observed_record.lifecycle.generation;
         if registry_generation != runtime.generation && !runtime.fenced {
             self.kill_matrix_now(agent_id, slot)?;
@@ -205,6 +209,12 @@ impl<D: ProcessDriver> Supervisor<D> {
                 },
             );
         }
+        let control_result = self.retry_operator_control(agent_id, slot, runtime, now);
+        // A successful termination CAS changed the exact exit pre-state.
+        if observed_record.lifecycle.generation != runtime.generation {
+            observed_record = self.record(agent_id)?;
+        }
+        let control_blocks_restart = !matches!(&control_result, Ok(ControlProgress::Unchanged));
         let observation = runtime
             .process
             .poll(self.config.driver_poll_batch)
@@ -212,6 +222,7 @@ impl<D: ProcessDriver> Supervisor<D> {
         self.push_logs(slot, observation.logs);
         if matches!(&observation.state, ProcessState::ExitedPendingLogs(_)) {
             runtime.healthy = false;
+            control_result?;
             return Ok(RuntimeTickOutcome::Keep);
         }
         if let ProcessState::Exited(exit) = observation.state {
@@ -219,7 +230,10 @@ impl<D: ProcessDriver> Supervisor<D> {
             // exit finalization. If supervisord crashes between these durable
             // boundaries, recovery reuses the same pending attempt rather than
             // losing the restart intent after publishing Failed.
-            let restart_fault = if !runtime.fenced
+            let restart_fault = if control_blocks_restart {
+                control_result.err()
+            } else if !runtime.fenced
+                && slot.pending_control.is_none()
                 && matches!(runtime.phase, RuntimePhase::Running)
                 && slot.release_change.is_none()
                 && !slot.restart_pending
@@ -258,6 +272,9 @@ impl<D: ProcessDriver> Supervisor<D> {
                 runtime.phase = RuntimePhase::Killing;
                 slot.event(runtime.generation, SupervisorEventKind::KillRequested);
             }
+            return Ok(RuntimeTickOutcome::Keep);
+        }
+        if matches!(control_result?, ControlProgress::Handled) {
             return Ok(RuntimeTickOutcome::Keep);
         }
         let ProcessState::Running { healthy, drained } = observation.state else {
@@ -360,7 +377,12 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot: &mut AgentSlot<D::Process>,
         runtime: &mut AgentRuntime<D::Process>,
     ) -> Result<RuntimeTickOutcome, SupervisorError> {
-        self.settle_owned_exit(agent_id, slot, runtime)?;
+        if !slot.observed_exit_control_settled {
+            self.settle_owned_exit(agent_id, slot, runtime)?;
+            slot.observed_exit_control_settled = true;
+        }
+        self.complete_operator_control(agent_id, slot)?;
+        slot.observed_exit_control_settled = false;
         let pending = runtime.pending_exit.take().ok_or_else(|| {
             SupervisorError::Invalid("settled exit lost its original observation".to_owned())
         })?;
@@ -377,6 +399,14 @@ impl<D: ProcessDriver> Supervisor<D> {
         runtime: &AgentRuntime<D::Process>,
         exit: crate::ProcessExit,
     ) -> Result<(), SupervisorError> {
+        #[cfg(not(unix))]
+        if slot.observed_exit_control_settled {
+            self.complete_operator_control(agent_id, slot)?;
+            slot.observed_exit = None;
+            slot.exit_lease_removal = None;
+            slot.observed_exit_control_settled = false;
+            return Ok(());
+        }
         let record = self.record(agent_id)?;
         let fenced = runtime.fenced || record.lifecycle.generation != runtime.generation;
         let lease = ProcessLease {
@@ -420,6 +450,9 @@ impl<D: ProcessDriver> Supervisor<D> {
             );
         }
         slot.event(generation, SupervisorEventKind::Exited(exit));
+        slot.observed_exit_control_settled = true;
+        self.complete_operator_control(agent_id, slot)?;
+        slot.observed_exit_control_settled = false;
         slot.observed_exit = None;
         slot.exit_lease_removal = None;
         Ok(())

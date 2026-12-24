@@ -167,3 +167,11 @@ max-threads = 1
 [[profile.default.overrides]]
 filter = 'binary_id(=codex-hepta-agentd::five_agent_rolling_upgrade) & (test(=five_real_agentd_processes_roll_one_agent_without_stopping_peers) | test(=six_agent_fleet_lifecycle_keeps_peers_fair_and_isolated))'
 test-group = 'hepta_agentd_rolling_fleet'
+
+# This one qualification deliberately waits for its original 60-second source
+# grant to expire. Bound the harness separately without extending that grant,
+# changing the numerical gates, or automatically repeating the single fit.
+[[profile.default.overrides]]
+filter = 'package(=codex-hepta-agentd) & binary(=cell_head_artifact_publication) & test(=dense_cell_head_publication_one_fit_current_shadow_and_refusals)'
+slow-timeout = { period = "30s", terminate-after = 4 }
+retries = 0

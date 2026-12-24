@@ -16,6 +16,8 @@ pub mod controlled_funding;
 pub mod generation_driver;
 /// Model-manifest/grant state machine for native driver implementations.
 pub mod model_worker;
+/// Production native WAL and its independently durable metrics journal.
+pub mod production_metrics;
 
 // Keep the original numerical reference driver outside default product builds.
 // Unit tests exercise its original receipt and rejection oracles on the current
@@ -358,6 +360,10 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 
 #[cfg(test)]
 mod control_actor_signed_fixture;
+
+#[cfg(test)]
+#[path = "generation_owner_execution_tests.rs"]
+mod generation_owner_execution;
 
 #[cfg(test)]
 #[path = "lib_tests.rs"]

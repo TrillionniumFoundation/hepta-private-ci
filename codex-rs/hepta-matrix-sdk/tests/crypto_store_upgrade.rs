@@ -1,6 +1,14 @@
 #![cfg(feature = "crypto-migration-qualification")]
 //! Opens state emitted by the separately pinned real 0.18 SDK fixture producer.
 use codex_hepta_contracts::AgentId;
+use codex_hepta_matrix_protocol::MATRIX_BINDING_SCHEMA_VERSION;
+use codex_hepta_matrix_protocol::MatrixBindingV1;
+use codex_hepta_matrix_protocol::MatrixDeviceId;
+use codex_hepta_matrix_protocol::MatrixHomeserverUrl;
+use codex_hepta_matrix_protocol::MatrixRoomId;
+use codex_hepta_matrix_protocol::MatrixUserId;
+use codex_hepta_matrix_sdk::MatrixSdkPaths;
+use codex_hepta_matrix_sdk::MatrixSidecarConfig;
 use codex_hepta_matrix_store::MatrixDurableConfig;
 use codex_hepta_matrix_store::MatrixDurableStore;
 use codex_hepta_paths::HeptaFleetRoot;
@@ -27,9 +35,9 @@ async fn real_018_crypto_state_migrates_without_rotating_keys_or_hepta_cursor()
     let manifest: Value = serde_json::from_slice(&std::fs::read(fixture.join("manifest.json"))?)?;
     assert_eq!(manifest["sdk_version"], "0.18.0");
     assert_eq!(manifest["schema"], serde_json::json!([17]));
-    let crypto = fixture.join("crypto");
-    let database = crypto.join("matrix-sdk-crypto.sqlite3");
-    let schema: Vec<u8> = rusqlite::Connection::open(&database)?.query_row(
+    let original_crypto = fixture.join("crypto");
+    let original_database = original_crypto.join("matrix-sdk-crypto.sqlite3");
+    let schema: Vec<u8> = rusqlite::Connection::open(&original_database)?.query_row(
         "SELECT value FROM kv WHERE key='version'",
         [],
         |row| row.get(/*idx*/ 0),
@@ -45,6 +53,40 @@ async fn real_018_crypto_state_migrates_without_rotating_keys_or_hepta_cursor()
     let layout = HeptaFleetRoot::parse(temp.path().canonicalize()?)?
         .layout()
         .agent(&AgentId::parse("018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12")?);
+    let old_root = layout.matrix_root().join("matrix-sdk-0.18");
+    let old_state = old_root.join("state");
+    std::fs::create_dir_all(&old_state)?;
+    for entry in std::fs::read_dir(&original_crypto)? {
+        let entry = entry?;
+        assert!(entry.file_type()?.is_file());
+        std::fs::copy(entry.path(), old_state.join(entry.file_name()))?;
+    }
+    let session_bytes = serde_json::to_vec(&serde_json::json!({
+        "user_id": user,
+        "device_id": device,
+        "access_token": "isolated-legacy-session-token",
+        "refresh_token": "isolated-legacy-refresh-token",
+    }))?;
+    std::fs::write(old_root.join("session.json"), &session_bytes)?;
+    let config = MatrixSidecarConfig {
+        binding: MatrixBindingV1 {
+            schema_version: MATRIX_BINDING_SCHEMA_VERSION,
+            agent_id: layout.agent_id().clone(),
+            revision: 1,
+            homeserver: MatrixHomeserverUrl::parse("https://legacy-fixture.invalid")?,
+            expected_mxid: MatrixUserId::parse(user.as_str())?,
+            expected_device_id: MatrixDeviceId::parse(device.as_str())?,
+            allowed_rooms: vec![MatrixRoomId::parse(room.as_str())?],
+            allowed_senders: vec![MatrixUserId::parse(user.as_str())?],
+            require_explicit_mention: true,
+        },
+        matrix_generation: 1,
+        sync_timeline_limit: 32,
+        sync_timeout: std::time::Duration::from_secs(/*secs*/ 1),
+    };
+    let paths = MatrixSdkPaths::prepare(&layout, &config)?;
+    let crypto = paths.state();
+    let database = crypto.join("matrix-sdk-crypto.sqlite3");
     let owner = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
     let before = owner
         .commit_sync_batch(
@@ -59,7 +101,7 @@ async fn real_018_crypto_state_migrates_without_rotating_keys_or_hepta_cursor()
         .checkpoint;
     for _ in 0..2 {
         let store = SqliteCryptoStore::open(
-            &crypto,
+            crypto,
             /*passphrase*/ Some("isolated-fixture-passphrase"),
         )
         .await?;
@@ -132,6 +174,7 @@ async fn real_018_crypto_state_migrates_without_rotating_keys_or_hepta_cursor()
                 .await?,
             Some(before.clone())
         );
+        assert_eq!(std::fs::read(paths.session())?, session_bytes);
         store.close().await?;
         drop(machine);
         drop(store);
@@ -148,5 +191,14 @@ async fn real_018_crypto_state_migrates_without_rotating_keys_or_hepta_cursor()
         );
     }
     owner.close().await;
+    drop(owner);
+    let reopened_owner = MatrixDurableStore::open(&layout, MatrixDurableConfig::default()).await?;
+    assert_eq!(
+        reopened_owner
+            .sync_checkpoint(/*binding_revision*/ 1, /*generation*/ 1)
+            .await?,
+        Some(before)
+    );
+    reopened_owner.close().await;
     Ok(())
 }
