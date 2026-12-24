@@ -1,0 +1,111 @@
+{
+  "schema": "hepta.nonstrict.saved-values.plan.v1",
+  "phase": "SOURCE_ONLY_NOT_EXECUTED",
+  "protocol_version": 1,
+  "cases": [
+    {
+      "case": "v3_adaptive_original",
+      "nodes_checked": 26,
+      "legal_actions_checked": 50,
+      "admitted_actions": 49,
+      "original_v1_certified_nodes": 20,
+      "original_v1_unresolved_nodes": 6,
+      "newly_resolved_nodes": 6,
+      "selected_root_action": "mp1.emit",
+      "all_state_policy_certified_conditional": true
+    },
+    {
+      "case": "v3_clean_original",
+      "nodes_checked": 1,
+      "legal_actions_checked": 1,
+      "admitted_actions": 1,
+      "original_v1_certified_nodes": 1,
+      "original_v1_unresolved_nodes": 0,
+      "newly_resolved_nodes": 0,
+      "selected_root_action": "mp1.emit",
+      "all_state_policy_certified_conditional": true
+    },
+    {
+      "case": "v3_committed_text_original",
+      "nodes_checked": 3,
+      "legal_actions_checked": 3,
+      "admitted_actions": 3,
+      "original_v1_certified_nodes": 3,
+      "original_v1_unresolved_nodes": 0,
+      "newly_resolved_nodes": 0,
+      "selected_root_action": "mp1.refine-text",
+      "all_state_policy_certified_conditional": true
+    },
+    {
+      "case": "v3_fee_variant",
+      "nodes_checked": 26,
+      "legal_actions_checked": 50,
+      "admitted_actions": 26,
+      "original_v1_certified_nodes": 26,
+      "original_v1_unresolved_nodes": 0,
+      "newly_resolved_nodes": 0,
+      "selected_root_action": "mp1.emit",
+      "all_state_policy_certified_conditional": true
+    },
+    {
+      "case": "deterministic_gain",
+      "nodes_checked": 21,
+      "legal_actions_checked": 41,
+      "admitted_actions": 21,
+      "original_v1_certified_nodes": 21,
+      "original_v1_unresolved_nodes": 0,
+      "newly_resolved_nodes": 0,
+      "selected_root_action": "mp1.refine-text",
+      "all_state_policy_certified_conditional": true
+    },
+    {
+      "case": "tiny_positive_gap",
+      "nodes_checked": 26,
+      "legal_actions_checked": 50,
+      "admitted_actions": 46,
+      "original_v1_certified_nodes": 21,
+      "original_v1_unresolved_nodes": 5,
+      "newly_resolved_nodes": 5,
+      "selected_root_action": "mp1.refine-text",
+      "all_state_policy_certified_conditional": true
+    }
+  ],
+  "expectation_basis": "Known pinned synthetic fixtures and symbolic structure, not a blinded generalization experiment. These are expectations, not new run results.",
+  "controls": 11,
+  "totals": {
+    "graphs": 6,
+    "ready_nodes": 103,
+    "legal_actions": 195,
+    "joint_atoms": 199,
+    "admitted_actions_expected": 146,
+    "old_unresolved_expected": 11
+  },
+  "budgets": {
+    "program_wall_seconds": 45,
+    "host_timeout_seconds": 60,
+    "host_memory_max_bytes": 268435456,
+    "host_cpu_quota_percent": 100,
+    "input_bytes": 2097152,
+    "single_file_bytes": 131072,
+    "output_bytes": 4194304,
+    "single_output_bytes": 1048576,
+    "graph_nodes": 103,
+    "graph_actions": 195,
+    "graph_atoms": 199,
+    "trace_nodes": 103,
+    "gate_attempts": 195,
+    "control_gate_attempts": 9,
+    "control_interval_attempts": 2
+  },
+  "operation_scope": "integer parsing, comparisons, complete-menu/rank/law count checks and byte integrity only; zero exp/log/Bellman/model/Native calls",
+  "identity_rule": "One fixed authorized run_v1; no retry, interval tolerance, replacement data, or original-v1 rewrite.",
+  "forbidden": [
+    "v1 solver or fixture rerun",
+    "interval_math import",
+    "exp or log evaluation",
+    "F64 continuation treated as true Qstar",
+    "Native selector/real backend closure claim",
+    "model or NPZ access",
+    "changing original v1 unresolved results"
+  ]
+}
