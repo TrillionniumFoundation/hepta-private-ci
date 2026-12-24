@@ -394,6 +394,7 @@ pub use state::AgentdMemoryPhysicalAdaptersV1;
 pub use state::AgentdMemoryPhysicalEvidenceV1;
 pub use state::AgentdMemoryPhysicalInputV1;
 pub use state::AgentdMemoryPhysicalMaterialsV1;
+pub use state::AgentdMemoryPhysicalReadV1;
 pub use state::AgentdMemoryPhysicalScopeV1;
 pub use state::AgentdMemoryRankPredictionsV1;
 pub use state::AgentdObjectiveMemoryTurnInputV1;

@@ -5,19 +5,14 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use codex_extension_api::EPHEMERAL_OBJECTIVE_MEMORY_CONTEXT_SOURCE;
 use codex_extension_api::EphemeralModelInputContext;
 use codex_extension_api::EphemeralModelInputContributor;
 use codex_extension_api::EphemeralModelInputProposal;
-use codex_extension_api::EphemeralModelInputSource;
 use codex_extension_api::ExtensionData;
 use codex_extension_api::HostedModelConfigurationObservationV1;
-use codex_extension_api::HostedModelRequestEncodingV1;
 use codex_extension_api::ModelProviderPolicyError;
 use codex_extension_api::ModelProviderPolicyFuture;
-use codex_extension_api::ModelProviderRequestKind;
 use codex_extension_api::ModelProviderSha256Digest;
-use codex_extension_api::ModelProviderTransport;
 use codex_extension_api::ObjectiveMemoryInputOwnerV1;
 use codex_hepta_context_compiler::CanonicalSerializedContextV2;
 use codex_hepta_context_compiler::ContextAdmissionRecordV2;
@@ -50,11 +45,14 @@ mod encoding;
 #[path = "objective_memory_physical_preparation.rs"]
 mod preparation;
 
+#[path = "objective_memory_physical_materials.rs"]
+mod materials;
+pub use materials::AgentdMemoryPhysicalReadV1;
+
 #[path = "objective_memory_physical_source.rs"]
 mod submission_source;
 
 use attempt::MemoryAttempt;
-use attempt::MemoryGuard;
 use encoding::MemoryPayload;
 
 /// A caller must obtain all of these from its independently admitted owners.
@@ -249,159 +247,6 @@ struct MemoryCompilation {
     provider_tokenizer_identity: ExactTokenizerIdentityV2,
     maximum_final_request_tokens: u64,
     predictions: AgentdMemoryRankPredictionsV1,
-}
-
-impl<A: AgentdMemoryPhysicalAdaptersV1 + 'static> AgentdMemoryPhysicalInputV1<A> {
-    /// The actual extension callback may retain the opaque readback by exact
-    /// attempt ID. Both source gates travel in the returned one-shot proposal.
-    pub async fn prepare_attempt(
-        &self,
-        input: EphemeralModelInputContext<'_>,
-    ) -> Result<
-        (
-            EphemeralModelInputProposal,
-            AgentdMemoryPhysicalEvidenceV1<A>,
-        ),
-        AgentdError,
-    > {
-        if input.schema_version != codex_extension_api::EPHEMERAL_MODEL_INPUT_SCHEMA_VERSION
-            || input.max_content_bytes == 0
-            || input.max_content_tokens == 0
-            || input.max_content_bytes
-                > codex_extension_api::EPHEMERAL_MODEL_INPUT_MAX_CONTENT_BYTES
-            || input.max_content_tokens
-                > codex_extension_api::EPHEMERAL_MODEL_INPUT_MAX_CONTENT_TOKENS
-            || input.request_kind != ModelProviderRequestKind::Turn
-            || !input.generate
-            || input.transport != ModelProviderTransport::Http
-            || input.thread_id != self.scope.thread_id
-            || input.turn_id != self.scope.turn_id
-            || input.cwd != self.scope.cwd
-            || input.thread_store.level_id() != input.thread_id
-            || input.turn_store.level_id() != input.turn_id
-        {
-            return Err(invalid(
-                "physical Memory request differs from the actual host scope",
-            ));
-        }
-        let configuration = input
-            .turn_store
-            .get::<HostedModelConfigurationObservationV1>()
-            .ok_or_else(|| invalid("actual model-client configuration observation missing"))?;
-        configuration
-            .revalidate_for_request(input.provider_id, input.model, Some(input.request_kind))
-            .map_err(policy_error)?;
-        if configuration.configuration().encoding != HostedModelRequestEncodingV1::ResponsesJson {
-            return Err(invalid(
-                "Memory exact-request composition requires Responses JSON",
-            ));
-        }
-        let adapters = preparation::prepare(
-            &self.source,
-            Arc::clone(&self.adapters),
-            &input,
-            &configuration,
-        )
-        .await?;
-        // Every physical attempt starts at the original signed publication and
-        // actual SQLite/KG/rank route. Retained rows are never replayed as current.
-        let memory = self.source.read_candidates(&self.query, self.limit).await?;
-        let predictions = memory.observe_rank_predictions().await?;
-        let materials = adapters.compilation_materials(&memory, &predictions, &input)?;
-        let canonical_request_budget = if let Some(original) = &self.canonical_prompt {
-            original
-                .require_provider(input.provider_id, input.model)
-                .map_err(invalid)?;
-            if &materials.request.model_profile != original.model_profile()
-                || materials.request.prompt_portfolio_digest
-                    != original.compiled().portfolio_receipt_digest
-            {
-                return Err(invalid(
-                    "Memory material differs from the prepared canonical profile or Prompt portfolio",
-                ));
-            }
-            Some(original.compiled().compiled.receipt().token_upper_bound())
-        } else {
-            None
-        };
-        let mut compilation =
-            compile_memory(memory, predictions, materials, adapters.as_ref(), &input)?;
-        if let Some(budget) = canonical_request_budget {
-            // The actual complete provider body must fit both original Context
-            // owners' budgets. A later Memory material cannot widen the original
-            // canonical Prompt preparation's request limit.
-            compilation.maximum_final_request_tokens =
-                compilation.maximum_final_request_tokens.min(budget);
-        }
-        let payload = MemoryPayload::from_memory(&compilation.context)?;
-        let byte_count =
-            u32::try_from(payload.content.len()).map_err(|_| invalid("Memory byte bounds"))?;
-        if byte_count == 0 || byte_count > input.max_content_bytes {
-            return Err(invalid(
-                "complete Memory payload exceeds the unchanged physical input byte budget",
-            ));
-        }
-        let exact_tokens = adapters
-            .count_tokens(payload.content.as_bytes())
-            .map_err(invalid)?;
-        if adapters.tokenizer_digest() != compilation.context.profile.tokenizer_digest
-            || exact_tokens == 0
-        {
-            return Err(invalid(
-                "physical payload tokenizer changed or returned an empty count",
-            ));
-        }
-        let claim = u32::try_from(exact_tokens.max(u64::from(byte_count)))
-            .map_err(|_| invalid("Memory token claim"))?;
-        if claim > input.max_content_tokens
-            || input
-                .model_context_window
-                .is_some_and(|window| window <= 0 || i64::from(claim) > window)
-        {
-            return Err(invalid(
-                "complete Memory payload exceeds the unchanged physical input token budget",
-            ));
-        }
-        let contribution_read = compilation.context.revalidate_memory().await?;
-        adapters.require_ready_for_physical_attempt(input.attempt_id, &configuration)?;
-        configuration.revalidate().map_err(policy_error)?;
-        let source_binding = source_binding(&compilation, &payload, &input, &configuration)?;
-        let content_hash = ModelProviderSha256Digest::parse(
-            Digest32::of_bytes(payload.content.as_bytes()).to_string(),
-        )
-        .map_err(policy_error)?;
-        let proposal = EphemeralModelInputProposal::new(
-            EphemeralModelInputSource::parse(EPHEMERAL_OBJECTIVE_MEMORY_CONTEXT_SOURCE)
-                .map_err(policy_error)?,
-            input.attempt_id,
-            input.base_logical_request_sha256.clone(),
-            input.thread_id,
-            input.turn_id,
-            source_binding,
-            content_hash,
-            payload.content.clone(),
-            claim,
-        )
-        .map_err(policy_error)?;
-        let attempt = Arc::new(MemoryAttempt::new(
-            AttemptIdentity {
-                attempt_id: input.attempt_id.to_owned(),
-                thread_id: input.thread_id.to_owned(),
-                turn_id: input.turn_id.to_owned(),
-                provider_id: input.provider_id.to_owned(),
-                model: input.model.to_owned(),
-                configuration: configuration.as_ref().clone(),
-            },
-            compilation,
-            payload,
-            adapters,
-            contribution_read,
-        ));
-        let proposal = proposal
-            .with_final_use_guard(Box::new(MemoryGuard(Arc::clone(&attempt))))
-            .with_encoded_body_observer(attempt.clone());
-        Ok((proposal, AgentdMemoryPhysicalEvidenceV1(attempt)))
-    }
 }
 
 impl<A: AgentdMemoryPhysicalAdaptersV1 + 'static> EphemeralModelInputContributor

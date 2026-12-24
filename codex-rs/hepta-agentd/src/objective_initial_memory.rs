@@ -29,6 +29,7 @@ pub use context::AgentdMemoryPhysicalAdaptersV1;
 pub use context::AgentdMemoryPhysicalEvidenceV1;
 pub use context::AgentdMemoryPhysicalInputV1;
 pub use context::AgentdMemoryPhysicalMaterialsV1;
+pub use context::AgentdMemoryPhysicalReadV1;
 pub use context::AgentdMemoryPhysicalScopeV1;
 pub use context::AgentdSerializedMemoryContextV1;
 

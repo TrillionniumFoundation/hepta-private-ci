@@ -44,6 +44,7 @@ pub use initial_memory::AgentdMemoryPhysicalAdaptersV1;
 pub use initial_memory::AgentdMemoryPhysicalEvidenceV1;
 pub use initial_memory::AgentdMemoryPhysicalInputV1;
 pub use initial_memory::AgentdMemoryPhysicalMaterialsV1;
+pub use initial_memory::AgentdMemoryPhysicalReadV1;
 pub use initial_memory::AgentdMemoryPhysicalScopeV1;
 pub use initial_memory::AgentdMemoryRankPredictionsV1;
 pub use initial_memory::AgentdOwnedMemoryCandidatesV1;
