@@ -64,6 +64,13 @@ python check_auditory.py
 python check_listener.py
 python check_score_edit.py
 python check_score_route.py
+python check_carriers.py
+python check_analog.py
+python check_pilots.py
+python check_views.py
+python check_match.py
+python check_single.py
+python check_group_hia.py
 ```
 
 | 重现实验 | 原理、命令与原始记录 |
@@ -84,6 +91,8 @@ python check_score_route.py
 | 从观测写入每一层 | [教师训练、完整和最小观测](ALL_LAYERS.md) · [分段精度](SCALAR.md) |
 | 语音脉冲输入 | [数据与基线](SHD.md) · [时钟](CLOCKS.md) · [直接写入](SPEECH_WRITE.md) · [权重与回放](LISTENER.md) |
 | 同正则分数变换 | [判别头](SCORE_SPACE.md) · [HIA 逐行判断](HIA_SCORES.md) |
+| 连续记忆、定标、终值量化 | [长序列恢复](DELAYED.md) |
+| 跨模态预测与新评分头 | [条件均值](VIEWS.md) · [单条及成组匹配](MATCHING.md) · [HIA 训练矩](GROUP_HIA.md) |
 | 新增和变动分支 | [差分重放](REFRESH.md) |
 
 ## 计算环境
@@ -214,3 +223,76 @@ cmp "$out/r2_sources.json" r2_sources.json
 ```
 
 跨分支树按内容身份去重，固定主树按路径计数。若任一提交已不可得，相应快照无法从当前远端完整重放。另取独立的 Git 引用前缀后可用 `python inventory.py refs/remotes/audit` 和 `python sources.py refs/remotes/audit` 重新获取活跃分支统计，主树仍使用明确固定的基线。跨帧实验步骤见[补充复算](BALANCE.md)。
+
+## 4,096 帧和标定试验
+
+从本研究目录出发，写入新的临时目录。以下两段独立。每条命令生成的数据用于下一步。已有两条共同后续的生成方式见 [LONG_GRAD.md](LONG_GRAD.md)。不同系统的进程耗时会变，近奇异方向的伪逆可能在平局时有差异。
+
+```bash
+set -eu
+src=$PWD
+out=$(mktemp -d)
+export PYTHONPATH="$src:$src/..:${PYTHONPATH:-}"
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+cp carriers.json messages.json messages_new.json "$out/"
+(
+cd "$out"
+python "$src/carrier_paths.py" --workers 6 > traces.jsonl
+python -c 'import json,sys
+print(json.dumps([json.loads(s) for s in sys.stdin],separators=(",",":")))' \
+  < traces.jsonl > carrier_data.json
+python "$src/carrier_paths.py" --derivatives > carrier_deriv.json
+python "$src/carrier_eval.py" > carrier_eval.json
+for series in flip analog gain pilot; do
+  case $series in
+    analog) end=7 ;;
+    pilot) end=6 ;;
+    *) end=3 ;;
+  esac
+  seq 0 "$end" | xargs -P 4 -I '{}' python "$src/${series}_paths.py" '{}' .
+  python "$src/${series}_eval.py" > "${series}_metrics.json"
+done
+for k in carriers analog pilots; do python "$src/check_$k.py"; done
+)
+```
+
+## 视听特征、单条评分和 HIA 汇总
+
+先按 [FUSION.md](FUSION.md)、[ADDITIONAL.md](ADDITIONAL.md)、[INTENSITY.md](INTENSITY.md) 准备本地 `AV_CACHE` 与固定版本的 `CREMA` 指针仓，在 `AV_CACHE` 中保留 `files` 与三个 npz。前置步骤包括参数化的音视频解码、清单校验及分组。仅做归档检查无须解码。若只重新生成 Python 模型，到 `single_score.py` 为止即可。HIA 对象生成依赖上文钉住的 Hepta 版本。下例用 `HEPTA_SOURCE` 指向其源码目录。需要能导入 `hepta.cli` 的 Python 环境。
+
+```bash
+set -eu
+src=$PWD
+out=$(mktemp -d)
+export PYTHONPATH="$out:$src:$src/..:${HEPTA_SOURCE:-}:${PYTHONPATH:-}"
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+cp media.json followup.json intensity_data.json "$out/"
+python smooth_package.py "$out/smooth_device.py"
+python contract_package.py "$out/chart_device.py"
+(
+cd "$out"
+python "$src/audit_tracks.py" > tracks.json
+cmp tracks.json "$src/tracks.json"
+for t in A V ATI VTI; do
+  python "$src/cross_view.py" "$t" .
+  python "$src/cross_view.py" "$t" . --extra
+done
+for t in A V AT VT ATI VTI; do
+  python "$src/script_view.py" "$t" .
+  python "$src/match_views.py" "$t" .
+done
+for t in A V; do python "$src/single_score.py" "$t" .; done
+for k in views match single; do python "$src/check_$k.py"; done
+for k in moment_pair bounded_pair; do
+  python -c 'from hepta.cli import hia_main;raise SystemExit(hia_main())' \
+    build "$src/$k.hepta" -o "$k.o"
+done
+for t in A V; do
+  python "$src/group_fit.py" "$t" . --object moment_pair.o
+  python "$src/plane_fit.py" "$t" . --old moment_pair.o --block bounded_pair.o
+done
+python "$src/check_group_hia.py" --objects moment_pair.o bounded_pair.o
+)
+```
+
+单独核对两个本机对象可在存档目录运行最后一条命令并给出二者的实际路径。训练与重建须在相同的数值环境中执行，程序会在预测摘要漂移时退出。原始帧、音频及解码缓存不进入 Git。原实验按方向并发，上例逐方向执行可降低峰值内存。报告的时间不应与不同环境的再运行逐字比较。
