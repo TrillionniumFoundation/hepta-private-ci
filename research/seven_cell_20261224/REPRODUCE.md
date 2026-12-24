@@ -1,5 +1,7 @@
 # 构建和复核
 
+[后续构建和数据复核](REPRODUCE_MORE.md)覆盖新增的 8 个 HIA 标量核、学习协调器、历史信用、公开轨迹和第二次全仓清点。下文为首轮复现条件。
+
 ## 1. 最短路径
 
 以下命令在本分支仓库根目录执行。采用 Linux x86-64、CPython 3.12.16、NumPy 2.3.5、scikit-learn 1.8.0、SciPy 1.17.0、GNU ld 2.44。另需 Git、GNU patch、gzip 和 tar。`HEPTA` 指向 [Hepta](https://github.com/TrillionniumFoundation/Hepta/tree/62649f3b05e84ef1309837de52958ca6df8fb923) 的干净检出。`DIGITS` 指向 [UCI 原始压缩包](https://archive.ics.uci.edu/static/public/80/optical+recognition+of+handwritten+digits.zip) 中直接提取的 `optdigits.tra`。源库为 [Alpaydin 与 Kaynak](https://doi.org/10.24432/C50P49)。不要重排、重存或转换行尾。本分支没有复制数据集。

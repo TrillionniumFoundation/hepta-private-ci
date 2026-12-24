@@ -1,6 +1,6 @@
 # 续研复核
 
-以下均使用本目录中的源码。工具链、UCI 手写字和原 Rust 依赖见[第一份说明](REPRODUCE.md)。本轮标量原生库总数为 18，分别为原 12 个、逐次判定 2 个、付费规划 1 个、延迟混合 2 个和集合合并 1 个。另有历史 ABI 端口和外部保留的缓冲区 ELF，不计入本次编译数。
+以下均使用本目录中的源码。工具链、UCI 手写字和原 Rust 依赖见[第一份说明](REPRODUCE.md)。本轮标量原生库总数为 20，分别为原 12 个、逐次判定 2 个、付费规划 1 个、延迟混合 2 个、集合合并 1 个、条件预测 1 个和压缩计数 1 个。另有历史 ABI 端口和外部保留的缓冲区 ELF，不计入本次编译数。
 
 ## 不依赖外部语料的复核
 
@@ -15,7 +15,7 @@ T=$(mktemp -d)
 python3 -B extended_check.py "$HEPTA"
 ```
 
-[扩展复核](extended_check.py) 在全新目录中构建五组动态库，逐项比较构建输出、HIA 整数计算、有限期决策、延迟混合、合并和随机重排的精确期望。另行用 NumPy 重新计算逐次判定，并与 CPU、T4 记录扣除设备、版本和用时后对比。对真实历史只核对已发布记录的数值和关系。没有在此步骤中重新执行 Rust 服务、设备程序或历史损失调用。
+[扩展复核](extended_check.py) 在全新目录中构建七组动态库，逐项比较构建输出、HIA 整数计算、有限期决策、延迟混合、合并和随机重排的精确期望。另行用 NumPy 重新计算逐次判定，并与 CPU、T4 记录扣除设备、版本和用时后对比。对真实历史只核对已发布记录的数值和关系。没有在此步骤中重新执行 Rust 服务、设备程序或历史损失调用。
 
 ## 公开语料回放
 
@@ -27,7 +27,7 @@ python3 -B extended_check.py "$HEPTA"
 
 ```sh
 python3 -B build_hia.py "$HEPTA" "$T/libs" > "$T/hia.json"
-for group in evidence fund trace merge
+for group in evidence fund trace merge branch leaf
 do
     python3 -B build_more.py "$group" "$HEPTA" "$T/$group" > "$T/$group.json"
     cp "$T/$group/"*.so "$T/libs/"
@@ -50,11 +50,15 @@ python3 -B partition_native.py "$T/libs" > "$T/merge_checks.json"
 (cd "$T" && python3 -B "$R/evidence.py" --numpy-reference)
 ```
 
-三个单独的 T4 入口为 [evidence.py](evidence.py)、打包生成的 `fund_gpu.py` 和 `cross_gpu.py`。每个入口在空目录写入自己的 `result.json`。远端已回收的产物分别为 [evidence_t4.json](evidence_t4.json)、[fund_t4.json](fund_t4.json) 和 [cross_t4.json](cross_t4.json)。当前提交包含模拟所需的生成代码与数值检查，不需要调度新的设备来核对现有报告。T4 抽样结果依赖随机数实现，其他设备或库版本不保证逐次相同。
+前三个单独的 T4 入口为 [evidence.py](evidence.py)、打包生成的 `fund_gpu.py` 和 `cross_gpu.py`。每个入口在空目录写入自己的 `result.json`。远端已回收的产物分别为 [evidence_t4.json](evidence_t4.json)、[fund_t4.json](fund_t4.json) 和 [cross_t4.json](cross_t4.json)。当前提交包含模拟所需的生成代码与数值检查，不需要调度新的设备来核对现有报告。T4 抽样结果依赖随机数实现，其他设备或库版本不保证逐次相同。
+
+## 模拟助手和稀疏条件树
+
+[动作预测](ACTION_ZH.md)给出三个公开档案、投影实现与按任务更新的方法。[分支模型](BRANCH_ZH.md)给出第四个成功的 T4 入口、一次输入分支失败的说明、完整 CPU 复核与原数据回放。[压缩状态](LEAF_ZH.md)给出逐任务恢复和未来分化试验。上述三项的整数统计、两个新增 HIA 核、3,072 种任务到达顺序的重新学习及其 CPU/T4 对账已纳入 `extended_check.py`。原始轨迹预处理需另按动作预测说明执行。不要把同一份读过的公开档案重复计算为新的终评数据。
 
 ## 工程与清点
 
 - [学习协调器](OBSERVED_ZH.md) 复核需要实际包、Cargo 缓存、训练集、内核库和新目录。
-- [单次损失](QUARTER_ZH.md) 的原始保留材料不能由公开摘要还原。只复核既有结果，不重复原调用。
+- [单次损失](QUARTER_ZH.md) 的原始保留材料不能由公开摘要还原。只复核既有结果，不重复原调用。另有[新版接口的只读复核](PREFIX_HISTORY_ZH.md)，固定在相应候选提交。
 - [原成本前缀](v4/PREFIX_ZH.md)、[阶段复用](v4/PHASE_ZH.md) 和 [S1 V2 宿主接线](v4/WIRING_ZH.md) 分开执行，避免混用两套增量实现。
 - [第二次清点](refresh_inventory.py) 从首份压缩清单及 [19 条增删记录](refs_delta.json) 还原 5,903 个分支的固定快照。在有全部相应 Git 对象的仓库中运行 `python3 -B "$R/refresh_inventory.py" --sources`。只验证树可省去 `--sources`。脚本禁止隐式抓取缺失对象。
