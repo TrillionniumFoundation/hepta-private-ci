@@ -1,0 +1,23 @@
+{
+  "schema": "ndu.e96.driver-independent-review-manifest.v1",
+  "root": "/home/qian-qi/.cache/ndu-e96-driver-independent-review-282018167c22-v1",
+  "files": {
+    "REVIEW_ZH.md": {
+      "bytes": 6761,
+      "sha256": "4726088e2940041e6443d047f4d474eb5f3a1bf2a533958285a585ad64a02138",
+      "lines": 47
+    },
+    "SOURCE_READ_BINDINGS.json": {
+      "bytes": 8840,
+      "sha256": "faeba9fecd77d5b8d3a9fb95bc357d70be48685595d2dbb5d4950188734de330",
+      "lines": 191
+    }
+  },
+  "source_only": true,
+  "status": "two_failure_boundary_findings_no_scientific_execution",
+  "original_driver_manifest_sha256": "1e184896c4e02c7eada382282df1ca3bc316804b43bf024dba23fded7cf4d3fb",
+  "findings": [
+    "F1 gzip remaining-budget read boundary",
+    "F2 primary read failure and close/timing preservation"
+  ]
+}
