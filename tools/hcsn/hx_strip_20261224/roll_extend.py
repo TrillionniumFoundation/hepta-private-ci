@@ -17,27 +17,57 @@ from roll_har import output, load, SEEDS, BATCH, info
 
 
 def slope(logits, y):
-    def derivative(t):
-        p = torch.softmax(logits * t, 1)
-        return float(((p * logits).sum(1) - logits.gather(1, y[:, None]).flatten()).mean())
+    if (
+        logits.ndim != 2
+        or y.shape != (len(logits),)
+        or not len(y)
+        or logits.size(1) < 2
+        or not logits.isfinite().all()
+    ):
+        raise ValueError("invalid calibration scores")
+    diff = logits.double() - logits.gather(1, y[:, None]).double()
+    others = diff.clone()
+    others.scatter_(1, y[:, None], -torch.inf)
+    peak = others.max(1).values
+    errors = int((peak > 0).sum())
+    ties = int((peak == 0).sum())
 
-    lo, hi = 0.0, 1.0
-    while hi < 65536 and derivative(hi) < 0:
-        hi *= 2
-    if derivative(hi) < 0:
-        raise ArithmeticError("unbounded temperature optimum")
-    for _ in range(52):
-        m = (lo + hi) / 2
-        if derivative(m) < 0:
-            lo = m
-        else:
-            hi = m
-    t = (lo + hi) / 2
-    return (
-        t,
-        derivative(t),
-        float(F.cross_entropy(logits, y)),
-        float(F.cross_entropy(logits * t, y)),
+    def derivative(t):
+        return float((torch.softmax(diff * t, 1) * diff).sum(1).mean())
+
+    def loss(t):
+        if t == 0:
+            return float(torch.tensor(diff.size(1), dtype=torch.double).log())
+        s = t * others
+        return float(torch.logaddexp(s.logsumexp(1), s.new_zeros(len(s))).mean())
+
+    if not errors:
+        t, status = 1.0, "identity"
+    elif derivative(0) >= 0:
+        t, status = 0.0, "uniform"
+    else:
+        lo, hi = 0.0, 1.0
+        while hi < 65536 and derivative(hi) < 0:
+            hi *= 2
+        if derivative(hi) < 0:
+            raise ArithmeticError("failed to bracket finite optimum")
+        for _ in range(60):
+            m = (lo + hi) / 2
+            if derivative(m) < 0:
+                lo = m
+            else:
+                hi = m
+        t, status = (lo + hi) / 2, "finite"
+    return dict(
+        t=t,
+        status=status,
+        errors=errors,
+        ties=ties,
+        n=len(y),
+        derivative=derivative(t),
+        before=loss(1.0),
+        after=loss(t),
+        max_rival=float(peak.max()),
     )
 
 
@@ -56,7 +86,7 @@ def calibrate(net, x, y):
         s = layer(raw[subset, start:end]).double()
         values = slope(torch.cat([s, torch.zeros_like(s[:, :1])], 1), label[subset])
         stats.append(values)
-        t = values[0]
+        t = values["t"]
         w = layer.weight.double() * t
         b = layer.bias.double() * t
         layer.weight.copy_(w * net.sd[start:end])
@@ -159,4 +189,4 @@ if __name__ == "__main__":
     corpus = whole()
     for j in args.tasks:
         result = evaluate(corpus, min(j, 10), SEEDS[j % 5])
-        Path(f"roll_extend_{j}.json").write_text(json.dumps(result, allow_nan=False) + "\n")
+        Path(f"roll_corrected_{j}.json").write_text(json.dumps(result, allow_nan=False) + "\n")
