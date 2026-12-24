@@ -448,6 +448,9 @@ async fn consume_reader_case(
 #[path = "objective_memory_authority_reader_tests.rs"]
 mod stable_reader;
 
+#[path = "generation_memory_authority_materials_tests.rs"]
+mod material_issuer;
+
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn physical_memory_public_authority_reader_reaches_original_guard_and_body() {
     consume_with_actual_authority(false, false).await;
