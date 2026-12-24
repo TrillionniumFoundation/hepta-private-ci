@@ -1,0 +1,66 @@
+--- a/qualification_cases.py
++++ b/qualification_cases.py
+@@ -6,6 +6,7 @@
+ import traceback
+ from types import SimpleNamespace
+ from fixture_fs import FakeOS, patched
++from fixture_reference import ReferenceFS, OUTPUT
+ 
+ 
+ def need(ok, code):
+@@ -15,6 +16,7 @@
+ 
+ def base_objects(helper, fs, official):
+     fixed = copy.deepcopy(official)
++    fixed['protected_reference'] = copy.deepcopy(fs.proof)
+     st = fs.nodes[helper.REFERENCE]
+     known = {"owner": helper.NAME, "identity": dict(helper.IDENTITY), "stat": [
+         st.st_dev, st.st_ino, st.st_mode, st.st_size, st.st_mtime_ns, st.st_ctime_ns]}
+@@ -116,7 +118,8 @@
+     kind = type("FiniteGuardOwner", (), {n: scope[n] for n in names})
+     owner = kind()
+     fixed, dist, known, regions = base_objects(helper, fs, official)
+-    owner.wheels = SimpleNamespace(cache={(helper.NAME, helper.VERSION): fixed}, wire_bytes=0, requests=[])
++    owner.wheels = SimpleNamespace(cache={(helper.NAME, helper.VERSION): fixed}, wire_bytes=0, requests=[],
++        output=fs.path(OUTPUT), protected_reference_attempts=[], retained_reference_bytes=704288)
+     owner.distributions, owner.known = {helper.NAME: dist}, {helper.REFERENCE: known}
+     owner.provider_cuda_copies, owner.checked, owner.trusted = {}, {}, {}
+     owner.provider_system, owner.provider_devices = {}, {}
+@@ -156,7 +159,7 @@
+ 
+ 
+ def rejected_directory_saved(name, fs, observation):
+-    path = "/usr/local/lib"
++    path = fs.reference_parent
+     st = fs.nodes[path]
+     expected = {key: getattr(st, field) for key, field in (
+         ("dev", "st_dev"), ("inode", "st_ino"), ("mode", "st_mode"),
+@@ -176,7 +179,7 @@
+ 
+ def run_case(case, helper, body, official, proof, closure_text):
+     name, group = case["name"], case["group"]
+-    fs = FakeOS(helper, body, name if group in {"verify", "reference_observation"} else "")
++    fs = ReferenceFS(helper, body, name if group in {"verify", "reference_observation"} else "")
+     original = helper.os, helper.Path, helper.time
+     observation, error, unexpected_traceback = {}, None, None
+     try:
+@@ -193,7 +196,7 @@
+                 fixed, dist, known = alter_official(name, fixed, dist, known, helper)
+                 if group == "maps":
+                     regions = alter_maps(name, regions)
+-                helper.verify_copy(fixed, dist, known, regions, 1.0, observation)
++                helper.verify_copy(fixed, dist, known, regions, 1.0, observation, fs.registered())
+     except BaseException as exc:
+         error = {"type": type(exc).__name__, "message": str(exc), "notes": getattr(exc, "__notes__", [])}
+         if case["accept"] or error["type"] != case["error_type"] or not error["message"].startswith(case["error_rule"]):
+@@ -210,7 +213,9 @@
+     if group == "reference_observation":
+         checks["rejected_directory_stat_saved"] = rejected_directory_saved(name, fs, observation)
+     observed = {key: {k: v for k, v in observation.get(key, {}).items()
+-                     if k in {"stage", "identity", "reads", "eof", "descriptors_closed", "close_errors", "directory_check"}}
++                     if k in {"stage", "identity", "reads", "eof", "descriptors_closed", "close_errors",
++                              "directory_check", "read_calls", "requested_bytes", "returned_bytes",
++                              "open_attempts", "open_returns", "close_attempts", "close_returns"}}
+                 for key in ("reference", "provider")}
+     return {"case": name, "scope": group, "accepted": accepted, "checks": checks, "error": error,
+         "unexpected_traceback": unexpected_traceback, "mock_reads": fs.reads,
