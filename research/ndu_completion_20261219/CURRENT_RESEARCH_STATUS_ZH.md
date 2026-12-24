@@ -1,6 +1,6 @@
 # Encoder、Hepta Neuron 与 NDU 输出组合：当前状态
 
-用户日期：2026-12-22，America/New_York。本页为 V23 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026，受保护 Final Native V3 为 ca4bf923d0be4ce3679f4a067134b1d0a81513c3。
+用户日期：2026-12-22，America/New_York。本页为 V24 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026，受保护 Final Native V3 为 ca4bf923d0be4ce3679f4a067134b1d0a81513c3。
 
 ## 当前结论
 
@@ -8,7 +8,7 @@ encoder 初始化联合生成状态、由固定 NDU 评价完整任务轨迹、�
 
 旧 96 维候选在三个 seed 的原均值门通过后，全部未通过固定输入分布扰动集合的 pixel/MAC 硬门；该负结果及全部原件保持。[原诊断](OUTPUT_PORTFOLIO_PROGRESS_V14_ZH.md)
 
-后继使用全部 2048 条原始约束、原 uniform-root 目标与∞盒重新求方向，三个真实 seed 均取得严格正参考见证，并经独立有理外包核实，目标上下界差均小于5×10^-14。19原件2833376字节已完整发表。实际 F64 字值的 12 项资格和真实 24/24 槽已通过；新模型端的装配与 metadata 实际 H0，110 件冻结源正在完整发表，五项模型端点门及固定ε鲁棒表现仍需实际验证。
+后继使用全部 2048 条原始约束、原 uniform-root 目标与∞盒重新求方向，三个真实 seed 均取得严格正参考见证，并经独立有理外包核实，目标上下界差均小于5×10^-14。19原件2833376字节已完整发表。实际 F64 字值的 12 项资格和真实 24/24 槽已通过；新模型端的装配、metadata、10项状态资格与预启动检查均已实际 H0，110 件冻结源已完整发表；真实模型试验已启动，截至最近正常状态仍在运行，五项模型端点门与固定ε表现尚无已闭合结果。
 
 ## 新增实际结果与源码证明
 
@@ -18,7 +18,7 @@ encoder 初始化联合生成状态、由固定 NDU 评价完整任务轨迹、�
 | 逐输入 MAC | 每seed512行、完整2049条目标/约束已生成；三组真实矩阵均被后继数值提案和独立核消费 | 实际权重偏移后的全行与模型端点验证 |
 | 完整顶点 LP | 数值v2资格25/25，45次API含9个预期拒绝；真实三seed全部严格正，6提案/3独立核完整完成 | 有限目标gap仍非精确最优；继续F64实现与真实端点 |
 | HIA 第一仿射层 | 28 项实际检查通过，包含真实 128→32 输出与 7 个拒绝控制；全部 245 原件 ZIP 已发表 | 非线性、后层和完整模型 |
-| HIA 源码与局部机器证明 | 三叶子18/15、三窗口18/19、完整f10 10/10、完整f12 14/9、完整f13 17/10（资格/SMT）均实际通过，完整原件发表 | f7循环、f8及其他函数、三缓冲区和全affine refinement |
+| HIA 源码与局部机器证明 | 三叶子18/15、三窗口18/19、完整f10 10/10、完整f12 14/9、完整f13 17/10（资格/SMT）均实际通过，完整原件发表 | f7实际前4查询符合预期，但覆盖查询序列化超1MiB后失败；f8及其他函数、三缓冲区和全affine refinement |
 | CUDA 来源修订 | 108 个离线资格案例、498 检查通过；完整三源码及冻结清单已发表，203001 字节载荷实际构建并完整回读 | 真实云端目录准入及完整模型任务 |
 | 云状态 | existing T4选择与typed停止回执已核；正常新kernel共享功能合同已审 | Colab AUTH_KEYRING_LOCKED；Kaggle原能力查询key冲突且正常保留任务列表未返回身份；未知状态保持 |
 
@@ -77,7 +77,22 @@ Kaggle正常安装接口已全文审阅并发表2485212dc1abe00ebcbfde15ec3f21ce
 
 r2 assembly H `1a2a9409a70-d253-1f06c` 实际0、完整双EOF410/0：108文件789995字节与固定映射完全一致，389次完整读取、实际读8006861 B，未做新模型/AD/LP/资格。metadata H `1a2a9413a2f-d253-1f089` 实际0、完整双EOF167/0：新增703项runtime来源与SOURCE_FREEZE后110文件1001771字节，原输入与runtime首末相同。freeze SHA为f9baab2837d3ae193e2c28f5116bc35c54bf7f056c1f2d736114a4843c6776ed。[装配与metadata实际原件](e96_reference_projection_20261222/numeric_endpoint_runtime_v2/setup_actual_v1/ROOT_REVIEW.json)。
 
-110件已由Root完整读回，正在正常分支逐件发表；同一freeze上的10项状态资格、实际publication receipt、prelaunch和真实science仍待执行。旧115只覆盖64未变目标、旧20只覆盖9未变数学helper；新状态夹具不冒称physical forward。首个实际五门全通过才可选中，真实epsilon鲁棒诊断独立保留，USPS未用于选点。
+110件1001771 B已全部正常发表，并逐组完整内容/Blob回读；26个提交均少于500实际变更行，固定来源终点19d2aa765540ce92cd06c66f525884e97acc7973。此固定提交用于publication receipt及实际派发，不随后续HEAD变化。
+
+状态资格 H `1a2a94a2976-d253-1f1ef` 实际0、完整终态/双EOF124/0，10/10合成状态案例通过；RESULT42709 B已完整读取，发布b2fc84a8cffd471359799acf3799405005f94cff。[状态资格与实际publication receipt](e96_reference_projection_20261222/numeric_endpoint_runtime_v2/state_qualification_actual_v1/ROOT_REVIEW.json)。这些夹具不构成physical forward。预启动H `1a2a94be8c7-d253-1f229` 实际0、双EOF31/0，452493 B原RESULT完整核收，源码/runtime/实际receipt和不存在的输出目录检查通过，发布57f3f777b4ae7400b2db5e1ee8b7101c7b8073cc。[预启动原件](e96_reference_projection_20261222/numeric_endpoint_runtime_v2/prelaunch_actual_v1/ROOT_REVIEW.json)。
+
+真实science H `1a2a94d607c-d253-1f273` 已唯一启动，request digest `4b20f2dc23848bbbff787707324a788ac9e4d617c8f604a5dc12d8f5a4319986`，截至最近正常status仍running。固定三个seed、每seed八槽、五项原门、实际p/4及r/ε/η不变；首次全过后停止该seed后续槽。此处没有填未来完成、收益或费用。旧115只覆盖64未变目标、旧20只覆盖9未变数学helper；USPS未用于选点。
+
+
+## 新闭合的失败证据与误差分解
+
+完整f7源包23件130015 B及独审已发布8dfe447a3e0693f049110224a8794378ebbbaf49。实际H `1a2a95254d7-d253-1f31f` 退出1、完整/持久/终态确认及双EOF285/0，4.932秒；16计划案例只尝试前2项，完整绑定通过，完整证明未完成，14项未运行。实际4次Solver.check为1 SAT/3 UNSAT，包括原完整f6 Core→总jam公式。第5项coverage查询超原1MiB序列化门，在写入和求解前被拒绝；不是该命题的SAT、UNSAT或solver UNKNOWN。
+
+11原件498425 B全部完整读取、SHA/MF及4对独立query/result均核对；原件STORE ZIP500279 B，SHA581b067dc0f35365c1789953053c92bbd515c2230cea1001ce82e6bb1ea76058，发布980b15eeccaf6988ca8b45a957992d6e5f87cf8b。[f7实际失败、工作量与原件](affine_f7_loop_caller_20261222/v1/actual_partial_v1/README_ZH.md)。后续审等价紧凑公式表示，保留全部义务、自由u64域、cutoff和1MiB门；f8不能消费此partial作为完整前件。
+
+[误差分解修订正文](e96_reference_projection_20261222/endpoint_error_decomposition_v1/revision_02/ERROR_DECOMPOSITION_ZH.md)、[保存值字段接口](e96_reference_projection_20261222/endpoint_error_decomposition_v1/revision_02/SAVED_DIAGNOSTICS_ZH.md)及[独立字段映射](e96_reference_projection_20261222/endpoint_error_decomposition_v1/diagnostic_mapping_v1/FORMULA_FIELD_MAP_ZH.md)已发布e319add52c785dfd8b26fa37c6e3477fb38ba1c2。原稿保留，精确三处+3/−3修正，式(1)–(20)不变：保存moment下端须严格为正；同权重最差比值上界r_U给出最差增益≥−log(r_U)/5≥(1−r_U)/5，最后一项是零新增log的保守定量下界。
+
+这些恒等式区分存储字值误差、参考系数/余项/paired bridge、最终log变换、law/payoff、pixel I/IT抵消、MAC normalization/quantization与context风险折扣。两端数据不能单独识别所有项。后续保存值诊断三核已静审，尚无完整入口资格或实际诊断；物理TRACE中的CE空值与独立CE_TRACE必须正确join，缺g不能计算g·e，原三门SUMMARY字段不能替代最终五门及外层完成。
 
 ## 可直接检查的交付
 
