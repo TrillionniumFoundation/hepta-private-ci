@@ -30,6 +30,8 @@ python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.
 python -m pip install numpy==2.3.5 scipy==1.17.0 scikit-learn==1.8.0 mpmath==1.3.0
 python validate.py > "$out/gradients.json"
 python phase.py > "$out/phase.json"
+python indexed.py > "$out/indexed.json"
+python renewal.py > "$out/renewal.json"
 python ../boundary_channels_20261221/validate.py \
   --replay ../boundary_channels_20261221/OBSERVATIONS.json.gz \
   --output "$out/rust_replay.json"
@@ -68,6 +70,7 @@ do
   do
     python bench.py "$task" "$seed" >> "$out/classification.jsonl"
     python probe.py "$task" "$seed" >> "$out/probes.jsonl"
+    python population.py "$task" "$seed" >> "$out/population.jsonl"
   done
   for task in pen digits speech har
   do

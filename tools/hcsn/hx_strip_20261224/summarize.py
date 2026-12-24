@@ -160,6 +160,42 @@ def consistency():
             require(abs(values[mode]["test_bpc"] - values[mode]["algebraic_bpc"]) < 1e-9)
 
 
+def population_results(fixed, names):
+    moving = read("indexed")
+    renew = read("renewal")
+    require(sum(v["points"] for v in moving) == 144 and sum(v["points"] for v in renew) == 72)
+    for v in moving:
+        require(
+            max(v["max_generator"]) < 2e-7
+            and v["max_joint_loss"] < 2e-11
+            and v["max_boundary"] < 1e-13
+        )
+    for v in renew:
+        require(v["errors"]["mass"] < 1e-9 and v["errors"]["renewal_count"] < 1e-9)
+        require(v["errors"]["renewal_rate"] < 1e-9 and v["cascade"]["derivative_error"] < 2e-8)
+    r = rows("population", "task", names)
+    for key, v in r.items():
+        require(v["source"] == fixed[key]["source"] and v["eval"] == fixed[key]["eval"])
+        require(max(v["oracle"]) < 1e-11 and len(v["arms"]) == 4)
+    print("Fresh population | accuracy %, seed SD, median CPU s")
+    for task in names:
+        for mode in ["linear", "cumulative", "single", "renewal"]:
+            a = [r[task, s] for s in SEEDS]
+            scores = [100 * v["arms"][mode]["correct"] / v["eval"] for v in a]
+            print(
+                task,
+                mode,
+                *(
+                    round(q, 4)
+                    for q in (
+                        mean(scores),
+                        stdev(scores),
+                        median(v["arms"][mode]["cpu"] for v in a),
+                    )
+                ),
+            )
+
+
 def results():
     names = ["pen", "digits", "speech"]
     fixed = rows("classification", "task", names)
@@ -289,6 +325,7 @@ def results():
     signals(fixed, names)
     sequence(fixed["speech", SEEDS[0]]["source"])
     sensor_results(stop)
+    population_results(fixed, names)
 
 
 if __name__ == "__main__":
