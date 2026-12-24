@@ -1,98 +1,112 @@
-"""Freeze fixed-deadline values, common robust plans and clock-induced best responses."""
+"""Equal-person and stressed calibration. Refit after removing each calibration performer."""
 from concurrent.futures import ProcessPoolExecutor
+from itertools import product
 import json
+import multiprocessing as mp
 import os
 from pathlib import Path
 import numpy as np
-
-from av_data import digest, dump, identity
-from clock_opt import BASE, OBJECTIVES, Clock, choices, expected, at_clock
-from dates_opt import Allocation
+from audience_data import read
+from audience_transport import Coupling
+from av_data import digest, dump, weights
+from av_opt import ETA
+from clock_game import Calendar
+from exit_fit import LABELS
+from nested_eval import lock
+from nested_game import mixture
 from resource_opt import require
+from stable_fit import data
+
+MODES = {"now": (False, 0.), "late": (True, 0.), "now_stress": (False, .5), "late_stress": (True, .5)}
 
 
-def save(root, name, policy, r):
-    x = r.pop("x")
-    require(np.all((x >= 0) & (x <= policy.upper)) and
-            max(policy.A @ x-policy.B) <= 1.e-10, "all paths")
-    path = root/"clocks"/(name+".npy")
-    np.save(path, x, allow_pickle=False)
-    r["table"] = digest(path)
-    return x
+def sources():
+    return {k: digest(k) for k in ("CLOCK_REVIEW.md", "clock_game.py", "test_clock_game.py", "clock_fit.py",
+            "nested_game.py", "nested-freeze.json", "stable_fit.py", "audience-cal-bank.json",
+            "audience-live.json", "audience_transport.py")}
 
 
-def references(root, data, subset, parent):
-    table = {}
-    for key in BASE:
-        name = subset+"_"+key
-        dest = root/"dates"/(name+".npy")
-        require(digest(dest) == parent["policies"][name]["table"], "base decision")
-        policy = Allocation(data, subset, "forward", "dist", key.split("_")[-1])
-        y = policy.value(np.load(dest, allow_pickle=False))[5]
-        v = expected(y, data["w"])[0]
-        table[key] = v.tolist()
-    return table
+def subset(model, mask):
+    people = SOURCE["ids"][mask]
+    law = Coupling(SOURCE["votes"][mask], weights(people))
+    history = HISTORY[mask]
+    values = [r[0][mask[LAW.parent]] for r in RUNS[model]]
+    require(all(v.shape == (len(law.index), 4) for v in values), "atom identities")
+    return law, history, values, people
 
 
-def solve(item):
-    name, spec = item
-    subset = spec[0]
-    root = Path(os.environ["AV_CACHE"])
-    parent = json.loads(Path("dates-freeze.json").read_bytes())
-    lock = json.loads(Path("dates-data.json").read_bytes())
-    with np.load(root/"dates"/(subset+".npz"), allow_pickle=False) as rows:
-        data = dict(rows)
-    require(identity(data) == lock["sets"][subset]["data"], "training")
-    baselines = references(root, data, subset, parent)
-    comparator = np.max(list(baselines.values()), 0)
-    fixed = []
-    actions = []
-    for t, m in enumerate(np.eye(4)):
-        p = Clock(data, spec, m)
-        r = p.fit()
-        x = save(root, f"{name}_end{t}", p, r)
-        require((p.increments(x)[:, t+1:] == 0.).all(), "unused future")
-        actions.append(x)
-        fixed.append(r)
-    target = np.array([r["value"] for r in fixed])
-    bounds = np.array([r["gap"] for r in fixed])
-    table = {}
-    for goal in OBJECTIVES:
-        v = target if goal == "regret" else comparator
-        problem = Clock(data, spec)
-        row = problem.robust(v, np.mean(actions, 0))
-        x = save(root, name+"_"+goal, problem, row)
-        cond = np.asarray(row["ce"])
-        require((cond <= target + bounds+1.e-10).all(), "clairvoyance bound")
-        law = np.array(row["law"])
-        alternative = Clock(data, spec, law)
-        # Start again from the generic feasible point rather than the minimax solution.
-        response = alternative.fit()
-        save(root, name+"_"+goal+"_response", alternative, response)
-        used = at_clock(cond, law)
-        improvement = response["value"]-used
-        require(improvement <= row["smooth"]+row["slope"]+1.e-9 and
-                improvement+response["gap"] >= -1.e-9, "clock support")
-        row.update(target=v.tolist(), response=response, induced=used, improvement=improvement,
-                   lower=row["value"]-(bounds.max() if goal == "regret" else 0.),
-                   upper=row["value"]+row["gap"])
-        table[goal] = row
-    print(name, max(bounds), *(table[k]["gap"] for k in OBJECTIVES), flush=True)
-    return dict(baselines=baselines, known=fixed, robust=table)
+def optimize(tree):
+    a = tree.solve(True)
+    b = tree.solve(False)
+    require(a["upper"]+1.e-10 >= b["lower"], "menu")
+    return dict(constant=a, tree=b)
 
 
-def train(root):
-    parent = json.loads(Path("dates-freeze.json").read_bytes())
-    require(all(digest(k) == v for k, v in parent["source"].items()) and
-            digest("dates-data.json") == parent["inputs"], "frozen parent")
-    (root/"clocks").mkdir(mode=0o700, exist_ok=True)
-    items = dict(choices())
-    with ProcessPoolExecutor(max_workers=3) as pool:
-        result = dict(zip(items, pool.map(solve, items.items()), strict=True))
-    return dict(parent=digest("dates-freeze.json"), models=result,
-                source={k: digest(k) for k in ("CLOCK.md", "clock_fit.py", "clock_opt.py")})
+def solve(job):
+    name, mode = job
+    deferred, radius = MODES[mode]
+    tree = Calendar(LAW, HISTORY, [s[0] for s in RUNS[name]], SOURCE["ids"], deferred, radius)
+    row = optimize(tree)
+    if mode == "now":
+        for k, s in row.items():
+            ref = ORIGINAL[name]["adaptive"][k]
+            require(abs(s["upper"]-ref["upper"]) < 1.e-9 and s["support"] == ref["support"], "old model")
+    print(name, mode, len(row["tree"]["support"]), row["tree"]["steps"], flush=True)
+    return name, mode, row
+
+
+def exclude(job):
+    name, i = job
+    actors = SOURCE["ids"]
+    out = actors == np.unique(actors)[i]
+    train = subset(name, ~out)
+    test = subset(name, out)
+    results = {}
+    for mode in ("now", "late"):
+        later, radius = MODES[mode]
+        row = optimize(Calendar(*train, later, radius))
+        held = Calendar(*test, later, radius)
+        values = held.policy(held.moments(held.law.means))[0]
+        seq = [mixture(row[k]["support"]) for k in ("tree", "constant")]
+        gain = float(np.log((seq[1] @ values)/(seq[0] @ values))/ETA)
+        gap = max(t["gap"] for t in row.values())
+        results[mode] = (seq, gain, gap)
+    return name, results
+
+
+def aggregate(log, original):
+    require(len(log) == 8, "all exclusions")
+    gains = np.array([v[1] for v in log])
+    x = np.array([v[0] for v in log])
+    ref = np.stack([mixture(original[k]["support"]) for k in ("tree", "constant")])
+    moved = abs(x-ref).sum(2)*.5
+    return dict(wins=int((gains > 1.e-10).sum()), losses=int((gains < -1.e-10).sum()),
+                mean=float(gains.mean()), minimum=float(gains.min()), maximum=float(gains.max()),
+                median=float(np.median(gains)), changed=(moved > 1.e-9).sum(0).tolist(),
+                variation=moved.mean(0).tolist(), max_gap=max(r[2] for r in log),
+                policies=[len(np.unique(np.round(x[:, k], 10), axis=0)) for k in range(2)])
+
+
+def run(root):
+    global SOURCE, HISTORY, LAW, RUNS, ORIGINAL
+    ORIGINAL = lock()["0"]
+    SOURCE = read(root, "cal")
+    LAW, HISTORY, RUNS = data(root, "cal")
+    table = {k: {} for k in LABELS}
+    reviews = {k: {tag: [] for tag in ("now", "late")} for k in LABELS}
+    with ProcessPoolExecutor(max_workers=5, mp_context=mp.get_context("fork")) as pool:
+        for k, mode, result in pool.map(solve, product(LABELS, MODES)):
+            table[k][mode] = result
+        for i, (name, reports) in enumerate(pool.map(exclude, product(LABELS, range(8)))):
+            for mode, v in reports.items():
+                reviews[name][mode].append(v)
+            if (i+1)%8 == 0:
+                print("held out", i+1, flush=True)
+    checks = {k: {mode: aggregate(rows, table[k][mode]) for mode, rows in val.items()}
+              for k, val in reviews.items()}
+    return dict(rows=len(LAW.w), sources=sources(), models=table, exclusions=checks, fits=240)
 
 
 if __name__ == "__main__":
     os.umask(0o077)
-    dump(Path("clock-freeze.json"), train(Path(os.environ["AV_CACHE"])))
+    dump(Path("clock-fit-freeze.json"), run(Path(os.environ["AV_CACHE"])))
