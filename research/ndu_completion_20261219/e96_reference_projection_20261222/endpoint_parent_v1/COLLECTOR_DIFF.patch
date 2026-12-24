@@ -1,0 +1,11 @@
+--- baseline/collect_once.py
++++ mixed96/collect_once.py
+@@ -119,7 +119,7 @@
+             after, _, f = gate.snapshot(a.root, a.freeze_sha256, a.publication, a.receipt, a.receipt_sha256, a.cache, a.phase)
+             record["identity_after"] = after
+             boot.need(before == after, "outer_source_runtime_input_identity")
++            closed = boot.load("e96_saved_outputs", a.root / "execution/e96_saved_outputs.py")
+-            closed = boot.load("root_law_saved_outputs", a.root / "execution/saved_outputs.py")
+             def saved_checkpoint():
+                 boot.need(time.monotonic()<started+LIMITS["final_return_seconds"],"saved_refold_deadline")
+                 disk=os.statvfs(a.output)
