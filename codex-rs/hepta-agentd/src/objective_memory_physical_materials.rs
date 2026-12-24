@@ -108,9 +108,9 @@ impl<A: AgentdMemoryPhysicalAdaptersV1 + 'static> AgentdMemoryPhysicalInputV1<A>
         })
     }
 
-    /// Preserve the existing readonly adapter callback and all original gates.
-    /// Hosts with an explicit issuance phase can instead consume
-    /// `read_for_materials` with materials from that independently owned phase.
+    /// Run the explicit issuer once on the retained read, then the read-only
+    /// material callback and all original compilation/final-use gates.
+    /// Manual hosts may still consume `read_for_materials` with their own phase.
     pub async fn prepare_attempt(
         &self,
         input: EphemeralModelInputContext<'_>,
@@ -122,6 +122,8 @@ impl<A: AgentdMemoryPhysicalAdaptersV1 + 'static> AgentdMemoryPhysicalInputV1<A>
         AgentdError,
     > {
         let read = self.read_for_materials(input).await?;
+        read.adapters
+            .issue_for_physical_attempt(&read.memory, &read.predictions, &read.input)?;
         let materials =
             read.adapters
                 .compilation_materials(&read.memory, &read.predictions, &read.input)?;

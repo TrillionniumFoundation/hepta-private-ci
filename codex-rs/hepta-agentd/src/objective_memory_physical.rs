@@ -103,6 +103,18 @@ pub trait AgentdMemoryPhysicalAdaptersV1:
         Ok(())
     }
 
+    /// Explicit issuer phase after the one original Memory read.
+    /// Read-only callbacks below must never repeat an authorizing write.
+    /// The default is a no-op for owners whose records are already admitted.
+    fn issue_for_physical_attempt(
+        &self,
+        _memory: &AgentdOwnedMemoryCandidatesV1,
+        _predictions: &AgentdMemoryRankPredictionsV1,
+        _request: &EphemeralModelInputContext<'_>,
+    ) -> Result<(), AgentdError> {
+        Ok(())
+    }
+
     fn compilation_materials(
         &self,
         memory: &AgentdOwnedMemoryCandidatesV1,

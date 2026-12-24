@@ -39,10 +39,35 @@ mod preparation;
 
 use preparation::GenerationAttempt;
 
-/// Independent, bounded, read-only host sources. None has a permissive default.
-/// Implementations must consume existing admitted records and current owner
-/// observations; re-running an authorizing write is not a currentness check.
+/// Independent, bounded host sources. Model admission has no permissive default.
+/// Material and currentness callbacks remain read-only; authorizing writes run
+/// only in the separate explicit issuer phase, never as a currentness check.
 pub trait AgentdGenerationMemoryMaterialOwnerV1: ContextAdmissionVerifierV2 + Send + Sync {
+    /// Fork an actual attempt's material state before its first Memory read.
+    /// The default is only for immutable, already-admitted read-only owners.
+    /// Owners with reader/issuer slots must return a fresh bounded instance.
+    fn for_physical_attempt(
+        self: Arc<Self>,
+        _attempt: &codex_hepta_types::StableId,
+        _configuration: &HostedModelConfigurationObservationV1,
+        _selection: &GenerationTokenizerSelectionV1,
+        _profile: &ContextModelProfileV2,
+    ) -> Result<Arc<Self>, AgentdError> {
+        Ok(self)
+    }
+
+    /// Explicit authorizing phase, separate from all read-only callbacks.
+    /// The default performs no write for already-admitted material owners.
+    fn issue_for_physical_attempt(
+        &self,
+        _memory: &AgentdOwnedMemoryCandidatesV1,
+        _predictions: &AgentdMemoryRankPredictionsV1,
+        _request: &EphemeralModelInputContext<'_>,
+        _tokenizer_identity: &ExactTokenizerIdentityV2,
+    ) -> Result<(), AgentdError> {
+        Ok(())
+    }
+
     /// Bind this explicit manifest/profile to the actual live model client.
     /// Catalog metadata, a matching model name, or a tokenizer hash alone is
     /// not an admission. This check must retain the original owner's lifetime.
@@ -206,6 +231,24 @@ impl<M: AgentdGenerationMemoryMaterialOwnerV1 + 'static> AgentdMemoryPhysicalAda
             .configuration
             .require_same_observation(configuration)
             .map_err(invalid_policy)
+    }
+
+    fn issue_for_physical_attempt(
+        &self,
+        memory: &AgentdOwnedMemoryCandidatesV1,
+        predictions: &AgentdMemoryRankPredictionsV1,
+        request: &EphemeralModelInputContext<'_>,
+    ) -> Result<(), AgentdError> {
+        let (_, configuration) = preparation::observe_request(self, request)?;
+        self.require_ready_for_physical_attempt(request.attempt_id, &configuration)?;
+        let prepared = self.prepared_owner()?;
+        self.materials.issue_for_physical_attempt(
+            memory,
+            predictions,
+            request,
+            &prepared.identity,
+        )?;
+        self.require_ready_for_physical_attempt(request.attempt_id, &configuration)
     }
 
     fn compilation_materials(

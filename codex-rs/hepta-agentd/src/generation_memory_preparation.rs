@@ -110,6 +110,28 @@ pub(super) fn prepare<M: AgentdGenerationMemoryMaterialOwnerV1 + 'static>(
             return Ok(template);
         }
 
+        let materials = Arc::clone(&template.materials)
+            .for_physical_attempt(
+                &attempt,
+                &configuration,
+                &template.selection,
+                &template.profile,
+            )
+            .map_err(policy_error)?;
+        require_budget(original_deadline, &cancelled).map_err(policy_error)?;
+        let template = Arc::new(AgentdGenerationMemoryAdaptersV1 {
+            runtime: template.runtime.clone(),
+            selection: template.selection.clone(),
+            profile: template.profile.clone(),
+            materials,
+            verifier: template.verifier,
+            prepared: None,
+        });
+        template
+            .check_material_owner(&configuration)
+            .map_err(policy_error)?;
+        require_budget(original_deadline, &cancelled).map_err(policy_error)?;
+
         let startup_template = Arc::clone(&template);
         let startup_configuration = configuration.clone();
         let startup_attempt = attempt.clone();

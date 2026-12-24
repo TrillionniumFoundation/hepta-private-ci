@@ -26,6 +26,12 @@ use codex_hepta_types::StableId;
 use crate::AgentdError;
 use crate::AgentdOwnedMemoryCandidatesV1;
 
+#[path = "generation_memory_authority_materials.rs"]
+mod materials;
+pub use materials::AgentdAuthorityGenerationMaterialsV1;
+pub use materials::AgentdAuthorityMemoryPolicyV1;
+pub use materials::AgentdUnissuedMemoryMaterialsV1;
+
 #[path = "generation_memory_authority_reader.rs"]
 mod reader;
 pub use reader::AgentdAuthorityAdmissionReaderV1;

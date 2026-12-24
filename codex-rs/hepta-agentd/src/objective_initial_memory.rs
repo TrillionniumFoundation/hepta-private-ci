@@ -162,6 +162,25 @@ impl AgentdInitialMemorySourceV1 {
         Ok(principal)
     }
 
+    pub(crate) fn current_admission_publication_digest(
+        &self,
+    ) -> Result<codex_hepta_types::Digest32, AgentdError> {
+        self.current_admission_principal()?;
+        Ok(self.expected.record_digest())
+    }
+
+    pub(crate) fn admission_deadline_for_memory(
+        &self,
+        memory: &AgentdOwnedMemoryCandidatesV1,
+    ) -> Result<u64, AgentdError> {
+        self.require_admission_memory(memory)?;
+        Ok(memory
+            .response
+            .input
+            .deadline_unix_ms
+            .min(self.expected.record().authentication.expires_at_ms))
+    }
+
     /// Execute the unchanged bounded query, live authority, Objective, ranker,
     /// SQLite/KG materialization and delivery checks on the original owner.
     /// The canonical provider can await this from its existing bounded worker.
