@@ -1,0 +1,230 @@
+{
+  "schema": "hepta.root.robust-endpoint-assembly-source-review.v2",
+  "client_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "status": "SOURCE_REVIEWED_NOT_YET_EXECUTED",
+  "source_join": {
+    "root": "/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/numeric_endpoint_assembly_review_v2",
+    "files": 27,
+    "bytes": 183497,
+    "manifest_sha256": "98df23a00fcec96ed0b5b64edd12c05e734f7658fb86fc8a80969d5fed8a4460",
+    "immediate_parent_unchanged_python": 10,
+    "exact_dispatch_patch": [
+      {
+        "hunks": 1,
+        "added": 3,
+        "deleted": 3,
+        "name": "e96_saved_outputs.py",
+        "exact": true
+      }
+    ],
+    "external_files": 94,
+    "local_files": 12,
+    "baseline_115_reused_targets": 64,
+    "mixed_20_reused_math_targets": 9,
+    "new_previously_full_reviewed_targets": 17,
+    "budget": {
+      "schema": "hepta.e96.robust-endpoint.assembly-budget-bound.v1",
+      "source_only": true,
+      "external_source_files": 94,
+      "external_source_bytes": 709255,
+      "local_payload_files": 12,
+      "local_payload_bytes": 74530,
+      "copied_saved_candidate_data_files": 0,
+      "external_saved_documents": 70,
+      "external_saved_document_bytes": 14510200,
+      "external_word_data_not_read_by_assembly_except_its_RESULT_and_manifest_metadata": true,
+      "exact_fixed_payload_bytes": 783785,
+      "actual_packet_reserved_bytes": 65536,
+      "review_manifest_reserved_bytes": 65536,
+      "assembled_payload_upper_bytes": 914857,
+      "read_rows": [
+        {
+          "name": "helper_first_read",
+          "calls": 1,
+          "reserved_bytes": 18769
+        },
+        {
+          "name": "review_manifest_unpinned_1MiB_reservation",
+          "calls": 1,
+          "reserved_bytes": 1048577
+        },
+        {
+          "name": "review_payload_at_most_32",
+          "calls": 32,
+          "reserved_bytes": 524320
+        },
+        {
+          "name": "external_source_94",
+          "calls": 94,
+          "reserved_bytes": 709349
+        },
+        {
+          "name": "actual_prerequisite_packet_unpinned_1MiB",
+          "calls": 1,
+          "reserved_bytes": 1048577
+        },
+        {
+          "name": "three_qualification_manifests_results_and_actual_word_RESULT_MF_first_last",
+          "calls": 16,
+          "reserved_bytes": 8206776
+        },
+        {
+          "name": "mechanical_origin_32",
+          "calls": 32,
+          "reserved_bytes": 211550
+        },
+        {
+          "name": "108_immediate_written_readbacks",
+          "calls": 108,
+          "reserved_bytes": 914965
+        },
+        {
+          "name": "SOURCE_PLAN_readback",
+          "calls": 1,
+          "reserved_bytes": 131073
+        },
+        {
+          "name": "108_final_readbacks",
+          "calls": 108,
+          "reserved_bytes": 914965
+        },
+        {
+          "name": "ASSEMBLY_RESULT_readback",
+          "calls": 1,
+          "reserved_bytes": 524289
+        }
+      ],
+      "maximum_read_calls": 395,
+      "maximum_read_reserved_bytes": 14253210,
+      "maximum_total_assembly_write_bytes": 1570217,
+      "maximum_post_metadata_frozen_bytes": 1242537,
+      "limits": {
+        "read_attempts": 768,
+        "read_reserved_bytes": 33554432,
+        "assembly_total_write_bytes": 8388608,
+        "frozen_payload_bytes": 7340032,
+        "review_payload_files": 32,
+        "review_payload_bytes": 524288,
+        "SOURCE_PLAN_bytes": 131072,
+        "ASSEMBLY_RESULT_bytes": 524288,
+        "RUNTIME_EXTRA_bytes": 262144,
+        "SOURCE_FREEZE_bytes": 65536,
+        "post_metadata_frozen_bytes": 8388608,
+        "metadata_output_bytes": 4194304
+      },
+      "metadata_final_members": 110,
+      "original_assembly_cap_768_and_32MiB_8MiB_retained": true,
+      "scientific_caps_unchanged": {
+        "child_cooperative_seconds": 2400,
+        "owner_wait_seconds": 2640,
+        "final_return_seconds": 2990,
+        "outer_supervisor_seconds": 3000,
+        "cpu_percent": 200,
+        "memory_limit_bytes": 2147483648,
+        "output_limit_bytes": 4294967296,
+        "start_free_bytes": 6442450944,
+        "keep_free_bytes": 268435456
+      },
+      "per_child_or_parent_admission_normal_reads": 144,
+      "per_child_or_parent_admission_normal_bytes": 29070898,
+      "per_child_or_parent_admission_cap": {
+        "calls": 256,
+        "reserved_bytes": 33554432
+      },
+      "qualification": {
+        "H_seconds": 120,
+        "program_seconds": 100,
+        "RAM_bytes": 536870912,
+        "CPU_percent": 100,
+        "final_files": 1,
+        "final_bytes": 1048576
+      },
+      "fixed_source_bounds_are_not_actual_executed_work": true,
+      "actual_assembly": null,
+      "actual_metadata": null,
+      "actual_state_qualification": null,
+      "actual_prelaunch": null,
+      "actual_science": null
+    }
+  },
+  "prerequisite_join": {
+    "source": "/home/qian-qi/.cache/ndu-e96-robust-vertex-lp-source-282018167c22-v1/numeric_endpoint_assembly_review_v2/ACTUAL_PREREQUISITES.proposed.json",
+    "bytes": 2858,
+    "sha256": "1f61a313914fcdc842f043ebb877ff44c82e6f3c8de7f983ca8a5cf1d0277dc2",
+    "baseline115": true,
+    "mixed20": true,
+    "word12": true,
+    "word54": true,
+    "all_actual_H_bound_to_root_complete_observations": true,
+    "all_six_prerequisite_metadata_originals_and_actual_word_result_manifest_full_root_bytes": true
+  },
+  "reading_scope": {
+    "root_all27_new_originals_full_read": true,
+    "root_all_10_inherited_assembly_Python_bytes_equal_to_reviewed_v1": true,
+    "root_exact_v1_parent_delta": {
+      "files": 5,
+      "hunks": 13,
+      "added": 122,
+      "deleted": 62
+    },
+    "root_all_new_dispatch_8_lines_reviewed": true,
+    "root_maps_plans_requests_and_updated_budget_reviewed": true,
+    "root_new_core_state_admission_and_finite_sources_previously_full_read": true,
+    "original_94_external_source_bytes_will_be_read_again_by_actual_assembly": true,
+    "root_no_claim_of_new_science": true
+  },
+  "static_F1": {
+    "old_revision_executions": 0,
+    "old_dispatch_bytes": 585,
+    "old_dispatch_sha256": "e8ed857ab1c0bdd574ffb3f6aa3d276e903bd7e7da3f0a26364933583b9a3d6e",
+    "new_dispatch_bytes": 607,
+    "new_dispatch_sha256": "ccc9a625f6e7e17638451babfed856a5e3714cc6e66f5a2186da6f245430eb94",
+    "correction": "Accept the one exact robust work-plan schema and retain the same parent checker and four original interval primitives.",
+    "other10PythonUnchanged": true,
+    "old_v1_preserved": true
+  },
+  "published_components": {
+    "core": "bad60eb8067bc5009e534e8115b34edf40015b90",
+    "state": "59b2456f77900d2b8914601f5324f819dab92b20",
+    "admission": "8925c07c79e66724452c2feab42e466f272ff2e4",
+    "state_qualification": "13a05d62b890f0d782cd66a90f7795fe3ca4cad7",
+    "word_actual": "f6fbcdaa5eb55f224655e583f8461feea1ddafe9"
+  },
+  "source_binding_note": "SOURCE_BINDINGS retains a historical null for state_qualification publication; the actual fixed bytes and existing publication are recorded separately here without rewriting frozen source.",
+  "scientific_contract": {
+    "five_physical_gates_unchanged": true,
+    "all_24_word_slots_already_reference_qualified": true,
+    "reference_word_success_is_not_model_acceptance": true,
+    "epsilon": "1/512",
+    "eta": 5,
+    "radius": "1/16",
+    "steps_k": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "USPS_used_for_selection": false,
+    "synthetic_state_cases_are_not_model_evaluation": true,
+    "actual_robust_epsilon_classification_separate": true
+  },
+  "execution_order": [
+    "publish reviewed source",
+    "create exact actual-prerequisite packet",
+    "assembly H0 and full result",
+    "metadata H0 and complete freeze",
+    "normal-ref publication and complete readback of all110 frozen files",
+    "same-freeze ten state cases H0",
+    "create actual publication receipt carrying completed state qualification",
+    "prelaunch H0",
+    "one fixed actual science request"
+  ],
+  "no_future_results_filled": true,
+  "no_stage_executed_here": true,
+  "no_unknown_replay": true
+}
