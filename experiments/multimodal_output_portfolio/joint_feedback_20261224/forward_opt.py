@@ -26,7 +26,7 @@ def flags(code):
 
 class Paid(Problem):
     def __init__(self,q,w,f,g,mode,fee,risk,code):
-        require(code in patterns(mode) and fee in FEES and risk in RISKS,'study parameters')
+        require(code in patterns(mode) and 0<=fee<CAP and risk in RISKS,'study parameters')
         super().__init__(q,w,f,g,mode,CAP,'fixed',PRICE)
         self.mode=mode
         self.risk=risk
