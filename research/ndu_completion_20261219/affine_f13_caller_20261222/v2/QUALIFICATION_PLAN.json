@@ -1,0 +1,43 @@
+{
+  "schema": "ndu.affine-f13-caller.qualification-plan.v2",
+  "cases": [
+    {"id":"F01","name":"actual_whole_function_binding","oracle":"six fixed input identities; whole f13 plus all 13 instructions of the 89-byte four-word window","new_solver_checks":0},
+    {"id":"F02","name":"full_f13_conditional_proof","oracle":"five actual obligations: 1 SAT and 4 UNSAT","new_solver_checks":5},
+    {"id":"F03","name":"saved_query_custody","oracle":"exact five query files and separate result bytes","new_solver_checks":0},
+    {"id":"F04","name":"changed_full_image","oracle":"SafeCoreRejected: retained input identity: image","new_solver_checks":0},
+    {"id":"F05","name":"wrong_E8_target","oracle":"SafeCoreMachineRejected: one exact f13 E8 target","new_solver_checks":0},
+    {"id":"F06","name":"missing_f12_member","oracle":"SafeCoreRejected: all 21 actual f12 original files","new_solver_checks":0},
+    {"id":"F07","name":"changed_f12_query","oracle":"SafeCoreRejected: f12 retained member","new_solver_checks":0},
+    {"id":"F08","name":"missing_new_query","oracle":"SafeCoreRejected: complete five-query evidence","new_solver_checks":0},
+    {"id":"F09","name":"missing_text_premise","oracle":"SafeCoreRejected: explicit immutable/separated code premise","new_solver_checks":0},
+    {"id":"F10","name":"no_whole_promotion","oracle":"SafeCoreRejected: receipt must not promote","new_solver_checks":0},
+    {"id":"F11","name":"wrong_IMUL_operand","oracle":"C1 to C2 ModR/M must fail: four exact f13 IMUL sites","new_solver_checks":0},
+    {"id":"F12","name":"missing_actual_callee_pins","oracle":"empty pins must fail: three actual f12 metadata pins required","new_solver_checks":0},
+    {"id":"F13","name":"argument_slot_mutant","oracle":"actual SAT: first f12 argument at RBP-784 replaced by RBP-1264","new_solver_checks":1},
+    {"id":"F14","name":"return_word_mutant","oracle":"actual SAT: flipped E8 continuation word violates normal return","new_solver_checks":1},
+    {"id":"F15","name":"abort_external_write_mutant","oracle":"actual SAT: abort flips an external byte","new_solver_checks":1},
+    {"id":"F16","name":"preserved_register_mutant","oracle":"actual SAT: normal child clobbers RBX","new_solver_checks":1},
+    {"id":"F17","name":"IMUL_replaced_by_ADD","oracle":"actual SAT at fixed words 3ff0000000000001 twice; low-32-bit product 1 becomes 2","new_solver_checks":1}
+  ],
+  "main_queries": [
+    {"name":"caller_contract_nonvacuous","expected":"sat"},
+    {"name":"machine_memory_access_bounds","expected":"unsat"},
+    {"name":"sysv_stack_alignment_and_preservation","expected":"unsat"},
+    {"name":"all_inputs_reach_a_terminal_model_outcome","expected":"unsat"},
+    {"name":"core_to_final_image_return_abort_and_caller_bytes","expected":"unsat"}
+  ],
+  "expected_new_solver_checks": 10,
+  "expected_answers": {"sat":6,"unsat":4,"unknown":0},
+  "planned_model_work": {"main":{"core_reference":1,"machine_run":1},"wrong_models":{"core_reference":5,"machine_run":5},"complete_fixed_binding_calls":3,"intentional_changed_image_binding_refusals":1,"full_decoder_calls":{"from_three_complete_bindings":3,"from_six_models":6,"intentional_wrong_target":1,"intentional_wrong_IMUL_operand":1},"bounds_per_model":{"core_processed_blocks":1024,"core_processed_operations":8192,"machine_paths":512,"machine_steps":65536,"summary_applications":1024,"private_parent_stack_bytes":4096,"private_child_stack_bytes":8192,"combined_stack_bytes":12288},"actual_counts_required":true,"callee_machine_steps_simulated":0},
+  "budgets": {"H_seconds":180,"entry_seconds":160,"main_proof_seconds":60,"mutants_total_seconds":20,"memory_max_bytes":536870912,"cpu_quota_percent":100,"io_read_reserved_bytes":268435456,"source_identity_bytes_per_pass":5242880,"source_identity_passes":2,"solver_binding_bytes_per_pass":4194304,"solver_library_bytes_per_pass":134217728,"solver_identity_passes_max":3,"bootstrap_read_reservation":19059,"explicit_read_API_bound_less_than_MiB":663,"query_or_result_file_bytes":1048576,"query_directory_bytes":18874368,"query_directory_files":40,"metadata_each_bytes":2097152,"structural_output_bound_bytes":27262976,"final_output_bytes":33554432,"final_output_files_cap":64,"successful_output_files":23},
+  "no_new_calls": {"native":0,"compiler":0,"neural_model":0,"old_leaf_solver":0,"old_f10_solver":0,"old_f12_solver":0},
+  "result_conditions": [
+    "17 independent case outcomes",
+    "10 actual Solver.check starts/returns and prescribed results",
+    "new/inherited/compiler/selection/six inputs/21 direct f12 originals all unchanged",
+    "all partial work/primary errors/cleanup errors retained",
+    "final exact 23-file inventory and post-stdout deadline",
+    "Root observes H0, full dualEOF and complete/durable/terminal_confirmed"
+  ],
+  "receipt_scope": {"full_f13_conditional_python_model_only":true,"callee_frame_contracts_are_premises":true,"whole_affine_proved":false,"hardware_ISA_proved":false,"production_adopted":false}
+}
