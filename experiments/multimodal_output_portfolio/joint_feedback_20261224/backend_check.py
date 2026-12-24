@@ -97,7 +97,7 @@ def run(data,fresh,initial,guard,out):
           marks={k:d.hexdigest() for k,d in marks.items()},fit=results)))
 
 
-def original(case,src,out):
+def original(case,src,out,runner=run):
     from lazy_check import load_model
     src.mkdir(mode=0o700)
     b,x,guard=load_model(case,src,None)
@@ -109,14 +109,14 @@ def original(case,src,out):
         for i in range(8,16):
             raw=[bound(z.read(r['name']),r['sha256']) for r in rows[i]['targets']]
             data[i]=(x[i],tuple(codec.decode(j,v) for j,v in enumerate(raw)),raw)
-    run(data,lambda:clone(b),b,guard,out)
+    runner(data,lambda:clone(b),b,guard,out)
 
 
-def cache(store,bank,model,src,out):
+def cache(store,bank,model,src,out,runner=run):
     from join_base import Context
     c=Context(store,bank,model,src)
     data={}
     for i in range(8,16):
         raw=[bound((bank/r['name']).read_bytes(),r['sha256']) for r in c.records[i]['targets']]
         data[i]=(c.ref[i],c.targets(i),raw)
-    run(data,lambda:c.init(False)[1],c.template,c.check,out)
+    runner(data,lambda:c.init(False)[1],c.template,c.check,out)
