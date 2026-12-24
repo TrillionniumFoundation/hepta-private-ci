@@ -1,0 +1,120 @@
+--- science_owner_review_v1/e96_science_gate.py
++++ science_owner_review_v2/e96_science_gate.py
+@@ -9,11 +9,14 @@
+ import e96_qual_owner_gate as prior
+ 
+ BASE = Path("/home/qian-qi/.cache/ndu-e96-reference-projection-source-282018167c22-v1")
++SOURCE,HELPERS = BASE/"science_owner_review_v2",BASE/"qualification_owner_review_v2"
+-SOURCE,HELPERS = BASE/"science_owner_review_v1",BASE/"qualification_owner_review_v2"
+ OUTPUT = Path("/home/qian-qi/.cache/ndu-e96-reference-projection-result-282018167c22-v1")
+ QUALIFIED = Path("/home/qian-qi/.cache/ndu-e96-qualification-result-282018167c22-v1")
+ AUTH = BASE/"science_owner_authorization_v1/AUTHORIZATION.json"
+ KEY = "ndu-e96-reference-projection-282018167c22-v1"
++TORCH_VIRTUAL_SOURCES = (
++    ("classes","_Classes",1786,"0db3dc302e28fd085065ea2883ce33fa4af406b9fd1439f2a431f053e9a764b9"),
++    ("ops","_Ops",67363,"55e4d9a86949d4960649283a43d2a09e20340f7d5fd8e83621646be5806cd72a"))
+ COMMITS = dict(core="dcdbfe219e814d54764bbdeb46e783eecafddba5",
+     driver="c2aef8cc4bd5e3f87258fdf5a912a8292b54710e",
+     qualification="a1f87e3b82ac7da1ac27660ea88b95fa79669613",
+@@ -91,9 +94,13 @@
+         for link in row.get("links",[]):
+             need(os.readlink(link["path"]) == link["target"],"unchanged_Torch_link")
+         need(str(path.resolve(strict=True)) == row["resolved"],"unchanged_Torch_resolution")
++    virtual_sources = {}
++    for attr,kind,size,digest in TORCH_VIRTUAL_SOURCES:
++        path = prior.SITE/"torch"/("_"+attr+".py")
++        virtual_sources[str(path)] = book.read(path,dict(bytes=size,sha256=digest))
++    return dict(numpy_stdlib=numpy_stdlib,torch=observed,virtual_sources=virtual_sources,
+-    return dict(numpy_stdlib=numpy_stdlib,torch=observed,
+         libc10_restoration=restoration,
++        scope="Same fourteen byte pins and 703 stdlib/RNG files, plus two exact Torch alias-owner sources; restored libc10 has explicit nlink=1. Not every loaded dependency.")
+-        scope="Same fourteen byte pins and 703 stdlib/RNG files; restored libc10 has explicit nlink=1. Not every loaded dependency.")
+ 
+ 
+ def terminal(value):
+@@ -149,15 +156,45 @@
+         str(old.parent),str(old),*original,str(prior.SITE)]
+ 
+ 
++def virtual_modules():
++    observed = {}
++    torch = sys.modules["torch"]
++    need(type(torch) is types.ModuleType,"ordinary_Torch_owner_module")
++    for attr,kind,size,digest in TORCH_VIRTUAL_SOURCES:
++        name,owner_name,sentinel = "torch."+attr,"torch._"+attr,"_"+attr+".py"
++        module,owner = sys.modules[name],sys.modules[owner_name]
++        need(type(owner) is types.ModuleType and vars(owner).get("__name__") == owner_name,
++             "ordinary_Torch_alias_source_module:"+name)
++        cls = vars(owner).get(kind)
++        need(type(cls) is type and type(module) is cls
++             and cls.__module__ == owner_name and cls.__name__ == cls.__qualname__ == kind,
++             "exact_Torch_virtual_type:"+name)
++        need(vars(module).get("__name__") == name
++             and vars(cls).get("__file__") == sentinel and module.__file__ == sentinel,
++             "exact_Torch_virtual_name_and_sentinel:"+name)
++        need(vars(torch).get(attr) is module and vars(owner).get(attr) is module,
++             "same_Torch_virtual_sysmodules_torch_and_owner:"+name)
++        path = Path(vars(owner)["__file__"]).resolve(strict=True)
++        need(path == prior.SITE/"torch"/sentinel,"actual_Torch_virtual_owner_path:"+name)
++        observed[name] = dict(kind="fixed_Torch_virtual_alias",owner_module=owner_name,
++            owner_source=str(path),type_name=kind,name=name,file_sentinel=sentinel,
++            three_object_identities_equal=True)
++    return observed
++
++
+ def modules(closure,expected_paths,science):
+     need(sys.path == expected_paths and "sitecustomize" not in sys.modules
+          and "usercustomize" not in sys.modules,"fixed_science_module_search_path")
+     allowed = {str(Path(v["path"])) for v in closure["legacy"].values()}
+     roots = [SOURCE,*[Path(v["root"]) for v in closure["bundles"].values()]]
++    virtual = virtual_modules() if science else {}
+     observed = {}
+     for name,module in sorted(sys.modules.items()):
+         need(not (name == "qualify_e96" or name.startswith("e96_qualification_")),
+              "qualification_not_reexecuted")
++        if name in virtual:
++            observed[name] = virtual[name]
++            continue
+         value = getattr(module,"__file__",None)
+         if value is None:
+             continue
+--- science_owner_review_v1/e96_science_bootstrap.py
++++ science_owner_review_v2/e96_science_bootstrap.py
+@@ -4,7 +4,7 @@
+ import sys
+ import types
+ 
++SOURCE = Path("/home/qian-qi/.cache/ndu-e96-reference-projection-source-282018167c22-v1/science_owner_review_v2")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-e96-reference-projection-source-282018167c22-v1/science_owner_review_v1")
+ HELPERS = SOURCE.parent/"qualification_owner_review_v2"
+ IO_PIN = dict(bytes=5778,sha256="656e704aa666710d5d0bca32b2fe8a92719f738d423d798911d85a451193a5e3")
+ GATE_PIN = dict(bytes=7354,sha256="b85a7183ac0cbbceb077430c455c66fd8837fa7855f1c66fe61a0853ef7cc566")
+--- science_owner_review_v1/e96_science_child.py
++++ science_owner_review_v2/e96_science_child.py
+@@ -10,9 +10,9 @@
+ import traceback
+ import types
+ 
++SOURCE = Path("/home/qian-qi/.cache/ndu-e96-reference-projection-source-282018167c22-v1/science_owner_review_v2")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-e96-reference-projection-source-282018167c22-v1/science_owner_review_v1")
+ ROOT = Path("/home/qian-qi/.cache/ndu-e96-reference-projection-result-282018167c22-v1")
++BOOT_BYTES,BOOT_SHA = 2416,"85afbe7dd1f8938f7ef51e795a5b38c74e935aae1e31105b48851576923d84a0"
+-BOOT_BYTES,BOOT_SHA = 2416,"674936659da839c7b07cbc9c93384066bf0f0f5b05425b9081eaaaf5f1096959"
+ 
+ 
+ def main():
+--- science_owner_review_v1/e96_science_owner.py
++++ science_owner_review_v2/e96_science_owner.py
+@@ -9,10 +9,10 @@
+ import traceback
+ import types
+ 
++SOURCE = Path("/home/qian-qi/.cache/ndu-e96-reference-projection-source-282018167c22-v1/science_owner_review_v2")
+-SOURCE = Path("/home/qian-qi/.cache/ndu-e96-reference-projection-source-282018167c22-v1/science_owner_review_v1")
+ ROOT = Path("/home/qian-qi/.cache/ndu-e96-reference-projection-result-282018167c22-v1")
+ AUTH = SOURCE.parent/"science_owner_authorization_v1/AUTHORIZATION.json"
++BOOT_BYTES,BOOT_SHA = 2416,"85afbe7dd1f8938f7ef51e795a5b38c74e935aae1e31105b48851576923d84a0"
+-BOOT_BYTES,BOOT_SHA = 2416,"674936659da839c7b07cbc9c93384066bf0f0f5b05425b9081eaaaf5f1096959"
+ 
+ 
+ def main():
