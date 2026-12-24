@@ -1,0 +1,81 @@
+--- parent/e96_staged_decision.py
++++ candidate/e96_staged_decision.py
+@@ -9,19 +9,21 @@
+ 
+ def assess(summary,proposed,observation):
+     need(type(observation) is dict and not observation,"fresh_E96_decision_observation")
++    work=Work("read_robust_actual_word_Armijo_reference");wall,cpu=time.perf_counter_ns(),time.process_time_ns()
+-    work=Work("read_full_E96_Armijo_reference");wall,cpu=time.perf_counter_ns(),time.process_time_ns()
+     try:
++        need(proposed["schema"]=="hepta.e96.robust-vertex.word-slot.v1"
+-        need(proposed["schema"]=="hepta.e96.strict-plus-sparse.slot.v1"
+              and proposed["qualified"] is True and summary["seed"]==proposed["seed"]
+              and summary["schema"]=="hepta.root-law-bias.staged-actual-acceptance.v1"
++             and proposed["all_original_rows_rechecked_on_actual_stored_step"] is True
++             and proposed["reference_rows_checked"]==2048
++             and summary["input_ids"]==proposed["input_ids"]
+              and summary["rows"]==512 and type(summary["input_ids"]) is list
+              and len(summary["input_ids"])==len(set(summary["input_ids"]))==512
+              and summary["integer_MAC_identity_verified"] is True
+              and fraction(summary["mean_integer_MAC_delta"])==fraction(summary["mean_delta"]["macs"]),
+              "complete_same_actual_E96_training_rows")
++        prediction=read_record(proposed["root_reference_prediction"],work,32768)
++        work.need(prediction>0,"full_96_positive_root_prediction")
+-        prediction=read_record(proposed["actual_signed_products"][0],work,32768)
+-        work.need(prediction>0 and prediction==read_record(proposed["actual_directional_products"][0],work,32768),
+-                  "full_96_positive_root_prediction")
+         threshold=work.div(prediction,work.checked(F(4)))
+         work.need(threshold==read_record(proposed["armijo_reference_threshold"],work,32768),
+                   "same_full_96_quarter_Armijo")
+--- parent/e96_saved_reference.py
++++ candidate/e96_saved_reference.py
+@@ -8,13 +8,12 @@
+ def slope(boot,proposed,child,observations):
+     note=dict(seed=proposed["seed"],k=proposed["k"],complete=False)
+     observations.append(note)
++    work=Work("read_robust_actual_word_Armijo_reference")
+-    work=Work("read_full_E96_Armijo_reference")
+     wall,cpu=time.perf_counter_ns(),time.process_time_ns()
+     try:
+         boot.need(len(observations)<=24,"bounded_saved_96_slope_checks")
++        p=read_record(proposed["root_reference_prediction"],work,32768)
++        work.need(p>0,"full_96_positive_root_prediction")
+-        p=read_record(proposed["actual_signed_products"][0],work,32768)
+-        work.need(p>0 and p==read_record(proposed["actual_directional_products"][0],work,32768),
+-                  "full_96_positive_root_prediction")
+         threshold=work.div(p,work.checked(F(4)))
+         work.need(threshold==read_record(proposed["armijo_reference_threshold"],work,32768),
+                   "same_full_96_quarter_Armijo")
+--- parent/e96_bias_edit.py
++++ candidate/e96_bias_edit.py
+@@ -15,7 +15,7 @@
+     def __init__(self,model,original,proposed):
+         self.model,self.original=model,dict(original)
+         need(len(self.original)==21 and model_identity(model)==self.original
++             and proposed["schema"]=="hepta.e96.robust-vertex.word-slot.v1"
+-             and proposed["schema"]=="hepta.e96.strict-plus-sparse.slot.v1"
+              and proposed["qualified"] is True,"same_baseline_and_independently_verified_E96_slot")
+         self.parameters,self.before,self.candidate={},{},{}
+         named=dict(model.named_parameters())
+--- parent/e96_saved_roles.py
++++ candidate/e96_saved_roles.py
+@@ -33,7 +33,7 @@
+         note=dict(seed=seed,k=k,complete=False)
+         self.records.append(note)
+         try:
++            need(len(self.records)<=24 and proposed["schema"]=="hepta.e96.robust-vertex.word-slot.v1"
+-            need(len(self.records)<=24 and proposed["schema"]=="hepta.e96.strict-plus-sparse.slot.v1"
+                  and proposed["seed"]==seed and proposed["k"]==k and proposed["qualified"] is True,
+                  "same_admitted_96_slot")
+             original=self.models[str(seed)]["identity"]
+--- parent/e96_backtrack_runtime.py
++++ candidate/e96_backtrack_runtime.py
+@@ -69,7 +69,7 @@
+         checkpoint()
+         need(proposed["qualified"] is True and model_identity(model) == original,
+              "qualified_candidate_starts_from_original_baseline")
++        need(proposed["schema"] == "hepta.e96.robust-vertex.word-slot.v1"
+-        need(proposed["schema"] == "hepta.e96.strict-plus-sparse.slot.v1"
+              and len(proposed["actual_steps"]) == 96, "explicit_E96_verified_slot")
+         edit = E96BiasEdit(model, original, proposed)
+         edits[seed] = edit
