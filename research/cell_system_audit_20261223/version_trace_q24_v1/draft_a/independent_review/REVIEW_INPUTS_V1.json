@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.version_trace_q24.independent_static_review.v1",
+  "status": "GO_STATIC_WITH_LIMITS",
+  "source_manifest": {
+    "path": "/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/draft-a/SOURCE_DRAFT_A_V1.json",
+    "bytes": 2162,
+    "sha256": "7ea12382b458bd22d86e9d1573532a5111d93161900ea7c94a0a436809fb5e66"
+  },
+  "files": [
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/draft-a/source/emitter.py",
+      "bytes": 5017,
+      "sha256": "89b2e91e3121e860cb868a13fd956321bc4b02219a70e030b49b401dbbfd51b4"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/draft-a/source/generate_trace.py",
+      "bytes": 5331,
+      "sha256": "c99a01fc7db157e33a2b77e21e098919dbcacd3e64a4f28265e97a5c2d7f4541"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/draft-a/source/generate_validation.py",
+      "bytes": 9411,
+      "sha256": "047224d95adc89918512a2d3577f8e1cc26675dafaa8fd0c5f71551af31136ec"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/draft-a/source/reference_fraction.py",
+      "bytes": 2671,
+      "sha256": "d371e80317bd70d5727cbd301bb69d7ddbfaa1a43b2a03d776523eba038ebce0"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/draft-a/source/reference_integer.py",
+      "bytes": 4236,
+      "sha256": "07ad836f53760b25ae96dd7ebe5d8f116d3916aa9a9eabe03977fe9c65462c70"
+    },
+    {
+      "path": "/home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/draft-a/source/wire.py",
+      "bytes": 4077,
+      "sha256": "407ff8af6ec3ae6795ba275be3a70db0fb0a04078ffe0a8683eb03a6ce046aee"
+    }
+  ],
+  "scope": {
+    "full_source_review": true,
+    "core_rendered": false,
+    "assembly_admitted": false,
+    "compiler_executed": false,
+    "native_executed": 0,
+    "host_qualification_executed": 0,
+    "numerical_tests": 0,
+    "formal_data_reads": 0,
+    "git_ref_changes": 0
+  },
+  "oracle_independence": "Full integer structural/byte oracle plus independent Fraction arithmetic/history oracle; shared wire constants/decoder explicitly retained",
+  "findings": {
+    "blocking_source_errors": [],
+    "source_changes_requested": [],
+    "frozen_roster_or_runner_not_reviewed": true
+  }
+}
