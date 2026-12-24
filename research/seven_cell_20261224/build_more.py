@@ -1,0 +1,14 @@
+"""Build one additional group with the same pinned Hepta toolchain as build_hia.py."""
+import json
+from pathlib import Path
+import sys
+
+import build_hia
+
+SETS = {"evidence":("evidence_tick","evidence_verdict"),"fund":("fund_step",),
+        "trace":("trace_add","trace_mix")}
+
+if __name__=="__main__":
+    build_hia.MODULES = {k:"roles/"+k+".hepta" for k in SETS[sys.argv[1]]}
+    print(json.dumps(build_hia.build(*[Path(p).resolve() for p in sys.argv[2:]]),
+                     indent=2,sort_keys=True))
