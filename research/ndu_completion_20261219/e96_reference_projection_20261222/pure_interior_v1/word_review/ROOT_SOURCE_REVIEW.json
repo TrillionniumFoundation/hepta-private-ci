@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.ndu.pure-interior.word-root-source-review.v1",
+  "source_manifest": {
+    "bytes": 2975,
+    "sha256": "dbe6a4ab781577f75b29025c16922b2b589d4c8f7884fb5fa03a852e599a30bf"
+  },
+  "source_files": 19,
+  "source_bytes": 124820,
+  "all_source_full_SHA_and_manifest_equal": true,
+  "exact_text_parent_reconstruction": [
+    {
+      "name": "word_saved_calls.py",
+      "hunks": 5,
+      "additions": 6,
+      "deletions": 5,
+      "full_reconstruction_equal": true
+    },
+    {
+      "name": "word_lineage.py",
+      "hunks": 4,
+      "additions": 22,
+      "deletions": 3,
+      "full_reconstruction_equal": true
+    },
+    {
+      "name": "word_matrix_study.py",
+      "hunks": 7,
+      "additions": 46,
+      "deletions": 10,
+      "full_reconstruction_equal": true
+    },
+    {
+      "name": "vertex_matrix_io.py",
+      "hunks": 2,
+      "additions": 2,
+      "deletions": 2,
+      "full_reconstruction_equal": true
+    },
+    {
+      "name": "run_pure_interior_words.py",
+      "hunks": 14,
+      "additions": 66,
+      "deletions": 48,
+      "full_reconstruction_equal": true
+    }
+  ],
+  "original_16_input_pins_unchanged": true,
+  "exact_scientific_plan_fields_unchanged": [
+    "matrix_plan",
+    "numeric_metadata",
+    "fixed_seeds",
+    "fixed_k",
+    "fixed_radius",
+    "fixed_epsilon",
+    "fixed_eta",
+    "original_checkpoint_pins"
+  ],
+  "added_input_roles": [
+    "7103/interior_proposal",
+    "8207/interior_proposal",
+    "9301/interior_proposal"
+  ],
+  "inputs_bytes_one_pass": 62398964,
+  "inputs_bytes_two_passes": 124797928,
+  "explicit_new_caps": {
+    "input_read_calls": 38,
+    "maximum_APIs": 57,
+    "maximum_output_files": 68
+  },
+  "unchanged_caps": {
+    "H_seconds": 900,
+    "work_seconds": 840,
+    "final_seconds": 880,
+    "RAM_MiB": 4096,
+    "output_MiB": 192,
+    "input_MiB": 128
+  },
+  "logic": {
+    "original_actual_H_manifest_API_and_full_proposal_pin_join": true,
+    "new_direction_is_original_interior_not_old_mixed_point": true,
+    "three_new_exact_2048_constraint_checks_and_uniform_objective": true,
+    "positive_witness_requires_alpha_zero_one_scan": true,
+    "zero_dual_upper_bound_newly_computed": true,
+    "word_math_unchanged": true,
+    "nonpositive_witness_preserves_classification_and_eight_not_run_slots": true,
+    "final_output_count": "12 + 18 * actual_positive_seed_count",
+    "global_errors_and_cleanup_require_actual_nonzero_exit": true,
+    "old_word_qualification_scope": "unchanged original word kernels only",
+    "new_model_AD_LP_calls": 0
+  },
+  "source_only": true,
+  "new_H_started": false,
+  "independent_entry_review_pending": false,
+  "independent_review": {
+    "all_three_files_full_read_SHA_equal": true,
+    "all_19_current_source_pins_and_five_parent_delta_pins_equal": true,
+    "independent_report_lines": 78,
+    "scope": "Static source review; no new caller qualification claimed."
+  }
+}
