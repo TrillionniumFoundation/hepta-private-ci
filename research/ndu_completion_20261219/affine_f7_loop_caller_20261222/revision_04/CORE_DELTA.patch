@@ -1,0 +1,224 @@
+--- a/source/hia_affine_f7_proof.py
++++ b/source/hia_affine_f7_proof.py
+@@ -16,6 +16,8 @@
+ from .hia_affine_leaf_reference import LeafTheory
+ from .hia_affine_f7_reference import jam_word
+ from .hia_affine_f7_dag import SERIALIZATION_PROFILE,DAG_LIMITS,serialize_exact
++from .hia_affine_f7_identity import IDENTITY_PROFILE,IDENTITY_LIMITS
++from .hia_affine_f7_pairing import PAIRING_PROFILE,PAIRING_LIMITS,paired_observable_goal
+ 
+ LEAF_ROOT = Path("/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02/source")
+ LEAF_HASHES = {
+@@ -32,10 +34,12 @@
+     "hia_affine_call_evidence.py":"897deef1d136afc962b675e73b2f7809e503062a747bcb00dd647a573879b175",
+ }
+ NEW_NAMES = tuple("hia_affine_f7_"+name for name in
+-                 ("binding","decode","reference","summary","machine","dag","proof","receipt"))
++                 ("binding","decode","reference","summary","machine","dag","identity","pairing","proof","receipt"))
+ PROOF_LIMITS = {"queries":7,"query_bytes_each":1048576,"timeout_ms":60000,
+                 "query_files":40,"query_output_bytes":18874368,
+-                "serialization_profile":SERIALIZATION_PROFILE,"serialization":DAG_LIMITS}
++                "serialization_profile":SERIALIZATION_PROFILE,"serialization":DAG_LIMITS,
++                "terminal_pairing_profile":PAIRING_PROFILE,"terminal_pairing":PAIRING_LIMITS,
++                "pairing_identity_profile":IDENTITY_PROFILE,"pairing_identity":IDENTITY_LIMITS}
+ OBLIGATIONS = (("f6_complete_core_total_jam_word_spec","unsat"),)+ARTIFACT_OBLIGATIONS+(
+     ("both_loop_invariants_no_cutoff_and_no_abort","unsat"),)
+ 
+@@ -132,7 +136,7 @@
+     files = QueryFiles(query_directory)
+     checked,identity,actual,t,machine,item,callees,ct = (None,)*8
+     first,status,phase = None,"unknown","binding"
+-    rows,decode = [],{}
++    rows,decode,pairing = [],{},{}
+ 
+     def checkpoint():
+         require(time.monotonic() < deadline,"f7 proof deadline")
+@@ -172,7 +176,8 @@
+                 "source_identity":identity,"solver":actual,
+                 "limits":{"model":dict(LIMITS),"proof":dict(PROOF_LIMITS)},
+                 "retained_callee_contracts":callees,"decode":decode,"counts":counts,
+-                "obligations":list(rows),"phase":phase,"first_error":first,"io":files.state(),
++                "obligations":list(rows),"terminal_pairing":pairing,
++                "phase":phase,"first_error":first,"io":files.state(),
+                 "elapsed_seconds":time.monotonic()-started,
+                 "assumptions":[
+                     "The full fixed text is IMMUTABLE and DISJOINT from writable result and the complete 8192-byte combined stack.",
+@@ -181,7 +186,9 @@
+                     "The same-image f6 call obeys its retained complete word/frame model; a separate new Core obligation proves the exact total jam formula used here.",
+                     "On callee abort no caller continuation or external result write occurs; normal return writes exactly its eight-byte result slot.",
+                     "Child-private bytes may change arbitrarily; their projection relies on the validated fixed caller frame and inaccessible combined-stack region.",
+-                    "UD2 is nonreturning abort; original Python Core/x86 models and fixed Z3 are trusted."],
++                    "UD2 is nonreturning abort; original Python Core/x86 models and fixed Z3 are trusted.",
++                    "Terminal-path disjointness follows from the pinned reciprocal-fork models; default pure Z3 simplify preserves semantics.",
++                    "The sixth obligation uses an equivalent complete path pairing under exactly its original fifteen assumptions."],
+                 "unproved":["public caller-to-f7 reachability and all other bodies",
+                             "hardware/loader validity of immutable text and stack separation",
+                             "whole-affine three-buffer effects and hardware ISA",
+@@ -237,7 +244,18 @@
+             row = {"function":"f7","name":name,"expected":expected,
+                    "query_file":"f7-"+str(i).zfill(2)+"-"+name+".smt2"}
+             rows.append(row)
+-            query_once(z,t,files,row,violation,machine.assumptions(),deadline)
++            assumptions = machine.assumptions()
++            if i == 5:
++                phase = "terminal_pairing"
++                violation = paired_observable_goal(t,machine,reference,observed,
++                    assumptions,violation,identity,pairing)
++                row["goal_transform"] = {
++                    "profile":PAIRING_PROFILE,
++                    "original_goal_sha256":pairing["original_goal_sha256"],
++                    "equivalent_goal_sha256":pairing["equivalent_goal_sha256"],
++                    "original_assumptions_sha256":pairing["original_assumptions_sha256"]}
++                phase = name
++            query_once(z,t,files,row,violation,assumptions,deadline)
+         phase = "final_identity"
+         require(identity == source_identity(compiler_pins) and actual == solver_identity(z),
+                 "f7 source/solver changed")
+--- a/source/hia_affine_f7_receipt.py
++++ b/source/hia_affine_f7_receipt.py
+@@ -7,8 +7,117 @@
+ from .hia_affine_f7_binding import PROFILE,SCHEMA,LIMITS,START,END,TEXT_SHA,CALLS
+ from .hia_affine_f7_proof import OBLIGATIONS,PROOF_LIMITS
+ from .hia_affine_f7_dag import SERIALIZATION_PROFILE,DAG_LIMITS
++from .hia_affine_f7_identity import IDENTITY_PROFILE,IDENTITY_LIMITS
++from .hia_affine_f7_pairing import (PAIRING_PROFILE,PAIRING_LIMITS,PARTITION_SOURCES,
++    ORIGINAL_ASSUMPTIONS_SHA256,ORIGINAL_VIOLATION_SHA256)
+ 
+ 
++def check_pairing(report):
++    p = report["terminal_pairing"]
++    require(p["profile"] == PAIRING_PROFILE and p["limits"] == PAIRING_LIMITS
++            and p["identity_limits"] == IDENTITY_LIMITS and p["complete"] is True
++            and p["first_error"] is None and p["additional_solver_checks"] == 0
++            and p["additional_parser_calls"] == 0 and p["new_smt_assumptions"] == 0
++            and p["whole_affine_proved"] is False,"f7 complete bounded pairing certificate")
++    require(p["original_assumptions_sha256"] == ORIGINAL_ASSUMPTIONS_SHA256
++            and p["original_goal_sha256"] == ORIGINAL_VIOLATION_SHA256
++            and all(report["source_identity"].get(k) == v for k,v in PARTITION_SOURCES.items()),
++            "f7 original domain/goal/fixed partition-model identities")
++    raw_roots = list(ORIGINAL_ASSUMPTIONS_SHA256)+[ORIGINAL_VIOLATION_SHA256]
++    normalized_roots = [p["equivalent_goal_sha256"]]+p["normalized_assumptions_sha256"]
++    require(len(p["normalized_assumptions_sha256"]) == 15
++            and len(p["assumption_facts"]) <= PAIRING_LIMITS["assumption_literals"],
++            "f7 complete normalized original assumptions")
++    for i,fact in enumerate(p["assumption_facts"]):
++        require(fact["ordinal"] == i and type(fact["positive"]) is bool
++                and type(fact["from_assertion"]) is int and 0 <= fact["from_assertion"] < 15,
++                "f7 original-assumption literal provenance")
++        normalized_roots.append(fact["normalized_literal_sha256"])
++    normals,counts = {},{"raw":0,"normal":0,"literal_false":0,"assumption_false":0,"reductions":0}
++    for side,wanted in (("reference",report["counts"]["core"]["terminal_outcomes"]),
++                        ("machine",report["counts"]["machine_outcomes"])):
++        rows = p["rows"][side]
++        require(len(rows) == wanted <= PAIRING_LIMITS["outcomes_each"],"f7 all original terminal rows")
++        table = {}
++        normals[side] = table
++        for i,row in enumerate(rows):
++            require(row["ordinal"] == i,"f7 ordered original terminal rows")
++            counts["raw"] += 1
++            raw_roots.extend(row["raw_sha256"][k] for k in ("path","value","memory"))
++            reductions = row.get("assumption_reductions",[])
++            for reduction in reductions:
++                require(type(reduction["fact_ordinal"]) is int
++                        and 0 <= reduction["fact_ordinal"] < len(p["assumption_facts"])
++                        and type(reduction["same_polarity"]) is bool,"f7 exact assumption reduction record")
++            counts["reductions"] += len(reductions)
++            status = row["status"]
++            require(status in {"normalized","literal_false","assumption_false"},"f7 no unfinished pairing row")
++            if status == "normalized":
++                require(row["kind"] == "return" and row["Store8_structurally_equal"] is True
++                        and all(r["same_polarity"] for r in reductions),"f7 normal return/whole Store8")
++                normalized_roots.extend(row["normalized_sha256"][k] for k in ("path","value","memory"))
++                table[i] = row
++                counts["normal"] += 1
++            else:
++                counts[status] += 1
++                require(row["normal_guard_is_false_under_original_assumptions"] is True,
++                        "f7 omitted terminal has empty original-domain guard")
++                if status == "assumption_false":
++                    require(reductions and reductions[-1]["same_polarity"] is False,
++                            "f7 assumption-contradiction certificate")
++    require(counts["literal_false"] == p["explicitly_false_rows"]
++            and counts["assumption_false"] == p["assumption_false_rows"],"f7 complete false-row accounting")
++    used = {"reference":set(),"machine":set()}
++    identical = 0
++    for pair in p["pairs"]:
++        indices = {side:pair[side+"_ordinal"] for side in used}
++        require(all(i in normals[s] and i not in used[s] for s,i in indices.items()),
++                "f7 pairing no duplicate or missing row")
++        a,b = [normals[s][indices[s]] for s in ("reference","machine")]
++        require(pair["guard_structurally_equal"] is True
++                and a["normalized_sha256"]["path"] == b["normalized_sha256"]["path"]
++                and type(pair["value_structurally_equal"]) is bool,"f7 matched normalized guard")
++        if pair["value_structurally_equal"]:
++            require(a["normalized_sha256"]["value"] == b["normalized_sha256"]["value"],
++                    "f7 structurally equal word identity")
++            identical += 1
++        for side,i in indices.items():
++            used[side].add(i)
++    require(all(used[s] == set(normals[s]) for s in used)
++            and len(p["pairs"]) == p["canonical_guard_pairs"] <= 512
++            and identical == p["identical_value_pairs"]
++            and len(p["pairs"])-identical == p["difference_terms"],"f7 full canonical guard bijection")
++    require(len(p["identity"]) == 2 and p["identity"][0]["root_sha256"] == raw_roots
++            and p["identity"][1]["root_sha256"] == normalized_roots,"f7 raw/normalized ordered DAG custody")
++    for identity in p["identity"]:
++        require(identity["profile"] == IDENTITY_PROFILE and identity["limits"] == IDENTITY_LIMITS
++                and identity["complete"] is True and identity["returned"] is True
++                and identity["parser_calls"] == identity["solver_checks"] == 0
++                and identity["roots"] == len(identity["root_sha256"]) <= IDENTITY_LIMITS["roots"]
++                and all(0 <= identity[k] <= IDENTITY_LIMITS[k] for k in ("nodes","edges","identity_bytes")),
++                "f7 pure bounded identity passes")
++    for name,work in p["operations"].items():
++        require(name in {"simplify","Store","Extract","guard_And","structural_eq",
++                         "value_difference","pair_And","final_Or"} and 0 <= work["attempted"] == work["started"] == work["returned"]
++                <= PAIRING_LIMITS[name],"f7 completed bounded pure operation:"+name)
++    require(p["guard_flatten_visits"] <= PAIRING_LIMITS["guard_flatten_visits"]
++            and p["guard_literals_total"] <= PAIRING_LIMITS["guard_literals_total"]
++            and p["guard_pending_maximum"] <= PAIRING_LIMITS["guard_pending"],"f7 guard work caps")
++    exact = {"simplify":15+counts["raw"]+3*counts["normal"],"Store":8*counts["normal"],
++        "Extract":8*counts["normal"],"structural_eq":counts["normal"]+2*len(p["pairs"])+counts["reductions"],
++        "value_difference":p["difference_terms"],"pair_And":p["difference_terms"],"final_Or":1}
++    require(all(p["operations"].get(k,{}).get("returned",0) == v for k,v in exact.items())
++            and p["literal_constructors"] == {"BoolVal":2,"BV64":8},"f7 full actual pairing work")
++    row = report["obligations"][5]
++    require(row["goal_transform"] == {"profile":PAIRING_PROFILE,
++            "original_goal_sha256":ORIGINAL_VIOLATION_SHA256,
++            "equivalent_goal_sha256":p["equivalent_goal_sha256"],
++            "original_assumptions_sha256":ORIGINAL_ASSUMPTIONS_SHA256}
++            and row["serialization"]["original_assertion_sha256"] ==
++                list(ORIGINAL_ASSUMPTIONS_SHA256)+[p["equivalent_goal_sha256"]],
++            "f7 equivalent sixth goal is the actually saved and checked AST")
++
++
+ def check_f7_receipt(report,read_query):
+     require(type(report) is dict and report.get("schema") == SCHEMA
+             and report.get("profile") == PROFILE,"f7 receipt scope")
+@@ -54,6 +163,7 @@
+                 and report["first_error"] is None and len(rows) == 7,"f7 complete seven-query evidence")
+         require(all(r.get("started") is True and r.get("returned") is True
+                     and r.get("result") == r["expected"] for r in rows),"f7 actual complete outcomes")
++        check_pairing(report)
+         callee = report["retained_callee_contracts"]
+         require(callee["status"] == "retained_local_model_evidence"
+                 and callee["files"] == 33 and callee["bytes"] == 128365
+--- a/source/run_f7.py
++++ b/source/run_f7.py
+@@ -16,7 +16,7 @@
+ CALL = Path("/home/qian-qi/.cache/ndu-affine-call-capsule-source-282018167c22-v1")
+ LEAF_RUN = LEAF/"qualification_run_v1"
+ ORDER = tuple("hia_affine_f7_"+name for name in
+-              ("binding","decode","reference","summary","machine","dag","proof","receipt"))
++              ("binding","decode","reference","summary","machine","dag","identity","pairing","proof","receipt"))
+ STARTED = time.monotonic()
+ 
+ 
+@@ -98,7 +98,7 @@
+     parser.add_argument("--selection-sha256",required=True)
+     args = parser.parse_args()
+     RUN.mkdir(parents=False,exist_ok=False,mode=0o700)
+-    result = {"schema":"ndu.affine-f7-loop-caller-qualification.v1","source_revision":3,"passed":False,
++    result = {"schema":"ndu.affine-f7-loop-caller-qualification.v1","source_revision":4,"passed":False,
+               "cases":[],"first_error":None,"cleanup_errors":[],
+               "whole_affine_proved":False,"production_adopted":False,
+               "new_Native_calls":0,"new_HIA_compiler_calls":0,"neural_model_calls":0,
