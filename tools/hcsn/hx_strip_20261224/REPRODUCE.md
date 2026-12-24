@@ -493,3 +493,13 @@ python "$src/roll_sep_error.py"
 python "$src/check_roll_fast_bits.py"
 )
 ```
+
+完整时序协方差按与位监督相同的环境复算，并保持相同的时间预算顺序。
+
+```bash
+(
+cd "$out"
+python "$src/roll_krylov.py"
+python "$src/check_roll_krylov.py"
+)
+```
