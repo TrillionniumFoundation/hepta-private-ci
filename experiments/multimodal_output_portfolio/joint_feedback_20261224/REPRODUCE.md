@@ -544,3 +544,21 @@ python3 verify_joint_votes.py
 python3 verify_quarter.py
 python3 native_quarter.py "$QUARTER" "$DEBIT"
 ~~~
+
+## 24　主动交付和字符一致
+
+先完成第 21 节的实付路径。按第 23 节流程构建 [stable.hia](stable.hia)，用 stable.py 的 136 组输入与 408 次费用文件，将绑定产物设为 STABLE。公开检查使用 test_exit、test_stable、verify_exit、verify_stable。运行时计数为真实调用，时间会变化。若从头重新产生带时间字段的记录，其摘要和依赖这个摘要的后续记录也会改变，需要按顺序重新生成这些记录。
+
+~~~
+python3 test_exit.py
+python3 test_stable.py
+python3 exit_fit.py
+python3 exit_eval.py
+python3 exit_live.py "$DEBIT"
+python3 exit_swap.py
+python3 verify_exit.py
+python3 stable_fit.py
+python3 stable_eval.py
+python3 stable_live.py "$DEBIT" "$STABLE"
+python3 verify_stable.py
+~~~
