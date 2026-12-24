@@ -76,7 +76,7 @@ def direct(model, x, labels, hidden):
             diagnostic[-1]['realized_rmse'] = (.1*x-code[labels]).square().mean().sqrt().item()
     z = x.flatten(1).double()
     scale = z.std(0, correction=0).clamp_min(1e-4)
-    w, b = solve(z/scale, one_hot(labels, 10).double(), .02)
+    w, b = solve(z/scale, one_hot(labels, model.head.out_features).double(), .02)
     model.head.weight.copy_((w/scale[:, None]).T)
     model.head.bias.copy_(b)
     return diagnostic
