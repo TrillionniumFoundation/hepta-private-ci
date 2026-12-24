@@ -1,0 +1,49 @@
+--- baseline/backtrack_state.py
++++ mixed96/e96_search.py
+@@ -1,12 +1,12 @@
+ """Finite step-major states; incomplete work is never a rejected candidate."""
++from backtrack_math import SEEDS, need
+-from backtrack_math import SEEDS, need, no_direction
+ from staged_decision import validate_decision
+ 
+ CHECKS = {"root_net_CE_strict_increase", "mean_quality_nondecrease",
+           "mean_pixel_error_nonincrease", "actual_reference_Armijo_quarter", "mean_path_MAC_nonincrease"}
+ FINAL_SLOT = {"qualification_rejected", "cheap_rejected", "evaluated_rejected", "accepted",
+               "not_run_after_first_accept", "failed_incomplete", "not_run_due_failure",
++              }
+-              "no_common_strict_reference_direction"}
+ 
+ 
+ class Search:
+@@ -19,8 +19,9 @@
+             need(len(candidates[seed]) == 8
+                  and [(v["seed"], v["k"]) for v in candidates[seed]]
+                      == [(seed, k) for k in range(8)], "frozen_eight_candidate_order")
++            need(all(v["schema"]=="hepta.e96.strict-plus-sparse.slot.v1"
++                     and v["qualified"] is True for v in candidates[seed]),
++                 "same_fixed_actual_24_mixed_slots_all_qualified")
+-            need(len({no_direction(v) for v in candidates[seed]}) == 1,
+-                 "one_complete_LP_classification_per_seed")
+             for k, value in enumerate(candidates[seed]):
+                 need(type(value["qualified"]) is bool, "boolean_candidate_qualification")
+                 self.slots[(seed, k)] = dict(seed=seed, k=k, state="planned",
+@@ -35,8 +36,6 @@
+             row = self.slots[key]
+             if seed in self.selected:
+                 row["state"] = "not_run_after_first_accept"
+-            elif no_direction(self.candidates[seed][k]):
+-                row["state"] = "no_common_strict_reference_direction"
+             elif not row["qualified"]:
+                 row["state"] = "qualification_rejected"
+             else:
+@@ -86,9 +85,7 @@
+         for seed in SEEDS:
+             rows = [self.slots[(seed, k)] for k in range(8)]
+             status = ("accepted" if seed in self.selected and complete else "provisional_selection"
++                      if seed in self.selected else "all_rejected" if complete else "incomplete")
+-                      if seed in self.selected else "no_common_strict_reference_direction"
+-                      if complete and no_direction(self.candidates[seed][0])
+-                      else "all_rejected" if complete else "incomplete")
+             seeds[str(seed)] = dict(status=status, selected_k=self.selected.get(seed),
+                 accepted_for_retained_training_domain=complete and seed in self.selected,
+                 selection_provisional=not complete and seed in self.selected,
