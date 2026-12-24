@@ -1,0 +1,59 @@
+hia-asm.v1 hepta.hia.program.v8 hepta_research_local_support_v1
+fn f0(input:readbuf, output:mutbuf, scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf, output:mutbuf, scratch:mutbuf)
+  size:usize = buffer.len(input)
+  cap:usize = buffer.len(output)
+  head:usize = const() {"value":8}
+  full:bool = compare.ge(size,head)
+  branch full header(input,output,size,cap) bad_length()
+block header(hi:readbuf,ho:mutbuf,hs:usize,hc:usize)
+  h0:usize = const() {"value":0}
+  h4:usize = const() {"value":4}
+  magic:u64 = call(hi,h0,h4) {"function":"hr_read"}
+  n:u64 = call(hi,h4,h4) {"function":"hr_read"}
+  tag:u64 = const() {"value":826757960}
+  one:u64 = const() {"value":1}
+  limit:u64 = const() {"value":65536}
+  right:bool = compare.eq(magic,tag)
+  lo:bool = compare.ge(n,one)
+  up:bool = compare.le(n,limit)
+  range:bool = bool.and(lo,up)
+  ok:bool = bool.and(right,range)
+  branch ok shape(hi,ho,hs,hc,n) bad_header()
+block shape(si:readbuf,so:mutbuf,ss:usize,sc:usize,sn:u64)
+  count:usize = int.cast(sn) {"mode":"wrap"}
+  stride:usize = const() {"value":8}
+  width:usize = const() {"value":4}
+  data:usize = int.mul.wrap(count,stride)
+  need:usize = int.add.wrap(data,stride)
+  space:usize = int.mul.wrap(count,width)
+  exact:bool = compare.eq(ss,need)
+  room:bool = compare.ge(sc,space)
+  fits:bool = bool.and(exact,room)
+  start:usize = const() {"value":0}
+  branch fits row(si,so,ss,stride,start) bad_length()
+block row(ri:readbuf,ro:mutbuf,rs:usize,rp:usize,rq:usize)
+  four:usize = const() {"value":4}
+  step:usize = const() {"value":8}
+  high:usize = int.add.wrap(rp,four)
+  low_half:u64 = call(ri,rp,four) {"function":"hr_read"}
+  high_half:u64 = call(ri,high,four) {"function":"hr_read"}
+  shift:u64 = const() {"value":32}
+  shifted:u64 = int.shl.checked(high_half,shift)
+  bits:u64 = bit.or(low_half,shifted)
+  route:u64 = call(bits) {"function":"select_route"}
+  saved:u32 = call(ro,rq,route) {"function":"write32"}
+  next:usize = int.add.wrap(rp,step)
+  out_next:usize = int.add.wrap(rq,four)
+  done:bool = compare.eq(next,rs)
+  branch done finish() row(ri,ro,rs,next,out_next)
+block finish()
+  success:u32 = const() {"value":0}
+  ret(success)
+block bad_length()
+  short:u32 = const() {"value":101}
+  ret(short)
+block bad_header()
+  invalid:u32 = const() {"value":102}
+  ret(invalid)
+end
