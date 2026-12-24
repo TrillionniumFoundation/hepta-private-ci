@@ -1,0 +1,259 @@
+{
+  "schema": "hepta.omni.cuda-protected-reference.new-case-plan.v1",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "cases": 30,
+  "checks": 180,
+  "expected_accepts": 2,
+  "expected_rejects": 28,
+  "checks_per_case": [
+    "expected_classification",
+    "first_error_rule",
+    "bounded_mock_descriptor_lifecycle",
+    "helper_globals_restored",
+    "specific_evidence",
+    "no_real_provider_or_transport"
+  ],
+  "production_directory_admitted": false,
+  "items": [
+    {
+      "id": "P01",
+      "name": "same_sha_tail_and_distinct_created_inode",
+      "accept": true,
+      "error_type": null,
+      "error_rule": null,
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    },
+    {
+      "id": "P02",
+      "name": "cached_reference_reused",
+      "accept": true,
+      "error_type": null,
+      "error_rule": null,
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    },
+    {
+      "id": "N01",
+      "name": "wrong_wheel_receipt",
+      "accept": false,
+      "error_type": "ValueError",
+      "error_rule": "provider_cuda_reference_fixed_wheel_receipt",
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    },
+    {
+      "id": "N02",
+      "name": "truncated_or_suffix_tail",
+      "accept": false,
+      "error_type": "ValueError",
+      "error_rule": "provider_cuda_reference_complete_tail",
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    },
+    {
+      "id": "N03",
+      "name": "whole_wheel_byte_mutation",
+      "accept": false,
+      "error_type": "ValueError",
+      "error_rule": "provider_cuda_reference_same_complete_wheel_sha",
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    },
+    {
+      "id": "N04",
+      "name": "wrong_record_member",
+      "accept": false,
+      "error_type": "ValueError",
+      "error_rule": "provider_cuda_reference_fixed_record",
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    },
+    {
+      "id": "N05",
+      "name": "zip64_descriptor_or_encryption",
+      "accept": false,
+      "error_type": "ValueError",
+      "error_rule": "provider_cuda_reference_same_complete_wheel_sha",
+      "coverage": "Actual mutated bytes must fail production whole-SHA before parsing; no deeper-parser execution claim."
+    },
+    {
+      "id": "N06",
+      "name": "duplicate_or_link_or_directory",
+      "accept": false,
+      "error_type": "ValueError",
+      "error_rule": "provider_cuda_reference_same_complete_wheel_sha",
+      "coverage": "Actual mutated bytes must fail production whole-SHA before parsing; no deeper-parser execution claim."
+    },
+    {
+      "id": "N07",
+      "name": "overlap_or_hidden_trailing_region",
+      "accept": false,
+      "error_type": "ValueError",
+      "error_rule": "provider_cuda_reference_same_complete_wheel_sha",
+      "coverage": "Actual mutated bytes must fail production whole-SHA before parsing; no deeper-parser execution claim."
+    },
+    {
+      "id": "N08",
+      "name": "deflate_extra_short_or_crc_sha_mismatch",
+      "accept": false,
+      "error_type": "ValueError",
+      "error_rule": "provider_cuda_reference_same_complete_wheel_sha",
+      "coverage": "Actual mutated bytes must fail production whole-SHA before parsing; no deeper-parser execution claim."
+    },
+    {
+      "id": "N09",
+      "name": "record_budget_near_limit",
+      "accept": false,
+      "error_type": "ValueError",
+      "error_rule": "protected_reference_retained_bound",
+      "coverage": "Reference reservation over original 32MiB; later normal/JIEBA arithmetic remains source reviewed."
+    },
+    {
+      "id": "N10",
+      "name": "noncanonical_output",
+      "accept": false,
+      "error_type": "ValueError",
+      "error_rule": "provider_cuda_reference_output_path",
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    },
+    {
+      "id": "N11",
+      "name": "missing_output_ancestor",
+      "accept": false,
+      "error_type": "FileNotFoundError",
+      "error_rule": "fixture_missing_path",
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    },
+    {
+      "id": "N12",
+      "name": "ancestor_symlink",
+      "accept": false,
+      "error_type": "OSError",
+      "error_rule": "fixture_symlink_no_follow",
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    },
+    {
+      "id": "N13",
+      "name": "ancestor_nonroot_or_writable",
+      "accept": false,
+      "error_type": "ValueError",
+      "error_rule": "provider_cuda_root_owned_nonwritable_directory",
+      "coverage": "New creation ancestor UID failure; inherited 78 also cover no-0022 and recheck predicates."
+    },
+    {
+      "id": "N14",
+      "name": "already_existing_reference_directory",
+      "accept": false,
+      "error_type": "FileExistsError",
+      "error_rule": "fixture_existing_directory",
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    },
+    {
+      "id": "N15",
+      "name": "file_exclusive_creation",
+      "accept": false,
+      "error_type": "FileExistsError",
+      "error_rule": "fixture_existing_file",
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    },
+    {
+      "id": "N16",
+      "name": "short_or_zero_write",
+      "accept": false,
+      "error_type": "ValueError",
+      "error_rule": "provider_cuda_reference_write_progress",
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    },
+    {
+      "id": "N17",
+      "name": "fsync_failure",
+      "accept": false,
+      "error_type": "OSError",
+      "error_rule": "fixture_fsync_error",
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    },
+    {
+      "id": "N18",
+      "name": "creation_path_or_parent_changed",
+      "accept": false,
+      "error_type": "ValueError",
+      "error_rule": "provider_cuda_reference_creation_directory_changed",
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    },
+    {
+      "id": "N19",
+      "name": "read_overrun_or_deadline",
+      "accept": false,
+      "error_type": "ValueError",
+      "error_rule": "provider_cuda_read_extent_bound",
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    },
+    {
+      "id": "N20",
+      "name": "primary_plus_close_failure",
+      "accept": false,
+      "error_type": "OSError",
+      "error_rule": "fixture_write_error",
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    },
+    {
+      "id": "N21",
+      "name": "close_only_failure",
+      "accept": false,
+      "error_type": "RuntimeError",
+      "error_rule": "protected_reference_descriptor_close_failed:",
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    },
+    {
+      "id": "N22",
+      "name": "installed_known_missing_or_changed",
+      "accept": false,
+      "error_type": "ValueError",
+      "error_rule": "provider_cuda_ordinary_single_link_root_owned_file",
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    },
+    {
+      "id": "N23",
+      "name": "protected_provenance_or_root_changed",
+      "accept": false,
+      "error_type": "ValueError",
+      "error_rule": "provider_cuda_reference_owned_official_output_root",
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    },
+    {
+      "id": "N24",
+      "name": "protected_readback_changed",
+      "accept": false,
+      "error_type": "ValueError",
+      "error_rule": "provider_cuda_protected_reference_inode_parents_unchanged",
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    },
+    {
+      "id": "N25",
+      "name": "installed_and_protected_same_inode",
+      "accept": false,
+      "error_type": "ValueError",
+      "error_rule": "provider_cuda_reference_distinct_from_installed_inode",
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    },
+    {
+      "id": "N26",
+      "name": "provider_bad_after_reference",
+      "accept": false,
+      "error_type": "ValueError",
+      "error_rule": "provider_cuda_fixed_official_member_bytes",
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    },
+    {
+      "id": "N27",
+      "name": "final_installed_changed",
+      "accept": false,
+      "error_type": "ValueError",
+      "error_rule": "loaded_closure_changed_at_close",
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    },
+    {
+      "id": "N28",
+      "name": "journal_or_response_close_failure",
+      "accept": false,
+      "error_type": "OSError",
+      "error_rule": "fixture_write_error",
+      "coverage": "Pinned source with explicit synthetic FS/transport faults; not real provider admission."
+    }
+  ]
+}
