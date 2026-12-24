@@ -1,0 +1,96 @@
+--- a/assemble_pure_interior.py
++++ b/assemble_pure_interior.py
+@@ -37,12 +37,12 @@
+ 
+ def main():
+     p=argparse.ArgumentParser()
++    for key in ("review-root","prerequisites","epoch-bindings"):p.add_argument("--"+key,type=Path,required=True)
++    for key in ("manifest-sha256","prerequisites-sha256","epoch-bindings-sha256"):p.add_argument("--"+key,required=True)
+-    for key in ("review-root","prerequisites"):p.add_argument("--"+key,type=Path,required=True)
+-    for key in ("manifest-sha256","prerequisites-sha256"):p.add_argument("--"+key,required=True)
+     a=p.parse_args();cpu=time.process_time_ns()
+     need(__debug__ and sys.flags.isolated==sys.flags.no_site==1 and sys.flags.dont_write_bytecode==1,
+          "isolated_source_only_assembly")
++    need(Path(__file__).resolve(strict=True)==a.review_root/"assemble_pure_interior.py","fixed_assembly_entry")
+-    need(Path(__file__).resolve(strict=True)==a.review_root/"assemble_robust96.py","fixed_assembly_entry")
+     manifest_raw,manifest_pin=read(a.review_root/"SOURCE_MANIFEST.json")
+     need(manifest_pin["sha256"]==a.manifest_sha256 and len(manifest_raw)<=65536,"published_review_manifest")
+     review=raw_json(manifest_raw);source={}
+@@ -50,7 +50,7 @@
+         safe_name(name);source[name]=read(a.review_root/name,pin)[0]
+     need(len(source)<=32 and sum(len(v) for v in source.values())<=512<<10,"small_review_bundle")
+     mapping=raw_json(source["MATERIALIZATION_MAP.json"])
++    need(mapping["schema"]=="hepta.e96.pure-interior.materialization-map.v1"
+-    need(mapping["schema"]=="hepta.e96.robust-endpoint.materialization-map.v1"
+          and mapping["limits"]["read_attempts"]==prior.MAX_READS==768
+          and mapping["limits"]["read_reserved_bytes"]==prior.MAX_IO==32<<20
+          and mapping["limits"]["assembly_total_write_bytes"]==prior.MAX_OUTPUT==8<<20,
+@@ -69,12 +69,24 @@
+     for destination,name in mapping["local"].items():
+         safe_name(destination);need(destination not in files,"unique_local_destination")
+         files[destination]=source[name]
++    epoch_raw,epoch_pin=read(a.epoch_bindings)
++    need(epoch_pin["sha256"]==a.epoch_bindings_sha256 and len(epoch_raw)<=65536,
++         "actual_bounded_epoch_binding")
++    adapter=importlib.util.module_from_spec(importlib.util.spec_from_file_location(
++        "pure_epoch_materialization",a.review_root/"epoch_materialization.py"))
++    exec(compile(source["epoch_materialization.py"],str(a.review_root/"epoch_materialization.py"),"exec"),
++         adapter.__dict__)
++    runtime_raw,epoch_observed=adapter.bind_epoch(prior,epoch_raw)
++    need(mapping["dynamic_epoch_targets"]==["execution/RUNTIME.json","execution/EPOCH_BINDINGS.json"]
++         and all(n not in files for n in mapping["dynamic_epoch_targets"]),"exact_two_dynamic_epoch_inputs")
++    files["execution/RUNTIME.json"]=runtime_raw
++    files["execution/EPOCH_BINDINGS.json"]=epoch_raw
+     inputs=raw_json(files[mapping["data_plan_file"]])
++    need(inputs["schema"]=="hepta.e96.pure-interior.endpoint-inputs.v1"
++         and mapping["data_count"]==len(inputs["data"])==73
+-    need(inputs["schema"]=="hepta.e96.robust-word.endpoint-inputs.v1"
+-         and mapping["data_count"]==len(inputs["data"])==70
+          and inputs["one_pass_bytes"]==sum(v["bytes"] for v in inputs["data"].values())
++             ==mapping["data_bytes"]==16004773 and mapping["materialized_data_files"]==0,
++         "seventy_three_exact_external_documents_not_materialized")
+-             ==mapping["data_bytes"]==14510200 and mapping["materialized_data_files"]==0,
+-         "seventy_exact_external_documents_not_copied_or_consumed_by_assembly")
+     need(all(Path(v["path"]).is_absolute() and not Path(v["path"]).is_relative_to(owned)
+              for v in inputs["data"].values()),"external_read_only_word_evidence")
+     packet,packet_pin=read(a.prerequisites)
+@@ -95,8 +107,9 @@
+             raw,observed=read(path,pin)
+         return raw_json(raw),observed
+     module=importlib.util.module_from_spec(importlib.util.spec_from_file_location(
++        "e96_prerequisite_source_only",target/"execution/e96_prerequisites.py"))
++    exec(compile(files["execution/e96_prerequisites.py"],str(target/"execution/e96_prerequisites.py"),"exec"),
++         module.__dict__)
+-        "e96_prerequisite_source_only",a.review_root/"e96_prerequisites.py"))
+-    exec(compile(source["e96_prerequisites.py"],str(a.review_root/"e96_prerequisites.py"),"exec"),module.__dict__)
+     qualified=module.check(target,raw_json(packet),local,doc,raw_json(files["PREREQUISITE_POLICY.json"]))
+     legacy=raw_json(files["MECHANICAL_REFERENCES.json"]);audit=raw_json(files["STRICT_MECHANICAL_REFERENCES.json"])
+     origins={}
+@@ -105,8 +118,8 @@
+             _,pin=read(Path(row[key]),{k:row[k] for k in ("bytes","sha256")})
+             need(row[key] not in origins or origins[row[key]]==pin,"same_mechanical_origin")
+             origins[row[key]]=pin
++    mechanical=adapter.mechanical_contract(prior,prior.consumer_constants(files["execution/upstream.py"]),
++        legacy,audit,local,origins,identity(runtime_raw))
+-    mechanical=prior.mechanical_contract(prior.consumer_constants(files["execution/upstream.py"]),
+-                                         legacy,audit,local,origins)
+     for name,raw in files.items():
+         safe_name(name)
+         if name.endswith(".py"):ast.parse(raw.decode("utf-8"),filename=name)
+@@ -126,11 +139,14 @@
+     for name,pin in current.items():read(target/name,pin)
+     again=module.check(target,raw_json(packet),local,doc,raw_json(files["PREREQUISITE_POLICY.json"]))
+     need(qualified==again,"external_qualification_records_unchanged")
++    final_runtime,final_epoch=adapter.bind_epoch(prior,epoch_raw)
++    need(final_runtime==runtime_raw and final_epoch==epoch_observed,"epoch_metadata_source_pins_unchanged")
++    report=dict(schema="hepta.e96.pure-interior-endpoint-assembly-result.v1",passed=True,source_plan=plan_pin,
+-    report=dict(schema="hepta.e96.robust-endpoint-assembly-result.v1",passed=True,source_plan=plan_pin,
+         assembled_files=len(current),assembled_bytes=sum(v["bytes"] for v in current.values()),
+         post_metadata_expected_files=len(current)+2,source_files=current,
+         external_qualification_records=qualified,mechanical_compatibility=mechanical,
++        external_word_documents_not_copied=73,same_source_state_qualification_pending=True,
++        runtime_epoch_metadata=epoch_observed,complete_runtime_admission_pending_metadata=True,
+-        external_word_documents_not_copied=70,same_source_state_qualification_pending=True,
+         read_records=list(prior.reads),reserved_read_bytes_before_RESULT=prior.read_reserved,
+         actual_read_bytes_before_RESULT=sum(v.get("read_bytes",0) for v in prior.reads),
+         written_bytes_before_RESULT=sum(prior.written.values()),

@@ -1,0 +1,31 @@
+--- a/contract.py
++++ b/contract.py
+@@ -4,7 +4,7 @@
+ from bootstrap import need
+ 
+ ENTRY={"science":"e96_backtrack_prototype"}
++WORD_ADMISSION=json.loads("{\"schema\":\"hepta.e96.pure-interior.endpoint-admission-plan.v1\",\"saved_documents\":73,\"full_input_passes\":2,\"maximum_one_pass_bytes\":20971520,\"expected_IO_calls\":150,\"IO_call_cap\":256,\"IO_byte_cap\":44040192,\"document_cap\":8388608,\"word_API_document_cap\":1048576,\"actual_word_forms_consumed\":24,\"independent_word_checks_consumed\":24,\"independent_pure_interior_checks_consumed\":3,\"alpha\":[0,1],\"new_slot_formations\":0,\"new_word_verifications\":0,\"new_NPZ_reads\":0,\"new_model_calls\":0,\"new_AD_calls\":0,\"new_LP_calls\":0,\"new_exp_log_calls\":0,\"qualified_slots_are_not_assumed\":true,\"original_five_endpoint_gates_unchanged\":true}")
+-WORD_ADMISSION=json.loads("{\"schema\":\"hepta.e96.robust-word.endpoint-admission-plan.v1\",\"saved_documents\":70,\"full_input_passes\":2,\"maximum_one_pass_bytes\":15728640,\"expected_IO_calls\":144,\"IO_call_cap\":256,\"IO_byte_cap\":33554432,\"document_cap\":8388608,\"word_API_document_cap\":1048576,\"actual_word_forms_consumed\":24,\"independent_word_checks_consumed\":24,\"new_slot_formations\":0,\"new_word_verifications\":0,\"new_NPZ_reads\":0,\"new_model_calls\":0,\"new_AD_calls\":0,\"new_LP_calls\":0,\"new_exp_log_calls\":0,\"qualified_slots_are_not_assumed\":true,\"original_five_endpoint_gates_unchanged\":true}")
+ 
+ 
+ def plans(root):
+@@ -12,7 +12,7 @@
+     need(science["schema"]=="hepta.e96.robust-vertex-finite-backtrack-work.v1"
+          and science["seeds"]==[7103,8207,9301] and science["inputs_per_seed"]==512
+          and science["steps_k"]==list(range(8)) and science["maximum_complete_trials"]==24
++         and science["profile"]=="saved_pure_interior_alpha_zero_words"
+-         and science["profile"]=="saved_numeric_robust_vertex_words"
+          and science["old_cost_increasing_reference_mixing"] is False
+          and science["observed"] is None and len(science["acceptance_per_seed"])==5
+          and science["skip_after_first_accept"]=="not_run_after_first_accept"
+@@ -21,8 +21,8 @@
+              skipped_CE_value=None,skipped_CE_status="not_evaluated",physical_baseline_cache=True,
+              staged_payload_bytes_per_trial=13107200)
+          and science["historical_comparison"]==dict(applicable=False,
++             reason="New pure-interior alpha-zero96 candidates are separate from all prior physical proposals and results.",historical_model_trace_reads=0)
++         and science["fixed_robust_words"]==json.loads("{\"radius\":\"1/16\",\"new_bias_width\":32,\"old_bias_width\":64,\"epsilon\":[1,512],\"eta\":5,\"box_norm\":\"infinity\",\"actual_word_H\":{\"job_id\":\"1a2a9ce605a-d253-20178\",\"request_digest\":\"d6b59ac160ba2333af52f7194dfe1f2ff87839714f15e3784634ff355d85574d\",\"exit_code\":0,\"complete\":true,\"durable\":true,\"terminal_confirmed\":true,\"stdout_eof\":true,\"stderr_eof\":true},\"actual_result\":{\"bytes\":883879,\"sha256\":\"c05a5a07d44b3a359b715b3e67e9d1a6d2df27b2cc28d95ce463157f0ec99d22\"},\"actual_manifest\":{\"bytes\":7513,\"sha256\":\"917f072ee9535c90b90438bdaf08c4abc7a3e3b9f6197eef37dc9ebf8abea0f7\"},\"qualified_slots_are_consumed_without_assumption\":true,\"USPS_used_for_selection\":false,\"actual_result_publication\":\"0d5c595db30fe56c47ff292777046b4fe6baed00\",\"alpha\":[0,1]}")
+-             reason="New full96 robust-reference candidates are not the original16 staged or mixed96 candidates.",historical_model_trace_reads=0)
+-         and science["fixed_robust_words"]==json.loads("{\"radius\":\"1/16\",\"new_bias_width\":32,\"old_bias_width\":64,\"epsilon\":[1,512],\"eta\":5,\"box_norm\":\"infinity\",\"actual_word_H\":{\"job_id\":\"1a2a91aa0ef-d253-1ea90\",\"request_digest\":\"f1a09c3d94b9f0f18d45d6113dd2039937e481bca8d9d16e87153d2c683b7af3\",\"exit_code\":0,\"complete\":true,\"durable\":true,\"terminal_confirmed\":true,\"stdout_eof\":true,\"stderr_eof\":true},\"actual_result\":{\"bytes\":934735,\"sha256\":\"aaf45e84c00e8287333b959f067754fff0688ca18357af2474a089db15e6714d\"},\"actual_manifest\":{\"bytes\":7124,\"sha256\":\"dec1cace4d65e0eb396a04580719154d207fa32d8aa7e13a30f00735f9970ac3\"},\"qualified_slots_are_consumed_without_assumption\":true,\"USPS_used_for_selection\":false,\"actual_result_publication\":\"f6fbcdaa5eb55f224655e583f8461feea1ddafe9\"}")
+          and science["direction_admission"]==WORD_ADMISSION
+          and science["upstream_reverse_API_calls"]==9216
+          and science["upstream_reverse_stages"]==dict(original_64_reference=4608,E96_reference=4608),

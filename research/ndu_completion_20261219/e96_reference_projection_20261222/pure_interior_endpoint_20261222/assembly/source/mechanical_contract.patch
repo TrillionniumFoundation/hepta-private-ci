@@ -1,0 +1,59 @@
+--- a/mechanical_contract
++++ b/mechanical_contract
+@@ -1,12 +1,16 @@
++def mechanical_contract(prior,consumer,legacy,audit,local_pins,origin_pins,profile_pin):
++    need,safe_name=prior.need,prior.safe_name
++    need(consumer==dict(PARENT=prior.MECHANICAL_PARENT,PARENT_FREEZE=prior.MECHANICAL_FREEZE,PARENT_SHA=prior.MECHANICAL_SHA),
+-def mechanical_contract(consumer,legacy,audit,local_pins,origin_pins):
+-    need(consumer==dict(PARENT=MECHANICAL_PARENT,PARENT_FREEZE=MECHANICAL_FREEZE,PARENT_SHA=MECHANICAL_SHA),
+          "unchanged_original_mechanical_consumer")
+     need(legacy["schema"]=="hepta.root-law-bias.mechanical.v1"
+          and legacy["parent_commit"]==consumer["PARENT"]
+          and legacy["parent_freeze_sha256"]==consumer["PARENT_SHA"]
++         and set(legacy["files"])==set(prior.LEGACY_MECHANICAL_TARGETS),"original_24_mechanical_contract")
+-         and set(legacy["files"])==set(LEGACY_MECHANICAL_TARGETS),"original_24_mechanical_contract")
+     parent=Path(consumer["PARENT_FREEZE"]).parent
++    replacements={"execution/RUNTIME.json":profile_pin,
++        "execution/runtime_extra.py":dict(bytes=2989,
++            sha256="6d8e3f0a258973410982161796dd95cc266934e473061ef33d77ebde9f2d604c")}
++    observed,historical,new_epoch={},{},{}
+-    observed={}
+     for name,row in legacy["files"].items():
+         need(type(row) is dict and set(row)=={"path","bytes","sha256"},"legacy_mechanical_row_schema")
+         original=Path(row["path"]);safe_name(name)
+@@ -15,12 +19,19 @@
+         pin={k:row[k] for k in ("bytes","sha256")}
+         need(type(pin["bytes"]) is int and pin["bytes"]>=0 and type(pin["sha256"]) is str
+              and len(pin["sha256"])==64 and all(c in "0123456789abcdef" for c in pin["sha256"])
++             and origin_pins[str(original)]==pin,"all_historical_mechanical_origin_bytes:"+name)
++        historical[name]=dict(origin=str(original),identity=pin)
++        if name in replacements:
++            need(local_pins[name]==replacements[name],"explicit_runtime_epoch_replacement:"+name)
++            new_epoch[name]=dict(origin=str(original),original_identity=pin,
++                actual=local_pins[name],original_bytes_reused=False)
++        else:
++            need(local_pins[name]==pin,"legacy_mechanical_actual_bytes:"+name)
++            observed[name]=dict(origin=str(original),identity=pin)
++    need(len(observed)==22 and set(new_epoch)==set(replacements),"exact_22_reused_and_2_new_epoch")
+-             and local_pins[name]==pin and origin_pins[str(original)]==pin,
+-             "legacy_mechanical_actual_bytes:"+name)
+-        observed[name]=dict(origin=str(original),identity=pin)
+     need(audit["schema"]=="hepta.strict-margin.endpoint-mechanical-references.v1"
+          and type(audit["executed_research_modules"]) is int and audit["executed_research_modules"]==0
++         and set(audit["files"])==set(prior.STRICT_MECHANICAL_TARGETS),"separate_strict_8_audit_contract")
+-         and set(audit["files"])==set(STRICT_MECHANICAL_TARGETS),"separate_strict_8_audit_contract")
+     audited={}
+     for name,row in audit["files"].items():
+         need(type(row) is dict and {"origin","bytes","sha256","publication"}<=set(row)
+@@ -34,6 +45,8 @@
+              "strict_audit_actual_bytes:"+name)
+         audited[name]=dict(origin=str(origin),identity=pin,publication=row["publication"])
+     need(set(observed).isdisjoint(audited),"separate_legacy_and_strict_target_sets")
++    return dict(historical_legacy_count=len(historical),unchanged_legacy_count=len(observed),
++        new_epoch_count=len(new_epoch),strict_audit_count=len(audited),
++        historical_legacy_sources=historical,unchanged_legacy_sources=observed,
++        new_epoch_sources=new_epoch,strict_audit_sources=audited,
++        inherited_upstream_validator_unchanged=False,model_calls=0,LP_solves=0)
+-    return dict(legacy_count=len(observed),strict_audit_count=len(audited),
+-        legacy_sources=observed,strict_audit_sources=audited,
+-        inherited_upstream_validator_unchanged=True,model_calls=0,LP_solves=0)
