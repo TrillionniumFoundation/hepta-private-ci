@@ -35,3 +35,7 @@ python3 -B -m transfer_domain.workflow "$TARGET" "$WORK/adapt.json" "$BIN/replay
 python3 -B -m transfer_domain.test_adapt "$WORK/all.json"
 python3 -B -m unittest transfer_domain.test_adapt
 ```
+
+### 复核说明
+
+保留面板先按原航空或零售键选定任务。[冻结评分流程](workflow.py)在计算保留指标时沿用电信命名空间为每个旧任务编号，最后显示原任务集合的摘要。一一对应的分组不影响均值和胜平负。固定随机数下的区间分位对排序敏感。16 槽的源单头减本地从零单头，零售按记录顺序为 [3.84, 9.40] 个百分点、按零售键排序为 [3.61, 9.25]，航空分别为 [0.14, 11.50] 与 [0.24, 11.70]。保留原版本便于复算，电信主比较不受影响。关于仅限助手可见事件的版本，请另见[可见性复核](VISIBILITY.md)。
