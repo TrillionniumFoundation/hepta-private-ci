@@ -62,6 +62,56 @@ class FormatterScopeTests(unittest.TestCase):
         with self.assertRaises(subprocess.CalledProcessError):
             FMT.changed_paths("missing-base")
 
+    def test_full_and_scoped_bazel_inputs_preserve_sources_and_json_records(self):
+        sources = [
+            "BUILD",
+            "BUILD.bazel",
+            "WORKSPACE",
+            "WORKSPACE.bazel",
+            "MODULE.bazel",
+            "nested/BUILD.custom",
+            "nested/WORKSPACE.custom",
+            "nested/library.BUILD.bazel",
+            "nested/wine.MODULE.bazel",
+            "nested/rules.bzl",
+            "nested/rules.bzl.template",
+            "nested/query.sky",
+            "nested/query.sky.template",
+        ]
+        records = [
+            "qualification/BUILD.json",
+            "qualification/WORKSPACE.json",
+            "qualification/rules.bzl.json",
+            "qualification/BUILD.JSON",
+        ]
+        for path in sources:
+            self.write(path, "value = []\n")
+        for path in records:
+            self.write(path, '{"status": "passed"}\n')
+        preserved = {path: (self.root / path).read_bytes() for path in records}
+        self.git("add", sources[0], records[0])
+        for check in (False, True):
+            with self.subTest(check=check):
+                full = FMT.buildifier_formatter_group(check=check)
+                (scoped,) = FMT.scoped_formatter_groups(
+                    [*sources, *records], check=check
+                )
+                self.assertEqual(full.commands, scoped.commands)
+                self.assertEqual(full.commands[0].args[4:], tuple(sorted(sources)))
+                self.assertEqual(
+                    full.commands[0].args[2],
+                    "-mode=check" if check else "-mode=fix",
+                )
+        self.assertEqual(
+            {path: (self.root / path).read_bytes() for path in records}, preserved
+        )
+
+    def test_json_build_record_alone_does_not_start_buildifier(self):
+        self.assertEqual(
+            FMT.scoped_formatter_groups(["qualification/BUILD.json"], check=True),
+            (),
+        )
+
     def test_python_only_does_not_construct_rust_bazel_sdk_or_just_commands(self):
         groups = FMT.scoped_formatter_groups(
             ["scripts/first.py", "README.md"], check=False

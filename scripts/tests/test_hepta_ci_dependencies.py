@@ -483,6 +483,112 @@ class ExecutionShardTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     ci.execution_shard({**selected, "packages": packages}, 0, 4)
 
+    def test_v8_sandbox_feature_matches_verified_native_artifact(self):
+        for full_workspace in (False, True):
+            with self.subTest(full_workspace=full_workspace):
+                selected = {
+                    "packages": ["codex-core", "codex-v8-poc"],
+                    "full_workspace": full_workspace,
+                }
+                packages = (
+                    ["--workspace"]
+                    if full_workspace
+                    else ["-p", "codex-core", "-p", "codex-v8-poc"]
+                )
+                features = ["--features", "codex-v8-poc/sandbox"]
+                self.assertEqual(
+                    ci.execution_command(selected, "test"),
+                    ["just", "test", "--locked", *packages, *features],
+                )
+                self.assertEqual(
+                    ci.execution_command(selected, "clippy"),
+                    [
+                        "cargo",
+                        "clippy",
+                        "--locked",
+                        *packages,
+                        *features,
+                        "--all-targets",
+                        "--",
+                        "-D",
+                        "clippy::correctness",
+                    ],
+                )
+                self.assertEqual(
+                    ci.execution_command(selected, "fmt"),
+                    [
+                        "cargo",
+                        "fmt",
+                        *(["--all"] if full_workspace else packages),
+                        "--",
+                        "--check",
+                    ],
+                )
+                self.assertIsNone(ci.execution_command(selected, "plan"))
+                self.assertEqual(selected["packages"], ["codex-core", "codex-v8-poc"])
+
+    def test_v8_feature_follows_its_shard_without_changing_package_coverage(self):
+        packages = ["codex-core", "codex-v8-poc", "other", "unrelated"]
+        selected = {"packages": packages, "full_workspace": False}
+        shards = [ci.execution_shard(selected, index, 4) for index in range(4)]
+        actual = []
+        for shard in shards:
+            with self.subTest(shard=shard["index"]):
+                scoped = {**selected, "packages": shard["packages"]}
+                command = ci.execution_command(scoped, "test")
+                self.assertEqual(command[:3], ["just", "test", "--locked"])
+                assigned = [
+                    command[index + 1]
+                    for index, argument in enumerate(command)
+                    if argument == "-p"
+                ]
+                self.assertEqual(assigned, shard["packages"])
+                actual.extend(assigned)
+                self.assertEqual("--features" in command, "codex-v8-poc" in assigned)
+                if "codex-v8-poc" in assigned:
+                    self.assertEqual(
+                        command[-2:], ["--features", "codex-v8-poc/sandbox"]
+                    )
+                else:
+                    self.assertEqual(
+                        command, ["just", "test", "--locked", "-p", assigned[0]]
+                    )
+                self.assertNotIn("--features", ci.execution_command(scoped, "fmt"))
+        self.assertEqual(sorted(actual), packages)
+        self.assertEqual(len({shard["coverage_digest"] for shard in shards}), 1)
+
+    def test_full_workspace_v8_feature_keeps_one_intact_execution(self):
+        selected = {
+            "packages": ["codex-core", "codex-v8-poc"],
+            "full_workspace": True,
+        }
+        commands = [
+            ci.execution_command(
+                {
+                    **selected,
+                    "packages": ci.execution_shard(selected, index, 4)["packages"],
+                },
+                "test",
+            )
+            for index in range(4)
+        ]
+        self.assertEqual(
+            commands,
+            [
+                [
+                    "just",
+                    "test",
+                    "--locked",
+                    "--workspace",
+                    "--features",
+                    "codex-v8-poc/sandbox",
+                ],
+                None,
+                None,
+                None,
+            ],
+        )
+
 
 class RuntimeBinaryTests(unittest.TestCase):
     def setUp(self):
