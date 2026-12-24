@@ -529,3 +529,13 @@ for i in {0..4}; do python "$src/roll_latent.py" "$i"; done
 python "$src/check_roll_latent.py"
 )
 ```
+
+同一输入、验证位和键的条件能量及步长实验。历史的 HAR 暖启动脚本另见上文。
+
+```bash
+(
+cd "$out"
+python "$src/roll_moment_step.py"
+python "$src/check_roll_moment_step.py"
+)
+```
