@@ -1,0 +1,40 @@
+--- a/materialize_runtime.py
++++ b/verify_installed_runtime.py
+@@ -1,27 +1,29 @@
++"""Read-only RECORD completion after the preserved C3 pip-success/checker-failure."""
+-"""One explicit install successor, reusing the exact actual C2-created empty venv."""
+ import hashlib
+ import importlib.util
+ import json
+ import os
+ from pathlib import Path
+ import re
+-import runpy
+ import sys
+ import time
+ 
+ BEGAN=time.monotonic()
++SOURCE=Path("/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v4")
++C3_SOURCE=SOURCE.parent/"materialization_review_v3"
++C3_PIN=dict(bytes=1213,sha256="52d065a9d8daf74bf5ad8a8e4cda64f50ce1dc6e28051ffb9ca9f803ec446208")
++CREATION_PIN=dict(bytes=1710,sha256="4a26c41d1d502ff682727574dadc5ef2792b3fb674843542576c06b7ead5939f")
++PARENT=SOURCE.parent/"source_review_v1"
+-SOURCE=Path("/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v3")
+-CREATION_SOURCE_PIN=dict(bytes=1710,sha256="4a26c41d1d502ff682727574dadc5ef2792b3fb674843542576c06b7ead5939f")
+-PARENT=Path("/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/source_review_v1")
+ PLAN_PIN=dict(bytes=6748,sha256="212dd4c3f4184e69dce7998c49420d0664ce9c506eeba2feecf55db1d7d49981")
+-ARCHIVE_SOURCE_PIN=dict(bytes=1786,sha256="1039e39b596a27206403de500ae87b807b799ccafb1d93377ca4dd0495046e17")
+ LOCK_PIN=dict(bytes=12209,sha256="d56cee42bcd026b9e51840ddbdf45a0292048facf9a5fb69a135418695b6fe53")
++ARCHIVE_PIN=dict(bytes=1786,sha256="1039e39b596a27206403de500ae87b807b799ccafb1d93377ca4dd0495046e17")
++C3_FILES=json.loads('{"INSTALLED_FILES.json":{"bytes":2713630,"sha256":"9ea33b627e8857f942e1bed52e276591cc59240b08b144855577b7bafe817d46"},"PIP_REPORT.json":{"bytes":160959,"sha256":"8b5d79cfdb97a8746299789bf53abf7be9c5165b7a6cbcbf6302c2cd9fa1adba"},"RESULT.json":{"bytes":3447853,"sha256":"b61587ef2a3f435a0426882fc674ab27c4f8af7f47e8556a008a7c17d69a4cf7"},"requirements.txt":{"bytes":2561,"sha256":"7de0bd2cfe79e556a2a32e52397b41c4bb560781753801a33fc8e75e77d37385"},"MANIFEST.json":{"bytes":448,"sha256":"9018c4c9a10367521bfd4fe2e757ba799929c504005d791a3fd78a21ebb17e24"}}')
+ 
+ 
+ def bootstrap():
++    if len(sys.argv)!=4 or sys.argv[1]!="verify_install" or not all(
+-    if len(sys.argv)!=4 or sys.argv[1]!="install" or not all(
+             re.fullmatch("[0-9a-f]{64}",v) for v in sys.argv[2:]):
++        raise ValueError("verification_source_authorization_arguments")
+-        raise ValueError("phase_source_authorization_arguments")
+     path=SOURCE/"SOURCE_MANIFEST.json"
+     with path.open("rb") as stream:
+         raw=stream.read(65537)
