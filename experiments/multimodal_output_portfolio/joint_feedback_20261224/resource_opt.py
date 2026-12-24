@@ -129,12 +129,15 @@ class Problem:
         grad=-2*np.einsum('...i,...ij->...j',u[:,:,:2],self.map)
         return q,grad
 
+    def aggregate(self,net):
+        return recursive(net,self.w,self.first,self.last,self.risks)
+
     def assess(self,x,y=None):
         q,g=self.quality(x)
         if y is None:
             y=q.min(-1)
         net=q.sum(-1)/8+y/2-self.price*(self.cost@x)/256.
-        v,w=recursive(net,self.w,self.first,self.last,self.risks)
+        v,w=self.aggregate(net)
         direct=w@(g.sum(1)/8-self.price*self.cost/256.)
         return v,w,direct,q,g,net
 
