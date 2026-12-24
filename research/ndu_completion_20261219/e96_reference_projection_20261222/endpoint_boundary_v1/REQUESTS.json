@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.e96.mixed96.finite-proposed-request.v1",
+  "source_only": true,
+  "authorized": false,
+  "request": {
+    "host": "rog",
+    "executable": "/home/qian-qi/hepta-ndu-coupled-282018167c22/runtime_v2/venv/bin/python",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-e96-reference-projection-source-282018167c22-v1/endpoint_boundary_review_v1/run_mixed96_boundaries.py",
+      "--manifest-sha256",
+      "<actual_published_manifest_SHA256>"
+    ],
+    "idempotency_key": "ndu-e96-mixed96-finite-boundaries-282018167c22-v1",
+    "timeout_seconds": 60,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "nice": 10
+  },
+  "Root_unique_execution": true,
+  "upstream_math_source": "18510c208ae8fdebbb96508fc0f8ddabfedc673f",
+  "actual_H0_complete_durable_confirmed_and_both_EOF_required": true
+}
