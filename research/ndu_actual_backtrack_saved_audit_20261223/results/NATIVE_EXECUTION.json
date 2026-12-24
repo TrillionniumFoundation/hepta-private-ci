@@ -1,0 +1,130 @@
+{
+  "schema": "backtrack-public-execution-and-retention-v1",
+  "passed": true,
+  "reader_source_commit": "bb5ca980da450deb1424e4fa939dde80761dac3a",
+  "reader_source_manifest_sha256": "4488713a558333754f77d3defe8faccf84e6f8cce03d9229b9d5afdb0de0a2ba",
+  "science_source_commit": "594e2b9cfb2e7de07215aedc1cf190912db75393",
+  "request": {
+    "bytes": 1549,
+    "sha256": "44e5f1d27234cbecf8dd98bb24f320f2fe1ecb33d776d21720022a9d48ee3f2e"
+  },
+  "science": {
+    "archive": {
+      "bytes": 28515676,
+      "sha256": "6e7ea4b6ae1ba3f056888ebb3d3ee24d1a212584ef5367ac7218d9fd752fd639"
+    },
+    "files": 1950,
+    "raw_bytes": 46021857,
+    "scientific_files": 1890,
+    "native_job_id": "9db03948-9048-4318-8fd2-ecd9bbe2eb00",
+    "exit_code": 0,
+    "submit_attempts": 1,
+    "collector": {
+      "bytes": 13361,
+      "sha256": "6139140a78004dee69753ca1a6779f28ef3fe358c5d30e70325a2157c283b575"
+    },
+    "native_originals": 30,
+    "native_original_bytes": 28531015,
+    "two_durable_copies_verified": true,
+    "same_host_not_independent_failure_domains": true
+  },
+  "audit": {
+    "exit_code": 0,
+    "idempotency_key": "54bd-actual-backtrack-saved-audit-first-v1",
+    "job_id": "1a2a5a81923-d253-172fb",
+    "request_digest": "ee437d1539996ff7cdad6d1bf49083194987da53afcafb5d25f2b4565395f423",
+    "state": "succeeded",
+    "streams": {
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 161,
+        "sha256": "a2659abbb9513f3b88b10ba6706ad66028ea8a92af992d308bc1d4df50016393"
+      }
+    },
+    "source_status_original": {
+      "bytes": 953,
+      "sha256": "22bcc78cec73c31cd7cac31218dc962a5d363049b94d1946e2669ea57c8ef838"
+    },
+    "budget": {
+      "seconds": 600,
+      "memory_bytes": 2147483648,
+      "CPU_percent": 100,
+      "nice": 15
+    }
+  },
+  "byte_gate": {
+    "exit_code": 0,
+    "idempotency_key": "54bd-actual-backtrack-saved-audit-byte-gate-first-v1",
+    "job_id": "1a2a5a89969-d253-1730b",
+    "request_digest": "7e757acb05a8bf107b971d154b441a679e7d7e2d5c592e481ee9d4fde33e3457",
+    "state": "succeeded",
+    "streams": {
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 683,
+        "sha256": "441fee750bac15bf954bb2e1e06c5198a50da0b5651f4dc7c7adf7091bab6f2e"
+      }
+    },
+    "source_status_original": {
+      "bytes": 953,
+      "sha256": "e4a31f1e56d360437c6c5b6f5a0936d00a2c37b1c534dea9e481b03a4f65a789"
+    },
+    "budget": {
+      "seconds": 120,
+      "memory_bytes": 536870912,
+      "CPU_percent": 100,
+      "nice": 15
+    }
+  },
+  "audit_originals": {
+    "archive": {
+      "bytes": 250367,
+      "sha256": "2301abe71d7eb9f72b62a08363a588a961566c56761633dff82c3996f729a039"
+    },
+    "members": 63,
+    "raw_bytes": 1632530,
+    "full_audit_files": 42,
+    "full_audit_raw_bytes": 1540394,
+    "index": {
+      "bytes": 32003,
+      "sha256": "dfd06e22781f3bed9904e6d3176473931f5be596d3a144ef829af089ccb0b184"
+    },
+    "retention_receipt": {
+      "bytes": 1985,
+      "sha256": "80e5308a7e9ccab8df9b612400d47b8e733b0c227387956b6e8d19c2628a1171"
+    },
+    "CRC_namespace_all_original_bytes_checked": true,
+    "private_per_context_results_retained": true
+  },
+  "ordinary_collection": {
+    "exit_code": 0,
+    "original_files": 30,
+    "all_bytes_match_prior_native_and_two_copy_gate": true,
+    "readback_receipt": {
+      "bytes": 12904,
+      "sha256": "02a5bd79d2fa8b4c6cd4aca929e60b25bd3b4734e1a0237743342045dd262102"
+    },
+    "owned_release": "released",
+    "release_attempts": 1,
+    "operator_archive": {
+      "bytes": 1256620,
+      "sha256": "c924431ecf10f26ce8c3ea21bbdd7455a19206fcb4d0e9caaf048d60a13ea5df",
+      "members": 361
+    }
+  },
+  "scope": {
+    "native_workflow_by_separate_collector": true,
+    "not_rechecked_by_numerical_reader": true,
+    "native_tool_records_are_tool_content_not_RPC_wirebytes": true,
+    "exact_native_stdout_stderr_retained": true,
+    "model_encoder_gradient_reexecution_by_auditor": false,
+    "public_data_aggregate_only": true,
+    "original_pending_RESULT_is_not_terminal_authority": true
+  }
+}

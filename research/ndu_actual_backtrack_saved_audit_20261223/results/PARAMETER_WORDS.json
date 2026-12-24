@@ -1,0 +1,1765 @@
+{
+  "schema": "backtrack-public-parameter-word-outcomes-v1",
+  "derived_from_complete_private_reports": true,
+  "reader_source_manifest_sha256": "4488713a558333754f77d3defe8faccf84e6f8cce03d9229b9d5afdb0de0a2ba",
+  "active_blocks": 18,
+  "active_coordinates_per_candidate": 825228,
+  "full_blocks": 22,
+  "unused_coordinates_per_candidate": 1968,
+  "total_active_words_replayed": 2475684,
+  "gradient_or_global_norm_recomputed": false,
+  "proposals": {
+    "step_1_32": {
+      "source": {
+        "bytes": 11872,
+        "sha256": "0483da76edef69d316a3302613cee68792852e78e672e7773261a0afe3fb925f"
+      },
+      "checkpoint": {
+        "blocks": 22,
+        "layout_sha256": "727d28c2c534160f7528f0f33f1d4ba68c1f26c0e29ce3edae044f289b08926f",
+        "words_bytes": 3309076,
+        "words_sha256": "3ec22ead028513fe974ba994a0b560d3ed4d971625dc2de9fa3eb9525705ef79"
+      },
+      "changed_words": 508989,
+      "clipped_coordinates": 0,
+      "blocks": [
+        {
+          "active": true,
+          "after": {
+            "bytes": 49152,
+            "sha256": "12366292d8e1edc9ab5c576bce9607b477992100ad1429ee570e76c7b15b9eb0"
+          },
+          "before": {
+            "bytes": 49152,
+            "sha256": "748d797efcd7b4a5fd83233da79d6480e7cf3ab7b0d4bd704de84bbc3821b9aa"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 49152,
+            "sha256": "106f16446687a633559fe41d177362eeccd4575e8998738e5438889f9b175bbe"
+          },
+          "independent_delta_l2": 0.0005522159814842195,
+          "name": "base.adapter_w",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 4.3712589103961363e-11
+          },
+          "shape": [
+            4,
+            4,
+            768
+          ],
+          "word_changes": 12287
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 64,
+            "sha256": "38b2a7df1389c8ee774b20bc6f0174b04d728aac047a817d802efa16c6f720a5"
+          },
+          "before": {
+            "bytes": 64,
+            "sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 64,
+            "sha256": "10a75fbe96e7136d7b9c1382a361c88bbc2cafe3b327c0b60fe6bd4c25d87271"
+          },
+          "independent_delta_l2": 0.0005741210355664461,
+          "name": "base.adapter_b",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 1.1368683772161603e-13
+          },
+          "shape": [
+            4,
+            4
+          ],
+          "word_changes": 16
+        },
+        {
+          "active": false,
+          "after": {
+            "bytes": 5632,
+            "sha256": "7b758121c4cb5d23e2cdaeaed1c055f2c238ca5e78e0ad96399fbbdb0986f3fc"
+          },
+          "before": {
+            "bytes": 5632,
+            "sha256": "7b758121c4cb5d23e2cdaeaed1c055f2c238ca5e78e0ad96399fbbdb0986f3fc"
+          },
+          "clipped_coordinates": 0,
+          "name": "base.flow1_w",
+          "word_changes": 0
+        },
+        {
+          "active": false,
+          "after": {
+            "bytes": 128,
+            "sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca"
+          },
+          "before": {
+            "bytes": 128,
+            "sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca"
+          },
+          "clipped_coordinates": 0,
+          "name": "base.flow1_b",
+          "word_changes": 0
+        },
+        {
+          "active": false,
+          "after": {
+            "bytes": 2048,
+            "sha256": "d8a7ee0e8fd4168e987e5d3c3d9f75b83d839ea99e10ded0bb83ad70da4fcb18"
+          },
+          "before": {
+            "bytes": 2048,
+            "sha256": "d8a7ee0e8fd4168e987e5d3c3d9f75b83d839ea99e10ded0bb83ad70da4fcb18"
+          },
+          "clipped_coordinates": 0,
+          "name": "base.flow2_w",
+          "word_changes": 0
+        },
+        {
+          "active": false,
+          "after": {
+            "bytes": 64,
+            "sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b"
+          },
+          "before": {
+            "bytes": 64,
+            "sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b"
+          },
+          "clipped_coordinates": 0,
+          "name": "base.flow2_b",
+          "word_changes": 0
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 440,
+            "sha256": "508cab7456d14ac099f06492708a22d8336fdefd1c0e166e949cc72204b72896"
+          },
+          "before": {
+            "bytes": 440,
+            "sha256": "360d579dbd14759b41afdf7fb5e80c0101e15150ae401d59f92a1e32d129f7cb"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 440,
+            "sha256": "f6b83bcac95ef52a0776c33d2e700c895850db36d899bee4aee88e56eeee2898"
+          },
+          "independent_delta_l2": 0.001693515083649675,
+          "name": "base.policy_w",
+          "reduction_consistency": {
+            "absolute_error": 2.168404344971009e-19,
+            "allowed_absolute_error": 4.476419235288631e-13
+          },
+          "shape": [
+            5,
+            22
+          ],
+          "word_changes": 110
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 20,
+            "sha256": "476789c92f2bb39a49282695249e805eccd5244cf1b7d272195a5f32ecc2797a"
+          },
+          "before": {
+            "bytes": 20,
+            "sha256": "de47c9b27eb8d300dbb5f2c353e632c393262cf06340c4fa7f1b40c4cbd36f90"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 20,
+            "sha256": "c9160bf136adc1570350966ecf8cfcc2715ec592dae4c6791cf8b7852ab2c774"
+          },
+          "independent_delta_l2": 0.0007754046512382003,
+          "name": "base.policy_b",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 7.460698725481052e-14
+          },
+          "shape": [
+            5
+          ],
+          "word_changes": 5
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 1052672,
+            "sha256": "d5eb7f52cafed4bd3893e11a5f55906f83e8194a4cf6907b447378870724357a"
+          },
+          "before": {
+            "bytes": 1052672,
+            "sha256": "dba9a8c97bda88cbec5c667c88a639545906a56b02fcde89aa35e466bdacb48a"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 1052672,
+            "sha256": "ba3357d7624db88492cc78b7c978d6fc19ff1d9bb21b021243cac883dd339689"
+          },
+          "independent_delta_l2": 0.000004709874963427305,
+          "name": "base.head0_w",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 9.35017396841431e-10
+          },
+          "shape": [
+            16448,
+            16
+          ],
+          "word_changes": 916
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 65792,
+            "sha256": "e7d8ccf793012699004a140fa43e9802f7ff5bec1f27b33ff8adb9b361f1aaba"
+          },
+          "before": {
+            "bytes": 65792,
+            "sha256": "201bf155d5b8dc4959e8ea8b9febe18ee27ff3458c23a79816557213dd38f85b"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 65792,
+            "sha256": "8771b7c0b6eb5ecabb48d7d44f43a2c35c7bb60e0751c7d5fdf68e12e52417fe"
+          },
+          "independent_delta_l2": 0.000053385578556197137,
+          "name": "base.head0_b",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 5.849187800777145e-11
+          },
+          "shape": [
+            16448
+          ],
+          "word_changes": 3617
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 196608,
+            "sha256": "cc31a1264c94499caa999a4985680c82c4a1b70828b3950a86ade78020e5f5aa"
+          },
+          "before": {
+            "bytes": 196608,
+            "sha256": "50d846fb3eef6071e22387b9eb27664b6695bc834a747b14571c1d07f86d1fa5"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 196608,
+            "sha256": "be2cd6a2507dc54b0e6bc5e364183c1309a694b6ae9923dd5418f086d11effb2"
+          },
+          "independent_delta_l2": 0.000006984054908105582,
+          "name": "base.head1_w",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 1.7467982615926303e-10
+          },
+          "shape": [
+            3072,
+            16
+          ],
+          "word_changes": 47796
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 12288,
+            "sha256": "2cd1c6448b986618bfbbeb2eb3921ca0517b27ccc230f567d150ed2f98cad1db"
+          },
+          "before": {
+            "bytes": 12288,
+            "sha256": "f3cc103136423a57975750907ebc1d367e2985ac6338976d4d5a439f50323f4a"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 12288,
+            "sha256": "80bf94d6019a136c51f97de18d778a3ee20d1e0ec9c58b9b51aa23457f148466"
+          },
+          "independent_delta_l2": 0.00007744909584099752,
+          "name": "base.head1_b",
+          "reduction_consistency": {
+            "absolute_error": 2.710505431213761e-20,
+            "allowed_absolute_error": 1.0970779840135947e-11
+          },
+          "shape": [
+            3072
+          ],
+          "word_changes": 3072
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 1024000,
+            "sha256": "0373212b6c669e9c29ac21ed566483d4bad9b2caf2fee843ec0a8a99d3d93c30"
+          },
+          "before": {
+            "bytes": 1024000,
+            "sha256": "e2d0135f291c333321fe73e6ccb47d60d8ea402bf030d747bde06ae2a797ae8a"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 1024000,
+            "sha256": "9a8dbfff2bac35584f023b28ba2efea97273bd2664801a2228b164356ea18c70"
+          },
+          "independent_delta_l2": 0.000018569890698093048,
+          "name": "base.head2_w",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 9.09551545191789e-10
+          },
+          "shape": [
+            16000,
+            16
+          ],
+          "word_changes": 248727
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 64000,
+            "sha256": "9d9d1c94fa3fad5b8869ed7397b150cf2992759d144aa0398b2f6194a3290f43"
+          },
+          "before": {
+            "bytes": 64000,
+            "sha256": "4f7988030a00d082fe445e00a2ac5dab502300ff1b80e8592dd569867b60ef74"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 64000,
+            "sha256": "ac103687bd8db1b01abd6e09e6e3f90937ba5f6624e1934a067888570a537db9"
+          },
+          "independent_delta_l2": 0.00018235377148739955,
+          "name": "base.head2_b",
+          "reduction_consistency": {
+            "absolute_error": 4.0657581468206416e-19,
+            "allowed_absolute_error": 5.690026227966882e-11
+          },
+          "shape": [
+            16000
+          ],
+          "word_changes": 16000
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 786432,
+            "sha256": "f8abb5de1f78fbd2618b52b8603b7d7984839e1f2f00d76f831e6c9e8a97b9ae"
+          },
+          "before": {
+            "bytes": 786432,
+            "sha256": "e6c7fdaa5252d7e085fe93806bd4c62055e18a4f081eb0a3f425c4a139342458"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 786432,
+            "sha256": "bf3c6eaa9d2f880c5241963e578929e9fe1264a4c8af7d081fe872dbc62a0e3a"
+          },
+          "independent_delta_l2": 0.000002473581395448618,
+          "name": "base.head3_w",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 6.985487743804697e-10
+          },
+          "shape": [
+            12288,
+            16
+          ],
+          "word_changes": 164089
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 49152,
+            "sha256": "2a5563da7f083324b0b965a98210dc5418dee71d58eca6bbce0fa043b95dbe8b"
+          },
+          "before": {
+            "bytes": 49152,
+            "sha256": "2aae7dc846aaf25f1cadf55f1666862046c6db9d65d84bdc07fa039dac405606"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 49152,
+            "sha256": "2499f9434b237d3bdec69808ced5de6a7a5405853d7ae287f335640f85e70843"
+          },
+          "independent_delta_l2": 0.000029890616134246484,
+          "name": "base.head3_b",
+          "reduction_consistency": {
+            "absolute_error": 4.743384504624082e-20,
+            "allowed_absolute_error": 4.3712589103961363e-11
+          },
+          "shape": [
+            12288
+          ],
+          "word_changes": 12288
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 32,
+            "sha256": "1ea04f269e3dc4d6b6d4397ffe0524a6f9e2a9a787dfa7ef05a9ce63bf312ff7"
+          },
+          "before": {
+            "bytes": 32,
+            "sha256": "1ea04f269e3dc4d6b6d4397ffe0524a6f9e2a9a787dfa7ef05a9ce63bf312ff7"
+          },
+          "box": 1,
+          "clipped_coordinates": 0,
+          "dtype": "<f8",
+          "gradient": {
+            "bytes": 32,
+            "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+          },
+          "independent_delta_l2": 0,
+          "name": "phase.U_0",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 7.105427357601002e-14
+          },
+          "shape": [
+            4,
+            1
+          ],
+          "word_changes": 0
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 32,
+            "sha256": "cd527d79519759117877e1109cee62bf579f8ea71d3a98458a2c472a4e853185"
+          },
+          "before": {
+            "bytes": 32,
+            "sha256": "bcd7c52d99685c7943d16a2407c89d144785eb78f086d2d8128f7574d369958d"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f8",
+          "gradient": {
+            "bytes": 32,
+            "sha256": "bc0797b0c99f6271b7879c0a86fe464beacc873dca12872088e02faa2cb7a189"
+          },
+          "independent_delta_l2": 0.0011214194413229745,
+          "name": "phase.bias_0",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 7.105427357601002e-14
+          },
+          "shape": [
+            4
+          ],
+          "word_changes": 4
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 128,
+            "sha256": "1c47ee1cdc2e2b47a454096e4fab1a102ab556ff240b46cd3ed406ef646c0bc2"
+          },
+          "before": {
+            "bytes": 128,
+            "sha256": "36bc9b28d6aebe6173f044d28026230fc8933d3fd74b88566e3f7c7bf18d756e"
+          },
+          "box": 1,
+          "clipped_coordinates": 0,
+          "dtype": "<f8",
+          "gradient": {
+            "bytes": 128,
+            "sha256": "eb02e210eeea905b96d80531677061cdf40d4001c77d1fed6c210a98546986dd"
+          },
+          "independent_delta_l2": 0.0007535814907483506,
+          "name": "phase.U_1",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 1.1368683772161603e-13
+          },
+          "shape": [
+            4,
+            4
+          ],
+          "word_changes": 16
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 32,
+            "sha256": "4953684c4755bc44b833476f504989e4b72ff84f293cc4cbbdcf8b709bf1d929"
+          },
+          "before": {
+            "bytes": 32,
+            "sha256": "f679767eeec42bd63268bf36e9f2109e3ce9eef1d77f52804011a6ce6cb843f1"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f8",
+          "gradient": {
+            "bytes": 32,
+            "sha256": "9b79cc593d0b537814546b15e73e128d8b75eeb6a21712c354b54c1d842ffa4a"
+          },
+          "independent_delta_l2": 0.0012519386805662175,
+          "name": "phase.bias_1",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 7.105427357601002e-14
+          },
+          "shape": [
+            4
+          ],
+          "word_changes": 4
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 352,
+            "sha256": "051ed232f4cd81ae8529167ba60f008e635f9b4ab64e27af2d888ca760c894b0"
+          },
+          "before": {
+            "bytes": 352,
+            "sha256": "627f6149015f853f26db2f3dffba1b7c30b3b74b87c5cfb9f346c1616e3636d0"
+          },
+          "box": 1,
+          "clipped_coordinates": 0,
+          "dtype": "<f8",
+          "gradient": {
+            "bytes": 352,
+            "sha256": "8496760985dd92f154540ee836849176dbe3dc58220c8c24ee81c375060b8d92"
+          },
+          "independent_delta_l2": 0.000024400310677842156,
+          "name": "projection.weight",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 2.1316282072803006e-13
+          },
+          "shape": [
+            44
+          ],
+          "word_changes": 41
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 8,
+            "sha256": "46e0d178fbbd984675ac9b16c45d1c80fac069c840942ff39cf78a1ee2fd16e3"
+          },
+          "before": {
+            "bytes": 8,
+            "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f8",
+          "gradient": {
+            "bytes": 8,
+            "sha256": "09272c843d285226680c3b268d420c6253973b664970e417daf1e4c8950c47da"
+          },
+          "independent_delta_l2": 0.000009754403928138818,
+          "name": "projection.bias",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 6.039613253960852e-14
+          },
+          "shape": [],
+          "word_changes": 1
+        }
+      ]
+    },
+    "step_1_128": {
+      "source": {
+        "bytes": 11880,
+        "sha256": "4ab5a0455fbd1ff369d73b8d2947d6e99b19a7a9382b34da7faaf63f880b7311"
+      },
+      "checkpoint": {
+        "blocks": 22,
+        "layout_sha256": "6fc154e1b6c0dcbf2cab157723aa4ebc3eb36e9c9404f6ddf0f8e8279d8e106a",
+        "words_bytes": 3309076,
+        "words_sha256": "399b51aa93f064281326a0227d8e35c8a51bd04df9a8139f4e58ad17a8a5950e"
+      },
+      "changed_words": 426731,
+      "clipped_coordinates": 0,
+      "blocks": [
+        {
+          "active": true,
+          "after": {
+            "bytes": 49152,
+            "sha256": "63819b105360b58560a3ab01bd1da71c1033807560a0ed940bdc112f06755d87"
+          },
+          "before": {
+            "bytes": 49152,
+            "sha256": "748d797efcd7b4a5fd83233da79d6480e7cf3ab7b0d4bd704de84bbc3821b9aa"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 49152,
+            "sha256": "106f16446687a633559fe41d177362eeccd4575e8998738e5438889f9b175bbe"
+          },
+          "independent_delta_l2": 0.00013805419062213847,
+          "name": "base.adapter_w",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 4.3712589103961363e-11
+          },
+          "shape": [
+            4,
+            4,
+            768
+          ],
+          "word_changes": 12282
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 64,
+            "sha256": "dbbc0b034964f6b4c0d696b48d964e8c49353951a79c7ab92a83e977859858bc"
+          },
+          "before": {
+            "bytes": 64,
+            "sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 64,
+            "sha256": "10a75fbe96e7136d7b9c1382a361c88bbc2cafe3b327c0b60fe6bd4c25d87271"
+          },
+          "independent_delta_l2": 0.00014353025889161152,
+          "name": "base.adapter_b",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 1.1368683772161603e-13
+          },
+          "shape": [
+            4,
+            4
+          ],
+          "word_changes": 16
+        },
+        {
+          "active": false,
+          "after": {
+            "bytes": 5632,
+            "sha256": "7b758121c4cb5d23e2cdaeaed1c055f2c238ca5e78e0ad96399fbbdb0986f3fc"
+          },
+          "before": {
+            "bytes": 5632,
+            "sha256": "7b758121c4cb5d23e2cdaeaed1c055f2c238ca5e78e0ad96399fbbdb0986f3fc"
+          },
+          "clipped_coordinates": 0,
+          "name": "base.flow1_w",
+          "word_changes": 0
+        },
+        {
+          "active": false,
+          "after": {
+            "bytes": 128,
+            "sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca"
+          },
+          "before": {
+            "bytes": 128,
+            "sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca"
+          },
+          "clipped_coordinates": 0,
+          "name": "base.flow1_b",
+          "word_changes": 0
+        },
+        {
+          "active": false,
+          "after": {
+            "bytes": 2048,
+            "sha256": "d8a7ee0e8fd4168e987e5d3c3d9f75b83d839ea99e10ded0bb83ad70da4fcb18"
+          },
+          "before": {
+            "bytes": 2048,
+            "sha256": "d8a7ee0e8fd4168e987e5d3c3d9f75b83d839ea99e10ded0bb83ad70da4fcb18"
+          },
+          "clipped_coordinates": 0,
+          "name": "base.flow2_w",
+          "word_changes": 0
+        },
+        {
+          "active": false,
+          "after": {
+            "bytes": 64,
+            "sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b"
+          },
+          "before": {
+            "bytes": 64,
+            "sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b"
+          },
+          "clipped_coordinates": 0,
+          "name": "base.flow2_b",
+          "word_changes": 0
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 440,
+            "sha256": "65e66d373cd03b847b18792d890387f8c79bede61d909644094e4a34891c812f"
+          },
+          "before": {
+            "bytes": 440,
+            "sha256": "360d579dbd14759b41afdf7fb5e80c0101e15150ae401d59f92a1e32d129f7cb"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 440,
+            "sha256": "f6b83bcac95ef52a0776c33d2e700c895850db36d899bee4aee88e56eeee2898"
+          },
+          "independent_delta_l2": 0.0004233787709124187,
+          "name": "base.policy_w",
+          "reduction_consistency": {
+            "absolute_error": 5.421010862427522e-20,
+            "allowed_absolute_error": 4.476419235288631e-13
+          },
+          "shape": [
+            5,
+            22
+          ],
+          "word_changes": 110
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 20,
+            "sha256": "cfa6aa8d89667a89405da004bf30e4c81b6c51ac677eac9aa1bb4962fe061262"
+          },
+          "before": {
+            "bytes": 20,
+            "sha256": "de47c9b27eb8d300dbb5f2c353e632c393262cf06340c4fa7f1b40c4cbd36f90"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 20,
+            "sha256": "c9160bf136adc1570350966ecf8cfcc2715ec592dae4c6791cf8b7852ab2c774"
+          },
+          "independent_delta_l2": 0.0001938511628095501,
+          "name": "base.policy_b",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 7.460698725481052e-14
+          },
+          "shape": [
+            5
+          ],
+          "word_changes": 5
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 1052672,
+            "sha256": "8764d39f3be30552866406d9ae7e7876fa1b32f0f09bb94cc18dfe60197e61ec"
+          },
+          "before": {
+            "bytes": 1052672,
+            "sha256": "dba9a8c97bda88cbec5c667c88a639545906a56b02fcde89aa35e466bdacb48a"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 1052672,
+            "sha256": "ba3357d7624db88492cc78b7c978d6fc19ff1d9bb21b021243cac883dd339689"
+          },
+          "independent_delta_l2": 0.0000011880814592106815,
+          "name": "base.head0_w",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 9.35017396841431e-10
+          },
+          "shape": [
+            16448,
+            16
+          ],
+          "word_changes": 315
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 65792,
+            "sha256": "635f7e69f9787360ebcb3835be56456a5530014bc3cc79cced551b615541e888"
+          },
+          "before": {
+            "bytes": 65792,
+            "sha256": "201bf155d5b8dc4959e8ea8b9febe18ee27ff3458c23a79816557213dd38f85b"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 65792,
+            "sha256": "8771b7c0b6eb5ecabb48d7d44f43a2c35c7bb60e0751c7d5fdf68e12e52417fe"
+          },
+          "independent_delta_l2": 0.00001338437859785155,
+          "name": "base.head0_b",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 5.849187800777145e-11
+          },
+          "shape": [
+            16448
+          ],
+          "word_changes": 2861
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 196608,
+            "sha256": "9e9b60b5ca81c10f7f1d52c0be512f4e7860dd7bee61bc328307698cd023d10b"
+          },
+          "before": {
+            "bytes": 196608,
+            "sha256": "50d846fb3eef6071e22387b9eb27664b6695bc834a747b14571c1d07f86d1fa5"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 196608,
+            "sha256": "be2cd6a2507dc54b0e6bc5e364183c1309a694b6ae9923dd5418f086d11effb2"
+          },
+          "independent_delta_l2": 0.0000017483762245421746,
+          "name": "base.head1_w",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 1.7467982615926303e-10
+          },
+          "shape": [
+            3072,
+            16
+          ],
+          "word_changes": 43456
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 12288,
+            "sha256": "cfabbb543f876249cdee5367aadf36faa1ec55a8851b9bed31af5129c0c5e700"
+          },
+          "before": {
+            "bytes": 12288,
+            "sha256": "f3cc103136423a57975750907ebc1d367e2985ac6338976d4d5a439f50323f4a"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 12288,
+            "sha256": "80bf94d6019a136c51f97de18d778a3ee20d1e0ec9c58b9b51aa23457f148466"
+          },
+          "independent_delta_l2": 0.00001936227396024938,
+          "name": "base.head1_b",
+          "reduction_consistency": {
+            "absolute_error": 6.776263578034403e-21,
+            "allowed_absolute_error": 1.0970779840135947e-11
+          },
+          "shape": [
+            3072
+          ],
+          "word_changes": 3072
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 1024000,
+            "sha256": "2b2c4c4dcdfebaa4ee10cdc91a8ef9bfb088985e62c3054748827242339c235a"
+          },
+          "before": {
+            "bytes": 1024000,
+            "sha256": "e2d0135f291c333321fe73e6ccb47d60d8ea402bf030d747bde06ae2a797ae8a"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 1024000,
+            "sha256": "9a8dbfff2bac35584f023b28ba2efea97273bd2664801a2228b164356ea18c70"
+          },
+          "independent_delta_l2": 0.000004649755729836345,
+          "name": "base.head2_w",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 9.09551545191789e-10
+          },
+          "shape": [
+            16000,
+            16
+          ],
+          "word_changes": 227851
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 64000,
+            "sha256": "3fb2aae7b2b09bf7749e778482d10e8d3a41c5b53956fb13dd225c1b5778c68a"
+          },
+          "before": {
+            "bytes": 64000,
+            "sha256": "4f7988030a00d082fe445e00a2ac5dab502300ff1b80e8592dd569867b60ef74"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 64000,
+            "sha256": "ac103687bd8db1b01abd6e09e6e3f90937ba5f6624e1934a067888570a537db9"
+          },
+          "independent_delta_l2": 0.00004558844287184989,
+          "name": "base.head2_b",
+          "reduction_consistency": {
+            "absolute_error": 1.0164395367051604e-19,
+            "allowed_absolute_error": 5.690026227966882e-11
+          },
+          "shape": [
+            16000
+          ],
+          "word_changes": 16000
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 786432,
+            "sha256": "f03c3b7f7d029c075d02f1b196327280199d7205c6ba4e0f35953f51bbfca5ab"
+          },
+          "before": {
+            "bytes": 786432,
+            "sha256": "e6c7fdaa5252d7e085fe93806bd4c62055e18a4f081eb0a3f425c4a139342458"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 786432,
+            "sha256": "bf3c6eaa9d2f880c5241963e578929e9fe1264a4c8af7d081fe872dbc62a0e3a"
+          },
+          "independent_delta_l2": 6.344716273437933e-7,
+          "name": "base.head3_w",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 6.985487743804697e-10
+          },
+          "shape": [
+            12288,
+            16
+          ],
+          "word_changes": 108409
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 49152,
+            "sha256": "153750767a50b79ca3c8f419b240a91e2b000a0112614ab96059e9f373839ffd"
+          },
+          "before": {
+            "bytes": 49152,
+            "sha256": "2aae7dc846aaf25f1cadf55f1666862046c6db9d65d84bdc07fa039dac405606"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 49152,
+            "sha256": "2499f9434b237d3bdec69808ced5de6a7a5405853d7ae287f335640f85e70843"
+          },
+          "independent_delta_l2": 0.000007472654033561621,
+          "name": "base.head3_b",
+          "reduction_consistency": {
+            "absolute_error": 1.1858461261560205e-20,
+            "allowed_absolute_error": 4.3712589103961363e-11
+          },
+          "shape": [
+            12288
+          ],
+          "word_changes": 12288
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 32,
+            "sha256": "1ea04f269e3dc4d6b6d4397ffe0524a6f9e2a9a787dfa7ef05a9ce63bf312ff7"
+          },
+          "before": {
+            "bytes": 32,
+            "sha256": "1ea04f269e3dc4d6b6d4397ffe0524a6f9e2a9a787dfa7ef05a9ce63bf312ff7"
+          },
+          "box": 1,
+          "clipped_coordinates": 0,
+          "dtype": "<f8",
+          "gradient": {
+            "bytes": 32,
+            "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+          },
+          "independent_delta_l2": 0,
+          "name": "phase.U_0",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 7.105427357601002e-14
+          },
+          "shape": [
+            4,
+            1
+          ],
+          "word_changes": 0
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 32,
+            "sha256": "62e353a57cbe72192adcef180544ac9031f9b5f7984770c94f13cb3a3a564fbb"
+          },
+          "before": {
+            "bytes": 32,
+            "sha256": "bcd7c52d99685c7943d16a2407c89d144785eb78f086d2d8128f7574d369958d"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f8",
+          "gradient": {
+            "bytes": 32,
+            "sha256": "bc0797b0c99f6271b7879c0a86fe464beacc873dca12872088e02faa2cb7a189"
+          },
+          "independent_delta_l2": 0.00028035486033074335,
+          "name": "phase.bias_0",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 7.105427357601002e-14
+          },
+          "shape": [
+            4
+          ],
+          "word_changes": 4
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 128,
+            "sha256": "a2f63dbb9ee2806cf5341b11950707c189342c523b62dae8c49ebd4a4cce6a21"
+          },
+          "before": {
+            "bytes": 128,
+            "sha256": "36bc9b28d6aebe6173f044d28026230fc8933d3fd74b88566e3f7c7bf18d756e"
+          },
+          "box": 1,
+          "clipped_coordinates": 0,
+          "dtype": "<f8",
+          "gradient": {
+            "bytes": 128,
+            "sha256": "eb02e210eeea905b96d80531677061cdf40d4001c77d1fed6c210a98546986dd"
+          },
+          "independent_delta_l2": 0.00018839537268708708,
+          "name": "phase.U_1",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 1.1368683772161603e-13
+          },
+          "shape": [
+            4,
+            4
+          ],
+          "word_changes": 16
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 32,
+            "sha256": "c5611a5ea3057c65b925539e66970646af237723dad6d2bb165ec30275b0eb2b"
+          },
+          "before": {
+            "bytes": 32,
+            "sha256": "f679767eeec42bd63268bf36e9f2109e3ce9eef1d77f52804011a6ce6cb843f1"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f8",
+          "gradient": {
+            "bytes": 32,
+            "sha256": "9b79cc593d0b537814546b15e73e128d8b75eeb6a21712c354b54c1d842ffa4a"
+          },
+          "independent_delta_l2": 0.0003129846701415949,
+          "name": "phase.bias_1",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 7.105427357601002e-14
+          },
+          "shape": [
+            4
+          ],
+          "word_changes": 4
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 352,
+            "sha256": "234ae17f01904a9b7641a578caef49bca02f7865cb7c42f6afdf555501f69f98"
+          },
+          "before": {
+            "bytes": 352,
+            "sha256": "627f6149015f853f26db2f3dffba1b7c30b3b74b87c5cfb9f346c1616e3636d0"
+          },
+          "box": 1,
+          "clipped_coordinates": 0,
+          "dtype": "<f8",
+          "gradient": {
+            "bytes": 352,
+            "sha256": "8496760985dd92f154540ee836849176dbe3dc58220c8c24ee81c375060b8d92"
+          },
+          "independent_delta_l2": 0.000006100077669460539,
+          "name": "projection.weight",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 2.1316282072803006e-13
+          },
+          "shape": [
+            44
+          ],
+          "word_changes": 41
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 8,
+            "sha256": "0600987eadd0b941e6b1a2f2353031610f83f3026c848a23ca357edca11f78f2"
+          },
+          "before": {
+            "bytes": 8,
+            "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f8",
+          "gradient": {
+            "bytes": 8,
+            "sha256": "09272c843d285226680c3b268d420c6253973b664970e417daf1e4c8950c47da"
+          },
+          "independent_delta_l2": 0.0000024386009820347044,
+          "name": "projection.bias",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 6.039613253960852e-14
+          },
+          "shape": [],
+          "word_changes": 1
+        }
+      ]
+    },
+    "step_1_512": {
+      "source": {
+        "bytes": 11877,
+        "sha256": "13099e56b7b773d1131cf2647b506670abc3471e1923b5548efa47b92aa718c2"
+      },
+      "checkpoint": {
+        "blocks": 22,
+        "layout_sha256": "9dd62d05c8c3151f6c19831f4f5e1cbc223f68595ef8b0fa15c60ddee79f773d",
+        "words_bytes": 3309076,
+        "words_sha256": "066386b0bde346fd45f07ca714d437a7635b14ae17ac36303a250905496109af"
+      },
+      "changed_words": 285829,
+      "clipped_coordinates": 0,
+      "blocks": [
+        {
+          "active": true,
+          "after": {
+            "bytes": 49152,
+            "sha256": "3431ef468d95e4ded7ba6f8bb61105276c35f519605f5d3537e40853d1e9c64d"
+          },
+          "before": {
+            "bytes": 49152,
+            "sha256": "748d797efcd7b4a5fd83233da79d6480e7cf3ab7b0d4bd704de84bbc3821b9aa"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 49152,
+            "sha256": "106f16446687a633559fe41d177362eeccd4575e8998738e5438889f9b175bbe"
+          },
+          "independent_delta_l2": 0.00003451346757085108,
+          "name": "base.adapter_w",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 4.3712589103961363e-11
+          },
+          "shape": [
+            4,
+            4,
+            768
+          ],
+          "word_changes": 12264
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 64,
+            "sha256": "a51e6443bc0bf34cab58dbe6720274f99dad830910d04afff15a4122ad282365"
+          },
+          "before": {
+            "bytes": 64,
+            "sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 64,
+            "sha256": "10a75fbe96e7136d7b9c1382a361c88bbc2cafe3b327c0b60fe6bd4c25d87271"
+          },
+          "independent_delta_l2": 0.00003588256472290288,
+          "name": "base.adapter_b",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 1.1368683772161603e-13
+          },
+          "shape": [
+            4,
+            4
+          ],
+          "word_changes": 16
+        },
+        {
+          "active": false,
+          "after": {
+            "bytes": 5632,
+            "sha256": "7b758121c4cb5d23e2cdaeaed1c055f2c238ca5e78e0ad96399fbbdb0986f3fc"
+          },
+          "before": {
+            "bytes": 5632,
+            "sha256": "7b758121c4cb5d23e2cdaeaed1c055f2c238ca5e78e0ad96399fbbdb0986f3fc"
+          },
+          "clipped_coordinates": 0,
+          "name": "base.flow1_w",
+          "word_changes": 0
+        },
+        {
+          "active": false,
+          "after": {
+            "bytes": 128,
+            "sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca"
+          },
+          "before": {
+            "bytes": 128,
+            "sha256": "38723a2e5e8a17aa7950dc008209944e898f69a7bd10a23c839d341e935fd5ca"
+          },
+          "clipped_coordinates": 0,
+          "name": "base.flow1_b",
+          "word_changes": 0
+        },
+        {
+          "active": false,
+          "after": {
+            "bytes": 2048,
+            "sha256": "d8a7ee0e8fd4168e987e5d3c3d9f75b83d839ea99e10ded0bb83ad70da4fcb18"
+          },
+          "before": {
+            "bytes": 2048,
+            "sha256": "d8a7ee0e8fd4168e987e5d3c3d9f75b83d839ea99e10ded0bb83ad70da4fcb18"
+          },
+          "clipped_coordinates": 0,
+          "name": "base.flow2_w",
+          "word_changes": 0
+        },
+        {
+          "active": false,
+          "after": {
+            "bytes": 64,
+            "sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b"
+          },
+          "before": {
+            "bytes": 64,
+            "sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b"
+          },
+          "clipped_coordinates": 0,
+          "name": "base.flow2_b",
+          "word_changes": 0
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 440,
+            "sha256": "d59799f9dfaee9cb477734fce30978b04a541a0132592b37059777f297780f68"
+          },
+          "before": {
+            "bytes": 440,
+            "sha256": "360d579dbd14759b41afdf7fb5e80c0101e15150ae401d59f92a1e32d129f7cb"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 440,
+            "sha256": "f6b83bcac95ef52a0776c33d2e700c895850db36d899bee4aee88e56eeee2898"
+          },
+          "independent_delta_l2": 0.00010584469272810468,
+          "name": "base.policy_w",
+          "reduction_consistency": {
+            "absolute_error": 1.3552527156068805e-20,
+            "allowed_absolute_error": 4.476419235288631e-13
+          },
+          "shape": [
+            5,
+            22
+          ],
+          "word_changes": 110
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 20,
+            "sha256": "73885f730f95e4bddb8ee8d4df0e52af1e39383368b085c21fa9e7e790ca70cb"
+          },
+          "before": {
+            "bytes": 20,
+            "sha256": "de47c9b27eb8d300dbb5f2c353e632c393262cf06340c4fa7f1b40c4cbd36f90"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 20,
+            "sha256": "c9160bf136adc1570350966ecf8cfcc2715ec592dae4c6791cf8b7852ab2c774"
+          },
+          "independent_delta_l2": 0.00004846279070238752,
+          "name": "base.policy_b",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 7.460698725481052e-14
+          },
+          "shape": [
+            5
+          ],
+          "word_changes": 5
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 1052672,
+            "sha256": "22968d695ad5acd0cc36d1f7bfba1224ffeeb7fc16238e06d45e82ffd41898f7"
+          },
+          "before": {
+            "bytes": 1052672,
+            "sha256": "dba9a8c97bda88cbec5c667c88a639545906a56b02fcde89aa35e466bdacb48a"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 1052672,
+            "sha256": "ba3357d7624db88492cc78b7c978d6fc19ff1d9bb21b021243cac883dd339689"
+          },
+          "independent_delta_l2": 3.3119485930938825e-7,
+          "name": "base.head0_w",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 9.35017396841431e-10
+          },
+          "shape": [
+            16448,
+            16
+          ],
+          "word_changes": 176
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 65792,
+            "sha256": "496b7682a735215fffa7066f2660f2a876d9822ceb7184b804cd78d9656366bc"
+          },
+          "before": {
+            "bytes": 65792,
+            "sha256": "201bf155d5b8dc4959e8ea8b9febe18ee27ff3458c23a79816557213dd38f85b"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 65792,
+            "sha256": "8771b7c0b6eb5ecabb48d7d44f43a2c35c7bb60e0751c7d5fdf68e12e52417fe"
+          },
+          "independent_delta_l2": 0.000003309366411976365,
+          "name": "base.head0_b",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 5.849187800777145e-11
+          },
+          "shape": [
+            16448
+          ],
+          "word_changes": 96
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 196608,
+            "sha256": "73ba9add4fa31f1ed4947cc13aa5540ed581a9cf04995de315e1c192c64aabdc"
+          },
+          "before": {
+            "bytes": 196608,
+            "sha256": "50d846fb3eef6071e22387b9eb27664b6695bc834a747b14571c1d07f86d1fa5"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 196608,
+            "sha256": "be2cd6a2507dc54b0e6bc5e364183c1309a694b6ae9923dd5418f086d11effb2"
+          },
+          "independent_delta_l2": 4.4454940259567846e-7,
+          "name": "base.head1_w",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 1.7467982615926303e-10
+          },
+          "shape": [
+            3072,
+            16
+          ],
+          "word_changes": 31128
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 12288,
+            "sha256": "9a8d84fb26b04063612fb786adb49d0b8d1f51bed05d6f686c058220e0da84ff"
+          },
+          "before": {
+            "bytes": 12288,
+            "sha256": "f3cc103136423a57975750907ebc1d367e2985ac6338976d4d5a439f50323f4a"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 12288,
+            "sha256": "80bf94d6019a136c51f97de18d778a3ee20d1e0ec9c58b9b51aa23457f148466"
+          },
+          "independent_delta_l2": 0.000004840568490062345,
+          "name": "base.head1_b",
+          "reduction_consistency": {
+            "absolute_error": 1.6940658945086007e-21,
+            "allowed_absolute_error": 1.0970779840135947e-11
+          },
+          "shape": [
+            3072
+          ],
+          "word_changes": 3072
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 1024000,
+            "sha256": "689baf162ac4baa7c415c1c615d1a3b122cf16f25d4a6f18b7b52225c69f4928"
+          },
+          "before": {
+            "bytes": 1024000,
+            "sha256": "e2d0135f291c333321fe73e6ccb47d60d8ea402bf030d747bde06ae2a797ae8a"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 1024000,
+            "sha256": "9a8dbfff2bac35584f023b28ba2efea97273bd2664801a2228b164356ea18c70"
+          },
+          "independent_delta_l2": 0.000001178666084451494,
+          "name": "base.head2_w",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 9.09551545191789e-10
+          },
+          "shape": [
+            16000,
+            16
+          ],
+          "word_changes": 167195
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 64000,
+            "sha256": "858b60282008fa25225c0c97e522052ce84d3056ba56ae80d7a46fef5569f727"
+          },
+          "before": {
+            "bytes": 64000,
+            "sha256": "4f7988030a00d082fe445e00a2ac5dab502300ff1b80e8592dd569867b60ef74"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 64000,
+            "sha256": "ac103687bd8db1b01abd6e09e6e3f90937ba5f6624e1934a067888570a537db9"
+          },
+          "independent_delta_l2": 0.000011397110717962472,
+          "name": "base.head2_b",
+          "reduction_consistency": {
+            "absolute_error": 2.541098841762901e-20,
+            "allowed_absolute_error": 5.690026227966882e-11
+          },
+          "shape": [
+            16000
+          ],
+          "word_changes": 16000
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 786432,
+            "sha256": "90679b47bc2f24cc662163fe3044d82e7ae71e718553c595ef571bbddb0a23e7"
+          },
+          "before": {
+            "bytes": 786432,
+            "sha256": "e6c7fdaa5252d7e085fe93806bd4c62055e18a4f081eb0a3f425c4a139342458"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 786432,
+            "sha256": "bf3c6eaa9d2f880c5241963e578929e9fe1264a4c8af7d081fe872dbc62a0e3a"
+          },
+          "independent_delta_l2": 1.4263543537462803e-7,
+          "name": "base.head3_w",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 6.985487743804697e-10
+          },
+          "shape": [
+            12288,
+            16
+          ],
+          "word_changes": 43413
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 49152,
+            "sha256": "14f295f2c228f418d1b56df0965423314a0aa545eef989c7ef8eb2f566b0a101"
+          },
+          "before": {
+            "bytes": 49152,
+            "sha256": "2aae7dc846aaf25f1cadf55f1666862046c6db9d65d84bdc07fa039dac405606"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f4",
+          "gradient": {
+            "bytes": 49152,
+            "sha256": "2499f9434b237d3bdec69808ced5de6a7a5405853d7ae287f335640f85e70843"
+          },
+          "independent_delta_l2": 0.0000018681635083904053,
+          "name": "base.head3_b",
+          "reduction_consistency": {
+            "absolute_error": 2.964615315390051e-21,
+            "allowed_absolute_error": 4.3712589103961363e-11
+          },
+          "shape": [
+            12288
+          ],
+          "word_changes": 12288
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 32,
+            "sha256": "1ea04f269e3dc4d6b6d4397ffe0524a6f9e2a9a787dfa7ef05a9ce63bf312ff7"
+          },
+          "before": {
+            "bytes": 32,
+            "sha256": "1ea04f269e3dc4d6b6d4397ffe0524a6f9e2a9a787dfa7ef05a9ce63bf312ff7"
+          },
+          "box": 1,
+          "clipped_coordinates": 0,
+          "dtype": "<f8",
+          "gradient": {
+            "bytes": 32,
+            "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+          },
+          "independent_delta_l2": 0,
+          "name": "phase.U_0",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 7.105427357601002e-14
+          },
+          "shape": [
+            4,
+            1
+          ],
+          "word_changes": 0
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 32,
+            "sha256": "6ba23ec31c7c20b9c10a6bcefe51827825ae7245929d8804b5952196b886527e"
+          },
+          "before": {
+            "bytes": 32,
+            "sha256": "bcd7c52d99685c7943d16a2407c89d144785eb78f086d2d8128f7574d369958d"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f8",
+          "gradient": {
+            "bytes": 32,
+            "sha256": "bc0797b0c99f6271b7879c0a86fe464beacc873dca12872088e02faa2cb7a189"
+          },
+          "independent_delta_l2": 0.00007008871508269646,
+          "name": "phase.bias_0",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 7.105427357601002e-14
+          },
+          "shape": [
+            4
+          ],
+          "word_changes": 4
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 128,
+            "sha256": "1609a43e0a7406d1cbb476e0234de49b427a93c7c709d6f5b8bdec45decbf741"
+          },
+          "before": {
+            "bytes": 128,
+            "sha256": "36bc9b28d6aebe6173f044d28026230fc8933d3fd74b88566e3f7c7bf18d756e"
+          },
+          "box": 1,
+          "clipped_coordinates": 0,
+          "dtype": "<f8",
+          "gradient": {
+            "bytes": 128,
+            "sha256": "eb02e210eeea905b96d80531677061cdf40d4001c77d1fed6c210a98546986dd"
+          },
+          "independent_delta_l2": 0.00004709884317177096,
+          "name": "phase.U_1",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 1.1368683772161603e-13
+          },
+          "shape": [
+            4,
+            4
+          ],
+          "word_changes": 16
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 32,
+            "sha256": "4d511c9fa9e8ee50c524a402495d0ac6dbceeebb86ddacc81b9f82c89ea0cf15"
+          },
+          "before": {
+            "bytes": 32,
+            "sha256": "f679767eeec42bd63268bf36e9f2109e3ce9eef1d77f52804011a6ce6cb843f1"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f8",
+          "gradient": {
+            "bytes": 32,
+            "sha256": "9b79cc593d0b537814546b15e73e128d8b75eeb6a21712c354b54c1d842ffa4a"
+          },
+          "independent_delta_l2": 0.000078246167535373,
+          "name": "phase.bias_1",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 7.105427357601002e-14
+          },
+          "shape": [
+            4
+          ],
+          "word_changes": 4
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 352,
+            "sha256": "7c30cfd1359b6b9f96d484c6c7b618d4bd1a2a895c3445889aafbb7921d122cf"
+          },
+          "before": {
+            "bytes": 352,
+            "sha256": "627f6149015f853f26db2f3dffba1b7c30b3b74b87c5cfb9f346c1616e3636d0"
+          },
+          "box": 1,
+          "clipped_coordinates": 0,
+          "dtype": "<f8",
+          "gradient": {
+            "bytes": 352,
+            "sha256": "8496760985dd92f154540ee836849176dbe3dc58220c8c24ee81c375060b8d92"
+          },
+          "independent_delta_l2": 0.0000015250194173651348,
+          "name": "projection.weight",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 2.1316282072803006e-13
+          },
+          "shape": [
+            44
+          ],
+          "word_changes": 41
+        },
+        {
+          "active": true,
+          "after": {
+            "bytes": 8,
+            "sha256": "7c459f412c1059f5196e9a369889a35ef78834ae3e39071f0d5e9f987f7c80dc"
+          },
+          "before": {
+            "bytes": 8,
+            "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+          },
+          "box": 4,
+          "clipped_coordinates": 0,
+          "dtype": "<f8",
+          "gradient": {
+            "bytes": 8,
+            "sha256": "09272c843d285226680c3b268d420c6253973b664970e417daf1e4c8950c47da"
+          },
+          "independent_delta_l2": 6.096502455086761e-7,
+          "name": "projection.bias",
+          "reduction_consistency": {
+            "absolute_error": 0,
+            "allowed_absolute_error": 6.039613253960852e-14
+          },
+          "shape": [],
+          "word_changes": 1
+        }
+      ]
+    }
+  }
+}
