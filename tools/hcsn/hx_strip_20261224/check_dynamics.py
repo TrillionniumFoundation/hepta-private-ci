@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from scipy.linalg import hadamard
 
 import decode_bounds
 import decode_source
@@ -35,7 +36,10 @@ def verify():
         assert r["fp64"]["roundtrip"] < 3e-16
     models = read("restored")
     assert [m["seed"] for m in models] == [11, 37, 83, 127, 211]
+    records = {v["seed"]: v["pred"] for v in read("fast_cpu")["results"] if v["mode"] == "fast"}
+    assert len(records) == 5
     for model in models:
+        assert records[model["seed"]] == model["teacher"]
         cases = {(t["mode"], t["kind"]): t for t in model["tests"]}
         assert len(cases) == len(model["tests"]) == 8
         for case in cases.values():
@@ -50,6 +54,8 @@ def verify():
     adj = read("long_grad")
     assert {159, 160, 161}.issubset({v["n"] for v in adj["near"]})
     assert max(x["error"] for x in adj["near"]) < 1e-12
+    assert {v["n"] for v in adj["near"]} == {8, 159, 160, 161, 162, 192, 320, 512}
+    assert max(x["versus_full"] for x in adj["near"]) < 1e-12
     long = adj["long"]
     assert long["length"] == 4096 and len(long["tests"]) == 5
     for item in long["tests"]:
@@ -57,6 +63,26 @@ def verify():
         assert err < 1e-10 and abs(item["relative"] - err) < 1e-15
     assert decode_source.program() == Path("walsh.hepta").read_text()
     assert decode_bounds.run() == read("decode_bounds")
+    s = read("remote_memory")
+    assert s["rows"]["last"]["stable_rank"] < 1.00001 and s["rows"]["last"]["above"]["0.01"] == 1
+    amp = read("carriers")
+    np.testing.assert_allclose(amp["singular"][:8], 4 * np.sort(amp["norms"])[::-1], rtol=1e-10)
+    masks = hadamard(16)[:, 1:9]
+    assert np.array_equal(masks.T @ masks, 16 * np.eye(8))
+    words = 2 * ((np.arange(256)[:, None] >> np.arange(7, -1, -1)) & 1) - 1
+    idx = (words[:, None] * masks > 0) @ (1 << np.arange(7, -1, -1))
+    for panel, rows in read("decode")["panels"].items():
+        y = np.array(read(panel)["outputs"])[idx]
+        assert y.shape == (256, 16) and read(panel)["mass_error"] < 1e-10
+        y = y - y.mean(1, keepdims=True)
+        for v in rows:
+            if v["mode"] != "reject_common":
+                continue
+            n = 2 ** (v["bits"] - 1) - 1
+            a = np.clip(np.rint(y * n / read("decode")["cap"]), -n, n)
+            z = np.sign(-a @ masks)
+            assert int((z == words).all(1).sum()) == v["exact"]
+            assert v["bits"] < 3 or v["exact"] == 256
     print("Eight-step inverse, five teachers, 4096-step adjoint and Walsh bounds checked.")
 
 
