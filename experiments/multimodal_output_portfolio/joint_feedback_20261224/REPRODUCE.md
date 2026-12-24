@@ -452,3 +452,23 @@ python3 cross_actor_eval.py
 python3 cross_actor_live.py "$DEBIT"
 python3 verify_cross.py
 ~~~
+
+## 20　结算后的委托
+
+第 19 节之后，在同一环境下执行。余额的动态库使用 [room-build.json](room-build.json) 的安装、验证与产物标识。按本文件前面的 HIA 工具流程导入 [room.hia](room.hia)、下列 58 个工作负载、现有 objective.json 及调用数 174 的费用文件，入口名 room。以经核对的实际动态库路径设置 ROOM。公开文件检查需要 NumPy、SciPy 和 CPU Torch，包含 test_after、test_after_paths、verify_after 三项。所有重拟合缓存按源及训练记录绑定。
+
+~~~bash
+set -e
+umask 077
+python3 room.py > "$AV_CACHE/room-workload.json"
+sed 's/1260/174/' cost.json > "$AV_CACHE/room-cost.json"
+python3 native_room.py "$ROOM" "$DEBIT"
+python3 test_after.py
+python3 test_after_paths.py
+python3 after_fit.py
+python3 after_mix.py
+python3 after_eval.py
+python3 after_live.py "$DEBIT" "$ROOM"
+python3 after_ledger.py
+python3 verify_after.py
+~~~
