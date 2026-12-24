@@ -1,0 +1,8 @@
+hia-asm.v1 hepta.hia.program.v6 hcsn_bounded_pair
+exports(bounded_pair)
+fn bounded_pair(a:u64,b:u64,m:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,b:u64,m:u64)
+  product:u64 = int.mul.checked(b,m)
+  result:u64 = int.add.checked(a,product)
+  ret(result)
+end

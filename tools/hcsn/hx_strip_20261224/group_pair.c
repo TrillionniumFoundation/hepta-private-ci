@@ -4,14 +4,22 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#ifdef HX_BLOCK
+extern uint64_t bounded_pair(uint64_t, uint64_t, uint64_t);
+#else
 extern uint64_t moment_pair(uint64_t, uint64_t, uint64_t);
+#endif
 
 static inline uint64_t pack(uint32_t lo, uint32_t hi) {
     return ((uint64_t)hi << 32) | lo;
 }
 
 static inline uint64_t add(uint64_t a, uint64_t b, uint32_t m, int native) {
+#ifdef HX_BLOCK
+    return native ? bounded_pair(a, b, m) : a + b * m;
+#else
     return native ? moment_pair(a, b, m) : a + b * m;
+#endif
 }
 
 static inline uint64_t load_pair(const uint32_t *a, int both) {
@@ -29,13 +37,13 @@ static inline int store_pair(uint32_t *a, int both, uint64_t z) {
  * G <= 1820 ensures G * 1530^2 <= 65535 * 255^2 for both paths. */
 int hx_groups(const uint8_t *x, size_t bytes, size_t groups, size_t a, size_t b,
               uint32_t *out, size_t count, int native) {
-    if (!x || !out || !groups || groups > 1820 || !a || !b || a > 64 || b > 64) return 1;
+    if (!x || !out || !groups || groups > 1820 || !a || !b || a > 72 || b > 72) return 1;
     const size_t d = a + b;
     const size_t base = d + d * (d + 1) / 2;
     if (bytes != groups * 6 * d || count != base + a * b) return 2;
     for (size_t i = 0; i < count; ++i) out[i] = 0;
     for (size_t g = 0; g < groups; ++g) {
-        uint32_t sum[128] = {0};
+        uint32_t sum[144] = {0};
         for (size_t t = 0; t < 6; ++t) {
             const uint8_t *row = x + (6 * g + t) * d;
             for (size_t i = 0; i < d; i += 2) {
@@ -65,9 +73,15 @@ int hx_groups(const uint8_t *x, size_t bytes, size_t groups, size_t a, size_t b,
                 const int both = j + 1 < b;
                 uint32_t *dst = out + base + i*b + j;
                 uint64_t v = load_pair(sum + a + j, both);
+#ifdef HX_BLOCK
+                /* Both sum lanes and the scalar are at most 1530. Every
+                 * prefix stays below UINT32_MAX by the checked group cap. */
+                uint64_t z = add(load_pair(dst, both), v, sum[i], native);
+#else
                 uint64_t z = add(load_pair(dst, both), v, sum[i] & 255, native);
                 if (z == UINT32_MAX) return 3;
                 z = add(z, v << 8, sum[i] >> 8, native);
+#endif
                 if (!store_pair(dst, both, z)) return 3;
             }
         }

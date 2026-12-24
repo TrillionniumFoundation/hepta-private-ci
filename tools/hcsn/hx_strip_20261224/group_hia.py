@@ -17,8 +17,11 @@ LIMIT = 1820
 CAP = 65535 * 255**2
 
 
-def build(file):
-    if sha256(file.read_bytes()).hexdigest() != OBJECT:
+BLOCK = "8c5330f75765280d1a625a7ad250ab9ced022c763b199c8228f01f4f6576de5c"
+
+
+def build(file, *, block=False):
+    if sha256(file.read_bytes()).hexdigest() != (BLOCK if block else OBJECT):
         raise ValueError("use the pinned HIA object")
     with tempfile.TemporaryDirectory() as temp:
         so = Path(temp) / "group.so"
@@ -32,6 +35,7 @@ def build(file):
                 "-Werror",
                 "-fPIC",
                 "-shared",
+                *(["-DHX_BLOCK"] if block else []),
                 str(file),
                 str(HERE / "group_pair.c"),
                 "-o",
@@ -57,7 +61,7 @@ def check(z, a):
     if not isinstance(z, np.ndarray) or z.dtype != np.uint8 or z.ndim != 3 or z.shape[1] != 6:
         raise ValueError("expected unsigned complete groups")
     b = z.shape[2] - a
-    if not 0 < len(z) <= LIMIT or not 1 <= a <= 64 or not 1 <= b <= 64 or not z.flags.c_contiguous:
+    if not 0 < len(z) <= LIMIT or not 1 <= a <= 72 or not 1 <= b <= 72 or not z.flags.c_contiguous:
         raise ValueError("invalid layout or unsafe batch")
     return b
 
@@ -117,7 +121,7 @@ def restore(z, grid):
 def identity(a, grid, keys):
     # Caller supplies stable integer IDs for the original actor/script combinations.
     b = len(grid) - a
-    if not (1 <= a <= 64 and 1 <= b <= 64 and keys and 8 * len(keys) <= LIMIT):
+    if not (1 <= a <= 72 and 1 <= b <= 72 and keys and 8 * len(keys) <= LIMIT):
         raise ValueError("bad grid or group count")
     if any(type(j) is not int or j < 0 for j in keys) or not all(0 < s < np.inf for s in grid):
         raise ValueError("invalid group or scale")
@@ -215,7 +219,7 @@ class Scorer:
 def stress(lib):
     assert LIMIT * 1530**2 <= CAP < (LIMIT + 1) * 1530**2
     rng = np.random.default_rng(368)
-    for n, a, b in ((1, 1, 1), (43, 24, 31), (34, 19, 36), (47, 64, 64), (LIMIT, 2, 3)):
+    for n, a, b in ((1, 1, 1), (43, 24, 31), (34, 19, 36), (47, 72, 72), (LIMIT, 2, 3)):
         z = rng.integers(0, 256, (n, 6, a + b), dtype="u1")
         if n == LIMIT:
             z.fill(255)
