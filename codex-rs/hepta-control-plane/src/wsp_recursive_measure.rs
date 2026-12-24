@@ -4,9 +4,27 @@
 //! and model adoption remain outside this authority-free measurement layer.
 
 mod binding;
+mod owner;
+mod scalar;
 mod types;
 
 pub use binding::prepare_recursive_measure_v1;
+pub use owner::RecursiveMeasureContextSourceV1;
+pub use owner::RegisteredRecursiveContextV1;
+pub use owner::ResolvedRecursiveContextV1;
+pub use owner::resolve_recursive_measure_context_v1;
+pub use scalar::HiaRecursiveObservationV1;
+pub use scalar::HiaRecursiveRequestV1;
+pub use scalar::RecursiveHiaOwnerPortV1;
+pub use scalar::RecursivePairReceiptV1;
+pub use scalar::RecursivePathPairInputV1;
+pub use scalar::RecursiveScalarReferenceV1;
+pub use scalar::bind_hia_recursive_pair_v1;
+pub use scalar::check_hia_recursive_numeric_output_v1;
+pub use scalar::evaluate_recursive_path_pair_reference_v1;
+pub use scalar::recursive_path_input_digest_v1;
+pub use scalar::reference_recursive_scalar_v1;
+pub use scalar::reference_recursive_single_step_v1;
 pub use types::HIA_RECURSIVE_ENTRY_V1;
 pub use types::HIA_RECURSIVE_INPUT_MAGIC_V1;
 pub use types::HIA_RECURSIVE_OUTPUT_MAGIC_V1;
