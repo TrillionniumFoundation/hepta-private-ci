@@ -12,17 +12,22 @@ from source_map import scan
 HERE = Path(__file__).resolve().parent
 
 
-def rebuild(late=False, asof1930=False):
+def rebuild(late=False, asof1930=False, asof2045=False):
+    asof1930 = asof1930 or asof2045
     old = gzip.decompress((HERE/"refs.tsv.gz").read_bytes()).decode().splitlines()
     lines = set(old)
     if len(lines)!=len(old):
         raise ValueError("duplicate row")
     stamp = "1930" if asof1930 else ("late" if late else "new")
+    if asof2045:
+        stamp = "2045"
     ordered = ["refs_delta.json"]
     if late or asof1930:
         ordered.append("refs_late_delta.json")
     if asof1930:
         ordered.append("refs_1930_delta.json")
+    if asof2045:
+        ordered.append("refs_2045_delta.json")
     for name in ordered:
         change = json.loads((HERE/name).read_bytes())
         omitted,added = set(change["omit"]),set(change["add"])
@@ -41,7 +46,7 @@ def rebuild(late=False, asof1930=False):
 
 
 if __name__=="__main__":
-    raw,expected = rebuild("--late" in sys.argv[1:], "--1930" in sys.argv[1:])
+    raw,expected = rebuild("--late" in sys.argv[1:], "--1930" in sys.argv[1:], "--2045" in sys.argv[1:])
     with tempfile.TemporaryDirectory() as name:
         refs = Path(name)/"snapshot.tsv"
         result = Path(name)/"inventory.json"
