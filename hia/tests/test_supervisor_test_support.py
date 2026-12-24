@@ -19,7 +19,9 @@ class SupervisorSupportTests(unittest.TestCase):
     def setUp(self):
         # The helper explicitly needs a short private path. This directory is
         # test-owned, and is removed only after the synchronous probes finish.
-        temporary = tempfile.TemporaryDirectory(prefix="sci-", dir="/tmp")
+        temporary = tempfile.TemporaryDirectory(
+            prefix="sci-", dir=os.environ.get("HIA_VALIDATION_TMP_ROOT", "/tmp")
+        )
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name).resolve()
         self.repo = self.root / "repo"

@@ -20,7 +20,9 @@ FIXTURE = Path(__file__).with_name("fixtures") / "app_server_f46_support.json"
 
 class AppSupport(unittest.TestCase):
     def setUp(self):
-        self.directory = tempfile.TemporaryDirectory(prefix="app-support-", dir="/tmp")
+        self.directory = tempfile.TemporaryDirectory(
+            prefix="app-support-", dir=os.environ.get("HIA_VALIDATION_TMP_ROOT", "/tmp")
+        )
         self.addCleanup(self.directory.cleanup)
         self.root = Path(self.directory.name)
         self.repo = self.root / "repo"
