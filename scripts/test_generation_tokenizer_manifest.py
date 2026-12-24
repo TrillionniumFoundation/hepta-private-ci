@@ -1,10 +1,12 @@
 """Admission checks independent of optional generation-model assets."""
 
 import copy
+import hashlib
 import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import tempfile
 import unittest
 
@@ -54,6 +56,18 @@ class ManifestAdmissionTests(unittest.TestCase):
         }
         selected.update(changes)
         return OWNER.admit_manifest(self.path, OWNER.digest(raw), **selected)
+
+    def test_rust_producer_pin_matches_complete_repository_source(self):
+        rust = (
+            PATH.resolve().parents[1]
+            / "codex-rs/hepta-context-compiler/src/generation_tokenizer.rs"
+        ).read_text(encoding="utf-8")
+        pins = re.findall(
+            r'(?m)^const\s+PRODUCER_SHA256:\s*&str\s*=\s*"([0-9a-f]{64})";',
+            rust,
+        )
+        self.assertEqual(len(pins), 1)
+        self.assertEqual(pins[0], hashlib.sha256(PATH.read_bytes()).hexdigest())
 
     def test_exact_selection_and_whole_manifest_are_retained(self):
         value = qualification_manifest()
