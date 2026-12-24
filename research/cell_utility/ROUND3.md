@@ -48,3 +48,5 @@ $$
 - [独立方向](neuro_joint/peers/gossip/transfer/directions/README.md)、[不均分配](neuro_joint/peers/gossip/transfer/robust/README.md)、[稀少验证](neuro_joint/peers/gossip/transfer/scarce/README.md)与[汇总量对照](neuro_joint/peers/gossip/transfer/statistics/README.md)区分网络拓扑收益与本机可用样本。不同领域的小端可能偏好相反的部署方式。
 - [贡献预算](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/01697753ff98467bc61b18a8f68ffcdec15d623c/qualification/trajectory-useful-learning/public_budget.md)以 8,192 个分域评分复核了 16,777,216 种组合。24 个模拟主体中，零售 12 人的最差域贡献在单头下都非零，128 条独立路径漏掉所有关键组合的概率仍有 70.41%。不能把抽样零值直接解释为无贡献。
 - [跨仓复算](recheck/README.md)检查本地研究目录和选定的 Chain 研究材料。[第五版清单](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/04c4ab81c7ec1bb4a5ecb215e0fb2c4a94fd322d/qualification/trajectory-useful-learning/public_inputs_v5.md)累计排除 23,431 项，含已经使用的开发目录与对话。活动结算未开放。
+
+[后续实验汇总](ROUND4.md)覆盖完整提议、字节生成、运行时撤回和组别敏感性。
