@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.version_trace_q24.execution_plan.v1",
+  "status": "STATIC_ONLY_NO_EXECUTION_AUTHORITY",
+  "source_manifest": "SOURCE_MANIFEST_V1.json",
+  "default_account": "qiqian only if fresh ready and no existing runtime ambiguity",
+  "cloud_preference": "HeptaRuntime Colab CPU 600; no new allocation or invocation yet",
+  "launch_wrapper": "Must be frozen separately with actual payload byte hashes, actual linker identity and runtime plan before execute",
+  "stage_permissions": {
+    "static": "authorized; AST/read/write/hash only",
+    "render": "requires root GO",
+    "build": "requires exact rendered receipt and root GO",
+    "application_qualification": "requires actual build/object/frame gate and root GO",
+    "artifact_check": "read-only originals after qualification",
+    "format": "final; no post-format qualification"
+  },
+  "compiler": {
+    "image": "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_bootstrap_round3/B3.image.bin",
+    "root": "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_source",
+    "recovery": "/home/qian-qi/hepta-seven-cell-4f93-ordinary26/compiler_bootstrap_round3/RECOVERY_BUILD_RESULT.json",
+    "source_files": 254
+  },
+  "steps": [
+    {
+      "phase": "render",
+      "script": "build.py",
+      "stage": "render",
+      "generated_core": 1,
+      "compiler_f0": 0,
+      "application_f0": 0,
+      "outputs": [
+        "trace.hepta",
+        "prepared.hepta",
+        "program.json",
+        "BUILD_INPUT.json",
+        "BUILD_RESULT.json"
+      ]
+    },
+    {
+      "phase": "build",
+      "script": "build.py",
+      "stage": "build",
+      "requires": [
+        "render receipt SHA",
+        "actual linker SHA",
+        "unchanged 254 compiler files"
+      ],
+      "compiler_f0_max": 1,
+      "application_f0": 0,
+      "outputs": [
+        "compiler.request.json",
+        "COMPILER_BEFORE_CALL",
+        "COMPILER.stdout",
+        "COMPILER.stderr",
+        "COMPILER.command.json",
+        "compiler.output.bin",
+        "OBJECT_INSPECTION.json",
+        "trace.o",
+        "LINK.command.json",
+        "libversion_trace.so",
+        "BUILD_INPUT.json",
+        "BUILD_RESULT.json"
+      ]
+    },
+    {
+      "phase": "post-build read-only gate",
+      "required": "actual object frame/call path and library identity; build structure report alone does not satisfy this",
+      "new_f0": 0
+    },
+    {
+      "phase": "qualification",
+      "script": "run_qualification.py",
+      "compiler_f0": 0,
+      "application_f0_success_plan": 220,
+      "host_rejections": 6,
+      "child_wall_seconds": 120,
+      "create_only": true,
+      "automatic_retries": 0
+    },
+    {
+      "phase": "artifact-only",
+      "script": "check_retained.py",
+      "new_f0": 0,
+      "numerical_replay": 0,
+      "recorded_consistency_only": true
+    }
+  ],
+  "input_transport": {
+    "inline_source_max": 262144,
+    "private_file_max_conservative": 4194304,
+    "private_total_max_conservative": 8388608,
+    "actual_payload_bytes": "pending measured packaging; no profile modification"
+  },
+  "ownership": "task-only new result directories; old draft-a, design, A1, B1 and CJ04 remain unchanged",
+  "failure": "retain original call intent, bytes, stderr and terminal; no automatic retry or account rotation"
+}
