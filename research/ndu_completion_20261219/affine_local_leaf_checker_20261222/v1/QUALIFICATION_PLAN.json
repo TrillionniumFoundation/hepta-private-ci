@@ -1,0 +1,35 @@
+{
+  "schema": "ndu.affine-local-leaf.qualification-plan.v1",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "case_count": 18,
+  "cases": [
+    {"id":"Q01_actual_binding","expected":"same six retained artifacts, original receipt and complete Core"},
+    {"id":"Q02_f4","expected":"five original obligations on exact f4: SAT,UNSAT,UNSAT,UNSAT,UNSAT"},
+    {"id":"Q03_f6","expected":"five original obligations on exact f6: SAT,UNSAT,UNSAT,UNSAT,UNSAT"},
+    {"id":"Q04_f11","expected":"five original obligations on exact f11: SAT,UNSAT,UNSAT,UNSAT,UNSAT"},
+    {"id":"Q05_retained_query_custody","expected":"complete 15 query bytes, original hashes, local scope"},
+    {"id":"Q06_changed_source","expected":"flip first byte of source in memory; exact identity rejection before parse/query"},
+    {"id":"Q07_changed_image","expected":"flip first byte of image in memory; exact identity rejection before parse/query"},
+    {"id":"Q08_changed_manifest","expected":"flip first byte of manifest in memory; exact identity rejection before parse/query"},
+    {"id":"Q09_changed_compile_receipt","expected":"flip first byte of compile_receipt in memory; exact identity rejection before parse/query"},
+    {"id":"Q10_changed_qualification_result","expected":"flip first byte of qualification_result in memory; exact identity rejection before parse/query"},
+    {"id":"Q11_changed_build","expected":"flip first byte of build in memory; exact identity rejection before parse/query"},
+    {"id":"Q12_CALL","expected":"e800000000c3: unsupported leaf opcode"},
+    {"id":"Q13_cycle","expected":"e9fbffffff: leaf cycle or escape"},
+    {"id":"Q14_mid_instruction","expected":"e9fcffffffc3: leaf branch boundary"},
+    {"id":"Q15_truncated","expected":"48b801: truncated leaf instruction"},
+    {"id":"Q16_no_whole_claim","expected":"copied receipt whole_affine_lowering_refinement=true rejected"},
+    {"id":"Q17_changed_query","expected":"read callback appends one byte: query identity rejected"},
+    {"id":"Q18_incomplete_query_set","expected":"complete receipt missing last obligation rejected"}
+  ],
+  "complete_only_expected": {"SMT_queries":15,"SAT":3,"UNSAT":12,"actual_leaf_decodes":3,"synthetic_decoder_rejections":4,"bind_attempts":8,"full_assembly_returns":2,"output_files":33},
+  "rules": [
+    "No previous numerical passed field is a proof oracle.",
+    "Q02-Q04 depend on actual fixed-image SMT obligations.",
+    "Started/incomplete and not_run are distinct on every failure.",
+    "No retry, alternate key/image/solver/budget or automatic service operation."
+  ],
+  "budget": {"H_seconds":180,"memory_max_bytes":536870912,"cpu_quota_percent":100,"entry_final_checkpoint_seconds":160,"proof_API_timeout_ms":60000,"query_bytes_each":1048576,"query_directory_bytes":18874368,"whole_output_bytes":33554432,"whole_output_file_cap":64,"tracked_read_reservation_bytes":268435456,"combined_read_bound_bytes":603979776,"compiler_snapshot_bytes_each":83886080},
+  "upstream_modified": false,
+  "original_lowering_refinement_satisfied": false
+}
