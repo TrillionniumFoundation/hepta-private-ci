@@ -48,11 +48,10 @@ def get_inputs(local):
             raise ValueError("unexpected UCI HAR archive")
         with zipfile.ZipFile(io.BytesIO(payload)) as outer:
             raw = outer.read("UCI HAR Dataset.zip")
-        os.environ["HAR"] = "har_input.zip"
-        with open("har_input.zip", "xb") as f:
-            f.write(raw)
-    x, y, e, z, sha, val = sensors(raw_frames=True)
-    with zipfile.ZipFile(Path(os.environ["HAR"])) as f:
+    else:
+        raw = Path(os.environ["HAR"]).read_bytes()
+    x, y, e, z, sha, val = sensors(raw_frames=True, raw=raw)
+    with zipfile.ZipFile(io.BytesIO(raw)) as f:
         ids = np.fromstring(
             f.read("UCI HAR Dataset/test/subject_test.txt").decode("ascii"), sep=" ", dtype=int
         )

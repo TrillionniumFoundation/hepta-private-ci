@@ -23,8 +23,9 @@ ARMS = ["hx", "attention", "lif", "write", "frozen", "hybrid", "lda", "tanh"]
 SEEDS = [11, 37, 83, 127, 211]
 
 
-def sensors(*, raw_frames=False):
-    raw = Path(os.environ["HAR"]).read_bytes()
+def sensors(*, raw_frames=False, raw=None):
+    if raw is None:
+        raw = Path(os.environ["HAR"]).read_bytes()
     key = hashlib.sha256(raw).hexdigest()
     if key != "2045e435c955214b38145fb5fa00776c72814f01b203fec405152dac7d5bfeb0":
         raise ValueError("expected the inner UCI HAR Dataset.zip")
