@@ -170,6 +170,11 @@ impl AgentdCellParameterReaderV1 {
     pub fn bundle(&self) -> &CellParameterBundleV1 {
         self.loaded.bundle()
     }
+    /// The original accepted receipt, retained independently of later CURRENT.
+    /// Borrowing it does not revalidate the owner or grant execution authority.
+    pub fn selection_receipt(&self) -> &CellParameterBundleReceiptV1 {
+        &self.selected.receipt
+    }
     pub fn scope(&self) -> &CellScopeV1 {
         &self.selected.scope
     }

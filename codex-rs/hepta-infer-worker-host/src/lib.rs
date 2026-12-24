@@ -20,6 +20,12 @@ pub mod runtime_codex_attempt;
 pub mod runtime_codex_quarantine;
 pub mod runtime_codex_thread_lifecycle;
 
+mod mem_direct_arithmetic_v1;
+mod mem_direct_parameter_v1;
+pub use mem_direct_parameter_v1::MemDirectCandidateEncoderV1;
+pub use mem_direct_parameter_v1::MemDirectParameterErrorV1;
+pub use mem_direct_parameter_v1::MemDirectParameterV1;
+
 mod sequence_reader_artifact_v1;
 pub use sequence_reader_artifact_v1::LoadedSequenceHeadV1;
 pub use sequence_reader_artifact_v1::SequenceArtifactErrorV1;

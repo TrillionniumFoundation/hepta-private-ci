@@ -12,6 +12,7 @@ use codex_hepta_infer_core::sequence_feature_v3::FeatureModalityV3;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 use serde::Deserialize;
+use serde::Serialize;
 
 use crate::model_worker::SequenceAttentionPolicyV3;
 use crate::model_worker::SequenceCellHeadV3;
@@ -136,6 +137,30 @@ impl LoadedSequenceHeadV1 {
         })
     }
 
+    /// Encode a numerical candidate from these exact selected parent bytes.
+    /// Only the bias value changes; JSON formatting may change. This neither
+    /// publishes an artifact nor authorizes adoption of the returned bytes.
+    pub(crate) fn with_bias_bytes(
+        &self,
+        parent_bytes: &[u8],
+        bias_q24: i64,
+    ) -> Result<Vec<u8>, SequenceArtifactErrorV1> {
+        Self::decode(parent_bytes, self.artifact_digest)?;
+        let mut document: HeadDocument = serde_json::from_slice(parent_bytes)
+            .map_err(|_| SequenceArtifactErrorV1::InvalidDocument)?;
+        document.bias_q24 = bias_q24;
+        let mut output = BoundedArtifactWriter::default();
+        if serde_json::to_writer(&mut output, &document).is_err() {
+            return Err(if output.limit_hit {
+                SequenceArtifactErrorV1::TooLarge
+            } else {
+                SequenceArtifactErrorV1::InvalidDocument
+            });
+        }
+        Self::decode(&output.bytes, Digest32::of_bytes(&output.bytes))?;
+        Ok(output.bytes)
+    }
+
     pub fn artifact_digest(&self) -> Digest32 {
         self.artifact_digest
     }
@@ -144,7 +169,31 @@ impl LoadedSequenceHeadV1 {
     }
 }
 
-#[derive(Deserialize)]
+#[derive(Default)]
+struct BoundedArtifactWriter {
+    bytes: Vec<u8>,
+    limit_hit: bool,
+}
+
+impl std::io::Write for BoundedArtifactWriter {
+    fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
+        if bytes.len() > (MAX_ARTIFACT_BYTES as usize).saturating_sub(self.bytes.len()) {
+            self.limit_hit = true;
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::InvalidData,
+                "candidate head exceeds its artifact limit",
+            ));
+        }
+        self.bytes.extend_from_slice(bytes);
+        Ok(bytes.len())
+    }
+
+    fn flush(&mut self) -> std::io::Result<()> {
+        Ok(())
+    }
+}
+
+#[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 struct HeadDocument {
     schema: String,
@@ -164,7 +213,7 @@ struct HeadDocument {
     bias_q24: i64,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
 enum Modality {
     Text,
@@ -174,7 +223,7 @@ enum Modality {
     Multimodal,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
 enum Attention {
     Causal,
