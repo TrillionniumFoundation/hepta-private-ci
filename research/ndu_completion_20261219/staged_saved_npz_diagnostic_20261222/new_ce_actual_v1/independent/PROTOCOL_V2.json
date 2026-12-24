@@ -1,0 +1,111 @@
+{
+  "schema": "hepta.saved-CE-independent-rational-check.protocol.v2",
+  "input_root": "/home/qian-qi/.cache/ndu-staged-accepted-npz-ce-diagnostic-result-282018167c22-v1/result_v1",
+  "manifest": {
+    "bytes": 2066,
+    "sha256": "a3efc9ba47fa97f0e6d9bd7c8ddcd878591e821ab7a300f3368b1279238fc1c9"
+  },
+  "trials": [
+    {
+      "seed": 7103,
+      "k": 4
+    },
+    {
+      "seed": 8207,
+      "k": 5
+    },
+    {
+      "seed": 9301,
+      "k": 4
+    }
+  ],
+  "files": [
+    {
+      "name": "7103_k4_NEW_MOMENTS.json",
+      "bytes": 173479,
+      "sha256": "7a971b527be04fecfffc95f53d455995659437c53b273f2e91b917103e11fe1e"
+    },
+    {
+      "name": "7103_k4_NEW_ROBUST.json",
+      "bytes": 308736,
+      "sha256": "9957fbeed93cf5b43b9fcbf026cc4e3093bb9577c6e5797301dc8458c7eeb7bf"
+    },
+    {
+      "name": "8207_k5_NEW_MOMENTS.json",
+      "bytes": 173455,
+      "sha256": "607cae91a29d2659d742d7640a3a29ad14f2d6a0ab77172b784cefb09eaa678d"
+    },
+    {
+      "name": "8207_k5_NEW_ROBUST.json",
+      "bytes": 308670,
+      "sha256": "3ff9787344530df8948effbc22676f8cf53222d559df78c1e04f7eac9f539676"
+    },
+    {
+      "name": "9301_k4_NEW_MOMENTS.json",
+      "bytes": 173455,
+      "sha256": "d8f253ada539f1d63db4d24d9e10ba6fa71e7c4678908e967ae762325e1c5aa1"
+    },
+    {
+      "name": "9301_k4_NEW_ROBUST.json",
+      "bytes": 308896,
+      "sha256": "0e05a59f88987258ef84a37ac1666fd4365037dd4d27431222ddf01e1b136a12"
+    },
+    {
+      "name": "7103_k4_NEW_CE_SUMMARY.json",
+      "bytes": 34921,
+      "sha256": "de4f91743956ee7d4ea76ca6d652ba0293af7cee458faa5fdfefde88055be3a8"
+    },
+    {
+      "name": "8207_k5_NEW_CE_SUMMARY.json",
+      "bytes": 38192,
+      "sha256": "a28dc19a6202d351addb0b2347840d1599b77eab644c62c8a1c60b5795e4d1b5"
+    },
+    {
+      "name": "9301_k4_NEW_CE_SUMMARY.json",
+      "bytes": 35357,
+      "sha256": "f604e451f6afd646b29447d73964b26615e5e159a84efc4ae3d7a5fddf7acdcf"
+    }
+  ],
+  "scope": [
+    "nine saved files only",
+    "512 paired moments per seed",
+    "512 exact vertex ratios per seed",
+    "three exact hard support vectors per seed",
+    "nominal moment sum/outward divide and stored CE interval subtraction",
+    "summary references and propagated fields",
+    "moment-order implied conditional CE signs where strictly separated"
+  ],
+  "caps": {
+    "files": 9,
+    "total_input_bytes": 1600000,
+    "rows_per_seed": 512,
+    "fraction_returns": 100000,
+    "checked_bigints": 1000000,
+    "integer_bits": 16384,
+    "wall_ms": 20000
+  },
+  "arithmetic": "V8 BigInt; mathematical integer strings parsed without Number; canonical reduced signed-hex fractions",
+  "prohibited_executions": {
+    "H_start": 0,
+    "models": 0,
+    "AD": 0,
+    "LP": 0,
+    "new_exp": 0,
+    "new_log": 0,
+    "NPZ_reads": 0
+  },
+  "omissions": [
+    "No replay of CE interval kernel",
+    "No re-evaluation of NPZ or provenance cheap row vectors",
+    "No re-derivation of conditional CE mean from full CE_ROWS",
+    "No claim that source/H success establishes global NDU or physical model improvement"
+  ],
+  "prior_authorization": "Root explicitly authorized saved-value integer/rational consistency checks only.",
+  "prior_attempt": {
+    "source_sha256": "5b80ecd9c3e93573ed9afeff885961f908dca02a9a1370ea63503b230dee7fa8",
+    "status": "incomplete",
+    "reason": "checked_bigints cap=1000000",
+    "known_attempted_checked_bigints": 1000001
+  },
+  "change": "For positive power-of-two denominator d and nonzero n, gcd(abs(n),d)=min(abs(n)&-abs(n),d). No cap increase or scientific changes."
+}
