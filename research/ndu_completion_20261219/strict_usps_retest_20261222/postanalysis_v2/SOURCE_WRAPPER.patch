@@ -1,0 +1,27 @@
+--- postanalysis_review_v1/post_saved.py
++++ postanalysis_revision_02/post_saved.py
+@@ -73,6 +73,8 @@
+          and same(receipt["files"], current_source) and receipt["all_content_and_blob_equal"] is True
+          and type(receipt["actual_ref"]["exit_code"]) is int and receipt["actual_ref"]["exit_code"] == 0
+          and receipt["actual_ref"]["observed_commit"] == publication, "actual_normal_ref_source_publication")
++    source_wrapper = dict(files=current_source, publication=publication,
++                          receipt={k: b["publication_receipt"][k] for k in ("bytes", "sha256")})
+     h = read_json(b["actual_H"])
+     need(h["state"] == "succeeded" and type(h["exit_code"]) is int and h["exit_code"] == 0
+          and h["host"] == "rog" and h["timed_out"] is False and h["cancelled"] is False
+@@ -116,13 +118,13 @@
+          and parent["timed_out"] is False and parent["output_complete"] is True and parent["first_error"] is None
+          and parent["errors"] == parent["io_errors"] == []
+          and same(parent["identity_before"], parent["identity_after"])
++         and same(parent["identity_before"]["source"], source_wrapper)
+-         and same(parent["identity_before"]["source"], current_source)
+          and parent["descendant_cleanup"]["complete"] is True
+          and parent["descendant_cleanup"]["final_waitid"] == "ECHILD"
+          and parent["descendant_cleanup"]["observed"] == [], "complete_saved_outer_owner")
+     need(driver["passed"] is True and driver["science_called"] is True and driver["first_error"] is None
+          and driver["errors"] == [] and same(driver["identity_before"], driver["identity_after"])
++         and same(driver["identity_before"]["source"], source_wrapper)
+-         and same(driver["identity_before"]["source"], current_source)
+          and driver["publication"] == publication, "complete_saved_child_driver")
+     need(science["passed"] is True and science["failure"] is None and science["work_plan_validated"] is True
+          and same(science["plan"], f["plan"]) and same(science["input_before"], science["input_after"])
