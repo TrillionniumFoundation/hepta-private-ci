@@ -1,0 +1,15 @@
+# CUDA 固定官方字节资格交付
+- 本目录四个有限 checker 模块已停写；生产 candidate_v2 两件保持不变，已发布父为 cbdb578a83a0f757b21da09a80b89c832fa64321。
+- 计划严格 72 cases / 288 checks，5 接受 / 67 拒绝；当前资格运行、mock、候选导入、下载、ABI/模型/云均为 0。
+- 实际 source metadata H 1a2a5ed7163-d253-17872：exit0、328/0 bytes、双 EOF、complete/durable/confirmed。只有 7 AST 和 124 个实际运行时文件的前后身份；完整原回包在 METADATA_ACTUAL.private.json（不必公开）。
+- metadata_v1/SOURCE_MANIFEST.json SHA 82de70c3c92baaf16daf3f84411d6f50d40dc3e527e72c515e6b2dd17395f959；实际解释器 /usr/bin/python3.14，3.14.4，7,477,160 B / 52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41。
+- 实际运行时文件合计 29,118,366 B（另有资格源码与未来 wheel），最大运行时单件 6,390,624 B；入口 32 MiB 单件身份门不需扩张。
+- 已知 a34 325 项归档与自有 candidate 不保存实际 wheel/member。仅据这两个已核范围声明缺少正例，未扫其它缓存。
+- 固定单次下载源码 acquire_official_wheel.py 为 118 行 / 5,375 B / 432521351c8dc7a6216f43535b27bd13281b1da9e2ee5f7d7ad020a1b7101eb6；请求 WHEEL_ACQUISITION_REQUEST.json 412 B / e2e1d0ff6aaa87e2c73e7fe210675ce29c1b6d0d1b3bc23e4e1d2df062326c9a。未经根授权未执行。
+- 正例需完整已固定 2,243,632 B 官方 wheel / 7f82250d…；资格核真实 704,288 B member / 96c42e41… 和 RECORD 原字节，ELF 仅解析。
+- 5 接受中只有官方包/ELF 字节是实际官方参照；路径/uid/mode/fd/maps均合成。实际 provider copy 未取到，identity=null，后继云仍必须全门核验。
+- QUALIFICATION_FREEZE.template 19,844 B / 727d3f270d9d248509e1cd1e3df3930e915284baae4e5d0b3f8255359733bc3e；source_publication=null、fixture gate=false 故不能直接执行。先根发布资格，再实际获取固定 wheel，最后只绑定这两个实际槽位并另存 QUALIFICATION_FREEZE.json。
+- 637 B QUALIFICATION_REQUEST.template 固定 60 s H / 45 s内部、256 MiB、CPU100、2 MiB输出和唯一key；直接单进程，不增加Owner封套。
+- 建议 Git 放已发布 provider_cuda_copy_v1/qualification_v1 下。A 284 行、B 377 行、C 135 行，DELIVERY_MANIFEST/HANDOFF 附C亦小于500；不要重复两件生产源码。
+- PROFILE_ROLE_PLAN.json 从实际父freeze与payload INPUTS重新数得：旧22source+30input+freeze+receipt=54，46capsule+8URL；新增helper后23source+30input+2=55，47capsule+8URL。需要 full_common.SOURCES 增一项、builder/bootstrap计数和新owned工作根；其余20source及30inputs不变。
+- 本轮只交完整profile的明确装配计划；未构建payload、没有传输模型权重、没有新的云生命周期操作。
