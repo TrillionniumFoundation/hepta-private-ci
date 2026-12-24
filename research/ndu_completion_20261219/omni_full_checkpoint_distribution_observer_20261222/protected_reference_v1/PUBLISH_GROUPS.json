@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.cuda.protected-reference.publication-groups.v1",
+  "source_only": true,
+  "no_git_execution_by_author": true,
+  "publication_unit": "source_v1; candidate_v1 full files are private review copies reconstructible from fixed parents and patches",
+  "groups": [
+    {
+      "id": 1,
+      "files": [
+        "provider_cuda_copy.py.patch",
+        "official_wheels.py.patch",
+        "loaded_closure.py.patch"
+      ],
+      "new_text_lines": 442
+    },
+    {
+      "id": 2,
+      "files": [
+        "SOURCE_MAP.json",
+        "RESOURCE_DELTA.json",
+        "BYTE_SOURCE_OBSERVATION.json",
+        "EVIDENCE_BINDINGS.json",
+        "PROTOCOL_ZH.md"
+      ],
+      "new_text_lines": 372
+    },
+    {
+      "id": 3,
+      "files": [
+        "ADMISSION_CASES.json",
+        "READBACK.json",
+        "PUBLISH_GROUPS.json",
+        "SOURCE_MANIFEST.json"
+      ],
+      "new_text_lines_upper_bound": 400
+    }
+  ],
+  "mandatory_before_use": "All three candidate outputs must match SOURCE_MAP full SHA and enter the next normal source freeze. Group order does not authorize execution.",
+  "semantic_source_delta": {
+    "added": 284,
+    "removed": 18,
+    "changed": 302
+  },
+  "old_production_source_files_modified": false
+}

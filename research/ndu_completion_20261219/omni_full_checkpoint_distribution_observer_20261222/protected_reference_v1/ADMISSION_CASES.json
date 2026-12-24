@@ -1,0 +1,219 @@
+{
+  "schema": "hepta.cuda.protected-reference.negative-case-plan.v1",
+  "status": "source_only_not_executed",
+  "planned_count": 30,
+  "fixture_rule": "Reuse the prior fixed official-wheel fixture and isolated filesystem/mock cases. The production SHA/UID/path gates are never disabled. Deeper malformed-ZIP branch fixtures, if constructed, must be explicitly separate from the production full-SHA admission result.",
+  "old_78_result_applies_to_new_source": false,
+  "cases": [
+    {
+      "id": "P01",
+      "name": "same_sha_tail_and_distinct_created_inode",
+      "input": "完整固定 wheel/RECORD；新 owned 链全合格，旧 installed known/stat 不变，provider bytes/maps 匹配。",
+      "expected": "新 provenance + 双 inode + 原所有 provider 门通过；未实际运行。",
+      "actual": null
+    },
+    {
+      "id": "P02",
+      "name": "cached_reference_reused",
+      "input": "第二次 record 同 key；后续 observe/close 复用同一 reference。",
+      "expected": "不再 mkdir/write/decompress；不可变 provider row 相等；实际读取与账本仍增加。",
+      "actual": null
+    },
+    {
+      "id": "N01",
+      "name": "wrong_wheel_receipt",
+      "input": "name/version/URL/filename/size/SHA 任一不等。",
+      "expected": "reference_fixed_wheel_receipt 或原 fixed_whole_official_wheel；不建 reference。",
+      "actual": null
+    },
+    {
+      "id": "N02",
+      "name": "truncated_or_suffix_tail",
+      "input": "tail 不是完整 2,243,632 B。",
+      "expected": "reference_complete_tail；无 fallback/window 再下载。",
+      "actual": null
+    },
+    {
+      "id": "N03",
+      "name": "whole_wheel_byte_mutation",
+      "input": "同长度任一字节变化。",
+      "expected": "reference_same_complete_wheel_sha；不能把后续 parser 门误称已分别运行。",
+      "actual": null
+    },
+    {
+      "id": "N04",
+      "name": "wrong_record_member",
+      "input": "RECORD 不是 99 项、目标 hash/size 不等或 self 非空。",
+      "expected": "reference_fixed_record/unique_fixed_official_record_member。",
+      "actual": null
+    },
+    {
+      "id": "N05",
+      "name": "zip64_descriptor_or_encryption",
+      "input": "源码窄格式要求经典 20/flags0/method8；ZIP64、bit3 descriptor、加密均拒。",
+      "expected": "独立 parser 分支的结构覆盖须用明确隔离的 fixture；实际固定 SHA 不可能接受被改 archive。",
+      "actual": null
+    },
+    {
+      "id": "N06",
+      "name": "duplicate_or_link_or_directory",
+      "input": "CD 重名、非 regular、路径 ../ 或反斜杠，或 local/CD 对不上。",
+      "expected": "reference_regular_classic_member/reference_unique_record_path/reference_matching_local_header。",
+      "actual": null
+    },
+    {
+      "id": "N07",
+      "name": "overlap_or_hidden_trailing_region",
+      "input": "99 local spans 不从 0 连续到 CD 或 CD/EOCD 不闭合。",
+      "expected": "reference_complete_nonoverlapping_archive/reference_classic_zip_eocd。",
+      "actual": null
+    },
+    {
+      "id": "N08",
+      "name": "deflate_extra_short_or_crc_sha_mismatch",
+      "input": "截短、额外 deflate 流、超过 704,288 B、CRC/SHA 不符。",
+      "expected": "reference_one_complete_bounded_deflate/reference_member_crc_sha；记录 requested/returned。",
+      "actual": null
+    },
+    {
+      "id": "N09",
+      "name": "record_budget_near_limit",
+      "input": "records + reserved reference 超 32 MiB；或后续其它 wheel/jieba 使合计超额。",
+      "expected": "原共同 retained 上限拒绝；不提高 cap，也不把 reservation 写成实际 bytes。",
+      "actual": null
+    },
+    {
+      "id": "N10",
+      "name": "noncanonical_output",
+      "input": "相对路径、//、..、超原最终 16 层深度。",
+      "expected": "reference_output_path/exact_protected_reference_path/path_depth。",
+      "actual": null
+    },
+    {
+      "id": "N11",
+      "name": "missing_output_ancestor",
+      "input": "既有 owner output 祖先不存在。",
+      "expected": "正常 open 失败；不自动造祖先、不换 /root 或 /tmp。",
+      "actual": null
+    },
+    {
+      "id": "N12",
+      "name": "ancestor_symlink",
+      "input": "输出或 provider 祖先为符号链接。",
+      "expected": "原 O_DIRECTORY|O_NOFOLLOW 失败；观察原错误，不绕过。",
+      "actual": null
+    },
+    {
+      "id": "N13",
+      "name": "ancestor_nonroot_or_writable",
+      "input": "任何既有/新祖先 uid 非 0 或 mode 含 0022。",
+      "expected": "原 root_owned_nonwritable_directory，先保存实际 stat；不 chmod。",
+      "actual": null
+    },
+    {
+      "id": "N14",
+      "name": "already_existing_reference_directory",
+      "input": "固定 reference 子目录已存在。",
+      "expected": "mkdir create-only 失败；不 adopt、覆盖、resume 或换名字。",
+      "actual": null
+    },
+    {
+      "id": "N15",
+      "name": "file_exclusive_creation",
+      "input": "同名文件/链接竞争，或文件不为 root regular single-link。",
+      "expected": "O_EXCL|O_NOFOLLOW / reference_created_file_admission。",
+      "actual": null
+    },
+    {
+      "id": "N16",
+      "name": "short_or_zero_write",
+      "input": "write 返回短量/零，或次数到 1024 未完成。",
+      "expected": "短写按实际累计；零进展/不完整明确失败，保留部分文件。",
+      "actual": null
+    },
+    {
+      "id": "N17",
+      "name": "fsync_failure",
+      "input": "file/newdir/owner output 之一 fsync 失败。",
+      "expected": "原主错保留，继续 close 每个已获得 descriptor，cleanup 单列。",
+      "actual": null
+    },
+    {
+      "id": "N18",
+      "name": "creation_path_or_parent_changed",
+      "input": "写后 file path 与 fd 不同，或父路径 inode/uid/mode 变化。",
+      "expected": "reference_created_path_matches_fd/reference_creation_directory_changed。",
+      "actual": null
+    },
+    {
+      "id": "N19",
+      "name": "read_overrun_or_deadline",
+      "input": "strict read 返回第 704,289 B、未 EOF 或返回后 deadline 到期。",
+      "expected": "已返回 bytes 先记；原 extent/EOF/deadline 门拒，不能把超限块记零。",
+      "actual": null
+    },
+    {
+      "id": "N20",
+      "name": "primary_plus_close_failure",
+      "input": "已有解析/write/read 错误，随后一个或多个 close 也失败。",
+      "expected": "保留主异常；close_errors/cleanup_errors 单列并 add_note，已知 returned bytes 不丢。",
+      "actual": null
+    },
+    {
+      "id": "N21",
+      "name": "close_only_failure",
+      "input": "其它步骤完成但 close 失败。",
+      "expected": "不得返回成功；原错误升级为 descriptor_close_failed。",
+      "actual": null
+    },
+    {
+      "id": "N22",
+      "name": "installed_known_missing_or_changed",
+      "input": "旧 owner/identity/stat 缺失，旧 full identity 与 known 不等，或 installed 不再单链接 root regular。",
+      "expected": "原 already_registered_official_reference/reference_stat_matches_registered_closure/file 门；不拿新 inode 代填。",
+      "actual": null
+    },
+    {
+      "id": "N23",
+      "name": "protected_provenance_or_root_changed",
+      "input": "cache 的 schema/wheel/member/root 与现 owner 的 output 不同。",
+      "expected": "protected_reference_provenance/reference_owned_official_output_root。",
+      "actual": null
+    },
+    {
+      "id": "N24",
+      "name": "protected_readback_changed",
+      "input": "内容相同但 inode/父路径身份改变，或内容改变。",
+      "expected": "protected_reference_inode_parents_unchanged 或原 fixed_official_member_bytes。",
+      "actual": null
+    },
+    {
+      "id": "N25",
+      "name": "installed_and_protected_same_inode",
+      "input": "宣称两路径使用同一 inode，或重新 hardlink。",
+      "expected": "reference_distinct_from_installed_inode / single-link 门拒。",
+      "actual": null
+    },
+    {
+      "id": "N26",
+      "name": "provider_bad_after_reference",
+      "input": "provider 祖先权限、file、SHA、ELF、映射 dev/inode/权限不合格。",
+      "expected": "原 read_fixed/elf/mappings 完整保留；reference 成功不等于 provider 成功。",
+      "actual": null
+    },
+    {
+      "id": "N27",
+      "name": "final_installed_changed",
+      "input": "观察后 installed 任一 known 文件变化。",
+      "expected": "原 LoadedClosure.close 的 identity/stat 全复核失败；未删任何 known 项。",
+      "actual": null
+    },
+    {
+      "id": "N28",
+      "name": "journal_or_response_close_failure",
+      "input": "reference 后日志或外层 response.close 失败。",
+      "expected": "失败日志/cleanup 不覆盖已有主错；无主错时 cleanup 仍使任务失败。",
+      "actual": null
+    }
+  ]
+}
