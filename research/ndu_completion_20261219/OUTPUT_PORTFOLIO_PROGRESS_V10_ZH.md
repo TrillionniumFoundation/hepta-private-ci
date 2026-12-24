@@ -14,9 +14,11 @@ H_0^\theta=E_\theta(x;M_{in},M_{req},q,B_0),\qquad
 Y_t=G(H_T)+\int_t^T g(H_s,Y_s,Z_s,a_s)ds-\int_t^T Z_s\,dW_s,
 \]
 \[
-\max_{\theta,\phi}\mathbb E_{x\sim\mathcal D}
-[Y_0^{\theta,\pi_\phi}(H_0^\theta(x))].
+\max_{\theta,\phi}\mathcal A_{\mathcal D}
+\bigl(x\mapsto Y_0^{\theta,\pi_\phi}(H_0^\theta(x))\bigr).
 \]
+这里 \(\mathcal A_{\mathcal D}\) 是输入揭示前的根评价算子。风险中性外层才取 \(\mathbb E_xY_0(x)\)；本轮固定 entropic 根取 \(-\frac15\log\mathbb E_x e^{-5Y_0(x)}\)，与联合 moment 定义一致。训练损失、参考导数、Armijo和终端报告须使用同一根目标。[根聚合合同](ROOT_AGGREGATION_CONTRACT_ZH.md)
+
 初态还须保留公开历史、完成义务、剩余资源、偏好及模型版本。推理固定参数后求合法反馈控制；训练改变 encoder、生成转移与控制网络。一般递归 NDU、原仿射 NDU 和固定风险参数的 entropic 子族分别管理。[连续条件模型与独立审阅](continuous_output_portfolio_20261222/v1/)
 
 有限联合核、充分状态、可拼接政策和完整菜单下，可以讨论 Bellman 全局最优。共享参数网络的可实现性、连续模型适定性、真实后端误差和训练的非凸性仍有各自的条件，不能由一次有限控制验证一并消去。
