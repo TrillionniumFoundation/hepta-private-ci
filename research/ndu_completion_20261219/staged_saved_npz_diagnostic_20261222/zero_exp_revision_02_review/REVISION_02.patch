@@ -1,0 +1,140 @@
+--- a/run_cheap.py
++++ b/run_cheap.py
+@@ -10,8 +10,8 @@
+ import sys
+ import time
+ 
+-ROOT=Path("/home/qian-qi/.cache/ndu-staged-accepted-npz-cheap-diagnostic-source-282018167c22-v1/core_review_v1")
+-OWNED=Path("/home/qian-qi/.cache/ndu-staged-accepted-npz-cheap-diagnostic-result-282018167c22-v1")
++ROOT=Path("/home/qian-qi/.cache/ndu-staged-accepted-npz-cheap-diagnostic-source-282018167c22-v1/revision_02")
++OWNED=Path("/home/qian-qi/.cache/ndu-staged-accepted-npz-cheap-diagnostic-result-282018167c22-v2")
+ OUTPUT,CACHE=OWNED/"result_v1",OWNED/"cache_v1"
+ READ_BYTES=512<<20
+ READ_FILES=640
+@@ -21,7 +21,8 @@
+ WALL,CPU=time.perf_counter_ns(),time.process_time_ns()
+ PHASE={"deadline_ns":160000000000}
+ STARTUP={"attempts":0,"returned":0,"bytes_read":0,"events":[],"cleanup_failures":[]}
+-SPECIAL={"maps_read_attempts":0,"maps_bytes_returned":0,"cleanup_failures":[]}
++SPECIAL={"maps_read_attempts":0,"maps_read_calls":0,"maps_bytes_requested":0,"maps_bytes_returned":0,
++         "maps_events":[],"cleanup_failures":[]}
+ 
+ 
+ def need(ok,name):
+@@ -148,16 +149,32 @@
+     need(SPECIAL["maps_read_attempts"]<=2 and STARTUP["bytes_read"]+
+          (0 if reads is None else reads.actual["input_bytes_read"])+SPECIAL["maps_bytes_returned"]+(1<<20)+1
+          <=READ_BYTES,"maps_read_reserved_in_aggregate_bytes")
++    event=dict(bytes_requested=0,bytes_returned=0,read_calls=0,eof_checked=False,complete=False)
++    SPECIAL["maps_events"].append(event)
+     try:
+         stream=open("/proc/self/maps","rb",buffering=0)
+-        raw=stream.read((1<<20)+1);SPECIAL["maps_bytes_returned"]+=len(raw)
+-        need(len(raw)<=1<<20 and raw.endswith(b"\n"),"bounded_complete_runtime_maps")
+-    except BaseException as error:primary=error;raise
++        pieces=[]
++        while True:
++            check()
++            request=min(1<<12,(1<<20)+1-event["bytes_requested"])
++            need(request>0,"runtime_maps_request_budget_without_EOF")
++            event["read_calls"]+=1;SPECIAL["maps_read_calls"]+=1
++            event["bytes_requested"]+=request;SPECIAL["maps_bytes_requested"]+=request
++            block=stream.read(request)
++            event["bytes_returned"]+=len(block);SPECIAL["maps_bytes_returned"]+=len(block)
++            need(len(block)<=request and event["bytes_returned"]<=1<<20,"runtime_maps_actual_returned_extent")
++            if not block:
++                event["eof_checked"]=True;break
++            pieces.append(block)
++        raw=b"".join(pieces)
++        need(raw.endswith(b"\n"),"complete_runtime_maps_last_line")
++    except BaseException as error:
++        primary=error;event["failure"]=failure(error);raise
+     finally:
+         if stream is not None:
+             try:stream.close()
+             except BaseException as error:
+-                SPECIAL["cleanup_failures"].append(failure(error))
++                SPECIAL["cleanup_failures"].append(failure(error));event["cleanup_failure"]=failure(error)
+                 if primary is not None:primary.add_note(str(SPECIAL["cleanup_failures"][-1]))
+                 else:raise
+     mapped=set()
+@@ -168,6 +185,7 @@
+             name=str(Path(fields[5]).resolve(strict=True))
+             need(name in runtime["files"],"mapped_file_in_frozen_stdlib_runtime")
+             mapped.add(name)
++    event["complete"]=True
+     return dict(files=pins,module_files=modules,mapped_files=sorted(mapped))
+ 
+ 
+@@ -227,7 +245,9 @@
+         runtime_after is not None and runtime_after["files"]==runtime_before["files"],
+         startup_IO=STARTUP,special_IO=SPECIAL,read_IO_before_final_artifacts=reads.report(),
+         output_IO_before_final_artifacts=outputs.report(),wall_before_final_artifacts_ns=time.perf_counter_ns()-WALL,
+-        cpu_before_final_artifacts_ns=time.process_time_ns()-CPU,peak_RSS_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
++        cpu_before_final_artifacts_ns=time.process_time_ns()-CPU,
++        timing_scope="Script ledger start after stdlib imports; whole-request timing belongs to the Root H receipt.",
++        peak_RSS_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+         final_acceptance_requires_actual_H_exit_zero=True,original_trace_restored=False,
+         original_history_gate_released=False,new_model_calls=0,new_exp_log_calls=0,new_reverse_API_calls=0,new_LP_solves=0)
+     finish("save_result",lambda:outputs.save("RESULT.json",result))
+@@ -249,6 +269,7 @@
+         raw_bytes_returned=STARTUP["bytes_read"]+reads.actual["input_bytes_read"]+SPECIAL["maps_bytes_returned"],
+         NPY_bytes_returned=reads.actual["NPY_uncompressed_bytes_read"],output_bytes_returned=outputs.bytes_returned,
+         wall_ns=time.perf_counter_ns()-WALL,cpu_ns=time.process_time_ns()-CPU,
++        timing_scope="Script ledger start through stdout construction; Root H has whole-request timing.",
+         first_failure=None if first is None else failure(first))
+     print(json.dumps(stdout,sort_keys=True,separators=(",",":"),allow_nan=False),flush=True)
+     check()
+--- a/RESOURCE_PLAN.json
++++ b/RESOURCE_PLAN.json
+@@ -1,1 +1,1 @@
+-{"schema":"hepta.staged-three-NPZ.new-work-budget.v1","process":{"wall_seconds":180,"cpu_quota_percent":100,"memory_max_bytes":536870912,"cooperative_work_seconds":160,"cooperative_final_seconds":175},"IO":{"ordinary_read_attempts_combined":640,"ordinary_bytes_plus_maps_bytes_combined":536870912,"startup_attempts":256,"startup_bytes":67108864,"runtime_files":158,"runtime_full_passes":2,"runtime_bytes_one_pass":30395828,"source_payload_file_cap":32,"source_individual_bytes_cap":1048576,"original_input_files":63,"original_full_passes":2,"original_raw_bytes_one_pass":101247803,"NPZ_archives":51,"selected_NPY_members":1251,"selected_NPY_bytes_cap":100663296,"selected_payload_bytes_known":84813312,"NPY_max_header_plus_prefix_bytes":2060,"selected_NPY_declared_worst_bytes":87390372,"proc_maps_reads":2,"proc_maps_requested_bytes_each":1048577,"output_bytes":33554432,"output_file_bytes":16777216,"output_line_bytes":65536,"start_free_bytes":268435456,"keep_free_bytes":134217728},"exact_arithmetic":{"registered_Fraction_return_cap":20000000,"Fraction_bit_cap":16384,"successful_four_float_expectation_per_endpoint":3848,"successful_MAC_Fraction_per_endpoint":1,"endpoint_count":3072,"successful_row_fold_calls":17,"row_count":1536,"successful_fold_initialization_calls":33,"successful_fold_finalization_calls":96,"derived_success_path_registered_calls":11850369,"legacy_cost_constructor_complete":3072,"legacy_cost_constructor_upper_bound_attempted":3072,"legacy_cost_fraction_bits_bound":170,"legacy_import_Fraction_constants":1},"registered_integer_work":{"payload_bindings":3072,"law_integer_products":1443840,"full_law_MAC_products":983040,"cost_prefix_records":15360},"new_computation":{"exact_cheap_and_qplus_reduction":true,"exp_log":false,"model":false,"reverse":false,"LP":false,"F64_probability_law_recompile":false},"limits_scope":"Explicit returned Fraction calls and selected registered products; other integer comparisons, byte codecs, hashing and JSON work are included in actual whole-process CPU/wall, not mislabeled as zero.","failure":"Keep partial output and first failure/cleanup; no overwrite/replay. A cap failure is unresolved, not all-rejected or verified-equal."}
++{"schema":"hepta.staged-three-NPZ.new-work-budget.v1","process":{"wall_seconds":180,"cpu_quota_percent":100,"memory_max_bytes":536870912,"cooperative_work_seconds":160,"cooperative_final_seconds":175},"IO":{"ordinary_read_attempts_combined":640,"ordinary_bytes_plus_maps_bytes_combined":536870912,"startup_attempts":256,"startup_bytes":67108864,"runtime_files":158,"runtime_full_passes":2,"runtime_bytes_one_pass":30395828,"source_payload_file_cap":32,"source_individual_bytes_cap":1048576,"original_input_files":63,"original_full_passes":2,"original_raw_bytes_one_pass":101247803,"NPZ_archives":51,"selected_NPY_members":1251,"selected_NPY_bytes_cap":100663296,"selected_payload_bytes_known":84813312,"NPY_max_header_plus_prefix_bytes":2060,"selected_NPY_declared_worst_bytes":87390372,"proc_maps_reads":2,"output_bytes":33554432,"output_file_bytes":16777216,"output_line_bytes":65536,"start_free_bytes":268435456,"keep_free_bytes":134217728,"proc_maps_cumulative_requested_bytes_each":1048577,"proc_maps_cumulative_returned_bytes_each":1048577,"proc_maps_actual_data_bytes_each":1048576,"proc_maps_single_request_bytes_cap":4096,"proc_maps_chunk_calls_each_cap_from_requested_budget":257,"proc_maps_complete_EOF_required":true},"exact_arithmetic":{"registered_Fraction_return_cap":20000000,"Fraction_bit_cap":16384,"successful_four_float_expectation_per_endpoint":3848,"successful_MAC_Fraction_per_endpoint":1,"endpoint_count":3072,"successful_row_fold_calls":17,"row_count":1536,"successful_fold_initialization_calls":33,"successful_fold_finalization_calls":96,"derived_success_path_registered_calls":11850369,"legacy_cost_constructor_complete":3072,"legacy_cost_constructor_upper_bound_attempted":3072,"legacy_cost_fraction_bits_bound":170,"legacy_import_Fraction_constants":1},"registered_integer_work":{"payload_bindings":3072,"law_integer_products":1443840,"full_law_MAC_products":983040,"cost_prefix_records":15360},"new_computation":{"exact_cheap_and_qplus_reduction":true,"exp_log":false,"model":false,"reverse":false,"LP":false,"F64_probability_law_recompile":false},"limits_scope":"Explicit returned Fraction calls and selected registered products; other integer comparisons, byte codecs, hashing and JSON work are included in actual whole-process CPU/wall, not mislabeled as zero.","failure":"Keep partial output and first failure/cleanup; no overwrite/replay. A cap failure is unresolved, not all-rejected or verified-equal.","timing_scope":"Script ledger starts after standard-library imports; whole-request H timing is separate."}
+--- a/REQUEST_TEMPLATE.json
++++ b/REQUEST_TEMPLATE.json
+@@ -1,1 +1,1 @@
+-{"schema":"hepta.staged-three-NPZ.root-dispatch-template.v1","executed":false,"dispatch_authority":"Root only after source review/publication","request":{"host":"rog","executable":"/usr/bin/python3.14","args":["-I","-S","-B","-X","pycache_prefix=/home/qian-qi/.cache/ndu-staged-accepted-npz-cheap-diagnostic-result-282018167c22-v1/cache_v1","/home/qian-qi/.cache/ndu-staged-accepted-npz-cheap-diagnostic-source-282018167c22-v1/core_review_v1/run_cheap.py","--manifest-sha256","FILL_ACTUAL_SOURCE_MANIFEST_SHA256"],"cwd":"/home/qian-qi/.cache","timeout_seconds":180,"cpu_quota_percent":100,"memory_max_bytes":536870912,"idempotency_key":"ndu-staged-accepted-npz-cheap-diagnostic-282018167c22-v1"},"result_root":"/home/qian-qi/.cache/ndu-staged-accepted-npz-cheap-diagnostic-result-282018167c22-v1/result_v1","creation":"Entry creates its whole new owned root/cache/result exactly once; the root must not precreate the owned root or replay an uncertain run.","requires":{"source_normal_ref_full_byte_verification":true,"all_63_exact_originals_readable":true},"does_not_authorize_baseline_history_science":true,"new_CE_stage_enabled":false}
++{"schema":"hepta.staged-three-NPZ.root-dispatch-template.v1","executed":false,"dispatch_authority":"Root only after source review/publication","request":{"host":"rog","executable":"/usr/bin/python3.14","args":["-I","-S","-B","-X","pycache_prefix=/home/qian-qi/.cache/ndu-staged-accepted-npz-cheap-diagnostic-result-282018167c22-v2/cache_v1","/home/qian-qi/.cache/ndu-staged-accepted-npz-cheap-diagnostic-source-282018167c22-v1/revision_02/run_cheap.py","--manifest-sha256","FILL_ACTUAL_SOURCE_MANIFEST_SHA256"],"cwd":"/home/qian-qi/.cache","timeout_seconds":180,"cpu_quota_percent":100,"memory_max_bytes":536870912,"idempotency_key":"ndu-staged-accepted-npz-cheap-diagnostic-282018167c22-v2"},"result_root":"/home/qian-qi/.cache/ndu-staged-accepted-npz-cheap-diagnostic-result-282018167c22-v2/result_v1","creation":"Entry creates its whole new owned root/cache/result exactly once; the root must not precreate the owned root or replay an uncertain run.","requires":{"source_normal_ref_full_byte_verification":true,"all_63_exact_originals_readable":true},"does_not_authorize_baseline_history_science":true,"new_CE_stage_enabled":false}
+--- a/PROTOCOL_ZH.md
++++ b/PROTOCOL_ZH.md
+@@ -35,6 +35,7 @@
+ 
+ 五个原数值/字节模块保持逐字不变，来源见 SOURCE_BINDINGS.json。baseline_io 使用已修复的 core_revision_02 版本，字节与 NPY 读取在消费前预留，实际返回和关闭错误保留。
+ 只有 math、rows、study、IO 四个小模块和一个单进程入口是新实现；没有新 owner、子进程、GPU/provider、旧 main 或 HIA 接线。
++revision_02 保留 v1，唯一执行语义修订是 /proc/self/maps 从单次 raw read 改为有界循环到明确 EOF；短读或末尾换行不能代替 EOF。计时范围另明确为 stdlib 导入之后的脚本账本区间，完整请求时长由 Root 的实际 H 提供。
+ 入口首先完整读 SOURCE_MANIFEST 全闭包和已核的 158 件标准库/解释器文件；按被核字节 compile/exec 载入模块，不再从 helper 路径重新隐式装载。
+ 末尾再核完整源、158 runtime、当前加载模块和文件映射均在已固定闭包内。原 Torch/libc10 与科学 runtime 的恢复 profile 不属于本标准库诊断，也不会被旁路修改。
+ 解释器固定 /usr/bin/python3.14、版本 3.14.4，-I -S -B -X 新 cache，禁止 -O。新 owned 根必须事先不存在，入口一次创建；Root 不能向已有未知作业换 key 重放。
+@@ -42,12 +43,12 @@
+ ## 5. 冻结资源与完整成本
+ 
+ 请求固定 180s、512MiB、CPU100；工作 cooperative 截止 160s，收尾截止 175s；打印和 flush stdout 后再次检查。该上限不是预计耗时或提速承诺。
+-全入口显式普通完整读最多 640 次，含 bootstrap、原输入、runtime、源末读和新输出反读；两个 /proc/self/maps 读另列且每次请求最多 1MiB+1。所有这些返回字节合计最多 512MiB。
++全入口显式普通完整读最多 640 次，含 bootstrap、原输入、runtime、源末读和新输出反读；两个 /proc/self/maps 完整观测另列；各自在累计请求和返回都不超过原 1MiB+1 的额度内按最多 4KiB 小块循环，必须取得明确 EOF，并逐次登记请求、返回和 chunk 调用数。所有这些返回字节合计最多 512MiB。
+ bootstrap 最多 256 次、64MiB；后续 Reads 从全局额度扣除已发生 bootstrap 和预留 maps 额度。解压独立上限 96MiB，51 次 NPZ 打开、1251 个选择成员。
+ 选择 payload 共 84813312 B，保守加每成员 2060B header/prefix 后 87390372 B，小于 96MiB。该值由固定 shape 推导，不是本次实际解压记录。
+ 每个四分数端点需要 3848 次显式 Fraction 返回，MAC 一次；3072 端点共 11824128 次。1536 行 Fold 各 17 次、三组初始化共 33 次、三组收尾共 96 次，正常完整路径共 11850369 次。
+ 原 from_tables 每行另外两个固定 Fraction 构造，完整 3072 次，数值域给出不超过 170 位；exact_cost 的导入常量另一次。未完成 legacy 调用只能给两次乘尝试数的上界，不能猜已执行构造数。
+-新 Arithmetic 上限为 20000000 次显式返回调用，每个返回都核 16384 位上限。此计数不是所有 CPython 内部分配、整数比较、哈希、ZIP/JSON 操作或物理 MAC；全进程实际 CPU/wall 覆盖这些工作。
++新 Arithmetic 上限为 20000000 次显式返回调用，每个返回都核 16384 位上限。此计数不是所有 CPython 内部分配、整数比较、哈希、ZIP/JSON 操作或物理 MAC；从脚本账本起点计量的 CPU/wall 覆盖这些显式工作，Root H 另给完整请求时长。
+ 新保存 payload 核 3072 次，原整数律乘法 1443840 次，完整叶 MAC 乘法 983040 次；十 prefix ×1536 行全部保留。
+ 新输出最多 32MiB、单文件 16MiB、单行 64KiB；开始剩余空间至少 256MiB，运行保留至少 128MiB。逐卷 fsync，关闭后完整反读，最后按显式名称集合检查 12 件闭合输出。
+ RESULT 中的成本明确截止于最终 RESULT/MANIFEST 写入之前；最终 stdout 另列收尾后的真实读写/CPU/wall。任何晚失败仍以实际 H 非零为准，不凭较早 RESULT 字段宣布完成。
+@@ -57,6 +58,6 @@
+ 本次 new_exp_log_enabled 固定 false，没有可执行 CE 入口，不借用原 CE 结论充当新计算。
+ 若 Root 后续需要 CE 保存值诊断，必须单独冻结并授权一个新阶段。该阶段只能消费同一原奖励与四 limb 数字，使用原 gamma=5、160 位向外舍入原语，逐输入 fresh cache、baseline→candidate 原顺序。
+ 每行分别做原 interval_score 和 actual_moment，保留所有配对 CE 区间、两个原 CE 负项，再按原 512 行次序加 moment、over(512)、根 ce 和差区间；不能用均值 conditional CE 替换 root CE。
+-原 interval_score/actual_moment 都会调用 ce：每组三组加起来正常固定 6150 次 ce；reward exp 的实际 key 并集必须逐 pair 计，先按最坏 1536×640=983040 个 key 预留，不凭历史较小计数冒充已知本次计数。
++原 interval_score/actual_moment 都会调用 ce：三组合计正常固定 6150 次 ce；reward exp 的实际 key 并集必须逐 pair 计，先按最坏 1536×640=983040 个 key 预留，不凭历史较小计数冒充已知本次计数。
+ 新阶段仍须自己的逐 primitive interval/整数位数和资源上限；当前文件只固定必要算法次序与计数范围，没有派发该阶段、没有替其填写实际费用或通过状态。
+ 即使后继 CE 数值完全相等，缺失旧 TRACE/CE_TRACE 的原字节、Dense 观察、时间与完整运行证据仍不能恢复。
+--- a/PUBLISH_GROUPS.json
++++ b/PUBLISH_GROUPS.json
+@@ -1,1 +1,1 @@
+-{"schema":"hepta.new-NPZ-diagnostic.publication-groups.v1","source_root":"/home/qian-qi/.cache/ndu-staged-accepted-npz-cheap-diagnostic-source-282018167c22-v1/core_review_v1","suggested_prefix":"research/ndu_completion_20261219/staged_saved_npz_diagnostic_20261222/zero_exp_v1/","groups":[{"index":1,"files":["PROTOCOL_ZH.md","SOURCE_BINDINGS.json","INPUTS.json","RESOURCE_PLAN.json","REQUEST_TEMPLATE.json","source/npz_cheap_math.py","source/npz_cheap_rows.py","source/npz_cheap_study.py"],"added_lines":412},{"index":2,"files":["source/npz_cheap_io.py","run_cheap.py"],"added_lines":389},{"index":3,"files":["source/exact_cost.py","source/hard_mac_actual.py","source/staged_payload_saved.py","source/bounded_npz.py"],"added_lines":409},{"index":4,"files":["source/baseline_io.py","RUNTIME_BINDINGS.json","PUBLISH_GROUPS.json","SOURCE_MANIFEST.json"],"added_lines":281}],"all_files":18,"requires_actual_git_numstat_below_500":true,"Git_executed":false}
++{"schema":"hepta.new-NPZ-diagnostic.publication-groups.v1","source_root":"/home/qian-qi/.cache/ndu-staged-accepted-npz-cheap-diagnostic-source-282018167c22-v1/revision_02","suggested_prefix":"research/ndu_completion_20261219/staged_saved_npz_diagnostic_20261222/zero_exp_revision_02/","groups":[{"index":1,"files":["PROTOCOL_ZH.md","SOURCE_BINDINGS.json","INPUTS.json","RESOURCE_PLAN.json","REQUEST_TEMPLATE.json","source/npz_cheap_math.py","source/npz_cheap_rows.py","source/npz_cheap_study.py"],"added_lines":413},{"index":2,"files":["source/npz_cheap_io.py","run_cheap.py"],"added_lines":410},{"index":3,"files":["source/exact_cost.py","source/hard_mac_actual.py","source/staged_payload_saved.py","source/bounded_npz.py"],"added_lines":409},{"index":4,"files":["source/baseline_io.py","RUNTIME_BINDINGS.json","PUBLISH_GROUPS.json","SOURCE_MANIFEST.json"],"added_lines":281}],"all_files":18,"requires_actual_git_numstat_below_500":true,"Git_executed":false}
+--- a/SOURCE_MANIFEST.json
++++ b/SOURCE_MANIFEST.json
+@@ -1,1 +1,1 @@
+-{"schema":"hepta.staged-three-NPZ.diagnostic-source.v1","source_root":"/home/qian-qi/.cache/ndu-staged-accepted-npz-cheap-diagnostic-source-282018167c22-v1/core_review_v1","files":{"source/npz_cheap_math.py":{"bytes":7865,"sha256":"1cbe0a39b6dd142939cac9a448cebf2740b64b276571a9211a9fec34c313c517"},"source/npz_cheap_rows.py":{"bytes":4982,"sha256":"f45b2e22bd9bfeeab107121cb3dd1a440b3e245befb1e48d6304598091536de5"},"source/npz_cheap_study.py":{"bytes":6706,"sha256":"7034285cba3365127a8fea204c6332df8b0d0dbe5bf042e95eeca94d919bc886"},"source/npz_cheap_io.py":{"bytes":5934,"sha256":"c6af49ae1a251d59593f590ec32daec8f8540e44c969f5e92c101897f92c5ef9"},"source/exact_cost.py":{"bytes":7310,"sha256":"bbb9b6feef9b224bcd9c6f946948c1685a84e24f746db200d7cb292640a90fb6"},"source/bounded_npz.py":{"bytes":6799,"sha256":"aa910b647e92ea4e118f1b19801d173e9add20d6fac8e99fd4c57a0c2f3910d0"},"source/hard_mac_actual.py":{"bytes":3328,"sha256":"f3734330b622a7f42c673da296627e41369c0ea35f09e9d38ca8e4ab18d54359"},"source/staged_payload_saved.py":{"bytes":1995,"sha256":"de6657d7973c34ffd4acfe0549efb4a1935181efad885a58e06957f0dd9afad4"},"source/baseline_io.py":{"bytes":14473,"sha256":"ce3d5b6a7ce49726600bd8da0f0a50eafc764e1b656d29e219bb8d785ebb59f3"},"RUNTIME_BINDINGS.json":{"bytes":27507,"sha256":"990268d3a715d13303127cdc29367a21e3afb6831ece3e76ae5635d16defd50e"},"run_cheap.py":{"bytes":14501,"sha256":"794dda9610724eca16b6303338d550fd9872fc5e7f608471c474fd5ff2281249"},"INPUTS.json":{"bytes":8516,"sha256":"b8ac747770c359f5b21b00918569e3e04fc9d0a9d0eac2b142ffe65d32bbbb88"},"SOURCE_BINDINGS.json":{"bytes":2516,"sha256":"8d5bf2ef2e1f4e39c43d2f003ac5324f15882a10520e95cadf45b7daa2001518"},"RESOURCE_PLAN.json":{"bytes":2196,"sha256":"2c20bfb6ae68fdaacff4a370126b46d6cd1b2ce813c867a888b0279046e03540"},"REQUEST_TEMPLATE.json":{"bytes":1138,"sha256":"f8779e78b26a70b68265e216a173e18fe44e0c1c5cdf39c7916f9f639979d3f8"},"PROTOCOL_ZH.md":{"bytes":8713,"sha256":"99b358fd442ec13a424fed01206e95de3d9e64385242b5e32442d3944c1bf724"},"PUBLISH_GROUPS.json":{"bytes":954,"sha256":"3382e54080c8c9045732c3fa54866e452f9b2ae466773bef14eda34496d98bc4"}},"source_only":true,"author_diagnostic_runs":0}
++{"schema":"hepta.staged-three-NPZ.diagnostic-source.v1","source_root":"/home/qian-qi/.cache/ndu-staged-accepted-npz-cheap-diagnostic-source-282018167c22-v1/revision_02","files":{"source/npz_cheap_math.py":{"bytes":7865,"sha256":"1cbe0a39b6dd142939cac9a448cebf2740b64b276571a9211a9fec34c313c517"},"source/npz_cheap_rows.py":{"bytes":4982,"sha256":"f45b2e22bd9bfeeab107121cb3dd1a440b3e245befb1e48d6304598091536de5"},"source/npz_cheap_study.py":{"bytes":6706,"sha256":"7034285cba3365127a8fea204c6332df8b0d0dbe5bf042e95eeca94d919bc886"},"source/npz_cheap_io.py":{"bytes":5934,"sha256":"c6af49ae1a251d59593f590ec32daec8f8540e44c969f5e92c101897f92c5ef9"},"source/exact_cost.py":{"bytes":7310,"sha256":"bbb9b6feef9b224bcd9c6f946948c1685a84e24f746db200d7cb292640a90fb6"},"source/bounded_npz.py":{"bytes":6799,"sha256":"aa910b647e92ea4e118f1b19801d173e9add20d6fac8e99fd4c57a0c2f3910d0"},"source/hard_mac_actual.py":{"bytes":3328,"sha256":"f3734330b622a7f42c673da296627e41369c0ea35f09e9d38ca8e4ab18d54359"},"source/staged_payload_saved.py":{"bytes":1995,"sha256":"de6657d7973c34ffd4acfe0549efb4a1935181efad885a58e06957f0dd9afad4"},"source/baseline_io.py":{"bytes":14473,"sha256":"ce3d5b6a7ce49726600bd8da0f0a50eafc764e1b656d29e219bb8d785ebb59f3"},"RUNTIME_BINDINGS.json":{"bytes":27507,"sha256":"990268d3a715d13303127cdc29367a21e3afb6831ece3e76ae5635d16defd50e"},"run_cheap.py":{"bytes":15678,"sha256":"aa3d4184ca392f59b2e9abdaaab1e1c1ed0cfe698806abe1df566aeedfe3d216"},"INPUTS.json":{"bytes":8516,"sha256":"b8ac747770c359f5b21b00918569e3e04fc9d0a9d0eac2b142ffe65d32bbbb88"},"SOURCE_BINDINGS.json":{"bytes":2516,"sha256":"8d5bf2ef2e1f4e39c43d2f003ac5324f15882a10520e95cadf45b7daa2001518"},"RESOURCE_PLAN.json":{"bytes":2547,"sha256":"5c025cd945853b757250c53e7b2c4ec9f187c723024fb56a64288028c2d3bdd1"},"REQUEST_TEMPLATE.json":{"bytes":1135,"sha256":"0b486b2dc3a204db26b8eb51721f648b519dd70f5de78ccbc23a2ab58fa573a2"},"PROTOCOL_ZH.md":{"bytes":9190,"sha256":"8eb3c6e8ed46c7c43d6a97f31fb87ee2cde028029219c4cc4a6936110d788f5b"},"PUBLISH_GROUPS.json":{"bytes":960,"sha256":"4d3f244a105700700269d1df2f4eecee931df0c4ecacad71e9b4711eafb980fd"}},"source_only":true,"author_diagnostic_runs":0}
