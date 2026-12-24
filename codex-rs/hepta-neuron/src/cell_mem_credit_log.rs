@@ -278,6 +278,10 @@ impl<W: AnchorWitnessStore> Log<W> {
     pub(crate) fn length(&self) -> u64 {
         self.length
     }
+    pub(crate) fn current_anchor(&self) -> Result<Option<JournalAnchor>, CellExecutionError> {
+        self.require_current()?;
+        Ok(self.head)
+    }
     pub(crate) fn invalidate(&mut self) {
         self.healthy = false;
     }

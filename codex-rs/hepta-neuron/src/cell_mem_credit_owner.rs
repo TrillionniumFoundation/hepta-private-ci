@@ -21,6 +21,8 @@ mod state;
 use state::State;
 #[path = "cell_mem_credit_consume.rs"]
 mod consume;
+#[path = "cell_mem_credit_evaluation_owner.rs"]
+mod evaluation;
 #[path = "cell_mem_credit_execute.rs"]
 mod execute;
 
