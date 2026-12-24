@@ -1,0 +1,1 @@
+首次纯字节封装 H1a2a5cac860-d253-1755a 实际 exit1；原错误与完整已写 partial 保留在 public_core_v1。失败发生于读取新文稿的 stat_result 全等门，该门含读取可变 atime；原件未保存差异元组，因此不追认实际差异仅为 atime。独立 V2 仅将身份比较明确为同一 O_NOFOLLOW fd 的 dev/ino/mode/nlink/uid/gid/size/mtime_ns/ctime_ns，并保持完整 SHA、路径再核和分片逐字重组；H1a2a5cdc62c-d253-17594 实际0，356/0 B，双EOF/三终态。无模型或科学重跑，原3artifact及325原件均未修改。
