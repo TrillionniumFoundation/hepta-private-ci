@@ -23,9 +23,11 @@ python3 check_dictionary.py
 python3 check_products.py
 python3 check_quantized.py
 python3 check_packets.py
+python3 check_shd.py
+python3 check_speech_write.py
 ```
 
-以上八项只需 Python 标准库和仓内存档。首个汇总使用首批基线，`review.py` 同时核对更新的主树与跨分支清单。以下步骤另需本节的数值依赖。在本目录运行，不需要下载原始媒体或申请云资源。各 `check_*.py` 直接执行时须启用 Python 断言。云端结果的检查包括未格式化产物摘要、当时的任务源码摘要和训练记录交叉比较，不能替代重新训练。
+以上十项只需 Python 标准库和仓内存档。首个汇总使用首批基线，`review.py` 同时核对更新的主树与跨分支清单。以下步骤另需本节的数值依赖。在本目录运行，不需要下载原始媒体或申请云资源。各 `check_*.py` 直接执行时须启用 Python 断言。云端结果的检查包括未格式化产物摘要、当时的任务源码摘要和训练记录交叉比较，不能替代重新训练。
 
 ```bash
 export PYTHONPATH="$PWD:$PWD/..:${PYTHONPATH:-}"
@@ -58,6 +60,10 @@ python check_rehearsal.py
 python check_quadratic.py
 python check_kana.py
 python check_layers.py
+python check_auditory.py
+python check_listener.py
+python check_score_edit.py
+python check_score_route.py
 ```
 
 | 重现实验 | 原理、命令与原始记录 |
@@ -76,6 +82,8 @@ python check_layers.py
 | 微弱信号与合约梯度 | [差量递推及封装](PRECISION.md) |
 | 字符迁移与压缩 | [Kuzushiji-MNIST](KANA.md) |
 | 从观测写入每一层 | [教师训练、完整和最小观测](ALL_LAYERS.md) · [分段精度](SCALAR.md) |
+| 语音脉冲输入 | [数据与基线](SHD.md) · [时钟](CLOCKS.md) · [直接写入](SPEECH_WRITE.md) · [权重与回放](LISTENER.md) |
+| 同正则分数变换 | [判别头](SCORE_SPACE.md) · [HIA 逐行判断](HIA_SCORES.md) |
 | 新增和变动分支 | [差分重放](REFRESH.md) |
 
 ## 计算环境
@@ -165,7 +173,7 @@ python matched.py novel > "$out/novel.json"
 python sparse.py > "$out/sparse.json"
 ```
 
-`probe.py` 从头重建模型，用本目录的 `classification.jsonl` 校验原预测。`sparse.py` 对照已保存的 `tiny.json` 和 `novel.json`。记录中不含原音频、模型二进制或可部署权重。所需模型按固定种子在内存重建。重复运行追加写入前应使用新的输出目录。不同硬件和数学库可能影响末位、同分排序和耗时。
+`probe.py` 从头重建模型，用本目录的 `classification.jsonl` 校验原预测。`sparse.py` 对照已保存的 `tiny.json` 和 `novel.json`。上述早期记录不含原音频、模型二进制或可部署权重，所需模型按固定种子在内存重建。单独提供的 [SHD 监听器](LISTENER.md)包括实际权重。重新生成事件另需 h5py 3.16.0，权重文件回退实验另需 safetensors 0.8.0。重复运行追加写入前应使用新的输出目录。不同硬件和数学库可能影响末位、同分排序和耗时。
 
 ## HIA 路径
 

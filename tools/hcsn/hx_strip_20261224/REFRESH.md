@@ -35,3 +35,12 @@ cmp "$out/branch_refresh.json" branch_refresh.json
 python -c 'import json,refresh; refresh.audit(json.load(open("branch_second.json"))["delta"])' > "$out/branch_second.json"
 cmp "$out/branch_second.json" branch_second.json
 ```
+
+## 第三次复查
+
+2026-12-24 18:24 UTC，用新的全量分支引用重新核对同一基准。主树仍为 `c85ff8b89`。[第三份清单](branch_third.json)记录 5,905 个头、5,879 个不同尖端。相对 5,902 个基准头，共七个替换和三个插入。这里的比较受原来有序分支清单的口径约束。重新读取 246 份匹配源码，合计 1,089,796 字节。其中本研究分支在 `29864dcd` 相对基准新增 234 份，之前的 `9c9603ea` 对应 12 份。其他八项中没有相对各自参照树新出现的匹配源码对象。文件删除或路径变动仍会改变目录统计。本次后续提交另做树比对与回放。
+
+```bash
+python -c 'import json,refresh; refresh.audit(json.load(open("branch_third.json"))["delta"])' > "$out/branch_third.json"
+cmp "$out/branch_third.json" branch_third.json
+```
