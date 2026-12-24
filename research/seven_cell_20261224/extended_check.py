@@ -1,4 +1,4 @@
-"""Rebuild 24 scalar modules and audit the new public records without external datasets."""
+"""Rebuild 34 scalar modules and audit the new public records without external datasets."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -72,13 +72,28 @@ def run(compiler,root):
         print("ok",target,flush=True)
 
     equals("hia_build","build_hia",compiler,root/"base")
-    for group in ("evidence","fund","trace","merge","branch","leaf","room","fold","linear","decay"):
+    for group in ("evidence","fund","trace","merge","branch","leaf","room","fold","linear","decay",
+                  "niche","allocation","word"):
         equals(group+"_build","build_more",group,compiler,root/group)
     equals("fold_edges","site_compact",root/"fold")
     equals("linear_edges","linear_native",root/"linear")
     equals("energy_score","energy_verify",HERE/"energy_log.json")
     equals("decay_edges","decay_native",root/"decay")
     equals("decay_check","decay_check",root/"decay")
+    equals("scale_audit","scale_recheck",root/"decay")
+    equals("forecast_check","forecast_audit")
+    equals("bikes_results","bikes_assess",HERE,"ad500e14beaca5e253b80935d66761b3d9bbe2e472e9be7360a4c5b483e0dad8")
+    equals("bikes_bound_check","bikes_bound")
+    equals("niche_edges","niche_native",root/"niche",root/"leaf")
+    equals("niche_results","niche_assess",root/"niche",root/"leaf",
+           "340f37d4ce8b90b0b47d327bc7888b1cd24e07883b2c39169c7fe327aa8b06d3")
+    equals("niche_capacity","niche_capacity")
+    equals("allocation_edges","seoul_state",root/"allocation")
+    equals("seoul_freeze","seoul_alloc",root/"niche",root/"leaf",root/"allocation")
+    equals("seoul_results","seoul_assess",root/"niche",root/"leaf",root/"allocation",
+           "53d84be1f5b074b8d6ccf3409a6669a85aa1694ff56da03384e35a091f95d086")
+    equals("word_verified","niche_word",root/"word")
+    equals("bikes_review","bikes_review")
     print(command("site_check",root/"room").decode().strip(),flush=True)
     equals("room_edges","room_fit","edges",root/"room")
     equals("room_value","room_value")
