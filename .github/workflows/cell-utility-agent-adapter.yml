@@ -37,5 +37,6 @@ jobs:
           cd research/cell_utility
           "$RUNNER_TEMP/adapter/bin/python" -B -m unittest -v \
             host.adapter.test_adapter.AdapterTests.test_installed_sdk_types \
-            host.adapter.test_offline_runner host.adapter.test_live host.adapter.test_live_sdk host.test_ties
+            host.adapter.test_offline_runner host.adapter.test_live host.adapter.test_live_sdk host.test_ties \
+            host.replies.test_memory host.replies.test_sdk
           git diff --exit-code HEAD --
