@@ -300,8 +300,27 @@ def calculate(trees, store, progress, prior):
                       "no_law_or_checkpoint_selected_or_adopted": True}}
 
 
+def inventory_files(root):
+    def scan_error(error):
+        raise error
+    need(stat.S_ISDIR(root.lstat().st_mode), "Original output root remains a real directory")
+    paths = []
+    for base, directories, names in os.walk(root, topdown=True, followlinks=False, onerror=scan_error):
+        for name in directories:
+            need(stat.S_ISDIR((Path(base)/name).lstat().st_mode),
+                 "No symlink or non-directory in complete raw namespace")
+        for name in names:
+            p = Path(base)/name
+            observed = p.lstat()
+            need(stat.S_ISREG(observed.st_mode) and observed.st_nlink == 1,
+                 "No symlink, special file or hardlink in complete raw namespace")
+            paths.append(p)
+            need(len(paths) <= FILE_CAP, "Complete raw file-count bound")
+    return sorted(paths)
+
+
 def pack(root, target, receipt_path, passed):
-    paths = sorted(p for p in root.rglob("*") if p.is_file())
+    paths = inventory_files(root)
     need(len(paths) <= FILE_CAP-1, "Bounded complete raw namespace")
     files = {p.relative_to(root).as_posix(): file_id(p, RAW_CAP) for p in paths}
     need("FILE_MANIFEST.json" not in files and sum(x["bytes"] for x in files.values()) <= RAW_CAP,
@@ -326,6 +345,8 @@ def pack(root, target, receipt_path, passed):
              "Complete original ZIP CRC and exact namespace")
         for name, pin in files.items():
             need(ident(z.read(name)) == pin, "Every archived original SHA")
+    current = {p.relative_to(root).as_posix(): file_id(p, RAW_CAP) for p in inventory_files(root)}
+    need(current == files, "Complete raw namespace and every byte unchanged after packing")
     record = {"schema": "stateful-reweight-archive-receipt-v1", "analysis_passed": passed,
               "requires_actual_native_exit_zero": True, "original_archive": archive_pin,
               "members": len(files), "raw_bytes": sum(x["bytes"] for x in files.values()),
