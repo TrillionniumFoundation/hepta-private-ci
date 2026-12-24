@@ -1,8 +1,8 @@
 # Hepta：以 NDU 控制联合输出过程的全仓审计与研究交付
 
-**本轮审计起始标识：2026-12-20；整合版本：V5.9。** 当前进展以[研究状态V5.9](CURRENT_RESEARCH_STATUS_20261220_ZH.md)第9节和本文第十八节为准。第一至十七节逐字保留历史协议、负结果和当时状态；各运行以原收据为准。
+**本轮审计起始标识：2026-12-20；整合版本：V6。** 当前进展以[研究状态V6](CURRENT_RESEARCH_STATUS_20261220_ZH.md)第10节和本文第十九节为准。第一至十八节保留历史协议、负结果和当时状态；实际运行以固定源、完整原件与实际终态为准。
 
-**当前判断：同一共享参数的三步改善已实际成立，生成器质量约束与完整骨干继续推进。** 三固定输入共享theta的三次连续提案均接受，独立原NDU终点增益下界0.001278465188749285；真实rowwise q+桥接1536行条件净CE均严格改善，但三个seed平均质量仍下降。真实64维生成器bias提案和完整双端点评价源码已发布，尚未执行。Omni最新正常替换分配已实际运行并在nx-cugraph-cu13官方wheel选择处失败；未到checkpoint/READY/文本。有限结果与明确剩余出口见第十八节。
+**当前判断：有约束根目标更新已得到三个seed的完整接受结果；有限全局控制与真实骨干分别推进。** 新六trial的独立保存结果核验实际完成，根CE、平均quality、平均pixel error和预测比例四门均通过；逐输入负项与策略律下期望路径MAC增加保留。完整有限图的区间后向递推揭示冻结续值可改变最优动作，12个图案例及4个bridge负例已完成；实际Native互操作尚待新外部harness运行。Omni最新provider实际失败于deleted内存映射，诊断补丁16例64检查通过，完整后继profile和固定payload已发布，新同账户T4任务实际exit1并停止，321成员完整归档已取回，首错正在定位。
 
 ## 一、主要结论与本轮实质结果
 
@@ -1671,3 +1671,41 @@ outer4.417921218s、driver3.262140975s、worker0.820309693s为重叠窗口，非
 本次直接main ref仍为8ff72549f6972c29fa4466e1b77be918ad353b83；PR8660读取时head36b961d70310773df5061aabbb51d8b6c9c82164、5306文件、850commits、open未合并。该head的architecture与v8-canary为in_progress、blocking-ci为queued；这是该次观察，后继提交不能继承。旧208项Rust包测试仅绑定其原源与原命令；当前required CI尚无全绿证据。metadata读取不等于最新main全量语义审计。[观察投影](V59_CONTROL_OBSERVATIONS.json)
 
 当前可执行顺序是：完成bias执行冻结并运行三个唯一提案；绑定真实候选后跑全部USPS独立评价；把共享参数保证推进到连续输入域；修复完整Omni的精确官方依赖并推进真实checkpoint与音频路径；补最新main差量语义审查及生产HIA owner/费用/恢复接线。每项保持独立验收，负结果保留后再设计新协议。
+
+## 十九、V6：有约束根目标更新、有限全局控制和完整骨干首错
+
+### 19.1 从极小步长到实际约束方向
+
+原根目标小步训练的三个seed均通过平均三门，根CE改善约2.72e-13/5.13e-13/1.88e-13；固定USPS复测根CE均严格正，但三个seed共同质量门为true/true/false。USPS已暴露，按固定外部分布报告，未用于选择新训练候选。旧负行和完整计算费用继续保留。[完整USPS原件](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/61ed04d3e5e295ae4669561514d144567250a9a3/research/ndu_completion_20261219/root_law_bias_usps_retest_20261222/v1/results_v1)
+
+步长尺度核对表明旧h直接存储的无穷范数只有约1.45e-7至2.22e-7；归一化到1/16会放大约2.82e5至4.32e5倍。旧根增益与其实际存储步长预测接近一致。新方法精确最大化根参考导数，保留两个线性质量约束和半径；固定2^-20内点混合消除已观察到的9301舍入可行性失败，再用原实际q+过程和四门回退验收。旧F64失败、新参考导数的适用范围和八步不保证成功都保持。[尺度完整原件](root_law_bias_backtrack_20261222/v1/diagnostics_v1/TRAINING_STEP_SCALE_RESULT.json)
+
+六次模型试验完整结束后，原父任务H1a2a5218cc2-d253-1671d因未登记动态缓存计数退出1；原260件/716,760,290 B与74件源不改。新独立检查器完成48边界例，唯一保存结果重核H1a2a53524e0-d253-168f5实际0/双EOF；96卷、3,072对保存reward的键并集恰为86,016，89项逐字段核对无差异。原H1仍保留，新核验只消费原件，CPU18.469315715秒、wall18.602573498秒。[修复协议及源码](root_law_bias_backtrack_20261222/v1/saved_refold_repair_v1/source_v1/PROTOCOL_ZH.md) · [原失败诊断](root_law_bias_backtrack_20261222/v1/diagnostics_v1/SAVED_REFOLD_DIAGNOSTIC.json)
+
+实际接受7103/k0、8207/k0、9301/k3；根净CE增益约2.4622560e-7、3.2362892e-7、2.5543128e-8，平均quality均提高、pixel error均降低，一阶预测兑现率约96.916%、95.692%、99.317%。条件CE严格负行40/38/38、quality下降46/48/42、pixel error上升253/261/261；策略律下期望路径MAC增加各512，correct下降28/26/26。该结果覆盖固定训练域上的三个候选；新候选的外部分布收益和新增成本硬约束继续单独验证；完整成本来源已由3,072对保存计数核定。上游4,608次reverse API没有被计成零梯度训练。
+
+成本原因已由全部3,072对保存计数逐行核定：image refiner更新改变I后的状态，同一个actor更常选择继续T，路径注册MAC从11,296变为14,496。三个接受点的平均期望路径MAC增量约0.00052216546、0.00067330330、0.00005262220；这是q+路径概率的成本期望变化，完整端点评价仍分别计384次Dense和646,432注册MAC。原根reward扣除同一费用，F64乘减余项独立保留。原四门允许该微小成本增长；显式成本不增是下一份固定协议的新增约束。[完整六trial和全部负行](root_law_bias_backtrack_20261222/v1/saved_refold_repair_v1/results_v1/README_ZH.md) · [成本恒等式与完整单位](root_law_bias_backtrack_20261222/v1/saved_refold_repair_v1/results_v1/cost_explanation_v1/REPORT_ZH.md)
+
+新增硬MAC方法已经给出精确整数成本差、从保存端点定义的锚定光滑成本参考、64维有理LP原始/对偶判据和固定八步实际五门协议；两次源提交1c0602ed/1f6bad04共12文件已逐字回读。新参考c不冒充q+阶梯或旧torch图的导数；c·d≤0也不替代实际成本门。当前尚无新的c、LP或端点数值结果；输入适配器、确定求解器与有限资格继续实现。[完整推导](root_law_bias_hard_mac_20261222/v1/protocol_v1/METHOD_ZH.md) · [固定协议](root_law_bias_hard_mac_20261222/v1/protocol_v1/PREREGISTRATION_ZH.md)
+
+### 19.2 有限全局求解与实际Native对象分别验证
+
+固定正η、完整联合(R,S')律、充分状态、可加净回报、完整合法菜单、可拼接政策和严格降rank给出有限entropic Bellman后向求解。最大3步时，若单步残差与律/数值误差合界为e、选策差为d，已有条件推导给出3e值误差与6e+3d政策损失界；当前真实总体律和Native数值误差界仍未知。一般递归NDU和共享参数约束不能直接由该特例取代。[条件证明与反例](native_joint_portfolio_owner_20261222/v3/global_entropic_theory_v1)
+
+160-bit区间参考程序实际完成12个图案例与4个bridge负例。原Adaptive根值是1/4，冻结续值会以3/4选Text；完整图排除Text，四项点平局按固定v1规则仍unresolved。增加1/16的Refine费用得到严格Emit，确定性增益对照得到严格Text，tiny例数学优势严格正且小于1e-12。全部36件原始输入、区间表、packets、残差和负例已发布；预算计算窗口CPU35,743,465ns、wall68,620,778ns，不是模型推理耗时。[完整有限实验](native_joint_portfolio_owner_20261222/v3/finite_bellman_reference_v1/results_v1)
+
+两个外部harness已发布，分别直接调用原生target constructor/getter及agentd公开state/action接口；私有target摘要拟由声明的单原子probe经公开estimate读回。六份真实packet已固定，原Native V3源、旧Rust tests和v1结果不改；独立checkout现已精确取得ca4bf923d0be4ce3679f4a067134b1d0a81513c3，原tracked状态为空；获取与物化各实际0/双EOF，六份真实packet已生成。当前尚无新编译或Native读回成功，后续按离线metadata、lock准入、独立build和readback分阶段核验。独立非严格准入的新实际结果见下；旧v1未决记录保持。[接口与构建协议](native_joint_portfolio_owner_20261222/v3/native_readback_harness_v1/BUILD_PROTOCOL_ZH.md)
+
+独立非严格准入已实际完成：H1a2a5598146-d253-16c5f actual0、输出完整持久且双EOF；6图、103节点、195合法动作和199个联合原子全部按原真Q*区间检查，准入146个动作，解决11处旧点值并列，11项固定对照全部通过。所选下界不小于其他合法动作上界足以证明最优，相等不要求唯一；普通区间重叠仍未准入。6个完整案例与所有9件原始输出216,576B已发布，旧v1 unresolved记录保持。CPU12,021,656ns、wall53,197,653ns仅覆盖保存整数核对；0个新Bellman/exp/log/模型/Native调用。全状态政策结论仍以原区间确实包含真Q*和逐节点政策可拼接为条件。[完整新准入结果](native_joint_portfolio_owner_20261222/v3/nonstrict_saved_values_v1/results_v1/README_ZH.md)
+
+独立离线准备v1已实际尝试并在COPY_CAP处退出1：H1a2a555e2fa-d253-16be6完整持久、双EOF，Landlock ABI8约束成功，47个harness文件已复制；缓存复制触发2GiB/30,000文件组合门。该失败发生在最终空间扫描前，storage_samples=0，不能把6/8GiB采样边界写成已测峰值；native_after也未到达。实际Cargo、编译、Native及旧Rust tests均0。后继v2只选择锁定依赖的压缩归档/index/Git缓存，重新核准后再执行。[完整准备及原失败](native_joint_portfolio_owner_20261222/v3/native_readback_harness_v1/materialization_results_v1/README_ZH.md)
+
+### 19.3 完整骨干与后继工程状态
+
+真实qiqian Colab任务a25aab58-b892-4033-9daa-028157cb3f42实际exit1并停止，资源按原key正常release一次。jieba固定官方源码/数据54成员通过，111个分发、6,311个实际观察文件已记；imports_closure随后拒绝带deleted标记的绝对映射。旧运行没有保存具体行，不能追认来源。ABI、四shard加载、READY、文本均未到达；actual_requests/actual_backbone_forwards仍null，3次rapidfuzz native检查和CUDA初始化据实记录。[完整云端核心](omni_jieba_source_provenance_20261222/v1/cloud_result_a25aab58_v1)
+
+诊断修订已发布554e856d1822b91de027ad61482a53e2bc81d1ce，完整有界raw maps在解码/拒绝前持久化；原deleted拒绝、1024路径上限和8/32MiB日志费用不变。离线H1a2a53698ec-d253-1691d实际0/双EOF，16案例64检查全通过，146件绑定文件前后一致；完整后继profile、53角色固定payload及实际字节构建已发布c2d8f18d/a31367b1，22生产源正常ref与内容/blob逐一相等。同一qiqian账户T4已create/bind，新任务a719f37d-769b-4797-add2-7696e307ca72的科学进程已实际exit1并停止、submit_attempts=1；控制进程actual0不代表科学通过。321成员、25,847,174B原件已逐SHA核定，完整归档3,782,192B。原拒绝行是第16行`205600000-205800000 rw-s 00000000 00:01 9 /dev/zero (deleted)`；完整348,025B映射快照共2,315行，5条deleted全为同类共享非执行映射。旧任务未保存map_files/smaps，不能追认实际来源。首次比较器因archive元数据额外键退出1；独立保存重核H1a2a5578d2f-d253-16c23实际0，两个manifest完整核同，未重解包或重放科学。初次三个fetch因本地目标父目录缺失而exit2；建立本任务目录后，同一artifact保留副本已核验取回。资源release H1a2a55655d4-d253-16bf4实际0、双EOF、released且仅一次。所有失败原件保留。[完整profile与费用边界](omni_full_checkpoint_distribution_observer_20261222/execution/MAPS_DIAGNOSTICS_PROFILE_ZH.md) · [实际字节构建](omni_maps_diagnostics_20261222/v1/fulltext_payload_v1/ACTUAL_BUILD.json)这不替代完整checkpoint、官方codec或真实音视频资格。[诊断协议](omni_maps_diagnostics_20261222/v1/PROTOCOL_ZH.md)
+
+当前方法实现路线是encoder初始化公开生成状态、联合律及续值管理生成与停止、根NDU及质量门控制共享参数更新、完整费用与交付义务约束执行。HIA可承担可核对的状态/算子/owner接口；完整HIA训练收益、真实多模态backend与一般NDU仍须后续证据。最新工程观察见[V6控制记录](V6_CONTROL_OBSERVATIONS.json)，本PR保持未合并；旧UNKNOWN和全部负结果保持原身份。
+
+前一固定91690a的CI读取包含两项已定位失败：base-merge事件中的base仍是a7c6c378，而实时prospective merge的base是8ff72549，身份门按原规则拒绝；Codespell把不可变编码payload和原技术标识当作拼写错误。后者已用既有逐文件/逐字节策略扩展f24e69e4修复，未修改实验原件、扫描器或全局词表；固定f24e69e4的Codespell已实际success，其他门与后继HEAD仍单独观察。详见[V6控制记录](V6_CONTROL_OBSERVATIONS.json)。
