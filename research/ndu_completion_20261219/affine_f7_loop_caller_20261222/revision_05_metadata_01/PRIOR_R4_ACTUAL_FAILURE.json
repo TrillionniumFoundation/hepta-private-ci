@@ -1,0 +1,38 @@
+{
+  "schema": "ndu.f7.revision04.actual-failure-for-revision05.v1",
+  "scope": "Three original metadata fully read and SHA-checked; H facts Root-reported; original source/results untouched",
+  "actual_H": {"job_id":"1a2a9acbdcc-d253-1fd19","request_digest":"bb9ce15d35591be6a47544e9ff22c0e59ac5f6f0d8a9ac5ce253e611ce01b50d","exit_code":1,"output_complete":true,"durable":true,"terminal_confirmed":true,"stdout_eof":true,"stderr_eof":true,"stdout_bytes":285,"stderr_bytes":0},
+  "metadata": [
+    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_04/qualification_run_v1/RESULT.json","bytes":2116,"sha256":"352665aac8dce833fe439a953988abaa2f456075d0dc4769160836665841fc09"},
+    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_04/qualification_run_v1/F7_PROOF.json","bytes":608342,"sha256":"9b35bb8ad9f2c8f2ddea0a5369568c24b5f4a043a31a21aa259144955b7bf707"},
+    {"path":"/home/qian-qi/.cache/ndu-affine-f7-loop-caller-source-282018167c22-v1/revision_04/qualification_run_v1/OUTPUT_MANIFEST.json","bytes":2312,"sha256":"180b19ee2e9cb7d90b6e89a79f7fcf511549e481f052faba8bb41a89a8cdd2b8"}
+  ],
+  "first_error": {"message":"E_HIA_SAFE_CORE: f7 validation incomplete:E_HIA_SAFE_CORE: f7 pairing complete canonical guard bijection","notes":[],"type":"SafeCoreRejected"},
+  "actual_solver_checks": {"answers":{"sat":1,"unknown":0,"unsat":4},"planned_max":11,"returned":5,"started":5},
+  "cases_attempted": 2,
+  "cases_passed": 1,
+  "cases_incomplete": 1,
+  "cases_not_run": 14,
+  "original_files": 13,
+  "original_total_bytes": 1259672,
+  "phase": "terminal_pairing",
+  "partial_pairing_phase": "bijection",
+  "whole_Store8_rows": 770,
+  "all_return_rows": 770,
+  "canonical_guard_bijection": false,
+  "second_identity_started": false,
+  "sixth_query_started": false,
+  "original_source_before_after_equal": true,
+  "original_compiler_before_after_equal": true,
+  "original_inputs_before_after_equal": true,
+  "first_five_actual_queries": [
+    {"name":"f6_complete_core_total_jam_word_spec","result":"unsat","query_file":"f7-00-f6_complete_core_total_jam_word_spec.smt2","query_bytes":3550,"query_sha256":"8b84c77a5e227053646a780ac3e3945cba4233caf66f7b8a063eeeda4de57bc0"},
+    {"name":"caller_contract_nonvacuous","result":"sat","query_file":"f7-01-caller_contract_nonvacuous.smt2","query_bytes":1839,"query_sha256":"a344696185678cc136b2f34217edf81245ebf5ab5028bddd19157f3d402e5494"},
+    {"name":"machine_memory_access_bounds","result":"unsat","query_file":"f7-02-machine_memory_access_bounds.smt2","query_bytes":1845,"query_sha256":"256e688fe0c9489fe78136b1f59912fcc45f5adabb7b13eb273352c8f1ac2a30"},
+    {"name":"sysv_stack_alignment_and_preservation","result":"unsat","query_file":"f7-03-sysv_stack_alignment_and_preservation.smt2","query_bytes":226970,"query_sha256":"d3feabd5821041ea7b8efdea23ecf3356dda9994286f909de12090095bc1dda8"},
+    {"name":"all_inputs_reach_a_terminal_model_outcome","result":"unsat","query_file":"f7-04-all_inputs_reach_a_terminal_model_outcome.smt2","query_bytes":399346,"query_sha256":"fdf4039d8f258a899708f19625e44407a780aa083cef3939ce89bfcd4ebe70f5"}
+  ],
+  "old_query_answers_reused_in_revision05": 0,
+  "retained_unchanged": true
+}
+
