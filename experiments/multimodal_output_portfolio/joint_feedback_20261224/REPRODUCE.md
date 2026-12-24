@@ -399,3 +399,25 @@ python3 condition_eval.py
 python3 condition_live.py "$DEBIT"
 python3 verify_condition.py
 ~~~
+
+## 17　生成提案与实际组合
+
+从第 16 节的缓存和相同的上游版本继续。需上游 git 对象、ffmpeg 和经许可下载的原始文件。本地已有文件会校验后复用。新增两个面板超过 458 MB。维持原有存储边界，逐条输入和输出、私人表格及权重不进 Git。执行顺序把校准冻结放在评分前。
+
+~~~bash
+set -e
+umask 077
+python3 test_bank.py
+python3 bank_source.py acquire cal
+python3 bank_source.py extract cal
+python3 bank_data.py cal
+python3 bank_fit.py
+python3 bank_source.py acquire outer
+python3 bank_source.py extract outer
+python3 bank_data.py outer
+python3 bank_eval.py
+python3 bank_check.py "$DEBIT"
+python3 verify_bank.py
+~~~
+
+只核对公开汇总和压缩定价，可以单独运行 test_bank.py 和 verify_bank.py，无需媒体或 HCSN 权重。耗时与硬件有关。
