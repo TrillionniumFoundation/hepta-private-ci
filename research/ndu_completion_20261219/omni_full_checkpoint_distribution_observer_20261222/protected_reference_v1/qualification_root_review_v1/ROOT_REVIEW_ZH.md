@@ -1,0 +1,15 @@
+# protected-reference 离线资格派发前审查
+
+生产最小补丁已发表于685119560b289e7dc8826522e52524ff2ec05784，Root完整回读3个原源码并严格应用6/6/2段补丁，三个候选完整字节SHA均相同；原 need/clock/node/directory/observed_directory/elf/mappings 保持，installed identity、all-known收尾与目录 root-owned/no0022 门保留。
+
+本资格19件源133807 B已全文回读核SHA。run_once与qualification_cases的4/7段差分分别从原6c0004cfcd57212ada877d5fa275423227d1f9c9重构，与新全文精确相同；fixture_fs、fixture_bytes、原78案例计划逐字复用。新7个Python源无future import。源码最终5ad0f28698e87b3c93983d09ab629329c49ca716，19个普通Git ref完整内容均相同。
+
+预声明旧78项318检查（5接受、73指定拒绝）与新30项180检查（2接受、28指定拒绝）。总108项498检查是待执行期望；尚未声称真实通过。新增case核实际生产prepare_reference和原record/LoadedClosure的窄方法，文件系统/transport为显式模拟。真实whole wheel字节先核原完整SHA；N05–N08在whole-SHA门被拒绝，不能计作深入ZIP分支独立覆盖。
+
+P01/P02覆盖短写后完整提取、独立reference/installed inode及record缓存。N20/N28保留部分1000 B写、主错及close/日志/response清理错。所有模拟读写、未关闭模拟fd单列；没有真实云目录准入、provider、HTTP、安装、库加载或模型调用。原未知Colab操作与生产目录不操作。
+
+实际freeze仅填source_publication并另存create-only，原模板不改。14输入角色、123个原runtime文件和解释器共138 pins首末核同；freeze完整回读30173 B / c5b3f6aa3afa7a931dafe5e224568095158ccaf1448c7db4c5a67d28efcf80e0。生产三件绑定基于已发表补丁和固定原文件的精确重构；官方wheel/receipt仍是已有固定本地原件。
+
+请求沿原run_once接口，唯一key ndu-provider-cuda-protected-reference-qualification-282018167c22-v1，H60s/256MiB/CPU100，内部45s，输出2MiB。67412943 B为固定成功路径输入库存上界，不假称内核总I/O配额。异常身份读取部分字节未暴露时保持未知；不补零。
+
+派发后需要实际H整数0、完整持久已确认终态及双EOF，完整RESULT/MANIFEST和所有108项预声明检查；任何失败保留原件。有限离线通过不替代真实cloud目录/库/模型实验。当前记录没有实际结果。
