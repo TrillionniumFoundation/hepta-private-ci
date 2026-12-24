@@ -26,7 +26,7 @@
 
 ## 独立路径绑定
 
-声明的新 ROG 根为 /home/qian-qi/wsp0b80-fixedc305-official-dispatch-v3-20261221。它是本次新建的明确任务路径，不是找回旧 /tmp 原目录。
+声明的新 ROG 根为 /REDACTED_LOCAL_PATH /tmp 原目录。
 
 rebind_paths.py 只对已封存文件作完整字节复制、owner/mode 检查与绝对路径绑定。original/construct 保存原本地准备字节；construct 保存新路径声明。BATCH、PAYLOAD、CODE、entry、科学参数和 request IDs 原字不变。允许变化仅包括 declaration 的绝对路径及其派生 hash、plan argv 路径和明确的绑定来源记录。绑定器不执行官方 plan/execute，也不解开科学工件。其结果将保存原/新 prepared index pin 和每个未改工件的完整身份。
 
