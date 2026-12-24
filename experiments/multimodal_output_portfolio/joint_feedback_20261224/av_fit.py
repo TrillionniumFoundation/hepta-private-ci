@@ -30,6 +30,12 @@ def fit():
     registry = dict(cases())
     with ProcessPoolExecutor(max_workers=3) as pool:
         records = dict(zip(registry, pool.map(solve, registry.values()), strict=True))
+    folder = Path(os.environ["AV_CACHE"]) / "tables"
+    folder.mkdir(mode=0o700, exist_ok=True)
+    for name, row in records.items():
+        dest = folder / (name + ".npy")
+        np.save(dest, np.asarray(row.pop("x")), allow_pickle=False)
+        row["table"] = digest(dest)
     names = ("av_fit.py", "av_opt.py", "av_data.py", "resource_opt.py", "downside.py",
              "switch.py", "av_extract.py", "av_stage.py", "ACTORS.md")
     return dict(locked={name: digest(name) for name in names}, inputs=digest("av-training.json"),

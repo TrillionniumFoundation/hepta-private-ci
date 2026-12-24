@@ -85,7 +85,9 @@ def panel(root, lock, freeze, group):
     require(set(dict(cases())) == set(freeze["policies"]), "registry")
     for name, spec in cases():
         p = Portfolio(data, *spec)
-        x = np.array(freeze["policies"][name]["x"])
+        dest = root / "tables" / (name + ".npy")
+        require(digest(dest) == freeze["policies"][name]["table"], "table")
+        x = np.load(dest, allow_pickle=False)
         summary, net, loss = summarize(p, data, d, x)
         trace, summary["max_q24_utility_error"] = q24(p, x, net)
         sample[name] = (net, loss)
