@@ -291,6 +291,7 @@ async fn objective_memory_binary_preserves_publication_refusal_and_restart() {
     let Fixture {
         _temp,
         state,
+        config,
         cognitive,
         registry,
         key,
@@ -336,6 +337,7 @@ async fn objective_memory_binary_preserves_publication_refusal_and_restart() {
         Fixture {
             _temp,
             state,
+            config,
             cognitive,
             registry,
             key,

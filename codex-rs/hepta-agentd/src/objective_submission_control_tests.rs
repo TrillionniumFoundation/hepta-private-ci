@@ -85,6 +85,7 @@ async fn reopen(test: CandidateFixture, profile: ServingProfile) -> CandidateFix
     let Fixture {
         _temp,
         state,
+        config,
         cognitive,
         registry,
         key,
@@ -124,6 +125,7 @@ async fn reopen(test: CandidateFixture, profile: ServingProfile) -> CandidateFix
     attach_fixture(Fixture {
         _temp,
         state,
+        config,
         cognitive,
         registry,
         key,
