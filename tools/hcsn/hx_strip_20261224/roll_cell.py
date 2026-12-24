@@ -27,6 +27,19 @@ def table(mode="roll"):
     return np.stack([f, h, c, p], -1)
 
 
+def compact(n, dtype, corrected=True):
+    """Spacing and dyadic storage are selected independently of execution precision."""
+    if n not in (64, 128, 256, 1024):
+        raise ValueError("unsupported corrected table")
+    t = np.arange(-2, n + 3, dtype=np.float64) / (5 * n) + 0.1
+    s, c, p = Killed().moments(0.1, t).T
+    y = np.stack([1 - s, 8 * c + 6 * (p - s), c, p], 1)
+    data = y[1:-1]
+    if corrected:
+        data = data - (y[2:] - 2 * data + y[:-2]) / 8
+    return data.astype(dtype)
+
+
 def evaluate(tab, x, deriv=False):
     """Lookup accepts numpy or torch arrays. Internal callers ensure 0.1 <= x <= 0.3."""
     t = (x - 0.2) * RATE + N // 2

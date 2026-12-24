@@ -1,6 +1,12 @@
 #include <cmath>
 #include <cstdint>
 
+#ifndef HCSN_GRID
+#define HCSN_GRID 1024
+#endif
+static_assert(HCSN_GRID == 64 || HCSN_GRID == 128 || HCSN_GRID == 256 || HCSN_GRID == 1024);
+constexpr float rate = 5.f * HCSN_GRID;
+
 // All arrays use row-major order. No power-of-two padding or clock limit.
 // The caller owns the buffers, initializes the three planes and validates sizes.
 extern "C" void roll_forward(int mode, long batches, long time, long width, float center,
@@ -35,10 +41,10 @@ extern "C" void roll_forward(int mode, long batches, long time, long width, floa
                 const float u = state[k + stride], v = state[k + 2 * stride];
                 const float a = mode == 0 ? 1.f - u - v : 1.f;
                 const float z = std::tanh(d);
-                const float x = (-0.085f * z - 0.015f * b) * 5120.f + 512.f;
+                const float x = (-0.085f * z - 0.015f * b) * rate + HCSN_GRID * 0.5f;
                 // Invalid states or NaNs are rejected on the Python side. Keep
                 // the LUT index in range even when an arithmetic error propagates.
-                int j = x >= 0.f && x <= 1024.01f ? int(x + 0.5f) : 0;
+                int j = x >= 0.f && x <= HCSN_GRID + 0.01f ? int(x + 0.5f) : 0;
                 const float r = x - j;
                 const float p = 0.5f - r, q = 0.5f + r;
                 const float *m = tab + 2 * j + 2;
@@ -49,8 +55,8 @@ extern "C" void roll_forward(int mode, long batches, long time, long width, floa
                 state[k + stride] = mode == 0 ? v : 0.f;
                 state[k + 2 * stride] = mode == 0 ? a * f : 0.f;
                 if (tape) {
-                    const float dh = 5120.f * (p * (m[1]-m[-1]) + q * (m[3]-m[1]));
-                    const float df = 5120.f * (p * (m[0]-m[-2]) + q * (m[2]-m[0]));
+                    const float dh = rate * (p * (m[1]-m[-1]) + q * (m[3]-m[1]));
+                    const float df = rate * (p * (m[0]-m[-2]) + q * (m[2]-m[0]));
                     const float db = 0.65f * (1.f - w * w);
                     float *g = tape + 5 * l;
                     g[0] = db * a * dh;
