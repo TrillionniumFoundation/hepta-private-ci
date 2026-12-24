@@ -549,3 +549,13 @@ python "$src/roll_calibrate.py"
 python "$src/check_roll_calibrate.py"
 )
 ```
+
+同目标的三实现、两损失与五种更新预算。预热后每个种子的任务顺序由脚本固定，重新运行时机器负载会改变计时。
+
+```bash
+(
+cd "$out"
+python "$src/roll_objective.py"
+python "$src/check_roll_objective.py"
+)
+```
