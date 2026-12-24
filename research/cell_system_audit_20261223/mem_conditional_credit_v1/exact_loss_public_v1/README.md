@@ -53,3 +53,9 @@ delta_loss = delta_numerator_q48 / Q^2
 14 次 f0 周围观测区间合计 453,273 ns，单次 21,931–66,856 ns；该范围包含 FFI/计时开销。原资格 wrapper 为 495,270,094 ns，本地 wrapper 写报告前为 907,236,652 ns，外层 h 为 1,261 ms。它们相互包含，不能相加，也不是端到端训练加速测量。旧 MEM/trace/forward、Reader、训练、正式数据、实际 owner 前缀的新调用均为 0。
 
 下一步只把已有真实接受前缀、完整父/候选 head、上下文和此实际 ELF 接入同一个 Rust 消费者，限定至多一次新 exact-loss 调用。已有 21 次三核链与本次 14 项数值资格分别保留，不重复执行以凑覆盖。
+
+## 公开源码
+
+本目录的 ABI、固定协议及 source 下 13 份代码共 **15 文件**，保持原被测字节不变；对应完整大小与摘要见 [PUBLIC_SOURCE_MAP.json](PUBLIC_SOURCE_MAP.json)。[exact_loss.hepta](source/exact_loss.hepta)是实际编译文本，[generate_exact_loss.py](source/generate_exact_loss.py)是与其逐字核对的生成源，[exact_reference.py](source/exact_reference.py)提供独立整数参考。
+
+两份包含私有宿主位置的部署清单未重新公开。公开索引保留它们的身份及编译器版本/摘要，但不是旧运行的原 manifest 或可复用授权。构建脚本仍要求真实 compiler export、bootstrap、recovery receipt、完整源清单和输入绑定；本目录供源码复核，新位置的运行需以实际路径形成自己的清单。冻结协议中的“尚未执行”字段是事前协议内容，实际执行状态见本 README 与 DERIVED_RESULTS.json。
