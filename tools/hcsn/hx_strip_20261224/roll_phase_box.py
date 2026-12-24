@@ -90,12 +90,23 @@ def bifurcation():
     }
 
 
-def step(state, drive, units=1, adapt=0):
+def tail_chart(z):
+    def point(t):
+        if abs(t) <= 3 * K:
+            return tone(t)
+        h = tone(3 * K)
+        x = 1 - (1 - h) / (1 + (1 + h) * (Box(abs(t), abs(t)) - 3))
+        return x if t > 0 else -x
+
+    return span(point(z.l), point(z.h))
+
+
+def step(state, drive, units=1, adapt=0, tail=False):
     b, u, v, s = state
     z = drive + 9 * b
     if adapt:
         z = z - adapt * s - Q(".25")
-    x = Q(".2") - Q(".09") * tanh(z)
+    x = Q(".2") - Q(".09") * (tail_chart(z) if tail else tanh(z))
     f, h = tube(x, units)
     a = clip(1 - u - v, INNER, ONE)
     j = a * f
@@ -114,16 +125,16 @@ POS = (between(".25", ".34"), between(".12", ".25"), between(".12", ".25"), ZERO
 NEG = (between("-.34", "-.22"), between("0", ".004"), between("0", ".004"), ZERO)
 
 
-def memory():
+def memory(tail=False):
     noise = between("-.25", ".25")
     output = {}
     for name, target, sign in (("high", POS, 1), ("low", NEG, -1)):
-        after, j = step(target, noise)
+        after, j = step(target, noise, tail=tail)
         assert contains(target, after)
         state = FULL
         report = []
         for t in range(1, 10):
-            state, m = step(state, noise + sign * 7)
+            state, m = step(state, noise + sign * 7, tail=tail)
             report.append([*map(bounds, state[:3]), bounds(m)])
             if contains(target, state):
                 break
@@ -133,17 +144,17 @@ def memory():
     return output
 
 
-def burst(eps=".002", width=5, adapt=16, show=False):
+def burst(eps=".002", width=5, adapt=16, show=False, tail=False):
     quiet = (between("-.265", "-.247"), *([between(".002", ".0028")] * 3))
     noise = span(-Q(eps), Q(eps))
-    initial, _ = step(quiet, noise, adapt=adapt)
+    initial, _ = step(quiet, noise, adapt=adapt, tail=tail)
     if show:
         print("quiet", list(map(bounds, initial)))
     assert contains(quiet, initial)
     state = quiet
     rows = []
     for i in range(1, 151):
-        state, j = step(state, noise + (8 if i <= width else 0), adapt=adapt)
+        state, j = step(state, noise + (8 if i <= width else 0), adapt=adapt, tail=tail)
         rows.append([*map(bounds, state), bounds(j)])
         if show and (i <= 20 or i % 20 == 0):
             print(i, *[tuple(round(v, 5) for v in bounds(x)) for x in (state[0], j, state[3])])

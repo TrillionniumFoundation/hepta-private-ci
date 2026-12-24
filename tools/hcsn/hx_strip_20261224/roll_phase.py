@@ -1,12 +1,31 @@
 """Continuous default boundary. Torch supports both directions and parameter gradients."""
 
 from functools import lru_cache
+import math
 import numpy as np
 import torch
 
 from roll_cell import compact
 
 SIZE = 256
+JOIN = math.tanh(3.0)
+
+
+def chart(z, tail=False):
+    """Same core, slower approach to saturation outside +/-3."""
+    if not tail:
+        return torch.tanh(z)
+    a = z.abs()
+    edge = 1 - (1 - JOIN) / (1 + (1 + JOIN) * (a - 3).clamp_min(0))
+    return torch.where(a <= 3, torch.tanh(z), torch.sign(z) * edge)
+
+
+def unchart(m, tail=False):
+    if not tail:
+        return torch.atanh(m)
+    a = m.abs()
+    d = 3 + ((1 - JOIN) / (1 - a) - 1) / (1 + JOIN)
+    return torch.where(a <= JOIN, torch.atanh(m), torch.sign(m) * d)
 
 
 @lru_cache(None)
@@ -47,7 +66,7 @@ def evolve(message, state, tab, f, h, q):
     return 0.35 * b + 0.65 * torch.tanh(w), v, j, 0.9 * s + 0.1 * j
 
 
-def run(sequence, state=None, *, gain=9.0, adapt=0.0, offset=0.0, inverse=False):
+def run(sequence, state=None, *, gain=9.0, adapt=0.0, offset=0.0, inverse=False, tail=False):
     """Return messages (or inverse currents), state, then diagnostic (b,J)."""
     if (
         sequence.ndim != 3
@@ -83,8 +102,8 @@ def run(sequence, state=None, *, gain=9.0, adapt=0.0, offset=0.0, inverse=False)
     z = state.unbind()
     for item in sequence.unbind(1):
         prior = feedback(z, gain, adapt, offset)
-        m = item if inverse else torch.tanh(item + prior)
-        out.append(torch.atanh(m) - prior if inverse else m)
+        m = item if inverse else chart(item + prior, tail)
+        out.append(unchart(m, tail) - prior if inverse else m)
         z = evolve(m, z, tab, f, h, q)
         trace.append(torch.stack((z[0], z[2]), -1))
     return torch.stack(out, 1), torch.stack(z), torch.stack(trace, 1)
@@ -96,11 +115,17 @@ def critical():
     return float(1 / (-0.09 * (1 - 2 * q) * (dh - 2 * (1 - 2 * q) * h * df)))
 
 
-def array_step(d, z, gain=9.0, adapt=0.0, offset=0.0):
+def array_step(d, z, gain=9.0, adapt=0.0, offset=0.0, tail=False):
     """FP64 numerical reference for large batches of independent memory cells."""
     tab, f, h, q = constants()
     b, u, v, s = z
-    m = np.tanh(d + gain * b - adapt * s - offset)
+    raw = d + gain * b - adapt * s - offset
+    m = np.tanh(raw)
+    if tail:
+        x = np.abs(raw)
+        m = np.where(
+            x <= 3, m, np.sign(raw) * (1 - (1 - JOIN) / (1 + (1 + JOIN) * np.maximum(x - 3, 0)))
+        )
     x = SIZE * (0.5 - 0.45 * m)
     i = (x + 0.5).astype(np.int64)
     r = x - i
