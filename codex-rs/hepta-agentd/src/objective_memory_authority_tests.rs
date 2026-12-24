@@ -445,6 +445,9 @@ async fn consume_reader_case(
     test.stop().await;
 }
 
+#[path = "objective_memory_classification_memory_tests.rs"]
+mod content_classification;
+
 #[path = "objective_memory_authority_reader_tests.rs"]
 mod stable_reader;
 
