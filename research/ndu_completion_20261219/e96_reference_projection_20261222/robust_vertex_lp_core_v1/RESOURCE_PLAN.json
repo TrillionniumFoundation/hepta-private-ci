@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.robust-vertex-LP.proposed-resource-profile.v1",
+  "source_only": true,
+  "fixed_matrix": {
+    "seeds": [
+      7103,
+      8207,
+      9301
+    ],
+    "records_per_seed": 2049,
+    "columns": 96,
+    "coefficient_records_per_seed": 196704
+  },
+  "unchanged_registered_scalar_implementation": "margin_simplex.Arithmetic.operation",
+  "explicit_new_dimension_and_profile": {
+    "free_dimension": 96,
+    "split_variables_primary": 192,
+    "split_variables_margin": 193,
+    "returned_fraction_bit_cap": 32768,
+    "old_strict_returned_bit_cap": 16384,
+    "raw_matrix_bit_cap": 16384,
+    "parsed_record_cap_per_API": 500000,
+    "scalar_attempt_cap_per_API": 700000000,
+    "global_pivots_per_proposal_API": 20000,
+    "full_scan_round_cap": 128,
+    "active_row_cap": 256,
+    "active_after_support_and_16_cuts_upper": 209,
+    "max_dictionary_rows": 449
+  },
+  "scope": {
+    "primary_goal": "Original uniform root; all hard rows weak and all root rows weak only as a closed relaxation",
+    "strict_goal": "Separate feasibility mode only; never root-optimality by max-min",
+    "constraints_dropped_from_full_verification": 0,
+    "mean_equalities_added": 0,
+    "guessed_bridge_or_curvature_bounds": 0,
+    "automatic_endpoint_runs": 0
+  },
+  "prospective_intake": {
+    "compressed_VERTEX_files_total_bytes": 60452088,
+    "note": "Input/output caller not frozen here. Original 4 MiB ReadSet and 8 MiB Book body limits cannot admit these 20 MiB gzip files unchanged.",
+    "must_declare_read_and_decompression_caps_before_dispatch": true
+  },
+  "arithmetic_limit_interpretation": {
+    "returned_bit_cap_is_not_a_completion_bound": true,
+    "generic_96_dimensional_basis_fractions_not_proved_to_fit_32768": true,
+    "all_exhaustion_status": "unresolved_incomplete",
+    "comparisons_and_GCD_bit_operations_not_claimed_as_registered_scalars": true,
+    "scalar_payload_worst_case_RAM_not_yet_a_measured_RSS_bound": true
+  },
+  "proposed_outer_hard_caps_for_later_caller": {
+    "H_seconds": 900,
+    "program_work_seconds": 840,
+    "final_seconds": 880,
+    "RAM_MiB": 4096,
+    "CPU_percent": 100,
+    "new_output_MiB": 192,
+    "new_output_files": 64,
+    "status": "Proposal only; Root must review/freeze before execution. No cap auto-increase."
+  },
+  "original_qualification_does_not_qualify_new_API": true,
+  "actual_execution_count": 0
+}
