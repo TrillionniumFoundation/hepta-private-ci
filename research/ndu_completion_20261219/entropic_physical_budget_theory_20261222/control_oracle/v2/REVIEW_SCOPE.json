@@ -1,0 +1,85 @@
+{
+  "schema": "linearizable-ndu-control-oracle.revision02.scope.v1",
+  "source_only": true,
+  "revision": 2,
+  "reason": "F1: pointwise HJB necessity does not follow from smooth value plus integrability, wellposedness and policy pasting.",
+  "preserved_original": [
+    {
+      "path": "/home/qian-qi/.cache/ndu-linearizable-ndu-control-oracle-282018167c22-v1/review_v1/CONTROL_ORACLE_ZH.md",
+      "bytes": 19514,
+      "sha256": "2d179d23c9e82d121aad870cc046ec5b940f0b52342f3b182b17c190f7107ec7"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-linearizable-ndu-control-oracle-282018167c22-v1/review_v1/MANIFEST.json",
+      "bytes": 2466,
+      "sha256": "d4d415c3c94a23fe0a50189b69fd839e6b2ad18cce0e59203693ad6b57b8a7ca"
+    }
+  ],
+  "independent_review_read": [
+    {
+      "path": "/home/qian-qi/.cache/ndu-linearizable-ndu-control-oracle-independent-review-282018167c22-v1/review_v1/REVIEW_ZH.md",
+      "bytes": 10711,
+      "sha256": "39c6f21e7189cca7457dfb189b2240b515c38ce0222d635b7adf924f158decde"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-linearizable-ndu-control-oracle-independent-review-282018167c22-v1/review_v1/MANIFEST.json",
+      "bytes": 1447,
+      "sha256": "d1b035860fbc51c8cb216b73582f9adbfc84a33f36518d8437713dd311afba13"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-linearizable-ndu-control-oracle-independent-review-282018167c22-v1/review_v1/READ_IDENTITIES.json",
+      "bytes": 2312,
+      "sha256": "3400bfc7df82ce4af954559c3d6d11541e828a9b4268dd5490e7c6e563f22b9d"
+    }
+  ],
+  "candidate_and_patch": [
+    {
+      "path": "/home/qian-qi/.cache/ndu-linearizable-ndu-control-oracle-282018167c22-v1/review_v2/CONTROL_ORACLE_ZH.md",
+      "bytes": 22789,
+      "sha256": "45a8bf21500181ceca798bd5f9f0ea3bc9e690bc8d19d5e02a4d907186190a6b"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-linearizable-ndu-control-oracle-282018167c22-v1/review_v2/REVISION_02.patch",
+      "bytes": 5343,
+      "sha256": "f7b03191eee002c18ffc80a45d61fc006e7e442aa4f618c23ff1a6776fe779e9"
+    }
+  ],
+  "changes": [
+    "Section 2 preserves the singleton-time beta counterexample, requires short-time Bellman/generator consistency (4a), and proves it for a finite fixed-action subclass by a control-uniform o(h) estimate (4b).",
+    "Section 8 explicitly carries the corresponding consistency requirement to the common-noise pointwise HJB; stochastic generator and normalization algebra are unchanged.",
+    "Final source-only status text records the create-only revision and preservation of review_v1."
+  ],
+  "unchanged": {
+    "all_original_display_blocks": 27,
+    "all_original_display_blocks_retained": true,
+    "verification_paragraph_equal": true,
+    "sections_3_through_7_equal": true
+  },
+  "mechanical_patch": {
+    "hunks": 4,
+    "added_lines": 35,
+    "removed_lines": 2,
+    "whole_original_plus_patch_equals_whole_candidate": true
+  },
+  "limits": [
+    "The sufficient finite-action subclass does not cover arbitrary measurable coefficients or discontinuous state-dependent action menus.",
+    "Ordinary partial-derivative HJB uses a finite-dimensional sufficient Markov state; a history DPP alone does not supply a path-space Ito theorem.",
+    "No general reset, jump, continuous solver, numerical qualification or global NN optimality is established."
+  ],
+  "execution": {
+    "h_process": false,
+    "ast": false,
+    "import": false,
+    "lp": false,
+    "model": false,
+    "smt": false,
+    "native": false,
+    "git": false
+  },
+  "preservation": {
+    "review_v1_modified": false,
+    "frozen_crra_modified": false,
+    "existing_results_modified": false
+  },
+  "independent_revision02_review": "Pending; review_v1 feedback is not claimed as review_v2 approval."
+}
