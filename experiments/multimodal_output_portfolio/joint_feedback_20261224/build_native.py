@@ -11,7 +11,7 @@ CRATES = ("types", "cognitive-types", "memory-retrieval", "intuition", "learning
 OWNER = "hepta-ndu/src/modality_portfolio.rs"
 
 
-def build(source, output, online=False):
+def build(source, output, online=False, live=False):
     output.mkdir(parents=True, exist_ok=False)
     members = ["hepta-" + name for name in CRATES] + ["utils/path-utils", "utils/absolute-path"]
     manifest = (source / "Cargo.toml").read_text(encoding="utf8")
@@ -30,7 +30,7 @@ def build(source, output, online=False):
                 hashes[rel.as_posix()] = hashlib.sha256(path.read_bytes()).hexdigest()
     (output / "src").mkdir()
     for name, path in [("modality_portfolio.rs", source / OWNER),
-                       ("main.rs", Path(__file__).with_name("bridge.rs"))]:
+                       ("main.rs", Path(__file__).with_name("owner.rs" if live else "bridge.rs"))]:
         hashes[name] = hashlib.sha256(path.read_bytes()).hexdigest()
         shutil.copyfile(path, output / "src" / name)
     (output / "bindings.json").write_text(json.dumps(hashes, indent=2))
@@ -67,5 +67,6 @@ if __name__ == "__main__":
     parser.add_argument("source", type=Path, help="Path to codex-rs")
     parser.add_argument("output", type=Path, help="A fresh build directory")
     parser.add_argument("--online", action="store_true")
+    parser.add_argument("--live", action="store_true")
     args = parser.parse_args()
-    build(args.source, args.output, args.online)
+    build(args.source, args.output, args.online, args.live)
