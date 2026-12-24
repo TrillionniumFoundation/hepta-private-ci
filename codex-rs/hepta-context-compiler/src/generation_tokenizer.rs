@@ -33,7 +33,7 @@ mod process;
 #[path = "generation_tokenizer_worker.rs"]
 mod worker;
 
-const PRODUCER_SHA256: &str = "c9d49344342b614e4d3afa3cd28cffa36dcd3e4c535586f40185c47c2d402a77";
+const PRODUCER_SHA256: &str = "05f3b47a061bf94cb0c60a26a442150a14ac9dab6364292e0c81903dfe8a6677";
 
 /// Physical locations; no PATH lookup, download or fallback is performed.
 #[derive(Clone, Debug)]
