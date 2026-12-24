@@ -125,7 +125,7 @@ def matches(y, target):
     return (y > 0) == (target > 0)
 
 
-def run(gates, t, delays):
+def run(gates, t, delays, *, details=False):
     assert gates.ndim == 5 and gates.shape[1:] == t.shape
     assert np.allclose(gates.sum(-1), 1, atol=2e-11, rtol=0)
     old, new = payload(t.shape[1])
@@ -185,6 +185,8 @@ def run(gates, t, delays):
     result["margin"] = margin
     result["confident_margin"] = np.where(confident, margin, 1.0)
     assert (result["confident_margin"] >= 0.3 - 1e-11).all()
+    if details:
+        return result, {k: val["strong"] for k, val in reports.items()}
     return result
 
 
