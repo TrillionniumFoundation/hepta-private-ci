@@ -1,0 +1,30 @@
+hia-asm.v1 hepta.hia.program.v8 decay_update
+exports(decay_update)
+fn decay_update(state:u64,p:u64,y:u64) -> (u64) effects(trap) entry(entry)
+block entry(state:u64,p:u64,y:u64)
+  max:u64 = const() {"value":281474976710656}
+  unit:u64 = const() {"value":4194304}
+  one:u64 = const() {"value":1}
+  a:bool = compare.le(state,max)
+  b:bool = compare.le(p,unit)
+  c:bool = compare.le(y,one)
+  ab:bool = bool.and(a,b)
+  ok:bool = bool.and(ab,c)
+  branch ok compute(state,p,y,unit,one) reject()
+block compute(old:u64,prob:u64,truth:u64,scale:u64,positive:u64)
+  num:u64 = const() {"value":15}
+  half:u64 = const() {"value":8}
+  den:u64 = const() {"value":16}
+  flip:u64 = int.sub.checked(scale,prob)
+  yes:bool = compare.eq(truth,positive)
+  err:u64 = select(yes,flip,prob)
+  loss:u64 = int.mul.checked(err,err)
+  raw:u64 = int.mul.checked(num,old)
+  bump:u64 = int.add.checked(raw,half)
+  prior:u64 = int.div.checked(bump,den)
+  new:u64 = int.add.checked(prior,loss)
+  ret(new)
+block reject()
+  error:u64 = const() {"value":18446744073709551615}
+  ret(error)
+end

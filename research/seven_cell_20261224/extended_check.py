@@ -72,9 +72,13 @@ def run(compiler,root):
         print("ok",target,flush=True)
 
     equals("hia_build","build_hia",compiler,root/"base")
-    for group in ("evidence","fund","trace","merge","branch","leaf","room","fold"):
+    for group in ("evidence","fund","trace","merge","branch","leaf","room","fold","linear","decay"):
         equals(group+"_build","build_more",group,compiler,root/group)
     equals("fold_edges","site_compact",root/"fold")
+    equals("linear_edges","linear_native",root/"linear")
+    equals("energy_score","energy_verify",HERE/"energy_log.json")
+    equals("decay_edges","decay_native",root/"decay")
+    equals("decay_check","decay_check",root/"decay")
     print(command("site_check",root/"room").decode().strip(),flush=True)
     equals("room_edges","room_fit","edges",root/"room")
     equals("room_value","room_value")

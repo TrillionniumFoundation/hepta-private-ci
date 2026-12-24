@@ -1,6 +1,8 @@
 # Hepta 的七类细胞能否持续改进自己
 
-**[七类职责与架构判断](CONTINUATION_ZH.md)** · [分支清点](inventory_new.json) · [真实共享编码与两代更新](SITE_ZH.md) · [表示下界](SITE_THEORY_ZH.md) · [复核 24 个 HIA 标量核](REPRODUCE_MORE.md)
+[新地点预设比较](ENERGY_ZH.md)中，趋势回归从验证第一降至未来 0.20398，输给频率 0.18520。折扣权重为 0.17912。[四个新 HIA 核](DECAY_ZH.md)用 72 字节数值状态复现了 392 次决策。[原件与重建](ENERGY_REPRODUCE.md)单列。
+
+**[七类职责与架构判断](CONTINUATION_ZH.md)** · [分支清点](inventory_new.json) · [真实共享编码与两代更新](SITE_ZH.md) · [表示下界](SITE_THEORY_ZH.md) · [复核 30 个 HIA 标量核](REPRODUCE_MORE.md)
 
 最直接的架构限制出现在预测头。一次编码供四个头读取的结果与各自独立编码一致。两代选择后的头仍输给同输入的简单趋势回归。在这批样本上，即使允许改变全部 49 个数值参数，原来的范围和投影也无法追平。详见上方推导。
 
