@@ -1,0 +1,123 @@
+{
+  "schema": "hepta.learn.har.a4-b1-failure-diagnosis.v1",
+  "status": "ORIGINAL_RETAINED_STORAGE_LIMIT_FAILURE",
+  "formal_job": {
+    "host": "rog",
+    "job_id": "1a2a5ead068-d253-17847",
+    "exit_code": 1,
+    "timed_out": false,
+    "cancelled": false,
+    "terminal_unix_ms": 1798081354683
+  },
+  "original_root": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b1-study-20261223-v1",
+  "failed_phase": "/home/qian-qi/hepta-cell-fcf2-learn-a4-b1-study-20261223-v1/units/a1.s0/phase.a4.a1.s0.optimizer.a1.s0.g2.step.048",
+  "phase_id": "a4.a1.s0.optimizer.a1.s0.g2.step.048",
+  "limit": {
+    "source": "/home/qian-qi/hepta-cell-fcf2-learn-a4-accounting-b1-20261223/source/runtime_measure.py",
+    "source_sha256": "c2e432b4a7b8b6405520854809018bef3cd855c357296190863a4835af7c50bf",
+    "symbol": "LIMIT_OUTPUT",
+    "bytes": 134217728,
+    "counter": "sum of lstat().st_size for all current independent regular files below the unit root",
+    "counter_is_not": [
+      "cumulative writes",
+      "physical allocated disk blocks",
+      "original h stdout/stderr byte count",
+      "historical filesystem peak"
+    ],
+    "existing_original_bytes_unchanged": true
+  },
+  "original_observations": {
+    "phase_before_retained_bytes": 134099498,
+    "phase_after_retained_bytes": 134903561,
+    "phase_excess_bytes": 685833,
+    "envelope_after_end_bytes": 134961820,
+    "envelope_excess_bytes": 744092,
+    "phase_error": null,
+    "phase_status": "FAILED",
+    "phase_native_exact": 17,
+    "phase_native_reserved": 17,
+    "phase_reader_exact": 0,
+    "phase_quiescent": true,
+    "unit_envelope_status": "KNOWN_RETURN",
+    "unit_envelope_budget_status": "VIOLATION",
+    "unit_gross_ns": 533651085122,
+    "total_shared_science_ns": 2739326130,
+    "unit_time_budget_within": true,
+    "whole_study_terminal": "RETURNED_INCOMPLETE"
+  },
+  "counts": {
+    "original_cost_rows": 358,
+    "COMPLETE": 357,
+    "FAILED": 1,
+    "UNKNOWN": 0,
+    "reader_confirmed": 4517,
+    "native_confirmed": 1921,
+    "known_reader_by_touched_unit": {
+      "each_of_eight_frozen": 286,
+      "first_hia_local": 2229
+    },
+    "known_native_by_touched_unit": {
+      "each_of_eight_frozen": 0,
+      "first_hia_local": 1921
+    },
+    "unstarted_units_not_promoted_to_completed_zero_cost_results": true
+  },
+  "causal_path": [
+    "All 17 prepaid native calls in g2 step 048 returned and were retained.",
+    "phase_finalize._finish_observed observes output over LIMIT_OUTPUT and changes COMPLETE to FAILED despite no callable exception.",
+    "The failed original phase is retained with all exact counts; the generation failure path does not replace it.",
+    "unit_envelope.close observes a quiescent KNOWN_RETURN but output budget VIOLATION and raises.",
+    "study_driver preserves the controller failure, all 358 costs and final INCOMPLETE records; authoritative h exit is 1."
+  ],
+  "E": {
+    "release_event_exists": false,
+    "scientific_E_model_call_claim": 0,
+    "independent_setup_curator_hash_catalog_is_not_learner_E_unlock": true,
+    "no_E_feature_or_label_payload_read_by_diagnosis": true
+  },
+  "original_files": [
+    {
+      "name": "ORIGINAL_CONTROLLER_FAILURE.json",
+      "bytes": 1541,
+      "sha256": "9550d9b4a7289bfa37875ca5a2692ca3b7bc1e59d0459d22d999bf1dbb1f9aea"
+    },
+    {
+      "name": "CONTROLLER_TERMINAL.json",
+      "bytes": 1387,
+      "sha256": "c95dfc206aad5fe91cbbff7ded1d739209353819cf36362a4ce9837c4c4625d2"
+    },
+    {
+      "name": "SCIENTIFIC_RESULT.json",
+      "bytes": 70145,
+      "sha256": "0082bf7c0a14a7993fbc5dcdd1f0ee80f1574d5bb0a31e796ee0661e3e179ad9"
+    },
+    {
+      "name": "GROSS_AND_SHARED_COST.json",
+      "bytes": 285890,
+      "sha256": "5a7262a28b2b461cb14e6caa7f64110c45db55edd5df918e902946a3e35c6ac9"
+    },
+    {
+      "name": "COST_RECORDS.json",
+      "bytes": 336035,
+      "sha256": "2b25a92040274af9c79ec75bdad078cef74460a1da2abeca471d0885a560f57a"
+    }
+  ],
+  "original_phase_files": [
+    {
+      "name": "ORIGINAL_PHASE_RESULT.json",
+      "bytes": 21197,
+      "sha256": "cfb62df693115b86baac29e996c7e91ba7bf67f60c688c0067526d1c44a13290"
+    },
+    {
+      "name": "COST_PROJECTION.json",
+      "bytes": 1255,
+      "sha256": "213ae1aaec68a247cafb8b8ce0468bb99bc5f5b2b2f013b2ab057c3aa5ef2ace"
+    }
+  ],
+  "readonly_projection_job": "1a2a6022b73-d253-17a1c",
+  "projection_file": "COST_FAILURE_PROJECTION_V1.json",
+  "future_work": "Metadata-only category/size accounting and static new storage proposal remain separate; no compression, removal, source or budget modification, study restart or new scientific execution.",
+  "postfailure_model_calls": 0,
+  "postfailure_qualification_runs": 0,
+  "original_retry_count": 0
+}
