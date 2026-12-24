@@ -1,0 +1,191 @@
+{
+  "adoption": false,
+  "checked_integer_distances": 84000,
+  "classifier_audit": {
+    "full_test": 10000,
+    "full_train": 500,
+    "half_test": 40000,
+    "half_train": 2000
+  },
+  "corpus_sha256": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+  "decision_digests": {
+    "buy": "fb67091504b666f393f1530f351a3fa5ae5168228b9aa06dcce5835be0402356",
+    "fitted_vote": "9a2b038a1bb82f0d02a79595a0ef91affc8a62811d3f4a295ace5cddedeadf1d",
+    "pooled": "dc01851d79c788f09ff4165ac9ba5e6c53c585ecb2a0a833c9621a82e4246277",
+    "selected": "7474ea5604ab9f86b80e1595412de67497d16bea4590f9ccbde09e4ca88a211f",
+    "source": "06195476edba5bf032120dfe350395c014a3b0f6397ea35007a07a7742152f42",
+    "split": "9b00c16ebb768011bd1218677dc4fa8a962c10adc0f5683d420fd429d3082f26",
+    "stop": "e7e2dcff542de95352682dc186432e98f0188084896773f1973276b0577d5305"
+  },
+  "examples": 10000,
+  "exemplars": 800,
+  "loss": {
+    "buy": {
+      "mean": 0.19009387755102042,
+      "purchase_count": 40000,
+      "split_minus_control": {
+        "descriptive_95": [
+          -0.029659046458557374,
+          -0.027835341296544663
+        ],
+        "mean": -0.02874719387755102,
+        "negative": 6968,
+        "positive": 523,
+        "sum_units": -112689,
+        "ties": 2509
+      },
+      "sum_units": 745168
+    },
+    "fitted_vote": {
+      "mean": 0.1555423469387755,
+      "purchase_count": 9940,
+      "split_minus_control": {
+        "descriptive_95": [
+          0.004720337297307941,
+          0.006888336172079813
+        ],
+        "mean": 0.005804336734693877,
+        "negative": 2229,
+        "positive": 5178,
+        "sum_units": 22753,
+        "ties": 2593
+      },
+      "sum_units": 609726
+    },
+    "pooled": {
+      "mean": 0.1601890306122449,
+      "purchase_count": 18647,
+      "split_minus_control": {
+        "descriptive_95": [
+          0.0005433624954578332,
+          0.0017719436269911463
+        ],
+        "mean": 0.0011576530612244897,
+        "negative": 476,
+        "positive": 2602,
+        "sum_units": 4538,
+        "ties": 6922
+      },
+      "sum_units": 627941
+    },
+    "selected": {
+      "mean": 0.1562408163265306,
+      "purchase_count": 10698,
+      "split_minus_control": {
+        "descriptive_95": [
+          0.0040689072353615255,
+          0.006142827458516024
+        ],
+        "mean": 0.005105867346938775,
+        "negative": 2144,
+        "positive": 4787,
+        "sum_units": 20015,
+        "ties": 3069
+      },
+      "sum_units": 612464
+    },
+    "source": {
+      "mean": 0.1614125,
+      "purchase_count": 20345,
+      "split_minus_control": {
+        "descriptive_95": [
+          -0.00051030602608427,
+          0.00037867337302304556
+        ],
+        "mean": -6.581632653061225e-05,
+        "negative": 277,
+        "positive": 1447,
+        "sum_units": -258,
+        "ties": 8276
+      },
+      "sum_units": 632737
+    },
+    "split": {
+      "mean": 0.16134668367346938,
+      "purchase_count": 22069,
+      "split_minus_control": {
+        "descriptive_95": [
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "negative": 0,
+        "positive": 0,
+        "sum_units": 0,
+        "ties": 10000
+      },
+      "sum_units": 632479
+    },
+    "stop": {
+      "mean": 0.16494540816326533,
+      "purchase_count": 0,
+      "split_minus_control": {
+        "descriptive_95": [
+          -0.005374290125616715,
+          -0.0018231588539751222
+        ],
+        "mean": -0.003598724489795919,
+        "negative": 4345,
+        "positive": 3867,
+        "sum_units": -14107,
+        "ties": 1788
+      },
+      "sum_units": 646586
+    }
+  },
+  "native": {
+    "calibration_steps": 192,
+    "fixed_rule_gate": 120000,
+    "kernel_sha256": {
+      "CTRL": "11f089909d1dcfe05e09c9debb44bc66bfbeda57994e5745470bde3bac300d19",
+      "LEARN": "169f909760f60e5020d2ed6d3f07c090b090deec32983dedfef5e2ee9197427f",
+      "PERC": "e3a4a96861421be7d75a586f5bd44493470d70c49609d8708d20186984ea726c",
+      "VERIFY": "98be80db59a1de281e814fc5bfaa623d373ff13fe8736b8719e183ab23ed640b"
+    },
+    "validation": {
+      "PERC": 50000,
+      "VERIFY": 50000
+    }
+  },
+  "price": 7,
+  "primary_source_minus_split": {
+    "descriptive_95": [
+      -0.00037867337302304556,
+      0.00051030602608427
+    ],
+    "mean": 6.581632653061225e-05,
+    "negative": 1447,
+    "positive": 277,
+    "sum_units": 258,
+    "ties": 8276
+  },
+  "selected": "hierarchical",
+  "six_votes": {
+    "bottom": {
+      "n": 1724,
+      "negative": 1447,
+      "net_units": 258,
+      "positive": 277
+    },
+    "checker": {
+      "n": 1601,
+      "negative": 1569,
+      "net_units": -11571,
+      "positive": 32
+    },
+    "left": {
+      "n": 1750,
+      "negative": 1536,
+      "net_units": -7460,
+      "positive": 214
+    },
+    "top": {
+      "n": 1698,
+      "negative": 1480,
+      "net_units": -4796,
+      "positive": 218
+    }
+  },
+  "supports_split": false,
+  "views": 4
+}
