@@ -24,6 +24,12 @@ def run(binary, rows, budget=216, should_fail=False):
     return float(val), int(used), list(map(int, routes))
 
 
+def structural_units(rows):
+    # One joint atom per distinct successor at this state and action.
+    # The immediate fee is identical across both innovations.
+    return 3*sum(len({rows[j][0],rows[j+1][0]}) for j in range(1,73,2))
+
+
 def oracle(gross):
     # E64 order. The comparison scan visits Emit, text, audio, image, video.
     vals, choice = list(gross), {}
@@ -76,6 +82,13 @@ def check(binary):
             hits.add((i-1)//2 if i else -1)
     if len(hits) != 5:
         raise AssertionError("root action coverage")
+    alias = rows.copy()
+    for j in range(9,73,2):
+        alias[j+1] = rows[j]
+    val, units, ends = run(binary, alias)
+    want, paths = oracle([r[1] for r in alias])
+    if units != structural_units(alias) or units != 120 or ends != paths or abs(val-want)>2e-14:
+        raise AssertionError("merged successors")
     run(binary, rows, 215, True)
     run(binary, rows[:-1], should_fail=True)
     rows[1][1] = float("nan")
