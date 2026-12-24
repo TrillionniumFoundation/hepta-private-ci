@@ -539,3 +539,13 @@ python "$src/roll_moment_step.py"
 python "$src/check_roll_moment_step.py"
 )
 ```
+
+完成两项语料的冻结对照后，以原始源验证位进行校准和按人复核。
+
+```bash
+(
+cd "$out"
+python "$src/roll_calibrate.py"
+python "$src/check_roll_calibrate.py"
+)
+```
