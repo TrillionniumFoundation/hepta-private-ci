@@ -1,5 +1,7 @@
 # 让原生精确损失核读取真实的历史接受集合
 
+后续在[新版前缀接口](PREFIX_HISTORY_ZH.md)中核对了全部 64 个前缀。新接口拒绝跨上下文使用旧回执，复核未重新派发。
+
 上游 [12 月 24 日的实现](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/ceb639241b8c07b792594de7651087b5b3393d75/research/cell_system_audit_20261223/mem_conditional_credit_v1/exact_loss_public_v1) 已完成 14 个数值用例，并指出实际所有者的历史前缀尚待消费。本次使用本研究分支原先保留的 64 项接受集合、原始完整父头和当时的 V1 候选，增加 **1 次** 精确损失调用。未重复上游 14 项用例。未重新调用旧 MEM、trace、forward 或 Reader，未运行训练或部署。
 
 ## 证据和结论
