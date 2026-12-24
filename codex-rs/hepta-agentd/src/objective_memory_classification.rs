@@ -338,3 +338,7 @@ impl AgentdMemoryClassificationOwnerV1 {
         Ok(cut)
     }
 }
+
+#[path = "objective_memory_classification_observation.rs"]
+mod observation;
+pub use observation::AgentdMemoryClassificationObservationV1;

@@ -39,6 +39,7 @@ mod objective_candidates;
 pub use initial_memory::AgentdCompiledMemoryContextV1;
 pub use initial_memory::AgentdInitialMemorySourceV1;
 pub use initial_memory::AgentdMemoryClassificationBindingV1;
+pub use initial_memory::AgentdMemoryClassificationObservationV1;
 pub use initial_memory::AgentdMemoryClassificationOwnerV1;
 pub use initial_memory::AgentdMemoryClassificationRecordV1;
 pub use initial_memory::AgentdMemoryClassificationV1;

@@ -402,6 +402,7 @@ use event_buffer::EventBuffer;
 pub use state::AgentdCompiledMemoryContextV1;
 pub use state::AgentdInitialMemorySourceV1;
 pub use state::AgentdMemoryClassificationBindingV1;
+pub use state::AgentdMemoryClassificationObservationV1;
 pub use state::AgentdMemoryClassificationOwnerV1;
 pub use state::AgentdMemoryClassificationRecordV1;
 pub use state::AgentdMemoryClassificationV1;

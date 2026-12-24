@@ -21,6 +21,7 @@ use super::AgentdState;
 #[path = "objective_memory_classification.rs"]
 mod classification;
 pub use classification::AgentdMemoryClassificationBindingV1;
+pub use classification::AgentdMemoryClassificationObservationV1;
 pub use classification::AgentdMemoryClassificationOwnerV1;
 pub use classification::AgentdMemoryClassificationRecordV1;
 pub use classification::AgentdMemoryClassificationV1;
