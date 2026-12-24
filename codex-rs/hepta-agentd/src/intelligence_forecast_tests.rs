@@ -486,3 +486,7 @@ mod qualification {
 #[cfg(target_os = "linux")]
 #[path = "intelligence_forecast_cold_tests.rs"]
 mod cold;
+
+#[cfg(target_os = "linux")]
+#[path = "intelligence_forecast_lookup_tests.rs"]
+mod lookup;

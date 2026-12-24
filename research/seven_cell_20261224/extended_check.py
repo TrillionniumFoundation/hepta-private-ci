@@ -83,6 +83,8 @@ def run(compiler,root):
     equals("scale_audit","scale_recheck",root/"decay")
     equals("forecast_check","forecast_audit")
     equals("forecast_cold_check","forecast_cold")
+    equals("read_score","read_score")
+    equals("read_diagnostic","read_diagnostic")
     equals("bikes_results","bikes_assess",HERE,"ad500e14beaca5e253b80935d66761b3d9bbe2e472e9be7360a4c5b483e0dad8")
     equals("bikes_bound_check","bikes_bound")
     equals("niche_edges","niche_native",root/"niche",root/"leaf")

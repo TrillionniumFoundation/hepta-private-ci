@@ -14,14 +14,18 @@ MEM = "7f7e756e5c84702ea96a10aef6588ed1b8e3712b1f37b873c7a2cc3df5cebf38"
 PRED = "b246c18ef90b7af5ad3433dc8d9e66adb99b8d5b7a3738118188959849bd9f0f"
 
 
-def memory(root):
+def memory(root,program=None):
+    if program is None:
+        program=[(g,op,21*(1<<19) if op==1 else 0)
+                 for g,op in [(7,1),(9,4),(9,1),(7,3),(9,3),(7,3),(9,3)]]
+    n=len(program)
     entries = [json.loads(v) for v in (root/"NATIVE.jsonl").read_bytes().splitlines()]
     log = [json.loads(v) for v in (root/"TRANSPORT.jsonl").read_bytes().splitlines()]
-    check(len(entries)==7 and len(log)==22 and log[-1]==dict(phase="port_closed",attempts=7,
-          confirmed_f0_calls=7,known_not_started=0,unknown_f0_attempts=0),"memory accounting")
+    check(len(entries)==n and len(log)==3*n+1 and log[-1]==dict(phase="port_closed",attempts=n,
+          confirmed_f0_calls=n,known_not_started=0,unknown_f0_attempts=0),"memory accounting")
     seen = {}
     calls = []
-    for i,(record,(slot,op)) in enumerate(zip(entries,[(7,1),(9,4),(9,1),(7,3),(9,3),(7,3),(9,3)],
+    for i,(record,(slot,op,operand)) in enumerate(zip(entries,program,
                                               strict=True)):
         begin,reply,end = log[3*i:3*i+3]
         check([r["phase"] for r in (begin,reply,end)]==["begin","reply","f0_confirmed"]
@@ -37,7 +41,7 @@ def memory(root):
         epoch,revision = values[3:5]
         check(values[2]==slot and seen.get(slot,source)==source,"MEM predecessor")
         target = epoch+int(op==4)
-        expected = (1,op,slot,epoch,revision,revision+1,target,0,21*(1<<19) if op==1 else 0)
+        expected = (1,op,slot,epoch,revision,revision+1,target,0,operand)
         check(struct.unpack("<8Qi",command)==expected,"macro program")
         prefix,returned = bytes(16),bytes(4)
         if op==3:
@@ -53,6 +57,29 @@ def memory(root):
     return calls
 
 
+def calculate(history,scores,y,counts):
+    trace = []
+    def f0(k,*args):
+        val = ref(k,*args)
+        trace.append([k,*args,val])
+        counts[k] += 1
+        return val
+    if y<0:
+        num = den = 0
+        for p,state in zip(scores,history,strict=True):
+            w = M
+            for k in range(8,0,-1):
+                w = f0("term",state-min(history),w,k)
+            for _ in range(7):
+                w = f0("term",w,w,0)
+            num = f0("sum",num,w,p)
+            den = f0("sum",den,w,1)
+        expect = f0("vote",num,den)
+    else:
+        expect = [f0("update",a,p,y) for a,p in zip(history,scores,strict=True)]
+    return dict(value=expect,trace=trace)
+
+
 def numeric(root,records):
     s,f,l = U//4,21*U//32,21*U//32
     scores = [s,f,l,(s+f)//2,(s+l)//2,f,(s+f+l+1)//3,s,f]
@@ -64,28 +91,12 @@ def numeric(root,records):
         request = read(root/f"{i:02}-begin.json")
         result = read(root/f"{i:02}-return.json")
         check(request==[i,history,scores,y],"PRED invocation order and state")
-        trace = []
-        def f0(k,*args):
-            val = ref(k,*args)
-            trace.append([k,*args,val])
-            counts[k] += 1
-            return val
+        expected=calculate(history,scores,y,counts)
         if y<0:
-            num = den = 0
-            for p,state in zip(scores,history,strict=True):
-                w = M
-                for k in range(8,0,-1):
-                    w = f0("term",state-min(history),w,k)
-                for _ in range(7):
-                    w = f0("term",w,w,0)
-                num = f0("sum",num,w,p)
-                den = f0("sum",den,w,1)
-            expect = f0("vote",num,den)
-            found.append(expect<<10)
+            found.append(expected["value"]<<10)
         else:
-            history = [f0("update",a,p,y) for a,p in zip(history,scores,strict=True)]
-            expect = history
-        check(result==dict(value=expect,trace=trace),"HIA readout")
+            history=expected["value"]
+        check(result==expected,"HIA readout")
         digests.append(digest(encode([request,result])))
     check(records["confidence_q32"]==found,"actual scores")
     return dict(count=dict(counts),calls=digests,final_loss=history)
