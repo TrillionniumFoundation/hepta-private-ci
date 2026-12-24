@@ -1,0 +1,138 @@
+{
+  "object": "17fb28c648034e490d3eed62718d347f1f026e5df07e225248662e11fbf79bf1",
+  "cases": [
+    {
+      "test": "random",
+      "n": 1040389,
+      "digest": "31c2cf7b5b3806613d385479f974e67b2ae4e607b0669ef7db421975003936bd",
+      "zero": 85925,
+      "tiny": 44723,
+      "overflow": 130811
+    },
+    {
+      "test": "edge",
+      "n": 193600,
+      "digest": "277327dfcef8da7db4ac534a87c67a37df2d6c2bf0880035615b0d445df6f6e6",
+      "zero": 35920,
+      "tiny": 9032,
+      "overflow": 20156
+    },
+    {
+      "test": "ties",
+      "n": 65536,
+      "digest": "eba3375805953e7131a12a4c1920999f3fa5e851e4b10b5b2a9cec40f328b710",
+      "zero": 1,
+      "tiny": 65535,
+      "overflow": 0
+    }
+  ],
+  "vjp": {
+    "inputs": 15688,
+    "products": 478484
+  },
+  "source": "f6d9e39f37dc45d327f6db33428ee58970ccceabb2535a5c179de35886b70443",
+  "training": 1347,
+  "test": 450,
+  "rows": [
+    {
+      "seed": 11,
+      "steps": 108,
+      "models": {
+        "base": {
+          "cpu": 3.1615256600000006,
+          "products": 0,
+          "trace": "2c637b59025683bd9f2615751e350bf9b6c4d86b6844bc2de3a990174c10c996",
+          "scores": "43dfd4efedf03be5f64d3b7c66b0d4c75eb15235824b5c871117698037c03183",
+          "correct": 436
+        },
+        "native": {
+          "cpu": 15.535297534,
+          "products": 283969152,
+          "trace": "2c637b59025683bd9f2615751e350bf9b6c4d86b6844bc2de3a990174c10c996",
+          "scores": "43dfd4efedf03be5f64d3b7c66b0d4c75eb15235824b5c871117698037c03183",
+          "correct": 436
+        }
+      }
+    },
+    {
+      "seed": 37,
+      "steps": 108,
+      "models": {
+        "native": {
+          "cpu": 16.33995208,
+          "products": 283969152,
+          "trace": "2b3d33fad67f854c1451e9eca4c2ca1638062dccc92d2f30472885279046712a",
+          "scores": "36edf50e8e6e883ce0c9fb98172817436d02587455ff1d50b25f883d26a93a02",
+          "correct": 435
+        },
+        "base": {
+          "cpu": 3.725941446,
+          "products": 0,
+          "trace": "2b3d33fad67f854c1451e9eca4c2ca1638062dccc92d2f30472885279046712a",
+          "scores": "36edf50e8e6e883ce0c9fb98172817436d02587455ff1d50b25f883d26a93a02",
+          "correct": 435
+        }
+      }
+    },
+    {
+      "seed": 83,
+      "steps": 108,
+      "models": {
+        "base": {
+          "cpu": 2.9777596889999955,
+          "products": 0,
+          "trace": "4bf40115cba9d820f097cee5a8776448b699e04c980f6c640d0beffdbe34f834",
+          "scores": "f4a0f9e05fcf8b881fb075837f1958cee53580fcf9672755229b46058ea43974",
+          "correct": 435
+        },
+        "native": {
+          "cpu": 16.198016269,
+          "products": 283969152,
+          "trace": "4bf40115cba9d820f097cee5a8776448b699e04c980f6c640d0beffdbe34f834",
+          "scores": "f4a0f9e05fcf8b881fb075837f1958cee53580fcf9672755229b46058ea43974",
+          "correct": 435
+        }
+      }
+    },
+    {
+      "seed": 127,
+      "steps": 108,
+      "models": {
+        "native": {
+          "cpu": 14.974651505999994,
+          "products": 283969152,
+          "trace": "553bb4a0d729317c49efc9eeac856281ea7d3bdde56899a3af61639e5b9e61ed",
+          "scores": "9df699554358d17dafba1765b57022b5c6b81be0b21c47adcf184eb9ee571012",
+          "correct": 431
+        },
+        "base": {
+          "cpu": 4.018141254,
+          "products": 0,
+          "trace": "553bb4a0d729317c49efc9eeac856281ea7d3bdde56899a3af61639e5b9e61ed",
+          "scores": "9df699554358d17dafba1765b57022b5c6b81be0b21c47adcf184eb9ee571012",
+          "correct": 431
+        }
+      }
+    },
+    {
+      "seed": 211,
+      "steps": 108,
+      "models": {
+        "base": {
+          "cpu": 3.041638391999996,
+          "products": 0,
+          "trace": "c744435443772a9f48a1863d0476b8febd8d4e41ce9857c1234e2ccb9f474568",
+          "scores": "c3094a0559031e97c8a64082a2de548b278b6a5fbceb5e54b22413e759cff7a5",
+          "correct": 433
+        },
+        "native": {
+          "cpu": 16.98498244400001,
+          "products": 283969152,
+          "trace": "c744435443772a9f48a1863d0476b8febd8d4e41ce9857c1234e2ccb9f474568",
+          "scores": "c3094a0559031e97c8a64082a2de548b278b6a5fbceb5e54b22413e759cff7a5",
+          "correct": 433
+        }
+      }
+    }
+  ]
+}
