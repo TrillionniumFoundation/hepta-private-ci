@@ -1,0 +1,194 @@
+{
+  "schema": "hepta.native-offline-admission.config.v6",
+  "supervisor_root": "/home/qian-qi/.cache/ndu-native-offline-admission-supervisor-282018167c22-v6",
+  "harness_root": "/home/qian-qi/.cache/ndu-native-target-readback-harness-282018167c22-v1",
+  "native_checkout": "/home/qian-qi/.cache/ndu-native-target-readback-harness-282018167c22-v1/native_checkout_v1",
+  "native_commit": "ca4bf923d0be4ce3679f4a067134b1d0a81513c3",
+  "harness_manifest": {
+    "bytes": 3734,
+    "sha256": "383987aadba7d26b2745f6de7f79d3fb174b553f0194a68bbcd1389fc2929e2d"
+  },
+  "prepared": {
+    "bytes": 4088,
+    "sha256": "e7eb6a9475552bc2a10e1f39531e2b926db9bd560c15858f573fc1ba734313c8"
+  },
+  "acquisition_result": {
+    "path": "source_acquisition_v1/RESULT.json",
+    "bytes": 3856,
+    "sha256": "5c46466a3ecf7f31835584ea74125f34d6ae2a87d0211fe82455227b01a88f3e"
+  },
+  "actual_receipts": {
+    "bytes": 126924,
+    "path": "materialization_delivery_v1/H_EXECUTIONS.json",
+    "sha256": "c3c9bda35c7f4711a23a8ed91f056a6ecbfb718d12f913a6a31a1cdadcbe28d9"
+  },
+  "native_lock_sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+  "cache_source": "/home/qian-qi/.cache/ndu-native-offline-admission-supervisor-282018167c22-v2/execution_v1/cargo_home",
+  "cargo": {
+    "path": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "bytes": 42865872,
+    "sha256": "f30f9fd1b1d0b8fd10dc33219eb4cd4bec3543f40e434ac71f5a03fd0359063f"
+  },
+  "rustc": {
+    "path": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "bytes": 646032,
+    "sha256": "ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75"
+  },
+  "stages": [
+    "prepare_owned",
+    "core_metadata",
+    "state_id_metadata"
+  ],
+  "phase_budgets": {
+    "prepare_owned": {
+      "program_seconds": 80,
+      "timeout_seconds": 90,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 536870912
+    },
+    "core_metadata": {
+      "program_seconds": 85,
+      "timeout_seconds": 90,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 1073741824,
+      "metadata_seconds": 65,
+      "lock_seconds": 5
+    },
+    "state_id_metadata": {
+      "program_seconds": 85,
+      "timeout_seconds": 90,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 1073741824,
+      "metadata_seconds": 65,
+      "lock_seconds": 5
+    }
+  },
+  "compile_authorized": false,
+  "native_run_authorized": false,
+  "cache_input_manifest": {
+    "path": "/home/qian-qi/.cache/ndu-native-offline-admission-supervisor-282018167c22-v6/inputs/PINNED_CACHE_INPUTS.json.xz",
+    "bytes": 117944,
+    "sha256": "f0df7bc2794c100640b4f43764f6c804bdceea36164a6048d917fc0fc9b391f9",
+    "plaintext_sha256": "da74634519f7f98e33d89ea8e4d4bde8f24a89c6936497145f9757b8e3de295c"
+  },
+  "parent_v1": {
+    "source_manifest_sha256": "3593b6618865cc979330ea907c8ad245ba2f26b9087bdabb92b4cd5ad90583dc",
+    "failed_prepare_job": "1a2a555e2fa-d253-16be6",
+    "failed_result_sha256": "855f984b93f4e854c44a54c1bc3c44dbdb82f2d18358ab5338a90149e171193d",
+    "preserved": true
+  },
+  "parent_v2": {
+    "source_manifest_sha256": "b0edc375a0aa4cdd3ce02e32cd6c12cbbd1ac0b209523800f63483662644be4f",
+    "prepare_job": "1a2a56dfe73-d253-16e02",
+    "prepare_result_sha256": "1456fbd17963ca46c6940c55920ce5bbf0dde639f750d6740b2eae87d628cca6",
+    "failed_core_metadata_job": "1a2a5742f1b-d253-16e74",
+    "failed_result_sha256": "ffe7e2c03dde2e6f97b0049afa4a7f90d4eda1041675c837f501032c6cd2717b",
+    "failure": "Popen stdin DEVNULL attempted /dev/null open; PermissionError before first Git child",
+    "cargo_started": false,
+    "state_id_metadata_started": false,
+    "preserved": true,
+    "public_result_package": "/home/qian-qi/.cache/ndu-native-offline-admission-execution-review-282018167c22-v2/MANIFEST.json",
+    "public_result_manifest_sha256": "a00718efa33d00f1f3c886f05f8dc5eb5cacec5272a18e4a9c6e763ee249d74f"
+  },
+  "parent_v3": {
+    "source_manifest_sha256": "fe13c04d4ec5f9abacb36ac62cb9daecf1dde8c0fb769ca5d8f40470a11188ee",
+    "failed_prepare_job": "1a2a57d6708-d253-16f63",
+    "failed_result_sha256": "1084e0e486d6cf569706d4c667af3f91b55dc9eba19c9206ed0a26ebdfbcd3a5",
+    "reason": "first pinned shared-source archive absent before cache copy",
+    "preserved": true,
+    "public_result_manifest_sha256": "954c5dcb9e487a1ef087e107fd449581409da55d2488b4ee1830f3853146fc14"
+  },
+  "parent_v4": {
+    "source_manifest_sha256": "573b91ee956c40284a5c044f864c69431bf0a7c9bb0ceb31e21250d9ad719761",
+    "published_source_commits": [
+      "c0ded5fe0d6fa9f60bba8d2a427080846289dd65",
+      "8891f14d670d49ee73c740174b40e83967ad1c53",
+      "ff0410be49f64ad44a2cb441406e2f59cc2b1fdb"
+    ],
+    "prepare_job": "1a2a591d37a-d253-17128",
+    "prepare_result_sha256": "bb938699bd28b30775902ef8fb1790b8241db40b1ffbf73dcca3a7937be3524b",
+    "failed_core_metadata_job": "1a2a593948a-d253-17157",
+    "failed_result_sha256": "d90615364e096bd3ecc4f18c30a94aee4b84deb625226a676a5b2dd23830d34d",
+    "failure": "actual Git child returned 128; Git internally opened /dev/null for reading and writing and was denied",
+    "cargo_started": false,
+    "state_id_metadata_started": false,
+    "preserved": true,
+    "public_result_manifest_sha256": "c0598448e6bd3371a2b01a2f0c3165c9af255070301bfc981d00aa5c97972ff7"
+  },
+  "isolation_device_exception": {
+    "path": "/dev/null",
+    "canonical_path_required": true,
+    "lstat_symlink_forbidden": true,
+    "descriptor_flags": [
+      "O_PATH",
+      "O_NOFOLLOW",
+      "O_CLOEXEC"
+    ],
+    "fstat_kind": "S_ISCHR",
+    "st_rdev_major": 1,
+    "st_rdev_minor": 3,
+    "allowed_access_fs": "LANDLOCK_ACCESS_FS_WRITE_FILE",
+    "allowed_access_mask": 2,
+    "identity_must_match_lstat_before_and_after": true,
+    "only_this_verified_open_object": true,
+    "dev_directory_write_allowed": false,
+    "other_paths_added": false,
+    "directory_rules_changed": false,
+    "network_rules_changed": false,
+    "fail_closed": true,
+    "runtime_verified": false
+  },
+  "parent_v5": {
+    "source_manifest_sha256": "96344eb4867fc502ddb55cd3815f4e091b0c7444e5fda93f58a147b1f90b5c94",
+    "published_source_commits": [
+      "f5adbc8b71b46dbcc886398f20afcec9b70c5ac1",
+      "02cdb55668ae25296fcb541768957de0d461a47a",
+      "873a6197a5014b5be4e4c8fd8eff04f60aecb73a",
+      "32ff505fb04a3444bd8da0da8e8a037b29d8551b"
+    ],
+    "prepare_job": "1a2a5a6650c-d253-172e0",
+    "prepare_result_sha256": "576ed174b33b086a3a25daedb8e4df6fc443c9fd08efa995ecb35987015800f2",
+    "core_metadata_job": "1a2a5a8d509-d253-17311",
+    "core_result_sha256": "85044a8d8d8ede97348f718f97d096aa7ebda8d6471f140629cf19584b830450",
+    "failed_state_metadata_job": "1a2a5ace8ef-d253-17340",
+    "failed_state_result_sha256": "014a5ba1c5d42519902383b59ad2c20305d2d2dca9cbcf250e2c9eba82070f5f",
+    "failure": "Cargo metadata killed by original FILE_COUNT_LIMIT; child returncode -15, complete streams; stopped chain",
+    "preserved": true,
+    "compiled_native": false,
+    "old_rust_tests": 0
+  },
+  "metadata_file_profile": {
+    "schema": "hepta.native-metadata.file-profile.v6",
+    "file_count_limit": 88000,
+    "prior_file_count_limit": 50000,
+    "directory_count_limit": 50000,
+    "sampled_stop_bytes": 6442450944,
+    "final_admission_bytes": 8589934592,
+    "source_root": "/home/qian-qi/.cache/ndu-native-fixed-archive-metadata-282018167c22-v1",
+    "source_manifest_sha256": "83eb5ce46bd77cb90233aaf4570123400fdc3a57d7d1231cdf1a95092e51c644",
+    "source_result_sha256": "ee0da50729ff0d9e55e8578cdaf889c98f943e62c174e050856e13d08240cf4f",
+    "components": {
+      "cargo_checksum_and_ok_allowance": 2610,
+      "fixed_archive_index_gitdb_files": 2511,
+      "git_metadata_mutation_file_headroom": 1024,
+      "observed_fixed_git_checkout_files": 4777,
+      "original_harness_files": 47,
+      "phase_and_control_file_headroom": 1024,
+      "registry_member_non_dirs": 75905
+    },
+    "envelope": 87898,
+    "rounded_spare_files": 102,
+    "registry_all_archives": 1305,
+    "registry_SHA_verified": 1305,
+    "registry_non_dirs": 75905,
+    "registry_implicit_directories": 13434,
+    "git_current_files": 4777,
+    "git_current_checkout_roots": 5,
+    "git_content_or_complete_future_checkout_bound_proved": false,
+    "state_failed_lock_closure_used": false,
+    "metadata_success_or_future_build_success_guaranteed": false,
+    "directory_disk_RAM_CPU_time_limits_changed": false,
+    "filesystem_network_permissions_changed_from_v5": false,
+    "assumptions": "At most one extraction of each fixed archive in the exclusive registry namespace; two per-crate Cargo metadata files. Observed fixed Git checkout files plus explicit 1024-file Git-metadata allowance. All remaining phase/control files share 1024-file allowance. Any extra growth remains subject to the guard; no arbitrary-Cargo theorem."
+  }
+}
