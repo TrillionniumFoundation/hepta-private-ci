@@ -9,8 +9,16 @@ from cohort import Table, evolve
 from invert_proof import verify
 
 
+def quadratic_axis(z):
+    m = np.floor(z + 0.5)
+    u = z - m
+    weights = (0.5 * (0.5 - u) ** 2, 0.75 - u * u, 0.5 * (0.5 + u) ** 2)
+    return m.astype(int), weights
+
+
 class Inverse:
-    def __init__(self):
+    def __init__(self, quadratic=False):
+        self.quadratic = quadratic
         fields = Table()
         s, c, p = fields.bank[0].numpy()
         self.s = s
@@ -38,9 +46,19 @@ class Inverse:
             xpos = np.clip(xpos, 1.0, 190.0)
             j = xpos.astype(int)
             f = xpos - j
+            if self.quadratic:
+                mid_x, wx = quadratic_axis(xpos)
 
             def value(u, tab):
                 p = (ages + u[:, None]) * 256
+                if self.quadratic:
+                    mid_t, wt = quadratic_axis(p)
+                    values = sum(
+                        wt[i] * wx[k] * tab[mid_t + i - 1, mid_x + k - 1]
+                        for i in range(3)
+                        for k in range(3)
+                    )
+                    return (weight * values).sum(1)
                 i = p.astype(int)
                 r = p - i
                 low = tab[i, j] * (1 - f) + tab[i, j + 1] * f
