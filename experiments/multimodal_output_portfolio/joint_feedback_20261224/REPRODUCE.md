@@ -120,3 +120,13 @@ python3 live_owner.py "$P/case" "$P/factorial" "$owner" "$P/owner" "$P/owner-res
 ```
 
 此构建以 [owner.rs](owner.rs) 为独立入口，逐次调用主干 MP1 与联合 Bellman 算子。原 [bridge.rs](bridge.rs) 仍用于完全枚举后的回放。两种二进制的输入协议不同。每个实时实验请求单独启动并关闭一个子进程，不需要 Agentd 或服务器凭据。运行不发布模型。
+
+### 误差分解和文字后验
+
+```bash
+python3 owner_calibration.py "$P/factorial" "$P/owner" "$P/owner-results.json" "$P/forecast-seal.json" "$P/owner-calibration.json"
+python3 test_text.py
+python3 text_posterior.py "$P/case" "$BANK" "$P/factorial" "$P/posterior" "$P/text-results.json" --original "$entry"
+```
+
+原生构建使用 rustc 1.100.0。以 [build_native.py](build_native.py) 生成的 bindings.json 为核对单位，实际构建目录的两组 177 项逐文件重算均为零差异。回放版本清单摘要为 `871cc953a1c27b4a7ee6c91abe53df11e271dfb91acc11c00108808d96bafb3f`，实时版本为 `11d4e8704d2831bd3ab3ff8ba8cb5df3d2a537fc433e8865aab443cf7164c1ce`。两者与固定主干的本地独立枚举一致。
