@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.native-state.reduced-dev-profile.proposal.v3",
+  "phase": "SOURCE_ONLY",
+  "new_build_authorized": false,
+  "explicit_environment": {
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_DEV_INCREMENTAL": "false",
+    "CARGO_INCREMENTAL": "0"
+  },
+  "feature_changes": [],
+  "manifest_changes": [],
+  "native_source_changes": [],
+  "core_profile_reused": false,
+  "cargo": {
+    "subcommand": "build",
+    "locked": true,
+    "offline": true,
+    "bin": "hepta-native-state-id-readback-reference",
+    "jobs": 2,
+    "profile": "dev",
+    "extra_config_cli": []
+  },
+  "limits": {
+    "build_outer_seconds": 900,
+    "build_program_seconds": 890,
+    "cargo_seconds": 885,
+    "memory_max_bytes": 4294967296,
+    "cpu_quota_percent": 200,
+    "sampled_storage_stop_bytes": 6442450944,
+    "final_storage_admission_bytes": 8589934592,
+    "max_files": 88000,
+    "max_directories": 50000
+  },
+  "preparation_proposed": {
+    "outer_seconds": 90,
+    "program_seconds": 80,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "metadata_commands": 0
+  },
+  "scope": "This is a source-only profile and integration contract; it is not an executable build authorization.",
+  "inherited_controller_fixed_environment": {
+    "RUSTFLAGS": "",
+    "CARGO_ENCODED_RUSTFLAGS": ""
+  },
+  "unfrozen_compiler_flag_sources_rejected": true,
+  "recognized_workspace_target_config": {
+    "relative_to_cwd": ".cargo/config.toml",
+    "bytes": 634,
+    "sha256": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80",
+    "requires_effective_environment": {
+      "RUSTFLAGS": "",
+      "CARGO_ENCODED_RUSTFLAGS": ""
+    },
+    "other_target_flags_rejected": true,
+    "source_config_modified": false
+  }
+}
