@@ -1,4 +1,5 @@
 """Git object coverage for one pinned tree plus all locally fetched branch tips."""
+
 import collections
 import functools
 import hashlib
@@ -18,18 +19,24 @@ def git(*args):
 def inventory(refs):
     # Read objects directly. Never follow a symlink or recursively load a gitlink.
     p = subprocess.Popen(["git", "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+
     def get(sha, kind):
         p.stdin.write(sha + b"\n")
         p.stdin.flush()
         identity, typ, size = p.stdout.readline().split()
         data = p.stdout.read(int(size))
-        if (p.stdout.read(1) != b"\n" or typ != kind or identity != sha or
-                hashlib.sha1(typ + b" " + size + b"\0" + data).hexdigest().encode() != sha):
+        if (
+            p.stdout.read(1) != b"\n"
+            or typ != kind
+            or identity != sha
+            or hashlib.sha1(typ + b" " + size + b"\0" + data).hexdigest().encode() != sha
+        ):
             raise ValueError(sha)
         return data
 
     seen = set()
     related = set()
+
     @functools.cache
     def visit(tree):
         data = get(tree, b"tree")
@@ -37,7 +44,7 @@ def inventory(refs):
         while pos < len(data):
             end = data.index(b"\0", pos)
             mode, name = data[pos:end].split(b" ", 1)
-            oid = data[end+1:end+21].hex().encode()
+            oid = data[end + 1 : end + 21].hex().encode()
             pos = end + 21
             if mode == b"160000":
                 links += 1
@@ -91,14 +98,26 @@ def inventory(refs):
     p.stdin.close()
     if p.wait() or baseline[0] != summary["paths"]:
         raise RuntimeError("incomplete inventory")
-    return dict(commit=BASE, tree=base.decode(), main=summary, unique_main_blobs=len(unique),
-                main_paths_by_root=roots, main_path_or_text_hits=related_roots, main_path_hits=baseline[1],
-                main_gitlinks=baseline[2], content_index_sha256=content.hexdigest(),
-                tip_manifest_sha256=hashlib.sha256(raw).hexdigest(), heads=len(tips),
-                tip_commits=len({r[0] for r in tips}), root_trees=len({r[1] for r in tips}),
-                walked_trees=visit.cache_info().currsize, all_referenced_blobs=len(seen),
-                heads_with_matching_paths=sum(h > 0 for n, h, k in counts),
-                matching_tree_or_leaf_ids=len(related), max_paths=max(n for n, h, k in counts))
+    return dict(
+        commit=BASE,
+        tree=base.decode(),
+        main=summary,
+        unique_main_blobs=len(unique),
+        main_paths_by_root=roots,
+        main_path_or_text_hits=related_roots,
+        main_path_hits=baseline[1],
+        main_gitlinks=baseline[2],
+        content_index_sha256=content.hexdigest(),
+        tip_manifest_sha256=hashlib.sha256(raw).hexdigest(),
+        heads=len(tips),
+        tip_commits=len({r[0] for r in tips}),
+        root_trees=len({r[1] for r in tips}),
+        walked_trees=visit.cache_info().currsize,
+        all_referenced_blobs=len(seen),
+        heads_with_matching_paths=sum(h > 0 for n, h, k in counts),
+        matching_tree_or_leaf_ids=len(related),
+        max_paths=max(n for n, h, k in counts),
+    )
 
 
 if __name__ == "__main__":
