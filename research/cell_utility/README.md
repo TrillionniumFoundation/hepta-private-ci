@@ -1,5 +1,7 @@
 # Hepta 能否从其他智能体的使用轨迹中持续学习
 
+**[第二轮实测与当前采用条件](ROUND2.md)**　新增助手端可见性复算、可撤回的宿主回调、零售闭环、隐私与并发实验、直接编辑和 Chain 故障恢复。以下保留第一轮基线。涉及助手端效果时，请以第二轮的较窄视角为准。
+
 2026-12-24 · [两仓审计](AUDIT.md) · [复现与材料核对](REPRODUCE.md) · [Chain 复算](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/b14c7bec6f36fa0cbbd248134f8f9319bfc27d2d/qualification/trajectory-useful-learning/CELL_PANEL.md) · [贡献归属](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/b14c7bec6f36fa0cbbd248134f8f9319bfc27d2d/formal/pon-nakamoto-v1/ADOPTED_ATTRIBUTION.md)
 
 **建议先做用户可撤回的本地技能学习，把跨用户模型发布留给独立验收。** 本次把公开模拟轨迹送进 Hepta 原生统计、神经元和路由，跑了本机多进程归并、跨副本撤回以及 Chain 独立代码复算。可以在不更新大模型主体的情况下学到何时回复、何时选择某个工具。还没有训练出能独立完成这些任务的学生，更没有获得可结算的有用功或新基础模型。
