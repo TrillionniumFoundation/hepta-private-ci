@@ -1,0 +1,125 @@
+{
+  "schema": "ndu.root.call-capsule-actual-review.v1",
+  "H": {
+    "job_id": "1a2a8f15602-d253-1e498",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "stdout_bytes": 285,
+    "stderr_bytes": 0,
+    "timed_out": false,
+    "cancelled": false
+  },
+  "request_digest": "afca0594522ba6aa83c9df2741beca457420f1222b27c645e9f7a403b0ddd963",
+  "full_original_files": 41,
+  "full_original_bytes": 323009,
+  "all_file_bytes_and_SHA_and_manifest_equal": true,
+  "all19_separate_query_results_equal_to_report_rows": true,
+  "finite_cases": 18,
+  "finite_passed": 18,
+  "SMT_started": 19,
+  "SMT_returned": 19,
+  "SAT": 7,
+  "UNSAT": 12,
+  "main_queries": {
+    "SAT": 3,
+    "UNSAT": 12
+  },
+  "countermodel_queries": {
+    "SAT": 4
+  },
+  "all_expected_results_equal": true,
+  "source_R2_compiler_inputs_leaf_evidence_before_after_equal": true,
+  "actual_solver": {
+    "binding_sha256": "47a3218e5e032a0d5b3ea0fdd581a721d1cb64f2ab7b7320549a8e2f41c86f61",
+    "library_sha256": "56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3",
+    "name": "Z3",
+    "version": "4.15.4"
+  },
+  "capsules": [
+    {
+      "id": "f0_f4_first",
+      "range": [
+        3737,
+        3784
+      ],
+      "call_pc": 3765,
+      "argument_offsets": [
+        -1088
+      ],
+      "destination_offset": -1120,
+      "caller_instructions": 7,
+      "return_prefix": 7,
+      "abort_prefix": 5
+    },
+    {
+      "id": "f8_f6_first",
+      "range": [
+        18888,
+        18949
+      ],
+      "call_pc": 18930,
+      "argument_offsets": [
+        -1248,
+        -1264
+      ],
+      "destination_offset": -1280,
+      "caller_instructions": 9,
+      "return_prefix": 9,
+      "abort_prefix": 7
+    },
+    {
+      "id": "f12_f11_first",
+      "range": [
+        25305,
+        25380
+      ],
+      "call_pc": 25361,
+      "argument_offsets": [
+        -784,
+        -800,
+        -848
+      ],
+      "destination_offset": -864,
+      "caller_instructions": 11,
+      "return_prefix": 11,
+      "abort_prefix": 9
+    }
+  ],
+  "explicit_assumptions": [
+    "Named callee return/abort and frame are the retained local Python x86/Core model theorem.",
+    "Callee preserves its return slot, arguments and bytes outside its exclusive result/private stack.",
+    "Returning callee restores entry RSP+8 and SysV callee-saved registers; abort never continues.",
+    "The complete fixed text is IMMUTABLE and DISJOINT from every writable caller/child stack byte.",
+    "The caller has reached this capsule with live source SSA values in the bound private slots.",
+    "Stack storage is valid and initialized; hardware faults, signals and concurrency are excluded.",
+    "The fixed Python source/x86 models and identified Z3 are trusted."
+  ],
+  "proof_elapsed_seconds": 0.7634113868698478,
+  "tracked_final": {
+    "passed": true,
+    "cases": 18,
+    "files": 41,
+    "bytes": 323009,
+    "tracked_io_final": {
+      "read_calls": 2400,
+      "os_open_attempts": 2400,
+      "os_read_calls": 5374,
+      "os_close_attempts": 2400,
+      "read_reserved": 74073697,
+      "read_returned": 74071297
+    },
+    "elapsed_before_stdout_seconds": 1.8199388668872416
+  },
+  "cost_scope": "Symbolic/checker IO and elapsed windows; not Native/model/GPU speed. Library and OS loader implicit reads are outside tracked IO.",
+  "SAT_model_text": "Diagnostic Z3 printer output only; printer may contain ellipses even when the separate 16384-character truncation flag is false. Saved full query and result bytes are retained; no complete serialized valuation is claimed.",
+  "whole_affine_proved": false,
+  "hardware_ISA_proved": false,
+  "production_adopted": false,
+  "serialized_receipt_execution_authority": false,
+  "new_leaf_SMT_or_Native_or_model": 0
+}
