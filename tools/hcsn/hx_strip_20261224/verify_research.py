@@ -15,7 +15,7 @@ NUMERIC = (
     "check_prefix check_fashion check_flow check_writer orientation check_choice check_selection "
     "check_moment_editor check_retention check_precision check_incremental check_rehearsal check_quadratic "
     "check_kana check_layers check_auditory check_listener check_score_edit check_score_route "
-    "check_carriers check_analog check_pilots check_views check_match check_single check_group_hia check_compact check_roll"
+    "check_carriers check_analog check_pilots check_views check_match check_single check_group_hia check_compact check_roll check_roll_har"
 ).split()
 
 
