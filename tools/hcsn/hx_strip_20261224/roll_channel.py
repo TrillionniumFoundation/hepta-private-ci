@@ -67,8 +67,8 @@ def material():
     return raw, group, actor, t
 
 
-def cache(label, kind):
-    return Path(f"roll_cache/channel_{label}_{kind}.npy")
+def cache(label, kind, prefix="channel"):
+    return Path(f"roll_cache/{prefix}_{label}_{kind}.npy")
 
 
 def setup():
@@ -78,13 +78,13 @@ def setup():
     Path("roll_cache").mkdir(exist_ok=True)
 
 
-def calc(part):
+def calc(part, arms=ARMS, mapping=transform, prefix="channel"):
     raw, g, _, t = material()
     table = {}
-    for name, gain in ARMS[part::BUCKETS]:
+    for name, gain in arms[part::BUCKETS]:
         label = key(name, gain)
         tic = cpu()
-        y = [transform(v, name, gain) for v in raw]
+        y = [mapping(v, name, gain) for v in raw]
         sec = cpu() - tic
         tic = cpu()
         v, _ = field.prepare(*y)
@@ -119,7 +119,7 @@ def calc(part):
                 w, record = field.select(z, g, t[0], kind, h, c)
             score = field.mm(z[168:][g > 1], w)
             record["digest"] = sha256(score.tobytes()).hexdigest()
-            np.save(cache(label, kind), score, allow_pickle=False)
+            np.save(cache(label, kind, prefix), score, allow_pickle=False)
             row[kind] = record
             print(
                 label,
@@ -130,19 +130,21 @@ def calc(part):
                 flush=True,
             )
         del z, h
-    save("channel_" + str(part), table)
+    save(prefix + "_" + str(part), table)
 
 
-def read():
+def read(prefix="channel"):
     return {
-        name: x for i in range(BUCKETS) for name, x in sw.read("roll_channel_" + str(i)).items()
+        name: x
+        for i in range(BUCKETS)
+        for name, x in sw.read("roll_" + prefix + "_" + str(i)).items()
     }
 
 
-def select(rows, kind):
+def select(rows, kind, arms=ARMS):
     return {
-        name: min((key(a, g) for a, g in ARMS if a == name), key=lambda q: rows[q][kind]["val"])
-        for name in BASE + SWEEP
+        name: min((key(a, g) for a, g in arms if a == name), key=lambda q: rows[q][kind]["val"])
+        for name in dict.fromkeys(a for a, _ in arms)
     }
 
 
