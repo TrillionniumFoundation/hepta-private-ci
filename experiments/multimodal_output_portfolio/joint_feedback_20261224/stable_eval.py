@@ -12,7 +12,7 @@ from exit_eval import contrast, forecast, lock as raw_lock, support
 from exit_tree import CONSTANT, Exit, FEES, POLICY, propose
 from exit_fit import LABELS
 from resource_opt import require
-from stable_fit import Protected, data, sources
+from guarded_vote_fit import Protected, data, sources
 
 
 def lock():

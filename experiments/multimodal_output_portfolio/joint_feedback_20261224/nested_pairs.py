@@ -11,7 +11,7 @@ from nested_game import coefficients, mixture
 from nested_eval import alternatives, lock
 from nested_fit import LABELS, cases
 from nested_band import Band
-from stable_fit import data
+from guarded_vote_fit import data
 from resource_opt import require
 import numpy as np
 

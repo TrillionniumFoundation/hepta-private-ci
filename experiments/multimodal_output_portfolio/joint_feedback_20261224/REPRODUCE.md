@@ -557,7 +557,7 @@ python3 exit_eval.py
 python3 exit_live.py "$DEBIT"
 python3 exit_swap.py
 python3 verify_exit.py
-python3 stable_fit.py
+python3 guarded_vote_fit.py
 python3 stable_eval.py
 python3 stable_live.py "$DEBIT" "$STABLE"
 python3 verify_stable.py
@@ -582,7 +582,7 @@ python3 verify_nested.py
 
 ~~~
 python3 test_clock_game.py
-python3 clock_fit.py
-python3 clock_eval.py
+python3 viewer_clock_fit.py
+python3 viewer_clock_eval.py
 python3 verify_clock_game.py
 ~~~

@@ -12,14 +12,14 @@ from exit_fit import LABELS
 from exit_tree import CONSTANT
 from nested_game import problem
 from resource_opt import require
-from stable_fit import data
+from guarded_vote_fit import data
 
 CHARGES = (0, 1)
 
 
 def sources():
     return {k: digest(k) for k in ("NESTED.md", "nested_fit.py", "nested_game.py", "test_nested.py",
-            "exit_fit.py", "exit_tree.py", "stable_fit.py", "audience_transport.py", "audience-live.json",
+            "exit_fit.py", "exit_tree.py", "guarded_vote_fit.py", "audience_transport.py", "audience-live.json",
             "audience-cal-bank.json")}
 
 

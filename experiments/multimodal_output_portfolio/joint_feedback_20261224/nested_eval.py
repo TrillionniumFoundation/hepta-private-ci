@@ -12,7 +12,7 @@ from exit_tree import CONSTANT, Exit
 from nested_fit import LABELS, cases, sources
 from nested_game import mixture, problem
 from resource_opt import require
-from stable_fit import data
+from guarded_vote_fit import data
 
 
 def lock():
