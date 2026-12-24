@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.native-offline-admission.config.v2",
+  "supervisor_root": "/home/qian-qi/.cache/ndu-native-offline-admission-supervisor-282018167c22-v2",
+  "harness_root": "/home/qian-qi/.cache/ndu-native-target-readback-harness-282018167c22-v1",
+  "native_checkout": "/home/qian-qi/.cache/ndu-native-target-readback-harness-282018167c22-v1/native_checkout_v1",
+  "native_commit": "ca4bf923d0be4ce3679f4a067134b1d0a81513c3",
+  "harness_manifest": {
+    "bytes": 3734,
+    "sha256": "383987aadba7d26b2745f6de7f79d3fb174b553f0194a68bbcd1389fc2929e2d"
+  },
+  "prepared": {
+    "bytes": 4088,
+    "sha256": "e7eb6a9475552bc2a10e1f39531e2b926db9bd560c15858f573fc1ba734313c8"
+  },
+  "acquisition_result": {
+    "path": "source_acquisition_v1/RESULT.json",
+    "bytes": 3856,
+    "sha256": "5c46466a3ecf7f31835584ea74125f34d6ae2a87d0211fe82455227b01a88f3e"
+  },
+  "actual_receipts": {
+    "bytes": 126924,
+    "path": "materialization_delivery_v1/H_EXECUTIONS.json",
+    "sha256": "c3c9bda35c7f4711a23a8ed91f056a6ecbfb718d12f913a6a31a1cdadcbe28d9"
+  },
+  "native_lock_sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+  "cache_source": "/home/qian-qi/.cache/ndu-mp1-cost-test-282018167c22-v1/cargo_home",
+  "cargo": {
+    "path": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "bytes": 42865872,
+    "sha256": "f30f9fd1b1d0b8fd10dc33219eb4cd4bec3543f40e434ac71f5a03fd0359063f"
+  },
+  "rustc": {
+    "path": "/home/qian-qi/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "bytes": 646032,
+    "sha256": "ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75"
+  },
+  "stages": [
+    "prepare_owned",
+    "core_metadata",
+    "state_id_metadata"
+  ],
+  "phase_budgets": {
+    "prepare_owned": {
+      "program_seconds": 80,
+      "timeout_seconds": 90,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 536870912
+    },
+    "core_metadata": {
+      "program_seconds": 85,
+      "timeout_seconds": 90,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 1073741824,
+      "metadata_seconds": 65,
+      "lock_seconds": 5
+    },
+    "state_id_metadata": {
+      "program_seconds": 85,
+      "timeout_seconds": 90,
+      "cpu_quota_percent": 100,
+      "memory_max_bytes": 1073741824,
+      "metadata_seconds": 65,
+      "lock_seconds": 5
+    }
+  },
+  "compile_authorized": false,
+  "native_run_authorized": false,
+  "cache_input_manifest": {
+    "path": "/home/qian-qi/.cache/ndu-native-offline-admission-supervisor-282018167c22-v2/inputs/PINNED_CACHE_INPUTS.json.xz",
+    "bytes": 117664,
+    "sha256": "f0df5d8fab26e7f874511c89e939e6dcc51e557d182893e2a2c780a8392f7589",
+    "plaintext_sha256": "678d34c07e482f3b691b08f8bec85f663b77b5d5e3cd2259ef56acef37db431e"
+  },
+  "parent_v1": {
+    "source_manifest_sha256": "3593b6618865cc979330ea907c8ad245ba2f26b9087bdabb92b4cd5ad90583dc",
+    "failed_prepare_job": "1a2a555e2fa-d253-16be6",
+    "failed_result_sha256": "855f984b93f4e854c44a54c1bc3c44dbdb82f2d18358ab5338a90149e171193d",
+    "preserved": true
+  }
+}
