@@ -1,0 +1,55 @@
+{
+  "source_before": {
+    "head": "d4ea41d2a699c53ae3bae08c78a309ea083b944b",
+    "prepared_files_unchanged": 11,
+    "extra_toolchain_guard": true,
+    "both_original_artifact_pairs_unchanged": true
+  },
+  "tools": {
+    "cargo": {
+      "argv": [
+        "/home/alex/.cargo/bin/cargo",
+        "--version"
+      ],
+      "stdout": "cargo 1.96.0 (30a34c682 2026-05-25)\n",
+      "stderr": ""
+    },
+    "rustc": {
+      "argv": [
+        "/home/alex/.cargo/bin/rustc",
+        "--version"
+      ],
+      "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\n",
+      "stderr": ""
+    },
+    "rustup": {
+      "argv": [
+        "/home/alex/.cargo/bin/rustup",
+        "show",
+        "active-toolchain"
+      ],
+      "stdout": "1.96.0-x86_64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)\n",
+      "stderr": ""
+    }
+  },
+  "bash_script_sha256": "7beb472e20dcd4baa3e89679c9dfe1a4d3d44056fee986a0c40ca582ca5aff49",
+  "workflow_source_sha256": "affb60bb25bdb916eb3063539c8e20f88246ef0651010e8aaa8e72df35466fba",
+  "original_artifact_result_pins": [
+    {
+      "name": "release",
+      "path": "/home/alex/work/cell-fcf2-v8-smoke-feature-evidence-v1-20261223/official-release-v1/RESULT.json",
+      "sha256": "27aaf7ccd9d1f80d76bf210e0383858a92710b1db40c00ee66f8a0d18153ba13",
+      "SANDBOX": "false"
+    },
+    {
+      "name": "sandbox",
+      "path": "/home/alex/work/cell-fcf2-v8-default-sandbox-evidence-v1-20261223/official-artifacts-v2/RESULT.json",
+      "sha256": "f20e83a47bd30806285b4c0e97134f8b65bad3038362dbbac39b3233cd3dd41c",
+      "SANDBOX": "true"
+    }
+  ],
+  "scope": "Exact patched Cargo-smoke block with published same-version official artifact pairs; not a new Bazel source build",
+  "automatic_retries": 0,
+  "test_cases_added": 0,
+  "resource_profile": "Original dev defaults; no disabled assertions; build jobs1"
+}
