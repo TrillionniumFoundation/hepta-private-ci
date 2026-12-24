@@ -1,0 +1,151 @@
+--- a/source_v1/query_selection.v2.py
++++ b/source_v1/query_receipt.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
++"""Project typed stop evidence of one fixed terminal job; no provider calls."""
+-"""Read only public business columns of one original account ledger."""
+ import hashlib
+ import json
+ import os
+@@ -12,16 +12,14 @@
+ RELEASE = Path("/home/qian-qi/.hepta-colab-releases/private-owned-encoder-v1")
+ STATE = Path("/home/qian-qi/.local/state/hepta-colab")
+ KEY = "ndu-omni-protected-reference-282018167c22-v1"
+-SUBMISSION = "ndu-omni-fulltext-protected-reference-282018167c22-v1"
+ OTHER = "hc-88351f1e0597cf4c7264aa7df1830809f6cde738"
++TARGET_JOB = "4863f1ae-187c-401d-a8b1-8346a9dc848e"
+-BA1F = "ba1f583c-63e4-4ce7-b696-0690e808472f"
+-UNKNOWN = "5e92790d-ceae-4cf4-b47e-47f96a344d76"
+ RECORD_SHA = "a8cbaaff697e7b1f9ca304eab599e2d4e965edcd10a11ea1a0cfc8f10bf5914b"
+ ACTIVE = {"queued", "dispatched", "running", "cancel_requested", "unknown"}
+ START = time.monotonic_ns()
+ CPU = time.process_time_ns()
+ COUNTERS = {"regular_bytes_returned": 0, "regular_reads": 0, "sql_progress_calls": 0}
++RESULT = {"schema": "hepta.local-selected-terminal-receipt-observation.v1",
+-RESULT = {"schema": "hepta.local-selection-ledger-observation.v1",
+           "provider_calls": 0, "credential_store_reads": 0,
+           "create_gate_passed": False, "remote_idle_proven": False,
+           "runtime_ownership_transferred": False, "record_mutations": 0,
+@@ -139,34 +137,94 @@
+         need(db.execute("PRAGMA query_only").fetchone()[0] == 1, "query_only_required")
+         db.execute("PRAGMA mmap_size=0")
+         db.execute("PRAGMA cache_size=-1024")
++        need(db.execute("PRAGMA encoding").fetchone()[0] == "UTF-8", "original_ledger_utf8")
++        columns = ("job_id", "payload_sha256", "endpoint", "kernel_id", "session_id")
++        meta = db.execute("""SELECT job_id,payload_sha256,endpoint,kernel_id,session_id,
++          profile_hash,runner_sha256,state,submit_attempts,
++          json_valid(receipt_json) AS receipt_valid,
++          length(CAST(receipt_json AS BLOB)) AS receipt_bytes,
++          CASE WHEN length(CAST(receipt_json AS BLOB)) BETWEEN 1 AND 65536
++               THEN CAST(receipt_json AS BLOB) ELSE NULL END AS receipt_blob
++          FROM jobs WHERE job_id=? LIMIT 2""", (TARGET_JOB,)).fetchall()
++        need(len(meta) == 1, "one_fixed_original_job")
++        job = dict(meta[0])
++        raw = job.pop("receipt_blob")
++        COUNTERS["receipt_blob_bytes_returned"] = len(raw) if type(raw) is bytes else 0
++        need(type(raw) is bytes and len(raw) == job["receipt_bytes"]
++             and 0 < len(raw) <= 65536, "bounded_complete_stored_receipt")
++        RESULT["ledger_receipt_bytes"] = {
++            "job_id": TARGET_JOB, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
++            "scope": "Complete UTF-8 receipt_json bytes stored in the original SQLite row; "
++                     "not a claim about unretained provider status.json formatting."}
++        need(job["receipt_valid"] == 1, "recorded_receipt_valid_json")
++        typed = dict(db.execute("""SELECT
++          json_type(receipt_json,'$.state') AS state_type,
++          json_extract(receipt_json,'$.state') AS state_value,
++          json_type(receipt_json,'$.exit_code') AS exit_code_type,
++          json_extract(receipt_json,'$.exit_code') AS exit_code_value,
++          json_type(receipt_json,'$.cloud_execution_stopped') AS stopped_type,
++          json_extract(receipt_json,'$.cloud_execution_stopped') AS stopped_value,
++          json_type(receipt_json,'$.cloud_process_group_alive') AS group_alive_type,
++          json_extract(receipt_json,'$.cloud_process_group_alive') AS group_alive_value
++          FROM jobs WHERE job_id=?""", (TARGET_JOB,)).fetchone())
++        expressions = []
++        for name in columns:
++            expressions += [f"json_type(receipt_json,'$.{name}') AS {name}_type",
++                            f"json_extract(receipt_json,'$.{name}') AS {name}_value"]
++        identity_values = dict(db.execute("SELECT " + ",".join(expressions) +
++                              " FROM jobs WHERE job_id=?", (TARGET_JOB,)).fetchone())
++        identities = {}
++        for name in columns:
++            value, kind = identity_values[name + "_value"], identity_values[name + "_type"]
++            need(type(job[name]) is str and len(job[name].encode()) <= 512, "bounded_source_identity")
++            identities[name] = {"json_type": kind,
++                "source_value_sha256": digest(job[name]),
++                "receipt_value_sha256": digest(value) if type(value) is str else None,
++                "equal": kind == "text" and type(value) is str and value == job[name]}
++        checks = {
++            "source_state_succeeded": job["state"] == "succeeded",
++            "source_attempt_exact_one": type(job["submit_attempts"]) is int and job["submit_attempts"] == 1,
++            "receipt_state_succeeded": typed["state_type"] == "text" and typed["state_value"] == "succeeded",
++            "exit_exact_integer_zero": typed["exit_code_type"] == "integer" and
++                                      type(typed["exit_code_value"]) is int and typed["exit_code_value"] == 0,
++            "stopped_json_true": typed["stopped_type"] == "true" and typed["stopped_value"] == 1,
++            "group_alive_json_false": typed["group_alive_type"] == "false" and typed["group_alive_value"] == 0,
++            "all_five_identity_fields_equal": all(v["equal"] for v in identities.values()),
++            "same_selected_endpoint": job["endpoint"] == selected["endpoint"],
++            "same_other_kernel": job["kernel_id"] == other.get("kernel_id"),
++            "same_other_profile": job["profile_hash"] == other.get("profile_hash"),
++            "runner_matches_original_pinned_release":
++                job["runner_sha256"] == "80b94654b31fb659a1468f4ffa634ce31f99f13308275684da6c0ed74fa37171"}
++        # Wrong JSON object/array/text values are never echoed as an error payload.
++        public_typed = {k: v for k, v in typed.items() if k.endswith("_type")}
++        states = {"succeeded", "failed", "cancelled", "timed_out", "starting", "running", "unknown"}
++        public_typed["state_value"] = (typed["state_value"] if typed["state_type"] == "text"
++                                       and typed["state_value"] in states else None)
++        public_typed["exit_code_value"] = (typed["exit_code_value"]
++            if typed["exit_code_type"] == "integer" and type(typed["exit_code_value"]) is int else None)
++        for name in ("stopped", "group_alive"):
++            public_typed[name + "_value"] = (typed[name + "_value"]
++                if typed[name + "_type"] in ("true", "false")
++                and type(typed[name + "_value"]) is int and typed[name + "_value"] in (0, 1) else None)
++        RESULT["terminal_typed_fields"] = public_typed
++        RESULT["receipt_identity_fields"] = identities
++        RESULT["original_job_checks"] = checks
++        RESULT["original_job_stop_proof_complete"] = all(checks.values())
++        active = db.execute("""SELECT job_id,state,submit_attempts,kernel_id,profile_hash
++          FROM jobs WHERE endpoint=? AND state IN ('queued','dispatched','running',
++          'cancel_requested','unknown') ORDER BY job_id LIMIT 513""",
++          (selected["endpoint"],)).fetchall()
++        need(len(active) <= 512, "active_projection_cap")
++        RESULT["same_endpoint_active_or_unknown"] = len(active)
++        RESULT["current_endpoint_no_registered_active_or_unknown"] = len(active) == 0
++        RESULT["active_or_unknown_jobs"] = [
++            {"job_id": x["job_id"], "state": x["state"], "submit_attempts": x["submit_attempts"],
++             "kernel_id_sha256": digest(x["kernel_id"]), "profile_hash": x["profile_hash"]}
++            for x in active]
++        RESULT["local_reuse_prerequisites_observed"] = all(checks.values()) and not active
++        RESULT["ledger_snapshot"] = {"path": str(ledger), "files_before": sizes,
++                                     "is_sql_transaction_snapshot": True}
++        del raw, job, identity_values
+-        rows = db.execute("""SELECT job_id,idempotency_key,profile_hash,runner_sha256,
+-          endpoint,kernel_id,session_id,state,submit_attempts,worker_pid,worker_start_ticks,
+-          created_at,updated_at,dispatched_at,cancel_requested_at,error_code,
+-          receipt_json IS NOT NULL AS receipt_present,
+-          manifest_json IS NOT NULL AS manifest_present
+-          FROM jobs WHERE endpoint=? OR job_id IN (?,?) OR idempotency_key=?
+-          ORDER BY job_id LIMIT 513""", (selected["endpoint"], BA1F, UNKNOWN, SUBMISSION)).fetchall()
+-        need(len(rows) <= 512, "job_projection_cap")
+-        projected = []
+-        for row in rows:
+-            item = dict(row)
+-            item["same_endpoint"] = item["endpoint"] == selected["endpoint"]
+-            item["same_other_kernel"] = item["kernel_id"] == other.get("kernel_id")
+-            item["same_other_profile"] = item["profile_hash"] == other.get("profile_hash")
+-            for key in ("endpoint", "kernel_id", "session_id", "idempotency_key"):
+-                value = item.pop(key)
+-                item[key + "_sha256"] = digest(value)
+-            projected.append(item)
+-        events = db.execute("""SELECT e.job_id,e.event,COUNT(*) AS event_count,MIN(e.at) AS first_at,
+-          MAX(e.at) AS last_at FROM events e JOIN jobs j ON e.job_id=j.job_id
+-          WHERE j.endpoint=? OR j.job_id IN (?,?) OR j.idempotency_key=?
+-          GROUP BY e.job_id,e.event ORDER BY e.job_id,e.event LIMIT 8193""",
+-          (selected["endpoint"], BA1F, UNKNOWN, SUBMISSION)).fetchall()
+-        need(len(events) <= 8192, "event_projection_cap")
+-        RESULT.update(ledger_snapshot={"path": str(ledger), "files_before": sizes,
+-                                      "is_sql_transaction_snapshot": True},
+-                      jobs=projected, events=[dict(e) for e in events],
+-                      same_endpoint_active_or_unknown=sum(x["same_endpoint"] and x["state"] in ACTIVE for x in projected))
+     except BaseException as exc:
+         primary = exc
+         raise
