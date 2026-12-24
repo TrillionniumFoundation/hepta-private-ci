@@ -172,13 +172,16 @@ class Host:
         self.last_clock = 0
         self.db = connect(path, initialize)
         try:
-            if initialize:
-                with self.db as db:
-                    db.execute("BEGIN IMMEDIATE")
-                    db.execute("CREATE TABLE floor (node, issuer, plan, revision, serial, observed)")
-                    db.execute("INSERT INTO floor VALUES (?,?,?,0,0,0)", self.scope)
+            with self.db as db:
+                db.execute("BEGIN IMMEDIATE")
+                if initialize:
+                    db.execute("CREATE TABLE floor (node, issuer, plan, revision, serial, observed, session)")
+                    db.execute("INSERT INTO floor VALUES (?,?,?,0,0,0,?)", (*self.scope, self.session))
                     db.execute("CREATE TABLE spent (nonce INTEGER PRIMARY KEY, revision INTEGER)")
-            self._floor()
+                else:
+                    # Starting a replacement fences the previous owner of the same durable journal.
+                    db.execute("UPDATE floor SET session=?", (self.session,))
+                self._floor()
         except Exception:
             self.close()
             raise
@@ -188,7 +191,8 @@ class Host:
         self.db.close()
 
     def _floor(self):
-        [(node, issuer, plan, revision, serial, observed)] = self.db.execute("SELECT * FROM floor")
+        [(node, issuer, plan, revision, serial, observed, session)] = self.db.execute("SELECT * FROM floor")
+        check(session == self.session, "retired host")
         check((node, issuer, plan) == self.scope and all(type(v) is int and v >= 0
               for v in (revision, serial, observed)), "host identity")
         return revision, serial, observed

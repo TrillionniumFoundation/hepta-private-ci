@@ -149,6 +149,32 @@ class AdmissionTests(unittest.TestCase):
             with self.assertRaisesRegex(Refused, "wrong lease"):
                 fresh.install(delayed)
 
+    def test_replacement_fences_old_process_without_waiting_for_shutdown(self):
+        first = self.service.issue(3, 10, self.view, self.host.session)
+        self.host.install(first)
+        with self.assertRaisesRegex(Refused, "host identity"):
+            Host(self.node, 4, self.view.issuer, self.view.plan)
+        self.assertEqual(self.host.use(1)[0], first.answer)
+        with closing(self.open_host()) as other:
+            with self.assertRaisesRegex(Refused, "retired host"):
+                self.host.use(2)
+            with self.assertRaisesRegex(Refused, "retired host"):
+                self.host.install(self.service.issue(3, 10, self.view, self.host.session))
+            with self.assertRaisesRegex(Refused, "no lease"):
+                other.use(2)
+
+    def test_no_retroactive_grant_or_epoch_rollback(self):
+        first = self.service.update(self.view, "advance")
+        current = self.service.update(first, "gpt")
+        with self.assertRaisesRegex(Refused, "unregistered epoch"):
+            self.service.update(current, "advance")
+        with self.assertRaisesRegex(Refused, "already withdrawn"):
+            self.service.update(current, "gpt")
+        for view in (self.view, first):
+            with self.assertRaisesRegex(Refused, "stale or empty"):
+                self.service.issue(3, 10, view, self.host.session)
+        self.assertEqual(self.service.commit(3, 1, current), self.plan.table[1][1])
+
     def test_process_reopen_requires_new_lease_and_retains_spent_ids(self):
         lease = self.service.issue(3, 10, self.view, self.host.session)
         self.host.install(lease)
