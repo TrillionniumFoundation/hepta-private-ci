@@ -1,0 +1,7 @@
+# Dominance for arbitrary distributions on the same finite support
+
+After observing the very small audio regression in the first stage-specific edit, ask whether a stronger **symmetric** training constraint transfers. Use both learned decoders and all four modalities with identical rules. No specified modality is removed from the comparison. Reuse all data openly as an exploratory diagnostic.
+
+* For each stage and mode, require nonnegative quality difference for every affected training payload with unchanged validity and nonempty text. No reference or hidden branch may select an action at inference. Keep each eligible block that strictly improves at least one affected payload. Compare the resulting one fixed mask for each training method under both the original counted policy and immediate emission. When there is no strict improvement, keep the original. This tests pathwise dominance, a sufficient condition for arbitrary training reweighting.
+* Independently for each training method, evaluate the full 256-choice frontier and count the masks satisfying the original aggregate acceptance gate on training, evaluation and both. Also count masks with pathwise dominance over training, evaluation and both, including equality. Compute per-block sign counts. This part uses evaluation labels and can never select a serving policy.
+* Report outcomes with exact fractional quality signs, original fees, and rounded CE summaries. Keep the original failure for the less stringent training procedure. No inferential tests or product selection.
