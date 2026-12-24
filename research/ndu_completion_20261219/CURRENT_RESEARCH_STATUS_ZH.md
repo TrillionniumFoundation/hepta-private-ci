@@ -1,8 +1,42 @@
 # Encoder、Hepta Neuron 与 NDU 输出组合：当前状态
 
-用户日期：2026-12-22，America/New_York。本页为 V27 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026，受保护 Final Native V3 为 ca4bf923d0be4ce3679f4a067134b1d0a81513c3。
+用户日期：2026-12-22，America/New_York。本页为 V28 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026，受保护 Final Native V3 为 ca4bf923d0be4ce3679f4a067134b1d0a81513c3。
 
-## V27 增量：实际 F7/F8、完整纯内点字值与两个保留的阻断
+## V28 增量：运行库恢复、CRRA 实算、控制证明与新端点执行
+
+固定科学目标与原五门保持。纯内点的新模型试验已经实际派发，尚在运行：H `1a2aa6f7b4c-d253-2154c`，request digest `d5cf86d33ed6ebd058cdf4d0da01006ac7daece261d513e2098adb0e54eca0ea`。规格仍为三个 seed、512 输入、96 参数坐标和24候选槽；按原顺序 first-feasible。运行中的空 stdout／当前 EOF 不构成终态成功；结果未收齐前不宣称新物理门通过。
+
+| 本轮已实际闭合 | 具体结果与来源 |
+| --- | --- |
+| 固定运行库 D3 | H0，9个有限案例、54次API与4个合成MAC案例；五原件11,703,427 B全部读取并核完整SHA。14 critical、703 extra、1,064已加载模块与16,072安装文件的来源已经接入新epoch；0模型/AD/LP。提交6eb2086bfff72fdc1d1c099ef0a972bc8d26f330。 |
+| 新纯内点装配与metadata | 装配H0、metadata H0；108装配件、metadata后109成员及SOURCE_FREEZE合计110件1,116,460 B，全部原文与最终正常分支blob回读相同。冻结源码提交757659c1f3e59f327817f573dc57ba526b54180d。 |
+| 同源状态资格与prelaunch | 10/10状态案例真实H0；原子预付、未开始seed、不完整来源、首五门停止及拒绝/未决分类保持。prelaunch H0并完成来源/运行库/实际前件全快照，随后才派发科学任务。 |
+| CRRA 物理预算参考 | H0，16/16案例，14个精确LP、64个完整策略表、128边、4805次Fraction返回；Root另用独立BigInt有理算法重算53个原始顶点、68个对偶点、397列价格和64个手算树行。原始结果与独立算法提交0c25f67b1612776e59856953d6c1368bcedea047。 |
+| HIA buffer R4 | H0，10/10案例、18查询=6 SAT/12 UNSAT、0 UNKNOWN；39原件619,419 B已完整核收，提交73bf353e046810754a5b61e4d8d4d393d1f5ffce。原V1 UNKNOWN不回改。 |
+
+[运行库D3原件](e96_reference_projection_20261222/physical_runtime_recovery_20261222/epoch_v3/actual_v1/)、[新端点110冻结件](e96_reference_projection_20261222/pure_interior_endpoint_20261222/frozen_v1/)、[实际状态资格](e96_reference_projection_20261222/pure_interior_endpoint_20261222/state_actual_v1/)、[实际prelaunch](e96_reference_projection_20261222/pure_interior_endpoint_20261222/prelaunch_actual_v1/)、[CRRA实际原件及独立重算](crra_physical_budget_reference_20261222/v1/actual_v1/)。
+
+运行库B原截止、C2安装失败、C3 pip成功但外层RECORD核验失败均保留。后继C4核清11个顶层RECORD与12个vendor RECORD的不同角色，未删除vendor载荷。C4独立审阅8件2,609,737 B全回读，16,120唯一来源；Root另将16,072安装pin逐一连接到D3相同bytes/SHA，提交5d0c03ec3e2e02380a56cdc5341203fe0a2e8f65。[独立报告与Root范围](e96_reference_projection_20261222/physical_runtime_recovery_20261222/materialization_v4/actual_independent_review_v1/REVIEW_ZH.md)。
+
+### 数学结果与当前实现意义
+
+[一般BSDE线性化v2](entropic_physical_budget_theory_20261222/general_BSDE/v2/GENERAL_BSDE_LINEARIZATION_ZH.md)给出共同固定变换的精确生成元条件、初始信息条件化、真鞅/可积性及逆域。固定生成器下可以求对应控制问题；随外层权重、encoder、核或效用变换变化，旧策略列必须重新绑定。
+
+[控制oracle v2](entropic_physical_budget_theory_20261222/control_oracle/v2/CONTROL_ORACLE_ZH.md)已证明原尺度物理价格、归一状态ξ=λ/D、同联合核的Bellman算子、残差下界与原始/对偶差。v1“光滑值即可点态HJB”的时间尖峰反例保留；v2补明确短时一致性和有限动作子类的两侧极限证明。控制源、修订、v1/v2独审及Root核对已发表，最终70e6737b4cf457ceae1e54635bff01da76172129。
+
+[固定有限策略总体界](entropic_physical_budget_theory_20261222/population_bounds/v1/POPULATION_BOUNDS_ZH.md)已证明同一高概率事件覆盖数据选择的混合权重与非负价格，数值外包与统计半径分别累计；同episode不同策略允许相关，但每个策略的目标边缘律、完整覆盖、范围与独立episode前提须真实满足。源与独审已发表，最终7019d903c6693bec5995ef5fdb61b7c4cec9a14c。现有main的空population/numerical bounds没有据此自动填值。
+
+首次穿越/停止/reset扩展已形成条件验证、强制边界优先、事件物理成本和有限深度Brownian子类推导，正在独审修订。独审发现状态相关有限菜单仍须Borel合法域；确定反例保持，补可测选择证明前不标为闭合。
+
+### 主仓集成与完整策略列的当前阻断
+
+[主仓刷新审计](main_integration_refresh_20261222/review_v1/REVIEW_ZH.md)与全部库存、两组完整delta已发表，最终a6c15fd7d52aae8d3769258eff944d966c201a14。固定main为c85ff8b8，20,794 entries=18,326 blobs+2,468 trees；Root核全部路径、父目录和delta当前blob一致。语义审阅范围为44份Git全文及3份moment源；完整库存没有冒充全部18,326个文件逐一语义审完。
+
+main已有paired empirical joint law、固定continuation的F64熵backup和完整action table，但其结构费用不等于实际MAC。研究completion owner的完整单路径也不等于完整策略树。新只读完整策略列适配件已写成v2并独审；确定F1为同可见历史不同隐藏atom可能选不同动作，且action_index缺少冻结action_id绑定。作者正在v3补相同完整可见历史的动作一致性、catalog绑定和成对反例；v2失败范围保留，实际资格尚未派发。
+
+实际四模态decoder/checkpoint/时间同步、输入状态充分性、真实全策略费用与completion、固定ε鲁棒可行性、泛化及同预算训练优势仍需各自证据。Colab正常密钥环阻断与Kaggle原任务身份未知保持；不换key重放。原硬门、负结果、未知和费用记录保持。推导、修订、独审与实际运行并行推进，自动提交研究分支。
+
+## V27 历史快照：以下阶段状态以其当时记录为准
 
 F7 R5 metadata01 已实际 H0：16/16 案例，11 次检查为 5 SAT、6 UNSAT、0 UNKNOWN，完整/持久/终态与双 EOF286/0 均核实。25 件原件 2,462,355 B 全部完整读取、SHA/清单/查询结果关联一致；770 个 Store8 终态及同次 coverage 等价约简已真实通过。[F7 完整结果](affine_f7_loop_caller_20261222/revision_05_metadata_01/actual_v1/README_ZH.md)，提交 4be2b5f05808af912109ee906c1e5dcc657efe50。原 R1–R4 的表示失败、UNKNOWN 和 guard 双射失败保持。
 
@@ -20,13 +54,13 @@ buffer f1/f3 V1已完成源码独审与真实派发，但实际exit1：首个cal
 
 条件线段修正核此前20/20预声明案例已真实H0：18次intersect、2次Work，13次正常返回和7次指定拒绝；24原件339,384 B保持。[实际证据](e96_reference_projection_20261222/grid_qualification_v1/actual/README_ZH.md)。它验证条件算法，实际余项与可行性需相应端点证据。
 
-## 当前结论
+## 基础结论及先前 mixed96 结果
 
 encoder 初始化联合生成状态、由固定 NDU 评价完整任务轨迹、在资源与完成约束内选择生成组合，是可以明确建模并逐层实现的研究方向。一般条件验证与有限控制结果已有推导和执行证据；共享大模型的全局最优、真实四模态闭环和整体训练优势仍未获得。语言实现、数值正确性、真实效用改善和泛化各有自己的验收条件。
 
 旧 96 维候选在三个 seed 的原均值门通过后，全部未通过固定输入分布扰动集合的 pixel/MAC 硬门；该负结果及全部原件保持。[原诊断](OUTPUT_PORTFOLIO_PROGRESS_V14_ZH.md)
 
-后继使用全部 2048 条原始约束、原 uniform-root 目标与∞盒重新求方向，三个真实 seed 均取得严格正参考见证，并经独立有理外包核实，目标上下界差均小于5×10^-14。19原件2833376字节已完整发表。实际 F64 字值的 12 项资格和真实 24/24 槽已通过；新模型端的装配、metadata、10项状态资格与预启动检查均已实际 H0，110 件冻结源已完整发表；真实模型试验已完整H0，三seed在k=2、2、3通过原五项端点门；随后保存数据诊断也完整H0。固定ε下三组根效用严格正、quality通过，但pixel/MAC仍失败，不能提升为鲁棒可行。
+下述为已经完成的先前 mixed96 后继；本次纯内点新模型任务另列于 V28。先前后继使用全部 2048 条原始约束、原 uniform-root 目标与∞盒重新求方向，三个真实 seed 均取得严格正参考见证，并经独立有理外包核实，目标上下界差均小于5×10^-14。19原件2833376字节已完整发表。实际 F64 字值的 12 项资格和真实 24/24 槽已通过；新模型端的装配、metadata、10项状态资格与预启动检查均已实际 H0，110 件冻结源已完整发表；真实模型试验已完整H0，三seed在k=2、2、3通过原五项端点门；随后保存数据诊断也完整H0。固定ε下三组根效用严格正、quality通过，但pixel/MAC仍失败，不能提升为鲁棒可行。
 
 ## 新增实际结果与源码证明
 
@@ -36,7 +70,7 @@ encoder 初始化联合生成状态、由固定 NDU 评价完整任务轨迹、�
 | 逐输入 MAC | 三组实际端点及全部512行已诊断；配对量化残差的鲁棒上界远小于实际违约量 | 修复保存归一化成本项与参考约束之间的偏差 |
 | 完整顶点 LP | 数值v2、真实三seed与24/24 F64槽均通过各自有限门；后续真实端点已完成 | 参考线性可行性尚不能保证实际鲁棒硬约束 |
 | HIA 第一仿射层 | 28 项实际检查通过，包含真实 128→32 输出与 7 个拒绝控制；全部 245 原件 ZIP 已发表 | 非线性、后层和完整模型 |
-| HIA 源码与局部机器证明 | 三叶子18/15、三窗口18/19、完整f10 10/10、f12 14/9、f13 17/10、f7 16/11、f8 18/10（案例/检查）均实际通过，完整原件发表 | buffer V1在f1 bounds返回UNKNOWN；其R2、f0及其余函数、全affine refinement继续 |
+| HIA 源码与局部机器证明 | 三叶子18/15、三窗口18/19、完整f10 10/10、f12 14/9、f13 17/10、f7 16/11、f8 18/10（案例/检查）均实际通过，完整原件发表 | buffer R4已实际10案例/18查询通过；f0及其余函数、全affine refinement继续 |
 | CUDA 来源修订 | 108 个离线资格案例、498 检查通过；完整三源码及冻结清单已发表，203001 字节载荷实际构建并完整回读 | 真实云端目录准入及完整模型任务 |
 | 云状态 | existing T4选择与typed停止回执已核；正常新kernel共享功能合同已审 | Colab AUTH_KEYRING_LOCKED；Kaggle原能力查询key冲突且正常保留任务列表未返回身份；未知状态保持 |
 
