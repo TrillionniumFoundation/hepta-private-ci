@@ -299,3 +299,94 @@ python "$src/check_compact.py"
 ```
 
 单独核对两个本机对象可在存档目录运行最后一条命令并给出二者的实际路径。训练与重建须在相同的数值环境中执行，程序会在预测摘要漂移时退出。原始帧、音频及解码缓存不进入 Git。原实验按方向并发，上例逐方向执行可降低峰值内存。报告的时间不应与不同环境的再运行逐字比较。
+
+## 重发模型、稳定性、锁存和受试者轮换
+
+下列各段从本目录开始。使用 Bash、先前的 `HAR`、`TINY` 和 `AUSTEN` 绝对路径。使用外部临时目录写记录。先核对[解析误差](ROLL_ERROR.md)和[反馈相变](ROLL_PHASE.md)，再实际运行写入和延迟。小数舍入、模型选择和秩检验在硬件切换时可能产生不同结果。存档对照须保留不一致信息。
+
+```bash
+set -eu
+src=$PWD
+out=$(mktemp -d)
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export PYTHONPATH="$out:$src:$src/..:${PYTHONPATH:-}"
+(
+cd "$out"
+python "$src/roll_bounds.py" > roll_bounds.json
+python "$src/check_roll.py" --native > roll_numeric.json
+python "$src/check_curve_box.py" --save curve_boxes.json
+python "$src/roll_phase_box.py" --save roll_phase.json
+python "$src/check_roll_phase.py" --save roll_phase_numeric.json
+for t in ALL TINY AUSTEN; do python "$src/roll_memory.py" "$t"; done
+python "$src/roll_tail.py" --save roll_tail.json
+python "$src/check_roll_memory.py" --text-data
+python "$src/check_curve_box.py"
+python "$src/roll_phase_box.py"
+python "$src/check_roll_phase.py"
+python "$src/roll_tail.py"
+)
+```
+
+重走活动识别前面 128 帧和所有分组头。`HAR` 指向内层 zip。只要运行已交付的权重，可在本目录有数据时直接执行 `python check_roll_paired.py --data`、`python check_roll_stream.py --native --har` 和 `python check_roll_compact.py --native --data`。完整重训含不同预算。相同折与相同种子须在同一数值环境重跑。不同折可以并发，计时对比保留折内原先的顺序。
+
+```bash
+set -eu
+src=$PWD
+out=$(mktemp -d)
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export PYTHONPATH="$out:$src:$src/..:${PYTHONPATH:-}"
+cp roll_transform.json "$out/"
+git show 765f83b938d9074ec518467fe784c4bd92be5db7:tools/hcsn/hx_strip_20261224/roll_extend.py > "$out/legacy.py"
+(
+cd "$out"
+for seed in 11 37 83 127 211; do
+  python "$src/roll_har.py" "$seed" .
+  python "$src/roll_teachers.py" "$seed"
+  python "$src/roll_write.py" "$seed" "roll_write_$seed.json"
+  python "$src/roll_min_eval.py" "$seed"
+  python "$src/roll_log.py" "$seed"
+done
+for arm in roll call put linearized noqueue ssm lif tanh raw; do
+  python "$src/roll_spatial.py" "$arm"
+done
+python "$src/roll_cross.py" --serial
+python "$src/roll_cross.py" --fold {0..9}
+for t in heads route size paired; do python "$src/roll_$t.py" {0..10}; done
+python legacy.py {0..14}
+python "$src/roll_warm.py" {0..14}
+for t in har write spatial cross heads route size extend; do python "$src/check_roll_$t.py"; done
+python "$src/check_roll_min.py" --native
+python "$src/check_roll_paired.py" --data
+python "$src/check_roll_stream.py" --native --har
+python "$src/check_roll_compact.py" --native --data --save roll_compact.json
+)
+```
+
+[校准记录](ROLL_EXTEND.md)同时保留原版和修订版。`legacy.py` 是生成原 40 轮 BP 和原温度臂的固定提交，浅克隆须先取该提交。`roll_warm.py` 用修正的温度重算受影响部分。若仅需运行当前版，`python "$src/roll_extend.py" {0..14}` 写入独立的 `roll_corrected_*.json`，不会覆盖历史比较所需文件。
+
+## 静息逆、听觉和 HIA
+
+先按 [SHD](SHD.md) 和 [时钟重建](CLOCKS.md) 把原始事件与 `bands.npz` 准备到工作数据目录，`shd` 指向该目录的绝对路径。`HEPTA_SOURCE` 见前节。只重训语音时，到 `check_roll_audio.py` 就可结束。对象文件在 x86-64 Linux 上组装和执行。
+
+```bash
+set -eu
+src=$PWD
+out=$(mktemp -d)
+export PYTHONPATH="$out:$src:$src/..:${HEPTA_SOURCE:-}:${PYTHONPATH:-}"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+cp shd_counts.json progress_clock.json "$out/"
+python contract_package.py "$out/chart_device.py"
+(
+cd "$out"
+python "$src/speech_folds.py" "$shd" > speech_folds.json
+for split in official fold; do
+  python "$src/roll_audio.py" "$shd" . "$split" {0..4}
+done
+python "$src/check_roll_audio.py"
+python -c 'from hepta.cli import hia_main;raise SystemExit(hia_main())' \
+  build "$src/rest_filter.hepta" -o "$out/filter.o"
+python "$src/check_rest_hia.py" --object "$out/filter.o" --save rest_filter.json
+python "$src/rest_speech.py" "$shd" . --object "$out/filter.o"
+python "$src/check_rest_speech.py"
+)
+```
