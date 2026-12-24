@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.ndu.grid-qualification.root-source-review.v1",
+  "source_manifest": {
+    "bytes": 2462,
+    "sha256": "97cd7e332ed1e5ec8e2a6a0d81109c1158c7b13beee46268fd024c17926a1cef"
+  },
+  "source_files": 17,
+  "source_bytes": 79351,
+  "declared_dependencies": 10,
+  "full_source_and_dependency_SHA_equal": true,
+  "manifest_entries": 16,
+  "exact_entry_patch": [
+    {
+      "name": "run_grid_qualification.py",
+      "hunks": 12,
+      "additions": 28,
+      "deletions": 81,
+      "full_reconstruction_equal": true
+    }
+  ],
+  "known_filename_rename": {
+    "from": "run_saved_error.py",
+    "to": "run_grid_qualification.py"
+  },
+  "publication_lines": [
+    428,
+    358,
+    221
+  ],
+  "root_source_review_complete": true,
+  "qualification_executed": false,
+  "independent_review": {
+    "files": 3,
+    "full_bytes_read_and_SHA_equal": true,
+    "all_17_source_pins_equal": true,
+    "all_10_reused_dependency_pins_equal": true
+  },
+  "decisions": {
+    "strict_root_and_weak_hard_constraints_preserved": true,
+    "independent_Fraction_oracle_checks_all_2049_rows_at_required_endpoints_and_neighbors": true,
+    "expected_rejections_distinct_from_deadline_IO_and_oracle_failures": true,
+    "original_grid_Work_caps_unchanged": true,
+    "real_model_remainder_bounds_not_supplied": true,
+    "actual_qualification_result": null
+  },
+  "execution_gate": {
+    "source_publication_pending": true,
+    "actual_authorization_pending": true,
+    "requires_integer_H_exit_zero_complete_durable_terminal_and_both_EOF": true
+  }
+}
