@@ -1,0 +1,71 @@
+{
+  "schema": "finite-policy-population-bounds.math-review.v1",
+  "source_only": true,
+  "root": "/home/qian-qi/.cache/ndu-finite-policy-population-bounds-282018167c22-v1/review_v1",
+  "files": [
+    {
+      "path": "POPULATION_BOUNDS_ZH.md",
+      "bytes": 20166,
+      "sha256": "a3d6d91efd531f3c8747a7d4776c1b8cef6540596270e1c0f70f7cfab664fbd2",
+      "lines": 280
+    }
+  ],
+  "scope": {
+    "policy_count": "Fixed finite K >= 1; complete only for the explicitly declared policy class.",
+    "cost_dimensions": "m >= 1; the referenced executable remains one-budget only.",
+    "episodes": "N >= 1 fixed in advance; conditional iid episode vectors, correct policy marginals, arbitrary within-episode dependence.",
+    "known_ranges": "Almost-sure finite ranges fixed before validation; zero-width components have statistical radius zero.",
+    "all_zero_ranges": "No positive-range sample-size condition is needed when all component widths are zero; the declared N >= 1 remains unchanged.",
+    "selection": "Data-selected mixtures and nonnegative finite multipliers share one simultaneous event.",
+    "numerics": "Deterministic numerical intervals and statistical radii are accounted separately.",
+    "actual_population_conditions_verified": false,
+    "actual_api_field_modified": false,
+    "full_document_independent_review_claimed": false
+  },
+  "references": [
+    {
+      "path": "/home/qian-qi/.cache/ndu-entropic-physical-budget-reference-282018167c22-v1/exact_budget.py",
+      "bytes": 8540,
+      "sha256": "dd5b9fb462ba697825fe5c35456f290256bf83d7f22a23d812bdcfb03212bdb3",
+      "read_complete": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-entropic-physical-budget-reference-282018167c22-v1/PROTOCOL_ZH.md",
+      "bytes": 6121,
+      "sha256": "bb88860fd6b422a135da4b5d5759f0f9f84cc9edeefa9e6a085d4c9b63ae9c26",
+      "read_complete": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-linearizable-ndu-control-oracle-282018167c22-v1/review_v1/CONTROL_ORACLE_ZH.md",
+      "bytes": 19514,
+      "sha256": "2d179d23c9e82d121aad870cc046ec5b940f0b52342f3b182b17c190f7107ec7",
+      "read_complete": true
+    }
+  ],
+  "known_reference_limit": "Control-oracle review_v1 has a separately identified pointwise-HJB regularity gap; the statistical proof does not use that HJB inference.",
+  "preservation": {
+    "create_only": true,
+    "frozen_crra_sources_modified": false,
+    "referenced_sources_modified": false,
+    "prior_results_modified": false
+  },
+  "executed": {
+    "h_process": false,
+    "ast": false,
+    "import": false,
+    "model": false,
+    "lp": false,
+    "smt": false,
+    "native": false,
+    "sampling": false,
+    "installation": false,
+    "git": false
+  },
+  "publication_group": {
+    "files": [
+      "POPULATION_BOUNDS_ZH.md",
+      "MANIFEST.json"
+    ],
+    "maximum_added_text_lines": 499
+  }
+}
