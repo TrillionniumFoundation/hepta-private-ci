@@ -1,0 +1,84 @@
+{
+  "all_failures_preserved": true,
+  "automatic_retries": 0,
+  "execution_inputs": {
+    "bytes": 445,
+    "path": "/home/alex/work/cell-fcf2-learn-a4-gross-exec-v1-20261223/EXECUTION_INPUTS_V1.json",
+    "sha256": "ab4290eb77c26f28839eb9a9ac5658d10134d9deae529359ea1b0db8c8432b45"
+  },
+  "first_failure_stops": true,
+  "fixed_cases": [
+    "gross_plus_shared_boundary",
+    "failed_interval_and_sticky_tail"
+  ],
+  "go_fields": {
+    "active_limit_ns": 60000000000,
+    "automatic_retries": 0,
+    "execution_inputs_sha256": "ab4290eb77c26f28839eb9a9ac5658d10134d9deae529359ea1b0db8c8432b45",
+    "logical_output_limit_bytes": 4194304,
+    "native_calls": 0,
+    "official_data_reads": 0,
+    "optimizer_calls": 0,
+    "original_20_case_runs": 0,
+    "planned_case_count": 2,
+    "reader_calls": 0,
+    "schema": "hepta.learn.har.a4-gross-execution-go.v1",
+    "source_manifest_sha256": "7443f327bd017d94de9b36d640ec1971272d27a2846568ceecb8063f9088381b",
+    "stage": "two_artificial_gross_cases",
+    "status": "GO"
+  },
+  "independent_h_authoritative_terminal_required": true,
+  "logical_output_limit_bytes": 4194304,
+  "no_scientific_execution_approval": true,
+  "original_20_runs": 0,
+  "output_limit_scope": "Complete retained-output validation; not a filesystem quota. Failure artifacts remain original.",
+  "python": {
+    "bytes": 7477160,
+    "path": "/usr/bin/python3.14",
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "qualification": {
+    "args": [
+      "-I",
+      "-B",
+      "/home/alex/work/cell-fcf2-learn-a4-gross-exec-v1-20261223/qualification/qualify_gross.py",
+      "--inputs",
+      "/home/alex/work/cell-fcf2-learn-a4-gross-exec-v1-20261223/EXECUTION_INPUTS_V1.json",
+      "--inputs-sha256",
+      "ab4290eb77c26f28839eb9a9ac5658d10134d9deae529359ea1b0db8c8432b45",
+      "--go",
+      "/home/alex/work/cell-fcf2-learn-a4-gross-exec-v1-20261223/ROOT_EXECUTION_GO_V1.json",
+      "--go-sha256",
+      "<ACTUAL_ROOT_WRITTEN_GO_SHA256>",
+      "--output",
+      "/home/alex/work/cell-fcf2-learn-a4-gross-result-v1-20261223"
+    ],
+    "cpu_quota_percent": 100,
+    "cwd": "/home/alex/work/cell-fcf2-learn-a4-gross-exec-v1-20261223",
+    "env": {
+      "PATH": "/usr/local/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "PYTHONOPTIMIZE": "0"
+    },
+    "executable": "/usr/bin/python3.14",
+    "host": "pocket4",
+    "idempotency_key": "cell-fcf2-a4-two-gross-boundary-qualification-v1-20261223",
+    "memory_max_bytes": 268435456,
+    "nice": 15,
+    "timeout_seconds": 60
+  },
+  "schema": "hepta.learn.har.a4-gross-execution-plan.v1",
+  "source_before_after": true,
+  "source_manifest": {
+    "bytes": 3307,
+    "path": "/home/alex/work/cell-fcf2-learn-a4-gross-exec-v1-20261223/SOURCE_MANIFEST_V1.json",
+    "sha256": "7443f327bd017d94de9b36d640ec1971272d27a2846568ceecb8063f9088381b"
+  },
+  "state": "FROZEN_NOT_EXECUTED",
+  "wrapper": {
+    "bytes": 6862,
+    "path": "/home/alex/work/cell-fcf2-learn-a4-gross-exec-v1-20261223/qualification/qualify_gross.py",
+    "sha256": "5e58f6430fdc174be137003c9b3357f010314d567ae290c65eff4cfa0a4712c4"
+  }
+}
