@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.research.root-version-trace-qualification-review.v1",
+  "status": "PASS_WITHIN_FROZEN_NUMERICAL_SCOPE",
+  "source_manifest_sha256": "f0b9e2f6803e8173b0fe06746ba975b8f8f455e128473f6c8932a673bf20bb03",
+  "library_sha256": "160c7044eadcf84925ee2488e5bfd1042c8e76558ddfb5d340e07f60ce1a9668",
+  "root_checked": {
+    "files": 19,
+    "all_exact_size_hash_eof": true,
+    "source_before_after_byte_equal": true,
+    "source_count": 17,
+    "application_f0": 220,
+    "native_success": 164,
+    "native_rejection": 56,
+    "host_rejection": 6,
+    "actual_predecessor_cases": 152,
+    "artificial_arithmetic_cases": 8,
+    "long_output_cases": 4,
+    "unknown_calls": 0,
+    "compiler_f0_in_this_qualification": 0,
+    "model_calls": 0,
+    "training_runs": 0,
+    "trace_error_fraction_within_2_over_2pow24": true,
+    "max_trace_error_fraction": "28948022309329042305790203064070215007277017603899771188635733626510999578339/242833611528216133864932738352939863330300854881517440156476551217363035650651062272",
+    "original_call_intervals_equal_220": true
+  },
+  "original_controls": [
+    {
+      "job_id": "1a2a671de60-d253-185e1",
+      "exit_code": 0,
+      "output_durable": true,
+      "output_complete": true,
+      "cancelled": false,
+      "timed_out": false
+    },
+    {
+      "job_id": "1a2a677d5e6-d253-18680",
+      "exit_code": 0,
+      "output_durable": true,
+      "output_complete": true,
+      "cancelled": false,
+      "timed_out": false
+    },
+    {
+      "job_id": "1a2a678bcc7-d253-1869a",
+      "exit_code": 0,
+      "output_durable": true,
+      "output_complete": true,
+      "cancelled": false,
+      "timed_out": false
+    }
+  ],
+  "provider": {
+    "request_id": "fcf2-version-trace-cloud-qualification-v1-20261223",
+    "digest": "1bd267a4d5daa3100271d40de5008447fedfc2cd4d48e4718206838cba822b07",
+    "state": "COLLECTED",
+    "artifacts": 13,
+    "missing": [],
+    "release": "released",
+    "release_submit_attempts": 1
+  },
+  "archive": {
+    "bytes": 458640,
+    "sha256": "b71b4101c299b53e79630ab86b807eb7db0987db94b11cafc7ff7457539460c4",
+    "parts": 8,
+    "members": 2416,
+    "logical_bytes": 2716905,
+    "scientific_files": 2366,
+    "scientific_logical_bytes": 1639247
+  },
+  "cost_scope": {
+    "child_wall_ns": 10813134909,
+    "child_wall_includes": "whole original numerical process including native calls, both references and retained-byte writes; not native-only time",
+    "parent_observed_wall_ns": 10855820928,
+    "qualification_command_wall_ns": 10964881153,
+    "inside_artifact_check_wall_ns": 579139651,
+    "wrapper_wall_through_archive_ns": 13612934236,
+    "containment": "child is within qualification command; qualification and inside artifact check are within wrapper-through-archive. Never sum these nested wall durations.",
+    "child_cpu_seconds": 1.411613,
+    "science_cpu_ns_through_result": 1342311860,
+    "qualification_parent_own_cpu_ns": 39219514,
+    "wrapper_own_cpu_ns_through_archive": 1865547247,
+    "wrapper_waited_children_cpu_seconds": 2.0820809999999996,
+    "cpu_caution": "Science own CPU is an earlier observation inside the child. Child and qualification-parent CPU are already represented in waited descendants; do not add them again to wrapper waited-child values. Wrapper counter endpoints precede final process exit; no exact entire-cloud CPU total is claimed.",
+    "wrapper_individual_peak_rss_bytes": 116203520,
+    "max_waited_child_individual_peak_rss_bytes": 26329088,
+    "science_child_individual_peak_rss_bytes": 21364736,
+    "rss_caution": "Separate individual peaks, neither an exact simultaneous tree peak nor an aggregate cgroup measure.",
+    "cloud_control_scope": "Normal execute wall also includes allocation/binding/provider transport. It is not kernel compute time. Final provider and h terminal are recorded separately."
+  },
+  "limits": [
+    "Eight independent scalar parameter-version slots, at most 16 advances per version; not eight functional cell lineages.",
+    "The 152 history cases consume actual previous outputs. Artificial arithmetic and long-output tests are separately counted.",
+    "Quantization can leave nonzero fixed-point residues; geometric decay to exact integer zero is not claimed.",
+    "Archive checker reused original retained-byte consistency; it did not rerun the independent numerical oracles.",
+    "No claim of integrated owner/real learner, general vector or asynchronous kernel, task improvement, native-only speed or RSI.",
+    "Root did not execute additional compiler or application calls."
+  ]
+}
