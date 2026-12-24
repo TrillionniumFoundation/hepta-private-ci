@@ -1,5 +1,7 @@
 # 正式 V4 失败定位与独立修复
 
+[第五版候选、组合检查和原分母复验](V5_PLAN_ZH.md)单列。
+
 后续已独立执行[费用前缀与目录扫描](PREFIX_ZH.md)、[同阶段复用两个原生核](PHASE_ZH.md)和[上游 S1 V2 实际宿主接线](WIRING_ZH.md)。三个结果不改变原正式分母。
 
 上游 [正式终止记录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/3fd371a34996e00d1cee410fcbfaaa937ac1693d/research/cell_system_audit_20261223/learn_a4_b2_formal_v4_terminal_v1/README_ZH.md) 的退出码是 1。固定分母为 7 种方法、8 个种子、56 个单元、112 次代际关闭。44 个单元留有状态，88 次关闭中没有候选 17 次、保持 16 次、拒绝 55 次、采用 0 次。还有 12 个未完成。独立终评 E 没有释放，未形成有效方法排序。这里的 7 是算法数，与细胞类型数无关。
