@@ -505,3 +505,12 @@ S1十三源、完整前缀十九字段及五处消费者接线经根和独立审
 既存COST_RECORDS.json完整7575598 B /8392a0241d19d6b36bf0e891e95445fff9d3d7d6f1e119ae8c9e442b51ddffe3，以及SCIENTIFIC_RESULT.json83739 B /dc251bf648b60be08308b2dbef9dfee757ac2f92fb6d08dd414c59f2b69387c4仍当前可读且摘要相同。下一V2只允许由这份原聚合建立replay-only行见证，不能创建缺失逐phase原件或放宽live的fsync见证。此时V2仍静态准备，没有8052行差分通过声明。
 
 原CI run51529838132完整41项为25success/12cancelled/3skipped/1queued，CI required159476824124仍queued。取消不是断言通过，也不凭其推断断言失败。四个Windows Bazel shard的job成功保留，六个特定持锁target日志仍不可得。没有为本快照重跑、取消或覆盖原CI。
+
+
+### 10.53 S1原聚合V2实际等价性与CI原终态
+
+S1唯一V2聚合回放job1a2a85dcbed-d253-1d0ac实际exit0、输出完整持久、无取消/超时/重试。原8052条记录全部顺序提交，94个预定边界与未改full auditor逐字段一致，12组独立人工异常条件通过。两次原聚合读取完成，零逐phase原文件读取；九个原失败phase及原SCIENTIFIC_RESULT=INCOMPLETE全部保持。原结果23332B/SHA8a0162502cca3a1a15cc0cd8e4cff8a3463555756a8da310af2f9119690a1680；最终参考报告77840B/SHA10aab48c1b49e103afc47c1c314c6df7d0f078eb6778165567dd53f8679ef7f6。原stdlib后观测16.633583939秒，外层started至terminal16.974秒，嵌套不相加。
+
+资格仅AGGREGATE_METADATA_EQUIVALENT_ONLY。原V1导入7模块、仅prefix0比较完成后在首逐phase文件打开失败，exit1记录保留；缺失文件未重建。5处live接线尚未执行，冷owner恢复、逐phase原件可用性及实际提速仍开放。13源原字节与派生结果已推[2494f545](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/2494f5450fedfa4b972a0b6c62e1c06963089322)，见[公开入口](learn_cost_prefix_s1_public_v2/)。原私有控制与执行资料不重公开。
+
+原0344d651的CI run51529838132全部41项已终结：25 success、12 cancelled、3 skipped、1 failure。CI required job159476824124于原UTC2026-12-24T14:02:17Z结束，Require successful applicable dependencies步骤失败。完整日志给出bazel=abandoned、repo-checks=abandoned、sdk/hepta-scoped=cancelled，原门对bazel缺少有效成功状态返回exit1。没有将取消/abandoned重标为测试断言失败或通过；没有重跑/取消该原作业。详细六个Windows持锁target日志此前不可得，继续保留该限制。来源：[原CI运行](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51529838132)。

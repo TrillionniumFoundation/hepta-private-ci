@@ -1,8 +1,10 @@
 # Cell 系统全仓审计与持续实现：2026-12-23
 
-综合架构、七谱系研究、推导与负结果见 [AUDIT_ZH.md](AUDIT_ZH.md)，分阶段记录见 [EXECUTION_EVIDENCE_ZH.md](EXECUTION_EVIDENCE_ZH.md)。第二十一版：MEM 产品 541a00a2 / [PR8795](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8795)，HIA producer 1991b4a / [PR8796](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8796)，分段诊断 9c9603e / [PR8797](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8797)。当前执行状态见审计开头与记录10.49–10.52；下方带版本的快照保留当时状态。
+综合架构、七谱系研究、推导与负结果见 [AUDIT_ZH.md](AUDIT_ZH.md)，分阶段记录见 [EXECUTION_EVIDENCE_ZH.md](EXECUTION_EVIDENCE_ZH.md)。第二十二版：MEM 产品 541a00a2 / [PR8795](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8795)，HIA producer 1991b4a / [PR8796](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8796)，分段诊断 9c9603e / [PR8797](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8797)。当前执行状态见审计开头与记录10.49–10.53；下方带版本的快照保留当时状态。
 
 全仓结构盘点覆盖初始主线18,174路径，深入审阅七谱系/HIA/owner/学习采用等关键链；没有据此宣称逐行读完5,878个历史heads。原版本关系见 [SOURCE_PUBLICATION.json](SOURCE_PUBLICATION.json)。
+
+核心问题、七谱系进度、最新文献与下一验收顺序见 [CELL_SYSTEM_STATUS_AND_PLAN_ZH.md](CELL_SYSTEM_STATUS_AND_PLAN_ZH.md)。
 
 ## 架构与研究判断
 
@@ -10,17 +12,17 @@
 
 保留owner、journal、readback和App Server，针对异构状态、实际消费及下一代采用改造。[CELL_STEM_AND_LOCALITY_ZH.md](CELL_STEM_AND_LOCALITY_ZH.md)给出局部传播和动态图因果依赖的条件。
 
-## 第二十一版新增结果
+## 当前新增结果
 
 MEM完整197 Worker、真实三核21及最终源静审/fix/fmt已完成，集成推入541a00a2。新[exact-loss HIA](mem_conditional_credit_v1/exact_loss_public_v1/)完成实际B3构建、机器码独立审查和一次14项数值资格：8合法/6零写拒绝，14原RETURN齐全，unknown0。真实owner前缀消费者仍待独立验证。
 
 [tokenizer分段诊断](hia_tokenizer_diagnostic_public_v1/)完整86测试和5真实互操作通过。14次burst为3.258258953秒，两个宿主校验阶段占93.5781%；累计<1秒、真实生产模型绑定与Memory消费资格仍为false。源级审查确认当前没有可安全取消重复全文校验的不可变对象能力。
 
-正式V4以0 ACCEPT/E0失败结束，88/112代闭合。S1第一次metadata-only回放因逐phase原文件当前缺失停止；原7575598字节聚合仍可读且完整SHA匹配，正准备限定于原聚合的差分回放，不重造缺失原件。原CI完整41项为25成功、12取消、3跳过、1排队，尚未全部通过。
+正式V4以0 ACCEPT/E0失败结束，88/112代闭合。S1第一次回放因逐phase原文件当前缺失停止；[V2原聚合回放](learn_cost_prefix_s1_public_v2/)实际完成8052行、94边界全字段比较和12异常组，原INCOMPLETE保持，十三源已推2494f545。原CI完整41项现为25成功、12取消、3跳过、1失败：CI required拒绝abandoned的bazel依赖，完整跨平台门没有通过。
 
 [细胞实例研究](cell_instance_ndu_v1/ROOT_REVIEW_AND_RESULTS_ZH.md)的六组精确例说明七个职责不能推出最优实例数。架构主张仍是一套执行stem、四种内核家族、七个功能谱系、动态实例数；自主多代改进器和对现存agent的优势尚无实验支持。
 
-## 各阶段已完成与正在完成的实际范围
+## 历次资格入口（按各自原作业）
 
 | 入口 | 实际证据 | 接续范围 |
 |---|---|---|
