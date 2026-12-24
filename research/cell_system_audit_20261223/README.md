@@ -1,6 +1,6 @@
 # Cell 系统全仓审计与持续实现：2026-12-23
 
-综合架构、七谱系研究、推导与负结果见[AUDIT_ZH.md](AUDIT_ZH.md)，分阶段执行记录见[EXECUTION_EVIDENCE_ZH.md](EXECUTION_EVIDENCE_ZH.md)。第十八版以研究6009985a为基线，MEM owner产品已推daf747f8，保留[draft PR #8795](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8795)与基础PR8792、研究PR8781的分工。最新分支/CI快照为平台时间2026-12-24 10:45:57 UTC，main fd736034、HIA集成候选8c1456ba。下方第十四至十七版条目保留当时状态，当前进展见第十八版。
+综合架构、七谱系研究、推导与负结果见 [AUDIT_ZH.md](AUDIT_ZH.md)，分阶段执行记录见 [EXECUTION_EVIDENCE_ZH.md](EXECUTION_EVIDENCE_ZH.md)。第十九版研究基线 db03df0；MEM owner 产品 daf747f8，HIA producer 两文件修复 1991b4a / [draft PR8796](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8796)。分支/CI 固定观测为2026-12-24 11:33:35 UTC，main fd736034、HIA base 8c1456ba。下方各旧版保留当时状态，当前进展见第十九版。
 
 全仓结构盘点覆盖初始主线18,174路径，深入审阅七谱系/HIA/owner/学习采用等关键链；没有据此宣称逐行读完5,878个历史heads。原版本关系见 [SOURCE_PUBLICATION.json](SOURCE_PUBLICATION.json)。
 
@@ -97,3 +97,13 @@ B1全部154片完整原归档已推；八项metadata的252成员完整原件见 
 - 原正式V4最近权威状态仍running，保持56单元/112代与唯一E门；没有运行中E结果或RSI收益声明。
 
 本版精确ref、完整37项CI、Windows paths原日志及main树对比见[v18快照](v18_snapshot_20261224_104557/)。各历史失败、未知成本与未完成出口继续保留。
+
+## 第十九版：HIA 功能漂移闭合，组合依赖门已实际完成
+
+- [owner完整归档](mem_conditional_credit_v1/rust_owner_complete_raw_v1/)已推8bbc013：1259成员、60片，全部原失败、403门、格式化与最终身份保留。
+- [HIA246路径审阅](hia_candidate_8c1456_delta/audit_completion_v3/)与[神经科学跟进](hia_candidate_8c1456_delta/neuroscience_followup_v1/)已推db03df0；261重点为246已审+15撤回排除，正文/差分覆盖分别标注。
+- [PR8796](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8796)实际86项完整Rust测试与5案例真实引擎互操作通过，fix/fmt后10970源与测试时相同。14次计数累计burst2.992941902秒，累计小于1秒诊断为false，各单次硬期限通过；真实生产模型/Memory资格仍为false。
+- MEM原Cargo失败保留；固定依赖fetch、V3metadata及原Bazel update/check均实际完成。两锁及11575源全等，root接受空锁差分。普通完整Worker与同次ELF绑定、原21次native链接续执行，当前不能计为已通过。
+- [V19平台快照](platform_snapshot_v19/)保留37jobs原观测：14成功、3取消、10运行、7排队、3跳过。两Linux shard约40分钟取消，原完整流与workflow40分钟设置一并留存；未把取消改写为科学失败或成功。
+- 正式V4仍使用唯一原job、56单元/112代、原预算/lease和终态E规则；11:39UTC只读状态仍running，未取得科学结果。
+

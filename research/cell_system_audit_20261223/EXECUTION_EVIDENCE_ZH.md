@@ -1,6 +1,6 @@
-# Hepta 细胞系统第十八版：逐阶段实现与运行原件
+# Hepta 细胞系统第十九版：逐阶段实现与运行原件
 
-本文件保留各阶段当时的执行记录，不回写旧失败或旧快照。当前研究基线6009985a，新增产品owner至daf747f8，main最新fd736034、HIA集成候选8c1456ba。平台记录时间2026-12-24 10:45:57 UTC的CI/refs见V18快照。总判断与研究方案见[AUDIT_ZH.md](AUDIT_ZH.md)。当前新增进展在10.38之后；原10.1–10.37继续表示各自当时状态，测试计数不跨队列拼成一次全套成功。
+本文件保留各阶段原始记录，不回写旧失败或旧快照。当前研究基线 db03df0，owner 产品 daf747f8，HIA 修复 1991b4a / PR #8796；main 最新核对 fd736034。11:33:35 UTC 的原 CI 快照与取消原日志见 V19 平台目录。总判断和研究方案见 [AUDIT_ZH.md](AUDIT_ZH.md)。本版新增进展为 10.41–10.44；10.1–10.40 继续表示各自当时状态，计数不跨作业拼成一次全套成功。
 
 ## 十、本次实际关闭的缺口与发布
 
@@ -402,3 +402,43 @@ PR8667当前head8c1456ba相对旧2855028为179提交、964路径（812新增、1
 main从6e2a66至fd736034新增一项隐私路径修订。Git比较API只返前300paths，未将其当全量；两次全递归树请求Transport closed后改查完整56项顶层树，确认仅evidence/qualification/research/tools变动。tools完整6项比较仅hcsn变化，再核两份完整1216项hcsn树，85个leaf变化均为JSON记录，Rust/HIA/Python源码未变。撤回私有payload未读取或恢复，也不将原比较patch公开。构建所需tools/argument-comment-lint子树原样。
 
 正式V4最近仅检查原h作业state，仍running，同一PID/InvocationID；未查看运行中科学输出或E，没有新任务、续期或重派。这些状态各有自己的观测时点，不能从经过时间推断112代际闭合或独立E结果。
+
+### 10.41 owner 全原件与当前 HIA 246 路径审阅完成
+
+owner 归档已完整发布于 [8bbc013](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/8bbc013fb8919c7b34b84d7bfc95e4793c7c080f)：28,606,653 B，SHA-256 c65dfc…，60 个有序片、1259 成员（1255 原件及4控制文件），原件总字节 156,320,665。13 个原 h 作业与 26 源的 TESTED/POSTFIX/FINAL 独立身份保留，首次失败、mode 拒绝、403 测试与格式化后差异均在内；归档不增加测试成功数。
+
+HIA 重点全集 261 路径由 133+86+27 个已审路径和15个已撤回排除项完整划分；根核对无交叉、无漏项。246 已审分为117完整新正文与129完整差分；146完整差分的另一统计与正文阅读有交集，不累加为新路径。179提交和964路径来自完整比较，不使用浅层120提交或API前300路径代替。全部阅读索引、身份侧表、结论和神经科学跟进已推 [db03df0](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/db03df057900e3ce0c2758714b31a0c46926179c)。
+
+此次没有确认第二个确定的产品阻断；源码中真实 Memory/provider 路径受当前 owner 与已安装 host 材料约束。111 opt-in 声明、七 Engram 分组、注入的 native 边界与计划资格案例仍各按本义记录，未变成新原生执行、七谱系训练或正式生产资格。
+
+### 10.42 HIA producer 修复完整 Rust 与真实引擎门
+
+同一候选源的原完整命令 `just test -p codex-hepta-context-compiler --locked --retries 0 --test-threads 1 --success-output immediate --failure-output immediate` 实际成功。h 作业 `1a2a7cb5d22-d253-1b722`、UUID `0cf24241-eb51-42ce-a788-cb889154f1d3`：86/86，0跳过、0重试、1 binary。完整 stderr 35,198 B，JUnit 18,235 B / SHA-256 `9e95ae454c108379d7b33291122a841be3c1d892eaed08e0533f1d5d8a8ac854`。compile 21.97 秒、Nextest 2.914 秒嵌于 h 创建至终态 25,666 ms，不能相加为总 CPU。
+
+随后一次原显式 example build `1a2a7cd3ee1-d253-1b77d` 成功。76 行 Cargo JSON 中精确 package/target/src_path/profile 匹配，fresh:false；实际被测 ELF 1,917,912 B / SHA-256 `2ce16e9469535448e4607cbcc7b6b6f67c0dce6258bf619971323fe8e76ea018`。原源 inode 的正常 Cargo 硬链接和精确纳秒时间单独记录，不能用较早存在的 example 顶替。
+
+原五案例互操作 h `1a2a7ce681e-d253-1b7b5` 成功，完整 stdout 5,785 B、stderr0。固定 tokenizers0.22.1 真引擎执行：七种输入的两 trait 共14次计数，得到 [1,1,1,3,6,602,47]；四种 asset/manifest/producer/runtime 篡改均拒绝，三个非法 payload 拒绝，wrong-attempt 和 close 后读取拒绝。五个原子进程组均完成回收。准备阶段 481,649,469 ns 不算入 Memory 窗口；计数 burst 2,992,941,902 ns，within_one_second=false。production_model_binding_qualified 与 actual_memory_consumer_qualified 仍 false；新 HIA f0 为0。累计 burst<1秒是诊断字段，Rust与Python均未将其作为功能断言。count_complete每次另设一秒硬期限，并受原30秒session绝对期限约束；14次成功只证明各自硬门通过，不证明共享一秒Memory窗口。原 harness 自动清理临时输入，完整结果可留存，不能声称已留存其已删除的每份输入文件。
+
+原被测 ELF 随后只复制封存，未再次执行。scoped fix h `1a2a7d0990f-d253-1b817` exit0，保留9条已有测试lint提示；fmt h `1a2a7d18f14-d253-1b847` exit0。前后观察器完整核对10970源、8工具、25 runtime pins与受控配置；最终源码 frontier `60c5783ff6c1e360245f326fa8664d4820f55f7de9602b15839f093f4f4406f5` 与已测源码相同，两候选文件无后测变化。没有fix/fmt后重测、重建或改用旧ELF。整树 CPU/RSS 无完整观测，保持 null。
+
+最终两文件提交 [1991b4a](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/1991b4a27bbe99abb0cf9c2e0ec925537dcc28fb)，tree `86812a517d3c4746b4db1f4cce8bf3562b4c5880`，parent `8c1456bad6b6169c68591fece26f2da111d82b06`，draft [PR8796](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8796)。功能身份漂移已闭合；14次累计小于1秒诊断为false，但每次独立的一秒硬期限均通过。真实模型和Memory消费仍未闭合。
+
+### 10.43 21 次 native 组合前的实际依赖门
+
+仅物化产品投影11575源，排除6947个研究/资格/其他非构建路径，不读取其blob。原父 c96eb633、tree678488c0，overlay 为26 owner源+11 integration Rust源+Worker Cargo.toml。首次V2离线metadata h `1a2a7bcd6b2-d253-1b411` child101，缺少js-sys0.3.107；其Cargo.lock已实际新增唯一Worker→learning-artifacts依赖边，失败和35B差分均保留。
+
+一次固定 `cargo fetch --locked` h `1a2a7c57387-d253-1b5f7` 成功取得原锁指定依赖，没有版本覆盖或自动重试。V3原 `cargo metadata --offline --format-version 1` h `1a2a7ca50f8-d253-1b6ef` 成功，真实metadata stdout8,480,762 B / SHA-256 `846cfba7682f586f4e17fa5c59a8f381aa3b63087af0c5890541540fc9952e56`。之后全部源码、Cargo与MODULE锁保持不变；真实依赖package身份用于后续ELF绑定。
+
+按仓库已固定版本取得官方Bazel9.0.0原Linux资产65,821,854 B / SHA-256 `c44a93f25398c68f904fa1d19b61d321de6c0d2f09dca375d7bc0dc9b9428403`。一次获取h `1a2a7c9d9af-d253-1b6d5` 成功；无全局安装/配置改写。原两门h `1a2a7d39583-d253-1b8ab` 完成：`just bazel-lock-update` 和 `just bazel-lock-check` 各exit0。原check经现有BuildBuddy wrapper运行；key不可用时走仓库原local配置，不改认证或命令。已有platforms/rules_cc版本提示与libgit2/libssh2建议保留。
+
+MODULE前/后/live均1,755,145 B / `9f1c1cdb21c7961e290c63ef17a4297eb17925583f824878a86b38cc46a1947a`，完整差分0字节；Cargo421,666 B / `502d69b930c9625a7ef2b08874cb2cfe95d266f7fd3b70869b5c033b7603b240`。11575源frontier3,998,751 B / `85d2d6be3575165abd9c990c8086d41889ca4ef4cfc7659b63394137c2172657` 相同。root完整读两流、结果和空差分并复核三份锁身份，形成 `ACCEPTED_UNCHANGED_LOCK` 原件；此为零变化准入，不声称逐项手工审完1.7MB既有锁。
+
+两个命令观察墙钟11.881977265与1.338521093秒嵌于runner18.124001092秒；已等待child CPU分列，未把常驻Bazel服务或缺失整树CPU/RSS估成完整。普通Worker请求仍保持完整包、默认features/profile、jobs1/threads1/retries0/7200秒；只加原Nextest支持的JSON产物与SKIP报告选项。先从同次原stdout精确绑定mem_credit_native ELF，完整ordinary成功和source不变后，才独立授权原21次native链。此记录时新组合native仍0，未自动采用参数。
+
+### 10.44 CI 原取消与固定观测边界
+
+2026-12-24 11:33:35 UTC，run51529838132完整37项为14success/3cancelled/10in_progress/7queued/3skipped。新增成功包括 scoped shard0、shard2，以及Windows MSVC Bazel shard2/4。后者target日志获取发生Transport closed，未用job级success推定六项锁测试覆盖；macOS Intel取消job日志返回404，保留原不可得结果。
+
+两个取消Linux shard原完整decoded日志均保存，分别3,797,933与3,006,657 UTF-8字节，按不增删任何分隔符的有序Git blob分片留存。shard3从10:40:08至11:20:27，11:14:40启动5334测试/413 binaries，11:20:21报告操作取消；shard1从10:41:41至11:22:00，11:21:54取消时仍在Rust编译。没有完整测试summary，不登记其为全套通过，也不能从取消推断断言失败。
+
+固定head0344d651的workflow完整blob `a37c11e515baeaf8f10ca149d7244e471c8a23ea` 设置shard0为120分钟，其余40分钟，fail-fast=false；两项终止时间均贴合40分钟job预算。这支持预算相关的解释，原日志没有取消actor或直接timeout归因，因此保留因果不确定性。没有重跑、取消其他job、修改原测试预算或触发同分支push去替换尚在运行的原workflow。平台wrapper的run汇总仍显示queued且updated_at早于部分job，当前统计以完整jobs列表为准。正式研究V4在11:39UTC仅查权威state仍running，不读取科学或E文件。
