@@ -35,7 +35,7 @@ SOURCE_HASHES = {
     "codex-rs/utils/cargo-bin/src/lib.rs":
         "a3005a8ae234eef239764512569f39f40dba1508d248ac6c4c449b0ba4751395",
     "codex-rs/.config/nextest.toml":
-        "0342274d49bb7c9fb819705b5c3bf0be41e80e947020d5c95e113382852ebfd7",
+        "bdd1af24c34397ed3cc6664f12be6a870ad7cb4ea559e595fb52a8918e64f450",
     "codex-rs/core/tests/common/lib.rs":
         "615064ef0b1edc58f39f8d876ed8a916bf762c0af7ea6fa2732e6357cddb566d",
     "codex-rs/core/tests/common/test_codex.rs":
