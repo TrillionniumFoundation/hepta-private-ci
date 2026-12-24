@@ -506,3 +506,32 @@ python3 conditional_eval.py
 python3 conditional_eval.py "$DEBIT"
 python3 verify_conditional.py
 ~~~
+
+## 22　顺序文字与真实观众投票
+
+沿用第 17、21 节的 CREMA 仓库、AV_CACHE、ROLLSRC、单线程设置、run_paired_fits 函数和实际 DEBIT 动态库。训练前缀档案与两份 bank 档案均须保留。下列程序只读取已公开的票数汇总和投票汇总表，不读取逐人响应。原始及衍生样本和拟合权重均在仓库外。完整重放要为每个模型的私有前缀与实付记录预留约 2 GiB。verify_audience 和 verify_joint_votes 可以只用已提交的文件独立运行。
+
+~~~bash
+set -e
+umask 077
+python3 test_audience.py
+python3 audience_data.py train
+python3 audience_bank.py train
+python3 audience_allocate.py
+run_paired_fits audience_fit.py
+for stage in cal outer
+do
+  python3 audience_data.py "$stage"
+  python3 audience_bank.py "$stage"
+done
+python3 audience_eval.py
+python3 audience_live.py "$DEBIT"
+python3 test_audience_transport.py
+python3 audience_coupling.py
+python3 verify_audience.py
+python3 test_joint_votes.py
+python3 joint_votes_fit.py
+python3 joint_votes_eval.py
+python3 joint_votes_live.py "$DEBIT"
+python3 verify_joint_votes.py
+~~~
