@@ -1,0 +1,40 @@
+{
+  "schema": "exact-policy-bridge-functional-native-v1",
+  "source_commit": "918bc5b3019c76653340f14c73d6eb02d3b3ee05",
+  "source_manifest_sha256": "e672a3a07b93bc01bdca1cb452a2fd795411d00389f9f21a848cb49ce6b13fd5",
+  "source_peer_sha256": "2c6619c681e8bd2189e737f4f54a37d31c1b995a5581d115a1f91e3d6f16c34a",
+  "native": {
+    "job_id": "1a2a57fb731-d253-16f8f",
+    "idempotency_key": "54bd-exact-policy-bridge-functional-first-v1",
+    "reused": false,
+    "state": "succeeded",
+    "exit_code": 0,
+    "timed_out": false,
+    "cancelled": false,
+    "output_complete": true,
+    "output_durable": true,
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "stdout_bytes": 196,
+    "stderr_bytes": 0
+  },
+  "result": {
+    "bytes": 22579,
+    "sha256": "e197f6af56507393cdd6f05a4aa477fb86db870c916d3ac95c408559979c9ada"
+  },
+  "checks": {
+    "valid_cases": 12,
+    "hia_u32_compatible_cases": 11,
+    "expected_rejections": 21,
+    "rounding_boundary_points": 168,
+    "count16_action_checks": 2688
+  },
+  "python": "3.14.4",
+  "model_calls": 0,
+  "random_samples": 0,
+  "HIA_native_execution": false,
+  "reference_run_count": 1,
+  "raw_tool_value_preservation": "Original tool response values and their text blocks retained, not RPC wire bytes."
+}
