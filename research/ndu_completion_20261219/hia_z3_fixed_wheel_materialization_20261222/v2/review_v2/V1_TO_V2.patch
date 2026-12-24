@@ -1,0 +1,298 @@
+--- a/source_v1/byte_io.py
++++ b/source_v1/byte_io.py
+@@ -5,9 +5,8 @@
+ from pathlib import Path
+ import stat
+ import time
+-import urllib.request
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v1")
++ROOT = Path("/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v2")
+ CHUNK = 1024 * 1024
+ 
+ 
+@@ -87,62 +86,3 @@
+     require(path.parent.resolve(strict=True) == path.parent, "mkdir_parent_canonical")
+     path.mkdir(mode=0o700, exist_ok=False)
+     require(path.resolve(strict=True) == path and path.stat().st_uid == os.getuid(), "owned_directory")
+-
+-
+-class NoRedirect(urllib.request.HTTPRedirectHandler):
+-    def redirect_request(self, request, fp, code, msg, headers, newurl):
+-        raise RuntimeError("redirect_forbidden")
+-
+-
+-def fetch_once(url, destination, cap, expected_size, expected_sha, deadline, journal):
+-    guard(deadline)
+-    entry = {"url": url, "attempt": 1, "observed_body_bytes": 0,
+-             "complete": False, "started_monotonic": time.monotonic()}
+-    journal.append(entry)
+-    require(url.startswith("https://pypi.org/") or
+-            url.startswith("https://files.pythonhosted.org/"), "official_https")
+-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+-    request = urllib.request.Request(url, headers={"Accept-Encoding": "identity",
+-                                                  "User-Agent": "ndu-fixed-z3-byte-materializer-v1"})
+-    digest, size, reads = hashlib.sha256(), 0, 0
+-    try:
+-        with opener.open(request, timeout=min(20.0, deadline - time.monotonic())) as response:
+-            require(response.status == 200 and response.geturl() == url, "http_status_url")
+-            encoding = response.headers.get("Content-Encoding", "identity")
+-            require(encoding == "identity", "http_content_encoding")
+-            declared = response.headers.get("Content-Length")
+-            if declared is not None:
+-                require(declared.isascii() and declared.isdecimal(), "http_length_format")
+-                require(int(declared) <= cap, "http_length_cap")
+-            if expected_size is not None:
+-                require(declared is not None and int(declared) == expected_size, "http_exact_length")
+-            entry["headers"] = {key: response.headers.get(key) for key in
+-                                ("Content-Length", "Content-Type", "ETag", "Last-Modified")}
+-            fd = os.open(destination, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+-            with os.fdopen(fd, "wb") as stream:
+-                while True:
+-                    guard(deadline)
+-                    reads += 1
+-                    require(reads <= 4096, "http_read_count")
+-                    block = response.read(min(CHUNK, cap + 1 - size))
+-                    guard(deadline)
+-                    if not block:
+-                        break
+-                    size += len(block)
+-                    entry["observed_body_bytes"] = size
+-                    require(size <= cap, "http_body_cap")
+-                    digest.update(block)
+-                    stream.write(block)
+-                stream.flush()
+-                os.fsync(stream.fileno())
+-            require(declared is None or size == int(declared), "http_complete_length")
+-        require(expected_size is None or size == expected_size, "download_size")
+-        require(expected_sha is None or digest.hexdigest() == expected_sha, "download_sha")
+-        guard(deadline)
+-        entry.update({"complete": True, "read_calls": reads, "sha256": digest.hexdigest()})
+-        return {"bytes": size, "sha256": digest.hexdigest()}
+-    except BaseException as exc:
+-        entry["error"] = {"type": type(exc).__name__, "message": str(exc)[:2048]}
+-        raise
+-    finally:
+-        entry["finished_monotonic"] = time.monotonic()
+--- a/source_v1/wheel_bytes.py
++++ b/source_v1/wheel_bytes.py
+@@ -64,12 +64,39 @@
+     copied, raw_metadata, created_directories = {}, {}, {site}
+     with zipfile.ZipFile(archive, "r") as wheel:
+         infos = wheel.infolist()
+-        require(len(infos) == 44 and len({item.filename for item in infos}) == 44, "zip_unique_members")
+-        require({item.filename for item in infos} == set(members), "zip_exact_members")
++        require(len(infos) == spec["archive_entries"] == 51 and
++                len({item.filename for item in infos}) == 51, "zip_unique_entries")
++        directories = [item for item in infos if item.is_dir()]
++        files = [item for item in infos if not item.is_dir()]
++        require(len(files) == 44 and {item.filename for item in files} == set(members),
++                "zip_exact_regular_members")
++        require(len(directories) == 7 and {item.filename for item in directories} ==
++                set(spec["directories"]), "zip_exact_directories")
+         require(sum(item.file_size for item in infos) == total, "zip_exact_total")
+-        for item in infos:
++        for item in sorted(directories, key=lambda entry: entry.filename.count("/")):
+             guard(deadline)
+             name = item.filename
++            parts = member_name(name[:-1])
++            require(item.orig_filename == name and name == "/".join(parts) + "/", "directory_name")
++            wanted = spec["directories"][name]
++            observed = {"create_system": item.create_system, "external_attr": item.external_attr,
++                        "flags": item.flag_bits, "compression": item.compress_type,
++                        "bytes": item.file_size, "compressed_bytes": item.compress_size,
++                        "crc32": item.CRC, "extra_bytes": len(item.extra), "comment_bytes": len(item.comment)}
++            require(observed == wanted and (item.external_attr >> 16) == (stat.S_IFDIR | 0o755),
++                    "fixed_empty_directory_attributes")
++            with wheel.open(item, "r") as empty:
++                require(empty.read(1) == b"", "directory_empty_local_member")
++            guard(deadline)
++            parent = site
++            for part in parts:
++                parent = parent / part
++                if parent not in created_directories:
++                    mkdir_new(parent)
++                    created_directories.add(parent)
++        for item in files:
++            guard(deadline)
++            name = item.filename
+             parts = member_name(name)
+             require(item.orig_filename == name and not item.is_dir(), "zip_plain_filename")
+             pin = members[name]
+@@ -128,12 +155,14 @@
+     require(sorted(wheel_metadata.get_all("Tag", [])) == sorted(spec["tags"]), "wheel_platform_tags")
+     require(raw_metadata[owner + "/top_level.txt"] == b"z3\n", "top_level")
+     validate_record(raw_metadata[owner + "/RECORD"], members, owner + "/RECORD")
+-    actual_names = set()
++    actual_names, actual_directories = set(), set()
+     for path in site.rglob("*"):
+         guard(deadline)
+         require(not path.is_symlink(), "materialized_no_links")
+         if path.is_dir():
+             require(path.resolve(strict=True).is_relative_to(site), "materialized_directory")
++            require(stat.S_IMODE(path.stat().st_mode) == 0o700, "directory_output_mode")
++            actual_directories.add(path.relative_to(site).as_posix() + "/")
+         else:
+             name = path.relative_to(site).as_posix()
+             require(name in members, "materialized_no_extra_file")
+@@ -143,10 +172,12 @@
+             require(stat.S_IMODE(path.stat().st_mode) == 0o600, "owned_output_mode")
+             actual_names.add(name)
+     require(actual_names == set(members), "final_member_inventory")
++    require(actual_directories == set(spec["directories"]), "final_directory_inventory")
+     require(file_pin(archive, spec["wheel_bytes"], deadline) ==
+             {"bytes": spec["wheel_bytes"], "sha256": spec["wheel_sha256"]}, "whole_wheel_last")
+     guard(deadline)
+     return {"members": copied, "member_count": len(copied), "uncompressed_bytes": total,
++            "archive_entries": 51, "directories": spec["directories"], "directory_count": 7,
+             "metadata_license": metadata.get_all("License", []),
+             "metadata_license_files": metadata.get_all("License-File", []),
+             "standalone_license_members": [],
+--- a/source_v1/materialize.py
++++ b/source_v1/materialize.py
+@@ -1,4 +1,4 @@
+-"""SOURCE ONLY entry: root dispatches one bounded official dependency materialization."""
++"""Offline recovery entry: reuse only the fixed original official wheel and receipts."""
+ import time
+ START = time.monotonic()
+ import base64
+@@ -15,10 +15,9 @@
+ import stat
+ import sys
+ import traceback
+-import urllib.request
+ import zipfile
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v1")
++ROOT = Path("/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v2")
+ OUT = ROOT / "run_v1"
+ DEADLINE, FINAL = START + 180.0, START + 200.0
+ PYTHON = {"bytes": 7477160, "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"}
+@@ -83,12 +82,20 @@
+         os.fsync(stream.fileno())
+ 
+ 
++def offline_only(event, args):
++    if event.startswith(("socket.", "urllib.", "http.client.")) or event in (
++            "subprocess.Popen", "os.system", "os.posix_spawn", "os.posix_spawnp"):
++        raise RuntimeError("offline_no_network_or_child")
++
++
++sys.addaudithook(offline_only)
++
+ def main():
+-    result = {"schema": "ndu.hia.fixed_z3_materialization.result.v1", "passed": False,
++    result = {"schema": "ndu.hia.fixed_z3_materialization.result.v2", "passed": False,
+               "first_error": None, "secondary_errors": [], "http": [],
+               "wheel_code_executed": False, "imports_z3": False,
+               "system_installation_changed": False, "runtime_probe_executed": False}
+-    owned, bindings = False, None
++    owned, bindings, retained = False, None, None
+     try:
+         need(ROOT.resolve(strict=True) == ROOT and Path(__file__).resolve() ==
+              ROOT / "source_v1/materialize.py", "owned_source_root")
+@@ -100,10 +107,10 @@
+         freeze_pin = local_pin(freeze_path, 1024 * 1024)
+         need(freeze_pin["sha256"] == sys.argv[1], "freeze_sha")
+         bindings = json_raw(freeze_path)
+-        need(bindings["schema"] == "ndu.hia.fixed_z3_materialization.freeze.v1", "freeze_schema")
++        need(bindings["schema"] == "ndu.hia.fixed_z3_materialization.freeze.v2", "freeze_schema")
+         need(set(bindings["files"]) == {"source_v1/byte_io.py", "source_v1/wheel_bytes.py",
+-             "source_v1/materialize.py", "WHEEL_SPEC.json", "EXPECTED_MEMBERS.json", "PROVENANCE.json"},
+-             "exact_six_sources")
++             "source_v1/materialize.py", "WHEEL_SPEC.json", "EXPECTED_MEMBERS.json", "PROVENANCE.json",
++             "PARENT_INPUTS.json"}, "exact_seven_sources")
+         need({p.name for p in (ROOT / "source_v1").iterdir()} ==
+              {"byte_io.py", "wheel_bytes.py", "materialize.py"}, "source_directory_exact")
+         before = {name: local_pin(ROOT / name) for name in bindings["files"]}
+@@ -114,15 +121,29 @@
+         result.update({"source_before": before, "freeze": freeze_pin, "python_before": PYTHON})
+         need(shutil.disk_usage(ROOT).free >= 512 * 1024 * 1024, "initial_free_space")
+         sys.path.insert(0, str(ROOT / "source_v1"))
+-        from byte_io import fetch_once, file_pin, guard, read_pinned, write_json
++        from byte_io import file_pin, guard, read_pinned, write_json
+         from wheel_bytes import extract_exact
+         spec = json_raw(ROOT / "WHEEL_SPEC.json")
+         members = json_raw(ROOT / "EXPECTED_MEMBERS.json")
+         need(spec["output_root"] == str(OUT) and spec["runtime_site"] == str(OUT / "site"),
+              "fixed_output_paths")
+-        metadata_pin = fetch_once(spec["release_json_url"], OUT / "PYPI_RELEASE.json",
+-                                  spec["metadata_cap"], None, None, DEADLINE, result["http"])
+-        release = json_raw(OUT / "PYPI_RELEASE.json")
++        retained = json_raw(ROOT / "PARENT_INPUTS.json")
++        need(set(retained["files"]) == {"wheel", "release", "receipt", "failure", "freeze"},
++             "exact_five_retained_inputs")
++        parent_before = {}
++        for role, row in retained["files"].items():
++            parent_before[role] = file_pin(Path(row["path"]), 32 * 1024 * 1024, DEADLINE)
++            need(parent_before[role] == row["pin"], "retained_parent_identity:" + role)
++        result["parent_before"] = parent_before
++        def saved_json(role):
++            row = retained["files"][role]
++            raw = read_pinned(Path(row["path"]), row["pin"], 1024 * 1024, DEADLINE)
++            return json.loads(raw, object_pairs_hook=unique_object)
++        release, receipt, failure = saved_json("release"), saved_json("receipt"), saved_json("failure")
++        need(failure["passed"] is False and failure["first_error"]["message"] == "zip_unique_members",
++             "original_failure_preserved")
++        need(failure["freeze"] == parent_before["freeze"] and
++             failure["source_before"] == failure["source_after"], "original_failed_source_identity")
+         need(release["info"]["name"].lower().replace("_", "-") == "z3-solver" and
+              release["info"]["version"] == "4.15.4.0", "official_release_identity")
+         need(isinstance(release["urls"], list) and len(release["urls"]) <= 32, "release_files_bound")
+@@ -133,20 +154,29 @@
+              and row["python_version"] == "py3" and row["yanked"] is False, "official_url_kind")
+         need(type(row["size"]) is int and row["size"] == spec["wheel_bytes"]
+              and row["digests"]["sha256"] == spec["wheel_sha256"], "official_size_sha")
+-        result["official_metadata"] = {"raw": metadata_pin, "selected": row}
+-        write_json(OUT / "SOURCE_RECEIPT.json", result["official_metadata"], DEADLINE)
+-        archive = OUT / spec["filename"]
+-        wheel_pin = fetch_once(spec["wheel_url"], archive, spec["wheel_bytes"],
+-                               spec["wheel_bytes"], spec["wheel_sha256"], DEADLINE, result["http"])
+-        result["wheel"] = wheel_pin
++        need(receipt == {"raw": parent_before["release"], "selected": row}
++             and failure["official_metadata"] == receipt, "original_official_receipt")
++        need(failure["wheel"] == parent_before["wheel"] ==
++             {"bytes": spec["wheel_bytes"], "sha256": spec["wheel_sha256"]}, "retained_whole_wheel")
++        old_http = failure["http"]
++        need(len(old_http) == 2 and all(item["complete"] is True and item["attempt"] == 1
++             for item in old_http), "original_two_gets_complete")
++        for index, role, url in ((0, "release", spec["release_json_url"]), (1, "wheel", spec["wheel_url"])):
++            need(old_http[index]["url"] == url and
++                 old_http[index]["observed_body_bytes"] == parent_before[role]["bytes"] and
++                 old_http[index]["sha256"] == parent_before[role]["sha256"], "original_get_identity")
++        result["retained_original_failure"] = retained["files"]["failure"]
++        result["official_metadata"] = receipt
++        result["whole_wheel_source"] = retained["files"]["wheel"]
++        result["new_http_gets"] = result["new_http_body_bytes"] = 0
++        write_json(OUT / "SOURCE_RECEIPT.json", {"retained_inputs": retained, "official": receipt,
++                                               "new_http_gets": 0}, DEADLINE)
++        archive = Path(retained["files"]["wheel"]["path"])
+         result["extraction"] = extract_exact(archive, OUT / "site", spec, members, DEADLINE)
+         result["tree_manifest"] = write_json(OUT / "SITE_MANIFEST.json", result["extraction"], DEADLINE)
+         result["runtime_selection"] = write_json(OUT / "RUNTIME_SELECTION.json",
+                                                   {"extra_site_root": str(OUT / "site")}, DEADLINE)
+         result["whole_wheel_verified"] = True
+-        need(len(result["http"]) == 2 and all(x["complete"] for x in result["http"]),
+-             "two_complete_official_gets")
+-        need(sum(x["observed_body_bytes"] for x in result["http"]) <= 30316928, "wire_total")
+         result["payload_bytes_before_result"] = sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file())
+         need(result["payload_bytes_before_result"] + 1024 * 1024 <= 128 * 1024 * 1024, "output_cap")
+         guard(DEADLINE)
+@@ -162,6 +192,12 @@
+                 result["python_after"] = local_pin(Path("/usr/bin/python3.14"))
+                 need(after == bindings["files"] and result["python_after"] == PYTHON,
+                      "final_source_runtime_identity")
++                if retained is not None:
++                    parent_after = {role: local_pin(Path(row["path"]))
++                                    for role, row in retained["files"].items()}
++                    result["parent_after"] = parent_after
++                    need(parent_after == {role: row["pin"] for role, row in retained["files"].items()}
++                         and parent_after == result.get("parent_before"), "retained_inputs_unchanged")
+             except BaseException as exc:
+                 result["passed"] = False
+                 error = {"type": type(exc).__name__, "message": str(exc)[:2048]}
+--- a/WHEEL_SPEC.json
++++ b/WHEEL_SPEC.json
+@@ -1,1 +1,1 @@
+-{"schema":"ndu.hia.fixed_z3_wheel.v1","project":"z3-solver","version":"4.15.4.0","release_json_url":"https://pypi.org/pypi/z3-solver/4.15.4.0/json","filename":"z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl","wheel_url":"https://files.pythonhosted.org/packages/21/c9/bb51a96af0091324c81b803f16c49f719f9f6ea0b0bb52200f5c97ec4892/z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl","wheel_bytes":29268352,"wheel_sha256":"7e103a6f203f505b8b8b8e5c931cc407c95b61556512d4921c1ddc0b3f41b08e","dist_info":"z3_solver-4.15.4.0.dist-info","archive_members":44,"uncompressed_bytes":68906482,"member_cap":33554432,"metadata_cap":1048576,"tags":["py3-none-manylinux_2_17_x86_64","py3-none-manylinux2014_x86_64"],"requires_dist":[],"standalone_license_members":[],"license_note":"The retained historical complete archive inventory lists no standalone LICENSE member; preserve all 44 original members, metadata and embedded source notices without fabricating a LICENSE file.","runtime_site":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v1/run_v1/site","output_root":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v1/run_v1","limits":{"materialize_seconds":180,"final_seconds":200,"h_seconds":210,"memory_bytes":536870912,"cpu_percent":100,"start_free_bytes":536870912,"output_bytes":134217728,"network_body_bytes":30316928,"metadata_gets":1,"wheel_gets":1,"redirects":0,"retries":0,"chunk_bytes":1048576}}
++{"schema":"ndu.hia.fixed_z3_wheel.v2","project":"z3-solver","version":"4.15.4.0","release_json_url":"https://pypi.org/pypi/z3-solver/4.15.4.0/json","filename":"z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl","wheel_url":"https://files.pythonhosted.org/packages/21/c9/bb51a96af0091324c81b803f16c49f719f9f6ea0b0bb52200f5c97ec4892/z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl","wheel_bytes":29268352,"wheel_sha256":"7e103a6f203f505b8b8b8e5c931cc407c95b61556512d4921c1ddc0b3f41b08e","dist_info":"z3_solver-4.15.4.0.dist-info","archive_members":44,"uncompressed_bytes":68906482,"member_cap":33554432,"metadata_cap":1048576,"tags":["py3-none-manylinux_2_17_x86_64","py3-none-manylinux2014_x86_64"],"requires_dist":[],"standalone_license_members":[],"license_note":"The retained historical complete archive inventory lists no standalone LICENSE member; preserve all 44 original members, metadata and embedded source notices without fabricating a LICENSE file.","runtime_site":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v2/run_v1/site","output_root":"/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v2/run_v1","limits":{"materialize_seconds":180,"final_seconds":200,"h_seconds":210,"memory_bytes":536870912,"cpu_percent":100,"start_free_bytes":536870912,"output_bytes":134217728,"network_body_bytes":0,"metadata_gets":0,"wheel_gets":0,"redirects":0,"retries":0,"chunk_bytes":1048576},"archive_entries":51,"directories":{"z3_solver-4.15.4.0.data/":{"create_system":3,"external_attr":1106051088,"flags":0,"compression":0,"bytes":0,"compressed_bytes":0,"crc32":0,"extra_bytes":0,"comment_bytes":0},"z3_solver-4.15.4.0.dist-info/":{"create_system":3,"external_attr":1106051088,"flags":0,"compression":0,"bytes":0,"compressed_bytes":0,"crc32":0,"extra_bytes":0,"comment_bytes":0},"z3/":{"create_system":3,"external_attr":1106051088,"flags":0,"compression":0,"bytes":0,"compressed_bytes":0,"crc32":0,"extra_bytes":0,"comment_bytes":0},"z3_solver-4.15.4.0.data/data/":{"create_system":3,"external_attr":1106051088,"flags":0,"compression":0,"bytes":0,"compressed_bytes":0,"crc32":0,"extra_bytes":0,"comment_bytes":0},"z3_solver-4.15.4.0.data/data/bin/":{"create_system":3,"external_attr":1106051088,"flags":0,"compression":0,"bytes":0,"compressed_bytes":0,"crc32":0,"extra_bytes":0,"comment_bytes":0},"z3/lib/":{"create_system":3,"external_attr":1106051088,"flags":0,"compression":0,"bytes":0,"compressed_bytes":0,"crc32":0,"extra_bytes":0,"comment_bytes":0},"z3/include/":{"create_system":3,"external_attr":1106051088,"flags":0,"compression":0,"bytes":0,"compressed_bytes":0,"crc32":0,"extra_bytes":0,"comment_bytes":0}},"source_mode":"fixed existing parent archive and original successful download receipts; no new network"}
