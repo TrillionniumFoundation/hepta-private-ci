@@ -6,7 +6,7 @@ import sys
 import build_hia
 
 SETS = {"evidence":("evidence_tick","evidence_verdict"),"fund":("fund_step",),
-        "trace":("trace_add","trace_mix")}
+        "trace":("trace_add","trace_mix"),"merge":("trace_merge",)}
 
 if __name__=="__main__":
     build_hia.MODULES = {k:"roles/"+k+".hepta" for k in SETS[sys.argv[1]]}
