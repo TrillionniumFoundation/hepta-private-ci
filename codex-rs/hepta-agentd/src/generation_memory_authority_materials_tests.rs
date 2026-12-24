@@ -1,7 +1,6 @@
 //! Qualification policy/tokenizer around real Memory and the original authority
 //! writer. No production classification, calibrated value or model admission.
 
-use pretty_assertions::assert_eq;
 use super::*;
 use crate::AgentdAuthorityGenerationMaterialsV1;
 use crate::AgentdAuthorityMemoryPolicyV1;
@@ -10,6 +9,7 @@ use crate::AgentdUnissuedMemoryMaterialsV1;
 use codex_extension_api::HostedModelConfigurationObservationV1;
 use codex_hepta_context_compiler::ContextModelProfileV2;
 use codex_hepta_context_compiler::GenerationTokenizerSelectionV1;
+use pretty_assertions::assert_eq;
 
 struct Policy {
     qualification: QualificationAdapters,

@@ -319,10 +319,7 @@ impl CanonicalCalibrationFixture {
             raw_evaluation.selected.clone(),
             Arc::clone(&selection_current),
         )?);
-        let value_pin = value_candidate
-            .calibration
-            .clone()
-            .ok_or("actual Parameters pin")?;
+        let value_pin = value_candidate.calibration.ok_or("actual Parameters pin")?;
         // A valid raw-model selection cannot authorize this Parameters artifact.
         assert!(
             PinnedMemoryContextValueOwnerV1::load_evaluated_for_config(

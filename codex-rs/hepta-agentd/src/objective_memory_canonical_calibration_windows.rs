@@ -1,6 +1,6 @@
 //! Original full two-window fixture observations and population.
-use pretty_assertions::assert_eq;
 use super::*;
+use pretty_assertions::assert_eq;
 
 pub(super) struct Source {
     manifest: Digest32,

@@ -96,7 +96,7 @@ fn fixture() -> Fixture {
         artifact_id: id("independently-selected-calibration-fixture"),
         task_digest: hash("signed-intent"),
         objective_protocol_digest: hash("exact-canonical-objective-protocol"),
-        model_artifact_id: model.artifact_id.clone(),
+        model_artifact_id: model.artifact_id,
         model_pin,
         calibration_dataset_digest: hash("independent-calibration-observations"),
         value_profile_digest: hash("explicit-per-memory-bounded-benefit-fixture"),
@@ -149,14 +149,14 @@ fn fixture() -> Fixture {
         })
         .expect("actual registry registration");
     write_candidate_payload(
-        CreateOnlyArtifactFile::create(&directory.path().join("payload")).unwrap(),
+        CreateOnlyArtifactFile::create(directory.path().join("payload")).unwrap(),
         &registry,
         &manifest.artifact_id,
         &bytes,
     )
     .expect("actual payload");
     let receipt = write_registry_snapshot(
-        CreateOnlyArtifactFile::create(&directory.path().join("snapshot")).unwrap(),
+        CreateOnlyArtifactFile::create(directory.path().join("snapshot")).unwrap(),
         &registry,
         hash("original-registry-binding"),
     )
@@ -265,7 +265,7 @@ fn calibration_rejects_out_of_range_unordered_duplicate_and_unevidenced_rows() {
     let mut wire: serde_json::Value = serde_json::from_slice(&fixture.bytes).unwrap();
     wire["caller_supplied_default"] = serde_json::json!(1);
     let bytes = serde_json::to_vec(&wire).unwrap();
-    let mut pin = fixture.pin.clone();
+    let mut pin = fixture.pin;
     pin.payload_digest = Digest32::of_bytes(&bytes);
     assert!(MemoryContextValueCalibrationV1::decode(&bytes, &pin).is_err());
 }

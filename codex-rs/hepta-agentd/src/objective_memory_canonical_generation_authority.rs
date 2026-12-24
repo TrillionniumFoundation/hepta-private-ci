@@ -108,7 +108,7 @@ impl ClassificationFixture {
                 "actual stored content pin"
             );
             let mut evidence = b"qualification.explicit-content-label.v1\0".to_vec();
-            evidence.extend_from_slice(item.memory_id.as_str().as_bytes());
+            evidence.extend_from_slice(item.memory_id.as_bytes());
             evidence.extend_from_slice(&item.revision.to_le_bytes());
             evidence.extend_from_slice(content.as_array());
             evidence.push(u8::from(secret && index == 0));

@@ -12,8 +12,8 @@ use codex_hepta_context_compiler::ContextAdmissionBindingV2;
 use codex_hepta_context_compiler::ContextRoleV2;
 use codex_hepta_types::FixedQ32;
 
-use pretty_assertions::assert_eq;
 use super::*;
+use pretty_assertions::assert_eq;
 
 fn registry(directory: &tempfile::TempDir) -> (Arc<AuthorityLeaseRegistry>, Arc<Frontier>) {
     let frontier = Arc::new(Frontier(Mutex::new(
