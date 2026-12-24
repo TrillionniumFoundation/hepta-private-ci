@@ -44,7 +44,7 @@ def calibrated(score,y,queries):
     return output,stats
 
 
-def train(dev,eval_texts,additional=()):
+def train(dev,eval_texts,additional=(),*,return_margins=False):
     available,idx,y,cal = cohort(dev)
     used = set(idx)
     extra = [r for i,r in enumerate(available) if i not in used]
@@ -82,6 +82,8 @@ def train(dev,eval_texts,additional=()):
                     head_width=stats["width"],normal_residual=res,denial_residual=err,
                     collisions=len(set(original)&set(paired)))
     n = len(eval_texts)
+    if return_margins:
+        return q["both"],texts,n+len(probes),evidence,{i:gaps(base,i) for i in (1,2)}
     if additional:
         return q["both"],texts,n+len(probes),evidence
     return {k:v[:n] for k,v in q.items()},{k:stress(v[n:]) for k,v in q.items()},evidence
