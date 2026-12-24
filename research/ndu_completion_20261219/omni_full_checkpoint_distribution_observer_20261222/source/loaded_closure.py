@@ -16,6 +16,8 @@ import zipfile
 from official_wheels import JIEBA_SOURCE_KIND, normalized, parse_record, require, top_level_dist_info
 from torch_overlay import identity, snapshot, write_new
 from shared_anonymous import Reference, SENTINEL, observe_many, parse as parse_mapping
+from provider_cuda_copy import (NAME as CUDA_COPY_NAME, VERSION as CUDA_COPY_VERSION,
+    PROVIDER as CUDA_COPY_PATH, REFERENCE as CUDA_COPY_REFERENCE, verify_copy as verify_cuda_copy)
 
 TORCH_ENTRY_IDENTITY = {"bytes": 130530, "sha256":
     "bd4a10ff16357ed78f45aaf4b46ce5b771fdc0e8549402206e324d0eb792c672"}
@@ -126,6 +128,7 @@ class LoadedClosure:
         self.module_snapshots, self.module_rejections, self.diagnostic_errors = [], [], []
         self.maps_snapshots, self.maps_rejections = [], []
         self.shared_anonymous_observations = []
+        self.provider_cuda_copies = {}
         self.diagnostic_reserved_bytes = 0
         self.native_versions = native_versions
         self.expected_base = {normalized(k): v for k, v in expected_base.items()}
@@ -310,6 +313,20 @@ class LoadedClosure:
             require(self.provider_system[str(path)] == row, "provider_system_file_changed")
         self.provider_system[str(path)] = row
 
+    def _provider_cuda_copy(self, filename, path, context):
+        require(context is not None and context.get("stage") == "mapped_file" and
+                filename == CUDA_COPY_PATH and str(path) == CUDA_COPY_PATH,
+                "provider_cuda_exact_mapped_role")
+        observed = {"path": filename, "stage": "pending"}
+        context["provider_cuda_observation"] = observed
+        row = verify_cuda_copy(self.wheels.cache.get((CUDA_COPY_NAME, CUDA_COPY_VERSION)),
+            self.distributions.get(CUDA_COPY_NAME), self.known.get(CUDA_COPY_REFERENCE),
+            context.get("mapped_regions"), self.deadline, observed)
+        if filename in self.provider_cuda_copies:
+            require(self.provider_cuda_copies[filename] == row, "provider_cuda_copy_unchanged")
+        self.provider_cuda_copies[filename] = row
+        self.checked[filename] = row["identity"]
+
     def _device(self, filename):
         # Observe only four declared character nodes. Never open/hash a device.
         require(filename in DEVICE_RULES, "undeclared_device_mapping")
@@ -386,6 +403,9 @@ class LoadedClosure:
             context.update(resolved_path=str(path), distribution_owners=[],
                            active_distribution_owner=None)
         key = str(path)
+        if key == CUDA_COPY_PATH:
+            self._provider_cuda_copy(filename, path, context)
+            return
         if key in self.known:
             require(snapshot(path) == self.known[key]["stat"], "known_loaded_file_changed")
             self.checked[key] = self.known[key]["identity"]
@@ -602,6 +622,8 @@ class LoadedClosure:
             require(len(mapped) <= 1024, "native_mapping_count_bound")
             device_rows = {}
             for filename, regions in mapped.items():
+                context.pop("provider_cuda_observation", None)
+                context.pop("mapped_regions", None)
                 number, line, parts = first_lines[filename]
                 context.update(stage="mapped_file", line_number=number, line_text=line,
                                parsed_fields=parts, original_filename=filename, resolved_path=None,
@@ -610,6 +632,8 @@ class LoadedClosure:
                     context["stage"] = "mapped_device"
                     device_rows[filename] = {"node": self._device(filename), "mapped_regions": regions}
                 else:
+                    if filename == CUDA_COPY_PATH:
+                        context["mapped_regions"] = regions
                     self._loaded(filename, fetch, context)
             return mapped, device_rows
         except BaseException as error:
@@ -622,6 +646,7 @@ class LoadedClosure:
                 "maps_snapshots": list(self.maps_snapshots),
                 "maps_rejections": list(self.maps_rejections),
                 "shared_anonymous_observations": list(self.shared_anonymous_observations),
+                "official_byte_equivalent_provider_files": dict(self.provider_cuda_copies),
                 "io_or_budget_errors": list(self.diagnostic_errors),
                 "diagnostic_reserved_bytes": self.diagnostic_reserved_bytes,
                 "observation_and_diagnostic_reserved_bytes": self.observation_bytes,
@@ -655,6 +680,7 @@ class LoadedClosure:
                "official_source_members": dict(self.official_source_members),
                "checked_files": dict(self.checked), "official_distributions": self.distributions,
                "provider_system_trust_boundary": self.provider_system,
+               "official_byte_equivalent_provider_files": dict(self.provider_cuda_copies),
                "provider_device_observations": device_rows,
                "shared_anonymous_data_observations": list(self.shared_anonymous_observations),
                "wire_bytes": self.wheels.wire_bytes, "http_requests": len(self.wheels.requests)}
@@ -671,6 +697,9 @@ class LoadedClosure:
                 "checked_files": len(self.checked), "distributions": len(self.distributions)}
 
     def close(self):
+        for filename, previous in self.provider_cuda_copies.items():
+            context = {"stage": "mapped_file", "mapped_regions": previous["mapped_regions"]}
+            self._provider_cuda_copy(filename, Path(filename), context)
         for item in self.distributions.values():
             for path, row in item.get("local_build_metadata", {}).items():
                 actual, before = identity(Path(path), self.deadline)
@@ -687,6 +716,7 @@ class LoadedClosure:
                 "virtual_modules": dict(self.virtual_modules),
                 "official_source_members": dict(self.official_source_members),
                 "provider_system_files": len(self.provider_system), "wire_bytes": self.wheels.wire_bytes,
+                "official_byte_equivalent_provider_files": dict(self.provider_cuda_copies),
                 "http_requests": self.wheels.requests, "all_known_files_unchanged": True,
                 "provider_devices": self.provider_devices, "device_contents_verified": False,
                 "pristine_environment_claimed": False}
