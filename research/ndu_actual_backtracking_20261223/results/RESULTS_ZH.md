@@ -6,7 +6,7 @@
 
 ## 冻结的方法与接受门
 
-三个候选的真实步长分别是原 0.125 的 1/4、1/16、1/64，即 0.03125、0.0078125、0.001953125。每个候选独立使用原 before 的 22 块参数和原 recursive gradient 的 18 块参数，逐坐标执行原合同的 binary64 乘法、binary64 加法、原 box clamp、原 dtype cast。没有将两个 checkpoint 插值，也没有把前一候选作为后一候选的起点；未参与梯度的 4 块继续保留原字节。原 norm 与 step 的合同保持不变，本轮不重新求梯度或 norm。[冻结协议](../PROTOCOL.md)
+三个候选的真实步长分别是原 0.125 的 1/4、1/16、1/64，即 0.03125、0.0078125、0.001953125。每个候选独立使用原 before 的 22 块参数和原 recursive gradient 的 18 块参数，逐坐标执行原合同的 binary64 乘法、binary64 加法、原 box clamp、原 dtype cast。没有将两个 checkpoint 插值，也没有把前一候选作为后一候选的起点；未参与梯度的 4 块继续保留原字节。原 norm 与 step 的合同保持不变，本轮不重新求梯度或 norm。[冻结协议](../PROTOCOL.json)
 
 每档先完成固定训练输入 context 08–15 的全部 8 棵 actual-feedback/count16 树，再读取该档的评分目标。生成器只使用已保存的输入/features；评分使用原目标、原 codec 和相同研究价格。每棵树保存 73 个末端质量记录和完整分支概率；三个候选合计 24 棵树、1,824 个实际 payload、1,752 个叶端评分、216 个 policy 节点和 1,944 条物理边。没有重跑 encoder、原 baseline forward、soft proxy、64 个交叉目标配对或额外候选。[运行计数原件](producer/integration/SUMMARY.json)
 
