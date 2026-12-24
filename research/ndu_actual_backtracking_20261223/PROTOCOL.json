@@ -1,0 +1,163 @@
+{
+  "schema": "actual-quality-backtracking-fixed-three-protocol-v1",
+  "status": "source-only-unexecuted",
+  "posthoc": true,
+  "reason": "Repair the observed mismatch between normalized proxy improvement and actual codec deterioration; do not rewrite the original failure.",
+  "context_order": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "baseline": "Exact original Stateful before checkpoint and original actual before scores; no baseline forward rerun.",
+  "candidate_labels": [
+    "step_1_32",
+    "step_1_128",
+    "step_1_512"
+  ],
+  "factors": [
+    0.25,
+    0.0625,
+    0.015625
+  ],
+  "original_step_f64_le": "000000000000c03f",
+  "original_norm_metadata": 0.08787321831325211,
+  "steps": [
+    0.03125,
+    0.0078125,
+    0.001953125
+  ],
+  "parameters": {
+    "full_blocks": 22,
+    "full_bytes": 3309076,
+    "active_gradient_blocks": 18,
+    "gradient_bytes": 3301204,
+    "active_coordinates": 825228,
+    "unused_flow_coordinates": 1968,
+    "arithmetic": "Original saved step word multiplied by fixed binary factor; separate eager F64 gradient multiplication, addition, original box clamp, cast to original dtype.",
+    "box_one": [
+      "phase.U_0",
+      "phase.U_1",
+      "projection.weight"
+    ],
+    "other_active_box": 4,
+    "unchanged_inactive_blocks": [
+      "base.flow1_w",
+      "base.flow1_b",
+      "base.flow2_w",
+      "base.flow2_b"
+    ],
+    "before_and_gradient_words_must_remain_unchanged": true,
+    "new_gradient_calls": 0,
+    "new_gradient_norm_calls": 0,
+    "interpolating_old_after_forbidden": true,
+    "candidate_chaining_forbidden": true
+  },
+  "generation": {
+    "same_frozen_actual_count16_codec_feedback_profile": true,
+    "each_candidate_generate_all_eight_before_target_payload_reads": true,
+    "target_bytes_deferred_not_just_target_decoding": true,
+    "target_free_function_arguments": [
+      "model",
+      "embedding",
+      "mask",
+      "body",
+      "projection",
+      "source_profile",
+      "public_registry"
+    ],
+    "trees_per_candidate": 8,
+    "nodes_per_tree": 9,
+    "payloads_per_tree": 76,
+    "leaves_per_tree": 73,
+    "edges_per_tree": 81,
+    "new_large_encoder_calls": 0,
+    "only_own_context_target_scoring": true,
+    "paired_contrast_measured": false,
+    "no_first_passing_early_stop": true
+  },
+  "acceptance": {
+    "metric": "mean of eight conditional actual CE=-log E exp(-(G-fee))",
+    "CE_margin": [
+      "1",
+      "1000000"
+    ],
+    "CE_comparison": "Exact rational difference of the two represented F64 aggregate words >=1/1000000; display values never select.",
+    "margin_is_engineering_not_statistical_or_outward_interval": true,
+    "joint_G": "Exact Fraction expectation >= original before",
+    "four_modal_q": "Every exact Fraction expectation >= original before",
+    "all_payloads_valid_probability": "Exact Fraction ==1",
+    "text_valid_nonempty_probability": "Exact Fraction ==1",
+    "order": "All three completed; largest fixed step first passing. Do not maximize CE over passing candidates.",
+    "no_passing_completed_candidates": "Select exact original before",
+    "any_failure_or_missing_candidate": "Incomplete run; never report none-pass",
+    "external_completion": "Scientific SELECTION remains pending real native exit0, unchanged source/input/environment and complete original retention.",
+    "deployment": false,
+    "proxy_not_used_for_selection": true
+  },
+  "quality": {
+    "joint": "Per leaf sum(q)/8+min(q)/2, then exact physical expectation",
+    "prices": {
+      "initial": 0.125,
+      "transition": 0.03125,
+      "emission": [
+        0.015625,
+        0.03125,
+        0.03125,
+        0.0625
+      ],
+      "stop": 0.00390625,
+      "units": "fixed_research_cost_units",
+      "description": "Whole-path terminal-equivalent research prices; no measured MAC, runtime, or general preference-clock interpretation."
+    },
+    "all_expected_quality_fees_probabilities_exact": true,
+    "CE": "Stable max-shift math.exp, math.fsum, math.log in binary64; original before word equality required",
+    "pooled_CE": "Reported separately; not the acceptance objective"
+  },
+  "environment": {
+    "baseline_environment_full_bytes_retained": true,
+    "version_and_package_init_sha_match_before_forward": true,
+    "threads": 1,
+    "interop_threads": 1,
+    "report_differences_and_stop_before_forward": true,
+    "full_compiled_binary_or_hardware_equality_claimed": false,
+    "automatic_package_install_or_upgrade": false
+  },
+  "retention": {
+    "all_three_full_checkpoints_and_raw_media": true,
+    "baseline_scores_original_bytes": true,
+    "all_failed_prefixes_and_native_logs": true,
+    "original_failed_large_step_unchanged": true,
+    "scientific_files": 1890,
+    "actual_trees": 24,
+    "payload_occurrences": 1824,
+    "leaf_scores": 1752,
+    "scientific_raw_cap_bytes": 100663296,
+    "complete_raw_cap_bytes": 134217728,
+    "per_file_cap_bytes": 4194304,
+    "native_complete_artifact_cap_bytes": 100663296,
+    "private_input_total_cap_bytes": 8388608,
+    "private_input_file_cap_bytes": 4194304
+  },
+  "execution": {
+    "preference": "Same HeptaRuntime Colab CPU private-input profile",
+    "profile": "private-ml-cpu600-as16g-art96m-v1",
+    "native_wall_seconds": 600,
+    "science_deadline_seconds": 510,
+    "entry_deadline_seconds": 576,
+    "one_source_frozen_run": true,
+    "automatic_retry": false,
+    "provider_calls_before_root_GO": 0
+  },
+  "scope": {
+    "same_reused_training_inputs": true,
+    "no_generalization_or_semantic_claim": true,
+    "no_Armijo_or_convergence_claim": true,
+    "no_mathematical_real_CE_improvement_proof_without_rounding_bound": true,
+    "no_new_physical_reset_or_first_passage": true
+  }
+}
