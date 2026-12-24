@@ -1,0 +1,12 @@
+--- a/recovery_record_check.py
++++ b/recovery_record_check.py
+@@ -111,7 +111,8 @@
+             archive=zipfile.ZipFile(CountedZIP(raw_stream,stage.files))
+             infos={info.filename:info for info in archive.infolist() if not info.is_dir()}
+             need(len(infos)<=32768,"wheel_member_count")
++            records=[name for name in infos if len(PurePosixPath(name).parts)==2
++                     and PurePosixPath(name).parts[0].endswith(".dist-info") and PurePosixPath(name).parts[1]=="RECORD"]
+-            records=[name for name in infos if name.endswith(".dist-info/RECORD")]
+             need(len(records)==1,"one_wheel_RECORD")
+             record_name=records[0]; dist_info=record_name.split("/")[0]
+             meta=email.parser.BytesParser().parsebytes(member(stage,archive,dist_info+"/METADATA",1<<20))
