@@ -575,3 +575,14 @@ python3 nested_eval.py
 python3 nested_pairs.py
 python3 verify_nested.py
 ~~~
+
+## 26　用户构成和评分时间
+
+继第 25 节，以原有付费路径和同一个外层评分集运行。公开核对为 test_clock_game 和 verify_clock_game。
+
+~~~
+python3 test_clock_game.py
+python3 clock_fit.py
+python3 clock_eval.py
+python3 verify_clock_game.py
+~~~
