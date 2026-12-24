@@ -42,7 +42,7 @@ struct SigningGrantProvider {
 impl AutomationGrantProvider for SigningGrantProvider {
     fn signed_grant(
         &self,
-        intent: &codex_hepta_operations::OperationIntentV1,
+        intent: &codex_hepta_operations::DurableOperationIntentV1,
     ) -> Result<SignedFinalUseGrant, AgentdOperationsError> {
         let now = SystemTime::now()
             .duration_since(UNIX_EPOCH)
@@ -85,6 +85,28 @@ fn draft() -> AutomationTaskDraft {
 #[cfg(unix)]
 async fn configured_host_create_is_terminal_and_reopen_is_idempotent()
 -> Result<(), Box<dyn std::error::Error>> {
+    run_create(false).await
+}
+
+#[tokio::test]
+#[cfg(unix)]
+async fn denied_request_has_no_destination_receipt() -> Result<(), Box<dyn std::error::Error>> {
+    run_create(true).await
+}
+
+struct DeniedGrant;
+
+impl AutomationGrantProvider for DeniedGrant {
+    fn signed_grant(
+        &self,
+        _intent: &codex_hepta_operations::DurableOperationIntentV1,
+    ) -> Result<SignedFinalUseGrant, AgentdOperationsError> {
+        Err(AgentdOperationsError::Grant("fixture denied".to_string()))
+    }
+}
+
+#[cfg(unix)]
+async fn run_create(deny: bool) -> Result<(), Box<dyn std::error::Error>> {
     let temp = tempfile::tempdir()?;
     std::fs::set_permissions(temp.path(), std::fs::Permissions::from_mode(0o700))?;
     let root = temp.path().canonicalize()?;
@@ -124,6 +146,8 @@ async fn configured_host_create_is_terminal_and_reopen_is_idempotent()
         issuer: issuer.clone(),
         authority_epoch: 7,
     });
+    let grants: Arc<dyn AutomationGrantProvider> =
+        if deny { Arc::new(DeniedGrant) } else { grants };
     let generation = Generation::new(1)?;
     let host = AgentdOperationsHost::open(
         &operations_path,
@@ -136,13 +160,44 @@ async fn configured_host_create_is_terminal_and_reopen_is_idempotent()
 
     let draft = draft();
     let intent = automation_task_operation_intent(automation.owner_agent_id(), &draft, generation)?;
+    assert_eq!(host.generation(), generation);
+    if deny {
+        assert!(matches!(
+            host.create_automation_task(draft).await,
+            Err(AgentdOperationsError::Grant(_))
+        ));
+        assert!(automation.list_tasks(10).await?.is_empty());
+        assert!(automation.observe_task_operation(&intent).await?.is_none());
+        let pending = host
+            .source_store()
+            .operation(&intent.scope_id, &intent.operation_id)
+            .await?
+            .expect("durable intent");
+        assert_eq!(
+            pending.state,
+            codex_hepta_operations::DurableOperationState::Prepared
+        );
+        assert_eq!(pending.dispatch_digest, None);
+        return Ok(());
+    }
     let first = host.create_automation_task(draft.clone()).await?;
     let record = host
         .source_store()
         .operation(&intent.scope_id, &intent.operation_id)
         .await?
         .expect("durable source operation");
-    assert!(record.state.is_terminal());
+    assert_eq!(
+        record.state,
+        codex_hepta_operations::DurableOperationState::Applied
+    );
+    let destination = automation
+        .observe_task_operation(&intent)
+        .await?
+        .expect("destination receipt");
+    assert_eq!(
+        record.terminal_evidence_digest,
+        Some(destination.outcome_digest)
+    );
     assert_eq!(automation.list_tasks(10).await?.len(), 1);
 
     drop(host);
@@ -150,11 +205,14 @@ async fn configured_host_create_is_terminal_and_reopen_is_idempotent()
         &operations_path,
         automation.clone(),
         authority,
-        grants,
+        Arc::new(DeniedGrant),
         generation,
     )
     .await?;
-    let replay = reopened.create_automation_task(draft).await?;
+    let replay = reopened.create_automation_task(draft.clone()).await?;
+    let mut different = draft;
+    different.prompt.push_str(" changed");
+    assert!(reopened.create_automation_task(different).await.is_err());
     assert_eq!(replay, first);
     assert_eq!(automation.list_tasks(10).await?.len(), 1);
     Ok(())
@@ -164,6 +222,17 @@ async fn configured_host_create_is_terminal_and_reopen_is_idempotent()
 #[cfg(unix)]
 async fn newer_generation_reopen_reconciles_applied_destination_without_redispatch()
 -> Result<(), Box<dyn std::error::Error>> {
+    run_handoff(false).await
+}
+
+#[tokio::test]
+#[cfg(unix)]
+async fn delayed_destination_is_not_a_negative_receipt() -> Result<(), Box<dyn std::error::Error>> {
+    run_handoff(true).await
+}
+
+#[cfg(unix)]
+async fn run_handoff(delayed: bool) -> Result<(), Box<dyn std::error::Error>> {
     let temp = tempfile::tempdir()?;
     std::fs::set_permissions(temp.path(), std::fs::Permissions::from_mode(0o700))?;
     let root = temp.path().canonicalize()?;
@@ -241,9 +310,11 @@ async fn newer_generation_reopen_reconciles_applied_destination_without_redispat
         })
         .await?;
 
-    automation
-        .create_task_from_operation(&intent, &draft)
-        .await?;
+    if !delayed {
+        automation
+            .create_task_from_operation(&intent, &draft)
+            .await?;
+    }
     let before = host
         .source_store()
         .operation(&intent.scope_id, &intent.operation_id)
@@ -260,11 +331,54 @@ async fn newer_generation_reopen_reconciles_applied_destination_without_redispat
     let reopened = AgentdOperationsHost::open(
         &operations_path,
         automation.clone(),
-        authority,
-        grants,
+        authority.clone(),
+        grants.clone(),
         generation_two,
     )
     .await?;
+    if delayed {
+        let pending = reopened
+            .source_store()
+            .operation(&intent.scope_id, &intent.operation_id)
+            .await?
+            .expect("retained source");
+        assert_eq!(
+            pending.state,
+            codex_hepta_operations::DurableOperationState::Indeterminate
+        );
+        assert_eq!(pending.terminal_outcome, None);
+        assert!(automation.observe_task_operation(&intent).await?.is_none());
+        assert!(automation.list_tasks(10).await?.is_empty());
+        // Finish the already dispatched destination write after the first readback.
+        // Neither the initial source nor the new host sends another dispatch.
+        automation
+            .create_task_from_operation(&intent, &draft)
+            .await?;
+        drop(reopened);
+        let active = AgentdOperationsHost::open(
+            &operations_path,
+            automation.clone(),
+            authority,
+            grants,
+            generation_two,
+        )
+        .await?;
+        let reconciled = active
+            .source_store()
+            .operation(&intent.scope_id, &intent.operation_id)
+            .await?
+            .expect("late receipt reconciled");
+        assert_eq!(
+            reconciled.state,
+            codex_hepta_operations::DurableOperationState::Applied
+        );
+        assert_eq!(
+            reconciled.terminal_outcome,
+            Some(codex_hepta_operations::ReconciliationOutcome::Applied)
+        );
+        assert_eq!(automation.list_tasks(10).await?.len(), 1);
+        return Ok(());
+    }
     let terminal = reopened
         .source_store()
         .operation(&intent.scope_id, &intent.operation_id)

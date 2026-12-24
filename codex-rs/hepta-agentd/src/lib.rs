@@ -47,6 +47,9 @@ mod neuron_runtime;
 mod objective_frozen_credit;
 mod objective_input_replay;
 mod objective_runtime;
+// The durable queue host still uses test-only grant providers and dependencies.
+#[cfg(all(test, unix))]
+mod operations_host;
 mod plasticity_anchor_journal;
 mod plasticity_host;
 mod plasticity_learning_producer;

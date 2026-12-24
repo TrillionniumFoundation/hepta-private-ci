@@ -12,8 +12,9 @@ use codex_hepta_contracts::FinalUseAuthority;
 use codex_hepta_contracts::SignedFinalUseGrant;
 use codex_hepta_operations::DispatchEffect;
 use codex_hepta_operations::DurableOperationError;
+use codex_hepta_operations::DurableOperationIntentV1;
 use codex_hepta_operations::DurableOperationStore;
-use codex_hepta_operations::OperationIntentV1;
+use codex_hepta_operations::MAX_DURABLE_CLAIM_BATCH;
 use codex_hepta_operations::ReconciliationOutcome;
 use codex_hepta_operations::ReconciliationReceiptV1;
 use codex_hepta_types::Digest32;
@@ -36,7 +37,7 @@ const QUARANTINE_DOMAIN: &[u8] = b"hepta.agentd.automation-owner-queue-quarantin
 pub trait AutomationGrantProvider: Send + Sync {
     fn signed_grant(
         &self,
-        intent: &OperationIntentV1,
+        intent: &DurableOperationIntentV1,
     ) -> Result<SignedFinalUseGrant, AgentdOperationsError>;
 }
 
@@ -69,7 +70,7 @@ pub struct AgentdOperationsHost {
 }
 
 struct AutomationApplyRequest {
-    operation: OperationIntentV1,
+    operation: DurableOperationIntentV1,
     draft: AutomationTaskDraft,
     response: oneshot::Sender<Result<AutomationTask, AgentdOperationsError>>,
 }
@@ -218,7 +219,7 @@ async fn apply_and_reconcile(
     automation: &AutomationStore,
     observer_id: &StableId,
     generation: Generation,
-    operation: &OperationIntentV1,
+    operation: &DurableOperationIntentV1,
     draft: &AutomationTaskDraft,
 ) -> Result<AutomationTask, AgentdOperationsError> {
     match automation
@@ -241,10 +242,10 @@ async fn apply_and_reconcile(
                     source
                         .reconcile_destination_receipt(&receipt, observer_id.clone(), generation)
                         .await?;
-                    if let Some(task_id) = task_id_from_operation(operation) {
-                        if let Some(task) = automation.task(task_id).await? {
-                            return Ok(task);
-                        }
+                    if let Some(task_id) = task_id_from_operation(operation)
+                        && let Some(task) = automation.task(task_id).await?
+                    {
+                        return Ok(task);
                     }
                 }
                 Ok(None) => {
@@ -295,48 +296,47 @@ async fn reconcile_reopened_operations(
 ) -> Result<(), AgentdOperationsError> {
     let destination = StableId::new(AUTOMATION_OPERATION_DESTINATION)
         .map_err(|error| AgentdOperationsError::Grant(error.to_string()))?;
+    let scope = StableId::new(automation.owner_agent_id().as_str())
+        .map_err(|error| AgentdOperationsError::Grant(error.to_string()))?;
+    let mut after = None;
     loop {
-        let unsettled = source.unsettled_operations(&destination, 256).await?;
-        if unsettled.is_empty() {
-            return Ok(());
-        }
-        for record in &unsettled {
-            let record = source
-                .adopt_unsettled_generation(
-                    &record.intent.scope_id,
-                    &record.intent.operation_id,
-                    generation,
-                )
-                .await?;
-            match automation.observe_task_operation(&record.intent).await? {
-                Some(receipt) => {
-                    source
-                        .reconcile_destination_receipt(&receipt, observer_id.clone(), generation)
-                        .await?;
+        let ids = source
+            .unsettled_operation_ids_after(
+                &destination,
+                &scope,
+                after.as_ref(),
+                MAX_DURABLE_CLAIM_BATCH,
+            )
+            .await?;
+        for id in &ids {
+            let record = match source
+                .adopt_unsettled_generation(&scope, id, generation)
+                .await
+            {
+                Ok(record) => record,
+                Err(DurableOperationError::InvalidTransition { from, .. })
+                    if from.is_terminal() =>
+                {
+                    continue;
                 }
-                None => {
-                    source
-                        .observe_terminal(
-                            &record.intent.scope_id,
-                            &record.intent.operation_id,
-                            &ReconciliationReceiptV1 {
-                                outcome: ReconciliationOutcome::NotApplied,
-                                evidence_digest: Digest32::of_bytes(NOT_APPLIED_DOMAIN),
-                                observer_id: observer_id.clone(),
-                                observer_generation: generation,
-                            },
-                        )
-                        .await?;
-                }
+                Err(error) => return Err(error.into()),
+            };
+            // A previously dispatched owner may commit after this observation.
+            // Without its receipt, keep the operation unsettled and never resend it.
+            if let Some(receipt) = automation.observe_task_operation(&record.intent).await? {
+                source
+                    .reconcile_destination_receipt(&receipt, observer_id.clone(), generation)
+                    .await?;
             }
         }
-        if unsettled.len() < 256 {
+        if ids.len() < MAX_DURABLE_CLAIM_BATCH as usize {
             return Ok(());
         }
+        after = ids.into_iter().last();
     }
 }
 
-fn queue_digest(domain: &[u8], intent: &OperationIntentV1, fence: u64) -> Digest32 {
+fn queue_digest(domain: &[u8], intent: &DurableOperationIntentV1, fence: u64) -> Digest32 {
     let mut bytes = domain.to_vec();
     bytes.extend_from_slice(intent.semantic_digest().as_array());
     bytes.extend_from_slice(&fence.to_be_bytes());
@@ -344,7 +344,7 @@ fn queue_digest(domain: &[u8], intent: &OperationIntentV1, fence: u64) -> Digest
 }
 
 fn task_id_from_operation(
-    operation: &OperationIntentV1,
+    operation: &DurableOperationIntentV1,
 ) -> Option<codex_hepta_automation::AutomationTaskId> {
     let value = operation.operation_id.as_str();
     let raw = value.strip_prefix("automation.task.create:")?;
