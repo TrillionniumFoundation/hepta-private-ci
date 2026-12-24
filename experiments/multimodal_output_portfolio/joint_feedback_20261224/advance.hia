@@ -1,0 +1,31 @@
+hia-asm.v1 hepta.hia.program.v6 ndu_successor
+fn advance(event:u32,first:u32,negative:u32,positive:u32,left:u32) -> (u32) effects() entry(entry)
+block entry(event:u32,first:u32,negative:u32,positive:u32,left:u32)
+  one:u32 = const() {"value":1}
+  four:u32 = const() {"value":4}
+  eight:u32 = const() {"value":8}
+  start:u32 = const() {"value":16}
+  last:u32 = const() {"value":19}
+  refuse:u32 = const() {"value":20}
+  high:bool = compare.eq(event,one)
+  code:u32 = select(high,positive,negative)
+  stop:bool = compare.lt(code,start)
+  cheap:bool = compare.eq(code,start)
+  long:bool = compare.eq(code,last)
+  upper:u32 = select(long,start,eight)
+  price:u32 = select(cheap,four,upper)
+  fee:u32 = select(stop,one,price)
+  short:bool = compare.lt(left,fee)
+  duplicate:bool = compare.eq(code,first)
+  bad_code:bool = compare.gt(code,last)
+  bad_event:bool = compare.gt(event,one)
+  bad_first:bool = compare.lt(first,start)
+  bad_last:bool = compare.gt(first,last)
+  v0:u32 = select(short,refuse,code)
+  v1:u32 = select(duplicate,refuse,v0)
+  v2:u32 = select(bad_code,refuse,v1)
+  v3:u32 = select(bad_event,refuse,v2)
+  v4:u32 = select(bad_first,refuse,v3)
+  out:u32 = select(bad_last,refuse,v4)
+  ret(out)
+end

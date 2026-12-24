@@ -18,19 +18,21 @@ HISTORIES=tuple((m,s) for subset in SETS for m in [sum(1<<i for i in subset)]
 HERE=Path(__file__).resolve().parent
 
 
-def solve(p,fn=None,repair=True):
+def solve(p,fn=None,repair=True,*,batch=None):
     n=len(p)
     rows=np.arange(n)
     records=[]
     def rank(a):
-        if fn is None:
+        if batch is not None:
+            return batch(a)
+        if fn is None and batch is None:
             return a.argmin(-1)
         j,r=act(fn,a,repair=repair)
         records.append(r)
         return j
     def answer(a):
         # Ordered groups of four. Always carry the unrounded cost to the next round.
-        if fn is None:
+        if fn is None and batch is None:
             return a.argmin(-1)
         c=a.reshape(n,33,4,4)
         def pad(m):
