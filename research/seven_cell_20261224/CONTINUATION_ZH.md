@@ -1,10 +1,6 @@
 # 七类细胞的现状、反例与下一步
 
-[按分钟计费的观测与记忆](ROOM_ZH.md)在未来测试段暴露了支持不足。两步规则能利用记忆，但在主要价格下输给固定首步购买。
-
-[ACT 目的端回执与编译输入](OPERATIONS_ZH.md)核对了跨代迟到的正回执和真实的编译范围。
-
-[跨进程 CJ04 结算与截断](PROCESS_ZH.md)使用 13 个独立进程验证两笔逆序结算和一次缺失返回。两笔更新停在候选状态。
+[同一地点的两个问题](SITE_ZH.md)把实际共享编码、两代 HIA/最小二乘候选和跨时间测试放在一起。该配置的读出可以[精确压缩并证明误差下界](SITE_THEORY_ZH.md)。[前一地点](ROOM_ZH.md)发现缺失观测支持，新的强制购买规则未能解决。[现场复核](SITE_REPRODUCE.md)与[24 个原生核检查](REPRODUCE_MORE.md)分开记录。
 
 2026 年 12 月 24 日。本文把[早期清点](README.md)、[机制和论文依据](ARCHITECTURE_ZH.md)与后续实际执行分开。证据范围截止所列提交。
 
@@ -30,13 +26,13 @@
 
 | 职责 | 新证据及适用范围 | 最值得先接的 HIA 工作与验收 |
 |---|---|---|
-| PERC 感知 | 同一感知输入在新域和不同底座上会改变收益符号。[HCSN 新记录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4f2c936cab4e5e3b6575f064a06f39f992a40f2f/tools/hcsn/hx_strip_20261224/GROW.md)的双通道筛选准确率为 91.894%，双通道反传为 96.756%，未达到相同质量 | 在一个真实批次把表示摘要、掩码、时间和投影绑定。两个头必须实际读取同一批表示。与两次编码和最佳单头比较负迁移、峰值内存与总时延 |
-| MEM 记忆 | [同一集合的原生精确损失](QUARTER_ZH.md)与[新版全部前缀](PREFIX_HISTORY_ZH.md)确认原固定步会过冲。另一组[未决信用界](PENDING_ZH.md)只在集合和目标固定时成立 | 把不同来源的延迟结果送回其原写入参数。独立重启后重复读零调用，缺件保留未决，活跃依赖不退休。以精确键、均匀回放和同容量的环形缓冲为对照 |
-| PRED 预测 | [笔迹](TRACE_ZH.md)与[活动识别](PARTITION_ZH.md)证明组合状态可精确重建，但手工切换会输。[模拟助手](ACTION_ZH.md)三组均未通过。改成[分支直接学习](BRANCH_ZH.md)后仅一组同时超过两个回归对照 | 固定下一时点目标，先测试按角色分开的强回归，再测 HIA 条件树、时间核和多时域预测。按行动成本和未见任务判定，当前动作模仿单独记账 |
-| CTRL 控制 | [付费规划](VALUE_ZH.md)已核对 497,295 个有限状态。[上游 NDU V14](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/95231d94ba3f89ef27b72b27117e17c71add5c0c/research/ndu_completion_20261219/OUTPUT_PORTFOLIO_PROGRESS_V14_ZH.md)的 96 维候选三组都未同时满足 pixel 和 MAC 约束 | 用 PRED 实际输出和同一信念状态接有限时域控制核。固定基础、加 NDU、细胞、细胞加 NDU 四臂，按实际时间与失败计价。先查最坏约束，再比较平均效用 |
-| ACT 执行 | [SDK 事件适配](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2eae15d7da5d16b8dabfd139ec3f9cc346a3acf1/research/cell_utility/host/adapter/LIVE.md)只覆盖受控函数事件。[语言选择实验](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2eae15d7da5d16b8dabfd139ec3f9cc346a3acf1/research/cell_utility/language/selective/README.md)仍不能可靠处理禁止语义 | 推断动作与正式许可分开。先用一项真实、可读回的局部作用，持久记录唯一请求、目的、允许范围和提交结果，模拟提交前后中断。缺少许可不得产生效果 |
-| VERIFY 验证 | [逐次判据](EVIDENCE_ZH.md)让合成试验中的误采用谱系由 126 减至 8，四组净值仍落后于低成本阈值。[状态压缩](LEAF_ZH.md)给出一种可逐项验证的合并条件 | HIA 验证输入身份、分支键、数值、费用和读回。独立选择方与训练方隔离。统计误拒、误收、恢复后的重复效果和全部验证费 |
-| LEARN 学习 | [Fashion-MNIST](FASHION_ZH.md)发生一次采用、一次保持。[原学习协调器](OBSERVED_ZH.md)的 7,104 个后续输入到达 UsedByNextTask，冷恢复与 20 份异常副本检查通过。带费损失 0.214741 高于两批拟合阈值 0.210653 | 让真实信用通过训练、评价、选择进入 CURRENT 和普通 Reader。保留真实 NoUpdate、退化拒绝及回滚。再检验改进器交换，任何未来收益不得从读回成功推出 |
+| PERC 感知 | [物理验证](SITE_ZH.md)中 128 个验证窗口、四个头的前向次数由 512 减为 128，实际分数相同。分头执行的预测质量仍有缺口。同一感知输入在新域和不同底座上会改变收益符号。[HCSN 新记录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4f2c936cab4e5e3b6575f064a06f39f992a40f2f/tools/hcsn/hx_strip_20261224/GROW.md)的双通道筛选准确率为 91.894%，双通道反传为 96.756%，未达到相同质量 | 继续核对真实来源、生产 epoch、过期与撤销。与两次编码和最佳单头比较负迁移、峰值内存与总时延 |
+| MEM 记忆 | [13 个独立进程](PROCESS_ZH.md)核对两笔过窗逆序结算及一次未决。 [同一集合的原生精确损失](QUARTER_ZH.md)与[新版全部前缀](PREFIX_HISTORY_ZH.md)确认原固定步会过冲。另一组[未决信用界](PENDING_ZH.md)只在集合和目标固定时成立 | 把不同来源的延迟结果送回其原写入参数。独立重启后重复读零调用，缺件保留未决，活跃依赖不退休。以精确键、均匀回放和同容量的环形缓冲为对照 |
+| PRED 预测 | [受限单头](SITE_THEORY_ZH.md)在 211 个固定窗口的 Brier 无法低于 0.09040，简单趋势回归为 0.03699。[笔迹](TRACE_ZH.md)与[活动识别](PARTITION_ZH.md)证明组合状态可精确重建，但手工切换会输。[模拟助手](ACTION_ZH.md)三组均未通过。改成[分支直接学习](BRANCH_ZH.md)后仅一组同时超过两个回归对照 | 固定下一时点目标，先测试按角色分开的强回归，再测 HIA 条件树、时间核和多时域预测。按行动成本和未见任务判定，当前动作模仿单独记账 |
+| CTRL 控制 | [占用预测](ROOM_ZH.md)的两步控制器只赢一段，[强制购买](SITE_ZH.md)在新地点恶化。[付费规划](VALUE_ZH.md)已核对 497,295 个有限状态。[上游 NDU V14](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/95231d94ba3f89ef27b72b27117e17c71add5c0c/research/ndu_completion_20261219/OUTPUT_PORTFOLIO_PROGRESS_V14_ZH.md)的 96 维候选三组都未同时满足 pixel 和 MAC 约束 | 用 PRED 实际输出和同一信念状态接有限时域控制核。固定基础、加 NDU、细胞、细胞加 NDU 四臂，按实际时间与失败计价。先查最坏约束，再比较平均效用 |
+| ACT 执行 | [普通库](OPERATIONS_ZH.md)可在运行中核对迟到回执，完整 Agentd 适配器仍限测试。[SDK 事件适配](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2eae15d7da5d16b8dabfd139ec3f9cc346a3acf1/research/cell_utility/host/adapter/LIVE.md)只覆盖受控函数事件。[语言选择实验](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/2eae15d7da5d16b8dabfd139ec3f9cc346a3acf1/research/cell_utility/language/selective/README.md)仍不能可靠处理禁止语义 | 推断动作与正式许可分开。先用一项真实、可读回的局部作用，持久记录唯一请求、目的、允许范围和提交结果，模拟提交前后中断。缺少许可不得产生效果 |
+| VERIFY 验证 | [独立重算](site_audit.json)将 528 笔调用绑定到两个训练周期，与真实 Reader 对比 2,802 个分数。[逐次判据](EVIDENCE_ZH.md)让合成试验中的误采用谱系由 126 减至 8，四组净值仍落后于低成本阈值。[状态压缩](LEAF_ZH.md)给出一种可逐项验证的合并条件 | HIA 验证输入身份、分支键、数值、费用和读回。独立选择方与训练方隔离。统计误拒、误收、恢复后的重复效果和全部验证费 |
+| LEARN 学习 | [两条学习路线](SITE_ZH.md)四次选择都采用，第二代验证无正例。实际下一批预测胜过两个预设常数但未通过较强对照。[Fashion-MNIST](FASHION_ZH.md)发生一次采用、一次保持。[原学习协调器](OBSERVED_ZH.md)的 7,104 个后续输入到达 UsedByNextTask，冷恢复与 20 份异常副本检查通过。带费损失 0.214741 高于两批拟合阈值 0.210653 | 让真实信用通过训练、评价、选择进入 CURRENT 和普通 Reader。保留真实 NoUpdate、退化拒绝及回滚。再检验改进器交换，任何未来收益不得从读回成功推出 |
 
 ## 最接近强 RSI 的检验
 
