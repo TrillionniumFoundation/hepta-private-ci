@@ -144,6 +144,21 @@ def evaluate(archive, build, cache, expected):
     return pins
 
 
+DENIALS = ("execution_authenticated", "independence_authenticated", "freeze_order_authenticated",
+           "durable_trial_committed", "adoption_authorized", "reward_authorized",
+           "consensus_work_admitted", "production_activation")
+
+
+def require_replay(receipt, pins, decision):
+    if (type(receipt) is not dict or receipt.get("schema") != "chain.cell-panel-replay.v1"
+            or set(pins) != {"panel", "models", "groups", "exposure"}
+            or receipt.get("roots") != pins or receipt.get("matched_pins") != sorted(pins)
+            or decision not in ("Aborted", "NoUpdate") or receipt.get("gate_decision") != decision
+            or receipt.get("replay_only") is not True
+            or any(receipt.get(k) is not False for k in DENIALS)):
+        raise ValueError("unexpected replay receipt")
+
+
 def verify(chain, cache, pins):
     verify_script = chain / "qualification/trajectory-useful-learning/replay_cell_panel.py"
     argv = [sys.executable, str(verify_script), str(cache / "panel.json")]
@@ -151,9 +166,10 @@ def verify(chain, cache, pins):
         argv.extend([f"--{key}-root", value])
     result = subprocess.run(argv, capture_output=True, check=True, timeout=60)
     receipt = json.loads(result.stdout)
-    if (receipt["roots"] != pins or receipt["gate_decision"] != "Aborted"
-            or receipt["reward_authorized"] or receipt["production_activation"]):
-        raise ValueError("unexpected admission")
+    require_replay(receipt, pins, "Aborted")
+    if (set(receipt["missing_costs"]) != set(COSTS)
+            or set(receipt["blocked"]) != {"incomplete_costs", "no_external_caps"}):
+        raise ValueError("unexpected qualification scope")
     (cache / "chain_replay.json").write_bytes(result.stdout)
 
 

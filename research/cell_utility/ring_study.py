@@ -151,22 +151,24 @@ def allocation(d, shards, test):
     groups = np.unique([s.source for s in test], return_inverse=True)[1]
     counts = np.bincount(groups)
     weight = 1 / (len(counts) * counts[groups])
-    values = []
+    values, ties = [], []
     for mask in range(1 << n):
-        pred = np.zeros(len(test), dtype=int)  # reply for an empty coalition or a tie
+        pred = np.zeros(len(test), dtype=int)  # reply baseline for empty coalition only
         if mask:
             joint = sum(v for i, v in enumerate(parts) if mask >> i & 1)
             for b, w in enumerate(heads(joint, a)):
                 idx = x[:, 0] == b
                 logits = x[idx] @ np.asarray(w).T
                 unique = (logits == logits.max(1, keepdims=True)).sum(1) == 1
-                pred[idx] = np.where(unique, logits.argmax(1), 0)
+                pred[idx] = np.where(unique, logits.argmax(1), -1)
+        ties.append(int((pred < 0).sum()))
         values.append(float(weight @ (pred == y.argmax(1))))
     phi = [sum((values[mask | 1 << i] - values[mask]) / (n * comb(n-1, mask.bit_count()))
                for mask in range(1 << n) if not (mask >> i & 1)) for i in range(n)]
     if abs(sum(phi) - (values[-1] - values[0])) > 1e-12:
         raise ValueError("allocation identity")
-    return dict(coalitions=len(values), empty=values[0], full=values[-1], shapley=phi,
+    return dict(nonempty_tie_rows=sum(ties), coalitions_with_ties=sum(t > 0 for t in ties),
+                coalitions=len(values), empty=values[0], full=values[-1], shapley=phi,
                 leave_out=[values[-1] - values[-1-(1 << i)] for i in range(n)])
 
 

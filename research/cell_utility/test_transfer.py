@@ -102,3 +102,36 @@ class Transfer(unittest.TestCase):
         self.assertEqual(reduction["model"], prefix.root(ring.heads(ring.blocks(steps, 15), 15)))
         a = ring.allocation("airline", parts, steps)
         self.assertAlmostEqual(sum(a["shapley"]), a["full"] - a["empty"])
+
+class ReplayBoundary(unittest.TestCase):
+    def test_receipt_requires_explicit_negative_authority(self):
+        import transfer
+        r = json.loads(Path(__file__).with_name("chain_replay.json").read_bytes())
+        pins = r["roots"]
+        transfer.require_replay(r, pins, "Aborted")
+        for k in transfer.DENIALS:
+            for bad in (None, 0, "", True, [], {}):
+                with self.assertRaises(ValueError):
+                    transfer.require_replay({**r, k: bad}, pins, "Aborted")
+            with self.assertRaises(ValueError):
+                transfer.require_replay({j: v for j, v in r.items() if j != k}, pins, "Aborted")
+        for diff in (dict(schema="!"), dict(matched_pins=[]), dict(replay_only=1),
+                     dict(gate_decision="EligibleForOwnerReview"), dict(roots={})):
+            with self.assertRaises(ValueError):
+                transfer.require_replay({**r, **diff}, pins, "Aborted")
+
+    def test_route_packet_declared_schema(self):
+        from route_study import packet
+        leaf = [[0]*65 for _ in range(15)]
+        for bad in ([leaf[:2]], [leaf, leaf], [leaf[:-1]+[[1]*64]],
+                    [leaf[:-1]+[[True]*65]], [leaf[:-1]+[[9*prefix.Q]*65]]):
+            with self.assertRaises(ValueError):
+                packet("airline", dict(gates=[], weights=bad), fixtures())
+
+    def test_ambiguous_nonempty_coalition_abstains(self):
+        from dataclasses import replace
+        s = replace(fixtures()[0], y=0)
+        b = replace(s, y=1, sample=prefix.root("second"))
+        r = ring.allocation("airline", [[s, b]], [s])
+        self.assertEqual(r["nonempty_tie_rows"], 1)
+        self.assertEqual((r["empty"], r["full"]), (1.0, 0.0))

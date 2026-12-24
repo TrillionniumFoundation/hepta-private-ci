@@ -33,6 +33,12 @@ def compile_gates(gates):
 
 
 def packet(domain, model, steps):
+    leaves = model["weights"]
+    if (len(leaves) != len(model["gates"]) + 1
+            or any(len(leaf) != len(ACTIONS[domain]) for leaf in leaves)
+            or any(len(row) != 65 or any(type(v) is not int or abs(v) > 8*Q for v in row)
+                   for leaf in leaves for row in leaf)):
+        raise ValueError("route and declared action schema disagree")
     c = contract(domain)
     return dict(encoder=c["encoder_digest"], inputs=c["feature_schema_digest"],
                 outputs=root(ACTIONS[domain]), router=compile_gates(model["gates"]),
