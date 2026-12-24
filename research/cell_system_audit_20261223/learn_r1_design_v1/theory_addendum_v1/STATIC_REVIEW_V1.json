@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.learn.har.convex-theory-static-review.v1",
+  "status": "GO_STATIC_CANDIDATE_ONLY_NO_EXECUTION_AUTHORITY",
+  "candidate": {
+    "path": "THEORY_ADDENDUM_CANDIDATE_ZH.md",
+    "bytes": 13804,
+    "sha256": "c83877cd6aab2bf53bd7fdc607e1a15c33ba30fb7aa10952e92144faaceac8af"
+  },
+  "sources": {
+    "path": "SOURCE_REVIEW_V1.json",
+    "bytes": 9994,
+    "sha256": "6364f54eb28c89f3aa67d6ee190912a4bccf9094999a9e6b01f034fdd7349991"
+  },
+  "direct_manifest_matches": [
+    "/home/alex/work/cell-fcf2-learn-r1-plan-20261223-v1/THEORY_ZH.md",
+    "/home/alex/work/cell-fcf2-learn-r1-plan-20261223-v1/ARM_CONTRACTS_V1.md",
+    "/home/alex/work/cell-fcf2-learn-r1-plan-20261223-v1/PROTOCOL.json",
+    "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/source-v2/box_lsq.py",
+    "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/source-v2/baseline_common.py",
+    "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/source-v2/reverse_mode.py",
+    "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/source-v2/CONTRACT_ZH.md",
+    "/home/qian-qi/hepta-cell-fcf2-learn-baselines-20261223-v1/source-v2/REFERENCE_PINS.json",
+    "/usr/lib/python3/dist-packages/scipy/optimize/_lsq/lsq_linear.py",
+    "/usr/lib/python3/dist-packages/scipy/optimize/_lsq/bvls.py"
+  ],
+  "scaling_precision_note": "For actual frozen HAR features, Zi=sum W_i <=17Q<2^29. A nonzero exact phi_v coordinate has an integer common denominator 32Q*product_{i=1..16}Zi <2^493; phi_l denominator is32Q=2^29. Hence actual nonzero features are far above binary64 underflow, including the /16 scaling. This supports exact power-of-two scaling in Eq6 for this HAR geometry; it is not an assertion about arbitrary subnormal Fractions accepted by a more general numerical helper.",
+  "peer_review": {
+    "agent": "/root/architecture",
+    "channel": "collaboration message",
+    "scope": "Paper check of ideal optimum lattice rounding and strong-convex lower-model certificate only; not a full source or file read",
+    "verbatim": "两条纸面引理均成立（0 执行）：① box 端点为格点，活动坐标投影不动、内部坐标梯度零，故交叉一次项严格为 0；||q−θ*||²≤25Δ²/4，二次项≤25LΔ²/8；两端 Reader 误差给 +2κ。② z 是强凸下界二次模型在 K 上的唯一最小点，F*≥F(u)−Cμ(u)，且比较 z 与可行 u 得 Cμ≥0。实际量化结论须明确 u∈K∩ΔZ^25（仅 u∈K 不能套 Reader 误差）；θ* 存在来自 K 紧与 F 连续，唯一来自 μ>0。有限精度求解器的点/梯度/最优性残差若以后用于证书，还需单独上包络，不由这两公式自动证明。",
+    "lattice_correction_incorporated": true
+  },
+  "original_mathematical_errors_found": [],
+  "existing_known_precision": "Reader uniform bound is only on legal Q24 lattice, already identified by original architecture review.",
+  "not_certified": "Current floating projected-gradient admission is not a rigorous all-matrix solver objective-gap certificate.",
+  "new_execution_counts": {
+    "package_imports": 0,
+    "qualifications": 0,
+    "dataset_feature_or_label_reads": 0,
+    "reader_calls": 0,
+    "native_calls": 0,
+    "training_runs": 0
+  },
+  "original_sources_modified": 0,
+  "protocol_or_go_changes": 0,
+  "publication_owner": "root",
+  "publication_prefix": "research/cell_system_audit_20261223/learn_r1_design_v1/theory_addendum_v1/"
+}
