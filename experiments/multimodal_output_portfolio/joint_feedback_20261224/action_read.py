@@ -7,7 +7,6 @@ import os
 from pathlib import Path
 import time
 
-import av
 import numpy as np
 from windows import MANIFEST,check,digest
 
@@ -18,6 +17,7 @@ SHORT_SET='4bf6e97be62a3725b70dec727bbfad5b7702a91921a2449d3c9221507dd632c2'
 
 
 def decode(path,row,events,duration=Fraction(1)):
+    import av
     check(duration in (Fraction(1),Fraction(1,2)) and events,'span')
     cells=int(duration*16000)
     check(path.stat().st_size==row['bytes'] and not path.is_symlink() and

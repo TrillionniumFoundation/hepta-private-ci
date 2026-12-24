@@ -8,7 +8,6 @@ from fractions import Fraction
 from pathlib import Path
 import time
 
-import av
 import numpy as np
 
 MANIFEST="4a2ce6b530dfd3f3624cbddba3d5aeb203b70f5a24b1c02b89ac6fb7ecca3e7a"
@@ -25,6 +24,7 @@ def digest(p):
 
 
 def sequence(p,row):
+    import av
     check(not p.is_symlink() and p.stat().st_size==row["bytes"] and digest(p)==row['sha256'],"video source")
     rgb={}
     audio=Counter()
@@ -109,6 +109,7 @@ def sequence(p,row):
 
 
 def process(root,manifest,out,summary):
+    import av
     os.umask(0o077)
     started=time.perf_counter()
     check(digest(manifest)==MANIFEST,"identity")

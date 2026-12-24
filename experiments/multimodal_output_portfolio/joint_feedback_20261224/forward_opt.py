@@ -1,4 +1,5 @@
 """Solve all observable stopping patterns. Do not reveal a cue on stopped paths."""
+import hashlib
 import json
 import time
 from pathlib import Path
@@ -132,14 +133,20 @@ def solve(q,w,f,g,mode,fee,risk,audit):
 
 
 def train(root,receipt,exe,build,dest,report):
-    from resource_data import weights
-    from resource_study import digest,write
+    # This stage consumes only frozen sufficient statistics.
+    def digest(path):
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+    def write(path,record):
+        with path.open('x') as f:
+            print(json.dumps(record,sort_keys=True,indent=2,allow_nan=False),file=f)
     start=time.perf_counter()
     item=json.loads(receipt.read_bytes())
     require(digest(root/'training.npz')==item['training'] and
             digest(root/'gates.json')==item['gates'],'training receipt')
     data=np.load(root/'training.npz',allow_pickle=False)
-    w=weights(data['person'])
+    _,ids,counts=np.unique(data['person'],return_inverse=True,return_counts=True)
+    w=1./(len(counts)*counts[ids])
+    require(len(counts)==7 and len(w)==29,'subjects')
     dest.mkdir(mode=0o700)
     results={}
     audit=[]
