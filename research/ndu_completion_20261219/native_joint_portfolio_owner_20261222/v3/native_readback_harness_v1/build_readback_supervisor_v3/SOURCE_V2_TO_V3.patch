@@ -1,0 +1,107 @@
+--- v2/source/build.py
++++ v3/source/build.py
+@@ -40,7 +40,8 @@
+             command=bp.command(logdir,"cargo_build",argv,ROOT/"harness/prepared_v1",
+                                overrides,BUDGETS[phase][4],guard)
+             records.append(command)
+-            need(command["succeeded"],"ACTUAL_BUILD_FAILED")
++            need(command["succeeded"] and command["final_postcondition"]["passed"] is True
++                 and command["timed_out"] is False,"ACTUAL_BUILD_FAILED")
+             git_check("after",logdir,records,config,overrides,guard,bp)
+             helpers.frozen_inputs(config)
+             helpers.owned_sources(ROOT,config,manifest,prepared)
+--- v2/source/control_common.py
++++ v3/source/control_common.py
+@@ -8,10 +8,10 @@
+ import sys
+ import time
+ import traceback
+-BASE = Path("/home/qian-qi/.cache/ndu-native-build-readback-supervisor-282018167c22-v2")
+-ADMISSION = Path("/home/qian-qi/.cache/ndu-native-offline-admission-supervisor-282018167c22-v5")
+-ADMISSION_SHA = "96344eb4867fc502ddb55cd3815f4e091b0c7444e5fda93f58a147b1f90b5c94"
+-ROOT, OWN = ADMISSION/"execution_v1", ADMISSION/"execution_v1/build_readback_v2"
++BASE = Path("/home/qian-qi/.cache/ndu-native-build-readback-supervisor-282018167c22-v3")
++ADMISSION = Path("/home/qian-qi/.cache/ndu-native-offline-admission-supervisor-282018167c22-v6")
++ADMISSION_SHA = "a567d51fd6c3cf83b20b4650a2a4e2b5f9abeb1da7f4c5daccc61abca8ee550b"
++ROOT, OWN = ADMISSION/"execution_v1", ADMISSION/"execution_v1/build_readback_v3"
+ BUDGETS = {"build_core": (290,300,2147483648,100,285,1),
+  "build_state_id": (890,900,4294967296,200,885,2),
+  "readback_core": (90,120,536870912,100,10,1),
+@@ -117,7 +117,8 @@
+         need([r["name"] for r in result["actual_commands"]] == expected, "METADATA_COMMAND_SET")
+         for command in result["actual_commands"]:
+             need(command["succeeded"] is True and command["complete_double_eof"] is True
+-                 and command["returncode"] == 0, "METADATA_COMMAND")
++                 and command["returncode"] == 0 and command["final_postcondition"]["passed"] is True
++                 and command["timed_out"] is False, "METADATA_COMMAND")
+             for stream in command["streams"].values():
+                 current = identity(Path(stream["path"]))
+                 need(stream["eof"] and not stream["truncated"] and stream["seen"] == stream["stored"]
+@@ -185,7 +186,8 @@
+         name = "git_"+key+"_"+label
+         row = bp.command(logdir,name,git+args,ROOT,overrides,seconds,guard)
+         records.append(row)
+-        need(row["succeeded"], "ACTUAL_GIT_FAILED:"+name)
++        need(row["succeeded"] and row["final_postcondition"]["passed"] is True
++             and row["timed_out"] is False, "ACTUAL_GIT_FAILED:"+name)
+         data = (logdir/(name+".stdout")).read_text()
+         need(data.strip() == config["native_commit"] if key == "head" else data == "",
+              "NATIVE_HEAD_OR_TRACKED_SOURCE")
+--- v2/source/readback.py
++++ v3/source/readback.py
+@@ -58,7 +58,9 @@
+                     commands.append(command)
+                     row.update(launch_status="child_created" if command["child_created"] else "no_child_created",
+                                actual_command=name)
+-                    need(command["succeeded"] and command["streams"]["stderr"]["bytes"]==0,"ACTUAL_NATIVE_PROCESS")
++                    need(command["succeeded"] and command["final_postcondition"]["passed"] is True
++                         and command["timed_out"] is False and command["streams"]["stderr"]["bytes"]==0,
++                         "ACTUAL_NATIVE_PROCESS")
+                     stdout=(logdir/(name+".stdout")).read_bytes()
+                     verify=bridge_io.target_readback if stage=="core" else bridge_io.state_readback
+                     checks=verify(stdout,case,binding["graph"],binding["packet"],binding["producer_manifest_sha256"])
+--- v2/source/readback_process.py
++++ v3/source/readback_process.py
+@@ -1,10 +1,10 @@
+-"""Bounded fixed-input child capture, derived from the published v4 process guard."""
++"""Bounded fixed-input capture derived from pinned v6, including its final deadline gate."""
+ import os
+ import selectors
+ import signal
+ import subprocess
+ import time
+-from bounded_process import identity, write_json
++from bounded_process import final_command_check, identity, write_json
+ 
+ def input_command(logdir, name, argv, cwd, overrides, seconds, guard, input_path):
+     guard.scan()
+@@ -98,10 +98,15 @@
+         counts[key]["truncated"] = counts[key]["seen"] != counts[key]["stored"]
+     code = None if process is None else process.returncode
+     complete = all(row["eof"] and not row["truncated"] for row in counts.values())
++    final = final_command_check(started, seconds, guard)
++    reason = reason or final["stop_reason"]
+     result = dict(name=name, argv=argv, cwd=str(cwd), environment_overrides=overrides,
+         returncode=code, child_created=process is not None, launch_error=launch_error, stop_reason=reason, streams=counts,
+-        complete_double_eof=complete, elapsed_seconds=time.monotonic()-started,
+-        succeeded=code == 0 and launch_error is None and reason is None and complete,
++        complete_double_eof=complete, elapsed_seconds=final["elapsed_seconds"],
++        final_postcondition=final,
++        timed_out=final["timed_out"] or reason in (
++            "COMMAND_WALL_LIMIT", "PROGRAM_WALL_LIMIT", "PROCESS_NOT_EXITED_AFTER_EOF"),
++        succeeded=code == 0 and launch_error is None and reason is None and complete and final["passed"],
+         usage_before=before, usage_after=guard.snapshot())
+     write_json(logdir/(name+".RESULT.json"), result)
+     return result
+--- v2/source/seal_receipt.py
++++ v3/source/seal_receipt.py
+@@ -37,7 +37,8 @@
+         need([r["name"] for r in result["actual_commands"]]==expected_names,"ACTUAL_BUILD_COMMAND_SET")
+         for command in result["actual_commands"]:
+             need(command["succeeded"] is True and command["complete_double_eof"] is True
+-                 and command["returncode"]==0,"ACTUAL_BUILD_COMMAND")
++                 and command["returncode"]==0 and command["final_postcondition"]["passed"] is True
++                 and command["timed_out"] is False,"ACTUAL_BUILD_COMMAND")
+             for stream in command["streams"].values():
+                 current=identity(Path(stream["path"]))
+                 need(stream["eof"] and not stream["truncated"] and stream["seen"]==stream["stored"]
