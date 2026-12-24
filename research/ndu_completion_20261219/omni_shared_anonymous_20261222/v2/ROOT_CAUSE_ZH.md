@@ -1,0 +1,8 @@
+# V1 保存失败与 V2 修订边界
+
+原H1a2a5709faa-d253-16e2c实际exit1；RESULT46155B/3b3eaa538f97321ff2d625ff7a7777c2968d71d9e6e7d47f91e88ea638c93554，MANIFEST140B/1a383e3197a891b44ab0a84f52fce3b5a7d8ea03b03ebb0ef8707beb7ef89dd8。
+前27case/30check全true；真实pair在Reference→read_maps第77行的复合门失败。原件没有保存两次read长度，不能补填具体长度。
+源码确定缺陷：os.read(fd,MAX_RAW+1)允许合法短读，不保证已到EOF；紧接着把仍有1字节可读判为超限，是将read调用边界误当文件结束。
+V2保留同一fd，累计仍≤8MiB，每read前后同deadline，观察真正空读才结束；上限4096read，单请求≤65536B。
+首个读错保留；close错误附note；只有close单错则失败。其它分类、可信源、map_files及模型门不变。
+新增8 IO对照与原真实pair先审后运行；旧科学a719/原321件和V1资格均不复跑，不推断provider已接受。

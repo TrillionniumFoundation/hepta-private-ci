@@ -11,6 +11,7 @@ import time
 
 SENTINEL = "/dev/zero (deleted)"
 PAGE, MAX_RAW, MAX_REGION, MAX_TOTAL, MAX_COUNT = 4096, 8 << 20, 16 << 20, 64 << 20, 64
+READ_CHUNK, MAX_READS = 65536, 4096
 LINE = re.compile(r"([0-9a-f]{1,16})-([0-9a-f]{1,16}) ([r-][w-][x-][sp]) "
                   r"([0-9a-f]{1,16}) ([0-9a-f]{1,8}):([0-9a-f]{1,8}) "
                   r"([0-9]{1,20})(?: +(.*))?")
@@ -72,11 +73,30 @@ def validate(row, reference, observed):
 def read_maps(deadline):
     check_time(deadline)
     fd = os.open("/proc/self/maps", os.O_RDONLY | os.O_CLOEXEC)
+    primary = None
     try:
-        raw = os.read(fd, MAX_RAW + 1)
-        need(len(raw) <= MAX_RAW and os.read(fd, 1) == b"", "shared_anon_complete_maps_bound")
+        data = bytearray()
+        for _ in range(MAX_READS):
+            check_time(deadline)
+            block = os.read(fd, min(READ_CHUNK, MAX_RAW - len(data) + 1))
+            check_time(deadline)
+            need(len(data) + len(block) <= MAX_RAW, "shared_anon_complete_maps_bound")
+            if not block:
+                break
+            data.extend(block)
+        else:
+            need(False, "shared_anon_maps_read_count")
+        raw = bytes(data)
+    except BaseException as error:
+        primary = error
+        raise
     finally:
-        os.close(fd)
+        try:
+            os.close(fd)
+        except BaseException as close_error:
+            if primary is None:
+                raise
+            primary.add_note("shared_anon_maps_close_failed: " + repr(close_error))
     check_time(deadline)
     need(raw.endswith(b"\n"), "shared_anon_complete_maps_line")
     rows = [parse(line) for line in raw.decode("utf-8").splitlines()]
