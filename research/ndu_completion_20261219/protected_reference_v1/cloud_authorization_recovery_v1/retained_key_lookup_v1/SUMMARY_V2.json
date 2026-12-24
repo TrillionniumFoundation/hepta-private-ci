@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.retained-job-key-lookup.public-summary.v2",
+  "target_key": "ndu-kaggle-qiqian-capabilities-282018167c22-v1",
+  "host": "rog",
+  "root_reported_new_start_refusal": "already bound to different request; no new job",
+  "observations": 2,
+  "API_calls": 5,
+  "first_pages": 2,
+  "continuations": 2,
+  "returned_job_records": 0,
+  "pages_completed_per_observation": 1,
+  "pending_first_pages": true,
+  "inventory_complete": false,
+  "continuation_error_code": "INVALID_ARGUMENT",
+  "original_job": {
+    "job_id": null,
+    "request_digest": null,
+    "executable": null,
+    "args": null,
+    "cwd": null,
+    "resource_caps": null,
+    "actual_status": null
+  },
+  "claim_original_job_missing": false,
+  "claim_original_job_stopped": false,
+  "new_processes_started": 0,
+  "OAuth": 0,
+  "provider_requests": 0,
+  "cancel": 0,
+  "rekey": 0,
+  "credential_or_control_file_reads": 0,
+  "stop_reason": "Two pending-cursor continuations refused; the sole normal legacy list returned isError without a metadata JSON object. No authoritative status can be requested without a proven job_id.",
+  "private_receipts": [
+    "OBSERVATION_01.private.json",
+    "OBSERVATION_02.private.json",
+    "CURSOR_HANDOFF.private.json",
+    "LEGACY_LIST.private.json"
+  ],
+  "public_output_scope": "Typed metadata only; opaque cursors and raw tool envelopes remain private",
+  "legacy_list": {
+    "normal_process_list_invocations": 1,
+    "tool_isError": true,
+    "result_JSON_object_obtained": false,
+    "text_characters": 122,
+    "recognized_error_labels": [
+      "timed out",
+      "error"
+    ],
+    "retained_job_records_obtained": false,
+    "exact_original_identity_available": false,
+    "local_postprocessing_failure": "Attempted to store undefined jobs after the tool returned isError/non-JSON; original tool result had already been stored unchanged",
+    "new_process_started": false,
+    "new_key": false
+  }
+}

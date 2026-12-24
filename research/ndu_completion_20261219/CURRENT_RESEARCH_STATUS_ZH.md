@@ -6,23 +6,25 @@
 
 encoder 初始化联合生成状态、由固定 NDU 评价完整任务轨迹、在资源与完成约束内选择生成组合，是可以明确建模并逐层实现的研究方向。一般条件验证与有限控制结果已有推导和执行证据；共享大模型的全局最优、真实四模态闭环和整体训练优势仍未获得。语言实现、数值正确性、真实效用改善和泛化各有自己的验收条件。
 
-本轮最重要的负结果是：新 96 维候选在三个 seed 的原均值门通过后，全部未通过固定输入分布扰动集合的 pixel/MAC 硬门。完整原件已保留；后继使用全部 2048 条一阶约束重新求方向，保持原目标、∞范数、半径、八个步长和真实端点门。[详细数值和证据](OUTPUT_PORTFOLIO_PROGRESS_V14_ZH.md)
+旧 96 维候选在三个 seed 的原均值门通过后，全部未通过固定输入分布扰动集合的 pixel/MAC 硬门；该负结果及全部原件保持。[原诊断](OUTPUT_PORTFOLIO_PROGRESS_V14_ZH.md)
+
+后继使用全部 2048 条原始约束、原 uniform-root 目标与∞盒重新求方向，三个真实 seed 均取得严格正参考见证，并经独立有理外包核实，目标上下界差均小于5×10^-14。19原件2833376字节已完整发表。实际 F64 权重、五项模型端点门及固定ε鲁棒表现是下一层，尚未由参考方向替代。
 
 ## 新增实际结果与源码证明
 
 | 工作 | 当前已完成 | 仍须完成 |
 | --- | --- | --- |
 | 新 96 维鲁棒诊断 | 三 seed 全部 root 严格正、quality 通过、pixel/MAC 失败；17 原件完整发表 | 修正方向后重新检验实际端点 |
-| 逐输入 MAC | 实际形成每 seed 512 行及完整 2049 条目标/约束记录，精确回到原均值；7103 全矩阵已被真实 LP 消费 | 后继求解与另两组完整矩阵求解 |
-| 完整顶点 LP | 旧精确路径25项资格通过；真实7103触发32768位门；新数值提案/独立有理外包核心和入口已发表、独审完成 | 新资格v1在源码目录集合门失败、0次求解；保护侧件边界修订后重新资格，再到实际矩阵/端点 |
+| 逐输入 MAC | 每seed512行、完整2049条目标/约束已生成；三组真实矩阵均被后继数值提案和独立核消费 | 实际权重偏移后的全行与模型端点验证 |
+| 完整顶点 LP | 数值v2资格25/25，45次API含9个预期拒绝；真实三seed全部严格正，6提案/3独立核完整完成 | 有限目标gap仍非精确最优；继续F64实现与真实端点 |
 | HIA 第一仿射层 | 28 项实际检查通过，包含真实 128→32 输出与 7 个拒绝控制；全部 245 原件 ZIP 已发表 | 非线性、后层和完整模型 |
-| HIA 源码与局部机器证明 | f0/RN-even源码证明已发表；固定image三叶子实际18资格/15 SMT全部满足预期，33原件完整归档 | 三调用窗口的条件组合源码已发表；其资格尚未执行，完整caller/循环/三缓冲区refinement未闭合 |
+| HIA 源码与局部机器证明 | 三叶子18资格/15SMT、三调用窗口18资格/19SMT、完整f10循环10资格/10SMT均实际通过，原件齐全 | f12完整caller、其余函数、三缓冲区和全affine refinement |
 | CUDA 来源修订 | 108 个离线资格案例、498 检查通过；完整三源码及冻结清单已发表，203001 字节载荷实际构建并完整回读 | 真实云端目录准入及完整模型任务 |
-| 云状态 | existing T4选择与typed原任务停止回执已核；明确采用正常共享runtime新kernel功能合同 | 实际bind在AUTH_KEYRING_LOCKED退出，记录未变、0 kernel/submit/model；等待正常密钥环解锁，旧UNKNOWN与Kaggle未验证项保持 |
+| 云状态 | existing T4选择与typed停止回执已核；正常新kernel共享功能合同已审 | Colab AUTH_KEYRING_LOCKED；Kaggle原能力查询key冲突且正常保留任务列表未返回身份；未知状态保持 |
 
 LP 保留原 uniform-root 闭松弛目标，并另解 strict-root feasibility；后者只回答全部根行严格改善是否存在。正的闭松弛值且某根行为零不能标成严格通过。超限或输入/算术/收尾失败保持 unresolved_incomplete，不能写成最优值零或不可行。对实际完整一阶模型的精确解，也不自动证明 F64 网络、整数 q+、非线性端点或动态全局 NDU 改善。
 
-## 实际 LP 失败与载荷就绪
+## 鲁棒方向、实际结果与云端载荷
 
 有限资格的 25 项包含原目标、∞范数、严格根可行性、非 dyadic 最优值和七类拒绝控制；54 件原始文件 1497684 字节已完整发表，最终提交 612068166dc60942b2fc0a746935af14d7a61a4b。它们不替代真实矩阵结果。
 
@@ -30,7 +32,21 @@ LP 保留原 uniform-root 闭松弛目标，并另解 strict-root feasibility；
 
 新核心以NumPy生成有界dyadic提案，独立checker在固定2^-160网格上对原有理系数做向外包含，逐核1536 hard、512 root和原单位对偶残差；严格正、无法证实、零上界和局部数值未决分别记录。正gap不是精确最优。核心最终提交9b77e0534e7db3a645d3d0a65355c437c6cca397，薄入口最终53028a98b4c4b5b495b5cf38c08b2edd7088bce8；[核心独审](e96_reference_projection_20261222/numeric_vertex_independent_review_v1/REVIEW_ZH.md)及[入口独审](e96_reference_projection_20261222/numeric_vertex_execution_independent_review_v1/REVIEW_ZH.md)均已发表。
 
-新资格H `1a2a8e02214-d253-1e28b` 实际退出1、完整终态/双EOF，在第一源码树的`closed_published_source_tree`失败，尚未runtime/NumPy/任何科学API。3原件6353字节完整发表于7dd17190496b6b7154220f3a91db7dff55855a72。后续只读定位：17业务件正好等于manifest，另外存在H工具自动0B保护侧件；这不是求解器或几何失败。新入口将精确列明已观察控制名字的元数据边界，未知额外项仍拒绝、业务源码仍首末逐字固定；不打开/删除保护侧件。新资格尚未执行。
+历史数值v1资格H `1a2a8e02214-d253-1e28b` 实际退出1、完整终态/双EOF，在源码树集合门失败，尚未runtime/NumPy/科学API。3原件6353字节完整发表于7dd17190496b6b7154220f3a91db7dff55855a72。17业务件等于manifest，额外项是H工具自动0B保护侧件；后继v2只对精确21个既有控制名字作lstat元数据核，不打开/删除其内容，未知额外项仍拒绝。
+
+v2资格H `1a2a8f232d9-d253-1e4b0` 实际0、完整终态/双EOF2493/0，25/25有限案例通过。45次API包含36个正常返回、9个预期失败，失败原件保持；56原件1400944字节全部核收并发表，完成提交582dca7f871b0c8035a67464bd7623058edc9f4e。[完整资格原件](e96_reference_projection_20261222/numeric_vertex_qualification_actual_v2/ROOT_COMPLETE_ORIGINALS.json)
+
+真实三seed H `1a2a8f836d2-d253-1e574` 实际0、完整终态/双EOF1331/0；6次提案、3次独立核均完成，0数值未决。三见证均核全部1536 hard与512 root行，每seed3次全行扫描；原源码/runtime首末全文相等，0模型、AD或参数候选。19原件2833376字节完整发表于74e1f5fefccdaffb814aba432af14029e021362d。[完整真实结果](e96_reference_projection_20261222/numeric_vertex_actual_v2/README_ZH.md)
+
+| seed | uniform-root下界（近似） | 闭问题上界（近似） | gap上界（近似） |
+| --- | ---: | ---: | ---: |
+| 7103 | 1.1336290519979378e-7 | 1.1336295500189574e-7 | 4.980210195224757e-14 |
+| 8207 | 8.478329842163963e-8 | 8.478334374922306e-8 | 4.5327583443982524e-14 |
+| 9301 | 1.0853122759068524e-7 | 1.0853127687242865e-7 | 4.92817434089321e-14 |
+
+原件保留精确分子分母，Root核gap恰为上界减下界；小数仅供阅读。CHECK_PRODUCTS保存6432行，三个gzip原样发表。Root对这些gzip核完整字节SHA，没有另行解压重算；原独立检查器已真实执行。
+
+[F64桥小核](e96_reference_projection_20261222/numeric_word_bridge_v1/BRIDGE_ZH.md)及[独立数学/接口审查](e96_reference_projection_20261222/numeric_word_bridge_v1/independent_review/REVIEW_ZH.md)已发表，最终08cfea114d64f4c3988434f351671614ab8d81c8。固定96字、r=1/16和八步；一次RN-even、最多一次向内邻字，零方向保留负零。全部2048行基于实际s=stored−original重核，p与p/4用精确Fraction。独立word资格/真实54API薄入口已冻结、Root审阅中；模型child/parent、Search/cache接线另行推进，尚未执行新端点。
 
 
 Colab 后继的 23 源码与 30 输入已按固定内容装配，三件完整修订及 freeze 在 7bafd1f9a1b1d9b59f2f8a526fb03106d75982bf 正常发表。24 文件完整 Git 回读和实际 ls-remote 0 均已闭合。字节构建 H `1a2a8b7a596-d253-1de0a` 实际返回 0；203001 字节载荷、47 capsule 成员和 8 固定公开资产核对通过，0 科学 import/模型/网络。[载荷与实际构建](omni_full_checkpoint_distribution_observer_20261222/protected_reference_v1/byte_build_v1/README_ZH.md)，提交 06347934b877fde3d5e0df5b14600614e383b623。
@@ -39,11 +55,15 @@ Colab 后继的 23 源码与 30 输入已按固定内容装配，三件完整修
 
 Root明确采用[原接口的新kernel共享功能合同](omni_full_checkpoint_distribution_observer_20261222/protected_reference_v1/selected_terminal_receipt_v1/EXISTING_RUNTIME_CONTRACT_ZH.md)，实际准入及回执在f38f7e76d8b6629ef54186f0aa129a163c64371a。旧owned-runtime门未改记通过，旧runtime/kernel不转移或release；本次只支持功能/来源核验，不据此声称独占GPU性能。正常bind H `1a2a8e862c4-d253-1e384` 实际退出3、完整终态/双EOF71/0，错误`AUTH_KEYRING_LOCKED`；新业务record仍1327字节同SHA，因此0新kernel、0submit、0模型运行。[完整公开失败记录](omni_full_checkpoint_distribution_observer_20261222/protected_reference_v1/selected_terminal_receipt_v1/bind_actual_v1/README_ZH.md)，提交fe874201dc64060a777b426e14a94bdeea9bdd13。已请求在ROG原桌面正常解锁密钥环；未读密码/token、绕过密钥环、换key/账户或重放bind。其他推导/实现继续。
 
+Kaggle正常安装接口已全文审阅并发表2485212dc1abe00ebcbfde15ec3f21ce974416f2。能力查询的原幂等键已绑定另一请求，本次start被明确拒绝、未取得新job；未换键重放。两次正常分页观察均pending后续cursor被INVALID_ARGUMENT拒绝，唯一正常legacy list调用超时，仍未获得原job身份。不能据空页/超时断言原任务不存在或停止。[正常接口审查](protected_reference_v1/cloud_authorization_recovery_v1/ROOT_NORMAL_INTERFACE_REVIEW.json)及[原任务定位范围](protected_reference_v1/cloud_authorization_recovery_v1/retained_key_lookup_v1/SUMMARY_V2.json)。
+
 [HIA 固定实际路径缺口](affine_lowering_gap_20261222/v1/LOWERING_GAP_AUDIT_ZH.md)、[局部机器引理](affine_lowering_gap_20261222/v1/LOCAL_MACHINE_LEMMAS_ZH.md)与[最小实现面](affine_lowering_gap_20261222/v1/MINIMAL_EXTENSION_ZH.md)已发表，最终提交 46fdf4e8417ffc177cebad88c0c6f547142b17e0。旧单函数/无环/单缓冲区proof profile不覆盖实际affine。现同image的f4/f6/f11独立局部checker已实际执行：H `1a2a8db058d-d253-1e1e9` 实际0、完整终态/双EOF284/0；18/18资格通过，15/15真正Solver.check满足预期（3 SAT、12 UNSAT）。同源/1080编译器文件/6输入首末相等；不是重新Native执行或重编译。
 
 [33件完整原始ZIP及Root复核](affine_local_leaf_checker_20261222/v1/actual_v1/README_ZH.md)在d346945e757669e61fb7fb0307ccf19d2b347205，ZIP134681字节、SHA256 `99b525932d0bcd1993ce18a20dc0f4b42bf6a164ea7bc0e7d8b5e232c35f8bb9`，33原件128365字节。结论限定于固定Python Core/x86模型及明确caller/loader前提；不可变text与可写栈/结果分离是附加条件，原report未单列这一点，Root说明保留该缺口。不是hardware ISA、whole-affine或production授权。
 
-下一层[三个实际CALL窗口及组合引理](affine_call_capsules_20261222/v1/CALL_COMPOSITION_LEMMAS_ZH.md)已发表，最终ed05334ab2c838da8335803153cf3290382f96bf：f0→f4、f8→f6、f12→f11；真实参数槽、压栈返回地址、callee-private字节和volatile寄存器毁坏、abort尾部不写分别建模。新report强制显式immutable/disjoint前提；新15义务和4错误模型反例尚待薄入口资格，不借用旧叶子结果冒充新调用结果。
+[三个实际CALL窗口及组合引理](affine_call_capsules_20261222/v1/CALL_COMPOSITION_LEMMAS_ZH.md)已实际验证：H `1a2a8f15602-d253-1e498` 退出0、完整终态/双EOF285/0，18/18案例、19/19求解满足预期（7 SAT/12 UNSAT）。f0→f4、f8→f6、f12→f11的参数槽、返回地址、callee-private字节、volatile毁坏和abort尾部均在限定窗口内核验，显式保留immutable/disjoint前提。41原件323009字节完整发表于58b0d6230c68985b390243765dadf46d57774296。[完整调用结果](affine_call_capsules_20261222/v1/actual_v1/README_ZH.md)
+
+完整f10循环H `1a2a907df97-d253-1e7c0` 退出0、完整终态/双EOF285/0，10/10案例、10/10求解满足预期（4 SAT/6 UNSAT）。固定428字节机身的Core/机器模型各覆盖65个终态、64次回边；实际栈槽不变量、完整终止、ABI、可观察字节与精确u64 bit_length均有对应义务。故意将展开上限改63的模型产生精确SAT输入8000000000000000，未把截断当完整证明。23原件2324701字节完整归档并发表2dc63aa470f805f5fbd190b00de27660e45737e3。[完整f10证据](affine_f10_loop_20261222/v1/actual_v1/README_ZH.md)及[限定独审](affine_f10_loop_20261222/v1/independent_review/REVIEW_ZH.md)。后继f12有四个静态CALL、每具体路径至多三次；完整caller仍在实现。
 
 新增源码证明覆盖有限 binary64 输入的符号零、次正规数、RN-even 舍入和上溢。它依赖明确的 u64/移位/控制流语义；原 lowering_refinement 仍为 unsupported_not_executed。未继承旧 165810 项资格，未将有限例通过称为全域机器码证明。
 
