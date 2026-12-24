@@ -1,0 +1,28 @@
+{
+  "schema": "ndu.affine-buffer-word-source-bindings.v1",
+  "root": "/home/qian-qi/.cache/ndu-affine-buffer-word-checker-source-282018167c22-v1",
+  "status": "SOURCE_ONLY_PARTIAL",
+  "execution_ready": false,
+  "compiler_commit": "d3e2c90173cf733e42b299d0c4274df4b593a12f",
+  "runtime_source_commit": "4e0225bf4d426743ee800189d326e4d68fed0a59",
+  "actual_inputs": [
+    {"role":"source","path":"/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v2/run_v1/build/modules/affine/affine.hepta","bytes":29964,"sha256":"cf68384259202610de61344d2d19ac146fa882b2c2e84b45f4cf2be132319a7f"},
+    {"role":"image","path":"/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v2/run_v1/build/modules/affine/module.image.bin","bytes":35798,"sha256":"01f1c51157ff814e95eca3cc13c80cd35fe8a9fdba7bb1e162924cb36b701742"},
+    {"role":"manifest","path":"/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v2/run_v1/build/modules/affine/manifest.json","bytes":701,"sha256":"e6d9b978301d2aeac3a1c81c25a0b882038b2d09d86bfd2ae906420f57dc57ab"},
+    {"role":"compile_receipt","path":"/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v2/run_v1/build/modules/affine/module.receipt.json","bytes":1700,"sha256":"b53ca52b6a380863e85d733cf29b74b478d7e9099b7cf6ee223d56f246a3a28d"},
+    {"role":"qualification_result","path":"/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v2/run_v1/RESULT.json","bytes":109970,"sha256":"590d266add74819f248584a86a27680353cf751728213d2a7cfbed7d97444df0"},
+    {"role":"build","path":"/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v2/run_v1/build/modules/affine/build.json","bytes":127307,"sha256":"ba0524887b2276f4d7ec622f495013d52de9f17f2d3a8accbd601c20536c1f2a"}
+  ],
+  "actual_input_bytes": 305440,
+  "subjects": [
+    {"function":"f1","range":[8483,9406],"bytes":923,"sha256":"da8fadfa4a594772de4b9369b76072237c9b13928845c60b9311a49c099bac2a","source_bytes":756,"source_sha256":"5cc79a225ad09103ab246055117a078018644a59e744160f301ab6a6f83ddcd4","source_blocks":4,"source_operations":13,"private_frame_from_fixed_prologue_bytes":992,"prologue_hex":"55 48 89 e5 48 81 ec e0 03 00 00 48 8b 04 24"},
+    {"function":"f3","range":[10329,11252],"bytes":923,"sha256":"6f5246a9414f45ebe11077d6151c5a624cdb93f579bb011c58178430af04685e","source_bytes":789,"source_sha256":"aac96b43b72bedab3bacbd7d82c6b08470508750eb0f770344c3c06b73910049","source_blocks":4,"source_operations":14,"private_frame_from_fixed_prologue_bytes":992,"prologue_hex":"55 48 89 e5 48 81 ec e0 03 00 00 48 8b 04 24"}
+  ],
+  "dependencies": [
+    {"path":"/home/qian-qi/.cache/ndu-hia-fixed-compiler-d3-checkout-282018167c22-v1/checkout/hepta/hia_safe_core.py","bytes":29611,"sha256":"9d7f95fe06ec70ab984b24c750339b288e421ceb6849c4d2547501b213f8c79b"},
+    {"path":"/home/qian-qi/.cache/ndu-hia-fixed-compiler-d3-checkout-282018167c22-v1/checkout/hepta/hia_safe_core_x64.py","bytes":20925,"sha256":"8a6e2248ecf57df25718b59e918cd6c0db1090ec1898a8d902e42efb75e762a7"},
+    {"path":"/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02/source/hia_affine_leaf_binding.py","bytes":7792,"sha256":"8d9d6be23ba93db4b5ba9250625dd8d3bada667ee93ad9acf3ead6a26e8831f3"},
+    {"path":"/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02/source/hia_affine_leaf_machine.py","bytes":8973,"sha256":"c1c379dfd31e4285f960c85037ed333a747510089d6547f8f5e817ec6379cbfe"}
+  ],
+  "scope": {"included":["same-image binding","original f1/f3 Core reference","independent eight-byte specification"],"not_yet_in_batch":["machine/decoder final source","proof/receipt/qualification/entry"],"new_H":0,"new_parser":0,"new_SMT":0,"new_Native":0,"new_compile":0,"whole_affine_proved":false}
+}
