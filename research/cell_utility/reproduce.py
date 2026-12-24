@@ -84,6 +84,7 @@ def main(args):
         compare(run("replica.py", archive, cache/"weights.json", "--epochs", *EPOCHS), "replica_results.json")
         compare(run("overlap.py", archive, cache/"panel.json"), "overlap_results.json")
         compare(run("outcomes.py", archive, cache), "outcome_results.json")
+        compare(run("ambiguity.py"), "ambiguity_results.json")
         compare(run("rollout.py"), "rollout_results.json")
         for name in ("temporal", "temporal_budget"):
             compare(run(name+".py", build/"temporal"), name+"_results.json")
