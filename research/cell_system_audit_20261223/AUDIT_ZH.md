@@ -1,6 +1,6 @@
 # Hepta 细胞系统全仓结构审计、研究判断与 HIA 开发方案
 
-日期：2026-12-23，America/New_York。第十六版更新边界：研究证据已到 f626c261，产品候选已到 0344d651，main 最近核对为 8ff72549。各历史实验继续绑定各自的源码、工具和原始回执；本版更新不表示旧测试在最新 head 全部重跑。持续工作的时长、调用次数与成本均以实际记录为准。
+项目日期：2026-12-23，America/New_York。第十七版以研究证据 5a89d7c1 为基线；最新已核状态观测为2026-12-24 09:40:06 UTC。MEM参数适配器39d15a87及Stage B测试c96eb633已发布（叠放draft PR #8795，base为PR #8792的0344d651），main最近核对仍为8ff72549。各历史实验继续绑定各自的源码、工具和原始回执；本版更新不表示旧测试在最新head全部重跑。调用、成本、平台终态与任务收益分别按实际记录判断。
 
 ## 一、结论与推荐路线
 
@@ -10,9 +10,9 @@ Hepta 有建设以 cell 为基本单位的仿生 AI 系统的可行基础。现�
 
 基本设计建议为 **一套共同执行 stem、四种初始内核家族、七个功能谱系、动态实例数量**。共同执行 stem 是合同和生命周期；共享 encoder 是须测量成本与迁移效果的实现选项。七个谱系不要求七份大模型或七个常驻进程。现有框架应围绕状态、内核、日志和实际消费者做针对性重构，保留已经有效的 owner 和恢复基础。
 
-## 当前执行边界（第十六版）
+## 当前执行边界（第十七版）
 
-产品候选见 [PR #8792](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8792)，研究与原件见 [PR #8781](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8781)。两条线仍与 main 分开。结构盘点覆盖全仓，深入审阅集中于七谱系、HIA、owner、学习采用和真实消费链；没有把数千历史分支的清单称为逐行审阅。
+基础产品候选见[PR #8792](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8792)；新增MEM参数适配器见基于其0344d651的[draft PR #8795](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8795)。研究与原件见[PR #8781](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8781)。这些候选仍与main分开。结构盘点覆盖全仓，深入审阅集中于七谱系、HIA、owner、学习采用和真实消费链；没有把数千历史分支的清单称为逐行审阅。
 
 | 切片 | 已实际完成 | 下一独立出口 |
 |---|---|---|
@@ -20,13 +20,16 @@ Hepta 有建设以 cell 为基本单位的仿生 AI 系统的可行基础。现�
 | CJ05 分化安装 | 10→5+5 有界安装；13 定向、Neuron 386 全套通过，原失败保留 | 默认 Agentd 采用与同预算结构收益 |
 | R1 参数读取 | CURRENT 三 manifest、完整 head、原 owner 再核对；Neuron/worker 386 与 Agentd 310 各自通过 | 两代真实学习采用与独立 E |
 | A1 局部更新 | 106 native 确认返回：38 接受、68 零写拒绝；52 实际 Reader；1,285 成员原件已发布 | 人工 bias 链的机制结果还须转成真实数据学习 |
-| 基线与账本 | 基线34、成本31、采用链38、指标核心15、curator人工12项各自通过；A2 V9 30案例/133 Reader及B2容量6 CLI/17 Reader分别完成 | B1因128MiB留存失败，B2首次初始化因旧source pin失败；V3六模块及固定八项元数据通过；正式V3主动取消的完整原件已推；V4配方、实际GO和唯一派发均已冻结发布，2026-12-24 06:59 UTC原job仍running，56单元完整结果另验 |
+| 基线与账本 | 基线34、成本31、采用链38、指标核心15、curator人工12项各自通过；A2 V9 30案例/133 Reader及B2容量6 CLI/17 Reader分别完成 | B1因128MiB留存失败，B2首次初始化因旧source pin失败；V3六模块及固定八项元数据通过；正式V3主动取消的完整原件已推；V4配方、实际GO和唯一派发均已冻结发布，2026-12-24 09:40:06 UTC只读status仍为running，未读取运行中E，56单元完整结果另验 |
 | 官方 HAR 数据 | 一次成功GET 61,005,872 bytes；原curator完成固定分区与T1 normalizer，共1,243去重窗口 | B1/B2首次正式尝试均INCOMPLETE；V3也未完成。前两轮learner E未释放；V3无代际闭合/E，V4终态与E状态尚未读取。独立curator已读E标签导出ID/hash，不能说整个任务未读E |
 | 参数版本信用 | 同步/异步退役界、误差/容量权衡已推导；真实HIA版本迹核完成构建和29,232 B有限栈/ABI独审 | 原220 native+6 host资格实际通过，13产物收齐并确认释放；持久HOLD不可按年龄衰减，依赖退休合同已推；真实learner/owner接入和任务收益另验 |
-| Windows 文件锁 | 原47定向及792全套/3跳过各自保留；最新四文件修复0344d651完成Linux6定向、545完整/0跳过及scoped fix/fmt；403成员完整原件已推 | 原prepare/observer失败保留；0344的三工作流于06:53 UTC queued，实际Windows仍另验 |
+| MEM条件信用新片 | 新quarter HIA核已独立构建、4496 B增量栈/ABI检查及33 native（10正常/23拒绝）+6 host通过，未知0；12文件Rust Stage A已发布39d15a87，Neuron/Worker完整583通过 | 原应用V1环境失败和Rust首次E0631保留；Stage A成功715成员完整原件已推5a89d7c1；Stage B5及fix/fmt/最终观察完成、源码c96eb633；owner首次full在E0433编译失败，17项尚未运行；21 f0真实纵向链待验 |
+| Windows 文件锁 | 原47定向及792全套/3跳过各自保留；四文件修复0344d651完成Linux6定向、两crate完整library suite545/0跳过及scoped fix/fmt；403成员完整原件已推 | 09:40:06 UTC完整33 job查询为4 success/27 queued/2 skipped；Windows WAL原7项通过，其余7个显式Windows门queued；六项Worker/Neuron锁回归尚无Windows成功 |
 | V8 sandbox 配置 | 默认feature修复d4ea41d2；workflow显式feature选择修复ae3eabde，官方release/sandbox两组各6项原测试及fix/fmt通过 | V8工作流51470288196为8 Linux capability失败、6其他OS取消；与blocking-ci的Windows失败分列 |
 
 A2 V6的编译失败、V7的期限资格失败和V8的Tokio运行时资格失败已完整发布至 `learn_a2_history_v6_v8`。V7/V8各自保留32次已核Reader及首个owned调用的未知上界，后续成功不抹去旧成本。V9只将研究驱动改为原managed-worker要求的多线程Tokio运行时，并限定1 worker、1 blocking thread；实际构建和原30案例资格均通过，133次Reader、207个Cell帧和207个witness帧，19项预期拒绝均为0模型开始。源/二进制与原截止分别核对；scoped fix原命令0、外层范围检查1，两个已有文件精确恢复后fmt及diff检查0。最终18源码与1504成员轻量原件已推，最终格式化后不重编重测，资格二进制仍绑定tested源码。尚未报告正式数据收益。CJ04原五次取消均为exit−15、非timeout，取消原件没有发起者信息；36候选/95guards/11,137文件保持不变。Worker2和Agentd5实际完成，与原Neuron5构成12项定向链；full仍须独立完成。
+
+本版平台快照来自0344的[blocking-ci run51529838132](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51529838132)及`jobs?per_page=100`完整33项；[Windows WAL job159275637588](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51529838132/job/159275637588)已completed/success，原日志确认在0344上运行scope_lane_wal目标7项、0retry、189 filtered；UUID为3ee880f5-c971-4dfa-ab0e-d20cb854ae89。native-main为skipped。该WAL目标不覆盖六项Worker/Neuron持锁回归；其余Windows门仍待各自终态。完整原日志和33项API见[2045ef31](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/2045ef31c50a1818ae6a997b45b7fe0f8f358fb4/research/cell_system_audit_20261223/windows_wal_0344_v1)，本版另保留09:40:06完整快照。正式V4只核原job状态，见[固定输入与原GO](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/f896c960823e25ecd2614fb326a4092f523dc83b/research/cell_system_audit_20261223/learn_a4_storage_b2_v4/formal_v4)。
 
 当前证据支持“共同 stem、四内核家族、七功能谱系、动态实例数”的研究路线。七谱系共同学习、改进器本身的多代增强和全面超过既有 agent，仍分别需要任务级、递归级和强基线比较证据。
 
@@ -533,7 +536,36 @@ d=RNE(ηC/Q)，θ′=4RNE(clip(θ−d,−Q,Q)/4)。
 
 恢复使用独立伴随日志与完整原生RETURN、原HPTAMR01、原head字节。两个日志是可恢复协议，不能称一次原子提交。历史duplicate返回旧完成材料，不覆盖当前first/latest或清除新pending；原READ时点/期限与新的迟到结算窗口分别保存。缺失原生返回继续pending/UNKNOWN，不重发掩盖缺口。
 
-原head只读bias、原选择receipt共享访问、受检replace-bias、两次舍入及真实reader适配器已有候选源码；新的HIA核、安全端口和伴随owner正在实现。当前阶段尚无新编译/native/组合测试结果，不借旧220+6资格宣称新链已通过；数值候选也不自动更新CURRENT。[完整实施规格、18项源pin及独立审阅](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/f626c2611d418cd0a5d3cdb2f6986571d4fa73b6/research/cell_system_audit_20261223/mem_conditional_credit_v1/specification)。
+上述合同已从规格推进到两个分别验证的切片。[新HIA构建与实际机器栈](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/3b09f89/research/cell_system_audit_20261223/mem_conditional_credit_v1/hia/build_actual_v1)固定23科学源；库17,256 B、object8,016 B，入口→Core的最大生成库增量栈4,496 B。首次应用V1在启动科学child前因继承PYTHONPATH被环境门拒绝，原provider失败与0应用边界保留。V2另行预注册，在保留父环境原件的同PID隔离exec后，仅向固定child省略该键；原数值源、ELF、33+6名册及资源门未变。[V1失败](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/d4eaa069/research/cell_system_audit_20261223/mem_conditional_credit_v1/hia/application_failed_v1)、[V2预注册](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/196b54df/research/cell_system_audit_20261223/mem_conditional_credit_v1/hia/application_preregister_v2)。
+
+唯一V2实际资格完成33次native：10正常、23原生拒绝，另6次host拒绝，完整BEGIN/RETURN配对、未知0。输入/输出/workspace前后六缓冲、原数值checker及398成员完整归档均保留；13产物收齐，Colab释放已确认。该资格没有调用旧trace、旧MEM或Reader；不能从新forward的通过推出三核组合闭环。[实际结果与完整原件](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/a61c81d6bc2ce2eb91b03377bb5c74a743ec0776/research/cell_system_audit_20261223/mem_conditional_credit_v1/hia/application_actual_v2)。
+
+Rust Stage A的原E0631发生于Nextest启动前，测试执行0；仅修复迭代器闭包后，受影响Neuron/Worker不带--lib的完整门583/583、0skip/0retry通过：Worker197（184 library+13其他），Neuron386（367 library+19其他）。旧Windows545是带--lib的完整library suite；583=545+新6项library+额外32项integration/bin，不能混作同一门或相加累计。scoped fix/fmt及两处范围外baseline精确恢复完成；12最终源已推[39d15a87](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/39d15a87b7b075578e1f837be9cbe26edb4d3055)，tree为52a4c1e1ffc10b2ad22efabcde5d3fc1589cb5d6。最终格式及一处等价整除表达式经静审，格式化后没有重编重测。[715成员成功全原件](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/5a89d7c10eedceda95b28b781d2366b245890a8c/research/cell_system_audit_20261223/mem_conditional_credit_v1/rust_stage_a_actual_v2)已完整发布：归档13,925,358 B、27片，SHA256 297361fc77ccdf855a42feac14434470519b5501c4154be294429ad07c1da4f1；[首次编译失败和修订原件](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/57b55ce4/research/cell_system_audit_20261223/mem_conditional_credit_v1/rust_stage_a_failed_v1)独立保留。
+
+Stage B的5个真实owner参数读取器用例已在单独target中5/5通过，UUID为66ba98ea-8586-486d-bb53-7519a5d9941b，0skip/0retry；完整原日志、JUnit、两份18,487条源码frontier和30个guard已核对并封存。它没有重跑整套Agentd或增加HIA资格次数；scoped fix、两处范围外baseline恢复、fmt及最终观察均完成，最终两文件仅格式变化，已推[c96eb633](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/c96eb633e3617ac83d67c810899d8592cff073d9)，未在fmt后重测。伴随owner完整Neuron首次在测试辅助代码的未声明tempfile引用处E0433编译失败；Nextest尚未启动，17项没有执行。修复保持Cargo/锁/数值实现不变，另行核验。真实native纵向21次仍未执行。拟验证两完整parent的WRITE A/WRITE B、first/latest真实READ、两次迟到结算及冷恢复；计划调用量为quarter2+trace6+MEM13=21，冷恢复/精确duplicate为0，不是已执行数量。端口/owner必须先持久记录BEGIN和完整原RETURN再验证；缺返回保UNKNOWN，原READ时限不因结算续期。数值候选不自动更新CURRENT，也不把迟到信用施加给已经推进的父参数。[原实施规格与范围](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/f626c2611d418cd0a5d3cdb2f6986571d4fa73b6/research/cell_system_audit_20261223/mem_conditional_credit_v1/specification)。
+
+### 8.4 快态有界、持久祖先与累计候选的独立条件
+
+对统一合法域内的快态，若自身增量界为q<1、原点增长为‖fθ(0,m)‖≤c+L₀‖m‖、‖m‖≤M，则
+\[
+\|x_t\|\le q^t\|x_0\|+(c+L_0M)\frac{1-q^t}{1-q}.
+\]
+这给快态幅值界。两轨迹的记忆增量需另证常数ℓₘ，并保持同一实际参数/模式序列；原点增长常数L₀不能直接替代ℓₘ，相同参数更新规则也不能替代相同参数序列。HOLD的联合Jacobian含恒等记忆块，其谱半径为1；有界不等于全状态收缩。反例m=φ/4、x₀=0、xₜ₊₁=3xₜ/4+m/4给Dφxₜ=(1−(3/4)ᵗ)/4→1/4，祖先信用不随年龄归零。
+
+若记忆也反馈更新，非负增益矩阵K=[[a,b],[ℓₘ,q]]仅在a<1且bℓₘ<(1−a)(1−q)时满足ρ(K)<1；这是所给上界矩阵的判定、实际闭环的充分条件。mₜ₊₁=clip(2xₜ)、xₜ₊₁=3xₜ/4+mₜ/4可保持[-1,1]²有界，却在原点有特征值(3+√41)/8>1。实际参数反馈、异步读集和Q24舍入还须加入各自条件；本推导没有证明现有全部cell满足q。[完整解析、源码映射与反例](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/c2d471d8/research/cell_system_audit_20261223/persistent_fast_state_analysis_v1)，0新增数值/model/native。
+
+累计信用还有独立的步长问题。令Q=2²⁴；为区别前节Q24整数θ，令u=θ/Q∈[-1,1]∩(4/Q)ℤ，固定同一完整parent的N≥1个unique use及与参数无关、|yᵢ|≤1/4的目标。条件总和代理为F_N(u)=Σ(u/4−yᵢ)²，曲率N/8。连续投影域是[-1,1]，V1的η属于[0,1]内的Q24格点；以下连续步公式取η>0，η=0保持原参数。精确连续投影步的0<η≤16/N保证不增；总和信用不能在观察结果后悄悄改成均值。每项信用误差≤1/(2Q)，两次舍入后相对精确连续投影z有
+\[
+|u'-z|\le\varepsilon_N=\frac{\eta N+5}{2Q},\qquad
+F_N(u')-F_N(u)\le-\left(\frac1\eta-\frac N{16}\right)(z-u)^2+\frac N4\varepsilon_N.
+\]
+连续下降条件因此不保证每个定点候选严格改善。N=64、u=0、yᵢ=1/64、η=1即使完全无舍入也把损失1/64增至49/64；同例η=1/8达到0、η=1/4损失相等。另一个N=8、η=1的合法格点例由11/Q²增至13/Q²。四例已用BigInt精确核对，0Reader/HIA/Rust/正式数据，不能登记为模型学习结果。
+
+后续可从已确认、合格且去重的原use/outcome重放N和S_q=Σyᵢ,q，以checked整数核精确代理差值：
+\[
+Q^2\Delta F=(m'_q-m_q)\,[N(m'_q+m_q)-2S_q].
+\]
+这是可新增的候选诊断/采用条件，当前V1未因此改算法或获得采用权限。训练代理下降仍须与独立任务评价分开；参数相关目标、权重或状态需要完整链式项。每个origin的8个未结use不限制该origin终生累计N。[聚合推导、四例原件和原程序](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/aa9dfb61ad97138ca96f9ebdba32c5ba0d1ed4a6/research/cell_system_audit_20261223/mem_conditional_credit_v1/aggregation_analysis_v1)。
 
 ## 九、如何可识别地验证 RSI
 
@@ -562,10 +594,10 @@ D_{g,b}=G(I_g,M_b,B)-G(I_0,M_b,B).
 |---|---|---|
 | owner与实际消费 | 完整live/cold判定、提交后评分、当前参数读取、Sparse/MEM组合读集、真实HIA MEM改变动作选择 | 连续CJ04 full、默认生产采用 |
 | 分化安装 | 有界parent退役及children安装、10→5+5状态分化 | 真实采用后的同预算任务收益 |
-| HIA数值内核 | 未来值/局部信用/有限编辑等各自资格，版本信用迹新增220原生和6 host边界、完整云原件与释放 | 版本信用真实learner/owner、一般异步向量系统 |
+| HIA数值内核 | 未来值/局部信用/有限编辑等各自资格，旧版本迹220+6；新direct-quarter独立33 native+6 host、398成员原件和释放闭合 | 旧trace/旧MEM/新quarter的真实21次组合、条件信用owner、一般异步向量系统 |
 | 真实Reader及学习基础 | A1、A2 V9、B2容量资格，基线/成本/采用链，当前完整参数和owner消费 | 56正式单元、112代际闭合、独立未来E |
 | B2消费修复 | 六模块完整capacity context、两主机八项metadata；V4一行修复及实际输入/GO已发布，唯一正式job在运行 | 新正式研究终态、完整原件与收益 |
-| 产品与平台 | 四文件test-only修复0344已推；原六项及两crate545全套通过，scoped fix/fmt完成；原prepare/observer失败、403成员及collector运行增量完整保留 | 0344实际Windows CI、V8远端能力查询仍分别验收 |
+| MEM参数与平台 | 39d15a87的12源Stage A已推draft PR8795，原两crate583通过且fix/fmt完成；0344的Linux545 library suite与403原件另保留 | Stage A成功715成员全包已推；Stage B5及最终源已推c96eb633；owner首次编译失败，17项待验；0344 Windows WAL7通过，其余显式Windows门尚queued |
 
 两次正式失败继续保留：B1在128MiB原留存上限失败，B2首次因旧V9 source pin在初始化失败。前者1,921原生/4,517 Reader和后者尚无科学unit分别计数；旧成本、UNKNOWN及learner E状态保持原义。完整控制过程也保留CJ04五次取消和CI原错误，不把子集通过、平台成功或外部补丁登记成自主RSI。
 
@@ -575,7 +607,7 @@ D_{g,b}=G(I_g,M_b,B)-G(I_0,M_b,B).
 |---|---|---|
 | P0 完整转移与恢复 | live/cold判定、CJ03/CJ04状态语义及原结果冷回读已获功能资格 | 在后续组合中保持同一判断，未知原请求不重复发出 |
 | P1 实际产品消费 | owner→已提交输出→评分→后选择评估、SequenceReader与HIA MEM分别接通，组合读集已执行 | 默认provider、合格实际scorer、精确最新head的产品与CI准入 |
-| P2 连续因果链 | Sparse/MEM组合身份与当前性已执行；连续CJ04的12定向通过，五次full取消均保留；完整验收仍未闭合 | 同一owner连续macro-step、迟到/中断恢复、实际信用和完整成本 |
+| P2 连续因果链 | Sparse/MEM组合身份与当前性已执行；连续CJ04的12定向通过但五次full取消保留；新quarter33+6和Stage A583分别通过 | Stage B5已实际通过；伴随owner17因首次E0433编译阻断尚待修复验证；21 native双parent/first/latest迟到信用→冷恢复0重发分别待验 |
 | P3 两代学习 | R1/A1/A2及20+2、容量/portable资格分别完成；B1留存/B2初始化失败及V3主动取消均保留；固定8项元数据通过，V4样本域修复与完整GO已推且唯一正式任务在运行 | 取得56单元/112代及独立E原终态；实际成功、收益及历史raw-to-result成本分别验收 |
 | P4 动态结构 | CJ05有界parent→children安装已通过 | 通用体/固定七谱系/连续profile/受限结构演化四臂同信息同预算对照 |
 | P5 改进器递归增强 | 指标、对照与谱系要求已明确，没有完成实际多代改进器实验 | 同一target/预算的冻结I0、标准再训练、archive搜索和递归Ig配对比较 |
@@ -589,7 +621,8 @@ P3的固定QK/25参数任务是严格受控的第一步。修复后的B2可比�
 ## 十二、源码与证据入口
 
 - [第十一版前已发布源码与证据d9851275](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/d9851275f7a2d00ef9909311ad85771b421107ab/research/cell_system_audit_20261223)，[产品候选0344d651](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/0344d651807de6ec41f0d91bec474e8bea93b807)
-- [修复分支PR8792](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8792)，[研究分支PR8781](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8781)
+- [基础修复分支PR8792](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8792)，[MEM参数叠放draft PR8795](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8795)，[研究分支PR8781](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8781)
+- [V17采用的完整研究基线5a89d7c1](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/5a89d7c10eedceda95b28b781d2366b245890a8c/research/cell_system_audit_20261223)，[MEM参数12源39d15a87](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/39d15a87b7b075578e1f837be9cbe26edb4d3055)；成功Stage A全原件已发布；Stage B两测试文件见[c96eb633](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/c96eb633e3617ac83d67c810899d8592cff073d9)。
 
 - [主线开发方向](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e55140041978c97454b0ba0d66f7b6b833e97850/docs/DEVELOPMENT.md)
 - [Cell 类型与 Sparse 耦合](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e55140041978c97454b0ba0d66f7b6b833e97850/codex-rs/hepta-neuron/src/cell_types.rs)
@@ -601,3 +634,6 @@ P3的固定QK/25参数任务是严格受控的第一步。修复后的B2可比�
 - [最新 20261222 研究](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/c7828c267f05a406269b9a65d7851ec73241ce02/research/cell_system_audit_20261222)
 
 完整交付同时保留：精确树与分支清单、canary 旧失败／新通过日志、持久帧补丁与新构建／owner 原始记录、云执行字节与 router 回执、异步和切换证明及精确有理资格、同信息负面结果、尺度混合全轨迹、独立复核与实际生产调用链勘察。早期部分研究回执使用投影；本轮同训练信息和尺度混合实验在该私有仓库保留原始路由元数据及实际释放记录。报告不包含凭据，原始文件身份以归档清单为准。
+
+
+本版 09:40:06 UTC 原状态与 CI 全 33 项见 [固定快照](v17_snapshot_20261224_094006/)；Stage B 的原测试、最终差分和恢复回执见 [Stage B 关键原件](mem_conditional_credit_v1/rust_stage_b_actual_v1/)。此处各计数只对应各自原始作业。
