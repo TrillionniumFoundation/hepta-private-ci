@@ -9,7 +9,7 @@ import re
 import subprocess
 import sys
 
-BASE = "fd736034772fe27e3b7717aca8883909eea30843"
+BASE = "c85ff8b89a7111f5deb37e0c42434ab78dac2026"
 MATCH = re.compile(rb"hcsn|rollover[-_ ]risk|he[- ]xiong|continuous[-_ ]spiking", re.I)
 
 
@@ -17,17 +17,31 @@ def git(*args):
     return subprocess.check_output(["git", *args])
 
 
+def current_heads():
+    ids = Path(__file__).with_name("heads.txt").read_bytes().splitlines()
+    edits = json.loads(Path(__file__).with_name("head_delta.json").read_text())
+    for i, j, new in reversed(edits):
+        ids[i:j] = [x.encode("ascii") for x in new]
+    raw = b"".join(s + b"\n" for s in ids)
+    if (
+        hashlib.sha256(raw).hexdigest()
+        != "2dd8f6b3b8fac3c0e5755c55219d70878c2ee1a248d426bd78a4666b63bd9f2d"
+    ):
+        raise ValueError("unexpected current head snapshot")
+    return ids
+
+
 def tip_data(refs):
     """Resolve either live local refs or the ordered, name-free commit manifest."""
     meta = {}
-    if refs == "--snapshot":
+    if refs in ("--snapshot", "--current"):
         raw = Path(__file__).with_name("heads.txt").read_bytes()
         if (
             hashlib.sha256(raw).hexdigest()
             != "de72bab9b0f6de2b4f86967b51a1a5d8439185c54741743fee4d3329671fd30d"
         ):
             raise ValueError("unexpected head snapshot")
-        ids = raw.splitlines()
+        ids = raw.splitlines() if refs == "--snapshot" else current_heads()
         request = b"".join(oid + b"^{tree}\n" for oid in ids)
         trees = subprocess.check_output(
             ["git", "cat-file", "--batch-check=%(objectname)"], input=request
@@ -151,4 +165,7 @@ def inventory(refs):
 
 
 if __name__ == "__main__":
-    print(json.dumps(inventory(sys.argv[1]), indent=2, sort_keys=True))
+    if sys.argv[1] == "--commits":
+        print("\n".join(x.decode() for x in current_heads()))
+    else:
+        print(json.dumps(inventory(sys.argv[1]), indent=2, sort_keys=True))

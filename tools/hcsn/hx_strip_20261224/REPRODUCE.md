@@ -117,28 +117,22 @@ python "$out/summarize.py"
 
 ## 复查仓库覆盖
 
-[heads.txt](heads.txt)按当时 Git 引用顺序保存每个尖端的提交 ID，保留指向相同提交的多条引用。原始带名称清单摘要使用 `refs/remotes/audit` 前缀。固定清单模式按顺序重算提交与根树摘要，不要求保留旧分支名称。两种模式的 `head_tree_pairs_sha256` 应一致。重算需要 Git 对象库中仍可获得当时的提交、目录树、基线全部 blob 和相关源码 blob。无须逐个检出分支或执行其内容。
+[本轮主树](r2_inventory.json)以 c85ff8b89 为准。[源码清单](r2_sources.json)只读取匹配路径下列明的源码和文档扩展名。首轮汇总保留当时的统计数字。以下命令依据分支 ID 有序增量复算本轮清单。只需要主树的文件、各分支的目录元数据及选中的源文件，不要重建撤下的历史原始归档。使用隔离的浅克隆，已具备相应对象时可省略 fetch。
 
 ```bash
-git fetch --no-tags --depth=1 --filter=blob:none --stdin origin < heads.txt
-git ls-tree --full-tree -rz fd736034772fe27e3b7717aca8883909eea30843 \
+python inventory.py --commits > "$work/current.ids"
+git fetch --no-tags --depth=1 --filter=blob:none --stdin origin < "$work/current.ids"
+git ls-tree --full-tree -rz c85ff8b89a7111f5deb37e0c42434ab78dac2026 \
   | python -c 'import sys
 for record in sys.stdin.buffer.read().split(b"\0"):
     if record and record.split()[1] == b"blob":
         print(record.split()[2].decode())' | sort -u > "$work/base.ids"
-python sources.py --snapshot --manifest > "$work/relevant.ids"
+python sources.py --current --manifest > "$work/relevant.ids"
 sort -u "$work/base.ids" "$work/relevant.ids" | git fetch --no-tags --no-write-fetch-head --stdin origin
-python inventory.py --snapshot > "$out/inventory.json"
-python sources.py --snapshot > "$out/branch_sources.json"
-python - "$out" <<'PY'
-import json, pathlib, sys
-for name in ("inventory.json", "branch_sources.json"):
-    original = json.loads(pathlib.Path(name).read_text())
-    original.pop("tip_manifest_sha256")
-    replay = json.loads((pathlib.Path(sys.argv[1]) / name).read_text())
-    assert original == replay, name
-    print(name, "verified")
-PY
+python inventory.py --current > "$out/r2_inventory.json"
+python sources.py --current > "$out/r2_sources.json"
+cmp "$out/r2_inventory.json" r2_inventory.json
+cmp "$out/r2_sources.json" r2_sources.json
 ```
 
-上面两次 Git 拉取只在缺少相关对象且远端支持按对象取回时需要，宜在单独的浅克隆中操作。若远端不再提供历史对象，需使用已有对象库。对新一轮活动分支可另取独立引用前缀，运行 `python inventory.py refs/remotes/audit` 和 `python sources.py refs/remotes/audit`。文件统计按固定 main 路径计数，跨分支代码按内容对象去重，关键词与后缀筛选见两个脚本。二进制内容仅作身份和结构检查。
+跨分支树按内容身份去重，固定主树按路径计数。若任一提交已不可得，相应快照无法从当前远端完整重放。另取独立的 Git 引用前缀后可用 `python inventory.py refs/remotes/audit` 和 `python sources.py refs/remotes/audit` 重新获取活跃分支统计，主树仍使用明确固定的基线。跨帧实验步骤见[补充复算](BALANCE.md)。
