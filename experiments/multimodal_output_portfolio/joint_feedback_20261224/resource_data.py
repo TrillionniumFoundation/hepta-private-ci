@@ -28,7 +28,7 @@ def observed(events,folder,train,short=False):
             n=len(items[i])
             a=z['audio'].astype(float).reshape(n,16,500 if short else 1000)
             v=z['visual'].reshape(n,5,32,7,32,7,3).mean((3,5))/255.
-            require(np.isfinite(a).all() and abs(a).max()<=2.5,'signal')
+            require(np.isfinite(a).all() and (n>0 or short) and np.max(np.abs(a),initial=0.)<=2.5,'signal')
             energy.append(np.log10(1.+1000*np.sqrt((a*a).mean(-1)))/3)
             clips.append(v)
         owner.extend([i]*n)

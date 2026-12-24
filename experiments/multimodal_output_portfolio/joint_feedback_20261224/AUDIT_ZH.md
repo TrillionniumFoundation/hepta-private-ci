@@ -19,7 +19,7 @@
 |---|---|---|
 | 编码与融合 | [multimodal_stem.rs](../../../codex-rs/hepta-neuron/src/multimodal_stem.rs) 提供 Q24 投影、模态身份、世代、缺失位、输入宽度上限 4096、单投影输出上限 1024。相关命中集中在定义、测试和导出 | 适合做受约束的融合层。原始多媒体编码、跨模态记忆和重建还需要独立实现 |
 | 动作头 | [cell_head.rs](../../../codex-rs/hepta-neuron/src/cell_head.rs) 允许 4096 输入和 16 动作。[head_learning_contract.rs](../../../codex-rs/hepta-neuron/src/head_learning_contract.rs) 的受限更新宽度为 64 | 五动作头可放入现有尺度。不能据此推定每个大张量都能用同一学习接口更新 |
-| 偏好与效用 | [preference.rs](../../../codex-rs/hepta-ndu/src/preference.rs)、[recursive.rs](../../../codex-rs/hepta-ndu/src/recursive.rs) 与 [NDU_FBSDE_SPEC](../../../docs/learning/NDU_FBSDE_SPEC.md) | 主干已实现有限期、标量、零噪声递归。学习型随机偏好、Z 回归、跳跃和用户条件效用还需单独实现 |
+| 偏好与效用 | [preference.rs](../../../codex-rs/hepta-ndu/src/preference.rs)、[recursive.rs](../../../codex-rs/hepta-ndu/src/recursive.rs) 与 [NDU_FBSDE_SPEC](../../../docs/learning/NDU_FBSDE_SPEC.md) | 原递归入口处理有限期、标量、零噪声。主干另有条件矩和协方差回归。[显式 Z](DOWNSIDE_ZH.md) 已复用这些原生模块，带跳跃与用户相关的闭环尚无验证 |
 | 预测与估值 | [joint_world_model.rs](../../../codex-rs/hepta-bellman-operator/src/joint_world_model.rs)、[joint_entropic.rs](../../../codex-rs/hepta-bellman-operator/src/joint_entropic.rs)、[joint_action_table.rs](../../../codex-rs/hepta-bellman-operator/src/joint_action_table.rs) | 保留 outcome 与 successor 的联合原子，能做固定正风险递推和完整动作表工作量检查。主干指定符号只命中实现、测试和导出。本次通过独立实验入口调用 |
 | 状态与预算 | [modality_portfolio.rs](../../../codex-rs/hepta-ndu/src/modality_portfolio.rs)、[generation_rollout.rs](../../../codex-rs/hepta-ndu/src/generation_rollout.rs) | MP1 有真实版本、动作确认、预算和交付约束。其自身配置的 MAC 数与本次小型 HCSN 运行的真实硬件成本不等价 |
 | 产品入口 | [配置](../../../codex-rs/hepta-agentd/src/config.rs)、[产品执行器](../../../codex-rs/hepta-agentd/src/intelligence_product_runner.rs)、[普通入口](../../../codex-rs/hepta-agentd/src/main.rs) | 可安装执行器。默认调用提供方为空，扫描中显式调用注入只见定义，评价信任配置仅见定义及测试。在主干未找到普通请求经四种真实生成头完成独立评估、采用与冷恢复的证据 |
@@ -41,12 +41,12 @@
 | 项 | 本次实际推进 | 还需满足的条件 |
 |---|---|---|
 | J1–J4、M1–M3 | 复用联合原子、正风险递推、工作量、三类控制定义。加入[中断交付](INTERRUPT_ZH.md)、[软策略校准](PROPER_ZH.md)和[反馈分解](INFORMATION_ZH.md)。在全部 73 种终止路径上保留终值和费用 | 学习的稀有转移与选择后的校准需新来源数据 |
-| E1、E2 | 已核验封存特征、物理状态、非空输入组合和掩码。224 个缺失特征干预加 16 个全输入原件。四个小编码器均有联合更新。原 E64 已逐条重放并验证末端五个张量的反向传播和重载 | 真正采集缺失、异步到达、未见设备和大规模编码器在线梯度 |
+| E1、E2 | 已核验封存特征、物理状态、非空输入组合和掩码。224 个缺失特征干预加 16 个全输入原件。四个小编码器均有联合更新。[原 E64 和实际动力学](JOIN_ZH.md)同次更新，已逐条冷重放并验证末端五个张量的反向传播和重载 | 真正采集缺失、异步到达、未见设备和大规模编码器在线梯度 |
 | G1 | 真实 UTF-8、32×32 PNG、16 kHz 单声道 PCM、四帧 32×32 AVI。原样保留和合法性筛选覆盖本次有限树 | 自由生成、语义、配音同步、长视频、用户指定时长和质量评价 |
 | C1 | [bridge.rs](bridge.rs) 实际调用主干 Bellman 及 MP1，回填记录中的缓存。另以 [owner.rs](owner.rs) 在同一实验请求中完成 160 次自适应决策与 1,168 次预定路径确认 | 尚需在普通产品入口装配，执行实际资源限制和授权。实验直接拟合数据，不继承 verified dataset 的生产资格 |
-| C2 | 两种强度约束的上界，公共历史一致性、分区敏感性和代价界 | 独立样本上的概率校准、尾部覆盖和长时域预测误差 |
-| T1 | 22 块模型重建、115 个策略参数直接更新，18 个活跃块完成三组联合训练，已核对 1,728 次条件矩求解。[小编码器](RAW_ZH.md)和 [E64 后缀](ENCODER_ZH.md)已在两个有界目标上联合训练 | 贯穿完整大编码器、动力学、原媒体解码器和真实交付的在线训练与一般递归 NDU |
-| T2 | 显式模拟计费、固定方案、强单专家、风险中性、观测缓存及直接动作对照。[新参与者序列](SEMANTIC_ZH.md)上的直接效用组全部退化为常量，[校准](PROPER_ZH.md)后的优势随人群变号 | 新参与者上相对最强同信息策略的质量与全成本净优势 |
+| C2 | [两阶段四头强度](RESOURCE_ZH.md)给出全局上界和分期控制对照。[显式下行驱动](DOWNSIDE_ZH.md)另做 2,016 次原生条件回归 | 独立样本上的概率校准、尾部覆盖和长时域预测误差 |
+| T1 | 22 块模型重建、115 个策略参数直接更新，18 个活跃块完成三组联合训练，已核对 1,728 次条件矩求解。[小编码器](RAW_ZH.md)和 [E64 后缀](ENCODER_ZH.md)已在有界目标上联合训练。[原始入口重放](JOIN_ZH.md)覆盖 1,743,756 个联合参数，[双机核验](REPLAY_ZH.md)复查六步参数 | 贯穿完整大编码器、动力学、原媒体解码器和真实交付的在线训练与一般递归 NDU |
+| T2 | 显式模拟计费、固定方案、强单专家、风险中性、观测缓存及直接动作对照。[新参与者序列](SEMANTIC_ZH.md)上的直接效用组全部退化为常量，[校准](PROPER_ZH.md)后的优势随人群变号。[同权重对照](TRANSFER_RISK_ZH.md)三组均值为正，两组删一会变号 | 新参与者上相对最强同信息策略的质量与全成本净优势 |
 | H1 | HIA 小型整数分配器、[五选一和预算后继](NATIVE_ZH.md)通过直接后端、最终 ELF 与限定调用模型检查 | 大张量、训练、实时设备和全路径成本 |
 | P1–P3 | 保持研究权限及产品默认状态，未开启自动采用 | 正常 agentd 请求、可信独立评价、发布、回滚和跨进程冷恢复 |
 
