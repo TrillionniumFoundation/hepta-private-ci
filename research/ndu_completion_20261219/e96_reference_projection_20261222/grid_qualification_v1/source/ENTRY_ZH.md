@@ -1,0 +1,17 @@
+# 最小资格入口与原件范围
+
+本包唯一入口run_grid_qualification.py由原run_saved_error.py逐块缩减：只保留qualification路由、更换独占路径/命名空间/回调、收紧IO和输出帽；完整变更见ENTRY_DELTA.patch。原源保持原字节。
+加载顺序固定exact_cost、bounded_npz、baseline_io、npz_cheap_io、saved_error_budget、grid_repair、3个新资格模块。BINDINGS明确每个绝对路径及bytes/SHA；原grid源发表身份为703e3bb7a4d9e272de782713d5bb4daf9b18486b。
+父13件只有已pin manifest、grid和paper oracle是运行依赖；其余理论、实际投影EVIDENCE_SELECTED不是本资格输入。不消费任何旧或未来科学RESULT、模型、TRACE、NPZ、梯度矩阵。
+本包全部声明业务文件在开始和结束逐字读取；真实模块来源必须属于这些源或原158 runtime。这里没有目录对象闭包声明，也不读取/删除工具控制侧件。
+
+Root授权包含准确source_manifest、source_reviewed、真实GitHub connector的ref_update_succeeded/normal_ref_full_content_and_blob_equal/observed_commit。不存在的Git子进程exit_code不得填0；original_H和qualification均为null。
+REQUESTS里的@占位只由Root实际SOURCE_MANIFEST与真实AUTH的SHA替换；其余argv/path/阶段/预算固定。源发表不是实际资格通过，AUTH_FIELDS也不是授权。
+
+每个case保存原fixture描述、answer、complete/partial observation、API首错、独立核验错、原Work报告和独立oracle首末报告。原普通need与专用callback不经Work.reject，不能要求Work.first_failure覆盖这些错误；intersect.primary_error必须保存实际首错。
+全局deadline的错误类型/消息不能匹配专用PlannedStop；指定异常匹配后、保存前后和最终返回再次核deadline。API异常后费用先汇总，case保存失败不覆盖不匹配的原首错。
+外层继续保留source/runtime/关闭错误与cleanup；原RESULT若成功字段写完后再遇最终库存/截止错误，真实返回非零，不能仅看旧RESULT.complete当通过。Root必须同时核真实H终态及双EOF。
+首轮解析/来源核验失败可能尚未创建输出根；原stdout和H失败仍是事实，不能凭缺RESULT重试旧key。普通已创建文件不覆盖；所有结果在独占新根，原失败、原科学与其他任务结果不动。
+
+来源检查覆盖read-only源码身份与实际写回读，并不证明任意磁盘/硬件行为；有限资格也不证明真实模型的余项上界、参考到q+桥、任何alpha物理可行或全局NDU最优。
+20项包含合成margin接口，未执行任何新alpha选择、F64候选、root/quality/pixel/MAC端点。下一pure-interior提案是独立的后继实验，不由此资格自动触发。
