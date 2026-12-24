@@ -48,7 +48,7 @@ class Witness:
               "independent storage")
 
 
-def block(folder,items,n,manifest):
+def block(folder,items,n,manifest,*,version):
     files=sorted(p for p in folder.rglob("*") if p.is_file())
     def pins():
         return {p.relative_to(folder).as_posix():digest(p.read_bytes()) for p in files}
@@ -63,7 +63,7 @@ def block(folder,items,n,manifest):
     program=[]
     calls=0
     r=read(folder/"READS.json")
-    check(0<len(r["rows"])<=10,"block")
+    check(0<len(r["rows"])<=10 and r.get("intent_format","HRA1")==version,"block format")
     scope=h(f"hourly-read-{n}-{items[0][0]}".encode())
     check(scope.hex()==r["scope"],"scope")
     witness=Witness(scope,bytes.fromhex(r["objective"]))
@@ -107,7 +107,12 @@ def block(folder,items,n,manifest):
                      p[192:]+struct.pack(">Q",live))
         check(prediction.hex()==row["prediction"] and witness.advance(pending)==row["waiting"],"intent binding")
         ctrl,a=row["prepared"]
-        chain=b"HRA1"+struct.pack(">QB",q,a)+bytes.fromhex(row["waiting"])+prediction+receipt
+        chain=version.encode("ascii")+struct.pack(">QB",q,a)
+        if version=="HRA2":
+            check(witness.seq==2*i+2,"original witness sequence")
+            chain+=scope+bytes.fromhex(r["objective"])+struct.pack(">QQ",1,witness.seq)
+        chain+=bytes.fromhex(row["waiting"])+prediction+receipt
+        check(len(chain)==(189 if version=="HRA2" else 109),"intent length")
         check((folder/f"{i}.intent").read_bytes()==chain,"initial choice")
         outcome=None if y is None else int(y>=75)
         reads=1+int(a!=outcome)
@@ -141,7 +146,8 @@ def block(folder,items,n,manifest):
                 files=len(files),bytes=sum(p.stat().st_size for p in files),manifest=digest(encode(before)))
 
 
-def audit(source,inputs,roots):
+def audit(source,inputs,roots,*,version='HRA2'):
+    check(version in ('HRA1','HRA2'),'explicit version')
     tr,blocks=panel(decode(source))
     manifest=read(inputs/"MANIFEST.json")
     check(digest(encode(manifest))==ROOT_PIN and len(manifest)==720 and
@@ -153,9 +159,12 @@ def audit(source,inputs,roots):
               "all batches")
         batches.append(meta)
         for n in range(meta["start"],meta["end"]):
-            records.append(block(root/f"b{n:02}",blocks[n],n,manifest))
+            records.append(block(root/f"b{n:02}",blocks[n],n,manifest,version=version))
     check(len(records)==24,"panel")
-    return dict(csv=CSV,inputs=ROOT_PIN,training=tr,records=records,batches=batches)
+    result=dict(csv=CSV,inputs=ROOT_PIN,training=tr,records=records,batches=batches)
+    if version=="HRA2":
+        result["intent_format"]=version
+    return result
 
 
 if __name__=="__main__":

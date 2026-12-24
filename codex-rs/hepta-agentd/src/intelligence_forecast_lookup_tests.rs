@@ -152,46 +152,19 @@ fn forecast_lookup_checks_key_partition_and_explicit_absence() {
     assert_eq!(parse(&buf, q, /*side*/ 0), Ok(None));
 }
 
-struct ReadUse {
-    q: u64,
-    first: u8,
-    anchor: Digest32,
-    prediction: Digest32,
-    receipt: Digest32,
+fn consume(folder: &Path, index: usize, key: u64, first: u8) -> usize {
+    for (j, side) in [first, 1 - first].into_iter().enumerate() {
+        let response = read(folder.join(format!("{index}.{side}"))).expect("actual read");
+        publish(&folder.join(format!("{index}.return{j}")), &response);
+        if parse(&response, key, side).expect("verify query").is_some() {
+            return j + 1;
+        }
+    }
+    2
 }
 
-impl ReadUse {
-    fn intent(&self) -> Vec<u8> {
-        let mut b = b"HRA1".to_vec();
-        b.extend_from_slice(&self.q.to_be_bytes());
-        b.push(self.first);
-        for d in [self.anchor, self.prediction, self.receipt] {
-            b.extend_from_slice(d.as_array());
-        }
-        b
-    }
-
-    fn consume(&self, folder: &Path, index: usize) -> (usize, Option<Feedback>) {
-        let mut chain = self.intent();
-        publish(&folder.join(format!("{index}.intent")), &chain);
-        for (j, side) in [self.first, 1 - self.first].into_iter().enumerate() {
-            let response = read(folder.join(format!("{index}.{side}"))).expect("actual read");
-            publish(&folder.join(format!("{index}.return{j}")), &response);
-            let found = parse(&response, self.q, side).expect("verify query");
-            chain.extend_from_slice(&response);
-            if let Some(outcome) = found {
-                return (
-                    j + 1,
-                    Some(Feedback {
-                        prediction_digest: self.prediction,
-                        evidence_digest: Digest32::of_bytes(&chain),
-                        outcome,
-                    }),
-                );
-            }
-        }
-        (2, None)
-    }
+fn verify(key: u64, partition: Outcome, response: &[u8; 16]) -> Result<Option<Outcome>, Error> {
+    parse(response, key, u8::from(partition == Outcome::Positive))
 }
 
 async fn block(folder: &Path, number: usize) {
@@ -235,16 +208,27 @@ async fn block(folder: &Path, number: usize) {
         let prediction = proposal.identity_digest();
         let waiting = owner.record(proposal, p).expect("registered");
         assert_eq!(waiting.sequence, 2 * i as u64 + 2);
-        let use_record = ReadUse {
-            q,
-            first,
-            anchor: waiting.checkpoint_digest,
-            prediction,
-            receipt,
-        };
+        let plan = owner.partition_read_intent(q, p).expect("bound selection");
+        assert_eq!(first, u8::from(plan.first_partition() == Outcome::Positive));
+        let expected = plan.digest();
+        let file = folder.join(format!("{i}.intent"));
+        publish(&file, plan.as_bytes());
+        drop(plan);
         drop(owner);
-        let (reads, result) = use_record.consume(folder, i);
+        let reads = consume(folder, i, q, first);
         owner = reopen(folder, scope, objective);
+        let retained = read(file).expect("durable intent");
+        let original: Vec<[u8; 16]> = (0..reads)
+            .map(|n| {
+                read(folder.join(format!("{i}.return{n}")))
+                    .expect("durable response")
+                    .try_into()
+                    .expect("response size")
+            })
+            .collect();
+        let result = owner
+            .verify_partition_read(expected, &retained, &original, verify)
+            .expect("charged responses");
         assert_eq!(owner.anchor(), Ok(waiting));
         let pending = owner.history().expect("pending");
         assert_eq!(pending.pending(), Some(proposal));
@@ -281,7 +265,7 @@ async fn block(folder: &Path, number: usize) {
     }
     assert_eq!(port.calls, port.attempts);
     let record = serde_json::json!({
-        "rows":results,"memory":port.calls,"mem_ns":port.native_ns,"scope":scope.to_string(),
+        "intent_format":"HRA2","rows":results,"memory":port.calls,"mem_ns":port.native_ns,"scope":scope.to_string(),
         "objective":objective.to_string(),"calls":kernel.lock().expect("kernel").calls,
         "tip":owner.anchor().expect("last").checkpoint_digest.to_string()
     });

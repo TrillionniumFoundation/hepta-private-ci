@@ -20,6 +20,10 @@ use std::io::Seek;
 use std::io::SeekFrom;
 use std::io::Write;
 
+#[path = "intelligence_forecast_read.rs"]
+mod partition;
+pub use partition::AgentdForecastReadIntentV1;
+
 const MAGIC: &[u8; 8] = b"HFPW0001";
 const SLOT: usize = 544;
 const HEADER: usize = 18;
@@ -61,7 +65,8 @@ pub struct AgentdForecastOwnerV1 {
     witness: FileAnchorWitnessStore,
     anchor: JournalAnchor,
     history: History,
-    objective: Digest32,
+    scope: JournalScope,
+    generation: Generation,
     capacity: usize,
     uncertain: bool,
 }
@@ -160,7 +165,8 @@ impl AgentdForecastOwnerV1 {
             witness,
             anchor,
             history,
-            objective: binding.scope.objective_digest,
+            scope: binding.scope,
+            generation: binding.generation,
             capacity: binding.max_records,
             uncertain: false,
         })
@@ -226,7 +232,8 @@ impl AgentdForecastOwnerV1 {
             witness,
             anchor,
             history,
-            objective: binding.scope.objective_digest,
+            scope: binding.scope,
+            generation: binding.generation,
             capacity: binding.max_records,
             uncertain: false,
         })
@@ -281,7 +288,7 @@ impl AgentdForecastOwnerV1 {
         prepared: &AgentdPreparedCellRunV1,
     ) -> Result<JournalAnchor, Storage> {
         let mut candidate = self.stage()?;
-        if prepared.policy().request.objective_digest != self.objective {
+        if prepared.policy().request.objective_digest != self.scope.objective_digest {
             return Err(Storage::Rejected(Error::Binding));
         }
         candidate.record(proposal, prepared)?;

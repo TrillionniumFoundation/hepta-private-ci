@@ -237,6 +237,7 @@ pub use intelligence_forecast::AgentdForecastHistoryV1;
 pub use intelligence_forecast::AgentdForecastKernelV1;
 pub use intelligence_forecast::AgentdForecastOutcomeV1;
 pub use intelligence_forecast::AgentdForecastOwnerV1;
+pub use intelligence_forecast::AgentdForecastReadIntentV1;
 pub use intelligence_forecast::AgentdForecastStorageErrorV1;
 pub use intelligence_forecast::AgentdSparseMemForecastV1;
 pub use intelligence_ingress::AgentdIntelligenceInvocationProviderV1;

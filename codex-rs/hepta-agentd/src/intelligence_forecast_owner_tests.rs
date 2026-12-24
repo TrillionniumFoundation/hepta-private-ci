@@ -100,9 +100,23 @@ pub(super) fn first(
 ) {
     let mut owner = start(path, objective);
     assert_eq!(owner.anchor().expect("initial").sequence, 1);
+    let key = 104_u64;
+    assert_eq!(
+        owner.partition_read_intent(key, ready),
+        Err(Fault::Rejected(Error::Stale))
+    );
     let pending = owner.record(a, ready).expect("first");
     assert_eq!(pending.sequence, 2);
     assert_eq!(owner.record(a, ready), Ok(pending));
+    let plan = owner.partition_read_intent(key, ready).expect("issued");
+    assert_eq!(plan.first_partition(), Outcome::Positive);
+    assert_eq!(plan.as_bytes().len(), 189);
+    drop(owner);
+    let restored = open(path, objective);
+    assert_eq!(restored.partition_read_intent(key, ready), Ok(plan.clone()));
+    check_partition_returns(&restored, &plan, a);
+    assert_eq!(restored.anchor(), Ok(pending));
+    assert_eq!(restored.history().expect("live").pending(), Some(a));
     let scratch = tempfile::tempdir().expect("dir");
     let mut other = start(scratch.path(), digest("unrelated-objective"));
     assert_eq!(other.record(a, ready), Err(Fault::Rejected(Error::Binding)));
@@ -191,4 +205,72 @@ pub(super) fn second(
 
 fn history_from_pending(path: &Path, objective: Digest32) -> Digest32 {
     history(path, objective, /*sequence*/ 4).head()
+}
+
+fn check_partition_returns(
+    owner: &Owner,
+    intent: &crate::AgentdForecastReadIntentV1,
+    forecast: Forecast,
+) {
+    let positive = [1_u8; 16];
+    let negative = [2_u8; 16];
+    let empty_high = [3_u8; 16];
+    let empty_low = [4_u8; 16];
+    let verify = |key: u64, side: Outcome, reply: &[u8; 16]| {
+        assert_eq!(key, 104);
+        match (side, *reply) {
+            (Outcome::Positive, r) if r == positive => Ok(Some(Outcome::Positive)),
+            (Outcome::Negative, r) if r == negative => Ok(Some(Outcome::Negative)),
+            (Outcome::Positive, r) if r == empty_high => Ok(None),
+            (Outcome::Negative, r) if r == empty_low => Ok(None),
+            _ => Err(Error::Binding),
+        }
+    };
+    let raw = intent.as_bytes();
+    let review = |r: &[[u8; 16]]| owner.verify_partition_read(intent.digest(), raw, r, verify);
+    let binding = Err(Fault::Rejected(Error::Binding));
+    let pending = Err(Fault::Rejected(Error::Pending));
+    assert_eq!(review(&[]), pending);
+    assert_eq!(review(&[empty_high]), pending);
+    assert_eq!(review(&[empty_high, empty_low]), Ok(None));
+    assert_eq!(review(&[negative]), binding);
+    assert_eq!(review(&[empty_high, positive]), binding);
+    assert_eq!(review(&[positive, empty_low]), binding);
+    assert_eq!(review(&[positive, negative, empty_low]), binding);
+    assert_eq!(
+        owner.verify_partition_read(intent.digest(), raw, &[positive], |_, _, _| {
+            Ok(Some(Outcome::Negative))
+        }),
+        binding
+    );
+    for end in 0..raw.len() {
+        assert_eq!(
+            owner.verify_partition_read(intent.digest(), &raw[..end], &[positive], verify),
+            binding
+        );
+    }
+    for index in [0, 4, 12, 13, 45, 77, 85, 93, 125, 157] {
+        let mut altered = raw.to_vec();
+        altered[index] ^= 1;
+        assert_eq!(
+            owner.verify_partition_read(intent.digest(), &altered, &[positive], verify),
+            binding
+        );
+        if index != 4 && index != 12 {
+            let mismatched = Digest32::of_bytes(&altered);
+            assert_eq!(
+                owner.verify_partition_read(mismatched, &altered, &[positive], verify),
+                binding
+            );
+        }
+    }
+    let initial = review(&[positive]).expect("verified").expect("first");
+    assert_eq!(initial.outcome, Outcome::Positive);
+    let fallback = review(&[empty_high, negative])
+        .expect("verified")
+        .expect("second");
+    assert_eq!(fallback.outcome, Outcome::Negative);
+    assert_eq!(fallback.prediction_digest, forecast.identity_digest());
+    let bytes = [raw, &empty_high, &negative].concat();
+    assert_eq!(fallback.evidence_digest, Digest32::of_bytes(&bytes));
 }

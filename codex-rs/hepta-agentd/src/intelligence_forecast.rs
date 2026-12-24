@@ -16,6 +16,7 @@ mod checkpoint;
 mod owner;
 pub use owner::AgentdForecastBindingV1;
 pub use owner::AgentdForecastOwnerV1;
+pub use owner::AgentdForecastReadIntentV1;
 pub use owner::AgentdForecastStorageErrorV1;
 
 const UNIT: u64 = 1 << 22;

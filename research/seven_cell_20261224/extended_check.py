@@ -84,6 +84,20 @@ def run(compiler,root):
     equals("forecast_check","forecast_audit")
     equals("forecast_cold_check","forecast_cold")
     equals("read_score","read_score")
+    equals("read_v2_score","read_score",HERE/"read_v2_log.json")
+    prior,current=(report(n) for n in ("read_log","read_v2_log"))
+    ensure(current["intent_format"]=="HRA2" and "intent_format" not in prior,"version")
+    for key in ("csv","inputs","training"):
+        ensure(prior[key]==current[key],"same inputs")
+    for a,b in zip(prior["records"],current["records"],strict=True):
+        ensure(a["manifest"]!=b["manifest"] and all(a[k]==b[k] for k in
+               ("rows","scalar","memory","calls","files")),"same decisions")
+    pins=report("read_v2_source")
+    for j,b in enumerate(current["batches"]):
+        ensure(b["status"]==0 and b["log"]==pins["runs"][f"readv2a/batch{j}"]["digest"],"batch pins")
+    for filename,pin in pins["formatted"].items():
+        source=HERE.parents[1]/"codex-rs"/"hepta-agentd"/"src"/filename
+        ensure(sha256(source.read_bytes()).hexdigest()==pin,"published Rust source")
     equals("read_diagnostic","read_diagnostic")
     equals("bikes_results","bikes_assess",HERE,"ad500e14beaca5e253b80935d66761b3d9bbe2e472e9be7360a4c5b483e0dad8")
     equals("bikes_bound_check","bikes_bound")
