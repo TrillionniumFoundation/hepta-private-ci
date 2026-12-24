@@ -360,3 +360,24 @@ do
   python3 "$f.py" || exit 1
 done
 ~~~
+
+## 15　可训练四期生成器
+
+沿用第 13、14 节的本地缓存、CPU 环境、HCSN 固定源码和已核准的 DEBIT 动态库。以实验目录为工作目录。运行前先保存已提交的汇总，另取干净工作副本生成新结果。重新保存的张量文件标识和秒数可能改变。每次都要以本次的冻结文件和相同模型完成评估。若只检查已提交的结果，单独运行最后一条命令即可。
+
+~~~bash
+set -e
+umask 077
+python3 test_joint_dates.py
+python3 joint_dates_data.py
+for i in 0 1 2
+do
+  python3 joint_dates_fit.py --worker "$i" 3
+done
+python3 joint_dates_fit.py
+python3 joint_dates_eval.py
+python3 joint_dates_check.py "$DEBIT"
+python3 verify_joint_dates.py
+~~~
+
+不同 worker 的输出名互斥，可以并发。所有 worker 正常完成后才能汇总。训练不接受留出分数作为模型选择依据。
