@@ -2,7 +2,11 @@
 
 from functools import lru_cache
 import numpy as np
-import torch
+
+try:
+    import torch
+except ModuleNotFoundError:
+    torch = None
 from scipy.special import ndtr
 from killed import Killed
 from strip import Strip, Contract
