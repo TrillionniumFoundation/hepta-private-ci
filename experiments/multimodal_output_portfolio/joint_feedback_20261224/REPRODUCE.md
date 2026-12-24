@@ -109,3 +109,14 @@ python3 live_gate.py "$P/case" "$BANK" "$P/factorial" "$P/joint" "$P/dynamic-res
 ```
 
 计时按同一条路径交替调用原方案和筛选方案。报告同时保留两方案的实际墙钟和筛选分支内计时。后者只包括候选头、整数转换及判定。时间记录受主机负载影响。明细保留在私有目录。
+
+### 单次请求的原生预算会话
+
+```bash
+python3 build_native.py ../../../codex-rs "$P/owner-build" --live
+owner="$P/owner-build/target/release/ndu-feedback"
+python3 test_owner.py "$owner"
+python3 live_owner.py "$P/case" "$P/factorial" "$owner" "$P/owner" "$P/owner-results.json" --original "$entry"
+```
+
+此构建以 [owner.rs](owner.rs) 为独立入口，逐次调用主干 MP1 与联合 Bellman 算子。原 [bridge.rs](bridge.rs) 仍用于完全枚举后的回放。两种二进制的输入协议不同。每个实时实验请求单独启动并关闭一个子进程，不需要 Agentd 或服务器凭据。运行不发布模型。
