@@ -141,6 +141,9 @@ class Engine:
         v,y = self.view[ids], self.y[ids]
         low = self.read(self.x[ids],v)
         high = self.read(self.x[ids])
+        return self.fit_words(v,low,high,y,generation)
+
+    def fit_words(self,v,low,high,y,generation):
         gross = self.roles.score(low,y)-self.roles.score(high,y)
         top,pred = features(low)
         # Index by view and cheap winner, then by cheap vote maximum.
@@ -174,13 +177,16 @@ class Engine:
             proposal[j,t,c] = fitted-SHIFT
         return proposal,totals
 
-    def duel(self,parent,proposal,ids):
+    def duel(self,parent,proposal,ids,sink=None):
         v = self.view[ids]
         low = self.read(self.x[ids],v)
         t,c = features(low)
         a,b = [self.gate(q,v,t,c) for q in (parent,proposal)]
         differing = np.flatnonzero(a!=b)
         d = Duel(self.kernel,105,4096)
+        if sink is not None:
+            sink["cheap"] = np.column_stack([v,low])
+            sink["observed"] = []
         journal = []
         cursor = 0
         base = self.base.astype(np.float64)
@@ -204,6 +210,8 @@ class Engine:
             z = self.roles.score(np.array([low[k],high]),np.array([label,label]))
             delta = int((z[0]-z[1]-PRICE)*(1 if b[k]==59 else -1))
             journal.append([int(k),int(a[k]),int(b[k]),delta])
+            if sink is not None:
+                sink["observed"].append((int(k),int(high),label))
             if d.push(delta)!="continue":
                 break
         n = len(journal)
