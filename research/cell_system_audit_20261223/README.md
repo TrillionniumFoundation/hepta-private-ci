@@ -1,0 +1,40 @@
+# Cell 系统全仓审计与持续实现：2026-12-23
+
+综合架构、七谱系进展、条件性推导、负结果和逐阶段证据见 [AUDIT_ZH.md](AUDIT_ZH.md)。第八版前研究证据已推至8e0d6cc4，产品候选至ae3eabde；main最近核对为8ff72549。代码位于[PR #8792](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8792)，研究与原件位于[PR #8781](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8781)。候选不等于main默认启用。
+
+全仓结构盘点覆盖初始主线18,174路径，深入审阅七谱系/HIA/owner/学习采用等关键链；没有据此宣称逐行读完5,878个历史heads。原版本关系见 [SOURCE_PUBLICATION.json](SOURCE_PUBLICATION.json)。
+
+## 架构与研究判断
+
+采用共同执行stem、四种内核家族、七个功能谱系与动态实例数量。stem统一身份、参数/状态ABI、消息、预算、因果读集和恢复；语义小头、时序状态、持久记忆、确定性服务保留各自计算语义。PERC/MEM/PRED/CTRL/VERIFY/ACT/LEARN是职责，不要求七个大模型或七个进程。
+
+保留owner、journal、readback和App Server，针对异构状态、实际消费及下一代采用改造。[CELL_STEM_AND_LOCALITY_ZH.md](CELL_STEM_AND_LOCALITY_ZH.md)给出局部传播和动态图因果依赖的条件。
+
+## 已完成与正在完成的实际范围
+
+| 入口 | 实际证据 | 接续范围 |
+|---|---|---|
+| [composite_readset_v1](composite_readset_v1/)、[composite_currentness_v1](composite_currentness_v1/) | 原Sparse/MEM提交、完整读集与评分当前性、native与冷恢复 | 连续CJ04两次取消，只有原Neuron5通过，Worker/full/native未完成 |
+| [moment_horizon_hia_consumer_v1](moment_horizon_hia_consumer_v1/) | 53 f0、40 VM与公开lease边界 | 默认生产部署另验 |
+| [cj05_split_install_v3](cj05_split_install_v3/) | 10→5+5安装，13定向、386全套 | 定向为子集；默认采用和结构收益未完成 |
+| [r1_parameter_reader_v5](r1_parameter_reader_v5/) | CURRENT三manifest、完整head、原owner核对；386/310两片全套 | 两代真实学习与未来E |
+| [learn_a1_reader555b_v1](learn_a1_reader555b_v1/) | 106 native、52 Reader；1,285成员原件 | 人工bias改善label1、恶化label0，不是正式学习收益 |
+| [learn_a2_history_v6_v8](learn_a2_history_v6_v8/) | V6编译/V7期限/V8运行时原失败与未知上界完整保留 | V9实际30案例/133 Reader通过，限定fix/fmt正在收尾 |
+| [learn_baselines_v2](learn_baselines_v2/)、[learn_cost_ledger_v1](learn_cost_ledger_v1/)、[learn_chain_ledger_v1](learn_chain_ledger_v1/) | 基线34、成本31、采用链38各自通过 | A4全流程有限资格与56单元协调 |
+| [learn_har_official_preparation_v2](learn_har_official_preparation_v2/) | 官方ZIP61,005,872B，原curator一次成功，1,243去重窗口 | 原ZIP及21文件保留ROG，0模型评价 |
+| [learn_r1_design_v1/theory_addendum_v1](learn_r1_design_v1/theory_addendum_v1/) | 强凸目标、BVLS、浮点/定点误差、精确梯度差距界 | 数学界尚未伪报为正式HAR测量 |
+| [windows_writer_handle_v7](windows_writer_handle_v7/) | 47定向、另792全套/3跳过，10 test-only文件 | 原OS33与观察器失败保留 |
+| [v8_default_sandbox_v1](v8_default_sandbox_v1/)、[v8_smoke_feature_v1](v8_smoke_feature_v1/) | 默认sandbox与显式feature选择；release/sandbox各6项原测试+fix/fmt | 不等于原生V8/Bazel源构建通过 |
+| [ci_v8_d4_originals_v1](ci_v8_d4_originals_v1/) | d4八项BuildBuddy capability UNAVAILABLE/exit37完整原日志 | ae新head CI独立记录 |
+
+A2 V9只修研究driver的Tokio MultiThread配置，1 worker/1 blocking thread；原30案例完成133 Reader、207 Cell帧/207 witness帧，19项拒绝均0模型开始。原编译392.507515240秒，资格45.850388337秒，官方数据/训练/native均0。旧失败不被新通过覆盖。
+
+A4已有实际Reader/native输出→不可变head→固定完整轨迹的静态绑定；七臂协调与有限资格尚未完成。实测h cgroup包含supervisor+controller，正在绑定原job身份并计整个cgroup成本；projection异常须保留原reservation和热/冷阻断，最终收尾亦须计量。
+
+## 正式学习与RSI出口
+
+七方法×八seed×两代，固定49参数head中的24个Q/K，更新25个VL/bias。T1/T2/G2/V1/V2/E为256/256/256/135/151/445；G2重用训练窗口，1,243去重窗口仍有受试者相关性。normalizer仅用T1。E已由curator准备，未被学习器评价。
+
+每代一个候选，严格Brier改善及BA约束决定采用；下一代读取实际采用的完整参数。56单元共112个代际闭合后唯一释放E，实际评价初始和两代采用物。未知调用保持区间；1200秒活动预算覆盖两代及终评，含输入、checker、失败和留存，共享科学成本固定按1/56分摊，工程准备另列。
+
+同信息实验中早期优势反转、复杂belief未普遍改善控制、高折扣仍未决、离散trace存在盲点等原结果均保留。RSI要额外比较系统实际产生的改进器I_g，在相同target/数据/完整预算下能否超过冻结I0、标准再训练与强archive/search。本次外部审计补丁不登记为Hepta自主RSI。
