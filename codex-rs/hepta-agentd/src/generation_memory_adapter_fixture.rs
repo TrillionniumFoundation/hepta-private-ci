@@ -23,6 +23,8 @@ pub(super) fn digest(value: &str) -> Digest32 {
 
 pub(super) struct Materials {
     pub(super) selection_calls: AtomicUsize,
+    pub(super) attempt_calls: AtomicUsize,
+    pub(super) refuse_attempt: AtomicBool,
     pub(super) content_calls: AtomicUsize,
     pub(super) refuse_selection: AtomicBool,
     pub(super) changed_verifier: AtomicBool,
@@ -33,6 +35,8 @@ impl Materials {
     pub(super) fn new() -> Arc<Self> {
         Arc::new(Self {
             selection_calls: AtomicUsize::new(0),
+            attempt_calls: AtomicUsize::new(0),
+            refuse_attempt: AtomicBool::new(false),
             content_calls: AtomicUsize::new(0),
             refuse_selection: AtomicBool::new(false),
             changed_verifier: AtomicBool::new(false),
@@ -62,6 +66,20 @@ impl ContextAdmissionVerifierV2 for Materials {
 }
 
 impl AgentdGenerationMemoryMaterialOwnerV1 for Materials {
+    fn for_physical_attempt(
+        self: Arc<Self>,
+        _attempt: &codex_hepta_types::StableId,
+        _configuration: &HostedModelConfigurationObservationV1,
+        _selection: &GenerationTokenizerSelectionV1,
+        _profile: &ContextModelProfileV2,
+    ) -> Result<Arc<Self>, AgentdError> {
+        self.attempt_calls.fetch_add(1, Ordering::SeqCst);
+        if self.refuse_attempt.load(Ordering::SeqCst) {
+            return Err(invalid("qualification attempt factory refused"));
+        }
+        Ok(self)
+    }
+
     fn require_current_generation_selection(
         &self,
         configuration: &HostedModelConfigurationObservationV1,

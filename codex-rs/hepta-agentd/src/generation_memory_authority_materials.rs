@@ -274,6 +274,227 @@ impl<P: AgentdAuthorityMemoryPolicyV1> AgentdAuthorityGenerationMaterialsV1<P> {
     }
 }
 
+impl<P: AgentdAuthorityMemoryPolicyV1> AgentdGenerationMemoryMaterialOwnerV1
+    for AgentdAuthorityGenerationMaterialsV1<P>
+{
+    fn for_physical_attempt(
+        self: Arc<Self>,
+        attempt: &StableId,
+        configuration: &HostedModelConfigurationObservationV1,
+        selection: &GenerationTokenizerSelectionV1,
+        profile: &ContextModelProfileV2,
+    ) -> Result<Arc<Self>, AgentdError> {
+        if self.attempt.is_some() {
+            return Err(invalid(
+                "a prepared material owner cannot adopt another attempt",
+            ));
+        }
+        self.require_current_generation_selection(configuration, selection, profile)?;
+        {
+            let mut claims = self.attempts.lock().map_err(invalid)?;
+            if claims.len() >= usize::from(self.attempt_capacity)
+                || claims.keys().any(|(previous, _, _)| previous == attempt)
+            {
+                return Err(invalid(
+                    "actual attempt already claimed or original capacity exhausted",
+                ));
+            }
+            claims.insert(
+                (
+                    attempt.clone(),
+                    self.publication.to_string(),
+                    configuration.incarnation(),
+                ),
+                configuration.clone(),
+            );
+        }
+        let issuer = self
+            .issuer
+            .upgrade()
+            .ok_or_else(|| invalid("original authority writer retired"))?;
+        let prepared = Self {
+            source: self.source.clone(),
+            issuer: self.issuer.clone(),
+            policy: Arc::clone(&self.policy),
+            epoch: self.epoch,
+            scope: self.scope,
+            domain: self.domain,
+            publication: self.publication,
+            attempt_capacity: self.attempt_capacity,
+            attempts: Arc::clone(&self.attempts),
+            attempt: Some((
+                attempt.clone(),
+                configuration.clone(),
+                selection.clone(),
+                profile.clone(),
+            )),
+            reader: AgentdAuthorityAdmissionReaderV1::for_source(
+                issuer.verifier(),
+                self.epoch,
+                &self.source,
+                self.scope,
+                self.domain,
+            )?,
+            started: AtomicBool::new(false),
+            issued: AtomicBool::new(false),
+            plan: OnceLock::new(),
+        };
+        if prepared.verifier_digest() != self.verifier_digest() {
+            return Err(invalid(
+                "original authority identity changed during preparation",
+            ));
+        }
+        prepared.require_current_generation_selection(configuration, selection, profile)?;
+        Ok(Arc::new(prepared))
+    }
+
+    fn require_current_generation_selection(
+        &self,
+        configuration: &HostedModelConfigurationObservationV1,
+        selection: &GenerationTokenizerSelectionV1,
+        profile: &ContextModelProfileV2,
+    ) -> Result<(), AgentdError> {
+        configuration.revalidate().map_err(configuration_error)?;
+        self.require_source()?;
+        if self.issuer.upgrade().is_none() {
+            return Err(invalid("original authority writer retired"));
+        }
+        if let Some((_, original, selected, original_profile)) = &self.attempt {
+            original
+                .require_same_observation(configuration)
+                .map_err(configuration_error)?;
+            if selected.provider_id != selection.provider_id
+                || selected.model != selection.model
+                || selected.revision != selection.revision
+                || selected.manifest_sha256 != selection.manifest_sha256
+                || selected.counting_profile_sha256 != selection.counting_profile_sha256
+                || original_profile != profile
+            {
+                return Err(invalid("prepared material selection or profile changed"));
+            }
+        }
+        self.policy
+            .require_current_generation_selection(configuration, selection, profile)?;
+        configuration.revalidate().map_err(configuration_error)?;
+        self.require_source()?;
+        Ok(())
+    }
+
+    fn issue_for_physical_attempt(
+        &self,
+        memory: &AgentdOwnedMemoryCandidatesV1,
+        predictions: &AgentdMemoryRankPredictionsV1,
+        request: &EphemeralModelInputContext<'_>,
+        identity: &ExactTokenizerIdentityV2,
+    ) -> Result<(), AgentdError> {
+        self.require_attempt(request)?;
+        if self.started.swap(true, Ordering::AcqRel) {
+            return Err(invalid(
+                "this actual attempt already consumed its issuer slot",
+            ));
+        }
+        if predictions.original_observation() != memory.observation() {
+            return Err(invalid(
+                "rank predictions name another original Memory read",
+            ));
+        }
+        let plan = self.policy.unissued_materials(
+            memory,
+            predictions,
+            request,
+            identity,
+            self.verifier_digest(),
+        )?;
+        self.validate_plan(&plan, memory, request, identity)?;
+        let id = Digest32::of_bytes(request.attempt_id.as_bytes());
+        let initial = StableId::new(format!("memory-admission-initial:{id}")).map_err(invalid)?;
+        let successor =
+            StableId::new(format!("memory-admission-successor:{id}")).map_err(invalid)?;
+        self.plan
+            .set(plan)
+            .map_err(|_| invalid("another caller retained the material plan"))?;
+        let plan = self.current_plan()?;
+        let issuer = self
+            .issuer
+            .upgrade()
+            .ok_or_else(|| invalid("original authority writer retired"))?;
+        let principal = self.source.require_admission_memory(memory)?;
+        // A failed or partial phase stays consumed. No callback retries a write,
+        // replaces an existing lease or rolls back another owner's transition.
+        for row in &plan.admissions {
+            self.require_attempt(request)?;
+            self.current_plan()?;
+            issue_context_admission_record_v1(
+                &issuer,
+                principal.to_string(),
+                self.epoch,
+                &row.admission,
+            )?;
+            self.require_attempt(request)?;
+            self.current_plan()?;
+        }
+        self.reader.bind_memory(
+            memory,
+            plan.admissions
+                .iter()
+                .map(|row| row.admission.clone())
+                .collect(),
+            initial,
+            successor,
+        )?;
+        self.reader.initial_snapshot()?;
+        self.require_attempt(request)?;
+        self.current_plan()?;
+        self.issued.store(true, Ordering::Release);
+        Ok(())
+    }
+
+    fn compilation_materials(
+        &self,
+        memory: &AgentdOwnedMemoryCandidatesV1,
+        predictions: &AgentdMemoryRankPredictionsV1,
+        request: &EphemeralModelInputContext<'_>,
+        identity: &ExactTokenizerIdentityV2,
+    ) -> Result<AgentdMemoryPhysicalMaterialsV1, AgentdError> {
+        self.require_issued()?;
+        if predictions.original_observation() != memory.observation() {
+            return Err(invalid(
+                "rank predictions name another original Memory read",
+            ));
+        }
+        let plan = self.current_plan()?;
+        self.validate_plan(plan, memory, request, identity)?;
+        let snapshot =
+            verify_admission_snapshot_v2(self.reader.initial_snapshot()?, self).map_err(invalid)?;
+        let result = AgentdMemoryPhysicalMaterialsV1 {
+            request: plan.request.clone(),
+            admissions: plan
+                .admissions
+                .iter()
+                .map(|row| AgentdMemoryContextAdmissionV1 {
+                    admission: row.admission.clone(),
+                    expected_value: row.expected_value,
+                })
+                .collect(),
+            snapshot,
+            provider_tokenizer_identity: identity.clone(),
+        };
+        self.require_attempt(request)?;
+        self.require_issued()?;
+        Ok(result)
+    }
+
+    fn current_admission_successor(
+        &self,
+        predecessor: &VerifiedAdmissionSnapshotV2,
+    ) -> Result<ContextAdmissionSnapshotV2, AgentdError> {
+        self.require_issued()?;
+        let successor = self.reader.current_successor(predecessor)?;
+        self.require_issued()?;
+        Ok(successor)
+    }
+}
+
 impl<P: AgentdAuthorityMemoryPolicyV1> ContextAdmissionVerifierV2
     for AgentdAuthorityGenerationMaterialsV1<P>
 {

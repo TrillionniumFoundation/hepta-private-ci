@@ -238,3 +238,34 @@ async fn generation_preparation_rechecks_real_configuration_after_material_owner
         0
     );
 }
+
+#[tokio::test]
+async fn generation_preparation_requires_actual_attempt_material_factory_before_worker() {
+    let directory = tempfile::tempdir().expect("private paths");
+    let materials = Materials::new();
+    materials.refuse_attempt.store(true, Ordering::SeqCst);
+    let template = adapter(directory.path(), Arc::clone(&materials));
+    let host = Host::new();
+    let error = template
+        .prepare_for_physical_attempt(
+            &host.input("actual-attempt"),
+            Instant::now() + Duration::from_secs(5),
+            Arc::new(AtomicBool::new(false)),
+        )
+        .await
+        .err()
+        .expect("the material factory refused before the absent worker was touched");
+    assert!(
+        error
+            .detail()
+            .contains("qualification attempt factory refused")
+    );
+    assert_eq!(materials.attempt_calls.load(Ordering::SeqCst), 1);
+    assert_eq!(materials.content_calls.load(Ordering::SeqCst), 0);
+    assert_eq!(
+        std::fs::read_dir(directory.path())
+            .expect("private paths")
+            .count(),
+        0
+    );
+}
