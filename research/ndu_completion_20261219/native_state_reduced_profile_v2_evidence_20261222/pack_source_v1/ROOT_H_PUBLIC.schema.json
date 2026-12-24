@@ -1,0 +1,62 @@
+{
+  "schema": "ndu.native.state-v2.public-terminals.schema.v1",
+  "document_exact_keys": [
+    "schema",
+    "phases"
+  ],
+  "document_schema": "ndu.native.state-v2.public-terminals.v1",
+  "phases": [
+    "prepare_owned",
+    "build_state_id",
+    "seal_state_id",
+    "readback_state_id"
+  ],
+  "row_required_keys": [
+    "job_id",
+    "request_digest",
+    "idempotency_key",
+    "phase",
+    "state",
+    "exit_code",
+    "output_complete",
+    "output_durable",
+    "terminal_publication_confirmed",
+    "stdout_eof",
+    "stderr_eof",
+    "stdout_bytes",
+    "stderr_bytes",
+    "result"
+  ],
+  "row_optional_keys": [
+    "stdout_sha256",
+    "stderr_sha256"
+  ],
+  "row_constraints": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "result": "exact corresponding PACK_PLAN.phase_results row",
+    "idempotency_key": "exact corresponding PACK_PLAN.phase_keys value",
+    "request_digest": "64 lowercase hex",
+    "stream_bytes": "nonnegative integers",
+    "optional_stream_sha256": "64 lowercase hex"
+  },
+  "anchors": {
+    "prepare_owned": "readback_state_id/RESERVATION.json.authorization.owned_prepare",
+    "build_state_id": "COMPILE_RECEIPT_state_id.json.actual_outer_h",
+    "seal_state_id": "readback_state_id/RESERVATION.json.authorization.seal_h",
+    "readback_state_id": "root actual authoritative H result; not reconstructed from saved success flag"
+  },
+  "excluded_fields": [
+    "raw request env",
+    "nonce",
+    "session",
+    "credentials",
+    "private profile content"
+  ],
+  "binding_process": "Root writes ROOT_H_PUBLIC.json create-only, obtains actual bytes/SHA and fills EXECUTION_BINDING.template.json as EXECUTION_BINDING.json. Source manifest SHA is the actual published SOURCE_MANIFEST.json hash."
+}
