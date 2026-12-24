@@ -1,0 +1,74 @@
+--- revision_02/source_v1/fresh_admission.py
++++ revision_03/source_v1/fresh_admission.py
+@@ -9,8 +9,8 @@
+ from fresh_evidence import measured, proofs
+ from byte_inputs import write_json
+ 
+-PREFIX = "ndu-real-model-snapshot-admission-282018167c22-v2/"
+-SLOT = "ndu_real_model_copy_v2"
++PREFIX = "ndu-real-model-snapshot-admission-282018167c22-v3/"
++SLOT = "ndu_real_model_copy_v3"
+ 
+ 
+ def prepare(service, pair, retained, deps, output, deadline):
+--- revision_02/source_v1/snapshot_inputs.py
++++ revision_03/source_v1/snapshot_inputs.py
+@@ -7,7 +7,7 @@
+ import sys
+ import time
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-hia-real-model-snapshot-source-282018167c22-v1/revision_02")
++ROOT = Path("/home/qian-qi/.cache/ndu-hia-real-model-snapshot-source-282018167c22-v1/revision_03")
+ OUTPUT = ROOT / "run_v1"
+ OLD = Path("/home/qian-qi/.cache/ndu-hia-repaired-word-isolated-workflow-282018167c22-v1")
+ REPAIR = Path("/home/qian-qi/.cache/ndu-hia-evaluate-abi-output-repair-282018167c22-v3")
+--- revision_02/source_v1/snapshot_worker.py
++++ revision_03/source_v1/snapshot_worker.py
+@@ -9,11 +9,11 @@
+ import sys
+ import traceback
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-hia-real-model-snapshot-source-282018167c22-v1/revision_02")
++ROOT = Path("/home/qian-qi/.cache/ndu-hia-real-model-snapshot-source-282018167c22-v1/revision_03")
+ OUT = ROOT / "run_v1/transaction"
+-STAGE = "ndu-real-model-snapshot-stage-282018167c22-v2"
+-COMMIT = "ndu-real-model-snapshot-commit-282018167c22-v2"
+-RESTORE = "ndu-real-model-snapshot-restore-282018167c22-v2"
++STAGE = "ndu-real-model-snapshot-stage-282018167c22-v3"
++COMMIT = "ndu-real-model-snapshot-commit-282018167c22-v3"
++RESTORE = "ndu-real-model-snapshot-restore-282018167c22-v3"
+ 
+ 
+ def error_value(error):
+--- revision_02/source_v1/run_model_copy.py
++++ revision_03/source_v1/run_model_copy.py
+@@ -9,7 +9,7 @@
+ import sys
+ import traceback
+ 
+-ROOT = Path("/home/qian-qi/.cache/ndu-hia-real-model-snapshot-source-282018167c22-v1/revision_02")
++ROOT = Path("/home/qian-qi/.cache/ndu-hia-real-model-snapshot-source-282018167c22-v1/revision_03")
+ OUT = ROOT / "run_v1"
+ DISK_LIMIT = 64 * 1024 ** 2
+ 
+@@ -145,10 +145,17 @@
+             print(json.dumps({"passed": False, "first_error": first}), flush=True)
+             return 1
+     clock(DEADLINE)
+-    final_bytes = sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file())
+-    need(final_bytes <= DISK_LIMIT, "final_output_byte_bound")
++    final_count = final_bytes = 0
++    for path in OUT.rglob("*"):
++        clock(DEADLINE)
++        if path.is_file():
++            final_count += 1
++            final_bytes += path.stat().st_size
++    need(final_count <= 2048 and final_bytes <= DISK_LIMIT,
++         f"final_output_bounds:files={final_count},bytes={final_bytes}")
+     print(json.dumps({"passed": True, "native_word_calls": 128, "total_native_calls": 130, "model_calls": 0,
+-          "restored_roles": 21, "output_bytes_including_final_metadata": final_bytes,
++          "restored_roles": 21, "final_count": final_count,
++          "output_bytes_including_final_metadata": final_bytes,
+           "elapsed_ns_through_result": time.monotonic_ns() - STARTED}), flush=True)
+     clock(DEADLINE)
+     return 0
