@@ -10,11 +10,18 @@
 
 当前关键经验问题已经具体化：[原MLP推进明显压缩context分离尺度](../ndu_natural_proposal_20261223/head_geometry/HEAD_GEOMETRY_ZH.md)，[常量灰图/静音具有很高的现有SSE质量分数](../ndu_natural_proposal_20261223/zero_raw_baseline/RESULTS_ZH.md)，[固定文字评价的正确配对优势较小](../ndu_heldout_eval_audit_20261223/RESULTS_ZH.md)。后续训练应同时验证输入内容对应、各模态相对基线改进、联合效用和实际成本；完整状态或更低内部loss单独成立均不足以代替这些任务证据。
 
-最新一次[持续状态联合更新](../ndu_stateful_saved_audit_20261223/results/RESULTS_ZH.md)已实际完成：18块、825,228坐标的保存梯度对照和单步参数词核验通过；连续代理平均条件CE提高0.000948740800，实际count16/codec平均条件CE下降0.005197287442。完整F64状态修复与正确求导已经进入真实模型，但它们尚未消除代理/整数化/实际反馈的差异。对应的[转移条件](../ndu_soft_actual_transfer_20261223/SOFT_ACTUAL_TRANSFER_ZH.md)明确给出何种误差界足以传递增益；本次没有声称满足该充分条件。
+最初固定1/8的[持续状态联合更新](../ndu_stateful_saved_audit_20261223/results/RESULTS_ZH.md)已实际完成：18块、825,228坐标的保存梯度对照和单步参数词核验通过；连续代理平均条件CE提高0.000948740800，实际count16/codec平均条件CE下降0.005197287442。完整F64状态修复与正确求导已经进入真实模型，但它们尚未消除代理/整数化/实际反馈的差异。对应的[转移条件](../ndu_soft_actual_transfer_20261223/SOFT_ACTUAL_TRANSFER_ZH.md)明确给出何种误差界足以传递增益；本次没有声称满足该充分条件。
 
 [后续保存路径归因](../ndu_stateful_law_reweight_20261223/results/RESULTS_ZH.md)已完成：M16下概率贡献+0.007037711294、输出内容/反馈贡献−0.012234998735；连续同下限法则与M256仍下降约0.0119。该描述性分解未重新forward跨检查点NN actor，不是参数因果识别；它明确排除了“采样精确化本身就修复此次输出退化”的推断。
 
-[精确整数桥](../ndu_exact_policy_bridge_20261223/results/RESULTS_ZH.md)首次12组合法输入/21项拒绝功能检查通过。其[推导](../ndu_randomized_count16_20261223/RANDOMIZED_COUNT16_ZH.md)给出同一floor中心的count16混合、最小16倍数分母及u32容量门；本次host检查未调用HIA。实际候选改进仍需固定真实评价合同及质量门。
+[精确整数桥](../ndu_exact_policy_bridge_20261223/results/RESULTS_ZH.md)首次12组合法输入/21项拒绝功能检查通过。其[推导](../ndu_randomized_count16_20261223/RANDOMIZED_COUNT16_ZH.md)给出同一floor中心的count16混合、最小16倍数分母及u32容量门；本次host检查未调用HIA。后续实际回溯已沿固定评价合同和四模态保护门完成，见下段。
+
+
+[原HIA ABI接线](../ndu_exact_policy_hia_adapter_20261223/results/RESULTS_ZH.md)随后已完成一次真实运行：11组精确法则的110个区间首尾全部匹配；原ELF与caller保持不变，两层实际exit0。该有限接线结果与前述host参考检查分开保留。
+
+[实际输出score梯度](../ndu_actual_score_gradient_20261223/ACTUAL_SCORE_GRADIENT_ZH.md)明确了直接训练实际字节回报的下一层接口：先声明执行中的随机输出核，固定实际事件历史后沿持续Hepta状态计算动作和输出log概率的VJP；逐输入处理风险归一化、参数相关成本与递归信用。确定性codec管线的代理梯度和该实际概率梯度分属不同合同。
+
+后续[三档实际回溯](../ndu_actual_backtrack_saved_audit_20261223/results/RESULTS_ZH.md)已全部完成并独立核验。沿同一原梯度的1/32因audio/video下降拒绝，1/128与1/512均通过，按预定顺序选择1/128：平均条件实际CE增加0.007453733804，G增加0.002385027836且四模态q均不降。三档各72节点仍同为(3,3,3,3,4)，因此这是固定训练输入上的真实目标改善，还没有建立随输入变化的动态模态分配或新输入泛化。
 
 ## 1. 结论：可以形成训练与推理的统一范式
 
