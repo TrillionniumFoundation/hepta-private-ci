@@ -19,12 +19,15 @@ class AVBoundaryMemory(nn.Module):
     next four overwrite with new, then all inputs except the disturbance are zero.
     """
 
+    _field_file = "roll_field.json"
+    _family = "raw"
+
     def __init__(self, root=None):
         super().__init__()
         root = Path(root) if root is not None else Path(__file__).resolve().parent
-        field = json.loads((root / "roll_field.json").read_text())
+        field = json.loads((root / self._field_file).read_text())
         stats = json.loads((root / "roll_view_stats.json").read_text())
-        if field["name"] != "raw" or stats["source"] != field["source"]:
+        if field["name"] != self._family or stats["source"] != field["source"]:
             raise ValueError("mismatched input transforms or weight family")
         w = torch.tensor(field["matrix"], dtype=torch.float64)
         if w.shape != (36, 32) or not torch.isfinite(w).all():
@@ -41,7 +44,10 @@ class AVBoundaryMemory(nn.Module):
             ):
                 raise ValueError("normalization")
             self.register_buffer(k + "_stats", t)
-            setattr(self, k + "_factor", float(info["scale"]))
+            scale = float(info["scale"])
+            if not 0 < scale < float("inf"):
+                raise ValueError("invalid feature scale")
+            setattr(self, k + "_factor", scale)
         eye = torch.eye(6, dtype=w.dtype)
         self.register_buffer("orders", eye[list_tensor()].reshape(-1, 36), persistent=False)
 
@@ -56,6 +62,9 @@ class AVBoundaryMemory(nn.Module):
             out.append((u * getattr(self, k + "_factor")).float().to(mu))
         return tuple(out)
 
+    def _keys(self, x):
+        return x
+
     def matrix(self, audio, motion):
         if (
             not audio.ndim == motion.ndim == 4
@@ -66,8 +75,8 @@ class AVBoundaryMemory(nn.Module):
             raise ValueError("pair shape")
         if not torch.isfinite(audio).all() or not torch.isfinite(motion).all():
             raise ValueError("nonfinite features")
-        a = audio.to(self.weight)
-        v = motion.to(self.weight)
+        a = self._keys(audio.to(self.weight))
+        v = self._keys(motion.to(self.weight))
         a, v = a - a.mean(1, keepdim=True), v - v.mean(1, keepdim=True)
         s = ((a @ self.weight).flatten(2) @ v.flatten(2).transpose(1, 2)) / 8
         if not torch.isfinite(s).all():

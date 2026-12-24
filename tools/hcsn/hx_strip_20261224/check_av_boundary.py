@@ -30,13 +30,11 @@ def archived():
         x = r["rows"][dtype]
         assert x["digest"] == expected and x["changed"] == [0, 0]
         for i, power in enumerate(("1", "64")):
-            assert x["correct"][i] == [
-                sum(direct[power][d]["strong_4096"]) for d in sw.DIRECTIONS
-            ]
+            assert x["correct"][i] == [sum(direct[power][d]["strong_4096"]) for d in sw.DIRECTIONS]
 
 
-def synthetic():
-    net = AVBoundaryMemory()
+def synthetic(model=AVBoundaryMemory):
+    net = model()
     r = torch.Generator().manual_seed(882916)
 
     def x(*s):

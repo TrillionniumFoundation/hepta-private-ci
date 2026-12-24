@@ -453,3 +453,15 @@ for i in {0..4} fixed; do python "$src/roll_residual.py" "$i"; done
 python "$src/check_roll_channel.py"
 )
 ```
+
+完成等宽试验并生成统计量后，从训练组一次写出双极性权重，再用解码特征重放。发布权重由模块直接加载，`cmp` 验证新旧文件的字节一致性。
+
+```bash
+(
+cd "$out"
+python "$src/write_bipolar.py"
+cmp "$src/roll_bipolar.json" roll_bipolar.json
+python "$src/check_av_bipolar.py" --data --save av_bipolar.json
+cmp "$src/av_bipolar.json" av_bipolar.json
+)
+```
