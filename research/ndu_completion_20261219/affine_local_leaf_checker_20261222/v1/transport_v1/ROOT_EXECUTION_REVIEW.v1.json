@@ -1,0 +1,75 @@
+{
+  "schema": "ndu.affine-local-leaf.root-execution-review.v1",
+  "source_commit": "cf1c39e2cbdb6758dbb742acd1e1a30010bfe67f",
+  "source_root": "/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02",
+  "root_full_source_review": {
+    "files": 19,
+    "total_bytes": 107857,
+    "all_full_read_and_sha_verified": true,
+    "old_four_core_modules_exactly_equal": true,
+    "two_modified_core_modules_exact_minimal_patch_verified": true,
+    "finite_entry_full_semantic_reviewed": true,
+    "explicit_loader_text_immutability_and_separation_unproved": true,
+    "actual_Z3_selection_pending": true,
+    "new_imports_or_SMT_by_root": 0,
+    "qualification_required_before_acceptance": true
+  },
+  "selected_runtime": {
+    "hepta_root": "/home/qian-qi/.cache/ndu-hia-fixed-compiler-d3-checkout-282018167c22-v1/checkout",
+    "z3_site": "/home/qian-qi/.cache/ndu-hia-z3-fixed-wheel-materialization-282018167c22-v3/run_v1/site",
+    "solver_identity": {
+      "name": "Z3",
+      "version": "4.15.4",
+      "binding_sha256": "47a3218e5e032a0d5b3ea0fdd581a721d1cb64f2ab7b7320549a8e2f41c86f61",
+      "library_sha256": "56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3"
+    }
+  },
+  "runtime_selection_sha256": "4c62041db0331dc95e9f100be8aaf7327b5ef8159ca6aa9fb3ca7886dc1c7c63",
+  "existing_dependency_probe": {
+    "path": "/home/qian-qi/.cache/ndu-hia-repaired-word-isolated-workflow-282018167c22-v1/dependency_probe_v1/RESULT.json",
+    "bytes": 10830,
+    "sha256": "7a0c57a78581146d4a8d1bfd9a014c99866a94103e83628b0355de7b50094ca5",
+    "H_id": "1a2a6d2e013-d253-19245",
+    "distribution_version": "4.15.4.0",
+    "solver_native_version_observed_in_that_probe": false,
+    "solver_calls_in_that_probe": 0
+  },
+  "current_python": {
+    "path": "/usr/bin/python3.14",
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "selected_native_solver_version_is_expected_not_preasserted_actual": true,
+  "qualified_cases_required": 18,
+  "actual_SMT_queries_required": 15,
+  "required_output_files": 33,
+  "only_actual_image_consumed": true,
+  "no_compiler_or_native_or_model_calls": true,
+  "whole_affine_or_hardware_proved": false,
+  "selection_transport_note": "Create-only file in existing revision root; same selection schema/SHA pin; template placeholder path was not an execution authority.",
+  "one_dispatch_only": true,
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3.14",
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02/source/qualify_affine_leaves.py",
+      "--freeze-sha256",
+      "3bc6df6fcc74411da9d3509c0b18ffec9eb2232f72156c8eeef7c3a46f9e37fd",
+      "--selection",
+      "/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02/RUNTIME_SELECTION.root.v1.json",
+      "--selection-sha256",
+      "4c62041db0331dc95e9f100be8aaf7327b5ef8159ca6aa9fb3ca7886dc1c7c63"
+    ],
+    "cwd": "/home/qian-qi/.cache/ndu-affine-local-leaf-checker-source-282018167c22-v1/revision_02",
+    "env": {
+      "GIT_TERMINAL_PROMPT": "0"
+    },
+    "idempotency_key": "ndu-affine-local-leaf-qualification-282018167c22-v1",
+    "timeout_seconds": 180,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100
+  }
+}
