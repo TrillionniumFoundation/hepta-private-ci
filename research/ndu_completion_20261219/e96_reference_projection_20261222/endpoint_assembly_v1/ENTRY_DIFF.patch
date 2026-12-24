@@ -1,0 +1,272 @@
+--- published_parent/bootstrap.py
++++ endpoint_assembly_review_v1/bootstrap.py
+@@ -75,6 +75,9 @@
+     need(p["schema"] == "hepta.root-law-bias.publication.v1" and p["commit"] == publication
+          and len(publication) == 40 and all(c in "0123456789abcdef" for c in publication)
+          and p["files"] == actual and p["source_freeze_sha256"] == freeze_sha
+-         and p["all_content_and_blob_equal"] is True and p["actual_ref"]["exit_code"] == 0
+-         and p["actual_ref"]["observed_commit"] == publication, "actual_source_publication")
++         and p["all_content_and_blob_equal"] is True
++         and p["actual_ref"]["provider"] == "github_connector"
++         and p["actual_ref"]["observed_commit"] == publication
++         and p["actual_ref"]["verified_ref_update_succeeded"] is True
++         and p["actual_ref"]["normal_ref_full_content_and_blob_equal"] is True, "actual_source_publication")
+     return f, dict(files=actual, publication=publication, receipt=identity(receipt))
+--- published_parent/contract.py
++++ endpoint_assembly_review_v1/contract.py
+@@ -3,15 +3,16 @@
+ from pathlib import Path
+ from bootstrap import need
+ 
+-ENTRY={"science":"backtrack_prototype"}
++ENTRY={"science":"e96_backtrack_prototype"}
++MIXED_ADMISSION=json.loads("{\"schema\":\"hepta.e96.endpoint.admission-plan.v1\",\"saved_documents\":104,\"saved_document_bytes\":6116642,\"full_input_passes\":2,\"expected_IO_calls\":210,\"IO_call_cap\":256,\"IO_byte_cap\":33554432,\"document_cap\":1048576,\"original_proof_instances\":30,\"original_proof_fraction_checks_per_instance\":20000,\"mixed_word_verifier_calls\":24,\"mixed_fraction_checks_per_call\":50000,\"mixed_registered_operations_per_call\":200000,\"mixed_returned_bit_cap\":32768,\"new_slot_formations\":0,\"new_NPZ_reads\":0,\"new_model_calls\":0,\"new_AD_calls\":0,\"new_LP_calls\":0,\"original_sparse_constructor_and_checker_reexecuted\":false,\"original_24_and_mixed_24_all_qualified_required\":true}")
+ 
+ 
+ def plans(root):
+     science=json.loads((root/"WORK_PLAN.proposed.json").read_bytes())
+-    need(science["schema"]=="hepta.root-law-bias.finite-backtrack-work.v1"
++    need(science["schema"]=="hepta.e96.finite-backtrack-work.v1"
+          and science["seeds"]==[7103,8207,9301] and science["inputs_per_seed"]==512
+          and science["steps_k"]==list(range(8)) and science["maximum_complete_trials"]==24
+-         and science["profile"]=="normalized_four_reference_maxmin_strict"
++         and science["profile"]=="saved_strict64_plus_exact_sparse32"
+          and science["old_cost_increasing_reference_mixing"] is False
+          and science["observed"] is None and len(science["acceptance_per_seed"])==5
+          and science["skip_after_first_accept"]=="not_run_after_first_accept"
+@@ -19,8 +20,15 @@
+              "mean_pixel_error_nonincrease","mean_path_MAC_nonincrease"],full_rows_before_gate=512,
+              skipped_CE_value=None,skipped_CE_status="not_evaluated",physical_baseline_cache=True,
+              staged_payload_bytes_per_trial=13107200)
+-         and science["historical_comparison"]==dict(trials=16,rows=8192,whole_input_reads=612,
+-             read_bytes_cap=4294967296,old_models_replayed=0,new_parent_exp_log=0),
++         and science["historical_comparison"]==dict(applicable=False,
++             reason="New two-block candidates are not the original16 staged candidates.",historical_model_trace_reads=0)
++         and science["fixed_mixed_words"]==dict(radius="1/16",new_block_radius="1/16",
++             new_bias_width=32,old_bias_width=64,
++             actual_candidate_stage="ddc5e121e7fc4487d1df76fde71e33c29566f29b",
++             all24_qualified=True,USPS_used_for_selection=False)
++         and science["direction_admission"]==MIXED_ADMISSION
++         and science["upstream_reverse_API_calls"]==9216
++         and science["upstream_reverse_stages"]==dict(original_64_reference=4608,E96_reference=4608),
+          "fixed_hard_MAC_S3_plan")
+     need(science["baseline_forward_reuse"]==dict(maximum_origin_seeds=3,rows_per_origin=512,
+          new_candidate_rows_per_trial=512,maximum_hit_trials=21,first_complete_origin_only=True,
+--- published_parent/gate.py
++++ endpoint_assembly_review_v1/gate.py
+@@ -18,7 +18,10 @@
+     "candidate_gate", "bounded_npz", "hard_mac_actual", "margin_certificate",
+     "strict_slots", "strict_contract", "strict_admission_io",
+     "staged_metrics", "staged_root", "staged_decision", "staged_work",
+-    "baseline_state", "baseline_blocks", "baseline_io", "baseline_reuse")
++    "baseline_state", "baseline_blocks", "baseline_io", "baseline_reuse",
++    "e96_pair_slot", "e96_sparse_budget", "e96_qual_owner_io", "e96_endpoint_inputs",
++    "e96_search", "e96_work", "e96_backtrack_prototype", "e96_bias_edit",
++    "e96_backtrack_runtime", "e96_staged_decision")
+ REFERENCES = ("model", "positive_midpoint", "interval_math")
+ 
+ 
+@@ -31,6 +34,13 @@
+             need(Path(sys.modules[name].__file__).resolve(strict=True) == directory / (name + ".py"),
+                  "fixed_module_location:" + name)
+             observed[name] = str(directory / (name + ".py"))
++    for name in ("e96_saved_roles", "e96_saved_reference", "e96_saved_rows", "e96_saved_control",
++                 "e96_saved_registry", "e96_backtrack_saved", "e96_saved_outputs", "e96_prerequisites"):
++        if name in sys.modules:
++            expected = root / "execution" / (name + ".py")
++            need(Path(sys.modules[name].__file__).resolve(strict=True) == expected,
++                 "fixed_parent_module_location:" + name)
++            observed[name] = str(expected)
+     if complete:
+         need(ENTRY[phase] in observed and all(n in observed for n in
+              ("forward_ledger", "pinned_inputs", "model", "proposal_core", "reference_graph")),
+@@ -56,7 +66,7 @@
+              "fixed_strict_contract_module")
+     index=json.loads((root/"fixed_directions/INDEX.json").read_bytes())
+     strict.index_check(index)
+-    need(f["plan"]["science"]["direction_admission"]==strict.ADMISSION_PLAN,
++    need(f["plan"]["science"]["legacy_direction_admission"]==strict.ADMISSION_PLAN,
+          "exact_separate_direction_read_and_fraction_caps")
+     directions={}
+     for name,pin in index["files"].items():
+@@ -66,39 +76,21 @@
+     receipt=json.loads((root/"fixed_directions/PUBLICATION.json").read_bytes())
+     parent=json.loads((root/"fixed_directions/PARENT_RESULT.json").read_bytes())
+     strict.publication_check(receipt,parent,index)
+-    review=json.loads((root/"S3_REVIEW_SOURCE.json").read_bytes())
+-    qualification=json.loads((root/"qualification/STRICT_ENDPOINT_BOUNDARY_RECEIPT.json").read_bytes())
+-    need(qualification["schema"]=="hepta.strict-margin.endpoint-boundary-receipt.v1"
+-         and qualification["passed"] is True and type(qualification["actual_H_exit_code"]) is int
+-         and qualification["actual_H_exit_code"]==0
+-         and all(qualification[k] is True for k in ("output_complete","output_durable",
+-             "terminal_publication_confirmed","stdout_eof","stderr_eof")),
+-         "actual_finite_S3_boundary_receipt")
+-    need(identity(root/"qualification/STRICT_ENDPOINT_BOUNDARY_RESULT.json")==qualification["result_identity"],
+-         "actual_S3_boundary_result_identity")
+-    qresult=json.loads((root/"qualification/STRICT_ENDPOINT_BOUNDARY_RESULT.json").read_bytes())
+-    boundary=json.loads((root/"BOUNDARY_PLAN.json").read_bytes())
+-    need(qresult["schema"]=="hepta.strict-margin.endpoint-boundary-result.v1"
+-         and qresult["passed"] is True and qresult["failure"] is None
+-         and len(qresult["cases"])==len({v["name"] for v in qresult["cases"]})==115
+-         and [v["name"] for v in qresult["cases"]]==boundary["case_names"]
+-         and qresult["legacy_case_names"]==boundary["case_names"][:70]
+-         and qresult["stage_case_names"]==boundary["case_names"][70:88]
+-         and qresult["cache_case_names"]==boundary["case_names"][88:]
+-         and all(v["expected_error"]==boundary["cache_expected_errors"].get(v["name"])
+-                 and (v["name"] not in boundary["cache_expected_errors"] or
+-                      v["rejection"]["message"]==v["expected_error"]) for v in qresult["cases"])
+-         and all(v["expected"]==("raises_ValueError" if v["name"] in boundary["raises_ValueError"]
+-                                else "predicate_true") for v in qresult["cases"])
+-         and all(v["passed"] is True for v in qresult["cases"])
+-         and all(qresult[k]==0 for k in ("model_calls","reverse_API_calls","LP_solves",
+-             "NPZ_decodes","original_inputs_read","real_endpoint_calls"))
+-         and qresult["source_files"]==qualification["source_files"]
+-         and qresult["source_manifest_sha256"]==qualification["source_manifest_sha256"]
+-            ==identity(root/"S3_REVIEW_SOURCE.json")["sha256"],"complete_finite_S3_boundary_result")
+-    bound={name:{k:pin[k] for k in ("bytes","sha256")} for name,pin in review["files"].items()}
+-    need(qualification["source_files"]==bound
+-         and all(identity(root/name)==pin for name,pin in bound.items()),
+-         "S3_boundaries_bind_exact_current_changed_source")
++    policy=json.loads((root/"PREREQUISITE_POLICY.json").read_bytes())
++    request=json.loads((root/"ACTUAL_PREREQUISITES.json").read_bytes())
++    if "e96_prerequisites" not in sys.modules:
++        prerequisite=load("e96_prerequisites",root/"execution/e96_prerequisites.py")
++    else:
++        prerequisite=sys.modules["e96_prerequisites"]
++        need(Path(prerequisite.__file__).resolve(strict=True)==root/"execution/e96_prerequisites.py",
++             "fixed_prerequisite_module")
++    def read_json(path,pin):
++        before=identity(path)
++        need(before=={k:pin[k] for k in ("bytes","sha256")} and before["bytes"]<=1<<20,
++             "fixed_bounded_prerequisite_document")
++        with path.open("rb") as stream:raw=stream.read(before["bytes"]+1)
++        need(len(raw)==before["bytes"] and identity(path)==before,"same_complete_prerequisite_bytes")
++        return json.loads(raw),before
++    qualified=prerequisite.check(root,request,source["files"],read_json,policy)
+     return dict(source=source, runtime=runtime, extra=extra, previous=prior,
+-                directions=directions, phase=phase), bindings, f
++                directions=directions, qualified_components=qualified, phase=phase), bindings, f
+--- published_parent/prepare_identity.py
++++ endpoint_assembly_review_v1/prepare_identity.py
+@@ -9,7 +9,8 @@
+ import time
+ import traceback
+ 
+-BOOTSTRAP_SHA = "d720b2e635b16c253481bcb08beab6cf8459c1f82c107b6779e4d7d5531f4242"
++BOOTSTRAP_BYTES = 3560
++BOOTSTRAP_SHA = "246062992d310f8c30d344909de99c9d6244bca85f5e94c034d84d3f6e16227b"
+ 
+ 
+ def main():
+@@ -31,7 +32,9 @@
+             raise ValueError("source_plan_hash")
+         plan = json.loads(raw)
+         path = a.root / "execution/bootstrap.py"
+-        if hashlib.sha256(path.read_bytes()).hexdigest() != BOOTSTRAP_SHA:
++        with path.open("rb") as stream:
++            bootstrap_raw = stream.read(BOOTSTRAP_BYTES + 1)
++        if len(bootstrap_raw) != BOOTSTRAP_BYTES or hashlib.sha256(bootstrap_raw).hexdigest() != BOOTSTRAP_SHA:
+             raise ValueError("bootstrap_before_import")
+         spec = importlib.util.spec_from_file_location("bootstrap", path)
+         boot = importlib.util.module_from_spec(spec)
+@@ -67,13 +70,21 @@
+                   "preparation_all_inputs_unchanged")
+         boot.need(not any(a.cache.iterdir()) and "torch" not in sys.modules and "numpy" not in sys.modules,
+                   "metadata_only_no_scientific_import")
++        boot.need(len(json.dumps(extra, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")) + 1 <= 262144,
++                  "bounded_runtime_extra_before_write")
+         boot.save(a.root / "execution/RUNTIME_EXTRA.json", extra)
+         files = boot.inventory(a.root)
+         boot.need(files == expected | {"execution/RUNTIME_EXTRA.json": boot.identity(a.root / "execution/RUNTIME_EXTRA.json")},
+                   "source_unchanged_at_freeze")
+         frozen = dict(schema="hepta.root-law-bias.freeze.v1", files=files,
+                       locations=plan["locations"], plan=literal_plan, limits=limits)
++        boot.need(len(json.dumps(frozen, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")) + 1 <= 65536,
++                  "bounded_source_freeze_before_write")
+         boot.save(a.root / "SOURCE_FREEZE.json", frozen)
++        final_files = boot.inventory(a.root)
++        boot.need(len(final_files) == plan["expected_post_metadata_files"] == 211
++                  and sum(v["bytes"] for v in final_files.values()) <= 8 << 20,
++                  "complete_post_metadata_211_files_and_8MiB")
+         record.update(passed=True, source_freeze=boot.identity(a.root / "SOURCE_FREEZE.json"),
+                       runtime_extra=boot.identity(a.root / "execution/RUNTIME_EXTRA.json"),
+                       source_members=len(files), extra_runtime_members=len(extra["files"]))
+@@ -85,6 +96,9 @@
+             if boot is not None:
+                 boot.save(a.output / "RESULT.json", record)
+                 boot.save(a.output / "MANIFEST.json", boot.inventory(a.output))
++                final_metadata = boot.inventory(a.output)
++                boot.need(len(final_metadata) == 2 and sum(v["bytes"] for v in final_metadata.values()) <= 4 << 20,
++                          "complete_metadata_output_cap_after_final_artifacts")
+             else:
+                 with (a.output / "FAILED_SETUP.json").open("x") as stream:
+                     json.dump(record, stream, sort_keys=True)
+--- published_parent/prelaunch.py
++++ endpoint_assembly_review_v1/prelaunch.py
+@@ -9,7 +9,8 @@
+ import time
+ import traceback
+ 
+-BOOTSTRAP_SHA = "d720b2e635b16c253481bcb08beab6cf8459c1f82c107b6779e4d7d5531f4242"
++BOOTSTRAP_BYTES = 3560
++BOOTSTRAP_SHA = "246062992d310f8c30d344909de99c9d6244bca85f5e94c034d84d3f6e16227b"
+ 
+ 
+ def main():
+@@ -29,7 +30,9 @@
+         a.output.mkdir(exist_ok=False)
+         made = True
+         path = a.root / "execution/bootstrap.py"
+-        if hashlib.sha256(path.read_bytes()).hexdigest() != BOOTSTRAP_SHA:
++        with path.open("rb") as stream:
++            bootstrap_raw = stream.read(BOOTSTRAP_BYTES + 1)
++        if len(bootstrap_raw) != BOOTSTRAP_BYTES or hashlib.sha256(bootstrap_raw).hexdigest() != BOOTSTRAP_SHA:
+             raise ValueError("bootstrap_before_import")
+         spec = importlib.util.spec_from_file_location("bootstrap", path)
+         boot = importlib.util.module_from_spec(spec)
+--- published_parent/run_once.py
++++ endpoint_assembly_review_v1/run_once.py
+@@ -11,7 +11,8 @@
+ import time
+ import traceback
+ 
+-BOOTSTRAP_SHA = "d720b2e635b16c253481bcb08beab6cf8459c1f82c107b6779e4d7d5531f4242"
++BOOTSTRAP_BYTES = 3560
++BOOTSTRAP_SHA = "246062992d310f8c30d344909de99c9d6244bca85f5e94c034d84d3f6e16227b"
+ 
+ 
+ def main():
+@@ -61,7 +62,9 @@
+         made = True
+         checkpoint()
+         path = a.root / "execution/bootstrap.py"
+-        if hashlib.sha256(path.read_bytes()).hexdigest() != BOOTSTRAP_SHA:
++        with path.open("rb") as stream:
++            bootstrap_raw = stream.read(BOOTSTRAP_BYTES + 1)
++        if len(bootstrap_raw) != BOOTSTRAP_BYTES or hashlib.sha256(bootstrap_raw).hexdigest() != BOOTSTRAP_SHA:
+             raise ValueError("bootstrap_before_import")
+         spec = importlib.util.spec_from_file_location("bootstrap", path)
+         boot = importlib.util.module_from_spec(spec)
+--- published_parent/collect_once.py
++++ endpoint_assembly_review_v1/collect_once.py
+@@ -11,7 +11,8 @@
+ import time
+ import traceback
+ 
+-BOOTSTRAP_SHA = "d720b2e635b16c253481bcb08beab6cf8459c1f82c107b6779e4d7d5531f4242"
++BOOTSTRAP_BYTES = 3560
++BOOTSTRAP_SHA = "246062992d310f8c30d344909de99c9d6244bca85f5e94c034d84d3f6e16227b"
+ 
+ 
+ def main():
+@@ -57,7 +58,9 @@
+         journal = (a.output / "events.jsonl").open("x", encoding="utf-8")
+         old_term = signal.signal(signal.SIGTERM, terminate)
+         path = a.root / "execution/bootstrap.py"
+-        if hashlib.sha256(path.read_bytes()).hexdigest() != BOOTSTRAP_SHA:
++        with path.open("rb") as stream:
++            bootstrap_raw = stream.read(BOOTSTRAP_BYTES + 1)
++        if len(bootstrap_raw) != BOOTSTRAP_BYTES or hashlib.sha256(bootstrap_raw).hexdigest() != BOOTSTRAP_SHA:
+             raise ValueError("bootstrap_before_import")
+         spec = importlib.util.spec_from_file_location("bootstrap", path)
+         boot = importlib.util.module_from_spec(spec)
