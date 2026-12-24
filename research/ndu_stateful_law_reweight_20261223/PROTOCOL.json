@@ -1,0 +1,193 @@
+{
+  "schema": "stateful-saved-law-payload-diagnostic-protocol-v1",
+  "status": "prospective-source-only-unexecuted",
+  "purpose": "Explain the observed negative actual result by fixed saved-path reweighting, without changing or selecting any model, law, target, checkpoint or result.",
+  "posthoc_disclosure": {
+    "source_written_after_observed_result": true,
+    "motivation": "One saved joint proposal improved normalized proxy J while decreasing actual mean conditional CE; all 72 paired M16 nodes changed from (4,3,3,3,3) to (3,3,3,3,4). These observations motivate, but are not computed by, the prospective source stage.",
+    "no_new_science_or_model_execution": true
+  },
+  "cohort": {
+    "context_order": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "split": "same previously used training contexts",
+    "stages": [
+      "before",
+      "after"
+    ],
+    "trees": 16,
+    "policy_node_pairs": 72,
+    "stored_policy_nodes": 144,
+    "payload_occurrences": 1216,
+    "original_leaves": 1168,
+    "source_archive_bytes": 98448793,
+    "source_archive_sha256": "7e9ee6d7fd5e7685f734a74f4e168ce661cf56df28a85f964974d991cc6eed14"
+  },
+  "laws": [
+    {
+      "name": "m16",
+      "definition": "Five positive stored F32 words are converted exactly to Fraction and normalized. n=1+LR(11p), sum n=16; all original recorded n must agree.",
+      "floor": "1/16",
+      "tie_rule": "Largest exact fractional remainder, ascending action index on ties",
+      "expected_before": [
+        4,
+        3,
+        3,
+        3,
+        3
+      ],
+      "expected_after": [
+        3,
+        3,
+        3,
+        3,
+        4
+      ]
+    },
+    {
+      "name": "continuous_floor",
+      "definition": "r_i=1/16+(11/16)p_i, exact rational at each saved node",
+      "floor": "1/16",
+      "not_unfloored_softmax": true
+    },
+    {
+      "name": "m256",
+      "definition": "n_i=16+LR(176p)_i, sum n=256; probability n_i/256",
+      "floor": "1/16",
+      "tie_rule": "Largest exact fractional remainder, ascending action index on ties",
+      "not_a_lossless_M16_times16_embedding": true,
+      "not_1_plus_LR251": true
+    }
+  ],
+  "four_cells": {
+    "axes": [
+      "payload_state_checkpoint",
+      "law_source_checkpoint"
+    ],
+    "ordered_cells": [
+      "before_before",
+      "before_after",
+      "after_before",
+      "after_after"
+    ],
+    "all_resolutions_required": true,
+    "aggregate_cells": 12,
+    "context_cells": 96,
+    "weighted_leaf_records": 7008,
+    "mapping": "Same fixed context and canonical action/innovation prefix. Mapping is analysis bookkeeping, not an allowed actor observation."
+  },
+  "eligibility": {
+    "source_condition": "Original generator completely enumerates every action and innovation. Counts only determine edge/leaf mass; head and observe/readout/physical state do not receive policy probabilities. Fixed-support count changes never prune paths.",
+    "validation": "Full 9-node/81-edge/73-leaf/76-payload structure, every payload SHA/length, public-key reconstruction, path/cache/history/state budget, original normalized policy/M16 counts and source identities.",
+    "public_policy_condition": "For each of all12 cells, equal target-tree public keys across all72 nodes must be assigned identical five action probabilities. Record all collisions/conflicts. Any conflict makes that cell only an occurrence-weighted saved-path measure, never an executable public policy. No conflict establishes only a finite public-support table, not a trained neural actor or any off-support behavior.",
+    "m16_original_constant_pattern_required": true
+  },
+  "scores": {
+    "codec": "Use only prior independently audited original payload/leaf q. No target bytes or codec calls.",
+    "joint": "G=sum(q_0..q_3)/8 + min(q_0..q_3)/2, computed per leaf before expectation",
+    "prices": {
+      "initial": "1/8",
+      "transition": "1/32",
+      "emission": [
+        "1/64",
+        "1/32",
+        "1/32",
+        "1/16"
+      ],
+      "stop": "1/256"
+    },
+    "fee": "initial+sum(path action emission)+(transition iff depth>=1)+(stop iff depth<2); the fixed sums are exact dyadic binary64 words.",
+    "expected_metrics": [
+      "modal_quality4",
+      "joint_quality",
+      "fee",
+      "net_reward",
+      "all_payloads_valid_probability",
+      "text_valid_nonempty_probability",
+      "explicit_STOP_probability",
+      "refinement_depth",
+      "depth_probabilities3"
+    ],
+    "all_expected_metrics_exact_fraction": true,
+    "cohort_aggregation": "Uniform mean over the fixed eight contexts; leaves and nodes are not independent statistical samples."
+  },
+  "CE": {
+    "kappa": 1,
+    "definition": "CE=-log(sum_leaf p exp(-R))",
+    "scope": "Original terminal-equivalent fixed-price unquantized reward, not a new recursive running-cost model",
+    "conditional": "One CE for every context and cell; report uniform mean of the eight CEs.",
+    "pooled": "Separately evaluate the uniform eight-context mixture of all584 atoms.",
+    "algorithm": "Convert each exact reward once to binary64, center exponents by their maximum, math.exp, math.fsum, math.log. Record value, little-endian words and exact Fraction of represented words.",
+    "domain": "Every reward is exact in [-1,1]; each node action probability>=1/16; every terminal probability>=1/1024 (pooled>=1/8192). Exponent differences are in [-2,0].",
+    "not_certified_outward_interval": true,
+    "original_diagonal_F64_absolute_tolerance": 1e-12,
+    "exact_diagonal_expectations_must_equal_prior_completed_audit": true
+  },
+  "attribution": {
+    "method": "Symmetric two-factor Shapley",
+    "law": "((f01-f00)+(f11-f10))/2",
+    "payload_and_feedback": "((f10-f00)+(f11-f01))/2",
+    "interaction": "f11-f10-f01+f00",
+    "exact_efficiency_required": true,
+    "CE_arithmetic": "Shapley uses exact rationals of computed binary64 CE words, not exact real CE.",
+    "scope": "Payload/feedback includes all checkpoint-dependent emitted outputs and physical states together. This is a descriptive finite-table decomposition, not causal identification or semantic generalization.",
+    "report_both_orders_and_interaction": true,
+    "no_optimizer_DP_or_adoption": true
+  },
+  "evidence": {
+    "source_closure_files": 6,
+    "source_manifest_additional": true,
+    "whole_archive_hash_before_after": true,
+    "external_input_roles": [
+      "archive",
+      "configuration",
+      "audit_terminal",
+      "audit_result",
+      "audit_gate",
+      "audit_request",
+      "audit_native",
+      "gate_native"
+    ],
+    "original_codec_audit_replayed": false,
+    "zip_semantic_whitelist_members": 1257,
+    "retained_selected_original_metadata": 41,
+    "semantic_target_reads": 0,
+    "semantic_checkpoint_gradient_reads": 0,
+    "source_and_inputs_before_after": true,
+    "native_original_stdout_stderr_and_exit_required": true,
+    "private_per_context_originals": true,
+    "public_only_aggregate_tables_counts_and_identities": true
+  },
+  "resources": {
+    "method": "One direct stdlib process; no provider and no additional child/wrapper or qualification suite",
+    "native_wall_seconds": 120,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "output_raw_cap_bytes": 33554432,
+    "output_archive_cap_bytes": 33554432,
+    "output_file_cap": 512,
+    "input_archive_cap_bytes": 134217728,
+    "selected_member_cap_bytes": 4194304,
+    "source_AST_only_before_GO": true,
+    "no_retry": true
+  },
+  "failure": {
+    "all_prior_results_immutable": true,
+    "create_only": true,
+    "full_existing_prefix_and_trace_retained": true,
+    "unfinished_RAM_computation_not_claimed_saved": true,
+    "source_or_input_change_nonzero_exit": true,
+    "capacity_or_pack_failure_hold_existing_raw_and_partial_archive": true,
+    "complete_pass_requires_original_native_exit_zero_and_archive_receipt": true,
+    "negative_zero_results_are_not_failures": true
+  }
+}
