@@ -1,8 +1,8 @@
 # Hepta：以 NDU 控制联合输出过程的全仓审计与研究交付
 
-**本轮审计起始标识：2026-12-20；整合版本：V6。** 当前进展以[研究状态V6](CURRENT_RESEARCH_STATUS_20261220_ZH.md)第10节和本文第十九节为准。第一至十八节保留历史协议、负结果和当时状态；实际运行以固定源、完整原件与实际终态为准。
+**审计起始标识：2026-12-20；当前整合版本：V7。** 当前进展以[研究状态V7](CURRENT_RESEARCH_STATUS_20261220_ZH.md)第11节和本文第二十节为准。第一至十九节保留原协议、原失败、负项和当时状态。
 
-**当前判断：有约束根目标更新已得到三个seed的完整接受结果；有限全局控制与真实骨干分别推进。** 新六trial的独立保存结果核验实际完成，根CE、平均quality、平均pixel error和预测比例四门均通过；逐输入负项与策略律下期望路径MAC增加保留。完整有限图的区间后向递推揭示冻结续值可改变最优动作，12个图案例及4个bridge负例已完成；实际Native互操作尚待新外部harness运行。Omni最新provider实际失败于deleted内存映射，诊断补丁16例64检查通过，完整后继profile和固定payload已发布，新同账户T4任务实际exit1并停止，321成员完整归档已取回，首错正在定位。
+**当前判断：连续NDU条件建模与有限控制可实现；新增严格成本实验六个候选全部拒绝，完整四模态闭环仍未完成。** 六候选均提高根CE与平均quality，却增加平均像素误差和期望路径MAC。Native core独立编译及六例实际读回通过；state/action构建触既定存储门。完整Omni的最新首错是provider CUDA库来源，精确官方字节等同修订已发布、有限资格待执行。以下历史成功仅保持其原适用范围。
 
 ## 一、主要结论与本轮实质结果
 
@@ -1709,3 +1709,48 @@ outer4.417921218s、driver3.262140975s、worker0.820309693s为重叠窗口，非
 当前方法实现路线是encoder初始化公开生成状态、联合律及续值管理生成与停止、根NDU及质量门控制共享参数更新、完整费用与交付义务约束执行。HIA可承担可核对的状态/算子/owner接口；完整HIA训练收益、真实多模态backend与一般NDU仍须后续证据。最新工程观察见[V6控制记录](V6_CONTROL_OBSERVATIONS.json)，本PR保持未合并；旧UNKNOWN和全部负结果保持原身份。
 
 前一固定91690a的CI读取包含两项已定位失败：base-merge事件中的base仍是a7c6c378，而实时prospective merge的base是8ff72549，身份门按原规则拒绝；Codespell把不可变编码payload和原技术标识当作拼写错误。后者已用既有逐文件/逐字节策略扩展f24e69e4修复，未修改实验原件、扫描器或全局词表；固定f24e69e4的Codespell已实际success，其他门与后继HEAD仍单独观察。详见[V6控制记录](V6_CONTROL_OBSERVATIONS.json)。
+
+## 二十、V7：最新实际证据与方法升级
+
+### 硬MAC真实实验：六个候选全部拒绝
+
+S1保存成本参考与S2精确有理LP已经实际完成。S2共3个LP、1018次pivot，固定24个步长槽中6个通过保存字值资格、18个保留为代数拒绝。S3随后只对这6个合格候选作完整真实双端点评价；三个seed均未获得五门同时通过的参数。每个候选都通过严格root净CE、平均quality非减与四分之一参考Armijo，却同时违反平均pixel error非增和平均路径MAC非增。下面约值用于阅读；判断使用保存的精确分数和160-bit区间，阈值未改变。
+
+| trial | root CE 增益约值 | mean quality 变化约值 | mean pixel error 变化约值 | mean MAC 变化约值 | 五门接受 |
+|---|---:|---:|---:|---:|---|
+| 7103/k6 | 1.091127e-10 | 7.440272e-10 | 4.842133e-11 | 9.670166e-11 | 否 |
+| 8207/k0 | 5.436272e-9 | 3.119562e-8 | 1.753841e-7 | 4.350898e-7 | 否 |
+| 8207/k3 | 7.094028e-10 | 4.342561e-9 | 2.753495e-9 | 7.208419e-9 | 否 |
+| 8207/k5 | 1.781283e-10 | 1.097542e-9 | 1.721797e-10 | 4.532946e-10 | 否 |
+| 8207/k7 | 4.458049e-11 | 2.751297e-10 | 1.076257e-11 | 2.837420e-11 | 否 |
+| 9301/k0 | 5.718357e-9 | 4.649075e-8 | 2.128417e-7 | 1.448552e-7 | 否 |
+
+S3实际子进程0，外层H也actual0、完整持久、双EOF；这表示实验和原件收尾完整，科学候选接受数仍为0。闭合目录共264件、720260587 B，完整收尾wall约518.023 s；注册实际调用6204次、Dense 2359788次、MAC 3972349440，新增reverse API为0，上游4608次reverse继续计账。这些是实际评价工作，不是所选路径的期望MAC，更不是端到端推理加速。根全文读取父RESULT和六份SUMMARY，并核对全部身份。原始264件的完整归档正在制作；当前公开观察不冒充其已全部发布。
+
+原LP最优方向在pixel和cost参考约束上位于零边界；实际存储步仅留下约机器舍入量级的正/负松弛。6个真实MAC增幅都严格大于既有两端q+量化界9600/2^52≈2.13163e−12。因此在已验证的固定前缀成本恒等式下，返回概率本身对应的成本变化已经为正，单纯q+计数舍入不足以解释失败。8207的两项增幅随步长缩小接近二次缩放；该现象支持边界二阶效应，尚不能独立证明参考链导数正确。[完整六行观察、计费和精确比较](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/912385c3e31e1746cc14c2031225ed01f9936f55/research/ndu_completion_20261219/root_law_bias_hard_mac_20261222/v1/actual_s3_observations_v1/ROOT_OBSERVATIONS.json)
+
+后继方向研究保持五个真实门：对四个非零参考向量g0、g1、g2、−c分别用其精确L1范数归一为v_i，研究max κ，约束v_i·u≥κ、||u||∞≤1。其精确对偶为min_{λ≥0,Σλ=1}||Σλ_i v_i||1；严格正最优值给出共同严格的一阶余量，零值只限定这四个参考的方向几何。零向量需要单独处理。新的LP尚未运行，原八步实验不改写。实际F64网络与新成本参考之间的误差、二阶项及真实端点仍须独立验证，不能由线性余量替代。
+
+### 连续NDU与Merton结构的研究结论
+
+已发布连续状态、Brownian BSDE、HJB及含停止/reset的QVI条件模型，区分一般递归NDU与固定风险参数entropic子族。encoder给出控制所需初始状态/信息，效用从后向目标求出；联合状态必须保存资源、完成义务、公开belief和所有影响未来的历史。固定推理参数与外层训练参数优化分别定义。
+
+修订补齐了两处条件：每次reset费用为正本身不能排除无限可求和的reset，必须增加有限事件/无聚点或统一正下界；随机动作与后继预算承诺须在动作抽样前共同决定，预算期望按物理概率律结算。共享网络可实现性与逐历史oracle差距仍单列，不能用有限Bellman最优直接证明共享大模型全局最优。[连续模型、误差推导与独立审阅](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/5d662bb5e33e8c973719f7c8ec9134fbdad1fc39/research/ndu_completion_20261219/continuous_output_portfolio_20261222/v1)
+
+### Native、完整模型和HIA的实际位置
+
+Native离线metadata v6的prepare、core、state三阶段均实际通过。68件完整原件、全部命令/日志、锁和准入资料已归档，29公开件均正常分支全文/尺寸/SHA/Gitblob核同。core独立编译与六个固定packet的真实constructor/getter读回也通过：109个续值字值、构造器与摘要一致。88件原件已归档、24公开件全部核同。该结果尚未验证完整图模型、真实backend或Native数值误差界。[metadata完整包](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/d59a093dbe737c0e720c987727e848c726145cc7/research/ndu_completion_20261219/native_joint_portfolio_owner_20261222/v3/native_readback_harness_v1/offline_admission_supervisor_v6/complete_metadata_results_v1) · [core完整包](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/45f6f79fa5a9147e23da6319b528f0f825ae7256/research/ndu_completion_20261219/native_joint_portfolio_owner_20261222/v3/native_readback_harness_v1/build_readback_supervisor_v4/core_actual_results_v1)
+
+state/action独立构建实际失败于既定存储采样门：Cargo返回−15、H返回1，最后完成样本6445828436 B、68701文件、13627目录；stage约217.225 s，非超时。该样本不是退出后全树统计，原结果未到Native-after/locks-after。state二进制、seal和六例读回均未获得。完整20件原始失败记录及490行Cargo stderr已发布并核同；旧失败target保留。后继只准备显式debug=0/incremental=false的构建profile，保留feature集合和公开接口，不增加原资源上限。[完整真实失败](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/535c0b299f3c80769e9717649d5a89bacd4101f2/research/ndu_completion_20261219/native_joint_portfolio_owner_20261222/v3/native_readback_harness_v1/build_readback_supervisor_v4/state_failed_results_v1)
+
+完整Omni后继a34任务实际失败于未声明的provider CUDA库路径；5个共享非执行映射已通过。325件完整云端原件与实际成本已经发布，ABI、checkpoint完整加载、READY和真实文本未到达。原release返回2/FIXED_RUNTIME_NOT_FOUND；后来同账号只读inventory显示runtimes=[]，不改写为旧release成功。[完整a34云端证据](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/b571cffba7d989cf6ed30d610bdb80d1f2f32317/research/ndu_completion_20261219/omni_model_payload_20261222/v1/shared_anonymous_v2/a34_actual_results_v1)
+
+精确CUDA候选已发布：只接受固定provider文件与已核官方wheel成员完全相同的字节，保留父目录/文件身份、有限ELF/map与收尾复核。它不扩大SYSTEM_ROOTS，也不证明内存、ABI或模型正确。有限离线资格与新完整profile继续准备；尚无该修订的新云任务或资格成功。[候选与有限资格合同](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/cbdb578a83a0f757b21da09a80b89c832fa64321/research/ndu_completion_20261219/omni_full_checkpoint_distribution_observer_20261222/provider_cuda_copy_v1)
+
+HIA已有有限控制核和历史实测，当前owner/费用/回滚的具体公开接口适配继续推进。连续模型、有限参考、Native互操作与真实四模态能力是分别验收的工作，尚未形成完整四模态大模型训练/推理闭环。[V7实际控制记录](V7_CONTROL_OBSERVATIONS.json)
+
+### 当前剩余阻塞与执行纪律
+
+目前关键出口是带严格余量的可行参数方向、state/action受限独立构建、严格CUDA接纳及完整checkpoint、真实多模态前端/codec/同步联合评价、HIA owner/费用/回滚贯通。旧负项、旧UNKNOWN、Kaggle OAuth未知远端效果和原Rust来源均保留；无未知任务重放，无每小时续研自动任务，无生产参数采用。
+
+本轮直接重读main仍为8ff72549f6972c29fa4466e1b77be918ad353b83。早期全树数量只属于其原审计快照，不能迁移到该main；PR8660保持研究分支交付，未据这些局部结果合并。各新HEAD的CI须独立观察，历史CI成功不继承。
