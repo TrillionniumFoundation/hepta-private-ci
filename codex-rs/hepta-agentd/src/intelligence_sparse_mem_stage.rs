@@ -73,16 +73,17 @@ where
                 .map_err(cell_failure)?;
             let state_digest = readset.state_digest().map_err(cell_failure)?;
             let read_use_digest = self.read_use.identity_digest();
+            let template_digest =
+                canonical_calibrated_request_digest_v1(&template).map_err(|_| {
+                    failure("Sparse/MEM template", CanonicalPortFailureClassV1::Rejected)
+                })?;
             let features = AgentdCommittedSparseMemFeaturesV1 {
                 feature_snapshot_digest: feature_digest(input, state_digest, read_use_digest),
                 readset,
                 state_digest,
                 read_use_digest,
+                template_digest,
             };
-            let template_digest =
-                canonical_calibrated_request_digest_v1(&template).map_err(|_| {
-                    failure("Sparse/MEM template", CanonicalPortFailureClassV1::Rejected)
-                })?;
             let original = template.clone();
             window.observe((self.clock)())?;
             self.journal
