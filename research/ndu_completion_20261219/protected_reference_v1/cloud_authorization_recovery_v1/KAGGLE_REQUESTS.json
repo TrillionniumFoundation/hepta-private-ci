@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.cloud-auth-recovery.normal-kaggle-observations.v1",
+  "source_only": true,
+  "Root_sole_dispatch": true,
+  "automatic_execution": false,
+  "automatic_retry": false,
+  "account_alias": "qiqian",
+  "observations": [
+    {
+      "command": "capabilities",
+      "request": {
+        "host": "rog",
+        "executable": "/home/qian-qi/.local/bin/hepta-kaggle-account",
+        "cwd": "/home/qian-qi",
+        "cpu_quota_percent": 100,
+        "nice": 19,
+        "args": [
+          "qiqian",
+          "batch",
+          "--http-timeout",
+          "45",
+          "capabilities"
+        ],
+        "timeout_seconds": 30,
+        "memory_max_bytes": 268435456,
+        "idempotency_key": "ndu-kaggle-qiqian-capabilities-282018167c22-v1"
+      },
+      "OAuth_refresh_and_original_credential_write_allowed": false,
+      "notebook_or_kernel_mutation_allowed": false,
+      "stdout_policy": "publish only OUTPUT_PROJECTION whitelist",
+      "requires_complete_actual_terminal_and_both_EOF": true
+    },
+    {
+      "command": "account",
+      "request": {
+        "host": "rog",
+        "executable": "/home/qian-qi/.local/bin/hepta-kaggle-account",
+        "cwd": "/home/qian-qi",
+        "cpu_quota_percent": 100,
+        "nice": 19,
+        "args": [
+          "qiqian",
+          "batch",
+          "--http-timeout",
+          "45",
+          "account"
+        ],
+        "timeout_seconds": 180,
+        "memory_max_bytes": 536870912,
+        "idempotency_key": "ndu-kaggle-qiqian-account-282018167c22-v1"
+      },
+      "OAuth_refresh_and_original_credential_write_allowed": true,
+      "notebook_or_kernel_mutation_allowed": false,
+      "stdout_policy": "publish only OUTPUT_PROJECTION whitelist",
+      "requires_complete_actual_terminal_and_both_EOF": true
+    },
+    {
+      "command": "readiness",
+      "request": {
+        "host": "rog",
+        "executable": "/home/qian-qi/.local/bin/hepta-kaggle-account",
+        "cwd": "/home/qian-qi",
+        "cpu_quota_percent": 100,
+        "nice": 19,
+        "args": [
+          "qiqian",
+          "batch",
+          "--http-timeout",
+          "45",
+          "readiness"
+        ],
+        "timeout_seconds": 180,
+        "memory_max_bytes": 536870912,
+        "idempotency_key": "ndu-kaggle-qiqian-readiness-282018167c22-v1"
+      },
+      "OAuth_refresh_and_original_credential_write_allowed": true,
+      "notebook_or_kernel_mutation_allowed": false,
+      "stdout_policy": "publish only OUTPUT_PROJECTION whitelist",
+      "requires_complete_actual_terminal_and_both_EOF": true
+    },
+    {
+      "command": "quota",
+      "request": {
+        "host": "rog",
+        "executable": "/home/qian-qi/.local/bin/hepta-kaggle-account",
+        "cwd": "/home/qian-qi",
+        "cpu_quota_percent": 100,
+        "nice": 19,
+        "args": [
+          "qiqian",
+          "batch",
+          "--http-timeout",
+          "45",
+          "quota"
+        ],
+        "timeout_seconds": 180,
+        "memory_max_bytes": 536870912,
+        "idempotency_key": "ndu-kaggle-qiqian-quota-282018167c22-v1"
+      },
+      "OAuth_refresh_and_original_credential_write_allowed": true,
+      "notebook_or_kernel_mutation_allowed": false,
+      "stdout_policy": "private complete raw receipt; publish typed allowlisted business projection only",
+      "requires_complete_actual_terminal_and_both_EOF": true
+    }
+  ],
+  "new_science_jobs": 0,
+  "Colab_bind_replay": false,
+  "old_5e_UNKNOWN_route": false
+}

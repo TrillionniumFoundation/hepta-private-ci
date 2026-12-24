@@ -1,0 +1,71 @@
+{
+  "schema": "hepta.cloud-auth-recovery.public-output-policy.v1",
+  "root_capture_raw_H_receipts_privately": true,
+  "no_raw_stdout_text": true,
+  "existing_CLI_scrub_retained": true,
+  "account_fields": {
+    "authenticated": "boolean",
+    "username": "ASCII ^[A-Za-z0-9_-]+$",
+    "method": "known literal from installed source",
+    "verification": "known literal from installed source",
+    "user_id": "optional exact integer; exclude if unexpected type"
+  },
+  "capabilities_fields": [
+    "schema",
+    "provider",
+    "adapter_version",
+    "sdk_source_snapshot",
+    "implemented_actions",
+    "authorization.state"
+  ],
+  "readiness_fields": [
+    "schema",
+    "provider",
+    "ready",
+    "authorization_verified",
+    "readiness_scope",
+    "creation_protocol",
+    "inventory_verified",
+    "quota_checked",
+    "cloud_mutation_performed",
+    "allocation_guaranteed",
+    "submission_must_recheck",
+    "new_notebook_only",
+    "existing_notebook_update_supported",
+    "account typed projection"
+  ],
+  "quota": {
+    "normal_CLI_field": "result.raw_quota",
+    "strict_whitelist_in_installed_CLI": false,
+    "publish_only_verified_typed_business_fields": true,
+    "documented_semantics": [
+      "used",
+      "reserved",
+      "total",
+      "minimum",
+      "refresh"
+    ],
+    "unknown_field_or_type": "private receipt only; not interpreted as zero or availability",
+    "no_strings_with_tokens_or_URLs": true,
+    "no_total_minus_used_availability_inference": true,
+    "exact_provider_field_mapping_must_be_checked_before_publication": true
+  },
+  "error_projection": {
+    "allowed": [
+      "ok=false",
+      "error.code",
+      "typed HTTP status / reviewed diagnostics",
+      "actual H exit and complete/durable/confirmed/EOF"
+    ],
+    "forbidden": [
+      "credential values",
+      "headers",
+      "request bodies",
+      "provider raw exception",
+      "signed URLs",
+      "raw OAuth response"
+    ]
+  },
+  "credential_files_opened_by_this_review": 0,
+  "source_only": true
+}
