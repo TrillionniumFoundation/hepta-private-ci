@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.robust-vertex.numeric-core.resources.v1",
+  "source_only": true,
+  "exact": {
+    "input_fraction_bits": 16384,
+    "checked_fraction_bits": 32768,
+    "directed_integer_bits": 32768,
+    "directed_precision": 160,
+    "dyadic_repair_grid_bits": 20,
+    "parsed_record_cap_per_API": 500000,
+    "registered_scalar_cap_per_API": 700000000,
+    "checker_complete_candidate_scans_upper": 3,
+    "checker_interval_products_upper": 614784,
+    "checker_registered_scalar_upper": 4000000,
+    "proved_checker_checked_bit_upper_exclusive": 18000,
+    "bit_cap_raised": false
+  },
+  "numeric": {
+    "float64": true,
+    "positive_power_of_two_row_scaling": true,
+    "pivot_cap_per_API": 4096,
+    "round_cap_per_API": 32,
+    "active_original_row_cap": 256,
+    "dictionary_variables_upper": 193,
+    "dictionary_constraints_upper": 449,
+    "dense_tableau_cells_upper": 288258,
+    "float_element_reserved_upper_per_API": 2000000000,
+    "numeric_tolerance": "2^-40",
+    "full_scan_tolerance": "32*2^-40",
+    "tolerance_used_for_scientific_acceptance": false,
+    "original_record_conversions_upper_per_API": 196800
+  },
+  "next_thin_stage_proposed": {
+    "existing_owner_reused": true,
+    "new_owner_processes": 0,
+    "qualification_H_seconds": 300,
+    "qualification_work_seconds": 240,
+    "qualification_final_seconds": 280,
+    "qualification_RAM_bytes": 1073741824,
+    "actual_H_seconds": 900,
+    "actual_work_seconds": 840,
+    "actual_final_seconds": 880,
+    "actual_RAM_bytes": 4294967296,
+    "CPU_percent": 100,
+    "actual_numeric_proposal_calls_upper": 6,
+    "actual_independent_checker_calls": 3,
+    "actual_endpoint_calls": 0,
+    "original_input_plan_reused": true,
+    "original_output_caps_reused": true,
+    "exact_request_and_finite_qualification_entry_pending": true
+  },
+  "unknowns": {
+    "nonzero_feasible_direction_found": false,
+    "actual_numeric_runtime_measured": false,
+    "finite_qualifications_executed": false,
+    "physical_eight_step_success_guaranteed": false
+  }
+}
