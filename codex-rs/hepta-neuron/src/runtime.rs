@@ -19,8 +19,11 @@ use crate::validate_deletion_rebuild;
 #[path = "runtime_bound.rs"]
 mod bound;
 
+#[path = "runtime_durable.rs"]
+mod durable;
 #[path = "runtime_ndu.rs"]
 mod ndu;
+pub use durable::NeuronDurableTickAdmissionV1;
 #[path = "runtime_output.rs"]
 mod output;
 pub use ndu::neuron_tick_final_use_binding_v1;

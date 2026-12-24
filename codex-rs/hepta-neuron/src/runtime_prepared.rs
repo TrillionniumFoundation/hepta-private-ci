@@ -203,7 +203,7 @@ impl<W: AnchorWitnessStore> NeuronRuntime<W> {
         }
     }
 
-    fn preflight(
+    pub(super) fn preflight(
         &self,
         input: &NeuronTickInputV1,
     ) -> Result<(NeuronModelRequestV1, Option<JournalAnchor>), NeuronRuntimeError> {

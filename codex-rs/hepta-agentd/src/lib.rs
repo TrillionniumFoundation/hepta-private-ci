@@ -366,6 +366,8 @@ mod native_memory_tick_binding;
 mod native_memory_tick_owner;
 mod native_memory_types;
 mod neural_holdout;
+mod neuron_control_frontier;
+mod neuron_effect_bootstrap;
 mod neuron_generation;
 #[cfg(unix)]
 mod neuron_generation_current;
@@ -397,6 +399,7 @@ mod neuron_generation_update_live;
 #[cfg(unix)]
 mod neuron_generation_update_selection;
 mod neuron_ndu_read;
+mod neuron_production_bootstrap;
 mod neuron_runtime;
 #[cfg(target_os = "linux")]
 mod neuron_v13_generation_bootstrap;
@@ -762,6 +765,9 @@ pub use neural_holdout::NeuralHoldoutMaterialV1;
 pub use neural_holdout::NeuralHoldoutObservationV1;
 pub use neural_holdout::NeuralHoldoutRuntimeV1;
 pub use neural_holdout::NeuralHoldoutTaskV1;
+pub use neuron_control_frontier::ControlNduFrontierAdapterV1;
+pub use neuron_effect_bootstrap::NeuronEffectBootstrapErrorV1;
+pub use neuron_effect_bootstrap::bootstrap_durable_neuron_effect_intent_v1;
 pub use neuron_generation::AgentdNeuronGenerationOwnerV2;
 #[cfg(unix)]
 pub use neuron_generation_current::NeuronGenerationCurrentOwnerV1;
@@ -862,6 +868,8 @@ pub use neuron_ndu_read::NduReadFrontierPortV1;
 pub use neuron_ndu_read::NduReadVerificationErrorV1;
 pub use neuron_ndu_read::NduReadVerifierV1;
 pub use neuron_ndu_read::SignedNduSnapshotReadV1;
+pub use neuron_production_bootstrap::NeuronProductionBootstrapErrorV1;
+pub use neuron_production_bootstrap::bootstrap_neuron_production_owner_v1;
 pub use neuron_runtime::AgentdNeuronOwner;
 pub use neuron_runtime::PreparedAgentdNeuronTickV1;
 pub use neuron_runtime::neuron_ndu_final_use_binding_v1;
@@ -2898,3 +2906,6 @@ mod authority_host_learning_service_root_tests;
 #[cfg(all(test, target_os = "linux"))]
 #[path = "authority_host_q24_model_service_root_tests.rs"]
 mod authority_host_q24_model_service_root_tests;
+
+/// Actual Evidence-owned writer accepted by the durable Neuron owner.
+pub use codex_hepta_evidence::metrics_sink::DurablePhaseMetricSinkV1;

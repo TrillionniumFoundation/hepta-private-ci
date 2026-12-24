@@ -81,6 +81,35 @@ impl DurablePhaseMetricSinkV1 {
         }
         // Open, lock and replay before advertising readiness.
         let writer = MetricsGroupCommitV1::open(path)?;
+        Self::start_writer(writer, capacity, group_size, flush_interval_ms)
+    }
+
+    /// Start the actual Evidence writer from a securely opened append handle.
+    /// The handle is locked and fully replayed before readiness is returned.
+    pub fn open_file(
+        file: std::fs::File,
+        capacity: usize,
+        group_size: usize,
+        flush_interval_ms: u64,
+    ) -> Result<Self, MetricsJournalErrorV1> {
+        if capacity == 0
+            || capacity > MAX_QUEUE
+            || group_size == 0
+            || group_size > MAX_BATCH
+            || !(1..=60_000).contains(&flush_interval_ms)
+        {
+            return Err(MetricsJournalErrorV1::Capacity);
+        }
+        let writer = MetricsGroupCommitV1::open_file(file)?;
+        Self::start_writer(writer, capacity, group_size, flush_interval_ms)
+    }
+
+    fn start_writer(
+        writer: MetricsGroupCommitV1,
+        capacity: usize,
+        group_size: usize,
+        flush_interval_ms: u64,
+    ) -> Result<Self, MetricsJournalErrorV1> {
         let health = Arc::new(WriterHealthV1 {
             healthy: AtomicBool::new(/*v*/ true),
             dropped: AtomicU64::new(/*v*/ 0),

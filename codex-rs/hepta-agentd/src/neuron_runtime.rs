@@ -6,18 +6,29 @@
 //! supplying drive/prediction vectors directly. Constructing this owner does
 //! not itself activate it in the daemon startup path.
 
+#[path = "neuron_runtime_durable.rs"]
+mod durable;
+#[cfg(unix)]
+use durable::NeuronMetricPathV1;
+#[cfg(test)]
+use durable::observe_phase_v1;
+
 use std::fs::File;
+use std::sync::Arc;
+use std::sync::atomic::AtomicU64;
 
 use crate::neuron_ndu_read::NduReadVerifierV1;
 use crate::neuron_ndu_read::SignedNduSnapshotReadV1;
 use codex_hepta_contracts::FinalUseAuthority;
 use codex_hepta_contracts::FinalUseBinding;
 use codex_hepta_contracts::SignedFinalUseGrant;
+use codex_hepta_evidence::metrics_sink::DurablePhaseMetricSinkV1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::NduSnapshotRefV1;
 use codex_hepta_types::StableId;
 
 use codex_hepta_neuron::AnchorWitnessStore;
+use codex_hepta_neuron::DurableNeuronEffectIntentV1;
 use codex_hepta_neuron::InferenceControlModelPort;
 use codex_hepta_neuron::NeuronInferenceControlPort;
 use codex_hepta_neuron::NeuronRuntime;
@@ -76,6 +87,13 @@ where
     runtime: NeuronRuntime<W>,
     inference_control: P,
     authorization: Option<AuthorizedNeuronNduV1>,
+    // This private field fixes the production mode for the owner's lifetime.
+    // A durable failure must never fall back to the snapshot-only mechanism.
+    effect_intent: Option<DurableNeuronEffectIntentV1>,
+    metric_sink: Option<Arc<DurablePhaseMetricSinkV1>>,
+    #[cfg(unix)]
+    metric_path: Option<NeuronMetricPathV1>,
+    failed_metrics: AtomicU64,
 }
 
 impl<W, P> AgentdNeuronOwner<W, P>
@@ -88,11 +106,19 @@ where
             runtime,
             inference_control,
             authorization: None,
+            effect_intent: None,
+            metric_sink: None,
+            #[cfg(unix)]
+            metric_path: None,
+            failed_metrics: AtomicU64::new(/*v*/ 0),
         }
     }
 
     /// Compose a snapshot-bound owner with independently pinned authority and
     /// NDU verifier. This mode has no unsigned model or preparation entry.
+    /// This compatibility mode has no durable business-tick replay claim.
+    /// Production callers use `new_authorized_durable_from_path` or the
+    /// production bootstrap, which permanently selects the durable entry.
     /// Existing mechanism owners created with `new` retain their host-owned
     /// authorization and preparation contract.
     pub fn new_authorized(
@@ -110,10 +136,16 @@ where
                 neuron_owner_id,
                 ndu_read_verifier,
             }),
+            effect_intent: None,
+            metric_sink: None,
+            #[cfg(unix)]
+            metric_path: None,
+            failed_metrics: AtomicU64::new(/*v*/ 0),
         }
     }
 
     /// Execute one independently signed read and exact final-use grant.
+    /// Owners constructed with a durable intent always use the durable path.
     /// The same verifier is called again after the durable nonce claim and
     /// before the existing inference-control entry.
     pub fn tick_bound(
@@ -122,6 +154,9 @@ where
         signed_read: &SignedNduSnapshotReadV1,
         signed_grant: &SignedFinalUseGrant,
     ) -> Result<NeuronRuntimeOutputV1, NeuronRuntimeError> {
+        if self.effect_intent.is_some() {
+            return self.tick_bound_durable(input, signed_read, signed_grant);
+        }
         let authorization = self
             .authorization
             .as_ref()
@@ -208,6 +243,11 @@ where
 
     /// Start a successor journal segment while preserving the owner boundary.
     pub fn rollover(&mut self, file: File, max_records: usize) -> Result<(), NeuronRuntimeError> {
+        // The independent effect WAL is scope/generation bound. A production
+        // handoff must provision both journals together, not rotate one alone.
+        if self.effect_intent.is_some() {
+            return Err(NeuronRuntimeError::PendingReconciliation);
+        }
         self.runtime.rollover(file, max_records)
     }
 
@@ -217,6 +257,9 @@ where
         file: File,
         max_records: usize,
     ) -> Result<(), NeuronRuntimeError> {
+        if self.effect_intent.is_some() {
+            return Err(NeuronRuntimeError::PendingReconciliation);
+        }
         self.runtime.recover_next_segment(file, max_records)
     }
 }

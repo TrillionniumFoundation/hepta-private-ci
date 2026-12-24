@@ -38,7 +38,7 @@ use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
 
 const Q: i64 = 1 << 24;
-static NEXT: AtomicU64 = AtomicU64::new(0);
+static NEXT: AtomicU64 = AtomicU64::new(/*v*/ 0);
 
 fn checked<T, E: std::fmt::Debug>(result: Result<T, E>) -> T {
     match result {
@@ -93,7 +93,7 @@ impl NeuronInferenceControlPort for ProtocolFixtureControl {
         &mut self,
         request: &NeuronFeatureRequestV1,
     ) -> Result<NeuronFeatureReceiptV1, NeuronModelError> {
-        self.calls.fetch_add(1, Ordering::SeqCst);
+        self.calls.fetch_add(/*val*/ 1, Ordering::SeqCst);
         let mut drive = vec![0; request.expected_output_width];
         drive[0] = 4 * request.feature_vector_q24[0];
         let mut receipt = checked(build_neuron_feature_receipt_v1(
@@ -754,4 +754,438 @@ mod authorized_mode {
         assert_eq!(checked(admitted.owner.runtime().current_anchor()), None);
         assert_eq!(snapshot(&mut admitted.owner), before);
     }
+
+    fn private_fixture() -> Fixture {
+        use std::os::unix::fs::PermissionsExt;
+        let fixture = Fixture::new();
+        checked(fs::set_permissions(
+            &fixture.0,
+            fs::Permissions::from_mode(/*mode*/ 0o700),
+        ));
+        fixture
+    }
+
+    fn durable_read_verifier(
+        read: &SignedNduSnapshotReadV1,
+        frontier: Arc<dyn NduReadFrontierPortV1>,
+    ) -> NduReadVerifierV1 {
+        let key = SigningKey::from_bytes(&[43; 32]);
+        checked(NduReadVerifierV1::new(
+            read.snapshot.owner_id.clone(),
+            key.verifying_key().to_bytes(),
+            Arc::new(FixedClock),
+            frontier,
+        ))
+    }
+
+    fn attach_durable_intent(
+        admitted: AdmissionFixture,
+        fixture: &Fixture,
+        verifier: Option<NduReadVerifierV1>,
+    ) -> AdmissionFixture {
+        let AdmissionFixture {
+            owner,
+            authority,
+            read,
+            grant,
+        } = admitted;
+        let authorization = checked(owner.authorization.ok_or("authorized fixture"));
+        let owner = checked(AgentdNeuronOwner::new_authorized_durable_from_path(
+            owner.runtime,
+            owner.inference_control,
+            authorization.neuron_owner_id,
+            authorization.final_use,
+            verifier.unwrap_or(authorization.ndu_read_verifier),
+            &fixture.0.join("effect-intent.wal"),
+            /* max_records */ 16,
+        ));
+        AdmissionFixture {
+            owner,
+            authority,
+            read,
+            grant,
+        }
+    }
+
+    fn attach_evidence(mut admitted: AdmissionFixture, fixture: &Fixture) -> AdmissionFixture {
+        let (file, directory) = checked(
+            crate::neuron_effect_bootstrap::open_owned_neuron_journal_v1(
+                &fixture.0.join("metrics.wal"),
+                true,
+            ),
+        );
+        checked(file.sync_all());
+        let sink = checked(
+            codex_hepta_evidence::metrics_sink::DurablePhaseMetricSinkV1::open_file(
+                file, /* capacity */ 16, /* group_size */ 2,
+                /* flush_interval_ms */ 100,
+            ),
+        );
+        checked(directory.sync_all());
+        admitted.owner = admitted.owner.with_metric_sink(Arc::new(sink));
+        admitted
+    }
+
+    #[test]
+    fn explicit_durable_entry_rejects_missing_intent_without_model_or_nonce() {
+        let fixture = private_fixture();
+        let control = ProtocolFixtureControl::default();
+        let mut admitted =
+            admitted_owner(&fixture, control.clone(), /*change_after_first*/ false);
+        let before = snapshot(&mut admitted.owner);
+        assert_eq!(
+            admitted.owner.tick_bound_durable(
+                input(/*sequence*/ 1, Digest32::ZERO),
+                &admitted.read,
+                &admitted.grant,
+            ),
+            Err(NeuronRuntimeError::PendingReconciliation),
+        );
+        assert!(!admitted.owner.production_metrics_ready());
+        assert_eq!(snapshot(&mut admitted.owner), before);
+        assert_eq!(control.calls.load(Ordering::SeqCst), 0);
+        assert_eq!(checked(admitted.authority.capacity()).used_nonces, 0);
+        assert!(!fixture.0.join("effect-intent.wal").exists());
+    }
+
+    #[test]
+    fn durable_owner_never_falls_back_when_metrics_or_publisher_are_missing() {
+        let fixture = private_fixture();
+        let control = ProtocolFixtureControl::default();
+        let admitted = admitted_owner(&fixture, control.clone(), /*change_after_first*/ false);
+        let mut admitted = attach_durable_intent(admitted, &fixture, None);
+        let before = snapshot(&mut admitted.owner);
+        let intent_before = checked(fs::read(fixture.0.join("effect-intent.wal")));
+        assert_eq!(
+            admitted.owner.tick_bound(
+                input(/*sequence*/ 1, Digest32::ZERO),
+                &admitted.read,
+                &admitted.grant
+            ),
+            Err(NeuronRuntimeError::PendingReconciliation),
+        );
+        assert_eq!(control.calls.load(Ordering::SeqCst), 0);
+        assert_eq!(checked(admitted.authority.capacity()).used_nonces, 0);
+        admitted = attach_evidence(admitted, &fixture);
+        assert!(admitted.owner.production_metrics_ready());
+        // The original read-only frontier verifies the read, but cannot CAS.
+        assert_eq!(
+            admitted.owner.tick_bound(
+                input(/*sequence*/ 1, Digest32::ZERO),
+                &admitted.read,
+                &admitted.grant
+            ),
+            Err(NeuronRuntimeError::PendingReconciliation),
+        );
+        assert_eq!(control.calls.load(Ordering::SeqCst), 0);
+        assert_eq!(checked(admitted.authority.capacity()).used_nonces, 0);
+        assert_eq!(snapshot(&mut admitted.owner), before);
+        assert_eq!(
+            checked(fs::read(fixture.0.join("effect-intent.wal"))),
+            intent_before
+        );
+        assert_eq!(
+            admitted
+                .owner
+                .effect_intent_status()
+                .unwrap()
+                .attempted_ticks,
+            0
+        );
+    }
+
+    #[test]
+    fn production_bootstrap_commits_through_real_control_and_evidence_once() {
+        use crate::neuron_control_frontier::ControlNduFrontierAdapterV1;
+        use codex_hepta_control_plane::NduPublicationOwnerV1;
+
+        let fixture = private_fixture();
+        let control = ProtocolFixtureControl::default();
+        let AdmissionFixture {
+            owner,
+            authority,
+            read,
+            grant,
+        } = admitted_owner(&fixture, control.clone(), /*change_after_first*/ false);
+        let publication = Arc::new(checked(NduPublicationOwnerV1::open_production(
+            &fixture.0.join("control.wal"),
+            read.snapshot.clone(),
+            Digest32::ZERO,
+        )));
+        let verifier = durable_read_verifier(
+            &read,
+            Arc::new(ControlNduFrontierAdapterV1::new(publication.clone())),
+        );
+        let authorization = owner.authorization.expect("authorized fixture");
+        let mut owner = checked(
+            crate::neuron_production_bootstrap::bootstrap_neuron_production_owner_v1(
+                owner.runtime,
+                owner.inference_control,
+                authorization.neuron_owner_id,
+                authorization.final_use,
+                verifier,
+                &fixture.0.join("effect-intent.wal"),
+                &fixture.0.join("metrics.wal"),
+                scope(),
+                /* max_records */ 16,
+            ),
+        );
+        assert!(owner.production_metrics_ready());
+        let output =
+            checked(owner.tick_bound(input(/*sequence*/ 1, Digest32::ZERO), &read, &grant));
+        assert_eq!(control.calls.load(Ordering::SeqCst), 1);
+        assert_eq!(checked(authority.capacity()).used_nonces, 1);
+        assert_eq!(
+            checked(publication.current()).1,
+            output.tick.checkpoint_after
+        );
+        let status = owner.effect_intent_status().expect("durable mode");
+        assert_eq!(status.attempted_ticks, 1);
+        assert_eq!(status.durable_records, 2);
+        assert_eq!(status.unresolved_tick, None);
+        assert!(owner.flush_production_metrics());
+        assert!(!checked(fs::read(fixture.0.join("metrics.wal"))).is_empty());
+        let bytes = snapshot(&mut owner);
+        assert!(
+            owner
+                .tick_bound(input(/*sequence*/ 1, Digest32::ZERO), &read, &grant)
+                .is_err()
+        );
+        assert_eq!(snapshot(&mut owner), bytes);
+        assert_eq!(control.calls.load(Ordering::SeqCst), 1);
+        assert_eq!(owner.effect_intent_status().unwrap().durable_records, 2);
+        // A lone sparse-journal rollover cannot change the production WAL's generation.
+        assert_eq!(
+            owner.rollover(fixture.named_file("next-journal"), 16),
+            Err(NeuronRuntimeError::PendingReconciliation),
+        );
+        assert_eq!(
+            owner.recover_next_segment(fixture.named_file("next-recovery"), 16),
+            Err(NeuronRuntimeError::PendingReconciliation),
+        );
+        assert_eq!(snapshot(&mut owner), bytes);
+        assert!(checked(fs::read(fixture.0.join("next-journal"))).is_empty());
+        assert!(checked(fs::read(fixture.0.join("next-recovery"))).is_empty());
+        assert!(owner.flush_production_metrics());
+        // A replaced Evidence pathname with the same permissions is a different
+        // owner. Observed loss remains sticky even if the old name is restored.
+        use std::os::unix::fs::PermissionsExt;
+        let metrics = fixture.0.join("metrics.wal");
+        let moved_metrics = fixture.0.join("original-metrics.wal");
+        let original_metrics = checked(fs::read(&metrics));
+        checked(fs::rename(&metrics, &moved_metrics));
+        checked(fs::write(&metrics, b""));
+        checked(fs::set_permissions(
+            &metrics,
+            fs::Permissions::from_mode(/*mode*/ 0o600),
+        ));
+        assert!(!owner.production_metrics_ready());
+        assert_eq!(
+            owner.tick_bound(
+                input(/*sequence*/ 2, output.tick.checkpoint_after),
+                &read,
+                &grant
+            ),
+            Err(NeuronRuntimeError::PendingReconciliation),
+        );
+        assert_eq!(control.calls.load(Ordering::SeqCst), 1);
+        assert_eq!(checked(authority.capacity()).used_nonces, 1);
+        assert_eq!(checked(fs::read(&moved_metrics)), original_metrics);
+        checked(fs::remove_file(&metrics));
+        checked(fs::rename(&moved_metrics, &metrics));
+        assert!(!owner.production_metrics_ready());
+        assert!(!owner.flush_production_metrics());
+        assert_eq!(checked(fs::read(&metrics)), original_metrics);
+    }
+
+    #[derive(Debug)]
+    struct RejectCheckpointPublication(NduSnapshotRefV1);
+
+    impl NduReadFrontierPortV1 for RejectCheckpointPublication {
+        fn latest(&self, scope: &StableId) -> Result<NduSnapshotRefV1, NduReadVerificationErrorV1> {
+            if scope != &self.0.scope_id {
+                return Err(NduReadVerificationErrorV1::StaleFrontier);
+            }
+            Ok(self.0.clone())
+        }
+
+        fn check_checkpoint_publisher(
+            &self,
+            expected: &NduSnapshotRefV1,
+            previous: Digest32,
+        ) -> Result<(), NduReadVerificationErrorV1> {
+            if expected != &self.0 || !previous.is_zero() {
+                return Err(NduReadVerificationErrorV1::StaleFrontier);
+            }
+            Ok(())
+        }
+
+        fn compare_and_publish_checkpoint(
+            &self,
+            _expected: &NduSnapshotRefV1,
+            _read: Digest32,
+            _tick: Digest32,
+            _previous: Digest32,
+            _next: Digest32,
+        ) -> Result<Digest32, NduReadVerificationErrorV1> {
+            Err(NduReadVerificationErrorV1::CheckpointPublicationUnavailable)
+        }
+    }
+
+    #[test]
+    fn failed_control_cas_keeps_the_intent_pending_without_model_replay() {
+        let fixture = private_fixture();
+        let control = ProtocolFixtureControl::default();
+        let admitted = admitted_owner(&fixture, control.clone(), /*change_after_first*/ false);
+        let verifier = durable_read_verifier(
+            &admitted.read,
+            Arc::new(RejectCheckpointPublication(admitted.read.snapshot.clone())),
+        );
+        let admitted = attach_durable_intent(admitted, &fixture, Some(verifier));
+        let mut admitted = attach_evidence(admitted, &fixture);
+        let request = input(/*sequence*/ 1, Digest32::ZERO);
+        assert_eq!(
+            admitted
+                .owner
+                .tick_bound(request.clone(), &admitted.read, &admitted.grant),
+            Err(NeuronRuntimeError::NduStaleAfterEffect),
+        );
+        assert_eq!(control.calls.load(Ordering::SeqCst), 1);
+        assert_eq!(checked(admitted.authority.capacity()).used_nonces, 1);
+        let status = admitted
+            .owner
+            .effect_intent_status()
+            .expect("durable intent");
+        assert_eq!(status.durable_records, 1);
+        assert!(status.unresolved_tick.is_some());
+        let pending = snapshot(&mut admitted.owner);
+        assert!(
+            admitted
+                .owner
+                .tick_bound(request, &admitted.read, &admitted.grant)
+                .is_err()
+        );
+        assert_eq!(control.calls.load(Ordering::SeqCst), 1);
+        assert_eq!(snapshot(&mut admitted.owner), pending);
+        assert_eq!(
+            admitted
+                .owner
+                .effect_intent_status()
+                .unwrap()
+                .durable_records,
+            1
+        );
+        drop(admitted);
+        let recovered = checked(
+            crate::neuron_effect_bootstrap::bootstrap_durable_neuron_effect_intent_v1(
+                &fixture.0.join("effect-intent.wal"),
+                scope(),
+                native_config().generation,
+                16,
+            ),
+        );
+        assert_eq!(recovered.status().unresolved_tick, status.unresolved_tick);
+        assert_eq!(
+            recovered.can_prepare(Digest32::of_bytes(b"new-business-tick-after-restart")),
+            Err(codex_hepta_neuron::NeuronEffectIntentErrorV1::PendingReconciliation),
+        );
+    }
+}
+
+#[derive(Debug, Default)]
+struct RecordingPhaseSink {
+    events: std::sync::Mutex<Vec<codex_hepta_types::PhaseMetricEventV1>>,
+    fail: std::sync::atomic::AtomicBool,
+}
+
+impl codex_hepta_types::PhaseMetricSinkV1 for RecordingPhaseSink {
+    fn record(
+        &self,
+        event: codex_hepta_types::PhaseMetricEventV1,
+    ) -> Result<(), codex_hepta_types::PhaseMetricSinkErrorV1> {
+        if self.fail.load(std::sync::atomic::Ordering::Acquire) {
+            return Err(codex_hepta_types::PhaseMetricSinkErrorV1::Backpressure);
+        }
+        self.events
+            .lock()
+            .map_err(|_| codex_hepta_types::PhaseMetricSinkErrorV1::Unavailable)?
+            .push(event);
+        Ok(())
+    }
+
+    fn healthy(&self) -> bool {
+        !self.fail.load(std::sync::atomic::Ordering::Acquire)
+    }
+
+    fn flush(&self) -> Result<(), codex_hepta_types::PhaseMetricSinkErrorV1> {
+        if self.healthy() {
+            Ok(())
+        } else {
+            Err(codex_hepta_types::PhaseMetricSinkErrorV1::Unavailable)
+        }
+    }
+}
+
+#[test]
+fn observed_neuron_feature_is_real_and_metric_loss_is_sticky() {
+    use std::sync::atomic::AtomicU64;
+    use std::sync::atomic::Ordering;
+    use std::time::Duration;
+
+    use codex_hepta_types::Digest32;
+    use codex_hepta_types::PhaseMetricEventV1;
+    use codex_hepta_types::PhaseMetricKindV1;
+
+    let sink = RecordingPhaseSink::default();
+    let failure_count = AtomicU64::new(/*v*/ 0);
+    let scope = Digest32::of_bytes(b"scope");
+    let operation = Digest32::of_bytes(b"signed-neuron-tick");
+    super::observe_phase_v1(
+        Some(&sink),
+        &failure_count,
+        scope,
+        operation,
+        PhaseMetricKindV1::NeuronFeature,
+        Duration::from_micros(/*micros*/ 42),
+        true,
+    );
+    assert_eq!(
+        sink.events.lock().expect("retained metrics").as_slice(),
+        &[PhaseMetricEventV1 {
+            scope_digest: scope,
+            operation_digest: operation,
+            phase: PhaseMetricKindV1::NeuronFeature,
+            latency_micros: 42,
+            succeeded: true,
+        }],
+    );
+    assert_eq!(failure_count.load(Ordering::Acquire), 0);
+    sink.fail.store(true, Ordering::Release);
+    super::observe_phase_v1(
+        Some(&sink),
+        &failure_count,
+        scope,
+        operation,
+        PhaseMetricKindV1::NeuronFeature,
+        Duration::from_micros(/*micros*/ 43),
+        false,
+    );
+    assert_eq!(failure_count.load(Ordering::Acquire), 1);
+    sink.fail.store(false, Ordering::Release);
+    assert!(codex_hepta_types::PhaseMetricSinkV1::healthy(&sink));
+    assert_eq!(
+        failure_count.load(Ordering::Acquire),
+        1,
+        "recovery of telemetry health may not erase an already lost sample"
+    );
+    super::observe_phase_v1(
+        None,
+        &failure_count,
+        scope,
+        operation,
+        PhaseMetricKindV1::NeuronFeature,
+        Duration::from_micros(/*micros*/ 10),
+        false,
+    );
+    assert_eq!(failure_count.load(Ordering::Acquire), 1);
 }

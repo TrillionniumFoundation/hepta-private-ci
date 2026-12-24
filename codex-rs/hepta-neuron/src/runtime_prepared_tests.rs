@@ -309,3 +309,7 @@ fn explicit_pending_reconciliation_rejects_changed_input_anchor_and_repeat() {
     assert_eq!(control.calls, 1);
     assert_eq!(checked(runtime.journal.snapshot_bytes()), bytes);
 }
+
+#[cfg(unix)]
+#[path = "runtime_durable_tests.rs"]
+mod durable_tests;

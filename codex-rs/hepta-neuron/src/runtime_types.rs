@@ -414,6 +414,7 @@ pub enum NeuronRuntimeError {
     BootstrapWitnessPresent,
     RecoveryWitnessMismatch,
     PendingReconciliation,
+    NduStaleAfterEffect,
     /// A caller-supplied model callback is not a product inference-control adapter.
     MissingFinalUseAuthorization,
     Binding(crate::NeuronRuntimeBindingErrorV2),

@@ -469,7 +469,9 @@ async fn changed_wait_evidence_fails_verified_history_and_cold_open() {
     .execute(&mut *corruption)
     .await
     .expect("test-only corruption");
-    sqlx::query(&update_trigger)
+    // This is the original trigger from this test's private database schema;
+    // no user-supplied SQL or values are interpolated into its definition.
+    sqlx::query(sqlx::AssertSqlSafe(update_trigger))
         .execute(&mut *corruption)
         .await
         .expect("restore original event immutability trigger");

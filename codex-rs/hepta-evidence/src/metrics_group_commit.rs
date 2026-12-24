@@ -11,6 +11,7 @@ use std::fs::OpenOptions;
 use std::io::BufRead;
 use std::io::BufReader;
 use std::io::Read;
+use std::io::Seek;
 use std::io::Write;
 use std::path::Path;
 use std::time::Instant;
@@ -96,6 +97,22 @@ impl Drop for MetricsGroupCommitV1 {
     }
 }
 
+/// Release only the admission lock acquired by this open attempt. A caller
+/// may retain a cloned descriptor, so closing this File alone is insufficient
+/// to release the lock when replay returns an error.
+struct MetricsOpenLockV1<'a> {
+    file: &'a File,
+    release_on_drop: bool,
+}
+
+impl Drop for MetricsOpenLockV1<'_> {
+    fn drop(&mut self) {
+        if self.release_on_drop {
+            let _ = self.file.unlock();
+        }
+    }
+}
+
 impl MetricsGroupCommitV1 {
     pub fn open(path: impl AsRef<Path>) -> Result<Self, MetricsJournalErrorV1> {
         let path = path.as_ref();
@@ -110,8 +127,26 @@ impl MetricsGroupCommitV1 {
             options.mode(/*mode*/ 0o600);
         }
         let file = options.open(path)?;
+        Self::open_file(file)
+    }
+
+    /// Recover a journal from an already opened, read/append file descriptor.
+    /// Host owners can enforce directory and no-follow checks without reopening
+    /// the pathname between those checks and this writer's exclusive lock.
+    pub fn open_file(file: File) -> Result<Self, MetricsJournalErrorV1> {
+        if !file.metadata()?.is_file() {
+            return Err(MetricsJournalErrorV1::WriterUnavailable);
+        }
         file.try_lock()
             .map_err(|_| MetricsJournalErrorV1::WriterUnavailable)?;
+        let mut admission = MetricsOpenLockV1 {
+            file: &file,
+            release_on_drop: true,
+        };
+        // Descriptor callers may have inspected or appended the file already.
+        // Replay must always cover the complete journal from its first byte.
+        let mut replay_file = &file;
+        replay_file.rewind()?;
         let mut reader = BufReader::new(file.try_clone()?);
         let mut line = Vec::new();
         let mut total = 0_u64;
@@ -144,6 +179,10 @@ impl MetricsGroupCommitV1 {
                 .ok_or(MetricsJournalErrorV1::Capacity)?;
             head = next_head;
         }
+        // Transfer the successfully recovered lock to MetricsGroupCommitV1,
+        // whose existing Drop explicitly unlocks it before closing the File.
+        admission.release_on_drop = false;
+        drop(admission);
         Ok(Self {
             file,
             staged: Vec::new(),
@@ -354,3 +393,7 @@ fn digest_hex(s: &str) -> bool {
 #[cfg(test)]
 #[path = "metrics_group_commit_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "metrics_group_commit_opened_file_tests.rs"]
+mod opened_file_tests;

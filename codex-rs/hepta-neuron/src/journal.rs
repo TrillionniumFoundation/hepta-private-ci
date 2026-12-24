@@ -110,6 +110,13 @@ pub struct SparseJournal {
 }
 
 impl SparseJournal {
+    /// Read-only scope recorded by the actual sparse journal, not caller metadata.
+    /// This exposes no writable state or authority, and permits the signed
+    /// Neuron runtime to fence NDU admission against the journal itself.
+    pub fn scope(&self) -> JournalScope {
+        self.scope
+    }
+
     /// Maximum number of already existing segments in a single chain recovery.
     pub const MAX_CHAIN_SEGMENTS: usize = 16;
 
