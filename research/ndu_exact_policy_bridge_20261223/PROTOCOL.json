@@ -1,0 +1,60 @@
+{
+  "schema": "exact-policy-bridge-protocol-v1",
+  "purpose": "Bounded integer reference preserving the same-floor action kernel; no new RNG or model",
+  "input": {
+    "format": "Five little-endian F32 words, exactly 20 bytes",
+    "domain": "Each raw weight in [2^-16,1], finite and positive; exact normalization",
+    "integer_scale": "2^39",
+    "maximum_total": "5*2^39"
+  },
+  "law": {
+    "definition": "r_i=1/16+(11/16)*N_i/S",
+    "direct_masses": "S+11*N_i",
+    "direct_denominator": "16*S < 2^46",
+    "randomized_count16": "1+floor(11N_i/S)+floor((prefix_remainders_i+u)/S)-floor((prefix_remainders_previous+u)/S)",
+    "rounding_ticket": "uniform integer in [0,S)",
+    "action_ticket": "independent uniform integer in [0,16)",
+    "mixture_intervals_at_most": 5
+  },
+  "requirements": [
+    "At every decision, fresh U and V are mutually independent and uniform conditional on the complete pre-decision past, including hidden physical history and earlier randomness; not merely the public state",
+    "Given the decision-time past and selected action, the subsequent physical innovation/output kernel is unaffected by the auxiliary tickets except through that action; no undeclared coupling with future innovations",
+    "No reuse of a rounding ticket across decisions without a separate joint-law analysis",
+    "Rounding ticket/count realization is not an extra actor observation, carried future state, or recursive-utility event",
+    "Same actual feedback, observation graph, objective, and reward/cost definition for any path-law or NDU equivalence claim"
+  ],
+  "excludes": [
+    "Any RNG implementation or security claim",
+    "Any HIA compilation/native verification claim",
+    "Any model training, semantic-quality, speed or generalization claim",
+    "Replacement or reinterpretation of the original deterministic count16 experiment"
+  ],
+  "fixed_checks": {
+    "valid_cases": 12,
+    "expected_rejections": 21,
+    "random_samples": 0,
+    "source_before_after": "full bytes and SHA256",
+    "external_private_inputs": 0,
+    "resource": {
+      "timeout_seconds": 30,
+      "memory_max_bytes": 268435456,
+      "cpu_quota_percent": 50,
+      "nice": 15
+    },
+    "output": "One complete RESULT.json, native stdout and native exit retained",
+    "hia_u32_compatible_cases": 11,
+    "hia_u32_capacity_rejections": 1,
+    "minimum_denominator_oracle": "lcm(16, all independent Fraction probability denominators), plus hand-derived (.75,.5,.5,.5,.5) -> counts(4,3,3,3,3), M16"
+  },
+  "existing_HIA_ABI": {
+    "minimum_denominator": 16,
+    "maximum_denominator": 4294967280,
+    "multiple": 16,
+    "count_minimum": "M/16",
+    "count_maximum": "3M/4",
+    "rank": "0<=rank<M",
+    "conversion": "g=gcd(N_i); N'_i=N_i/g; S'=S/g; q_i=S'+11*N'_i; d=gcd(S',q_0,...,q_4); masses=q_i/d; M=16*S'/d, the smallest exact denominator divisible by16; reject capacity overflow",
+    "reference_proof_source_commit": "1a6622e368982ae4a9cec2a73a05572f1bb710c4",
+    "new_HIA_execution_claimed": false
+  }
+}
