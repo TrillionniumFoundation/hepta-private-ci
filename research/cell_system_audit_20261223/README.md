@@ -1,6 +1,6 @@
 # Cell 系统全仓审计与持续实现：2026-12-23
 
-综合架构、七谱系进展、条件性推导和负结果见 [AUDIT_ZH.md](AUDIT_ZH.md)，完整逐阶段原件见 [EXECUTION_EVIDENCE_ZH.md](EXECUTION_EVIDENCE_ZH.md)。第十四版前研究证据已推至a172430a，产品候选至ae3eabde；main最近核对为8ff72549。代码位于[PR #8792](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8792)，研究与原件位于[PR #8781](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8781)。候选不等于main默认启用。
+综合架构、七谱系进展、条件性推导和负结果见 [AUDIT_ZH.md](AUDIT_ZH.md)，完整逐阶段原件见 [EXECUTION_EVIDENCE_ZH.md](EXECUTION_EVIDENCE_ZH.md)。第十五版前研究证据已推至7331e12c，产品候选至ae3eabde；main最近核对为8ff72549。代码位于[PR #8792](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8792)，研究与原件位于[PR #8781](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8781)。候选不等于main默认启用。
 
 全仓结构盘点覆盖初始主线18,174路径，深入审阅七谱系/HIA/owner/学习采用等关键链；没有据此宣称逐行读完5,878个历史heads。原版本关系见 [SOURCE_PUBLICATION.json](SOURCE_PUBLICATION.json)。
 
@@ -55,3 +55,10 @@ B2实际构建与容量资格已完成：6 CLI、17 Reader、0新增native；根
 [版本信用迹实际构建](version_trace_q24_v1/actual_build/)保留323成员原包，独立ABI/栈审查得生成库最大增量29,232 B。[实际应用资格](version_trace_q24_v1/application_actual/)完成220 f0（164成功、56原生拒绝）和6 host拒绝，152项使用真实前驱输出；未知0、17源不变、13产物收齐并确认Colab释放。完整原件2,416成员，原最大迹误差满足2/2^24。它是8个参数版本槽的固定数值资格，真实learner/owner、祖先坐标与任务收益另验。
 
 [异步稳定性和退役推导](asynchronous_stability/)明确H公平性、D延迟、q<1的条件，给出H+D历史窗收缩和舍入地板。永久HOLD的恒等方向不满足全图严格收缩；本结论不被写成任意网络的稳定证明。
+
+
+## 第十五版：实际消费域与Windows原失败
+
+B1全部154片完整原归档已推；八项metadata的252成员完整原件见 [complete_originals](learn_a4_storage_b2_v3/metadata_v3r2/complete_originals/)。原正式V3因T2 next-use与V1/V2账本域矛盾主动取消，不能解释为算法负效果；[取消原件](learn_a4_storage_b2_v3/formal_v3/cancellation/)与[单行V4修复](learn_a4_storage_b2_v4/)均保留。V4另87源成员不变，原白名单和实际owner合同不放宽。
+
+原blocking-ci 51470288349有Worker5/Neuron1个Windows Os33终态测试失败，exec目标最终FLAKY；完整41 job的4 failure包含两个汇总门，不是4个独立测试失败。它与V8工作流的BuildBuddy错误分开，见 [Windows原证据](ci_ae_windows_originals_v1/)。未来学习收益、连续CJ04全套和精确最新产品CI仍须分别完成。

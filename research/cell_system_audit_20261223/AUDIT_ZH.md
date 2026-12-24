@@ -1,6 +1,6 @@
 # Hepta 细胞系统全仓结构审计、研究判断与 HIA 开发方案
 
-日期：2026-12-23，America/New_York。第十四版更新边界：研究证据已到 a172430a，产品候选已到 ae3eabde，main 最近核对为 8ff72549。各历史实验继续绑定各自的源码、工具和原始回执；本版更新不表示旧测试在最新 head 全部重跑。持续工作的时长、调用次数与成本均以实际记录为准。
+日期：2026-12-23，America/New_York。第十五版更新边界：研究证据已到 7331e12c，产品候选已到 ae3eabde，main 最近核对为 8ff72549。各历史实验继续绑定各自的源码、工具和原始回执；本版更新不表示旧测试在最新 head 全部重跑。持续工作的时长、调用次数与成本均以实际记录为准。
 
 ## 一、结论与推荐路线
 
@@ -10,7 +10,7 @@ Hepta 有建设以 cell 为基本单位的仿生 AI 系统的可行基础。现�
 
 基本设计建议为 **一套共同执行 stem、四种初始内核家族、七个功能谱系、动态实例数量**。共同执行 stem 是合同和生命周期；共享 encoder 是须测量成本与迁移效果的实现选项。七个谱系不要求七份大模型或七个常驻进程。现有框架应围绕状态、内核、日志和实际消费者做针对性重构，保留已经有效的 owner 和恢复基础。
 
-## 当前执行边界（第十四版）
+## 当前执行边界（第十五版）
 
 产品候选见 [PR #8792](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8792)，研究与原件见 [PR #8781](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8781)。两条线仍与 main 分开。结构盘点覆盖全仓，深入审阅集中于七谱系、HIA、owner、学习采用和真实消费链；没有把数千历史分支的清单称为逐行审阅。
 
@@ -20,11 +20,11 @@ Hepta 有建设以 cell 为基本单位的仿生 AI 系统的可行基础。现�
 | CJ05 分化安装 | 10→5+5 有界安装；13 定向、Neuron 386 全套通过，原失败保留 | 默认 Agentd 采用与同预算结构收益 |
 | R1 参数读取 | CURRENT 三 manifest、完整 head、原 owner 再核对；Neuron/worker 386 与 Agentd 310 各自通过 | 两代真实学习采用与独立 E |
 | A1 局部更新 | 106 native 确认返回：38 接受、68 零写拒绝；52 实际 Reader；1,285 成员原件已发布 | 人工 bias 链的机制结果还须转成真实数据学习 |
-| 基线与账本 | 基线34、成本31、采用链38、指标核心15、curator人工12项各自通过；A2 V9 30案例/133 Reader及B2容量6 CLI/17 Reader分别完成 | B1因128MiB留存失败，B2首次初始化因旧source pin失败；V3六模块修复及固定八项元数据实际通过；新正式56单元结果另验 |
-| 官方 HAR 数据 | 一次成功GET 61,005,872 bytes；原curator完成固定分区与T1 normalizer，共1,243去重窗口 | B1/B2首次正式尝试均INCOMPLETE；learner E未释放。独立curator已读E标签导出ID/hash，不能说整个任务未读E |
+| 基线与账本 | 基线34、成本31、采用链38、指标核心15、curator人工12项各自通过；A2 V9 30案例/133 Reader及B2容量6 CLI/17 Reader分别完成 | B1因128MiB留存失败，B2首次初始化因旧source pin失败；V3六模块及固定八项元数据通过；正式V3因接续窗口域矛盾主动取消；V4一行修复已推，完整56单元结果另验 |
+| 官方 HAR 数据 | 一次成功GET 61,005,872 bytes；原curator完成固定分区与T1 normalizer，共1,243去重窗口 | B1/B2首次正式尝试均INCOMPLETE；V3也未完成。前两轮learner E未释放。独立curator已读E标签导出ID/hash，不能说整个任务未读E |
 | 参数版本信用 | 同步/异步退役界、误差/容量权衡已推导；真实HIA版本迹核完成构建和29,232 B有限栈/ABI独审 | 原220 native+6 host资格实际通过，13产物收齐并确认释放；真实learner/owner接入和任务收益另验 |
-| Windows 文件锁 | 47 定向；另一次 792 全套、3 跳过；10 个 test-only 文件已推 | Windows/Bazel CI 的结果按实际 head 独立记录 |
-| V8 sandbox 配置 | 默认feature修复d4ea41d2；workflow显式feature选择修复ae3eabde，官方release/sandbox两组各6项原测试及fix/fmt通过 | ae完整CI已failure：8 Linux capability失败、6其他OS取消；本地smoke与远端源构建分开 |
+| Windows 文件锁 | 47 定向；另一次 792 全套、3 跳过；10 个 test-only 文件已推 | ae的blocking-ci两Windows分片仍有Worker5/Neuron1个Os33测试失败；exec目标最终FLAKY，另行定位 |
+| V8 sandbox 配置 | 默认feature修复d4ea41d2；workflow显式feature选择修复ae3eabde，官方release/sandbox两组各6项原测试及fix/fmt通过 | V8工作流51470288196为8 Linux capability失败、6其他OS取消；与blocking-ci的Windows失败分列 |
 
 A2 V6的编译失败、V7的期限资格失败和V8的Tokio运行时资格失败已完整发布至 `learn_a2_history_v6_v8`。V7/V8各自保留32次已核Reader及首个owned调用的未知上界，后续成功不抹去旧成本。V9只将研究驱动改为原managed-worker要求的多线程Tokio运行时，并限定1 worker、1 blocking thread；实际构建和原30案例资格均通过，133次Reader、207个Cell帧和207个witness帧，19项预期拒绝均为0模型开始。源/二进制与原截止分别核对；scoped fix原命令0、外层范围检查1，两个已有文件精确恢复后fmt及diff检查0。最终18源码与1504成员轻量原件已推，最终格式化后不重编重测，资格二进制仍绑定tested源码。尚未报告正式数据收益。CJ04原五次取消均为exit−15、非timeout，取消原件没有发起者信息；36候选/95guards/11,137文件保持不变。Worker2和Agentd5实际完成，与原Neuron5构成12项定向链；full仍须独立完成。
 
@@ -93,6 +93,14 @@ B2实际初始化失败和随后静审出的消费断点表明：只把kernel替
 
 生产开发应依次分开：核/状态schema、当前实现资格、采用迁移、实际后续消费。参数新版本不直接继承旧版本条件信用；状态迁移和共同祖先信用必须带真实映射及额外项。源码格式化后的文件身份与此前获资格的ELF身份也分别记录。该设计让新增profile或谱系沿既有owner接入，并使版本错误在派发前被定位。[本次真实失败与接线修复](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/7ac27ae2ab13d1c16cc227d7195a112490a858c1/research/cell_system_audit_20261223/learn_a4_storage_b2_v3)。
 
+### 3.7 阶段与采用合同必须共用语义域
+
+正式V3启动后的继续审阅发现：coordinator取T2首个样本做真实next-use，ledger却只接受V1/V2的ID。原训练与验证subject互斥；合法T2不能通过这条ACCEPT记录门。root主动取消原唯一job，权威终态为cancelled/-15、非timeout；不能把实现故障产生的NO_ADOPTION解释为学习规则没有改善。[原取消与诊断](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/b30ec84d95d51abcfcb793cb68f9bd65340d2c40/research/cell_system_audit_20261223/learn_a4_storage_b2_v3/formal_v3/cancellation)。
+
+V4只将probe改为当前代V1/V2固定首行，88成员中另87份不变；原白名单、owner、回执去重和一代一次真实接续使用均保留。原PROTOCOL没有硬定T2；改变的是接续输入，不是学习方法、阈值或预算。静态域关系已经核实，实际ACCEPT仍须新原调用证明。[一行修复与原件](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/3168c3421e5fea29a6d67bb5c3e9dcd9edb7e78b/research/cell_system_audit_20261223/learn_a4_storage_b2_v4)。
+
+共同stem因此还应包含数据split/role、允许用途、可用时间与encoder版本的WindowRef，以及代次、阶段、标签范围和固定允许集合的PhaseScope。调用方与消费者从同一版本合同生成允许域；数值接受、实际采用、实现故障、基础设施故障、预算停止与UNKNOWN分别记录。新分类不回写旧记录。先完成固定表示的真实学习采用链，再完成MEM/PRED→CTRL→ACT后果→LEARN的连续闭环；每条链都由实际读集和完整成本约束。
+
 ## 四、基本 stem 与分化数量
 
 ### 4.1 执行 stem 的最小内容
@@ -139,7 +147,7 @@ Communication 为跨谱系职责。一个谱系可以由可训练 DecisionCell �
 | CTRL | joint belief、state-risk与有限rollout；HIA h=0/1/2核1,531次真实调用通过；HOLD细化保留已完成基线并按剩余预算准入 | 公开 H12 消费已完成53次 native/40 VM资格；接续让实际MEM状态和动作后果进入控制模型；同belief/完整成本比较强基线，保留高折扣未决结果 |
 | VERIFY | live/cold 完整转移共用判定；独立数值/owner checker、采用链38项、成本31项实际资格 | 将完整转移检查接入 admission；故障与合法边界同时验证；测误报成本，保持未来终评规则独立 |
 | ACT | host invoke/readback、请求身份、pending、replay/reconcile | 以真实授权任务连接 action 与 outcome；重试／重启不重复执行；正常与打乱反馈归因对照 |
-| LEARN | 完整/对角信用、Q24更新、有限编辑与缓存；A1、A2 V9及B2容量各自资格；版本迹核已真实构建并完成220+6数值资格 | B2消费修复的八项元数据已通过；完成7方法×8种子×2代及独立E，再开放表示/局部规则/结构改进器 |
+| LEARN | 完整/对角信用、Q24更新、有限编辑与缓存；A1、A2 V9及B2容量各自资格；版本迹核已真实构建并完成220+6数值资格 | B2消费修复的八项元数据已通过，V4修正真实next-use样本域；完成7方法×8种子×2代及独立E，再开放表示/局部规则/结构改进器 |
 
 `joint_continual_support.py` 最初构造七个 frozen dot 实例，只把 MEM/PRED 替换为实际学习模块。因此不能把七实例清单当作七种能力已经共同训练。
 
@@ -527,7 +535,7 @@ D_{g,b}=G(I_g,M_b,B)-G(I_0,M_b,B).
 | HIA数值内核 | 未来值/局部信用/有限编辑等各自资格，版本信用迹新增220原生和6 host边界、完整云原件与释放 | 版本信用真实learner/owner、一般异步向量系统 |
 | 真实Reader及学习基础 | A1、A2 V9、B2容量资格，基线/成本/采用链，当前完整参数和owner消费 | 56正式单元、112代际闭合、独立未来E |
 | B2消费修复 | 六模块完整capacity context、两主机固定八项metadata实际通过 | 新正式研究原件与收益 |
-| 产品与平台 | Windows快照/句柄、V8默认feature和workflow选择各自修复并验证 | 当前远端CI仍因BuildBuddy能力查询失败；本地验证不替代该出口 |
+| 产品与平台 | Windows快照/句柄、V8默认feature和workflow选择各自修复并验证 | V8远端能力查询失败与blocking-ci的六个Windows锁测试失败分别处理；本地验证不替代实际runner |
 
 两次正式失败继续保留：B1在128MiB原留存上限失败，B2首次因旧V9 source pin在初始化失败。前者1,921原生/4,517 Reader和后者尚无科学unit分别计数；旧成本、UNKNOWN及learner E状态保持原义。完整控制过程也保留CJ04五次取消和CI原错误，不把子集通过、平台成功或外部补丁登记成自主RSI。
 
@@ -538,7 +546,7 @@ D_{g,b}=G(I_g,M_b,B)-G(I_0,M_b,B).
 | P0 完整转移与恢复 | live/cold判定、CJ03/CJ04状态语义及原结果冷回读已获功能资格 | 在后续组合中保持同一判断，未知原请求不重复发出 |
 | P1 实际产品消费 | owner→已提交输出→评分→后选择评估、SequenceReader与HIA MEM分别接通，组合读集已执行 | 默认provider、合格实际scorer、精确最新head的产品与CI准入 |
 | P2 连续因果链 | Sparse/MEM组合身份与当前性已执行；连续CJ04的12定向通过，五次full取消均保留；完整验收仍未闭合 | 同一owner连续macro-step、迟到/中断恢复、实际信用和完整成本 |
-| P3 两代学习 | R1/A1/A2及20+2、容量/portable资格分别完成；B1留存和B2初始化两次正式失败保留；V3接线的固定8项元数据已通过 | 冻结新身份执行56单元/112代及独立E；实际成功、收益及历史raw-to-result成本分别验收 |
+| P3 两代学习 | R1/A1/A2及20+2、容量/portable资格分别完成；B1留存/B2初始化失败及V3主动取消均保留；固定8项元数据通过，V4样本域修复已推 | 冻结新身份执行56单元/112代及独立E；实际成功、收益及历史raw-to-result成本分别验收 |
 | P4 动态结构 | CJ05有界parent→children安装已通过 | 通用体/固定七谱系/连续profile/受限结构演化四臂同信息同预算对照 |
 | P5 改进器递归增强 | 指标、对照与谱系要求已明确，没有完成实际多代改进器实验 | 同一target/预算的冻结I0、标准再训练、archive搜索和递归Ig配对比较 |
 

@@ -293,3 +293,16 @@ HeptaRuntime Colab唯一构建实际1次编译器f0、0应用f0；17科学源/25
 
 这是解析推导与独立审阅，0新增数值/model/native。八槽HIA仅在advance逻辑时钟对应H=1、D=0，birth/read不隐含衰减。朴素历史张量w*d*p*(K+1)*(D+1)是逻辑存储，不是RSS或一般下界。[完整推导及root审阅](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/80cc648b4e90c9538cccf71d0b626340495655f8/research/cell_system_audit_20261223/asynchronous_stability)。
 
+
+
+### 10.29 B1与metadata完整原件、V3主动停止和V4最小修复
+
+B1完整73,493,203 B归档的154片全部发布于644ff869，17批实际Git返回OID已逐项对应；原上传UNKNOWN与读取失败保留。B2 V3R2的8项metadata完整252成员包541,689 B发布于7bbd4739，含全部12组INPUT/BEGIN/OUTCOME、四原job控制及原source88包；原件收档不产生新案例或科学调用。
+
+B2 V3的新配方、实际curator/study GO和原binder已先发布f7dc12ad。唯一job1a2a696bd16-d253-18a5b随后由root因确定的T2/验证ID域矛盾主动取消，权威exit−15、非timeout，stdio0；创建至终态82.284秒是控制面跨度，不是完整科学成本。原运行保留，不能将工程错配推成负学习效果。V4仅改变一行next-use固定窗口选择，87个其他源成员不变；全89成员源码包和独立静审见3168c342。新正式完成和效果仍未确认。
+
+### 10.30 ae原blocking-ci的实际Windows测试失败
+
+独立于V8 run51470288196，blocking-ci run51470288349也为failure。head为ae3eabde，实际checkout2c859b80（8ff+ae）。root取得完整41 job API：23success、11cancelled、4failure、3skipped；四failure包括两个Windows测试分片和两个汇总门。
+
+原Windows shard2/job159058371074有Worker五个feature_control_v2测试Os33锁错误；shard3/job159058371102有Neuron composite bounds一个同类错误。exec_fork的wiremock原attempt期望2个请求实得1，但target最终为FLAKY；Bazel的“1 out of 9”不等于九次重试。失败日志重复打印不增加测试数。两完整原日志9,203,325/8,851,462 B已保留；本次发布六个完整原字节切片、offset/hash、完整API和root复核，未重跑CI。[原证据](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/7331e12ccf56125091defc61ef5e743b11ba4700/research/cell_system_audit_20261223/ci_ae_windows_originals_v1)。后续按具体持句柄路径修复，不把这些测试失败统一归为BuildBuddy连接问题。
