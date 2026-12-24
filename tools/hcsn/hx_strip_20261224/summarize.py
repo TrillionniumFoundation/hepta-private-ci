@@ -26,6 +26,46 @@ def require(ok):
         raise ValueError("experiment consistency check")
 
 
+def signals(fixed, names):
+    data = rows("probes", "task", names)
+    print("Layer one probes | accuracy %")
+    for task, mode in product(names, ("hx", "write")):
+        panel = [data[task, seed]["arms"][mode] for seed in SEEDS]
+        for rec, seed in zip(panel, SEEDS):
+            ref = fixed[task, seed]
+            require(
+                rec["replay"] == ref["arms"][mode]["predictions"] and rec["eval"] == ref["eval"]
+            )
+        print(
+            task,
+            mode,
+            {
+                m: round(100 * mean(r["correct"][m] / r["eval"] for r in panel), 3)
+                for m in panel[0]["correct"]
+            },
+        )
+    observed = read("observe")
+    require(observed["profile"]["control_sha256"] == read("phase")["fast"]["control_sha256"])
+    obs = observed["rows"]
+    require(len(obs) == len(fixed) and set((o["task"], o["seed"]) for o in obs) == set(fixed))
+    codes = {
+        mode + str(k) for mode, k in product(["signed", "linear", "power"], [8, 12, 16, 20, 24])
+    }
+    for o in obs:
+        ref = fixed[o["task"], o["seed"]]
+        require(o["fp32_replay"] == ref["arms"]["write"]["predictions"])
+        require(set(o["checks"]) == codes and o["points"] == 8 * 24 * ref["eval"])
+    print("Wire | positions, entries", sum(o["points"] for o in obs), sum(o["events"] for o in obs))
+    for k in obs[0]["checks"]:
+        print(
+            k,
+            {
+                a: sum(r["checks"][k][a] for r in obs)
+                for a in ("false_contact", "false_event", "missed_event", "changed")
+            },
+        )
+
+
 def results():
     names = ["pen", "digits", "speech"]
     fixed = rows("classification", "task", names)
@@ -33,7 +73,9 @@ def results():
     edit = rows("adaptation", "fold", range(6))
     stats = rows("retention", "fold", range(6))
     lm = rows("characters", None, [""])
-    require(read("inventory")["tip_manifest_sha256"] == read("branch_sources")["tip_manifest_sha256"])
+    require(
+        read("inventory")["tip_manifest_sha256"] == read("branch_sources")["tip_manifest_sha256"]
+    )
     print("Fixed budget | arm | parameters | accuracy % +/- seed SD | median wall s")
     for task in names:
         group = [fixed[task, s] for s in SEEDS]
@@ -117,12 +159,15 @@ def results():
     packed = read("pair")["records"]
     for records in [dense, packed]:
         require(
-            len(records) == len(fixed) and set((r["task"], r["seed"]) for r in records) == set(fixed)
+            len(records) == len(fixed)
+            and set((r["task"], r["seed"]) for r in records) == set(fixed)
         )
         for r in records:
             base = fixed[r["task"], r["seed"]]
             direct = base["arms"]["write"]
-            require(r["original_sha"] == direct["predictions"] and r["correct"] == direct["correct"])
+            require(
+                r["original_sha"] == direct["predictions"] and r["correct"] == direct["correct"]
+            )
             require(
                 r["rows"] == base["eval"]
                 and (
@@ -149,6 +194,7 @@ def results():
         "event time refinement difference",
         max(abs(u - v) for s, t in zip(b["crossings"], c["crossings"]) for u, v in zip(s, t)),
     )
+    signals(fixed, names)
 
 
 if __name__ == "__main__":

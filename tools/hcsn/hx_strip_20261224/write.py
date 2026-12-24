@@ -12,6 +12,8 @@ def inverse(fields, targets):
     Only use the prequalified decreasing branch. Never extrapolate past a fold.
     """
     desired = targets.double()
+    if not torch.isfinite(desired).all():
+        raise ValueError("nonfinite boundary target")
     old = torch.cat((torch.zeros_like(desired[:, :1]), desired[:, :-1]), 1)
     required = (desired - (1 - ZETA) * old) / ZETA
     lo, hi = torch.full_like(required, 0.06), torch.full_like(required, 0.46)

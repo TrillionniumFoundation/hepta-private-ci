@@ -50,12 +50,13 @@ def check():
     drive = inverse(fields, code)
     actual, last, _ = flow(fields, drive)
     torch.testing.assert_close(0.1 * actual, code, rtol=0, atol=1e-12)
-    try:
-        inverse(fields, code + 1)
-    except ValueError:
-        pass
-    else:
-        raise AssertionError("accepted an unreachable target")
+    for bad in (code + 1, code - 1, torch.full_like(code, float("nan"))):
+        try:
+            inverse(fields, bad)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("accepted an unreachable target")
     prefix, state, _ = flow(fields, drive[:, :5])
     suffix, end, _ = flow(fields, drive[:, 5:], state=state)
     torch.testing.assert_close(torch.cat([prefix, suffix], 1), actual, atol=0, rtol=0)
