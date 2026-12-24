@@ -1,0 +1,26 @@
+# 分支快照复查
+
+[全仓主树与跨分支覆盖](README.md) · [上一份目录统计](r2_inventory.json) · [本次变动](branch_refresh.json) · [更新脚本](refresh.py)
+
+2026-12-24 15:13 UTC，再读取同一远端所有分支头。主树仍为 `c85ff8b89`。按远端分支名顺序排列提交，省略名称，和上一份有序清单比对。由 5,902 项变为 **5,903 项**，对应 5,877 个不同尖端。出现一项插入和七项替换。每一替换都与先前相应尖端比较，插入项与固定主树比较。新增分支可能包含其他分支早已有的内容。有序提交差分不推断分支改名或分叉关系。
+
+逐对比对整棵目录的文件路径、对象模式和内容标识。按原[关键词和扩展名](sources.py)筛选，读取各对新增源码集合的并集，复算 Git 对象标识并按内容去重校验 **138 份、642,288 字节**。其中本研究分支相对上次为 126 份，新增项相对主树为 12 份，另外六个变化尖端在这组筛选下无新增源码对象。分支覆盖清单固定在本次分支 `2438d016`。后续本目录的提交另用实际提交树与检查程序验证。此差分不能直接加到跨分支去重总数。
+
+## 对模型判断的影响
+
+[变动尖端](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/9c9603ea36f9b67fdf19d69672e4c5358a9dafa0)相对主树增加的相关源码包括归档搬运、再现实验说明和以下既有研究。此处只检查源文件和已报告结果。
+
+- [固定表示岭回归与递归最小二乘](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9c9603ea36f9b67fdf19d69672e4c5358a9dafa0/tools/hcsn/frozen_readout_rls_20261222/README.md)的两种方法得到相同的平方损失解，分类变差。
+- [交叉熵 Newton 更新](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9c9603ea36f9b67fdf19d69672e4c5358a9dafa0/tools/hcsn/frozen_readout_ce_20261222/README.md)中，四次更新达到驻点阈值，开发集交叉熵降低，正确率也降低。它调用了读出导数。
+- [反射模型比较](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9c9603ea36f9b67fdf19d69672e4c5358a9dafa0/tools/hcsn/reflected_comparison_20261221/README.md)和[归一化 BP](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9c9603ea36f9b67fdf19d69672e4c5358a9dafa0/tools/hcsn/reflected_normalized_bp_20261222/README.md)固定原模型起点，166 个参数中只更新 32 个有效坐标。不能将其和[只用标签的从头构造](GROW.md)按同口径合并。
+
+这些结果都要求把训练目标、外层分类和求解成本分别报告。本次没有恢复已撤下的原始数据或运行归档复原程序。
+
+## 复算
+
+沿用[仓库复算环境](REPRODUCE.md)。在已具备差分中 8 对提交的树和选定源码对象时，可用以下命令复核。缺少历史对象的环境可能无法重新取得完整清单。
+
+```bash
+python refresh.py > "$out/branch_refresh.json"
+cmp "$out/branch_refresh.json" branch_refresh.json
+```
