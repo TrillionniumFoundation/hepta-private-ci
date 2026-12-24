@@ -1,0 +1,5 @@
+# V18指定时点平台与分支快照
+
+CI/refs查询后平台时钟为2026-12-24 10:45:57 UTC。原51529838132完整37jobs：11success、15in_progress、8queued、3skipped。Windows paths的9项与Bazel launcher的72项成功原日志保留；原WAL7项另在windows_wal_0344_v1。两个成功Rust目标都不是六项Neuron/Worker持锁回归。
+
+main为fd736034。比较API的前300paths未当全量；全递归tree请求因Transport closed无结果，随后完整顶层56项证明codex-rs/scripts/hia等子树未变。tools六入口只有hcsn变动，独立两份完整1216项tree对比得85个变化leaf均为JSON记录。这里只发布文件身份和原有公开CI日志，不包含已撤回的私有rawpayload、认证profile内容或原比较patch。

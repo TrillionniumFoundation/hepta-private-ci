@@ -1,6 +1,6 @@
 # Cell 系统全仓审计与持续实现：2026-12-23
 
-综合架构、七谱系进展、条件性推导和负结果见[AUDIT_ZH.md](AUDIT_ZH.md)，逐阶段原件见[EXECUTION_EVIDENCE_ZH.md](EXECUTION_EVIDENCE_ZH.md)。第十七版以研究5a89d7c1为基线，最新指定状态观测为2026-12-24 09:40:06 UTC。MEM参数产品39d15a87与Stage B测试c96eb633位于基于0344/PR8792的[draft PR #8795](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8795)；[基础产品PR #8792](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8792)、[研究PR #8781](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8781)和最近核对main8ff72549分开。候选不等于main默认启用；下方第十四至十六版条目保留当时观测，最新进展见第十七版。
+综合架构、七谱系研究、推导与负结果见[AUDIT_ZH.md](AUDIT_ZH.md)，分阶段执行记录见[EXECUTION_EVIDENCE_ZH.md](EXECUTION_EVIDENCE_ZH.md)。第十八版以研究6009985a为基线，MEM owner产品已推daf747f8，保留[draft PR #8795](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8795)与基础PR8792、研究PR8781的分工。最新分支/CI快照为平台时间2026-12-24 10:45:57 UTC，main fd736034、HIA集成候选8c1456ba。下方第十四至十七版条目保留当时状态，当前进展见第十八版。
 
 全仓结构盘点覆盖初始主线18,174路径，深入审阅七谱系/HIA/owner/学习采用等关键链；没有据此宣称逐行读完5,878个历史heads。原版本关系见 [SOURCE_PUBLICATION.json](SOURCE_PUBLICATION.json)。
 
@@ -32,7 +32,7 @@
 | [learn_a4_accounting_b1](learn_a4_accounting_b1/) | 73成员完整源可从V3+差分重建，原V3 69远端文件逐一核对；root/独立源码审通过 | 两组13次origin/history/asset真实准入通过；实际ROG输入冻结；原job因128MiB留存上限失败，完整成本已发布 |
 | [credit_memory_v1](credit_memory_v1/) | 版本尾界、有限容量与数值误差、NDU信息/因子化条件及独立审阅；异步H+D界和误差地板已推导 | 条件收缩域及真实学习收益分别验收 |
 | [MEM direct-quarter实际应用](mem_conditional_credit_v1/hia/application_actual_v2/) | 新HIA核独立33 native（10正常/23拒绝）+6 host、未知0，398成员和13产物齐全、释放确认 | 原V1环境失败保留；三核真实组合21 f0未执行 |
-| [MEM参数Stage A产品](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/39d15a87b7b075578e1f837be9cbe26edb4d3055) | 12文件、Neuron/Worker完整583/583、0skip/retry，fix/fmt与范围外恢复完成 | 成功715成员全原件已推；Stage B5与fix/fmt/最终源c96eb633完成；owner首次编译E0433，17项待验、CURRENT不自动更新 |
+| [MEM参数Stage A产品](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/39d15a87b7b075578e1f837be9cbe26edb4d3055) | 12文件、Neuron/Worker完整583/583、0skip/retry，fix/fmt与范围外恢复完成 | 成功715成员全原件已推；Stage B5与fix/fmt/最终源c96eb633完成；owner首次E0433保留，修复后403通过含17新项，最终26源daf747f8；CURRENT不自动更新 |
 | [持久快态分析](persistent_fast_state_analysis_v1/)、[信用聚合分析](mem_conditional_credit_v1/aggregation_analysis_v1/) | HOLD祖先非衰减、反馈反例与四个精确BigInt聚合例 | 条件数学与人工算术，不能替代当前七谱系稳定性或任务净收益 |
 
 A2 V9只修研究driver的Tokio MultiThread配置，1 worker/1 blocking thread；原30案例完成133 Reader、207 Cell帧/207 witness帧，19项拒绝均0模型开始。原编译392.507515240秒，资格45.850388337秒，官方数据/训练/native均0。旧失败不被新通过覆盖。scoped fix范围外两文件恢复后最终fmt完成；18份最终源码位于learn_a2_v9/final-source/，资格二进制仍对应原tested字节。
@@ -86,4 +86,14 @@ B1全部154片完整原归档已推；八项metadata的252成员完整原件见 
 2026-12-24 09:40:06 UTC只读原V4 job状态仍running，未读取运行中E。0344的[blocking-ci51529838132](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51529838132)已取全33 job：4success/27queued/2skipped；Windows WAL原7项已通过，其余7个显式Windows门queued。WAL目标不覆盖六项Worker/Neuron锁回归；[完整原日志](windows_wal_0344_v1/)独立保留。该指定时点快照不等于终态或main启用。旧失败、未完成成本及正在运行的正式研究保持各自边界。
 
 
-本版 09:40:06 UTC 原状态与 CI 全 33 项见 [固定快照](v17_snapshot_20261224_094006/)；Stage B 的原测试、最终差分和恢复回执见 [Stage B 关键原件](mem_conditional_credit_v1/rust_stage_b_actual_v1/)。此处各计数只对应各自原始作业。
+第十七版09:40:06 UTC当时原状态与CI全33项保留于[v17固定快照](v17_snapshot_20261224_094006/)；本版更新见[v18固定快照](v18_snapshot_20261224_104557/)。Stage B原测试、最终差分和恢复回执见[Stage B原件](mem_conditional_credit_v1/rust_stage_b_actual_v1/)。各计数只对应各自原始作业。
+
+## 第十八版：持久信用owner已发布，当前HIA漂移已复现修正
+
+- [产品daf747f8](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/daf747f89c32a3937db88c599522ef5842b191f0)发布26源，owner完整Neuron403通过含17新项、0skip/retry；[原测试](mem_conditional_credit_v1/rust_owner_v5_test_actual_v1/)和[最终范围/格式复核](mem_conditional_credit_v1/rust_owner_final_actual_v1/)分别保留。非Unix测试辅助修正未声称Windows执行；fmt后没有重测。
+- [当前HIA增量](hia_candidate_8c1456_delta/)列179提交/964路径及逐文件阅读范围。独立生产者常量与实际源码不匹配已通过9项before/after复现：8ok/1FAIL→9ok。修复仅两文件；实际官方wheel25成员完全匹配原pins。Rust full门、新example和5case互操作仍须执行。
+- 21 native双parent链的6个资格模块已静态审阅，普通Worker门和实际组合尚未执行。原2quarter+6trace+13MEM预算、原截止、完整BEGIN/RETURN及恢复0重派要求不变；参数候选仍无自动采用权限。
+- CI完整37项11success/15in_progress/8queued/3skipped。Windows新paths9与原WAL7分别成功，均不替代Neuron/Worker锁回归；六个Windows Bazel门在跑。main新隐私修订未改变codex-rs/scripts/hia源码子树；本轮准备不恢复已撤回档案。
+- 原正式V4最近权威状态仍running，保持56单元/112代与唯一E门；没有运行中E结果或RSI收益声明。
+
+本版精确ref、完整37项CI、Windows paths原日志及main树对比见[v18快照](v18_snapshot_20261224_104557/)。各历史失败、未知成本与未完成出口继续保留。

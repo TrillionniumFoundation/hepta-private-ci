@@ -1,6 +1,6 @@
-# Hepta 细胞系统第十七版：逐阶段实现与运行原件
+# Hepta 细胞系统第十八版：逐阶段实现与运行原件
 
-本文件保留综合审计第十节的全部逐阶段证据；原10.1–10.33继续保留各自当时状态，并把旧545门准确注明为带--lib的library suite。第十七版研究基线为a61c81d6，新增MEM参数产品39d15a87叠放于0344d651；main最近核对仍为8ff72549。最新指定状态观测为2026-12-24 09:40:06 UTC。总判断、七谱系方案、推导及下一步验收见[AUDIT_ZH.md](AUDIT_ZH.md)。每项结果绑定原执行源码与条件；后续资格不覆盖旧失败、重算旧费用或把格式化后的字节冒充已重编测试。
+本文件保留各阶段当时的执行记录，不回写旧失败或旧快照。当前研究基线6009985a，新增产品owner至daf747f8，main最新fd736034、HIA集成候选8c1456ba。平台记录时间2026-12-24 10:45:57 UTC的CI/refs见V18快照。总判断与研究方案见[AUDIT_ZH.md](AUDIT_ZH.md)。当前新增进展在10.38之后；原10.1–10.37继续表示各自当时状态，测试计数不跨队列拼成一次全套成功。
 
 ## 十、本次实际关闭的缺口与发布
 
@@ -373,4 +373,32 @@ Stage A成功完整原件已推[5a89d7c1](https://github.com/TrillionniumFoundat
 同一观测点，0344的[blocking-ci run51529838132](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51529838132)以jobs?per_page=100取得全部33项：4success、27queued、2skipped。[Windows WAL159275637588](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51529838132/job/159275637588)为completed/success，原完整日志确认checkout0344、scope_lane_wal目标7/7通过、189 filtered、0retry，UUID3ee880f5-c971-4dfa-ab0e-d20cb854ae89、Nextest0.123 s。另7个显式Windows门仍queued，native-main skipped；WAL目标没有执行六项Worker/Neuron文件锁回归，不能将其视为后者的成功。[完整原WAL日志和API](windows_wal_0344_v1/)已推2045ef31，本版保留新的完整33项快照。此前仅第一页30项的投影不作为全33当前统计。本段是指定时点快照，不替代后续原CI终态，也不把Linux583/545登记为跨平台或完整MEM–LEARN闭环通过。
 
 
-本版 09:40:06 UTC 原状态与 CI 全 33 项见 [固定快照](v17_snapshot_20261224_094006/)；Stage B 的原测试、最终差分和恢复回执见 [Stage B 关键原件](mem_conditional_credit_v1/rust_stage_b_actual_v1/)。此处各计数只对应各自原始作业。
+第十七版09:40:06 UTC当时原状态与CI全33项保留于[v17固定快照](v17_snapshot_20261224_094006/)；本版更新见[v18固定快照](v18_snapshot_20261224_104557/)。Stage B原测试、最终差分和恢复回执见[Stage B原件](mem_conditional_credit_v1/rust_stage_b_actual_v1/)。各计数只对应各自原始作业。
+
+### 10.38 持久信用owner的完整403门与最终发布
+
+最初E0433发生于测试support使用未声明tempfile，未运行Nextest。一次source-apply因实际0600与旧预期0644不符，在写入前拒绝；原失败保留。修复使用std独占临时目录，不新增依赖。V5原h作业1a2a783a002-d253-1ab04实际0，Nextest UUID1d0ead7b-fa73-402b-a2b2-195f81cf0099：403通过、0跳过、0重试，17项新owner测试各一次包含在403内。7个binary、6个非空JUnit suite；完整JUnit82,239B和stderr162,914B已保存。原compile8.46s、Nextest11.483s嵌在supervisor20,277ms中，不相加为CPU。
+
+随后非Unix cfg(test)临时目录辅助代码做同类std修正，生产前缀不变；Linux403未执行该cfg，不能声称Windows通过。原scoped fix0只另删unused Decoder import，postfix观察0；fmt0后final观察0。最终26候选、11继承A文件、40范围外守卫和全部已选frontier核对完成，无范围外变更。root逐项读72个词法残差及2个macro逗号上下文；第二审阅读全部213尾逗号上下文。3个字符串顺序差异仅完整path/mod配对排序，没有识别出fmt引入的语义变化，未扩大normalizer消去残差。
+
+最终26源发布[daf747f8](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/daf747f89c32a3937db88c599522ef5842b191f0)，parent c96eb633。已测manifest a111684c…与最终manifest2a7916e1…分别保留，没有fmt后重测。原协议测试不执行真实HIA端口；21 native双parent链、候选采用、独立未来任务和RSI仍是独立出口。[原测试](mem_conditional_credit_v1/rust_owner_v5_test_actual_v1/)与[最终复核](mem_conditional_credit_v1/rust_owner_final_actual_v1/)已推，完整证据归档另收档。
+
+### 10.39 当前HIA增量、生产者指纹漂移及实际九项回归
+
+PR8667当前head8c1456ba相对旧2855028为179提交、964路径（812新增、151修改、1删除）。以固定8ff main比较，其中703路径一致，261是专项重点；这些清单不是逐行审完964项。V1阅读覆盖102不同路径，其中93重点路径，余168继续审阅。manifest116条为111opt-in生产及5oracle，不代表111个不同数值算子或默认产品采用。
+
+静态审计发现generation tokenizer Rust的独立PRODUCER_SHA256仍为c9d493…，当前Python完整源码为05f3b47…，因此在子进程前拒绝。历史原producer在23c415fe确认，完整22982B差分和独立AST忽略位置比较显示此次原producer变动为格式；实际产物的owner身份仍随producer SHA变化，不能假定产物身份相同。
+
+最小修复只更新Rust该常量，并新增一项源码SHA漂移回归。当前helper和25项runtime pins保持原样。实际从官方PyPI文件取得一次0.22.1 ABI3 wheel，3,250,221B，SHA e2ef6063…；25个固定成员10,578,023B全部逐字核对，未导入引擎。隔离准备仅物化10,970源路径（114,207,118B），所有撤下的研究/资格/私有档案根排除；共同refs不变、仅两候选文件修改、diff-check0。
+
+九项独立before/after原作业1a2a7a9b9c4-d253-1b0ec实际0且完整留存：before五文件副本与after共享相同producer/helper/pins及新9-test源码，仅Rust为原旧常量；原before实际8ok+新增指纹断言FAIL/exit1，after实际9ok/exit0，0跳过/重试。失败日志保留两个完整SHA；SOURCE_BEFORE/AFTER相同。RESULT3965B SHA4aedb404…，末尾OBSERVED346B SHA5ba1eda7…在原60s内。两子进程65,698,374ns与48,354,442ns嵌在整体134,138,284ns报告前跨度中。18次test invocation只有9个不同用例，不能称18项独立测试。
+
+这一步没有运行Rust、tokenizer引擎、生产模型或Memory消费者。接着须完整Context Compiler just test、从该源新建example、原5case互操作、scoped fix/fmt及范围核对；旧ELF不得继承本次修复资格。原材料见[HIA当前专项](hia_candidate_8c1456_delta/)与本版保存的精确回归原件。
+
+### 10.40 main隐私更新与37-job平台快照
+
+10:45:57 UTC完整CI API返回37项：11success/15in_progress/8queued/3skipped。与旧33项相比，rust-ci前置成功后增加4项下游job；旧33是当时快照，不是固定总数。Windows paths159275637117实际运行codex-hepta-paths9/9、0skip，UUIDb674bbad-0417-4dfe-aa4c-41b4dae3296d，另有Bazel launcher Python72项通过；原WAL7项为另一target。两者均不覆盖六项Neuron/Worker锁回归；六个Windows Bazel门仍in_progress，native-main skipped。
+
+main从6e2a66至fd736034新增一项隐私路径修订。Git比较API只返前300paths，未将其当全量；两次全递归树请求Transport closed后改查完整56项顶层树，确认仅evidence/qualification/research/tools变动。tools完整6项比较仅hcsn变化，再核两份完整1216项hcsn树，85个leaf变化均为JSON记录，Rust/HIA/Python源码未变。撤回私有payload未读取或恢复，也不将原比较patch公开。构建所需tools/argument-comment-lint子树原样。
+
+正式V4最近仅检查原h作业state，仍running，同一PID/InvocationID；未查看运行中科学输出或E，没有新任务、续期或重派。这些状态各有自己的观测时点，不能从经过时间推断112代际闭合或独立E结果。
