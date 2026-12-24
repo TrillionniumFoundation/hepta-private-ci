@@ -1,0 +1,32 @@
+{
+  "schema": "ndu.encoder0.affine.actual-first-attempt.v1",
+  "actual_H": {
+    "job_id": "1a2a864eab2-d253-1d1b6",
+    "state": "failed",
+    "exit_code": 1,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "stdout_bytes": 183,
+    "stderr_bytes": 0,
+    "timed_out": false,
+    "cancelled": false
+  },
+  "request_digest": "db07c6d93013520aaca938d283109e34657dd8367a8650111b29e3e60c7cc05f",
+  "stdout": "{\"case_attempts\": 0, \"case_returns\": 0, \"complete\": false, \"elapsed_through_metadata_ns\": 123999761, \"final_bytes\": 1432, \"final_files\": 2, \"passed\": false, \"proof_admission\": false}\n",
+  "stderr": "",
+  "source_commit": "fcb3ed11c24082126554f8ccf3062227066d8300",
+  "review_commit": "e92e05ed3e80f45ff97cb768dcfc0c17663d6232",
+  "actual_complete_originals": 2,
+  "actual_original_bytes": 1432,
+  "both_originals_full_readback": true,
+  "first_failure": "model_layout_source",
+  "cause": "Historical preflight MODEL_INPUTS has the same 21 layout rows but full_flat_parent_sha256=null. Actual parent file passes its complete pinned read. A separate revision must bind the actual producer record; the historical preflight stays unchanged.",
+  "model_builds": 0,
+  "native_cases_attempted": 0,
+  "remaining_cases_not_run": 28,
+  "retry_of_original_request": false,
+  "new_revision_executed": false
+}
