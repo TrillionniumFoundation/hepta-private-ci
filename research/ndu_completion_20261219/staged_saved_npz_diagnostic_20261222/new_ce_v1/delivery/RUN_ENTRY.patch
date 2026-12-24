@@ -1,0 +1,97 @@
+--- prior-cheap-revision_02/run_cheap.py
++++ core_review_v1/run_ce.py
+@@ -1,4 +1,4 @@
+-"""One bounded stdlib saved-value diagnostic; this entry never invokes an old main."""
++"""New saved-NPZ CE plus fixed context support; the original diagnostic main is never invoked."""
+ import hashlib
+ import importlib.util
+ import json
+@@ -10,16 +10,17 @@
+ import sys
+ import time
+ 
+-ROOT=Path("/home/qian-qi/.cache/ndu-staged-accepted-npz-cheap-diagnostic-source-282018167c22-v1/revision_02")
+-OWNED=Path("/home/qian-qi/.cache/ndu-staged-accepted-npz-cheap-diagnostic-result-282018167c22-v2")
++ROOT=Path("/home/qian-qi/.cache/ndu-staged-accepted-npz-ce-diagnostic-source-282018167c22-v1/core_review_v1")
++OWNED=Path("/home/qian-qi/.cache/ndu-staged-accepted-npz-ce-diagnostic-result-282018167c22-v1")
+ OUTPUT,CACHE=OWNED/"result_v1",OWNED/"cache_v1"
+ READ_BYTES=512<<20
+ READ_FILES=640
+ STAT=("st_dev","st_ino","st_mode","st_nlink","st_size","st_mtime_ns","st_ctime_ns")
+ MODULES=("exact_cost","bounded_npz","baseline_io","hard_mac_actual","staged_payload_saved",
+-         "npz_cheap_math","npz_cheap_rows","npz_cheap_study","npz_cheap_io")
++         "npz_cheap_math","npz_cheap_rows","npz_cheap_study","npz_cheap_io","interval_math",
++         "saved_ce_functions","npz_ce_budget","npz_ce_core","npz_ce_robust","npz_ce_io","npz_ce_study")
+ WALL,CPU=time.perf_counter_ns(),time.process_time_ns()
+-PHASE={"deadline_ns":160000000000}
++PHASE={"deadline_ns":270000000000}
+ STARTUP={"attempts":0,"returned":0,"bytes_read":0,"events":[],"cleanup_failures":[]}
+ SPECIAL={"maps_read_attempts":0,"maps_read_calls":0,"maps_bytes_requested":0,"maps_bytes_returned":0,
+          "maps_events":[],"cleanup_failures":[]}
+@@ -98,7 +99,7 @@
+     raw,pin=startup_read(ROOT/"SOURCE_MANIFEST.json",limit=1<<16)
+     need(pin["sha256"]==sys.argv[2],"new_source_manifest_SHA")
+     manifest=parse(raw)
+-    need(manifest["schema"]=="hepta.staged-three-NPZ.diagnostic-source.v1"
++    need(manifest["schema"]=="hepta.staged-three-NPZ.new-CE-source.v1"
+          and manifest["source_root"]==str(ROOT) and 1<=len(manifest["files"])<=32,"new_source_manifest_contract")
+     found={"SOURCE_MANIFEST.json":pin};values={}
+     for name,declared in manifest["files"].items():
+@@ -192,7 +193,7 @@
+ def main():
+     need(__debug__ and sys.flags.optimize==0 and sys.flags.isolated==sys.flags.no_site==1
+          and sys.flags.dont_write_bytecode==1 and sys.byteorder=="little"
+-         and tuple(sys.version_info[:3])==(3,14,4) and Path(__file__).resolve()==ROOT/"run_cheap.py"
++         and tuple(sys.version_info[:3])==(3,14,4) and Path(__file__).resolve()==ROOT/"run_ce.py"
+          and Path(sys.executable).resolve()==Path("/usr/bin/python3.14")
+          and sys.pycache_prefix==str(CACHE),"fixed_new_diagnostic_interpreter_and_flags")
+     need(OWNED.parent.resolve(strict=True)==OWNED.parent and not OWNED.exists() and not OWNED.is_symlink()
+@@ -210,14 +211,16 @@
+         NPZ_open_attempts=51,NPZ_open_returned=51,NPY_member_read_attempts=1251,
+         NPY_member_read_returned=1251,NPY_uncompressed_bytes_read=96<<20)
+     reads=modules["baseline_io"].Reads(check,caps)
+-    outputs=modules["npz_cheap_io"].Outputs(OUTPUT,reads,check)
++    outputs=modules["npz_ce_io"].Outputs(OUTPUT,reads,check)
+     first=diagnosis=runtime_after=source_after=None
+     cleanup=[]
+     try:
+         outputs.save("RUNTIME_BEFORE.json",runtime_before)
+-        diagnosis=modules["npz_cheap_study"].execute(parse(values["INPUTS.json"]),reads,outputs,check)
++        diagnosis=modules["npz_ce_study"].execute(parse(values["INPUTS.json"]),
++            parse(values["PRIOR_CHEAP_INPUTS.json"]),parse(values["PRIOR_CHEAP_SOURCE.json"]),
++            values,reads,outputs,check)
+     except BaseException as error:first=error
+-    PHASE["deadline_ns"]=175000000000
++    PHASE["deadline_ns"]=290000000000
+     def finish(label,action):
+         nonlocal first
+         try:return action()
+@@ -238,7 +241,7 @@
+     compared=(diagnosis is not None and diagnosis["complete"] and diagnosis["all_requested_saved_value_comparisons_equal"])
+     status=("unresolved_incomplete" if first is not None else
+             "verified_equal" if compared else "complete_with_saved_value_difference")
+-    result=dict(schema="hepta.staged-three-NPZ.new-zero-exp-result.v1",status=status,
++    result=dict(schema="hepta.staged-three-NPZ.new-interval-result.v1",status=status,
+         complete=first is None,diagnosis=diagnosis,partial_state=outputs.snapshot(),
+         first_failure=None if first is None else failure(first),cleanup_failures=cleanup,
+         source_before=source_before,source_after=source_after,runtime_first_last_files_equal=
+@@ -249,13 +252,16 @@
+         timing_scope="Script ledger start after stdlib imports; whole-request timing belongs to the Root H receipt.",
+         peak_RSS_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+         final_acceptance_requires_actual_H_exit_zero=True,original_trace_restored=False,
+-        original_history_gate_released=False,new_model_calls=0,new_exp_log_calls=0,new_reverse_API_calls=0,new_LP_solves=0)
++        original_history_gate_released=False,new_model_calls=0,new_reverse_API_calls=0,new_LP_solves=0,
++        new_exp_log_calls={k:modules["interval_math"].COUNTS.get(k,0) for k in
++            ("exp_interval_calls","log_interval_calls","CE_interval_calls")})
+     finish("save_result",lambda:outputs.save("RESULT.json",result))
+     listed={name:{key:pin[key] for key in ("bytes","sha256")} for name,pin in outputs.files.items()}
+     finish("save_manifest",lambda:outputs.save("MANIFEST.json",dict(schema="hepta.new-NPZ-diagnostic.outputs.v1",files=listed)))
+     inventory=finish("final_complete_output_readback",outputs.inventory)
+-    expected=set(modules["npz_cheap_io"].EXPECTED_STREAMS)|{
+-        str(seed)+"_k"+str(k)+"_NEW_CHEAP_SUMMARY.json" for seed,k in modules["npz_cheap_study"].TRIALS}
++    expected=set(modules["npz_ce_io"].EXPECTED_STREAMS)|{
++        str(seed)+"_k"+str(k)+suffix for seed,k in modules["npz_ce_study"].TRIALS
++        for suffix in ("_NEW_CE_SUMMARY.json","_NEW_MOMENTS.json","_NEW_ROBUST.json")}
+     expected|={"RUNTIME_BEFORE.json","RUNTIME_AFTER.json","RESULT.json","MANIFEST.json"}
+     if first is None:
+         finish("final_output_inventory",lambda:need(inventory is not None and set(inventory)==expected
