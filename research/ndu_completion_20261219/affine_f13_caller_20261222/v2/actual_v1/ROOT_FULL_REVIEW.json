@@ -1,0 +1,304 @@
+{
+  "schema": "hepta.root.f13-full-actual-review.v1",
+  "client_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "actual_H": {
+    "job_id": "1a2a93c4fd9-d253-1efe2",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "stdout_bytes": 285,
+    "stderr_bytes": 0,
+    "timed_out": false,
+    "cancelled": false
+  },
+  "request_digest": "ab7064f2e455077df0bb3e9228ca65e1bf489d63026e568ef8dc99cab43b0c0f",
+  "source_publication": "3e999d80d7403ad66d621a31e5b6b70f899e4b98",
+  "files": 23,
+  "bytes": 270082,
+  "all_root_full_read_sha_manifest_matched": true,
+  "case_count": 17,
+  "solver_checks": {
+    "answers": {
+      "sat": 6,
+      "unknown": 0,
+      "unsat": 4
+    },
+    "planned_max": 10,
+    "returned": 10,
+    "started": 10
+  },
+  "pairs": [
+    {
+      "name": "caller_contract_nonvacuous",
+      "expected": "sat",
+      "result": "sat",
+      "query_bytes": 2143,
+      "query_sha256": "50f0c2d18d742c8359e43e4f1dad5569b487051f2c8aff7e7a928d9cda940410",
+      "result_bytes": 795,
+      "result_sha256": "dc08741ceb59c063ac3512cd8794a2a261de256b7e86bc7b18810c19d9f1f912",
+      "exact_result_projection": true
+    },
+    {
+      "name": "machine_memory_access_bounds",
+      "expected": "unsat",
+      "result": "unsat",
+      "query_bytes": 2149,
+      "query_sha256": "269f89ca2d5afbd29766f056ad933352cd4e1ed91053d278fae2d85f169f6150",
+      "result_bytes": 402,
+      "result_sha256": "3249215ca493f14ab9e31fd7850537356623011fdf1ad060563d1c79c689683e",
+      "exact_result_projection": true
+    },
+    {
+      "name": "sysv_stack_alignment_and_preservation",
+      "expected": "unsat",
+      "result": "unsat",
+      "query_bytes": 13404,
+      "query_sha256": "c862d3bb2833421dce22256ce98e6a4d3aa1578aa689cf8856d4f6f3043e4022",
+      "result_bytes": 421,
+      "result_sha256": "09795f3850a723e9635f475e3cfae3b75ba5dbf3abe203e2fa40e52dbf43eb91",
+      "exact_result_projection": true
+    },
+    {
+      "name": "all_inputs_reach_a_terminal_model_outcome",
+      "expected": "unsat",
+      "result": "unsat",
+      "query_bytes": 12383,
+      "query_sha256": "42d467aebd1a2e373a8943eb2909d37de20f8d58a9d92ca64aa7644651afff40",
+      "result_bytes": 427,
+      "result_sha256": "938e65241aa0328e32974914bb3b8f3db2d24927eb9b83103546a88db92211d7",
+      "exact_result_projection": true
+    },
+    {
+      "name": "core_to_final_image_return_abort_and_caller_bytes",
+      "expected": "unsat",
+      "result": "unsat",
+      "query_bytes": 30281,
+      "query_sha256": "191db55f4b20bcbcd59005c5a0f4b9e34036c68a0401f3e129cb8e16595ab113",
+      "result_bytes": 443,
+      "result_sha256": "de8b0abdfc57d45cf280996d250d1b00735e03a11c9436992be6a26f97abc7e3",
+      "exact_result_projection": true
+    },
+    {
+      "name": "F13_argument_slot_mutant",
+      "expected": "sat",
+      "result": "sat",
+      "query_bytes": 36012,
+      "query_sha256": "b8a7ee9f04bf8c6828b08fd8f92a3bc96a947529489a8dac3f379900e3afc09b",
+      "result_bytes": 4247,
+      "result_sha256": "b3f74eb2e354fc8162046091cfa457a08211e0645114bb9c498132e57a7a0233",
+      "exact_result_projection": true
+    },
+    {
+      "name": "F14_return_word_mutant",
+      "expected": "sat",
+      "result": "sat",
+      "query_bytes": 13471,
+      "query_sha256": "fbdc49603f2c1d98b9a09753440b8f58fa9d3e5f6ab18087dabd00af7690f72a",
+      "result_bytes": 1062,
+      "result_sha256": "eda225be78879830100d2f280c0547d36bf045a1b9f953e7967b8a4842e9c1fb",
+      "exact_result_projection": true
+    },
+    {
+      "name": "F15_abort_external_write_mutant",
+      "expected": "sat",
+      "result": "sat",
+      "query_bytes": 31305,
+      "query_sha256": "c2ec56978579094f3a784d756787c93374d3d1db017fc94cabe6e23c875a33e1",
+      "result_bytes": 2770,
+      "result_sha256": "365d5d1247ba9fc1bf6e7f1cd81f659c1d1ab6cbc6485f060b5827fdc3d1f07c",
+      "exact_result_projection": true
+    },
+    {
+      "name": "F16_preserved_register_mutant",
+      "expected": "sat",
+      "result": "sat",
+      "query_bytes": 13509,
+      "query_sha256": "c53f0896827c97dc8b40f6f2e019ad7c842d76fe1225d119a19eb5ac56628ff8",
+      "result_bytes": 1101,
+      "result_sha256": "94d06d7e88ed04aedfaf354403fc68cf845b4341db0a9f4d1cbcb1d6f1bbc519",
+      "exact_result_projection": true
+    },
+    {
+      "name": "F17_IMUL_replaced_by_ADD",
+      "expected": "sat",
+      "result": "sat",
+      "query_bytes": 40688,
+      "query_sha256": "0bd2dab2d21a1637aa5e59a1145b67080174c5f9b39844e856693ded9dfc62ba",
+      "result_bytes": 1641,
+      "result_sha256": "570e42141937412602f7992f901603f44eebd5a94e023ea3506bedd019b289e4",
+      "exact_result_projection": true
+    }
+  ],
+  "source_before_after_equal": true,
+  "counts": {
+    "core": {
+      "complete": true,
+      "processed_blocks": 13,
+      "processed_operations": 147,
+      "pruned_false_paths": 30,
+      "started": true,
+      "summary_calls": 4,
+      "terminal_outcomes": 8
+    },
+    "machine_steps": 910,
+    "machine_states": 34,
+    "machine_outcomes": 8,
+    "summary_applications": 8,
+    "imul_steps": 16,
+    "decoded_instructions": 400
+  },
+  "caller_scope": "complete fixed f13 conditional Python-model composition",
+  "hardware_ISA_proved": false,
+  "whole_affine_proved": false,
+  "production_adopted": false,
+  "archive": {
+    "filename": "F13_ACTUAL_ORIGINALS.zip",
+    "bytes": 274246,
+    "sha256": "167a87b0384cb73f20592c69888fc7881307b5f76e2b7ade756bb21dbb7a759f",
+    "method": "ZIP32 STORE UTF-8",
+    "original_files": 23,
+    "original_bytes": 270082,
+    "all_stored_members_compared_to_full_root_originals": true,
+    "independent_archive_library_validation": false
+  },
+  "original_metadata": [
+    {
+      "name": "OUTPUT_MANIFEST.json",
+      "bytes": 4227,
+      "sha256": "31d3394da51d7c694ee429c4a493db800f1088072cd8a7623faa9571da5f0338"
+    },
+    {
+      "name": "RESULT.json",
+      "bytes": 35872,
+      "sha256": "e066df4067c0ffb564d27b1d3997045bc2e8ed93ed4605eea710546c92c1fd85"
+    },
+    {
+      "name": "F13_PROOF.json",
+      "bytes": 21329,
+      "sha256": "743fe2d02598a93cb4f6896bb023adc6336490796b2dd93ce25ec83bade44efd"
+    }
+  ],
+  "source_freeze_sha256": "e5043d6c52084b7807fb09e43cfa1a44c511f6c1400c2c0ae1fd4f817809789a",
+  "actual_stdout": {
+    "passed": true,
+    "cases": 17,
+    "files": 23,
+    "bytes": 270082,
+    "tracked_io_final": {
+      "read_calls": 2349,
+      "os_open_attempts": 2349,
+      "os_read_calls": 5278,
+      "os_close_attempts": 2349,
+      "read_reserved": 74735426,
+      "read_returned": 74733077
+    },
+    "elapsed_before_stdout_seconds": 2.7727624610997736
+  },
+  "finite_refusals": [
+    {
+      "name": "F04_changed_full_image",
+      "passed": true,
+      "type": "SafeCoreRejected",
+      "message": "E_HIA_SAFE_CORE: retained input identity: image"
+    },
+    {
+      "name": "F05_wrong_E8_target",
+      "passed": true,
+      "type": "SafeCoreMachineRejected",
+      "message": "E_HIA_SAFE_CORE_MACHINE: one exact f13 E8 target"
+    },
+    {
+      "name": "F06_missing_f12_member",
+      "passed": true,
+      "type": "SafeCoreRejected",
+      "message": "E_HIA_SAFE_CORE: all 21 actual f12 original files"
+    },
+    {
+      "name": "F07_changed_f12_query",
+      "passed": true,
+      "type": "SafeCoreRejected",
+      "message": "E_HIA_SAFE_CORE: f12 retained member:queries/f12-00-caller_contract_nonvacuous.smt2"
+    },
+    {
+      "name": "F08_missing_new_query",
+      "passed": true,
+      "type": "SafeCoreRejected",
+      "message": "E_HIA_SAFE_CORE: f13 complete five-query evidence"
+    },
+    {
+      "name": "F09_missing_text_premise",
+      "passed": true,
+      "type": "SafeCoreRejected",
+      "message": "E_HIA_SAFE_CORE: f13 explicit immutable/separated code premise"
+    },
+    {
+      "name": "F10_no_whole_promotion",
+      "passed": true,
+      "type": "SafeCoreRejected",
+      "message": "E_HIA_SAFE_CORE: f13 receipt must not promote:whole_affine_lowering_refinement"
+    },
+    {
+      "name": "F11_wrong_IMUL_operand",
+      "passed": true,
+      "type": "SafeCoreMachineRejected",
+      "message": "E_HIA_SAFE_CORE_MACHINE: four exact f13 IMUL sites"
+    },
+    {
+      "name": "F12_missing_actual_callee_pins",
+      "passed": true,
+      "type": "SafeCoreRejected",
+      "message": "E_HIA_SAFE_CORE: three actual f12 metadata pins required"
+    }
+  ],
+  "source_scope": {
+    "all_new_8_runtime_hashes_match_published": true,
+    "source_inherited_compiler_input_retained_all_before_after_equal": true,
+    "actual_f12_files": 21,
+    "actual_f12_bytes": 499834,
+    "prior_callee_solver_replays": 0,
+    "new_Native_calls": 0,
+    "new_HIA_compiler_calls": 0,
+    "new_neural_model_calls": 0,
+    "first_error": null,
+    "cleanup_errors": []
+  },
+  "model_scope": {
+    "full_function_range": [
+      26802,
+      29314
+    ],
+    "body_bytes": 2512,
+    "four_imul_static_sites": [
+      1832,
+      1857,
+      1882,
+      1907
+    ],
+    "imul_dynamic_events": 16,
+    "one_static_callee": "f12",
+    "model_callee_applications_per_side": 4,
+    "maximum_calls_per_concrete_path": 1,
+    "private_child_offsets": [
+      -10112,
+      -1920
+    ],
+    "combined_stack_bytes_premise": 12288,
+    "callee_termination_and_frame_contracts_are_premises": true,
+    "immutable_text_and_caller_storage_are_premises": true,
+    "whole_affine_proved": false,
+    "hardware_ISA_proved": false,
+    "production_adopted": false,
+    "serialized_receipt_authorizes_execution": false
+  },
+  "remaining": [
+    "public caller-to-f13 reachability and all other bodies",
+    "hardware/loader validity of immutable text and stack separation",
+    "whole-affine three-buffer effects and hardware ISA",
+    "original public lowering_refinement and production admission"
+  ]
+}
