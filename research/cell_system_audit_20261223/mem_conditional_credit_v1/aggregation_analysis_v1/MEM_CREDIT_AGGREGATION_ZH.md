@@ -147,7 +147,7 @@ D_\theta\sum_i a_i\ell_i
 ## 关联材料与复现
 
 在支持 BigInt 的 Node.js 上运行同目录的
-\`node verify_mem_credit_aggregation_v1.cjs\`，可输出全部四个算例。root 本次实际运行的是该文件同一函数体，位于 tools 的 JavaScript isolate 内；CommonJS 导出及打印包装没有参与算术。原始结果单列整数分子与分母，未使用浮点近似。
+`node verify_mem_credit_aggregation_v1.cjs`，可输出全部四个算例。root 本次实际运行的是该文件同一函数体，位于 tools 的 JavaScript isolate 内；CommonJS 导出及打印包装没有参与算术。原始结果单列整数分子与分母，未使用浮点近似。
 
 - [固定实现规格与边界](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/f626c2611d418cd0a5d3cdb2f6986571d4fa73b6/research/cell_system_audit_20261223/mem_conditional_credit_v1/specification)
 - [固定 HIA 写入核源码](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/3683197001ebea93a83be891f0d79604adc9e586/research/cell_system_audit_20261223/mem_conditional_credit_v1/hia/candidate_v1)

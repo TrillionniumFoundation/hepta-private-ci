@@ -1,0 +1,159 @@
+--- /home/qian-qi/hepta-cell-fcf2-version-trace-q24-20261223-v1/cloud-build-v2/CLOUD_BUILD_V2.py
++++ /home/qian-qi/hepta-cell-fcf2-mem-direct-quarter-20261223-v1/cloud-build-v1/CLOUD_BUILD_V1.py
+@@ -1,4 +1,4 @@
+-"""One task-owned Colab build of the previously rendered version-trace module."""
++"""One fixed Colab direct-quarter build; separate exact root GO is mandatory."""
+ import sys
+ sys.dont_write_bytecode = True
+ import gzip
+@@ -15,12 +15,14 @@
+ import time
+ import traceback
+ 
+-SOURCE_SHA = "f0b9e2f6803e8173b0fe06746ba975b8f8f455e128473f6c8932a673bf20bb03"
+-RENDER_SHA = "425fe3e879016649ca6acddbded3a40ab9d2e5544ee3c550b6d0001f15305a9a"
++SOURCE_SHA = "25326d9b008939fc615848ed321fe169b742fe6d87c823da6bd82beda255c51e"
++RENDER_SHA = "5e8769b8729dbd8707cb2f020e6705b01637175187e1abcf0e404cde59604ad4"
++PREPARED_SHA = "f90bda06e2956520699ba27b90486bd5b0e8a96c495cb754094c522b1fada0d8"
++STATIC_DRAFT_NOT_EXECUTABLE = False
+ INPUTS = {
+-    "CANDIDATE_SOURCE_V1.tar.gz": (78863, "d8cd7b463cdf8669d552d32da92580708e363ee29a83a2dca5e9f124e8d3025a"),
++    "CANDIDATE_SOURCE_V1.tar.gz": (40118, "c53d463c96fc179eb2a2ac32e116226d05c3d27f171ae009eeab1bf069516ba3"),
+     "ORIGINAL_B3_EXPORT_V1.tar.gz": (1300028, "3db886342f6abce2814e07096ed75eaaae4ca59e7aeed27088ec2b71cc84221c"),
+-    "RENDER_ARTIFACT_V1.tar.gz": (75493, "a1800c820bf2db79311fdeb4772a281a0e008e3976c15409618c0e2d56bbaf07"),
++    "RENDER_ARTIFACT_V1.tar.gz": (20108, "e3d3fdd3bdb1f9a82c346d4ee6d414a251bb1d7d9120cc18827c11f2d49723ac"),
+ }
+ WALL_SECONDS = 300
+ PARTS = 8
+@@ -55,7 +57,8 @@
+         for row in rows:
+             name = Path(row.name)
+             require(row.isfile() and not name.is_absolute() and ".." not in name.parts
+-                    and 0 <= row.size <= 4194304, "archive member extent/type")
++                    and "__pycache__" not in name.parts and name.suffix != ".pyc"
++                    and 0 <= row.size <= 4194304, "archive member extent/type/no stale bytecode")
+             path = root / name
+             path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+             body = archive.extractfile(row).read()
+@@ -113,7 +116,7 @@
+     parts = []
+     for index in range(PARTS):
+         block = raw[len(raw) * index // PARTS:len(raw) * (index + 1) // PARTS]
+-        name = f"VERSION_TRACE_BUILD_RAW.part{index:03}"
++        name = f"MEM_DIRECT_QUARTER_BUILD_RAW.part{index:03}"
+         require(0 < len(block) <= 4194304, "artifact part extent")
+         put(work / name, block)
+         parts.append({"path": name, "bytes": len(block), "sha256": hashlib.sha256(block).hexdigest()})
+@@ -134,7 +137,8 @@
+                 and type(value.get("abi_status")) is int and value["abi_status"] == full >> 32
+                 and type(value.get("core_u32")) is int and value["core_u32"] == (full & 0xffffffff)
+                 and value.get("image_sha256") == "8aeb7481ff89ac73e4ba9fa6fb276302a967895d9d9528d456c1f541382caf0a"
+-                and value.get("source_sha256") == "516ef92cf8d86e3854f2db217efec0c9f6b140d25b7f545bd282fcce17c0fc9f"
++                and value.get("source_sha256") == PREPARED_SHA
++                and sha(build / "prepared.hepta") == PREPARED_SHA
+                 and value.get("source_unchanged") is True
+                 and value.get("output_capacity") == 1048576 and value.get("workspace_bytes") == 1048576
+                 and len(data) == 1048576 and value.get("output_sha256") == hashlib.sha256(data).hexdigest())
+@@ -148,16 +152,20 @@
+     child0 = resource.getrusage(resource.RUSAGE_CHILDREN)
+     os.umask(0o077)
+     work = Path.cwd().resolve()
+-    evidence = work / "version_trace_build_evidence"
++    evidence = work / "mem_direct_quarter_build_evidence"
+     evidence.mkdir(mode=0o700)
+     build_attempted = False
+-    report = {"schema": "hepta.version_trace_q24.cloud_build.v1", "wrapper_revision": 2, "status": "FAIL",
++    report = {"schema": "hepta.mem.direct-quarter.cloud-build.v1", "wrapper_revision": 1, "status": "FAIL",
+               "source_manifest_sha256": SOURCE_SHA, "render_receipt_sha256": RENDER_SHA,
+               "resource_profile": "private-ml-cpu600-as16g-art96m-v1",
+               "wrapper_wall_seconds": WALL_SECONDS, "automatic_retry": False,
+               "application_f0_calls": 0, "new_core_generation": 0,
+               "training_runs": 0, "model_calls": 0, "data_reads": 0}
+     try:
++        require(not STATIC_DRAFT_NOT_EXECUTABLE, "static unbound draft cannot execute")
++        require(type(RENDER_SHA) is str and len(RENDER_SHA) == 64
++                and type(PREPARED_SHA) is str and len(PREPARED_SHA) == 64,
++                "actual rendered identity is not bound")
+         require(sys.flags.optimize == 0 and sys.platform == "linux" and platform.machine() == "x86_64",
+                 "unoptimized Linux x86_64 required")
+         tools = {}
+@@ -185,6 +193,8 @@
+                 and len(observation["affinity"]) == 1 and observation["nice"] >= 15,
+                 "specific CPU600 observed resource profile differs")
+         inputs = Path(os.environ["HEPTA_PRIVATE_INPUT_ROOT"]).resolve()
++        require({p.name for p in inputs.iterdir()} == set(INPUTS) | {"ROOT_BUILD_GO_V1.json"},
++                "exact four private inputs")
+         originals = evidence / "original_inputs"
+         originals.mkdir()
+         contents = {}
+@@ -198,7 +208,10 @@
+         go = (inputs / "ROOT_BUILD_GO_V1.json").read_bytes()
+         require(len(go) <= 16384, "root GO extent")
+         approval = json.loads(go)
+-        require(approval["source_manifest_sha256"] == SOURCE_SHA
++        require(approval["decision"] == "GO"
++                and approval["request_id"] == "cell-fcf2-mem-direct-quarter-build-v1"
++                and approval["wrapper_sha256"] == sha(Path(__file__))
++                and approval["source_manifest_sha256"] == SOURCE_SHA
+                 and approval["render_receipt_sha256"] == RENDER_SHA
+                 and approval["stage"] == "build" and approval["compiler_f0_max"] == 1
+                 and approval["application_f0_max"] == 0, "root GO scope differs")
+@@ -211,9 +224,13 @@
+         manifest = candidate / "SOURCE_MANIFEST_V1.json"
+         require(sha(manifest) == SOURCE_SHA and sha(rendered / "BUILD_RESULT.json") == RENDER_SHA,
+                 "source/render manifest differs")
++        require(sha(rendered / "prepared.hepta") == PREPARED_SHA, "prepared Core differs")
+         put(evidence / "CLOUD_WRAPPER.py", Path(__file__).read_bytes())
++        cache_prefix = evidence / "empty-build-pycache-prefix"
++        require(not cache_prefix.exists(), "fresh private import cache prefix")
+         build = evidence / "build"
+-        argv = [tools["python"]["path"], "-I", "-B", str(candidate / "source/build.py"),
++        argv = [tools["python"]["path"], "-I", "-S", "-B", "-X",
++                "pycache_prefix=" + str(cache_prefix), str(candidate / "source/build_direct.py"),
+                 "--stage", "build", "--source-manifest", str(manifest),
+                 "--source-manifest-sha256", SOURCE_SHA,
+                 "--compiler-root", str(compiler / "compiler_source"),
+@@ -238,11 +255,11 @@
+         command([tools["readelf"]["path"], "--wide", "--dynamic", str(library)],
+                 evidence, "READELF_DYNAMIC", 15, deadline)
+         require("(NEEDED)" not in (evidence / "READELF_DYNAMIC.stdout").read_text(), "unexpected linked dependency")
+-        command([tools["objdump"]["path"], "-d", "--wide", str(build / "trace.o")],
++        command([tools["objdump"]["path"], "-d", "--wide", str(build / "direct_quarter.o")],
+                 evidence, "OBJECT_DISASSEMBLY", 15, deadline)
+         document(evidence / "FRAME_REVIEW_INPUT.json", {
+             "status": "RECORDED_PENDING_ROOT_FRAME_AND_MAXIMUM_STACK_REVIEW",
+-            "object_sha256": sha(build / "trace.o"), "library_sha256": sha(library),
++            "object_sha256": sha(build / "direct_quarter.o"), "library_sha256": sha(library),
+             "program_sha256": sha(rendered / "program.json"),
+             "disassembly_sha256": sha(evidence / "OBJECT_DISASSEMBLY.stdout"),
+             "objdump": tools["objdump"], "application_execution_authorized": False})
+@@ -275,8 +292,10 @@
+                       termination_scope="normal commands are waited; cancellation/timeout is not evidence of zero calls")
+         document(evidence / "WRAPPER_RESULT_BEFORE_ARCHIVE.json", report)
+         try:
++            report["archive_scope"] = ("complete ended normal build originals" if report["status"] == "PASS"
++                                       else "observed failure prefix only; descendant reconciliation remains external")
+             archive = package(evidence, work)
+-            document(work / "VERSION_TRACE_BUILD_ARCHIVE.json", archive)
++            document(work / "MEM_DIRECT_QUARTER_BUILD_ARCHIVE.json", archive)
+             report["archive"] = {key: archive[key] for key in ("bytes", "sha256", "parts")}
+         except BaseException:
+             report["status"] = "FAIL"
+@@ -286,14 +305,14 @@
+         if time.perf_counter_ns() >= deadline:
+             report["status"] = "FAIL"
+             report["deadline_error"] = "original wrapper deadline exceeded"
+-        document(work / "VERSION_TRACE_BUILD_RESULT.json", report)
++        document(work / "MEM_DIRECT_QUARTER_BUILD_RESULT.json", report)
+         observed = time.perf_counter_ns()
+         timely = observed < deadline
+         terminal = {"status": "PASS" if report["status"] == "PASS" and timely else "FAIL",
+                     "original_deadline_ns": deadline, "observed_monotonic_ns": observed,
+-                    "result_sha256": sha(work / "VERSION_TRACE_BUILD_RESULT.json"),
++                    "result_sha256": sha(work / "MEM_DIRECT_QUARTER_BUILD_RESULT.json"),
+                     "scope": "one post-report sample; terminal write/print/exit tail requires the authoritative cloud terminal"}
+-        document(work / "VERSION_TRACE_BUILD_TERMINAL.json", terminal)
++        document(work / "MEM_DIRECT_QUARTER_BUILD_TERMINAL.json", terminal)
+         print(json.dumps({"status": terminal["status"], "compiler_f0_call_interval": interval,
+                           "application_f0": 0, "result_sha256": terminal["result_sha256"]}), flush=True)
+     return 0 if terminal["status"] == "PASS" else 1
