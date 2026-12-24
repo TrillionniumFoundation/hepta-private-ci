@@ -98,6 +98,7 @@ def run(compiler,root):
     equals("lag_edges","lag_native",root/"word",root/"lag")
     equals("lag_review","lag_review")
     equals("lag_boundary","lag_boundary",root/"word",root/"lag")
+    equals("route_review","route_review",root/"word",root/"lag")
     equals("word_verified","niche_word",root/"word")
     equals("bikes_review","bikes_review")
     equals("e96_check","e96_review")
