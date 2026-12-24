@@ -1,0 +1,60 @@
+# 续研复核
+
+以下均使用本目录中的源码。工具链、UCI 手写字和原 Rust 依赖见[第一份说明](REPRODUCE.md)。本轮标量原生库总数为 18，分别为原 12 个、逐次判定 2 个、付费规划 1 个、延迟混合 2 个和集合合并 1 个。另有历史 ABI 端口和外部保留的缓冲区 ELF，不计入本次编译数。
+
+## 不依赖外部语料的复核
+
+在研究目录执行，`HEPTA` 指向已固定的独立编译器检出。`T` 为新临时目录。下列程序不会调度云作业或发出产品请求。
+
+```sh
+set -eu
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+export PYTHONDONTWRITEBYTECODE=1
+R=$PWD
+T=$(mktemp -d)
+python3 -B extended_check.py "$HEPTA"
+```
+
+[扩展复核](extended_check.py) 在全新目录中构建五组动态库，逐项比较构建输出、HIA 整数计算、有限期决策、延迟混合、合并和随机重排的精确期望。另行用 NumPy 重新计算逐次判定，并与 CPU、T4 记录扣除设备、版本和用时后对比。对真实历史只核对已发布记录的数值和关系。没有在此步骤中重新执行 Rust 服务、设备程序或历史损失调用。
+
+## 公开语料回放
+
+1. `MNIST` 指向 [Keras 原始 mnist.npz](https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz)。
+2. `FASHION` 是 [Fashion-MNIST](https://github.com/zalandoresearch/fashion-mnist/tree/master/data/fashion) 的四个 IDX 压缩包所在目录。
+3. `KM` 是 [固定 CSV 转换](https://huggingface.co/datasets/vincent-espitalier/K-MNIST-CSV/tree/95b3281e674ab9aedd932eae0003155f3f4969fc) 的 `kmnist_train.csv` 和 `kmnist_test.csv` 所在目录。
+4. `PEN` 是 [UCI 笔迹数据](https://archive.ics.uci.edu/ml/machine-learning-databases/pendigits/) 的 `pendigits.tra` 与 `pendigits.tes` 所在目录。
+5. `HAR` 指向 [UCI HAR 原始内层 ZIP](https://archive.ics.uci.edu/ml/machine-learning-databases/00240/UCI%20HAR%20Dataset.zip)，60,999,314 字节，非重新封装的外层 ZIP。
+
+```sh
+python3 -B build_hia.py "$HEPTA" "$T/libs" > "$T/hia.json"
+for group in evidence fund trace merge
+do
+    python3 -B build_more.py "$group" "$HEPTA" "$T/$group" > "$T/$group.json"
+    cp "$T/$group/"*.so "$T/libs/"
+done
+python3 -B corpus_check.py "$T/libs" "$MNIST" "$FASHION" "$KM" "$PEN" "$HAR"
+```
+
+[语料复核](corpus_check.py) 在新的临时目录内分别启动拟合、预测、重启、评分等进程。核验 13 份 JSON 和一个无损解压的统计数组。仅忽略开发时长 `timing_ns` 与分组试验时长 `observed_ns`。程序保留原选择文件的摘要用于终评输入，另行核对不含可变耗时的选择内容。重复运行不增加独立证据。仓库仅提供来源、程序、摘要和统计量，不复制公开数据集。
+
+## 数值实验与设备记录
+
+```sh
+python3 -B native_evidence.py "$T/libs" > "$T/native_evidence.json"
+python3 -B funding.py "$T/libs" "$T/fund_gpu.py" > "$T/funding.json"
+python3 -B fund_check.py > "$T/fund_verification.json"
+python3 -B cross_diagnostic.py pack "$T/cross_gpu.py" > "$T/reference.json"
+python3 -B cross_diagnostic.py check cross_t4.json > "$T/cross_diagnostic.json"
+python3 -B trace_native.py "$T/libs" > "$T/trace_checks.json"
+python3 -B partition_native.py "$T/libs" > "$T/merge_checks.json"
+(cd "$T" && python3 -B "$R/evidence.py" --numpy-reference)
+```
+
+三个单独的 T4 入口为 [evidence.py](evidence.py)、打包生成的 `fund_gpu.py` 和 `cross_gpu.py`。每个入口在空目录写入自己的 `result.json`。远端已回收的产物分别为 [evidence_t4.json](evidence_t4.json)、[fund_t4.json](fund_t4.json) 和 [cross_t4.json](cross_t4.json)。当前提交包含模拟所需的生成代码与数值检查，不需要调度新的设备来核对现有报告。T4 抽样结果依赖随机数实现，其他设备或库版本不保证逐次相同。
+
+## 工程与清点
+
+- [学习协调器](OBSERVED_ZH.md) 复核需要实际包、Cargo 缓存、训练集、内核库和新目录。
+- [单次损失](QUARTER_ZH.md) 的原始保留材料不能由公开摘要还原。只复核既有结果，不重复原调用。
+- [原成本前缀](v4/PREFIX_ZH.md)、[阶段复用](v4/PHASE_ZH.md) 和 [S1 V2 宿主接线](v4/WIRING_ZH.md) 分开执行，避免混用两套增量实现。
+- [第二次清点](refresh_inventory.py) 从首份压缩清单及 [19 条增删记录](refs_delta.json) 还原 5,903 个分支的固定快照。在有全部相应 Git 对象的仓库中运行 `python3 -B "$R/refresh_inventory.py" --sources`。只验证树可省去 `--sources`。脚本禁止隐式抓取缺失对象。

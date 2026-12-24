@@ -1,0 +1,94 @@
+"""Rebuild 18 scalar modules and audit the new public records without external datasets."""
+from hashlib import sha256
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+from fashion import pin
+from partition_native import PARTS
+from trace_native import Q
+from writers import ensure
+
+HERE = Path(__file__).resolve().parent
+
+
+def report(name):
+    return json.loads((HERE/(name+".json")).read_bytes())
+
+
+def check_tables():
+    one,two = report("g1"),report("g2")
+    ensure(one["evaluation"]["outcome"]=="adopt" and two["evaluation"]["outcome"]=="hold","verdict")
+    ensure(pin(one)==two["parent"] and one["selected_sha256"]==two["selected_sha256"],"retained G1")
+    c,d = report("fashion_cold1"),report("fashion_cold2")
+    ensure(c==d and pin(c)==report("fashion_audit")["cold_pair"],"cold actions")
+    ensure(c["actions"]==pin(report("actions")) and c["root"]==pin(two),"G2 decision pin")
+    o = report("observed")
+    a,b = o["cycles"]
+    ensure(o["research_only"] and not o["ordinary_daemon"] and o["replay_equal"]
+           and len(o["rejected"])==20 and a["adopted"] and not b["adopted"],"coordinator")
+    ensure(a["active_bundle"]==b["active_bundle"]==b["parent_bundle"]!=b["candidate_bundle"],"chain")
+    ensure([z["evaluation_reads"] for z in (a,b)]==[r["evaluation"]["full_reads"] for r in (one,two)],
+           "same work")
+    x,y = [report(k)["rust"] for k in ("quarter_live","quarter_replay")]
+    ensure(x.pop("new_native_calls")==1 and y.pop("new_native_calls")==0 and x==y,"exact replay")
+    ensure(x["uses"]==64 and x["after_q48"]==49*x["before_q48"]
+           and x["delta_q48"]==3*(1<<46),"counterexample")
+    check = report("quarter_faults")
+    ensure(check["new_native_calls"]==0 and len(check["rejected"])==9,"retained fault tests")
+    for label,n in (("trace",3498),("partition",2947)):
+        doc = report(label+"_score")
+        raw = (HERE/(label+"_freeze.json")).read_bytes()
+        ensure(doc["freeze"]==sha256(raw).hexdigest(),"published predictions")
+        passes = []
+        for k,r in doc["streams"].items():
+            means = r["means"]
+            expected = 13 if label=="trace" else 12
+            ensure(set(means)==set(r["blocks"]),"score roster")
+            for name,bs in r["blocks"].items():
+                ensure(len(bs)==expected and sum(bs)/(n*Q**2)==means[name],"integer score")
+            if label=="trace":
+                if k.endswith("_16"):
+                    passes.append(all(means["shared"]<v for j,v in means.items() if j!="shared"))
+                for j in ("shared","private"):
+                    a = r["statistics"][j]
+                    ensure(abs((means[j]-a["comparator"])*n-a["regret"])<1e-9 and
+                           a["regret"]<=sum(a["parts"].values())+1e-9,"regret decomposition")
+            else:
+                ensure(min(PARTS,key=means.get)==r["best_fixed"],"partition ranking")
+                passes.append(r["switches"]>0 and all(means["discrete"]<v for j,v in means.items()
+                              if j not in PARTS[1:-1] and j!="discrete"))
+        ensure(len(passes)==2 and all(passes)==doc["passed"],"success rule")
+
+
+def run(compiler,root):
+    def command(name,*args):
+        return subprocess.check_output([sys.executable,"-B",HERE/(name+".py"),*args],cwd=root)
+
+    def equals(target,name,*args):
+        ensure(json.loads(command(name,*args))==report(target),name)
+        print("ok",target,flush=True)
+
+    equals("hia_build","build_hia",compiler,root/"base")
+    for group in ("evidence","fund","trace","merge"):
+        equals(group+"_build","build_more",group,compiler,root/group)
+    equals("native_evidence","native_evidence",root/"evidence")
+    equals("funding","funding",root/"fund")
+    equals("fund_verification","fund_check")
+    equals("trace_checks","trace_native",root/"trace")
+    equals("merge_checks","partition_native",root/"merge")
+    equals("cross_diagnostic","cross_diagnostic","check",HERE/"cross_t4.json")
+    command("evidence","--numpy-reference")
+    def principal(r):
+        return {k:v for k,v in r.items() if k not in ("device","seconds","numpy","pytorch")}
+    ensure(principal(json.loads((root/"evidence_cpu.json").read_bytes()))==
+           principal(report("evidence_cpu"))==principal(report("evidence_t4")),"evidence parity")
+    check_tables()
+    print("ok evidence comparison and published arithmetic, including negative decisions")
+
+
+if __name__=="__main__":
+    with tempfile.TemporaryDirectory() as tmp:
+        run(Path(sys.argv[1]).resolve(strict=True),Path(tmp))
