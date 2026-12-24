@@ -33,6 +33,10 @@ mod process;
 #[path = "generation_tokenizer_worker.rs"]
 mod worker;
 
+// Isolated diagnostic candidate; not part of the published repair.
+#[path = "generation_tokenizer_diagnostics.rs"]
+mod diagnostics;
+
 const PRODUCER_SHA256: &str = "05f3b47a061bf94cb0c60a26a442150a14ac9dab6364292e0c81903dfe8a6677";
 
 /// Physical locations; no PATH lookup, download or fallback is performed.
@@ -68,6 +72,7 @@ pub struct GenerationTokenizerArtifactV1 {
     identity: ExactTokenizerIdentityV2,
     host_inputs: Vec<PhysicalPin>,
     worker: Mutex<worker::Worker>,
+    diagnostics: Mutex<diagnostics::Diagnostics>,
 }
 
 /// A checked local readiness observation. It grants no model or data permission
@@ -429,6 +434,7 @@ impl GenerationTokenizerArtifactV1 {
                     identity,
                     host_inputs,
                     worker: Mutex::new(worker),
+                    diagnostics: Mutex::new(diagnostics::Diagnostics::new()),
                 };
                 prepared.ready_for_attempt_until(
                     &prepared.attempt_id,
@@ -584,8 +590,31 @@ impl GenerationTokenizerArtifactV1 {
         ))
     }
 
+    /// Enable fixed 14-row diagnostics for this isolated example only.
+    /// Call after preparation/readiness, before the original positive burst.
+    pub fn start_count_phase_diagnostics(&self) -> Result<(), ContextCompilerV2Error> {
+        self.diagnostics
+            .try_lock()
+            .map_err(|_| unavailable("count phase diagnostic is busy or poisoned"))?
+            .start()
+            .map_err(unavailable)
+    }
+
+    /// Serialize only after the caller has completed checked close().
+    /// A killed process can lose this in-memory prefix; it is never zero cost.
+    pub fn take_count_phase_diagnostics(
+        &self,
+    ) -> Result<serde_json::Value, ContextCompilerV2Error> {
+        self.diagnostics
+            .try_lock()
+            .map_err(|_| unavailable("count phase diagnostic is busy or poisoned"))?
+            .take()
+            .map_err(unavailable)
+    }
+
     fn count_complete(&self, payload: &[u8]) -> Result<u64, ContextCompilerV2Error> {
-        let deadline = Instant::now() + Duration::from_secs(1);
+        let call_started = Instant::now();
+        let deadline = call_started + Duration::from_secs(1);
         if payload.is_empty() || payload.len() > MAX_PROVIDER_FINAL_REQUEST_BYTES_V2 {
             return Err(unavailable(
                 "invalid complete generation-tokenizer input length",
@@ -597,22 +626,59 @@ impl GenerationTokenizerArtifactV1 {
             .worker
             .try_lock()
             .map_err(|_| unavailable("generation-tokenizer owner is busy or poisoned"))?;
-        let counted = (|| {
-            verify_host_inputs(&self.host_inputs, deadline, None)?;
-            let raw = worker
+        let mut diagnostics = self
+            .diagnostics
+            .try_lock()
+            .map_err(|_| unavailable("count phase diagnostic is busy or poisoned"))?;
+        let mut sample = diagnostics.begin(payload.len(), call_started);
+        let mut counted = (|| {
+            let verified = verify_host_inputs(&self.host_inputs, deadline, None);
+            if let Some(sample) = &mut sample {
+                sample.phase_returned(0, verified.is_ok());
+            }
+            verified?;
+            let replied = worker
                 .request(payload, deadline)
-                .map_err(|error| unavailable(error.to_string()))?;
-            verify_host_inputs(&self.host_inputs, deadline, None)?;
-            let count: Count =
-                serde_json::from_slice(&raw).map_err(|error| unavailable(error.to_string()))?;
-            let tokens = count.validate(&self.observation, payload)?;
-            if Instant::now() >= deadline {
-                return Err(unavailable(
+                .map_err(|error| unavailable(error.to_string()));
+            if let Some(sample) = &mut sample {
+                sample.phase_returned(1, replied.is_ok());
+            }
+            let raw = replied?;
+            let verified = verify_host_inputs(&self.host_inputs, deadline, None);
+            if let Some(sample) = &mut sample {
+                sample.phase_returned(2, verified.is_ok());
+            }
+            verified?;
+            let validated = (|| {
+                let count: Count =
+                    serde_json::from_slice(&raw).map_err(|error| unavailable(error.to_string()))?;
+                let tokens = count.validate(&self.observation, payload)?;
+                if Instant::now() >= deadline {
+                    return Err(unavailable(
+                        "generation-tokenizer count exceeded its unchanged one-second ceiling",
+                    ));
+                }
+                Ok(tokens)
+            })();
+            if let Some(sample) = &mut sample {
+                sample.phase_returned(3, validated.is_ok());
+            }
+            validated
+        })();
+        if let Some(sample) = sample {
+            let row = sample.finish(counted.is_ok());
+            let index = row.call_index;
+            diagnostics.retain(row);
+            // Apply the same original ceiling after retaining the sample.
+            // This additional refusal can never extend the worker/session.
+            if counted.is_ok() && Instant::now() >= deadline {
+                diagnostics.reject_deadline(index);
+                counted = Err(unavailable(
                     "generation-tokenizer count exceeded its unchanged one-second ceiling",
                 ));
             }
-            Ok(tokens)
-        })();
+        }
+        drop(diagnostics);
         if counted.is_err() {
             worker
                 .abort()
