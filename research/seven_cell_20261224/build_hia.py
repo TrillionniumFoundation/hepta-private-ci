@@ -1,4 +1,4 @@
-"""Build the ten scalar research kernels. Does not fetch or install dependencies."""
+"""Build the scalar research kernels. Does not fetch or install dependencies."""
 import argparse
 from hashlib import sha256
 import json
@@ -12,7 +12,7 @@ REV = "62649f3b05e84ef1309837de52958ca6df8fb923"
 MODULES = {"credit":"credit_step.hepta","pilot_filter":"pilot_filter.hepta",
            "pilot_value":"pilot_value.hepta","view_gate":"view_gate.hepta","split":"split_value.hepta",
            **{n:"roles/"+n+".hepta" for n in
-              ("vote_encoder","gain_memory","gain_predict","claim_read","vote_loss")}}
+              ("vote_encoder","gain_memory","gain_predict","claim_read","vote_loss","serve_claim")}}
 
 
 def digest(path):
