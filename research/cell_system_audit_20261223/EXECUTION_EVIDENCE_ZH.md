@@ -479,3 +479,29 @@ feature producer 写入 training_Reader_calls_for_this_row，consumer 却读取 
 这些是指定有限模型中的精确结果，不是生产组织搜索或 NDU 性能测量。七个功能职责、内核家族、连续 profile 和实例数是不同变量；资源价格未知时保留 Pareto 比较，不能报告一个普适最优细胞数。
 
 MEM 新核针对同一已接受集合计算 Δ=(m′−m)[N(m′+m)−2Σy]，以 Q² 为分母保留精确整数，避免再次 Q24 舍入掩盖小幅增损。HIA 固定 14 案例为 8 合法、6 拒绝；Rust 静态候选连接 owner 的真实接受前缀与完整父/候选 decoder。数值 N≤256 不等于当前 owner 可接受 256 次：至少一次 WRITE 与每次 READ 占用全局 completed，原 Credit 门使连续已接受 use 上限为 254，额外 WRITE/RESET 进一步减少。此版只完成静态实现与审阅，实际 HIA 构建/资格和原前缀消费尚待独立执行。
+
+### 10.49 MEM 集成最终源与产品发布
+
+原Worker197、三核21、独立artifact-only检查之后，按仓库规则完成scoped fix与fmt，再完整静审最终11份Rust源和30个差分块。13份源/锁变化经四次CAS提交推入541a00a2，draft PR8795。原测试仍绑定原已测源码；最终源与变更映射另列，fix/fmt后没有复测或执行旧ELF。最终源投影11575文件、124996997字节，frontier9766a1…；完成归档23478838字节包含1060原文件与另列控制成员，不包含后来fix/fmt原件。完整派生映射见mem_conditional_credit_v1/native_vertical_public_v1。CURRENT、未来收益及跨独立进程冷启动不在此资格内。
+
+### 10.50 HIA tokenizer 新分段诊断与93.578%宿主校验
+
+新完整Rust86通过，JUnit SHA a95d17c5469dc58cfc6de3d41b0553f5a5b29f9f656cae809d5c9baaaad23890；同源普通example ELF1994584 B、SHA13279fe031f0397bdef405eff3507cec9dfa2d2124d17401c53e23da358e7a6c。原五案例互操作全部通过，14次正向调用完整四段观察，无诊断deadline拒绝。burst3258258953 ns，<1秒false；逐次原1秒期限通过。host-before1573753537、worker208386305、host-after1475264185、response652155 ns；前后host总量占burst93.5781%。
+
+源码独立审查区分Rust三项Python executable/producer/manifest与worker内部25个runtime文件检查。当前没有不可变对象能力，不允许由mtime缓存替代原完整哈希。scoped fix与fmt均exit0；两格式文件加helper等价to_vec()修正经静审，三源推9c9603e、PR8797叠放PR8796。范围外源变化0，之后没有重测/重建。真实生产模型与Memory消费资格仍false。派生报告见hia_tokenizer_diagnostic_public_v1。
+
+### 10.51 Exact-loss 实际B3构建、机器码审查与numerical14
+
+第一次普通Colab计划因账户忙而exit2，运行分配、B3、application均0。随后一次本地构建h1a2a83d5e7c-d253-1cbd2真实调用B3一次，原254编译器源与bootstrap身份完整核对。object12424 B、ELF21288 B，后者SHAb8dd14e5190c007c8235befba933ff9f8c1b161a9b960765700751b4eaffdd83。独立静审逐字比较11841 B text，核对2336指令/251分支，native最大栈6800 B，正常拒绝零写。
+
+随后唯一numerical14 h1a2a84c2e87-d253-1ce03 exit0/complete/durable。14BEGIN/14RETURN、8合法6数值拒绝、unknown0；资格目录154文件81334 B，源守卫不变。原qualification SHAbdd6a1b7f059bc20b8d37b8744910171debbd5a3fc6603d556ca930c6acea9aa，checker6a7333f5acbc34ac687317c78febb8c014869bccba129b20f2f8a94208d94fad。+2/−12与±18014398509481984整数差值均精确。
+
+14次f0周围区间合计453273 ns；innerwrapper495270094 ns、localwrapper907236652 ns、外h1261 ms，嵌套不相加。旧核/Reader/训练/正式数据/真实owner前缀新调用0。数值N≤256与当前owner实际use上限254分别记录。该核不证明未来收益；真实prefix消费者另行接线。公开派生报告见mem_conditional_credit_v1/exact_loss_public_v1。
+
+### 10.52 S1首次回放的原件缺失与当前CI范围
+
+S1十三源、完整前缀十九字段及五处消费者接线经根和独立审查。首次metadata-only回放h1a2a83a8ff8-d253-1cb5a exit1：七元数据模块导入、空prefix比较通过；首个既存COST_PROJECTION路径当前缺失，原文件读取0。原phase结果保存的PHASE_BEGIN位置与派生路径一致，不能归因为已经证实的路径计算bug。原归档/collection旧路径也不可得，此为当前指定路径观察，不是全局永久丢失证明。
+
+既存COST_RECORDS.json完整7575598 B /8392a0241d19d6b36bf0e891e95445fff9d3d7d6f1e119ae8c9e442b51ddffe3，以及SCIENTIFIC_RESULT.json83739 B /dc251bf648b60be08308b2dbef9dfee757ac2f92fb6d08dd414c59f2b69387c4仍当前可读且摘要相同。下一V2只允许由这份原聚合建立replay-only行见证，不能创建缺失逐phase原件或放宽live的fsync见证。此时V2仍静态准备，没有8052行差分通过声明。
+
+原CI run51529838132完整41项为25success/12cancelled/3skipped/1queued，CI required159476824124仍queued。取消不是断言通过，也不凭其推断断言失败。四个Windows Bazel shard的job成功保留，六个特定持锁target日志仍不可得。没有为本快照重跑、取消或覆盖原CI。
