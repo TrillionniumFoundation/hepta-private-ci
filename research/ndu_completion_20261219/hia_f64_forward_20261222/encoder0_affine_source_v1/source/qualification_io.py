@@ -138,12 +138,81 @@ def npy(raw, descr, shape):
     return payload
 
 
+def model_origin(book, binding):
+    origin = binding["model_generation_source"]
+    root = Path(origin["root"])
+    expected = ("RESULT.json", "OUTPUT_MANIFEST.json", "transaction/RESULT.json",
+                "transaction/MODEL_MAPPING.json", "transaction/INITIAL_HEAD.json")
+    if set(origin["files"]) != set(expected):
+        raise ValueError("model_origin_inventory")
+    records = {name: json.loads(book.read(root / name, origin["files"][name]["bytes"],
+                                         origin["files"][name]["sha256"])) for name in expected}
+    outer, manifest = records["RESULT.json"], records["OUTPUT_MANIFEST.json"]
+    child, mapping, head = (records[name] for name in expected[2:])
+    observed = outer["actual_child"]
+    if (outer["schema"] != "ndu.hia.mixed96-model-copy-owned-run.v1" or
+            outer["passed"] is not True or outer["first_error"] is not None or outer["cleanup_errors"] or
+            observed["returncode"] != 0 or observed["first_error"] is not None or
+            observed["cleanup_error"] is not None or observed["eof"] != {"stdout": True, "stderr": True} or
+            any(observed[name] is not True for name in
+                ("started", "passed", "wait_returned", "waitpid_ECHILD", "process_group_absent")) or
+            outer["after_inputs"]["source_and_runtime_unchanged"] is not True):
+        raise ValueError("model_origin_actual_child")
+    child_pin = origin["files"]["transaction/RESULT.json"]
+    if (outer["child"] != {"path": "transaction/RESULT.json", **child_pin, "summary": child} or
+            child["schema"] != "ndu.hia.mixed96-model-copy-transaction.v1" or
+            child["passed"] is not True or child["transaction_complete"] is not True or
+            child["first_error"] is not None or child["cleanup_errors"] or
+            len(child["checks"]) != 13 or any(value is not True for value in child["checks"].values()) or
+            child["checks"]["restore_all_21_roles_and_119864_bytes"] is not True):
+        raise ValueError("model_origin_transaction")
+    manifest_pin = origin["files"]["OUTPUT_MANIFEST.json"]
+    if (manifest["count"] != 562 or len(manifest["files"]) != 562 or
+            manifest["excludes"] != ["OUTPUT_MANIFEST.json", "RESULT.json"] or
+            manifest["bytes"] != sum(pin["bytes"] for pin in manifest["files"].values()) or
+            outer["complete_pre_result_output"] != {
+                "bytes": manifest["bytes"], "files": manifest["count"],
+                "manifest_bytes": manifest_pin["bytes"], "manifest_sha256": manifest_pin["sha256"]}):
+        raise ValueError("model_origin_manifest")
+    for name in expected[2:]:
+        if manifest["files"][name] != origin["files"][name]:
+            raise ValueError("model_origin_manifest_member:" + name)
+    model = binding["model"]
+    artifact = "transaction/state/artifacts/" + model["sha256"]
+    if (str(root / artifact) != model["path"] or
+            manifest["files"][artifact] != {"bytes": model["bytes"], "sha256": model["sha256"]}):
+        raise ValueError("model_origin_parent_artifact")
+    identity = {role["name"]: {key: role[key] for key in ("dtype", "sha256", "shape")}
+                for role in model["roles"]}
+    checkpoint = {key: binding["checkpoint"][key] for key in ("path", "bytes", "sha256")}
+    layout = {key: binding["model_layout_source"][key] for key in ("bytes", "sha256")}
+    saved_layout = {key: mapping["model_inputs"]["base_spec"][key] for key in layout}
+    if (len(identity) != 21 or mapping["original_identity"] != identity or
+            mapping["full_parent_sha256"] != model["sha256"] or
+            mapping["candidate_seed"] != binding["selection"]["seed"] or
+            mapping["model_inputs"]["checkpoint"] != checkpoint or saved_layout != layout):
+        raise ValueError("model_origin_mapping")
+    if (head["state"] != "ready" or head["generation"] != 0 or head["epoch"] != 0 or
+            head["byte_length"] != model["bytes"] or head["artifact"]["sha256"] != model["sha256"] or
+            any(head[name] is not None for name in ("candidate_artifact", "pending_stage", "reservation")) or
+            head["model_binding"]["schema"] != "ndu.hia.isolated-mixed96-model-binding.v1" or
+            head["model_binding"]["byte_length"] != model["bytes"] or
+            head["model_binding"]["parent_sha256"] != model["sha256"] or
+            head["model_binding"]["original_identity"] != identity or
+            head["model_binding"]["model_inputs"] != mapping["model_inputs"]):
+        raise ValueError("model_origin_initial_head")
+    return {"actual_result_sha256": origin["files"]["RESULT.json"]["sha256"],
+            "actual_manifest_sha256": manifest_pin["sha256"],
+            "parent_artifact": artifact, "role_count": 21, "initial_generation": 0}
+
+
 def inputs(book, binding):
     model = binding["model"]
     raw_model = book.read(model["path"], model["bytes"], model["sha256"])
     layout_pin = binding["model_layout_source"]
     layout = json.loads(book.read(layout_pin["path"], layout_pin["bytes"], layout_pin["sha256"]))
-    if layout["layout"] != model["roles"] or layout["full_flat_parent_sha256"] != model["sha256"]:
+    # This fixed preflight predates materialization; its null is historical evidence.
+    if layout["layout"] != model["roles"] or layout["full_flat_parent_sha256"] is not None:
         raise ValueError("model_layout_source")
     end = 0
     for role in model["roles"]:
@@ -154,6 +223,7 @@ def inputs(book, binding):
             raise ValueError("model_role_identity")
     if end != 119864 or len(model["roles"]) != 21:
         raise ValueError("model_complete_roles")
+    origin_report = model_origin(book, binding)
     data_pin = binding["data"]
     raw_data = book.read(data_pin["path"], data_pin["bytes"], data_pin["sha256"])
     members = {}
@@ -199,7 +269,8 @@ def inputs(book, binding):
         raise ValueError("wire_identity")
     return wire, {"seed": 7103, "row_index": 0, "input_id": 1059,
                   "model_roles": 21, "model_bytes": 119864, "input_bytes": 1024,
-                  "wire_sha256": digest(wire), "targets_labels_decoded": False}
+                  "wire_sha256": digest(wire), "targets_labels_decoded": False,
+                  "model_generation_source": origin_report}
 
 
 def inventory(root, checkpoint):

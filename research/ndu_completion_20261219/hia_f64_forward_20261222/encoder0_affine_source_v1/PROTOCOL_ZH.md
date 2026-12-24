@@ -1,9 +1,9 @@
-# 固定真实输入的 encoder.0 单层 Native 数值资格
+# 固定真实输入的 encoder.0 单层 Native 数值资格（v2 来源修订）
 ## 1. 范围与真实输入
-这是一次有限、独立数值研究的 SOURCE ONLY 包；尚未执行 H 进程、编译、Native、SMT、模型或资格。原 lowering_refinement 要求不变，本程序当前不在其可证明子集内。本请求不 adopt、不发布生产slot、不改 installed/repaired tree 或 Final Native V3。
+本 v2 仅为来源接线的 SOURCE ONLY 修订，未执行资格、编译、Native、SMT或模型。v1 原实际资格在任何编译/case之前因 model_layout_source 失败，原件保持。原 lowering_refinement 要求不变，本程序当前不在其可证明子集内。本请求不 adopt、不发布生产slot、不改 installed/repaired tree 或 Final Native V3。
 新入口只替换固定库 f0；f1–f14 后缀24393 B逐字保留，SHA a62fcd803b32b6ae67adc8d03b6655c14eec40a62995cc6924cad7bf18a1ddab。机械预览29964 B/cf68384259202610de61344d2d19ac146fa882b2c2e84b45f4cf2be132319a7f不是已经编译的artifact。
 输入事前固定 seed7103、原顺序第0行，实际ID1059。来自既存data.npz的x.npy首行<f4，精确升<f8；未解码target.npy/label.npy，没有合成主输入。archive/member/512 B原行/1024 B升精度行及120888 B完整wire的SHA均在INPUT_BINDINGS。
-wire前119864 B是原实际HIA96事务的完整模型父快照；逐件核21角色/shape/SHA。encoder.0 bias=[6424,6680)，weight=[6680,39448)，其余模型角色一并绑定且不修改。
+wire前119864 B是原实际HIA96事务的完整模型父快照。历史 MODEL_INPUTS 的21角色布局仍逐字匹配，full_flat_parent_sha256=null 保持原意；生成身份改由固定实际 HIA96 RESULT、OUTPUT_MANIFEST、transaction/RESULT、MODEL_MAPPING、INITIAL_HEAD 五件交叉绑定。核实际 child0/完整EOF与收尾、13检查、完整父artifact清单、initial ready head、原checkpoint身份和21角色，再逐件核实际模型字节/shape/SHA。五件135545 B均经原Bytes登记并首末完整回读，不重做旧事务。encoder.0 bias=[6424,6680)，weight=[6680,39448)，其余模型角色一并绑定且不修改。
 | ABI参数 | 固定含义 |
 |---|---|
 | readbuf | 恰120888 B，模型119864 B + 128个LE binary64输入字 |
@@ -29,7 +29,7 @@ workspace偏移0/8/16记录三种已返回算术helper数，24为完成标志。
 原check_dependency逐字核实际Git blob/冷源闭包，执行前后复核；本包不写编译器树。fresh B0一次、B1/B2/B3三次、两个module编译，总计最多5次编译器Native调用，28次数值调用。
 直接调用该编译器原tools.qualify_hia_selfhost.invoke及hia_selfhost_child.py；不重写Popen/loader/owner。每次20s wall/10s CPU/256MiB address/8MiB stack；原request/output/完整stdout/stderr/receipt原路径保留。
 原workspace_header含0/8/16/24四计数，不声称保存完整workspace。NativeBuild的linker观测仅按其原receipt范围，不把它说成原始linker双流。
-当前未确认本地完整d3e2 checkout，也未填实际Python/ld/git身份。它们是Root派发前的明确输入。DEPENDENCY_PLAN与RUNTIME_SELECTION.template只列固定来源和待填项，不擅自下载安装或猜路径。
+Root 已正常取得 exact d3e2 checkout；v1 的 DEPENDENCY_PLAN、UPSTREAM_BINDINGS 和空 selection 模板按原字节保留为当时来源计划，不再表示当前可用性。Root 将既有实际 RUNTIME_SELECTION.json 原字节绑定到本新根，并填请求的实际 Python/selection SHA；入口仍以原 runtime/book 门首末核依赖，不自行取仓或重建依赖。
 ## 5. 有界失败、完整记录和接受
 H1020s/1GiB/CPU100；work900s，final1000s，stdout flush后再检查期限。原build/link/Git保留各自期限；所有新迭代检查截止时间。这些是失败界限，不是完成时长保证。
 全run最终≤512文件/64MiB，包含RESULT和OUTPUT_MANIFEST；单件≤16MiB。新薄入口IO局部读128MiB/写8MiB，原builder/byte-runner IO另存原件，不假称已纳入此局部计数。
