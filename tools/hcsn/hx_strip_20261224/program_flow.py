@@ -25,11 +25,14 @@ class Fit:
     write_error: float
 
 
-def _axes(x, y, width, ridge, gen):
+def _axes(x, y, width, ridge, gen, *, importance=0.0, whitening=1.0):
     n, t, d = x.shape
     k = min(width, d)
     flat = x.flatten(0, 1)
     v = flat.T @ flat / len(flat)
+    if whitening != 1.0:
+        v.mul_(whitening)
+        v.diagonal().add_(1 - whitening)
     v.diagonal().add_(ridge)
     L = torch.linalg.cholesky(v)
     cross = (x.flatten(1).T @ y / n).reshape(t, d, -1).transpose(0, 1).reshape(d, -1)
@@ -42,6 +45,10 @@ def _axes(x, y, width, ridge, gen):
     q = q * torch.sign(q[q.abs().argmax(0), torch.arange(k, device=q.device)])
     basis = torch.linalg.solve_triangular(L.T, q, upper=True)
     error = (basis.T @ v @ basis - torch.eye(k, device=x.device, dtype=x.dtype)).abs().max()
+    if importance:
+        energies = (q.T @ target).square().sum(1)
+        weights = 1 - importance + importance * k * energies / energies.sum()
+        basis = basis * weights.sqrt()
     frame = torch.linalg.qr(
         torch.randn(width, k, dtype=torch.double, generator=gen), mode="reduced"
     ).Q.T
@@ -96,22 +103,43 @@ def propose(
     gain: float = 0.20,
     ridge: float = 0.005,
     chunk: int = 256,
-    readout_only: bool = False
+    readout_only: bool = False,
+    layers: tuple[int, ...] | None = None,
+    importance: float = 0.0,
+    whitening: float = 1.0,
 ) -> tuple[HeptaContinuousSpiking, Fit]:
     """Fit in a separate module. Keep contracts unchanged. No held-out input is used."""
     if not all(math.isfinite(v) and v > 0 for v in [gain, ridge]) or chunk < 1:
         raise ValueError("positive finite gain, ridge and chunk required")
+    if not (0 <= importance <= 1 and 0 <= whitening <= 1):
+        raise ValueError("importance and whitening must be between 0 and 1")
+    if layers is not None and (
+        readout_only
+        or not isinstance(layers, tuple)
+        or not all(type(i) is int and 0 <= i < len(model.blocks) for i in layers)
+        or tuple(sorted(set(layers))) != layers
+    ):
+        raise ValueError("expected increasing, distinct layer indices or readout_only")
+    chosen = () if readout_only else range(len(model.blocks)) if layers is None else layers
     label = _labels(model, x, y)
     target = label - label.mean(0)
     candidate = deepcopy(model).eval()
     gen = torch.Generator().manual_seed(seed)
     info = []
     for i, layer in enumerate(candidate.blocks):
-        if not readout_only:
+        if i in chosen:
             sd, center = torch.std_mean(x.double(), (0, 1), correction=0)
             sd = sd.clamp_min(1e-3)
             X = (x.double() - center) / sd
-            W, step = _axes(X, target, layer.out_features, ridge, gen)
+            W, step = _axes(
+                X,
+                target,
+                layer.out_features,
+                ridge,
+                gen,
+                importance=importance,
+                whitening=whitening,
+            )
             W = W * (gain / sd[:, None])
             layer.weight.copy_(W.T)
             layer.bias.copy_(-center @ W)
