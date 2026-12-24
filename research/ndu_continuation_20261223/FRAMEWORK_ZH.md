@@ -10,6 +10,8 @@
 
 当前关键经验问题已经具体化：[原MLP推进明显压缩context分离尺度](../ndu_natural_proposal_20261223/head_geometry/HEAD_GEOMETRY_ZH.md)，[常量灰图/静音具有很高的现有SSE质量分数](../ndu_natural_proposal_20261223/zero_raw_baseline/RESULTS_ZH.md)，[固定文字评价的正确配对优势较小](../ndu_heldout_eval_audit_20261223/RESULTS_ZH.md)。后续训练应同时验证输入内容对应、各模态相对基线改进、联合效用和实际成本；完整状态或更低内部loss单独成立均不足以代替这些任务证据。
 
+最新一次[持续状态联合更新](../ndu_stateful_saved_audit_20261223/results/RESULTS_ZH.md)已实际完成：18块、825,228坐标的保存梯度对照和单步参数词核验通过；连续代理平均条件CE提高0.000948740800，实际count16/codec平均条件CE下降0.005197287442。完整F64状态修复与正确求导已经进入真实模型，但它们尚未消除代理/整数化/实际反馈的差异。对应的[转移条件](../ndu_soft_actual_transfer_20261223/SOFT_ACTUAL_TRANSFER_ZH.md)明确给出何种误差界足以传递增益；本次没有声称满足该充分条件。
+
 ## 1. 结论：可以形成训练与推理的统一范式
 
 该思想可以组织为一个统一问题：encoder 将可见输入映射到共享语义与 Hepta Neuron 初始状态；细胞群的连续演化、首次到达和 reset 构成微观生成动力学；模态细胞与 decoder 形成具体输出；全局 NDU 对联合产物和继续生成的后果递归估值，并为宏观资源分配与微观参数更新提供共同的信用信号。
@@ -452,6 +454,8 @@ $$
 
 依次是可见条件选择空间、控制遗憾和费用。目标知情oracle、开始前选路线、看到中途token后的策略信息不同，不能混为同一个上界。新实验应同时报告费用下降与内容选择改善。
 
+[逐决策运行成本与 adjoint](../ndu_recursive_running_cost_20261223/RUNNING_COSTS_AND_ADJOINT_ZH.md)进一步固定费用的时间归属：节点已知的共同成本写进当前值项 $c_s$，动作或结果相关成本写进 CE 内的 $r_{se}$，其直接导数分别为 $-\bar V_s$ 与 $-\bar V_s\gamma_s w_{se}$。当 $\gamma_s>0$ 时，把 $c$ 中的费用 $d$ 移入 CE 必须改成 $d/\gamma_s$；随机费用也一般不能用其均值替代。费用在同一递归图内延后结算，与把递归压成一个终端 CE，要求不同的条件。新说明给出路径尺度、反例与资源事件账本接口；当前固定研究价格仍按已发布训练协议执行。
+
 ## 14. 从可运行子问题走向训练与推理范式
 
 ### 14.1 先让微观生成器产生可评价的联合产物
@@ -493,43 +497,43 @@ $$
 
 对本轮已固定的熵终端特例，设有限路径的概率 $p_{\eta,l}>0$，风险系数 $\kappa>0$ 固定，净终端效用为 $R_{\eta,l}=G_{\eta,l}-C_{\eta,l}$。在所用代理可微的点，
 
-$
+$$
 V_\eta=-\kappa^{-1}\log Z_\eta,\qquad
 Z_\eta=\sum_l p_{\eta,l}e^{-\kappa R_{\eta,l}},\qquad
 w_{\eta,l}=\frac{p_{\eta,l}e^{-\kappa R_{\eta,l}}}{Z_\eta},
-$
+$$
 
 因此
 
-$
+$$
 \nabla_\eta V_\eta
 =\sum_l w_{\eta,l}
 \left(\nabla_\eta R_{\eta,l}
 -\kappa^{-1}\nabla_\eta\log p_{\eta,l}\right).
-$
+$$
 
 **证明。** 对有限和中的概率与指数同时求导，再乘以 $-1/(\kappa Z_\eta)$。这同时覆盖状态、readout、质量与路由概率的依赖；路径费用依赖参数时也保留其导数。零概率或变化的支持需要另行处理，当前连续 floor 策略保持正支持。逐叶最小模态项在并列点不光滑；实现采用明确的并列次梯度约定，不能因此宣称处处可微。这个公式对应可微生成代理，不能把整数动作取整或实际 codec 的离散字节映射当成同一个导数。
 
 还必须固定跨输入的聚合方式。若输入权重 $\alpha_i>0$、$\sum_i\alpha_i=1$ 与参数无关，目标 $\sum_i\alpha_iV_i$ 的梯度为 $\sum_i\alpha_i\nabla V_i$；把输入也放进同一个指数得到的 pooled 值则为
 
-$
+$$
 V_{\rm pooled}=-\kappa^{-1}\log\sum_i\alpha_i e^{-\kappa V_i}
 \le \sum_i\alpha_iV_i.
-$
+$$
 
 Jensen 不等式给出上述关系；$\kappa>0$ 时等号要求所有正权输入的 $V_i$ 相同。pooled 梯度使用额外的输入权重 $\alpha_i e^{-\kappa V_i}/\sum_j\alpha_j e^{-\kappa V_j}$，会改变训练偏好。本轮联合更新明确优化八个条件 CE 的算术平均，pooled CE 单独列作诊断。终端折叠仍要求本文件前文的递归时钟兼容条件；这个聚合区别不消除该条件。
 
 从有限枚举扩展到采样时，还需处理对数偏差。对独立样本 $R_1,\ldots,R_n$，令 $W_j=e^{-\kappa R_j}$、$\widehat Z=n^{-1}\sum_jW_j$。虽然 $E[\widehat Z]=Z$，通常却有
 
-$
+$$
 E[-\kappa^{-1}\log\widehat Z]\ge-\kappa^{-1}\log Z.
-$
+$$
 
 这是 $-\log$ 的凸性导致的上偏；归一化风险权重所得的有限样本比值梯度也不能自动称为无偏。若已知 $R\in[L,U]$，则 $W\in[a,b]=[e^{-\kappa U},e^{-\kappa L}]$。在事件 $|\widehat Z-Z|\le\varepsilon$ 上，两者至少为 $a>0$，所以由对数的均值定理，
 
-$
+$$
 |\widehat V-V|\le \varepsilon/(\kappa a).
-$
+$$
 
 独立、有界抽样时可令 $\varepsilon=(b-a)\sqrt{\log(2/\delta)/(2n)}$，得到至少 $1-\delta$ 的有限样本界；这里使用 Hoeffding 对独立有界和的双侧界。[P11]相关 rollout、适应性选取样本、未有界效用或按结果停止都不直接满足这个固定样本证明。当前实验完整枚举固定小树，不把该采样界冒充大模型结果。
 
@@ -537,15 +541,23 @@ $
 $|\operatorname{CE}(X)-\operatorname{CE}(Y)|\le\|X-Y\|_\infty$。
 因此节点自身估计误差至多 $e_t$、后继值误差至多 $\delta_{t+1}$ 时，有
 
-$
+$$
 \delta_t\le e_t+\gamma_t\beta_t\delta_{t+1}.
-$
+$$
 
 逐层展开即可得到带 $\gamma\beta$ 乘积的误差预算。这只约束同一已定转移模型中的值近似；错误状态表示、未覆盖动作、模型漂移和 codec/代理差异需要各自核验，不能并入一个未经估计的小 $e_t$。
 
 大模型无法枚举全部叶子。可对连续部分使用合法重参数化或伴随，对离散动作和事件使用相应概率梯度；重复计入同一依赖会造成偏差。一般递归 NDU 还需对逐层递归算子的敏感度传播；不能把期望奖励的普通 return 直接替换为一个任意 NDU 标签。对于光滑单调有限递归，后继信用权重为相应偏导，可能因状态与效用不同而改变。
 
 局部 eligibility 更新可以作为这种信用传播的近似或结构化 estimator。要宣称代替完整反向传播，需要与正确参数导数比较偏差、方差、资源和任务质量，特别覆盖 first-passage、reset 和 shared encoder 的依赖。全局 Z 是效用鞅的坐标系数，一般不是参数梯度，也不等于每个细胞的信用信号。[R6]
+
+当前实际负结果要求把“训练导数正确”和“交付目标改善”设为不同验收。归一化代理使用连续floor策略与soft feedback，部署采用count16与实际codec反馈；两者既不是同一概率律，也不是同一reward map。对每个固定checkpoint，若统一回报误差至多ε、路径TV至多τ、实际净回报跨度为D，则在固定κ下
+
+$$
+|J^S-J^A|\le\epsilon+\kappa^{-1}\log\!\left[1+\tau(e^{\kappa D}-1)\right].
+$$
+
+对各输入取均值，并对before/after各计一次误差，才能给实际增量的充分下界。完整推导及count16平手跃迁见[代理—实际传递](../ndu_soft_actual_transfer_20261223/SOFT_ACTUAL_TRANSFER_ZH.md)。这个条件没有被本次工程tolerance替代；实际输出独立评分仍保留全部负值。
 
 ### 14.3 冻结控制、联合更新与稳定性
 
