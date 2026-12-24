@@ -43,7 +43,7 @@ pub(super) struct GenerationState {
     pub(super) generation: OnceLock<HostedGenerationSelectionObservationV1>,
     pub(super) calibration: Mutex<Option<CanonicalCalibrationFixture>>,
     pub(super) classification: Mutex<Option<ClassificationFixture>>,
-    config: OnceLock<Arc<AgentdConfig>>,
+    config: OnceLock<Arc<Mutex<AgentdConfig>>>,
     memory: OnceLock<Weak<ObjectiveMemoryInputOwnerV1>>,
     host: OnceLock<Weak<AppServerObjectiveTurnOwnerV1>>,
     secret: bool,
@@ -143,21 +143,26 @@ impl AgentdIntelligenceInvocationProviderV1 for GenerationProvider {
             .config
             .get()
             .ok_or_else(|| invalid("actual configuration"))?;
-        let calibrated = CanonicalCalibrationFixture::new(
-            config,
-            objective.record(),
-            "lemon",
-            &items,
-            &[
-                FixedQ32::from_raw(-(2_i64 << 32)),
-                FixedQ32::from_raw(3_i64 << 32),
-            ],
-            &[
-                FixedQ32::from_raw(1_i64 << 30),
-                FixedQ32::from_raw(3_i64 << 30),
-            ],
-        )
-        .map_err(invalid)?;
+        let calibrated = {
+            let config = config
+                .lock()
+                .map_err(|_| invalid("actual configuration owner lock poisoned"))?;
+            CanonicalCalibrationFixture::new(
+                &config,
+                objective.record(),
+                "lemon",
+                &items,
+                &[
+                    FixedQ32::from_raw(-(2_i64 << 32)),
+                    FixedQ32::from_raw(3_i64 << 32),
+                ],
+                &[
+                    FixedQ32::from_raw(1_i64 << 30),
+                    FixedQ32::from_raw(3_i64 << 30),
+                ],
+            )
+            .map_err(invalid)?
+        };
         assert_eq!(calibrated.ranker.metrics().rankings_applied, 0);
         assert!(
             state

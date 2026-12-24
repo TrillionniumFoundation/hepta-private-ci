@@ -1,4 +1,5 @@
 //! Original full two-window fixture observations and population.
+use pretty_assertions::assert_eq;
 use super::*;
 
 pub(super) struct Source {
