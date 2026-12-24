@@ -15,7 +15,7 @@ NUMERIC = (
     "check_prefix check_fashion check_flow check_writer orientation check_choice check_selection "
     "check_moment_editor check_retention check_precision check_incremental check_rehearsal check_quadratic "
     "check_kana check_layers check_auditory check_listener check_score_edit check_score_route "
-    "check_carriers check_analog check_pilots check_views check_match check_single check_group_hia check_compact check_roll check_roll_har check_roll_write"
+    "check_carriers check_analog check_pilots check_views check_match check_single check_group_hia check_compact check_roll check_roll_har check_roll_write check_roll_min"
 ).split()
 
 
@@ -43,7 +43,7 @@ def main():
         command = [sys.executable, str(BASE / (task + ".py"))]
         if task == "orientation":
             command.append("--review")
-        if task in ("check_flow", "check_roll") and args.native:
+        if task in ("check_flow", "check_roll", "check_roll_min") and args.native:
             command.append("--native")
         run = subprocess.run(command, cwd=BASE, env=env, capture_output=True, text=True)
         if run.returncode or args.verbose:

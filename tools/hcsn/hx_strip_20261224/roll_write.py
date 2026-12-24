@@ -111,7 +111,7 @@ def write(layer, w):
 
 
 def weights(layer):
-    return np.vstack([layer.weight.numpy().T, layer.bias.numpy()])
+    return np.vstack([layer.weight.detach().numpy().T, layer.bias.detach().numpy()])
 
 
 def solve_hidden(features, drive, weighted):
