@@ -94,6 +94,7 @@ def run(compiler,root):
            "53d84be1f5b074b8d6ccf3409a6669a85aa1694ff56da03384e35a091f95d086")
     equals("word_verified","niche_word",root/"word")
     equals("bikes_review","bikes_review")
+    equals("e96_check","e96_review")
     print(command("site_check",root/"room").decode().strip(),flush=True)
     equals("room_edges","room_fit","edges",root/"room")
     equals("room_value","room_value")
