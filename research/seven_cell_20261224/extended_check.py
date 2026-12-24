@@ -79,6 +79,7 @@ def run(compiler,root):
     equals("fund_verification","fund_check")
     equals("trace_checks","trace_native",root/"trace")
     equals("merge_checks","partition_native",root/"merge")
+    equals("pending","pending",root/"base"/"credit.so")
     equals("cross_diagnostic","cross_diagnostic","check",HERE/"cross_t4.json")
     command("evidence","--numpy-reference")
     def principal(r):
