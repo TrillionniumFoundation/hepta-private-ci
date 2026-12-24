@@ -1,0 +1,218 @@
+{
+  "schema": "exact-policy-hia-adapter-public-results-v1",
+  "passed": true,
+  "source_commit": "5d4b99bde451e114e676017bea1342d00ec37fa7",
+  "source_manifest_sha256": "1d70f33a9f25f20665570669193207832855270329035124e36178653880178b",
+  "request_sha256": "9cb65fb9a2f28604873475d8a56425739c571349f3df7234639defddeb142fae",
+  "prior_reference_result": {
+    "bytes": 22579,
+    "sha256": "e197f6af56507393cdd6f05a4aa477fb86db870c916d3ac95c408559979c9ada"
+  },
+  "prior_reference_source_commit": "918bc5b3019c76653340f14c73d6eb02d3b3ee05",
+  "candidate_ELF": {
+    "bytes": 13720,
+    "sha256": "4c3b147bbfac9e99edb0876a6f6379834d134cbe5737b0e31de1f19b1400103d"
+  },
+  "original_caller_sources": {
+    "__init__.py": {
+      "bytes": 92,
+      "sha256": "8448813083e33f38f96474d5c3b3b690284fcf9c1ca939c33683618b419031b2"
+    },
+    "hia_agent_runner.py": {
+      "bytes": 10231,
+      "sha256": "c04c6418f497abc5a52e97da3ac4b557aada5d229c2e79ff3e3c2cce59cbd4bd"
+    },
+    "hia_agent_store.py": {
+      "bytes": 15310,
+      "sha256": "bd45b50d8564dfe877add4666a7714a07d93b878cca6196ba9cb45f119594eee"
+    },
+    "hia_program_tools.py": {
+      "bytes": 21038,
+      "sha256": "d8b54aee8bb9f226fbcc0de61daa9bd70d29491c50f46242c3080b3a6ccfcd6d"
+    },
+    "hia_json_preflight.py": {
+      "bytes": 7563,
+      "sha256": "53c6b189ed6210f7cf6fdb75c042ed6db7c10dba9254083270cd2903e3f7f4f2"
+    },
+    "artifact_publication.py": {
+      "bytes": 5673,
+      "sha256": "44416fe2b5d3f3d29bbb006c592b34bf32ac59c249de995a31fe7976393ed915"
+    }
+  },
+  "law_cases": [
+    {
+      "name": "uniform_02_words",
+      "M": 80,
+      "counts": [
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "boundary_calls": 10,
+      "matched": true
+    },
+    {
+      "name": "all_minimum",
+      "M": 80,
+      "counts": [
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "boundary_calls": 10,
+      "matched": true
+    },
+    {
+      "name": "all_maximum",
+      "M": 80,
+      "counts": [
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "boundary_calls": 10,
+      "matched": true
+    },
+    {
+      "name": "unequal_five",
+      "M": 2147483696,
+      "counts": [
+        281857234,
+        355676991,
+        429496737,
+        503316483,
+        577136251
+      ],
+      "boundary_calls": 10,
+      "matched": true
+    },
+    {
+      "name": "small_stop_lead",
+      "M": 1073741824,
+      "counts": [
+        213271969,
+        214010168,
+        214748367,
+        214010168,
+        217701152
+      ],
+      "boundary_calls": 10,
+      "matched": true
+    },
+    {
+      "name": "exact_count16_reduction",
+      "M": 16,
+      "counts": [
+        4,
+        3,
+        3,
+        3,
+        3
+      ],
+      "boundary_calls": 10,
+      "matched": true
+    },
+    {
+      "name": "one_large_0",
+      "M": 1048640,
+      "counts": [
+        786436,
+        65551,
+        65551,
+        65551,
+        65551
+      ],
+      "boundary_calls": 10,
+      "matched": true
+    },
+    {
+      "name": "one_large_1",
+      "M": 1048640,
+      "counts": [
+        65551,
+        786436,
+        65551,
+        65551,
+        65551
+      ],
+      "boundary_calls": 10,
+      "matched": true
+    },
+    {
+      "name": "one_large_2",
+      "M": 1048640,
+      "counts": [
+        65551,
+        65551,
+        786436,
+        65551,
+        65551
+      ],
+      "boundary_calls": 10,
+      "matched": true
+    },
+    {
+      "name": "one_large_3",
+      "M": 1048640,
+      "counts": [
+        65551,
+        65551,
+        65551,
+        786436,
+        65551
+      ],
+      "boundary_calls": 10,
+      "matched": true
+    },
+    {
+      "name": "one_large_4",
+      "M": 1048640,
+      "counts": [
+        65551,
+        65551,
+        65551,
+        65551,
+        786436
+      ],
+      "boundary_calls": 10,
+      "matched": true
+    }
+  ],
+  "excluded_cases": [
+    {
+      "name": "profile_spanning_coprime",
+      "minimum_exact_M": "16712711143440",
+      "native_calls": 0,
+      "reason": "u32 denominator capacity"
+    }
+  ],
+  "prior_reference_cases": 12,
+  "native_admitted_laws": 11,
+  "native_batches": 1,
+  "native_calls": 110,
+  "all_native_observations_match_independent_Fraction_oracle": true,
+  "source_input_unchanged": true,
+  "original_archive": {
+    "bytes": 43514,
+    "sha256": "eeb5e11aa5225ac0637d07669bfbb1bfbce3840d6b81343dd43e53e67cba6f67"
+  },
+  "original_members": 22,
+  "original_raw_bytes": 203772,
+  "full_namespace_CRC_member_SHA_passed": true,
+  "outer_actual_exit": 0,
+  "native_child_actual_exit": 0,
+  "first_and_only_adapter_execution": true,
+  "new_compilation": false,
+  "old_473_case_proof_suite_rerun": false,
+  "reference_12_case_suite_rerun": false,
+  "RNG_used_or_certified": false,
+  "model_calls": 0,
+  "performance_claim": false,
+  "scope": "Finite functional connection of eleven saved F32 laws to the unchanged candidate ELF via the original native caller at all five action-interval first/last ranks; not a new all-input sampler or RNG proof."
+}
