@@ -401,6 +401,10 @@ use control::AgentdControlServer;
 use event_buffer::EventBuffer;
 pub use state::AgentdCompiledMemoryContextV1;
 pub use state::AgentdInitialMemorySourceV1;
+pub use state::AgentdMemoryClassificationBindingV1;
+pub use state::AgentdMemoryClassificationOwnerV1;
+pub use state::AgentdMemoryClassificationRecordV1;
+pub use state::AgentdMemoryClassificationV1;
 pub use state::AgentdMemoryContextAdmissionV1;
 pub use state::AgentdMemoryContextRevalidationV1;
 pub use state::AgentdMemoryContextValuesV1;
@@ -416,6 +420,7 @@ pub use state::AgentdObjectiveMemoryTurnRouteV1;
 pub use state::AgentdOwnedMemoryCandidatesV1;
 pub use state::AgentdSerializedMemoryContextV1;
 use state::AgentdState;
+pub use state::issue_memory_classification_record_v1;
 
 pub use shared_terminal_source_binding::DecisionReplayBindingErrorV1;
 pub use shared_terminal_source_binding::DecisionReplayBindingV1;

@@ -38,6 +38,10 @@ mod memory_request;
 mod objective_candidates;
 pub use initial_memory::AgentdCompiledMemoryContextV1;
 pub use initial_memory::AgentdInitialMemorySourceV1;
+pub use initial_memory::AgentdMemoryClassificationBindingV1;
+pub use initial_memory::AgentdMemoryClassificationOwnerV1;
+pub use initial_memory::AgentdMemoryClassificationRecordV1;
+pub use initial_memory::AgentdMemoryClassificationV1;
 pub use initial_memory::AgentdMemoryContextAdmissionV1;
 pub use initial_memory::AgentdMemoryContextRevalidationV1;
 pub use initial_memory::AgentdMemoryContextValuesV1;
@@ -50,6 +54,7 @@ pub use initial_memory::AgentdMemoryPhysicalScopeV1;
 pub use initial_memory::AgentdMemoryRankPredictionsV1;
 pub use initial_memory::AgentdOwnedMemoryCandidatesV1;
 pub use initial_memory::AgentdSerializedMemoryContextV1;
+pub use initial_memory::issue_memory_classification_record_v1;
 #[path = "objective_memory_dispatch.rs"]
 mod memory_dispatch;
 #[path = "state_objective_recovery.rs"]

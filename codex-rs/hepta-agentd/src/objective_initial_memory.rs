@@ -18,6 +18,14 @@ use crate::ObjectiveMemoryCandidatesV1;
 
 use super::AgentdState;
 
+#[path = "objective_memory_classification.rs"]
+mod classification;
+pub use classification::AgentdMemoryClassificationBindingV1;
+pub use classification::AgentdMemoryClassificationOwnerV1;
+pub use classification::AgentdMemoryClassificationRecordV1;
+pub use classification::AgentdMemoryClassificationV1;
+pub use classification::issue_memory_classification_record_v1;
+
 #[path = "objective_memory_current_cut.rs"]
 mod current_cut;
 
