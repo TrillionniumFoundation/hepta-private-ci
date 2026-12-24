@@ -15,6 +15,7 @@ import types
 import zipfile
 from official_wheels import JIEBA_SOURCE_KIND, normalized, parse_record, require, top_level_dist_info
 from torch_overlay import identity, snapshot, write_new
+from shared_anonymous import Reference, SENTINEL, observe_many, parse as parse_mapping
 
 TORCH_ENTRY_IDENTITY = {"bytes": 130530, "sha256":
     "bd4a10ff16357ed78f45aaf4b46ce5b771fdc0e8549402206e324d0eb792c672"}
@@ -124,6 +125,7 @@ class LoadedClosure:
         self.observation_bytes = 0
         self.module_snapshots, self.module_rejections, self.diagnostic_errors = [], [], []
         self.maps_snapshots, self.maps_rejections = [], []
+        self.shared_anonymous_observations = []
         self.diagnostic_reserved_bytes = 0
         self.native_versions = native_versions
         self.expected_base = {normalized(k): v for k, v in expected_base.items()}
@@ -526,6 +528,40 @@ class LoadedClosure:
             self.diagnostic_errors.append({"label": context["label"], "stage": "maps_rejection",
                 "failure_type": type(logging_error).__name__, "message": str(logging_error)})
 
+    def _observe_shared_anonymous(self, label, rows):
+        record = {"label": label, "passed": False, "reference": None,
+                  "probe_closed": None, "regions": [], "failure": None}
+        self.shared_anonymous_observations.append(record)
+        reference, first_error = None, None
+        try:
+            with Reference(self.deadline) as reference:
+                record["reference"] = reference.record
+                self._write_diagnostic(label + ".shared_reference.maps.raw", reference.raw)
+                regions, checked_raw = observe_many(rows, reference.record, self.deadline)
+                self._write_diagnostic(label + ".shared_checked.maps.raw", checked_raw)
+                record["regions"] = regions
+            require(reference.closed, "shared_anon_reference_closed")
+            record["passed"] = True
+        except BaseException as error:
+            first_error = error
+            record["failure"] = {"type": type(error).__name__, "rule": str(error),
+                                 "mapping_row": getattr(error, "mapping_row", None)}
+        finally:
+            record["probe_closed"] = reference.closed if reference is not None else None
+            try:
+                raw = (json.dumps(record, sort_keys=True, allow_nan=False,
+                                  separators=(",", ":")) + "\n").encode()
+                self._write_diagnostic(label + ".shared_anonymous.json", raw)
+            except BaseException as logging_error:
+                self.diagnostic_errors.append({"label": label, "stage": "shared_anonymous",
+                    "failure_type": type(logging_error).__name__, "message": str(logging_error)})
+                if first_error is None:
+                    first_error = logging_error
+                else:
+                    first_error.add_note("shared_anon_diagnostic_failed: " + repr(logging_error))
+        if first_error is not None:
+            raise first_error
+
     def _observe_maps(self, label, fetch):
         context = {"label": label, "stage": "maps_snapshot", "module_loop_completed": True,
                    "line_number": None, "line_text": None, "parsed_fields": None,
@@ -534,7 +570,7 @@ class LoadedClosure:
             raw = self._snapshot_maps(label)
             context["stage"] = "maps_decode"
             text = raw.decode("utf-8")
-            mapped, first_lines = {}, {}
+            mapped, first_lines, shared_rows, shared_origins = {}, {}, [], {}
             for number, line in enumerate(text.splitlines(), 1):
                 parts = line.split(maxsplit=5)
                 context.update(stage="maps_parse", line_number=number, line_text=line,
@@ -542,9 +578,25 @@ class LoadedClosure:
                 if len(parts) != 6 or not parts[5].startswith("/"):
                     continue
                 context["original_filename"] = parts[5]
+                if parts[5] == SENTINEL:
+                    parsed = parse_mapping(line)
+                    shared_origins[(parsed["start"], parsed["end"])] = (number, line, list(parts))
+                    shared_rows.append(parsed)
+                    continue
                 require(not parts[5].endswith(" (deleted)"), "no_deleted_loaded_native_file")
                 first_lines.setdefault(parts[5], (number, line, list(parts)))
                 mapped.setdefault(parts[5], []).append(parts[:5])
+            if shared_rows:
+                context.update(stage="shared_anonymous_data", line_number=None, line_text=None,
+                               parsed_fields=None, original_filename=SENTINEL, resolved_path=None)
+                try:
+                    self._observe_shared_anonymous(label, shared_rows)
+                except BaseException as error:
+                    bad = getattr(error, "mapping_row", None)
+                    if bad is not None and (bad["start"], bad["end"]) in shared_origins:
+                        number, line, parts = shared_origins[(bad["start"], bad["end"])]
+                        context.update(line_number=number, line_text=line, parsed_fields=parts)
+                    raise
             context.update(stage="maps_count", line_number=None, line_text=None,
                            parsed_fields=None, original_filename=None, mapped_files=len(mapped))
             require(len(mapped) <= 1024, "native_mapping_count_bound")
@@ -569,10 +621,11 @@ class LoadedClosure:
                 "module_rejections": list(self.module_rejections),
                 "maps_snapshots": list(self.maps_snapshots),
                 "maps_rejections": list(self.maps_rejections),
+                "shared_anonymous_observations": list(self.shared_anonymous_observations),
                 "io_or_budget_errors": list(self.diagnostic_errors),
                 "diagnostic_reserved_bytes": self.diagnostic_reserved_bytes,
                 "observation_and_diagnostic_reserved_bytes": self.observation_bytes,
-                "scope": "observation only; no new allowed path or ownership rule"}
+                "scope": "sampled code provenance plus controlled shared-anonymous data metadata; no memory sandbox"}
 
     def observe(self, label, fetch):
         module_objects = dict(sys.modules)
@@ -603,6 +656,7 @@ class LoadedClosure:
                "checked_files": dict(self.checked), "official_distributions": self.distributions,
                "provider_system_trust_boundary": self.provider_system,
                "provider_device_observations": device_rows,
+               "shared_anonymous_data_observations": list(self.shared_anonymous_observations),
                "wire_bytes": self.wheels.wire_bytes, "http_requests": len(self.wheels.requests)}
         raw = (json.dumps(row, sort_keys=True, separators=(",", ":")) + "\n").encode()
         require(len(raw) <= 8 << 20 and self.observation_bytes + len(raw) <= 32 << 20,
