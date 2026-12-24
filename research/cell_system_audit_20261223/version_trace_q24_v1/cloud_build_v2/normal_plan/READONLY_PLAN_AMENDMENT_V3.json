@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.version_trace_q24.readonly_plan_amendment.v3",
+  "prior_plan_job": "1a2a64c23de-d253-181bd",
+  "prior_exit": 2,
+  "prior_error": "PRIVATE_INPUT_ATTESTATION_NAME_RESERVED",
+  "scientific_source_unchanged": true,
+  "wrapper_revision": 2,
+  "wrapper_sha256": "c90346012518c77b6468bc8413a7dbb7a8477ffc6fd54ea681951201cac37f8a",
+  "private_input_manifest_sha256": "577f2eaffae2b0e9b43f9e7fa3dd6c43a8bde059058e2362537449c60b58b147",
+  "changes": [
+    {
+      "field": "args artifacts",
+      "old": "11 user outputs plus two reserved attestations",
+      "new": "11 user outputs only; planner appends both attestations",
+      "source": "hepta_compute_adoption.py plan lines 101-105 and 117-124"
+    },
+    {
+      "field": "args --timeout",
+      "old": "30",
+      "new": "600",
+      "reason": "CLI main passes this to wall_seconds; it is the scientific profile wall, not a readonly network timeout. 600 matches the already fixed CPU600 profile; outer h timeout remains 120 seconds.",
+      "source": "hepta_compute_adoption.py main plan invocation; colab_private_cpu600.py PROCESS_PROFILE/contract PRIVATE_FIXED_WALL"
+    },
+    {
+      "field": "operator idempotency_key",
+      "old": "fcf2-version-trace-cloud-build-plan-v2-20261223",
+      "new": "fcf2-version-trace-cloud-build-plan-v3-20261223",
+      "reason": "Distinct declared readonly plan correction; no scientific attempt exists."
+    }
+  ],
+  "account_rotation": false,
+  "allocate": false,
+  "execute": false,
+  "compiler_f0": 0,
+  "application_f0": 0,
+  "plan_api_source": {
+    "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v22-colab-release-recovery-7372/hepta_compute_adoption.py",
+    "bytes": 27201,
+    "sha256": "81da653d820443ee6418162c770e46d8eaee8a4b4f8395b59cc46b12c76348b1"
+  },
+  "license_label_note": "Task metadata only; original source license/permissions unchanged."
+}
