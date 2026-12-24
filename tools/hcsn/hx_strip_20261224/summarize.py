@@ -66,6 +66,44 @@ def signals(fixed, names):
         )
 
 
+def sequence(source):
+    replay = read("stream")
+    data = replay["rows"]
+    require(replay["source"] == source and len(data) == 30)
+    require({(r["fold"], r["seed"]) for r in data} == set(product(range(6), SEEDS)))
+    for r in data:
+        require(len(r["stages"]) == 6 and r["bytes"] == 313432)
+        for t in r["stages"]:
+            require(t["max_logit"] < 1e-8 and t["scores"]["cumulative"] == t["scores"]["joint"])
+            require(
+                all(
+                    len(values) == 6 and all(0 <= v <= 50 for v in values)
+                    for values in t["scores"].values()
+                )
+            )
+    print("Sequential | arrival, earlier, initial at end, final all, forgetting pp")
+    for arm in data[0]["stages"][0]["scores"]:
+        rows = [[t["scores"][arm] for t in r["stages"]] for r in data]
+        metrics = [
+            mean(r[i][i] for r in rows for i in range(1, 6)),
+            mean(mean(r[i][:i]) for r in rows for i in range(1, 6)),
+            mean(r[5][0] for r in rows),
+            mean(mean(r[5]) for r in rows),
+            mean(r[i][i] - r[5][i] for r in rows for i in range(5)),
+        ]
+        print(arm, *(round(2 * m, 3) for m in metrics))
+    edits = [t for r in data for t in r["stages"][1:]]
+    print("Max score error", max(t["max_logit"] for r in data for t in r["stages"]))
+    print(
+        "CPU ms incremental/raw/cached solve",
+        *(
+            1000 * median(t[k] for t in edits)
+            for k in ("update_cpu", "raw_cpu", "cached_solve_cpu")
+        ),
+    )
+    print("Paired raw / incremental", median(t["raw_cpu"] / t["update_cpu"] for t in edits))
+
+
 def results():
     names = ["pen", "digits", "speech"]
     fixed = rows("classification", "task", names)
@@ -195,6 +233,7 @@ def results():
         max(abs(u - v) for s, t in zip(b["crossings"], c["crossings"]) for u, v in zip(s, t)),
     )
     signals(fixed, names)
+    sequence(fixed["speech", SEEDS[0]]["source"])
 
 
 if __name__ == "__main__":
