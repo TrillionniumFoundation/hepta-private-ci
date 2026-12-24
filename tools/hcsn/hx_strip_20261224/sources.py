@@ -9,7 +9,7 @@ import re
 import subprocess
 import sys
 
-from inventory import MATCH, git
+from inventory import MATCH, tip_data
 
 EXT = set(
     ".cpp .c .h .cc .py .rs .cu .hepta .hiaasm .md .sh .toml .yml .pyx .js .hia .hpp .bazel .bzl .cuh .txt .patch .diff".split()
@@ -25,7 +25,9 @@ TERMS = {
 
 
 def collect(refs, manifest_only):
-    p = subprocess.Popen(["git", "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+    p = subprocess.Popen(
+        ["git", "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE
+    )
 
     def read(oid, kind):
         p.stdin.write(oid + b"\n")
@@ -60,9 +62,9 @@ def collect(refs, manifest_only):
                 if suffix in EXT:
                     selected[oid].add(suffix)
 
-    raw = git("for-each-ref", "--format=%(objectname) %(tree) %(refname)", refs)
-    for tip in raw.splitlines():
-        visit(tip.split()[1], False)
+    tips, meta = tip_data(refs)
+    for _, tree in tips:
+        visit(tree, False)
     if manifest_only:
         print("\n".join(oid.decode() for oid in sorted(selected)))
     else:
@@ -80,7 +82,7 @@ def collect(refs, manifest_only):
         print(
             json.dumps(
                 dict(
-                    tip_manifest_sha256=hashlib.sha256(raw).hexdigest(),
+                    **meta,
                     distinct_blobs=len(selected),
                     total_bytes=size,
                     index_sha256=digest.hexdigest(),
