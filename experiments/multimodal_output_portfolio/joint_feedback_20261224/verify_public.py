@@ -233,8 +233,49 @@ def serving():
             c["request"]==d["run"]["task"],"compute provenance")
 
 
+def owner_and_preview():
+    o,c = data("owner-results"),data("owner-calibration")
+    require(o["adaptive"]==c["live_matches"]==160 and not o["errors"] and
+            o["whole_requests"]==160+sum(o["committed"].values())==1328,"owner")
+    require(o["tests"]==dict(succeeded=4,refused=16) and o["native_max_abs_value_error"]<1e-12,
+            "owner")
+    for q,v in o["results"].items():
+        d = c["results"][q]
+        require(sum(v["paths_by_depth"].values())==32 and sum(v["root_actions"].values())==32,
+                "owner")
+        require(v["structural_units"]==24*(64-v["paths_by_depth"].get("0",0)),"owner")
+        same(v["policy"]["adaptive"]["pooled"],d["live_pooled"])
+        same(d["selected_root_regret"]+d["remaining_second_regret"],d["full_oracle_pooled"]-d["live_pooled"])
+        require(0<=d["missed_positive"]<=d["positive_actions"]<=32,"calibration")
+    t = data("text-results")["results"]
+    same(t["immediate"]["pooled"],o["results"]["4"]["policy"]["immediate"]["pooled"])
+    same(t["oracle"]["pooled"],c["results"]["4"]["full_oracle_pooled"])
+    for x in t.values():
+        require(sum(x["paths_by_depth"])==32,"text interventions")
+        same(x["pooled"]-t["immediate"]["pooled"],x["gain"])
+    p,b,e = data("preview-results"),data("pair-results"),data("endpoint-results")
+    require(b["dependency"]==p["source"]==sha((ROOT/"screen.c").read_bytes()) and
+            b["source"]==sha((ROOT/"pair_screen.c").read_bytes()),"preview inputs")
+    require(b["cases"]==p["inputs"]==480 and p["errors"]==b["batch_errors"]==b["screen_errors"]==0,
+            "preview inputs")
+    rows = p["work"]["screen"]
+    require(b["rows_skips_fallbacks"]==[rows[k] for k in ("total_rows","skipped","fallback")],"preview work")
+    same(rows["fraction"],rows["total_rows"]/(64*257*480))
+    for t0 in (p["full_input_timing"],b["timing"]):
+        vals = t0.get("raw_ns",t0.get("raw_pair_ns"))
+        for k,v in vals.items():
+            same(np.median(v),t0.get("medians",t0.get("median_ns"))[k])
+            ratio = np.array(vals["screen"])/v if "batched" in vals else np.array(v)/vals["dense"]
+            same(np.median(ratio),t0["ratios"][k])
+    require(e["requests"]==e["exact"]==288,"full requests")
+    same(e["gross"][1],e["gross"][2])
+    same(e["model_fee"][1],e["model_fee"][2])
+    for a in e["pricing"]["preview_surcharge"]:
+        same(a["charged_gain"],t["raw_preview1"]["gain"])
+
+
 if __name__=="__main__":
-    for run in (inventory,kernels,outcomes,conditional,masking,training,serving):
+    for run in (inventory,kernels,outcomes,conditional,masking,training,serving,owner_and_preview):
         run()
     print(json.dumps(dict(checks=sum(TALLY.values()),by_group=TALLY,original_data_replayed=False),
                      sort_keys=True))

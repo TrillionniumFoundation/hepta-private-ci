@@ -130,3 +130,16 @@ python3 text_posterior.py "$P/case" "$BANK" "$P/factorial" "$P/posterior" "$P/te
 ```
 
 原生构建使用 rustc 1.100.0。以 [build_native.py](build_native.py) 生成的 bindings.json 为核对单位，实际构建目录的两组 177 项逐文件重算均为零差异。回放版本清单摘要为 `871cc953a1c27b4a7ee6c91abe53df11e271dfb91acc11c00108808d96bafb3f`，实时版本为 `11d4e8704d2831bd3ab3ff8ba8cb5df3d2a537fc433e8865aab443cf7164c1ce`。两者与固定主干的本地独立枚举一致。
+
+### 文字预看和真实时间
+
+需要 x86-64 SSE2 主机及 GCC。测试只调用本仓 C 源生成的临时内核。计时采用单线程 CPU。生成的共享文件不得从外部替换。
+
+```bash
+OPENBLAS_NUM_THREADS=1 python3 test_screen.py
+python3 preview.py "$P/case" "$P/mt" "$P/me" "$P/factorial" "$P/posterior" "$P/scalar" "$P/preview-results.json" --original "$entry"
+python3 pair_preview.py "$P/case" "$P/mt" "$P/me" "$P/factorial" "$P/posterior" "$P/pair" "$P/pair-results.json" --original "$entry"
+python3 endpoint.py "$P/case" "$BANK" "$P/factorial" "$P/posterior" "$P/endpoint" "$P/endpoint-results.json" --original "$entry"
+```
+
+公开内核测试最初假设随机样本回退不超过 10 次，实测 200 个输入发生 12 次，均未出现错误字节。回退率是性能量。保留了全部 200 个输入，并增加 128 个已知间隔足够、必须直接返回正确答案的用例，覆盖所有 EOS 位置。完整测试为 316 次直接命中、12 次回退。
