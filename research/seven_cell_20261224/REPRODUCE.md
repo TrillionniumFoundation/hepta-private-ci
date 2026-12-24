@@ -132,3 +132,14 @@ python3 -B "$R/worker_recheck.py" "$COLLECTION_RESULT" "$EXECUTION_DIRECTORY" \
 ```
 
 输出只含[复算摘要](worker_recheck.json)。受控记录、原始绑定参数和测试二进制没有复制到仓库。
+
+## 7. 可选的跨语料复核
+
+在相同本地依赖和第 2 节的编译输出下，指定 [Keras 发布的 mnist.npz](https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz)。不必安装 TensorFlow。结果按原顺序复核，使用 CPU。训练和测试记录只在执行主机上使用。
+
+```bash
+printf '%s  %s\n' 731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1 "$MNIST" | sha256sum -c -
+OPENBLAS_NUM_THREADS=3 OMP_NUM_THREADS=3 python3 -B "$R/mnist.py" "$MNIST" "$T/native" > "$T/mnist.json"
+cmp "$T/mnist.json" "$R/mnist.json"
+python3 -B "$R/mnist_audit.py" "$MNIST"
+```
