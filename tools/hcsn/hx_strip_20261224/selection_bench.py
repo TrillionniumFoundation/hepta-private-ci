@@ -75,7 +75,7 @@ class Fixed(nn.Module):
         self.op = op
 
     def forward(self, drive, logits, state=None):
-        if state is not None or drive.shape[1] != 8 or logits.count_nonzero():
+        if (state is not None and any(state)) or drive.shape[1] != 8 or logits.count_nonzero():
             raise ValueError("requires a fresh full window and baseline contracts")
         return SimpleNamespace(message=self.op(drive))
 
