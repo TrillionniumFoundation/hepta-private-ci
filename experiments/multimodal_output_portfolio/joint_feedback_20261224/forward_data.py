@@ -9,7 +9,7 @@ from resource_data import observed,weights,features,pca
 from resource_opt import quadratic,require
 from resource_study import digest,write
 from successor_metrics import ordering
-from join_base import Context,group
+from join_base import Context,group,PORTABLE
 
 KINDS=('plain','phase','joined')
 
@@ -108,7 +108,10 @@ def make(ctx,root,receipt,rows):
     base,original=ctx.init(False)
     tail,joined=ctx.restore(root/'fixed_update.pt',frozen['fit']['fixed_update'])
     x=group(base,rows)
-    require(torch.equal(x,torch.stack([row[3] for row in rows]).view(-1,4,768)),'cold initial')
+    ref=torch.stack([row[3] for row in rows]).view(-1,4,768)
+    ctx.encoder_difference=float((x-ref).abs().max())
+    require(ctx.encoder_difference<1e-5 if PORTABLE else torch.equal(x,ref),'cold initial')
+    x=ref
     y=group(tail,rows)
     return {'plain':(original,x),'phase':(original,x),'joined':(joined,y)}
 

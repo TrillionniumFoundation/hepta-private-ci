@@ -10,7 +10,7 @@ CAP=16*UNIT
 
 def execute(fn,fee,first,second,read):
     # Commit to a paid observation by reserving its complete price at the outset.
-    if fee not in (0,1,4) or (second is None and fee):
+    if fee not in range(16) or (second is None and fee):
         return None
     booked=fee*UNIT
     state=reserve(fn,(0,)*4,first,CAP-booked)
@@ -23,9 +23,9 @@ def execute(fn,fee,first,second,read):
     return reserve(fn,prior,received,balance)
 
 
-def run(image,trace):
+def run(image,trace,record=None):
     fn=bind(image)
-    r=json.loads((ROOT/'forward-results.json').read_bytes())
+    r=json.loads((record or ROOT/'forward-results.json').read_bytes())
     require(digest(trace)==r['trace'],'frozen paths')
     data=np.fromfile(trace,dtype='<u4').reshape(-1,11)
     require(len(data)==r['execution']['first'],'size')

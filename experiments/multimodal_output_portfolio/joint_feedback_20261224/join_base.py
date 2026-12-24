@@ -1,15 +1,20 @@
 """Pinned scalar phase, original E64 suffix and soft readbacks, without a media writer."""
+import os
 import importlib
 import json
 from pathlib import Path
 import sys
 
 import torch
-from transformers import AutoConfig
 from prepare import AFTER, BANK_JSON, bound, write, sha
 from saved import position, charge, check
-from retrieval import Suffix, group, read_data, seal
-from tail_cache import configure
+PORTABLE=os.environ.get('HEPTA_CACHED_SUFFIX')=='1'
+if PORTABLE:
+    from replay_tail import Suffix,group,read_data,seal,configure,config
+else:
+    from transformers import AutoConfig
+    from retrieval import Suffix, group, read_data, seal
+    from tail_cache import configure
 from risk_value import differentiable
 
 PIN = "8c3f673d744ae1c24cbb9f41597d8284ebe76f30195f0a12c8790c6e96230cb0"
@@ -50,7 +55,7 @@ def identity(bundle):
 class Context:
     def __init__(self,store,bank,assets,dst):
         configure()
-        self.cfg=AutoConfig.from_pretrained(str(assets),local_files_only=True,
+        self.cfg=config(assets) if PORTABLE else AutoConfig.from_pretrained(str(assets),local_files_only=True,
                                             trust_remote_code=False).text_config
         self.weights,self.rows,self.ref=read_data(store/'activations')
         self.initial_suffix=seal(Suffix(self.cfg,self.weights))
@@ -79,6 +84,7 @@ class Context:
         check(identity(self.template)==AFTER,'template mutated')
 
     def init(self,update):
+        check(not (PORTABLE and update),'cached evaluation only')
         from input_model import after_model
         tail=Suffix(self.cfg,self.weights).requires_grad_(update)
         check(seal(tail)==self.initial_suffix,'encoder suffix')

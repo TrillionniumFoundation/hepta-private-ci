@@ -78,7 +78,7 @@ def frozen(root,report):
     return found
 
 
-def live(data,train,nets,rules,policies,report,trace):
+def live(data,train,nets,rules,policies,report,trace,inventory=settings):
     people,_,_,s,cue,history,y=data
     result={}
     cached={}
@@ -88,7 +88,7 @@ def live(data,train,nets,rules,policies,report,trace):
     records=[]
     checks=dict(first=0,stop=0,buy=0,reads=0,lookups=0,unique_carries=0)
     after={}
-    for key,(kind,risk,fee,mode) in settings():
+    for key,(kind,risk,fee,mode) in inventory():
         pick=report['models'][key]['selected']
         x=policies[key][pick]
         (net,body,_),_=nets[kind]
@@ -196,6 +196,25 @@ def evaluate(store,bank,model,events,folder,activations,root,receipt,src,prep,in
     policies=frozen(models,report)
     ctx=Context(store,bank,model,src)
     train=records(events,folder,True)
+    # Bind the recovery path to the original 2.14.1 training partition first.
+    require(digest(prep/'training.npz')==info['training'],'training stats')
+    pinned=np.load(prep/'training.npz',allow_pickle=False)
+    prior=make(ctx,root,receipt,encode(activations,events,True,train[1]))
+    training_diff=ctx.encoder_difference
+    require(np.array_equal(pinned['person'],train[0]),'training people')
+    gram_diff=float(abs(proposals(train,train,True)-pinned['q']).max())
+    require(gram_diff<1e-12,'training vectors')
+    training_labels=0
+    shock=signal(train[3],train[4])
+    for kind,((net,body,_),x) in prior.items():
+        pairs=[initial(net,body,row,kind) for row in x]
+        h=np.stack([item[0] for item in pairs])
+        r=np.stack([response(net,body,state,z,kind)
+                    for (_,state),z in zip(pairs,shock,strict=True)])
+        f,g,_=gates(h,r,rules[kind])
+        require(np.array_equal(f,pinned[kind+'_f']) and
+            np.array_equal(g,pinned[kind+'_g']),'changed branches')
+        training_labels+=2*len(g)
     data=records(events,folder,False)
     rows=encode(activations,events,False,data[1])
     nets=make(ctx,root,receipt,rows)
@@ -204,7 +223,9 @@ def evaluate(store,bank,model,events,folder,activations,root,receipt,src,prep,in
     end=time.perf_counter()
     comparison=offline(data,train,nets,rules,cache,policies,report,outputs,exe,build)
     ctx.check()
-    write(out,dict(frozen=digest(manifest),sources=len(data[0]),people=len(np.unique(data[0])),
+    replay=dict(torch=str(torch.__version__),training_features=training_diff,
+        evaluation_features=ctx.encoder_difference,gram=gram_diff,labels=training_labels)
+    write(out,dict(replay=replay,frozen=digest(manifest),sources=len(data[0]),people=len(np.unique(data[0])),
           encoding_rows=len(rows),trace=digest(trace),execution=checks,
           seconds=dict(setup=mid-start,live=end-mid,offline=time.perf_counter()-end),**comparison))
 
