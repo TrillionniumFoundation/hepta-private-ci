@@ -110,6 +110,47 @@ def resource():
                     close(ce('both'),v,'unrestricted',1e-7)
 
 
+def regression():
+    f=read('downside-freeze')
+    b=read('downside-build')
+    a,r=bind('downside',72)
+    check(f['source']==sha('resource-freeze.json') and f['build']==sha('downside-build.json'),
+          'driver')
+    check(b['source']['main']==sha('downside.rs') and
+          f['checks']['trials']==72 and max(f['checks']['errors'])<1e-7,'tests')
+    base=Path(__file__).resolve().parents[3]/'codex-rs'
+    # The aggregate checks also run from a standalone export of the study.
+    if (base/'hepta-types').is_dir():
+        for key,pin in b['source'].items():
+            if key=='main':
+                continue
+            p=base/key if '/' in key else base/'hepta-ndu'/'src'/(key+'.rs')
+            check(ev.hashlib.sha256(p.read_bytes()).hexdigest()==pin,'native source')
+    close(b['check'][0],.5-.2*(math.sqrt(.055)-.1),'native calibration')
+    for report,n in ((f,37),(r,36)):
+        m=report['native']
+        check(m['nodes']==504 and m['native']==1008 and m['coordinates']==(n-1)*72,'dimensions')
+        check(m['min_eigen_floor']>1e-9 and m['max_condition']<1e6 and m['max_exposure']<32 and
+              max(m['errors'])<1e-10,'numeric')
+    for label,group in r['comparisons'].items():
+        for method in ('constant','forward','reverse'):
+            def item(m):
+                return a[label+'_'+method+'_'+m]
+            for lhs,rhs in [('single','preset'),('single','locked'),('preset','feedback'),
+                            ('locked','feedback')]:
+                nested(item(lhs),item(rhs))
+            for m in ('locked','preset','single','feedback'):
+                key=label+'_'+method+'_'+m
+                s=r['models'][key]
+                check(s['risk']<=s['mean']+1e-12,'downside')
+                for alt in ('constant','single'):
+                    tag=method+'_'+m+'_vs_'+alt
+                    if tag in group:
+                        reverse='constant_'+m if alt=='constant' else method+'_single'
+                        difference(group[tag],s['ce'],r['models'][label+'_'+reverse]['ce'])
+
+
 if __name__=='__main__':
     resource()
+    regression()
     print(ev.count,'resource checks passed')

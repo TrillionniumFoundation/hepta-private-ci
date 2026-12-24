@@ -13,7 +13,7 @@ import torch.nn.functional as F
 from transformers import AutoConfig
 
 from action_metrics import Panel,expert,controls,require
-from action_read import ACTION_SET,digest
+from action_read import ACTION_SET,SHORT_SET,digest
 from tail_cache import configure,read
 from retrieval import Suffix,Allocation,group,seal,value
 
@@ -26,8 +26,8 @@ def prefix(path):
     return torch.load(path/'initial.pt',weights_only=True,map_location='cpu')
 
 
-def inputs(path,events,train):
-    require(digest(events)==ACTION_SET,"selection")
+def inputs(path,events,train,short=False):
+    require(digest(events)==(SHORT_SET if short else ACTION_SET),"selection")
     items=json.loads(events.read_bytes())
     sealed=json.loads((path/'identity.json').read_bytes())
     data=[]
@@ -44,7 +44,10 @@ def inputs(path,events,train):
                 require(digest(f)==info['activations'][4*j+k],"activation")
                 data.append(torch.load(f,weights_only=True,map_location='cpu'))
     panel=Panel(owners,texts,6300 if train else 6712)
-    require(panel.n==(37 if train else 36) and panel.counts[0]==(32 if train else 31),"counts")
+    if short:
+        require(panel.n==(6 if train else 12) and len(set(owners))==(2 if train else 6),'short')
+    else:
+        require(panel.n==(37 if train else 36) and panel.counts[0]==(32 if train else 31),"counts")
     ref=torch.stack([row[-1] for row in data]).reshape(panel.n,4,768)
     # Identical text must map to identical original keys.
     unique=panel.lookup[0,panel.targets[:,0]]

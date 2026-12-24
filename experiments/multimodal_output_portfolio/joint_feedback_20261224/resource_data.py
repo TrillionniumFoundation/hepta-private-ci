@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 import numpy as np
 import torch
-from action_read import ACTION_SET,digest
+from action_read import ACTION_SET,SHORT_SET,digest
 from switch import phase
 from resource_opt import require,quadratic
 
@@ -16,8 +16,8 @@ def weights(person):
     return z
 
 
-def observed(events,folder,train):
-    require(digest(events)==ACTION_SET,'events')
+def observed(events,folder,train,short=False):
+    require(digest(events)==(SHORT_SET if short else ACTION_SET),'events')
     items=json.loads(events.read_bytes())
     checks=json.loads((folder/'seal.json').read_bytes())
     owner,clips,energy,text=[],[],[],[]
@@ -26,7 +26,7 @@ def observed(events,folder,train):
         require(digest(path)==checks[i],'bank')
         with np.load(path,allow_pickle=False) as z:
             n=len(items[i])
-            a=z['audio'].astype(float).reshape(n,16,1000)
+            a=z['audio'].astype(float).reshape(n,16,500 if short else 1000)
             v=z['visual'].reshape(n,5,32,7,32,7,3).mean((3,5))/255.
             require(np.isfinite(a).all() and abs(a).max()<=2.5,'signal')
             energy.append(np.log10(1.+1000*np.sqrt((a*a).mean(-1)))/3)
@@ -40,7 +40,8 @@ def observed(events,folder,train):
     t=np.array(text,dtype=int)
     v=np.concatenate(clips)
     a=np.concatenate(energy)
-    require(len(who)==(37 if train else 36) and len(np.unique(who))==8,'people')
+    expected=((6,2) if train else (12,6)) if short else ((37,8) if train else (36,8))
+    require((len(who),len(np.unique(who)))==expected,'people')
     left=(t[:,0],v[:,0],a[:,:4])
     right=(t[:,2],v[:,4],a[:,12:])
     target=(np.eye(256)[t[:,1]],v[:,2],a[:,4:12],v[:,[1,3]])

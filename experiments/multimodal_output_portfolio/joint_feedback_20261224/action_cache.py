@@ -10,10 +10,12 @@ import numpy as np
 from PIL import Image
 from transformers.video_utils import VideoMetadata
 from tail_cache import stage,assets,configure,Tail,require,pool,output
-from action_read import ACTION_SET,digest
+from action_read import ACTION_SET,SHORT_SET,digest
 
 
 def inputs(proc,mode,row,video,audio):
+    duration=len(audio)/16000.
+    require(duration in (.5,1.),'duration')
     if mode==0:
         task=dict(text=[row['text']])
     elif mode==1:
@@ -21,7 +23,7 @@ def inputs(proc,mode,row,video,audio):
     elif mode==2:
         task=dict(audio=[audio],sampling_rate=16000)
     else:
-        m=VideoMetadata(total_num_frames=4,fps=4.,width=224,height=224,duration=1.,
+        m=VideoMetadata(total_num_frames=4,fps=4./duration,width=224,height=224,duration=duration,
                         video_backend='epic-event-time-v1',frames_indices=[0,1,2,3])
         task=dict(videos=[video[[0,1,3,4]]],videos_kwargs={
             'video_metadata':[m],'do_sample_frames':False,'max_soft_tokens':70,
@@ -33,10 +35,10 @@ def inputs(proc,mode,row,video,audio):
     return t
 
 
-def encode(model,source,selection,folder,out,report,start_clip=0,end_clip=16):
+def encode(model,source,selection,folder,out,report,start_clip=0,end_clip=16,short=False):
     configure()
     start=time.perf_counter()
-    require(digest(selection)==ACTION_SET and 0<=start_clip<end_clip<=16,'actions')
+    require(digest(selection)==(SHORT_SET if short else ACTION_SET) and 0<=start_clip<end_clip<=16,'actions')
     actions=json.loads(selection.read_bytes())
     out.mkdir(mode=0o700)
     _,_,_,revision,proc,enc=stage(model,source)
@@ -66,7 +68,7 @@ def encode(model,source,selection,folder,out,report,start_clip=0,end_clip=16):
             video=z['visual']
             audio=z['audio']
         require(video.shape==(len(actions[i]),5,224,224,3) and
-                audio.shape==(len(actions[i]),16000) and digest(path)==before,"panel")
+                audio.shape==(len(actions[i]),8000 if short else 16000) and digest(path)==before,"panel")
         item=dict(source=before,activations=[])
         for j,r in enumerate(actions[i]):
             time0=time.perf_counter()
@@ -110,5 +112,6 @@ if __name__=='__main__':
         parser.add_argument(k,type=Path)
     parser.add_argument('--start-clip',type=int,default=0)
     parser.add_argument('--end-clip',type=int,default=16)
+    parser.add_argument('--short',action='store_true')
     a=parser.parse_args()
-    encode(a.model,a.source,a.selection,a.folder,a.out,a.report,a.start_clip,a.end_clip)
+    encode(a.model,a.source,a.selection,a.folder,a.out,a.report,a.start_clip,a.end_clip,a.short)
