@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.ndu.C4-read-only-verification-root-review.v1",
+  "source_files_full": 13,
+  "source_bytes": 86426,
+  "source_manifest": {
+    "bytes": 1532,
+    "sha256": "1c2af379bf2f8c072080b5afac9d6afc8211b3730d523f629d0e34310cc5df03"
+  },
+  "source_publication_commit": "e344ae4681ef77e3d038becf417b0edc2499a14a",
+  "root_entry_full_IO_record_delta_protocol_read": true,
+  "exact_patch": [
+    {
+      "name": "recovery_install_io.py",
+      "hunks": 4,
+      "additions": 10,
+      "deletions": 8,
+      "full_reconstruction_equal": true
+    },
+    {
+      "name": "recovery_record_check.py",
+      "hunks": 1,
+      "additions": 2,
+      "deletions": 1,
+      "full_reconstruction_equal": true
+    },
+    {
+      "name": "verify_installed_runtime.py",
+      "hunks": 2,
+      "additions": 190,
+      "deletions": 239,
+      "full_reconstruction_equal": true
+    }
+  ],
+  "entry_patch_transport": "Two original hunks joined in common C3 parent coordinates; duplicate second file header omitted for single reconstruction only; both original patch files preserved",
+  "peer_all3_full_all13_joined": true,
+  "prior_install_actual_commit": "2a889fa1fd3cedfb40b2f8e0035b0fcbc4213893",
+  "prior_C3_H1_retained": true,
+  "prior_C3_all5_full_and_all34_original_pins_joined": true,
+  "top_level_RECORD_fix_only": true,
+  "nested_vendor_RECORD_payload_checks_preserved": true,
+  "no_pip_or_reinstallation": true,
+  "no_VENV_writes": true,
+  "actual_C3_metadata_projection_explicit": true,
+  "not_OS_sandbox_or_numeric_qualification": true,
+  "budget": {
+    "H_seconds": 540,
+    "work_seconds": 510,
+    "final_seconds": 530,
+    "memory_bytes": 1073741824,
+    "cpu_percent": 100
+  },
+  "actual_before_dispatch": null
+}
