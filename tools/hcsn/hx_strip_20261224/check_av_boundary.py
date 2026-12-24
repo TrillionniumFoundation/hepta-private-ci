@@ -12,6 +12,29 @@ from av_boundary import AVBoundaryMemory
 import roll_switch as sw
 
 
+def archived():
+    views = sw.read("roll_view_stats")["views"]
+    for key, width in (("audio", 36), ("motion", 32)):
+        x = views[key]
+        assert np.isfinite(x["scale"]) and x["scale"] > 0
+        for field in ("mean", "sd"):
+            a = np.asarray(x[field])
+            assert a.shape == (width,) and np.isfinite(a).all()
+        assert (a > 0).all()
+
+    r = sw.read("av_boundary")
+    assert 0 <= r["max_score_error"] < 2e-12
+    expected = sw.read("byte_guard")["field"][0]["rows"]["4096"]["digest"]
+    direct = sw.read("roll_field_delay")
+    for dtype in ("float64", "float32"):
+        x = r["rows"][dtype]
+        assert x["digest"] == expected and x["changed"] == [0, 0]
+        for i, power in enumerate(("1", "64")):
+            assert x["correct"][i] == [
+                sum(direct[power][d]["strong_4096"]) for d in sw.DIRECTIONS
+            ]
+
+
 def synthetic():
     net = AVBoundaryMemory()
     r = torch.Generator().manual_seed(882916)
@@ -152,6 +175,7 @@ if __name__ == "__main__":
     p.add_argument("--save", type=Path)
     a = p.parse_args()
     torch.set_num_threads(1)
+    archived()
     synthetic()
     if a.data:
         r = deployment()
