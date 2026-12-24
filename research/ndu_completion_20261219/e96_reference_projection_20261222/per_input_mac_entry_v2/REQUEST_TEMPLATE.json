@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.e96.saved-MAC-vertices.request-template.v1",
+  "source_only": true,
+  "authorized_to_execute": false,
+  "idempotency_key": "ndu-e96-per-input-mac-vertices-282018167c22-v1",
+  "cwd": "/home/qian-qi/.cache",
+  "argv": [
+    "/home/qian-qi/hepta-ndu-coupled-282018167c22/runtime_v2/venv/bin/python",
+    "-I",
+    "-S",
+    "-B",
+    "/home/qian-qi/.cache/ndu-e96-per-input-mac-vertices-source-282018167c22-v1/execution_review_v2/run_mac_vertices.py",
+    "ROOT_AUTHORIZATION_ABSOLUTE_PATH",
+    "ROOT_ACTUAL_AUTHORIZATION_SHA256"
+  ],
+  "H_limits": {
+    "timeout_seconds": 900,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100
+  },
+  "program_limits": {
+    "study_seconds": 840,
+    "finalization_seconds": 880
+  },
+  "run_root": "/home/qian-qi/.cache/ndu-e96-per-input-mac-vertices-result-282018167c22-v1",
+  "expected_complete_files": 16,
+  "required_external_result": "Actual exit0, complete/durable/terminal confirmed, both streams EOF; a saved RESULT alone is insufficient.",
+  "failure": "Retain the same key and partial files. No retry or resume, no automatic LP/model follow-up."
+}
