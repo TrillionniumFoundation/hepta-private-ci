@@ -1,0 +1,2334 @@
+{
+  "dataset": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+  "n": 55000,
+  "v": 5000,
+  "test": 10000,
+  "device": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "optimizer": 6.716110692000001,
+  "fields": 0.16282181899998704,
+  "compile": 0.7795572180000079,
+  "new_compile": 1.0257844550000073,
+  "checks": {
+    "boundary": [
+      1.2619420886039734e-07,
+      3.2899640700634336e-06
+    ],
+    "vjp": [
+      2.7529895305633545e-06,
+      8.664996130391955e-05
+    ],
+    "score": [
+      0.00021919608116149902,
+      0.00010505945101613179
+    ],
+    "params": [
+      1.8137507140636444e-05,
+      0.0001409375836374238
+    ]
+  },
+  "results": [
+    {
+      "mode": "prefix_54",
+      "steps": 54,
+      "examples": 27648,
+      "seed": 11,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.022525532000003068,
+      "peak": 330899456,
+      "history": [
+        [
+          1,
+          4833,
+          1.520528086000013
+        ]
+      ],
+      "correct": 9671,
+      "marks": {
+        "90": [
+          1,
+          9671
+        ],
+        "95": [
+          1,
+          9671
+        ],
+        "96": [
+          1,
+          9671
+        ]
+      },
+      "pred": "b08688ffd5ac5c9e70ec5b476fbcda5f9767a687831f54ffb5c8d470ef1deaaa"
+    },
+    {
+      "mode": "whole_14",
+      "steps": 14,
+      "examples": 55000,
+      "seed": 11,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.017691304000010177,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4569,
+          0.1478719400000159
+        ]
+      ],
+      "correct": 9177,
+      "marks": {
+        "90": [
+          1,
+          9177
+        ]
+      },
+      "pred": "f26e3f8204c3f9d2e52cb7573c1c8e3774332948935d8d80db2a8719f011af26"
+    },
+    {
+      "mode": "write_7",
+      "steps": 7,
+      "examples": 3584,
+      "seed": 11,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.9908425772731331,
+        "optimum": 0.9908425772731335,
+        "orthogonal": 1.5543122344752192e-15,
+        "fit": 4.626302350312522e-16,
+        "design": 8.317369744391538e-07,
+        "write": 1.3804025356112248e-07
+      },
+      "query": 0.017379627000025266,
+      "peak": 205510656,
+      "history": [
+        [
+          0,
+          4807,
+          0.2337742710000157
+        ]
+      ],
+      "correct": 9612,
+      "marks": {
+        "90": [
+          0,
+          9612
+        ],
+        "95": [
+          0,
+          9612
+        ],
+        "96": [
+          0,
+          9612
+        ]
+      },
+      "pred": "9a3fcd92e092333139cba045a9d9068e19a8c64d961d40dfbf8d7346fa9e4a52"
+    },
+    {
+      "mode": "prefix_7",
+      "steps": 7,
+      "examples": 3584,
+      "seed": 11,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.017760236000015084,
+      "peak": 205511168,
+      "history": [
+        [
+          1,
+          4209,
+          0.040158060999999634
+        ]
+      ],
+      "correct": 8483,
+      "marks": {},
+      "pred": "c649c6640de74c96a818fe2b2e9b02daba1cae09c3d91765ed05f51f40739c2e"
+    },
+    {
+      "mode": "write_54",
+      "steps": 54,
+      "examples": 27648,
+      "seed": 11,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.9925854190473917,
+        "optimum": 0.9925854190473915,
+        "orthogonal": 1.5543122344752192e-15,
+        "fit": 4.391181001013219e-16,
+        "design": 1.1769819595242984e-06,
+        "write": 1.6375882627706062e-07
+      },
+      "query": 0.01723702599997523,
+      "peak": 330361344,
+      "history": [
+        [
+          0,
+          4821,
+          0.09137017799997693
+        ]
+      ],
+      "correct": 9642,
+      "marks": {
+        "90": [
+          0,
+          9642
+        ],
+        "95": [
+          0,
+          9642
+        ],
+        "96": [
+          0,
+          9642
+        ]
+      },
+      "pred": "96f4f8fed0b73d0bf43f62f80b9effe7616a5f5b9b87fa491eb2d4ac6f5f87dd"
+    },
+    {
+      "mode": "prefix_14",
+      "steps": 14,
+      "examples": 7168,
+      "seed": 11,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.01782704000001445,
+      "peak": 223641600,
+      "history": [
+        [
+          1,
+          4569,
+          0.055537110000017265
+        ]
+      ],
+      "correct": 9179,
+      "marks": {
+        "90": [
+          1,
+          9179
+        ]
+      },
+      "pred": "803cb5e8bb0705553b2ebf96c6ae41b234e702da63ee88fdf551202ff4bdb3b2"
+    },
+    {
+      "mode": "write_27",
+      "steps": 27,
+      "examples": 13824,
+      "seed": 11,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.9923981050366204,
+        "optimum": 0.992398105036621,
+        "orthogonal": 1.4432899320127035e-15,
+        "fit": 4.654090087036589e-16,
+        "design": 8.039923057802364e-07,
+        "write": 2.002731269712399e-07
+      },
+      "query": 0.01627310999998599,
+      "peak": 258480128,
+      "history": [
+        [
+          0,
+          4818,
+          0.05435243299999115
+        ]
+      ],
+      "correct": 9644,
+      "marks": {
+        "90": [
+          0,
+          9644
+        ],
+        "95": [
+          0,
+          9644
+        ],
+        "96": [
+          0,
+          9644
+        ]
+      },
+      "pred": "775bf5f569e381bb391ad9a8b69365815ad7f1c1ba2e021c5cd34bc0111b15ab"
+    },
+    {
+      "mode": "whole_7",
+      "steps": 7,
+      "examples": 55000,
+      "seed": 11,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.016712634000015214,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4207,
+          0.11191429699999844
+        ]
+      ],
+      "correct": 8483,
+      "marks": {},
+      "pred": "5ec036ca5e9951fd8fbf65a243037d8eb4cde0c619aa7db6e49288cfd7a650c6"
+    },
+    {
+      "mode": "write_14",
+      "steps": 14,
+      "examples": 7168,
+      "seed": 11,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.9917299131869836,
+        "optimum": 0.9917299131869833,
+        "orthogonal": 1.5543122344752192e-15,
+        "fit": 4.608682741610323e-16,
+        "design": 4.79118613029557e-07,
+        "write": 2.1208243849990538e-07
+      },
+      "query": 0.016011641999995163,
+      "peak": 223620096,
+      "history": [
+        [
+          0,
+          4808,
+          0.03755599699999834
+        ]
+      ],
+      "correct": 9620,
+      "marks": {
+        "90": [
+          0,
+          9620
+        ],
+        "95": [
+          0,
+          9620
+        ],
+        "96": [
+          0,
+          9620
+        ]
+      },
+      "pred": "14818c27025c1024746f0ecd9198d12036f119583ae70d5129365f759faafd87"
+    },
+    {
+      "mode": "write_108",
+      "steps": 108,
+      "examples": 55000,
+      "seed": 11,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.99277859786869,
+        "optimum": 0.9927785978686908,
+        "orthogonal": 1.887379141862766e-15,
+        "fit": 4.470242136148892e-16,
+        "design": 1.5207937612373355e-06,
+        "write": 1.5220768434520693e-07
+      },
+      "query": 0.016999659999981986,
+      "peak": 380048896,
+      "history": [
+        [
+          0,
+          4825,
+          0.14648927800001843
+        ]
+      ],
+      "correct": 9656,
+      "marks": {
+        "90": [
+          0,
+          9656
+        ],
+        "95": [
+          0,
+          9656
+        ],
+        "96": [
+          0,
+          9656
+        ]
+      },
+      "pred": "b9f2a06a4572ff97ff94105917dd6789cd25f354af94ada5ec8520103787f94f"
+    },
+    {
+      "mode": "whole_54",
+      "steps": 54,
+      "examples": 55000,
+      "seed": 11,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.01656453399999691,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4833,
+          0.19127143200000774
+        ]
+      ],
+      "correct": 9672,
+      "marks": {
+        "90": [
+          1,
+          9672
+        ],
+        "95": [
+          1,
+          9672
+        ],
+        "96": [
+          1,
+          9672
+        ]
+      },
+      "pred": "c547ab69a0906f255752b1196169b3713cac22948ec83bef253dd079bd6d6ff3"
+    },
+    {
+      "mode": "prefix_108",
+      "steps": 108,
+      "examples": 55000,
+      "seed": 11,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.016621903999975984,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4877,
+          0.28703673199999
+        ]
+      ],
+      "correct": 9730,
+      "marks": {
+        "90": [
+          1,
+          9730
+        ],
+        "95": [
+          1,
+          9730
+        ],
+        "96": [
+          1,
+          9730
+        ],
+        "97": [
+          1,
+          9730
+        ]
+      },
+      "pred": "1cd78df8ba6dca49a0ec69424ae87a32019149ef4e952a757211681be8e61f3d"
+    },
+    {
+      "mode": "whole_27",
+      "steps": 27,
+      "examples": 55000,
+      "seed": 11,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.01652417599999012,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4739,
+          0.14608162899997978
+        ]
+      ],
+      "correct": 9511,
+      "marks": {
+        "90": [
+          1,
+          9511
+        ]
+      },
+      "pred": "8a12db3452f6f60d6b40ac9e64e0156848e81033779e1a5f4f8dfb38454a064b"
+    },
+    {
+      "mode": "prefix_27",
+      "steps": 27,
+      "examples": 13824,
+      "seed": 11,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.016543231000014202,
+      "peak": 258501632,
+      "history": [
+        [
+          1,
+          4739,
+          0.08325504200001888
+        ]
+      ],
+      "correct": 9511,
+      "marks": {
+        "90": [
+          1,
+          9511
+        ]
+      },
+      "pred": "6cff26e60eebb9392d55f9b8db4a1086c3a6fbd0ad451efc1befefab64bd3458"
+    },
+    {
+      "mode": "prefix_27",
+      "steps": 27,
+      "examples": 13824,
+      "seed": 37,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.016504793999985168,
+      "peak": 258522624,
+      "history": [
+        [
+          1,
+          4767,
+          0.08635261500000979
+        ]
+      ],
+      "correct": 9534,
+      "marks": {
+        "90": [
+          1,
+          9534
+        ],
+        "95": [
+          1,
+          9534
+        ]
+      },
+      "pred": "264f194a105754aec60dc482e9ff6f24bbabeb742262855cb3cb8f36b0e79d9b"
+    },
+    {
+      "mode": "whole_54",
+      "steps": 54,
+      "examples": 55000,
+      "seed": 37,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.016436675999983663,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4820,
+          0.19768450099999768
+        ]
+      ],
+      "correct": 9655,
+      "marks": {
+        "90": [
+          1,
+          9655
+        ],
+        "95": [
+          1,
+          9655
+        ],
+        "96": [
+          1,
+          9655
+        ]
+      },
+      "pred": "0577b610f8c76b52585f86002659a82d180df38d8e267d6c463270de4a737b39"
+    },
+    {
+      "mode": "whole_7",
+      "steps": 7,
+      "examples": 55000,
+      "seed": 37,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.016550390999981346,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4309,
+          0.11291052199999285
+        ]
+      ],
+      "correct": 8693,
+      "marks": {},
+      "pred": "2e61600730f40dd8fee9180b2be32471cddf4cfaf900a6cf0a73acd31bd7e8a2"
+    },
+    {
+      "mode": "write_27",
+      "steps": 27,
+      "examples": 13824,
+      "seed": 37,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.9926753131624243,
+        "optimum": 0.9926753131624241,
+        "orthogonal": 1.4432899320127035e-15,
+        "fit": 4.472675953165549e-16,
+        "design": 8.881208018752e-07,
+        "write": 2.1739685651667173e-07
+      },
+      "query": 0.01610076000000049,
+      "peak": 258480128,
+      "history": [
+        [
+          0,
+          4821,
+          0.0523617569999999
+        ]
+      ],
+      "correct": 9628,
+      "marks": {
+        "90": [
+          0,
+          9628
+        ],
+        "95": [
+          0,
+          9628
+        ],
+        "96": [
+          0,
+          9628
+        ]
+      },
+      "pred": "1a17d86c653915ce7d0082aaf0e92534cfb94bd2655e097f2786d7ce39b022aa"
+    },
+    {
+      "mode": "prefix_108",
+      "steps": 108,
+      "examples": 55000,
+      "seed": 37,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.016605286000014985,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4870,
+          0.29135915099999465
+        ]
+      ],
+      "correct": 9758,
+      "marks": {
+        "90": [
+          1,
+          9758
+        ],
+        "95": [
+          1,
+          9758
+        ],
+        "96": [
+          1,
+          9758
+        ],
+        "97": [
+          1,
+          9758
+        ]
+      },
+      "pred": "53ef1bc7ae5dcff5a33879b573a391a41e9f337fef3172b49808a37be72ff3d6"
+    },
+    {
+      "mode": "prefix_14",
+      "steps": 14,
+      "examples": 7168,
+      "seed": 37,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.01638969499998666,
+      "peak": 223641600,
+      "history": [
+        [
+          1,
+          4619,
+          0.0517908170000112
+        ]
+      ],
+      "correct": 9269,
+      "marks": {
+        "90": [
+          1,
+          9269
+        ]
+      },
+      "pred": "f56a6d14b586f3133f29d0f7f0391750a212699d060e9e1c5bc9f5bab5703449"
+    },
+    {
+      "mode": "write_14",
+      "steps": 14,
+      "examples": 7168,
+      "seed": 37,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.9924357243925415,
+        "optimum": 0.9924357243925416,
+        "orthogonal": 1.0203384038086157e-15,
+        "fit": 4.659644309089341e-16,
+        "design": 5.347731572519009e-07,
+        "write": 1.9600820488907544e-07
+      },
+      "query": 0.016142040999994833,
+      "peak": 223620096,
+      "history": [
+        [
+          0,
+          4814,
+          0.038404435999979114
+        ]
+      ],
+      "correct": 9630,
+      "marks": {
+        "90": [
+          0,
+          9630
+        ],
+        "95": [
+          0,
+          9630
+        ],
+        "96": [
+          0,
+          9630
+        ]
+      },
+      "pred": "0e67b6626f69c9cf86940b788a9d03b42c11f275538a8c64f343f344a3301aba"
+    },
+    {
+      "mode": "whole_14",
+      "steps": 14,
+      "examples": 55000,
+      "seed": 37,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.01671988600000418,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4623,
+          0.12500947300000576
+        ]
+      ],
+      "correct": 9269,
+      "marks": {
+        "90": [
+          1,
+          9269
+        ]
+      },
+      "pred": "8bce3d11a1bd4c2b6182cae0dc9dea8d3caafb99af1cd979772f84bdd6c3b5b9"
+    },
+    {
+      "mode": "write_7",
+      "steps": 7,
+      "examples": 3584,
+      "seed": 37,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.9918241802182053,
+        "optimum": 0.9918241802182053,
+        "orthogonal": 1.1102230246251565e-15,
+        "fit": 4.774292108258021e-16,
+        "design": 8.449755982808365e-07,
+        "write": 1.412637986586418e-07
+      },
+      "query": 0.016083295000015596,
+      "peak": 205489664,
+      "history": [
+        [
+          0,
+          4789,
+          0.030766811000006555
+        ]
+      ],
+      "correct": 9599,
+      "marks": {
+        "90": [
+          0,
+          9599
+        ],
+        "95": [
+          0,
+          9599
+        ]
+      },
+      "pred": "e0d4956543cf471feef82296aed2001e65a78ef9c960b9f970a2d5fff68bf123"
+    },
+    {
+      "mode": "whole_27",
+      "steps": 27,
+      "examples": 55000,
+      "seed": 37,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.01721491400002151,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4767,
+          0.14954420000000823
+        ]
+      ],
+      "correct": 9536,
+      "marks": {
+        "90": [
+          1,
+          9536
+        ],
+        "95": [
+          1,
+          9536
+        ]
+      },
+      "pred": "e98977ecfdbd597ab8bd314df6da0a3ca067ca3036cdb15de1ab4b4b61289785"
+    },
+    {
+      "mode": "write_108",
+      "steps": 108,
+      "examples": 55000,
+      "seed": 37,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.9927785978686899,
+        "optimum": 0.9927785978686908,
+        "orthogonal": 1.6653345369377348e-15,
+        "fit": 4.732985358096997e-16,
+        "design": 1.320606854760872e-06,
+        "write": 1.457541830562903e-07
+      },
+      "query": 0.01618166500000484,
+      "peak": 380048896,
+      "history": [
+        [
+          0,
+          4828,
+          0.14710570700000858
+        ]
+      ],
+      "correct": 9650,
+      "marks": {
+        "90": [
+          0,
+          9650
+        ],
+        "95": [
+          0,
+          9650
+        ],
+        "96": [
+          0,
+          9650
+        ]
+      },
+      "pred": "7b414bfc0637662c264e5fe6cbc7c0b546e3cd7c9bd5eb81983a63666e2e74cd"
+    },
+    {
+      "mode": "prefix_7",
+      "steps": 7,
+      "examples": 3584,
+      "seed": 37,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.0164588970000068,
+      "peak": 205511168,
+      "history": [
+        [
+          1,
+          4311,
+          0.03469762199998172
+        ]
+      ],
+      "correct": 8694,
+      "marks": {},
+      "pred": "23fa52be32c38062279fee4d770150709cc5f8c190f64dfcfa0d528f815204f3"
+    },
+    {
+      "mode": "write_54",
+      "steps": 54,
+      "examples": 27648,
+      "seed": 37,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.9928137895557828,
+        "optimum": 0.992813789555784,
+        "orthogonal": 1.9984014443252818e-15,
+        "fit": 4.517616273459999e-16,
+        "design": 1.0529791024051857e-06,
+        "write": 1.7331032009515468e-07
+      },
+      "query": 0.016288300000013578,
+      "peak": 330361344,
+      "history": [
+        [
+          0,
+          4825,
+          0.0852010749999863
+        ]
+      ],
+      "correct": 9646,
+      "marks": {
+        "90": [
+          0,
+          9646
+        ],
+        "95": [
+          0,
+          9646
+        ],
+        "96": [
+          0,
+          9646
+        ]
+      },
+      "pred": "b730ada29ef0996caae7abff0f017d42d4fb7459ae4798e41aa18dcd94532dfa"
+    },
+    {
+      "mode": "prefix_54",
+      "steps": 54,
+      "examples": 27648,
+      "seed": 37,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.016593701999994437,
+      "peak": 330424832,
+      "history": [
+        [
+          1,
+          4820,
+          0.15433859400002348
+        ]
+      ],
+      "correct": 9655,
+      "marks": {
+        "90": [
+          1,
+          9655
+        ],
+        "95": [
+          1,
+          9655
+        ],
+        "96": [
+          1,
+          9655
+        ]
+      },
+      "pred": "0577b610f8c76b52585f86002659a82d180df38d8e267d6c463270de4a737b39"
+    },
+    {
+      "mode": "prefix_54",
+      "steps": 54,
+      "examples": 27648,
+      "seed": 83,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.016816239000007727,
+      "peak": 330424832,
+      "history": [
+        [
+          1,
+          4830,
+          0.15816531400000144
+        ]
+      ],
+      "correct": 9662,
+      "marks": {
+        "90": [
+          1,
+          9662
+        ],
+        "95": [
+          1,
+          9662
+        ],
+        "96": [
+          1,
+          9662
+        ]
+      },
+      "pred": "37bc96e811b8cbf1df6c66995cda9fe7b8825d31eda90b87154c6cf058b4ac70"
+    },
+    {
+      "mode": "write_108",
+      "steps": 108,
+      "examples": 55000,
+      "seed": 83,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.99277859786869,
+        "optimum": 0.9927785978686908,
+        "orthogonal": 1.6653345369377348e-15,
+        "fit": 4.549024251248972e-16,
+        "design": 1.4549580487080223e-06,
+        "write": 1.3863631664889908e-07
+      },
+      "query": 0.016186855000000833,
+      "peak": 380048896,
+      "history": [
+        [
+          0,
+          4827,
+          0.1466690080000035
+        ]
+      ],
+      "correct": 9650,
+      "marks": {
+        "90": [
+          0,
+          9650
+        ],
+        "95": [
+          0,
+          9650
+        ],
+        "96": [
+          0,
+          9650
+        ]
+      },
+      "pred": "ac5ff26179376e17e555f2cb05a905469ef1844534643b8bf32b51e92ddc13d5"
+    },
+    {
+      "mode": "write_14",
+      "steps": 14,
+      "examples": 7168,
+      "seed": 83,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.99211028486259,
+        "optimum": 0.9921102848625902,
+        "orthogonal": 1.2212453270876722e-15,
+        "fit": 4.736015592902006e-16,
+        "design": 4.2631847601983915e-07,
+        "write": 1.4707557549620276e-07
+      },
+      "query": 0.016841892999991614,
+      "peak": 223620096,
+      "history": [
+        [
+          0,
+          4812,
+          0.04800751999999875
+        ]
+      ],
+      "correct": 9612,
+      "marks": {
+        "90": [
+          0,
+          9612
+        ],
+        "95": [
+          0,
+          9612
+        ],
+        "96": [
+          0,
+          9612
+        ]
+      },
+      "pred": "7c730ff946547b4bce7c190131e31e94fbea55aab793671a1ab552ae474293cf"
+    },
+    {
+      "mode": "prefix_14",
+      "steps": 14,
+      "examples": 7168,
+      "seed": 83,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.01669231799999693,
+      "peak": 223641600,
+      "history": [
+        [
+          1,
+          4591,
+          0.055704601000002185
+        ]
+      ],
+      "correct": 9226,
+      "marks": {
+        "90": [
+          1,
+          9226
+        ]
+      },
+      "pred": "4a6c0050ed1aa234133c82dd8dd8fa6076068acffb49788e1d12e1122fa9f41e"
+    },
+    {
+      "mode": "write_54",
+      "steps": 54,
+      "examples": 27648,
+      "seed": 83,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.9926625106549282,
+        "optimum": 0.9926625106549282,
+        "orthogonal": 1.7763568394002505e-15,
+        "fit": 4.804040834745632e-16,
+        "design": 1.0773033114730684e-06,
+        "write": 1.8157171477461986e-07
+      },
+      "query": 0.016267379999987952,
+      "peak": 330361344,
+      "history": [
+        [
+          0,
+          4819,
+          0.08668092199999933
+        ]
+      ],
+      "correct": 9647,
+      "marks": {
+        "90": [
+          0,
+          9647
+        ],
+        "95": [
+          0,
+          9647
+        ],
+        "96": [
+          0,
+          9647
+        ]
+      },
+      "pred": "e4fb8ade6f1851650dc3e4049a6c5598a3f726454a4ee2d92978a3305536cb0c"
+    },
+    {
+      "mode": "whole_54",
+      "steps": 54,
+      "examples": 55000,
+      "seed": 83,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.01660642199999529,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4830,
+          0.19679280500000118
+        ]
+      ],
+      "correct": 9662,
+      "marks": {
+        "90": [
+          1,
+          9662
+        ],
+        "95": [
+          1,
+          9662
+        ],
+        "96": [
+          1,
+          9662
+        ]
+      },
+      "pred": "37bc96e811b8cbf1df6c66995cda9fe7b8825d31eda90b87154c6cf058b4ac70"
+    },
+    {
+      "mode": "whole_14",
+      "steps": 14,
+      "examples": 55000,
+      "seed": 83,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.016635890999992853,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4593,
+          0.12375976499998842
+        ]
+      ],
+      "correct": 9224,
+      "marks": {
+        "90": [
+          1,
+          9224
+        ]
+      },
+      "pred": "8e531f3897e511123c320a8c0f52ca50f37cfe663b77c24557395e07f4c83e91"
+    },
+    {
+      "mode": "whole_27",
+      "steps": 27,
+      "examples": 55000,
+      "seed": 83,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.016517399999997906,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4747,
+          0.1461247200000173
+        ]
+      ],
+      "correct": 9525,
+      "marks": {
+        "90": [
+          1,
+          9525
+        ]
+      },
+      "pred": "2d42a0746e3be475cc0b5c751b1247d01713ee9fd85940405dbd9a091869e052"
+    },
+    {
+      "mode": "write_7",
+      "steps": 7,
+      "examples": 3584,
+      "seed": 83,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.9919994710921893,
+        "optimum": 0.9919994710921884,
+        "orthogonal": 1.3322676295501878e-15,
+        "fit": 4.708088680016977e-16,
+        "design": 9.268896518221137e-07,
+        "write": 1.5834588185104082e-07
+      },
+      "query": 0.01716539000000239,
+      "peak": 205510656,
+      "history": [
+        [
+          0,
+          4809,
+          0.04033777099999725
+        ]
+      ],
+      "correct": 9600,
+      "marks": {
+        "90": [
+          0,
+          9600
+        ],
+        "95": [
+          0,
+          9600
+        ],
+        "96": [
+          0,
+          9600
+        ]
+      },
+      "pred": "0b569d16063e963a79313f47df797bc3c9cc4453d2abea811e6c917600cee410"
+    },
+    {
+      "mode": "write_27",
+      "steps": 27,
+      "examples": 13824,
+      "seed": 83,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.9923799281020365,
+        "optimum": 0.9923799281020368,
+        "orthogonal": 1.3322676295501878e-15,
+        "fit": 4.503338746371476e-16,
+        "design": 7.351217884080868e-07,
+        "write": 1.5125495389511912e-07
+      },
+      "query": 0.017113225000002785,
+      "peak": 258480128,
+      "history": [
+        [
+          0,
+          4825,
+          0.06360724700002152
+        ]
+      ],
+      "correct": 9635,
+      "marks": {
+        "90": [
+          0,
+          9635
+        ],
+        "95": [
+          0,
+          9635
+        ],
+        "96": [
+          0,
+          9635
+        ]
+      },
+      "pred": "19ba402d2702be8934d5f0bb637823b1126585a313ac90cb6115330795e72ba9"
+    },
+    {
+      "mode": "whole_7",
+      "steps": 7,
+      "examples": 55000,
+      "seed": 83,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.018852327999979934,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4225,
+          0.13256442299999094
+        ]
+      ],
+      "correct": 8492,
+      "marks": {},
+      "pred": "f0b7761f78ed65373c8c0b40daff1cc1d3bebe7f4c033854188dbfdcc2e38411"
+    },
+    {
+      "mode": "prefix_7",
+      "steps": 7,
+      "examples": 3584,
+      "seed": 83,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.016932644000007713,
+      "peak": 205511168,
+      "history": [
+        [
+          1,
+          4222,
+          0.0509984599999882
+        ]
+      ],
+      "correct": 8488,
+      "marks": {},
+      "pred": "508929d1522408fb8fe8d64b29af819ed285e7be8f2886ddb4c01bc6ba94e773"
+    },
+    {
+      "mode": "prefix_108",
+      "steps": 108,
+      "examples": 55000,
+      "seed": 83,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.01693294199998263,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4874,
+          0.31058487200002105
+        ]
+      ],
+      "correct": 9772,
+      "marks": {
+        "90": [
+          1,
+          9772
+        ],
+        "95": [
+          1,
+          9772
+        ],
+        "96": [
+          1,
+          9772
+        ],
+        "97": [
+          1,
+          9772
+        ]
+      },
+      "pred": "147b948b08ead9d0321be2d9a95514c9dfd214fcdddef7604757b2d57876409d"
+    },
+    {
+      "mode": "prefix_27",
+      "steps": 27,
+      "examples": 13824,
+      "seed": 83,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.01687095399998384,
+      "peak": 258501632,
+      "history": [
+        [
+          1,
+          4747,
+          0.09360661299999151
+        ]
+      ],
+      "correct": 9524,
+      "marks": {
+        "90": [
+          1,
+          9524
+        ]
+      },
+      "pred": "fa82b51eedcd9f9515d5f8908bf795350115c6e33cb27fa3912104a52aa5d9f1"
+    },
+    {
+      "mode": "prefix_27",
+      "steps": 27,
+      "examples": 13824,
+      "seed": 127,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.016911923999998635,
+      "peak": 258522624,
+      "history": [
+        [
+          1,
+          4763,
+          0.10141326699999809
+        ]
+      ],
+      "correct": 9522,
+      "marks": {
+        "90": [
+          1,
+          9522
+        ],
+        "95": [
+          1,
+          9522
+        ]
+      },
+      "pred": "2491e7989063e09258446b7a2e0619c358106e480778723209b96ea847aba813"
+    },
+    {
+      "mode": "write_27",
+      "steps": 27,
+      "examples": 13824,
+      "seed": 127,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.992533686705048,
+        "optimum": 0.9925336867050472,
+        "orthogonal": 1.7763568394002505e-15,
+        "fit": 4.577602306600142e-16,
+        "design": 7.173378785925126e-07,
+        "write": 1.4871563759621953e-07
+      },
+      "query": 0.01678793600001427,
+      "peak": 258480128,
+      "history": [
+        [
+          0,
+          4822,
+          0.05787482399998112
+        ]
+      ],
+      "correct": 9632,
+      "marks": {
+        "90": [
+          0,
+          9632
+        ],
+        "95": [
+          0,
+          9632
+        ],
+        "96": [
+          0,
+          9632
+        ]
+      },
+      "pred": "bb66b5907c00930c6f8c17cc3cd96774fd0802ddb1704d5fcb900c466a685f10"
+    },
+    {
+      "mode": "prefix_14",
+      "steps": 14,
+      "examples": 7168,
+      "seed": 127,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.016851330000008602,
+      "peak": 223641600,
+      "history": [
+        [
+          1,
+          4605,
+          0.05829416799997489
+        ]
+      ],
+      "correct": 9250,
+      "marks": {
+        "90": [
+          1,
+          9250
+        ]
+      },
+      "pred": "5a62c9ae2a85f59d886b2af34f9eb057ff4a918e1254b43c32517009d2c7a7a1"
+    },
+    {
+      "mode": "whole_14",
+      "steps": 14,
+      "examples": 55000,
+      "seed": 127,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.01694462000000385,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4611,
+          0.1328574369999842
+        ]
+      ],
+      "correct": 9253,
+      "marks": {
+        "90": [
+          1,
+          9253
+        ]
+      },
+      "pred": "21f024699424acba248939308ee728eaf514dd3434daf5fb0c887009698688b2"
+    },
+    {
+      "mode": "write_14",
+      "steps": 14,
+      "examples": 7168,
+      "seed": 127,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.9920769506266862,
+        "optimum": 0.9920769506266858,
+        "orthogonal": 1.3322676295501878e-15,
+        "fit": 4.560277908957555e-16,
+        "design": 4.608144579923355e-07,
+        "write": 1.6908070055166036e-07
+      },
+      "query": 0.017775793999987854,
+      "peak": 223620096,
+      "history": [
+        [
+          0,
+          4814,
+          0.04468182699997669
+        ]
+      ],
+      "correct": 9628,
+      "marks": {
+        "90": [
+          0,
+          9628
+        ],
+        "95": [
+          0,
+          9628
+        ],
+        "96": [
+          0,
+          9628
+        ]
+      },
+      "pred": "8e173b225895199ffb5046da85fcec596934c01c828781d073d5c802cbc322b9"
+    },
+    {
+      "mode": "prefix_54",
+      "steps": 54,
+      "examples": 27648,
+      "seed": 127,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.016907755999994833,
+      "peak": 330424832,
+      "history": [
+        [
+          1,
+          4828,
+          0.1718864880000126
+        ]
+      ],
+      "correct": 9676,
+      "marks": {
+        "90": [
+          1,
+          9676
+        ],
+        "95": [
+          1,
+          9676
+        ],
+        "96": [
+          1,
+          9676
+        ]
+      },
+      "pred": "c75567941cb7b46b39ac02051bb9558d3b2b74ef4fac391ce481b986b5502027"
+    },
+    {
+      "mode": "whole_7",
+      "steps": 7,
+      "examples": 55000,
+      "seed": 127,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.01707692899998392,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4234,
+          0.11796415300000263
+        ]
+      ],
+      "correct": 8532,
+      "marks": {},
+      "pred": "3214f53d290f98bd119038b12e530375b761d20620002416d235943a7d0930de"
+    },
+    {
+      "mode": "whole_27",
+      "steps": 27,
+      "examples": 55000,
+      "seed": 127,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.016802480999984937,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4761,
+          0.15471312099998613
+        ]
+      ],
+      "correct": 9522,
+      "marks": {
+        "90": [
+          1,
+          9522
+        ],
+        "95": [
+          1,
+          9522
+        ]
+      },
+      "pred": "4d968fa644e679f6fedd1c568bb1bae60bd17175b66b2fc762388553d0f99823"
+    },
+    {
+      "mode": "prefix_108",
+      "steps": 108,
+      "examples": 55000,
+      "seed": 127,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.016832051999983833,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4872,
+          0.3253027030000055
+        ]
+      ],
+      "correct": 9767,
+      "marks": {
+        "90": [
+          1,
+          9767
+        ],
+        "95": [
+          1,
+          9767
+        ],
+        "96": [
+          1,
+          9767
+        ],
+        "97": [
+          1,
+          9767
+        ]
+      },
+      "pred": "d1fe33f575b2ead6185487e24176dd387dc9a84150030c04702c7064a9f5c9da"
+    },
+    {
+      "mode": "prefix_7",
+      "steps": 7,
+      "examples": 3584,
+      "seed": 127,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.017261004000005187,
+      "peak": 205511168,
+      "history": [
+        [
+          1,
+          4235,
+          0.048714248999999654
+        ]
+      ],
+      "correct": 8533,
+      "marks": {},
+      "pred": "5d031037c33b2ff0fddf19a092cedd33c6c02451574be1c95c592a80b914747e"
+    },
+    {
+      "mode": "whole_54",
+      "steps": 54,
+      "examples": 55000,
+      "seed": 127,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.017255847999990692,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4828,
+          0.24679463799998302
+        ]
+      ],
+      "correct": 9675,
+      "marks": {
+        "90": [
+          1,
+          9675
+        ],
+        "95": [
+          1,
+          9675
+        ],
+        "96": [
+          1,
+          9675
+        ]
+      },
+      "pred": "b4caff29f64e4c12e57c5e05ffe7c2e79b39e6a63b7b0470e03290a313dd4e0c"
+    },
+    {
+      "mode": "write_108",
+      "steps": 108,
+      "examples": 55000,
+      "seed": 127,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.9927785978686902,
+        "optimum": 0.9927785978686908,
+        "orthogonal": 1.5543122344752192e-15,
+        "fit": 4.689288088180975e-16,
+        "design": 1.232941460762635e-06,
+        "write": 1.4349310173411567e-07
+      },
+      "query": 0.01629097299999671,
+      "peak": 380048896,
+      "history": [
+        [
+          0,
+          4825,
+          0.14687969100000942
+        ]
+      ],
+      "correct": 9647,
+      "marks": {
+        "90": [
+          0,
+          9647
+        ],
+        "95": [
+          0,
+          9647
+        ],
+        "96": [
+          0,
+          9647
+        ]
+      },
+      "pred": "ec8d86b45c0bd5e5179ef10b63e6b3cd72595da47730d45ccf36515c27d3ab47"
+    },
+    {
+      "mode": "write_54",
+      "steps": 54,
+      "examples": 27648,
+      "seed": 127,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.9928115875344159,
+        "optimum": 0.9928115875344156,
+        "orthogonal": 1.6653345369377348e-15,
+        "fit": 4.636331710522143e-16,
+        "design": 1.2972221743953639e-06,
+        "write": 1.5716860257697363e-07
+      },
+      "query": 0.01618597999998883,
+      "peak": 330361344,
+      "history": [
+        [
+          0,
+          4826,
+          0.08463594799999896
+        ]
+      ],
+      "correct": 9641,
+      "marks": {
+        "90": [
+          0,
+          9641
+        ],
+        "95": [
+          0,
+          9641
+        ],
+        "96": [
+          0,
+          9641
+        ]
+      },
+      "pred": "30f87434e8d41e270b6a7ce048d765d960a69aab06a5e1ebf7bc3151c775d523"
+    },
+    {
+      "mode": "write_7",
+      "steps": 7,
+      "examples": 3584,
+      "seed": 127,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.9907862174629086,
+        "optimum": 0.9907862174629088,
+        "orthogonal": 1.7763568394002505e-15,
+        "fit": 4.705872413808524e-16,
+        "design": 7.767404290764348e-07,
+        "write": 1.757476025820992e-07
+      },
+      "query": 0.016099714000006315,
+      "peak": 205510656,
+      "history": [
+        [
+          0,
+          4805,
+          0.03014935500002025
+        ]
+      ],
+      "correct": 9608,
+      "marks": {
+        "90": [
+          0,
+          9608
+        ],
+        "95": [
+          0,
+          9608
+        ],
+        "96": [
+          0,
+          9608
+        ]
+      },
+      "pred": "74bb692369149e08bf5dbbee9088f57db6b566a2528eda54225dc7216ce2091d"
+    },
+    {
+      "mode": "prefix_108",
+      "steps": 108,
+      "examples": 55000,
+      "seed": 211,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.016440196999980117,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4879,
+          0.29132619499998214
+        ]
+      ],
+      "correct": 9758,
+      "marks": {
+        "90": [
+          1,
+          9758
+        ],
+        "95": [
+          1,
+          9758
+        ],
+        "96": [
+          1,
+          9758
+        ],
+        "97": [
+          1,
+          9758
+        ]
+      },
+      "pred": "b3d3d0c3871f8d1d2c1859c1fd93c00a3d208be186b7c23d647ddaa97cab771b"
+    },
+    {
+      "mode": "prefix_27",
+      "steps": 27,
+      "examples": 13824,
+      "seed": 211,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.016599081999999044,
+      "peak": 258522624,
+      "history": [
+        [
+          1,
+          4765,
+          0.0856820430000198
+        ]
+      ],
+      "correct": 9510,
+      "marks": {
+        "90": [
+          1,
+          9510
+        ],
+        "95": [
+          1,
+          9510
+        ]
+      },
+      "pred": "89f2c70b9e62e012b364f997f50528fae4d6d023fbc04496938633482c1f190f"
+    },
+    {
+      "mode": "whole_7",
+      "steps": 7,
+      "examples": 55000,
+      "seed": 211,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.0165797090000126,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4280,
+          0.1111512279999829
+        ]
+      ],
+      "correct": 8628,
+      "marks": {},
+      "pred": "0b5867e15e9f771e108f218c42c3a8fc8745c655519c2dd223b4d17b4d363d81"
+    },
+    {
+      "mode": "prefix_54",
+      "steps": 54,
+      "examples": 27648,
+      "seed": 211,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.016482948000003717,
+      "peak": 330424832,
+      "history": [
+        [
+          1,
+          4832,
+          0.1613329619999888
+        ]
+      ],
+      "correct": 9650,
+      "marks": {
+        "90": [
+          1,
+          9650
+        ],
+        "95": [
+          1,
+          9650
+        ],
+        "96": [
+          1,
+          9650
+        ]
+      },
+      "pred": "58a0b6991c342f2741b39f9a79affa20a0575fd9c1aba8d1d27d752fba263c5a"
+    },
+    {
+      "mode": "prefix_7",
+      "steps": 7,
+      "examples": 3584,
+      "seed": 211,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.01650615799999855,
+      "peak": 205511168,
+      "history": [
+        [
+          1,
+          4278,
+          0.03647706099999937
+        ]
+      ],
+      "correct": 8615,
+      "marks": {},
+      "pred": "8c41afba283bf3fabef5c85b0471fccb387b85bbc58cd7d989799fc0a676707f"
+    },
+    {
+      "mode": "write_27",
+      "steps": 27,
+      "examples": 13824,
+      "seed": 211,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.9923538862182232,
+        "optimum": 0.9923538862182227,
+        "orthogonal": 1.3322676295501878e-15,
+        "fit": 4.697497888430224e-16,
+        "design": 7.988684275924654e-07,
+        "write": 1.2465275212036886e-07
+      },
+      "query": 0.01626649100001032,
+      "peak": 258480128,
+      "history": [
+        [
+          0,
+          4820,
+          0.053441613999979154
+        ]
+      ],
+      "correct": 9640,
+      "marks": {
+        "90": [
+          0,
+          9640
+        ],
+        "95": [
+          0,
+          9640
+        ],
+        "96": [
+          0,
+          9640
+        ]
+      },
+      "pred": "0cd2fda0b7b9287099f03b2781cbc5f373ae2fdf1f35003800fc1d466fbb5754"
+    },
+    {
+      "mode": "prefix_14",
+      "steps": 14,
+      "examples": 7168,
+      "seed": 211,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.016705459999997174,
+      "peak": 223641600,
+      "history": [
+        [
+          1,
+          4628,
+          0.05422592200000054
+        ]
+      ],
+      "correct": 9274,
+      "marks": {
+        "90": [
+          1,
+          9274
+        ]
+      },
+      "pred": "e34e722e13a9c20bfef307b732f3e2285fe2ee46925047edc30a417f9fdbe009"
+    },
+    {
+      "mode": "whole_27",
+      "steps": 27,
+      "examples": 55000,
+      "seed": 211,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.016806329999980107,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4764,
+          0.151719264999997
+        ]
+      ],
+      "correct": 9509,
+      "marks": {
+        "90": [
+          1,
+          9509
+        ],
+        "95": [
+          1,
+          9509
+        ]
+      },
+      "pred": "0fedc77a0269fec13775c006ad4531274309352aa5a0cfa90463b394cd1d6624"
+    },
+    {
+      "mode": "write_108",
+      "steps": 108,
+      "examples": 55000,
+      "seed": 211,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.9927785978686899,
+        "optimum": 0.9927785978686908,
+        "orthogonal": 1.6653345369377348e-15,
+        "fit": 4.783810744907082e-16,
+        "design": 1.3937163692460985e-06,
+        "write": 1.4026422212598533e-07
+      },
+      "query": 0.01612920800002371,
+      "peak": 380048896,
+      "history": [
+        [
+          0,
+          4822,
+          0.147129332999981
+        ]
+      ],
+      "correct": 9662,
+      "marks": {
+        "90": [
+          0,
+          9662
+        ],
+        "95": [
+          0,
+          9662
+        ],
+        "96": [
+          0,
+          9662
+        ]
+      },
+      "pred": "661c7202300627d405b14bd550b7a565c5aac8709ee86d210608017896eb9e20"
+    },
+    {
+      "mode": "write_7",
+      "steps": 7,
+      "examples": 3584,
+      "seed": 211,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.9908945966995357,
+        "optimum": 0.9908945966995351,
+        "orthogonal": 1.3322676295501878e-15,
+        "fit": 4.788454774135338e-16,
+        "design": 9.27775393190921e-07,
+        "write": 1.7459806178621307e-07
+      },
+      "query": 0.01615820300000337,
+      "peak": 205489664,
+      "history": [
+        [
+          0,
+          4783,
+          0.030428282000002582
+        ]
+      ],
+      "correct": 9611,
+      "marks": {
+        "90": [
+          0,
+          9611
+        ],
+        "95": [
+          0,
+          9611
+        ]
+      },
+      "pred": "3f3755683804a9746e29b01c2d81f8a8042534793e2b9e3bc45f9bef113ac7f1"
+    },
+    {
+      "mode": "write_14",
+      "steps": 14,
+      "examples": 7168,
+      "seed": 211,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.9916729308321655,
+        "optimum": 0.9916729308321657,
+        "orthogonal": 9.992007221626409e-16,
+        "fit": 4.710959951566668e-16,
+        "design": 4.263677561096609e-07,
+        "write": 1.7953348097066169e-07
+      },
+      "query": 0.016369311999994807,
+      "peak": 223620096,
+      "history": [
+        [
+          0,
+          4801,
+          0.03833035700000664
+        ]
+      ],
+      "correct": 9636,
+      "marks": {
+        "90": [
+          0,
+          9636
+        ],
+        "95": [
+          0,
+          9636
+        ],
+        "96": [
+          0,
+          9636
+        ]
+      },
+      "pred": "6073ecdd120fa19c28589b73a3a55df33c0e67bcc4711236f1db1dcf86504e5c"
+    },
+    {
+      "mode": "whole_54",
+      "steps": 54,
+      "examples": 55000,
+      "seed": 211,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.01651471700000684,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4832,
+          0.19136827700000936
+        ]
+      ],
+      "correct": 9650,
+      "marks": {
+        "90": [
+          1,
+          9650
+        ],
+        "95": [
+          1,
+          9650
+        ],
+        "96": [
+          1,
+          9650
+        ]
+      },
+      "pred": "9cffc0faf90f96bb52422a859d90065d41f3b4f99d625eddc32165058c724567"
+    },
+    {
+      "mode": "whole_14",
+      "steps": 14,
+      "examples": 55000,
+      "seed": 211,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": null,
+      "query": 0.016590823000001365,
+      "peak": 339134976,
+      "history": [
+        [
+          1,
+          4626,
+          0.12455485199998861
+        ]
+      ],
+      "correct": 9274,
+      "marks": {
+        "90": [
+          1,
+          9274
+        ]
+      },
+      "pred": "76274ba90cfcb27caabf71570507b0890fc43f395884d448c3a22ba0193464db"
+    },
+    {
+      "mode": "write_54",
+      "steps": 54,
+      "examples": 27648,
+      "seed": 211,
+      "device": "cuda",
+      "parameters": 4940,
+      "program": {
+        "fraction": 0.9926379715237775,
+        "optimum": 0.9926379715237784,
+        "orthogonal": 1.2212453270876722e-15,
+        "fit": 4.562742615577207e-16,
+        "design": 9.48770265925844e-07,
+        "write": 1.4143338233907343e-07
+      },
+      "query": 0.016169579000006706,
+      "peak": 330361344,
+      "history": [
+        [
+          0,
+          4827,
+          0.08505207599998243
+        ]
+      ],
+      "correct": 9640,
+      "marks": {
+        "90": [
+          0,
+          9640
+        ],
+        "95": [
+          0,
+          9640
+        ],
+        "96": [
+          0,
+          9640
+        ]
+      },
+      "pred": "4291e26376e923e78bc5ecf1e474d46bab1c5f13a9aa501db07daf83ec305755"
+    }
+  ]
+}
