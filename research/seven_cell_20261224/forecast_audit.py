@@ -14,7 +14,7 @@ MEM = "7f7e756e5c84702ea96a10aef6588ed1b8e3712b1f37b873c7a2cc3df5cebf38"
 PRED = "b246c18ef90b7af5ad3433dc8d9e66adb99b8d5b7a3738118188959849bd9f0f"
 
 
-def memory(root,program=None):
+def memory(root,program=None,*,state=None):
     if program is None:
         program=[(g,op,21*(1<<19) if op==1 else 0)
                  for g,op in [(7,1),(9,4),(9,1),(7,3),(9,3),(7,3),(9,3)]]
@@ -23,7 +23,7 @@ def memory(root,program=None):
     log = [json.loads(v) for v in (root/"TRANSPORT.jsonl").read_bytes().splitlines()]
     check(len(entries)==n and len(log)==3*n+1 and log[-1]==dict(phase="port_closed",attempts=n,
           confirmed_f0_calls=n,known_not_started=0,unknown_f0_attempts=0),"memory accounting")
-    seen = {}
+    seen = {} if state is None else state
     calls = []
     for i,(record,(slot,op,operand)) in enumerate(zip(entries,program,
                                               strict=True)):

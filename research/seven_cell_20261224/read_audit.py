@@ -48,7 +48,7 @@ class Witness:
               "independent storage")
 
 
-def block(folder,items,n,manifest,*,version):
+def block(folder,items,n,manifest,*,version,phases=None):
     files=sorted(p for p in folder.rglob("*") if p.is_file())
     def pins():
         return {p.relative_to(folder).as_posix():digest(p.read_bytes()) for p in files}
@@ -62,7 +62,7 @@ def block(folder,items,n,manifest,*,version):
     count=Counter()
     program=[]
     calls=0
-    r=read(folder/"READS.json")
+    r=read(folder/"READS.json") if phases is None else phases
     check(0<len(r["rows"])<=10 and r.get("intent_format","HRA1")==version,"block format")
     scope=h(f"hourly-read-{n}-{items[0][0]}".encode())
     check(scope.hex()==r["scope"],"scope")
@@ -135,12 +135,24 @@ def block(folder,items,n,manifest,*,version):
         prior=b"\1"+lineage+struct.pack(">Q",row["anchor"])+prediction+evidence+bytes([outcome])
         after=b"HEPF0001"+PAIR+head+struct.pack(">9Q",*loss)+prior+b"\0"
         check((folder/f"{i}.after").read_bytes()==after and row["after"]==head.hex(),"committed result")
-        witness.advance(after)
+        current=witness.advance(after)
+        if phases is not None:
+            check(row["ack"]==current,"each cold settlement witness")
     check(len(out)==10 or out[-1][2] is None,"no silent early stop")
     witness.finish(folder,r)
     check(len(list(folder.glob("*-begin.json")))==len(list(folder.glob("*-return.json")))==calls==r["calls"],
           "native invocations")
-    check(len(memory(folder,program))==r["memory"],"memory accounting")
+    if phases is None:
+        check(len(memory(folder,program))==r["memory"],"memory accounting")
+    else:
+        state={}
+        offset=0
+        for j in range(len(out)):
+            end=offset+4+int(j==0)
+            calls_mem=memory(folder/f"{j}.mem",program[offset:end],state=state)
+            check(len(calls_mem)==end-offset,"cold memory")
+            offset=end
+        check(offset==len(program)==r["memory"],"cross-process memory accounting")
     check(before==pins() and files==sorted(p for p in folder.rglob("*") if p.is_file()),"immutable collection")
     return dict(rows=out,scalar=dict(count),memory=r["memory"],mem_ns=r["mem_ns"],calls=calls,
                 files=len(files),bytes=sum(p.stat().st_size for p in files),manifest=digest(encode(before)))

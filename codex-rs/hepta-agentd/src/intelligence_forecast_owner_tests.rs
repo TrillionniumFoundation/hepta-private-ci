@@ -115,6 +115,34 @@ pub(super) fn first(
     let restored = open(path, objective);
     assert_eq!(restored.partition_read_intent(key, ready), Ok(plan.clone()));
     check_partition_returns(&restored, &plan, a);
+    let copy = tempfile::tempdir().expect("detached witness");
+    let dir = copy.path();
+    let pins = || rw(dir, "pins");
+    let file = dir.join("pins");
+    File::create_new(&file).expect("reserve");
+    let resume = || restored.resume_partition_read(pins(), plan.as_bytes());
+    assert_eq!(resume(), Err(Fault::InvalidCheckpoint));
+    assert!(read(&file).expect("still empty").is_empty());
+    assert_eq!(restored.pin_partition_read(pins(), &plan), Ok(()));
+    let before = read(&file).expect("pinned");
+    assert_eq!(resume(), Ok(plan.clone()));
+    assert_eq!(restored.pin_partition_read(pins(), &plan), Ok(()));
+    let changed = restored
+        .partition_read_intent(key + 1, ready)
+        .expect("same prediction");
+    assert_eq!(
+        restored.pin_partition_read(pins(), &changed),
+        Err(Fault::Rejected(Error::Binding))
+    );
+    assert_eq!(
+        restored.resume_partition_read(pins(), changed.as_bytes()),
+        Err(Fault::Rejected(Error::Binding))
+    );
+    assert_eq!(read(&file).expect("unchanged"), before);
+    write(&file, &before[..before.len() - 1]).expect("truncated");
+    assert_eq!(resume(), Err(Fault::InvalidCheckpoint));
+    write(&file, read(path.join(LOG)).expect("data witness")).expect("wrong stream");
+    assert_eq!(resume(), Err(Fault::InvalidCheckpoint));
     assert_eq!(restored.anchor(), Ok(pending));
     assert_eq!(restored.history().expect("live").pending(), Some(a));
     let scratch = tempfile::tempdir().expect("dir");
@@ -166,6 +194,14 @@ pub(super) fn second(
     let mut owner = open(path, objective);
     let pending = owner.record(c, ready).expect("second");
     assert_eq!(pending.sequence, 4);
+    let plan = owner
+        .partition_read_intent(/*key*/ 105, ready)
+        .expect("second");
+    let no_first = File::create_new(scratch.join("gap.pins")).expect("absent first");
+    assert_eq!(
+        owner.pin_partition_read(no_first, &plan),
+        Err(Fault::InvalidCheckpoint)
+    );
     assert_eq!(owner.settle(prior, &mut Invalid), Ok(pending));
     drop(owner);
     let future = read(path.join(DATA)).expect("pending C");

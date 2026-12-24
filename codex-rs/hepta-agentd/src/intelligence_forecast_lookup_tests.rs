@@ -79,7 +79,7 @@ fn input(folder: &Path, index: usize) -> (u64, u8, i32) {
 fn advance(
     path: &Path,
     source: &Source,
-    current: &CellSparseMemReadSetQueryV1,
+    sparse_identity: Digest32,
     index: usize,
     w: i32,
     port: &mut impl CellMemNativePortV1,
@@ -99,9 +99,12 @@ fn advance(
         .commit_mem(run_cell_mem(admitted, port).expect("native"))
         .expect("commit");
     assert_eq!(done.native_calls, 4);
-    let old = &current.sparse;
     let s = journal
-        .witnessed_checkpoint(&old.scope, &old.operation_id, old.semantic_request_digest)
+        .witnessed_checkpoint(
+            &source.sparse.scope,
+            &id("composite-sparse-production"),
+            sparse_identity,
+        )
         .expect("sparse");
     let m = journal
         .witnessed_mem_checkpoint(&done.after.scope, &done.operation_id, done.operation_digest)
@@ -192,7 +195,14 @@ async fn block(folder: &Path, number: usize) {
         } else {
             let (q, _, value) = input(folder, i);
             assert_eq!(q, start + i as u64);
-            current = advance(&path, &source, &current, i, value, &mut port);
+            current = advance(
+                &path,
+                &source,
+                current.sparse.semantic_request_digest,
+                i,
+                value,
+                &mut port,
+            );
             q
         };
         let bytes = owner.history().expect("state").checkpoint_bytes();
@@ -292,3 +302,6 @@ async fn forecast_paired_lookup_qualification() {
         block(&root.join(format!("b{n:02}")), n).await;
     }
 }
+
+#[path = "intelligence_forecast_handoff_tests.rs"]
+mod handoff;

@@ -95,7 +95,11 @@ def run(compiler,root):
     pins=report("read_v2_source")
     for j,b in enumerate(current["batches"]):
         ensure(b["status"]==0 and b["log"]==pins["runs"][f"readv2a/batch{j}"]["digest"],"batch pins")
-    for filename,pin in pins["formatted"].items():
+    equals("handoff_checks","handoff_audit")
+    new=report("handoff_source")
+    for filename,pin in new["previous"].items():
+        ensure(pin==pins["formatted"].get(filename,"none"),"previous read release")
+    for filename,pin in (pins["formatted"]|new["formatted"]).items():
         source=HERE.parents[1]/"codex-rs"/"hepta-agentd"/"src"/filename
         ensure(sha256(source.read_bytes()).hexdigest()==pin,"published Rust source")
     equals("read_diagnostic","read_diagnostic")
