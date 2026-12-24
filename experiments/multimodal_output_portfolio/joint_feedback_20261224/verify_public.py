@@ -1,0 +1,201 @@
+"""Public consistency and reproducibility checks. No network or original media required."""
+from collections import Counter
+from fractions import Fraction
+from math import comb, isclose
+from pathlib import Path
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import numpy as np
+from count16 import ALL, EXTREME, best_local
+from native_policy import ELF
+from prepare import AFTER, sha
+from saved import check
+
+ROOT = Path(__file__).resolve().parent
+TALLY = Counter()
+
+
+def data(name):
+    return json.loads((ROOT/(name+".json")).read_bytes())
+
+
+def require(ok,what):
+    check(ok,what)
+    TALLY[what] += 1
+
+
+def same(a,b):
+    require(isclose(a,b,abs_tol=1e-13,rel_tol=1e-13),"arithmetic")
+
+
+def inventory():
+    for n,files in (("inventory",18340),("current-inventory",18326)):
+        r = data(n)
+        t = r["total"]
+        for k in t:
+            require(sum(v.get(k,0) for v in r["by_root"].values())==t[k],"inventory")
+        require(files==t["files"]==t["opaque"]+t["text"] and
+                r["unique_blobs"]<=files,"inventory")
+
+
+def kernels():
+    h = data("hia-results")
+    require(ELF==h["sorted"]["elf"] and all(s=="proved" for _,s in h["sorted"]["verification"]),
+            "native evidence")
+    require(h["comparison"]["same_artifact"] and not h["comparison"]["net_benefit"] and
+            ["lowering_refinement","unsupported"] in h["full_sort"]["verification"], "non-adoption")
+    with tempfile.TemporaryDirectory() as t:
+        p = Path(t)
+        for n in ("hia_source.py","sorted_hia.py"):
+            shutil.copyfile(ROOT/n,p/n)
+            subprocess.run([sys.executable,n],cwd=p,check=True)
+        for a,b,w in [("full_sort","allocate.hia","workload.json"),
+                      ("sorted","sample.hia","sorted_workload.json")]:
+            require(sha((ROOT/b).read_bytes())==h[a]["source"]==sha((p/b).read_bytes()),
+                    "source regeneration")
+            require(sha((p/w).read_bytes())==h[a]["workload"] and
+                    len(json.loads((p/w).read_bytes())["cases"])==420,"workload")
+        for n in ("cost","objective"):
+            require(sha((p/(n+".json")).read_bytes())==h[n+"_sha256"],"workload")
+    require(len(ALL)==1320 and len(EXTREME)==50 and set(EXTREME)<=set(ALL),"actions")
+    rng = np.random.default_rng(1248)
+    z = rng.integers(0,2**32,size=(512,5),dtype=np.int64)
+    require(np.array_equal((np.array(ALL)@z.T).min(0),
+                           [np.dot(best_local(v),v) for v in z]),"actions")
+    r = data("timing")
+    require(r["source"]==sha((ROOT/"bench_sample.c").read_bytes()) and
+            r["artifact"]==ELF and r["errors"]==0,"timing")
+    for k in ("presorted","host_sort"):
+        c = r[k]
+        raw = c["raw_ns_per_draw"]
+        for n,v in raw.items():
+            require(len(v)==30 and min(v)>0,"timing")
+            same(np.median(v),c["ns"][n]["median"])
+            if n!="hia":
+                same(np.median(np.array(raw["hia"])/v),c["hia_over_c"][n]["median"])
+
+
+def outcomes():
+    d = data("transfer")
+    t = d["run"]
+    require(t["trees"]==64 and t["payloads"]==64*76 and t["leaves"]==64*73 and
+            t["shared_output_checks"]==32 and t["participant_counts"]==[8,8], "factorial")
+    require(not d["byte_parity"] and all(v["changed_probability"]==0
+            for v in d["cross_backend"].values()),"backend audit")
+    r = data("evaluation")
+    fit = r["run"]["optimizer"]
+    require(r["run"]["editable"]==115 and fit["all_pairs"]==len(ALL)**2 and
+            fit["two"]["count"]==len(EXTREME)**2,"head search")
+    for key in ("shared","two"):
+        require(int(fit[key]["gap_partition_lower_units"])>0 and
+                fit[key]["pair"]==[[1,2,2,1,10]]*2,"head search")
+    for cohort in ("train","evaluation"):
+        x = d[cohort]
+        a = x["actual"]
+        v,w,u,b = (a[k]["pooled"] for k in ("00","01","10","11"))
+        e = x["effects"]["pooled"]
+        same(b-v,x["update"]["delta"]["pooled"])
+        same(e["actor"],(w-v+b-u)/2)
+        same(e["generator"],(u-v+b-w)/2)
+        same(e["interaction"],b-u-w+v)
+        p = r[cohort]["policies"]
+        same(b,p["original"]["pooled"])
+        same(p["edited"]["pooled"]-b,r[cohort]["edited_minus_original"]["delta"]["pooled"])
+    p = r["evaluation"]["policies"]
+    require(p["edited"]["pooled"]<=p["bounded"]["pooled"]<=p["floor"]["pooled"]<
+            p["emit"]["pooled"]<=p["free"]["pooled"],"floor dominance")
+    require(not d["evaluation"]["update"]["passed"] and
+            not r["evaluation"]["edited_minus_original"]["passed"],"quality failures")
+
+
+def conditional():
+    r,g = data("restoration"),data("governed")
+    for split in ("train","evaluation"):
+        p,q = r[split]["policies"],g[split]["policies"]
+        same(p["conditional"]["pooled"],q["old"]["pooled"])
+        same(p["static"]["pooled"],q["fixed"]["pooled"])
+        same(q["guarded"]["pooled"],q["rerun"]["pooled"])
+    s,c = data("splits"),data("components")
+    n = comb(16,8)
+    require(s["folds"]==c["folds"]==n and s["evaluations"]==8*n and
+            s["possible_terminals"]==n*16*73,"fold counts")
+    for space in ("stochastic","expanded"):
+        x = s[space]
+        for k,v in x["contrasts"].items():
+            require(v["wins"]+v["ties"]+v["losses"]==n,"fold counts")
+            a,b = k.split("_minus_")
+            same(x["mean_fold"][a]-x["mean_fold"][b],v["mean"])
+        same(c[space]["mean_fold"]["both"]["gain"],x["mean_fold"]["local"])
+        for v in c[space]["feature_effects"].values():
+            same(v["coverage"]+v["embedding"],v["total"])
+    a = data("allocation")
+    require(a["subproblems"]==264 and a["max_continuous_gap"]<3e-8,"allocation")
+    same(a["results"]["full_fee"]["policies"]["local"]["pooled"],
+         r["evaluation"]["policies"]["static"]["pooled"])
+    for b in data("bounds").values():
+        require(b["total_observations"]==b["all_actions_dominated"]==16 and
+                b["comparisons"]==112==sum(m["strict"] for m in b["masks"]),"price bounds")
+        for m in b["masks"]:
+            margin = Fraction(m["exact_margin"])
+            ratio = Fraction(m["exact_price_bound"])
+            require(margin>0 and 0<=ratio<1,"price bounds")
+            same(float(margin),m["minimum_stop_margin"])
+            same(float(ratio),m["maximum_price_bound"])
+
+
+def masking():
+    s,d,l = data("selector"),data("delivery-results"),data("lazy-results")
+    for group,label,name in (("train","training","mask-train"),("evaluation","evaluation","mask-results")):
+        a = data(name)
+        for k,row in a["full_and_subsets"].items():
+            same(row["pooled"],s[label][k]["pooled"])
+        require(len(a["full_and_subsets"])==15 and a["initial_invariance"]==112,"mask")
+        for v in s["root_tv_"+group].values():
+            require(v["represented"]["changed"]==8 and v["integer"]["changed"]==0,"mask")
+        cur = d[group]
+        for k in ("original","retain","legal"):
+            t = cur[k]
+            same(t["completion"],1-t["failure_numerator"]/t["denominator"])
+        same(cur["retain"]["fee"],cur["original"]["fee"])
+        require(cur["retain"]["completion"]==cur["legal"]["completion"]==1,"delivery")
+        caps = l["caps"][group]
+        same(caps["72"]["pooled"],cur["retain"]["pooled_nonrefused"])
+        for cap,row in caps.items():
+            require(33<=row["fee"]*256<=int(cap) and row["failed"]==0,"caps")
+    require(l["check_counts"]["rank_walks"]==240*1024 and l["errors"]==0 and
+            l["selected_train_cap"]==int(max(l["caps"]["train"],key=lambda k:
+                 l["caps"]["train"][k]["pooled"])),"lazy inference")
+
+
+def training():
+    d = data("dynamic-results")
+    require(d["checkpoint"]==AFTER and d["martingale"]["solves"]==64*9*3 and
+            d["martingale"]["reconstruction"]<1e-12,"joint training")
+    for row in d["fit"].values():
+        require(len(row["steps"])==6 and len(row["changed"])==18 and
+                min(row["changed"].values())>0 and min(row["max_feature_gradient"])>0,
+                "joint training")
+    s = data("screen-results")
+    for k in ("train","evaluation"):
+        arms = d[k]["arms"]
+        same(arms["initial"]["actual"]["pooled"],data("transfer")[k]["actual"]["11"]["pooled"])
+        for label,c in d[k]["comparisons"].items():
+            b,a = label.split("_minus_")
+            same(arms[b]["budget"]-arms[a]["budget"],c["budget_delta"])
+            same(arms[b]["actual"]["pooled"]-arms[a]["actual"]["pooled"],c["delta"]["pooled"])
+        for m in ("counted","immediate"):
+            x = s[k][m]
+            for arm in ("budget","neutral"):
+                same(x[arm]["actual"]["pooled"]-x["base"]["pooled"],x[arm]["change"]["delta"]["pooled"])
+                for idx,n in enumerate(("text","image","audio","video","gross")):
+                    same(x[arm]["exact"][idx],x[arm]["change"]["delta"][n])
+
+
+if __name__=="__main__":
+    for run in (inventory,kernels,outcomes,conditional,masking,training):
+        run()
+    print(json.dumps(dict(checks=sum(TALLY.values()),by_group=TALLY,original_data_replayed=False),
+                     sort_keys=True))
