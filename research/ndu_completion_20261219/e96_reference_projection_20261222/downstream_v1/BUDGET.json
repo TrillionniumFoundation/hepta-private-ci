@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.e96.saved-sparse-budget-proposal.v1",
+  "profile_status": "SOURCE_ONLY_NOT_EXECUTED",
+  "owner_layers_added": 0,
+  "per_API": {
+    "fraction_returns": 50000,
+    "operations": 200000,
+    "bits": 32768,
+    "raw_input_bits": 4096,
+    "seconds": 10
+  },
+  "theoretical_correct_path": {
+    "raw_row_bit_heights": [
+      110,
+      112,
+      104,
+      3667
+    ],
+    "returned_fraction_bits_upper": 31070,
+    "final_certificate_fraction_bits_upper": 15977,
+    "unreduced_basic_integer_bits_upper": 62141
+  },
+  "maximum_API_calls": {
+    "constructor": 3,
+    "checker": 3
+  },
+  "sum_API_caps": {
+    "fraction_attempts": 300000,
+    "registered_operations": 1200000
+  },
+  "record_parse_operations": {
+    "per_seed": 736,
+    "total": 2208,
+    "extra_raw_height_checks_per_seed": 128,
+    "scope": "integer parsing/GCD/bit_length; zero Fraction here"
+  },
+  "data": {
+    "unique_files": 13,
+    "one_pass_bytes": 4176043,
+    "two_pass_bytes": 8352086,
+    "read_return_bytes_cap": 33554432,
+    "read_calls_cap": 128,
+    "helper_bootstrap_bytes_separate": 5778
+  },
+  "new_output": {
+    "per_seed_bytes": 4194304,
+    "per_file_bytes": 4194304,
+    "all_bytes": 16777216,
+    "file_count_cap": 16,
+    "expected_success_files": 14
+  },
+  "source_tree": {
+    "bytes": 1048576,
+    "files": 32
+  },
+  "outer": {
+    "seconds": 90,
+    "bytes_RAM": 134217728,
+    "CPU_percent": 100,
+    "nice": 10
+  },
+  "process_final_deadline_seconds": 85,
+  "API_cap_seconds": 10,
+  "pre_seed_reserve_seconds": 22,
+  "pre_API_reserve_seconds": 12,
+  "integer_string_stage_limit": 10000,
+  "restores_original_integer_string_limit": true,
+  "over_limit": "stop, retain partial, actual nonzero; never automatically raise",
+  "costs_not_claimed_as_fully_counted": [
+    "Python instructions",
+    "GCD bit operations",
+    "JSON/hash/IO in Fraction count",
+    "unknown interrupted API work"
+  ]
+}
