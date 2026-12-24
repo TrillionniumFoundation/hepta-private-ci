@@ -403,6 +403,7 @@ pub use state::AgentdCompiledMemoryContextV1;
 pub use state::AgentdInitialMemorySourceV1;
 pub use state::AgentdMemoryContextAdmissionV1;
 pub use state::AgentdMemoryContextRevalidationV1;
+pub use state::AgentdMemoryContextValuesV1;
 pub use state::AgentdMemoryPhysicalAdaptersV1;
 pub use state::AgentdMemoryPhysicalEvidenceV1;
 pub use state::AgentdMemoryPhysicalInputV1;

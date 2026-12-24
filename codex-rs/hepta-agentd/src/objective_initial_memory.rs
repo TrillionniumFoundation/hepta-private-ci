@@ -36,6 +36,7 @@ pub use context::AgentdSerializedMemoryContextV1;
 
 #[path = "objective_memory_rank_predictions.rs"]
 mod rank_predictions;
+pub use rank_predictions::AgentdMemoryContextValuesV1;
 pub use rank_predictions::AgentdMemoryRankPredictionsV1;
 
 /// Only the published Objective view constructs this original-owner capability.

@@ -16,6 +16,10 @@ use super::context::owned_copy;
 use super::context::same_context_payload;
 use super::unavailable;
 
+#[path = "objective_memory_context_values.rs"]
+mod context_values;
+pub use context_values::AgentdMemoryContextValuesV1;
+
 /// Immutable observation, not a lease permitting later use. Predictions are
 /// in the exact candidate order of both retained Memory observations. Their
 /// action IDs bind each actual Memory ID, revision and content digest; the

@@ -40,6 +40,7 @@ pub use initial_memory::AgentdCompiledMemoryContextV1;
 pub use initial_memory::AgentdInitialMemorySourceV1;
 pub use initial_memory::AgentdMemoryContextAdmissionV1;
 pub use initial_memory::AgentdMemoryContextRevalidationV1;
+pub use initial_memory::AgentdMemoryContextValuesV1;
 pub use initial_memory::AgentdMemoryPhysicalAdaptersV1;
 pub use initial_memory::AgentdMemoryPhysicalEvidenceV1;
 pub use initial_memory::AgentdMemoryPhysicalInputV1;
