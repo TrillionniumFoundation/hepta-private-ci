@@ -465,3 +465,31 @@ python "$src/check_av_bipolar.py" --data --save av_bipolar.json
 cmp "$src/av_bipolar.json" av_bipolar.json
 )
 ```
+
+### 概率质量与单状态随机写入
+
+依次生成位监督记录、物理按位重放、单状态末端导数、完整权重计时及省去外积后的结果。调参使用原始 24 组验证集。时间与库版本有关，不要求用时逐字节相同。各轮的权重临时文件只保存在工作目录。
+
+```bash
+(
+cd "$out"
+for i in {0..4}; do python "$src/roll_mass_fit.py" "$i"; done
+for power in 1 64; do
+  for precision in 32 64; do
+    python "$src/roll_mass_av.py" "$precision" "$power"
+  done
+  for i in {0..3}; do python "$src/roll_dither_av.py" "$power" "$i"; done
+done
+for scale in 8 64 512; do python "$src/roll_dither_grad.py" "$scale"; done
+python "$src/check_roll_mass.py"
+python "$src/check_roll_dither.py"
+for i in {0..4}; do python "$src/roll_weak.py" "$i"; done
+python "$src/roll_weak_clock.py"
+python "$src/roll_weak_terminal.py"
+python "$src/check_roll_weak.py"
+python "$src/roll_fast_bits.py"
+python "$src/roll_tune.py"
+python "$src/roll_sep_error.py"
+python "$src/check_roll_fast_bits.py"
+)
+```
