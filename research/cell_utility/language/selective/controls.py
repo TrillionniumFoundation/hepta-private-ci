@@ -44,7 +44,7 @@ def calibrated(score,y,queries):
     return output,stats
 
 
-def train(dev,eval_texts):
+def train(dev,eval_texts,additional=()):
     available,idx,y,cal = cohort(dev)
     used = set(idx)
     extra = [r for i,r in enumerate(available) if i not in used]
@@ -57,7 +57,7 @@ def train(dev,eval_texts):
     probes = [*REQUESTS["conflicting"],*DENIALS]
     for forms in FORMS.values():
         probes.extend(f+" "+c for f in forms for c in COMMANDS)
-    texts = eval_texts+[norm(t) for t in probes]
+    texts = eval_texts+[norm(t) for t in probes]+[norm(t) for t in additional]
     z = features(texts)
     base,stats = rounded(z,w)
     scores,_ = rounded(features([s for s,k in cal+extra]),w)
@@ -82,6 +82,8 @@ def train(dev,eval_texts):
                     head_width=stats["width"],normal_residual=res,denial_residual=err,
                     collisions=len(set(original)&set(paired)))
     n = len(eval_texts)
+    if additional:
+        return q["both"],texts,n+len(probes),evidence
     return {k:v[:n] for k,v in q.items()},{k:stress(v[n:]) for k,v in q.items()},evidence
 
 
