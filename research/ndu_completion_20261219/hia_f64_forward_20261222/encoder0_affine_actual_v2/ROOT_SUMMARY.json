@@ -1,0 +1,84 @@
+{
+  "schema": "ndu.encoder0.affine.root-summary.v1",
+  "actual_H": {
+    "job_id": "1a2a87c6867-d253-1d547",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "stdout_bytes": 190,
+    "stderr_bytes": 0,
+    "timed_out": false,
+    "cancelled": false,
+    "request_digest": "e12e9303179e8b13a524f6c12afab5590e29dbe9dc810c532b3a7380c2558a81"
+  },
+  "actual_result": {
+    "path": "/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v2/run_v1/RESULT.json",
+    "bytes": 109970,
+    "sha256": "590d266add74819f248584a86a27680353cf751728213d2a7cfbed7d97444df0",
+    "root_full_read": true
+  },
+  "actual_manifest": {
+    "path": "/home/qian-qi/.cache/ndu-hia-encoder0-affine-source-282018167c22-v2/run_v1/OUTPUT_MANIFEST.json",
+    "bytes": 38251,
+    "sha256": "c8ad930eb7e488cf1d647d4fd1a8b3e80aa1446ef84cc2fdbb0261b73c46df22",
+    "root_full_read": true
+  },
+  "files": 245,
+  "total_bytes": 11586455,
+  "passed": true,
+  "complete": true,
+  "first_error": null,
+  "cleanup_errors": [],
+  "planned_cases": 28,
+  "attempted_cases": 28,
+  "returned_cases": 28,
+  "not_run": 0,
+  "reference": {
+    "attempted_reference_operations": {
+      "add": 4137,
+      "mul": 4105
+    },
+    "fraction_and_integer_bit_limit": 8192,
+    "fraction_value_limit": 40000,
+    "fraction_values_checked": 32968,
+    "maximum_fraction_bits": 1076,
+    "maximum_integer_bits": 1076,
+    "operation_limit": 9000,
+    "returned_reference_operations": {
+      "add": 4137,
+      "mul": 4105
+    }
+  },
+  "first_real_affine": {
+    "seed": 7103,
+    "index": 0,
+    "id": 1059,
+    "model_roles": 21,
+    "model_bytes": 119864,
+    "wire_bytes": 120888,
+    "wire_sha256": "c7a47406d7e4debd0cafdc19f616ae05df94425dae8ef782f1621f2d128f4960",
+    "image_sha256": "01f1c51157ff814e95eca3cc13c80cd35fe8a9fdba7bb1e162924cb36b701742",
+    "output_sha256": "644f460357fa47b02ed94695e559f008b0b010b13aec2383d958e6b3196af7f5",
+    "returned_bytes": 256,
+    "counters": [
+      4096,
+      4096,
+      32,
+      1
+    ],
+    "checks_all_true": true
+  },
+  "source_before_after_equal": true,
+  "input_before_after_equal": true,
+  "compiler_before_after_equal": true,
+  "full_model_forward": false,
+  "torch_gemm_bit_equivalence": false,
+  "lowering_refinement": "unsupported_not_executed",
+  "prior_qualification_inherited": false,
+  "production_adopted": false,
+  "scope": "Root fully read RESULT and manifest. All 245 original artifacts remain in the fixed ROG result root; complete archive publication pending. Finite numeric cases are not whole-domain helpers or machine refinement proof."
+}
