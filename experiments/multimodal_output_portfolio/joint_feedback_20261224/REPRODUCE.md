@@ -278,3 +278,57 @@ python3 grid_study.py "${transfer[@]}" "$P/grid-private.dat" "$P/grid-results.js
 python3 test_grid.py
 python3 verify_short.py
 ~~~
+
+## 12　前向动作、控制表与回执
+
+接续第 7、9、10 节。使用与本目录相同的文件名和干净的私有实验目录。不要在有未封存模型的目录中重复运行 all。脚本逐阶段起新进程，并使用冻结激活和原始后缀，不需要重新训练 E64。可用 --help 查看单阶段名称和顺序。它只写入给定的私有目录，无法从公开摘要还原权重。原生执行须另备与构建记录一致的共享库。对新重训的私有记录运行结算时，使用独立的源码副本，将其同名的 fill-freeze.json 和 fill-trace.json 换成本次生成的配套摘要。不要把本地数据、生成表或单条回放记录传入版本库。
+
+~~~bash
+python3 private_stages.py all "$P" "$SOURCE" "$MODEL"
+python3 forward_native.py "$DEBIT" "$P/f19-private.dat" "$P/forward-results.json"
+python3 forward_native.py "$DEBIT" "$P/fs20-private.dat" "$P/stop-results.json"
+python3 forward_native.py "$DEBIT" "$P/e25-private.dat" "$P/endo-results.json"
+python3 native_settle.py "$DEBIT" "$SETTLE" "$P/s27-private.dat"
+~~~
+
+## 13　CREMA-D 复算
+
+从本目录运行。计算使用 Linux CPU 双精度、Python 3、NumPy 2.3.5、SciPy 1.17.0、Torch 2.9.1+cpu 和 ffmpeg 7.1.6-0+deb13u1。阅读 [数据条款与实验边界](ACTORS.md)。准备独立的源码工作副本用于生成同名汇总。AV_CACHE 指向版本库以外的私有目录，CREMA 指向已检出指定上游提交、能读到原 LFS 指针的仓库。无需解出上游全量媒体。av_stage.py 需要本仓库可读固定的 HCSN 提交。已有同名源文件时只接受相同版本。网络不可用时可使用已按指针核验的本地原件。
+
+~~~bash
+umask 077
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+: "$AV_CACHE" "$CREMA"
+test -n "$AV_CACHE" && test -n "$CREMA" || exit 1
+mkdir -p "$AV_CACHE"
+git -C "$CREMA" rev-parse HEAD
+git cat-file -e 1775ba7c931283bdecd896090a3a467d0c8bf0dd || git fetch --depth=1 origin 1775ba7c931283bdecd896090a3a467d0c8bf0dd
+python3 av_stage.py
+export PYTHONPATH="$AV_CACHE/hx"
+python3 "$AV_CACHE/hx/clips.py"
+python3 "$AV_CACHE/hx/clips.py" --followup
+python3 "$AV_CACHE/hx/media.py" > "$AV_CACHE/panel-result.json"
+python3 "$AV_CACHE/hx/media.py" --followup > "$AV_CACHE/extra-result.json"
+python3 av_stage.py --replay > av-replay.json
+python3 av_extract.py > av-prefix.json
+python3 av_data.py
+python3 av_fit.py
+python3 av_eval.py
+python3 forward_native.py "$DEBIT" "$AV_CACHE/av-private.dat" av-results.json > av-native.json
+python3 "$AV_CACHE/hx/clips.py" --intensity
+python3 novel_train.py
+python3 novel_inputs.py
+python3 novel_eval.py
+python3 forward_native.py "$DEBIT" "$AV_CACHE/novel/private.dat" novel-results.json > novel-native.json
+~~~
+
+以下公开检查独立于原始数据和本机 HIA 构建。它们检查数值关系、代码摘要、表格覆盖和已提交的执行记录，不能替代对私有输入重新推理。
+
+~~~bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+for f in test_forward test_guard test_balance test_ties test_fill test_av \
+  verify_forward verify_balance verify_endo verify_av verify_novel
+do
+  python3 "$f.py" || exit 1
+done
+~~~

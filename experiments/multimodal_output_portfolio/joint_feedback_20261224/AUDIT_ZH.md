@@ -51,3 +51,15 @@
 | P1–P3 | 保持研究权限及产品默认状态，未开启自动采用 | 正常 agentd 请求、可信独立评价、发布、回滚和跨进程冷恢复 |
 
 **工程取舍。** 保留现有 cell 与 owner 的边界。把系统目标、内容生成、观测条件价值、预算准入和实际结果分别记录。在下一阶段，首先把单路径执行器与原生预算 owner 接入同一条正常请求，做最强固定方案和零风险对照，再让独立评价决定是否更新。对无法覆盖的状态返回保留策略或明确拒绝。当前数据支持研究分支，不支持修改产品默认路由。
+
+## 12 月 24 日追加核对
+
+再次列举远端 5,905 个分支头，主干仍为 c85ff8b8。分支头清点与内容逐项检查的范围不同，完整路径和对象扫描指上列两个主干版本。对本次研究直接依赖的分支另外锁定源码和结果，并逐项核对。以下为指定提交时点的结论。
+
+| 相关工作 | 与本研究的接口 | 目前的证据边界 |
+|---|---|---|
+| [HCSN 解析路径](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/cd2be7215941bdac16fb1941888adc202de74aec/tools/hcsn/hx_strip_20261224/ROLL_ERROR.md)、[延长 BP 对照](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/cd2be7215941bdac16fb1941888adc202de74aec/tools/hcsn/hx_strip_20261224/ROLL_EXTEND.md) | cd2be721 的三状态重发给出有界驱动下整条边界路径的双向稳定性。另有 1,125 参数分类图及直接写入、校准、微调组合 | 解析路径的可逆性不保证主轴切分保留决策信息。这里直接复用 1775ba7c 的八帧双通道 BoundaryFlow，核对两份原特征清单。三状态重发和本实验用的动力学须分开验证 |
+| [NDU 输出完成控制](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/03da0ca306bf608a7c362be26d7fbe104faef8be/research/ndu_completion_20261219/CURRENT_RESEARCH_STATUS_ZH.md) | 03da0ca3 报告固定目标和约束下参考方向、三次真实模型更新、条件线段修正核 20 个案例 | 固定扰动下像素和 MAC 仍未通过。参考余项到实际模型、环境重建、原生等价复核各有未完成项。本目录的上界不覆盖那条分支的网络权重更新 |
+| [七类 Cell 迭代持久化](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/af406e7d8c3dbb814a1d3beab9a4d4b15213707d/research/seven_cell_20261224/ITERATION_PLAN_ZH.md) | af406e7d 规定先记录意图，再由原所有者核对并持久化回执，采用与保留都须完成交接和读回 | 该提交给出计划。不能把本目录的数值控制重放、局部核准入或独立评分当作普通任务接入证据 |
+
+[行动依赖控制](ENDOGENOUS_ZH.md)解决了草稿是否能影响后继读出的问题。[条件结算](FILL_ZH.md)对部分完成、到期和非法回执做了原生执行检查。[新数据](AV_RESULTS_ZH.md)与[后续压力试验](NOVEL_ZH.md)显示直接距离规则在跨脚本场景比当前 HCSN 分区可靠，且一个预先固定的陌生前缀分支具有净收益。四头同时改善、真实验收与普通服务闭环仍然独立。
