@@ -44,3 +44,12 @@ cmp "$out/branch_second.json" branch_second.json
 python -c 'import json,refresh; refresh.audit(json.load(open("branch_third.json"))["delta"])' > "$out/branch_third.json"
 cmp "$out/branch_third.json" branch_third.json
 ```
+
+## 第四次复查
+
+2026-12-24 22:17 UTC 再读全部分支。主分支仍指向 `c85ff8b89`，[第四份清单](branch_fourth.json)含 5,905 个分支引用与 5,879 个不同尖端。相对第三次有六个位置变化，含当前研究分支。按同一基准的十组树差异去重后重新读取 420 份匹配源码对象，共 1,871,507 字节。其中研究分支 `b446aa8b` 相对原参照树新增 408 份，另 12 份仍来自 `9c9603ea`。其余变动有文件路径命中，但在这一口径下没有新增的匹配源码。此处只按对象与路径核对，未把改名或跨分支复用计为额外的实现。
+
+```bash
+python -c 'import json,refresh; refresh.audit(json.load(open("branch_fourth.json"))["delta"])' > "$out/branch_fourth.json"
+cmp "$out/branch_fourth.json" branch_fourth.json
+```
