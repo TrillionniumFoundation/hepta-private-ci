@@ -1,0 +1,14 @@
+--- a/GENERAL_BSDE_LINEARIZATION_ZH.md
++++ b/GENERAL_BSDE_LINEARIZATION_ZH.md
+@@ -160,8 +160,10 @@
+ 若 \(\beta=0,\alpha=-\eta r(t,h,a)\)，则
+ \[
+ f=r-\tfrac12\eta\|z\|^2,\qquad
+-U_0=E\exp\!\left[-\eta\left(G+\int_0^T r_sds\right)\right]. \tag{11}
++U_0=E_P\!\left[\exp\!\left(-\eta\left(G+\int_0^T r_sds\right)\right)\,\middle|\,\mathcal F_0\right]. \tag{11}
+ \]
++这里保留原 BSDE 的初始信息 \(\mathcal F_0\)。本文只在 \(\mathcal F_0\) 平凡，或在已明确固定初始信息的条件概率问题中以 \(E\) 作简写时，省略该条件。信息揭示前的值须另按第7节的 \(0-\) chance 边界定义，不能把揭示后的 \(U_0\) 直接视为无条件根值。
++
+ 这准确恢复已审的总奖励指数矩。一般非零 \(\beta\) 的变换目标还含 \(\int D\beta\)，不能继续直接称为同一个总奖励指数矩。
+ 
+ ### 6.2 正域 CRRA：\(\phi_\gamma(y)=y^{1-\gamma}/(\gamma-1)\)

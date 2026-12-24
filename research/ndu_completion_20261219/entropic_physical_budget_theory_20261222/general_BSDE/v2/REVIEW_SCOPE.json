@@ -1,0 +1,90 @@
+{
+  "schema": "ndu.general_scalar_brownian_bsde.linearization.mathematical_review.v2",
+  "artifact_root": "/home/qian-qi/.cache/ndu-general-ndu-bsde-linearization-282018167c22-v1/review_v2",
+  "source_only": true,
+  "main_document": {
+    "path": "/home/qian-qi/.cache/ndu-general-ndu-bsde-linearization-282018167c22-v1/review_v2/GENERAL_BSDE_LINEARIZATION_ZH.md",
+    "bytes": 19114,
+    "sha256": "32227e0d40037d64a6c7475acc388e09f49a0f879b670648f0ef8e5437fc6495"
+  },
+  "revision": {
+    "finding": "F1: equation (11) omitted initial sigma-algebra conditioning",
+    "status": "corrected in source only; no execution",
+    "body_patch": {
+      "path": "/home/qian-qi/.cache/ndu-general-ndu-bsde-linearization-282018167c22-v1/review_v2/REVISION_02.patch",
+      "bytes": 926,
+      "sha256": "6141ef65b0825efb42b59bde89747109191a0040ea9d7fb62c676573f2e555f8"
+    },
+    "hunks": 1,
+    "added_lines": 3,
+    "deleted_lines": 1,
+    "exact_new_formula": "U_0 = E_P[exp(-eta*(G+integral_0^T r_s ds)) | F_0]",
+    "omitted_condition_notation": "Only for trivial F_0 or explicitly fixed initial information under its conditional probability problem.",
+    "before_reveal_value": "Defined separately through the section 7 root 0-minus chance boundary; not identified with the after-reveal U_0.",
+    "patch_scope": "Main mathematical document only; this JSON is a new revision-scope record."
+  },
+  "preserved_counterexample": {
+    "independent_source": "Section 2.2 of the fully read independent REVIEW_ZH.md",
+    "setup": "F_t=sigma(X) join F_t^B, X independent Bernoulli(1/2), r=0, G=X, eta>0",
+    "solution": "Y_t=X, Z_t=0, U_0=exp(-eta X), bounded and in the declared true-martingale class",
+    "old_unconditional_value": "(1+exp(-eta))/2, unequal to the two conditional U_0 values",
+    "corrected_value": "E[exp(-eta X)|F_0]=exp(-eta X)"
+  },
+  "exact_unchanged_scope": {
+    "all_other_document_bytes": true,
+    "original_body_reconstructed_by_reversing_only_the_two_literal_changes": true,
+    "formulas_1_to_10_and_12_to_22": true,
+    "original_four_counterexamples": true,
+    "section_7_initial_chance_boundary": true,
+    "v1_sources_and_peer_report_not_modified": true,
+    "v2_independently_reviewed": false
+  },
+  "prior_v1_files": [
+    {
+      "path": "/home/qian-qi/.cache/ndu-general-ndu-bsde-linearization-282018167c22-v1/review_v1/GENERAL_BSDE_LINEARIZATION_ZH.md",
+      "bytes": 18746,
+      "sha256": "740879b37726f9f7b5622a1f48216d892dbc251f07c5e013efc0f20874e571f1"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-general-ndu-bsde-linearization-282018167c22-v1/review_v1/REVIEW_SCOPE.json",
+      "bytes": 3500,
+      "sha256": "78a91c54b10275cd05c27155a4fa9f2a1a53f183a28b6bd819244f805aea1ed9"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-general-ndu-bsde-linearization-282018167c22-v1/review_v1/MANIFEST.json",
+      "bytes": 432,
+      "sha256": "879e9a6c742f677a9a7e8bdc8e400671c31589fccf0f1a95ecf8bfbea825ca29"
+    }
+  ],
+  "fully_read_independent_review": [
+    {
+      "path": "/home/qian-qi/.cache/ndu-general-ndu-bsde-linearization-independent-review-282018167c22-v1/review_v1/MANIFEST.json",
+      "bytes": 502,
+      "sha256": "3aeb401a4db3405d14f0b3b321c3da0fc2c71e1c7bec94736c25afb704d6eccc"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-general-ndu-bsde-linearization-independent-review-282018167c22-v1/review_v1/REVIEW_ZH.md",
+      "bytes": 13192,
+      "sha256": "e6438daa7ce99eb739265486bc7d8e410a0af3d18bea33c1f7eaa378cb053945"
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-general-ndu-bsde-linearization-independent-review-282018167c22-v1/review_v1/READ_IDENTITIES.json",
+      "bytes": 2656,
+      "sha256": "8e6ab7667635aa7f36428f6e9816db13ac844de513221012e86c106c9ad2f94c"
+    }
+  ],
+  "actions": {
+    "complete_text_reads": true,
+    "mathematical_correction": true,
+    "literal_patch_reconstruction": true,
+    "create_only": true,
+    "H_process": 0,
+    "AST": 0,
+    "imports": 0,
+    "models": 0,
+    "LP": 0,
+    "BSDE": 0,
+    "SMT": 0,
+    "Git": 0
+  }
+}
