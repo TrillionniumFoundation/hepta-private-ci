@@ -1,0 +1,171 @@
+{
+  "schema": "hepta.e96.saved-error.qualification-root-review.v1",
+  "client_date": "2026-12-22",
+  "H": {
+    "job_id": "1a2a9888bef-d253-1f881",
+    "request_digest": "cb2cfc08d509dee27b6c12b0e55c7d6cb0ad4798224a84f4a265e4f06bc27422",
+    "exit_code": 0,
+    "complete": true,
+    "durable": true,
+    "terminal_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true
+  },
+  "source_manifest": {
+    "bytes": 2026,
+    "sha256": "c4aea33deb7c201cbd8b56025b25da0dd6bdcb005da1d9fb4cb21f8ad6857a8a"
+  },
+  "source_review_publication": "ecc9b7e9dbf0f664b460b972ebf518d8141e149a",
+  "all_originals": {
+    "files": 19,
+    "bytes": 669031,
+    "manifest_equal": true,
+    "full_read_and_sha_verified": true,
+    "all_15_cases_joined_to_RESULT": true
+  },
+  "diagnosis": {
+    "actual_endpoint_results_read": false,
+    "arithmetic_attempted": {
+      "fraction_operations": 7668,
+      "input_integer_checks": 26046,
+      "integer_operations": 19028
+    },
+    "arithmetic_returned": {
+      "fraction_operations": 7667,
+      "input_integer_checks": 26046,
+      "integer_operations": 19028
+    },
+    "cases": 15,
+    "complete": true,
+    "new_model_AD_LP_exp_log_calls": 0,
+    "returned": 11,
+    "specified_rejections": 4
+  },
+  "cases": [
+    {
+      "case": "identity",
+      "expected": "returned",
+      "passed": true,
+      "first_error": null
+    },
+    {
+      "case": "half_moment",
+      "expected": "returned",
+      "passed": true,
+      "first_error": null
+    },
+    {
+      "case": "hard_uniform_pass_vertex_fail",
+      "expected": "returned",
+      "passed": true,
+      "first_error": null
+    },
+    {
+      "case": "zero_hard_missing_CE",
+      "expected": "returned",
+      "passed": true,
+      "first_error": null
+    },
+    {
+      "case": "uniform_root_pass_vertex_fail",
+      "expected": "returned",
+      "passed": true,
+      "first_error": null
+    },
+    {
+      "case": "root_interval_unresolved",
+      "expected": "returned",
+      "passed": true,
+      "first_error": null
+    },
+    {
+      "case": "paired_quantization",
+      "expected": "returned",
+      "passed": true,
+      "first_error": null
+    },
+    {
+      "case": "paired_nonunit_weight_mass",
+      "expected": "returned",
+      "passed": true,
+      "first_error": null
+    },
+    {
+      "case": "finite_word_boundaries",
+      "expected": "returned",
+      "passed": true,
+      "first_error": null
+    },
+    {
+      "case": "CE_join",
+      "expected": "returned",
+      "passed": true,
+      "first_error": null
+    },
+    {
+      "case": "CE_payload_mismatch",
+      "expected": "specified_rejection",
+      "passed": true,
+      "first_error": {
+        "message": "CE_consumed_same_physical_payload_pins",
+        "type": "ValueError"
+      }
+    },
+    {
+      "case": "missing_CE",
+      "expected": "specified_rejection",
+      "passed": true,
+      "first_error": {
+        "message": "same_complete_separate_CE_row",
+        "type": "ValueError"
+      }
+    },
+    {
+      "case": "returned_fraction_bit_boundary",
+      "expected": "specified_rejection",
+      "passed": true,
+      "first_error": {
+        "message": "fraction_bit_cap:{'bits': 16385, 'cap': 16384}",
+        "type": "ValueError"
+      }
+    },
+    {
+      "case": "closed_original_failure",
+      "expected": "returned",
+      "passed": true,
+      "first_error": null
+    },
+    {
+      "case": "dedicated_callback",
+      "expected": "specified_rejection",
+      "passed": true,
+      "first_error": {
+        "message": "dedicated_finite_callback",
+        "type": "PlannedStop"
+      }
+    }
+  ],
+  "source_and_runtime": {
+    "source_before_after_equal": true,
+    "runtime_files_before_after_equal": true,
+    "actual_endpoint_results_read": false
+  },
+  "work": {
+    "wall_ns": 196041690,
+    "cpu_ns": 129147876,
+    "scope": "Script ledger start after stdlib imports; whole-request timing belongs to actual Root H.",
+    "new_model_calls": 0,
+    "new_AD_calls": 0,
+    "new_LP_calls": 0,
+    "new_exp_calls": 0,
+    "new_log_calls": 0,
+    "new_NPZ_decodes": 0
+  },
+  "original_science_modified": false,
+  "actual_diagnostic_not_yet_dispatched": true,
+  "archive": {
+    "name": "E96_Saved_Error_Diagnostic_Qualification_v1.zip",
+    "bytes": 671419,
+    "sha256": "d537464513bd7b822c89fabca3e36b84aff91627875d22c8eb27100e0da05a77"
+  }
+}
