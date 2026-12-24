@@ -51,6 +51,7 @@ enum Dataset {
     #[default]
     Site864,
     Energy374,
+    Bikes275([i8; 24]),
 }
 
 #[derive(Deserialize)]
@@ -88,11 +89,15 @@ fn profile(dataset: Dataset) -> FrozenProjectionProfileV4 {
         tokenizer_digest: digest(b"no-tokenizer"),
         normalizer_digest: match dataset {
             Dataset::Site864 => digest(b"site864-temp24by8-co2-700by700-firstdiff100-clip349524"),
+            Dataset::Bikes275(_) => {
+                digest(b"bikes275-hour-workday-temp-hum-wind-weather-even349524")
+            }
             Dataset::Energy374 => digest(b"energy374-three-T20by10-H50by50-clip349524"),
         },
         quantization_digest: digest(b"q24-nearest-even"),
         preprocessing_digest: match dataset {
             Dataset::Site864 => digest(b"site864-four-temp-co2-causal-delta"),
+            Dataset::Bikes275(_) => digest(b"bikes275-past-six-features-no-count"),
             Dataset::Energy374 => digest(b"energy374-interleaved-temperature-humidity"),
         },
         adapter_digest: digest(b"causal-distance-index-160000"),
@@ -120,6 +125,7 @@ fn source(
             scope_id: StableId::new(match dataset {
                 Dataset::Site864 => "scope:site864",
                 Dataset::Energy374 => "scope:energy374",
+                Dataset::Bikes275(_) => "scope:bikes275",
             })?,
             purpose_id: StableId::new("purpose:passive-forecast")?,
             generation: Generation::new(1)?,
@@ -156,6 +162,7 @@ fn source(
 }
 
 fn head(
+    dataset: Dataset,
     m: &Model,
     p: &FrozenProjectionProfileV4,
     encoder: Digest32,
@@ -165,6 +172,23 @@ fn head(
     {
         return Err("parameter range".into());
     }
+    let (query_q24, key_q24) = match dataset {
+        Dataset::Bikes275(signs) => {
+            if signs.iter().any(|&v| v != 1 && v != -1) {
+                return Err("invalid schedule signs".into());
+            }
+            let values = signs.map(|v| i64::from(v) * (Q / 2));
+            (values[..12].to_vec(), values[12..].to_vec())
+        }
+        Dataset::Site864 | Dataset::Energy374 => (
+            (0..12)
+                .map(|i| if i % 2 == 0 { Q / 2 } else { -Q / 2 })
+                .collect(),
+            (0..12)
+                .map(|i| if i % 3 == 0 { -Q / 4 } else { Q / 4 })
+                .collect(),
+        ),
+    };
     let h = SequenceCellHeadV3::new(
         SequenceHeadBindingV3 {
             cell_id: StableId::new(m.name.as_str())?,
@@ -178,12 +202,8 @@ fn head(
             attention: SequenceAttentionPolicyV3::Causal,
         },
         SequenceHeadParametersV3 {
-            query_q24: (0..12)
-                .map(|i| if i % 2 == 0 { Q / 2 } else { -Q / 2 })
-                .collect(),
-            key_q24: (0..12)
-                .map(|i| if i % 3 == 0 { -Q / 4 } else { Q / 4 })
-                .collect(),
+            query_q24,
+            key_q24,
             value_q24: m.theta[..12].to_vec(),
             local_q24: m.theta[12..24].to_vec(),
             bias_q24: m.theta[24],
@@ -283,7 +303,7 @@ fn main() -> Result<()> {
     let heads = req
         .models
         .iter()
-        .map(|m| head(m, &p, encoder))
+        .map(|m| head(req.dataset, m, &p, encoder))
         .collect::<Result<Vec<_>>>()?;
     let width = if req.separate { 1 } else { heads.len() };
     let mut records = Vec::new();
@@ -293,7 +313,12 @@ fn main() -> Result<()> {
         let input = source(req.dataset, sample, &p, encoder)?;
         let expected = expected_content(&input)?;
         if req.trials && records.is_empty() {
-            let other = head(&req.models[0], &p, digest(b"different-encoder"))?;
+            let other = head(
+                req.dataset,
+                &req.models[0],
+                &p,
+                digest(b"different-encoder"),
+            )?;
             rejected(&mut stem, &input, &heads[0], other)?;
             attempts += 5;
         }
