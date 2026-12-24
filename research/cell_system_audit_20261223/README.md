@@ -1,6 +1,6 @@
 # Cell 系统全仓审计与持续实现：2026-12-23
 
-综合架构、七谱系进展、条件性推导和负结果见 [AUDIT_ZH.md](AUDIT_ZH.md)，完整逐阶段原件见 [EXECUTION_EVIDENCE_ZH.md](EXECUTION_EVIDENCE_ZH.md)。第十五版前研究证据已推至7331e12c，产品候选至ae3eabde；main最近核对为8ff72549。代码位于[PR #8792](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8792)，研究与原件位于[PR #8781](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8781)。候选不等于main默认启用。
+综合架构、七谱系进展、条件性推导和负结果见 [AUDIT_ZH.md](AUDIT_ZH.md)，完整逐阶段原件见 [EXECUTION_EVIDENCE_ZH.md](EXECUTION_EVIDENCE_ZH.md)。第十六版前研究证据已推至f626c261，产品候选至0344d651；main最近核对为8ff72549。代码位于[PR #8792](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8792)，研究与原件位于[PR #8781](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8781)。候选不等于main默认启用。
 
 全仓结构盘点覆盖初始主线18,174路径，深入审阅七谱系/HIA/owner/学习采用等关键链；没有据此宣称逐行读完5,878个历史heads。原版本关系见 [SOURCE_PUBLICATION.json](SOURCE_PUBLICATION.json)。
 
@@ -62,3 +62,12 @@ B2实际构建与容量资格已完成：6 CLI、17 Reader、0新增native；根
 B1全部154片完整原归档已推；八项metadata的252成员完整原件见 [complete_originals](learn_a4_storage_b2_v3/metadata_v3r2/complete_originals/)。原正式V3因T2 next-use与V1/V2账本域矛盾主动取消，不能解释为算法负效果；[取消原件](learn_a4_storage_b2_v3/formal_v3/cancellation/)与[单行V4修复](learn_a4_storage_b2_v4/)均保留。V4另87源成员不变，原白名单和实际owner合同不放宽。
 
 原blocking-ci 51470288349有Worker5/Neuron1个Windows Os33终态测试失败，exec目标最终FLAKY；完整41 job的4 failure包含两个汇总门，不是4个独立测试失败。它与V8工作流的BuildBuddy错误分开，见 [Windows原证据](ci_ae_windows_originals_v1/)。未来学习收益、连续CJ04全套和精确最新产品CI仍须分别完成。
+
+
+## 第十六版：真实参数与持久信用
+
+[V3取消后的全原件](learn_a4_storage_b2_v3/formal_v3/)已推：1,890成员、43片、236完整Reader/237开始、无代际/E闭合，末端UNKNOWN保留。[V4正式冻结](learn_a4_storage_b2_v4/formal_v4/)固定原56单元/112代/预算/lease；唯一原job在2026-12-24 06:59 UTC仍running，终态效果待原结果。
+
+[持久MEM信用推导](persistent_memory_credit_v1/)说明HOLD不随年龄消除参数影响；[七谱系优先说明](seven_lineage_priority_v1/)把参数采用闭环与持久记忆迟到信用闭环分开贯通。[MEM–LEARN实施规格](mem_conditional_credit_v1/specification/)已冻结并独立静审；真实reader/原head/bias-only候选、两次精确舍入已有候选源码，新HIA核与伴随owner正在实现，尚无组合资格或自动采用。
+
+[文件锁修复全原件](windows_file_lock_repair_v1/)包含产品0344四文件、Linux原6定向及545完整/0跳过、scoped fix/fmt和403成员原归档；原prepare/observer失败保留，格式化后0重测。0344实际Windows CI仍单独验收，不能用本次Linux结果替代。

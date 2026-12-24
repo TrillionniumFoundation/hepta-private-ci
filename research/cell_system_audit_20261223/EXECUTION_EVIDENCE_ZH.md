@@ -1,6 +1,6 @@
-# Hepta 细胞系统第十四版：逐阶段实现与运行原件
+# Hepta 细胞系统第十六版：逐阶段实现与运行原件
 
-本文件保留综合审计第十节的全部逐阶段证据。研究证据至 a172430a，产品候选 ae3eabde，main 最近核对 8ff72549。总判断、七谱系方案、推导及下一步验收见 [AUDIT_ZH.md](AUDIT_ZH.md)。每项结果绑定原执行源码与条件；后续资格不覆盖旧失败或重算旧费用。
+本文件保留综合审计第十节的全部逐阶段证据。研究证据至 f626c261，产品候选 0344d651，main 最近核对 8ff72549。总判断、七谱系方案、推导及下一步验收见 [AUDIT_ZH.md](AUDIT_ZH.md)。每项结果绑定原执行源码与条件；后续资格不覆盖旧失败或重算旧费用。
 
 ## 十、本次实际关闭的缺口与发布
 
@@ -306,3 +306,30 @@ B2 V3的新配方、实际curator/study GO和原binder已先发布f7dc12ad。唯
 独立于V8 run51470288196，blocking-ci run51470288349也为failure。head为ae3eabde，实际checkout2c859b80（8ff+ae）。root取得完整41 job API：23success、11cancelled、4failure、3skipped；四failure包括两个Windows测试分片和两个汇总门。
 
 原Windows shard2/job159058371074有Worker五个feature_control_v2测试Os33锁错误；shard3/job159058371102有Neuron composite bounds一个同类错误。exec_fork的wiremock原attempt期望2个请求实得1，但target最终为FLAKY；Bazel的“1 out of 9”不等于九次重试。失败日志重复打印不增加测试数。两完整原日志9,203,325/8,851,462 B已保留；本次发布六个完整原字节切片、offset/hash、完整API和root复核，未重跑CI。[原证据](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/7331e12ccf56125091defc61ef5e743b11ba4700/research/cell_system_audit_20261223/ci_ae_windows_originals_v1)。后续按具体持句柄路径修复，不把这些测试失败统一归为BuildBuddy连接问题。
+
+
+### 10.31 V3完整取消原件与V4实际固定派发
+
+V3原件20,282,170 B归档，SHA256 063c1a4ba93b78549f555150158576c5ab18fd084e09c710eeb61792b65bf194，1,890成员/展开89,087,556 B，43连续片已逐项核Git返回并发布1ccbf03f。89源码pin及34旧正式原件逐字对应。236个Reader COMPLETE/237 BEGIN，最后一个保持未知；0代际闭合、0 E。3 bootstrap科学prefix为64,977,555,632 ns，嵌套于原科学已观测66,443,805,861 ns，不求和。完整历史/末端科学成本仍unknown。原root取消exit−15/非timeout及part39首次读取失败保留。[V3全原件](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/1ccbf03f3cc87fc38376e33d63248e43e2dfe840/research/cell_system_audit_20261223/learn_a4_storage_b2_v3/formal_v3)。
+
+V4只修next-use从T2换为当代V集合，另87源成员不变。固定56单元、112代、7方法×8seed、1200s/单元含E和共享成本、512MiB留存/单元、原72小时lease均不变；原方法、训练、阈值、验证白名单不变。全部实际输入/GO和唯一派发先后发布6fc17a0、d96c46bc、f896c960。唯一h为1a2a6aec3fa-d253-18d85，request digest 741d2daa1d233407d490c8eaa80365bb2d5ba808b4722611a4bdbd295f10984d。2026-12-24 06:59 UTC权威running；systemd内部Result=success不等于终态成功。
+
+原SCIENTIFIC_RESULT的RECORDED_PENDING_GROSS_BUDGET_AND_OUTER_TERMINAL还须配原CONTROLLER_TERMINAL及外h0。112闭合不等于112接受，七方法不等于七谱系。完整记录预期包括唯一E释放、168独立slot评价、281事件、120 envelope；等值head也各有原独立slot。终态前不读取运行中E或通过子集推断效果。[V4正式冻结与实际GO](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/f896c960823e25ecd2614fb326a4092f523dc83b/research/cell_system_audit_20261223/learn_a4_storage_b2_v4/formal_v4)。
+
+### 10.32 持久信用证明与MEM–LEARN具体接线
+
+持久HOLD反例、条件写入链式项、动态状态对持久差异的非零地板、历史/在途依赖退休和固定锚点权重尾界已推送1e6fa19e。独立审阅补明输入对参数的间接项与参数相关权重的导数项。纯来源ID、年龄、八槽容量和局部引用计数均不足以替代完整数值信用/因果依赖。该片0新模型/native，详见AUDIT第8.2节及persistent_memory_credit_v1。
+
+首片实际参数→HIA quarter writer→MEM→READ→迟到条件信用→候选的完整规格已发布f626c261。独立审阅全文核18项源pin中的相关8项生产源及trace ABI，结论GO_STATIC_WITH_LIMITS，0执行。实际候选包括原head bias读取、原receipt只读访问、严格decoder下的bias-only候选、signed checked RNE、真实owner适配器与新core参数材料。新HIA forward/trace安全端口和伴随owner尚未组合构建或取得测试结果。原CJ03/CJ04/tag5/HPTAMR01不升级；无原RETURN保pending，候选不自动采用。[实施规格与独立原审阅](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/f626c2611d418cd0a5d3cdb2f6986571d4fa73b6/research/cell_system_audit_20261223/mem_conditional_credit_v1/specification)。
+
+### 10.33 Windows六项文件锁修复已推与545完整Linux suite
+
+四个test-only文件实际修复已推产品0344d651；生产锁、数值断言、恢复断言保留。原duplicated handle与共享cursor按实际文件锁生命周期处理；路径snapshot在owner关闭后读取或调用原witness snapshot接口。
+
+定向六项真实6/6通过，原just命令0；外observer因误找共享target下JUnit而exit1。随后只续完整两crate，545/545、0skip/0retry，h1a2a6c49d7a-d253-19049权威0、UUID764cf293-b18c-4513-be95-72078c790822。完整命令158.058673123 s；定向409.624710409 s。原JUnit和observer错误全部保留，没有为了找报告重跑六项。
+
+scoped fix216.099774555 s、fmt0.195514231 s、diff检查0.007592648 s，三个原命令均0；h1a2a6c82370-d253-190c7权威0。11,124源码guards只容许四候选路径变化。最终三文件与tested逐字相同，第四仅两处方法链换行；fix/fmt后0新测试。完整JUnit113662 B，SHA256 688f1d28681095623ffc88ac4c40f6b4a8e656bbbcf6f31c51b83e4e188142b1。
+
+403成员完整原件2,860,293 B、SHA256 4a0ac810edade87f9c4a74472ee7d238966a65fb83dd37981649e2311c17c57c，经六片逐块核Git返回发布adf00a59。原prepare exit1、target observer exit1、两完整Windows旧日志及13原job均保留。收集h1a2a6cf0e1e-d253-191b8权威0，collector终态后12运行原件另一次封存为12801 B/13成员增量，无重包，无新测试/编译/native。
+
+0344的三工作流在06:53 UTC queued，尚无本轮实际Windows成功结果；不把Linux545通过登记为跨平台CI或旧CJ04 full闭合。[产品0344](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/0344d651807de6ec41f0d91bec474e8bea93b807)，[完整证据](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/adf00a591e65c7415c2ce5d6814af7b1d9eff311/research/cell_system_audit_20261223/windows_file_lock_repair_v1)。
