@@ -1,4 +1,4 @@
-"""Rebuild 20 scalar modules and audit the new public records without external datasets."""
+"""Rebuild 22 scalar modules and audit the new public records without external datasets."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -72,8 +72,11 @@ def run(compiler,root):
         print("ok",target,flush=True)
 
     equals("hia_build","build_hia",compiler,root/"base")
-    for group in ("evidence","fund","trace","merge","branch","leaf"):
+    for group in ("evidence","fund","trace","merge","branch","leaf","room"):
         equals(group+"_build","build_more",group,compiler,root/group)
+    equals("room_edges","room_fit","edges",root/"room")
+    equals("room_value","room_value")
+    print(command("room_check",root/"room","all").decode().strip(),flush=True)
     equals("native_evidence","native_evidence",root/"evidence")
     equals("funding","funding",root/"fund")
     equals("fund_verification","fund_check")

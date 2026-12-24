@@ -1,8 +1,10 @@
 # 续研复核
 
+[按分钟计费的观测与记忆](ROOM_ZH.md)在未来测试段暴露了支持不足。两步规则能利用记忆，但在主要价格下输给固定首步购买。
+
 [跨进程 CJ04 结算与截断](PROCESS_ZH.md)使用 13 个独立进程验证两笔逆序结算和一次缺失返回。两笔更新停在候选状态。
 
-以下均使用本目录中的源码。工具链、UCI 手写字和原 Rust 依赖见[第一份说明](REPRODUCE.md)。本轮标量原生库总数为 20，分别为原 12 个、逐次判定 2 个、付费规划 1 个、延迟混合 2 个、集合合并 1 个、条件预测 1 个和压缩计数 1 个。另有历史 ABI 端口和外部保留的缓冲区 ELF，不计入本次编译数。
+以下均使用本目录中的源码。工具链、UCI 手写字和原 Rust 依赖见[第一份说明](REPRODUCE.md)。本轮标量原生库总数为 22，分别为原 12 个、逐次判定 2 个、付费规划 1 个、延迟混合 2 个、集合合并 1 个、条件预测 1 个、压缩计数 1 个与两步观测 2 个。另有历史 ABI 端口和外部保留的缓冲区 ELF，不计入本次编译数。
 
 ## 不依赖外部语料的复核
 
@@ -17,7 +19,7 @@ T=$(mktemp -d)
 python3 -B extended_check.py "$HEPTA"
 ```
 
-[扩展复核](extended_check.py) 在全新目录中构建七组动态库，逐项比较构建输出、HIA 整数计算、有限期决策、延迟混合、合并和随机重排的精确期望。另行用 NumPy 重新计算逐次判定，并与 CPU、T4 记录扣除设备、版本和用时后对比。对真实历史只核对已发布记录的数值和关系。没有在此步骤中重新执行 Rust 服务、设备程序或历史损失调用。
+[扩展复核](extended_check.py) 在全新目录中构建八组动态库，逐项比较构建输出、HIA 整数计算、有限期决策、延迟混合、合并和随机重排的精确期望。另行用 NumPy 重新计算逐次判定，并与 CPU、T4 记录扣除设备、版本和用时后对比。对真实历史只核对已发布记录的数值和关系。没有在此步骤中重新执行 Rust 服务、设备程序或历史损失调用。
 
 ## 公开语料回放
 
@@ -64,3 +66,23 @@ python3 -B partition_native.py "$T/libs" > "$T/merge_checks.json"
 - [单次损失](QUARTER_ZH.md) 的原始保留材料不能由公开摘要还原。只复核既有结果，不重复原调用。另有[新版接口的只读复核](PREFIX_HISTORY_ZH.md)，固定在相应候选提交。
 - [原成本前缀](v4/PREFIX_ZH.md)、[阶段复用](v4/PHASE_ZH.md) 和 [S1 V2 宿主接线](v4/WIRING_ZH.md) 分开执行，避免混用两套增量实现。
 - [第二次清点](refresh_inventory.py) 从首份压缩清单及 [19 条增删记录](refs_delta.json) 还原 5,903 个分支的固定快照。在有全部相应 Git 对象的仓库中运行 `python3 -B "$R/refresh_inventory.py" --sources`。只验证树可省去 `--sources`。脚本禁止隐式抓取缺失对象。
+
+## UCI 357 分步复核
+
+`OCC` 指向 [UCI 原始压缩包](https://archive.ics.uci.edu/static/public/357/occupancy+detection.zip)，SHA-256 为 `4ae3f46aa98eedff564a9f6924d1635173e2fd2c816004342a9be93076d3a81a`。数据来源与设计见[两步观测](ROOM_ZH.md)。以下从干净的临时目录重建。CPU 检查只忽略重采样报告中的设备、库版本和计时。`room_check.py` 从公开训练块还原联合计数并重算原生模型，无须下载测试标签。
+
+```sh
+python3 -B build_more.py room "$HEPTA" "$T/room" > "$T/room.json"
+python3 -B room_fit.py "$OCC" "$T/room" | cmp - room_policy.json
+python3 -B room_pack.py "$OCC" | cmp - room_blocks.json
+python3 -B room_pack.py room_gpu.py room_blocks.json > "$T/public-training.py"
+sha256sum "$T/public-training.py"
+python3 -B room_check.py "$T/room" all
+python3 -B room_data.py "$OCC" "$T/features"
+python3 -B room_forecast.py "$T/features" "$T/forecasts" | cmp - room_frozen.json
+python3 -B room_vote.py "$T/features" "$T/votes" | cmp - room_vote_frozen.json
+python3 -B room_vote_score.py "$OCC" "$T/forecasts" "$T/votes" | cmp - room_score.json
+python3 -B room_diagnostic.py "$OCC" "$T/forecasts" | cmp - room_diagnostic.json
+```
+
+`public-training.py` 是 GPU 入口，包含公开训练块计数。这里仅重建脚本和比较已收回结果，不重新申请实例。原生库需要与已发布的工具链及二进制摘要匹配。
