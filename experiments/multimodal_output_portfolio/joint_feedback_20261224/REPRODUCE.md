@@ -618,3 +618,31 @@ python3 level_fit.py
 python3 level_eval.py
 python3 verify_level.py
 ~~~
+
+## 29　两期扩散与四路原生分配
+
+归档的表可以只用 Python 标准库在 Linux 上验证。下列两次复算使用五个进程、192 位二进制小数的整数区间、65,536 格和确定性尾部上界。第一个程序重写 signal-exact.json，第二个程序重写 signal-quadratic.json。在干净的临时副本中与归档文件逐字节比较。
+
+~~~
+python3 signal_exact.py
+python3 signal_quadratic.py
+~~~
+
+快速核对与数值求解器测试需要 NumPy 和 SciPy，不需要媒体、权重、HIA 安装或其他分支。
+
+~~~
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+python3 test_signal.py
+python3 verify_signal.py
+~~~
+
+重做候选和原生记录时，沿用第 2 节的目标文件和构建顺序。用 spread.py 的标准输出作为工作负载，cost.json 的预期调用数改为 1152。使用 spread.hia 生成共享库。检查 Core、编码与降低三个结果以及产物摘要后将 SPREAD 设为本机对应产物路径。未通过时不要加载。候选优化的浮点末位可能随环境变化，重新生成的表须与同一次原生记录逐行吻合。原归档的整数核对不依赖再次拟合。
+
+~~~
+python3 signal_run.py
+python3 native_spread.py "$SPREAD"
+python3 signal_table.py
+python3 signal_exact.py
+python3 signal_quadratic.py
+python3 verify_signal.py
+~~~
