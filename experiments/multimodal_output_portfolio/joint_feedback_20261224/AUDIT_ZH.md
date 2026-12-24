@@ -89,3 +89,10 @@
 - [输出组合方法](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/32e2ae5e27f389ec9d1d569f3cc8bd6e648e5d07/research/ndu_completion_20261219/entropic_physical_budget_theory_20261222/NDU_ENTROPIC_PORTFOLIO_METHOD_ZH.md)以给定联合物理核、有限信息史、指数效用与期望物理预算求策略的初始混合。[有限参考](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/32e2ae5e27f389ec9d1d569f3cc8bd6e648e5d07/research/ndu_completion_20261219/entropic_physical_budget_reference_20261222/v1/actual_v1/RESULT.json)实际记录 14 例，passed 为真，未运行数值指数或对数，general_NDU_proved 为假。本次停止问题继续允许根部混合，并让三元观众关联未知，求相对矩比值，逐条路径仍须满足实际支出上限。
 - 同分支的[仿射字缓冲](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/32e2ae5e27f389ec9d1d569f3cc8bd6e648e5d07/research/ndu_completion_20261219/affine_buffer_words_20261222/v1/revision_03/actual_v1/README_ZH.md)在 f1 七项达到预期，f3 地址范围验证超时。新一版源码审阅不能替代整套实机验证。
 - [双极性边界](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/fd9ae25e10d6f1117fd59c0b8391e7aa36ef83e8/tools/hcsn/hx_strip_20261224/ROLL_CHANNEL.md)把相反驱动送入两套队列再差分。4,096 帧保持后直接写入的 64 次幂路由为 1,064/1,812 字节，原始输入 1,038/1,812。直接写入与局部迭代的演员等权差异区间分别为 [0.353,2.976] 和 [−1.020,2.359] 个百分点，两者都未穿过前端做反向传播。固定的三个重发核心源保持相同。此结果值得在端到端组合生成中独立检验。七类 Cell 对照的 68d5180b 未变。
+
+## 第五次增量核对
+
+主干仍为 c85ff8b8，分支数 5,905。检查 613c01df 的独立解包时发现旧时钟模块的摘要失配。三个新的评价或训练脚本使用了旧名。提交 41b8f920 恢复原件并为新研究单独命名，重新生成八份记录。与修复前比较，除耗时和程序摘要外，数值和控制决定全部相同。再取回 3fc0e90e，主干差异为该研究目录的 755 个新增文件，空白和格式差异检查通过。从该提交解包并编译全部 Python 源，75 个公开入口和 9 个另需依赖的检查全部通过。
+
+- [输出完成控制的 Brownian 变换](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a5321bd1ba5990401d3c47d8d63735fd385a084a/research/ndu_completion_20261219/entropic_physical_budget_theory_20261222/general_BSDE/v2/GENERAL_BSDE_LINEARIZATION_ZH.md)明确要求共同固定的单调函数。其线性化的策略聚合还需匹配根随机选择的信息流。本目录随时间改变系数的风险使用不同的条件变换，已单独推导幂递推，不能直接套用这个线性结论。
+- [RAVDESS 计划](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/13faf9c0360f6dc06e2909e49e65c27ab9ee7705/tools/hcsn/hx_strip_20261224/ROLL_RAV_PLAN.md)用 24 名外部演员的语音视听配对检索，限 6 种表演。这里的[外测](RAV_TRANSFER.md)采用全部 8 种语音表演，独立从原始发布核对分包，做有序字符及连续物理预测。二者不能合并计为同一指标。

@@ -586,3 +586,24 @@ python3 viewer_clock_fit.py
 python3 viewer_clock_eval.py
 python3 verify_clock_game.py
 ~~~
+
+## 27　双侧神经元和直接交付训练
+
+接第 21 节已备好的私有训练缓存、PyTorch 环境和核验过的 DEBIT。第 25、26 节的源码用于定价。公开检查为 test_bilateral 和 verify_bilateral，前者还要能导入第 20 节所固定的物理表与 PyTorch。训练采用六路进程，所有进程完成后再冻结。缓存按权重、源和任务一起校验。
+
+~~~
+python3 test_bilateral.py
+pids=()
+for w in 0 1 2 3 4 5; do
+    python3 bilateral_fit.py --worker "$w" 6 > "$AV_CACHE/bilateral-$w.log" 2>&1 &
+    pids+=("$!")
+done
+for pid in "${pids[@]}"; do wait "$pid" || exit 1; done
+python3 bilateral_fit.py
+python3 bilateral_live.py "$DEBIT" cal
+python3 bilateral_stop.py
+python3 bilateral_live.py "$DEBIT" outer
+python3 bilateral_eval.py
+python3 bilateral_execute.py "$DEBIT"
+python3 verify_bilateral.py
+~~~
