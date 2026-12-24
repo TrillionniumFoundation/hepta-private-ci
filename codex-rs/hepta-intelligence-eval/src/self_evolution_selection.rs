@@ -118,6 +118,17 @@ pub struct VerifiedSelfEvolutionSelectionV1 {
 }
 
 impl VerifiedSelfEvolutionSelectionV1 {
+    /// Minimum original selector/evaluation bound, preserving evidence units.
+    /// Callers still need the original live trust and actual-clock revalidation.
+    #[must_use]
+    pub fn validity_deadline(&self) -> u64 {
+        self.evaluation_actors
+            .iter()
+            .fold(self.selector.validity_deadline(), |deadline, actor| {
+                deadline.min(actor.validity_deadline())
+            })
+    }
+
     pub(crate) fn check_observer(
         &self,
         observer: &VerifiedLearningEvidenceV1,
