@@ -1,0 +1,146 @@
+{
+  "schema": "hepta.e96.mixed96.finite-plan.v1",
+  "source_only": true,
+  "cases": [
+    {
+      "index": 1,
+      "name": "exact_axis",
+      "fixture": "zero",
+      "expected": "formed verified qualified; exactly one changed new word"
+    },
+    {
+      "index": 2,
+      "name": "off_support_negative_zero",
+      "fixture": "zero",
+      "expected": "formed verified qualified; untouched coordinate31 remains -0"
+    },
+    {
+      "index": 3,
+      "name": "exact_target_zero",
+      "fixture": "zero",
+      "expected": "formed verified qualified; active exact rational zero rounds +0"
+    },
+    {
+      "index": 4,
+      "name": "even_halfway",
+      "fixture": "zero",
+      "expected": "formed verified unqualified; tie-even loses new displacement"
+    },
+    {
+      "index": 5,
+      "name": "odd_halfway",
+      "fixture": "zero",
+      "expected": "formed verified unqualified; one inward correction returns original"
+    },
+    {
+      "index": 6,
+      "name": "nullspace_not_preserved_by_rounding",
+      "fixture": "quality_cancellation",
+      "expected": "formed verified unqualified; ideal Bz=0 but actual quality half margin fails"
+    },
+    {
+      "index": 7,
+      "name": "negative_underflow_zero",
+      "fixture": "underflow",
+      "expected": "formed verified qualified; negative tiny target rounds -0"
+    },
+    {
+      "index": 8,
+      "name": "largest_finite_word",
+      "fixture": "zero",
+      "expected": "formed verified unqualified; finite word unchanged"
+    },
+    {
+      "index": 9,
+      "name": "eighth_scale",
+      "fixture": "zero",
+      "expected": "formed verified qualified at k7"
+    },
+    {
+      "index": 10,
+      "name": "wrong_role_SHA",
+      "fixture": "zero",
+      "expected": "form rejects same_STEP600_new_bias_words"
+    },
+    {
+      "index": 11,
+      "name": "noncanonical_input_word",
+      "fixture": "zero",
+      "expected": "form rejects canonical_finite_binary64"
+    },
+    {
+      "index": 12,
+      "name": "wrong_checked_gamma",
+      "fixture": "zero",
+      "expected": "form rejects same_positive_sparse_root_gamma"
+    },
+    {
+      "index": 13,
+      "name": "changed_old_word",
+      "fixture": "zero",
+      "expected": "form rejects preserved_old_actual_word_steps"
+    },
+    {
+      "index": 14,
+      "name": "wrong_RN_word",
+      "fixture": "zero",
+      "expected": "verify rejects saved_RN_even_neighbor"
+    },
+    {
+      "index": 15,
+      "name": "forged_extra_inward_word",
+      "fixture": "zero",
+      "expected": "verify rejects one_inward_step_only"
+    },
+    {
+      "index": 16,
+      "name": "bool_int_substitution",
+      "fixture": "zero",
+      "expected": "verify rejects complete_saved_mixed_slot_exact_types"
+    },
+    {
+      "index": 17,
+      "name": "off_support_zero_sign_tamper",
+      "fixture": "zero",
+      "expected": "verify rejects zero_coordinate_copies_all_original_bits"
+    },
+    {
+      "index": 18,
+      "name": "stored_actual_step_tamper",
+      "fixture": "zero",
+      "expected": "verify rejects complete_saved_mixed_slot_exact_types"
+    },
+    {
+      "index": 19,
+      "name": "derived_bit_cap",
+      "fixture": null,
+      "expected": "one direct Book check rejects 32769 bits, keeping recorded maximum"
+    },
+    {
+      "index": 20,
+      "name": "raw_row_bit_cap",
+      "fixture": "zero",
+      "expected": "form rejects bounded_positive_denominator for 4097 input bits"
+    }
+  ],
+  "expected_case_count": 20,
+  "formed_verified_cases": 9,
+  "qualified_cases": 5,
+  "formed_unqualified_cases": 4,
+  "expected_form_or_verify_rejections": 10,
+  "expected_direct_bit_rejections": 1,
+  "expected_form_attempts": 14,
+  "expected_form_returns": 9,
+  "expected_verify_attempts": 14,
+  "expected_verify_returns": 9,
+  "explicit_fixed_basis_builders": 3,
+  "independent_sparse_checker_calls": 3,
+  "new_rank_search_or_solver_calls": 0,
+  "strict_proof_and_word_setups": [
+    0,
+    7
+  ],
+  "real_checkpoint_NPZ_or_model_calls": 0,
+  "no_mock_passed_sparse_checker": true,
+  "no_external_provenance_qualification_claimed": true
+}
