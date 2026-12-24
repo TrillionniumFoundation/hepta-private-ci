@@ -35,6 +35,8 @@ pub struct AgentdMemoryContextValuesV1 {
     model_pin: TabularPayloadPinV1,
     predictions: Vec<TabularOperatorPredictionV1>,
     expected_values: Vec<FixedQ32>,
+    observed_unix_ms: u64,
+    deadline_unix_ms: u64,
     ranker: Weak<PinnedCognitiveRanker>,
     value_owner: Weak<PinnedMemoryContextValueOwnerV1>,
 }
@@ -148,12 +150,28 @@ impl AgentdOwnedMemoryCandidatesV1 {
                 predictions.predictions(),
             )
             .map_err(|error| unavailable(&error))?;
+        let clock = codex_hepta_intelligence_eval::SelfEvolutionSelectionClockV1::from_system_time(
+            std::time::SystemTime::now(),
+        )
+        .map_err(|error| unavailable(&error.to_string()))?;
+        let observed_unix_ms = clock.ledger_unix_millis();
+        let deadline_unix_ms = self
+            .source
+            .admission_deadline_for_memory(self)?
+            .min(value_owner.selection_deadline_unix_micros() / 1_000);
+        if observed_unix_ms >= deadline_unix_ms {
+            return Err(unavailable(
+                "the original calibrated value deadline elapsed",
+            ));
+        }
         let observation = AgentdMemoryContextValuesV1 {
             source: self.source.clone(),
             memory: self.response.clone(),
             model_pin: predictions.model_pin().clone(),
             predictions: predictions.predictions().to_vec(),
             expected_values,
+            observed_unix_ms,
+            deadline_unix_ms,
             ranker: Arc::downgrade(&ranker),
             value_owner: Arc::downgrade(value_owner),
         };
@@ -164,6 +182,13 @@ impl AgentdOwnedMemoryCandidatesV1 {
 }
 
 impl AgentdMemoryContextValuesV1 {
+    pub fn observed_unix_ms(&self) -> u64 {
+        self.observed_unix_ms
+    }
+    pub fn deadline_unix_ms(&self) -> u64 {
+        self.deadline_unix_ms
+    }
+
     /// Advisory immutable values in the complete original Memory order. A host
     /// must retain this observation and use require_current_admissions on its plan.
     #[must_use]
@@ -209,6 +234,19 @@ impl AgentdMemoryContextValuesV1 {
             return Err(unavailable("the retained calibrated-value binding changed"));
         }
         owner.revalidate().map_err(|error| unavailable(&error))?;
+        let now = codex_hepta_intelligence_eval::SelfEvolutionSelectionClockV1::from_system_time(
+            std::time::SystemTime::now(),
+        )
+        .map_err(|error| unavailable(&error.to_string()))?
+        .ledger_unix_millis();
+        if now < self.observed_unix_ms
+            || now >= self.deadline_unix_ms
+            || self.deadline_unix_ms > owner.selection_deadline_unix_micros() / 1_000
+        {
+            return Err(unavailable(
+                "the retained calibrated value clock or deadline changed",
+            ));
+        }
         if ranker
             .current_policy_digest(
                 self.source.expected.owner(),
@@ -254,6 +292,8 @@ impl AgentdMemoryContextValuesV1 {
                 || admission.admission.item_id.as_str() != item.memory_id.as_str()
                 || admission.admission.content_digest != Digest32::of_bytes(item.content.as_bytes())
                 || admission.admission.source_digest != source
+                || admission.admission.issued_unix_ms < self.observed_unix_ms
+                || admission.admission.expires_unix_ms > self.deadline_unix_ms
             {
                 return Err(unavailable(
                     "the material plan replaced a retained calibrated value or Memory record",

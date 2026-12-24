@@ -146,6 +146,54 @@ impl AgentdCurrentPromptContextV1 {
 }
 
 impl PromptContextObservation {
+    /// Observe the actual prepared Prompt of this exact signed publication.
+    /// The returned original bound is not a replacement Prompt or a renewal.
+    pub(crate) fn require_memory_policy_source(
+        &self,
+        record: &RunStartRecordV1,
+        publication_digest: Digest32,
+        publication_sequence: u64,
+        publication_chain_digest: Digest32,
+    ) -> Result<(u64, u64), AgentdPromptPipelineError> {
+        let plan =
+            self.source.memory_turn.as_deref().ok_or_else(|| {
+                rejected("canonical policy lacks the original prepared Prompt plan")
+            })?;
+        if &plan.record != record
+            || plan.publication.record_digest != publication_digest
+            || plan.publication.sequence != publication_sequence
+            || plan.publication.chain_digest != publication_chain_digest
+            || self.source.bound.run_id != record.snapshot.run_id
+            || self.compiled().compiled.receipt().objective_digest()
+                != record.snapshot.objective_digest
+        {
+            return Err(rejected(
+                "canonical policy names another original signed run publication",
+            ));
+        }
+        self.revalidate()?;
+        let now = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .ok()
+            .and_then(|value| u64::try_from(value.as_millis()).ok())
+            .ok_or_else(|| rejected("the original Prompt clock is unavailable"))?;
+        let mut deadline = self
+            .deadline_ms
+            .min(record.admission.deadline_unix_micros / 1_000)
+            .min(record.authentication.expires_at_ms);
+        for delivery in &self.compiled().selected_deliveries {
+            if let Some(expires) = delivery.binding.expires_unix_ms {
+                deadline = deadline.min(expires);
+            }
+        }
+        if now >= deadline {
+            return Err(rejected(
+                "the original Prompt or signed run deadline elapsed",
+            ));
+        }
+        Ok((now, deadline))
+    }
+
     /// Match only the historical selected DeveloperInstruction bytes. This
     /// structural check grants no currentness or send authority; callers also
     /// need the original runtime dispatch and the complete physical body proof.

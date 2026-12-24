@@ -145,6 +145,12 @@ impl PinnedMemoryContextValueOwnerV1 {
         Ok(value)
     }
 
+    /// The native loader uses the existing microsecond selection clock. This
+    /// projects its original bound only; it never checks a fabricated future now.
+    pub(crate) fn selection_deadline_unix_micros(&self) -> u64 {
+        self.selection.selection.validity_deadline()
+    }
+
     #[must_use]
     pub fn pin(&self) -> &MemoryContextValueCalibrationPinV1 {
         &self.pin
