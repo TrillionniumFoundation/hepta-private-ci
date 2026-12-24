@@ -40,7 +40,7 @@ class Output:
     delivery: tuple
 
 
-def serve(model, body, projection, embedding, mask, tape, cap=72):
+def serve(model, body, projection, embedding, mask, tape, cap=72, *, head_filter=None):
     request(tape, cap)
     import torch
     import neural_media_codecs as codec
@@ -54,7 +54,13 @@ def serve(model, body, projection, embedding, mask, tape, cap=72):
 
         def emit(m, sign):
             nonlocal heads, latest
-            head = model.head(state, m, sign)
+            # The first refresh is observed by the carry. Never edit its head here.
+            stage = m if sign == 0 else m+4 if state.remaining == 1 else None
+            use = None if head_filter is None or stage is None else head_filter[stage]
+            if use is None:
+                head = model.head(state, m, sign)
+            else:
+                head = use.head(model.readout32(state), m, sign)
             values = head.argmax(-1).tolist() if m == 0 else head.tolist()
             raw = codec.emit(m, values)
             decoded = codec.decode(m, raw)
