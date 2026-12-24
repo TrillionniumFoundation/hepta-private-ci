@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.mem-credit.owner-complete-packer-static-freeze.v1",
+  "status": "FROZEN_STATIC_NOT_EXECUTED",
+  "files": [
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-complete-packer-static-20261224-v1/pack_owner_v1.py",
+      "bytes": 23813,
+      "sha256": "0e735d2b66dd6b02ac27595fe8bd95a25842410276f089e66594167e912f0b97"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-complete-packer-static-20261224-v1/PACK_INPUTS_V1.json",
+      "bytes": 24372,
+      "sha256": "6439b92130d1721b65f52e2fcaa2dc852e88805a607eb124f3870e9b2d3540aa"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-complete-packer-static-20261224-v1/PACK_CONTRACT_V1_ZH.md",
+      "bytes": 5048,
+      "sha256": "4fa2ab78c64094cbd77a66922066f630fdf30b6d7b9c06501cfcd0e019360a01"
+    },
+    {
+      "path": "/home/alex/work/cell-fcf2-mem-credit-owner-complete-packer-static-20261224-v1/EXECUTION_PLAN_V1.json",
+      "bytes": 4431,
+      "sha256": "00ffbb78b6f5c2ef42e63eeaa7509d2ad992cb09a9cf4792d76e84867606dc63"
+    }
+  ],
+  "source_lines": 479,
+  "source_review": "Implementer static self-review; root independent full review pending. No script execution, AST import, package creation or source mutation.",
+  "execution_plan": {
+    "path": "/home/alex/work/cell-fcf2-mem-credit-owner-complete-packer-static-20261224-v1/EXECUTION_PLAN_V1.json",
+    "bytes": 4431,
+    "sha256": "00ffbb78b6f5c2ef42e63eeaa7509d2ad992cb09a9cf4792d76e84867606dc63"
+  },
+  "original_package_plan": {
+    "path": "/home/alex/work/cell-fcf2-mem-credit-owner-evidence-plan-v5-20261224-v1/EVIDENCE_PACKAGE_PLAN_V5.json",
+    "bytes": 10021,
+    "sha256": "2b9b47c8c8dba5e99c2a49ca673254ae1584a065cb1f5e3e086b8f8325c5723e"
+  },
+  "final_source_manifest": {
+    "path": "/home/alex/work/cell-fcf2-mem-credit-owner-observation-v5-20261224-v1/final/SOURCE_SNAPSHOT_MANIFEST_V1.json",
+    "bytes": 62352,
+    "sha256": "2a7916e1aab264bd6189ea218a94e0cebbe15f52a057c5bd6d5b0c70b5aa2e9b"
+  },
+  "format_manual_review": {
+    "path": "/home/alex/work/cell-fcf2-mem-credit-owner-format-review-20261224-v1/PEER_POSTFIX_FINAL_REVIEW_V1.json",
+    "bytes": 56592,
+    "sha256": "856a6587ca5604a3ff2da54f1772e7878bf33619de8756f65c1025cb55ac24dc"
+  },
+  "publication_reported_by_root": {
+    "commit": "daf747f89c32a3937db88c599522ef5842b191f0",
+    "tree": "971caa665985ffe346616a2023078ec9b2b28494",
+    "scope": "Publication metadata supplied by root; packer does not query or mutate Git refs. Original qualification manifests retain 39d15/52a4 identity."
+  },
+  "closure": {
+    "named_original_directories": 16,
+    "explicit_h_jobs": 13,
+    "final_retained_sources": 37,
+    "owner_overlay": 26,
+    "inherited_A": 11,
+    "old_failure_states_preserved": true,
+    "manual_nonunix_not_fmt_only": true,
+    "postfix_to_final_static_only": true
+  },
+  "scope": {
+    "candidate_imports": 0,
+    "Cargo": 0,
+    "new_tests": 0,
+    "native": 0,
+    "Reader": 0,
+    "model": 0,
+    "formal_data_reads": 0,
+    "archive_runs": 0,
+    "ref_changes": 0
+  },
+  "observations": [
+    "One earlier source-create tool call aborted before dispatch; the actual source was then created once through a new metadata call, read back exactly. No pack execution occurred.",
+    "Every planned package assertion uses explicit exceptions; Python optimization is rejected.",
+    "Actual archive size/member counts/part hashes remain unfilled until root-dispatched collection."
+  ]
+}
