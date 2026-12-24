@@ -1,0 +1,11 @@
+{
+  "schema": "hepta.strict-gain.symbolic-peer-scope.v1",
+  "reviewer": "/root/runtime_hia",
+  "scope": "Pure symbolic message; no new file reading, computation, solver or model execution.",
+  "reviewed": [
+    "Homogeneous weak reference LP gives V(tr)=tV(r); F64 points are only bounded through the continuous relaxation.",
+    "PSD B yields concave q and convex superlevel constraints; strict positivity is open and does not guarantee attained optimum.",
+    "Actual gate sufficiency requires lower bounds on the stored root gain interval endpoint, not only the mathematical CE increment."
+  ],
+  "incorporated": "Root line now explicitly bounds J0=actual acceptance interval lower endpoint; if only a true-value lower bound is known, a verified interval-width debt is subtracted first."
+}
