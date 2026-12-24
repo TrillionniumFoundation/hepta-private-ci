@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 
 REVISIONS = {"hepta-private-ci": "c85ff8b89a7111f5deb37e0c42434ab78dac2026",
-             "Trillionnium-Chain": "aef72b06aa01861ec02d393fe71568f18d07f2eb"}
+             "Trillionnium-Chain": "660e56ddb933c9a30740599d86ea932d07dc6f5e"}
 SUFFIXES = ".rs .py .toml .yaml .yml .hepta .hia .md .sh .ts .tsx .c .h .cpp .lean".split()
 SYMBOLS = ("ExternalSessionObservationOwner", "H7TrajectoryEventKind", "HeadLearningContractV1",
            "CellCircuitRoutePolicyV1", "CellHeadV1", "HeadStatisticsV1",
