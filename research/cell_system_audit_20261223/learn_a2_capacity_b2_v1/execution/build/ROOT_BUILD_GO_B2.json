@@ -1,0 +1,46 @@
+{
+  "actual_engineering_limits": {
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 4294967296,
+    "nice": 5,
+    "timeout_seconds": 5400
+  },
+  "build_attempts": 1,
+  "historical_total_active_ns": null,
+  "independent_review": {
+    "sha256": "d2ae10a24537b06408af963aca2772f85c75d65bdbcc760208dfab2c592543b9",
+    "status": "GO_STATIC_WITH_LIMITS"
+  },
+  "native_calls": 0,
+  "no_tests_after_future_final_fix_fmt": true,
+  "official_data_reads": 0,
+  "product_head": "555b6055d7ff17abf1e503821dd95f9839213511",
+  "product_tree": "ca426884ddc476d3f5e091b69c0751b9f1121537",
+  "reader_calls": 0,
+  "root_review": "All four complete runners, exact Rust constant diff, plan, prepared source and actual tool observation reviewed. One build only; no qualification/model permission.",
+  "runner_manifest_sha256": "07b74ecfc565e6d367817468ada0062f66ed80aa330e78f7273b113418612687",
+  "schema": "hepta.research.har.a2-root-build-go.b2",
+  "shared_target_release_confirmed": true,
+  "source_manifest_sha256": "636b7b3f36ac77abe2d48b1f4a29308dc2fdca12fc874599d8e87b68301089f1",
+  "stage": "build",
+  "status": "GO",
+  "target_handoff": {
+    "advisory_lock_observation": {
+      "lock": {
+        "exclusive_nonblocking_available": true,
+        "exists": true,
+        "path": "/home/alex/work/cell-fcf2-canary-target-20261223/debug/.cargo-lock"
+      },
+      "new_cargo_or_model_commands": 0,
+      "observation_only_not_reservation": true,
+      "observed_elapsed_ns": 10155399,
+      "permission_denied_observations": 16,
+      "same_uid_matching_compiler_processes": [],
+      "schema": "hepta.a2.b2.target-observation.v1"
+    },
+    "prior_task_builds_terminal": true,
+    "scope": "known task ownership and available Cargo advisory lock; process inventory is partial, not a reservation"
+  },
+  "tool_observation_sha256": "9cdcaa607ba21d5876e9ce546db76891a2e9493cab4beb4a6224db9259784e0f",
+  "training_updates": 0
+}
