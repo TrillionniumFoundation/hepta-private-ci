@@ -1,6 +1,16 @@
 # Encoder、Hepta Neuron 与 NDU 输出组合：当前状态
 
-用户日期：2026-12-22，America/New_York。本页为 V25 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026，受保护 Final Native V3 为 ca4bf923d0be4ce3679f4a067134b1d0a81513c3。
+用户日期：2026-12-22，America/New_York。本页为 V26 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026，受保护 Final Native V3 为 ca4bf923d0be4ce3679f4a067134b1d0a81513c3。
+
+## V26 增量：实际修正核与当前阻断
+
+条件线段修正核的20个预声明案例已真实H0：18次intersect和2次Work，13次正常返回、7次指定拒绝，24原件339384 B，脚本约0.801秒；完整持久终态与EOF5758/0均已核。[实际证据](e96_reference_projection_20261222/grid_qualification_v1/actual/README_ZH.md)。这验证条件算法，不替代真实余项上界或物理可行性。
+
+F7 R4真实exit1，1SAT/4UNSAT，全部770个终态通过完整Store8检查，但规范guard双射失败，第六查询未开始。[13件完整原件](affine_f7_loop_caller_20261222/revision_04/actual_partial_v1/README_ZH.md)已保存。新的[coverage条件等价引理](affine_f7_loop_caller_20261222/revision_05/OBSERVABLE_LEMMA_ZH.md)保留原优先scalar ITE，在本次同H/AST覆盖证明和全部Store8条件下将原内存违例等价约简为rv!=mv，无需guard双射或互斥。R5代码已独审，metadata01仅更正版本描述；此页更新时尚无R5实际通过结果。
+
+[纯内点后继](e96_reference_projection_20261222/pure_interior_v1/word_source/PROTOCOL_ZH.md)固定alpha=0，原科学域不变，新增3次完整参考检查，最多57API/66结果。19源已审并发表；首次启动却在进入程序前因固定venv路径ENOENT返回127，科学调用为零。[实际失败](e96_reference_projection_20261222/pure_interior_v1/launch_failure_v1/README_ZH.md)保留；运行器终态及EOF0/0已核，该启动失败没有output_complete/output_durable字段，不补造。原venv/NumPy合同不能用更换解释器路径冒充满足。
+
+团队正为纯有理阶段建立单独stdlib入口，复用已验证运行库/IO与原数学核，显式冻结依赖、预算及来源后再运行。旧源码与运行库门保持。模型端点另需完整实际模型运行库；下文已取得的历史H0不表示当前缺失环境可重启。参考到实际余项桥、真实固定epsilon鲁棒可行性、完整四模态和全局最优仍保持原证据边界。
 
 ## 当前结论
 
@@ -112,7 +122,7 @@ r2 assembly H `1a2a9409a70-d253-1f06c` 实际0、完整双EOF410/0：108文件78
 
 参考硬约束的实际字值上界余量仅约6.45e-15、2.99e-15、3.13e-15。三组最终log变换余项约7.49e-18、4.56e-18、1.80e-18。逐行MAC配对量化误差界的均值b̄约5.42e-18、7.03e-18、5.14e-18；在原扰动集合内总误差绝对值至多(1023/512)b̄，精确小于实际MAC违约量。因此配对量化不能单独解释该失败。其余参考映射、AD误差、非线性余项尚未各自分离；下一修正围绕实际约束余量和可行性恢复，而不是把LP参考可行性当作真实端点可行性。
 
-## F7 表示已修复，等价查询仍未完成
+## F7 R3：已保存的表示修复与未完成等价查询
 
 R2实际H `1a2a973f058-d253-1f6b0` 返回1，在内部ITE名if/SMT-LIB ite错配处停止，0parser/0check；三原件14002 B保存于2ebde5f041e279ab5625dcefd78829667e05db80。R3改用固定Z3 declaration kind映射，34枚举与安装常量源完全对应，其余8个Python与R2逐字相同；源及独审分别发表于517b345712944415687080f44d3048153bee2919、e0b1b788c67cb18696aabe71096b899e9e0e9191。
 
