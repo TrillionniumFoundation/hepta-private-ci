@@ -559,3 +559,12 @@ python "$src/roll_objective.py"
 python "$src/check_roll_objective.py"
 )
 ```
+
+### 固定旧面额的解析解
+
+在发布目录及开头的参考 Python 环境即可直接运行。生成数值记录可在独立输出目录调用原脚本加 `--save`。
+
+```bash
+python check_nominal.py
+(cd "$out" && python "$src/check_nominal.py" --save)
+```
