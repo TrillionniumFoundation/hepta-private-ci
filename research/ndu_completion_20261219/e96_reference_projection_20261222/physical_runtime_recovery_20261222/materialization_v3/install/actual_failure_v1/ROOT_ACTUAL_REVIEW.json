@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.ndu.C3-install-actual-failure-root-review.v1",
+  "job_id": "1a2aa2609eb-d253-20c3e",
+  "request_digest": "6e212f5628984ec32596f2269c3b1113468d22d5edd3e402949498c5e7fca070",
+  "closed": {
+    "job_id": "1a2aa2609eb-d253-20c3e",
+    "state": "failed",
+    "exit_code": 1,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "stdout_bytes": 3517,
+    "stderr_bytes": 0,
+    "timed_out": false,
+    "cancelled": false
+  },
+  "source_commit": "7577f91e791b9afa0a56b6be479e644816c4a868",
+  "source_review_commit": "fac844211e07fc6bd62e8cb85c0da640f0262bad",
+  "original_files_full_SHA_MF": 5,
+  "original_bytes": 6325451,
+  "all34_original_source_and_input_pins_joined": true,
+  "pip_return_code": 0,
+  "installed_file_count": 16072,
+  "installed_top_level_distributions": 11,
+  "installed_nested_setuptools_RECORDs": 12,
+  "first_error": {
+    "message": "one_wheel_RECORD",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v3/materialize_runtime.py\", line 307, in main\n    install_wheels(stage,auth,packages,installer,records)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v3/materialize_runtime.py\", line 295, in install_wheels\n    check=records.validate_records(stage,packages,files,base)\n  File \"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v3/recovery_record_check.py\", line 160, in validate_records\n    raise primary\n  File \"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v3/recovery_record_check.py\", line 115, in validate_records\n    need(len(records)==1,\"one_wheel_RECORD\")\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-source-282018167c22-v1/materialization_review_v3/recovery_install_io.py\", line 19, in need\n    raise ValueError(name)\nValueError: one_wheel_RECORD\n",
+    "type": "ValueError"
+  },
+  "cleanup_errors": [],
+  "mutation_guard": {
+    "blocked_events": [
+      {
+        "event": "socket.bind",
+        "message": "offline_no_network_or_child_process",
+        "type": "PermissionError"
+      },
+      {
+        "event": "subprocess.Popen",
+        "message": "offline_no_network_or_child_process",
+        "type": "PermissionError"
+      }
+    ],
+    "write_events": 17547
+  },
+  "installer_platform_configuration": {
+    "include_lsb": false,
+    "include_oslevel": false,
+    "include_uname": false,
+    "module_file": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/archives_resume_v1/complete_v1/pip-25.1.1-py3-none-any.whl/pip/_vendor/distro/distro.py",
+    "scope": "This installer process only; original filesystem metadata remains available; no command or audit permission added.",
+    "wheel_source_bytes_unchanged": true
+  },
+  "actual_stdout_final": {
+    "final_owned_bytes": 1274601493,
+    "final_owned_entries": 17349,
+    "final_registered_IO": {
+      "cleanup_errors": [],
+      "opens": 16172,
+      "read_calls": 33215,
+      "reserved_bytes": 1349805861,
+      "returned_bytes": 1349773789
+    },
+    "output": "/home/qian-qi/.cache/ndu-e96-physical-runtime-recovery-282018167c22-v1/install_v3",
+    "passed": false,
+    "stage": "install",
+    "wall_seconds": 14.372302432078868
+  },
+  "failure_scope": "Actual pip succeeded; complete post-install validation failed because the checker treated nested vendor dist-info/RECORD paths as top-level wheel records. The original exception omitted the current wheel name. Setuptools attribution additionally uses full installed payload paths.",
+  "no_RECORD_CHECK_produced": true,
+  "no_runtime_qualification_completed": true,
+  "no_replay_or_reinstallation": true,
+  "next_stage": "New verification-only source may inspect current original installed payload and preserved C3 inventory. It must not turn this H1 into H0.",
+  "raw_JSON_large_integer_text_preserved": true,
+  "transport": "BASE64_TRANSPORT.json gives exact five original files and every lossless byte part"
+}
