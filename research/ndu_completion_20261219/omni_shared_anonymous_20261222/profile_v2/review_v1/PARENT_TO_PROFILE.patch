@@ -1,0 +1,188 @@
+--- parent/EXECUTION_PROTOCOL_ZH.md
++++ new/EXECUTION_PROTOCOL_ZH.md
+@@ -36,3 +36,10 @@
+ stage/source与unit fixture输出分离；只有root正式publication/receipt两槽可填入已准备byte-builder请求。payload先发布回读，再由root提交新独立科学job；不得重发已失败17a00658或未知H1508a。
+ 完整来源核验/B wire/compiler与观察全部计入同一原3600s；绝对时限120/180/360/480/1200/2880/3400/3470/3490/3540/3580/3600及CPU/GPU/文件/日志上限不变。任一来源、实际 backend、ABI/权重/输出或清理失败仍失败。
+ fixture和源码审阅不能证明新运行成功；原 actual_requests/actual_backbone_forwards=null、weights/pre-ready实测零与新的实际计数分别保留。
++
++## Shared anonymous V2：当前源码计数与执行范围
++
++本节覆盖历史source/member数和工作根：22 source+freeze+30 inputs+真实receipt共54角色，46 capsule+8原固定URL。
++shared_anonymous.py正式进入full_common.SOURCES与trusted source；loaded_closure仅接入已审窄规则，helper V2按同fd有界循环读到EOF。原worker/launch/Owner/30inputs及全部期限和resource cap不变。
++当前provider工作根ndu_full_checkpoint_text_shared_anon_v2；a719原failed、321原件、正常release和本地V1资格失败均保留，不重放或覆盖。
++36cases/62checks资格须由实际H/source/RESULT共同证实；本地通过不等同provider映射或模型通过。完整profile的独立receipt和真实生命周期仍由根核实。
+--- parent/full_common.py
++++ new/full_common.py
+@@ -13,7 +13,7 @@
+            "BASE_RUNTIME.json", "WHEELS.json", "INPUT_BINDINGS.json",
+            "torch_wire.py", "torch_overlay.py", "TORCH_WIRE.json", "TORCH_OVERLAY_PROTOCOL_ZH.md",
+            "official_wheels.py", "loaded_closure.py", "native_abi.py", "NATIVE_CLOSURE_PROTOCOL_ZH.md",
+-           "dependency_preflight.py")
++           "dependency_preflight.py", "shared_anonymous.py")
+ FILE_LIMIT, LOG_LIMIT = 134217728, 8388608
+ PYTHON_SHA = "dc9c6efba6e3583b8a2570140928b5278d8d39858dfcfe3792ca39daba7e045f"
+ 
+--- parent/loaded_closure.py
++++ new/loaded_closure.py
+@@ -15,6 +15,7 @@
+ import zipfile
+ from official_wheels import JIEBA_SOURCE_KIND, normalized, parse_record, require, top_level_dist_info
+ from torch_overlay import identity, snapshot, write_new
++from shared_anonymous import Reference, SENTINEL, observe_many, parse as parse_mapping
+ 
+ TORCH_ENTRY_IDENTITY = {"bytes": 130530, "sha256":
+     "bd4a10ff16357ed78f45aaf4b46ce5b771fdc0e8549402206e324d0eb792c672"}
+@@ -124,6 +125,7 @@
+         self.observation_bytes = 0
+         self.module_snapshots, self.module_rejections, self.diagnostic_errors = [], [], []
+         self.maps_snapshots, self.maps_rejections = [], []
++        self.shared_anonymous_observations = []
+         self.diagnostic_reserved_bytes = 0
+         self.native_versions = native_versions
+         self.expected_base = {normalized(k): v for k, v in expected_base.items()}
+@@ -526,6 +528,40 @@
+             self.diagnostic_errors.append({"label": context["label"], "stage": "maps_rejection",
+                 "failure_type": type(logging_error).__name__, "message": str(logging_error)})
+ 
++    def _observe_shared_anonymous(self, label, rows):
++        record = {"label": label, "passed": False, "reference": None,
++                  "probe_closed": None, "regions": [], "failure": None}
++        self.shared_anonymous_observations.append(record)
++        reference, first_error = None, None
++        try:
++            with Reference(self.deadline) as reference:
++                record["reference"] = reference.record
++                self._write_diagnostic(label + ".shared_reference.maps.raw", reference.raw)
++                regions, checked_raw = observe_many(rows, reference.record, self.deadline)
++                self._write_diagnostic(label + ".shared_checked.maps.raw", checked_raw)
++                record["regions"] = regions
++            require(reference.closed, "shared_anon_reference_closed")
++            record["passed"] = True
++        except BaseException as error:
++            first_error = error
++            record["failure"] = {"type": type(error).__name__, "rule": str(error),
++                                 "mapping_row": getattr(error, "mapping_row", None)}
++        finally:
++            record["probe_closed"] = reference.closed if reference is not None else None
++            try:
++                raw = (json.dumps(record, sort_keys=True, allow_nan=False,
++                                  separators=(",", ":")) + "\n").encode()
++                self._write_diagnostic(label + ".shared_anonymous.json", raw)
++            except BaseException as logging_error:
++                self.diagnostic_errors.append({"label": label, "stage": "shared_anonymous",
++                    "failure_type": type(logging_error).__name__, "message": str(logging_error)})
++                if first_error is None:
++                    first_error = logging_error
++                else:
++                    first_error.add_note("shared_anon_diagnostic_failed: " + repr(logging_error))
++        if first_error is not None:
++            raise first_error
++
+     def _observe_maps(self, label, fetch):
+         context = {"label": label, "stage": "maps_snapshot", "module_loop_completed": True,
+                    "line_number": None, "line_text": None, "parsed_fields": None,
+@@ -534,7 +570,7 @@
+             raw = self._snapshot_maps(label)
+             context["stage"] = "maps_decode"
+             text = raw.decode("utf-8")
+-            mapped, first_lines = {}, {}
++            mapped, first_lines, shared_rows, shared_origins = {}, {}, [], {}
+             for number, line in enumerate(text.splitlines(), 1):
+                 parts = line.split(maxsplit=5)
+                 context.update(stage="maps_parse", line_number=number, line_text=line,
+@@ -542,9 +578,25 @@
+                 if len(parts) != 6 or not parts[5].startswith("/"):
+                     continue
+                 context["original_filename"] = parts[5]
++                if parts[5] == SENTINEL:
++                    parsed = parse_mapping(line)
++                    shared_origins[(parsed["start"], parsed["end"])] = (number, line, list(parts))
++                    shared_rows.append(parsed)
++                    continue
+                 require(not parts[5].endswith(" (deleted)"), "no_deleted_loaded_native_file")
+                 first_lines.setdefault(parts[5], (number, line, list(parts)))
+                 mapped.setdefault(parts[5], []).append(parts[:5])
++            if shared_rows:
++                context.update(stage="shared_anonymous_data", line_number=None, line_text=None,
++                               parsed_fields=None, original_filename=SENTINEL, resolved_path=None)
++                try:
++                    self._observe_shared_anonymous(label, shared_rows)
++                except BaseException as error:
++                    bad = getattr(error, "mapping_row", None)
++                    if bad is not None and (bad["start"], bad["end"]) in shared_origins:
++                        number, line, parts = shared_origins[(bad["start"], bad["end"])]
++                        context.update(line_number=number, line_text=line, parsed_fields=parts)
++                    raise
+             context.update(stage="maps_count", line_number=None, line_text=None,
+                            parsed_fields=None, original_filename=None, mapped_files=len(mapped))
+             require(len(mapped) <= 1024, "native_mapping_count_bound")
+@@ -569,10 +621,11 @@
+                 "module_rejections": list(self.module_rejections),
+                 "maps_snapshots": list(self.maps_snapshots),
+                 "maps_rejections": list(self.maps_rejections),
++                "shared_anonymous_observations": list(self.shared_anonymous_observations),
+                 "io_or_budget_errors": list(self.diagnostic_errors),
+                 "diagnostic_reserved_bytes": self.diagnostic_reserved_bytes,
+                 "observation_and_diagnostic_reserved_bytes": self.observation_bytes,
+-                "scope": "observation only; no new allowed path or ownership rule"}
++                "scope": "sampled code provenance plus controlled shared-anonymous data metadata; no memory sandbox"}
+ 
+     def observe(self, label, fetch):
+         module_objects = dict(sys.modules)
+@@ -603,6 +656,7 @@
+                "checked_files": dict(self.checked), "official_distributions": self.distributions,
+                "provider_system_trust_boundary": self.provider_system,
+                "provider_device_observations": device_rows,
++               "shared_anonymous_data_observations": list(self.shared_anonymous_observations),
+                "wire_bytes": self.wheels.wire_bytes, "http_requests": len(self.wheels.requests)}
+         raw = (json.dumps(row, sort_keys=True, separators=(",", ":")) + "\n").encode()
+         require(len(raw) <= 8 << 20 and self.observation_bytes + len(raw) <= 32 << 20,
+--- parent/build_payload.py
++++ new/build_payload.py
+@@ -45,7 +45,7 @@
+             fetch[name] = {**row, "url": (audio_url if "/audio/" in name else main_url) + Path(name).name}
+         else:
+             bodies[name] = raw
+-    assert len(expected) == 53 and len(fetch) == 8 and len(bodies) == 45
++    assert len(expected) == 54 and len(fetch) == 8 and len(bodies) == 46
+     assert sum(map(len, bodies.values())) <= 2097152
+     packed_io = io.BytesIO()
+     with tarfile.open(fileobj=packed_io, mode="w:xz") as bundle:
+@@ -78,7 +78,7 @@
+     result = {"schema": "hepta.omni.fulltext.normal-runner-byte-build.v1", "passed": True,
+               "payload": ident(data), "capsule": ident(packed), "template": ident(template),
+               "source_freeze_sha256": args.freeze_sha256, "publication_receipt": ident(receipt),
+-              "source_publication": args.publication, "all_members_reverified": 45,
++              "source_publication": args.publication, "all_members_reverified": 46,
+               "public_asset_count": 8, "public_asset_bytes": sum(r["bytes"] for r in fetch.values()),
+               "candidate_imports": 0, "network_calls": 0, "model_calls": 0}
+     with (args.output / "BUILD_RESULT.json").open("x") as handle:
+--- parent/bootstrap_template.py
++++ new/bootstrap_template.py
+@@ -101,7 +101,7 @@
+             need(not path.is_symlink() and (path.is_file() or path.is_dir()), "ordinary_input_tree")
+             if path.is_file():
+                 files[str(path.relative_to(root))] = ident(path)
+-    need(files == SPEC["files"] and len(files) == 53, "complete_53_byte_inputs")
++    need(files == SPEC["files"] and len(files) == 54, "complete_54_byte_inputs")
+     return files
+ 
+ 
+@@ -109,7 +109,7 @@
+     started = time.monotonic()
+     os.umask(0o077)
+     cwd, code = Path.cwd().resolve(), 1
+-    root = cwd / "ndu_full_checkpoint_text_maps_diagnostics_v1"
++    root = cwd / "ndu_full_checkpoint_text_shared_anon_v2"
+     bootstrap, summary, archive = [cwd / n for n in ARTIFACTS]
+     need(not root.exists() and not any(p.exists() for p in (bootstrap, summary, archive)),
+          "fresh_owned_full_checkpoint_request")
+@@ -142,7 +142,7 @@
+                 need(len(raw) == member.size and hashlib.sha256(raw).hexdigest() == row["sha256"], "capsule_member_identity")
+                 write(root / member.name, raw)
+                 seen.add(member.name)
+-        need(seen == expected and len(seen) == 45 and len(SPEC["fetch"]) == 8, "fixed_capsule_and_public_assets")
++        need(seen == expected and len(seen) == 46 and len(SPEC["fetch"]) == 8, "fixed_capsule_and_public_assets")
+         for name, row in sorted(SPEC["fetch"].items()):
+             attempt = {"name": name, "started": True, "completed": False}
+             result["public_asset_requests"].append(attempt)
