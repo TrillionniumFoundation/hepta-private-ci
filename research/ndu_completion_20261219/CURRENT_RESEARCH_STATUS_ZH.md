@@ -1,16 +1,24 @@
 # Encoder、Hepta Neuron 与 NDU 输出组合：当前状态
 
-用户日期：2026-12-22，America/New_York。本页为 V26 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026，受保护 Final Native V3 为 ca4bf923d0be4ce3679f4a067134b1d0a81513c3。
+用户日期：2026-12-22，America/New_York。本页为 V27 当前入口；历史版本、原失败、反例和实际记录保持。研究分支 research/ndu-completion-control-20261219-ec2b，PR #8660 仍 open、未合并。最近直接核对的 main 为 c85ff8b89a7111f5deb37e0c42434ab78dac2026，受保护 Final Native V3 为 ca4bf923d0be4ce3679f4a067134b1d0a81513c3。
 
-## V26 增量：实际修正核与当前阻断
+## V27 增量：实际 F7/F8、完整纯内点字值与两个保留的阻断
 
-条件线段修正核的20个预声明案例已真实H0：18次intersect和2次Work，13次正常返回、7次指定拒绝，24原件339384 B，脚本约0.801秒；完整持久终态与EOF5758/0均已核。[实际证据](e96_reference_projection_20261222/grid_qualification_v1/actual/README_ZH.md)。这验证条件算法，不替代真实余项上界或物理可行性。
+F7 R5 metadata01 已实际 H0：16/16 案例，11 次检查为 5 SAT、6 UNSAT、0 UNKNOWN，完整/持久/终态与双 EOF286/0 均核实。25 件原件 2,462,355 B 全部完整读取、SHA/清单/查询结果关联一致；770 个 Store8 终态及同次 coverage 等价约简已真实通过。[F7 完整结果](affine_f7_loop_caller_20261222/revision_05_metadata_01/actual_v1/README_ZH.md)，提交 4be2b5f05808af912109ee906c1e5dcc657efe50。原 R1–R4 的表示失败、UNKNOWN 和 guard 双射失败保持。
 
-F7 R4真实exit1，1SAT/4UNSAT，全部770个终态通过完整Store8检查，但规范guard双射失败，第六查询未开始。[13件完整原件](affine_f7_loop_caller_20261222/revision_04/actual_partial_v1/README_ZH.md)已保存。新的[coverage条件等价引理](affine_f7_loop_caller_20261222/revision_05/OBSERVABLE_LEMMA_ZH.md)保留原优先scalar ITE，在本次同H/AST覆盖证明和全部Store8条件下将原内存违例等价约简为rv!=mv，无需guard双射或互斥。R5代码已独审，metadata01仅更正版本描述；此页更新时尚无R5实际通过结果。
+F8 R5 metadata01 也已实际 H0：18/18 案例，10 次检查为 6 SAT、4 UNSAT、0 UNKNOWN，双 EOF285/0。23 件原件 854,820 B、48 项实际来源和完整 F7 前件逐项核对，原查询与单独结果全部保留；使用已完成前件，没有重跑 callee solver。[F8 完整结果](affine_f8_caller_20261222/revision_05_metadata_01/actual_v1/README_ZH.md)，提交 34a0ef527acd3c250f84a7a306e30deea51b9ec4。两层仍为固定 Python Core/x86 模型与明确 caller/loader/callee 前提下的证明。
 
-[纯内点后继](e96_reference_projection_20261222/pure_interior_v1/word_source/PROTOCOL_ZH.md)固定alpha=0，原科学域不变，新增3次完整参考检查，最多57API/66结果。19源已审并发表；首次启动却在进入程序前因固定venv路径ENOENT返回127，科学调用为零。[实际失败](e96_reference_projection_20261222/pure_interior_v1/launch_failure_v1/README_ZH.md)保留；运行器终态及EOF0/0已核，该启动失败没有output_complete/output_durable字段，不补造。原venv/NumPy合同不能用更换解释器路径冒充满足。
+alpha=0 纯内点的独立 stdlib 阶段已实际 H0，双 EOF2615/0；三份完整参考见证、24 次字值形成和24次独立复核均完成，共57 API。全部66件15,976,958 B 已完整读取、逐件核SHA/清单，并以7个互不重复成员的ZIP发表。Root另核24组完整96维实际位移、49,152组保存约束区间及全部精确 p/4：36,864 hard上端严格负、12,288 root下端严格正，24实际无穷范数均为2^(-4-k)。这批是参考层验证，尚无新实际模型端点。[完整原件、独审与额外精确检查](e96_reference_projection_20261222/pure_interior_v1/stdlib_word_execution_v1/actual_v1/README_ZH.md)，提交 0d5c595db30fe56c47ff292777046b4fe6baed00。
 
-团队正为纯有理阶段建立单独stdlib入口，复用已验证运行库/IO与原数学核，显式冻结依赖、预算及来源后再运行。旧源码与运行库门保持。模型端点另需完整实际模型运行库；下文已取得的历史H0不表示当前缺失环境可重启。参考到实际余项桥、真实固定epsilon鲁棒可行性、完整四模态和全局最优仍保持原证据边界。
+该次57 API实际登记50,188,083次标量尝试与返回；另579次lineage运算单列，总50,188,662。实际143业务源与158运行库身份首末相等；控制侧件仅核精确元数据。脚本到stdout前79.377秒，0新模型、AD或LP。旧venv ENOENT/127启动失败保留，新stdlib身份没有冒充旧模型运行库。
+
+物理模型运行库恢复已取得九项固定官方PyPI元数据和精确锁文件，阶段A实际H0，12件298,929 B完整发表。阶段B在第四段下载触发原540秒work deadline，实际exit1且完整/持久/终态、双EOF1985/0已核；不是H超时，也没有安装任何包。前三个8 MiB段已核固定SHA，第四段已保存3,735,552 B；132,710,400 B部分Torch文件的完整SHA与版本另核。失败、精确费用及部分文件身份[完整保存](physical_runtime_recovery_20261222/acquisition_v1/actual_failed_v1/README_ZH.md)，提交8509583364368455e4767bd60521b7fd757f03af。下一阶段按原范围逐段有界续传并核原SHA，完整wheel与新隔离epoch通过前不派发物理模型。
+
+buffer f1/f3 V1已完成源码独审与真实派发，但实际exit1：首个caller查询SAT，f1第二个memory bounds查询在原60秒门内返回UNKNOWN(timeout)，其余16次计划检查未运行。7件36,303 B及两个查询/独立结果全部完整发表，[实际失败](affine_buffer_words_20261222/v1/actual_failed_v1/README_ZH.md)，提交c928e4a11aaa5dfcc0d723a920b33d4e2f9e0a8c。R2在审同一非回绕前提下的精确区间包含等价，仅替换f1第二目标的表示，其余13个主要目标、4个负控制及60/20秒门保持；尚无R2实际结果。
+
+端点接线独审确定两处待修：准入核须绑定新stdlib实际身份；外层prerequisites须分开旧word12资格与新66件/57 API实际来源。原p/4、96字、五门、首过停止与失败分类保持，新的物理runtime epoch仍须贯穿metadata、prelaunch、child、parent。固定epsilon鲁棒可行性、完整四模态、全局最优及同预算训练优势继续保留为未闭合目标。
+
+条件线段修正核此前20/20预声明案例已真实H0：18次intersect、2次Work，13次正常返回和7次指定拒绝；24原件339,384 B保持。[实际证据](e96_reference_projection_20261222/grid_qualification_v1/actual/README_ZH.md)。它验证条件算法，实际余项与可行性需相应端点证据。
 
 ## 当前结论
 
@@ -28,7 +36,7 @@ encoder 初始化联合生成状态、由固定 NDU 评价完整任务轨迹、�
 | 逐输入 MAC | 三组实际端点及全部512行已诊断；配对量化残差的鲁棒上界远小于实际违约量 | 修复保存归一化成本项与参考约束之间的偏差 |
 | 完整顶点 LP | 数值v2、真实三seed与24/24 F64槽均通过各自有限门；后续真实端点已完成 | 参考线性可行性尚不能保证实际鲁棒硬约束 |
 | HIA 第一仿射层 | 28 项实际检查通过，包含真实 128→32 输出与 7 个拒绝控制；全部 245 原件 ZIP 已发表 | 非线性、后层和完整模型 |
-| HIA 源码与局部机器证明 | 三叶子18/15、三窗口18/19、完整f10 10/10、完整f12 14/9、完整f13 17/10（资格/SMT）均实际通过，完整原件发表 | f7 R3已通过表示和覆盖性，6查询中第6返回UNKNOWN(timeout)；f8及其他函数、三缓冲区和全affine refinement |
+| HIA 源码与局部机器证明 | 三叶子18/15、三窗口18/19、完整f10 10/10、f12 14/9、f13 17/10、f7 16/11、f8 18/10（案例/检查）均实际通过，完整原件发表 | buffer V1在f1 bounds返回UNKNOWN；其R2、f0及其余函数、全affine refinement继续 |
 | CUDA 来源修订 | 108 个离线资格案例、498 检查通过；完整三源码及冻结清单已发表，203001 字节载荷实际构建并完整回读 | 真实云端目录准入及完整模型任务 |
 | 云状态 | existing T4选择与typed停止回执已核；正常新kernel共享功能合同已审 | Colab AUTH_KEYRING_LOCKED；Kaggle原能力查询key冲突且正常保留任务列表未返回身份；未知状态保持 |
 
@@ -128,7 +136,7 @@ R2实际H `1a2a973f058-d253-1f6b0` 返回1，在内部ITE名if/SMT-LIB ite错配
 
 R3 H `1a2a98a0be8-d253-1f8c4` 实际1，完整终态/双EOF285/0，60.515秒。6次parser/AST往返/实际solver断言相等全部成功；coverage查询399346 B并UNSAT。第6项return/abort/可观察内存等价查询703677 B，耗53.994秒后返回UNKNOWN(timeout)，触发原60秒证明门。真实6check=1SAT/4UNSAT/1UNKNOWN；第7项和后续14case未运行。
 
-15原件1393058 B全部完整回读，6对query/result与F7_PROOF同；完整ZIP及Root审阅发表于96721582360ef6fdbb5e00c4c7cb70e6aaebc9c5。[完整R3未完成结果](affine_f7_loop_caller_20261222/revision_03/actual_partial_v1/README_ZH.md)。后继研究等价路径配对和结构化义务分解，原域/义务/预算保持；F8 R3虽已准备显式依赖来源，仍缺F7完整实际前件，尚未执行。
+15原件1393058 B全部完整回读，6对query/result与F7_PROOF同；完整ZIP及Root审阅发表于96721582360ef6fdbb5e00c4c7cb70e6aaebc9c5。[完整R3未完成结果](affine_f7_loop_caller_20261222/revision_03/actual_partial_v1/README_ZH.md)。这是R3当时的未完成状态；后继F7/F8 R5已取得上文完整实际结果。原R3未知查询保持，原域、义务和预算未因后继通过而回改。
 
 ## 可直接检查的交付
 
