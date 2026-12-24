@@ -1,0 +1,66 @@
+{
+  "schema": "ndu.general_bsde.linearization.independent_read_scope.v1",
+  "source_only": true,
+  "source_files": [
+    {
+      "path": "/home/qian-qi/.cache/ndu-general-ndu-bsde-linearization-282018167c22-v1/review_v1/GENERAL_BSDE_LINEARIZATION_ZH.md",
+      "bytes": 18746,
+      "sha256": "740879b37726f9f7b5622a1f48216d892dbc251f07c5e013efc0f20874e571f1",
+      "lines": 345,
+      "first_version": "66306:39648997:18746:1798152582996498134:1798152582999351205",
+      "last_version": "66306:39648997:18746:1798152582996498134:1798152582999351205",
+      "full_text_equal": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-general-ndu-bsde-linearization-282018167c22-v1/review_v1/REVIEW_SCOPE.json",
+      "bytes": 3500,
+      "sha256": "78a91c54b10275cd05c27155a4fa9f2a1a53f183a28b6bd819244f805aea1ed9",
+      "lines": 66,
+      "first_version": "66306:39648998:3500:1798152584513320359:1798152584517354791",
+      "last_version": "66306:39648998:3500:1798152584513320359:1798152584517354791",
+      "full_text_equal": true
+    },
+    {
+      "path": "/home/qian-qi/.cache/ndu-general-ndu-bsde-linearization-282018167c22-v1/review_v1/MANIFEST.json",
+      "bytes": 432,
+      "sha256": "879e9a6c742f677a9a7e8bdc8e400671c31589fccf0f1a95ecf8bfbea825ca29",
+      "lines": 17,
+      "first_version": "66306:39648999:432:1798152586152358652:1798152586155358659",
+      "last_version": "66306:39648999:432:1798152586152358652:1798152586155358659",
+      "full_text_equal": true
+    }
+  ],
+  "source_file_count": 3,
+  "source_payload_bytes_one_pass": 22678,
+  "source_full_read_passes": 2,
+  "source_full_read_payload_bytes": 45356,
+  "finding": {
+    "id": "F1",
+    "scope": "Equation (11), nontrivial initial sigma algebra",
+    "status": "confirmed_symbolic_counterexample",
+    "affects_core_Ito_identity": false,
+    "requires_local_revision": true,
+    "old_sources_modified": false,
+    "proposed_exact_fix": "U_0 = E_P[exp(-eta*(G+integral_0^T r_s ds)) | F_0]",
+    "unconditional_form_only": "Trivial F_0 or explicitly fixed initial information",
+    "root_before_and_after_reveal_not_identified": true
+  },
+  "peer_initial_scope": "Earlier message-only sign feedback did not cover the complete document; this is the subsequent three-file full review.",
+  "actions": {
+    "symbolic_math": true,
+    "full_text_and_identity_processing": true,
+    "create_only_report": true,
+    "Python_import": 0,
+    "AST": 0,
+    "H_process": 0,
+    "models": 0,
+    "AD": 0,
+    "LP": 0,
+    "BSDE_or_numeric_integrals": 0,
+    "SMT": 0,
+    "downloads": 0,
+    "installs": 0,
+    "Git": 0
+  },
+  "prior_references_not_reread_in_this_review": true
+}
