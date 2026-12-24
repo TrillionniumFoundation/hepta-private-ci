@@ -254,8 +254,13 @@ class _Session:
                     x = np.array((*self._prefix.before(kind), 1), dtype=np.int64)
                     if total[x[0], 64, 64] > 0:
                         weights = stream.heads(total)["after_" + kind]
-                        label = ACTIONS[self._domain][int(np.argmax(np.asarray(weights) @ x))]
-                        self._last = Suggestion(label, item["seq"], version)
+                        # Match the native unique-maximum contract. An ambiguous prefix
+                        # is still an observation; it authorizes no shadow suggestion.
+                        scores = np.asarray(weights,dtype=np.int64) @ x
+                        winners = np.flatnonzero(scores == scores.max())
+                        if winners.size == 1:
+                            label = ACTIONS[self._domain][int(winners[0])]
+                            self._last = Suggestion(label, item["seq"], version)
                 return self._last
         except BaseException:
             self.cancel()

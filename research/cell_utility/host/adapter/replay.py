@@ -111,8 +111,9 @@ def domain_run(path, archive, domain, weights, panel, original):
                     for label, row in zip(labels, project(domain, teacher, ep), strict=True):
                         w = weights["after_tool" if row.x[0] else "after_user"]
                         v = ACTIONS[domain].index(label)
-                        require(v == int(np.argmax(np.asarray(w) @ np.asarray((*row.x, 1)))),
-                                "projected decision")
+                        scores = np.asarray(w) @ np.asarray((*row.x, 1))
+                        require(np.count_nonzero(scores == scores.max()) == 1
+                                and v == int(np.argmax(scores)), "projected decision")
                         predictions[k].append(v)
             if train:
                 require(np.array_equal(h._store._read()[2], stream.recompute(domain, rows)),

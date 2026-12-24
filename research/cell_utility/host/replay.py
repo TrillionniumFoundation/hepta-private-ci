@@ -97,7 +97,9 @@ def check_domain(path, archive, domain, weights, panel):
             require(outcome == "observed", "unexpected shadow write")
             for label, row in zip(labels, project(domain, "o4", episode), strict=True):
                 weights_q24 = weights["after_tool" if row.x[0] else "after_user"]
-                expected = int(np.argmax(np.array(weights_q24) @ np.array((*row.x, 1))))
+                scores = np.array(weights_q24) @ np.array((*row.x, 1))
+                require(np.count_nonzero(scores == scores.max()) == 1, "ambiguous historical action")
+                expected = int(np.argmax(scores))
                 actual = ACTIONS[domain].index(label)
                 require(expected == actual, "shadow label differs from projected frozen head")
                 predicted[task].append(actual)
