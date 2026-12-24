@@ -62,7 +62,7 @@ class Fold:
         return Fold(**data)
 
 
-def project(table,query,weight,chunk=2048):
+def project(table,query,weight,chunk=2048,*,statistics=True):
     require(np.all(query[1:]>query[:-1]) and len(query)>0 and len(weight)==len(query)
             and np.all(weight>0),"transitions")
     h,first,inv = np.unique(query>>9,return_index=True,return_inverse=True)
@@ -78,22 +78,24 @@ def project(table,query,weight,chunk=2048):
         label = query[s]&511
         base[s] = b[ii,label]
         diff[s] = d[ii,label]
+        features.append(x)
+        if not statistics:
+            continue
         # Only these two position-weighted sums depend on which byte was emitted.
         yd = np.bincount(ii,weights=weight[s]*diff[s])
         yb = np.bincount(ii,weights=weight[s]*base[s])
         length = n[j:j+chunk]
-        features.append(x)
         scale.append(length*dd)
         target.append(yd-length*bd)
         offset.append(length*(1+bb)-2*yb)
-    return Fold(*(np.concatenate(k) for k in (features,scale,target,offset)),inv,weight,base,diff)
+    return Fold(*(np.concatenate(k) if k else np.empty(0) for k in (features,scale,target,offset)),inv,weight,base,diff)
 
 
-def train(owners):
+def train(owners,*,statistics=True):
     bank = None
     for j,held in enumerate(owners):
         others = owners[:j]+owners[j+1:]
-        part = project(counts_by_order(merge(others)),*held)
+        part = project(counts_by_order(merge(others)),*held,statistics=statistics)
         bank = part if bank is None else bank.append(part)
     require(np.isfinite(bank.x).all() and np.all(bank.scale>=0) and
             bank.weight.sum()==9885096,"bank totals")
