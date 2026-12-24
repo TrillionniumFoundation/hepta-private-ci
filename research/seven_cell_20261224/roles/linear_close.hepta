@@ -1,0 +1,30 @@
+hia-asm.v1 hepta.hia.program.v8 linear_close
+exports(linear_close)
+fn linear_close(acc:u64,scale:u64) -> (u64) effects(trap) entry(entry)
+block entry(acc:u64,scale:u64)
+  cap:u64 = const() {"value":72057594037927936}
+  q24:u64 = const() {"value":16777216}
+  sensor:u64 = const() {"value":5592384}
+  a:bool = compare.le(acc,cap)
+  b:bool = compare.eq(scale,q24)
+  c:bool = compare.eq(scale,sensor)
+  bc:bool = bool.or(b,c)
+  ok:bool = bool.and(a,bc)
+  branch ok compute(acc,scale) reject()
+block compute(old:u64,den:u64)
+  middle:u64 = const() {"value":36028797018963968}
+  two:u64 = const() {"value":2}
+  unit:u64 = const() {"value":4194304}
+  positive:bool = compare.ge(old,middle)
+  top:u64 = select(positive,old,middle)
+  delta:u64 = int.sub.checked(top,middle)
+  half:u64 = int.div.checked(den,two)
+  add:u64 = int.add.checked(delta,half)
+  score:u64 = int.div.checked(add,den)
+  normal:bool = compare.le(score,unit)
+  out:u64 = select(normal,score,unit)
+  ret(out)
+block reject()
+  error:u64 = const() {"value":576460752303423489}
+  ret(error)
+end

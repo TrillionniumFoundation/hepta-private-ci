@@ -46,9 +46,18 @@ struct Model {
     theta: [i64; 25],
 }
 
+#[derive(Clone, Copy, Default, Deserialize)]
+enum Dataset {
+    #[default]
+    Site864,
+    Energy374,
+}
+
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Request {
+    #[serde(default)]
+    dataset: Dataset,
     samples: Vec<Sample>,
     models: Vec<Model>,
     separate: bool,
@@ -63,7 +72,7 @@ fn hex(d: Digest32) -> String {
     d.as_array().iter().map(|b| format!("{b:02x}")).collect()
 }
 
-fn profile() -> FrozenProjectionProfileV4 {
+fn profile(dataset: Dataset) -> FrozenProjectionProfileV4 {
     let mut weights = vec![0_i64; 72];
     for i in 0..6 {
         weights[i * 6 + i] = Q;
@@ -77,14 +86,21 @@ fn profile() -> FrozenProjectionProfileV4 {
         bias_q24: vec![0; 12],
         modality: FeatureModalityV3::Multimodal,
         tokenizer_digest: digest(b"no-tokenizer"),
-        normalizer_digest: digest(b"site864-temp24by8-co2-700by700-firstdiff100-clip349524"),
+        normalizer_digest: match dataset {
+            Dataset::Site864 => digest(b"site864-temp24by8-co2-700by700-firstdiff100-clip349524"),
+            Dataset::Energy374 => digest(b"energy374-three-T20by10-H50by50-clip349524"),
+        },
         quantization_digest: digest(b"q24-nearest-even"),
-        preprocessing_digest: digest(b"site864-four-temp-co2-causal-delta"),
+        preprocessing_digest: match dataset {
+            Dataset::Site864 => digest(b"site864-four-temp-co2-causal-delta"),
+            Dataset::Energy374 => digest(b"energy374-interleaved-temperature-humidity"),
+        },
         adapter_digest: digest(b"causal-distance-index-160000"),
     }
 }
 
 fn source(
+    dataset: Dataset,
     sample: &Sample,
     p: &FrozenProjectionProfileV4,
     encoder: Digest32,
@@ -101,7 +117,10 @@ fn source(
     let identity = FeatureSequenceIdentityV3 {
         base: SharedFeatureIdentityV2 {
             principal_id: StableId::new("principal:site-lab")?,
-            scope_id: StableId::new("scope:site864")?,
+            scope_id: StableId::new(match dataset {
+                Dataset::Site864 => "scope:site864",
+                Dataset::Energy374 => "scope:energy374",
+            })?,
             purpose_id: StableId::new("purpose:passive-forecast")?,
             generation: Generation::new(1)?,
             authority_epoch: 1,
@@ -258,7 +277,7 @@ fn main() -> Result<()> {
     {
         return Err("window bounds or order".into());
     }
-    let p = profile();
+    let p = profile(req.dataset);
     let mut stem = FrozenQ24ProjectionStemV4::new(p.clone())?;
     let encoder = stem.digest();
     let heads = req
@@ -271,7 +290,7 @@ fn main() -> Result<()> {
     let mut forwards = 0_u64;
     let mut attempts = 0;
     for sample in &req.samples {
-        let input = source(sample, &p, encoder)?;
+        let input = source(req.dataset, sample, &p, encoder)?;
         let expected = expected_content(&input)?;
         if req.trials && records.is_empty() {
             let other = head(&req.models[0], &p, digest(b"different-encoder"))?;
