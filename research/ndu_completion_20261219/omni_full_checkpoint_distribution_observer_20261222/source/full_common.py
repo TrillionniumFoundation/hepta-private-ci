@@ -13,7 +13,7 @@ SOURCES = ("full_common.py", "import_policy.py", "worker.py", "launch.py", "chec
            "BASE_RUNTIME.json", "WHEELS.json", "INPUT_BINDINGS.json",
            "torch_wire.py", "torch_overlay.py", "TORCH_WIRE.json", "TORCH_OVERLAY_PROTOCOL_ZH.md",
            "official_wheels.py", "loaded_closure.py", "native_abi.py", "NATIVE_CLOSURE_PROTOCOL_ZH.md",
-           "dependency_preflight.py")
+           "dependency_preflight.py", "shared_anonymous.py")
 FILE_LIMIT, LOG_LIMIT = 134217728, 8388608
 PYTHON_SHA = "dc9c6efba6e3583b8a2570140928b5278d8d39858dfcfe3792ca39daba7e045f"
 

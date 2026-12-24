@@ -36,3 +36,10 @@ byte-only build_payload.py 与科学 launch.py 保持父字节。它们消费完
 stage/source与unit fixture输出分离；只有root正式publication/receipt两槽可填入已准备byte-builder请求。payload先发布回读，再由root提交新独立科学job；不得重发已失败17a00658或未知H1508a。
 完整来源核验/B wire/compiler与观察全部计入同一原3600s；绝对时限120/180/360/480/1200/2880/3400/3470/3490/3540/3580/3600及CPU/GPU/文件/日志上限不变。任一来源、实际 backend、ABI/权重/输出或清理失败仍失败。
 fixture和源码审阅不能证明新运行成功；原 actual_requests/actual_backbone_forwards=null、weights/pre-ready实测零与新的实际计数分别保留。
+
+## Shared anonymous V2：当前源码计数与执行范围
+
+本节覆盖历史source/member数和工作根：22 source+freeze+30 inputs+真实receipt共54角色，46 capsule+8原固定URL。
+shared_anonymous.py正式进入full_common.SOURCES与trusted source；loaded_closure仅接入已审窄规则，helper V2按同fd有界循环读到EOF。原worker/launch/Owner/30inputs及全部期限和resource cap不变。
+当前provider工作根ndu_full_checkpoint_text_shared_anon_v2；a719原failed、321原件、正常release和本地V1资格失败均保留，不重放或覆盖。
+36cases/62checks资格须由实际H/source/RESULT共同证实；本地通过不等同provider映射或模型通过。完整profile的独立receipt和真实生命周期仍由根核实。
