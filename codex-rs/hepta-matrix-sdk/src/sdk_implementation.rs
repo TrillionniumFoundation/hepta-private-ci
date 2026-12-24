@@ -172,6 +172,7 @@ impl MatrixSdkClient {
         let client = Client::builder()
             .homeserver_url(config.binding.homeserver.as_str())
             .sqlite_store_with_cache_path(paths.state(), paths.cache(), store_passphrase)
+            .with_event_cache(/*enable*/ true)
             .handle_refresh_tokens()
             .build()
             .await
@@ -320,11 +321,13 @@ impl MatrixSdkClient {
         result
     }
 
+    // SDK 0.20 initializes an enabled cache before ClientBuilder::build returns.
+    // A missing cache must still reject readiness; there is no subscribe call.
     fn enable_event_cache(&self) -> Result<(), MatrixSdkError> {
-        self.client
-            .event_cache()
-            .subscribe()
-            .map_err(|_| MatrixSdkError::Initialization)
+        if self.client.event_cache().is_none() {
+            return Err(MatrixSdkError::Initialization);
+        }
+        Ok(())
     }
 
     fn verify_authenticated_identity(&self) -> Result<(), MatrixSdkError> {
