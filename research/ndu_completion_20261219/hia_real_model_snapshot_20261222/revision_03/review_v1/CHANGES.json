@@ -1,0 +1,52 @@
+{
+  "schema": "ndu.hia.real-model-copy-revision.v3",
+  "parent_root": "/home/qian-qi/.cache/ndu-hia-real-model-snapshot-source-282018167c22-v1/revision_02",
+  "root": "/home/qian-qi/.cache/ndu-hia-real-model-snapshot-source-282018167c22-v1/revision_03",
+  "parent_source_manifest": {
+    "bytes": 5330,
+    "sha256": "78acacf230fae3bff7df111c84a0d081fcb66fa883b2f12d328b15b06e963842"
+  },
+  "parent_status": "blocked source only; actual AST0 does not satisfy missing final-count contract",
+  "functional_change": "After RESULT and OUTPUT_MANIFEST are written, scan the full actual output inventory; enforce final_count <= 2048 and final_bytes <= 67108864; print actual final_count before final return-deadline check.",
+  "changed_files": [
+    "source_v1/fresh_admission.py",
+    "source_v1/snapshot_inputs.py",
+    "source_v1/snapshot_worker.py",
+    "source_v1/run_model_copy.py"
+  ],
+  "unchanged_files": [
+    "source_v1/checkpoint_snapshot.py",
+    "source_v1/model_snapshot_owner.py",
+    "source_v1/isolated_lease_backend.py",
+    "source_v1/fresh_evidence.py",
+    "MODEL_INPUTS.json",
+    "RETAINED_CONTEXT.json"
+  ],
+  "naming_only": [
+    "fresh admission request prefix and isolated slot v3",
+    "stage/commit/restore keys v3",
+    "three fixed ROOT literals revision_03",
+    "binding and normal request key/cwd/entry identities"
+  ],
+  "independent_r2_review": "repository_audit_v3 completed full 13-file review and six owner dependencies; only final output-count blocker reported.",
+  "preserved_limits": {
+    "files": 2048,
+    "output_bytes": 67108864,
+    "transaction_seconds": 1330,
+    "context_wall_ms": 1700000,
+    "worker_seconds": 1700,
+    "owned_child_seconds": 1710,
+    "outer_seconds": 1750,
+    "H_seconds": 1800,
+    "memory_bytes": 1073741824,
+    "cpu_quota_percent": 200
+  },
+  "source_only": {
+    "candidate_imports": 0,
+    "HIA": 0,
+    "Native": 0,
+    "model": 0,
+    "tests": 0
+  },
+  "ast": "separate authorized eight-module parse result will be retained"
+}
