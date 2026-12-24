@@ -1,6 +1,6 @@
-# Encoder、联合生成过程与全局 NDU：当前研究状态 V7
+# Encoder、联合生成过程与全局 NDU：历史研究状态 V7
 
-本页第11节和[总审计](OUTPUT_PORTFOLIO_AUDIT_ZH.md)第二十节记录当前V7截面；第2—10节的历史协议、原失败和负项保持。新结果以[V7实际控制记录](V7_CONTROL_OBSERVATIONS.json)与对应完整原件为准。
+当前进度入口为[CURRENT_RESEARCH_STATUS_ZH.md](CURRENT_RESEARCH_STATUS_ZH.md)。本页保存 V7 截面；以下各节的协议、原失败和负项保持，V7 数字只适用于其原范围。V7 原件见[V7实际控制记录](V7_CONTROL_OBSERVATIONS.json)。
 
 ## 1. 当前判断：建模与有限控制成立，严格成本候选尚未通过
 

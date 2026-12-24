@@ -1,10 +1,11 @@
 # Completion-aware NDU control
 
 The current consolidated report is
-[CURRENT_RESEARCH_STATUS_20261220_ZH.md](CURRENT_RESEARCH_STATUS_20261220_ZH.md).
-It covers the merged resource-control and adaptive-generation work, actual
-Qwen results, recursive utility, HIA evidence, the new CPU tokenizer/autograd
-checks, and remaining training and product integration work.
+[CURRENT_RESEARCH_STATUS_ZH.md](CURRENT_RESEARCH_STATUS_ZH.md).
+It links the actual 96-dimensional robust failures, full-vertex LP work,
+complete HIA affine originals and source proofs, CUDA qualification, and
+remaining full-model, dynamic-control and cloud-access blockers.
+The dated 20261220 status file is the preserved V7 historical snapshot.
 
 The earlier [RESULTS_ZH.md](RESULTS_ZH.md) and the observations below retain
 their historical snapshots. They are not the current project's full status.
