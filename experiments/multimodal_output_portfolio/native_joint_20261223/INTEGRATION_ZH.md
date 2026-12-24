@@ -62,6 +62,13 @@ MP1 要求完整五项表，owner 判定不合格的动作必须使用协议零�
 
 `WorkControlV1::checkpoint(completed)` 检查调用者给出的累计量，不自动累计每次独立估值的消耗。对四个动作分别传同一个 control，并不能自动覆盖整张表的总量。需要整轮预检或显式累计，并共享同一 deadline/cancellation。
 
+后续提交 `868c650335f0adfbe83f6b260da9f18fc5ed4557` 已增加
+`evaluate_joint_action_table_controlled_v1`：同一 model/state/target 下的
+1..=64 个唯一动作先预检 `3 × Σatoms`，然后完整求值，任一失败整体返回错误。
+它关闭了完整候选表和整轮结构预算的原语缺口。预测 clone、provenance、hash
+不包含在该结构计数内，跨表预算不自动累积，真实 MP1 owner 仍需上述状态、动作、
+Emit 来源和执行确认接线。
+
 MAC、结构 work unit 和 latency 是三种不同量。当前 owner 无完整 latency reserve；所有候选估值、传输、实际 refinement、decoder、取消前已耗时间，都需要单独计时。一个人工填入 Q 的常数罚项不能建立真实耗时约束。
 
 controller 的 `1e-12` 比较容差也不是数值误差界。目前原生估值明确不提供 numerical/population error bound，因此接线后只可声明按该浮点规则选动作。

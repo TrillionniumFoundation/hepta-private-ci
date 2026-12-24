@@ -145,6 +145,23 @@ target identity, invalid/missing values, numerical rejection and work limits.
 The theoretical assumptions and error propagation are documented in
 `../../experiments/multimodal_output_portfolio/native_joint_20261223/THEORY_ZH.md`.
 
+## Complete joint candidate tables
+
+`evaluate_joint_action_table_controlled_v1` evaluates a complete ordered set of
+1..=64 unique actions against one immutable model, state, and frozen target.
+It checks the aggregate `3 * sum(atom_count)` structural budget before numerical
+evaluation and shares cancellation/deadline checks throughout. Unsupported
+actions, missing continuations, numerical errors, or a control failure reject
+the whole table. No partial table, selected action, or owner mutation is returned.
+The ordered estimate digests bind the table identity; authority stays `DENY_ALL`.
+
+The structural counter excludes prediction clones, provenance work, and hashing.
+It is not a MAC count, CPU-time bound, latency reservation, or a cumulative
+budget across table calls. MP1 state/action mapping and owner admission remain
+separate integrations. `src/joint_action_table_tests.rs` covers complete-table
+equivalence, aggregate budget rejection, input bounds, unsupported actions,
+missing continuations, cancellation, and order-sensitive identity.
+
 ## Authenticated qualification admission
 
 The V1 applicability and regularity functions are deterministic structural validators. They do not authenticate the caller merely because an evaluator ID or credential digest is non-zero. Qualification uses `validate_applicability_with_signed_evidence_v2` and `admit_operator_regularity_with_signed_evidence_v2`, which reuse the ledger-owned `LearningEvidenceVerifierV1`. The host supplies immutable trust state; both generator and evaluator sign the exact structural digest; principal/credential identity and controller separation are checked. The signature proves who attested exact bytes, not that the mathematical or empirical conclusion is scientifically correct.
