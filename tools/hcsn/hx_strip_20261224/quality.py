@@ -23,7 +23,7 @@ ARMS = ["hx", "attention", "lif", "write", "frozen", "hybrid", "lda", "tanh"]
 SEEDS = [11, 37, 83, 127, 211]
 
 
-def sensors():
+def sensors(*, raw_frames=False):
     raw = Path(os.environ["HAR"]).read_bytes()
     key = hashlib.sha256(raw).hexdigest()
     if key != "2045e435c955214b38145fb5fa00776c72814f01b203fec405152dac7d5bfeb0":
@@ -42,7 +42,10 @@ def sensors():
             for axis in "xyz"
         ]
         data = np.stack(channels, -1)
-        x = np.concatenate((data.mean(2), np.log(data.std(2) + 1e-5)), -1)
+        if raw_frames:
+            x = data.reshape(len(data), 128, 6)
+        else:
+            x = np.concatenate((data.mean(2), np.log(data.std(2) + 1e-5)), -1)
         return torch.tensor(x, dtype=torch.float32), torch.tensor(y), person
 
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
@@ -81,7 +84,9 @@ def lda(net, x, labels, classes):
     cov = u.T @ u / len(u) + 0.02 * torch.eye(u.shape[1], dtype=u.dtype)
     w = torch.linalg.solve(cov, centers.T)
     net.head.weight.copy_((w / std[:, None]).T)
-    net.head.bias.copy_((labels.bincount() / len(labels)).double().log() - 0.5 * (w.T * centers).sum(1))
+    net.head.bias.copy_(
+        (labels.bincount() / len(labels)).double().log() - 0.5 * (w.T * centers).sum(1)
+    )
 
 
 def trial(task, seed):

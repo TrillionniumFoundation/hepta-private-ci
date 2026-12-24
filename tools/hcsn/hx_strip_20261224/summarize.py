@@ -1,5 +1,6 @@
 """Audit retained identities and derive all headline panels without fitting."""
 
+import hashlib
 import json
 from itertools import product
 from pathlib import Path
@@ -104,6 +105,61 @@ def sequence(source):
     print("Paired raw / incremental", median(t["raw_cpu"] / t["update_cpu"] for t in edits))
 
 
+def sensor_results(stop):
+    panels = rows("sensors", None, [""])
+    print("Raw 128 frames | arm, window mean, SD, person mean")
+    for (_, seed), r in panels.items():
+        require(r["source"] == stop["har", seed]["source"] and len(r["arms"]) == 15)
+    for arm in next(iter(panels.values()))["arms"]:
+        data = [r["arms"][arm] for r in panels.values()]
+        for v in data:
+            people = v["by_subject"]
+            require(len(people) == 9 and sum(n for _, n in people) == 2947)
+            require(
+                sum(hr for hr, _ in people) == v["correct"]
+                and all(0 <= hr <= n for hr, n in people)
+            )
+            require(v["d"] == (12 if arm == "raw" else 48))
+        acc = [100 * v["correct"] / 2947 for v in data]
+        per_subject = mean(100 * hr / n for v in data for hr, n in v["by_subject"])
+        print(arm, *(round(q, 3) for q in (mean(acc), stdev(acc), per_subject)))
+
+
+def consistency():
+    base, related = read("inventory"), read("branch_sources")
+    for key in ("tip_manifest_sha256", "head_tree_pairs_sha256"):
+        require(base.get(key) == related.get(key))
+    require("head_tree_pairs_sha256" in base)
+    snapshot = (HERE / "heads.txt").read_bytes()
+    require(
+        hashlib.sha256(snapshot).hexdigest()
+        == "de72bab9b0f6de2b4f86967b51a1a5d8439185c54741743fee4d3329671fd30d"
+    )
+    require(
+        len(snapshot.splitlines()) == base["heads"]
+        and len(set(snapshot.splitlines())) == base["tip_commits"]
+    )
+    op, g = read("operator"), read("gradients")
+    require(op["new_slope"] > 0 > op["book_slope"] and 0 < op["weight"] < op["cap"])
+    require(max(op["max_a7_error"], op["max_loss_error"]) < 1e-10 and op["rejected"] == 4)
+    require(g["inverse_residual"] < 1e-12 and g["inverse_derivative_bounds"][1] < 0)
+    require(
+        max(g["max_errors"].values()) < 2e-7
+        and g["unreachable_rejected"]
+        and g["contact_and_chunk_and_causality"]
+    )
+    require(read("pair")["objects"][0] == op["native"]["object_sha256"])
+    for name in ("mm", "factor"):
+        path = read(name)["objective"]
+        require(all(t <= s + 1e-6 for s, t in zip(path, path[1:])))
+    for key in ("tiny", "novel"):
+        values = read(key)
+        require(values["mm128"]["increases"] == 0)
+        for mode in ("mm128", "adam128", "adam512"):
+            require(values[mode]["max_logit"] < 1e-7)
+            require(abs(values[mode]["test_bpc"] - values[mode]["algebraic_bpc"]) < 1e-9)
+
+
 def results():
     names = ["pen", "digits", "speech"]
     fixed = rows("classification", "task", names)
@@ -111,9 +167,7 @@ def results():
     edit = rows("adaptation", "fold", range(6))
     stats = rows("retention", "fold", range(6))
     lm = rows("characters", None, [""])
-    require(
-        read("inventory")["tip_manifest_sha256"] == read("branch_sources")["tip_manifest_sha256"]
-    )
+    consistency()
     print("Fixed budget | arm | parameters | accuracy % +/- seed SD | median wall s")
     for task in names:
         group = [fixed[task, s] for s in SEEDS]
@@ -234,6 +288,7 @@ def results():
     )
     signals(fixed, names)
     sequence(fixed["speech", SEEDS[0]]["source"])
+    sensor_results(stop)
 
 
 if __name__ == "__main__":
