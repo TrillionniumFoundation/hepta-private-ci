@@ -1,6 +1,6 @@
 # 从智能体轨迹到可撤回的本机能力
 
-2026-12-24 · [两仓审计范围](AUDIT.md) · [前一轮](ROUND2.md) · [Chain 实验索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/105ce566a05cfc556ab3c2467d8394bcdf7dae0c/qualification/trajectory-useful-learning/RESEARCH_ROUND3.md)
+2026-12-24 · [两仓审计范围](AUDIT.md) · [前一轮](ROUND2.md) · [Chain 实验索引](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/2455e9a1c7628d28622b481e9ec4adfd78e5b662/qualification/trajectory-useful-learning/RESEARCH_ROUND3.md)
 
 **推荐把授权的本机影子预测作为可试用边界。** 直接解适合固定表示上的统计更新。能力跨宿主迁移、回路在新用户上的净收益、独立贡献和结算仍分别需要验收。目前没有真实付费采用事件，没有通过真实用户的跨组织训练，也没有训练出跨任务生成式基础模型。
 
@@ -40,3 +40,11 @@ $$
 - **有用功。** [448 组反事实](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/105ce566a05cfc556ab3c2467d8394bcdf7dae0c/qualification/trajectory-useful-learning/public_group.md)说明主体清单影响贡献份额。固定主体可以防止同一授权下的分片重复计入，仍需独立确认主体、受益方、净效用和真实成本。历史测量维持 Aborted 或 NoUpdate，不产生奖励或共识权重。
 
 各试验是独立的研究组件。表中结果没有合并成跨宿主、跨设备、跨链的一次实地运行。来源授权、稳定标识、撤回时序、独立评测、真实采用及外部成本凭据缺一时，不应把本机模型更新换算成可支付工作量。
+
+## 后续核对
+
+- [服务与操作](transfer_domain/methods/README.md)将二选一扩到 30 种完整操作和回复。预定组合模型为 74.19%，7,666 个真实调用只正确建议 2,902 个。[原生分头](transfer_domain/methods/native/README.md)用两个共享编码的 Cell 覆盖 30 个候选。全部 24,363 个位置复现原决策，计算一致无法消除教师模仿错误。
+- [核读出](gradient_free/hidden_kernel/README.md)与[压缩通信](gradient_free/hidden_packed/README.md)在固定表示上改进了新意图迁移。十任务初始校准后，96 线性加 144 核坐标、12 位因子，两种顺序的 12 个状态全通过从头 BP 减三点门槛。两种顺序的四批新增和整批撤回耗时中位为 424 和 627 ms，回放 BP 为 4,404 和 3,552 ms。建模选择和首次校准另计。输入已在当地时为 1.394 MB，含输入传输为 6.109 MB。表示变化或初始字典撤回需要重做检验。
+- [独立方向](neuro_joint/peers/gossip/transfer/directions/README.md)、[不均分配](neuro_joint/peers/gossip/transfer/robust/README.md)、[稀少验证](neuro_joint/peers/gossip/transfer/scarce/README.md)与[汇总量对照](neuro_joint/peers/gossip/transfer/statistics/README.md)区分网络拓扑收益与本机可用样本。不同领域的小端可能偏好相反的部署方式。
+- [贡献预算](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/01697753ff98467bc61b18a8f68ffcdec15d623c/qualification/trajectory-useful-learning/public_budget.md)以 8,192 个分域评分复核了 16,777,216 种组合。24 个模拟主体中，零售 12 人的最差域贡献在单头下都非零，128 条独立路径漏掉所有关键组合的概率仍有 70.41%。不能把抽样零值直接解释为无贡献。
+- [跨仓复算](recheck/README.md)检查本地研究目录和选定的 Chain 研究材料。[第五版清单](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/04c4ab81c7ec1bb4a5ecb215e0fb2c4a94fd322d/qualification/trajectory-useful-learning/public_inputs_v5.md)累计排除 23,431 项，含已经使用的开发目录与对话。活动结算未开放。
