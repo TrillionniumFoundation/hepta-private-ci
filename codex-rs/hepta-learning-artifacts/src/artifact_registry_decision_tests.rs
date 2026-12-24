@@ -251,6 +251,14 @@ fn state_change_reason_missing_self_revoked_and_same_priorities() {
         ArtifactEvent::Quarantine(change),
         ArtifactRegistryError::RevokedArtifactCannotTransition("candidate".to_owned()),
     );
+
+    let revoked = registry.snapshot();
+    assert_eq!(
+        ArtifactRegistry::from_snapshot(revoked.clone())
+            .expect("exact revoked snapshot replay")
+            .snapshot(),
+        revoked
+    );
 }
 
 #[test]
