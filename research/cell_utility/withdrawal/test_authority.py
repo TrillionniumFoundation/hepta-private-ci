@@ -1,11 +1,13 @@
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
-from dataclasses import replace
+from dataclasses import asdict, replace
 from pathlib import Path
 import sqlite3
 import tempfile
 from threading import Barrier
 import unittest
+
+from prefix import root
 
 from .authority import Answer, Host, MAX_NS, Plan, Refused, Service
 
@@ -33,23 +35,32 @@ class AdmissionTests(unittest.TestCase):
         return Service(self.db, self.plan, expected=self.view.issuer, clock=lambda: self.now)
 
     def test_current_commit_replay_staleness_and_inheritance(self):
-        self.assertEqual(self.service.commit(3, 1, self.view), self.view.answer)
+        self.assertEqual(self.service.commit(3, 1, self.view), self.plan.table[0][0])
         withdrawn = self.service.update(self.view, "claude")
         with self.assertRaises(Refused):
             self.service.update(self.view, "advance")
         current = self.service.update(withdrawn, "advance")
-        self.assertEqual((current.generation, current.answer.heads), (1, "gpt"))
+        expected = self.plan.table[1][2]
+        self.assertEqual((current.generation, current.commitment), (1, root(asdict(expected))))
         with closing(self.reopen()) as svc:
             self.assertEqual(svc.view(), current)
             for nonce, stale in ((1, current), (2, self.view), (2, withdrawn),
-                                 (2, replace(current, answer=self.view.answer))):
+                                 (2, replace(current, commitment=self.view.commitment))):
                 with self.assertRaises(Refused):
                     svc.commit(3, nonce, stale)
             empty = svc.update(current, "gpt")
             with self.assertRaises(Refused):
                 svc.commit(3, 2, empty)
             with self.assertRaises(Refused):
-                svc.issue(3, 5, empty)
+                svc.issue(3, 5, empty, self.host.session)
+
+    def test_no_answer_in_view_and_lease_output_checked(self):
+        self.assertFalse(hasattr(self.view, "answer"))
+        lease = self.service.issue(3, 10, self.view, self.host.session)
+        with self.assertRaisesRegex(Refused, "invalid lease"):
+            self.host.install(replace(lease, answer=self.plan.table[1][2]))
+        with self.assertRaisesRegex(Refused, "no lease"):
+            self.host.use(1)
 
     def test_competing_connections_commit_once(self):
         gate = Barrier(4)
@@ -72,7 +83,7 @@ class AdmissionTests(unittest.TestCase):
         with self.assertRaises(sqlite3.IntegrityError):
             self.service.commit(3, 1, self.view)
         with closing(self.reopen()) as other:
-            self.assertEqual(other.commit(3, 1, self.view), self.view.answer)
+            self.assertEqual(other.commit(3, 1, self.view), self.plan.table[0][0])
 
     def test_authority_loss_never_creates_fresh_state(self):
         with self.assertRaises(sqlite3.OperationalError):
@@ -85,15 +96,15 @@ class AdmissionTests(unittest.TestCase):
             Service(self.db, replace(self.plan, probe="other"), expected=self.view.issuer)
 
     def test_lease_boundary_and_wrong_node(self):
-        lease = self.service.issue(3, 10, self.view)
+        lease = self.service.issue(3, 10, self.view, self.host.session)
         for invalid in (0, -1, True, MAX_NS + 1):
             with self.assertRaises(Refused):
-                self.service.issue(3, invalid, self.view)
+                self.service.issue(3, invalid, self.view, self.host.session)
         with self.assertRaises(Refused):
             self.host.install(replace(lease, node=4))
         self.host.install(lease)
         self.now = 109
-        self.assertEqual(self.host.use(1), (self.view.answer, self.now))
+        self.assertEqual(self.host.use(1), (self.plan.table[0][0], self.now))
         with self.assertRaisesRegex(Refused, "replay"):
             self.host.use(1)
         self.now = 110
@@ -101,20 +112,20 @@ class AdmissionTests(unittest.TestCase):
             self.host.use(2)
 
     def test_late_expiry_burns_nonce(self):
-        lease = self.service.issue(3, 10, self.view)
+        lease = self.service.issue(3, 10, self.view, self.host.session)
         self.host.install(lease)
         self.host.clock = iter((109, 110)).__next__
         with self.assertRaisesRegex(Refused, "expired after reservation"):
             self.host.use(1)
         self.now = 120
         self.host.clock = lambda: self.now
-        self.host.install(self.service.issue(3, 10, self.view))
+        self.host.install(self.service.issue(3, 10, self.view, self.host.session))
         with self.assertRaisesRegex(Refused, "replay"):
             self.host.use(1)
 
     def test_known_withdrawal_stale_grants_and_clock_regression(self):
-        self.host.install(self.service.issue(3, 10, self.view))
-        delayed = self.service.issue(3, 10, self.view)
+        self.host.install(self.service.issue(3, 10, self.view, self.host.session))
+        delayed = self.service.issue(3, 10, self.view, self.host.session)
         current = self.service.update(self.view, "claude")
         self.host.observe(current)
         with self.assertRaises(Refused):
@@ -123,7 +134,7 @@ class AdmissionTests(unittest.TestCase):
             self.host.install(delayed)
         with self.assertRaises(Refused):
             self.host.use(1)
-        self.host.install(self.service.issue(3, 10, current))
+        self.host.install(self.service.issue(3, 10, current, self.host.session))
         self.now -= 1
         with self.assertRaisesRegex(Refused, "clock"):
             self.host.use(1)
@@ -131,8 +142,15 @@ class AdmissionTests(unittest.TestCase):
         with self.assertRaisesRegex(Refused, "no lease"):
             self.host.use(1)
 
+    def test_delayed_pre_restart_lease_cannot_be_installed(self):
+        delayed = self.service.issue(3, 10, self.view, self.host.session)
+        self.host.close()
+        with closing(self.open_host()) as fresh:
+            with self.assertRaisesRegex(Refused, "wrong lease"):
+                fresh.install(delayed)
+
     def test_process_reopen_requires_new_lease_and_retains_spent_ids(self):
-        lease = self.service.issue(3, 10, self.view)
+        lease = self.service.issue(3, 10, self.view, self.host.session)
         self.host.install(lease)
         self.host.use(1)
         self.host.close()
@@ -141,7 +159,7 @@ class AdmissionTests(unittest.TestCase):
                 other.use(2)
             with self.assertRaises(Refused):
                 other.install(lease)
-            other.install(self.service.issue(3, 10, self.view))
+            other.install(self.service.issue(3, 10, self.view, other.session))
             with self.assertRaisesRegex(Refused, "replay"):
                 other.use(1)
-            self.assertEqual(other.use(2)[0], self.view.answer)
+            self.assertEqual(other.use(2)[0], self.plan.table[0][0])

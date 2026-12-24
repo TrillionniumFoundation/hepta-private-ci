@@ -47,16 +47,18 @@ class View:
     revision: int
     generation: int
     removed: int
-    answer: Answer | None
+    commitment: str | None
 
 
 @dataclass(frozen=True)
 class Lease:
     node: int
+    session: str
     serial: int
     view: View
     issued: int
     expires: int
+    answer: Answer
 
 
 def check_request(node, nonce):
@@ -106,7 +108,9 @@ class Service:
               and type(removed) is int and 0 <= removed <= 3 and type(rev) is int
               and rev == generation + removed.bit_count() and type(serial) is int and serial >= 0,
               "invalid frontier")
-        return View(issuer, plan, rev, generation, removed, self.plan.table[generation][removed])
+        answer = self.plan.table[generation][removed]
+        commitment = root(asdict(answer)) if answer is not None else None
+        return View(issuer, plan, rev, generation, removed, commitment)
 
     def update(self, expected, operation):
         with self.db as db:
@@ -130,25 +134,30 @@ class Service:
         with self.db as db:
             db.execute("BEGIN IMMEDIATE")
             view = self.view()
-            check(view == proposed and view.answer is not None and root(asdict(view)) == root(asdict(proposed)),
+            check(view == proposed and view.commitment is not None
+                  and root(asdict(view)) == root(asdict(proposed)),
                   "stale or empty")
             result = db.execute("INSERT INTO admissions VALUES (?,?,?,?) ON CONFLICT DO NOTHING",
-                                (node, nonce, view.revision, root(asdict(view.answer))))
+                                (node, nonce, view.revision, view.commitment))
             check(result.rowcount == 1, "replay")
-            return view.answer
+            answer = self.plan.table[view.generation][view.removed]
+        return answer
 
-    def issue(self, node, duration, expected):
+    def issue(self, node, duration, expected, session):
         check_request(node, 0)
+        check(type(session) is str and len(session) == 64, "host session")
         check(type(duration) is int and 0 < duration <= MAX_NS, "bad duration")
         with self.db as db:
             db.execute("BEGIN IMMEDIATE")
             view = self.view()
-            check(view == expected and view.answer is not None and root(asdict(view)) == root(asdict(expected)),
+            check(view == expected and view.commitment is not None
+                  and root(asdict(view)) == root(asdict(expected)),
                   "stale or empty")
             serial = db.execute("UPDATE current SET serial=serial+1 RETURNING serial").fetchone()[0]
             now = self.clock()
             check(type(now) is int and 0 <= now < 2**63 - MAX_NS, "clock")
-            return Lease(node, serial, view, now, now + duration)
+            answer = self.plan.table[view.generation][view.removed]
+        return Lease(node, session, serial, view, now, now + duration, answer)
 
 
 class Host:
@@ -157,6 +166,7 @@ class Host:
     def __init__(self, path, node, issuer, plan_digest, *, initialize=False, clock=monotonic_ns):
         check_request(node, 0)
         self.scope = (node, issuer, plan_digest)
+        self.session = secrets.token_hex(32)
         self.clock = clock
         self.active = None  # A restart always needs a new lease.
         self.last_clock = 0
@@ -202,9 +212,11 @@ class Host:
             self.active = None
 
     def install(self, issued):
-        check(type(issued) is Lease and (issued.node, issued.view.issuer, issued.view.plan) == self.scope,
+        check(type(issued) is Lease and issued.session == self.session
+              and (issued.node, issued.view.issuer, issued.view.plan) == self.scope,
               "wrong lease")
-        check(issued.view.answer is not None and type(issued.serial) is int
+        check(type(issued.answer) is Answer and root(asdict(issued.answer)) == issued.view.commitment
+              and type(issued.serial) is int
               and type(issued.issued) is int and type(issued.expires) is int
               and 0 < issued.expires - issued.issued <= MAX_NS, "invalid lease")
         with self.db as db:
@@ -233,4 +245,4 @@ class Host:
             db.execute("UPDATE floor SET observed=?", (start,))
         checked = self._now(start)
         check(checked < active.expires, "expired after reservation")
-        return active.view.answer, checked
+        return active.answer, checked
