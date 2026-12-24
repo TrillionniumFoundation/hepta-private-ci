@@ -1,0 +1,435 @@
+--- B2_V1/PORTABLE_METADATA_QUALIFICATION_PLAN_V2.json
++++ B2_V2/PORTABLE_METADATA_QUALIFICATION_PLAN_V2.json
+@@ -0,0 +1,65 @@
++{
++  "schema": "hepta.research.har.a4-portable-capacity-metadata-plan.b2.v2",
++  "status": "FROZEN_ROSTER_ONLY_NOT_EXECUTION_GO",
++  "input_basis": "Actual passed B2 W/H/R/T/O and original V9 parent; exact originals retained, all mutations separately marked METADATA_MUTATION_ONLY",
++  "cases": [
++    {
++      "id": "portable_actual_complete",
++      "expected": "RETURN",
++      "change": null
++    },
++    {
++      "id": "parent_local_wrong_bytes",
++      "expected": "ValueError",
++      "change": "flip one byte in independent local parent copy, preserve original claimed bytes/SHA"
++    },
++    {
++      "id": "parent_local_wrong_identity",
++      "expected": "ValueError",
++      "change": "local parent claimed bytes +1; original q parent stays unchanged"
++    },
++    {
++      "id": "outer_h_nonzero",
++      "expected": "ValueError",
++      "change": "independent embedded H exit_code=1; repin only mutated raw metadata, retain actual parent/source/W"
++    },
++    {
++      "id": "outer_observed_fail",
++      "expected": "ValueError",
++      "change": "independent embedded O status=FAIL while original W/R/T PASS"
++    },
++    {
++      "id": "outer_observed_deadline_equal",
++      "expected": "ValueError",
++      "change": "independent O end equals original deadline, update derived elapsed only; no renewed deadline"
++    },
++    {
++      "id": "outer_request_nonce_mismatch",
++      "expected": "ValueError",
++      "change": "independent request launch_nonce differs from original H and receipt"
++    }
++  ],
++  "direct_checked_calls": 7,
++  "successful": 1,
++  "expected_rejections": 6,
++  "models": 0,
++  "native": 0,
++  "Reader": 0,
++  "official_payload_reads": 0,
++  "old_qualifications_reexecuted": 0,
++  "prospective_formal_study_authorized": false,
++  "source_guard": "all candidate manifest files before and after",
++  "output_cap_bytes": 4194304,
++  "original_budget_seconds": 45,
++  "proposed_h": {
++    "timeout_seconds": 60,
++    "memory_max_bytes": 268435456,
++    "cpu_quota_percent": 100,
++    "nice": 15
++  },
++  "ordinary_root_receipt_not_rewritten": true,
++  "mutation_output_must_not_be_consumed_by_formal_science_gate": true,
++  "remaining_before_execution": [
++    "freeze exact metadata-only runner, inputs and actual GO"
++  ]
++}
+--- B2_V1/README_PORTABLE_B2_V2_ZH.md
++++ B2_V2/README_PORTABLE_B2_V2_ZH.md
+@@ -0,0 +1,19 @@
++# B2 V2：可迁移的原容量资格与五个外部门
++
++这是独立的新源码投影，原 B2 V1 的 77 个成员、原 A2 build、6 CLI / 17 Reader 容量资格均保持不变。修订只解决两项元数据接线：原 q 的 parent_qualification 指向 Pocket 绝对路径；原 wrapper 可以先写 PASS 而其末端 OBSERVED 或 h 终态仍失败。
++
++## 原件与两个新资产
++
++config.a2_parent_qualification 指向同字节的本地原 V9 资格副本。storage_contract.portable_parent 先比较其 bytes/SHA 与未改写 q.parent_qualification，固定原 660c74…，再从明确本地路径读取。原 q 内 Pocket path 不替换、不伪造。
++
++config.a2_capacity_admission 指向 root 已实际产生的 144615 B 外部门 receipt（a05d99c4…）。新 capacity_admission.py 逐一校验其中 13 个 main_originals 的 raw_utf8 与原 bytes/SHA，连接原 h launch/request/terminal、build terminal、W/R/T/O、INPUT、COMMAND、GO、BUILD。嵌入的原 Pocket 路径只作来源标签，不尝试在 ROG 打开。原 W 全字节必须等于实际本地 config.a2_qualification；H/W/R/T/O、job/digest/nonce、原 180s、6/17/unknown0 逐字段相连。
++
++root receipt 对总计 89 份原件的逐文件审查、17 个原 CALL 与 Python 原返回的重新核对有独立来源；新 gate 复核主要原件及链接，不声称再执行模型或重新做完整数值资格。来源信任仍来自原 h 和 root 固定的正式输入/GO；SHA 是身份连接，不是额外的来源签发权限。
++
++两个新角色进入原 _roles 与明确 MATERIALIZABLE。160 MiB 总复制、128 MiB 单资产、56 分母、1200 s、2 GiB、512 MiB 每单元、131072 项和所有算法/E 门都不改变。新增约 250 KiB 元数据的每次核验、载入及一次 materialization 在下一次正式 B2 的原前瞻 shared/阶段计时范围内，不是免费外围处理；此前转移和审阅属于历史工程费用，仍保留未知尾部。
++
++## 范围及验证
++
++runtime_measure、ledger_schema、cost_ledger、bindings、runtime_owner 五个已实际容量资格模块逐字不变。A2 18 源、binary616fe5a9…和原 qualification 69b32b8c…也不受本修订影响，不需要重建或重跑原 6 CLI。新元数据 gate 本身当前仅静态源码；另列固定 7 次纯元数据准入（1 正向、6 单点拒绝），原20/gross2/原30-133均不重复。
++
++正常正式运行仍必须另外取得完整 input/asset/history/source 固定和 root study GO；此目录、原容量 root receipt 及任何人工变异均不授予研究执行。原 B1 的 1921 native / 4517 Reader 失败和已知成本继续进入新历史清单，历史总额保持 null。此目录没有导入候选或执行模型。
+--- B2_V1/protocol/PORTABLE_ADMISSION_B2_V2.json
++++ B2_V2/protocol/PORTABLE_ADMISSION_B2_V2.json
+@@ -0,0 +1,41 @@
++{
++  "schema": "hepta.research.har.a4-portable-capacity-admission.b2.v2",
++  "parent_core_manifest_sha256": "a0235c57aae45bb69aa18f39b6da9b116cd72c6e0354da1aca935c40dc6e84e7",
++  "parent_qualification_sha256": "660c74f40c422d3d75dcbe6a9eab03925880da22fdcbb72e919e3e3f8a58f6ad",
++  "actual_root_receipt_schema": "hepta.research.b2-capacity-external-admission.v1",
++  "actual_root_receipt_status": "ACCEPTED_FOR_FIXED_CAPACITY_DEPENDENCY",
++  "actual_root_receipt_sha256_at_design": "a05d99c4ab5570ac12e3d5ee2e1354ee3d1140d8d44d11362a35d1bc5b514087",
++  "new_asset_roles": [
++    "a2_parent_qualification",
++    "a2_capacity_admission"
++  ],
++  "producer_absolute_paths": "unaltered provenance only; no cross-host file open",
++  "primary_originals": 13,
++  "required_gates": [
++    "H",
++    "W",
++    "R",
++    "T",
++    "O"
++  ],
++  "model_or_native_or_reader_executions_by_admission": 0,
++  "prior_qualifications_repeated": 0,
++  "new_a2_build_required": false,
++  "capacity_module_bytes_changed": false,
++  "per_unit_output_limit_bytes": 536870912,
++  "unit_count": 56,
++  "unit_active_limit_ns": 1200000000000,
++  "memory_limit_bytes": 2147483648,
++  "asset_copy_limit_bytes": 167772160,
++  "asset_individual_limit_bytes": 134217728,
++  "A2_directory_entry_limit": 131072,
++  "formal_study_requires_separate_exact_root_GO": true,
++  "actual_root_verifier_source_sha256": "d94c6c8351cfce13c9a4d5d0beea1b91db225d3e376bdcc48f8f741b8c58c63a",
++  "admission_is_not_cryptographic_authenticity_proof": true,
++  "limitations": [
++    "Trust remains the actual h observations and root-reviewed formal input/GO.",
++    "Only the five unchanged capacity modules inherit the old finite capacity execution; the new metadata gate needs its own finite check.",
++    "Original 30/133 and new 6/17 remain distinct, and no ROG model run is claimed by byte transfer.",
++    "Historical total cost remains null; original B1 remains failed and E unopened."
++  ]
++}
+--- B2_V1/source/capacity_admission.py
++++ B2_V2/source/capacity_admission.py
+@@ -0,0 +1,236 @@
++"""Portable admission of the actual B2 capacity originals; no execution authority."""
++import pathlib
++from bindings import require, pinned, decode, sha, integer, digest
++
++E = "/home/alex/work/cell-fcf2-learn-a2-capacity-b2-validation-20261223-v1"
++C = E + "/capacity-qualification-b2"
++X = E + "/root-external-admission-v1"
++QROOT = "/home/alex/work/cell-fcf2-learn-a4-b2-capacity-qualification-static-20261223-v1"
++JOB = "1a2a6328db9-d253-17ed4"
++REQUEST = "0865cc033aa6949d5270cae3c787bd231c3e867dbf4e57cf39ab111fe34c8a44"
++KEY = "cell-fcf2-a2-b2-capacity-six-cli-20261223-v1"
++SOURCE = "636b7b3f36ac77abe2d48b1f4a29308dc2fdca12fc874599d8e87b68301089f1"
++CORE = "a0235c57aae45bb69aa18f39b6da9b116cd72c6e0354da1aca935c40dc6e84e7"
++QUALIFICATION = "69b32b8c2afe9fb99c8636ebb6b81ba4e549fe2de2e752dc7fc3a4f9572cf144"
++PATHS = {
++    "H": X + "/H_TERMINAL_ORIGINAL.json",
++    "launch": X + "/H_LAUNCH_ORIGINAL.json",
++    "requested": X + "/ROOT_H_REQUEST_ARGUMENTS.json",
++    "build_h": X + "/BUILD_H_TERMINAL_ORIGINAL.json",
++    "request": "/home/alex/.local/state/hepta-runtime-mac-worker/jobs/" + JOB + "/request.json",
++    "W": E + "/CAPACITY_QUALIFICATION_WRAPPER_RESULT_B2.json",
++    "R": C + "/RESULT.json", "T": C + "/TERMINAL_DEADLINE_GATE.json",
++    "O": E + "/CAPACITY_OBSERVED_INTERVAL_B2.json",
++    "I": E + "/CAPACITY_QUALIFICATION_INPUT_B2.json",
++    "command": E + "/CAPACITY_QUALIFICATION_B2.command.json",
++    "G": E + "/ROOT_CAPACITY_QUALIFICATION_GO_B2.json", "B": E + "/BUILD_RESULT_B2.json",
++}
++MODULES = {
++    "bindings": (4144, "ce14baab3dcb30962123ee8001324ea17b4808ac9c7c66ce72f2a9beb62f5210"),
++    "cost_ledger": (9428, "50a11e01b34483f9d042b75f184c4a72fd991d59e786dbc0aa99ddb17c962b9b"),
++    "ledger_schema": (6502, "0bb4a45779632453e0ababf28f458ce3e97ece3f8f4fd95d032396b0cce0d89e"),
++    "runtime_measure": (4089, "f00e473e5e0a7d3d536f8dc6171e94a3acd571370365753c5e3225e92d1cb399"),
++    "runtime_owner": (6670, "37b197a22ba6f144278e8826fd4ee6f626bd7a64f38c300d71b45a2c21c81b58"),
++}
++
++
++def _pin(record):
++    require(type(record) is dict and set(record) == {"path", "bytes", "sha256"},
++            "exact original metadata FilePin")
++    path = pathlib.PurePosixPath(record["path"])
++    require(path.is_absolute() and ".." not in path.parts, "original absolute provenance path")
++    integer(record["bytes"], 0, 1048576, "bounded original metadata")
++    digest(record["sha256"])
++    return record
++
++
++def _originals(receipt):
++    records = receipt["main_originals"]
++    require(type(records) is dict and set(records) == set(PATHS.values()),
++            "all thirteen actual primary originals")
++    checked = {}
++    for original in receipt["all_checked_original_pins"]:
++        _pin(original)
++        require(original["path"] not in checked, "unique original metadata pin")
++        checked[original["path"]] = original
++    values, raws = {}, {}
++    for role, path in PATHS.items():
++        record = records[path]
++        require(set(record) == {"original_pin", "raw_utf8"}
++                and type(record["raw_utf8"]) is str, "unaltered embedded original UTF-8")
++        original = _pin(record["original_pin"])
++        raw = record["raw_utf8"].encode("utf-8")
++        require(original["path"] == path and original == checked[path]
++                and len(raw) == original["bytes"] and sha(raw) == original["sha256"],
++                "embedded original bytes/SHA, never open a remote provenance path")
++        values[role], raws[role] = decode(raw), raw
++    return values, raws
++
++
++def _terminal(value):
++    require(value["state"] == "succeeded" and type(value["exit_code"]) is int
++            and value["exit_code"] == 0 and value["cancelled"] is False
++            and value["timed_out"] is False and value["automatic_retry"] is False
++            and value["output_complete"] is True and value["output_durable"] is True
++            and value["terminal_publication_confirmed"] is True,
++            "original authoritative durable success, no cancellation or retry")
++
++
++def _process(receipt, v):
++    h, request, launch = v["H"], v["request"], v["launch"]
++    _terminal(h)
++    _terminal(v["build_h"])
++    require(receipt["job_id"] == request["job_id"] == h["job_id"] == launch["job"]["id"] == JOB
++            and receipt["request_digest"] == request["request_digest"]
++            == launch["job"]["request_digest"] == REQUEST
++            and receipt["launch_nonce"] == request["launch_nonce"] == h["launch_nonce"],
++            "same actual h job/request/launch/terminal")
++    require(launch["audit_recorded"] is True and launch["reused"] is False
++            and launch["launch"]["ok"] is True and launch["job"]["host"] == "pocket4"
++            and launch["job"]["idempotency_key"] == v["requested"]["idempotency_key"] == KEY
++            and v["requested"]["host"] == "pocket4",
++            "the original stable single dispatch")
++    expected = {
++        "executable": "/usr/bin/python3",
++        "args": ["-B", QROOT + "/wrapper_capacity.py", "--go-sha256", v["W"]["root_go"]["sha256"]],
++        "cwd": QROOT, "env": {"PYTHONDONTWRITEBYTECODE": "1", "PYTHONOPTIMIZE": "0"},
++        "timeout_seconds": 240, "memory_max_bytes": 2147483648,
++        "cpu_quota_percent": 100, "nice": 15,
++    }
++    for key, value in expected.items():
++        require(request[key] == v["requested"][key] == value, "original frozen dispatch " + key)
++    for key in ("executable", "args", "cwd"):
++        require(launch["job"][key] == request[key], "launch/request equality " + key)
++    require(v["build_h"]["job_id"] == "1a2a6298a8b-d253-17dca",
++            "the original unique B2 build terminal")
++
++
++def _inner(config, receipt, v, raws, qualification):
++    w, r, t, o, inp, go, build = (v[k] for k in ("W", "R", "T", "O", "I", "G", "B"))
++    expected_schemas = {
++        "W": "hepta.research.har.a2-capacity-wrapper.b2",
++        "R": "hepta.research.har.a2-capacity-result.b2",
++        "T": "hepta.research.har.a2-capacity-terminal.b2",
++        "O": "hepta.research.har.a2-capacity-observed-interval.b2",
++    }
++    for key, schema in expected_schemas.items():
++        require(v[key]["schema"] == schema and v[key]["status"] == "PASS", "actual gate " + key)
++    wp = receipt["main_originals"][PATHS["W"]]["original_pin"]
++    require(wp == receipt["wrapper_original_pin"]
++            and wp["bytes"] == config["a2_qualification"]["bytes"]
++            and wp["sha256"] == config["a2_qualification"]["sha256"]
++            and w == qualification
++            and raws["W"] == pinned(config["a2_qualification"], 1048576),
++            "actual unchanged local wrapper bytes equal the embedded Pocket original")
++    require(w["error"] is None and w["original_child"] == v["command"]
++            and w["original_child"]["returncode"] == 0
++            and w["original_result"] == r and w["original_terminal_deadline_gate"] == t
++            and w["source_lineage"] == r["source_lineage"]
++            and w["source_before"] == w["source_after"] == build["source_before"] == build["source_after"]
++            and w["source_before"]["tracked_modified"] == 0,
++            "same complete returned originals and unchanged tested source")
++    require(receipt["source_manifest_sha256"] == config["a2_source_manifest"]["sha256"] == SOURCE
++            and all(z["source_manifest_sha256"] == SOURCE for z in (w, inp, go, build))
++            and receipt["binary_sha256"] == config["a2_binary"]["sha256"]
++            == w["binary_sha256"] == go["binary_sha256"] == inp["binary"]["sha256"]
++            == build["binary"]["sha256"],
++            "actual qualified source and retained executable")
++    require(config["a2_binary"]["bytes"] == inp["binary"]["bytes"]
++            and {k: build["binary"][k] for k in ("path", "bytes", "sha256")} == inp["binary"]
++            and receipt["qualification_core_manifest_sha256"] == CORE
++            and receipt["qualification_manifest_sha256"] == QUALIFICATION
++            and all(z["core_manifest_sha256"] == CORE
++                    and z["qualification_manifest_sha256"] == QUALIFICATION for z in (w, inp, go)),
++            "portable byte identity, unchanged original qualification core")
++    require(build["status"] == "SUCCEEDED" and build["returncode"] == 0
++            and build["cargo_build_attempts"] == 1 and build["automatic_retry"] is False
++            and go["status"] == "GO" and go["stage"] == "capacity_qualification"
++            and go["formal_study_authorized"] is False
++            and w["root_go"] == inp["root_go"]
++            == receipt["main_originals"][PATHS["G"]]["original_pin"]
++            and w["build_result_sha256"] == go["build_result_sha256"] == inp["build_result"]["sha256"]
++            == receipt["main_originals"][PATHS["B"]]["original_pin"]["sha256"],
++            "actual build and original capacity GO, never a formal-study authorization")
++    start, deadline = inp["original_started_ns"], inp["original_deadline_ns"]
++    timeline = [start, r["actual_end_ns"], t["after_result_write_ns"],
++                w["wrapper_after_all_verification_ns"], o["actual_monotonic_end_ns"], deadline]
++    require(all(type(x) is int for x in timeline) and start >= 0
++            and all(a <= b for a, b in zip(timeline, timeline[1:]))
++            and timeline[-2] < deadline and deadline - start == 180000000000,
++            "the one original 180-second interval includes final verification/retention")
++    require(r["original_started_ns"] == t["original_started_ns"] == o["original_monotonic_start_ns"]
++            == receipt["original_started_ns"] == start
++            and r["original_deadline_ns"] == t["original_deadline_ns"]
++            == receipt["original_deadline_ns"] == deadline
++            and o["observed_elapsed_ns"] == receipt["observed_elapsed_ns"] == timeline[-2] - start
++            and o["clock_id"] == receipt["clock_id"]
++            and o["clock_id"].startswith("CLOCK_MONOTONIC|")
++            and o["within_original_deadline_after_result"] is True
++            and o["full_historical_total_active_ns"] is None,
++            "same observed monotonic domain; no invented missing historical cost")
++    for key, expected in {
++        "actual_a2_child_attempts": 6, "actual_successful_invocations": 2,
++        "actual_expected_refusals": 4, "actual_reader_calls": 17, "actual_native_calls": 0,
++        "unknown_reader_upper": 0, "official_data_rows": 0, "production_study_executions": 0,
++    }.items():
++        require(type(r[key]) is int and r[key] == receipt["actual_counts"][key] == expected,
++                "actual finite roster " + key)
++    require(r["active_or_unknown_process"] is None and r["unverified_phase"] is None
++            and r["qualification_only"] is True
++            and all(type(x) is int and x == 0 for x in (
++                t["reader_reexecutions"], w["model_reexecution_by_wrapper"],
++                w["automatic_retries"], r["automatic_retries"]))
++            and t["original_result_status"] == "PASS", "no unobserved or repeated model work")
++    limits = r["actual_cgroup_limits"]
++    require(limits == w["actual_cgroup_limits"] == receipt["actual_cgroup_limits"]
++            and JOB in limits["cgroup"] and limits["memory_max_bytes"] == 2147483648
++            and limits["cpu_max"] == [100000, 100000] and limits["rlimit_fsize_changed"] is False
++            and (limits["rlimit_fsize"][0] == -1 or limits["rlimit_fsize"][0] >= 536870913),
++            "the actual bounded qualification cgroup and unchanged inherited FSIZE")
++    names = ("old_reject", "cap_minus", "cap_exact", "cap_plus", "actual_train", "actual_owned")
++    require(len(r["calls"]) == 6, "six original CLI records")
++    previous = start
++    for name, row in zip(names, r["calls"], strict=True):
++        begin, process, facts = row["begin"], row["process"], row["actual_facts"]
++        readers = 16 if name == "actual_train" else 1 if name == "actual_owned" else 0
++        require(begin["name"] == name and begin["attempt"] == process["attempt"] == 1
++                and process["timed_out"] is False and begin["original_deadline_ns"] == deadline
++                and previous <= begin["started_ns"] <= process["ended_ns"] <= r["actual_end_ns"]
++                and process["returncode"] == (0 if readers else 1)
++                and facts["reader_calls"] == readers and facts["native_calls"] == 0,
++                "ordered actual case and checked returned count " + name)
++        previous = process["ended_ns"]
++    require(receipt["python_actual_cases"] == r["python_capacity_actual_cases"] == 6
++            and receipt["python_actual_function_calls"] == r["python_capacity_function_calls"]
++            == {"cost_ledger.audit": 7, "runtime_measure.retained": 4}
++            and r["python_capacity_status"] == "PASS"
++            and 0 <= receipt["retained_logical_bytes_observed_after_original_completion"] < 4 * 1024**3
++            and 0 <= receipt["retained_entries"] <= 131072
++            and receipt["sparse_files_metadata_checked"] == 9 and receipt["sparse_payload_reads"] == 0,
++            "original Python cases and metadata-only sparse retention checks")
++
++
++def checked_root_admission(config, qualification):
++    receipt = decode(pinned(config["a2_capacity_admission"], 1048576))
++    require(receipt["schema"] == "hepta.research.b2-capacity-external-admission.v1"
++            and receipt["status"] == "ACCEPTED_FOR_FIXED_CAPACITY_DEPENDENCY"
++            and receipt["formal_study_authorized"] is False and receipt["host"] == "pocket4"
++            and receipt["five_gates"] == {k: "PASS" for k in ("H", "W", "R", "T", "O")}
++            and receipt["new_Reader_native_or_official_calls"] == 0
++            and receipt["historical_total_active_ns"] is None,
++            "root-reviewed original metadata, not a new science or run authority")
++    require(receipt["verifier_source"]["sha256"]
++            == "d94c6c8351cfce13c9a4d5d0beea1b91db225d3e376bdcc48f8f741b8c58c63a"
++            and receipt["checklist_sha256"]
++            == "f2cac6c5abd35df0ec2ff6cea8df6d100181b61733f5a2b2aefec6a39ff137e9",
++            "actual independent root metadata procedure")
++    require(set(receipt["five_tested_module_pins"]) == set(MODULES),
++            "exact inherited capacity-module frontier")
++    for name, (size, checksum) in MODULES.items():
++        original = _pin(receipt["five_tested_module_pins"][name])
++        require((original["bytes"], original["sha256"]) == (size, checksum),
++                "the actually qualified unchanged module " + name)
++    values, raws = _originals(receipt)
++    _process(receipt, values)
++    _inner(config, receipt, values, raws, qualification)
++    return receipt
+--- B2_V1/source/prospective_accounting.py
++++ B2_V2/source/prospective_accounting.py
+@@ -9,6 +9,7 @@
+ ASSET_SCHEMA = "hepta.learn.har.a4-frozen-assets.b1"
+ MATERIALIZABLE = {
+     "a2_binary", "a2_source_manifest", "a2_qualification",
++    "a2_parent_qualification", "a2_capacity_admission",
+     "encoding.encoder", "encoding.tokenizer", "encoding.quantization",
+     "encoding.preprocessing", "encoding.adapter", "library.eligibility", "library.update",
+ }
+@@ -101,6 +102,7 @@
+ def _roles(config):
+     values = {key: config[key] for key in (
+         "python", "a2_binary", "a2_source_manifest", "a2_qualification",
++        "a2_parent_qualification", "a2_capacity_admission",
+         "baseline_dependencies", "curator_result")}
+     values.update({"encoding." + k: v for k, v in config["encoding_files"].items()})
+     values.update({"library." + k: v for k, v in config["libraries"].items()})
+--- B2_V1/source/storage_contract.py
++++ B2_V2/source/storage_contract.py
+@@ -1,6 +1,7 @@
+ """Explicit B2 aggregate-retention extension; no model work or run authority."""
+ import pathlib
+ from bindings import require, pin, pinned, decode, PROTOCOL
++from capacity_admission import checked_root_admission
+ 
+ LIMIT_BYTES = 512 * 1024 * 1024
+ OLD_LIMIT_BYTES = 128 * 1024 * 1024
+@@ -32,6 +33,16 @@
+     return value
+ 
+ 
++def portable_parent(config, qualification):
++    original = qualification["parent_qualification"]
++    local = config["a2_parent_qualification"]
++    require(original["sha256"] == OLD_QUALIFICATION
++            and pathlib.PurePosixPath(original["path"]).is_absolute()
++            and local["bytes"] == original["bytes"] and local["sha256"] == original["sha256"],
++            "explicit same-byte local parent copy; preserve the original producer path")
++    return decode(pinned(local, 1048576))
++
++
+ def qualified_a2(config):
+     q = decode(pinned(config["a2_qualification"], 1048576))
+     require(q["schema"] == "hepta.research.har.a2-capacity-wrapper.b2"
+@@ -41,9 +52,7 @@
+             and q["original_child"]["returncode"] == 0
+             and q["original_terminal_deadline_gate"]["status"] == "PASS",
+             "new actual B2 source/binary and its own finite qualification")
+-    parent_pin = q["parent_qualification"]
+-    require(parent_pin["sha256"] == OLD_QUALIFICATION, "unaltered original V9 qualification")
+-    parent = decode(pinned(parent_pin, 1048576))
++    parent = portable_parent(config, q)
+     require(parent["status"] == "PASS" and parent["original_child"]["returncode"] == 0
+             and parent["original_result"]["confirmed_reader_calls_from_original_checked_artifacts"] == 133
+             and parent["original_result"]["phase_checks_completed"] == 30
+@@ -76,4 +85,5 @@
+             and result["official_data_rows"] == 0
+             and result["python_capacity_status"] == "PASS",
+             "fixed new capacity roster, actual retained results and no hidden retry")
++    checked_root_admission(config, q)
+     return q
