@@ -10,7 +10,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 REV = "62649f3b05e84ef1309837de52958ca6df8fb923"
 MODULES = {"credit":"credit_step.hepta","pilot_filter":"pilot_filter.hepta",
-           "pilot_value":"pilot_value.hepta","view_gate":"view_gate.hepta","split":"split_value.hepta",
+           "pilot_value":"pilot_value.hepta","view_gate":"view_gate.hepta","split":"split_value.hepta","symmetric_location":"symmetric_location.hepta",
            **{n:"roles/"+n+".hepta" for n in
               ("vote_encoder","gain_memory","gain_predict","claim_read","vote_loss","serve_claim")}}
 
