@@ -390,3 +390,54 @@ python "$src/rest_speech.py" "$shd" . --object "$out/filter.o"
 python "$src/check_rest_speech.py"
 )
 ```
+
+## 内容寻址、改写、位监督
+
+所有脚本从本目录启动。`CREMA` 和 `AV_CACHE` 设置同[视听特征](FUSION.md)和[追加演员](ADDITIONAL.md)，这里只需 `panel.npz` 和 `followup.npz`。此次从原始指针重新核对 2,064 个媒体。按原约定跳过两个已知损坏容器。FFmpeg 7.0.2 静态版在两批上复现 7.1.6 生成的 16 个数组摘要。8.0.1 得到的静帧和运动摘要均不同。不同 FFmpeg 使用分离的数据目录以避免复用旧的逐文件缓存。程序只接受与本仓元数据一致的特征。
+
+只加载模型请参阅 [AV_BOUNDARY.md](AV_BOUNDARY.md)。全量重训用下列命令。新临时目录中生成分数缓存、选型记录、分组计数及三种写入。五个 BP 种子和一个直接写入批次可在各循环内并发。本次使用 HeptaRuntime 的 CPU 环境。`--replay` 依赖生成的分数缓存，运行时会再展开相同噪声路径。用当前脚本重建自己的记录时，核对新结果与本仓摘要，防止不同库生成的不同模型被当作同一实例。
+
+```bash
+set -eu
+src=$PWD
+out=$(mktemp -d)
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$out:$src:$src/..:${HEPTA_SOURCE:-}:${PYTHONPATH:-}"
+python smooth_package.py "$out/smooth_device.py"
+python contract_package.py "$out/chart_device.py"
+(
+cd "$out"
+for i in {0..5}; do python "$src/roll_address.py" "$i"; done
+python "$src/roll_switch.py" select
+for i in {0..5} longest; do python "$src/roll_switch.py" "$i"; done
+for t in scale router risk short long; do python "$src/roll_decision.py" "$t"; done
+for i in {0..5} selected; do python "$src/roll_fisher.py" "$i"; done
+python "$src/check_roll_actors.py" --save roll_actors.json
+python "$src/check_roll_actors.py"
+for t in switch decision fisher; do python "$src/check_roll_$t.py" --replay; done
+for i in {0..4}; do python "$src/roll_bits.py" "$i"; done
+for t in null near; do python "$src/roll_bits_null.py" "$t"; done
+python "$src/check_roll_bits.py"
+)
+```
+
+复算 HIA 要求能够导入固定提交的 `hepta.cli`。`out` 沿用上一段，使用完整绝对路径。在检查已发布的 PyTorch 网络时，模块默认从其源码目录读取成套的参数和标准化文件，改测新权重可向 `AVBoundaryMemory(root=...)` 传入包含两份文件的目录。在原始特征、库版本与二进制均匹配时，下列代码交叉核对已发布的读出符号。
+
+```bash
+(
+cd "$out"
+python -c 'from hepta.cli import hia_main;raise SystemExit(hia_main())' \
+  build "$src/byte_mix.hepta" -o "$out/byte_mix.o"
+for name in stress tower field; do
+  python "$src/byte_mix.py" "$name" --object "$out/byte_mix.o"
+done
+python "$src/byte_guard.py" --object "$out/byte_mix.o"
+python "$src/check_byte_mix.py" --object "$out/byte_mix.o" --replay
+python "$src/roll_view_stats.py" --save roll_view_stats.json
+cmp "$src/roll_view_stats.json" roll_view_stats.json
+cmp "$src/roll_field.json" roll_field.json
+python "$src/check_av_boundary.py" --data --save av_boundary.json
+cmp "$src/av_boundary.json" av_boundary.json
+)
+```
