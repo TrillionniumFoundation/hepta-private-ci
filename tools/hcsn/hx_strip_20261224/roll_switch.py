@@ -103,7 +103,7 @@ def selected():
         for a, y in z.items()
         for k, r in y.items()
     )
-    return dict(winner=win, options=result)
+    return dict(winner=list(win), options=result)
 
 
 def batches(index, method):
