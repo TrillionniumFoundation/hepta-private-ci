@@ -217,3 +217,64 @@ python3 successor_fit.py "$MODEL" "$P/activations" "$features" "$events" "$P/suc
 python3 successor_live.py "$MODEL" "$features" "$events" "$P/successor_fit" "$P/successor-fit.json" "$P/successor-live.json"
 python3 coupling_study.py "$features" "$events" "$P/coupling-fit.json" "$P/coupling-results.json"
 ~~~
+
+## 8　噪声、可询问信息与递归风险
+
+延续第 6、7 节的输入。下列各页分别给出训练、重载、评估和解析对照命令。先做[提问](CLARIFY_ZH.md)与[递归训练](RECURSION_ZH.md)，再做[误答压力](NOISE_ZH.md)。[标注迁移](TRANSFER_RISK_ZH.md)单独从第 6 节的六个起点开始。按[后继选择](SUCCESSOR_ZH.md)和[原生抽样](NATIVE_ZH.md)核验实际单路径结果。
+
+## 9　联合重训和冷启动
+
+使用第 3 节的 case 和第 5 节的原始输入与激活。解包目录按进程隔离。原始模型封存摘要、源码、配置和输入须全部吻合。[双机重放](REPLAY_ZH.md)的五个 runner 单独调用。
+
+~~~bash
+python3 join_setup.py "$P/case" "$P"
+join=("$P" "$SOURCE/bank_01" "$MODEL" "$P/join" "$P/join-freeze.json")
+python3 join_train.py "${join[@]}"
+python3 join_eval.py "${join[@]}" "$P/src-eval" "$P/join-results.json"
+python3 join_hard.py "${join[@]}" "$P/src-hard" "$P/join-hard.json"
+python3 join_replay.py "$P" "$SOURCE" "$MODEL" "$P/join" "$P/join-freeze.json" "$P/src-replay" "$P/join-replay.json"
+python3 verify_join.py
+~~~
+
+## 10　两次到达的四个输出
+
+在第 7 节的同一环境使用 SciPy 1.17.0、单线程 NumPy，按下列 Bash 数组拆分训练和留出调用。原生回归需要当前仓库的 Rust 源、可用的本机 Rust 工具链和离线依赖。构建脚本只复制指定原生模块和所需类型，不需要全仓工具链。
+
+~~~bash
+panel="$P/action-panel"
+obs=("$events" "$panel")
+res=("$P/r15fit" "$P/resource-freeze.json")
+fee=("$P/r15marg" "$P/marginal-freeze.json")
+lock=("$P/r15lock" "$P/lock-freeze.json")
+risk=("$P/z16fit" "$P/downside-freeze.json")
+python3 test_resource.py
+python3 downside.py
+python3 resource_study.py fit "${obs[@]}" "${res[@]}"
+python3 resource_study.py score "${obs[@]}" "${res[@]}" "$P/resource-results.json"
+python3 marginal.py fit "${obs[@]}" "${res[@]}" "${fee[@]}"
+python3 marginal.py score "${obs[@]}" "${res[@]}" "${fee[@]}" "$P/marginal-results.json"
+python3 resource_lock.py fit "${obs[@]}" "${res[@]}" "${fee[@]}" "${lock[@]}"
+python3 resource_lock.py score "${obs[@]}" "${res[@]}" "${fee[@]}" "${lock[@]}" "$P/lock-results.json"
+python3 build_downside.py ../../../codex-rs "$P/zbuild" "$P/downside-build.json"
+native=("$P/zbuild/target/release/ndu-downside" "$P/downside-build.json")
+python3 downside_study.py fit "${obs[@]}" "${res[@]}" "${native[@]}" "${risk[@]}"
+python3 downside_study.py score "${obs[@]}" "${res[@]}" "${native[@]}" "${risk[@]}" "$P/downside-results.json"
+python3 verify_resource.py
+~~~
+
+## 11　采用既定权重评估半秒片段并核验硬预算
+
+先用旧分区、门和权重完成拟合。新窗口按受保护时间间隔筛选，未出现新参与者。原始输入和分别保存的激活均留在授权环境。只有汇总 JSON 可以与本目录记录对比。末尾两条复核脚本分别运行穷举对照、读取本目录随源码提交的记录。
+
+~~~bash
+short=("$P/short-set.json" "$P/short-data")
+python3 short_select.py "$ANNOT" "$PANEL" "$events" "$P/short-set.json"
+python3 action_read.py "$MEDIA" "$PANEL" "${short[@]}" "$P/short-read.json" --short
+python3 action_cache.py "$MODEL" "$SOURCE" "${short[@]}" "$P/short-encode" "$P/short-encode.json" --short
+python3 short_retrieval.py "$MODEL" "$P/activations" "$features" "$events" "$P/short-encode" "$P/short-set.json" "$P/action_fit" "$P/action-fit.json" "$P/short-retrieval.json"
+transfer=("${obs[@]}" "${short[@]}" "${res[@]}" "${lock[@]}" "${risk[@]}")
+python3 short_resource.py "${transfer[@]}" "$P/short-results.json"
+python3 grid_study.py "${transfer[@]}" "$P/grid-private.dat" "$P/grid-results.json"
+python3 test_grid.py
+python3 verify_short.py
+~~~
