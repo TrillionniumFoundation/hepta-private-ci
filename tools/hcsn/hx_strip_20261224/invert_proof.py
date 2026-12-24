@@ -13,7 +13,7 @@ def ceil(x):
     return -(-x.numerator // x.denominator)
 
 
-def verify():
+def verify(quadratic=False):
     fields = Table()
     data = fields.bank[0].numpy()
     rest = fields.rest.numpy()
@@ -34,6 +34,7 @@ def verify():
     weights = [F(1), F(0), F(0)]
     boundary = [F(0)]
     rows = []
+    pad = int(quadratic)
     for t in range(1, 9):
         hi, lo = offset, offset
         dh = hit = F(0)
@@ -41,12 +42,13 @@ def verify():
         for r in [0] + list(range(3, t)):
             w = weights[r]
             col = slice(96, 97) if not r else slice(int((F(15, 100) - boundary[r]) * 640), 184)
+            col = slice(col.start - pad, col.stop + pad)
             # Enclose both endpoint columns for every possible reset distance.
             if col.start < 0 or col.stop > 193:
                 raise ValueError("distance range")
             n = t - r
-            l = (3 * n * 256) // 100
-            u = ceil(width * n * 256)
+            l = (3 * n * 256) // 100 - pad
+            u = ceil(width * n * 256) + pad
             high = F(int(upper[l : u + 1, col].max()), K)
             low = F(int(lower[l : u + 1, col].min()), K)
             slope = F(int((lower[l + 1 : u + 1, col] - upper[l:u, col]).min()) * 256, K)
@@ -55,10 +57,13 @@ def verify():
             lo += w * (min(0, low) if r else low)
             dh += w * (min(0, slope) if r else slope)
             # Any actual clock step is <= hop rows. A whole-row shift
-            # preserves within-cell fractions, so bilinear extrema suffice.
-            a = 3 * (n - 1) * 256 // 100
-            b = ceil(width * (n - 1) * 256) + 1
-            drop = F(int((s[a:b, col] + 1 - s[a + hop : b + hop, col]).max()), K)
+            # preserves interpolation weights. Survival at release is exactly one.
+            a = 3 * (n - 1) * 256 // 100 - pad
+            b = ceil(width * (n - 1) * 256) + 1 + pad
+            if quadratic and n == 1:
+                drop = 1 - F(int(s[hop + 1, col].min()), K)
+            else:
+                drop = F(int((s[a:b, col] + 1 - s[a + hop : b + hop, col]).max()), K)
             hit += w * drop
             terms.append(
                 dict(
@@ -73,7 +78,11 @@ def verify():
         bound = F(35, 100) * boundary[-1] + F(8775, 100000) * max(0, hi)
         boundary.append(F(ceil(bound * 1000), 1000))
         weights.append(F(ceil(hit * 1000), 1000))
-        if not (dh > F(113, 1000) and -2 < lo <= hi < 2 and 0 < boundary[-1] < F(135, 1000)):
+        if not (
+            dh > F(80 if quadratic else 113, 1000)
+            and -2 < lo <= hi < 2
+            and 0 < boundary[-1] < F(135, 1000)
+        ):
             raise ArithmeticError((t, dh, lo, hi))
         rows.append(
             dict(
