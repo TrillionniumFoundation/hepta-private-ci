@@ -143,3 +143,77 @@ python3 endpoint.py "$P/case" "$BANK" "$P/factorial" "$P/posterior" "$P/endpoint
 ```
 
 公开内核测试最初假设随机样本回退不超过 10 次，实测 200 个输入发生 12 次，均未出现错误字节。回退率是性能量。保留了全部 200 个输入，并增加 128 个已知间隔足够、必须直接返回正确答案的用例，覆盖所有 EOS 位置。完整测试为 316 次直接命中、12 次回退。
+
+## 4　复核新增的证明和计算
+
+以下第一组无需私有媒体、模型或服务。依赖 NumPy、SciPy 及第 1 节环境。公开一致性检查使用已发布的汇总记录，无法单独证明私有输入或设备的真实性。
+
+~~~bash
+python3 verify_public.py
+python3 verify_extension.py
+for file in test_switch.py test_interruption.py test_hits.py test_semantic.py \
+  test_windows.py reliability.py confidence.py decision_value.py dominance.py \
+  envelope.py action_metrics.py successor_metrics.py test_coupling.py
+do
+  python3 "$file"
+done
+~~~
+
+合成机制、原始小编码器和原生执行方法见 [SWITCH_ZH](SWITCH_ZH.md)、[RAW_ZH](RAW_ZH.md)、[INTERRUPT_ZH](INTERRUPT_ZH.md)、[NATIVE_ZH](NATIVE_ZH.md)。合成切换试验在 HeptaRuntime Colab T4 完成并核验收回，详见 [switch-compute.json](switch-compute.json)。它独立于第 3 节那次私有上传请求，未消除旧请求的待核对状态。
+
+## 5　大编码器和时序数据
+
+使用隔离的 Python 3.12 环境，CPU 上 torch 2.14.1、NumPy 2.4.6，模型资产和包精确版本由 [encoder-assets.json](encoder-assets.json) 核验。复用上面的 P 和单线程设置。MODEL 为指定版本的完整本地模型目录。SOURCE 必须有原 16 人目录 bank_01 和原编解码模块 source/neural_media_codecs.py。MEDIA 为原视频缓存根，PANEL 为原 16 人视频清单，SHA-256 为 4a2ce6b530dfd3f3624cbddba3d5aeb203b70f5a24b1c02b89ac6fb7ecca3e7a。ANNOT 为 [EPIC-KITCHENS-100 官方标注](https://github.com/epic-kitchens/epic-kitchens-100-annotations/tree/ea8b40457a400c3fffa1c7f406ef3dc169cc2522)目录。依照 [ACTIONS.md](ACTIONS.md) 的许可和来源条件使用。所有新输出目录及文件名都须未占用，输入必须具有相应使用权。
+
+~~~bash
+export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+python3 tail_cache.py "$MODEL" "$SOURCE" "$P/activations" "$P/encoder-results.json"
+python3 retrieval.py "$MODEL" "$P/activations" "$P/tail" "$P/retrieval-results.json"
+python3 retrieval_controls.py "$P/activations" "$P/controls-results.json"
+python3 reliability.py "$MODEL" "$P/activations" "$P/tail" "$P/screen-pair-results.json"
+python3 test_reload_encoder.py "$MODEL" "$SOURCE" "$P/activations" "$P/tail" "$P/reload-results.json"
+python3 windows.py "$MEDIA" "$PANEL" "$P/windows" "$P/windows-results.json"
+python3 forecast.py "$P/windows" "$P/forecast" "$P/forecast-results.json"
+python3 test_soft_control.py "$P/soft-checks.json"
+python3 policy_gradient.py "$P/windows" "$P/forecast" "$P/soft" "$P/learn-results.json"
+~~~
+
+原始输入阶段逐项核验 64 个向量。跨设备或不同数学库不承诺所有浮点结果逐位一致。编码器重载只在进程内临时替换五个张量，结束前恢复原参数。输入、激活、策略表、个体结果和训练权重均留在私有环境。
+
+## 6　标注序列的计分和校准
+
+训练文件、权重、策略表、测试输入分别校验。使用仓库中已复核的压缩文件摘要。压缩器或原文件不同会使对应检查停止。重跑后，计时、权重文件封装和结果摘要应和本次生成的同一组记录交叉核对。
+
+~~~bash
+python3 semantic_inputs.py "$ANNOT/EPIC_100_train.csv" "$PANEL" "$P/split"
+python3 test_semantic.py "$P/semantic-checks.json"
+tr="$P/split/train.z"
+ev="$P/split/eval.z"
+receipt="$P/semantic-fit.json"
+base="$P/semantic-freeze.json"
+freeze="$P/proper-freeze.json"
+python3 semantic_fit.py "$tr" "$P/sfit" "$receipt"
+python3 semantic_eval.py prepare "$tr" "$P/sfit" "$receipt" "$P/laws" "$base"
+python3 semantic_eval.py evaluate "$ev" "$P/laws" "$base" "$P/semantic-results.json"
+python3 test_proper.py "$P/proper-checks.json"
+python3 proper_inputs.py "$ANNOT/EPIC_100_validation.csv" "$PANEL" "$P/valid"
+python3 proper_study.py prepare "$tr" "$P/sfit" "$receipt" "$base" "$P/new" "$freeze"
+python3 proper_study.py evaluate "$P/valid" "$P/laws" "$base" "$P/new" "$freeze" "$P/proper-results.json"
+python3 decision_value.py "$tr" "$ev" "$P/valid" "$P/laws" "$base" "$P/new" "$freeze" "$P/value-results.json"
+~~~
+
+## 7　完整动作配对和后继决策
+
+先处理现有媒体中的标注窗口，编码时只存储局部数值激活。下一条记录的预测不需要教师强制。推理核验在权重重载后按单条实际路径计费，使用分配与输出各自的随机数。共同事件对照分别用真实库内对应关系和无对应关系的候选库。模型版本、许可和分区与上文一致。
+
+~~~bash
+events="$P/action-set.json"
+features="$P/action_features"
+python3 action_inputs.py "$ANNOT" "$PANEL" "$events"
+python3 action_read.py "$MEDIA" "$PANEL" "$events" "$P/action-panel" "$P/action-read.json"
+python3 action_cache.py "$MODEL" "$SOURCE" "$events" "$P/action-panel" "$features" "$P/action-features.json"
+python3 action_fit.py "$MODEL" "$P/activations" "$features" "$events" "$P/action_fit" "$P/action-fit.json" "$P/action-results.json"
+python3 successor_fit.py "$MODEL" "$P/activations" "$features" "$events" "$P/successor_fit" "$P/successor-fit.json" "$P/successor-results.json"
+python3 successor_live.py "$MODEL" "$features" "$events" "$P/successor_fit" "$P/successor-fit.json" "$P/successor-live.json"
+python3 coupling_study.py "$features" "$events" "$P/coupling-fit.json" "$P/coupling-results.json"
+~~~
