@@ -172,7 +172,10 @@ def train_bp(z, v, train, val, name, seed):
     w = torch.nn.Parameter(torch.zeros(z.shape[-1], dtype=torch.double))
     opt = torch.optim.AdamW([w], lr=0.01, weight_decay=0.01)
     noise = torch.rand(168, 68, 6, dtype=torch.double, generator=rng) * 0.4 - 0.2
-    delay = None if name == "local" else int(name[3:])
+    extended = ("atoms", "atoms_soft", "local_soft", "end64_ce")
+    if name not in BP + extended:
+        raise ValueError("training variant")
+    delay = 64 if name in extended else (None if name == "local" else int(name[3:]))
     losses = []
     gradients = []
     best = None
@@ -185,7 +188,18 @@ def train_bp(z, v, train, val, name, seed):
             prob = ((score @ p.T).softmax(1) @ p).view(-1, 6, 6)
             a = (prob @ b[ids].unsqueeze(-1)).squeeze(-1)
             y = target[ids]
-            if delay is None:
+            if name in ("atoms", "atoms_soft"):
+                from roll_mass import read, rollout
+
+                pop = rollout(prob, b[ids].unsqueeze(-1), noise[ids].unsqueeze(-1))
+                out = 2 * read(pop).squeeze(-1) - 1
+                if name == "atoms":
+                    loss = -((1 + y * out) * 0.5).clamp_min(1e-15).log().mean()
+                else:
+                    loss = F.softplus(-4 * y * out).mean()
+            elif name == "local_soft":
+                loss = F.softplus(-4 * y * a).mean()
+            elif delay is None:
                 # -log probability of the ideal requested bit.
                 loss = -((1 + y * a) * 0.5).clamp_min(1e-15).log().mean()
             else:
@@ -193,7 +207,10 @@ def train_bp(z, v, train, val, name, seed):
                     (7 * torch.tanh(10 * a))[:, None, :].expand(-1, 4, -1), (0, 0, 0, delay)
                 )
                 out = run(cur + noise[ids, : 4 + delay], gain=9.0)[0][:, -1]
-                loss = F.softplus(-4 * y * out).mean()
+                if name == "end64_ce":
+                    loss = -((1 + y * out) * 0.5).clamp_min(1e-15).log().mean()
+                else:
+                    loss = F.softplus(-4 * y * out).mean()
             loss.backward()
             norm = torch.nn.utils.clip_grad_norm_([w], 1.0, error_if_nonfinite=True)
             gradients.append([float(loss.detach()), float(norm)])
