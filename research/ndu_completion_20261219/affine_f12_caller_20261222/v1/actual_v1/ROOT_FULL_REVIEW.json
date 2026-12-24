@@ -1,0 +1,180 @@
+{
+  "schema": "ndu.affine-f12-caller.root-actual-full-review.v1",
+  "client_date": "2026-12-22",
+  "timezone": "America/New_York",
+  "H": {
+    "job_id": "1a2a92a4f51-d253-1ecf5",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_eof": true,
+    "stderr_eof": true,
+    "stdout_bytes": 284,
+    "stderr_bytes": 0,
+    "timed_out": false,
+    "cancelled": false,
+    "request_digest": "da77f0fca386e3b0d72b7657064ded6f6d14825d7a0155c9d979a2ca3ccfafb5"
+  },
+  "source_publication": "9d17c140058fd9456bf8f584dc22cb1919ade9e0",
+  "source_freeze_sha256": "6052b420d50a3601ea677d13d1e5a893a017050b7c9aaf7ee6e80d4e63500dd6",
+  "originals": {
+    "files": 21,
+    "bytes": 499834,
+    "full_bytes_manifest_verified": true,
+    "manifest": {
+      "bytes": 3855,
+      "sha256": "ae50ec0b8ee5a6c197a38dc8b116bc85c325938e64855010b2ec160704946008"
+    },
+    "result": {
+      "bytes": 21274,
+      "sha256": "8cd4990d414efbdc2268781054907d60bfae4cdeadce8f6dde5e7b4e6ac1648f"
+    },
+    "proof": {
+      "bytes": 18614,
+      "sha256": "6c077dafbe71d757a86594f8ee64fe10a78adf67fc2f8d38b18b6aeb2ac7c889"
+    },
+    "archive": {
+      "bytes": 503642,
+      "sha256": "6e64d7a5b1e15c2b4e542a26c9d3881c8955a5cda37139ce8561ebb915e00664",
+      "files": 21,
+      "original_bytes": 499834,
+      "all_stored_member_bytes_equal": true,
+      "format": "ZIP STORE; fixed 1980 timestamp; original bytes unchanged; no independent ZIP-library validation claimed"
+    }
+  },
+  "qualification": {
+    "cases": 14,
+    "all_cases_passed": true,
+    "solver_started": 9,
+    "solver_returned": 9,
+    "answers": {
+      "sat": 5,
+      "unsat": 4,
+      "unknown": 0
+    },
+    "full_query_and_independent_result_original_pairs_verified": 9,
+    "main_queries": 5,
+    "actual_fault_model_queries": 4,
+    "prior_callee_solver_replays": 0
+  },
+  "actual_model_work": {
+    "core_blocks": 56,
+    "core_operations": 158,
+    "core_terminal_outcomes": 32,
+    "machine_steps": 1521,
+    "machine_states": 38,
+    "machine_terminal_outcomes": 32,
+    "core_summary_applications": 6,
+    "machine_summary_applications": 6,
+    "child_machine_instructions_executed": 0,
+    "new_Native_calls": 0,
+    "new_compiler_calls": 0,
+    "new_neural_model_calls": 0
+  },
+  "original_custody": {
+    "retained_callee_files": 56,
+    "retained_callee_bytes": 2453066,
+    "before_after_full_identity_reported_equal": true,
+    "compiler_before_after_equal": true,
+    "inherited_before_after_equal": true,
+    "input_before_after_equal": true,
+    "new_source_before_after_equal": true,
+    "new_module_proof_pins_match_published_source": true
+  },
+  "premises": [
+    "The full fixed text is IMMUTABLE and DISJOINT from writable result and the complete 8192-byte combined stack.",
+    "Execution begins at the fixed local f12 offset under the private argument/result ABI.",
+    "Valid initialized disjoint argument/result/combined-stack storage; no concurrent writes or asynchronous faults.",
+    "Each same-image f10/f11 call obeys its retained pure-word return/abort, termination, register and frame contract.",
+    "On callee abort no caller continuation or external result write occurs; normal return writes exactly its eight-byte result slot.",
+    "Child-private bytes may change arbitrarily; their projection relies on the validated fixed caller frame and inaccessible combined-stack region.",
+    "UD2 is nonreturning abort; original Python Core/x86 models and fixed Z3 are trusted."
+  ],
+  "claims": {
+    "full_f12_conditional_Python_Core_x86_model": true,
+    "callee_contracts_are_premises": true,
+    "public_caller_reachability": false,
+    "whole_affine": false,
+    "hardware_ISA": false,
+    "production_adopted": false,
+    "public_lowering_refinement_promoted": false
+  },
+  "first_error": null,
+  "cleanup_errors": [],
+  "queries": [
+    {
+      "name": "caller_contract_nonvacuous",
+      "path": "queries/f12-00-caller_contract_nonvacuous.smt2",
+      "bytes": 2143,
+      "sha256": "df351adf374f5e6a83226b7ca09cf3629bda2da9e759b613ac51ed2e34de12ad",
+      "answer": "sat",
+      "elapsed_seconds": 0.013125281082466245
+    },
+    {
+      "name": "machine_memory_access_bounds",
+      "path": "queries/f12-01-machine_memory_access_bounds.smt2",
+      "bytes": 2149,
+      "sha256": "cef1fdb3bc488dd35abbf3eb2463557cc5b3e29a8ff8f9f53c63e1f030ecc182",
+      "answer": "unsat",
+      "elapsed_seconds": 0.00010721990838646889
+    },
+    {
+      "name": "sysv_stack_alignment_and_preservation",
+      "path": "queries/f12-02-sysv_stack_alignment_and_preservation.smt2",
+      "bytes": 31444,
+      "sha256": "9f1842866f0d376e8f107e07124e7a8610fb9c33517d7e18f7f75853db3da5ec",
+      "answer": "unsat",
+      "elapsed_seconds": 0.00031760288402438164
+    },
+    {
+      "name": "all_inputs_reach_a_terminal_model_outcome",
+      "path": "queries/f12-03-all_inputs_reach_a_terminal_model_outcome.smt2",
+      "bytes": 45728,
+      "sha256": "90fb110da0debf2cfde93d887a65b76ed5683d2e39c2b2334f5d919b4b9d87eb",
+      "answer": "unsat",
+      "elapsed_seconds": 0.03895659907720983
+    },
+    {
+      "name": "core_to_final_image_return_abort_and_caller_bytes",
+      "path": "queries/f12-04-core_to_final_image_return_abort_and_caller_bytes.smt2",
+      "bytes": 95962,
+      "sha256": "1b84e763c65cd4f4a736ab7a2a138c0fe9916ce4ebbaf388853f5f9fdc847e24",
+      "answer": "unsat",
+      "elapsed_seconds": 2.48112152912654
+    },
+    {
+      "name": "F11_argument_slot_mutant",
+      "path": "counterexamples/F11_argument_slot_mutant.smt2",
+      "bytes": 100860,
+      "sha256": "786a803057cdb53956e7ec9df92996e015ba206b42c49521dd057a6e9f0df68c",
+      "answer": "sat",
+      "elapsed_seconds": 0.8119795850943774
+    },
+    {
+      "name": "F12_return_word_mutant",
+      "path": "counterexamples/F12_return_word_mutant.smt2",
+      "bytes": 31710,
+      "sha256": "b76d6768f2f6f0df32c91610a4db9649f89498521b20b5c278d42a168ba2051e",
+      "answer": "sat",
+      "elapsed_seconds": 0.018784177023917437
+    },
+    {
+      "name": "F13_abort_external_write_mutant",
+      "path": "counterexamples/F13_abort_external_write_mutant.smt2",
+      "bytes": 99214,
+      "sha256": "175eb131520ab5b066ecfad0be7a473c114fd7c0cd2807f34ef945cd090e3766",
+      "answer": "sat",
+      "elapsed_seconds": 0.22355739795602858
+    },
+    {
+      "name": "F14_preserved_register_mutant",
+      "path": "counterexamples/F14_preserved_register_mutant.smt2",
+      "bytes": 34340,
+      "sha256": "2af081e9092a3bfc7a0fdbb3eeee538e5e8c220d8bd1ba55b0ae04492be7afb9",
+      "answer": "sat",
+      "elapsed_seconds": 0.025891049997881055
+    }
+  ]
+}
