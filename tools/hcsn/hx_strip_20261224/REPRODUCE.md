@@ -503,3 +503,19 @@ python "$src/roll_krylov.py"
 python "$src/check_roll_krylov.py"
 )
 ```
+
+### 冻结跨语料复算
+
+先复算上面的源训练，包括快速位监督和调参，再放入 [RAVDESS 官方语料](https://zenodo.org/records/1188976)。此段会下载约 13.36 GB 的语音视频，按演员验证并清除每一个临时压缩包。遵守数据提供者的 CC BY-NC-SA 4.0 许可。原始特征留在工作目录。本次两个解码环境均使用 FFmpeg 7.0.2 静态版本。精确摘要复算要求相同的训练和数值环境。也可在发布目录直接运行 `python check_roll_rav.py` 检查已有统计。
+
+```bash
+(
+cd "$out"
+python "$src/roll_rav_models.py"
+mkdir -p public_rav
+(cd public_rav && python "$src/roll_rav_media.py" {1..24})
+python "$src/roll_rav.py"
+python "$src/check_roll_rav.py" --replay
+cmp "$src/roll_rav.json" roll_rav.json
+)
+```
