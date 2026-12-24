@@ -1,0 +1,126 @@
+{
+  "schema": "finite-crra-one-physical-budget.plan.v1",
+  "case_ids": [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09",
+    "N10",
+    "N11",
+    "N12",
+    "N13",
+    "N14",
+    "N15",
+    "N16"
+  ],
+  "oracle_source": "Predeclared hand fractions and independent weak-dual certificate; not producer passed flags.",
+  "cases": [
+    {
+      "id": "N01",
+      "expect": "two columns: x=(1/2,1/2), U=5/8, Y=8/5, lambda=3/8"
+    },
+    {
+      "id": "N02",
+      "expect": "three columns, b=1/2: x=(1/2,1/2,0), U=3/4, Y=4/3, lambda=1/2"
+    },
+    {
+      "id": "N03",
+      "expect": "three columns, b=3/2: x=(0,1/2,1/2), U=3/8, Y=8/3, lambda=1/4"
+    },
+    {
+      "id": "N04",
+      "expect": "three duplicate columns: pure optimum U=1/2,Y=2,lambda=0; dense thirds also optimal"
+    },
+    {
+      "id": "N05",
+      "expect": "b=min cost=1, no Slater: first pure column U=1,Y=1,lambda=3/4"
+    },
+    {
+      "id": "N06",
+      "expect": "b=1/2 < min cost1: infeasible; positive dual ray; no inverse"
+    },
+    {
+      "id": "N07",
+      "expect": "lambda=3/8 makes both pure priced values1, but costly minimizer cost2 exceeds budget1"
+    },
+    {
+      "id": "N08",
+      "expect": "CRRA prefers constant2 to chance{1,4}: 2>8/5; arithmetic mean reverses it: 5/2>2"
+    },
+    {
+      "id": "N09",
+      "expect": "D=2: physical B cost1<=3/2, wrong cost2>3/2; true U=1/2,Y=2; wrong LP U=5/8,Y=8/5"
+    },
+    {
+      "id": "N10",
+      "expect": "D=1/2: physical B cost2>3/2, wrong cost1<=3/2; true U=19/64,Y=64/19; wrong pure Y=16 physically costs2"
+    },
+    {
+      "id": "N11",
+      "expect": "q=(2,1/2),s=(1/8,1/4),terminalY4: U1=3/8,U0=7/8,Y0=8/7"
+    },
+    {
+      "id": "N12",
+      "expect": "inverse U=0 rejects with the exact designated ValueError"
+    },
+    {
+      "id": "N13",
+      "expect": "inverse U=-1 rejects with the exact designated ValueError"
+    },
+    {
+      "id": "N14",
+      "expect": "32 tables/8 laws, terminalY1: constrainedU3/8,Y8/3,lambda1/7; unconstrainedY24/5"
+    },
+    {
+      "id": "N15",
+      "expect": "32 tables/8 laws, terminalY2: constrainedU3/16,Y16/3,lambda1/14; unconstrainedY48/5"
+    },
+    {
+      "id": "N16",
+      "expect": "reciprocal round trips for1/4,1,4,65536; forward phi rejects0 and-1"
+    }
+  ],
+  "finite_work": {
+    "LP_calls": 14,
+    "LP_single_tests": 43,
+    "LP_pair_tests": 74,
+    "LP_dual_pair_tests": 74,
+    "maximum_dual_points": 88,
+    "maximum_dual_column_evaluations": 536,
+    "pure_tree_tables": 64,
+    "enumerated_tree_edges": 128,
+    "retained_W_and_xi_action_values": 96,
+    "extra_direct_CRRA_action_values": 16,
+    "independent_manual_tree_rows": 64,
+    "expected_domain_refusals": 4,
+    "deliberately_wrong_budget_LP_calls": 2,
+    "maximum_input_columns_per_LP": 8,
+    "input_integer_bits": 128,
+    "Fraction_return_bits": 4096,
+    "maximum_explicit_Fraction_returns": 50000
+  },
+  "limits": {
+    "work_seconds": 20,
+    "post_stdout_deadline_seconds": 27,
+    "H_seconds": 30,
+    "memory_bytes": 268435456,
+    "cpu_percent": 100,
+    "read_bytes": 33554432,
+    "retained_output_bytes": 4194304,
+    "final_files": 2,
+    "subprocesses": 0,
+    "utility_exp": 0,
+    "utility_log": 0,
+    "external_LP": 0,
+    "numerical_BSDE": 0,
+    "numerical_PDE": 0,
+    "models": 0,
+    "installs": 0
+  },
+  "acceptance": "All sixteen cases and exact work counts; before/after fixed identities; final inventory; external actual H integer0 and complete/durable/terminal_confirmed plus both EOF. Any unmet condition is not a successful experiment."
+}

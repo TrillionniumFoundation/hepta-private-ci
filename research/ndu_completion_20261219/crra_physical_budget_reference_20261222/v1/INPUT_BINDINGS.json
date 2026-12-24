@@ -1,0 +1,70 @@
+{
+  "schema": "finite-crra-one-physical-budget.inputs.v1",
+  "parent_root": "/home/qian-qi/.cache/ndu-entropic-physical-budget-reference-282018167c22-v1",
+  "parent_files": {
+    "exact_budget.py": {
+      "bytes": 8540,
+      "sha256": "dd5b9fb462ba697825fe5c35456f290256bf83d7f22a23d812bdcfb03212bdb3"
+    },
+    "tree_oracle.py": {
+      "bytes": 4821,
+      "sha256": "fca6ec8dbea78c01a8a20c55ad00d3fda8abb531e904ace04d73e95c7ad08fc4"
+    },
+    "experiment_cases.py": {
+      "bytes": 5236,
+      "sha256": "4760ef65ab67d32649257171e333d8f5bc346d53ec286984ad310fbfa2fd5654"
+    },
+    "run_reference.py": {
+      "bytes": 8677,
+      "sha256": "a8da968cfa423e47f17f8e835c6c72ada3f3032a2059eb484a75f869de9dce09"
+    },
+    "EXPERIMENT_PLAN.json": {
+      "bytes": 2099,
+      "sha256": "39e953ed859f191b1d25c11abebea564f670b18427f540098944e83c2599ca52"
+    },
+    "PROTOCOL_ZH.md": {
+      "bytes": 6121,
+      "sha256": "bb88860fd6b422a135da4b5d5759f0f9f84cc9edeefa9e6a085d4c9b63ae9c26"
+    },
+    "SOURCE_FREEZE.json": {
+      "bytes": 994,
+      "sha256": "d437b4a2eb9eab9732465fe53bce697d4e7fd1669e86f9fbe539f758f63ec304"
+    },
+    "run_v1/RESULT.json": {
+      "bytes": 64800,
+      "sha256": "591c017350d0599ead9cfff283cd71f6ca84d37a30a1ddd9e7f953596e6ef249"
+    },
+    "run_v1/OUTPUT_MANIFEST.json": {
+      "bytes": 108,
+      "sha256": "9fbaa0158fe81df872b4bda9aeba6e5ac9daa173602956e529ec2d706cab7773"
+    }
+  },
+  "executed_parent_modules": [
+    "exact_budget.py",
+    "tree_oracle.py"
+  ],
+  "historical_only_modules": [
+    "experiment_cases.py",
+    "run_reference.py"
+  ],
+  "reference_origin": {
+    "source_publication": "6878b495a1bc05f50927ee78f91204b8cd71e2de",
+    "actual_publication": "c929781ff81fc6aedc6d27c8ab32472810e69f8f",
+    "h_job": "1a2aa2b2d8c-d253-20cd1",
+    "request_sha256": "8db0c17b4bb269dc83e8f66f8f4bd973f70aac5693565aeaa7ed26d224d0a1a3",
+    "provenance": "Publication/H identities reported by Root; author fully read all nine listed local files. No new H or Git verification is claimed."
+  },
+  "scalar_semantics": {
+    "gamma": 2,
+    "phi": "1/y",
+    "inverse": "1/u",
+    "domain_y": "positive Fraction",
+    "domain_u": "positive Fraction",
+    "legacy_moment_field": "positive transformed objective U; not exp(-eta reward)",
+    "retained_tree_q": "positive discrete integrating-factor increments D",
+    "root_information": "trivial before the declared chance nodes",
+    "root_aggregator": "inverse(sum_j x_j phi(Y_j))",
+    "physical_cost": "expectation under the unmodified physical chance law; no D weighting"
+  },
+  "preserved_results": "Historical fourteen cases are not current sixteen-case results; old sources and outputs remain unchanged."
+}
