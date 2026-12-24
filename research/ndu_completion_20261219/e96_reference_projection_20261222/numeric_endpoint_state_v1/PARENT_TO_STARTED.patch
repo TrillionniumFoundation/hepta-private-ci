@@ -1,0 +1,274 @@
+--- parent/e96_search.py
++++ candidate/e96_search.py
+@@ -4,7 +4,9 @@
+ 
+ CHECKS = {"root_net_CE_strict_increase", "mean_quality_nondecrease",
+           "mean_pixel_error_nonincrease", "actual_reference_Armijo_quarter", "mean_path_MAC_nonincrease"}
++WORD_STATUS = {"word_reference_qualified", "word_reference_rejected", "word_reference_bounds_unresolved"}
++FINAL_SLOT = {"word_reference_rejected", "word_reference_bounds_unresolved",
++              "cheap_rejected", "evaluated_rejected", "accepted",
+-FINAL_SLOT = {"qualification_rejected", "cheap_rejected", "evaluated_rejected", "accepted",
+               "not_run_after_first_accept", "failed_incomplete", "not_run_due_failure",
+               }
+ 
+@@ -19,13 +21,17 @@
+             need(len(candidates[seed]) == 8
+                  and [(v["seed"], v["k"]) for v in candidates[seed]]
+                      == [(seed, k) for k in range(8)], "frozen_eight_candidate_order")
++            need(all(v["schema"]=="hepta.e96.robust-vertex.word-slot.v1"
++                     and v["status"] in WORD_STATUS and type(v["qualified"]) is bool
++                     and v["qualified"] is (v["status"]=="word_reference_qualified")
++                     and v["reference_rows_checked"]==2048
++                     and v["all_original_rows_rechecked_on_actual_stored_step"] is True
++                     for v in candidates[seed]),"complete_fixed_word_statuses_without_assumed_success")
+-            need(all(v["schema"]=="hepta.e96.strict-plus-sparse.slot.v1"
+-                     and v["qualified"] is True for v in candidates[seed]),
+-                 "same_fixed_actual_24_mixed_slots_all_qualified")
+             for k, value in enumerate(candidates[seed]):
+                 need(type(value["qualified"]) is bool, "boolean_candidate_qualification")
+                 self.slots[(seed, k)] = dict(seed=seed, k=k, state="planned",
++                    qualified=value["qualified"], word_reference_status=value["status"],
++                    physical_attempted=False, decision=None)
+-                    qualified=value["qualified"], physical_attempted=False, decision=None)
+ 
+     def next(self):
+         need(self.active is None and self.failed is None, "one_active_trial_no_failed_resume")
+@@ -37,7 +43,7 @@
+             if seed in self.selected:
+                 row["state"] = "not_run_after_first_accept"
+             elif not row["qualified"]:
++                row["state"] = row["word_reference_status"]
+-                row["state"] = "qualification_rejected"
+             else:
+                 row["state"] = "reserved"
+                 self.active = key
+@@ -84,14 +90,22 @@
+         seeds = {}
+         for seed in SEEDS:
+             rows = [self.slots[(seed, k)] for k in range(8)]
++            attempted=any(r["physical_attempted"] for r in rows)
++            unresolved=any(r["word_reference_status"]=="word_reference_bounds_unresolved" for r in rows)
+             status = ("accepted" if seed in self.selected and complete else "provisional_selection"
++                      if seed in self.selected else "incomplete" if not complete
++                      else "not_accepted_with_word_reference_unresolved" if unresolved
++                      else "all_attempted_endpoints_rejected" if attempted else "all_word_slots_rejected")
+-                      if seed in self.selected else "all_rejected" if complete else "incomplete")
+             seeds[str(seed)] = dict(status=status, selected_k=self.selected.get(seed),
+                 accepted_for_retained_training_domain=complete and seed in self.selected,
+                 selection_provisional=not complete and seed in self.selected,
++                started=attempted,word_reference_qualified_slots=[r["k"] for r in rows if r["qualified"]],
++                word_reference_unresolved_slots=[r["k"] for r in rows
++                    if r["word_reference_status"]=="word_reference_bounds_unresolved"],
+                 slots=rows, real_holdout_qualified=False, production_adopted=False)
+         return dict(complete=complete, failed=self.failed, active=self.active, cursor=self.cursor,
+             order=[dict(seed=s, k=k) for s, k in self.order], seeds=seeds,
++            started_seeds=sorted({s for (s,k),r in self.slots.items() if r["physical_attempted"]}),
+             physical_attempts=sum(r["physical_attempted"] for r in self.slots.values()),
+             completed_trials=sum(r["state"] in {"accepted", "evaluated_rejected", "cheap_rejected"}
+                                  for r in self.slots.values()),
+--- parent/e96_saved_control.py
++++ candidate/e96_saved_control.py
+@@ -14,10 +14,10 @@
+ def candidate_plan(boot, root, helper, exact, observation):
+     from e96_endpoint_inputs import load_tables
+     tables,sources,models=load_tables(root,boot.checkpoint,observation)
++    return dict(schema="hepta.e96.fixed-robust-word-candidates.v1",
+-    return dict(schema="hepta.e96.fixed-mixed-candidates.v1",
+         candidates={str(seed):tables[seed] for seed in SEEDS},source_bindings=sources,
++        model_bindings=models,reference_method="saved_numeric_direction_exact_actual_word_rows",
++        parameter_dimension=96,radius="1/16",box_norm="infinity",mean_path_MAC_hard_constraint=True,
+-        model_bindings=models,reference_method="saved_strict64_plus_sparse32",
+-        parameter_dimension=96,rho="1/16",old_radius="1/16",mean_path_MAC_hard_constraint=True,
+         k=list(range(8)),schedule="k-major_then_seed_ascending",
+         new_model_evaluations_here=0,new_gradient_calls=0)
+ 
+@@ -50,13 +50,13 @@
+             label = str(seed)
+             proposed = tables[label][k]
+             row = dict(seed=seed, k=k, state="planned", qualified=proposed["qualified"],
++                       word_reference_status=proposed["status"],physical_attempted=False, decision=None)
+-                       physical_attempted=False, decision=None)
+             slots[(seed, k)] = row
+             if label in selected:
+                 row["state"] = "not_run_after_first_accept"
+                 continue
+             if not proposed["qualified"]:
++                row["state"] = proposed["status"]
+-                row["state"] = "qualification_rejected"
+                 continue
+             boot.need(position < len(trials), "no_unresolved_trial_in_complete_search")
+             trial = trials[position]
+@@ -104,12 +104,20 @@
+     seeds = {}
+     for seed in SEEDS:
+         label = str(seed)
++        rows=[slots[(seed,k)] for k in range(8)]
++        started=any(r["physical_attempted"] for r in rows)
++        unknown=[r["k"] for r in rows if r["word_reference_status"]=="word_reference_bounds_unresolved"]
++        status=("accepted" if label in selected else "not_accepted_with_word_reference_unresolved"
++                if unknown else "all_attempted_endpoints_rejected" if started else "all_word_slots_rejected")
++        seeds[label] = dict(status=status,
+-        seeds[label] = dict(status="accepted" if label in selected else "all_rejected",
+             selected_k=selected.get(label), accepted_for_retained_training_domain=label in selected,
++            selection_provisional=False,started=started,
++            word_reference_qualified_slots=[r["k"] for r in rows if r["qualified"]],
++            word_reference_unresolved_slots=unknown,slots=rows,
+-            selection_provisional=False, slots=[slots[(seed, k)] for k in range(8)],
+             real_holdout_qualified=False, production_adopted=False)
+     wanted = dict(complete=True, failed=None, active=None, cursor=24,
+         order=[dict(seed=seed, k=k) for k in range(8) for seed in SEEDS], seeds=seeds,
++        started_seeds=sorted({t["seed"] for t in trials}),
+         physical_attempts=len(trials), completed_trials=len(trials),
+         real_holdout_qualified=False, production_adopted=False)
+     boot.need(helper.read_json(inner / "SEARCH_RESULT.json") == result["search"] == wanted
+--- parent/e96_saved_registry.py
++++ candidate/e96_saved_registry.py
+@@ -51,13 +51,15 @@
+     check("interval.CE_interval_calls",result["interval_work"].get("CE_interval_calls",0),2050*ce_count)
+     check("interval.actual_counts.domain",all(type(v) is int and v>=0 for v in result["interval_work"].values()),True)
+     reuse=stored.get("baseline_reuse",{})
++    started=sorted({t["seed"] for t in result["trials"]})
++    hits=(count-len(started))*512
++    expected_reuse=dict(origin_seeds=started,cache_hit_attempts=hits,cached_baseline_rows=hits,
+-    hits=(count-3)*512
+-    expected_reuse=dict(origin_seeds=[7103,8207,9301],cache_hit_attempts=hits,cached_baseline_rows=hits,
+         cached_reference_nodes_attempted=141*hits,cached_reference_nodes_returned=141*hits,
+         reused_rows_are_not_new_forward_or_compiler_calls=True)
+     check("baseline_reuse",reuse,expected_reuse)
+     check("baseline_parent.complete",baseline["complete"],True)
++    check("baseline_parent.started_seeds",baseline["started_seeds"],started)
++    check("baseline_parent.origin_rows",baseline["origin_rows"],512*len(started))
+-    check("baseline_parent.origin_rows",baseline["origin_rows"],1536)
+     check("baseline_parent.hit_rows",baseline["hit_rows"],hits)
+     check("saved_baseline_physical_arrays_hashed",cache["registered_work"]["baseline_physical_arrays_hashed"],count*512*26)
+     check("saved_baseline_physical_bytes_hashed",cache["registered_work"]["baseline_physical_bytes_hashed"],count*512*171952)
+--- parent/e96_backtrack_saved.py
++++ candidate/e96_backtrack_saved.py
+@@ -40,7 +40,7 @@
+     boot.need(driver["passed"] is True and driver["phase"] == "science" and driver["science_called"] is True
+               and driver["first_error"] is None and not driver["errors"]
+               and driver["identity_before"] == driver["identity_after"]
++              and result["schema"] == "hepta.e96.robust-vertex-backtrack-result.v1"
+-              and result["schema"] == "hepta.e96.baseline-reuse-backtrack-result.v1"
+               and result["cheap_then_CE_enabled"] is result["physical_baseline_cache_enabled"] is True
+               and result["passed"] is True and result["failure"] is None
+               and result["work_plan_validated"] is True and result["plan"] == plan
+@@ -121,8 +121,10 @@
+     boot.save(output/"PARENT_BASELINE_PLAN.json",dict(schema="hepta.baseline-forward-reuse.parent-plan.v1",
+         physical_arrays=sorted(baseline_module.PHYSICAL),first_complete_trial_per_seed=True,
+         original_source=result["baseline_reuse"]["key_fields"]["source_freeze"],
++        child_read_caps=baseline_module.CAPS,started_seeds=sorted({t["seed"] for t in trials}),
++        expected_origin_rows=512*len({t["seed"] for t in trials}),
++        expected_hit_rows=(len(trials)-len({t["seed"] for t in trials}))*512,
++        new_model_calls=0,new_exp_log_calls=0))
+-        child_read_caps=baseline_module.CAPS,expected_origin_rows=1536,
+-        expected_hit_rows=(len(trials)-3)*512,new_model_calls=0,new_exp_log_calls=0))
+     baseline_closure,baseline_error=None,None
+     boot.load("staged_payload_saved",root/"execution/staged_payload_saved.py")
+     array_module=boot.load("hard_mac_saved_arrays",root/"execution/saved_hard_mac_arrays.py")
+--- parent/e96_backtrack_prototype.py
++++ candidate/e96_backtrack_prototype.py
+@@ -38,15 +38,16 @@
+             output.json("INPUT_ORDER.json", dict(ids=ids.tolist(), indices=list(range(512)),
+                 training_data=bindings["data"], unexposed_holdout=False,
+                 teachers_role="offline scoring only; never supplied to live features"))
++            output.json("CANDIDATE_PLAN.json", dict(schema="hepta.e96.fixed-robust-word-candidates.v1",
+-            output.json("CANDIDATE_PLAN.json", dict(schema="hepta.e96.fixed-mixed-candidates.v1",
+                 candidates={str(s): tables[s] for s in SEEDS}, source_bindings=direction_sources,
++                model_bindings=model_bindings,reference_method="saved_numeric_direction_exact_actual_word_rows",
++                parameter_dimension=96,radius="1/16",box_norm="infinity",
+-                model_bindings=model_bindings,reference_method="saved_strict64_plus_sparse32",
+-                parameter_dimension=96,rho="1/16",old_radius="1/16",
+                 mean_path_MAC_hard_constraint=True,
+                 k=list(range(8)), schedule="k-major_then_seed_ascending",
+                 new_model_evaluations_here=0, new_gradient_calls=0))
+             for seed in SEEDS:
+                 checkpoint()
++                need(tables[seed][0]["input_ids"]==ids.tolist(),"same_word_and_physical_input_order")
+                 model, original, metadata = admitted_model(bindings, seed, reads)
+                 models[seed], originals[seed] = model, original
+                 linear_bindings[seed] = ("linear" in vars(model), vars(model).get("linear"))
+@@ -158,7 +159,7 @@
+         output.close()
+     passed = complete and first is None and not output.errors
+     selection = search.report() if search is not None else dict(complete=False, failed=first, seeds={})
++    return dict(schema="hepta.e96.robust-vertex-backtrack-result.v1", passed=passed, failure=first,
+-    return dict(schema="hepta.e96.baseline-reuse-backtrack-result.v1", passed=passed, failure=first,
+         search=selection, endpoint_summaries=selection["seeds"], trials=trials,
+         actual_work=work.report(), phase_windows=windows, source_npz_reads=reads,
+         direction_sources=direction_sources, direction_admission=direction_admission,
+--- parent/baseline_reuse.py
++++ candidate/baseline_reuse.py
+@@ -198,10 +198,12 @@
+ 
+     def finish(self):
+         need(self.active is None and self.volume is None and self.failure is None
++             and not self.cleanup_failures
++             and set(self.origins) == self.started == {r["seed"] for r in self.closed}
++             and self.started <= set(SEEDS) and len(self.started) <= len(self.closed) <= 24,
+-             and not self.cleanup_failures and set(self.origins) == set(SEEDS) and 3 <= len(self.closed) <= 24,
+              "complete_baseline_reuse_sequence")
+         self.reads.read(self.frozen / "SOURCE_FREEZE.json", self.source_pin, 1 << 20)
++        for seed in sorted(self.started):
+-        for seed in SEEDS:
+             for name, expected in self.origins[seed]["files"].items():
+                 self.reads.read(self.output.root / name, expected)
+         self.reads.require_closed()
+@@ -218,7 +220,8 @@
+             evidence["closed"] = cleanup is None
+ 
+     def report(self):
++        return dict(schema="hepta.baseline-forward-reuse.actual-started.v1", complete=self.finished,
++            started_seeds=sorted(self.started),
+-        return dict(schema="hepta.baseline-forward-reuse.actual.v1", complete=self.finished,
+             failure=self.failure, cleanup_failures=list(self.cleanup_failures), cache_key=self.key, key_fields=self.key_fields,
+             origins={str(s): v for s, v in self.origins.items()}, closed_trials=list(self.closed),
+             active=None if self.active is None else dict(self.active), IO=self.reads.report(),
+--- parent/baseline_saved.py
++++ candidate/baseline_saved.py
+@@ -52,12 +52,15 @@
+         self.member_maximum={}
+         self.origin_count=self.hit_count=self.complete_trials=0
+         self.finished=False
++        self.started={t["seed"] for t in result["trials"]}
++        boot.need(all(type(seed) is int and seed in SEEDS for seed in self.started)
++            and self.cache["started_seeds"]==sorted(self.started),"actual_started_seed_set")
++        boot.need(self.cache["schema"]=="hepta.baseline-forward-reuse.actual-started.v1"
+-        boot.need(self.cache["schema"]=="hepta.baseline-forward-reuse.actual.v1"
+             and self.cache["complete"] is True and self.cache["failure"] is None and self.cache["active"] is None
+             and self.cache["cleanup_failures"] == []
+             and self.cache["CE_cache_enabled"] is self.cache["fallback_recomputation_allowed"] is False
+             and self.cache["original_forward_cost_is_counted_once"] is self.cache["path_MAC_metric_unchanged"] is True
++            and set(self.cache["origins"])=={str(s) for s in self.started},"complete_saved_baseline_reuse")
+-            and set(self.cache["origins"])=={"7103","8207","9301"},"complete_saved_baseline_reuse")
+         key=self.cache["key_fields"]
+         self.models,self.states=key["original_model_roles"],key["semantic_state"]
+         boot.need(set(self.models)==set(self.states)=={"7103","8207","9301"},"three_cache_role_and_state_sets")
+@@ -158,7 +161,7 @@
+ 
+     def finish(self):
+         need,result=self.boot.need,self.result
++        need(self.active is None and self.ready==self.started and self.origin_count==512*len(self.started)
+-        need(self.active is None and self.ready==set(SEEDS) and self.origin_count==1536
+              and self.origin_count+self.hit_count==512*len(result["trials"])
+              and self.complete_trials==len(result["trials"]),"all_origins_and_hits_checked")
+         closed,events,expected_bytes=[],[],0
+@@ -198,7 +201,7 @@
+                     event(self.inner/name,self.files[name],None)
+                 seen.add(seed)
+         event(source,source_id,source_id)
++        for seed in sorted(self.started):
+-        for seed in SEEDS:
+             origin=self.cache["origins"][str(seed)]
+             wanted_raw={n:result["io_before_final_result"]["raw_reserved_bytes"][n]
+                         for n in names(seed,origin["k"]) if n.endswith(".jsonl.gz")}
+@@ -238,7 +241,8 @@
+                  and all(type(v) is int for v in io["byte_reservations"][key].values()),
+                  "independent_byte_reservation_refold:"+key)
+         self.finished=True
++        return dict(schema="hepta.baseline-forward-reuse.parent-closure.started.v1",complete=True,
++            started_seeds=sorted(self.started),
+-        return dict(schema="hepta.baseline-forward-reuse.parent-closure.v1",complete=True,
+             origin_rows=self.origin_count,hit_rows=self.hit_count,trials=self.complete_trials,
+             cache_key=self.key,actual_child_cache_IO=wanted,new_parent_model_calls=0,new_parent_exp_log_calls=0,
+             scope="Independent origin/byte/state/IO join; forward provenance is the original complete trace.")
