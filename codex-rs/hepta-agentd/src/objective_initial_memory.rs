@@ -8,6 +8,7 @@ use codex_hepta_learning_ledger::RunStartAppendReceipt;
 use codex_hepta_learning_ledger::RunStartRecordV1;
 use codex_hepta_objective::decode_objective_function_v1;
 use codex_hepta_types::AuthorityPosture;
+use codex_hepta_types::StableId;
 
 use crate::AgentdError;
 use crate::AgentdMethod;
@@ -125,6 +126,40 @@ impl AgentdInitialMemorySourceV1 {
             ));
         }
         Ok(())
+    }
+
+    /// Resolve the principal only through this original signed publication.
+    /// This read does not keep the daemon alive or create a new observation.
+    pub(crate) fn current_admission_principal(&self) -> Result<StableId, AgentdError> {
+        let state = self
+            .owner
+            .upgrade()
+            .ok_or_else(|| unavailable("the original Agentd owner retired"))?;
+        self.require_current(&state)?;
+        StableId::new(self.expected.owner().as_str())
+            .map_err(|error| unavailable(&format!("original admission principal: {error}")))
+    }
+
+    pub(crate) fn require_admission_memory(
+        &self,
+        memory: &AgentdOwnedMemoryCandidatesV1,
+    ) -> Result<StableId, AgentdError> {
+        if !Weak::ptr_eq(&self.owner, &memory.source.owner)
+            || self.expected != memory.source.expected
+            || self.objective_id != memory.source.objective_id
+            || self.objective_revision != memory.source.objective_revision
+        {
+            return Err(unavailable(
+                "admission material names another original Memory source",
+            ));
+        }
+        let principal = self.current_admission_principal()?;
+        if memory.response.input.owner_agent_id != principal.as_str() {
+            return Err(unavailable(
+                "admission material changed the original Memory principal",
+            ));
+        }
+        Ok(principal)
     }
 
     /// Execute the unchanged bounded query, live authority, Objective, ranker,

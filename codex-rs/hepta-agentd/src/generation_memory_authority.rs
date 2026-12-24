@@ -26,6 +26,10 @@ use codex_hepta_types::StableId;
 use crate::AgentdError;
 use crate::AgentdOwnedMemoryCandidatesV1;
 
+#[path = "generation_memory_authority_reader.rs"]
+mod reader;
+pub use reader::AgentdAuthorityAdmissionReaderV1;
+
 fn namespace(record: &ContextAdmissionRecordV2) -> AuthorityLeaseScopeV1 {
     AuthorityLeaseScopeV1 {
         operation_class: "context-admission-v2".into(),
@@ -172,21 +176,20 @@ impl AgentdAuthorityAdmissionSessionV1 {
             leases.push(current_record(&cut, record, principal.as_str())?.clone());
         }
         let initial = snapshot(&cut, &records[0], initial_id, None)?;
-        let mut identity = b"hepta.agentd.context-authority-reader.v1\0".to_vec();
-        identity.extend_from_slice(&(cut.owner_id.len() as u64).to_le_bytes());
-        identity.extend_from_slice(cut.owner_id.as_bytes());
-        identity.extend_from_slice(&(principal.as_str().len() as u64).to_le_bytes());
-        identity.extend_from_slice(principal.as_str().as_bytes());
-        identity.extend_from_slice(records[0].scope_digest.as_array());
-        identity.extend_from_slice(records[0].authority_domain_digest.as_array());
-        identity.extend_from_slice(&authority_epoch.to_le_bytes());
+        let digest = reader_identity(
+            &cut.owner_id,
+            &principal,
+            records[0].scope_digest,
+            records[0].authority_domain_digest,
+            authority_epoch,
+        );
         Ok(Self {
             verifier,
             principal,
             scope,
             records,
             leases,
-            digest: Digest32::of_bytes(&identity),
+            digest,
             initial_frontier: cut.frontier,
             initial,
             successor_id,
@@ -352,6 +355,24 @@ fn current_record<'a>(
         ));
     }
     Ok(lease)
+}
+
+fn reader_identity(
+    owner_id: &str,
+    principal: &StableId,
+    scope_digest: Digest32,
+    authority_domain_digest: Digest32,
+    authority_epoch: u64,
+) -> Digest32 {
+    let mut identity = b"hepta.agentd.context-authority-reader.v1\0".to_vec();
+    identity.extend_from_slice(&(owner_id.len() as u64).to_le_bytes());
+    identity.extend_from_slice(owner_id.as_bytes());
+    identity.extend_from_slice(&(principal.as_str().len() as u64).to_le_bytes());
+    identity.extend_from_slice(principal.as_str().as_bytes());
+    identity.extend_from_slice(scope_digest.as_array());
+    identity.extend_from_slice(authority_domain_digest.as_array());
+    identity.extend_from_slice(&authority_epoch.to_le_bytes());
+    Digest32::of_bytes(&identity)
 }
 
 fn invalid(detail: impl std::fmt::Display) -> AgentdError {

@@ -4,7 +4,6 @@
 
 use std::sync::Arc;
 use std::sync::Mutex;
-use std::sync::OnceLock;
 use std::sync::atomic::AtomicBool;
 use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
@@ -28,7 +27,7 @@ use codex_hepta_contracts::authority_lease::AuthorityLeaseScopeV1;
 use codex_hepta_types::Digest32;
 use pretty_assertions::assert_eq;
 
-use crate::AgentdAuthorityAdmissionSessionV1;
+use crate::AgentdAuthorityAdmissionReaderV1;
 use crate::AgentdError;
 use crate::AgentdMemoryPhysicalAdaptersV1;
 use crate::AgentdMemoryPhysicalMaterialsV1;
@@ -37,6 +36,7 @@ use crate::AgentdOwnedMemoryCandidatesV1;
 use crate::issue_context_admission_record_v1;
 
 use super::cut_digest;
+use super::digest;
 use super::id;
 use super::physical_fixture::Adapters as QualificationAdapters;
 use super::physical_fixture::Host;
@@ -76,28 +76,22 @@ impl AuthorityFrontierStore<AuthorityLeaseFrontier> for Frontier {
 // Its only admission implementation is the real, once-bound read capability.
 struct BoundAuthorityAdapters {
     qualification: QualificationAdapters,
-    reader: OnceLock<AgentdAuthorityAdmissionSessionV1>,
+    reader: AgentdAuthorityAdmissionReaderV1,
     successor_calls: AtomicUsize,
     observed_successors: Mutex<Vec<ContextAdmissionSnapshotV2>>,
 }
 
 impl ContextAdmissionVerifierV2 for BoundAuthorityAdapters {
     fn verifier_digest(&self) -> Digest32 {
-        self.reader
-            .get()
-            .map_or(Digest32::ZERO, |reader| reader.verifier_digest())
+        self.reader.verifier_digest()
     }
 
     fn verify_record(&self, record: &ContextAdmissionRecordV2) -> bool {
-        self.reader
-            .get()
-            .is_some_and(|reader| reader.verify_record(record))
+        self.reader.verify_record(record)
     }
 
     fn verify_snapshot(&self, snapshot: &ContextAdmissionSnapshotV2) -> bool {
-        self.reader
-            .get()
-            .is_some_and(|reader| reader.verify_snapshot(snapshot))
+        self.reader.verify_snapshot(snapshot)
     }
 }
 
@@ -138,11 +132,7 @@ impl AgentdMemoryPhysicalAdaptersV1 for BoundAuthorityAdapters {
         predecessor: &VerifiedAdmissionSnapshotV2,
     ) -> Result<ContextAdmissionSnapshotV2, AgentdError> {
         self.successor_calls.fetch_add(1, Ordering::SeqCst);
-        let reader = self
-            .reader
-            .get()
-            .ok_or_else(|| AgentdError::Protocol("authority reader is not bound".into()))?;
-        let raw = reader.current_successor(predecessor)?;
+        let raw = self.reader.current_successor(predecessor)?;
         self.observed_successors
             .lock()
             .map_err(|_| AgentdError::Protocol("successor observations poisoned".into()))?
@@ -151,15 +141,24 @@ impl AgentdMemoryPhysicalAdaptersV1 for BoundAuthorityAdapters {
     }
 }
 
+#[derive(Clone, Copy)]
+enum ReaderCheck {
+    Ordinary,
+    WithdrawPublication,
+    WrongNamespace,
+}
+
 async fn consume_with_actual_authority(foreign_principal: bool, revoke_during_body: bool) {
+    consume_reader_case(foreign_principal, revoke_during_body, ReaderCheck::Ordinary).await;
+}
+
+async fn consume_reader_case(
+    foreign_principal: bool,
+    revoke_during_body: bool,
+    check: ReaderCheck,
+) {
     let (test, model, source) = physical_probe(/*extra*/ None).await;
     let host = Host::new();
-    let adapters = Arc::new(BoundAuthorityAdapters {
-        qualification: QualificationAdapters::new(),
-        reader: OnceLock::new(),
-        successor_calls: AtomicUsize::new(0),
-        observed_successors: Mutex::new(Vec::new()),
-    });
     let directory = tempfile::tempdir().expect("separate authority directory");
     let frontier = Arc::new(Frontier(Mutex::new(
         AuthorityLeaseFrontier::for_empty_epoch(1).expect("original empty epoch"),
@@ -170,6 +169,30 @@ async fn consume_with_actual_authority(foreign_principal: bool, revoke_during_bo
         frontier,
     )
     .expect("original persistent authority and actual system clock");
+    let reader = AgentdAuthorityAdmissionReaderV1::for_source(
+        registry.verifier(),
+        1,
+        &source,
+        digest(if matches!(check, ReaderCheck::WrongNamespace) {
+            "qualification.wrong-physical-scope"
+        } else {
+            "qualification.physical-scope"
+        }),
+        digest("qualification.physical-domain"),
+    )
+    .expect("original signed source fixes the pre-read principal and namespace");
+    let adapters = Arc::new(BoundAuthorityAdapters {
+        qualification: QualificationAdapters::new(),
+        reader,
+        successor_calls: AtomicUsize::new(0),
+        observed_successors: Mutex::new(Vec::new()),
+    });
+    let stable_identity = adapters.verifier_digest();
+    assert!(!stable_identity.is_zero());
+    assert!(
+        adapters.reader.initial_snapshot().is_err(),
+        "no unbound snapshot grant"
+    );
     let mut admin = Some(registry);
     let contributor = source
         .physical_input(
@@ -184,6 +207,7 @@ async fn consume_with_actual_authority(foreign_principal: bool, revoke_during_bo
         .read_for_materials(host.input("actual-record-owner"))
         .await
         .expect("one original Memory/rank read");
+    assert_eq!(adapters.verifier_digest(), stable_identity);
     let original = read.memory().observation().clone();
     assert_eq!(read.rank_predictions().model_pin(), &model.pin);
     let mut materials = adapters
@@ -223,19 +247,20 @@ async fn consume_with_actual_authority(foreign_principal: bool, revoke_during_bo
         .expect("actual durable revoke");
     let frontier_before = owner.frontier().expect("committed original owner frontier");
     let verifier = owner.verifier();
-    let reader = AgentdAuthorityAdmissionSessionV1::open_for_memory(
-        verifier.clone(),
-        1,
+    let bound = adapters.reader.bind_memory(
         read.memory(),
         records.clone(),
         id("actual-record-initial"),
         id("actual-record-successor"),
     );
-    if foreign_principal {
+    if foreign_principal || matches!(check, ReaderCheck::WrongNamespace) {
         assert!(
-            reader.is_err(),
-            "the same exact record digest from another principal is denied"
+            bound.is_err(),
+            "foreign principal or namespace cannot bind the exact records"
         );
+        assert_eq!(adapters.verifier_digest(), stable_identity);
+        assert!(!adapters.verify_record(&records[0]));
+        assert!(adapters.reader.initial_snapshot().is_err());
         assert_eq!(owner.frontier().expect("unchanged issuer"), frontier_before);
         assert_eq!(adapters.successor_calls.load(Ordering::SeqCst), 0);
         assert_eq!(cut_digest(&test).await, memory_before);
@@ -243,25 +268,79 @@ async fn consume_with_actual_authority(foreign_principal: bool, revoke_during_bo
         test.stop().await;
         return;
     }
-    let reader = reader.expect("public entry binds the sealed Memory owner principal");
-    let raw = reader
+    bound.expect("public once binding preserves the pre-read source principal and identity");
+    assert_eq!(adapters.verifier_digest(), stable_identity);
+    assert!(
+        adapters
+            .reader
+            .bind_memory(
+                read.memory(),
+                records.clone(),
+                id("duplicate-initial"),
+                id("duplicate-successor"),
+            )
+            .is_err(),
+        "a second material binding cannot replace the first"
+    );
+    assert_eq!(owner.frontier().expect("no binding write"), frontier_before);
+    let raw = adapters
+        .reader
         .initial_snapshot()
         .expect("live complete original authority cut");
     assert_eq!(raw.revoked_admission_ids, vec![other.admission_id]);
-    assert!(adapters.reader.set(reader).is_ok());
-    materials.request.admission_verifier_digest = adapters.verifier_digest();
-    materials.snapshot = verify_admission_snapshot_v2(raw, adapters.as_ref())
+    // Only this explicit qualification request is authored here. It names the
+    // real identity captured before the selected read; no generation grant is claimed.
+    materials.request.admission_verifier_digest = stable_identity;
+    materials.snapshot = verify_admission_snapshot_v2(raw.clone(), adapters.as_ref())
         .expect("actual persistent owner authentication replaces fixture snapshot");
+    assert_eq!(materials.snapshot.verifier_digest(), stable_identity);
+    if matches!(check, ReaderCheck::WithdrawPublication) {
+        test.owner
+            .take(&id(&test.request.body.run_id))
+            .expect("original publication owner")
+            .expect("withdraw the actual publication");
+        assert!(!adapters.verify_record(&records[0]));
+        assert!(!adapters.verify_snapshot(&raw));
+        assert!(adapters.reader.initial_snapshot().is_err());
+        assert!(
+            adapters
+                .reader
+                .current_successor(&materials.snapshot)
+                .is_err()
+        );
+        assert!(
+            AgentdAuthorityAdmissionReaderV1::for_source(
+                verifier.clone(),
+                1,
+                &source,
+                digest("qualification.physical-scope"),
+                digest("qualification.physical-domain"),
+            )
+            .is_err()
+        );
+        assert_eq!(adapters.verifier_digest(), stable_identity);
+        assert_eq!(
+            owner.frontier().expect("no authority write"),
+            frontier_before
+        );
+        assert_eq!(adapters.successor_calls.load(Ordering::SeqCst), 0);
+        assert_eq!(cut_digest(&test).await, memory_before);
+        drop(read);
+        test.stop().await;
+        return;
+    }
     let (proposal, evidence) = read
         .compile(materials)
         .await
         .expect("consume exactly the admitted Memory receipt");
+    assert_eq!(adapters.verifier_digest(), stable_identity);
     let attempt = prepared(proposal, "independent qualification instruction");
     attempt
         .guard
         .revalidate_for_provider_attempt(attempt.binding.clone())
         .await
         .expect("original final-use guard");
+    assert_eq!(adapters.verifier_digest(), stable_identity);
     let revoked = Arc::new(AtomicBool::new(false));
     if revoke_during_body {
         let owner = admin
@@ -281,6 +360,7 @@ async fn consume_with_actual_authority(foreign_principal: bool, revoke_during_bo
         }));
     }
     let result = attempt.observer.observe_encoded_body(&attempt.body).await;
+    assert_eq!(adapters.verifier_digest(), stable_identity);
     assert_eq!(adapters.successor_calls.load(Ordering::SeqCst), 2);
     if revoke_during_body {
         assert!(
@@ -364,6 +444,9 @@ async fn consume_with_actual_authority(foreign_principal: bool, revoke_during_bo
     assert_eq!(cut_digest(&test).await, memory_before);
     test.stop().await;
 }
+
+#[path = "objective_memory_authority_reader_tests.rs"]
+mod stable_reader;
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn physical_memory_public_authority_reader_reaches_original_guard_and_body() {
