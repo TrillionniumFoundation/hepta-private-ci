@@ -562,3 +562,16 @@ python3 stable_eval.py
 python3 stable_live.py "$DEBIT" "$STABLE"
 python3 verify_stable.py
 ~~~
+
+## 25　变化的递归风险
+
+完成第 21、24 节后，先做校准再做外层配对。test_nested、test_band 和 verify_nested 可在没有录制的情况下复核。
+
+~~~
+python3 test_nested.py
+python3 test_band.py
+python3 nested_fit.py
+python3 nested_eval.py
+python3 nested_pairs.py
+python3 verify_nested.py
+~~~
