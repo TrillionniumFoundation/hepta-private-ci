@@ -32,6 +32,10 @@ mod final_use;
 use final_use::CanonicalSourceFactory;
 use final_use::CanonicalUse;
 
+#[path = "objective_memory_dispatch_generation.rs"]
+mod generation;
+pub use generation::AgentdCanonicalGenerationMemoryTurnConfigurationV1;
+
 /// Explicit host-produced request material, not an authority or serialized
 /// request API. A registered invocation producer must derive this from its real
 /// request composition. No query, target, text or numerical utility is guessed.

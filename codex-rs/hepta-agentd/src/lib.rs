@@ -399,6 +399,7 @@ pub use topology_plasticity_host::rollover_agentd_topology_writer_v1;
 
 use control::AgentdControlServer;
 use event_buffer::EventBuffer;
+pub use state::AgentdCanonicalGenerationMemoryTurnConfigurationV1;
 pub use state::AgentdCanonicalMemoryPolicyConfigurationV1;
 pub use state::AgentdCanonicalMemoryPolicyObservationV1;
 pub use state::AgentdCanonicalMemoryPolicyV1;

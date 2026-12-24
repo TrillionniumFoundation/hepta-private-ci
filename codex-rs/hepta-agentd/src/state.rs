@@ -65,6 +65,7 @@ mod memory_dispatch;
 mod objective_recovery;
 #[path = "state_objective_submit.rs"]
 mod objective_submit;
+pub use memory_dispatch::AgentdCanonicalGenerationMemoryTurnConfigurationV1;
 pub use memory_dispatch::AgentdObjectiveMemoryTurnInputV1;
 pub use memory_dispatch::AgentdObjectiveMemoryTurnRouteV1;
 pub(crate) use memory_dispatch::MemoryTurnAdmission;
