@@ -12,7 +12,7 @@ LIGHT = "summarize review check_program check_holdout check_dictionary check_pro
 NUMERIC = (
     "check_dynamics check_cuda check_adjoint check_mnist check_patch check_factor check_time "
     "check_smooth check_retrieval check_intensity check_chart check_transfer check_grow check_span "
-    "check_prefix check_fashion check_flow check_writer orientation check_choice check_selection"
+    "check_prefix check_fashion check_flow check_writer orientation check_choice check_selection check_moment_editor check_retention check_precision"
 ).split()
 
 

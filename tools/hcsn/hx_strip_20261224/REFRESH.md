@@ -24,3 +24,14 @@
 python refresh.py > "$out/branch_refresh.json"
 cmp "$out/branch_refresh.json" branch_refresh.json
 ```
+
+## 第二次复查
+
+2026-12-24 16:25 UTC 再次读取远端。主树仍为 `c85ff8b89`，5,903 个头、5,877 个不同尖端。与 15:13 名单逐位置比较，有五项移动。四个其他尖端相对各自上一份树的变动文件数为 273、208、30、94，各自新增的匹配源码对象数均为 0。本分支从 `2438d016` 到 `5fe3b5d5` 变动 52 个文件，新增 39 个匹配源码对象。
+
+[第二份清单](branch_second.json)相对 5,902 个头的同一基准重算，核验 174 份新增匹配源码共 802,523 字节。前两次的统计有交叠，不能累加。重算需要相应 Git 对象。以下以保存的头部变动重建差分，无需再读当日远端。
+
+```bash
+python -c 'import json,refresh; refresh.audit(json.load(open("branch_second.json"))["delta"])' > "$out/branch_second.json"
+cmp "$out/branch_second.json" branch_second.json
+```
