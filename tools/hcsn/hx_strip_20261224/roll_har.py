@@ -48,6 +48,8 @@ def pool(x):
 
 
 class Encoder(nn.Module):
+    reduce = staticmethod(pool)
+
     def __init__(self, arm):
         super().__init__()
         self.arm = arm
@@ -80,13 +82,13 @@ class Encoder(nn.Module):
             q, k, v = self.qkv(x).unflatten(-1, (3, 2, 4)).permute(2, 0, 3, 1, 4).unbind()
             a = F.scaled_dot_product_attention(q, k, v, is_causal=True)
             h = self.norm1(x + self.out(a.transpose(1, 2).flatten(2)))
-            return pool(self.norm2(h + self.ff(h)))
+            return self.reduce(self.norm2(h + self.ff(h)))
         if self.arm == "tied":
             x = (x + self.position).unsqueeze(1)
             y = F.scaled_dot_product_attention(x, x, x, is_causal=True).squeeze(1)
-            return pool(torch.tanh(self.out(y)))
+            return self.reduce(torch.tanh(self.out(y)))
         x = native(x, mode=self.arm)[0] / self.scale
-        return pool(native(self.out(x), mode=self.arm)[0] / self.scale)
+        return self.reduce(native(self.out(x), mode=self.arm)[0] / self.scale)
 
     def forward(self, x):
         return self.head(self.features(x))
@@ -136,10 +138,10 @@ def closed(net, train, val, test):
     )
 
 
-def trial(seed, arm, splits):
+def trial(seed, arm, splits, factory=Encoder):
     train, val, test = splits
     torch.manual_seed(seed)
-    net = Encoder(arm)
+    net = factory(arm)
     direct = closed(deepcopy(net), train, val, test)
     g = torch.Generator().manual_seed(seed + 333)
     orders = [torch.randperm(len(train[0]), generator=g).split(BATCH) for _ in range(EPOCHS)]
