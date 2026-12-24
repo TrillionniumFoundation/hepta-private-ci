@@ -6,7 +6,7 @@ from allocation import MASKS, optimize
 from saved import check
 
 
-def test():
+def run_checks():
     # Text is always the minimum. The remaining problem is separable and quadratic.
     q0 = np.array([[.05,.60,.65,.75]])
     g = np.array([[.16,.11,.022]])
@@ -47,5 +47,9 @@ def test():
     return dict(analytic=2,mesh_points=len(grid),problems=count,max_support_gap=max_gap)
 
 
+def test():
+    run_checks()
+
+
 if __name__=="__main__":
-    print(json.dumps(test()))
+    print(json.dumps(run_checks()))
