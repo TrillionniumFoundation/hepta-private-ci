@@ -88,6 +88,11 @@ def calc(part, arms=ARMS, mapping=transform, prefix="channel"):
         sec = cpu() - tic
         tic = cpu()
         v, _ = field.prepare(*y)
+        # A training-constant channel has no learned coefficients. Explicitly mask it
+        # so a previously unseen event cannot amplify rounding via the scale floor.
+        for arr in v:
+            inactive = np.all(arr[:168] == 0, axis=(0, 1, 2))
+            arr[..., inactive] = 0.0
         ref, _ = field.prepare(*raw)
         error = [float(np.sqrt(np.mean((a - b) ** 2))) for a, b in zip(v, ref)]
         z = field.design(*v)
