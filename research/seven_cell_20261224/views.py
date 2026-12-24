@@ -4,6 +4,7 @@ import ctypes
 from hashlib import sha256
 import json
 import math
+import sys
 from pathlib import Path
 import time
 
@@ -156,7 +157,11 @@ def run(torch=None, library=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--local-check", type=Path)
-    args = parser.parse_args()
+    # The Colab adapter can repeat this script's absolute path as argv[1].
+    argv = sys.argv[1:]
+    if len(argv) == 1 and Path(argv[0]).resolve() == Path(__file__).resolve():
+        argv = []
+    args = parser.parse_args(argv)
     if args.local_check:
         print(json.dumps(run(library=args.local_check), separators=(",", ":")))
     else:
