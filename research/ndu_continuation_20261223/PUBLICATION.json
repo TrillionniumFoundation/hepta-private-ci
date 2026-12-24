@@ -1157,5 +1157,161 @@
       "publication_method"
     ],
     "meaning": "These legacy fields describe the initial publication; later component objects bind their own exact source and results commits. They do not assert equality of a current local checkout with the latest research branch."
+  },
+  "saved_law_payload_reweight": {
+    "source_commit": "09c0a0d5a87644e6e4cce3e37e197ba2a278062c",
+    "results_commit": "cfbbd68df159196035c65699314d584832a0dee1",
+    "native_job": "1a2a579b54f-d253-16ef8",
+    "native_exit_code": 0,
+    "executions": 1,
+    "counts": {
+      "aggregate_cells": 12,
+      "context_cells": 96,
+      "original_leaf_scores": 1168,
+      "original_payload_occurrences": 1216,
+      "original_trees": 16,
+      "resolutions": 3,
+      "weighted_leaf_records": 7008
+    },
+    "source_manifest_sha256": "90ac1699c6a815bacca833c1815e7121fc7defbbfde93b170b86497bf9d968f9",
+    "summary": {
+      "bytes": 39948,
+      "sha256": "ab86b570d7e6b0f0cb5b3c9c9bc49834c5c9ae8e53cf015cd3286dd640ba36fc"
+    },
+    "archive": {
+      "bytes": 1321845,
+      "sha256": "bdca62198f40d45d8ec2f52abb46a293e06b838a7e26bee9cdffec5bb5b09d39",
+      "members": 197,
+      "raw_bytes": 10260498
+    },
+    "mean_conditional_CE_attribution": {
+      "m16": {
+        "after_minus_before": [
+          "-93626007140047",
+          "18014398509481984"
+        ],
+        "interaction": [
+          "-5752464086925",
+          "18014398509481984"
+        ],
+        "law": [
+          "253560271682019",
+          "36028797018963968"
+        ],
+        "law_first": [
+          "16207045985559",
+          "2251799813685248"
+        ],
+        "law_second": [
+          "123903903797547",
+          "18014398509481984"
+        ],
+        "payload_and_feedback": [
+          "-440812285962113",
+          "36028797018963968"
+        ],
+        "payload_first": [
+          "-108764955468797",
+          "9007199254740992"
+        ],
+        "payload_second": [
+          "-223282375024519",
+          "18014398509481984"
+        ]
+      },
+      "continuous_floor": {
+        "after_minus_before": [
+          "-107042763332913",
+          "9007199254740992"
+        ],
+        "interaction": [
+          "46323482697",
+          "18014398509481984"
+        ],
+        "law": [
+          "15986756173993",
+          "36028797018963968"
+        ],
+        "law_first": [
+          "498138521603",
+          "1125899906842624"
+        ],
+        "law_second": [
+          "8016539828345",
+          "18014398509481984"
+        ],
+        "payload_and_feedback": [
+          "-444157809505645",
+          "36028797018963968"
+        ],
+        "payload_first": [
+          "-222102066494171",
+          "18014398509481984"
+        ],
+        "payload_second": [
+          "-111027871505737",
+          "9007199254740992"
+        ]
+      },
+      "m256": {
+        "after_minus_before": [
+          "-213922998334267",
+          "18014398509481984"
+        ],
+        "interaction": [
+          "-192313170611",
+          "9007199254740992"
+        ],
+        "law": [
+          "8058283216285",
+          "18014398509481984"
+        ],
+        "law_first": [
+          "515662274181",
+          "1125899906842624"
+        ],
+        "law_second": [
+          "3932985022837",
+          "9007199254740992"
+        ],
+        "payload_and_feedback": [
+          "-27747660193819",
+          "2251799813685248"
+        ],
+        "payload_first": [
+          "-221788968379941",
+          "18014398509481984"
+        ],
+        "payload_second": [
+          "-222173594721163",
+          "18014398509481984"
+        ]
+      }
+    },
+    "interpretation": "Positive law contribution and negative payload/feedback contribution under all three frozen laws. Descriptive saved-path reweighting, not neural parameter-causal interventions.",
+    "model_calls": 0,
+    "target_payload_reads": 0,
+    "adopted_new_policy": false
+  },
+  "exact_policy_bridge": {
+    "source_commit": "918bc5b3019c76653340f14c73d6eb02d3b3ee05",
+    "results_commit": "3cc4d6f77c15126fa4f1aadf607d7fa10d66d908",
+    "source_manifest_sha256": "e672a3a07b93bc01bdca1cb452a2fd795411d00389f9f21a848cb49ce6b13fd5",
+    "native_job": "1a2a57fb731-d253-16f8f",
+    "native_exit_code": 0,
+    "reference_executions": 1,
+    "valid_cases": 12,
+    "hia_abi_admitted_cases": 11,
+    "expected_rejections": 21,
+    "rounding_boundary_points": 168,
+    "count16_action_checks": 2688,
+    "result": {
+      "bytes": 22579,
+      "sha256": "e197f6af56507393cdd6f05a4aa477fb86db870c916d3ac95c408559979c9ada"
+    },
+    "HIA_native_execution": false,
+    "model_calls": 0,
+    "random_samples": 0,
+    "scope": "Declared-profile exact host conversion and fixed checks; no exhaustive F32 verification, RNG qualification, new HIA proof, speed or semantic-quality claim."
   }
 }
