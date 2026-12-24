@@ -1,0 +1,265 @@
+{
+  "actual_text_sha256": "411a21cabd6bdb8cbf4540d69a1f247886cbaaaaa193e86d020f92f655ce6ebc",
+  "decoded_instructions": 15498,
+  "functions": [
+    {
+      "address": 0,
+      "branches": 0,
+      "calls": [
+        {
+          "address": 64,
+          "target": 78
+        }
+      ],
+      "end": 78,
+      "frame_bytes": 64,
+      "incoming_return_bytes": 8,
+      "name": "ABI entry",
+      "probe_steps": [
+        64
+      ],
+      "saved_rbp_bytes": 8,
+      "stack_slot_max": -8,
+      "stack_slot_min": -64
+    },
+    {
+      "address": 78,
+      "branches": 564,
+      "calls": [
+        {
+          "address": 928,
+          "target": 31246
+        },
+        {
+          "address": 1230,
+          "target": 52455
+        },
+        {
+          "address": 1532,
+          "target": 75032
+        },
+        {
+          "address": 10815,
+          "target": 78390
+        },
+        {
+          "address": 11803,
+          "target": 78390
+        },
+        {
+          "address": 11989,
+          "target": 78390
+        },
+        {
+          "address": 13253,
+          "target": 78390
+        },
+        {
+          "address": 13439,
+          "target": 78390
+        },
+        {
+          "address": 14393,
+          "target": 78390
+        },
+        {
+          "address": 14579,
+          "target": 78390
+        },
+        {
+          "address": 15533,
+          "target": 78390
+        },
+        {
+          "address": 15736,
+          "target": 78390
+        },
+        {
+          "address": 16690,
+          "target": 78390
+        },
+        {
+          "address": 16893,
+          "target": 78390
+        },
+        {
+          "address": 17847,
+          "target": 78390
+        },
+        {
+          "address": 18050,
+          "target": 78390
+        },
+        {
+          "address": 19004,
+          "target": 78390
+        },
+        {
+          "address": 19207,
+          "target": 78390
+        },
+        {
+          "address": 20161,
+          "target": 78390
+        }
+      ],
+      "end": 31246,
+      "frame_bytes": 15456,
+      "incoming_return_bytes": 8,
+      "name": "f0",
+      "probe_steps": [
+        4096,
+        4096,
+        4096,
+        3168
+      ],
+      "saved_rbp_bytes": 8,
+      "stack_slot_max": -8,
+      "stack_slot_min": -15456
+    },
+    {
+      "address": 31246,
+      "branches": 309,
+      "calls": [],
+      "end": 52455,
+      "frame_bytes": 12720,
+      "incoming_return_bytes": 8,
+      "name": "scalar_ok",
+      "probe_steps": [
+        4096,
+        4096,
+        4096,
+        432
+      ],
+      "saved_rbp_bytes": 8,
+      "stack_slot_max": -8,
+      "stack_slot_min": -12144
+    },
+    {
+      "address": 52455,
+      "branches": 262,
+      "calls": [
+        {
+          "address": 65390,
+          "target": 67784
+        },
+        {
+          "address": 65634,
+          "target": 67784
+        },
+        {
+          "address": 65895,
+          "target": 67784
+        },
+        {
+          "address": 66156,
+          "target": 67784
+        },
+        {
+          "address": 66417,
+          "target": 67784
+        },
+        {
+          "address": 66678,
+          "target": 67784
+        },
+        {
+          "address": 66939,
+          "target": 67784
+        },
+        {
+          "address": 67200,
+          "target": 67784
+        }
+      ],
+      "end": 67784,
+      "frame_bytes": 9072,
+      "incoming_return_bytes": 8,
+      "name": "state_ok",
+      "probe_steps": [
+        4096,
+        4096,
+        880
+      ],
+      "saved_rbp_bytes": 8,
+      "stack_slot_max": -8,
+      "stack_slot_min": -9072
+    },
+    {
+      "address": 67784,
+      "branches": 145,
+      "calls": [],
+      "end": 75032,
+      "frame_bytes": 4576,
+      "incoming_return_bytes": 8,
+      "name": "slot_ok",
+      "probe_steps": [
+        4096,
+        480
+      ],
+      "saved_rbp_bytes": 8,
+      "stack_slot_max": -8,
+      "stack_slot_min": -4576
+    },
+    {
+      "address": 75032,
+      "branches": 49,
+      "calls": [],
+      "end": 78390,
+      "frame_bytes": 2480,
+      "incoming_return_bytes": 8,
+      "name": "transition_status",
+      "probe_steps": [
+        2480
+      ],
+      "saved_rbp_bytes": 8,
+      "stack_slot_max": -8,
+      "stack_slot_min": -2480
+    },
+    {
+      "address": 78390,
+      "branches": 14,
+      "calls": [],
+      "end": 79073,
+      "frame_bytes": 928,
+      "incoming_return_bytes": 8,
+      "name": "rne",
+      "probe_steps": [
+        928
+      ],
+      "saved_rbp_bytes": 8,
+      "stack_slot_max": -8,
+      "stack_slot_min": -352
+    }
+  ],
+  "library_sha256": "160c7044eadcf84925ee2488e5bfd1042c8e76558ddfb5d340e07f60ce1a9668",
+  "maximum_call_path": [
+    "ABI entry",
+    "f0",
+    "state_ok",
+    "slot_ok"
+  ],
+  "maximum_native_call_stack_bytes": 29232,
+  "new_application_f0": 0,
+  "new_compiler_f0": 0,
+  "no_application_execution": true,
+  "object_library_text_equal": true,
+  "object_sha256": "98f5fb74931f65c830df6246c29200ed5cdd2fa183788c23f18f0d4328875485",
+  "root_application_go_still_required": true,
+  "schema": "hepta.version_trace_q24.machine_stack_review.v1",
+  "scope": "Retained ELF/text/static call graph only.",
+  "scope_limit": "Incremental generated-library stack, not whole Python/ctypes process stack or numeric correctness.",
+  "stack_alignment": "Each entry is 8 mod16; push RBP and 16-aligned frame leaves each call site aligned16.",
+  "stack_includes": "Each live fixed frame plus saved RBP and incoming return address; includes external entry return.",
+  "status": "PASS_READ_ONLY",
+  "symbols": [
+    {
+      "info": 18,
+      "name": "f0",
+      "section": 5,
+      "size": 78,
+      "value": 4096
+    }
+  ],
+  "whole_text_bytes": 79073
+}
