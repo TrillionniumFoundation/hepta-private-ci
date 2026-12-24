@@ -108,6 +108,20 @@ fn digest(value: &str) -> Result<Digest32, String> {
 }
 
 impl MemoryContextValueCalibrationV1 {
+    /// Execute these exact bounded candidate bytes for independent evaluation.
+    /// This pure result is advisory: it does not select an artifact, consult or
+    /// advance CURRENT, construct a live value observation, or issue admission.
+    /// Production consumption still requires load_evaluated_for_config and all
+    /// original Memory, model, selector and registry currentness checks.
+    pub fn evaluate_candidate_bytes(
+        payload: &[u8],
+        pin: &MemoryContextValueCalibrationPinV1,
+        predictions: &[TabularOperatorPredictionV1],
+    ) -> Result<Vec<FixedQ32>, String> {
+        let candidate = Self::decode(payload, pin)?;
+        candidate.values(predictions)
+    }
+
     fn validate(&self) -> Result<(), String> {
         if self.rows.is_empty()
             || self.rows.len() > MAX_ROWS

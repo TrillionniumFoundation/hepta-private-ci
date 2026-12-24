@@ -423,3 +423,102 @@ fn dropping_the_original_registry_reader_does_not_leave_an_owned_observation_aut
         .is_err()
     );
 }
+
+#[test]
+fn unselected_calibration_candidate_evaluates_exact_payload_without_owner_or_selection() {
+    let fixture = fixture();
+    let original_predictions = fixture.predictions.clone();
+    let original_head = fixture.registry.snapshot().head_digest;
+    let values = MemoryContextValueCalibrationV1::evaluate_candidate_bytes(
+        &fixture.bytes,
+        &fixture.pin,
+        &fixture.predictions,
+    )
+    .expect("execute unselected actual Parameters payload");
+    assert_eq!(
+        values,
+        vec![
+            FixedQ32::from_raw(1_i64 << 30),
+            FixedQ32::from_raw(3_i64 << 30)
+        ]
+    );
+    assert_eq!(fixture.predictions, original_predictions);
+    assert_eq!(fixture.predictions[0].value.raw(), -(1_i64 << 32));
+    assert_eq!(fixture.predictions[1].value.raw(), 3_i64 << 32);
+    assert_eq!(fixture.registry.snapshot().head_digest, original_head);
+    assert_eq!(
+        std::fs::read(fixture.directory.path().join("payload")).unwrap(),
+        fixture.bytes
+    );
+    // No verified selector, live value owner or Context observation was created.
+}
+
+#[test]
+fn unselected_calibration_candidate_rejects_wrong_pin_and_modified_payload() {
+    let fixture = fixture();
+    let mut wrong = fixture.pin.clone();
+    wrong.payload_digest = hash("different-selected-bytes");
+    assert!(
+        MemoryContextValueCalibrationV1::evaluate_candidate_bytes(
+            &fixture.bytes,
+            &wrong,
+            &fixture.predictions,
+        )
+        .is_err()
+    );
+    let mut wrong = fixture.pin.clone();
+    wrong.calibration_dataset_digest = hash("different-independent-data");
+    assert!(
+        MemoryContextValueCalibrationV1::evaluate_candidate_bytes(
+            &fixture.bytes,
+            &wrong,
+            &fixture.predictions,
+        )
+        .is_err()
+    );
+    let mut changed = fixture.bytes.clone();
+    changed[0] ^= 1;
+    assert!(
+        MemoryContextValueCalibrationV1::evaluate_candidate_bytes(
+            &changed,
+            &fixture.pin,
+            &fixture.predictions,
+        )
+        .is_err()
+    );
+}
+
+#[test]
+fn unselected_calibration_candidate_rejects_whole_unsupported_group_without_fallback() {
+    let fixture = fixture();
+    let mut unsupported = fixture.predictions.clone();
+    unsupported[1].action_id = id("new-memory-revision-not-in-calibration");
+    assert!(
+        MemoryContextValueCalibrationV1::evaluate_candidate_bytes(
+            &fixture.bytes,
+            &fixture.pin,
+            &unsupported,
+        )
+        .is_err()
+    );
+    assert!(
+        MemoryContextValueCalibrationV1::evaluate_candidate_bytes(
+            &fixture.bytes,
+            &fixture.pin,
+            &[],
+        )
+        .is_err()
+    );
+    assert_eq!(
+        MemoryContextValueCalibrationV1::evaluate_candidate_bytes(
+            &fixture.bytes,
+            &fixture.pin,
+            &fixture.predictions,
+        )
+        .unwrap(),
+        vec![
+            FixedQ32::from_raw(1_i64 << 30),
+            FixedQ32::from_raw(3_i64 << 30)
+        ]
+    );
+}
