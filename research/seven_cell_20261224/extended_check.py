@@ -99,7 +99,9 @@ def run(compiler,root):
     new=report("handoff_source")
     for filename,pin in new["previous"].items():
         ensure(pin==pins["formatted"].get(filename,"none"),"previous read release")
-    for filename,pin in (pins["formatted"]|new["formatted"]).items():
+    equals("iteration_review","iteration_review")
+    published=command("iteration_recheck").decode().strip()
+    for filename,pin in (pins["formatted"]|new["formatted"]|{"lib.rs":published}).items():
         source=HERE.parents[1]/"codex-rs"/"hepta-agentd"/"src"/filename
         ensure(sha256(source.read_bytes()).hexdigest()==pin,"published Rust source")
     equals("read_diagnostic","read_diagnostic")

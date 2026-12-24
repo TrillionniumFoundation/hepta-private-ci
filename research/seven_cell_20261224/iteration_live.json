@@ -1,0 +1,452 @@
+{
+  "code": "b90acb70419e1437151332e0a17f3263d4416542d971f9ecc947275ccb9b32af",
+  "cycles": [
+    {
+      "active_bundle": "7f0b2c799577089381e1838900eff3e207db53d28d34582d872949c691d98323",
+      "adopted": true,
+      "candidate_bundle": "7f0b2c799577089381e1838900eff3e207db53d28d34582d872949c691d98323",
+      "dataset": "d78efef55e23194136c9f0f53e95ce24f9b6d05b70fce8f4ea2013c9c082244d",
+      "evaluation_reads": 352,
+      "fit_process_ms": 67,
+      "head": "3fac8b9f2f068e976e96139df8b860ad216b825e4db476a51a7b87dde42f18bd",
+      "learning_cycle": 1,
+      "next_output": "55a04aeed76787a4e692b122c7ec86b5d8499eae06e24596f5d92853acc8f794",
+      "next_reads": 410,
+      "next_task_count": 3552,
+      "next_units": 70008,
+      "parent_bundle": "fd5a6aa60a4cf2f362cb0625b0efda9db186aa6f0f8f501c58eda641098739bd",
+      "receipts": 7,
+      "selected": "b2bcb16c89e6f3821b5ac209da88075e982947cc92c2285857e35c9a7ae0373e",
+      "source_reads": 1161,
+      "source_units": 43875,
+      "state": "UsedByNextTask"
+    },
+    {
+      "active_bundle": "7f0b2c799577089381e1838900eff3e207db53d28d34582d872949c691d98323",
+      "adopted": false,
+      "candidate_bundle": "328bf4def3bf9c896501de58c466b86959626b9d15fb82099e7264eb7bc75dd0",
+      "dataset": "6972cc870512498bdeef339c570d4019487591e5de82ed5d88f6a94fc0eec80b",
+      "evaluation_reads": 1808,
+      "fit_process_ms": 82,
+      "head": "c8d788304b1e28451279986af6b75b3b116a73cd1033d7f891a79104a9fc695a",
+      "learning_cycle": 2,
+      "next_output": "ffe9b2a8a1ed53f7fa7e56d29dc8b05499d0f638382138affdbff96f784c3ef1",
+      "next_reads": 426,
+      "next_task_count": 3552,
+      "next_units": 67304,
+      "parent_bundle": "7f0b2c799577089381e1838900eff3e207db53d28d34582d872949c691d98323",
+      "receipts": 6,
+      "selected": "b2bcb16c89e6f3821b5ac209da88075e982947cc92c2285857e35c9a7ae0373e",
+      "source_reads": 248,
+      "source_units": 40686,
+      "state": "UsedByNextTask"
+    }
+  ],
+  "duplicate_start": [
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      2,
+      5
+    ]
+  ],
+  "entry": "8368679def454fa877149a26bd51009f559430096f6cc2827f5e26dc6c9922ce",
+  "executable": "1fe6c448e9c9adb6e368c4f3fd437a79770a57fcb986d13fd2c8e753eb10369e",
+  "files": 81,
+  "inventory": "6e5d03740ee16ec93451d059ab4447ffc0122fb9273a159b1b45862f32045a1b",
+  "original_replay": true,
+  "output_trace": "ba1b498dd00f472cd5d9abc0a379360a415208db5ba594920d22e521b97667e5",
+  "phases": [
+    {
+      "consumer": {
+        "committed": 1,
+        "generation": 1,
+        "index": 0,
+        "phase": "ReadBack",
+        "ports": [],
+        "receipt": "60c423d31660aa6a7b7097978e92f9f2cf4d8e1333d2a09963b179a88c14e14a",
+        "selected": null,
+        "stage": "Experience"
+      },
+      "payload": "334b44ded4eb3e011e39130acdd259b31f62911fca01c9b81a42bf9008b901e1",
+      "producer": {
+        "committed": 0,
+        "generation": 1,
+        "index": 0,
+        "phase": "Start",
+        "ports": [
+          "init",
+          "source"
+        ],
+        "receipt": "60c423d31660aa6a7b7097978e92f9f2cf4d8e1333d2a09963b179a88c14e14a",
+        "selected": null,
+        "stage": "Experience"
+      },
+      "witness": "5f0f6d051e379828b5fc8c14b4bf3fb5171efe86dcef1a13e314a13a3f894cb9"
+    },
+    {
+      "consumer": {
+        "committed": 2,
+        "generation": 1,
+        "index": 1,
+        "phase": "ReadBack",
+        "ports": [],
+        "receipt": "ec595deff917bd69c2dfcaa4427fe413b69041f64e4984c2a15a510e1295f3f9",
+        "selected": null,
+        "stage": "Dataset"
+      },
+      "payload": "8a2569d8b0999c50e374271e8bfb10c49ed4821a58d3b05bfc5c21cbc63b8af3",
+      "producer": {
+        "committed": 1,
+        "generation": 1,
+        "index": 1,
+        "phase": "Start",
+        "ports": [
+          "dataset"
+        ],
+        "receipt": "ec595deff917bd69c2dfcaa4427fe413b69041f64e4984c2a15a510e1295f3f9",
+        "selected": null,
+        "stage": "Dataset"
+      },
+      "witness": "0b1c2f1018a0af97c71589b98ea8bc7cbf21837da2ff82b10091ffc548d8b19d"
+    },
+    {
+      "consumer": {
+        "committed": 3,
+        "generation": 1,
+        "index": 2,
+        "phase": "ReadBack",
+        "ports": [],
+        "receipt": "3435deda45b131407b0b47ae531312de393cf800b0486d9f9d5ab422b33c7d1a",
+        "selected": null,
+        "stage": "Training"
+      },
+      "payload": "23166d6ec350438c4e57df7131c63e200104ae2f2718e512e36a3df5eb0be721",
+      "producer": {
+        "committed": 2,
+        "generation": 1,
+        "index": 2,
+        "phase": "Start",
+        "ports": [
+          "train"
+        ],
+        "receipt": "3435deda45b131407b0b47ae531312de393cf800b0486d9f9d5ab422b33c7d1a",
+        "selected": null,
+        "stage": "Training"
+      },
+      "witness": "1a715cbcee1bee85e7e4c229e92bfa6a0cf3a27c77d176640d608bca30be1935"
+    },
+    {
+      "consumer": {
+        "committed": 4,
+        "generation": 1,
+        "index": 3,
+        "phase": "ReadBack",
+        "ports": [],
+        "receipt": "06c04a1def5f9d1d11713de09f8306ffc5b6fe90a71253cbb4989a3a1dd640f3",
+        "selected": null,
+        "stage": "Evaluation"
+      },
+      "payload": "a2c9b1e27e80a2203dca3bed10f8be23c3128f9c51e34ac58b0b7919fe177df3",
+      "producer": {
+        "committed": 3,
+        "generation": 1,
+        "index": 3,
+        "phase": "Start",
+        "ports": [
+          "evaluate"
+        ],
+        "receipt": "06c04a1def5f9d1d11713de09f8306ffc5b6fe90a71253cbb4989a3a1dd640f3",
+        "selected": null,
+        "stage": "Evaluation"
+      },
+      "witness": "983d9adda0759db06606b4889ae6b7f9347c6e6d7465980a6e547af50a10843b"
+    },
+    {
+      "consumer": {
+        "committed": 5,
+        "generation": 1,
+        "index": 4,
+        "phase": "ReadBack",
+        "ports": [],
+        "receipt": "f2ffd31b26da65f4b25fbf68bff0fd9210f6c711354e52ae6dac5861ada5682b",
+        "selected": null,
+        "stage": "Proposal"
+      },
+      "payload": "ccb18fb8875fdd399af60d92046d212c2700a2f09284aecc03d112f350e911b5",
+      "producer": {
+        "committed": 4,
+        "generation": 1,
+        "index": 4,
+        "phase": "Start",
+        "ports": [],
+        "receipt": "f2ffd31b26da65f4b25fbf68bff0fd9210f6c711354e52ae6dac5861ada5682b",
+        "selected": null,
+        "stage": "Proposal"
+      },
+      "witness": "b5effb5a64e30d63c990dd3acb1c5967ed274f09f2f76581c68a91fb96bd0e6b"
+    },
+    {
+      "consumer": {
+        "committed": 6,
+        "generation": 1,
+        "index": 5,
+        "phase": "ReadBack",
+        "ports": [],
+        "receipt": "d9b543711be1a0336af23f2cf25655b23d85bcfa76c16fcfe63e93e565828972",
+        "selected": "7f0b2c799577089381e1838900eff3e207db53d28d34582d872949c691d98323",
+        "stage": "Selection"
+      },
+      "payload": "3f1fe1665e8017f684df08cb16eb93f8d1f826812195a542c86f63693e84e261",
+      "producer": {
+        "committed": 5,
+        "generation": 1,
+        "index": 5,
+        "phase": "Start",
+        "ports": [],
+        "receipt": "d9b543711be1a0336af23f2cf25655b23d85bcfa76c16fcfe63e93e565828972",
+        "selected": null,
+        "stage": "Selection"
+      },
+      "witness": "cb296cf41131d2016003b4de201bc2a4d6577cb0379ed6658484c36c9d39ada4"
+    },
+    {
+      "consumer": {
+        "committed": 7,
+        "generation": 1,
+        "index": 6,
+        "phase": "ReadBack",
+        "ports": [],
+        "receipt": "3fac8b9f2f068e976e96139df8b860ad216b825e4db476a51a7b87dde42f18bd",
+        "selected": "7f0b2c799577089381e1838900eff3e207db53d28d34582d872949c691d98323",
+        "stage": "NextUse"
+      },
+      "payload": "2c6612698f0305043cd6f2830ff3762905a7039f2f475dc990e8d0f0913cef8f",
+      "producer": {
+        "committed": 6,
+        "generation": 1,
+        "index": 6,
+        "phase": "Start",
+        "ports": [
+          "consume"
+        ],
+        "receipt": "3fac8b9f2f068e976e96139df8b860ad216b825e4db476a51a7b87dde42f18bd",
+        "selected": "7f0b2c799577089381e1838900eff3e207db53d28d34582d872949c691d98323",
+        "stage": "NextUse"
+      },
+      "witness": "9a3c979076189e597c13fa4ffb64586768bccf631a2b4aac6b098b8a20c2fc75"
+    },
+    {
+      "consumer": {
+        "committed": 1,
+        "generation": 2,
+        "index": 0,
+        "phase": "ReadBack",
+        "ports": [],
+        "receipt": "4ff2bade44b66c94848702911053a1d133e7d9fe13aee1a53a03c51d1f363527",
+        "selected": null,
+        "stage": "Experience"
+      },
+      "payload": "11a94a608cc56873f583203a1cb4e757be48128288d857834b7af24d6748fbaf",
+      "producer": {
+        "committed": 0,
+        "generation": 2,
+        "index": 0,
+        "phase": "Start",
+        "ports": [
+          "source"
+        ],
+        "receipt": "4ff2bade44b66c94848702911053a1d133e7d9fe13aee1a53a03c51d1f363527",
+        "selected": null,
+        "stage": "Experience"
+      },
+      "witness": "c73f3395bec636b820fbdadd8d4dc9377709869e47dd6d7500f1da062f505207"
+    },
+    {
+      "consumer": {
+        "committed": 2,
+        "generation": 2,
+        "index": 1,
+        "phase": "ReadBack",
+        "ports": [],
+        "receipt": "f654848b4bc1f4ccae8cf6330afaa9d54b128c8fe60f705cb8eaa914b37482b9",
+        "selected": null,
+        "stage": "Dataset"
+      },
+      "payload": "5d5f4ea92e4adf32b59cfebb2e7b4ba0cc2f7bf4781e05da2bcf5a496aac3c6b",
+      "producer": {
+        "committed": 1,
+        "generation": 2,
+        "index": 1,
+        "phase": "Start",
+        "ports": [
+          "dataset"
+        ],
+        "receipt": "f654848b4bc1f4ccae8cf6330afaa9d54b128c8fe60f705cb8eaa914b37482b9",
+        "selected": null,
+        "stage": "Dataset"
+      },
+      "witness": "8dda75280013f69d38557338ef6e8da451f7f7e2a1e678d2f629ff6426f2198c"
+    },
+    {
+      "consumer": {
+        "committed": 3,
+        "generation": 2,
+        "index": 2,
+        "phase": "ReadBack",
+        "ports": [],
+        "receipt": "ade1b9cded656fce8eef61f5b235ed559d63d52d7f7d1e8f3b5c347133b6db7d",
+        "selected": null,
+        "stage": "Training"
+      },
+      "payload": "13c5b985214760b75938237add54bc90b59bc50947ea147cb5e1d0e2c5e69b4c",
+      "producer": {
+        "committed": 2,
+        "generation": 2,
+        "index": 2,
+        "phase": "Start",
+        "ports": [
+          "train"
+        ],
+        "receipt": "ade1b9cded656fce8eef61f5b235ed559d63d52d7f7d1e8f3b5c347133b6db7d",
+        "selected": null,
+        "stage": "Training"
+      },
+      "witness": "d61128ee1fee857a2c592cc01a53077dd049bb8957e263a1ded1279064daabf0"
+    },
+    {
+      "consumer": {
+        "committed": 4,
+        "generation": 2,
+        "index": 3,
+        "phase": "ReadBack",
+        "ports": [],
+        "receipt": "ec901462011cd5a7867be1343cd30f9ad880dfc78a40ec750221827dd7a6ed38",
+        "selected": null,
+        "stage": "Evaluation"
+      },
+      "payload": "36b2f0d261b0e6b7ded75cdc119b7e85f96d867740310ec015eba505d622cfa4",
+      "producer": {
+        "committed": 3,
+        "generation": 2,
+        "index": 3,
+        "phase": "Start",
+        "ports": [
+          "evaluate"
+        ],
+        "receipt": "ec901462011cd5a7867be1343cd30f9ad880dfc78a40ec750221827dd7a6ed38",
+        "selected": null,
+        "stage": "Evaluation"
+      },
+      "witness": "aade41098c6d911db114e3d2184ad6351a3e16e86d9e03da7a1530a3b2693904"
+    },
+    {
+      "consumer": {
+        "committed": 5,
+        "generation": 2,
+        "index": 4,
+        "phase": "ReadBack",
+        "ports": [],
+        "receipt": "5eb3472deaf44b10af2bbbce8a4e85007ad19b216cfeb3293ff9f98b50b2d132",
+        "selected": "7f0b2c799577089381e1838900eff3e207db53d28d34582d872949c691d98323",
+        "stage": "Selection"
+      },
+      "payload": "3808acfaef76659a2b51854353299dca00cc3c6a372a8bbde568aa4e85becfbb",
+      "producer": {
+        "committed": 4,
+        "generation": 2,
+        "index": 4,
+        "phase": "Start",
+        "ports": [],
+        "receipt": "5eb3472deaf44b10af2bbbce8a4e85007ad19b216cfeb3293ff9f98b50b2d132",
+        "selected": null,
+        "stage": "Selection"
+      },
+      "witness": "486f78d7b73395dd5561c7907673d96efe23cea104a90f0a6c9670d12e45546f"
+    },
+    {
+      "consumer": {
+        "committed": 6,
+        "generation": 2,
+        "index": 5,
+        "phase": "ReadBack",
+        "ports": [],
+        "receipt": "c8d788304b1e28451279986af6b75b3b116a73cd1033d7f891a79104a9fc695a",
+        "selected": "7f0b2c799577089381e1838900eff3e207db53d28d34582d872949c691d98323",
+        "stage": "NextUse"
+      },
+      "payload": "3a808d7341ec3519c2d5464d80b871446f934bfce86a9ae162c785e5d2e1d578",
+      "producer": {
+        "committed": 5,
+        "generation": 2,
+        "index": 5,
+        "phase": "Start",
+        "ports": [
+          "consume"
+        ],
+        "receipt": "c8d788304b1e28451279986af6b75b3b116a73cd1033d7f891a79104a9fc695a",
+        "selected": "7f0b2c799577089381e1838900eff3e207db53d28d34582d872949c691d98323",
+        "stage": "NextUse"
+      },
+      "witness": "cc67f31de280fafa8d4bf57ef8b1c5cfdf5cff4e9f07292a8c2aaa16f34137b0"
+    }
+  ],
+  "plan": "af406e7d8c3dbb814a1d3beab9a4d4b15213707d",
+  "producer_consumer_processes": 26,
+  "production": false,
+  "rejected": [
+    "earlier",
+    "latest",
+    "earlier_ack",
+    "latest_ack",
+    "training",
+    "consumed"
+  ],
+  "successful_handoffs": 30
+}

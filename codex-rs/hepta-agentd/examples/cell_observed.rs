@@ -12,6 +12,8 @@ use std::path::Path;
 use std::path::PathBuf;
 use std::time::Instant;
 
+#[path = "cell_observed/handoff.rs"]
+mod handoff;
 #[path = "cell_observed/reduce.rs"]
 mod reduce;
 #[path = "cell_observed/store.rs"]
@@ -253,6 +255,9 @@ fn cycle(
         .expect("coordinator")
         .with_frozen_scope(scope.clone())
         .expect("cell scope");
+    if let Some(split) = &run.split {
+        split.enter(&c, &scope);
+    }
     let episode = run.digest("experience.bin");
     record(
         run,
@@ -403,6 +408,9 @@ fn cycle(
 
 fn main() {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
+    if args.first().and_then(|arg| arg.to_str()) == Some("handoff") {
+        return handoff::run(&args);
+    }
     assert_eq!(
         args.len(),
         6,
@@ -425,6 +433,7 @@ fn main() {
         root: home.join("first"),
         generation: 1,
         replay,
+        split: None,
     };
     if !replay {
         std::fs::create_dir(&run.root).expect("fresh first");

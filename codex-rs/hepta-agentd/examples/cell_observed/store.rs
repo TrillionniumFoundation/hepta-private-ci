@@ -14,6 +14,7 @@ pub struct Run {
     pub root: PathBuf,
     pub generation: i64,
     pub replay: bool,
+    pub(super) split: Option<handoff::Split>,
 }
 
 pub fn now() -> u64 {
@@ -32,6 +33,12 @@ pub fn read(path: &Path) -> Vec<u8> {
 }
 
 impl Run {
+    fn replaying(&self) -> bool {
+        self.split
+            .as_ref()
+            .map_or(self.replay, handoff::Split::replay)
+    }
+
     pub fn read(&self, name: &str) -> Vec<u8> {
         read(&self.root.join(name))
     }
@@ -41,7 +48,13 @@ impl Run {
     }
 
     pub fn snapshot(&self, name: &str, value: &[u8]) {
-        if self.replay {
+        if self.replaying()
+            && !(name == "summary.json"
+                && self
+                    .split
+                    .as_ref()
+                    .is_some_and(handoff::Split::write_summary))
+        {
             assert_eq!(self.read(name), value);
         } else {
             let mut f = File::create_new(self.root.join(name)).expect("fresh artifact");
@@ -56,15 +69,18 @@ impl Run {
     }
 
     pub fn observed(&self, name: &str, live: u64) -> u64 {
-        if !self.replay {
+        if !self.replaying() {
             self.snapshot(name, &live.to_le_bytes());
         }
         u64::from_le_bytes(self.read(name).try_into().expect("measurement"))
     }
 
     pub fn port(&self, name: &str) {
-        if self.replay {
+        if self.replaying() {
             return;
+        }
+        if let Some(split) = &self.split {
+            split.port(name);
         }
         let status = Command::new(&self.python)
             .arg("-B")
@@ -160,4 +176,7 @@ pub fn record(
         .with_frozen_scope(scope.clone())
         .expect("same cell scope");
     assert_eq!(c.snapshot(), &state);
+    if let Some(split) = &run.split {
+        split.observe(c);
+    }
 }
