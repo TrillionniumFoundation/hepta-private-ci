@@ -1,82 +1,93 @@
-# HIA 隔离 word 流程：独立静态审阅
+# 隔离 HIA 真实 12＋4：保存原件独立复核及 NDU 接线缺口
 
-## 结论与绑定
+## 结论
 
-本轮完整审阅冻结 workflow 的 19 件文件，含 6 个 Python 模块、固定 35 步 FLOW、全部请求模板和说明。未发现需要修改该版本的确定阻断问题。此结论允许 Root 继续其既定的实际 metadata 与 12＋4 流程；它不是这些流程已经通过的证明。
+原 H1a2a6d41e46-d253-19274 已实际 succeeded/exit0、完整持久确认、193 B stdout/0 B stderr 双 EOF。本次独立读取同一 H 的 status/read，以及完整 RESULT、OUTPUT_MANIFEST、STORE_OBSERVATION 和下列关键原件。未发现其 12 字值案例、4 ABI 拒绝、5 SMT 查询、6 构建与完整输出判定之间的矛盾。
+这是已执行的普通隔离 worker / Core / Native / SMT 链。它关闭了先前 negative_u64 在 reference 子进程才故障的这一修复验证缺口；原 installed x230 那次 completed/incorrect 记录没有改变，也没有恢复其旧流程或 UNKNOWN 请求。
+本次复核仅解析保存字节、重新计算 SHA 和比较原始整数文本，没有再次执行 HIA、Native、solver、模型、原检查器或任何测试；SAVED_VALUE_REVIEW.json 的一致性条目不增加原科学案例数。
 
-审阅根为 /home/qian-qi/.cache/ndu-hia-repaired-word-isolated-workflow-282018167c22-v1。
-SOURCE_MANIFEST.json 为 4,273 B，SHA256 b731e7e2ed92112298687affec08817c3f250c746c7cc9ba4ba2fde1501df629。
-SOURCE_BINDINGS.json 为 2,361 B，SHA256 13e735c811fc548e766881aef3d73993c3f2fb470e49fe0900d2eadbe1666d37。
+## 原始证据
 
-19 件共 103,138 B，首末两次完整 UTF-8 读回逐字相等，且与各 SHA256 相等；不是只看文件名或 Git HEAD。另读取 17 件继承/helper/固定 Hepta 支持源共 601,994 B；这些支持文件的最后完整文件 SHA 与已读全文一致。其范围有别：2 个 helper 全文审阅，其余较大的父模块核了下文明确列出的完整相关函数，不声称逐行审过整个 4453 件父树。完整路径、字节、SHA 和读取版本见 READ_IDENTITIES.json。
+|对象|位置|字节 / SHA256|
+|---|---|---|
+|原 RESULT|/home/qian-qi/.cache/ndu-hia-repaired-word-isolated-workflow-282018167c22-v1/run_v1/RESULT.json|138811 / f4f013745d67542cce123aa11651b9a026b445cb49285564b78b536809265967|
+|原最终库存|/home/qian-qi/.cache/ndu-hia-repaired-word-isolated-workflow-282018167c22-v1/run_v1/OUTPUT_MANIFEST.json|69067 / 2bdcd8dbeb19dbdbf3d70f03a305325e664a5859a57661563083b3f15c7cd928|
+|原关闭账本投影|/home/qian-qi/.cache/ndu-hia-repaired-word-isolated-workflow-282018167c22-v1/run_v1/STORE_OBSERVATION.json|78730 / fe52a6e0bb444c739db0ab9beebd6329d5bd4221b42ebafc8e5183dcb7f9ee62|
+|实际 ADMISSION|/home/qian-qi/.cache/ndu-hia-repaired-word-isolated-workflow-282018167c22-v1/ADMISSION.json|1159 / fa684211147c0655db1a4c4de3aec71fd6c1eb8e873e9f9d7ba6374902748993|
+|实际依赖 probe|/home/qian-qi/.cache/ndu-hia-repaired-word-isolated-workflow-282018167c22-v1/dependency_probe_v1/RESULT.json|10830 / 7a0c57a78581146d4a8d1bfd9a014c99866a94103e83628b0355de7b50094ca5|
+|实际 installation|/home/qian-qi/.cache/ndu-hia-repaired-word-isolated-workflow-282018167c22-v1/run_v1/INSTALLATION.json|253 / 5d09f98e9030ad0848e39285254464c8eb20602c293058f83c470e4b336b9251|
 
-本轮没有导入候选、执行 AST、probe、worker、测试、VM、Native、SMT、模型、梯度、LP、云任务或 Git。报告写入只保存已形成的文字和身份，不运行被审程序。原 x230 UNKNOWN 和旧 negative_u64 失败均不变。
+超过64 KiB的三件原 JSON 通过版本绑定分块完整读取，再对重构 UTF-8 原字节独立 SHA核同。其余关键 JSON、query 和 raw stream 全文读回并核同；完整读取身份列于 READ_IDENTITIES.json。RESULT/manifest 末次 file_info 身份没有改变。
+原 OUTPUT_MANIFEST 列498个 payload，共2757596 B，排除 manifest 自身；把69067 B库存自身计入则499件/2826663 B。这是读取原清单的合计，本次没有重复逐文件读取全部498件。Root 的完整归档另行保存。
+原 H stdout SHA c0de21a2765f72dc4ef66a3af05f47086b955d76f819914a5a6ee2ce8177372c；stderr为空的SHA e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855。ACTUAL_H_PUBLIC.json 只保留必要执行字段，不包含 launch nonce/会话字段。
 
-## 一、真实接口与依赖身份
+## 12 个 ABI 合法字值案例
 
-1. run_once.py、worker_entry.py、runtime_probe.py 的源目录成员门一致，恰为 FLOW 和 6 个 Python；拒绝额外源/缓存成员和直接符号链接。start() 先核 Root 绑定的 SOURCE_BINDINGS 全字节，再核其 10 个直接输入及 V3 原 20 项输入/工具，后续 source_after() 使用 V3 单链接普通文件完整读取门。[source_v1/{run_once,worker_entry,runtime_probe,entry_common}.py；V3 preparation_v1/byte_inputs.py]
+真实函数仍是 ndu_f64_word_proposal_v1：三个 u64 输入、一个 u64 输出。它处理 binary64 编码的有限性和旧字相等条件，不执行浮点算术。
+为避免 JavaScript Number 把大于2^53的 u64 舍入，本复核在 JSON 词法层保存大整数原十进制串，再逐项比较原 WORD_CASES.json、paired observation、两 reference report 和两 Native report；没有先转 binary64 再比较。
 
-2. worker_entry 只选择固定树中的 hepta.hia_agent_worker 普通 manifest/request 两个模式；实际普通 worker 的 _reference_run 使用完整 request、profile、catalog 关联和期望 worker/backend/catalog 身份。环境只放 PATH、LC_ALL 和独立 TMPDIR，不选择原 native-helper/selfhost/worker-report/request/journal 等管理员 owner。正例 profile 由实际 describe 的 manifest 取得，并要求 direct-linux-x86_64、v8、self_hosted=false。没有沿用旧 x230 的实例、operation 或 context。[worker_entry.py；run_once.py Driver/main；固定树 hepta/hia_agent_worker.py _run/_reference_run]
+|序号|冻结案例|预期返回 u64 十六进制|两 reference＋两 Native|
+|---:|---|---|---|
+|1|ordinary|0x4000000000000000|4/4 精确一致|
+|2|negative_zero|0x8000000000000000|4/4 精确一致|
+|3|subnormal|0x0000000000000001|4/4 精确一致|
+|4|largest_finite|0x7fefffffffffffff|4/4 精确一致|
+|5|negative_largest|0xffefffffffffffff|4/4 精确一致|
+|6|wrong_old|0x7ff0000000000000|4/4 精确一致|
+|7|old_infinity|0x7ff0000000000000|4/4 精确一致|
+|8|new_negative_infinity|0x7ff0000000000000|4/4 精确一致|
+|9|new_quiet_nan|0x7ff0000000000000|4/4 精确一致|
+|10|old_signalling_nan|0x7ff0000000000000|4/4 精确一致|
+|11|signed_zero_mismatch|0x7ff0000000000000|4/4 精确一致|
+|12|negative_to_positive_zero|0x0000000000000000|4/4 精确一致|
 
-3. probe 从 sysconfig site 和最多一个 Root 预先明确的既存 site 读取 metadata。它不导入 Z3；同 site 的重复 z3-solver distribution 不被字典折叠，必须唯一且为 4.15.4.0。随后完整枚举并绑定包、dist-info、已有 pyc、唯一 libz3.so、Python 与 /usr/bin/ld 的实际解析文件。普通文件、单硬链接、目录链接、文件数/大小和时限均有门。[runtime_probe.py；entry_common.py dependency_files；byte_inputs.py file_identity]
+六个案例返回所提议的有限字；另六个返回固定拒绝哨兵 0x7ff0000000000000。哨兵在 u64 ABI 内是一个精确整数编码，不等于运行了浮点 infinity 运算。
+baseline 与 candidate 实际指向相同程序/同一最终 ELF，outcome=unchanged。两 reference batches 各12 observations；两 Native batches 各12 measured_calls，warmup0、repetitions1、没有 trap、全部 mismatch=false。这里实际是24个 reference observations与24次 Native调用，不是24次模型 forward。
 
-4. probe 的 Python binding hash 字节拼接与固定 hepta/hia_safe_core.py _solver_identity 一致：按顶层 *.py 名字排序，文件名、NUL、原字节、NUL。实际 proof 时还要求 solver.version=4.15.4、binding_sha256 和 library_sha256 与 probe 相等；没有用 distribution metadata 冒充真实 solver 运行身份。[runtime_probe.py；run_once.py actual_machine；固定树 hepta/hia_safe_core.py _solver_identity]
+## 四个 service admission 拒绝
 
-5. actual linker 的 mode/path/SHA 和每 build 的 2 条命令在 build_identity 检查；服务 _compile 明确 linker="ld" 并打开 parent_death_guard。固定 GNU ld 路径下确为 --version 和一次 link。编码重构取得的 native_build 同样计入第 6 份 build，不把 deterministic bytes equality 当作 lowering refinement。[run_once.py build_identity；固定 service _compile；hia_program_native.py compile_program_machine]
+negative_u64、above_u64_max、floating_number、boolean_as_integer 四次 evaluate 都返回 status=rejected，error.code=E_HIA_ARGUMENTS、phase=admission、message 精确为原冻结文本，retry_action=correct_input、details_artifact=null，且没有 result。
+原关闭账本的四个负例 context used_native_ns 均为字符串0，owner均已清空。结合原固定 admission 源码，它们在该次 evaluate 启动 reference/native 前被拒绝。四条上下文之前按固定流程完成了 Core检查和 emit/link，不能把这一点写成整个35步完全没有 Native相关准备成本。
+这是新的隔离修复版本真实结果；它不追认旧 x230 negative_u64 的 completed/incorrect 为通过，也不修改原测量。
 
-6. 普通 runner 仍以 -B -E -s -m 启动，而非 -S；Python startup/stdlib、ELF loader、libc、内核为已声明宿主假设。当前 probe 原件和真实 H 终态尚待 Root 绑定，不能从本审阅推定依赖已取得，亦不把实际安装身份称为官方 wheel 来源认证。[PROTOCOL §2–3；runtime_probe.py 输出范围]
+## 五个实际 SMT 查询与机器证据范围
 
-## 二、进程归属、失败与输出保留
+|序号|义务|保存结果|query字节|query SHA256|
+|---:|---|---|---:|---|
+|0|caller_contract_nonvacuous|sat|237|088dbc8f1c236bb887dccc6f0ce750250570e9b8aee9c29ead77080eeb59fb6f|
+|1|machine_memory_access_bounds|unsat|243|6bd7adeec0b1bcdc7f8ac2641aa29cf8a0eb17f54f6e6b110cf88f2e2a200e83|
+|2|sysv_stack_alignment_and_preservation|unsat|1928|d100c7dd03e6338df6b5da81d426da193d68a41aca97b5e88ea2049861eff199|
+|3|all_inputs_reach_a_terminal_model_outcome|unsat|971|02ff1996bb8bd956b303bf789f6d4851abf11dbcd2a29a56ec6cd7ebfab9ebf3|
+|4|core_to_final_image_return_abort_and_caller_bytes|unsat|1685|8b77cae54c08bb69b689bdd879b7079f3105f9e13e7a6ebf94d711eda28cde14|
 
-7. 外层 Driver 的 pid 由当前 Popen 产生，start_new_session=True；流使用非阻塞读取，并分别记 observed/retained bytes 和完整 SHA。失败路径保留 first_error、cleanup_error、原 argv/stdin、已留 stdout/stderr 及 receipt；仅 child0、双 EOF、wait 返回、leader ECHILD、group absence、无首错/清理错才能返回通过。失败的 command 即使未进入 Driver.commands，独立 .receipt.json 和原流仍留在新 run 目录，最终库存会包含它们。[V3 preparation_v1/owned_command.py run；run_once.py Driver.child/收尾]
+五份完整 query 原文已经读回，各 SHA 同时等于 issued artifact、保存 query 行和 obligation 行；一项 sat / 四项 unsat 均等于各自 expected，reason_unknown=null。没有重放任何 solver 查询。
+实际 solver 为 Z3 4.15.4；binding SHA47a3218e5e032a0d5b3ea0fdd581a721d1cb64f2ab7b7320549a8e2f41c86f61、实际 libz3 SHA56d9977b9276bcb8cda9973a14058fcaa9f3bfee14ed57408b9faacd76d4d8f3，均与原独立依赖 probe 相同。
+proof 是 independent_supplied_bytes / independent_safe_core_machine_validation。绑定 Core ad153491aab647dd864dac38609ea444f5cb4c46854fbdcb263cbae2910277e5、object fbbd7c43e787c7565241a2c747f1ac6c254d75e22f505bb806f4fb9c5e91e632、最终 ELF1fee966958990f0331a89307382ebf0a42d81eaf092e0e8c89c9d10bc8a4cc6b。原 encoding check 的完整重发射字节与 object 身份均相等；本复核另读 object1248 B与 ELF13728 B的完整文件SHA。
+证明只覆盖这个无环 unsigned scalar、无 borrowed/foreign entry 的有限 Safe Core 域：在明确调用者/loader/可信Python模型和solver假设下，核 all-input return/abort refinement、模型内存边界、SysV保存状态和模型终止。
+原回执明确 machine_checked_isa_refinement_proved=false、python_checker_soundness_proved=false、whole_language_soundness_proved=false，且不证明并发、信号、硬件故障、时序、侧信道，也不授予执行/adopt权限。不能把这份证明改写成完整 x86 或一般 HIA/NDU证明。
 
-8. 内层普通 runner 独立建立 session，Linux prctl 设置父死亡 SIGKILL 并立即核 PPID，设置 AS/CPU/core/file 大小限制。stdout/stderr 由真实 communicate 取得，之后记录 group absence，供 ProcessOutputJournal 保存。四份最终输出 receipt 还要求 pipes_drained=true、returncode=0、timed_out=false、first_error=null。[固定树 hepta/hia_agent_runner.py _child_setup/_run_native_batch；hia_agent_process_output.py]
+## 六次构建、八路原流及收尾
 
-9. 外层 leader ECHILD 与 process-group absent 只覆盖该外层实际 worker 的有限归属观察；它不证明服务在未知终态前启动的所有后继已完成。源码不会在这样的失败后自动重试、adopt、release、rollback 或换 key。成功还须四份真实内层 receipt；报告明确保留这个范围，不能以外层 H0 单独宣称 Native 完成。[PROTOCOL §5；run_once.py；flowlib.py positive_measurements]
+五次 emit 加一次 complete native rederivation，合计六份 native build；每份两条真实命令（GNU ld --version与shared link）都 returncode0/status completed，完整 stdout/stderr，parent-death guard成立。链接器为实际 /usr/bin/x86_64-linux-gnu-ld.bfd，GNU Binutils 2.46，SHA0dcc0b9181fe2263dc83173d516728c3894eab796e32c498539dcb778ecfe6ad，与 probe相同。没有以 API status 代替这些原命令回执。
+四个 execution child 的 scope、context、baseline/candidate身份和ordinal均相符：reference baseline0、reference candidate1、Native baseline2、Native candidate3。四个子进程均 actual0/termination_confirmed、pipes_drained/group_absence_observed，retention_errors为空。
+两 reference stdout 各10687 B且原字节相同；两 Native stdout各1458 B、时间字段不同；四路stderr均为空。因此8个语义流只有4份不同内容，不应误要求8个不同文件。每份 stdout完整JSON与 measurements内嵌 report一致，完整流 bytes/SHA/EOF已核。
+外层66个实际 worker命令均 return0、wait已返回、waitpid_ECHILD、process_group_absent、双EOF、first_error/cleanup_error为空。保存的关闭账本有65个 tool成本行、36个完成请求、5 context、0 slot/version/lease。
+运行报告的4453文件源树前后摘要都为a83ae2c901f38e8b100076f611e7ca99c077213f108669ea985a5ca171827449，且 all_source_and_runtime_pins_unchanged=true。本次核原运行记录与关键原件，没有另一次全树科学资格。
 
-10. positive_measurements 要求每个 baseline/candidate × reference/native 的 report、12 条 observation、warmup=0、repetitions=1；Native 各 12 measured_calls，零计划 trap，逐行 exact word 值一致。4 个 capture ordinal 必须是 0..3 内的不同整数，receipt 绑定同一 context、baseline、candidate 及实际 phase/subject；8 份原流逐件长度和 SHA 与 receipt、run 字段一致。空 stderr 也是完整原件，不回填旧缺失流。[flowlib.py positive_measurements]
+## 费用解释
 
-11. artifact 只经正常 hia_read，响应关联工具、request/profile/catalog/worker/backend；每页匹配完整 artifact ref，cursor 不循环，最终完整 SHA 匹配。支持 UTF-8 页边界和 base64，不通过局部内容拼出缺失原件。保存的实际 SQLite 仍完整留存，额外导出 costs/requests/budgets。[flowlib.py envelope/report；run_once.py Driver.read_bytes；固定 service _hia_read]
+原 RESULT elapsed_ns_before_result=32411121736，是最终RESULT/manifest写入前窗口；不把它冒充完整 H墙钟。最终 H0与完整原流另有实际证据。
+24次 Native call 的两批计时分别8767ns和9257ns；它们包含 ctypes/FFI调用开销，重置/hash在调用计时外但在子进程墙钟内。相同程序的一次测量不证明性能优化，更不构成NDU质量/成本收益。
+实际 prefix cost ledger 明示 full_search_cost_complete=false、external_costs_complete=false、net_optimization_benefit_proved=false。后续关闭store补齐本次所有tool行，也不能据此把未知模型/训练/将来执行费用写成已闭合。Linear_MAC_applicable=false、planned_linear_MACs=null与model_calls=0保持。
 
-12. 普通 journal 在每次 worker service.close 后关闭。末尾观察要求不存在非空 WAL/journal、只读 immutable SQLite、读前后 db SHA 相等。请求数 36 来自 35 个固定有 key effect 加 1 个 describe；hia_read 无 key 但仍各记一条 cost，因此 costs = actual_worker_commands - 1（扣唯一 installation manifest）。5 个 context、5 个 owner 已关闭 budget、0 slot/version/lease 保持一致。[store_observation.py；固定 service _reference_call；固定 store close]
+## HIA 映射 NDU 尚缺的具体实现
 
-## 三、四个负例的精确性
+1. **真实模型 snapshot事务。** 本次没有 slot、lease、version或权重写入。已有64-word owner草案仍须接真实 SnapshotOwner/受支持lease协议：整批父版本和512 B偏置、完整模型其他参数身份核对；持久 intent在外部效果前写入；将返回字仅当作条件更新提案，在host持锁的真实状态上提交。逐字u64成功不是跨64字原子CAS。失败/中断须沿同一operation和parent/candidate digest恢复，逆向字恢复及整模型身份验证都要实际观察。
+2. **连续值端口。** 当前函数没有F64加乘、exp/log或Bellman备份。须由已存在的真实F64 continuation/联合动作表接口提供值与适用误差说明，HIA字层只承载有限F64编码；不能把字值通过称为continuation求值通过。数值误差未知时保留unknown，不伪造None界或0界。
+3. **联合律与可执行菜单接线。** 将真实checkpoint、当前信息、合法完成mask、模态顺序、完整联合即时回报/后继律及同一continuation身份送入现存 JointEntropicActionTableV1/JointPortfolioHost接口。固定合成菜单/冻结oracle不能代替真实条件模型；原S/T/I研究顺序与生产enum的转换需显式实现并绑定。
+4. **选择到真实效果的确认。** owner选择只产生执行意图；还需把实际模型operation ID、模型/输入身份、真实终态、产物及观测费用绑定到原 pending action，再通过原严格confirm。STOP/Emit须按实际合同结算；UNKNOWN保留占用与未决费用，不能重发、推断成功或免费退款。Native state互操作和本次标量函数不能代替这一backend接线。
+5. **统一目标下的真实接受。** 将模型候选的完整整数q+端点、root净CE、独立quality/pixel、Armijo和路径MAC门的既有真实保存判断绑定到同一parent/candidate。当前相同程序 unchanged没有提供任一模型候选的这些值；提案/有限代理梯度也不是接受证明。采用前需实际验证并保留所有负项。
+6. **真实费用边界。** 连接已有逐Linear真实调用/MAC账本和跨调用reserved/settled/uncertain状态；训练、规划/证明/归档费用与部署选中路径费用分别登记。Native纳秒、模型MAC、质量损失不是同一计量单位；不得用word层计时替代模型或费用模型。
+7. **全局结论边界。** 当前独立模型内的机器refinement不证明共享参数全局最优、连续控制HJB/BSDE近似误差或整个NDU系统收益。那些目标需自己的完整状态/可实现策略族、数值/模型/离散化误差和真实执行接口；不由本次5个SMT义务继承。
 
-本轮已把 FLOW 内五份 workload 的完整 UTF-8 字符串与 V3 原 fixtures 逐字比较，全部相等；没有经 JavaScript Number 重新编码大 u64。
-
-| fixture | 值与来源 | 为什么能通过 workload 形状、却必须被 ABI 门拒绝 |
-| --- | --- | --- |
-| negative_u64 | 原字面量 -1 | 无界 schema integer 可进入，u64 合法范围排除负数 |
-| above_u64_max | 原字面量 18446744073709551616 | schema 没有 u64 范围收窄，真实 u64 上界为 2^64-1 |
-| floating_number | 原字面量 0.0 | 当前 JSON-Schema validator 的 integer 接受有限整值 float；不转换原类型。scalar_value_valid 必须 type(value) is int，因此实际 ABI 拒绝 |
-| boolean_as_integer | 原字面量 true | workload 明确允许 boolean；u64 不能借 bool 的 int 子类关系通过 type(value) is int |
-
-依据为固定 hepta/hia_agent_contract.py validate 与 SCALAR_WORKLOAD_SCHEMA、hia_opcodes.py scalar_value_valid、hia_agent_buffers.py validate_arguments/validate_cases。这里特别核了 0.0，不能误读 schema 的 integer 形状为 Python 严格 int。
-
-13. 固定修复 service _hia_evaluate 在读取两个真实 native artifact/build/所需 core receipt 和 workload 后，先对 baseline/candidate 的真实 signatures 调用 validate_cases；这位于 ProcessOutputJournal 创建、reference 批次以及 native budget claim 之前。因而这四个负例预期的 E_HIA_ARGUMENTS 来自正确位置，不是编译/上下文/模型错误。[固定 service 3066 起完整 evaluate 前置块]
-
-14. flowlib.step_result 对每个负例逐字要求 rejected、E_HIA_ARGUMENTS、admission、原 message、retry_action=correct_input、details_artifact=None 且没有 result。此前 context/core/emit 仍须完成；结束后四负 context used_native_ns="0"。不把 earlier schema rejection、completed/incorrect、timeout 或 UNKNOWN 记为 PASS。[FLOW；flowlib.py step_result；store_observation.py]
-
-15. 零 native budget 仅是 journal 观察；没有把它单独用作所有进程都没启动的通用监视证明。前置拒绝结论同时依赖被冻结并核读的 service 调用顺序。[PROTOCOL §4–5；store_observation.py interpretation]
-
-## 四、资源与科学范围
-
-16. metadata 请求固定 90 s / 512 MiB / CPU100，内部 60 s；workflow 请求固定 660 s / 1 GiB / CPU200，内部 600 s。每个 worker 上限 min(剩余总限,180 s)，原 owner 清理另有 5 s；所有这些为已有请求/合作检查与外层 H 限额，不能称单次 OS I/O 的实时硬截止。[请求模板；runtime_probe.py；run_once.py；owned_command.py]
-
-17. workflow 起始要求 1 GiB 可用空间。输出 256 MiB 是每秒、每步骤和终态的实际字节采样门；stdout/stderr 为每 worker 2 MiB/1 MiB 留存限额。内层 operation 的 stdout 2 MiB/stderr 65,536 B 同样只是 cumulative retained bytes，不控制 communicate() 峰值内存；外层 H 的 1 GiB 仍独立限制进程组。[PROTOCOL §3/5；owned_command.py；hia_agent_process_output.py]
-
-18. 正常 artifact 读取至多 256 refs、2048 pages、单件 32 MiB、累计 128 MiB。完整计划最多 1 manifest + 1 describe + 35 effect + 2048 read = 2085 worker；代码的 2086 admission cap 为保守上限，不增加计划 effect。超过任何实际门必须失败保留，不能假设预算必足够。[run_once.py Driver]
-
-19. 固定语义工作量为 12 个 logical word cases，成功时 24 reference observations +24 Native measured_calls，5 个 supplied-native SMT obligations，6 份 build/12 条 GNU ld 命令。不是浮点 continuation 运算、共享内存硬件 CAS 或跨 64 word 原子更新；本回归无 Linear MAC 定义，也不能以同一程序 unchanged 的结果声称 NDU 优化收益。[FLOW.planned；flowlib.py；PROTOCOL §4–5]
-
-20. 所有 late source/dependency/whole-tree/disk/deadline 门失败均使实际进程非0或 passed=false。RESULT 是先于完整 OUTPUT_MANIFEST 和最终 stdout/deadline 写入的快照；Root 仍须联合最终 H0、完整持久终态、双 EOF、完整库存与各 receipt 采纳，不能只取 RESULT.passed。[run_once.py main 收尾；DISPATCH_ZH.md]
-
-21. root 既有 materialization RESULT 6,412 B / 764b7787… 和 31 方法 RESULT 7,636 B / 2009421b… 已在本轮实际全文读取；parent_gate 的字段名、source binding、树路径、patched_files 和原子结果结构与这些已保存文件相符。31 方法依然是 Fake 过程/真实临时 store 的资格，不替代本次 Native。原 H 终态由 Root 已报告，本审阅未重复查询该 H。[READ_IDENTITIES.json actual_parent_results_and_fixture_bytes]
-
-## 发布与剩余责任
-
-原 PUBLISH_GROUPS 三组实际文本行数为 A257、B297、C348，均低于500；其计数包括冻结 manifest，未擅自拆改候选。没有为本审阅写新运行系统或更换请求 key。
-
-本轮可交给 Root 的判断是：在完整19件冻结版本、实际既有安装依赖尚待绑定以及声明的宿主信任边界内，未见确定的接口/否定用例/完整流/归属/预算逻辑阻断。metadata 不成功则保持失败；真实12＋4不成功则保持原新失败，绝不以本静审或旧31方法代替。
-
-Root 下一步仍独占真实 probe、actual admission、普通 workflow 与 Git 发布；本代理只提交本报告和可核读取身份。
+最小下一项应是把已有host owner草案接到本次已证固定字函数，闭合一个固定模型snapshot的真实64-word事务/恢复与账本，而不是再次制造相同12＋4 runner。其实际 effects 仍须另有Root冻结请求与唯一派发；本审阅未实施这些动作。
