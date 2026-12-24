@@ -1,0 +1,26 @@
+{
+  "schema": "ndu.entropic-physical-budget-independent-review.v1",
+  "origin": "Root supplied mathematical proposal; no external code or data was executed.",
+  "subject": {"finite_complete_observable_history_tree":true,"fixed_joint_kernels":true,"reward_total_bounded":true,"cost_path_values_finite":true,"eta_fixed_positive":true,"root_mixing_independent_of_future_chance":true,"perfect_recall":true,"constraint":"physical E[C] <= b","policy_class":"all finite pure contingent policies and root mixtures"},
+  "conclusion": "Formulas valid under explicit feasibility/observability/terminal-accounting conditions.",
+  "exact_qualifiers": [
+    "An optimal mixture with support <= d+1 exists; not every optimal mixture has that support.",
+    "Finite dual optimum asserted only when the primal physical-budget feasible set is nonempty.",
+    "z must be computable from observed accrued rewards; terminal unobserved reward requires conditional expectation.",
+    "A single Lagrangian oracle minimizer need not be feasible; restore the optimal root mixture.",
+    "The moment LP dual is not the direct CE-minus-physical-expected-cost dual.",
+    "No global shared-neural-parameter or general NDU strong-duality conclusion."
+  ],
+  "independent_checks": [
+    "finite LP primal equivalence",
+    "dual attainment and complementarity",
+    "sparse optimal support",
+    "nonanticipative mixture realization",
+    "exact proposed dual-gap example",
+    "joint-kernel dynamic-programming recursion",
+    "xi normalization",
+    "hidden-reward information-leak counterexample"
+  ],
+  "execution": {"H":0,"solver":0,"model":0,"HIA":0,"Native":0,"Git":0}
+}
+
